@@ -37,7 +37,8 @@ def test_exit_0_when_all_hard_checks_pass(tmp_path, monkeypatch, capsys):
     printed = json.loads(capsys.readouterr().out)
     assert printed["ok"] is True and printed["service_count"] == 8
     assert printed["shacl_shapes_sha256"] == conformance.NO_SHAPES_SHA256
-    assert printed["cpsv_ap_no_version"] == conformance.CPSV_AP_NO_VERSION
+    assert conformance.CPSV_AP_NO_VERSION == "1.2.0"
+    assert printed["cpsv_ap_no_version"] == "1.2.0"
     assert (tmp_path / "fdk_services.manifest.json").exists()
 
 

@@ -56,11 +56,17 @@ PROFILE = SourceProfile(
     authority_id_pattern=r"/Organization/([0-9a-f-]{36})$",
     authority_id_scheme="fi-ptv-organization",
     require_authority_id=True,
-    # Claimed in QA review of PR #21. Not verified: the Finnish open data page for
-    # the API states no licence, and an EU page from 2019 says CC0 instead.
-    licence_claimed="CC-BY-4.0",
+    # Publisher pages checked 18 December 2026. Both state CC0. Verified stays
+    # false until DVV confirms the claim in writing.
+    licence_claimed="CC0-1.0",
     licence_verified=False,
-    licence_evidence="https://avoindata.fi/data/en/dataset/palvelutietovaranto",
+    licence_evidence=(
+        "https://avoindata.fi/data/en/dataset/palvelutietovaranto (CC0 waiver). "
+        "PTV terms of use dated 3.9.2026, section 7 "
+        "(https://cdn.verkkopalvelu.suomi.fi/files/Kayttoehdot_Suomi.fi_palvelutietovaranto_2026_julkaistava_versio-5e0ae55ade279e9918960fc3b2d137f3.pdf): "
+        "annetaan jatkohyödynnettäviksi CC0-lisenssillä. "
+        "written confirmation requested from Digdir / DVV"
+    ),
     attribution="Digital and Population Data Services Agency (DVV), Suomi.fi Finnish Service Catalogue",
 )
 

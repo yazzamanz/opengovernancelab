@@ -198,12 +198,19 @@ the model. The Finnish shared templates are the same idea as issue #9
   catalogues of the sizes tested, and not enough beyond about 3 million triples
   on a 7 GB machine. The Finnish run keeps all source JSON in memory (2.9 GB);
   converting each batch as it arrives would remove most of that. Not done here.
-- **Licences are not confirmed.** The records carry NLOD 2.0 for the Norwegian
-  catalogue and CC BY 4.0 for PTV, as named in the QA review, each marked
-  `licence_verified: false`. Digdir's dataset page for the catalogue states
-  "License: Not provided". For PTV the Finnish open data page states no licence
-  and an EU page last updated in February 2019 says CC0. The publishers should
-  be asked.
+- **Catalogue licences are recorded as CC0-1.0, still unverified.** Checked
+  on 18 December 2026. Digdir's dataset
+  [Tjenestebeskrivelser på data.norge.no](https://data.norge.no/nb/datasets/1c1bea60-90de-3f52-9b2f-0329386a1013)
+  says Creative Commons CC0 1.0 Universal, with `dct:license`
+  `http://publications.europa.eu/resource/authority/licence/CC0`. The parent
+  dataset [Felles datakatalog](https://data.norge.no/nb/datasets/134eae07-31bb-3449-8c58-55c8829bd787)
+  says Lisens: Ikke oppgitt. PTV's
+  [avoindata.fi page](https://avoindata.fi/data/en/dataset/palvelutietovaranto)
+  is a CC0 waiver, and the PTV terms of use dated 3.9.2026, section 7, say the
+  published data is given for reuse under a CC0 licence. Records keep
+  `licence_verified: false`. Written confirmation is requested from Digdir and
+  DVV. The 18 December lab result files below were updated only in that licence
+  field; their output checksums are still from the fetch that day.
 - **The Finnish mapping is a first draft.** Nobody who maintains PTV has
   reviewed it. Municipality, region and law nodes use placeholder names
   (`urn:ogl:fi:...`), not official identifiers.

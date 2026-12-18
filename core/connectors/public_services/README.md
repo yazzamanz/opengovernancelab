@@ -137,13 +137,11 @@ the package and is pinned by sha256
 
 | Source | Licence recorded | Verified |
 | --- | --- | --- |
-| Felles datakatalog | NLOD 2.0 (claimed) | No. Digdir's dataset page for the catalogue states "License: Not provided" |
-| Suomi.fi PTV | CC BY 4.0 (claimed) | No. The Finnish open data page for the API states no licence; an EU page from 2019 says CC0 |
+| Felles datakatalog services | CC0-1.0 (claimed) | No. [Tjenestebeskrivelser på data.norge.no](https://data.norge.no/nb/datasets/1c1bea60-90de-3f52-9b2f-0329386a1013) says Creative Commons CC0 1.0 Universal (`dct:license` `http://publications.europa.eu/resource/authority/licence/CC0`). The parent [Felles datakatalog](https://data.norge.no/nb/datasets/134eae07-31bb-3449-8c58-55c8829bd787) dataset says Lisens: Ikke oppgitt |
+| Suomi.fi PTV | CC0-1.0 (claimed) | No. [avoindata.fi](https://avoindata.fi/data/en/dataset/palvelutietovaranto) is a CC0 waiver. PTV terms of use dated 3.9.2026, section 7, say the published data is given for reuse under CC0 |
 | Lovdata current-laws pack | NLOD 2.0 | As stated in this repository's architecture document |
 
-Both claimed licences come from the QA review of PR #21. Each record and
-manifest carries the claim with `licence_verified: false` and the attribution,
-until someone confirms it with the publisher.
+`licence_verified` stays false. Written confirmation is requested from Digdir and DVV. The SHACL shapes file remains CC BY 4.0; that is the rules file, not the catalogue.
 
 ## What the connector does not do
 

@@ -67,7 +67,9 @@ def test_ptv_service_maps_to_the_same_record_shape():
     assert s["classifications"][0]["uri"] == "http://www.yso.fi/onto/koko/p69458"
     assert s["spatial"] == [{"uri": "urn:ogl:fi:municipality:624", "label": {"fi": "Pyhtää"}}]
     assert s["other_predicates"] == [ptv.DCT_IS_VERSION_OF]
-    assert s["provenance"]["licence"] == "CC-BY-4.0" and s["provenance"]["licence_verified"] is False
+    assert s["provenance"]["licence"] == "CC0-1.0" and s["provenance"]["licence_verified"] is False
+    assert "avoindata.fi/data/en/dataset/palvelutietovaranto" in ptv.PROFILE.licence_evidence
+    assert ptv.PROFILE.licence_evidence.endswith("written confirmation requested from Digdir / DVV")
     (link,) = links
     assert link["pattern"] == "legal_resource" and link["predicate"] == v.CV_HAS_LEGAL_RESOURCE
     assert link["legal_resource_title"] == {"fi": "Varhaiskasvatuslaki"}

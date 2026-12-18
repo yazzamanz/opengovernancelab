@@ -207,7 +207,7 @@ def test_every_record_has_provenance_with_licence_and_attribution(records):
             "source_uri": record.get("uri", record.get("service_uri")),
             "retrieved_at": RETRIEVED_AT,
             "query_sha256": SHA,
-            "licence": "NLOD-2.0",
+            "licence": "CC0-1.0",
             "licence_verified": False,
             "attribution": "Digitaliseringsdirektoratet, Felles datakatalog (data.norge.no)",
         }
@@ -325,11 +325,13 @@ def test_run_writes_files_and_a_manifest_with_checksums_and_licence(tmp_path):
         data = (tmp_path / name).read_bytes()
         assert info == {"sha256": hashlib.sha256(data).hexdigest(), "bytes": len(data)}
     assert manifest["licence"] == {
-        "claimed": "NLOD-2.0",
+        "claimed": "CC0-1.0",
         "verified": False,
-        "evidence": "https://data.norge.no/en/datasets/134eae07-31bb-3449-8c58-55c8829bd787",
+        "evidence": fdk.PROFILE.licence_evidence,
         "attribution": "Digitaliseringsdirektoratet, Felles datakatalog (data.norge.no)",
     }
+    assert "1c1bea60-90de-3f52-9b2f-0329386a1013" in manifest["licence"]["evidence"]
+    assert manifest["licence"]["evidence"].endswith("written confirmation requested from Digdir / DVV")
 
 
 def test_run_is_deterministic_whatever_the_row_order(tmp_path):
