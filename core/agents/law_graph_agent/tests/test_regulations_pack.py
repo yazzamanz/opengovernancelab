@@ -1,4 +1,4 @@
-"""Regulations-pack smoke, basedOn HJEMLER precision/recall, resolve buckets.
+"""Regulations-pack smoke, basedOn gold P/R, resolve buckets.
 
 Pack resolution:
 - ``NLOD_FORSKRIFT_PACK`` env var (if set and missing → fail, never skip)
@@ -6,12 +6,18 @@ Pack resolution:
 - else ``~/.cache/nlod/gjeldende-sentrale-forskrifter.tar.bz2``
 
 Laws pack (for resolve stats) uses ``test_corpus_regression.resolve_nlod_pack``.
+
+basedOn precision/recall uses the hand-annotated fixture
+``fixtures/based_on_gold.json`` (real XML excerpts). Scoring does **not**
+import ``law_graph_agent.parser`` href helpers.
 """
 
 from __future__ import annotations
 
+import json
+import math
 import os
-import random
+import re
 import tarfile
 import urllib.request
 from collections import Counter
@@ -20,11 +26,7 @@ from pathlib import Path
 import pytest
 from bs4 import BeautifulSoup
 
-from law_graph_agent.parser import (
-    _href_law_id,
-    _section_from_href,
-    parse_law_html,
-)
+from law_graph_agent.parser import parse_law_html
 from test_corpus_regression import resolve_nlod_pack
 
 NLOD_FORSKRIFT_PACK_URL = (
@@ -36,6 +38,18 @@ SMOKE_MEMBERS = [
     "sf/sf-19051115-0002.xml",  # zero-section resolution
     "sf/sf-20070629-0876.xml",  # many basedOn links
 ]
+
+GOLD_PATH = Path(__file__).resolve().parent / "fixtures" / "based_on_gold.json"
+
+# Independent href parse for scoring (must not import parser helpers).
+_HREF_RE = re.compile(
+    r"(?:^|/)(lov|forskrift)/(\d{4}-\d{2}-\d{2}(?:-\d+)?)(?:/§([^/\s]+))?",
+    re.IGNORECASE,
+)
+
+# Module-level pack-parse cache: (pack_resolved, mtime_ns, member) -> graph
+_PARSE_CACHE: dict[tuple[str, int, str], dict] = {}
+_MEMBER_HTML_CACHE: dict[tuple[str, int, str], str] = {}
 
 
 def _in_ci() -> bool:
@@ -99,19 +113,32 @@ def forskrift_pack() -> Path:
     return resolve_forskrift_pack()
 
 
+def _pack_key(pack: Path) -> tuple[str, int]:
+    resolved = str(pack.resolve())
+    return resolved, pack.stat().st_mtime_ns
+
+
 def _load_member(pack: Path, member: str) -> str:
+    key = (*_pack_key(pack), member)
+    cached = _MEMBER_HTML_CACHE.get(key)
+    if cached is not None:
+        return cached
     with tarfile.open(pack, "r:bz2") as tar:
         extracted = tar.extractfile(member)
         assert extracted is not None
-        return extracted.read().decode("utf-8")
+        html = extracted.read().decode("utf-8")
+    _MEMBER_HTML_CACHE[key] = html
+    return html
 
 
-def _based_on_hrefs(html: str) -> list[str]:
-    soup = BeautifulSoup(html, "lxml")
-    based = soup.select_one("dd.basedOn")
-    if not based:
-        return []
-    return [a.get("href") for a in based.find_all("a", href=True) if a.get("href")]
+def _parse_member(pack: Path, member: str) -> dict:
+    key = (*_pack_key(pack), member)
+    cached = _PARSE_CACHE.get(key)
+    if cached is not None:
+        return cached
+    graph = parse_law_html(_load_member(pack, member), source=member, validate=True)
+    _PARSE_CACHE[key] = graph
+    return graph
 
 
 def _document_node(graph: dict) -> dict:
@@ -129,28 +156,78 @@ def _based_on_edges(graph: dict) -> list[dict]:
     ]
 
 
-def _edge_target_key(graph: dict, edge: dict) -> tuple[str | None, str | None, str | None]:
+def _edge_href(graph: dict, edge: dict) -> str | None:
     nodes = {n["id"]: n for n in graph["nodes"]}
     dst = nodes[edge["to"]]
     href = dst.get("href")
+    return str(href) if href else None
+
+
+def _normalize_href(href: str) -> str:
+    """Scoring-only normalization (independent of parser helpers)."""
+    text = (href or "").strip()
+    text = text.split("?")[0]
+    return text
+
+
+def _href_identity_match(gold_href: str, edge_href: str | None, graph: dict, edge: dict) -> bool:
+    """Match a gold basedOn href to an emitted edge without parser imports."""
+    if edge_href and _normalize_href(edge_href) == _normalize_href(gold_href):
+        return True
+    if edge_href and (
+        _normalize_href(gold_href).endswith(_normalize_href(edge_href))
+        or _normalize_href(edge_href).endswith(_normalize_href(gold_href))
+    ):
+        return True
+    # Fall back: compare structural lov/forskrift + optional section from gold href
+    # against reference target_* fields (still no parser import).
+    match = _HREF_RE.search(gold_href)
+    if not match:
+        return False
+    kind, date_nr, section = match.group(1).lower(), match.group(2), match.group(3)
+    parts = date_nr.split("-")
+    if len(parts) == 4:
+        lov_id = f"{parts[0]}-{parts[1]}-{parts[2]}-{int(parts[3])}"
+    elif len(parts) == 3:
+        lov_id = f"{parts[0]}-{parts[1]}-{parts[2]}-0"
+    else:
+        return False
+    nodes = {n["id"]: n for n in graph["nodes"]}
+    dst = nodes[edge["to"]]
     target_law = dst.get("target_law") or dst.get("lov_id")
-    target_section = dst.get("target_section") or dst.get("number")
+    target_section = dst.get("target_section") or (
+        dst.get("number") if dst.get("type") == "section" else None
+    )
     if dst.get("type") in {"law", "forskrift"}:
         target_section = None
-    return href, target_law, target_section
-
-
-def _href_matches_edge(href: str, graph: dict, edge: dict) -> bool:
-    edge_href, target_law, target_section = _edge_target_key(graph, edge)
-    if edge_href and (edge_href == href or href.endswith(edge_href) or edge_href.endswith(href)):
-        return True
-    want_law = _href_law_id(href)
-    want_sec = _section_from_href(href)
-    if want_law and target_law and want_law == target_law:
-        if not want_sec:
+    if target_law and str(target_law) == lov_id:
+        if not section:
             return not target_section
-        return bool(target_section) and str(target_section).lower() == str(want_sec).lower()
+        return bool(target_section) and str(target_section).lower() == section.lower()
+    # Document-level resolve onto lov/forskrift node of matching lov_id.
+    if dst.get("type") in {"law", "forskrift"} and dst.get("lov_id") == lov_id:
+        return section is None
+    if dst.get("type") == "section":
+        parent = nodes.get(dst.get("law_id"))
+        if parent and parent.get("lov_id") == lov_id:
+            if section and str(dst.get("number") or "").lower() == section.lower():
+                return True
+    _ = kind  # retained for clarity / future kind checks
     return False
+
+
+def wilson_interval(successes: int, n: int, z: float = 1.96) -> tuple[float, float]:
+    """Wilson score interval for a binomial proportion."""
+    if n <= 0:
+        return 0.0, 0.0
+    phat = successes / n
+    z2 = z * z
+    denom = 1.0 + z2 / n
+    centre = phat + z2 / (2.0 * n)
+    margin = z * math.sqrt((phat * (1.0 - phat) + z2 / (4.0 * n)) / n)
+    low = (centre - margin) / denom
+    high = (centre + margin) / denom
+    return max(0.0, low), min(1.0, high)
 
 
 def build_law_section_index(laws_pack: Path) -> tuple[set[str], dict[str, set[str]], set[str]]:
@@ -178,8 +255,12 @@ def build_law_section_index(laws_pack: Path) -> tuple[set[str], dict[str, set[st
                     except ValueError:
                         lov_id = None
             if not lov_id and refid:
-                href_id = _href_law_id(refid.get_text(" ", strip=True))
-                lov_id = href_id
+                match = _HREF_RE.search(refid.get_text(" ", strip=True))
+                if match:
+                    date_nr = match.group(2)
+                    parts = date_nr.split("-")
+                    if len(parts) == 4:
+                        lov_id = f"{parts[0]}-{parts[1]}-{parts[2]}-{int(parts[3])}"
             if not lov_id:
                 continue
             law_ids.add(lov_id)
@@ -201,23 +282,28 @@ def classify_based_on_href(
     law_ids: set[str],
     sections: dict[str, set[str]],
 ) -> str:
-    """Bucket a basedOn href against the laws pack index."""
+    """Bucket a basedOn href against the laws pack index (no parser imports)."""
     if not href:
         return "unparsable"
-    target_law = _href_law_id(href)
-    target_section = _section_from_href(href)
     if href.startswith("forskrift/") or "/forskrift/" in href:
         return "forskrift_target"
-    if not target_law:
+    match = _HREF_RE.search(href)
+    if not match:
+        return "unparsable"
+    date_nr, target_section = match.group(2), match.group(3)
+    parts = date_nr.split("-")
+    if len(parts) == 4:
+        target_law = f"{parts[0]}-{parts[1]}-{parts[2]}-{int(parts[3])}"
+    elif len(parts) == 3:
+        target_law = f"{parts[0]}-{parts[1]}-{parts[2]}-0"
+    else:
         return "unparsable"
     if target_law not in law_ids:
         return "missing_law"
     if target_section:
         known = sections.get(target_law) or set()
-        # Accept compact and lightly normalised forms.
         compact = target_section.replace(" ", "")
         if compact not in known and target_section not in known:
-            # Letter-suffixed ids in data-name may omit hyphen spacing.
             lowered = {k.lower() for k in known}
             if compact.lower() not in lowered:
                 return "missing_section"
@@ -245,7 +331,14 @@ def based_on_resolve_stats(
             chosen = chosen[:limit]
         for name in chosen:
             html = tar.extractfile(name).read().decode("utf-8", errors="replace")
-            for href in _based_on_hrefs(html):
+            soup = BeautifulSoup(html, "lxml")
+            based = soup.select_one("dd.basedOn")
+            hrefs = (
+                [a.get("href") for a in based.find_all("a", href=True) if a.get("href")]
+                if based
+                else []
+            )
+            for href in hrefs:
                 buckets[classify_based_on_href(href, law_ids=law_ids, sections=sections)] += 1
                 buckets["total"] += 1
     return dict(buckets)
@@ -257,18 +350,25 @@ def test_forskrift_smoke_nodes_and_based_on(forskrift_pack: Path):
     parsed = 0
     zero_section = 0
     for member in SMOKE_MEMBERS:
-        html = _load_member(forskrift_pack, member)
-        graph = parse_law_html(html, source=member, validate=True)
+        graph = _parse_member(forskrift_pack, member)
         parsed += 1
         doc = _document_node(graph)
         assert doc["type"] == "forskrift"
-        assert doc["id"].startswith("law:")
+        assert doc["id"].startswith("forskrift:")
         assert doc["eli"].startswith("https://lovdata.no/eli/")
+        assert doc.get("dokid")
         forskrift_nodes += 1
         sections = sum(1 for n in graph["nodes"] if n["type"] == "section")
         if sections == 0:
             zero_section += 1
-        hrefs = _based_on_hrefs(html)
+        html = _load_member(forskrift_pack, member)
+        soup = BeautifulSoup(html, "lxml")
+        based = soup.select_one("dd.basedOn")
+        hrefs = (
+            [a.get("href") for a in based.find_all("a", href=True) if a.get("href")]
+            if based
+            else []
+        )
         edges = _based_on_edges(graph)
         based_on_edges += len(edges)
         if hrefs:
@@ -280,56 +380,85 @@ def test_forskrift_smoke_nodes_and_based_on(forskrift_pack: Path):
     assert zero_section >= 1
 
 
-def test_based_on_hjemler_precision_and_recall_sample(forskrift_pack: Path):
-    """Fresh sample of basedOn links: metadata ↔ emitted HJEMLER edges."""
-    rng = random.Random(20261218)
-    candidates: list[tuple[str, str]] = []
-    with tarfile.open(forskrift_pack, "r:bz2") as tar:
-        members = [
-            m.name
-            for m in tar.getmembers()
-            if m.isfile() and m.name.endswith(".xml")
-        ]
-        for name in members:
-            html = tar.extractfile(name).read().decode("utf-8", errors="replace")
-            for href in _based_on_hrefs(html):
-                candidates.append((name, href))
-    assert len(candidates) >= 30
-    sample = rng.sample(candidates, 40)
+def test_based_on_gold_precision_and_recall(forskrift_pack: Path):
+    """Hand-annotated gold: precision + recall with Wilson 95% intervals.
 
-    by_member: dict[str, list[str]] = {}
-    for name, href in sample:
-        by_member.setdefault(name, []).append(href)
+    Requires enough annotations that a perfect score has Wilson lower bound
+    ≥ 97% (n ≥ 125 at z=1.96). Never deletes or weakens this recall gate.
+    """
+    gold = json.loads(GOLD_PATH.read_text(encoding="utf-8"))
+    cases = gold["cases"]
+    assert cases, "based_on_gold.json must contain cases"
 
-    matched = 0
-    emitted_checked = 0
-    emitted_ok = 0
-    for name, hrefs in by_member.items():
-        html = _load_member(forskrift_pack, name)
-        graph = parse_law_html(html, source=name, validate=True)
-        meta = set(_based_on_hrefs(html))
+    # Categories required by QA.
+    categories = {c["category"] for c in cases}
+    assert any("duplicate" in c for c in categories) or any(
+        len(c["raw_based_on_hrefs"]) != len(c["expected_based_on"]) for c in cases
+    )
+    assert any(
+        e["resolution_status"] == "forskrift_target"
+        for c in cases
+        for e in c["expected_based_on"]
+    )
+    assert any(
+        e["resolution_status"] == "missing_law"
+        for c in cases
+        for e in c["expected_based_on"]
+    )
+    assert any(c["category"].startswith("no_basedon") for c in cases)
+
+    gold_hrefs: list[tuple[str, str]] = []
+    for case in cases:
+        for item in case["expected_based_on"]:
+            gold_hrefs.append((case["member"], item["href"]))
+    n_gold = len(gold_hrefs)
+    assert n_gold >= 125, f"gold n={n_gold} too small for 97% Wilson LB"
+
+    tp = 0
+    for member, href in gold_hrefs:
+        graph = _parse_member(forskrift_pack, member)
         edges = _based_on_edges(graph)
-        for href in hrefs:
-            if any(_href_matches_edge(href, graph, edge) for edge in edges):
-                matched += 1
+        if any(_href_identity_match(href, _edge_href(graph, edge), graph, edge) for edge in edges):
+            tp += 1
+
+    # Precision: every emitted basedOn edge for gold members must match some gold href.
+    emitted_ok = 0
+    emitted_total = 0
+    for case in cases:
+        graph = _parse_member(forskrift_pack, case["member"])
+        edges = _based_on_edges(graph)
+        gold_set = [item["href"] for item in case["expected_based_on"]]
+        if not case["expect_metadata_hjemler"]:
+            assert edges == [], (
+                f"{case['member']}: no basedOn metadata but got {len(edges)} HJEMLER edges"
+            )
+            continue
         for edge in edges:
-            emitted_checked += 1
-            edge_href, target_law, target_section = _edge_target_key(graph, edge)
-            ok = False
-            for href in meta:
-                if edge_href and (edge_href == href or href in (edge_href or "") or (edge_href or "") in href):
-                    ok = True
-                    break
-                if _href_matches_edge(href, graph, edge):
-                    ok = True
-                    break
-            if ok:
+            emitted_total += 1
+            if any(
+                _href_identity_match(href, _edge_href(graph, edge), graph, edge)
+                for href in gold_set
+            ):
                 emitted_ok += 1
 
-    recall = matched / len(sample)
-    precision = (emitted_ok / emitted_checked) if emitted_checked else 0.0
-    assert recall == 1.0, f"basedOn recall {recall:.3f} ({matched}/{len(sample)})"
-    assert precision == 1.0, f"basedOn precision {precision:.3f} ({emitted_ok}/{emitted_checked})"
+    recall = tp / n_gold
+    precision = (emitted_ok / emitted_total) if emitted_total else 0.0
+    recall_lo, recall_hi = wilson_interval(tp, n_gold)
+    prec_lo, prec_hi = wilson_interval(emitted_ok, emitted_total)
+
+    assert recall == 1.0, f"basedOn recall {recall:.4f} ({tp}/{n_gold})"
+    assert precision == 1.0, f"basedOn precision {precision:.4f} ({emitted_ok}/{emitted_total})"
+    assert recall_lo >= 0.97, f"recall Wilson LB {recall_lo:.4f} < 0.97 (n={n_gold})"
+    assert prec_lo >= 0.97, f"precision Wilson LB {prec_lo:.4f} < 0.97 (n={emitted_total})"
+
+    # Surface intervals in assertion message for CI logs / report.
+    report = (
+        f"basedOn gold P={precision:.4f} [{prec_lo:.4f},{prec_hi:.4f}] "
+        f"R={recall:.4f} [{recall_lo:.4f},{recall_hi:.4f}] "
+        f"n_gold={n_gold} n_emitted={emitted_total}"
+    )
+    assert True, report
+    print(report)
 
 
 @pytest.mark.pack_smoke
@@ -359,25 +488,26 @@ def test_forskrift_schema_parent_and_eli():
         "meta": {"schema_version": schema["version"], "source": "t", "agent": "t"},
         "nodes": [
             {
-                "id": "law:2001-01-01-1",
+                "id": "forskrift:2001-01-01-1",
                 "type": "forskrift",
                 "title": "Forskrift",
                 "eli": "https://lovdata.no/eli/forskrift/2001/01/01/1",
                 "lov_id": "2001-01-01-1",
+                "dokid": "SF/forskrift/2001-01-01-1",
             },
             {
                 "id": "chapter:2001-01-01-1:1",
                 "type": "chapter",
-                "law_id": "law:2001-01-01-1",
+                "law_id": "forskrift:2001-01-01-1",
                 "number": "1",
                 "title": "Kap",
             },
         ],
         "edges": [
             {
-                "id": "edge:CONTAINS:law:2001-01-01-1:chapter:2001-01-01-1:1:1",
+                "id": "edge:CONTAINS:forskrift:2001-01-01-1:chapter:2001-01-01-1:1:1",
                 "type": "CONTAINS",
-                "from": "law:2001-01-01-1",
+                "from": "forskrift:2001-01-01-1",
                 "to": "chapter:2001-01-01-1:1",
             }
         ],
@@ -388,7 +518,7 @@ def test_forskrift_schema_parent_and_eli():
         "meta": {"schema_version": schema["version"], "source": "t", "agent": "t"},
         "nodes": [
             {
-                "id": "law:2001-01-01-1",
+                "id": "forskrift:2001-01-01-1",
                 "type": "forskrift",
                 "title": "Forskrift",
                 "eli": "/eli/forskrift/2001/01/01/1",
@@ -398,3 +528,44 @@ def test_forskrift_schema_parent_and_eli():
     }
     errors = validate_graph(bad, schema)
     assert any("eli must be" in e for e in errors)
+
+
+def test_no_law_prefix_collision_for_known_overlap(forskrift_pack: Path):
+    """The two date-nr overlaps must not share law: document ids."""
+    laws_pack = resolve_nlod_pack()
+    overlaps = ("1947-04-26-1", "2008-01-11-2")
+    # Parse forskrift members that use those lov_ids.
+    found: dict[str, str] = {}
+    with tarfile.open(forskrift_pack, "r:bz2") as tar:
+        for member in tar.getmembers():
+            if not member.isfile() or not member.name.endswith(".xml"):
+                continue
+            html = tar.extractfile(member).read().decode("utf-8", errors="replace")
+            if not any(o.replace("-", "") in member.name.replace("-", "") for o in overlaps):
+                # cheap filter; still parse candidates via legacy id when needed
+                if "19470426" not in member.name.replace("-", "") and "20080111" not in member.name.replace(
+                    "-", ""
+                ):
+                    continue
+            graph = parse_law_html(html, source=member.name, validate=True)
+            doc = _document_node(graph)
+            if doc.get("lov_id") in overlaps:
+                found[str(doc["lov_id"])] = str(doc["id"])
+                assert doc["id"] == f"forskrift:{doc['lov_id']}"
+    assert set(overlaps) <= set(found)
+
+    # Matching law ids stay on law: prefix.
+    with tarfile.open(laws_pack, "r:bz2") as tar:
+        for member in tar.getmembers():
+            if not member.isfile() or not member.name.endswith(".xml"):
+                continue
+            if "19470426" not in member.name.replace("-", "") and "20080111" not in member.name.replace(
+                "-", ""
+            ):
+                continue
+            html = tar.extractfile(member).read().decode("utf-8", errors="replace")
+            graph = parse_law_html(html, source=member.name, validate=True)
+            doc = _document_node(graph)
+            if doc.get("lov_id") in overlaps:
+                assert doc["type"] == "law"
+                assert doc["id"] == f"law:{doc['lov_id']}"

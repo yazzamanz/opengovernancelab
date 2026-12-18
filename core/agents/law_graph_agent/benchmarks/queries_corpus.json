@@ -11,8 +11,8 @@
       },
       "result_kind": "id_list",
       "sql": "WITH RECURSIVE law_section AS (\n  SELECT id FROM nodes\n  WHERE type = 'section' AND law_id = :law_id AND number = :section_number\n),\nhjemler_src AS (\n  SELECT e.from_id AS id\n  FROM edges e\n  JOIN law_section s ON e.to_id = s.id\n  WHERE e.type = 'HJEMLER'\n),\nwalk AS (\n  SELECT id FROM hjemler_src\n  UNION\n  SELECT e.from_id\n  FROM edges e\n  JOIN walk w ON e.to_id = w.id\n  WHERE e.type = 'CONTAINS'\n)\nSELECT DISTINCT n.id\nFROM walk w\nJOIN nodes n ON n.id = w.id\nWHERE n.type = 'forskrift'\nORDER BY n.id",
-      "sparql": "PREFIX lg: <https://opengovernancelab.no/law-graph#>\nSELECT DISTINCT ?fid WHERE {\n  ?sec a lg:Section ;\n       lg:law_id \"{{law_id}}\" ;\n       lg:number \"{{section_number}}\" .\n  ?src lg:HJEMLER ?sec .\n  ?f a lg:Forskrift ;\n     lg:id ?fid .\n  ?f lg:CONTAINS* ?src .\n}\nORDER BY ?fid",
-      "cypher": "MATCH (lawSec:Section {law_id: '{{law_id}}', number: '{{section_number}}'})\nMATCH (src)-[:HJEMLER]->(lawSec)\nMATCH (f:Forskrift)-[:CONTAINS*0..8]->(src)\nRETURN DISTINCT f.id AS id"
+      "sparql": "PREFIX lg: <https://opengovernancelab.no/law-graph#>\nSELECT DISTINCT ?fid WHERE {\n  ?sec a lg:Section ;\n       lg:law_id \"{{law_id}}\" ;\n       lg:number \"{{section_number}}\" .\n  ?src lg:HJEMLER ?sec .\n  ?f a lg:Forskrift ;\n     lg:id ?fid .\n  ?src ^lg:CONTAINS* ?f .\n}\nORDER BY ?fid",
+      "cypher": "MATCH (lawSec:Section {law_id: '{{law_id}}', number: '{{section_number}}'})\nMATCH (src)-[:HJEMLER]->(lawSec)\nMATCH (src)<-[:CONTAINS*0..8]-(f:Forskrift)\nRETURN DISTINCT f.id AS id"
     },
     {
       "id": "forskrifter_on_law",
@@ -23,8 +23,8 @@
       },
       "result_kind": "id_list",
       "sql": "WITH RECURSIVE law_targets AS (\n  SELECT id FROM nodes WHERE id = :law_id\n  UNION\n  SELECT id FROM nodes WHERE type = 'section' AND law_id = :law_id\n),\nhjemler_src AS (\n  SELECT e.from_id AS id\n  FROM edges e\n  JOIN law_targets t ON e.to_id = t.id\n  WHERE e.type = 'HJEMLER'\n),\nwalk AS (\n  SELECT id FROM hjemler_src\n  UNION\n  SELECT e.from_id\n  FROM edges e\n  JOIN walk w ON e.to_id = w.id\n  WHERE e.type = 'CONTAINS'\n)\nSELECT DISTINCT n.id\nFROM walk w\nJOIN nodes n ON n.id = w.id\nWHERE n.type = 'forskrift'\nORDER BY n.id",
-      "sparql": "PREFIX lg: <https://opengovernancelab.no/law-graph#>\nSELECT DISTINCT ?fid WHERE {\n  ?law lg:id \"{{law_id}}\" .\n  {\n    ?src lg:HJEMLER ?law .\n  } UNION {\n    ?sec a lg:Section ; lg:law_id \"{{law_id}}\" .\n    ?src lg:HJEMLER ?sec .\n  }\n  ?f a lg:Forskrift ;\n     lg:id ?fid .\n  ?f lg:CONTAINS* ?src .\n}\nORDER BY ?fid",
-      "cypher": "MATCH (law {id: '{{law_id}}'})\nOPTIONAL MATCH (sec:Section {law_id: '{{law_id}}'})\nWITH law, collect(sec) AS secs\nMATCH (src)-[:HJEMLER]->(tgt)\nWHERE tgt = law OR tgt IN secs\nMATCH (f:Forskrift)-[:CONTAINS*0..8]->(src)\nRETURN DISTINCT f.id AS id"
+      "sparql": "PREFIX lg: <https://opengovernancelab.no/law-graph#>\nSELECT DISTINCT ?fid WHERE {\n  ?law lg:id \"{{law_id}}\" .\n  {\n    ?src lg:HJEMLER ?law .\n  } UNION {\n    ?sec a lg:Section ; lg:law_id \"{{law_id}}\" .\n    ?src lg:HJEMLER ?sec .\n  }\n  ?f a lg:Forskrift ;\n     lg:id ?fid .\n  ?src ^lg:CONTAINS* ?f .\n}\nORDER BY ?fid",
+      "cypher": "MATCH (law {id: '{{law_id}}'})\nOPTIONAL MATCH (sec:Section {law_id: '{{law_id}}'})\nWITH law, collect(sec) AS secs\nMATCH (src)-[:HJEMLER]->(tgt)\nWHERE tgt = law OR tgt IN secs\nMATCH (src)<-[:CONTAINS*0..8]-(f:Forskrift)\nRETURN DISTINCT f.id AS id"
     },
     {
       "id": "transitive_endrer",

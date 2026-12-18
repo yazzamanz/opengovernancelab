@@ -68,7 +68,7 @@ def run_pyoxigraph(graph: dict[str, Any]) -> dict[str, Any]:
         def _run(sparql=sparql):
             return _sparql_rows_pyoxigraph(store, sparql)
 
-        rows, latency = time_call(_run)
+        rows, latency, raw_ms = time_call(_run)
         kind = spec.get("result_kind", "id_list")
         if kind == "id_list":
             normalized = normalize_result(kind, rows)
@@ -86,6 +86,7 @@ def run_pyoxigraph(graph: dict[str, Any]) -> dict[str, Any]:
         gold = spec.get("gold")
         out[spec["id"]] = {
             "query_latency_ms": latency,
+            "raw_timings_ms": raw_ms,
             "result": normalized,
             "parity_ok": True if gold is None else normalized == gold,
             "gold": gold,
@@ -138,7 +139,7 @@ def run_http(graph: dict[str, Any], base_url: str) -> dict[str, Any]:
         def _run(sparql=sparql):
             return query_http(sparql)
 
-        rows, latency = time_call(_run)
+        rows, latency, raw_ms = time_call(_run)
         kind = spec.get("result_kind", "id_list")
         if kind == "id_list":
             normalized = normalize_result(kind, rows)
@@ -156,6 +157,7 @@ def run_http(graph: dict[str, Any], base_url: str) -> dict[str, Any]:
         gold = spec.get("gold")
         out[spec["id"]] = {
             "query_latency_ms": latency,
+            "raw_timings_ms": raw_ms,
             "result": normalized,
             "parity_ok": True if gold is None else normalized == gold,
             "gold": gold,

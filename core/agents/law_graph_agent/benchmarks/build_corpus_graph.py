@@ -2,11 +2,11 @@
 """Build a combined structure-only graph from the pinned laws + forskrifter packs.
 
 Each Lovdata document is parsed independently, then merged. Reference node ids
-are namespaced per document so identical citation slugs do not collide. The two
-date-nr collisions between a gjeldende lov and a sentral forskrift are remapped
-on the forskrift subgraph (``law:{id}`` → ``forskrift:{id}`` and matching child
-ids). basedOn / citation references whose ``target_law`` + ``target_section``
-match an existing document or section node are rewritten onto that node.
+are namespaced per document so identical citation slugs do not collide.
+Forskrift documents already use ``forskrift:{lov_id}`` ids from the parser, so
+date-nr collisions with statutes need no remap. basedOn / citation references
+whose ``target_law`` + ``target_section`` match an existing document or section
+node are rewritten onto that node.
 
 The combined JSON is a benchmark input, not a committed artifact.
 """
@@ -40,24 +40,15 @@ def _iter_xml(pack: Path):
                 yield member.name, extracted.read().decode("utf-8", errors="replace")
 
 
-def _remap_id(node_id: str, lov_id: str) -> str:
-    """Namespace a colliding forskrift subgraph away from the statute ids."""
-    token = f":{lov_id}"
-    if node_id == f"law:{lov_id}":
-        return f"forskrift:{lov_id}"
-    if token in node_id:
-        return node_id.replace(token, f":forskrift-{lov_id}", 1)
-    return node_id
-
-
-def _namespace_graph(graph: dict[str, Any], *, collide: bool) -> dict[str, Any]:
+def _namespace_graph(graph: dict[str, Any]) -> dict[str, Any]:
+    """Namespace reference ids per document; leave statute/forskrift ids alone."""
     doc = next(n for n in graph["nodes"] if n["type"] in {"law", "forskrift"})
     lov_id = str(doc.get("lov_id") or "")
     doc_key = doc["id"]
     id_map: dict[str, str] = {}
     for node in graph["nodes"]:
         old = str(node["id"])
-        new = _remap_id(old, lov_id) if collide and lov_id else old
+        new = old
         if node["type"] == "reference":
             new = f"{doc_key}|{new}"
         id_map[old] = new
@@ -70,8 +61,6 @@ def _namespace_graph(graph: dict[str, Any], *, collide: bool) -> dict[str, Any]:
             value = item.get(field)
             if isinstance(value, str) and value in id_map:
                 item[field] = id_map[value]
-            elif collide and isinstance(value, str) and lov_id:
-                item[field] = _remap_id(value, lov_id)
         nodes.append(item)
 
     edges = []
@@ -86,15 +75,11 @@ def _namespace_graph(graph: dict[str, Any], *, collide: bool) -> dict[str, Any]:
 
 def build_corpus_graph(laws_pack: Path, forskrift_pack: Path) -> dict[str, Any]:
     parsed: list[tuple[str, dict[str, Any]]] = []
-    law_ids: set[str] = set()
     for name, html in _iter_xml(laws_pack):
         try:
             graph = parse_law_html(html, source=name, validate=False)
         except Exception:
             continue
-        doc = next(n for n in graph["nodes"] if n["type"] == "law")
-        if doc.get("lov_id"):
-            law_ids.add(str(doc["lov_id"]))
         parsed.append((name, graph))
 
     for name, html in _iter_xml(forskrift_pack):
@@ -107,9 +92,7 @@ def build_corpus_graph(laws_pack: Path, forskrift_pack: Path) -> dict[str, Any]:
     seen_edges: set[tuple[str, str, str]] = set()
 
     for _name, graph in parsed:
-        doc = next(n for n in graph["nodes"] if n["type"] in {"law", "forskrift"})
-        collide = doc["type"] == "forskrift" and str(doc.get("lov_id") or "") in law_ids
-        merged = _namespace_graph(graph, collide=collide)
+        merged = _namespace_graph(graph)
         for node in merged["nodes"]:
             node_id = str(node["id"])
             if node_id in seen_nodes:
@@ -128,13 +111,11 @@ def build_corpus_graph(laws_pack: Path, forskrift_pack: Path) -> dict[str, Any]:
     doc_index: dict[str, str] = {}
     for node in nodes:
         if node["type"] in {"law", "forskrift"} and node.get("lov_id"):
-            # Prefer the statute when both exist; collisions were remapped so
-            # forskrift lov_id still points at the forskrift node via type walk.
             key = str(node["lov_id"])
-            if key not in doc_index or node["type"] == "law":
+            # Index bare lov_id for statutes; forskrifter also under forskrift:{id}.
+            if node["type"] == "law":
                 doc_index[key] = str(node["id"])
-            if node["type"] == "forskrift":
-                doc_index[f"forskrift:{key}"] = str(node["id"])
+            doc_index[f"{node['type']}:{key}"] = str(node["id"])
         if node["type"] == "section" and node.get("law_id") and node.get("number"):
             parent = nodes_by_id.get(str(node["law_id"]))
             parent_lov = str(parent.get("lov_id")) if parent else ""
@@ -158,7 +139,7 @@ def build_corpus_graph(laws_pack: Path, forskrift_pack: Path) -> dict[str, Any]:
             resolved_id = None
             if target_law and not str(target_law).startswith("other:"):
                 lookup_law = str(target_law)
-                if href.startswith("forskrift/"):
+                if href.startswith("forskrift/") or "/forskrift/" in href:
                     lookup_law = f"forskrift:{target_law}"
                 if target_section:
                     resolved_id = section_index.get(
@@ -166,6 +147,8 @@ def build_corpus_graph(laws_pack: Path, forskrift_pack: Path) -> dict[str, Any]:
                     ) or section_index.get((str(target_law), str(target_section).lower()))
                 else:
                     resolved_id = doc_index.get(lookup_law) or doc_index.get(str(target_law))
+                    if not resolved_id:
+                        resolved_id = doc_index.get(f"law:{target_law}")
             if resolved_id:
                 item["to"] = resolved_id
                 resolved_edges += 1

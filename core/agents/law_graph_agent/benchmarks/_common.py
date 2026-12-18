@@ -44,7 +44,21 @@ def median_ms(samples: list[float]) -> float:
     return round(statistics.median(samples) * 1000.0, 3)
 
 
-def time_call(fn: Callable[[], Any], *, repeats: int = 7, warmup: int = 1) -> tuple[Any, float]:
+def time_call(
+    fn: Callable[[], Any],
+    *,
+    repeats: int | None = None,
+    warmup: int | None = None,
+) -> tuple[Any, float, list[float]]:
+    """Return ``(result, median_ms, raw_sample_ms)``.
+
+    Warmup/repeat counts come from ``BENCH_WARMUP`` / ``BENCH_REPEATS`` when
+    the kwargs are left unset (defaults: 1 warmup, 7 repeats).
+    """
+    if warmup is None:
+        warmup = int(os.environ.get("BENCH_WARMUP", "1"))
+    if repeats is None:
+        repeats = int(os.environ.get("BENCH_REPEATS", "7"))
     result = None
     for _ in range(max(warmup, 0)):
         result = fn()
@@ -53,7 +67,8 @@ def time_call(fn: Callable[[], Any], *, repeats: int = 7, warmup: int = 1) -> tu
         start = time.perf_counter()
         result = fn()
         samples.append(time.perf_counter() - start)
-    return result, median_ms(samples)
+    raw_ms = [round(s * 1000.0, 3) for s in samples]
+    return result, median_ms(samples), raw_ms
 
 
 def sql_for_postgres(sql: str) -> str:

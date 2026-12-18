@@ -135,12 +135,13 @@ def run_sql_queries(execute, queries: dict[str, Any], *, postgres: bool) -> dict
         def _run(sql=sql, params=params):
             return execute(sql, params)
 
-        rows, latency = time_call(_run)
+        rows, latency, raw_ms = time_call(_run)
         kind = spec.get("result_kind", "id_list")
         normalized = normalize_result(kind, rows)
         gold = spec.get("gold")
         out[spec["id"]] = {
             "query_latency_ms": latency,
+            "raw_timings_ms": raw_ms,
             "result": normalized,
             "parity_ok": True if gold is None else normalized == gold,
             "gold": gold,

@@ -14,3 +14,5 @@ venv/
 # The small manifest (counts, checksums, licence) is kept.
 data/derived/**/*.jsonl
 data/derived/**/*.ttl
+# Regulations export (issue #23) — generate locally, never commit.
+**/regulations_export/

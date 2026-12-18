@@ -194,7 +194,7 @@ def run_engine(graph: dict[str, Any]) -> dict[str, Any]:
             def _run(cypher=cypher, columns=columns):
                 return _exec_cypher(conn, cypher, columns=columns)
 
-            rows, latency = time_call(_run)
+            rows, latency, raw_ms = time_call(_run)
             if kind == "fan_in":
                 mapped = [
                     {"section_id": row[0], "fan_in": int(str(row[1]).strip('"'))}
@@ -206,6 +206,7 @@ def run_engine(graph: dict[str, Any]) -> dict[str, Any]:
             gold = spec.get("gold")
             out[spec["id"]] = {
                 "query_latency_ms": latency,
+                "raw_timings_ms": raw_ms,
                 "result": normalized,
                 "parity_ok": True if gold is None else normalized == gold,
                 "gold": gold,

@@ -16,8 +16,8 @@ _SCHEMA_CACHE: dict[str, Any] | None = None
 # Derived from schema id_conventions — require the documented segment shape, not a bare prefix.
 _ID_PATTERNS: dict[str, re.Pattern[str]] = {
     "law": re.compile(r"^law:[^:]+$"),
-    # Forskrift nodes keep law:{lov_id} ids (schema id_conventions).
-    "forskrift": re.compile(r"^law:[^:]+$"),
+    # Regulations use forskrift:{lov_id} (schema id_conventions).
+    "forskrift": re.compile(r"^forskrift:[^:]+$"),
     "chapter": re.compile(r"^chapter:[^:]+:.+$"),
     "section": re.compile(r"^section:[^:]+:.+$"),
     "paragraph": re.compile(r"^paragraph:.+:\d+$"),

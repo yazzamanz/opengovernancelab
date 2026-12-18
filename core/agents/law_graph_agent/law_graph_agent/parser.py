@@ -905,6 +905,13 @@ def _detect_short_title(soup: BeautifulSoup) -> str | None:
     return _text_of(dd) or None
 
 
+def _detect_dokid(soup: BeautifulSoup) -> str | None:
+    """Lovdata DokumentID (``dd.dokid``), e.g. ``SF/forskrift/2011-12-16-1256``."""
+    dd = soup.select_one("dd.dokid")
+    text = _text_of(dd) if dd else ""
+    return text or None
+
+
 def _eli_from_lov_id(lov_id: str, *, kind: str = "law") -> str | None:
     """Derive ELI path from lov_id when header ELI is absent (fixtures / legacy)."""
     match = re.fullmatch(r"(\d{4})-(\d{2})-(\d{2})-(\d+)", lov_id)
@@ -2392,7 +2399,9 @@ def parse_law_html(
     kind = _detect_document_kind(soup, source_hint=source)
     eli = _detect_eli(soup, lov_id=lov_id, kind=kind)
     valid_from, valid_to, date_in_force_raw = _detect_document_validity(soup)
-    law_node_id = f"law:{lov_id}"
+    # Statutes: law:{lov_id}. Regulations: forskrift:{lov_id} (never share the
+    # law: prefix — two date-nr collisions exist with gjeldende-lover).
+    law_node_id = f"forskrift:{lov_id}" if kind == "forskrift" else f"law:{lov_id}"
     builder = GraphBuilder(lov_id=lov_id)
     law_node: dict[str, Any] = {
         "id": law_node_id,
@@ -2409,6 +2418,9 @@ def parse_law_html(
     short = _detect_short_title(soup)
     if short:
         law_node["short_title"] = short
+    dokid = _detect_dokid(soup)
+    if dokid:
+        law_node["dokid"] = dokid
     builder.add_node(law_node)
 
     parsed = _parse_nlod(soup, source=source, builder=builder, law_node_id=law_node_id, lov_id=lov_id)

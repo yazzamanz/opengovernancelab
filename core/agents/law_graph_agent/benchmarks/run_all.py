@@ -1,10 +1,16 @@
 #!/usr/bin/env python3
-"""Orchestrate PG / SQLite, Oxigraph, and AGE; write results/benchmark_results.json."""
+"""Orchestrate PG / SQLite, Oxigraph, and AGE; write benchmark results JSON.
+
+Corpus runs should pass ``--out …/corpus_benchmark_results.json``. The payload
+always records engine versions, UTC timestamp, warmup/repeat counts, and raw
+per-query timings (not only medians).
+"""
 
 from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -22,11 +28,39 @@ from run_age import run_engine as run_age  # noqa: E402
 from run_oxigraph import run_engine as run_oxigraph  # noqa: E402
 from run_pg import run_engine as run_pg  # noqa: E402
 
+# Pins documented for reproducible corpus timing (also in pyproject bench extra /
+# README). Images: postgres:17.2-bookworm, apache/age:PG17_v1.7.0-rc0 when available.
+PINNED = {
+    "pyoxigraph": "0.5.14",
+    "psycopg": "3.3.10",
+    "postgres_image": "postgres:17",
+    "age_image": "apache/age",
+    "warmup": int(os.environ.get("BENCH_WARMUP", "1")),
+    "repeats": int(os.environ.get("BENCH_REPEATS", "7")),
+}
+
 
 def _parity_against_gold(engine_result: dict) -> bool | None:
     if engine_result.get("status") != "ok":
         return None
     return bool(engine_result.get("parity_ok"))
+
+
+def _versions() -> dict:
+    versions = dict(PINNED)
+    try:
+        import pyoxigraph
+
+        versions["pyoxigraph_runtime"] = getattr(pyoxigraph, "__version__", "unknown")
+    except Exception:
+        versions["pyoxigraph_runtime"] = None
+    try:
+        import psycopg
+
+        versions["psycopg_runtime"] = getattr(psycopg, "__version__", "unknown")
+    except Exception:
+        versions["psycopg_runtime"] = None
+    return versions
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -74,9 +108,21 @@ def main(argv: list[str] | None = None) -> int:
         "node_count": len(graph.get("nodes") or []),
         "edge_count": len(graph.get("edges") or []),
         "query_ids": [spec["id"] for spec in queries["queries"]],
+        "warmup": PINNED["warmup"],
+        "repeats": PINNED["repeats"],
+        "versions": _versions(),
         "reference": "gold answers in queries.json; SQL engine is the operational baseline",
         "engines": engines,
     }
+    # Promote common corpus metadata when present on the graph.
+    meta = graph.get("meta") or {}
+    if meta.get("laws_pack_sha256"):
+        payload["laws_pack_sha256"] = meta["laws_pack_sha256"]
+    if meta.get("forskrifter_pack_sha256"):
+        payload["forskrifter_pack_sha256"] = meta["forskrifter_pack_sha256"]
+    if "gjeldende" in str(args.graph) or args.out.name.startswith("corpus_"):
+        payload["corpus"] = "gjeldende-lover + gjeldende-sentrale-forskrifter"
+
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     json.dump(payload, sys.stdout, ensure_ascii=False, indent=2)

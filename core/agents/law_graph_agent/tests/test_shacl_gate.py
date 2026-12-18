@@ -105,12 +105,14 @@ def test_d3_hjemler_from_reference_fails(valid_graph: dict):
 
 def test_d3_contains_to_law_fails(valid_graph: dict):
     graph = _clone(valid_graph)
+    chapter_id = next(node["id"] for node in graph["nodes"] if node["type"] == "chapter")
+    law_id = _law(graph)["id"]
     graph["edges"].append(
         {
-            "id": "edge:CONTAINS:chapter:2011-06-24-30:12:law:2011-06-24-30:98",
+            "id": f"edge:CONTAINS:{chapter_id}:{law_id}:98",
             "type": "CONTAINS",
-            "from": "chapter:2011-06-24-30:12",
-            "to": "law:2011-06-24-30",
+            "from": chapter_id,
+            "to": law_id,
         }
     )
     errors = validate_graph_shacl(graph)
@@ -130,6 +132,28 @@ def test_parsed_hol_excerpt_conforms_to_shacl():
         Path(__file__).resolve().parents[1] / "fixtures" / "nlod_hol_excerpt.xml"
     ).read_text(encoding="utf-8")
     graph = parse_law_html(html, source="nlod-hol-excerpt", validate=True)
+    errors = validate_graph_shacl(graph)
+    assert errors == [], errors[:10]
+
+
+def test_real_parsed_regulation_conforms_to_shacl(tmp_path_factory):
+    """SHACL over a real forskrift from the pinned regulations pack."""
+    import os
+    import tarfile
+
+    pack = os.environ.get("NLOD_FORSKRIFT_PACK") or "/tmp/nlod/gjeldende-sentrale-forskrifter.tar.bz2"
+    pack_path = Path(pack)
+    if not pack_path.is_file() or pack_path.stat().st_size == 0:
+        pytest.skip("forskrift pack not available")
+    member = "sf/sf-20111216-1256.xml"
+    with tarfile.open(pack_path, "r:bz2") as tar:
+        extracted = tar.extractfile(member)
+        assert extracted is not None
+        html = extracted.read().decode("utf-8")
+    graph = parse_law_html(html, source=member, validate=True)
+    doc = next(node for node in graph["nodes"] if node["type"] == "forskrift")
+    assert doc["id"] == "forskrift:2011-12-16-1256"
+    assert doc.get("dokid")
     errors = validate_graph_shacl(graph)
     assert errors == [], errors[:10]
 

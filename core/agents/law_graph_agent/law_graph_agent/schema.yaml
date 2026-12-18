@@ -12,11 +12,11 @@ description: >
   Structural knowledge graph for Norwegian statutes and regulations.
   Nodes capture hierarchy, conditions, and reference targets.
   Edges follow Digdir Vedlegg A relation types.
-  Law and forskrift nodes require canonical ELI (https://lovdata.no/eli/…);
+  Law and forskrift nodes require canonical ELI (https://lovdata.no/eli/…).
   temporal validity is nullable and document-scoped unless a section-level
-  date is parsed. Forskrift nodes use type forskrift but keep the law:{lov_id}
-  id prefix so basedOn targets (lov/… and forskrift/…) and section ids
-  section:{lov_id}:… stay consistent with Phase 1.
+  date is parsed. Forskrift document ids use forskrift:{lov_id}; child
+  chapter/section ids keep section:{lov_id}:… / chapter:{lov_id}:… with
+  law_id pointing at the forskrift:{lov_id} parent.
 
 node_types:
   law:
@@ -25,6 +25,7 @@ node_types:
       [
         short_title,
         lov_id,
+        dokid,
         promulgated,
         source_path,
         valid_from,
@@ -38,6 +39,7 @@ node_types:
       [
         short_title,
         lov_id,
+        dokid,
         promulgated,
         source_path,
         valid_from,
@@ -113,10 +115,10 @@ graph_document:
 
 id_conventions:
   law: "law:{lov_id}"
-  # Forskrift documents use the same law:{date-nr} id as statutes so basedOn
-  # hrefs and section:{lov_id}:… ids stay consistent. lov_id holds FOR-date-nr
-  # as YYYY-MM-DD-N. Distinguish documents by node type=forskrift.
-  forskrift: "law:{lov_id}"
+  # Forskrift documents use forskrift:{date-nr}. lov_id holds FOR-date-nr as
+  # YYYY-MM-DD-N. Child chapter/section ids use the bare lov_id segment;
+  # parent linkage is via law_id → forskrift:{lov_id}.
+  forskrift: "forskrift:{lov_id}"
   chapter: "chapter:{law_id}:{number}"
   section: "section:{law_id}:{number}"
   paragraph: "paragraph:{section_id}:{ordinal}"

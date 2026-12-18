@@ -25,6 +25,11 @@ dev = [
 ]
 # File source and SHACL check of the public_services connector.
 conformance = ["rdflib>=7.0", "pyshacl>=0.26"]
+# Optional store-benchmark extras (pinned for corpus re-timing).
+bench = [
+  "pyoxigraph==0.5.14",
+  "psycopg[binary]==3.3.10",
+]
 
 [project.scripts]
 law-graph-agent = "law_graph_agent.cli:main"
