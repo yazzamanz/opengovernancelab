@@ -13,6 +13,10 @@ of the proposal’s five layers.
 `law_graph_agent` remains **structure-only**: no policy interpretation and no
 optimization (Phase 1 data contract below).
 
+## Decisions
+
+- [ADR 0001 — National core vs tenant configuration model for kommune deployment](adr/0001-national-core-vs-tenant-configuration.md) — **proposed hypothesis** (2026-12-18), not a settled decision. How kommune deployment sits on the five charter layers: one shared national core, a thin per-tenant configuration layer (not a database per kommune), and a simulation plane. This ADR does not change the charter.
+
 ## Five-layer stack (charter proposal)
 
 Proposal frontpage / summary (Lag 1–5) and pilot scope (pages describing the
@@ -238,6 +242,7 @@ flowchart TB
 | Path | Purpose |
 | --- | --- |
 | `docs/architecture.md` | This specification |
+| `docs/adr/0001-national-core-vs-tenant-configuration.md` | Proposed hypothesis: national core vs per-tenant kommune configuration |
 | `core/agents/law_graph_agent/` | Foundational Lag 1 structure agent |
 | `Lovgraf_Norge_Digdir_Strategi.pdf` | Proposal to Digdir (not Digdir-issued/endorsed): five layers, pilot, Vedlegg A; stack refined in Decision note above |
 | `Lovgraf_Norge_Digdir_Strategi.NOTE.md` | Ownership note: proposal to Digdir, basis for pilot decision |
