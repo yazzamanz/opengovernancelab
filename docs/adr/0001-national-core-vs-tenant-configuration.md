@@ -2,10 +2,22 @@
 
 | | |
 | --- | --- |
-| **Status** | **Proposed** — the deployment model below is a hypothesis to validate, not a settled decision. The section [Principle: Openness as counterweight and risk](#principle-openness-as-counterweight-and-risk) is separate: a guiding principle set by the owner, not part of that hypothesis. [Why this matters (Jan Eivind Danielsen's framing)](#why-this-matters-jan-eivind-danielsens-framing) is his framing, not a settled project claim. [Future scope: runtime environments for service production](#future-scope-runtime-environments-for-service-production) is a noted future direction attributed to Jan, not a committed roadmap item. [Concept: The system as a digital twin of governance](#concept-the-system-as-a-digital-twin-of-governance) is Jan's concept and preference, not a settled architecture decision. |
+| **Status** | Proposed |
 | **Date** | 2026-12-18 |
+| **Related** | PR #22 |
 | **Discussion** | Design discussion with the repository owner, Jan Eivind Danielsen, on 18 December 2026 |
 | **Working name** | open, loosely chained, non-black box |
+
+**Status** is Proposed for the deployment model in Context through Validation
+plan: a hypothesis to validate, not a settled decision.
+[Principle: Openness as counterweight and risk](#principle-openness-as-counterweight-and-risk)
+is separate: a guiding principle set by the owner, not part of that hypothesis.
+[Why this matters (Jan Eivind Danielsen's framing)](#why-this-matters-jan-eivind-danielsens-framing)
+is his framing, not a settled project claim.
+[Future scope: runtime environments for service production](#future-scope-runtime-environments-for-service-production)
+is a noted future direction attributed to Jan, not a committed roadmap item.
+[Concept: The system as a digital twin of governance](#concept-the-system-as-a-digital-twin-of-governance)
+is Jan's concept and preference, not a settled architecture decision.
 
 The sections from Context through Validation plan capture that discussion as a
 **hypothesis**. They do not adopt a deployment architecture, and they do not
@@ -167,7 +179,7 @@ tenancy shape is wrong even when the mandate share is high.
 ## Principle: Openness as counterweight and risk
 
 **Standing:** Guiding principle set by the repository owner, Jan Eivind
-Danielsen. Unlike the rest of this ADR, this section is not Proposed and not
+Danielsen. Unlike the deployment hypothesis above, this section is not Proposed and not
 a hypothesis to validate. It stands as direction for the work.
 
 **Working name:** open, loosely chained, non-black box. That exact phrase is
@@ -186,7 +198,7 @@ should guide all future architecture and product decisions.
 
 ## Why this matters (Jan Eivind Danielsen's framing)
 
-**Standing:** Jan Eivind Danielsen's framing. This is his belief, in his words.
+**Standing:** Jan Eivind Danielsen's framing. This is his belief, paraphrased.
 It is not a settled project claim, not part of the Proposed deployment
 hypothesis, and not itself the guiding principle above.
 
@@ -211,7 +223,10 @@ This sits nearest to charter **Lag 4 – Saksbehandling**, which the proposal
 already marks as future: case-handling systems joined to the twin so rule
 changes can be traced through to the systems that carry out the work. Noting
 that direction here does not start Lag 4, and it does not add these runtime
-systems to the pilot or to the current roadmap.
+systems to the pilot or to the current roadmap. Any future runtime that
+handles citizens' cases processes personal data. It must have a lawful basis
+under GDPR and follow data minimisation, and both the runtime and its case
+data stay outside the national core, which remains structure-only.
 
 ## Concept: The system as a digital twin of governance
 
@@ -229,9 +244,7 @@ This is his framing:
   impact analysis, always with humans in the loop.
 - He references SimCity as the childhood intuition: the world as a system you
   can perturb, not a static rulebook.
-- Jan read about the Habermas machine, which monitors people's preferences,
-  finds common ground and runs simulations on those convergences, so societies
-  get proactive help improving themselves while keeping humans in the loop.
+- Jan read about the Habermas Machine (Tessler et al., Science, 2024), an AI mediator that drafts group statements from participants' opinions and critiques to help groups find common ground. DOI: [10.1126/science.adq2852](https://doi.org/10.1126/science.adq2852).
 - Jan's principle from this: the Habermas-style deliberation layer must remain
   legible. Every preference signal and every convergence proposal must be
   visible and challengeable, because finding common ground can otherwise
