@@ -1,5 +1,6 @@
 # Law graph schema — Digdir Vedlegg A aligned
 # law_graph_agent output must validate against this document.
+# validate.py treats this file as the single source of truth.
 
 version: "1.0.0"
 name: ogl_law_graph
@@ -12,21 +13,27 @@ node_types:
   law:
     required: [id, type, title]
     optional: [short_title, eli, lov_id, promulgated, source_path]
+    parent_fields: []
   chapter:
     required: [id, type, law_id, number, title]
     optional: [source_anchor]
+    parent_fields: [law_id]
   section:
     required: [id, type, law_id, chapter_id, number, title]
     optional: [status, source_anchor]
+    parent_fields: [law_id, chapter_id]
   paragraph:
     required: [id, type, section_id, ordinal, text]
     optional: [kind]
+    parent_fields: [section_id]
   condition:
     required: [id, type, parent_id, text]
     optional: [trigger]
+    parent_fields: [parent_id]
   reference:
     required: [id, type, citation]
     optional: [target_law, target_section, href, resolved]
+    parent_fields: []
 
 edge_types:
   CONTAINS:
@@ -58,7 +65,7 @@ edge_types:
     from: [law, section]
     to: [law, section, reference]
   OPPHEVER:
-    description: Repeal relationship.
+    description: Repeal relationship (new/repealing instrument → repealed instrument).
     from: [law, section]
     to: [law, section, reference]
 

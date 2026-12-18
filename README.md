@@ -21,6 +21,6 @@ Humans provide intent, constraints, and values. Agents execute, integrate, simul
 
 ```bash
 pip install -e ".[dev]"
-python -m law_graph_agent core/agents/law_graph_agent/fixtures/hol_excerpt.html
+python -m law_graph_agent core/agents/law_graph_agent/fixtures/nlod_hol_excerpt.xml --validate-only
 pytest -q
 ```

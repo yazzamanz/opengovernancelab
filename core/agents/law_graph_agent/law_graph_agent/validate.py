@@ -1,32 +1,56 @@
-"""Validate law-graph JSON documents against schema.yaml."""
+"""Validate law-graph JSON documents against schema.yaml (single source of truth)."""
 
 from __future__ import annotations
 
+from importlib import resources
 from pathlib import Path
 from typing import Any
 
 import yaml
 
-SCHEMA_PATH = Path(__file__).resolve().parents[1] / "schema.yaml"
+from .errors import ValidationError
 
-_ALLOWED_EDGE_TYPES = {
-    "CONTAINS",
-    "HJEMLER",
-    "HENVISER_TIL",
-    "TOLKER",
-    "FORARBEIDER_TIL",
-    "IMPLEMENTERER",
-    "ENDRER",
-    "OPPHEVER",
-}
+_SCHEMA_CACHE: dict[str, Any] | None = None
+
+
+def _schema_candidates() -> list[Path]:
+    paths: list[Path] = []
+    # Package data (wheel / non-editable installs)
+    try:
+        pkg = resources.files("law_graph_agent")
+        packaged = pkg.joinpath("schema.yaml")
+        if packaged.is_file():
+            paths.append(Path(str(packaged)))
+    except (FileNotFoundError, ModuleNotFoundError, TypeError, AttributeError):
+        pass
+    # Source tree next to the agent package
+    paths.append(Path(__file__).resolve().parents[1] / "schema.yaml")
+    # Fallback: packaged copy beside this module
+    paths.append(Path(__file__).resolve().parent / "schema.yaml")
+    return paths
 
 
 def load_schema(path: Path | None = None) -> dict[str, Any]:
-    schema_file = path or SCHEMA_PATH
+    global _SCHEMA_CACHE
+    if path is None and _SCHEMA_CACHE is not None:
+        return _SCHEMA_CACHE
+
+    if path is not None:
+        schema_file = path
+    else:
+        schema_file = next((p for p in _schema_candidates() if p.is_file()), None)
+        if schema_file is None:
+            raise FileNotFoundError(
+                "schema.yaml not found; expected package data or "
+                "core/agents/law_graph_agent/schema.yaml"
+            )
+
     with schema_file.open(encoding="utf-8") as handle:
         data = yaml.safe_load(handle)
     if not isinstance(data, dict):
         raise ValueError("schema.yaml must be a mapping")
+    if path is None:
+        _SCHEMA_CACHE = data
     return data
 
 
@@ -34,8 +58,12 @@ def validate_graph(graph: dict[str, Any], schema: dict[str, Any] | None = None) 
     """Return a list of validation errors (empty means valid)."""
     schema = schema or load_schema()
     errors: list[str] = []
+    graph_doc = schema.get("graph_document", {})
+    node_types: dict[str, Any] = schema.get("node_types", {})
+    edge_types: dict[str, Any] = schema.get("edge_types", {})
+    edge_required = graph_doc.get("edge", {}).get("required", ["id", "type", "from", "to"])
 
-    for key in schema.get("graph_document", {}).get("required", ["meta", "nodes", "edges"]):
+    for key in graph_doc.get("required", ["meta", "nodes", "edges"]):
         if key not in graph:
             errors.append(f"missing top-level key: {key}")
 
@@ -43,7 +71,7 @@ def validate_graph(graph: dict[str, Any], schema: dict[str, Any] | None = None) 
     if not isinstance(meta, dict):
         errors.append("meta must be an object")
     else:
-        for key in schema.get("graph_document", {}).get("meta", {}).get("required", []):
+        for key in graph_doc.get("meta", {}).get("required", []):
             if key not in meta:
                 errors.append(f"meta missing required field: {key}")
         if meta.get("schema_version") != schema.get("version"):
@@ -52,9 +80,9 @@ def validate_graph(graph: dict[str, Any], schema: dict[str, Any] | None = None) 
                 f"!= schema.version {schema.get('version')!r}"
             )
 
-    node_types = schema.get("node_types", {})
     nodes = graph.get("nodes")
     node_ids: set[str] = set()
+    nodes_by_id: dict[str, dict[str, Any]] = {}
     if not isinstance(nodes, list):
         errors.append("nodes must be a list")
     else:
@@ -70,6 +98,7 @@ def validate_graph(graph: dict[str, Any], schema: dict[str, Any] | None = None) 
                 errors.append(f"duplicate node id: {node_id}")
             else:
                 node_ids.add(str(node_id))
+                nodes_by_id[str(node_id)] = node
             if node_type not in node_types:
                 errors.append(f"nodes[{index}] unknown type: {node_type!r}")
                 continue
@@ -77,8 +106,20 @@ def validate_graph(graph: dict[str, Any], schema: dict[str, Any] | None = None) 
                 if field not in node or node[field] in (None, ""):
                     errors.append(f"node {node_id!r} missing required field: {field}")
 
-    edge_types = schema.get("edge_types", {})
+        # Dangling parent references declared in schema
+        for node_id, node in nodes_by_id.items():
+            spec = node_types.get(node.get("type"), {})
+            for parent_field in spec.get("parent_fields", []):
+                parent_val = node.get(parent_field)
+                if parent_val in (None, ""):
+                    continue
+                if parent_val not in node_ids:
+                    errors.append(
+                        f"node {node_id!r} dangling parent {parent_field}={parent_val!r}"
+                    )
+
     edges = graph.get("edges")
+    edge_ids: set[str] = set()
     if not isinstance(edges, list):
         errors.append("edges must be a list")
     else:
@@ -86,12 +127,40 @@ def validate_graph(graph: dict[str, Any], schema: dict[str, Any] | None = None) 
             if not isinstance(edge, dict):
                 errors.append(f"edges[{index}] must be an object")
                 continue
-            for field in ("id", "type", "from", "to"):
+            for field in edge_required:
                 if field not in edge:
                     errors.append(f"edges[{index}] missing {field}")
+
+            edge_id = edge.get("id")
+            if not edge_id:
+                pass
+            elif edge_id in edge_ids:
+                errors.append(f"duplicate edge id: {edge_id}")
+            else:
+                edge_ids.add(str(edge_id))
+
             edge_type = edge.get("type")
-            if edge_type not in edge_types and edge_type not in _ALLOWED_EDGE_TYPES:
+            if edge_type not in edge_types:
                 errors.append(f"edges[{index}] unknown type: {edge_type!r}")
+            else:
+                type_spec = edge_types[edge_type]
+                from_id = edge.get("from")
+                to_id = edge.get("to")
+                from_node = nodes_by_id.get(str(from_id)) if from_id is not None else None
+                to_node = nodes_by_id.get(str(to_id)) if to_id is not None else None
+                allowed_from = type_spec.get("from")
+                allowed_to = type_spec.get("to")
+                if from_node and allowed_from and from_node.get("type") not in allowed_from:
+                    errors.append(
+                        f"edges[{index}] type {edge_type} forbids from type "
+                        f"{from_node.get('type')!r}"
+                    )
+                if to_node and allowed_to and to_node.get("type") not in allowed_to:
+                    errors.append(
+                        f"edges[{index}] type {edge_type} forbids to type "
+                        f"{to_node.get('type')!r}"
+                    )
+
             if edge.get("from") not in node_ids:
                 errors.append(f"edges[{index}] from unknown node: {edge.get('from')!r}")
             if edge.get("to") not in node_ids:
@@ -103,4 +172,4 @@ def validate_graph(graph: dict[str, Any], schema: dict[str, Any] | None = None) 
 def assert_valid(graph: dict[str, Any], schema: dict[str, Any] | None = None) -> None:
     errors = validate_graph(graph, schema)
     if errors:
-        raise ValueError("invalid law graph:\n- " + "\n- ".join(errors))
+        raise ValidationError("invalid law graph:\n- " + "\n- ".join(errors))

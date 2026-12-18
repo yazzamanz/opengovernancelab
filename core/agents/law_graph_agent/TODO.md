@@ -1,16 +1,18 @@
 # law_graph_agent — TODO
 
-Phase 1 (done in this PR):
+Phase 1:
 
 - [x] `mission.md` with hard guardrails
-- [x] `schema.yaml` with Digdir Vedlegg A edges
-- [x] Lovdata HTML parser + offline HOL fixture
-- [x] CLI for local HTML / `.tar.bz2`
-- [x] Automated schema and determinism tests
+- [x] `schema.yaml` with Digdir Vedlegg A edges (validator SSOT)
+- [x] Real NLOD parser (`article.legalArticle` / `legalP` / `documentBody`)
+- [x] Offline real HOL excerpt fixture + synthetic dual-path fixture
+- [x] CLI for local HTML/XML / `.tar.bz2` (`--member`, `--pack-report`)
+- [x] Automated schema, determinism, and negative validation tests
+- [x] GitHub Actions pytest workflow
 
 Later:
 
-- [ ] Batch ingest of full NLOD `gjeldende-lover.tar.bz2` packs
+- [ ] Resolve remaining ~5 empty historical NLOD members without sections
 - [ ] Temporal versioning (what applied when?)
-- [ ] Richer resolution of `reference` nodes to concrete section IDs
+- [ ] Richer resolution of `reference` nodes to concrete section IDs across laws
 - [ ] Wire `HJEMLER` joins once CPSV-AP-NO connector lands (Phase 2)

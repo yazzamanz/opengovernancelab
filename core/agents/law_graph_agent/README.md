@@ -4,23 +4,32 @@ Foundational Open Governance Lab agent (issue #1).
 
 Reads Lovdata NLOD 2.0 XML-compatible HTML and emits a validated structural law graph. See `mission.md` and `schema.yaml`.
 
+Supports real NLOD markup (`main.documentBody`, `article.legalArticle`, `article.legalP`) and the legacy synthetic fixture.
+
 ## Quick start
 
 From the repository root (after `pip install -e ".[dev]"`):
 
 ```bash
-python -m law_graph_agent fixtures/hol_excerpt.html -o /tmp/hol_graph.json
+python -m law_graph_agent core/agents/law_graph_agent/fixtures/nlod_hol_excerpt.xml --validate-only
+python -m law_graph_agent core/agents/law_graph_agent/fixtures/hol_excerpt.html -o /tmp/hol_graph.json
 python -m pytest core/agents/law_graph_agent/tests -q
 ```
 
-The CLI also accepts a local `.tar.bz2` Lovdata pack and an optional `--member` path inside the archive.
+For a Lovdata `.tar.bz2` pack, pass `--member` (required):
+
+```bash
+python -m law_graph_agent /path/to/gjeldende-lover.tar.bz2 --member nl/nl-20110624-030.xml --validate-only
+python -m law_graph_agent /path/to/gjeldende-lover.tar.bz2 --pack-report
+```
 
 ## Layout
 
 | Path | Role |
 | --- | --- |
 | `mission.md` | Mission and hard guardrails |
-| `schema.yaml` | Graph node/edge contract |
+| `schema.yaml` | Graph node/edge contract (also packaged as package data) |
 | `law_graph_agent/` | Python package (parser, validator, CLI) |
-| `fixtures/hol_excerpt.html` | Offline *Helse- og omsorgstjenesteloven* excerpt |
-| `tests/` | Deterministic unit tests |
+| `fixtures/nlod_hol_excerpt.xml` | Real NLOD excerpt (*Helse- og omsorgstjenesteloven* kap. 1–3) |
+| `fixtures/hol_excerpt.html` | Synthetic HTML fixture (legacy dual-path) |
+| `tests/` | Deterministic unit + negative schema tests |

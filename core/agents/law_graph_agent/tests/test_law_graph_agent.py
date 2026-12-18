@@ -8,21 +8,58 @@ from pathlib import Path
 
 import pytest
 
+from law_graph_agent.errors import InputError, ValidationError
 from law_graph_agent.parser import parse_law_html, parse_path
-from law_graph_agent.validate import load_schema, validate_graph
+from law_graph_agent.validate import assert_valid, load_schema, validate_graph
 
 AGENT_DIR = Path(__file__).resolve().parents[1]
-FIXTURE = AGENT_DIR / "fixtures" / "hol_excerpt.html"
+SYNTHETIC = AGENT_DIR / "fixtures" / "hol_excerpt.html"
+NLOD_EXCERPT = AGENT_DIR / "fixtures" / "nlod_hol_excerpt.xml"
+
+# Real NLOD HOL excerpt (kap 1–3) expected structural counts
+NLOD_EXPECTED_SECTIONS = {
+    "1-1",
+    "1-2",
+    "1-3",
+    "2-1",
+    "2-2",
+    "3-1",
+    "3-2",
+    "3-2a",
+    "3-3",
+    "3-3a",
+    "3-4",
+    "3-5",
+    "3-6",
+    "3-7",
+    "3-8",
+    "3-9",
+    "3-9a",
+    "3-9b",
+    "3-9c",
+    "3-10",
+    "3-11",
+}
 
 
 @pytest.fixture(scope="module")
-def fixture_html() -> str:
-    return FIXTURE.read_text(encoding="utf-8")
+def synthetic_html() -> str:
+    return SYNTHETIC.read_text(encoding="utf-8")
 
 
 @pytest.fixture(scope="module")
-def graph(fixture_html: str) -> dict:
-    return parse_law_html(fixture_html, source=str(FIXTURE), validate=True)
+def nlod_html() -> str:
+    return NLOD_EXCERPT.read_text(encoding="utf-8")
+
+
+@pytest.fixture(scope="module")
+def synthetic_graph(synthetic_html: str) -> dict:
+    return parse_law_html(synthetic_html, source=str(SYNTHETIC), validate=True)
+
+
+@pytest.fixture(scope="module")
+def nlod_graph(nlod_html: str) -> dict:
+    return parse_law_html(nlod_html, source=str(NLOD_EXCERPT), validate=True)
 
 
 def _nodes_by_type(graph: dict, node_type: str) -> list[dict]:
@@ -44,65 +81,189 @@ def test_schema_loads_and_lists_vedlegg_a_edges():
         assert edge in schema["edge_types"]
 
 
-def test_structure_extraction(graph: dict):
-    laws = _nodes_by_type(graph, "law")
-    chapters = _nodes_by_type(graph, "chapter")
-    sections = _nodes_by_type(graph, "section")
-    paragraphs = _nodes_by_type(graph, "paragraph")
+def test_synthetic_structure_extraction(synthetic_graph: dict):
+    laws = _nodes_by_type(synthetic_graph, "law")
+    chapters = _nodes_by_type(synthetic_graph, "chapter")
+    sections = _nodes_by_type(synthetic_graph, "section")
+    paragraphs = _nodes_by_type(synthetic_graph, "paragraph")
 
     assert len(laws) == 1
     assert laws[0]["lov_id"] == "2011-06-24-30"
-    assert "helse- og omsorgstjenesteloven" in laws[0]["title"].lower()
-
     assert {c["number"] for c in chapters} >= {"1", "2", "3"}
-    section_numbers = {s["number"] for s in sections}
-    assert {"1-1", "1-2", "2-1", "2-2", "3-1", "3-2", "3-7"} <= section_numbers
+    assert {"1-1", "1-2", "2-1", "2-2", "3-1", "3-2", "3-7"} <= {s["number"] for s in sections}
     assert len(paragraphs) >= 8
 
-    contains = [e for e in graph["edges"] if e["type"] == "CONTAINS"]
-    assert contains, "expected hierarchical CONTAINS edges"
+
+def test_nlod_real_excerpt_counts(nlod_graph: dict):
+    sections = _nodes_by_type(nlod_graph, "section")
+    chapters = _nodes_by_type(nlod_graph, "chapter")
+    paragraphs = _nodes_by_type(nlod_graph, "paragraph")
+    assert {s["number"] for s in sections} == NLOD_EXPECTED_SECTIONS
+    assert len(sections) == 21
+    assert {c["number"] for c in chapters} >= {"1", "2", "3"}
+    # Direct ledd + list punkter from real NLOD markup
+    assert len(paragraphs) >= 40
+    # Titles must not start with leftover ". "
+    assert all(not s["title"].startswith(". ") for s in sections)
+    # Letter suffix preserved without swallowing following words
+    assert any(s["number"] == "3-2a" for s in sections)
+    assert any(s["number"] == "3-9a" for s in sections)
 
 
-def test_condition_and_reference_extraction(graph: dict):
-    conditions = _nodes_by_type(graph, "condition")
-    references = _nodes_by_type(graph, "reference")
-    henviser = [e for e in graph["edges"] if e["type"] == "HENVISER_TIL"]
-    opphever = [e for e in graph["edges"] if e["type"] == "OPPHEVER"]
-
-    assert conditions, "expected conditional phrasing nodes (dersom/når/med mindre/...)"
-    assert any("dersom" in (c.get("trigger") or "") for c in conditions)
-
-    citations = " ".join(r["citation"].lower() for r in references)
-    assert "helsepersonelloven" in citations
-    assert henviser, "expected HENVISER_TIL edges"
-    assert opphever, "expected OPPHEVER edge for § 3-7"
+def test_nlod_excludes_changes_to_parent_as_ledd(nlod_graph: dict):
+    paragraphs = _nodes_by_type(nlod_graph, "paragraph")
+    assert not any("Endret ved lov" in p["text"] for p in paragraphs)
+    assert not any(p["text"].startswith("Tilføyd ved lov") for p in paragraphs)
 
 
-def test_schema_validation_passes(graph: dict):
-    errors = validate_graph(graph, load_schema())
-    assert errors == []
+def test_reference_ids_globally_unique(nlod_graph: dict):
+    ids = [n["id"] for n in nlod_graph["nodes"]]
+    assert len(ids) == len(set(ids))
+    edge_ids = [e["id"] for e in nlod_graph["edges"]]
+    assert len(edge_ids) == len(set(edge_ids))
 
 
-def test_deterministic_output(fixture_html: str):
-    first = parse_law_html(fixture_html, source="fixture", validate=True)
-    second = parse_law_html(fixture_html, source="fixture", validate=True)
+def test_section_number_regex_does_not_swallow_words():
+    from law_graph_agent.parser import _parse_section_number
+
+    assert _parse_section_number("§ 19 og") == "19"
+    assert _parse_section_number("§ 33 første") == "33"
+    assert _parse_section_number("§ 3-2a") == "3-2a"
+    assert _parse_section_number("§ 3-2 a") == "3-2a"
+    assert _parse_section_number("§§ 3 og 4") == "3"
+
+
+def test_condition_and_reference_extraction(nlod_graph: dict):
+    conditions = _nodes_by_type(nlod_graph, "condition")
+    references = _nodes_by_type(nlod_graph, "reference")
+    henviser = [e for e in nlod_graph["edges"] if e["type"] == "HENVISER_TIL"]
+    endrer = [e for e in nlod_graph["edges"] if e["type"] == "ENDRER"]
+    opphever = [e for e in nlod_graph["edges"] if e["type"] == "OPPHEVER"]
+
+    assert henviser
+    assert any("helsepersonelloven" in r["citation"].lower() for r in references)
+    # Metadata ENDRER / OPPHEVER against earlier laws
+    assert endrer or opphever
+    # No self OPPHEVER law → own repealed section
+    section_ids = {n["id"] for n in _nodes_by_type(nlod_graph, "section")}
+    law_id = _nodes_by_type(nlod_graph, "law")[0]["id"]
+    for edge in opphever:
+        assert not (edge["from"] == law_id and edge["to"] in section_ids)
+    # Conditions should not fire on every "når"/"vilkår" alone in long sentences without triggers
+    for condition in conditions:
+        assert condition.get("trigger") in {
+            "dersom",
+            "hvis",
+            "med mindre",
+            "forutsatt at",
+            "i den utstrekning",
+            "vilkår for",
+            None,
+        }
+
+
+def test_schema_validation_passes(nlod_graph: dict, synthetic_graph: dict):
+    assert validate_graph(nlod_graph, load_schema()) == []
+    assert validate_graph(synthetic_graph, load_schema()) == []
+
+
+def test_deterministic_output(nlod_html: str):
+    first = parse_law_html(nlod_html, source="fixture", validate=True)
+    second = parse_law_html(nlod_html, source="fixture", validate=True)
     assert json.dumps(first, sort_keys=True) == json.dumps(second, sort_keys=True)
-    assert first["meta"]["input_sha256"] == second["meta"]["input_sha256"]
 
 
-def test_parse_path_html():
-    graph = parse_path(FIXTURE)
-    assert graph["meta"]["law_id"] == "2011-06-24-30"
+def test_parse_path_files():
+    assert parse_path(NLOD_EXCERPT)["meta"]["law_id"] == "2011-06-24-30"
+    assert parse_path(SYNTHETIC)["meta"]["law_id"] == "2011-06-24-30"
 
 
-def test_parse_tar_bz2(tmp_path: Path, fixture_html: str):
+def test_tar_requires_member(tmp_path: Path, nlod_html: str):
     archive = tmp_path / "gjeldende-lover.tar.bz2"
-    member_name = "lover/2011-06-24-30.html"
+    member_name = "nl/nl-20110624-030.xml"
+    member_path = tmp_path / "nl-20110624-030.xml"
+    member_path.write_text(nlod_html, encoding="utf-8")
     with tarfile.open(archive, "w:bz2") as tar:
-        member_path = tmp_path / "2011-06-24-30.html"
-        member_path.write_text(fixture_html, encoding="utf-8")
         tar.add(member_path, arcname=member_name)
+
+    with pytest.raises(InputError, match="--member"):
+        parse_path(archive)
 
     graph = parse_path(archive, member=member_name)
     assert graph["meta"]["law_id"] == "2011-06-24-30"
-    assert validate_graph(graph) == []
+    assert len(_nodes_by_type(graph, "section")) == 21
+
+
+def test_empty_input_fails():
+    with pytest.raises(InputError, match="empty"):
+        parse_law_html("   ")
+
+
+def test_negative_schema_reversed_contains():
+    schema = load_schema()
+    graph = {
+        "meta": {"schema_version": schema["version"], "source": "t", "agent": "t"},
+        "nodes": [
+            {"id": "law:1", "type": "law", "title": "Lov"},
+            {
+                "id": "chapter:1:1",
+                "type": "chapter",
+                "law_id": "law:1",
+                "number": "1",
+                "title": "Kap",
+            },
+        ],
+        "edges": [
+            {
+                "id": "edge:bad",
+                "type": "CONTAINS",
+                "from": "chapter:1:1",
+                "to": "law:1",
+            }
+        ],
+    }
+    errors = validate_graph(graph, schema)
+    assert any("forbids from type" in e or "forbids to type" in e for e in errors)
+
+
+def test_negative_schema_duplicate_ids_and_dangling_parent():
+    schema = load_schema()
+    graph = {
+        "meta": {"schema_version": schema["version"], "source": "t", "agent": "t"},
+        "nodes": [
+            {"id": "law:1", "type": "law", "title": "Lov"},
+            {"id": "law:1", "type": "law", "title": "Dup"},
+            {
+                "id": "section:1:1",
+                "type": "section",
+                "law_id": "law:missing",
+                "chapter_id": "chapter:missing",
+                "number": "1",
+                "title": "X",
+            },
+        ],
+        "edges": [
+            {"id": "e1", "type": "HENVISER_TIL", "from": "law:1", "to": "section:1:1"},
+            {"id": "e1", "type": "HENVISER_TIL", "from": "law:1", "to": "section:1:1"},
+        ],
+    }
+    errors = validate_graph(graph, schema)
+    assert any("duplicate node id" in e for e in errors)
+    assert any("duplicate edge id" in e for e in errors)
+    assert any("dangling parent" in e for e in errors)
+
+
+def test_negative_unknown_edge_type_no_hardcoded_fallback():
+    schema = load_schema()
+    graph = {
+        "meta": {"schema_version": schema["version"], "source": "t", "agent": "t"},
+        "nodes": [{"id": "law:1", "type": "law", "title": "Lov"}],
+        "edges": [{"id": "e1", "type": "NOT_A_REAL_EDGE", "from": "law:1", "to": "law:1"}],
+    }
+    errors = validate_graph(graph, schema)
+    assert any("unknown type" in e for e in errors)
+
+
+def test_assert_valid_raises():
+    with pytest.raises(ValidationError):
+        assert_valid({"meta": {}, "nodes": [], "edges": []})

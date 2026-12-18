@@ -9,7 +9,7 @@ This document specifies the five-layer Norwegian stack, shared data contracts, t
 | Layer | Role | Primary sources |
 | --- | --- | --- |
 | 1. Legal Structure Graph | Machine-readable structure, conditions, and references for statutes and regulations — no policy interpretation | Lovdata NLOD 2.0 packs (`gjeldende-lover`, `gjeldende-sentrale-forskrifter`); Digdir strategy PDF (`Lovgraf_Norge_Digdir_Strategi.pdf`) |
-| 2. Public Services Catalog | Catalog of `lovpålagt tjeneste` / CPSV-AP-NO public services and life/business events | Digdir Felles datakatalog SPARQL + Resource Service REST |
+| 2. Public Services Catalog | Catalog of `lovpålagt tjeneste` / CPSV-AP-NO public services and life/business events | Digdir Felles datakatalog SPARQL (`https://sparql.fellesdatakatalog.digdir.no`; `data.norge.no/sparql` is only the GUI) + Resource Service REST |
 | 3. Demographic Forecasting & Demand Simulator | Municipal population and household demand planes | SSB PxWebApi v2 (table **14746** and related tables) |
 | 4. Funding Overlay | Budget and municipal outturn linked to legal/service nodes | DFØ statsregnskap / bevilgningshistorikk, KOSTRA via SSB, DFØ Kudos |
 | 5. Elderly-care Mitigation Parameterization | Scenario levers (e.g. velferdsteknologi / digitalt tilsyn) constrained by published FoU and safety guidance | Oslo Economics / KS FoU, Helsedirektoratet, Helsetilsynet |
@@ -27,8 +27,8 @@ The shared graph is the join fabric between statutes and public services.
 
 ### Legal boundary
 
-- **Åndsverkloven § 14** — public statutes, regulations, and court decisions are largely free to reuse.
-- **HR-2019-1725-A** — Lovdata’s curated database arrangement remains protected; build the graph from lawful NLOD distributions and own structuring work, not by cloning Lovdata’s proprietary database layer.
+- **Åndsverkloven § 14** — statutes, regulations, decisions, and other public documents produced by public authorities are excluded from copyright protection (the text of the law itself is reusable under that exclusion).
+- **Åndsverkloven § 24** (sui generis database right) and **HR-2019-1725-A** — Lovdata’s curated database arrangement remains protected; build the graph from lawful NLOD distributions and own structuring work, not by cloning Lovdata’s proprietary database layer.
 
 ## Data contracts (Phase 1)
 
