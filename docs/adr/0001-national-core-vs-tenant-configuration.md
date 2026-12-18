@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| **Status** | **Proposed** — the deployment model below is a hypothesis to validate, not a settled decision. The section [Principle: Openness as counterweight and risk](#principle-openness-as-counterweight-and-risk) is separate: a guiding principle set by the owner, not part of that hypothesis. [Why this matters (Jan Eivind Danielsen's framing)](#why-this-matters-jan-eivind-danielsens-framing) is his framing, not a settled project claim. [Future scope: runtime environments for service production](#future-scope-runtime-environments-for-service-production) is a noted future direction attributed to Jan, not a committed roadmap item. |
+| **Status** | **Proposed** — the deployment model below is a hypothesis to validate, not a settled decision. The section [Principle: Openness as counterweight and risk](#principle-openness-as-counterweight-and-risk) is separate: a guiding principle set by the owner, not part of that hypothesis. [Why this matters (Jan Eivind Danielsen's framing)](#why-this-matters-jan-eivind-danielsens-framing) is his framing, not a settled project claim. [Future scope: runtime environments for service production](#future-scope-runtime-environments-for-service-production) is a noted future direction attributed to Jan, not a committed roadmap item. [Concept: The system as a digital twin of governance](#concept-the-system-as-a-digital-twin-of-governance) is Jan's concept and preference, not a settled architecture decision. |
 | **Date** | 2026-12-18 |
 | **Discussion** | Design discussion with the repository owner, Jan Eivind Danielsen, on 18 December 2026 |
 | **Working name** | open, loosely chained, non-black box |
@@ -212,3 +212,27 @@ already marks as future: case-handling systems joined to the twin so rule
 changes can be traced through to the systems that carry out the work. Noting
 that direction here does not start Lag 4, and it does not add these runtime
 systems to the pilot or to the current roadmap.
+
+## Concept: The system as a digital twin of governance
+
+**Standing:** Jan Eivind Danielsen's concept and preference. Not a settled
+architecture decision. Not part of the Proposed deployment hypothesis.
+
+This is his framing:
+
+- Jan draws on his experience at Cognite building industrial digital twins,
+  where the focus is on honestly describing the as-is state plus planning new
+  builds and modifications.
+- He sees the Open Governance Lab work as the same pattern applied to
+  governance: a digital twin of the real world (laws, regulations, services,
+  budget, statistics) with simulations, projections, plans, what-ifs and
+  impact analysis, always with humans in the loop.
+- He references SimCity as the childhood intuition: the world as a system you
+  can perturb, not a static rulebook.
+- Jan read about the Habermas machine, which monitors people's preferences,
+  finds common ground and runs simulations on those convergences, so societies
+  get proactive help improving themselves while keeping humans in the loop.
+- Jan's principle from this: the Habermas-style deliberation layer must remain
+  legible. Every preference signal and every convergence proposal must be
+  visible and challengeable, because finding common ground can otherwise
+  become manufacturing consent. This extends the existing "open, loosely chained, non-black box" principle from law to deliberation. See [Principle: Openness as counterweight and risk](#principle-openness-as-counterweight-and-risk).
