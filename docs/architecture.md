@@ -53,8 +53,8 @@ Lag 4 and Lag 5 remain future work beyond the pilot in the proposal.
 
 - **Legal nodes:** law, chapter, section (`paragraf`), paragraph (`ledd` / `avsnitt`), condition, reference.
 - **Vedlegg A edges** (proposal appendix): `HJEMLER`, `HENVISER_TIL`, `TOLKER`, `FORARBEIDER_TIL`, `IMPLEMENTERER`, `ENDRER`, `OPPHEVER`.
-- **ELI:** required on every law node (from Lovdata `dd.eli`).
-- **Temporal fields:** `valid_from` / `valid_to` (proposal §3.4: *gyldig_fra* / *gyldig_til*) on nodes and edges—populated only from Lovdata metadata, otherwise `null`. Never invented.
+- **ELI:** required on every law node as canonical `https://lovdata.no/eli/…` (from Lovdata `dd.eli`).
+- **Temporal fields:** `valid_from` / `valid_to` (proposal §3.4: *gyldig_fra* / *gyldig_til*) on the **law** node only when unambiguous; `date_in_force_raw` keeps the verbatim header. Other nodes stay `null` unless a section-level amendment date is parsed. Never invent dates.
 - **Phase 1 scope:** structure, conditions, and references only. **No** policy interpretation. **No** optimization.
 
 ### Legal boundary
@@ -72,17 +72,18 @@ versioning, **Qdrant**), API/UI, and **SHACL** for quality assurance.
 **JSON** graphs (`schema.yaml`) as an offline, testable stepping stone.
 
 The following refinements improve on the proposal where Dec 18 measurements on
-real Lovdata / FDK / SSB data justify a sharper design. Full evidence:
-[tech-stack measurement canvas](https://cursor.com/canvas/store-4c5d35de-f35c-4a2e-ae56-7fcdce4f1547/0e84c371-55c6-4f2a-bfc8-45112d7883b2).
-Each change is framed as an **upgrade** of the charter path, not a retreat from it.
+real Lovdata / FDK / SSB data justify a sharper design. Each change is framed as
+an **upgrade** of the charter path, not a retreat from it.
 
 ### 1. Reference extraction — deterministic first, LLM where links are missing
 
 **Improvement:** make Lovdata’s own structured links and Norwegian citation
-grammar the primary extractor. The NLOD XML already carries **122,500+**
-structured links; across **754** laws only **~151** hard unlinked prose
-citations remain. That raises precision and replayability for Lag 1 far beyond
-a general NLP pass.
+grammar the primary extractor. Across laws **and** regulations the NLOD
+distributions carry **122,500+** structured links; the **laws** pack alone has
+**29,754** unique links. Across **754** laws, **~151** hard unlinked prose
+citations remain after grammar (that figure **excludes** the **~28,229**
+unlinked section mentions the citation grammar already resolves). That raises
+precision and replayability for Lag 1 far beyond a general NLP pass.
 
 **Local LLM retained** for the residual hard cases the grammar cannot close:
 EU/EEA links, anaphora, forarbeider, court decisions, and RAG over preparatory
@@ -93,21 +94,24 @@ tail.
 
 **Improvement:** use **PostgreSQL 17** as the bitemporal source of truth and
 **Oxigraph** as the RDF/SPARQL read projection, instead of **Apache AGE** as the
-query engine. On the real **~101k-node / ~202k-edge** graph, AGE was **3.4×–12.6×
-slower** on all six impact-query patterns and failed multi-relation openCypher
-shapes. Oxigraph speaks the same **RDF/SPARQL** stack as Digdir FDK and EUR-Lex,
-so Lag 1 joins cleanly to national and European linked-data consumers.
+query engine. A **preliminary** Dec 18 run on the real **~101k-node / ~202k-edge**
+graph found AGE **3.4×–12.6× slower** on six impact-query patterns and failing
+multi-relation openCypher shapes (result JSON exists; benchmark scripts are not
+yet in this repo — a reproducible suite lands in **Phase 1B**). Oxigraph speaks
+the same **RDF/SPARQL** stack as Digdir FDK and EUR-Lex, so Lag 1 joins cleanly
+to national and European linked-data consumers.
 
 ### 3. Temporal — dual-track bitemporal model
 
-**Improvement:** keep ELI at **100%** on law nodes; populate `gyldig_fra`
-(`valid_from`) from Lovdata `dateInForce` for **~93%** of laws and **~95%** of
-regulations, retaining raw header text when no ISO date exists (never invent).
-`gyldig_til` (`valid_to`) is **absent** from gjeldende packs — derive it from
-**daily snapshots** plus **Lovtidend** amendment archives rather than leaving
-temporal “what applied when?” incomplete. Transaction time + valid time remain
-the dual track the charter called for; the derivation path makes end-dates
-operational.
+**Improvement:** keep ELI at **100%** on law nodes (canonical
+`https://lovdata.no/eli/…`). Of **754** law headers: **516** are a pure single
+ISO `dateInForce`, **187** are multi-date or prose, **24** are non-ISO (e.g.
+“Kongen bestemmer”), and **24** are missing. Phase 1 stores the verbatim header
+as `date_in_force_raw` on the law node and sets ISO `valid_from` **only** for an
+unambiguous single date (never invent; never copy the law date onto later-added
+sections). `gyldig_til` (`valid_to`) is **absent** from gjeldende packs — derive
+it from **daily snapshots** plus **Lovtidend** amendment archives. Transaction
+time + valid time remain the dual track the charter called for.
 
 ### 4. Lag 2 — two-tier SSB linking
 
@@ -128,10 +132,11 @@ waiting for sparse publisher-supplied links.
 ### 6. Validation — fast Python gate + pyshacl at CI/publication
 
 **Improvement:** keep the in-parser **Python validator** (`schema.yaml`) for the
-tight parse loop (**754** laws in **~4.6 s**, catching all injected defects in
-the Dec 18 check) and add **pyshacl** as the CI / publication SHACL gate. Same
-charter quality bar; faster feedback during extract, stronger RDF conformance
-at publish time.
+tight parse loop (**754** laws in **~4.6 s**) and add **pyshacl** as the CI /
+publication SHACL gate. In the Dec 18 injection check, SHACL caught **2 of 3**
+injected defects (not all); the fast Python gate remains the parse-loop
+backstop. Same charter quality bar; faster feedback during extract, stronger RDF
+conformance at publish time.
 
 ### Unchanged pending experiments
 

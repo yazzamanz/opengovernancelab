@@ -68,8 +68,9 @@ def _nodes_by_type(graph: dict, node_type: str) -> list[dict]:
 
 def test_schema_loads_and_lists_vedlegg_a_edges():
     schema = load_schema()
-    assert schema["version"] == "1.1.0"
+    assert schema["version"] == "1.2.0"
     assert "eli" in schema["node_types"]["law"]["required"]
+    assert "date_in_force_raw" in schema["node_types"]["law"]["optional"]
     for edge in (
         "HJEMLER",
         "HENVISER_TIL",
@@ -90,26 +91,27 @@ def test_synthetic_structure_extraction(synthetic_graph: dict):
 
     assert len(laws) == 1
     assert laws[0]["lov_id"] == "2011-06-24-30"
-    assert laws[0]["eli"] == "/eli/lov/2011/06/24/30"
+    assert laws[0]["eli"] == "https://lovdata.no/eli/lov/2011/06/24/30"
     assert {c["number"] for c in chapters} >= {"1", "2", "3"}
     assert {"1-1", "1-2", "2-1", "2-2", "3-1", "3-2", "3-7"} <= {s["number"] for s in sections}
     assert len(paragraphs) >= 8
 
 
 def test_nlod_eli_and_validity_from_header(nlod_graph: dict):
-    """ELI required; valid_from from earliest dateInForce; valid_to null if absent."""
+    """Canonical ELI; multi-date header keeps raw and leaves valid_from null."""
     law = _nodes_by_type(nlod_graph, "law")[0]
-    assert law["eli"] == "/eli/lov/2011/06/24/30"
-    # Fixture: 2012-01-01, 2012-07-01, 2014-04-01, 2016-01-01 → earliest
-    assert law["valid_from"] == "2012-01-01"
+    assert law["eli"] == "https://lovdata.no/eli/lov/2011/06/24/30"
+    # Fixture: 2012-01-01, 2012-07-01, 2014-04-01, 2016-01-01 → not a single ISO
+    assert law["valid_from"] is None
     assert law["valid_to"] is None
+    assert "2012-01-01" in law["date_in_force_raw"]
+    # Law-level date must not be stamped onto sections/edges
     for node in nlod_graph["nodes"]:
-        assert "valid_from" in node and "valid_to" in node
-        assert node["valid_from"] == "2012-01-01"
-        assert node["valid_to"] is None
+        if node["type"] == "law":
+            continue
+        assert node.get("valid_from") in (None, ) or "valid_from" not in node
     for edge in nlod_graph["edges"]:
-        assert edge["valid_from"] == "2012-01-01"
-        assert edge["valid_to"] is None
+        assert edge.get("valid_from") in (None, ) or "valid_from" not in edge
 
 
 def test_law_missing_eli_rejected():
@@ -121,6 +123,24 @@ def test_law_missing_eli_rejected():
     }
     errors = validate_graph(graph, schema)
     assert any("missing required field: eli" in e for e in errors)
+
+
+def test_relative_eli_rejected_by_validator():
+    schema = load_schema()
+    graph = {
+        "meta": {"schema_version": schema["version"], "source": "t", "agent": "t"},
+        "nodes": [
+            {
+                "id": "law:1",
+                "type": "law",
+                "title": "Lov",
+                "eli": "/eli/lov/2011/06/24/30",
+            }
+        ],
+        "edges": [],
+    }
+    errors = validate_graph(graph, schema)
+    assert any("eli must be an ELI path/URL" in e or "eli must be" in e for e in errors)
 
 
 def test_nlod_real_excerpt_counts(nlod_graph: dict):
@@ -235,7 +255,12 @@ def test_negative_schema_reversed_contains():
     graph = {
         "meta": {"schema_version": schema["version"], "source": "t", "agent": "t"},
         "nodes": [
-            {"id": "law:1", "type": "law", "title": "Lov", "eli": "/eli/lov/2000/01/01/1"},
+            {
+                "id": "law:1",
+                "type": "law",
+                "title": "Lov",
+                "eli": "https://lovdata.no/eli/lov/2000/01/01/1",
+            },
             {
                 "id": "chapter:1:1",
                 "type": "chapter",
@@ -262,8 +287,18 @@ def test_negative_schema_duplicate_ids_and_dangling_parent():
     graph = {
         "meta": {"schema_version": schema["version"], "source": "t", "agent": "t"},
         "nodes": [
-            {"id": "law:1", "type": "law", "title": "Lov", "eli": "/eli/lov/2000/01/01/1"},
-            {"id": "law:1", "type": "law", "title": "Dup", "eli": "/eli/lov/2000/01/01/1"},
+            {
+                "id": "law:1",
+                "type": "law",
+                "title": "Lov",
+                "eli": "https://lovdata.no/eli/lov/2000/01/01/1",
+            },
+            {
+                "id": "law:1",
+                "type": "law",
+                "title": "Dup",
+                "eli": "https://lovdata.no/eli/lov/2000/01/01/1",
+            },
             {
                 "id": "section:1:1",
                 "type": "section",
@@ -289,7 +324,12 @@ def test_negative_unknown_edge_type_no_hardcoded_fallback():
     graph = {
         "meta": {"schema_version": schema["version"], "source": "t", "agent": "t"},
         "nodes": [
-            {"id": "law:1", "type": "law", "title": "Lov", "eli": "/eli/lov/2000/01/01/1"}
+            {
+                "id": "law:1",
+                "type": "law",
+                "title": "Lov",
+                "eli": "https://lovdata.no/eli/lov/2000/01/01/1",
+            }
         ],
         "edges": [{"id": "e1", "type": "NOT_A_REAL_EDGE", "from": "law:1", "to": "law:1"}],
     }
@@ -306,7 +346,7 @@ def test_negative_invented_validity_date_rejected():
                 "id": "law:1",
                 "type": "law",
                 "title": "Lov",
-                "eli": "/eli/lov/2000/01/01/1",
+                "eli": "https://lovdata.no/eli/lov/2000/01/01/1",
                 "valid_from": "not-a-date",
             }
         ],

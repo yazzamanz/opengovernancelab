@@ -15,14 +15,17 @@ from .errors import InputError
 from .validate import assert_valid, load_schema
 
 AGENT_NAME = "law_graph_agent"
-SCHEMA_VERSION = "1.1.0"
+SCHEMA_VERSION = "1.2.0"
 ISO_DATE_RE = re.compile(r"\b(\d{4}-\d{2}-\d{2})\b")
+ELI_HOST = "https://lovdata.no"
 
 LETTER = r"A-Za-zÆØÅæøå"
 # Letter suffix must not continue into a longer word (prevents § 5-6lov → 5-6l).
 LETTER_BOUND = rf"(?![A-Za-zÆØÅæøå])"
-# Spaced bokstav must not start a hyphenated word ("e-pengeforetak", "a-c").
+# Spaced bokstav must not start a hyphenated word ("e-pengeforetak") or letter range ("a-c").
 SPACED_LETTER_BOUND = rf"(?![A-Za-zÆØÅæøå\-])"
+# En/em dash used as range separators in Lovdata prose.
+DASH_RANGE = r"[–—−]"
 
 CHAPTER_RE = re.compile(
     rf"^\s*Kapittel\s+(\d+[{LETTER}]?)\.\s*(.+?)\s*$",
@@ -39,11 +42,11 @@ MONTH_NAME_RE = (
 SECTION_CORE = (
     rf"(?:"
     # 2 A-1 / 2A-1 / 4A-2 (letter in chapter position)
-    rf"\d+\s*[{LETTER}]-\d+(?:[{LETTER}]{LETTER_BOUND})?"
-    # 3-2a / 5-6 (optional bound letter after section number)
-    rf"|\d+(?:[{LETTER}]{LETTER_BOUND})?-\d+(?:[{LETTER}]{LETTER_BOUND})?"
-    # 19 / 3a
-    rf"|\d+(?:[{LETTER}]{LETTER_BOUND})?"
+    rf"\d+\s*[{LETTER}]-\d+(?:[{LETTER}]{{1,2}}{LETTER_BOUND})?"
+    # 3-2a / 5-6 / 17aa (optional 1–2 bound letters after section number)
+    rf"|\d+(?:[{LETTER}]{{1,2}}{LETTER_BOUND})?-\d+(?:[{LETTER}]{{1,2}}{LETTER_BOUND})?"
+    # 19 / 3a / 17aa
+    rf"|\d+(?:[{LETTER}]{{1,2}}{LETTER_BOUND})?"
     rf")"
 )
 # Spaced bokstav: allow a–h/j–z ("§ 55 f") but NOT spaced "i" (preposition "i loven").
@@ -85,7 +88,7 @@ NAMED_LAW_RE = re.compile(
     rf"(?P<label>"
     rf"lov\s+om\s+[^,.;(]+?|"
     rf"forskrift\s+om\s+[^,.;(]+?|"
-    rf"[A-Za-zÆØÅæøå][A-Za-zÆØÅæøå\-]*(?:loven|forskriften)"
+    rf"[A-Za-zÆØÅæøå][A-Za-zÆØÅæøå\-]*(?:loven|lova|forskriften|forskrifta)"
     rf")"
     rf"(?:\s*§+\s*(?P<section>{SECTION_BODY}))?",
     re.IGNORECASE | re.UNICODE,
@@ -131,8 +134,21 @@ _JUNK_OM_TAILS = frozenset(
     }
 )
 # Start of an authorization phrase; body runs to the clause end (see _hjemmel_clause_body).
+# Exclude "uten hjemmel" and compound "registerhjemmel".
 HJEMMEL_START_RE = re.compile(
-    r"(?<!uten )\bhjemmel(?:en)?\s+i\b\s*",
+    r"(?<!uten )(?<!register)\bhjemmel(?:en)?\s+i\b\s*",
+    re.IGNORECASE | re.UNICODE,
+)
+# Soft stop words that end a hjemmel object (clause overrun guard).
+_HJEMMEL_STOP_WORD_RE = re.compile(
+    r"\b(?:"
+    r"etter|jf\.?|jfr\.?|som\s+oppheves|kan\s+p[åa]klages|"
+    r"dersom|med\s+mindre|artikkel"
+    r")\b",
+    re.IGNORECASE | re.UNICODE,
+)
+_GENERIC_HJEMMEL_OBJECT_RE = re.compile(
+    r"^(?:denne\s+lov(?:en)?|loven|en\s+bevilgning)\b",
     re.IGNORECASE | re.UNICODE,
 )
 # Ordinal ledd / punktum / bokstav qualifiers that interrupt § lists.
@@ -331,6 +347,22 @@ def _iter_oppheves_bodies(text: str) -> list[str]:
     return unique
 
 
+def _trim_repealed_act_part(part: str) -> str:
+    """Drop glue / Instruks tails that must not ride on a lov OPPHEVER target."""
+    part = _norm_space(part).rstrip(" .,;")
+    part = re.sub(
+        r"\s+\b(?:fra\s+samme\s+tid|trår\s+i\s+kraft|gjelder\s+fra)\b.*$",
+        "",
+        part,
+        flags=re.IGNORECASE,
+    ).strip()
+    # Do not merge a following "Instruks …" into a repealed lov target.
+    part = re.split(r"\s+\bInstruks\b", part, maxsplit=1, flags=re.IGNORECASE)[0].strip()
+    # Drop trailing "og" / "samt" glue (including after Instruks cut).
+    part = re.sub(r"\s+\b(?:og|samt)\b\s*$", "", part, flags=re.IGNORECASE).strip()
+    return part.rstrip(" .,;")
+
+
 def _split_repealed_acts(body: str) -> list[str]:
     """Split a repeal clause that lists several dated lov/forskrift acts."""
     text = _norm_space(body)
@@ -338,47 +370,71 @@ def _split_repealed_acts(body: str) -> list[str]:
         return []
     starts = [m.start() for m in REPEALED_ACT_START_RE.finditer(text)]
     if len(starts) <= 1:
-        return [text]
+        trimmed = _trim_repealed_act_part(text)
+        return [trimmed] if trimmed else [text]
     parts: list[str] = []
     for i, start in enumerate(starts):
         end = starts[i + 1] if i + 1 < len(starts) else len(text)
-        part = _norm_space(text[start:end]).rstrip(" .,;")
-        # Drop trailing "og" / "samt" glue between acts.
-        part = re.sub(r"\s+\b(?:og|samt)\b\s*$", "", part, flags=re.IGNORECASE).strip()
-        part = part.rstrip(" .,;")
-        # Drop trailing instructional fragments accidentally glued on.
-        part = re.sub(
-            r"\s+\b(?:fra\s+samme\s+tid|trår\s+i\s+kraft|gjelder\s+fra)\b.*$",
-            "",
-            part,
-            flags=re.IGNORECASE,
-        ).strip()
+        part = _trim_repealed_act_part(text[start:end])
         if part and re.search(r"\d{4}|\bnr\.?\s*\d+", part, re.I):
             parts.append(part)
     return parts or [text]
 
 
 def _hjemmel_clause_body(text: str, start: int) -> str:
-    """Return the hjemmel object clause starting at ``start`` (after 'hjemmel i')."""
+    """Return the hjemmel object clause starting at ``start`` (after 'hjemmel i').
+
+    Stops at sentence/bullet boundaries and at soft stop words (etter, jf.,
+    dersom, artikkel, …) so the object does not overrun into the next clause.
+    """
     rest = text[start:]
     index = 0
     while index < len(rest):
         char = rest[index]
-        if char == ";":
+        if char in ";\n•":
             break
+        # Bullet-like " - " / " – " at a boundary
+        if char in "-–—" and (index == 0 or rest[index - 1].isspace()):
+            nxt = rest[index + 1 : index + 2]
+            if not nxt or nxt.isspace():
+                break
         if char == ".":
             if _period_is_date_or_abbr(rest, index):
                 index += 1
                 continue
             break
+        stop = _HJEMMEL_STOP_WORD_RE.match(rest, index)
+        if stop and (index == 0 or rest[index - 1].isspace() or rest[index - 1] in ",;"):
+            break
         index += 1
     return _norm_space(rest[:index])
+
+
+def _is_generic_hjemmel_object(body: str) -> bool:
+    """True for vacuous objects like 'denne lov', 'loven', 'en bevilgning'."""
+    return bool(_GENERIC_HJEMMEL_OBJECT_RE.match(_norm_space(body)))
+
+
+def _expand_section_range_pair(left: str, right: str) -> list[str]:
+    """Expand plain or chapter-dashed ranges; return [left, right] when not expandable."""
+    if re.fullmatch(r"\d+", left) and re.fullmatch(r"\d+", right):
+        lo, hi = int(left), int(right)
+        if 0 < hi - lo <= 80:
+            return [str(value) for value in range(lo, hi + 1)]
+    left_m = re.fullmatch(r"(\d+)-(\d+)", left)
+    right_m = re.fullmatch(r"(\d+)-(\d+)", right)
+    if left_m and right_m and left_m.group(1) == right_m.group(1):
+        lo, hi = int(left_m.group(2)), int(right_m.group(2))
+        if 0 <= hi - lo <= 80:
+            chap = left_m.group(1)
+            return [f"{chap}-{value}" for value in range(lo, hi + 1)]
+    return [left, right]
 
 
 def _section_numbers_in_hjemmel_body(body: str) -> list[str]:
     """Extract § numbers from a hjemmel clause, tolerating ledd qualifiers and ranges."""
     text = _norm_space(body)
-    if not text:
+    if not text or _is_generic_hjemmel_object(text):
         return []
     # Strip ledd/punktum/bokstav qualifiers so list splitters see bare numbers.
     cleaned = _LEDD_QUAL_RE.sub(" ", text)
@@ -392,32 +448,26 @@ def _section_numbers_in_hjemmel_body(body: str) -> list[str]:
         seen.add(num)
         numbers.append(num)
 
-    # Explicit "N til M" / "N-M til N-K" ranges before generic scans.
+    # Explicit "N til M" / en-dash / "N-M til N-K" ranges before generic scans.
+    range_sep = rf"(?:\s+til\s+|\s*{DASH_RANGE}\s*)"
     for match in re.finditer(
-        rf"(§(?:\s*§)?\s*)?({SECTION_CORE})\s+til\s+(§(?:\s*§)?\s*)?({SECTION_CORE})",
+        rf"(§(?:\s*§)?\s*)?({SECTION_CORE}){range_sep}(§(?:\s*§)?\s*)?({SECTION_CORE})",
         cleaned,
         re.IGNORECASE | re.UNICODE,
     ):
         left = _normalize_section_body(match.group(2))
         right = _normalize_section_body(match.group(4))
-        if re.fullmatch(r"\d+", left) and re.fullmatch(r"\d+", right):
-            lo, hi = int(left), int(right)
-            if 0 < hi - lo <= 80:
-                for value in range(lo, hi + 1):
-                    _add(str(value))
-                continue
-        # Dashed chapter ranges: 17-1 til 17-13
-        left_m = re.fullmatch(r"(\d+)-(\d+)", left)
-        right_m = re.fullmatch(r"(\d+)-(\d+)", right)
-        if left_m and right_m and left_m.group(1) == right_m.group(1):
-            lo, hi = int(left_m.group(2)), int(right_m.group(2))
-            if 0 <= hi - lo <= 80:
-                chap = left_m.group(1)
-                for value in range(lo, hi + 1):
-                    _add(f"{chap}-{value}")
-                continue
-        _add(left)
-        _add(right)
+        for num in _expand_section_range_pair(left, right):
+            _add(num)
+
+    # "paragrafene 4 eller 6" / "paragrafene 4 og 6" without § marks.
+    for match in re.finditer(
+        rf"\bparagrafene\s+({SECTION_CORE})(?:\s*(?:,|/|\bog\b|\beller\b)\s*({SECTION_CORE}))+",
+        cleaned,
+        re.IGNORECASE | re.UNICODE,
+    ):
+        for part in re.findall(rf"({SECTION_CORE})", match.group(0), re.UNICODE):
+            _add(_normalize_section_body(part))
 
     # All remaining § tokens (incl. spaced §§).
     for match in re.finditer(
@@ -442,7 +492,11 @@ def _citation_names_foreign_law(citation: str) -> bool:
     text = _norm_space(citation)
     if not text:
         return False
-    if re.search(r"[A-Za-zÆØÅæøå][A-Za-zÆØÅæøå\-]*(?:loven|forskriften)\b", text, re.I):
+    if re.search(
+        r"[A-Za-zÆØÅæøå][A-Za-zÆØÅæøå\-]*(?:loven|lova|forskriften|forskrifta)\b",
+        text,
+        re.I,
+    ):
         return True
     if re.match(r"(?:lov|forskrift)\s+om\b", text, re.I):
         return True
@@ -699,71 +753,71 @@ def _eli_from_lov_id(lov_id: str) -> str | None:
     return f"/eli/lov/{y}/{m}/{d}/{int(n)}"
 
 
+def _canonical_eli(path_or_url: str) -> str:
+    """Normalize any ELI string to ``https://lovdata.no/eli/…`` using the path."""
+    text = _norm_space(path_or_url)
+    if "/eli/" not in text:
+        raise InputError(f"ELI missing /eli/ path: {path_or_url!r}")
+    path = text[text.index("/eli/") :]
+    path = path.split("?")[0].split("#")[0].rstrip("/")
+    return f"{ELI_HOST}{path}"
+
+
 def _detect_eli(soup: BeautifulSoup, *, lov_id: str) -> str:
-    """ELI from Lovdata ``dd.eli`` (required on every law node)."""
+    """Canonical ELI from Lovdata ``dd.eli`` (required on every law node)."""
     dd = soup.select_one("dd.eli")
     if dd:
         text = _text_of(dd)
-        if text:
-            # Prefer path form; strip host if a full URL was pasted.
-            if "/eli/" in text:
-                return text[text.index("/eli/") :]
-            return text
+        if text and "/eli/" in text:
+            return _canonical_eli(text)
     for anchor in soup.find_all("a", href=True):
         href = anchor["href"]
         if "/eli/" in href:
-            return href[href.index("/eli/") :]
+            return _canonical_eli(href)
         label = _text_of(anchor)
         if label and "/eli/" in label:
-            return label[label.index("/eli/") :]
+            return _canonical_eli(label)
     derived = _eli_from_lov_id(lov_id)
     if derived:
-        return derived
+        return _canonical_eli(derived)
     raise InputError(f"law node missing ELI (no dd.eli / eli link for lov_id={lov_id!r})")
 
 
-def _earliest_iso_date(text: str | None) -> str | None:
-    """Return the earliest YYYY-MM-DD found in text, or None (never invent)."""
+def _unambiguous_single_iso_date(text: str | None) -> str | None:
+    """Return YYYY-MM-DD only when the whole field is exactly one ISO date."""
     if not text:
         return None
-    dates = ISO_DATE_RE.findall(text)
-    return min(dates) if dates else None
+    stripped = _norm_space(text).rstrip(" .;")
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", stripped):
+        return stripped
+    return None
 
 
-def _detect_document_validity(soup: BeautifulSoup) -> tuple[str | None, str | None]:
-    """Map Lovdata in-force / repeal metadata to valid_from / valid_to.
+def _detect_document_validity(
+    soup: BeautifulSoup,
+) -> tuple[str | None, str | None, str | None]:
+    """Map Lovdata in-force / repeal metadata to valid_from / valid_to / raw.
 
-    - valid_from ← earliest date in ``dd.dateInForce`` (I kraft fra)
-    - valid_to ← only when an explicit end/repeal date field exists (none in
-      gjeldende-lover headers today → null). Never invent dates.
+    - ``date_in_force_raw`` ← verbatim ``dd.dateInForce`` text (never dropped)
+    - ``valid_from`` ← ISO only when that field is an unambiguous single date
+    - ``valid_to`` ← only when an explicit end/repeal date field exists
+    Multi-date and prose values keep raw text and leave ``valid_from`` null.
+    Never invent dates.
     """
     date_in_force = soup.select_one("dd.dateInForce")
-    valid_from = _earliest_iso_date(_text_of(date_in_force) if date_in_force else None)
+    raw = _text_of(date_in_force) if date_in_force else None
+    raw = raw or None
+    valid_from = _unambiguous_single_iso_date(raw)
     valid_to: str | None = None
     # Reserved for future NLOD fields (e.g. ceased/repealed-to). Do not use
     # lastChangeInForce — that is the date of the latest amendment, not expiry.
     for sel in ("dd.dateTo", "dd.ceased", "dd.repealedTo", "dd.inForceTo"):
         dd = soup.select_one(sel)
         if dd:
-            valid_to = _earliest_iso_date(_text_of(dd))
+            valid_to = _unambiguous_single_iso_date(_text_of(dd))
             if valid_to:
                 break
-    return valid_from, valid_to
-
-
-def _stamp_validity(
-    builder: GraphBuilder,
-    *,
-    valid_from: str | None,
-    valid_to: str | None,
-) -> None:
-    """Attach document-level temporal fields to every node and edge (null if unknown)."""
-    for node in builder.nodes:
-        node["valid_from"] = valid_from
-        node["valid_to"] = valid_to
-    for edge in builder.edges:
-        edge["valid_from"] = valid_from
-        edge["valid_to"] = valid_to
+    return valid_from, valid_to, raw
 
 
 def _chapter_context(article: Tag, lov_id: str) -> tuple[str, str, str]:
@@ -1340,10 +1394,54 @@ def _extract_structure_refs(
             hjemmel_scan_texts.append(joined)
 
     seen_hjemmel_bodies: set[str] = set()
+    # Dedupe HJEMLER on (source, href) — same Lovdata target once per section.
+    seen_hjemmel_keys: set[tuple[str, ...]] = set()
+
+    def _hjemmel_href_key(href: str | None) -> str | None:
+        if not href:
+            return None
+        # Collapse ledd/setning/bokstav fragments to the § (or law) target.
+        return re.sub(
+            r"/(?:ledd|setning|bokstav|nummer)/[^/\s]*",
+            "",
+            href,
+            flags=re.IGNORECASE,
+        )
+
+    def _emit_hjemler(
+        citation: str,
+        *,
+        href: str | None = None,
+        target_section: str | None = None,
+        target_law: str | None = None,
+    ) -> None:
+        href_key = _hjemmel_href_key(href)
+        candidates: list[tuple[str, ...]] = []
+        if href_key:
+            candidates.append((source_id, "href", href_key))
+        if target_section:
+            candidates.append(
+                (source_id, "sec", str(target_law or ""), str(target_section).lower())
+            )
+        candidates.append((source_id, "cit", citation.lower()))
+        if any(key in seen_hjemmel_keys for key in candidates):
+            return
+        for key in candidates:
+            seen_hjemmel_keys.add(key)
+        link_ref(
+            citation,
+            "HJEMLER",
+            href=href,
+            target_section=target_section,
+            target_law=target_law,
+            evidence="hjemmel i",
+            require_concrete=True,
+        )
+
     for text in hjemmel_scan_texts:
         for start_match in HJEMMEL_START_RE.finditer(text):
             body = _hjemmel_clause_body(text, start_match.end())
-            if not body:
+            if not body or _is_generic_hjemmel_object(body):
                 continue
             # Prefer the longest clause when both a fragment and a joined scan match.
             body_key = body.lower()
@@ -1358,14 +1456,30 @@ def _extract_structure_refs(
             sections = _section_numbers_in_hjemmel_body(body)
             # Kapittel targets: "arkivlova kapittel 2" / "kapittel 2"
             for kap in re.finditer(
-                rf"\bkapittel\s+(\d+[{LETTER}]?)\b", body, re.IGNORECASE | re.UNICODE
+                rf"(?:([A-Za-zÆØÅæøå][A-Za-zÆØÅæøå\-]*(?:loven|lova|forskriften|forskrifta))\s+)?"
+                rf"kapittel\s+(\d+[{LETTER}]?)\b",
+                body,
+                re.IGNORECASE | re.UNICODE,
             ):
-                link_ref(
-                    f"kapittel {kap.group(1)}",
-                    "HJEMLER",
-                    href=href or _anchor_href_for_section(kap.group(1)),
-                    evidence="hjemmel i",
-                    require_concrete=True,
+                law_label = kap.group(1)
+                kap_num = kap.group(2)
+                citation = (
+                    f"{law_label} kapittel {kap_num}"
+                    if law_label
+                    else f"kapittel {kap_num}"
+                )
+                matched_href = href
+                if law_label:
+                    for anchor in anchor_list:
+                        a_label = _text_of(anchor)
+                        if a_label and law_label.lower()[:20] in a_label.lower():
+                            matched_href = anchor.get("href")
+                            break
+                _emit_hjemler(
+                    citation,
+                    href=matched_href,
+                    target_law=_href_law_id(matched_href)
+                    or ("other:named" if law_label else None),
                 )
             # Dated statute: "lov 10. desember 1948 nr. 3"
             for dated in re.finditer(
@@ -1384,17 +1498,14 @@ def _extract_structure_refs(
                         ):
                             matched_href = anchor.get("href")
                             break
-                link_ref(
+                _emit_hjemler(
                     dated_body,
-                    "HJEMLER",
                     href=matched_href,
                     target_law=_href_law_id(matched_href),
-                    evidence="hjemmel i",
-                    require_concrete=True,
                 )
             foreign_clause = _citation_names_foreign_law(body) or bool(
                 re.search(
-                    rf"§[^.;]{{0,40}}?\bi\s+(?:lov|forskrift|[A-Za-zÆØÅæøå\-]+(?:loven|forskriften))\b",
+                    rf"§[^.;]{{0,40}}?\bi\s+(?:lov|forskrift|[A-Za-zÆØÅæøå\-]+(?:loven|lova|forskriften|forskrifta))\b",
                     body,
                     re.IGNORECASE | re.UNICODE,
                 )
@@ -1422,25 +1533,21 @@ def _extract_structure_refs(
                         not target_law or target_law == builder.lov_id
                     ):
                         target_law = "other:named"
-                    link_ref(
+                    _emit_hjemler(
                         f"§ {section}",
-                        "HJEMLER",
                         href=matched_href,
                         target_section=section,
                         target_law=target_law,
-                        evidence="hjemmel i",
-                        require_concrete=True,
                     )
             # Named-law targets inside the clause (incl. "lov om … § N").
             for named in NAMED_LAW_RE.finditer(body):
                 label = _norm_space(named.group("label"))
-                if _is_junk_named_law(label):
+                if _is_junk_named_law(label) or _is_generic_hjemmel_object(label):
                     continue
                 raw_section = named.group("section")
                 named_section = (
                     _parse_section_number(f"§ {raw_section}") if raw_section else None
                 )
-                # Expand sections already listed after this name via _section_numbers…
                 citation = label if not named_section else f"{label} § {named_section}"
                 matched_href = href
                 if named_section:
@@ -1453,25 +1560,19 @@ def _extract_structure_refs(
                         ):
                             matched_href = anchor.get("href")
                             break
-                link_ref(
+                _emit_hjemler(
                     citation,
-                    "HJEMLER",
                     href=matched_href,
                     target_section=named_section,
                     target_law=_href_law_id(matched_href) or "other:named",
-                    evidence="hjemmel i",
-                    require_concrete=True,
                 )
             # Path-style lov/… inside the clause
             if href and not sections:
-                link_ref(
+                _emit_hjemler(
                     body,
-                    "HJEMLER",
                     href=href,
                     target_section=_section_from_href(href),
                     target_law=_href_law_id(href),
-                    evidence="hjemmel i",
-                    require_concrete=True,
                 )
 
     seen_opphever: set[str] = set()
@@ -1987,7 +2088,7 @@ def parse_law_html(
     title = _detect_title(soup)
     lov_id = _detect_lov_id(soup, source_hint=source)
     eli = _detect_eli(soup, lov_id=lov_id)
-    valid_from, valid_to = _detect_document_validity(soup)
+    valid_from, valid_to, date_in_force_raw = _detect_document_validity(soup)
     law_node_id = f"law:{lov_id}"
     builder = GraphBuilder(lov_id=lov_id)
     law_node: dict[str, Any] = {
@@ -2000,6 +2101,8 @@ def parse_law_html(
         "valid_from": valid_from,
         "valid_to": valid_to,
     }
+    if date_in_force_raw is not None:
+        law_node["date_in_force_raw"] = date_in_force_raw
     short = _detect_short_title(soup)
     if short:
         law_node["short_title"] = short
@@ -2011,7 +2114,8 @@ def parse_law_html(
 
     _ingest_metadata_edges(builder, soup, law_node_id)
     builder.resolve_references()
-    _stamp_validity(builder, valid_from=valid_from, valid_to=valid_to)
+    # valid_from/valid_to stay on the law node only (never copy dateInForce onto
+    # later-added sections/edges). Section-level amendment dates are future work.
 
     section_count = sum(1 for n in builder.nodes if n["type"] == "section")
     if section_count == 0:

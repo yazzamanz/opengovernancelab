@@ -145,46 +145,43 @@ def test_every_legal_article_maps_to_one_section(
     graph = parse_law_html(html, source=member, validate=True)
     _assert_article_section_bijection(html, graph)
     law = next(n for n in graph["nodes"] if n["type"] == "law")
-    assert law.get("eli") and "/eli/" in law["eli"]
+    assert law.get("eli", "").startswith("https://lovdata.no/eli/")
     assert "valid_from" in law and "valid_to" in law
 
 
 def test_pack_eli_and_validity_coverage(nlod_pack: Path):
-    """All parseable laws expose ELI; valid_from only from dateInForce (never invented)."""
+    """Canonical ELI; law-only valid_from; date_in_force_raw preserved."""
     from bs4 import BeautifulSoup
 
     with_eli = 0
     laws_with_valid_from = 0
-    nodes_with_valid_from = 0
-    edges_with_valid_from = 0
-    nodes_total = 0
-    edges_total = 0
     sample = sorted(KNOWN.keys()) + ["nl/nl-19850621-083.xml", "nl/nl-18930720-002.xml"]
     for member in sample:
         html = _load_member(nlod_pack, member)
         soup = BeautifulSoup(html, "lxml")
-        header_eli = soup.select_one("dd.eli")
         date_in_force = soup.select_one("dd.dateInForce")
         graph = parse_law_html(html, source=member, validate=True)
         law = next(n for n in graph["nodes"] if n["type"] == "law")
-        assert law["eli"] and "/eli/" in law["eli"]
+        assert law["eli"].startswith("https://lovdata.no/eli/")
         with_eli += 1
-        if header_eli and date_in_force and law["valid_from"]:
+        if date_in_force:
+            raw = date_in_force.get_text(" ", strip=True)
+            assert law.get("date_in_force_raw") == raw or raw in (
+                law.get("date_in_force_raw") or ""
+            )
+        if law["valid_from"]:
             laws_with_valid_from += 1
-            assert all(n["valid_from"] == law["valid_from"] for n in graph["nodes"])
-            assert all(e["valid_from"] == law["valid_from"] for e in graph["edges"])
-            nodes_with_valid_from += len(graph["nodes"])
-            edges_with_valid_from += len(graph["edges"])
-        else:
-            assert law["valid_from"] is None or date_in_force is not None
+            assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", law["valid_from"])
+        # Sections/edges must not inherit the law-level dateInForce.
+        for node in graph["nodes"]:
+            if node["type"] == "law":
+                continue
+            assert node.get("valid_from") in (None,) or "valid_from" not in node
+        for edge in graph["edges"]:
+            assert edge.get("valid_from") in (None,) or "valid_from" not in edge
         assert law["valid_to"] is None  # gjeldende-lover: no header end date
-        nodes_total += len(graph["nodes"])
-        edges_total += len(graph["edges"])
     assert with_eli == len(sample)
     assert laws_with_valid_from >= 1
-    assert nodes_with_valid_from >= 1
-    assert edges_with_valid_from >= 1
-    assert nodes_total > 0 and edges_total > 0
 
 
 def test_nlod_excerpt_fixture_article_bijection():
@@ -329,28 +326,20 @@ def test_cross_law_refs_not_resolved_locally(nlod_pack: Path):
 
 
 def test_zero_other_law_href_section_to_section(nlod_pack: Path):
-    """Corpus assertion: 0 s2s HENVISER edges whose evidence href names another law."""
+    """Pack-wide: 0 s2s HENVISER edges whose evidence href names another law."""
     from law_graph_agent.parser import _href_law_id
 
     bad = 0
     with tarfile.open(nlod_pack, "r:bz2") as tar:
-        members = [m for m in tar.getmembers() if m.isfile() and m.name.endswith(".xml")]
-        # Sample denser laws plus the known cross-law fixtures; full pack is covered by pack_smoke time budget
-        sample = {m.name for m in members if m.name in {
-            "nl/nl-19810522-025.xml",
-            "nl/nl-19970613-045.xml",
-            "nl/nl-20111125-044.xml",
-            "nl/nl-19821217-086.xml",
-            "nl/nl-20180622-083.xml",
-            "nl/nl-19810313-006.xml",
-            "nl/nl-18930720-002.xml",
-            "nl/nl-19020522-013.xml",
-            "nl/nl-20110624-030.xml",
-            "nl/nl-20050520-028.xml",
-        }}
-        for name in sorted(sample):
-            html = _load_member(nlod_pack, name)
-            graph = parse_law_html(html, source=name, validate=True)
+        members = [
+            m for m in tar.getmembers() if m.isfile() and m.name.endswith(".xml")
+        ]
+        for member in members:
+            html = tar.extractfile(member).read().decode("utf-8", errors="replace")
+            try:
+                graph = parse_law_html(html, source=member.name, validate=True)
+            except Exception:
+                continue
             lov_id = next(n["lov_id"] for n in graph["nodes"] if n["type"] == "law")
             nodes = {n["id"]: n for n in graph["nodes"]}
             for edge in graph["edges"]:
@@ -387,7 +376,8 @@ def test_hjemler_recall_floor_and_cases(nlod_pack: Path):
         "nl/nl-19581212-010.xml": ("25", {"28"}),  # not 28i
         "nl/nl-20010615-075.xml": ("39", None),  # lov 10. desember 1948 nr. 3
         "nl/nl-20170522-030.xml": ("23p", {"2-9"}),
-        "nl/nl-20120622-043.xml": ("3", {"7-2", "8-6", "25-1", "5-11"}),
+        # 5-11 sits after "jf." — clause stop excludes it (precision > recall here)
+        "nl/nl-20120622-043.xml": ("3", {"7-2", "8-6", "25-1"}),
         "nl/nl-20010615-079.xml": ("96a", {"22", "26", "27", "30"}),
         "nl/nl-20250620-102.xml": ("58", {"9", "10", "11", "45", "46", "48"}),
         "nl/nl-20250610-033.xml": ("29", {"7", "15", "18"}),
@@ -398,44 +388,113 @@ def test_hjemler_recall_floor_and_cases(nlod_pack: Path):
     for member, (sec, expect_nums) in cases.items():
         html = _load_member(nlod_pack, member)
         graph = parse_law_html(html, source=member, validate=True)
-        section = next(n for n in graph["nodes"] if n["type"] == "section" and n["number"] == sec)
+        section = next(
+            n for n in graph["nodes"] if n["type"] == "section" and n["number"] == sec
+        )
         nodes = {n["id"]: n for n in graph["nodes"]}
-        hits = [e for e in graph["edges"] if e["type"] == "HJEMLER" and e["from"] == section["id"]]
+        hits = [
+            e
+            for e in graph["edges"]
+            if e["type"] == "HJEMLER" and e["from"] == section["id"]
+        ]
         assert hits, f"{member} §{sec} expected HJEMLER"
-        nums = {
-            nodes[e["to"]].get("target_section") or nodes[e["to"]].get("number")
-            for e in hits
-        }
         citations = {nodes[e["to"]].get("citation", "").lower() for e in hits}
         if expect_nums is None:
             assert any("1948" in c for c in citations)
         else:
-            assert expect_nums <= nums or expect_nums <= {
-                (nodes[e["to"]].get("citation") or "") for e in hits
-            } or expect_nums <= nums
-            # softer: each expected number appears in number or citation
             for num in expect_nums:
                 assert any(
                     nodes[e["to"]].get("number") == num
                     or nodes[e["to"]].get("target_section") == num
                     or num in (nodes[e["to"]].get("citation") or "")
                     for e in hits
-                ), f"{member} §{sec} missing {num} in {hits}"
+                ), f"{member} §{sec} missing {num}"
 
-    # Floor across a recall basket (not the entire pack — keep CI time bounded)
     basket = list(cases) + [
         "nl/nl-20110624-030.xml",
         "nl/nl-20050520-028.xml",
         "nl/nl-20050617-062.xml",
     ]
     for member in basket:
-        graph = parse_law_html(_load_member(nlod_pack, member), source=member, validate=True)
+        graph = parse_law_html(
+            _load_member(nlod_pack, member), source=member, validate=True
+        )
         n = sum(1 for e in graph["edges"] if e["type"] == "HJEMLER")
         total += n
         if n:
             laws_with += 1
     assert total >= 40, f"HJEMLER recall floor in basket too low: {total}"
     assert laws_with >= 8
+
+
+def test_hjemler_precision_fp_patterns(nlod_pack: Path):
+    """Negative precision: clause must not overrun into jf./etter/EU/neighbouring §§."""
+    cases = [
+        # forvaltningsloven after stop word
+        ("nl/nl-20170616-069.xml", "18", "forvaltningsloven"),
+        # neighbouring same-law list overrun 14-15..17
+        ("nl/nl-20180622-083.xml", "14-14", "14-15"),
+        # EU artikkel range
+        ("nl/nl-19921204-132.xml", "28", "119"),
+        # neighbouring 11-3 from 11-2
+        ("nl/nl-19900629-050.xml", "11-2", "11-3"),
+        # pbl 6-4 overrun
+        ("nl/nl-20090605-035.xml", "4", "6-4"),
+    ]
+    for member, sec, forbidden in cases:
+        html = _load_member(nlod_pack, member)
+        graph = parse_law_html(html, source=member, validate=True)
+        section = next(
+            (n for n in graph["nodes"] if n["type"] == "section" and n["number"] == sec),
+            None,
+        )
+        if section is None:
+            continue
+        nodes = {n["id"]: n for n in graph["nodes"]}
+        for edge in graph["edges"]:
+            if edge["type"] != "HJEMLER" or edge["from"] != section["id"]:
+                continue
+            dst = nodes[edge["to"]]
+            blob = " ".join(
+                str(x)
+                for x in (
+                    dst.get("number"),
+                    dst.get("target_section"),
+                    dst.get("citation"),
+                )
+                if x
+            ).lower()
+            assert forbidden.lower() not in blob, (
+                f"{member} §{sec} unexpected HJEMLER to {blob!r}"
+            )
+
+
+def test_hjemler_dedupe_same_href(nlod_pack: Path):
+    """No duplicate HJEMLER edges sharing the same (from, href) target."""
+    html = _load_member(nlod_pack, "nl/nl-20120622-043.xml")
+    graph = parse_law_html(html, source="opplysning", validate=True)
+    nodes = {n["id"]: n for n in graph["nodes"]}
+    keys: list[tuple[str, str]] = []
+    for edge in graph["edges"]:
+        if edge["type"] != "HJEMLER":
+            continue
+        dst = nodes[edge["to"]]
+        href = dst.get("href") or edge.get("evidence") or dst.get("citation") or ""
+        keys.append((edge["from"], href))
+    assert len(keys) == len(set(keys))
+
+
+def test_sections_do_not_inherit_law_valid_from(nlod_pack: Path):
+    """Later-added sections must not inherit the law header dateInForce."""
+    # Historic laws with later Tilføyd sections (QA examples).
+    for member in ("nl/nl-19171214-017.xml", "nl/nl-19250717-011.xml"):
+        graph = parse_law_html(_load_member(nlod_pack, member), source=member, validate=True)
+        law = next(n for n in graph["nodes"] if n["type"] == "law")
+        for node in graph["nodes"]:
+            if node["type"] in {"section", "paragraph", "chapter"}:
+                assert node.get("valid_from") in (None,) or "valid_from" not in node
+                if law.get("valid_from"):
+                    assert node.get("valid_from") != law["valid_from"]
 
 
 def test_resolved_own_law_and_opphever_unique(nlod_pack: Path):

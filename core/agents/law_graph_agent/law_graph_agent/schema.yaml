@@ -6,18 +6,28 @@
 # (Lovgraf_Norge_Digdir_Strategi.pdf §3.4 — proposal to Digdir, not Digdir-issued).
 # Never invent dates — use null.
 
-version: "1.1.0"
+version: "1.2.0"
 name: ogl_law_graph
 description: >
   Structural knowledge graph for Norwegian statutes and regulations.
   Nodes capture hierarchy, conditions, and reference targets.
   Edges follow Digdir Vedlegg A relation types.
-  Law nodes require ELI; temporal validity is nullable metadata.
+  Law nodes require canonical ELI (https://lovdata.no/eli/…); temporal validity
+  is nullable and law-scoped unless a section-level date is parsed.
 
 node_types:
   law:
     required: [id, type, title, eli]
-    optional: [short_title, lov_id, promulgated, source_path, valid_from, valid_to]
+    optional:
+      [
+        short_title,
+        lov_id,
+        promulgated,
+        source_path,
+        valid_from,
+        valid_to,
+        date_in_force_raw,
+      ]
     parent_fields: []
   chapter:
     required: [id, type, law_id, number, title]

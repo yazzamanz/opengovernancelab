@@ -23,7 +23,8 @@ _ID_PATTERNS: dict[str, re.Pattern[str]] = {
     "reference": re.compile(r"^reference:.+$"),
 }
 _EDGE_ID_RE = re.compile(r"^edge:[A-ZÆØÅ_]+:.+:.+:\d+$")
-_ELI_RE = re.compile(r"^(/eli/|https?://.+?/eli/).+")
+# Canonical Lovdata ELI only (https://lovdata.no/eli/…).
+_ELI_RE = re.compile(r"^https://lovdata\.no/eli/.+")
 _ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 
