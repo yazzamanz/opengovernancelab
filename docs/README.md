@@ -16,26 +16,28 @@ docs/
   research/                     # research notes
   lab/                          # lab reports
   contract/                     # data contract, planned by issue #3
+  notes/                        # reference material and project knowledge bases
 ```
 
-Keep `docs/adr/` and `docs/lab/`. The folders `docs/design/`, `docs/research/` and `docs/contract/` are part of the same convention.
+Keep `docs/adr/` and `docs/lab/`. The folders `docs/design/`, `docs/research/`, `docs/contract/` and `docs/notes/` are part of the same convention. `docs/notes/` holds reference material and project knowledge bases.
 
 These paths are not in this branch. They are named here so the index stays honest about them:
 
 - `docs/adr/0001-national-core-vs-tenant-configuration.md` arrives with PR #22
 - `docs/lab/public-services-lab-2026-12-18.md` and `docs/lab/results/` arrive with PR #21
 - `docs/contract/CONTRACT.md` is planned by issue #3
+- `docs/notes/project-knowledge-base.md` arrives with PR #24
 
 Add an index row for a file when the pull request that introduces it merges. Do not copy the file in from that other pull request.
 
 ## Front matter
 
-Every document filed in `adr/`, `design/`, `research/`, `lab/` or `contract/` starts with YAML front matter. `type` is the folder name.
+Every document filed in `adr/`, `design/`, `research/`, `lab/`, `contract/` or `notes/` starts with YAML front matter. `type` is the folder name.
 
 ```yaml
 ---
 title: Service catalogue to law graph ontology mapping
-type: design            # adr | design | research | lab | contract
+type: design            # adr | design | research | lab | contract | notes
 date: 2026-12-18
 status: draft           # draft | proposed | accepted | superseded | rejected
 source: voice discussion 18 Dec 2026
@@ -54,7 +56,7 @@ sources:
 
 `docs/INDEX.md` lists each document: path, type, status, date, and related issues and pull requests. The status in the index is the status in the document.
 
-`docs/architecture.md`, this file, and `docs/INDEX.md` sit outside those five folders. They are not given this front matter.
+`docs/architecture.md`, this file, and `docs/INDEX.md` sit outside those folders. They are not given this front matter.
 
 ## Status
 
@@ -66,7 +68,7 @@ Only Jan Eivind Danielsen marks a document `accepted`. Moving a document to `sup
 
 ## Documents and issues
 
-Use a document for knowledge that should stay findable: a decision, a design, a research note, a lab report, a contract. Use an issue for work someone owns, with acceptance criteria. The document's `related.issues` list points at that work. The issue does not have to be opened by the same change that files the document, and opening one still needs Jan's OK.
+Use a document for knowledge that should stay findable: a decision, a design, a research note, a lab report, a contract, or reference material and a project knowledge base under `notes/`. Use an issue for work someone owns, with acceptance criteria. The document's `related.issues` list points at that work. The issue does not have to be opened by the same change that files the document, and opening one still needs Jan's OK.
 
 ## Citations
 

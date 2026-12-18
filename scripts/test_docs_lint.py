@@ -162,6 +162,46 @@ def test_indexed_lab_without_metadata_fails(tmp_path: Path) -> None:
     assert any("no YAML front matter or metadata table" in error for error in report.errors)
 
 
+def test_notes_type_is_governed(tmp_path: Path) -> None:
+    root = tmp_path / "repo"
+    _write(root, "docs/note.md", "note\n")
+    _write(
+        root,
+        "docs/INDEX.md",
+        _index(
+            "| [docs/notes/project-note.md](notes/project-note.md) | notes | draft | 2026-12-18 | — |"
+        ),
+    )
+    _write(
+        root,
+        "docs/notes/project-note.md",
+        """---
+title: Project note
+type: notes
+date: 2026-12-18
+status: draft
+---
+
+# Project note
+
+See [the note](../note.md).
+""",
+    )
+    _write(
+        root,
+        "docs/notes/project-knowledge-base.md",
+        "# Knowledge base\n\nReference notes, no front matter yet.\n",
+    )
+    report = docs_lint.lint(root)
+    assert report.errors == [], report.errors
+    assert any("project-knowledge-base.md" in note for note in report.notes)
+
+    listed = (root / "docs/notes/project-note.md").read_text(encoding="utf-8")
+    _write(root, "docs/notes/project-note.md", listed.replace("type: notes", "type: design", 1))
+    report = docs_lint.lint(root)
+    assert any("does not match folder notes" in error for error in report.errors)
+
+
 def test_private_canvas_url_fails_anywhere_under_docs(tmp_path: Path) -> None:
     root = _stage_repo(tmp_path)
     _write(

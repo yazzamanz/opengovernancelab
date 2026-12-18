@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Lint Open Governance Lab documents.
 
-Front matter is enforced for files under ``docs/{adr,design,research,lab,contract}/``
+Front matter is enforced for files under ``docs/{adr,design,research,lab,contract,notes}/``
 that are listed in ``docs/INDEX.md``. A leading metadata table (a row labelled
 Status, as in PR #22's ADR) is accepted in place of YAML, and the index status
 must match that table.
@@ -27,7 +27,7 @@ from pathlib import Path
 
 import yaml
 
-CONVENTION_DIRS = ("adr", "design", "research", "lab", "contract")
+CONVENTION_DIRS = ("adr", "design", "research", "lab", "contract", "notes")
 ALLOWED_TYPES = set(CONVENTION_DIRS)
 ALLOWED_STATUS = {"draft", "proposed", "accepted", "superseded", "rejected"}
 ALLOWED_KINDS = {"independent", "government", "vendor", "owner"}
