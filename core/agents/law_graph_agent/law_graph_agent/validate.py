@@ -16,6 +16,8 @@ _SCHEMA_CACHE: dict[str, Any] | None = None
 # Derived from schema id_conventions — require the documented segment shape, not a bare prefix.
 _ID_PATTERNS: dict[str, re.Pattern[str]] = {
     "law": re.compile(r"^law:[^:]+$"),
+    # Regulations use forskrift:{lov_id} (schema id_conventions).
+    "forskrift": re.compile(r"^forskrift:[^:]+$"),
     "chapter": re.compile(r"^chapter:[^:]+:.+$"),
     "section": re.compile(r"^section:[^:]+:.+$"),
     "paragraph": re.compile(r"^paragraph:.+:\d+$"),
@@ -125,12 +127,21 @@ def validate_graph(graph: dict[str, Any], schema: dict[str, Any] | None = None) 
                     errors.append(
                         f"node {node_id!r} field {text_field} must be a string"
                     )
-            # Law ELI must look like an ELI path or URL (charter Lag 1).
-            if node_type == "law" and node.get("eli") not in (None, ""):
+            # Law / forskrift ELI must look like an ELI path or URL (charter Lag 1).
+            if node_type in {"law", "forskrift"} and node.get("eli") not in (None, ""):
                 eli = node["eli"]
                 if not isinstance(eli, str) or not _ELI_RE.match(eli):
                     errors.append(
                         f"node {node_id!r} eli must be an ELI path/URL, got {eli!r}"
+                    )
+                # The ELI names the kind of document; it must agree with the node type.
+                elif node_type == "forskrift" and "/eli/lov/" in eli:
+                    errors.append(
+                        f"node {node_id!r} is a forskrift but its eli is a law ELI, got {eli!r}"
+                    )
+                elif node_type == "law" and "/eli/forskrift/" in eli:
+                    errors.append(
+                        f"node {node_id!r} is a law but its eli is a forskrift ELI, got {eli!r}"
                     )
             # Temporal fields (charter gyldig_fra / gyldig_til): null or ISO date.
             for date_field in ("valid_from", "valid_to"):
@@ -157,10 +168,10 @@ def validate_graph(graph: dict[str, Any], schema: dict[str, Any] | None = None) 
 
         # Dangling parent references declared in schema + parent type sanity
         parent_expected_types = {
-            "law_id": {"law"},
+            "law_id": {"law", "forskrift"},
             "chapter_id": {"chapter"},
             "section_id": {"section"},
-            "parent_id": {"section", "paragraph", "law", "chapter"},
+            "parent_id": {"section", "paragraph", "law", "forskrift", "chapter"},
         }
         for node_id, node in nodes_by_id.items():
             spec = node_types.get(node.get("type"), {})

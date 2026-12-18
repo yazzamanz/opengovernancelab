@@ -5,7 +5,9 @@ from __future__ import annotations
 import pytest
 
 from law_graph_agent.parser import (
+    _expand_letter_range,
     _is_junk_named_law,
+    _iter_oppheves_bodies,
     _normalize_section_body,
     _parse_article_number,
     _parse_section_number,
@@ -31,7 +33,8 @@ from test_corpus_regression import resolve_nlod_pack
         ("§ 15 i loven", "15"),
         ("§ 28 i lov om syketrygd", "28"),
         ("§ 2-9 e-pengeforetak", "2-9"),
-        ("§ 12 a-c", "12"),
+        ("§ 12 a-c", "12a"),
+        ("§ 17aa", "17aa"),
         ("§ 3a", "3a"),
         ("§ 19 og", "19"),
         ("§ 33 første", "33"),
@@ -73,6 +76,38 @@ def test_article_number_samples(raw: str, expected: str):
 def test_normalize_spaced_letter_chapter():
     assert _normalize_section_body("2 A-1") == "2A-1"
     assert _normalize_section_body("3-2 a") == "3-2a"
+
+
+def test_expand_letter_range_inclusive_latin():
+    assert _expand_letter_range("12", "a", "c") == ["12a", "12b", "12c"]
+    assert _expand_letter_range("12", "A", "C") == ["12a", "12b", "12c"]
+    assert _expand_letter_range("7", "b", "b") == ["7b"]
+    # A reversed pair is not a range: only the section the text names is kept.
+    assert _expand_letter_range("12", "c", "a") == ["12c"]
+    assert _parse_section_number("§ 17aa") == "17aa"
+    assert _parse_section_number("§ 12 a-c") == "12a"
+
+
+def test_oppheves_list_intro_and_mv_continuation():
+    bodies = _iter_oppheves_bodies(
+        "Fra samme tid oppheves følgende lover: Lov av 16. juni 1939 nr. 7 om fangst av hval. "
+        "Lov av 20. april 1951 om fiske med trål."
+    )
+    assert any("1939" in b for b in bodies)
+    assert any("1951" in b for b in bodies)
+    bodies = _iter_oppheves_bodies(
+        "oppheves lov 14. juni 1985 nr. 68 om oppdrett av fisk, skalldyr m.v. "
+        "og lov 21. desember 2000 nr. 118 om havbeite."
+    )
+    assert any("1985" in b and "68" in b for b in bodies)
+    assert any("2000" in b and "118" in b for b in bodies)
+    bodies = _iter_oppheves_bodies(
+        "oppheves lov 3. mai 2002 nr. 13 om utenrikstjenesten. "
+        "Forskrifter gitt med hjemmel i lov 18. juli 1958 nr. 1 om utenrikstjenesten "
+        "og lov 3. mai 2002 nr. 13 om utenrikstjenesten gjelder også etter at loven har trådt i kraft."
+    )
+    assert len(bodies) == 1
+    assert "2002" in bodies[0] and "13" in bodies[0]
 
 
 @pytest.mark.parametrize(

@@ -1,0 +1,60 @@
+{
+  "description": "Shared Phase 1B query set for PostgreSQL recursive CTE, Oxigraph SPARQL, and Apache AGE openCypher. Gold answers are computed on fixtures/gold_graph.json.",
+  "gold_graph": "fixtures/gold_graph.json",
+  "queries": [
+    {
+      "id": "forskrifter_on_section",
+      "family": "a",
+      "description": "Which forskrifter rest on § X of a given law (HJEMLER, walking CONTAINS up to the forskrift document).",
+      "params": {
+        "law_id": "law:2011-06-24-30",
+        "section_number": "12-1"
+      },
+      "result_kind": "id_list",
+      "gold": ["forskrift:2011-12-16-1256"],
+      "sql": "WITH RECURSIVE law_section AS (\n  SELECT id FROM nodes\n  WHERE type = 'section' AND law_id = :law_id AND number = :section_number\n),\nhjemler_src AS (\n  SELECT e.from_id AS id\n  FROM edges e\n  JOIN law_section s ON e.to_id = s.id\n  WHERE e.type = 'HJEMLER'\n),\nwalk AS (\n  SELECT id FROM hjemler_src\n  UNION\n  SELECT e.from_id\n  FROM edges e\n  JOIN walk w ON e.to_id = w.id\n  WHERE e.type = 'CONTAINS'\n)\nSELECT DISTINCT n.id\nFROM walk w\nJOIN nodes n ON n.id = w.id\nWHERE n.type = 'forskrift'\nORDER BY n.id",
+      "sparql": "PREFIX lg: <https://opengovernancelab.no/law-graph#>\nSELECT DISTINCT ?fid WHERE {\n  ?sec a lg:Section ;\n       lg:law_id \"{{law_id}}\" ;\n       lg:number \"{{section_number}}\" .\n  ?src lg:HJEMLER ?sec .\n  ?f a lg:Forskrift ;\n     lg:id ?fid .\n  ?f lg:CONTAINS* ?src .\n}\nORDER BY ?fid",
+      "cypher": "MATCH (lawSec:Section {law_id: '{{law_id}}', number: '{{section_number}}'})\nMATCH (src)-[:HJEMLER]->(lawSec)\nMATCH (f:Forskrift)-[:CONTAINS*0..8]->(src)\nRETURN DISTINCT f.id AS id"
+    },
+    {
+      "id": "forskrifter_on_section_1_1",
+      "family": "a",
+      "description": "Same HJEMLER query for § 1-1 (document-level HJEMLER from the forskrift node).",
+      "params": {
+        "law_id": "law:2011-06-24-30",
+        "section_number": "1-1"
+      },
+      "result_kind": "id_list",
+      "gold": ["forskrift:2016-10-28-1250"],
+      "sql": "WITH RECURSIVE law_section AS (\n  SELECT id FROM nodes\n  WHERE type = 'section' AND law_id = :law_id AND number = :section_number\n),\nhjemler_src AS (\n  SELECT e.from_id AS id\n  FROM edges e\n  JOIN law_section s ON e.to_id = s.id\n  WHERE e.type = 'HJEMLER'\n),\nwalk AS (\n  SELECT id FROM hjemler_src\n  UNION\n  SELECT e.from_id\n  FROM edges e\n  JOIN walk w ON e.to_id = w.id\n  WHERE e.type = 'CONTAINS'\n)\nSELECT DISTINCT n.id\nFROM walk w\nJOIN nodes n ON n.id = w.id\nWHERE n.type = 'forskrift'\nORDER BY n.id",
+      "sparql": "PREFIX lg: <https://opengovernancelab.no/law-graph#>\nSELECT DISTINCT ?fid WHERE {\n  ?sec a lg:Section ;\n       lg:law_id \"{{law_id}}\" ;\n       lg:number \"{{section_number}}\" .\n  ?src lg:HJEMLER ?sec .\n  ?f a lg:Forskrift ;\n     lg:id ?fid .\n  ?f lg:CONTAINS* ?src .\n}\nORDER BY ?fid",
+      "cypher": "MATCH (lawSec:Section {law_id: '{{law_id}}', number: '{{section_number}}'})\nMATCH (src)-[:HJEMLER]->(lawSec)\nMATCH (f:Forskrift)-[:CONTAINS*0..8]->(src)\nRETURN DISTINCT f.id AS id"
+    },
+    {
+      "id": "transitive_endrer",
+      "family": "b",
+      "description": "Transitive ENDRER chain from a start instrument (amendment of an amendment).",
+      "params": {
+        "start_id": "law:2021-06-18-97"
+      },
+      "result_kind": "id_list",
+      "gold": ["law:1999-07-02-63", "law:2020-06-19-80"],
+      "sql": "WITH RECURSIVE chain AS (\n  SELECT e.to_id AS id\n  FROM edges e\n  WHERE e.type = 'ENDRER' AND e.from_id = :start_id\n  UNION\n  SELECT e.to_id\n  FROM chain c\n  JOIN edges e ON e.from_id = c.id AND e.type = 'ENDRER'\n)\nSELECT DISTINCT id FROM chain ORDER BY id",
+      "sparql": "PREFIX lg: <https://opengovernancelab.no/law-graph#>\nSELECT DISTINCT ?tid WHERE {\n  ?start lg:id ?sid .\n  FILTER(?sid = \"{{start_id}}\")\n  ?start lg:ENDRER+ ?t .\n  ?t lg:id ?tid .\n}\nORDER BY ?tid",
+      "cypher": "MATCH (a {id: '{{start_id}}'})-[:ENDRER*1..20]->(b)\nRETURN DISTINCT b.id AS id"
+    },
+    {
+      "id": "henviser_fan_in",
+      "family": "c",
+      "description": "Sections cited by at least N distinct documents via HENVISER_TIL (fan-in).",
+      "params": {
+        "min_docs": 2
+      },
+      "result_kind": "fan_in",
+      "gold": [{"section_id": "section:2011-06-24-30:1-1", "fan_in": 2}],
+      "sql": "WITH citing AS (\n  SELECT\n    tgt.id AS section_id,\n    CASE\n      WHEN src.type IN ('law', 'forskrift') THEN src.id\n      ELSE src.law_id\n    END AS citing_doc\n  FROM edges e\n  JOIN nodes src ON src.id = e.from_id\n  JOIN nodes tgt ON tgt.id = e.to_id\n  WHERE e.type = 'HENVISER_TIL' AND tgt.type = 'section'\n)\nSELECT section_id, COUNT(DISTINCT citing_doc) AS fan_in\nFROM citing\nWHERE citing_doc IS NOT NULL\nGROUP BY section_id\nHAVING COUNT(DISTINCT citing_doc) >= :min_docs\nORDER BY section_id",
+      "sparql": "PREFIX lg: <https://opengovernancelab.no/law-graph#>\nSELECT ?sid (COUNT(DISTINCT ?citing) AS ?fan_in) WHERE {\n  ?src lg:HENVISER_TIL ?sec .\n  ?sec a lg:Section ;\n       lg:id ?sid .\n  {\n    ?src lg:law_id ?citing .\n  } UNION {\n    ?src a lg:Law ;\n         lg:id ?citing .\n  } UNION {\n    ?src a lg:Forskrift ;\n         lg:id ?citing .\n  }\n}\nGROUP BY ?sid\nHAVING (COUNT(DISTINCT ?citing) >= {{min_docs}})\nORDER BY ?sid",
+      "cypher": "MATCH (src)-[:HENVISER_TIL]->(sec:Section)\nWITH sec, CASE WHEN src.law_id IS NULL THEN src.id ELSE src.law_id END AS citing\nWITH sec, count(DISTINCT citing) AS fan_in\nWHERE fan_in >= {{min_docs}}\nRETURN sec.id AS section_id, fan_in"
+    }
+  ]
+}

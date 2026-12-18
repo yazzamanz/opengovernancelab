@@ -36,12 +36,18 @@ python -m law_graph_agent /path/to/gjeldende-lover.tar.bz2 --pack-report
 
 ## CI — updating the NLOD pack pin
 
-GitHub Actions (`.github/workflows/tests.yml`) pins the Lovdata pack with
-`NLOD_PACK_SHA256` (currently `433ebd31…`). When Lovdata publishes a new
-`gjeldende-lover.tar.bz2` and CI fails the checksum check:
+GitHub Actions (`.github/workflows/tests.yml`) pins the Lovdata packs with
+exact SHA-256 digests (no cache `restore-keys`):
 
-1. Download the new pack and compute `sha256sum gjeldende-lover.tar.bz2`.
-2. Set `NLOD_PACK_SHA256` in `.github/workflows/tests.yml` to that digest.
-3. Re-run the corpus / pack-smoke tests locally (`NLOD_PACK=… pytest -q`) and
-   adjust any count floors that legitimately moved with the new corpus.
+- Laws: `NLOD_PACK` / `NLOD_PACK_SHA256` (currently `433ebd31…`) for
+  `gjeldende-lover.tar.bz2`.
+- Regulations: `NLOD_FORSKRIFT_PACK` / `NLOD_FORSKRIFT_PACK_SHA256`
+  (currently `22f34550…`) for `gjeldende-sentrale-forskrifter.tar.bz2`.
+
+When Lovdata publishes a new pack and CI fails the checksum check:
+
+1. Download the new pack and compute `sha256sum` of the archive.
+2. Set the matching `*_SHA256` value in `.github/workflows/tests.yml`.
+3. Re-run the corpus / pack-smoke tests locally (`NLOD_PACK=… NLOD_FORSKRIFT_PACK=… pytest -q`)
+   and adjust any count floors that legitimately moved with the new corpus.
 4. Commit the workflow pin (and any intentional expectation updates) together.

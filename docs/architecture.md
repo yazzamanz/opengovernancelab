@@ -98,12 +98,31 @@ tail.
 
 **Improvement:** use **PostgreSQL 17** as the bitemporal source of truth and
 **Oxigraph** as the RDF/SPARQL read projection, instead of **Apache AGE** as the
-query engine. A **preliminary** Dec 18 run on the real **~101k-node / ~202k-edge**
-graph found AGE **3.4×–12.6× slower** on six impact-query patterns and failing
-multi-relation openCypher shapes (result JSON exists; benchmark scripts are not
-yet in this repo — a reproducible suite lands in **Phase 1B**). Oxigraph speaks
-the same **RDF/SPARQL** stack as Digdir FDK and EUR-Lex, so Lag 1 joins cleanly
-to national and European linked-data consumers.
+query engine. This is the working decision. It is **not yet backed by a
+reproduced corpus benchmark**.
+
+The Phase 1B suite (`core/agents/law_graph_agent/benchmarks/`) loads one
+structure-only graph into PostgreSQL 17 (plain tables + recursive CTE),
+Oxigraph (pyoxigraph) and Apache AGE, and checks that the engines return the
+same answers. The corpus run on the combined gjeldende-lover +
+sentrale-forskrifter graph (**620,839** nodes / **668,193** edges) is pending:
+
+- An earlier head of the Phase 1B branch (`dd346f6`, 18 Dec 2026) recorded
+  corpus load times and query latencies for all three engines. Those figures
+  were produced before the current corpus builder and runner, the results file
+  carried no engine versions, timestamp or raw timings, and they were **not
+  reproduced** at merge. They are not quoted here.
+- A rerun on 18 Dec 2026 completed PostgreSQL 17 and Oxigraph, then failed in
+  Apache AGE on a query (`unknown type of agtype container`). The documented
+  command pulled `apache/age:latest`, which was AGE 1.8.0 on PostgreSQL 18, not
+  the AGE 1.7 on PostgreSQL 17 the suite names. The image is now pinned in the
+  benchmark README.
+
+Corpus figures, and any conclusion drawn from them, land together in a
+follow-up to Phase 1B once a rerun on the pinned images succeeds.
+
+Oxigraph speaks the same **RDF/SPARQL** stack as Digdir FDK and EUR-Lex, so
+Lag 1 joins cleanly to national and European linked-data consumers.
 
 ### 3. Temporal — dual-track bitemporal model
 
@@ -137,10 +156,9 @@ waiting for sparse publisher-supplied links.
 
 **Improvement:** keep the in-parser **Python validator** (`schema.yaml`) for the
 tight parse loop (**754** laws in **~4.6 s**) and add **pyshacl** as the CI /
-publication SHACL gate. In the Dec 18 injection check, SHACL caught **2 of 3**
-injected defects (not all); the fast Python gate remains the parse-loop
-backstop. Same charter quality bar; faster feedback during extract, stronger RDF
-conformance at publish time.
+publication SHACL gate. The Phase 1B shapes catch **3 of 3** injected defects
+(missing/non-canonical ELI, non-ISO `valid_from`, illegal HJEMLER/CONTAINS
+endpoints). The fast Python gate remains the parse-loop backstop.
 
 ### Unchanged pending experiments
 
@@ -223,11 +241,18 @@ flowchart TB
 
 ## Roadmap
 
-### Phase 1 — Lag 1 Regelverk (this PR)
+### Phase 1 — Lag 1 Regelverk
 
 - Architecture aligned to the five layers in the Digdir charter **proposal**, with the Dec 18 stack refinements above.
 - Foundational `law_graph_agent`: mission, schema (ELI + temporal fields), deterministic Lovdata parser, fixtures, CLI, tests.
 - JSON output as stepping stone toward PostgreSQL 17 + Oxigraph + pyshacl.
+
+### Phase 1B — sentrale forskrifter, SHACL, store benchmark
+
+- Ingest `gjeldende-sentrale-forskrifter` (SHA-256 pin), emit `forskrift:{lov_id}` nodes with dokid + canonical ELI, and `HJEMLER` from `dd.basedOn`.
+- Deterministic regulations export (`regulations.jsonl` / `based_on.jsonl` / NLOD 2.0 manifest) for Lag-3 consumers (issue #23); derived outputs stay out of git.
+- pyshacl CI gate with injected-defect tests (real-XML fixture + pack SHACL).
+- Reproducible PostgreSQL 17 / Oxigraph / AGE benchmark and the decision note above.
 
 ### Phase 2 — Lag 2 Konsekvens
 
@@ -242,8 +267,9 @@ flowchart TB
 | Path | Purpose |
 | --- | --- |
 | `docs/architecture.md` | This specification |
+| `docs/contract/CONTRACT.md` | Shared data contract (v0.1, proposed): ids, provenance, licences across tracks |
 | `docs/adr/0001-national-core-vs-tenant-configuration.md` | Proposed hypothesis: national core vs per-tenant kommune configuration |
-| `core/agents/law_graph_agent/` | Foundational Lag 1 structure agent |
+| `core/agents/law_graph_agent/` | Foundational Lag 1 structure agent (schema 1.3.0; forskrift ids `forskrift:{lov_id}`) |
 | `Lovgraf_Norge_Digdir_Strategi.pdf` | Proposal to Digdir (not Digdir-issued/endorsed): five layers, pilot, Vedlegg A; stack refined in Decision note above |
 | `Lovgraf_Norge_Digdir_Strategi.NOTE.md` | Ownership note: proposal to Digdir, basis for pilot decision |
 | `Examples/` | Reserved for end-to-end examples (later phases) |

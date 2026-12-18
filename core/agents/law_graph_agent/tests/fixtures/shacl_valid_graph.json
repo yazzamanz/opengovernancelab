@@ -1,0 +1,767 @@
+{
+  "meta": {
+    "schema_version": "1.3.0",
+    "source": "real-nlod:nl-20110624-030+sf-20111216-1256",
+    "agent": "law_graph_agent",
+    "law_id": "2011-06-24-30",
+    "title": "SHACL valid fixture from real parsed XML"
+  },
+  "nodes": [
+    {
+      "id": "law:2011-06-24-30",
+      "type": "law",
+      "title": "Lov om kommunale helse- og omsorgstjenester m.m. (helse- og omsorgstjenesteloven)",
+      "eli": "https://lovdata.no/eli/lov/2011/06/24/30",
+      "lov_id": "2011-06-24-30",
+      "source_path": "nl/nl-20110624-030.xml",
+      "valid_from": null,
+      "valid_to": null,
+      "date_in_force_raw": "2012-01-01, 2012-07-01, 2014-04-01, 2016-01-01",
+      "short_title": "Helse- og omsorgstjenesteloven – hol",
+      "dokid": "NL/lov/2011-06-24-30"
+    },
+    {
+      "id": "chapter:2011-06-24-30:kapittel-1",
+      "type": "chapter",
+      "law_id": "law:2011-06-24-30",
+      "number": "1",
+      "title": "Formål og virkeområde"
+    },
+    {
+      "id": "section:2011-06-24-30:kapittel-1-paragraf-1",
+      "type": "section",
+      "law_id": "law:2011-06-24-30",
+      "chapter_id": "chapter:2011-06-24-30:kapittel-1",
+      "number": "1-1",
+      "title": "Lovens formål",
+      "status": "in_force",
+      "source_anchor": "kapittel-1-paragraf-1"
+    },
+    {
+      "id": "paragraph:section:2011-06-24-30:kapittel-1-paragraf-1:1",
+      "type": "paragraph",
+      "section_id": "section:2011-06-24-30:kapittel-1-paragraf-1",
+      "ordinal": 1,
+      "text": "Lovens formål er særlig å:",
+      "kind": "ledd"
+    },
+    {
+      "id": "paragraph:section:2011-06-24-30:kapittel-1-paragraf-1:2",
+      "type": "paragraph",
+      "section_id": "section:2011-06-24-30:kapittel-1-paragraf-1",
+      "ordinal": 2,
+      "text": "forebygge, behandle og tilrettelegge for mestring av sykdom, skade, lidelse og nedsatt funksjonsevne,",
+      "kind": "punkt:1."
+    },
+    {
+      "id": "paragraph:section:2011-06-24-30:kapittel-1-paragraf-1:3",
+      "type": "paragraph",
+      "section_id": "section:2011-06-24-30:kapittel-1-paragraf-1",
+      "ordinal": 3,
+      "text": "fremme sosial trygghet, bedre levevilkårene for vanskeligstilte, bidra til likeverd og likestilling og forebygge sosiale problemer,",
+      "kind": "punkt:2."
+    },
+    {
+      "id": "paragraph:section:2011-06-24-30:kapittel-1-paragraf-1:4",
+      "type": "paragraph",
+      "section_id": "section:2011-06-24-30:kapittel-1-paragraf-1",
+      "ordinal": 4,
+      "text": "sikre at den enkelte får mulighet til å leve og bo selvstendig og til å ha en aktiv og meningsfylt tilværelse i fellesskap med andre,",
+      "kind": "punkt:3."
+    },
+    {
+      "id": "paragraph:section:2011-06-24-30:kapittel-1-paragraf-1:5",
+      "type": "paragraph",
+      "section_id": "section:2011-06-24-30:kapittel-1-paragraf-1",
+      "ordinal": 5,
+      "text": "sikre tjenestetilbudets kvalitet og et likeverdig tjenestetilbud,",
+      "kind": "punkt:4."
+    },
+    {
+      "id": "paragraph:section:2011-06-24-30:kapittel-1-paragraf-1:6",
+      "type": "paragraph",
+      "section_id": "section:2011-06-24-30:kapittel-1-paragraf-1",
+      "ordinal": 6,
+      "text": "sikre samhandling og at tjenestetilbudet blir tilgjengelig for pasient og bruker, sikre nødvendig opplæring av pasient, bruker og pårørende, samt sikre at tilbudet er tilpasset den enkeltes behov,",
+      "kind": "punkt:5."
+    },
+    {
+      "id": "paragraph:section:2011-06-24-30:kapittel-1-paragraf-1:7",
+      "type": "paragraph",
+      "section_id": "section:2011-06-24-30:kapittel-1-paragraf-1",
+      "ordinal": 7,
+      "text": "sikre at tjenestetilbudet tilrettelegges med respekt for den enkeltes integritet og verdighet og",
+      "kind": "punkt:6."
+    },
+    {
+      "id": "paragraph:section:2011-06-24-30:kapittel-1-paragraf-1:8",
+      "type": "paragraph",
+      "section_id": "section:2011-06-24-30:kapittel-1-paragraf-1",
+      "ordinal": 8,
+      "text": "bidra til at ressursene utnyttes best mulig.",
+      "kind": "punkt:7."
+    },
+    {
+      "id": "chapter:2011-06-24-30:kapittel-3",
+      "type": "chapter",
+      "law_id": "law:2011-06-24-30",
+      "number": "3",
+      "title": "Kommunenes ansvar for helse- og omsorgstjenester"
+    },
+    {
+      "id": "section:2011-06-24-30:kapittel-3-paragraf-2",
+      "type": "section",
+      "law_id": "law:2011-06-24-30",
+      "chapter_id": "chapter:2011-06-24-30:kapittel-3",
+      "number": "3-2",
+      "title": "Kommunens ansvar for helse- og omsorgstjenester",
+      "status": "in_force",
+      "source_anchor": "kapittel-3-paragraf-2"
+    },
+    {
+      "id": "paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:1",
+      "type": "paragraph",
+      "section_id": "section:2011-06-24-30:kapittel-3-paragraf-2",
+      "ordinal": 1,
+      "text": "For å oppfylle ansvaret etter § 3-1 skal kommunen blant annet tilby følgende:",
+      "kind": "ledd"
+    },
+    {
+      "id": "paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:2",
+      "type": "paragraph",
+      "section_id": "section:2011-06-24-30:kapittel-3-paragraf-2",
+      "ordinal": 2,
+      "text": "Helsefremmende og forebyggende tjenester, herunder:helsetjeneste i skoler oghelsestasjonstjeneste",
+      "kind": "punkt:1."
+    },
+    {
+      "id": "paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:3",
+      "type": "paragraph",
+      "section_id": "section:2011-06-24-30:kapittel-3-paragraf-2",
+      "ordinal": 3,
+      "text": "helsetjeneste i skoler og",
+      "kind": "punkt:a."
+    },
+    {
+      "id": "paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:4",
+      "type": "paragraph",
+      "section_id": "section:2011-06-24-30:kapittel-3-paragraf-2",
+      "ordinal": 4,
+      "text": "helsestasjonstjeneste",
+      "kind": "punkt:b."
+    },
+    {
+      "id": "paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:5",
+      "type": "paragraph",
+      "section_id": "section:2011-06-24-30:kapittel-3-paragraf-2",
+      "ordinal": 5,
+      "text": "Svangerskaps- og barselomsorgstjenester",
+      "kind": "punkt:2."
+    },
+    {
+      "id": "paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:6",
+      "type": "paragraph",
+      "section_id": "section:2011-06-24-30:kapittel-3-paragraf-2",
+      "ordinal": 6,
+      "text": "Hjelp ved ulykker og andre akutte situasjoner, herunder:legevakt,heldøgns medisinsk akuttberedskap,medisinsk nødmeldetjeneste, ogpsykososial beredskap og oppfølging.",
+      "kind": "punkt:3."
+    },
+    {
+      "id": "paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:7",
+      "type": "paragraph",
+      "section_id": "section:2011-06-24-30:kapittel-3-paragraf-2",
+      "ordinal": 7,
+      "text": "legevakt,",
+      "kind": "punkt:a."
+    },
+    {
+      "id": "paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:8",
+      "type": "paragraph",
+      "section_id": "section:2011-06-24-30:kapittel-3-paragraf-2",
+      "ordinal": 8,
+      "text": "heldøgns medisinsk akuttberedskap,",
+      "kind": "punkt:b."
+    },
+    {
+      "id": "paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:9",
+      "type": "paragraph",
+      "section_id": "section:2011-06-24-30:kapittel-3-paragraf-2",
+      "ordinal": 9,
+      "text": "medisinsk nødmeldetjeneste, og",
+      "kind": "punkt:c."
+    },
+    {
+      "id": "paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:10",
+      "type": "paragraph",
+      "section_id": "section:2011-06-24-30:kapittel-3-paragraf-2",
+      "ordinal": 10,
+      "text": "psykososial beredskap og oppfølging.",
+      "kind": "punkt:d."
+    },
+    {
+      "id": "paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:11",
+      "type": "paragraph",
+      "section_id": "section:2011-06-24-30:kapittel-3-paragraf-2",
+      "ordinal": 11,
+      "text": "Utredning, diagnostisering og behandling, herunder fastlegeordning",
+      "kind": "punkt:4."
+    },
+    {
+      "id": "paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:12",
+      "type": "paragraph",
+      "section_id": "section:2011-06-24-30:kapittel-3-paragraf-2",
+      "ordinal": 12,
+      "text": "Sosial, psykososial og medisinsk habilitering og rehabilitering",
+      "kind": "punkt:5."
+    },
+    {
+      "id": "paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:13",
+      "type": "paragraph",
+      "section_id": "section:2011-06-24-30:kapittel-3-paragraf-2",
+      "ordinal": 13,
+      "text": "Andre helse- og omsorgstjenester, herunder:helsetjenester i hjemmet,personlig assistanse, herunder praktisk bistand og opplæring og støttekontakt ogplass i institusjon, herunder sykehjem.",
+      "kind": "punkt:6."
+    },
+    {
+      "id": "paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:14",
+      "type": "paragraph",
+      "section_id": "section:2011-06-24-30:kapittel-3-paragraf-2",
+      "ordinal": 14,
+      "text": "helsetjenester i hjemmet,",
+      "kind": "punkt:a."
+    },
+    {
+      "id": "paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:15",
+      "type": "paragraph",
+      "section_id": "section:2011-06-24-30:kapittel-3-paragraf-2",
+      "ordinal": 15,
+      "text": "personlig assistanse, herunder praktisk bistand og opplæring og støttekontakt og",
+      "kind": "punkt:b."
+    },
+    {
+      "id": "paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:16",
+      "type": "paragraph",
+      "section_id": "section:2011-06-24-30:kapittel-3-paragraf-2",
+      "ordinal": 16,
+      "text": "plass i institusjon, herunder sykehjem.",
+      "kind": "punkt:c."
+    },
+    {
+      "id": "paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:17",
+      "type": "paragraph",
+      "section_id": "section:2011-06-24-30:kapittel-3-paragraf-2",
+      "ordinal": 17,
+      "text": "Dagaktivitetstilbud til hjemmeboende personer med demens.",
+      "kind": "punkt:7."
+    },
+    {
+      "id": "paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:18",
+      "type": "paragraph",
+      "section_id": "section:2011-06-24-30:kapittel-3-paragraf-2",
+      "ordinal": 18,
+      "text": "For å oppfylle ansvaret etter § 3-1 skal kommunen ha knyttet til seg lege, sykepleier, fysioterapeut, jordmor, helsesykepleier, ergoterapeut og psykolog. Kongen i statsråd kan i forskrift gi nærmere bestemmelser om krav til innhold i tjenestene etter bestemmelsen her, herunder bestemmelser om kompetansekrav for ulike typer tjenester.",
+      "kind": "ledd"
+    },
+    {
+      "id": "paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:19",
+      "type": "paragraph",
+      "section_id": "section:2011-06-24-30:kapittel-3-paragraf-2",
+      "ordinal": 19,
+      "text": "Departementet kan i forskrift gi nærmere bestemmelser om fastlegeordningen, herunder om kvalitets- og funksjonskrav og om adgangen til suspensjon av fastlegeordningen.",
+      "kind": "ledd"
+    },
+    {
+      "id": "paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:20",
+      "type": "paragraph",
+      "section_id": "section:2011-06-24-30:kapittel-3-paragraf-2",
+      "ordinal": 20,
+      "text": "Departementet kan i forskrift gi nærmere bestemmelser om privat helse- og omsorgsvirksomhet i kommunen, herunder om kvalitets- og funksjonskrav. Dette gjelder også private tjenesteytere som ikke har avtale med kommunen.",
+      "kind": "ledd"
+    },
+    {
+      "id": "chapter:2011-06-24-30:kapittel-12",
+      "type": "chapter",
+      "law_id": "law:2011-06-24-30",
+      "number": "12",
+      "title": "Forskjellige bestemmelser"
+    },
+    {
+      "id": "section:2011-06-24-30:kapittel-12-paragraf-1",
+      "type": "section",
+      "law_id": "law:2011-06-24-30",
+      "chapter_id": "chapter:2011-06-24-30:kapittel-12",
+      "number": "12-1",
+      "title": "Taushetsplikt",
+      "status": "in_force",
+      "source_anchor": "kapittel-12-paragraf-1"
+    },
+    {
+      "id": "paragraph:section:2011-06-24-30:kapittel-12-paragraf-1:1",
+      "type": "paragraph",
+      "section_id": "section:2011-06-24-30:kapittel-12-paragraf-1",
+      "ordinal": 1,
+      "text": "Enhver som utfører tjeneste eller arbeid etter denne loven, har taushetsplikt etter forvaltningsloven §§ 13 til 13 e og 13 g . Overtredelse straffes etter straffeloven § 209 .",
+      "kind": "ledd"
+    },
+    {
+      "id": "paragraph:section:2011-06-24-30:kapittel-12-paragraf-1:2",
+      "type": "paragraph",
+      "section_id": "section:2011-06-24-30:kapittel-12-paragraf-1",
+      "ordinal": 2,
+      "text": "Taushetsplikten gjelder også fødested, fødselsdato, personnummer, statsborgerforhold, sivilstand, yrke, bopel og arbeidssted. Opplysning om oppholdssted kan likevel gis når det er klart at det ikke vil skade tilliten til helse- og omsorgstjenesten å gi slik opplysning.",
+      "kind": "ledd"
+    },
+    {
+      "id": "paragraph:section:2011-06-24-30:kapittel-12-paragraf-1:3",
+      "type": "paragraph",
+      "section_id": "section:2011-06-24-30:kapittel-12-paragraf-1",
+      "ordinal": 3,
+      "text": "Dersom et barns interesser tilsier det, kan statsforvalteren eller departementet bestemme at opplysninger skal være undergitt taushetsplikt selv om foreldrene har samtykket i at de gjøres kjent.",
+      "kind": "ledd"
+    },
+    {
+      "id": "forskrift:2011-12-16-1256",
+      "type": "forskrift",
+      "title": "Forskrift om habilitering, rehabilitering og koordinator",
+      "eli": "https://lovdata.no/eli/forskrift/2011/12/16/1256",
+      "lov_id": "2011-12-16-1256",
+      "source_path": "sf/sf-20111216-1256.xml",
+      "valid_from": "2012-01-01",
+      "valid_to": null,
+      "date_in_force_raw": "2012-01-01",
+      "dokid": "SF/forskrift/2011-12-16-1256"
+    },
+    {
+      "id": "chapter:2011-12-16-1256:kapittel-1",
+      "type": "chapter",
+      "law_id": "forskrift:2011-12-16-1256",
+      "number": "1",
+      "title": "Formål og virkeområde"
+    },
+    {
+      "id": "section:2011-12-16-1256:kapittel-1-paragraf-1",
+      "type": "section",
+      "law_id": "forskrift:2011-12-16-1256",
+      "chapter_id": "chapter:2011-12-16-1256:kapittel-1",
+      "number": "1",
+      "title": "Formålet med forskriften",
+      "status": "in_force",
+      "source_anchor": "kapittel-1-paragraf-1"
+    },
+    {
+      "id": "paragraph:section:2011-12-16-1256:kapittel-1-paragraf-1:1",
+      "type": "paragraph",
+      "section_id": "section:2011-12-16-1256:kapittel-1-paragraf-1",
+      "ordinal": 1,
+      "text": "Formålet med forskriften er å sikre at personer som har behov for sosial, psykososial eller medisinsk habilitering og rehabilitering, tilbys og ytes tjenester som kan bidra til stimulering av egen læring, motivasjon, økt funksjons- og mestringsevne, likeverdighet og deltakelse. Formålet er også å styrke samhandlingen mellom tjenesteyter og pasient og bruker og eventuelt pårørende, og mellom tjenesteytere og etater innen et forvaltningsnivå eller på tvers av forvaltningsnivåene.",
+      "kind": "ledd"
+    },
+    {
+      "id": "paragraph:section:2011-12-16-1256:kapittel-1-paragraf-1:2",
+      "type": "paragraph",
+      "section_id": "section:2011-12-16-1256:kapittel-1-paragraf-1",
+      "ordinal": 2,
+      "text": "Forskriften skal videre sikre at tjenestene tilbys og ytes",
+      "kind": "ledd"
+    },
+    {
+      "id": "paragraph:section:2011-12-16-1256:kapittel-1-paragraf-1:3",
+      "type": "paragraph",
+      "section_id": "section:2011-12-16-1256:kapittel-1-paragraf-1",
+      "ordinal": 3,
+      "text": "ut fra et pasient- og brukerperspektiv,",
+      "kind": "punkt:1."
+    },
+    {
+      "id": "paragraph:section:2011-12-16-1256:kapittel-1-paragraf-1:4",
+      "type": "paragraph",
+      "section_id": "section:2011-12-16-1256:kapittel-1-paragraf-1",
+      "ordinal": 4,
+      "text": "i eller nærmest mulig pasientens og brukerens vante miljø,",
+      "kind": "punkt:2."
+    },
+    {
+      "id": "paragraph:section:2011-12-16-1256:kapittel-1-paragraf-1:5",
+      "type": "paragraph",
+      "section_id": "section:2011-12-16-1256:kapittel-1-paragraf-1",
+      "ordinal": 5,
+      "text": "samordnet, tverrfaglig og planmessig,",
+      "kind": "punkt:3."
+    },
+    {
+      "id": "paragraph:section:2011-12-16-1256:kapittel-1-paragraf-1:6",
+      "type": "paragraph",
+      "section_id": "section:2011-12-16-1256:kapittel-1-paragraf-1",
+      "ordinal": 6,
+      "text": "i en for pasientens og brukerens meningsfylt sammenheng.",
+      "kind": "punkt:4."
+    },
+    {
+      "id": "section:2011-12-16-1256:kapittel-1-paragraf-2",
+      "type": "section",
+      "law_id": "forskrift:2011-12-16-1256",
+      "chapter_id": "chapter:2011-12-16-1256:kapittel-1",
+      "number": "2",
+      "title": "Virkeområde",
+      "status": "in_force",
+      "source_anchor": "kapittel-1-paragraf-2"
+    },
+    {
+      "id": "paragraph:section:2011-12-16-1256:kapittel-1-paragraf-2:1",
+      "type": "paragraph",
+      "section_id": "section:2011-12-16-1256:kapittel-1-paragraf-2",
+      "ordinal": 1,
+      "text": "Forskriften gjelder for habiliterings- og rehabiliteringstjenester som tilbys og ytes etter helse- og omsorgstjenesteloven og spesialisthelsetjenesteloven.",
+      "kind": "ledd"
+    },
+    {
+      "id": "paragraph:section:2011-12-16-1256:kapittel-1-paragraf-2:2",
+      "type": "paragraph",
+      "section_id": "section:2011-12-16-1256:kapittel-1-paragraf-2",
+      "ordinal": 2,
+      "text": "I tillegg gjelder forskriften oppnevning av koordinator etter helse- og omsorgstjenesteloven § 7-2 og spesialisthelsetjenesteloven § 2-5a .",
+      "kind": "ledd"
+    },
+    {
+      "id": "reference:lov-2011-06-24-30-s3-2",
+      "type": "reference",
+      "citation": "lov/2011-06-24-30/§3-2",
+      "href": "lov/2011-06-24-30/§3-2",
+      "target_section": "3-2",
+      "target_law": "2011-06-24-30",
+      "resolved": false
+    },
+    {
+      "id": "reference:lov-2011-06-24-30-s7-1",
+      "type": "reference",
+      "citation": "lov/2011-06-24-30/§7-1",
+      "href": "lov/2011-06-24-30/§7-1",
+      "target_section": "7-1",
+      "target_law": "2011-06-24-30",
+      "resolved": false
+    },
+    {
+      "id": "reference:helsepersonelloven",
+      "type": "reference",
+      "citation": "helsepersonelloven",
+      "resolved": false
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge:CONTAINS:law:2011-06-24-30:chapter:2011-06-24-30:kapittel-1:1",
+      "type": "CONTAINS",
+      "from": "law:2011-06-24-30",
+      "to": "chapter:2011-06-24-30:kapittel-1"
+    },
+    {
+      "id": "edge:CONTAINS:chapter:2011-06-24-30:kapittel-1:section:2011-06-24-30:kapittel-1-paragraf-1:2",
+      "type": "CONTAINS",
+      "from": "chapter:2011-06-24-30:kapittel-1",
+      "to": "section:2011-06-24-30:kapittel-1-paragraf-1"
+    },
+    {
+      "id": "edge:CONTAINS:section:2011-06-24-30:kapittel-1-paragraf-1:paragraph:section:2011-06-24-30:kapittel-1-paragraf-1:1:3",
+      "type": "CONTAINS",
+      "from": "section:2011-06-24-30:kapittel-1-paragraf-1",
+      "to": "paragraph:section:2011-06-24-30:kapittel-1-paragraf-1:1"
+    },
+    {
+      "id": "edge:CONTAINS:paragraph:section:2011-06-24-30:kapittel-1-paragraf-1:1:paragraph:section:2011-06-24-30:kapittel-1-paragraf-1:2:4",
+      "type": "CONTAINS",
+      "from": "paragraph:section:2011-06-24-30:kapittel-1-paragraf-1:1",
+      "to": "paragraph:section:2011-06-24-30:kapittel-1-paragraf-1:2"
+    },
+    {
+      "id": "edge:CONTAINS:paragraph:section:2011-06-24-30:kapittel-1-paragraf-1:1:paragraph:section:2011-06-24-30:kapittel-1-paragraf-1:3:5",
+      "type": "CONTAINS",
+      "from": "paragraph:section:2011-06-24-30:kapittel-1-paragraf-1:1",
+      "to": "paragraph:section:2011-06-24-30:kapittel-1-paragraf-1:3"
+    },
+    {
+      "id": "edge:CONTAINS:paragraph:section:2011-06-24-30:kapittel-1-paragraf-1:1:paragraph:section:2011-06-24-30:kapittel-1-paragraf-1:4:6",
+      "type": "CONTAINS",
+      "from": "paragraph:section:2011-06-24-30:kapittel-1-paragraf-1:1",
+      "to": "paragraph:section:2011-06-24-30:kapittel-1-paragraf-1:4"
+    },
+    {
+      "id": "edge:CONTAINS:paragraph:section:2011-06-24-30:kapittel-1-paragraf-1:1:paragraph:section:2011-06-24-30:kapittel-1-paragraf-1:5:7",
+      "type": "CONTAINS",
+      "from": "paragraph:section:2011-06-24-30:kapittel-1-paragraf-1:1",
+      "to": "paragraph:section:2011-06-24-30:kapittel-1-paragraf-1:5"
+    },
+    {
+      "id": "edge:CONTAINS:paragraph:section:2011-06-24-30:kapittel-1-paragraf-1:1:paragraph:section:2011-06-24-30:kapittel-1-paragraf-1:6:8",
+      "type": "CONTAINS",
+      "from": "paragraph:section:2011-06-24-30:kapittel-1-paragraf-1:1",
+      "to": "paragraph:section:2011-06-24-30:kapittel-1-paragraf-1:6"
+    },
+    {
+      "id": "edge:CONTAINS:paragraph:section:2011-06-24-30:kapittel-1-paragraf-1:1:paragraph:section:2011-06-24-30:kapittel-1-paragraf-1:7:9",
+      "type": "CONTAINS",
+      "from": "paragraph:section:2011-06-24-30:kapittel-1-paragraf-1:1",
+      "to": "paragraph:section:2011-06-24-30:kapittel-1-paragraf-1:7"
+    },
+    {
+      "id": "edge:CONTAINS:paragraph:section:2011-06-24-30:kapittel-1-paragraf-1:1:paragraph:section:2011-06-24-30:kapittel-1-paragraf-1:8:10",
+      "type": "CONTAINS",
+      "from": "paragraph:section:2011-06-24-30:kapittel-1-paragraf-1:1",
+      "to": "paragraph:section:2011-06-24-30:kapittel-1-paragraf-1:8"
+    },
+    {
+      "id": "edge:CONTAINS:law:2011-06-24-30:chapter:2011-06-24-30:kapittel-3:11",
+      "type": "CONTAINS",
+      "from": "law:2011-06-24-30",
+      "to": "chapter:2011-06-24-30:kapittel-3"
+    },
+    {
+      "id": "edge:CONTAINS:chapter:2011-06-24-30:kapittel-3:section:2011-06-24-30:kapittel-3-paragraf-2:12",
+      "type": "CONTAINS",
+      "from": "chapter:2011-06-24-30:kapittel-3",
+      "to": "section:2011-06-24-30:kapittel-3-paragraf-2"
+    },
+    {
+      "id": "edge:CONTAINS:section:2011-06-24-30:kapittel-3-paragraf-2:paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:1:13",
+      "type": "CONTAINS",
+      "from": "section:2011-06-24-30:kapittel-3-paragraf-2",
+      "to": "paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:1"
+    },
+    {
+      "id": "edge:CONTAINS:paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:1:paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:2:14",
+      "type": "CONTAINS",
+      "from": "paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:1",
+      "to": "paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:2"
+    },
+    {
+      "id": "edge:CONTAINS:paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:1:paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:3:15",
+      "type": "CONTAINS",
+      "from": "paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:1",
+      "to": "paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:3"
+    },
+    {
+      "id": "edge:CONTAINS:paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:1:paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:4:16",
+      "type": "CONTAINS",
+      "from": "paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:1",
+      "to": "paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:4"
+    },
+    {
+      "id": "edge:CONTAINS:paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:1:paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:5:17",
+      "type": "CONTAINS",
+      "from": "paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:1",
+      "to": "paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:5"
+    },
+    {
+      "id": "edge:CONTAINS:paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:1:paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:6:18",
+      "type": "CONTAINS",
+      "from": "paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:1",
+      "to": "paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:6"
+    },
+    {
+      "id": "edge:CONTAINS:paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:1:paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:7:19",
+      "type": "CONTAINS",
+      "from": "paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:1",
+      "to": "paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:7"
+    },
+    {
+      "id": "edge:CONTAINS:paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:1:paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:8:20",
+      "type": "CONTAINS",
+      "from": "paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:1",
+      "to": "paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:8"
+    },
+    {
+      "id": "edge:CONTAINS:paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:1:paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:9:21",
+      "type": "CONTAINS",
+      "from": "paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:1",
+      "to": "paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:9"
+    },
+    {
+      "id": "edge:CONTAINS:paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:1:paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:10:22",
+      "type": "CONTAINS",
+      "from": "paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:1",
+      "to": "paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:10"
+    },
+    {
+      "id": "edge:CONTAINS:paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:1:paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:11:23",
+      "type": "CONTAINS",
+      "from": "paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:1",
+      "to": "paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:11"
+    },
+    {
+      "id": "edge:CONTAINS:paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:1:paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:12:24",
+      "type": "CONTAINS",
+      "from": "paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:1",
+      "to": "paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:12"
+    },
+    {
+      "id": "edge:CONTAINS:paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:1:paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:13:25",
+      "type": "CONTAINS",
+      "from": "paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:1",
+      "to": "paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:13"
+    },
+    {
+      "id": "edge:CONTAINS:paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:1:paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:14:26",
+      "type": "CONTAINS",
+      "from": "paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:1",
+      "to": "paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:14"
+    },
+    {
+      "id": "edge:CONTAINS:paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:1:paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:15:27",
+      "type": "CONTAINS",
+      "from": "paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:1",
+      "to": "paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:15"
+    },
+    {
+      "id": "edge:CONTAINS:paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:1:paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:16:28",
+      "type": "CONTAINS",
+      "from": "paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:1",
+      "to": "paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:16"
+    },
+    {
+      "id": "edge:CONTAINS:paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:1:paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:17:29",
+      "type": "CONTAINS",
+      "from": "paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:1",
+      "to": "paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:17"
+    },
+    {
+      "id": "edge:CONTAINS:section:2011-06-24-30:kapittel-3-paragraf-2:paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:18:30",
+      "type": "CONTAINS",
+      "from": "section:2011-06-24-30:kapittel-3-paragraf-2",
+      "to": "paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:18"
+    },
+    {
+      "id": "edge:CONTAINS:section:2011-06-24-30:kapittel-3-paragraf-2:paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:19:31",
+      "type": "CONTAINS",
+      "from": "section:2011-06-24-30:kapittel-3-paragraf-2",
+      "to": "paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:19"
+    },
+    {
+      "id": "edge:CONTAINS:section:2011-06-24-30:kapittel-3-paragraf-2:paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:20:32",
+      "type": "CONTAINS",
+      "from": "section:2011-06-24-30:kapittel-3-paragraf-2",
+      "to": "paragraph:section:2011-06-24-30:kapittel-3-paragraf-2:20"
+    },
+    {
+      "id": "edge:CONTAINS:law:2011-06-24-30:chapter:2011-06-24-30:kapittel-12:33",
+      "type": "CONTAINS",
+      "from": "law:2011-06-24-30",
+      "to": "chapter:2011-06-24-30:kapittel-12"
+    },
+    {
+      "id": "edge:CONTAINS:chapter:2011-06-24-30:kapittel-12:section:2011-06-24-30:kapittel-12-paragraf-1:34",
+      "type": "CONTAINS",
+      "from": "chapter:2011-06-24-30:kapittel-12",
+      "to": "section:2011-06-24-30:kapittel-12-paragraf-1"
+    },
+    {
+      "id": "edge:CONTAINS:section:2011-06-24-30:kapittel-12-paragraf-1:paragraph:section:2011-06-24-30:kapittel-12-paragraf-1:1:35",
+      "type": "CONTAINS",
+      "from": "section:2011-06-24-30:kapittel-12-paragraf-1",
+      "to": "paragraph:section:2011-06-24-30:kapittel-12-paragraf-1:1"
+    },
+    {
+      "id": "edge:CONTAINS:section:2011-06-24-30:kapittel-12-paragraf-1:paragraph:section:2011-06-24-30:kapittel-12-paragraf-1:2:36",
+      "type": "CONTAINS",
+      "from": "section:2011-06-24-30:kapittel-12-paragraf-1",
+      "to": "paragraph:section:2011-06-24-30:kapittel-12-paragraf-1:2"
+    },
+    {
+      "id": "edge:CONTAINS:section:2011-06-24-30:kapittel-12-paragraf-1:paragraph:section:2011-06-24-30:kapittel-12-paragraf-1:3:37",
+      "type": "CONTAINS",
+      "from": "section:2011-06-24-30:kapittel-12-paragraf-1",
+      "to": "paragraph:section:2011-06-24-30:kapittel-12-paragraf-1:3"
+    },
+    {
+      "id": "edge:CONTAINS:forskrift:2011-12-16-1256:chapter:2011-12-16-1256:kapittel-1:38",
+      "type": "CONTAINS",
+      "from": "forskrift:2011-12-16-1256",
+      "to": "chapter:2011-12-16-1256:kapittel-1"
+    },
+    {
+      "id": "edge:CONTAINS:chapter:2011-12-16-1256:kapittel-1:section:2011-12-16-1256:kapittel-1-paragraf-1:39",
+      "type": "CONTAINS",
+      "from": "chapter:2011-12-16-1256:kapittel-1",
+      "to": "section:2011-12-16-1256:kapittel-1-paragraf-1"
+    },
+    {
+      "id": "edge:CONTAINS:section:2011-12-16-1256:kapittel-1-paragraf-1:paragraph:section:2011-12-16-1256:kapittel-1-paragraf-1:1:40",
+      "type": "CONTAINS",
+      "from": "section:2011-12-16-1256:kapittel-1-paragraf-1",
+      "to": "paragraph:section:2011-12-16-1256:kapittel-1-paragraf-1:1"
+    },
+    {
+      "id": "edge:CONTAINS:section:2011-12-16-1256:kapittel-1-paragraf-1:paragraph:section:2011-12-16-1256:kapittel-1-paragraf-1:2:41",
+      "type": "CONTAINS",
+      "from": "section:2011-12-16-1256:kapittel-1-paragraf-1",
+      "to": "paragraph:section:2011-12-16-1256:kapittel-1-paragraf-1:2"
+    },
+    {
+      "id": "edge:CONTAINS:paragraph:section:2011-12-16-1256:kapittel-1-paragraf-1:2:paragraph:section:2011-12-16-1256:kapittel-1-paragraf-1:3:42",
+      "type": "CONTAINS",
+      "from": "paragraph:section:2011-12-16-1256:kapittel-1-paragraf-1:2",
+      "to": "paragraph:section:2011-12-16-1256:kapittel-1-paragraf-1:3"
+    },
+    {
+      "id": "edge:CONTAINS:paragraph:section:2011-12-16-1256:kapittel-1-paragraf-1:2:paragraph:section:2011-12-16-1256:kapittel-1-paragraf-1:4:43",
+      "type": "CONTAINS",
+      "from": "paragraph:section:2011-12-16-1256:kapittel-1-paragraf-1:2",
+      "to": "paragraph:section:2011-12-16-1256:kapittel-1-paragraf-1:4"
+    },
+    {
+      "id": "edge:CONTAINS:paragraph:section:2011-12-16-1256:kapittel-1-paragraf-1:2:paragraph:section:2011-12-16-1256:kapittel-1-paragraf-1:5:44",
+      "type": "CONTAINS",
+      "from": "paragraph:section:2011-12-16-1256:kapittel-1-paragraf-1:2",
+      "to": "paragraph:section:2011-12-16-1256:kapittel-1-paragraf-1:5"
+    },
+    {
+      "id": "edge:CONTAINS:paragraph:section:2011-12-16-1256:kapittel-1-paragraf-1:2:paragraph:section:2011-12-16-1256:kapittel-1-paragraf-1:6:45",
+      "type": "CONTAINS",
+      "from": "paragraph:section:2011-12-16-1256:kapittel-1-paragraf-1:2",
+      "to": "paragraph:section:2011-12-16-1256:kapittel-1-paragraf-1:6"
+    },
+    {
+      "id": "edge:CONTAINS:chapter:2011-12-16-1256:kapittel-1:section:2011-12-16-1256:kapittel-1-paragraf-2:46",
+      "type": "CONTAINS",
+      "from": "chapter:2011-12-16-1256:kapittel-1",
+      "to": "section:2011-12-16-1256:kapittel-1-paragraf-2"
+    },
+    {
+      "id": "edge:CONTAINS:section:2011-12-16-1256:kapittel-1-paragraf-2:paragraph:section:2011-12-16-1256:kapittel-1-paragraf-2:1:47",
+      "type": "CONTAINS",
+      "from": "section:2011-12-16-1256:kapittel-1-paragraf-2",
+      "to": "paragraph:section:2011-12-16-1256:kapittel-1-paragraf-2:1"
+    },
+    {
+      "id": "edge:CONTAINS:section:2011-12-16-1256:kapittel-1-paragraf-2:paragraph:section:2011-12-16-1256:kapittel-1-paragraf-2:2:48",
+      "type": "CONTAINS",
+      "from": "section:2011-12-16-1256:kapittel-1-paragraf-2",
+      "to": "paragraph:section:2011-12-16-1256:kapittel-1-paragraf-2:2"
+    },
+    {
+      "id": "edge:HJEMLER:forskrift:2011-12-16-1256:reference:lov-2011-06-24-30-s3-2:49",
+      "type": "HJEMLER",
+      "from": "forskrift:2011-12-16-1256",
+      "to": "reference:lov-2011-06-24-30-s3-2",
+      "evidence": "metadata basedOn"
+    },
+    {
+      "id": "edge:HJEMLER:forskrift:2011-12-16-1256:reference:lov-2011-06-24-30-s7-1:50",
+      "type": "HJEMLER",
+      "from": "forskrift:2011-12-16-1256",
+      "to": "reference:lov-2011-06-24-30-s7-1",
+      "evidence": "metadata basedOn"
+    },
+    {
+      "id": "edge:HJEMLER:forskrift:2011-12-16-1256:section:2011-06-24-30:kapittel-3-paragraf-2:51",
+      "type": "HJEMLER",
+      "from": "forskrift:2011-12-16-1256",
+      "to": "section:2011-06-24-30:kapittel-3-paragraf-2",
+      "evidence": "fixture link to real law section"
+    },
+    {
+      "id": "edge:HENVISER_TIL:section:2011-06-24-30:kapittel-1-paragraf-1:reference:helsepersonelloven:52",
+      "type": "HENVISER_TIL",
+      "from": "section:2011-06-24-30:kapittel-1-paragraf-1",
+      "to": "reference:helsepersonelloven"
+    }
+  ]
+}

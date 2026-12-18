@@ -15,7 +15,7 @@ from .errors import InputError
 from .validate import assert_valid, load_schema
 
 AGENT_NAME = "law_graph_agent"
-SCHEMA_VERSION = "1.2.0"
+SCHEMA_VERSION = "1.3.0"
 ISO_DATE_RE = re.compile(r"\b(\d{4}-\d{2}-\d{2})\b")
 ELI_HOST = "https://lovdata.no"
 
@@ -68,6 +68,32 @@ LOV_ID_RE = re.compile(
 )
 LOV_ID_META_RE = re.compile(
     r"LOV-(\d{4})-(\d{2})-(\d{2})(?:-(\d+))?",
+    re.IGNORECASE,
+)
+FOR_ID_META_RE = re.compile(
+    r"FOR-(\d{4})-(\d{2})-(\d{2})(?:-(\d+))?",
+    re.IGNORECASE,
+)
+# Spaced letter range: "§ 12 a-c" / "§ 12 a–c" (inclusive Latin letters).
+LETTER_RANGE_RE = re.compile(
+    rf"§\s*(?P<num>\d+(?:-\d+)?)\s+(?P<a>[A-Za-z])\s*[-–—−]\s*(?P<b>[A-Za-z])\b",
+    re.UNICODE,
+)
+LETTER_RANGE_TAIL_RE = re.compile(
+    rf"^\s+(?P<a>[A-Za-z])\s*[-–—−]\s*(?P<b>[A-Za-z])\b",
+    re.UNICODE,
+)
+# After oppheves: optional "eller endres" / "følgende …" / colon, then dated acts.
+OPPHEVES_INTRO_RE = re.compile(
+    r"^(?:eller\s+endres)?\s*(?:følgende[^:.:]{0,40})?:?\s*",
+    re.IGNORECASE | re.UNICODE,
+)
+REPEAL_ACT_HEAD_RE = re.compile(
+    r"(?:midlertidig\s+)?(?:lov|forskrift)\s+(?:av\s+)?\d{1,2}\.?\s+\w+\s+\d{4}",
+    re.IGNORECASE | re.UNICODE,
+)
+_TRAILING_ABBR_PERIOD_RE = re.compile(
+    r"(?:m\.v|m\.m|mv|mm)$",
     re.IGNORECASE,
 )
 LOV_HREF_RE = re.compile(
@@ -177,7 +203,8 @@ _LEDD_QUAL_RE = re.compile(
 )
 REPEALED_ACT_START_RE = re.compile(
     # Do not treat "lov" inside "om endringer i lov …" as a new repealed act.
-    r"(?:(?<=^)|(?<=\s))(?<!endringer i )(?<!endring i )(?:lov|forskrift)\s+(?:av\s+)?"
+    # Allow a missing space after ':' / '.' (NLOD text extraction often glues them).
+    r"(?:(?<=^)|(?<=\s)|(?<=[:.]))(?<!endringer i )(?<!endring i )(?:midlertidig\s+)?(?:lov|forskrift)\s+(?:av\s+)?"
     r"\d{1,2}\.?\s+\w+\s+\d{4}",
     re.IGNORECASE | re.UNICODE,
 )
@@ -229,6 +256,37 @@ def _normalize_section_body(body: str) -> str:
     return text
 
 
+def _expand_letter_range(number: str, start: str, end: str) -> list[str]:
+    """Expand ``12`` + ``a``–``c`` to ``['12a', '12b', '12c']`` (inclusive Latin).
+
+    A reversed pair (``c``–``a``) gives only ``['12c']``.
+    """
+    left = (start or "").lower()
+    right = (end or "").lower()
+    base = _normalize_section_body(number)
+    if not (
+        len(left) == 1
+        and len(right) == 1
+        and left.isascii()
+        and right.isascii()
+        and left.isalpha()
+        and right.isalpha()
+        and base
+    ):
+        return [f"{base}{left}"] if base and left else ([base] if base else [])
+    lo, hi = ord(left), ord(right)
+    if hi < lo:
+        # "12 c-a" is not a range. Keep the one section the text names and
+        # do not emit the second letter as a target of its own.
+        return [f"{base}{left}"]
+    return [f"{base}{chr(code)}" for code in range(lo, hi + 1)]
+
+
+def _letter_range_after(text: str, end: int) -> re.Match[str] | None:
+    """Match a letter-range tail immediately after a § token (`` a-c``)."""
+    return LETTER_RANGE_TAIL_RE.match(text[end:] if text else "")
+
+
 def _text_of(node: Tag | NavigableString | None) -> str:
     if node is None:
         return ""
@@ -269,6 +327,13 @@ def _parse_section_number(
     """
     match = SECTION_NUM_RE.search(text)
     from_text = _normalize_section_body(match.group("body")) if match else None
+    # "§ 12 a-c" is a letter range; the single-number form is the range start.
+    if match and from_text and re.fullmatch(r"\d+(?:-\d+)?", from_text):
+        tail = _letter_range_after(text, match.end())
+        if tail:
+            expanded = _expand_letter_range(from_text, tail.group("a"), tail.group("b"))
+            if expanded:
+                from_text = expanded[0]
     from_href = _section_from_href(href)
     if from_href and from_text:
         # Href wins when it extends the text form with a letter suffix the stop/hyphen rules dropped.
@@ -329,12 +394,50 @@ def _period_is_date_or_abbr(rest: str, index: int) -> bool:
     return False
 
 
+def _oppheves_period_continues(rest: str, index: int) -> bool:
+    """True when '.' at index must not end an OPPHEVER body.
+
+    Date/abbreviation periods stay inside the body. A trailing ``m.v.`` /
+    ``m.m.`` period continues when another repeal act follows (``og``/``samt``
+    + lov/forskrift). A sentence period continues when the next sentence is
+    another dated Lov/lov/forskrift act (list-form repeals).
+    """
+    if _period_is_date_or_abbr(rest, index):
+        return True
+    prev = rest[max(0, index - 8) : index]
+    after = rest[index + 1 :].lstrip()
+    if _TRAILING_ABBR_PERIOD_RE.search(prev):
+        if re.match(r"(?:og|samt)\s+(?:lov|forskrift)\b", after, re.IGNORECASE):
+            return True
+        if REPEAL_ACT_HEAD_RE.match(after):
+            return True
+        return False
+    if REPEAL_ACT_HEAD_RE.match(after):
+        return True
+    return False
+
+
 def _iter_oppheves_bodies(text: str) -> list[str]:
-    """Explicit 'oppheves lov/forskrift …' bodies; one act per body after splitting."""
+    """Explicit repeal bodies after 'oppheves'; one act per body after splitting.
+
+    Accepts ``oppheves lov …``, list intros (``oppheves:``, ``oppheves følgende
+    lover:``), and ``oppheves eller endres følgende …:``. Does not treat a
+    following ``Forskrifter gitt med hjemmel i lov A og lov B`` sentence as a
+    repeal list.
+    """
     bodies: list[str] = []
-    for match in re.finditer(r"\boppheves\b\s+", text, re.IGNORECASE):
+    for match in re.finditer(r"\boppheves\b", text, re.IGNORECASE):
         rest = text[match.end() :]
-        if not re.match(r"(?:lov|forskrift)\b", rest, re.IGNORECASE):
+        # "oppheves:" / "Følgende lov oppheves: Midlertidig lov …"
+        rest = rest.lstrip()
+        if rest.startswith(":"):
+            rest = rest[1:].lstrip()
+        intro = OPPHEVES_INTRO_RE.match(rest)
+        consumed = intro.end() if intro else 0
+        rest = rest[consumed:]
+        if rest.startswith(":"):
+            rest = rest[1:].lstrip()
+        if not re.match(r"(?:midlertidig\s+)?(?:lov|forskrift)\b", rest, re.IGNORECASE):
             continue
         index = 0
         while index < len(rest):
@@ -342,7 +445,7 @@ def _iter_oppheves_bodies(text: str) -> list[str]:
             if char == ";":
                 break
             if char == ".":
-                if _period_is_date_or_abbr(rest, index):
+                if _oppheves_period_continues(rest, index):
                     index += 1
                     continue
                 break
@@ -501,10 +604,19 @@ def _section_numbers_in_hjemmel_body(body: str) -> list[str]:
         for part in re.findall(rf"({SECTION_CORE})", match.group(0), re.UNICODE):
             _add(_normalize_section_body(part))
 
+    # Letter ranges "§ 12 a-c" before generic § tokens (those drop the hyphen range).
+    letter_range_spans: list[tuple[int, int]] = []
+    for match in LETTER_RANGE_RE.finditer(cleaned):
+        letter_range_spans.append((match.start(), match.end()))
+        for num in _expand_letter_range(match.group("num"), match.group("a"), match.group("b")):
+            _add(num)
+
     # All remaining § tokens (incl. spaced §§).
     for match in re.finditer(
         rf"§(?:\s*§)?\s*({SECTION_BODY})", cleaned, re.UNICODE
     ):
+        if any(match.start() < end and match.end() > start for start, end in letter_range_spans):
+            continue
         _add(_normalize_section_body(match.group(1)))
     # List tails without a new § mark: ", 26", "og 30", "/ 31"
     # Only when the clause already introduced a § (avoid swallowing dates).
@@ -727,10 +839,50 @@ def _format_lov_id(y: str, m: str, d: str, n: str | None) -> str:
     return f"{int(y):04d}-{int(m):02d}-{int(d):02d}-{int(n or 0)}"
 
 
+_KIND_FILENAME_RE = re.compile(r"(?:^|/)sf-\d{8}-", re.IGNORECASE)
+
+
+def _kind_from_metadata(text: str) -> str | None:
+    """Document kind stated by one Lovdata header field, or ``None`` when it does not say.
+
+    Covers ``dd.eli`` (``/eli/forskrift/…``), ``dd.refid`` (``forskrift/…``),
+    ``dd.legacyID`` (``FOR-…`` / ``LOV-…``) and ``dd.dokid`` (``SF/forskrift/…``,
+    ``NL/lov/…``).
+    """
+    low = text.strip().lower()
+    if not low:
+        return None
+    if "/eli/forskrift/" in low or low.startswith(("for-", "forskrift/")) or "/forskrift/" in low:
+        return "forskrift"
+    if "/eli/lov/" in low or low.startswith(("lov-", "lov/")) or "/lov/" in low:
+        return "law"
+    return None
+
+
+def _detect_document_kind(soup: BeautifulSoup, source_hint: str | None = None) -> str:
+    """Return ``forskrift`` when Lovdata metadata marks a regulation, else ``law``.
+
+    The document's own header decides. The file path is used only when the
+    header says nothing, and then only Lovdata's ``sf-YYYYMMDD-N`` filename
+    pattern counts: a directory or a filename prefix must never turn a statute
+    into a regulation.
+    """
+    for sel in ("dd.eli", "dd.refid", "dd.legacyID", "dd.dokid"):
+        dd = soup.select_one(sel)
+        if dd:
+            kind = _kind_from_metadata(_text_of(dd))
+            if kind:
+                return kind
+    if source_hint and _KIND_FILENAME_RE.search(source_hint):
+        return "forskrift"
+    return "law"
+
+
 def _detect_lov_id(soup: BeautifulSoup, source_hint: str | None = None) -> str:
     legacy = soup.select_one("dd.legacyID")
     if legacy:
-        meta = LOV_ID_META_RE.search(_text_of(legacy))
+        legacy_text = _text_of(legacy)
+        meta = LOV_ID_META_RE.search(legacy_text) or FOR_ID_META_RE.search(legacy_text)
         if meta:
             return _format_lov_id(*meta.groups())
     refid = soup.select_one("dd.refid")
@@ -743,11 +895,11 @@ def _detect_lov_id(soup: BeautifulSoup, source_hint: str | None = None) -> str:
         if match:
             return _format_lov_id(*match.groups())
     blob = soup.get_text(" ", strip=True)
-    meta = LOV_ID_META_RE.search(blob)
+    meta = LOV_ID_META_RE.search(blob) or FOR_ID_META_RE.search(blob)
     if meta:
         return _format_lov_id(*meta.groups())
     if source_hint:
-        nl = re.search(r"nl-(\d{4})(\d{2})(\d{2})-(\d+)", source_hint)
+        nl = re.search(r"(?:nl|sf)-(\d{4})(\d{2})(\d{2})-(\d+)", source_hint)
         if nl:
             return _format_lov_id(*nl.groups())
         path_match = re.search(r"(\d{4})-(\d{2})-(\d{2})(?:-(\d+))?", source_hint)
@@ -776,13 +928,21 @@ def _detect_short_title(soup: BeautifulSoup) -> str | None:
     return _text_of(dd) or None
 
 
-def _eli_from_lov_id(lov_id: str) -> str | None:
+def _detect_dokid(soup: BeautifulSoup) -> str | None:
+    """Lovdata DokumentID (``dd.dokid``), e.g. ``SF/forskrift/2011-12-16-1256``."""
+    dd = soup.select_one("dd.dokid")
+    text = _text_of(dd) if dd else ""
+    return text or None
+
+
+def _eli_from_lov_id(lov_id: str, *, kind: str = "law") -> str | None:
     """Derive ELI path from lov_id when header ELI is absent (fixtures / legacy)."""
     match = re.fullmatch(r"(\d{4})-(\d{2})-(\d{2})-(\d+)", lov_id)
     if not match:
         return None
     y, m, d, n = match.groups()
-    return f"/eli/lov/{y}/{m}/{d}/{int(n)}"
+    segment = "forskrift" if kind == "forskrift" else "lov"
+    return f"/eli/{segment}/{y}/{m}/{d}/{int(n)}"
 
 
 def _canonical_eli(path_or_url: str) -> str:
@@ -795,8 +955,8 @@ def _canonical_eli(path_or_url: str) -> str:
     return f"{ELI_HOST}{path}"
 
 
-def _detect_eli(soup: BeautifulSoup, *, lov_id: str) -> str:
-    """Canonical ELI from Lovdata ``dd.eli`` (required on every law node)."""
+def _detect_eli(soup: BeautifulSoup, *, lov_id: str, kind: str = "law") -> str:
+    """Canonical ELI from Lovdata ``dd.eli`` (required on every law/forskrift node)."""
     dd = soup.select_one("dd.eli")
     if dd:
         text = _text_of(dd)
@@ -809,10 +969,12 @@ def _detect_eli(soup: BeautifulSoup, *, lov_id: str) -> str:
         label = _text_of(anchor)
         if label and "/eli/" in label:
             return _canonical_eli(label)
-    derived = _eli_from_lov_id(lov_id)
+    derived = _eli_from_lov_id(lov_id, kind=kind)
     if derived:
         return _canonical_eli(derived)
-    raise InputError(f"law node missing ELI (no dd.eli / eli link for lov_id={lov_id!r})")
+    raise InputError(
+        f"{kind} node missing ELI (no dd.eli / eli link for lov_id={lov_id!r})"
+    )
 
 
 def _unambiguous_single_iso_date(text: str | None) -> str | None:
@@ -1351,6 +1513,19 @@ def _extract_structure_refs(
                 evidence=href or "anchor citation",
                 mark_linked=True,
             )
+            letter_tail = None
+            if re.fullmatch(r"\d+(?:-\d+)?", str(section)):
+                letter_tail = LETTER_RANGE_TAIL_RE.match(following)
+            if letter_tail:
+                expanded = _expand_letter_range(
+                    str(section), letter_tail.group("a"), letter_tail.group("b")
+                )
+                _emit_section_list(
+                    expanded,
+                    href=href,
+                    target_law=target_law,
+                    evidence="linked letter range",
+                )
             cont = _iter_list_continuation_sections(following)
             if cont:
                 _emit_section_list(
@@ -1693,36 +1868,55 @@ def _extract_structure_refs(
             )
 
         for match in BARE_SECTION_RE.finditer(text):
-            if _span_covered(covered, match.start(), match.end()):
+            covered_match = _span_covered(covered, match.start(), match.end())
+            letter_tail_probe = None
+            probe_num = _normalize_section_body(match.group("body") or "")
+            if probe_num and re.fullmatch(r"\d+(?:-\d+)?", probe_num):
+                letter_tail_probe = _letter_range_after(text, match.end())
+            if covered_match and not letter_tail_probe:
                 continue
+            if covered_match and letter_tail_probe:
+                # Linked "§ 12" may cover the number while " a-c" remains a range.
+                if _span_covered(
+                    covered, match.end(), match.end() + letter_tail_probe.end()
+                ):
+                    continue
             num = _normalize_section_body(match.group("body"))
             if not num:
                 continue
             inherited = _find_inherited_target_law(text, match.start(), link_spans)
-            # §§ A-B range: expand when not a dashed section id of this law.
-            range_parts = re.fullmatch(r"(\d+)-(\d+)", num)
-            double_para = bool(
-                re.search(r"§§\s*$", text[: match.start() + 2])
-                or text[max(0, match.start() - 1) : match.start() + 2].count("§") >= 2
-            )
-            if range_parts and (
-                double_para or not _law_uses_dashed_sections(builder, inherited)
-            ):
-                # Confirm double-§: look at the match including leading §.
-                lead = text[max(0, match.start() - 1) : match.start() + 2]
-                if "§§" in lead or (
-                    inherited and not _law_uses_dashed_sections(builder, inherited)
+            letter_tail = None
+            if re.fullmatch(r"\d+(?:-\d+)?", num):
+                letter_tail = _letter_range_after(text, match.end())
+            if letter_tail:
+                nums = _expand_letter_range(
+                    num, letter_tail.group("a"), letter_tail.group("b")
+                )
+            else:
+                # §§ A-B range: expand when not a dashed section id of this law.
+                range_parts = re.fullmatch(r"(\d+)-(\d+)", num)
+                double_para = bool(
+                    re.search(r"§§\s*$", text[: match.start() + 2])
+                    or text[max(0, match.start() - 1) : match.start() + 2].count("§") >= 2
+                )
+                if range_parts and (
+                    double_para or not _law_uses_dashed_sections(builder, inherited)
                 ):
-                    nums = _expand_plain_range(
-                        range_parts.group(1),
-                        range_parts.group(2),
-                        builder=builder,
-                        target_law=inherited,
-                    )
+                    # Confirm double-§: look at the match including leading §.
+                    lead = text[max(0, match.start() - 1) : match.start() + 2]
+                    if "§§" in lead or (
+                        inherited and not _law_uses_dashed_sections(builder, inherited)
+                    ):
+                        nums = _expand_plain_range(
+                            range_parts.group(1),
+                            range_parts.group(2),
+                            builder=builder,
+                            target_law=inherited,
+                        )
+                    else:
+                        nums = [num]
                 else:
                     nums = [num]
-            else:
-                nums = [num]
             foreign_law = inherited
             if foreign_law is None and _other_law_named_before(text, match.start(), builder):
                 foreign_law = "other:named"
@@ -1753,6 +1947,57 @@ def _extract_structure_refs(
             link_ref(f"kapittel {num}", "HENVISER_TIL", evidence="kapittel citation")
 
 
+def _normalize_based_on_href(href: str | None) -> str | None:
+    if not href:
+        return None
+    text = href.strip()
+    text = re.sub(
+        r"/(?:ledd|setning|bokstav|nummer)/[^/\s]*",
+        "",
+        text,
+        flags=re.IGNORECASE,
+    )
+    return text.rstrip("/") or None
+
+
+def _hjemler_covers_target(
+    builder: GraphBuilder,
+    from_id: str,
+    *,
+    href: str | None,
+    target_law: str | None,
+    target_section: str | None,
+) -> bool:
+    """True when a HJEMLER edge from ``from_id`` already names this href/target."""
+    nodes = {n["id"]: n for n in builder.nodes}
+    href_key = _normalize_based_on_href(href)
+    for edge in builder.edges:
+        if edge.get("type") != "HJEMLER" or edge.get("from") != from_id:
+            continue
+        dst = nodes.get(edge.get("to"))
+        if not dst:
+            continue
+        dst_href = _normalize_based_on_href(dst.get("href") or "")
+        if href_key and dst_href and href_key == dst_href:
+            return True
+        dst_section = dst.get("target_section") or dst.get("number")
+        dst_law = dst.get("target_law")
+        if dst.get("type") in {"law", "forskrift"} and dst.get("lov_id"):
+            dst_law = dst.get("lov_id")
+            dst_section = None
+        if target_section and dst_section and str(dst_section).lower() == str(target_section).lower():
+            if not target_law or not dst_law or dst_law == target_law:
+                return True
+        if (
+            not target_section
+            and target_law
+            and dst_law == target_law
+            and not dst_section
+        ):
+            return True
+    return False
+
+
 def _ingest_metadata_edges(builder: GraphBuilder, soup: BeautifulSoup, law_node_id: str) -> None:
     changes = soup.select_one("dd.changesToDocuments")
     if changes:
@@ -1762,6 +2007,48 @@ def _ingest_metadata_edges(builder: GraphBuilder, soup: BeautifulSoup, law_node_
             ref_id = builder.get_or_create_reference(label, href=href, target_law=_href_law_id(href))
             if ref_id:
                 builder.add_edge("ENDRER", law_node_id, ref_id, evidence="metadata changesToDocuments")
+
+    # basedOn is the primary deterministic HJEMLER path for regulations.
+    based = soup.select_one("dd.basedOn")
+    if not based:
+        return
+    for anchor in based.find_all("a", href=True):
+        href = anchor.get("href")
+        if not href:
+            continue
+        target_law = _href_law_id(href)
+        target_section = _section_from_href(href)
+        if _hjemler_covers_target(
+            builder,
+            law_node_id,
+            href=href,
+            target_law=target_law,
+            target_section=target_section,
+        ):
+            continue
+        to_id = _resolve_internal_section(
+            builder,
+            target_section,
+            target_law=target_law,
+            citation=href,
+        )
+        if to_id is None and target_law and builder.lov_id and target_law == builder.lov_id and not target_section:
+            to_id = law_node_id
+        if to_id is None:
+            citation = _text_of(anchor) or href
+            to_id = builder.get_or_create_reference(
+                citation,
+                href=href,
+                target_section=target_section,
+                target_law=target_law,
+            )
+        if to_id:
+            builder.add_edge(
+                "HJEMLER",
+                law_node_id,
+                to_id,
+                evidence="metadata basedOn",
+            )
 
 
 def _extract_article_number(article: Tag) -> str | None:
@@ -1891,7 +2178,11 @@ def _parse_nlod(soup: BeautifulSoup, *, source: str, builder: GraphBuilder, law_
         relation_texts = list(block_texts)
         needs_oppheves_join = any(
             re.search(r"\boppheves\b", t, re.I)
-            and not re.search(r"\boppheves\b\s+(?:lov|forskrift)\b", t, re.I)
+            and not re.search(
+                r"\boppheves\b(?:\s+eller\s+endres)?\s*(?:følgende[^:.:]{0,40})?:?\s*(?:lov|forskrift)\b",
+                t,
+                re.I,
+            )
             for t in block_texts
         )
         if needs_oppheves_join and len(block_texts) > 1:
@@ -2132,13 +2423,16 @@ def parse_law_html(
 
     title = _detect_title(soup)
     lov_id = _detect_lov_id(soup, source_hint=source)
-    eli = _detect_eli(soup, lov_id=lov_id)
+    kind = _detect_document_kind(soup, source_hint=source)
+    eli = _detect_eli(soup, lov_id=lov_id, kind=kind)
     valid_from, valid_to, date_in_force_raw = _detect_document_validity(soup)
-    law_node_id = f"law:{lov_id}"
+    # Statutes: law:{lov_id}. Regulations: forskrift:{lov_id} (never share the
+    # law: prefix — two date-nr collisions exist with gjeldende-lover).
+    law_node_id = f"forskrift:{lov_id}" if kind == "forskrift" else f"law:{lov_id}"
     builder = GraphBuilder(lov_id=lov_id)
     law_node: dict[str, Any] = {
         "id": law_node_id,
-        "type": "law",
+        "type": kind,
         "title": title,
         "eli": eli,
         "lov_id": lov_id,
@@ -2151,6 +2445,9 @@ def parse_law_html(
     short = _detect_short_title(soup)
     if short:
         law_node["short_title"] = short
+    dokid = _detect_dokid(soup)
+    if dokid:
+        law_node["dokid"] = dokid
     builder.add_node(law_node)
 
     parsed = _parse_nlod(soup, source=source, builder=builder, law_node_id=law_node_id, lov_id=lov_id)
@@ -2163,7 +2460,9 @@ def parse_law_html(
     # later-added sections/edges). Section-level amendment dates are future work.
 
     section_count = sum(1 for n in builder.nodes if n["type"] == "section")
-    if section_count == 0:
+    # Forskrifter may be header-only (resolutions without § articles); emit the
+    # document node plus metadata edges. Laws still require ≥1 section.
+    if section_count == 0 and kind != "forskrift":
         raise InputError(
             f"no sections extracted from {source!r}; "
             "expected NLOD article.legalArticle or legacy § headers"
