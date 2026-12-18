@@ -24,7 +24,7 @@ from collections.abc import Iterable, Mapping
 from pathlib import Path
 from typing import Any, Protocol
 
-from ontology.ids import lov_id_from_any, resolve_legal_ref
+from ogl_ontology.ids import lov_id_from_any, resolve_legal_ref
 
 LINK_TYPE = "HAR_LOVHJEMMEL"
 TARGET_STATUSES = ("current", "not_in_current_pack", "unverified", "unresolved")

@@ -1,7 +1,7 @@
 """Resolve the legal links in a connector output file and print metrics (issue #23).
 
     ogl-public-services fdk --out OUT
-    python core/ontology/links/lab/run_asserted.py OUT/fdk_legal_links.jsonl LAWS_PACK.tar.bz2 OUT
+    python core/ontology/lab/run_asserted.py OUT/fdk_legal_links.jsonl LAWS_PACK.tar.bz2 OUT
 
 Writes ``service_law_links_asserted.jsonl`` into the output folder and prints a
 metrics JSON for the pull-request description.
@@ -14,7 +14,7 @@ import json
 import sys
 from pathlib import Path
 
-from ontology.links.asserted import PackSectionIndex, resolve_asserted_links, summarise
+from ogl_ontology.links.asserted import PackSectionIndex, resolve_asserted_links, summarise
 
 
 def main(argv: list[str]) -> int:

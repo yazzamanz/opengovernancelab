@@ -1,4 +1,4 @@
-"""ontology.links.asserted: catalogue-stated legal links resolved to law-graph nodes (issue #23)."""
+"""ogl_ontology.links.asserted: catalogue-stated legal links resolved to law-graph nodes (issue #23)."""
 
 from __future__ import annotations
 
@@ -7,8 +7,8 @@ from pathlib import Path
 
 import pytest
 
-from ontology.links import LINK_TYPE, PackSectionIndex, link_id, resolve_asserted_link, resolve_asserted_links
-from ontology.links.asserted import TARGET_STATUSES, summarise
+from ogl_ontology.links import LINK_TYPE, PackSectionIndex, link_id, resolve_asserted_link, resolve_asserted_links
+from ogl_ontology.links.asserted import TARGET_STATUSES, summarise
 
 HOL = "2011-06-24-30"
 LAWS = {HOL: "https://lovdata.no/eli/lov/2011/06/24/30", "1997-02-28-19": "https://lovdata.no/eli/lov/1997/02/28/19"}

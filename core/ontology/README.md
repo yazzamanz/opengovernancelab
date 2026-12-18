@@ -32,7 +32,7 @@ The resolver reads the pinned current-laws file that ships with the public-servi
 
 ## `links/` (issue #23, first step)
 
-`ontology.links` turns the legal links a catalogue states into `HAR_LOVHJEMMEL` records that point at law-graph nodes. Only asserted links so far: every input link gives one output link with `link_class: asserted` and `method: source_asserted`, and nothing is suggested or inferred.
+`ogl_ontology.links` turns the legal links a catalogue states into `HAR_LOVHJEMMEL` records that point at law-graph nodes. Only asserted links so far: every input link gives one output link with `link_class: asserted` and `method: source_asserted`, and nothing is suggested or inferred.
 
 - A section target is looked up in the law graph by law and section number. The id is never built from the number.
 - A law that is not in the current-laws pack is kept with `target_status: not_in_current_pack`. It is not called repealed.
@@ -41,5 +41,5 @@ The resolver reads the pinned current-laws file that ships with the public-servi
 
 ```bash
 ogl-public-services fdk --out OUT
-python core/ontology/links/lab/run_asserted.py OUT/fdk_legal_links.jsonl gjeldende-lover.tar.bz2 OUT
+python core/ontology/lab/run_asserted.py OUT/fdk_legal_links.jsonl gjeldende-lover.tar.bz2 OUT
 ```
