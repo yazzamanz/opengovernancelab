@@ -8,7 +8,7 @@ No SHACL shapes are here yet. The cross-layer link types in the contract (`HAR_L
 
 ## `ids/` (issue #4)
 
-One place that builds and normalises the ids in section 2 of the contract, importable as `ontology.ids`.
+One place that builds and normalises the ids in section 2 of the contract, importable as `ogl_ontology.ids`.
 
 | Function | Result | Status |
 | --- | --- | --- |
@@ -24,8 +24,8 @@ One place that builds and normalises the ids in section 2 of the contract, impor
 The ELI number is not a plain rewrite of the law id: it is padded to two digits (`1884-06-14-3` → `…/1884/06/14/03`), and a law with no number gets `0` (`1814-05-17` → `…/1814/05/17/0`).
 
 ```bash
-python -m ontology.ids "https://lovdata.no/dokument/NL/lov/1994-06-03-15/§4" "lov 24. juni 2011 nr. 30 § 3-2 a"
-python core/ontology/ids/lab/check_fdk.py   # live check against Felles datakatalog, prints metrics JSON
+python -m ogl_ontology.ids "https://lovdata.no/dokument/NL/lov/1994-06-03-15/§4" "lov 24. juni 2011 nr. 30 § 3-2 a"
+python core/ontology/lab/check_fdk.py   # live check against Felles datakatalog, prints metrics JSON
 ```
 
 The resolver reads the pinned current-laws file that ships with the public-service connector (`public_services/reference/no_current_laws.json`).

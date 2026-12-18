@@ -1,6 +1,6 @@
 """Data check for issue #4: run the resolver on what FDK publishes today.
 
-    python core/ontology/ids/lab/check_fdk.py > metrics.json
+    python core/ontology/lab/check_fdk.py > metrics.json
 
 Reads Digdir's Felles datakatalog over SPARQL (network needed) and prints a
 metrics JSON for the pull-request description. Nothing is written to the repo.
@@ -13,7 +13,7 @@ import sys
 from collections import Counter
 from datetime import datetime, timezone
 
-from ontology.ids.resolve_legal_ref import current_laws, resolve_legal_ref
+from ogl_ontology.ids.resolve_legal_ref import current_laws, resolve_legal_ref
 from public_services.sources import fdk
 
 PREFIXES = (
