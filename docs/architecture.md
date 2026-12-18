@@ -266,8 +266,9 @@ flowchart TB
 | Path | Purpose |
 | --- | --- |
 | `docs/architecture.md` | This specification |
+| `docs/contract/CONTRACT.md` | Shared data contract (v0.1, proposed): ids, provenance, licences across tracks |
 | `docs/adr/0001-national-core-vs-tenant-configuration.md` | Proposed hypothesis: national core vs per-tenant kommune configuration |
-| `core/agents/law_graph_agent/` | Foundational Lag 1 structure agent |
+| `core/agents/law_graph_agent/` | Foundational Lag 1 structure agent (schema 1.3.0; forskrift ids `forskrift:{lov_id}`) |
 | `Lovgraf_Norge_Digdir_Strategi.pdf` | Proposal to Digdir (not Digdir-issued/endorsed): five layers, pilot, Vedlegg A; stack refined in Decision note above |
 | `Lovgraf_Norge_Digdir_Strategi.NOTE.md` | Ownership note: proposal to Digdir, basis for pilot decision |
 | `Examples/` | Reserved for end-to-end examples (later phases) |
