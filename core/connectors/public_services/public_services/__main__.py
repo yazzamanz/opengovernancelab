@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 import time
 from datetime import datetime, timezone
@@ -23,8 +24,28 @@ from .http import HttpConfig, SourceError
 from .sources import fdk, ptv, rdf_file
 
 
+STAMP_FORMAT = "%Y-%m-%dT%H:%M:%SZ"
+KEY_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]*")
+
+
 def _now() -> str:
-    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    return datetime.now(timezone.utc).strftime(STAMP_FORMAT)
+
+
+def _utc_stamp(text: str) -> str:
+    """``--retrieved-at`` goes into every record as provenance, so it must be a real timestamp."""
+    try:
+        datetime.strptime(text, STAMP_FORMAT)
+    except ValueError:
+        raise argparse.ArgumentTypeError(f"{text!r} is not a UTC timestamp like 2026-12-18T12:00:00Z") from None
+    return text
+
+
+def _source_key(text: str) -> str:
+    """``--key`` names the output files and prefixes record ids, so it must be a plain name."""
+    if not KEY_RE.fullmatch(text):
+        raise argparse.ArgumentTypeError(f"{text!r} is not a plain name (letters, digits, '_' and '-' only)")
+    return text
 
 
 def run_fdk(
@@ -135,7 +156,12 @@ def main(argv: list[str] | None = None) -> int:
     for name in ("fdk", "ptv", "rdf"):
         p = sub.add_parser(name)
         p.add_argument("--out", type=Path, required=name != "fdk", default=Path("data/derived/services"))
-        p.add_argument("--retrieved-at", default=None, help="Override the timestamp (UTC, ISO 8601).")
+        p.add_argument(
+            "--retrieved-at",
+            type=_utc_stamp,
+            default=None,
+            help="Override the timestamp (UTC, as 2026-12-18T12:00:00Z).",
+        )
         p.add_argument("--max-triples", type=int, default=model.DEFAULT_MAX_TRIPLES)
         if name != "rdf":
             p.add_argument("--timeout", type=float, default=HttpConfig.timeout, help="Seconds per attempt.")
@@ -144,7 +170,7 @@ def main(argv: list[str] | None = None) -> int:
             p.add_argument("--limit", type=int, default=None, help="Read only the first N services.")
         if name == "rdf":
             p.add_argument("file", type=Path)
-            p.add_argument("--key", required=True)
+            p.add_argument("--key", type=_source_key, required=True, help="Short name for the output files and ids.")
             p.add_argument("--jurisdiction", required=True)
     args = parser.parse_args(argv)
     try:

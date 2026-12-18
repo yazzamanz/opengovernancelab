@@ -90,3 +90,53 @@ def test_any_cpsv_ap_file_goes_through_the_same_core(tmp_path, capsys):
     assert record["id"] == "service:demo:s1" and record["title"] == {"sv": "Bygglov"} and record["jurisdiction"] == "SE"
     assert record["contact_points"][0]["email"] == ["a@b.se"]
     assert record["provenance"]["licence"] is None  # unknown licence is not guessed
+
+
+def _rdf_args(path, out, *extra):
+    return ["rdf", str(path), "--key", "demo", "--jurisdiction", "SE", "--out", str(out), *extra]
+
+
+def test_exit_2_and_nothing_written_when_the_rdf_file_is_missing(tmp_path, capsys):
+    require_conformance()
+    out = tmp_path / "out"
+    assert cli.main(_rdf_args(tmp_path / "missing.ttl", out)) == 2
+    err = capsys.readouterr().err
+    assert err.startswith("error: ") and "missing.ttl" in err
+    assert not out.exists()
+
+
+def test_exit_2_and_nothing_written_when_the_rdf_file_cannot_be_parsed(tmp_path, capsys):
+    require_conformance()
+    path = tmp_path / "bad.ttl"
+    path.write_text("garbage {{{\n", encoding="utf-8")
+    out = tmp_path / "out"
+    assert cli.main(_rdf_args(path, out)) == 2
+    err = capsys.readouterr().err
+    assert err.startswith("error: ") and "bad.ttl" in err
+    assert not out.exists()
+
+
+@pytest.mark.parametrize("key", ["../../evil", "a/b", "..", "", "/abs", "a b", "a\\b"])
+def test_a_key_that_is_not_a_plain_name_is_a_usage_error(tmp_path, capsys, key):
+    path = tmp_path / "se.ttl"
+    path.write_text(TURTLE, encoding="utf-8")
+    out = tmp_path / "deep" / "er" / "out"
+    with pytest.raises(SystemExit) as error:
+        cli.main(["rdf", str(path), "--key", key, "--jurisdiction", "SE", "--out", str(out)])
+    assert error.value.code == 2
+    assert "--key" in capsys.readouterr().err
+    written = [p for p in tmp_path.rglob("*") if p.is_file() and p != path]
+    assert written == []
+
+
+@pytest.mark.parametrize(
+    "stamp", ["yesterday", "2026-12-18", "2026-12-18T12:00:00", "2026-12-18T12:00:00+01:00", "2026-13-40T12:00:00Z", ""]
+)
+def test_a_retrieved_at_that_is_not_a_utc_timestamp_is_a_usage_error(tmp_path, monkeypatch, capsys, stamp):
+    use(monkeypatch, RecordedSparql())
+    out = tmp_path / "out"
+    with pytest.raises(SystemExit) as error:
+        cli.main(["fdk", "--out", str(out), "--retrieved-at", stamp])
+    assert error.value.code == 2
+    assert "--retrieved-at" in capsys.readouterr().err
+    assert not out.exists()
