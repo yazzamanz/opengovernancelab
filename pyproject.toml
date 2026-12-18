@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "opengovernancelab"
+version = "0.1.1"
+description = "Open Governance Lab — agentic Norwegian public-sector policy stack"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Open Governance Lab" }]
+dependencies = [
+  "beautifulsoup4>=4.12",
+  "lxml>=5.0",
+  "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+law-graph-agent = "law_graph_agent.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["core/agents/law_graph_agent"]
+include = ["law_graph_agent*"]
+
+[tool.setuptools.package-data]
+law_graph_agent = ["schema.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["core/agents/law_graph_agent/tests"]
+pythonpath = ["core/agents/law_graph_agent"]
+markers = [
+  "pack_smoke: full NLOD pack smoke (--pack-report); requires NLOD pack",
+]

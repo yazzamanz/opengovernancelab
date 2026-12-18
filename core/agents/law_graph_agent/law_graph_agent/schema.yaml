@@ -1,0 +1,105 @@
+# Law graph schema — Digdir Vedlegg A aligned
+# law_graph_agent output must validate against this document.
+# validate.py treats this file as the single source of truth.
+#
+# Temporal fields valid_from / valid_to map proposal gyldig_fra / gyldig_til
+# (Lovgraf_Norge_Digdir_Strategi.pdf §3.4 — proposal to Digdir, not Digdir-issued).
+# Never invent dates — use null.
+
+version: "1.2.0"
+name: ogl_law_graph
+description: >
+  Structural knowledge graph for Norwegian statutes and regulations.
+  Nodes capture hierarchy, conditions, and reference targets.
+  Edges follow Digdir Vedlegg A relation types.
+  Law nodes require canonical ELI (https://lovdata.no/eli/…); temporal validity
+  is nullable and law-scoped unless a section-level date is parsed.
+
+node_types:
+  law:
+    required: [id, type, title, eli]
+    optional:
+      [
+        short_title,
+        lov_id,
+        promulgated,
+        source_path,
+        valid_from,
+        valid_to,
+        date_in_force_raw,
+      ]
+    parent_fields: []
+  chapter:
+    required: [id, type, law_id, number, title]
+    optional: [source_anchor, valid_from, valid_to]
+    parent_fields: [law_id]
+  section:
+    required: [id, type, law_id, chapter_id, number, title]
+    optional: [status, source_anchor, valid_from, valid_to]
+    parent_fields: [law_id, chapter_id]
+  paragraph:
+    required: [id, type, section_id, ordinal, text]
+    optional: [kind, valid_from, valid_to]
+    parent_fields: [section_id]
+  condition:
+    required: [id, type, parent_id, text]
+    optional: [trigger, valid_from, valid_to]
+    parent_fields: [parent_id]
+  reference:
+    required: [id, type, citation]
+    optional: [target_law, target_section, href, resolved, valid_from, valid_to]
+    parent_fields: []
+
+edge_types:
+  CONTAINS:
+    description: Hierarchical containment (law→chapter→section→paragraph/condition; paragraph→punkt).
+    from: [law, chapter, section, paragraph]
+    to: [chapter, section, paragraph, condition]
+  HJEMLER:
+    description: Regulation or provision authorizes / is grounded in another provision.
+    from: [section, paragraph, law]
+    to: [section, law, reference]
+  HENVISER_TIL:
+    description: Explicit cross-reference between legal texts.
+    from: [section, paragraph, law]
+    to: [section, law, reference]
+  TOLKER:
+    description: Court decision or interpretive source construes a provision.
+    from: [reference]
+    to: [section, law, reference]
+  FORARBEIDER_TIL:
+    description: Preparatory works relating to a statute.
+    from: [reference]
+    to: [law, section]
+  IMPLEMENTERER:
+    description: Domestic provision implements EU/EEA instrument.
+    from: [law, section]
+    to: [reference]
+  ENDRER:
+    description: Amending act or provision changes another.
+    from: [law, section]
+    to: [law, section, reference]
+  OPPHEVER:
+    description: Repeal relationship (new/repealing instrument → repealed instrument).
+    from: [law, section]
+    to: [law, section, reference]
+
+graph_document:
+  required: [meta, nodes, edges]
+  meta:
+    required: [schema_version, source, agent]
+    optional: [generated_at, input_sha256, law_id, title]
+  node:
+    required: [id, type]
+  edge:
+    required: [id, type, from, to]
+    optional: [evidence, valid_from, valid_to]
+
+id_conventions:
+  law: "law:{lov_id}"
+  chapter: "chapter:{law_id}:{number}"
+  section: "section:{law_id}:{number}"
+  paragraph: "paragraph:{section_id}:{ordinal}"
+  condition: "condition:{parent_id}:{ordinal}"
+  reference: "reference:{slug}"
+  edge: "edge:{type}:{from}:{to}:{ordinal}"
