@@ -2,6 +2,10 @@
 
 from __future__ import annotations
 
+import os
+import tarfile
+from pathlib import Path
+
 import pytest
 
 from ontology import ids
@@ -51,6 +55,10 @@ def test_lov_id_is_normalised_not_renumbered():
     assert ids.normalise_lov_id("1884-06-14-03") == "1884-06-14-3"
     assert ids.normalise_lov_id("1814-05-17-0") == "1814-05-17"
     assert ids.law_graph_id(HOL) == "law:2011-06-24-30"
+    # A law with no number: Lovdata writes 1814-05-17, the law graph node has -0.
+    assert ids.law_graph_id("1814-05-17") == "law:1814-05-17-0"
+    assert ids.lov_id_from_any("law:1814-05-17-0") == "1814-05-17"
+    assert resolve_legal_ref("LOV-1814-05-17")["law_graph_id"] == "law:1814-05-17-0"
     assert ids.law_graph_id("2011-12-16-1256", "forskrift") == "forskrift:2011-12-16-1256"
     with pytest.raises(ids.InvalidLegalId):
         ids.law_graph_id(HOL, "rundskriv")
@@ -286,3 +294,30 @@ def test_kostra_id_keeps_the_code_as_written():
     for args in [("tjeneste", "202"), ("funksjon", 202), ("funksjon", "20 2")]:
         with pytest.raises(ids.InvalidId):
             ids.kostra_id(*args)
+
+
+def test_node_ids_match_what_the_law_graph_emits_for_every_law_in_the_pack():
+    """Cross-track check: ``law_graph_id`` must give the id ``law_graph_agent`` writes."""
+    pack = Path(os.environ.get("NLOD_PACK") or "/tmp/nlod/gjeldende-lover.tar.bz2")
+    if not pack.is_file():
+        pytest.skip("NLOD laws pack not available")
+    from law_graph_agent.errors import InputError
+    from law_graph_agent.parser import parse_law_html
+
+    emitted: dict[str, str] = {}
+    with tarfile.open(pack) as archive:
+        for member in archive.getmembers():
+            if not member.isfile():
+                continue
+            html = archive.extractfile(member).read().decode("utf-8", "replace")
+            try:
+                graph = parse_law_html(html, source=member.name, validate=False)
+            except InputError:
+                continue  # a few historical members have no section body; the agent emits no graph for them
+            document = next(n for n in graph["nodes"] if n["type"] == "law")
+            emitted[ids.lov_id_from_any(document["id"])] = document["id"]
+    laws = current_laws()
+    assert set(emitted) <= set(laws)
+    assert len(emitted) >= 740
+    assert any(node_id.endswith("-0") for node_id in emitted.values())
+    assert {lov_id: ids.law_graph_id(lov_id) for lov_id in emitted} == emitted
