@@ -129,7 +129,9 @@ def test_section_number_regex_does_not_swallow_words():
     assert _parse_section_number("§ 19 og") == "19"
     assert _parse_section_number("§ 33 første") == "33"
     assert _parse_section_number("§ 3-2a") == "3-2a"
-    assert _parse_section_number("§ 3-2 a") == "3-2a"
+    assert _parse_section_number("§ 3-2 a.") == "3-2a"
+    assert _parse_section_number("§ 4A-2") == "4A-2"
+    assert _parse_section_number("§ 5-6lov") == "5-6"
     assert _parse_section_number("§§ 3 og 4") == "3"
 
 

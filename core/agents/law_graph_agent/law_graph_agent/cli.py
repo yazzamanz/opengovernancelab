@@ -153,7 +153,13 @@ def main(argv: list[str] | None = None) -> int:
 
         payload = json.dumps(graph, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
         if args.output:
-            args.output.write_text(payload, encoding="utf-8")
+            try:
+                if args.output.parent and str(args.output.parent) not in {"", "."}:
+                    args.output.parent.mkdir(parents=True, exist_ok=True)
+                args.output.write_text(payload, encoding="utf-8")
+            except OSError as exc:
+                print(f"error: unable to write output {args.output}: {exc}", file=sys.stderr)
+                return 1
         else:
             sys.stdout.write(payload)
         return 0

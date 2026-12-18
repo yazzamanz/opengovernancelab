@@ -4,7 +4,7 @@ This is the first foundational agent in Open Governance Lab (GitHub issue #1).
 
 ## Mission
 
-Read Norwegian legal text (Lovdata NLOD 2.0 XML-compatible HTML) and represent its **structure**, **conditions**, and **references** as a knowledge graph that conforms to `schema.yaml`.
+Read Norwegian legal text (Lovdata NLOD 2.0 XML-compatible HTML) and represent its **structure**, **conditions**, and **references** as a knowledge graph that conforms to `law_graph_agent/schema.yaml`.
 
 ## In scope
 

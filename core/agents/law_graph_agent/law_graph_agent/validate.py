@@ -14,8 +14,8 @@ _SCHEMA_CACHE: dict[str, Any] | None = None
 
 
 def _schema_candidates() -> list[Path]:
+    """Single source of truth: packaged law_graph_agent/schema.yaml."""
     paths: list[Path] = []
-    # Package data (wheel / non-editable installs)
     try:
         pkg = resources.files("law_graph_agent")
         packaged = pkg.joinpath("schema.yaml")
@@ -23,9 +23,6 @@ def _schema_candidates() -> list[Path]:
             paths.append(Path(str(packaged)))
     except (FileNotFoundError, ModuleNotFoundError, TypeError, AttributeError):
         pass
-    # Source tree next to the agent package
-    paths.append(Path(__file__).resolve().parents[1] / "schema.yaml")
-    # Fallback: packaged copy beside this module
     paths.append(Path(__file__).resolve().parent / "schema.yaml")
     return paths
 
@@ -41,8 +38,8 @@ def load_schema(path: Path | None = None) -> dict[str, Any]:
         schema_file = next((p for p in _schema_candidates() if p.is_file()), None)
         if schema_file is None:
             raise FileNotFoundError(
-                "schema.yaml not found; expected package data or "
-                "core/agents/law_graph_agent/schema.yaml"
+                "schema.yaml not found; expected packaged "
+                "law_graph_agent/schema.yaml"
             )
 
     with schema_file.open(encoding="utf-8") as handle:

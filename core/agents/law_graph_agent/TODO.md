@@ -12,7 +12,7 @@ Phase 1:
 
 Later:
 
-- [ ] Resolve remaining ~5 empty historical NLOD members without sections
+- [ ] Resolve remaining empty historical NLOD members that truly have no article/legalP body (not Art I–IV; those are supported)
 - [ ] Temporal versioning (what applied when?)
 - [ ] Richer resolution of `reference` nodes to concrete section IDs across laws
 - [ ] Wire `HJEMLER` joins once CPSV-AP-NO connector lands (Phase 2)

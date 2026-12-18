@@ -2,7 +2,7 @@
 
 Foundational Open Governance Lab agent (issue #1).
 
-Reads Lovdata NLOD 2.0 XML-compatible HTML and emits a validated structural law graph. See `mission.md` and `schema.yaml`.
+Reads Lovdata NLOD 2.0 XML-compatible HTML and emits a validated structural law graph. See `mission.md` and `law_graph_agent/schema.yaml`.
 
 Supports real NLOD markup (`main.documentBody`, `article.legalArticle`, `article.legalP`) and the legacy synthetic fixture.
 
@@ -28,7 +28,7 @@ python -m law_graph_agent /path/to/gjeldende-lover.tar.bz2 --pack-report
 | Path | Role |
 | --- | --- |
 | `mission.md` | Mission and hard guardrails |
-| `schema.yaml` | Graph node/edge contract (also packaged as package data) |
+| `law_graph_agent/schema.yaml` | Graph node/edge contract (packaged; single copy) |
 | `law_graph_agent/` | Python package (parser, validator, CLI) |
 | `fixtures/nlod_hol_excerpt.xml` | Real NLOD excerpt (*Helse- og omsorgstjenesteloven* kap. 1–3) |
 | `fixtures/hol_excerpt.html` | Synthetic HTML fixture (legacy dual-path) |

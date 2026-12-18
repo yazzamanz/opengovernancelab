@@ -37,8 +37,8 @@ node_types:
 
 edge_types:
   CONTAINS:
-    description: Hierarchical containment (law→chapter→section→paragraph/condition).
-    from: [law, chapter, section]
+    description: Hierarchical containment (law→chapter→section→paragraph/condition; paragraph→punkt).
+    from: [law, chapter, section, paragraph]
     to: [chapter, section, paragraph, condition]
   HJEMLER:
     description: Regulation or provision authorizes / is grounded in another provision.

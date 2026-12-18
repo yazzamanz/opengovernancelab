@@ -35,7 +35,7 @@ The shared graph is the join fabric between statutes and public services.
 | Artifact | Contract |
 | --- | --- |
 | Input | Lovdata NLOD 2.0 XML-compatible HTML (single file or `*.tar.bz2` pack member) |
-| Schema | `core/agents/law_graph_agent/schema.yaml` |
+| Schema | `core/agents/law_graph_agent/law_graph_agent/schema.yaml` |
 | Output | Deterministic JSON graph: `{ "nodes": [...], "edges": [...], "meta": {...} }` |
 | Validation | Structural validation against `schema.yaml` before emit |
 | Agent mission | `core/agents/law_graph_agent/mission.md` (Issue [#1](https://github.com/yazzamanz/opengovernancelab/issues/1)) |

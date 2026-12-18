@@ -17,21 +17,36 @@ from .validate import assert_valid, load_schema
 AGENT_NAME = "law_graph_agent"
 SCHEMA_VERSION = "1.0.0"
 
+LETTER = r"A-Za-zÆØÅæøå"
+# Letter suffix must not continue into a longer word (prevents § 5-6lov → 5-6l).
+LETTER_BOUND = rf"(?![A-Za-zÆØÅæøå])"
+
 CHAPTER_RE = re.compile(
-    r"^\s*Kapittel\s+(\d+[a-zA-Z]?)\.\s*(.+?)\s*$",
+    rf"^\s*Kapittel\s+(\d+[{LETTER}]?)\.\s*(.+?)\s*$",
     re.UNICODE,
 )
-# Letter suffix only if attached (3-2a) or a standalone single-letter token (3-2 a).
-SECTION_NUM_RE = re.compile(
-    r"§\s*(?P<base>\d+(?:-\d+)?)(?P<attached>[A-Za-z])?(?:\s+(?P<token>[A-Za-z])\b)?",
-    re.UNICODE,
+
+# Supports 2A-1 / 4A-2, 3-2a, 3a, and spaced display forms "§ 2 A-1" / "§ 3-2 a.".
+# Trailing letter requires a non-letter boundary (blocks § 5-6lov → 5-6l).
+# Spaced letter only before '.' (header form), never bare end-of-string (blocks "15 i").
+SECTION_BODY = (
+    rf"(?:"
+    # 2 A-1 / 2A-1 / 4A-2 (letter in chapter position)
+    rf"\d+\s*[{LETTER}]-\d+(?:[{LETTER}]{LETTER_BOUND})?"
+    # 3-2a / 5-6 (optional bound letter after section number)
+    rf"|\d+(?:[{LETTER}]{LETTER_BOUND})?-\d+(?:[{LETTER}]{LETTER_BOUND})?"
+    # 19 / 3a
+    rf"|\d+(?:[{LETTER}]{LETTER_BOUND})?"
+    rf")"
+    rf"(?:\s+[{LETTER}](?=\s*\.))?"  # optional " a." in headers only
 )
+
+SECTION_NUM_RE = re.compile(rf"§\s*(?P<body>{SECTION_BODY})", re.UNICODE)
 SECTION_HEADER_RE = re.compile(
-    r"^\s*§\s*(?P<base>\d+(?:-\d+)?)(?P<attached>[A-Za-z])?"
-    r"(?:\s+(?P<token>[A-Za-z])\b)?"
-    r"\s*\.?\s*(?P<title>.*)$",
+    rf"^\s*§\s*(?P<body>{SECTION_BODY})\s*\.?\s*(?P<title>.*)$",
     re.UNICODE,
 )
+
 LOV_ID_RE = re.compile(
     r"(?:/eli/lov/|lov/)(\d{4})/(\d{1,2})/(\d{1,2})(?:/(\d+))?",
     re.IGNORECASE,
@@ -45,42 +60,39 @@ LOV_HREF_RE = re.compile(
     re.IGNORECASE,
 )
 ART_NUM_RE = re.compile(
-    r"(?:(?:Art\.?|Artikkel)\s*(?P<num>\d+[a-zA-Z]?)"
-    r"|(?P<num2>\d+[a-zA-Z]?)\s*Art\.?\b)",
+    rf"(?:"
+    rf"Art\.?\s*(?P<roman>[IVXLCDM]+)\b"
+    rf"|Art\.?\s*(?P<num>\d+[{LETTER}]?)"
+    rf"|(?P<num2>\d+[{LETTER}]?)\s*Art\.?\b"
+    rf"|Artikkel\s*(?P<num3>\d+[{LETTER}]?)"
+    rf")",
     re.IGNORECASE | re.UNICODE,
 )
 
-# Named statutes and generic "loven/forskriften" citations with optional § targets.
 NAMED_LAW_RE = re.compile(
-    r"(?P<label>"
-    r"lov\s+om\s+[^,.;(]+?|"
-    r"forskrift\s+om\s+[^,.;(]+?|"
-    r"[A-Za-zÆØÅæøå][A-Za-zÆØÅæøå\-]*(?:loven|forskriften)"
-    r")"
-    r"(?:\s*§+\s*(?P<section>\d+(?:-\d+)?(?:[A-Za-z]|\s+[A-Za-z]\b)?))?",
+    rf"(?P<label>"
+    rf"lov\s+om\s+[^,.;(]+?|"
+    rf"forskrift\s+om\s+[^,.;(]+?|"
+    rf"[A-Za-zÆØÅæøå][A-Za-zÆØÅæøå\-]*(?:loven|forskriften)"
+    rf")"
+    rf"(?:\s*§+\s*(?P<section>{SECTION_BODY}))?",
     re.IGNORECASE | re.UNICODE,
 )
 BARE_SECTION_RE = re.compile(
-    r"(?<![A-Za-zÆØÅæøå/])§{1,2}\s*"
-    r"(?P<first>\d+(?:-\d+)?(?:[A-Za-z]|\s+[A-Za-z]\b)?)"
-    r"(?:\s*(?:,|og)\s*§?\s*"
-    r"(?P<next>\d+(?:-\d+)?(?:[A-Za-z]|\s+[A-Za-z]\b)?))*",
+    rf"(?<![A-Za-zÆØÅæøå/])§{{1,2}}\s*(?P<body>{SECTION_BODY})",
     re.UNICODE,
 )
 KAPITTEL_REF_RE = re.compile(
-    r"\bkapittel\s+(?P<num>\d+[a-zA-Z]?)\b",
+    rf"\bkapittel\s+(?P<num>\d+[{LETTER}]?)\b",
     re.IGNORECASE | re.UNICODE,
 )
 HJEMMEL_RE = re.compile(
-    r"\bhjemmel\s+i\b\s*(?P<body>§+|kapittel\s+\d+[a-zA-Z]?|[^\s,.;][^,.;]{0,80})",
+    rf"\bhjemmel\s+i\b\s*(?P<body>§\s*{SECTION_BODY}|kapittel\s+\d+[{LETTER}]?|"
+    rf"(?:lov|forskrift)/[\d\-]+|lov\s+\d{{1,2}}\s+\w+\s+\d{{4}}\s+nr\.\s*\d+)",
     re.IGNORECASE | re.UNICODE,
 )
 OPPHEVER_RE = re.compile(
-    r"\boppheves\b\s+(?P<body>.+?)(?:\.|;|$)",
-    re.IGNORECASE | re.UNICODE,
-)
-OPPHEVET_VED_RE = re.compile(
-    r"\bopphevet\s+ved\s+(?P<body>lov\s+[^.(;]+|forskrift\s+[^.(;]+)",
+    r"\boppheves\b\s+(?P<body>(?:lov|forskrift)\s+[^.;]+)",
     re.IGNORECASE | re.UNICODE,
 )
 CONDITION_TRIGGER_RE = re.compile(
@@ -97,6 +109,7 @@ SKIP_CLASSES = {
     "document-index",
     "document-index-item",
     "toc",
+    "table-of-contents",
 }
 
 
@@ -112,25 +125,35 @@ def _norm_space(text: str) -> str:
     return WHITESPACE_RE.sub(" ", unescape(text)).strip()
 
 
+def _normalize_section_body(body: str) -> str:
+    """Normalize '2 A-1' / '2A-1' / '3-2 a' → compact id form."""
+    text = _norm_space(body)
+    text = re.sub(rf"\s+([{LETTER}])-", r"\1-", text)
+    text = re.sub(rf"\s+([{LETTER}])$", r"\1", text)
+    text = text.replace(" ", "")
+    return text
+
+
 def _text_of(node: Tag | NavigableString | None) -> str:
     if node is None:
         return ""
     if isinstance(node, NavigableString):
         return _norm_space(str(node))
-    # Drop footnotes / amendment notes from visible text when collecting body copy
-    clone_parts: list[str] = []
+    parts: list[str] = []
     for descendant in node.descendants:
         if isinstance(descendant, NavigableString):
             parent = descendant.parent
             if isinstance(parent, Tag):
                 classes = set(parent.get("class", []))
-                if classes & SKIP_CLASSES or parent.name in {"sup"} and "footnotereference" in classes:
+                if classes & SKIP_CLASSES:
                     continue
                 if parent.name == "article" and "changesToParent" in classes:
                     continue
-            clone_parts.append(str(descendant))
-    if clone_parts:
-        return _norm_space("".join(clone_parts))
+                if parent.name == "sup" and "footnotereference" in classes:
+                    continue
+            parts.append(str(descendant))
+    if parts:
+        return _norm_space("".join(parts))
     return _norm_space(node.get_text(" ", strip=True))
 
 
@@ -138,42 +161,30 @@ def _stable_hash(payload: str) -> str:
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
 
-def _normalize_section_number(base: str, attached: str | None, token: str | None) -> str:
-    letter = attached or token or ""
-    return f"{base}{letter}"
-
-
 def _parse_section_number(text: str) -> str | None:
     match = SECTION_NUM_RE.search(text)
     if not match:
         return None
-    return _normalize_section_number(
-        match.group("base"),
-        match.group("attached"),
-        match.group("token"),
-    )
-
-
-def _parse_article_number(text: str) -> str | None:
-    match = ART_NUM_RE.search(text)
-    if not match:
-        return None
-    num = match.group("num") or match.group("num2")
-    return f"art-{num}" if num else None
+    return _normalize_section_body(match.group("body"))
 
 
 def _parse_section_header(text: str) -> tuple[str, str] | None:
     match = SECTION_HEADER_RE.match(_norm_space(text))
     if not match:
         return None
-    number = _normalize_section_number(
-        match.group("base"),
-        match.group("attached"),
-        match.group("token"),
-    )
-    title = _norm_space(match.group("title") or "")
-    title = title.lstrip(". ").strip()
+    number = _normalize_section_body(match.group("body"))
+    title = _norm_space(match.group("title") or "").lstrip(". ").strip()
     return number, title
+
+
+def _parse_article_number(text: str) -> str | None:
+    match = ART_NUM_RE.search(text)
+    if not match:
+        return None
+    if match.group("roman"):
+        return f"art-{match.group('roman').upper()}"
+    num = match.group("num") or match.group("num2") or match.group("num3")
+    return f"art-{num}" if num else None
 
 
 def _has_class(tag: Tag, name: str) -> bool:
@@ -199,16 +210,21 @@ class GraphBuilder:
         self.nodes: list[dict[str, Any]] = []
         self.edges: list[dict[str, Any]] = []
         self._node_ids: set[str] = set()
-        self._edge_ids: set[str] = set()
-        self._ref_keys: dict[str, str] = {}
+        self._edge_keys: set[tuple[str, str, str]] = set()
         self._edge_ordinal = 0
+        self._ref_keys: dict[str, str] = {}
+        self.section_ids_by_number: dict[str, list[str]] = {}
 
-    def add_node(self, node: dict[str, Any]) -> str:
+    def add_node(self, node: dict[str, Any], *, allow_existing: bool = False) -> str:
         node_id = str(node["id"])
         if node_id in self._node_ids:
-            return node_id
+            if allow_existing:
+                return node_id
+            raise InputError(f"duplicate node id: {node_id}")
         self._node_ids.add(node_id)
         self.nodes.append(node)
+        if node.get("type") == "section" and node.get("number"):
+            self.section_ids_by_number.setdefault(str(node["number"]), []).append(node_id)
         return node_id
 
     def add_edge(
@@ -221,11 +237,12 @@ class GraphBuilder:
     ) -> str | None:
         if from_id not in self._node_ids or to_id not in self._node_ids:
             return None
+        key = (edge_type, from_id, to_id)
+        if key in self._edge_keys:
+            return None
+        self._edge_keys.add(key)
         self._edge_ordinal += 1
         edge_id = f"edge:{edge_type}:{from_id}:{to_id}:{self._edge_ordinal}"
-        if edge_id in self._edge_ids:
-            return edge_id
-        self._edge_ids.add(edge_id)
         edge: dict[str, Any] = {
             "id": edge_id,
             "type": edge_type,
@@ -251,7 +268,6 @@ class GraphBuilder:
         key = citation_norm.lower()
         if key in self._ref_keys:
             ref_id = self._ref_keys[key]
-            # Enrich existing node if useful
             for node in self.nodes:
                 if node["id"] == ref_id:
                     if href and not node.get("href"):
@@ -263,9 +279,8 @@ class GraphBuilder:
                     break
             return ref_id
         ref_id = f"reference:{_slug(citation_norm)}"
-        # Global uniqueness if slug collides on different citations
         if ref_id in self._node_ids:
-            ref_id = f"{ref_id}-{len(self._ref_keys)+1}"
+            ref_id = f"{ref_id}-{len(self._ref_keys) + 1}"
         self._ref_keys[key] = ref_id
         self.add_node(
             {
@@ -305,7 +320,6 @@ def _detect_lov_id(soup: BeautifulSoup, source_hint: str | None = None) -> str:
     if meta:
         return _format_lov_id(*meta.groups())
     if source_hint:
-        # nl-20110624-030 → 2011-06-24-30
         nl = re.search(r"nl-(\d{4})(\d{2})(\d{2})-(\d+)", source_hint)
         if nl:
             return _format_lov_id(*nl.groups())
@@ -336,57 +350,92 @@ def _detect_short_title(soup: BeautifulSoup) -> str | None:
 
 
 def _chapter_context(article: Tag, lov_id: str) -> tuple[str, str, str]:
-    """Return (chapter_id_number, chapter_title, chapter_node_id_suffix)."""
     for parent in article.parents:
         if not isinstance(parent, Tag) or parent.name != "section":
             continue
         heading = parent.find(re.compile(r"^h[1-6]$"))
-        if not heading:
-            continue
-        text = _text_of(heading)
-        match = CHAPTER_RE.match(text)
+        text = _text_of(heading) if heading else ""
+        match = CHAPTER_RE.match(text) if text else None
+        section_key = parent.get("id") or parent.get("data-name") or "kap"
         if match:
             number, title = match.groups()
-            return number, _norm_space(title), number
+            return number, _norm_space(title), section_key
         data_name = parent.get("data-name") or ""
         if data_name.startswith("kap"):
             number = data_name.replace("kap", "")
-            return number, text or f"Kapittel {number}", number
+            return number, text or f"Kapittel {number}", section_key
+        if text:
+            return section_key, text, section_key
     return "0", "Uten kapittel", "0"
 
 
-def _direct_legal_paragraphs(article: Tag) -> list[tuple[str, str, str | None]]:
-    """Return (text, kind, list_label) for ledd and list punkter, excluding notes."""
-    blocks: list[tuple[str, str, str | None]] = []
+def _article_section_id(article: Tag, lov_id: str) -> str:
+    """Stable unique section id using element id / ancestor path / Lovdata URL."""
+    # Prefer document-unique HTML id (Lovdata URLs can collide across treaty parts).
+    html_id = article.get("id")
+    if html_id:
+        return f"section:{lov_id}:{html_id}"
+    parts: list[str] = []
+    for parent in reversed(list(article.parents)):
+        if isinstance(parent, Tag) and parent.name == "section":
+            parts.append(parent.get("id") or parent.get("data-name") or "sec")
+    parts.append(article.get("data-name") or "article")
+    if any(parts):
+        return f"section:{lov_id}:{_slug('/'.join(parts))}"
+    url = article.get("data-lovdata-url") or article.get("data-lovdata-URL")
+    if url:
+        return f"section:{_slug(url)}"
+    raise InputError("legalArticle missing id/data-name for stable section id")
+
+
+def _ledd_own_text(legal_p: Tag) -> str:
+    """Text of a ledd excluding nested list items (avoids 'å:forebygge' glue)."""
+    parts: list[str] = []
+    for child in legal_p.children:
+        if isinstance(child, NavigableString):
+            parts.append(str(child))
+            continue
+        if not isinstance(child, Tag):
+            continue
+        if child.name in {"ol", "ul"}:
+            continue
+        if _has_class(child, "listArticle") or _has_class(child, "defaultList"):
+            continue
+        if _is_skipped(child):
+            continue
+        parts.append(child.get_text(" ", strip=True))
+    return _norm_space("".join(parts))
+
+
+def _direct_legal_paragraphs(article: Tag) -> list[tuple[str, str, str | None, str | None]]:
+    """Return (text, kind, list_label, parent_ledd_key) for ledd and punkter."""
+    blocks: list[tuple[str, str, str | None, str | None]] = []
+    ledd_index = 0
     for child in article.children:
         if not isinstance(child, Tag):
             continue
         if _is_skipped(child):
             continue
         if child.name == "article" and _has_class(child, "legalP"):
-            text = _text_of(child)
+            ledd_index += 1
+            ledd_key = f"ledd-{ledd_index}"
+            text = _ledd_own_text(child) or _text_of(child)
             if text:
-                blocks.append((text, "ledd", None))
-            # Include numbered/lettered list items under this ledd
+                blocks.append((text, "ledd", None, None))
             for li in child.find_all("li", recursive=True):
                 label = li.get("data-name") or li.get("value")
                 list_article = li.find("article", class_="listArticle")
                 target = list_article or li
-                # Prefer the listArticle's legalP text
-                legal_p = None
-                if isinstance(target, Tag):
-                    legal_p = target.find("article", class_="legalP")
-                text = _text_of(legal_p or target)
-                if text:
-                    blocks.append((text, "punkt", str(label) if label is not None else None))
-        elif child.name == "article" and _has_class(child, "changesToParent"):
-            continue
+                legal_p = target.find("article", class_="legalP") if isinstance(target, Tag) else None
+                punkt_text = _text_of(legal_p or target)
+                if punkt_text:
+                    blocks.append((punkt_text, "punkt", str(label) if label is not None else None, ledd_key))
         elif child.name in {"ol", "ul"}:
             for li in child.find_all("li", recursive=False):
                 label = li.get("data-name") or li.get("value")
                 text = _text_of(li)
                 if text:
-                    blocks.append((text, "punkt", str(label) if label is not None else None))
+                    blocks.append((text, "punkt", str(label) if label is not None else None, None))
     return blocks
 
 
@@ -420,6 +469,15 @@ def _href_law_id(href: str | None) -> str | None:
     return _format_lov_id(*match.groups())
 
 
+def _resolve_internal_section(builder: GraphBuilder, number: str | None) -> str | None:
+    if not number:
+        return None
+    ids = builder.section_ids_by_number.get(number) or []
+    if len(ids) == 1:
+        return ids[0]
+    return None
+
+
 def _extract_structure_refs(
     builder: GraphBuilder,
     source_id: str,
@@ -435,23 +493,18 @@ def _extract_structure_refs(
         href: str | None = None,
         target_section: str | None = None,
         evidence: str,
+        require_concrete: bool = False,
     ) -> None:
         target_law = _href_law_id(href)
-        to_id = None
-        lov_id = None
-        for node in builder.nodes:
-            if node["type"] == "law":
-                lov_id = node.get("lov_id")
-                break
-        if target_section and lov_id:
-            internal = f"section:{lov_id}:{target_section.replace(' ', '')}"
-            if internal in builder._node_ids:
-                to_id = internal
+        concrete = bool(target_section or target_law or (href and LOV_HREF_RE.search(href)))
+        if require_concrete and not concrete:
+            return
+        to_id = _resolve_internal_section(builder, target_section)
         if to_id is None:
             to_id = builder.get_or_create_reference(
                 citation,
                 href=href,
-                target_section=target_section.replace(" ", "") if target_section else None,
+                target_section=target_section,
                 target_law=target_law,
             )
         if to_id:
@@ -460,19 +513,13 @@ def _extract_structure_refs(
     for anchor in anchors:
         if not isinstance(anchor, Tag):
             continue
-        # Skip anchors inside skipped regions
-        skip = False
-        for parent in anchor.parents:
-            if isinstance(parent, Tag) and _is_skipped(parent):
-                skip = True
-                break
-        if skip:
+        if any(isinstance(p, Tag) and _is_skipped(p) for p in anchor.parents):
             continue
         href = anchor.get("href")
         label = _text_of(anchor)
         if not label and not href:
             continue
-        section = _parse_section_number(label) if "§" in label else None
+        section = _parse_section_number(label) if label and "§" in label else None
         citation = label or href
         link_ref(
             citation,
@@ -483,83 +530,51 @@ def _extract_structure_refs(
         )
 
     for text in texts:
-        # hjemmel i … → HJEMLER
         for match in HJEMMEL_RE.finditer(text):
             body = _norm_space(match.group("body"))
             section = _parse_section_number(body)
-            citation = body if body.startswith("§") or body.lower().startswith("kapittel") else f"hjemmel i {body}"
+            href_match = LOV_HREF_RE.search(body)
+            href = href_match.group(0) if href_match else None
+            if not section and not href and not body.lower().startswith("kapittel"):
+                continue
+            citation = f"§ {section}" if section else body
             link_ref(
-                citation if not section else f"§ {section}",
+                citation,
                 "HJEMLER",
+                href=href,
                 target_section=section,
                 evidence="hjemmel i",
+                require_concrete=True,
             )
 
-        # oppheves … → OPPHEVER from current law/section to referenced instrument
         for match in OPPHEVER_RE.finditer(text):
             body = _norm_space(match.group("body"))
             if not body:
+                continue
+            # Require identifiable lov/forskrift target (date/nr or href-like).
+            if not re.search(r"\b(lov|forskrift)\b", body, re.I):
+                continue
+            if not re.search(r"\d{4}|\bnr\.?\s*\d+", body, re.I):
                 continue
             ref_id = builder.get_or_create_reference(body)
             if ref_id:
                 builder.add_edge("OPPHEVER", source_id, ref_id, evidence="oppheves")
 
-        for match in OPPHEVET_VED_RE.finditer(text):
-            body = _norm_space(match.group("body"))
-            ref_id = builder.get_or_create_reference(body)
-            # Repealing instrument OPPHEVER this source — edge must start from law/section.
-            # Represent as HENVISER_TIL to the repealing act; OPPHEVER only when we speak as repealer.
-            if ref_id:
-                builder.add_edge("HENVISER_TIL", source_id, ref_id, evidence="opphevet ved")
-
-        # Named laws / forskrifter
         for match in NAMED_LAW_RE.finditer(text):
             label = _norm_space(match.group("label"))
-            if label.lower() in {"dersom", "når", "hvis"}:
-                continue
             raw_section = match.group("section")
             section = _parse_section_number(f"§ {raw_section}") if raw_section else None
             citation = label if not section else f"{label} § {section}"
             link_ref(citation, "HENVISER_TIL", target_section=section, evidence="named citation")
 
-        # Bare § / §§ lists (including "§§ 3 og 4")
         for match in BARE_SECTION_RE.finditer(text):
-            first = _parse_section_number(f"§ {match.group('first')}")
-            if first:
-                link_ref(f"§ {first}", "HENVISER_TIL", target_section=first, evidence="bare section citation")
-            # Additional numbers in the same §§ clause
-            for extra in re.finditer(
-                r"(?:,|og)\s*§?\s*(\d+(?:-\d+)?(?:[A-Za-z]|\s+[A-Za-z]\b)?)",
-                match.group(0),
-            ):
-                num = _parse_section_number(f"§ {extra.group(1)}")
-                if num:
-                    link_ref(f"§ {num}", "HENVISER_TIL", target_section=num, evidence="bare section citation")
+            num = _normalize_section_body(match.group("body"))
+            if num:
+                link_ref(f"§ {num}", "HENVISER_TIL", target_section=num, evidence="bare section citation")
 
         for match in KAPITTEL_REF_RE.finditer(text):
             num = match.group("num")
             link_ref(f"kapittel {num}", "HENVISER_TIL", evidence="kapittel citation")
-
-
-def _ingest_changes_to_parent(builder: GraphBuilder, source_id: str, article: Tag) -> None:
-    """Record amending citations from Lovdata notes without treating them as ledd.
-
-    Vedlegg A ENDRER points amending instrument → amended text. These notes say
-    'Endret ved lov X' (amended *by* X), so we keep them as HENVISER_TIL only.
-    ENDRER is emitted from metadata when *this* law changes other documents.
-    """
-    for note in article.find_all("article", class_="changesToParent"):
-        for anchor in note.find_all("a", href=True):
-            href = anchor.get("href")
-            label = _text_of(anchor) or href
-            ref_id = builder.get_or_create_reference(label, href=href, target_law=_href_law_id(href))
-            if ref_id:
-                builder.add_edge(
-                    "HENVISER_TIL",
-                    source_id,
-                    ref_id,
-                    evidence="changesToParent citation",
-                )
 
 
 def _ingest_metadata_edges(builder: GraphBuilder, soup: BeautifulSoup, law_node_id: str) -> None:
@@ -571,16 +586,34 @@ def _ingest_metadata_edges(builder: GraphBuilder, soup: BeautifulSoup, law_node_
             ref_id = builder.get_or_create_reference(label, href=href, target_law=_href_law_id(href))
             if ref_id:
                 builder.add_edge("ENDRER", law_node_id, ref_id, evidence="metadata changesToDocuments")
-    misc = soup.select_one("dd.miscInformation")
-    if misc:
-        text = _text_of(misc)
-        if re.search(r"tidligere\s+lover|opphev", text, re.I):
-            for anchor in misc.find_all("a", href=True):
-                href = anchor.get("href")
-                label = _text_of(anchor) or href
-                ref_id = builder.get_or_create_reference(label, href=href, target_law=_href_law_id(href))
-                if ref_id:
-                    builder.add_edge("OPPHEVER", law_node_id, ref_id, evidence="metadata miscInformation")
+
+
+def _extract_article_number(article: Tag) -> str | None:
+    data_name = article.get("data-name") or ""
+    value = article.select_one(".legalArticleValue")
+    header_text = _text_of(article.select_one(".legalArticleHeader")) or _text_of(value)
+    number = None
+
+    if data_name.startswith("§"):
+        number = _parse_section_number(data_name if "§ " in data_name else data_name.replace("§", "§ ", 1))
+        if number is None:
+            number = _normalize_section_body(data_name.lstrip("§"))
+    elif data_name:
+        number = _parse_article_number(data_name)
+        if number is None and re.fullmatch(rf"a[IVXLCDM]+", data_name, re.I):
+            number = f"art-{data_name[1:].upper()}"
+        if number is None and "/" in data_name:
+            number = data_name.replace("/", "-")
+        elif number is None and re.fullmatch(rf"\d+[{LETTER}]?", data_name.strip()):
+            number = data_name.strip()
+
+    value_text = _text_of(value) if value is not None else ""
+    if number is None and value_text:
+        number = _parse_section_number(value_text) or _parse_article_number(value_text)
+    if number is None and header_text:
+        parsed = _parse_section_header(header_text)
+        number = parsed[0] if parsed else _parse_article_number(header_text)
+    return number
 
 
 def _parse_nlod(soup: BeautifulSoup, *, source: str, builder: GraphBuilder, law_node_id: str, lov_id: str) -> bool:
@@ -590,48 +623,27 @@ def _parse_nlod(soup: BeautifulSoup, *, source: str, builder: GraphBuilder, law_
         return False
 
     chapters_seen: set[str] = set()
+    article_section_ids: list[str] = []
 
     for article in articles:
         if not isinstance(article, Tag):
             continue
-        value = article.select_one(".legalArticleValue")
-        title_el = article.select_one(".legalArticleTitle")
-        data_name = article.get("data-name") or ""
-        header_text = _text_of(article.select_one(".legalArticleHeader")) or _text_of(value)
-        number = None
-        if data_name.startswith("§"):
-            number = _parse_section_number(data_name.replace("§", "§ "))
-            if number is None:
-                number = data_name.lstrip("§").strip()
-        elif data_name:
-            number = _parse_article_number(data_name)
-            if number is None and "/" in data_name:
-                # Historical addresses like b1/k21/a15
-                number = data_name.replace("/", "-")
-            elif number is None and re.fullmatch(r"\d+[a-zA-Z]?", data_name.strip()):
-                number = data_name.strip()
-        value_text = _text_of(value) if value is not None else ""
-        if number is None and value_text:
-            number = _parse_section_number(value_text) or _parse_article_number(value_text)
-        if number is None and header_text:
-            parsed = _parse_section_header(header_text)
-            number = parsed[0] if parsed else None
-            if number is None:
-                number = _parse_article_number(header_text)
+        number = _extract_article_number(article)
         if not number:
             continue
 
+        title_el = article.select_one(".legalArticleTitle")
+        header_text = _text_of(article.select_one(".legalArticleHeader"))
         title = _text_of(title_el) if title_el else ""
         if not title and header_text:
             parsed = _parse_section_header(header_text)
             title = parsed[1] if parsed else ""
         title = title.lstrip(". ").strip()
-        # Older NLOD acts often omit legalArticleTitle; keep a non-empty structural label.
         if not title:
-            title = f"§ {number}"
+            title = f"§ {number}" if not number.startswith("art-") else number.replace("art-", "Art ")
 
-        chap_num, chap_title, _ = _chapter_context(article, lov_id)
-        chapter_id = f"chapter:{lov_id}:{chap_num}"
+        chap_num, chap_title, chap_key = _chapter_context(article, lov_id)
+        chapter_id = f"chapter:{lov_id}:{_slug(str(chap_key))}"
         if chapter_id not in chapters_seen:
             chapters_seen.add(chapter_id)
             builder.add_node(
@@ -639,13 +651,13 @@ def _parse_nlod(soup: BeautifulSoup, *, source: str, builder: GraphBuilder, law_
                     "id": chapter_id,
                     "type": "chapter",
                     "law_id": law_node_id,
-                    "number": chap_num,
+                    "number": str(chap_num),
                     "title": chap_title,
                 }
             )
             builder.add_edge("CONTAINS", law_node_id, chapter_id)
 
-        section_id = f"section:{lov_id}:{number}"
+        section_id = _article_section_id(article, lov_id)
         status = "repealed" if re.search(r"\(Opphevet\)", title, re.I) else "in_force"
         builder.add_node(
             {
@@ -659,11 +671,16 @@ def _parse_nlod(soup: BeautifulSoup, *, source: str, builder: GraphBuilder, law_
                 "source_anchor": article.get("id"),
             }
         )
+        article_section_ids.append(section_id)
         builder.add_edge("CONTAINS", chapter_id, section_id)
 
         blocks = _direct_legal_paragraphs(article)
-        block_texts = [b[0] for b in blocks]
-        for ordinal, (text, kind, label) in enumerate(blocks, start=1):
+        ledd_ids: dict[str, str] = {}
+        paragraph_ids: list[str] = []
+        block_texts: list[str] = []
+        ordinal = 0
+        for text, kind, label, parent_ledd in blocks:
+            ordinal += 1
             paragraph_id = f"paragraph:{section_id}:{ordinal}"
             node = {
                 "id": paragraph_id,
@@ -674,14 +691,25 @@ def _parse_nlod(soup: BeautifulSoup, *, source: str, builder: GraphBuilder, law_
                 "kind": kind if not label else f"{kind}:{label}",
             }
             builder.add_node(node)
-            builder.add_edge("CONTAINS", section_id, paragraph_id)
+            paragraph_ids.append(paragraph_id)
+            block_texts.append(text)
+            if kind == "ledd":
+                ledd_ids[f"ledd-{len(ledd_ids) + 1}"] = paragraph_id
+                builder.add_edge("CONTAINS", section_id, paragraph_id)
+            elif parent_ledd and parent_ledd in ledd_ids:
+                builder.add_edge("CONTAINS", ledd_ids[parent_ledd], paragraph_id)
+            else:
+                builder.add_edge("CONTAINS", section_id, paragraph_id)
 
-        _extract_conditions(builder, section_id, block_texts)
+        _extract_conditions(builder, section_id, [t for t, k, *_ in blocks if k == "ledd"])
 
         anchors = [
             a
             for a in article.find_all("a", href=True)
             if not any(isinstance(p, Tag) and _is_skipped(p) for p in a.parents)
+            and not any(
+                isinstance(p, Tag) and _has_class(p, "changesToParent") for p in a.parents
+            )
         ]
         _extract_structure_refs(
             builder,
@@ -690,94 +718,88 @@ def _parse_nlod(soup: BeautifulSoup, *, source: str, builder: GraphBuilder, law_
             anchors,
             law_node_id=law_node_id,
         )
-        _ingest_changes_to_parent(builder, section_id, article)
+        # changesToParent notes are excluded from ledd/anchors; no HENVISER_TIL spam.
 
-    # Endringslover often have roman-numeral <section> blocks with legalP but no legalArticle.
-    root = main or soup
-    for section in root.find_all("section"):
-        if not isinstance(section, Tag):
-            continue
-        if section.find("article", class_="legalArticle"):
-            continue
-        heading = section.find(re.compile(r"^h[1-6]$"))
-        heading_text = _text_of(heading) if heading else (section.get("data-name") or "del")
-        if not heading_text:
-            continue
-        chap_match = CHAPTER_RE.match(heading_text)
-        if chap_match:
-            chap_num, chap_title = chap_match.groups()
-        else:
-            chap_num = (section.get("data-name") or heading_text).replace(" ", "-")[:32]
-            chap_title = heading_text
-        chapter_id = f"chapter:{lov_id}:{chap_num}"
-        if chapter_id not in chapters_seen:
-            chapters_seen.add(chapter_id)
-            builder.add_node(
-                {
-                    "id": chapter_id,
-                    "type": "chapter",
-                    "law_id": law_node_id,
-                    "number": str(chap_num),
-                    "title": _norm_space(chap_title),
-                }
-            )
-            builder.add_edge("CONTAINS", law_node_id, chapter_id)
-
-        section_number = str(chap_num)
-        section_id = f"section:{lov_id}:{section_number}"
-        if section_id in builder._node_ids:
-            section_id = f"section:{lov_id}:{section_number}-block"
-        builder.add_node(
-            {
-                "id": section_id,
-                "type": "section",
-                "law_id": law_node_id,
-                "chapter_id": chapter_id,
-                "number": section_number,
-                "title": _norm_space(heading_text),
-                "status": "in_force",
-                "source_anchor": section.get("id"),
-            }
-        )
-        builder.add_edge("CONTAINS", chapter_id, section_id)
-
-        blocks: list[str] = []
-        for child in section.children:
-            if not isinstance(child, Tag):
+    # Amendment acts with no legalArticle: only then synthesize sections from legalP blocks.
+    if not articles:
+        root = main or soup
+        for section in root.find_all("section"):
+            if not isinstance(section, Tag):
                 continue
-            if _is_skipped(child):
-                continue
-            if child.name == "article" and (
-                _has_class(child, "legalP") or _has_class(child, "defaultP")
-            ):
-                text = _text_of(child)
+            heading = section.find(re.compile(r"^h[1-6]$"))
+            heading_text = _text_of(heading) if heading else (section.get("data-name") or "")
+            legal_ps = [
+                p
+                for p in section.find_all("article", recursive=True)
+                if isinstance(p, Tag)
+                and (_has_class(p, "legalP") or _has_class(p, "defaultP"))
+                and not _is_skipped(p)
+            ]
+            blocks = []
+            for p in legal_ps:
+                text = _text_of(p)
                 if text and text not in {"– – –", "- - -"}:
                     blocks.append(text)
-        for ordinal, text in enumerate(blocks, start=1):
-            paragraph_id = f"paragraph:{section_id}:{ordinal}"
+            if not blocks:
+                continue
+            chap_match = CHAPTER_RE.match(heading_text) if heading_text else None
+            if chap_match:
+                chap_num, chap_title = chap_match.groups()
+            else:
+                chap_num = (section.get("data-name") or heading_text or "del").replace(" ", "-")[:32]
+                chap_title = heading_text or str(chap_num)
+            section_key = section.get("id") or str(chap_num)
+            chapter_id = f"chapter:{lov_id}:{_slug(section_key)}"
+            if chapter_id not in chapters_seen:
+                chapters_seen.add(chapter_id)
+                builder.add_node(
+                    {
+                        "id": chapter_id,
+                        "type": "chapter",
+                        "law_id": law_node_id,
+                        "number": str(chap_num),
+                        "title": _norm_space(chap_title),
+                    }
+                )
+                builder.add_edge("CONTAINS", law_node_id, chapter_id)
+            section_id = f"section:{lov_id}:{_slug(section_key)}"
             builder.add_node(
                 {
-                    "id": paragraph_id,
-                    "type": "paragraph",
-                    "section_id": section_id,
-                    "ordinal": ordinal,
-                    "text": text,
-                    "kind": "ledd",
+                    "id": section_id,
+                    "type": "section",
+                    "law_id": law_node_id,
+                    "chapter_id": chapter_id,
+                    "number": str(chap_num),
+                    "title": _norm_space(heading_text or str(chap_num)),
+                    "status": "in_force",
+                    "source_anchor": section.get("id"),
                 }
             )
-            builder.add_edge("CONTAINS", section_id, paragraph_id)
-        anchors = [
-            a
-            for a in section.find_all("a", href=True)
-            if not any(isinstance(p, Tag) and _is_skipped(p) for p in a.parents)
-        ]
-        _extract_structure_refs(builder, section_id, blocks, anchors, law_node_id=law_node_id)
+            builder.add_edge("CONTAINS", chapter_id, section_id)
+            for ordinal, text in enumerate(blocks, start=1):
+                paragraph_id = f"paragraph:{section_id}:{ordinal}"
+                builder.add_node(
+                    {
+                        "id": paragraph_id,
+                        "type": "paragraph",
+                        "section_id": section_id,
+                        "ordinal": ordinal,
+                        "text": text,
+                        "kind": "ledd",
+                    }
+                )
+                builder.add_edge("CONTAINS", section_id, paragraph_id)
+            anchors = [
+                a
+                for a in section.find_all("a", href=True)
+                if not any(isinstance(p, Tag) and _is_skipped(p) for p in a.parents)
+            ]
+            _extract_structure_refs(builder, section_id, blocks, anchors, law_node_id=law_node_id)
 
     return sum(1 for n in builder.nodes if n["type"] == "section") > 0
 
 
 def _paragraph_blocks_legacy(section_header: Tag) -> list[str]:
-    """Legacy synthetic-fixture paragraph collection."""
     blocks: list[str] = []
 
     def append_unique(text: str) -> None:
@@ -832,18 +854,17 @@ def _parse_legacy(soup: BeautifulSoup, *, builder: GraphBuilder, law_node_id: st
                     "number": number,
                     "title": _norm_space(chapter_title),
                     "source_anchor": header.get("id"),
-                }
+                },
+                allow_existing=True,
             )
             builder.add_edge("CONTAINS", law_node_id, current_chapter_id)
             continue
 
         parsed = _parse_section_header(text)
         if not parsed:
-            continue
-        if "paragrafHeader" not in (header.get("class") or []) and header.name not in {"h3", "h4", "h5"}:
-            # Still accept § headers
             if not text.lstrip().startswith("§"):
                 continue
+            continue
 
         found = True
         number, section_title = parsed
@@ -856,7 +877,8 @@ def _parse_legacy(soup: BeautifulSoup, *, builder: GraphBuilder, law_node_id: st
                     "law_id": law_node_id,
                     "number": "0",
                     "title": "Uten kapittel",
-                }
+                },
+                allow_existing=True,
             )
             builder.add_edge("CONTAINS", law_node_id, current_chapter_id)
 
@@ -915,7 +937,7 @@ def parse_law_html(
 
     try:
         soup = BeautifulSoup(html, "lxml")
-    except Exception as exc:  # pragma: no cover - lxml rarely raises here
+    except Exception as exc:  # pragma: no cover
         raise InputError(f"failed to parse HTML/XML: {exc}") from exc
 
     title = _detect_title(soup)
@@ -937,7 +959,6 @@ def parse_law_html(
     parsed = _parse_nlod(soup, source=source, builder=builder, law_node_id=law_node_id, lov_id=lov_id)
     if not parsed:
         parsed = _parse_legacy(soup, builder=builder, law_node_id=law_node_id, lov_id=lov_id)
-    # parsed flags whether any sections were added; legacy may still add none.
 
     _ingest_metadata_edges(builder, soup, law_node_id)
 
