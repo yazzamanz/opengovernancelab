@@ -134,6 +134,15 @@ def validate_graph(graph: dict[str, Any], schema: dict[str, Any] | None = None) 
                     errors.append(
                         f"node {node_id!r} eli must be an ELI path/URL, got {eli!r}"
                     )
+                # The ELI names the kind of document; it must agree with the node type.
+                elif node_type == "forskrift" and "/eli/lov/" in eli:
+                    errors.append(
+                        f"node {node_id!r} is a forskrift but its eli is a law ELI, got {eli!r}"
+                    )
+                elif node_type == "law" and "/eli/forskrift/" in eli:
+                    errors.append(
+                        f"node {node_id!r} is a law but its eli is a forskrift ELI, got {eli!r}"
+                    )
             # Temporal fields (charter gyldig_fra / gyldig_til): null or ISO date.
             for date_field in ("valid_from", "valid_to"):
                 if date_field not in node:

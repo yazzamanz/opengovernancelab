@@ -362,3 +362,63 @@ def test_negative_invented_validity_date_rejected():
 def test_assert_valid_raises():
     with pytest.raises(ValidationError):
         assert_valid({"meta": {}, "nodes": [], "edges": []})
+
+
+# ---------------------------------------------------------------- document kind
+
+
+def _document(graph: dict) -> dict:
+    return next(n for n in graph["nodes"] if n["type"] in {"law", "forskrift"})
+
+
+@pytest.mark.parametrize(
+    "source",
+    ["hol.xml", "forskrift/hol.xml", "for-review-hol.xml", "FOR-2011-06-24-30.xml", "pack/forskrift/nl-20110624-030.xml"],
+)
+def test_statute_stays_a_law_whatever_the_file_is_called(nlod_html: str, source: str):
+    """The header says LOV / NL/lov; a directory or filename must not override it."""
+    doc = _document(parse_law_html(nlod_html, source=source))
+    assert doc["type"] == "law"
+    assert doc["id"] == "law:2011-06-24-30"
+    assert doc["eli"] == "https://lovdata.no/eli/lov/2011/06/24/30"
+
+
+def test_header_metadata_marks_a_regulation_under_any_path(nlod_html: str):
+    as_regulation = (
+        nlod_html.replace("LOV-2011-06-24-30", "FOR-2011-06-24-30")
+        .replace("NL/lov/2011-06-24-30", "SF/forskrift/2011-06-24-30")
+        .replace("/eli/lov/2011/06/24/30", "/eli/forskrift/2011/06/24/30")
+    )
+    for source in ("hol.xml", "nl/nl-20110624-030.xml"):
+        doc = _document(parse_law_html(as_regulation, source=source))
+        assert (doc["type"], doc["id"]) == ("forskrift", "forskrift:2011-06-24-30")
+        assert "/eli/forskrift/" in doc["eli"]
+
+
+def test_filename_pattern_is_the_only_path_fallback():
+    from bs4 import BeautifulSoup
+
+    from law_graph_agent.parser import _detect_document_kind
+
+    bare = BeautifulSoup("<html><body><p>no header</p></body></html>", "lxml")
+    assert _detect_document_kind(bare, "sf/sf-20111216-1256.xml") == "forskrift"
+    assert _detect_document_kind(bare, "forskrift/anything.xml") == "law"
+    assert _detect_document_kind(bare, "for-review.xml") == "law"
+    assert _detect_document_kind(bare, None) == "law"
+
+
+@pytest.mark.parametrize(
+    "node_type, node_id, eli, expected",
+    [
+        ("forskrift", "forskrift:2011-06-24-30", "https://lovdata.no/eli/lov/2011/06/24/30", "is a forskrift but its eli is a law ELI"),
+        ("law", "law:2011-12-16-1256", "https://lovdata.no/eli/forskrift/2011/12/16/1256", "is a law but its eli is a forskrift ELI"),
+    ],
+)
+def test_validator_rejects_eli_of_the_other_kind(node_type: str, node_id: str, eli: str, expected: str):
+    schema = load_schema()
+    graph = {
+        "meta": {"schema_version": schema["version"], "source": "t", "agent": "t"},
+        "nodes": [{"id": node_id, "type": node_type, "title": "T", "eli": eli, "lov_id": node_id.split(":", 1)[1]}],
+        "edges": [],
+    }
+    assert any(expected in error for error in validate_graph(graph, schema))

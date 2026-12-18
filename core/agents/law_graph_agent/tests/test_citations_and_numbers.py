@@ -82,6 +82,8 @@ def test_expand_letter_range_inclusive_latin():
     assert _expand_letter_range("12", "a", "c") == ["12a", "12b", "12c"]
     assert _expand_letter_range("12", "A", "C") == ["12a", "12b", "12c"]
     assert _expand_letter_range("7", "b", "b") == ["7b"]
+    # A reversed pair is not a range: only the section the text names is kept.
+    assert _expand_letter_range("12", "c", "a") == ["12c"]
     assert _parse_section_number("§ 17aa") == "17aa"
     assert _parse_section_number("§ 12 a-c") == "12a"
 

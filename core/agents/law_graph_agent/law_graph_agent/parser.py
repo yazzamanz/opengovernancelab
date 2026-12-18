@@ -257,7 +257,10 @@ def _normalize_section_body(body: str) -> str:
 
 
 def _expand_letter_range(number: str, start: str, end: str) -> list[str]:
-    """Expand ``12`` + ``a``–``c`` to ``['12a', '12b', '12c']`` (inclusive Latin)."""
+    """Expand ``12`` + ``a``–``c`` to ``['12a', '12b', '12c']`` (inclusive Latin).
+
+    A reversed pair (``c``–``a``) gives only ``['12c']``.
+    """
     left = (start or "").lower()
     right = (end or "").lower()
     base = _normalize_section_body(number)
@@ -272,8 +275,10 @@ def _expand_letter_range(number: str, start: str, end: str) -> list[str]:
     ):
         return [f"{base}{left}"] if base and left else ([base] if base else [])
     lo, hi = ord(left), ord(right)
-    if hi < lo or hi - lo > 25:
-        return [f"{base}{left}", f"{base}{right}"]
+    if hi < lo:
+        # "12 c-a" is not a range. Keep the one section the text names and
+        # do not emit the second letter as a target of its own.
+        return [f"{base}{left}"]
     return [f"{base}{chr(code)}" for code in range(lo, hi + 1)]
 
 
@@ -834,24 +839,42 @@ def _format_lov_id(y: str, m: str, d: str, n: str | None) -> str:
     return f"{int(y):04d}-{int(m):02d}-{int(d):02d}-{int(n or 0)}"
 
 
+_KIND_FILENAME_RE = re.compile(r"(?:^|/)sf-\d{8}-", re.IGNORECASE)
+
+
+def _kind_from_metadata(text: str) -> str | None:
+    """Document kind stated by one Lovdata header field, or ``None`` when it does not say.
+
+    Covers ``dd.eli`` (``/eli/forskrift/…``), ``dd.refid`` (``forskrift/…``),
+    ``dd.legacyID`` (``FOR-…`` / ``LOV-…``) and ``dd.dokid`` (``SF/forskrift/…``,
+    ``NL/lov/…``).
+    """
+    low = text.strip().lower()
+    if not low:
+        return None
+    if "/eli/forskrift/" in low or low.startswith(("for-", "forskrift/")) or "/forskrift/" in low:
+        return "forskrift"
+    if "/eli/lov/" in low or low.startswith(("lov-", "lov/")) or "/lov/" in low:
+        return "law"
+    return None
+
+
 def _detect_document_kind(soup: BeautifulSoup, source_hint: str | None = None) -> str:
-    """Return ``forskrift`` when Lovdata metadata marks a regulation, else ``law``."""
-    blobs: list[str] = []
-    for sel in ("dd.eli", "dd.refid", "dd.legacyID"):
+    """Return ``forskrift`` when Lovdata metadata marks a regulation, else ``law``.
+
+    The document's own header decides. The file path is used only when the
+    header says nothing, and then only Lovdata's ``sf-YYYYMMDD-N`` filename
+    pattern counts: a directory or a filename prefix must never turn a statute
+    into a regulation.
+    """
+    for sel in ("dd.eli", "dd.refid", "dd.legacyID", "dd.dokid"):
         dd = soup.select_one(sel)
         if dd:
-            blobs.append(_text_of(dd))
-    if source_hint:
-        blobs.append(source_hint)
-    for blob in blobs:
-        low = blob.lower()
-        if (
-            low.startswith("for-")
-            or "forskrift/" in low
-            or "/eli/forskrift/" in low
-            or re.search(r"(?:^|/)sf-\d{8}-", low)
-        ):
-            return "forskrift"
+            kind = _kind_from_metadata(_text_of(dd))
+            if kind:
+                return kind
+    if source_hint and _KIND_FILENAME_RE.search(source_hint):
+        return "forskrift"
     return "law"
 
 

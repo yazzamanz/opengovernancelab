@@ -569,3 +569,30 @@ def test_no_law_prefix_collision_for_known_overlap(forskrift_pack: Path):
             if doc.get("lov_id") in overlaps:
                 assert doc["type"] == "law"
                 assert doc["id"] == f"law:{doc['lov_id']}"
+
+
+def test_overlapping_law_and_forskrift_share_no_child_ids(forskrift_pack: Path):
+    """Chapter/section ids use the bare date-nr, so the two overlaps share a namespace.
+
+    Today their anchors differ and nothing clashes. This fails if a later pack
+    gives a law and a regulation with the same date-nr the same anchor, which
+    would put two different sections under one id in a merged graph.
+    """
+    overlaps = {"1947-04-26-1": "19470426", "2008-01-11-2": "20080111"}
+    ids_by_doc: dict[str, dict[str, set[str]]] = {key: {} for key in overlaps}
+    for pack in (resolve_nlod_pack(), forskrift_pack):
+        with tarfile.open(pack, "r:bz2") as tar:
+            for member in tar.getmembers():
+                if not member.isfile() or not any(stamp in member.name for stamp in overlaps.values()):
+                    continue
+                html = tar.extractfile(member).read().decode("utf-8", errors="replace")
+                graph = parse_law_html(html, source=member.name, validate=True)
+                doc = _document_node(graph)
+                if doc.get("lov_id") in overlaps:
+                    structural = {
+                        str(n["id"]) for n in graph["nodes"] if n["type"] not in {"law", "forskrift", "reference"}
+                    } | {str(e["id"]) for e in graph["edges"]}
+                    ids_by_doc[str(doc["lov_id"])][str(doc["id"])] = structural
+    for lov_id, docs in ids_by_doc.items():
+        assert set(docs) == {f"law:{lov_id}", f"forskrift:{lov_id}"}, docs.keys()
+        assert docs[f"law:{lov_id}"].isdisjoint(docs[f"forskrift:{lov_id}"]), lov_id
