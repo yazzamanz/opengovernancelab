@@ -1,0 +1,126 @@
+{
+  "meta": {
+    "schema_version": "1.2.0",
+    "source": "shacl-valid-fixture",
+    "agent": "law_graph_agent",
+    "law_id": "2011-06-24-30",
+    "title": "SHACL valid fixture"
+  },
+  "nodes": [
+    {
+      "id": "law:2011-06-24-30",
+      "type": "law",
+      "title": "Lov om kommunale helse- og omsorgstjenester m.m.",
+      "eli": "https://lovdata.no/eli/lov/2011/06/24/30",
+      "lov_id": "2011-06-24-30",
+      "valid_from": "2012-01-01",
+      "valid_to": null,
+      "date_in_force_raw": "2012-01-01"
+    },
+    {
+      "id": "chapter:2011-06-24-30:12",
+      "type": "chapter",
+      "law_id": "law:2011-06-24-30",
+      "number": "12",
+      "title": "Forskjellige bestemmelser",
+      "valid_from": null,
+      "valid_to": null
+    },
+    {
+      "id": "section:2011-06-24-30:12-1",
+      "type": "section",
+      "law_id": "law:2011-06-24-30",
+      "chapter_id": "chapter:2011-06-24-30:12",
+      "number": "12-1",
+      "title": "Forskrifter"
+    },
+    {
+      "id": "paragraph:section:2011-06-24-30:12-1:1",
+      "type": "paragraph",
+      "section_id": "section:2011-06-24-30:12-1",
+      "ordinal": 1,
+      "text": "Kongen kan gi forskrifter."
+    },
+    {
+      "id": "forskrift:2011-12-16-1256",
+      "type": "forskrift",
+      "title": "Forskrift om habilitering og rehabilitering",
+      "eli": "https://lovdata.no/eli/forskrift/2011/12/16/1256",
+      "lov_id": "2011-12-16-1256",
+      "valid_from": "2012-01-01",
+      "valid_to": null,
+      "date_in_force_raw": "Kongen bestemmer"
+    },
+    {
+      "id": "chapter:2011-12-16-1256:1",
+      "type": "chapter",
+      "law_id": "forskrift:2011-12-16-1256",
+      "number": "1",
+      "title": "Innledende bestemmelser"
+    },
+    {
+      "id": "section:2011-12-16-1256:1",
+      "type": "section",
+      "law_id": "forskrift:2011-12-16-1256",
+      "chapter_id": "chapter:2011-12-16-1256:1",
+      "number": "1",
+      "title": "Formål"
+    },
+    {
+      "id": "reference:helsepersonelloven",
+      "type": "reference",
+      "citation": "helsepersonelloven",
+      "resolved": false
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge:CONTAINS:law:2011-06-24-30:chapter:2011-06-24-30:12:1",
+      "type": "CONTAINS",
+      "from": "law:2011-06-24-30",
+      "to": "chapter:2011-06-24-30:12"
+    },
+    {
+      "id": "edge:CONTAINS:chapter:2011-06-24-30:12:section:2011-06-24-30:12-1:2",
+      "type": "CONTAINS",
+      "from": "chapter:2011-06-24-30:12",
+      "to": "section:2011-06-24-30:12-1"
+    },
+    {
+      "id": "edge:CONTAINS:section:2011-06-24-30:12-1:paragraph:section:2011-06-24-30:12-1:1:3",
+      "type": "CONTAINS",
+      "from": "section:2011-06-24-30:12-1",
+      "to": "paragraph:section:2011-06-24-30:12-1:1"
+    },
+    {
+      "id": "edge:CONTAINS:forskrift:2011-12-16-1256:chapter:2011-12-16-1256:1:4",
+      "type": "CONTAINS",
+      "from": "forskrift:2011-12-16-1256",
+      "to": "chapter:2011-12-16-1256:1"
+    },
+    {
+      "id": "edge:CONTAINS:chapter:2011-12-16-1256:1:section:2011-12-16-1256:1:5",
+      "type": "CONTAINS",
+      "from": "chapter:2011-12-16-1256:1",
+      "to": "section:2011-12-16-1256:1"
+    },
+    {
+      "id": "edge:HJEMLER:forskrift:2011-12-16-1256:section:2011-06-24-30:12-1:6",
+      "type": "HJEMLER",
+      "from": "forskrift:2011-12-16-1256",
+      "to": "section:2011-06-24-30:12-1"
+    },
+    {
+      "id": "edge:HJEMLER:section:2011-12-16-1256:1:law:2011-06-24-30:7",
+      "type": "HJEMLER",
+      "from": "section:2011-12-16-1256:1",
+      "to": "law:2011-06-24-30"
+    },
+    {
+      "id": "edge:HENVISER_TIL:section:2011-06-24-30:12-1:reference:helsepersonelloven:8",
+      "type": "HENVISER_TIL",
+      "from": "section:2011-06-24-30:12-1",
+      "to": "reference:helsepersonelloven"
+    }
+  ]
+}

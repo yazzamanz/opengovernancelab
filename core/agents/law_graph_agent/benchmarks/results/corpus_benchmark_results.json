@@ -1,0 +1,49 @@
+{
+  "corpus": "gjeldende-lover + gjeldende-sentrale-forskrifter",
+  "laws_pack_sha256": "433ebd31318b873773ffe37b80001b32929ba8b6a4378bb865e2b6057227ab4b",
+  "forskrifter_pack_sha256": "22f345502a85624f18e8dabf0cbb93cbdabaf7747119fa8046623480967cae04",
+  "node_count": 620839,
+  "edge_count": 668193,
+  "resolved_reference_edges": 85711,
+  "engines": {
+    "postgres": {
+      "server_version": "17.12",
+      "load_time_ms": 28626.509,
+      "parity_ok": true,
+      "queries_ms": {
+        "forskrifter_on_section": 0.543,
+        "forskrifter_on_law": 1.052,
+        "transitive_endrer": 0.267,
+        "henviser_fan_in": 184.577
+      },
+      "result_sizes": {
+        "forskrifter_on_section": 17,
+        "forskrifter_on_law": 41,
+        "transitive_endrer": 3,
+        "henviser_fan_in": 97
+      }
+    },
+    "oxigraph": {
+      "backend": "pyoxigraph",
+      "load_time_ms": 14799.259,
+      "parity_vs_sql": true,
+      "queries_ms": {
+        "forskrifter_on_section": 0.316,
+        "forskrifter_on_law": 60884.882,
+        "transitive_endrer": 17.963,
+        "henviser_fan_in": 663.955
+      }
+    },
+    "age": {
+      "version": "1.7.0",
+      "load_time_ms": 12507.608,
+      "parity_vs_sql": true,
+      "queries_ms": {
+        "forskrifter_on_section": 10674.43,
+        "forskrifter_on_law": 68033.883,
+        "transitive_endrer": 1342.732,
+        "henviser_fan_in": 1683.62
+      }
+    }
+  }
+}

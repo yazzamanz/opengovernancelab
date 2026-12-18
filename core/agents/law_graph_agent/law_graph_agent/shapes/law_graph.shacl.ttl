@@ -1,0 +1,340 @@
+# Law-graph SHACL shapes — structure-only publication gate (laws + forskrift).
+# Ontology: https://opengovernancelab.no/law-graph#
+# Complements schema.yaml: ELI, ISO dates, Vedlegg A endpoints, section numbers.
+# Endpoint rules use SHACL Core (sh:class / sh:or / sh:maxCount). SPARQL
+# constraints must not use VALUES, and object-only sh:class would miss
+# illegal *sources* such as HJEMLER from a reference.
+
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix lg: <https://opengovernancelab.no/law-graph#> .
+
+# --- Document nodes: canonical Lovdata ELI ---------------------------------
+
+lg:DocumentEliShape
+    a sh:NodeShape ;
+    sh:targetClass lg:Law , lg:Forskrift ;
+    sh:property [
+        sh:path lg:eli ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:Literal ;
+        sh:pattern "^https://lovdata\\.no/eli/(lov|forskrift)/" ;
+        sh:message "Document node must have canonical eli matching https://lovdata.no/eli/(lov|forskrift)/…" ;
+    ] .
+
+lg:LawEliKindShape
+    a sh:NodeShape ;
+    sh:targetClass lg:Law ;
+    sh:property [
+        sh:path lg:eli ;
+        sh:pattern "^https://lovdata\\.no/eli/lov/" ;
+        sh:message "Law eli must match https://lovdata.no/eli/lov/…" ;
+    ] .
+
+lg:ForskriftEliKindShape
+    a sh:NodeShape ;
+    sh:targetClass lg:Forskrift ;
+    sh:property [
+        sh:path lg:eli ;
+        sh:pattern "^https://lovdata\\.no/eli/forskrift/" ;
+        sh:message "Forskrift eli must match https://lovdata.no/eli/forskrift/…" ;
+    ] .
+
+# --- Temporal fields: absent/null or xsd:date (ISO lexical form) ------------
+
+lg:ValidFromShape
+    a sh:NodeShape ;
+    sh:targetSubjectsOf lg:valid_from ;
+    sh:property [
+        sh:path lg:valid_from ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:date ;
+        sh:pattern "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" ;
+        sh:message "valid_from must be null/absent or a single ISO xsd:date (YYYY-MM-DD)" ;
+    ] .
+
+lg:ValidToShape
+    a sh:NodeShape ;
+    sh:targetSubjectsOf lg:valid_to ;
+    sh:property [
+        sh:path lg:valid_to ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:date ;
+        sh:pattern "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" ;
+        sh:message "valid_to must be null/absent or a single ISO xsd:date (YYYY-MM-DD)" ;
+    ] .
+
+lg:DateInForceRawShape
+    a sh:NodeShape ;
+    sh:targetSubjectsOf lg:date_in_force_raw ;
+    sh:property [
+        sh:path lg:date_in_force_raw ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "date_in_force_raw, when present, must be a string" ;
+    ] .
+
+# --- Section identity ------------------------------------------------------
+
+lg:SectionNumberShape
+    a sh:NodeShape ;
+    sh:targetClass lg:Section ;
+    sh:property [
+        sh:path lg:number ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1 ;
+        sh:message "Section nodes require a non-empty number" ;
+    ] .
+
+# --- CONTAINS hierarchy ----------------------------------------------------
+
+lg:DocumentContainsShape
+    a sh:NodeShape ;
+    sh:targetClass lg:Law , lg:Forskrift ;
+    sh:property [
+        sh:path lg:CONTAINS ;
+        sh:or (
+            [ sh:class lg:Chapter ]
+            [ sh:class lg:Section ]
+        ) ;
+        sh:message "law/forskrift CONTAINS only chapter or section" ;
+    ] .
+
+lg:ChapterContainsShape
+    a sh:NodeShape ;
+    sh:targetClass lg:Chapter ;
+    sh:property [
+        sh:path lg:CONTAINS ;
+        sh:class lg:Section ;
+        sh:message "chapter CONTAINS only section" ;
+    ] ;
+    sh:property [
+        sh:path lg:HJEMLER ;
+        sh:maxCount 0 ;
+        sh:message "chapter must not be a HJEMLER source" ;
+    ] .
+
+lg:SectionContainsShape
+    a sh:NodeShape ;
+    sh:targetClass lg:Section ;
+    sh:property [
+        sh:path lg:CONTAINS ;
+        sh:or (
+            [ sh:class lg:Paragraph ]
+            [ sh:class lg:Condition ]
+        ) ;
+        sh:message "section CONTAINS only paragraph or condition" ;
+    ] .
+
+lg:ParagraphContainsShape
+    a sh:NodeShape ;
+    sh:targetClass lg:Paragraph ;
+    sh:property [
+        sh:path lg:CONTAINS ;
+        sh:or (
+            [ sh:class lg:Paragraph ]
+            [ sh:class lg:Condition ]
+        ) ;
+        sh:message "paragraph CONTAINS only paragraph or condition" ;
+    ] .
+
+lg:LeafNoContainsShape
+    a sh:NodeShape ;
+    sh:targetClass lg:Condition , lg:Reference ;
+    sh:property [
+        sh:path lg:CONTAINS ;
+        sh:maxCount 0 ;
+        sh:message "condition/reference must not CONTAINS" ;
+    ] .
+
+lg:ContainsNotToDocumentShape
+    a sh:NodeShape ;
+    sh:targetObjectsOf lg:CONTAINS ;
+    sh:not [
+        sh:or (
+            [ sh:class lg:Law ]
+            [ sh:class lg:Forskrift ]
+        )
+    ] ;
+    sh:message "CONTAINS must not target a law or forskrift document node" .
+
+# --- HJEMLER (forskrift → law/section included) ----------------------------
+
+lg:HjemlerFromDocumentOrProvisionShape
+    a sh:NodeShape ;
+    sh:targetClass lg:Law , lg:Forskrift , lg:Section , lg:Paragraph ;
+    sh:property [
+        sh:path lg:HJEMLER ;
+        sh:or (
+            [ sh:class lg:Law ]
+            [ sh:class lg:Forskrift ]
+            [ sh:class lg:Section ]
+            [ sh:class lg:Reference ]
+        ) ;
+        sh:message "HJEMLER target must be law, forskrift, section, or reference" ;
+    ] .
+
+lg:HjemlerForbiddenSourceShape
+    a sh:NodeShape ;
+    sh:targetClass lg:Reference , lg:Condition , lg:Chapter ;
+    sh:property [
+        sh:path lg:HJEMLER ;
+        sh:maxCount 0 ;
+        sh:message "HJEMLER source must not be reference, condition, or chapter" ;
+    ] .
+
+# --- HENVISER_TIL ----------------------------------------------------------
+
+lg:HenviserFromDocumentOrProvisionShape
+    a sh:NodeShape ;
+    sh:targetClass lg:Law , lg:Forskrift , lg:Section , lg:Paragraph ;
+    sh:property [
+        sh:path lg:HENVISER_TIL ;
+        sh:or (
+            [ sh:class lg:Law ]
+            [ sh:class lg:Forskrift ]
+            [ sh:class lg:Section ]
+            [ sh:class lg:Reference ]
+        ) ;
+        sh:message "HENVISER_TIL target must be law, forskrift, section, or reference" ;
+    ] .
+
+lg:HenviserForbiddenSourceShape
+    a sh:NodeShape ;
+    sh:targetClass lg:Reference , lg:Condition , lg:Chapter ;
+    sh:property [
+        sh:path lg:HENVISER_TIL ;
+        sh:maxCount 0 ;
+        sh:message "HENVISER_TIL source must not be reference, condition, or chapter" ;
+    ] .
+
+# --- TOLKER / FORARBEIDER_TIL ----------------------------------------------
+
+lg:TolkerShape
+    a sh:NodeShape ;
+    sh:targetClass lg:Reference ;
+    sh:property [
+        sh:path lg:TOLKER ;
+        sh:or (
+            [ sh:class lg:Section ]
+            [ sh:class lg:Law ]
+            [ sh:class lg:Forskrift ]
+            [ sh:class lg:Reference ]
+        ) ;
+        sh:message "TOLKER target must be section, law, forskrift, or reference" ;
+    ] .
+
+lg:TolkerForbiddenSourceShape
+    a sh:NodeShape ;
+    sh:targetClass lg:Law , lg:Forskrift , lg:Chapter , lg:Section , lg:Paragraph , lg:Condition ;
+    sh:property [
+        sh:path lg:TOLKER ;
+        sh:maxCount 0 ;
+        sh:message "TOLKER source must be a reference" ;
+    ] .
+
+lg:ForarbeiderShape
+    a sh:NodeShape ;
+    sh:targetClass lg:Reference ;
+    sh:property [
+        sh:path lg:FORARBEIDER_TIL ;
+        sh:or (
+            [ sh:class lg:Law ]
+            [ sh:class lg:Forskrift ]
+            [ sh:class lg:Section ]
+        ) ;
+        sh:message "FORARBEIDER_TIL target must be law, forskrift, or section" ;
+    ] .
+
+lg:ForarbeiderForbiddenSourceShape
+    a sh:NodeShape ;
+    sh:targetClass lg:Law , lg:Forskrift , lg:Chapter , lg:Section , lg:Paragraph , lg:Condition ;
+    sh:property [
+        sh:path lg:FORARBEIDER_TIL ;
+        sh:maxCount 0 ;
+        sh:message "FORARBEIDER_TIL source must be a reference" ;
+    ] .
+
+# --- IMPLEMENTERER ---------------------------------------------------------
+
+lg:ImplementererShape
+    a sh:NodeShape ;
+    sh:targetClass lg:Law , lg:Forskrift , lg:Section ;
+    sh:property [
+        sh:path lg:IMPLEMENTERER ;
+        sh:class lg:Reference ;
+        sh:message "IMPLEMENTERER target must be a reference" ;
+    ] .
+
+lg:ImplementererForbiddenSourceShape
+    a sh:NodeShape ;
+    sh:targetClass lg:Chapter , lg:Paragraph , lg:Condition , lg:Reference ;
+    sh:property [
+        sh:path lg:IMPLEMENTERER ;
+        sh:maxCount 0 ;
+        sh:message "IMPLEMENTERER source must be law, forskrift, or section" ;
+    ] .
+
+# --- ENDRER / OPPHEVER -----------------------------------------------------
+
+lg:EndrerShape
+    a sh:NodeShape ;
+    sh:targetClass lg:Law , lg:Forskrift , lg:Section ;
+    sh:property [
+        sh:path lg:ENDRER ;
+        sh:or (
+            [ sh:class lg:Law ]
+            [ sh:class lg:Forskrift ]
+            [ sh:class lg:Section ]
+            [ sh:class lg:Reference ]
+        ) ;
+        sh:message "ENDRER target must be law, forskrift, section, or reference" ;
+    ] .
+
+lg:EndrerForbiddenSourceShape
+    a sh:NodeShape ;
+    sh:targetClass lg:Chapter , lg:Paragraph , lg:Condition , lg:Reference ;
+    sh:property [
+        sh:path lg:ENDRER ;
+        sh:maxCount 0 ;
+        sh:message "ENDRER source must be law, forskrift, or section" ;
+    ] .
+
+lg:OppheverShape
+    a sh:NodeShape ;
+    sh:targetClass lg:Law , lg:Forskrift , lg:Section ;
+    sh:property [
+        sh:path lg:OPPHEVER ;
+        sh:or (
+            [ sh:class lg:Law ]
+            [ sh:class lg:Forskrift ]
+            [ sh:class lg:Section ]
+            [ sh:class lg:Reference ]
+        ) ;
+        sh:message "OPPHEVER target must be law, forskrift, section, or reference" ;
+    ] .
+
+lg:OppheverForbiddenSourceShape
+    a sh:NodeShape ;
+    sh:targetClass lg:Chapter , lg:Paragraph , lg:Condition , lg:Reference ;
+    sh:property [
+        sh:path lg:OPPHEVER ;
+        sh:maxCount 0 ;
+        sh:message "OPPHEVER source must be law, forskrift, or section" ;
+    ] .
+
+# Unknown / untyped nodes must not carry structural edges.
+lg:UnknownNoEdgesShape
+    a sh:NodeShape ;
+    sh:targetClass lg:Unknown ;
+    sh:property [ sh:path lg:CONTAINS ; sh:maxCount 0 ] ;
+    sh:property [ sh:path lg:HJEMLER ; sh:maxCount 0 ] ;
+    sh:property [ sh:path lg:HENVISER_TIL ; sh:maxCount 0 ] ;
+    sh:property [ sh:path lg:TOLKER ; sh:maxCount 0 ] ;
+    sh:property [ sh:path lg:FORARBEIDER_TIL ; sh:maxCount 0 ] ;
+    sh:property [ sh:path lg:IMPLEMENTERER ; sh:maxCount 0 ] ;
+    sh:property [ sh:path lg:ENDRER ; sh:maxCount 0 ] ;
+    sh:property [ sh:path lg:OPPHEVER ; sh:maxCount 0 ] ;
+    sh:message "untyped node must not carry graph edges" .

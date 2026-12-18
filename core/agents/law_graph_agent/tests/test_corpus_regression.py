@@ -634,3 +634,124 @@ def test_pack_smoke_counts(nlod_pack: Path):
     assert summary["sections_extracted"] == 29008
     assert summary["zero_or_input_fail"] == 4
     assert summary["other_fail"] == 0
+
+
+def _opphever_citations(graph: dict) -> list[str]:
+    nodes = {n["id"]: n for n in graph["nodes"]}
+    return [
+        nodes[e["to"]].get("citation") or ""
+        for e in graph["edges"]
+        if e["type"] == "OPPHEVER"
+    ]
+
+
+def test_opphever_list_form_following_lover(nlod_pack: Path):
+    """nl-19990326-015: 'oppheves følgende lover:' lists four dated acts."""
+    graph = parse_law_html(
+        _load_member(nlod_pack, "nl/nl-19990326-015.xml"),
+        source="nl-19990326-015",
+        validate=True,
+    )
+    citations = " | ".join(_opphever_citations(graph)).lower()
+    for needle in ("1939", "1951", "1972"):
+        assert needle in citations, citations
+    assert sum(1 for c in _opphever_citations(graph) if "hval" in c.lower() or "trål" in c.lower() or "sel" in c.lower() or "deltagelsen" in c.lower()) >= 4
+
+
+def test_opphever_colon_list(nlod_pack: Path):
+    """nl-20160812-077: 'oppheves:' then four dated lov targets."""
+    graph = parse_law_html(
+        _load_member(nlod_pack, "nl/nl-20160812-077.xml"),
+        source="nl-20160812-077",
+        validate=True,
+    )
+    citations = [c.lower() for c in _opphever_citations(graph)]
+    blob = " | ".join(citations)
+    for needle in ("heimevernet", "verneplikt", "overbevisningsgrunner", "forsvarspersonell"):
+        assert needle in blob, blob
+    assert len(citations) >= 4
+
+
+def test_opphever_mv_does_not_truncate_second_act(nlod_pack: Path):
+    """nl-20050617-079: 'm.v. og lov …' must keep the second repealed act."""
+    graph = parse_law_html(
+        _load_member(nlod_pack, "nl/nl-20050617-079.xml"),
+        source="nl-20050617-079",
+        validate=True,
+    )
+    citations = [c.lower() for c in _opphever_citations(graph)]
+    blob = " | ".join(citations)
+    assert "1985" in blob and "68" in blob, blob
+    assert "2000" in blob and "118" in blob and "havbeite" in blob, blob
+
+
+def test_opphever_instruks_trimmed(nlod_pack: Path):
+    """nl-20210618-121: repealed lov citation must not swallow following Instruks."""
+    graph = parse_law_html(
+        _load_member(nlod_pack, "nl/nl-20210618-121.xml"),
+        source="nl-20210618-121",
+        validate=True,
+    )
+    citations = _opphever_citations(graph)
+    assert citations, "expected OPPHEVER citation"
+    assert all("instruks" not in c.lower() for c in citations), citations
+    assert any("1962" in c and "sivilombudsmann" in c.lower() for c in citations)
+
+
+def test_opphever_forskrifter_gitt_med_hjemmel_not_second_repeal(nlod_pack: Path):
+    """nl-20150213-009: following hjemmel sentence is not a second OPPHEVER."""
+    graph = parse_law_html(
+        _load_member(nlod_pack, "nl/nl-20150213-009.xml"),
+        source="nl-20150213-009",
+        validate=True,
+    )
+    citations = [c.lower() for c in _opphever_citations(graph)]
+    assert any("2002" in c and "utenrikstjenesten" in c for c in citations), citations
+    assert not any("1958" in c for c in citations), citations
+    assert not any("forskrifter gitt med hjemmel" in c for c in citations), citations
+
+
+def test_opphever_following_lov_oppheves_midlertidig(nlod_pack: Path):
+    """nl-20260619-048: 'Følgende lov oppheves: Midlertidig lov …' is a repeal target."""
+    graph = parse_law_html(
+        _load_member(nlod_pack, "nl/nl-20260619-048.xml"),
+        source="nl-20260619-048",
+        validate=True,
+    )
+    citations = [c.lower() for c in _opphever_citations(graph)]
+    blob = " | ".join(citations)
+    assert citations, blob
+    assert any("2020" in c and "rekonstruksjon" in c for c in citations), blob
+    # Following amendment acts are not repeal targets.
+    assert not any("domstol" in c for c in citations), blob
+
+
+def test_opphever_midlertidig_lov_in_bestemmelser_list(nlod_pack: Path):
+    """nl-19570628-016: list includes 'Midlertidig lov av 4. juni 1954 …'."""
+    graph = parse_law_html(
+        _load_member(nlod_pack, "nl/nl-19570628-016.xml"),
+        source="nl-19570628-016",
+        validate=True,
+    )
+    citations = [c.lower() for c in _opphever_citations(graph)]
+    blob = " | ".join(citations)
+    assert any("1860" in c for c in citations), blob
+    assert any("1937" in c for c in citations), blob
+    assert any("1954" in c and "byggeforbud" in c for c in citations), blob
+
+
+def test_letter_range_12_a_c_expands(nlod_pack: Path):
+    """nl-19780609-050 §13: '§ 12 a-c' emits 12a, 12b, 12c."""
+    graph = parse_law_html(
+        _load_member(nlod_pack, "nl/nl-19780609-050.xml"),
+        source="nl-19780609-050",
+        validate=True,
+    )
+    section = next(n for n in graph["nodes"] if n["type"] == "section" and n["number"] == "13")
+    nodes = {n["id"]: n for n in graph["nodes"]}
+    nums = {
+        nodes[e["to"]].get("number") or nodes[e["to"]].get("target_section")
+        for e in graph["edges"]
+        if e["from"] == section["id"] and e["type"] == "HENVISER_TIL"
+    }
+    assert {"12a", "12b", "12c"} <= nums, nums

@@ -98,12 +98,30 @@ tail.
 
 **Improvement:** use **PostgreSQL 17** as the bitemporal source of truth and
 **Oxigraph** as the RDF/SPARQL read projection, instead of **Apache AGE** as the
-query engine. A **preliminary** Dec 18 run on the real **~101k-node / ~202k-edge**
-graph found AGE **3.4×–12.6× slower** on six impact-query patterns and failing
-multi-relation openCypher shapes (result JSON exists; benchmark scripts are not
-yet in this repo — a reproducible suite lands in **Phase 1B**). Oxigraph speaks
-the same **RDF/SPARQL** stack as Digdir FDK and EUR-Lex, so Lag 1 joins cleanly
-to national and European linked-data consumers.
+query engine. The Phase 1B suite (`core/agents/law_graph_agent/benchmarks/`)
+loads the combined gjeldende-lover + sentrale-forskrifter graph
+(**620,839** nodes / **668,193** edges) into PostgreSQL **17.12** (plain tables +
+recursive CTE), Oxigraph (pyoxigraph, N-Triples), and Apache AGE **1.7**
+(bulk label-table load) and checks parity on four queries: forskrifter grounded
+in HOL § 3-2, forskrifter grounded in HOL, a transitive `ENDRER` chain, and
+`HENVISER_TIL` fan-in ≥ 20. All three engines returned the same answers.
+Load times were PostgreSQL **28,627 ms**, Oxigraph **14,799 ms**, AGE **12,508 ms**.
+Median query latency (ms):
+
+| Query | PostgreSQL 17 | Oxigraph | AGE |
+| --- | ---: | ---: | ---: |
+| forskrifter on HOL § 3-2 (17 hits) | 0.543 | 0.316 | 10,674 |
+| forskrifter on HOL (41 hits) | 1.052 | 60,885 | 68,034 |
+| transitive ENDRER (3 hits) | 0.267 | 17.963 | 1,343 |
+| HENVISER fan-in ≥ 20 (97 sections) | 185 | 664 | 1,684 |
+
+These measurements **confirm** keeping PostgreSQL 17 as the source of truth and
+Oxigraph as the RDF projection, with AGE retained only as a comparison engine:
+AGE is slower on every query, and both Oxigraph and AGE take about a minute on
+the multi-relation “forskrifter grounded in this law” shape that PostgreSQL
+answers in about 1 ms. Impact queries of that shape stay on PostgreSQL.
+Oxigraph speaks the same **RDF/SPARQL** stack as Digdir FDK and EUR-Lex, so
+Lag 1 joins cleanly to national and European linked-data consumers.
 
 ### 3. Temporal — dual-track bitemporal model
 
@@ -137,10 +155,9 @@ waiting for sparse publisher-supplied links.
 
 **Improvement:** keep the in-parser **Python validator** (`schema.yaml`) for the
 tight parse loop (**754** laws in **~4.6 s**) and add **pyshacl** as the CI /
-publication SHACL gate. In the Dec 18 injection check, SHACL caught **2 of 3**
-injected defects (not all); the fast Python gate remains the parse-loop
-backstop. Same charter quality bar; faster feedback during extract, stronger RDF
-conformance at publish time.
+publication SHACL gate. The Phase 1B shapes catch **3 of 3** injected defects
+(missing/non-canonical ELI, non-ISO `valid_from`, illegal HJEMLER/CONTAINS
+endpoints). The fast Python gate remains the parse-loop backstop.
 
 ### Unchanged pending experiments
 
@@ -223,11 +240,17 @@ flowchart TB
 
 ## Roadmap
 
-### Phase 1 — Lag 1 Regelverk (this PR)
+### Phase 1 — Lag 1 Regelverk
 
 - Architecture aligned to the five layers in the Digdir charter **proposal**, with the Dec 18 stack refinements above.
 - Foundational `law_graph_agent`: mission, schema (ELI + temporal fields), deterministic Lovdata parser, fixtures, CLI, tests.
 - JSON output as stepping stone toward PostgreSQL 17 + Oxigraph + pyshacl.
+
+### Phase 1B — sentrale forskrifter, SHACL, store benchmark
+
+- Ingest `gjeldende-sentrale-forskrifter` (SHA-256 pin), emit `forskrift` nodes with canonical ELI, and `HJEMLER` from `dd.basedOn`.
+- pyshacl CI gate with injected-defect tests.
+- Reproducible PostgreSQL 17 / Oxigraph / AGE benchmark and the decision note above.
 
 ### Phase 2 — Lag 2 Konsekvens
 

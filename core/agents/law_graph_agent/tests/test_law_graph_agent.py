@@ -68,8 +68,11 @@ def _nodes_by_type(graph: dict, node_type: str) -> list[dict]:
 
 def test_schema_loads_and_lists_vedlegg_a_edges():
     schema = load_schema()
-    assert schema["version"] == "1.2.0"
+    assert schema["version"] == "1.3.0"
     assert "eli" in schema["node_types"]["law"]["required"]
+    assert "forskrift" in schema["node_types"]
+    assert schema["id_conventions"]["forskrift"] == "law:{lov_id}"
+    assert "forskrift" in schema["edge_types"]["HJEMLER"]["from"]
     assert "date_in_force_raw" in schema["node_types"]["law"]["optional"]
     for edge in (
         "HJEMLER",

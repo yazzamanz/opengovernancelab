@@ -1,0 +1,119 @@
+# Law-graph store benchmark (Phase 1B)
+
+Reproducible comparison of three query engines on the **same** structure-only
+graph:
+
+| Engine | Role | Query language |
+| --- | --- | --- |
+| **PostgreSQL 17** (plain tables + recursive CTE) | Source-of-truth baseline | SQL |
+| **Oxigraph** | RDF/SPARQL read projection | SPARQL 1.1 |
+| **Apache AGE** | Charter openCypher path | openCypher |
+
+Queries (see `queries.json`):
+
+1. **(a)** Which forskrifter rest on § X of a given law (`HJEMLER`, walking `CONTAINS` up to the forskrift).
+2. **(b)** Transitive `ENDRER` amendment chains.
+3. **(c)** Sections cited by at least N documents (`HENVISER_TIL` fan-in).
+
+Gold answers for the fixture live in `queries.json`. Parity is checked against
+those gold sets (SQL is the operational reference when it runs).
+
+This suite is **structure-only**: it measures load and query behaviour, not
+legal interpretation.
+
+## Quick start
+
+From the repository root:
+
+```bash
+# Dev extras cover pyshacl/rdflib (SHACL gate). Benchmark extras:
+pip install -e ".[dev]"
+pip install pyoxigraph "psycopg[binary]"
+
+# Full orchestration (skips engines that are not available)
+python core/agents/law_graph_agent/benchmarks/run_all.py
+```
+
+Results are written to
+`core/agents/law_graph_agent/benchmarks/results/benchmark_results.json`
+with `load_time_ms`, per-query `query_latency_ms`, and parity flags.
+
+Override the graph: `BENCH_GRAPH=/path/to/graph.json` or `--graph`.
+
+Corpus run (combined laws + forskrifter; SQL is the parity baseline):
+
+```bash
+python core/agents/law_graph_agent/benchmarks/build_corpus_graph.py \
+  --out /tmp/nlod/corpus_graph.json
+BENCH_PG_DSN='dbname=ogl_bench port=5433' \
+BENCH_QUERIES=core/agents/law_graph_agent/benchmarks/queries_corpus.json \
+python core/agents/law_graph_agent/benchmarks/run_all.py \
+  --graph /tmp/nlod/corpus_graph.json \
+  --out core/agents/law_graph_agent/benchmarks/results/corpus_benchmark_results.json
+```
+
+## PostgreSQL 17
+
+Preferred: Docker.
+
+```bash
+docker run --name ogl-pg -e POSTGRES_PASSWORD=ogl -p 5432:5432 -d postgres:17
+export DATABASE_URL=postgresql://postgres:ogl@localhost:5432/postgres
+python core/agents/law_graph_agent/benchmarks/run_pg.py --engine postgres
+```
+
+Local server: create a database and set `DATABASE_URL` or `BENCH_PG_DSN`
+(default `dbname=ogl_bench`). Schema is `load_postgres.sql` (plain `nodes` /
+`edges` tables). Queries use `WITH RECURSIVE`.
+
+If Postgres or `psycopg` is missing, `run_pg.py --engine auto` falls back to
+**in-process SQLite** with the same recursive CTEs so parity can still be
+checked. That smoke mode is not a stand-in for production latency numbers.
+
+## Oxigraph
+
+In-process (preferred):
+
+```bash
+pip install pyoxigraph
+python core/agents/law_graph_agent/benchmarks/run_oxigraph.py
+```
+
+HTTP server:
+
+```bash
+# example: oxigraph_server --location /tmp/oxigraph --bind 127.0.0.1:7878
+export OXIGRAPH_URL=http://127.0.0.1:7878
+python core/agents/law_graph_agent/benchmarks/run_oxigraph.py
+```
+
+RDF is produced by `law_graph_agent.rdf_export.graph_dict_to_rdf`.
+
+## Apache AGE
+
+Docker:
+
+```bash
+docker run --name ogl-age -e POSTGRES_PASSWORD=ogl -p 5433:5432 -d apache/age
+export DATABASE_URL=postgresql://postgres:ogl@localhost:5433/postgres
+python core/agents/law_graph_agent/benchmarks/run_age.py
+```
+
+The image must provide `CREATE EXTENSION age`. Local packages such as
+`postgresql-16-age` also work if `LOAD 'age'` succeeds.
+
+## Individual runners
+
+```bash
+python core/agents/law_graph_agent/benchmarks/run_pg.py
+python core/agents/law_graph_agent/benchmarks/run_oxigraph.py
+python core/agents/law_graph_agent/benchmarks/run_age.py
+```
+
+Exit code `0` means the engine ran and matched gold; `1` means a parity miss;
+`2` means the engine was skipped.
+
+## After a full corpus run
+
+Paste `decision_note_update.md` into `docs/architecture.md` once numbers exist
+for the ~101k-node / ~202k-edge graph (not only this fixture).

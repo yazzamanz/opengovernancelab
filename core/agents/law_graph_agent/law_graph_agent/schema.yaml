@@ -6,17 +6,33 @@
 # (Lovgraf_Norge_Digdir_Strategi.pdf §3.4 — proposal to Digdir, not Digdir-issued).
 # Never invent dates — use null.
 
-version: "1.2.0"
+version: "1.3.0"
 name: ogl_law_graph
 description: >
   Structural knowledge graph for Norwegian statutes and regulations.
   Nodes capture hierarchy, conditions, and reference targets.
   Edges follow Digdir Vedlegg A relation types.
-  Law nodes require canonical ELI (https://lovdata.no/eli/…); temporal validity
-  is nullable and law-scoped unless a section-level date is parsed.
+  Law and forskrift nodes require canonical ELI (https://lovdata.no/eli/…);
+  temporal validity is nullable and document-scoped unless a section-level
+  date is parsed. Forskrift nodes use type forskrift but keep the law:{lov_id}
+  id prefix so basedOn targets (lov/… and forskrift/…) and section ids
+  section:{lov_id}:… stay consistent with Phase 1.
 
 node_types:
   law:
+    required: [id, type, title, eli]
+    optional:
+      [
+        short_title,
+        lov_id,
+        promulgated,
+        source_path,
+        valid_from,
+        valid_to,
+        date_in_force_raw,
+      ]
+    parent_fields: []
+  forskrift:
     required: [id, type, title, eli]
     optional:
       [
@@ -52,37 +68,37 @@ node_types:
 
 edge_types:
   CONTAINS:
-    description: Hierarchical containment (law→chapter→section→paragraph/condition; paragraph→punkt).
-    from: [law, chapter, section, paragraph]
+    description: Hierarchical containment (law/forskrift→chapter→section→paragraph/condition; paragraph→punkt).
+    from: [law, forskrift, chapter, section, paragraph]
     to: [chapter, section, paragraph, condition]
   HJEMLER:
     description: Regulation or provision authorizes / is grounded in another provision.
-    from: [section, paragraph, law]
-    to: [section, law, reference]
+    from: [section, paragraph, law, forskrift]
+    to: [section, law, forskrift, reference]
   HENVISER_TIL:
     description: Explicit cross-reference between legal texts.
-    from: [section, paragraph, law]
-    to: [section, law, reference]
+    from: [section, paragraph, law, forskrift]
+    to: [section, law, forskrift, reference]
   TOLKER:
     description: Court decision or interpretive source construes a provision.
     from: [reference]
-    to: [section, law, reference]
+    to: [section, law, forskrift, reference]
   FORARBEIDER_TIL:
     description: Preparatory works relating to a statute.
     from: [reference]
-    to: [law, section]
+    to: [law, forskrift, section]
   IMPLEMENTERER:
     description: Domestic provision implements EU/EEA instrument.
-    from: [law, section]
+    from: [law, forskrift, section]
     to: [reference]
   ENDRER:
     description: Amending act or provision changes another.
-    from: [law, section]
-    to: [law, section, reference]
+    from: [law, forskrift, section]
+    to: [law, forskrift, section, reference]
   OPPHEVER:
     description: Repeal relationship (new/repealing instrument → repealed instrument).
-    from: [law, section]
-    to: [law, section, reference]
+    from: [law, forskrift, section]
+    to: [law, forskrift, section, reference]
 
 graph_document:
   required: [meta, nodes, edges]
@@ -97,6 +113,10 @@ graph_document:
 
 id_conventions:
   law: "law:{lov_id}"
+  # Forskrift documents use the same law:{date-nr} id as statutes so basedOn
+  # hrefs and section:{lov_id}:… ids stay consistent. lov_id holds FOR-date-nr
+  # as YYYY-MM-DD-N. Distinguish documents by node type=forskrift.
+  forskrift: "law:{lov_id}"
   chapter: "chapter:{law_id}:{number}"
   section: "section:{law_id}:{number}"
   paragraph: "paragraph:{section_id}:{ordinal}"

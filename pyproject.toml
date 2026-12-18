@@ -17,7 +17,12 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8.0"]
+# law_graph_agent pytest + SHACL gate (tests.yml installs .[dev]).
+dev = [
+  "pytest>=8.0",
+  "pyshacl>=0.26",
+  "rdflib>=7.0",
+]
 # File source and SHACL check of the public_services connector.
 conformance = ["rdflib>=7.0", "pyshacl>=0.26"]
 
@@ -30,7 +35,7 @@ where = ["core/agents/law_graph_agent", "core/connectors/public_services"]
 include = ["law_graph_agent*", "public_services*"]
 
 [tool.setuptools.package-data]
-law_graph_agent = ["schema.yaml"]
+law_graph_agent = ["schema.yaml", "shapes/*.ttl"]
 public_services = ["reference/*.json", "reference/*.ttl"]
 
 [tool.pytest.ini_options]
