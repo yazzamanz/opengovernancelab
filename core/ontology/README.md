@@ -43,3 +43,16 @@ The resolver reads the pinned current-laws file that ships with the public-servi
 ogl-public-services fdk --out OUT
 python core/ontology/lab/run_asserted.py OUT/fdk_legal_links.jsonl gjeldende-lover.tar.bz2 OUT
 ```
+
+### Laws, regulations and services joined (issue #23, second step)
+
+`ogl_ontology.links.chain` joins two things the sources state: a service rests on a law or section (the asserted link above), and a regulation is issued under a law or section (its `basedOn` header, from `law_graph_agent.export_regulations`). Where both name the same law, it writes a `DELER_LOVHJEMMEL` record with `link_class: context`.
+
+- `match: section` means the regulation is based on the very section the service link names. `match: law` means the same law, another section or none.
+- A record says the service and the regulation share a legal basis. It does not say the regulation governs the service, and it is never written as a `HAR_LOVHJEMMEL` link.
+- The join key is the law id and section number each source wrote. Nothing is matched on titles or text. A law that is not in the current-laws pack still joins, because both sides name it.
+
+```bash
+python -m law_graph_agent.export_regulations --out-dir REG
+python core/ontology/lab/run_chain.py OUT/service_law_links_asserted.jsonl REG OUT
+```
