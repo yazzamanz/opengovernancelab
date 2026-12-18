@@ -1,9 +1,19 @@
+---
+title: "Open Governance Lab — Project Notes"
+type: notes
+date: "2026-12-18"
+status: draft
+source: "OpenGovernance.ai project export (Claude), 18 Dec 2026"
+related:
+  prs: [21, 22, 25]
+---
+
 # Open Governance Lab — Project Notes
 
 **Forvaltningstvilling (Governance Digital Twin) knowledge base**
 
 > **Compiled:** 2026-12-18
-> **Source:** the *OpenGovernance.ai* Claude project (16 project docs and 9 PDF files)
+> **Source:** the *OpenGovernance.ai* Claude project. This file holds 14 project documents (Parts 00–13) plus the third-party PDFs indexed in Part 14. An earlier export header said "16 project docs and 9 PDF files". Parts 00–13 are 14 documents, so that project-doc count does not match this file. Part 14 indexes eight distinct third-party PDFs; the policymaking paper was stored twice, which is one way a file count reaches nine.
 > **Status:** working notes, not an official publication
 
 ---
@@ -14,12 +24,25 @@ This is a single-file export of everything held in the OpenGovernance.ai project
 
 ### Provenance and framing
 
-- **The charter document is a proposal, not a Digdir publication.** Parts 01–11 are derived from `Lovgraf_Norge_Digdir_Strategi.pdf` (April 2026), a **proposal to Digitaliseringsdirektoratet (Digdir)**, prepared as a basis for a pilot decision. It is **not** issued or endorsed by Digdir. See [`Lovgraf_Norge_Digdir_Strategi.NOTE.md`](../../Lovgraf_Norge_Digdir_Strategi.NOTE.md). Where the notes say "DigDir's data center" or "DigDir's mandate", read it as "in the proposal".
+- **The charter document is a proposal, not a Digdir publication.** Parts 01–11 are derived from `Lovgraf_Norge_Digdir_Strategi.pdf` (April 2026), Jan Eivind Danielsen's **proposal to Digitaliseringsdirektoratet (Digdir)**, prepared as a basis for a pilot decision. It is **not** issued or endorsed by Digdir. See [`Lovgraf_Norge_Digdir_Strategi.NOTE.md`](../../Lovgraf_Norge_Digdir_Strategi.NOTE.md). Where the notes say "DigDir's data center", "DigDir's mandate", "DigDir's project", or "what DigDir is building", or otherwise present the Forvaltningstvilling as Digdir's project or work, read it as the proposal's wording. The material in this file is Jan Eivind Danielsen's proposal and material collected for it.
 - **"Architect's notes" are working analysis.** Blocks labelled *Architect's note* or *Architect's notes (for our future work)* are commentary written by an AI assistant while analysing the source material. They are not part of the source document and are not positions of any named organisation.
 - **Annotations on external resources may be out of date.** Part 09 was written from knowledge available up to January 2026. Verify before citing in formal documents.
 - **Original file names are kept.** The parts below were originally separate files (`00_INDEX.md` … `13_brreg_mandate.md`). Cross-references such as `12_sovereign_digital_platform.md` refer to the matching part in this file (see the table of contents).
 - **Third-party documents are summarised, not reproduced.** The PDFs in Part 14 belong to their authors and have their own licences. This file gives short summaries and citations only. Read the originals at the sources given.
-- **Private share links are omitted.** Two Google Drive links shared by the DigDir team (the Sovereign Digital Platform paper and slides) are replaced by a description. The paper itself is a published conference paper (ECIS 2018).
+- **Private share links are omitted.** Two Google Drive links in the material Jan Eivind Danielsen collected for the proposal (the Sovereign Digital Platform paper and slides) are replaced by a description. That collection is his, not a Digdir issuance or endorsement. The paper is a 2018 conference paper; a public source is given in Part 12. No AIS eLibrary record of it was found under ECIS 2018.
+
+### Relationship to this repository
+
+Parts 01–11 record the April 2026 charter **proposal**. They are not the current build decisions. Where they disagree with this repository, [`docs/architecture.md`](../architecture.md) on main wins. Blocks below labelled **Current OGL decisions (supersede this section)** mark those spots. The original proposal text is kept underneath.
+
+Current decisions:
+
+- **Graph store.** PostgreSQL 17 is the bitemporal source of truth, with Oxigraph as the RDF/SPARQL projection, instead of Apache AGE. This choice is preliminary, pending the benchmark rerun.
+- **Extraction.** The deterministic Lovdata XML extractor comes first (Lovdata's structured links plus citation grammar). An LLM is used only for hard cases.
+- **Temporal model.** A dual-track model (transaction time and valid time), with validity on the law node. `gyldig_fra` / `gyldig_til` are not stamped on every object, and dates are not invented.
+- **Validation.** pyshacl is the CI and publication SHACL gate. The in-parser Python validator remains the fast parse-loop check.
+- **Lag 2.** SSB linking is two-tier: topic-crosswalked retrieval, plus curated links for cross-cutting tables such as 14746.
+- **Guardrail.** [`core/agents/law_graph_agent`](../../core/agents/law_graph_agent/) (Phase 1) is strictly structure-only: statutory structure, conditions and references. No interpretation and no optimization. See [`mission.md`](../../core/agents/law_graph_agent/mission.md). Any summarising, simplification or LLM agents — including UC4, chat, and the classification and linking agents in Part 06 — sit above the graph as separate, reviewable layers. They are not part of `law_graph_agent`.
 
 ### Table of contents
 
@@ -54,9 +77,11 @@ Open Governance Lab is an open-source, AI-driven, human-in-the-loop policy stack
 
 **Norsk Forvaltningstvilling — Knowledge Base Index**
 
-**Purpose:** Structured knowledge base for the "Forvaltningstvilling" (Governance Digital Twin) project at Digitaliseringsdirektoratet. Built from materials shared by the DigDir team (April 2026).
+**Purpose:** Structured knowledge base for the "Forvaltningstvilling" (Governance Digital Twin) project proposed to Digdir. Built from Jan Eivind Danielsen's proposal and material collected for it (April 2026). Not a Digdir project; not issued or endorsed by Digdir.
 
-**How to use this in future Claude conversations:**
+**Historical — original Claude-project instructions (not for this repository):**
+The lines below are how the export told people to reuse these files inside that Claude project. They are not instructions for this repo.
+
 Upload these files to Project Files. When asking questions, Claude will retrieve relevant context. Each file is self-contained and tagged with topic keywords in the frontmatter for discoverability.
 
 ### File map
@@ -72,7 +97,7 @@ Upload these files to Project Files. When asking questions, Claude will retrieve
 | 06 | `06_pilot_plan.md` | 12-month phases, team, infrastructure, costs | Planning, budget, resourcing, timeline |
 | 07 | `07_recommendations.md` | The 10 strategic recommendations | Decision points, kickoff, risk mitigation |
 | 08 | `08_international_landscape.md` | Open Governance Lab + Norway's contribution | Partnerships, positioning, ecosystem |
-| 09 | `09_external_resources.md` | Annotated links from DigDir team | Reference lookups, source verification |
+| 09 | `09_external_resources.md` | Annotated links collected for the proposal (Jan Eivind Danielsen; not issued or endorsed by Digdir) | Reference lookups, source verification |
 | 10 | `10_glossary_and_standards.md` | ELI, SKOS-AP-NO, CPSV-AP-NO, Akoma Ntoso, etc. | Standards questions, semantic interop |
 | 11 | `11_open_questions.md` | Gaps, risks, things to validate | Project planning, due diligence |
 | 12 | `12_sovereign_digital_platform.md` | Bygstad & D'Silva (2018) SDP framework + Altinn lessons | **Conceptual anchor** — exec briefings, framing, Nordic angle, historical context |
@@ -118,11 +143,15 @@ The Forvaltningstvilling is built layer by layer. Each layer adds value on top o
 |-------|---------|-----------------|
 | **1 — Regulation** | Laws, regulations, preparatory works, court rulings as a machine-readable knowledge graph with temporal versioning. Connected to EU/EEA law via the ELI standard. | **In scope** (months 1–6) |
 | **2 — Consequence** | SSB Statistics Bank linked to the law graph. See not just what changes, but who and how many are affected — population, business, geography, economy. | **In scope** (months 7–9) |
+
+> **Editor's note (charter inconsistency):** This table puts Lag 2 (SSB / consequence) in months 7–9. The pilot phase table in Part 06 puts months 7–9 on EEA linking (phase 3), not on SSB. Both figures come from the charter. They are not reconciled here.
 | **3 — Services** | Public services linked to their legal basis via CPSV-AP-NO. When a law changes, services that need updating are auto-flagged. | **Prepared** (months 10–12, UC5) |
 | **4 — Casework** | Case management systems connected. Regulatory changes trace from Stortinget all the way to a caseworker's screen. | Future |
 | **5 — State budget** | Budget data linked to regulation. Consequence analyses include economic effects: *"This change affects 47 regulations, 357 municipalities, 5.4M citizens, three ministerial domains, and an estimated budget impact of X million NOK."* | Future |
 
 ### Why this is a DigDir project (not an IT project)
+
+> **Editor's note:** This heading is the proposal's framing. The Forvaltningstvilling is a project proposed to Digdir. It is not a Digdir project, and it is not issued or endorsed by Digdir.
 
 Three principles make this strategically core to DigDir's mandate:
 
@@ -254,7 +283,7 @@ Court rulings can contain sensitive personal information. Even though publicatio
 ### 2.6 Recommended legal strategy
 
 1. **Build the law graph from primary sources:**
-   - Lovdata Open API (laws/regulations) — note: "Lovdata Open" is the free public API, distinct from the paid database
+   - Lovdata API, free public datasets (laws/regulations), licensed under NLOD 2.0 (attribution required). Dataset downloads: https://api.lovdata.no/v1/publicData/ (`gjeldende-lover` and `gjeldende-sentrale-forskrifter`). "Lovdata Open" is this file's name for those datasets, not a Lovdata product name. They are distinct from Lovdata's compiled database, which has database protection (HR-2019-1725-A)
    - Stortinget API (preparatory works)
    - Domstoladministrasjonen (rulings)
    - EUR-Lex SPARQL (EU law)
@@ -266,7 +295,7 @@ Court rulings can contain sensitive personal information. Even though publicatio
 
 ### ⚠️ Architect's notes (for our future work)
 
-- The distinction between **Lovdata Stiftelsen (paid database, protected)** and **Lovdata Open API (free, unprotected)** is subtle but critical. Any source-selection diagram must keep these separate.
+- The distinction between **Lovdata Stiftelsen (the compiled database, protected under database rights; HR-2019-1725-A)** and the **free public datasets** is subtle but critical. Law texts in those datasets are open under **NLOD 2.0**, which requires attribution. Downloads: https://api.lovdata.no/v1/publicData/. "Lovdata Open" is this file's name for that free API, not a Lovdata product name. Any source-selection diagram must keep the open texts and the protected compilation separate.
 - "Direct from the courts" means via DA's systems — **not** from Lovdata's republished rulings, even though Lovdata is also a primary publication channel for many rulings. This may complicate completeness; data sharing agreement with DA is the path.
 - The DPIA is non-trivial because automated anonymization with NER is itself a high-risk processing activity. Plan for Datatilsynet consultation, not just notification.
 
@@ -278,15 +307,19 @@ Court rulings can contain sensitive personal information. Even though publicatio
 
 **03 — Scalable Architecture: Open Source, Local Data Center**
 
+> **Current OGL decisions (supersede this section).** The four-layer stack below is the April 2026 charter proposal. It is kept. [`docs/architecture.md`](../architecture.md) supersedes it on three points: PostgreSQL 17 + Oxigraph (preliminary, pending the benchmark rerun) instead of Apache AGE; the deterministic Lovdata XML extractor first, with an LLM only for hard cases; a dual-track temporal model with validity on the law node. pyshacl is the CI/publication gate. `law_graph_agent` is strictly structure-only. See [Relationship to this repository](#relationship-to-this-repository).
+
 The architecture is designed to run in DigDir's own data center with **local LLM inference**, no dependency on cloud services. Everything is open source.
 
 ### 3.1 The four layers
 
 | Layer | Function | Main components | License |
 |-------|----------|-----------------|---------|
-| **1 — Ingest** | Harvest and store raw data from legal sources | Apache Airflow, MinIO | Apache 2.0 |
+| **1 — Ingest** | Harvest and store raw data from legal sources | Apache Airflow, MinIO | Apache 2.0 (Airflow); AGPL-3.0 (MinIO) |
 | **2 — NLP** | Reference extraction, classification, anonymization | spaCy, NorBERT, vLLM + Mistral/NorMistral | MIT / Apache 2.0 |
-| **3 — Graph** | Store relationships, embeddings, metadata | Apache AGE, Qdrant, PostgreSQL | Apache 2.0 / AGPL |
+| **3 — Graph** | Store relationships, embeddings, metadata | Apache AGE, Qdrant, PostgreSQL | Apache 2.0 (AGE, Qdrant); PostgreSQL License |
+
+> **Editor's note:** The charter's Vedlegg B lists MinIO as AGPL v3, and the MinIO server is AGPL-3.0. An earlier draft of this table put Apache 2.0 on the whole ingest row and left a stray "AGPL" on the graph row. AGE and Qdrant are Apache 2.0. The graph-store choice itself is superseded; see the note at the start of this part.
 | **4 — API/UI** | Expose data, visualize, chat interface | FastAPI, Apache Superset, Open WebUI | MIT / Apache 2.0 |
 
 ### 3.2 Layer 1 — Data ingestion
@@ -294,7 +327,7 @@ The architecture is designed to run in DigDir's own data center with **local LLM
 **Apache Airflow** orchestrates scheduled jobs (DAGs) that fetch data from legal sources.
 
 Typical frequency:
-- Daily check against Lovdata Open API for new/changed laws
+- Daily check against the Lovdata API free public datasets for new/changed laws (NLOD 2.0; https://api.lovdata.no/v1/publicData/). "Lovdata Open" elsewhere in these notes is this file's name for those datasets.
 - Weekly fetch from Stortinget API
 - Monthly synchronization against EUR-Lex
 
@@ -303,6 +336,8 @@ All raw data is stored in **MinIO** (open source, S3-compatible object storage) 
 **Why MinIO matters:** raw-data immutability gives you a clean audit trail. If a downstream NLP model is updated, you can reprocess from raw without re-fetching from sources — this is essential for reproducibility in a system that public administration depends on.
 
 ### 3.3 Layer 2 — NLP pipeline with local LLM inference
+
+> **Current OGL decisions (supersede this section).** Extraction on main is the deterministic Lovdata XML extractor first. An LLM is used only for hard cases. The vLLM tasks below that interpret ambiguous references, classify relation types, or generate summaries are not `law_graph_agent`. That agent is strictly structure-only: statutory structure, conditions and references, with no interpretation and no optimization. Summarising, simplification, chat (Haystack, Open WebUI) and other LLM agents sit above the graph as separate, reviewable layers.
 
 This layer does the intelligent processing of legal texts.
 
@@ -320,6 +355,8 @@ Handles message flow between components for horizontal scalability.
 
 ### 3.4 Layer 3 — Graph database and vector store
 
+> **Current OGL decisions (supersede this section).** The graph store on main is PostgreSQL 17 as the bitemporal source of truth, with Oxigraph as the RDF/SPARQL projection, instead of Apache AGE. That choice is preliminary, pending the benchmark rerun. The temporal model is dual-track (transaction time and valid time), with validity on the law node. The charter sentences below, including `gyldig_fra` / `gyldig_til` on every object, are kept as the proposal. They do not describe the current decision.
+
 #### Apache AGE
 A graph database extension for PostgreSQL (Apache 2.0 license) supporting both SQL and Cypher queries. Alternative: Neo4j Community Edition, but with cluster operation limitations.
 
@@ -332,6 +369,8 @@ Open vector store for semantic search on legal texts — *"find laws similar to 
 Every object in the graph gets `gyldig_fra` and `gyldig_til` (valid-from / valid-until) timestamps.
 
 > **CRITICAL:** Lawyers need to know what was in force at a specific point in time. Adding temporal versioning **after** the graph is built is extremely costly. Build it in from day one. (This is also Recommendation #3 in section 7.)
+>
+> **Editor's note (charter inconsistency):** This "from day one" requirement disagrees with the phase table in Part 06, which places temporal versioning in months 7–9. Both come from the charter. The current repository decision is the dual-track model with validity on the law node, not a date on every object. See the superseding note at the start of this section.
 
 #### ELI and Akoma Ntoso
 The graph is built according to the **European Legislation Identifier (ELI)** and the **Akoma Ntoso** standard for legal documents. This gives interoperability with the EU and other Nordic countries.
@@ -458,7 +497,7 @@ These five use cases were chosen to demonstrate the law graph's value across use
 **Tests:**
 - Layer 1 — data ingest from Lovdata API
 - Layer 2 — reference extraction with spaCy/NorBERT
-- Layer 3 — graph search with Apache AGE
+- Layer 3 — graph search with Apache AGE *(charter proposal; superseded by PostgreSQL 17 + Oxigraph — see Current OGL decisions in Part 03)*
 - Layer 4 — FastAPI + Superset visualization
 
 **Measurable result:** Time reduction from days to minutes. Number of "missed" references vs. manual review.
@@ -503,6 +542,8 @@ These five use cases were chosen to demonstrate the law graph's value across use
 
 ### UC4 — Legal AI agent for regulatory simplification
 
+> **Current OGL decisions (supersede this section).** UC4 is a charter proposal for a later layer. It is not part of `law_graph_agent`. That agent is strictly structure-only: statutory structure, conditions and references, with no interpretation and no optimization. Any agent that summarises, simplifies, or proposes reforms sits above the graph as its own reviewable layer. The proposal text below is kept.
+
 **User:** Regulatory department in a ministry
 
 **Problem:** Norway has 800+ active laws and thousands of regulations. The government has repeatedly expressed a desire for regulatory simplification, but finding overlap and contradictions is enormously time-consuming.
@@ -541,7 +582,7 @@ These five use cases were chosen to demonstrate the law graph's value across use
 
 > **Architect's note:** UC5 is where the project most clearly demonstrates **strategic value beyond legal tech**. It connects regulation to operational services, which is the bridge to layers 4 and 5 of the long-term vision (casework, budget). This is the use case to pitch to anyone who doesn't care about legal informatics for its own sake.
 >
-> **BRREG partnership has explicit mandate support:** The 2020 NFD instruction to BRREG (see `13_brreg_mandate.md`) directs BRREG to prioritize cooperation with **DigDir and Skatteetaten**. UC5 partnership is not asking for a favor — it's invoking BRREG's own instruction. Formalize as written cooperation agreement (instruction §2.2.5 requires this for state-body cooperation).
+> **BRREG partnership has explicit mandate support:** The 2020 NFD instruction to BRREG (see `13_brreg_mandate.md`) directs BRREG to prioritize cooperation with **DigDir and Skatteetaten**. UC5 partnership is not asking for a favor — it's invoking BRREG's own instruction. Formalize as a written cooperation agreement. The requirement sits in the instruction's section "Samarbeid med andre virksomheter" (unnumbered in the PDF): cooperation agreements with other state bodies must set out work tasks, preconditions and responsibility clarifications (*arbeidsoppgaver, forutsetninger og ansvarsavklaringer*). Punkt 2.2.5 is a different rule, about the professional responsibility for register laws being split between ministries. It is not the cooperation-agreement rule.
 
 ---
 
@@ -571,6 +612,8 @@ The strategy doc references a **UC6** (SSB-data coupling) in section 7 recommend
 | **4 — AI agents** | Months 10–12 | Agent runtime, MCP, centrality analysis, regulatory simplification | UC4 |
 | **5 — CPSV linking** | Months 10–12 (parallel) | SKOS/CPSV integration, service catalog, Brønnøysund connection | UC5 |
 
+> **Editor's note (charter inconsistency):** Phase 3 (months 7–9) is EEA linking here, while the layer table in Part 01 puts Lag 2 (SSB / consequence) in those same months. This table also places temporal versioning in months 7–9, while §3.4 and Recommendation 3 say to build it in from day one. Both schedules come from the charter. They are not reconciled here. The current repository decision is the dual-track temporal model with validity on the law node (see Part 03).
+
 ### 6.2 Critical dependencies
 
 These must be tracked actively — slippage on any of them blocks the corresponding phase:
@@ -592,7 +635,7 @@ The pilot needs a **small, interdisciplinary core team** reinforced with agentic
 |------|-----------|----------------|-----------------|
 | **Project lead / Enterprise architect** | 1 | Overall architecture, stakeholder management, phase plans | AI agent generates status reports, dependency analysis, risk matrices |
 | **NLP/ML engineer** | 1 | spaCy/NorBERT pipeline, reference extraction, model training | AI code generation (Claude Code) for pipeline code, test generation, model tuning |
-| **Data/graph engineer** | 1 | Apache AGE, Qdrant, data pipeline, Kafka, ELI data model | AI agent for data validation, SHACL rules, automatic graph quality control |
+| **Data/graph engineer** | 1 | Apache AGE, Qdrant, data pipeline, Kafka, ELI data model *(AGE is the charter proposal; superseded by PostgreSQL 17 + Oxigraph — see Part 03)* | AI agent for data validation, SHACL rules, automatic graph quality control |
 | **DevOps/Infra engineer** | 1 | k3s, GPU setup, vLLM, MinIO, Keycloak, monitoring | AI agent for infra monitoring, auto-scaling, fault diagnostics |
 | **Lawyer (legal informatics)** | 0.5 | Legal QA, DPIA, data sharing agreements, copyright | AI agent for reference checking, consequence analysis on law changes |
 | **UX/Frontend developer** | 0.5 | Open WebUI customization, Superset dashboard, UX | AI code generation for React components, dashboard config |
@@ -602,11 +645,15 @@ The pilot needs a **small, interdisciplinary core team** reinforced with agentic
 
 With agentic support this matches the capacity of a traditional team of 8–10 people. Team should be organized as a **product team with two-week sprints**.
 
+> **Architect's note:** "5 FTE = 8–10 traditional FTEs", and the "15–20 people without agents" sentence below, are the architect's unsourced estimates. They are not measured figures and they are not stated as measurements in the source document.
+
 ### 6.4 Agentic working model
 
 AI agents are **not just support tools** — they are the production machinery that builds and maintains the Forvaltningstvilling. Without agents, the project would require 15–20 people. With agents, 5 humans achieve the same, because the agents do the heaviest work.
 
 #### Graph construction — the agents' core task
+
+> **Current OGL decisions (supersede this section).** The agent table below is the charter proposal. It is kept. [`core/agents/law_graph_agent`](../../core/agents/law_graph_agent/) (Phase 1, on main) is strictly structure-only: statutory structure, conditions and references. No interpretation and no optimization. See [`mission.md`](../../core/agents/law_graph_agent/mission.md). The classification agent, the SSB linking agent, the CPSV linking agent, and any summarising or simplification agent sit above the graph as separate, reviewable layers. They are not part of `law_graph_agent`. Extraction on main is the deterministic Lovdata XML extractor first, with an LLM only for hard cases. Lag 2 linking on main is two-tier (topic crosswalk, plus curated links for cross-cutting tables such as 14746).
 
 The most labor-intensive task is reading thousands of legal texts, identifying all cross-references, classifying relation types, and building the graph. Manually this would require a team of lawyers reading and annotating for months. With agents:
 
@@ -661,6 +708,8 @@ All infrastructure runs in DigDir's local data center. **No data sent to externa
 
 #### 6.5.3 Database server
 
+> **Current OGL decisions (supersede this section).** The "PostgreSQL + Apache AGE" row below is the charter proposal and is kept. The current graph store is PostgreSQL 17 + Oxigraph (preliminary, pending the benchmark rerun). See Part 03.
+
 | Component | Specification |
 |-----------|---------------|
 | PostgreSQL + Apache AGE | Dedicated server: 64-core CPU, 256 GB RAM, 4× 3.84 TB NVMe SSD RAID-10 |
@@ -680,6 +729,8 @@ All infrastructure runs in DigDir's local data center. **No data sent to externa
 **Annual operating costs** (power, cooling, maintenance): ~150,000–250,000 NOK.
 **All software components are open source and license-free.**
 
+> **Editor's note:** "License-free" is the proposal's wording. MinIO server is AGPL-3.0 (charter Vedlegg B: AGPL v3), so that component carries copyleft obligations. See the licence correction in Part 03.
+
 #### 6.5.5 Alternative: start small, scale on demand
 
 If DigDir wants to start the pilot with the lowest possible investment, phases 1–2 can run on a simpler config:
@@ -691,7 +742,7 @@ A 7B model like NorMistral runs comfortably on a single A100 80 GB with 50+ GB f
 
 ### Architect's notes (for our future work)
 
-- **The "5 FTE + agents = 8–10 traditional FTEs" claim is bold but defensible** for a graph-construction project. It will be challenged by anyone used to traditional public-sector procurement. Have evidence ready: comparable open-source legal-graph builds, agent productivity studies.
+- **The "5 FTE + agents = 8–10 traditional FTEs" claim is the architect's unsourced estimate.** It is not a measured figure. It will be challenged by anyone used to traditional public-sector procurement. Have evidence ready before treating it as a planning number: comparable open-source legal-graph builds, agent productivity studies.
 - **Hardware costs are remarkably low** for what's being built. 500k–1M NOK is well under most ministry-level IT line items. This is a strategic point — the bottleneck isn't capex.
 - **What's missing from the pilot plan:**
   - User research / co-design phase before phase 1 (who validates UC1's "missed references" baseline?)
@@ -722,6 +773,8 @@ These are **completely unproblematic legally** and provide the substrate to vali
 
 ### 3. Temporal versioning from day 1
 Adding this **after** the graph is built is extremely costly. **Build it into the data model from the start.**
+
+> **Editor's note (charter inconsistency):** This recommendation says temporal versioning is in the model from the start. The phase table in Part 06 places it in months 7–9. Both come from the charter. The current decision is the dual-track model with validity on the law node (Part 03), which supersedes "every object gets gyldig_fra / gyldig_til".
 
 > Architect's note: This is the single most important architectural decision in the whole document. Get this wrong and you have to rebuild the graph in year 2.
 
@@ -767,7 +820,9 @@ SSB Statistics Bank via PxWebApi v2 as an **MCP tool** in the RAG pipeline makes
 
 ---
 
-### Suggested kickoff decision sequence
+### Architect's note: suggested kickoff decision sequence
+
+> **Architect's note:** The sequence below is commentary ("If I were sequencing…"). It is not a decision in the source document and not a position of any named organisation.
 
 If I were sequencing these for a kickoff workshop, I'd group them like this:
 
@@ -864,11 +919,11 @@ A trinnvis (stepwise) approach:
 
 ## Part 09: External resources
 
-*Original file: `09_external_resources.md`. Topic keywords: links, resources, lovdata, leximpact, rulemapping, altinn, brønnøysund, uio. Source: link list from the DigDir team (April 2026).*
+*Original file: `09_external_resources.md`. Topic keywords: links, resources, lovdata, leximpact, rulemapping, altinn, brønnøysund, uio. Source: link list Jan Eivind Danielsen collected for the proposal (April 2026). Not issued or endorsed by Digdir.*
 
-**09 — External Resources from DigDir Team**
+**09 — External resources collected for the proposal**
 
-The DigDir team shared a curated link list. Below each link is annotated with what it is, why it matters to the project, and how it connects to the strategy document.
+Jan Eivind Danielsen collected a curated link list for the proposal. It is his material, not a Digdir publication, and it is not issued or endorsed by Digdir. Below each link is annotated with what it is, why it matters to the project, and how it connects to the strategy document.
 
 > ⚠️ **Important caveat:** The annotations were written with a knowledge cutoff of January 2026. Link content may have changed. For project-specific URLs, content is not always directly verifiable — annotations below are based on context clues and the topic. **Treat annotations as starting points, not authoritative summaries.** Please verify before citing in formal deliverables.
 
@@ -911,6 +966,7 @@ The DigDir team shared a curated link list. Below each link is annotated with wh
 
 ### 4. Sovereign Digital Platform paper (ECIS 2018)
 **Link:** shared as a private Google Drive link in the original list (omitted here)
+**Public source:** The accompanying slide deck is public at https://www.slideshare.net/slideshow/sovereign-digital-platform-a-foundation-for-building-ecosystems/110097418. No record of this paper was found in the AIS eLibrary ECIS 2018 research papers. The Bygstad paper listed there is a different work, with Ole Hanseth: https://aisel.aisnet.org/ecis2018_rp/74/. A 2020 citation lists this paper as a short paper at the Platformization Workshop, Portsmouth (UK), 2018; see the bibliography of https://doi.org/10.48090/ciki.v1i1.891.
 **Type:** Academic paper — Bygstad & D'Silva, "The Sovereign Digital Platform - A Strategic Option for Societal Development", ECIS 2018
 **Status:** ✅ **Read and analyzed** — see Part 12 for full analysis
 **Relevance:** **HIGH — primary conceptual reference** for the Forvaltningstvilling. Defines the Sovereign Digital Platform concept that frames what the project is. Provides Altinn case study (2003–2018) as success-pattern reference.
@@ -919,6 +975,7 @@ The DigDir team shared a curated link list. Below each link is annotated with wh
 
 ### 5. Sovereign Digital Platform slide deck (ECIS 2018)
 **Link:** shared as a private Google Drive link in the original list (omitted here)
+**Public source:** https://www.slideshare.net/slideshow/sovereign-digital-platform-a-foundation-for-building-ecosystems/110097418
 **Type:** Slide presentation accompanying the paper above
 **Status:** ✅ **Read and analyzed** — content merged into Part 12
 **Relevance:** Same conceptual content as the paper, plus useful additions:
@@ -942,8 +999,9 @@ The slide deck is the better source for executive briefings; the paper for acade
 
 ### 7. Lovdata API
 **URL:** https://api.lovdata.no/
-**Type:** Public API (Lovdata Open)
-**Critical relevance:** Primary data source for laws and regulations (recommendation #2, recommendation #9). This is **Lovdata Open** — the free, public API — which is **distinct** from Lovdata's paid database protected under HR-2019-1725-A. Do not confuse them.
+**Type:** Public API (free public datasets). "Lovdata Open" is this file's name for it, not a Lovdata product name.
+**Licence:** NLOD 2.0 (attribution required) for the consolidated laws and central regulations. Dataset downloads: https://api.lovdata.no/v1/publicData/. Lovdata's compiled database remains protected (HR-2019-1725-A).
+**Critical relevance:** Primary data source for laws and regulations (recommendation #2, recommendation #9). These free public datasets are **distinct** from Lovdata's paid database protected under HR-2019-1725-A. Do not confuse them. The free texts are licensed under NLOD 2.0, which requires attribution.
 **Architect's note:** Validate at project kickoff:
 - API rate limits, terms of service
 - Coverage (which laws/regulations are accessible? versioning?)
@@ -955,7 +1013,7 @@ The slide deck is the better source for executive briefings; the paper for acade
 ### 8. LexImpact (France)
 **URL:** https://leximpact.an.fr/
 **Type:** French Assemblée Nationale legal-impact platform
-**Relevance:** French equivalent of what UC1 (consequence analysis) aims at. LexImpact lets parliamentarians and analysts simulate the effect of proposed law changes. **Direct reference architecture for what DigDir is building, especially the ministry-facing parts.**
+**Relevance:** French equivalent of what UC1 (consequence analysis) aims at. LexImpact lets parliamentarians and analysts simulate the effect of proposed law changes. **Direct reference architecture for what the proposal describes, especially the ministry-facing parts.** The proposal is Jan Eivind Danielsen's proposal to Digdir. It is not a description of a Digdir project, and it is not issued or endorsed by Digdir.
 **How to use it:**
 - Functional benchmark for UC1
 - Architecture patterns (they've been at this for years)
@@ -1036,7 +1094,7 @@ Quick reference for terminology and standards used across the strategy. Organize
 |------|------------|
 | **Forvaltningstvilling** | The "governance digital twin" — the core concept of the project |
 | **Lovgraf** | "Law graph" — the knowledge-graph layer of the Forvaltningstvilling |
-| **Lovdata Open** | Lovdata's free, public API for laws and regulations. **Distinct from Lovdata's paid database** which is protected by HR-2019-1725-A |
+| **Lovdata Open** | This file's name for Lovdata's free public datasets (laws and regulations) at https://api.lovdata.no/v1/publicData/. Licensed under **NLOD 2.0** (attribution required). **Distinct from Lovdata's compiled database**, which has database protection (HR-2019-1725-A). Not a Lovdata product name. |
 | **Lovdata Stiftelsen** | The Lovdata foundation. Operates the paid database. NOT a data source for the project. |
 | **Lovisa** | Domstoladministrasjonen's case management system. The intended primary source for court rulings. |
 | **Domstoladministrasjonen (DA)** | The Norwegian Courts Administration. Primary-source authority for rulings. |
@@ -1044,7 +1102,7 @@ Quick reference for terminology and standards used across the strategy. Organize
 | **Kunnskapsmotoren** | RDF-based knowledge engine prototype from BRREG (`veronahe.no/rdf/builder.html`). Reference architecture for the law graph (Part 03 §3.7). |
 | **SSB** | Statistisk sentralbyrå — Statistics Norway. Source for layer 2 (consequence). |
 | **Statistikkbanken** | SSB's open statistics database, accessible via PxWebApi v2. |
-| **KOSTRA** | Municipality-economy reporting system. Layer 5 (future) data source. |
+| **KOSTRA** | Municipality-economy reporting (kommuneøkonomi), published through SSB. In the charter this is consequence data under **Lag 2 – Konsekvens** (SSB statistics), not Layer 5 (Statsbudsjett / state budget). An earlier draft of this row called it a Layer 5 source; that placement was wrong. PR #22 (open, not merged) also places KOSTRA municipal figures with Lag 2, as per-kommune feedback, and is a hypothesis rather than a decision on main. |
 | **Forarbeider** | Preparatory works (NOUs, propositions, recommendations). Free under åvl. §14. |
 | **Felles datakatalog** | Norway's common data catalog at `data.norge.no`, managed by DigDir. |
 | **Stortinget** | Norwegian Parliament. Has open API for preparatory works. |
@@ -1085,14 +1143,14 @@ Quick reference for terminology and standards used across the strategy. Organize
 | **Haystack** | Open-source RAG framework. Used in layer 2 for question-answering. |
 | **RAG** (Retrieval-Augmented Generation) | Architecture where an LLM is grounded in retrieved documents, reducing hallucination |
 | **MCP** (Model Context Protocol) | Anthropic's protocol for connecting LLMs to tools/data. Used for SSB integration (recommendation #10) and agent orchestration (UC4). |
-| **Apache AGE** | PostgreSQL extension that adds graph database capabilities (Cypher queries). Layer 3 core. |
+| **Apache AGE** | PostgreSQL extension that adds graph database capabilities (Cypher queries). Layer 3 in the charter proposal. **Superseded:** PostgreSQL 17 + Oxigraph (preliminary, pending the benchmark rerun). See Current OGL decisions in Part 03. |
 | **Qdrant** | Open-source vector database for semantic search. Layer 3 component. |
 | **MinIO** | Open-source S3-compatible object storage. Layer 1 data lake. |
 | **Apache Airflow** | Workflow orchestration platform. Layer 1 ingestion scheduler. |
 | **Apache Kafka** | Distributed event streaming. Pipeline backbone in layer 2. |
 | **k3s** | Lightweight Kubernetes distribution. Container orchestration in the data center. |
-| **SHACL** (Shapes Constraint Language) | W3C standard for validating RDF graphs. Used by quality control agent in graph construction (Part 06 §6.4). |
-| **Temporal versioning** | Tracking what was true at a given point in time via valid_from / valid_to fields. Critical for legal data. |
+| **SHACL** (Shapes Constraint Language) | W3C standard for validating RDF graphs. The charter uses it for the quality-control agent (Part 06 §6.4). **Current decision:** pyshacl is the CI and publication gate, with the in-parser Python validator in the parse loop. See [Relationship to this repository](#relationship-to-this-repository). |
+| **Temporal versioning** | Tracking what was true at a given point in time via valid_from / valid_to fields. The charter text puts these on every object. **Superseded:** a dual-track model (transaction time and valid time) with validity on the law node. See Current OGL decisions in Part 03. |
 | **DPIA** (Data Protection Impact Assessment) | Required GDPR assessment for high-risk processing. Pilot dependency. |
 | **PageRank** | Graph-centrality algorithm. UC4 uses PageRank-like algorithms to find legally "central" provisions. |
 | **Tensor parallelism** | LLM-inference optimization that splits model across multiple GPUs. Used by vLLM. |
@@ -1133,7 +1191,7 @@ This part is **synthesized analysis** as architect, not direct content from the 
 
 The following items from earlier versions have been resolved by the additional materials:
 - ~~"What's actually in the BRREG instruction?"~~ → Resolved in Part 13. NFD instruction explicitly directs BRREG to prioritize cooperation with DigDir.
-- ~~"What are the Drive documents the team shared?"~~ → They are the Sovereign Digital Platform paper + slides. Conceptual framing now established in Part 12.
+- ~~"What are the Drive documents in the collected material?"~~ → They are the Sovereign Digital Platform paper + slides, collected for the proposal. They are not issued or endorsed by Digdir. Conceptual framing now established in Part 12.
 - Item **F2** below (Nordic coordination) is now better-informed: Bygstad & D'Silva already proposed a Nordic SDP federation in 2018. The question is no longer "should we?" but "when and how?"
 
 ### A. Legal gaps
@@ -1146,6 +1204,8 @@ The following items from earlier versions have been resolved by the additional m
 | A4 | Anonymization standard for court rulings — what's the legal threshold? | Auto-anonymization with NER may not meet legal anonymization standards (k-anonymity, etc.) | Datatilsynet consultation in DPIA |
 | A5 | Cross-border data: are EU citizens whose names appear in EUR-Lex covered by GDPR when their data is graph-linked to Norwegian sources? | UC3 may have GDPR exposure | Address in DPIA |
 
+> **Editor's note:** The free consolidated laws and central regulations are licensed under NLOD 2.0, which requires attribution. Downloads: https://api.lovdata.no/v1/publicData/. "Lovdata Open" in A1, A2 and B1 is this file's name for those datasets. NLOD 2.0 states the licence of the free texts. It does not close A1's question of how a court would draw the line against Lovdata's protected compilation (HR-2019-1725-A), and it does not close A2's terms-of-service question.
+
 ### B. Technical gaps
 
 | # | Question | Why it matters | Action |
@@ -1156,7 +1216,7 @@ The following items from earlier versions have been resolved by the additional m
 | B4 | Disaster recovery — what's the RTO/RPO for the law graph as a public dataset? | Public infrastructure expectation | Define before phase 4 |
 | B5 | Federated identity — how do other government agencies authenticate against the graph? | Strategy uses Keycloak but doesn't address ID-porten / Maskinporten integration | Architecture decision |
 | B6 | What's the strategy when an agent classifies a relation incorrectly? Human-in-the-loop? Confidence thresholds? | Direct trust/quality issue | Define in Part 06 §6.4 elaboration |
-| B7 | How big does the graph actually get? Edges, nodes, growth rate? | Drives sizing of Apache AGE | Pre-pilot estimation |
+| B7 | How big does the graph actually get? Edges, nodes, growth rate? | Drives sizing of the graph store. The charter names Apache AGE; the current decision is PostgreSQL 17 + Oxigraph (preliminary, pending the benchmark rerun) | Pre-pilot estimation |
 
 ### C. Use case gaps
 
@@ -1182,7 +1242,7 @@ The following items from earlier versions have been resolved by the additional m
 
 | # | Question | Why it matters | Action |
 |---|----------|----------------|--------|
-| E1 | Total budget for the 12-month pilot is not stated | Hardware spec is given (~1M NOK), but team costs (5 FTE for 12 months ≈ 8–12M NOK) and external counsel are unbudgeted in source doc | Build full budget in phase 0 |
+| E1 | Total budget for the 12-month pilot is not stated | Hardware spec is given (~1M NOK). Team cost and external counsel are unbudgeted in the source document. The figure "5 FTE for 12 months ≈ 8–12M NOK" is the architect's unsourced estimate, not a figure from the source | Build full budget in phase 0 |
 | E2 | Security accreditation timeline | Public-sector systems handling rulings need formal security approval — typically 3–6 months | Add as critical-path item |
 | E3 | Transition from pilot to operations — where does the graph live after month 12? | Pilot success without operationalization plan = wasted investment | Define handover criteria by month 6 |
 | E4 | Change management for end users (jurists, caseworkers) | Tools fail when users don't trust them — domain culture is conservative | User engagement workstream from phase 1 |
@@ -1197,7 +1257,7 @@ The following items from earlier versions have been resolved by the additional m
 | F2 | Nordic coordination — should Sweden, Denmark, Finland, Iceland be engaged from day 1? | Nordic legal traditions are similar; would multiply impact and de-risk Norwegian-only positioning. **Update:** Bygstad & D'Silva (2018) already proposed this as a Nordic SDP federation — see Part 12 (Nordic angle). | Engagement decision in phase 2 |
 | F3 | EU positioning — should DigDir aim for the law graph to become an ELI reference implementation? | Would significantly strengthen Norway's voice in EU digital infrastructure debates | Strategic decision |
 | F4 | Vendor lock-in via Anthropic? Recommendation #10 names a "Claude Skill" for SSB | Worth using, but architecture should not be Claude-specific. MCP is the abstraction. | Design constraint: use MCP as interface, not Claude SDK |
-| F5 | Are there competing initiatives within other Norwegian directorates that should be aligned (or absorbed)? | Internal duplication kills public-sector projects | Stakeholder mapping in phase 0 |
+| F5 | Are there competing initiatives within other Norwegian directorates that should be aligned? | Internal duplication kills public-sector projects | Stakeholder mapping in phase 0 |
 
 ### G. New open questions surfaced by the SDP paper and the BRREG instruction
 
@@ -1206,9 +1266,9 @@ The following items from earlier versions have been resolved by the additional m
 | G1 | Should we propose an "Innovation@Forvaltningstvilling" program, modeled on Altinn's 2009–2017 think-tank? | Closes the "weak" items in the O'Reilly assessment (design for participation, learn from hackers, encourage experimentation). Altinn's program ran 8 years and produced DSOP among other things. | Propose as addition to phase 4–5 |
 | G2 | Who are the "platform visionaries" for the Forvaltningstvilling? | The Altinn pattern (Fossum/Longva/Hope as named senior champions) was politically durable. The Forvaltningstvilling needs an equivalent named trio. | Stakeholder mapping |
 | G3 | Should DigDir engage Skatteetaten for tri-party UC5 work? | BRREG instruction names DigDir + Skatteetaten as priority partners. Skatteetaten was the original Altinn-driver. Tax law is high-volume legal domain. | Phase 1 stakeholder decision |
-| G4 | Where is the current BRREG director in their 6-year term? | Partnership decisions cleaner mid-term than at director transition | Lookup at kickoff |
+| G4 | Check leadership continuity at BRREG. | A change of director can change who is responsible for a partnership. | Confirm at kickoff |
 | G5 | What's the sikkerhetsloven (Security Act) classification posture for BRREG data flows that would touch the Forvaltningstvilling? | BRREG handles potentially classified registers (beneficial ownership). Could affect UC5 data exchange architecture. | Early consultation with BRREG security |
-| G6 | Should the next BRREG instruks update (likely 2026–2027) reflect the Forvaltningstvilling cooperation explicitly? | Six-year update cycle just passed (2014→2020). Next one is the durability hook. | Strategic ask to NFD via DigDir's owning ministry |
+| G6 | If a cooperation is agreed, should a later BRREG instruction record it as a formal mandate? | The instruction is the document that states tasks and responsibilities for cooperation between state bodies. | Decide whether any agreed cooperation needs a documented mandate |
 | G7 | Is the current strategy positioning the Forvaltningstvilling clearly as "register-class infrastructure" vs. "legal tech tool"? | The SDP framing implies very different governance, funding, and stakeholder posture | Reframe in any next strategy revision |
 | G8 | Plan for the inevitable public incident (Altinn had its 2011–2012 media storm) | Public-sector platforms always have one. Recovery posture matters more than prevention. | Comms/incident plan workstream |
 | G9 | Is there a formal Crisis-Comms protocol if AI-generated outputs (UC4) are publicly contested? | UC4 is the highest political-risk use case. The Limits to Growth's reception in 1972 (massive controversy, strong critiques) is a historical analogue. | Comms plan + tech-transparency plan together |
@@ -1226,13 +1286,13 @@ When the team is ready to formalize this into a project risk register, organize 
 
 ### Architect's note
 
-This part is intentionally a working document. As the team talks with the DigDir team, validate items here, close them out, and add new ones. Convert it into a proper RAID log (Risks/Assumptions/Issues/Dependencies) once the project formally kicks off.
+This part is intentionally a working document. As work on the proposal continues, validate items here, close them out, and add new ones. These notes are Jan Eivind Danielsen's proposal and material collected for it. They are not issued or endorsed by Digdir. Convert this list into a proper RAID log (Risks/Assumptions/Issues/Dependencies) once a project formally kicks off.
 
 ---
 
 ## Part 12: Sovereign Digital Platform
 
-*Original file: `12_sovereign_digital_platform.md`. Topic keywords: SDP, Altinn, Bygstad, D'Silva, sovereign digital platform, government as platform, ECIS 2018, authoritative registers, boundary resources, Nordic SDP. Source: Bygstad & D'Silva (2018), "The Sovereign Digital Platform - A Strategic Option for Societal Development", ECIS 2018, plus its slide version. Relationship to the Forvaltningstvilling: HIGH — theoretical and historical framing.*
+*Original file: `12_sovereign_digital_platform.md`. Topic keywords: SDP, Altinn, Bygstad, D'Silva, sovereign digital platform, government as platform, ECIS 2018, authoritative registers, boundary resources, Nordic SDP. Source: Bygstad & D'Silva (2018), "The Sovereign Digital Platform - A Strategic Option for Societal Development", cited in the collected material as ECIS 2018, plus its slide version. Public slide deck: https://www.slideshare.net/slideshow/sovereign-digital-platform-a-foundation-for-building-ecosystems/110097418. No AIS eLibrary ECIS 2018 record of this paper was found (the Bygstad & Hanseth paper at https://aisel.aisnet.org/ecis2018_rp/74/ is a different work). A 2020 citation lists it as a short paper at the Platformization Workshop, Portsmouth (UK), 2018 (bibliography of https://doi.org/10.48090/ciki.v1i1.891). Relationship to the Forvaltningstvilling: HIGH — theoretical and historical framing.*
 
 **12 — The Sovereign Digital Platform Concept (Bygstad & D'Silva, 2018)**
 
@@ -1480,7 +1540,7 @@ This means BRREG's appetite for the Forvaltningstvilling partnership comes from 
 
 ### The director's role
 
-BRREG is led by a director appointed by NFD on a six-year term, with possible extension. This is **strategically relevant**: a 12-month pilot crosses zero or one director transitions in a normal six-year cycle. Worth confirming where the current director sits in their term — partnership decisions are easier to land mid-term than during transition periods.
+BRREG is led by a director appointed by NFD on a six-year term, with possible extension. Check leadership continuity.
 
 ### Architect's notes (for our future work)
 
@@ -1488,8 +1548,8 @@ BRREG is led by a director appointed by NFD on a six-year term, with possible ex
 - **The "one public digital sector" language is strategically useful.** Use it when building the case for the partnership: NFD's instruction to BRREG explicitly invokes this national objective, and the Forvaltningstvilling is a clear instance of it.
 - **Sikkerhetsloven implications need a closer look.** BRREG handles registers (beneficial ownership, marriage, etc.) that may have classification implications. Get clarity early on whether any UC5 data flows touch sikkerhetsloven thresholds.
 - **The instruction names DigDir and Skatteetaten as priority partners.** Skatteetaten is also a likely Forvaltningstvilling stakeholder (tax law is a high-volume legal domain, and Skatteetaten was the original Altinn-driver). The instruction's pairing of DigDir + Skatteetaten as BRREG priorities suggests a **tri-party conversation** (DigDir + BRREG + Skatteetaten) might be more productive than bilateral.
-- **The 2020 instruction replaces a 2014 hovedinstruks.** Six-year update cycle is normal. If the Forvaltningstvilling goes well, get its existence reflected in BRREG's *next* instruction update — that durably embeds the partnership.
-- **Riksrevisjonen receives a copy of the instruction.** This means BRREG's compliance with the instruction is auditable. UC5 cooperation should be designed to be auditable as a "cooperation with DigDir" deliverable when Riksrevisjonen reviews BRREG's compliance.
+- **The 2020 instruction replaces a 2014 hovedinstruks.** Any cooperation that is agreed should have a documented, auditable mandate.
+- **Riksrevisjonen receives a copy of the instruction.** Compliance with the instruction is therefore auditable. Cooperation should rest on a documented, auditable mandate.
 
 ---
 ## Part 14: Reference library and project files
@@ -1500,9 +1560,9 @@ This part indexes the files and link lists stored alongside the project docs. Th
 
 **`Lovgraf_Norge_Digdir_Strategi.pdf`** — 15 pages, April 2026, labelled an open working document ("Åpent arbeidsdokument"). It is the source of Parts 01–11. Already committed at the repo root with [`Lovgraf_Norge_Digdir_Strategi.NOTE.md`](../../Lovgraf_Norge_Digdir_Strategi.NOTE.md), which states that it is a proposal to Digdir and is not issued or endorsed by Digdir. Not duplicated here.
 
-### 14.2 Link list from the DigDir team
+### 14.2 Link list collected for the proposal
 
-The team shared 11 links. They are annotated in Part 09; in short:
+Jan Eivind Danielsen collected 11 links for the proposal. They are his material, not issued or endorsed by Digdir. They are annotated in Part 09; in short:
 
 | # | Resource | Where annotated |
 |---|----------|-----------------|
@@ -1540,6 +1600,7 @@ The team shared 11 links. They are annotated in Part 09; in short:
 
 - **File:** `AI4D Paper 2 Depolarizing and Moderating Social Media with AI.pdf`
 - **Author / date:** Ramaciotti, July 2024
+- **Licence:** CC BY-NC-SA 4.0 (stated in the paper). Source: https://static.ie.edu/CGC/AI4D%20Paper%202%20Depolarizing%20and%20Moderating%20Social%20Media%20with%20AI.pdf
 - **Summary:** Examines how AI can reduce polarization and support moderation on social platforms. Central idea: representing users and content in "representation spaces" so that the effects of recommender and moderation systems can be measured and steered.
 - **Why it matters here:** Background for any future democratic-arena platform (Part 12, quadrant B).
 - **Note:** Summarised from the opening and closing sections only.
@@ -1548,6 +1609,7 @@ The team shared 11 links. They are annotated in Part 09; in short:
 
 - **File:** `AI4D Paper 3 Applications of Artificial Intelligence Tools to Engance Legislative Engagement.pdf`
 - **Authors / date:** Combaz, Mas, Sanders, Victor, September 2024
+- **Licence:** CC BY-NC-SA 4.0 (stated in the paper). Source: https://nsanders.me/assets/papers/2024-ai_legislative_engagement.pdf
 - **Summary:** Reviews AI tools that help legislatures and citizens engage with each other, including Make.org's Panoramic and the MAPLE tool.
 - **Why it matters here:** Related practice for UC1/UC2-style legislative support.
 - **Note:** Summarised from the opening and closing sections only.
@@ -1556,6 +1618,7 @@ The team shared 11 links. They are annotated in Part 09; in short:
 
 - **File:** `AI4D Paper 4 Enabling Secure Democratic Ecosystems.pdf`
 - **Authors / date:** Dwyer & Radu, October 2024
+- **Licence:** CC BY-NC-SA 4.0 (stated in the paper). Source: https://static.ie.edu/CGC/AI4D%20Paper%204%20Enabling%20Secure%20Democratic%20Ecosystems.pdf
 - **Summary:** Discusses security and trust in digital democratic infrastructure, with case examples from India and the United States.
 - **Why it matters here:** Security and trust framing for register-class infrastructure (Part 12, Part 13).
 
@@ -1563,12 +1626,14 @@ The team shared 11 links. They are annotated in Part 09; in short:
 
 - **File:** `AI4D Final Report Democracy Reloaded.pdf`
 - **Author / date:** Primavera de Filippi, January 2025
+- **Licence:** CC BY-NC-SA 4.0 (stated in the report). Source: https://static.ie.edu/CGC/AI4D%20Final%20Report%20Democracy%20Reloaded.pdf
 - **Summary:** The synthesis report of the AI4Democracy series, drawing together the individual papers into overall findings and recommendations on AI for democratic processes.
 - **Why it matters here:** The best single entry point to the AI4D series.
 
 #### Geneva Accord — Global Intelligence Commons (Dugnad)
 
 - **File:** `Geneva_Accord_Global_Intelligence_Commons_Dugnad.pdf`
+- **Licence:** not stated in source. No public copy of this draft was found, so the licence could not be confirmed. (The 2003 Israeli–Palestinian Geneva Accord is a different document.)
 - **Form:** Two-page conceptual draft of a UN-style accord
 - **Summary:** Proposes a shared "intelligence commons" through distributed pre-training across a mesh of contributors (the "Dugnad" mesh, after the Norwegian word for communal voluntary work). Sets out five articles and a trust mechanism called UNIT-AI.
 - **Why it matters here:** Aligns with the open, commons-oriented thinking behind Open Governance Lab. It is a concept paper, not an adopted agreement.
@@ -1577,9 +1642,12 @@ The team shared 11 links. They are annotated in Part 09; in short:
 
 - **Doc name in project:** `Teknologirådet Stortinget`
 - **Source / date:** Teknologirådet (the Norwegian Board of Technology), January 2026, in Norwegian
+- **Source URL:** https://teknologiradet.no/publication/teknotrender-for-stortinget-2026/
+- **Licence:** not stated on the publisher page. The report is copyrighted; this file does not reproduce it.
 - **Summary:** A technology-trends report prepared for members of the Storting. It covers six areas: space, autonomous drones, AI chatbots as companions, mega-batteries, critical minerals, and "boblere".
+- **Editor's note:** The publisher page dated 26 January 2026 lists five trends (space, autonomous drones, AI chatbots, mega-batteries, and critical minerals). It does not name a sixth item, "boblere". The sentence above is the export's summary and is kept.
 - **Why it matters here:** Gives the policy backdrop that parliamentarians are reading, which helps when framing the Forvaltningstvilling for political audiences.
-- **Not reproduced:** The report is copyrighted. Read it at the publisher's site.
+- **Not reproduced:** The report is copyrighted. Read it at https://teknologiradet.no/publication/teknotrender-for-stortinget-2026/.
 
 ---
 
