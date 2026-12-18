@@ -23,11 +23,7 @@ Keep `docs/adr/` and `docs/lab/`. The folders `docs/design/`, `docs/research/`, 
 
 The pull request that adds a governed document also adds that document's row to `docs/INDEX.md`. The docs lint requires the row in that same pull request. A later pull request does not wait for another one to merge before listing its own file.
 
-These files are not in this branch. The pull request that adds each one also adds its index row:
-
-- `docs/adr/0001-national-core-vs-tenant-configuration.md` arrives with PR #22
-- `docs/lab/public-services-lab-2026-12-18.md` and `docs/lab/results/` arrive with PR #21
-- `docs/contract/CONTRACT.md` is planned by issue #3
+`docs/adr/0001-national-core-vs-tenant-configuration.md` and `docs/lab/public-services-lab-2026-12-18.md` are on main. `docs/contract/CONTRACT.md` is still planned by issue #3. The pull request that adds that file also adds its index row.
 
 ## Front matter
 
@@ -112,7 +108,19 @@ External links are not fetched. A missing front matter block is an error even wh
 
 Two narrow exceptions:
 
-- PR #21's lab report is exempt only while its bytes match the sha256 pinned in `scripts/docs_lint.py`. Any other bytes need front matter.
-- PR #22's ADR path may use a metadata table instead of YAML. The table has to be the first block, the status cell has to be exactly one status word, and the table needs a Date row and a Related row that match the index. A table anywhere else is not accepted. `Accepted by nobody` is not a status.
+- PR #21's lab report is exempt only while its bytes match the sha256 pinned in `scripts/docs_lint.py` and the file has no row in `docs/INDEX.md`. Any other bytes need front matter. Once the report is indexed, it needs front matter too.
+- Only `docs/adr/0001-national-core-vs-tenant-configuration.md` may use a metadata table instead of YAML. The table is the first block after the title. The status cell is exactly one of `draft`, `proposed`, `accepted`, `superseded` or `rejected` (any capitalisation). It is not a sentence. The table has a Date row whose cell is exactly `YYYY-MM-DD`, and a Related row in the same shape as the index. The explanation sits below the table. A table on any other file is not accepted.
+
+```markdown
+# Decision title
+
+| | |
+| --- | --- |
+| **Status** | Proposed |
+| **Date** | 2026-12-18 |
+| **Related** | issues #3; PRs #22 |
+
+The decision is explained here, not inside the status cell.
+```
 
 These stay human: a status change to `accepted` or `superseded` (Jan), turning a finding into an issue, judging whether a citation supports its claim, and confirming any GitHub post.

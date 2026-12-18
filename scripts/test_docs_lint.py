@@ -384,6 +384,336 @@ def test_private_canvas_url_fails_anywhere_under_docs(tmp_path: Path) -> None:
     assert "private-canvas URL" in _errors(root)
 
 
+def test_indexed_lab_report_requires_front_matter(tmp_path: Path) -> None:
+    root = _tree(tmp_path)
+    target = root / "docs" / "lab" / "public-services-lab-2026-12-18.md"
+    target.parent.mkdir(parents=True)
+    target.write_bytes((FIXTURES / "pr21-lab.md").read_bytes())
+    (root / "docs" / "lab" / "results").mkdir()
+    assert docs_lint.lint(root).errors == []
+    _add_row(
+        root,
+        "| [docs/lab/public-services-lab-2026-12-18.md]"
+        "(lab/public-services-lab-2026-12-18.md) | lab | draft | 2026-12-18 | — |",
+    )
+    assert "front matter is required" in _errors(root)
+
+
+def test_title_is_required(tmp_path: Path) -> None:
+    root = _tree(tmp_path)
+    _write(root, "docs/note.md", "note\n")
+    _write(root, "docs/design/extra.md", _design().replace("title: Example design", "title: ''", 1))
+    _add_row(
+        root,
+        "| [docs/design/extra.md](design/extra.md) | design | draft | 2026-12-18 | issues #3; PRs #21 |",
+    )
+    assert "title must be a non-empty string" in _errors(root)
+
+
+def test_type_must_be_allowed(tmp_path: Path) -> None:
+    root = _tree(tmp_path)
+    _write(root, "docs/note.md", "note\n")
+    _write(root, "docs/design/extra.md", _design().replace("type: design", "type: banana", 1))
+    _add_row(
+        root,
+        "| [docs/design/extra.md](design/extra.md) | design | draft | 2026-12-18 | issues #3; PRs #21 |",
+    )
+    assert "type 'banana' is not one of" in _errors(root)
+
+
+def test_front_matter_type_must_match_folder(tmp_path: Path) -> None:
+    root = _tree(tmp_path)
+    _write(root, "docs/note.md", "note\n")
+    _write(root, "docs/design/extra.md", _design().replace("type: design", "type: research", 1))
+    _add_row(
+        root,
+        "| [docs/design/extra.md](design/extra.md) | design | draft | 2026-12-18 | issues #3; PRs #21 |",
+    )
+    assert "type 'research' does not match folder design" in _errors(root)
+
+
+def test_status_must_be_allowed(tmp_path: Path) -> None:
+    root = _tree(tmp_path)
+    _write(root, "docs/note.md", "note\n")
+    _write(root, "docs/design/extra.md", _design(status="waffle"))
+    _add_row(
+        root,
+        "| [docs/design/extra.md](design/extra.md) | design | draft | 2026-12-18 | issues #3; PRs #21 |",
+    )
+    assert "status 'waffle' is not one of" in _errors(root)
+
+
+def test_date_must_be_yyyy_mm_dd(tmp_path: Path) -> None:
+    root = _tree(tmp_path)
+    _write(root, "docs/note.md", "note\n")
+    _write(root, "docs/design/extra.md", _design(date="'18 Dec 2026'"))
+    _add_row(
+        root,
+        "| [docs/design/extra.md](design/extra.md) | design | draft | 2026-12-18 | issues #3; PRs #21 |",
+    )
+    assert "date must be YYYY-MM-DD" in _errors(root)
+
+
+def test_source_id_url_and_duplicates(tmp_path: Path) -> None:
+    root = _tree(tmp_path)
+    _write(root, "docs/note.md", "note\n")
+    body = _design().replace(
+        """  - id: example
+    url: https://example.org/spec
+    kind: government
+""",
+        """  - id: Not A Slug
+    url: notaurl
+    kind: government
+  - id: example
+    url: https://example.org/spec
+    kind: government
+  - id: example
+    url: https://example.org/other
+    kind: owner
+""",
+    )
+    _write(root, "docs/design/extra.md", body)
+    _add_row(
+        root,
+        "| [docs/design/extra.md](design/extra.md) | design | draft | 2026-12-18 | issues #3; PRs #21 |",
+    )
+    joined = _errors(root)
+    assert ".id must be a lowercase slug" in joined
+    assert ".url must be an http(s) URL" in joined
+    assert "duplicate source id 'example'" in joined
+
+
+def test_index_date_must_match_front_matter(tmp_path: Path) -> None:
+    root = _tree(tmp_path)
+    _write(root, "docs/note.md", "note\n")
+    _write(root, "docs/design/extra.md", _design())
+    _add_row(
+        root,
+        "| [docs/design/extra.md](design/extra.md) | design | draft | 2026-12-19 | issues #3; PRs #21 |",
+    )
+    assert "date '2026-12-19' does not match front matter '2026-12-18'" in _errors(root)
+
+
+def test_index_related_must_match_front_matter(tmp_path: Path) -> None:
+    root = _tree(tmp_path)
+    _write(root, "docs/note.md", "note\n")
+    _write(root, "docs/design/extra.md", _design())
+    _add_row(
+        root,
+        "| [docs/design/extra.md](design/extra.md) | design | draft | 2026-12-18 | issues #4; PRs #21 |",
+    )
+    assert "related issues/PRs do not match front matter" in _errors(root)
+
+
+def test_missing_index_is_an_error(tmp_path: Path) -> None:
+    root = _tree(tmp_path)
+    (root / "docs" / "INDEX.md").unlink()
+    assert "docs/INDEX.md is missing" in _errors(root)
+
+
+def test_duplicate_index_rows_are_an_error(tmp_path: Path) -> None:
+    root = _tree(tmp_path)
+    _write(root, "docs/note.md", "note\n")
+    _write(root, "docs/design/extra.md", _design())
+    row = "| [docs/design/extra.md](design/extra.md) | design | draft | 2026-12-18 | issues #3; PRs #21 |"
+    _add_row(root, row)
+    _add_row(root, row)
+    assert "duplicate path docs/design/extra.md" in _errors(root)
+
+
+def test_angle_bracket_link_resolves(tmp_path: Path) -> None:
+    root = _tree(tmp_path)
+    _write(root, "docs/note.md", "note\n")
+    text = _design().replace("[the note](../note.md)", "[the note](<../note.md>)")
+    _write(root, "docs/design/extra.md", text)
+    _add_row(
+        root,
+        "| [docs/design/extra.md](design/extra.md) | design | draft | 2026-12-18 | issues #3; PRs #21 |",
+    )
+    assert docs_lint.lint(root).errors == [], docs_lint.lint(root).errors
+
+
+def test_index_path_may_not_escape_the_repository(tmp_path: Path) -> None:
+    root = _tree(tmp_path)
+    _write(
+        root,
+        "docs/INDEX.md",
+        """# Documentation index
+
+| Path | Type | Status | Date | Related issues / PRs |
+| --- | --- | --- | --- | --- |
+| docs/../../outside.md | design | draft | 2026-12-18 | — |
+""",
+    )
+    assert "must stay inside the repository" in _errors(root)
+
+
+def test_index_ignores_a_pipe_line_before_the_header(tmp_path: Path) -> None:
+    root = _tree(tmp_path)
+    _write(root, "docs/note.md", "note\n")
+    _write(root, "docs/design/extra.md", _design())
+    _write(root, "docs/architecture.md", "# Architecture\n")
+    _write(
+        root,
+        "docs/INDEX.md",
+        """# Documentation index
+
+| not a header |
+| Path | Type | Status | Date | Related issues / PRs |
+| --- | --- | --- | --- | --- |
+| [docs/architecture.md](architecture.md) | architecture | — | 2026-12-18 | — |
+| [docs/design/extra.md](design/extra.md) | design | draft | 2026-12-18 | issues #3; PRs #21 |
+""",
+    )
+    assert docs_lint.lint(root).errors == [], docs_lint.lint(root).errors
+
+
+def test_adr_table_may_omit_the_title(tmp_path: Path) -> None:
+    root = _tree(tmp_path)
+    _write(root, "Lovgraf_Norge_Digdir_Strategi.NOTE.md", "note\n")
+    _write(
+        root,
+        "docs/adr/0001-national-core-vs-tenant-configuration.md",
+        """| | |
+| --- | --- |
+| **Status** | Proposed |
+| **Date** | 2026-12-18 |
+| **Related** | issues #22; PRs #22 |
+
+See [the note](../../Lovgraf_Norge_Digdir_Strategi.NOTE.md).
+""",
+    )
+    _add_row(
+        root,
+        "| [docs/adr/0001-national-core-vs-tenant-configuration.md]"
+        "(adr/0001-national-core-vs-tenant-configuration.md) "
+        "| adr | proposed | 2026-12-18 | issues #22; PRs #22 |",
+    )
+    assert docs_lint.lint(root).errors == [], docs_lint.lint(root).errors
+
+
+def test_adr_table_can_start_on_the_status_row(tmp_path: Path) -> None:
+    root = _tree(tmp_path)
+    _write(root, "Lovgraf_Norge_Digdir_Strategi.NOTE.md", "note\n")
+    _write(
+        root,
+        "docs/adr/0001-national-core-vs-tenant-configuration.md",
+        """| **Status** | Proposed |
+| **Date** | 2026-12-18 |
+| **Related** | issues #22; PRs #22 |
+
+See [the note](../../Lovgraf_Norge_Digdir_Strategi.NOTE.md).
+""",
+    )
+    _add_row(
+        root,
+        "| [docs/adr/0001-national-core-vs-tenant-configuration.md]"
+        "(adr/0001-national-core-vs-tenant-configuration.md) "
+        "| adr | proposed | 2026-12-18 | issues #22; PRs #22 |",
+    )
+    assert docs_lint.lint(root).errors == [], docs_lint.lint(root).errors
+
+
+def test_index_reports_a_missing_column(tmp_path: Path) -> None:
+    root = _tree(tmp_path)
+    _write(root, "docs/architecture.md", "# Architecture\n")
+    _write(
+        root,
+        "docs/INDEX.md",
+        """# Documentation index
+
+| Path | Type | Status | Related issues / PRs |
+| --- | --- | --- | --- |
+| [docs/architecture.md](architecture.md) | architecture | — | — |
+""",
+    )
+    assert "docs/INDEX.md: table is missing a date column" in _errors(root)
+
+
+def test_index_link_keeps_a_trailing_angle_bracket(tmp_path: Path) -> None:
+    root = _tree(tmp_path)
+    _write(root, "docs/note.md", "note\n")
+    name = "extra.md>"
+    _write(root, f"docs/design/{name}", _design())
+    _add_row(
+        root,
+        f"| [docs/design/{name}](design/{name}) | design | draft | 2026-12-18 | issues #3; PRs #21 |",
+    )
+    assert docs_lint.lint(root).errors == [], docs_lint.lint(root).errors
+
+
+def test_unlabeled_related_numbers_are_an_error(tmp_path: Path) -> None:
+    root = _tree(tmp_path)
+    _write(root, "docs/architecture.md", "# Architecture\n")
+    _write(
+        root,
+        "docs/INDEX.md",
+        """# Documentation index
+
+| Path | Type | Status | Date | Related issues / PRs |
+| --- | --- | --- | --- | --- |
+| [docs/architecture.md](architecture.md) | architecture | — | 2026-12-18 | 21 |
+""",
+    )
+    assert "not labelled issues or PRs" in _errors(root)
+
+
+def test_adr_index_type_must_be_adr(tmp_path: Path) -> None:
+    root = _tree(tmp_path)
+    _write(root, "Lovgraf_Norge_Digdir_Strategi.NOTE.md", "note\n")
+    _write(
+        root,
+        "docs/adr/0001-national-core-vs-tenant-configuration.md",
+        """# ADR title
+
+| | |
+| --- | --- |
+| **Status** | Proposed |
+| **Date** | 2026-12-18 |
+| **Related** | issues #22; PRs #22 |
+
+See [the note](../../Lovgraf_Norge_Digdir_Strategi.NOTE.md).
+""",
+    )
+    _add_row(
+        root,
+        "| [docs/adr/0001-national-core-vs-tenant-configuration.md]"
+        "(adr/0001-national-core-vs-tenant-configuration.md) "
+        "| design | proposed | 2026-12-18 | issues #22; PRs #22 |",
+    )
+    assert "does not match folder adr" in _errors(root)
+
+
+def test_index_type_is_required(tmp_path: Path) -> None:
+    root = _tree(tmp_path)
+    _write(root, "docs/note.md", "note\n")
+    _write(root, "docs/design/extra.md", _design())
+    _add_row(
+        root,
+        "| [docs/design/extra.md](design/extra.md) |  | draft | 2026-12-18 | issues #3; PRs #21 |",
+    )
+    assert "path and type are required" in _errors(root)
+
+
+def test_boolean_is_not_an_issue_number(tmp_path: Path) -> None:
+    root = _tree(tmp_path)
+    _write(root, "docs/note.md", "note\n")
+    text = _design().replace("issues: [3]", "issues: [true]", 1)
+    _write(root, "docs/design/extra.md", text)
+    _add_row(
+        root,
+        "| [docs/design/extra.md](design/extra.md) | design | draft | 2026-12-18 | issues #1; PRs #21 |",
+    )
+    assert "related.issues must be a list of integers" in _errors(root)
+
+
+def test_non_markdown_files_are_not_scanned_for_links(tmp_path: Path) -> None:
+    root = _tree(tmp_path)
+    _write(root, "docs/lab/results/note.json", "See [missing](missing.md).\n")
+    assert docs_lint.lint(root).errors == []
+
+
 def test_unlisted_front_matter_is_an_error(tmp_path: Path) -> None:
     root = _tree(tmp_path)
     _write(root, "docs/note.md", "note\n")

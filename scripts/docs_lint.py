@@ -6,9 +6,10 @@ including subfolders and any ``.md`` casing, must have YAML front matter and a
 row in ``docs/INDEX.md``. CI runs this module with no flags.
 
 One temporary exception: the exact bytes of PR #21's lab report, pinned by
-sha256 below. A metadata table is accepted only for PR #22's ADR path, and
-only as the first block, with an exact status word, a Date row, and a Related
-row that matches the index.
+sha256 below, and only while that file has no row in ``docs/INDEX.md``.
+Once it is indexed, it needs front matter like every other governed file.
+A metadata table is accepted only for PR #22's ADR path, and only as the
+first block, with an exact status word, a Date row, and a Related row.
 
 The private-canvas check is a byte search for ``cursor.com`` immediately
 followed by ``/canvas``. This script does not write that URL into ``docs/``.
@@ -29,7 +30,8 @@ import yaml
 CONVENTION_DIRS = ("adr", "design", "research", "lab", "contract", "notes")
 ALLOWED_TYPES = set(CONVENTION_DIRS)
 ALLOWED_STATUS = {"draft", "proposed", "accepted", "superseded", "rejected"}
-# Temporary. PR #21's lab report has no YAML. Only these exact bytes are exempt.
+# Temporary. PR #21's lab report has no YAML. These exact bytes are exempt
+# only while the file has no docs/INDEX.md row.
 LAB_ALLOWLIST = {
     "docs/lab/public-services-lab-2026-12-18.md":
     "9b078f5f829c491340903a8fea9cf1091e998a6e0bca43b47f110609e3d25051",
@@ -98,7 +100,7 @@ def lint(root: Path) -> Report:
     on_disk = {_rel(path, root): path for path in _convention_files(docs)}
 
     for rel, path in on_disk.items():
-        if _allowlisted(rel, path):
+        if rel not in indexed and _allowlisted(rel, path):
             continue
         text = texts.get(rel)
         if text is None:
@@ -126,8 +128,6 @@ def lint(root: Path) -> Report:
         target = root / row.path
         if not target.is_file():
             report.errors.append(f"docs/INDEX.md: lists {row.path}, which is not a file")
-            continue
-        if _allowlisted(row.path, target):
             continue
         folder = _convention_folder(row.path)
         if folder is None:
