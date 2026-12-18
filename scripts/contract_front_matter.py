@@ -16,6 +16,35 @@ from pathlib import Path
 
 import yaml
 
+
+class DuplicateKeyError(Exception):
+    """Front matter repeats a YAML key. PyYAML would otherwise keep the last one."""
+
+    def __init__(self, key: object) -> None:
+        self.key = key
+        super().__init__(key)
+
+
+class UniqueKeyLoader(yaml.SafeLoader):
+    """SafeLoader that rejects duplicate keys instead of keeping the last value."""
+
+
+def _construct_unique_mapping(loader: yaml.SafeLoader, node: yaml.Node) -> dict:
+    loader.flatten_mapping(node)
+    mapping: dict = {}
+    for key_node, value_node in node.value:
+        key = loader.construct_object(key_node, deep=False)
+        if key in mapping:
+            raise DuplicateKeyError(key)
+        mapping[key] = loader.construct_object(value_node, deep=False)
+    return mapping
+
+
+UniqueKeyLoader.add_constructor(
+    yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG,
+    _construct_unique_mapping,
+)
+
 ALLOWED_STATUS = {"draft", "proposed", "accepted", "superseded", "rejected"}
 ALLOWED_KINDS = {"independent", "government", "vendor", "owner"}
 SLUG = re.compile(r"[a-z0-9][a-z0-9-]*")
@@ -40,9 +69,15 @@ def front_matter_errors(text: str) -> list[str]:
     if not match:
         return ["starts with --- but front matter is not closed"]
     try:
-        loaded = yaml.safe_load(match.group(1))
+        loaded = yaml.load(match.group(1), Loader=UniqueKeyLoader)
+    except DuplicateKeyError as exc:
+        return [f"duplicate YAML key {exc.key!r}"]
     except yaml.YAMLError as exc:
         return [f"front matter YAML is invalid ({exc.__class__.__name__})"]
+    except ValueError:
+        # An unquoted impossible date (2026-02-30) raises from the timestamp
+        # constructor. Report it. Do not traceback.
+        return ["date must be YYYY-MM-DD"]
     if not isinstance(loaded, dict):
         return ["front matter must be a mapping"]
     return _validate(loaded)
@@ -140,7 +175,10 @@ def _as_date(value: object) -> str | None:
     if isinstance(value, datetime.date):
         return value.isoformat()
     if isinstance(value, str) and DATE.fullmatch(value):
-        datetime.date.fromisoformat(value)
+        try:
+            datetime.date.fromisoformat(value)
+        except ValueError:
+            return None
         return value
     return None
 
