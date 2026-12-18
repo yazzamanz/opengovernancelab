@@ -1,3 +1,14 @@
+---
+title: "Public services connector: lab runs, 18 December 2026"
+type: lab
+date: 2026-12-18
+status: draft
+source: lab runs, 18 Dec 2026
+related:
+  issues: [6, 9]
+  prs: [21]
+---
+
 # Public services connector: lab runs, 18 December 2026
 
 Purpose: test that the public service connector (`core/connectors/public_services/`)
