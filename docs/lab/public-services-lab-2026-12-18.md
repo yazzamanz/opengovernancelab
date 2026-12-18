@@ -5,31 +5,32 @@ is **correct**, **scalable** and **not tied to Norway**, by running it against
 references it did not write itself.
 
 Raw measurements are in [`results/`](results/). The runner is
-`core/connectors/public_services/lab/run_lab.py`.
+`core/connectors/public_services/lab/run_lab.py`. All runs below were made with
+connector version 0.3.0, after the QA review of pull request #21.
 
 ## Summary
 
 | Question | Answer | Evidence |
 | --- | --- | --- |
-| Does it read Norway's catalogue completely? | Yes | 1,610 of 1,610 services; an independent parser counts the same |
+| Does it read Norway's catalogue completely? | Yes | 1,610 of 1,610 services and 1,448 of 1,448 linked records; an independent parser counts the same |
 | Is the output repeatable? | Yes | Two live fetches gave byte-identical files |
-| Does it work for another country? | Yes | All 29,550 services in Finland's catalogue, same core, same record shape |
-| Does it scale? | Up to about 1.5 million triples on this machine | 8,000 services in 68 s; memory is the limit (3.1 GB) |
-| Does the data follow the standards? | No, and neither does the reference test data | All remaining rule breaks are listed and assigned a cause below |
-
-The lab runs found five defects in the connector. All five are fixed and covered by tests.
+| Does it work for another country? | Yes | All 29,551 served services in Finland's catalogue, same core, same record shape |
+| Does it scale? | Up to about 1.5 million triples on this machine | 8,000 services in 63 s; memory is the limit (3.1 GB) |
+| Does the data follow the standards? | No, and neither does the reference test data | Every rule break is listed with its cause; none is caused by the connector |
 
 ## 1. Norway: correctness and conformance
 
-Source: Felles datakatalog SPARQL endpoint, fetched 13:17 UTC.
+Source: Felles datakatalog SPARQL endpoint, fetched 15:05 UTC.
 
 | Check | Result |
 | --- | --- |
 | Services read / services the endpoint reports | 1,610 / 1,610 |
+| Linked records read / linked records the endpoint says it describes | 1,448 / 1,448 |
+| Catalogue unchanged during the download | Yes |
 | Triples, including linked records | 23,492 |
 | Same counts from an independent parser (rdflib) | Yes: 23,492 triples, 1,610 services |
 | Two live fetches byte-identical | Yes |
-| Fetch and build time | 10.3 s |
+| Fetch and build time | 10.8 s |
 
 Coverage of the fields that matter for matching services to people:
 
@@ -44,24 +45,58 @@ Coverage of the fields that matter for matching services to people:
 | Area covered (spatial) | 0 |
 | Thematic area | 0 |
 
-**Norwegian rules** (CPSV-AP-NO v1 SHACL, commit `d2c8734`): 2,002 results.
-Because the Norwegian source is copied unchanged, every one of these is a
-property of the source data.
+### Legal links
 
-| Count | Rule broken | Cause |
-| ---: | --- | --- |
-| 1,610 | Competent authority must be typed `cv:PublicOrganisation` | The catalogue types organisations as `rov:RegisteredOrganization` or `foaf:Agent` |
-| 260 | A service must have a contact point | Missing in the source |
-| 57 | A contact point should have e-mail, page or telephone (warning) | Empty contact points in the source |
-| 38 | An organisation must have `dct:title` | The catalogue uses `foaf:name` and `rov:legalName` |
-| 37 | `cpsv:follows` must point at a `cpsv:Rule` | Brønnøysund links 8 services straight to Lovdata URLs |
+The catalogue states 37 legal links, on 8 Brønnøysund services, all as
+`cpsv:follows` pointing straight at a Lovdata URL.
 
-**EU rules** (CPSV-AP 3.2.0 SHACL, commit `e5b6f06`): 2,426 results in four
-groups. Three are the same as above; the fourth is 741 contact pages not typed
-`foaf:Document`.
+| Measure | Value |
+| --- | ---: |
+| Links / distinct target URLs / distinct laws | 37 / 23 / 7 |
+| Links whose law is in Lovdata's current-laws pack, with Lovdata's ELI | 23 |
+| Links whose law is not in the pack | 14 (4 target URLs, 3 laws) |
 
-Before the linked records were fetched, the same check gave 3,278 results, of
-which 2,981 were caused by the connector and not the source. That was defect 1.
+The three laws not in the pack are `1970-01-16-1`, `1985-06-21-78` and
+`1994-06-03-15`. The pack (sha256 `433ebd31…27ab4b`, dated 16 December 2026, 753
+laws) holds laws in force, so these three are not in force according to it. The
+connector flags them and gives them no ELI.
+
+### Norwegian rules
+
+CPSV-AP-NO SHACL 1.2.000, pinned by sha256 `4ea9b040…fa9172`: 2,002 results
+(1,945 violations and 57 warnings). Cause for all of them: **source data**.
+
+| Count | Severity | Rule broken | Why it is the source's |
+| ---: | --- | --- | --- |
+| 1,610 | Violation | Competent authority must be typed `cv:PublicOrganisation` | The catalogue types organisations as `rov:RegisteredOrganization` or `foaf:Agent` |
+| 260 | Violation | A service must have a contact point | Missing in the source |
+| 57 | Warning | A contact point should have e-mail, page or telephone | Empty contact points in the source |
+| 38 | Violation | An organisation must have `dct:title` | The catalogue uses `foaf:name` and `rov:legalName` |
+| 37 | Violation | `cpsv:follows` must point at a `cpsv:Rule` | Brønnøysund links 8 services straight to Lovdata URLs |
+
+How this changed: the first version of the connector fetched only the service
+records and gave 3,278 results. Fetching the linked records as well gives 2,002,
+a net change of −1,276:
+
+| Change | Results |
+| --- | ---: |
+| Contact points are now in the export, so their class can be checked | −1,371 |
+| Organisation records are now in the export and lack `dct:title` | +38 |
+| Contact point records are now in the export and some are empty (warnings) | +57 |
+
+The 1,610 competent-authority results did not change: the organisation records
+are in the export, but the catalogue does not type them as the rule requires.
+(An earlier version of this report said 2,981 results had been caused by the
+connector. That was wrong; the figure was 1,371.)
+
+### EU rules
+
+CPSV-AP 3.2.0 SHACL (commit `e5b6f06`): 2,426 violations, all **source data**.
+Three groups are the same as above (1,610, 38, 37). The fourth is 741 contact
+pages not typed `foaf:Document`. For these the connector asked the endpoint
+about all 158 distinct addresses: 156 are not described at all, and 2 are
+described as something else (another publisher uses the same address for a
+vCard organisation), so fetching them would not satisfy the rule.
 
 ## 2. Scale: Digdir's own test sets
 
@@ -72,59 +107,68 @@ the generic file source. Each run in its own process. Machine: 2 CPUs, 7 GB RAM.
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 50 | 0.2 MB | 20 | 3,763 | 0.1 s | 0.02 s | 1.1 ms | 39 MB |
 | 500 | 2.2 MB | 200 | 37,490 | 1.0 s | 0.24 s | 1.2 ms | 124 MB |
-| 5000 | 20.8 MB | 2,000 | 368,288 | 11.6 s | 5.1 s | 2.6 ms | 881 MB |
-| 20000 | 83.7 MB | 8,000 | 1,474,811 | 48.3 s | 20.2 s | 2.5 ms | 3,101 MB |
+| 5000 | 20.8 MB | 2,000 | 368,288 | 10.6 s | 3.9 s | 1.9 ms | 870 MB |
+| 20000 | 83.7 MB | 8,000 | 1,474,811 | 44.0 s | 19.0 s | 2.4 ms | 3,071 MB |
 
 The number in a set's name is not its number of services.
 
 Reading:
 
-- **Time grows in step with size.** From the 5000 set to the 20000 set, triples
-  grow 4.0 times and pipeline time 3.9 times.
+- **Time grows a little faster than size.** From the 5000 set to the 20000 set,
+  triples grow 4.0 times and pipeline time 4.9 times (sorting is part of it).
 - **All four sets pass the hard checks,** with no duplicate ids.
 - **Memory is the limit,** at about 2.1 kB per triple, most of it the RDF parser.
-  On this machine the ceiling is roughly 3 million triples.
+  On this machine the ceiling is roughly 3 million triples. The connector now
+  refuses a source above `--max-triples` (default 5 million) before writing anything.
 
 Digdir's 500 test set also breaks the Norwegian rules: 6,585 results on 37,490
-triples (for example 2,034 time values with the wrong datatype). A rule file
-that its own reference data does not pass cannot be used as a pass/fail gate.
-The connector therefore reports rule breaks by group and cause.
+triples (6,085 violations and 500 warnings; for example 2,034 time values with
+the wrong datatype). A rule file that its own reference data does not pass
+cannot be used as a plain pass/fail gate. The connector therefore gates on
+cause: it fails only on rule breaks that the connector itself causes.
 
 ## 3. Finland: is the core universal?
 
 Source: Suomi.fi Finnish Service Catalogue (PTV), open JSON API v11, the whole
-catalogue, fetched 13:50 to 14:21 UTC. PTV is not RDF, so `sources/ptv.py` maps
-each service to CPSV-AP triples and the unchanged core does the rest.
+catalogue, fetched 14:57 to 15:27 UTC with the listing pinned to 14:57:03. PTV
+is not RDF, so `sources/ptv.py` maps each service to CPSV-AP triples and the
+unchanged core does the rest.
 
 | Check | Result |
 | --- | --- |
-| Services listed by the API | 29,551 |
-| Listed but not served (the API answers 404) | 1, reported by id in the manifest |
-| Services read / expected | 29,550 / 29,550 |
-| Triples | 543,136 |
+| Services listed by the API | 29,552 |
+| Listed but not served (the API answers 404) | 1, named in the manifest |
+| Modified after the pin, so left out | 0 |
+| Services read / expected | 29,551 / 29,551 |
+| Triples | 543,156 |
 | Same counts from an independent parser (rdflib) | Yes |
 | Hard checks | Pass |
-| Fetch time (300 API calls) / build and write | 31 min / 16 s |
-| Peak memory | 2,778 MB |
+| Fetch time (about 300 API calls) / build and write | 30 min / 19 s |
+| Peak memory | 2,877 MB |
 
-| Field | Finland (of 29,550) | Norway (of 1,610) |
+No call needed a retry in this run, so the retry path is proven by the tests
+(HTTP 429 and 5xx, timeouts, connection errors, non-JSON answers), not by the run.
+
+| Field | Finland (of 29,551) | Norway (of 1,610) |
 | --- | ---: | ---: |
-| Target group | 29,550 (100%) | 0 |
-| Area covered | 29,550 (100%) | 0 |
-| Thematic area | 29,550 (100%) | 0 |
-| Classification terms | 29,522 (99.9%) | 0 |
+| Target group | 29,551 (100%) | 0 |
+| Area covered | 29,551 (100%) | 0 |
+| Thematic area | 29,551 (100%) | 0 |
+| Classification terms | 29,523 (99.9%) | 0 |
 | Legal link | 3,731 (12.6%) | 8 (0.5%) |
-| Life event | 2,843 (9.6%) | 0 |
+| Life event | 2,844 (9.6%) | 0 |
 | Built from a shared national template | 11,592 (39.2%) | not available |
 
-Most used target groups: Citizens 27,178; Businesses and NGOs 9,039; Children
-and families 6,786; Young people 5,220; Seniors 2,672. Most used life events:
-Losing a job 668; Falling seriously ill 512; Having a child 438.
+Most used target groups: Citizens 27,179; Businesses and NGOs 9,039; Children
+and families 6,786; Young people 5,221. Most used life events: Losing a job
+668; Falling seriously ill 512; Having a child 438.
 
-**EU rules** on a 1,000-service sample: one group remains, 1,000 results:
-the competent authority is not typed `cv:PublicOrganisation`. This is our
-mapping choice: PTV also lists companies and associations as responsible
-organisations, so the connector does not call them public organisations.
+**EU rules** on a 1,000-service sample: 1,000 results, one group. The competent
+authority is not typed `cv:PublicOrganisation`. Because this export is our own
+mapping, the cause is the connector. It is recorded as an accepted mapping
+choice with its reason: PTV also lists companies and associations as
+responsible organisations, so the connector does not call them public
+organisations.
 
 What this shows for the Norwegian trial: the record shape already holds the
 fields needed to match services to population groups. Finland fills them;
@@ -132,37 +176,46 @@ Norway's catalogue leaves them empty. The gap is in the Norwegian data, not in
 the model. The Finnish shared templates are the same idea as issue #9
 (canonical municipal service types).
 
-## 4. Defects found by the lab runs
+## 4. Defects found by lab runs and review
 
 | # | Defect | Found by | Fix |
 | --- | --- | --- | --- |
-| 1 | Only service records were fetched, not the records they link to, causing 2,981 false rule breaks | Norwegian SHACL rules | Linked records are fetched; authority names and contact details are now in the records |
+| 1 | Only service records were fetched, not the records they link to | Norwegian SHACL rules | Linked records are fetched, and the run fails if fewer arrive than the endpoint describes |
 | 2 | Unusual line-break characters in a description split one triple over two lines | Snapshot self-check | All control and line-break characters are escaped |
 | 3 | Services owned through `cv:ownedBy`, and events that point at their services, were not read | Digdir test set | Both are read; events are found from either side |
-| 4 | One id listed by PTV but not served made the count check fail with no explanation; a batch of only such ids would have stopped the run | Full Finnish run | Each missing id is asked for again and reported; 404 on a batch is handled |
-| 5 | Finnish life events and the country node lacked types and identifiers the EU rules require | EU SHACL rules | Mapping version 0.3 |
-
-The first full Finnish run (13:17 to 13:46 UTC) is the run that exposed defect 4:
-29,549 services read against 29,552 listed, hard check failed. It is not kept in
-`results/`; `finland_full.json` is the rerun after the fix.
+| 4 | An id listed by PTV but not served made the count check fail with no explanation | Full Finnish run | Each missing id is asked for again and reported |
+| 5 | Finnish life events and the country node lacked types and identifiers the EU rules require | EU SHACL rules | Mapping fixed |
+| 6 | No retries: one failed call stopped a 30-minute run | QA review | Retries with back-off on every call |
+| 7 | A catalogue that changed during the download did not fail the run | QA review | It fails the run |
+| 8 | PTV paging could drift during the download | QA review | Listing pinned with `dateBefore` |
+| 9 | Link ids depended on list position; the source predicate had been dropped | QA review | Ids are hashes; `predicate` restored |
+| 10 | Blank-node labels differing only in punctuation could merge | QA review | Labels are hashed |
+| 11 | No size limit on an in-memory run | QA review | `--max-triples` guard |
 
 ## 5. Limits
 
 - **Memory.** Everything is held in memory. That is enough for national
   catalogues of the sizes tested, and not enough beyond about 3 million triples
-  on a 7 GB machine. The Finnish run keeps all source JSON in memory (2.8 GB);
+  on a 7 GB machine. The Finnish run keeps all source JSON in memory (2.9 GB);
   converting each batch as it arrives would remove most of that. Not done here.
+- **Licences are not confirmed.** The records carry NLOD 2.0 for the Norwegian
+  catalogue and CC BY 4.0 for PTV, as named in the QA review, each marked
+  `licence_verified: false`. Digdir's dataset page for the catalogue states
+  "License: Not provided". For PTV the Finnish open data page states no licence
+  and an EU page last updated in February 2019 says CC0. The publishers should
+  be asked.
 - **The Finnish mapping is a first draft.** Nobody who maintains PTV has
   reviewed it. Municipality, region and law nodes use placeholder names
   (`urn:ogl:fi:...`), not official identifiers.
+- **PTV v11.** PTV has published v12 as a beta that needs an API key.
 - **SHACL is slow on large data.** The EU check for Finland ran on a
-  1,000-service sample, not on all 29,550.
+  1,000-service sample, not on all 29,551.
 - **Two countries are not "universal".** Norway is a pass-through RDF source and
   Finland a mapped JSON source, so both kinds are covered once each. A third
   country that publishes CPSV-AP natively (for example Flanders) would be the
   next useful test.
-- **Licences.** PTV content is published as CC0. `fdk-testdata` has no licence
-  file, so its files are read at lab time and not copied into this repository.
+- **`fdk-testdata` has no licence file,** so its files are read at lab time and
+  not copied into this repository.
 
 ## 6. International references
 
@@ -172,9 +225,9 @@ services and can be tested against or aligned to.
 | Reference | What it offers | Use for OGL |
 | --- | --- | --- |
 | `SEMICeu/CPSV-AP` (EU) | The EU vocabulary for public services, with SHACL rules; release 3.2.0 | The common model. Used in these lab runs |
-| `Informasjonsforvaltning/cpsv-ap-no` (Norway) | Norwegian profile, SHACL rules, 43 examples; Apache-2.0 | Norwegian conformance. Used in these lab runs |
+| `Informasjonsforvaltning/cpsv-ap-no` (Norway) | Norwegian profile, SHACL rules, 43 examples | Norwegian conformance. Used in these lab runs |
 | `Informasjonsforvaltning/fdk-testdata` (Norway) | Service and event test sets up to 1.5 million triples | Scale tests. Used in these lab runs |
-| Suomi.fi Finnish Service Catalogue (Finland) | About 29,500 services with target groups, life events, areas and shared templates; open API, CC0 | Second country; model for target groups and templates. Used in these lab runs |
+| Suomi.fi Finnish Service Catalogue (Finland) | About 29,500 services with target groups, life events, areas and shared templates; open API | Second country; model for target groups and templates. Used in these lab runs |
 | `lblod/app-lpdc-digitaal-loket` and IPDC (Flanders) | Local and inter-government service catalogue as linked data, with shared "concept" templates that municipalities instantiate | Candidate third country; same template idea as issue #9 |
 | `Informatievlaanderen/OSLO-shacl-validator-service` (Flanders) | Validator service for the Flemish OSLO profiles | Reference for running SHACL as a service |
 | `SEMICeu/cpsv-ap_harvester` (EU) | Reference harvester for CPSV-AP descriptions | Comparison for our harvesting |

@@ -25,7 +25,14 @@ from typing import Any, Callable, Iterable, Mapping, NamedTuple
 
 from . import vocab as v
 
-CONNECTOR_VERSION = "0.2.0"
+from . import __version__
+
+CONNECTOR_VERSION = __version__
+DEFAULT_MAX_TRIPLES = 5_000_000
+
+
+class TooManyTriples(RuntimeError):
+    """The source is larger than this in-memory connector is allowed to load."""
 
 
 class Term(NamedTuple):
@@ -63,6 +70,20 @@ class SourceProfile:
     require_authority_id: bool = False
     legal_url_parser: Callable[[str], dict[str, Any]] | None = None
     legal_url_parser_name: str | None = None
+    # Licence of the source data. ``verified`` is true only when the publisher's
+    # own page for this source states the licence; ``claimed`` alone is hearsay.
+    licence_claimed: str | None = None  # SPDX-style identifier
+    licence_verified: bool = False
+    licence_evidence: str | None = None
+    attribution: str | None = None
+
+    def licence(self) -> dict[str, Any]:
+        return {
+            "claimed": self.licence_claimed,
+            "verified": self.licence_verified,
+            "evidence": self.licence_evidence,
+            "attribution": self.attribution,
+        }
 
 
 # ------------------------------------------------------------------------ helpers
@@ -214,6 +235,9 @@ def build_records(
             "source_uri": subject,
             "retrieved_at": retrieved_at,
             "query_sha256": query_sha256,
+            "licence": profile.licence_claimed,
+            "licence_verified": profile.licence_verified,
+            "attribution": profile.attribution,
         }
         service_links = _legal_links(index, subject, sid, profile, provenance)
         links.extend(service_links)
@@ -254,7 +278,7 @@ def _legal_links(
     ``service -> legal resource`` (``legal_resource``). ``direct_url`` is a
     shortcut some sources take: ``cpsv:follows`` pointing straight at a web page.
     """
-    found: set[tuple[str, str | None, str | None, str | None]] = set()
+    found: set[tuple[str, str, str | None, str | None, str | None]] = set()
 
     def targets(legal_resource: str) -> list[str]:
         see_also = index.refs(legal_resource, v.RDFS_SEE_ALSO)
@@ -264,31 +288,33 @@ def _legal_links(
         if v.CPSV_RULE in index.types(rule):
             resources = index.refs(rule, v.CPSV_IMPLEMENTS)
             if not resources:
-                found.add(("rule_without_legal_resource", rule, None, None))
+                found.add(("rule_without_legal_resource", v.CPSV_FOLLOWS, rule, None, None))
             for resource in resources:
                 for target in targets(resource):
-                    found.add(("rule_chain", rule, resource, target))
+                    found.add(("rule_chain", v.CPSV_FOLLOWS, rule, resource, target))
         else:
-            found.add(("direct_url", None, None, rule))
+            found.add(("direct_url", v.CPSV_FOLLOWS, None, None, rule))
     for resource in index.refs(subject, v.CV_HAS_LEGAL_RESOURCE):
         for target in targets(resource):
-            found.add(("legal_resource", None, resource, target))
+            found.add(("legal_resource", v.CV_HAS_LEGAL_RESOURCE, None, resource, target))
 
     links = []
-    ordered = sorted(found, key=lambda item: tuple(part or "" for part in item))
-    for ordinal, (pattern, rule, resource, target) in enumerate(ordered, start=1):
+    for pattern, predicate, rule, resource, target in sorted(found, key=lambda item: tuple(p or "" for p in item)):
         parsed = profile.legal_url_parser(target) if (profile.legal_url_parser and target) else {}
         links.append(
             {
-                "id": f"link:{sid}:legal:{ordinal}",
+                "id": legal_link_id(sid, pattern, rule, resource, target),
                 "type": "service_legal_link",
                 "service_id": sid,
                 "service_uri": subject,
+                "predicate": predicate,  # the property stated on the service
                 "pattern": pattern,
                 "rule_uri": rule,
                 "legal_resource_uri": resource,
                 "legal_resource_title": index.label(resource) if resource else {},
                 "target_url": target,
+                "target_eli": parsed.get("target_eli"),
+                "target_in_current_law": parsed.get("in_current_laws"),
                 "parser": profile.legal_url_parser_name if parsed else None,
                 "parsed": parsed,
                 "asserted_by": "source",
@@ -296,6 +322,16 @@ def _legal_links(
             }
         )
     return links
+
+
+def legal_link_id(sid: str, pattern: str, rule: str | None, resource: str | None, target: str | None) -> str:
+    """Stable link ID: a hash of what the link says, not its position in a list.
+
+    The service and the target identify a link; pattern, rule and legal resource
+    are included so that the same target reached in two ways stays two links.
+    """
+    text = "\x1f".join((sid, target or "", pattern, rule or "", resource or ""))
+    return "link:" + hashlib.sha256(text.encode()).hexdigest()[:20]
 
 
 # ------------------------------------------------------------------------ validate
@@ -320,12 +356,24 @@ def validate(
     id_counts = Counter(s["id"] for s in services)
     duplicate_ids = sorted(i for i, n in id_counts.items() if n > 1)
     missing_provenance = [
-        r["id"] for r in services + links if any(not r["provenance"].get(k) for k in PROVENANCE_FIELDS)
+        r.get("id", "?")
+        for r in services + links
+        if any(not (r.get("provenance") or {}).get(k) for k in PROVENANCE_FIELDS)
     ]
+    link_counts = Counter(link["id"] for link in links)
+    duplicate_link_ids = sorted(i for i, n in link_counts.items() if n > 1)
     count_matches = expected_count is None or expected_count == len(services)
-    ok = count_matches and not (
-        missing_title or missing_authority or missing_authority_id or duplicate_ids or missing_provenance
-    )
+    checks = {
+        "count_matches_source": count_matches,
+        "every_service_has_title": not missing_title,
+        "every_service_has_authority": not missing_authority,
+        "every_authority_has_id": not missing_authority_id,
+        "service_ids_unique": not duplicate_ids,
+        "link_ids_unique": not duplicate_link_ids,
+        "every_record_has_provenance": not missing_provenance,
+    }
+    failures = sorted(name for name, passed in checks.items() if not passed)
+    ok = not failures
     hosts = Counter(urllib.parse.urlsplit(s["uri"]).netloc for s in services)
     authority_ids = {a["id"] or a["uri"] for s in services for a in s["competent_authority"]}
 
@@ -334,6 +382,7 @@ def validate(
 
     return {
         "ok": ok,
+        "failures": failures,
         "source": profile.key,
         "jurisdiction": profile.jurisdiction,
         "export_mode": profile.export_mode,
@@ -356,6 +405,11 @@ def validate(
         "legal_link_count": len(links),
         "distinct_legal_targets": len({link["target_url"] for link in links if link["target_url"]}),
         "legal_links_by_pattern": dict(sorted(Counter(link["pattern"] for link in links).items())),
+        "legal_links_with_eli": sum(1 for link in links if link["target_eli"]),
+        "legal_links_target_not_in_current_law": sum(
+            1 for link in links if link["target_in_current_law"] is False
+        ),
+        "duplicate_link_ids": duplicate_link_ids,
         "unmodelled_predicates": sorted({p for s in services for p in s["other_predicates"]}),
         "missing_title": missing_title,
         "missing_competent_authority": missing_authority,
@@ -393,7 +447,8 @@ def _nt_iri(value: str) -> str:
 
 def _nt_node(value: str) -> str:
     if value.startswith("_:"):
-        return "_:b" + "".join(ch for ch in value[2:] if ch.isalnum())
+        # Hash the label: dropping punctuation would merge ``b_1`` and ``b-1``.
+        return "_:b" + hashlib.sha256(value[2:].encode()).hexdigest()[:16]
     return _nt_iri(value)
 
 
@@ -416,10 +471,8 @@ def to_ntriples(rows: Iterable[Row]) -> str:
     return "\n".join(sorted(lines)) + "\n"
 
 
-def _write_jsonl(path: Path, records: list[dict[str, Any]]) -> None:
-    with path.open("w", encoding="utf-8") as handle:
-        for record in records:
-            handle.write(json.dumps(record, ensure_ascii=False, sort_keys=True) + "\n")
+def _jsonl(records: list[dict[str, Any]]) -> str:
+    return "".join(json.dumps(record, ensure_ascii=False, sort_keys=True) + "\n" for record in records)
 
 
 def run(
@@ -431,11 +484,31 @@ def run(
     query_sha256: str,
     expected_count: int | None = None,
     extra: Mapping[str, Any] | None = None,
+    extra_failures: Iterable[str] = (),
+    max_triples: int = DEFAULT_MAX_TRIPLES,
 ) -> dict[str, Any]:
-    """Normalise, validate and write one source. Returns the validation report."""
+    """Normalise, validate and write one source. Returns the validation report.
+
+    ``extra_failures`` names hard checks that the source module found failing
+    (for example the catalogue changing during the download); any entry makes
+    the run fail. Everything is held in memory, so ``max_triples`` stops a run
+    that would not fit, before any file is written.
+    """
+    if len(rows) > max_triples:
+        raise TooManyTriples(
+            f"{len(rows):,} triples exceed the limit of {max_triples:,}. This connector holds all data "
+            "in memory (about 2 kB per triple). Raise --max-triples only if the machine has the memory."
+        )
     services, links = build_records(rows, profile, retrieved_at, query_sha256)
     report = validate(services, links, expected_count, profile)
+    report["failures"] = sorted(set(report["failures"]) | set(extra_failures))
+    report["ok"] = not report["failures"]
     ntriples = to_ntriples(rows)
+    outputs = {
+        f"{prefix}_services.jsonl": _jsonl(services),
+        f"{prefix}_legal_links.jsonl": _jsonl(links),
+        f"{prefix}_services.ttl": ntriples,
+    }
     report.update(
         {
             "retrieved_at": retrieved_at,
@@ -443,13 +516,17 @@ def run(
             "connector_version": CONNECTOR_VERSION,
             "query_sha256": query_sha256,
             "triple_count": ntriples.count("\n"),
+            "licence": profile.licence(),
+            "outputs": {
+                name: {"sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(), "bytes": len(text.encode("utf-8"))}
+                for name, text in outputs.items()
+            },
         }
     )
     report.update(extra or {})
     out_dir.mkdir(parents=True, exist_ok=True)
-    _write_jsonl(out_dir / f"{prefix}_services.jsonl", services)
-    _write_jsonl(out_dir / f"{prefix}_legal_links.jsonl", links)
-    (out_dir / f"{prefix}_services.ttl").write_text(ntriples, encoding="utf-8")
+    for name, text in outputs.items():
+        (out_dir / name).write_text(text, encoding="utf-8")
     (out_dir / f"{prefix}_services.manifest.json").write_text(
         json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8"
     )

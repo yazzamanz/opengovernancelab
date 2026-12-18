@@ -22,18 +22,25 @@ generalDescriptionId        dct:isVersionOf (left unmodelled on purpose)
 
 Municipality, region and legal-resource nodes have no IRI in PTV. They get
 ``urn:ogl:fi:...`` names, which are placeholders and not official identifiers.
+
+Consistency: the listing is pinned with ``dateBefore`` (services last modified
+before the run started), so paging cannot drift while the download runs. A
+service that is modified during the download is left out and reported, because
+its detail would no longer be the version that was listed.
+
+API version: this module reads v11. PTV has published v12 as a beta that needs
+an API key (Suomi.fi developer news, 31 March 2026); moving to it is future work.
 """
 
 from __future__ import annotations
 
 import hashlib
 import json
-import urllib.error
-import urllib.request
 from typing import Any, Callable, Iterable
 
 from .. import vocab as v
-from ..model import CONNECTOR_VERSION, Row, SourceProfile, lit, sha256_of, uri
+from ..http import HttpConfig, NotFound, SourceError, get_json
+from ..model import Row, SourceProfile, lit, sha256_of, uri
 
 API = "https://api.palvelutietovaranto.suomi.fi/api/v11"
 BATCH = 100  # the API returns at most 100 services per list call
@@ -49,35 +56,43 @@ PROFILE = SourceProfile(
     authority_id_pattern=r"/Organization/([0-9a-f-]{36})$",
     authority_id_scheme="fi-ptv-organization",
     require_authority_id=True,
+    # Claimed in QA review of PR #21. Not verified: the Finnish open data page for
+    # the API states no licence, and an EU page from 2019 says CC0 instead.
+    licence_claimed="CC-BY-4.0",
+    licence_verified=False,
+    licence_evidence="https://avoindata.fi/data/en/dataset/palvelutietovaranto",
+    attribution="Digital and Population Data Services Agency (DVV), Suomi.fi Finnish Service Catalogue",
 )
 
-MAPPING_VERSION = "ptv-v11-to-cpsv-ap/0.3"
+MAPPING_VERSION = "ptv-v11-to-cpsv-ap/0.4"
 QUERY_SHA256 = sha256_of(API, MAPPING_VERSION)
 
 JsonFetcher = Callable[[str], Any]
 
 
-def http_json(timeout: int = 120) -> JsonFetcher:
+def http_json(config: HttpConfig = HttpConfig()) -> JsonFetcher:
+    """Return a function that fetches one API address, with retries."""
+
     def run(url: str) -> Any:
-        request = urllib.request.Request(
-            url,
-            headers={
-                "Accept": "application/json",
-                "User-Agent": f"opengovernancelab-public-services/{CONNECTOR_VERSION}",
-            },
-        )
-        with urllib.request.urlopen(request, timeout=timeout) as response:
-            return json.load(response)
+        return get_json(url, config=config)
 
     return run
 
 
-def list_ids(fetch: JsonFetcher, limit: int | None = None) -> tuple[list[str], int]:
+def pin_from(retrieved_at: str) -> str:
+    """``dateBefore`` value for a run: UTC, in the only format the API accepts."""
+    return retrieved_at.rstrip("Z")[:19]
+
+
+def list_ids(fetch: JsonFetcher, limit: int | None = None, pin: str | None = None) -> tuple[list[str], int]:
     """Service IDs in API order, and the number of pages the API reports."""
+    suffix = f"&dateBefore={pin}" if pin else ""
     ids: list[str] = []
     page, page_count = 1, 1
     while page <= page_count:
-        data = fetch(f"{API}/Service?page={page}")
+        data = fetch(f"{API}/Service?page={page}{suffix}")
+        if not isinstance(data, dict) or not isinstance(data.get("itemList"), list) or "pageCount" not in data:
+            raise SourceError(f"PTV listing page {page} has no itemList/pageCount")
         page_count = data["pageCount"]
         ids.extend(item["id"] for item in data["itemList"])
         if limit is not None and len(ids) >= limit:
@@ -90,32 +105,46 @@ def _get_or_none(fetch: JsonFetcher, url: str) -> Any:
     """Result of one call, or None when the API answers 404."""
     try:
         return fetch(url)
-    except urllib.error.HTTPError as error:
-        if error.code == 404:
-            return None
-        raise
+    except NotFound:
+        return None
 
 
-def fetch_services(fetch: JsonFetcher, ids: list[str]) -> tuple[list[dict[str, Any]], list[str]]:
-    """Details for the listed IDs, and the IDs the API lists but does not serve.
+def fetch_services(
+    fetch: JsonFetcher, ids: list[str], pin: str | None = None
+) -> tuple[list[dict[str, Any]], list[str], list[str]]:
+    """Details for the listed IDs.
 
-    PTV's listing can contain IDs whose detail call answers 404. Each ID missing
-    from a batch is asked for once more on its own, so that every gap between the
-    listing and the result is explained and not silently dropped.
+    Returns ``(services, not_served, modified_after_pin)``:
+
+    * ``not_served``: IDs the API lists but answers 404 for. Each ID missing from
+      a batch is asked for once more on its own, so every gap is explained.
+    * ``modified_after_pin``: services changed after the listing was pinned.
+      They are left out, because their detail is no longer the listed version.
     """
     services: list[dict[str, Any]] = []
     for start in range(0, len(ids), BATCH):
         batch = _get_or_none(fetch, f"{API}/Service/list?guids=" + ",".join(ids[start : start + BATCH]))
+        if batch is not None and not isinstance(batch, list):
+            raise SourceError("PTV batch answer is not a list")
         services.extend(batch or [])
     returned = {s["id"] for s in services}
-    unavailable: list[str] = []
+    not_served: list[str] = []
     for missing in (i for i in ids if i not in returned):
         single = _get_or_none(fetch, f"{API}/Service/{missing}")
         if single is None:
-            unavailable.append(missing)
+            not_served.append(missing)
         else:
             services.append(single)
-    return services, unavailable
+    modified_after_pin: list[str] = []
+    if pin:
+        kept = []
+        for service in services:
+            if (service.get("modified") or "")[:19] > pin:
+                modified_after_pin.append(service["id"])
+            else:
+                kept.append(service)
+        services = kept
+    return services, not_served, modified_after_pin
 
 
 def _texts(items: Iterable[dict[str, Any]] | None) -> list[tuple[str, str | None]]:

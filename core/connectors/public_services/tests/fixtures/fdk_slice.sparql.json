@@ -1,0 +1,1798 @@
+{
+ "about": "A real slice of Digdir's Felles datakatalog: all triples for 8 public services and the records they link to, as returned by the SPARQL endpoint. Unchanged except for being cut down to these services.",
+ "attribution": "Digitaliseringsdirektoratet, Felles datakatalog (data.norge.no)",
+ "bindings": {
+  "events": [],
+  "legal": [],
+  "linked": [
+   {
+    "o": {
+     "type": "literal",
+     "value": "971526920"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://purl.org/dc/terms/identifier"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://organization-catalogue.fellesdatakatalog.digdir.no/organizations/971526920"
+    }
+   },
+   {
+    "o": {
+     "type": "uri",
+     "value": "http://www.w3.org/ns/regorg#RegisteredOrganization"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://organization-catalogue.fellesdatakatalog.digdir.no/organizations/971526920"
+    }
+   },
+   {
+    "o": {
+     "type": "literal",
+     "value": "STATISTISK SENTRALBYRÅ"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://www.w3.org/ns/regorg#legalName"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://organization-catalogue.fellesdatakatalog.digdir.no/organizations/971526920"
+    }
+   },
+   {
+    "o": {
+     "type": "uri",
+     "value": "https://raw.githubusercontent.com/Informasjonsforvaltning/organization-catalog/main/src/main/resources/ontology/org-type.ttl#ORGL"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://www.w3.org/ns/regorg#orgType"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://organization-catalogue.fellesdatakatalog.digdir.no/organizations/971526920"
+    }
+   },
+   {
+    "o": {
+     "type": "literal",
+     "value": "Statistisk sentralbyrå",
+     "xml:lang": "nb"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://xmlns.com/foaf/0.1/name"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://organization-catalogue.fellesdatakatalog.digdir.no/organizations/971526920"
+    }
+   },
+   {
+    "o": {
+     "type": "literal",
+     "value": "/STAT/972417807/971526920"
+    },
+    "p": {
+     "type": "uri",
+     "value": "https://raw.githubusercontent.com/Informasjonsforvaltning/organization-catalog/main/src/main/resources/ontology/organization-catalog.owl#orgPath"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://organization-catalogue.fellesdatakatalog.digdir.no/organizations/971526920"
+    }
+   },
+   {
+    "o": {
+     "type": "literal",
+     "value": "974760673"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://purl.org/dc/terms/identifier"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://organization-catalogue.fellesdatakatalog.digdir.no/organizations/974760673"
+    }
+   },
+   {
+    "o": {
+     "type": "uri",
+     "value": "http://xmlns.com/foaf/0.1/Agent"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://organization-catalogue.fellesdatakatalog.digdir.no/organizations/974760673"
+    }
+   },
+   {
+    "o": {
+     "type": "literal",
+     "value": "REGISTERENHETEN I BRØNNØYSUND"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://www.w3.org/ns/regorg#legalName"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://organization-catalogue.fellesdatakatalog.digdir.no/organizations/974760673"
+    }
+   },
+   {
+    "o": {
+     "type": "uri",
+     "value": "https://raw.githubusercontent.com/Informasjonsforvaltning/organization-catalog/main/src/main/resources/ontology/org-type.ttl#ORGL"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://www.w3.org/ns/regorg#orgType"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://organization-catalogue.fellesdatakatalog.digdir.no/organizations/974760673"
+    }
+   },
+   {
+    "o": {
+     "type": "literal",
+     "value": "Registerenheten i brønnøysund",
+     "xml:lang": "nb"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://xmlns.com/foaf/0.1/name"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://organization-catalogue.fellesdatakatalog.digdir.no/organizations/974760673"
+    }
+   },
+   {
+    "o": {
+     "type": "literal",
+     "value": "/STAT/912660680/974760673"
+    },
+    "p": {
+     "type": "uri",
+     "value": "https://raw.githubusercontent.com/Informasjonsforvaltning/organization-catalog/main/src/main/resources/ontology/organization-catalog.owl#orgPath"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://organization-catalogue.fellesdatakatalog.digdir.no/organizations/974760673"
+    }
+   },
+   {
+    "o": {
+     "type": "literal",
+     "value": "991825827"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://purl.org/dc/terms/identifier"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://organization-catalogue.fellesdatakatalog.digdir.no/organizations/991825827"
+    }
+   },
+   {
+    "o": {
+     "type": "uri",
+     "value": "http://xmlns.com/foaf/0.1/Agent"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://organization-catalogue.fellesdatakatalog.digdir.no/organizations/991825827"
+    }
+   },
+   {
+    "o": {
+     "type": "literal",
+     "value": "DIGITALISERINGSDIREKTORATET"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://www.w3.org/ns/regorg#legalName"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://organization-catalogue.fellesdatakatalog.digdir.no/organizations/991825827"
+    }
+   },
+   {
+    "o": {
+     "type": "uri",
+     "value": "https://raw.githubusercontent.com/Informasjonsforvaltning/organization-catalog/main/src/main/resources/ontology/org-type.ttl#ORGL"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://www.w3.org/ns/regorg#orgType"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://organization-catalogue.fellesdatakatalog.digdir.no/organizations/991825827"
+    }
+   },
+   {
+    "o": {
+     "type": "literal",
+     "value": "Digitaliseringsdirektoratet",
+     "xml:lang": "nb"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://xmlns.com/foaf/0.1/name"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://organization-catalogue.fellesdatakatalog.digdir.no/organizations/991825827"
+    }
+   },
+   {
+    "o": {
+     "type": "literal",
+     "value": "/STAT/932384469/991825827"
+    },
+    "p": {
+     "type": "uri",
+     "value": "https://raw.githubusercontent.com/Informasjonsforvaltning/organization-catalog/main/src/main/resources/ontology/organization-catalog.owl#orgPath"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://organization-catalogue.fellesdatakatalog.digdir.no/organizations/991825827"
+    }
+   },
+   {
+    "o": {
+     "type": "literal",
+     "value": "fabian.ugedal@digdir.no"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://data.europa.eu/m8g/email"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://platform.altinn.no/resourceRegistry/altinn-support-dashboard-production/contactpoint/0"
+    }
+   },
+   {
+    "o": {
+     "type": "uri",
+     "value": "http://data.europa.eu/m8g/ContactPoint"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://platform.altinn.no/resourceRegistry/altinn-support-dashboard-production/contactpoint/0"
+    }
+   },
+   {
+    "o": {
+     "type": "literal",
+     "value": "Kontaktperson",
+     "xml:lang": "nb"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://www.w3.org/2006/vcard/ns#category"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://platform.altinn.no/resourceRegistry/altinn-support-dashboard-production/contactpoint/0"
+    }
+   },
+   {
+    "o": {
+     "type": "uri",
+     "value": "https://www.brreg.no/kontaktskjema/"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://data.europa.eu/m8g/contactPage"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://platform.altinn.no/resourceRegistry/app_brg_konkursbehandling/contactpoint/0"
+    }
+   },
+   {
+    "o": {
+     "type": "uri",
+     "value": "http://data.europa.eu/m8g/ContactPoint"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://platform.altinn.no/resourceRegistry/app_brg_konkursbehandling/contactpoint/0"
+    }
+   },
+   {
+    "o": {
+     "type": "literal",
+     "value": "Tilbakemeldinger",
+     "xml:lang": "nb"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://www.w3.org/2006/vcard/ns#category"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://platform.altinn.no/resourceRegistry/app_brg_konkursbehandling/contactpoint/0"
+    }
+   },
+   {
+    "o": {
+     "type": "uri",
+     "value": "http://data.europa.eu/m8g/ContactPoint"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://platform.altinn.no/resourceRegistry/app_digdir_dd-private-probate/contactpoint/0"
+    }
+   },
+   {
+    "o": {
+     "type": "literal",
+     "value": "Brukerstøtte",
+     "xml:lang": "nb"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://www.w3.org/2006/vcard/ns#category"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://platform.altinn.no/resourceRegistry/app_digdir_dd-private-probate/contactpoint/0"
+    }
+   },
+   {
+    "o": {
+     "type": "literal",
+     "value": "alf-ssb@ssb.no"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://data.europa.eu/m8g/email"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://platform.altinn.no/resourceRegistry/ssb-correspondence-vedtak-prod/contactpoint/0"
+    }
+   },
+   {
+    "o": {
+     "type": "uri",
+     "value": "http://data.europa.eu/m8g/ContactPoint"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://platform.altinn.no/resourceRegistry/ssb-correspondence-vedtak-prod/contactpoint/0"
+    }
+   },
+   {
+    "o": {
+     "type": "literal",
+     "value": "Tilbakemeldinger",
+     "xml:lang": "nb"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://www.w3.org/2006/vcard/ns#category"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://platform.altinn.no/resourceRegistry/ssb-correspondence-vedtak-prod/contactpoint/0"
+    }
+   }
+  ],
+  "services": [
+   {
+    "o": {
+     "type": "uri",
+     "value": "https://organization-catalogue.fellesdatakatalog.digdir.no/organizations/974760673"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://data.europa.eu/m8g/hasCompetentAuthority"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://data.brreg.no/oppgaveregisteret/api/skjema/103"
+    }
+   },
+   {
+    "o": {
+     "type": "literal",
+     "value": "Identifisere registreringsenheter i forbindelse med tildeling av organisasjonsnummer. Holde oversikt over grunndata for den enkelte registreringsenhet. Bidra til å redusere oppgavepliktene for næringslivet. ",
+     "xml:lang": "nb"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://purl.org/dc/terms/description"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://data.brreg.no/oppgaveregisteret/api/skjema/103"
+    }
+   },
+   {
+    "o": {
+     "type": "literal",
+     "value": "103"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://purl.org/dc/terms/identifier"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://data.brreg.no/oppgaveregisteret/api/skjema/103"
+    }
+   },
+   {
+    "o": {
+     "type": "literal",
+     "value": "Konsernmelding",
+     "xml:lang": "nb"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://purl.org/dc/terms/title"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://data.brreg.no/oppgaveregisteret/api/skjema/103"
+    }
+   },
+   {
+    "o": {
+     "type": "uri",
+     "value": "https://lovdata.no/dokument/NL/lov/1970-01-16-1/§"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://purl.org/vocab/cpsv#follows"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://data.brreg.no/oppgaveregisteret/api/skjema/103"
+    }
+   },
+   {
+    "o": {
+     "type": "uri",
+     "value": "https://lovdata.no/dokument/NL/lov/1994-06-03-15/§4"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://purl.org/vocab/cpsv#follows"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://data.brreg.no/oppgaveregisteret/api/skjema/103"
+    }
+   },
+   {
+    "o": {
+     "type": "uri",
+     "value": "http://purl.org/vocab/cpsv#PublicService"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://data.brreg.no/oppgaveregisteret/api/skjema/103"
+    }
+   },
+   {
+    "o": {
+     "type": "uri",
+     "value": "https://organization-catalogue.fellesdatakatalog.digdir.no/organizations/974760673"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://data.europa.eu/m8g/hasCompetentAuthority"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://data.brreg.no/oppgaveregisteret/api/skjema/1E6W"
+    }
+   },
+   {
+    "o": {
+     "type": "literal",
+     "value": "Regnskapsregisteret benytter skjemaet til registrering og offentliggjøring av mellombalansen. Denne danner grunnlag for disposisjoner når disse skal foretas på grunnlag av mellombalanse.",
+     "xml:lang": "nb"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://purl.org/dc/terms/description"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://data.brreg.no/oppgaveregisteret/api/skjema/1E6W"
+    }
+   },
+   {
+    "o": {
+     "type": "literal",
+     "value": "1E6W"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://purl.org/dc/terms/identifier"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://data.brreg.no/oppgaveregisteret/api/skjema/1E6W"
+    }
+   },
+   {
+    "o": {
+     "type": "literal",
+     "value": "Mellombalanse",
+     "xml:lang": "nb"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://purl.org/dc/terms/title"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://data.brreg.no/oppgaveregisteret/api/skjema/1E6W"
+    }
+   },
+   {
+    "o": {
+     "type": "uri",
+     "value": "https://lovdata.no/dokument/NL/lov/1997-06-13-44/§10-20"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://purl.org/vocab/cpsv#follows"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://data.brreg.no/oppgaveregisteret/api/skjema/1E6W"
+    }
+   },
+   {
+    "o": {
+     "type": "uri",
+     "value": "https://lovdata.no/dokument/NL/lov/1997-06-13-44/§12-2"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://purl.org/vocab/cpsv#follows"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://data.brreg.no/oppgaveregisteret/api/skjema/1E6W"
+    }
+   },
+   {
+    "o": {
+     "type": "uri",
+     "value": "https://lovdata.no/dokument/NL/lov/1997-06-13-44/§3-8"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://purl.org/vocab/cpsv#follows"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://data.brreg.no/oppgaveregisteret/api/skjema/1E6W"
+    }
+   },
+   {
+    "o": {
+     "type": "uri",
+     "value": "https://lovdata.no/dokument/NL/lov/1997-06-13-44/§8-10"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://purl.org/vocab/cpsv#follows"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://data.brreg.no/oppgaveregisteret/api/skjema/1E6W"
+    }
+   },
+   {
+    "o": {
+     "type": "uri",
+     "value": "https://lovdata.no/dokument/NL/lov/1997-06-13-44/§8-2a"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://purl.org/vocab/cpsv#follows"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://data.brreg.no/oppgaveregisteret/api/skjema/1E6W"
+    }
+   },
+   {
+    "o": {
+     "type": "uri",
+     "value": "https://lovdata.no/dokument/NL/lov/1997-06-13-44/§8-7"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://purl.org/vocab/cpsv#follows"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://data.brreg.no/oppgaveregisteret/api/skjema/1E6W"
+    }
+   },
+   {
+    "o": {
+     "type": "uri",
+     "value": "https://lovdata.no/dokument/NL/lov/1997-06-13-44/§8-9"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://purl.org/vocab/cpsv#follows"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://data.brreg.no/oppgaveregisteret/api/skjema/1E6W"
+    }
+   },
+   {
+    "o": {
+     "type": "uri",
+     "value": "https://lovdata.no/dokument/NL/lov/1997-06-13-44/§9-3"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://purl.org/vocab/cpsv#follows"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://data.brreg.no/oppgaveregisteret/api/skjema/1E6W"
+    }
+   },
+   {
+    "o": {
+     "type": "uri",
+     "value": "https://lovdata.no/dokument/NL/lov/1997-06-13-45/§10-20"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://purl.org/vocab/cpsv#follows"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://data.brreg.no/oppgaveregisteret/api/skjema/1E6W"
+    }
+   },
+   {
+    "o": {
+     "type": "uri",
+     "value": "https://lovdata.no/dokument/NL/lov/1997-06-13-45/§12-2"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://purl.org/vocab/cpsv#follows"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://data.brreg.no/oppgaveregisteret/api/skjema/1E6W"
+    }
+   },
+   {
+    "o": {
+     "type": "uri",
+     "value": "https://lovdata.no/dokument/NL/lov/1997-06-13-45/§3-8"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://purl.org/vocab/cpsv#follows"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://data.brreg.no/oppgaveregisteret/api/skjema/1E6W"
+    }
+   },
+   {
+    "o": {
+     "type": "uri",
+     "value": "https://lovdata.no/dokument/NL/lov/1997-06-13-45/§8-10"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://purl.org/vocab/cpsv#follows"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://data.brreg.no/oppgaveregisteret/api/skjema/1E6W"
+    }
+   },
+   {
+    "o": {
+     "type": "uri",
+     "value": "https://lovdata.no/dokument/NL/lov/1997-06-13-45/§8-2a"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://purl.org/vocab/cpsv#follows"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://data.brreg.no/oppgaveregisteret/api/skjema/1E6W"
+    }
+   },
+   {
+    "o": {
+     "type": "uri",
+     "value": "https://lovdata.no/dokument/NL/lov/1997-06-13-45/§8-7"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://purl.org/vocab/cpsv#follows"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://data.brreg.no/oppgaveregisteret/api/skjema/1E6W"
+    }
+   },
+   {
+    "o": {
+     "type": "uri",
+     "value": "https://lovdata.no/dokument/NL/lov/1997-06-13-45/§8-9"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://purl.org/vocab/cpsv#follows"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://data.brreg.no/oppgaveregisteret/api/skjema/1E6W"
+    }
+   },
+   {
+    "o": {
+     "type": "uri",
+     "value": "https://lovdata.no/dokument/NL/lov/1997-06-13-45/§9-3"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://purl.org/vocab/cpsv#follows"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://data.brreg.no/oppgaveregisteret/api/skjema/1E6W"
+    }
+   },
+   {
+    "o": {
+     "type": "uri",
+     "value": "http://purl.org/vocab/cpsv#PublicService"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://data.brreg.no/oppgaveregisteret/api/skjema/1E6W"
+    }
+   },
+   {
+    "o": {
+     "type": "uri",
+     "value": "https://organization-catalogue.fellesdatakatalog.digdir.no/organizations/974760673"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://data.europa.eu/m8g/hasCompetentAuthority"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://data.brreg.no/oppgaveregisteret/api/skjema/ZZ"
+    }
+   },
+   {
+    "o": {
+     "type": "literal",
+     "value": "Skaffe oversikt over alle næringsdrivende foretak i Norge \r\n\r\nIdentifisere registreringsenheter i forbindelse med tildeling av organisasjonsnummer. Holde oversikt over grunndata for den enkelte registreringsenhet. Bidra til å redusere oppgavepliktene for næringslivet. ",
+     "xml:lang": "nb"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://purl.org/dc/terms/description"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://data.brreg.no/oppgaveregisteret/api/skjema/ZZ"
+    }
+   },
+   {
+    "o": {
+     "type": "literal",
+     "value": "ZZ"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://purl.org/dc/terms/identifier"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://data.brreg.no/oppgaveregisteret/api/skjema/ZZ"
+    }
+   },
+   {
+    "o": {
+     "type": "literal",
+     "value": "Forenklet registermelding Del 1-blankett for enkeltpersonforetak",
+     "xml:lang": "nb"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://purl.org/dc/terms/title"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://data.brreg.no/oppgaveregisteret/api/skjema/ZZ"
+    }
+   },
+   {
+    "o": {
+     "type": "uri",
+     "value": "https://lovdata.no/dokument/NL/lov/1970-01-16-1/§"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://purl.org/vocab/cpsv#follows"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://data.brreg.no/oppgaveregisteret/api/skjema/ZZ"
+    }
+   },
+   {
+    "o": {
+     "type": "uri",
+     "value": "https://lovdata.no/dokument/NL/lov/1984-06-08-58/§79"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://purl.org/vocab/cpsv#follows"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://data.brreg.no/oppgaveregisteret/api/skjema/ZZ"
+    }
+   },
+   {
+    "o": {
+     "type": "uri",
+     "value": "https://lovdata.no/dokument/NL/lov/1985-06-21-78/§2-1"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://purl.org/vocab/cpsv#follows"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://data.brreg.no/oppgaveregisteret/api/skjema/ZZ"
+    }
+   },
+   {
+    "o": {
+     "type": "uri",
+     "value": "https://lovdata.no/dokument/NL/lov/1985-06-21-78/§4-1"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://purl.org/vocab/cpsv#follows"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://data.brreg.no/oppgaveregisteret/api/skjema/ZZ"
+    }
+   },
+   {
+    "o": {
+     "type": "uri",
+     "value": "https://lovdata.no/dokument/NL/lov/1994-06-03-15/§4"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://purl.org/vocab/cpsv#follows"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://data.brreg.no/oppgaveregisteret/api/skjema/ZZ"
+    }
+   },
+   {
+    "o": {
+     "type": "uri",
+     "value": "http://purl.org/vocab/cpsv#PublicService"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://data.brreg.no/oppgaveregisteret/api/skjema/ZZ"
+    }
+   },
+   {
+    "o": {
+     "type": "uri",
+     "value": "https://platform.altinn.no/resourceRegistry/altinn-support-dashboard-production/contactpoint/0"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://data.europa.eu/m8g/contactPoint"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://platform.altinn.no/resourceRegistry/altinn-support-dashboard-production"
+    }
+   },
+   {
+    "o": {
+     "type": "uri",
+     "value": "https://organization-catalogue.fellesdatakatalog.digdir.no/organizations/991825827"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://data.europa.eu/m8g/hasCompetentAuthority"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://platform.altinn.no/resourceRegistry/altinn-support-dashboard-production"
+    }
+   },
+   {
+    "o": {
+     "type": "literal",
+     "value": "Altinn support dashboard is a web application meant for internal use.",
+     "xml:lang": "en"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://purl.org/dc/terms/description"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://platform.altinn.no/resourceRegistry/altinn-support-dashboard-production"
+    }
+   },
+   {
+    "o": {
+     "type": "literal",
+     "value": "Altinn support dashboard er en web applikasjon ment for intern bruk.",
+     "xml:lang": "nb"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://purl.org/dc/terms/description"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://platform.altinn.no/resourceRegistry/altinn-support-dashboard-production"
+    }
+   },
+   {
+    "o": {
+     "type": "literal",
+     "value": "Altinn support dashboard er ein web applikasjon meint for intern bruk.",
+     "xml:lang": "nn"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://purl.org/dc/terms/description"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://platform.altinn.no/resourceRegistry/altinn-support-dashboard-production"
+    }
+   },
+   {
+    "o": {
+     "type": "literal",
+     "value": "altinn-support-dashboard-production"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://purl.org/dc/terms/identifier"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://platform.altinn.no/resourceRegistry/altinn-support-dashboard-production"
+    }
+   },
+   {
+    "o": {
+     "type": "literal",
+     "value": "ASD",
+     "xml:lang": "nb"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://purl.org/dc/terms/keyword"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://platform.altinn.no/resourceRegistry/altinn-support-dashboard-production"
+    }
+   },
+   {
+    "o": {
+     "type": "literal",
+     "value": "dashboard",
+     "xml:lang": "nb"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://purl.org/dc/terms/keyword"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://platform.altinn.no/resourceRegistry/altinn-support-dashboard-production"
+    }
+   },
+   {
+    "o": {
+     "type": "literal",
+     "value": "support",
+     "xml:lang": "nb"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://purl.org/dc/terms/keyword"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://platform.altinn.no/resourceRegistry/altinn-support-dashboard-production"
+    }
+   },
+   {
+    "o": {
+     "type": "literal",
+     "value": "Altinn Support Dashboard: Production",
+     "xml:lang": "en"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://purl.org/dc/terms/title"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://platform.altinn.no/resourceRegistry/altinn-support-dashboard-production"
+    }
+   },
+   {
+    "o": {
+     "type": "literal",
+     "value": "Altinn Support Dashboard: Production",
+     "xml:lang": "nb"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://purl.org/dc/terms/title"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://platform.altinn.no/resourceRegistry/altinn-support-dashboard-production"
+    }
+   },
+   {
+    "o": {
+     "type": "literal",
+     "value": "Altinn Support Dashboard: Production",
+     "xml:lang": "nn"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://purl.org/dc/terms/title"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://platform.altinn.no/resourceRegistry/altinn-support-dashboard-production"
+    }
+   },
+   {
+    "o": {
+     "type": "uri",
+     "value": "http://purl.org/vocab/cpsv#PublicService"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://platform.altinn.no/resourceRegistry/altinn-support-dashboard-production"
+    }
+   },
+   {
+    "o": {
+     "type": "uri",
+     "value": "https://platform.altinn.no/resourceRegistry/app_brg_konkursbehandling/contactpoint/0"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://data.europa.eu/m8g/contactPoint"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://platform.altinn.no/resourceRegistry/app_brg_konkursbehandling"
+    }
+   },
+   {
+    "o": {
+     "type": "uri",
+     "value": "https://organization-catalogue.fellesdatakatalog.digdir.no/organizations/974760673"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://data.europa.eu/m8g/hasCompetentAuthority"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://platform.altinn.no/resourceRegistry/app_brg_konkursbehandling"
+    }
+   },
+   {
+    "o": {
+     "type": "literal",
+     "value": "A service for collaboration between the bankruptcy trustee, creditors, the Bankruptcy Register, and other public agencies.",
+     "xml:lang": "en"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://purl.org/dc/terms/description"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://platform.altinn.no/resourceRegistry/app_brg_konkursbehandling"
+    }
+   },
+   {
+    "o": {
+     "type": "literal",
+     "value": "test",
+     "xml:lang": "en"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://purl.org/dc/terms/description"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://platform.altinn.no/resourceRegistry/app_brg_konkursbehandling"
+    }
+   },
+   {
+    "o": {
+     "type": "literal",
+     "value": "En tjeneste for samhandling mellom bostyrer, kreditor, Konkursregisteret og andre offentlige etater.",
+     "xml:lang": "nb"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://purl.org/dc/terms/description"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://platform.altinn.no/resourceRegistry/app_brg_konkursbehandling"
+    }
+   },
+   {
+    "o": {
+     "type": "literal",
+     "value": "test",
+     "xml:lang": "nb"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://purl.org/dc/terms/description"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://platform.altinn.no/resourceRegistry/app_brg_konkursbehandling"
+    }
+   },
+   {
+    "o": {
+     "type": "literal",
+     "value": "Ei teneste for samhandling mellom bustyrar, kreditor, Konkursregisteret og andre offentlege etatar.",
+     "xml:lang": "nn"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://purl.org/dc/terms/description"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://platform.altinn.no/resourceRegistry/app_brg_konkursbehandling"
+    }
+   },
+   {
+    "o": {
+     "type": "literal",
+     "value": "test",
+     "xml:lang": "nn"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://purl.org/dc/terms/description"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://platform.altinn.no/resourceRegistry/app_brg_konkursbehandling"
+    }
+   },
+   {
+    "o": {
+     "type": "literal",
+     "value": "app_brg_konkursbehandling"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://purl.org/dc/terms/identifier"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://platform.altinn.no/resourceRegistry/app_brg_konkursbehandling"
+    }
+   },
+   {
+    "o": {
+     "type": "literal",
+     "value": "Bankruptcy proceedings",
+     "xml:lang": "en"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://purl.org/dc/terms/title"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://platform.altinn.no/resourceRegistry/app_brg_konkursbehandling"
+    }
+   },
+   {
+    "o": {
+     "type": "literal",
+     "value": "Konkursbehandling",
+     "xml:lang": "en"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://purl.org/dc/terms/title"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://platform.altinn.no/resourceRegistry/app_brg_konkursbehandling"
+    }
+   },
+   {
+    "o": {
+     "type": "literal",
+     "value": "Konkursbehandling",
+     "xml:lang": "nb"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://purl.org/dc/terms/title"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://platform.altinn.no/resourceRegistry/app_brg_konkursbehandling"
+    }
+   },
+   {
+    "o": {
+     "type": "literal",
+     "value": "Konkursbehandling",
+     "xml:lang": "nn"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://purl.org/dc/terms/title"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://platform.altinn.no/resourceRegistry/app_brg_konkursbehandling"
+    }
+   },
+   {
+    "o": {
+     "type": "uri",
+     "value": "http://purl.org/vocab/cpsv#PublicService"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://platform.altinn.no/resourceRegistry/app_brg_konkursbehandling"
+    }
+   },
+   {
+    "o": {
+     "type": "uri",
+     "value": "https://platform.altinn.no/resourceRegistry/app_digdir_dd-private-probate/contactpoint/0"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://data.europa.eu/m8g/contactPoint"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://platform.altinn.no/resourceRegistry/app_digdir_dd-private-probate"
+    }
+   },
+   {
+    "o": {
+     "type": "uri",
+     "value": "https://organization-catalogue.fellesdatakatalog.digdir.no/organizations/991825827"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://data.europa.eu/m8g/hasCompetentAuthority"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://platform.altinn.no/resourceRegistry/app_digdir_dd-private-probate"
+    }
+   },
+   {
+    "o": {
+     "type": "literal",
+     "value": "Private probate",
+     "xml:lang": "en"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://purl.org/dc/terms/description"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://platform.altinn.no/resourceRegistry/app_digdir_dd-private-probate"
+    }
+   },
+   {
+    "o": {
+     "type": "literal",
+     "value": "Privat skifte",
+     "xml:lang": "nb"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://purl.org/dc/terms/description"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://platform.altinn.no/resourceRegistry/app_digdir_dd-private-probate"
+    }
+   },
+   {
+    "o": {
+     "type": "literal",
+     "value": "Privat skifte",
+     "xml:lang": "nn"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://purl.org/dc/terms/description"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://platform.altinn.no/resourceRegistry/app_digdir_dd-private-probate"
+    }
+   },
+   {
+    "o": {
+     "type": "literal",
+     "value": "app_digdir_dd-private-probate"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://purl.org/dc/terms/identifier"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://platform.altinn.no/resourceRegistry/app_digdir_dd-private-probate"
+    }
+   },
+   {
+    "o": {
+     "type": "literal",
+     "value": "Private probate",
+     "xml:lang": "en"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://purl.org/dc/terms/title"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://platform.altinn.no/resourceRegistry/app_digdir_dd-private-probate"
+    }
+   },
+   {
+    "o": {
+     "type": "literal",
+     "value": "Privat skifte av dødsbo",
+     "xml:lang": "nb"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://purl.org/dc/terms/title"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://platform.altinn.no/resourceRegistry/app_digdir_dd-private-probate"
+    }
+   },
+   {
+    "o": {
+     "type": "literal",
+     "value": "Privat skifte",
+     "xml:lang": "nn"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://purl.org/dc/terms/title"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://platform.altinn.no/resourceRegistry/app_digdir_dd-private-probate"
+    }
+   },
+   {
+    "o": {
+     "type": "uri",
+     "value": "http://purl.org/vocab/cpsv#PublicService"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://platform.altinn.no/resourceRegistry/app_digdir_dd-private-probate"
+    }
+   },
+   {
+    "o": {
+     "type": "uri",
+     "value": "https://organization-catalogue.fellesdatakatalog.digdir.no/organizations/974760673"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://data.europa.eu/m8g/hasCompetentAuthority"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://platform.altinn.no/resourceRegistry/brg-migratedcorrespondence-3658-1"
+    }
+   },
+   {
+    "o": {
+     "type": "literal",
+     "value": "Correspondence service 3658-1 automatically migrated from Altinn 2 for historical data.",
+     "xml:lang": "en"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://purl.org/dc/terms/description"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://platform.altinn.no/resourceRegistry/brg-migratedcorrespondence-3658-1"
+    }
+   },
+   {
+    "o": {
+     "type": "literal",
+     "value": "Meldingstjeneste 3658-1 automatisk migrert fra Altinn 2 til bruk for historiske data.",
+     "xml:lang": "nb"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://purl.org/dc/terms/description"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://platform.altinn.no/resourceRegistry/brg-migratedcorrespondence-3658-1"
+    }
+   },
+   {
+    "o": {
+     "type": "literal",
+     "value": "Meldingsteneste 3658-1 automatisk migrert frå Altinn 2 til bruk for historiske data.",
+     "xml:lang": "nn"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://purl.org/dc/terms/description"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://platform.altinn.no/resourceRegistry/brg-migratedcorrespondence-3658-1"
+    }
+   },
+   {
+    "o": {
+     "type": "literal",
+     "value": "brg-migratedcorrespondence-3658-1"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://purl.org/dc/terms/identifier"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://platform.altinn.no/resourceRegistry/brg-migratedcorrespondence-3658-1"
+    }
+   },
+   {
+    "o": {
+     "type": "literal",
+     "value": "Correspondence service 3658-1 - migrated from Altinn 2",
+     "xml:lang": "en"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://purl.org/dc/terms/title"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://platform.altinn.no/resourceRegistry/brg-migratedcorrespondence-3658-1"
+    }
+   },
+   {
+    "o": {
+     "type": "literal",
+     "value": "Lese Samordnet registermelding - til enhet - migrert fra Altinn 2",
+     "xml:lang": "nb"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://purl.org/dc/terms/title"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://platform.altinn.no/resourceRegistry/brg-migratedcorrespondence-3658-1"
+    }
+   },
+   {
+    "o": {
+     "type": "literal",
+     "value": "Meldingstjeneste 3658-1 - migrert frå Altinn 2",
+     "xml:lang": "nn"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://purl.org/dc/terms/title"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://platform.altinn.no/resourceRegistry/brg-migratedcorrespondence-3658-1"
+    }
+   },
+   {
+    "o": {
+     "type": "uri",
+     "value": "http://purl.org/vocab/cpsv#PublicService"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://platform.altinn.no/resourceRegistry/brg-migratedcorrespondence-3658-1"
+    }
+   },
+   {
+    "o": {
+     "type": "uri",
+     "value": "https://platform.altinn.no/resourceRegistry/ssb-correspondence-vedtak-prod/contactpoint/0"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://data.europa.eu/m8g/contactPoint"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://platform.altinn.no/resourceRegistry/ssb-correspondence-vedtak-prod"
+    }
+   },
+   {
+    "o": {
+     "type": "uri",
+     "value": "https://organization-catalogue.fellesdatakatalog.digdir.no/organizations/971526920"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://data.europa.eu/m8g/hasCompetentAuthority"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://platform.altinn.no/resourceRegistry/ssb-correspondence-vedtak-prod"
+    }
+   },
+   {
+    "o": {
+     "type": "literal",
+     "value": "Information about the duty to provide information and coercive fines",
+     "xml:lang": "en"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://purl.org/dc/terms/description"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://platform.altinn.no/resourceRegistry/ssb-correspondence-vedtak-prod"
+    }
+   },
+   {
+    "o": {
+     "type": "literal",
+     "value": "Informasjon om opplysningsplikt og tvangsmulkt",
+     "xml:lang": "nb"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://purl.org/dc/terms/description"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://platform.altinn.no/resourceRegistry/ssb-correspondence-vedtak-prod"
+    }
+   },
+   {
+    "o": {
+     "type": "literal",
+     "value": "Informasjon om opplysningsplikt og tvangsmulkt",
+     "xml:lang": "nn"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://purl.org/dc/terms/description"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://platform.altinn.no/resourceRegistry/ssb-correspondence-vedtak-prod"
+    }
+   },
+   {
+    "o": {
+     "type": "literal",
+     "value": "ssb-correspondence-vedtak-prod"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://purl.org/dc/terms/identifier"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://platform.altinn.no/resourceRegistry/ssb-correspondence-vedtak-prod"
+    }
+   },
+   {
+    "o": {
+     "type": "literal",
+     "value": "Read decision letters from SSB (business)",
+     "xml:lang": "en"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://purl.org/dc/terms/title"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://platform.altinn.no/resourceRegistry/ssb-correspondence-vedtak-prod"
+    }
+   },
+   {
+    "o": {
+     "type": "literal",
+     "value": "Lese vedtaksbrev fra SSB (næring)",
+     "xml:lang": "nb"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://purl.org/dc/terms/title"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://platform.altinn.no/resourceRegistry/ssb-correspondence-vedtak-prod"
+    }
+   },
+   {
+    "o": {
+     "type": "literal",
+     "value": "Lese vedtaksbrev frå SSB (næring)",
+     "xml:lang": "nn"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://purl.org/dc/terms/title"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://platform.altinn.no/resourceRegistry/ssb-correspondence-vedtak-prod"
+    }
+   },
+   {
+    "o": {
+     "type": "uri",
+     "value": "http://purl.org/vocab/cpsv#PublicService"
+    },
+    "p": {
+     "type": "uri",
+     "value": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type"
+    },
+    "s": {
+     "type": "uri",
+     "value": "https://platform.altinn.no/resourceRegistry/ssb-correspondence-vedtak-prod"
+    }
+   }
+  ]
+ },
+ "licence_claimed": "NLOD-2.0",
+ "licence_verified": false,
+ "retrieved_at": "2026-12-18T14:57:00Z",
+ "services": [
+  "https://data.brreg.no/oppgaveregisteret/api/skjema/103",
+  "https://data.brreg.no/oppgaveregisteret/api/skjema/1E6W",
+  "https://data.brreg.no/oppgaveregisteret/api/skjema/ZZ",
+  "https://platform.altinn.no/resourceRegistry/altinn-support-dashboard-production",
+  "https://platform.altinn.no/resourceRegistry/app_brg_konkursbehandling",
+  "https://platform.altinn.no/resourceRegistry/app_digdir_dd-private-probate",
+  "https://platform.altinn.no/resourceRegistry/brg-migratedcorrespondence-3658-1",
+  "https://platform.altinn.no/resourceRegistry/ssb-correspondence-vedtak-prod"
+ ],
+ "source_url": "https://sparql.fellesdatakatalog.digdir.no"
+}

@@ -3,6 +3,27 @@
 Country-neutral core (``model``) plus one module per source (``sources``).
 """
 
-from .model import CONNECTOR_VERSION, SourceProfile, Term, build_records, run, to_ntriples, validate
+__version__ = "0.3.0"
 
-__all__ = ["CONNECTOR_VERSION", "SourceProfile", "Term", "build_records", "run", "to_ntriples", "validate"]
+from .model import (  # noqa: E402
+    CONNECTOR_VERSION,
+    SourceProfile,
+    Term,
+    TooManyTriples,
+    build_records,
+    run,
+    to_ntriples,
+    validate,
+)
+
+__all__ = [
+    "CONNECTOR_VERSION",
+    "SourceProfile",
+    "Term",
+    "TooManyTriples",
+    "build_records",
+    "run",
+    "to_ntriples",
+    "validate",
+    "__version__",
+]

@@ -10,11 +10,11 @@ outside references.
 
 ``REFS`` holds clones of the reference repositories (not committed here):
 
-* ``cpsv-ap-no``   github.com/Informasjonsforvaltning/cpsv-ap-no   (Norwegian rules)
 * ``eu-cpsv-ap``   github.com/SEMICeu/CPSV-AP                      (EU rules)
 * ``fdk-testdata`` github.com/Informasjonsforvaltning/fdk-testdata (test sets)
 
-Needs ``rdflib`` and ``pyshacl``.
+The Norwegian rules are shipped with the package (pinned by checksum).
+Install first: ``pip install ".[conformance]"``.
 """
 
 from __future__ import annotations
@@ -29,15 +29,11 @@ import time
 from collections import Counter
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent))
+from public_services import __main__ as cli
+from public_services import conformance, model
+from public_services import vocab as v
+from public_services.sources import fdk, ptv
 
-from public_services import __main__ as cli  # noqa: E402
-from public_services import conformance, model  # noqa: E402
-from public_services import vocab as v  # noqa: E402
-from public_services.sources import fdk, ptv  # noqa: E402
-
-NO_SHAPES = "cpsv-ap-no/shacl/CPSV-AP-NO_shacl_shapes_v1.ttl"
 EU_SHAPES = "eu-cpsv-ap/releases/3.2.0/shacl/cpsv-ap-SHACL.ttl"
 SCALE_SETS = ("50", "500", "5000", "20000")
 
@@ -97,32 +93,56 @@ def norway(args: argparse.Namespace) -> None:
             "seconds_fetch_and_build": seconds,
             "two_live_fetches_byte_identical": identical,
             "cross_check": _cross_check(args.snapshot, "fdk", report),
-            "conformance_no": conformance.check(ttl, args.refs / NO_SHAPES, "CPSV-AP-NO v1 SHACL"),
-            "conformance_eu": conformance.check(ttl, args.refs / EU_SHAPES, "CPSV-AP 3.2.0 SHACL"),
+            "conformance_no": conformance.check_no(ttl),
+            "conformance_eu": conformance.check(
+                ttl,
+                args.refs / EU_SHAPES,
+                "CPSV-AP 3.2.0 SHACL",
+                source_types=lambda nodes: fdk.node_types(fdk.http_fetcher(), nodes),
+            ),
             "reference_commits": {
-                "cpsv-ap-no": _git_head(args.refs / "cpsv-ap-no"),
+                "cpsv-ap-no": conformance.NO_SHAPES_COMMIT,
                 "eu-cpsv-ap": _git_head(args.refs / "eu-cpsv-ap"),
             },
         },
     )
 
 
+# Mapping choices for Finland that break an EU rule on purpose, with the reason.
+PTV_ACCEPTED = (
+    (
+        v.CV_COMPETENT_AUTHORITY,
+        "ClassConstraintComponent",
+        "PTV also lists companies and associations as responsible organisations, "
+        "so they are not typed cv:PublicOrganisation.",
+    ),
+)
+
+
 def finland(args: argparse.Namespace) -> None:
     out = args.work / "ptv"
     fetch = ptv.http_json()
+    stamp = cli._now()
+    pin = ptv.pin_from(stamp)
     started = time.perf_counter()
-    ids, page_count = ptv.list_ids(fetch, args.limit)
-    services, unavailable = ptv.fetch_services(fetch, ids)
+    ids, page_count = ptv.list_ids(fetch, args.limit, pin)
+    services, not_served, modified = ptv.fetch_services(fetch, ids, pin)
     fetched = time.perf_counter()
     rows = ptv.rows_for(services)
     report = model.run(
-        rows, ptv.PROFILE, out, "ptv", cli._now(), ptv.QUERY_SHA256, expected_count=len(ids) - len(unavailable)
+        rows,
+        ptv.PROFILE,
+        out,
+        "ptv",
+        stamp,
+        ptv.QUERY_SHA256,
+        expected_count=len(ids) - len(not_served) - len(modified),
     )
     built = time.perf_counter()
     # SHACL is slow on large graphs: check a fixed-size sample of the same export.
     sample_dir = args.work / "ptv_sample"
     sample = model.run(
-        ptv.rows_for(services[: args.shacl_sample]), ptv.PROFILE, sample_dir, "ptv", cli._now(), ptv.QUERY_SHA256
+        ptv.rows_for(services[: args.shacl_sample]), ptv.PROFILE, sample_dir, "ptv", stamp, ptv.QUERY_SHA256
     )
     records = [json.loads(line) for line in (out / "ptv_services.jsonl").read_text().splitlines()]
     audiences = Counter(a["label"].get("en", a["uri"]) for r in records for a in r["audiences"])
@@ -131,13 +151,15 @@ def finland(args: argparse.Namespace) -> None:
         args.results,
         args.name,
         {
+            "listing_pinned_before": pin,
             "listed_ids": len(ids),
-            "listed_but_not_served": unavailable,
+            "listed_but_not_served": not_served,
+            "left_out_modified_after_pin": modified,
             "mapping_version": ptv.MAPPING_VERSION,
             "report": {k: val for k, val in report.items() if not isinstance(val, list) or len(val) <= 20},
             "api_page_count": page_count,
             "limit": args.limit,
-            "source_records_returned": len(services),
+            "source_records_kept": len(services),
             "seconds_fetch": round(fetched - started, 2),
             "seconds_build_and_write": round(built - fetched, 2),
             "peak_rss_mb": round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024, 1),
@@ -146,9 +168,14 @@ def finland(args: argparse.Namespace) -> None:
             ),
             "top_audiences": audiences.most_common(12),
             "top_life_events": events.most_common(12),
+            "cross_check": _cross_check(out, "ptv", report),
             "shacl_sample_services": sample["service_count"],
             "conformance_eu_sample": conformance.check(
-                sample_dir / "ptv_services.ttl", args.refs / EU_SHAPES, "CPSV-AP 3.2.0 SHACL"
+                sample_dir / "ptv_services.ttl",
+                args.refs / EU_SHAPES,
+                "CPSV-AP 3.2.0 SHACL",
+                export_mode="mapped",
+                accepted=PTV_ACCEPTED,
             ),
             "reference_commits": {"eu-cpsv-ap": _git_head(args.refs / "eu-cpsv-ap")},
         },
@@ -163,7 +190,6 @@ def scale(args: argparse.Namespace) -> None:
         out = args.work / f"scale_{size}"
         code = (
             "import json,resource,sys,time;"
-            f"sys.path.insert(0,{str(HERE.parent)!r});"
             "from pathlib import Path;from public_services import __main__ as cli;"
             "t=time.perf_counter();"
             f"r=cli.run_rdf(Path({str(source)!r}),'fdktest','NO',Path({str(out)!r}),'2026-12-18T00:00:00Z');"
@@ -199,7 +225,8 @@ def scale(args: argparse.Namespace) -> None:
         "scale",
         {
             "runs": runs,
-            "conformance_no_on_500_set": conformance.check(small, args.refs / NO_SHAPES, "CPSV-AP-NO v1 SHACL"),
+            # The file is the whole source: a record missing from it is missing in the source.
+            "conformance_no_on_500_set": conformance.check_no(small, source_types=lambda nodes: {}),
             "reference_commits": {"fdk-testdata": _git_head(args.refs / "fdk-testdata")},
         },
     )

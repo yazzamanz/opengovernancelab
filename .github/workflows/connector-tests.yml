@@ -1,7 +1,7 @@
 name: connector-tests
 
 # Offline tests for connectors under core/connectors (issue #20).
-# Separate from tests.yml so the law_graph_agent jobs stay untouched.
+# Separate from tests.yml so the law_graph_agent job stays untouched.
 
 on:
   push:
@@ -9,18 +9,27 @@ on:
   pull_request:
     paths:
       - "core/connectors/**"
-      - "data/derived/services/**"
+      - "data/derived/**"
+      - "pyproject.toml"
       - ".github/workflows/connector-tests.yml"
 
 jobs:
   pytest:
     runs-on: ubuntu-latest
+    env:
+      # The SHACL gate must run here; without rdflib/pyshacl it fails instead of skipping.
+      OGL_REQUIRE_CONFORMANCE: "1"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install test tools
-        run: pip install "pytest>=8.0" "rdflib>=7.0"
-      - name: Test public_services connector (no network)
-        run: python -m pytest core/connectors/public_services/tests -q -c /dev/null
+      - name: Install the package (not editable), with the conformance extra
+        run: pip install ".[dev,conformance]"
+      - name: Installed package ships its reference files
+        run: |
+          cd /tmp
+          python -c "from public_services import conformance; from public_services.sources import fdk; assert conformance.sha256_file(conformance.no_shapes_path()) == conformance.NO_SHAPES_SHA256; print(fdk.current_laws()['law_count'], 'laws in reference')"
+          ogl-public-services --help > /dev/null
+      - name: Test the installed public_services connector (no network; includes the SHACL gate)
+        run: python -m pytest core/connectors/public_services/tests -q -o pythonpath=

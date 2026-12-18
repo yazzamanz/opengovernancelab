@@ -3,6 +3,10 @@
     python -m public_services fdk --out data/derived/services
     python -m public_services ptv --limit 500 --out /tmp/ptv
     python -m public_services rdf FILE.ttl --key demo --jurisdiction NO --out /tmp/demo
+
+Exit codes: 0 all hard checks pass; 1 a hard check failed (files are still
+written, with ``ok: false``); 2 the source could not be read or is too large
+(nothing is written).
 """
 
 from __future__ import annotations
@@ -15,6 +19,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from . import model
+from .http import HttpConfig, SourceError
 from .sources import fdk, ptv, rdf_file
 
 
@@ -22,11 +27,25 @@ def _now() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
-def run_fdk(out: Path, retrieved_at: str | None = None, fetch: fdk.Fetcher | None = None) -> dict:
+def run_fdk(
+    out: Path,
+    retrieved_at: str | None = None,
+    fetch: fdk.Fetcher | None = None,
+    max_triples: int = model.DEFAULT_MAX_TRIPLES,
+) -> dict:
     fetch = fetch or fdk.http_fetcher()
     before = fdk.fetch_count(fetch)
     rows = fdk.fetch_rows(fetch)
     after = fdk.fetch_count(fetch)
+    changed = before != after
+    linked_expected = fdk.fetch_linked_count(fetch)
+    linked_got = fdk.linked_records_in(rows)
+    failures = []
+    if changed:
+        # A catalogue that changed while we read it gives a mix of two states.
+        failures.append("source_stable_during_fetch")
+    if linked_expected != linked_got:
+        failures.append("linked_records_complete")
     return model.run(
         rows,
         fdk.PROFILE,
@@ -35,35 +54,62 @@ def run_fdk(out: Path, retrieved_at: str | None = None, fetch: fdk.Fetcher | Non
         retrieved_at or _now(),
         fdk.QUERY_SHA256,
         expected_count=after,
-        extra={"endpoint_count_before_fetch": before, "source_changed_during_fetch": before != after},
+        extra={
+            "endpoint_count_before_fetch": before,
+            "source_changed_during_fetch": changed,
+            "linked_records_described_by_endpoint": linked_expected,
+            "linked_records_downloaded": linked_got,
+            "law_reference": {
+                key: fdk.current_laws()[key]
+                for key in ("source", "pack_sha256", "pack_last_modified", "law_count")
+            },
+        },
+        extra_failures=failures,
+        max_triples=max_triples,
     )
 
 
 def run_ptv(
-    out: Path, limit: int | None, retrieved_at: str | None = None, fetch: ptv.JsonFetcher | None = None
+    out: Path,
+    limit: int | None,
+    retrieved_at: str | None = None,
+    fetch: ptv.JsonFetcher | None = None,
+    max_triples: int = model.DEFAULT_MAX_TRIPLES,
 ) -> dict:
     fetch = fetch or ptv.http_json()
-    ids, page_count = ptv.list_ids(fetch, limit)
-    services, unavailable = ptv.fetch_services(fetch, ids)
+    stamp = retrieved_at or _now()
+    pin = ptv.pin_from(stamp)
+    ids, page_count = ptv.list_ids(fetch, limit, pin)
+    services, not_served, modified = ptv.fetch_services(fetch, ids, pin)
     return model.run(
         ptv.rows_for(services),
         ptv.PROFILE,
         out,
         "ptv",
-        retrieved_at or _now(),
+        stamp,
         ptv.QUERY_SHA256,
-        expected_count=len(ids) - len(unavailable),
+        expected_count=len(ids) - len(not_served) - len(modified),
         extra={
+            "listing_pinned_before": pin,
             "listed_ids": len(ids),
-            "listed_but_not_served": unavailable,
+            "listed_but_not_served": not_served,
+            "left_out_modified_after_pin": modified,
             "api_page_count": page_count,
             "sample_limit": limit,
             "mapping_version": ptv.MAPPING_VERSION,
         },
+        max_triples=max_triples,
     )
 
 
-def run_rdf(path: Path, key: str, jurisdiction: str, out: Path, retrieved_at: str | None = None) -> dict:
+def run_rdf(
+    path: Path,
+    key: str,
+    jurisdiction: str,
+    out: Path,
+    retrieved_at: str | None = None,
+    max_triples: int = model.DEFAULT_MAX_TRIPLES,
+) -> dict:
     started = time.perf_counter()
     rows = rdf_file.load_rows(path)
     parsed = time.perf_counter()
@@ -74,6 +120,7 @@ def run_rdf(path: Path, key: str, jurisdiction: str, out: Path, retrieved_at: st
         key,
         retrieved_at or _now(),
         model.sha256_of(path.name),
+        max_triples=max_triples,
     )
     report["seconds_parse"] = round(parsed - started, 3)
     report["seconds_pipeline"] = round(time.perf_counter() - parsed, 3)
@@ -87,6 +134,10 @@ def main(argv: list[str] | None = None) -> int:
         p = sub.add_parser(name)
         p.add_argument("--out", type=Path, required=name != "fdk", default=Path("data/derived/services"))
         p.add_argument("--retrieved-at", default=None, help="Override the timestamp (UTC, ISO 8601).")
+        p.add_argument("--max-triples", type=int, default=model.DEFAULT_MAX_TRIPLES)
+        if name != "rdf":
+            p.add_argument("--timeout", type=float, default=HttpConfig.timeout, help="Seconds per attempt.")
+            p.add_argument("--retries", type=int, default=HttpConfig.retries, help="Extra attempts per call.")
         if name == "ptv":
             p.add_argument("--limit", type=int, default=None, help="Read only the first N services.")
         if name == "rdf":
@@ -94,12 +145,18 @@ def main(argv: list[str] | None = None) -> int:
             p.add_argument("--key", required=True)
             p.add_argument("--jurisdiction", required=True)
     args = parser.parse_args(argv)
-    if args.source == "fdk":
-        report = run_fdk(args.out, args.retrieved_at)
-    elif args.source == "ptv":
-        report = run_ptv(args.out, args.limit, args.retrieved_at)
-    else:
-        report = run_rdf(args.file, args.key, args.jurisdiction, args.out, args.retrieved_at)
+    try:
+        if args.source == "fdk":
+            config = HttpConfig(timeout=args.timeout, retries=args.retries)
+            report = run_fdk(args.out, args.retrieved_at, fdk.http_fetcher(config=config), args.max_triples)
+        elif args.source == "ptv":
+            config = HttpConfig(timeout=args.timeout, retries=args.retries)
+            report = run_ptv(args.out, args.limit, args.retrieved_at, ptv.http_json(config), args.max_triples)
+        else:
+            report = run_rdf(args.file, args.key, args.jurisdiction, args.out, args.retrieved_at, args.max_triples)
+    except (SourceError, model.TooManyTriples) as error:
+        print(f"error: {error}", file=sys.stderr)
+        return 2
     summary = {k: val for k, val in report.items() if not isinstance(val, list) or len(val) <= 10}
     json.dump(summary, sys.stdout, ensure_ascii=False, indent=2, sort_keys=True)
     sys.stdout.write("\n")

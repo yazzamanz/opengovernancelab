@@ -18,42 +18,50 @@ source (catalogue, API or file)  ->  rows (CPSV-AP triples)  ->  records + check
 - **`model.py`** turns rows into records, runs the hard checks and writes the
   files. It contains no country knowledge.
 - **A `SourceProfile`** carries what differs per source: its key, country code,
-  how to read an authority ID, and how to read a legal reference.
+  licence, how to read an authority ID, and how to read a legal reference.
+- **`http.py`** does every network call, with retries.
 
 | Source | Module | Kind | What it reads |
 | --- | --- | --- | --- |
 | Norway, Felles datakatalog | `sources/fdk.py` | pass-through | SPARQL endpoint; triples copied unchanged |
-| Finland, Suomi.fi PTV | `sources/ptv.py` | mapped | Open JSON API; mapped to CPSV-AP by this module |
+| Finland, Suomi.fi PTV | `sources/ptv.py` | mapped | Open JSON API v11; mapped to CPSV-AP by this module |
 | Any CPSV-AP file | `sources/rdf_file.py` | pass-through | Turtle, N-Triples, RDF/XML, JSON-LD |
 
-Adding a country means adding one module under `sources/`. If the country
-publishes CPSV-AP, that module is a profile and a fetch function.
+Adding a country means adding one module under `sources/`.
 
-## Run
+## Install and run
 
-From the repository root, Python 3.11+. The Norwegian and Finnish sources use
-the standard library only.
+Python 3.11+. The Norwegian and Finnish sources use the standard library only.
 
 ```bash
-export PYTHONPATH=core/connectors/public_services
-python -m public_services fdk --out data/derived/services
-python -m public_services ptv --limit 500 --out /tmp/ptv
-python -m public_services rdf catalogue.ttl --key demo --jurisdiction SE --out /tmp/demo
+pip install .                    # the connector
+pip install ".[conformance]"     # plus rdflib and pyshacl: file source and SHACL check
+
+ogl-public-services fdk --out data/derived/services
+ogl-public-services ptv --limit 500 --out /tmp/ptv
+ogl-public-services rdf catalogue.ttl --key demo --jurisdiction SE --out /tmp/demo
 python -m pytest core/connectors/public_services/tests -q
 ```
 
-The file source and the conformance check need `rdflib` and `pyshacl`
-(`pip install rdflib pyshacl`). The command exits with code 1 when a hard check fails.
+Options: `--timeout` (seconds per attempt), `--retries`, `--max-triples`, `--retrieved-at`.
+
+| Exit code | Meaning |
+| --- | --- |
+| 0 | All hard checks pass |
+| 1 | A hard check failed. Files are written; the manifest has `ok: false` and names the check in `failures` |
+| 2 | The source could not be read, or is larger than `--max-triples`. Nothing is written |
 
 ## Outputs
 
-| File | Content |
-| --- | --- |
-| `{key}_services.jsonl` | One record per service |
-| `{key}_legal_links.jsonl` | One record per legal link stated by the source |
-| `{key}_services.ttl` | The triples, sorted (N-Triples, which is valid Turtle) |
-| `{key}_services.manifest.json` | Counts, checks, timestamp and query checksum |
+| File | Content | In git |
+| --- | --- | --- |
+| `{key}_services.jsonl` | One record per service | no |
+| `{key}_legal_links.jsonl` | One record per legal link stated by the source | no |
+| `{key}_services.ttl` | The triples, sorted (N-Triples, which is valid Turtle) | no |
+| `{key}_services.manifest.json` | Counts, checks, licence, and a sha256 for each file above | yes |
 
+Generated data is not committed (`.gitignore`). One command rebuilds it, and the
+manifest's checksums say whether a rebuilt file equals the one that was measured.
 Outputs are deterministic: the same source data gives byte-identical files,
 apart from the `retrieved_at` timestamp (fix it with `--retrieved-at`).
 
@@ -62,56 +70,103 @@ A service record holds: `id`, `jurisdiction`, `uri`, `identifier`, `title`,
 `events`, `thematic_areas`, `classifications`, `spatial`, `legal_link_count`,
 `other_predicates` and `provenance`.
 
-A legal link records the **pattern** the source used:
+### Legal links
 
-| Pattern | Meaning | CPSV-AP |
-| --- | --- | --- |
-| `rule_chain` | service → rule → legal resource | conformant |
-| `legal_resource` | service → legal resource | conformant |
-| `direct_url` | `cpsv:follows` points straight at a web page | not conformant |
-| `rule_without_legal_resource` | rule with no legal resource | incomplete |
+Only links the source already states are recorded. Each has:
+
+- `predicate` – the property the source used (`cpsv:follows` or `cv:hasLegalResource`).
+- `pattern` – how the source built the link:
+
+  | Pattern | Meaning | CPSV-AP |
+  | --- | --- | --- |
+  | `rule_chain` | service → rule → legal resource | conformant |
+  | `legal_resource` | service → legal resource | conformant |
+  | `direct_url` | `cpsv:follows` points straight at a web page | not conformant |
+  | `rule_without_legal_resource` | rule with no legal resource | incomplete |
+
+- `id` – a hash of the service and the target, so it does not change when other links are added.
+- For Norway, from the Lovdata URL: `parsed.lov_id`, `parsed.section_raw`,
+  `parsed.law_graph_id` (the id form `law_graph_agent` uses), and:
+  - `target_in_current_law` – whether the law is in Lovdata's current-laws pack.
+    `false` means the law is not in force according to that pack.
+  - `target_eli` – the ELI Lovdata itself publishes for the law, looked up in the
+    pack. It is not computed from the date: 141 of the 752 ELIs in the pack use a
+    zero-padded number (`.../1884/06/14/03`), so a computed ELI would be wrong
+    for those. A law that is not in the pack gets `null`.
+
+The law reference (`reference/no_current_laws.json`, 753 laws, ids and ELIs only)
+is built from the pack that `tests.yml` pins by checksum. Rebuild it with
+`lab/build_law_reference.py`.
 
 ## Hard checks
 
-The run fails unless all of these hold:
+The run fails (`ok: false`) unless all of these hold:
 
-- The record count equals the source's own count (for FDK taken before and after the fetch).
+- The record count equals the source's own count.
+- Norway: the catalogue did not change during the download (count before = count after).
+- Norway: the number of linked records downloaded equals the number the endpoint says it describes.
 - Every service has an id, a title and a competent authority or owner.
 - Where the profile requires it, every authority has an ID (Norway: 9-digit orgnr).
-- Record ids are unique.
+- Service ids and link ids are unique.
 - Every record carries `source`, `source_url`, `source_uri`, `retrieved_at` and `query_sha256`.
+
+Finland: the listing is pinned (`dateBefore` = start of the run). An id the API
+lists but does not serve, and a service modified after the pin, are left out and
+named in the manifest, so the count check stays exact.
+
+## Network behaviour
+
+Every call retries on HTTP 429 and 5xx, connection errors, timeouts and answers
+that are not JSON, waiting 2, 4, 8, 16 seconds (capped at 60, `Retry-After`
+honoured), then stops with a clear error. Other 4xx answers are not retried.
+Answers are checked for shape before use; a malformed one stops the run.
+
+## SHACL: who caused each rule break
+
+`conformance.py` validates an export and gives every group of results a cause:
+
+- `source_data` – the source breaks the rule; we copied it faithfully.
+- `connector` – our export breaks it. These are ours to fix.
+
+`conformance.gate()` returns the `connector` groups; the test suite and CI fail
+if there are any for the Norwegian slice. The Norwegian rules file ships with
+the package and is pinned by sha256
+(`4ea9b040…fa9172`, CPSV-AP-NO SHACL 1.2.000, CC BY 4.0, Digitaliseringsdirektoratet).
+
+## Licences of the sources
+
+| Source | Licence recorded | Verified |
+| --- | --- | --- |
+| Felles datakatalog | NLOD 2.0 (claimed) | No. Digdir's dataset page for the catalogue states "License: Not provided" |
+| Suomi.fi PTV | CC BY 4.0 (claimed) | No. The Finnish open data page for the API states no licence; an EU page from 2019 says CC0 |
+| Lovdata current-laws pack | NLOD 2.0 | As stated in this repository's architecture document |
+
+Both claimed licences come from the QA review of PR #21. Each record and
+manifest carries the claim with `licence_verified: false` and the attribution,
+until someone confirms it with the publisher.
 
 ## What the connector does not do
 
 - **No inference.** It copies what the source states. Suggesting legal links for
   services that have none is issue #8.
-- **No resolution of legal references.** For Norway a Lovdata URL is split into
-  `lovdata_doc`, `section_raw` and `granularity`, but not mapped to a law graph
-  node or an ELI. That is issue #4.
+- **No resolution beyond what the source asserts.** Section-level mapping to law
+  graph nodes is issue #4.
 - **No choice between conflicting source values.** When a source gives two
-  different titles or descriptions in one language, `title` / `description`
-  hold the alphabetically first and `title_variants` / `description_variants`
-  list all of them.
+  different titles or descriptions in one language, both are kept in
+  `title_variants` / `description_variants`.
+
+## Limits
+
+- **Everything is held in memory**, about 2 kB per triple. `--max-triples`
+  (default 5 million) stops a run that would not fit, before anything is written.
+- **The Finnish mapping is a first draft**, not reviewed by anyone who maintains
+  PTV. Its placeholder names (`urn:ogl:fi:...`) are not official identifiers.
+- **PTV v11.** PTV has published v12 as a beta that needs an API key; moving to
+  it is future work.
+- **Record ID form is provisional** (`service:{source}:{identifier}`): the shared
+  data contract (issue #3) is not in the repository.
 
 ## Lab runs
 
-`lab/run_lab.py` tests the connector against outside references: the official
-Norwegian and EU SHACL rules, Digdir's test sets (up to 1.5 million triples) and
-the live Finnish catalogue. Results and limits are in
+`lab/run_lab.py` tests the connector against outside references. Results:
 [`docs/lab/public-services-lab-2026-12-18.md`](../../../docs/lab/public-services-lab-2026-12-18.md).
-
-## Open points for review
-
-1. **Record ID form is provisional.** `service:{source}:{identifier}` was chosen
-   because the shared data contract (issue #3) is not in the repository yet.
-   The service URI is kept in every record as the stable key.
-2. **Provenance fields are inferred.** Issue #6 refers to CONTRACT §5, which is
-   not in the repository. The fields follow what issue #19 names.
-3. **The Finnish mapping is a first draft** made for the lab run. It has not
-   been reviewed by anyone who maintains PTV. Its placeholder names
-   (`urn:ogl:fi:...`) for municipalities, regions and laws are not official identifiers.
-4. **Folder name differs from issue #6**, which says `core/connectors/fdk_services/`.
-   The connector is no longer specific to FDK; the Norwegian part is `sources/fdk.py`.
-5. **Tests run in their own CI job** (`.github/workflows/connector-tests.yml`),
-   separate from the law graph job. `pyproject.toml` is not changed, so the
-   connector is not yet part of the installable package (issue #20).
