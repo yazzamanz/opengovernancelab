@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| **Status** | **Proposed** — the deployment model below is a hypothesis to validate, not a settled decision. The section [Principle: Openness as counterweight and risk](#principle-openness-as-counterweight-and-risk) is separate: a guiding principle set by the owner, not part of that hypothesis. [Why this matters (Jan Eivind Danielsen's framing)](#why-this-matters-jan-eivind-danielsens-framing) is his framing, not a settled project claim. |
+| **Status** | **Proposed** — the deployment model below is a hypothesis to validate, not a settled decision. The section [Principle: Openness as counterweight and risk](#principle-openness-as-counterweight-and-risk) is separate: a guiding principle set by the owner, not part of that hypothesis. [Why this matters (Jan Eivind Danielsen's framing)](#why-this-matters-jan-eivind-danielsens-framing) is his framing, not a settled project claim. [Future scope: runtime environments for service production](#future-scope-runtime-environments-for-service-production) is a noted future direction attributed to Jan, not a committed roadmap item. |
 | **Date** | 2026-12-18 |
 | **Discussion** | Design discussion with the repository owner, Jan Eivind Danielsen, on 18 December 2026 |
 | **Working name** | open, loosely chained, non-black box |
@@ -191,3 +191,24 @@ It is not a settled project claim, not part of the Proposed deployment
 hypothesis, and not itself the guiding principle above.
 
 He believes this setup — the approach he calls "open, loosely chained, non-black box" — will be crucial for the future of democracy in the world. It transforms democracy so that citizens can utilize and adopt AI and digitalization to drive human benefit, as fast as commercial and financial-power institutions are able to utilize AI to empower themselves.
+
+## Future scope: runtime environments for service production
+
+**Standing:** Noted future direction attributed to Jan Eivind Danielsen. Not a
+committed roadmap item. Not part of the Proposed deployment hypothesis, and
+not a change to the charter. This is explicitly not being solved now.
+
+Jan identified one of the last major pieces as the runtime environment that
+actually produces governmental services in accordance with the governing rules
+and requirements. These are real transaction systems, not just the graph or
+simulations. The vision is that these runtime systems will become agentically
+developed, operated and autonomous in the future, and that they will derive
+their framework and how-tos from the Open Governance Lab setup (law graph,
+forskrift graph, service catalog, simulations). The current work only creates
+the foundation for the development scope of these runtime systems.
+
+This sits nearest to charter **Lag 4 – Saksbehandling**, which the proposal
+already marks as future: case-handling systems joined to the twin so rule
+changes can be traced through to the systems that carry out the work. Noting
+that direction here does not start Lag 4, and it does not add these runtime
+systems to the pilot or to the current roadmap.
