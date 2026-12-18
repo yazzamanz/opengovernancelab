@@ -98,28 +98,29 @@ tail.
 
 **Improvement:** use **PostgreSQL 17** as the bitemporal source of truth and
 **Oxigraph** as the RDF/SPARQL read projection, instead of **Apache AGE** as the
-query engine. The Phase 1B suite (`core/agents/law_graph_agent/benchmarks/`)
-loads the combined gjeldende-lover + sentrale-forskrifter graph
-(**620,839** nodes / **668,193** edges) into PostgreSQL **17.12** (plain tables +
-recursive CTE), Oxigraph (pyoxigraph, N-Triples), and Apache AGE **1.7**
-(bulk label-table load) and checks parity on four queries: forskrifter grounded
-in HOL § 3-2, forskrifter grounded in HOL, a transitive `ENDRER` chain, and
-`HENVISER_TIL` fan-in ≥ 20. All three engines returned the same answers.
-Load times were PostgreSQL **28,627 ms**, Oxigraph **14,799 ms**, AGE **12,508 ms**.
-Median query latency (ms):
+query engine. This is the working decision. It is **not yet backed by a
+reproduced corpus benchmark**.
 
-| Query | PostgreSQL 17 | Oxigraph | AGE |
-| --- | ---: | ---: | ---: |
-| forskrifter on HOL § 3-2 (17 hits) | 0.543 | 0.316 | 10,674 |
-| forskrifter on HOL (41 hits) | 1.052 | 60,885 | 68,034 |
-| transitive ENDRER (3 hits) | 0.267 | 17.963 | 1,343 |
-| HENVISER fan-in ≥ 20 (97 sections) | 185 | 664 | 1,684 |
+The Phase 1B suite (`core/agents/law_graph_agent/benchmarks/`) loads one
+structure-only graph into PostgreSQL 17 (plain tables + recursive CTE),
+Oxigraph (pyoxigraph) and Apache AGE, and checks that the engines return the
+same answers. The corpus run on the combined gjeldende-lover +
+sentrale-forskrifter graph (**620,839** nodes / **668,193** edges) is pending:
 
-These measurements **confirm** keeping PostgreSQL 17 as the source of truth and
-Oxigraph as the RDF projection, with AGE retained only as a comparison engine:
-AGE is slower on every query, and both Oxigraph and AGE take about a minute on
-the multi-relation “forskrifter grounded in this law” shape that PostgreSQL
-answers in about 1 ms. Impact queries of that shape stay on PostgreSQL.
+- An earlier head of the Phase 1B branch (`dd346f6`, 18 Dec 2026) recorded
+  corpus load times and query latencies for all three engines. Those figures
+  were produced before the current corpus builder and runner, the results file
+  carried no engine versions, timestamp or raw timings, and they were **not
+  reproduced** at merge. They are not quoted here.
+- A rerun on 18 Dec 2026 completed PostgreSQL 17 and Oxigraph, then failed in
+  Apache AGE on a query (`unknown type of agtype container`). The documented
+  command pulled `apache/age:latest`, which was AGE 1.8.0 on PostgreSQL 18, not
+  the AGE 1.7 on PostgreSQL 17 the suite names. The image is now pinned in the
+  benchmark README.
+
+Corpus figures, and any conclusion drawn from them, land together in a
+follow-up to Phase 1B once a rerun on the pinned images succeeds.
+
 Oxigraph speaks the same **RDF/SPARQL** stack as Digdir FDK and EUR-Lex, so
 Lag 1 joins cleanly to national and European linked-data consumers.
 

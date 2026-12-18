@@ -29,12 +29,12 @@ from run_oxigraph import run_engine as run_oxigraph  # noqa: E402
 from run_pg import run_engine as run_pg  # noqa: E402
 
 # Pins documented for reproducible corpus timing (also in pyproject bench extra /
-# README). Images: postgres:17.2-bookworm, apache/age:PG17_v1.7.0-rc0 when available.
+# README). Images: postgres:17, apache/age:release_PG17_1.7.0.
 PINNED = {
     "pyoxigraph": "0.5.14",
     "psycopg": "3.3.10",
     "postgres_image": "postgres:17",
-    "age_image": "apache/age",
+    "age_image": "apache/age:release_PG17_1.7.0",
     "warmup": int(os.environ.get("BENCH_WARMUP", "1")),
     "repeats": int(os.environ.get("BENCH_REPEATS", "7")),
 }

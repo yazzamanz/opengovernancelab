@@ -33,7 +33,8 @@ pip install -e ".[dev,bench]"   # pyoxigraph==0.5.14, psycopg[binary]==3.3.10
 python core/agents/law_graph_agent/benchmarks/run_all.py
 ```
 
-Pinned images: **`postgres:17`**, **`apache/age`** (AGE 1.7 on PG17).
+Pinned images: **`postgres:17`**, **`apache/age:release_PG17_1.7.0`** (AGE 1.7 on PG17).
+Do not use the bare `apache/age` name: it resolves to `latest`, which on 18 Dec 2026 was AGE 1.8.0 on PostgreSQL 18 and failed the corpus run.
 `run_all.py` writes results JSON with engine versions, UTC timestamp,
 warmup/repeat counts, median latency, and raw per-query timings.
 
@@ -97,7 +98,7 @@ RDF is produced by `law_graph_agent.rdf_export.graph_dict_to_rdf`.
 Docker:
 
 ```bash
-docker run --name ogl-age -e POSTGRES_PASSWORD=ogl -p 5433:5432 -d apache/age
+docker run --name ogl-age -e POSTGRES_PASSWORD=ogl -p 5433:5432 -d apache/age:release_PG17_1.7.0
 export DATABASE_URL=postgresql://postgres:ogl@localhost:5433/postgres
 python core/agents/law_graph_agent/benchmarks/run_age.py
 ```
@@ -118,5 +119,8 @@ Exit code `0` means the engine ran and matched gold; `1` means a parity miss;
 
 ## After a full corpus run
 
-Paste `decision_note_update.md` into `docs/architecture.md` once numbers exist
-for the ~101k-node / ~202k-edge graph (not only this fixture).
+No corpus results are committed. `docs/architecture.md` §2 says the corpus
+benchmark is pending. When a corpus run on the pinned images succeeds, commit
+`results/corpus_benchmark_results.json` and update that section from
+`decision_note_update.md` in the same change, so figures and conclusion land
+together.

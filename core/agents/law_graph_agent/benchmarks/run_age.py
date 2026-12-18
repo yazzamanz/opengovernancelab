@@ -2,7 +2,7 @@
 """Load the gold graph into Apache AGE and run openCypher equivalents.
 
 Requires PostgreSQL with the AGE extension. Docker image example:
-  docker run --name ogl-age -e POSTGRES_PASSWORD=ogl -p 5433:5432 -d apache/age
+  docker run --name ogl-age -e POSTGRES_PASSWORD=ogl -p 5433:5432 -d apache/age:release_PG17_1.7.0
 Then: DATABASE_URL=postgresql://postgres:ogl@localhost:5433/postgres
 """
 
@@ -191,7 +191,7 @@ def run_engine(graph: dict[str, Any]) -> dict[str, Any]:
             return skip_payload(
                 "age",
                 "Apache AGE extension not available "
-                f"({exc}). Docker: apache/age (see README.md).",
+                f"({exc}). Docker: apache/age:release_PG17_1.7.0 (see README.md).",
             )
         load_ms = load_age(conn, graph)
         queries = load_queries()
