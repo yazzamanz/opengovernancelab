@@ -83,6 +83,15 @@ def test_section_id_is_looked_up_never_built():
     assert got["resolution_notes"] == ["section_not_found_in_law_graph"]
 
 
+def test_written_citation_resolves_to_the_section_not_a_glued_number():
+    """QA review of #32: "§ 3-1 om …" was once read as section "3-1om"."""
+    got = resolve("lov 24. juni 2011 nr. 30 § 3-1 om kommunens ansvar")
+    assert got["section_number"] == "3-1"
+    assert got["to"] == f"section:{HOL}:kapittel-3-paragraf-1"
+    assert (got["target_granularity"], got["target_status"]) == ("section", "current")
+    assert got["resolution_notes"] == []
+
+
 def test_letter_suffix_is_matched_whatever_the_spacing_or_case():
     assert resolve(f"https://lovdata.no/lov/{HOL}/§3-2 A")["to"] == f"section:{HOL}:kapittel-3-paragraf-2a"
 
@@ -161,6 +170,8 @@ def test_pack_index_reads_section_ids_from_the_real_law_graph():
     sections = index.sections(HOL)
     assert sections["3-1"] == [f"section:{HOL}:kapittel-3-paragraf-1"]
     assert index.sections("1970-01-16-1") is None  # not in the current-laws pack
+    citation = resolve_asserted_link(source_link("lov 24. juni 2011 nr. 30 § 3-1 om kommunens ansvar"), index)
+    assert citation["to"] == f"section:{HOL}:kapittel-3-paragraf-1" and citation["resolution_notes"] == []
     # A law with no number: Lovdata writes 1814-05-17, the graph node is law:1814-05-17-0.
     assert len(index.sections("1814-05-17")) > 100
     grunnloven = resolve_asserted_link(source_link("https://lovdata.no/dokument/NL/lov/1814-05-17/§100"), index)
