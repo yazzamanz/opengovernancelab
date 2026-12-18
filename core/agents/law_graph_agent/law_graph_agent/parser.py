@@ -2120,6 +2120,10 @@ def parse_law_html(
     """Parse Lovdata NLOD XML/HTML (or synthetic fixture HTML) into a law graph."""
     if not html or not html.strip():
         raise InputError("empty input: expected Lovdata HTML/XML content")
+    # The parser is lenient, so a document cut off mid-way would otherwise
+    # come out as a smaller graph that still validates.
+    if re.search(r"<html\b", html, re.IGNORECASE) and not re.search(r"</html\s*>", html, re.IGNORECASE):
+        raise InputError(f"input looks truncated: <html> is never closed in {source!r}")
 
     try:
         soup = BeautifulSoup(html, "lxml")
