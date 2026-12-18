@@ -144,14 +144,22 @@ def lov_id_from_any(value: str) -> str | None:
 
 
 def law_graph_id(lov_id: str, kind: str = "lov") -> str:
-    """Law-graph node id: ``law:{lov_id}`` for a law, ``forskrift:{lov_id}`` for a regulation.
+    """Law-graph node id: ``law:{id}`` for a law, ``forskrift:{id}`` for a regulation.
 
     The two prefixes keep a regulation apart from a law with the same
     date-number; two such pairs exist in the current packs.
+
+    The id segment is the one ``law_graph_agent`` emits, which always has a
+    number: a law Lovdata writes without one (``LOV-1814-05-17``) is the node
+    ``law:1814-05-17-0``. ``lov_id`` stays in Lovdata's form (``1814-05-17``),
+    so use this function, not string formatting, to get from one to the other.
     """
     if kind not in KINDS:
         raise InvalidLegalId(f"kind must be one of {KINDS}: {kind!r}")
-    return f"{_NODE_PREFIX[kind]}:{normalise_lov_id(lov_id)}"
+    segment = normalise_lov_id(lov_id)
+    if segment.count("-") == 2:
+        segment += "-0"
+    return f"{_NODE_PREFIX[kind]}:{segment}"
 
 
 # § number as the law graph writes it: 19, 3a, 17aa, 3-2a, 2A-1.
