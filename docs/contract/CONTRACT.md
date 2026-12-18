@@ -3,10 +3,10 @@ title: Open Governance Lab shared data contract
 type: contract
 date: "2026-12-18"
 status: proposed
-source: "Issue #3 draft v0.1, reconciled on 18 Dec 2026 with main law_graph_agent, merged PR #21, and the open head of PR #26"
+source: "Issue #3 draft v0.1, reconciled on 18 Dec 2026 with main law_graph_agent and merged PR #21; sections 1-4 brought in line with main ea946c3 (PRs #32, #34, #35) in PR #38"
 related:
   issues: [3]
-  prs: [21, 22, 26]
+  prs: [21, 22, 26, 32, 34, 35, 38]
 sources:
   - id: issue-3
     url: https://github.com/yazzamanz/opengovernancelab/issues/3
@@ -71,26 +71,22 @@ sources:
 
 Status: **proposed** for the owner to review. Not accepted. Only Jan Eivind Danielsen marks a document accepted.
 
-Related: issue #3, PR #21, PR #26, PR #22. The front matter uses the mapping from the docs convention on PR #25 (`related.issues` / `related.prs`). `docs/INDEX.md` is not on main at `697c1e6`, so this pull request does not add an index row. When that index is on main, add:
-
-`| [docs/contract/CONTRACT.md](contract/CONTRACT.md) | contract | proposed | 2026-12-18 | issue #3; PRs #21, #22, #26 |`
+Related: issue #3, PRs #21, #22, #26, #32, #34, #35, #38. The front matter uses the mapping from the docs convention (`related.issues` / `related.prs`). The index row is in [`docs/INDEX.md`](../INDEX.md).
 
 [`docs/notes/project-knowledge-base.md`](../notes/project-knowledge-base.md) is on main and is not edited here. Where that file and this contract overlap, this contract is the one checked against the code.
 
 Applies to both build tracks:
 
-- **Builder track:** `core/agents/law_graph_agent/` and Lag 1 (Regelverk). PR #2 merged as `408e2be`. The agent on main emits schema **1.2.0**. `8d8e547` is the later merge of PR #24, not of PR #2. Regulations (Phase 1B) are open PR #26, branch `cursor/phase1b-regulations-f3d1`, head `2e751adc`, schema **1.3.0**, not merged.
-- **Claude track:** connectors and layers outside Lag 1. The public-service connector from PR #21 is on main (`7943987`, merge of `785f8c58`). Package path: `core/connectors/public_services/`.
+- **Builder track:** `core/agents/law_graph_agent/` and Lag 1 (Regelverk). PR #2 merged as `408e2be`. Regulations (Phase 1B) merged as PR #34 (`c69bf6c`), which continued PR #26; PR #26 is closed. The agent on main emits schema **1.3.0** and parses both statutes and regulations.
+- **Claude track:** connectors and layers outside Lag 1. On main: the public-service connector (PR #21, `core/connectors/public_services/`), the id library `ogl_ontology.ids` (PR #32) and the service-to-law links `ogl_ontology.links` (PR #35, PR #38), both under `core/ontology/ogl_ontology/`.
 
 `Lovgraf_Norge_Digdir_Strategi.pdf` is the owner's **proposal to Digdir**, not a Digdir publication. See [`Lovgraf_Norge_Digdir_Strategi.NOTE.md`](../../Lovgraf_Norge_Digdir_Strategi.NOTE.md). It sets the intent and the minimum bar. A track may go beyond it only when an experiment on real data shows the change is better. No track may deliver anything weaker than the proposal.
 
 Checked on 18 December 2026 against:
 
-- main `697c1e6538ee1a83a705b37e93a6146ce54e8f65` (PR #22 merged on top of `7943987`). PR #22 changes docs only. The connector and `law_graph_agent` lines cited below are unchanged from `7943987`.
+- Sections 5 to 9 and the list of changes: main `697c1e6538ee1a83a705b37e93a6146ce54e8f65` (PR #22 merged on top of `7943987`). Rows there that PRs #32 to #38 made false were corrected in PR #38; the rest were not re-read.
 - A parse of `fixtures/nlod_hol_excerpt.xml` and `core/connectors/public_services/` (`model.py`, `sources/fdk.py`, `sources/ptv.py`, `conformance.py`, `data/derived/services/fdk_services.manifest.json`)
-- PR #26 `parser.py`, `schema.yaml`, `validate.py`, `tests/test_regulations_pack.py`, and `benchmarks/build_corpus_graph.py`
-
-`docs/INDEX.md` is still absent on `697c1e6`, so this revision does not add an index row.
+- Sections 1 to 4: main `ea946c3` (PR #35 merged), including `law_graph_agent` `parser.py`, `schema.yaml` 1.3.0, `validate.py`, `export_regulations.py`, and `core/ontology/ogl_ontology/`, plus the code added by PR #38.
 
 ## Rules that stay in force
 
@@ -98,23 +94,23 @@ Checked on 18 December 2026 against:
 2. **`law_graph_agent` stays structure-only.** Statutory structure, conditions, and references. No policy interpretation, no optimisation, no summary. See [`mission.md`](../../core/agents/law_graph_agent/mission.md). The parser on main does not call a model.
 3. **Links a source asserts stay separate from suggested links.** A suggested link carries `method`, `confidence`, `evidence`, and `review_status`. It is never presented as a fact.
 4. **Stable ids are never derived from titles.** Law and forskrift ids come from the Lovdata date-number. Section ids come from the HTML anchor. Service record ids come from the source key and the source identifier, not the title.
-5. **ELI is the canonical legal identifier:** `https://lovdata.no/eli/{lov|forskrift}/YYYY/MM/DD/N`. The graph node id is a separate join key (`law:{lov_id}`).
+5. **ELI is the canonical legal identifier:** `https://lovdata.no/eli/{lov|forskrift}/YYYY/MM/DD/N`. The graph node id is a separate join key (`law:{lov_id}` for a statute, `forskrift:{lov_id}` for a regulation).
 6. **One builder per branch.** The **builder** is the one agent that creates the branch. That same agent is the **pushing agent**: the only agent that pushes commits to the branch. Every other agent leaves review comments and does not push. New work goes on a new branch. CI does not check this. It is a working rule for agents.
 
 ## 1. Repository layout
 
 | Path | What exists | Status |
 | --- | --- | --- |
-| `core/agents/law_graph_agent/` | Builder track on main. Schema 1.2.0. | Emitted |
+| `core/agents/law_graph_agent/` | Builder track on main. Schema 1.3.0. Statutes and regulations, SHACL shapes (`shapes/law_graph.shacl.ttl`), `export_regulations.py`, and the store benchmark scripts under `benchmarks/`. No corpus benchmark results are committed (issue #37). | Emitted |
 | `core/connectors/public_services/` | Sources `fdk.py` and `ptv.py` inside one package. Not `core/connectors/fdk_services/`. | On main (merged PR #21) |
 | `core/connectors/altinn_resources/`, `dfo_statsregnskap/`, `ssb_pxweb/`, `ssb_klass/`, `stortinget/` | Not in the repository. | Provisional |
-| `core/ontology/` | Stub [`README`](../../core/ontology/README.md) only. No SHACL shapes and no ID tables. Cross-layer link types below are proposed. Changes need review from both tracks. | Stub on main |
+| `core/ontology/` | Package `ogl_ontology` at `core/ontology/ogl_ontology/`: `ids` (id builders and the legal-reference resolver) and `links` (asserted service-to-law links, and the shared-basis join). Lab scripts in `core/ontology/lab/`. No SHACL shapes for cross-layer links and no `levels.ttl` yet. Changes need review from both tracks. | On main (PRs #32, #35); join added by PR #38 |
 | `data/raw/<source>/<YYYY-MM-DD>/` | Not the path PR #21 uses. Raw downloads are not committed. | Provisional |
-| `data/derived/services/` | The connector writes `{prefix}_services.jsonl`, `{prefix}_legal_links.jsonl`, `{prefix}_services.ttl`, and `{prefix}_services.manifest.json`. The committed manifest is `fdk_services.manifest.json`. The generated JSONL and N-Triples are not in git. | On main (merged PR #21) |
+| `data/derived/services/` | The connector writes `{prefix}_services.jsonl`, `{prefix}_legal_links.jsonl`, `{prefix}_services.ttl`, and `{prefix}_services.manifest.json`. The committed manifest is `fdk_services.manifest.json`. The generated JSONL and N-Triples are not in git. The lab scripts write `service_law_links_asserted.jsonl` and `service_regulation_context.jsonl` to a folder the caller names; neither is committed. | On main (merged PR #21) |
 | `data/manifests/<source>.json` | Not created. Checksums live in the derived-services manifest. | Draft path, unused |
 | `data/curated/` | Not in the repository. | Provisional |
 | `data/derived/<layer>/` for budget, KOSTRA, SSB | No connector emits these. | Provisional |
-| `docs/contract/` | This file. Issues stay on GitHub. | This PR |
+| `docs/contract/` | This file. Issues stay on GitHub. | On main |
 | `docs/notes/project-knowledge-base.md` | Reference notes from PR #24. Not a second contract. | On main; not edited here |
 
 Files over 5 MB and anything with personal data stay out of git.
@@ -123,13 +119,13 @@ Files over 5 MB and anything with personal data stay out of git.
 
 Ids are stable strings. Never renumber. Never derive an id from a title.
 
-Rows marked **emitted** were read from the code named in the source column. Rows marked **provisional** have no emitter in main, PR #21, or PR #26.
+Rows marked **emitted** were read from the code named in the source column. Rows marked **provisional** have no emitter on main.
 
 | Entity | ID form the code emits, or the proposed form | Source | Example |
 | --- | --- | --- | --- |
-| Law (lov) | **Emitted.** Node id `law:{lov_id}` with `lov_id` = `YYYY-MM-DD-N`. Canonical ELI on the node. | main `parser.py`, schema 1.2.0 | `law:2011-06-24-30`, `https://lovdata.no/eli/lov/2011/06/24/30` |
-| Regulation (forskrift) | **Emitted by PR #26, not merged.** Node id `forskrift:{lov_id}`, `type: forskrift`, `lov_id` = `YYYY-MM-DD-N`, optional `dokid` from Lovdata `dd.dokid`. ELI `https://lovdata.no/eli/forskrift/YYYY/MM/DD/N`. A `sf-YYYYMMDD-N` filename is only a hint that the document is a forskrift. It is not stored as the id. Child chapter/section ids keep the bare `lov_id` segment; `law_id` points at `forskrift:{lov_id}`. | PR #26 `parse_law_html`, schema 1.3.0, `validate.py`; test asserts `id` starts with `forskrift:` | ELI `https://lovdata.no/eli/forskrift/2011/12/16/1256` with node id `forskrift:2011-12-16-1256` |
-| Regulation id prefix `forskrift:` | **Emitted by PR #26.** Canonical forskrift document prefix (draft form). No collision remap: statutes stay `law:{lov_id}`, regulations stay `forskrift:{lov_id}`. Schema pattern `^forskrift:[^:]+$`. | PR #26 `schema.yaml`, `validate.py`, `build_corpus_graph.py` | `forskrift:2011-12-16-1256` |
+| Law (lov) | **Emitted.** Node id `law:{lov_id}` with `lov_id` = `YYYY-MM-DD-N`. Canonical ELI on the node. A statute Lovdata writes without a number (`LOV-1814-05-17`, 25 current laws) is emitted with number `0`: node `law:1814-05-17-0`. The public-service connector writes `law:1814-05-17` for the same law; issue #36 tracks which form is canonical. `ogl_ontology.ids.law_graph_id` returns the graph's form. | main `parser.py` (`_format_lov_id`), schema 1.3.0 | `law:2011-06-24-30`, `https://lovdata.no/eli/lov/2011/06/24/30` |
+| Regulation (forskrift) | **Emitted.** Node id `forskrift:{lov_id}`, `type: forskrift`, `lov_id` = `YYYY-MM-DD-N`, optional `dokid` from Lovdata `dd.dokid`. ELI `https://lovdata.no/eli/forskrift/YYYY/MM/DD/N`. The document header decides whether a document is a statute or a regulation; a `sf-YYYYMMDD-N` filename is used only when the header says nothing, and it is not stored as the id. `validate.py` rejects a `forskrift` node with a `/eli/lov/` ELI and the reverse. Child chapter/section ids keep the bare `lov_id` segment; `law_id` points at `forskrift:{lov_id}`. Two regulations share a date-number with a current law (`1947-04-26-1`, `2008-01-11-2`); a pack test checks that their child ids do not clash. | main `parse_law_html`, schema 1.3.0, `validate.py` | ELI `https://lovdata.no/eli/forskrift/2011/12/16/1256` with node id `forskrift:2011-12-16-1256` |
+| Regulation id prefix `forskrift:` | **Emitted.** Statutes are `law:{lov_id}`, regulations are `forskrift:{lov_id}`. No collision remap. Schema pattern `^forskrift:[^:]+$`. | main `schema.yaml`, `validate.py`, `benchmarks/build_corpus_graph.py` | `forskrift:2011-12-16-1256` |
 | Chapter | **Emitted.** NLOD markup uses `chapter:{lov_id}:{element_id}` from the chapter element's id. The legacy parser has no element id: it uses `chapter:{lov_id}:{number}` from the heading, or `chapter:{lov_id}:0` when a section appears before any chapter. | main `parser.py` (NLOD path and legacy path at the `chapter:{lov_id}:{number}` / `:0` fallbacks), HOL fixture | `chapter:2011-06-24-30:kapittel-1` |
 | Section (paragraf) | **Emitted.** `section:{lov_id}:{html_id}` from the article id. The `number` field is separate (`1-1`). Do not invent section ids; look them up. Schema `id_conventions` writes `section:{law_id}:{number}`; that `{number}` token is not the `number` field. | main `_article_section_id`, HOL fixture | `section:2011-06-24-30:kapittel-1-paragraf-1` (number `1-1`) |
 | Ledd | **Emitted.** `paragraph:{section_id}:{ordinal}`. `kind` is `ledd`, or `ledd:{label}` / a list kind when the block is a list item. | main parser, HOL fixture | `paragraph:section:2011-06-24-30:kapittel-1-paragraf-1:1` |
@@ -137,19 +133,28 @@ Rows marked **emitted** were read from the code named in the source column. Rows
 | Unresolved legal target | **Emitted.** A `reference` node `reference:{slug(citation)}`, with `resolved: false`, plus `href`, `target_law`, `target_section` when the citation has them. There is no `legalref:` prefix. The slug is taken from the citation string. A citation can be a short name (`Helsepersonelloven`). That is the reference id, not a document id minted from the law's title field. | main `get_or_create_reference` | `reference:ss-12-7` for href `lov/2011-06-24-30/§12-7` |
 | Law-graph edge | **Emitted.** `edge:{TYPE}:{from}:{to}:{ordinal}`. | main `GraphBuilder.add_edge` | `edge:CONTAINS:law:2011-06-24-30:chapter:2011-06-24-30:kapittel-1:1` |
 | Public service | **Provisional record id, emitted by PR #21.** `service:{source}:{local}`. The published URI stays on `uri` and is the authoritative source key. `local` is `dct:identifier` when that value is not itself a URL, otherwise the last path segment. Host map: `platform.altinn.no` → `altinn`, `data.brreg.no` → `brreg`, otherwise the profile key (`fdk`, `ptv`). The connector comment says this id is provisional until this contract exists. This contract records the emitted form and leaves it provisional. | PR #21 `service_id` | `service:altinn:ssb-vedtak` for `https://platform.altinn.no/resourceRegistry/ssb-vedtak`; `service:brreg:103` |
-| Service legal link | **Emitted by PR #21.** `link:` plus the first 20 hex characters of sha256(service id, target URL, pattern, rule URI, legal-resource URI). `type` is `service_legal_link`, not `HAR_LOVHJEMMEL`. | PR #21 `legal_link_id` | `link:` + 20 hex digits (25 characters) |
+| Service legal link | **Emitted.** `link:` plus the first 20 hex characters of sha256(service id, target URL, pattern, rule URI, legal-resource URI). `type` is `service_legal_link`. This is the connector's record of what the catalogue states; the resolved `HAR_LOVHJEMMEL` record below is derived from it. | PR #21 `legal_link_id` | `link:` + 20 hex digits (25 characters) |
+| Resolved service-to-law link | **Emitted.** `link:` plus the first 20 hex characters of sha256(`HAR_LOVHJEMMEL`, newline, source link id). One per `service_legal_link`. | main `ogl_ontology.links.asserted.link_id` | `link:` + 20 hex digits |
+| Shared-basis context record | **Emitted by PR #38. Provisional.** `link:` plus the first 20 hex characters of sha256(`DELER_LOVHJEMMEL`, newline, resolved link id, newline, regulation id). It shares the `link:` prefix with the two rows above; the `type` field tells them apart. | `ogl_ontology.links.chain.context_id` | `link:` + 20 hex digits |
 | Organisation | **Emitted as a field on the service, not as its own node.** `competent_authority[].uri` is the source URI. `id` is the 9-digit orgnr when the URI matches `/organizations/(\d{9})$`, with `id_scheme: no-orgnr`. | PR #21 `fdk.py`, test fixture | `974760673`, `https://organization-catalogue.fellesdatakatalog.digdir.no/organizations/974760673` |
-| State budget line, hierarchy, KOSTRA line, KOSTRA function, SSB table / variable / value, region, cross-layer `link:{type}:{from}:{to}` | No emitter. | Draft only | Provisional. Do not treat the draft examples as output. |
+| State budget line, KOSTRA concept, region | **Provisional. Builders on main, no emitter.** `ogl_ontology.ids` has `budget_id` (`budget:state:{year}:{kapittel}[:{post}]`), `kostra_id` (`kostra:{funksjon\|art}:{code}`) and `region_id` (`region:{klass}:{code}@{valid_from}`, from issue #5). No connector writes these ids. The budget and KOSTRA forms are a proposal awaiting the owner. | main `ogl_ontology.ids.builders` | `budget:state:2025:0571:60`, `kostra:funksjon:202`, `region:131:0301@2024-01-01` |
+| Budget hierarchy, KOSTRA line, SSB table / variable / value, cross-layer `link:{type}:{from}:{to}` | No builder and no emitter. | Draft only | Provisional. Do not treat the draft examples as output. |
 
-**ELI on the law graph.** main normalises any header ELI to `https://lovdata.no/eli/…`. The HOL fixture header is `/eli/lov/2011/06/24/30`; the node `eli` is `https://lovdata.no/eli/lov/2011/06/24/30`. `validate.py` rejects a relative ELI. PR #2 is merged, so consumers of main read the canonical form only. PR #26 does the same for forskrift (`https://lovdata.no/eli/forskrift/…`) and its SHACL shapes reject a relative or dokument-URL ELI.
+**ELI on the law graph.** main normalises any header ELI to `https://lovdata.no/eli/…`. The HOL fixture header is `/eli/lov/2011/06/24/30`; the node `eli` is `https://lovdata.no/eli/lov/2011/06/24/30`. `validate.py` rejects a relative ELI. Consumers of main read the canonical form only. The same holds for forskrift (`https://lovdata.no/eli/forskrift/…`), and the SHACL shapes reject a relative or dokument-URL ELI.
 
-**ELI on a service legal link (merged PR #21).** `parse_lovdata_url` does not rewrite a date into an ELI. For a law, `target_eli` is the ELI stored in the pinned current-laws pack, or null when the law is not in that pack. The connector comment says Lovdata ELIs are not a fixed rewrite of the law id. A forskrift URL does not get a `target_eli`. The original URL is `target_url`. A `§` fragment is `section_raw`. `granularity` is `section`, `law`, `regulation`, or `unparsed`. There is no `source_ref` and no `target_granularity`. `law_graph_id` is `law:{doc_id}` for laws only. The connector does not look the section up in the law graph.
+**ELI from a law id.** `ogl_ontology.ids.canonical_eli` computes the ELI from the date-number: the number is padded to two digits (`1884-06-14-3` → `…/1884/06/14/03`) and a law with no number gets `0`. The rule reproduces all 752 ELIs stated in the current-laws pack, and QA found no regulation header that contradicts it. `resolve_legal_ref` returns the pack's stated ELI when there is one (`eli_source: pack`), otherwise the computed one (`eli_source: rule`).
+
+**ELI on a service legal link (merged PR #21).** `parse_lovdata_url` does not rewrite a date into an ELI. For a law, `target_eli` is the ELI stored in the pinned current-laws pack, or null when the law is not in that pack. The connector comment says Lovdata ELIs are not a fixed rewrite of the law id. A forskrift URL does not get a `target_eli`. The original URL is `target_url`. A `§` fragment is `section_raw`. `granularity` is `section`, `law`, `regulation`, or `unparsed`. There is no `source_ref` and no `target_granularity`. `law_graph_id` is `law:{doc_id}` for laws only, which is not the graph's node id for the 25 laws without a number (issue #36). The connector does not look the section up in the law graph; `ogl_ontology.links` does (section 4).
 
 `target_in_current_law` is `parsed.in_current_laws`: true or false for a law, null for a regulation or an unparsed URL. false means the law is not in the pinned current-laws pack (missing or repealed).
 
 ## 3. File formats
 
-**Law graph (emitted on main).** `{ "meta", "nodes", "edges" }`. `meta` requires `schema_version`, `source`, `agent`. On main, `schema_version` is `1.2.0`. PR #26 sets `1.3.0` and adds node type `forskrift`. The draft's "schema 1.1.0" is not what either tree emits.
+**Law graph (emitted on main).** `{ "meta", "nodes", "edges" }`. `meta` requires `schema_version`, `source`, `agent`. On main, `schema_version` is `1.3.0`, which added node type `forskrift`. The draft's "schema 1.1.0" is not what main emits.
+
+**Regulations export (on main).** `python -m law_graph_agent.export_regulations` writes `regulations.jsonl` (one forskrift node per line), `based_on.jsonl` (one `basedOn` edge per line, with `from_id`, `href`, `section`, `target_eli`, `resolved_node_id`, `resolution_status`) and `manifest.json` (pack sha256s, licence). None is committed. `target_eli` in `based_on.jsonl` is not a canonical ELI (the number is unpadded and the section is appended); consumers read `href`.
+
+**Resolved and context links (on main, and PR #38).** JSON Lines written by the lab scripts in `core/ontology/lab/`: `service_law_links_asserted.jsonl` (`HAR_LOVHJEMMEL`, one per input link, input order) and `service_regulation_context.jsonl` (`DELER_LOVHJEMMEL`). Keys inside each object are sorted. Field lists are in section 4.
 
 **Service records (PR #21).** JSON Lines, UTF-8, one record per line. Keys inside each object are sorted. Lines follow sorted subject-URI order, not sorted `id`. The file named `{prefix}_services.ttl` is N-Triples, not Turtle.
 
@@ -159,11 +164,11 @@ Rows marked **emitted** were read from the code named in the source column. Rows
 
 **Numbers.** No DFØ connector exists. The draft rule (NOK with `.` in JSON; DFØ CSV is ISO-8859-1, `;`-separated, `,` decimals) stays provisional.
 
-**Graph store.** main writes JSON. There is no PostgreSQL or Oxigraph package in the repository. [`docs/architecture.md`](../architecture.md) plans PostgreSQL 17 as a bitemporal store and Oxigraph as the RDF projection, and says the benchmark scripts are not in the repo yet. PR #26 (not merged) adds that benchmark and keeps the same store choice. Until that store is in the repository, JSON remains the artifact the code produces. The Claude track does not treat a planned database as the source of truth.
+**Graph store.** main writes JSON. There is no PostgreSQL or Oxigraph package in the repository. [`docs/architecture.md`](../architecture.md) plans PostgreSQL 17 as a bitemporal store and Oxigraph as the RDF projection, and says the corpus benchmark is pending. The benchmark scripts are on main under `core/agents/law_graph_agent/benchmarks/`; no corpus results are committed (issue #37). Until that store is in the repository, JSON remains the artifact the code produces. The Claude track does not treat a planned database as the source of truth.
 
 ## 4. Cross-layer link types
 
-Vedlegg A of the proposal defines the legal relations the law graph already emits: `HJEMLER`, `HENVISER_TIL`, `TOLKER`, `FORARBEIDER_TIL`, `IMPLEMENTERER`, `ENDRER`, `OPPHEVER`, plus `CONTAINS`. Those edges have optional `evidence`. They do not carry `method`, `confidence`, or `review_status`. They are structure from the text, not suggested links. Directions on main (schema 1.2.0):
+Vedlegg A of the proposal defines the legal relations the law graph already emits: `HJEMLER`, `HENVISER_TIL`, `TOLKER`, `FORARBEIDER_TIL`, `IMPLEMENTERER`, `ENDRER`, `OPPHEVER`, plus `CONTAINS`. Those edges have optional `evidence`. They do not carry `method`, `confidence`, or `review_status`. They are structure from the text, not suggested links. Directions on main (schema 1.3.0):
 
 | Edge | From | To |
 | --- | --- | --- |
@@ -176,11 +181,47 @@ Vedlegg A of the proposal defines the legal relations the law graph already emit
 | `ENDRER` | law, section | law, section, reference |
 | `OPPHEVER` | law, section | law, section, reference |
 
-PR #26 allows a forskrift node as an endpoint of the same relations. It does not change those type names. That change is not on main.
+A forskrift node is an allowed endpoint of the same relations. A regulation's `basedOn` header becomes `HJEMLER` edges from the forskrift to the law, section or reference it names.
 
-Proposed cross-layer types (`HAR_LOVHJEMMEL`, `FINANSIERES_AV`, `OVERFOERES_TIL`, `MAALES_AV`, `GJELDER_GRUPPE`, `I_REGION`, `TILHOERER_NIVAA`) are **not emitted**. `core/ontology/` exists as a stub README and does not contain them. They do not change the law-graph schema without builder agreement.
+Cross-layer types. Two are emitted, both by `ogl_ontology.links`; neither changes the law-graph schema.
 
-What PR #21 emits instead, for legal links the catalogue states:
+| Type | Status | Emitter |
+| --- | --- | --- |
+| `HAR_LOVHJEMMEL`, `link_class: asserted` | **Emitted on main.** A service rests on a law, section or regulation, as the catalogue states it. | `ogl_ontology.links.asserted` (PR #35) |
+| `HAR_LOVHJEMMEL`, suggested | Not emitted. Would carry `method`, `confidence`, `evidence`, `review_status` (issue #8). | None |
+| `DELER_LOVHJEMMEL`, `link_class: context` | **Emitted by PR #38. Provisional name.** A service and a regulation name the same law. | `ogl_ontology.links.chain` |
+| `FINANSIERES_AV`, `OVERFOERES_TIL`, `MAALES_AV`, `GJELDER_GRUPPE`, `I_REGION`, `TILHOERER_NIVAA` | Proposed. Not emitted. | None |
+
+**`HAR_LOVHJEMMEL`, asserted.** One record per `service_legal_link`, in input order. No input link is edited or dropped.
+
+| Field | Value |
+| --- | --- |
+| `id` | `link:` plus 20 hex characters (section 2) |
+| `type`, `link_class`, `method` | `HAR_LOVHJEMMEL`, `asserted`, `source_asserted` |
+| `confidence`, `review_status` | null. An asserted link has no score |
+| `from`, `service_uri` | the service record id and the URI the catalogue published |
+| `to` | the law-graph node the link points at: a section id, a `law:` id, a `forskrift:` id, or null |
+| `to_document` | the `law:` or `forskrift:` id of the document, or null |
+| `target_url` | the URL the source states, unchanged |
+| `target_eli`, `target_eli_source` | the ELI, and `pack` or `rule` (section 2) |
+| `target_granularity` | `section`, `law`, `forskrift`, or null |
+| `target_status` | `current`, `not_in_current_pack`, `unverified` (a regulation, not checked against the regulations pack), or `unresolved` (not a Lovdata document). Never `repealed` |
+| `section_number`, `section_raw` | the section number in the law graph's compact form, and the text after `§` as written |
+| `resolution_notes` | why a link stopped short: `bare_section_sign_in_source`, `section_not_found_in_law_graph`, `section_number_ambiguous_in_law_graph`, `law_not_in_current_pack`, and others |
+| `source_link_id`, `source_pattern`, `source_predicate`, `provenance` | copied from the `service_legal_link` |
+
+A section id in `to` is looked up in the law graph by law and section number. It is never built from the number.
+
+**`DELER_LOVHJEMMEL` (provisional).** The name is the Claude track's proposal in PR #38. It is not in the proposal's Vedlegg A or in the draft contract, and the owner decides whether it stays.
+
+- **Meaning.** A service rests on a law or section (an asserted `HAR_LOVHJEMMEL` link), and a regulation is issued under a law or section (a `basedOn` edge). When both name the same law, one record is written per service link and regulation.
+- **It is context, never a legal basis.** A record says the service and the regulation share a legal basis. It does not say the regulation governs the service. It is never written as `HAR_LOVHJEMMEL`, asserted or suggested, and it is kept in its own file.
+- **`match`.** `section` when the regulation is based on the very section the service link names; `law` when it is the same law, another section or none. Most records are `law` matches, and a large law has many regulations that have nothing to do with a given service.
+- **Join key.** The law id and section number each source wrote, read with `ogl_ontology.ids` from the service link's `target_url` and the edge's `href`. Nothing is matched on titles or text. Regulation-to-regulation `basedOn` edges are not followed.
+- **Id.** `link:` plus 20 hex characters (section 2). It shares the `link:` prefix with service legal links and asserted links; read `type` to tell them apart.
+- **Fields.** `id`, `type`, `link_class` (`context`), `method` (`shared_legal_basis`), `confidence` and `review_status` (null), `match`, `service_id`, `service_uri`, `service_link_id`, `service_target`, `service_target_status`, `law`, `lov_id`, `section_number`, `regulation_id`, `regulation_eli`, `regulation_title`, `regulation_in_pack`, `based_on_edges`.
+
+**`service_legal_link`.** What the connector (PR #21) emits for legal links the catalogue states. `HAR_LOVHJEMMEL` records are derived from these:
 
 | Field | Value |
 | --- | --- |
@@ -201,7 +242,7 @@ What PR #21 emits instead, for legal links the catalogue states:
 | `asserted_by` | `source` |
 | `provenance` | the same provenance object as the service |
 
-The connector copies source facts only. It does not infer, suggest, or fill gaps. A suggested lovhjemmel, if a later branch adds one, is a different record and must carry `method`, `confidence` (0–1), `evidence`, and `review_status` (`unreviewed`, `accepted`, `rejected`). Suggested links are never presented as facts.
+The connector copies source facts only. It does not infer, suggest, or fill gaps. A suggested lovhjemmel, when a later branch adds one, is a different record and must carry `method`, `confidence` (0–1), `evidence`, and `review_status` (`unreviewed`, `accepted`, `rejected`). Suggested links are never presented as facts.
 
 ## 5. Provenance and validity
 
@@ -224,7 +265,7 @@ The draft's single flat object is not what the code writes. Record the shape bel
 
 `validate` requires `source`, `source_url`, `source_uri`, `retrieved_at`, and `query_sha256`. The key is `licence`, not `license`. There is no `source_ref`, `source_sha256`, `valid_from`, `valid_to`, or `valid_from_raw` on these records. The snapshot checksum of a generated file is `outputs.<name>.sha256` on the manifest. The JSON above is what main emits for FDK (`CC0-1.0`, `licence_verified` false). PTV emits the same licence string and the same `licence_verified` false. Section 6 records that. An unknown source leaves `licence` null rather than guessing.
 
-**Law and forskrift nodes.** Top-level fields, not a provenance object. `valid_from` and `valid_to` are null or `YYYY-MM-DD`. `date_in_force_raw` keeps the header text verbatim (the draft's `valid_from_raw` name is not used). A multi-date or prose header, including "Kongen bestemmer", leaves `valid_from` null. Those dates are not copied onto sections or edges. HOL fixture: `date_in_force_raw` is `2012-01-01, 2012-07-01, 2014-04-01, 2016-01-01`, and `valid_from` is null. `meta.input_sha256` is the hash of the input document. There is no transaction-time column in schema 1.2.0.
+**Law and forskrift nodes.** Top-level fields, not a provenance object. `valid_from` and `valid_to` are null or `YYYY-MM-DD`. `date_in_force_raw` keeps the header text verbatim (the draft's `valid_from_raw` name is not used). A multi-date or prose header, including "Kongen bestemmer", leaves `valid_from` null. Those dates are not copied onto sections or edges. HOL fixture: `date_in_force_raw` is `2012-01-01, 2012-07-01, 2014-04-01, 2016-01-01`, and `valid_from` is null. `meta.input_sha256` is the hash of the input document. There is no transaction-time column in schema 1.3.0.
 
 Dates come only from the source and are never guessed. Unknown stays null.
 
@@ -277,11 +318,11 @@ PR #21's `vocab.py` uses these IRIs. JSON and N-Triples are what the connector w
 
 | Topic | Notes file | What the code does |
 | --- | --- | --- |
-| Graph store | Says PostgreSQL 17 is the store on main, preliminary pending a benchmark rerun. | main emits JSON. No PostgreSQL or Oxigraph code is in the repository. `docs/architecture.md` plans that store and says the benchmark scripts are not in the repo. PR #26 (not merged) contains the benchmark. |
-| SHACL in CI | Says pyshacl is the CI and publication gate. | main CI runs pytest and the in-parser `schema.yaml` validator. The pyshacl gate is on PR #26, not on main. |
+| Graph store | Says PostgreSQL 17 is the store on main, preliminary pending a benchmark rerun. | main emits JSON. No PostgreSQL or Oxigraph store is in the repository. The benchmark scripts are on main; no corpus results are committed, and `docs/architecture.md` says the corpus benchmark is pending (issue #37). |
+| SHACL in CI | Says pyshacl is the CI and publication gate. | The law-graph SHACL shapes and `shacl_validate.py` are on main and exercised by `core/agents/law_graph_agent/tests/test_shacl_gate.py` in CI. The in-parser `schema.yaml` validator still runs on every parse. No SHACL shapes exist for cross-layer links (issue #19). |
 | LLM | Says an LLM is used only for hard cases. | `law_graph_agent` does not call a model. It is structure-only. A residual LLM is a plan in `docs/architecture.md`, and vLLM is listed there as not yet exercised. |
-| Suggested lovhjemler | The architecture note, which the notes point at, proposes suggesting lovhjemler for unlinked services. | PR #21 emits only links the source asserts (`asserted_by: source`). Suggested links are not written. |
-| Transaction time | Says the temporal model on main is dual-track, transaction time and valid time. | Schema 1.2.0 has `valid_from`, `valid_to`, and `date_in_force_raw` on the document node. It has no transaction-time field. |
+| Suggested lovhjemler | The architecture note, which the notes point at, proposes suggesting lovhjemler for unlinked services. | Only links the source asserts are emitted: `service_legal_link` (`asserted_by: source`) and the `HAR_LOVHJEMMEL` records resolved from them (`link_class: asserted`). Suggested links are not written. |
+| Transaction time | Says the temporal model on main is dual-track, transaction time and valid time. | Schema 1.3.0 has `valid_from`, `valid_to`, and `date_in_force_raw` on the document node. It has no transaction-time field. |
 | Akoma Ntoso | The charter summary says the graph is built to ELI and Akoma Ntoso. | The parser emits canonical Lovdata ELI URLs and JSON. It does not emit Akoma Ntoso. |
 | Charter PDF | Same rule: the owner's proposal to Digdir, not a Digdir publication. | No disagreement. |
 
@@ -289,20 +330,20 @@ PR #21's `vocab.py` uses these IRIs. JSON and N-Triples are what the connector w
 
 Each item is a place the draft and the code disagree. The text above is what the code does.
 
-1. **PR #2 has merged.** The draft says the builder track is on PR #2, branch `cursor/phase1-law-graph-agent-f3d1`. The PR #2 merge is `408e2be`. `8d8e547` is the later merge of PR #24. Schema on main is **1.2.0**, not 1.1.0. PR #26, unmerged, is **1.3.0**.
+1. **PR #2 has merged.** The draft says the builder track is on PR #2, branch `cursor/phase1-law-graph-agent-f3d1`. The PR #2 merge is `408e2be`. `8d8e547` is the later merge of PR #24. Schema on main is **1.3.0** since PR #34 merged, not 1.1.0.
 2. **Relative ELI is no longer accepted.** The draft says that at PR #2 round 6 (`36eb6bc`) law nodes still carry `/eli/lov/…` and that consumers must accept both forms until PR #2 lands. main normalises to `https://lovdata.no/eli/…` and `validate.py` rejects a relative ELI. The HOL fixture confirms this.
-3. **Forskrift node id is `forskrift:{lov_id}` (draft form).** An earlier PR #26 head briefly used `law:{lov_id}` with `type: forskrift` and a corpus collision remap. The current PR #26 head emits `forskrift:{lov_id}`, optional `dokid` from `dd.dokid`, and drops the remap. `sf-…` remains a detection hint, not the id.
+3. **Forskrift node id is `forskrift:{lov_id}` (draft form).** An earlier PR #26 head briefly used `law:{lov_id}` with `type: forskrift` and a corpus collision remap. main (PR #34) emits `forskrift:{lov_id}`, optional `dokid` from `dd.dokid`, and has no remap. `sf-…` remains a detection hint, not the id.
 4. **Forskrift ELI agrees with the draft.** `https://lovdata.no/eli/forskrift/YYYY/MM/DD/N`. Listed here so the id change in item 3 is not read as an ELI change.
 5. **The draft's identifier table omits chapter, condition, reference, and edge ids.** main emits all four. Forms and examples are in section 2.
 6. **Section ids match the draft's example** (`section:2011-06-24-30:kapittel-1-paragraf-1`, number `1-1`). The schema string `section:{law_id}:{number}` does not mean the `number` field. The emitted segment is the HTML id.
 7. **Unresolved targets are `reference:{slug}`, not `legalref:{normalised citation}`.** The slug can come from citation text that is a short name. Document and section ids are still not derived from titles.
 8. **Service record id is `service:{source}:{local}`, not the service URI.** The URI is kept on `uri`. The form is provisional. The draft example `https://platform.altinn.no/resourceRegistry/app_nfk_helse-omsorg` was not in the PR #21 fixtures. The fixture URI checked here is `…/resourceRegistry/ssb-vedtak` → `service:altinn:ssb-vedtak`.
-9. **Service legal-link ids are a 20-hex sha256 under `link:`, and the type is `service_legal_link`.** The draft's `link:{type}:{from}:{to}` and the names `HAR_LOVHJEMMEL`, `FINANSIERES_AV`, `OVERFOERES_TIL`, `MAALES_AV`, `GJELDER_GRUPPE`, `I_REGION`, and `TILHOERER_NIVAA` are not emitted.
+9. **Service legal-link ids are a 20-hex sha256 under `link:`, and the type is `service_legal_link`.** The draft's `link:{type}:{from}:{to}` and the names `HAR_LOVHJEMMEL`, `FINANSIERES_AV`, `OVERFOERES_TIL`, `MAALES_AV`, `GJELDER_GRUPPE`, `I_REGION`, and `TILHOERER_NIVAA` are not emitted by the connector. Since PR #35, `ogl_ontology.links` emits `HAR_LOVHJEMMEL` for asserted links as a separate record with a hashed `link:` id (section 4); the other names are still not emitted.
 10. **The connector does not normalise every Lovdata URL to a computed ELI, does not store `source_ref`, and does not set `target_granularity`.** It looks up `target_eli` from the current-laws pack for laws, keeps `target_url` and `section_raw`, and sets `granularity`. Regulations get no `target_eli`. Section anchors are not resolved to law-graph section ids.
 11. **Provenance is nested, and the spelling is `licence`.** Required keys are `source`, `source_url`, `source_uri`, `retrieved_at`, `query_sha256`. Also stored: `licence`, `licence_verified`, `attribution`. The draft's flat `license`, `source_ref`, `source_sha256`, `valid_from`, `valid_to`, and `valid_from_raw` on every node, edge, and link are not emitted. Law nodes use `date_in_force_raw`, not `valid_from_raw`, and only on the document node.
 12. **Catalogue licence emitted is `CC0-1.0`, not the draft's NLOD 2.0 or CC BY 4.0.** The draft example is `"license": "NLOD 2.0"`, and it treats FDK as NLOD 2.0 and PTV as CC BY 4.0. Main emits `CC0-1.0` for both, with `licence_verified` false until Digdir and DVV confirm in writing. Section 6 has the pages and the file locations.
 13. **Manifest path and fields.** The draft says `data/manifests/<source>.json`. PR #21 writes `data/derived/services/{prefix}_services.manifest.json`, including `shacl_shapes_sha256` and `cpsv_ap_no_version` on the FDK run.
-14. **Connector package.** The draft lists `core/connectors/fdk_services/` and separate Altinn, DFØ, SSB, and Stortinget packages. The code is `core/connectors/public_services/` with FDK and Finland PTV, on main since PR #21 merged. PTV is not in the draft's source list. `core/ontology/` has a stub README and no shapes.
+14. **Connector package.** The draft lists `core/connectors/fdk_services/` and separate Altinn, DFØ, SSB, and Stortinget packages. The code is `core/connectors/public_services/` with FDK and Finland PTV, on main since PR #21 merged. PTV is not in the draft's source list. `core/ontology/` holds the `ogl_ontology` package (ids and links) and no SHACL shapes.
 15. **JSONL lines are not sorted by `id`.** Keys inside each object are sorted. Line order follows the subject URI.
 16. **The `.ttl` file is N-Triples.** The draft asks for Turtle.
 17. **Organisation.** The URI pattern in the draft matches the fixture host. The connector does not emit an organisation node. The checked orgnr is `974760673`, not the draft's `922092648`.

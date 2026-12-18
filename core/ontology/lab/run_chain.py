@@ -1,6 +1,7 @@
 """Join services, laws and regulations on real data and print metrics (issue #23).
 
-    python -m law_graph_agent.export_regulations --out-dir REG
+    python -m law_graph_agent.export_regulations --laws gjeldende-lover.tar.bz2 \
+      --forskrifter gjeldende-sentrale-forskrifter.tar.bz2 --out-dir REG
     ogl-public-services fdk --out OUT
     python core/ontology/lab/run_asserted.py OUT/fdk_legal_links.jsonl LAWS_PACK.tar.bz2 OUT
     python core/ontology/lab/run_chain.py OUT/service_law_links_asserted.jsonl REG OUT

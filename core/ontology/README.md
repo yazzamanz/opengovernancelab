@@ -53,6 +53,7 @@ python core/ontology/lab/run_asserted.py OUT/fdk_legal_links.jsonl gjeldende-lov
 - The join key is the law id and section number each source wrote. Nothing is matched on titles or text. A law that is not in the current-laws pack still joins, because both sides name it.
 
 ```bash
-python -m law_graph_agent.export_regulations --out-dir REG
+python -m law_graph_agent.export_regulations --laws gjeldende-lover.tar.bz2 \
+  --forskrifter gjeldende-sentrale-forskrifter.tar.bz2 --out-dir REG
 python core/ontology/lab/run_chain.py OUT/service_law_links_asserted.jsonl REG OUT
 ```
