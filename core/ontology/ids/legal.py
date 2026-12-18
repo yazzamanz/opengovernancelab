@@ -37,8 +37,9 @@ _DOC_RE = re.compile(
 _DOKID_RE = re.compile(
     r"^(?P<kind>LOV|FOR)-(?P<id>\d{4}-\d{2}-\d{2}(?:-\d+)?)(?![\d-])(?P<rest>.*)$", re.IGNORECASE
 )
-# Law-graph node id: law:2011-06-24-30. The node type (lov or forskrift) is not in the id.
-_NODE_RE = re.compile(r"^law:(?P<id>\d{4}-\d{2}-\d{2}(?:-\d+)?)$")
+# Law-graph node ids: law:2011-06-24-30 for a law, forskrift:2011-12-16-1256 for a regulation.
+_NODE_RE = re.compile(r"^(?P<prefix>law|forskrift):(?P<id>\d{4}-\d{2}-\d{2}(?:-\d+)?)$")
+_NODE_PREFIX = {"lov": "law", "forskrift": "forskrift"}
 _BARE_RE = re.compile(r"^(?P<id>\d{4}-\d{2}-\d{2}(?:-\d+)?)$")
 
 _MONTHS = {
@@ -117,7 +118,8 @@ def parse_document_ref(value: str) -> dict[str, str | None] | None:
             kind = "lov" if match["kind"].upper() == "LOV" else "forskrift"
             return _hit(kind, normalise_lov_id(match["id"]), "dokid", match["rest"])
         if match := _NODE_RE.match(text):
-            return _hit(None, normalise_lov_id(match["id"]), "law_graph_id", "")
+            kind = "lov" if match["prefix"] == "law" else "forskrift"
+            return _hit(kind, normalise_lov_id(match["id"]), "law_graph_id", "")
         if match := _BARE_RE.match(text):
             return _hit(None, normalise_lov_id(match["id"]), "lov_id", "")
         if (match := _CITATION_RE.search(text)) and match["month"].lower() in _MONTHS:
@@ -141,9 +143,15 @@ def lov_id_from_any(value: str) -> str | None:
     return parsed["lov_id"] if parsed else None
 
 
-def law_graph_id(lov_id: str) -> str:
-    """Law-graph node id ``law:{lov_id}``. Laws and regulations share this form."""
-    return f"law:{normalise_lov_id(lov_id)}"
+def law_graph_id(lov_id: str, kind: str = "lov") -> str:
+    """Law-graph node id: ``law:{lov_id}`` for a law, ``forskrift:{lov_id}`` for a regulation.
+
+    The two prefixes keep a regulation apart from a law with the same
+    date-number; two such pairs exist in the current packs.
+    """
+    if kind not in KINDS:
+        raise InvalidLegalId(f"kind must be one of {KINDS}: {kind!r}")
+    return f"{_NODE_PREFIX[kind]}:{normalise_lov_id(lov_id)}"
 
 
 # § number as the law graph writes it: 19, 3a, 17aa, 3-2a, 2A-1.

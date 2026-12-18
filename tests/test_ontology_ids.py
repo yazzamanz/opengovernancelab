@@ -51,6 +51,9 @@ def test_lov_id_is_normalised_not_renumbered():
     assert ids.normalise_lov_id("1884-06-14-03") == "1884-06-14-3"
     assert ids.normalise_lov_id("1814-05-17-0") == "1814-05-17"
     assert ids.law_graph_id(HOL) == "law:2011-06-24-30"
+    assert ids.law_graph_id("2011-12-16-1256", "forskrift") == "forskrift:2011-12-16-1256"
+    with pytest.raises(ids.InvalidLegalId):
+        ids.law_graph_id(HOL, "rundskriv")
 
 
 @pytest.mark.parametrize("bad", ["", "helsepersonelloven", "2011-6-24-30", "2011-13-24-30", "2011-06-32-30"])
@@ -79,7 +82,7 @@ def test_bad_eli_and_kind_are_rejected():
         ("/eli/lov/2011/06/24/30", "eli", "lov"),
         (HOL_ELI + "/nob", "eli", "lov"),
         ("LOV-2011-06-24-30", "dokid", "lov"),
-        ("law:2011-06-24-30", "law_graph_id", None),
+        ("law:2011-06-24-30", "law_graph_id", "lov"),
         (HOL, "lov_id", None),
         ("lov 24. juni 2011 nr. 30 om kommunale helse- og omsorgstjenester", "citation", "lov"),
         ("Lov av 24 juni 2011 nr 30 § 3-1", "citation", "lov"),
@@ -187,14 +190,23 @@ def test_regulation_is_marked_unverified():
     got = resolve_legal_ref("https://lovdata.no/dokument/SF/forskrift/2011-12-16-1256/§3")
     assert (got["kind"], got["status"], got["granularity"]) == ("forskrift", "regulation_unverified", "section")
     assert got["in_current_laws"] is None and got["eli_source"] == "rule"
+    assert got["law_graph_id"] == "forskrift:2011-12-16-1256"
     assert resolve_legal_ref("FOR-2011-12-16-1256")["granularity"] == "regulation"
+    from_node = resolve_legal_ref("forskrift:2011-12-16-1256")
+    assert (from_node["kind"], from_node["form"]) == ("forskrift", "law_graph_id")
 
 
 def test_bare_id_is_a_law_only_when_the_pack_has_it():
     assert resolve_legal_ref(HOL)["kind"] == "lov"
-    unknown = resolve_legal_ref("law:2011-12-16-1256")
+    unknown = resolve_legal_ref("2011-12-16-1256")
     assert (unknown["kind"], unknown["eli"], unknown["status"]) == (None, None, "not_in_current_laws")
     assert unknown["lov_id"] == "2011-12-16-1256" and unknown["granularity"] == "unparsed"
+    assert unknown["law_graph_id"] is None  # the prefix depends on the kind, which is not known
+
+
+def test_law_node_id_names_a_law_even_outside_the_pack():
+    got = resolve_legal_ref("law:1970-01-16-1")
+    assert (got["kind"], got["status"], got["law_graph_id"]) == ("lov", "not_in_current_laws", "law:1970-01-16-1")
 
 
 def test_unparsed_reference_keeps_every_field_empty():

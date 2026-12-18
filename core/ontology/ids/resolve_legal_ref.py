@@ -74,7 +74,9 @@ def resolve_legal_ref(ref: str, laws: Mapping[str, str | None] | None = None) ->
     lov_id, kind = parsed["lov_id"], parsed["kind"]
     if kind is None:
         kind = "lov" if lov_id in laws else None
-    result.update(form=parsed["form"], kind=kind, lov_id=lov_id, law_graph_id=law_graph_id(lov_id))
+    result.update(form=parsed["form"], kind=kind, lov_id=lov_id)
+    if kind:
+        result["law_graph_id"] = law_graph_id(lov_id, kind)
 
     number, raw = section_number(parsed["rest"] or "")
     result.update(section_number=number, section_raw=raw)
@@ -93,8 +95,8 @@ def resolve_legal_ref(ref: str, laws: Mapping[str, str | None] | None = None) ->
         result["status"] = "regulation_unverified"
         result["granularity"] = "section" if number else "regulation"
     else:
-        # A date-number id that is not a current law: it may be a repealed law or
-        # a regulation. The id is kept; the kind and the ELI are left unknown.
+        # A bare date-number that is not a current law: it may be a repealed law or
+        # a regulation. The id is kept; the kind, node id and ELI are left unknown.
         result["status"] = "not_in_current_laws"
         result["granularity"] = "section" if number else "unparsed"
     return result
