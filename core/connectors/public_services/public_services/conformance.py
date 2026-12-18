@@ -42,6 +42,8 @@ SH = "http://www.w3.org/ns/shacl#"
 NO_SHAPES_NAME = "reference/CPSV-AP-NO_shacl_shapes_v1.ttl"
 NO_SHAPES_SHA256 = "4ea9b04099c73ecffe0adde1cb9a810c39ea97306641e12d8621a25efdfa9172"
 NO_SHAPES_VERSION = "1.2.000 (dct:modified 2026-05-05)"
+# Profile the pinned shapes were written for (adms:versionNotes "Tilpasset CPSV-AP-NO v.1.2.0").
+CPSV_AP_NO_VERSION = "1.2.0"
 NO_SHAPES_COMMIT = "d2c873467c2339bdf5356f7e5fe8429773f119e5"  # Informasjonsforvaltning/cpsv-ap-no
 
 CLASS_CONSTRAINTS = frozenset({"ClassConstraintComponent", "NodeConstraintComponent", "OrConstraintComponent"})

@@ -18,7 +18,7 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import model
+from . import conformance, model
 from .http import HttpConfig, SourceError
 from .sources import fdk, ptv, rdf_file
 
@@ -63,6 +63,8 @@ def run_fdk(
                 key: fdk.current_laws()[key]
                 for key in ("source", "pack_sha256", "pack_last_modified", "law_count")
             },
+            "shacl_shapes_sha256": conformance.NO_SHAPES_SHA256,
+            "cpsv_ap_no_version": conformance.CPSV_AP_NO_VERSION,
         },
         extra_failures=failures,
         max_triples=max_triples,

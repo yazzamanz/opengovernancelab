@@ -6,8 +6,9 @@ import json
 
 import pytest
 
-from conftest import RecordedSparql
+from conftest import RecordedSparql, require_conformance
 from public_services import __main__ as cli
+from public_services import conformance
 from public_services.http import HttpConfig, SourceError
 from public_services.sources import fdk
 
@@ -35,6 +36,8 @@ def test_exit_0_when_all_hard_checks_pass(tmp_path, monkeypatch, capsys):
     assert cli.main(["fdk", "--out", str(tmp_path), "--retrieved-at", "2026-12-18T12:00:00Z"]) == 0
     printed = json.loads(capsys.readouterr().out)
     assert printed["ok"] is True and printed["service_count"] == 8
+    assert printed["shacl_shapes_sha256"] == conformance.NO_SHAPES_SHA256
+    assert printed["cpsv_ap_no_version"] == conformance.CPSV_AP_NO_VERSION
     assert (tmp_path / "fdk_services.manifest.json").exists()
 
 
@@ -77,7 +80,7 @@ def test_missing_source_argument_is_a_usage_error():
 
 
 def test_any_cpsv_ap_file_goes_through_the_same_core(tmp_path, capsys):
-    pytest.importorskip("rdflib")
+    require_conformance()
     path = tmp_path / "se.ttl"
     path.write_text(TURTLE, encoding="utf-8")
     code = cli.main(["rdf", str(path), "--key", "demo", "--jurisdiction", "SE", "--out", str(tmp_path / "out")])

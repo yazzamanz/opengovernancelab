@@ -1,6 +1,7 @@
 {
   "connector_version": "0.3.0",
   "count_matches_endpoint": true,
+  "cpsv_ap_no_version": "1.2.0",
   "distinct_competent_authorities": 77,
   "distinct_legal_targets": 23,
   "duplicate_ids": [],
@@ -38,11 +39,11 @@
   "outputs": {
     "fdk_legal_links.jsonl": {
       "bytes": 43245,
-      "sha256": "a50696402bfca17b667e2df93ea0bb00c0bd69705dccb3b96737d536743faf64"
+      "sha256": "0e92f2ead2a00bcae8ce528c5fc45c9f6878146cc806833938a0e69edac7c5f9"
     },
     "fdk_services.jsonl": {
       "bytes": 3464062,
-      "sha256": "364ffeb0dc6f54c2ecefa2f752722abe077fa7d23fbd381962f965f4bb91087c"
+      "sha256": "904a1d4380a687e36aa7526bb667f9ba3e1e674e5cebefbebc0f94536c3a21f0"
     },
     "fdk_services.ttl": {
       "bytes": 4504970,
@@ -50,7 +51,7 @@
     }
   },
   "query_sha256": "53ecdeb001fa1df5288a2c3a9ab7d0d52269ac05c66f7cc840962a2b9265b5c3",
-  "retrieved_at": "2026-12-18T15:05:16Z",
+  "retrieved_at": "2026-12-18T15:41:43Z",
   "service_count": 1610,
   "services_by_host": {
     "data.brreg.no": 8,
@@ -65,6 +66,7 @@
   "services_with_legal_links": 8,
   "services_with_spatial": 0,
   "services_with_thematic_area": 0,
+  "shacl_shapes_sha256": "4ea9b04099c73ecffe0adde1cb9a810c39ea97306641e12d8621a25efdfa9172",
   "source": "fdk",
   "source_changed_during_fetch": false,
   "source_url": "https://sparql.fellesdatakatalog.digdir.no",

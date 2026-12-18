@@ -229,6 +229,9 @@ def build_records(
             }
             for ref in index.refs(subject, v.CV_CONTACT_POINT)
         ]
+        # JSON key "licence": CONTRACT.md is not on main. Issue #3's draft does not
+        # name the field. The draft, as cited by the service-law design note, says
+        # "CONTRACT §5 provenance fields including licence", so the key stays "licence".
         provenance = {
             "source": profile.key,
             "source_url": profile.source_url,
@@ -516,6 +519,7 @@ def run(
             "connector_version": CONNECTOR_VERSION,
             "query_sha256": query_sha256,
             "triple_count": ntriples.count("\n"),
+            # Same CONTRACT §5 spelling as each record: "licence", not "license".
             "licence": profile.licence(),
             "outputs": {
                 name: {"sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(), "bytes": len(text.encode("utf-8"))}
