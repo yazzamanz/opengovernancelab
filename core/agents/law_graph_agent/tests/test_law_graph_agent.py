@@ -250,6 +250,21 @@ def test_empty_input_fails():
         parse_law_html("   ")
 
 
+def test_truncated_document_fails_instead_of_yielding_a_partial_graph(nlod_html: str):
+    cut = nlod_html[: len(nlod_html) * 6 // 10]
+    with pytest.raises(InputError, match="truncated"):
+        parse_law_html(cut, source="cut.xml")
+
+
+def test_truncated_file_fails_on_the_command_line(tmp_path: Path, nlod_html: str, capsys):
+    from law_graph_agent.cli import main
+
+    cut = tmp_path / "cut.xml"
+    cut.write_text(nlod_html[: len(nlod_html) * 6 // 10], encoding="utf-8")
+    assert main([str(cut), "--validate-only"]) == 1
+    assert "truncated" in capsys.readouterr().err
+
+
 def test_negative_schema_reversed_contains():
     schema = load_schema()
     graph = {
