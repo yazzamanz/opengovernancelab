@@ -2,9 +2,10 @@
 
 | | |
 | --- | --- |
-| **Status** | **Proposed** — the deployment model below is a hypothesis to validate, not a settled decision. The section [Principle: Openness as counterweight and risk](#principle-openness-as-counterweight-and-risk) is separate: a guiding principle set by the owner, not part of that hypothesis. |
+| **Status** | **Proposed** — the deployment model below is a hypothesis to validate, not a settled decision. The section [Principle: Openness as counterweight and risk](#principle-openness-as-counterweight-and-risk) is separate: a guiding principle set by the owner, not part of that hypothesis. [Why this matters (Jan Eivind Danielsen's framing)](#why-this-matters-jan-eivind-danielsens-framing) is his framing, not a settled project claim. |
 | **Date** | 2026-12-18 |
 | **Discussion** | Design discussion with the repository owner, Jan Eivind Danielsen, on 18 December 2026 |
+| **Working name** | open, loosely chained, non-black box |
 
 The sections from Context through Validation plan capture that discussion as a
 **hypothesis**. They do not adopt a deployment architecture, and they do not
@@ -15,6 +16,8 @@ That PDF is the owner's proposal to Digitaliseringsdirektoratet (Digdir),
 prepared as a basis for a pilot decision. It is not issued or endorsed by
 Digdir. See
 [`Lovgraf_Norge_Digdir_Strategi.NOTE.md`](../../Lovgraf_Norge_Digdir_Strategi.NOTE.md).
+
+Jan's working name for this architecture principle is **open, loosely chained, non-black box**.
 
 ## Context
 
@@ -167,6 +170,9 @@ tenancy shape is wrong even when the mandate share is high.
 Danielsen. Unlike the rest of this ADR, this section is not Proposed and not
 a hypothesis to validate. It stands as direction for the work.
 
+**Working name:** open, loosely chained, non-black box. That exact phrase is
+the working name of this architecture principle.
+
 The openness of the system (open source, available to any politician,
 journalist or citizen to challenge, explore and improve) is both its greatest
 strength and a risk. Openness means the projection of law can be audited,
@@ -177,3 +183,11 @@ non-negotiable: gold-standard evaluation numbers, QA gates, and the
 human-in-the-loop design. These are not overhead; they are what keeps the
 graph a map rather than an authority on what the law means. This principle
 should guide all future architecture and product decisions.
+
+## Why this matters (Jan Eivind Danielsen's framing)
+
+**Standing:** Jan Eivind Danielsen's framing. This is his belief, in his words.
+It is not a settled project claim, not part of the Proposed deployment
+hypothesis, and not itself the guiding principle above.
+
+He believes this setup — the approach he calls "open, loosely chained, non-black box" — will be crucial for the future of democracy in the world. It transforms democracy so that citizens can utilize and adopt AI and digitalization to drive human benefit, as fast as commercial and financial-power institutions are able to utilize AI to empower themselves.
