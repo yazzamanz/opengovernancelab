@@ -1,0 +1,26 @@
+name: connector-tests
+
+# Offline tests for connectors under core/connectors (issue #20).
+# Separate from tests.yml so the law_graph_agent jobs stay untouched.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    paths:
+      - "core/connectors/**"
+      - "data/derived/services/**"
+      - ".github/workflows/connector-tests.yml"
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install test tools
+        run: pip install "pytest>=8.0" "rdflib>=7.0"
+      - name: Test public_services connector (no network)
+        run: python -m pytest core/connectors/public_services/tests -q -c /dev/null

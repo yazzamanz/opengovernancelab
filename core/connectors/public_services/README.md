@@ -112,7 +112,6 @@ the live Finnish catalogue. Results and limits are in
    (`urn:ogl:fi:...`) for municipalities, regions and laws are not official identifiers.
 4. **Folder name differs from issue #6**, which says `core/connectors/fdk_services/`.
    The connector is no longer specific to FDK; the Norwegian part is `sources/fdk.py`.
-5. **`core` was a placeholder file on `main`.** This branch replaces it with the
-   `core/` directory, as PR #2 also does.
-6. **No CI job and no packaging change**, to avoid conflicts with PR #2
-   (issue #20 adds connector CI after PR #2 is merged).
+5. **Tests run in their own CI job** (`.github/workflows/connector-tests.yml`),
+   separate from the law graph job. `pyproject.toml` is not changed, so the
+   connector is not yet part of the installable package (issue #20).
