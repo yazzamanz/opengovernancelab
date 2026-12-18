@@ -8,11 +8,28 @@ on:
 jobs:
   pytest:
     runs-on: ubuntu-latest
+    env:
+      NLOD_PACK: /tmp/nlod/gjeldende-lover.tar.bz2
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Cache NLOD pack
+        uses: actions/cache@v4
+        with:
+          path: /tmp/nlod/gjeldende-lover.tar.bz2
+          key: nlod-gjeldende-lover-${{ hashFiles('.github/workflows/tests.yml') }}
+          restore-keys: |
+            nlod-gjeldende-lover-
+      - name: Download NLOD pack
+        run: |
+          mkdir -p /tmp/nlod
+          if [ ! -s /tmp/nlod/gjeldende-lover.tar.bz2 ]; then
+            curl -fsSL -o /tmp/nlod/gjeldende-lover.tar.bz2 \
+              https://api.lovdata.no/v1/publicData/get/gjeldende-lover.tar.bz2
+          fi
+          test -s /tmp/nlod/gjeldende-lover.tar.bz2
       - name: Install (editable)
         run: pip install -e ".[dev]"
       - name: Test (editable)

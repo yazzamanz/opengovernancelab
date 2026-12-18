@@ -32,3 +32,6 @@ law_graph_agent = ["schema.yaml"]
 [tool.pytest.ini_options]
 testpaths = ["core/agents/law_graph_agent/tests"]
 pythonpath = ["core/agents/law_graph_agent"]
+markers = [
+  "pack_smoke: full NLOD pack smoke (--pack-report); requires NLOD pack",
+]

@@ -102,8 +102,27 @@ def validate_graph(graph: dict[str, Any], schema: dict[str, Any] | None = None) 
             for field in node_types[node_type].get("required", []):
                 if field not in node or node[field] in (None, ""):
                     errors.append(f"node {node_id!r} missing required field: {field}")
+            # Textual payload fields must be strings when present.
+            for text_field in ("text", "title", "citation", "number"):
+                if text_field in node and node[text_field] is not None and not isinstance(
+                    node[text_field], str
+                ):
+                    errors.append(
+                        f"node {node_id!r} field {text_field} must be a string"
+                    )
+            # Soft id_conventions: id should start with "<type>:"
+            if isinstance(node_id, str) and node_type and not str(node_id).startswith(f"{node_type}:"):
+                errors.append(
+                    f"node {node_id!r} id does not follow id_conventions prefix {node_type!r}:"
+                )
 
-        # Dangling parent references declared in schema
+        # Dangling parent references declared in schema + parent type sanity
+        parent_expected_types = {
+            "law_id": {"law"},
+            "chapter_id": {"chapter"},
+            "section_id": {"section"},
+            "parent_id": {"section", "paragraph", "law", "chapter"},
+        }
         for node_id, node in nodes_by_id.items():
             spec = node_types.get(node.get("type"), {})
             for parent_field in spec.get("parent_fields", []):
@@ -113,6 +132,14 @@ def validate_graph(graph: dict[str, Any], schema: dict[str, Any] | None = None) 
                 if parent_val not in node_ids:
                     errors.append(
                         f"node {node_id!r} dangling parent {parent_field}={parent_val!r}"
+                    )
+                    continue
+                expected = parent_expected_types.get(parent_field)
+                parent_node = nodes_by_id.get(str(parent_val))
+                if expected and parent_node and parent_node.get("type") not in expected:
+                    errors.append(
+                        f"node {node_id!r} parent {parent_field} has type "
+                        f"{parent_node.get('type')!r}, expected one of {sorted(expected)}"
                     )
 
     edges = graph.get("edges")

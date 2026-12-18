@@ -20,16 +20,18 @@ SCHEMA_VERSION = "1.0.0"
 LETTER = r"A-Za-zÆØÅæøå"
 # Letter suffix must not continue into a longer word (prevents § 5-6lov → 5-6l).
 LETTER_BOUND = rf"(?![A-Za-zÆØÅæøå])"
+# Single-letter Norwegian function words — not bokstav suffixes ("§§ 14 og 15 i").
+SPACED_LETTER_STOP = r"iå"
 
 CHAPTER_RE = re.compile(
     rf"^\s*Kapittel\s+(\d+[{LETTER}]?)\.\s*(.+?)\s*$",
     re.UNICODE,
 )
 
-# Supports 2A-1 / 4A-2, 3-2a, 3a, and spaced display forms "§ 2 A-1" / "§ 3-2 a.".
+# Supports 2A-1 / 4A-2, 3-2a, 3a, and spaced display forms "§ 2 A-1" / "§ 3-2 a" / "§ 55 f".
 # Trailing letter requires a non-letter boundary (blocks § 5-6lov → 5-6l).
-# Spaced letter only before '.' (header form), never bare end-of-string (blocks "15 i").
-SECTION_BODY = (
+# Spaced single letter kept unless it begins an ordinal/word ("§ 31 annet") or is a stopword ("15 i").
+SECTION_CORE = (
     rf"(?:"
     # 2 A-1 / 2A-1 / 4A-2 (letter in chapter position)
     rf"\d+\s*[{LETTER}]-\d+(?:[{LETTER}]{LETTER_BOUND})?"
@@ -38,7 +40,11 @@ SECTION_BODY = (
     # 19 / 3a
     rf"|\d+(?:[{LETTER}]{LETTER_BOUND})?"
     rf")"
-    rf"(?:\s+[{LETTER}](?=\s*\.))?"  # optional " a." in headers only
+)
+SECTION_BODY = (
+    rf"{SECTION_CORE}"
+    # optional spaced bokstav: " a" / " f" — not " annet", not stopword " i"
+    rf"(?:\s+(?![{SPACED_LETTER_STOP}]\b)[{LETTER}]{LETTER_BOUND})?"
 )
 
 SECTION_NUM_RE = re.compile(rf"§\s*(?P<body>{SECTION_BODY})", re.UNICODE)
@@ -87,12 +93,24 @@ KAPITTEL_REF_RE = re.compile(
     re.IGNORECASE | re.UNICODE,
 )
 HJEMMEL_RE = re.compile(
-    rf"\bhjemmel\s+i\b\s*(?P<body>§\s*{SECTION_BODY}|kapittel\s+\d+[{LETTER}]?|"
-    rf"(?:lov|forskrift)/[\d\-]+|lov\s+\d{{1,2}}\s+\w+\s+\d{{4}}\s+nr\.\s*\d+)",
+    rf"\bhjemmel(?:en)?\s+i\b\s*(?P<body>"
+    rf"§{{1,2}}\s*{SECTION_BODY}"
+    rf"(?:\s*(?:,|/|\bog\b|\beller\b)\s*(?:§{{1,2}}\s*)?{SECTION_BODY}(?:\s*,?\s*nr\.?\s*\d+(?:\s*[A-Za-zÆØÅæøå\-]+)?)?)*"
+    rf"|kapittel\s+\d+[{LETTER}]?"
+    rf"|(?:lov|forskrift)/[\d\-]+(?:/§[^\s,;]*)?"
+    rf"|lov\s+\d{{1,2}}\s+\w+\s+\d{{4}}\s+nr\.\s*\d+"
+    rf"|(?:lov|forskrift)\s+om\s+[^,.;(§]+?(?:\s*§+\s*{SECTION_BODY})?"
+    rf"|[A-Za-zÆØÅæøå][A-Za-zÆØÅæøå\-]*(?:loven|forskriften)(?:\s*§+\s*{SECTION_BODY})?"
+    rf")",
     re.IGNORECASE | re.UNICODE,
 )
+# OPPHEVER bodies are scanned by _iter_oppheves_bodies (date-aware; not [^.;]+).
 OPPHEVER_RE = re.compile(
-    r"\boppheves\b\s+(?P<body>(?:lov|forskrift)\s+[^.;]+)",
+    r"\boppheves\b\s+(?P<body>(?:lov|forskrift)\b.+)",
+    re.IGNORECASE | re.UNICODE,
+)
+HREF_SECTION_RE = re.compile(
+    r"/§\s*(?P<body>[^/#?\s]+)",
     re.IGNORECASE | re.UNICODE,
 )
 CONDITION_TRIGGER_RE = re.compile(
@@ -166,6 +184,76 @@ def _parse_section_number(text: str) -> str | None:
     if not match:
         return None
     return _normalize_section_body(match.group("body"))
+
+
+def _section_from_href(href: str | None) -> str | None:
+    """Parse target section from Lovdata href fragments like lov/.../§3-2a."""
+    if not href:
+        return None
+    match = HREF_SECTION_RE.search(href)
+    if not match:
+        return None
+    return _normalize_section_body(match.group("body"))
+
+
+def _iter_oppheves_bodies(text: str) -> list[str]:
+    """Explicit 'oppheves lov/forskrift …' bodies; keep periods inside dates/abbr."""
+    bodies: list[str] = []
+    for match in re.finditer(r"\boppheves\b\s+", text, re.IGNORECASE):
+        rest = text[match.end() :]
+        if not re.match(r"(?:lov|forskrift)\b", rest, re.IGNORECASE):
+            continue
+        index = 0
+        while index < len(rest):
+            char = rest[index]
+            if char == ";":
+                break
+            if char == ".":
+                prev = rest[max(0, index - 4) : index]
+                nxt = rest[index + 1 : index + 2]
+                # Dates: "19. juni"; "nr."; intra-abbreviation dots: "m.v." / "m.m."
+                if index > 0 and rest[index - 1].isdigit():
+                    index += 1
+                    continue
+                if re.search(r"nr\s*$", prev, re.IGNORECASE):
+                    index += 1
+                    continue
+                if nxt and nxt.islower():
+                    index += 1
+                    continue
+                break
+            index += 1
+        body = _norm_space(rest[:index].rstrip(" ."))
+        if body:
+            bodies.append(body)
+    return bodies
+
+
+def _section_numbers_in_hjemmel_body(body: str) -> list[str]:
+    """Extract one or more section numbers from a hjemmel target body (incl. §§ lists)."""
+    text = _norm_space(body)
+    if not text or text.lower().startswith("kapittel"):
+        return []
+    # Drop leading §/§§ then split list items.
+    rest = re.sub(r"^§+\s*", "", text)
+    parts = re.split(r"\s*(?:,|/|\bog\b|\beller\b)\s*", rest, flags=re.IGNORECASE)
+    numbers: list[str] = []
+    seen: set[str] = set()
+    for part in parts:
+        part = _norm_space(part)
+        if not part:
+            continue
+        part = re.sub(r"^§+\s*", "", part)
+        # Ignore trailing "nr. 2" punkt qualifiers for the section identity.
+        part = re.split(r"\s+nr\.?\s*", part, maxsplit=1, flags=re.IGNORECASE)[0]
+        match = re.match(rf"({SECTION_BODY})", part, re.UNICODE)
+        if not match:
+            continue
+        num = _normalize_section_body(match.group(1))
+        if num and num not in seen:
+            seen.add(num)
+            numbers.append(num)
+    return numbers
 
 
 def _parse_section_header(text: str) -> tuple[str, str] | None:
@@ -282,6 +370,9 @@ class GraphBuilder:
         if ref_id in self._node_ids:
             ref_id = f"{ref_id}-{len(self._ref_keys) + 1}"
         self._ref_keys[key] = ref_id
+        resolved = bool(
+            target_section and len(self.section_ids_by_number.get(str(target_section), [])) == 1
+        )
         self.add_node(
             {
                 "id": ref_id,
@@ -290,10 +381,22 @@ class GraphBuilder:
                 "href": href,
                 "target_section": target_section,
                 "target_law": target_law,
-                "resolved": False,
+                "resolved": resolved,
             }
         )
         return ref_id
+
+    def resolve_references(self) -> None:
+        """Mark same-law reference targets resolved once all sections exist."""
+        for node in self.nodes:
+            if node.get("type") != "reference":
+                continue
+            target = node.get("target_section")
+            if not target:
+                continue
+            ids = self.section_ids_by_number.get(str(target)) or []
+            if len(ids) == 1:
+                node["resolved"] = True
 
 
 def _format_lov_id(y: str, m: str, d: str, n: str | None) -> str:
@@ -389,11 +492,13 @@ def _article_section_id(article: Tag, lov_id: str) -> str:
 
 
 def _ledd_own_text(legal_p: Tag) -> str:
-    """Text of a ledd excluding nested list items (avoids 'å:forebygge' glue)."""
+    """Text of a ledd excluding nested list items (space-join avoids glued continuations)."""
     parts: list[str] = []
     for child in legal_p.children:
         if isinstance(child, NavigableString):
-            parts.append(str(child))
+            piece = str(child).strip()
+            if piece:
+                parts.append(piece)
             continue
         if not isinstance(child, Tag):
             continue
@@ -403,12 +508,17 @@ def _ledd_own_text(legal_p: Tag) -> str:
             continue
         if _is_skipped(child):
             continue
-        parts.append(child.get_text(" ", strip=True))
-    return _norm_space("".join(parts))
+        piece = child.get_text(" ", strip=True)
+        if piece:
+            parts.append(piece)
+    return _norm_space(" ".join(parts))
 
 
 def _direct_legal_paragraphs(article: Tag) -> list[tuple[str, str, str | None, str | None]]:
-    """Return (text, kind, list_label, parent_ledd_key) for ledd and punkter."""
+    """Return (text, kind, list_label, parent_ledd_key) for ledd and punkter.
+
+    Includes direct-child ``legalP`` and ``numberedLegalP`` (nummer/ledd in NLOD).
+    """
     blocks: list[tuple[str, str, str | None, str | None]] = []
     ledd_index = 0
     for child in article.children:
@@ -416,7 +526,10 @@ def _direct_legal_paragraphs(article: Tag) -> list[tuple[str, str, str | None, s
             continue
         if _is_skipped(child):
             continue
-        if child.name == "article" and _has_class(child, "legalP"):
+        is_ledd = child.name == "article" and (
+            _has_class(child, "legalP") or _has_class(child, "numberedLegalP")
+        )
+        if is_ledd:
             ledd_index += 1
             ledd_key = f"ledd-{ledd_index}"
             text = _ledd_own_text(child) or _text_of(child)
@@ -430,6 +543,20 @@ def _direct_legal_paragraphs(article: Tag) -> list[tuple[str, str, str | None, s
                 punkt_text = _text_of(legal_p or target)
                 if punkt_text:
                     blocks.append((punkt_text, "punkt", str(label) if label is not None else None, ledd_key))
+        elif child.name == "article" and _has_class(child, "document-change"):
+            # Consolidated NLOD often wraps in-force text in document-change/change/legalP.
+            for legal_p in child.find_all("article", class_=True):
+                if not _has_class(legal_p, "legalP") and not _has_class(legal_p, "numberedLegalP"):
+                    continue
+                if any(
+                    isinstance(p, Tag) and _has_class(p, "changesToParent")
+                    for p in legal_p.parents
+                ):
+                    continue
+                ledd_index += 1
+                text = _ledd_own_text(legal_p) or _text_of(legal_p)
+                if text:
+                    blocks.append((text, "ledd", None, None))
         elif child.name in {"ol", "ul"}:
             for li in child.find_all("li", recursive=False):
                 label = li.get("data-name") or li.get("value")
@@ -510,6 +637,8 @@ def _extract_structure_refs(
         if to_id:
             builder.add_edge(edge_type, source_id, to_id, evidence=evidence)
 
+    text_blob = "\n".join(texts)
+
     for anchor in anchors:
         if not isinstance(anchor, Tag):
             continue
@@ -519,7 +648,14 @@ def _extract_structure_refs(
         label = _text_of(anchor)
         if not label and not href:
             continue
-        section = _parse_section_number(label) if label and "§" in label else None
+        section = None
+        if label and "§" in label:
+            section = _parse_section_number(label)
+        if not section:
+            section = _section_from_href(href)
+        # Bare-number labels ("41") with /§41 hrefs
+        if not section and label and re.fullmatch(rf"\d+[{LETTER}]?(?:-\d+[{LETTER}]?)?", label):
+            section = _section_from_href(href) or _normalize_section_body(label)
         citation = label or href
         link_ref(
             citation,
@@ -529,29 +665,88 @@ def _extract_structure_refs(
             evidence=href or "anchor citation",
         )
 
+        # Anchor-assisted HJEMLER: cite when surrounding ledd text has "hjemmel i"
+        # and this anchor is a concrete § / named-law target in that window.
+        if text_blob and re.search(r"\bhjemmel(?:en)?\s+i\b", text_blob, re.I):
+            label_key = (label or "")[:40]
+            in_window = False
+            for text in texts:
+                for hm in re.finditer(r"\bhjemmel(?:en)?\s+i\b", text, re.I):
+                    window = text[hm.end() : hm.end() + 220]
+                    if label_key and label_key in window:
+                        in_window = True
+                        break
+                    if section and re.search(rf"§{{1,2}}\s*{re.escape(section)}\b", window, re.I):
+                        in_window = True
+                        break
+                if in_window:
+                    break
+            if in_window and (section or _href_law_id(href) or (href and LOV_HREF_RE.search(href))):
+                hj_citation = label or (f"§ {section}" if section else href)
+                link_ref(
+                    hj_citation,
+                    "HJEMLER",
+                    href=href,
+                    target_section=section,
+                    evidence="hjemmel i (anchor)",
+                    require_concrete=True,
+                )
+
     for text in texts:
         for match in HJEMMEL_RE.finditer(text):
             body = _norm_space(match.group("body"))
-            section = _parse_section_number(body)
             href_match = LOV_HREF_RE.search(body)
             href = href_match.group(0) if href_match else None
-            if not section and not href and not body.lower().startswith("kapittel"):
+            sections = _section_numbers_in_hjemmel_body(body)
+            if not sections and body.lower().startswith("kapittel"):
+                link_ref(body, "HJEMLER", evidence="hjemmel i", require_concrete=True)
                 continue
-            citation = f"§ {section}" if section else body
-            link_ref(
-                citation,
-                "HJEMLER",
-                href=href,
-                target_section=section,
-                evidence="hjemmel i",
-                require_concrete=True,
-            )
+            if sections:
+                for section in sections:
+                    # Prefer matching anchor href for this section when available.
+                    matched_href = href
+                    for anchor in anchors:
+                        if not isinstance(anchor, Tag):
+                            continue
+                        a_href = anchor.get("href")
+                        a_label = _text_of(anchor)
+                        a_section = (
+                            _parse_section_number(a_label)
+                            if a_label and "§" in a_label
+                            else _section_from_href(a_href)
+                        )
+                        if a_section == section and a_href:
+                            matched_href = a_href
+                            break
+                    link_ref(
+                        f"§ {section}",
+                        "HJEMLER",
+                        href=matched_href,
+                        target_section=section,
+                        evidence="hjemmel i",
+                        require_concrete=True,
+                    )
+                continue
+            # Named law / lov-om / path without extractable § list
+            if href or re.search(
+                r"(?:loven|forskriften)\b|(?:lov|forskrift)\s+om\b|(?:lov|forskrift)/",
+                body,
+                re.I,
+            ):
+                named_section = None
+                sec_match = re.search(rf"§+\s*({SECTION_BODY})", body, re.UNICODE)
+                if sec_match:
+                    named_section = _normalize_section_body(sec_match.group(1))
+                link_ref(
+                    body,
+                    "HJEMLER",
+                    href=href,
+                    target_section=named_section,
+                    evidence="hjemmel i",
+                    require_concrete=True,
+                )
 
-        for match in OPPHEVER_RE.finditer(text):
-            body = _norm_space(match.group("body"))
-            if not body:
-                continue
-            # Require identifiable lov/forskrift target (date/nr or href-like).
+        for body in _iter_oppheves_bodies(text):
             if not re.search(r"\b(lov|forskrift)\b", body, re.I):
                 continue
             if not re.search(r"\d{4}|\bnr\.?\s*\d+", body, re.I):
@@ -711,16 +906,21 @@ def _parse_nlod(soup: BeautifulSoup, *, source: str, builder: GraphBuilder, law_
                 isinstance(p, Tag) and _has_class(p, "changesToParent") for p in a.parents
             )
         ]
+        # Joined block text catches "oppheves" split across ledd + list punkter.
+        relation_texts = list(block_texts)
+        if len(block_texts) > 1:
+            relation_texts.append(" ".join(block_texts))
         _extract_structure_refs(
             builder,
             section_id,
-            block_texts,
+            relation_texts,
             anchors,
             law_node_id=law_node_id,
         )
         # changesToParent notes are excluded from ledd/anchors; no HENVISER_TIL spam.
 
-    # Amendment acts with no legalArticle: only then synthesize sections from legalP blocks.
+    # Laws without legalArticle (often amendment/repeal/commencement acts): synthesize
+    # sections from Roman-numeral / heading parts that wrap legalP blocks.
     if not articles:
         root = main or soup
         for section in root.find_all("section"):
@@ -961,6 +1161,7 @@ def parse_law_html(
         parsed = _parse_legacy(soup, builder=builder, law_node_id=law_node_id, lov_id=lov_id)
 
     _ingest_metadata_edges(builder, soup, law_node_id)
+    builder.resolve_references()
 
     section_count = sum(1 for n in builder.nodes if n["type"] == "section")
     if section_count == 0:
