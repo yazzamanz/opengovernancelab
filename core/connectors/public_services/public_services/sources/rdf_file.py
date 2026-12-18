@@ -9,6 +9,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from .. import vocab as v
+from ..http import SourceError
 from ..model import Row, SourceProfile, Term
 
 
@@ -26,7 +27,13 @@ def load_rows(path: Path, rdf_format: str | None = None) -> list[Row]:
     import rdflib
 
     graph = rdflib.Graph()
-    graph.parse(str(path), format=rdf_format or rdflib.util.guess_format(str(path)) or "turtle")
+    try:
+        graph.parse(str(path), format=rdf_format or rdflib.util.guess_format(str(path)) or "turtle")
+    except OSError as error:
+        raise SourceError(f"cannot read {path}: {error.strerror or error}") from error
+    except Exception as error:  # rdflib parsers raise their own unrelated error types
+        detail = " ".join(str(error).split()) or type(error).__name__
+        raise SourceError(f"cannot parse {path} as RDF: {detail}") from error
     rows: list[Row] = []
     for s, p, o in graph:
         subject = "_:" + str(s) if isinstance(s, rdflib.BNode) else str(s)
