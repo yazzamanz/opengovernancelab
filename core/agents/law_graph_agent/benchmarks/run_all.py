@@ -63,6 +63,18 @@ def _versions() -> dict:
     return versions
 
 
+def _run_engine(run) -> dict:
+    """Run one engine. A crash is recorded as that engine's result.
+
+    Without this, one engine failing late (a load can take most of an hour on
+    the corpus) discards the timings of the engines that finished.
+    """
+    try:
+        return run()
+    except Exception as exc:  # noqa: BLE001 - any engine failure is a result to report
+        return {"status": "error", "error": f"{type(exc).__name__}: {exc}".strip()}
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--graph", type=Path, default=DEFAULT_GRAPH)
@@ -82,9 +94,9 @@ def main(argv: list[str] | None = None) -> int:
     graph = load_graph(args.graph)
     queries = load_queries()
     engines = {
-        "sql": run_pg(graph, prefer=args.pg_engine),
-        "oxigraph": run_oxigraph(graph),
-        "age": run_age(graph),
+        "sql": _run_engine(lambda: run_pg(graph, prefer=args.pg_engine)),
+        "oxigraph": _run_engine(lambda: run_oxigraph(graph)),
+        "age": _run_engine(lambda: run_age(graph)),
     }
 
     # Cross-engine parity vs gold (and vs SQL when SQL succeeded).
@@ -131,6 +143,8 @@ def main(argv: list[str] | None = None) -> int:
     ran = [item for item in engines.values() if item.get("status") == "ok"]
     if not ran:
         return 2
+    if any(item.get("status") == "error" for item in engines.values()):
+        return 1
     if any(item.get("parity_ok") is False for item in ran):
         return 1
     return 0
