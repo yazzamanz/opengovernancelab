@@ -134,19 +134,24 @@ _JUNK_OM_TAILS = frozenset(
     }
 )
 # Start of an authorization phrase; body runs to the clause end (see _hjemmel_clause_body).
-# Exclude "uten hjemmel", compound "registerhjemmel", and ownership "skaffe (seg) hjemmel".
+# Exclude "uten hjemmel" and compound "registerhjemmel".
 HJEMMEL_START_RE = re.compile(
     r"(?<!uten )(?<!register)\bhjemmel(?:en)?\s+i\b\s*",
     re.IGNORECASE | re.UNICODE,
 )
-_OWNERSHIP_HJEMMEL_PREFIX_RE = re.compile(
-    r"skaffe\s+(?:seg\s+)?$",
+# Non-authorization senses that still match "hjemmel i …".
+_NON_AUTH_HJEMMEL_PREFIX_RE = re.compile(
+    r"(?:"
+    r"skaffe\s+(?:seg\s+)?"  # property title
+    r"|uten\s+at\s+dette\s+har\s+"  # "uten at dette har hjemmel i"
+    r"|overføring\s+av\s+"  # "overføring av hjemmel"
+    r")$",
     re.IGNORECASE | re.UNICODE,
 )
 # Soft stop words that end a hjemmel object (clause overrun guard).
 _HJEMMEL_STOP_WORD_RE = re.compile(
     r"\b(?:"
-    r"etter|jf\.?|jfr\.?|som\s+oppheves|kan\s+p[åa]klages|"
+    r"etter|jf\.?|jfr\.?|som\s+oppheves|blir\s+opphevet|kan\s+p[åa]klages|"
     r"dersom|med\s+mindre|artikkel"
     r")\b",
     re.IGNORECASE | re.UNICODE,
@@ -160,26 +165,6 @@ _GENERIC_HJEMMEL_OBJECT_RE = re.compile(
     r"lov\s+eller\s+forskrift"
     r")\b",
     re.IGNORECASE | re.UNICODE,
-)
-# "overtrer / brudd på … fastsatt/gitt med hjemmel i §…" cites someone else's
-# authority basis — not a HJEMLER edge from the current section.
-_HJEMMEL_VIOLATION_PREFIX_RE = re.compile(
-    r"(?:overtrer|brudd\s+på)\b",
-    re.IGNORECASE | re.UNICODE,
-)
-# Exception: criminal/enforcement hooks on rules made under a chapter range.
-_HJEMMEL_ENFORCEMENT_EXCEPTION_RE = re.compile(
-    r"(?:"
-    r"bestemmelse(?:r)?\s+som\s+er\s+fastsatt(?:\s+eller\s+gjort\s+gjeldende)?\s+med\s*$"
-    r"|gjort\s+gjeldende\s+med\s*$"
-    r"|gjort\s+gjeldende\s+med\s+hjemmel\s*$"
-    r")",
-    re.IGNORECASE | re.UNICODE,
-)
-# Compliance-with-standards phrasing (not the section's own hjemmel).
-_HJEMMEL_COMPLIANCE_PREFIX_RE = re.compile(
-    r"(?:krav|standard|kriteri)\w*.{0,80}?fastsatt\s+(?:i\s+eller\s+)?med\s*$",
-    re.IGNORECASE | re.UNICODE | re.DOTALL,
 )
 # Ordinal ledd / punktum / bokstav qualifiers that interrupt § lists.
 _LEDD_QUAL_RE = re.compile(
@@ -456,92 +441,10 @@ def _is_generic_hjemmel_object(body: str) -> bool:
     return bool(_GENERIC_HJEMMEL_OBJECT_RE.match(_norm_space(body)))
 
 
-def _hjemmel_is_ownership_sense(text: str, match_start: int) -> bool:
-    """True for property-title 'skaffe (seg) hjemmel i …' (not authorization)."""
-    prefix = text[max(0, match_start - 24) : match_start]
-    return bool(_OWNERSHIP_HJEMMEL_PREFIX_RE.search(prefix))
-
-
-def _hjemmel_is_foreign_basis_citation(text: str, match_start: int) -> bool:
-    """True when 'hjemmel i §…' cites another act's basis inside a violation/compliance clause.
-
-    Those must not become HJEMLER edges from the current section. Keeps enforcement
-    hooks like 'bestemmelse … gjort gjeldende med hjemmel i §§ 17-1 – 17-13', and
-    true grants like 'I forskrift med hjemmel i §§ …' in a later sentence.
-    """
-    raw_prefix = text[max(0, match_start - 160) : match_start]
-    # Limit lookbehind to the current sentence so earlier "brudd/overtrer" prose
-    # does not poison a later grant clause.
-    last_stop = max(raw_prefix.rfind(". "), raw_prefix.rfind("; "))
-    prefix = raw_prefix[last_stop + 1 :] if last_stop >= 0 else raw_prefix
-    window = text[max(0, match_start - 100) : match_start]
-    if _HJEMMEL_ENFORCEMENT_EXCEPTION_RE.search(window):
-        return False
-    # Direct object is another forskrift / enkeltvedtak / tillatelse whose basis
-    # is being cited (typical overtredelsesgebyr enumerations).
-    if re.search(
-        r"(?:"
-        r"enkeltvedtak|enkelttillatelse|tillatelse|dispensasjon|"
-        r"vedtak|vilk[aå]r|p[aå]legg"
-        r")\s+(?:som\s+)?(?:gitt|fastsatt|gjort)\s+(?:i\s+eller\s+)?med\s*$",
-        window,
-        re.IGNORECASE,
-    ):
-        return True
-    # "forskrifter [om X] gitt/fastsatt med hjemmel i …"
-    if re.search(
-        r"forskrift(?:en|er)?(?:\s+\S+){0,6}\s+(?:gitt|fastsatt)\s+med\s*$",
-        window,
-        re.IGNORECASE,
-    ):
-        return True
-    # "krav/samsvar … i forskrift med hjemmel i §…" (compliance, not a grant).
-    if re.search(
-        r"(?:krav|samsvar|strider|skikkethet).{0,100}?"
-        r"forskrift(?:en)?\s+(?:fastsatt\s+)?med\s*$",
-        window,
-        re.IGNORECASE | re.DOTALL,
-    ):
-        return True
-    if re.search(
-        r"(?:krav|samsvar|strider|skikkethet).{0,100}?(?:gitt|fastsatt)\s+med\s*$",
-        window,
-        re.IGNORECASE | re.DOTALL,
-    ):
-        return True
-    # "vedtak … fatter/treffer med hjemmel i §…" (another body's decision basis).
-    if re.search(
-        r"(?:fatter|treffer|treffes)\s+med\s*$",
-        window,
-        re.IGNORECASE,
-    ):
-        return True
-    # "brudd på bestemmelser gitt med hjemmel i …"
-    if re.search(r"bestemmelser?\s+gitt\s+med\s*$", window, re.IGNORECASE):
-        return True
-    if _HJEMMEL_VIOLATION_PREFIX_RE.search(prefix) and re.search(
-        r"(?:forskrift|enkeltvedtak|vedtak|vilk[aå]r|bestemmelser?\s+i)\s+"
-        r".{0,40}?(?:gitt|fastsatt)\s+med\s*$",
-        window,
-        re.IGNORECASE | re.DOTALL,
-    ):
-        return True
-    if _HJEMMEL_COMPLIANCE_PREFIX_RE.search(prefix):
-        return True
-    # "vilkår fastsatt i vedtak gitt med hjemmel i …"
-    if re.search(
-        r"vilk[aå]r.{0,60}?(?:vedtak|tillatelse).{0,40}?(?:gitt|fastsatt)\s+med\s*$",
-        prefix,
-        re.IGNORECASE | re.DOTALL,
-    ):
-        return True
-    return False
-
-
-_DATED_LOV_OBJECT_RE = re.compile(
-    r"^(?:lov|forskrift)\s+\d{1,2}\.?\s+\w+\s+\d{4}",
-    re.IGNORECASE | re.UNICODE,
-)
+def _hjemmel_is_non_authorization(text: str, match_start: int) -> bool:
+    """True for ownership / transfer / 'uten at dette har hjemmel' (not structural auth)."""
+    prefix = text[max(0, match_start - 32) : match_start]
+    return bool(_NON_AUTH_HJEMMEL_PREFIX_RE.search(prefix))
 
 
 def _expand_section_range_pair(left: str, right: str) -> list[str]:
@@ -1574,16 +1477,10 @@ def _extract_structure_refs(
 
     for text in hjemmel_scan_texts:
         for start_match in HJEMMEL_START_RE.finditer(text):
-            if _hjemmel_is_ownership_sense(text, start_match.start()):
+            if _hjemmel_is_non_authorization(text, start_match.start()):
                 continue
             body = _hjemmel_clause_body(text, start_match.end())
             if not body or _is_generic_hjemmel_object(body):
-                continue
-            # Skip violation/compliance citations of another act's basis — but keep
-            # transitional "forskrifter gitt med hjemmel i lov <date> …" recalls.
-            if _hjemmel_is_foreign_basis_citation(
-                text, start_match.start()
-            ) and not _DATED_LOV_OBJECT_RE.match(body):
                 continue
             # Prefer the longest clause when both a fragment and a joined scan match.
             body_key = body.lower()

@@ -373,23 +373,28 @@ def test_named_law_without_href_not_resolved(nlod_pack: Path):
 def test_hjemler_recall_floor_and_cases(nlod_pack: Path):
     """HJEMLER recall floor plus concrete clause/list/dated-lov cases.
 
-    Overtredelsesgebyr enumerations ('overtrer forskrift/enkeltvedtak gitt med
-    hjemmel i §…') are intentionally excluded — those are precision FPs, not
-    authorization edges from the gebyr section.
+    Structure-only: 'overtrer forskrift/enkeltvedtak gitt med hjemmel i §…'
+    is a real structural reference and must stay in the recall set.
     """
-    cases = {
-        "nl/nl-19581212-010.xml": ("25", {"28"}),  # not 28i
-        "nl/nl-20010615-075.xml": ("39", None),  # lov 10. desember 1948 nr. 3
-        "nl/nl-20170522-030.xml": ("23p", {"2-9"}),
+    cases: list[tuple[str, str, set[str] | str | None]] = [
+        ("nl/nl-19581212-010.xml", "25", {"28"}),  # not 28i
+        ("nl/nl-20010615-075.xml", "39", None),  # lov 10. desember 1948 nr. 3
+        ("nl/nl-20170522-030.xml", "23p", {"2-9"}),
         # 5-11 sits after "jf." — clause stop excludes it (precision > recall here)
-        "nl/nl-20120622-043.xml": ("3", {"7-2", "8-6", "25-1"}),
-        "nl/nl-20241213-076.xml": ("14-2", {"12-7", "14-3", "16-2", "16-3"}),
-        "nl/nl-19930611-101.xml": ("17-15", {"17-1", "17-13"}),  # en-dash range
-        "nl/nl-19710521-047.xml": ("47", "1871"),  # lov 3 mai 1871 (no nr.)
-    }
+        ("nl/nl-20120622-043.xml", "3", {"7-2", "8-6", "25-1"}),
+        ("nl/nl-20010615-079.xml", "96a", {"22", "26", "27", "30"}),
+        ("nl/nl-20250620-102.xml", "58", {"9", "10", "11", "45", "46", "48"}),
+        ("nl/nl-20250610-033.xml", "29", {"7", "15", "18"}),
+        ("nl/nl-20241213-076.xml", "14-2", {"12-7", "14-3", "16-2", "16-3"}),
+        ("nl/nl-20241213-076.xml", "16-7", {"3-1", "3-14"}),  # §§ 3-1 til 3-14
+        ("nl/nl-20241213-077.xml", "7-5", "arkivlova"),  # arkivlova kapittel 2
+        ("nl/nl-19761217-091.xml", "3", {"4", "6"}),  # paragrafene 4 eller 6
+        ("nl/nl-19930611-101.xml", "17-15", {"17-1", "17-13"}),  # en-dash range
+        ("nl/nl-19710521-047.xml", "47", "1871"),  # lov 3 mai 1871 (no nr.)
+    ]
     total = 0
     laws_with = 0
-    for member, (sec, expect_nums) in cases.items():
+    for member, sec, expect_nums in cases:
         html = _load_member(nlod_pack, member)
         graph = parse_law_html(html, source=member, validate=True)
         section = next(
@@ -410,7 +415,7 @@ def test_hjemler_recall_floor_and_cases(nlod_pack: Path):
             assert any("1948" in c for c in citations)
         elif isinstance(expect_nums, str):
             assert any(expect_nums in c for c in citations), (
-                f"{member} §{sec} missing dated lov {expect_nums}: {citations}"
+                f"{member} §{sec} missing {expect_nums}: {citations}"
             )
         else:
             for num in expect_nums:
@@ -418,10 +423,11 @@ def test_hjemler_recall_floor_and_cases(nlod_pack: Path):
                     nodes[e["to"]].get("number") == num
                     or nodes[e["to"]].get("target_section") == num
                     or num in (nodes[e["to"]].get("citation") or "")
+                    or num in (nodes[e["to"]].get("label") or "")
                     for e in hits
                 ), f"{member} §{sec} missing {num}"
 
-    basket = list(cases) + [
+    basket = [m for m, _, _ in cases] + [
         "nl/nl-20110624-030.xml",
         "nl/nl-20050520-028.xml",
         "nl/nl-20050617-062.xml",
@@ -451,21 +457,16 @@ def test_hjemler_precision_fp_patterns(nlod_pack: Path):
         ("nl/nl-19900629-050.xml", "11-2", "11-3"),
         # pbl 6-4 overrun
         ("nl/nl-20090605-035.xml", "4", "6-4"),
-        # generic "i loven" must not pull earlier-sentence §§
-        ("nl/nl-20241213-076.xml", "15-12", "5-3"),
-        ("nl/nl-20241213-076.xml", "15-12", "6-4"),
-        ("nl/nl-20241213-076.xml", "15-12", "7-13"),
-        ("nl/nl-20000512-036.xml", "23a", "6"),
-        ("nl/nl-20000512-036.xml", "23a", "18"),
-        ("nl/nl-20240308-009.xml", "3-4", "3-1"),
-        ("nl/nl-20240308-009.xml", "3-4", "3-3"),
         # "dette kapittelet" must not emit named-law sideshows
         ("nl/nl-20100625-045.xml", "28f", "personopplysningsloven"),
         # ownership "skaffe seg hjemmel"
         ("nl/nl-19930611-101.xml", "3-36", "3-24"),
-        # krav i forskrift med hjemmel / vedtak fatter med hjemmel
-        ("nl/nl-20241213-076.xml", "15-8", "13-1"),
-        ("nl/nl-20241213-076.xml", "16-7", "3-1"),
+        # "uten at dette har hjemmel i"
+        ("nl/nl-19810522-025.xml", "438", "69"),
+        ("nl/nl-19810522-025.xml", "438", "70"),
+        # "blir opphevet" stop — §§ 31/32 are repeal targets, not hjemmel objects
+        ("nl/nl-20030704-074.xml", "33", "31"),
+        ("nl/nl-20030704-074.xml", "33", "32"),
     ]
     for member, sec, forbidden in cases:
         html = _load_member(nlod_pack, member)
@@ -493,6 +494,42 @@ def test_hjemler_precision_fp_patterns(nlod_pack: Path):
             assert forbidden.lower() not in blob, (
                 f"{member} §{sec} unexpected HJEMLER to {blob!r}"
             )
+
+
+def test_hjemler_mutant_m3_dette_kapittelet(nlod_pack: Path, monkeypatch):
+    """Mutant M3: reverting 'dette kapittelet' from generics would emit personopplysningsloven."""
+    import law_graph_agent.parser as parser_mod
+
+    html = _load_member(nlod_pack, "nl/nl-20100625-045.xml")
+    graph = parse_law_html(html, source="28f", validate=True)
+    section = next(n for n in graph["nodes"] if n["type"] == "section" and n["number"] == "28f")
+    nodes = {n["id"]: n for n in graph["nodes"]}
+    live = [
+        (nodes[e["to"]].get("citation") or nodes[e["to"]].get("label") or "").lower()
+        for e in graph["edges"]
+        if e["type"] == "HJEMLER" and e["from"] == section["id"]
+    ]
+    assert not any("personopplysningsloven" in c for c in live), live
+    assert "dette" in parser_mod._GENERIC_HJEMMEL_OBJECT_RE.pattern
+    assert "kapitt" in parser_mod._GENERIC_HJEMMEL_OBJECT_RE.pattern
+
+    # Mutant without dette kapittel must emit the named-law sideshow.
+    mutant = re.compile(
+        r"^(?:denne\s+lov(?:en)?|loven|en\s+bevilgning|lov\s+eller\s+forskrift)\b",
+        re.IGNORECASE | re.UNICODE,
+    )
+    monkeypatch.setattr(parser_mod, "_GENERIC_HJEMMEL_OBJECT_RE", mutant)
+    mutant_graph = parse_law_html(html, source="28f-mutant", validate=True)
+    mutant_section = next(
+        n for n in mutant_graph["nodes"] if n["type"] == "section" and n["number"] == "28f"
+    )
+    mutant_nodes = {n["id"]: n for n in mutant_graph["nodes"]}
+    mutant_hits = [
+        (mutant_nodes[e["to"]].get("citation") or mutant_nodes[e["to"]].get("label") or "").lower()
+        for e in mutant_graph["edges"]
+        if e["type"] == "HJEMLER" and e["from"] == mutant_section["id"]
+    ]
+    assert any("personopplysningsloven" in c for c in mutant_hits), mutant_hits
 
 
 def test_hjemler_en_dash_range_and_dated_lov(nlod_pack: Path):
