@@ -139,11 +139,15 @@ def load_age(conn, graph: dict[str, Any]) -> float:
             if node.get("number") is not None:
                 props["number"] = node["number"]
             by_label[label].append((json.dumps(props, ensure_ascii=False),))
+        # Batch inserts — a single executemany of ~500k Paragraph rows can stall
+        # for tens of minutes on apache/age; page through in chunks.
+        page = int(os.environ.get("BENCH_AGE_PAGE", "5000"))
         for label, rows in by_label.items():
-            cur.executemany(
-                f'INSERT INTO {GRAPH_NAME}."{label}" (properties) VALUES (%s::agtype)',
-                rows,
-            )
+            for offset in range(0, len(rows), page):
+                cur.executemany(
+                    f'INSERT INTO {GRAPH_NAME}."{label}" (properties) VALUES (%s::agtype)',
+                    rows[offset : offset + page],
+                )
 
         gid_by_id: dict[str, Any] = {}
         for label in labels:
@@ -165,12 +169,14 @@ def load_age(conn, graph: dict[str, Any]) -> float:
             if src is None or dst is None:
                 continue
             by_rel[str(edge["type"])].append((src, dst))
+        page = int(os.environ.get("BENCH_AGE_PAGE", "5000"))
         for rel, rows in by_rel.items():
-            cur.executemany(
-                f'INSERT INTO {GRAPH_NAME}."{rel}" (start_id, end_id, properties) '
-                f"VALUES (%s, %s, '{{}}'::agtype)",
-                rows,
-            )
+            for offset in range(0, len(rows), page):
+                cur.executemany(
+                    f'INSERT INTO {GRAPH_NAME}."{rel}" (start_id, end_id, properties) '
+                    f"VALUES (%s, %s, '{{}}'::agtype)",
+                    rows[offset : offset + page],
+                )
     return round((time.perf_counter() - start) * 1000.0, 3)
 
 
