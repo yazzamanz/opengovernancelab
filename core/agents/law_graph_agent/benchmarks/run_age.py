@@ -40,8 +40,12 @@ LABELS = {
 
 
 def postgres_dsn() -> str:
-    return os.environ.get("DATABASE_URL") or os.environ.get(
-        "BENCH_PG_DSN", "dbname=ogl_bench"
+    # Prefer a dedicated AGE DSN so corpus runs can keep PostgreSQL 17 and AGE
+    # on different ports (e.g. postgres:17 on 5435, apache/age on 5434).
+    return (
+        os.environ.get("BENCH_AGE_DSN")
+        or os.environ.get("DATABASE_URL")
+        or os.environ.get("BENCH_PG_DSN", "dbname=ogl_bench")
     )
 
 

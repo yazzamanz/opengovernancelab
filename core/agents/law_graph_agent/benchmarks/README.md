@@ -26,17 +26,20 @@ legal interpretation.
 From the repository root:
 
 ```bash
-# Dev extras cover pyshacl/rdflib (SHACL gate). Benchmark extras:
-pip install -e ".[dev]"
-pip install pyoxigraph "psycopg[binary]"
+# Dev extras cover pyshacl/rdflib (SHACL gate). Benchmark extras are pinned:
+pip install -e ".[dev,bench]"   # pyoxigraph==0.5.14, psycopg[binary]==3.3.10
 
 # Full orchestration (skips engines that are not available)
 python core/agents/law_graph_agent/benchmarks/run_all.py
 ```
 
+Pinned images: **`postgres:17`**, **`apache/age`** (AGE 1.7 on PG17).
+`run_all.py` writes results JSON with engine versions, UTC timestamp,
+warmup/repeat counts, median latency, and raw per-query timings.
+
 Results are written to
 `core/agents/law_graph_agent/benchmarks/results/benchmark_results.json`
-with `load_time_ms`, per-query `query_latency_ms`, and parity flags.
+with `load_time_ms`, per-query `query_latency_ms` / `raw_timings_ms`, and parity flags.
 
 Override the graph: `BENCH_GRAPH=/path/to/graph.json` or `--graph`.
 

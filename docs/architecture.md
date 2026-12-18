@@ -248,8 +248,9 @@ flowchart TB
 
 ### Phase 1B — sentrale forskrifter, SHACL, store benchmark
 
-- Ingest `gjeldende-sentrale-forskrifter` (SHA-256 pin), emit `forskrift` nodes with canonical ELI, and `HJEMLER` from `dd.basedOn`.
-- pyshacl CI gate with injected-defect tests.
+- Ingest `gjeldende-sentrale-forskrifter` (SHA-256 pin), emit `forskrift:{lov_id}` nodes with dokid + canonical ELI, and `HJEMLER` from `dd.basedOn`.
+- Deterministic regulations export (`regulations.jsonl` / `based_on.jsonl` / NLOD 2.0 manifest) for Lag-3 consumers (issue #23); derived outputs stay out of git.
+- pyshacl CI gate with injected-defect tests (real-XML fixture + pack SHACL).
 - Reproducible PostgreSQL 17 / Oxigraph / AGE benchmark and the decision note above.
 
 ### Phase 2 — Lag 2 Konsekvens
