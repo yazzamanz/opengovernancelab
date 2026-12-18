@@ -1,0 +1,167 @@
+{
+  "conformance_no_on_500_set": {
+    "conforms": false,
+    "data_triples": 37490,
+    "groups": [
+      {
+        "constraint": "DatatypeConstraintComponent",
+        "count": 2034,
+        "example": {
+          "focus_node": "nfee20d87d8b44ff6b78cb06036099937b3523",
+          "message": "Egenskapen time:hour kan ha maks. 1 verdi som SKAL være av datatype xsd:nonNegativeInteger",
+          "value": "8"
+        },
+        "focus_nodes": 2034,
+        "path": "http://www.w3.org/2006/time#hour",
+        "severity": "Violation"
+      },
+      {
+        "constraint": "DatatypeConstraintComponent",
+        "count": 2034,
+        "example": {
+          "focus_node": "nfee20d87d8b44ff6b78cb06036099937b3523",
+          "message": "The property time:minute may have max. 1 value which MUST be of datatype xsd:nonNegativeInteger",
+          "value": "30"
+        },
+        "focus_nodes": 2034,
+        "path": "http://www.w3.org/2006/time#minute",
+        "severity": "Violation"
+      },
+      {
+        "constraint": "PatternConstraintComponent",
+        "count": 1319,
+        "example": {
+          "focus_node": "https://raw.githubusercontent.com/Informasjonsforvaltning/fdk-testdata/refs/heads/master/testdata/tjeneste_hendelse-cpsv-testdata-500.ttl#lov-offentlig-tjeneste-056",
+          "message": "Egenskapen dct:language SKAL ha verdi hentet fra http://publications.europa.eu/resource/authority/language/",
+          "value": "https://publications.europa.eu/resource/authority/language/NOB"
+        },
+        "focus_nodes": 801,
+        "path": "http://purl.org/dc/terms/language",
+        "severity": "Violation"
+      },
+      {
+        "constraint": "ClassConstraintComponent",
+        "count": 500,
+        "example": {
+          "focus_node": "https://raw.githubusercontent.com/Informasjonsforvaltning/fdk-testdata/refs/heads/master/testdata/tjeneste_hendelse-cpsv-testdata-500.ttl#tjeneste-026",
+          "message": "Egenskapen dct:subject SKAL referere til en instans av skos:Concept",
+          "value": "https://concept-catalog.fellesdatakatalog.digdir.no/collections/991825827/concepts/4edbe539-9e64-4e74-8505-091f0a57bc9b"
+        },
+        "focus_nodes": 500,
+        "path": "http://purl.org/dc/terms/subject",
+        "severity": "Warning"
+      },
+      {
+        "constraint": "MinCountConstraintComponent",
+        "count": 300,
+        "example": {
+          "focus_node": "https://raw.githubusercontent.com/Informasjonsforvaltning/fdk-testdata/refs/heads/master/testdata/tjeneste_hendelse-cpsv-testdata-500.ttl#virksomhetshendelse-010",
+          "message": "The property cv:contactPoint MUST have min. 1 value which MUST refer to an instance of cv:ContactPoint",
+          "value": "None"
+        },
+        "focus_nodes": 300,
+        "path": "http://data.europa.eu/m8g/contactPoint",
+        "severity": "Violation"
+      },
+      {
+        "constraint": "OrConstraintComponent",
+        "count": 296,
+        "example": {
+          "focus_node": "https://raw.githubusercontent.com/Informasjonsforvaltning/fdk-testdata/refs/heads/master/testdata/tjeneste_hendelse-cpsv-testdata-500.ttl#tjeneste-026",
+          "message": "The value of the property dct:spatial MUST be chosen from the controlled vocabularies http://publications.europa.eu/resource/authority/continent, http://publications.europa.eu/resource/authority/country, http://publications.europa.eu/resource/authority/place or http://sws.geonames.org",
+          "value": "https://data.geonorge.no/administrativeEnheter/fylke/id/173159"
+        },
+        "focus_nodes": 200,
+        "path": "http://purl.org/dc/terms/spatial",
+        "severity": "Violation"
+      },
+      {
+        "constraint": "ClassConstraintComponent",
+        "count": 100,
+        "example": {
+          "focus_node": "https://raw.githubusercontent.com/Informasjonsforvaltning/fdk-testdata/refs/heads/master/testdata/tjeneste_hendelse-cpsv-testdata-500.ttl#catalog_500",
+          "message": "The property dcatno:containsService MUST have min. 1 value which MUST refer to an instance of cpsvno:Service or cpsv:PublicService",
+          "value": "https://raw.githubusercontent.com/Informasjonsforvaltning/fdk-testdata/refs/heads/master/testdata/tjeneste_hendelse-cpsv-testdata-500.ttl#offentlig-tjeneste-038"
+        },
+        "focus_nodes": 1,
+        "path": "https://data.norge.no/vocabulary/dcatno#containsService",
+        "severity": "Violation"
+      },
+      {
+        "constraint": "MinCountConstraintComponent",
+        "count": 2,
+        "example": {
+          "focus_node": "https://staging.fellesdatakatalog.digdir.no/organizations/312922304",
+          "message": "Egenskapen skos:prefLabel SKAL ha min. 1 verdi som SKAL være av datatype rdf:langString",
+          "value": "None"
+        },
+        "focus_nodes": 2,
+        "path": "http://www.w3.org/2004/02/skos/core#prefLabel",
+        "severity": "Violation"
+      }
+    ],
+    "result_count": 6585,
+    "shapes": "CPSV-AP-NO v1 SHACL"
+  },
+  "reference_commits": {
+    "fdk-testdata": "95c5deb333cfee91e863c4d26d3ca1b5a932eda9"
+  },
+  "runs": [
+    {
+      "duplicate_ids": 0,
+      "file_mb": 0.2,
+      "legal_links": 20,
+      "ms_pipeline_per_service": 1.1,
+      "ok": true,
+      "peak_rss_mb": 39.0,
+      "seconds_parse_rdflib": 0.133,
+      "seconds_pipeline": 0.022,
+      "services": 20,
+      "services_with_event": 20,
+      "set": "50",
+      "triples": 3763
+    },
+    {
+      "duplicate_ids": 0,
+      "file_mb": 2.2,
+      "legal_links": 200,
+      "ms_pipeline_per_service": 1.22,
+      "ok": true,
+      "peak_rss_mb": 124.0,
+      "seconds_parse_rdflib": 0.996,
+      "seconds_pipeline": 0.244,
+      "services": 200,
+      "services_with_event": 192,
+      "set": "500",
+      "triples": 37490
+    },
+    {
+      "duplicate_ids": 0,
+      "file_mb": 20.8,
+      "legal_links": 2000,
+      "ms_pipeline_per_service": 2.564,
+      "ok": true,
+      "peak_rss_mb": 880.6,
+      "seconds_parse_rdflib": 11.63,
+      "seconds_pipeline": 5.129,
+      "services": 2000,
+      "services_with_event": 1899,
+      "set": "5000",
+      "triples": 368288
+    },
+    {
+      "duplicate_ids": 0,
+      "file_mb": 83.7,
+      "legal_links": 8000,
+      "ms_pipeline_per_service": 2.526,
+      "ok": true,
+      "peak_rss_mb": 3100.5,
+      "seconds_parse_rdflib": 48.258,
+      "seconds_pipeline": 20.208,
+      "services": 8000,
+      "services_with_event": 7597,
+      "set": "20000",
+      "triples": 1474811
+    }
+  ]
+}

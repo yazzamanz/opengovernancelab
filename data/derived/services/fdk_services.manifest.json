@@ -1,34 +1,41 @@
 {
-  "connector_version": "0.1.0",
+  "connector_version": "0.2.0",
   "count_matches_endpoint": true,
   "distinct_competent_authorities": 77,
   "distinct_legal_targets": 23,
   "duplicate_ids": [],
   "endpoint_count": 1610,
   "endpoint_count_before_fetch": 1610,
+  "export_mode": "passthrough",
+  "jurisdiction": "NO",
   "legal_link_count": 37,
-  "legal_links_by_granularity": {
-    "law": 4,
-    "section": 33
+  "legal_links_by_pattern": {
+    "direct_url": 37
   },
+  "missing_authority_id": [],
   "missing_competent_authority": [],
-  "missing_orgnr": [],
   "missing_provenance": [],
   "missing_title": [],
   "ok": true,
-  "query_sha256": "0ff6c772546a510cdc8da9a038e1458753c8be0e7b76ac6c35cf87d59ba7f9b5",
-  "retrieved_at": "2026-12-18T12:26:02Z",
+  "query_sha256": "53ecdeb001fa1df5288a2c3a9ab7d0d52269ac05c66f7cc840962a2b9265b5c3",
+  "retrieved_at": "2026-12-18T13:17:08Z",
   "service_count": 1610,
   "services_by_host": {
     "data.brreg.no": 8,
     "platform.altinn.no": 1602
   },
+  "services_with_audience": 0,
+  "services_with_classification": 0,
   "services_with_conflicting_text": 145,
   "services_with_contact_point": 1350,
+  "services_with_event": 0,
   "services_with_keywords": 364,
   "services_with_legal_links": 8,
+  "services_with_spatial": 0,
+  "services_with_thematic_area": 0,
+  "source": "fdk",
   "source_changed_during_fetch": false,
   "source_url": "https://sparql.fellesdatakatalog.digdir.no",
-  "triple_count": 18276,
+  "triple_count": 23492,
   "unmodelled_predicates": []
 }

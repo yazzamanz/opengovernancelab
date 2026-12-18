@@ -1,0 +1,178 @@
+{
+  "api_page_count": 30,
+  "conformance_eu_sample": {
+    "conforms": false,
+    "data_triples": 17455,
+    "groups": [
+      {
+        "constraint": "ClassConstraintComponent",
+        "count": 1000,
+        "example": {
+          "focus_node": "https://api.palvelutietovaranto.suomi.fi/api/v11/Service/e161e472-4386-43bf-ba1b-466e1341a2eb",
+          "message": "Value does not have class <http://data.europa.eu/m8g/PublicOrganisation>",
+          "value": "https://api.palvelutietovaranto.suomi.fi/api/v11/Organization/3d1af484-a9e5-48d9-a2bd-5dff975a0034"
+        },
+        "focus_nodes": 1000,
+        "path": "http://data.europa.eu/m8g/hasCompetentAuthority",
+        "severity": "Violation"
+      }
+    ],
+    "result_count": 1000,
+    "shapes": "CPSV-AP 3.2.0 SHACL"
+  },
+  "limit": null,
+  "listed_but_not_served": [
+    "52574749-d6b4-4ef7-843e-8d42c6a95ff6"
+  ],
+  "listed_ids": 29551,
+  "mapping_version": "ptv-v11-to-cpsv-ap/0.3",
+  "peak_rss_mb": 2778.2,
+  "reference_commits": {
+    "eu-cpsv-ap": "e5b6f0662984887027d141c3f7a239a34da5db3f"
+  },
+  "report": {
+    "connector_version": "0.2.0",
+    "count_matches_endpoint": true,
+    "distinct_competent_authorities": 1441,
+    "distinct_legal_targets": 2609,
+    "duplicate_ids": [],
+    "endpoint_count": 29550,
+    "export_mode": "mapped",
+    "jurisdiction": "FI",
+    "legal_link_count": 6234,
+    "legal_links_by_pattern": {
+      "legal_resource": 6234
+    },
+    "missing_authority_id": [],
+    "missing_competent_authority": [],
+    "missing_provenance": [],
+    "missing_title": [],
+    "ok": true,
+    "query_sha256": "7e30d9930dfb8fa4e7304d66fba770637a512ecf4ec9dc9120e4947e48b9c61d",
+    "retrieved_at": "2026-12-18T14:21:46Z",
+    "service_count": 29550,
+    "services_by_host": {
+      "api.palvelutietovaranto.suomi.fi": 29550
+    },
+    "services_with_audience": 29550,
+    "services_with_classification": 29522,
+    "services_with_conflicting_text": 0,
+    "services_with_contact_point": 0,
+    "services_with_event": 2843,
+    "services_with_keywords": 3177,
+    "services_with_legal_links": 3731,
+    "services_with_spatial": 29550,
+    "services_with_thematic_area": 29550,
+    "source": "ptv",
+    "source_url": "https://api.palvelutietovaranto.suomi.fi/api/v11",
+    "triple_count": 543136,
+    "unmodelled_predicates": [
+      "http://purl.org/dc/terms/isVersionOf"
+    ]
+  },
+  "seconds_build_and_write": 15.79,
+  "seconds_fetch": 1858.18,
+  "services_from_general_description": 11592,
+  "shacl_sample_services": 1000,
+  "source_records_returned": 29550,
+  "top_audiences": [
+    [
+      "Citizens",
+      27178
+    ],
+    [
+      "Businesses and non-government organizations",
+      9039
+    ],
+    [
+      "Businesses operating in the domestic (Finnish) market",
+      7150
+    ],
+    [
+      "Children and families with children",
+      6786
+    ],
+    [
+      "Young people",
+      5220
+    ],
+    [
+      "Non-government organizations",
+      2925
+    ],
+    [
+      "Seniors",
+      2672
+    ],
+    [
+      "Authorities",
+      1966
+    ],
+    [
+      "Disabled people",
+      1568
+    ],
+    [
+      "Employers",
+      1489
+    ],
+    [
+      "Finnish startups",
+      1429
+    ],
+    [
+      "Foreign entrepreneurs in Finland",
+      1224
+    ]
+  ],
+  "top_life_events": [
+    [
+      "Losing a job",
+      668
+    ],
+    [
+      "Falling seriously ill",
+      512
+    ],
+    [
+      "Having a child",
+      438
+    ],
+    [
+      "Building a home",
+      411
+    ],
+    [
+      "Rehabilition",
+      315
+    ],
+    [
+      "Moving",
+      313
+    ],
+    [
+      "Immigrating to Finland",
+      307
+    ],
+    [
+      "Death of a close family member",
+      247
+    ],
+    [
+      "Beginning full-time studies",
+      224
+    ],
+    [
+      "Giving informal care",
+      203
+    ],
+    [
+      "Divorce",
+      196
+    ],
+    [
+      "Retirement",
+      145
+    ]
+  ]
+}

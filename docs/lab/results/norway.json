@@ -1,0 +1,178 @@
+{
+  "conformance_eu": {
+    "conforms": false,
+    "data_triples": 23492,
+    "groups": [
+      {
+        "constraint": "ClassConstraintComponent",
+        "count": 1610,
+        "example": {
+          "focus_node": "https://platform.altinn.no/resourceRegistry/brg-migratedcorrespondence-4535-1",
+          "message": "Value does not have class <http://data.europa.eu/m8g/PublicOrganisation>",
+          "value": "https://organization-catalogue.fellesdatakatalog.digdir.no/organizations/974760673"
+        },
+        "focus_nodes": 1610,
+        "path": "http://data.europa.eu/m8g/hasCompetentAuthority",
+        "severity": "Violation"
+      },
+      {
+        "constraint": "ClassConstraintComponent",
+        "count": 741,
+        "example": {
+          "focus_node": "https://platform.altinn.no/resourceRegistry/ske-motorvogn-soknad-engangsavgift-refusjon-utfoersel/contactpoint/0",
+          "message": "Value does not have class foaf:Document",
+          "value": "https://www.skatteetaten.no/kontakt/"
+        },
+        "focus_nodes": 741,
+        "path": "http://data.europa.eu/m8g/contactPage",
+        "severity": "Violation"
+      },
+      {
+        "constraint": "MinCountConstraintComponent",
+        "count": 38,
+        "example": {
+          "focus_node": "https://organization-catalogue.fellesdatakatalog.digdir.no/organizations/971527412",
+          "message": "Less than 1 values on <https://organization-catalogue.fellesdatakatalog.digdir.no/organizations/971527412>->dc1:title",
+          "value": "None"
+        },
+        "focus_nodes": 38,
+        "path": "http://purl.org/dc/terms/title",
+        "severity": "Violation"
+      },
+      {
+        "constraint": "ClassConstraintComponent",
+        "count": 37,
+        "example": {
+          "focus_node": "https://data.brreg.no/oppgaveregisteret/api/skjema/1E6W",
+          "message": "Value does not have class <http://purl.org/vocab/cpsv#Rule>",
+          "value": "https://lovdata.no/dokument/NL/lov/1997-06-13-44/%C2%A78-10"
+        },
+        "focus_nodes": 8,
+        "path": "http://purl.org/vocab/cpsv#follows",
+        "severity": "Violation"
+      }
+    ],
+    "result_count": 2426,
+    "shapes": "CPSV-AP 3.2.0 SHACL"
+  },
+  "conformance_no": {
+    "conforms": false,
+    "data_triples": 23492,
+    "groups": [
+      {
+        "constraint": "ClassConstraintComponent",
+        "count": 1610,
+        "example": {
+          "focus_node": "https://platform.altinn.no/resourceRegistry/brg-migratedcorrespondence-4535-1",
+          "message": "The property cv:hasCompetentAuthority MUST have min. 1 which MUST refer to an instance of cv:PublicOrganisation",
+          "value": "https://organization-catalogue.fellesdatakatalog.digdir.no/organizations/974760673"
+        },
+        "focus_nodes": 1610,
+        "path": "http://data.europa.eu/m8g/hasCompetentAuthority",
+        "severity": "Violation"
+      },
+      {
+        "constraint": "MinCountConstraintComponent",
+        "count": 260,
+        "example": {
+          "focus_node": "https://platform.altinn.no/resourceRegistry/brg-migratedcorrespondence-4535-1",
+          "message": "The property cv:contactPoint MUST have min. 1 value which MUST refer to an instance of cv:ContactPoint",
+          "value": "None"
+        },
+        "focus_nodes": 260,
+        "path": "http://data.europa.eu/m8g/contactPoint",
+        "severity": "Violation"
+      },
+      {
+        "constraint": "OrConstraintComponent",
+        "count": 57,
+        "example": {
+          "focus_node": "https://platform.altinn.no/resourceRegistry/pol-melding-ressurs/contactpoint/0",
+          "message": "At least one of the properties cv:email, cv:contactPage or cv:telephone SHOULD have value, although all are optional.",
+          "value": "https://platform.altinn.no/resourceRegistry/pol-melding-ressurs/contactpoint/0"
+        },
+        "focus_nodes": 57,
+        "path": "None",
+        "severity": "Warning"
+      },
+      {
+        "constraint": "MinCountConstraintComponent",
+        "count": 38,
+        "example": {
+          "focus_node": "https://organization-catalogue.fellesdatakatalog.digdir.no/organizations/971527412",
+          "message": "The property dct:title MUST have min. 1 value which MUST be of datatype rdf:langString",
+          "value": "None"
+        },
+        "focus_nodes": 38,
+        "path": "http://purl.org/dc/terms/title",
+        "severity": "Violation"
+      },
+      {
+        "constraint": "ClassConstraintComponent",
+        "count": 37,
+        "example": {
+          "focus_node": "https://data.brreg.no/oppgaveregisteret/api/skjema/1E6W",
+          "message": "The property cpsv:follows MUST refer to an instance of cpsv:Rule",
+          "value": "https://lovdata.no/dokument/NL/lov/1997-06-13-44/%C2%A78-10"
+        },
+        "focus_nodes": 8,
+        "path": "http://purl.org/vocab/cpsv#follows",
+        "severity": "Violation"
+      }
+    ],
+    "result_count": 2002,
+    "shapes": "CPSV-AP-NO v1 SHACL"
+  },
+  "cross_check": {
+    "matches_connector": true,
+    "rdflib_public_services": 1610,
+    "rdflib_triples": 23492
+  },
+  "reference_commits": {
+    "cpsv-ap-no": "d2c873467c2339bdf5356f7e5fe8429773f119e5",
+    "eu-cpsv-ap": "e5b6f0662984887027d141c3f7a239a34da5db3f"
+  },
+  "report": {
+    "connector_version": "0.2.0",
+    "count_matches_endpoint": true,
+    "distinct_competent_authorities": 77,
+    "distinct_legal_targets": 23,
+    "duplicate_ids": [],
+    "endpoint_count": 1610,
+    "endpoint_count_before_fetch": 1610,
+    "export_mode": "passthrough",
+    "jurisdiction": "NO",
+    "legal_link_count": 37,
+    "legal_links_by_pattern": {
+      "direct_url": 37
+    },
+    "missing_authority_id": [],
+    "missing_competent_authority": [],
+    "missing_provenance": [],
+    "missing_title": [],
+    "ok": true,
+    "query_sha256": "53ecdeb001fa1df5288a2c3a9ab7d0d52269ac05c66f7cc840962a2b9265b5c3",
+    "retrieved_at": "2026-12-18T13:17:08Z",
+    "service_count": 1610,
+    "services_by_host": {
+      "data.brreg.no": 8,
+      "platform.altinn.no": 1602
+    },
+    "services_with_audience": 0,
+    "services_with_classification": 0,
+    "services_with_conflicting_text": 145,
+    "services_with_contact_point": 1350,
+    "services_with_event": 0,
+    "services_with_keywords": 364,
+    "services_with_legal_links": 8,
+    "services_with_spatial": 0,
+    "services_with_thematic_area": 0,
+    "source": "fdk",
+    "source_changed_during_fetch": false,
+    "source_url": "https://sparql.fellesdatakatalog.digdir.no",
+    "triple_count": 23492,
+    "unmodelled_predicates": []
+  },
+  "seconds_fetch_and_build": 10.3,
+  "two_live_fetches_byte_identical": true
+}

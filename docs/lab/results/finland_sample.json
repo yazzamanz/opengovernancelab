@@ -1,0 +1,176 @@
+{
+  "api_page_count": 30,
+  "conformance_eu_sample": {
+    "conforms": false,
+    "data_triples": 17455,
+    "groups": [
+      {
+        "constraint": "ClassConstraintComponent",
+        "count": 1000,
+        "example": {
+          "focus_node": "https://api.palvelutietovaranto.suomi.fi/api/v11/Service/b08a5d52-72ec-4031-a8be-e5a3daa1eafc",
+          "message": "Value does not have class <http://data.europa.eu/m8g/PublicOrganisation>",
+          "value": "https://api.palvelutietovaranto.suomi.fi/api/v11/Organization/a477a607-1e7e-467e-be2d-978f6e67c4f2"
+        },
+        "focus_nodes": 1000,
+        "path": "http://data.europa.eu/m8g/hasCompetentAuthority",
+        "severity": "Violation"
+      }
+    ],
+    "result_count": 1000,
+    "shapes": "CPSV-AP 3.2.0 SHACL"
+  },
+  "limit": 2000,
+  "listed_but_not_served": [],
+  "listed_ids": 2000,
+  "mapping_version": "ptv-v11-to-cpsv-ap/0.3",
+  "peak_rss_mb": 157.7,
+  "reference_commits": {
+    "eu-cpsv-ap": "e5b6f0662984887027d141c3f7a239a34da5db3f"
+  },
+  "report": {
+    "connector_version": "0.2.0",
+    "count_matches_endpoint": true,
+    "distinct_competent_authorities": 183,
+    "distinct_legal_targets": 95,
+    "duplicate_ids": [],
+    "endpoint_count": 2000,
+    "export_mode": "mapped",
+    "jurisdiction": "FI",
+    "legal_link_count": 128,
+    "legal_links_by_pattern": {
+      "legal_resource": 128
+    },
+    "missing_authority_id": [],
+    "missing_competent_authority": [],
+    "missing_provenance": [],
+    "missing_title": [],
+    "ok": true,
+    "query_sha256": "7e30d9930dfb8fa4e7304d66fba770637a512ecf4ec9dc9120e4947e48b9c61d",
+    "retrieved_at": "2026-12-18T13:50:30Z",
+    "service_count": 2000,
+    "services_by_host": {
+      "api.palvelutietovaranto.suomi.fi": 2000
+    },
+    "services_with_audience": 2000,
+    "services_with_classification": 2000,
+    "services_with_conflicting_text": 0,
+    "services_with_contact_point": 0,
+    "services_with_event": 71,
+    "services_with_keywords": 49,
+    "services_with_legal_links": 101,
+    "services_with_spatial": 2000,
+    "services_with_thematic_area": 2000,
+    "source": "ptv",
+    "source_url": "https://api.palvelutietovaranto.suomi.fi/api/v11",
+    "triple_count": 34589,
+    "unmodelled_predicates": [
+      "http://purl.org/dc/terms/isVersionOf"
+    ]
+  },
+  "seconds_build_and_write": 0.71,
+  "seconds_fetch": 58.69,
+  "services_from_general_description": 1788,
+  "shacl_sample_services": 1000,
+  "source_records_returned": 2000,
+  "top_audiences": [
+    [
+      "Citizens",
+      1982
+    ],
+    [
+      "Businesses and non-government organizations",
+      1412
+    ],
+    [
+      "Businesses operating in the domestic (Finnish) market",
+      1319
+    ],
+    [
+      "Young people",
+      214
+    ],
+    [
+      "Non-government organizations",
+      178
+    ],
+    [
+      "Children and families with children",
+      137
+    ],
+    [
+      "Authorities",
+      122
+    ],
+    [
+      "Finnish startups",
+      112
+    ],
+    [
+      "Large companies",
+      95
+    ],
+    [
+      "Foreign entrepreneurs in Finland",
+      84
+    ],
+    [
+      "Businesses going international",
+      78
+    ],
+    [
+      "Employers",
+      49
+    ]
+  ],
+  "top_life_events": [
+    [
+      "Building a home",
+      47
+    ],
+    [
+      "Moving",
+      15
+    ],
+    [
+      "Beginning full-time studies",
+      6
+    ],
+    [
+      "Losing a job",
+      5
+    ],
+    [
+      "Burdened by debt",
+      5
+    ],
+    [
+      "Rehabilition",
+      4
+    ],
+    [
+      "Having a child",
+      4
+    ],
+    [
+      "Conscription",
+      4
+    ],
+    [
+      "Moving from childhood home",
+      3
+    ],
+    [
+      "Immigrating to Finland",
+      1
+    ],
+    [
+      "Divorce",
+      1
+    ],
+    [
+      "Death of a close family member",
+      1
+    ]
+  ]
+}
