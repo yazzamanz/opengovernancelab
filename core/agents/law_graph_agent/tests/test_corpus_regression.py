@@ -371,17 +371,21 @@ def test_named_law_without_href_not_resolved(nlod_pack: Path):
 
 
 def test_hjemler_recall_floor_and_cases(nlod_pack: Path):
-    """HJEMLER recall floor plus concrete clause/list/dated-lov cases."""
+    """HJEMLER recall floor plus concrete clause/list/dated-lov cases.
+
+    Overtredelsesgebyr enumerations ('overtrer forskrift/enkeltvedtak gitt med
+    hjemmel i §…') are intentionally excluded — those are precision FPs, not
+    authorization edges from the gebyr section.
+    """
     cases = {
         "nl/nl-19581212-010.xml": ("25", {"28"}),  # not 28i
         "nl/nl-20010615-075.xml": ("39", None),  # lov 10. desember 1948 nr. 3
         "nl/nl-20170522-030.xml": ("23p", {"2-9"}),
         # 5-11 sits after "jf." — clause stop excludes it (precision > recall here)
         "nl/nl-20120622-043.xml": ("3", {"7-2", "8-6", "25-1"}),
-        "nl/nl-20010615-079.xml": ("96a", {"22", "26", "27", "30"}),
-        "nl/nl-20250620-102.xml": ("58", {"9", "10", "11", "45", "46", "48"}),
-        "nl/nl-20250610-033.xml": ("29", {"7", "15", "18"}),
         "nl/nl-20241213-076.xml": ("14-2", {"12-7", "14-3", "16-2", "16-3"}),
+        "nl/nl-19930611-101.xml": ("17-15", {"17-1", "17-13"}),  # en-dash range
+        "nl/nl-19710521-047.xml": ("47", "1871"),  # lov 3 mai 1871 (no nr.)
     }
     total = 0
     laws_with = 0
@@ -398,9 +402,16 @@ def test_hjemler_recall_floor_and_cases(nlod_pack: Path):
             if e["type"] == "HJEMLER" and e["from"] == section["id"]
         ]
         assert hits, f"{member} §{sec} expected HJEMLER"
-        citations = {nodes[e["to"]].get("citation", "").lower() for e in hits}
+        citations = {
+            (nodes[e["to"]].get("citation") or nodes[e["to"]].get("label") or "").lower()
+            for e in hits
+        }
         if expect_nums is None:
             assert any("1948" in c for c in citations)
+        elif isinstance(expect_nums, str):
+            assert any(expect_nums in c for c in citations), (
+                f"{member} §{sec} missing dated lov {expect_nums}: {citations}"
+            )
         else:
             for num in expect_nums:
                 assert any(
@@ -440,6 +451,21 @@ def test_hjemler_precision_fp_patterns(nlod_pack: Path):
         ("nl/nl-19900629-050.xml", "11-2", "11-3"),
         # pbl 6-4 overrun
         ("nl/nl-20090605-035.xml", "4", "6-4"),
+        # generic "i loven" must not pull earlier-sentence §§
+        ("nl/nl-20241213-076.xml", "15-12", "5-3"),
+        ("nl/nl-20241213-076.xml", "15-12", "6-4"),
+        ("nl/nl-20241213-076.xml", "15-12", "7-13"),
+        ("nl/nl-20000512-036.xml", "23a", "6"),
+        ("nl/nl-20000512-036.xml", "23a", "18"),
+        ("nl/nl-20240308-009.xml", "3-4", "3-1"),
+        ("nl/nl-20240308-009.xml", "3-4", "3-3"),
+        # "dette kapittelet" must not emit named-law sideshows
+        ("nl/nl-20100625-045.xml", "28f", "personopplysningsloven"),
+        # ownership "skaffe seg hjemmel"
+        ("nl/nl-19930611-101.xml", "3-36", "3-24"),
+        # krav i forskrift med hjemmel / vedtak fatter med hjemmel
+        ("nl/nl-20241213-076.xml", "15-8", "13-1"),
+        ("nl/nl-20241213-076.xml", "16-7", "3-1"),
     ]
     for member, sec, forbidden in cases:
         html = _load_member(nlod_pack, member)
@@ -467,6 +493,32 @@ def test_hjemler_precision_fp_patterns(nlod_pack: Path):
             assert forbidden.lower() not in blob, (
                 f"{member} §{sec} unexpected HJEMLER to {blob!r}"
             )
+
+
+def test_hjemler_en_dash_range_and_dated_lov(nlod_pack: Path):
+    """En-dash § ranges expand; dated lov without nr. is recalled."""
+    html = _load_member(nlod_pack, "nl/nl-19930611-101.xml")
+    graph = parse_law_html(html, source="sjofart", validate=True)
+    section = next(n for n in graph["nodes"] if n["type"] == "section" and n["number"] == "17-15")
+    nodes = {n["id"]: n for n in graph["nodes"]}
+    nums = {
+        nodes[e["to"]].get("number") or nodes[e["to"]].get("target_section")
+        for e in graph["edges"]
+        if e["type"] == "HJEMLER" and e["from"] == section["id"]
+    }
+    for expected in ("17-1", "17-7", "17-13"):
+        assert expected in nums, f"§17-15 missing range member {expected}: {nums}"
+
+    html = _load_member(nlod_pack, "nl/nl-19710521-047.xml")
+    graph = parse_law_html(html, source="brannfarlig", validate=True)
+    section = next(n for n in graph["nodes"] if n["type"] == "section" and n["number"] == "47")
+    nodes = {n["id"]: n for n in graph["nodes"]}
+    citations = [
+        (nodes[e["to"]].get("citation") or nodes[e["to"]].get("label") or "").lower()
+        for e in graph["edges"]
+        if e["type"] == "HJEMLER" and e["from"] == section["id"]
+    ]
+    assert any("1871" in c for c in citations), citations
 
 
 def test_hjemler_dedupe_same_href(nlod_pack: Path):
