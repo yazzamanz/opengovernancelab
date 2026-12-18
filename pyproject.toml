@@ -18,20 +18,24 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8.0"]
+# File source and SHACL check of the public_services connector.
+conformance = ["rdflib>=7.0", "pyshacl>=0.26"]
 
 [project.scripts]
 law-graph-agent = "law_graph_agent.cli:main"
+ogl-public-services = "public_services.__main__:main"
 
 [tool.setuptools.packages.find]
-where = ["core/agents/law_graph_agent"]
-include = ["law_graph_agent*"]
+where = ["core/agents/law_graph_agent", "core/connectors/public_services"]
+include = ["law_graph_agent*", "public_services*"]
 
 [tool.setuptools.package-data]
 law_graph_agent = ["schema.yaml"]
+public_services = ["reference/*.json", "reference/*.ttl"]
 
 [tool.pytest.ini_options]
 testpaths = ["core/agents/law_graph_agent/tests"]
-pythonpath = ["core/agents/law_graph_agent"]
+pythonpath = ["core/agents/law_graph_agent", "core/connectors/public_services"]
 markers = [
   "pack_smoke: full NLOD pack smoke (--pack-report); requires NLOD pack",
 ]

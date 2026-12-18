@@ -9,3 +9,8 @@ build/
 venv/
 /tmp/
 *.graph.json
+
+# Generated connector outputs are rebuilt by one command and stay out of git.
+# The small manifest (counts, checksums, licence) is kept.
+data/derived/**/*.jsonl
+data/derived/**/*.ttl

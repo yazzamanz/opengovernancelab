@@ -1,0 +1,219 @@
+{
+  "api_page_count": 30,
+  "conformance_eu_sample": {
+    "conforms": false,
+    "data_triples": 17455,
+    "export_mode": "mapped",
+    "groups": [
+      {
+        "accepted_reason": "PTV also lists companies and associations as responsible organisations, so they are not typed cv:PublicOrganisation.",
+        "cause": "connector_accepted",
+        "constraint": "ClassConstraintComponent",
+        "count": 1000,
+        "example": {
+          "focus_node": "https://api.palvelutietovaranto.suomi.fi/api/v11/Service/ca9496ac-37c9-4afb-9ac2-0de9e1163635",
+          "message": "Value does not have class <http://data.europa.eu/m8g/PublicOrganisation>",
+          "value": "https://api.palvelutietovaranto.suomi.fi/api/v11/Organization/7a50631d-e681-494b-a793-a17edd354ed2"
+        },
+        "focus_nodes": 1000,
+        "path": "http://data.europa.eu/m8g/hasCompetentAuthority",
+        "severity": "Violation"
+      }
+    ],
+    "result_count": 1000,
+    "results_by_cause": {
+      "connector_accepted": 1000
+    },
+    "results_by_severity": {
+      "Violation": 1000
+    },
+    "shapes": "CPSV-AP 3.2.0 SHACL",
+    "shapes_sha256": "a314fa6bf8e1b613af7ed75fb9f4423d30a16b6fb93b4d3f05168f697bc37b30"
+  },
+  "cross_check": {
+    "matches_connector": true,
+    "rdflib_public_services": 29551,
+    "rdflib_triples": 543156
+  },
+  "left_out_modified_after_pin": [],
+  "limit": null,
+  "listed_but_not_served": [
+    "52574749-d6b4-4ef7-843e-8d42c6a95ff6"
+  ],
+  "listed_ids": 29552,
+  "listing_pinned_before": "2026-12-18T14:57:03",
+  "mapping_version": "ptv-v11-to-cpsv-ap/0.4",
+  "peak_rss_mb": 2876.7,
+  "reference_commits": {
+    "eu-cpsv-ap": "e5b6f0662984887027d141c3f7a239a34da5db3f"
+  },
+  "report": {
+    "connector_version": "0.3.0",
+    "count_matches_endpoint": true,
+    "distinct_competent_authorities": 1441,
+    "distinct_legal_targets": 2609,
+    "duplicate_ids": [],
+    "duplicate_link_ids": [],
+    "endpoint_count": 29551,
+    "export_mode": "mapped",
+    "failures": [],
+    "jurisdiction": "FI",
+    "legal_link_count": 6234,
+    "legal_links_by_pattern": {
+      "legal_resource": 6234
+    },
+    "legal_links_target_not_in_current_law": 0,
+    "legal_links_with_eli": 0,
+    "licence": {
+      "attribution": "Digital and Population Data Services Agency (DVV), Suomi.fi Finnish Service Catalogue",
+      "claimed": "CC-BY-4.0",
+      "evidence": "https://avoindata.fi/data/en/dataset/palvelutietovaranto",
+      "verified": false
+    },
+    "missing_authority_id": [],
+    "missing_competent_authority": [],
+    "missing_provenance": [],
+    "missing_title": [],
+    "ok": true,
+    "outputs": {
+      "ptv_legal_links.jsonl": {
+        "bytes": 7401927,
+        "sha256": "1525381ff014a3544e675b9fe983de42f087c72021623d3a4c574f0b15f851b4"
+      },
+      "ptv_services.jsonl": {
+        "bytes": 116342812,
+        "sha256": "18cafe79ccb22eb5e97c20ecc55e09c1ffbaddec183e5f231d5f66d4687a4553"
+      },
+      "ptv_services.ttl": {
+        "bytes": 123077180,
+        "sha256": "91c6bad385989753187911ff900d5919a68069e50f6a16dc406442b3a860bd9f"
+      }
+    },
+    "query_sha256": "c045d7d3d12374e3e0bf3cbd5fc41816df35992a612e88c6ea381e4c1e1b5b64",
+    "retrieved_at": "2026-12-18T14:57:03Z",
+    "service_count": 29551,
+    "services_by_host": {
+      "api.palvelutietovaranto.suomi.fi": 29551
+    },
+    "services_with_audience": 29551,
+    "services_with_classification": 29523,
+    "services_with_conflicting_text": 0,
+    "services_with_contact_point": 0,
+    "services_with_event": 2844,
+    "services_with_keywords": 3177,
+    "services_with_legal_links": 3731,
+    "services_with_spatial": 29551,
+    "services_with_thematic_area": 29551,
+    "source": "ptv",
+    "source_url": "https://api.palvelutietovaranto.suomi.fi/api/v11",
+    "triple_count": 543156,
+    "unmodelled_predicates": [
+      "http://purl.org/dc/terms/isVersionOf"
+    ]
+  },
+  "seconds_build_and_write": 18.97,
+  "seconds_fetch": 1817.86,
+  "services_from_general_description": 11592,
+  "shacl_sample_services": 1000,
+  "source_records_kept": 29551,
+  "top_audiences": [
+    [
+      "Citizens",
+      27179
+    ],
+    [
+      "Businesses and non-government organizations",
+      9039
+    ],
+    [
+      "Businesses operating in the domestic (Finnish) market",
+      7150
+    ],
+    [
+      "Children and families with children",
+      6786
+    ],
+    [
+      "Young people",
+      5221
+    ],
+    [
+      "Non-government organizations",
+      2925
+    ],
+    [
+      "Seniors",
+      2672
+    ],
+    [
+      "Authorities",
+      1966
+    ],
+    [
+      "Disabled people",
+      1568
+    ],
+    [
+      "Employers",
+      1489
+    ],
+    [
+      "Finnish startups",
+      1429
+    ],
+    [
+      "Foreign entrepreneurs in Finland",
+      1224
+    ]
+  ],
+  "top_life_events": [
+    [
+      "Losing a job",
+      668
+    ],
+    [
+      "Falling seriously ill",
+      512
+    ],
+    [
+      "Having a child",
+      438
+    ],
+    [
+      "Building a home",
+      411
+    ],
+    [
+      "Rehabilition",
+      315
+    ],
+    [
+      "Moving",
+      313
+    ],
+    [
+      "Immigrating to Finland",
+      307
+    ],
+    [
+      "Death of a close family member",
+      247
+    ],
+    [
+      "Beginning full-time studies",
+      225
+    ],
+    [
+      "Giving informal care",
+      203
+    ],
+    [
+      "Divorce",
+      196
+    ],
+    [
+      "Retirement",
+      145
+    ]
+  ]
+}
