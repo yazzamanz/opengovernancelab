@@ -327,7 +327,15 @@ def test_run_writes_files_and_a_manifest_with_checksums_and_licence(tmp_path):
     assert manifest["licence"] == {
         "claimed": "CC0-1.0",
         "verified": False,
-        "evidence": fdk.PROFILE.licence_evidence,
+        "evidence": (
+            "https://data.norge.no/nb/datasets/1c1bea60-90de-3f52-9b2f-0329386a1013 "
+            "(Tjenestebeskrivelser på data.norge.no; Lisens: Creative Commons CC0 1.0 Universal; "
+            "dct:license http://publications.europa.eu/resource/authority/licence/CC0). "
+            "Parent dataset Felles datakatalog "
+            "https://data.norge.no/nb/datasets/134eae07-31bb-3449-8c58-55c8829bd787 "
+            "says Lisens: Ikke oppgitt. "
+            "written confirmation requested from Digdir / DVV"
+        ),
         "attribution": "Digitaliseringsdirektoratet, Felles datakatalog (data.norge.no)",
     }
     assert "1c1bea60-90de-3f52-9b2f-0329386a1013" in manifest["licence"]["evidence"]

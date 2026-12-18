@@ -108,7 +108,7 @@ Checked on 18 December 2026 against:
 | `core/agents/law_graph_agent/` | Builder track on main. Schema 1.2.0. | Emitted |
 | `core/connectors/public_services/` | Sources `fdk.py` and `ptv.py` inside one package. Not `core/connectors/fdk_services/`. | On main (merged PR #21) |
 | `core/connectors/altinn_resources/`, `dfo_statsregnskap/`, `ssb_pxweb/`, `ssb_klass/`, `stortinget/` | Not in the repository. | Provisional |
-| `core/ontology/` | Not in the repository. Cross-layer link types below are proposed for this folder. Changes need review from both tracks. | Provisional |
+| `core/ontology/` | Stub [`README`](../../core/ontology/README.md) only. No SHACL shapes and no ID tables. Cross-layer link types below are proposed. Changes need review from both tracks. | Stub on main |
 | `data/raw/<source>/<YYYY-MM-DD>/` | Not the path PR #21 uses. Raw downloads are not committed. | Provisional |
 | `data/derived/services/` | The connector writes `{prefix}_services.jsonl`, `{prefix}_legal_links.jsonl`, `{prefix}_services.ttl`, and `{prefix}_services.manifest.json`. The committed manifest is `fdk_services.manifest.json`. The generated JSONL and N-Triples are not in git. | On main (merged PR #21) |
 | `data/manifests/<source>.json` | Not created. Checksums live in the derived-services manifest. | Draft path, unused |
@@ -178,7 +178,7 @@ Vedlegg A of the proposal defines the legal relations the law graph already emit
 
 PR #26 allows a forskrift node as an endpoint of the same relations. It does not change those type names. That change is not on main.
 
-Proposed cross-layer types (`HAR_LOVHJEMMEL`, `FINANSIERES_AV`, `OVERFOERES_TIL`, `MAALES_AV`, `GJELDER_GRUPPE`, `I_REGION`, `TILHOERER_NIVAA`) are **not emitted**. They belong in `core/ontology/` when that folder exists, and they do not change the law-graph schema without builder agreement.
+Proposed cross-layer types (`HAR_LOVHJEMMEL`, `FINANSIERES_AV`, `OVERFOERES_TIL`, `MAALES_AV`, `GJELDER_GRUPPE`, `I_REGION`, `TILHOERER_NIVAA`) are **not emitted**. `core/ontology/` exists as a stub README and does not contain them. They do not change the law-graph schema without builder agreement.
 
 What PR #21 emits instead, for legal links the catalogue states:
 
@@ -216,13 +216,13 @@ The draft's single flat object is not what the code writes. Record the shape bel
   "source_uri": "https://platform.altinn.no/resourceRegistry/ssb-vedtak",
   "retrieved_at": "2026-12-18T12:00:00Z",
   "query_sha256": "...",
-  "licence": "NLOD-2.0",
+  "licence": "CC0-1.0",
   "licence_verified": false,
   "attribution": "Digitaliseringsdirektoratet, Felles datakatalog (data.norge.no)"
 }
 ```
 
-`validate` requires `source`, `source_url`, `source_uri`, `retrieved_at`, and `query_sha256`. The key is `licence`, not `license`. There is no `source_ref`, `source_sha256`, `valid_from`, `valid_to`, or `valid_from_raw` on these records. The snapshot checksum of a generated file is `outputs.<name>.sha256` on the manifest. The JSON above is what PR #21 writes today (`NLOD-2.0` for FDK, `CC-BY-4.0` for PTV, `licence_verified` false). The licence this contract expects for both catalogues is `CC0-1.0` (section 6). An unknown source leaves `licence` null rather than guessing.
+`validate` requires `source`, `source_url`, `source_uri`, `retrieved_at`, and `query_sha256`. The key is `licence`, not `license`. There is no `source_ref`, `source_sha256`, `valid_from`, `valid_to`, or `valid_from_raw` on these records. The snapshot checksum of a generated file is `outputs.<name>.sha256` on the manifest. The JSON above is what main emits for FDK (`CC0-1.0`, `licence_verified` false). PTV emits the same licence string and the same `licence_verified` false. Section 6 records that. An unknown source leaves `licence` null rather than guessing.
 
 **Law and forskrift nodes.** Top-level fields, not a provenance object. `valid_from` and `valid_to` are null or `YYYY-MM-DD`. `date_in_force_raw` keeps the header text verbatim (the draft's `valid_from_raw` name is not used). A multi-date or prose header, including "Kongen bestemmer", leaves `valid_from` null. Those dates are not copied onto sections or edges. HOL fixture: `date_in_force_raw` is `2012-01-01, 2012-07-01, 2014-04-01, 2016-01-01`, and `valid_from` is null. `meta.input_sha256` is the hash of the input document. There is no transaction-time column in schema 1.2.0.
 
@@ -230,26 +230,25 @@ Dates come only from the source and are never guessed. Unknown stays null.
 
 ## 6. Licences
 
-**Normative for readers of data this repository emits today.** FDK records `licence` `NLOD-2.0`. PTV records `licence` `CC-BY-4.0`. Both set `licence_verified` to false. Read those strings as what the files contain. Do not treat them as a confirmed publisher licence.
-
-**Target, pending confirmation.** `CC0-1.0` for both catalogues, with `licence_verified` still false until Digdir and DVV confirm in writing (requested). This pull request does not change the connector. A separate pull request will change the emitted strings. This is the catalogue licence for records the connector copies. It is not a decision to republish the law graph.
+**Emitted.** FDK and PTV both record `licence` `CC0-1.0`. `licence_verified` stays **false** until Digdir and DVV confirm in writing (requested). Read `CC0-1.0` as the value in the files. `licence_verified: false` means that written confirmation is still outstanding. This is the catalogue licence for records the connector copies. It is not a decision to republish the law graph.
 
 Checked 18 December 2026:
 
-- **FDK.** [Tjenestebeskrivelser på data.norge.no](https://data.norge.no/nb/datasets/1c1bea60-90de-3f52-9b2f-0329386a1013) states **Lisens: Creative Commons CC0 1.0 Universal**. Its RDF `dct:license` is [`http://publications.europa.eu/resource/authority/licence/CC0`](http://publications.europa.eu/resource/authority/licence/CC0). That dataset is part of [Felles datakatalog](https://data.norge.no/nb/datasets/134eae07-31bb-3449-8c58-55c8829bd787). The parent dataset's distribution says **Lisens: Ikke oppgitt**, and its RDF has no `dct:license`. The service-description dataset is the one that states the licence. PR #21's evidence URL is the parent page, which is why that pull request read the licence as missing.
+- **FDK.** [Tjenestebeskrivelser på data.norge.no](https://data.norge.no/nb/datasets/1c1bea60-90de-3f52-9b2f-0329386a1013) states **Lisens: Creative Commons CC0 1.0 Universal**. Its RDF `dct:license` is [`http://publications.europa.eu/resource/authority/licence/CC0`](http://publications.europa.eu/resource/authority/licence/CC0). That dataset is part of [Felles datakatalog](https://data.norge.no/nb/datasets/134eae07-31bb-3449-8c58-55c8829bd787). The parent dataset's distribution says **Lisens: Ikke oppgitt**, and its RDF has no `dct:license`. The connector's evidence string cites the service-description page and records that the parent says Ikke oppgitt.
 - **PTV.** [Suomi.fi Finnish Service Catalogue](https://avoindata.fi/data/en/dataset/palvelutietovaranto) states a CC0 waiver ("has waived all copyright and related or neighboring rights"). The PTV terms of use dated 3.9.2026, section 7 (*Palvelun omistus- ja muut immateriaalioikeudet*), say the published data "annetaan jatkohyödynnettäviksi CC0-lisenssillä". The terms PDF is [Käyttöehdot, 3.9.2026](https://cdn.verkkopalvelu.suomi.fi/files/Kayttoehdot_Suomi.fi_palvelutietovaranto_2026_julkaistava_versio-5e0ae55ade279e9918960fc3b2d137f3.pdf), linked from the [terms page](https://kehittajille.suomi.fi/palvelut/palvelutietovaranto/palvelutietovarannon-kayttoonotto/kayttoehdot).
 
-The strings above are what main `7943987` writes (the same lines as PR #21 head `785f8c58`). This pull request does not change that code:
+Main `deec653` (PR #28) emits `CC0-1.0` with `licence_verified: false`:
 
 | Place | What it records |
 | --- | --- |
-| `core/connectors/public_services/public_services/sources/fdk.py:106` | `licence_claimed="NLOD-2.0"` |
-| `core/connectors/public_services/public_services/sources/ptv.py:61` | `licence_claimed="CC-BY-4.0"` |
-| `core/connectors/public_services/tests/test_ptv.py:70` | asserts `provenance.licence == "CC-BY-4.0"` |
-| `core/connectors/public_services/README.md` licence table | FDK "NLOD 2.0 (claimed)", PTV "CC BY 4.0 (claimed)" |
-| `docs/lab/public-services-lab-2026-12-18.md` | records carry NLOD 2.0 for Norway and CC BY 4.0 for PTV, `licence_verified: false` |
+| `core/connectors/public_services/public_services/sources/fdk.py` | `licence_claimed="CC0-1.0"`, `licence_verified=False` |
+| `core/connectors/public_services/public_services/sources/ptv.py` | `licence_claimed="CC0-1.0"`, `licence_verified=False` |
+| `core/connectors/public_services/tests/test_ptv.py` | asserts `provenance.licence == "CC0-1.0"` and `licence_verified` is false |
+| `core/connectors/public_services/README.md` licence table | FDK and PTV both "CC0-1.0 (claimed)", verified no |
+| `docs/lab/public-services-lab-2026-12-18.md` | catalogue licences recorded as CC0-1.0, `licence_verified: false` |
+| `data/derived/services/fdk_services.manifest.json` | `licence.claimed` `CC0-1.0`, `licence.verified` false |
 
-[Issue #29](https://github.com/yazzamanz/opengovernancelab/issues/29) tracks the connector change that sets both emitted values to `CC0-1.0` once Digdir and DVV confirm in writing. That change is a separate pull request. The PTV terms also reserve DVV's right to change the open-data licence. Until the connector changes, readers see `NLOD-2.0` and `CC-BY-4.0` with `licence_verified: false`.
+The PTV terms also reserve DVV's right to change the open-data licence. Written confirmation from Digdir and DVV is still outstanding, so `licence_verified` stays false.
 
 **Lovdata packs.** The free public packs (gjeldende lover and sentrale forskrifter) are under [NLOD 2.0](https://data.norge.no/nlod/en/2.0), which requires attribution of the source. Åndsverkloven § 14 leaves the text of statutes, regulations, and decisions outside copyright for reuse of the text itself. Åndsverkloven § 24 and HR-2019-1725-A leave Lovdata's curated database arrangement protected. Build from the NLOD distributions and this repository's own structuring. Do not copy that database arrangement. See [`docs/architecture.md`](../architecture.md). Law-graph nodes do not carry a `licence` field. This contract does not add one.
 
@@ -301,7 +300,7 @@ Each item is a place the draft and the code disagree. The text above is what the
 9. **Service legal-link ids are a 20-hex sha256 under `link:`, and the type is `service_legal_link`.** The draft's `link:{type}:{from}:{to}` and the names `HAR_LOVHJEMMEL`, `FINANSIERES_AV`, `OVERFOERES_TIL`, `MAALES_AV`, `GJELDER_GRUPPE`, `I_REGION`, and `TILHOERER_NIVAA` are not emitted.
 10. **The connector does not normalise every Lovdata URL to a computed ELI, does not store `source_ref`, and does not set `target_granularity`.** It looks up `target_eli` from the current-laws pack for laws, keeps `target_url` and `section_raw`, and sets `granularity`. Regulations get no `target_eli`. Section anchors are not resolved to law-graph section ids.
 11. **Provenance is nested, and the spelling is `licence`.** Required keys are `source`, `source_url`, `source_uri`, `retrieved_at`, `query_sha256`. Also stored: `licence`, `licence_verified`, `attribution`. The draft's flat `license`, `source_ref`, `source_sha256`, `valid_from`, `valid_to`, and `valid_from_raw` on every node, edge, and link are not emitted. Law nodes use `date_in_force_raw`, not `valid_from_raw`, and only on the document node.
-12. **Catalogue licence is `CC0-1.0`, not the draft's NLOD 2.0 or CC BY 4.0.** The draft example is `"license": "NLOD 2.0"`, and it treats FDK as NLOD 2.0 and PTV as CC BY 4.0. The FDK service-description dataset and the PTV terms of use (3.9.2026, section 7) both state CC0 1.0. Section 6 has the pages. PR #21 still records `NLOD-2.0` and `CC-BY-4.0` at `fdk.py:106`, `ptv.py:61`, `test_ptv.py:70`, the README licence table, and `docs/lab/public-services-lab-2026-12-18.md`. `licence_verified` is false, pending written confirmation from Digdir / DVV (requested). This pull request does not change the connector. [Issue #29](https://github.com/yazzamanz/opengovernancelab/issues/29) tracks the follow-up that corrects those strings once that confirmation is in.
+12. **Catalogue licence emitted is `CC0-1.0`, not the draft's NLOD 2.0 or CC BY 4.0.** The draft example is `"license": "NLOD 2.0"`, and it treats FDK as NLOD 2.0 and PTV as CC BY 4.0. Main emits `CC0-1.0` for both, with `licence_verified` false until Digdir and DVV confirm in writing. Section 6 has the pages and the file locations.
 13. **Manifest path and fields.** The draft says `data/manifests/<source>.json`. PR #21 writes `data/derived/services/{prefix}_services.manifest.json`, including `shacl_shapes_sha256` and `cpsv_ap_no_version` on the FDK run.
 14. **Connector package.** The draft lists `core/connectors/fdk_services/` and separate Altinn, DFØ, SSB, and Stortinget packages. The code is `core/connectors/public_services/` with FDK and Finland PTV, on main since PR #21 merged. PTV is not in the draft's source list. `core/ontology/` has a stub README and no shapes.
 15. **JSONL lines are not sorted by `id`.** Keys inside each object are sorted. Line order follows the subject URI.

@@ -105,6 +105,30 @@ def test_required_pr_is_checked():
     assert any("related.prs is missing" in error for error in errors)
 
 
+def test_source_id_must_be_a_lowercase_slug():
+    text = VALID.replace("id: issue-3", "id: Not_A_Slug", 1)
+    errors = cf.front_matter_errors(text)
+    assert any("must be a lowercase slug" in error for error in errors)
+
+
+def test_source_entry_must_be_a_mapping():
+    text = VALID.replace(
+        "sources:\n"
+        "  - id: issue-3\n"
+        "    url: https://github.com/yazzamanz/opengovernancelab/issues/3\n"
+        "    kind: owner\n",
+        "sources:\n  - just-a-string\n",
+    )
+    errors = cf.front_matter_errors(text)
+    assert any("must be a mapping" in error for error in errors)
+
+
+def test_date_pattern_rejects_compact_iso():
+    text = VALID.replace('date: "2026-12-18"', 'date: "20261218"')
+    errors = cf.front_matter_errors(text)
+    assert any("date must be YYYY-MM-DD" in error for error in errors)
+
+
 def test_duplicate_source_id_fails():
     extra = (
         "  - id: issue-3\n"
