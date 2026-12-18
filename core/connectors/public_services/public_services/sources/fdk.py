@@ -101,11 +101,20 @@ PROFILE = SourceProfile(
     require_authority_id=True,
     legal_url_parser=parse_lovdata_url,
     legal_url_parser_name="lovdata",
-    # Claimed in QA review of PR #21. Not verified: Digdir's own dataset page for
-    # the catalogue states "License: Not provided" (checked 18 December 2026).
-    licence_claimed="NLOD-2.0",
+    # Publisher pages checked 18 December 2026. The service-description dataset
+    # states CC0; the parent catalogue does not. Verified stays false until
+    # Digdir confirms the claim in writing.
+    licence_claimed="CC0-1.0",
     licence_verified=False,
-    licence_evidence="https://data.norge.no/en/datasets/134eae07-31bb-3449-8c58-55c8829bd787",
+    licence_evidence=(
+        "https://data.norge.no/nb/datasets/1c1bea60-90de-3f52-9b2f-0329386a1013 "
+        "(Tjenestebeskrivelser på data.norge.no; Lisens: Creative Commons CC0 1.0 Universal; "
+        "dct:license http://publications.europa.eu/resource/authority/licence/CC0). "
+        "Parent dataset Felles datakatalog "
+        "https://data.norge.no/nb/datasets/134eae07-31bb-3449-8c58-55c8829bd787 "
+        "says Lisens: Ikke oppgitt. "
+        "written confirmation requested from Digdir / DVV"
+    ),
     attribution="Digitaliseringsdirektoratet, Felles datakatalog (data.norge.no)",
 )
 

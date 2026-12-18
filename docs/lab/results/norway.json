@@ -199,8 +199,8 @@
     "legal_links_with_eli": 23,
     "licence": {
       "attribution": "Digitaliseringsdirektoratet, Felles datakatalog (data.norge.no)",
-      "claimed": "NLOD-2.0",
-      "evidence": "https://data.norge.no/en/datasets/134eae07-31bb-3449-8c58-55c8829bd787",
+      "claimed": "CC0-1.0",
+      "evidence": "https://data.norge.no/nb/datasets/1c1bea60-90de-3f52-9b2f-0329386a1013 (Tjenestebeskrivelser på data.norge.no; Lisens: Creative Commons CC0 1.0 Universal; dct:license http://publications.europa.eu/resource/authority/licence/CC0). Parent dataset Felles datakatalog https://data.norge.no/nb/datasets/134eae07-31bb-3449-8c58-55c8829bd787 says Lisens: Ikke oppgitt. written confirmation requested from Digdir / DVV",
       "verified": false
     },
     "linked_records_described_by_endpoint": 1448,

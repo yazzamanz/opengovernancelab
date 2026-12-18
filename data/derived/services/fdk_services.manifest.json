@@ -25,8 +25,8 @@
   "legal_links_with_eli": 23,
   "licence": {
     "attribution": "Digitaliseringsdirektoratet, Felles datakatalog (data.norge.no)",
-    "claimed": "NLOD-2.0",
-    "evidence": "https://data.norge.no/en/datasets/134eae07-31bb-3449-8c58-55c8829bd787",
+    "claimed": "CC0-1.0",
+    "evidence": "https://data.norge.no/nb/datasets/1c1bea60-90de-3f52-9b2f-0329386a1013 (Tjenestebeskrivelser på data.norge.no; Lisens: Creative Commons CC0 1.0 Universal; dct:license http://publications.europa.eu/resource/authority/licence/CC0). Parent dataset Felles datakatalog https://data.norge.no/nb/datasets/134eae07-31bb-3449-8c58-55c8829bd787 says Lisens: Ikke oppgitt. written confirmation requested from Digdir / DVV",
     "verified": false
   },
   "linked_records_described_by_endpoint": 1448,
@@ -38,12 +38,12 @@
   "ok": true,
   "outputs": {
     "fdk_legal_links.jsonl": {
-      "bytes": 43245,
-      "sha256": "0e92f2ead2a00bcae8ce528c5fc45c9f6878146cc806833938a0e69edac7c5f9"
+      "bytes": 43208,
+      "sha256": "f07aa61f3b9cc142bddb1c3a26b2341b4f9f19e6b9c3c7e42e7f8edeaa4f22ca"
     },
     "fdk_services.jsonl": {
-      "bytes": 3464062,
-      "sha256": "904a1d4380a687e36aa7526bb667f9ba3e1e674e5cebefbebc0f94536c3a21f0"
+      "bytes": 3462452,
+      "sha256": "75edac954b7aa9a63e3a0d8854691d0da414d991e6b7fb668a0f94032bb81540"
     },
     "fdk_services.ttl": {
       "bytes": 4504970,
@@ -51,7 +51,7 @@
     }
   },
   "query_sha256": "53ecdeb001fa1df5288a2c3a9ab7d0d52269ac05c66f7cc840962a2b9265b5c3",
-  "retrieved_at": "2026-12-18T15:41:43Z",
+  "retrieved_at": "2026-12-18T16:14:53Z",
   "service_count": 1610,
   "services_by_host": {
     "data.brreg.no": 8,
