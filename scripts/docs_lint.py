@@ -5,9 +5,6 @@ Every markdown file under ``docs/{adr,design,research,lab,contract,notes}/``,
 including subfolders and any ``.md`` casing, must have YAML front matter and a
 row in ``docs/INDEX.md``. CI runs this module with no flags.
 
-One temporary exception: the exact bytes of PR #21's lab report, pinned by
-sha256 below, and only while that file has no row in ``docs/INDEX.md``.
-Once it is indexed, it needs front matter like every other governed file.
 A metadata table is accepted only for PR #22's ADR path, and only as the
 first block, with an exact status word, a Date row, and a Related row.
 
@@ -18,7 +15,6 @@ followed by ``/canvas``. This script does not write that URL into ``docs/``.
 from __future__ import annotations
 
 import datetime
-import hashlib
 import re
 import sys
 import urllib.parse
@@ -30,12 +26,6 @@ import yaml
 CONVENTION_DIRS = ("adr", "design", "research", "lab", "contract", "notes")
 ALLOWED_TYPES = set(CONVENTION_DIRS)
 ALLOWED_STATUS = {"draft", "proposed", "accepted", "superseded", "rejected"}
-# Temporary. PR #21's lab report has no YAML. These exact bytes are exempt
-# only while the file has no docs/INDEX.md row.
-LAB_ALLOWLIST = {
-    "docs/lab/public-services-lab-2026-12-18.md":
-    "9b078f5f829c491340903a8fea9cf1091e998a6e0bca43b47f110609e3d25051",
-}
 ADR_TABLE_PATH = "docs/adr/0001-national-core-vs-tenant-configuration.md"
 ALLOWED_KINDS = {"independent", "government", "vendor", "owner"}
 BLANK = {"", "—", "–", "-", "n/a", "na", "none"}
@@ -100,8 +90,6 @@ def lint(root: Path) -> Report:
     on_disk = {_rel(path, root): path for path in _convention_files(docs)}
 
     for rel, path in on_disk.items():
-        if rel not in indexed and _allowlisted(rel, path):
-            continue
         text = texts.get(rel)
         if text is None:
             report.errors.append(f"{rel}: is not valid UTF-8")
@@ -198,13 +186,6 @@ def _convention_folder(rel: str) -> str | None:
     ):
         return parts[1]
     return None
-
-
-def _allowlisted(rel: str, path: Path) -> bool:
-    expected = LAB_ALLOWLIST.get(rel)
-    if expected is None:
-        return False
-    return hashlib.sha256(path.read_bytes()).hexdigest() == expected
 
 
 def _rel(path: Path, root: Path) -> str:

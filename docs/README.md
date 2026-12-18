@@ -106,10 +106,7 @@ It checks:
 
 External links are not fetched. A missing front matter block is an error even when the file is not in the index yet.
 
-Two narrow exceptions:
-
-- PR #21's lab report is exempt only while its bytes match the sha256 pinned in `scripts/docs_lint.py` and the file has no row in `docs/INDEX.md`. Any other bytes need front matter. Once the report is indexed, it needs front matter too.
-- Only `docs/adr/0001-national-core-vs-tenant-configuration.md` may use a metadata table instead of YAML. The table is the first block after the title. The status cell is exactly one of `draft`, `proposed`, `accepted`, `superseded` or `rejected` (any capitalisation). It is not a sentence. The table has a Date row whose cell is exactly `YYYY-MM-DD`, and a Related row in the same shape as the index. The explanation sits below the table. A table on any other file is not accepted.
+One narrow exception: only `docs/adr/0001-national-core-vs-tenant-configuration.md` may use a metadata table instead of YAML. The table is the first block after the title. The status cell is exactly one of `draft`, `proposed`, `accepted`, `superseded` or `rejected` (any capitalisation). It is not a sentence. The table has a Date row whose cell is exactly `YYYY-MM-DD`, and a Related row in the same shape as the index. The explanation sits below the table. A table on any other file is not accepted.
 
 ```markdown
 # Decision title

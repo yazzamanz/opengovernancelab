@@ -7,7 +7,6 @@ draft). The law-graph suite does not collect this file.
 
 from __future__ import annotations
 
-import hashlib
 import shutil
 import subprocess
 import sys
@@ -118,22 +117,6 @@ def test_unindexed_governed_file_without_front_matter_is_an_error(tmp_path: Path
     joined = _errors(root)
     assert "docs/design/sneaky.md: front matter is required" in joined
     assert "docs/design/sneaky.md: is not listed in docs/INDEX.md" in joined
-
-
-def test_allowlisted_lab_bytes_pass_and_a_changed_byte_fails(tmp_path: Path) -> None:
-    fixture = (FIXTURES / "pr21-lab.md").read_bytes()
-    digest = hashlib.sha256(fixture).hexdigest()
-    assert docs_lint.LAB_ALLOWLIST["docs/lab/public-services-lab-2026-12-18.md"] == digest
-    root = _tree(tmp_path)
-    target = root / "docs" / "lab" / "public-services-lab-2026-12-18.md"
-    target.parent.mkdir(parents=True)
-    target.write_bytes(fixture)
-    (root / "docs" / "lab" / "results").mkdir()
-    assert docs_lint.lint(root).errors == []
-    mutated = bytearray(fixture)
-    mutated[-1] ^= 0x01
-    target.write_bytes(mutated)
-    assert "front matter is required" in _errors(root)
 
 
 def test_real_adr_table_is_not_accepted_as_loose_status(tmp_path: Path) -> None:
@@ -382,21 +365,6 @@ def test_private_canvas_url_fails_anywhere_under_docs(tmp_path: Path) -> None:
     root = _tree(tmp_path)
     _write(root, "docs/lab/results/note.md", "https://cursor.com/canvas/private\n")
     assert "private-canvas URL" in _errors(root)
-
-
-def test_indexed_lab_report_requires_front_matter(tmp_path: Path) -> None:
-    root = _tree(tmp_path)
-    target = root / "docs" / "lab" / "public-services-lab-2026-12-18.md"
-    target.parent.mkdir(parents=True)
-    target.write_bytes((FIXTURES / "pr21-lab.md").read_bytes())
-    (root / "docs" / "lab" / "results").mkdir()
-    assert docs_lint.lint(root).errors == []
-    _add_row(
-        root,
-        "| [docs/lab/public-services-lab-2026-12-18.md]"
-        "(lab/public-services-lab-2026-12-18.md) | lab | draft | 2026-12-18 | — |",
-    )
-    assert "front matter is required" in _errors(root)
 
 
 def test_title_is_required(tmp_path: Path) -> None:
@@ -712,6 +680,246 @@ def test_non_markdown_files_are_not_scanned_for_links(tmp_path: Path) -> None:
     root = _tree(tmp_path)
     _write(root, "docs/lab/results/note.json", "See [missing](missing.md).\n")
     assert docs_lint.lint(root).errors == []
+
+
+def _indexed_design(root: Path, body: str, row: str | None = None) -> None:
+    _write(root, "docs/note.md", "note\n")
+    _write(root, "docs/design/extra.md", body)
+    _add_row(
+        root,
+        row
+        or "| [docs/design/extra.md](design/extra.md) | design | draft | 2026-12-18 | issues #3; PRs #21 |",
+    )
+
+
+def test_missing_docs_directory_is_an_error(tmp_path: Path) -> None:
+    assert docs_lint.lint(tmp_path).errors == ["docs/ is missing"]
+
+
+def test_link_outside_the_repository_is_an_error(tmp_path: Path) -> None:
+    root = _tree(tmp_path)
+    _indexed_design(root, _design().replace("../note.md", "../../../outside.md"))
+    assert "points outside the repository" in _errors(root)
+
+
+def test_absolute_link_is_an_error(tmp_path: Path) -> None:
+    root = _tree(tmp_path)
+    _indexed_design(root, _design().replace("../note.md", "/etc/passwd"))
+    assert "is absolute" in _errors(root)
+
+
+def test_source_must_be_plain_text(tmp_path: Path) -> None:
+    root = _tree(tmp_path)
+    _indexed_design(root, _design().replace("date: 2026-12-18", "date: 2026-12-18\nsource: 1", 1))
+    assert "source must be plain text" in _errors(root)
+
+
+def test_related_must_be_a_mapping(tmp_path: Path) -> None:
+    root = _tree(tmp_path)
+    _indexed_design(root, _design().replace("related:\n  issues: [3]\n  prs: [21]\n", "related: [3]\n"))
+    assert "related must be a mapping" in _errors(root)
+
+
+def test_related_rejects_unknown_keys(tmp_path: Path) -> None:
+    root = _tree(tmp_path)
+    _indexed_design(
+        root,
+        _design().replace("related:\n  issues: [3]\n  prs: [21]\n", "related:\n  foo: [1]\n"),
+    )
+    assert "related has unknown keys" in _errors(root)
+
+
+def test_sources_must_be_a_list(tmp_path: Path) -> None:
+    root = _tree(tmp_path)
+    body = _design().replace(
+        """sources:
+  - id: example
+    url: https://example.org/spec
+    kind: government
+""",
+        "sources:\n  id: example\n",
+    )
+    _indexed_design(root, body)
+    assert "sources must be a list" in _errors(root)
+
+
+def test_source_entry_must_be_a_mapping(tmp_path: Path) -> None:
+    root = _tree(tmp_path)
+    body = _design().replace(
+        """sources:
+  - id: example
+    url: https://example.org/spec
+    kind: government
+""",
+        "sources:\n  - example\n",
+    )
+    _indexed_design(root, body)
+    assert "sources[1] must be a mapping" in _errors(root)
+
+
+def test_adr_index_status_must_match_the_table(tmp_path: Path) -> None:
+    root = _tree(tmp_path)
+    _write(root, "Lovgraf_Norge_Digdir_Strategi.NOTE.md", "note\n")
+    _write(
+        root,
+        "docs/adr/0001-national-core-vs-tenant-configuration.md",
+        """# ADR title
+
+| | |
+| --- | --- |
+| **Status** | Proposed |
+| **Date** | 2026-12-18 |
+| **Related** | issues #22; PRs #22 |
+
+See [the note](../../Lovgraf_Norge_Digdir_Strategi.NOTE.md).
+""",
+    )
+    _add_row(
+        root,
+        "| [docs/adr/0001-national-core-vs-tenant-configuration.md]"
+        "(adr/0001-national-core-vs-tenant-configuration.md) "
+        "| adr | draft | 2026-12-18 | issues #22; PRs #22 |",
+    )
+    assert "status 'draft' does not match metadata table 'proposed'" in _errors(root)
+
+
+def test_adr_index_date_must_match_the_table(tmp_path: Path) -> None:
+    root = _tree(tmp_path)
+    _write(root, "Lovgraf_Norge_Digdir_Strategi.NOTE.md", "note\n")
+    _write(
+        root,
+        "docs/adr/0001-national-core-vs-tenant-configuration.md",
+        """# ADR title
+
+| | |
+| --- | --- |
+| **Status** | Proposed |
+| **Date** | 2026-12-18 |
+| **Related** | issues #22; PRs #22 |
+
+See [the note](../../Lovgraf_Norge_Digdir_Strategi.NOTE.md).
+""",
+    )
+    _add_row(
+        root,
+        "| [docs/adr/0001-national-core-vs-tenant-configuration.md]"
+        "(adr/0001-national-core-vs-tenant-configuration.md) "
+        "| adr | proposed | 2026-12-19 | issues #22; PRs #22 |",
+    )
+    assert "date '2026-12-19' does not match metadata table '2026-12-18'" in _errors(root)
+
+
+def test_index_type_must_match_folder_on_its_own(tmp_path: Path) -> None:
+    root = _tree(tmp_path)
+    _indexed_design(
+        root,
+        _design(),
+        "| [docs/design/extra.md](design/extra.md) | research | draft | 2026-12-18 | issues #3; PRs #21 |",
+    )
+    assert "docs/INDEX.md: docs/design/extra.md type 'research' does not match folder design" in _errors(root)
+
+
+def test_index_type_must_match_front_matter_on_its_own(tmp_path: Path) -> None:
+    root = _tree(tmp_path)
+    _indexed_design(root, _design().replace("type: design", "type: research", 1))
+    assert "does not match front matter 'research'" in _errors(root)
+
+
+def test_unclosed_front_matter_is_an_error(tmp_path: Path) -> None:
+    root = _tree(tmp_path)
+    _indexed_design(root, "---\ntitle: Example design\ntype: design\n")
+    assert "starts with --- but front matter is not closed" in _errors(root)
+
+
+def test_front_matter_must_be_a_mapping(tmp_path: Path) -> None:
+    root = _tree(tmp_path)
+    _indexed_design(root, "---\n- just a list\n---\n# Example\n")
+    assert "front matter must be a mapping" in _errors(root)
+
+
+def test_invalid_yaml_front_matter_is_an_error(tmp_path: Path) -> None:
+    root = _tree(tmp_path)
+    _indexed_design(root, "---\ntitle: [\n---\n# Example\n")
+    assert "front matter YAML is invalid" in _errors(root)
+
+
+def test_adr_table_requires_a_status_row(tmp_path: Path) -> None:
+    root = _tree(tmp_path)
+    _write(
+        root,
+        "docs/adr/0001-national-core-vs-tenant-configuration.md",
+        """# ADR title
+
+| | |
+| --- | --- |
+| **Date** | 2026-12-18 |
+| **Related** | — |
+""",
+    )
+    assert "metadata table is missing a Status row" in _errors(root)
+
+
+def test_invalid_utf8_outside_a_convention_folder(tmp_path: Path) -> None:
+    root = _tree(tmp_path)
+    (root / "docs" / "stray.md").write_bytes(b"\xff\xfe not utf-8\n")
+    assert "docs/stray.md: is not valid UTF-8" in _errors(root)
+
+
+def test_invalid_utf8_convention_file_is_not_listed(tmp_path: Path) -> None:
+    root = _tree(tmp_path)
+    path = root / "docs" / "notes" / "bad.md"
+    path.parent.mkdir(parents=True)
+    path.write_bytes(b"# \xff\xfe\n")
+    assert "docs/notes/bad.md: is not listed in docs/INDEX.md" in _errors(root)
+
+
+def test_index_row_for_a_missing_file_is_an_error(tmp_path: Path) -> None:
+    root = _tree(tmp_path)
+    _add_row(
+        root,
+        "| [docs/design/missing.md](design/missing.md) | design | draft | 2026-12-18 | — |",
+    )
+    assert "docs/INDEX.md: lists docs/design/missing.md, which is not a file" in _errors(root)
+
+
+def test_adr_date_cell_must_be_exact(tmp_path: Path) -> None:
+    root = _tree(tmp_path)
+    _write(
+        root,
+        "docs/adr/0001-national-core-vs-tenant-configuration.md",
+        """# ADR title
+
+| | |
+| --- | --- |
+| **Status** | Proposed |
+| **Date** | 18 Dec 2026 |
+| **Related** | — |
+""",
+    )
+    assert "metadata table Date row must be an exact YYYY-MM-DD" in _errors(root)
+
+
+def test_adr_related_cell_must_be_labelled(tmp_path: Path) -> None:
+    root = _tree(tmp_path)
+    _write(
+        root,
+        "docs/adr/0001-national-core-vs-tenant-configuration.md",
+        """# ADR title
+
+| | |
+| --- | --- |
+| **Status** | Proposed |
+| **Date** | 2026-12-18 |
+| **Related** | 22 |
+""",
+    )
+    assert "metadata table related is invalid" in _errors(root)
+
+
+def test_index_without_a_table_is_an_error(tmp_path: Path) -> None:
+    root = _tree(tmp_path)
+    _write(root, "docs/INDEX.md", "# Documentation index\n\nNo table here.\n")
+    assert "docs/INDEX.md: no table with columns Path, Type, Status, Date" in _errors(root)
 
 
 def test_unlisted_front_matter_is_an_error(tmp_path: Path) -> None:
