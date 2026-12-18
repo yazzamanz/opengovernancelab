@@ -2,12 +2,14 @@
 
 | | |
 | --- | --- |
-| **Status** | **Proposed** — hypothesis to validate, not a settled decision |
+| **Status** | **Proposed** — the deployment model below is a hypothesis to validate, not a settled decision. The section [Principle: Openness as counterweight and risk](#principle-openness-as-counterweight-and-risk) is separate: a guiding principle set by the owner, not part of that hypothesis. |
 | **Date** | 2026-12-18 |
 | **Discussion** | Design discussion with the repository owner, Jan Eivind Danielsen, on 18 December 2026 |
 
-This record captures that discussion as a **hypothesis**. It does not adopt a
-deployment architecture, and it does not change the five-layer charter in
+The sections from Context through Validation plan capture that discussion as a
+**hypothesis**. They do not adopt a deployment architecture, and they do not
+change the
+five-layer charter in
 [`Lovgraf_Norge_Digdir_Strategi.pdf`](../../Lovgraf_Norge_Digdir_Strategi.pdf).
 That PDF is the owner's proposal to Digitaliseringsdirektoratet (Digdir),
 prepared as a basis for a pilot decision. It is not issued or endorsed by
@@ -158,3 +160,20 @@ If experiment 1 shows a large purely local remainder that cannot be expressed
 as discretionary configuration, this hypothesis should stay Proposed or be
 rejected. If experiment 2 cannot keep tenant triples out of the core, the
 tenancy shape is wrong even when the mandate share is high.
+
+## Principle: Openness as counterweight and risk
+
+**Standing:** Guiding principle set by the repository owner, Jan Eivind
+Danielsen. Unlike the rest of this ADR, this section is not Proposed and not
+a hypothesis to validate. It stands as direction for the work.
+
+The openness of the system (open source, available to any politician,
+journalist or citizen to challenge, explore and improve) is both its greatest
+strength and a risk. Openness means the projection of law can be audited,
+forked and corrected, so no single institution becomes a black box. But it
+also means anyone can point at the graph and say "the computer says", treating
+a projection as a verdict. The discipline that prevents this is
+non-negotiable: gold-standard evaluation numbers, QA gates, and the
+human-in-the-loop design. These are not overhead; they are what keeps the
+graph a map rather than an authority on what the law means. This principle
+should guide all future architecture and product decisions.
