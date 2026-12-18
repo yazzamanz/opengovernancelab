@@ -29,7 +29,7 @@ This is a single-file export of everything held in the OpenGovernance.ai project
 - **Annotations on external resources may be out of date.** Part 09 was written from knowledge available up to January 2026. Verify before citing in formal documents.
 - **Original file names are kept.** The parts below were originally separate files (`00_INDEX.md` … `13_brreg_mandate.md`). Cross-references such as `12_sovereign_digital_platform.md` refer to the matching part in this file (see the table of contents).
 - **Third-party documents are summarised, not reproduced.** The PDFs in Part 14 belong to their authors and have their own licences. This file gives short summaries and citations only. Read the originals at the sources given.
-- **Private share links are omitted.** Two Google Drive links in the material Jan Eivind Danielsen collected for the proposal (the Sovereign Digital Platform paper and slides) are replaced by a description. That collection is his, not a Digdir issuance or endorsement. The paper is a 2018 conference paper; a public source is given in Part 12. No AIS eLibrary record of it was found under ECIS 2018.
+- **Private share links are omitted.** Two Google Drive links in the material Jan Eivind Danielsen collected for the proposal (the Sovereign Digital Platform paper and slides) are replaced by a description. That collection is his, not a Digdir issuance or endorsement. The public source given in Part 12 is a SlideShare slide deck, not the paper. No AIS eLibrary record of the paper was found under ECIS 2018.
 
 ### Relationship to this repository
 
@@ -283,7 +283,7 @@ Court rulings can contain sensitive personal information. Even though publicatio
 ### 2.6 Recommended legal strategy
 
 1. **Build the law graph from primary sources:**
-   - Lovdata API, free public datasets (laws/regulations), licensed under NLOD 2.0 (attribution required). Dataset downloads: https://api.lovdata.no/v1/publicData/ (`gjeldende-lover` and `gjeldende-sentrale-forskrifter`). "Lovdata Open" is this file's name for those datasets, not a Lovdata product name. They are distinct from Lovdata's compiled database, which has database protection (HR-2019-1725-A)
+   - Lovdata API, free public datasets (laws/regulations), licensed under NLOD 2.0 (attribution required). Dataset downloads: https://api.lovdata.no/v1/publicData/get/gjeldende-lover.tar.bz2 and https://api.lovdata.no/v1/publicData/get/gjeldende-sentrale-forskrifter.tar.bz2. The pack list is https://api.lovdata.no/v1/publicData/list. "Lovdata Open" is this file's name for those datasets, not a Lovdata product name. They are distinct from Lovdata's compiled database, which has database protection (HR-2019-1725-A)
    - Stortinget API (preparatory works)
    - Domstoladministrasjonen (rulings)
    - EUR-Lex SPARQL (EU law)
@@ -295,7 +295,7 @@ Court rulings can contain sensitive personal information. Even though publicatio
 
 ### ⚠️ Architect's notes (for our future work)
 
-- The distinction between **Lovdata Stiftelsen (the compiled database, protected under database rights; HR-2019-1725-A)** and the **free public datasets** is subtle but critical. Law texts in those datasets are open under **NLOD 2.0**, which requires attribution. Downloads: https://api.lovdata.no/v1/publicData/. "Lovdata Open" is this file's name for that free API, not a Lovdata product name. Any source-selection diagram must keep the open texts and the protected compilation separate.
+- The distinction between **Lovdata Stiftelsen (the compiled database, protected under database rights; HR-2019-1725-A)** and the **free public datasets** is subtle but critical. Law texts in those datasets are open under **NLOD 2.0**, which requires attribution. Pack list: https://api.lovdata.no/v1/publicData/list. Consolidated laws: https://api.lovdata.no/v1/publicData/get/gjeldende-lover.tar.bz2. Central regulations: https://api.lovdata.no/v1/publicData/get/gjeldende-sentrale-forskrifter.tar.bz2. "Lovdata Open" is this file's name for that free API, not a Lovdata product name. Any source-selection diagram must keep the open texts and the protected compilation separate.
 - "Direct from the courts" means via DA's systems — **not** from Lovdata's republished rulings, even though Lovdata is also a primary publication channel for many rulings. This may complicate completeness; data sharing agreement with DA is the path.
 - The DPIA is non-trivial because automated anonymization with NER is itself a high-risk processing activity. Plan for Datatilsynet consultation, not just notification.
 
@@ -327,7 +327,7 @@ The architecture is designed to run in DigDir's own data center with **local LLM
 **Apache Airflow** orchestrates scheduled jobs (DAGs) that fetch data from legal sources.
 
 Typical frequency:
-- Daily check against the Lovdata API free public datasets for new/changed laws (NLOD 2.0; https://api.lovdata.no/v1/publicData/). "Lovdata Open" elsewhere in these notes is this file's name for those datasets.
+- Daily check against the Lovdata API free public datasets for new/changed laws (NLOD 2.0). Pack list: https://api.lovdata.no/v1/publicData/list. Laws pack: https://api.lovdata.no/v1/publicData/get/gjeldende-lover.tar.bz2. "Lovdata Open" elsewhere in these notes is this file's name for those datasets.
 - Weekly fetch from Stortinget API
 - Monthly synchronization against EUR-Lex
 
@@ -966,7 +966,7 @@ Jan Eivind Danielsen collected a curated link list for the proposal. It is his m
 
 ### 4. Sovereign Digital Platform paper (ECIS 2018)
 **Link:** shared as a private Google Drive link in the original list (omitted here)
-**Public source:** The accompanying slide deck is public at https://www.slideshare.net/slideshow/sovereign-digital-platform-a-foundation-for-building-ecosystems/110097418. No record of this paper was found in the AIS eLibrary ECIS 2018 research papers. The Bygstad paper listed there is a different work, with Ole Hanseth: https://aisel.aisnet.org/ecis2018_rp/74/. A 2020 citation lists this paper as a short paper at the Platformization Workshop, Portsmouth (UK), 2018; see the bibliography of https://doi.org/10.48090/ciki.v1i1.891.
+**Public source:** a SlideShare slide deck, not the paper: https://www.slideshare.net/slideshow/sovereign-digital-platform-a-foundation-for-building-ecosystems/110097418. No record of the paper was found in the AIS eLibrary ECIS 2018 research papers. The Bygstad paper listed there is a different work, with Ole Hanseth: https://aisel.aisnet.org/ecis2018_rp/74/. A 2020 citation lists this paper as a short paper at the Platformization Workshop, Portsmouth (UK), 2018; see the bibliography of https://doi.org/10.48090/ciki.v1i1.891.
 **Type:** Academic paper — Bygstad & D'Silva, "The Sovereign Digital Platform - A Strategic Option for Societal Development", ECIS 2018
 **Status:** ✅ **Read and analyzed** — see Part 12 for full analysis
 **Relevance:** **HIGH — primary conceptual reference** for the Forvaltningstvilling. Defines the Sovereign Digital Platform concept that frames what the project is. Provides Altinn case study (2003–2018) as success-pattern reference.
@@ -1000,7 +1000,7 @@ The slide deck is the better source for executive briefings; the paper for acade
 ### 7. Lovdata API
 **URL:** https://api.lovdata.no/
 **Type:** Public API (free public datasets). "Lovdata Open" is this file's name for it, not a Lovdata product name.
-**Licence:** NLOD 2.0 (attribution required) for the consolidated laws and central regulations. Dataset downloads: https://api.lovdata.no/v1/publicData/. Lovdata's compiled database remains protected (HR-2019-1725-A).
+**Licence:** NLOD 2.0 (attribution required) for the consolidated laws and central regulations. Dataset downloads: https://api.lovdata.no/v1/publicData/get/gjeldende-lover.tar.bz2 and https://api.lovdata.no/v1/publicData/get/gjeldende-sentrale-forskrifter.tar.bz2. Pack list: https://api.lovdata.no/v1/publicData/list. Lovdata's compiled database remains protected (HR-2019-1725-A).
 **Critical relevance:** Primary data source for laws and regulations (recommendation #2, recommendation #9). These free public datasets are **distinct** from Lovdata's paid database protected under HR-2019-1725-A. Do not confuse them. The free texts are licensed under NLOD 2.0, which requires attribution.
 **Architect's note:** Validate at project kickoff:
 - API rate limits, terms of service
@@ -1094,7 +1094,7 @@ Quick reference for terminology and standards used across the strategy. Organize
 |------|------------|
 | **Forvaltningstvilling** | The "governance digital twin" — the core concept of the project |
 | **Lovgraf** | "Law graph" — the knowledge-graph layer of the Forvaltningstvilling |
-| **Lovdata Open** | This file's name for Lovdata's free public datasets (laws and regulations) at https://api.lovdata.no/v1/publicData/. Licensed under **NLOD 2.0** (attribution required). **Distinct from Lovdata's compiled database**, which has database protection (HR-2019-1725-A). Not a Lovdata product name. |
+| **Lovdata Open** | This file's name for Lovdata's free public datasets (laws and regulations). Pack list: https://api.lovdata.no/v1/publicData/list. Downloads: https://api.lovdata.no/v1/publicData/get/gjeldende-lover.tar.bz2 and https://api.lovdata.no/v1/publicData/get/gjeldende-sentrale-forskrifter.tar.bz2. Licensed under **NLOD 2.0** (attribution required). **Distinct from Lovdata's compiled database**, which has database protection (HR-2019-1725-A). Not a Lovdata product name. |
 | **Lovdata Stiftelsen** | The Lovdata foundation. Operates the paid database. NOT a data source for the project. |
 | **Lovisa** | Domstoladministrasjonen's case management system. The intended primary source for court rulings. |
 | **Domstoladministrasjonen (DA)** | The Norwegian Courts Administration. Primary-source authority for rulings. |
@@ -1204,7 +1204,7 @@ The following items from earlier versions have been resolved by the additional m
 | A4 | Anonymization standard for court rulings — what's the legal threshold? | Auto-anonymization with NER may not meet legal anonymization standards (k-anonymity, etc.) | Datatilsynet consultation in DPIA |
 | A5 | Cross-border data: are EU citizens whose names appear in EUR-Lex covered by GDPR when their data is graph-linked to Norwegian sources? | UC3 may have GDPR exposure | Address in DPIA |
 
-> **Editor's note:** The free consolidated laws and central regulations are licensed under NLOD 2.0, which requires attribution. Downloads: https://api.lovdata.no/v1/publicData/. "Lovdata Open" in A1, A2 and B1 is this file's name for those datasets. NLOD 2.0 states the licence of the free texts. It does not close A1's question of how a court would draw the line against Lovdata's protected compilation (HR-2019-1725-A), and it does not close A2's terms-of-service question.
+> **Editor's note:** The free consolidated laws and central regulations are licensed under NLOD 2.0, which requires attribution. Downloads: https://api.lovdata.no/v1/publicData/get/gjeldende-lover.tar.bz2 and https://api.lovdata.no/v1/publicData/get/gjeldende-sentrale-forskrifter.tar.bz2. Pack list: https://api.lovdata.no/v1/publicData/list. "Lovdata Open" in A1, A2 and B1 is this file's name for those datasets. NLOD 2.0 states the licence of the free texts. It does not close A1's question of how a court would draw the line against Lovdata's protected compilation (HR-2019-1725-A), and it does not close A2's terms-of-service question.
 
 ### B. Technical gaps
 
