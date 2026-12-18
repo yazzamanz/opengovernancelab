@@ -1,20 +1,28 @@
-"""Tests for scripts/docs_lint.py.
+"""Failing cases for every docs-lint rule.
 
-The default pytest paths in pyproject.toml stay on the law-graph suite.
-This file is run by the docs-lint workflow.
+Fixtures pr21-lab.md, pr22-adr.md and pr24-notes.md are the files from those
+pull requests. pr24-notes.md is the copy merged to main (front matter status
+draft). The law-graph suite does not collect this file.
 """
 
 from __future__ import annotations
 
+import hashlib
 import shutil
 import subprocess
 import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
+FIXTURES = REPO / "scripts" / "fixtures"
 sys.path.insert(0, str(REPO / "scripts"))
 
 import docs_lint  # noqa: E402
+
+NOTES_ROW = (
+    "| [docs/notes/project-knowledge-base.md](notes/project-knowledge-base.md) "
+    "| notes | draft | 2026-12-18 | PRs #21, #22, #25 |"
+)
 
 
 def _write(root: Path, rel: str, text: str) -> None:
@@ -27,19 +35,19 @@ def _index(*rows: str) -> str:
     body = "\n".join(rows)
     return (
         "# Documentation index\n\n"
+        "Rows stay listed after this sentence.\n\n"
         "| Path | Type | Status | Date | Related issues / PRs |\n"
         "| --- | --- | --- | --- | --- |\n"
         f"{body}\n"
     )
 
 
-def _design(status: str = "draft", kind: str = "government") -> str:
+def _design(status: str = "draft", date: str = "2026-12-18", kind: str = "government") -> str:
     return f"""---
 title: Example design
 type: design
-date: 2026-12-18
+date: {date}
 status: {status}
-source: voice discussion 18 Dec 2026
 related:
   issues: [3]
   prs: [21]
@@ -55,123 +63,227 @@ See [the note](../note.md).
 """
 
 
-ADR = """# ADR: National core vs tenant configuration model for kommune deployment
-
-| | |
-| --- | --- |
-| **Status** | **Proposed** — the deployment model below is a hypothesis to validate, not a settled decision. |
-| **Date** | 2026-12-18 |
-| **Discussion** | Design discussion with the repository owner on 18 December 2026 |
-
-See
-[`Lovgraf_Norge_Digdir_Strategi.pdf`](../../Lovgraf_Norge_Digdir_Strategi.pdf)
-and
-[`Lovgraf_Norge_Digdir_Strategi.NOTE.md`](../../Lovgraf_Norge_Digdir_Strategi.NOTE.md).
-
-## Principle: Openness as counterweight and risk
-
-See [Principle: Openness as counterweight and risk](#principle-openness-as-counterweight-and-risk).
-"""
-
-LAB = """# Public services connector: lab runs, 18 December 2026
-
-Raw measurements are in [`results/`](results/).
-"""
-
-
-def _stage_repo(tmp_path: Path) -> Path:
-    """Copy of this branch plus the two pre-convention documents."""
+def _tree(tmp_path: Path) -> Path:
     root = tmp_path / "repo"
-    shutil.copytree(REPO / "docs", root / "docs")
-    _write(root, "scripts/docs_lint.py", "# stub\n")
-    _write(root, ".github/workflows/docs-lint.yml", "name: docs-lint\n")
-    _write(root, "Lovgraf_Norge_Digdir_Strategi.NOTE.md", "note\n")
-    _write(root, "Lovgraf_Norge_Digdir_Strategi.pdf", "%PDF\n")
-    _write(root, "docs/adr/0001-national-core-vs-tenant-configuration.md", ADR)
-    _write(root, "docs/lab/public-services-lab-2026-12-18.md", LAB)
-    _write(root, "docs/lab/results/norway.json", "{}\n")
-    architecture = (root / "docs" / "architecture.md").read_text(encoding="utf-8")
-    needle = "## Five-layer stack (charter proposal)"
-    insert = (
-        "## Decisions\n\n"
-        "- [ADR 0001](adr/0001-national-core-vs-tenant-configuration.md)\n\n"
-        + needle
-    )
-    architecture = architecture.replace(needle, insert, 1)
-    _write(root, "docs/architecture.md", architecture)
+    _write(root, "docs/note.md", "note\n")
+    _write(root, "docs/architecture.md", "# Architecture\n")
+    _write(root, "docs/INDEX.md", _index(
+        "| [docs/architecture.md](architecture.md) | architecture | — | 2026-12-18 | — |"
+    ))
     return root
+
+
+def _add_row(root: Path, row: str) -> None:
+    index = root / "docs" / "INDEX.md"
+    text = index.read_text(encoding="utf-8")
+    if not row.endswith("\n"):
+        row += "\n"
+    index.write_text(text + row, encoding="utf-8")
+
+
+def _errors(root: Path) -> str:
+    return "\n".join(docs_lint.lint(root).errors)
 
 
 def test_repository_passes() -> None:
     report = docs_lint.lint(REPO)
-    assert report.errors == []
-    assert report.notes == []
+    assert report.errors == [], report.errors
+    text = (REPO / "docs" / "INDEX.md").read_text(encoding="utf-8")
+    assert NOTES_ROW in text
 
 
-def test_cli_on_repository() -> None:
-    proc = subprocess.run(
+def test_cli_exits_zero_and_one(tmp_path: Path) -> None:
+    ok = subprocess.run(
         [sys.executable, str(REPO / "scripts" / "docs_lint.py")],
         check=False,
         capture_output=True,
         text=True,
     )
-    assert proc.returncode == 0, proc.stdout + proc.stderr
-    assert "docs-lint: ok" in proc.stdout
+    assert ok.returncode == 0, ok.stdout + ok.stderr
+    root = _tree(tmp_path)
+    _write(root, "docs/design/sneaky.md", "# No front matter\n")
+    bad = subprocess.run(
+        [sys.executable, str(REPO / "scripts" / "docs_lint.py"), str(root)],
+        check=False,
+        capture_output=True,
+        text=True,
+    )
+    assert bad.returncode == 1
+    assert "front matter is required" in bad.stdout
 
 
-def test_incoming_adr_and_lab_are_not_failed(tmp_path: Path) -> None:
-    root = _stage_repo(tmp_path)
-    report = docs_lint.lint(root)
-    assert report.errors == []
-    assert any(note.startswith("docs/adr/0001-") for note in report.notes)
-    assert any("docs/lab/public-services-lab-2026-12-18.md" in note for note in report.notes)
+def test_unindexed_governed_file_without_front_matter_is_an_error(tmp_path: Path) -> None:
+    root = _tree(tmp_path)
+    _write(root, "docs/design/sneaky.md", "# Sneaky\n\nNo front matter.\n")
+    joined = _errors(root)
+    assert "docs/design/sneaky.md: front matter is required" in joined
+    assert "docs/design/sneaky.md: is not listed in docs/INDEX.md" in joined
 
 
-def _add_index_row(root: Path, row: str) -> None:
-    index = (root / "docs" / "INDEX.md").read_text(encoding="utf-8")
-    marker = "issues #6, #8, #9, #23; PR #21 |\n"
-    if marker not in index:
-        raise AssertionError("index marker missing")
-    if not row.endswith("\n"):
-        row += "\n"
-    _write(root, "docs/INDEX.md", index.replace(marker, marker + row, 1))
+def test_allowlisted_lab_bytes_pass_and_a_changed_byte_fails(tmp_path: Path) -> None:
+    fixture = (FIXTURES / "pr21-lab.md").read_bytes()
+    digest = hashlib.sha256(fixture).hexdigest()
+    assert docs_lint.LAB_ALLOWLIST["docs/lab/public-services-lab-2026-12-18.md"] == digest
+    root = _tree(tmp_path)
+    target = root / "docs" / "lab" / "public-services-lab-2026-12-18.md"
+    target.parent.mkdir(parents=True)
+    target.write_bytes(fixture)
+    (root / "docs" / "lab" / "results").mkdir()
+    assert docs_lint.lint(root).errors == []
+    mutated = bytearray(fixture)
+    mutated[-1] ^= 0x01
+    target.write_bytes(mutated)
+    assert "front matter is required" in _errors(root)
 
 
-def test_indexed_adr_metadata_table_matches_proposed(tmp_path: Path) -> None:
-    root = _stage_repo(tmp_path)
-    _add_index_row(
+def test_real_adr_table_is_not_accepted_as_loose_status(tmp_path: Path) -> None:
+    root = _tree(tmp_path)
+    destination = root / "docs" / "adr" / "0001-national-core-vs-tenant-configuration.md"
+    destination.parent.mkdir(parents=True)
+    shutil.copy(FIXTURES / "pr22-adr.md", destination)
+    _write(root, "Lovgraf_Norge_Digdir_Strategi.NOTE.md", "note\n")
+    _write(root, "Lovgraf_Norge_Digdir_Strategi.pdf", "%PDF\n")
+    joined = _errors(root)
+    assert "is not an exact status word" in joined
+    assert "missing a Related row" in joined
+
+
+def test_adr_table_with_exact_fields_passes(tmp_path: Path) -> None:
+    root = _tree(tmp_path)
+    _write(root, "Lovgraf_Norge_Digdir_Strategi.NOTE.md", "note\n")
+    _write(
+        root,
+        "docs/adr/0001-national-core-vs-tenant-configuration.md",
+        """# ADR title
+
+| | |
+| --- | --- |
+| **Status** | proposed |
+| **Date** | 2026-12-18 |
+| **Related** | issues #22; PRs #22 |
+
+See [the note](../../Lovgraf_Norge_Digdir_Strategi.NOTE.md).
+""",
+    )
+    _add_row(
         root,
         "| [docs/adr/0001-national-core-vs-tenant-configuration.md]"
         "(adr/0001-national-core-vs-tenant-configuration.md) "
-        "| adr | proposed | 2026-12-18 | — |",
+        "| adr | proposed | 2026-12-18 | issues #22; PRs #22 |",
     )
-    report = docs_lint.lint(root)
-    assert report.errors == [], report.errors
-    assert not any(note.startswith("docs/adr/0001-") for note in report.notes)
+    assert docs_lint.lint(root).errors == []
 
 
-def test_indexed_lab_without_metadata_fails(tmp_path: Path) -> None:
-    root = _stage_repo(tmp_path)
-    _add_index_row(
+def test_metadata_table_is_rejected_outside_the_adr_path(tmp_path: Path) -> None:
+    root = _tree(tmp_path)
+    _write(
         root,
-        "| [docs/lab/public-services-lab-2026-12-18.md]"
-        "(lab/public-services-lab-2026-12-18.md) "
-        "| lab | — | 2026-12-18 | — |",
+        "docs/design/table-only.md",
+        """# Design
+
+| | |
+| --- | --- |
+| **Status** | draft |
+| **Date** | 2026-12-18 |
+| **Related** | — |
+""",
     )
-    report = docs_lint.lint(root)
-    assert any("no YAML front matter or metadata table" in error for error in report.errors)
+    assert "front matter is required" in _errors(root)
+
+
+def test_adr_table_must_be_the_first_block(tmp_path: Path) -> None:
+    root = _tree(tmp_path)
+    _write(
+        root,
+        "docs/adr/0001-national-core-vs-tenant-configuration.md",
+        """# ADR title
+
+A paragraph sits before the table.
+
+| | |
+| --- | --- |
+| **Status** | proposed |
+| **Date** | 2026-12-18 |
+| **Related** | — |
+""",
+    )
+    assert "metadata table must be the first block" in _errors(root)
+
+
+def test_adr_status_must_be_an_exact_word(tmp_path: Path) -> None:
+    root = _tree(tmp_path)
+    _write(
+        root,
+        "docs/adr/0001-national-core-vs-tenant-configuration.md",
+        """# ADR title
+
+| | |
+| --- | --- |
+| **Status** | Accepted by nobody |
+| **Date** | 2026-12-18 |
+| **Related** | — |
+""",
+    )
+    joined = _errors(root)
+    assert "Accepted by nobody" in joined
+    assert "is not an exact status word" in joined
+
+
+def test_adr_table_requires_a_date_row(tmp_path: Path) -> None:
+    root = _tree(tmp_path)
+    _write(
+        root,
+        "docs/adr/0001-national-core-vs-tenant-configuration.md",
+        """# ADR title
+
+| | |
+| --- | --- |
+| **Status** | proposed |
+| **Related** | — |
+""",
+    )
+    assert "missing a Date row" in _errors(root)
+
+
+def test_adr_related_must_match_the_index(tmp_path: Path) -> None:
+    root = _tree(tmp_path)
+    _write(root, "Lovgraf_Norge_Digdir_Strategi.NOTE.md", "note\n")
+    _write(
+        root,
+        "docs/adr/0001-national-core-vs-tenant-configuration.md",
+        """# ADR title
+
+| | |
+| --- | --- |
+| **Status** | proposed |
+| **Date** | 2026-12-18 |
+| **Related** | issues #1; PRs #22 |
+
+See [the note](../../Lovgraf_Norge_Digdir_Strategi.NOTE.md).
+""",
+    )
+    _add_row(
+        root,
+        "| [docs/adr/0001-national-core-vs-tenant-configuration.md]"
+        "(adr/0001-national-core-vs-tenant-configuration.md) "
+        "| adr | proposed | 2026-12-18 | issues #22; PRs #22 |",
+    )
+    assert "related issues/PRs do not match the metadata table" in _errors(root)
+
+
+def test_merged_notes_file_passes_with_draft_front_matter(tmp_path: Path) -> None:
+    root = _tree(tmp_path)
+    _write(root, "Lovgraf_Norge_Digdir_Strategi.NOTE.md", "note\n")
+    _write(root, "core/agents/law_graph_agent/mission.md", "mission\n")
+    destination = root / "docs" / "notes" / "project-knowledge-base.md"
+    destination.parent.mkdir(parents=True)
+    shutil.copy(FIXTURES / "pr24-notes.md", destination)
+    _add_row(root, NOTES_ROW)
+    assert docs_lint.lint(root).errors == [], docs_lint.lint(root).errors
 
 
 def test_notes_type_is_governed(tmp_path: Path) -> None:
-    root = tmp_path / "repo"
-    _write(root, "docs/note.md", "note\n")
-    _write(
-        root,
-        "docs/INDEX.md",
-        _index(
-            "| [docs/notes/project-note.md](notes/project-note.md) | notes | draft | 2026-12-18 | — |"
-        ),
-    )
+    root = _tree(tmp_path)
     _write(
         root,
         "docs/notes/project-note.md",
@@ -187,56 +299,94 @@ status: draft
 See [the note](../note.md).
 """,
     )
-    _write(
-        root,
-        "docs/notes/project-knowledge-base.md",
-        "# Knowledge base\n\nReference notes, no front matter yet.\n",
-    )
-    report = docs_lint.lint(root)
-    assert report.errors == [], report.errors
-    assert any("project-knowledge-base.md" in note for note in report.notes)
-
-    listed = (root / "docs/notes/project-note.md").read_text(encoding="utf-8")
-    _write(root, "docs/notes/project-note.md", listed.replace("type: notes", "type: design", 1))
-    report = docs_lint.lint(root)
-    assert any("does not match folder notes" in error for error in report.errors)
-
-
-def test_private_canvas_url_fails_anywhere_under_docs(tmp_path: Path) -> None:
-    root = _stage_repo(tmp_path)
-    _write(
-        root,
-        "docs/lab/results/note.md",
-        "See https://cursor.com/canvas/private for the review.\n",
-    )
-    report = docs_lint.lint(root)
-    assert any("private-canvas URL" in error for error in report.errors)
-
-
-def test_unlisted_front_matter_and_bad_kind(tmp_path: Path) -> None:
-    root = tmp_path / "repo"
     _write(root, "docs/note.md", "note\n")
-    _write(root, "docs/INDEX.md", _index(
-        "| [docs/note.md](note.md) | note | — | — | — |"
-    ))
-    _write(root, "docs/design/extra.md", _design(kind="academic"))
-    report = docs_lint.lint(root)
-    assert any("not listed in docs/INDEX.md" in error for error in report.errors)
-    assert any("kind 'academic'" in error for error in report.errors)
+    _add_row(
+        root,
+        "| [docs/notes/project-note.md](notes/project-note.md) | notes | draft | 2026-12-18 | — |",
+    )
+    assert docs_lint.lint(root).errors == []
+    _write(root, "docs/notes/unlisted.md", "# Knowledge base\n\nNo front matter.\n")
+    joined = _errors(root)
+    assert "docs/notes/unlisted.md: front matter is required" in joined
 
 
-def test_broken_relative_link_and_status_mismatch(tmp_path: Path) -> None:
-    root = tmp_path / "repo"
+def test_subfolder_and_uppercase_suffix_are_governed(tmp_path: Path) -> None:
+    root = _tree(tmp_path)
+    _write(root, "docs/design/sub/x.md", "# Nested\n")
+    _write(root, "docs/design/UPPER.MD", "# Upper\n")
+    joined = _errors(root)
+    assert "docs/design/sub/x.md: front matter is required" in joined
+    assert "docs/design/UPPER.MD: front matter is required" in joined
+
+
+def test_invalid_calendar_date_is_reported(tmp_path: Path) -> None:
+    root = _tree(tmp_path)
+    _write(root, "docs/design/bad-date.md", _design(date="2026-02-30"))
+    _add_row(
+        root,
+        "| [docs/design/bad-date.md](design/bad-date.md) | design | draft | 2026-02-30 | issues #3; PRs #21 |",
+    )
+    joined = _errors(root)
+    assert "docs/design/bad-date.md:" in joined
+    assert "not a real calendar date" in joined
+
+
+def test_index_keeps_a_row_after_prose(tmp_path: Path) -> None:
+    root = _tree(tmp_path)
     _write(root, "docs/note.md", "note\n")
+    _write(root, "docs/design/kept.md", _design())
     _write(
         root,
         "docs/INDEX.md",
-        _index(
-            "| [docs/design/extra.md](design/extra.md) | design | accepted | 2026-12-18 | issues #3; PRs #21 |"
-        ),
+        """# Documentation index
+
+| Path | Type | Status | Date | Related issues / PRs |
+| --- | --- | --- | --- | --- |
+| [docs/architecture.md](architecture.md) | architecture | — | 2026-12-18 | — |
+
+This sentence used to end the table.
+
+| [docs/design/kept.md](design/kept.md) | design | draft | 2026-12-18 | issues #3; PRs #21 |
+""",
     )
-    _write(root, "docs/design/extra.md", _design(status="draft").replace("../note.md", "missing.md"))
-    report = docs_lint.lint(root)
-    joined = "\n".join(report.errors)
+    _write(root, "docs/architecture.md", "# Architecture\n")
+    assert docs_lint.lint(root).errors == [], docs_lint.lint(root).errors
+
+
+def test_broken_relative_link_and_status_mismatch(tmp_path: Path) -> None:
+    root = _tree(tmp_path)
+    _write(root, "docs/design/extra.md", _design().replace("../note.md", "missing.md"))
+    _add_row(
+        root,
+        "| [docs/design/extra.md](design/extra.md) | design | accepted | 2026-12-18 | issues #3; PRs #21 |",
+    )
+    joined = _errors(root)
     assert "does not resolve" in joined
     assert "status 'accepted' does not match front matter 'draft'" in joined
+
+
+def test_bad_source_kind_and_folder_mismatch(tmp_path: Path) -> None:
+    root = _tree(tmp_path)
+    _write(root, "docs/note.md", "note\n")
+    _write(root, "docs/design/extra.md", _design(kind="academic").replace("type: design", "type: research", 1))
+    _add_row(
+        root,
+        "| [docs/design/extra.md](design/extra.md) | research | draft | 2026-12-18 | issues #3; PRs #21 |",
+    )
+    joined = _errors(root)
+    assert "kind 'academic'" in joined
+    assert "does not match folder design" in joined
+
+
+def test_private_canvas_url_fails_anywhere_under_docs(tmp_path: Path) -> None:
+    root = _tree(tmp_path)
+    _write(root, "docs/lab/results/note.md", "https://cursor.com/canvas/private\n")
+    assert "private-canvas URL" in _errors(root)
+
+
+def test_unlisted_front_matter_is_an_error(tmp_path: Path) -> None:
+    root = _tree(tmp_path)
+    _write(root, "docs/note.md", "note\n")
+    _write(root, "docs/design/extra.md", _design())
+    assert "has front matter" not in _errors(root)
+    assert "docs/design/extra.md: is not listed in docs/INDEX.md" in _errors(root)

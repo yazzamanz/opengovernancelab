@@ -21,14 +21,13 @@ docs/
 
 Keep `docs/adr/` and `docs/lab/`. The folders `docs/design/`, `docs/research/`, `docs/contract/` and `docs/notes/` are part of the same convention. `docs/notes/` holds reference material and project knowledge bases.
 
-These paths are not in this branch. They are named here so the index stays honest about them:
+The pull request that adds a governed document also adds that document's row to `docs/INDEX.md`. The docs lint requires the row in that same pull request. A later pull request does not wait for another one to merge before listing its own file.
+
+These files are not in this branch. The pull request that adds each one also adds its index row:
 
 - `docs/adr/0001-national-core-vs-tenant-configuration.md` arrives with PR #22
 - `docs/lab/public-services-lab-2026-12-18.md` and `docs/lab/results/` arrive with PR #21
 - `docs/contract/CONTRACT.md` is planned by issue #3
-- `docs/notes/project-knowledge-base.md` arrives with PR #24
-
-Add an index row for a file when the pull request that introduces it merges. Do not copy the file in from that other pull request.
 
 ## Front matter
 
@@ -103,25 +102,17 @@ The docs lint rejects a private-canvas URL anywhere under `docs/`: the text `cur
 
 It checks:
 
-- front matter is present and valid on each convention document listed in `docs/INDEX.md`
-- `type` and `status` are allowed, the folder matches `type`, and the index row carries the same type, status and date
-- every convention document that has YAML front matter is listed in the index, and every index path exists
+- every markdown file under `adr/`, `design/`, `research/`, `lab/`, `contract/` and `notes/`, including subfolders and any `.md` casing, has YAML front matter and an index row
+- `type` and `status` are allowed, the folder matches `type`, and the index row carries the same type, status, date, and related issues and pull requests
+- every index path exists
 - relative links under `docs/` resolve to a file or a directory
 - no file under `docs/` contains a private-canvas URL
 
-External links are not fetched.
+External links are not fetched. A missing front matter block is an error even when the file is not in the index yet.
 
-### Transition for pull requests #21 and #22
+Two narrow exceptions:
 
-Two documents already written on open pull requests predate this convention.
-
-- PR #22's ADR has no YAML front matter. Status and date sit in a metadata table at the top (`Status` Proposed, `Date` 2026-12-18).
-- PR #21's lab report has no YAML front matter and no metadata table.
-
-The lint enforces YAML front matter on files listed in `docs/INDEX.md`. A metadata table with a Status row is accepted in place of YAML, including after that file is indexed, and the index status has to match the table (`Proposed` in the table matches `proposed` in the index). A file in those folders that is not listed yet is not failed for missing front matter. Relative links and the private-page check still apply to it.
-
-Requiring a metadata table on every file that lacks YAML would fail PR #21, because the lab report has neither. Leaving unindexed files out of the front-matter check is what lets both pull requests merge without a rewrite.
-
-When those files are added to the index, the ADR is covered by its table. The lab report needs front matter or a metadata table at that point.
+- PR #21's lab report is exempt only while its bytes match the sha256 pinned in `scripts/docs_lint.py`. Any other bytes need front matter.
+- PR #22's ADR path may use a metadata table instead of YAML. The table has to be the first block, the status cell has to be exactly one status word, and the table needs a Date row and a Related row that match the index. A table anywhere else is not accepted. `Accepted by nobody` is not a status.
 
 These stay human: a status change to `accepted` or `superseded` (Jan), turning a finding into an issue, judging whether a citation supports its claim, and confirming any GitHub post.

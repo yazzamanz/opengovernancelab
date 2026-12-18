@@ -1,16 +1,14 @@
 #!/usr/bin/env python3
 """Lint Open Governance Lab documents.
 
-Front matter is enforced for files under ``docs/{adr,design,research,lab,contract,notes}/``
-that are listed in ``docs/INDEX.md``. A leading metadata table (a row labelled
-Status, as in PR #22's ADR) is accepted in place of YAML, and the index status
-must match that table.
+Every markdown file under ``docs/{adr,design,research,lab,contract,notes}/``,
+including subfolders and any ``.md`` casing, must have YAML front matter and a
+row in ``docs/INDEX.md``. CI runs this module with no flags.
 
-Files in those folders that are not listed yet are not failed for missing
-front matter. PR #21's lab report has neither YAML nor a metadata table, so
-requiring one or the other on every file would fail that pull request.
-Relative links and the private-canvas check still apply to every file under
-``docs/``.
+One temporary exception: the exact bytes of PR #21's lab report, pinned by
+sha256 below. A metadata table is accepted only for PR #22's ADR path, and
+only as the first block, with an exact status word, a Date row, and a Related
+row that matches the index.
 
 The private-canvas check is a byte search for ``cursor.com`` immediately
 followed by ``/canvas``. This script does not write that URL into ``docs/``.
@@ -19,6 +17,7 @@ followed by ``/canvas``. This script does not write that URL into ``docs/``.
 from __future__ import annotations
 
 import datetime
+import hashlib
 import re
 import sys
 import urllib.parse
@@ -30,6 +29,12 @@ import yaml
 CONVENTION_DIRS = ("adr", "design", "research", "lab", "contract", "notes")
 ALLOWED_TYPES = set(CONVENTION_DIRS)
 ALLOWED_STATUS = {"draft", "proposed", "accepted", "superseded", "rejected"}
+# Temporary. PR #21's lab report has no YAML. Only these exact bytes are exempt.
+LAB_ALLOWLIST = {
+    "docs/lab/public-services-lab-2026-12-18.md":
+    "9b078f5f829c491340903a8fea9cf1091e998a6e0bca43b47f110609e3d25051",
+}
+ADR_TABLE_PATH = "docs/adr/0001-national-core-vs-tenant-configuration.md"
 ALLOWED_KINDS = {"independent", "government", "vendor", "owner"}
 BLANK = {"", "—", "–", "-", "n/a", "na", "none"}
 CANVAS_NEEDLE = b"cursor.com/canvas"
@@ -71,9 +76,7 @@ def lint(root: Path) -> Report:
     report.errors.extend(_canvas_errors(docs, root))
 
     texts: dict[str, str] = {}
-    for path in sorted(docs.rglob("*.md")):
-        if not path.is_file():
-            continue
+    for path in _markdown_under(docs):
         rel = _rel(path, root)
         try:
             texts[rel] = path.read_text(encoding="utf-8")
@@ -95,62 +98,53 @@ def lint(root: Path) -> Report:
     on_disk = {_rel(path, root): path for path in _convention_files(docs)}
 
     for rel, path in on_disk.items():
+        if _allowlisted(rel, path):
+            continue
         text = texts.get(rel)
         if text is None:
+            report.errors.append(f"{rel}: is not valid UTF-8")
+            if rel not in indexed:
+                report.errors.append(f"{rel}: is not listed in docs/INDEX.md")
             continue
-        folder = path.parent.name
+        folder = _convention_folder(rel)
         data, fm_error = _split_front_matter(text)
         if fm_error:
             report.errors.append(f"{rel}: {fm_error}")
-            if rel not in indexed:
-                report.errors.append(f"{rel}: has front matter but is not listed in docs/INDEX.md")
-            continue
-        if data is not None:
-            for message in _validate_front_matter(data, folder):
+        elif data is not None:
+            for message in _validate_front_matter(data, folder or ""):
                 report.errors.append(f"{rel}: {message}")
-            if rel not in indexed:
-                report.errors.append(f"{rel}: has front matter but is not listed in docs/INDEX.md")
-            continue
-        legacy = _legacy_metadata(text)
-        if rel in indexed:
-            continue
-        if legacy and legacy.get("status"):
-            report.notes.append(
-                f"{rel}: legacy metadata table (status {legacy['status']}); "
-                "not listed in docs/INDEX.md"
-            )
+        elif rel == ADR_TABLE_PATH:
+            _table, table_errors = _adr_table(text)
+            for message in table_errors:
+                report.errors.append(f"{rel}: {message}")
         else:
-            report.notes.append(
-                f"{rel}: no YAML front matter and not listed in docs/INDEX.md; "
-                "front matter is not required until it is indexed"
-            )
+            report.errors.append(f"{rel}: front matter is required")
+        if rel not in indexed:
+            report.errors.append(f"{rel}: is not listed in docs/INDEX.md")
 
     for row in rows:
         target = root / row.path
         if not target.is_file():
             report.errors.append(f"docs/INDEX.md: lists {row.path}, which is not a file")
             continue
+        if _allowlisted(row.path, target):
+            continue
         folder = _convention_folder(row.path)
         if folder is None:
             continue
         text = texts.get(row.path)
         if text is None:
-            report.errors.append(f"{row.path}: is not valid UTF-8")
             continue
         data, fm_error = _split_front_matter(text)
-        if fm_error:
+        if fm_error or data is None and row.path != ADR_TABLE_PATH:
             continue
         if data is not None:
             report.errors.extend(_match_yaml_row(row, data, folder))
             continue
-        legacy = _legacy_metadata(text)
-        if not legacy or not legacy.get("status"):
-            report.errors.append(
-                f"{row.path}: listed in docs/INDEX.md but has no YAML front matter "
-                "or metadata table"
-            )
+        meta, table_errors = _adr_table(text)
+        if table_errors or meta is None:
             continue
-        report.errors.extend(_match_legacy_row(row, legacy, folder))
+        report.errors.extend(_match_adr_row(row, meta, folder))
 
     report.errors = sorted(set(report.errors))
     report.notes = sorted(set(report.notes))
@@ -172,21 +166,45 @@ def main(argv: list[str] | None = None) -> int:
     return 0
 
 
+def _markdown_under(docs: Path) -> list[Path]:
+    return sorted(
+        path
+        for path in docs.rglob("*")
+        if path.is_file() and path.suffix.lower() == ".md"
+    )
+
+
 def _convention_files(docs: Path) -> list[Path]:
     found: list[Path] = []
     for name in CONVENTION_DIRS:
         folder = docs / name
         if not folder.is_dir():
             continue
-        found.extend(path for path in sorted(folder.glob("*.md")) if path.is_file())
-    return found
+        found.extend(
+            path
+            for path in folder.rglob("*")
+            if path.is_file() and path.suffix.lower() == ".md"
+        )
+    return sorted(found)
 
 
 def _convention_folder(rel: str) -> str | None:
     parts = rel.split("/")
-    if len(parts) == 3 and parts[0] == "docs" and parts[1] in ALLOWED_TYPES and parts[2].endswith(".md"):
+    if (
+        len(parts) >= 3
+        and parts[0] == "docs"
+        and parts[1] in ALLOWED_TYPES
+        and parts[-1].lower().endswith(".md")
+    ):
         return parts[1]
     return None
+
+
+def _allowlisted(rel: str, path: Path) -> bool:
+    expected = LAB_ALLOWLIST.get(rel)
+    if expected is None:
+        return False
+    return hashlib.sha256(path.read_bytes()).hexdigest() == expected
 
 
 def _rel(path: Path, root: Path) -> str:
@@ -255,6 +273,8 @@ def _split_front_matter(text: str) -> tuple[dict | None, str | None]:
         loaded = yaml.safe_load(match.group(1))
     except yaml.YAMLError as exc:
         return None, f"front matter YAML is invalid ({exc.__class__.__name__})"
+    except ValueError as exc:
+        return None, f"front matter date is not a real calendar date ({exc})"
     if loaded is None:
         loaded = {}
     if not isinstance(loaded, dict):
@@ -378,48 +398,92 @@ def _match_yaml_row(row: IndexRow, data: dict, folder: str) -> list[str]:
     return errors
 
 
-def _match_legacy_row(row: IndexRow, legacy: dict, folder: str) -> list[str]:
+def _match_adr_row(row: IndexRow, meta: dict, folder: str) -> list[str]:
     errors: list[str] = []
-    if row.doc_type != folder:
+    if folder != "adr" or row.doc_type != "adr":
         errors.append(
-            f"docs/INDEX.md: {row.path} type {row.doc_type!r} does not match folder {folder}"
+            f"docs/INDEX.md: {row.path} type {row.doc_type!r} does not match folder adr"
         )
-    if row.status != legacy.get("status"):
+    if row.status != meta["status"]:
         errors.append(
             f"docs/INDEX.md: {row.path} status {row.status!r} does not match "
-            f"metadata table {legacy.get('status')!r}"
+            f"metadata table {meta['status']!r}"
         )
-    table_date = legacy.get("date")
-    if table_date and row.date != table_date:
+    if row.date != meta["date"]:
         errors.append(
             f"docs/INDEX.md: {row.path} date {row.date!r} does not match "
-            f"metadata table {table_date!r}"
+            f"metadata table {meta['date']!r}"
+        )
+    if set(row.issues) != set(meta["issues"]) or set(row.prs) != set(meta["prs"]):
+        errors.append(
+            f"docs/INDEX.md: {row.path} related issues/PRs do not match the metadata table"
         )
     return errors
 
 
-def _legacy_metadata(text: str) -> dict | None:
+def _adr_table(text: str) -> tuple[dict | None, list[str]]:
+    """Parse the ADR metadata table. It must be the first block, after an optional title."""
+    lines = text.splitlines()
+    index = 0
+    while index < len(lines) and not lines[index].strip():
+        index += 1
+    if index < len(lines) and lines[index].startswith("# ") and not lines[index].startswith("##"):
+        index += 1
+        while index < len(lines) and not lines[index].strip():
+            index += 1
+    if index >= len(lines) or not lines[index].strip().startswith("|"):
+        return None, ["metadata table must be the first block"]
+
+    table_lines: list[str] = []
+    while index < len(lines) and lines[index].strip().startswith("|"):
+        table_lines.append(lines[index].strip())
+        index += 1
+
     status: str | None = None
     date: str | None = None
-    found = False
-    for line in text.splitlines():
-        stripped = line.strip()
-        if stripped.startswith("##"):
-            break
-        if not (stripped.startswith("|") and "|" in stripped[1:]):
-            continue
-        cells = _split_row(stripped)
-        if len(cells) < 2:
+    related: tuple[set[int], set[int]] | None = None
+    saw_status = saw_date = saw_related = False
+    errors: list[str] = []
+    for line in table_lines:
+        cells = _split_row(line)
+        if len(cells) < 2 or _is_separator(cells):
             continue
         key = _plain(cells[0]).lower()
         if key == "status":
-            found = True
-            status = _normalize_status(cells[1])
+            saw_status = True
+            status = _exact_status(cells[1])
+            if status is None:
+                errors.append(
+                    f"metadata table status {_plain(cells[1])!r} is not an exact status word"
+                )
         elif key == "date":
-            date = _normalize_date(cells[1])
-    if not found:
-        return None
-    return {"status": status, "date": date}
+            saw_date = True
+            date = _exact_date(cells[1])
+            if date is None:
+                errors.append("metadata table Date row must be an exact YYYY-MM-DD")
+        elif key == "related":
+            saw_related = True
+            try:
+                issues, prs = _parse_related_cell(cells[1])
+            except ValueError as exc:
+                errors.append(f"metadata table related is invalid ({exc})")
+                related = (set(), set())
+            else:
+                related = (issues, prs)
+    if not saw_status:
+        errors.append("metadata table is missing a Status row")
+    if not saw_date:
+        errors.append("metadata table is missing a Date row")
+    if not saw_related:
+        errors.append("metadata table is missing a Related row")
+    if errors or status is None or date is None or related is None:
+        return None, errors
+    return {
+        "status": status,
+        "date": date,
+        "issues": related[0],
+        "prs": related[1],
+    }, []
 
 
 def _parse_index(text: str, index_path: Path, root: Path) -> tuple[list[IndexRow], list[str]]:
@@ -430,8 +494,6 @@ def _parse_index(text: str, index_path: Path, root: Path) -> tuple[list[IndexRow
     for line_no, line in enumerate(text.splitlines(), start=1):
         stripped = line.strip()
         if not stripped.startswith("|"):
-            if header is not None:
-                break
             continue
         cells = _split_row(stripped)
         if header is None:
@@ -544,29 +606,37 @@ def _plain(value: str) -> str:
     return value.replace("*", "").replace("`", "").strip()
 
 
-def _normalize_status(value: str | None) -> str | None:
+def _exact_status(value: str | None) -> str | None:
     if value is None:
         return None
     cleaned = _plain(value)
     if cleaned.lower() in BLANK:
         return None
-    token = cleaned.split()[0].strip(".,:;").lower()
-    if token in ALLOWED_STATUS:
-        return token
+    lowered = cleaned.lower()
+    if lowered in ALLOWED_STATUS:
+        return lowered
     return None
 
 
-def _normalize_date(value: str | None) -> str | None:
+def _normalize_status(value: str | None) -> str | None:
+    return _exact_status(value)
+
+
+def _exact_date(value: str | None) -> str | None:
     if not value:
         return None
-    found = _DATE.search(value)
-    if not found:
+    cleaned = _plain(value)
+    if not _DATE.fullmatch(cleaned):
         return None
     try:
-        datetime.date.fromisoformat(found.group(0))
+        datetime.date.fromisoformat(cleaned)
     except ValueError:
         return None
-    return found.group(0)
+    return cleaned
+
+
+def _normalize_date(value: str | None) -> str | None:
+    return _exact_date(value)
 
 
 def _as_date(value: object) -> str:

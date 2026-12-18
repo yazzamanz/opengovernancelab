@@ -6,14 +6,46 @@ status: draft
 source: voice discussion 18 Dec 2026
 related:
   issues: [3, 4, 6, 8, 9, 19, 23]
-  prs: [21, 22]
-depends_on: "PR #21 final field set; Phase 1B regulations pack basedOn"
+  prs: [21, 22, 26]
+depends_on: "PR #21 final field set; PR #26 regulations pack basedOn"
+sources:
+  - id: cpsv-ap-320
+    title: CPSV-AP 3.2.0
+    url: https://semiceu.github.io/CPSV-AP/releases/3.2.0/
+    kind: government
+    note: SEMIC / EU
+  - id: cpsv-ap-no
+    title: CPSV-AP-NO v1.2.0
+    url: https://data.norge.no/specification/cpsv-ap-no
+    kind: government
+    note: Digdir
+  - id: pr-21
+    title: "PR #21 public service catalogue connector"
+    url: https://github.com/yazzamanz/opengovernancelab/pull/21
+    kind: owner
+  - id: pr-2
+    title: "PR #2 law_graph_agent as merged (408e2be)"
+    url: https://github.com/yazzamanz/opengovernancelab/commit/408e2bef0ee4a784648f1f9742badcc54a441294
+    kind: owner
+  - id: pr-26
+    title: "PR #26 Phase 1B regulations pack"
+    url: https://github.com/yazzamanz/opengovernancelab/pull/26
+    kind: owner
+  - id: issue-3
+    title: "Issue #3 data contract"
+    url: https://github.com/yazzamanz/opengovernancelab/issues/3
+    kind: owner
+  - id: lovdata-forskrifter
+    title: Lovdata gjeldende sentrale forskrifter
+    url: https://api.lovdata.no/v1/publicData/get/gjeldende-sentrale-forskrifter.tar.bz2
+    kind: government
+    note: "sha256 22f345502a85624f18e8dabf0cbb93cbdabaf7747119fa8046623480967cae04"
 ---
 
 # OGL ontology layer: mapping catalog services to the law graph (Lag 1)
 
 Status: design draft, 18 Dec 2026. Design only. No field mappings are hard-coded until PR #21 passes QA.
-Sources read: PR #21 head a686330 (`core/connectors/public_services/`, `data/derived/services/*`), PR #2 as merged on main (408e2be, law_graph_agent schema 1.2.0), the draft CONTRACT.md in the backlog, QA gold set `gold_services.json`, and the local Lovdata packs. The Phase 1B branch `cursor/phase1b-regulations-f3d1` is not on GitHub (404), so the regulations figures below come from my own count on the local pack `gjeldende-sentrale-forskrifter.tar.bz2`.
+Sources read: PR #21 (`core/connectors/public_services/`, `data/derived/services/*`), PR #2 as merged on main (408e2be, law_graph_agent schema 1.2.0), the draft CONTRACT.md tracked by issue #3, QA gold set `gold_services.json`, and the Lovdata packs. Phase 1B is PR #26. The regulations figures below are a recount of `gjeldende-sentrale-forskrifter.tar.bz2` at sha256 `22f345502a85624f18e8dabf0cbb93cbdabaf7747119fa8046623480967cae04`, the pack that PR pins. Labelled sources are listed at the end.
 
 ## 1. What this layer does
 
@@ -23,7 +55,7 @@ It connects Lag 3 (public services) to Lag 1 (laws and regulations). It answers 
 
 - **Nodes.** Service: the source URI is the stable key (draft CONTRACT §2). PR #21's `service:{source}:{identifier}` is provisional. Law: `law:{lov_id}` plus canonical ELI `https://lovdata.no/eli/lov/YYYY/MM/DD/N`. Section: `section:{lov_id}:{source_anchor}`, looked up by `(lov_id, number)`, never invented. Regulation: `forskrift:{forskrift_id}` plus `https://lovdata.no/eli/forskrift/YYYY/MM/DD/N` (draft contract). Unresolved target: `legalref:{normalised citation}`.
 - **Link type.** `HAR_LOVHJEMMEL` (service to law, section or regulation), the cross-layer type proposed in draft CONTRACT §4.
-- **RDF projection.** CPSV-AP: `cpsv:follows` from service to rule, and `cv:hasLegalResource` from rule to an `eli:LegalResource`. ELI for legal resources. Inferred links go in a named graph with PROV-O (`prov:wasDerivedFrom`, `prov:wasGeneratedBy`), so they can never be mistaken for source triples.
+- **RDF projection.** CPSV-AP 3.2.0 and CPSV-AP-NO 1.2.0: `cpsv:follows` from a service to a rule, `cpsv:implements` from that rule to an `eli:LegalResource`, and `cv:hasLegalResource` from the service itself to a Legal Resource. ELI for legal resources. Inferred links go in a named graph with PROV-O (`prov:wasDerivedFrom`, `prov:wasGeneratedBy`), so they can never be mistaken for source triples.
 - **Link record (abstract).** `id`, `from` (service), `to` (target node), `target_eli`, `target_granularity` (`law`/`section`/`forskrift`), `link_class` (`asserted`/`inferred`), `method`, `confidence`, `evidence` (chain steps, each with its source), `review_status` (`unreviewed`/`accepted`/`rejected`), `target_status` (`current`/`not_in_current_pack`/`repealed`/`unresolved`), and the CONTRACT §5 provenance fields including licence.
 
 ## 3. Asserted and inferred links stay separate
@@ -34,7 +66,67 @@ It connects Lag 3 (public services) to Lag 1 (laws and regulations). It answers 
 
 ## 4. Using basedOn and HJEMLER chains
 
-Measured on the local regulations pack: 5,276 documents, 22,491 `basedOn` links. 18,751 point to laws, of which 16,071 resolve to the 754-law pack and 2,271 do not. 3,740 point to other regulations, of which 3,389 are in the pack. 410 have no document number (for example `lov/1814-05-17/§75`, the Constitution, and `lov/1967-02-10/§28`). 19,674 carry a section. 1,642 regulations reach a law only through one or more other regulations (chain depth 1: 1,036, depth 2: 563, depth 3: 41, depth 4: 2).
+Recounted on that pack (5,276 documents, 22,491 `basedOn` hrefs inside `dd.basedOn`). After stripping a section (`/§…`) and a `/ledd`, `/setning`, `/bokstav` or `/nummer` tail, 18,751 hrefs are `lov/…` and 3,740 are `forskrift/…`. Of the law hrefs, 18,342 carry a document number and 409 do not (for example `lov/1814-05-17/§75`, the Constitution, and `lov/1967-02-10/§28`). Of the regulation hrefs, 3,389 name a regulation in this pack, 350 name one that is not, and 1 has a date and no document number. 19,674 hrefs contain `§`.
+
+A regulation reaches a law only through other regulations when it has no direct `lov/` href, it has at least one in-pack `forskrift/` href, and the shortest path along those in-pack links reaches a regulation that does have a direct `lov/` href. Depth is the number of regulation steps. That is 11 regulations, all at depth 1. Nine further regulations have only in-pack regulation links and never reach a law. The earlier figures 410 and 1,642 (depths 1,036 / 563 / 41 / 2) do not match this count and are withdrawn.
+
+```bash
+python3 - << 'PY'
+# Pack sha256 22f345502a85624f18e8dabf0cbb93cbdabaf7747119fa8046623480967cae04
+import tarfile, re
+from collections import deque
+DOC = re.compile(r"(lov|forskrift)/(\d{4}-\d{2}-\d{2})(?:-(\d+))?", re.I)
+REF = re.compile(r'<dd class="refid">\s*(forskrift/\d{4}-\d{2}-\d{2}-\d+)')
+BASED = re.compile(r'<dd class="basedOn">(.*?)</dd>', re.S)
+HREF = re.compile(r'href="([^"]+)"')
+TAIL = re.compile(r"/(?:ledd|setning|bokstav|nummer)/[^/\s]*", re.I)
+tf = tarfile.open("gjeldende-sentrale-forskrifter.tar.bz2", "r:bz2")
+docs = {}
+for name in tf.getnames():
+    if not name.endswith(".xml"):
+        continue
+    text = tf.extractfile(name).read().decode("utf-8", "replace")
+    ref = REF.search(text)
+    if not ref:
+        continue
+    block = BASED.search(text)
+    docs[ref.group(1)] = HREF.findall(block.group(1)) if block else []
+
+def norm(href):
+    href = TAIL.sub("", href.strip()).split("#", 1)[0]
+    return re.sub(r"/§.*$", "", href).rstrip("/.")
+
+pack, edges, direct = set(docs), {}, {}
+for doc, hrefs in docs.items():
+    edges[doc], direct[doc] = set(), False
+    for href in hrefs:
+        match = DOC.search(norm(href))
+        if not match:
+            continue
+        kind, num = match.group(1).lower(), match.group(3)
+        ident = f"{kind}/{match.group(2)}" + (f"-{num}" if num else "")
+        if kind == "lov":
+            direct[doc] = True
+        elif num and ident in pack:
+            edges[doc].add(ident)
+reached = {}
+for doc in docs:
+    if direct[doc] or not edges[doc]:
+        continue
+    seen, queue = {doc}, deque((item, 1) for item in edges[doc])
+    while queue:
+        node, depth = queue.popleft()
+        if node in seen:
+            continue
+        seen.add(node)
+        if node in docs and direct.get(node):
+            reached[doc] = depth
+            break
+        if node in docs:
+            queue.extend((item, depth + 1) for item in edges[node])
+print(len(reached), sorted(set(reached.values())))
+PY
+```
 
 Proposed paths, in order of strength:
 
@@ -44,7 +136,7 @@ Proposed paths, in order of strength:
 
 A rough text scan of the PR #21 service records: 26 services mention "forskrift", 35 mention a law name, and 57 unlinked services mention some legal term. So path 1 is real but small for the state catalogue. The bigger use is municipal services (#9), where statutory duties often sit in regulations.
 
-`law_graph_agent`'s own HJEMLER edges (514 across 109 laws, P 0.95, R 0.87) are "hjemmel i" clauses inside laws. They are supporting evidence only, not a substitute for regulation `basedOn`.
+`law_graph_agent` records 514 edges across 109 laws (P 0.95, R 0.87) for "hjemmel i" clauses inside statutes. Those in-law clauses are not the Vedlegg A `HJEMLER` edge, which runs from a regulation to the law it rests on. They are supporting evidence only, and they are not a substitute for a regulation's `basedOn` link.
 
 ## 5. Time and repealed targets
 
@@ -68,7 +160,7 @@ A rough text scan of the PR #21 service records: 26 services mention "forskrift"
 ## 8. Dependencies on Phase 1B (exact artifacts needed)
 
 1. A regulations node file: one node per forskrift with `id` (`forskrift:{id}`), `forskrift_id`/dokid (`sf-...`, `del-...`, `ins-...`, `stv-...`), canonical `eli`, `title`, `titleShort`, `valid_from`/`valid_to` (null if unknown).
-2. A `basedOn` edge file: `from` (forskrift), `to` (resolved law, section or forskrift node, or `legalref:`), `target_eli`, `target_section_number`, raw `href`, and resolution status. All 22,491 links present, including the 410 without a document number and the targets missing from the packs.
+2. A `basedOn` edge file: `from` (forskrift), `to` (resolved law, section or forskrift node, or `legalref:`), `target_eli`, `target_section_number`, raw `href`, and resolution status. All 22,491 links present, including the 409 law hrefs with no document number and the targets missing from the packs.
 3. Target status for laws and regulations not in the current packs (absent vs repealed), or an explicit "unknown".
 4. Stable ID conventions agreed with #3/#4, so regulation and law IDs match between tracks.
 5. The pyshacl gate extended (or extensible, with #19) to cross-layer links: required provenance, canonical ELI, `link_class`, and `review_status`.
@@ -81,3 +173,13 @@ A rough text scan of the PR #21 service records: 26 services mention "forskrift"
 - Who reviews inferred links, and where are review decisions stored?
 - Finland (PTV) uses placeholder law identifiers (`urn:ogl:fi:...`). Is the layer Norway-only for now?
 - Final OGL-CORE namespace (draft contract uses a placeholder `https://w3id.org/ogl/core#`).
+
+## Sources
+
+- [CPSV-AP 3.2.0 (SEMIC)](https://semiceu.github.io/CPSV-AP/releases/3.2.0/) — government
+- [CPSV-AP-NO v1.2.0 (Digdir)](https://data.norge.no/specification/cpsv-ap-no) — government
+- [PR #21 public service catalogue connector](https://github.com/yazzamanz/opengovernancelab/pull/21) — owner
+- [PR #2 law_graph_agent as merged](https://github.com/yazzamanz/opengovernancelab/commit/408e2bef0ee4a784648f1f9742badcc54a441294) — owner
+- [PR #26 Phase 1B regulations pack](https://github.com/yazzamanz/opengovernancelab/pull/26) — owner
+- [Issue #3 data contract](https://github.com/yazzamanz/opengovernancelab/issues/3) — owner
+- [Lovdata gjeldende sentrale forskrifter](https://api.lovdata.no/v1/publicData/get/gjeldende-sentrale-forskrifter.tar.bz2) — government. sha256 `22f345502a85624f18e8dabf0cbb93cbdabaf7747119fa8046623480967cae04`

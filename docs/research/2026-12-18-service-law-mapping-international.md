@@ -42,6 +42,11 @@ sources:
     url: "https://api.palvelutietovaranto.suomi.fi/api/v11/Service?page=1"
     kind: government
     note: Finland
+  - id: ptv-licence
+    title: Finnish Service Catalogue open API licence (DVV)
+    url: https://kehittajille.suomi.fi/services/servicecatalogue/utilisation-of-fsc-data-and-integrations/technical-documentation-for-implementers-of-integrations-version-11
+    kind: government
+    note: CC0, publisher waiver
   - id: netherlands-upl
     title: Netherlands UPL (KOOP)
     url: https://standaarden.overheid.nl/upl
@@ -98,7 +103,7 @@ sources:
 ## Doesn't map / needs adaptation
 
 - **Norway's catalogue is sparse.** Digdir's standard models the links, but measured data shows only 37 `cpsv:follows` links across 1,610 services, 14 to laws no longer current. I found no public Digdir statement on this.
-- **Finland's legal-basis field is thin and messy.** In my sample of 2,956 PTV services, 378 (about 13%) had a legislation entry. Services built from a template had an entry less often (77 of 1,181, about 7%) than the others (301 of 1,775, about 17%). In a smaller sample of 296, 31 of the 35 entries linked to Finlex, and some pointed to municipal PDFs.
+- **Finland's legal-basis field is thin and messy.** The counts are the author's 18 Dec 2026 read of the PTV open API v11 (`GET /api/v11/Service`). The recorded slice is 2,956 services: 1,181 built from a shared template and 1,775 not. A legislation entry was present on 378 of the 2,956 (about 13%): 77 of the 1,181 template services (about 7%) and 301 of the 1,775 others (about 17%). The page range or filter that produced those 2,956 responses was not written down with the count, so the slice cannot be replayed from this note. A second recorded slice of 296 services was used for the link check: 31 of the 35 legislation entries pointed at Finlex, and some pointed at municipal PDFs. The Digital and Population Data Services Agency releases this API's content under CC0 (a copyright waiver). It is not a CC BY licence.
 - **SDG Regulation 2018/1724** asks for clear, accurate information on rules and procedures, but sets no machine-readable link to a legal provision.
 - **Rules-as-Code approaches interpret the law.** TNO's FLINT (Netherlands) breaks rules into actions, actors, conditions and results, and OpenFisca encodes how rules compute. Both belong outside the structure-only law graph.
 - **Estonia RIHA** records legal bases of information systems, not citizen services. **UK LGSL** links council services to legal powers and duties, but full detail needs a subscription, so I did not verify it.
