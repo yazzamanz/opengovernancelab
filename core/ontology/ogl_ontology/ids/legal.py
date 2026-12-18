@@ -16,6 +16,7 @@ but is not yet checked against Lovdata's own headers.
 
 from __future__ import annotations
 
+import datetime
 import re
 import urllib.parse
 
@@ -59,8 +60,10 @@ class InvalidLegalId(ValueError):
 
 
 def _check_date(year: str, month: str, day: str, original: str) -> None:
-    if not (1 <= int(month) <= 12 and 1 <= int(day) <= 31):
-        raise InvalidLegalId(f"not a date in a Lovdata id: {original!r}")
+    try:
+        datetime.date(int(year), int(month), int(day))
+    except ValueError:
+        raise InvalidLegalId(f"not a date in a Lovdata id: {original!r}") from None
 
 
 def normalise_lov_id(lov_id: str) -> str:
@@ -162,10 +165,20 @@ def law_graph_id(lov_id: str, kind: str = "lov") -> str:
     return f"{_NODE_PREFIX[kind]}:{segment}"
 
 
-# § number as the law graph writes it: 19, 3a, 17aa, 3-2a, 2A-1.
+# § number as the law graph writes it: 19, 3a, 17aa, 3-2a, 2A-1, 3-3-1.
 _LETTER = "A-Za-zÆØÅæøå"
+# One or two letters written straight after the digits: 3a, 17aa.
+_ATTACHED = rf"(?:[{_LETTER}]{{1,2}}(?![{_LETTER}]))?"
+# A single letter after a space counts only when it stands alone: "§ 3-2 a".
+# "§ 4 og 5", "§ 3-1 om helse" and "§ 1 jf. § 2" keep the bare number, and so
+# do "i" and "å", which are words ("§ 4 i loven"). A letter before a hyphen
+# ("§ 12 a-c", "§ 4 e-post") is not taken either.
+_SPACED = rf"(?:\s+(?![iIåÅ])[{_LETTER}](?![{_LETTER}\d-]))?"
 _SECTION_RE = re.compile(
-    rf"§+\s*(?P<body>\d+(?:\s?[{_LETTER}]{{1,2}})?(?:\s?-\s?\d+)?(?:\s?[{_LETTER}]{{1,2}})?)(?![{_LETTER}\d])"
+    r"§+\s*(?P<body>(?:"
+    rf"\d+\s?[{_LETTER}]-\d+{_ATTACHED}"  # 2 A-1, 4A-2: letter in the chapter position
+    rf"|\d+{_ATTACHED}(?:-\d+{_ATTACHED}){{0,2}}"  # 19, 3a, 17aa, 3-2a, 5-6, and 3-3-1 in regulations
+    rf"){_SPACED})(?![{_LETTER}\d]|-\d)"
 )
 
 
@@ -176,6 +189,10 @@ def section_number(text: str) -> tuple[str | None, str | None]:
     ``§``, ``""`` for a bare one). ``number`` is the compact form the law graph
     uses in its ``number`` field (``3-2a``, ``2A-1``), or ``None`` when the text
     after the ``§`` is not a section number.
+
+    A word after the number is never read as a letter suffix: ``§ 4 og 5`` is
+    ``4``. Where the text is ambiguous the shorter number is returned, so
+    ``§ 12 a-c`` gives ``12`` and ``§ 216 i`` gives ``216``.
     """
     decoded = urllib.parse.unquote(text)
     if "§" not in decoded:

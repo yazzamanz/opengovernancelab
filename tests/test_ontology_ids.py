@@ -1,4 +1,4 @@
-"""ontology.ids: id builders and the legal-reference resolver (issue #4)."""
+"""ogl_ontology.ids: id builders and the legal-reference resolver (issue #4)."""
 
 from __future__ import annotations
 
@@ -8,9 +8,9 @@ from pathlib import Path
 
 import pytest
 
-from ontology import ids
-from ontology.ids.legal import parse_document_ref
-from ontology.ids.resolve_legal_ref import current_laws, main, resolve_legal_ref
+from ogl_ontology import ids
+from ogl_ontology.ids.legal import parse_document_ref
+from ogl_ontology.ids.resolve_legal_ref import current_laws, main, resolve_legal_ref
 from public_services.model import service_id as connector_service_id
 from public_services.sources import fdk
 
@@ -64,7 +64,9 @@ def test_lov_id_is_normalised_not_renumbered():
         ids.law_graph_id(HOL, "rundskriv")
 
 
-@pytest.mark.parametrize("bad", ["", "helsepersonelloven", "2011-6-24-30", "2011-13-24-30", "2011-06-32-30"])
+@pytest.mark.parametrize(
+    "bad", ["", "helsepersonelloven", "2011-6-24-30", "2011-13-24-30", "2011-06-32-30", "2011-02-31-5", "2011-06-31-1"]
+)
 def test_bad_ids_are_rejected(bad):
     with pytest.raises(ids.InvalidLegalId):
         ids.normalise_lov_id(bad)
@@ -137,6 +139,21 @@ def test_unknown_forms_give_no_id(ref):
         (" § 3-2 a", "3-2a", "3-2 a"),
         ("#§2 A-1", "2A-1", "2 A-1"),
         (" §§ 17aa", "17aa", "17aa"),
+        # A word after the number is not a letter suffix (QA review of ae57f6c).
+        (" § 4 og 5", "4", "4 og 5"),
+        (" §§ 4 og 5", "4", "4 og 5"),
+        (" § 4 i loven", "4", "4 i loven"),
+        (" § 3-1 om helse", "3-1", "3-1 om helse"),
+        (" § 1 jf. § 2", "1", "1 jf. § 2"),
+        (" § 19 og", "19", "19 og"),
+        (" § 4 å gjøre", "4", "4 å gjøre"),
+        (" § 4 e-post", "4", "4 e-post"),
+        (" § 12 a-c", "12", "12 a-c"),
+        (" § 3-2 a, b og c", "3-2a", "3-2 a, b og c"),
+        (" § 3 a.", "3a", "3 a."),
+        (" § 5-6lov", None, "5-6lov"),
+        ("/§3-3-1", "3-3-1", "3-3-1"),  # three levels, as in forskrift/2016-11-23-1360
+        ("/§3-3-1-4", None, "3-3-1-4"),  # never cut a longer number short
         ("/§", None, ""),  # bare § in a Brreg link
         ("/§ første ledd", None, "første ledd"),
         ("/KAPITTEL_3", None, None),
@@ -166,6 +183,12 @@ def test_resolves_a_section_link_to_the_stated_eli():
         "granularity": "section",
         "status": "resolved",
     }
+
+
+def test_written_citation_does_not_report_a_glued_section():
+    got = resolve_legal_ref("lov 24. juni 2011 nr. 30 § 3-1 om kommunens ansvar")
+    assert (got["section_number"], got["granularity"], got["status"]) == ("3-1", "section", "resolved")
+    assert resolve_legal_ref("lov 24. juni 2011 nr. 30 § 4 og 5")["section_number"] == "4"
 
 
 def test_bare_paragraph_sign_resolves_to_the_law_only():
@@ -283,6 +306,9 @@ def test_budget_id_from_kapittel_and_post():
     assert ids.budget_id(2025, 571, 60) == "budget:state:2025:0571:60"
     assert ids.budget_id("2025", "0571") == "budget:state:2025:0571"
     assert ids.budget_id_from_post_id(2025, "057160") == ids.budget_id(2025, 571, 60)
+    for short in ("123", "57160", 57160, "0571600"):
+        with pytest.raises(ids.InvalidId):
+            ids.budget_id_from_post_id(2025, short)
     for args in [(25, 571, 60), (2025, 57100, 60), (2025, 571, 600), (2025, "5a", 1)]:
         with pytest.raises(ids.InvalidId):
             ids.budget_id(*args)

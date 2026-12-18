@@ -89,7 +89,9 @@ def budget_id(year: int | str, kapittel: int | str, post: int | str | None = Non
 
 def budget_id_from_post_id(year: int | str, post_id: int | str) -> str:
     """The same id from DFØ's six-digit ``Post_id`` (kapittel + post)."""
-    text = _digits(post_id, 6, "Post_id")
+    text = str(post_id).strip()
+    if not re.fullmatch(r"\d{6}", text):
+        raise InvalidId(f"Post_id must be exactly six digits: {post_id!r}")
     return budget_id(year, text[:4], text[4:])
 
 

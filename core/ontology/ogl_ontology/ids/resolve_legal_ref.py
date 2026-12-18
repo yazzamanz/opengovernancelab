@@ -1,6 +1,6 @@
 """Resolve a legal reference from any source to law-graph ids (issue #4).
 
-    python -m ontology.ids "https://lovdata.no/dokument/NL/lov/1994-06-03-15/§4"
+    python -m ogl_ontology.ids "https://lovdata.no/dokument/NL/lov/1994-06-03-15/§4"
 
 Input is a Lovdata URL, an ELI, a Lovdata document id or a written citation.
 Output says which document it names, the canonical ELI, the section number
