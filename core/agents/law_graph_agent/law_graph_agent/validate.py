@@ -23,6 +23,8 @@ _ID_PATTERNS: dict[str, re.Pattern[str]] = {
     "reference": re.compile(r"^reference:.+$"),
 }
 _EDGE_ID_RE = re.compile(r"^edge:[A-ZÆØÅ_]+:.+:.+:\d+$")
+_ELI_RE = re.compile(r"^(/eli/|https?://.+?/eli/).+")
+_ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 
 def _schema_candidates() -> list[Path]:
@@ -115,12 +117,31 @@ def validate_graph(graph: dict[str, Any], schema: dict[str, Any] | None = None) 
                 if field not in node or node[field] in (None, ""):
                     errors.append(f"node {node_id!r} missing required field: {field}")
             # Textual payload fields must be strings when present.
-            for text_field in ("text", "title", "citation", "number"):
+            for text_field in ("text", "title", "citation", "number", "eli"):
                 if text_field in node and node[text_field] is not None and not isinstance(
                     node[text_field], str
                 ):
                     errors.append(
                         f"node {node_id!r} field {text_field} must be a string"
+                    )
+            # Law ELI must look like an ELI path or URL (charter Lag 1).
+            if node_type == "law" and node.get("eli") not in (None, ""):
+                eli = node["eli"]
+                if not isinstance(eli, str) or not _ELI_RE.match(eli):
+                    errors.append(
+                        f"node {node_id!r} eli must be an ELI path/URL, got {eli!r}"
+                    )
+            # Temporal fields (charter gyldig_fra / gyldig_til): null or ISO date.
+            for date_field in ("valid_from", "valid_to"):
+                if date_field not in node:
+                    continue
+                value = node[date_field]
+                if value is None:
+                    continue
+                if not isinstance(value, str) or not _ISO_DATE_RE.match(value):
+                    errors.append(
+                        f"node {node_id!r} {date_field} must be null or YYYY-MM-DD, "
+                        f"got {value!r}"
                     )
             # ordinal must be an int when present
             if "ordinal" in node and node["ordinal"] is not None:
@@ -211,6 +232,18 @@ def validate_graph(graph: dict[str, Any], schema: dict[str, Any] | None = None) 
                 errors.append(f"edges[{index}] from unknown node: {edge.get('from')!r}")
             if edge.get("to") not in node_ids:
                 errors.append(f"edges[{index}] to unknown node: {edge.get('to')!r}")
+
+            for date_field in ("valid_from", "valid_to"):
+                if date_field not in edge:
+                    continue
+                value = edge[date_field]
+                if value is None:
+                    continue
+                if not isinstance(value, str) or not _ISO_DATE_RE.match(value):
+                    errors.append(
+                        f"edges[{index}] {date_field} must be null or YYYY-MM-DD, "
+                        f"got {value!r}"
+                    )
 
     return errors
 

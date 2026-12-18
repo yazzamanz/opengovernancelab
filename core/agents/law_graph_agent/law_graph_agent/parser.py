@@ -15,7 +15,8 @@ from .errors import InputError
 from .validate import assert_valid, load_schema
 
 AGENT_NAME = "law_graph_agent"
-SCHEMA_VERSION = "1.0.0"
+SCHEMA_VERSION = "1.1.0"
+ISO_DATE_RE = re.compile(r"\b(\d{4}-\d{2}-\d{2})\b")
 
 LETTER = r"A-Za-zÆØÅæøå"
 # Letter suffix must not continue into a longer word (prevents § 5-6lov → 5-6l).
@@ -45,10 +46,11 @@ SECTION_CORE = (
     rf"|\d+(?:[{LETTER}]{LETTER_BOUND})?"
     rf")"
 )
+# Spaced bokstav: allow a–h/j–z ("§ 55 f") but NOT spaced "i" (preposition "i loven").
+# Real §Ni (e.g. 216i) is accepted only via href or an existing section id.
 SECTION_BODY = (
     rf"{SECTION_CORE}"
-    # optional spaced bokstav: " a" / " f" / " i" — not " annet", not " e-penge…"
-    rf"(?:\s+[{LETTER}]{SPACED_LETTER_BOUND})?"
+    rf"(?:\s+(?!i\b)[{LETTER}]{SPACED_LETTER_BOUND})?"
 )
 
 SECTION_NUM_RE = re.compile(rf"§\s*(?P<body>{SECTION_BODY})", re.UNICODE)
@@ -89,28 +91,62 @@ NAMED_LAW_RE = re.compile(
     re.IGNORECASE | re.UNICODE,
 )
 BARE_SECTION_RE = re.compile(
-    rf"(?<![A-Za-zÆØÅæøå/])§{{1,2}}\s*(?P<body>{SECTION_BODY})",
+    # Allow spaced double paragraph sign: "§ § 22" / "§§ 22"
+    rf"(?<![A-Za-zÆØÅæøå/])§(?:\s*§)?\s*(?P<body>{SECTION_BODY})",
     re.UNICODE,
 )
 KAPITTEL_REF_RE = re.compile(
     rf"\bkapittel\s+(?P<num>\d+[{LETTER}]?)\b",
     re.IGNORECASE | re.UNICODE,
 )
-# Negative lookbehind excludes "uten hjemmel i …" (not an authorization).
-HJEMMEL_RE = re.compile(
-    rf"(?<!uten )\bhjemmel(?:en)?\s+i\b\s*(?P<body>"
-    rf"§{{1,2}}\s*{SECTION_BODY}"
-    rf"(?:\s*(?:,|/|\bog\b|\beller\b)\s*(?:§{{1,2}}\s*)?{SECTION_BODY}(?:\s*,?\s*nr\.?\s*\d+(?:\s*[A-Za-zÆØÅæøå\-]+)?)?)*"
-    rf"|kapittel\s+\d+[{LETTER}]?"
-    rf"|(?:lov|forskrift)/[\d\-]+(?:/§[^\s,;]*)?"
-    rf"|lov\s+\d{{1,2}}\s+\w+\s+\d{{4}}\s+nr\.\s*\d+"
-    rf"|(?:lov|forskrift)\s+om\s+[^,.;(§]+?(?:\s*§+\s*{SECTION_BODY})?"
-    rf"|[A-Za-zÆØÅæøå][A-Za-zÆØÅæøå\-]*(?:loven|forskriften)(?:\s*§+\s*{SECTION_BODY})?"
-    rf")",
+# Trailing list after a linked §: ", 6", "og 4", "eller 20", "til 7".
+SECTION_LIST_CONTINUE_RE = re.compile(
+    rf"(?:\s*,\s*|\s+og\s+|\s+eller\s+|\s+til\s+)(?:§§?\s*)?(?P<body>{SECTION_CORE})",
+    re.IGNORECASE | re.UNICODE,
+)
+# §§ 6-8 after a named-law link (range form with double paragraph mark).
+SECTION_RANGE_AFTER_RE = re.compile(
+    rf"^\s*§§\s*(?P<a>\d+)\s*-\s*(?P<b>\d+)\b",
+    re.UNICODE,
+)
+# Single-letter / function-word tails that are not real "lov/forskrift om …" titles.
+_JUNK_OM_TAILS = frozenset(
+    {
+        "a",
+        "k",
+        "at",
+        "en",
+        "et",
+        "den",
+        "det",
+        "de",
+        "og",
+        "i",
+        "til",
+        "med",
+        "som",
+        "etter",
+        "at",
+        "å",
+    }
+)
+# Start of an authorization phrase; body runs to the clause end (see _hjemmel_clause_body).
+HJEMMEL_START_RE = re.compile(
+    r"(?<!uten )\bhjemmel(?:en)?\s+i\b\s*",
+    re.IGNORECASE | re.UNICODE,
+)
+# Ordinal ledd / punktum / bokstav qualifiers that interrupt § lists.
+_LEDD_QUAL_RE = re.compile(
+    r"\s+(?:første|annet|andre|tredje|fjerde|femte|sjette|syvende|åttende|niende|tiende)"
+    r"(?:\s+og\s+(?:første|annet|andre|tredje|fjerde|femte|sjette|syvende|åttende|niende|tiende))*"
+    r"\s+ledd"
+    r"(?:\s+(?:første|annet|andre|tredje|fjerde)\s+punktum)?"
+    r"(?:\s+bokstav\s+[a-zæøå])?",
     re.IGNORECASE | re.UNICODE,
 )
 REPEALED_ACT_START_RE = re.compile(
-    r"(?:(?<=^)|(?<=\s))(?:lov|forskrift)\s+(?:av\s+)?"
+    # Do not treat "lov" inside "om endringer i lov …" as a new repealed act.
+    r"(?:(?<=^)|(?<=\s))(?<!endringer i )(?<!endring i )(?:lov|forskrift)\s+(?:av\s+)?"
     r"\d{1,2}\.?\s+\w+\s+\d{4}",
     re.IGNORECASE | re.UNICODE,
 )
@@ -189,8 +225,17 @@ def _stable_hash(payload: str) -> str:
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
 
-def _parse_section_number(text: str, href: str | None = None) -> str | None:
-    """Parse a § number from display text, preferring a more specific href fragment."""
+def _parse_section_number(
+    text: str,
+    href: str | None = None,
+    *,
+    known_sections: set[str] | None = None,
+) -> str | None:
+    """Parse a § number from display text, preferring a more specific href fragment.
+
+    Spaced ``i`` (``§ 15 i loven``) is not a letter suffix unless the href confirms
+    ``Ni`` or ``Ni`` exists among ``known_sections``.
+    """
     match = SECTION_NUM_RE.search(text)
     from_text = _normalize_section_body(match.group("body")) if match else None
     from_href = _section_from_href(href)
@@ -202,6 +247,23 @@ def _parse_section_number(text: str, href: str | None = None) -> str | None:
             return from_href
     if from_href and not from_text:
         return from_href
+    # Optional confirmed spaced-i: "§ 216 i" when 216i is known or href says so.
+    # Never treat preposition "i loven/lov/forskriften/…" as a letter suffix.
+    if from_text and known_sections is not None:
+        spaced_i = re.search(
+            rf"§(?:\s*§)?\s*({SECTION_CORE})\s+i\b(?!\s+(?:loven|lov\b|forskriften|forskrift\b|denne|den\b|det\b|de\b))",
+            text,
+            re.UNICODE | re.IGNORECASE,
+        )
+        if spaced_i:
+            base = _normalize_section_body(spaced_i.group(1))
+            candidate = f"{base}i"
+            if from_href and from_href.lower() == candidate.lower():
+                return from_href
+            if candidate in known_sections or candidate.lower() in {
+                s.lower() for s in known_sections
+            }:
+                return candidate
     return from_text
 
 
@@ -216,8 +278,8 @@ def _section_from_href(href: str | None) -> str | None:
 
 
 def _period_is_date_or_abbr(rest: str, index: int) -> bool:
-    """True when '.' at index is a date day ("19. juni") or abbreviation ("nr.", "m.v.")."""
-    prev = rest[max(0, index - 4) : index]
+    """True when '.' at index is a date day ("19. juni") or abbreviation ("nr.", "m.v.", "jf.")."""
+    prev = rest[max(0, index - 8) : index]
     nxt = rest[index + 1 : index + 2]
     after = rest[index + 1 : index + 24].lstrip()
     if index > 0 and rest[index - 1].isdigit():
@@ -226,6 +288,9 @@ def _period_is_date_or_abbr(rest: str, index: int) -> bool:
             return True
         return False
     if re.search(r"nr\s*$", prev, re.IGNORECASE):
+        return True
+    # Cross-reference abbreviations often followed by a space + next citation.
+    if re.search(r"\b(?:jf|jfr|f|jfr|mv|mm)\s*$", prev, re.IGNORECASE):
         return True
     # Intra-abbreviation: "m.v." / "m.m." (letter immediately after the dot).
     if nxt and nxt.islower():
@@ -277,39 +342,113 @@ def _split_repealed_acts(body: str) -> list[str]:
     parts: list[str] = []
     for i, start in enumerate(starts):
         end = starts[i + 1] if i + 1 < len(starts) else len(text)
-        part = _norm_space(text[start:end]).rstrip(" .")
-        # Drop trailing "og" glue between acts.
-        part = re.sub(r"\s+\bog\b\s*$", "", part, flags=re.IGNORECASE).strip()
+        part = _norm_space(text[start:end]).rstrip(" .,;")
+        # Drop trailing "og" / "samt" glue between acts.
+        part = re.sub(r"\s+\b(?:og|samt)\b\s*$", "", part, flags=re.IGNORECASE).strip()
+        part = part.rstrip(" .,;")
+        # Drop trailing instructional fragments accidentally glued on.
+        part = re.sub(
+            r"\s+\b(?:fra\s+samme\s+tid|trår\s+i\s+kraft|gjelder\s+fra)\b.*$",
+            "",
+            part,
+            flags=re.IGNORECASE,
+        ).strip()
         if part and re.search(r"\d{4}|\bnr\.?\s*\d+", part, re.I):
             parts.append(part)
     return parts or [text]
 
 
+def _hjemmel_clause_body(text: str, start: int) -> str:
+    """Return the hjemmel object clause starting at ``start`` (after 'hjemmel i')."""
+    rest = text[start:]
+    index = 0
+    while index < len(rest):
+        char = rest[index]
+        if char == ";":
+            break
+        if char == ".":
+            if _period_is_date_or_abbr(rest, index):
+                index += 1
+                continue
+            break
+        index += 1
+    return _norm_space(rest[:index])
+
+
 def _section_numbers_in_hjemmel_body(body: str) -> list[str]:
-    """Extract one or more section numbers from a hjemmel target body (incl. §§ lists)."""
+    """Extract § numbers from a hjemmel clause, tolerating ledd qualifiers and ranges."""
     text = _norm_space(body)
-    if not text or text.lower().startswith("kapittel"):
+    if not text:
         return []
-    # Drop leading §/§§ then split list items.
-    rest = re.sub(r"^§+\s*", "", text)
-    parts = re.split(r"\s*(?:,|/|\bog\b|\beller\b)\s*", rest, flags=re.IGNORECASE)
+    # Strip ledd/punktum/bokstav qualifiers so list splitters see bare numbers.
+    cleaned = _LEDD_QUAL_RE.sub(" ", text)
+    cleaned = re.sub(r"\s+", " ", cleaned)
     numbers: list[str] = []
     seen: set[str] = set()
-    for part in parts:
-        part = _norm_space(part)
-        if not part:
-            continue
-        part = re.sub(r"^§+\s*", "", part)
-        # Ignore trailing "nr. 2" punkt qualifiers for the section identity.
-        part = re.split(r"\s+nr\.?\s*", part, maxsplit=1, flags=re.IGNORECASE)[0]
-        match = re.match(rf"({SECTION_BODY})", part, re.UNICODE)
-        if not match:
-            continue
-        num = _normalize_section_body(match.group(1))
-        if num and num not in seen:
-            seen.add(num)
-            numbers.append(num)
+
+    def _add(num: str | None) -> None:
+        if not num or num in seen:
+            return
+        seen.add(num)
+        numbers.append(num)
+
+    # Explicit "N til M" / "N-M til N-K" ranges before generic scans.
+    for match in re.finditer(
+        rf"(§(?:\s*§)?\s*)?({SECTION_CORE})\s+til\s+(§(?:\s*§)?\s*)?({SECTION_CORE})",
+        cleaned,
+        re.IGNORECASE | re.UNICODE,
+    ):
+        left = _normalize_section_body(match.group(2))
+        right = _normalize_section_body(match.group(4))
+        if re.fullmatch(r"\d+", left) and re.fullmatch(r"\d+", right):
+            lo, hi = int(left), int(right)
+            if 0 < hi - lo <= 80:
+                for value in range(lo, hi + 1):
+                    _add(str(value))
+                continue
+        # Dashed chapter ranges: 17-1 til 17-13
+        left_m = re.fullmatch(r"(\d+)-(\d+)", left)
+        right_m = re.fullmatch(r"(\d+)-(\d+)", right)
+        if left_m and right_m and left_m.group(1) == right_m.group(1):
+            lo, hi = int(left_m.group(2)), int(right_m.group(2))
+            if 0 <= hi - lo <= 80:
+                chap = left_m.group(1)
+                for value in range(lo, hi + 1):
+                    _add(f"{chap}-{value}")
+                continue
+        _add(left)
+        _add(right)
+
+    # All remaining § tokens (incl. spaced §§).
+    for match in re.finditer(
+        rf"§(?:\s*§)?\s*({SECTION_BODY})", cleaned, re.UNICODE
+    ):
+        _add(_normalize_section_body(match.group(1)))
+    # List tails without a new § mark: ", 26", "og 30", "/ 31"
+    # Only when the clause already introduced a § (avoid swallowing dates).
+    if numbers or re.search(r"§", cleaned):
+        for match in re.finditer(
+            rf"(?:(?<=,)|(?<=\bog\b)|(?<=\beller\b)|(?<=/))\s*({SECTION_CORE})\b",
+            cleaned,
+            re.IGNORECASE | re.UNICODE,
+        ):
+            _add(_normalize_section_body(match.group(1)))
+
     return numbers
+
+
+def _citation_names_foreign_law(citation: str) -> bool:
+    """True when the citation text itself names a statute/regulation title."""
+    text = _norm_space(citation)
+    if not text:
+        return False
+    if re.search(r"[A-Za-zÆØÅæøå][A-Za-zÆØÅæøå\-]*(?:loven|forskriften)\b", text, re.I):
+        return True
+    if re.match(r"(?:lov|forskrift)\s+om\b", text, re.I):
+        return True
+    if re.match(r"(?:lov|forskrift)\s+\d{1,2}\.?\s+\w+\s+\d{4}", text, re.I):
+        return True
+    return False
 
 
 def _parse_section_header(text: str) -> tuple[str, str] | None:
@@ -427,7 +566,9 @@ class GraphBuilder:
         if ref_id in self._node_ids:
             ref_id = f"{ref_id}-{len(self._ref_keys) + 1}"
         self._ref_keys[key] = ref_id
-        resolved = self._is_own_law_resolvable(target_section, target_law)
+        resolved = self._is_own_law_resolvable(
+            target_section, target_law, citation=citation_norm
+        )
         self.add_node(
             {
                 "id": ref_id,
@@ -442,11 +583,27 @@ class GraphBuilder:
         return ref_id
 
     def _is_own_law_resolvable(
-        self, target_section: str | None, target_law: str | None
+        self,
+        target_section: str | None,
+        target_law: str | None,
+        *,
+        citation: str | None = None,
     ) -> bool:
+        """Resolve only when the citation is known to be this law.
+
+        Unset target_law is own-law only when the citation does not name another
+        statute. Named-law citations without href stay unresolved.
+        """
         if not target_section:
             return False
+        if target_law and str(target_law).startswith("other:"):
+            return False
         if target_law and self.lov_id and target_law != self.lov_id:
+            return False
+        if (not target_law or str(target_law).startswith("other:")) and citation:
+            if _citation_names_foreign_law(citation):
+                return False
+        if not target_law and citation and _citation_names_foreign_law(citation):
             return False
         ids = self.section_ids_by_number.get(str(target_section)) or []
         return len(ids) == 1
@@ -454,15 +611,23 @@ class GraphBuilder:
     def resolve_references(self) -> None:
         """Mark same-law reference targets resolved once all sections exist.
 
-        Other-law hrefs (target_law ≠ this law) stay unresolved even if a local
-        section happens to share the same number.
+        Other-law hrefs (target_law ≠ this law) and named-law citations without a
+        confirming same-law id stay unresolved even if a local section shares the
+        number.
         """
         for node in self.nodes:
             if node.get("type") != "reference":
                 continue
             target = node.get("target_section")
             target_law = node.get("target_law")
+            citation = node.get("citation")
+            if target_law and str(target_law).startswith("other:"):
+                node["resolved"] = False
+                continue
             if target_law and self.lov_id and target_law != self.lov_id:
+                node["resolved"] = False
+                continue
+            if (not target_law) and citation and _citation_names_foreign_law(citation):
                 node["resolved"] = False
                 continue
             if not target:
@@ -523,6 +688,82 @@ def _detect_title(soup: BeautifulSoup) -> str:
 def _detect_short_title(soup: BeautifulSoup) -> str | None:
     dd = soup.select_one("dd.titleShort")
     return _text_of(dd) or None
+
+
+def _eli_from_lov_id(lov_id: str) -> str | None:
+    """Derive ELI path from lov_id when header ELI is absent (fixtures / legacy)."""
+    match = re.fullmatch(r"(\d{4})-(\d{2})-(\d{2})-(\d+)", lov_id)
+    if not match:
+        return None
+    y, m, d, n = match.groups()
+    return f"/eli/lov/{y}/{m}/{d}/{int(n)}"
+
+
+def _detect_eli(soup: BeautifulSoup, *, lov_id: str) -> str:
+    """ELI from Lovdata ``dd.eli`` (required on every law node)."""
+    dd = soup.select_one("dd.eli")
+    if dd:
+        text = _text_of(dd)
+        if text:
+            # Prefer path form; strip host if a full URL was pasted.
+            if "/eli/" in text:
+                return text[text.index("/eli/") :]
+            return text
+    for anchor in soup.find_all("a", href=True):
+        href = anchor["href"]
+        if "/eli/" in href:
+            return href[href.index("/eli/") :]
+        label = _text_of(anchor)
+        if label and "/eli/" in label:
+            return label[label.index("/eli/") :]
+    derived = _eli_from_lov_id(lov_id)
+    if derived:
+        return derived
+    raise InputError(f"law node missing ELI (no dd.eli / eli link for lov_id={lov_id!r})")
+
+
+def _earliest_iso_date(text: str | None) -> str | None:
+    """Return the earliest YYYY-MM-DD found in text, or None (never invent)."""
+    if not text:
+        return None
+    dates = ISO_DATE_RE.findall(text)
+    return min(dates) if dates else None
+
+
+def _detect_document_validity(soup: BeautifulSoup) -> tuple[str | None, str | None]:
+    """Map Lovdata in-force / repeal metadata to valid_from / valid_to.
+
+    - valid_from ← earliest date in ``dd.dateInForce`` (I kraft fra)
+    - valid_to ← only when an explicit end/repeal date field exists (none in
+      gjeldende-lover headers today → null). Never invent dates.
+    """
+    date_in_force = soup.select_one("dd.dateInForce")
+    valid_from = _earliest_iso_date(_text_of(date_in_force) if date_in_force else None)
+    valid_to: str | None = None
+    # Reserved for future NLOD fields (e.g. ceased/repealed-to). Do not use
+    # lastChangeInForce — that is the date of the latest amendment, not expiry.
+    for sel in ("dd.dateTo", "dd.ceased", "dd.repealedTo", "dd.inForceTo"):
+        dd = soup.select_one(sel)
+        if dd:
+            valid_to = _earliest_iso_date(_text_of(dd))
+            if valid_to:
+                break
+    return valid_from, valid_to
+
+
+def _stamp_validity(
+    builder: GraphBuilder,
+    *,
+    valid_from: str | None,
+    valid_to: str | None,
+) -> None:
+    """Attach document-level temporal fields to every node and edge (null if unknown)."""
+    for node in builder.nodes:
+        node["valid_from"] = valid_from
+        node["valid_to"] = valid_to
+    for edge in builder.edges:
+        edge["valid_from"] = valid_from
+        edge["valid_to"] = valid_to
 
 
 def _chapter_context(article: Tag, lov_id: str) -> tuple[str, str, str]:
@@ -674,16 +915,174 @@ def _resolve_internal_section(
     number: str | None,
     *,
     target_law: str | None = None,
+    citation: str | None = None,
 ) -> str | None:
-    """Resolve to a local section only when the citation is same-law (or law-unknown)."""
+    """Resolve locally only when the law is known to be this law.
+
+    Law-unknown citations may resolve only when the text does not name another
+    statute (``citation``) and ``target_law`` is not a foreign/other marker.
+    """
     if not number:
         return None
+    if target_law and str(target_law).startswith("other:"):
+        return None
     if target_law and builder.lov_id and target_law != builder.lov_id:
+        return None
+    if not target_law and citation and _citation_names_foreign_law(citation):
         return None
     ids = builder.section_ids_by_number.get(number) or []
     if len(ids) == 1:
         return ids[0]
     return None
+
+
+def _is_junk_named_law(label: str) -> bool:
+    """Drop false 'lov/forskrift om …' captures (e.g. 'forskrift om a' / 'forskrift om at')."""
+    low = _norm_space(label).lower()
+    match = re.match(r"(?:lov|forskrift)\s+om\s+(.+)$", low, re.UNICODE)
+    if not match:
+        return False
+    rest = match.group(1).strip()
+    if not rest:
+        return True
+    first = rest.split()[0]
+    if first in _JUNK_OM_TAILS:
+        return True
+    if len(first) <= 1:
+        return True
+    return False
+
+
+def _law_uses_dashed_sections(builder: GraphBuilder, target_law: str | None) -> bool:
+    """True when the *current* law graph has dashed § numbers (e.g. 3-2). Other laws unknown → False."""
+    if target_law and builder.lov_id and target_law != builder.lov_id:
+        return False
+    return any("-" in num for num in builder.section_ids_by_number)
+
+
+def _expand_plain_range(
+    start: str,
+    end: str,
+    *,
+    builder: GraphBuilder,
+    target_law: str | None,
+) -> list[str]:
+    """Expand N-M to inclusive integers when the target has no dashed § numbering."""
+    if not (start.isdigit() and end.isdigit()):
+        return [f"{start}-{end}"]
+    lo, hi = int(start), int(end)
+    if lo > hi or hi - lo > 80:
+        return [f"{start}-{end}"]
+    dashed = f"{start}-{end}"
+    if _law_uses_dashed_sections(builder, target_law):
+        if dashed in builder.section_ids_by_number:
+            return [dashed]
+        # Prefer a real dashed id over a speculative range when endpoints are missing.
+        if start not in builder.section_ids_by_number and end not in builder.section_ids_by_number:
+            return [dashed]
+    return [str(i) for i in range(lo, hi + 1)]
+
+
+def _anchor_following_text(anchor: Tag) -> str:
+    """Plain text immediately after an anchor, stopping before the next link."""
+    parts: list[str] = []
+    for sibling in anchor.next_siblings:
+        if isinstance(sibling, NavigableString):
+            parts.append(str(sibling))
+            continue
+        if isinstance(sibling, Tag):
+            if sibling.name == "a":
+                break
+            # Inline wrappers without nested links — take text once, then stop.
+            if sibling.find("a"):
+                break
+            parts.append(sibling.get_text())
+            break
+        break
+    return "".join(parts)
+
+
+def _iter_list_continuation_sections(following: str) -> list[str]:
+    """Parse ', 6, 7 … eller 20' / 'og 4' / 'til 7' into section numbers."""
+    sections: list[str] = []
+    pos = 0
+    while pos < len(following):
+        match = SECTION_LIST_CONTINUE_RE.match(following, pos)
+        if not match:
+            break
+        body = _normalize_section_body(match.group("body"))
+        if body:
+            sections.append(body)
+        pos = match.end()
+        # Allow a bare trailing word like "første" without aborting the list.
+        # Stop if next non-space is a letter-start that is not a connector.
+        rest = following[pos:]
+        if rest and not re.match(
+            r"\s*(?:,|og\b|eller\b|til\b|§)", rest, re.IGNORECASE | re.UNICODE
+        ):
+            # Consume ordinal phrases ("første ledd") then continue if another connector follows.
+            ordinal = re.match(
+                r"\s+(?:første|annet|andre|tredje|fjerde|femte)\s+ledd\b",
+                rest,
+                re.IGNORECASE | re.UNICODE,
+            )
+            if ordinal:
+                pos += ordinal.end()
+                continue
+            break
+    return sections
+
+
+def _mark_span(covered: list[tuple[int, int]], start: int, end: int) -> None:
+    if start < end:
+        covered.append((start, end))
+
+
+def _span_covered(covered: list[tuple[int, int]], start: int, end: int) -> bool:
+    for c_start, c_end in covered:
+        if start < c_end and end > c_start:
+            return True
+    return False
+
+
+def _find_inherited_target_law(
+    text: str,
+    start: int,
+    link_spans: list[tuple[int, int, str | None]],
+) -> str | None:
+    """Inherit target_law from a linked citation that overlaps or immediately precedes this match."""
+    best: tuple[int, str | None] | None = None
+    for c_start, c_end, target_law in link_spans:
+        if start < c_end and start + 1 > c_start:
+            # Overlap — prefer the tightest preceding/covering span.
+            if best is None or c_end > best[0]:
+                best = (c_end, target_law)
+        elif c_end <= start and start - c_end <= 24:
+            # Continuation / adjacent after a named-law link.
+            between = text[c_end:start]
+            if re.fullmatch(r"\s*§§?\s*", between) or re.fullmatch(r"\s*", between):
+                if best is None or c_end > best[0]:
+                    best = (c_end, target_law)
+    return best[1] if best else None
+
+
+def _other_law_named_before(text: str, start: int, builder: GraphBuilder) -> bool:
+    """True when surrounding text names another law just before this § match."""
+    window = text[max(0, start - 80) : start]
+    # xxxloven / forskriften immediately before (optional genitive s / §§)
+    if re.search(
+        rf"[A-Za-zÆØÅæøå][A-Za-zÆØÅæøå\-]*(?:loven|forskriften)s?\s*§*\s*$",
+        window,
+        re.IGNORECASE | re.UNICODE,
+    ):
+        return True
+    if re.search(
+        r"(?:lov|forskrift)\s+om\s+[^,.;(§]{3,80}\s*§*\s*$",
+        window,
+        re.IGNORECASE | re.UNICODE,
+    ):
+        return True
+    return False
 
 
 def _extract_structure_refs(
@@ -698,17 +1097,29 @@ def _extract_structure_refs(
     anchor_list = [a for a in anchors if isinstance(a, Tag)]
     _ = law_node_id  # kept for call-site compatibility / future evidence
 
+    # Per-text coverage of linked citations (and their list/range continuations).
+    covered_by_text: dict[int, list[tuple[int, int]]] = {i: [] for i in range(len(text_list))}
+    link_spans_by_text: dict[int, list[tuple[int, int, str | None]]] = {
+        i: [] for i in range(len(text_list))
+    }
+    # Sections already cited from a Lovdata link in this source (dedupe key).
+    linked_section_keys: set[tuple[str | None, str]] = set()
+
     def link_ref(
         citation: str,
         edge_type: str,
         *,
         href: str | None = None,
         target_section: str | None = None,
+        target_law: str | None = None,
         evidence: str,
         require_concrete: bool = False,
+        mark_linked: bool = False,
     ) -> None:
-        target_law = _href_law_id(href)
-        concrete = bool(target_section or target_law or (href and LOV_HREF_RE.search(href)))
+        resolved_law = target_law if target_law is not None else _href_law_id(href)
+        concrete = bool(
+            target_section or resolved_law or (href and LOV_HREF_RE.search(href))
+        )
         if require_concrete and not concrete:
             return
         # Prefer href fragment when it carries a letter suffix the label lost.
@@ -719,15 +1130,30 @@ def _extract_structure_refs(
                     rf"{re.escape(target_section)}[{LETTER}]", href_section, re.I
                 ):
                     target_section = href_section
+        if mark_linked and target_section:
+            key = (resolved_law, str(target_section).lower())
+            if key in linked_section_keys:
+                return
+            linked_section_keys.add(key)
+        # Named-law citations without a concrete same-law id stay foreign.
+        if (
+            resolved_law is None
+            and evidence == "named citation"
+            and _citation_names_foreign_law(citation)
+        ):
+            resolved_law = "other:named"
         to_id = _resolve_internal_section(
-            builder, target_section, target_law=target_law
+            builder,
+            target_section,
+            target_law=resolved_law,
+            citation=citation,
         )
         if to_id is None:
             to_id = builder.get_or_create_reference(
                 citation,
                 href=href,
                 target_section=target_section,
-                target_law=target_law,
+                target_law=resolved_law,
             )
         if to_id:
             builder.add_edge(edge_type, source_id, to_id, evidence=evidence)
@@ -736,11 +1162,81 @@ def _extract_structure_refs(
         for anchor in anchor_list:
             a_href = anchor.get("href")
             a_label = _text_of(anchor)
-            a_section = _parse_section_number(a_label, a_href) if a_label else _section_from_href(a_href)
+            a_section = (
+                _parse_section_number(a_label, a_href) if a_label else _section_from_href(a_href)
+            )
             if a_section == section and a_href:
                 return a_href
         return None
 
+    def _cover_label_in_texts(
+        label: str,
+        *,
+        target_law: str | None,
+        extra_after: str = "",
+    ) -> None:
+        if not label:
+            return
+        needle = _norm_space(label)
+        if not needle:
+            return
+        for index, text in enumerate(text_list):
+            # Search with flexible whitespace.
+            pattern = re.escape(needle).replace(r"\ ", r"\s+")
+            for match in re.finditer(pattern, text, re.IGNORECASE | re.UNICODE):
+                end = match.end()
+                if extra_after:
+                    # Also cover trailing list/range text that we emitted as continuations.
+                    trailing = text[end : end + len(extra_after) + 8]
+                    if _norm_space(trailing).startswith(_norm_space(extra_after)[:12]):
+                        # Cover through the continuation we parsed.
+                        cont = _iter_list_continuation_sections(text[end:])
+                        range_m = SECTION_RANGE_AFTER_RE.match(text[end:])
+                        if range_m:
+                            end = end + range_m.end()
+                        elif cont:
+                            # Walk SECTION_LIST_CONTINUE_RE to true end.
+                            pos = end
+                            while True:
+                                m = SECTION_LIST_CONTINUE_RE.match(text, pos)
+                                if not m:
+                                    break
+                                pos = m.end()
+                            end = pos
+                _mark_span(covered_by_text[index], match.start(), end)
+                link_spans_by_text[index].append((match.start(), end, target_law))
+
+    def _emit_section_list(
+        sections: list[str],
+        *,
+        href: str | None,
+        target_law: str | None,
+        evidence: str,
+        base_citation: str | None = None,
+    ) -> None:
+        for section in sections:
+            citation = f"§ {section}"
+            if base_citation and "§" not in base_citation:
+                citation = f"{base_citation} § {section}"
+            # Build a synthetic href sharing the same law id when possible.
+            cont_href = href
+            if href and section:
+                law_part = re.match(
+                    r"((?:lov|forskrift)/\d{4}-\d{2}-\d{2}-\d+)", href, re.I
+                )
+                if law_part:
+                    cont_href = f"{law_part.group(1)}/§{section}"
+            link_ref(
+                citation,
+                "HENVISER_TIL",
+                href=cont_href,
+                target_section=section,
+                target_law=target_law,
+                evidence=evidence,
+                mark_linked=True,
+            )
+
+    # --- Anchors (+ list/range continuations in following sibling text) ---
     for anchor in anchor_list:
         if any(isinstance(p, Tag) and _is_skipped(p) for p in anchor.parents):
             continue
@@ -751,69 +1247,237 @@ def _extract_structure_refs(
         section = _parse_section_number(label, href) if label and "§" in label else None
         if not section:
             section = _section_from_href(href)
-        # Bare-number labels ("41") with /§41 hrefs
-        if not section and label and re.fullmatch(rf"\d+[{LETTER}]?(?:-\d+[{LETTER}]?)?", label):
+        if not section and label and re.fullmatch(
+            rf"\d+[{LETTER}]?(?:-\d+[{LETTER}]?)?", label
+        ):
             section = _section_from_href(href) or _normalize_section_body(label)
+        target_law = _href_law_id(href)
         citation = label or href
-        link_ref(
-            citation,
-            "HENVISER_TIL",
-            href=href,
-            target_section=section,
-            evidence=href or "anchor citation",
-        )
+        following = _anchor_following_text(anchor)
 
-    # HJEMLER only from the direct object of "hjemmel i" (not anchor proximity windows).
-    seen_opphever: set[str] = set()
-    for text in text_list:
-        for match in HJEMMEL_RE.finditer(text):
-            body = _norm_space(match.group("body"))
+        if section:
+            link_ref(
+                citation,
+                "HENVISER_TIL",
+                href=href,
+                target_section=section,
+                target_law=target_law,
+                evidence=href or "anchor citation",
+                mark_linked=True,
+            )
+            cont = _iter_list_continuation_sections(following)
+            if cont:
+                _emit_section_list(
+                    cont,
+                    href=href,
+                    target_law=target_law,
+                    evidence="linked section list",
+                )
+            _cover_label_in_texts(label, target_law=target_law, extra_after=following)
+        else:
+            # Named-law link without § — still emit the law reference, then §§ ranges after it.
+            link_ref(
+                citation,
+                "HENVISER_TIL",
+                href=href,
+                target_section=None,
+                target_law=target_law,
+                evidence=href or "anchor citation",
+            )
+            range_match = SECTION_RANGE_AFTER_RE.match(following)
+            if range_match:
+                expanded = _expand_plain_range(
+                    range_match.group("a"),
+                    range_match.group("b"),
+                    builder=builder,
+                    target_law=target_law,
+                )
+                _emit_section_list(
+                    expanded,
+                    href=href,
+                    target_law=target_law,
+                    evidence="linked section range",
+                    base_citation=label,
+                )
+            else:
+                # Rare: "grannelovens" then "§ 10" as plain text (usually linked separately).
+                cont = _iter_list_continuation_sections(following)
+                if cont:
+                    _emit_section_list(
+                        cont,
+                        href=href,
+                        target_law=target_law,
+                        evidence="linked section list",
+                        base_citation=label,
+                    )
+            _cover_label_in_texts(label, target_law=target_law, extra_after=following)
+            if range_match:
+                # Cover " §§ 6-8" in plain texts after the law name.
+                for index, text in enumerate(text_list):
+                    for match in re.finditer(
+                        re.escape(_norm_space(label)).replace(r"\ ", r"\s+"),
+                        text,
+                        re.IGNORECASE | re.UNICODE,
+                    ):
+                        trail = SECTION_RANGE_AFTER_RE.match(text[match.end() :])
+                        if trail:
+                            _mark_span(
+                                covered_by_text[index],
+                                match.start(),
+                                match.end() + trail.end(),
+                            )
+                            link_spans_by_text[index].append(
+                                (match.start(), match.end() + trail.end(), target_law)
+                            )
+
+    # HJEMLER from full "hjemmel i …" clauses (ledd-tolerant lists, dated lov, named laws).
+    # Not an unbounded anchor-proximity window — only targets inside the clause text / matching hrefs.
+    # Join blocks when "hjemmel i følgende …" is split across legalP siblings.
+    hjemmel_scan_texts = list(text_list)
+    if any(HJEMMEL_START_RE.search(t) for t in text_list) and len(text_list) > 1:
+        joined = " ".join(text_list)
+        if joined not in hjemmel_scan_texts:
+            hjemmel_scan_texts.append(joined)
+
+    seen_hjemmel_bodies: set[str] = set()
+    for text in hjemmel_scan_texts:
+        for start_match in HJEMMEL_START_RE.finditer(text):
+            body = _hjemmel_clause_body(text, start_match.end())
+            if not body:
+                continue
+            # Prefer the longest clause when both a fragment and a joined scan match.
+            body_key = body.lower()
+            if any(body_key != other and body_key in other for other in seen_hjemmel_bodies):
+                continue
+            seen_hjemmel_bodies = {
+                other for other in seen_hjemmel_bodies if other not in body_key
+            }
+            seen_hjemmel_bodies.add(body_key)
             href_match = LOV_HREF_RE.search(body)
             href = href_match.group(0) if href_match else None
             sections = _section_numbers_in_hjemmel_body(body)
-            if not sections and body.lower().startswith("kapittel"):
-                link_ref(body, "HJEMLER", evidence="hjemmel i", require_concrete=True)
-                continue
+            # Kapittel targets: "arkivlova kapittel 2" / "kapittel 2"
+            for kap in re.finditer(
+                rf"\bkapittel\s+(\d+[{LETTER}]?)\b", body, re.IGNORECASE | re.UNICODE
+            ):
+                link_ref(
+                    f"kapittel {kap.group(1)}",
+                    "HJEMLER",
+                    href=href or _anchor_href_for_section(kap.group(1)),
+                    evidence="hjemmel i",
+                    require_concrete=True,
+                )
+            # Dated statute: "lov 10. desember 1948 nr. 3"
+            for dated in re.finditer(
+                r"\b((?:lov|forskrift)\s+\d{1,2}\.?\s+\w+\s+\d{4}\s+nr\.?\s*\d+)",
+                body,
+                re.IGNORECASE | re.UNICODE,
+            ):
+                dated_body = _norm_space(dated.group(1))
+                matched_href = href
+                if not matched_href:
+                    for anchor in anchor_list:
+                        a_label = _text_of(anchor)
+                        if a_label and (
+                            a_label.lower() in dated_body.lower()
+                            or dated_body.lower() in a_label.lower()
+                        ):
+                            matched_href = anchor.get("href")
+                            break
+                link_ref(
+                    dated_body,
+                    "HJEMLER",
+                    href=matched_href,
+                    target_law=_href_law_id(matched_href),
+                    evidence="hjemmel i",
+                    require_concrete=True,
+                )
+            foreign_clause = _citation_names_foreign_law(body) or bool(
+                re.search(
+                    rf"§[^.;]{{0,40}}?\bi\s+(?:lov|forskrift|[A-Za-zÆØÅæøå\-]+(?:loven|forskriften))\b",
+                    body,
+                    re.IGNORECASE | re.UNICODE,
+                )
+            )
             if sections:
                 for section in sections:
-                    matched_href = href or _anchor_href_for_section(section)
+                    matched_href = None
+                    # Only bind an anchor when its label sits in this clause (avoids
+                    # grabbing a same-law §N link from elsewhere in the article).
+                    for anchor in anchor_list:
+                        a_href = anchor.get("href")
+                        a_label = _text_of(anchor)
+                        a_sec = _section_from_href(a_href) or (
+                            _parse_section_number(a_label, a_href) if a_label else None
+                        )
+                        if a_sec != section:
+                            continue
+                        if a_label and a_label[:48] in body:
+                            matched_href = a_href
+                            break
+                    if matched_href is None and not foreign_clause:
+                        matched_href = href or _anchor_href_for_section(section)
+                    target_law = _href_law_id(matched_href)
+                    if foreign_clause and (
+                        not target_law or target_law == builder.lov_id
+                    ):
+                        target_law = "other:named"
                     link_ref(
                         f"§ {section}",
                         "HJEMLER",
                         href=matched_href,
                         target_section=section,
+                        target_law=target_law,
                         evidence="hjemmel i",
                         require_concrete=True,
                     )
-                continue
-            # Named law / lov-om / path without extractable § list
-            if href or re.search(
-                r"(?:loven|forskriften)\b|(?:lov|forskrift)\s+om\b|(?:lov|forskrift)/",
-                body,
-                re.I,
-            ):
-                named_section = None
-                sec_match = re.search(rf"§+\s*({SECTION_BODY})", body, re.UNICODE)
-                if sec_match:
-                    named_section = _normalize_section_body(sec_match.group(1))
-                # Prefer anchor href for named-law § targets in this body.
+            # Named-law targets inside the clause (incl. "lov om … § N").
+            for named in NAMED_LAW_RE.finditer(body):
+                label = _norm_space(named.group("label"))
+                if _is_junk_named_law(label):
+                    continue
+                raw_section = named.group("section")
+                named_section = (
+                    _parse_section_number(f"§ {raw_section}") if raw_section else None
+                )
+                # Expand sections already listed after this name via _section_numbers…
+                citation = label if not named_section else f"{label} § {named_section}"
                 matched_href = href
                 if named_section:
                     matched_href = href or _anchor_href_for_section(named_section)
                 if not matched_href:
                     for anchor in anchor_list:
                         a_label = _text_of(anchor)
-                        if a_label and a_label[:40] in body and anchor.get("href"):
+                        if a_label and label.lower()[:24] in a_label.lower() and anchor.get(
+                            "href"
+                        ):
                             matched_href = anchor.get("href")
                             break
                 link_ref(
-                    body,
+                    citation,
                     "HJEMLER",
                     href=matched_href,
                     target_section=named_section,
+                    target_law=_href_law_id(matched_href) or "other:named",
                     evidence="hjemmel i",
                     require_concrete=True,
                 )
+            # Path-style lov/… inside the clause
+            if href and not sections:
+                link_ref(
+                    body,
+                    "HJEMLER",
+                    href=href,
+                    target_section=_section_from_href(href),
+                    target_law=_href_law_id(href),
+                    evidence="hjemmel i",
+                    require_concrete=True,
+                )
+
+    seen_opphever: set[str] = set()
+    for text_index, text in enumerate(text_list):
+        covered = covered_by_text[text_index]
+        link_spans = link_spans_by_text[text_index]
 
         for body in _iter_oppheves_bodies(text):
             if not re.search(r"\b(lov|forskrift)\b", body, re.I):
@@ -829,18 +1493,120 @@ def _extract_structure_refs(
                 builder.add_edge("OPPHEVER", source_id, ref_id, evidence="oppheves")
 
         for match in NAMED_LAW_RE.finditer(text):
+            if _span_covered(covered, match.start(), match.end()):
+                continue
             label = _norm_space(match.group("label"))
+            if _is_junk_named_law(label):
+                continue
             raw_section = match.group("section")
             section = _parse_section_number(f"§ {raw_section}") if raw_section else None
+            inherited = _find_inherited_target_law(text, match.start(), link_spans)
+            # Double-§ range "loven §§ 6-8" without being covered yet.
+            if section and re.match(r"\d+$", section.split("-")[0] or ""):
+                # If the named match captured only the first number of a §§ A-B range, expand.
+                after_label = text[match.start() + len(match.group("label")) :]
+                range_m = re.match(
+                    rf"\s*§§\s*(\d+)\s*-\s*(\d+)\b", after_label, re.UNICODE
+                )
+                if range_m and not raw_section:
+                    expanded = _expand_plain_range(
+                        range_m.group(1),
+                        range_m.group(2),
+                        builder=builder,
+                        target_law=inherited,
+                    )
+                    for num in expanded:
+                        citation = f"{label} § {num}"
+                        foreign = inherited if inherited else (
+                            "other:named" if _other_law_named_before(text, match.start(), builder) else None
+                        )
+                        # Skip if this section was already linked for the same law.
+                        if (foreign or inherited, num.lower()) in linked_section_keys:
+                            continue
+                        link_ref(
+                            citation,
+                            "HENVISER_TIL",
+                            target_section=num,
+                            target_law=foreign or inherited,
+                            evidence="named citation",
+                        )
+                    continue
             citation = label if not section else f"{label} § {section}"
-            link_ref(citation, "HENVISER_TIL", target_section=section, evidence="named citation")
+            foreign_law = inherited
+            if foreign_law is None and (
+                _citation_names_foreign_law(label)
+                or (section and _other_law_named_before(text, match.start(), builder))
+            ):
+                foreign_law = "other:named"
+            if section and (foreign_law, section.lower()) in linked_section_keys:
+                continue
+            if section is None and inherited and (inherited, "") in linked_section_keys:
+                continue
+            link_ref(
+                citation,
+                "HENVISER_TIL",
+                target_section=section,
+                target_law=foreign_law,
+                evidence="named citation",
+            )
 
         for match in BARE_SECTION_RE.finditer(text):
+            if _span_covered(covered, match.start(), match.end()):
+                continue
             num = _normalize_section_body(match.group("body"))
-            if num:
-                link_ref(f"§ {num}", "HENVISER_TIL", target_section=num, evidence="bare section citation")
+            if not num:
+                continue
+            inherited = _find_inherited_target_law(text, match.start(), link_spans)
+            # §§ A-B range: expand when not a dashed section id of this law.
+            range_parts = re.fullmatch(r"(\d+)-(\d+)", num)
+            double_para = bool(
+                re.search(r"§§\s*$", text[: match.start() + 2])
+                or text[max(0, match.start() - 1) : match.start() + 2].count("§") >= 2
+            )
+            if range_parts and (
+                double_para or not _law_uses_dashed_sections(builder, inherited)
+            ):
+                # Confirm double-§: look at the match including leading §.
+                lead = text[max(0, match.start() - 1) : match.start() + 2]
+                if "§§" in lead or (
+                    inherited and not _law_uses_dashed_sections(builder, inherited)
+                ):
+                    nums = _expand_plain_range(
+                        range_parts.group(1),
+                        range_parts.group(2),
+                        builder=builder,
+                        target_law=inherited,
+                    )
+                else:
+                    nums = [num]
+            else:
+                nums = [num]
+            foreign_law = inherited
+            if foreign_law is None and _other_law_named_before(text, match.start(), builder):
+                foreign_law = "other:named"
+            for section_num in nums:
+                matched_href = _anchor_href_for_section(section_num)
+                href_law = _href_law_id(matched_href) if matched_href else None
+                if href_law and builder.lov_id and href_law != builder.lov_id:
+                    foreign_law = foreign_law or href_law
+                # One edge per citation — skip if a Lovdata link already claimed this §.
+                if any(key_sec == section_num.lower() for _, key_sec in linked_section_keys):
+                    if foreign_law is None or (foreign_law, section_num.lower()) in linked_section_keys:
+                        continue
+                if (foreign_law, section_num.lower()) in linked_section_keys:
+                    continue
+                link_ref(
+                    f"§ {section_num}",
+                    "HENVISER_TIL",
+                    href=matched_href if href_law and href_law != builder.lov_id else None,
+                    target_section=section_num,
+                    target_law=foreign_law,
+                    evidence="bare section citation",
+                )
 
         for match in KAPITTEL_REF_RE.finditer(text):
+            if _span_covered(covered, match.start(), match.end()):
+                continue
             num = match.group("num")
             link_ref(f"kapittel {num}", "HENVISER_TIL", evidence="kapittel citation")
 
@@ -1220,14 +1986,19 @@ def parse_law_html(
 
     title = _detect_title(soup)
     lov_id = _detect_lov_id(soup, source_hint=source)
+    eli = _detect_eli(soup, lov_id=lov_id)
+    valid_from, valid_to = _detect_document_validity(soup)
     law_node_id = f"law:{lov_id}"
     builder = GraphBuilder(lov_id=lov_id)
     law_node: dict[str, Any] = {
         "id": law_node_id,
         "type": "law",
         "title": title,
+        "eli": eli,
         "lov_id": lov_id,
         "source_path": source,
+        "valid_from": valid_from,
+        "valid_to": valid_to,
     }
     short = _detect_short_title(soup)
     if short:
@@ -1240,6 +2011,7 @@ def parse_law_html(
 
     _ingest_metadata_edges(builder, soup, law_node_id)
     builder.resolve_references()
+    _stamp_validity(builder, valid_from=valid_from, valid_to=valid_to)
 
     section_count = sum(1 for n in builder.nodes if n["type"] == "section")
     if section_count == 0:
