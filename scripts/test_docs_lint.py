@@ -916,6 +916,22 @@ def test_adr_related_cell_must_be_labelled(tmp_path: Path) -> None:
     assert "metadata table related is invalid" in _errors(root)
 
 
+def test_index_requires_a_related_column(tmp_path: Path) -> None:
+    root = _tree(tmp_path)
+    _write(root, "docs/architecture.md", "# Architecture\n")
+    _write(
+        root,
+        "docs/INDEX.md",
+        """# Documentation index
+
+| Path | Type | Status | Date |
+| --- | --- | --- | --- |
+| [docs/architecture.md](architecture.md) | architecture | — | 2026-12-18 |
+""",
+    )
+    assert "docs/INDEX.md: table is missing a related column" in _errors(root)
+
+
 def test_index_without_a_table_is_an_error(tmp_path: Path) -> None:
     root = _tree(tmp_path)
     _write(root, "docs/INDEX.md", "# Documentation index\n\nNo table here.\n")
