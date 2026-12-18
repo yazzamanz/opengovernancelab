@@ -29,3 +29,17 @@ python core/ontology/lab/check_fdk.py   # live check against Felles datakatalog,
 ```
 
 The resolver reads the pinned current-laws file that ships with the public-service connector (`public_services/reference/no_current_laws.json`).
+
+## `links/` (issue #23, first step)
+
+`ogl_ontology.links` turns the legal links a catalogue states into `HAR_LOVHJEMMEL` records that point at law-graph nodes. Only asserted links so far: every input link gives one output link with `link_class: asserted` and `method: source_asserted`, and nothing is suggested or inferred.
+
+- A section target is looked up in the law graph by law and section number. The id is never built from the number.
+- A law that is not in the current-laws pack is kept with `target_status: not_in_current_pack`. It is not called repealed.
+- A regulation target gets its `forskrift:` id and `target_status: unverified`; the regulation pack is not wired in yet.
+- `resolution_notes` says why a link stopped short (bare `§`, section not found, ambiguous number, target not a Lovdata document).
+
+```bash
+ogl-public-services fdk --out OUT
+python core/ontology/lab/run_asserted.py OUT/fdk_legal_links.jsonl gjeldende-lover.tar.bz2 OUT
+```
