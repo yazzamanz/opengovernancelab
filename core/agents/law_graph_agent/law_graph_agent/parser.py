@@ -20,17 +20,21 @@ SCHEMA_VERSION = "1.0.0"
 LETTER = r"A-Za-zÆØÅæøå"
 # Letter suffix must not continue into a longer word (prevents § 5-6lov → 5-6l).
 LETTER_BOUND = rf"(?![A-Za-zÆØÅæøå])"
-# Single-letter Norwegian function words — not bokstav suffixes ("§§ 14 og 15 i").
-SPACED_LETTER_STOP = r"iå"
+# Spaced bokstav must not start a hyphenated word ("e-pengeforetak", "a-c").
+SPACED_LETTER_BOUND = rf"(?![A-Za-zÆØÅæøå\-])"
 
 CHAPTER_RE = re.compile(
     rf"^\s*Kapittel\s+(\d+[{LETTER}]?)\.\s*(.+?)\s*$",
     re.UNICODE,
 )
 
+MONTH_NAME_RE = (
+    r"(?:januar|februar|mars|april|mai|juni|juli|august|september|oktober|november|desember)"
+)
+
 # Supports 2A-1 / 4A-2, 3-2a, 3a, and spaced display forms "§ 2 A-1" / "§ 3-2 a" / "§ 55 f".
 # Trailing letter requires a non-letter boundary (blocks § 5-6lov → 5-6l).
-# Spaced single letter kept unless it begins an ordinal/word ("§ 31 annet") or is a stopword ("15 i").
+# Spaced single letter kept unless it begins an ordinal/word ("§ 31 annet") or a hyphenate.
 SECTION_CORE = (
     rf"(?:"
     # 2 A-1 / 2A-1 / 4A-2 (letter in chapter position)
@@ -43,8 +47,8 @@ SECTION_CORE = (
 )
 SECTION_BODY = (
     rf"{SECTION_CORE}"
-    # optional spaced bokstav: " a" / " f" — not " annet", not stopword " i"
-    rf"(?:\s+(?![{SPACED_LETTER_STOP}]\b)[{LETTER}]{LETTER_BOUND})?"
+    # optional spaced bokstav: " a" / " f" / " i" — not " annet", not " e-penge…"
+    rf"(?:\s+[{LETTER}]{SPACED_LETTER_BOUND})?"
 )
 
 SECTION_NUM_RE = re.compile(rf"§\s*(?P<body>{SECTION_BODY})", re.UNICODE)
@@ -92,8 +96,9 @@ KAPITTEL_REF_RE = re.compile(
     rf"\bkapittel\s+(?P<num>\d+[{LETTER}]?)\b",
     re.IGNORECASE | re.UNICODE,
 )
+# Negative lookbehind excludes "uten hjemmel i …" (not an authorization).
 HJEMMEL_RE = re.compile(
-    rf"\bhjemmel(?:en)?\s+i\b\s*(?P<body>"
+    rf"(?<!uten )\bhjemmel(?:en)?\s+i\b\s*(?P<body>"
     rf"§{{1,2}}\s*{SECTION_BODY}"
     rf"(?:\s*(?:,|/|\bog\b|\beller\b)\s*(?:§{{1,2}}\s*)?{SECTION_BODY}(?:\s*,?\s*nr\.?\s*\d+(?:\s*[A-Za-zÆØÅæøå\-]+)?)?)*"
     rf"|kapittel\s+\d+[{LETTER}]?"
@@ -102,6 +107,11 @@ HJEMMEL_RE = re.compile(
     rf"|(?:lov|forskrift)\s+om\s+[^,.;(§]+?(?:\s*§+\s*{SECTION_BODY})?"
     rf"|[A-Za-zÆØÅæøå][A-Za-zÆØÅæøå\-]*(?:loven|forskriften)(?:\s*§+\s*{SECTION_BODY})?"
     rf")",
+    re.IGNORECASE | re.UNICODE,
+)
+REPEALED_ACT_START_RE = re.compile(
+    r"(?:(?<=^)|(?<=\s))(?:lov|forskrift)\s+(?:av\s+)?"
+    r"\d{1,2}\.?\s+\w+\s+\d{4}",
     re.IGNORECASE | re.UNICODE,
 )
 # OPPHEVER bodies are scanned by _iter_oppheves_bodies (date-aware; not [^.;]+).
@@ -179,11 +189,20 @@ def _stable_hash(payload: str) -> str:
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
 
-def _parse_section_number(text: str) -> str | None:
+def _parse_section_number(text: str, href: str | None = None) -> str | None:
+    """Parse a § number from display text, preferring a more specific href fragment."""
     match = SECTION_NUM_RE.search(text)
-    if not match:
-        return None
-    return _normalize_section_body(match.group("body"))
+    from_text = _normalize_section_body(match.group("body")) if match else None
+    from_href = _section_from_href(href)
+    if from_href and from_text:
+        # Href wins when it extends the text form with a letter suffix the stop/hyphen rules dropped.
+        if from_href.lower() != from_text.lower() and from_href.lower().startswith(from_text.lower()):
+            return from_href
+        if re.fullmatch(rf"{re.escape(from_text)}[{LETTER}]", from_href, re.IGNORECASE):
+            return from_href
+    if from_href and not from_text:
+        return from_href
+    return from_text
 
 
 def _section_from_href(href: str | None) -> str | None:
@@ -196,8 +215,26 @@ def _section_from_href(href: str | None) -> str | None:
     return _normalize_section_body(match.group("body"))
 
 
+def _period_is_date_or_abbr(rest: str, index: int) -> bool:
+    """True when '.' at index is a date day ("19. juni") or abbreviation ("nr.", "m.v.")."""
+    prev = rest[max(0, index - 4) : index]
+    nxt = rest[index + 1 : index + 2]
+    after = rest[index + 1 : index + 24].lstrip()
+    if index > 0 and rest[index - 1].isdigit():
+        # Only treat as date when a month name follows — not "§§ 23-27. Fra …".
+        if re.match(MONTH_NAME_RE, after, re.IGNORECASE):
+            return True
+        return False
+    if re.search(r"nr\s*$", prev, re.IGNORECASE):
+        return True
+    # Intra-abbreviation: "m.v." / "m.m." (letter immediately after the dot).
+    if nxt and nxt.islower():
+        return True
+    return False
+
+
 def _iter_oppheves_bodies(text: str) -> list[str]:
-    """Explicit 'oppheves lov/forskrift …' bodies; keep periods inside dates/abbr."""
+    """Explicit 'oppheves lov/forskrift …' bodies; one act per body after splitting."""
     bodies: list[str] = []
     for match in re.finditer(r"\boppheves\b\s+", text, re.IGNORECASE):
         rest = text[match.end() :]
@@ -209,24 +246,43 @@ def _iter_oppheves_bodies(text: str) -> list[str]:
             if char == ";":
                 break
             if char == ".":
-                prev = rest[max(0, index - 4) : index]
-                nxt = rest[index + 1 : index + 2]
-                # Dates: "19. juni"; "nr."; intra-abbreviation dots: "m.v." / "m.m."
-                if index > 0 and rest[index - 1].isdigit():
-                    index += 1
-                    continue
-                if re.search(r"nr\s*$", prev, re.IGNORECASE):
-                    index += 1
-                    continue
-                if nxt and nxt.islower():
+                if _period_is_date_or_abbr(rest, index):
                     index += 1
                     continue
                 break
             index += 1
         body = _norm_space(rest[:index].rstrip(" ."))
         if body:
-            bodies.append(body)
-    return bodies
+            bodies.extend(_split_repealed_acts(body))
+    # Dedupe while preserving order
+    seen: set[str] = set()
+    unique: list[str] = []
+    for body in bodies:
+        key = body.lower()
+        if key in seen:
+            continue
+        seen.add(key)
+        unique.append(body)
+    return unique
+
+
+def _split_repealed_acts(body: str) -> list[str]:
+    """Split a repeal clause that lists several dated lov/forskrift acts."""
+    text = _norm_space(body)
+    if not text:
+        return []
+    starts = [m.start() for m in REPEALED_ACT_START_RE.finditer(text)]
+    if len(starts) <= 1:
+        return [text]
+    parts: list[str] = []
+    for i, start in enumerate(starts):
+        end = starts[i + 1] if i + 1 < len(starts) else len(text)
+        part = _norm_space(text[start:end]).rstrip(" .")
+        # Drop trailing "og" glue between acts.
+        part = re.sub(r"\s+\bog\b\s*$", "", part, flags=re.IGNORECASE).strip()
+        if part and re.search(r"\d{4}|\bnr\.?\s*\d+", part, re.I):
+            parts.append(part)
+    return parts or [text]
 
 
 def _section_numbers_in_hjemmel_body(body: str) -> list[str]:
@@ -294,7 +350,8 @@ def _is_skipped(tag: Tag) -> bool:
 class GraphBuilder:
     """Accumulate nodes/edges with globally unique IDs."""
 
-    def __init__(self) -> None:
+    def __init__(self, lov_id: str | None = None) -> None:
+        self.lov_id = lov_id
         self.nodes: list[dict[str, Any]] = []
         self.edges: list[dict[str, Any]] = []
         self._node_ids: set[str] = set()
@@ -370,9 +427,7 @@ class GraphBuilder:
         if ref_id in self._node_ids:
             ref_id = f"{ref_id}-{len(self._ref_keys) + 1}"
         self._ref_keys[key] = ref_id
-        resolved = bool(
-            target_section and len(self.section_ids_by_number.get(str(target_section), [])) == 1
-        )
+        resolved = self._is_own_law_resolvable(target_section, target_law)
         self.add_node(
             {
                 "id": ref_id,
@@ -386,17 +441,35 @@ class GraphBuilder:
         )
         return ref_id
 
+    def _is_own_law_resolvable(
+        self, target_section: str | None, target_law: str | None
+    ) -> bool:
+        if not target_section:
+            return False
+        if target_law and self.lov_id and target_law != self.lov_id:
+            return False
+        ids = self.section_ids_by_number.get(str(target_section)) or []
+        return len(ids) == 1
+
     def resolve_references(self) -> None:
-        """Mark same-law reference targets resolved once all sections exist."""
+        """Mark same-law reference targets resolved once all sections exist.
+
+        Other-law hrefs (target_law ≠ this law) stay unresolved even if a local
+        section happens to share the same number.
+        """
         for node in self.nodes:
             if node.get("type") != "reference":
                 continue
             target = node.get("target_section")
+            target_law = node.get("target_law")
+            if target_law and self.lov_id and target_law != self.lov_id:
+                node["resolved"] = False
+                continue
             if not target:
+                node["resolved"] = False
                 continue
             ids = self.section_ids_by_number.get(str(target)) or []
-            if len(ids) == 1:
-                node["resolved"] = True
+            node["resolved"] = len(ids) == 1
 
 
 def _format_lov_id(y: str, m: str, d: str, n: str | None) -> str:
@@ -596,8 +669,16 @@ def _href_law_id(href: str | None) -> str | None:
     return _format_lov_id(*match.groups())
 
 
-def _resolve_internal_section(builder: GraphBuilder, number: str | None) -> str | None:
+def _resolve_internal_section(
+    builder: GraphBuilder,
+    number: str | None,
+    *,
+    target_law: str | None = None,
+) -> str | None:
+    """Resolve to a local section only when the citation is same-law (or law-unknown)."""
     if not number:
+        return None
+    if target_law and builder.lov_id and target_law != builder.lov_id:
         return None
     ids = builder.section_ids_by_number.get(number) or []
     if len(ids) == 1:
@@ -613,6 +694,10 @@ def _extract_structure_refs(
     *,
     law_node_id: str,
 ) -> None:
+    text_list = list(texts)
+    anchor_list = [a for a in anchors if isinstance(a, Tag)]
+    _ = law_node_id  # kept for call-site compatibility / future evidence
+
     def link_ref(
         citation: str,
         edge_type: str,
@@ -626,7 +711,17 @@ def _extract_structure_refs(
         concrete = bool(target_section or target_law or (href and LOV_HREF_RE.search(href)))
         if require_concrete and not concrete:
             return
-        to_id = _resolve_internal_section(builder, target_section)
+        # Prefer href fragment when it carries a letter suffix the label lost.
+        if href and target_section:
+            href_section = _section_from_href(href)
+            if href_section and href_section != target_section:
+                if href_section.lower().startswith(target_section.lower()) or re.fullmatch(
+                    rf"{re.escape(target_section)}[{LETTER}]", href_section, re.I
+                ):
+                    target_section = href_section
+        to_id = _resolve_internal_section(
+            builder, target_section, target_law=target_law
+        )
         if to_id is None:
             to_id = builder.get_or_create_reference(
                 citation,
@@ -637,20 +732,23 @@ def _extract_structure_refs(
         if to_id:
             builder.add_edge(edge_type, source_id, to_id, evidence=evidence)
 
-    text_blob = "\n".join(texts)
+    def _anchor_href_for_section(section: str) -> str | None:
+        for anchor in anchor_list:
+            a_href = anchor.get("href")
+            a_label = _text_of(anchor)
+            a_section = _parse_section_number(a_label, a_href) if a_label else _section_from_href(a_href)
+            if a_section == section and a_href:
+                return a_href
+        return None
 
-    for anchor in anchors:
-        if not isinstance(anchor, Tag):
-            continue
+    for anchor in anchor_list:
         if any(isinstance(p, Tag) and _is_skipped(p) for p in anchor.parents):
             continue
         href = anchor.get("href")
         label = _text_of(anchor)
         if not label and not href:
             continue
-        section = None
-        if label and "§" in label:
-            section = _parse_section_number(label)
+        section = _parse_section_number(label, href) if label and "§" in label else None
         if not section:
             section = _section_from_href(href)
         # Bare-number labels ("41") with /§41 hrefs
@@ -665,34 +763,9 @@ def _extract_structure_refs(
             evidence=href or "anchor citation",
         )
 
-        # Anchor-assisted HJEMLER: cite when surrounding ledd text has "hjemmel i"
-        # and this anchor is a concrete § / named-law target in that window.
-        if text_blob and re.search(r"\bhjemmel(?:en)?\s+i\b", text_blob, re.I):
-            label_key = (label or "")[:40]
-            in_window = False
-            for text in texts:
-                for hm in re.finditer(r"\bhjemmel(?:en)?\s+i\b", text, re.I):
-                    window = text[hm.end() : hm.end() + 220]
-                    if label_key and label_key in window:
-                        in_window = True
-                        break
-                    if section and re.search(rf"§{{1,2}}\s*{re.escape(section)}\b", window, re.I):
-                        in_window = True
-                        break
-                if in_window:
-                    break
-            if in_window and (section or _href_law_id(href) or (href and LOV_HREF_RE.search(href))):
-                hj_citation = label or (f"§ {section}" if section else href)
-                link_ref(
-                    hj_citation,
-                    "HJEMLER",
-                    href=href,
-                    target_section=section,
-                    evidence="hjemmel i (anchor)",
-                    require_concrete=True,
-                )
-
-    for text in texts:
+    # HJEMLER only from the direct object of "hjemmel i" (not anchor proximity windows).
+    seen_opphever: set[str] = set()
+    for text in text_list:
         for match in HJEMMEL_RE.finditer(text):
             body = _norm_space(match.group("body"))
             href_match = LOV_HREF_RE.search(body)
@@ -703,21 +776,7 @@ def _extract_structure_refs(
                 continue
             if sections:
                 for section in sections:
-                    # Prefer matching anchor href for this section when available.
-                    matched_href = href
-                    for anchor in anchors:
-                        if not isinstance(anchor, Tag):
-                            continue
-                        a_href = anchor.get("href")
-                        a_label = _text_of(anchor)
-                        a_section = (
-                            _parse_section_number(a_label)
-                            if a_label and "§" in a_label
-                            else _section_from_href(a_href)
-                        )
-                        if a_section == section and a_href:
-                            matched_href = a_href
-                            break
+                    matched_href = href or _anchor_href_for_section(section)
                     link_ref(
                         f"§ {section}",
                         "HJEMLER",
@@ -737,10 +796,20 @@ def _extract_structure_refs(
                 sec_match = re.search(rf"§+\s*({SECTION_BODY})", body, re.UNICODE)
                 if sec_match:
                     named_section = _normalize_section_body(sec_match.group(1))
+                # Prefer anchor href for named-law § targets in this body.
+                matched_href = href
+                if named_section:
+                    matched_href = href or _anchor_href_for_section(named_section)
+                if not matched_href:
+                    for anchor in anchor_list:
+                        a_label = _text_of(anchor)
+                        if a_label and a_label[:40] in body and anchor.get("href"):
+                            matched_href = anchor.get("href")
+                            break
                 link_ref(
                     body,
                     "HJEMLER",
-                    href=href,
+                    href=matched_href,
                     target_section=named_section,
                     evidence="hjemmel i",
                     require_concrete=True,
@@ -751,6 +820,10 @@ def _extract_structure_refs(
                 continue
             if not re.search(r"\d{4}|\bnr\.?\s*\d+", body, re.I):
                 continue
+            key = body.lower()
+            if key in seen_opphever:
+                continue
+            seen_opphever.add(key)
             ref_id = builder.get_or_create_reference(body)
             if ref_id:
                 builder.add_edge("OPPHEVER", source_id, ref_id, evidence="oppheves")
@@ -906,9 +979,14 @@ def _parse_nlod(soup: BeautifulSoup, *, source: str, builder: GraphBuilder, law_
                 isinstance(p, Tag) and _has_class(p, "changesToParent") for p in a.parents
             )
         ]
-        # Joined block text catches "oppheves" split across ledd + list punkter.
+        # Join only when "oppheves" is split from its lov/forskrift target across blocks.
         relation_texts = list(block_texts)
-        if len(block_texts) > 1:
+        needs_oppheves_join = any(
+            re.search(r"\boppheves\b", t, re.I)
+            and not re.search(r"\boppheves\b\s+(?:lov|forskrift)\b", t, re.I)
+            for t in block_texts
+        )
+        if needs_oppheves_join and len(block_texts) > 1:
             relation_texts.append(" ".join(block_texts))
         _extract_structure_refs(
             builder,
@@ -1143,7 +1221,7 @@ def parse_law_html(
     title = _detect_title(soup)
     lov_id = _detect_lov_id(soup, source_hint=source)
     law_node_id = f"law:{lov_id}"
-    builder = GraphBuilder()
+    builder = GraphBuilder(lov_id=lov_id)
     law_node: dict[str, Any] = {
         "id": law_node_id,
         "type": "law",

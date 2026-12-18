@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from importlib import resources
 from pathlib import Path
 from typing import Any
@@ -11,6 +12,17 @@ import yaml
 from .errors import ValidationError
 
 _SCHEMA_CACHE: dict[str, Any] | None = None
+
+# Derived from schema id_conventions — require the documented segment shape, not a bare prefix.
+_ID_PATTERNS: dict[str, re.Pattern[str]] = {
+    "law": re.compile(r"^law:[^:]+$"),
+    "chapter": re.compile(r"^chapter:[^:]+:.+$"),
+    "section": re.compile(r"^section:[^:]+:.+$"),
+    "paragraph": re.compile(r"^paragraph:.+:\d+$"),
+    "condition": re.compile(r"^condition:.+:\d+$"),
+    "reference": re.compile(r"^reference:.+$"),
+}
+_EDGE_ID_RE = re.compile(r"^edge:[A-ZÆØÅ_]+:.+:.+:\d+$")
 
 
 def _schema_candidates() -> list[Path]:
@@ -110,10 +122,15 @@ def validate_graph(graph: dict[str, Any], schema: dict[str, Any] | None = None) 
                     errors.append(
                         f"node {node_id!r} field {text_field} must be a string"
                     )
-            # Soft id_conventions: id should start with "<type>:"
-            if isinstance(node_id, str) and node_type and not str(node_id).startswith(f"{node_type}:"):
+            # ordinal must be an int when present
+            if "ordinal" in node and node["ordinal"] is not None:
+                if not isinstance(node["ordinal"], int) or isinstance(node["ordinal"], bool):
+                    errors.append(f"node {node_id!r} ordinal must be an int")
+            # id_conventions: full segment shape (rejects section:WRONG)
+            pattern = _ID_PATTERNS.get(str(node_type))
+            if pattern and isinstance(node_id, str) and not pattern.match(node_id):
                 errors.append(
-                    f"node {node_id!r} id does not follow id_conventions prefix {node_type!r}:"
+                    f"node {node_id!r} id does not match id_conventions for {node_type!r}"
                 )
 
         # Dangling parent references declared in schema + parent type sanity
@@ -162,6 +179,11 @@ def validate_graph(graph: dict[str, Any], schema: dict[str, Any] | None = None) 
                 errors.append(f"duplicate edge id: {edge_id}")
             else:
                 edge_ids.add(str(edge_id))
+                if isinstance(edge_id, str) and not _EDGE_ID_RE.match(edge_id):
+                    errors.append(
+                        f"edges[{index}] id {edge_id!r} does not match "
+                        "id_conventions edge:{type}:{from}:{to}:{ordinal}"
+                    )
 
             edge_type = edge.get("type")
             if edge_type not in edge_types:

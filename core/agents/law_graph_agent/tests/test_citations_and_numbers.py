@@ -23,6 +23,10 @@ from law_graph_agent.parser import (
         ("§ 3-2 a", "3-2a"),
         ("§ 55 f", "55f"),
         ("§ 2-11 a", "2-11a"),
+        ("§ 216 i", "216i"),
+        ("§ 216 i.", "216i"),
+        ("§ 2-9 e-pengeforetak", "2-9"),
+        ("§ 12 a-c", "12"),
         ("§ 3a", "3a"),
         ("§ 19 og", "19"),
         ("§ 33 første", "33"),
@@ -34,6 +38,11 @@ from law_graph_agent.parser import (
 )
 def test_section_number_samples(raw: str, expected: str):
     assert _parse_section_number(raw) == expected
+
+
+def test_section_number_prefers_href_letter_suffix():
+    assert _parse_section_number("§ 216", href="lov/2005-05-20-28/§216i") == "216i"
+    assert _parse_section_number("§ 2-9 e-pengeforetak", href="lov/x/§2-9") == "2-9"
 
 
 @pytest.mark.parametrize(
