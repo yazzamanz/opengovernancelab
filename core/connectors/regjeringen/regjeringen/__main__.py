@@ -208,7 +208,11 @@ def run_consultations(out: Path, get: report.Get = report.http_get, retrieved_at
     (out / "consultations_summary.json").write_bytes(summary_out)
     manifest = {
         "connector": "regjeringen", "connector_version": __version__, "retrieved_at": retrieved_at,
-        "source": {"url": consultations.URL, "sha256": checksum, "bytes": len(body), "requests": 1},
+        "source": {"url": consultations.URL, "sha256": checksum, "bytes": len(body), "requests": 1,
+                   # The site serves the rows in another order on each fetch, so the checksum of the file changes
+                   # while the rows are the same. This one is over the rows sorted, and tells whether they changed.
+                   "rows_sorted_sha256": hashlib.sha256("\n".join(sorted(
+                       ";".join(row) for row in consultations.rows(body))).encode()).hexdigest()},
         "consultations": len(records), "problems": problems,
         "by_status_as_written": dict(sorted(Counter(r["status_as_written"] for r in records).items())),
         "not_finished_and_sent_three_or_more_years_ago": {"consultations": sum(open_old.values()),

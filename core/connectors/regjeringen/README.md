@@ -50,6 +50,8 @@ Four things in the file are not what they look like:
 - **The status is the source's own label, kept by hand** (`status_as_written`). 462 consultations sent three or more years ago are not marked finished.
 - **22 rows have a deadline before the date sent, and one has both on the same day.** They get no length and no mark, and are counted.
 
+The site serves the rows in a different order on every fetch, so the file's checksum changes while the rows are the same. The manifest also has `rows_sorted_sha256`, a checksum over the sorted rows, which changes only when a row does.
+
 On 19 December 2026: 5,083 consultations from 16 ministries. Of the 5,060 with a usable deadline, the median is 78 days; 696 (13.8 %) are under six weeks and 2,654 (52.5 %) under twelve weeks. `consultations_summary.json` has the same per year, per ministry, and per ministry and year.
 
 **`under_six_weeks` and `under_twelve_weeks` are deadline lengths, not findings.** The rules allow a shorter deadline for some matters, EEA matters among them, and the file does not say which matters those are.
