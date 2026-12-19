@@ -65,9 +65,12 @@ def valid_on(records: list[dict[str, Any]], day: str) -> list[dict[str, Any]]:
     return [r for r in records if r["valid_from"] <= day and (r["valid_to"] is None or day < r["valid_to"])]
 
 
-# Klass has no table of changes between some old versions (fylkeskommune 1972 to 2003), and then refuses the whole
-# span. The list of changes is then asked for from a later day, and the manifest says from which.
+# Klass has no table of changes between some old versions (fylkeskommune 1972 to 2003), and then answers 404 for the
+# whole span. Only on that answer is the list asked for from a later day, and the manifest says from which. Any
+# other failure, a timeout among them, stops the run: a list that starts in 2003 because the network failed would
+# look like a complete one.
 CHANGES_FROM = (FIRST_DAY, "2003-01-01")
+NOT_FOUND = "HTTP 404"
 
 
 def changes(klass: int, to: str, records: list[dict[str, Any]], get: Get = get_json, start: str = FIRST_DAY) -> list[dict[str, Any]]:
@@ -114,6 +117,8 @@ def build(to: str, get: Get = get_json, klasses: tuple[int, ...] = tuple(CLASSIF
                 moved, covered_from = changes(klass, to, records, get, start), start
                 break
             except SourceError as error:
+                if NOT_FOUND not in str(error):
+                    raise
                 refused.append({"from": start, "answer": str(error)[:200]})
         if moved is None:
             raise SourceError(f"Klass {klass}: no list of changes from any of {CHANGES_FROM}")

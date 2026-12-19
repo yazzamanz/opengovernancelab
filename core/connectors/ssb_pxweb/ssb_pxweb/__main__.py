@@ -146,6 +146,10 @@ def run_regions(out: Path, to: str, retrieved_at: str | None = None, get=get_jso
     # this is a hard check for kommuner, fylker and fylkeskommuner and a stated fact for bydeler.
     if any(c["codes_gone_without_a_change_row"] for c in facts["classifications"].values() if c["level"] != "bydel"):
         failures.append("code_gone_without_a_change_row")
+    # The changes of kommuner and fylker must cover the whole history. A list from a later day is accepted only
+    # for the classifications where Klass itself has a hole (fylkeskommune).
+    if any(c["changes_cover_from"] != regions.FIRST_DAY for c in facts["classifications"].values() if c["level"] in ("kommune", "fylke")):
+        failures.append("changes_of_kommune_or_fylke_not_from_the_first_day")
     provenance = {"source": "ssb_klass", "licence": population.LICENCE["claimed"], "licence_verified": population.LICENCE["verified"],
                   "attribution": population.LICENCE["attribution"], "retrieved_at": retrieved_at}
     outputs = {}

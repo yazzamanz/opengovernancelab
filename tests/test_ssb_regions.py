@@ -111,6 +111,23 @@ def test_periods_that_differ_from_codes_at_fail(tmp_path):
     assert manifest["classifications"]["131"]["differs_from_codes_at"][0]["only_in_codes_at"] == ["7777"]
 
 
+class _TimesOut(FakeKlass):
+    def __call__(self, url):
+        if "/changes.json" in url and "/131/" in url:
+            raise SourceError(f"{url} could not be read: TimeoutError")
+        return super().__call__(url)
+
+
+def test_only_a_404_makes_the_list_of_changes_start_later(tmp_path):
+    """A timeout on the kommune list must not give an ok run that covers from 2003."""
+    with pytest.raises(SourceError):
+        regions.build(TO, _TimesOut())
+    # and where Klass answers 404 for kommuner too, the run is written and fails its check
+    manifest = run_regions(tmp_path, TO, "2026-12-19T12:00:00Z", FakeKlass(refuse_full_history=(127, 131)))
+    assert manifest["ok"] is False and manifest["failures"] == ["changes_of_kommune_or_fylke_not_from_the_first_day"]
+    assert manifest["classifications"]["131"]["changes_cover_from"] == "2003-01-01"
+
+
 class _AlwaysRefuse(FakeKlass):
     def __call__(self, url):
         if "/changes.json" in url:
