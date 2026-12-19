@@ -119,6 +119,29 @@ python core/ontology/lab/run_state_budget.py --lines /tmp/budget/state_budget_li
 - A benefit per resident is the appropriation divided by all residents in the group, not what a recipient gets.
 - Eleven links cover about a quarter of adopted expenditure. Tax deductions and the state accounts are not in.
 
+### Which Stortinget case changed the budget (issue #11)
+
+Each change to a post during the year carries DFØ's short text naming the documents behind it: `Prp: p146/24-25 i540/24-25` is Prop. 146 and Innst. 540 of 2024-2025. Stortinget's case list names the same documents in each case's reference. `budget/decisions.py` joins the two on kind of document, number and session. No title, date or amount is compared.
+
+```bash
+python -m stortinget session 2024-2025 --out ST     # one run per session
+python core/ontology/lab/run_budget_decisions.py --lines DFO/state_budget_lines.jsonl --cases ST --out OUT
+```
+
+On DFØ's file for 2014 to 2026 and the sessions 2013-2014 to 2026-2027 (19 December 2026):
+
+| | Rows |
+|---|---|
+| Change rows | 18,900 |
+| Naming a proposition or a recommendation | 16,786 |
+| Linked to a case | 16,685 (0.994): 15,809 to one case, 876 to several |
+| Naming two documents that are in different cases | 101, marked and linked to neither |
+| Naming no document | 2,114: wage settlements 2,024, other text 35, only a decision number 55 |
+
+A row linked to several cases names a document that is in several, most often the budget proposition, which Stortinget handles as one case per committee recommendation. The 101 are almost all two texts from 2023 where DFØ's recommendation number is on another case than its proposition. They are not corrected.
+
+The adopted budget itself names no document in DFØ's file, so this covers the changes during the year, not the budget decision in December.
+
 ### Transfers to kommuner, post by post (issue #14, first part)
 
 `budget/transfers.py` lists every post 60 to 69 of the state budget for one year. Each is a transfer out (an expenditure post) or a payment in (an income post), by the side of the budget it stands on. It also says which level the post's own names mention, and which hand-written links cover it.
