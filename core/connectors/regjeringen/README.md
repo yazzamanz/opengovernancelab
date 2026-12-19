@@ -33,6 +33,29 @@ The run fails (`ok: false`, exit code 1) when no table row is read, when a row h
 
 **Only the 2026-2027 report is known to read cleanly.** The address of a report cannot be worked out from its year, so other reports are given with `--url` and `--name`. The report of 2025-2026 was tried: it fails the checks, because that year's chapters are laid out differently (one ministry has an extra column, one has no session headings, points are written "35 nr. 42").
 
+## The consultation index (issue #73)
+
+```bash
+python -m regjeringen consultations --out data/derived/regjeringen
+```
+
+regjeringen.no offers the list of every ministry consultation (høring) since 2009 as one CSV file. The command fetches it in one request, from an address without parameters, and writes `consultations.jsonl` (6 MB), `consultations_summary.json` and `consultations.manifest.json`.
+
+One record per consultation: `id` (`regjeringen:consultation:{page id}`, the number in the page's address), title, address, ministry, date sent, deadline, the length of the deadline, and the status.
+
+Four things in the file are not what they look like:
+
+- **The column `Dager` is not the number of days between the two dates.** In 4,336 of 5,083 rows it is one less; in 713 it is equal. The length of a deadline is computed here from the two dates (`deadline_length_days`), and `Dager` is kept as written (`days_as_written`). It matters: 441 consultations have exactly six weeks. Counted with `Dager`, 21.5 % would be under six weeks. Counted by the dates, 13.8 % are.
+- **The ministry is the name the source gives today, for every year** (`ministry_as_named_today`). Digitaliserings- og forvaltningsdepartementet has rows from before it existed. It is not the ministry at the time.
+- **The status is the source's own label, kept by hand** (`status_as_written`). 462 consultations sent three or more years ago are not marked finished.
+- **22 rows have a deadline before the date sent, and one has both on the same day.** They get no length and no mark, and are counted.
+
+On 19 December 2026: 5,083 consultations from 16 ministries. Of the 5,060 with a usable deadline, the median is 78 days; 696 (13.8 %) are under six weeks and 2,654 (52.5 %) under twelve weeks. `consultations_summary.json` has the same per year, per ministry, and per ministry and year.
+
+**`under_six_weeks` and `under_twelve_weeks` are deadline lengths, not findings.** The rules allow a shorter deadline for some matters, EEA matters among them, and the file does not say which matters those are.
+
+Not covered: consultations by directorates and other agencies, consultations before 2009, and matters that were never sent on consultation.
+
 It links nothing. The join to Stortinget's requests is in [`ogl_ontology.storting`](../../ontology/README.md).
 
 Licence: regjeringen.no states terms of use for pictures and video only. A white paper is a document from a public authority, which åndsverkloven § 14 leaves without copyright; that is our reading of the law, not a statement from the source, so the manifest has `licence.verified` false. Attribution: "Kilde: regjeringen.no".
