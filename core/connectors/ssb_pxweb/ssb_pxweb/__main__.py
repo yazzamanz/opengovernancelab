@@ -3,11 +3,13 @@
     python -m ssb_pxweb population --out data/derived/ssb
     python -m ssb_pxweb service-users --out data/derived/ssb
     python -m ssb_pxweb accounts --out data/derived/ssb
+    python -m ssb_pxweb regions --out data/derived/regions
     python -m ssb_pxweb tables --out data/derived/ssb [--variables 14746,11642]
 
 ``population`` writes ``ssb_population_by_age.jsonl`` and ``ssb_population.manifest.json``.
 ``service-users`` writes ``ssb_service_users.jsonl`` and ``ssb_service_users.manifest.json``.
 ``accounts`` writes ``ssb_kommune_accounts.jsonl`` and ``ssb_kommune_accounts.manifest.json``.
+``regions`` writes ``regions.jsonl``, ``region_changes.jsonl`` and ``ssb_regions.manifest.json``.
 ``tables`` writes ``tables.jsonl``, ``variables.jsonl`` and ``ssb_tables.manifest.json``.
 
 Exit codes: 0 all hard checks pass; 1 a hard check failed (files are still
@@ -25,7 +27,7 @@ from pathlib import Path
 
 from public_services.http import SourceError, get_json
 
-from . import __version__, accounts, catalogue, klass, population, users
+from . import __version__, accounts, catalogue, klass, population, regions, users
 
 STAMP_FORMAT = "%Y-%m-%dT%H:%M:%SZ"
 RECORDS_FILE = "ssb_population_by_age.jsonl"
@@ -128,6 +130,43 @@ def _run_tables(out: Path, on: str, tables, records_file: str, manifest_file: st
     return manifest
 
 
+REGIONS_FILE, REGION_CHANGES_FILE, REGIONS_MANIFEST = "regions.jsonl", "region_changes.jsonl", "ssb_regions.manifest.json"
+
+
+def run_regions(out: Path, to: str, retrieved_at: str | None = None, get=get_json) -> dict:
+    """Region codes with validity dates, and Klass's list of changes, for kommune, fylke, fylkeskommune and bydel."""
+    retrieved_at = retrieved_at or datetime.now(timezone.utc).strftime(STAMP_FORMAT)
+    periods, changes, facts = regions.build(to, get)
+    failures = []
+    if not periods:
+        failures.append("no_regions")
+    if len({r["id"] for r in periods}) != len(periods):
+        failures.append("duplicate_ids")
+    if any(c["differs_from_codes_at"] for c in facts["classifications"].values()):
+        failures.append("periods_differ_from_codes_at")
+    # For bydeler Klass has no row of change when the kommune got a new number (Bergen 1201 to 4601 in 2020), so
+    # this is a hard check for kommuner, fylker and fylkeskommuner and a stated fact for bydeler.
+    if any(c["codes_gone_without_a_change_row"] for c in facts["classifications"].values() if c["level"] != "bydel"):
+        failures.append("code_gone_without_a_change_row")
+    # The changes of kommuner and fylker must cover the whole history. A list from a later day is accepted only
+    # for the classifications where Klass itself has a hole (fylkeskommune).
+    if any(c["changes_cover_from"] != regions.FIRST_DAY for c in facts["classifications"].values() if c["level"] in ("kommune", "fylke")):
+        failures.append("changes_of_kommune_or_fylke_not_from_the_first_day")
+    provenance = {"source": "ssb_klass", "licence": population.LICENCE["claimed"], "licence_verified": population.LICENCE["verified"],
+                  "attribution": population.LICENCE["attribution"], "retrieved_at": retrieved_at}
+    outputs = {}
+    out.mkdir(parents=True, exist_ok=True)
+    for name, records in ((REGIONS_FILE, periods), (REGION_CHANGES_FILE, changes)):
+        body = "".join(json.dumps({**r, "provenance": provenance}, ensure_ascii=False, sort_keys=True) + "\n" for r in records).encode()
+        (out / name).write_bytes(body)
+        outputs[name] = {"sha256": hashlib.sha256(body).hexdigest(), "bytes": len(body), "records": len(records)}
+    manifest = {"connector": "ssb_pxweb", "connector_version": __version__, "to": to, "retrieved_at": retrieved_at,
+                "records": len(periods), "changes": len(changes), **facts, "licence": population.LICENCE, "outputs": outputs,
+                "failures": failures, "ok": not failures}
+    (out / REGIONS_MANIFEST).write_text(json.dumps(manifest, ensure_ascii=False, indent=2, sort_keys=True) + "\n")
+    return manifest
+
+
 TABLES_FILE, VARIABLES_FILE, TABLES_MANIFEST = "tables.jsonl", "variables.jsonl", "ssb_tables.manifest.json"
 
 
@@ -188,13 +227,19 @@ def main(argv: list[str] | None = None) -> int:
     acc.add_argument("--out", type=Path, required=True)
     acc.add_argument("--date", type=_day, default=f"{date.today().year}-01-01", help="kommune set (default: 1 January this year)")
     acc.add_argument("--retrieved-at", type=_stamp)
+    reg = commands.add_parser("regions", help="region codes with validity dates and changes, from Klass")
+    reg.add_argument("--out", type=Path, required=True)
+    reg.add_argument("--to", type=_day, default=date.today().isoformat(), help="last day to cover (default: today)")
+    reg.add_argument("--retrieved-at", type=_stamp)
     cat = commands.add_parser("tables", help="SSB's list of tables, and the variables of the tables named")
     cat.add_argument("--out", type=Path, required=True)
     cat.add_argument("--variables", default=",".join(catalogue.DEFAULT_TABLES), help="tables whose variables and value codes are read (default: %(default)s)")
     cat.add_argument("--retrieved-at", type=_stamp)
     args = parser.parse_args(argv)
     try:
-        if args.command == "tables":
+        if args.command == "regions":
+            manifest = run_regions(args.out, args.to, args.retrieved_at)
+        elif args.command == "tables":
             manifest = run_tables(args.out, [t for t in args.variables.split(",") if t], args.retrieved_at)
         elif args.command == "service-users":
             manifest = run_service_users(args.out, args.date, args.retrieved_at)
