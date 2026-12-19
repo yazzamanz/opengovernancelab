@@ -58,7 +58,7 @@ class FakeSsb:
 
 def test_build_writes_one_record_per_kommune_and_cell():
     records, facts = users.build(KOMMUNER, get=FakeSsb(), retrieved_at="2026-12-19T12:00:00Z")
-    assert len(records) == 2 * (1 + 1 + 2 + 12)
+    assert len(records) == 2 * (1 + 2 + 2 + 12)
     assert len({r["id"] for r in records}) == len(records)
     assert {r["region_code"] for r in records} == {"0301", "3101"}  # 0101 and EAK are not kommuner on the date
     one = next(r for r in records if r["id"] == "ssb:table:14522:KOSbhgbarn0000:"
@@ -88,8 +88,8 @@ def test_run_fails_when_a_kommune_is_missing(tmp_path):
 
 def test_run_writes_files(tmp_path):
     manifest = run_service_users(tmp_path, "2026-01-01", "2026-12-19T12:00:00Z", FakeSsb())
-    assert manifest["ok"] and manifest["records"] == 32
-    assert len((tmp_path / USERS_FILE).read_text(encoding="utf-8").splitlines()) == 32
+    assert manifest["ok"] and manifest["records"] == 34
+    assert len((tmp_path / USERS_FILE).read_text(encoding="utf-8").splitlines()) == 34
     assert json.loads((tmp_path / USERS_MANIFEST).read_text())["klass_date"] == "2026-01-01"
 
 

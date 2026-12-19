@@ -1,0 +1,158 @@
+"""Kommune accounts fetch and the cost split per service area (issue #13, first part). No network."""
+
+from __future__ import annotations
+
+import json
+
+import pytest
+
+from ogl_ontology import groups
+from ogl_ontology.groups import costs
+from ssb_pxweb import accounts, users
+from ssb_pxweb.__main__ import ACCOUNTS_FILE, ACCOUNTS_MANIFEST, run_accounts
+from test_ssb_service_users import FakeSsb
+
+BASE = {"region_klass": 131, "region_name": "Testvik", "region_valid_from": "2024-01-01", "status": {}}
+
+
+def account(code, function, art, value):
+    return {**BASE, "region_code": code, "table": "ssb:table:12367", "contents_code": "KOSbelop0000",
+            "dimensions": {"KOKregnskapsomfa0000": "A", "KOKfunksjon0000": function, "KOKart0000": art},
+            "years": {"2025": value}}
+
+
+def finance(code, art, value):
+    return {**BASE, "region_code": code, "table": "ssb:table:12364", "contents_code": "KOSbelop0000",
+            "dimensions": {"KOKartkap0000": art}, "years": {"2025": value}}
+
+
+def users_record(code, value):
+    return {**BASE, "region_code": code, "table": "ssb:table:14522", "contents_code": "KOSbhgbarn0000",
+            "dimensions": {"KOKalder0000": "F001-005", "KOKeierforhold0000": "0", "KOKoppholdstid0000": "0000"},
+            "years": {"2025": value}}
+
+
+def barnehage(code, scale=1):
+    rows = []
+    for function, gross, own, bought, moved, others, fees, income, net in (
+            ("201", 1000, 400, 580, 20, 5, 30, 100, 900), ("211", 100, 100, 0, 0, 0, 0, 0, 100),
+            ("221", 50, 50, 0, 0, 0, 0, 10, 40)):
+        for art, value in zip(("AGD10", "AGD4", "AGD51", "AG34", "A470", "A600", "AGD14", "AGD2"),
+                              (gross, own, bought, moved, others, fees, income, net)):
+            rows.append(account(code, function, art, value * scale))
+    return rows
+
+
+def profile(code, each):
+    age_codes = [f"{a:03d}" for a in range(105)] + ["105+"]
+    series = {"type": "population_by_age", "region_klass": 131, "region_code": code, "region_name": "Testvik",
+              "region_valid_from": "2024-01-01", "age_codes": age_codes, "table": "ssb:table:07459",
+              "series": "registered", "alternative": None, "years": {"2026": [each] * 106}}
+    return groups.kommune_profiles([series], groups.group_links())
+
+
+def test_cost_lines_are_curated_and_disjoint():
+    lines = costs.load_cost_lines()
+    assert len(lines) == 8
+    functions = [f for l in lines for f in l["functions"]]
+    assert sorted(functions) == sorted(accounts.FUNCTIONS)  # the connector fetches exactly what the lines use
+    assert set(costs.PARTS.values()) == set(accounts.ARTS) and set(costs.FINANCING.values()) == set(accounts.FINANCING)
+    care = [l for l in lines if l["service_area"] == "service_area:omsorgstjenester"]
+    assert len(care) == 3 and all(l["per_resident_group"] == "" for l in care)  # no age limit in the law
+    assert all("F000-120" in l["users_cell"] for l in care)  # all ages, because the cost is for all ages
+    school = next(l for l in lines if l["id"] == "cost:grunnskole")
+    assert "KOKeierfh0000=K;" in school["users_cell"] + ";"  # municipal pupils only: the state pays for private schools
+    assert "kommunale grunnskoler" in school["users_label_nb"] and "private" in school["users_label_nb"]
+    for line in lines:  # every user cell is one the connector fetches
+        if line["users_cell"]:
+            spec = users.TABLES[line["users_table"]]
+            assert line["users_contents"] in spec["contents"]
+            assert all(part.split("=")[1] in spec["select"][part.split("=")[0]] for part in line["users_cell"].split(";"))
+
+
+def test_split_sums_functions_and_keeps_the_remainder():
+    records = costs.kommune_costs(
+        barnehage("3101") + [finance("3101", "AGD1", 4000), finance("3101", "AG11", 3000), finance("3101", "A800", 1200)],
+        profile("3101", 2), [users_record("3101", 8)])
+    (record,) = records
+    assert record["id"] == "costs:3101" and record["region_id"] == "region:131:3101@2024-01-01"
+    assert record["year"] == "2025" and record["unit"] == "1000 NOK" and record["free_income_is_not_earmarked"] is True
+    assert record["financing"]["general_grant"] == 1200 and record["financing"]["tax"] is None
+    assert record["general_grant_share_of_free_income_pct"] == 40.0
+    line = next(l for l in record["lines"] if l["id"] == "cost:barnehage")
+    assert line["functions"] == ["kostra:funksjon:201", "kostra:funksjon:211", "kostra:funksjon:221"]
+    assert (line["gross"], line["own_production"], line["purchased_production"], line["transfers"]) == (1150, 550, 580, 20)
+    assert (line["transfers_to_others"], line["user_fees"], line["operating_income"], line["net"]) == (5, 30, 110, 1040)
+    assert line["not_in_the_split"] == 0 and line["functions_without_figure"] == []
+    assert line["transfers_share_of_gross_pct"] == 1.7 and line["purchased_share_of_gross_pct"] == 50.4
+    assert line["net_share_of_kommune_net_pct"] == 26.0
+    assert line["per_resident"] == {"group_id": "group:age:1-5", "residents": 10, "residents_year": "2026", "net_kroner": 104000}
+    assert line["per_user"] == {"label": "Barn 1–5 år i barnehage", "table": "ssb:table:14522", "users": 8,
+                                "users_year": "2025", "net_kroner": 130000, "gross_kroner": 143750}
+    school = next(l for l in record["lines"] if l["id"] == "cost:grunnskole")
+    assert school["gross"] is None and school["functions_without_figure"] == ["202", "222", "223"]
+    assert school["net_share_of_kommune_net_pct"] is None and school["per_user"] is None
+    assert record["lines_net_share_of_kommune_net_pct"] == 26.0
+    assert record["sources"] == ["ssb:table:12364", "ssb:table:12367", "ssb:table:14522"]
+
+
+def test_no_per_user_figure_without_users():
+    (record,) = costs.kommune_costs(barnehage("3101"), profile("3101", 0), [users_record("3101", None)])
+    line = record["lines"][0]
+    assert line["per_user"]["users"] is None and line["per_user"]["net_kroner"] is None
+    assert line["per_resident"]["residents"] == 0 and line["per_resident"]["net_kroner"] is None
+    (bare,) = costs.kommune_costs(barnehage("3101"))
+    assert bare["lines"][0]["per_user"] is None and bare["lines"][0]["per_resident"] is None
+    assert bare["financing"]["free_income"] is None and bare["lines"][0]["net_share_of_kommune_net_pct"] is None
+
+
+def test_kommuner_are_kept_apart_and_summed():
+    rows = barnehage("0301", 10) + barnehage("3101") + [finance("0301", "AGD1", 40000), finance("3101", "AGD1", 4000)]
+    records = costs.kommune_costs(rows, profile("0301", 20) + profile("3101", 2),
+                                  [users_record("0301", 80), users_record("3101", None)])
+    assert [r["lines"][0]["gross"] for r in records] == [11500, 1150]
+    summary = costs.summarise_costs(records)
+    line = summary["lines"]["cost:barnehage"]
+    assert line["gross"] == 12650 and line["net"] == 11440 and line["users"] == 80
+    assert line["net_kroner_per_user"] == 130000  # only the kommune with a user count
+    assert line["net_kroner_per_resident_in_group"] == 104000
+    assert summary["financing_sum_of_kommuner"]["net_operating_expenditure"] == 44000
+    assert summary["lines_net_share_of_kommune_net_pct"] == 26.0
+
+
+def test_mixed_years_are_refused():
+    rows = barnehage("3101")
+    rows[0] = {**rows[0], "years": {"2024": 1}}
+    with pytest.raises(ValueError):
+        costs.kommune_costs(rows)
+
+
+@pytest.mark.parametrize("change", [{"service_area": "service_area:nope"}, {"per_resident_group": "group:age:80+"}])
+def test_a_bad_cost_line_is_refused(monkeypatch, change):
+    row = {"id": "cost:x", "service_area": "service_area:barnehage", "label_nb": "x", "functions": "201",
+           "per_resident_group": "group:age:1-5", "users_label_nb": "", "users_table": "", "users_contents": "",
+           "users_selection": "", **change}
+    monkeypatch.setattr(costs, "_rows", lambda name: [row])
+    with pytest.raises(ValueError):
+        costs.load_cost_lines()
+
+
+def test_a_function_cannot_be_counted_twice(monkeypatch):
+    row = {"id": "cost:x", "service_area": "service_area:barnehage", "label_nb": "x", "functions": "201|211",
+           "per_resident_group": "", "users_label_nb": "", "users_table": "", "users_contents": "", "users_selection": ""}
+    monkeypatch.setattr(costs, "_rows", lambda name: [row, {**row, "id": "cost:y", "functions": "211"}])
+    with pytest.raises(ValueError):
+        costs.load_cost_lines()
+
+
+def test_connector_writes_accounts(tmp_path):
+    manifest = run_accounts(tmp_path, "2026-01-01", "2026-12-19T12:00:00Z", FakeSsb())
+    per_kommune = len(accounts.FUNCTIONS) * len(accounts.ARTS) + len(accounts.FINANCING)
+    assert manifest["ok"] and manifest["records"] == 2 * per_kommune
+    assert manifest["tables"]["12367"]["cells_expected_per_kommune"] == 128
+    lines = (tmp_path / ACCOUNTS_FILE).read_text(encoding="utf-8").splitlines()
+    first = json.loads(lines[0])
+    assert first["table"] in ("ssb:table:12364", "ssb:table:12367") and first["type"] == "table_observation"
+    assert json.loads((tmp_path / ACCOUNTS_MANIFEST).read_text())["klass_date"] == "2026-01-01"
+    records = costs.kommune_costs([json.loads(l) for l in lines])
+    assert len(records) == 2 and all(l["gross"] is not None for r in records for l in r["lines"])

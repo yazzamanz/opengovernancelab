@@ -5,8 +5,8 @@ date: "2026-12-18"
 status: proposed
 source: "Issue #3 draft v0.1, reconciled on 18 Dec 2026 with main law_graph_agent and merged PR #21; sections 1-4 brought in line with main ea946c3 (PRs #32, #34, #35) in PR #38; SSB population, user groups and `GJELDER_GRUPPE` added for issue #41; KOSTRA service users for issue #43"
 related:
-  issues: [3, 18, 41, 43]
-  prs: [21, 22, 26, 32, 34, 35, 38, 42, 44, 45]
+  issues: [3, 13, 18, 41, 43]
+  prs: [21, 22, 26, 32, 34, 35, 38, 42, 44, 45, 49]
 sources:
   - id: issue-3
     url: https://github.com/yazzamanz/opengovernancelab/issues/3
@@ -103,14 +103,14 @@ Checked on 18 December 2026 against:
 | --- | --- | --- |
 | `core/agents/law_graph_agent/` | Builder track on main. Schema 1.3.0. Statutes and regulations, SHACL shapes (`shapes/law_graph.shacl.ttl`), `export_regulations.py`, and the store benchmark scripts under `benchmarks/`. No corpus benchmark results are committed (issue #37). | Emitted |
 | `core/connectors/public_services/` | Sources `fdk.py` and `ptv.py` inside one package. Not `core/connectors/fdk_services/`. | On main (merged PR #21) |
-| `core/connectors/ssb_pxweb/` | Package `ssb_pxweb`: population by kommune and one-year age from SSB tables 07459 (registered) and 14746 (projected), and the kommune list from Klass 131. For issue #43 it also reads the users of municipal services from four KOSTRA tables (14522, 11980, 12275, 12003), latest year. It is not a table catalogue (issue #15) and not a region history (issue #5). | Added for issue #41 |
+| `core/connectors/ssb_pxweb/` | Package `ssb_pxweb`: population by kommune and one-year age from SSB tables 07459 (registered) and 14746 (projected), and the kommune list from Klass 131. For issue #43 it also reads the users of municipal services from four KOSTRA tables (14522, 11980 for all schools and for municipal schools, 12275, 12003), latest year. For issue #13 it also reads kommune accounts for the latest year: spending and income per service function (table 12367, kommunekonsern) and how the kommune is financed (table 12364). It is not a table catalogue (issue #15) and not a region history (issue #5). | Added for issue #41 |
 | `core/connectors/altinn_resources/`, `dfo_statsregnskap/`, `ssb_klass/`, `stortinget/` | Not in the repository. | Provisional |
 | `core/ontology/` | Package `ogl_ontology` at `core/ontology/ogl_ontology/`: `ids` (id builders and the legal-reference resolver) and `links` (asserted service-to-law links, and the shared-basis join) `impact` (the impact query from a law or section; issue #18, without cost) and `groups` (user groups, `GJELDER_GRUPPE` links, kommune profiles; issue #41). Lab scripts in `core/ontology/lab/`. No SHACL shapes for cross-layer links and no `levels.ttl` yet. Changes need review from both tracks. | On main (PRs #32, #35); join added by PR #38 |
 | `data/raw/<source>/<YYYY-MM-DD>/` | Not the path PR #21 uses. Raw downloads are not committed. | Provisional |
 | `data/derived/services/` | The connector writes `{prefix}_services.jsonl`, `{prefix}_legal_links.jsonl`, `{prefix}_services.ttl`, and `{prefix}_services.manifest.json`. The committed manifest is `fdk_services.manifest.json`. The generated JSONL and N-Triples are not in git. The lab scripts write `service_law_links_asserted.jsonl` and `service_regulation_context.jsonl` to a folder the caller names; neither is committed. | On main (merged PR #21) |
 | `data/manifests/<source>.json` | Not created. Checksums live in the derived-services manifest. | Draft path, unused |
 | `data/curated/` | Not in the repository. The curated user groups and service areas ship inside the package, at `core/ontology/ogl_ontology/groups/data/`. | Provisional |
-| `data/derived/ssb/` | `python -m ssb_pxweb population --out …` writes `ssb_population_by_age.jsonl` (about 14 MB, not committed) and `ssb_population.manifest.json`; `python -m ssb_pxweb service-users --out …` writes `ssb_service_users.jsonl` (about 5 MB, not committed) and `ssb_service_users.manifest.json`. The lab script writes `group_links.jsonl` and `kommune_user_groups.jsonl` to a folder the caller names. Nothing is committed yet. | Added for issue #41 |
+| `data/derived/ssb/` | `python -m ssb_pxweb population --out …` writes `ssb_population_by_age.jsonl` (about 14 MB, not committed) and `ssb_population.manifest.json`; `python -m ssb_pxweb service-users --out …` writes `ssb_service_users.jsonl` (about 5 MB, not committed) and `ssb_service_users.manifest.json`. `python -m ssb_pxweb accounts --out …` writes `ssb_kommune_accounts.jsonl` (about 45 MB, not committed) and `ssb_kommune_accounts.manifest.json`. The lab scripts write `kommune_service_costs.jsonl`, `group_links.jsonl` and `kommune_user_groups.jsonl` to a folder the caller names. Nothing is committed yet. | Added for issue #41 |
 | `data/derived/<layer>/` for budget, KOSTRA | No connector emits these. | Provisional |
 | `docs/contract/` | This file. Issues stay on GitHub. | On main |
 | `docs/notes/project-knowledge-base.md` | Reference notes from PR #24. Not a second contract. | On main; not edited here |
@@ -143,6 +143,7 @@ Rows marked **emitted** were read from the code named in the source column. Rows
 | SSB population record | **Emitted for issue #41. Provisional form.** `ssb:table:{table}:{contents code}:{kommune code}`, one record per kommune and series. The table itself is `ssb:table:{table}`. | `ssb_pxweb.population` | `ssb:table:14746:Personer:0301` |
 | SSB table observation | **Emitted for issue #43. Provisional form.** `ssb:table:{table}:{contents code}:{variable=code;…}:{kommune code}`, with the variables in name order. One record per kommune and cell. | `ssb_pxweb.users.observation_id` | `ssb:table:11980:KOSelev0000:KOKeierfh0000=KP;KOKtrinn0000=0:0301` |
 | Measure | **Emitted for issue #43. Provisional form.** `measure:{service area slug}:{slug}`, written by hand in `service_area_measures.csv`. | `ogl_ontology.groups.users` | `measure:barnehage:barn` |
+| Cost line and kommune cost record | **Emitted for issue #13. Provisional form.** `cost:{slug}` for a cost line, written by hand in `service_area_costs.csv`; `costs:{kommune code}` for the record. The KOSTRA functions of a line are written as `kostra:funksjon:{code}`. | `ogl_ontology.groups.costs` | `cost:barnehage`, `costs:0301`, `kostra:funksjon:201` |
 | User group | **Emitted for issue #41. Provisional form.** `group:age:{from}-{to}`, `group:age:{from}+` with no upper limit, `group:age:{n}` for one year. Defined in `population_groups.csv`. | `ogl_ontology.groups` | `group:age:1-5`, `group:age:80+` |
 | Service area | **Emitted for issue #41. Provisional, until issue #9 defines municipal service types.** `service_area:{slug}`, written by hand in `service_areas.csv`, never derived from a title. | `ogl_ontology.groups` | `service_area:barnehage` |
 | Group link | **Emitted for issue #41.** `link:` plus the first 20 hex characters of sha256(`GJELDER_GRUPPE`, newline, service area id, newline, group id). | `ogl_ontology.groups.link_id` | `link:` + 20 hex digits |
@@ -253,6 +254,16 @@ A section id in `to` is looked up in the law graph by law and section number. It
 - **`estimate` is not an SSB figure.** `method: constant_rate`, `is_ssb_figure: false`: today's rate times the projected residents in the main alternative. It assumes the share who use the service stays as it is.
 - **Measures are never added together.** The three care service groups overlap.
 - **The groups are not the only users.** In 2025, 100,332 of 213,658 users of home services were under 67. The measures count users in the group's age band only.
+
+**`kommune_service_costs` (issue #13, first part).** One record per kommune, built by `ogl_ontology.groups.costs` from the accounts records. Amounts are in 1000 kroner, as SSB publishes them; per resident and per user are in kroner. These are accounts for one year (`year`), not budgets.
+
+- **`lines`.** One per cost line: one or more KOSTRA functions that belong to a service area. No function is in two lines. Fields: `id`, `service_area`, `label`, `functions`, `functions_without_figure`, `gross`, `own_production`, `purchased_production`, `transfers`, `transfers_to_others`, `user_fees`, `operating_income`, `net`, `not_in_the_split`, `transfers_share_of_gross_pct`, `purchased_share_of_gross_pct`, `net_share_of_kommune_net_pct`, `per_resident`, `per_user`.
+- **Production and transfers are SSB's own aggregates.** `own_production` is corrected gross operating expenditure, `purchased_production` is purchases that replace the kommune's own production, `transfers` is transfers paid. They are not built from single account codes here. `not_in_the_split` is gross minus the three; it is kept, not explained.
+- **`per_resident`** is net divided by the registered residents in the line's group. It is given where the `GJELDER_GRUPPE` link rests on an age rule: an age stated in a law or regulation, or the normal ages for school grades. The three care lines have none, because the law sets no age and the cost covers users of all ages.
+- **`per_user`** is net and gross divided by SSB's user count for the line, with the table and year. The user count must be the users the kommune pays for: grunnskole uses pupils in municipal schools only, because private schools are financed by the state. Barnehage divides the cost for all children by children aged 1–5, the only count fetched; children under 1 and aged 6 are in the cost and not in the count, so the figure is slightly too high. The care lines use users of all ages. It is null where no user count exists, and its amounts are null where SSB gives no figure.
+- **`financing`.** `free_income`, `general_grant`, `tax`, `other_state_transfers`, `property_tax`, `gross_operating_income`, `gross_operating_expenditure`, `net_operating_expenditure`, for the kommune as a whole.
+- **Free income is not earmarked** (`free_income_is_not_earmarked: true`). No part of the general grant or tax is attributed to a service. `net_share_of_kommune_net_pct` says how much of the kommune's net operating expenditure a line takes, and nothing about which income paid for it.
+- **Not covered.** Benefits the state pays to households, tax deductions, the state budget, and investment.
 
 **`impact_query` (issue #18, without cost).** What `ogl_ontology.impact` returns for one law or section. It adds no new link; it follows the ones above. It is written only when the caller asks for a file.
 

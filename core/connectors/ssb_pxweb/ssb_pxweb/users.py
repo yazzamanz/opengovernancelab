@@ -24,7 +24,7 @@ LATEST = "top(1)"
 TABLES: dict[str, dict[str, Any]] = {
     "14522": {"contents": ["KOSbhgbarn0000"],
               "select": {"KOKalder0000": ["F001-005"], "KOKeierforhold0000": ["0"], "KOKoppholdstid0000": ["0000"]}},
-    "11980": {"contents": ["KOSelev0000"], "select": {"KOKeierfh0000": ["KP"], "KOKtrinn0000": ["0"]}},
+    "11980": {"contents": ["KOSelev0000"], "select": {"KOKeierfh0000": ["KP", "K"], "KOKtrinn0000": ["0"]}},
     "12275": {"contents": ["KOSbvbarntiltaka0000", "KOSbvbarntiltak30001"],
               "select": {"KOKalder0000": ["F000-017"], "KOKbvfunksjon0000": ["0"]}},
     "12003": {"contents": ["KOSomsorgantbruk0000"],
