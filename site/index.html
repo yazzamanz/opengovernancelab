@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forvaltningstvilling – ekte data</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#14202e;--muted:#5b6876;--line:#dfe4ea;--accent:#1d4f91;--accent-soft:#e8f0fb;--warn:#8a5a00;--warn-soft:#fff5dc;--up:#8a2a1d;--down:#1d6a45}
+@media (prefers-color-scheme:dark){:root{--bg:#10161d;--card:#18212b;--ink:#e8edf2;--muted:#9aa7b4;--line:#2b3744;--accent:#8db8f2;--accent-soft:#1c2c40;--warn:#f0c674;--warn-soft:#33290f;--up:#f0a093;--down:#8fd3ad}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:clamp(1.6rem,4vw,2.3rem);line-height:1.15;margin:8px 0 12px}
+h2{font-size:1.15rem;margin:0 0 4px}
+p{margin:0 0 12px}.lead{color:var(--muted);max-width:70ch}
+.tag{display:inline-block;font-size:.78rem;font-weight:600;letter-spacing:.02em;color:var(--accent);background:var(--accent-soft);padding:3px 9px;border-radius:999px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:20px 0}
+.tile,.card{background:var(--card);border:1px solid var(--line);border-radius:10px}
+.tile{padding:14px}.tile b{display:block;font-size:1.7rem;color:var(--accent);font-variant-numeric:tabular-nums}.tile span{font-size:.82rem;color:var(--muted)}
+.card{padding:18px;margin:16px 0}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media (max-width:640px){.pick{grid-template-columns:1fr}}
+label{display:block;font-size:.82rem;font-weight:600;color:var(--muted);margin-bottom:4px}
+select{width:100%;padding:10px;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+th{font-size:.78rem;color:var(--muted);font-weight:600}
+.sub td{color:var(--muted);font-size:.92rem}.sub td:first-child{padding-left:22px}
+.up{color:var(--up)}.down{color:var(--down)}
+.note{background:var(--warn-soft);color:var(--warn);border-radius:8px;padding:10px 12px;font-size:.9rem;margin:12px 0 0}
+.muted{color:var(--muted);font-size:.9rem}
+ul{margin:6px 0 0;padding-left:20px}li{margin:2px 0}
+.chip{display:inline-block;font-size:.75rem;border:1px solid var(--line);border-radius:999px;padding:1px 8px;color:var(--muted);margin-left:6px}
+footer{color:var(--muted);font-size:.85rem;margin-top:28px}
+a{color:var(--accent)}code{font-size:.85em}
+</style>
+</head>
+<body>
+<main>
+<span class="tag">Open Governance Lab · ekte data, ingen eksempeltall</span>
+<h1>Hvis denne lovbestemmelsen endres – hvem gjelder det?</h1>
+<p class="lead">Velg en bestemmelse og en kommune. Siden viser forskriftene som er gitt med hjemmel i bestemmelsen, tjenesteområdene som hviler på den, hvor mange innbyggere som er i målgruppen i dag og framover, og hvor mange som faktisk bruker tjenesten.</p>
+<div class="tiles" id="tiles"></div>
+
+<div class="card">
+  <div class="pick">
+    <div><label for="q">Lovbestemmelse</label><select id="q"></select></div>
+    <div><label for="k">Kommune</label><select id="k"></select></div>
+  </div>
+  <p class="muted" style="margin:10px 0 0">Bare bestemmelser som et tjenesteområde er koblet til, kan velges. <span id="areas"></span></p>
+</div>
+
+<div id="out"></div>
+
+<footer id="foot"></footer>
+</main>
+<script>
+const nf = new Intl.NumberFormat('nb-NO');
+const n = v => v === null || v === undefined ? '–' : nf.format(v);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pct = (now, then) => {
+  if (!now || then === null || then === undefined) return '';
+  const p = 100 * (then - now) / now, t = (p > 0 ? '+' : '') + p.toFixed(1).replace('.', ',') + ' %';
+  return `<span class="${p > 0 ? 'up' : p < 0 ? 'down' : ''}">${t}</span>`;
+};
+const YEARS = ['2030', '2040', '2050'];
+let D;
+
+function national(groupId) {
+  const out = {registered: 0, projected: {}, measures: {}};
+  for (const k of D.kommuner) {
+    const g = k.groups[groupId]; if (!g) continue;
+    out.registered += g.registered || 0;
+    for (const y of YEARS) out.projected[y] = (out.projected[y] || 0) + (g.projected[y] || 0);
+    for (const [id, m] of Object.entries(g.measures)) {
+      const s = out.measures[id] ||= {area: m.area, year: m.year, users: 0, residents: 0, withFigure: 0, of: 0, estimate: {}};
+      s.of++;
+      if (m.users === null) continue;
+      s.users += m.users; s.withFigure++; s.residents += g.registered || 0;  // rate: only kommuner with a figure
+      for (const y of YEARS) s.estimate[y] = (s.estimate[y] || 0) + ((m.estimate || {})[y] || 0);
+    }
+  }
+  for (const m of Object.values(out.measures)) m.per_100 = m.residents ? Math.round(1000 * m.users / m.residents) / 10 : null;
+  return out;
+}
+
+function render() {
+  const q = D.queries[+document.getElementById('q').value];
+  const code = document.getElementById('k').value;
+  const kommune = code ? D.kommuner.find(k => k.code === code) : null;
+  const where = kommune ? esc(kommune.name) : `Hele landet (sum av ${D.kommuner.length} kommuner)`;
+  const onSection = q.regulations.filter(r => r.match === 'section');
+  const areas = q.service_areas.filter(a => a.match === 'section');
+  const otherAreas = q.service_areas.filter(a => a.match !== 'section');
+  let h = '';
+
+  h += `<div class="card"><h2>${esc(q.law.title)}, § ${esc(q.query.section_number)}</h2>
+    <p class="muted"><a href="${esc(q.query.eli)}">${esc(q.query.eli)}</a> · node i lovgrafen: <code>${esc(q.query.section)}</code></p>`;
+
+  h += `<h2 style="margin-top:14px">Tjenesteområder som hviler på bestemmelsen</h2>`;
+  if (!areas.length) h += `<p class="muted">Ingen.</p>`;
+  for (const a of areas) {
+    h += `<p style="margin:10px 0 4px"><b>${esc(a.label)}</b><span class="chip">${esc(a.level)}</span><span class="chip">kuratert kobling, ikke gjennomgått</span></p><div class="scroll"><table>
+      <tr><th>Målgruppe i ${where}</th><th>${esc(D.registered_year)}</th>${YEARS.map(y => `<th>${y}</th>`).join('')}<th>Endring til 2050</th></tr>`;
+    for (const gl of a.groups) {
+      const g = kommune ? kommune.groups[gl.group_id] : national(gl.group_id);
+      h += `<tr><td>Innbyggere ${esc(D.labels.groups[gl.group_id])}${gl.basis === 'not_age_limited' ? '<span class="chip">loven har ingen aldersgrense</span>' : ''}</td>
+        <td>${n(g.registered)}</td>${YEARS.map(y => `<td>${n(g.projected[y])}</td>`).join('')}<td>${pct(g.registered, g.projected['2050'])}</td></tr>`;
+      for (const [id, m] of Object.entries(g.measures)) {
+        if (m.area !== a.id) continue;
+        const missing = kommune ? m.users === null : false;
+        const cover = !kommune && m.withFigure < m.of ? ` <span class="chip">tall for ${m.withFigure} av ${m.of} kommuner</span>` : '';
+        h += `<tr class="sub"><td>${esc(D.labels.measures[id])} (${esc(m.year)})${cover}${m.per_100 != null ? ` · ${String(m.per_100).replace('.', ',')} per 100 innbyggere` : ''}</td>
+          <td>${missing ? 'ikke oppgitt av SSB' : n(m.users)}</td>${YEARS.map(y => `<td>${missing || !m.estimate ? '–' : '≈ ' + n(m.estimate[y])}</td>`).join('')}<td></td></tr>`;
+      }
+    }
+    h += `</table></div>`;
+  }
+  if (areas.length) h += `<p class="note">Innbyggertall er SSBs registrerte og framskrevne folkemengde (hovedalternativet). Brukertall er SSBs KOSTRA-tall. Tallene med ≈ er et anslag vi har regnet ut selv: dagens andel brukere ganget med framskrevet folkemengde. De er ikke SSB-tall, og forutsetter at andelen ikke endrer seg.</p>`;
+  if (otherAreas.length) h += `<p class="muted" style="margin-top:10px">Hviler på andre bestemmelser i samme lov: ${otherAreas.map(a => esc(a.label)).join(', ')}.</p>`;
+  h += `</div>`;
+
+  h += `<div class="card"><h2>Forskrifter gitt med hjemmel i bestemmelsen</h2>
+    <p class="muted">${onSection.length} forskrifter oppgir denne paragrafen som hjemmel. ${q.regulations.length - onSection.length} andre har hjemmel i en annen paragraf i loven, eller i loven som helhet, og vises ikke.</p>`;
+  h += onSection.length ? `<ul>${onSection.map(r => `<li><a href="${esc(r.eli)}">${esc(r.title)}</a></li>`).join('')}</ul>` : '';
+  h += `</div>`;
+
+  h += `<div class="card"><h2>Tjenester i Felles datakatalog</h2>
+    <p class="muted">${q.services.length} av ${n(D.counts.catalogue_services)} tjenester oppgir denne loven som lovhjemmel. Bare ${D.counts.catalogue_services_with_stated_legal_basis} tjenester i katalogen oppgir lovhjemmel i det hele tatt, og kommunale tjenester er ikke med ennå.</p></div>`;
+
+  h += `<div class="card"><h2>Det siden ikke svarer på</h2><ul>
+    <li><b>Hva det koster.</b> Regnskap og budsjett er ikke koblet på ennå.</li>
+    <li><b>Hvilke kommuner som «berøres».</b> En nasjonal lov gjelder i alle kommuner. Siden viser hvor mange det gjelder i hver.</li>
+    <li><b>Hva en konkret lovendring fører til.</b> Dette er grunnlagstall, ikke en simulering.</li></ul></div>`;
+  document.getElementById('out').innerHTML = h;
+}
+
+fetch('data/impact.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
+  D = d;
+  const c = d.counts;
+  document.getElementById('tiles').innerHTML = [
+    [c.regulations, 'sentrale forskrifter i grafen'], [c.catalogue_services, 'tjenester fra Felles datakatalog'],
+    [c.catalogue_services_with_stated_legal_basis, 'av dem oppgir lovhjemmel'], [c.kommuner, 'kommuner med innbygger- og brukertall'],
+    [c.service_areas, 'tjenesteområder koblet til lov (kuratert)'],
+  ].map(([v, t]) => `<div class="tile"><b>${n(v)}</b><span>${t}</span></div>`).join('');
+  document.getElementById('areas').textContent = `Det er ${c.service_areas} tjenesteområder så langt.`;
+  const q = document.getElementById('q');
+  q.innerHTML = d.queries.map((x, i) => {
+    const areas = x.service_areas.filter(a => a.match === 'section').map(a => a.label).join(', ');
+    return `<option value="${i}">${esc((x.law.short_title || x.law.title).split(' – ')[0])} § ${esc(x.query.section_number)} – ${esc(areas)}</option>`;
+  }).join('');
+  const k = document.getElementById('k');
+  k.innerHTML = '<option value="">Hele landet</option>' + [...d.kommuner].sort((a, b) => a.name.localeCompare(b.name, 'nb'))
+    .map(x => `<option value="${esc(x.code)}">${esc(x.name)}</option>`).join('');
+  q.onchange = k.onchange = render;
+  render();
+  document.getElementById('foot').innerHTML = `Kilder: Statistisk sentralbyrå (tabellene ${d.inputs.ssb_tables.map(t => esc(t.replace('ssb:table:', ''))).join(', ')}; Klass 131), Lovdata (NLOD 2.0), Felles datakatalog (Digdir).
+    Bygget ${esc(d.built_at)} av <code>site/build_data.py</code>. Koblingene mellom tjenesteområde og målgruppe er kuratert av prosjektet og ikke gjennomgått av fagfolk.
+    Kildekode: <a href="https://github.com/yazzamanz/opengovernancelab">github.com/yazzamanz/opengovernancelab</a> (Apache-2.0).`;
+}).catch(e => { document.getElementById('out').innerHTML = `<div class="card">Kunne ikke lese data (${esc(e.message)}).</div>`; });
+</script>
+</body>
+</html>
