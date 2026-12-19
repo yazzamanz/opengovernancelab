@@ -27,6 +27,7 @@ from ..links.asserted import SectionIndex
 LINK_TYPE = "GJELDER_GRUPPE"
 LINK_CLASS = "curated"
 METHOD = "curated_age_rule"
+METHOD_NO_AGE_RULE = "curated_planning_group"  # the law sets no age; the group is a planning choice
 BASES = ("age_in_law", "age_from_grade", "not_age_limited")
 LEVELS = ("kommune", "fylkeskommune")
 PROFILE_TYPE = "kommune_user_groups"
@@ -124,7 +125,7 @@ def group_links(
                 "id": link_id(area["id"], area["group_id"]),
                 "type": LINK_TYPE,
                 "link_class": LINK_CLASS,
-                "method": METHOD,
+                "method": METHOD_NO_AGE_RULE if area["basis"] == "not_age_limited" else METHOD,
                 "confidence": None,
                 "review_status": "unreviewed",
                 "from": area["id"],

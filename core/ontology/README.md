@@ -60,7 +60,7 @@ python core/ontology/lab/run_chain.py OUT/service_law_links_asserted.jsonl REG O
 
 ## `groups/` (issue #41)
 
-`ogl_ontology.groups` says who the users of a service area are in each kommune, today and as projected.
+`ogl_ontology.groups` counts the residents in the age band a service area is meant for, per kommune, today and as projected.
 
 - **Groups** are age bands in `groups/data/population_groups.csv`. Eight of them cover every age once; five more overlap them (6–9, 0–17, 0–20, 67+, 80+).
 - **`GJELDER_GRUPPE` links** come from `groups/data/service_areas.csv`: service area, group, the section that sets up the service and the section that states the age. They are curated by the Claude track and carry `link_class: curated`, `review_status: unreviewed`. A link whose `basis` is `not_age_limited` says the law sets no age and the group is a planning choice.

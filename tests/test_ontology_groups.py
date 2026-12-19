@@ -51,6 +51,8 @@ def test_links_from_the_curated_file():
     care = [l for l in links if l["from"] == "service_area:omsorgstjenester"]
     assert {l["to"] for l in care} == {"group:age:67+", "group:age:80+"}
     assert all(l["basis"] == "not_age_limited" and l["age_rule_source"] is None for l in care)
+    assert {l["method"] for l in care} == {"curated_planning_group"}
+    assert {l["method"] for l in links if l not in care} == {"curated_age_rule"}
 
 
 @pytest.mark.parametrize("change", [
