@@ -5,7 +5,7 @@ date: "2026-12-18"
 status: proposed
 source: "Issue #3 draft v0.1, reconciled on 18 Dec 2026 with main law_graph_agent and merged PR #21; sections 1-4 brought in line with main ea946c3 (PRs #32, #34, #35) in PR #38; SSB population, user groups and `GJELDER_GRUPPE` added for issue #41; KOSTRA service users for issue #43"
 related:
-  issues: [3, 10, 12, 13, 18, 41, 43, 51, 53, 56, 58, 59, 60, 61, 62, 63, 64, 70, 71, 72, 73, 74, 75, 76, 87, 90, 92]
+  issues: [3, 10, 11, 12, 13, 18, 41, 43, 51, 53, 56, 58, 59, 60, 61, 62, 63, 64, 70, 71, 72, 73, 74, 75, 76, 87, 90, 92]
   prs: [21, 22, 26, 32, 34, 35, 38, 42, 44, 45, 49, 50, 52]
 sources:
   - id: issue-3
@@ -294,6 +294,15 @@ A section id in `to` is looked up in the law graph by law and section number. It
 - **`post_group` is read off the post number**, by the state budget's own ranges: `operations` 01–29, `investment` 30–49, `transfers_within_state` 50–59, `transfers_to_kommuner` 60–69, `transfers_to_others` 70–89 (which also holds grants to state-owned bodies), `loans_and_capital` 90–99. DFØ gives 50–59 and 70–89 the same name; they are kept apart here because the first stays inside the state. The run fails when DFØ's `Post_type` disagrees with the post number.
 - **Several adopted rows for one post are summed** and counted in `adopted_rows`.
 - **Licence not established.** The manifest records `claimed: null`, `verified: false`.
+
+**Budget changes and the Stortinget case behind each (issue #11).** What `core/ontology/lab/run_budget_decisions.py` emits from `ogl_ontology.budget.decisions`: `budget_decisions_linked.jsonl`, one `budget_decision` record per change row of DFØ's file, and a report.
+
+- **The join is on kind of document, number and session, and nothing else.** DFØ's text `Prp: p146/24-25 i540/24-25` names Prop. 146 and Innst. 540 of 2024-2025. Stortinget's case list gives each case a reference that names the same documents. No title, date or amount is compared.
+- **Fields.** `id` (the budget line id, `#`, and 12 hex characters), `type`, `budget_line`, `year`, `date`, `amount`, `label_as_written`, `reads_as` (`documents`, `wage_settlement`, `other_text`), `documents` (`kind` `proposition`, `recommendation` or `decision`; `number`, `letters_as_written`, `session`, `as_written`), `status`, `cases`, `notes`, `links`.
+- **`status`.** `one_case`; `several_cases` (the document is in more than one case, and the row is linked to all of them: the budget proposition is in one case per committee recommendation); `documents_in_different_cases` (the proposition and the recommendation the row names are in different cases; linked to neither); `no_case_in_the_sessions_read`; `session_not_read`; `names_no_document`.
+- **A link** (`links`, one per case): `type` `VEDTATT_I_SAK`, hashed `id`, `link_class` `asserted`, `method` `source_asserted`, `asserted_by` `["dfo", "stortinget"]`, `from` the budget line, `to` `storting:case:{id}`, `case_reference_as_written`, `confidence` and `review_status` null. DFØ states the document and Stortinget states which case the document is in; nothing is inferred. **The name `VEDTATT_I_SAK` is the Claude track's proposal** and awaits the owner.
+- **Not linked.** The adopted budget ("Saldert budsjett") names no document in DFØ's file. Rows about wage settlements and rows with other text name none. A row that names only a decision number (`v332/21-22`) is not linked.
+- **Measured on 19 December 2026** (DFØ's file for 2014 to 2026; cases of the sessions 2013-2014 to 2026-2027, 8,780 cases): 18,900 change rows; 16,786 name a proposition or a recommendation; 16,685 of them are linked to a case (0.994), 15,809 to one case and 876 to several; 101 name two documents that are in different cases; 2,114 name no document (2,024 wage settlements, 35 other text, 55 only a decision number). Every year is at 1.00 except 2018 (one row) and 2023 (0.95). The 2023 rows are two texts: `p15/23-24 i138/23-24`, where Stortinget has Prop. 15 S with Innst. 127 S and 139 S, and Innst. 138 S on two other cases; and `p23/23-24 i126/23-24`, where Prop. 23 S has Innst. 145 S. They are marked and not corrected.
 
 **`state_budget_view` and the budget links (issues #10 and #12, first part).** One record per year from `ogl_ontology.budget`: `split` (adopted expenditure by post group, with `operations_and_investment`, `transfers_to_kommuner_and_others`, `moved_inside_the_state_or_lent`), `links`, `general_grant_seen_twice`, `not_covered`.
 
