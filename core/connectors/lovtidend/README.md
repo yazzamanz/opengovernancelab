@@ -1,0 +1,52 @@
+# Lovtidend connector
+
+Package `lovtidend` (issue #70, step 1 of the law chain). It reads Norsk Lovtidend avd. I, Lovdata's open packs of laws as they were announced, and writes for each law where it came from: the proposition, the committee's recommendation and Stortinget's law decision.
+
+```bash
+curl -O https://api.lovdata.no/v1/publicData/get/lovtidend-avd1-2001-2025.tar.bz2   # 69 MB
+curl -O https://api.lovdata.no/v1/publicData/get/lovtidend-avd1-2026.tar.bz2        # 2 MB, rebuilt every night
+python -m lovtidend origin --pack lovtidend-avd1-2001-2025.tar.bz2 --pack lovtidend-avd1-2026.tar.bz2 \
+    --out data/derived/lovtidend
+```
+
+It writes `law_origin.jsonl` (6 MB), `law_decision_links.jsonl` (3 MB) and `law_origin.manifest.json`. Nothing is committed. The connector reads packs that are already on disk and makes no request itself.
+
+## What it reads
+
+Lovdata writes one line in the header of every law in Lovtidend (the field `miscInformation`):
+
+> Prop. 42 L (2025–2026), Innst. 372 L (2025–2026), Lovvedtak 72 (2025–2026). Stortingets første og andre gangs behandling hhv. 4. og 8. juni 2026. Fremmet av Kunnskapsdepartementet.
+
+Before October 2009 Stortinget sat in two chambers and the documents had other names (`Ot.prp.nr.54`, `Innst.O.nr.20`, `Besl.O.nr.15`). Both forms are read.
+
+- **`citations`**: every document in the list before the first full stop, in order, with `kind`, `number`, `letter` (`L`, `LS`, `S`), `session` and the text as written. Kinds: `prop`, `ot_prp`, `ot_meld`, `innst`, `innst_o`, `lovvedtak`, `besl_o`, `besl_l`, `lovanmerkning`, `dokument_8`, `dokument`, `representantforslag`, `stortingsvedtak`.
+- **`law_decisions`**: the law decisions among them (`lovvedtak`, and `besl_o` before 2009), each with `stortinget_publication_id`: the id Stortinget's data service gives that decision, such as `vedtak-202526-072` or `beso-200001-015`.
+- **`changes_laws`**: the laws the header says the act changes.
+- **`handling_text`** and **`proposed_by`**: the rest of the line, as text.
+- **`not_read`**: anything in the list the reader does not recognise. Nothing is made of it.
+
+A document written without a session takes the session of the next one that has it, which is how Lovdata writes a list with one session at the end; `session_inherited` marks it.
+
+**The link from law to law decision is Lovdata's statement.** `law_decision_links.jsonl` has one link per decision, `link_class: asserted`, `asserted_by: lovdata`, with the whole line as evidence. It carries no confidence, because nothing is inferred.
+
+## What the packs gave on 19 December 2026
+
+- 3,103 laws from 2001 to 2026, all with an origin line, and all with a law decision in it: 3,107 links, because four laws from 2001 and 2002 name two decisions each.
+- One law decision has an inherited session (`LOV-2005-12-09-115`). Four stretches of text were not read ("Del I", "Del II", "unntatt Del I pkt. 2", "kapittel 10").
+- One law file carries a regulation's id in its header (`FOR-2022-10-21-85` for what its title and file name say is a law). The date and number are kept, and the manifest lists it.
+- All 437 laws in this project's law graph dated 2001 or later have a record. The 312 older ones cannot: the packs start in 2001.
+
+**Checked against Stortinget, outside the connector:** I fetched Stortinget's own lists of law decisions for the 28 sessions 1999-2000 to 2026-2027 (3,283 decisions) and looked up every `stortinget_publication_id`. All 3,107 are there. The connector itself does not ask Stortinget; step 2 of the law chain (issue #71) brings those lists into the `stortinget` connector, where the check belongs.
+
+## When the run fails
+
+`ok: false` and exit code 1 when there is no law, an id occurs twice (the same law in two packs), a law has no origin line, a law's line names no law decision, or a law decision has years that are not one session. Exit code 2 means a pack could not be read and nothing was written.
+
+## What it does not hold
+
+- **Laws announced before 2001.** The open packs start on 1 January 2001.
+- **Whether Stortinget's date equals the law's date,** and anything else from Stortinget's side. That is step 2.
+- **Which section an act changes.** That is step 3 (issue #72).
+- **The text of the preparatory works.** The line names them; Lovdata's open data does not hold them.
+
+Licence: this project's contract records NLOD 2.0 for Lovdata's open packs. The page that describes the Lovtidend series names no licence in its text, so the manifest has `licence.verified` false. Attribution: "Kilde: Lovdata, Norsk Lovtidend".
