@@ -30,7 +30,9 @@ LIMITS = (
     "A section that gives a person a right and never names a kommune is in no drawn group. The sections the KOSTRA guide cites are the only check on those.",
     "The count of missed sections is a share of a sample of 60 multiplied up. Its range is wide.",
     "The unmarked group is drawn from sections whose text has the letters 'kommun'. That takes in 'kommunikasjon' and the like, so many drawn sections have nothing to do with a kommune.",
-    "The order of work: the reader was committed; the draw and the two questions were committed; then the sections were judged. The reader was not changed after a section was judged.",
+    "The share of duty sections the reader marks has a range that moves only with the unmarked sample of 60. The marked sample's own range is not carried into it.",
+    "The order of work: the reader was committed; the draw of the three groups and the two questions were committed; then the builder judged the sections. The citations from the KOSTRA guide and the mark "
+    "'gives_a_right_without_a_duty_in_words' were added in the same commit as the builder's answers, not before the judging. The reader was not changed after a section was judged.",
     "The words that tell Nynorsk from Bokmål are a count of marker words. A section with few such words is in neither group.",
 )
 
@@ -174,6 +176,8 @@ def main(argv: list[str] | None = None) -> int:
         "pool": sample["_pool"], "sizes": SIZES,
         "by_reader": {name: count_reader(sample, found, labels, guide) for name, labels in readers.items()},
         "agreement": agreement(everything, readers["builder"], readers["qa"]) if len(readers) == 2 else None,
+        "agreement_on_the_kostra_guide_sections": agreement(sorted({c["section"] for c in guide["citations"] if c.get("section")}), readers["builder"], readers["qa"])
+        if guide and len(readers) == 2 else None,
         "limits": list(LIMITS) + ([] if len(readers) == 2 else ["Only one reader has labelled the sample, and that reader wrote the method."]),
     }
     (args.out / "duty_pattern_test.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", "utf-8")

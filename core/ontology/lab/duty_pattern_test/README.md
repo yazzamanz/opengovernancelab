@@ -1,6 +1,6 @@
 # How the duty reader is judged
 
-The reader in `ogl_ontology.duties` marks sections of law whose words put a duty on a kommune. This folder holds the test of it: which sections were drawn, how a reader judges one, and what each reader answered. The questions and the draw were committed before any section was judged.
+The reader in `ogl_ontology.duties` marks sections of law whose words put a duty on a kommune. This folder holds the test of it: which sections were drawn, how a reader judges one, and what each reader answered. The questions and the draw of the three sampled groups were committed before any section was judged. The citations from the KOSTRA guide and the mark `gives_a_right_without_a_duty_in_words` were added in the same commit as the builder's answers.
 
 ## The draw
 

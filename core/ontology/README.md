@@ -265,27 +265,30 @@ It writes `kommune_duty_sections.jsonl` and a report. On the packs of December 2
 
 **A marked section is a candidate for an editor.** It is not a service and not a link. The reader looks for a kommune right beside a verb of duty and knows nothing more.
 
-**How good it is, measured before anyone builds on it.** The reader, the draw and the questions were committed first. Then 189 sections were judged.
+**How good it is, measured before anyone builds on it.** The reader was committed first, then the draw and the two questions. Then two readers judged 189 sections each: the builder session, which wrote the method, and the QA session, which did not see the builder's answers. The citations from the KOSTRA guide, and a mark for sections that give a right without a duty in words, were added together with the builder's answers and not before.
 
 ```
 python core/ontology/lab/run_duty_pattern_test.py count GRAPH.json --out /tmp/duty
 ```
 
-| Question | Answer (one reader, 19 December 2026) |
-|---|---|
-| Of marked sections, how many put a duty on a kommune? | 70 of 80 (0.88, range 0.79 to 0.93) |
-| Of marked sections, how many are a service to persons? | 24 of 80 (0.30). The rest are case handling (19), the kommune's own running (20) and other duties (7) |
-| Of unmarked sections with the letters `kommun`, how many put a duty on a kommune all the same? | 6 of 60 (0.10, range 0.05 to 0.20) |
-| So how much of the duty sections does the reader find? | About two thirds (0.64, range 0.47 to 0.79) |
-| Marked sections in Nynorsk that put a duty on a kommune | 45 of 48 (0.94). In Bokmål 38 of 45 (0.84) |
-| Of the sections the KOSTRA guide cites that put a duty on a kommune, how many are marked? | 3 of 5 |
+| Question (19 December 2026) | Builder | QA |
+|---|---|---|
+| Of marked sections, how many put a duty on a kommune? | 70 of 80 (0.88, range 0.79 to 0.93) | 71 of 80 (0.89, range 0.80 to 0.94) |
+| Of marked sections, how many are a service to persons? | 24 of 80 | 23 of 80 |
+| Of unmarked sections with the letters `kommun`, how many put a duty on a kommune all the same? | 6 of 60 | 5 of 60 |
+| Of the duty sections that name a kommune, how much does the reader mark? | 0.64 (range 0.47 to 0.79) | 0.69 (range 0.50 to 0.84) |
+| Marked sections in Nynorsk that put a duty on a kommune | 45 of 48 | 45 of 48 |
+| Marked sections in Bokmål that put a duty on a kommune | 38 of 45 | 39 of 45 |
+| Sections the KOSTRA guide cites that put a duty on a kommune, and how many are marked | 3 of 5 | 3 of 6 |
+
+The two readers agree on duty in 168 of the 170 drawn sections (kappa 0.98), and on duty and kind in 157. On the 19 guide sections they agree in 18. The range on how much the reader marks moves only with the unmarked sample of 60.
 
 **What this means for the list of services.** Two things, and both say the reader is a start and not enough.
 
-- Seven in ten marked sections are not a service. An editor still has to read each one.
+- Seven in ten marked sections are not a service, by either reader. An editor still has to read each one.
 - The sections behind some of the largest services are not marked at all. Sosialtjenesteloven § 18 says those who cannot provide for themselves "har krav på økonomisk stønad" and never names the kommune. The same holds for §§ 29 and 35. A reader for rights is needed beside this one, and it needs its own draw and count.
 
-The ways the reader misses a duty are listed in the contract. The one reader so far wrote the method. The QA session reads the same sections without seeing these answers, and the count then shows how often the two agree.
+The ways the reader misses a duty are listed in the contract. Both readers are AI sessions; no lawyer has judged a section. The readers differ most on what kind a duty is: 4 of their 11 differences are sections about teaching where the duty in words is to assess or decide. Which of the two decides the kind must be settled before kind is used to pick service candidates.
 
 ## `storting/` (issues #53 and #56)
 
