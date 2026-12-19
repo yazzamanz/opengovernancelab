@@ -48,17 +48,19 @@ def in_reference(text: str | None) -> dict[str, list[str]]:
 
     This is what the text says. Whether Stortinget has published such a document is not asked here.
     """
-    found: dict[str, list[str]] = {"law_decisions": [], "law_remarks": []}
+    found: dict[str, list[str]] = {"law_decisions": [], "law_remarks": [], "not_read": []}
     for match in _REFERENCE_RE.finditer(text or ""):
         start, end = int(match["start"]), int(match["end"])
         first, last = int(match["first"]), int(match["last"] or match["first"])
         if end != start + 1 or last < first or last - first > 200:
+            found["not_read"].append(match.group(0))  # years that are not one session, or a range that cannot be one
             continue
         prefix = _REFERENCE_PREFIX[match["kind"].lower().split(".")[0]]
         slot = found["law_remarks"] if prefix == "anmerk" else found["law_decisions"]
         for number in range(first, last + 1):
             slot.append(publication_id(f"{prefix}-{start}{str(end)[2:]}-{number:03d}"))
-    return {key: sorted(set(values)) for key, values in found.items()}
+    return {"law_decisions": sorted(set(found["law_decisions"])), "law_remarks": sorted(set(found["law_remarks"])),
+            "not_read": found["not_read"]}
 
 
 def _event_date(value: str | None) -> str | None:
@@ -100,6 +102,7 @@ def build_case(case: dict[str, Any], votes: list[dict[str, Any]], session: str, 
     named = in_reference(case.get("henvisning"))
     return {
         "type": "storting_law_case", "id": f"storting:case:{case['id']}", "source_id": case["id"], "session": session,
+        "case_type_code": case.get("type"), "case_type": api.CASE_TYPES.get(case.get("type")),
         "case_session": (case.get("sak_sesjon") or None), "case_number": case.get("sak_nummer"),
         "title": case.get("tittel"), "reference": case.get("henvisning"), "finished": case.get("ferdigbehandlet"),
         "short_decision": case.get("kortvedtak"),
@@ -109,6 +112,7 @@ def build_case(case: dict[str, Any], votes: list[dict[str, Any]], session: str, 
         "law_decision_ids": sorted({i for i in ids if i.split(":", 2)[2].startswith(LAW_DECISION_PREFIXES)}),
         "law_remark_ids": sorted({i for i in ids if i.split(":", 2)[2].startswith("anmerk-")}),
         "law_decision_ids_in_reference": named["law_decisions"], "law_remark_ids_in_reference": named["law_remarks"],
+        "reference_parts_not_read": named["not_read"],
         "events": events,
         "votes": [{
             "id": f"storting:vote:{vote['votering_id']}", "time": api.parse_date(vote.get("votering_tid")),
