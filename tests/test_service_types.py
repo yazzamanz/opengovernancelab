@@ -93,5 +93,6 @@ def test_review_sheet_says_what_is_not_found():
 def test_the_committed_draft_keeps_the_rules_and_holds_no_decision_yet():
     draft, reviews = load_draft(), load_reviews()
     check_draft(draft, reviews)
-    assert len(draft["service_types"]) == 45 and reviews["decisions"] == {}
+    assert len(draft["service_types"]) == 49 and reviews["decisions"] == {}
+    assert "not covered in full" in draft["coverage_note"]
     assert all(entry["rationale"][0].isupper() for entry in draft["service_types"])

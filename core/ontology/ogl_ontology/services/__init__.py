@@ -7,8 +7,8 @@ each section does, KOSTRA function codes, and a reason in words.
 **Every entry is a proposal.** The owner said: the builder drafts and proposes with a rationale. The owner
 also said that the field is not theirs to judge and that the release will have a screen for the review. So an
 entry is ``unreviewed`` until a person who knows the field, named by the owner, has decided on it and the
-decision stands in ``data/service_type_reviews.json`` with that person's name or role. No AI session adds a
-decision. Nothing here is a link a source states, and no entry may be shown as a fact before it is accepted.
+decision stands in ``data/service_type_reviews.json`` with who decided. A role is enough there; the file is
+public, and a reviewer's name is written only when that person has agreed. No AI session adds a decision. Nothing here is a link a source states, and no entry may be shown as a fact before it is accepted.
 
 What this module adds to the hand-written file is a check against the law graph, worked out and never typed:
 does each section exist and is it in force, and does the duty reader or the rights reader mark it.
@@ -142,7 +142,8 @@ def service_types(nodes: Iterable[Mapping[str, Any]], draft: Mapping[str, Any] |
         "with_kostra_functions": sum(bool(r["kostra_functions"]) for r in records),
         "matching_a_hand_written_service_area": sum(bool(r["service_area"]) for r in records),
         "with_an_open_point": sum(bool(r["open_point"]) for r in records),
-        "laws_gone_through": draft["laws_gone_through"], "laws_not_gone_through_nb": draft["laws_not_gone_through_nb"],
+        "laws_gone_through": draft["laws_gone_through"], "coverage_note": draft.get("coverage_note"),
+        "laws_not_gone_through_nb": draft["laws_not_gone_through_nb"],
         "left_out_on_purpose": draft["left_out_on_purpose"], "kostra_functions_note": draft["kostra_functions_note"],
         "what_an_entry_is": "A proposal by the builder session. Not reviewed unless review_status says so, and then by the person named in reviewed_by. No lawyer has read it.",
     }
@@ -171,5 +172,6 @@ def review_sheet(records: Iterable[Mapping[str, Any]], report: Mapping[str, Any]
             lines.append(f"- **Open point:** {record['open_point']}")
         lines.append("")
     lines += ["## What the draft covers", "", "Laws gone through: " + ", ".join(report["laws_gone_through"]) + ".", "",
+              report.get("coverage_note") or "", "",
               report["laws_not_gone_through_nb"], "", "Left out on purpose:", ""] + [f"- {item}" for item in report["left_out_on_purpose"]] + ["", report["kostra_functions_note"], ""]
     return "\n".join(lines)

@@ -55,7 +55,7 @@
    "id": "service_type:skolefritidsordning",
    "label_nb": "Skolefritidsordning (SFO)",
    "level": "kommune",
-   "recipients_nb": "Elever på 1. til 4. trinn, og elever med særlige behov på 1. til 7. trinn",
+   "recipients_nb": "Elever på 1. til 4. trinn, og elever med særlige behov på 1. til 7. trinn. Elever på 1. til 3. trinn har rett til 12 timer gratis per uke",
    "legal_basis": [
     {
      "ref": "LOV-2023-06-09-30 § 4-5",
@@ -66,8 +66,8 @@
     "215"
    ],
    "service_area": "service_area:skolefritidsordning",
-   "rationale": "Section 4-5 says the kommune must have the offer. It is an offer the kommune must make, not a right to a place.",
-   "open_point": null
+   "rationale": "Section 4-5 says the kommune must have the offer, and gives pupils on 1. to 3. trinn a right to 12 free hours a week. Beyond those hours it is an offer the kommune must make and may charge for, not a right to a place.",
+   "open_point": "One section holds both a duty and a right. The entry gives it the role duty, and the reason says the rest."
   },
   {
    "id": "service_type:leksehjelp",
@@ -334,7 +334,7 @@
    ],
    "service_area": null,
    "rationale": "Section 5-6 gives a right to an apprenticeship or another offer. Sections 7-7 and 7-8 say the fylkeskommune must find places and pay grants to the firms.",
-   "open_point": null
+   "open_point": "Section 7-8 is a grant to firms. Grants to private barnehager are left out of this list as money to firms. The grant to lærebedrifter is kept here because it is part of how the pupil's right to a læreplass in section 5-6 is met, not a service of its own. The owner or a reviewer may want the two handled the same way."
   },
   {
    "id": "service_type:oppfolgingstjenesten",
@@ -426,7 +426,7 @@
   {
    "id": "service_type:spesialpedagogisk-hjelp-foer-skolealder",
    "label_nb": "Spesialpedagogisk hjelp, tegnspråkopplæring og skyss for barn under opplæringspliktig alder",
-   "level": "kommune",
+   "level": "kommune og fylkeskommune",
    "recipients_nb": "Barn under opplæringspliktig alder med særlig behov",
    "legal_basis": [
     {
@@ -446,7 +446,7 @@
     "211"
    ],
    "service_area": null,
-   "rationale": "Three rights for the same group of children, whether or not they have a place in a barnehage.",
+   "rationale": "Three rights for the same group of children, whether or not they have a place in a barnehage. Section 31 says the kommune must meet the right for children who live there, and the fylkeskommune for children in a barnevernsinstitusjon and children who are patients in a health institution.",
    "open_point": null
   },
   {
@@ -630,6 +630,84 @@
    "open_point": "Avlastning is booked under more than one function. Only 258 is given."
   },
   {
+   "id": "service_type:habilitering-og-rehabilitering",
+   "label_nb": "Sosial, psykososial og medisinsk habilitering og rehabilitering",
+   "level": "kommune",
+   "recipients_nb": "Personer med behov for habilitering eller rehabilitering",
+   "legal_basis": [
+    {
+     "ref": "LOV-2011-06-24-30 § 3-2",
+     "role": "duty"
+    },
+    {
+     "ref": "LOV-1999-07-02-63 § 2-1",
+     "role": "right"
+    }
+   ],
+   "kostra_functions": [
+    "241"
+   ],
+   "service_area": null,
+   "rationale": "Section 3-2 first paragraph number 5 lists it among what the kommune must offer. Pasient- og brukerrettighetsloven section 2-1 gives the right to necessary help from the kommune.",
+   "open_point": null
+  },
+  {
+   "id": "service_type:stoettekontakt",
+   "label_nb": "Støttekontakt",
+   "level": "kommune",
+   "recipients_nb": "Personer som trenger hjelp til en meningsfull fritid og sosial kontakt",
+   "legal_basis": [
+    {
+     "ref": "LOV-2011-06-24-30 § 3-2",
+     "role": "duty"
+    },
+    {
+     "ref": "LOV-1999-07-02-63 § 2-1",
+     "role": "right"
+    }
+   ],
+   "kostra_functions": [
+    "234"
+   ],
+   "service_area": null,
+   "rationale": "Section 3-2 first paragraph number 6 letter b lists støttekontakt as part of personal assistance the kommune must offer.",
+   "open_point": "Who gets it is the builder's wording; the law names the service and not the group."
+  },
+  {
+   "id": "service_type:dagaktivitetstilbud-demens",
+   "label_nb": "Dagaktivitetstilbud til hjemmeboende personer med demens",
+   "level": "kommune",
+   "recipients_nb": "Hjemmeboende personer med demens",
+   "legal_basis": [
+    {
+     "ref": "LOV-2011-06-24-30 § 3-2",
+     "role": "duty"
+    }
+   ],
+   "kostra_functions": [
+    "234"
+   ],
+   "service_area": null,
+   "rationale": "Section 3-2 first paragraph number 7 says the kommune must offer it.",
+   "open_point": null
+  },
+  {
+   "id": "service_type:psykososial-beredskap-og-oppfoelging",
+   "label_nb": "Psykososial beredskap og oppfølging",
+   "level": "kommune",
+   "recipients_nb": "Personer rammet av ulykker og andre akutte situasjoner",
+   "legal_basis": [
+    {
+     "ref": "LOV-2011-06-24-30 § 3-2",
+     "role": "duty"
+    }
+   ],
+   "kostra_functions": [],
+   "service_area": null,
+   "rationale": "Section 3-2 first paragraph number 3 letter d lists it under help in accidents and other acute situations.",
+   "open_point": "KOSTRA function not worked out."
+  },
+  {
    "id": "service_type:individuell-plan-og-koordinator",
    "label_nb": "Individuell plan, koordinator og barnekoordinator",
    "level": "kommune",
@@ -688,7 +766,7 @@
    "id": "service_type:tannhelsetjeneste",
    "label_nb": "Den offentlige tannhelsetjenesten",
    "level": "fylkeskommune",
-   "recipients_nb": "Barn og ungdom, psykisk utviklingshemmede, eldre og langtidssyke i institusjon og hjemmesykepleie, og andre grupper fylkeskommunen har vedtatt",
+   "recipients_nb": "Barn og ungdom til og med det året de fyller 18; psykisk utviklingshemmede; grupper av eldre, langtidssyke og uføre i institusjon og hjemmesykepleie; unge voksne fra året de fyller 19 til og med året de fyller 28; personer som på grunn av rusmiddelavhengighet mottar personlig assistanse, avlastningstiltak for pårørende eller legemiddelassistert rehabilitering; innsatte i fengsler; og andre grupper fylkeskommunen har vedtatt å prioritere",
    "legal_basis": [
     {
      "ref": "LOV-1983-06-03-54 § 2-1",
@@ -708,7 +786,7 @@
     "665"
    ],
    "service_area": null,
-   "rationale": "Section 2-1 gives the right, section 1-1 puts the duty on the fylkeskommune and section 1-3 names the groups.",
+   "rationale": "Section 2-1 gives the right, section 1-1 puts the duty on the fylkeskommune and section 1-3 names the seven groups, letters a to g.",
    "open_point": null
   },
   {
@@ -1057,5 +1135,6 @@
    "rationale": "Section 9 says the kommune must have a fire service. Section 11 lists what the fire service must do, feiing and inspection of fireplaces among it.",
    "open_point": "A service to everyone, not to a named person."
   }
- ]
+ ],
+ "coverage_note": "A law that is gone through is not covered in full. The editor picked the services the queue and the law's own lists make plain, and has not checked that every service of each law has an entry. Known to be missing from helse- og omsorgstjenesteloven section 3-2: svangerskaps- og barselomsorgstjenester, medisinsk nødmeldetjeneste, and utredning, diagnostisering og behandling other than the fastlege."
 }
