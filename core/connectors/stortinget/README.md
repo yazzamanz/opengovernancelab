@@ -45,7 +45,7 @@ What the connector does to the answers:
 - **Turns the decision text into plain text**, one line per paragraph or table row.
 - **Reads chapter, post and amount out of budget decisions.** Only tables that follow "bevilges under" and have `Kap.`, `Post` and `Kroner` in the heading. The amount is the first `Kroner` column; the second is the chapter's sum. Other tables (authorisations, changes during the year) are counted and not read. A post row without an amount is left out and counted (`post_rows_without_amount`): four in the 2026 budget, all post 24 "Driftsresultat", where the parts are on the rows below.
 
-The run fails (`ok: false`, exit code 1) when there are no cases, when an id occurs twice, or when a code is not in the code lists (decision kinds seen so far: `ANMOD`, `BUDSJETT`, `ANNET`, `GRUNNLOV`). Exit code 2 means an answer could not be read and nothing was written.
+The run fails (`ok: false`, exit code 1) when there are no cases, when an id occurs twice, or when a code is not in the code lists (decision kinds seen so far: `ANMOD`, `BUDSJETT`, `ANNET`, `GRUNNLOV`, `RO`). Exit code 2 means an answer could not be read and nothing was written.
 
 ## Committee hearings (issue #74)
 
