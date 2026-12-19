@@ -4,7 +4,7 @@ Shared cross-layer ontology named in [`docs/contract/CONTRACT.md`](../../docs/co
 
 Both tracks own this folder. A change needs a review comment from each track.
 
-No SHACL shapes are here yet. The cross-layer link types in the contract (`HAR_LOVHJEMMEL` and the others) are proposed. Nothing in this folder emits them, and they do not change the law-graph schema.
+No SHACL shapes are here yet. Three cross-layer link types are emitted from this folder: `HAR_LOVHJEMMEL` (asserted), `DELER_LOVHJEMMEL` and `GJELDER_GRUPPE`. The others in the contract are proposed. None changes the law-graph schema.
 
 ## `ids/` (issue #4)
 
@@ -17,7 +17,7 @@ One place that builds and normalises the ids in section 2 of the contract, impor
 | `law_graph_id(lov_id, kind="lov")` | `law:2011-06-24-30`, `forskrift:2011-12-16-1256`, `law:1814-05-17-0` | A law Lovdata writes without a number gets `-0`, because that is the node id the law graph emits. Checked against every law in the pack. `law:` is what main emits. `forskrift:` is what PR #26 emits; the contract on main still says `law:` for both until that PR merges. |
 | `resolve_legal_ref(ref)` | `{eli, lov_id, section_number, granularity, status, …}` | Reads the reference only. It does not look the section up in the law graph. |
 | `service_id(uri, identifier, source=…, host_sources=…)` | `service:altinn:ssb-vedtak` | Same result as the public-service connector; a test holds the two together. |
-| `region_id(klass, code, valid_from)` | `region:131:0301@2024-01-01` | Proposed in issue #5. No emitter. |
+| `region_id(klass, code, valid_from)` | `region:131:0301@2026-01-01` | Proposed in issue #5. Written on kommune profiles (`groups/`). |
 | `budget_id(year, kapittel, post)` | `budget:state:2025:0571:60` | Proposed here. No emitter. |
 | `kostra_id(kind, code)` | `kostra:funksjon:202` | Proposed here. No emitter. |
 
@@ -56,4 +56,20 @@ python core/ontology/lab/run_asserted.py OUT/fdk_legal_links.jsonl gjeldende-lov
 python -m law_graph_agent.export_regulations --laws gjeldende-lover.tar.bz2 \
   --forskrifter gjeldende-sentrale-forskrifter.tar.bz2 --out-dir REG
 python core/ontology/lab/run_chain.py OUT/service_law_links_asserted.jsonl REG OUT
+```
+
+## `groups/` (issue #41)
+
+`ogl_ontology.groups` says who the users of a service area are in each kommune, today and as projected.
+
+- **Groups** are age bands in `groups/data/population_groups.csv`. Eight of them cover every age once; five more overlap them (6–9, 0–17, 0–20, 67+, 80+).
+- **`GJELDER_GRUPPE` links** come from `groups/data/service_areas.csv`: service area, group, the section that sets up the service and the section that states the age. They are curated by the Claude track and carry `link_class: curated`, `review_status: unreviewed`. A link whose `basis` is `not_age_limited` says the law sets no age and the group is a planning choice.
+- **Kommune profiles** count each group in the registered population and in the projection for 2030, 2040 and 2050 (main, low and high national growth), from the `ssb_pxweb` connector's records.
+
+A count is the number of residents in the age band. It is not the number of people who use the service; actual users (KOSTRA) are not in yet.
+
+```bash
+python -m ssb_pxweb population --out /tmp/ssb                 # live, about 14 MB
+python core/ontology/lab/run_kommune_groups.py --population /tmp/ssb/ssb_population_by_age.jsonl \
+    --laws-pack gjeldende-lover.tar.bz2 --out /tmp/ssb --show 0301
 ```

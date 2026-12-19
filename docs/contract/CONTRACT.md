@@ -3,10 +3,10 @@ title: Open Governance Lab shared data contract
 type: contract
 date: "2026-12-18"
 status: proposed
-source: "Issue #3 draft v0.1, reconciled on 18 Dec 2026 with main law_graph_agent and merged PR #21; sections 1-4 brought in line with main ea946c3 (PRs #32, #34, #35) in PR #38"
+source: "Issue #3 draft v0.1, reconciled on 18 Dec 2026 with main law_graph_agent and merged PR #21; sections 1-4 brought in line with main ea946c3 (PRs #32, #34, #35) in PR #38; SSB population, user groups and `GJELDER_GRUPPE` added for issue #41"
 related:
-  issues: [3]
-  prs: [21, 22, 26, 32, 34, 35, 38]
+  issues: [3, 41]
+  prs: [21, 22, 26, 32, 34, 35, 38, 42]
 sources:
   - id: issue-3
     url: https://github.com/yazzamanz/opengovernancelab/issues/3
@@ -103,13 +103,15 @@ Checked on 18 December 2026 against:
 | --- | --- | --- |
 | `core/agents/law_graph_agent/` | Builder track on main. Schema 1.3.0. Statutes and regulations, SHACL shapes (`shapes/law_graph.shacl.ttl`), `export_regulations.py`, and the store benchmark scripts under `benchmarks/`. No corpus benchmark results are committed (issue #37). | Emitted |
 | `core/connectors/public_services/` | Sources `fdk.py` and `ptv.py` inside one package. Not `core/connectors/fdk_services/`. | On main (merged PR #21) |
-| `core/connectors/altinn_resources/`, `dfo_statsregnskap/`, `ssb_pxweb/`, `ssb_klass/`, `stortinget/` | Not in the repository. | Provisional |
-| `core/ontology/` | Package `ogl_ontology` at `core/ontology/ogl_ontology/`: `ids` (id builders and the legal-reference resolver) and `links` (asserted service-to-law links, and the shared-basis join). Lab scripts in `core/ontology/lab/`. No SHACL shapes for cross-layer links and no `levels.ttl` yet. Changes need review from both tracks. | On main (PRs #32, #35); join added by PR #38 |
+| `core/connectors/ssb_pxweb/` | Package `ssb_pxweb`: population by kommune and one-year age from SSB tables 07459 (registered) and 14746 (projected), and the kommune list from Klass 131. It is not a table catalogue (issue #15) and not a region history (issue #5). | Added for issue #41 |
+| `core/connectors/altinn_resources/`, `dfo_statsregnskap/`, `ssb_klass/`, `stortinget/` | Not in the repository. | Provisional |
+| `core/ontology/` | Package `ogl_ontology` at `core/ontology/ogl_ontology/`: `ids` (id builders and the legal-reference resolver) and `links` (asserted service-to-law links, and the shared-basis join) and `groups` (user groups, `GJELDER_GRUPPE` links, kommune profiles; issue #41). Lab scripts in `core/ontology/lab/`. No SHACL shapes for cross-layer links and no `levels.ttl` yet. Changes need review from both tracks. | On main (PRs #32, #35); join added by PR #38 |
 | `data/raw/<source>/<YYYY-MM-DD>/` | Not the path PR #21 uses. Raw downloads are not committed. | Provisional |
 | `data/derived/services/` | The connector writes `{prefix}_services.jsonl`, `{prefix}_legal_links.jsonl`, `{prefix}_services.ttl`, and `{prefix}_services.manifest.json`. The committed manifest is `fdk_services.manifest.json`. The generated JSONL and N-Triples are not in git. The lab scripts write `service_law_links_asserted.jsonl` and `service_regulation_context.jsonl` to a folder the caller names; neither is committed. | On main (merged PR #21) |
 | `data/manifests/<source>.json` | Not created. Checksums live in the derived-services manifest. | Draft path, unused |
-| `data/curated/` | Not in the repository. | Provisional |
-| `data/derived/<layer>/` for budget, KOSTRA, SSB | No connector emits these. | Provisional |
+| `data/curated/` | Not in the repository. The curated user groups and service areas ship inside the package, at `core/ontology/ogl_ontology/groups/data/`. | Provisional |
+| `data/derived/ssb/` | `python -m ssb_pxweb population --out …` writes `ssb_population_by_age.jsonl` (about 14 MB, not committed) and `ssb_population.manifest.json`. The lab script writes `group_links.jsonl` and `kommune_user_groups.jsonl` to a folder the caller names. Nothing is committed yet. | Added for issue #41 |
+| `data/derived/<layer>/` for budget, KOSTRA | No connector emits these. | Provisional |
 | `docs/contract/` | This file. Issues stay on GitHub. | On main |
 | `docs/notes/project-knowledge-base.md` | Reference notes from PR #24. Not a second contract. | On main; not edited here |
 
@@ -137,8 +139,13 @@ Rows marked **emitted** were read from the code named in the source column. Rows
 | Resolved service-to-law link | **Emitted.** `link:` plus the first 20 hex characters of sha256(`HAR_LOVHJEMMEL`, newline, source link id). One per `service_legal_link`. | main `ogl_ontology.links.asserted.link_id` | `link:` + 20 hex digits |
 | Shared-basis context record | **Emitted by PR #38.** `link:` plus the first 20 hex characters of sha256(`DELER_LOVHJEMMEL`, newline, resolved link id, newline, regulation id). It shares the `link:` prefix with the two rows above; the `type` field tells them apart. | `ogl_ontology.links.chain.context_id` | `link:` + 20 hex digits |
 | Organisation | **Emitted as a field on the service, not as its own node.** `competent_authority[].uri` is the source URI. `id` is the 9-digit orgnr when the URI matches `/organizations/(\d{9})$`, with `id_scheme: no-orgnr`. | PR #21 `fdk.py`, test fixture | `974760673`, `https://organization-catalogue.fellesdatakatalog.digdir.no/organizations/974760673` |
-| State budget line, KOSTRA concept, region | **Provisional. Builders on main, no emitter.** `ogl_ontology.ids` has `budget_id` (`budget:state:{year}:{kapittel}[:{post}]`), `kostra_id` (`kostra:{funksjon\|art}:{code}`) and `region_id` (`region:{klass}:{code}@{valid_from}`, from issue #5). No connector writes these ids. The budget and KOSTRA forms are a proposal awaiting the owner. | main `ogl_ontology.ids.builders` | `budget:state:2025:0571:60`, `kostra:funksjon:202`, `region:131:0301@2024-01-01` |
-| Budget hierarchy, KOSTRA line, SSB table / variable / value, cross-layer `link:{type}:{from}:{to}` | No builder and no emitter. | Draft only | Provisional. Do not treat the draft examples as output. |
+| State budget line, KOSTRA concept, region | **Provisional. Builders on main; `region_id` is written on kommune profiles (issue #41), the others have no emitter.** `ogl_ontology.ids` has `budget_id` (`budget:state:{year}:{kapittel}[:{post}]`), `kostra_id` (`kostra:{funksjon\|art}:{code}`) and `region_id` (`region:{klass}:{code}@{valid_from}`, from issue #5). No connector writes these ids. The budget and KOSTRA forms are a proposal awaiting the owner. | main `ogl_ontology.ids.builders` | `budget:state:2025:0571:60`, `kostra:funksjon:202`, `region:131:0301@2024-01-01` |
+| SSB population record | **Emitted for issue #41. Provisional form.** `ssb:table:{table}:{contents code}:{kommune code}`, one record per kommune and series. The table itself is `ssb:table:{table}`. | `ssb_pxweb.population` | `ssb:table:14746:Personer:0301` |
+| User group | **Emitted for issue #41. Provisional form.** `group:age:{from}-{to}`, `group:age:{from}+` with no upper limit, `group:age:{n}` for one year. Defined in `population_groups.csv`. | `ogl_ontology.groups` | `group:age:1-5`, `group:age:80+` |
+| Service area | **Emitted for issue #41. Provisional, until issue #9 defines municipal service types.** `service_area:{slug}`, written by hand in `service_areas.csv`, never derived from a title. | `ogl_ontology.groups` | `service_area:barnehage` |
+| Group link | **Emitted for issue #41.** `link:` plus the first 20 hex characters of sha256(`GJELDER_GRUPPE`, newline, service area id, newline, group id). | `ogl_ontology.groups.link_id` | `link:` + 20 hex digits |
+| Kommune profile | **Emitted for issue #41. Provisional.** `profile:{kommune code}`. The record also carries `region_id`. | `ogl_ontology.groups` | `profile:0301` |
+| Budget hierarchy, KOSTRA line, SSB variable / value, cross-layer `link:{type}:{from}:{to}` | No builder and no emitter. | Draft only | Provisional. Do not treat the draft examples as output. |
 
 **ELI on the law graph.** main normalises any header ELI to `https://lovdata.no/eli/…`. The HOL fixture header is `/eli/lov/2011/06/24/30`; the node `eli` is `https://lovdata.no/eli/lov/2011/06/24/30`. `validate.py` rejects a relative ELI. Consumers of main read the canonical form only. The same holds for forskrift (`https://lovdata.no/eli/forskrift/…`), and the SHACL shapes reject a relative or dokument-URL ELI.
 
@@ -183,14 +190,15 @@ Vedlegg A of the proposal defines the legal relations the law graph already emit
 
 A forskrift node is an allowed endpoint of the same relations. A regulation's `basedOn` header becomes `HJEMLER` edges from the forskrift to the law, section or reference it names.
 
-Cross-layer types. Two are emitted, both by `ogl_ontology.links`; neither changes the law-graph schema.
+Cross-layer types. Three are emitted, by `ogl_ontology.links` and `ogl_ontology.groups`; none changes the law-graph schema.
 
 | Type | Status | Emitter |
 | --- | --- | --- |
 | `HAR_LOVHJEMMEL`, `link_class: asserted` | **Emitted on main.** A service rests on a law, section or regulation, as the catalogue states it. | `ogl_ontology.links.asserted` (PR #35) |
 | `HAR_LOVHJEMMEL`, suggested | Not emitted. Would carry `method`, `confidence`, `evidence`, `review_status` (issue #8). | None |
 | `DELER_LOVHJEMMEL`, `link_class: context` | **Emitted by PR #38. Name confirmed by the owner on 2026-12-19.** A service and a regulation name the same law. | `ogl_ontology.links.chain` |
-| `FINANSIERES_AV`, `OVERFOERES_TIL`, `MAALES_AV`, `GJELDER_GRUPPE`, `I_REGION`, `TILHOERER_NIVAA` | Proposed. Not emitted. | None |
+| `GJELDER_GRUPPE`, `link_class: curated` | **Emitted for issue #41.** A user group is the user base of a service area. Curated by the Claude track, not reviewed. | `ogl_ontology.groups` |
+| `FINANSIERES_AV`, `OVERFOERES_TIL`, `MAALES_AV`, `I_REGION`, `TILHOERER_NIVAA` | Proposed. Not emitted. | None |
 
 **`HAR_LOVHJEMMEL`, asserted.** One record per `service_legal_link`, in input order. No input link is edited or dropped.
 
@@ -220,6 +228,19 @@ A section id in `to` is looked up in the law graph by law and section number. It
 - **Join key.** The law id and section number each source wrote, read with `ogl_ontology.ids` from the service link's `target_url` and the edge's `href`. Nothing is matched on titles or text. Regulation-to-regulation `basedOn` edges are not followed.
 - **Id.** `link:` plus 20 hex characters (section 2). It shares the `link:` prefix with service legal links and asserted links; read `type` to tell them apart.
 - **Fields.** `id`, `type`, `link_class` (`context`), `method` (`shared_legal_basis`), `confidence` and `review_status` (null), `match`, `service_id`, `service_uri`, `service_link_id`, `service_target`, `service_target_status`, `law`, `lov_id`, `section_number`, `regulation_id`, `regulation_eli`, `regulation_title`, `regulation_in_pack`, `based_on_edges`.
+
+**`GJELDER_GRUPPE`.** The name is from the draft contract. The record form is the Claude track's proposal for issue #41 and awaits the owner.
+
+- **Meaning.** The residents in an age band are the user base of a service area. Seven service areas and eight links are curated so far.
+- **`link_class: curated` is a third class.** The link is not stated by a source, so it is not `asserted`. It is not produced by a scoring method, so it is not `suggested` and `confidence` is null. A person wrote it down and pointed at the rule. `review_status` is `unreviewed` until the owner or a domain reviewer accepts it. It is never presented as a fact from a source.
+- **`basis`.** `age_in_law`: a law or regulation states the age. `age_from_grade`: the law states school grades and the ages are the normal ages for those grades. `not_age_limited`: the law sets no age and the group is a planning choice (health and care services, 67+ and 80+).
+- **`legal_basis` and `age_rule_source`.** The section that sets up the service, and the section that states the age (null when `basis` is `not_age_limited`). Each has `ref` as written, `document`, `eli`, `section_number`, `section` and `status`. A law section is looked up in the law graph, never built. A regulation gets `status: regulation_not_checked_against_pack`; a test checks it against the pinned regulations pack.
+- **Fields.** `id`, `type`, `link_class` (`curated`), `method` (`curated_age_rule`), `confidence` (null), `review_status` (`unreviewed`), `from` (service area id), `service_area_label`, `level` (`kommune` or `fylkeskommune`), `to` (group id), `basis`, `legal_basis`, `age_rule_source`, `evidence`.
+- **Not linked to catalogue services.** None of the 1,610 services in Felles datakatalog states an audience, and none has an asserted legal link to the five laws the service areas rest on. The service area stands in for municipal services until issues #7 and #9 bring them in.
+
+**`population_by_age`.** What `ssb_pxweb` emits: SSB's figures, unchanged. One record per kommune and series. Fields: `id`, `type`, `table`, `table_updated`, `contents_code`, `series` (`registered` or `projected`), `alternative` and `alternative_label` (null for registered; `MMMM`, `LLML`, `HHMH` by default), `region_klass`, `region_code`, `region_name`, `region_valid_from`, `age_codes`, `years` (year to a list of persons, one per age code), `provenance`. Age is age on 1 January. Klass starts a new period when a kommune changes name, so `region_valid_from` is the start of the current name.
+
+**`kommune_user_groups`.** One record per kommune, built by `ogl_ontology.groups` from the records above and the links. Fields: `id`, `type`, `region_id`, `region_code`, `region_name`, `registered_year`, `registered_total`, `counts_are` (`residents_in_age_band`), `sources`, and `groups`: `group_id`, `label`, `partition`, `registered`, `projected` (alternative to year to persons, for 2030, 2040 and 2050), `change_pct` (main alternative against registered), `service_areas`. A count is the number of residents in the age band. It is not the number of people who use the service.
 
 **`service_legal_link`.** What the connector (PR #21) emits for legal links the catalogue states. `HAR_LOVHJEMMEL` records are derived from these:
 
