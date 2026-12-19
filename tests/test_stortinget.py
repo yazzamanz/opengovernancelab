@@ -111,6 +111,16 @@ def test_an_unknown_code_is_kept_as_a_number_and_fails_the_run(tmp_path):
 
     manifest = run(tmp_path, SESSION, get=get, retrieved_at="2026-12-19T00:00:00Z")
     assert manifest["ok"] is False and manifest["failures"] == ["unknown_case_code"]
+    assert manifest["unknown_case_codes"] == {"case_type:7": 1} and manifest["unknown_decision_kinds"] == {}
+
+
+def test_values_of_older_sessions_have_names():
+    """Issue #102: case status 6 and decision kind RO are in the sessions from 2013-2014 to 2024-2025."""
+    from stortinget.api import CASE_STATUSES
+    from stortinget.records import DECISION_KINDS
+
+    assert CASE_STATUSES[6] == "bortfalt" and DECISION_KINDS["RO"] == "henstilling"
+    assert DECISION_KINDS["ANMOD"] == "request_to_government"      # a henstilling is not counted as a request to the government
 
 
 def test_only_tables_after_bevilges_under_are_read_and_the_first_kroner_column_is_the_amount():
