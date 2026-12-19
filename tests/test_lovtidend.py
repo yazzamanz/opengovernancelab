@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import io
 import json
+import re
 import tarfile
 
 import pytest
@@ -83,6 +84,8 @@ def test_two_law_decisions_on_one_law_are_both_kept():
 def test_what_the_reader_does_not_know_is_kept_as_text_and_nothing_is_made_of_it():
     read = origin.read("Prop. 1 LS (2021–2022) kapittel 10, Innst. 4 L (2021–2022), Lovvedtak 12 (2021–2022). Fremja av Finansdepartementet.")
     assert read["not_read"] == ["kapittel 10"] and len(read["citations"]) == 3 and read["proposed_by"] == "Finansdepartementet"
+    ending = origin.read("Prop. 1 L (2020–2021), Innst. 2 L (2020–2021), Lovvedtak 3 (2020–2021). Fremmet av Justis- og beredskapsdepartementet")
+    assert ending["proposed_by"] == "Justis- og beredskapsdepartementet"  # the line ends without a full stop
     odd = origin.read("Lovvedtak 12 (2021–2025).")  # the years are not one session
     assert odd["law_decisions"][0]["stortinget_publication_id"] is None and odd["not_read"] == ["Lovvedtak 12 (2021–2025)"]
     assert origin.read("Kunngjort uten henvisning.")["law_decisions"] == []
@@ -142,6 +145,11 @@ def test_a_pack_gives_one_record_per_law_file_and_one_link_per_law_decision(tmp_
         ("law:2022-10-21-85", "storting:publication:vedtak-202223-001", "asserted", "lovdata", None),
         ("law:2026-06-19-58", "storting:publication:vedtak-202526-072", "asserted", "lovdata", None)]
     assert links[2]["evidence"] == NEW
+    # the contract's rules for links: the kind in `type`, a hashed id, and the method of an asserted link
+    assert {l["type"] for l in links} == {"HAR_LOVVEDTAK"} and {l["method"] for l in links} == {"source_asserted"}
+    assert all(re.fullmatch(r"link:[0-9a-f]{20}", l["id"]) for l in links) and len({l["id"] for l in links}) == 3
+    assert links[2]["id"] == records.link_id("law:2026-06-19-58", "storting:publication:vedtak-202526-072")
+    assert all("relation" not in l for l in links)
     assert manifest["ok"] and manifest["laws"] == 3 and manifest["law_decision_links"] == 3
     assert manifest["packs"][0]["law_files"] == 3 and manifest["packs"][0]["newest_law_file"] == "2026-06-09T10:13:20Z"
     assert manifest["law_files_whose_header_id_says_regulation"] == ["law_origin:2022-10-21-85"]

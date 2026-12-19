@@ -25,6 +25,15 @@ _LAW_REF_RE = re.compile(r"(?<![\w/])lov/(\d{4}-\d{2}-\d{2})(?:-(\d+))?(?!\d)") 
 _TAG_RE = re.compile(r"<[^>]+>")
 
 
+LINK_TYPE = "HAR_LOVVEDTAK"  # the law has this law decision: what Lovdata's line states
+
+
+def link_id(law: str, publication: str) -> str:
+    """``link:`` plus 20 hex characters of sha256(link type, law, publication), as the contract's other links."""
+    digest = hashlib.sha256(f"{LINK_TYPE}\n{law}\n{publication}".encode()).hexdigest()
+    return f"link:{digest[:20]}"
+
+
 class PackError(RuntimeError):
     pass
 
@@ -103,11 +112,11 @@ def links(records: list[dict[str, Any]]) -> list[dict[str, Any]]:
                 continue
             target = f"storting:publication:{decision['stortinget_publication_id']}"
             out.append({
-                "type": "law_decision_link", "id": f"link:{record['law']}:{decision['stortinget_publication_id']}",
-                "link_class": "asserted", "asserted_by": "lovdata", "from": record["law"], "to": target,
-                "relation": "ADOPTED_AS", "decision_kind": decision["kind"], "number": decision["number"],
+                "type": LINK_TYPE, "id": link_id(record["law"], target),
+                "link_class": "asserted", "method": "source_asserted", "asserted_by": "lovdata",
+                "from": record["law"], "to": target, "decision_kind": decision["kind"], "number": decision["number"],
                 "session": decision["session"], "session_inherited": decision["session_inherited"],
-                "evidence": record["origin_text"], "method": None, "confidence": None, "review_status": None,
+                "evidence": record["origin_text"], "confidence": None, "review_status": None,
                 "provenance": record["provenance"],
             })
     return out
