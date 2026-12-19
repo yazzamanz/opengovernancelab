@@ -87,6 +87,7 @@ def law_chain(links: Iterable[Mapping[str, Any]], law_cases: Iterable[Mapping[st
             "status": "one_case" if len(cases) == 1 else "no_case_found" if not cases else "more_than_one_case",
             "evidence": link["evidence"],
         })
+    with_law = {r["law_decision"] for r in rows}
     by_status = Counter(r["status"] for r in rows)
     with_case = [r for r in rows if r["cases"]]
     return {
@@ -95,6 +96,9 @@ def law_chain(links: Iterable[Mapping[str, Any]], law_cases: Iterable[Mapping[st
         "summary": {
             "links_in_the_sessions_read": len(rows), "links_from_other_sessions": outside,
             "laws": len({r["law"] for r in rows}), "by_status": dict(sorted(by_status.items())),
+            # Stortinget lists the decision and no law in the Lovtidend packs names it. The packs may be older than
+            # the list, or the law may not be announced yet; the view does not say which.
+            "law_decisions_in_stortingets_list_that_no_law_names": sorted(listed - with_law),
             "law_decision_in_stortingets_list": dict(sorted(Counter(str(r["in_stortingets_list"]) for r in rows).items())),
             "cases_with_a_proposition": sum(bool(c["proposition_ids"]) for r in with_case for c in r["cases"]),
             "cases_with_votes": sum(c["votes"] > 0 for r in with_case for c in r["cases"]),

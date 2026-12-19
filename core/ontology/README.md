@@ -158,6 +158,31 @@ python -m ogl_ontology.lawgraph GRAPH.json kinds                         # what 
 
 The folder is Lovdata's own, from the document's `dokid`. The kind of act is read from how the title starts, because Lovdata gives no flag for it; an amendment act titled another way is counted as a law in its own right. For forvaltningsloven, 809 other documents refer to it: 231 laws in their own right, 7 amendment or repeal acts, 510 regulations, 47 delegations, 12 instructions and 2 Storting resolutions.
 
+## `lawchain/` (issues #70 and #71)
+
+`ogl_ontology.lawchain` takes a law to the Stortinget case it came from. It puts two statements together and infers nothing: Lovdata names the law decision of a law (`HAR_LOVVEDTAK` links from the `lovtidend` connector), and Stortinget names the law decision of a case (`storting_law_case` from the `stortinget` connector).
+
+```bash
+python -m lovtidend origin --pack lovtidend-avd1-2001-2025.tar.bz2 --pack lovtidend-avd1-2026.tar.bz2 --out /tmp/lt
+python -m stortinget law-cases 2025-2026 --out /tmp/st
+python core/ontology/lab/run_law_chain.py --lovtidend /tmp/lt --stortinget /tmp/st --session 2025-2026 --out /tmp/st
+```
+
+On 19 December 2026, with sessions 2025-2026 and 2026-2027 read from Stortinget:
+
+- 110 laws have a law decision from those two sessions. All 110 meet exactly one case, and all 110 decisions are in Stortinget's own list.
+- 106 of the cases have a proposition from the government; the other 4 have none. All 110 have votes.
+- Stortinget lists 17 law decisions from 2026-2027 that no law in the packs names. The packs may be older than the list, or the law may not be announced yet; the view does not say which.
+- The other 2,997 links are from sessions that were not read from Stortinget. Nothing is said about them.
+
+Each row has the law, the law decision, the case with its title, documents, proposition id and number of votes, and which of Stortinget's two places named the decision (`named_in`).
+
+Limits:
+
+- **Dates are set side by side and not explained.** Stortinget does not document its event codes. The event coded `LOVVEDT` carries the date in the law's id in 95 of the 95 cases where it has a date, and the view reports that count; it does not say what the event is.
+- **Before October 2009 the join gives no case.** QA's baseline found that for 2001–2009 Stortinget's case reference never names the Besl. O., so those laws reach a law decision and no case this way. Those sessions were not read here.
+- **A law decision can be named by more than one case** (`more_than_one_case`), and a law can have more than one decision. Neither is resolved.
+
 ## `storting/` (issues #53 and #56)
 
 `ogl_ontology.storting` sets the cases and decisions from the `stortinget` connector against the law graph and the state budget.

@@ -201,6 +201,9 @@ def test_a_law_meets_its_case_through_the_law_decision_both_sources_name(tmp_pat
     summary = view["summary"]
     assert summary["links_in_the_sessions_read"] == 3 and summary["links_from_other_sessions"] == 1
     assert summary["by_status"] == {"no_case_found": 2, "one_case": 1}
+    assert summary["law_decisions_in_stortingets_list_that_no_law_names"] == []
+    fewer = law_chain(links[:1], cases, publications)["summary"]
+    assert fewer["law_decisions_in_stortingets_list_that_no_law_names"] == ["storting:publication:vedtak-202526-099"]
     assert summary["event_codes_on_the_laws_date"] == {"LOVIKRAFT": {"cases": 1, "of_cases_with_that_event_dated": 1},
                                                        "LOVVEDT": {"cases": 1, "of_cases_with_that_event_dated": 1}}
     assert "do not say what the event is" in summary["event_codes_note"]

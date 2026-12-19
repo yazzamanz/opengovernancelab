@@ -15,6 +15,28 @@ It writes `stortinget_cases_{session}.jsonl`, `stortinget_decisions_{session}.js
 
 Two calls per session. The service allows 100 calls a minute.
 
+## Law cases in full (issue #71)
+
+```bash
+python -m stortinget law-cases 2025-2026 --out data/derived/stortinget
+```
+
+The list of cases leaves out most of what a law case holds. This command asks for every law case of the session one by one (`sak?sakid=`), for its votes (`voteringer?sakid=`), and for the session's lists of law decisions and law remarks (`publikasjoner?publikasjontype=`). That is two calls per law case plus three, with 0.7 seconds between calls: 211 calls and about four minutes for 2025-2026. The manifest says how many calls were made.
+
+It writes `stortinget_law_cases_{session}.jsonl`, `stortinget_publications_{session}.jsonl` and `stortinget_law_cases_{session}.manifest.json`.
+
+What a `storting_law_case` holds:
+
+- **`publications`**: every document Stortinget lists for the case, with Stortinget's own id (`storting:publication:inns-202526-372l`, `…:vedtak-202526-072`), the number Stortinget gives its kind (`type_code`) and the name the XML answer gives that number (`type_name`: `regjering`, `dok8`, `innstilling`, `lovvedtak`, `lovanmerkning`, `referat`). A number without a name fails the run.
+- **`proposition_ids`**: the proposition has no id at Stortinget. Its address is the government's resolver, and the id is taken from it: `regjeringen:document:PRP202520260042000DDDEPIS`. It is never read from the link text. A case without a proposition has none.
+- **`law_decision_ids`** and **`law_remark_ids`**: the law decisions and law remarks in that list. **`law_decision_ids_in_reference`** and **`law_remark_ids_in_reference`**: the ones the case's reference text names, where "Lovvedtak 91-96 (2024-2025)" gives six ids. The two are kept apart: a document named in the text is not thereby published.
+- **`events`**: the dated events of the handling, in Stortinget's order, each with its code (`FREMMET`, `BEH1LOV`, `LOVVEDT`, …) and the name of the step it belongs to. **Stortinget does not document the codes. They are kept as given and no meaning is added.** Stortinget writes year 1 for an event without a date; those have `date: null`.
+- **`votes`**: id, time, topic, whether it was adopted, and the counts for, against and absent. Who voted what is not stored, and no person is.
+
+The manifest sets the session's list of law decisions against the cases: for 2025-2026, 96 law decisions are listed and the 104 law cases refer to all 96.
+
+Not claimed: that votes are complete before session 2011-2012, when Stortinget's vote data starts.
+
 What the connector does to the answers:
 
 - **Builds ids from Stortinget's own numbers**: `storting:case:{id}` and `storting:decision:{id}`.
@@ -30,7 +52,7 @@ What the source does not hold:
 - **One list of cases across sessions.** A case carried over to the next session is in both sessions' answers with the same id: 133 of the cases in 2025-2026 and 2026-2027. Whoever reads two sessions together must count a case once; `ogl_ontology.storting` does.
 - **Laws passed.** The decision list has requests, budget decisions, general decisions and constitutional decisions. A law case is followed through its case record and status.
 
-Not read yet: votes per party and representative, questions, hearings.
+Not read yet: votes per party and representative, questions, hearings. For law cases, vote counts are read (above).
 
 It links nothing. The laws a request names, and the check of budget amounts against DFØ, are in [`ogl_ontology.storting`](../../ontology/README.md).
 
