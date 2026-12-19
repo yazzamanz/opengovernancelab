@@ -59,17 +59,29 @@ def _normalize_lov_id(date_nr: str) -> str:
     return date_nr
 
 
-def _eli_for_href(kind: str, lov_id: str, section: str | None = None) -> str | None:
+def _eli_for_href(kind: str, lov_id: str) -> str | None:
+    """The document's ELI by rule: ``…/eli/{lov|forskrift}/YYYY/MM/DD/NN``.
+
+    The number is written with at least two digits, as Lovdata writes it (``/03``); a document with no number
+    gets ``/0``. A section is never part of the ELI: it stands in ``section``.
+    """
     parts = lov_id.split("-")
     if len(parts) < 3:
         return None
     y, m, d = parts[0], parts[1], parts[2]
     n = int(parts[3]) if len(parts) > 3 else 0
     segment = "forskrift" if kind == "forskrift" else "lov"
-    base = f"https://lovdata.no/eli/{segment}/{y}/{m}/{d}/{n}"
-    if section:
-        return f"{base}/§/{section}"
-    return base
+    return f"https://lovdata.no/eli/{segment}/{y}/{m}/{d}/{str(n).zfill(2) if n else '0'}"
+
+
+_TRAILING_PUNCTUATION = ".,;:"
+
+
+def _clean_section(section: str | None) -> str | None:
+    """The section number without punctuation that only ends the sentence it stood in: ``4.`` is section 4."""
+    if section is None:
+        return None
+    return section.rstrip(_TRAILING_PUNCTUATION) or None
 
 
 def _parse_href(href: str) -> tuple[str | None, str | None, str | None]:
@@ -78,7 +90,7 @@ def _parse_href(href: str) -> tuple[str | None, str | None, str | None]:
         return None, None, None
     kind = match.group(1).lower()
     lov_id = _normalize_lov_id(match.group(2))
-    section = match.group(3)
+    section = _clean_section(match.group(3))
     return kind, lov_id, section
 
 
@@ -134,15 +146,23 @@ def classify_based_on(
     law_lov_ids: set[str],
     section_index: dict[tuple[str, str], str],
     doc_id_by_key: dict[str, str],
+    eli_by_doc_id: dict[str, str] | None = None,
 ) -> dict[str, Any]:
-    """Structure-only resolution. Never emits ``repealed``."""
+    """Structure-only resolution. Never emits ``repealed``.
+
+    ``target_eli`` is the ELI of the document the href names: the one the pack states when the document is in a
+    pack (``target_eli_source: pack``), otherwise built by rule (``rule``).
+    """
     kind, lov_id, section = _parse_href(href)
+    document = doc_id_by_key.get(f"{'forskrift' if kind == 'forskrift' else 'law'}:{lov_id}") if kind and lov_id else None
+    stated = (eli_by_doc_id or {}).get(document) if document else None
     record: dict[str, Any] = {
         "href": href,
         "section": section,
         "target_law_id": lov_id,
         "target_kind": kind,
-        "target_eli": _eli_for_href(kind, lov_id, section) if kind and lov_id else None,
+        "target_eli": stated or (_eli_for_href(kind, lov_id) if kind and lov_id else None),
+        "target_eli_source": "pack" if stated else ("rule" if kind and lov_id else None),
         "resolved_node_id": None,
         "resolution_status": "unparsable",
     }
@@ -180,7 +200,7 @@ def export_regulations(
 ) -> dict[str, Any]:
     laws_sha = laws_sha256 or _sha256_file(laws_pack)
     forskrift_sha = forskrift_sha256 or _sha256_file(forskrift_pack)
-    doc_id_by_key, law_lov_ids, _eli = _build_indexes(laws_pack, forskrift_pack)
+    doc_id_by_key, law_lov_ids, eli_by_doc_id = _build_indexes(laws_pack, forskrift_pack)
     section_index = _section_index_from_laws(laws_pack)
 
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -236,6 +256,7 @@ def export_regulations(
                     law_lov_ids=law_lov_ids,
                     section_index=section_index,
                     doc_id_by_key=doc_id_by_key,
+                    eli_by_doc_id=eli_by_doc_id,
                 )
                 # Prefer live graph target when the edge already points at a real node.
                 if target.get("type") != "reference":
@@ -247,7 +268,7 @@ def export_regulations(
                     else:
                         classified["resolution_status"] = "resolved_law"
                     if target.get("eli"):
-                        classified["target_eli"] = target["eli"]
+                        classified["target_eli"], classified["target_eli_source"] = target["eli"], "pack"
                 edge_record = {
                     "from_id": doc["id"],
                     "from_eli": doc.get("eli"),
@@ -255,6 +276,7 @@ def export_regulations(
                     "href": classified["href"],
                     "section": classified["section"] or target.get("target_section") or target.get("number"),
                     "target_eli": classified["target_eli"],
+                    "target_eli_source": classified["target_eli_source"],
                     "resolved_node_id": classified["resolved_node_id"],
                     "resolution_status": classified["resolution_status"],
                     "evidence": "metadata basedOn",
