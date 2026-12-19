@@ -273,14 +273,21 @@ def result_target(href: str) -> dict[str, Any]:
     return {"kind": "other", "id": None, "proposition": None}
 
 
-def consultation_result_links(pages: Iterable[Mapping[str, Any]]) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+def consultation_result_links(pages: Iterable[Mapping[str, Any]],
+                              documents: Iterable[str] | None = None) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     """One link per document a consultation page links to under "Høringsresultat".
 
     The ministry states the link on the consultation's own page. Nothing is matched on titles, dates or names.
     A consultation whose page states no result has no link; that says what the page shows, not what became of
     the consultation. The other direction, a proposition's page that names its consultation, is not read.
+
+    ``documents`` are the ids of the laws and regulations in the law graph. When they are given, a link to a law
+    or a regulation says in ``target_in_graph`` whether that document is there (a regulation of a municipality,
+    or one since repealed, is not). Without them, and for a page on regjeringen.no, the field is null.
     """
     import hashlib
+
+    known = set(documents) if documents is not None else None
 
     links: dict[str, dict[str, Any]] = {}
     other, pages_read, with_section, with_link = [], 0, 0, 0
@@ -298,6 +305,7 @@ def consultation_result_links(pages: Iterable[Mapping[str, Any]]) -> tuple[list[
             links.setdefault(identity, {
                 "type": RESULT_LINK_TYPE, "id": identity, "link_class": "asserted", "method": "source_asserted",
                 "asserted_by": "regjeringen", "from": page["id"], "to": target["id"], "target_kind": target["kind"],
+                "target_in_graph": (target["id"] in known) if known is not None and target["kind"] in ("law", "regulation") else None,
                 "proposition_in_the_address": target["proposition"], "direction": "consultation_page_to_result",
                 "stated_on": page["url"], "href": stated["href"], "text_as_written": stated["text"],
                 "confidence": None, "review_status": None, "provenance": page["provenance"]})
@@ -310,6 +318,9 @@ def consultation_result_links(pages: Iterable[Mapping[str, Any]]) -> tuple[list[
         "links": len(out), "links_by_target_kind": dict(sorted(Counter(l["target_kind"] for l in out).items())),
         "consultations_with_more_than_one_result": sum(1 for n in Counter(l["from"] for l in out).values() if n > 1),
         "results_named_by_more_than_one_consultation": sum(1 for n in targets.values() if n > 1),
+        "law_and_regulation_targets_checked_against_the_graph": known is not None,
+        "law_and_regulation_targets_in_the_graph": sum(l["target_in_graph"] is True for l in out),
+        "law_and_regulation_targets_not_in_the_graph": sum(l["target_in_graph"] is False for l in out),
         "result_links_to_something_else": other,
         "the_link_is": "stated by the ministry under Høringsresultat on the consultation's page",
         "direction": "from the consultation page to the result. A proposition's page that names its consultation is not read.",

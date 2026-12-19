@@ -88,3 +88,26 @@ On 19 December 2026, the 277 consultations sent in 2025: all 277 pages read in 8
 It links nothing. The join to Stortinget's requests is in [`ogl_ontology.storting`](../../ontology/README.md).
 
 Licence: regjeringen.no states terms of use for pictures and video only. A white paper is a document from a public authority, which åndsverkloven § 14 leaves without copyright; that is our reading of the law, not a statement from the source, so the manifest has `licence.verified` false. Attribution: "Kilde: regjeringen.no".
+
+## What a proposition says about consultations (issue #76)
+
+```bash
+python -m regjeringen proposition-statements --cases data/derived/stortinget/stortinget_law_cases_2025-2026.jsonl \
+    --cache ~/ogl-cache/regjeringen-propositions --out data/derived/regjeringen
+```
+
+For each proposition the law cases name, it reads the proposition chapter by chapter and keeps the paragraphs that say a proposal was sent on consultation, with the dates as written. It writes `proposition_consultation_statements.jsonl` and its manifest. `--case-id` and `--proposition-id` narrow the run.
+
+**What is asked for.** Three shapes of address and no others: the resolver (`https://www.regjeringen.no/id/PRP…`, the address Stortinget's data gives), the proposition's page, and one chapter (`?ch=N`). One request at a time, three seconds apart, cached.
+
+**What is read.** A sending with a full date beside it: "sendte 9. oktober 2024 på høring", "på høyring 13. januar 2023", "høringsnotat 2. februar 2023". The deadline is the date after the word "frist" in the same paragraph or at the start of the next.
+
+**What is not read.**
+
+- A sending with a year only ("i 2021") or no date.
+- A plan to send something on consultation.
+- A sentence that says a proposal has not been on consultation. It is counted, and gives no statement.
+
+For the 70 propositions sampled for the test: 802 chapters read, 171 statements in 62 propositions, and 9 propositions with a sentence saying something was not consulted.
+
+A statement is what the proposition says. It can name a consultation the proposal rests on, one it only refers to, or one that another body sent. Which page of the consultation index it means is a separate question; see `core/ontology/README.md`.

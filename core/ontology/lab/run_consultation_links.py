@@ -3,7 +3,8 @@
     python core/ontology/lab/run_consultation_links.py --pages DIR/consultation_pages.jsonl --out DIR
 
 ``--pages`` is the file ``python -m regjeringen consultation-pages`` wrote. A manifest next to it that says
-``ok: false`` stops the run. Writes ``consultation_result_links.jsonl`` and ``consultation_result_links.summary.json``.
+``ok: false`` stops the run. With ``--graph corpus_graph.json`` each link to a law or regulation also says whether
+that document is in the law graph. Writes ``consultation_result_links.jsonl`` and ``consultation_result_links.summary.json``.
 """
 
 from __future__ import annotations
@@ -14,11 +15,13 @@ import sys
 from pathlib import Path
 
 from ogl_ontology.lawchain import consultation_result_links
+from ogl_ontology.lawgraph import LawGraph
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--pages", type=Path, required=True)
+    parser.add_argument("--graph", type=Path, help="the law graph, to say whether a law or regulation target is in it")
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args(argv)
     manifest = args.pages.with_name("consultation_pages.manifest.json")
@@ -29,7 +32,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"warning: no manifest at {manifest}; cannot tell whether that run passed its checks.", file=sys.stderr)
     with args.pages.open(encoding="utf-8") as handle:
         pages = [json.loads(line) for line in handle if line.strip()]
-    links, summary = consultation_result_links(pages)
+    links, summary = consultation_result_links(pages, LawGraph.load(args.graph).documents if args.graph else None)
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / "consultation_result_links.jsonl").write_text("".join(json.dumps(l, ensure_ascii=False, sort_keys=True) + "\n" for l in links))
     (args.out / "consultation_result_links.summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2, sort_keys=True) + "\n")

@@ -74,3 +74,13 @@ def test_nothing_says_a_consultation_was_dropped_or_that_anyone_had_influence():
         assert word not in everything
     assert "says nothing about what became of the consultation" in summary["without_a_link"]
     assert "is not read" in summary["direction"]
+
+
+def test_a_law_or_regulation_target_says_whether_it_is_in_the_graph():
+    pages = [page(1, ["https://lovdata.no/dokument/SF/forskrift/2009-06-10-636", "https://lovdata.no/dokument/LTI/forskrift/2025-02-24-365", PROP])]
+    links, summary = consultation_result_links(pages, documents={"forskrift:2009-06-10-636"})
+    assert {l["to"]: l["target_in_graph"] for l in links} == {
+        "forskrift:2009-06-10-636": True, "forskrift:2025-02-24-365": False, "regjeringen:page:3150000": None}
+    assert summary["law_and_regulation_targets_in_the_graph"] == 1 and summary["law_and_regulation_targets_not_in_the_graph"] == 1
+    links, summary = consultation_result_links(pages)
+    assert all(l["target_in_graph"] is None for l in links) and summary["law_and_regulation_targets_checked_against_the_graph"] is False

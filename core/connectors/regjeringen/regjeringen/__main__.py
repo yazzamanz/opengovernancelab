@@ -19,6 +19,13 @@ pause. Pages are cached in ``CACHE_DIR``, so a rerun asks for nothing twice. The
 site served them, names included: keep it outside the repository. Writes ``consultation_pages.jsonl`` and
 ``consultation_pages.manifest.json``, which hold no name of a sender and no text of a response.
 
+    python -m regjeringen proposition-statements --cases DIR/stortinget_law_cases_2025-2026.jsonl \\
+        --cache CACHE_DIR --out data/derived/regjeringen
+
+Reads each proposition the law cases name, chapter by chapter with the same pause and cache, and keeps the
+paragraphs that say a proposal was sent on consultation, with the dates as written. Writes
+``proposition_consultation_statements.jsonl`` and its manifest.
+
 Exit codes: 0 all hard checks pass; 1 a hard check failed (files are still
 written, with ``ok: false``); 2 the source could not be read (nothing is written).
 """
@@ -36,7 +43,7 @@ from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import __version__, consultations, pages, report
+from . import __version__, consultations, pages, propositions, report
 
 STAMP_FORMAT = "%Y-%m-%dT%H:%M:%SZ"
 LICENCE = {
@@ -256,14 +263,14 @@ def http_page(address: str, timeout: float = 60.0) -> tuple[int, str, str | None
 class PageFetcher:
     """One request at a time, with a pause, a cache, back-off when the site says 429, and a stop at a challenge."""
 
-    def __init__(self, cache: Path, pause: float = PAGE_PAUSE_SECONDS, http=http_page, sleep=time.sleep):
-        self.cache, self.pause, self.http, self.sleep = cache, pause, http, sleep
+    def __init__(self, cache: Path, pause: float = PAGE_PAUSE_SECONDS, http=http_page, sleep=time.sleep, allow=pages.allowed):
+        self.cache, self.pause, self.http, self.sleep, self.allow = cache, pause, http, sleep, allow
         self.requested: list[str] = []
         self.from_cache = self.back_offs = 0
         cache.mkdir(parents=True, exist_ok=True)
 
     def get(self, address: str) -> str | None:
-        pages.allowed(address)  # refuses any address but a consultation page and its list of responses
+        self.allow(address)  # refuses any address but the shapes this reader may ask for
         stored = self.cache / (hashlib.sha256(address.encode()).hexdigest() + ".html")
         if stored.exists():
             self.from_cache += 1
@@ -369,6 +376,90 @@ def run_pages(out: Path, index: Path, cache: Path, year: int | None = None, limi
     return manifest
 
 
+def run_propositions(out: Path, case_files: list[Path], cache: Path, case_ids: list[str] | None = None,
+                     proposition_ids: list[str] | None = None, limit: int | None = None,
+                     fetcher: PageFetcher | None = None, retrieved_at: str | None = None) -> dict:
+    """What each proposition says about consultations: the paragraphs that state a sending, with their dates."""
+    retrieved_at = retrieved_at or datetime.now(timezone.utc).strftime(STAMP_FORMAT)
+    fetcher = fetcher or PageFetcher(cache, allow=propositions.allowed)
+    wanted: dict[str, list[str]] = {}
+    for file in case_files:
+        with file.open(encoding="utf-8") as handle:
+            for line in handle:
+                case = json.loads(line) if line.strip() else None
+                if case and (not case_ids or str(case["source_id"]) in case_ids):
+                    for proposition in case.get("proposition_ids") or []:
+                        wanted.setdefault(proposition.rsplit(":", 1)[-1], []).append(case["id"])
+    for proposition in proposition_ids or []:
+        wanted.setdefault(proposition.rsplit(":", 1)[-1], [])
+    chosen = sorted(wanted)[:limit] if limit else sorted(wanted)
+    records, not_found, unknown = [], [], []
+    stopped = None
+    for proposition in chosen:
+        try:
+            front = fetcher.get(propositions.resolver_address(proposition))
+            if front is None:
+                not_found.append(proposition)
+                continue
+            located = propositions.page_and_chapters(front)
+            if located is None:
+                unknown.append(proposition)  # not laid out as a document in chapters: listed, nothing read from it
+                continue
+            page, chapters = located
+            stated, not_consulted, read = [], 0, 0
+            chapter = 0
+            while chapter < chapters:
+                chapter += 1
+                markup = fetcher.get(propositions.chapter_address(page, chapter))
+                if markup is None:
+                    break
+                # the front page links to the first chapter only; a chapter page lists them all
+                chapters = max(chapters, (propositions.page_and_chapters(markup) or (page, 0))[1])
+                found = propositions.statements(propositions.paragraphs(markup))
+                read += 1
+                not_consulted += found["not_consulted_sentences"]
+                stated += [{"chapter": chapter, **s} for s in found["statements"]]
+        except pages.Challenge as error:
+            stopped = str(error)
+            break
+        records.append({"type": "proposition_consultation_statements", "id": f"regjeringen:proposition:{proposition}",
+                        "proposition_id": proposition, "url": page, "cases": sorted(set(wanted[proposition])),
+                        "chapters": chapters, "chapters_read": read, "statements": stated,
+                        "not_consulted_sentences": not_consulted,
+                        "provenance": {"source": "regjeringen", "source_url": page, "licence": LICENCE["claimed"],
+                                       "attribution": LICENCE["attribution"], "retrieved_at": retrieved_at}})
+    failures = []
+    if stopped:
+        failures.append("stopped_at_a_challenge_page")
+    if unknown:
+        failures.append("page_layout_not_known")
+    if any(r["chapters_read"] != r["chapters"] for r in records):
+        failures.append("chapters_missing")
+    out.mkdir(parents=True, exist_ok=True)
+    body = "".join(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n" for r in records).encode()
+    (out / "proposition_consultation_statements.jsonl").write_bytes(body)
+    manifest = {
+        "connector": "regjeringen", "connector_version": __version__, "retrieved_at": retrieved_at,
+        "chosen": {"case_files": [f.name for f in case_files], "case_ids": case_ids, "limit": limit, "propositions": len(chosen)},
+        "propositions_read": len(records), "propositions_not_found": not_found,
+        "propositions_with_a_layout_not_known": unknown, "stopped": stopped,
+        "chapters_read": sum(r["chapters_read"] for r in records),
+        "statements": sum(len(r["statements"]) for r in records),
+        "propositions_with_a_statement": sum(bool(r["statements"]) for r in records),
+        "propositions_with_a_not_consulted_sentence": sum(r["not_consulted_sentences"] > 0 for r in records),
+        "requests": len(fetcher.requested), "answers_from_cache": fetcher.from_cache, "back_offs_on_429": fetcher.back_offs,
+        "pause_seconds": fetcher.pause, "addresses_requested": fetcher.requested,
+        "address_rule": "Only the resolver address of a proposition, its page and its chapters (?ch=N) are requested.",
+        "what_is_read": "A sending on consultation is read only where a full date stands beside it. A sending stated "
+                        "with a year only, or without a date, is not read. The passage kept is a short quotation.",
+        "licence": LICENCE,
+        "outputs": {"proposition_consultation_statements.jsonl": {"sha256": hashlib.sha256(body).hexdigest(), "bytes": len(body)}},
+        "failures": failures, "ok": not failures,
+    }
+    (out / "proposition_consultation_statements.manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2, sort_keys=True) + "\n")
+    return manifest
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="regjeringen", description=__doc__.split("\n\n")[0])
     commands = parser.add_subparsers(dest="command", required=True)
@@ -389,9 +480,21 @@ def main(argv: list[str] | None = None) -> int:
     three.add_argument("--limit", type=int, help="only the newest N of those chosen")
     three.add_argument("--page-id", action="append", help="only this page id; can be given more than once")
     three.add_argument("--retrieved-at")
+    four = commands.add_parser("proposition-statements", help="what propositions say about the consultations behind them")
+    four.add_argument("--cases", type=Path, action="append", default=[], help="stortinget_law_cases_{session}.jsonl; can be given more than once")
+    four.add_argument("--case-id", action="append", help="only this Stortinget case; can be given more than once")
+    four.add_argument("--proposition-id", action="append", help="a proposition by its regjeringen.no id (PRP…)")
+    four.add_argument("--cache", type=Path, required=True, help="a folder outside the repository for the fetched pages")
+    four.add_argument("--out", type=Path, required=True)
+    four.add_argument("--limit", type=int)
+    four.add_argument("--retrieved-at")
     args = parser.parse_args(argv)
     try:
-        if args.command == "consultation-pages":
+        if args.command == "proposition-statements":
+            if not args.cases and not args.proposition_id:
+                parser.error("give --cases or --proposition-id")
+            manifest = run_propositions(args.out, args.cases, args.cache, args.case_id, args.proposition_id, args.limit, retrieved_at=args.retrieved_at)
+        elif args.command == "consultation-pages":
             manifest = run_pages(args.out, args.index, args.cache, args.year, args.limit, args.page_id, retrieved_at=args.retrieved_at)
         elif args.command == "consultations":
             manifest = run_consultations(args.out, retrieved_at=args.retrieved_at)

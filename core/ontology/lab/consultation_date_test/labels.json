@@ -1,0 +1,1632 @@
+{
+ "what": "Agreed labels for the 70 sampled propositions. Odd numbers were read by two readers who compared and agreed; even numbers by one reader.",
+ "sample_rule": "Every third of the 209 law cases with a proposition from sessions 2024-2025 and 2025-2026, in order of case id.",
+ "labels": [
+  {
+   "n": 1,
+   "case_id": 97340,
+   "proposition": "Prop. 95 L (2023-2024)",
+   "label": "consultation_in_index",
+   "consultation_pages": [
+    {
+     "page_id": "2892009",
+     "sent": "2021-12-22",
+     "deadline": "2022-03-22",
+     "title": "Høring - Forslag til endringer i karanteneloven"
+    }
+   ],
+   "consultations_not_found_in_index": [],
+   "part_stated_as_not_consulted": false,
+   "report_apart": false,
+   "mentioned_but_not_the_basis": [],
+   "note": "",
+   "readers": 2,
+   "title": "Endringar i karantenelova (informasjonsplikt, godtgjering og reaksjonar m.m.)"
+  },
+  {
+   "n": 2,
+   "case_id": 98591,
+   "proposition": "Prop. 94 L (2023-2024)",
+   "label": "consultation_in_index",
+   "consultation_pages": [
+    {
+     "page_id": "3020118",
+     "sent": "2023-12-21",
+     "deadline": "2024-02-15",
+     "title": "Høring – forslag til endring av antall år det kan gis midlertidig kollektiv beskyttelse etter utlendingsloven § 34"
+    }
+   ],
+   "consultations_not_found_in_index": [],
+   "part_stated_as_not_consulted": false,
+   "report_apart": false,
+   "mentioned_but_not_the_basis": [],
+   "note": "",
+   "readers": 1,
+   "title": "Endringer i utlendingsloven (forlengelse av antall år det kan gis kollektiv beskyttelse)"
+  },
+  {
+   "n": 3,
+   "case_id": 99326,
+   "proposition": "Prop. 112 L (2023-2024)",
+   "label": "consultation_in_index",
+   "consultation_pages": [
+    {
+     "page_id": "2705307",
+     "sent": "2020-06-09",
+     "deadline": "2020-11-23",
+     "title": "Høring - Rettshjelpsutvalgets utredning NOU 2020:5"
+    },
+    {
+     "page_id": "3019222",
+     "sent": "2023-12-18",
+     "deadline": "2024-03-18",
+     "title": "Høring – nye særregler om underholdskrav i etterkant av utvisning og personlig fremmøte ved stornemndbehandling i Utlendingsnemnda"
+    }
+   ],
+   "consultations_not_found_in_index": [],
+   "part_stated_as_not_consulted": false,
+   "report_apart": false,
+   "mentioned_but_not_the_basis": [],
+   "note": "",
+   "readers": 2,
+   "title": "Endringer i utlendingsloven mv. (utvidet hjemmel for forskrifter om fritt rettsråd)"
+  },
+  {
+   "n": 4,
+   "case_id": 99416,
+   "proposition": "Prop. 115 L (2023-2024)",
+   "label": "consultation_in_index",
+   "consultation_pages": [
+    {
+     "page_id": "3021851",
+     "sent": "2024-01-15",
+     "deadline": "2024-02-26",
+     "title": "Høring - forslag til endringer i våpenlova (helautomatisert saksbehandling og endret gebyrhjemmel)"
+    }
+   ],
+   "consultations_not_found_in_index": [],
+   "part_stated_as_not_consulted": false,
+   "report_apart": false,
+   "mentioned_but_not_the_basis": [],
+   "note": "",
+   "readers": 1,
+   "title": "Endringar i våpenlova (heilautomatiserte avgjerder og endra gebyrheimel)"
+  },
+  {
+   "n": 5,
+   "case_id": 99774,
+   "proposition": "Prop. 118 L (2023-2024)",
+   "label": "consultation_in_index",
+   "consultation_pages": [
+    {
+     "page_id": "2967952",
+     "sent": "2023-03-31",
+     "deadline": "2023-06-30",
+     "title": "Høring av forslag til endringer i konkurranseloven m.m.- markedsetterforskning og utredning av overtredelsesgebyr og ledelseskarantene mot fysiske personer"
+    }
+   ],
+   "consultations_not_found_in_index": [],
+   "part_stated_as_not_consulted": false,
+   "report_apart": false,
+   "mentioned_but_not_the_basis": [],
+   "note": "",
+   "readers": 2,
+   "title": "Endringer i konkurranseloven (innføring av markedsetterforskning)"
+  },
+  {
+   "n": 6,
+   "case_id": 100284,
+   "proposition": "Prop. 5 L (2024-2025)",
+   "label": "consultation_in_index",
+   "consultation_pages": [
+    {
+     "page_id": "3025908",
+     "sent": "2024-02-16",
+     "deadline": "2024-05-19",
+     "title": "Høring-Forslag om endringer i lov om Statens pensjonskasse og lov om pensjonsordning for apotekvirksomhet mv. og tilhørende forskrifter (delt pensjonsgrunnlag)"
+    },
+    {
+     "page_id": "3003769",
+     "sent": "2023-10-24",
+     "deadline": "2024-01-21",
+     "title": "Høring – forslag til endringer i lov om pensjonsordning for oppdragstaker i statlig beredskapshjem eller spesialisert fosterhjem"
+    },
+    {
+     "page_id": "2913280",
+     "sent": "2022-05-16",
+     "deadline": "2022-08-16",
+     "title": "Høyring - oppheving av innhaldslister i folketrygdlova"
+    },
+    {
+     "page_id": "2989394",
+     "sent": "2023-07-04",
+     "deadline": "2023-10-04",
+     "title": "Høringsnotat om endringer i forskrifter til samordningsloven mv. – nødvendige endringer som følge av etterlattereformen"
+    },
+    {
+     "page_id": "3047545",
+     "sent": "2024-07-01",
+     "deadline": "2024-09-30",
+     "title": "Høring – Forslag til forskrift om avtalefestet pensjon for medlemmer i Statens pensjonskasse mv."
+    },
+    {
+     "page_id": "3046698",
+     "sent": "2024-06-25",
+     "deadline": "2024-10-04",
+     "title": "Høring – Forslag til endringer i forskrift om samordning av alderspensjon fra offentlig tjenestepensjonsordning med alderspensjon etter folketrygdloven kapittel 20 og enkelte andre forskrifter"
+    }
+   ],
+   "consultations_not_found_in_index": [],
+   "part_stated_as_not_consulted": true,
+   "report_apart": true,
+   "mentioned_but_not_the_basis": [],
+   "note": "Budget follow-up with several subjects. The budget proposals are stated as not consulted; six subjects name a consultation. 3047545 and 3046698 are matched on date and subject; the index titles name the regulation part, the proposition the law part, and for 3046698 the proposition says 24 June 2024 and the index 25 June.",
+   "readers": 1,
+   "title": "Endringar i folketrygdlova og enkelte andre lover (oppfølging av forslag i statsbudsjettet 2025 m.m.)"
+  },
+  {
+   "n": 7,
+   "case_id": 100431,
+   "proposition": "Prop. 2 L (2024-2025)",
+   "label": "no_mention",
+   "consultation_pages": [],
+   "consultations_not_found_in_index": [],
+   "part_stated_as_not_consulted": false,
+   "report_apart": false,
+   "mentioned_but_not_the_basis": [],
+   "note": "",
+   "readers": 2,
+   "title": "Lov om lønnsnemndbehandling av arbeidstvisten mellom Fagforbundet/LO og NHO Geneo/NHO i forbindelse med hovedoppgjøret 2024"
+  },
+  {
+   "n": 8,
+   "case_id": 100677,
+   "proposition": "Prop. 8 LS (2024-2025)",
+   "label": "consultation_in_index",
+   "consultation_pages": [
+    {
+     "page_id": "3043673",
+     "sent": "2024-06-05",
+     "deadline": "2024-07-01",
+     "title": "Høring om forslag til lov om gjennomføring av ELA-forordningen"
+    }
+   ],
+   "consultations_not_found_in_index": [],
+   "part_stated_as_not_consulted": false,
+   "report_apart": false,
+   "mentioned_but_not_the_basis": [],
+   "note": "",
+   "readers": 1,
+   "title": "Lov om den europeiske arbeidsmarknadsstyresmakta (ELA-lova) og samtykke til godkjenning av EØS-komiteen si avgjerd nr. 319/2023 om innlemming i EØS-avtala av forordning (EU) 2019/1149"
+  },
+  {
+   "n": 9,
+   "case_id": 100681,
+   "proposition": "Prop. 7 L (2024-2025)",
+   "label": "no_mention",
+   "consultation_pages": [],
+   "consultations_not_found_in_index": [],
+   "part_stated_as_not_consulted": false,
+   "report_apart": false,
+   "mentioned_but_not_the_basis": [],
+   "note": "",
+   "readers": 2,
+   "title": "Endring i svalbardmiljøloven (retting av inkurie)"
+  },
+  {
+   "n": 10,
+   "case_id": 100789,
+   "proposition": "Prop. 13 L (2024-2025)",
+   "label": "no_mention",
+   "consultation_pages": [],
+   "consultations_not_found_in_index": [],
+   "part_stated_as_not_consulted": false,
+   "report_apart": false,
+   "mentioned_but_not_the_basis": [],
+   "note": "",
+   "readers": 1,
+   "title": "Endringer i rettsgebyrloven (nedjustering av gebyr)"
+  },
+  {
+   "n": 11,
+   "case_id": 101001,
+   "proposition": "Prop. 31 L (2024-2025)",
+   "label": "consultation_in_index",
+   "consultation_pages": [
+    {
+     "page_id": "653420",
+     "sent": "2011-08-25",
+     "deadline": "2012-02-06",
+     "title": "Høring - NOU 2011:9 Økt selvbestemmelse og rettssikkerhet"
+    },
+    {
+     "page_id": "2660716",
+     "sent": "2019-06-19",
+     "deadline": "2019-12-16",
+     "title": "Høring av NOU 2019: 14 Tvangsbegrensningsloven - Forslag til felles regler om tvang og inngrep uten samtykke i helse- og omsorgstjenesten"
+    },
+    {
+     "page_id": "2987405",
+     "sent": "2023-06-29",
+     "deadline": "2023-11-01",
+     "title": "Høyring - rapport frå ekspertutval som har evaluert vilkåret om manglande samtykkekompetanse for bruk av tvang i psykisk helsevern (Samtykkeutvalet)"
+    },
+    {
+     "page_id": "2865789",
+     "sent": "2021-07-06",
+     "deadline": "2021-11-08",
+     "title": "Høring - oppfølging av forslagene fra Tvangslovutvalget"
+    }
+   ],
+   "consultations_not_found_in_index": [],
+   "part_stated_as_not_consulted": false,
+   "report_apart": false,
+   "mentioned_but_not_the_basis": [],
+   "note": "Page 2865789 was added after the comparison: the second reader found it, stated with a year only (\"I 2021\").",
+   "readers": 2,
+   "title": "Endringer i psykisk helsevernloven og pasient- og brukerrettighetsloven mv. (bedre beslutningsgrunnlag og behandling)"
+  },
+  {
+   "n": 12,
+   "case_id": 101167,
+   "proposition": "Prop. 39 L (2024-2025)",
+   "label": "no_consultation_held",
+   "consultation_pages": [],
+   "consultations_not_found_in_index": [],
+   "part_stated_as_not_consulted": false,
+   "report_apart": false,
+   "mentioned_but_not_the_basis": [],
+   "note": "",
+   "readers": 1,
+   "title": "Endringer i lov om folketrygd (opphevelse av § 5-9 om stønad til dekning av utgifter til undersøkelse og behandling hos kiropraktor)"
+  },
+  {
+   "n": 13,
+   "case_id": 101772,
+   "proposition": "Prop. 110 L (2024-2025)",
+   "label": "consultation_in_index",
+   "consultation_pages": [
+    {
+     "page_id": "3046058",
+     "sent": "2024-06-19",
+     "deadline": "2024-09-20",
+     "title": "Forslag til ny lov om Enhetsregisteret, ny lov om Foretaksregisteret og nye forskrifter til lovene mv."
+    },
+    {
+     "page_id": "3050587",
+     "sent": "2024-08-23",
+     "deadline": "2024-11-23",
+     "title": "Høring - Forslag til endring av språkkrav ved innsending av dokumenter til Enhetsregisteret og Foretaksregisteret"
+    }
+   ],
+   "consultations_not_found_in_index": [],
+   "part_stated_as_not_consulted": false,
+   "report_apart": false,
+   "mentioned_but_not_the_basis": [
+    {
+     "described": "Concept study by Skatteetaten and Brønnøysundregistrene, sent 20 Dec 2024"
+    }
+   ],
+   "note": "",
+   "readers": 2,
+   "title": "Lov om Enhetsregisteret (enhetsregisterloven) og lov om Foretaksregisteret (foretaksregisterloven)"
+  },
+  {
+   "n": 14,
+   "case_id": 101801,
+   "proposition": "Prop. 49 L (2024-2025)",
+   "label": "consultation_in_index",
+   "consultation_pages": [
+    {
+     "page_id": "3025898",
+     "sent": "2024-02-29",
+     "deadline": "2024-06-01",
+     "title": "Høring - forslag til lov om behandling av personopplysninger i organisasjonsledd tilknyttet Norges idrettsforbund"
+    }
+   ],
+   "consultations_not_found_in_index": [],
+   "part_stated_as_not_consulted": false,
+   "report_apart": false,
+   "mentioned_but_not_the_basis": [],
+   "note": "",
+   "readers": 1,
+   "title": "Lov om behandling av personopplysninger i Norges idrettsforbund og olympiske og paralympiske komité og deres organisasjonsledd for å forebygge, avdekke og reagere mot seksuelle overgrep, trakassering og vold mv. i idretten"
+  },
+  {
+   "n": 15,
+   "case_id": 101808,
+   "proposition": "Prop. 118 L (2024-2025)",
+   "label": "consultation_in_index",
+   "consultation_pages": [
+    {
+     "page_id": "3058473",
+     "sent": "2024-10-09",
+     "deadline": "2024-12-15",
+     "title": "Høring Endringer i universitets- og høyskoleloven og universitets- og høyskoleforskriften"
+    },
+    {
+     "page_id": "3057183",
+     "sent": "2024-10-10",
+     "deadline": "2024-12-15",
+     "title": "Høring av forslag til endringer i fagskoleloven om nasjonalt studentombud"
+    }
+   ],
+   "consultations_not_found_in_index": [],
+   "part_stated_as_not_consulted": true,
+   "report_apart": false,
+   "mentioned_but_not_the_basis": [],
+   "note": "",
+   "readers": 2,
+   "title": "Endringer i universitets- og høyskoleloven, fagskoleloven og studentsamskipnadsloven (ekstraerverv, innstillingsutvalg mv.)"
+  },
+  {
+   "n": 16,
+   "case_id": 101835,
+   "proposition": "Prop. 43 L (2024-2025)",
+   "label": "consultation_in_index",
+   "consultation_pages": [
+    {
+     "page_id": "3046596",
+     "sent": "2024-06-26",
+     "deadline": "2024-08-30",
+     "title": "Høring - Forslag til endringer i energiloven (tidlig saksavslutning mv.)"
+    }
+   ],
+   "consultations_not_found_in_index": [],
+   "part_stated_as_not_consulted": false,
+   "report_apart": false,
+   "mentioned_but_not_the_basis": [],
+   "note": "",
+   "readers": 1,
+   "title": "Endringer i energiloven (tidlig saksavslutning mv.)"
+  },
+  {
+   "n": 17,
+   "case_id": 102221,
+   "proposition": "Prop. 52 L (2024-2025)",
+   "label": "consultation_in_index",
+   "consultation_pages": [
+    {
+     "page_id": "2662081",
+     "sent": "2019-07-01",
+     "deadline": "2019-12-02",
+     "title": "Høring - NOU 2019:9 Fra kalveskinn til datasjø - Ny lov om samfunnsdokumentasjon og arkiver"
+    },
+    {
+     "page_id": "2872622",
+     "sent": "2021-10-05",
+     "deadline": "2022-01-14",
+     "title": "Høyring - Forslag til ny arkivlov"
+    }
+   ],
+   "consultations_not_found_in_index": [],
+   "part_stated_as_not_consulted": false,
+   "report_apart": false,
+   "mentioned_but_not_the_basis": [],
+   "note": "",
+   "readers": 2,
+   "title": "Lov om dokumentasjon og arkiv (arkivlova)"
+  },
+  {
+   "n": 18,
+   "case_id": 102632,
+   "proposition": "Prop. 65 L (2024-2025)",
+   "label": "no_mention",
+   "consultation_pages": [],
+   "consultations_not_found_in_index": [],
+   "part_stated_as_not_consulted": false,
+   "report_apart": false,
+   "mentioned_but_not_the_basis": [],
+   "note": "",
+   "readers": 1,
+   "title": "Lov om lønnsnemndbehandling av arbeidstvisten mellom Parat/YS og NHO Luftfart/NHO i forbindelse med tariffrevisjonen 2025 av Overenskomst for redningsmenn i Bristow Norway"
+  },
+  {
+   "n": 19,
+   "case_id": 102636,
+   "proposition": "Prop. 59 L (2024-2025)",
+   "label": "consultation_in_index",
+   "consultation_pages": [
+    {
+     "page_id": "3069717",
+     "sent": "2024-11-01",
+     "deadline": "2025-01-06",
+     "title": "Høring - Lov om bevaring og bærekraftig bruk av marint naturmangfold i områder utenfor nasjonal jurisdiksjon"
+    }
+   ],
+   "consultations_not_found_in_index": [],
+   "part_stated_as_not_consulted": false,
+   "report_apart": false,
+   "mentioned_but_not_the_basis": [],
+   "note": "",
+   "readers": 2,
+   "title": "Lov om bevaring og bærekraftig bruk av marint naturmangfold i områder utenfor nasjonal jurisdiksjon"
+  },
+  {
+   "n": 20,
+   "case_id": 102765,
+   "proposition": "Prop. 76 L (2024-2025)",
+   "label": "consultation_in_index",
+   "consultation_pages": [
+    {
+     "page_id": "3023188",
+     "sent": "2024-01-29",
+     "deadline": "2024-04-30",
+     "title": "Høring om endringer i lov om statens ansatte mv. (statsansatteloven)"
+    }
+   ],
+   "consultations_not_found_in_index": [],
+   "part_stated_as_not_consulted": false,
+   "report_apart": false,
+   "mentioned_but_not_the_basis": [],
+   "note": "",
+   "readers": 1,
+   "title": "Endringer i statsansatteloven (fortrinnsrett og rett til fast ansettelse)"
+  },
+  {
+   "n": 21,
+   "case_id": 102768,
+   "proposition": "Prop. 68 L (2024-2025)",
+   "label": "no_consultation_held",
+   "consultation_pages": [],
+   "consultations_not_found_in_index": [],
+   "part_stated_as_not_consulted": false,
+   "report_apart": false,
+   "mentioned_but_not_the_basis": [
+    {
+     "page_id": "2959225",
+     "sent": "2023-01-13",
+     "deadline": "2023-04-13",
+     "title": "Endringer i konkursloven mv. (rekonstruksjon)"
+    },
+    {
+     "page_id": "3030459",
+     "sent": "2024-03-20",
+     "deadline": "2024-05-27",
+     "title": "Høring - rekonstruksjonsforhandling - enkelte spørsmål om stemmerett, klasseinndeling og vedtakelse (sikrede fordringshaveres stilling mv.)"
+    },
+    {
+     "page_id": "2862202",
+     "sent": "2021-06-18",
+     "deadline": "2021-08-12",
+     "title": "Høring – videreføring av midlertidig lov om rekonstruksjon"
+    }
+   ],
+   "note": "The extension itself is stated as not consulted; the three consultations are on the rules that will replace the law and on the 2021 extension.",
+   "readers": 2,
+   "title": "Endringar i rekonstruksjonslova (forlenging av tida lova skal gjelde)"
+  },
+  {
+   "n": 22,
+   "case_id": 102772,
+   "proposition": "Prop. 70 L (2024-2025)",
+   "label": "consultation_in_index",
+   "consultation_pages": [
+    {
+     "page_id": "3047234",
+     "sent": "2024-06-28",
+     "deadline": "2024-10-28",
+     "title": "Høring - forslag til endringer i markaloven"
+    }
+   ],
+   "consultations_not_found_in_index": [],
+   "part_stated_as_not_consulted": false,
+   "report_apart": false,
+   "mentioned_but_not_the_basis": [],
+   "note": "",
+   "readers": 1,
+   "title": "Endringer i markaloven (klargjøring av regler om byggeforbud og saksbehandling m.m.)"
+  },
+  {
+   "n": 23,
+   "case_id": 102775,
+   "proposition": "Prop. 66 L (2024-2025)",
+   "label": "consultation_in_index",
+   "consultation_pages": [
+    {
+     "page_id": "3031931",
+     "sent": "2024-04-24",
+     "deadline": "2024-08-12",
+     "title": "Høring: Forslag til lov om endringer i konsesjonsloven"
+    }
+   ],
+   "consultations_not_found_in_index": [],
+   "part_stated_as_not_consulted": false,
+   "report_apart": false,
+   "mentioned_but_not_the_basis": [],
+   "note": "",
+   "readers": 2,
+   "title": "Endringer i konsesjonsloven (priskontroll på skogeiendommer, konsesjon til selskaper med begrenset ansvar og stiftelser m.m.)"
+  },
+  {
+   "n": 24,
+   "case_id": 102910,
+   "proposition": "Prop. 100 LS (2024-2025)",
+   "label": "consultation_in_index",
+   "consultation_pages": [
+    {
+     "page_id": "2521559",
+     "sent": "2016-11-24",
+     "deadline": "2017-01-13",
+     "title": "Høring- utkast til endring av skipssikkerhetsloven"
+    }
+   ],
+   "consultations_not_found_in_index": [],
+   "part_stated_as_not_consulted": false,
+   "report_apart": false,
+   "mentioned_but_not_the_basis": [],
+   "note": "",
+   "readers": 1,
+   "title": "Endringer i lov om skipssikkerhet og samtykke til godkjennelse av EØS-komiteens beslutning nr. 326/2023 om innlemmelse i EØS-avtalen av forordning (EF) nr. 391/2009 om felles regler og standarder for organisasjoner som skal inspisere og besikte skip"
+  },
+  {
+   "n": 25,
+   "case_id": 102918,
+   "proposition": "Prop. 78 L (2024-2025)",
+   "label": "consultation_in_index",
+   "consultation_pages": [
+    {
+     "page_id": "3046348",
+     "sent": "2024-06-26",
+     "deadline": "2024-10-25",
+     "title": "Høring av ny lov om utøvelse av jakt, fangst og felling av vilt mv. (viltressursloven)"
+    }
+   ],
+   "consultations_not_found_in_index": [],
+   "part_stated_as_not_consulted": false,
+   "report_apart": false,
+   "mentioned_but_not_the_basis": [],
+   "note": "",
+   "readers": 2,
+   "title": "Lov om jakt, fangst og felling av vilt mv. (viltressursloven)"
+  },
+  {
+   "n": 26,
+   "case_id": 102923,
+   "proposition": "Prop. 104 L (2024-2025)",
+   "label": "not_found_in_index",
+   "consultation_pages": [],
+   "consultations_not_found_in_index": [
+    "Miljødirektoratet for Klima- og miljødepartementet, sent 1 July 2024, deadline 1 Oct 2024"
+   ],
+   "part_stated_as_not_consulted": false,
+   "report_apart": false,
+   "mentioned_but_not_the_basis": [],
+   "note": "",
+   "readers": 1,
+   "title": "Endringer i klimakvoteloven (utvidet virkeområde - nytt klimakvotesystem m.m.)"
+  },
+  {
+   "n": 27,
+   "case_id": 102927,
+   "proposition": "Prop. 103 L (2024-2025)",
+   "label": "consultation_in_index",
+   "consultation_pages": [
+    {
+     "page_id": "2705307",
+     "sent": "2020-06-09",
+     "deadline": "2020-11-23",
+     "title": "Høring - Rettshjelpsutvalgets utredning NOU 2020:5"
+    }
+   ],
+   "consultations_not_found_in_index": [],
+   "part_stated_as_not_consulted": false,
+   "report_apart": false,
+   "mentioned_but_not_the_basis": [],
+   "note": "",
+   "readers": 2,
+   "title": "Endringer i rettshjelpsloven mv. (prioriterte sakstyper for rettshjelp mv.)"
+  },
+  {
+   "n": 28,
+   "case_id": 102930,
+   "proposition": "Prop. 82 L (2024-2025)",
+   "label": "consultation_in_index",
+   "consultation_pages": [
+    {
+     "page_id": "3062015",
+     "sent": "2024-10-18",
+     "deadline": "2025-01-18",
+     "title": "Høring - forslag til endringer i Lov om folkehelsearbeid (folkehelseloven)"
+    }
+   ],
+   "consultations_not_found_in_index": [],
+   "part_stated_as_not_consulted": true,
+   "report_apart": false,
+   "mentioned_but_not_the_basis": [],
+   "note": "",
+   "readers": 1,
+   "title": "Endringer i folkehelseloven m.m. (krav til systematisk og kunnskapsbasert folkehelsearbeid, helsemessig beredskap)"
+  },
+  {
+   "n": 29,
+   "case_id": 102934,
+   "proposition": "Prop. 106 L (2024-2025)",
+   "label": "no_consultation_held",
+   "consultation_pages": [],
+   "consultations_not_found_in_index": [],
+   "part_stated_as_not_consulted": false,
+   "report_apart": false,
+   "mentioned_but_not_the_basis": [],
+   "note": "",
+   "readers": 2,
+   "title": "Endringer i lov om avtalefestet pensjon for medlemmer av Statens pensjonskasse (kostnadsfordelingsavtale m.m.)"
+  },
+  {
+   "n": 30,
+   "case_id": 103096,
+   "proposition": "Prop. 128 L (2024-2025)",
+   "label": "consultation_in_index",
+   "consultation_pages": [
+    {
+     "page_id": "3092540",
+     "sent": "2025-03-18",
+     "deadline": "2025-03-28",
+     "title": "Høring – Forslag til endring i lov 19. juni 1947 nr. 5 om immunitet og privilegier for internasjonale organisasjoner mv."
+    }
+   ],
+   "consultations_not_found_in_index": [],
+   "part_stated_as_not_consulted": false,
+   "report_apart": false,
+   "mentioned_but_not_the_basis": [],
+   "note": "",
+   "readers": 1,
+   "title": "Endringer i lov om immunitet og privilegier for internasjonale organisasjoner mv. (forskriftshjemmel til gjennomføring av kortvarige FN-arrangementer)"
+  },
+  {
+   "n": 31,
+   "case_id": 103103,
+   "proposition": "Prop. 134 L (2024-2025)",
+   "label": "consultation_in_index",
+   "consultation_pages": [
+    {
+     "page_id": "3046352",
+     "sent": "2024-06-21",
+     "deadline": "2024-10-21",
+     "title": "Høring av forslag til en ny yrkessykdomsliste"
+    },
+    {
+     "page_id": "3078954",
+     "sent": "2024-12-13",
+     "deadline": "2025-03-13",
+     "title": "Høring - endringer i folketrygdloven § 13-14 - elektronisk melding av yrkesskade"
+    }
+   ],
+   "consultations_not_found_in_index": [],
+   "part_stated_as_not_consulted": false,
+   "report_apart": false,
+   "mentioned_but_not_the_basis": [],
+   "note": "",
+   "readers": 2,
+   "title": "Endringer i folketrygdloven (yrkessykdommer og elektronisk melding av yrkesskade)"
+  },
+  {
+   "n": 32,
+   "case_id": 103107,
+   "proposition": "Prop. 119 L (2024-2025)",
+   "label": "consultation_in_index",
+   "consultation_pages": [
+    {
+     "page_id": "3072837",
+     "sent": "2024-11-06",
+     "deadline": "2025-01-06",
+     "title": "Høring - Høringsnotat med forslag til endringer i markedsføringsloven - Barns forbrukervern i digitale medier"
+    }
+   ],
+   "consultations_not_found_in_index": [],
+   "part_stated_as_not_consulted": false,
+   "report_apart": false,
+   "mentioned_but_not_the_basis": [],
+   "note": "",
+   "readers": 1,
+   "title": "Endringer i markedsføringsloven mv. (overtredelsesgebyr for brudd på god markedsføringsskikk overfor barn)"
+  },
+  {
+   "n": 33,
+   "case_id": 103111,
+   "proposition": "Prop. 120 L (2024-2025)",
+   "label": "consultation_in_index",
+   "consultation_pages": [
+    {
+     "page_id": "3028147",
+     "sent": "2024-03-01",
+     "deadline": "2024-05-01",
+     "title": "Høring - forslag til utfyllende bestemmelser til regnskapsførerloven og regnskapsførerforskriften"
+    },
+    {
+     "page_id": "3054953",
+     "sent": "2024-09-26",
+     "deadline": "2024-12-26",
+     "title": "Høring - høringsnotat om endringer i hvitvaskingsloven - overtredelsesgebyr for advokatforetak"
+    }
+   ],
+   "consultations_not_found_in_index": [],
+   "part_stated_as_not_consulted": false,
+   "report_apart": false,
+   "mentioned_but_not_the_basis": [],
+   "note": "",
+   "readers": 2,
+   "title": "Lov om endringer i regnskapsførerloven, hvitvaskingsloven og regnskapsloven (diverse endringer)"
+  },
+  {
+   "n": 34,
+   "case_id": 103119,
+   "proposition": "Prop. 114 L (2024-2025)",
+   "label": "consultation_in_index",
+   "consultation_pages": [
+    {
+     "page_id": "3077576",
+     "sent": "2024-12-03",
+     "deadline": "2025-01-21",
+     "title": "Høring om endringer i spesialisthelsetjenesteloven og helse- og omsorgstjenesteloven – godkjenning av virksomheter mv."
+    }
+   ],
+   "consultations_not_found_in_index": [],
+   "part_stated_as_not_consulted": false,
+   "report_apart": false,
+   "mentioned_but_not_the_basis": [],
+   "note": "",
+   "readers": 1,
+   "title": "Endringer i spesialisthelsetjenesteloven og helse- og omsorgstjenesteloven (godkjenning av virksomheter og bruk av betegnelser)"
+  },
+  {
+   "n": 35,
+   "case_id": 103123,
+   "proposition": "Prop. 124 L (2024-2025)",
+   "label": "consultation_in_index",
+   "consultation_pages": [
+    {
+     "page_id": "3077808",
+     "sent": "2024-12-05",
+     "deadline": "2025-01-31",
+     "title": "Høring – forslag til endring i tannhelsetjenesteloven med forskrift (rett til nødvendig tannhelsehjelp med redusert vederlag for unge voksne i alderen 25 til 28 år)"
+    }
+   ],
+   "consultations_not_found_in_index": [],
+   "part_stated_as_not_consulted": false,
+   "report_apart": false,
+   "mentioned_but_not_the_basis": [
+    {
+     "described": "Report of Tannhelseutvalget, on consultation until 15 March 2025"
+    }
+   ],
+   "note": "",
+   "readers": 2,
+   "title": "Endringer i tannhelsetjenesteloven mv. (rett til nødvendig tannhelsehjelp for personer fra 25 til og med 28 år)"
+  },
+  {
+   "n": 36,
+   "case_id": 103127,
+   "proposition": "Prop. 113 L (2024-2025)",
+   "label": "consultation_in_index",
+   "consultation_pages": [
+    {
+     "page_id": "3045659",
+     "sent": "2024-06-17",
+     "deadline": "2024-09-16",
+     "title": "Høring – forslag til endringer i utlendingsloven – familiegjenforening med barn som har fått beskyttelse i Norge mv."
+    },
+    {
+     "page_id": "2873940",
+     "sent": "2021-10-06",
+     "deadline": "2021-11-30",
+     "title": "Høring - forslag til endring i utlendingsforskriften -  tidspunktet retten til permanent  oppholdstillatelse inntrer"
+    },
+    {
+     "page_id": "2879532",
+     "sent": "2021-10-26",
+     "deadline": "2021-12-10",
+     "title": "Høring – forslag til endringer i utlendingsloven og utlendingsforskriften – permanent oppholdstillatelse (opplæring i norsk og samfunnskunnskap)"
+    },
+    {
+     "page_id": "3080229",
+     "sent": "2024-12-20",
+     "deadline": "2025-02-18",
+     "title": "Høring - forslag til endringer i utlendingsloven og utlendingsforskriften - krav om ferdigheter i norsk muntlig og bestått prøve i samfunnskunnskap for rett til permanent oppholdstillatelse mv."
+    },
+    {
+     "page_id": "3075312",
+     "sent": "2024-11-22",
+     "deadline": "2025-01-10",
+     "title": "Høring - Forslag til endring i utlendingsloven §§ 83 a og 90 a Stønad til tilbakevending (behandling av personopplysninger og fastsettelse av Utlendingsnemnda som klageinstans) og utlendingsforskriften § 17-7a bokstav m"
+    },
+    {
+     "page_id": "2969624",
+     "sent": "2023-03-29",
+     "deadline": "2023-06-29",
+     "title": "Høring - forslag om å avvikle au pair-ordningen i Norge"
+    },
+    {
+     "page_id": "3040917",
+     "sent": "2024-05-28",
+     "deadline": "2024-09-01",
+     "title": "Høring om endringer i utlendingsforskriften om utvisning av forelder med mindreårig barn i Norge"
+    }
+   ],
+   "consultations_not_found_in_index": [],
+   "part_stated_as_not_consulted": false,
+   "report_apart": false,
+   "mentioned_but_not_the_basis": [
+    {
+     "page_id": "2662215",
+     "sent": "2019-07-03",
+     "deadline": "2019-09-13",
+     "title": "Høring - endringer i utlendingsforskriften om bruk av automatiserte avgjørelser, innhenting av opplysninger fra andre offentlige myndigheter m.m."
+    }
+   ],
+   "note": "Index dates differ from the proposition for 2873940 (5 vs 6 Oct 2021) and 3075312 (30 vs 22 Nov 2024). 3040917 is matched on date and subject (new § 14-1 a of the regulation).",
+   "readers": 1,
+   "title": "Endringer i utlendingsloven mv. (familieinnvandring m.m.)"
+  },
+  {
+   "n": 37,
+   "case_id": 103136,
+   "proposition": "Prop. 129 L (2024-2025)",
+   "label": "consultation_in_index",
+   "consultation_pages": [
+    {
+     "page_id": "3055405",
+     "sent": "2024-10-01",
+     "deadline": "2025-01-01",
+     "title": "Høring - forslag om endring av klimaloven: Regjeringens forslag til Norges nye klimamål for 2035"
+    }
+   ],
+   "consultations_not_found_in_index": [],
+   "part_stated_as_not_consulted": false,
+   "report_apart": false,
+   "mentioned_but_not_the_basis": [],
+   "note": "",
+   "readers": 2,
+   "title": "Endringer i klimaloven (klimamål for 2035)"
+  },
+  {
+   "n": 38,
+   "case_id": 103474,
+   "proposition": "Prop. 141 L (2024-2025)",
+   "label": "consultation_in_index",
+   "consultation_pages": [
+    {
+     "page_id": "3080808",
+     "sent": "2024-12-20",
+     "deadline": "2025-01-31",
+     "title": "Høring - Forslag til lov om undersøkelsesordning for drap og andre alvorlige saker om vold, overgrep og omsorgssvikt mot barn mv."
+    }
+   ],
+   "consultations_not_found_in_index": [],
+   "part_stated_as_not_consulted": false,
+   "report_apart": false,
+   "mentioned_but_not_the_basis": [],
+   "note": "",
+   "readers": 1,
+   "title": "Lov om undersøkelser av offentlige virksomheters arbeid i saker om drap, vold, overgrep og omsorgssvikt mot barn (barnevoldsundersøkelsesloven)"
+  },
+  {
+   "n": 39,
+   "case_id": 103527,
+   "proposition": "Prop. 145 LS (2024-2025)",
+   "label": "consultation_in_index",
+   "consultation_pages": [
+    {
+     "page_id": "3076839",
+     "sent": "2024-12-09",
+     "deadline": "2025-02-03",
+     "title": "Høyring av forslag om  delingsordning for fornybar kraft tilpassa næringsområde"
+    },
+    {
+     "page_id": "3093085",
+     "sent": "2025-03-21",
+     "deadline": "2025-05-16",
+     "title": "Høring – Forslag om et forsøk med ungdomsprogram og ny statlig ytelse til deltakere i programmet"
+    },
+    {
+     "page_id": "3090428",
+     "sent": "2025-03-04",
+     "deadline": "2025-04-07",
+     "title": "Høring - Forholdet mellom obligatorisk og lokal reduksjonsfaktor og søksmål om eiendomsskatt på kraftanlegg"
+    }
+   ],
+   "consultations_not_found_in_index": [
+    "Chapter 7 (CO2 tax on mineral products): \"har vore på høyring\", no date or sender given"
+   ],
+   "part_stated_as_not_consulted": false,
+   "report_apart": true,
+   "mentioned_but_not_the_basis": [],
+   "note": "Tax proposition with many subjects; most subjects say nothing about a consultation.",
+   "readers": 2,
+   "title": "Endringar i skatte- og avgiftslovgivinga"
+  },
+  {
+   "n": 40,
+   "case_id": 103663,
+   "proposition": "Prop. 148 L (2024-2025)",
+   "label": "consultation_in_index",
+   "consultation_pages": [
+    {
+     "page_id": "3090841",
+     "sent": "2025-03-10",
+     "deadline": "2025-04-21",
+     "title": "Høring av forslag til ny lov om Norgespris og strømstønad til husholdninger"
+    },
+    {
+     "page_id": "3094082",
+     "sent": "2025-03-31",
+     "deadline": "2025-04-22",
+     "title": "Høring - ordning for likebehandling av fjernvarmekunder i husholdningene"
+    }
+   ],
+   "consultations_not_found_in_index": [],
+   "part_stated_as_not_consulted": false,
+   "report_apart": false,
+   "mentioned_but_not_the_basis": [],
+   "note": "",
+   "readers": 1,
+   "title": "Lov om Norgespris og strømstønad til husholdninger"
+  },
+  {
+   "n": 41,
+   "case_id": 103997,
+   "proposition": "Prop. 156 LS (2024-2025)",
+   "label": "consultation_in_index",
+   "consultation_pages": [
+    {
+     "page_id": "2864808",
+     "sent": "2021-06-30",
+     "deadline": "2021-09-30",
+     "title": "Høring om nytt kapitaldekningsregelverk for verdipapirforetak"
+    }
+   ],
+   "consultations_not_found_in_index": [],
+   "part_stated_as_not_consulted": false,
+   "report_apart": false,
+   "mentioned_but_not_the_basis": [],
+   "note": "",
+   "readers": 2,
+   "title": "Endringer i verdipapirhandelloven mv. (kapitalkrav for verdipapirforetak) og samtykke til godkjenning av EØS-komiteens beslutning nr. 70/2025 om innlemmelse i EØS-avtalen av direktiv (EU) 2019/2034 og forordning (EU) 2019/2033"
+  },
+  {
+   "n": 42,
+   "case_id": 104001,
+   "proposition": "Prop. 160 L (2024-2025)",
+   "label": "consultation_in_index",
+   "consultation_pages": [
+    {
+     "page_id": "3084318",
+     "sent": "2025-02-17",
+     "deadline": "2025-03-31",
+     "title": "Høring av forslag om å lovfeste en rett til 12 timer gratis skolefritidsordning for elever på 1. til 3. trinn"
+    }
+   ],
+   "consultations_not_found_in_index": [],
+   "part_stated_as_not_consulted": false,
+   "report_apart": false,
+   "mentioned_but_not_the_basis": [],
+   "note": "",
+   "readers": 1,
+   "title": "Endringer i opplæringslova (rett til 12 timer gratis skolefritidsordning i uken for elever på 1. til 3. trinn)"
+  },
+  {
+   "n": 43,
+   "case_id": 104476,
+   "proposition": "Prop. 164 L (2024-2025)",
+   "label": "consultation_in_index",
+   "consultation_pages": [
+    {
+     "page_id": "2964751",
+     "sent": "2023-02-28",
+     "deadline": "2023-05-30",
+     "title": "Høring – garantiordninger ved konkurs i forsikringsforetak som tilbyr yrkesskadeforsikring"
+    }
+   ],
+   "consultations_not_found_in_index": [],
+   "part_stated_as_not_consulted": false,
+   "report_apart": false,
+   "mentioned_but_not_the_basis": [],
+   "note": "",
+   "readers": 2,
+   "title": "Endringer i finansforetaksloven (utvidelse av garantiordningen for skadeforsikring)"
+  },
+  {
+   "n": 44,
+   "case_id": 104479,
+   "proposition": "Prop. 165 L (2024-2025)",
+   "label": "consultation_in_index",
+   "consultation_pages": [
+    {
+     "page_id": "2961862",
+     "sent": "2023-02-02",
+     "deadline": "2023-06-01",
+     "title": "Høring – forslag om endring i straffegjennomføringsloven og helse- og omsorgstjenesteloven (fellesskap, utelukkelse og tvangsmidler i fengsel)"
+    }
+   ],
+   "consultations_not_found_in_index": [],
+   "part_stated_as_not_consulted": false,
+   "report_apart": false,
+   "mentioned_but_not_the_basis": [
+    {
+     "described": "Helsedirektoratet guide, sent 18 Oct 2024"
+    }
+   ],
+   "note": "",
+   "readers": 1,
+   "title": "Endringer i straffegjennomføringsloven mv. (isolasjon i fengsel)"
+  },
+  {
+   "n": 45,
+   "case_id": 104643,
+   "proposition": "Prop. 167 LS (2024-2025)",
+   "label": "consultation_in_index",
+   "consultation_pages": [
+    {
+     "page_id": "2895792",
+     "sent": "2022-01-17",
+     "deadline": "2022-04-17",
+     "title": "Høring NOU 2021: 10 Ny lov om folkefinansiering av næringsvirksomhet"
+    }
+   ],
+   "consultations_not_found_in_index": [],
+   "part_stated_as_not_consulted": false,
+   "report_apart": false,
+   "mentioned_but_not_the_basis": [],
+   "note": "",
+   "readers": 2,
+   "title": "Lov om folkefinansiering av næringsvirksomhet (folkefinansieringsloven) og samtykke til godkjenning av EØS-komiteens beslutning nr. 30/2024 om innlemmelse i EØS-avtalen av forordning (EU) 2020/1503"
+  },
+  {
+   "n": 46,
+   "case_id": 104764,
+   "proposition": "Prop. 2 L (2025-2026)",
+   "label": "not_found_in_index",
+   "consultation_pages": [],
+   "consultations_not_found_in_index": [
+    "Miljødirektoratet for Klima- og miljødepartementet, sent 19 Dec 2024"
+   ],
+   "part_stated_as_not_consulted": false,
+   "report_apart": false,
+   "mentioned_but_not_the_basis": [],
+   "note": "",
+   "readers": 1,
+   "title": "Endringer i naturmangfoldloven (forbud mot næringsmessig uttak av myr)"
+  },
+  {
+   "n": 47,
+   "case_id": 105210,
+   "proposition": "Prop. 7 L (2025-2026)",
+   "label": "consultation_in_index",
+   "consultation_pages": [
+    {
+     "page_id": "2959849",
+     "sent": "2023-01-20",
+     "deadline": "2023-06-02",
+     "title": "Høring- NOU 2022: 19 Oljepionerene- en kompensasjonsordning"
+    }
+   ],
+   "consultations_not_found_in_index": [],
+   "part_stated_as_not_consulted": false,
+   "report_apart": false,
+   "mentioned_but_not_the_basis": [],
+   "note": "",
+   "readers": 2,
+   "title": "Lov om kompensasjonsordning for kjemikalieskadde oljepionerar (oppfølging av tiltak i forslaget til statsbudsjett for 2026)"
+  },
+  {
+   "n": 48,
+   "case_id": 105468,
+   "proposition": "Prop. 10 L (2025-2026)",
+   "label": "consultation_in_index",
+   "consultation_pages": [
+    {
+     "page_id": "3055954",
+     "sent": "2024-10-01",
+     "deadline": "2025-01-06",
+     "title": "Høring - endring i sikkerhetslovens bestemmelser om autorisasjon for BEGRENSET mv."
+    }
+   ],
+   "consultations_not_found_in_index": [],
+   "part_stated_as_not_consulted": false,
+   "report_apart": false,
+   "mentioned_but_not_the_basis": [],
+   "note": "",
+   "readers": 1,
+   "title": "Endringer i sikkerhetsloven (opplysningsplikt ved autorisasjon)"
+  },
+  {
+   "n": 49,
+   "case_id": 105928,
+   "proposition": "Prop. 30 L (2025-2026)",
+   "label": "consultation_in_index",
+   "consultation_pages": [
+    {
+     "page_id": "3089008",
+     "sent": "2025-02-21",
+     "deadline": "2025-04-04",
+     "title": "Høring – Forslag til lov om endringer i lov om dyrevelferd (forbud mot fremstilling, fremvisning m.m. av seksuelle overgrep mot dyr)"
+    }
+   ],
+   "consultations_not_found_in_index": [],
+   "part_stated_as_not_consulted": false,
+   "report_apart": false,
+   "mentioned_but_not_the_basis": [],
+   "note": "",
+   "readers": 2,
+   "title": "Endringer i lov om dyrevelferd (fremstilling og fremvisning m.m. av seksuelle overgrep mot dyr)"
+  },
+  {
+   "n": 50,
+   "case_id": 107970,
+   "proposition": "Prop. 60 LS (2025-2026)",
+   "label": "consultation_in_index",
+   "consultation_pages": [
+    {
+     "page_id": "3125676",
+     "sent": "2025-10-24",
+     "deadline": "2026-01-02",
+     "title": "Høring av forslag til ny lov om justering av karbonpris ved import av varer til EØS (CBAM-loven)"
+    }
+   ],
+   "consultations_not_found_in_index": [],
+   "part_stated_as_not_consulted": false,
+   "report_apart": false,
+   "mentioned_but_not_the_basis": [],
+   "note": "",
+   "readers": 1,
+   "title": "Lov om justering av karbonpris ved import av varer til EØS (CBAM-loven) og samtykke til deltagelse i beslutninger i EØS-komiteen om innlemmelse i EØS-avtalen av forordning (EU) 2023/956 (CBAM-forordningen) og forordning (EU) 2025/2083 (endringer i CBAM-forordningen), og om tilgang til og finansiering av IT-tekniske systemer i CBAM"
+  },
+  {
+   "n": 51,
+   "case_id": 200031,
+   "proposition": "Prop. 34 LS (2025-2026)",
+   "label": "not_found_in_index",
+   "consultation_pages": [],
+   "consultations_not_found_in_index": [
+    "Statsforvalteren i Innlandet, summer 2024 and January 2025"
+   ],
+   "part_stated_as_not_consulted": true,
+   "report_apart": false,
+   "mentioned_but_not_the_basis": [],
+   "note": "The change in valgloven § 11-1 is stated as not consulted.",
+   "readers": 2,
+   "title": "Endring av fylkestilhørighet for Gran kommune fra Innlandet fylke til Akershus fylke og endringer i valgloven (endringer i valgdistriktene)"
+  },
+  {
+   "n": 52,
+   "case_id": 200126,
+   "proposition": "Prop. 49 L (2025-2026)",
+   "label": "consultation_in_index",
+   "consultation_pages": [
+    {
+     "page_id": "3113120",
+     "sent": "2025-06-27",
+     "deadline": "2025-09-29",
+     "title": "Høring - Forslag fra Energidepartementet om endringer i energiloven om prioritert nettilknytning av hensyn til nasjonale sikkerhetsinteresser"
+    }
+   ],
+   "consultations_not_found_in_index": [],
+   "part_stated_as_not_consulted": true,
+   "report_apart": false,
+   "mentioned_but_not_the_basis": [],
+   "note": "",
+   "readers": 1,
+   "title": "Endringer i energiloven mv. (prioritert tilknytning til strømnettet av hensyn til nasjonale sikkerhetsinteresser)"
+  },
+  {
+   "n": 53,
+   "case_id": 200130,
+   "proposition": "Prop. 43 L (2025-2026)",
+   "label": "consultation_in_index",
+   "consultation_pages": [
+    {
+     "page_id": "3125128",
+     "sent": "2025-10-16",
+     "deadline": "2025-11-17",
+     "title": "Høring - Endringer i folketrygdloven kapittel 15 Stønader til enslig mor eller far"
+    }
+   ],
+   "consultations_not_found_in_index": [],
+   "part_stated_as_not_consulted": false,
+   "report_apart": false,
+   "mentioned_but_not_the_basis": [],
+   "note": "",
+   "readers": 2,
+   "title": "Endringer i folketrygdloven (delvis avvikling av stønad til enslig mor eller far)"
+  },
+  {
+   "n": 54,
+   "case_id": 200219,
+   "proposition": "Prop. 66 L (2025-2026)",
+   "label": "consultation_in_index",
+   "consultation_pages": [
+    {
+     "page_id": "2947946",
+     "sent": "2022-11-22",
+     "deadline": "2023-03-22",
+     "title": "Høring - NOU 2022: 15 Utleverings- og arrestordreloven"
+    }
+   ],
+   "consultations_not_found_in_index": [],
+   "part_stated_as_not_consulted": false,
+   "report_apart": false,
+   "mentioned_but_not_the_basis": [],
+   "note": "",
+   "readers": 1,
+   "title": "Lov om endringar i utleveringslova (behandlinga av utleveringssaker)"
+  },
+  {
+   "n": 55,
+   "case_id": 200222,
+   "proposition": "Prop. 62 L (2025-2026)",
+   "label": "no_consultation_held",
+   "consultation_pages": [],
+   "consultations_not_found_in_index": [],
+   "part_stated_as_not_consulted": false,
+   "report_apart": false,
+   "mentioned_but_not_the_basis": [],
+   "note": "",
+   "readers": 2,
+   "title": "Endringer i folketrygdloven og enkelte andre lover (oppfølging av Stortingets vedtak om økt fribeløp for uføre)"
+  },
+  {
+   "n": 56,
+   "case_id": 200228,
+   "proposition": "Prop. 77 LS (2025-2026)",
+   "label": "consultation_in_index",
+   "consultation_pages": [
+    {
+     "page_id": "3095384",
+     "sent": "2025-04-03",
+     "deadline": "2025-07-04",
+     "title": "Høring - forslag til endringer i lov om apotek, lov om legemidler mv., lov om medisinsk utstyr, forskrift om legemidler, forskrift om medisinsk utstyr, MSIS-forskriften og IHR-forskriften"
+    },
+    {
+     "page_id": "3089674",
+     "sent": "2025-02-27",
+     "deadline": "2025-04-11",
+     "title": "Høring - forslag til endring i lov om medisinsk utstyr - gjennomføring av europaparlaments- og rådsforordning (EU) 2024/1860 i norsk rett"
+    }
+   ],
+   "consultations_not_found_in_index": [],
+   "part_stated_as_not_consulted": false,
+   "report_apart": false,
+   "mentioned_but_not_the_basis": [],
+   "note": "3089674: the proposition says 26 Feb 2025, the index 27 Feb.",
+   "readers": 1,
+   "title": "Endringer i apotekloven, legemiddelloven og lov om medisinsk utstyr (gjennomføring av forordning (EU) 2022/123, (EU) 2022/2370 og (EU) 2022/2371 om styrket samarbeid ved alvorlige grensekryssende helsetrusler i Europa og forordning (EU) 2024/1860) og samtykke til godkjenning av EØS-komiteens beslutning nr. 167/2024, 180/2024, 181/2024 og 172/2025 om innlemmelse i EØS-avtalen av forordningene"
+  },
+  {
+   "n": 57,
+   "case_id": 200231,
+   "proposition": "Prop. 53 L (2025-2026)",
+   "label": "consultation_in_index",
+   "consultation_pages": [
+    {
+     "page_id": "3103293",
+     "sent": "2025-06-19",
+     "deadline": "2025-09-19",
+     "title": "Høyring - rett til å ha med andre personar når det blir gitt helse- og omsorgstenester"
+    }
+   ],
+   "consultations_not_found_in_index": [],
+   "part_stated_as_not_consulted": false,
+   "report_apart": false,
+   "mentioned_but_not_the_basis": [],
+   "note": "",
+   "readers": 2,
+   "title": "Endringar i pasient- og brukerrettighetsloven mv. (rett til å ha med andre personar når det blir gitt helse- og omsorgstenester)"
+  },
+  {
+   "n": 58,
+   "case_id": 200236,
+   "proposition": "Prop. 86 L (2025-2026)",
+   "label": "consultation_in_index",
+   "consultation_pages": [
+    {
+     "page_id": "3099180",
+     "sent": "2025-05-14",
+     "deadline": "2025-09-15",
+     "title": "Høring – Rapport fra ekspertgruppen om tiltak for barn som begår gjentatt eller alvorlig kriminalitet"
+    }
+   ],
+   "consultations_not_found_in_index": [],
+   "part_stated_as_not_consulted": false,
+   "report_apart": false,
+   "mentioned_but_not_the_basis": [],
+   "note": "",
+   "readers": 1,
+   "title": "Endringer i barnevernsloven (bedre beskyttelse av barn på institusjon)"
+  },
+  {
+   "n": 59,
+   "case_id": 200241,
+   "proposition": "Prop. 50 L (2025-2026)",
+   "label": "consultation_in_index",
+   "consultation_pages": [
+    {
+     "page_id": "3092101",
+     "sent": "2025-03-14",
+     "deadline": "2025-06-16",
+     "title": "Høyring - forslag til endringar i lov og forskrift om ordning med brukarrom for inntak av narkotika (utviding av brukarkrins, rusmiddelanalyse og heimel for å gjere unntak frå nokre av krava til brukarromordningar osb.)"
+    },
+    {
+     "page_id": "3136316",
+     "sent": "2025-11-05",
+     "deadline": "2025-12-17",
+     "title": "Høring - forslag om å avvikle refusjon for laboratorieanalyser rekvirert av helprivate behandlere som ikke har avtale med det offentlige"
+    }
+   ],
+   "consultations_not_found_in_index": [],
+   "part_stated_as_not_consulted": false,
+   "report_apart": false,
+   "mentioned_but_not_the_basis": [],
+   "note": "",
+   "readers": 2,
+   "title": "Endringar i brukerromsloven og helse- og omsorgstjenesteloven (målgruppe, driftsavtale og unntak frå krava til brukarromlokala)"
+  },
+  {
+   "n": 60,
+   "case_id": 200245,
+   "proposition": "Prop. 76 L (2025-2026)",
+   "label": "consultation_in_index",
+   "consultation_pages": [
+    {
+     "page_id": "3146979",
+     "sent": "2026-01-23",
+     "deadline": "2026-02-20",
+     "title": "Høring - endringer i sikkerhetsloven § 8-16 og klareringsforskriften § 1 Omorganisering av klareringsmyndighetene"
+    }
+   ],
+   "consultations_not_found_in_index": [],
+   "part_stated_as_not_consulted": false,
+   "report_apart": false,
+   "mentioned_but_not_the_basis": [],
+   "note": "",
+   "readers": 1,
+   "title": "Endringer i sikkerhetsloven (organisering av klareringsmyndigheten)"
+  },
+  {
+   "n": 61,
+   "case_id": 200248,
+   "proposition": "Prop. 52 L (2025-2026)",
+   "label": "consultation_in_index",
+   "consultation_pages": [
+    {
+     "page_id": "3037489",
+     "sent": "2024-05-06",
+     "deadline": "2024-08-20",
+     "title": "Høring av utredning om endringer i reglene om standardisert utmåling av inntektstapserstatning til barn og standardisert erstatning etter yrkesskadeforsikringsloven - kapitaliseringsrente"
+    }
+   ],
+   "consultations_not_found_in_index": [],
+   "part_stated_as_not_consulted": false,
+   "report_apart": false,
+   "mentioned_but_not_the_basis": [],
+   "note": "",
+   "readers": 2,
+   "title": "Endringer i skadeserstatningsloven (inntektstapserstatning til barn - kapitaliseringsrente)"
+  },
+  {
+   "n": 62,
+   "case_id": 200252,
+   "proposition": "Prop. 61 L (2025-2026)",
+   "label": "consultation_in_index",
+   "consultation_pages": [
+    {
+     "page_id": "3040367",
+     "sent": "2024-05-28",
+     "deadline": "2024-09-15",
+     "title": "Høring - NOU 2024: 10 Ny motorferdsellov"
+    }
+   ],
+   "consultations_not_found_in_index": [],
+   "part_stated_as_not_consulted": false,
+   "report_apart": false,
+   "mentioned_but_not_the_basis": [],
+   "note": "",
+   "readers": 1,
+   "title": "Lov om motorferdsel i utmark og vassdrag (motorferdselloven)"
+  },
+  {
+   "n": 63,
+   "case_id": 200257,
+   "proposition": "Prop. 59 L (2025-2026)",
+   "label": "consultation_in_index",
+   "consultation_pages": [
+    {
+     "page_id": "3046630",
+     "sent": "2024-06-25",
+     "deadline": "2024-09-25",
+     "title": "Høring – skjult kameraovervåking ved bruk av mobilt kamera mv."
+    },
+    {
+     "page_id": "3144080",
+     "sent": "2025-12-19",
+     "deadline": "2026-03-13",
+     "title": "Høring - endringer i politiloven § 17 d - utvidelse av PSTs hjemmel for bruk av tvangsmidler i forebyggende øyemed"
+    }
+   ],
+   "consultations_not_found_in_index": [],
+   "part_stated_as_not_consulted": false,
+   "report_apart": false,
+   "mentioned_but_not_the_basis": [],
+   "note": "",
+   "readers": 2,
+   "title": "Endringer i straffeprosessloven mv. (skjult kameraovervåking ved bruk av mobilt kamera m.m.)"
+  },
+  {
+   "n": 64,
+   "case_id": 200262,
+   "proposition": "Prop. 51 L (2025-2026)",
+   "label": "consultation_in_index",
+   "consultation_pages": [
+    {
+     "page_id": "3143140",
+     "sent": "2025-12-16",
+     "deadline": "2026-02-02",
+     "title": "Høring av forslag om videreføring av midlertidige regler i lovverket som følge av ankomst av fordrevne fra Ukraina m.m."
+    },
+    {
+     "page_id": "3143069",
+     "sent": "2025-12-18",
+     "deadline": "2026-01-30",
+     "title": "Høring - forslag til endringer i utlendingsloven og utlendingsforskriften - saksbehandlingsreglene for kollektiv beskyttelse mv"
+    }
+   ],
+   "consultations_not_found_in_index": [],
+   "part_stated_as_not_consulted": false,
+   "report_apart": false,
+   "mentioned_but_not_the_basis": [
+    {
+     "page_id": "3150632",
+     "sent": "2026-03-02",
+     "deadline": "2026-03-15",
+     "title": "Høring - forslag til endringer i utlendingsforskriften § 7-5 a om midlertidig kollektiv beskyttelse"
+    },
+    {
+     "page_id": "3122017",
+     "sent": "2025-10-08",
+     "deadline": "2026-04-08",
+     "title": "Høring - forslag til ny lov om helsemessig og sosial beredskap (helseberedskapsloven)"
+    }
+   ],
+   "note": "",
+   "readers": 1,
+   "title": "Midlertidige endringer i lovverket som følge av ankomst av fordrevne fra Ukraina (videreføring m.m.)"
+  },
+  {
+   "n": 65,
+   "case_id": 200266,
+   "proposition": "Prop. 82 L (2025-2026)",
+   "label": "consultation_in_index",
+   "consultation_pages": [
+    {
+     "page_id": "3103100",
+     "sent": "2025-06-12",
+     "deadline": "2025-10-10",
+     "title": "Høring - Endringer i forurensningsloven § 3 og forurensningsforskriften – regulering av marine geoingeniørtiltak mv."
+    }
+   ],
+   "consultations_not_found_in_index": [
+    "Second consultation, on klimakvoteloven; sender and date not read from the passages, the text names a newsletter from Miljødirektoratet"
+   ],
+   "part_stated_as_not_consulted": false,
+   "report_apart": false,
+   "mentioned_but_not_the_basis": [],
+   "note": "",
+   "readers": 2,
+   "title": "Endringer i klimakvoteloven og forurensningsloven (utvidet virkeområde)"
+  },
+  {
+   "n": 66,
+   "case_id": 200278,
+   "proposition": "Prop. 88 L (2025-2026)",
+   "label": "consultation_in_index",
+   "consultation_pages": [
+    {
+     "page_id": "3147650",
+     "sent": "2026-01-30",
+     "deadline": "2026-03-13",
+     "title": "Høring - forslag om midlertidig endring av alkohollovens bestemmelse om maksimaltid for skjenking under fotball-VM for herrer 2026"
+    }
+   ],
+   "consultations_not_found_in_index": [],
+   "part_stated_as_not_consulted": false,
+   "report_apart": false,
+   "mentioned_but_not_the_basis": [],
+   "note": "",
+   "readers": 1,
+   "title": "Midlertidig endring av alkoholloven (unntak fra maksimaltiden for skjenking under fotball-VM for herrer 2026)"
+  },
+  {
+   "n": 67,
+   "case_id": 200312,
+   "proposition": "Prop. 95 LS (2025-2026)",
+   "label": "consultation_in_index",
+   "consultation_pages": [
+    {
+     "page_id": "3151708",
+     "sent": "2026-03-10",
+     "deadline": "2026-04-13",
+     "title": "Høring - registerordning under Tolletaten"
+    }
+   ],
+   "consultations_not_found_in_index": [
+    "Tolletaten, sent 5 May 2025, deadline 19 June 2025"
+   ],
+   "part_stated_as_not_consulted": false,
+   "report_apart": true,
+   "mentioned_but_not_the_basis": [
+    {
+     "page_id": "3124656",
+     "sent": "2025-10-15",
+     "deadline": "2026-01-15",
+     "title": "Høyring – redusert nedre grense i grunnrenteskatten og naturressursskatten for vasskraft"
+    }
+   ],
+   "note": "Tax proposition with many subjects; most subjects say nothing about a consultation.",
+   "readers": 2,
+   "title": "Endringar i skatte- og avgiftslovgivinga"
+  },
+  {
+   "n": 68,
+   "case_id": 200351,
+   "proposition": "Prop. 102 L (2025–2026)",
+   "label": "consultation_in_index",
+   "consultation_pages": [
+    {
+     "page_id": "3051779",
+     "sent": "2024-08-30",
+     "deadline": "2024-11-15",
+     "title": "Høring om reguleringen av taushetsplikt i tros- og livssynssamfunn mv."
+    },
+    {
+     "page_id": "3116210",
+     "sent": "2025-08-18",
+     "deadline": "2025-11-18",
+     "title": "Høring om regulering av taushetsplikt i tros- og livssynssamfunn mv."
+    }
+   ],
+   "consultations_not_found_in_index": [],
+   "part_stated_as_not_consulted": false,
+   "report_apart": false,
+   "mentioned_but_not_the_basis": [],
+   "note": "",
+   "readers": 1,
+   "title": "Endringer i trossamfunnsloven mv. (taushetsplikt)"
+  },
+  {
+   "n": 69,
+   "case_id": 200373,
+   "proposition": "Prop. 106 L (2025–2026)",
+   "label": "consultation_in_index",
+   "consultation_pages": [
+    {
+     "page_id": "3149452",
+     "sent": "2026-02-16",
+     "deadline": "2026-04-17",
+     "title": "Høring - endringer i regnskapsloven mv. (forenkling)"
+    }
+   ],
+   "consultations_not_found_in_index": [],
+   "part_stated_as_not_consulted": false,
+   "report_apart": false,
+   "mentioned_but_not_the_basis": [],
+   "note": "",
+   "readers": 2,
+   "title": "Endringer i regnskapsloven mv. (forenkling)"
+  },
+  {
+   "n": 70,
+   "case_id": 200404,
+   "proposition": "Prop. 111 LS (2025–2026)",
+   "label": "not_found_in_index",
+   "consultation_pages": [],
+   "consultations_not_found_in_index": [
+    "Direktoratet for medisinske produkter for Helse- og omsorgsdepartementet, sent 7 May 2025, deadline 6 Aug 2025"
+   ],
+   "part_stated_as_not_consulted": false,
+   "report_apart": false,
+   "mentioned_but_not_the_basis": [],
+   "note": "",
+   "readers": 1,
+   "title": "Endringar i lov om medisinsk utstyr (gjennomføring av forordning (EU) 2024/568 om gebyrer og avgifter som skal betales til Det europeiske legemiddelbyrå (EMA)) og samtykke til godkjenning av EØS-komiteen si avgjerd nr. 70/2026 om innlemming av forordninga i EØS-avtalen"
+  }
+ ]
+}
