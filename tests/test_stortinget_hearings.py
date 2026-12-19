@@ -30,8 +30,15 @@ PROGRAMME = [{"dato": DATE, "horingsprogram_element_liste": [
     {"rekkefolge_nummer": 5, "tidsangivelse": "09.00 - 09.03", "tekst": f"Nho ; {SPEAKERS}"},
     {"rekkefolge_nummer": 6, "tidsangivelse": "", "tekst": "Pause; kaffe"},
 ]}]
-INPUT = [{"id": 65530, "dato": "2025-10-21T18:24:49+02:00", "organisasjon": "Abelia", "tittel": "Abelias innspill", "tekst": "<p>Hemmelig tekst</p>"},
-         {"id": 65529, "dato": "2025-10-20T10:00:00+02:00", "organisasjon": "ABELIA", "tittel": "Mer", "tekst": "<p>Hemmelig tekst</p>"}]
+PERSON = "Kari Oppdiktet Nordmann"
+INPUT = [{"id": 65530, "dato": "2025-10-21T18:24:49+02:00", "organisasjon": "Oppdiktet Forening", "tittel": "Foreningens innspill", "tekst": "<p>Hemmelig tekst</p>"},
+         {"id": 65529, "dato": "2025-10-20T10:00:00+02:00", "organisasjon": "OPPDIKTET FORENING", "tittel": "Mer", "tekst": "<p>Hemmelig tekst</p>"},
+         {"id": 65531, "dato": "2025-10-21T19:00:00+02:00", "organisasjon": PERSON, "tittel": f"Innspill fra {PERSON}", "tekst": "<p>Hemmelig tekst</p>"},
+         {"id": 65532, "dato": "2025-10-21T19:01:00+02:00", "organisasjon": "Privatperson", "tittel": "Min mening", "tekst": "<p>Hemmelig tekst</p>"},
+         {"id": 65533, "dato": "2025-10-21T19:02:00+02:00", "organisasjon": "Anonym", "tittel": "Uten navn", "tekst": "<p>Hemmelig tekst</p>"},
+         {"id": 65534, "dato": "2025-10-21T19:03:00+02:00", "organisasjon": f"{PERSON} (privat)", "tittel": "Som privatperson", "tekst": "<p>Hemmelig tekst</p>"},
+         {"id": 65535, "dato": "2025-10-21T19:04:00+02:00", "organisasjon": "nho", "tittel": "NHOs innspill", "tekst": "<p>Hemmelig tekst</p>"},
+         {"id": 65536, "dato": "2025-10-21T19:05:00+02:00", "organisasjon": f"{PERSON}, lærer ved Oppdiktet skole", "tittel": "Fra en lærer", "tekst": "<p>Hemmelig tekst</p>"}]
 
 
 class Source:
@@ -98,8 +105,9 @@ def test_organisations_are_kept_exactly_as_written_and_spellings_are_not_merged(
     manifest, heard, _, _ = _run(tmp_path)
     oral = heard[10005544]
     assert oral["organisations_on_the_programme"] == ["LANDSORGANISASJONEN I NORGE", "NHO", "Nho"]
-    assert [i["organisation_as_written"] for i in oral["inputs"]] == ["ABELIA", "Abelia"]
-    assert manifest["organisation_strings"] == 5 and "nothing is merged" in manifest["organisations"]
+    shown = [i["organisation_as_written"] for i in oral["inputs"] if i["organisation_as_written"]]
+    assert shown == ["OPPDIKTET FORENING", "Oppdiktet Forening", "nho"]  # two spellings stay two strings
+    assert manifest["organisation_strings"] == 6 and "nothing is merged" in manifest["organisations"]
     assert not any("orgnr" in key or "organisation_number" in key for key in json.dumps(oral))
 
 
@@ -125,7 +133,8 @@ def test_no_person_gets_a_field_an_id_or_a_count(tmp_path):
 
     all_keys = set(keys(list(heard.values()))) | set(keys(links)) | set(keys(manifest))
     for word in ("person", "speaker", "name_of", "representative", "taler", "deltaker"):
-        assert not any(word in key.lower() for key in all_keys if key not in ("persons",)), word
+        # "persons" is a note in the manifest, and "private_person" is a sender category the source itself gives
+        assert not any(word in key.lower() for key in all_keys if key not in ("persons", "private_person")), word
     assert isinstance(manifest["persons"], str)  # a note, not a count
     # The names are in the source text of the programme line and nowhere else.
     for hearing in heard.values():
@@ -146,17 +155,53 @@ def _strings(value, path=""):
         yield path, value
 
 
-def test_input_is_id_date_organisation_and_title_and_never_its_text(tmp_path):
+def test_the_sender_of_an_input_is_shown_only_on_a_positive_sign_that_it_is_an_organisation(tmp_path):
+    manifest, heard, links, _ = _run(tmp_path)
+    by_id = {i["source_id"]: i for i in heard[10005544]["inputs"]}
+    assert [(n, by_id[n]["sender_kind"], by_id[n]["organisation_as_written"], by_id[n]["title"]) for n in sorted(by_id)] == [
+        (65529, "organisation", "OPPDIKTET FORENING", "Mer"),                 # the name has a word only an organisation has
+        (65530, "organisation", "Oppdiktet Forening", "Foreningens innspill"),
+        (65531, "not_shown", None, None),                                     # a personal name: no sender, no title
+        (65532, "private_person", None, None),                                # the source's own word
+        (65533, "anonymous", None, None),
+        (65534, "private_person", None, None),                                # a name with "(privat)"
+        (65535, "organisation", "nho", "NHOs innspill"),                      # the same string is on a hearing programme
+        (65536, "not_shown", None, None)]                                     # a name and a workplace
+    assert manifest["inputs_by_sender_kind"] == {"anonymous": 1, "not_shown": 2, "organisation": 4, "private_person": 2}
+    everything = json.dumps([list(heard.values()), links, manifest], ensure_ascii=False)
+    for secret in (PERSON, "Oppdiktet Nordmann", "Min mening", "Som privatperson", "Fra en lærer", "Oppdiktet skole"):
+        assert secret not in everything, secret
+    assert "free text the sender fills in" in manifest["senders"]
+
+
+def test_the_rule_for_showing_a_sender_errs_towards_not_showing():
+    on_programmes = {"abelia", "nho"}
+    kind = lambda text: hearings.sender_kind(text, on_programmes)
+    assert [kind(t) for t in ("Abelia", "ABELIA ", "N H O")] == ["organisation"] * 3
+    assert [kind(t) for t in ("Oppdiktet kommune", "Norsk Oppdiktet Forbund", "Oppdiktet AS", "Stiftelsen Oppdiktet")] == ["organisation"] * 4
+    assert [kind(t) for t in ("Virke", "Spekter", "Ola Oppdiktet Hansen", "", None)] == ["not_shown"] * 5  # unknown: not shown
+    assert [kind(t) for t in ("Anonym", " anonym ", "Anonymt")] == ["anonymous"] * 3
+    assert [kind(t) for t in ("Privat", "privatperson", "Ola Oppdiktet Hansen (privat)", "Privatperson Ola Oppdiktet Hansen")] == ["private_person"] * 4
+    assert kind("Ola Oppdiktet Hansen, Universitetet i Oppdiktet") == "not_shown" and kind("Lærer ved Oppdiktet skole") == "not_shown"
+
+
+def test_an_input_keeps_its_id_and_date_and_never_its_text(tmp_path):
     manifest, heard, _, _ = _run(tmp_path)
-    assert heard[10005544]["inputs"] == [
-        {"id": "storting:hearing_input:65529", "source_id": 65529, "hearing": "storting:hearing:10005544",
-         "date": "2025-10-20T10:00:00+02:00", "organisation_as_written": "ABELIA", "title": "Mer"},
-        {"id": "storting:hearing_input:65530", "source_id": 65530, "hearing": "storting:hearing:10005544",
-         "date": "2025-10-21T18:24:49+02:00", "organisation_as_written": "Abelia", "title": "Abelias innspill"}]
+    first = heard[10005544]["inputs"][0]
+    assert first == {"id": "storting:hearing_input:65529", "source_id": 65529, "hearing": "storting:hearing:10005544",
+                     "date": "2025-10-20T10:00:00+02:00", "sender_kind": "organisation",
+                     "organisation_as_written": "OPPDIKTET FORENING", "title": "Mer"}
     everything = "".join((tmp_path / name).read_text() for name in (f"stortinget_hearings_{SESSION}.jsonl",
                                                                    f"stortinget_hearing_cases_{SESSION}.jsonl"))
     assert "Hemmelig tekst" not in everything and manifest["not_stored"] == "the text of an input"
-    assert manifest["inputs"] == 3 and manifest["hearings_with_input"] == 2
+    assert manifest["inputs"] == 9 and manifest["hearings_with_input"] == 2
+
+
+def test_the_text_of_a_programme_line_is_kept_exactly():
+    line = "NHO; Kari Oppdiktet, direktør  "
+    (entry,) = hearings.programme_entries([{"dato": DATE, "horingsprogram_element_liste": [
+        {"rekkefolge_nummer": 1, "tidsangivelse": "08.30 - 08.35", "tekst": line}]}])
+    assert entry["text_as_written"] == line and entry["organisation_as_written"] == "NHO"
 
 
 def test_a_date_stortinget_has_not_set_is_no_date(tmp_path):
