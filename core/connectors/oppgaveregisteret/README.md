@@ -46,7 +46,21 @@ A form record (`type: reporting_form`) has the id `service:brreg:{guid}`, the id
 | Forms with at least one link to a current law or section | 796 |
 | Distinct laws and sections reached | 117 laws, 295 sections |
 
-The regulation links are not checked against the regulations pack; the resolver marks them `unverified`, as it does for every regulation.
+The table above is from the run without the regulations pack. With it (issue #89, 19 December 2026):
+
+| Regulation links | Count |
+|---|---|
+| To a document in the pack of central regulations | 743 of 893 (715 central regulations, 28 delegations of authority), 242 documents |
+| To a regulation that is not in that pack | 150, to 71 regulations. Not called repealed: local regulations and others were never in the pack |
+| Stating a section | 529 |
+| Resolved to a section in the regulation | 401, on 276 sections, from 232 forms |
+| Stating a section the regulation does not have | 61 (14 of them §§ 7-5-10 and 7-5-12 of one regulation) |
+| Stating a number the regulation has twice | 8 |
+| Section not looked up, regulation not in the pack | 59 |
+| Title the form writes and the regulation its code names share no word | 8 links, 6 pairs. Two are spellings ("Fôrvareforskriften", "Ekslplosivforskriften"); the mark does not tell those apart |
+| Code says law, and a regulation in the pack has the number | 3 codes: `LOV-2007-06-29-876`, `LOV-2010-04-29-611`, `LOV-2020-12-17-2950`. Marked, not corrected |
+
+With both packs, 1,213 of the 2,202 links land on a section and 1,879 on a document in a pack.
 
 ## Limits
 
