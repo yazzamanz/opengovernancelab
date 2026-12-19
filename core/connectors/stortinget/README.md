@@ -26,7 +26,7 @@ The run fails (`ok: false`, exit code 1) when there are no cases, when an id occ
 
 What the source does not hold:
 
-- **Whether the government has followed up a request** (anmodningsvedtak). `follow_up` is always null. The government reports this once a year in a white paper.
+- **Whether the government has followed up a request** (anmodningsvedtak). `follow_up` is always null here. The government reports this once a year in a white paper, which the [`regjeringen` connector](../regjeringen/README.md) reads.
 - **One list of cases across sessions.** A case carried over to the next session is in both sessions' answers with the same id: 133 of the cases in 2025-2026 and 2026-2027. Whoever reads two sessions together must count a case once; `ogl_ontology.storting` does.
 - **Laws passed.** The decision list has requests, budget decisions, general decisions and constitutional decisions. A law case is followed through its case record and status.
 

@@ -142,18 +142,23 @@ python -m ogl_ontology.lawgraph GRAPH.json eu --celex 32016R0679          # who 
 | `top` | 4. Simplification, first step | Sections or documents by the number of other documents that refer to them. | Not a finding that a provision is unclear, outdated or in conflict. No suggestion is generated. |
 | `eu` | 3. EØS, first step | EU acts cited in Norwegian laws and regulations, by CELEX number, with the citing sections. | Not a statement of implementation, and no lookup in EUR-Lex. An act named without a link is not counted. |
 
-## `storting/` (issue #53)
+## `storting/` (issues #53 and #56)
 
 `ogl_ontology.storting` sets the cases and decisions from the `stortinget` connector against the law graph and the state budget.
 
 - **Requests to the government and law cases, with the laws they name.** A mention is a law's name found in the text. It is not a link class, and it does not say the decision changes the law. A name two laws share is reported as ambiguous and not resolved.
 - **The budget check.** The amount per chapter and post in Stortinget's budget decisions next to the adopted amount in DFØ's file.
+- **Follow-up status of requests** (issue #56), when the government's yearly report is given. A request is found in the report by its session and number. The status is the ministry's own: it ends its reporting, or it keeps reporting.
 
 ```bash
 python -m stortinget session 2025-2026 --out /tmp/stortinget
+python -m regjeringen requests 2026-2027 --out /tmp/regjeringen
 python core/ontology/lab/run_storting_tracker.py --stortinget /tmp/stortinget --session 2025-2026 \
-    --graph corpus_graph.json --budget /tmp/budget/state_budget_lines.jsonl --year 2026 --out /tmp/stortinget
+    --graph corpus_graph.json --budget /tmp/budget/state_budget_lines.jsonl --year 2026 \
+    --follow-up /tmp/regjeringen/government_follow_up_2026-2027.jsonl --out /tmp/stortinget
 ```
+
+The script looks for the connector's manifest next to the `--follow-up` file. It refuses records from a run that failed its checks, and warns when there is no manifest.
 
 On 19 December 2026, sessions 2025-2026 and 2026-2027 together:
 
@@ -162,10 +167,14 @@ On 19 December 2026, sessions 2025-2026 and 2026-2027 together:
 - 133 law cases. The title of 112 names a law in the graph.
 - 105 laws are named by a unique name at least once.
 - Budget 2026: 1,598 chapters and posts in Stortinget's decisions. 1,597 have the same amount as DFØ's adopted budget. One (chapter 5999 post 90) is not in DFØ's file. Four posts with an adopted amount in DFØ's file are not in the decisions' amounts: post 24 "Driftsresultat" under chapters 2445, 2460, 2470 and 5440, where Stortinget's table gives the parts on the rows below and no amount on the post row. The connector counts four such rows. A further 46 posts in DFØ's file have no adopted row; they came into the budget during the year and are counted apart.
+- Follow-up, from Meld. St. 4 (2026–2027): of the 486 requests from 2025-2026, the ministries keep reporting on 270 and end their reporting on 208. Four are worded differently in the report and get no status (requests 58, 437, 566 and 567). One is in the report with an empty status (request 76) and three are not in it (requests 4, 43 and 455). The 169 requests from 2026-2027 were made after the report. Of the 35 requests from 2025-2026 that name a law, 25 are still reported on.
+- The wording check on the 483 joined requests: 442 read the same in both sources, 31 are close (mostly bokmål against nynorsk), 5 start the same, 1 has no quote in the report, and 4 differ. Requests 566 and 567 stand under each other's numbers in the report, so each would get the other's text and status. A request with a wording that differs therefore has the status `wording_differs`; what the report says under its number is kept in `follow_up` for a person to read.
+- Still reported on, per ministry (requests from 2025-2026): Helse- og omsorgsdepartementet 66 of 103, Nærings- og fiskeridepartementet 29 of 36, Finansdepartementet 24 of 35, Justis- og beredskapsdepartementet 24 of 37, Forsvarsdepartementet 21 of 27.
 
 Limits:
 
-- **No follow-up status.** Stortinget's data does not say whether a request has been followed up.
+- **The status is the ministry's view.** "Ends reporting" means the ministry considers the request dealt with. Stortinget's control committee decides afterwards whether it agrees, and that is not read. Nothing is read out of the ministry's text.
+- **One report.** Only the 2026-2027 report is read. It lists 488 rows for older sessions, which are in the connector's file and not in this view unless those sessions are given. How long a request has stayed open cannot be seen from one report.
 - **Most requests name no law.** 608 of 655 do not write a law's name. Nothing is guessed from their subject.
 - **The name check is a reading by hand, not a measured error rate.** I read 25 randomly drawn short-name mentions and QA read all 47 request mentions and all full-title matches at `c3b6a78`; none named a wrong law. Law cases that are missed are not counted as errors: 21 law cases name no law in the graph, among them new laws that are not in the pack yet.
 - A case carried over is listed under both sessions by Stortinget. It is one case here, with the record of the last session given and both in `sessions`.

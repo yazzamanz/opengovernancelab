@@ -37,10 +37,11 @@ ogl-public-services = "public_services.__main__:main"
 ogl-ssb = "ssb_pxweb.__main__:main"
 ogl-dfo = "dfo_statsregnskap.__main__:main"
 ogl-stortinget = "stortinget.__main__:main"
+ogl-regjeringen = "regjeringen.__main__:main"
 
 [tool.setuptools.packages.find]
-where = ["core/agents/law_graph_agent", "core/connectors/public_services", "core/connectors/ssb_pxweb", "core/connectors/dfo_statsregnskap", "core/connectors/stortinget", "core/ontology"]
-include = ["law_graph_agent*", "public_services*", "ssb_pxweb*", "dfo_statsregnskap*", "stortinget*", "ogl_ontology*"]
+where = ["core/agents/law_graph_agent", "core/connectors/public_services", "core/connectors/ssb_pxweb", "core/connectors/dfo_statsregnskap", "core/connectors/stortinget", "core/connectors/regjeringen", "core/ontology"]
+include = ["law_graph_agent*", "public_services*", "ssb_pxweb*", "dfo_statsregnskap*", "stortinget*", "regjeringen*", "ogl_ontology*"]
 
 [tool.setuptools.package-data]
 law_graph_agent = ["schema.yaml", "shapes/*.ttl"]
@@ -49,7 +50,7 @@ ogl_ontology = ["groups/data/*.csv", "budget/data/*.csv"]
 
 [tool.pytest.ini_options]
 testpaths = ["core/agents/law_graph_agent/tests", "tests"]
-pythonpath = ["core/agents/law_graph_agent", "core/connectors/public_services", "core/connectors/ssb_pxweb", "core/connectors/dfo_statsregnskap", "core/connectors/stortinget", "core/ontology"]
+pythonpath = ["core/agents/law_graph_agent", "core/connectors/public_services", "core/connectors/ssb_pxweb", "core/connectors/dfo_statsregnskap", "core/connectors/stortinget", "core/connectors/regjeringen", "core/ontology"]
 markers = [
   "pack_smoke: full NLOD pack smoke (--pack-report); requires NLOD pack",
 ]
