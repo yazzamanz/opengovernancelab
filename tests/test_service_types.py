@@ -1,0 +1,98 @@
+"""Proposed service types and their check against the law graph (issue #94). Invented law text in the small graph."""
+
+import copy
+
+import pytest
+
+from ogl_ontology.services import check_draft, load_draft, load_reviews, review_sheet, service_types
+
+
+def node(type_, id_, **fields):
+    return {"type": type_, "id": id_, **fields}
+
+
+def section(number, key, title, text, status="in_force"):
+    return [node("section", f"section:{number}:{key}", law_id=f"law:{number}", number=key, title=title, status=status),
+            node("paragraph", f"p:{number}:{key}", section_id=f"section:{number}:{key}", ordinal=1, kind="ledd", text=text)]
+
+
+GRAPH = [
+    node("law", "law:2001-01-01-1", title="Lov om oppdiktede kommunale tjenester", dokid="NL/lov/2001-01-01-1"),
+    *section("2001-01-01-1", "1", "§ 1. Ansvar", "Kommunen skal sørge for tjenester etter loven."),
+    *section("2001-01-01-1", "1a", "§ 1a. Plan", "Kommunen skal ha en plan."),
+    *section("2001-01-01-1", "1b", "§ 1b. Tilsyn", "Kommunen skal føre tilsyn."),
+    *section("2001-01-01-1", "2", "§ 2. Stønad", "Den som ikke kan sørge for seg selv, har krav på stønad."),
+    *section("2001-01-01-1", "3", "§ 3. Bibliotek", "Til dette formålet skal alle kommuner ha et bibliotek."),
+    *section("2001-01-01-1", "4", "§ 4. Opphevet", "Kommunen skal føre register.", status="repealed"),
+]
+DRAFT = {"drafted": "2026-12-19", "laws_gone_through": ["Tjenesteloven"], "laws_not_gone_through_nb": "Resten.", "left_out_on_purpose": [],
+         "kostra_functions_note": "Note.", "service_types": [
+    {"id": "service_type:stoenad", "label_nb": "Stønad", "level": "kommune", "recipients_nb": "De som trenger det",
+     "legal_basis": [{"ref": "LOV-2001-01-01-1 § 2", "role": "right"}, {"ref": "LOV-2001-01-01-1 § 1", "role": "responsibility"}],
+     "kostra_functions": ["281"], "service_area": None, "rationale": "Section 2 gives the claim.", "open_point": None},
+    {"id": "service_type:bibliotek", "label_nb": "Bibliotek", "level": "kommune", "recipients_nb": "Alle",
+     "legal_basis": [{"ref": "LOV-2001-01-01-1 § 3", "role": "duty"}, {"ref": "LOV-2001-01-01-1 § 4", "role": "duty"}],
+     "kostra_functions": [], "service_area": None, "rationale": "Section 3 says so.", "open_point": "No function."},
+]}
+NO_REVIEWS = {"decisions": {}}
+
+
+def test_each_section_is_checked_and_the_readers_marks_are_worked_out():
+    found = service_types(GRAPH, DRAFT, NO_REVIEWS)
+    first, second = found["records"]
+    assert [(b["section"], b["status"], b["marked_by"]) for b in first["legal_basis"]] == [
+        ("section:2001-01-01-1:2", "in_force", ["rights_reader"]), ("section:2001-01-01-1:1", "in_force", ["duty_reader"])]
+    assert first["every_section_found"] and first["found_by_a_reader"]
+    assert [(b["section"], b["status"], b["marked_by"]) for b in second["legal_basis"]] == [
+        ("section:2001-01-01-1:3", "in_force", []), (None, "not_found_in_force_in_the_law_graph", [])]
+    assert second["every_section_found"] is False and second["found_by_a_reader"] is False
+    report = found["report"]
+    assert report["sections_not_found"] == ["LOV-2001-01-01-1 § 4"] and report["service_types_no_reader_would_have_found"] == ["service_type:bibliotek"]
+    assert report["cited_sections_by_which_reader_marks_them"] == {"rights_reader": 1, "duty_reader": 1, "neither_reader": 1}
+
+
+def test_every_entry_is_a_proposal_until_the_owner_decides():
+    records = service_types(GRAPH, DRAFT, NO_REVIEWS)["records"]
+    assert {r["review_status"] for r in records} == {"unreviewed"} and all(r["reviewed_by"] is None for r in records)
+    assert all(r["link_class"] == "curated" and r["confidence"] is None and r["proposed_by"] == "builder session (AI)" for r in records)
+    decided = {"decisions": {"service_type:stoenad": {"decision": "accepted", "by": "en fagperson (oppdiktet)", "date": "2026-12-20", "note": "ok"}}}
+    records = service_types(GRAPH, DRAFT, decided)["records"]
+    assert [(r["review_status"], r["reviewed_by"], r["review_date"]) for r in records] == [("accepted", "en fagperson (oppdiktet)", "2026-12-20"), ("unreviewed", None, None)]
+
+
+@pytest.mark.parametrize("change", [
+    lambda d, r: d["service_types"][0].update(id="Stønad"),
+    lambda d, r: d["service_types"][1].update(id="service_type:stoenad"),
+    lambda d, r: d["service_types"][0].update(level="stat"),
+    lambda d, r: d["service_types"][0].update(rationale=" "),
+    lambda d, r: d["service_types"][0].update(legal_basis=[]),
+    lambda d, r: d["service_types"][0]["legal_basis"][0].update(role="basis"),
+    lambda d, r: d["service_types"][0]["legal_basis"][0].update(ref="sosialtjenesteloven § 18"),
+    lambda d, r: d["service_types"][0].update(kostra_functions=["28"]),
+    lambda d, r: d["service_types"][0].update(service_area="service_area:finnes-ikke"),
+    lambda d, r: r["decisions"].update({"service_type:ukjent": {"decision": "accepted", "by": "x", "date": "2026-12-20"}}),
+    lambda d, r: r["decisions"].update({"service_type:stoenad": {"decision": "ok", "by": "x", "date": "2026-12-20"}}),
+    lambda d, r: r["decisions"].update({"service_type:stoenad": {"decision": "accepted", "by": "x"}}),
+    lambda d, r: r["decisions"].update({"service_type:stoenad": {"decision": "accepted", "date": "2026-12-20"}}),   # nobody named
+])
+def test_a_broken_draft_is_refused(change):
+    draft, reviews = copy.deepcopy(DRAFT), copy.deepcopy(NO_REVIEWS)
+    change(draft, reviews)
+    with pytest.raises(ValueError):
+        check_draft(draft, reviews)
+
+
+def test_review_sheet_says_what_is_not_found():
+    found = service_types(GRAPH, DRAFT, NO_REVIEWS)
+    sheet = review_sheet(found["records"], found["report"])
+    assert "## 1. Stønad" in sheet and "Lov om oppdiktede kommunale tjenester § 2 (right; found by: rights reader)" in sheet
+    assert "Lov om oppdiktede kommunale tjenester § 4 (duty; found by: neither reader) — NOT FOUND IN FORCE IN THE LAW GRAPH" in sheet
+    assert "- **KOSTRA functions:** not worked out" in sheet and "- **Open point:** No function." in sheet
+
+
+def test_the_committed_draft_keeps_the_rules_and_holds_no_decision_yet():
+    draft, reviews = load_draft(), load_reviews()
+    check_draft(draft, reviews)
+    assert len(draft["service_types"]) == 49 and reviews["decisions"] == {}
+    assert "not covered in full" in draft["coverage_note"]
+    assert all(entry["rationale"][0].isupper() for entry in draft["service_types"])
