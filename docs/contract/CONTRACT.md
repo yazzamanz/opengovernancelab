@@ -5,7 +5,7 @@ date: "2026-12-18"
 status: proposed
 source: "Issue #3 draft v0.1, reconciled on 18 Dec 2026 with main law_graph_agent and merged PR #21; sections 1-4 brought in line with main ea946c3 (PRs #32, #34, #35) in PR #38; SSB population, user groups and `GJELDER_GRUPPE` added for issue #41; KOSTRA service users for issue #43"
 related:
-  issues: [3, 10, 12, 13, 18, 41, 43, 51, 53, 56, 58, 59, 60, 61, 62, 63, 64, 70, 71]
+  issues: [3, 10, 12, 13, 18, 41, 43, 51, 53, 56, 58, 59, 60, 61, 62, 63, 64, 70, 71, 72]
   prs: [21, 22, 26, 32, 34, 35, 38, 42, 44, 45, 49, 50, 52]
 sources:
   - id: issue-3
@@ -359,6 +359,16 @@ A section id in `to` is looked up in the law graph by law and section number. It
 - **`votes`.** `id`, `time`, `topic`, `adopted`, `for`, `against`, `absent`, `alternative_to`. Who voted what is not stored, and no person is. Stortinget's vote data starts in session 2011-2012; nothing is claimed about votes before that.
 - **`storting_publication`.** `id`, `type`, `source_id`, `session`, `publication_type` (the list it came from: `lovvedtak` or `lovanmerkning`), `type_code`, `title`, `available`, `formats`, `provenance`.
 - **Calls.** Two per law case plus three, with a pause that keeps the run under Stortinget's limit of 100 a minute. The manifest records `calls`.
+
+**Section notes (issue #72, first part).** What `python -m law_graph_agent.section_notes` emits from the current-laws pack: one `section_note` per note Lovdata writes under a part of a law, and one link per act a note names.
+
+- **`section_note`.** `id` (`section_note:{lov_id}:{position}`, the position of the note in the file), `type`, `law`, `parent_kind` (`section`, `chapter`, `future_section`, `document_change`, `document`), `parent_classes`, `parent_anchor`, `parent_node`, `text`, `starts`, `links`, `position`, `provenance`. A note under an element of another kind fails the run.
+- **`parent_node` is looked up, not built.** It is the section's node when the graph of the same file has a section with that anchor, the law's node for a note under the document, and null otherwise. A note under a chapter has null, because chapters are not matched to graph nodes.
+- **`links` in a note.** `href`, `kind`, `target`, `part`. `law` and `regulation` are current documents and get a target (`law:…`, `forskrift:…`); `part` holds what follows the document in the address (`/§28`). `historic` (`HIST/…`, an earlier version), `treaty`, `eu`, `preparatory_work` and `other` get no target.
+- **`HAR_ENDRINGSLOV`** (`section_amendment_links.jsonl`). The part of the law has this amending act, by the note Lovdata writes under it. `id` `link:` plus 20 hex characters of sha256(type, part, act), `link_class` `asserted`, `method` `source_asserted`, `asserted_by` `lovdata`, `from` the part's node, `to` the act, `law`, `notes`, `note_starts`, `evidence` (the note), `confidence` and `review_status` null. One link per part and act, however often the note names it.
+- **What gives no link.** A link to a regulation (a commencement order, not an amending act); a link to a section or chapter of another law (a reference); `HIST/` and the other kinds; a note whose part has no node.
+- **The wording of a note is not classified.** "Endret ved", "Tilføyd ved", "Opphevet ved" and "Svarer til" all give the same link, with the words kept in `note_starts`. Nothing says who wrote a change, and the list of acts under a part is not claimed to be complete back in time.
+- **`section_history` and `amendment_coverage`** (`ogl_ontology.lawchain`) put these links next to the `law_origin` of each act. An act from before 2001 has `origin: not_in_lovtidend_packs`.
 
 **`law_chain` (issues #70 and #71).** What `ogl_ontology.lawchain` returns: one row per `HAR_LOVVEDTAK` link whose law decision is from a session that was read from Stortinget.
 

@@ -34,6 +34,25 @@ python -m law_graph_agent /path/to/gjeldende-lover.tar.bz2 --pack-report
 | `fixtures/hol_excerpt.html` | Synthetic HTML fixture (legacy dual-path) |
 | `tests/` | Deterministic unit + negative schema tests |
 
+## The notes under a section (issue #72, first part)
+
+In the current-laws pack a section that has been changed ends with a note from Lovdata, such as "Endra ved lover 9 juni 2006 nr. 17, 29 juni 2007 nr. 92 (ikr. 1 juli 2007 iflg. res. 29 juni 2007 nr. 757)". Each act in it is a link.
+
+```bash
+python -m law_graph_agent.section_notes --laws gjeldende-lover.tar.bz2 --out /tmp/notes
+```
+
+It writes `section_notes.jsonl` (one record per note, 17 MB), `section_amendment_links.jsonl` (31 MB) and `section_notes.manifest.json`. Nothing is committed.
+
+- **A link `HAR_ENDRINGSLOV` goes from the part of the law to each act the note names.** It is Lovdata's statement. The words of the note ("endret", "tilføyd", "opphevet", "svarer til") are kept as written in `note_starts` and `evidence`; they are not classified.
+- **The part is looked up in the graph of the same file.** A note under a section gives a link from that section's node; a note under the document gives one from the law. A note under a chapter gives no link, because chapters are not matched to graph nodes; it is still a record.
+- **A link to a regulation in a note is a commencement order,** not an amending act, and gives no link. `HIST/` links are earlier versions and get no target. A link to a section of another law is a reference and gives no link.
+- A note under an element the reader does not know fails the run.
+
+On the pinned pack: 15,177 notes in 580 laws (the nynorsk file of the Constitution is left out, as in the combined graph), 55,383 links in them (34,136 to laws, 21,183 to regulations, 36 to earlier versions, 28 to other things), and 32,457 amendment links from 13,978 parts of laws to 3,139 acts. Of the 28,886 sections of laws in the graph, 13,977 have a note with at least one act.
+
+**Not claimed:** that the list of acts under a section is complete back in time, or who wrote a change.
+
 ## How old the law data is
 
 Lovdata rebuilds its public packs every night under the same file name. One day after the current pin, the

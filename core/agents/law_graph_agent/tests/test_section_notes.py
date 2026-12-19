@@ -1,0 +1,142 @@
+"""The notes under parts of a law that name the acts which changed them. Made-up pack, no network."""
+
+from __future__ import annotations
+
+import io
+import json
+import tarfile
+
+import pytest
+
+from law_graph_agent import section_notes
+
+
+def _law(dokid, legacy, title, body, language="nb"):
+    return (f'<html lang="{language}"><head><title>{title}</title></head><body><header class="documentHeader">'
+            f'<dl class="data-document-key-info"><dd class="dokid">{dokid}</dd><dd class="legacyID">{legacy}</dd>'
+            f'<dd class="title">{title}</dd><dd class="titleShort">{title}</dd></dl></header>'
+            f'<main class="documentBody" id="dokument">{body}</main></body></html>')
+
+
+def _section(number, anchor, note=""):
+    return (f'<article class="legalArticle" id="{anchor}"><h3 class="legalArticleHeader">'
+            f'<span class="legalArticleValue">§ {number}</span></h3>'
+            f'<article class="legalP" id="{anchor}-ledd-1">Tekst.</article>{note}</article>')
+
+
+def _note(inner):
+    return f'<article class="changesToParent">{inner}</article>'
+
+
+NOTE_1 = _note('Endra ved lover <a href="lov/2006-06-09-17">9 juni 2006 nr. 17</a>, <a href="lov/2007-06-29-92">29 juni 2007 nr. 92</a> '
+               '(ikr. 1 juli 2007 iflg. <a href="forskrift/2007-06-29-757">res. 29 juni 2007 nr. 757</a>), '
+               '<a href="lov/2006-06-09-17">9 juni 2006 nr. 17</a>.')
+NOTE_2 = _note('Tilføyd ved lov <a href="lov/2015-06-19-75">19 juni 2015 nr. 75</a>, jf. <a href="lov/1967-02-10/§28">fvl. § 28</a>, '
+               '<a href="HIST/lov/2003-07-04-84-20150801">tidligere versjon</a>, <a href="eu/32016r0679">forordning</a>, '
+               '<a href="traktat/1950-11-04-1">EMK</a>, <a href="forarbeid/inns-o-127-200203">Innst.</a>, <a href="noe/rart">rart</a>.')
+BODY = (_section("1-1", "kapittel-1-paragraf-1", NOTE_1) + _section("1-2", "kapittel-1-paragraf-2", NOTE_2)
+        + _section("1-3", "kapittel-1-paragraf-3")
+        + '<section class="section" id="kapittel-2"><h2>Kapittel 2</h2>'
+        + _section("2-1", "kapittel-2-paragraf-1")
+        + _note('Kapitlet tilføyd ved lov <a href="lov/2022-06-10-39">10 juni 2022 nr. 39</a>.') + '</section>'
+        + _note('Lovens tittel endret ved lov <a href="lov/2001-06-15-79">15 juni 2001 nr. 79</a>.'))
+FILES = {
+    "nl/nl-20030704-084.xml": _law("NL/lov/2003-07-04-84", "LOV-2003-07-04-84", "Privatskolelova", BODY),
+    "nl/nl-20200101-001.xml": _law("NL/lov/2020-01-01-1", "LOV-2020-01-01-1", "Lov uten noter", _section("1", "paragraf-1")),
+}
+
+
+def _pack(path, files):
+    with tarfile.open(path, "w:bz2") as archive:
+        for name, text in files.items():
+            data = text.encode("utf-8")
+            info = tarfile.TarInfo(name=name)
+            info.size, info.mtime = len(data), 1781000000
+            archive.addfile(info, io.BytesIO(data))
+    return path
+
+
+@pytest.fixture
+def out(tmp_path):
+    manifest = section_notes.run(tmp_path / "out", _pack(tmp_path / "gjeldende-lover.tar.bz2", FILES), "2026-12-19T00:00:00Z")
+    read = lambda name: [json.loads(line) for line in (tmp_path / "out" / name).read_text().splitlines()]
+    return manifest, read("section_notes.jsonl"), read("section_amendment_links.jsonl")
+
+
+def test_every_note_is_a_record_with_its_text_and_the_part_it_stands_under(out):
+    manifest, notes, _ = out
+    assert [(n["parent_kind"], n["parent_anchor"], n["parent_node"]) for n in notes] == [
+        ("section", "kapittel-1-paragraf-1", "section:2003-07-04-84:kapittel-1-paragraf-1"),
+        ("section", "kapittel-1-paragraf-2", "section:2003-07-04-84:kapittel-1-paragraf-2"),
+        ("chapter", "kapittel-2", None),
+        ("document", "dokument", "law:2003-07-04-84")]
+    assert notes[0]["text"].startswith("Endra ved lover 9 juni 2006 nr. 17") and notes[0]["starts"] == "Endra ved"
+    assert notes[0]["id"] == "section_note:2003-07-04-84:1" and notes[0]["law"] == "law:2003-07-04-84"
+    assert manifest["notes"] == 4 and manifest["laws_with_notes"] == 1 and manifest["pack"]["files"] == 2
+    assert manifest["notes_by_parent_kind"] == {"chapter": 1, "document": 1, "section": 2}
+    assert manifest["notes_whose_parent_is_not_in_the_graph_by_kind"] == {"chapter": 1} and manifest["ok"]
+
+
+def test_a_link_goes_from_the_part_to_each_act_the_note_names_and_to_nothing_else(out):
+    manifest, _, links = out
+    assert [(l["from"].rsplit(":", 1)[-1], l["to"], l["note_starts"]) for l in links] == [
+        ("kapittel-1-paragraf-1", "law:2006-06-09-17", "Endra ved"),  # named twice in the note, one link
+        ("kapittel-1-paragraf-1", "law:2007-06-29-92", "Endra ved"),
+        ("kapittel-1-paragraf-2", "law:2015-06-19-75", "Tilføyd ved"),
+        ("2003-07-04-84", "law:2001-06-15-79", "Lovens tittel")]
+    first = links[0]
+    assert first["type"] == "HAR_ENDRINGSLOV" and first["link_class"] == "asserted" and first["method"] == "source_asserted"
+    assert first["asserted_by"] == "lovdata" and first["confidence"] is None and first["evidence"].startswith("Endra ved lover")
+    assert first["id"] == section_notes.link_id(first["from"], first["to"]) and len(first["id"]) == 25
+    targets = {l["to"] for l in links}
+    assert not any(t.startswith("forskrift:") for t in targets)  # a commencement order is not an amending act
+    assert "law:1967-02-10-0" not in targets  # a link to a section of another law is a reference, not an amending act
+    assert "law:2022-06-10-39" not in targets  # the note stands under a chapter, which is not matched to a graph node
+    assert manifest["amendment_links"] == 4 and manifest["amending_acts"] == 4 and manifest["parts_with_an_amendment_link"] == 3
+
+
+def test_what_a_note_links_to_is_sorted_by_kind_and_only_current_documents_get_a_target(out):
+    manifest, notes, _ = out
+    assert [(l["kind"], l["target"], l["part"]) for l in notes[1]["links"]] == [
+        ("law", "law:2015-06-19-75", None), ("law", "law:1967-02-10-0", "/§28"), ("historic", None, None),
+        ("eu", None, None), ("treaty", None, None), ("preparatory_work", None, None), ("other", None, None)]
+    assert [(l["kind"], l["target"]) for l in notes[0]["links"]][2] == ("regulation", "forskrift:2007-06-29-757")
+    assert manifest["links_in_notes_by_kind"] == {"eu": 1, "historic": 1, "law": 7, "other": 1, "preparatory_work": 1,
+                                                  "regulation": 1, "treaty": 1}
+    assert manifest["law_links_that_name_a_part_of_the_act"] == 1
+
+
+def test_two_notes_under_one_part_that_name_the_same_act_give_one_link_with_both_notes(tmp_path):
+    body = ('<article class="legalArticle" id="paragraf-1"><h3 class="legalArticleHeader"><span class="legalArticleValue">§ 1</span></h3>'
+            '<article class="legalP" id="paragraf-1-ledd-1">Tekst.</article>'
+            + _note('Endret ved lov <a href="lov/2010-01-01-1">1 jan 2010 nr. 1</a>.')
+            + _note('Endret ved lov <a href="lov/2010-01-01-1">1 jan 2010 nr. 1</a>.') + '</article>')
+    pack = _pack(tmp_path / "p.tar.bz2", {"nl/nl-20000101-001.xml": _law("NL/lov/2000-01-01-1", "LOV-2000-01-01-1", "Lov", body)})
+    manifest = section_notes.run(tmp_path / "out", pack, "x")
+    (link,) = [json.loads(line) for line in (tmp_path / "out" / "section_amendment_links.jsonl").read_text().splitlines()]
+    assert link["notes"] == ["section_note:2000-01-01-1:1", "section_note:2000-01-01-1:2"] and manifest["ok"]
+
+
+def test_a_note_under_an_element_the_reader_does_not_know_fails_the_run(tmp_path):
+    body = _section("1", "paragraf-1") + '<div class="noeNytt" id="x">' + _note('Endret ved lov <a href="lov/2010-01-01-1">x</a>.') + '</div>'
+    pack = _pack(tmp_path / "p.tar.bz2", {"nl/nl-20000101-001.xml": _law("NL/lov/2000-01-01-1", "LOV-2000-01-01-1", "Lov", body)})
+    manifest = section_notes.run(tmp_path / "out", pack, "x")
+    assert manifest["failures"] == ["note_under_an_unknown_kind_of_element"] and not manifest["ok"]
+    assert manifest["notes_under_an_unknown_kind_of_element"] == ["section_note:2000-01-01-1:1"] and manifest["amendment_links"] == 0
+
+
+def test_two_files_for_one_law_give_the_notes_of_one_file(tmp_path):
+    files = {"nl/nl-18140517-000-nn.xml": _law("NL/lov/1814-05-17", "LOV-1814-05-17", "Grunnlova", _section("1", "paragraf-1", _note('Endra ved <a href="lov/2014-05-27-1">x</a>.')), "nn"),
+             "nl/nl-18140517-000.xml": _law("NL/lov/1814-05-17", "LOV-1814-05-17", "Grunnloven", _section("1", "paragraf-1", _note('Endret ved <a href="lov/2014-05-27-2">y</a>.')))}
+    manifest = section_notes.run(tmp_path / "out", _pack(tmp_path / "p.tar.bz2", files), "x")
+    assert manifest["pack"]["same_law_in_two_files"] == [{"law": "law:1814-05-17-0", "kept": "nl/nl-18140517-000.xml",
+                                                          "left_out": ["nl/nl-18140517-000-nn.xml"]}]
+    (link,) = [json.loads(line) for line in (tmp_path / "out" / "section_amendment_links.jsonl").read_text().splitlines()]
+    assert link["to"] == "law:2014-05-27-2" and manifest["notes"] == 1
+
+
+def test_the_command_line_says_when_the_pack_cannot_be_read(tmp_path, capsys):
+    broken = tmp_path / "broken.tar.bz2"
+    broken.write_bytes(b"no")
+    assert section_notes.main(["--laws", str(broken), "--out", str(tmp_path / "out")]) == 2
+    assert "could not be read" in capsys.readouterr().err

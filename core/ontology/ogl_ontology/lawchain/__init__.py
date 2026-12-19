@@ -108,3 +108,43 @@ def law_chain(links: Iterable[Mapping[str, Any]], law_cases: Iterable[Mapping[st
                                 "has the date in the law's id; they do not say what the event is.",
         },
     }
+
+
+def section_history(part: str, amendment_links: Iterable[Mapping[str, Any]],
+                    origins: Mapping[str, Mapping[str, Any]]) -> dict[str, Any]:
+    """The acts Lovdata's note under one part of a law names, each with where that act came from.
+
+    ``amendment_links`` are ``HAR_ENDRINGSLOV`` links from ``law_graph_agent.section_notes``; ``origins`` maps a
+    law id to its ``law_origin`` record. An act from before 2001 has no origin record, because the open
+    Lovtidend packs start there. The list is what the note says. It is not a claim that the note is complete.
+    """
+    acts = []
+    for link in sorted((l for l in amendment_links if l["from"] == part), key=lambda l: l["to"]):
+        origin = origins.get(link["to"])
+        acts.append({
+            "act": link["to"], "note_starts": link["note_starts"],
+            "act_title": (origin or {}).get("short_title") or (origin or {}).get("title"),
+            "origin": "not_in_lovtidend_packs" if origin is None else "found",
+            "origin_text": (origin or {}).get("origin_text"),
+            "law_decisions": [f"storting:publication:{d['stortinget_publication_id']}" for d in (origin or {}).get("law_decisions", [])
+                              if d["stortinget_publication_id"]],
+            "propositions": [c["text"] for c in (origin or {}).get("citations", []) if c["kind"] in ("prop", "ot_prp")],
+        })
+    return {"type": "section_history", "part": part, "acts": acts,
+            "evidence": next((l["evidence"] for l in amendment_links if l["from"] == part), None),
+            "is": "the acts named in Lovdata's note under this part, with the origin Lovdata gives each act",
+            "is_not": "a complete list back in time, or a statement of who wrote a change"}
+
+
+def amendment_coverage(amendment_links: Iterable[Mapping[str, Any]], origins: Mapping[str, Mapping[str, Any]]) -> dict[str, Any]:
+    """How many of the acts the notes name can be followed to a law decision."""
+    links = list(amendment_links)
+    acts = {l["to"] for l in links}
+    found = {a for a in acts if a in origins}
+    return {
+        "amendment_links": len(links), "parts": len({l["from"] for l in links}), "amending_acts": len(acts),
+        "amending_acts_with_an_origin": len(found), "amendment_links_whose_act_has_an_origin": sum(l["to"] in found for l in links),
+        "amending_acts_from_2001_on_without_an_origin": sorted(a for a in acts - found if a[4:8] >= "2001"),
+        "amending_acts_before_2001": sum(a[4:8] < "2001" for a in acts),
+        "note": "The open Lovtidend packs start in 2001, so an older act has no origin record.",
+    }
