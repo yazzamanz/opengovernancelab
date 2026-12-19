@@ -21,7 +21,9 @@ CALLS_PER_MINUTE = 100  # the limit the terms state
 # The JSON answer gives these as numbers. The names are the ones the XML answer gives for the same cases
 # (compared for session 2026-2027 on 2026-12-19).
 CASE_TYPES = {1: "budsjett", 2: "alminneligsak", 3: "lovsak"}
-CASE_STATUSES = {1: "behandlet", 2: "til_behandling", 3: "mottatt", 5: "trukket"}
+# 6 is from session 2013-2014, where the XML answer has one case "bortfalt" and the JSON answer one case with 6
+# (compared on 2026-12-19; issue #102).
+CASE_STATUSES = {1: "behandlet", 2: "til_behandling", 3: "mottatt", 5: "trukket", 6: "bortfalt"}
 DOCUMENT_GROUPS = {0: "ikke_spesifisert", 1: "proposisjon", 2: "melding", 3: "redegjorelse", 4: "representantforslag",
                    5: "grunnlovsforslag", 6: "dokumentserien", 7: "innstillingssaker", 8: "innberetning"}
 
