@@ -38,6 +38,27 @@ A document written without a session takes the session of the next one that has 
 
 **Checked against Stortinget, outside the connector:** I fetched Stortinget's own lists of law decisions for the 28 sessions 1999-2000 to 2026-2027 (3,283 decisions) and looked up every `stortinget_publication_id`. All 3,107 are there. The connector itself does not ask Stortinget; step 2 of the law chain (issue #71) brings those lists into the `stortinget` connector, where the check belongs.
 
+## Which parts of which laws an act changes (issue #72, second part)
+
+```bash
+python -m lovtidend changes --pack lovtidend-avd1-2001-2025.tar.bz2 --pack lovtidend-avd1-2026.tar.bz2 \
+    --out data/derived/lovtidend
+```
+
+It writes `law_changes.jsonl` (5 MB) and `law_changes.manifest.json`.
+
+From 2022 on, and for most acts only from 2024 on, Lovdata marks each change in an amending act with an attribute naming what is changed: `data-change-part="lov/1997-02-28-19/§22-9"`. There are four: `data-change-part`, `data-add-new-part`, `data-move-part` and `data-repeal-part`.
+
+- **One record (`law_change`) per item.** An attribute can hold several paths separated by spaces; each is its own record. A move is written `from;;to` and is one record with both ends (`moved_to`).
+- **Only known shapes are read.** Lovdata does not document the format. The reader knows the whole law, a section (`§22-9`, `§23a`, `§4A-5`), a chapter (`kap5A`, `KAPITTEL_5-1`), a part (`del2`), the steps `ledd`, `setning`, `nummer`, `bokstav` and `avsnitt`, and `overskrift`. Anything else is listed in `items_not_read` with the file and the value, and gives no record. Nothing is guessed.
+- **How it is counted:** 4,367 attributes hold 5,818 items; 5,771 were read (3,636 change, 1,185 add, 529 move, 421 repeal) and 47 were not. Counted as attributes, 2026 alone has 799 change, 215 add, 80 move and 76 repeal.
+- **The 47 that were not read** are malformed in the source: a move with one end missing, a path cut short (`…/setning/`), two paths run together, a value with `endrer=` in front, `KAPITTEL_5-1-3` with no law, a section without its `§`.
+- **Five records name a document the act's own header does not list.** They are kept, flagged with `document_in_the_acts_list: false`, and listed in the manifest.
+
+**No marking is not no change.** The manifest gives coverage by year: no act before 2022 has markings, 1 of 122 in 2022, 34 of 116 in 2023, 93 of 100 in 2024, 126 of 130 in 2025 and 88 of 91 in 2026.
+
+The connector does not look the section up in the law graph. That is done in [`ogl_ontology.lawchain`](../../ontology/README.md), which writes a link only where the section is a node of the graph.
+
 ## When the run fails
 
 `ok: false` and exit code 1 when there is no law, an id occurs twice (the same law in two packs), a law has no origin line, a law's line names no law decision, or a law decision has years that are not one session. Exit code 2 means a pack could not be read and nothing was written.

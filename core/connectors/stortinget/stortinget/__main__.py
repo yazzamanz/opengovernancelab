@@ -1,9 +1,16 @@
 """Command line entry.
 
     python -m stortinget session 2026-2027 --out data/derived/stortinget
+    python -m stortinget law-cases 2025-2026 --out data/derived/stortinget
 
-Writes ``stortinget_cases_{session}.jsonl``, ``stortinget_decisions_{session}.jsonl``
+``session`` writes ``stortinget_cases_{session}.jsonl``, ``stortinget_decisions_{session}.jsonl``
 and ``stortinget_{session}.manifest.json``.
+
+``law-cases`` asks for every law case of the session one by one, with its votes (and for every case of
+another type whose reference names a law decision), and for the session's
+lists of law decisions and law remarks. Two calls per case, with a pause between calls. It writes
+``stortinget_law_cases_{session}.jsonl``, ``stortinget_publications_{session}.jsonl`` and
+``stortinget_law_cases_{session}.manifest.json``.
 
 Exit codes: 0 all hard checks pass; 1 a hard check failed (files are still
 written, with ``ok: false``); 2 the source could not be read (nothing is written).
@@ -15,11 +22,12 @@ import argparse
 import hashlib
 import json
 import sys
+import time
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import __version__, api, records
+from . import __version__, api, lawcases, records
 
 STAMP_FORMAT = "%Y-%m-%dT%H:%M:%SZ"
 LICENCE = {
@@ -85,6 +93,111 @@ def run(out: Path, session: str, get: api.Get = api.http_get, retrieved_at: str 
     return manifest
 
 
+LAW_CASE_TYPE = 3  # the number the JSON answer gives a law case (lovsak)
+PUBLICATION_LISTS = ("lovvedtak", "lovanmerkning")
+PAUSE_SECONDS = 0.7  # the service allows 100 calls a minute
+
+
+def _one(body: bytes, what: str) -> dict:
+    try:
+        return json.loads(body.decode("utf-8-sig"))
+    except (UnicodeDecodeError, json.JSONDecodeError) as error:
+        raise api.SourceError(f"{what} is not readable JSON: {type(error).__name__}: {error}") from error
+
+
+def run_law_cases(out: Path, session: str, get: api.Get = api.http_get, retrieved_at: str | None = None,
+                  pause: float = PAUSE_SECONDS) -> dict:
+    api.check_session(session)
+    retrieved_at = retrieved_at or datetime.now(timezone.utc).strftime(STAMP_FORMAT)
+    calls = 0
+
+    def fetch(address: str) -> bytes:
+        nonlocal calls
+        if calls and pause:
+            time.sleep(pause)
+        calls += 1
+        return get(address)
+
+    def provenance(address: str, body: bytes, **more: str) -> dict:
+        return {"source": "stortinget", "source_url": address, "source_sha256": hashlib.sha256(body).hexdigest(),
+                "licence": LICENCE["claimed"], "attribution": LICENCE["attribution"], "retrieved_at": retrieved_at, **more}
+
+    listed = api.read(fetch(api.url("saker", sesjonid=session)), "saker_liste")
+    # A law decision can be named by a case that is not a law case (a member's bill handled with a proposition).
+    # Every case in the list is looked at, and one of another type that names a law decision is read in full too.
+    other_type = sorted(row["id"] for row in listed if row.get("type") != LAW_CASE_TYPE
+                        and lawcases.in_reference(row.get("henvisning"))["law_decisions"])
+    wanted = sorted({row["id"] for row in listed if row.get("type") == LAW_CASE_TYPE} | set(other_type))
+    cases = []
+    for case_id in wanted:
+        address, votes_address = api.url("sak", sakid=str(case_id)), api.url("voteringer", sakid=str(case_id))
+        body = fetch(address)
+        try:
+            case = _one(body, f"case {case_id}")
+            votes = api.read(fetch(votes_address), "sak_votering_liste")
+            if case.get("id") != case_id:
+                raise api.SourceError(f"asked for case {case_id}, got {case.get('id')!r}")
+            cases.append(lawcases.build_case(case, votes, session, provenance(address, body, votes_source_url=votes_address)))
+        except (KeyError, ValueError, TypeError) as error:
+            raise api.SourceError(f"case {case_id} could not be read: {type(error).__name__}: {error}") from error
+    publications = []
+    for kind in PUBLICATION_LISTS:
+        address = api.url("publikasjoner", publikasjontype=kind, sesjonid=session)
+        body = fetch(address)
+        publications += lawcases.build_publications(api.read(body, "publikasjoner_liste"), kind, session, provenance(address, body))
+
+    listed_decisions = {p["id"] for p in publications if p["publication_type"] == "lovvedtak"}
+    referred = {i for c in cases for i in c["law_decision_ids"]}
+    failures = []
+    if len({c["id"] for c in cases}) != len(cases) or len({p["id"] for p in publications}) != len(publications):
+        failures.append("duplicate_ids")
+    unknown_types = sorted({str(p["type_code"]) for c in cases for p in c["publications"] if p["type_name"] is None})
+    if unknown_types:
+        failures.append("unknown_publication_type")
+    listed_only = [c["id"] for c in cases if set(c["law_decision_ids_in_reference"]) - set(c["law_decision_ids"])]
+    linked_only = [c["id"] for c in cases if set(c["law_decision_ids"]) - set(c["law_decision_ids_in_reference"])]
+    outputs = {}
+    out.mkdir(parents=True, exist_ok=True)
+    for label, rows in (("law_cases", cases), ("publications", publications)):
+        body = "".join(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n" for r in rows).encode()
+        (out / f"stortinget_{label}_{session}.jsonl").write_bytes(body)
+        outputs[f"stortinget_{label}_{session}.jsonl"] = {"sha256": hashlib.sha256(body).hexdigest(), "bytes": len(body)}
+    manifest = {
+        "connector": "stortinget", "connector_version": __version__, "retrieved_at": retrieved_at, "session": session,
+        "calls": calls, "cases_in_the_sessions_list": len(listed), "cases_read": len(cases),
+        "law_cases": sum(c["case_type_code"] == LAW_CASE_TYPE for c in cases),
+        "cases_of_another_type_that_name_a_law_decision": [
+            {"case": c["id"], "case_type": f"{c['case_type_code']} {c['case_type']}", "reference": c["reference"]}
+            for c in cases if c["case_type_code"] != LAW_CASE_TYPE],
+        "reference_parts_not_read": [{"case": c["id"], "text": text} for c in cases for text in c["reference_parts_not_read"]],
+        "cases_with_a_law_decision": sum(bool(c["law_decision_ids"]) for c in cases),
+        "cases_with_a_proposition": sum(bool(c["proposition_ids"]) for c in cases),
+        "cases_with_votes": sum(bool(c["votes"]) for c in cases), "votes": sum(len(c["votes"]) for c in cases),
+        "publications_by_list": dict(sorted(Counter(p["publication_type"] for p in publications).items())),
+        "law_decisions_listed": len(listed_decisions),
+        "law_decisions_referred_to_by_a_case_of_this_session": len(referred & listed_decisions),
+        "law_decisions_listed_without_a_case_of_this_session": sorted(listed_decisions - referred),
+        "law_decisions_referred_to_but_not_in_this_sessions_list": sorted(referred - listed_decisions),
+        "publication_references_by_type": dict(sorted(Counter(
+            f"{p['type_code']} {p['type_name']}" for c in cases for p in c["publications"]).items())),
+        "unknown_publication_type_codes": unknown_types,
+        "cases_whose_reference_names_a_law_decision": sum(bool(c["law_decision_ids_in_reference"]) for c in cases),
+        "cases_whose_reference_names_a_law_decision_the_publication_list_lacks": listed_only,
+        "cases_whose_publication_list_has_a_law_decision_the_reference_lacks": linked_only,
+        "cases_whose_reference_names_a_law_remark": sum(bool(c["law_remark_ids_in_reference"]) for c in cases),
+        "events_by_code": dict(sorted(Counter(e["code"] for c in cases for e in c["events"]).items())),
+        "events_without_a_date": sum(e["date"] is None for c in cases for e in c["events"]),
+        "procedures": dict(sorted(Counter(str(c["procedure"]["code"]) for c in cases).items())),
+        "event_codes_note": "Stortinget does not document the event codes. They are kept as given; no meaning is added.",
+        "not_stored": "who voted what, and the person presiding",
+        "source_sha256_note": "The answers carry the time they were made, so the checksums differ on every fetch.",
+        "licence": LICENCE, "outputs": outputs, "failures": failures, "ok": not failures,
+    }
+    (out / f"stortinget_law_cases_{session}.manifest.json").write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2, sort_keys=True) + "\n")
+    return manifest
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="stortinget", description=__doc__.split("\n\n")[0])
     commands = parser.add_subparsers(dest="command", required=True)
@@ -92,9 +205,16 @@ def main(argv: list[str] | None = None) -> int:
     one.add_argument("session", help="for example 2026-2027")
     one.add_argument("--out", type=Path, required=True)
     one.add_argument("--retrieved-at")
+    law = commands.add_parser("law-cases", help="every law case of one session in full, and its law decisions")
+    law.add_argument("session", help="for example 2025-2026")
+    law.add_argument("--out", type=Path, required=True)
+    law.add_argument("--retrieved-at")
     args = parser.parse_args(argv)
     try:
-        manifest = run(args.out, args.session, retrieved_at=args.retrieved_at)
+        if args.command == "law-cases":
+            manifest = run_law_cases(args.out, args.session, retrieved_at=args.retrieved_at)
+        else:
+            manifest = run(args.out, args.session, retrieved_at=args.retrieved_at)
     except ValueError as error:
         parser.error(str(error))
     except (api.SourceError, OSError) as error:

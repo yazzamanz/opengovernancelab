@@ -158,6 +158,55 @@ python -m ogl_ontology.lawgraph GRAPH.json kinds                         # what 
 
 The folder is Lovdata's own, from the document's `dokid`. The kind of act is read from how the title starts, because Lovdata gives no flag for it; an amendment act titled another way is counted as a law in its own right. For forvaltningsloven, 809 other documents refer to it: 231 laws in their own right, 7 amendment or repeal acts, 510 regulations, 47 delegations, 12 instructions and 2 Storting resolutions.
 
+## `lawchain/` (issues #70, #71 and #72)
+
+`ogl_ontology.lawchain` takes a law to the Stortinget case it came from. It puts two statements together and infers nothing: Lovdata names the law decision of a law (`HAR_LOVVEDTAK` links from the `lovtidend` connector), and Stortinget names the law decision of a case (`storting_law_case` from the `stortinget` connector).
+
+```bash
+python -m lovtidend origin --pack lovtidend-avd1-2001-2025.tar.bz2 --pack lovtidend-avd1-2026.tar.bz2 --out /tmp/lt
+python -m stortinget law-cases 2025-2026 --out /tmp/st
+python core/ontology/lab/run_law_chain.py --lovtidend /tmp/lt --stortinget /tmp/st --session 2025-2026 --out /tmp/st
+```
+
+On 19 December 2026, with sessions 2025-2026 and 2026-2027 read from Stortinget:
+
+- 110 laws have a law decision from those two sessions. 109 meet exactly one case. One (`law:2026-12-18-91`) has a decision that two cases name: a law case, and a member's bill that is not a law case and was handled with it. All 110 decisions are in Stortinget's own list.
+- 106 of the 111 cases have a proposition from the government. All 111 have votes.
+- Stortinget lists 17 law decisions from 2026-2027 that no law in the packs names. The packs may be older than the list, or the law may not be announced yet; the view does not say which.
+- The other 2,997 links are from sessions that were not read from Stortinget. Nothing is said about them.
+
+Each row has the law, the law decision, the case with its title, documents, proposition id and number of votes, and which of Stortinget's two places named the decision (`named_in`).
+
+**From a section to the bills that changed it (issue #72, first part).** `section_history` takes the acts Lovdata's note under a section names (`HAR_ENDRINGSLOV` links from `law_graph_agent.section_notes`) and gives each act its origin from the Lovtidend packs.
+
+```bash
+python -m law_graph_agent.section_notes --laws gjeldende-lover.tar.bz2 --out /tmp/notes
+python core/ontology/lab/run_section_history.py --notes /tmp/notes --lovtidend /tmp/lt \
+    --part section:2003-07-04-84:kapittel-2-paragraf-1
+```
+
+For privatskolelova § 2-1 that gives the acts in its note, each with its proposition and law decision. Across the pack, the notes name 3,082 acts as amending acts. All 2,301 of them from 2001 or later have an origin, so 25,086 of the 30,888 amendment links can be followed to a law decision. The other 781 acts are older than the open Lovtidend packs. `run_section_history.py` without `--part` prints the counts.
+
+**From an act to the sections it changes (issue #72, second part).** `change_links` takes the `law_change` records of the `lovtidend` connector and looks each section up in the law graph. A link `ENDRER_DEL` is written only where the graph has exactly one section with that number in that law.
+
+```bash
+python -m lovtidend changes --pack lovtidend-avd1-2001-2025.tar.bz2 --pack lovtidend-avd1-2026.tar.bz2 --out /tmp/lt
+python core/ontology/lab/run_change_links.py --lovtidend /tmp/lt --graph corpus_graph.json --out /tmp/lt
+```
+
+Of the 5,771 changes read, 5,362 name a section that is in the graph today and whose number has not been moved. They give 4,360 links from 326 acts to 3,176 sections (2,855 change, 934 add, 325 repeal, 246 move). The rest: 120 name a section number that the same act or a later act moves a whole section from or to; 119 name a chapter, a part or a whole law; 95 name a section the law does not have today; 70 name a law that is not in the graph; 5 name a document the act does not list.
+
+This is finer than the note under a section, and newer: it says whether the act changed, added, moved or repealed, and down to the paragraph and sentence, but only for acts from 2022 on.
+
+Limits:
+
+- **No link is not no change.** Lovdata marks changes this way from 2022 on, and for most acts only from 2024 on.
+- **A section is looked up by its number in today's law, and numbers move.** The acts read hold 53 moves of a whole section, in 21 laws. A change to a number that the same act or a later act moves a section from or to gets the status `section_number_changed_since` and no link: the number may mean another section today, and the format does not say whether a path in a renumbering act means the number before or after. Following the change through the move is not done yet. A section an act added and a later act repealed has no node and no link.
+- **The history is what the note says.** It is not a complete list back in time, and it does not say who wrote a change.
+- **Dates are set side by side and not explained.** Stortinget does not document its event codes. The event coded `LOVVEDT` carries the date in the law's id in 95 of the 95 cases where it has a date, and the view reports that count; it does not say what the event is.
+- **Before October 2009 the join gives no case.** QA's baseline found that for 2001–2009 Stortinget's case reference never names the Besl. O., so those laws reach a law decision and no case this way. Those sessions were not read here.
+- **A law decision can be named by more than one case** (`more_than_one_case`), and a law can have more than one decision. Neither is resolved.
+
 ## `storting/` (issues #53 and #56)
 
 `ogl_ontology.storting` sets the cases and decisions from the `stortinget` connector against the law graph and the state budget.

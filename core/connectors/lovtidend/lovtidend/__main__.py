@@ -7,6 +7,11 @@ The packs are Lovdata's open ones, fetched beforehand from
 ``https://api.lovdata.no/v1/publicData/get/{file name}``. Writes ``law_origin.jsonl``,
 ``law_decision_links.jsonl`` and ``law_origin.manifest.json``.
 
+    python -m lovtidend changes --pack … --pack … --out data/derived/lovtidend
+
+reads the markings Lovdata puts in an amending act on each change it makes, and writes ``law_changes.jsonl``
+and ``law_changes.manifest.json``.
+
 Exit codes: 0 all hard checks pass; 1 a hard check failed (files are still
 written, with ``ok: false``); 2 a pack could not be read (nothing is written).
 """
@@ -22,7 +27,7 @@ from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import __version__, records
+from . import __version__, changes, records
 
 STAMP_FORMAT = "%Y-%m-%dT%H:%M:%SZ"
 LICENCE = {
@@ -95,6 +100,77 @@ def run(out: Path, packs: list[Path], retrieved_at: str | None = None) -> dict:
     return manifest
 
 
+def run_changes(out: Path, packs: list[Path], retrieved_at: str | None = None) -> dict:
+    retrieved_at = retrieved_at or datetime.now(timezone.utc).strftime(STAMP_FORMAT)
+    rows, pack_facts, not_read, spaced = [], [], [], []
+    by_year: dict[str, Counter] = {}
+    attributes = items = 0
+    for pack in packs:
+        try:
+            checksum = records.sha256_of(pack)
+            law_files = 0
+            for name, markup in changes.acts_in(pack):
+                law_files += 1
+                legacy = records._FIELDS["legacyID"].search(markup[: records.HEADER_BYTES])
+                found = records._LEGACY_RE.match(records._text(legacy.group(1)) or "") if legacy else None
+                if found is None:
+                    raise records.PackError(f"{name} has no legacyID of the form LOV-YYYY-MM-DD-N")
+                act = records.law_id(found.group(2), found.group(3))
+                provenance = {"source": "lovdata", "source_url": records.SOURCE_URL.format(name=pack.name), "pack": pack.name,
+                              "pack_sha256": checksum, "file": name, "licence": LICENCE["claimed"],
+                              "attribution": LICENCE["attribution"], "retrieved_at": retrieved_at}
+                built, facts = changes.read_act(act, name, markup, provenance)
+                rows += built
+                not_read += facts["not_read"]
+                spaced += [{"file": name, "value": value} for value in facts["values_with_surrounding_space"]]
+                attributes += facts["attributes"]
+                items += facts["items"]
+                slot = by_year.setdefault(act[4:8], Counter())
+                slot["laws"] += 1
+                slot["laws_that_list_documents_they_change"] += bool(facts["listed_documents"])
+                slot["laws_with_change_markings"] += bool(facts["attributes"])
+                slot["changes_read"] += len(built)
+        except (tarfile.TarError, EOFError) as error:
+            raise records.PackError(f"{pack} is not a readable pack: {type(error).__name__}: {error}") from error
+        pack_facts.append({"file": pack.name, "source_url": records.SOURCE_URL.format(name=pack.name), "sha256": checksum,
+                           "bytes": pack.stat().st_size, "law_files": law_files})
+    rows.sort(key=lambda r: (r["act"], r["id"]))
+    # A marking that names a document the act's own header does not list. It is in the source; the record is kept
+    # and flagged, and the layer above writes no link for it.
+    outside = [{"id": r["id"], "act": r["act"], "path": r["path"], "file": r["provenance"]["file"]}
+               for r in rows if not r["document_in_the_acts_list"]]
+    failures = []
+    if len({r["id"] for r in rows}) != len(rows):
+        failures.append("duplicate_ids")
+    out.mkdir(parents=True, exist_ok=True)
+    body = "".join(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n" for r in rows).encode()
+    (out / "law_changes.jsonl").write_bytes(body)
+    marked = [year for year, counts in sorted(by_year.items()) if counts["laws_with_change_markings"]]
+    manifest = {
+        "connector": "lovtidend", "connector_version": __version__, "retrieved_at": retrieved_at, "packs": pack_facts,
+        "how_it_is_counted": "attributes are the data-…-part attributes in the files; items are the space-separated "
+                             "entries in them; changes are the items that could be read, one record each. A move is "
+                             "one item and one record with both ends.",
+        "attributes": attributes, "items": items, "changes": len(rows),
+        "changes_by_kind": dict(sorted(Counter(r["change"] for r in rows).items())),
+        "changes_by_unit": dict(sorted(Counter(str(r["unit_kind"]) for r in rows).items())),
+        "acts_with_changes": len({r["act"] for r in rows}), "documents_changed": len({r["document"] for r in rows}),
+        "items_not_read": not_read, "items_not_read_count": len(not_read),
+        "values_with_surrounding_space": spaced,
+        "changes_to_a_document_the_act_does_not_list": outside,
+        "by_year": {year: dict(sorted(counts.items())) for year, counts in sorted(by_year.items())},
+        "first_year_with_markings": marked[0] if marked else None,
+        "coverage_note": "An act without markings has not thereby changed nothing. Lovdata marks changes this way "
+                         "from 2022 on, and for most acts only from 2024 on. The absence of a record is not the "
+                         "absence of a change.",
+        "format_note": "Lovdata does not document the format. Only the shapes named in lovtidend/changes.py are read.",
+        "licence": LICENCE, "outputs": {"law_changes.jsonl": {"sha256": hashlib.sha256(body).hexdigest(), "bytes": len(body)}},
+        "failures": failures, "ok": not failures,
+    }
+    (out / "law_changes.manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2, sort_keys=True) + "\n")
+    return manifest
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="lovtidend", description=__doc__.split("\n\n")[0])
     commands = parser.add_subparsers(dest="command", required=True)
@@ -102,13 +178,18 @@ def main(argv: list[str] | None = None) -> int:
     one.add_argument("--pack", type=Path, action="append", required=True, help="a Lovtidend avd. I pack; give it once per pack")
     one.add_argument("--out", type=Path, required=True)
     one.add_argument("--retrieved-at")
+    two = commands.add_parser("changes", help="which parts of which laws each act changes, from Lovdata's markings")
+    two.add_argument("--pack", type=Path, action="append", required=True, help="a Lovtidend avd. I pack; give it once per pack")
+    two.add_argument("--out", type=Path, required=True)
+    two.add_argument("--retrieved-at")
     args = parser.parse_args(argv)
     try:
-        manifest = run(args.out, args.pack, args.retrieved_at)
+        manifest = (run_changes if args.command == "changes" else run)(args.out, args.pack, args.retrieved_at)
     except (records.PackError, OSError) as error:
         print(f"error: {error}", file=sys.stderr)
         return 2
-    print(json.dumps({k: v for k, v in manifest.items() if k not in ("licence", "laws_by_year")}, ensure_ascii=False, indent=2))
+    print(json.dumps({k: v for k, v in manifest.items() if k not in ("licence", "laws_by_year", "by_year")},
+                     ensure_ascii=False, indent=2))
     return 0 if manifest["ok"] else 1
 
 
