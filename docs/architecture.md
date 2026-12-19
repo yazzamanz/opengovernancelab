@@ -105,7 +105,8 @@ The Phase 1B suite (`core/agents/law_graph_agent/benchmarks/`) loads one
 structure-only graph into PostgreSQL 17 (plain tables + recursive CTE),
 Oxigraph (pyoxigraph) and Apache AGE, and checks that the engines return the
 same answers. The corpus run used the combined gjeldende-lover +
-sentrale-forskrifter graph (**620,839** nodes / **668,193** edges), images
+sentrale-forskrifter graph as built on 19 December 2026 (**620,839** nodes / **668,193** edges; the build has since
+stopped mixing the two language files of the Constitution and gives 620,837 / 668,180), images
 `postgres:17` (server 17.12) and `apache/age:release_PG17_1.7.0`, one warm-up
 and seven timed runs per query. The figures are in
 `benchmarks/results/corpus_benchmark_results.json`, with raw timings.

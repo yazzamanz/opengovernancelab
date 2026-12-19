@@ -253,3 +253,17 @@ def test_a_decision_kind_stortinget_has_not_used_fails_the_run(tmp_path):
         return json.dumps({"stortingsvedtak_liste": [_decision(40000009, "LOV", "<p>x</p>")]}).encode()
 
     assert run(tmp_path, SESSION, get=get)["failures"] == ["unknown_decision_kind"]
+
+
+def test_grunnloven_is_found_by_name_in_both_languages_whichever_file_the_graph_kept():
+    request = ("Stortinget ber regjeringen utrede regler for å øke inndragning, innenfor rammene av Grunnloven, "
+               "og se hen til Grunnlovens § 96.")
+    for short_title in ("Grunnloven (bokmål) – Grl.", "Grunnlova (nynorsk) – Grl."):
+        names = LawNames([{"id": "law:1814-05-17-0", "type": "law", "title": "Kongeriket Norges Grunnlov",
+                           "short_title": short_title}])
+        assert {name: laws for name, laws in names.by_name.items()} == {
+            "grunnloven": ["law:1814-05-17-0"], "grunnlova": ["law:1814-05-17-0"], "grunnlovens": ["law:1814-05-17-0"]}
+        mentions = names.find(request)
+        assert {(m["name_in_text"].lower(), m["match"], m["law"]) for m in mentions} == {
+            ("grunnloven", "unique", "law:1814-05-17-0"), ("grunnlovens", "unique", "law:1814-05-17-0")}
+        assert names.find("Stortinget ber regjeringa følgje Grunnlova.")[0]["law"] == "law:1814-05-17-0"
