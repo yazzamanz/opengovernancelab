@@ -73,3 +73,47 @@ def test_candidates_are_rights_in_a_law_that_speaks_of_the_kommune():
     report = found["report"]
     assert report["sections_with_the_words_of_a_right"] == 6 and report["candidate_sections"] == 3
     assert report["sections_marked_by_the_duty_reader"] == 4 and report["sections_marked_by_either_reader"] == 7
+
+
+# --- the test runner ---------------------------------------------------------------------------------------
+
+import importlib.util
+import json
+from pathlib import Path
+
+_spec = importlib.util.spec_from_file_location("run_right_pattern_test", Path(__file__).parents[1] / "core/ontology/lab/run_right_pattern_test.py")
+runner = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(runner)
+
+
+def test_draw_groups_and_what_is_left_out():
+    drawn = runner.draw(rights(GRAPH))
+    assert drawn == runner.draw(rights(GRAPH))
+    assert set(drawn["candidates"]) == {"section:2001-01-01-1:2", "section:2001-01-01-1:3", "section:2002-02-02-2:2"}
+    assert set(drawn["rights_not_candidates"]) == {"section:2002-02-02-2:1", "section:2003-03-03-3:2"}   # the denial is not drawn
+    assert drawn["neither"] == [] and drawn["seen_before"] == []
+    assert drawn["_pool"] == {"candidates": 3, "rights_not_candidates": 2, "neither": 0}
+
+
+def test_count_of_one_group():
+    labels = {"a": {"right": "yes", "from_kommune": "yes", "kind": "service"}, "b": {"right": "yes", "from_kommune": "no", "kind": None},
+              "c": {"right": "yes", "from_kommune": "unclear", "kind": None}, "d": {"right": "no", "from_kommune": None, "kind": None, "service_in_other_words": True}}
+    counted = runner.judged(["a", "b", "c", "d", "e"], labels)
+    assert counted["labelled"] == 4 and counted["not_labelled"] == ["e"]
+    assert counted["gives_a_right"]["hits"] == 3 and counted["a_kommune_must_give_it"]["hits"] == 1
+    assert counted["unclear_who_must_give_it"] == 1 and counted["is_a_service"]["hits"] == 1 and counted["service_in_other_words"]["hits"] == 1
+    other = {**labels, "b": {"right": "yes", "from_kommune": "yes", "kind": "procedure"}}
+    agreed = runner.agreement(["a", "b", "c", "d"], labels, other)
+    assert agreed["same_answer"] == 3 and agreed["differ"] == ["b"]
+
+
+def test_the_committed_sample_and_labels_fit_together():
+    here = Path(__file__).parents[1] / "core/ontology/lab/right_pattern_test"
+    sample = json.loads((here / "sample.json").read_text("utf-8"))
+    labels = json.loads((here / "labels_builder.json").read_text("utf-8"))
+    drawn = [s for group in runner.SIZES for s in sample[group]]
+    assert len(drawn) == len(set(drawn)) == 170 and set(drawn) == set(labels) and not set(drawn) & set(sample["seen_before"])
+    assert len(sample["seen_before"]) == 9
+    for label in labels.values():
+        assert label["right"] in ("yes", "no") and (label["from_kommune"] in ("yes", "no", "unclear")) == (label["right"] == "yes")
+        assert (label["kind"] in runner.KINDS) == (label["from_kommune"] == "yes")

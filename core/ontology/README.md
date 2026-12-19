@@ -287,6 +287,29 @@ python core/ontology/lab/run_duty_pattern_test.py count GRAPH.json --out /tmp/du
 
 The ways the reader misses a duty are listed in the contract. The one reader so far wrote the method. The QA session reads the same sections without seeing these answers, and the count then shows how often the two agree.
 
+### Sections that give a person a right (issue #92)
+
+The duty reader cannot see "De som ikke kan sørge for sitt livsopphold …, har krav på økonomisk stønad", because the kommune is not named. `duties/rights.py` reads the words of a right instead. The same command writes `right_sections.jsonl`.
+
+A right can be against anyone: an employer, a court, the state. So a section is a **candidate** only when the law around it speaks of the kommune (the duty reader marks at least three of the law's sections) or the section names a kommune itself. 3,815 sections have the words of a right; 394 are candidates.
+
+```
+python core/ontology/lab/run_right_pattern_test.py count GRAPH.json --out /tmp/duty
+```
+
+| Question | Answer (one reader, 19 December 2026) |
+|---|---|
+| Of candidates, how many give someone a right? | 46 of 80 |
+| Of candidates, in how many must a kommune give it? | 22 of 80 (0.28, range 0.19 to 0.38) |
+| Of candidates, how many are a service to persons? | 15 of 80 (0.19). Multiplied up, about 70 sections |
+| Of sections with the words of a right that are not candidates, in how many must a kommune give it? | 0 of 50 (range 0 to 0.07) |
+| Of sections neither reader marks, how many make a kommune give persons something? | 2 of 40, in other words than a right or a duty |
+| Of the 22 rights a kommune must give, how many does the duty reader also mark? | 6 |
+
+**What the two readers give together.** An editor's queue of about 750 sections in which, by these counts, roughly 125 sections state a service as a duty and roughly 70 state one as a right, with some overlap. Outside the queue the samples found little: no missed right among 50, and 2 services in other words among 40. Both ranges are wide.
+
+**What they do not give.** Three in four candidates are not a right a kommune must give, so the rights reader is a noisier queue than the duty reader. Who must give a right is often not in the section: "Elevane har rett til …" names no kommune, and the reader has to know that grunnskolen is the kommune's. No lawyer has judged a section.
+
 ## `storting/` (issues #53 and #56)
 
 `ogl_ontology.storting` sets the cases and decisions from the `stortinget` connector against the law graph and the state budget.
