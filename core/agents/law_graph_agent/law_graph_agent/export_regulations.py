@@ -19,6 +19,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Iterable
 
+from .packs import pack_date
 from .parser import parse_law_html
 
 LAWS_SHA256 = "433ebd31318b873773ffe37b80001b32929ba8b6a4378bb865e2b6057227ab4b"
@@ -269,6 +270,9 @@ def export_regulations(
         "laws_pack_sha256": laws_sha,
         "regulations_pack": str(forskrift_pack),
         "regulations_pack_sha256": forskrift_sha,
+        # When Lovdata last changed each pack: the time of the newest file in it. See packs.py.
+        "laws_pack_date": pack_date(laws_pack),
+        "regulations_pack_date": pack_date(forskrift_pack),
         "expected_laws_pack_sha256": LAWS_SHA256,
         "expected_regulations_pack_sha256": FORSKRIFT_SHA256,
         "regulation_count": regulation_count,

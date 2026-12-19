@@ -22,6 +22,7 @@ import tarfile
 from datetime import datetime, timezone
 from pathlib import Path
 
+from law_graph_agent.packs import pack_date
 from law_graph_agent.parser import parse_law_html
 from ogl_ontology.groups import MAIN_ALTERNATIVE
 from ogl_ontology.groups.users import load_measures
@@ -72,6 +73,10 @@ def main() -> int:
     parser.add_argument("--users-manifest", type=Path)
     parser.add_argument("--out", type=Path, default=Path(__file__).parent / "data" / "impact.json")
     args = parser.parse_args()
+    export_manifest = json.loads((args.regulations / "manifest.json").read_text("utf-8"))
+    if not export_manifest.get("regulations_pack_date"):
+        print("warning: the regulations export has no regulations_pack_date; rerun export_regulations. "
+              "The page will say the date of the regulations is unknown.", file=sys.stderr)
     if not args.users_manifest:
         print("warning: no --users-manifest. The page will show sums of kommuner for the whole country, which are "
               "too low where SSB withholds a kommune's figure.", file=sys.stderr)
@@ -147,6 +152,10 @@ def main() -> int:
         },
         "inputs": {
             "laws_pack_sha256": _sha(args.laws_pack),
+            # When Lovdata last changed each pack. The regulations pack's date comes from the export's manifest;
+            # an export made before the manifest had it gives null, and the page then says the date is unknown.
+            "laws_pack_date": pack_date(args.laws_pack),
+            "regulations_pack_date": manifest.get("regulations_pack_date"),
             "regulations_pack_sha256": manifest.get("regulations_pack_sha256"),
             "regulations_licence": manifest.get("license"),
             "profiles_sha256": _sha(args.profiles),

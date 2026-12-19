@@ -35,6 +35,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from law_graph_agent.errors import InputError  # noqa: E402
+from law_graph_agent.packs import pack_date  # noqa: E402
 from law_graph_agent.parser import parse_law_html  # noqa: E402
 
 KEPT_LANGUAGE = "nb"
@@ -199,6 +200,8 @@ def build_corpus_graph(laws_pack: Path, forskrift_pack: Path) -> dict[str, Any]:
             "source": "gjeldende-lover+gjeldende-sentrale-forskrifter",
             "agent": "law_graph_agent",
             "resolved_reference_edges": resolved_edges,
+            # When Lovdata last changed each pack: the time of the newest file in it.
+            "pack_dates": {"laws": pack_date(laws_pack), "regulations": pack_date(forskrift_pack)},
             "files": files,
             "documents": sum(1 for n in nodes if n["type"] in {"law", "forskrift"}),
             "documents_without_sections": sum(
@@ -229,7 +232,7 @@ def main(argv: list[str] | None = None) -> int:
                 "nodes": len(graph["nodes"]),
                 "edges": len(graph["edges"]),
                 **{key: value for key, value in graph["meta"].items()
-                   if key in ("resolved_reference_edges", "files", "documents", "documents_without_sections",
+                   if key in ("resolved_reference_edges", "pack_dates", "files", "documents", "documents_without_sections",
                               "files_left_out", "same_document_id")},
             },
             indent=2,

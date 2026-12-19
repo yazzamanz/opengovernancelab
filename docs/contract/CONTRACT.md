@@ -5,7 +5,7 @@ date: "2026-12-18"
 status: proposed
 source: "Issue #3 draft v0.1, reconciled on 18 Dec 2026 with main law_graph_agent and merged PR #21; sections 1-4 brought in line with main ea946c3 (PRs #32, #34, #35) in PR #38; SSB population, user groups and `GJELDER_GRUPPE` added for issue #41; KOSTRA service users for issue #43"
 related:
-  issues: [3, 10, 12, 13, 18, 41, 43, 51, 53, 56, 58, 59, 60, 61, 62, 64]
+  issues: [3, 10, 12, 13, 18, 41, 43, 51, 53, 56, 58, 59, 60, 61, 62, 63, 64]
   prs: [21, 22, 26, 32, 34, 35, 38, 42, 44, 45, 49, 50, 52]
 sources:
   - id: issue-3
@@ -298,6 +298,7 @@ A section id in `to` is looked up in the law graph by law and section number. It
 - **A law without sections is left out and listed.** The parser builds a law from its sections and refuses one that has none. `files_left_out` lists each such file with the pack and the parser's reason, and `files_left_out_count` counts them: four old laws in the pinned pack. A file is left out only when the parser says it cannot read it; any other error stops the build. The rule is the same for both packs.
 - **A regulation without sections is a document with no children.** Many are resolutions with a heading only. `documents_without_sections` counts them: 1,294 of 5,276 in the pinned pack.
 - **One file per document id.** The laws pack has the Constitution twice under `law:1814-05-17-0`, in bokmål and in nynorsk. The build keeps one file and leaves the other out whole, so a document is never a mix of two files. It keeps the bokmål file (`<html lang="nb">`) when there is one, else the first by file name. `same_document_id` lists the id with the file kept and the files left out, and `files_left_out_for_same_document_id` counts them. Both language versions of the Constitution are equally valid law; the graph holds the bokmål text and structure only.
+- **`pack_dates`** (issue #63) says when Lovdata last changed each pack: the time of the newest file in it, read from the pack itself by `law_graph_agent.packs.pack_date`. Lovdata rebuilds the packs every night under the same file name, so the checksum says which pack was read and this date says how old the law data is. The regulations export's manifest carries the same two dates as `laws_pack_date` and `regulations_pack_date`, `site/data/impact.json` carries them under `inputs`, and the page shows them. The pinned packs are from 16 December 2026 (laws) and 18 December 2026 (regulations). The pin is renewed by hand in a pull request, not on a schedule.
 - **Counts after this change:** 620,837 nodes and 668,180 edges, against 620,839 and 668,193 before. The benchmark results of 19 December 2026 were measured on the earlier build.
 
 **Law graph questions (issue #51).** `ogl_ontology.lawgraph` reads a law-graph file and answers from its `HENVISER_TIL` and `HJEMLER` edges. It adds no link and writes a file only when asked. Three records:
