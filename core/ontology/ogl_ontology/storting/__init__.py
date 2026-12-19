@@ -1,0 +1,226 @@
+"""Stortinget's decisions set against the law graph and the state budget (a new value example).
+
+Three things are read out of the cases and decisions of one session:
+
+* **Law mentions.** Where a request to the government, or the title of a law
+  case, writes the name of a law that is in the law graph. A mention is a
+  name found in text. It is not a statement that the decision changes the
+  law, and it is not a link class of the contract. A name two laws share
+  (an old law and the one replacing it) is reported as ambiguous and is not
+  resolved.
+* **Chapters named in running text**, such as "kap. 2440 post 70".
+* **The budget check.** The amount per chapter and post in Stortinget's
+  budget decisions, next to the adopted amount in DFØ's file.
+
+What is not here: whether the government has followed up a request. The
+source does not say. Laws without a name ending in "lov", "loven" or "lova"
+are found by their full title only. Regulations are not matched.
+"""
+
+from __future__ import annotations
+
+import re
+from collections import Counter, defaultdict
+from collections.abc import Callable, Iterable, Mapping
+from typing import Any
+
+MENTION_TYPE = "storting_law_mention"
+FOLLOW_UP_NOTE = ("Stortinget's data service does not say whether the government has followed up a request. "
+                  "The government reports that once a year in a white paper, which is not read here.")
+_NAME_RE = re.compile(r"^[a-zæøåéèóò0-9 ,./-]*(?:lov|loven|lova)$")
+_TITLE_RE = re.compile(r"^lov (?:om|um|for|til) .{6,}$")
+_PARENTHESES_RE = re.compile(r"\s*\([^)]*\)\s*$")
+_SECTION_RE = re.compile(r"\s*§§?\s*(\d+(?:-\d+)?(?: ?[a-z]\b)?)")
+_CHAPTER_RE = re.compile(r"\bkap(?:ittel|\.)\s*(\d{1,4})(?:/(\d{4}))?(?:,?\s*post(?:ene)?\s*(\d{1,2}))?", re.IGNORECASE)
+_BUDGET_YEAR_RE = re.compile(r"statsbudsjettet (?:for )?(\d{4})", re.IGNORECASE)
+_WORD = r"\wæøåÆØÅ"
+
+
+def _variants(name: str) -> set[str]:
+    """Bokmål and nynorsk endings, and the genitive, of a law name."""
+    if name.endswith("loven"):
+        return {name, name[:-5] + "lova", name + "s"}
+    if name.endswith("lova"):
+        return {name, name[:-4] + "loven"}
+    return {name}
+
+
+class LawNames:
+    """The names laws go by, from the law graph's ``short_title`` and ``title``.
+
+    ``short_title`` is used up to " – " (what follows is an abbreviation) when it ends in "lov", "loven"
+    or "lova". ``title`` is used when it starts with "Lov om" (or um, for, til). Amendment acts
+    ("Endringslov til …") give no name, so that a mention of a law goes to the law itself.
+    """
+
+    def __init__(self, laws: Iterable[Mapping[str, Any]]):
+        self.by_name: dict[str, list[str]] = defaultdict(list)
+        self.titles: dict[str, str] = {}
+        for law in laws:
+            if law.get("type") != "law":
+                continue
+            short = re.split(r"\s[–-]\s", law.get("short_title") or "")[0].strip().lower()
+            self.titles[law["id"]] = law.get("short_title") or law.get("title") or law["id"]
+            if short.startswith("endringslov"):
+                continue
+            names = set()
+            if len(short) > 5 and _NAME_RE.match(short) and not short.startswith("lov "):
+                names |= _variants(short)
+            for full in (short, _PARENTHESES_RE.sub("", (law.get("title") or "").strip().lower())):
+                if _TITLE_RE.match(full):
+                    names.add(full)
+            for name in names:
+                if law["id"] not in self.by_name[name]:
+                    self.by_name[name].append(law["id"])
+        ordered = sorted(self.by_name, key=lambda n: (-len(n), n))
+        pattern = "|".join(re.escape(n).replace(r"\ ", r"\s+") for n in ordered)
+        self._pattern = re.compile(rf"(?<![{_WORD}-])(?:{pattern})(?![{_WORD}])", re.IGNORECASE) if ordered else None
+
+    def find(self, text: str, sections: Callable[[str, str], list[str]] | None = None) -> list[dict[str, Any]]:
+        """One entry per law name written in the text, in order of first appearance."""
+        found: dict[str, dict[str, Any]] = {}
+        for match in (self._pattern.finditer(text) if self._pattern else ()):
+            name = re.sub(r"\s+", " ", match.group(0).lower())
+            laws = self.by_name[name]
+            entry = found.setdefault(name, {
+                "type": MENTION_TYPE, "name_in_text": match.group(0), "match": "unique" if len(laws) == 1 else "ambiguous",
+                "law": laws[0] if len(laws) == 1 else None, "law_title": self.titles[laws[0]] if len(laws) == 1 else None,
+                "candidates": [{"law": law, "title": self.titles[law]} for law in laws] if len(laws) > 1 else [],
+                "times": 0, "sections": []})
+            entry["times"] += 1
+            number = _SECTION_RE.match(text, match.end())
+            if number and len(laws) == 1:
+                written = number.group(1)
+                ids = []
+                for form in dict.fromkeys((written, written.replace(" ", ""))):
+                    ids = sections(laws[0], form) if sections else []
+                    if ids:
+                        break
+                section = {"number": written, "section": ids[0] if len(ids) == 1 else None, "in_graph": len(ids) == 1}
+                if section not in entry["sections"]:
+                    entry["sections"].append(section)
+        return list(found.values())
+
+
+def chapters_in_text(text: str) -> list[dict[str, Any]]:
+    """Chapters written as "kap. 2440" in running text, with the first post named after them, if any."""
+    found: dict[tuple[str, str | None], dict[str, Any]] = {}
+    for match in _CHAPTER_RE.finditer(text):
+        for chapter in filter(None, match.group(1, 2)):
+            post = match.group(3).zfill(2) if match.group(3) else None
+            found.setdefault((chapter.zfill(4), post), {"kapittel": chapter.zfill(4), "post": post})
+    return list(found.values())
+
+
+def budget_year(decision: Mapping[str, Any]) -> str | None:
+    """The year a budget decision is for, when its title or text names exactly one."""
+    years = set(_BUDGET_YEAR_RE.findall(decision.get("title") or "")) or set(
+        _BUDGET_YEAR_RE.findall(decision.get("text") or ""))
+    return years.pop() if len(years) == 1 else None
+
+
+def budget_check(decisions: Iterable[Mapping[str, Any]], lines: Iterable[Mapping[str, Any]], year: str) -> dict[str, Any]:
+    """Amounts in Stortinget's budget decisions for one year against ``adopted`` in DFØ's file.
+
+    DFØ writes income as a negative amount and Stortinget as a positive one, so income is compared
+    without its sign. A chapter and post that several decisions give is added up before comparing.
+    """
+    adopted = {(line["kapittel"], line["post"]): line for line in lines if str(line["year"]) == str(year)}
+    voted: dict[tuple[str, str], dict[str, Any]] = {}
+    other_years = Counter()
+    for decision in decisions:
+        if not decision.get("appropriations"):
+            continue
+        own = budget_year(decision)
+        if own != str(year):
+            other_years[own or "unknown"] += len(decision["appropriations"])
+            continue
+        for row in decision["appropriations"]:
+            slot = voted.setdefault((row["kapittel"], row["post"]), {"amount": 0, "decisions": []})
+            slot["amount"] += row["amount"]
+            slot["decisions"].append(decision["id"])
+    equal, differs, missing = 0, [], []
+    for (chapter, post), slot in sorted(voted.items()):
+        line = adopted.get((chapter, post))
+        if line is None:
+            missing.append({"kapittel": chapter, "post": post, "stortinget": slot["amount"], "decisions": slot["decisions"]})
+            continue
+        figure = -line["adopted"] if line.get("side") == "income" else line["adopted"]
+        if figure == slot["amount"]:
+            equal += 1
+        else:
+            differs.append({"kapittel": chapter, "post": post, "budget_line": line["id"], "stortinget": slot["amount"],
+                            "dfo_adopted": figure, "decisions": slot["decisions"]})
+    return {"year": str(year), "posts_in_decisions": len(voted), "equal": equal, "differs": differs,
+            "not_in_dfo": missing, "dfo_posts_not_in_decisions": len(set(adopted) - set(voted)),
+            "dfo_posts": len(adopted), "rows_for_other_years": dict(sorted(other_years.items())),
+            "income_compared_without_sign": True}
+
+
+def tracker(cases: Iterable[Mapping[str, Any]], decisions: Iterable[Mapping[str, Any]], names: LawNames, *,
+            sections: Callable[[str, str], list[str]] | None = None,
+            budget_lines: Iterable[Mapping[str, Any]] | None = None, year: str | None = None) -> dict[str, Any]:
+    """Requests to the government and law cases with the laws they name, grouped by law, and the budget check."""
+    cases, decisions = list(cases), list(decisions)
+    case_by_id = {c["id"]: c for c in cases}
+    by_law: dict[str, dict[str, Any]] = {}
+
+    def note(mentions: list[dict[str, Any]], key: str, item_id: str) -> None:
+        for mention in mentions:
+            if mention["law"]:
+                slot = by_law.setdefault(mention["law"], {"law": mention["law"], "law_title": mention["law_title"],
+                                                          "requests": [], "law_cases": []})
+                if item_id not in slot[key]:
+                    slot[key].append(item_id)
+
+    requests = []
+    for decision in decisions:
+        if decision["kind"] != "request_to_government":
+            continue
+        mentions = names.find(decision["text"], sections)
+        case = case_by_id.get(decision["case_id"], {})
+        requests.append({"id": decision["id"], "number": decision["number"], "session": decision["session"],
+                         "decided": decision["decided"], "text": decision["text"], "case_id": decision["case_id"],
+                         "case_title": case.get("short_title") or decision["title"], "law_mentions": mentions,
+                         "chapters_in_text": chapters_in_text(decision["text"]), "follow_up": None,
+                         "source_page": (decision.get("provenance") or {}).get("source_page")})
+        note(mentions, "requests", decision["id"])
+    law_cases = []
+    for case in cases:
+        if case["case_type"] != "lovsak":
+            continue
+        mentions = names.find(case["title"])
+        law_cases.append({"id": case["id"], "title": case["title"], "status": case["status"], "reference": case["reference"],
+                          "document_group": case["document_group"], "law_mentions": mentions,
+                          "source_page": (case.get("provenance") or {}).get("source_page")})
+        note(mentions, "law_cases", case["id"])
+    view = {"type": "storting_tracker", "sessions": sorted({d["session"] for d in decisions} | {c["session"] for c in cases}),
+            "requests": requests, "law_cases": law_cases,
+            "by_law": sorted(by_law.values(), key=lambda s: (-len(s["requests"]) - len(s["law_cases"]), s["law"])),
+            "follow_up_note": FOLLOW_UP_NOTE,
+            "budget_check": budget_check(decisions, budget_lines, year) if budget_lines is not None and year else None}
+    view["summary"] = summarise(view)
+    return view
+
+
+def summarise(view: Mapping[str, Any]) -> dict[str, Any]:
+    def named(items: list[dict[str, Any]], match: str) -> int:
+        return sum(any(m["match"] == match for m in item["law_mentions"]) for item in items)
+
+    requests, law_cases, check = view["requests"], view["law_cases"], view.get("budget_check")
+    sections = [s for r in requests for m in r["law_mentions"] for s in m["sections"]]
+    return {
+        "requests": len(requests), "requests_naming_a_law": sum(bool(r["law_mentions"]) for r in requests),
+        "requests_naming_one_law_by_a_unique_name": named(requests, "unique"),
+        "requests_with_an_ambiguous_name": named(requests, "ambiguous"),
+        "sections_named_in_requests": len(sections), "sections_found_in_graph": sum(s["in_graph"] for s in sections),
+        "requests_naming_a_chapter": sum(bool(r["chapters_in_text"]) for r in requests),
+        "requests_with_follow_up_status": 0,
+        "law_cases": len(law_cases), "law_cases_naming_a_law": sum(bool(c["law_mentions"]) for c in law_cases),
+        "law_cases_by_status": dict(sorted(Counter(str(c["status"]) for c in law_cases).items())),
+        "laws_named": len(view["by_law"]),
+        "budget_check": None if check is None else {
+            "year": check["year"], "posts_in_decisions": check["posts_in_decisions"], "equal": check["equal"],
+            "differs": len(check["differs"]), "not_in_dfo": len(check["not_in_dfo"]),
+            "dfo_posts_not_in_decisions": check["dfo_posts_not_in_decisions"]},
+    }

@@ -141,3 +141,30 @@ python -m ogl_ontology.lawgraph GRAPH.json eu --celex 32016R0679          # who 
 | `refs` | 1. Consequence analysis | Every other law and central regulation that refers to the section or is issued under it, with the sections that do. "Issued under" means the regulation's own header names the provision; a text that only says "hjemmel i" is reported apart. For a whole law, references to any of its sections are included. | Not complete: circulars, court decisions and preparatory works are not in the graph. |
 | `top` | 4. Simplification, first step | Sections or documents by the number of other documents that refer to them. | Not a finding that a provision is unclear, outdated or in conflict. No suggestion is generated. |
 | `eu` | 3. EØS, first step | EU acts cited in Norwegian laws and regulations, by CELEX number, with the citing sections. | Not a statement of implementation, and no lookup in EUR-Lex. An act named without a link is not counted. |
+
+## `storting/` (issue #53)
+
+`ogl_ontology.storting` sets the cases and decisions from the `stortinget` connector against the law graph and the state budget.
+
+- **Requests to the government and law cases, with the laws they name.** A mention is a law's name found in the text. It is not a link class, and it does not say the decision changes the law. A name two laws share is reported as ambiguous and not resolved.
+- **The budget check.** The amount per chapter and post in Stortinget's budget decisions next to the adopted amount in DFØ's file.
+
+```bash
+python -m stortinget session 2025-2026 --out /tmp/stortinget
+python core/ontology/lab/run_storting_tracker.py --stortinget /tmp/stortinget --session 2025-2026 \
+    --graph corpus_graph.json --budget /tmp/budget/state_budget_lines.jsonl --year 2026 --out /tmp/stortinget
+```
+
+On 19 December 2026, sessions 2025-2026 and 2026-2027 together:
+
+- 655 requests to the government. 47 name a law in the graph; in 3 of them the name is shared by two laws. 11 name a section, and all 11 are in the graph.
+- 145 law cases. The title of 120 names a law in the graph.
+- 102 laws are named by a unique name at least once.
+- Budget 2026: 1,598 chapters and posts in Stortinget's decisions. 1,597 have the same amount as DFØ's adopted budget. One (chapter 5999 post 90) is not in DFØ's file. 50 posts in DFØ's file are not in the tables read.
+
+Limits:
+
+- **No follow-up status.** Stortinget's data does not say whether a request has been followed up.
+- **Most requests name no law.** 608 of 655 do not write a law's name. Nothing is guessed from their subject.
+- **The name check was read by hand for a sample only**: 25 requests with a short-name mention, drawn at random, all named the law found. That is not a measured error rate, and mentions by full title ("lov om …") were not sampled.
+- Laws passed are not in Stortinget's decision list, and regulations are not matched.
