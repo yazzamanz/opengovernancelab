@@ -135,7 +135,7 @@ Rows marked **emitted** were read from the code named in the source column. Rows
 | Public service | **Provisional record id, emitted by PR #21.** `service:{source}:{local}`. The published URI stays on `uri` and is the authoritative source key. `local` is `dct:identifier` when that value is not itself a URL, otherwise the last path segment. Host map: `platform.altinn.no` → `altinn`, `data.brreg.no` → `brreg`, otherwise the profile key (`fdk`, `ptv`). The connector comment says this id is provisional until this contract exists. This contract records the emitted form and leaves it provisional. | PR #21 `service_id` | `service:altinn:ssb-vedtak` for `https://platform.altinn.no/resourceRegistry/ssb-vedtak`; `service:brreg:103` |
 | Service legal link | **Emitted.** `link:` plus the first 20 hex characters of sha256(service id, target URL, pattern, rule URI, legal-resource URI). `type` is `service_legal_link`. This is the connector's record of what the catalogue states; the resolved `HAR_LOVHJEMMEL` record below is derived from it. | PR #21 `legal_link_id` | `link:` + 20 hex digits (25 characters) |
 | Resolved service-to-law link | **Emitted.** `link:` plus the first 20 hex characters of sha256(`HAR_LOVHJEMMEL`, newline, source link id). One per `service_legal_link`. | main `ogl_ontology.links.asserted.link_id` | `link:` + 20 hex digits |
-| Shared-basis context record | **Emitted by PR #38. Provisional.** `link:` plus the first 20 hex characters of sha256(`DELER_LOVHJEMMEL`, newline, resolved link id, newline, regulation id). It shares the `link:` prefix with the two rows above; the `type` field tells them apart. | `ogl_ontology.links.chain.context_id` | `link:` + 20 hex digits |
+| Shared-basis context record | **Emitted by PR #38.** `link:` plus the first 20 hex characters of sha256(`DELER_LOVHJEMMEL`, newline, resolved link id, newline, regulation id). It shares the `link:` prefix with the two rows above; the `type` field tells them apart. | `ogl_ontology.links.chain.context_id` | `link:` + 20 hex digits |
 | Organisation | **Emitted as a field on the service, not as its own node.** `competent_authority[].uri` is the source URI. `id` is the 9-digit orgnr when the URI matches `/organizations/(\d{9})$`, with `id_scheme: no-orgnr`. | PR #21 `fdk.py`, test fixture | `974760673`, `https://organization-catalogue.fellesdatakatalog.digdir.no/organizations/974760673` |
 | State budget line, KOSTRA concept, region | **Provisional. Builders on main, no emitter.** `ogl_ontology.ids` has `budget_id` (`budget:state:{year}:{kapittel}[:{post}]`), `kostra_id` (`kostra:{funksjon\|art}:{code}`) and `region_id` (`region:{klass}:{code}@{valid_from}`, from issue #5). No connector writes these ids. The budget and KOSTRA forms are a proposal awaiting the owner. | main `ogl_ontology.ids.builders` | `budget:state:2025:0571:60`, `kostra:funksjon:202`, `region:131:0301@2024-01-01` |
 | Budget hierarchy, KOSTRA line, SSB table / variable / value, cross-layer `link:{type}:{from}:{to}` | No builder and no emitter. | Draft only | Provisional. Do not treat the draft examples as output. |
@@ -189,7 +189,7 @@ Cross-layer types. Two are emitted, both by `ogl_ontology.links`; neither change
 | --- | --- | --- |
 | `HAR_LOVHJEMMEL`, `link_class: asserted` | **Emitted on main.** A service rests on a law, section or regulation, as the catalogue states it. | `ogl_ontology.links.asserted` (PR #35) |
 | `HAR_LOVHJEMMEL`, suggested | Not emitted. Would carry `method`, `confidence`, `evidence`, `review_status` (issue #8). | None |
-| `DELER_LOVHJEMMEL`, `link_class: context` | **Emitted by PR #38. Provisional name.** A service and a regulation name the same law. | `ogl_ontology.links.chain` |
+| `DELER_LOVHJEMMEL`, `link_class: context` | **Emitted by PR #38. Name confirmed by the owner on 2026-12-19.** A service and a regulation name the same law. | `ogl_ontology.links.chain` |
 | `FINANSIERES_AV`, `OVERFOERES_TIL`, `MAALES_AV`, `GJELDER_GRUPPE`, `I_REGION`, `TILHOERER_NIVAA` | Proposed. Not emitted. | None |
 
 **`HAR_LOVHJEMMEL`, asserted.** One record per `service_legal_link`, in input order. No input link is edited or dropped.
@@ -212,7 +212,7 @@ Cross-layer types. Two are emitted, both by `ogl_ontology.links`; neither change
 
 A section id in `to` is looked up in the law graph by law and section number. It is never built from the number.
 
-**`DELER_LOVHJEMMEL` (provisional).** The name is the Claude track's proposal in PR #38. It is not in the proposal's Vedlegg A or in the draft contract, and the owner decides whether it stays.
+**`DELER_LOVHJEMMEL`.** The name was the Claude track's proposal in PR #38. It is not in the proposal's Vedlegg A or in the draft contract. The owner confirmed it on 2026-12-19.
 
 - **Meaning.** A service rests on a law or section (an asserted `HAR_LOVHJEMMEL` link), and a regulation is issued under a law or section (a `basedOn` edge). When both name the same law, one record is written per service link and regulation.
 - **It is context, never a legal basis.** A record says the service and the regulation share a legal basis. It does not say the regulation governs the service. It is never written as `HAR_LOVHJEMMEL`, asserted or suggested, and it is kept in its own file.
