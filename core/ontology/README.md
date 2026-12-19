@@ -76,3 +76,18 @@ python -m ssb_pxweb service-users --out /tmp/ssb              # live, about 5 MB
 python core/ontology/lab/run_kommune_groups.py --population /tmp/ssb/ssb_population_by_age.jsonl \
     --users /tmp/ssb/ssb_service_users.jsonl --laws-pack gjeldende-lover.tar.bz2 --out /tmp/ssb --show 0301
 ```
+
+## `impact/` (issue #18, without cost)
+
+`ogl_ontology.impact` answers: if this law or section changes, what does it touch? It follows the links that already exist: regulations issued under it, catalogue services that state it as legal basis, service areas that rest on it, and for every kommune the residents and users in those service areas' groups.
+
+```bash
+python -m ogl_ontology.impact "LOV-2011-06-24-30 § 3-2" --regulations REG_DIR \
+    --service-links OUT/service_law_links_asserted.jsonl --group-links SSB/group_links.jsonl \
+    --profiles SSB/kommune_user_groups.jsonl --laws-pack gjeldende-lover.tar.bz2 --kommune 0301
+```
+
+- Each hit is marked `match: section` or `match: law`. A law-level match is weak: a large law has regulations that have nothing to do with the section asked about.
+- Every kommune is listed, because a national law applies in all of them. The record says how many people, not whether a kommune is affected.
+- Cost is not answered; `not_answered` says so in the record.
+- Only seven service areas are linked to laws so far, so most sections return regulations and nothing about people.
