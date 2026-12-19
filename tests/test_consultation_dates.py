@@ -51,3 +51,43 @@ def test_common_words_do_not_decide():
 def test_a_proposition_gets_each_page_once():
     record = {"statements": [st("2024-10-09", "2025-01-09"), st("2024-10-09", "2025-01-09"), st("2024-11-30", "2025-01-10"), st(None)]}
     assert [m["page_id"] for m in match_proposition(record, INDEX)] == ["3", "4"]
+
+
+def test_the_count_script_counts_right_wrong_and_missed(tmp_path):
+    import importlib.util
+    import json
+    from pathlib import Path
+
+    path = Path(__file__).resolve().parents[1] / "core" / "ontology" / "lab" / "run_consultation_date_test.py"
+    spec = importlib.util.spec_from_file_location("run_consultation_date_test", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    (tmp_path / "consultations.jsonl").write_text("".join(json.dumps(r) + "\n" for r in INDEX))
+    (tmp_path / "proposition_consultation_statements.jsonl").write_text("".join(json.dumps(r) + "\n" for r in [
+        {"cases": ["stortinget:sak:10"], "statements": [st("2024-10-09", "2025-01-09"), st("2024-11-30", "2025-01-10")]},
+        {"cases": ["stortinget:sak:11"], "statements": []}]))
+    label = {"consultation_pages": [], "mentioned_but_not_the_basis": [], "report_apart": False, "label": "x", "title": None}
+    (tmp_path / "labels.json").write_text(json.dumps({"labels": [
+        {**label, "n": 1, "case_id": 10, "proposition": "Prop. 1 L (2024-2025)", "readers": 2,
+         "consultation_pages": [{"page_id": "3"}, {"page_id": "1"}], "mentioned_but_not_the_basis": [{"page_id": "4"}]},
+        {**label, "n": 2, "case_id": 11, "proposition": "Prop. 2 L (2024–2025)", "readers": 1}]}))
+    assert module.main(["--statements", str(tmp_path / "proposition_consultation_statements.jsonl"), "--index",
+                        str(tmp_path / "consultations.jsonl"), "--labels", str(tmp_path / "labels.json"), "--out", str(tmp_path)]) == 0
+    report = json.loads((tmp_path / "consultation_date_test.json").read_text())
+    two = report["by_group"]["two_readers"]
+    assert (two["right"], two["wrong"], two["missed"], two["wrong_but_referred_to_in_the_text"]) == (1, 1, 1, 1)
+    assert two["precision"] == 0.5 and two["recall"] == 0.5 and two["precision_range"][0] < 0.5 < two["precision_range"][1]
+    assert report["by_group"]["one_reader"]["propositions_with_exactly_the_label"] == 1
+    assert set(report["by_session"]) == {"2024-2025"}
+    assert "link" not in {r.get("type") for r in report["propositions"]}
+
+
+def test_the_range_is_wide_for_few_cases():
+    import importlib.util
+    from pathlib import Path
+
+    path = Path(__file__).resolve().parents[1] / "core" / "ontology" / "lab" / "run_consultation_date_test.py"
+    spec = importlib.util.spec_from_file_location("run_consultation_date_test", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    assert module.interval(0, 0) is None and module.interval(2, 2) == [0.342, 1.0] and module.interval(31, 38) == [0.666, 0.908]

@@ -407,10 +407,14 @@ def run_propositions(out: Path, case_files: list[Path], cache: Path, case_ids: l
                 continue
             page, chapters = located
             stated, not_consulted, read = [], 0, 0
-            for chapter in range(1, chapters + 1):
+            chapter = 0
+            while chapter < chapters:
+                chapter += 1
                 markup = fetcher.get(propositions.chapter_address(page, chapter))
                 if markup is None:
                     break
+                # the front page links to the first chapter only; a chapter page lists them all
+                chapters = max(chapters, (propositions.page_and_chapters(markup) or (page, 0))[1])
                 found = propositions.statements(propositions.paragraphs(markup))
                 read += 1
                 not_consulted += found["not_consulted_sentences"]

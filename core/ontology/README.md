@@ -206,7 +206,34 @@ python core/ontology/lab/run_consultation_links.py --pages /tmp/hor/consultation
 
 For the 277 consultations sent in 2025: 76 pages state at least one result, 93 links in all: 40 to a proposition, 29 to a regulation, 2 to a law, and 22 to another page on regjeringen.no. Nine more go to files and give no link. Twelve consultations state more than one result, and six results are named by more than one consultation.
 
+**A result is what the ministry chose to link.** It can be a proposition, a law or a regulation, and it can also be a news item or another page on regjeringen.no (`target_kind` `government_page`). With `--graph corpus_graph.json` a link to a law or a regulation says in `target_in_graph` whether that document is in the law graph; a regulation of a municipality, or one since repealed, is not.
+
 **A page without a stated result says nothing about what became of the consultation.** The section is filled in by hand, and no proposition was looked for by any other method. The other direction, a proposition's page that names its consultation, is not read.
+
+**From a proposition back to its consultation: a method under test (issue #76, second part).** The proposition's own text often says when the proposal was sent on consultation. `consultation_dates.match_statement` points such a dated statement to a row of the consultation index: first by deadline and sending date, then by sending date and a shared word in the title. It makes no link. `lab/run_consultation_date_test.py` counts it against labels two people read from 70 sampled propositions (`lab/consultation_date_test/labels.json`).
+
+```bash
+python core/ontology/lab/run_consultation_date_test.py --statements /tmp/hor/proposition_consultation_statements.jsonl \
+    --index /tmp/hor/consultations.jsonl --out /tmp/hor
+```
+
+| Group | Propositions | Pages in the labels | Pointed to | Right | Wrong | Missed | Precision (range) | Recall (range) |
+|---|---|---|---|---|---|---|---|---|
+| Two readers agreed | 33 | 38 | 37 | 31 | 6 | 7 | 0.84 (0.69–0.92) | 0.82 (0.67–0.91) |
+| One reader | 34 | 38 | 43 | 37 | 6 | 1 | 0.86 (0.73–0.93) | 0.97 (0.87–1.00) |
+| Many unrelated subjects | 3 | 10 | 10 | 7 | 3 | 3 | 0.70 (0.40–0.89) | 0.70 (0.40–0.89) |
+
+Precision is the share of the pages pointed to that are in the label. Recall is the share of the label's pages that were found. The range is Wilson's 95 per cent interval; with this few cases it is wide.
+
+What the count shows:
+
+- **About one page in six pointed to is wrong.** Of the 12 wrong pages in the first two groups, 6 are consultations the proposition names without resting on them (the labels list 5 of them as referred to; the sixth was found when the wrong pages were read). The other 6 are an unrelated consultation sent on the same day: the text names a consultation paper from a directorate, Finanstilsynet, the EU Commission or another country, which is not in the index.
+- **The rule with a deadline is the safer one:** 39 right and 3 wrong. Sending date and title alone: 23 right and 8 wrong.
+- **Of 12 propositions with no page in the label, 3 were pointed to a page anyway.**
+- **What it cannot find:** a consultation stated with a year only, one whose deadline in the index differs from the proposition's, and two consultations from the same ministry with the same deadline sent a day apart.
+- **The one-reader group has one reader.** Where two readers compared, one had missed 5 of 38 pages and the other 1, so recall in that group is probably too high.
+
+No suggested link is published from this.
 
 Limits:
 

@@ -100,7 +100,8 @@ def cases(tmp_path, *rows):
 
 def test_run_reads_every_chapter_and_keeps_only_statements(tmp_path):
     site = Site({
-        "https://www.regjeringen.no/id/PRP202520260001000DDDEPIS": (200, chapter(1, "<p>Forside</p>"), None),
+        # as on the site: the front page links to the first chapter only, a chapter page to all of them
+        "https://www.regjeringen.no/id/PRP202520260001000DDDEPIS": (200, chapter(1, "<p>Forside</p>", chapters=1), None),
         PAGE + "?ch=1": (200, chapter(1, "<p>Proposisjonen gjelder noe.</p>"), None),
         PAGE + "?ch=2": (200, chapter(2, "<p>Departementet sendte 3. mars 2025 på høring et forslag. Høringsfristen var 3. juni 2025.</p><p>Uvedkommende tekst om Kari Eksempel.</p>"), None),
         PAGE + "?ch=3": (200, chapter(3, "<p>Forslaget om hjemmel har ikke vært på høring.</p>"), None),
