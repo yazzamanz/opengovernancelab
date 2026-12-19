@@ -549,9 +549,8 @@
      "role": "responsibility"
     },
     {
-     "ref": "LOV-1999-07-02-63 § 2-1 a",
-     "role": "right",
-     "number_in_graph": "2-1"
+     "ref": "LOV-1999-07-02-63 § 2-1",
+     "role": "right"
     }
    ],
    "kostra_functions": [
@@ -559,7 +558,7 @@
     "258"
    ],
    "service_area": "service_area:omsorgstjenester",
-   "rationale": "Section 3-2 lists the services, section 3-1 puts the overall duty on the kommune, and pasient- og brukerrettighetsloven section 2-1 a gives the right to necessary help.",
+   "rationale": "Section 3-2 lists the services, section 3-1 puts the overall duty on the kommune, and pasient- og brukerrettighetsloven section 2-1 gives the right to necessary help.",
    "open_point": null
   },
   {

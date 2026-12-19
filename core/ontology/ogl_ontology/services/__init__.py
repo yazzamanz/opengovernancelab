@@ -106,14 +106,13 @@ def service_types(nodes: Iterable[Mapping[str, Any]], draft: Mapping[str, Any] |
         basis_out = []
         for basis in entry["legal_basis"]:
             lov_id, number = _REF_RE.match(basis["ref"]).groups()
-            looked_up = str(basis.get("number_in_graph") or number).replace(" ", "").lower()
+            looked_up = number.replace(" ", "").lower()
             sections = in_force.get((f"law:{lov_id}", looked_up), [])
             section = sections[0] if len(sections) == 1 else None
             basis_out.append({
                 "ref": basis["ref"], "role": basis["role"], "law": f"law:{lov_id}", "law_title": titles.get(f"law:{lov_id}"),
                 "section_number": number, "section": section,
                 "status": "in_force" if section else ("more_than_one_section_with_this_number" if sections else "not_found_in_force_in_the_law_graph"),
-                "number_in_graph": basis.get("number_in_graph"),
                 "marked_by": _marked_by(section, found, by_section) if section else [],
             })
         decision = reviews["decisions"].get(entry["id"])
