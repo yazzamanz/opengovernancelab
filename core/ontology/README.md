@@ -170,8 +170,8 @@ python core/ontology/lab/run_law_chain.py --lovtidend /tmp/lt --stortinget /tmp/
 
 On 19 December 2026, with sessions 2025-2026 and 2026-2027 read from Stortinget:
 
-- 110 laws have a law decision from those two sessions. All 110 meet exactly one case, and all 110 decisions are in Stortinget's own list.
-- 106 of the cases have a proposition from the government; the other 4 have none. All 110 have votes.
+- 110 laws have a law decision from those two sessions. 109 meet exactly one case. One (`law:2026-12-18-91`) has a decision that two cases name: a law case, and a member's bill that is not a law case and was handled with it. All 110 decisions are in Stortinget's own list.
+- 106 of the 111 cases have a proposition from the government. All 111 have votes.
 - Stortinget lists 17 law decisions from 2026-2027 that no law in the packs names. The packs may be older than the list, or the law may not be announced yet; the view does not say which.
 - The other 2,997 links are from sessions that were not read from Stortinget. Nothing is said about them.
 

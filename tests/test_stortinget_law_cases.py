@@ -62,7 +62,9 @@ class Source:
         self.asked.append(address)
         assert address.endswith("format=json")
         if "/saker?" in address:
-            rows = [{"id": i, "type": c["type"]} for i, c in self.cases.items()] + [{"id": 9, "type": 2}, {"id": 8, "type": 1}]
+            rows = [{"id": i, "type": c["type"], "henvisning": c.get("henvisning")} for i, c in self.cases.items()]
+            rows += [{"id": 9, "type": 2, "henvisning": "Dokument 8:1 S (2025-2026), Innst. 5 S (2025-2026)"},
+                     {"id": 8, "type": 1, "henvisning": None}]
             payload = {"saker_liste": rows}
         elif "/sak?" in address:
             payload = self.cases[int(address.split("sakid=")[1].split("&")[0])]
@@ -148,10 +150,13 @@ def test_a_range_in_the_reference_gives_one_id_per_number_and_both_dashes_are_re
     assert read("Prop. 1 LS (2024-2025), Innst. 4 L (2024-2025), Lovvedtak 91-96 (2024-2025)")["law_decisions"] == [
         f"storting:publication:vedtak-202425-{n:03d}" for n in range(91, 97)]
     assert read("Lovvedtak 47 (2025–2026), Lovanmerkning 1 (2025–2026)") == {
-        "law_decisions": ["storting:publication:vedtak-202526-047"], "law_remarks": ["storting:publication:anmerk-202526-001"]}
+        "law_decisions": ["storting:publication:vedtak-202526-047"], "law_remarks": ["storting:publication:anmerk-202526-001"],
+        "not_read": []}
     assert read("Besl. O. nr. 15 (2000-2001)")["law_decisions"] == ["storting:publication:beso-200001-015"]
-    for nothing in (None, "", "Prop. 42 L (2025-2026), Innst. 372 L (2025-2026)", "Lovvedtak 5 (2021-2025)", "Lovvedtak 9-3 (2024-2025)"):
-        assert read(nothing) == {"law_decisions": [], "law_remarks": []}
+    for nothing in (None, "", "Prop. 42 L (2025-2026), Innst. 372 L (2025-2026)"):
+        assert read(nothing) == {"law_decisions": [], "law_remarks": [], "not_read": []}
+    for odd in ("Lovvedtak 5 (2021-2025)", "Lovvedtak 9-3 (2024-2025)"):
+        assert read(odd) == {"law_decisions": [], "law_remarks": [], "not_read": [odd]}
 
 
 def test_what_the_reference_names_is_kept_apart_from_what_the_publication_list_holds(tmp_path):
@@ -171,6 +176,29 @@ def test_a_publication_type_code_without_a_name_fails_the_run_and_is_kept(tmp_pa
     assert manifest["failures"] == ["unknown_publication_type"] and manifest["unknown_publication_type_codes"] == ["77"]
     assert built["publications"][-1]["type_code"] == 77 and built["publications"][-1]["type_name"] is None
     assert [p["type_name"] for p in built["publications"][:4]] == ["regjering", "innstilling", "lovvedtak", "referat"]
+
+
+def test_a_case_of_another_type_that_names_a_law_decision_is_read_and_the_law_then_has_two_cases(tmp_path):
+    other = {**_case(200197), "type": 2, "tittel": "Representantforslag om det samme",
+             "henvisning": "Dokument 8:249 S (2025-2026), Innst. 372 L (2025-2026), Lovvedtak 72 (2025-2026)",
+             "publikasjon_referanse_liste": [p for p in _case()["publikasjon_referanse_liste"] if p["type"] != 1]}
+    source = Source(cases={200251: _case(), 200197: other}, votes={})
+    manifest, cases, publications, _ = _run(tmp_path, source)
+    assert [(c["id"], c["case_type_code"], c["case_type"]) for c in cases] == [
+        ("storting:case:200197", 2, "alminneligsak"), ("storting:case:200251", 3, "lovsak")]
+    assert manifest["law_cases"] == 1 and manifest["cases_read"] == 2 and manifest["cases_in_the_sessions_list"] == 4
+    assert [c["case"] for c in manifest["cases_of_another_type_that_name_a_law_decision"]] == ["storting:case:200197"]
+    assert any("sakid=200197" in a for a in source.asked) and not any("sakid=9&" in a for a in source.asked)
+    row = law_chain([_link("law:2026-06-19-58", "vedtak-202526-072")], cases, publications)["rows"][0]
+    assert row["status"] == "more_than_one_case" and [c["id"] for c in row["cases"]] == ["storting:case:200197", "storting:case:200251"]
+
+
+def test_a_part_of_the_reference_that_cannot_be_a_range_is_counted_with_its_text(tmp_path):
+    case = {**_case(), "henvisning": "Innst. 372 L (2025-2026), Lovvedtak 72 (2025-2026), Lovvedtak 9-3 (2025-2026), Lovvedtak 5 (2021-2025), Lovvedtak 1-900 (2025-2026)"}
+    manifest, (built,), _, _ = _run(tmp_path, Source(cases={200251: case}))
+    assert built["reference_parts_not_read"] == ["Lovvedtak 9-3 (2025-2026)", "Lovvedtak 5 (2021-2025)", "Lovvedtak 1-900 (2025-2026)"]
+    assert manifest["reference_parts_not_read"] == [{"case": "storting:case:200251", "text": t} for t in built["reference_parts_not_read"]]
+    assert built["law_decision_ids_in_reference"] == ["storting:publication:vedtak-202526-072"] and manifest["ok"]
 
 
 def test_proposition_ids_come_only_from_the_resolver_address():
