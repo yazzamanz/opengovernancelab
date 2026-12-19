@@ -125,3 +125,19 @@ python -m ogl_ontology.impact "LOV-2011-06-24-30 § 3-2" --regulations REG_DIR \
 - A national law applies in every kommune. Kommune rows are written where the project has people figures for what was asked; when there are none, `people.status` says why. An empty list does not mean that no kommune is affected.
 - Cost is not answered; `not_answered` says so in the record.
 - Only seven service areas are linked to laws so far, so most sections return regulations and nothing about people.
+
+## `lawgraph/` (issue #51; value examples 1, 3 and 4 of the proposal)
+
+`ogl_ontology.lawgraph` asks the law graph itself. It needs a law-graph file with `nodes` and `edges`, for one law or the whole corpus.
+
+```bash
+python -m ogl_ontology.lawgraph GRAPH.json refs "LOV-1967-02-10 § 28"   # who refers to forvaltningsloven § 28
+python -m ogl_ontology.lawgraph GRAPH.json top --level section            # most referenced sections
+python -m ogl_ontology.lawgraph GRAPH.json eu --celex 32016R0679          # who cites the GDPR
+```
+
+| Question | Value example | What it returns | What it is not |
+| --- | --- | --- | --- |
+| `refs` | 1. Consequence analysis | Every other law and central regulation that refers to the section or is issued under it, with the sections that do. | Not complete: circulars, court decisions and preparatory works are not in the graph. |
+| `top` | 4. Simplification, first step | Sections or documents by the number of other documents that refer to them. | Not a finding that a provision is unclear, outdated or in conflict. No suggestion is generated. |
+| `eu` | 3. EØS, first step | EU acts cited in Norwegian laws and regulations, by CELEX number, with the citing sections. | Not a statement of implementation, and no lookup in EUR-Lex. An act named without a link is not counted. |

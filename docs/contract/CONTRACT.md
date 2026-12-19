@@ -5,8 +5,8 @@ date: "2026-12-18"
 status: proposed
 source: "Issue #3 draft v0.1, reconciled on 18 Dec 2026 with main law_graph_agent and merged PR #21; sections 1-4 brought in line with main ea946c3 (PRs #32, #34, #35) in PR #38; SSB population, user groups and `GJELDER_GRUPPE` added for issue #41; KOSTRA service users for issue #43"
 related:
-  issues: [3, 10, 12, 13, 18, 41, 43]
-  prs: [21, 22, 26, 32, 34, 35, 38, 42, 44, 45, 49, 50]
+  issues: [3, 10, 12, 13, 18, 41, 43, 51]
+  prs: [21, 22, 26, 32, 34, 35, 38, 42, 44, 45, 49, 50, 52]
 sources:
   - id: issue-3
     url: https://github.com/yazzamanz/opengovernancelab/issues/3
@@ -106,7 +106,7 @@ Checked on 18 December 2026 against:
 | `core/connectors/ssb_pxweb/` | Package `ssb_pxweb`: population by kommune and one-year age from SSB tables 07459 (registered) and 14746 (projected), and the kommune list from Klass 131. For issue #43 it also reads the users of municipal services from four KOSTRA tables (14522, 11980 for all schools and for municipal schools, 12275, 12003), latest year. For issue #13 it also reads kommune accounts for the latest year: spending and income per service function (table 12367, kommunekonsern) and how the kommune is financed (table 12364). It is not a table catalogue (issue #15) and not a region history (issue #5). | Added for issue #41 |
 | `core/connectors/dfo_statsregnskap/` | Package `dfo_statsregnskap`: state budget appropriations per chapter and post from DFØ's open file, all years in the file. It does not read the state accounts (what was spent) yet. | Added for issue #10 |
 | `core/connectors/altinn_resources/`, `ssb_klass/`, `stortinget/` | Not in the repository. | Provisional |
-| `core/ontology/` | Package `ogl_ontology` at `core/ontology/ogl_ontology/`: `ids` (id builders and the legal-reference resolver) and `links` (asserted service-to-law links, and the shared-basis join) `impact` (the impact query from a law or section; issue #18, without cost) and `groups` (user groups, `GJELDER_GRUPPE` links, kommune profiles; issue #41). Lab scripts in `core/ontology/lab/`. No SHACL shapes for cross-layer links and no `levels.ttl` yet. Changes need review from both tracks. | On main (PRs #32, #35); join added by PR #38 |
+| `core/ontology/` | Package `ogl_ontology` at `core/ontology/ogl_ontology/`: `ids` (id builders and the legal-reference resolver) and `links` (asserted service-to-law links, and the shared-basis join) `impact` (the impact query from a law or section; issue #18, without cost), `lawgraph` (questions asked of the law graph: who refers to a section, most referenced, EU acts cited; issue #51) and `groups` (user groups, `GJELDER_GRUPPE` links, kommune profiles; issue #41). Lab scripts in `core/ontology/lab/`. No SHACL shapes for cross-layer links and no `levels.ttl` yet. Changes need review from both tracks. | On main (PRs #32, #35); join added by PR #38 |
 | `data/raw/<source>/<YYYY-MM-DD>/` | Not the path PR #21 uses. Raw downloads are not committed. | Provisional |
 | `data/derived/services/` | The connector writes `{prefix}_services.jsonl`, `{prefix}_legal_links.jsonl`, `{prefix}_services.ttl`, and `{prefix}_services.manifest.json`. The committed manifest is `fdk_services.manifest.json`. The generated JSONL and N-Triples are not in git. The lab scripts write `service_law_links_asserted.jsonl` and `service_regulation_context.jsonl` to a folder the caller names; neither is committed. | On main (merged PR #21) |
 | `data/manifests/<source>.json` | Not created. Checksums live in the derived-services manifest. | Draft path, unused |
@@ -284,6 +284,13 @@ A section id in `to` is looked up in the law graph by law and section number. It
 - **`financing`.** `free_income`, `general_grant`, `tax`, `other_state_transfers`, `property_tax`, `gross_operating_income`, `gross_operating_expenditure`, `net_operating_expenditure`, for the kommune as a whole.
 - **Free income is not earmarked** (`free_income_is_not_earmarked: true`). No part of the general grant or tax is attributed to a service. `net_share_of_kommune_net_pct` says how much of the kommune's net operating expenditure a line takes, and nothing about which income paid for it.
 - **Not covered.** Benefits the state pays to households, tax deductions, the state budget, and investment.
+
+**Law graph questions (issue #51).** `ogl_ontology.lawgraph` reads a law-graph file and answers from its `HENVISER_TIL` and `HJEMLER` edges. It adds no link and writes a file only when asked. Three records:
+
+- **`referring_to`** (value example 1). `query` (`input`, `document`, `title`, `section_number`, `section`, `section_title`, `scope`, `status`), `referring` (one entry per other document: `id`, `type`, `title`, `eli`, `relations`, `edges`, `sections`), `totals`, `not_in_the_graph`. For a section, only documents that refer to that section are listed; documents that refer to the law as a whole only are counted. References from inside the same document are counted apart. `status` is `ok`, `not_a_legal_reference`, `document_not_in_graph`, `section_not_found_in_graph` or `section_number_ambiguous_in_graph`.
+- **`most_referenced`** (value example 4, first step). `level` (`section` or `document`), `rows` with `referring_documents`: the number of distinct other documents that refer to the target or are issued under it. The record says what it is not: a finding that a provision is unclear, outdated or in conflict.
+- **`eu_acts_cited`** (value example 3, first step). One row per EU act, keyed by the CELEX number Lovdata's link carries (`eu/32016r0679` gives `32016R0679`): `celex`, `kind` (`directive`, `regulation`, `decision`, `other`), `eur_lex`, `citations` as written, `cited_in` (documents and sections). A citation is not a statement that the provision implements the act. An act referred to by name only, without a CELEX link, is not counted.
+- **What these can never return:** circulars, court decisions, preparatory works, regulations that are not central, and earlier versions of a law. None of them is in the graph.
 
 **`impact_query` (issue #18, without cost).** What `ogl_ontology.impact` returns for one law or section. It adds no new link; it follows the ones above. It is written only when the caller asks for a file.
 
