@@ -5,8 +5,8 @@ date: "2026-12-18"
 status: proposed
 source: "Issue #3 draft v0.1, reconciled on 18 Dec 2026 with main law_graph_agent and merged PR #21; sections 1-4 brought in line with main ea946c3 (PRs #32, #34, #35) in PR #38; SSB population, user groups and `GJELDER_GRUPPE` added for issue #41; KOSTRA service users for issue #43"
 related:
-  issues: [3, 41, 43]
-  prs: [21, 22, 26, 32, 34, 35, 38, 42, 44]
+  issues: [3, 18, 41, 43]
+  prs: [21, 22, 26, 32, 34, 35, 38, 42, 44, 45]
 sources:
   - id: issue-3
     url: https://github.com/yazzamanz/opengovernancelab/issues/3
@@ -105,7 +105,7 @@ Checked on 18 December 2026 against:
 | `core/connectors/public_services/` | Sources `fdk.py` and `ptv.py` inside one package. Not `core/connectors/fdk_services/`. | On main (merged PR #21) |
 | `core/connectors/ssb_pxweb/` | Package `ssb_pxweb`: population by kommune and one-year age from SSB tables 07459 (registered) and 14746 (projected), and the kommune list from Klass 131. For issue #43 it also reads the users of municipal services from four KOSTRA tables (14522, 11980, 12275, 12003), latest year. It is not a table catalogue (issue #15) and not a region history (issue #5). | Added for issue #41 |
 | `core/connectors/altinn_resources/`, `dfo_statsregnskap/`, `ssb_klass/`, `stortinget/` | Not in the repository. | Provisional |
-| `core/ontology/` | Package `ogl_ontology` at `core/ontology/ogl_ontology/`: `ids` (id builders and the legal-reference resolver) and `links` (asserted service-to-law links, and the shared-basis join) and `groups` (user groups, `GJELDER_GRUPPE` links, kommune profiles; issue #41). Lab scripts in `core/ontology/lab/`. No SHACL shapes for cross-layer links and no `levels.ttl` yet. Changes need review from both tracks. | On main (PRs #32, #35); join added by PR #38 |
+| `core/ontology/` | Package `ogl_ontology` at `core/ontology/ogl_ontology/`: `ids` (id builders and the legal-reference resolver) and `links` (asserted service-to-law links, and the shared-basis join) `impact` (the impact query from a law or section; issue #18, without cost) and `groups` (user groups, `GJELDER_GRUPPE` links, kommune profiles; issue #41). Lab scripts in `core/ontology/lab/`. No SHACL shapes for cross-layer links and no `levels.ttl` yet. Changes need review from both tracks. | On main (PRs #32, #35); join added by PR #38 |
 | `data/raw/<source>/<YYYY-MM-DD>/` | Not the path PR #21 uses. Raw downloads are not committed. | Provisional |
 | `data/derived/services/` | The connector writes `{prefix}_services.jsonl`, `{prefix}_legal_links.jsonl`, `{prefix}_services.ttl`, and `{prefix}_services.manifest.json`. The committed manifest is `fdk_services.manifest.json`. The generated JSONL and N-Triples are not in git. The lab scripts write `service_law_links_asserted.jsonl` and `service_regulation_context.jsonl` to a folder the caller names; neither is committed. | On main (merged PR #21) |
 | `data/manifests/<source>.json` | Not created. Checksums live in the derived-services manifest. | Draft path, unused |
@@ -253,6 +253,20 @@ A section id in `to` is looked up in the law graph by law and section number. It
 - **`estimate` is not an SSB figure.** `method: constant_rate`, `is_ssb_figure: false`: today's rate times the projected residents in the main alternative. It assumes the share who use the service stays as it is.
 - **Measures are never added together.** The three care service groups overlap.
 - **The groups are not the only users.** In 2025, 100,332 of 213,658 users of home services were under 67. The measures count users in the group's age band only.
+
+**`impact_query` (issue #18, without cost).** What `ogl_ontology.impact` returns for one law or section. It adds no new link; it follows the ones above. It is written only when the caller asks for a file.
+
+- **`query`.** `input`, `document`, `eli`, `section_number`, `section` (the law-graph node, looked up, or null), `in_current_laws`, `scope` (`section` or `law`), `status` (`ok`, `not_a_law_reference`, `law_not_in_current_pack`, `section_not_found_in_law_graph`).
+- **`regulations`.** Regulations with a `basedOn` edge into the law: `id`, `title`, `eli`, `match`, `based_on_sections`.
+- **`services`.** Catalogue services with an asserted `HAR_LOVHJEMMEL` link to the law: `id`, `uri`, `link_class`, `match`, `links`.
+- **`service_areas`.** Service areas whose `GJELDER_GRUPPE` link rests on the law: `id`, `label`, `level`, `link_class` (`curated`), `review_status`, `match`, `groups`.
+- **`people`.** `status` (`ok`, `no_service_area_rests_on_this`, `no_profiles`) and `explanation`. It says why `kommuner` is empty when it is.
+- **`kommuner`.** One row per kommune with people figures: the groups of the service areas that match what was asked, each with `service_areas`, residents registered and projected (main alternative), `change_pct`, and the measures with SSB's users and the full `estimate` object (`method`, `alternative`, `is_ssb_figure: false`, `users`).
+- **`totals`.** Counts, and per group the sums over kommuner. A measure's sum covers only the kommuner where SSB gives a figure (`kommuner_with_figure`).
+- **`match`.** `section`: a section was asked about and the hit names it. `law`: the whole law was asked about. `same_law`: a section was asked about and the hit names another part of the same law, or the law as a whole; this is weak and must be shown as such.
+- **People figures never come through `same_law` hits.** A service area that rests on another section of the law is listed, but its groups are not counted.
+- **`not_answered`** lists what the record does not cover. Today: cost.
+- **An empty `kommuner` list does not mean that no kommune is affected.** A national law applies in all of them. Rows are written only where the project has people figures for what was asked; `people` says which case it is.
 
 **`service_legal_link`.** What the connector (PR #21) emits for legal links the catalogue states. `HAR_LOVHJEMMEL` records are derived from these:
 
