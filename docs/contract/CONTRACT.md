@@ -5,7 +5,7 @@ date: "2026-12-18"
 status: proposed
 source: "Issue #3 draft v0.1, reconciled on 18 Dec 2026 with main law_graph_agent and merged PR #21; sections 1-4 brought in line with main ea946c3 (PRs #32, #34, #35) in PR #38; SSB population, user groups and `GJELDER_GRUPPE` added for issue #41; KOSTRA service users for issue #43"
 related:
-  issues: [3, 10, 12, 13, 18, 41, 43, 51, 53, 56, 58, 59, 60, 61, 62, 63, 64, 70, 71, 72, 73, 74, 75]
+  issues: [3, 10, 12, 13, 18, 41, 43, 51, 53, 56, 58, 59, 60, 61, 62, 63, 64, 70, 71, 72, 73, 74, 75, 76]
   prs: [21, 22, 26, 32, 34, 35, 38, 42, 44, 45, 49, 50, 52]
 sources:
   - id: issue-3
@@ -394,6 +394,13 @@ A section id in `to` is looked up in the law graph by law and section number. It
 - **Organisations are strings as written.** Two spellings are two strings. Nothing is merged, and no organisation number is added. A count of strings is not a count of organisations.
 - **No person-level output.** A programme line that names people is kept as source text in `text_as_written`. No field, id, index or count is made per person, in any record or manifest, and no lookup by name is built.
 - **This is participation in the formal channel.** No output of this project may call it lobbying or influence.
+**Consultation results (issue #76, first part).** What `ogl_ontology.lawchain.consultation_result_links` returns: one link per document a consultation page links to under "Høringsresultat".
+
+- **`HAR_HORINGSRESULTAT`.** The consultation has this result, by the ministry's own link on its page. `from` the consultation, `to` the result, `target_kind` (`law`, `regulation`, `proposition_page`, `government_page`), `proposition_in_the_address`, `direction` (`consultation_page_to_result`), `stated_on` (the page that states it), `href`, `text_as_written`, `link_class` `asserted`, `method` `source_asserted`, `asserted_by` `regjeringen`, hashed `id`, `confidence` and `review_status` null.
+- **The target is named from the address alone.** A law or regulation on lovdata.no gets `law:…` or `forskrift:…`. A page on regjeringen.no gets `regjeringen:page:{id}`, the number in its address; this is not the `regjeringen:document:PRP…` id Stortinget gives a proposition, and the two are not joined here. For a proposition's page, `proposition_in_the_address` holds the number, letter and session the address writes. A link to a file gives no link and is listed.
+- **Nothing is matched on titles, dates or names.** Many-to-many is kept: a consultation can state several results, and a result can be stated by several consultations.
+- **A page without a stated result has no link, and that says nothing about what became of the consultation.** The section is filled in by hand. No output of this project may describe such a consultation as ended or as having no result; the words are "no result link stated on the page".
+- **Only one direction is read.** A proposition's page that names its consultation is not read.
 
 **`law_chain` (issues #70 and #71).** What `ogl_ontology.lawchain` returns: one row per `HAR_LOVVEDTAK` link whose law decision is from a session that was read from Stortinget.
 

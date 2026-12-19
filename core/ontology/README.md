@@ -198,8 +198,19 @@ Of the 5,771 changes read, 5,362 name a section that is in the graph today and w
 
 This is finer than the note under a section, and newer: it says whether the act changed, added, moved or repealed, and down to the paragraph and sentence, but only for acts from 2022 on.
 
+**From a consultation to what came of it (issue #76, first part).** `consultation_result_links` takes the links a ministry puts under "Høringsresultat" on a consultation's page (`result_links` from `python -m regjeringen consultation-pages`) and writes one link `HAR_HORINGSRESULTAT` per document. The target is named from the link's address alone: a law or regulation on lovdata.no gets the law graph's id, a page on regjeringen.no gets `regjeringen:page:{id}`, and for a proposition the number, letter and session written in the address are given too. Nothing is matched on titles, dates or names.
+
+```bash
+python core/ontology/lab/run_consultation_links.py --pages /tmp/hor/consultation_pages.jsonl --out /tmp/hor
+```
+
+For the 277 consultations sent in 2025: 76 pages state at least one result, 93 links in all: 40 to a proposition, 29 to a regulation, 2 to a law, and 22 to another page on regjeringen.no. Nine more go to files and give no link. Twelve consultations state more than one result, and six results are named by more than one consultation.
+
+**A page without a stated result says nothing about what became of the consultation.** The section is filled in by hand, and no proposition was looked for by any other method. The other direction, a proposition's page that names its consultation, is not read.
+
 Limits:
 
+- **Renumberings before 2022 are not seen.** Acts from before 2022 carry no change markings, so a link to a section is safe against the marked moves only.
 - **No link is not no change.** Lovdata marks changes this way from 2022 on, and for most acts only from 2024 on.
 - **A section is looked up by its number in today's law, and numbers move.** The acts read hold 53 moves of a whole section, in 21 laws. A change to a number that the same act or a later act moves a section from or to gets the status `section_number_changed_since` and no link: the number may mean another section today, and the format does not say whether a path in a renumbering act means the number before or after. Following the change through the move is not done yet. A section an act added and a later act repealed has no node and no link.
 - **The history is what the note says.** It is not a complete list back in time, and it does not say who wrote a change.
