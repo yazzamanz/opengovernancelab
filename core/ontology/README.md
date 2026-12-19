@@ -290,6 +290,36 @@ The two readers agree on duty in 168 of the 170 drawn sections (kappa 0.98), and
 
 The ways the reader misses a duty are listed in the contract. Both readers are AI sessions; no lawyer has judged a section. The readers differ most on what kind a duty is: 4 of their 11 differences are sections about teaching where the duty in words is to assess or decide. Which of the two decides the kind must be settled before kind is used to pick service candidates.
 
+### Sections that give a person a right (issue #92)
+
+The duty reader cannot see "De som ikke kan sørge for sitt livsopphold …, har krav på økonomisk stønad", because the kommune is not named. `duties/rights.py` reads the words of a right instead. The same command writes `right_sections.jsonl`.
+
+A right can be against anyone: an employer, a court, the state. So a section is a **candidate** only when the law around it speaks of the kommune (the duty reader marks at least three of the law's sections) or the section names a kommune itself. 3,815 sections have the words of a right; 394 are candidates.
+
+```
+python core/ontology/lab/run_right_pattern_test.py count GRAPH.json --out /tmp/duty
+```
+
+| Question (19 December 2026) | Builder | QA |
+|---|---|---|
+| Of candidates, how many give someone a right? | 46 of 80 | 55 of 80 |
+| Of candidates, in how many must a kommune give it? | 22 of 80 (0.28, range 0.19 to 0.38) | 27 of 80 (0.34, range 0.24 to 0.45) |
+| Of candidates, how many are a service to persons? | 15 of 80. Multiplied up, about 70 sections | 21 of 80. Multiplied up, about 100 sections |
+| Of sections with the words of a right that are not candidates, in how many must a kommune give it? | 0 of 50 (range 0 to 0.07) | 0 of 50 |
+| Of sections neither reader marks, how many give such a right? | 0 of 40 | 1 of 40 |
+| Of sections neither reader marks, how many make a kommune give persons something in other words? | 2 of 40 | 2 of 40 |
+| Of the rights a kommune must give, how many does the duty reader also mark? | 6 of 22 | 10 of 27 |
+
+The builder session wrote the method. The QA session read the same 170 sections without the builder's answers. They agree in 164 on "a right that a kommune must give" (kappa 0.86).
+
+**One question they answered differently, and it is open.** Some sections say the kommune must meet a right that another section gives: "Fylkeskommunen skal oppfylle retten til grunnskoleopplæring … for innsette i fengsel." The builder wrote no, because the section only points to the right. QA wrote yes, because it names who must give it. Five of the six differences are this question. Nobody's answers were changed. It must be settled before the labels are used to pick service candidates.
+
+**What the two readers give together.** An editor's queue of about 750 sections in which, by these counts, roughly 125 sections state a service as a duty and between 70 and 100 state one as a right, with some overlap. Outside the queue the samples found little: no missed right among 50, and 2 services in other words among 40. Both ranges are wide.
+
+**What they do not give.** About two in three candidates are not a right a kommune must give, so the rights reader is a noisier queue than the duty reader. Who must give a right is often not in the section: "Elevane har rett til …" names no kommune, and the reader has to know that grunnskolen is the kommune's. No lawyer has judged a section.
+
+**Two known faults, left in.** The reader sees "rett og plikt til" only after "har" and so misses 13 sections. It reads "har … krav til" as a right in 4 records. Mending either changes the reader, and a changed reader needs a new draw.
+
 ## `storting/` (issues #53 and #56)
 
 `ogl_ontology.storting` sets the cases and decisions from the `stortinget` connector against the law graph and the state budget.
