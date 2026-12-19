@@ -1,0 +1,173 @@
+"""Proposed service types: what a kommune or fylkeskommune gives people, each tied to its sections of law (issue #94).
+
+The list in ``data/service_types.json`` is written by hand, by an editor who read the queue the two readers in
+``ogl_ontology.duties`` give. Each entry has a name, who receives the service, the sections it rests on and what
+each section does, KOSTRA function codes, and a reason in words.
+
+**Every entry is a proposal.** The owner said: the builder drafts and proposes with a rationale. An entry is
+``unreviewed`` until the owner's decision stands in ``data/service_type_reviews.json``. Nothing here is a link
+a source states, and no entry may be shown as a fact before it is accepted.
+
+What this module adds to the hand-written file is a check against the law graph, worked out and never typed:
+does each section exist and is it in force, and does the duty reader or the rights reader mark it.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+from collections import Counter
+from collections.abc import Iterable, Mapping
+from importlib import resources
+from typing import Any
+
+from ..duties.rights import rights
+from ..groups import load_service_areas
+
+RECORD_TYPE = "service_type"
+LEVELS = ("kommune", "fylkeskommune", "kommune og fylkeskommune")
+# What a cited section does for the service.
+ROLES = ("right", "duty", "responsibility", "procedure", "may", "purpose")
+DECISIONS = ("accepted", "rejected")
+_REF_RE = re.compile(r"^LOV-(\d{4}-\d{2}-\d{2}-\d+) § (.+)$")
+_ID_RE = re.compile(r"^service_type:[a-z0-9]+(?:-[a-z0-9]+)*$")
+_FUNCTION_RE = re.compile(r"^\d{3}$")
+
+
+def _data(name: str) -> Any:
+    with resources.files(__package__).joinpath("data", name).open(encoding="utf-8") as handle:
+        return json.load(handle)
+
+
+def load_draft() -> dict[str, Any]:
+    return _data("service_types.json")
+
+
+def load_reviews() -> dict[str, Any]:
+    return _data("service_type_reviews.json")
+
+
+def check_draft(draft: Mapping[str, Any], reviews: Mapping[str, Any], areas: Iterable[str] | None = None) -> None:
+    """Raise ``ValueError`` when the hand-written files break a rule. Nothing about the law is checked here."""
+    known_areas = set(areas) if areas is not None else {area["id"] for area in load_service_areas()}
+    seen: set[str] = set()
+    for entry in draft["service_types"]:
+        name = entry.get("id", "?")
+        if not _ID_RE.match(name) or name in seen:
+            raise ValueError(f"{name}: an id is 'service_type:' plus lower-case words joined by hyphens, and is used once")
+        seen.add(name)
+        if entry["level"] not in LEVELS:
+            raise ValueError(f"{name}: unknown level {entry['level']}")
+        if not entry["label_nb"].strip() or not entry["recipients_nb"].strip() or not entry["rationale"].strip():
+            raise ValueError(f"{name}: a name, who receives it and a reason are all needed")
+        if not entry["legal_basis"]:
+            raise ValueError(f"{name}: no section of law is given")
+        for basis in entry["legal_basis"]:
+            if not _REF_RE.match(basis["ref"]) or basis["role"] not in ROLES:
+                raise ValueError(f"{name}: {basis} is not 'LOV-… § …' with a known role")
+        if any(not _FUNCTION_RE.match(code) for code in entry["kostra_functions"]) or len(set(entry["kostra_functions"])) != len(entry["kostra_functions"]):
+            raise ValueError(f"{name}: KOSTRA functions are three digits each, once")
+        if entry["service_area"] is not None and entry["service_area"] not in known_areas:
+            raise ValueError(f"{name}: unknown service area {entry['service_area']}")
+    for name, decision in reviews["decisions"].items():
+        if name not in seen or decision.get("decision") not in DECISIONS or not re.match(r"^\d{4}-\d{2}-\d{2}$", str(decision.get("date"))):
+            raise ValueError(f"{name}: a decision is for a known entry, is 'accepted' or 'rejected', and has a date")
+
+
+def _marked_by(section: str, found: Mapping[str, Any], by_section: Mapping[str, Mapping[str, Any]]) -> list[str]:
+    marks = []
+    if section in found["duty_sections"]:
+        marks.append("duty_reader")
+    record = by_section.get(section)
+    if record and record["candidate"]:
+        marks.append("rights_reader")
+    elif record:
+        marks.append("rights_reader_words_only")
+    return marks
+
+
+def service_types(nodes: Iterable[Mapping[str, Any]], draft: Mapping[str, Any] | None = None,
+                  reviews: Mapping[str, Any] | None = None) -> dict[str, Any]:
+    """One record per proposed service type, each section checked against the law graph, and a report."""
+    draft = draft if draft is not None else load_draft()
+    reviews = reviews if reviews is not None else load_reviews()
+    check_draft(draft, reviews)
+    found = rights(nodes)
+    by_section = {record["section"]: record for record in found["records"]}
+    titles = {law_id: law.get("short_title") or law.get("title") for law_id, law in found["texts"]["laws"].items()}
+    in_force: dict[tuple[str, str], list[str]] = {}
+    for section_id, entry in found["texts"]["sections"].items():
+        in_force.setdefault((entry["law"]["id"], str(entry["section"].get("number")).lower()), []).append(section_id)
+    records = []
+    for entry in draft["service_types"]:
+        basis_out = []
+        for basis in entry["legal_basis"]:
+            lov_id, number = _REF_RE.match(basis["ref"]).groups()
+            looked_up = str(basis.get("number_in_graph") or number).replace(" ", "").lower()
+            sections = in_force.get((f"law:{lov_id}", looked_up), [])
+            section = sections[0] if len(sections) == 1 else None
+            basis_out.append({
+                "ref": basis["ref"], "role": basis["role"], "law": f"law:{lov_id}", "law_title": titles.get(f"law:{lov_id}"),
+                "section_number": number, "section": section,
+                "status": "in_force" if section else ("more_than_one_section_with_this_number" if sections else "not_found_in_force_in_the_law_graph"),
+                "number_in_graph": basis.get("number_in_graph"),
+                "marked_by": _marked_by(section, found, by_section) if section else [],
+            })
+        decision = reviews["decisions"].get(entry["id"])
+        records.append({
+            "id": entry["id"], "type": RECORD_TYPE, "label_nb": entry["label_nb"], "level": entry["level"],
+            "recipients_nb": entry["recipients_nb"], "legal_basis": basis_out,
+            "kostra_functions": entry["kostra_functions"], "service_area": entry["service_area"],
+            "rationale": entry["rationale"], "open_point": entry["open_point"],
+            "link_class": "curated", "method": "editor_reading_of_the_law", "confidence": None,
+            "proposed_by": "builder session (AI)", "drafted": draft["drafted"],
+            "review_status": decision["decision"] if decision else "unreviewed",
+            "reviewed_by": reviews["decided_by"] if decision else None,
+            "review_date": decision["date"] if decision else None, "review_note": (decision or {}).get("note"),
+            "every_section_found": all(b["section"] for b in basis_out),
+            "found_by_a_reader": any(b["marked_by"] and b["marked_by"] != ["rights_reader_words_only"] for b in basis_out),
+        })
+    cited = {(b["ref"]): b for r in records for b in r["legal_basis"]}
+    marks = Counter("+".join(b["marked_by"]) or "neither_reader" for b in cited.values() if b["section"])
+    report = {
+        "type": "service_types_report", "drafted": draft["drafted"], "service_types": len(records),
+        "by_level": dict(Counter(r["level"] for r in records)),
+        "by_review_status": dict(Counter(r["review_status"] for r in records)),
+        "sections_cited": len(cited), "sections_found_in_force": sum(bool(b["section"]) for b in cited.values()),
+        "sections_not_found": sorted(ref for ref, b in cited.items() if not b["section"]),
+        "cited_sections_by_which_reader_marks_them": dict(marks),
+        "service_types_no_reader_would_have_found": sorted(r["id"] for r in records if not r["found_by_a_reader"]),
+        "with_kostra_functions": sum(bool(r["kostra_functions"]) for r in records),
+        "matching_a_hand_written_service_area": sum(bool(r["service_area"]) for r in records),
+        "with_an_open_point": sum(bool(r["open_point"]) for r in records),
+        "laws_gone_through": draft["laws_gone_through"], "laws_not_gone_through_nb": draft["laws_not_gone_through_nb"],
+        "left_out_on_purpose": draft["left_out_on_purpose"], "kostra_functions_note": draft["kostra_functions_note"],
+        "what_an_entry_is": "A proposal by the builder session. Not reviewed by the owner unless review_status says so. No lawyer has read it.",
+    }
+    return {"records": records, "report": report}
+
+
+def review_sheet(records: Iterable[Mapping[str, Any]], report: Mapping[str, Any]) -> str:
+    """The proposals as a page for the owner to read, one entry per service."""
+    marks = {"duty_reader": "duty reader", "rights_reader": "rights reader", "rights_reader_words_only": "rights reader (words only, not a candidate)"}
+    lines = ["# Proposed service types, for the owner to accept or reject", "",
+             f"{report['service_types']} proposals, drafted {report['drafted']} by the builder session (AI). No lawyer has read them.", "",
+             "For each: the name, who gets it, the sections it rests on, the KOSTRA functions, and why. "
+             "\"Found by\" says which of the two readers of the law marks the section; it is worked out by code.", ""]
+    for number, record in enumerate(records, 1):
+        lines += [f"## {number}. {record['label_nb']}", "",
+                  f"- **Id:** `{record['id']}`", f"- **Status:** {record['review_status']}", f"- **Level:** {record['level']}",
+                  f"- **Who gets it:** {record['recipients_nb']}", "- **Sections:**"]
+        for basis in record["legal_basis"]:
+            where = ", ".join(marks[m] for m in basis["marked_by"]) or "neither reader"
+            state = "" if basis["section"] else " — NOT FOUND IN FORCE IN THE LAW GRAPH"
+            lines.append(f"  - {basis['law_title'] or basis['law']} § {basis['section_number']} ({basis['role']}; found by: {where}){state}")
+        lines += [f"- **KOSTRA functions:** {', '.join(record['kostra_functions']) or 'not worked out'}",
+                  f"- **Matches hand-written service area:** {record['service_area'] or 'none'}",
+                  f"- **Why:** {record['rationale']}"]
+        if record["open_point"]:
+            lines.append(f"- **Open point:** {record['open_point']}")
+        lines.append("")
+    lines += ["## What the draft covers", "", "Laws gone through: " + ", ".join(report["laws_gone_through"]) + ".", "",
+              report["laws_not_gone_through_nb"], "", "Left out on purpose:", ""] + [f"- {item}" for item in report["left_out_on_purpose"]] + ["", report["kostra_functions_note"], ""]
+    return "\n".join(lines)

@@ -1,0 +1,5 @@
+{
+ "about": "The owner's decisions on proposed service types. Only the owner, Jan Eivind Danielsen, adds to this file. Shape: {service type id: {\"decision\": \"accepted\" or \"rejected\", \"date\": \"YYYY-MM-DD\", \"note\": optional}}.",
+ "decided_by": "owner",
+ "decisions": {}
+}
