@@ -1,0 +1,106 @@
+"""From a law to the Stortinget case it came from (law chain, steps 1 and 2).
+
+Two statements by two sources are put together, and nothing is inferred:
+
+* Lovdata says which law decision a law came from (``law_decision_link`` from the ``lovtidend`` connector).
+* Stortinget says which case a law decision belongs to: in the list of publications of a
+  ``storting_law_case``, or in the case's reference text ("Lovvedtak 91-96 (2024-2025)"). Each row says which
+  of the two named it (``named_in``). For cases from before October 2009 Stortinget names the law decision
+  in neither place, so those laws reach a decision and no case this way.
+
+The join is on the id of the law decision, ``storting:publication:vedtak-202526-072``, which Stortinget gives
+and which the ``lovtidend`` connector builds from Lovdata's line. Where the sessions read hold Stortinget's own
+list of law decisions, the view also says whether each built id is in that list.
+
+Dates are set next to each other and not explained. A case has events with codes Stortinget does not document.
+The view reports how often an event code carries the same date as the law's id; it does not say what the
+event is.
+"""
+
+from __future__ import annotations
+
+from collections import Counter, defaultdict
+from collections.abc import Iterable, Mapping
+from typing import Any
+
+
+def _session_of(publication: str) -> str | None:
+    """``2025-2026`` from ``storting:publication:vedtak-202526-072``."""
+    parts = publication.rsplit(":", 1)[-1].split("-")
+    if len(parts) != 3 or len(parts[1]) != 6 or not parts[1].isdigit():
+        return None
+    start = int(parts[1][:4])
+    return f"{start}-{start + 1}"
+
+
+def law_chain(links: Iterable[Mapping[str, Any]], law_cases: Iterable[Mapping[str, Any]],
+              publications: Iterable[Mapping[str, Any]], origins: Iterable[Mapping[str, Any]] = ()) -> dict[str, Any]:
+    """One row per law whose law decision is from a session that was read from Stortinget."""
+    law_cases, publications = list(law_cases), list(publications)
+    sessions = sorted({c["session"] for c in law_cases} | {p["session"] for p in publications})
+    listed = {p["id"] for p in publications if p["publication_type"] == "lovvedtak"}
+    sessions_with_list = {p["session"] for p in publications if p["publication_type"] == "lovvedtak"}
+    cases_of: dict[str, list[Mapping[str, Any]]] = defaultdict(list)
+    seen: set[tuple[str, str]] = set()
+    named_in: dict[tuple[str, str], list[str]] = {}
+    for case in law_cases:  # a case carried over is read under two sessions; it is one case
+        for decision in sorted({*case["law_decision_ids"], *case.get("law_decision_ids_in_reference", [])}):
+            if (decision, case["id"]) not in seen:
+                seen.add((decision, case["id"]))
+                cases_of[decision].append(case)
+                named_in[(decision, case["id"])] = [where for where, ids in (
+                    ("publications", case["law_decision_ids"]),
+                    ("reference", case.get("law_decision_ids_in_reference", []))) if decision in ids]
+    titles = {o["law"]: o.get("short_title") or o.get("title") for o in origins}
+    rows, outside = [], 0
+    same_date: Counter[str] = Counter()
+    events_seen: Counter[str] = Counter()
+    for link in sorted(links, key=lambda l: (l["from"], l["to"])):
+        session = _session_of(link["to"])
+        if session not in sessions:
+            outside += 1
+            continue
+        law_date = link["from"].split(":", 1)[1][:10]
+        found = cases_of.get(link["to"], [])
+        cases = []
+        for case in found:
+            dated = [e for e in case["events"] if e["date"]]
+            for code in {e["code"] for e in dated}:
+                events_seen[code] += 1
+            for code in {e["code"] for e in dated if e["date"] == law_date}:
+                same_date[code] += 1
+            cases.append({
+                "id": case["id"], "title": case["title"], "reference": case["reference"], "finished": case["finished"],
+                "named_in": named_in[(link["to"], case["id"])],
+                "proposition_ids": case["proposition_ids"],
+                "publications": [p["publication_id"] for p in case["publications"] if p["publication_id"]],
+                "first_dated_event": min((e["date"] for e in dated), default=None),
+                "last_dated_event": max((e["date"] for e in dated), default=None),
+                "events_on_the_laws_date": sorted({e["code"] for e in dated if e["date"] == law_date}),
+                "votes": len(case["votes"]),
+            })
+        rows.append({
+            "law": link["from"], "law_title": titles.get(link["from"]), "law_date": law_date,
+            "law_decision": link["to"], "decision_session": session,
+            "in_stortingets_list": (link["to"] in listed) if session in sessions_with_list else None,
+            "cases": cases,
+            "status": "one_case" if len(cases) == 1 else "no_case_found" if not cases else "more_than_one_case",
+            "evidence": link["evidence"],
+        })
+    by_status = Counter(r["status"] for r in rows)
+    with_case = [r for r in rows if r["cases"]]
+    return {
+        "type": "law_chain", "sessions_read_from_stortinget": sessions, "rows": rows,
+        "the_join_is": "Lovdata names the law decision of a law; Stortinget names the law decision of a case",
+        "summary": {
+            "links_in_the_sessions_read": len(rows), "links_from_other_sessions": outside,
+            "laws": len({r["law"] for r in rows}), "by_status": dict(sorted(by_status.items())),
+            "law_decision_in_stortingets_list": dict(sorted(Counter(str(r["in_stortingets_list"]) for r in rows).items())),
+            "cases_with_a_proposition": sum(bool(c["proposition_ids"]) for r in with_case for c in r["cases"]),
+            "cases_with_votes": sum(c["votes"] > 0 for r in with_case for c in r["cases"]),
+            "event_codes_on_the_laws_date": {code: {"cases": same_date[code], "of_cases_with_that_event_dated": events_seen[code]}
+                                             for code in sorted(same_date)},
+            "event_codes_note": "Stortinget does not document the event codes. The counts say how often a code "
+                                "has the date in the law's id; they do not say what the event is.",
+        },
+    }
