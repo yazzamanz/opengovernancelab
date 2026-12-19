@@ -237,3 +237,82 @@ def change_links(changes: Iterable[Mapping[str, Any]], documents: Iterable[str],
                                "number may mean another section today. A section an act added and a later act "
                                "repealed, or one in a law that is no longer in force, has no node and no link.",
     }
+
+
+RESULT_LINK_TYPE = "HAR_HORINGSRESULTAT"  # the consultation has this result, by the ministry's own link on its page
+_LOVDATA_RE = __import__("re").compile(
+    r"^https?://(?:www\.)?lovdata\.no/(?:dokument/)?(?:[A-Za-z]+/)?(?P<kind>lov|forskrift)/(?P<date>\d{4}-\d{2}-\d{2})(?:-(?P<number>\d+))?(?:[/?#].*)?$")
+_REGJERINGEN_PAGE_RE = __import__("re").compile(r"^https://www\.regjeringen\.no/(?P<path>[^?#]*)/id(?P<id>\d+)/?(?:[?#].*)?$")
+_PROPOSITION_ADDRESS_RE = __import__("re").compile(r"/prop\.-(?P<number>\d+)-(?P<letter>[a-z]{1,2})-(?P<start>\d{4})(?P<end>\d{4})/")
+
+
+def result_target(href: str) -> dict[str, Any]:
+    """What a link under "Høringsresultat" points to, read from its address alone.
+
+    A law or regulation on lovdata.no gets the id the law graph uses. A page on regjeringen.no gets
+    ``regjeringen:page:{id}`` with the number in its address; when the address is that of a proposition
+    (``…/prop.-42-l-20252026/id…/``) the number, letter and session written in the address are given too.
+    They are what the address says. No title is read, and nothing is looked up.
+    """
+    found = _LOVDATA_RE.match(href)
+    if found:
+        number = found["number"]
+        if found["kind"] == "lov":
+            return {"kind": "law", "id": f"law:{found['date']}-{int(number) if number else 0}", "proposition": None}
+        return {"kind": "regulation", "id": f"forskrift:{found['date']}-{number}" if number else f"forskrift:{found['date']}",
+                "proposition": None}
+    found = _REGJERINGEN_PAGE_RE.match(href)
+    if found:
+        named = _PROPOSITION_ADDRESS_RE.search("/" + found["path"] + "/")
+        proposition = None
+        if named and int(named["end"]) == int(named["start"]) + 1:
+            proposition = {"number": int(named["number"]), "letter": named["letter"].upper(),
+                           "session": f"{named['start']}-{named['end']}"}
+        return {"kind": "proposition_page" if proposition else "government_page", "id": f"regjeringen:page:{found['id']}",
+                "proposition": proposition}
+    return {"kind": "other", "id": None, "proposition": None}
+
+
+def consultation_result_links(pages: Iterable[Mapping[str, Any]]) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """One link per document a consultation page links to under "Høringsresultat".
+
+    The ministry states the link on the consultation's own page. Nothing is matched on titles, dates or names.
+    A consultation whose page states no result has no link; that says what the page shows, not what became of
+    the consultation. The other direction, a proposition's page that names its consultation, is not read.
+    """
+    import hashlib
+
+    links: dict[str, dict[str, Any]] = {}
+    other, pages_read, with_section, with_link = [], 0, 0, 0
+    for page in sorted(pages, key=lambda p: p["id"]):
+        pages_read += 1
+        with_section += "horingsresultat" in page["sections"]
+        found = False
+        for stated in page["result_links"]:
+            target = result_target(stated["href"])
+            if target["id"] is None:
+                other.append({"consultation": page["id"], "href": stated["href"]})
+                continue
+            found = True
+            identity = "link:" + hashlib.sha256(f"{RESULT_LINK_TYPE}\n{page['id']}\n{target['id']}".encode()).hexdigest()[:20]
+            links.setdefault(identity, {
+                "type": RESULT_LINK_TYPE, "id": identity, "link_class": "asserted", "method": "source_asserted",
+                "asserted_by": "regjeringen", "from": page["id"], "to": target["id"], "target_kind": target["kind"],
+                "proposition_in_the_address": target["proposition"], "direction": "consultation_page_to_result",
+                "stated_on": page["url"], "href": stated["href"], "text_as_written": stated["text"],
+                "confidence": None, "review_status": None, "provenance": page["provenance"]})
+        with_link += found
+    out = sorted(links.values(), key=lambda l: (l["from"], l["to"]))
+    targets = Counter(l["to"] for l in out)
+    return out, {
+        "consultation_pages_read": pages_read, "pages_with_a_result_section": with_section,
+        "pages_with_a_stated_result_link": with_link, "pages_without_a_stated_result_link": pages_read - with_link,
+        "links": len(out), "links_by_target_kind": dict(sorted(Counter(l["target_kind"] for l in out).items())),
+        "consultations_with_more_than_one_result": sum(1 for n in Counter(l["from"] for l in out).values() if n > 1),
+        "results_named_by_more_than_one_consultation": sum(1 for n in targets.values() if n > 1),
+        "result_links_to_something_else": other,
+        "the_link_is": "stated by the ministry under Høringsresultat on the consultation's page",
+        "direction": "from the consultation page to the result. A proposition's page that names its consultation is not read.",
+        "without_a_link": "A page without a stated result link says nothing about what became of the consultation: "
+                          "the section is filled in by hand, and no proposition was looked for by any other method.",
+    }
