@@ -1,0 +1,4 @@
+{
+ "about": "Decisions on proposed service types. A decision is made by a person who knows the field, named by the owner, through the review screen planned for the release. No AI session adds a decision. Shape: {service type id: {\"decision\": \"accepted\" or \"rejected\", \"by\": who decided, \"date\": \"YYYY-MM-DD\", \"note\": optional}}. In \"by\" a role is enough (\"jurist, kommunal sektor\"). This file is public: a reviewer's name is written only when that person has agreed to it.",
+ "decisions": {}
+}
