@@ -127,6 +127,9 @@ def decision_links(lines: Iterable[Mapping[str, Any]], cases: Iterable[Mapping[s
                 "status": status, "cases": found, "notes": notes,
                 "links": [{"id": link_id(line["id"], decision["label"], case), "type": LINK_TYPE, "link_class": "asserted", "method": "source_asserted",
                            "asserted_by": ["dfo", "stortinget"], "from": line["id"], "to": case, "confidence": None, "review_status": None,
+                           # A row whose document is in several cases gets one link per case. Each says so, so that a
+                           # reader of the links alone does not count one decision as several.
+                           "row_status": status, "cases_the_row_is_linked_to": len(found),
                            "case_reference_as_written": by_id[case].get("reference")} for case in found],
             })
     if len({r["id"] for r in rows}) != len(rows):

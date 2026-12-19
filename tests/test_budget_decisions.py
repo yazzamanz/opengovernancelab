@@ -55,6 +55,7 @@ def test_a_row_is_linked_on_number_and_session_and_nothing_else():
     (link,) = row["links"]
     assert (link["type"], link["link_class"], link["method"], link["from"], link["to"]) == (LINK_TYPE, "asserted", "source_asserted", "budget:state:2025:0571:60", "storting:case:1")
     assert link["confidence"] is None and link["case_reference_as_written"] == "Prop. 146 S (2024-2025), Innst. 540 S (2024-2025)"
+    assert (link["row_status"], link["cases_the_row_is_linked_to"]) == ("one_case", 1)
     assert row["amount"] == 10 and row["budget_line"] == "budget:state:2025:0571:60"
 
 
@@ -62,6 +63,7 @@ def test_the_recommendation_picks_the_case_when_the_proposition_is_in_several():
     assert rows(["2024.12.15 Prp: p1/24-25 i12/24-25"])[0]["cases"] == ["storting:case:3"]
     several = rows(["2024.12.15 Prp: p1/24-25"])[0]
     assert (several["status"], several["cases"]) == ("several_cases", ["storting:case:2", "storting:case:3"]) and len(several["links"]) == 2
+    assert all((link["row_status"], link["cases_the_row_is_linked_to"]) == ("several_cases", 2) for link in several["links"])
     assert rows(["2025.06.13 Prp: i77/24-25"])[0]["cases"] == ["storting:case:5"]
 
 
