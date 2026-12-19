@@ -14,6 +14,11 @@ decisions and preparatory works are never in an answer. A reference written
 in running text without a link in Lovdata's source may be missing.
 
 A citation of an EU act is not a statement that the provision implements it.
+
+``HJEMLER`` edges are of two kinds, told apart by their evidence. One comes
+from a regulation's own header, which names the provisions it is issued
+under. The other comes from running text that says "hjemmel i". Only the
+first is counted as "issued under"; the second is reported under its own name.
 """
 
 from __future__ import annotations
@@ -29,8 +34,10 @@ from ..ids.resolve_legal_ref import resolve_legal_ref
 
 REFERENCE_EDGES = ("HENVISER_TIL", "HJEMLER")
 DOCUMENT_TYPES = ("law", "forskrift")
-_CELEX_RE = re.compile(r"^eu/(3\d{4}[a-z]\d{4})$", re.IGNORECASE)
-CELEX_KINDS = {"L": "directive", "R": "regulation", "D": "decision"}
+# Lovdata writes a link to an EU act as eu/<celex>, sometimes followed by "*" or by a part of the act (/a119).
+_CELEX_RE = re.compile(r"^eu/(3\d{4}[a-z]\d{4})(?:\*|/.*)?$", re.IGNORECASE)
+CELEX_KINDS = {"L": "directive", "R": "regulation", "D": "decision", "H": "recommendation"}
+HEADER_BASIS = "metadata basedOn"  # the regulation's own header names the provision it is issued under
 
 
 class LawGraph:
@@ -42,6 +49,7 @@ class LawGraph:
         self.references: dict[str, dict[str, Any]] = {}
         self._parent: dict[str, str] = {}
         self._by_number: dict[tuple[str, str], list[str]] = defaultdict(list)
+        self.sections_of_document: dict[str, list[str]] = defaultdict(list)
         for node in nodes:
             kind, node_id = node["type"], node["id"]
             if kind in DOCUMENT_TYPES:
@@ -50,6 +58,8 @@ class LawGraph:
             elif kind == "section":
                 self.sections[node_id] = {"id": node_id, "number": node.get("number"), "title": node.get("title"),
                                           "document": node.get("law_id")}
+                if node.get("law_id"):
+                    self.sections_of_document[node["law_id"]].append(node_id)
                 if node.get("number") and node.get("law_id"):
                     self._by_number[(node["law_id"], str(node["number"]).lower())].append(node_id)
             elif kind == "reference":
@@ -66,9 +76,10 @@ class LawGraph:
         for edge in edges:
             self.edge_counts[edge["type"]] += 1
             if edge["type"] in REFERENCE_EDGES:
-                self.incoming[edge["to"]].append((edge["type"], edge["from"]))
+                relation = relation_of(edge)
+                self.incoming[edge["to"]].append((relation, edge["from"]))
                 if edge["to"] in self.references:
-                    self.outgoing_references[edge["to"]].append((edge["type"], edge["from"]))
+                    self.outgoing_references[edge["to"]].append((relation, edge["from"]))
 
     @classmethod
     def load(cls, path: Path) -> "LawGraph":
@@ -95,10 +106,20 @@ class LawGraph:
         return list(self._by_number.get((document, number.lower()), []))
 
 
-def _sources(graph: LawGraph, target: str, own_document: str | None) -> dict[str, dict[str, Any]]:
-    """Referring documents for one target node, without the target's own document."""
+RELATIONS = ("ISSUED_UNDER", "HJEMMEL_IN_TEXT", "HENVISER_TIL")
+
+
+def relation_of(edge: Mapping[str, Any]) -> str:
+    """``ISSUED_UNDER`` for a legal basis from a regulation's header, ``HJEMMEL_IN_TEXT`` for one from running text."""
+    if edge["type"] != "HJEMLER":
+        return edge["type"]
+    return "ISSUED_UNDER" if edge.get("evidence") == HEADER_BASIS else "HJEMMEL_IN_TEXT"
+
+
+def _sources(graph: LawGraph, targets: Iterable[str], own_document: str | None) -> dict[str, dict[str, Any]]:
+    """Referring documents for the target nodes, without the targets' own document."""
     found: dict[str, dict[str, Any]] = {}
-    for edge_type, source in graph.incoming.get(target, []):
+    for edge_type, source in (pair for target in targets for pair in graph.incoming.get(target, [])):
         document = graph.document_of(source)
         if document is None or document == own_document:
             continue
@@ -116,8 +137,9 @@ def referring_to(graph: LawGraph, ref: str, laws: Mapping[str, str | None] | Non
 
     For a section, ``referring`` lists the documents that refer to that
     section. Documents that refer only to the law as a whole are counted in
-    ``totals`` and not listed. References from inside the same law are
-    counted apart and not listed.
+    ``totals`` and not listed. For a whole law, ``referring`` lists the
+    documents that refer to the law or to any section of it. References from
+    inside the same law are counted apart and not listed.
     """
     resolved = resolve_legal_ref(ref, laws)
     query = {"input": ref, "document": resolved["law_graph_id"], "section_number": resolved["section_number"],
@@ -139,7 +161,8 @@ def referring_to(graph: LawGraph, ref: str, laws: Mapping[str, str | None] | Non
         target = query["section"] = found[0]
         query["section_title"] = graph.sections[target]["title"]
 
-    sources = _sources(graph, target, own_document=document)
+    targets = [target] if target != document else [document, *graph.sections_of_document.get(document, [])]
+    sources = _sources(graph, targets, own_document=document)
     for other in sorted(sources, key=lambda d: (graph.documents[d]["type"], d)):
         slot = sources[other]
         out["referring"].append({
@@ -149,16 +172,19 @@ def referring_to(graph: LawGraph, ref: str, laws: Mapping[str, str | None] | Non
             "sections": [{"id": s, "number": graph.sections[s]["number"], "title": graph.sections[s]["title"],
                           "relations": sorted(kinds)} for s, kinds in sorted(slot["sections"].items())],
         })
-    own = sum(1 for _, source in graph.incoming.get(target, []) if graph.document_of(source) == document)
-    whole_law = _sources(graph, document, own_document=document) if target != document else {}
+    own = sum(1 for t in targets for _, source in graph.incoming.get(t, []) if graph.document_of(source) == document)
+    law_node = _sources(graph, [document], own_document=document)
     out["totals"] = {
         "referring_documents": len(out["referring"]),
         "referring_laws": sum(1 for r in out["referring"] if r["type"] == "law"),
         "referring_regulations": sum(1 for r in out["referring"] if r["type"] == "forskrift"),
         "referring_sections": sum(len(r["sections"]) for r in out["referring"]),
-        "issued_under_it": sum(1 for r in out["referring"] if "HJEMLER" in r["relations"]),
+        "issued_under_it": sum(1 for r in out["referring"] if "ISSUED_UNDER" in r["relations"]),
+        "say_hjemmel_in_text_only": sum(1 for r in out["referring"] if "HJEMMEL_IN_TEXT" in r["relations"]
+                                        and "ISSUED_UNDER" not in r["relations"]),
         "references_from_the_same_document": own,
-        "documents_referring_to_the_law_as_a_whole_only": len(set(whole_law) - set(sources)) if whole_law else None,
+        "documents_referring_to_the_law_as_a_whole_only": len(set(law_node) - set(sources)) if target != document else None,
+        "of_which_refer_to_the_law_node": len(law_node) if target == document else None,
     }
     return out
 
@@ -210,10 +236,16 @@ def celex(href: str | None) -> str | None:
 def eu_acts(graph: LawGraph, limit: int | None = None) -> dict[str, Any]:
     """Value example 3, first step: EU acts cited in Norwegian laws and regulations, by CELEX number."""
     acts: dict[str, dict[str, Any]] = {}
+    read = 0
+    not_read: list[str] = []
     for reference_id, edges in graph.outgoing_references.items():
-        number = celex(graph.references[reference_id]["href"])
+        href = graph.references[reference_id]["href"] or ""
+        number = celex(href)
         if not number:
+            if href.startswith("eu/"):
+                not_read.append(href)  # a treaty, or a form of link this code does not know
             continue
+        read += 1
         act = acts.setdefault(number, {"celex": number, "kind": CELEX_KINDS.get(number[5], "other"),
                                        "citations": set(), "eur_lex": f"https://eur-lex.europa.eu/legal-content/NO/TXT/?uri=CELEX:{number}",
                                        "cited_in": defaultdict(set)})
@@ -241,5 +273,8 @@ def eu_acts(graph: LawGraph, limit: int | None = None) -> dict[str, Any]:
         "citing_laws": sum(1 for d in documents if graph.documents[d]["type"] == "law"),
         "citing_regulations": sum(1 for d in documents if graph.documents[d]["type"] == "forskrift"),
         "is_not": "a statement that the Norwegian provision implements the act; it is a citation in the text",
+        "eu_links_read": read,
+        "eu_links_not_read": len(not_read),
+        "eu_links_not_read_examples": sorted(set(not_read))[:10],
         "rows": rows[:limit] if limit else rows,
     }
