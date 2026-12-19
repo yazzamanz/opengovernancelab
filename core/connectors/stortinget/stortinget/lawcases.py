@@ -21,7 +21,8 @@ from . import api
 
 # The JSON answer gives the kind of a publication reference as a number. The names are the ones the XML answer
 # gives for the same references (compared on 2026-12-19). A number not listed here fails the run.
-PUBLICATION_TYPES: dict[int, str] = {1: "regjering", 2: "dok8", 6: "innstilling", 8: "lovvedtak", 9: "lovanmerkning",
+PUBLICATION_TYPES: dict[int, str] = {1: "regjering", 2: "dok8", 4: "dokumentserie", 6: "innstilling", 8: "lovvedtak",
+                                     9: "lovanmerkning",
                                      10: "referat"}
 # "Lovvedtak 72 (2025-2026)", and a range such as "Lovvedtak 91-96 (2024-2025)", in a case's ``henvisning``.
 _REFERENCE_RE = re.compile(
