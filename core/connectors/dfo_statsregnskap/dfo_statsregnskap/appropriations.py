@@ -18,7 +18,8 @@ COLUMNS = [
 ]
 # The state budget's own post ranges, as DFØ's column description gives them, and DFØ's name for each.
 # DFØ puts 50-59 and 70-89 under one name; the two ranges are kept apart here because the first is
-# money moved inside the state and the second is money paid out of it.
+# money moved between the state's own accounts. The second is transfers to others, which also
+# holds grants to bodies the state owns (the regional health enterprises, chapter 0732).
 POST_GROUPS = [
     (1, 29, "operations", "Utgifter til drift"),
     (30, 49, "investment", "Utgifter til investeringer"),

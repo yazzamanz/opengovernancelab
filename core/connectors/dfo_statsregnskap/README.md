@@ -16,7 +16,7 @@ It writes `state_budget_lines.jsonl` (about 28 MB for 2014–2026, not committed
 What the connector does to the rows:
 
 - **Sums the decisions per year and post.** `adopted` is the budget Stortinget adopted ("Saldert budsjett"), `changes` the decisions during the year, `appropriation` the two together. Amounts carried from and to other years are kept apart.
-- **Reads the kind of spending off the post number**: operations 01–29, investment 30–49, transfers inside the state 50–59, transfers to kommuner 60–69, transfers to others 70–89, loans and capital 90–99. These are the state budget's own ranges, from DFØ's column description.
+- **Reads the kind of spending off the post number**: operations 01–29, investment 30–49, transfers inside the state 50–59, transfers to kommuner 60–69, transfers to others 70–89, loans and capital 90–99. These are the state budget's own ranges, from DFØ's column description. They say how money is appropriated, not who produces the service: posts 70–89 also hold grants to bodies the state owns, such as the regional health enterprises.
 - **Marks chapters from 3000 as income.**
 
 The run fails (`ok: false`, exit code 1) when DFØ's post type disagrees with the post number, when a post id does not start with its chapter, or when an id occurs twice. Exit code 2 means the file could not be read and nothing was written.

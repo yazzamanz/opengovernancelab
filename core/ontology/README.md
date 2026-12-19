@@ -96,7 +96,7 @@ python core/ontology/lab/run_kommune_costs.py --accounts /tmp/ssb/ssb_kommune_ac
 
 `ogl_ontology.budget` reads the state budget lines from the `dfo_statsregnskap` connector and gives, for one year:
 
-- **The split** of adopted expenditure into the state's own operations and investment, transfers to kommuner, transfers to others (households, organisations, companies), money moved inside the state, and loans and capital. The split is the state budget's own rule: it is read off the post number.
+- **The split** of adopted expenditure into operations and investment on the state's own posts, transfers to kommuner, transfers to others, money moved inside the state, and loans and capital. The split is the state budget's own rule: it is read off the post number. It says how money is appropriated, not who produces the service. Transfers to others hold benefits to households and grants to organisations and companies, and also grants to bodies the state owns: the regional health enterprises alone are about 237 billion kr in 2026.
 - **Curated links** (`budget/data/state_budget_links.csv`) from budget lines to the general grant, to service areas (earmarked grants and the state's own spending), and to benefits paid to households, with a user group where a law states the age.
 
 ```bash
@@ -107,6 +107,7 @@ python core/ontology/lab/run_state_budget.py --lines /tmp/budget/state_budget_li
 
 - A transfer to kommuner shows up again as spending in the kommune accounts. It is the same money and is never added to it.
 - The general grant is linked to the level that receives it and to no service.
+- State child welfare (chapter 0855) is gross: kommuner pay part of it to the state (income chapter 3855, post 60), and that is inside the kommune cost of barnevern. The two are not added.
 - A benefit per resident is the appropriation divided by all residents in the group, not what a recipient gets.
 - Eleven links cover about a quarter of adopted expenditure. Tax deductions and the state accounts are not in.
 

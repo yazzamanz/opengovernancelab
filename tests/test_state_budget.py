@@ -160,7 +160,8 @@ def test_split_and_links_for_one_year():
     split = record["split"]
     assert split["adopted_expenditure"] == 12855 and split["expenditure_lines"] == 7  # income and 2025 are left out
     assert split["by_post_group"]["transfers_to_kommuner"] == {"adopted": 10000, "share_pct": 77.8}
-    assert split["own_activity"] == 724 and split["paid_out_of_the_state"] == 12120
+    assert split["operations_and_investment"] == 724 and split["transfers_to_kommuner_and_others"] == 12120
+    assert split["transfers_to_others_includes_state_owned_bodies"] is True
     assert split["moved_inside_the_state_or_lent"] == 11
     by = {l["source_row"]: l for l in record["links"]}
     grant = by["budget-link:rammetilskudd-kommuner"]
@@ -171,6 +172,7 @@ def test_split_and_links_for_one_year():
     assert area["to"] == ["budget:state:2026:0231:60", "budget:state:2026:0231:61"]
     assert (area["adopted"], area["appropriation"]) == (1000, 900) and area["kapittel_names"] == ["Barnehager"]
     assert by["budget-link:barnehage-stat"]["adopted"] == 700
+    assert "3855" in by["budget-link:barnevern-statlig"]["evidence"] and "legges ikke sammen" in by["budget-link:barnevern-statlig"]["evidence"]
     child = by["budget-link:barnetrygd"]
     assert child["adopted"] == 2120 and child["from"] == "benefit:barnetrygd"  # post 50 is not paid to households
     assert child["per_resident_in_group"] == {"residents": 180, "residents_year": "2026", "adopted_kroner": 12,

@@ -3,10 +3,15 @@
 Two things, kept apart:
 
 * **The split.** Every budget line has a ``post_group`` that the connector
-  read off the post number: the state's own operations and investment, money
-  moved inside the state, transfers to kommuner, transfers to others
-  (households, organisations, companies), and loans and capital. That split
-  is the state budget's own rule, not a judgement made here.
+  read off the post number: operations and investment on the state's own
+  posts, money moved inside the state, transfers to kommuner, transfers to
+  others, and loans and capital. That split is the state budget's own rule,
+  not a judgement made here. It says how the money is appropriated, not who
+  produces the service: "transfers to others" (posts 70-89) holds benefits to
+  households and grants to organisations and companies, and also grants to
+  bodies the state owns, such as the regional health enterprises (chapter
+  0732). So operations and investment are not all the state produces, and
+  transfers to others are not all paid out of the state.
 * **Curated links** from budget lines to what the project knows
   (``data/state_budget_links.csv``): the general grant, earmarked grants and
   the state's own spending for a service area, and benefits paid to
@@ -16,6 +21,10 @@ Three rules the figures must be read with:
 
 * A transfer to kommuner shows up again as kommune spending in the kommune
   accounts. It is the same money seen twice and is never added to it.
+* The state can charge kommuner for a service it runs. State child welfare
+  (chapter 0855) is partly paid by kommuner (income chapter 3855, post 60),
+  and that payment is inside the kommune cost of barnevern. A link's gross
+  amount is therefore not added to the kommune cost of the same service.
 * The general grant is not earmarked. It is linked to the level that
   receives it and to no service.
 * A benefit per resident is the appropriation divided by all residents in
@@ -49,8 +58,8 @@ LEVELS = ("stat", "fylkeskommune", "kommune")
 BASES = ("", "age_in_law", "approximate", "no_matching_group")
 POST_GROUPS = ("operations", "investment", "transfers_within_state", "transfers_to_kommuner",
                "transfers_to_others", "loans_and_capital")
-OWN_ACTIVITY = ("operations", "investment")
-PAID_OUT = ("transfers_to_kommuner", "transfers_to_others")
+OWN_POSTS = ("operations", "investment")
+TRANSFERS_OUT = ("transfers_to_kommuner", "transfers_to_others")
 
 
 def _rows() -> list[dict[str, Any]]:
@@ -113,8 +122,9 @@ def split(lines: Iterable[Mapping[str, Any]], year: int) -> dict[str, Any]:
         "expenditure_lines": count,
         "adopted_expenditure": total,
         "by_post_group": {g: {"adopted": v, "share_pct": _pct(v, total)} for g, v in by.items()},
-        "own_activity": sum(by[g] for g in OWN_ACTIVITY),
-        "paid_out_of_the_state": sum(by[g] for g in PAID_OUT),
+        "operations_and_investment": sum(by[g] for g in OWN_POSTS),
+        "transfers_to_kommuner_and_others": sum(by[g] for g in TRANSFERS_OUT),
+        "transfers_to_others_includes_state_owned_bodies": True,
         "moved_inside_the_state_or_lent": by["transfers_within_state"] + by["loans_and_capital"],
     }
 
