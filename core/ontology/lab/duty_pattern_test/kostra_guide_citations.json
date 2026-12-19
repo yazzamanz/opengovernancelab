@@ -1,0 +1,93 @@
+{
+ "source": "Kommunal- og distriktsdepartementet, Veileder til kontoplanen i KOSTRA, kapittel 7 «Innholdet i funksjonene – kommunene», endret 18.11.2026",
+ "address": "https://www.regjeringen.no/contentassets/70a0296d24bd4a8f96afeae9fd8c9150/november-2026/kappittel-7-innholdet-i-funksjonene-kommunene-endret-18.11.2026.pdf",
+ "retrieved": "2026-12-19",
+ "file_sha256": "194693dd740030c1f4cd52c2cdd11d53be08fa4f4b8923d25b0bf1f60b164135",
+ "licence": {
+  "claimed": null,
+  "verified": false,
+  "note": "Only the citations are kept, each as the guide writes it. No other text of the guide is copied."
+ },
+ "how_read": "The builder session read the 36 lines of the text that hold a section sign and wrote down each section of a law they cite. The same section cited on several lines is listed once per wording.",
+ "section_signs_in_the_text": 36,
+ "regulation_citations_left_out": 6,
+ "why_this_reference": "The guide cites law to say which costs go under which account, not to list duties. It is a reference the reader was not written from; it is not a list of the kommune's duties.",
+ "citations": [
+  {
+   "as_written": "helse- og omsorgstjenesteloven § 3-2 første ledd nr. 1 og 2",
+   "section": "section:2011-06-24-30:kapittel-3-paragraf-2"
+  },
+  {
+   "as_written": "helse- og omsorgsloven § 3-3",
+   "section": "section:2011-06-24-30:kapittel-3-paragraf-4"
+  },
+  {
+   "as_written": "folkehelseloven § 8",
+   "section": "section:2011-06-24-29:kapittel-3-paragraf-1"
+  },
+  {
+   "as_written": "omsorgstjenesteloven § 3-5",
+   "section": "section:2011-06-24-30:kapittel-3-paragraf-7"
+  },
+  {
+   "as_written": "§§ 29 og 35 i lov om sosiale tjenester i NAV",
+   "section": "section:2009-12-18-131:kapittel-4-paragraf-14"
+  },
+  {
+   "as_written": "§§ 29 og 35 i lov om sosiale tjenester i NAV",
+   "section": "section:2009-12-18-131:kapittel-4-paragraf-20"
+  },
+  {
+   "as_written": "lov om sosiale tjenester i arbeids- og velferdsforvaltningen §§ 18 og 19",
+   "section": "section:2009-12-18-131:kapittel-4-paragraf-2"
+  },
+  {
+   "as_written": "lov om sosiale tjenester i arbeids- og velferdsforvaltningen §§ 18 og 19",
+   "section": "section:2009-12-18-131:kapittel-4-paragraf-3"
+  },
+  {
+   "as_written": "kommuneloven § 14-17 første ledd",
+   "section": "section:2018-06-22-83:kapittel-5-kapittel-1-paragraf-17"
+  },
+  {
+   "as_written": "kommuneloven § 18-1",
+   "section": "section:2018-06-22-83:kapittel-6-kapittel-2-paragraf-1"
+  },
+  {
+   "as_written": "kommuneloven § 19-1",
+   "section": "section:2018-06-22-83:kapittel-6-kapittel-3-paragraf-1"
+  },
+  {
+   "as_written": "kommuneloven § 20-1",
+   "section": "section:2018-06-22-83:kapittel-6-kapittel-4-paragraf-1"
+  },
+  {
+   "as_written": "kommuneloven § 14-9",
+   "section": "section:2018-06-22-83:kapittel-5-kapittel-1-paragraf-9"
+  },
+  {
+   "as_written": "forurensningsloven § 52 a",
+   "section": "section:1981-03-13-6:kapittel-7-paragraf-8"
+  },
+  {
+   "as_written": "plan- og bygningsloven § 12-5 andre ledd",
+   "section": "section:2008-06-27-71:kapittel-2-kapittel-4-kapittel-3-paragraf-5"
+  },
+  {
+   "as_written": "trossamfunnsloven § 23",
+   "section": "section:2020-04-24-31:kapittel-4-paragraf-6"
+  },
+  {
+   "as_written": "trossamfunnsloven § 14",
+   "section": "section:2020-04-24-31:kapittel-3-paragraf-5"
+  },
+  {
+   "as_written": "gravplassloven § 23",
+   "section": "section:1996-06-07-32:kapittel-4-paragraf-4"
+  },
+  {
+   "as_written": "gravplassloven § 9, 5. ledd",
+   "section": "section:1996-06-07-32:kapittel-2-paragraf-1"
+  }
+ ]
+}

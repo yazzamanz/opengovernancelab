@@ -1,0 +1,797 @@
+{
+ "section:2011-06-24-30:kapittel-11-paragraf-4": {
+  "duty": "yes",
+  "kind": "organisation"
+ },
+ "section:2005-05-27-31:kapittel-2-paragraf-6": {
+  "duty": "yes",
+  "kind": "authority"
+ },
+ "section:2011-06-24-30:kapittel-4-paragraf-1": {
+  "duty": "yes",
+  "kind": "service"
+ },
+ "section:2018-06-22-83:kapittel-1-kapittel-4-paragraf-1": {
+  "duty": "yes",
+  "kind": "organisation"
+ },
+ "section:2011-06-24-30:kapittel-3-paragraf-1": {
+  "duty": "yes",
+  "kind": "service"
+ },
+ "section:2023-06-09-30:kapittel-4-kapittel-1-paragraf-6": {
+  "duty": "yes",
+  "kind": "service"
+ },
+ "section:2009-05-29-30:paragraf-11": {
+  "duty": "yes",
+  "kind": "authority"
+ },
+ "section:2002-06-14-20:kapittel-3-paragraf-2": {
+  "duty": "yes",
+  "kind": "organisation"
+ },
+ "section:2021-06-18-97:kapittel-16-paragraf-11": {
+  "duty": "yes",
+  "kind": "organisation"
+ },
+ "section:2023-06-09-30:kapittel-4-kapittel-8-paragraf-3": {
+  "duty": "yes",
+  "kind": "organisation"
+ },
+ "section:2018-06-22-83:kapittel-1-kapittel-3-paragraf-1": {
+  "duty": "no",
+  "kind": null,
+  "note": "Says what the fylkeskommune is called. Tells it to do nothing."
+ },
+ "section:1994-08-05-55:kapittel-8-paragraf-1": {
+  "duty": "yes",
+  "kind": "service"
+ },
+ "section:2008-06-27-71:kapittel-4-kapittel-4-paragraf-4": {
+  "duty": "yes",
+  "kind": "authority"
+ },
+ "section:1983-06-03-54:kapittel-8-paragraf-1": {
+  "duty": "no",
+  "kind": null,
+  "note": "The ministry may decide that the fylkeskommune shall. The section itself puts no duty on it."
+ },
+ "section:2010-06-25-45:kapittel-5-paragraf-2": {
+  "duty": "yes",
+  "kind": "organisation"
+ },
+ "section:1991-07-04-47:kapittel-1-kapittel-3-paragraf-3": {
+  "duty": "yes",
+  "kind": "service"
+ },
+ "section:2017-06-16-64:paragraf-3": {
+  "duty": "no",
+  "kind": null,
+  "note": "What a kommune must show if it chooses to apply. Not a duty."
+ },
+ "section:2021-06-18-97:kapittel-9-paragraf-10": {
+  "duty": "yes",
+  "kind": "authority"
+ },
+ "section:1987-06-12-56:kapittel-4-paragraf-4": {
+  "duty": "yes",
+  "kind": "organisation"
+ },
+ "section:2018-06-22-83:kapittel-7-kapittel-2-paragraf-6": {
+  "duty": "yes",
+  "kind": "organisation"
+ },
+ "section:2023-06-09-30:kapittel-3-kapittel-2-paragraf-2": {
+  "duty": "yes",
+  "kind": "service"
+ },
+ "section:2023-06-09-30:kapittel-4-kapittel-8-paragraf-8": {
+  "duty": "yes",
+  "kind": "organisation"
+ },
+ "section:2023-06-09-30:kapittel-2-kapittel-3-paragraf-4": {
+  "duty": "yes",
+  "kind": "service"
+ },
+ "section:2023-06-09-30:kapittel-4-kapittel-1-paragraf-5": {
+  "duty": "yes",
+  "kind": "organisation"
+ },
+ "section:2005-05-27-31:kapittel-5-paragraf-3": {
+  "duty": "yes",
+  "kind": "authority"
+ },
+ "section:2023-06-09-30:kapittel-4-kapittel-2-paragraf-3": {
+  "duty": "yes",
+  "kind": "service"
+ },
+ "section:2023-06-09-30:kapittel-4-kapittel-8-paragraf-12": {
+  "duty": "yes",
+  "kind": "organisation"
+ },
+ "section:2009-06-19-44:paragraf-9": {
+  "duty": "yes",
+  "kind": "organisation"
+ },
+ "section:1994-03-25-7:paragraf-20": {
+  "duty": "yes",
+  "kind": "other"
+ },
+ "section:1999-03-26-14:kapittel-2-kapittel-1-paragraf-5": {
+  "duty": "yes",
+  "kind": "other"
+ },
+ "section:1987-06-12-56:kapittel-3-paragraf-17": {
+  "duty": "yes",
+  "kind": "organisation"
+ },
+ "section:2005-06-17-64:kapittel-7-paragraf-7": {
+  "duty": "yes",
+  "kind": "service"
+ },
+ "section:1981-03-13-6:kapittel-4-paragraf-5": {
+  "duty": "yes",
+  "kind": "other",
+  "note": "The first sentence makes the kommune responsible for its own plant. The words the reader matched are about what an authority may decide."
+ },
+ "section:2008-06-27-71:kapittel-2-kapittel-4-kapittel-4-paragraf-4": {
+  "duty": "yes",
+  "kind": "authority"
+ },
+ "section:2009-12-18-131:kapittel-3-paragraf-1": {
+  "duty": "yes",
+  "kind": "other"
+ },
+ "section:2008-06-27-71:kapittel-4-kapittel-1-paragraf-10": {
+  "duty": "yes",
+  "kind": "authority"
+ },
+ "section:1981-03-13-6:kapittel-11-paragraf-2": {
+  "duty": "no",
+  "kind": null,
+  "note": "The King may decide by regulation."
+ },
+ "section:2010-06-25-45:kapittel-5-paragraf-1": {
+  "duty": "yes",
+  "kind": "organisation"
+ },
+ "section:2009-12-18-131:kapittel-4-paragraf-13": {
+  "duty": "yes",
+  "kind": "service"
+ },
+ "section:2023-06-09-30:kapittel-7-kapittel-5-paragraf-8": {
+  "duty": "yes",
+  "kind": "service"
+ },
+ "section:1983-06-03-54:kapittel-1-paragraf-5": {
+  "duty": "yes",
+  "kind": "authority"
+ },
+ "section:2011-06-24-30:kapittel-4-paragraf-3": {
+  "duty": "yes",
+  "kind": "service"
+ },
+ "section:2023-06-09-30:kapittel-2-kapittel-3-paragraf-7": {
+  "duty": "yes",
+  "kind": "service"
+ },
+ "section:2005-06-17-64:kapittel-4-paragraf-1": {
+  "duty": "yes",
+  "kind": "authority"
+ },
+ "section:2005-06-17-101:kapittel-6-paragraf-3": {
+  "duty": "yes",
+  "kind": "organisation"
+ },
+ "section:2025-06-06-26:paragraf-13": {
+  "duty": "yes",
+  "kind": "authority",
+  "note": "Mostly a right of access for the kommune. The duty is to warn the owner."
+ },
+ "section:2009-12-18-131:kapittel-3-paragraf-2": {
+  "duty": "yes",
+  "kind": "organisation",
+  "note": "Coordination between services."
+ },
+ "section:2017-06-16-65:kapittel-3-paragraf-8": {
+  "duty": "yes",
+  "kind": "authority"
+ },
+ "section:1992-05-15-47:kapittel-4-paragraf-8": {
+  "duty": "yes",
+  "kind": "service"
+ },
+ "section:2020-11-06-127:kapittel-4-paragraf-4": {
+  "duty": "yes",
+  "kind": "service"
+ },
+ "section:2011-12-16-65:kapittel-4-paragraf-1": {
+  "duty": "yes",
+  "kind": "other"
+ },
+ "section:2023-06-09-30:kapittel-4-kapittel-8-paragraf-6": {
+  "duty": "yes",
+  "kind": "organisation"
+ },
+ "section:2008-06-27-71:kapittel-2-kapittel-4-kapittel-3-paragraf-4": {
+  "duty": "yes",
+  "kind": "authority"
+ },
+ "section:2005-06-17-64:kapittel-4-paragraf-10": {
+  "duty": "yes",
+  "kind": "service"
+ },
+ "section:2008-06-27-71:kapittel-4-kapittel-10-paragraf-4": {
+  "duty": "yes",
+  "kind": "authority"
+ },
+ "section:2005-05-27-31:kapittel-2-paragraf-5": {
+  "duty": "yes",
+  "kind": "authority"
+ },
+ "section:2011-06-24-30:kapittel-3-paragraf-13": {
+  "duty": "yes",
+  "kind": "service"
+ },
+ "section:2020-11-06-127:kapittel-4-paragraf-6": {
+  "duty": "yes",
+  "kind": "service"
+ },
+ "section:2009-12-18-131:kapittel-5-paragraf-3": {
+  "duty": "no",
+  "kind": null,
+  "note": "A right for the kommune to get information."
+ },
+ "section:2025-06-06-26:paragraf-8": {
+  "duty": "yes",
+  "kind": "service"
+ },
+ "section:2020-11-06-127:kapittel-4-paragraf-10": {
+  "duty": "yes",
+  "kind": "service"
+ },
+ "section:2023-06-16-62:kapittel-9-paragraf-4": {
+  "duty": "no",
+  "kind": null,
+  "note": "Which kind of register the kommune is to use is for the election board to choose."
+ },
+ "section:2023-06-09-30:kapittel-3-kapittel-3-paragraf-9": {
+  "duty": "yes",
+  "kind": "service",
+  "note": "Guidance to businesses comes before supervision in the order of kinds."
+ },
+ "section:1989-06-02-27:kapittel-1-paragraf-14": {
+  "duty": "yes",
+  "kind": "organisation"
+ },
+ "section:2025-06-20-96:kapittel-4-paragraf-1": {
+  "duty": "no",
+  "kind": null,
+  "note": "The supervision of kommuner is to be done in a certain way. The duty is on Nasjonalarkivet."
+ },
+ "section:1981-03-13-6:kapittel-6-paragraf-6": {
+  "duty": "yes",
+  "kind": "other"
+ },
+ "section:2005-06-17-90:kapittel-1-kapittel-1-paragraf-5": {
+  "duty": "no",
+  "kind": null,
+  "note": "The words matched are 'fylkeskommunen plikter', where 'plikter' is a noun."
+ },
+ "section:2020-11-06-127:kapittel-6-paragraf-5": {
+  "duty": "yes",
+  "kind": "service"
+ },
+ "section:2009-06-19-100:kapittel-6-paragraf-3": {
+  "duty": "yes",
+  "kind": "authority"
+ },
+ "section:2008-06-27-71:kapittel-2-kapittel-4-kapittel-4-paragraf-2": {
+  "duty": "yes",
+  "kind": "authority"
+ },
+ "section:2020-11-06-127:kapittel-4-paragraf-8": {
+  "duty": "yes",
+  "kind": "service"
+ },
+ "section:2008-06-27-71:kapittel-3-kapittel-1-paragraf-3": {
+  "duty": "yes",
+  "kind": "other"
+ },
+ "section:2008-06-27-71:kapittel-2-kapittel-4-kapittel-4-paragraf-7": {
+  "duty": "yes",
+  "kind": "authority"
+ },
+ "section:2023-06-09-30:kapittel-4-kapittel-8-paragraf-9": {
+  "duty": "no",
+  "kind": null,
+  "note": "The ministry may order."
+ },
+ "section:2021-05-21-42:paragraf-11": {
+  "duty": "yes",
+  "kind": "organisation"
+ },
+ "section:2008-06-27-71:kapittel-4-kapittel-12-paragraf-14": {
+  "duty": "yes",
+  "kind": "authority"
+ },
+ "section:2009-06-05-35:kapittel-5-paragraf-2": {
+  "duty": "yes",
+  "kind": "authority"
+ },
+ "section:2015-09-04-85:kapittel-1-paragraf-4": {
+  "duty": "yes",
+  "kind": "organisation"
+ },
+ "section:2008-06-27-71:kapittel-2-kapittel-4-kapittel-2-paragraf-17": {
+  "duty": "no",
+  "kind": null,
+  "note": "The kommune shall have had the chance to speak. A right."
+ },
+ "section:2020-11-06-127:kapittel-4-paragraf-5": {
+  "duty": "yes",
+  "kind": "service"
+ },
+ "section:2023-06-09-30:kapittel-4-kapittel-2-paragraf-1": {
+  "duty": "yes",
+  "kind": "service"
+ },
+ "section:2023-06-09-30:kapittel-4-kapittel-3-paragraf-6": {
+  "duty": "yes",
+  "kind": "organisation"
+ },
+ "section:2023-06-09-30:kapittel-6-kapittel-1-paragraf-5": {
+  "duty": "yes",
+  "kind": "authority"
+ },
+ "section:2023-06-09-30:kapittel-2-kapittel-2-paragraf-4": {
+  "duty": "yes",
+  "kind": "service"
+ },
+ "section:2023-06-09-30:kapittel-2-kapittel-2-paragraf-6": {
+  "duty": "yes",
+  "kind": "service"
+ },
+ "section:2023-06-09-30:kapittel-4-kapittel-1-paragraf-8": {
+  "duty": "yes",
+  "kind": "service"
+ },
+ "section:2023-06-09-30:kapittel-4-kapittel-2-paragraf-2": {
+  "duty": "yes",
+  "kind": "service"
+ },
+ "section:2023-06-09-30:kapittel-3-kapittel-2-paragraf-5": {
+  "duty": "yes",
+  "kind": "service"
+ },
+ "section:2001-06-15-70:kapittel-3-paragraf-4": {
+  "duty": "no",
+  "kind": null,
+  "note": "The kommuner shall get to speak. A right."
+ },
+ "section:2023-06-09-30:kapittel-2-kapittel-1-paragraf-4": {
+  "duty": "yes",
+  "kind": "service"
+ },
+ "section:2002-06-21-45:kapittel-2-paragraf-8": {
+  "duty": "yes",
+  "kind": "authority"
+ },
+ "section:2023-06-09-30:kapittel-2-kapittel-1-paragraf-6": {
+  "duty": "yes",
+  "kind": "authority"
+ },
+ "section:1990-05-18-11:paragraf-8": {
+  "duty": "yes",
+  "kind": "authority"
+ },
+ "section:2023-06-09-30:kapittel-4-kapittel-5-paragraf-4": {
+  "duty": "yes",
+  "kind": "organisation"
+ },
+ "section:2023-06-09-30:kapittel-7-kapittel-1-paragraf-1": {
+  "duty": "yes",
+  "kind": "organisation",
+  "note": "Coordination between services."
+ },
+ "section:2023-06-09-30:kapittel-4-kapittel-5-paragraf-2": {
+  "duty": "yes",
+  "kind": "service"
+ },
+ "section:2023-06-09-30:kapittel-4-kapittel-4-paragraf-3": {
+  "duty": "yes",
+  "kind": "organisation"
+ },
+ "section:2023-06-09-30:kapittel-2-kapittel-1-paragraf-5": {
+  "duty": "yes",
+  "kind": "other"
+ },
+ "section:2005-12-21-126:kapittel-3-paragraf-1": {
+  "duty": "yes",
+  "kind": "organisation"
+ },
+ "section:2009-05-29-30:paragraf-10": {
+  "duty": "yes",
+  "kind": "authority"
+ },
+ "section:1963-06-21-23:kapittel-9-paragraf-4": {
+  "duty": "yes",
+  "kind": "authority"
+ },
+ "section:2005-06-17-101:kapittel-5-paragraf-1": {
+  "duty": "yes",
+  "kind": "authority"
+ },
+ "section:2023-06-09-30:kapittel-3-kapittel-5-paragraf-4": {
+  "duty": "yes",
+  "kind": "service"
+ },
+ "section:2005-06-17-101:kapittel-6-paragraf-1": {
+  "duty": "yes",
+  "kind": "authority",
+  "note": "Information and a certificate on request; judged as a register task."
+ },
+ "section:2023-06-09-30:kapittel-3-kapittel-3-paragraf-5": {
+  "duty": "yes",
+  "kind": "authority"
+ },
+ "section:2023-06-09-30:kapittel-3-kapittel-4-paragraf-2": {
+  "duty": "yes",
+  "kind": "organisation"
+ },
+ "section:2023-06-09-30:kapittel-4-kapittel-8-paragraf-4": {
+  "duty": "yes",
+  "kind": "organisation"
+ },
+ "section:2023-06-09-30:kapittel-7-kapittel-5-paragraf-1": {
+  "duty": "yes",
+  "kind": "service"
+ },
+ "section:2023-06-09-30:kapittel-4-kapittel-7-paragraf-2": {
+  "duty": "yes",
+  "kind": "service"
+ },
+ "section:2005-06-17-101:kapittel-5-paragraf-3": {
+  "duty": "yes",
+  "kind": "authority"
+ },
+ "section:1915-08-13-5:kapittel-5-paragraf-17": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2026-05-22-19:kapittel-4-paragraf-1": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2024-12-13-76:kapittel-2-paragraf-12": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2009-12-18-131:kapittel-3-paragraf-3": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2005-06-17-64:kapittel-5-paragraf-3": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:1963-06-21-23:kapittel-6-paragraf-8": {
+  "duty": "yes",
+  "kind": "other",
+  "note": "The kommune bears the cost of the valuation."
+ },
+ "section:2018-06-22-83:kapittel-2-kapittel-5-paragraf-12": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2021-06-18-97:kapittel-11-paragraf-21": {
+  "duty": "no",
+  "kind": null,
+  "note": "Duty on barnevernstjenesten. The section does not say it is the kommune's."
+ },
+ "section:1996-06-07-32:kapittel-4-paragraf-7": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2026-06-19-53:kapittel-5-paragraf-11": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:1999-07-02-64:kapittel-4-paragraf-1": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2005-06-17-102:kapittel-1-paragraf-1": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:1985-12-20-108:kapittel-2-paragraf-1": {
+  "duty": "yes",
+  "kind": "service",
+  "note": "'skal alle kommuner ha et folkebibliotek': a word stands between the verb and the kommune."
+ },
+ "section:2018-06-22-83:kapittel-9-kapittel-1-paragraf-3": {
+  "duty": "no",
+  "kind": null,
+  "note": "Duty on kommunedirektøren."
+ },
+ "section:2019-06-21-70:kapittel-5-paragraf-1": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2007-06-29-75:kapittel-3-kapittel-2-kapittel-3-paragraf-17": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2005-06-17-64:kapittel-9-paragraf-6": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2010-06-25-45:kapittel-13-paragraf-2": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:1977-04-29-34:paragraf-9": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2020-06-19-77:kapittel-6-paragraf-9": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:1971-05-21-47:kapittel-2-paragraf-7": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2021-06-18-97:kapittel-15-paragraf-25": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2026-06-19-53:kapittel-4-paragraf-6": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:1975-06-06-29:kapittel-6-paragraf-2": {
+  "duty": "no",
+  "kind": null,
+  "note": "Duty on kommunestyret to choose a board."
+ },
+ "section:1989-06-02-27:kapittel-3-kapittel-1-paragraf-1": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2016-05-27-14:kapittel-15-paragraf-2": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2021-05-21-42:paragraf-9": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2010-06-25-45:kapittel-13-paragraf-3": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2018-06-22-83:kapittel-5-kapittel-1-paragraf-20": {
+  "duty": "yes",
+  "kind": "other",
+  "note": "A ban on pledging assets."
+ },
+ "section:2008-05-15-35:kapittel-16-kapittel-2-paragraf-6": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2023-06-09-30:kapittel-5-kapittel-2-paragraf-4": {
+  "duty": "no",
+  "kind": null,
+  "gives_a_right_without_a_duty_in_words": true,
+  "note": "Gives a person a right. No duty on a kommune is put in words."
+ },
+ "section:1981-05-22-25:kapittel-4-kapittel-7-paragraf-4": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2014-06-20-28:kapittel-7-paragraf-9": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:1999-03-26-14:kapittel-18-kapittel-1-paragraf-4": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2026-06-19-53:kapittel-5-paragraf-6": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2014-06-06-19:paragraf-4": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:1989-06-02-27:kapittel-1-paragraf-9": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2003-11-28-98:kapittel-3-paragraf-4": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2008-06-27-71:kapittel-4-kapittel-10-paragraf-6": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2007-06-15-40:kapittel-7-paragraf-7": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2021-06-18-97:kapittel-14-paragraf-5": {
+  "duty": "no",
+  "kind": null,
+  "note": "Duty on barnevernstjenesten."
+ },
+ "section:2001-06-15-59:kapittel-4-kapittel-1-paragraf-4": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2018-06-22-83:kapittel-5-kapittel-3-paragraf-2": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2021-05-21-42:paragraf-15": {
+  "duty": "yes",
+  "kind": "other",
+  "note": "'skal statsorgan og fylkeskommunar bruke': another subject stands first."
+ },
+ "section:2023-06-16-62:kapittel-10-paragraf-8": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2023-06-16-62:kapittel-2-paragraf-3": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:1971-05-21-47:kapittel-6-paragraf-1": {
+  "duty": "no",
+  "kind": null,
+  "note": "Kommunestyret supervises."
+ },
+ "section:2002-06-21-45:kapittel-3-paragraf-2": {
+  "duty": "yes",
+  "kind": "authority",
+  "note": "'gjev fylkeskommunen løyve': present tense, no verb of duty."
+ },
+ "section:2020-11-20-128:kapittel-3-paragraf-3": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:1999-03-26-14:kapittel-2-kapittel-4-paragraf-9": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:1994-08-05-55:kapittel-6-paragraf-1": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:1950-12-15-4:paragraf-4": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2025-06-20-102:kapittel-6-paragraf-5": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2001-06-15-79:kapittel-6-paragraf-3": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2008-06-27-71:kapittel-4-kapittel-9-paragraf-3": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2018-06-22-83:kapittel-2-kapittel-1-paragraf-15": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2024-12-13-76:kapittel-7-paragraf-6": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:1999-03-26-14:kapittel-4-kapittel-6-paragraf-4": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2013-06-21-100:kapittel-2-kapittel-1-paragraf-5": {
+  "duty": "yes",
+  "kind": "organisation",
+  "note": "'Alle kommunar i jordskiftesoknet skal': words stand between the kommune and the verb."
+ },
+ "section:2003-07-04-74:kapittel-4-paragraf-1": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:1981-03-13-6:kapittel-7-paragraf-8": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:1996-06-07-32:kapittel-2-paragraf-1": {
+  "duty": "yes",
+  "kind": "service",
+  "note": "'skal denne besørges av kommunen': passive."
+ },
+ "section:1996-06-07-32:kapittel-4-paragraf-4": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2008-06-27-71:kapittel-2-kapittel-4-kapittel-3-paragraf-5": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2009-12-18-131:kapittel-4-paragraf-14": {
+  "duty": "no",
+  "kind": null,
+  "note": "Gives a person a right. No duty on a kommune is put in words.",
+  "gives_a_right_without_a_duty_in_words": true
+ },
+ "section:2009-12-18-131:kapittel-4-paragraf-2": {
+  "duty": "no",
+  "kind": null,
+  "note": "Gives a person a right ('har krav på'). The kommune is not named.",
+  "gives_a_right_without_a_duty_in_words": true
+ },
+ "section:2009-12-18-131:kapittel-4-paragraf-20": {
+  "duty": "no",
+  "kind": null,
+  "note": "Gives a person a right. The kommune is not named.",
+  "gives_a_right_without_a_duty_in_words": true
+ },
+ "section:2009-12-18-131:kapittel-4-paragraf-3": {
+  "duty": "no",
+  "kind": null,
+  "note": "'kan': may, not must."
+ },
+ "section:2011-06-24-29:kapittel-3-paragraf-1": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2011-06-24-30:kapittel-3-paragraf-2": {
+  "duty": "yes",
+  "kind": "service"
+ },
+ "section:2011-06-24-30:kapittel-3-paragraf-4": {
+  "duty": "yes",
+  "kind": "service"
+ },
+ "section:2011-06-24-30:kapittel-3-paragraf-7": {
+  "duty": "yes",
+  "kind": "service"
+ },
+ "section:2018-06-22-83:kapittel-5-kapittel-1-paragraf-17": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2018-06-22-83:kapittel-5-kapittel-1-paragraf-9": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2018-06-22-83:kapittel-6-kapittel-2-paragraf-1": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2018-06-22-83:kapittel-6-kapittel-3-paragraf-1": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2018-06-22-83:kapittel-6-kapittel-4-paragraf-1": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2020-04-24-31:kapittel-3-paragraf-5": {
+  "duty": "yes",
+  "kind": "other",
+  "note": "'Kommunen gir tilskudd': present tense, no verb of duty."
+ },
+ "section:2020-04-24-31:kapittel-4-paragraf-6": {
+  "duty": "no",
+  "kind": null
+ }
+}
