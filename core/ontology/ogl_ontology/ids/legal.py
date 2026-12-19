@@ -83,19 +83,23 @@ def normalise_lov_id(lov_id: str) -> str:
 
 
 DOCUMENT_BASE = "https://lovdata.no/dokument"
-_DOCUMENT_FOLDERS = {"lov": "NL/lov", "forskrift": "SF/forskrift"}  # current laws, and central regulations
+_DOCUMENT_PATH_RE = re.compile(r"^[A-Z]{2,5}/(?:lov|forskrift)/\d{4}-\d{2}-\d{2}(?:-\d+)?$")
 
 
-def document_url(lov_id: str, kind: str = "lov", section_number: str | None = None) -> str:
-    """The page where a person reads the law or central regulation on lovdata.no.
+def document_url(dokid: str | None, section_number: str | None = None) -> str | None:
+    """The page where a person reads a law or regulation on lovdata.no, from Lovdata's own document path.
+
+    ``dokid`` is the path Lovdata writes in the header of every file in its packs, such as ``NL/lov/2005-06-17-64``,
+    ``SF/forskrift/2005-12-16-1477`` or ``DEL/forskrift/2011-12-16-1253``. The folder cannot be worked out from
+    the id: central regulations, delegations, instructions and Storting resolutions lie in different folders.
+    Without a ``dokid`` of that shape there is no link, and None is returned.
 
     The ELI is the identifier. Opened in a browser it shows a table of metadata that Lovdata marks as a beta,
-    not the text. This address is the one for reading. It is built from the id and is not checked against
-    lovdata.no, whose robots.txt disallows automated access.
+    not the text. Nothing here is checked against lovdata.no, whose robots.txt disallows automated access.
     """
-    if kind not in _DOCUMENT_FOLDERS:
-        raise InvalidLegalId(f"kind must be one of {tuple(_DOCUMENT_FOLDERS)}: {kind!r}")
-    address = f"{DOCUMENT_BASE}/{_DOCUMENT_FOLDERS[kind]}/{normalise_lov_id(lov_id)}"
+    if not dokid or not _DOCUMENT_PATH_RE.match(dokid):
+        return None
+    address = f"{DOCUMENT_BASE}/{dokid}"
     return f"{address}/§{section_number}" if section_number else address
 
 

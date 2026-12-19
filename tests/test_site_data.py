@@ -47,10 +47,14 @@ def test_reading_links_go_to_the_document_page_and_sources_say_when_they_were_fe
     data = json.loads((SITE / "data" / "impact.json").read_text("utf-8"))
     for query in data["queries"]:
         law = query["query"]["document"].split(":", 1)[1]
+        assert query["law"]["dokid"] == f"NL/lov/{law}"
         assert query["query"]["read_url"] == f"https://lovdata.no/dokument/NL/lov/{law}/§{query['query']['section_number']}"
         assert "/eli/" in query["query"]["eli"]
-        for regulation in query["regulations"]:
-            assert regulation["read_url"] == "https://lovdata.no/dokument/SF/forskrift/" + regulation["id"].split(":", 1)[1]
+        for regulation in query["regulations"]:  # the folder is Lovdata's own: SF, DEL, INS or STV
+            assert regulation["dokid"].endswith("/forskrift/" + regulation["id"].split(":", 1)[1])
+            assert regulation["read_url"] == "https://lovdata.no/dokument/" + regulation["dokid"]
+    folders = {r["dokid"].split("/")[0] for q in data["queries"] for r in q["regulations"]}
+    assert "SF" in folders and len(folders) > 1  # a build that puts everything under SF fails here
     sources = data["inputs"]["ssb_sources"]
     assert [s["table"] for s in sources] == data["inputs"]["ssb_tables"]
     for source in sources:

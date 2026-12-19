@@ -185,10 +185,11 @@ def test_source_details_give_a_reader_link_and_the_time_each_table_was_fetched()
          "retrieved_at": "2026-12-19T05:40:44Z", "table_updated": "2026-03-16T07:00:00Z"}]
 
 
-def test_the_reading_address_is_the_document_page_and_not_the_eli():
-    import pytest
-    from ogl_ontology.ids import InvalidLegalId, document_url
-    assert document_url("2005-06-17-64", section_number="16") == "https://lovdata.no/dokument/NL/lov/2005-06-17-64/§16"
-    assert document_url("2005-12-16-1477", "forskrift") == "https://lovdata.no/dokument/SF/forskrift/2005-12-16-1477"
-    with pytest.raises(InvalidLegalId):
-        document_url("2005-06-17-64", "rundskriv")
+def test_the_reading_address_is_lovdatas_own_document_path_and_nothing_is_guessed():
+    from ogl_ontology.ids import document_url
+    assert document_url("NL/lov/2005-06-17-64", "16") == "https://lovdata.no/dokument/NL/lov/2005-06-17-64/§16"
+    assert document_url("SF/forskrift/2005-12-16-1477") == "https://lovdata.no/dokument/SF/forskrift/2005-12-16-1477"
+    assert document_url("DEL/forskrift/2011-12-16-1253") == "https://lovdata.no/dokument/DEL/forskrift/2011-12-16-1253"
+    assert document_url("NL/lov/1814-05-17") == "https://lovdata.no/dokument/NL/lov/1814-05-17"
+    for odd in (None, "", "2005-12-16-1477", "forskrift:2005-12-16-1477", "SF/forskrift/../admin", "https://example.org/x"):
+        assert document_url(odd) is None

@@ -47,7 +47,7 @@ def law_titles(pack: Path, law_ids: set[str]) -> dict[str, dict[str, str | None]
             member = index.member(lov_id_from_any(law_id))
             graph = parse_law_html(archive.extractfile(member).read().decode("utf-8", "replace"), source=member)
             node = next(n for n in graph["nodes"] if n["type"] == "law")
-            out[law_id] = {"title": node.get("title"), "short_title": node.get("short_title")}
+            out[law_id] = {"title": node.get("title"), "short_title": node.get("short_title"), "dokid": node.get("dokid")}
     return out
 
 
@@ -96,9 +96,10 @@ def main() -> int:
         record.pop("kommuner")
         # The ELI stays as the identifier. The address for reading is the document page on lovdata.no.
         query = record["query"]
-        query["read_url"] = document_url(query["document"].split(":", 1)[1], "lov", query.get("section_number"))
+        # It is Lovdata's own document path (dokid) from the pack; a document without one gets no link.
+        query["read_url"] = document_url(titles[query["document"]]["dokid"], query.get("section_number"))
         for regulation in record["regulations"]:
-            regulation["read_url"] = document_url(regulation["id"].split(":", 1)[1], "forskrift")
+            regulation["read_url"] = document_url(regulation.get("dokid"))
         record["law"] = titles[record["query"]["document"]]
         queries.append(record)
 

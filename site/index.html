@@ -104,7 +104,7 @@ function render() {
   let h = '';
 
   h += `<div class="card"><h2>${esc(q.law.title)}, § ${esc(q.query.section_number)}</h2>
-    <p class="muted"><a href="${esc(q.query.read_url)}">Les paragrafen på lovdata.no</a> · ELI (identifikator): <code>${esc(q.query.eli)}</code> · node i lovgrafen: <code>${esc(q.query.section)}</code></p>`;
+    <p class="muted">${q.query.read_url ? `<a href="${esc(q.query.read_url)}">Les paragrafen på lovdata.no</a> · ` : ''}ELI (identifikator): <code>${esc(q.query.eli)}</code> · node i lovgrafen: <code>${esc(q.query.section)}</code></p>`;
 
   h += `<h2 style="margin-top:14px">Tjenesteområder som hviler på bestemmelsen</h2>`;
   if (!areas.length) h += `<p class="muted">Ingen.</p>`;
@@ -134,7 +134,7 @@ function render() {
 
   h += `<div class="card"><h2>Forskrifter gitt med hjemmel i bestemmelsen</h2>
     <p class="muted">${onSection.length} forskrifter oppgir denne paragrafen som hjemmel. ${q.regulations.length - onSection.length} andre har hjemmel i en annen paragraf i loven, eller i loven som helhet, og vises ikke.</p>`;
-  h += onSection.length ? `<ul>${onSection.map(r => `<li><a href="${esc(r.read_url)}">${esc(r.title)}</a></li>`).join('')}</ul>` : '';
+  h += onSection.length ? `<ul>${onSection.map(r => `<li>${r.read_url ? `<a href="${esc(r.read_url)}">${esc(r.title)}</a>` : esc(r.title)}</li>`).join('')}</ul>` : '';
   h += `</div>`;
 
   h += `<div class="card"><h2>Tjenester i Felles datakatalog</h2>
