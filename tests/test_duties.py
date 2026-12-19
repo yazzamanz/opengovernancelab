@@ -133,11 +133,12 @@ def test_the_committed_sample_and_labels_fit_together():
     here = Path(__file__).parents[1] / "core/ontology/lab/duty_pattern_test"
     import json
     sample = json.loads((here / "sample.json").read_text("utf-8"))
-    labels = json.loads((here / "labels_builder.json").read_text("utf-8"))
     guide = json.loads((here / "kostra_guide_citations.json").read_text("utf-8"))
     drawn = sample["marked"] + sample["marked_nynorsk"] + sample["unmarked"]
     assert len(drawn) == len(set(drawn)) == 170
-    assert set(drawn) | {c["section"] for c in guide["citations"]} == set(labels)
-    for label in labels.values():
-        assert label["duty"] in ("yes", "no") and (label["kind"] in runner.KINDS) == (label["duty"] == "yes")
-        assert not (label.get("gives_a_right_without_a_duty_in_words") and label["duty"] == "yes")
+    for name in ("labels_builder.json", "labels.json"):  # both readers' files are held to the same rules
+        labels = json.loads((here / name).read_text("utf-8"))
+        assert set(drawn) | {c["section"] for c in guide["citations"]} == set(labels), name
+        for label in labels.values():
+            assert label["duty"] in ("yes", "no") and (label["kind"] in runner.KINDS) == (label["duty"] == "yes"), name
+            assert not (label.get("gives_a_right_without_a_duty_in_words") and label["duty"] == "yes"), name
