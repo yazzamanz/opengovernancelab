@@ -124,6 +124,8 @@ def resolve_asserted_link(
         "source_link_id": source_link["id"],
         "source_pattern": source_link.get("pattern"),
         "source_predicate": source_link.get("predicate"),
+        "reference_as_written": source_link.get("reference_as_written"),
+        "reference_may_be_a_span": source_link.get("reference_may_be_a_span"),
         "provenance": source_link.get("provenance"),
     }
     notes: list[str] = record["resolution_notes"]

@@ -19,9 +19,12 @@ Felles datakatalog holds 1,610 services, and 8 of them state a legal basis. Thos
 The register gives each legal basis as a law title, Lovdata's date code (`LOV-2022-05-12-28`), a reference in free text (`§§ 3-2b, 8-2`), and the regulations under that law.
 
 - **One link per law, per section and per regulation.** The link has the shape the public-service connector writes (`type: service_legal_link`), so the same resolver reads it.
-- **The Lovdata address is built from the date code.** The section numbers are read from the free text and added to it. An address the source wrote out itself is used as it is.
+- **The Lovdata address is built from the date code, in the short form the register itself writes** (`https://lovdata.no/lov/2001-06-15-75/§17`, `https://lovdata.no/forskrift/2016-09-05-1035/§11`). It names the document by kind, date and number; no folder of Lovdata's site is guessed. The section numbers are read from the free text and added to it. `target_url_built_by: connector` marks a built address.
+- **An address the source wrote out itself is used as it is,** one link per address when the reference holds several.
 - **A section is read only after a `§` sign.** `18-9`, `kap. 6` and `§7.10` give no section; the link then points to the law. Numbers after "nr.", "ledd", "bokstav" and in brackets are not sections.
+- **A span of sections is not expanded.** `§§ 4-1 til 4-3` and `§§ 3 - 6` say from one section to another; which sections lie between is not in the reference. The span is kept as written (`spans_as_written`), the link points to the law, and `reference_may_be_a_span` is set and carried to the resolved link.
 - **`§§ 32-41` can be one section or a span.** It is kept as written, marked `reference_may_be_a_span`, and looked up as one section. If the law has no such section, the link stays at the law.
+- **A section of another document is not read.** In `§ 10 jf. forskrift 12. juni 2010 nr. 815 § 3` only `10` belongs to this law. A bare year (`2024`) is not a section.
 - **What the source wrote is kept beside what was read:** `title_as_written`, `date_code_as_written`, `reference_as_written`.
 - **Nothing is inferred.** No link is made from a form's name or purpose.
 
@@ -32,14 +35,15 @@ A form record (`type: reporting_form`) has the id `service:brreg:{guid}`, the id
 | | Count |
 |---|---|
 | Forms, all published | 908, from 53 bodies |
-| Links stated | 2,199: 1,310 to laws, 889 to regulations |
+| Links stated | 2,202: 1,309 to laws, 893 to regulations |
 | Law links resolved to a section in the law graph | 812 |
-| Law links to a law in the current pack, without a section or with one the graph does not have | 324 (18 of them state a section the graph does not have) |
-| Law links to a law that is not in the current pack | 172, to 34 laws |
+| Law links to a law in the current pack, without a section or with one the graph does not have | 324 (17 of them state a section the graph does not have) |
+| Law links to a law that is not in the current pack | 171, to 34 laws |
+| Links whose reference is or may be a span of sections | 34 (16 written with "til" or a spaced dash, not expanded) |
 | Links with no readable target | 2 (one date code that is not a date code, one address on Lovdata Pro) |
-| Forms with at least one link to a section | 535 |
+| Forms with at least one link to a section | 534 |
 | Forms with at least one link to a current law or section | 796 |
-| Distinct laws and sections reached | 117 laws, 296 sections |
+| Distinct laws and sections reached | 117 laws, 295 sections |
 
 The regulation links are not checked against the regulations pack; the resolver marks them `unverified`, as it does for every regulation.
 

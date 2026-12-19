@@ -40,16 +40,24 @@ def item(guid="2BD", laws=None, **extra):
     ("§ 2 A-1", ["2 A-1"]), ("§§ 32-41", ["32-41"]),
     # nothing is read where no § sign stands before the number, or where the number is not a section number
     ("18-9", []), ("19", []), ("kap. 6", []), ("§7.10", []), ("", []), (None, []),
+    # a section of another document named later in the reference is not this document's section
+    ("§ 10 jf. forskrift 12. juni 2010 nr. 815 § 3", ["10"]), ("§ 10 jf. merverdiavgiftsloven § 3", ["10"]),
+    ("§ 4, jf. lov av 17. juni 2005 nr. 62 § 5", ["4"]), ("statistikkloven § 10", ["10"]),
+    # a year is not a section
+    ("§ 8-2, 2024", ["8-2"]), ("§ 3 og 1999", ["3"]),
+    # a span gives no section: what lies between is not in the reference
+    ("§§ 4-1 til 4-3", []), ("§§ 8-2-1 til 8-2-3", []), ("§§ 3 - 6", []), ("§§ 22-1 - 22-5", []), ("§ 12 til og med 14", []),
+    ("§§ 4-1 til 4-3, 5-1 og 6", ["5-1", "6"]),
 ])
 def test_sections_are_read_only_after_a_section_sign(reference, numbers):
     assert forms.sections_in(reference) == numbers
 
 
 def test_the_lovdata_address_comes_from_the_date_code():
-    assert forms.lovdata_url("LOV-2022-05-12-28") == "https://lovdata.no/dokument/NL/lov/2022-05-12-28"
-    assert forms.lovdata_url("LOV-1915-08-13-5") == "https://lovdata.no/dokument/NL/lov/1915-08-13-5"
-    assert forms.lovdata_url("FOR-1996-12-20-1161") == "https://lovdata.no/dokument/SF/forskrift/1996-12-20-1161"
-    assert forms.lovdata_url("LOV-1915-08-13") == "https://lovdata.no/dokument/NL/lov/1915-08-13"
+    assert forms.lovdata_url("LOV-2022-05-12-28") == "https://lovdata.no/lov/2022-05-12-28"
+    assert forms.lovdata_url("LOV-1915-08-13-5") == "https://lovdata.no/lov/1915-08-13-5"
+    assert forms.lovdata_url("FOR-1996-12-20-1161") == "https://lovdata.no/forskrift/1996-12-20-1161"
+    assert forms.lovdata_url("LOV-1915-08-13") == "https://lovdata.no/lov/1915-08-13"
     assert forms.lovdata_url("LOV-1933-05-19-11-1") is None and forms.lovdata_url(None) is None and forms.lovdata_url("§ 4") is None
 
 
@@ -62,8 +70,8 @@ def test_one_link_per_law_section_and_regulation_with_what_the_source_wrote():
     assert form["owner"] == {"id": "999999999", "id_scheme": "no-orgnr", "name": "EKSEMPELTILSYNET"}
     assert form["target_group"]["industry_codes"] == ["69.1"] and form["legal_link_count"] == 4
     assert [l["target_url"] for l in links] == [
-        "https://lovdata.no/dokument/NL/lov/2022-05-12-28/§3-2b", "https://lovdata.no/dokument/NL/lov/2022-05-12-28/§42",
-        "https://lovdata.no/dokument/SF/forskrift/2023-01-02-3", "https://lovdata.no/dokument/NL/lov/1999-03-26-14"]
+        "https://lovdata.no/lov/2022-05-12-28/§3-2b", "https://lovdata.no/lov/2022-05-12-28/§42",
+        "https://lovdata.no/forskrift/2023-01-02-3", "https://lovdata.no/lov/1999-03-26-14"]
     assert [l["target_kind_as_stated"] for l in links] == ["law", "law", "regulation", "law"]
     first = links[0]
     assert first["type"] == "service_legal_link" and first["asserted_by"] == "source" and first["service_id"] == form["id"]
@@ -74,7 +82,7 @@ def test_one_link_per_law_section_and_regulation_with_what_the_source_wrote():
 
 def test_a_reference_without_a_section_sign_gives_a_link_to_the_law_only():
     _, links = forms.build_form(item(laws=[{"tittel": "Eksempelloven", "henvisning": "18-9", "dato": "LOV-2022-05-12-28", "forskrifter": []}]), "t", "x")
-    assert [l["target_url"] for l in links] == ["https://lovdata.no/dokument/NL/lov/2022-05-12-28"]
+    assert [l["target_url"] for l in links] == ["https://lovdata.no/lov/2022-05-12-28"]
     assert links[0]["reference_without_a_section_sign"] is True and links[0]["sections_read_from_reference"] == []
 
 
@@ -89,6 +97,37 @@ def test_a_date_code_that_cannot_be_read_gives_a_link_without_a_target():
     assert links[0]["target_url"] is None and links[0]["pattern"] == "no_readable_target" and links[0]["date_code_as_written"] == "LOV-1933-05-19-11-1"
 
 
+@pytest.mark.parametrize("reference, spans", [
+    ("§§ 4-1 til 4-3", ["4-1 til 4-3"]), ("§§ 7-10-9 til 7-10-12", ["7-10-9 til 7-10-12"]), ("§§ 11-2 til 11-5", ["11-2 til 11-5"]),
+    ("§§ 3 - 6", ["3 - 6"]), ("§§ 8 - 9", ["8 - 9"]), ("§§ 22-1 - 22-5", ["22-1 - 22-5"]), ("§§ 7-3-3 til 7-3-5", ["7-3-3 til 7-3-5"]),
+    ("§§ 4-1 til 4-3, 5-1 og 6", ["4-1 til 4-3"]), ("§ 4 og 5", []), ("§§ 32-41", []),
+])
+def test_spans_are_kept_as_written_and_not_expanded(reference, spans):
+    assert forms.read_reference(reference)["spans"] == spans
+    _, links = forms.build_form(item(laws=[{"tittel": "Eksempelloven", "henvisning": reference, "dato": "LOV-2022-05-12-28", "forskrifter": []}]), "t", "x")
+    if spans:
+        assert all(l["reference_may_be_a_span"] and l["spans_as_written"] == spans for l in links)
+        assert not any(l["target_url"].endswith(("§4-1", "§3", "§8", "§22-1", "§11-2", "§7-10-9", "§7-3-3")) for l in links)
+    resolved = resolve_asserted_links(links, Sections(), LAWS)
+    assert [r["reference_may_be_a_span"] for r in resolved] == [l["reference_may_be_a_span"] for l in links]
+    assert all(r["reference_as_written"] == reference for r in resolved)
+
+
+def test_a_reference_with_several_addresses_gives_one_link_per_address():
+    reference = "https://lovdata.no/lov/2003-12-19-124/§18 og https://lovdata.no/lov/2003-12-19-124/§19"
+    _, links = forms.build_form(item(laws=[{"tittel": "Matloven", "henvisning": reference, "dato": "LOV-2003-12-19-124", "forskrifter": []}]), "t", "x")
+    assert [l["target_url"] for l in links] == ["https://lovdata.no/lov/2003-12-19-124/§18", "https://lovdata.no/lov/2003-12-19-124/§19"]
+    assert all(l["pattern"] == "address_in_reference" and l["target_url_built_by"] is None for l in links)
+
+
+def test_a_built_address_names_no_folder_of_lovdatas_site():
+    _, links = forms.build_form(item(laws=[{"tittel": "Eksempelloven", "henvisning": "§ 42", "dato": "LOV-2022-05-12-28", "forskrifter": [
+        {"tittel": "Lokal forskrift", "henvisning": "§ 11", "dato": "FOR-2016-09-05-1035"}]}]), "t", "x")
+    assert [l["target_url"] for l in links] == ["https://lovdata.no/lov/2022-05-12-28/§42", "https://lovdata.no/forskrift/2016-09-05-1035/§11"]
+    assert all(l["target_url_built_by"] == "connector" for l in links)
+    assert not any(folder in l["target_url"] for l in links for folder in ("/SF/", "/NL/", "/dokument/", "/DEL/"))
+
+
 def test_a_span_written_with_two_section_signs_is_kept_as_written_and_marked():
     _, links = forms.build_form(item(laws=[{"tittel": "Eksempelloven", "henvisning": "§§ 32-41", "dato": "LOV-2022-05-12-28", "forskrifter": []}]), "t", "x")
     assert links[0]["target_url"].endswith("/§32-41") and links[0]["reference_may_be_a_span"] is True
@@ -101,14 +140,14 @@ def test_the_existing_resolver_reads_the_links_and_infers_nothing():
         {"tittel": "Opphevet lov", "henvisning": "§ 4", "dato": "LOV-1970-01-16-1", "forskrifter": []}]), "t", "x")
     resolved = resolve_asserted_links(links, Sections(), LAWS)
     assert len(resolved) == len(links) == 4
-    by_url = {r["target_url"].split("/dokument/")[1]: r for r in resolved}
-    found = by_url["NL/lov/2022-05-12-28/§42"]
+    by_url = {r["target_url"].split("lovdata.no/")[1]: r for r in resolved}
+    found = by_url["lov/2022-05-12-28/§42"]
     assert (found["to"], found["target_granularity"], found["target_status"]) == ("section:2022-05-12-28:paragraf-42", "section", "current")
     assert found["type"] == "HAR_LOVHJEMMEL" and found["link_class"] == "asserted" and found["confidence"] is None
-    missing = by_url["NL/lov/2022-05-12-28/§99"]
+    missing = by_url["lov/2022-05-12-28/§99"]
     assert missing["target_granularity"] == "law" and "section_not_found_in_law_graph" in missing["resolution_notes"]
-    assert by_url["NL/lov/1970-01-16-1/§4"]["target_status"] == "not_in_current_pack"
-    assert by_url["SF/forskrift/2023-01-02-3"]["target_status"] == "unverified"
+    assert by_url["lov/1970-01-16-1/§4"]["target_status"] == "not_in_current_pack"
+    assert by_url["forskrift/2023-01-02-3"]["target_status"] == "unverified"
 
 
 class Api:

@@ -23,47 +23,78 @@ FORM_PAGE = API + "/{guid}"
 PREDICATE = "https://data.brreg.no/oppgaveregisteret#lovhjemmel"  # this connector's name for the source's field
 _CODE_RE = re.compile(r"^(LOV|FOR)-(\d{4})-(\d{2})-(\d{2})(?:-(\d{1,5}))?$")
 _URL_IN_REFERENCE_RE = re.compile(r"https?://(?:www\.)?lovdata\.no/\S+", re.IGNORECASE)
-_NUMBER = r"\d+\s?[a-zæøå]-\d+[a-zæøå]?|\d+[a-zæøå]?(?:-\d+[a-zæøå]?){0,2}"  # 2 A-1, or 19, 3a, 3-2b, 3-3-1
-_FIRST_RE = re.compile(r"\s*(" + _NUMBER + r")(?![\w.-]*\d)", re.IGNORECASE)
-_NEXT_RE = re.compile(r"\s*(?:,|og|samt|/|eller)\s*(" + _NUMBER + r")(?![\w.-]*\d)", re.IGNORECASE)
+_YEAR = r"(?!(?:1[89]|20)\d{2}(?![\w-]))"  # a bare 1987 or 2024 is a year, not a section
+_NUMBER = _YEAR + r"(?:\d+\s?[a-zæøå]-\d+[a-zæøå]?|\d+[a-zæøå]?(?:-\d+[a-zæøå]?){0,2})"  # 2 A-1, or 19, 3a, 3-2b, 3-3-1
+_ITEM_RE = re.compile(r"\s*(" + _NUMBER + r")(?![\w.-]*\d)", re.IGNORECASE)
+_SEPARATOR_RE = re.compile(r"\s*(?:,|og|samt|/|eller)(?=\s*\d)", re.IGNORECASE)
+# "§§ 4-1 til 4-3", "§§ 3 - 6", "§§ 8–9": from one section to another. A hyphen with no space is not read as a
+# span here, because "32-41" can also be one section number.
+_SPAN_RE = re.compile(r"\s*(?:til(?:\s+og\s+med)?|t\.o\.m\.?|–|—|\s-|-\s)\s*(" + _NUMBER + r")(?![\w.-]*\d)", re.IGNORECASE)
 # Parts of a reference that hold a number which is not a section number.
 _NOT_A_SECTION_RE = re.compile(
     r"\(\d+\)|\bnr\.?\s*\d+\w?(?:\s*(?:,|og|til|-|–)\s*\d+\w?\b(?!-))*|\b(?:første|andre|annet|tredje|fjerde|femte|sjette|sjuende|syvende|åttende|niende|tiende)"
     r"(?:\s*(?:,|og)\s*(?:første|andre|annet|tredje|fjerde|femte|sjette|sjuende|syvende|åttende|niende|tiende))*\s+"
     r"(?:ledd|punktum)|\b\d+\.\s*(?:ledd|punktum)|\bbokstav\s+\w\b|\bkap(?:ittel|\.)?\s*\d+\w?", re.IGNORECASE)
+# After the first section, a reference may go on to name another document ("jf. forskrift 12. juni 2010 nr. 815
+# § 3"). Sections after that belong to the other document and are not read.
+_OTHER_DOCUMENT_RE = re.compile(
+    r"\b(?:forskrift|lov)\w*\s+(?:av\s+|om\s+|\d)|\b[\wæøå-]*(?:forskrift(?:en|a)|lov(?:en|a))\b", re.IGNORECASE)
 
 
 def lovdata_url(date_code: str | None) -> str | None:
-    """The Lovdata address of a law or regulation from the register's date code, or None when it is not one."""
+    """The Lovdata address of a law or regulation from the register's date code, or None when it is not one.
+
+    The short form is used (``https://lovdata.no/lov/2022-05-12-28``), which is the form the register itself
+    writes when it gives an address. It names the document by kind, date and number and nothing else: no
+    folder of Lovdata's site is guessed.
+    """
     found = _CODE_RE.match((date_code or "").strip())
     if not found:
         return None
     kind, year, month, day, number = found.groups()
     stem = f"{year}-{month}-{day}" + (f"-{int(number)}" if number else "")
-    return f"https://lovdata.no/dokument/{'NL/lov' if kind == 'LOV' else 'SF/forskrift'}/{stem}"
+    return f"https://lovdata.no/{'lov' if kind == 'LOV' else 'forskrift'}/{stem}"
+
+
+def read_reference(reference: str | None) -> dict[str, list[str]]:
+    """The sections a free-text reference states, and the spans of sections it states, each as written.
+
+    ``§§ 3-2b, 8-2`` gives the sections ``3-2b`` and ``8-2``; ``§ 7-5 åttende og niende ledd`` gives ``7-5``.
+    ``§§ 4-1 til 4-3`` gives the span ``4-1 til 4-3`` and no section: which sections lie between is not in
+    the reference. A number that stands without a ``§`` before it (``18-9``, ``kap. 6``) is not read.
+    """
+    text = reference or ""
+    first_sign = text.find("§")
+    if first_sign >= 0:
+        other = _OTHER_DOCUMENT_RE.search(text, first_sign)
+        text = text[:other.start()] if other else text
+    text = _NOT_A_SECTION_RE.sub(" ", text)
+    sections: list[str] = []
+    spans: list[str] = []
+    for chunk in text.split("§")[1:]:
+        at = 0
+        while True:
+            item = _ITEM_RE.match(chunk, at)
+            if not item:
+                break
+            at = item.end()
+            span = _SPAN_RE.match(chunk, at)
+            if span:
+                at = span.end()
+                written = re.sub(r"\s+", " ", chunk[item.start(1):at]).strip()
+                if written not in spans:
+                    spans.append(written)
+            elif item.group(1) not in sections:
+                sections.append(item.group(1))
+            separator = _SEPARATOR_RE.match(chunk, at)
+            if not separator:
+                break
+            at = separator.end()
+    return {"sections": sections, "spans": spans}
 
 
 def sections_in(reference: str | None) -> list[str]:
-    """The section numbers a free-text reference states, in order, each as written after its ``§`` sign.
-
-    ``§§ 3-2b, 8-2`` gives ``3-2b`` and ``8-2``; ``§ 7-5 åttende og niende ledd`` gives ``7-5``. A number that
-    stands without a ``§`` before it (``18-9``, ``kap. 6``) is not read: it could be anything.
-    """
-    text = _NOT_A_SECTION_RE.sub(" ", reference or "")
-    found: list[str] = []
-    for chunk in text.split("§")[1:]:
-        first = _FIRST_RE.match(chunk)
-        if not first:
-            continue
-        numbers, at = [first.group(1)], first.end()
-        while True:
-            more = _NEXT_RE.match(chunk, at)
-            if not more:
-                break
-            numbers.append(more.group(1))
-            at = more.end()
-        found += [n for n in numbers if n not in found]
-    return found
+    return read_reference(reference)["sections"]
 
 
 def link_id(form_id: str, target_url: str | None, reference: str | None) -> str:
@@ -94,27 +125,28 @@ def build_form(item: dict[str, Any], retrieved_at: str, licence: str) -> tuple[d
     def add(kind: str, stated: dict[str, Any], parent: str | None) -> None:
         reference = _text(stated.get("henvisning"))
         code = _text(stated.get("dato"))
-        url_in_reference = _URL_IN_REFERENCE_RE.search(reference or "")
+        written_out = [a.rstrip(".,;)") for a in _URL_IN_REFERENCE_RE.findall(reference or "")]
         base = lovdata_url(code)
-        # An address the source wrote out is used as it is. Otherwise the address is built from the date code,
-        # with one link per section the reference states.
-        numbers = sections_in(reference) if base and not url_in_reference else []
-        targets = [url_in_reference.group(0).rstrip(".,;")] if url_in_reference else \
-            [f"{base}/§{n}" for n in numbers] if numbers else [base]
+        read = read_reference(reference) if base and not written_out else {"sections": [], "spans": []}
+        # An address the source wrote out is used as it is, one link per address. Otherwise the address is built
+        # from the date code, with one link per section the reference states.
+        targets = written_out or ([f"{base}/§{n}" for n in read["sections"]] if read["sections"] else [base])
         for target in targets:
             identity = link_id(form_id, target, f"{kind}|{code}|{reference}")
             if any(l["id"] == identity for l in links):
                 continue
             links.append({
                 "type": "service_legal_link", "id": identity, "service_id": form_id, "service_uri": page,
-                "target_url": target, "target_kind_as_stated": kind, "asserted_by": "source",
-                "predicate": PREDICATE, "pattern": "address_in_reference" if url_in_reference else "date_code_and_reference" if base else "no_readable_target",
+                "target_url": target, "target_url_built_by": None if written_out else "connector" if base else None,
+                "target_kind_as_stated": kind, "asserted_by": "source", "predicate": PREDICATE,
+                "pattern": "address_in_reference" if written_out else "date_code_and_reference" if base else "no_readable_target",
                 "title_as_written": _text(stated.get("tittel")), "date_code_as_written": code,
                 "reference_as_written": reference, "under_law_date_code": parent,
-                "sections_read_from_reference": numbers,
-                # "§§ 32-41" can be one section or a span of sections; it is kept as written and looked up as one
-                "reference_may_be_a_span": bool(reference) and "§§" in reference and len(numbers) == 1 and numbers[0].count("-") == 1,
-                "reference_without_a_section_sign": bool(reference) and "§" not in reference and not url_in_reference,
+                "sections_read_from_reference": read["sections"], "spans_as_written": read["spans"],
+                # A span is not expanded. "§§ 32-41" can be one section or a span; it is looked up as one section.
+                "reference_may_be_a_span": bool(read["spans"]) or (
+                    bool(reference) and "§§" in reference and len(read["sections"]) == 1 and read["sections"][0].count("-") == 1),
+                "reference_without_a_section_sign": bool(reference) and "§" not in reference and not written_out,
                 "provenance": provenance})
 
     for law in item.get("lovhjemler") or []:

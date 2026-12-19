@@ -44,7 +44,7 @@ ogl-public-services fdk --out OUT
 python core/ontology/lab/run_asserted.py OUT/fdk_legal_links.jsonl gjeldende-lover.tar.bz2 OUT
 ```
 
-**A second source of stated links (issue #87).** The same resolver reads the links of the `oppgaveregisteret` connector: 908 reporting forms with 2,199 stated links, of which 812 land on a section in the law graph (19 December 2026). See `core/connectors/oppgaveregisteret/README.md`. These are forms that businesses send to the state, not services people receive.
+**A second source of stated links (issue #87).** The same resolver reads the links of the `oppgaveregisteret` connector: 908 reporting forms with 2,202 stated links, of which 812 land on a section in the law graph (19 December 2026). See `core/connectors/oppgaveregisteret/README.md`. These are forms that businesses send to the state, not services people receive.
 
 ### Laws, regulations and services joined (issue #23, second step)
 

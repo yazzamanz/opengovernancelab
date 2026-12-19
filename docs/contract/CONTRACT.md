@@ -228,10 +228,11 @@ Cross-layer types. Five are emitted, by `ogl_ontology.links`, `ogl_ontology.grou
 **Forms in Oppgaveregisteret (issue #87).** What `python -m oppgaveregisteret forms` emits.
 
 - **`reporting_form`**: `id` (`service:brreg:{guid}`, the id the catalogue's eight Brønnøysund forms already have), `identifier`, `uri`, `title`, `form_number`, `status_as_written`, `approved_as_written`, `owner` (`id`, `id_scheme`, `name`), `purpose`, `purpose_categories`, `reporting_forms`, `target_group` (`units_stated`, `industry_codes`, `organisation_forms`, `only_with_employees`), `web_addresses`, `legal_link_count`, `provenance`.
-- **`service_legal_link`**, with the fields the resolver reads (`id`, `service_id`, `service_uri`, `target_url`, `predicate`, `pattern`, `provenance`) and what the source wrote: `target_kind_as_stated` (`law`, `regulation`), `title_as_written`, `date_code_as_written`, `reference_as_written`, `under_law_date_code` (for a regulation), `sections_read_from_reference`, `reference_without_a_section_sign`, `reference_may_be_a_span`.
-- **`target_url` is built from the register's date code**, with one link per section number read after a `§` sign in the reference. An address the source wrote out is used unchanged (`pattern: address_in_reference`). A date code that cannot be read gives `target_url: null`.
+- **`service_legal_link`**, with the fields the resolver reads (`id`, `service_id`, `service_uri`, `target_url`, `predicate`, `pattern`, `provenance`) and what the source wrote: `target_kind_as_stated` (`law`, `regulation`), `title_as_written`, `date_code_as_written`, `reference_as_written`, `under_law_date_code` (for a regulation), `target_url_built_by`, `sections_read_from_reference`, `spans_as_written`, `reference_without_a_section_sign`, `reference_may_be_a_span`.
+- **For this source `target_url` is built by the connector, and the link says so** (`target_url_built_by: connector`). Elsewhere in this contract `target_url` is the URL the source states, unchanged; the register states a date code and a reference, not a URL. The address is built in the short form the register itself writes when it gives one, `https://lovdata.no/lov/{date}-{number}` or `https://lovdata.no/forskrift/{date}-{number}`, with `/§{section}` for each section number read after a `§` sign in the reference. Nothing is added that the source did not give: no folder of Lovdata's site, and no section the reference does not state. An address the source wrote out is used unchanged, one link per address (`pattern: address_in_reference`, `target_url_built_by: null`). A date code that cannot be read gives `target_url: null`.
+- **A span of sections is kept as written and not expanded** (`spans_as_written`, `reference_may_be_a_span`). The link points to the law. A section of another document named later in the reference is not read.
 - **A number without a `§` sign before it is not a section.** The link then points to the law.
-- **Scope.** Reporting duties of businesses to the state. These records are not the services people receive and must not be presented as such.
+- **Scope.** Reporting duties of businesses to the state. These records are not the services people receive and must not be presented as such. Their ids start with `service:`; a count of services must leave them out or name them.
 - **A form that is also in the catalogue has links from both sources.** Both are kept; the ids differ.
 - **Hard checks:** the count equals what the source states, every form has an id, a name and an owner, and no id is used twice.
 
@@ -250,6 +251,7 @@ Cross-layer types. Five are emitted, by `ogl_ontology.links`, `ogl_ontology.grou
 | `section_number`, `section_raw` | the section number in the law graph's compact form, and the text after `§` as written |
 | `resolution_notes` | why a link stopped short: `bare_section_sign_in_source`, `section_not_found_in_law_graph`, `section_number_ambiguous_in_law_graph`, `law_not_in_current_pack`, and others |
 | `source_link_id`, `source_pattern`, `source_predicate`, `provenance` | copied from the `service_legal_link` |
+| `reference_as_written`, `reference_may_be_a_span` | copied from the `service_legal_link` when the source has them (Oppgaveregisteret, issue #87); null otherwise. A link whose reference may be a span of sections must not be presented as covering one section only |
 
 A section id in `to` is looked up in the law graph by law and section number. It is never built from the number.
 
