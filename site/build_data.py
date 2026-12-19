@@ -1,0 +1,136 @@
+"""Build ``site/data/impact.json``: the real figures the page in ``site/`` shows.
+
+    python site/build_data.py --regulations REG_DIR --service-links OUT/service_law_links_asserted.jsonl \
+        --group-links SSB/group_links.jsonl --profiles SSB/kommune_user_groups.jsonl \
+        --laws-pack gjeldende-lover.tar.bz2 --services OUT/fdk_services.jsonl
+
+Nothing is typed in by hand: every number comes from the files named on the
+command line, and the file records which inputs it was built from.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import tarfile
+from datetime import datetime, timezone
+from pathlib import Path
+
+from law_graph_agent.parser import parse_law_html
+from ogl_ontology.groups import MAIN_ALTERNATIVE
+from ogl_ontology.ids import lov_id_from_any
+from ogl_ontology.impact import impact
+from ogl_ontology.links import BasedOnIndex, PackSectionIndex
+
+
+def _jsonl(path: Path) -> list[dict]:
+    return [json.loads(line) for line in path.read_text("utf-8").splitlines() if line.strip()]
+
+
+def _sha(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def law_titles(pack: Path, law_ids: set[str]) -> dict[str, dict[str, str | None]]:
+    """Title and short title of each law, read from the law's own header in the pack."""
+    index = PackSectionIndex(pack)
+    out = {}
+    with tarfile.open(pack) as archive:
+        for law_id in sorted(law_ids):
+            member = index._member_for(lov_id_from_any(law_id))
+            graph = parse_law_html(archive.extractfile(member).read().decode("utf-8", "replace"), source=member)
+            node = next(n for n in graph["nodes"] if n["type"] == "law")
+            out[law_id] = {"title": node.get("title"), "short_title": node.get("short_title")}
+    return out
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    for name in ("regulations", "service-links", "group-links", "profiles", "laws-pack", "services"):
+        parser.add_argument(f"--{name}", type=Path, required=True)
+    parser.add_argument("--out", type=Path, default=Path(__file__).parent / "data" / "impact.json")
+    args = parser.parse_args()
+
+    group_links = _jsonl(args.group_links)
+    profiles = _jsonl(args.profiles)
+    regulations = _jsonl(args.regulations / "regulations.jsonl")
+    services = _jsonl(args.services)
+    service_links = _jsonl(args.service_links)
+    shared = dict(
+        based_on=BasedOnIndex(_jsonl(args.regulations / "based_on.jsonl")),
+        regulations={r["id"]: r for r in regulations},
+        service_links=service_links,
+        group_links=group_links,
+        profiles=profiles,
+        section_index=PackSectionIndex(args.laws_pack),
+    )
+    titles = law_titles(args.laws_pack, {l["legal_basis"]["document"] for l in group_links})
+
+    queries = []
+    for ref in sorted({l["legal_basis"]["ref"] for l in group_links}):
+        record = impact(ref, **shared)
+        record.pop("kommuner")
+        record["law"] = titles[record["query"]["document"]]
+        queries.append(record)
+
+    wanted = {g for q in queries for g in q["groups"]}
+    labels: dict[str, dict[str, str]] = {"groups": {}, "measures": {}}
+    kommuner = []
+    for profile in profiles:
+        groups = {}
+        for group in profile["groups"]:
+            if group["group_id"] not in wanted:
+                continue
+            labels["groups"][group["group_id"]] = group["label"]
+            measures = {}
+            for area in group["service_areas"]:
+                for m in area.get("measures", []):
+                    labels["measures"][m["measure_id"]] = m["label"]
+                    measures[m["measure_id"]] = {
+                        "area": area["service_area"], "year": m["year"], "users": m["users"], "marks": m["marks"],
+                        "per_100": m["per_100_residents"], "estimate": (m["estimate"] or {}).get("users"),
+                    }
+            groups[group["group_id"]] = {
+                "registered": group["registered"],
+                "projected": group["projected"].get(MAIN_ALTERNATIVE, {}),
+                "measures": measures,
+            }
+        kommuner.append({"code": profile["region_code"], "name": profile["region_name"],
+                         "region_id": profile["region_id"], "groups": groups})
+
+    manifest = json.loads((args.regulations / "manifest.json").read_text("utf-8"))
+    data = {
+        "built_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "registered_year": profiles[0]["registered_year"],
+        "counts": {
+            "regulations": len(regulations),
+            "catalogue_services": len(services),
+            "catalogue_services_with_stated_legal_basis": len({l["from"] for l in service_links}),
+            "kommuner": len(profiles),
+            "service_areas": len({l["from"] for l in group_links}),
+            "group_links": len(group_links),
+        },
+        "inputs": {
+            "laws_pack_sha256": _sha(args.laws_pack),
+            "regulations_pack_sha256": manifest.get("regulations_pack_sha256"),
+            "regulations_licence": manifest.get("license"),
+            "profiles_sha256": _sha(args.profiles),
+            "group_links_sha256": _sha(args.group_links),
+            "service_links_sha256": _sha(args.service_links),
+            "ssb_tables": sorted({t for p in profiles for t in p["sources"]}
+                                 | {m["table"] for p in profiles for g in p["groups"] for a in g["service_areas"]
+                                    for m in a.get("measures", [])}),
+        },
+        "labels": labels,
+        "queries": queries,
+        "kommuner": kommuner,
+    }
+    args.out.write_text(json.dumps(data, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n", "utf-8")
+    print(json.dumps({"out": str(args.out), "bytes": args.out.stat().st_size, "queries": len(queries),
+                      "kommuner": len(kommuner), **data["counts"]}, ensure_ascii=False, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
