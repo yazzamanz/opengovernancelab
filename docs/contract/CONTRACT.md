@@ -5,7 +5,7 @@ date: "2026-12-18"
 status: proposed
 source: "Issue #3 draft v0.1, reconciled on 18 Dec 2026 with main law_graph_agent and merged PR #21; sections 1-4 brought in line with main ea946c3 (PRs #32, #34, #35) in PR #38; SSB population, user groups and `GJELDER_GRUPPE` added for issue #41; KOSTRA service users for issue #43"
 related:
-  issues: [3, 10, 12, 13, 18, 41, 43, 51, 53, 56, 58, 59, 60, 61, 62, 63, 64, 70, 71, 72, 73, 74]
+  issues: [3, 10, 12, 13, 18, 41, 43, 51, 53, 56, 58, 59, 60, 61, 62, 63, 64, 70, 71, 72, 73, 74, 75]
   prs: [21, 22, 26, 32, 34, 35, 38, 42, 44, 45, 49, 50, 52]
 sources:
   - id: issue-3
@@ -117,7 +117,7 @@ Checked on 18 December 2026 against:
 | `data/derived/ssb/` | `python -m ssb_pxweb population --out …` writes `ssb_population_by_age.jsonl` (about 14 MB, not committed) and `ssb_population.manifest.json`; `python -m ssb_pxweb service-users --out …` writes `ssb_service_users.jsonl` (about 5 MB, not committed) and `ssb_service_users.manifest.json`. `python -m ssb_pxweb accounts --out …` writes `ssb_kommune_accounts.jsonl` (about 45 MB, not committed) and `ssb_kommune_accounts.manifest.json`. The lab scripts write `kommune_service_costs.jsonl`, `group_links.jsonl` and `kommune_user_groups.jsonl` to a folder the caller names. Nothing is committed yet. | Added for issue #41 |
 | `data/derived/stortinget/` | `python -m stortinget session 2026-2027 --out …` writes `stortinget_cases_{session}.jsonl`, `stortinget_decisions_{session}.jsonl` and `stortinget_{session}.manifest.json`. The lab script writes `storting_tracker.json` to a folder the caller names. `python -m stortinget law-cases 2025-2026 --out …` writes `stortinget_law_cases_{session}.jsonl`, `stortinget_publications_{session}.jsonl` and `stortinget_law_cases_{session}.manifest.json` (issue #71), and `run_law_chain.py` writes `law_chain.json`. `python -m stortinget hearings 2025-2026 --out …` writes `stortinget_hearings_{session}.jsonl`, `stortinget_hearing_cases_{session}.jsonl` and `stortinget_hearings_{session}.manifest.json` (issue #74). Nothing is committed. | Added for issue #53 |
 | `data/derived/lovtidend/` | `python -m lovtidend origin --pack … --out …` writes `law_origin.jsonl` (about 6 MB), `law_decision_links.jsonl` (about 3 MB) and `law_origin.manifest.json`. `python -m lovtidend changes --pack … --out …` writes `law_changes.jsonl` (about 5 MB) and `law_changes.manifest.json` (issue #72). Nothing is committed. | Added for issue #70 |
-| `data/derived/regjeringen/` | `python -m regjeringen requests 2026-2027 --out …` writes `government_follow_up_{session}.jsonl` (about 2 MB) and `government_follow_up_{session}.manifest.json`. `python -m regjeringen consultations --out …` writes `consultations.jsonl` (about 6 MB), `consultations_summary.json` and `consultations.manifest.json` (issue #73). Nothing is committed. | Added for issue #56 |
+| `data/derived/regjeringen/` | `python -m regjeringen requests 2026-2027 --out …` writes `government_follow_up_{session}.jsonl` (about 2 MB) and `government_follow_up_{session}.manifest.json`. `python -m regjeringen consultations --out …` writes `consultations.jsonl` (about 6 MB), `consultations_summary.json` and `consultations.manifest.json` (issue #73). `python -m regjeringen consultation-pages --index … --cache … --out …` writes `consultation_pages.jsonl` and `consultation_pages.manifest.json` (issue #75). Nothing is committed. | Added for issue #56 |
 | `data/derived/lovtidend/` | `python -m lovtidend origin --pack … --out …` writes `law_origin.jsonl` (about 6 MB), `law_decision_links.jsonl` (about 3 MB) and `law_origin.manifest.json`. Nothing is committed. | Added for issue #70 |
 | `data/derived/budget_state/` | `python -m dfo_statsregnskap appropriations --out …` writes `state_budget_lines.jsonl` (about 28 MB, not committed) and `state_budget.manifest.json`. The lab script writes `state_budget_view_{year}.json` to a folder the caller names. Nothing is committed. | Added for issue #10 |
 | `docs/contract/` | This file. Issues stay on GitHub. | On main |
@@ -412,6 +412,16 @@ A section id in `to` is looked up in the law graph by law and section number. It
 - **`status_as_written`** is the source's label, kept by hand. The manifest counts the consultations sent three or more years ago that are not marked finished.
 - **Hard checks.** The header must be the seven known fields; a row that is not seven fields, or whose address has no page id on www.regjeringen.no, or an id twice, fails the run.
 - **Not covered.** Directorates and other agencies, consultations before 2009, and matters never sent on consultation.
+
+**Consultation pages (issue #75).** What `python -m regjeringen consultation-pages` emits: one record (`type: consultation_page`) per consultation page read, with the consultation's id.
+
+- **Fields.** `id`, `type`, `page_id`, `url`, `title`, `ministry_on_the_page`, `date_on_the_page`, `subjects`, `status_box_as_written`, `case_reference_as_written`, `ministry_case` (`ministry`, `number`), `sections`, `result_links`, `paper_links`, `invited_lines`, `has_a_list_of_responses`, `responses`, `provenance`.
+- **Only two shapes of address are requested:** the consultation page, and its list of responses (`?showSvar=true`, with `&page=N`). `regjeringen.pages.allowed` refuses every other address before it is sent, the address of a single response (`?uid=`) among them. Requests come one at a time with a pause, from a cache on a rerun, with a wait on 429 and a stop at a challenge page. The manifest lists every address requested.
+- **`ministry_case`** keeps the case number with the ministry. The number alone is not a key.
+- **`result_links`** are the links the ministry puts under "Høringsresultat" on the page (`href`, `text`). They are what step 7 of the law chain reads as stated links.
+- **`responses`.** `responses_counted`, `responses_stated_by_the_page`, `counted_equals_stated`, `responses_by_sender_category`, `list_pages_read`. The categories are the source's own words. A category is a count of responses, not of organisations, and the list is not claimed to be complete.
+- **No name of a sender, no address of a response and no text of a response is kept,** in any record, manifest or log, or in a test fixture. The bodies invited to answer are counted (`invited_lines`), not listed. The cache of fetched pages holds what the site served and stays outside the repository.
+- **A page with a layout the reader does not know** is listed in the manifest and nothing is read from it; that fails the run. So does a stop at a challenge page.
 
 **`storting_tracker` (issue #53).** What `ogl_ontology.storting` returns for the cases and decisions it is given. It is written only when the caller asks for a file.
 
