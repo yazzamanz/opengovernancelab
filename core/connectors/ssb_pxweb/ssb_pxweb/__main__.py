@@ -3,10 +3,12 @@
     python -m ssb_pxweb population --out data/derived/ssb
     python -m ssb_pxweb service-users --out data/derived/ssb
     python -m ssb_pxweb accounts --out data/derived/ssb
+    python -m ssb_pxweb tables --out data/derived/ssb [--variables 14746,11642]
 
 ``population`` writes ``ssb_population_by_age.jsonl`` and ``ssb_population.manifest.json``.
 ``service-users`` writes ``ssb_service_users.jsonl`` and ``ssb_service_users.manifest.json``.
 ``accounts`` writes ``ssb_kommune_accounts.jsonl`` and ``ssb_kommune_accounts.manifest.json``.
+``tables`` writes ``tables.jsonl``, ``variables.jsonl`` and ``ssb_tables.manifest.json``.
 
 Exit codes: 0 all hard checks pass; 1 a hard check failed (files are still
 written, with ``ok: false``); 2 a source could not be read (nothing is written).
@@ -23,7 +25,7 @@ from pathlib import Path
 
 from public_services.http import SourceError, get_json
 
-from . import __version__, accounts, klass, population, users
+from . import __version__, accounts, catalogue, klass, population, users
 
 STAMP_FORMAT = "%Y-%m-%dT%H:%M:%SZ"
 RECORDS_FILE = "ssb_population_by_age.jsonl"
@@ -126,6 +128,48 @@ def _run_tables(out: Path, on: str, tables, records_file: str, manifest_file: st
     return manifest
 
 
+TABLES_FILE, VARIABLES_FILE, TABLES_MANIFEST = "tables.jsonl", "variables.jsonl", "ssb_tables.manifest.json"
+
+
+def run_tables(out: Path, with_variables: list[str], retrieved_at: str | None = None, get=get_json) -> dict:
+    """SSB's list of tables, and the variables and value codes of the tables named."""
+    retrieved_at = retrieved_at or datetime.now(timezone.utc).strftime(STAMP_FORMAT)
+    tables, facts = catalogue.tables(get)
+    known = {t["table"] for t in tables}
+    variables = [v for table in with_variables for v in catalogue.variables(table, get)]
+    failures = []
+    if not tables:
+        failures.append("no_tables")
+    if len(tables) != facts["tables_stated_by_the_source"] or facts["rows_without_an_id"]:
+        failures.append("count_differs_from_what_the_source_states")
+    if len(known) != len(tables):
+        failures.append("duplicate_ids")
+    if any(table not in known for table in with_variables):
+        failures.append("named_table_not_in_the_list")
+    provenance = {"source": "ssb", "licence": population.LICENCE["claimed"], "licence_verified": population.LICENCE["verified"],
+                  "attribution": population.LICENCE["attribution"], "retrieved_at": retrieved_at}
+    outputs = {}
+    out.mkdir(parents=True, exist_ok=True)
+    for name, records in ((TABLES_FILE, tables), (VARIABLES_FILE, variables)):
+        body = "".join(json.dumps({**r, "provenance": provenance}, ensure_ascii=False, sort_keys=True) + "\n" for r in records).encode()
+        (out / name).write_bytes(body)
+        outputs[name] = {"sha256": hashlib.sha256(body).hexdigest(), "bytes": len(body), "records": len(records)}
+    subjects: dict[str, int] = {}
+    for table in tables:
+        for label in {path[0]["label"] for path in table["paths"] if path}:
+            subjects[label] = subjects.get(label, 0) + 1
+    manifest = {
+        "connector": "ssb_pxweb", "connector_version": __version__, "retrieved_at": retrieved_at, "tables": len(tables), **facts,
+        "tables_by_top_subject": dict(sorted(subjects.items())),
+        "tables_with_variables_read": {table: {v["variable"]: v["values"] for v in variables if v["table"] == table} for table in with_variables},
+        "tables_named_and_not_in_the_list": sorted(set(with_variables) - known),
+        "variables_note": "Value codes are read only for the tables named with --variables.",
+        "licence": population.LICENCE, "outputs": outputs, "failures": failures, "ok": not failures,
+    }
+    (out / TABLES_MANIFEST).write_text(json.dumps(manifest, ensure_ascii=False, indent=2, sort_keys=True) + "\n")
+    return manifest
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="ssb_pxweb", description=__doc__.split("\n\n")[0])
     commands = parser.add_subparsers(dest="command", required=True)
@@ -144,9 +188,15 @@ def main(argv: list[str] | None = None) -> int:
     acc.add_argument("--out", type=Path, required=True)
     acc.add_argument("--date", type=_day, default=f"{date.today().year}-01-01", help="kommune set (default: 1 January this year)")
     acc.add_argument("--retrieved-at", type=_stamp)
+    cat = commands.add_parser("tables", help="SSB's list of tables, and the variables of the tables named")
+    cat.add_argument("--out", type=Path, required=True)
+    cat.add_argument("--variables", default=",".join(catalogue.DEFAULT_TABLES), help="tables whose variables and value codes are read (default: %(default)s)")
+    cat.add_argument("--retrieved-at", type=_stamp)
     args = parser.parse_args(argv)
     try:
-        if args.command == "service-users":
+        if args.command == "tables":
+            manifest = run_tables(args.out, [t for t in args.variables.split(",") if t], args.retrieved_at)
+        elif args.command == "service-users":
             manifest = run_service_users(args.out, args.date, args.retrieved_at)
         elif args.command == "accounts":
             manifest = run_accounts(args.out, args.date, args.retrieved_at)

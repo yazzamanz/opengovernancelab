@@ -332,6 +332,32 @@ The builder session wrote the method. The QA session read the same 170 sections 
 
 **Two known faults, left in.** The reader sees "rett og plikt til" only after "har" and so misses 13 sections. It reads "har … krav til" as a right in 4 records. Mending either changes the reader, and a changed reader needs a new draw.
 
+## `services/` (issue #94)
+
+The first draft of the list the value cases need: the services a kommune or fylkeskommune gives people, each with the sections of law that create it, the KOSTRA functions its costs are booked under, and a reason in words.
+
+```
+python -m ogl_ontology.services GRAPH.json --out /tmp/svc
+```
+
+**Every entry is a proposal.** The owner asked the builder to draft and propose with a rationale. The 49 entries in `services/data/service_types.json` are `unreviewed`. The owner has said the field is not theirs to judge, and that the release will have a screen for the review. So a person who knows the field, named by the owner, accepts or rejects each entry; the decision goes in `service_type_reviews.json` with who decided, and only then may an entry be shown or have figures joined to it. Who that person is has not been decided. The command writes `service_types_review.md`, the same proposals as a page to read.
+
+**What is typed and what is worked out.** An editor typed the name, who gets the service, which sections it rests on and what each does (gives the right, puts the duty, places the responsibility), the KOSTRA functions and the reason. Code works out whether each section is in force in the law graph and which of the two readers in `duties/` marks it.
+
+| On 19 December 2026 | |
+|---|---|
+| Proposed service types | 49 (35 kommune, 6 fylkeskommune, 8 both) |
+| Sections they rest on, all found in force | 86 |
+| Sections the duty reader marks / the rights reader marks | 53 / 48 |
+| Sections neither reader marks | 5 |
+| Services no reader would have led to | 2: folkebibliotek ("skal alle kommuner ha") and midlertidig botilbud ("er forpliktet til") |
+| With KOSTRA functions / matching a hand-written service area | 45 / 8 |
+| With an open point for the reviewer | 19 |
+
+**What it shows about the readers.** Most services rest on two sections that do different things: one gives the right and names nobody, another says the kommune must meet it. Grunnskoleopplæring is opplæringslova § 2-1 and § 28-1. So the open question from the rights test, whether a section that says who must meet a right itself gives one, has a practical answer for an editor: such a section is half of a service, and the entry needs both halves.
+
+**What it does not cover.** A role is enough for who decided; the file is public, and a reviewer's name is written only when that person has agreed. Seventeen laws where the queue is densest have been gone through, and a law gone through is not covered in full: the editor has not checked that every service of each law has an entry (svangerskaps- og barselomsorg and medisinsk nødmeldetjeneste in helse- og omsorgstjenesteloven § 3-2 have none); plan- og bygningsloven, kommuneloven, folkehelseloven and the rest have not. Grants to private barnehager, case handling and the kommune's own running are left out on purpose. The KOSTRA functions outside the seven older service areas are the builder's reading of the function names. No lawyer has read the list.
+
 ## `storting/` (issues #53 and #56)
 
 `ogl_ontology.storting` sets the cases and decisions from the `stortinget` connector against the law graph and the state budget.
