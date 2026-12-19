@@ -46,7 +46,24 @@ A form record (`type: reporting_form`) has the id `service:brreg:{guid}`, the id
 | Forms with at least one link to a current law or section | 796 |
 | Distinct laws and sections reached | 117 laws, 295 sections |
 
-The regulation links are not checked against the regulations pack; the resolver marks them `unverified`, as it does for every regulation.
+The table above is from the run without the regulations pack. With it (issue #89, 19 December 2026):
+
+| Regulation links | Count |
+|---|---|
+| To a document in the pack of central regulations | 743 of 893 (715 central regulations, 28 delegations of authority), 242 documents |
+| To a regulation that is not in that pack | 150, to 71 regulations. Not called repealed: local regulations and others were never in the pack |
+| Stating a section | 529 |
+| Resolved to a section in the regulation | 449, on 308 sections, from 261 forms |
+| Stating a number that is a heading over a group of sections | 5: §§ 7-3, 7-6, 7-10 and 8-4 of skatteforvaltningsforskriften. "§ 7-6" stands over §§ 7-6-1 to 7-6-7. The link names the group and lands on no single section |
+| Stating a section the regulation does not have | 7 |
+| A number alone after a double section sign, not looked up | 9 ("§§ 15-19", "§§ 95-97" and the like: a section or a span, the text does not say) |
+| Section not looked up, regulation not in the pack | 59 |
+| Title the form writes and the regulation its code names share no word | 8 links, 6 pairs. Two are spellings ("Fôrvareforskriften", "Ekslplosivforskriften"); the mark does not tell those apart |
+| Code says law, and a regulation in the pack has the number | 3 codes: `LOV-2007-06-29-876`, `LOV-2010-04-29-611`, `LOV-2020-12-17-2950`. Marked, not corrected |
+
+With both packs, 1,261 of the 2,202 links land on a section and 1,879 on a document in a pack. Seven law links that wrote a number alone after a double section sign are no longer looked up either; none of them had landed on a section, so the law figures above stand.
+
+The first run of this check gave 401 regulation sections. The law graph's parser then cut three-part section numbers to two ("§ 7-5-10" became 7-5; issue #100), so 45 links were not found and 8 came out ambiguous. With the parser mended, those 45 are found and nothing is ambiguous.
 
 ## Limits
 

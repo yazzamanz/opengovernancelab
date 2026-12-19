@@ -36,13 +36,19 @@ The resolver reads the pinned current-laws file that ships with the public-servi
 
 - A section target is looked up in the law graph by law and section number. The id is never built from the number.
 - A law that is not in the current-laws pack is kept with `target_status: not_in_current_pack`. It is not called repealed.
-- A regulation target gets its `forskrift:` id and `target_status: unverified`; the regulation pack is not wired in yet.
+- A regulation target gets its `forskrift:` id. When the run is given the pack of central regulations (issue #89), the regulation is looked up there: `current` with its folder (`sf`, `del`, `ins`, `stv`) and its section where the source states one, or `not_in_current_pack`. A regulation that is not in that pack is not called repealed; local regulations were never in it. Without the pack a regulation is `unverified`, as before.
+- A number written alone after a double section sign ("§§ 15-19") can be section 15-19 or sections 15 to 19. It is not looked up, for laws and regulations alike, and the link stays on the document with the note `section_not_looked_up_number_may_be_a_span`. When more follows ("§§ 12-1 flg", "§§ 11-2 til 11-5"), the number is the first of several and is looked up.
+- A code is never corrected. Where the source's code says law, no current law has the number, and a regulation in the pack has it, the link is marked and still points where the code points.
 - `resolution_notes` says why a link stopped short (bare `§`, section not found, ambiguous number, target not a Lovdata document).
 
 ```bash
 ogl-public-services fdk --out OUT
-python core/ontology/lab/run_asserted.py OUT/fdk_legal_links.jsonl gjeldende-lover.tar.bz2 OUT
+python core/ontology/lab/run_asserted.py OUT/fdk_legal_links.jsonl gjeldende-lover.tar.bz2 OUT gjeldende-sentrale-forskrifter.tar.bz2
 ```
+
+The last argument is optional.
+
+**Regulations checked (issue #89).** Of the 893 links Oppgaveregisteret states to regulations, 743 are to a document in the pack of central regulations (715 under `sf`, 28 under `del`) and 150 are to 71 regulations that are not in it. Of 529 that state a section, 449 land on a section in the regulation; 5 state a number that is a heading over a group of sections ("§ 7-6" in skatteforvaltningsforskriften stands over §§ 7-6-1 to 7-6-7) and land on no single section; 7 state a section the regulation does not have; 9 write a number alone after a double section sign ("§§ 15-19"), which may be a span and is not looked up; and 59 were not looked up because the regulation is not in the pack. Three codes that say law carry a number a regulation has.
 
 **A second source of stated links (issue #87).** The same resolver reads the links of the `oppgaveregisteret` connector: 908 reporting forms with 2,202 stated links, of which 812 land on a section in the law graph (19 December 2026). See `core/connectors/oppgaveregisteret/README.md`. These are forms that businesses send to the state, not services people receive.
 

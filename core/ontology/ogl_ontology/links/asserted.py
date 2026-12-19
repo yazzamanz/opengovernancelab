@@ -11,6 +11,13 @@ This step resolves and nothing else:
   never built from the number;
 * a target that is not in the current-laws pack is kept and marked
   ``not_in_current_pack``. It is never called repealed: no source here says so;
+* a regulation is looked up in the pack of central regulations when one is
+  given (issue #89). A regulation that is not there is marked
+  ``not_in_current_pack`` and never called repealed: local regulations and
+  many others were never in that pack;
+* a code the source writes is never corrected. Where a code that says "law"
+  carries a number a regulation in the pack has, the link is marked, and still
+  points where the source's code points;
 * nothing is inferred. Suggested links are a different record and a different
   file (issue #8).
 """
@@ -43,8 +50,13 @@ class PackSectionIndex:
     Each law is parsed on first use. The agent is called, not changed.
     """
 
+    FILE_RE = re.compile(r"(?:^|/)(\w+)/nl-(\d{4})(\d{2})(\d{2})-(\d+)\.xml$")
+
     def __init__(self, laws_pack: Path):
         self.laws_pack = Path(laws_pack)
+        self._folders: dict[str, str] = {}
+        self._raw: dict[str, bytes] = {}
+        self._groups: dict[str, dict[str, list[dict[str, Any]]]] = {}
         self._members: dict[str, str] | None = None
         self._cache: dict[str, dict[str, list[str]] | None] = {}
         self._titles: dict[str, str | None] = {}
@@ -54,21 +66,47 @@ class PackSectionIndex:
             self._members = {}
             with tarfile.open(self.laws_pack) as archive:
                 for member in archive.getmembers():
-                    match = re.search(r"nl-(\d{4})(\d{2})(\d{2})-(\d+)\.xml$", member.name)
+                    match = self.FILE_RE.search(member.name)
                     if member.isfile() and match:
-                        year, month, day, number = match.groups()
+                        folder, year, month, day, number = match.groups()
                         key = f"{year}-{month}-{day}" + (f"-{int(number)}" if int(number) else "")
                         self._members[key] = member.name
+                        self._folders[key] = folder
         return self._members.get(lov_id)
 
     def member(self, lov_id: str) -> str | None:
         """Name of the law's file in the pack, or None when the pack has no such law."""
         return self._member_for(lov_id)
 
+    def preload(self, lov_ids: Iterable[str]) -> None:
+        """Read the files of these documents in one pass over the pack. Opening the pack once per document is slow."""
+        wanted = {member: lov_id for lov_id in set(lov_ids) if lov_id not in self._cache and (member := self._member_for(lov_id))}
+        if not wanted:
+            return
+        with tarfile.open(self.laws_pack) as archive:
+            for member in archive:
+                if member.name in wanted:
+                    self._raw[member.name] = archive.extractfile(member).read()
+
+    def folder(self, lov_id: str) -> str | None:
+        """The folder Lovdata files the document under in the pack (``nl``, ``sf``, ``del``, ``ins``, ``stv``), or None."""
+        return self._folders.get(lov_id) if self._member_for(lov_id) else None
+
     def sections(self, lov_id: str) -> Mapping[str, list[str]] | None:
         if lov_id not in self._cache:
             self._cache[lov_id] = self._load(lov_id)
         return self._cache[lov_id]
+
+    def groups(self, lov_id: str) -> Mapping[str, list[dict[str, Any]]]:
+        """``number -> headings`` that carry a section sign and stand over a group of sections.
+
+        Skatteforvaltningsforskriften has "§ 7-6. Oppdragstakere og arbeidstakere" as a heading over §§ 7-6-1 to
+        7-6-7. There is no section 7-6, and the heading is not one. The headings are read from the pack's own
+        ``data-name`` on the element that holds the group. Each has the pack's anchor, and the law graph's node for
+        it where the graph has one; the graph leaves out a heading that holds only further headings.
+        """
+        self.sections(lov_id)
+        return self._groups.get(lov_id, {})
 
     def title(self, lov_id: str) -> str | None:
         """The law's title and short title as the pack has them, or None when the law is not in the graph."""
@@ -81,18 +119,44 @@ class PackSectionIndex:
         member = self._member_for(lov_id)
         if member is None:
             return None
-        with tarfile.open(self.laws_pack) as archive:
-            html = archive.extractfile(member).read().decode("utf-8", "replace")
-        graph = parse_law_html(html, source=member)
+        raw = self._raw.pop(member, None)
+        if raw is None:
+            with tarfile.open(self.laws_pack) as archive:
+                raw = archive.extractfile(member).read()
+        text = raw.decode("utf-8", "replace")
+        graph = parse_law_html(text, source=member)
         document = next(n for n in graph["nodes"] if n["type"] in ("law", "forskrift"))
         if lov_id_from_any(str(document["id"])) != lov_id:
             return None  # the filename and the header disagree: do not trust the lookup
         self._titles[lov_id] = " ".join(t for t in (document.get("title"), document.get("short_title")) if t) or None
         by_number: dict[str, list[str]] = {}
+        chapters: dict[str, str] = {}
         for node in graph["nodes"]:
             if node["type"] == "section" and node.get("number"):
                 by_number.setdefault(str(node["number"]).lower(), []).append(node["id"])
+            elif node["type"] == "chapter":
+                chapters[str(node["id"]).rsplit(":", 1)[-1]] = node["id"]
+        groups: dict[str, list[dict[str, Any]]] = {}
+        for element in _GROUP_ELEMENT_RE.finditer(text):
+            attributes = element.group(0)
+            name, anchor = _ATTRIBUTE_RE["data-name"].search(attributes), _ATTRIBUTE_RE["id"].search(attributes)
+            if name and anchor:
+                number = re.sub(r"\s+", "", name.group(1).lstrip("§")).lower()
+                groups.setdefault(number, []).append({"anchor": anchor.group(1), "chapter": chapters.get(anchor.group(1))})
+        self._groups[lov_id] = groups
         return by_number
+
+
+# An element that holds a group of sections and is itself named with a section sign:
+# <section class="section" data-name="§7-6" id="kapittel-6-kapittel-4" …>
+_GROUP_ELEMENT_RE = re.compile(r"<section\b[^>]*\bdata-name=\"§[^\"]+\"[^>]*>")
+_ATTRIBUTE_RE = {name: re.compile(rf"\b{name}=\"([^\"]+)\"") for name in ("data-name", "id")}
+
+
+class PackRegulationIndex(PackSectionIndex):
+    """The same for the pack of central regulations, whose files are ``sf-YYYYMMDD-NNNN.xml`` in four folders."""
+
+    FILE_RE = re.compile(r"(?:^|/)(\w+)/sf-(\d{4})(\d{2})(\d{2})-(\d+)\.xml$")
 
 
 _TITLE_WORD_RE = re.compile(r"[a-zæøåéèöäü]{4,}")
@@ -128,8 +192,13 @@ def resolve_asserted_link(
     source_link: Mapping[str, Any],
     index: SectionIndex,
     laws: Mapping[str, str | None] | None = None,
+    regulations: SectionIndex | None = None,
 ) -> dict[str, Any]:
-    """One ``HAR_LOVHJEMMEL`` record for one link the catalogue states."""
+    """One ``HAR_LOVHJEMMEL`` record for one link the catalogue states.
+
+    ``regulations`` is the index of the pack of central regulations. Without it a regulation is ``unverified``,
+    as before.
+    """
     target_url = source_link.get("target_url")
     ref = resolve_legal_ref(target_url or "", laws)
     record: dict[str, Any] = {
@@ -159,6 +228,9 @@ def resolve_asserted_link(
         "title_as_written": source_link.get("title_as_written"),
         "title_of_target": None,
         "title_as_written_names_another_document": None,
+        "target_collection": None,
+        "regulation_with_the_same_number": None,
+        "section_group": None,
         "provenance": source_link.get("provenance"),
     }
     notes: list[str] = record["resolution_notes"]
@@ -167,11 +239,32 @@ def resolve_asserted_link(
         notes.append("target_not_a_lovdata_document")
         return record
     if ref["kind"] == "forskrift":
-        # No regulation lookup is wired in yet: the document id is known, its presence is not.
-        record.update(to=ref["law_graph_id"], target_granularity="forskrift", target_status="unverified")
-        notes.append("regulation_not_checked_against_pack")
+        record.update(to=ref["law_graph_id"], target_granularity="forskrift")
+        if regulations is None:
+            record["target_status"] = "unverified"
+            notes.append("regulation_not_checked_against_pack")
+            if ref["section_number"]:
+                notes.append("regulation_section_not_looked_up")
+            return record
+        if ref["section_raw"] == "":
+            notes.append("bare_section_sign_in_source")
+        elif ref["section_raw"] and not ref["section_number"]:
+            notes.append("section_text_not_a_number")
+        folder = regulations.folder(ref["lov_id"])
+        if folder is None:
+            # Not in the pack of central regulations. Local regulations and many others never were, so this
+            # says nothing about whether the regulation is in force.
+            record["target_status"] = "not_in_current_pack"
+            notes.append("regulation_not_in_central_pack")
+            if ref["section_number"]:
+                notes.append("section_not_looked_up_regulation_not_in_pack")
+            return record
+        record.update(target_status="current", target_collection=folder)
+        _compare_title(record, source_link, regulations.title(ref["lov_id"]), "title_as_written_names_another_regulation")
         if ref["section_number"]:
-            notes.append("regulation_section_not_looked_up")
+            _look_up_section(record, regulations.sections(ref["lov_id"]), ref["section_number"],
+                             missing="regulation_could_not_be_read_from_pack", not_found="section_not_found_in_regulation",
+                             ambiguous="section_number_ambiguous_in_regulation", groups=_groups_of(regulations, ref["lov_id"]))
         return record
 
     record.update(to=ref["law_graph_id"], target_granularity="law")
@@ -184,40 +277,95 @@ def resolve_asserted_link(
         notes.append("law_not_in_current_pack")
         if ref["section_number"]:
             notes.append("section_not_looked_up_law_not_in_pack")
+        if regulations is not None and regulations.folder(ref["lov_id"]):
+            # The source's code says "law", and no current law has this number, but a regulation in the pack has.
+            # The link still points where the code points. Which of the two the source meant is not known.
+            record["regulation_with_the_same_number"] = {
+                "id": f"forskrift:{ref['lov_id']}", "collection": regulations.folder(ref["lov_id"]), "title": regulations.title(ref["lov_id"])}
+            notes.append("code_says_law_and_a_regulation_has_this_number")
         return record
 
     record["target_status"] = "current"
     title = getattr(index, "title", None)
-    if callable(title) and source_link.get("title_as_written"):
-        record["title_of_target"] = title(ref["lov_id"])
-        differs = title_names_another_document(source_link["title_as_written"], record["title_of_target"])
-        record["title_as_written_names_another_document"] = differs
-        if differs:
-            # The source's code and the title it wrote point to different laws. The link follows the code, as
-            # stated, and is not corrected: nothing here says which of the two the source meant.
-            notes.append("title_as_written_names_another_law")
+    if callable(title):
+        _compare_title(record, source_link, title(ref["lov_id"]), "title_as_written_names_another_law")
     if ref["section_number"]:
-        sections = index.sections(ref["lov_id"])
-        found = (sections or {}).get(ref["section_number"].lower(), [])
-        if sections is None:
-            notes.append("law_graph_missing_for_law")
-        elif len(found) == 1:
-            record.update(to=found[0], target_granularity="section")
-        elif not found:
-            notes.append("section_not_found_in_law_graph")
-        else:
-            notes.append("section_number_ambiguous_in_law_graph")
-            record["section_candidates"] = sorted(found)
+        _look_up_section(record, index.sections(ref["lov_id"]), ref["section_number"], missing="law_graph_missing_for_law",
+                         not_found="section_not_found_in_law_graph", ambiguous="section_number_ambiguous_in_law_graph",
+                         groups=_groups_of(index, ref["lov_id"]))
     return record
+
+
+def _groups_of(index: Any, lov_id: str) -> Mapping[str, list[Mapping[str, Any]]]:
+    groups = getattr(index, "groups", None)
+    return groups(lov_id) if callable(groups) else {}
+
+
+def _compare_title(record: dict[str, Any], source_link: Mapping[str, Any], title_of_target: str | None, note: str) -> None:
+    """Set the title fields. The source's code and the title it wrote can point to different documents; the link
+    follows the code, as stated, and is not corrected: nothing here says which of the two the source meant."""
+    if not source_link.get("title_as_written"):
+        return
+    record["title_of_target"] = title_of_target
+    differs = title_names_another_document(source_link["title_as_written"], title_of_target)
+    record["title_as_written_names_another_document"] = differs
+    if differs:
+        record["resolution_notes"].append(note)
+
+
+_TWO_NUMBERS_RE = re.compile(r"^\d+-\d+$")
+
+
+def number_may_be_a_span(record: Mapping[str, Any], number: str) -> bool:
+    """True when the source wrote the number alone after a double section sign, as in "§§ 15-19".
+
+    That can be section 15-19 or sections 15 to 19, and the text does not say which. Such a number is not looked
+    up: where a section 15-19 exists, the link would land on it and could be wrong. When more follows the number
+    ("§§ 12-1 flg", "§§ 11-2 til 11-5", "§§ 3-1, 3-2"), the number is the first of several sections and is
+    looked up.
+    """
+    written = str(record.get("reference_as_written") or "")
+    if not record.get("reference_may_be_a_span") or not _TWO_NUMBERS_RE.match(number):
+        return False
+    first, second = number.split("-")
+    return bool(re.search(rf"§§\s*{first}\s*-\s*{second}(?!\d)(?!\s*(?:-|–|—|,|til\b|t\.o\.m|og\b|flg|ff\b))", written, re.IGNORECASE))
+
+
+def _look_up_section(record: dict[str, Any], sections: Mapping[str, list[str]] | None, number: str, *, missing: str, not_found: str, ambiguous: str,
+                     groups: Mapping[str, list[Mapping[str, Any]]] | None = None) -> None:
+    if number_may_be_a_span(record, number):
+        record["resolution_notes"].append("section_not_looked_up_number_may_be_a_span")
+        return
+    found = (sections or {}).get(number.lower(), [])
+    if sections is None:
+        record["resolution_notes"].append(missing)
+    elif len(found) == 1:
+        record.update(to=found[0], target_granularity="section")
+    elif not found and (groups or {}).get(number.lower()):
+        # The number is a heading over several sections. The link stays on the document: it lands on no single
+        # section, and the group is named so that a reader can show its sections.
+        record["resolution_notes"].append("number_names_a_group_of_sections")
+        record["section_group"] = list(groups[number.lower()])
+    elif not found:
+        record["resolution_notes"].append(not_found)
+    else:
+        record["resolution_notes"].append(ambiguous)
+        record["section_candidates"] = sorted(found)
 
 
 def resolve_asserted_links(
     source_links: Iterable[Mapping[str, Any]],
     index: SectionIndex,
     laws: Mapping[str, str | None] | None = None,
+    regulations: SectionIndex | None = None,
 ) -> list[dict[str, Any]]:
     """Resolve every link, in input order. The output has as many records as the input."""
-    return [resolve_asserted_link(link, index, laws) for link in source_links]
+    source_links = list(source_links)
+    refs = [resolve_legal_ref(link.get("target_url") or "", laws) for link in source_links]
+    for pack, kind in ((index, "lov"), (regulations, "forskrift")):
+        if pack is not None and callable(getattr(pack, "preload", None)):
+            pack.preload(ref["lov_id"] for ref in refs if ref["kind"] == kind and ref["lov_id"])
+    return [resolve_asserted_link(link, index, laws, regulations) for link in source_links]
 
 
 def summarise(records: list[dict[str, Any]]) -> dict[str, Any]:
@@ -241,10 +389,33 @@ def summarise(records: list[dict[str, Any]]) -> dict[str, Any]:
         "target_status": count("target_status"),
         "target_granularity": count("target_granularity"),
         "resolved_to_section_node": sum(1 for r in records if r["target_granularity"] == "section"),
-        "title_as_written_names_another_law": sum(1 for r in records if r.get("title_as_written_names_another_document")),
+        "title_as_written_names_another_law": sum(1 for r in records if "title_as_written_names_another_law" in r["resolution_notes"]),
+        "title_as_written_names_another_regulation": sum(1 for r in records if "title_as_written_names_another_regulation" in r["resolution_notes"]),
+        "regulation_links": _regulation_counts(records),
+        "code_says_law_and_a_regulation_has_this_number": sorted(
+            {r["to_document"] for r in records if r.get("regulation_with_the_same_number")}),
         "titles_compared": sum(1 for r in records if r.get("title_as_written_names_another_document") is not None),
         "resolution_notes": dict(sorted(notes.items())),
         "laws_not_in_current_pack": sorted(
             {r["to_document"] for r in records if r["target_status"] == "not_in_current_pack"}
         ),
+    }
+
+
+def _regulation_counts(records: list[dict[str, Any]]) -> dict[str, Any]:
+    ours = [r for r in records if str(r["to_document"] or "").startswith("forskrift:")]
+    collections: dict[str, int] = {}
+    for record in ours:
+        if record.get("target_collection"):
+            collections[record["target_collection"]] = collections.get(record["target_collection"], 0) + 1
+    with_section = [r for r in ours if r["section_number"]]
+    return {
+        "links": len(ours), "regulations": len({r["to_document"] for r in ours}),
+        "in_the_central_pack": sum(r["target_status"] == "current" for r in ours),
+        "not_in_the_central_pack": sum(r["target_status"] == "not_in_current_pack" for r in ours),
+        "not_checked": sum(r["target_status"] == "unverified" for r in ours),
+        "by_collection": dict(sorted(collections.items())),
+        "with_a_stated_section": len(with_section),
+        "resolved_to_section_node": sum(r["target_granularity"] == "section" for r in with_section),
+        "regulations_not_in_the_central_pack": sorted({r["to_document"] for r in ours if r["target_status"] == "not_in_current_pack"}),
     }

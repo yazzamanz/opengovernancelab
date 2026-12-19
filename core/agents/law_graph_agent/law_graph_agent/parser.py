@@ -43,8 +43,9 @@ SECTION_CORE = (
     rf"(?:"
     # 2 A-1 / 2A-1 / 4A-2 (letter in chapter position)
     rf"\d+\s*[{LETTER}]-\d+(?:[{LETTER}]{{1,2}}{LETTER_BOUND})?"
-    # 3-2a / 5-6 / 17aa (optional 1–2 bound letters after section number)
-    rf"|\d+(?:[{LETTER}]{{1,2}}{LETTER_BOUND})?-\d+(?:[{LETTER}]{{1,2}}{LETTER_BOUND})?"
+    # 3-2a / 5-6 / 17aa (optional 1–2 bound letters after section number), and the three-part
+    # numbers some regulations use: 7-5-10 (issue #100). Each further part is a hyphen and digits.
+    rf"|\d+(?:[{LETTER}]{{1,2}}{LETTER_BOUND})?-\d+(?:[{LETTER}]{{1,2}}{LETTER_BOUND})?(?:-\d+(?:[{LETTER}]{{1,2}}{LETTER_BOUND})?){{0,2}}"
     # 19 / 3a / 17aa
     rf"|\d+(?:[{LETTER}]{{1,2}}{LETTER_BOUND})?"
     rf")"
