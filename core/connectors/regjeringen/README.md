@@ -17,7 +17,7 @@ It writes `government_follow_up_{session}.jsonl` (about 2 MB) and `government_fo
 What the connector reads from a ministry's chapter:
 
 - **The table at the top**: session, request number, keyword, and whether the ministry ends its reporting (`Ja`/`Nei`). This gives `reporting_ends`. The column heading is kept in `status_heading`, because the ministries word it differently (one writes "Følgt opp").
-- **The text about each request**, under a heading such as "Vedtak nr. 81, 5. desember 2025": the request as the report quotes it (`request_text_in_report`) and what the ministry writes (`follow_up_text`). Only the quote that comes first is the request. A quote further down is a committee remark or a proposal the ministry cites, and stays in the ministry's text.
+- **The text about each request**, under a heading such as "Vedtak nr. 81, 5. desember 2025": the request as the report quotes it (`request_text_in_report`) and what the ministry writes (`follow_up_text`). Only the quote that comes first is the request. A quote further down is a committee remark or a proposal the ministry cites, and stays in the ministry's text. One known limit follows from this: where Stortinget's request is an opening, a list and a closing sentence, and the report sets the list as plain text between two quotes, the closing sentence ends up in `follow_up_text` (request 1022 of 2025-2026). The status is not affected.
 
 Row and text are put together by request number inside the chapter. The id is `regjeringen:follow_up:{report session}:{chapter}:{session}:{number}`, with `.{point}` when the row is one point of a request (`35-31` is point 31 of request 35).
 

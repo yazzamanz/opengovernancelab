@@ -169,7 +169,7 @@ fetch('data/impact.json').then(r => { if (!r.ok) throw new Error(r.status); retu
   q.onchange = k.onchange = render;
   render();
   document.getElementById('foot').innerHTML = `Kilder: Statistisk sentralbyrå (tabellene ${d.inputs.ssb_sources.map(s => `<a href="${esc(s.link)}">${esc(s.table.replace('ssb:table:', ''))}</a> hentet ${esc((s.retrieved_at || 'ukjent tid').slice(0, 10))}`).join(', ')}; Klass 131), Lovdata (NLOD 2.0), Felles datakatalog (Digdir).
-    Lovdataene er Lovdatas pakker slik de var ${day(d.inputs.laws_pack_date)} (lover) og ${day(d.inputs.regulations_pack_date)} (forskrifter). Lovdata oppdaterer pakkene hver natt, så endringer etter disse datoene er ikke med.
+    Lovdataene er Lovdatas pakker, sist endret av Lovdata ${day(d.inputs.laws_pack_date)} (lover) og ${day(d.inputs.regulations_pack_date)} (forskrifter). Lovdata oppdaterer pakkene hver natt, så endringer etter disse datoene er ikke med.
     Bygget ${esc(d.built_at)} av <code>site/build_data.py</code>. Koblingene mellom tjenesteområde og målgruppe er kuratert av prosjektet og ikke gjennomgått av fagfolk.
     Kildekode: <a href="https://github.com/yazzamanz/opengovernancelab">github.com/yazzamanz/opengovernancelab</a> (Apache-2.0).`;
 }).catch(e => { document.getElementById('out').innerHTML = `<div class="card">Kunne ikke lese data (${esc(e.message)}).</div>`; });

@@ -1,0 +1,20 @@
+{
+  "what": "Entries of the government's report whose quote of a request differs from Stortinget's text, read by a reviewer and found to be the same request in other words. Such an entry keeps wording 'differs' and gets its status back.",
+  "rule": "An entry is added only after both texts have been read side by side. The key is the id of the report's record, so a later report is not covered.",
+  "reviewed": [
+    {
+      "follow_up": "regjeringen:follow_up:2026-2027:15:2025-2026:58",
+      "finding": "same_request_reworded",
+      "note": "Both ask for a study of a compensation scheme for the CO2 tax for domestic shipping, back to Stortinget by the budget for 2027. The report shortens the wording.",
+      "reviewed_on": "2026-12-19",
+      "reviewed_by": "the builder and QA sessions (AI), on the owner's delegation; not read by a person"
+    },
+    {
+      "follow_up": "regjeringen:follow_up:2026-2027:15:2025-2026:437",
+      "finding": "same_request_reworded",
+      "note": "Both ask the government to make it easier for small and medium-sized businesses to take part in public tenders and to use the room in the rules. The report shortens the wording.",
+      "reviewed_on": "2026-12-19",
+      "reviewed_by": "the builder and QA sessions (AI), on the owner's delegation; not read by a person"
+    }
+  ]
+}
