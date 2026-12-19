@@ -119,6 +119,18 @@ python core/ontology/lab/run_state_budget.py --lines /tmp/budget/state_budget_li
 - A benefit per resident is the appropriation divided by all residents in the group, not what a recipient gets.
 - Eleven links cover about a quarter of adopted expenditure. Tax deductions and the state accounts are not in.
 
+### Transfers to kommuner, post by post (issue #14, first part)
+
+`budget/transfers.py` lists every post 60 to 69 of the state budget for one year. Each is a transfer out (an expenditure post) or a payment in (an income post), by the side of the budget it stands on. It also says which level the post's own names mention, and which hand-written links cover it.
+
+```bash
+python core/ontology/lab/run_state_transfers.py --lines DFO/state_budget_lines.jsonl --year 2026 --out OUT
+```
+
+For 2026: 98 transfers out with 363.3 billion kroner adopted, and 3 payments in. Thirteen posts carry 73 % of the money and have a hand-written link, nearly all of it the general grant. The other 85 posts, 97 billion kroner, have none. The names say which level the money goes to for 37 posts and not for 61.
+
+What a post pays for, as a service or a KOSTRA function, is not worked out. The names do not say it, and nothing is guessed. That mapping needs a person who reads the budget proposition.
+
 ## `impact/` (issue #18, without cost)
 
 `ogl_ontology.impact` answers: if this law or section changes, what does it touch? It follows the links that already exist: regulations issued under it, catalogue services that state it as legal basis, service areas that rest on it, and for every kommune the residents and users in those service areas' groups.
