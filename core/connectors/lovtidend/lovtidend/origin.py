@@ -39,7 +39,7 @@ _KINDS: tuple[tuple[str, re.Pattern[str]], ...] = (
 )
 _SESSION_AFTER = re.compile(rf"\s*{_SESSION}")
 _HEAD_END = re.compile(r"\.\s+(?=Stortingets|Stortinget si|Odels|Fremmet|Fremja|Jf\b|Se\b|[A-ZÆØÅ][a-zæøå]+ (?:og|gangs))")
-_PROPOSED_BY = re.compile(r"Frem(?:met|ja) av (?P<who>[^.]+)\.")
+_PROPOSED_BY = re.compile(r"Frem(?:met|ja) av (?P<who>[^.]+)(?:\.|$)")  # two lines end without a full stop
 _FILLER = re.compile(r"^(?:[\s,;]|og\b|jf\.?|samt\b)*$")
 # The numbering Stortinget's data service uses for these publications, e.g. vedtak-202526-072 and beso-200001-015.
 LAW_DECISIONS = {"lovvedtak": "vedtak", "besl_o": "beso"}

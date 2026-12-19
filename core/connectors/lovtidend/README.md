@@ -27,13 +27,13 @@ Before October 2009 Stortinget sat in two chambers and the documents had other n
 
 A document written without a session takes the session of the next one that has it, which is how Lovdata writes a list with one session at the end; `session_inherited` marks it.
 
-**The link from law to law decision is Lovdata's statement.** `law_decision_links.jsonl` has one link per decision, `link_class: asserted`, `asserted_by: lovdata`, with the whole line as evidence. It carries no confidence, because nothing is inferred.
+**The link from law to law decision is Lovdata's statement.** `law_decision_links.jsonl` has one link per decision: `type: HAR_LOVVEDTAK` (the law has this law decision), `link_class: asserted`, `method: source_asserted`, `asserted_by: lovdata`, with the whole line as evidence and a hashed id like the project's other links. It carries no confidence, because nothing is inferred.
 
 ## What the packs gave on 19 December 2026
 
 - 3,103 laws from 2001 to 2026, all with an origin line, and all with a law decision in it: 3,107 links, because four laws from 2001 and 2002 name two decisions each.
 - One law decision has an inherited session (`LOV-2005-12-09-115`). Four stretches of text were not read ("Del I", "Del II", "unntatt Del I pkt. 2", "kapittel 10").
-- One law file carries a regulation's id in its header (`FOR-2022-10-21-85` for what its title and file name say is a law). The date and number are kept, and the manifest lists it.
+- One law file carries a regulation's id in its header (`legacyID` `FOR-2022-10-21-85` and `dokid` `LTI/forskrift/2022-10-21-85` for what its title, file name and origin line say is a law). The date and number are kept, and the manifest lists it.
 - All 437 laws in this project's law graph dated 2001 or later have a record. The 312 older ones cannot: the packs start in 2001.
 
 **Checked against Stortinget, outside the connector:** I fetched Stortinget's own lists of law decisions for the 28 sessions 1999-2000 to 2026-2027 (3,283 decisions) and looked up every `stortinget_publication_id`. All 3,107 are there. The connector itself does not ask Stortinget; step 2 of the law chain (issue #71) brings those lists into the `stortinget` connector, where the check belongs.
