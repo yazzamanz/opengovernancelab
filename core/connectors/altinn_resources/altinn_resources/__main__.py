@@ -27,6 +27,7 @@ from typing import Any, Callable
 from . import __version__, resources
 
 PAUSE_SECONDS = 0.2
+MAX_UNITS_ABOVE = 6
 LICENCE = {
     "claimed": None,
     "evidence": "No licence for the resource registry's content was found on a primary page (looked for on 2026-12-19). "
@@ -59,12 +60,29 @@ def http_json(address: str, timeout: float = 90.0) -> Any:
 
 def owner_levels(orgnrs: list[str], get: Callable[[str], Any], pause: float = PAUSE_SECONDS) -> dict[str, dict[str, Any]]:
     """The level of each owner, from Enhetsregisteret. An owner the register does not have is said to be missing."""
-    out = {}
+    out: dict[str, dict[str, Any]] = {}
+    units: dict[str, Any] = {}
     for orgnr in orgnrs:
         try:
-            out[orgnr] = resources.level_of(get(f"{resources.ENHET_API}/{orgnr}"))
+            unit = get(f"{resources.ENHET_API}/{orgnr}")
         except NotFound:
             out[orgnr] = resources.level_of(None)
+            continue
+        # The units above it, nearest first. A unit Enhetsregisteret does not have ends the chain.
+        parents, above = [], unit.get("overordnetEnhet")
+        while above and len(parents) < MAX_UNITS_ABOVE:
+            if above not in units:
+                try:
+                    units[above] = get(f"{resources.ENHET_API}/{above}")
+                except NotFound:
+                    units[above] = None
+                if pause:
+                    time.sleep(pause)
+            if not units[above]:
+                break
+            parents.append(units[above])
+            above = units[above].get("overordnetEnhet")
+        out[orgnr] = resources.level_of(unit, parents)
         if pause:
             time.sleep(pause)
     return out
@@ -89,13 +107,19 @@ def run(out: Path, get: Callable[[str], Any] = http_json, retrieved_at: str | No
         failures.append("duplicate_ids")
     body = "".join(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n" for r in records).encode()
     without_level = [r for r in records if r["level"] is None]
-    local = [r for r in records if r["level"] in ("kommune", "fylkeskommune", "interkommunalt", "kommunal_sektor")]
+    local = [r for r in records if r["level"] in ("kommune", "fylkeskommune", "interkommunalt", "kommunal_sektor", "kommunalt_eid_virksomhet")]
     manifest = {
         "connector": "altinn_resources", "connector_version": __version__, "retrieved_at": retrieved_at,
         "source": resources.API, "level_source": resources.ENHET_API,
-        "resources_in_the_answer": len(items), "resources": len(records), "owners": len({(r["owner"]["id"], r["owner"]["orgcode"]) for r in records}),
-        "owners_with_an_organisation_number": len(orgnrs) - len(not_orgnr), "owners_looked_up": len(levels),
-        "owners_not_found_in_enhetsregisteret": sorted(o for o, level in levels.items() if level["level"] is None),
+        "resources_in_the_answer": len(items), "resources": len(records),
+        # An owner is an organisation number. The registry also gives each a short code, and writes some in two ways ("hb", "HB").
+        "owners": len(orgnrs) - len(not_orgnr), "owner_codes": len({str(r["owner"]["orgcode"]) for r in records}),
+        "owner_codes_without_an_organisation_number": sorted({str(r["owner"]["orgcode"]) for r in records if not r["owner"]["id"]}),
+        "owners_looked_up": len(levels),
+        "resources_whose_owner_name_says_test": sum(r["owner_name_says_test"] for r in records),
+        "owners_whose_name_says_test": sorted({json.dumps([r["owner"]["id"], r["owner"]["orgcode"]]) for r in records if r["owner_name_says_test"]}),
+        "owners_not_found_in_enhetsregisteret": sorted(o for o, level in levels.items() if level["basis"] == "not_found_in_enhetsregisteret"),
+        "owners_the_rule_cannot_place": sorted(o for o, level in levels.items() if level["basis"] == "form_and_sector_do_not_say"),
         "by_resource_type": dict(sorted(Counter(str(r["resource_type"]) for r in records).items())),
         "by_status": dict(sorted(Counter(str(r["status_as_written"]) for r in records).items())),
         "by_level": dict(sorted(Counter(str(r["level"]) for r in records).items())),
@@ -106,7 +130,8 @@ def run(out: Path, get: Callable[[str], Any] = http_json, retrieved_at: str | No
         "resources_of_local_government": len(local),
         "resources_of_local_government_by_type": dict(sorted(Counter(str(r["resource_type"]) for r in local).items())),
         "what_a_resource_is": "What access in Altinn is given to: an app or form, a message box, a data interface, a consent. Most are not services people receive.",
-        "what_level_is": "Read from Enhetsregisteret for the owner's organisation number: the organisation form where it says the level, otherwise the sector code. "
+        "what_level_is": "Read from Enhetsregisteret for the owner's organisation number: its own organisation form or administration sector, then the same for the units above it, "
+                         "then a sector that says who owns an undertaking. Null when none of these says: a private company or an association is not placed. "
                          "kommunal_sektor is the local sector without a form that tells kommune from fylkeskommune. Nothing is read from names.",
         "licence": LICENCE, "outputs": {"altinn_resources.jsonl": {"sha256": hashlib.sha256(body).hexdigest(), "bytes": len(body)}},
         "failures": failures, "ok": not failures,
