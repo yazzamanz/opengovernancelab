@@ -5,7 +5,7 @@ date: "2026-12-18"
 status: proposed
 source: "Issue #3 draft v0.1, reconciled on 18 Dec 2026 with main law_graph_agent and merged PR #21; sections 1-4 brought in line with main ea946c3 (PRs #32, #34, #35) in PR #38; SSB population, user groups and `GJELDER_GRUPPE` added for issue #41; KOSTRA service users for issue #43"
 related:
-  issues: [3, 10, 12, 13, 18, 41, 43, 51, 53]
+  issues: [3, 10, 12, 13, 18, 41, 43, 51, 53, 61, 62]
   prs: [21, 22, 26, 32, 34, 35, 38, 42, 44, 45, 49, 50, 52]
 sources:
   - id: issue-3
@@ -253,10 +253,11 @@ A section id in `to` is looked up in the law graph by law and section number. It
 
 **`table_observation`.** What `ssb_pxweb service-users` emits: one cell of a KOSTRA table for one kommune, unchanged. Fields: `id`, `type`, `table`, `table_updated`, `contents_code`, `contents_label`, `dimensions` (variable to value code), `dimension_labels`, `region_klass`, `region_code`, `region_name`, `region_valid_from`, `years` (the latest year to the figure, or null), `status` (year to SSB's mark when there is no figure: `.`, `..` or `:`), `provenance`.
 
-**Measures on a kommune profile (issue #43).** Each entry in a group's `service_areas` gets `measures`, one per curated measure for that service area and group: `measure_id`, `label`, `table`, `contents_code`, `cells` (the cells added together), `year`, `users`, `marks`, `residents_year`, `per_100_residents`, `estimate`.
+**Measures on a kommune profile (issue #43).** Each entry in a group's `service_areas` gets `measures`, one per curated measure for that service area and group: `measure_id`, `label`, `table`, `contents_code`, `cells` (the cells added together), `year`, `users`, `marks`, `residents_year`, `per_100_residents`, `more_users_than_residents`, `estimate`.
 
 - **`users` is SSB's count.** It is null when SSB gives no figure for any cell the measure needs; `marks` then holds SSB's marks, and no rate or estimate is computed.
-- **`per_100_residents`** is users divided by the registered residents in the group. Users are from `year` (2025) and residents from 1 January of `residents_year` (2026). It can pass 100: 69 kommuner have more pupils than residents aged 6–15.
+- **`per_100_residents`** is users divided by the registered residents in the group. Users are from `year` (2025) and residents from 1 January of `residents_year` (2026). It can pass 100: 69 kommuner have more pupils than residents aged 6–15, and 13 have more children in barnehage than residents aged 1–5. SSB counts children and pupils in the kommune where the barnehage or school is, and residents where they live, and the two are counted on different dates. `more_users_than_residents` is true when the rate is above 100 (issue #62).
+- **The estimate carries a rate above 100 forward.** It is today's rate times projected residents, so a kommune that takes in pupils from its neighbours is estimated to keep doing so.
 - **`estimate` is not an SSB figure.** `method: constant_rate`, `is_ssb_figure: false`: today's rate times the projected residents in the main alternative. It assumes the share who use the service stays as it is.
 - **Measures are never added together.** The three care service groups overlap.
 - **The groups are not the only users.** In 2025, 100,332 of 213,658 users of home services were under 67. The measures count users in the group's age band only.
@@ -325,7 +326,7 @@ A section id in `to` is looked up in the law graph by law and section number. It
 - **`service_areas`.** Service areas whose `GJELDER_GRUPPE` link rests on the law: `id`, `label`, `level`, `link_class` (`curated`), `review_status`, `match`, `groups`.
 - **`people`.** `status` (`ok`, `no_service_area_rests_on_this`, `no_profiles`) and `explanation`. It says why `kommuner` is empty when it is.
 - **`kommuner`.** One row per kommune with people figures: the groups of the service areas that match what was asked, each with `service_areas`, residents registered and projected (main alternative), `change_pct`, and the measures with SSB's users and the full `estimate` object (`method`, `alternative`, `is_ssb_figure: false`, `users`).
-- **`totals`.** Counts, and per group the sums over kommuner. A measure's sum covers only the kommuner where SSB gives a figure (`kommuner_with_figure`).
+- **`totals`.** Counts, and per group the sums over kommuner. A measure's sum covers only the kommuner where SSB gives a figure (`kommuner_with_figure`). SSB withholds small counts, so the sum is below SSB's figure for the country wherever a kommune is missing: 32,078 against 37,278 for users of institutions aged 67+ in 2025, with 186 of 357 kommuner. The sum is not a figure for the country, and neither is the estimate summed the same way. The page in `site/` shows SSB's own figure for the country, which `site/build_data.py` reads from the users connector's manifest into `national_users` (`users`, `year`, `table` per measure), and shows no estimate for the country unless every kommune has a figure (issue #61).
 - **`match`.** `section`: a section was asked about and the hit names it. `law`: the whole law was asked about. `same_law`: a section was asked about and the hit names another part of the same law, or the law as a whole; this is weak and must be shown as such.
 - **People figures never come through `same_law` hits.** A service area that rests on another section of the law is listed, but its groups are not counted.
 - **`not_answered`** lists what the record does not cover. Today: cost.

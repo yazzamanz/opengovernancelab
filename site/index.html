@@ -81,7 +81,15 @@ function national(groupId) {
       for (const y of YEARS) s.estimate[y] = (s.estimate[y] || 0) + ((m.estimate || {})[y] || 0);
     }
   }
-  for (const m of Object.values(out.measures)) m.per_100 = m.residents ? Math.round(1000 * m.users / m.residents) / 10 : null;
+  for (const [id, m] of Object.entries(out.measures)) {
+    const ssb = (D.national_users || {})[id];
+    m.sum = m.users; m.complete = m.withFigure === m.of;
+    if (ssb && ssb.users != null && ssb.year === m.year) {  // SSB's own figure for the country
+      m.users = ssb.users; m.fromSsb = true; m.residents = out.registered;
+    }
+    if (!m.complete) m.estimate = null;  // a sum of some kommuner is not an estimate for the country
+    m.per_100 = m.residents ? Math.round(1000 * m.users / m.residents) / 10 : null;
+  }
   return out;
 }
 
@@ -110,14 +118,17 @@ function render() {
       for (const [id, m] of Object.entries(g.measures)) {
         if (m.area !== a.id) continue;
         const missing = kommune ? m.users === null : false;
-        const cover = !kommune && m.withFigure < m.of ? ` <span class="chip">tall for ${m.withFigure} av ${m.of} kommuner</span>` : '';
-        h += `<tr class="sub"><td>${esc(D.labels.measures[id])} (${esc(m.year)})${cover}${m.per_100 != null ? ` · ${String(m.per_100).replace('.', ',')} per 100 innbyggere` : ''}</td>
+        const cover = kommune || m.complete ? '' : m.fromSsb
+          ? ` <span class="chip">SSBs tall for landet. SSB oppgir tall for ${m.withFigure} av ${m.of} kommuner; summen av dem er ${n(m.sum)}</span>`
+          : ` <span class="chip">sum av ${m.withFigure} av ${m.of} kommuner, ikke hele landet</span>`;
+        const over = m.per_100 > 100 ? ' <span class="chip">over 100: se merknaden under</span>' : '';
+        h += `<tr class="sub"><td>${esc(D.labels.measures[id])} (${esc(m.year)})${cover}${m.per_100 != null ? ` · ${String(m.per_100).replace('.', ',')} per 100 innbyggere` : ''}${over}</td>
           <td>${missing ? 'ikke oppgitt av SSB' : n(m.users)}</td>${YEARS.map(y => `<td>${missing || !m.estimate ? '–' : '≈ ' + n(m.estimate[y])}</td>`).join('')}<td></td></tr>`;
       }
     }
     h += `</table></div>`;
   }
-  if (areas.length) h += `<p class="note">Innbyggertall er SSBs registrerte og framskrevne folkemengde (hovedalternativet). Brukertall er SSBs KOSTRA-tall. Tallene med ≈ er et anslag vi har regnet ut selv: dagens andel brukere ganget med framskrevet folkemengde. De er ikke SSB-tall, og forutsetter at andelen ikke endrer seg.</p>`;
+  if (areas.length) h += `<p class="note">Innbyggertall er SSBs registrerte og framskrevne folkemengde (hovedalternativet). Brukertall er SSBs KOSTRA-tall. Tallene med ≈ er et anslag vi har regnet ut selv: dagens andel brukere ganget med framskrevet folkemengde. De er ikke SSB-tall, og forutsetter at andelen ikke endrer seg. For hele landet vises anslaget bare når SSB oppgir tall for alle kommuner. Brukere telles i kommunen der tjenesten ligger (barnehagen, skolen), innbyggere der de bor, og tallene er fra ulike datoer. Derfor kan det være flere brukere enn innbyggere i en kommune, og anslaget tar med seg den forskjellen.</p>`;
   if (otherAreas.length) h += `<p class="muted" style="margin-top:10px">Hviler på andre bestemmelser i samme lov: ${otherAreas.map(a => esc(a.label)).join(', ')}.</p>`;
   h += `</div>`;
 
