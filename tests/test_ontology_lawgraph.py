@@ -6,7 +6,8 @@ import json
 
 import pytest
 
-from ogl_ontology.lawgraph import LawGraph, celex, eu_acts, most_referenced, referring_to
+from ogl_ontology.lawgraph import (LawGraph, act_kind_of, celex, collection_of, document_kinds, eu_acts,
+                                   most_referenced, referring_to)
 from ogl_ontology.lawgraph.__main__ import main
 
 FVL, HOL, MATL = "law:1967-02-10-0", "law:2011-06-24-30", "law:2003-12-19-124"
@@ -83,6 +84,8 @@ def test_referring_to_a_section():
     assert [s["number"] for s in reg["sections"]] == ["3"]  # the edge from the document itself has no section
     assert record["totals"] == {
         "referring_documents": 3, "referring_laws": 1, "referring_regulations": 2, "referring_sections": 4,
+        "referring_laws_in_their_own_right": 1, "referring_acts_that_amend_repeal_or_put_into_force": 0,
+        "referring_by_collection": {"None": 3},  # the made-up documents have no dokid
         "issued_under_it": 1, "say_hjemmel_in_text_only": 1,  # a header basis counts; "hjemmel i" in text does not
         "references_from_the_same_document": 1,
         "documents_referring_to_the_law_as_a_whole_only": 1, "of_which_refer_to_the_law_node": None}
@@ -158,3 +161,89 @@ def test_cli(tmp_path, capsys):
     assert [r["celex"] for r in shown["rows"]] == ["32006L0123"] and shown["rows"][0]["cited_in"][0]["id"] == REG
     assert main([str(path), "eu"]) == 0
     assert json.loads(capsys.readouterr().out)["rows"][0]["cited_in"] == 2
+
+
+def _law(number, title, dokid=None):
+    return {"id": f"law:{number}", "type": "law", "title": title, "eli": None, "dokid": dokid or f"NL/lov/{number}"}
+
+
+def test_an_act_is_an_amendment_repeal_or_entry_into_force_act_only_when_its_title_starts_that_way():
+    kinds = {
+        "Lov om endringer i sentralbankloven og finansieringsvirksomhetsloven": "amendment_act",
+        "Lov om endringar i straffegjennomføringsloven mv.": "amendment_act",
+        "Lov om endring i folketrygdloven": "amendment_act",
+        "Lov om midlertidige endringer i lovverket som følge av ankomst av fordrevne fra Ukraina": "amendment_act",
+        "Lov om oppheving av lov om erverv av næringsverksemd": "repeal_act",
+        "Lov om opphevelse av og endringer i gjeldende lovgivning om allmenninger m.v.": "repeal_act",
+        "Lov om ikraftsetting av straffeloven 2005 (straffelovens ikraftsettingslov)": "entry_into_force_act",
+        "Lov om ikrafttredelse av ny gjeldsforhandlings- og konkurslovgivning m m": "entry_into_force_act",
+        "Lov om endring av juridisk kjønn": None,  # a law in its own right
+        "Lov om fastsetjing og endring av kommune- og fylkesgrenser (inndelingslova)": None,
+        "Lov om rettergangsordningens ikrafttræden": None,
+        "Lov om behandlingsmåten i forvaltningssaker (forvaltningsloven)": None,
+    }
+    for title, kind in kinds.items():
+        assert act_kind_of(_law("2020-01-01-1", title)) == kind, title
+    assert act_kind_of({"type": "forskrift", "title": "Forskrift om endringer i forskrift om x"}) is None
+
+
+def test_the_collection_is_lovdatas_folder_from_the_dokid():
+    assert [collection_of({"dokid": d}) for d in ("NL/lov/1967-02-10", "SF/forskrift/2010-11-12-1426",
+                                                    "DEL/forskrift/2011-12-16-1253", "INS/forskrift/2005-01-01-1",
+                                                    "STV/forskrift/2025-12-22-2790")] == ["nl", "sf", "del", "ins", "stv"]
+    assert collection_of({"dokid": "XX/forskrift/2000-01-01-1"}) is None and collection_of({}) is None
+
+
+def _kinds_graph():
+    base, amend, repeal = "law:1967-02-10-0", "law:2024-06-21-40", "law:2024-12-20-90"
+    other = "law:2011-06-24-30"
+    target = section(base, "p28", "28", "klage")
+    sources = [section(amend, "p1", "I"), section(repeal, "p1", "1"), section(other, "p1", "2-1")]
+    documents = [
+        _law("1967-02-10-0", "Lov om behandlingsmåten i forvaltningssaker"),
+        _law("2024-06-21-40", "Lov om endringer i forvaltningsloven"),
+        _law("2024-12-20-90", "Lov om oppheving av lov om x"),
+        _law("2011-06-24-30", "Lov om kommunale helse- og omsorgstjenester m.m."),
+        {"id": "forskrift:2010-11-12-1426", "type": "forskrift", "title": "Forskrift", "eli": None, "dokid": "SF/forskrift/2010-11-12-1426"},
+        {"id": "forskrift:2011-12-16-1253", "type": "forskrift", "title": "Delegering", "eli": None, "dokid": "DEL/forskrift/2011-12-16-1253"},
+        {"id": "forskrift:2025-12-22-2790", "type": "forskrift", "title": "Stortingsvedtak", "eli": None, "dokid": "STV/forskrift/2025-12-22-2790"},
+    ]
+    edges = [edge("HENVISER_TIL", s["id"], target["id"]) for s in sources]
+    edges += [edge("HJEMLER", "forskrift:2010-11-12-1426", target["id"], "metadata basedOn"),
+              edge("HJEMLER", "forskrift:2011-12-16-1253", target["id"], "metadata basedOn")]
+    return LawGraph([*documents, target, *sources], edges)
+
+
+def test_document_kinds_say_what_the_counts_hold():
+    kinds = document_kinds(_kinds_graph())
+    assert kinds["laws"] == {"documents": 4, "laws_in_their_own_right": 2, "amendment_acts": 1, "repeal_acts": 1,
+                             "entry_into_force_acts": 0}
+    assert kinds["regulations_pack"] == {"documents": 3, "delegations": 1, "regulations": 1, "storting_resolutions": 1,
+                                         "without_a_known_collection": 0}
+    assert kinds["act_kind_basis"] == "title"
+
+
+def test_acts_that_amend_are_counted_apart_by_refs_and_do_not_decide_the_order_of_top():
+    g = _kinds_graph()
+    record = referring_to(g, "LOV-1967-02-10 § 28", {"1967-02-10": None})
+    totals = record["totals"]
+    assert totals["referring_documents"] == 5 and totals["referring_laws"] == 3 and totals["referring_regulations"] == 2
+    assert totals["referring_laws_in_their_own_right"] == 1
+    assert totals["referring_acts_that_amend_repeal_or_put_into_force"] == 2
+    assert totals["referring_by_collection"] == {"del": 1, "nl": 3, "sf": 1}
+    assert {r["id"]: r["act_kind"] for r in record["referring"] if r["type"] == "law"} == {
+        "law:2011-06-24-30": None, "law:2024-06-21-40": "amendment_act", "law:2024-12-20-90": "repeal_act"}
+    top = most_referenced(g, "section", 5)
+    assert top["ordered_by"] == "referring_documents_without_amending_acts"
+    assert [(r["referring_documents"], r["of_which_amending_acts"], r["referring_documents_without_amending_acts"])
+            for r in top["rows"]] == [(5, 2, 3)]
+
+
+def test_top_puts_a_target_that_laws_refer_to_before_one_only_amendment_acts_refer_to():
+    one, two = _law("2000-01-01-1", "Lov om en ting"), _law("2000-01-01-2", "Lov om to ting")
+    acts = [_law(f"2024-01-0{n}-{n}", "Lov om endringer i lov om en ting") for n in (1, 2, 3)]
+    others = [_law(f"2010-01-0{n}-{n}", f"Lov om noe {n}") for n in (1, 2)]
+    edges = [edge("HENVISER_TIL", a["id"], one["id"]) for a in acts] + [edge("HENVISER_TIL", o["id"], two["id"]) for o in others]
+    rows = most_referenced(LawGraph([one, two, *acts, *others], edges), "document", 5)["rows"]
+    assert [(r["id"], r["referring_documents"], r["of_which_amending_acts"]) for r in rows] == [
+        (two["id"], 2, 0), (one["id"], 3, 3)]

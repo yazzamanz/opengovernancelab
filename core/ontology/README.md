@@ -140,13 +140,23 @@ python -m ogl_ontology.impact "LOV-2011-06-24-30 § 3-2" --regulations REG_DIR \
 python -m ogl_ontology.lawgraph GRAPH.json refs "LOV-1967-02-10 § 28"   # who refers to forvaltningsloven § 28
 python -m ogl_ontology.lawgraph GRAPH.json top --level section            # most referenced sections
 python -m ogl_ontology.lawgraph GRAPH.json eu --celex 32016R0679          # who cites the GDPR
+python -m ogl_ontology.lawgraph GRAPH.json kinds                         # what kinds of documents the graph holds
 ```
 
 | Question | Value example | What it returns | What it is not |
 | --- | --- | --- | --- |
-| `refs` | 1. Consequence analysis | Every other law and central regulation that refers to the section or is issued under it, with the sections that do. "Issued under" means the regulation's own header names the provision; a text that only says "hjemmel i" is reported apart. For a whole law, references to any of its sections are included. | Not complete: circulars, court decisions and preparatory works are not in the graph. |
-| `top` | 4. Simplification, first step | Sections or documents by the number of other documents that refer to them. | Not a finding that a provision is unclear, outdated or in conflict. No suggestion is generated. |
+| `refs` | 1. Consequence analysis | Every other document that refers to the section or is issued under it, with the sections that do, each marked with its kind. Amendment acts and the like are counted apart. "Issued under" means the regulation's own header names the provision; a text that only says "hjemmel i" is reported apart. For a whole law, references to any of its sections are included. | Not complete: circulars, court decisions and preparatory works are not in the graph. |
+| `top` | 4. Simplification, first step | Sections or documents by the number of other documents that refer to them. Amendment acts are counted apart and do not decide the order. | Not a finding that a provision is unclear, outdated or in conflict. No suggestion is generated. |
 | `eu` | 3. EØS, first step | EU acts cited in Norwegian laws and regulations, by CELEX number, with the citing sections. | Not a statement of implementation, and no lookup in EUR-Lex. An act named without a link is not counted. |
+
+**The packs hold more than laws and regulations (issue #60).** `kinds` counts what is there:
+
+| In the graph | Documents | Of which |
+| --- | --- | --- |
+| Laws pack | 749 | 643 laws in their own right, 98 amendment acts, 6 repeal acts, 2 acts on entry into force |
+| Regulations pack | 5,276 | 3,572 regulations (`sf`), 1,435 delegations (`del`), 186 instructions (`ins`), 83 Storting resolutions (`stv`) |
+
+The folder is Lovdata's own, from the document's `dokid`. The kind of act is read from how the title starts, because Lovdata gives no flag for it; an amendment act titled another way is counted as a law in its own right. For forvaltningsloven, 809 other documents refer to it: 231 laws in their own right, 7 amendment or repeal acts, 510 regulations, 47 delegations, 12 instructions and 2 Storting resolutions.
 
 ## `storting/` (issues #53 and #56)
 
@@ -182,6 +192,6 @@ Limits:
 - **The status is the ministry's view.** "Ends reporting" means the ministry considers the request dealt with. Stortinget's control committee decides afterwards whether it agrees, and that is not read. Nothing is read out of the ministry's text.
 - **One report.** Only the 2026-2027 report is read. It lists 488 rows for older sessions, which are in the connector's file and not in this view unless those sessions are given. How long a request has stayed open cannot be seen from one report.
 - **Most requests name no law.** 607 of 655 do not write a law's name. Nothing is guessed from their subject.
-- **The name check is a reading by hand, not a measured error rate.** I read 25 randomly drawn short-name mentions and QA read all 47 request mentions then found and all full-title matches at `c3b6a78`; none named a wrong law. Law cases that are missed are not counted as errors: 21 law cases name no law in the graph, among them new laws that are not in the pack yet.
+- **The name check is a reading by hand, not a measured error rate.** I read 25 randomly drawn short-name mentions and QA read all 47 request mentions found at the time, and all full-title matches, at `c3b6a78`; none named a wrong law. Law cases that are missed are not counted as errors: 21 law cases name no law in the graph, among them new laws that are not in the pack yet.
 - A case carried over is listed under both sessions by Stortinget. It is one case here, with the record of the last session given and both in `sessions`.
 - Laws passed are not in Stortinget's decision list, and regulations are not matched.

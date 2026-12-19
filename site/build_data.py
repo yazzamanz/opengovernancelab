@@ -27,6 +27,7 @@ from ogl_ontology.groups import MAIN_ALTERNATIVE
 from ogl_ontology.groups.users import load_measures
 from ogl_ontology.ids import document_url, lov_id_from_any
 from ogl_ontology.impact import impact
+from ogl_ontology.lawgraph import COLLECTIONS, collection_of
 from ogl_ontology.links import BasedOnIndex, PackSectionIndex
 
 
@@ -100,6 +101,7 @@ def main() -> int:
         query["read_url"] = document_url(titles[query["document"]]["dokid"], query.get("section_number"))
         for regulation in record["regulations"]:
             regulation["read_url"] = document_url(regulation.get("dokid"))
+            regulation["collection"] = collection_of(regulation)  # sf, del, ins or stv: Lovdata's folder
         record["law"] = titles[record["query"]["document"]]
         queries.append(record)
 
@@ -134,7 +136,9 @@ def main() -> int:
         "built_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "registered_year": profiles[0]["registered_year"],
         "counts": {
-            "regulations": len(regulations),
+            # The pack called "sentrale forskrifter" also holds delegations, instructions and Storting resolutions.
+            "regulations_pack_documents": len(regulations),
+            **{COLLECTIONS[c] + "s": sum(1 for r in regulations if collection_of(r) == c) for c in ("sf", "del", "ins", "stv")},
             "catalogue_services": len(services),
             "catalogue_services_with_stated_legal_basis": len({l["from"] for l in service_links}),
             "kommuner": len(profiles),

@@ -15,6 +15,15 @@ in running text without a link in Lovdata's source may be missing.
 
 A citation of an EU act is not a statement that the provision implements it.
 
+**What kind of document** (``document_kinds``). The two packs hold more than laws and regulations.
+``collection`` is the folder Lovdata files the document under, read from its ``dokid``: ``nl`` (laws),
+``sf`` (regulations), ``del`` (delegations of authority), ``ins`` (instructions) and ``stv`` (Storting
+resolutions, mostly on taxes and duties). ``act_kind`` marks a law that is an amendment act, a repeal act
+or an act on entry into force. Lovdata gives no flag for that, so it is read from the title and says so
+(``act_kind_basis: title``); a law whose title does not start in one of the known ways gets none. Such acts
+stay in the laws pack until their changes are merged, and they refer to the laws they change, so the
+counts of referring documents give them apart.
+
 ``HJEMLER`` edges are of two kinds, told apart by their evidence. One comes
 from a regulation's own header, which names the provisions it is issued
 under. The other comes from running text that says "hjemmel i". Only the
@@ -25,7 +34,7 @@ from __future__ import annotations
 
 import json
 import re
-from collections import defaultdict
+from collections import Counter, defaultdict
 from collections.abc import Iterable, Mapping
 from pathlib import Path
 from typing import Any
@@ -37,7 +46,29 @@ DOCUMENT_TYPES = ("law", "forskrift")
 # Lovdata writes a link to an EU act as eu/<celex>, sometimes followed by "*" or by a part of the act (/a119).
 _CELEX_RE = re.compile(r"^eu/(3\d{4}[a-z]\d{4})(?:\*|/.*)?$", re.IGNORECASE)
 CELEX_KINDS = {"L": "directive", "R": "regulation", "D": "decision", "H": "recommendation"}
+COLLECTIONS = {"nl": "law", "sf": "regulation", "del": "delegation", "ins": "instruction", "stv": "storting_resolution"}
+# How Lovdata titles acts that only change, repeal or put into force other laws. "Lov om endring av juridisk
+# kjønn" is a law in its own right: an amendment act says "endring(er) i".
+_ACT_KINDS = (
+    ("amendment_act", re.compile(r"^Lov om (?:midlertidige? )?endring(?:er|ar)? i\b", re.IGNORECASE)),
+    ("repeal_act", re.compile(r"^Lov om opphev(?:ing|else) av\b", re.IGNORECASE)),
+    ("entry_into_force_act", re.compile(r"^Lov om ikraft(?:tredelse|setting|setjing|setting)\b", re.IGNORECASE)),
+)
 HEADER_BASIS = "metadata basedOn"  # the regulation's own header names the provision it is issued under
+
+
+def collection_of(node: Mapping[str, Any]) -> str | None:
+    """The folder Lovdata files the document under (``sf``, ``del``, ``ins``, ``stv``, ``nl``), from its ``dokid``."""
+    folder = str(node.get("dokid") or "").split("/")[0].lower()
+    return folder if folder in COLLECTIONS else None
+
+
+def act_kind_of(node: Mapping[str, Any]) -> str | None:
+    """``amendment_act``, ``repeal_act`` or ``entry_into_force_act`` for a law titled as one, else None."""
+    if node.get("type") != "law":
+        return None
+    title = str(node.get("title") or "")
+    return next((kind for kind, pattern in _ACT_KINDS if pattern.match(title)), None)
 
 
 class LawGraph:
@@ -54,7 +85,8 @@ class LawGraph:
             kind, node_id = node["type"], node["id"]
             if kind in DOCUMENT_TYPES:
                 self.documents[node_id] = {"id": node_id, "type": kind, "eli": node.get("eli"),
-                                           "title": node.get("short_title") or node.get("title")}
+                                           "title": node.get("short_title") or node.get("title"),
+                                           "collection": collection_of(node), "act_kind": act_kind_of(node)}
             elif kind == "section":
                 self.sections[node_id] = {"id": node_id, "number": node.get("number"), "title": node.get("title"),
                                           "document": node.get("law_id")}
@@ -178,6 +210,9 @@ def referring_to(graph: LawGraph, ref: str, laws: Mapping[str, str | None] | Non
         "referring_documents": len(out["referring"]),
         "referring_laws": sum(1 for r in out["referring"] if r["type"] == "law"),
         "referring_regulations": sum(1 for r in out["referring"] if r["type"] == "forskrift"),
+        "referring_laws_in_their_own_right": sum(1 for r in out["referring"] if r["type"] == "law" and not r["act_kind"]),
+        "referring_acts_that_amend_repeal_or_put_into_force": sum(1 for r in out["referring"] if r["act_kind"]),
+        "referring_by_collection": dict(sorted(Counter(str(r["collection"]) for r in out["referring"]).items())),
         "referring_sections": sum(len(r["sections"]) for r in out["referring"]),
         "issued_under_it": sum(1 for r in out["referring"] if "ISSUED_UNDER" in r["relations"]),
         "say_hjemmel_in_text_only": sum(1 for r in out["referring"] if "HJEMMEL_IN_TEXT" in r["relations"]
@@ -195,6 +230,10 @@ def most_referenced(graph: LawGraph, level: str = "section", limit: int = 25) ->
     Counts distinct other documents, so a law that cites itself often does
     not rise. A high count means many provisions depend on the text. It is
     not a finding that the provision is unclear, outdated or in conflict.
+
+    Acts that only amend, repeal or put into force other laws are counted apart
+    (``of_which_amending_acts``) and do not decide the order: they name the laws
+    they change and leave the pack once the change is merged.
     """
     if level not in ("section", "document"):
         raise ValueError("level must be 'section' or 'document'")
@@ -212,20 +251,43 @@ def most_referenced(graph: LawGraph, level: str = "section", limit: int = 25) ->
             document = graph.document_of(source)
             if document and document != own:
                 counts[key].add(document)
-    ranked = sorted(counts.items(), key=lambda item: (-len(item[1]), item[0]))[:limit]
+    amending = {key: sum(1 for d in documents if graph.documents.get(d, {}).get("act_kind"))
+                for key, documents in counts.items()}
+    ranked = sorted(counts.items(), key=lambda item: (amending[item[0]] - len(item[1]), item[0]))[:limit]
     rows = []
     for key, documents in ranked:
+        apart = {"referring_documents": len(documents), "of_which_amending_acts": amending[key],
+                 "referring_documents_without_amending_acts": len(documents) - amending[key]}
         if level == "section":
             section = graph.sections[key]
             parent = graph.documents.get(section["document"], {})
             rows.append({"id": key, "number": section["number"], "title": section["title"],
-                         "document": section["document"], "document_title": parent.get("title"),
-                         "referring_documents": len(documents)})
+                         "document": section["document"], "document_title": parent.get("title"), **apart})
         else:
-            rows.append({**graph.documents[key], "referring_documents": len(documents)})
+            rows.append({**graph.documents[key], **apart})
     return {"type": "most_referenced", "level": level, "counted": "distinct other documents with a reference or legal basis",
+            "ordered_by": "referring_documents_without_amending_acts",
             "targets_with_a_reference": len(counts), "rows": rows,
             "is_not": "a finding that a provision is unclear, outdated or in conflict with another"}
+
+
+def document_kinds(graph: LawGraph) -> dict[str, Any]:
+    """How many documents of each kind the graph holds, so that a count says what it counts."""
+    laws = [d for d in graph.documents.values() if d["type"] == "law"]
+    others = [d for d in graph.documents.values() if d["type"] != "law"]
+    acts = Counter(d["act_kind"] for d in laws if d["act_kind"])
+    return {
+        "type": "document_kinds",
+        "laws": {"documents": len(laws), "laws_in_their_own_right": len(laws) - sum(acts.values()),
+                 **{kind + "s": acts.get(kind, 0) for kind, _ in _ACT_KINDS}},
+        "regulations_pack": {"documents": len(others),
+                             **{COLLECTIONS[c] + "s": n for c, n in sorted(Counter(str(d["collection"]) for d in others).items())
+                                if c in COLLECTIONS},
+                             "without_a_known_collection": sum(1 for d in others if d["collection"] is None)},
+        "act_kind_basis": "title",
+        "act_kind_note": "Lovdata gives no flag for an amendment act. The kind is read from how the title starts, "
+                         "so an act titled another way is counted as a law in its own right.",
+    }
 
 
 def celex(href: str | None) -> str | None:

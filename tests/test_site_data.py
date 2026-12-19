@@ -53,6 +53,11 @@ def test_reading_links_go_to_the_document_page_and_sources_say_when_they_were_fe
         for regulation in query["regulations"]:  # the folder is Lovdata's own: SF, DEL, INS or STV
             assert regulation["dokid"].endswith("/forskrift/" + regulation["id"].split(":", 1)[1])
             assert regulation["read_url"] == "https://lovdata.no/dokument/" + regulation["dokid"]
+        assert all(r["collection"] == r["dokid"].split("/")[0].lower() for r in query["regulations"])
+    counts = data["counts"]
+    assert counts["regulations_pack_documents"] == (counts["regulations"] + counts["delegations"] + counts["instructions"]
+                                                    + counts["storting_resolutions"])
+    assert 0 < counts["delegations"] < counts["regulations"]  # "regulations" no longer means every file in the pack
     folders = {r["dokid"].split("/")[0] for q in data["queries"] for r in q["regulations"]}
     assert "SF" in folders and len(folders) > 1  # a build that puts everything under SF fails here
     sources = data["inputs"]["ssb_sources"]
