@@ -1,0 +1,52 @@
+# Oppgaveregisteret connector
+
+Package `oppgaveregisteret` (issue #87). It reads Brønnøysund's register of reporting duties (Oppgaveregisteret): the forms state bodies use to collect information from businesses, and the legal basis each form states.
+
+```bash
+python -m oppgaveregisteret forms --out data/derived/services
+python core/ontology/lab/run_asserted.py data/derived/services/oppgaveregisteret_legal_links.jsonl \
+    gjeldende-lover.tar.bz2 data/derived/services
+```
+
+The first command reads the open API (`https://data.brreg.no/oppgaveregisteret/api/skjema`, two requests today) and writes `oppgaveregisteret_forms.jsonl`, `oppgaveregisteret_legal_links.jsonl` and `oppgaveregisteret.manifest.json`. The second is the resolver the project already has. It looks every link up in the law graph and writes `service_law_links_asserted.jsonl`. Nothing is committed.
+
+## Why this source
+
+Felles datakatalog holds 1,610 services, and 8 of them state a legal basis. Those 8 are forms from this register. The register itself has 908 forms, and every one states its legal basis.
+
+## What a form states, and what is read from it
+
+The register gives each legal basis as a law title, Lovdata's date code (`LOV-2022-05-12-28`), a reference in free text (`§§ 3-2b, 8-2`), and the regulations under that law.
+
+- **One link per law, per section and per regulation.** The link has the shape the public-service connector writes (`type: service_legal_link`), so the same resolver reads it.
+- **The Lovdata address is built from the date code.** The section numbers are read from the free text and added to it. An address the source wrote out itself is used as it is.
+- **A section is read only after a `§` sign.** `18-9`, `kap. 6` and `§7.10` give no section; the link then points to the law. Numbers after "nr.", "ledd", "bokstav" and in brackets are not sections.
+- **`§§ 32-41` can be one section or a span.** It is kept as written, marked `reference_may_be_a_span`, and looked up as one section. If the law has no such section, the link stays at the law.
+- **What the source wrote is kept beside what was read:** `title_as_written`, `date_code_as_written`, `reference_as_written`.
+- **Nothing is inferred.** No link is made from a form's name or purpose.
+
+A form record (`type: reporting_form`) has the id `service:brreg:{guid}`, the id Felles datakatalog's eight forms already have. It holds the form's name and number, the body that owns it, its purpose, the target group the register states (industry codes, number of units) and its web addresses. The register names bodies and forms. No field that could name a person is read.
+
+## What the register gave on 19 December 2026
+
+| | Count |
+|---|---|
+| Forms, all published | 908, from 53 bodies |
+| Links stated | 2,199: 1,310 to laws, 889 to regulations |
+| Law links resolved to a section in the law graph | 812 |
+| Law links to a law in the current pack, without a section or with one the graph does not have | 324 (18 of them state a section the graph does not have) |
+| Law links to a law that is not in the current pack | 172, to 34 laws |
+| Links with no readable target | 2 (one date code that is not a date code, one address on Lovdata Pro) |
+| Forms with at least one link to a section | 535 |
+| Forms with at least one link to a current law or section | 796 |
+| Distinct laws and sections reached | 117 laws, 296 sections |
+
+The regulation links are not checked against the regulations pack; the resolver marks them `unverified`, as it does for every regulation.
+
+## Limits
+
+- **Scope.** These are duties of businesses to report to the state. The register does not hold the services people receive, so it does not answer who is affected by a welfare service.
+- **A law that is not in the current pack is not called repealed.** No source here says so. Thirty-three forms cite the statistics act of 1989 (`LOV-1989-06-16-54`), which is not in the pack.
+- **The eight forms that are also in Felles datakatalog get links from both sources.** The link ids differ, and both are kept.
+- **The reader of free-text references is rule-based and conservative.** A reference it cannot read gives a link to the law, never a guessed section.
+- **Licence.** Brønnøysundregistrene publishes open data under NLOD. The terms for this API were not confirmed from a primary page; the manifest says `verified: false`.

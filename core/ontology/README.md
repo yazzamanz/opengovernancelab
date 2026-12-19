@@ -44,6 +44,8 @@ ogl-public-services fdk --out OUT
 python core/ontology/lab/run_asserted.py OUT/fdk_legal_links.jsonl gjeldende-lover.tar.bz2 OUT
 ```
 
+**A second source of stated links (issue #87).** The same resolver reads the links of the `oppgaveregisteret` connector: 908 reporting forms with 2,199 stated links, of which 812 land on a section in the law graph (19 December 2026). See `core/connectors/oppgaveregisteret/README.md`. These are forms that businesses send to the state, not services people receive.
+
 ### Laws, regulations and services joined (issue #23, second step)
 
 `ogl_ontology.links.chain` joins two things the sources state: a service rests on a law or section (the asserted link above), and a regulation is issued under a law or section (its `basedOn` header, from `law_graph_agent.export_regulations`). Where both name the same law, it writes a `DELER_LOVHJEMMEL` record with `link_class: context`.

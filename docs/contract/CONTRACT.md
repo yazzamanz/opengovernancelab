@@ -5,7 +5,7 @@ date: "2026-12-18"
 status: proposed
 source: "Issue #3 draft v0.1, reconciled on 18 Dec 2026 with main law_graph_agent and merged PR #21; sections 1-4 brought in line with main ea946c3 (PRs #32, #34, #35) in PR #38; SSB population, user groups and `GJELDER_GRUPPE` added for issue #41; KOSTRA service users for issue #43"
 related:
-  issues: [3, 10, 12, 13, 18, 41, 43, 51, 53, 56, 58, 59, 60, 61, 62, 63, 64, 70, 71, 72, 73, 74, 75, 76]
+  issues: [3, 10, 12, 13, 18, 41, 43, 51, 53, 56, 58, 59, 60, 61, 62, 63, 64, 70, 71, 72, 73, 74, 75, 76, 87]
   prs: [21, 22, 26, 32, 34, 35, 38, 42, 44, 45, 49, 50, 52]
 sources:
   - id: issue-3
@@ -109,6 +109,7 @@ Checked on 18 December 2026 against:
 | `core/connectors/stortinget/` | Package `stortinget`: the cases and decisions of one session from Stortinget's open data service, with the chapter, post and amount read out of budget decisions. It does not read votes, and the source does not say whether a request has been followed up. | Added for issue #53 |
 | `core/connectors/regjeringen/` | Package `regjeringen`: the government's yearly report to Stortinget on requests, one record per request a ministry reports on, with the ministry's own status and text. Only the report of 2026-2027 is known to read cleanly. For issue #73 it also reads the list of all ministry consultations since 2009 from one CSV file. | Added for issue #56 |
 | `core/connectors/lovtidend/` | Package `lovtidend`: Norsk Lovtidend avd. I, Lovdata's open packs of laws as announced since 2001. For each law, the origin line of its header read into the proposition, recommendation and law decision it names, and one asserted link from the law to each law decision. It reads packs on disk and makes no request. | Added for issue #70 |
+| `core/connectors/oppgaveregisteret/` | Package `oppgaveregisteret`: Brønnøysund's register of reporting duties. One record per form and one `service_legal_link` per law, section and regulation the form states as its legal basis. `python -m oppgaveregisteret forms --out …` writes `oppgaveregisteret_forms.jsonl`, `oppgaveregisteret_legal_links.jsonl` and `oppgaveregisteret.manifest.json`. Nothing is committed. | Added for issue #87 |
 | `core/connectors/altinn_resources/`, `ssb_klass/` | Not in the repository. | Provisional |
 | `core/ontology/` | Package `ogl_ontology` at `core/ontology/ogl_ontology/`: `ids` (id builders and the legal-reference resolver) and `links` (asserted service-to-law links, and the shared-basis join) `impact` (the impact query from a law or section; issue #18, without cost), `lawgraph` (questions asked of the law graph: who refers to a section, most referenced, EU acts cited; issue #51), `lawchain` (from a law to the Stortinget case it came from; issues #70 and #71), `storting` (Stortinget's requests and law cases with the laws they name, its budget decisions against DFØ, and the follow-up status of requests from the government's report; issues #53 and #56) and `groups` (user groups, `GJELDER_GRUPPE` links, kommune profiles; issue #41). Lab scripts in `core/ontology/lab/`. No SHACL shapes for cross-layer links and no `levels.ttl` yet. Changes need review from both tracks. | On main (PRs #32, #35); join added by PR #38 |
 | `data/raw/<source>/<YYYY-MM-DD>/` | Not the path PR #21 uses. Raw downloads are not committed. | Provisional |
@@ -212,7 +213,7 @@ Cross-layer types. Five are emitted, by `ogl_ontology.links`, `ogl_ontology.grou
 
 | Type | Status | Emitter |
 | --- | --- | --- |
-| `HAR_LOVHJEMMEL`, `link_class: asserted` | **Emitted on main.** A service rests on a law, section or regulation, as the catalogue states it. | `ogl_ontology.links.asserted` (PR #35) |
+| `HAR_LOVHJEMMEL`, `link_class: asserted` | **Emitted on main.** A service or form rests on a law, section or regulation, as a named source states it: Felles datakatalog, or Brønnøysund's Oppgaveregisteret (issue #87). | `ogl_ontology.links.asserted` (PR #35) |
 | `HAR_LOVHJEMMEL`, suggested | Not emitted. Would carry `method`, `confidence`, `evidence`, `review_status` (issue #8). | None |
 | `DELER_LOVHJEMMEL`, `link_class: context` | **Emitted by PR #38. Name confirmed by the owner on 2026-12-19.** A service and a regulation name the same law. | `ogl_ontology.links.chain` |
 | `GJELDER_GRUPPE`, `link_class: curated` | **Emitted for issue #41.** A user group is the user base of a service area. Curated by the Claude track, not reviewed. | `ogl_ontology.groups` |
@@ -221,6 +222,18 @@ Cross-layer types. Five are emitted, by `ogl_ontology.links`, `ogl_ontology.grou
 | `MAALES_AV`, `I_REGION`, `TILHOERER_NIVAA` | Proposed. Not emitted. | None |
 
 **`HAR_LOVHJEMMEL`, asserted.** One record per `service_legal_link`, in input order. No input link is edited or dropped.
+
+**`asserted` means stated by a named source.** Approved by the owner on 19 December 2026. Until then the only source of stated service-to-law links was the catalogue. A link is `asserted` when a source that publishes the service or form states the legal basis itself, and `provenance.source` names that source. Reading a section number out of the source's own free-text reference is still the source's statement; the text as written is kept on the link (`reference_as_written`). A link made from a name, a purpose or any other text that does not state a legal basis is never `asserted`.
+
+**Forms in Oppgaveregisteret (issue #87).** What `python -m oppgaveregisteret forms` emits.
+
+- **`reporting_form`**: `id` (`service:brreg:{guid}`, the id the catalogue's eight Brønnøysund forms already have), `identifier`, `uri`, `title`, `form_number`, `status_as_written`, `approved_as_written`, `owner` (`id`, `id_scheme`, `name`), `purpose`, `purpose_categories`, `reporting_forms`, `target_group` (`units_stated`, `industry_codes`, `organisation_forms`, `only_with_employees`), `web_addresses`, `legal_link_count`, `provenance`.
+- **`service_legal_link`**, with the fields the resolver reads (`id`, `service_id`, `service_uri`, `target_url`, `predicate`, `pattern`, `provenance`) and what the source wrote: `target_kind_as_stated` (`law`, `regulation`), `title_as_written`, `date_code_as_written`, `reference_as_written`, `under_law_date_code` (for a regulation), `sections_read_from_reference`, `reference_without_a_section_sign`, `reference_may_be_a_span`.
+- **`target_url` is built from the register's date code**, with one link per section number read after a `§` sign in the reference. An address the source wrote out is used unchanged (`pattern: address_in_reference`). A date code that cannot be read gives `target_url: null`.
+- **A number without a `§` sign before it is not a section.** The link then points to the law.
+- **Scope.** Reporting duties of businesses to the state. These records are not the services people receive and must not be presented as such.
+- **A form that is also in the catalogue has links from both sources.** Both are kept; the ids differ.
+- **Hard checks:** the count equals what the source states, every form has an id, a name and an owner, and no id is used twice.
 
 | Field | Value |
 | --- | --- |
