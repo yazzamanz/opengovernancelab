@@ -36,3 +36,5 @@ def test_page_reads_the_data_file_and_names_its_limits():
     assert "fetch('data/impact.json')" in html
     for phrase in ("ikke SSB-tall", "Hva det koster", "kuratert"):
         assert phrase in html
+    assert "357" not in html  # counts come from the data file
+    assert "s.residents += g.registered" in html  # national rate uses only kommuner with a figure

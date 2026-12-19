@@ -60,6 +60,10 @@ class PackSectionIndex:
                         self._members[key] = member.name
         return self._members.get(lov_id)
 
+    def member(self, lov_id: str) -> str | None:
+        """Name of the law's file in the pack, or None when the pack has no such law."""
+        return self._member_for(lov_id)
+
     def sections(self, lov_id: str) -> Mapping[str, list[str]] | None:
         if lov_id not in self._cache:
             self._cache[lov_id] = self._load(lov_id)

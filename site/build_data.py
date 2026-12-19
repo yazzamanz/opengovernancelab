@@ -38,7 +38,7 @@ def law_titles(pack: Path, law_ids: set[str]) -> dict[str, dict[str, str | None]
     out = {}
     with tarfile.open(pack) as archive:
         for law_id in sorted(law_ids):
-            member = index._member_for(lov_id_from_any(law_id))
+            member = index.member(lov_id_from_any(law_id))
             graph = parse_law_html(archive.extractfile(member).read().decode("utf-8", "replace"), source=member)
             node = next(n for n in graph["nodes"] if n["type"] == "law")
             out[law_id] = {"title": node.get("title"), "short_title": node.get("short_title")}

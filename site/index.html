@@ -48,7 +48,7 @@ a{color:var(--accent)}code{font-size:.85em}
     <div><label for="q">Lovbestemmelse</label><select id="q"></select></div>
     <div><label for="k">Kommune</label><select id="k"></select></div>
   </div>
-  <p class="muted" style="margin:10px 0 0">Bare bestemmelser som et tjenesteområde er koblet til, kan velges. Det er sju tjenesteområder så langt.</p>
+  <p class="muted" style="margin:10px 0 0">Bare bestemmelser som et tjenesteområde er koblet til, kan velges. <span id="areas"></span></p>
 </div>
 
 <div id="out"></div>
@@ -74,14 +74,14 @@ function national(groupId) {
     out.registered += g.registered || 0;
     for (const y of YEARS) out.projected[y] = (out.projected[y] || 0) + (g.projected[y] || 0);
     for (const [id, m] of Object.entries(g.measures)) {
-      const s = out.measures[id] ||= {area: m.area, year: m.year, users: 0, withFigure: 0, of: 0, estimate: {}};
+      const s = out.measures[id] ||= {area: m.area, year: m.year, users: 0, residents: 0, withFigure: 0, of: 0, estimate: {}};
       s.of++;
       if (m.users === null) continue;
-      s.users += m.users; s.withFigure++;
+      s.users += m.users; s.withFigure++; s.residents += g.registered || 0;  // rate: only kommuner with a figure
       for (const y of YEARS) s.estimate[y] = (s.estimate[y] || 0) + ((m.estimate || {})[y] || 0);
     }
   }
-  for (const m of Object.values(out.measures)) m.per_100 = out.registered ? Math.round(1000 * m.users / out.registered) / 10 : null;
+  for (const m of Object.values(out.measures)) m.per_100 = m.residents ? Math.round(1000 * m.users / m.residents) / 10 : null;
   return out;
 }
 
@@ -89,7 +89,7 @@ function render() {
   const q = D.queries[+document.getElementById('q').value];
   const code = document.getElementById('k').value;
   const kommune = code ? D.kommuner.find(k => k.code === code) : null;
-  const where = kommune ? esc(kommune.name) : 'Hele landet (sum av 357 kommuner)';
+  const where = kommune ? esc(kommune.name) : `Hele landet (sum av ${D.kommuner.length} kommuner)`;
   const onSection = q.regulations.filter(r => r.match === 'section');
   const areas = q.service_areas.filter(a => a.match === 'section');
   const otherAreas = q.service_areas.filter(a => a.match !== 'section');
@@ -122,7 +122,7 @@ function render() {
   h += `</div>`;
 
   h += `<div class="card"><h2>Forskrifter gitt med hjemmel i bestemmelsen</h2>
-    <p class="muted">${onSection.length} forskrifter oppgir denne paragrafen som hjemmel. ${q.regulations.length - onSection.length} andre har hjemmel i en annen del av samme lov og vises ikke.</p>`;
+    <p class="muted">${onSection.length} forskrifter oppgir denne paragrafen som hjemmel. ${q.regulations.length - onSection.length} andre har hjemmel i en annen paragraf i loven, eller i loven som helhet, og vises ikke.</p>`;
   h += onSection.length ? `<ul>${onSection.map(r => `<li><a href="${esc(r.eli)}">${esc(r.title)}</a></li>`).join('')}</ul>` : '';
   h += `</div>`;
 
@@ -144,6 +144,7 @@ fetch('data/impact.json').then(r => { if (!r.ok) throw new Error(r.status); retu
     [c.catalogue_services_with_stated_legal_basis, 'av dem oppgir lovhjemmel'], [c.kommuner, 'kommuner med innbygger- og brukertall'],
     [c.service_areas, 'tjenesteområder koblet til lov (kuratert)'],
   ].map(([v, t]) => `<div class="tile"><b>${n(v)}</b><span>${t}</span></div>`).join('');
+  document.getElementById('areas').textContent = `Det er ${c.service_areas} tjenesteområder så langt.`;
   const q = document.getElementById('q');
   q.innerHTML = d.queries.map((x, i) => {
     const areas = x.service_areas.filter(a => a.match === 'section').map(a => a.label).join(', ');
