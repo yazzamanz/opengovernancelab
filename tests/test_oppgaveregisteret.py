@@ -1,0 +1,223 @@
+"""Brønnøysund's Oppgaveregisteret: forms and the legal basis each states. Forms and bodies here are made up."""
+
+from __future__ import annotations
+
+import json
+
+import pytest
+
+from oppgaveregisteret import forms
+from oppgaveregisteret.__main__ import SourceError, fetch, run
+from ogl_ontology.links.asserted import resolve_asserted_links
+
+LAWS = {"2022-05-12-28": "Eksempelloven", "1999-03-26-14": "Eldreloven", "2018-06-15-38": "x"}
+
+
+class Sections:
+    def title(self, lov_id):
+        return {"2022-05-12-28": "Lov om eksempler og prøver (eksempelloven) Eksempelloven",
+                "2018-06-15-38": "Lov om behandling av personopplysninger (personopplysningsloven) Personopplysningsloven – popplyl"}.get(lov_id)
+
+    def sections(self, lov_id):
+        if lov_id == "2018-06-15-38":
+            return {"6": ["section:2018-06-15-38:paragraf-6"]}
+        return {"42": ["section:2022-05-12-28:paragraf-42"], "3-2b": ["section:2022-05-12-28:kapittel-3-paragraf-2b"]} if lov_id == "2022-05-12-28" else {}
+
+
+def item(guid="2BD", laws=None, **extra):
+    return {"guid": guid, "navn": "Egenerklæring om  noe", "nummer": "RF-1", "statustype": "PUBLISERT",
+            "godkjenningsdato": "23.10.2025 08:29:50",
+            "eier": {"organisasjonsnummer": 999999999, "etatsnavn": "EKSEMPELTILSYNET"},
+            "formaal": {"fritekst": "Kontroll av noe", "kategorier": [{"kode": "KONTROLL_TILSYN", "verdi": "Kontroll og tilsyn"}]},
+            "maalgruppe": {"antall": 4619, "gjelderKunVedAnsatte": False,
+                           "naeringsgrupper": [{"organisasjonsformer": [], "naeringskoder": [{"verdi": "69.1", "navn": "Juridisk tjenesteyting"}]}]},
+            "rapporteringsformer": [{"kode": "NAERING_STAT", "verdi": "næring"}], "nettadresser": ["https://example.org/skjema"],
+            "lovhjemler": laws if laws is not None else [
+                {"tittel": "Eksempelloven", "henvisning": "§ 42", "dato": "LOV-2022-05-12-28", "forskrifter": []}], **extra}
+
+
+@pytest.mark.parametrize("reference, numbers", [
+    ("§ 11", ["11"]), ("§ 9 og 11", ["9", "11"]), ("§ 7-5 femte ledd", ["7-5"]), ("§10 Opplysningsplikt", ["10"]),
+    ("§ 8-20, § 8-21 jfr. § 23-6 bokstav a, § 8-36 jfr. § 23-6 bokstav b", ["8-20", "8-21", "23-6", "8-36"]),
+    ("§§ 3-2b, 8-2", ["3-2b", "8-2"]), ("§2-2 og §2-3", ["2-2", "2-3"]), ("§§ 78, 107 og 107d", ["78", "107", "107d"]),
+    ("§§ 3-1 (4), 3-5, 8-9, 8-14", ["3-1", "3-5", "8-9", "8-14"]), ("§ 4-11. Deklareringsplikt ved utførsel", ["4-11"]),
+    ("§ 7-5 åttende og niende ledd", ["7-5"]), ("§ 10. Opplysningsplikt og § 20. Tvangsmulkt", ["10", "20"]),
+    ("§ 5 første ledd nr. 2 og 3", ["5"]), ("§ 10 nr.1, § 12", ["10", "12"]), ("Kapittel 3, § 10.Opplysningsplikt", ["10"]),
+    ("§ 2 A-1", ["2 A-1"]), ("§§ 32-41", ["32-41"]),
+    # nothing is read where no § sign stands before the number, or where the number is not a section number
+    ("18-9", []), ("19", []), ("kap. 6", []), ("§7.10", []), ("", []), (None, []),
+    # a section of another document named later in the reference is not this document's section
+    ("§ 10 jf. forskrift 12. juni 2010 nr. 815 § 3", ["10"]), ("§ 10 jf. merverdiavgiftsloven § 3", ["10"]),
+    ("§ 4, jf. lov av 17. juni 2005 nr. 62 § 5", ["4"]), ("statistikkloven § 10", ["10"]),
+    # a year is not a section
+    ("§ 8-2, 2024", ["8-2"]), ("§ 3 og 1999", ["3"]),
+    # a span gives no section: what lies between is not in the reference
+    ("§§ 4-1 til 4-3", []), ("§§ 8-2-1 til 8-2-3", []), ("§§ 3 - 6", []), ("§§ 22-1 - 22-5", []), ("§ 12 til og med 14", []),
+    ("§§ 4-1 til 4-3, 5-1 og 6", ["5-1", "6"]),
+])
+def test_sections_are_read_only_after_a_section_sign(reference, numbers):
+    assert forms.sections_in(reference) == numbers
+
+
+def test_the_lovdata_address_comes_from_the_date_code():
+    assert forms.lovdata_url("LOV-2022-05-12-28") == "https://lovdata.no/lov/2022-05-12-28"
+    assert forms.lovdata_url("LOV-1915-08-13-5") == "https://lovdata.no/lov/1915-08-13-5"
+    assert forms.lovdata_url("FOR-1996-12-20-1161") == "https://lovdata.no/forskrift/1996-12-20-1161"
+    assert forms.lovdata_url("LOV-1915-08-13") == "https://lovdata.no/lov/1915-08-13"
+    assert forms.lovdata_url("LOV-1933-05-19-11-1") is None and forms.lovdata_url(None) is None and forms.lovdata_url("§ 4") is None
+
+
+def test_one_link_per_law_section_and_regulation_with_what_the_source_wrote():
+    form, links = forms.build_form(item(laws=[
+        {"tittel": "Eksempelloven", "henvisning": "§§ 3-2b, 42 første ledd", "dato": "LOV-2022-05-12-28",
+         "forskrifter": [{"tittel": "Eksempelforskriften", "henvisning": None, "dato": "FOR-2023-01-02-3"}]},
+        {"tittel": "Eldreloven", "henvisning": None, "dato": "LOV-1999-03-26-14", "forskrifter": []}]), "2026-12-19T00:00:00Z", "NLOD 2.0")
+    assert form["id"] == "service:brreg:2BD" and form["type"] == "reporting_form" and form["title"] == "Egenerklæring om noe"
+    assert form["owner"] == {"id": "999999999", "id_scheme": "no-orgnr", "name": "EKSEMPELTILSYNET"}
+    assert form["target_group"]["industry_codes"] == ["69.1"] and form["legal_link_count"] == 4
+    assert [l["target_url"] for l in links] == [
+        "https://lovdata.no/lov/2022-05-12-28/§3-2b", "https://lovdata.no/lov/2022-05-12-28/§42",
+        "https://lovdata.no/forskrift/2023-01-02-3", "https://lovdata.no/lov/1999-03-26-14"]
+    assert [l["target_kind_as_stated"] for l in links] == ["law", "law", "regulation", "law"]
+    first = links[0]
+    assert first["type"] == "service_legal_link" and first["asserted_by"] == "source" and first["service_id"] == form["id"]
+    assert first["reference_as_written"] == "§§ 3-2b, 42 første ledd" and first["date_code_as_written"] == "LOV-2022-05-12-28"
+    assert links[2]["under_law_date_code"] == "LOV-2022-05-12-28"
+    assert len({l["id"] for l in links}) == 4 and all(l["id"].startswith("link:") for l in links)
+
+
+def test_a_reference_without_a_section_sign_gives_a_link_to_the_law_only():
+    _, links = forms.build_form(item(laws=[{"tittel": "Eksempelloven", "henvisning": "18-9", "dato": "LOV-2022-05-12-28", "forskrifter": []}]), "t", "x")
+    assert [l["target_url"] for l in links] == ["https://lovdata.no/lov/2022-05-12-28"]
+    assert links[0]["reference_without_a_section_sign"] is True and links[0]["sections_read_from_reference"] == []
+
+
+def test_an_address_the_source_wrote_out_is_used_as_it_is():
+    _, links = forms.build_form(item(laws=[{"tittel": "Eksempelloven", "henvisning": "https://lovdata.no/lov/2022-05-12-28/§42.",
+                                            "dato": "LOV-2022-05-12-28", "forskrifter": []}]), "t", "x")
+    assert [(l["target_url"], l["pattern"]) for l in links] == [("https://lovdata.no/lov/2022-05-12-28/§42", "address_in_reference")]
+
+
+def test_a_date_code_that_cannot_be_read_gives_a_link_without_a_target():
+    _, links = forms.build_form(item(laws=[{"tittel": "Noe", "henvisning": "§ 1", "dato": "LOV-1933-05-19-11-1", "forskrifter": []}]), "t", "x")
+    assert links[0]["target_url"] is None and links[0]["pattern"] == "no_readable_target" and links[0]["date_code_as_written"] == "LOV-1933-05-19-11-1"
+
+
+@pytest.mark.parametrize("reference, spans", [
+    ("§§ 4-1 til 4-3", ["4-1 til 4-3"]), ("§§ 7-10-9 til 7-10-12", ["7-10-9 til 7-10-12"]), ("§§ 11-2 til 11-5", ["11-2 til 11-5"]),
+    ("§§ 3 - 6", ["3 - 6"]), ("§§ 8 - 9", ["8 - 9"]), ("§§ 22-1 - 22-5", ["22-1 - 22-5"]), ("§§ 7-3-3 til 7-3-5", ["7-3-3 til 7-3-5"]),
+    ("§§ 4-1 til 4-3, 5-1 og 6", ["4-1 til 4-3"]), ("§ 4 og 5", []), ("§§ 32-41", []),
+])
+def test_spans_are_kept_as_written_and_not_expanded(reference, spans):
+    assert forms.read_reference(reference)["spans"] == spans
+    _, links = forms.build_form(item(laws=[{"tittel": "Eksempelloven", "henvisning": reference, "dato": "LOV-2022-05-12-28", "forskrifter": []}]), "t", "x")
+    if spans:
+        assert all(l["reference_may_be_a_span"] and l["spans_as_written"] == spans for l in links)
+        assert not any(l["target_url"].endswith(("§4-1", "§3", "§8", "§22-1", "§11-2", "§7-10-9", "§7-3-3")) for l in links)
+    resolved = resolve_asserted_links(links, Sections(), LAWS)
+    assert [r["reference_may_be_a_span"] for r in resolved] == [l["reference_may_be_a_span"] for l in links]
+    assert all(r["reference_as_written"] == reference for r in resolved)
+
+
+def test_a_reference_with_several_addresses_gives_one_link_per_address():
+    reference = "https://lovdata.no/lov/2003-12-19-124/§18 og https://lovdata.no/lov/2003-12-19-124/§19"
+    _, links = forms.build_form(item(laws=[{"tittel": "Matloven", "henvisning": reference, "dato": "LOV-2003-12-19-124", "forskrifter": []}]), "t", "x")
+    assert [l["target_url"] for l in links] == ["https://lovdata.no/lov/2003-12-19-124/§18", "https://lovdata.no/lov/2003-12-19-124/§19"]
+    assert all(l["pattern"] == "address_in_reference" and l["target_url_built_by"] is None for l in links)
+
+
+def test_a_built_address_names_no_folder_of_lovdatas_site():
+    _, links = forms.build_form(item(laws=[{"tittel": "Eksempelloven", "henvisning": "§ 42", "dato": "LOV-2022-05-12-28", "forskrifter": [
+        {"tittel": "Lokal forskrift", "henvisning": "§ 11", "dato": "FOR-2016-09-05-1035"}]}]), "t", "x")
+    assert [l["target_url"] for l in links] == ["https://lovdata.no/lov/2022-05-12-28/§42", "https://lovdata.no/forskrift/2016-09-05-1035/§11"]
+    assert all(l["target_url_built_by"] == "connector" for l in links)
+    assert not any(folder in l["target_url"] for l in links for folder in ("/SF/", "/NL/", "/dokument/", "/DEL/"))
+
+
+def test_a_span_written_with_two_section_signs_is_kept_as_written_and_marked():
+    _, links = forms.build_form(item(laws=[{"tittel": "Eksempelloven", "henvisning": "§§ 32-41", "dato": "LOV-2022-05-12-28", "forskrifter": []}]), "t", "x")
+    assert links[0]["target_url"].endswith("/§32-41") and links[0]["reference_may_be_a_span"] is True
+
+
+def test_the_existing_resolver_reads_the_links_and_infers_nothing():
+    _, links = forms.build_form(item(laws=[
+        {"tittel": "Eksempelloven", "henvisning": "§ 42 og § 99", "dato": "LOV-2022-05-12-28", "forskrifter": [
+            {"tittel": "Eksempelforskriften", "henvisning": None, "dato": "FOR-2023-01-02-3"}]},
+        {"tittel": "Opphevet lov", "henvisning": "§ 4", "dato": "LOV-1970-01-16-1", "forskrifter": []}]), "t", "x")
+    resolved = resolve_asserted_links(links, Sections(), LAWS)
+    assert len(resolved) == len(links) == 4
+    by_url = {r["target_url"].split("lovdata.no/")[1]: r for r in resolved}
+    found = by_url["lov/2022-05-12-28/§42"]
+    assert (found["to"], found["target_granularity"], found["target_status"]) == ("section:2022-05-12-28:paragraf-42", "section", "current")
+    assert found["type"] == "HAR_LOVHJEMMEL" and found["link_class"] == "asserted" and found["confidence"] is None
+    missing = by_url["lov/2022-05-12-28/§99"]
+    assert missing["target_granularity"] == "law" and "section_not_found_in_law_graph" in missing["resolution_notes"]
+    assert by_url["lov/1970-01-16-1/§4"]["target_status"] == "not_in_current_pack"
+    assert by_url["forskrift/2023-01-02-3"]["target_status"] == "unverified"
+
+
+class Api:
+    def __init__(self, items, stated=None):
+        self.items, self.stated, self.asked = items, stated, []
+
+    def __call__(self, address):
+        self.asked.append(address)
+        start = int(address.split("start=")[1].split("&")[0])
+        count = int(address.split("antall=")[1])
+        return {"start": start, "antall": len(self.items[start:start + count]),
+                "maxAntall": self.stated if self.stated is not None else len(self.items), "skjema": self.items[start:start + count]}
+
+
+def test_run_reads_every_page_and_writes_forms_links_and_a_manifest(tmp_path):
+    api = Api([item(guid=f"G{n}") for n in range(1203)])
+    manifest = run(tmp_path, get=api, retrieved_at="2026-12-19T00:00:00Z")
+    assert len(api.asked) == 3 and all(a.startswith(forms.API + "?start=") for a in api.asked)
+    assert manifest["ok"] and manifest["forms"] == manifest["forms_stated_by_the_source"] == 1203
+    assert manifest["legal_links"] == 1203 and manifest["law_links_with_a_section"] == 1203 and manifest["licence"]["verified"] is False
+    lines = (tmp_path / "oppgaveregisteret_legal_links.jsonl").read_text().splitlines()
+    assert len(lines) == 1203 and json.loads(lines[0])["type"] == "service_legal_link"
+    body = (tmp_path / "oppgaveregisteret_forms.jsonl").read_bytes()
+    assert manifest["outputs"]["oppgaveregisteret_forms.jsonl"]["bytes"] == len(body)
+
+
+def test_run_fails_its_checks_on_a_short_count_a_duplicate_and_a_form_without_owner(tmp_path):
+    no_owner = item(guid="B"); no_owner["eier"] = {}
+    manifest = run(tmp_path, get=Api([item(guid="A"), item(guid="A"), no_owner, {"guid": None, "navn": "x"}], stated=9), retrieved_at="t")
+    assert manifest["ok"] is False
+    assert set(manifest["failures"]) == {"count_differs_from_what_the_source_states", "forms_without_id_or_name", "duplicate_ids",
+                                         "duplicate_link_ids", "forms_without_an_owner"}
+
+
+def test_an_answer_that_is_not_a_list_of_forms_stops_the_run():
+    with pytest.raises(SourceError):
+        fetch(lambda address: {"feil": "x"})
+
+
+def test_no_field_for_a_person_is_read():
+    extra = item(kontaktperson={"navn": "Kari Eksempel"}, saksbehandler="Ola Eksempel")
+    form, links = forms.build_form(extra, "t", "x")
+    assert "Eksempel" not in json.dumps([form, links], ensure_ascii=False).replace("Eksempelloven", "").replace("EKSEMPELTILSYNET", "")
+
+
+def test_a_title_that_names_another_law_than_the_code_is_marked_and_the_target_is_not_corrected():
+    from ogl_ontology.links.asserted import summarise, title_names_another_document
+    # as in the register: the form writes matloven, and the date code is that of personopplysningsloven
+    _, links = forms.build_form(item(laws=[
+        {"tittel": "Lov om matproduksjon og mattrygghet mv. (matloven)", "henvisning": "§ 6", "dato": "LOV-2018-06-15-38", "forskrifter": []},
+        {"tittel": "Eksempellova", "henvisning": "§ 42", "dato": "LOV-2022-05-12-28", "forskrifter": []}]), "t", "x")
+    wrong, right = resolve_asserted_links(links, Sections(), LAWS)
+    assert wrong["to"] == "section:2018-06-15-38:paragraf-6" and wrong["target_status"] == "current"  # follows the code, as stated
+    assert wrong["title_as_written_names_another_document"] is True and "title_as_written_names_another_law" in wrong["resolution_notes"]
+    assert wrong["title_as_written"].startswith("Lov om matproduksjon") and "personopplysninger" in wrong["title_of_target"]
+    assert right["title_as_written_names_another_document"] is False and "title_as_written_names_another_law" not in right["resolution_notes"]
+    counted = summarise([wrong, right])
+    assert counted["title_as_written_names_another_law"] == 1 and counted["titles_compared"] == 2
+    assert title_names_another_document("Statistikkloven", "Lov om folkeregistrering (folkeregisterloven)") is True
+    assert title_names_another_document("Lov om folkeregistrering", "Lov om folkeregistrering (folkeregisterloven)") is False
+    assert title_names_another_document(None, "Lov om noe") is None and title_names_another_document("Lov om", "Lov om noe") is None
+
+
+def test_links_from_a_source_without_titles_are_not_compared():
+    link = {"id": "link:1", "service_id": "service:x:1", "service_uri": "u", "target_url": "https://lovdata.no/lov/2022-05-12-28/§42"}
+    got = resolve_asserted_links([link], Sections(), LAWS)[0]
+    assert got["title_as_written_names_another_document"] is None and got["title_of_target"] is None
