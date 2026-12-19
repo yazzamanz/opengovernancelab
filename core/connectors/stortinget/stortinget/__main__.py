@@ -6,7 +6,8 @@
 ``session`` writes ``stortinget_cases_{session}.jsonl``, ``stortinget_decisions_{session}.jsonl``
 and ``stortinget_{session}.manifest.json``.
 
-``law-cases`` asks for every law case of the session one by one, with its votes, and for the session's
+``law-cases`` asks for every law case of the session one by one, with its votes (and for every case of
+another type whose reference names a law decision), and for the session's
 lists of law decisions and law remarks. Two calls per case, with a pause between calls. It writes
 ``stortinget_law_cases_{session}.jsonl``, ``stortinget_publications_{session}.jsonl`` and
 ``stortinget_law_cases_{session}.manifest.json``.
@@ -128,7 +129,11 @@ def run_law_cases(out: Path, session: str, get: api.Get = api.http_get, retrieve
                 "licence": LICENCE["claimed"], "attribution": LICENCE["attribution"], "retrieved_at": retrieved_at, **more}
 
     listed = api.read(fetch(api.url("saker", sesjonid=session)), "saker_liste")
-    wanted = sorted(row["id"] for row in listed if row.get("type") == LAW_CASE_TYPE)
+    # A law decision can be named by a case that is not a law case (a member's bill handled with a proposition).
+    # Every case in the list is looked at, and one of another type that names a law decision is read in full too.
+    other_type = sorted(row["id"] for row in listed if row.get("type") != LAW_CASE_TYPE
+                        and lawcases.in_reference(row.get("henvisning"))["law_decisions"])
+    wanted = sorted({row["id"] for row in listed if row.get("type") == LAW_CASE_TYPE} | set(other_type))
     cases = []
     for case_id in wanted:
         address, votes_address = api.url("sak", sakid=str(case_id)), api.url("voteringer", sakid=str(case_id))
@@ -165,10 +170,15 @@ def run_law_cases(out: Path, session: str, get: api.Get = api.http_get, retrieve
         outputs[f"stortinget_{label}_{session}.jsonl"] = {"sha256": hashlib.sha256(body).hexdigest(), "bytes": len(body)}
     manifest = {
         "connector": "stortinget", "connector_version": __version__, "retrieved_at": retrieved_at, "session": session,
-        "calls": calls, "law_cases": len(cases),
-        "law_cases_with_a_law_decision": sum(bool(c["law_decision_ids"]) for c in cases),
-        "law_cases_with_a_proposition": sum(bool(c["proposition_ids"]) for c in cases),
-        "law_cases_with_votes": sum(bool(c["votes"]) for c in cases), "votes": sum(len(c["votes"]) for c in cases),
+        "calls": calls, "cases_in_the_sessions_list": len(listed), "cases_read": len(cases),
+        "law_cases": sum(c["case_type_code"] == LAW_CASE_TYPE for c in cases),
+        "cases_of_another_type_that_name_a_law_decision": [
+            {"case": c["id"], "case_type": f"{c['case_type_code']} {c['case_type']}", "reference": c["reference"]}
+            for c in cases if c["case_type_code"] != LAW_CASE_TYPE],
+        "reference_parts_not_read": [{"case": c["id"], "text": text} for c in cases for text in c["reference_parts_not_read"]],
+        "cases_with_a_law_decision": sum(bool(c["law_decision_ids"]) for c in cases),
+        "cases_with_a_proposition": sum(bool(c["proposition_ids"]) for c in cases),
+        "cases_with_votes": sum(bool(c["votes"]) for c in cases), "votes": sum(len(c["votes"]) for c in cases),
         "publications_by_list": dict(sorted(Counter(p["publication_type"] for p in publications).items())),
         "law_decisions_listed": len(listed_decisions),
         "law_decisions_referred_to_by_a_case_of_this_session": len(referred & listed_decisions),
