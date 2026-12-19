@@ -170,6 +170,9 @@ def change_links(changes: Iterable[Mapping[str, Any]], documents: Iterable[str],
     * ``document_not_listed_by_the_act``: the act's header does not list the document the marking names.
     * ``document_not_in_graph``: the changed law is not in the graph (repealed since, or not a current law).
     * ``not_a_section``: the marking names a chapter, a part or the whole law.
+    * ``section_number_changed_since``: the same act, or a later one, moves a whole section from or to that
+      number in that law. The number in the path may then mean another section than the one with that number
+      today, and the format does not say whether a path in a renumbering act means the number before or after.
     * ``section_not_in_graph``: the law is in the graph and has no section with that number today.
     * ``section_number_ambiguous``: more than one section of the law has that number.
 
@@ -177,6 +180,20 @@ def change_links(changes: Iterable[Mapping[str, Any]], documents: Iterable[str],
     of change, with every path kept.
     """
     documents = set(documents)
+    changes = list(changes)
+
+    def order(act: str) -> tuple[str, int]:
+        date, _, number = act.split(":", 1)[1].rpartition("-")
+        return date, int(number) if number.isdigit() else 0
+
+    # Whole-section moves: (law, section number) to the acts that move a section from or to that number.
+    renumbered: dict[tuple[str, str], list[tuple[str, int]]] = defaultdict(list)
+    for change in changes:
+        target = change.get("moved_to")
+        if (change["change"] == "move" and target and change["unit_kind"] == "section" and not change["steps"]
+                and target["unit_kind"] == "section" and not target["steps"]):
+            renumbered[(change["document"], change["unit"])].append(order(change["act"]))
+            renumbered[(target["document"], target["unit"])].append(order(change["act"]))
     links: dict[str, dict[str, Any]] = {}
     statuses: Counter[str] = Counter()
     by_year: dict[str, Counter[str]] = defaultdict(Counter)
@@ -187,6 +204,8 @@ def change_links(changes: Iterable[Mapping[str, Any]], documents: Iterable[str],
             status, node = "document_not_in_graph", None
         elif change["unit_kind"] != "section":
             status, node = "not_a_section", None
+        elif any(moved >= order(change["act"]) for moved in renumbered.get((change["document"], change["unit"]), ())):
+            status, node = "section_number_changed_since", None
         else:
             found = find_sections(change["document"], change["unit"])
             status = "section_in_graph" if len(found) == 1 else "section_not_in_graph" if not found else "section_number_ambiguous"
@@ -211,6 +230,10 @@ def change_links(changes: Iterable[Mapping[str, Any]], documents: Iterable[str],
         "links_by_change": dict(sorted(Counter(l["change"] for l in out).items())),
         "coverage_note": "Lovdata marks changes this way from 2022 on, and for most acts only from 2024 on. "
                          "No link from an act is not a statement that the act changed nothing.",
-        "section_lookup_note": "A section is looked up in today's law. A section an act added and a later act "
+        "whole_section_moves": sum(len(acts) for acts in renumbered.values()) // 2,
+        "laws_with_a_whole_section_move": len({document for document, _ in renumbered}),
+        "section_lookup_note": "A section is looked up by its number in today's law. A change to a number that the "
+                               "same act or a later act moves a whole section from or to gets no link, because the "
+                               "number may mean another section today. A section an act added and a later act "
                                "repealed, or one in a law that is no longer in force, has no node and no link.",
     }
