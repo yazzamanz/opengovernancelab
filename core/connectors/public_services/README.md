@@ -65,7 +65,7 @@ manifest's checksums say whether a rebuilt file equals the one that was measured
 Outputs are deterministic: the same source data gives byte-identical files,
 apart from the `retrieved_at` timestamp (fix it with `--retrieved-at`).
 
-A service record holds: `id`, `jurisdiction`, `uri`, `identifier`, `title`,
+A service record holds: `id`, `jurisdiction`, `uri`, `catalogue_page`, `identifier`, `title`,
 `description`, `keywords`, `competent_authority`, `contact_points`, `audiences`,
 `events`, `thematic_areas`, `classifications`, `spatial`, `legal_link_count`,
 `other_predicates` and `provenance`.
@@ -109,6 +109,8 @@ The run fails (`ok: false`) unless all of these hold:
 - Where the profile requires it, every authority has an ID (Norway: 9-digit orgnr).
 - Service ids and link ids are unique.
 - Every record carries `source`, `source_url`, `source_uri`, `retrieved_at` and `query_sha256`.
+- `uri` is the identifier the source published. It is not a link: most Norwegian ones are Altinn resource URIs that answer 404 in a browser. `catalogue_page` is the page about the service on data.norge.no, from the id of the catalogue's own record of it; null when the catalogue gives no single id. The manifest counts them in `services_with_catalogue_page`.
+- `source_url` for Norway is the SPARQL endpoint, which answers a query only. `source_page` is the dataset page a reader can open.
 
 Finland: the listing is pinned (`dateBefore` = start of the run). An id the API
 lists but does not serve, and a service modified after the pin, are left out and

@@ -40,6 +40,22 @@ def test_page_reads_the_data_file_and_names_its_limits():
     assert "D.national_users" in html and "ikke hele landet" in html  # the country row is SSB's figure or says what it sums
     assert "if (!m.complete) m.estimate = null" in html  # no estimate for the country from some of the kommuner
     assert "flere brukere enn innbyggere" in html
+    assert 'href="${esc(q.query.eli)}"' not in html and 'href="${esc(r.eli)}"' not in html  # the ELI is not the reading link
+
+
+def test_reading_links_go_to_the_document_page_and_sources_say_when_they_were_fetched():
+    data = json.loads((SITE / "data" / "impact.json").read_text("utf-8"))
+    for query in data["queries"]:
+        law = query["query"]["document"].split(":", 1)[1]
+        assert query["query"]["read_url"] == f"https://lovdata.no/dokument/NL/lov/{law}/§{query['query']['section_number']}"
+        assert "/eli/" in query["query"]["eli"]
+        for regulation in query["regulations"]:
+            assert regulation["read_url"] == "https://lovdata.no/dokument/SF/forskrift/" + regulation["id"].split(":", 1)[1]
+    sources = data["inputs"]["ssb_sources"]
+    assert [s["table"] for s in sources] == data["inputs"]["ssb_tables"]
+    for source in sources:
+        assert source["link"] == "https://www.ssb.no/statbank/table/" + source["table"].rsplit(":", 1)[1]
+        assert source["retrieved_at"] and source["table_updated"]
 
 
 def test_the_country_figure_is_ssbs_own_and_not_below_the_sum_of_kommuner():

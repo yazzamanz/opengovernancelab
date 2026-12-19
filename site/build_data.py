@@ -24,7 +24,7 @@ from pathlib import Path
 from law_graph_agent.parser import parse_law_html
 from ogl_ontology.groups import MAIN_ALTERNATIVE
 from ogl_ontology.groups.users import load_measures
-from ogl_ontology.ids import lov_id_from_any
+from ogl_ontology.ids import document_url, lov_id_from_any
 from ogl_ontology.impact import impact
 from ogl_ontology.links import BasedOnIndex, PackSectionIndex
 
@@ -90,6 +90,11 @@ def main() -> int:
     for ref in sorted({l["legal_basis"]["ref"] for l in group_links}):
         record = impact(ref, **shared)
         record.pop("kommuner")
+        # The ELI stays as the identifier. The address for reading is the document page on lovdata.no.
+        query = record["query"]
+        query["read_url"] = document_url(query["document"].split(":", 1)[1], "lov", query.get("section_number"))
+        for regulation in record["regulations"]:
+            regulation["read_url"] = document_url(regulation["id"].split(":", 1)[1], "forskrift")
         record["law"] = titles[record["query"]["document"]]
         queries.append(record)
 
@@ -139,6 +144,8 @@ def main() -> int:
             "group_links_sha256": _sha(args.group_links),
             "service_links_sha256": _sha(args.service_links),
             "users_manifest_sha256": _sha(args.users_manifest) if args.users_manifest else None,
+            "ssb_sources": sorted({d["table"]: d for p in profiles for d in p.get("source_details", [])}.values(),
+                                  key=lambda d: d["table"]),
             "ssb_tables": sorted({t for p in profiles for t in p["sources"]}
                                  | {m["table"] for p in profiles for g in p["groups"] for a in g["service_areas"]
                                     for m in a.get("measures", [])}),

@@ -5,7 +5,7 @@ date: "2026-12-18"
 status: proposed
 source: "Issue #3 draft v0.1, reconciled on 18 Dec 2026 with main law_graph_agent and merged PR #21; sections 1-4 brought in line with main ea946c3 (PRs #32, #34, #35) in PR #38; SSB population, user groups and `GJELDER_GRUPPE` added for issue #41; KOSTRA service users for issue #43"
 related:
-  issues: [3, 10, 12, 13, 18, 41, 43, 51, 53, 56, 61, 62]
+  issues: [3, 10, 12, 13, 18, 41, 43, 51, 53, 56, 61, 62, 64]
   prs: [21, 22, 26, 32, 34, 35, 38, 42, 44, 45, 49, 50, 52]
 sources:
   - id: issue-3
@@ -376,10 +376,19 @@ The draft's single flat object is not what the code writes. Record the shape bel
 
 **Service and service-legal-link (PR #21).** Nested `provenance`:
 
+**Links a reader can open (issue #64).** An identifier is not always an address.
+
+- **`uri` on a service is the identifier the catalogue published.** It is not a link: 1,602 of 1,610 are on `platform.altinn.no/resourceRegistry/…` and answer 404 in a browser. `catalogue_page` is the page about the service on data.norge.no (`https://data.norge.no/nb/services/{id}`), built from the id of the catalogue's own record of the service. It is null when the catalogue gives no record id, more than one, or one not shaped like the ids the pages use. All 1,610 had a page on 19 December 2026.
+- **`provenance.source_url` is where the data was fetched.** For the catalogue that is a SPARQL endpoint, which answers a query and says 404 when opened without one. `provenance.source_page` is a page about the source a reader can open (the dataset page on data.norge.no), or null.
+- **The ELI of a law or regulation is its identifier.** Opened in a browser, `https://lovdata.no/eli/…` shows a table of metadata that Lovdata marks as a beta, not the text. `ogl_ontology.ids.document_url` gives the address for reading: `https://lovdata.no/dokument/NL/lov/{id}` for a law in force (with `/§{number}` for a section) and `https://lovdata.no/dokument/SF/forskrift/{id}` for a central regulation. It is built from the id and never checked against lovdata.no: Lovdata's robots.txt disallows automated access, its terms forbid bulk download there, and it answers 200 with an error page for an address that does not exist. No test and no CI job may request a lovdata.no page.
+- **Derived records say when their inputs were fetched.** `kommune_user_groups` and `kommune_service_costs` keep `sources` (table ids) and add `source_details`: per SSB table `table`, `link` (`https://www.ssb.no/statbank/table/{number}`), `retrieved_at` and `table_updated` (when SSB last changed the table). Curated group links have no source fetch; they carry the legal basis they rest on.
+- **DFØ replaces its file in place every month**, so `source_url` there names the address and not the content. The checksum in the manifest is what identifies the file that was read.
+
 ```json
 {
   "source": "fdk",
   "source_url": "https://sparql.fellesdatakatalog.digdir.no",
+  "source_page": "https://data.norge.no/nb/datasets/1c1bea60-90de-3f52-9b2f-0329386a1013",
   "source_uri": "https://platform.altinn.no/resourceRegistry/ssb-vedtak",
   "retrieved_at": "2026-12-18T12:00:00Z",
   "query_sha256": "...",

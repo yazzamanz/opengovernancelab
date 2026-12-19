@@ -204,6 +204,7 @@ def test_every_record_has_provenance_with_licence_and_attribution(records):
         assert record["provenance"] == {
             "source": "fdk",
             "source_url": fdk.ENDPOINT,
+            "source_page": fdk.SOURCE_PAGE,
             "source_uri": record.get("uri", record.get("service_uri")),
             "retrieved_at": RETRIEVED_AT,
             "query_sha256": SHA,

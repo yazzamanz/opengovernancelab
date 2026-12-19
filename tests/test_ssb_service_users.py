@@ -171,3 +171,24 @@ def test_measure_must_have_a_link(monkeypatch):
     monkeypatch.setattr(user_layer, "_rows", lambda name: rows)
     with pytest.raises(ValueError):
         user_layer.load_measures()
+
+
+def test_source_details_give_a_reader_link_and_the_time_each_table_was_fetched():
+    from ogl_ontology.groups import source_details
+    records = [
+        {"table": "ssb:table:14522", "table_updated": "2026-03-16T07:00:00Z", "provenance": {"retrieved_at": "2026-12-19T05:40:44Z"}},
+        {"table": "ssb:table:14522", "table_updated": "later", "provenance": {"retrieved_at": "later"}},
+        {"table": "ssb:table:07459", "provenance": {}}, None, {"no": "table"}]
+    assert source_details(records) == [
+        {"table": "ssb:table:07459", "link": "https://www.ssb.no/statbank/table/07459", "retrieved_at": None, "table_updated": None},
+        {"table": "ssb:table:14522", "link": "https://www.ssb.no/statbank/table/14522",
+         "retrieved_at": "2026-12-19T05:40:44Z", "table_updated": "2026-03-16T07:00:00Z"}]
+
+
+def test_the_reading_address_is_the_document_page_and_not_the_eli():
+    import pytest
+    from ogl_ontology.ids import InvalidLegalId, document_url
+    assert document_url("2005-06-17-64", section_number="16") == "https://lovdata.no/dokument/NL/lov/2005-06-17-64/§16"
+    assert document_url("2005-12-16-1477", "forskrift") == "https://lovdata.no/dokument/SF/forskrift/2005-12-16-1477"
+    with pytest.raises(InvalidLegalId):
+        document_url("2005-06-17-64", "rundskriv")

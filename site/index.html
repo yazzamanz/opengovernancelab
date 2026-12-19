@@ -104,7 +104,7 @@ function render() {
   let h = '';
 
   h += `<div class="card"><h2>${esc(q.law.title)}, § ${esc(q.query.section_number)}</h2>
-    <p class="muted"><a href="${esc(q.query.eli)}">${esc(q.query.eli)}</a> · node i lovgrafen: <code>${esc(q.query.section)}</code></p>`;
+    <p class="muted"><a href="${esc(q.query.read_url)}">Les paragrafen på lovdata.no</a> · ELI (identifikator): <code>${esc(q.query.eli)}</code> · node i lovgrafen: <code>${esc(q.query.section)}</code></p>`;
 
   h += `<h2 style="margin-top:14px">Tjenesteområder som hviler på bestemmelsen</h2>`;
   if (!areas.length) h += `<p class="muted">Ingen.</p>`;
@@ -134,7 +134,7 @@ function render() {
 
   h += `<div class="card"><h2>Forskrifter gitt med hjemmel i bestemmelsen</h2>
     <p class="muted">${onSection.length} forskrifter oppgir denne paragrafen som hjemmel. ${q.regulations.length - onSection.length} andre har hjemmel i en annen paragraf i loven, eller i loven som helhet, og vises ikke.</p>`;
-  h += onSection.length ? `<ul>${onSection.map(r => `<li><a href="${esc(r.eli)}">${esc(r.title)}</a></li>`).join('')}</ul>` : '';
+  h += onSection.length ? `<ul>${onSection.map(r => `<li><a href="${esc(r.read_url)}">${esc(r.title)}</a></li>`).join('')}</ul>` : '';
   h += `</div>`;
 
   h += `<div class="card"><h2>Tjenester i Felles datakatalog</h2>
@@ -166,7 +166,7 @@ fetch('data/impact.json').then(r => { if (!r.ok) throw new Error(r.status); retu
     .map(x => `<option value="${esc(x.code)}">${esc(x.name)}</option>`).join('');
   q.onchange = k.onchange = render;
   render();
-  document.getElementById('foot').innerHTML = `Kilder: Statistisk sentralbyrå (tabellene ${d.inputs.ssb_tables.map(t => esc(t.replace('ssb:table:', ''))).join(', ')}; Klass 131), Lovdata (NLOD 2.0), Felles datakatalog (Digdir).
+  document.getElementById('foot').innerHTML = `Kilder: Statistisk sentralbyrå (tabellene ${d.inputs.ssb_sources.map(s => `<a href="${esc(s.link)}">${esc(s.table.replace('ssb:table:', ''))}</a> hentet ${esc((s.retrieved_at || 'ukjent tid').slice(0, 10))}`).join(', ')}; Klass 131), Lovdata (NLOD 2.0), Felles datakatalog (Digdir).
     Bygget ${esc(d.built_at)} av <code>site/build_data.py</code>. Koblingene mellom tjenesteområde og målgruppe er kuratert av prosjektet og ikke gjennomgått av fagfolk.
     Kildekode: <a href="https://github.com/yazzamanz/opengovernancelab">github.com/yazzamanz/opengovernancelab</a> (Apache-2.0).`;
 }).catch(e => { document.getElementById('out').innerHTML = `<div class="card">Kunne ikke lese data (${esc(e.message)}).</div>`; });
