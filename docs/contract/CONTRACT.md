@@ -5,7 +5,7 @@ date: "2026-12-18"
 status: proposed
 source: "Issue #3 draft v0.1, reconciled on 18 Dec 2026 with main law_graph_agent and merged PR #21; sections 1-4 brought in line with main ea946c3 (PRs #32, #34, #35) in PR #38; SSB population, user groups and `GJELDER_GRUPPE` added for issue #41; KOSTRA service users for issue #43"
 related:
-  issues: [3, 10, 12, 13, 15, 18, 39, 41, 43, 51, 53, 56, 58, 59, 60, 61, 62, 63, 64, 70, 71, 72, 73, 74, 75, 76, 87, 90, 92, 94, 102]
+  issues: [3, 10, 12, 13, 14, 15, 18, 39, 41, 43, 51, 53, 56, 58, 59, 60, 61, 62, 63, 64, 70, 71, 72, 73, 74, 75, 76, 87, 90, 92, 94, 102]
   prs: [21, 22, 26, 32, 34, 35, 38, 42, 44, 45, 49, 50, 52]
 sources:
   - id: issue-3
@@ -303,6 +303,15 @@ A section id in `to` is looked up in the law graph by law and section number. It
 - **`post_group` is read off the post number**, by the state budget's own ranges: `operations` 01–29, `investment` 30–49, `transfers_within_state` 50–59, `transfers_to_kommuner` 60–69, `transfers_to_others` 70–89 (which also holds grants to state-owned bodies), `loans_and_capital` 90–99. DFØ gives 50–59 and 70–89 the same name; they are kept apart here because the first stays inside the state. The run fails when DFØ's `Post_type` disagrees with the post number.
 - **Several adopted rows for one post are summed** and counted in `adopted_rows`.
 - **Licence not established.** The manifest records `claimed: null`, `verified: false`.
+
+**`state_transfers` (issue #14, first part).** What `core/ontology/lab/run_state_transfers.py` emits from `ogl_ontology.budget.transfers`: one record per year with every post 60 to 69 of the state budget.
+
+- **`class`** is read off the side of the budget: `transfer_out` for an expenditure post, `payment_in` for an income post (chapters from 3000). No post falls outside the two.
+- **`level_as_named`** is `kommune`, `fylkeskommune`, `kommune og fylkeskommune` or `not_named`, read from the words of the chapter's and the post's own names and nothing else (`level_basis: words_in_the_names`). "Barnehager" names no level, and gets none.
+- **`curated_links`** are the hand-written links of `state_budget_links.csv` that cover the post.
+- **Fields per post:** `budget_line`, `kapittel`, `kapittel_name`, `post`, `post_name`, `department`, `class`, `adopted`, `appropriation`, `level_as_named`, `level_basis`, `curated_links`. The record also has `summary` and `what_is_not_here`.
+- **What a post pays for, as a service or a KOSTRA function, is not worked out.** The issue's `OVERFOERES_TIL` mapping to KOSTRA functions is not built; this is the list it would start from.
+- **On DFØ's file fetched 19 December 2026.** 2025: 103 posts, 100 transfers out (351.4 billion kroner adopted) and 3 payments in (2.7 billion). 2026: 101 posts, 98 out (363.3 billion) and 3 in (3.1 billion). For 2026 the names say kommune for 28 posts (59 % of the money), fylkeskommune for 5 (16 %), both for 4 (10 %) and neither for 61 (15 %). 13 posts with 73 % of the money have a curated link, nearly all of it the general grant; 85 posts, 96.8 billion kroner, have none. The largest without one are the compensation for value added tax (33.6 billion), the integration grant (17.4 billion) and the grant for resource-demanding services (14.2 billion).
 
 **`state_budget_view` and the budget links (issues #10 and #12, first part).** One record per year from `ogl_ontology.budget`: `split` (adopted expenditure by post group, with `operations_and_investment`, `transfers_to_kommuner_and_others`, `moved_inside_the_state_or_lent`), `links`, `general_grant_seen_twice`, `not_covered`.
 
