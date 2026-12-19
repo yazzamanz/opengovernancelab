@@ -10,7 +10,7 @@ Sections are put in the order of `sha256("duty-test-1|" + section id)` and taken
 |---|---|---|
 | `marked` | every section the reader marks | 80 |
 | `marked_nynorsk` | marked sections written in Nynorsk that are not in `marked` | 30 |
-| `unmarked` | sections the reader does not mark, whose text names a kommune | 60 |
+| `unmarked` | sections the reader does not mark, whose text has the letters `kommun` | 60 |
 | `kostra_guide` | the sections of law that chapter 7 of the KOSTRA guide cites | all |
 
 `sample.json` holds the section ids. `python core/ontology/lab/run_duty_pattern_test.py draw` writes the text of each section for the readers, into a folder outside the repository.
@@ -37,6 +37,7 @@ When a section holds several duties, the label is the first that applies in the 
 - `labels_builder.json`: the builder session's answers.
 - `labels.json`: the QA session's answers, read without the builder's.
 - Each is `{section id: {"duty": "yes" or "no", "kind": … or null, "note": optional}}`.
+- `gives_a_right_without_a_duty_in_words: true` may be added where the section gives a person a right ("har krav på", "har rett til") and puts no duty on a kommune in words. Such a section is `duty: no`. It is counted apart, because it is the kind of section a list of services needs and this reader cannot find.
 
 Both readers are AI sessions. No lawyer has judged a section.
 
@@ -55,4 +56,5 @@ Each share has a range (Wilson, 95 per cent), because the samples are small.
 ## What the test cannot tell
 
 - A section that gives a person a right and never names a kommune is in no group here. The KOSTRA guide's citations are the only check on those.
+- The unmarked group is drawn on the letters `kommun`, which also stand in "kommunikasjon". Many drawn sections have nothing to do with a kommune. That makes the group a weaker test than its size suggests. It does not push the count of missed sections up or down.
 - The reader was written after its author had seen what an earlier version marked in six sections the project already uses. Those six are not in the count.

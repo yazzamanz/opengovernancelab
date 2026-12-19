@@ -90,3 +90,54 @@ def test_candidates_read_laws_in_force_and_nothing_else():
     assert report["laws_read"] == 1 and report["laws_left_out"] == {"amendment_act": 1, "law_outside_folder_nl": 1}
     assert report["sections_read"] == 2 and report["sections_not_in_force_left_out"] == 1
     assert report["sections_that_name_a_kommune"] == 2 and report["candidate_sections"] == 1
+
+
+# --- the test runner: the draw and the count -----------------------------------------------------------------
+
+import importlib.util
+from pathlib import Path
+
+_spec = importlib.util.spec_from_file_location("run_duty_pattern_test", Path(__file__).parents[1] / "core/ontology/lab/run_duty_pattern_test.py")
+runner = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(runner)
+
+
+def test_draw_is_by_hash_order_and_the_same_every_time():
+    found = candidates(GRAPH)
+    first, second = runner.draw(found), runner.draw(found)
+    assert first == second
+    assert first["marked"] == ["section:2001-01-01-1:p1"] and first["unmarked"] == ["section:2001-01-01-1:p2"]
+    assert first["_pool"] == {"marked": 1, "unmarked_naming_a_kommune": 1}
+
+
+def test_count_of_one_group_and_what_is_not_labelled():
+    labels = {"a": {"duty": "yes", "kind": "service"}, "b": {"duty": "yes", "kind": "authority"}, "c": {"duty": "no", "kind": None, "gives_a_right_without_a_duty_in_words": True}}
+    counted = runner.judged(["a", "b", "c", "d"], labels)
+    assert counted["labelled"] == 3 and counted["not_labelled"] == ["d"]
+    assert counted["duty_on_a_kommune"]["hits"] == 2 and counted["duty_on_a_kommune"]["share"] == 0.667
+    assert counted["duty_is_a_service"]["hits"] == 1 and counted["kinds_of_duty"]["authority"] == 1
+    assert counted["gives_a_right_without_a_duty_in_words"] == 1
+    assert runner.interval(0, 0) is None and runner.interval(5, 10) == [0.237, 0.763]
+
+
+def test_agreement_between_two_readers():
+    first = {"a": {"duty": "yes", "kind": "service"}, "b": {"duty": "no", "kind": None}, "c": {"duty": "yes", "kind": "other"}, "d": {"duty": "no", "kind": None}}
+    second = {"a": {"duty": "yes", "kind": "authority"}, "b": {"duty": "no", "kind": None}, "c": {"duty": "no", "kind": None}, "d": {"duty": "no", "kind": None}}
+    agreed = runner.agreement(["a", "b", "c", "d", "e"], first, second)
+    assert agreed["sections_both_labelled"] == 4 and agreed["same_answer_on_duty"] == 3 and agreed["differ"] == ["c"]
+    assert agreed["same_answer_on_duty_and_kind"] == 2 and agreed["kappa"] == 0.5
+    assert runner.agreement(["x"], first, second) is None
+
+
+def test_the_committed_sample_and_labels_fit_together():
+    here = Path(__file__).parents[1] / "core/ontology/lab/duty_pattern_test"
+    import json
+    sample = json.loads((here / "sample.json").read_text("utf-8"))
+    labels = json.loads((here / "labels_builder.json").read_text("utf-8"))
+    guide = json.loads((here / "kostra_guide_citations.json").read_text("utf-8"))
+    drawn = sample["marked"] + sample["marked_nynorsk"] + sample["unmarked"]
+    assert len(drawn) == len(set(drawn)) == 170
+    assert set(drawn) | {c["section"] for c in guide["citations"]} == set(labels)
+    for label in labels.values():
+        assert label["duty"] in ("yes", "no") and (label["kind"] in runner.KINDS) == (label["duty"] == "yes")
+        assert not (label.get("gives_a_right_without_a_duty_in_words") and label["duty"] == "yes")

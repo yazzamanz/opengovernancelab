@@ -29,6 +29,8 @@ LIMITS = (
     "Both readers are AI sessions. No lawyer has judged a section.",
     "A section that gives a person a right and never names a kommune is in no drawn group. The sections the KOSTRA guide cites are the only check on those.",
     "The count of missed sections is a share of a sample of 60 multiplied up. Its range is wide.",
+    "The unmarked group is drawn from sections whose text has the letters 'kommun'. That takes in 'kommunikasjon' and the like, so many drawn sections have nothing to do with a kommune.",
+    "The order of work: the reader was committed; the draw and the two questions were committed; then the sections were judged. The reader was not changed after a section was judged.",
     "The words that tell Nynorsk from Bokmål are a count of marker words. A section with few such words is in neither group.",
 )
 
@@ -67,7 +69,8 @@ def judged(sections: list[str], labels: dict) -> dict:
     yes = [s for s in have if labels[s]["duty"] == "yes"]
     kinds = {kind: sum(labels[s].get("kind") == kind for s in yes) for kind in KINDS}
     return {"sections": len(sections), "labelled": len(have), "not_labelled": [s for s in sections if s not in labels],
-            "duty_on_a_kommune": share(len(yes), len(have)), "duty_is_a_service": share(kinds["service"], len(have)), "kinds_of_duty": kinds}
+            "duty_on_a_kommune": share(len(yes), len(have)), "duty_is_a_service": share(kinds["service"], len(have)), "kinds_of_duty": kinds,
+            "gives_a_right_without_a_duty_in_words": sum(bool(labels[s].get("gives_a_right_without_a_duty_in_words")) for s in have)}
 
 
 def agreement(sections: list[str], first: dict, second: dict) -> dict | None:
@@ -126,6 +129,7 @@ def count_reader(sample: dict, found: dict, labels: dict, guide: dict | None) ->
             "judged_to_be_a_service": len(service),
             "of_services_marked": share(sum(s in is_marked for s in service), len(service)),
             "missed": [s for s in with_duty if s not in is_marked],
+            "gives_a_right_without_a_duty_in_words": [s for s in cited if labels.get(s, {}).get("gives_a_right_without_a_duty_in_words")],
         }
     return out
 

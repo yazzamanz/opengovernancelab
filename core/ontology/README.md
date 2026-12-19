@@ -253,6 +253,40 @@ Limits:
 - **Before October 2009 the join gives no case.** QA's baseline found that for 2001–2009 Stortinget's case reference never names the Besl. O., so those laws reach a law decision and no case this way. Those sessions were not read here.
 - **A law decision can be named by more than one case** (`more_than_one_case`), and a law can have more than one decision. Neither is resolved.
 
+## `duties/` (issue #90)
+
+The value cases that end in "who is affected" need a list of the services a kommune gives people, each tied to the section of law that creates it. No open Norwegian list exists. This is the first step towards one: a reader that marks the sections of current law whose words put a duty on a kommune or fylkeskommune.
+
+```
+python -m ogl_ontology.duties GRAPH.json --out /tmp/duty
+```
+
+It writes `kommune_duty_sections.jsonl` and a report. On the packs of December 2026 it marks 416 sections in 81 laws. Opplæringslova has most (66), then plan- og bygningsloven (50) and helse- og omsorgstjenesteloven (33).
+
+**A marked section is a candidate for an editor.** It is not a service and not a link. The reader looks for a kommune right beside a verb of duty and knows nothing more.
+
+**How good it is, measured before anyone builds on it.** The reader, the draw and the questions were committed first. Then 189 sections were judged.
+
+```
+python core/ontology/lab/run_duty_pattern_test.py count GRAPH.json --out /tmp/duty
+```
+
+| Question | Answer (one reader, 19 December 2026) |
+|---|---|
+| Of marked sections, how many put a duty on a kommune? | 70 of 80 (0.88, range 0.79 to 0.93) |
+| Of marked sections, how many are a service to persons? | 24 of 80 (0.30). The rest are case handling (19), the kommune's own running (20) and other duties (7) |
+| Of unmarked sections with the letters `kommun`, how many put a duty on a kommune all the same? | 6 of 60 (0.10, range 0.05 to 0.20) |
+| So how much of the duty sections does the reader find? | About two thirds (0.64, range 0.47 to 0.79) |
+| Marked sections in Nynorsk that put a duty on a kommune | 45 of 48 (0.94). In Bokmål 38 of 45 (0.84) |
+| Of the sections the KOSTRA guide cites that put a duty on a kommune, how many are marked? | 3 of 5 |
+
+**What this means for the list of services.** Two things, and both say the reader is a start and not enough.
+
+- Seven in ten marked sections are not a service. An editor still has to read each one.
+- The sections behind some of the largest services are not marked at all. Sosialtjenesteloven § 18 says those who cannot provide for themselves "har krav på økonomisk stønad" and never names the kommune. The same holds for §§ 29 and 35. A reader for rights is needed beside this one, and it needs its own draw and count.
+
+The ways the reader misses a duty are listed in the contract. The one reader so far wrote the method. The QA session reads the same sections without seeing these answers, and the count then shows how often the two agree.
+
 ## `storting/` (issues #53 and #56)
 
 `ogl_ontology.storting` sets the cases and decisions from the `stortinget` connector against the law graph and the state budget.

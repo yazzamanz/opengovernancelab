@@ -5,7 +5,7 @@ date: "2026-12-18"
 status: proposed
 source: "Issue #3 draft v0.1, reconciled on 18 Dec 2026 with main law_graph_agent and merged PR #21; sections 1-4 brought in line with main ea946c3 (PRs #32, #34, #35) in PR #38; SSB population, user groups and `GJELDER_GRUPPE` added for issue #41; KOSTRA service users for issue #43"
 related:
-  issues: [3, 10, 12, 13, 18, 41, 43, 51, 53, 56, 58, 59, 60, 61, 62, 63, 64, 70, 71, 72, 73, 74, 75, 76, 87]
+  issues: [3, 10, 12, 13, 18, 41, 43, 51, 53, 56, 58, 59, 60, 61, 62, 63, 64, 70, 71, 72, 73, 74, 75, 76, 87, 90]
   prs: [21, 22, 26, 32, 34, 35, 38, 42, 44, 45, 49, 50, 52]
 sources:
   - id: issue-3
@@ -444,6 +444,16 @@ A section id in `to` is looked up in the law graph by law and section number. It
 - **A sending is read only where a full date stands beside it.** "I 2021 ble høringsinstansene invitert" is not read. A sentence that says a proposal has not been on consultation is counted in `not_consulted_sentences` and gives no statement.
 - **`passage` is a short quotation** of the paragraph that states the sending. The rest of the proposition is not kept.
 - **A proposition that is not laid out in chapters, or a chapter that cannot be read,** fails the run.
+
+**Sections of law that put a duty on a kommune (issue #90).** What `python -m ogl_ontology.duties GRAPH.json --out DIR` emits: `kommune_duty_sections.jsonl`, one record (`type: kommune_duty_section`) per section of current law whose text has a kommune or fylkeskommune right beside a verb of duty ("kommunen skal", "skal kommunen", "fylkeskommunen har ansvaret", "kommunane pliktar"), and `kommune_duty_sections_report.json`.
+
+- **A record is a candidate for an editor. It is not a service, and it is not a link.** No `HAR_LOVHJEMMEL` or other link is written from it. `review_status` is `unreviewed` on every record.
+- **Fields.** `id` (`kommune_duty:` plus the section's own id after `section:`), `type`, `method` (`subject_beside_duty_verb`), `method_version`, `section`, `section_number`, `section_title`, `chapter_title`, `law`, `law_title`, `eli`, `levels` (`kommune`, `fylkeskommune`), `statements` (`paragraph`, `paragraph_kind`, `words`, `order` (`subject_first` or `verb_first`), `levels`, `followed_by_not`, `sentence`), `every_statement_followed_by_not`, `also_states_a_right`, `variety_from_words` (`nn`, `nb`, `unclear`), `review_status`.
+- **What is read.** Laws in Lovdata's folder `nl`, without acts that only change, repeal or put into force other laws, and without sections the pack marks as repealed. Regulations are not read.
+- **What the reader cannot see.** A duty written in the present tense ("kommunen gir tilskudd"), in the passive ("besørges av kommunen"), with words between the kommune and the verb ("skal alle kommuner ha"), or on a body of the kommune (kommunestyret, barnevernstjenesten). And a section that gives a person a right without naming a kommune ("har krav på økonomisk stønad").
+- **Measured on 19 December 2026, by one reader, who wrote the method.** The reader marks 416 sections in 81 laws. Of 80 drawn marked sections, 70 put a duty on a kommune (0.88, range 0.79 to 0.93) and 24 of the 80 are a service to persons (0.30). Of 60 drawn unmarked sections with the letters `kommun`, 6 put a duty on a kommune all the same; multiplied up, the reader finds about two thirds of the duty sections that name a kommune (0.64, range 0.47 to 0.79). Of the 19 sections chapter 7 of the KOSTRA guide cites, 5 put a duty on a kommune and 3 of those are marked; 3 more give a person a right with no duty in words, and none of those is marked. The QA session's reading is added to the same files when it is done.
+- **The order of work.** The reader was committed, then the draw and the two questions, then the sections were judged. The reader was not changed after a section was judged. A changed reader needs a new draw.
+- **`core/ontology/lab/duty_pattern_test/`** holds the draw (`sample.json`), the questions (`README.md`), the citations read from the KOSTRA guide (`kostra_guide_citations.json`, licence not verified, citations only) and each reader's answers. Both readers are AI sessions. No lawyer has judged a section.
 
 **The date method is under test and makes no link (issue #76, second part).** `ogl_ontology.lawchain.consultation_dates.match_statement` points a dated statement to a row of the consultation index: by deadline and sending date, then by sending date and a shared word in the title. `core/ontology/lab/run_consultation_date_test.py` counts it against the labels in `core/ontology/lab/consultation_date_test/labels.json` and writes `consultation_date_test.json`.
 
