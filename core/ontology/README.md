@@ -233,6 +233,12 @@ What the count shows:
 - **What it cannot find:** a consultation stated with a year only, one whose deadline in the index differs from the proposition's, and two consultations from the same ministry with the same deadline sent a day apart.
 - **The one-reader group has one reader.** Where two readers compared, one had missed 5 of 38 pages and the other 1, so recall in that group is probably too high.
 
+**Read the count with three things in mind.**
+
+- **It is a count on the sample the method was written from.** The method was written by a reader who had already read the sampled propositions. The count is on that same sample and is not an estimate for propositions the method has not seen. A decision to publish suggested links needs a count on a fresh sample, drawn and labelled before the method is touched again.
+- **The one-reader figures are the least sure.** In the one-reader group the reader is also the author of the method. Recall there (0.97, against 0.82 where two readers agreed) is the figure most likely to be too high.
+- **The order of work.** The method was committed; a first run found 4 pages right and missed 72, because the reader of propositions read one chapter of each; the reader was fixed and the method left as it was; the second run gave the count; no variant was tried after a score.
+
 No suggested link is published from this.
 
 Limits:

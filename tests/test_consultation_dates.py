@@ -80,6 +80,8 @@ def test_the_count_script_counts_right_wrong_and_missed(tmp_path):
     assert report["by_group"]["one_reader"]["propositions_with_exactly_the_label"] == 1
     assert set(report["by_session"]) == {"2024-2025"}
     assert "link" not in {r.get("type") for r in report["propositions"]}
+    limits = " ".join(report["limits"])
+    assert "fresh sample" in limits and "author of the method" in limits and "no variant was tried" in limits
 
 
 def test_the_range_is_wide_for_few_cases():

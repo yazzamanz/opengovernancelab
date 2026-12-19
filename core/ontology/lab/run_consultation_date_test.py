@@ -21,6 +21,12 @@ from pathlib import Path
 
 from ogl_ontology.lawchain.consultation_dates import match_proposition
 
+LIMIT_SAME_SAMPLE = ("The method was written by a reader who had already read the sampled propositions. The count is on that same sample and"
+                     " is not an estimate for propositions the method has not seen. A decision to publish suggested links needs a count on a fresh sample, drawn and labelled before the method is touched again.")
+LIMIT_ONE_READER = ("In the one-reader group the reader is also the author of the method. Recall there (0.97, against 0"
+                    ".82 where two readers agreed) is the figure most likely to be too high.")
+LIMIT_ORDER = ("The order of work: the method was committed; a first run found 4 pages right and missed 72, because "
+               "the reader of propositions read one chapter of each; the reader was fixed and the method left as it was; the second run gave the count; no variant was tried after a score.")
 LABELS = Path(__file__).with_name("consultation_date_test") / "labels.json"
 
 
@@ -102,7 +108,8 @@ def main(argv: list[str] | None = None) -> int:
         "two_readers_and_one_reader_together": count(main_rows),
         "by_session": {s: count([r for r in main_rows if r["session"] == s]) for s in sorted({r["session"] for r in main_rows})},
         "by_rule": rules,
-        "limits": ["70 propositions from two sessions; the ranges are wide.",
+        "limits": [LIMIT_SAME_SAMPLE, LIMIT_ONE_READER, LIMIT_ORDER,
+                   "70 propositions from two sessions; the ranges are wide.",
                    "The one_reader group has one reader. Where two readers compared, one had missed 5 of 38 pages and the other 1.",
                    "A consultation stated with a year only, or sent by a body that is not a ministry, cannot be found by this method."],
         "propositions": rows,
