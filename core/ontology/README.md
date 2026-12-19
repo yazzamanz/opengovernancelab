@@ -92,6 +92,24 @@ python core/ontology/lab/run_kommune_costs.py --accounts /tmp/ssb/ssb_kommune_ac
 - Cost per resident is given only where the law sets an age. Care services are divided by users of all ages instead.
 - Benefits the state pays to households, tax deductions and the state budget are not in yet.
 
+## `budget/` (issues #10 and #12, first part)
+
+`ogl_ontology.budget` reads the state budget lines from the `dfo_statsregnskap` connector and gives, for one year:
+
+- **The split** of adopted expenditure into the state's own operations and investment, transfers to kommuner, transfers to others (households, organisations, companies), money moved inside the state, and loans and capital. The split is the state budget's own rule: it is read off the post number.
+- **Curated links** (`budget/data/state_budget_links.csv`) from budget lines to the general grant, to service areas (earmarked grants and the state's own spending), and to benefits paid to households, with a user group where a law states the age.
+
+```bash
+python -m dfo_statsregnskap appropriations --out /tmp/budget          # downloads DFØ's file, about 28 MB out
+python core/ontology/lab/run_state_budget.py --lines /tmp/budget/state_budget_lines.jsonl --year 2026 \
+    --profiles /tmp/ssb/kommune_user_groups.jsonl --costs /tmp/ssb/kommune_service_costs.jsonl --out /tmp/budget
+```
+
+- A transfer to kommuner shows up again as spending in the kommune accounts. It is the same money and is never added to it.
+- The general grant is linked to the level that receives it and to no service.
+- A benefit per resident is the appropriation divided by all residents in the group, not what a recipient gets.
+- Eleven links cover about a quarter of adopted expenditure. Tax deductions and the state accounts are not in.
+
 ## `impact/` (issue #18, without cost)
 
 `ogl_ontology.impact` answers: if this law or section changes, what does it touch? It follows the links that already exist: regulations issued under it, catalogue services that state it as legal basis, service areas that rest on it, and for every kommune the residents and users in those service areas' groups.

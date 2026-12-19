@@ -5,8 +5,8 @@ date: "2026-12-18"
 status: proposed
 source: "Issue #3 draft v0.1, reconciled on 18 Dec 2026 with main law_graph_agent and merged PR #21; sections 1-4 brought in line with main ea946c3 (PRs #32, #34, #35) in PR #38; SSB population, user groups and `GJELDER_GRUPPE` added for issue #41; KOSTRA service users for issue #43"
 related:
-  issues: [3, 13, 18, 41, 43]
-  prs: [21, 22, 26, 32, 34, 35, 38, 42, 44, 45, 49]
+  issues: [3, 10, 12, 13, 18, 41, 43]
+  prs: [21, 22, 26, 32, 34, 35, 38, 42, 44, 45, 49, 50]
 sources:
   - id: issue-3
     url: https://github.com/yazzamanz/opengovernancelab/issues/3
@@ -104,14 +104,15 @@ Checked on 18 December 2026 against:
 | `core/agents/law_graph_agent/` | Builder track on main. Schema 1.3.0. Statutes and regulations, SHACL shapes (`shapes/law_graph.shacl.ttl`), `export_regulations.py`, and the store benchmark scripts under `benchmarks/`. No corpus benchmark results are committed (issue #37). | Emitted |
 | `core/connectors/public_services/` | Sources `fdk.py` and `ptv.py` inside one package. Not `core/connectors/fdk_services/`. | On main (merged PR #21) |
 | `core/connectors/ssb_pxweb/` | Package `ssb_pxweb`: population by kommune and one-year age from SSB tables 07459 (registered) and 14746 (projected), and the kommune list from Klass 131. For issue #43 it also reads the users of municipal services from four KOSTRA tables (14522, 11980 for all schools and for municipal schools, 12275, 12003), latest year. For issue #13 it also reads kommune accounts for the latest year: spending and income per service function (table 12367, kommunekonsern) and how the kommune is financed (table 12364). It is not a table catalogue (issue #15) and not a region history (issue #5). | Added for issue #41 |
-| `core/connectors/altinn_resources/`, `dfo_statsregnskap/`, `ssb_klass/`, `stortinget/` | Not in the repository. | Provisional |
+| `core/connectors/dfo_statsregnskap/` | Package `dfo_statsregnskap`: state budget appropriations per chapter and post from DFØ's open file, all years in the file. It does not read the state accounts (what was spent) yet. | Added for issue #10 |
+| `core/connectors/altinn_resources/`, `ssb_klass/`, `stortinget/` | Not in the repository. | Provisional |
 | `core/ontology/` | Package `ogl_ontology` at `core/ontology/ogl_ontology/`: `ids` (id builders and the legal-reference resolver) and `links` (asserted service-to-law links, and the shared-basis join) `impact` (the impact query from a law or section; issue #18, without cost) and `groups` (user groups, `GJELDER_GRUPPE` links, kommune profiles; issue #41). Lab scripts in `core/ontology/lab/`. No SHACL shapes for cross-layer links and no `levels.ttl` yet. Changes need review from both tracks. | On main (PRs #32, #35); join added by PR #38 |
 | `data/raw/<source>/<YYYY-MM-DD>/` | Not the path PR #21 uses. Raw downloads are not committed. | Provisional |
 | `data/derived/services/` | The connector writes `{prefix}_services.jsonl`, `{prefix}_legal_links.jsonl`, `{prefix}_services.ttl`, and `{prefix}_services.manifest.json`. The committed manifest is `fdk_services.manifest.json`. The generated JSONL and N-Triples are not in git. The lab scripts write `service_law_links_asserted.jsonl` and `service_regulation_context.jsonl` to a folder the caller names; neither is committed. | On main (merged PR #21) |
 | `data/manifests/<source>.json` | Not created. Checksums live in the derived-services manifest. | Draft path, unused |
 | `data/curated/` | Not in the repository. The curated user groups and service areas ship inside the package, at `core/ontology/ogl_ontology/groups/data/`. | Provisional |
 | `data/derived/ssb/` | `python -m ssb_pxweb population --out …` writes `ssb_population_by_age.jsonl` (about 14 MB, not committed) and `ssb_population.manifest.json`; `python -m ssb_pxweb service-users --out …` writes `ssb_service_users.jsonl` (about 5 MB, not committed) and `ssb_service_users.manifest.json`. `python -m ssb_pxweb accounts --out …` writes `ssb_kommune_accounts.jsonl` (about 45 MB, not committed) and `ssb_kommune_accounts.manifest.json`. The lab scripts write `kommune_service_costs.jsonl`, `group_links.jsonl` and `kommune_user_groups.jsonl` to a folder the caller names. Nothing is committed yet. | Added for issue #41 |
-| `data/derived/<layer>/` for budget, KOSTRA | No connector emits these. | Provisional |
+| `data/derived/budget_state/` | `python -m dfo_statsregnskap appropriations --out …` writes `state_budget_lines.jsonl` (about 28 MB, not committed) and `state_budget.manifest.json`. The lab script writes `state_budget_view_{year}.json` to a folder the caller names. Nothing is committed. | Added for issue #10 |
 | `docs/contract/` | This file. Issues stay on GitHub. | On main |
 | `docs/notes/project-knowledge-base.md` | Reference notes from PR #24. Not a second contract. | On main; not edited here |
 
@@ -139,7 +140,7 @@ Rows marked **emitted** were read from the code named in the source column. Rows
 | Resolved service-to-law link | **Emitted.** `link:` plus the first 20 hex characters of sha256(`HAR_LOVHJEMMEL`, newline, source link id). One per `service_legal_link`. | main `ogl_ontology.links.asserted.link_id` | `link:` + 20 hex digits |
 | Shared-basis context record | **Emitted by PR #38.** `link:` plus the first 20 hex characters of sha256(`DELER_LOVHJEMMEL`, newline, resolved link id, newline, regulation id). It shares the `link:` prefix with the two rows above; the `type` field tells them apart. | `ogl_ontology.links.chain.context_id` | `link:` + 20 hex digits |
 | Organisation | **Emitted as a field on the service, not as its own node.** `competent_authority[].uri` is the source URI. `id` is the 9-digit orgnr when the URI matches `/organizations/(\d{9})$`, with `id_scheme: no-orgnr`. | PR #21 `fdk.py`, test fixture | `974760673`, `https://organization-catalogue.fellesdatakatalog.digdir.no/organizations/974760673` |
-| State budget line, KOSTRA concept, region | **Provisional. Builders on main; `region_id` is written on kommune profiles (issue #41), the others have no emitter.** `ogl_ontology.ids` has `budget_id` (`budget:state:{year}:{kapittel}[:{post}]`), `kostra_id` (`kostra:{funksjon\|art}:{code}`) and `region_id` (`region:{klass}:{code}@{valid_from}`, from issue #5). No connector writes these ids; `ogl_ontology.groups` composes the region id from the Klass code and validity date the SSB connector records. The budget and KOSTRA forms are a proposal awaiting the owner. | main `ogl_ontology.ids.builders` | `budget:state:2025:0571:60`, `kostra:funksjon:202`, `region:131:0301@2026-01-01` (Oslo as emitted; Klass began a new period at the 2026 name change) |
+| State budget line, KOSTRA concept, region | **Provisional. `region_id` is written on kommune profiles (issue #41), `kostra:funksjon:` ids on cost lines (issue #13), and `budget:state:{year}:{kapittel}:{post}` on state budget lines (issue #10; the connector formats it and a test holds it to the builder).** `ogl_ontology.ids` has `budget_id` (`budget:state:{year}:{kapittel}[:{post}]`), `kostra_id` (`kostra:{funksjon\|art}:{code}`) and `region_id` (`region:{klass}:{code}@{valid_from}`, from issue #5). No connector writes these ids; `ogl_ontology.groups` composes the region id from the Klass code and validity date the SSB connector records. The budget and KOSTRA forms are a proposal awaiting the owner. | main `ogl_ontology.ids.builders` | `budget:state:2025:0571:60`, `kostra:funksjon:202`, `region:131:0301@2026-01-01` (Oslo as emitted; Klass began a new period at the 2026 name change) |
 | SSB population record | **Emitted for issue #41. Provisional form.** `ssb:table:{table}:{contents code}:{kommune code}`, one record per kommune and series. The table itself is `ssb:table:{table}`. | `ssb_pxweb.population` | `ssb:table:14746:Personer:0301` |
 | SSB table observation | **Emitted for issue #43. Provisional form.** `ssb:table:{table}:{contents code}:{variable=code;…}:{kommune code}`, with the variables in name order. One record per kommune and cell. | `ssb_pxweb.users.observation_id` | `ssb:table:11980:KOSelev0000:KOKeierfh0000=KP;KOKtrinn0000=0:0301` |
 | Measure | **Emitted for issue #43. Provisional form.** `measure:{service area slug}:{slug}`, written by hand in `service_area_measures.csv`. | `ogl_ontology.groups.users` | `measure:barnehage:barn` |
@@ -193,7 +194,7 @@ Vedlegg A of the proposal defines the legal relations the law graph already emit
 
 A forskrift node is an allowed endpoint of the same relations. A regulation's `basedOn` header becomes `HJEMLER` edges from the forskrift to the law, section or reference it names.
 
-Cross-layer types. Three are emitted, by `ogl_ontology.links` and `ogl_ontology.groups`; none changes the law-graph schema.
+Cross-layer types. Five are emitted, by `ogl_ontology.links`, `ogl_ontology.groups` and `ogl_ontology.budget`; none changes the law-graph schema.
 
 | Type | Status | Emitter |
 | --- | --- | --- |
@@ -201,7 +202,9 @@ Cross-layer types. Three are emitted, by `ogl_ontology.links` and `ogl_ontology.
 | `HAR_LOVHJEMMEL`, suggested | Not emitted. Would carry `method`, `confidence`, `evidence`, `review_status` (issue #8). | None |
 | `DELER_LOVHJEMMEL`, `link_class: context` | **Emitted by PR #38. Name confirmed by the owner on 2026-12-19.** A service and a regulation name the same law. | `ogl_ontology.links.chain` |
 | `GJELDER_GRUPPE`, `link_class: curated` | **Emitted for issue #41.** A user group is the user base of a service area. Curated by the Claude track, not reviewed. | `ogl_ontology.groups` |
-| `FINANSIERES_AV`, `OVERFOERES_TIL`, `MAALES_AV`, `I_REGION`, `TILHOERER_NIVAA` | Proposed. Not emitted. | None |
+| `FINANSIERES_AV`, `link_class: curated` | **Emitted for issues #10 and #12.** A service area or a benefit is financed by state budget lines. Curated by the Claude track, not reviewed. | `ogl_ontology.budget` |
+| `OVERFOERES_TIL`, `link_class: curated` | **Emitted for issues #10 and #12.** Budget lines are transferred to a level of government (`level:kommune`, `level:fylkeskommune`). Used for the general grant only. | `ogl_ontology.budget` |
+| `MAALES_AV`, `I_REGION`, `TILHOERER_NIVAA` | Proposed. Not emitted. | None |
 
 **`HAR_LOVHJEMMEL`, asserted.** One record per `service_legal_link`, in input order. No input link is edited or dropped.
 
@@ -254,6 +257,21 @@ A section id in `to` is looked up in the law graph by law and section number. It
 - **`estimate` is not an SSB figure.** `method: constant_rate`, `is_ssb_figure: false`: today's rate times the projected residents in the main alternative. It assumes the share who use the service stays as it is.
 - **Measures are never added together.** The three care service groups overlap.
 - **The groups are not the only users.** In 2025, 100,332 of 213,658 users of home services were under 67. The measures count users in the group's age band only.
+
+**`state_budget_line` (issue #10, first part).** What `dfo_statsregnskap` emits: one record per year and post, in kroner. Fields: `id`, `type`, `year`, `kapittel`, `kapittel_name`, `post`, `post_name`, `side` (`expenditure` for chapters below 3000, otherwise `income`), `post_type` (DFØ's name), `post_group`, `programomraade`, `programkategori`, `fagdepartement`, `adopted` and `adopted_rows`, `changes` and `change_rows`, `appropriation` (adopted plus changes), `carried_in`, `carried_out`, `decisions` (date, kind, DFØ's label, amount), `provenance`.
+
+- **`post_group` is read off the post number**, by the state budget's own ranges: `operations` 01–29, `investment` 30–49, `transfers_within_state` 50–59, `transfers_to_kommuner` 60–69, `transfers_to_others` 70–89, `loans_and_capital` 90–99. DFØ gives 50–59 and 70–89 the same name; they are kept apart here because the first stays inside the state. The run fails when DFØ's `Post_type` disagrees with the post number.
+- **Several adopted rows for one post are summed** and counted in `adopted_rows`.
+- **Licence not established.** The manifest records `claimed: null`, `verified: false`.
+
+**`state_budget_view` and the budget links (issues #10 and #12, first part).** One record per year from `ogl_ontology.budget`: `split` (adopted expenditure by post group, with `own_activity`, `paid_out_of_the_state`, `moved_inside_the_state_or_lent`), `links`, `general_grant_seen_twice`, `not_covered`.
+
+- **Links are curated** (`link_class: curated`, `method: curated_budget_line`, `review_status: unreviewed`), from `state_budget_links.csv`. `kind` is `general_grant` (type `OVERFOERES_TIL`, to `level:kommune` or `level:fylkeskommune`, never to a service), `earmarked_grant` or `state_operations` (type `FINANSIERES_AV`, from a service area), or `household_benefit` (type `FINANSIERES_AV`, from `benefit:{slug}`).
+- **A link names a chapter and either posts or a post group**, so a chapter's operating posts and its transfers can be linked apart. `posts` lists the lines found for the year with `adopted` and `appropriation`; `posts_not_in_budget` lists named posts the year does not have, and `adopted` is then null when none is found.
+- **`group_id` and `basis`.** A benefit has a user group only when a law states the age (`age_in_law`) or the group is a stated approximation (`approximate`). `no_matching_group` means the project has no group that fits. `per_resident_in_group` is the adopted amount divided by all residents in the group, with `is_what_a_recipient_gets: false`.
+- **`general_grant_seen_twice`** puts the state budget's general grant to kommuner next to the general grant in the kommune accounts. It is the same money seen from both sides, possibly for different years, and the two are never added. The same holds for every transfer to kommuner.
+- **Ids.** `link:` plus 20 hex characters of sha256(`state_budget`, newline, the row id). `benefit:{slug}` and `level:{name}` are provisional forms.
+- **Not covered.** Tax deductions, the state accounts, and every budget line without a curated link (about three quarters of adopted expenditure).
 
 **`kommune_service_costs` (issue #13, first part).** One record per kommune, built by `ogl_ontology.groups.costs` from the accounts records. Amounts are in 1000 kroner, as SSB publishes them; per resident and per user are in kroner. These are accounts for one year (`year`), not budgets.
 
