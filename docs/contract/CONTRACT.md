@@ -5,11 +5,7 @@ date: "2026-12-18"
 status: proposed
 source: "Issue #3 draft v0.1, reconciled on 18 Dec 2026 with main law_graph_agent and merged PR #21; sections 1-4 brought in line with main ea946c3 (PRs #32, #34, #35) in PR #38; SSB population, user groups and `GJELDER_GRUPPE` added for issue #41; KOSTRA service users for issue #43"
 related:
-<<<<<<< HEAD
-  issues: [3, 5, 10, 12, 13, 18, 39, 41, 43, 51, 53, 56, 58, 59, 60, 61, 62, 63, 64, 70, 71, 72, 73, 74, 75, 76, 87, 90, 92, 102]
-=======
-  issues: [3, 10, 11, 12, 13, 14, 15, 18, 39, 41, 43, 51, 53, 56, 58, 59, 60, 61, 62, 63, 64, 70, 71, 72, 73, 74, 75, 76, 87, 90, 92, 94, 102]
->>>>>>> claude/budget-decisions-to-storting-cases
+  issues: [3, 5, 10, 11, 12, 13, 14, 15, 18, 39, 41, 43, 51, 53, 56, 58, 59, 60, 61, 62, 63, 64, 70, 71, 72, 73, 74, 75, 76, 87, 90, 92, 94, 102]
   prs: [21, 22, 26, 32, 34, 35, 38, 42, 44, 45, 49, 50, 52]
 sources:
   - id: issue-3
@@ -281,7 +277,6 @@ A section id in `to` is looked up in the law graph by law and section number. It
 
 **`population_by_age`.** What `ssb_pxweb` emits: SSB's figures, unchanged. One record per kommune and series. Fields: `id`, `type`, `table`, `table_updated`, `contents_code`, `series` (`registered` or `projected`), `alternative` and `alternative_label` (null for registered; `MMMM`, `LLML`, `HHMH` by default), `region_klass`, `region_code`, `region_name`, `region_valid_from`, `age_codes`, `years` (year to a list of persons, one per age code), `provenance`. Age is age on 1 January. Klass starts a new period when a kommune changes name, so `region_valid_from` is the start of the current name.
 
-<<<<<<< HEAD
 **Regions over time (issue #5).** What `python -m ssb_pxweb regions` emits, from SSB Klass classifications 131 (kommune), 104 (fylke), 127 (fylkeskommune) and 103 (bydel), over the whole history Klass has.
 
 - **`region_period`** (`regions.jsonl`): one record per period in which Klass gives a region one code and one name. `id` `region:{klass}:{code}@{valid_from}`, `type`, `klass`, `level`, `code`, `name`, `valid_from`, `valid_to` (the first day the code and name no longer hold; null while the period is open), `valid_from_is_first_day_in_klass` (true when the period starts on 1838-01-01, the first day Klass has, so the real start may be earlier), `unspecified` (true for Klass's code "Uoppgitt", which is not a place), `provenance`. A name change starts a new period with the same code.
@@ -290,7 +285,8 @@ A section id in `to` is looked up in the law graph by law and section number. It
 - **What Klass does not have.** There is no table of changes between the fylkeskommune versions of 1972 and 2003, so the changes for fylkeskommuner start in 2003; the manifest says so in `changes_cover_from`. The later start is used only when Klass answers 404; any other failure stops the run. For kommuner and fylker a list that does not start on the first day fails the run.
 - **Against KOSTRA.** The manifest lists the four-digit region codes of KOSTRA table 12367 that are not a kommune code in Klass.
 - **On 19 December 2026:** 1,702 periods (kommune 1,486 over 1,199 codes, fylke 62, fylkeskommune 66, bydel 88) and 2,226 changes (kommune 2,099, fylke 54, fylkeskommune 31, bydel 42). Kommuner on the four days: 422, 356, 357, 357, without "Uoppgitt". Of 839 four-digit region codes in table 12367, 838 are a kommune code in Klass; 2111 is not. Two bydel changes have no period before.
-=======
+- **Licence:** SSB's CC BY 4.0, claimed, not verified.
+
 **SSB's table catalogue (issue #15).** What `python -m ssb_pxweb tables` emits.
 
 - **`ssb_table`** (`tables.jsonl`): one record per table SSB lists in Statistikkbanken. `id` `ssb:table:{number}`, `type`, `table`, `label`, `updated`, `first_period`, `last_period`, `time_unit`, `category`, `subject_code`, `variable_names`, `paths` (the subject paths SSB files the table under, each step with `id` and `label`), `link`, `provenance`.
@@ -298,7 +294,6 @@ A section id in `to` is looked up in the law graph by law and section number. It
 - **Hard checks:** the number of tables equals the number SSB states in the same answer; no id is used twice; every table named with `--variables` is in the list.
 - **On 19 December 2026:** 3,795 tables, the number SSB states, under 23 top subjects. Table 14746 has 373 regions, 106 ages, 9 alternatives and 25 years.
 - **Nothing is linked.** A table is not tied to a law, a service or a KOSTRA function here.
->>>>>>> claude/budget-decisions-to-storting-cases
 - **Licence:** SSB's CC BY 4.0, claimed, not verified.
 
 **`kommune_user_groups`.** One record per kommune, built by `ogl_ontology.groups` from the records above and the links. Fields: `id`, `type`, `region_id`, `region_code`, `region_name`, `registered_year`, `registered_total`, `counts_are` (`residents_in_age_band`), `sources`, and `groups`: `group_id`, `label`, `partition`, `registered`, `projected` (alternative to year to persons, for 2030, 2040 and 2050), `change_pct` (main alternative against registered; a large percentage on a small count, such as 3 residents, says little), `service_areas`. A count is the number of residents in the age band. It is not the number of people who use the service.

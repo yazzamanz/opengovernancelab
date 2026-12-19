@@ -164,6 +164,9 @@ def run_regions(out: Path, to: str, retrieved_at: str | None = None, get=get_jso
                 "records": len(periods), "changes": len(changes), **facts, "licence": population.LICENCE, "outputs": outputs,
                 "failures": failures, "ok": not failures}
     (out / REGIONS_MANIFEST).write_text(json.dumps(manifest, ensure_ascii=False, indent=2, sort_keys=True) + "\n")
+    return manifest
+
+
 TABLES_FILE, VARIABLES_FILE, TABLES_MANIFEST = "tables.jsonl", "variables.jsonl", "ssb_tables.manifest.json"
 
 
