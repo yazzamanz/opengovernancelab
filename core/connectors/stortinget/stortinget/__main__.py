@@ -75,6 +75,8 @@ def run(out: Path, session: str, get: api.Get = api.http_get, retrieved_at: str 
         "budget_decisions_with_appropriations": sum(bool(d["appropriations"]) for d in budget),
         "appropriation_rows": sum(len(d["appropriations"]) for d in budget),
         "tables_not_read": sum(d["tables_not_read"] for d in budget),
+        "post_rows_without_amount": sum(d["post_rows_without_amount"] for d in budget),
+        "source_sha256_note": "The answers carry the time they were made, so the checksums differ on every fetch.",
         "follow_up_of_requests": "not in the source",
         "licence": LICENCE, "outputs": outputs, "failures": failures, "ok": not failures,
     }

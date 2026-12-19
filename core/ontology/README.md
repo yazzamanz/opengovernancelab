@@ -157,14 +157,16 @@ python core/ontology/lab/run_storting_tracker.py --stortinget /tmp/stortinget --
 
 On 19 December 2026, sessions 2025-2026 and 2026-2027 together:
 
-- 655 requests to the government. 47 name a law in the graph; in 3 of them the name is shared by two laws. 11 name a section, and all 11 are in the graph.
-- 145 law cases. The title of 120 names a law in the graph.
-- 102 laws are named by a unique name at least once.
-- Budget 2026: 1,598 chapters and posts in Stortinget's decisions. 1,597 have the same amount as DFØ's adopted budget. One (chapter 5999 post 90) is not in DFØ's file. 50 posts in DFØ's file are not in the tables read.
+- 860 cases (993 rows: 133 cases were carried over and are listed under both sessions) and 1,627 decisions.
+- 655 requests to the government. 47 name a law in the graph; in 3 of them the name is shared by two laws. 11 write a section straight after a unique name, and all 11 are in the graph. A section after an ambiguous name is not read (three requests write one after `motorferdselloven`).
+- 133 law cases. The title of 112 names a law in the graph.
+- 105 laws are named by a unique name at least once.
+- Budget 2026: 1,598 chapters and posts in Stortinget's decisions. 1,597 have the same amount as DFØ's adopted budget. One (chapter 5999 post 90) is not in DFØ's file. Four posts with an adopted amount in DFØ's file are not in the decisions' amounts: post 24 "Driftsresultat" under chapters 2445, 2460, 2470 and 5440, where Stortinget's table gives the parts on the rows below and no amount on the post row. The connector counts four such rows. A further 46 posts in DFØ's file have no adopted row; they came into the budget during the year and are counted apart.
 
 Limits:
 
 - **No follow-up status.** Stortinget's data does not say whether a request has been followed up.
 - **Most requests name no law.** 608 of 655 do not write a law's name. Nothing is guessed from their subject.
-- **The name check was read by hand for a sample only**: 25 requests with a short-name mention, drawn at random, all named the law found. That is not a measured error rate, and mentions by full title ("lov om …") were not sampled.
+- **The name check is a reading by hand, not a measured error rate.** I read 25 randomly drawn short-name mentions and QA read all 47 request mentions and all full-title matches at `c3b6a78`; none named a wrong law. Law cases that are missed are not counted as errors: 21 law cases name no law in the graph, among them new laws that are not in the pack yet.
+- A case carried over is listed under both sessions by Stortinget. It is one case here, with the record of the last session given and both in `sessions`.
 - Laws passed are not in Stortinget's decision list, and regulations are not matched.

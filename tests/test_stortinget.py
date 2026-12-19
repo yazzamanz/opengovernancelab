@@ -114,12 +114,12 @@ def test_an_unknown_code_is_kept_as_a_number_and_fails_the_run(tmp_path):
 
 
 def test_only_tables_after_bevilges_under_are_read_and_the_first_kroner_column_is_the_amount():
-    rows, other = records.appropriations(BUDGET_MARKUP)
-    assert other == 1
+    rows, other, without_amount = records.appropriations(BUDGET_MARKUP)
+    assert other == 1 and without_amount == 1
     assert [(r["kapittel"], r["post"], r["amount"]) for r in rows] == [
         ("0954", "70", 471303000), ("1800", "01", 250000), ("4800", "10", 700000)]
     assert rows[0]["kapittel_name"] == "Petoro AS"
-    assert records.appropriations("<p>ingen tabell</p>") == ([], 0)
+    assert records.appropriations("<p>ingen tabell</p>") == ([], 0, 0)
 
 
 def test_the_run_writes_both_files_and_a_manifest(tmp_path):
@@ -127,6 +127,7 @@ def test_the_run_writes_both_files_and_a_manifest(tmp_path):
     assert manifest["ok"] is True and manifest["cases"] == 4 and manifest["decisions"] == 4
     assert manifest["decisions_by_kind"] == {"budget": 1, "general": 1, "request_to_government": 2}
     assert manifest["appropriation_rows"] == 3 and manifest["tables_not_read"] == 1
+    assert manifest["post_rows_without_amount"] == 1
     assert manifest["licence"]["claimed"] == "NLOD"
     lines = (tmp_path / f"stortinget_decisions_{SESSION}.jsonl").read_text().splitlines()
     assert len(lines) == 4 and json.loads(lines[0])["provenance"]["retrieved_at"] == "2026-12-19T00:00:00Z"
@@ -186,7 +187,10 @@ def test_the_budget_check_compares_income_without_its_sign_and_names_what_differ
     lines = [_line("0954", "70", 471303000), _line("1800", "01", 260000), _line("4800", "10", -700000, "income"),
              _line("0001", "01", 5), _line("0954", "70", 1, year="2025")]
     check = budget_check(decisions, lines, "2026")
+    lines.append({**_line("0002", "01", 0), "adopted_rows": 0})
+    check = budget_check(decisions, lines, "2026")
     assert check["posts_in_decisions"] == 3 and check["equal"] == 2 and check["dfo_posts_not_in_decisions"] == 1
+    assert check["dfo_posts_added_during_the_year"] == 1 and check["post_rows_without_amount_in_decisions"] == 1
     assert check["differs"] == [{"kapittel": "1800", "post": "01", "budget_line": "budget:state:2026:1800:01",
                                  "stortinget": 250000, "dfo_adopted": 260000, "decisions": ["storting:decision:40000003"]}]
     other = budget_check(decisions, lines, "2025")
@@ -218,3 +222,34 @@ def test_a_law_named_twice_in_one_title_is_counted_once():
     view = tracker(cases, [], LawNames(LAWS))
     assert len(view["law_cases"][0]["law_mentions"]) == 2
     assert view["by_law"][0]["law_cases"] == ["storting:case:5"]
+
+
+def test_a_case_listed_under_two_sessions_is_one_case():
+    first = records.build_cases([_case(2, 3, "Endringer i straffeloven", status=2)], "2025-2026")
+    second = records.build_cases([_case(2, 3, "Endringer i straffeloven", status=1), _case(6, 2, "Annet")], "2026-2027")
+    view = tracker(first + second, [], LawNames(LAWS))
+    assert view["case_rows"] == 3 and view["cases"] == 2 and view["cases_in_more_than_one_session"] == 1
+    assert [(c["id"], c["status"], c["sessions"]) for c in view["law_cases"]] == [
+        ("storting:case:2", "behandlet", ["2025-2026", "2026-2027"])]
+    assert view["summary"]["law_cases"] == 1 and view["summary"]["law_cases_by_status"] == {"behandlet": 1}
+    assert view["by_law"][0]["law_cases"] == ["storting:case:2"]
+
+
+def test_names_lovdata_puts_in_brackets_after_a_title_are_read():
+    names = LawNames([
+        {"id": "law:a", "type": "law", "title": "Lov om pensjonstrygd for fiskere [fiskerpensjonsloven]",
+         "short_title": "Fiskerpensjonsloven"},
+        {"id": "law:b", "type": "law", "short_title": "Nav-loven",
+         "title": "Lov om arbeids- og velferdsforvaltningen (arbeids- og velferdsforvaltningsloven) [Nav-loven]"}])
+    assert names.find("Endringer i lov om pensjonstrygd for fiskere (lukking)")[0]["law"] == "law:a"
+    assert names.find("Endringer i arbeids- og velferdsforvaltningsloven (ansvar)")[0]["law"] == "law:b"
+    assert names.find("etter lov om arbeids- og velferdsforvaltningen og NAV-loven")[0]["law"] == "law:b"
+
+
+def test_a_decision_kind_stortinget_has_not_used_fails_the_run(tmp_path):
+    def get(address):
+        if "/saker?" in address:
+            return json.dumps({"saker_liste": CASES}).encode()
+        return json.dumps({"stortingsvedtak_liste": [_decision(40000009, "LOV", "<p>x</p>")]}).encode()
+
+    assert run(tmp_path, SESSION, get=get)["failures"] == ["unknown_decision_kind"]

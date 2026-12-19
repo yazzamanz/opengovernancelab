@@ -12,8 +12,7 @@ from .api import CASE_STATUSES, CASE_TYPES, DOCUMENT_GROUPS, parse_date
 CASE_TYPE = "storting_case"
 DECISION_TYPE = "storting_decision"
 # Stortinget's own type codes for a decision.
-DECISION_KINDS = {"ANMOD": "request_to_government", "BUDSJETT": "budget", "ANNET": "general",
-                  "GRUNNLOV": "constitution", "LOV": "law"}
+DECISION_KINDS = {"ANMOD": "request_to_government", "BUDSJETT": "budget", "ANNET": "general", "GRUNNLOV": "constitution"}
 _BLOCKS = {"p", "div", "tr", "td", "th", "li", "table", "br"}
 _APPROPRIATION_RE = re.compile(r"\bbevilges\s+under\b", re.IGNORECASE)
 _AMOUNT_RE = re.compile(r"^-?\d{1,3}(?: \d{3})*$|^-?\d+$")
@@ -93,8 +92,9 @@ def plain_text(markup: str) -> str:
     return "\n".join(line for line in lines if line)
 
 
-def appropriations(markup: str) -> tuple[list[dict[str, Any]], int]:
-    """Chapter, post and amount from the tables that follow "bevilges under", and how many other tables there are.
+def appropriations(markup: str) -> tuple[list[dict[str, Any]], int, int]:
+    """Chapter, post and amount from the tables that follow "bevilges under"; the number of other tables; and the
+    number of post rows left out because they have no amount.
 
     A table is read only when its heading has ``Kap.``, ``Post`` and ``Kroner`` and the text before it
     says "bevilges under". The amount is the first ``Kroner`` column; the second holds the chapter's sum.
@@ -102,7 +102,7 @@ def appropriations(markup: str) -> tuple[list[dict[str, Any]], int]:
     positive amount, as Stortinget writes it.
     """
     rows: list[dict[str, Any]] = []
-    other = 0
+    other = without_amount = 0
     for table in _read(markup).tables:
         head = table["rows"][0] if table["rows"] else []
         if not (_APPROPRIATION_RE.search(table["lead"]) and len(head) >= 3 and "Kroner" in head
@@ -121,7 +121,9 @@ def appropriations(markup: str) -> tuple[list[dict[str, Any]], int]:
                 if len(cells) > column and _AMOUNT_RE.match(cells[column]):
                     rows.append({"kapittel": chapter, "kapittel_name": chapter_name, "post": cells[1].zfill(2),
                                  "post_name": cells[2], "amount": int(cells[column].replace(" ", ""))})
-    return rows, other
+                else:
+                    without_amount += 1
+    return rows, other, without_amount
 
 
 def _provenance(provenance: Mapping[str, Any] | None, link: str | None) -> dict[str, Any]:
@@ -160,14 +162,14 @@ def build_decisions(rows: Iterable[Mapping[str, Any]], session: str,
     for row in rows:
         kind = row.get("stortingsvedtak_type") or {}
         markup = row.get("stortingsvedtak_tekst") or ""
-        lines, other_tables = appropriations(markup) if kind.get("id") == "BUDSJETT" else ([], 0)
+        lines, other_tables, without_amount = appropriations(markup) if kind.get("id") == "BUDSJETT" else ([], 0, 0)
         records.append({
             "id": decision_id(row["id"]), "type": DECISION_TYPE, "source_id": row["id"], "session": session,
             "number": row.get("stortingsvedtak_nummer"), "case_id": case_id(row["sak_id"]),
             "kind": DECISION_KINDS.get(kind.get("id"), "other"), "kind_code": kind.get("id"),
             "kind_name": kind.get("navn"), "title": _squash(row.get("stortingsvedtak_tittel") or ""),
             "decided": parse_date(row.get("stortingsvedtak_dato_tid")), "text": plain_text(markup),
-            "appropriations": lines, "tables_not_read": other_tables,
+            "appropriations": lines, "tables_not_read": other_tables, "post_rows_without_amount": without_amount,
             "follow_up": None,
             "provenance": _provenance(provenance, row.get("stortingsvedtak_lenke_url")),
         })

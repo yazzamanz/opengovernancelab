@@ -29,7 +29,8 @@ FOLLOW_UP_NOTE = ("Stortinget's data service does not say whether the government
                   "The government reports that once a year in a white paper, which is not read here.")
 _NAME_RE = re.compile(r"^[a-zæøåéèóò0-9 ,./-]*(?:lov|loven|lova)$")
 _TITLE_RE = re.compile(r"^lov (?:om|um|for|til) .{6,}$")
-_PARENTHESES_RE = re.compile(r"\s*\([^)]*\)\s*$")
+_TRAILING_RE = re.compile(r"(?:\s*(?:\([^()]*\)|\[[^\[\]]*\]))+\s*$")  # "(straffeloven)", "[Nav-loven]", or both
+_BRACKETED_RE = re.compile(r"[(\[]([^()\[\]]+)[)\]]")
 _SECTION_RE = re.compile(r"\s*§§?\s*(\d+(?:-\d+)?(?: ?[a-z]\b)?)")
 _CHAPTER_RE = re.compile(r"\bkap(?:ittel|\.)\s*(\d{1,4})(?:/(\d{4}))?(?:,?\s*post(?:ene)?\s*(\d{1,2}))?", re.IGNORECASE)
 _BUDGET_YEAR_RE = re.compile(r"statsbudsjettet (?:for )?(\d{4})", re.IGNORECASE)
@@ -49,7 +50,8 @@ class LawNames:
     """The names laws go by, from the law graph's ``short_title`` and ``title``.
 
     ``short_title`` is used up to " – " (what follows is an abbreviation) when it ends in "lov", "loven"
-    or "lova". ``title`` is used when it starts with "Lov om" (or um, for, til). Amendment acts
+    or "lova". ``title`` is used when it starts with "Lov om" (or um, for, til), without the names Lovdata
+    puts after it in parentheses or square brackets; those names are used too. Amendment acts
     ("Endringslov til …") give no name, so that a mention of a law goes to the law itself.
     """
 
@@ -64,9 +66,13 @@ class LawNames:
             if short.startswith("endringslov"):
                 continue
             names = set()
-            if len(short) > 5 and _NAME_RE.match(short) and not short.startswith("lov "):
-                names |= _variants(short)
-            for full in (short, _PARENTHESES_RE.sub("", (law.get("title") or "").strip().lower())):
+            title = (law.get("title") or "").strip().lower()
+            trailing = _TRAILING_RE.search(title)
+            for candidate in [short, *(_BRACKETED_RE.findall(trailing.group(0)) if trailing else [])]:
+                candidate = candidate.strip()
+                if len(candidate) > 5 and _NAME_RE.match(candidate) and not candidate.startswith("lov "):
+                    names |= _variants(candidate)
+            for full in (short, _TRAILING_RE.sub("", title)):
                 if _TITLE_RE.match(full):
                     names.add(full)
             for name in names:
@@ -124,14 +130,20 @@ def budget_check(decisions: Iterable[Mapping[str, Any]], lines: Iterable[Mapping
 
     DFØ writes income as a negative amount and Stortinget as a positive one, so income is compared
     without its sign. A chapter and post that several decisions give is added up before comparing.
+    A post DFØ has no adopted row for came into the budget during the year; it is counted apart and
+    not expected in the decisions.
     """
-    adopted = {(line["kapittel"], line["post"]): line for line in lines if str(line["year"]) == str(year)}
+    of_year = {(line["kapittel"], line["post"]): line for line in lines if str(line["year"]) == str(year)}
+    adopted = {key: line for key, line in of_year.items() if line.get("adopted_rows", 1)}
+    no_amount = 0
     voted: dict[tuple[str, str], dict[str, Any]] = {}
     other_years = Counter()
     for decision in decisions:
         if not decision.get("appropriations"):
             continue
         own = budget_year(decision)
+        if own == str(year):
+            no_amount += decision.get("post_rows_without_amount") or 0
         if own != str(year):
             other_years[own or "unknown"] += len(decision["appropriations"])
             continue
@@ -141,7 +153,7 @@ def budget_check(decisions: Iterable[Mapping[str, Any]], lines: Iterable[Mapping
             slot["decisions"].append(decision["id"])
     equal, differs, missing = 0, [], []
     for (chapter, post), slot in sorted(voted.items()):
-        line = adopted.get((chapter, post))
+        line = of_year.get((chapter, post))
         if line is None:
             missing.append({"kapittel": chapter, "post": post, "stortinget": slot["amount"], "decisions": slot["decisions"]})
             continue
@@ -153,7 +165,9 @@ def budget_check(decisions: Iterable[Mapping[str, Any]], lines: Iterable[Mapping
                             "dfo_adopted": figure, "decisions": slot["decisions"]})
     return {"year": str(year), "posts_in_decisions": len(voted), "equal": equal, "differs": differs,
             "not_in_dfo": missing, "dfo_posts_not_in_decisions": len(set(adopted) - set(voted)),
-            "dfo_posts": len(adopted), "rows_for_other_years": dict(sorted(other_years.items())),
+            "dfo_posts_with_an_adopted_amount": len(adopted),
+            "dfo_posts_added_during_the_year": len(of_year) - len(adopted),
+            "post_rows_without_amount_in_decisions": no_amount, "rows_for_other_years": dict(sorted(other_years.items())),
             "income_compared_without_sign": True}
 
 
@@ -161,8 +175,14 @@ def tracker(cases: Iterable[Mapping[str, Any]], decisions: Iterable[Mapping[str,
             sections: Callable[[str, str], list[str]] | None = None,
             budget_lines: Iterable[Mapping[str, Any]] | None = None, year: str | None = None) -> dict[str, Any]:
     """Requests to the government and law cases with the laws they name, grouped by law, and the budget check."""
-    cases, decisions = list(cases), list(decisions)
-    case_by_id = {c["id"]: c for c in cases}
+    decisions = list(decisions)
+    case_by_id: dict[str, dict[str, Any]] = {}
+    case_rows = 0
+    for case in cases:  # a case carried over is listed under both sessions; the last one given is kept
+        case_rows += 1
+        seen = case_by_id.get(case["id"], {}).get("sessions", [])
+        case_by_id[case["id"]] = {**case, "sessions": sorted({*seen, case["session"]})}
+    cases = list(case_by_id.values())
     by_law: dict[str, dict[str, Any]] = {}
 
     def note(mentions: list[dict[str, Any]], key: str, item_id: str) -> None:
@@ -191,10 +211,12 @@ def tracker(cases: Iterable[Mapping[str, Any]], decisions: Iterable[Mapping[str,
             continue
         mentions = names.find(case["title"])
         law_cases.append({"id": case["id"], "title": case["title"], "status": case["status"], "reference": case["reference"],
+                          "sessions": case["sessions"],
                           "document_group": case["document_group"], "law_mentions": mentions,
                           "source_page": (case.get("provenance") or {}).get("source_page")})
         note(mentions, "law_cases", case["id"])
-    view = {"type": "storting_tracker", "sessions": sorted({d["session"] for d in decisions} | {c["session"] for c in cases}),
+    view = {"type": "storting_tracker", "case_rows": case_rows, "cases": len(cases),
+            "cases_in_more_than_one_session": sum(len(c["sessions"]) > 1 for c in cases), "sessions": sorted({d["session"] for d in decisions} | {s for c in cases for s in c["sessions"]}),
             "requests": requests, "law_cases": law_cases,
             "by_law": sorted(by_law.values(), key=lambda s: (-len(s["requests"]) - len(s["law_cases"]), s["law"])),
             "follow_up_note": FOLLOW_UP_NOTE,
@@ -213,14 +235,17 @@ def summarise(view: Mapping[str, Any]) -> dict[str, Any]:
         "requests": len(requests), "requests_naming_a_law": sum(bool(r["law_mentions"]) for r in requests),
         "requests_naming_one_law_by_a_unique_name": named(requests, "unique"),
         "requests_with_an_ambiguous_name": named(requests, "ambiguous"),
-        "sections_named_in_requests": len(sections), "sections_found_in_graph": sum(s["in_graph"] for s in sections),
+        "sections_after_a_unique_name": len(sections), "sections_found_in_graph": sum(s["in_graph"] for s in sections),
         "requests_naming_a_chapter": sum(bool(r["chapters_in_text"]) for r in requests),
         "requests_with_follow_up_status": 0,
+        "cases": view["cases"], "cases_in_more_than_one_session": view["cases_in_more_than_one_session"],
         "law_cases": len(law_cases), "law_cases_naming_a_law": sum(bool(c["law_mentions"]) for c in law_cases),
         "law_cases_by_status": dict(sorted(Counter(str(c["status"]) for c in law_cases).items())),
         "laws_named": len(view["by_law"]),
         "budget_check": None if check is None else {
             "year": check["year"], "posts_in_decisions": check["posts_in_decisions"], "equal": check["equal"],
             "differs": len(check["differs"]), "not_in_dfo": len(check["not_in_dfo"]),
-            "dfo_posts_not_in_decisions": check["dfo_posts_not_in_decisions"]},
+            "dfo_posts_not_in_decisions": check["dfo_posts_not_in_decisions"],
+            "dfo_posts_added_during_the_year": check["dfo_posts_added_during_the_year"],
+            "post_rows_without_amount_in_decisions": check["post_rows_without_amount_in_decisions"]},
     }
