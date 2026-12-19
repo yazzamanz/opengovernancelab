@@ -168,6 +168,52 @@ def test_the_role_of_an_act_is_read_from_the_words_before_it():
     assert _roles(f"Amended by Acts {act(1)} and {act(2)}.") == [("law:2010-01-01-1", "amending_act"), ("law:2010-01-02-2", "amending_act")]
 
 
+def test_som_endret_ved_lov_in_the_singular_binds_one_act_and_the_list_goes_on():
+    def act(date, number):
+        return f'<a href="lov/{date}-{number}">x</a>'
+    res = '<a href="forskrift/2004-06-25-988">res.</a>'
+    # "Endret ved lover 2 mars 1973 nr. 12, 25 juni 2004 nr. 53 (ikr. …) som endret ved lov 17 juni 2005 nr. 84, 19 juni 2026 nr. 45 (i kraft …)"
+    line = (f"Endret ved lover {act('1973-03-02', 12)}, {act('2004-06-25', 53)} (ikr. 1 jan 2005 iflg. {res}) som endret ved lov "
+            f"{act('2005-06-17', 84)}, {act('2026-06-19', 45)} (i kraft 1 juli 2026 iflg. {res}).")
+    assert _roles(line) == [("law:1973-03-02-12", "amending_act"), ("law:2004-06-25-53", "amending_act"),
+                            ("law:2005-06-17-84", "changed_the_amending_act"), ("law:2026-06-19-45", "amending_act")]
+    line = f"Endret ved lov {act('2006-06-30', 45)} som endret ved lov {act('2007-01-26', 3)}, {act('2014-05-09', 16)} (ikr. 1 juli 2014)."
+    assert [role for _, role in _roles(line)] == ["amending_act", "changed_the_amending_act", "amending_act"]
+    line = (f"Tilføyd ved lov {act('2006-06-30', 45)} som endret ved lov {act('2007-01-26', 3)}, {act('2007-06-15', 37)} "
+            f"(i kraft 1 jan 2022 iflg. {res}, tidligere § 46).")
+    assert [role for _, role in _roles(line)] == ["amending_act", "changed_the_amending_act", "amending_act"]
+    # the plural binds the acts that follow
+    line = f"Endret ved lov {act('2006-06-30', 45)} som endret ved lover {act('2007-01-26', 3)} og {act('2007-06-15', 37)}."
+    assert [role for _, role in _roles(line)] == ["amending_act", "changed_the_amending_act", "changed_the_amending_act"]
+    # "X og Y" and "X, Y og Z" after the plural all bind, and the list's role comes back after the act that follows "og"
+    line = (f"Endret ved lover {act('2005-06-17', 90)} (ikr. 1 jan 2008) som endret ved lover {act('2007-01-26', 3)} og "
+            f"{act('2007-12-21', 127)}, {act('2008-06-20', 46)}.")
+    assert [role for _, role in _roles(line)] == ["amending_act", "changed_the_amending_act", "changed_the_amending_act", "amending_act"]
+    line = (f"Endret ved lov {act('2005-06-17', 90)} som endret ved lover {act('2007-01-26', 3)}, {act('2007-06-15', 37)} og "
+            f"{act('2007-12-21', 127)}, {act('2008-06-20', 46)} og {act('2009-06-19', 50)}.")
+    assert [role for _, role in _roles(line)] == ["amending_act", "changed_the_amending_act", "changed_the_amending_act",
+                                                  "changed_the_amending_act", "amending_act", "amending_act"]
+    # the first act of the plural written without a link: the linked one after "og" is still bound, the next is not
+    line = f"Endret ved lov {act('2005-06-17', 90)} som endret ved lover 26 jan 2007 nr. 3 og {act('2007-12-21', 127)}, {act('2008-06-20', 46)}."
+    assert [role for _, role in _roles(line)] == ["amending_act", "changed_the_amending_act", "amending_act"]
+    # the singular with its act written without a link: the next link goes on with the list
+    line = f"Endret ved lov {act('2005-06-17', 90)} som endret ved lov 26 jan 2007 nr. 3, {act('2008-06-20', 46)}."
+    assert [role for _, role in _roles(line)] == ["amending_act", "amending_act"]
+    # Lovdata puts the noun inside the link: "som endret ved <a>lover 26 jan 2007 nr. 3</a> og <a>21 des 2007 nr. 127</a>"
+    linked = lambda date, number, text: f'<a href="lov/{date}-{number}">{text}</a>'
+    line = (f"Endret ved {linked('2006-06-16', 20, 'lover 16 juni 2006 nr. 20')} (ikr. 1 juli 2006 iflg. {res}), "
+            f"{linked('2005-06-17', 90, '17 juni 2005 nr. 90')} (ikr. 1 jan 2008 iflg. {res}) som endret ved "
+            f"{linked('2007-01-26', 3, 'lover 26 jan 2007 nr. 3')} og {linked('2007-12-21', 127, '21 des 2007 nr. 127')}.")
+    assert _roles(line) == [("law:2006-06-16-20", "amending_act"), ("law:2005-06-17-90", "amending_act"),
+                            ("law:2007-01-26-3", "changed_the_amending_act"), ("law:2007-12-21-127", "changed_the_amending_act")]
+    line = (f"Endret ved {linked('2005-06-17', 90, 'lov 17 juni 2005 nr. 90')} som endret ved "
+            f"{linked('2007-01-26', 3, 'lov 26 jan 2007 nr. 3')}, {linked('2008-06-20', 46, '20 juni 2008 nr. 46')}.")
+    assert [role for _, role in _roles(line)] == ["amending_act", "changed_the_amending_act", "amending_act"]
+    # inside a parenthesis the singular binds one act too, and the list outside goes on
+    line = f"Endret ved lover {act('2006-06-30', 45)} (ikr. 1 jan 2007, endring endret ved lov {act('2006-12-15', 80)}), {act('2010-01-01', 1)}."
+    assert [role for _, role in _roles(line)] == ["amending_act", "changed_the_amending_act", "amending_act"]
+
+
 def test_only_an_act_the_note_says_changed_the_part_gets_a_link(tmp_path):
     note = _note('Endret ved lov <a href="lov/2015-06-19-75">a</a> (ikr. 1 jan 2016 iflg. lov <a href="lov/2015-12-18-100">b</a>) '
                  'som endret ved lov <a href="lov/2016-06-17-50">c</a>, jf. <a href="lov/2001-01-01-1">d</a>. '

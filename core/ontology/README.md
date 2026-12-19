@@ -185,7 +185,7 @@ python core/ontology/lab/run_section_history.py --notes /tmp/notes --lovtidend /
     --part section:2003-07-04-84:kapittel-2-paragraf-1
 ```
 
-For privatskolelova § 2-1 that gives the acts in its note, each with its proposition and law decision. Across the pack, the notes name 3,067 acts as amending acts. All 2,286 of them from 2001 or later have an origin, so 24,705 of the 30,506 amendment links can be followed to a law decision. The other 781 acts are older than the open Lovtidend packs. `run_section_history.py` without `--part` prints the counts.
+For privatskolelova § 2-1 that gives the acts in its note, each with its proposition and law decision. Across the pack, the notes name 3,082 acts as amending acts. All 2,301 of them from 2001 or later have an origin, so 25,086 of the 30,888 amendment links can be followed to a law decision. The other 781 acts are older than the open Lovtidend packs. `run_section_history.py` without `--part` prints the counts.
 
 **From an act to the sections it changes (issue #72, second part).** `change_links` takes the `law_change` records of the `lovtidend` connector and looks each section up in the law graph. A link `ENDRER_DEL` is written only where the graph has exactly one section with that number in that law.
 

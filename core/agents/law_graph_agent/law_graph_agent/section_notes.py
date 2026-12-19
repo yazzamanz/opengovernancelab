@@ -86,9 +86,15 @@ _CORRESPONDS_RE = re.compile(r"\bsvarer\s+til\b[^.;]*$")
 _MONTH = r"(?:jan|feb|mar|apr|mai|jun|jul|aug|sep|okt|nov|des)[a-zæøå]*\.?"
 # An act written without a link, as in "8 juni 1979 nr. 43" or "14 aug 1918 nr. 4 § 84".
 _UNLINKED_ACT = rf"(?:\d{{1,2}}\.?\s+{_MONTH}\s+\d{{4}}(?:\s+nr\.?\s*\d+)?(?:\s+§+\s*[\w-]+)?)"
-_GAP = rf"(?:[\s,;]|og\b|and\b|{_UNLINKED_ACT})*"
+_GAP = rf"(?:[\s,;]|og\b|and\b|lov(?:er|ene)?\b|{_UNLINKED_ACT})*"  # "lov" too: a list can say it before each act
 _LIST_GAP_RE = re.compile(rf"^{_GAP}$", re.IGNORECASE)
 _BY_LIST_RE = re.compile(rf"\b(?:ved|med|by)\s+(?:lov|lover|lovene|act|acts)?\s*{_GAP}$", re.IGNORECASE)
+# "som endret ved lov(er)", and inside a parenthesis "endret ved lov(er)", with any acts written without a link after it.
+_AS_CHANGED_GAP_RE = re.compile(rf"\bsom\s+(?:endret|endra)\s+(?:ved|med)\s+(?P<noun>lover|lov)?\s*(?P<gap>{_GAP})$", re.IGNORECASE)
+_CHANGED_AGAIN_GAP_RE = re.compile(
+    rf"\b(?:som\s+)?(?:endret|endra|endres|amended)\s+(?:igjen\s+)?(?:ved|med|by)\s+(?P<noun>lover|lov)?\s*(?P<gap>{_GAP})$", re.IGNORECASE)
+_NOUN_RE = re.compile(r"\s*(?:lover|lovene|lov)\b", re.IGNORECASE)
+_OG_RE = re.compile(r"\b(?:og|and)\b", re.IGNORECASE)
 
 
 def roles(parts: list[tuple[str, bool]]) -> list[str]:
@@ -99,38 +105,61 @@ def roles(parts: list[tuple[str, bool]]) -> list[str]:
     force and "endret ved lov X" is an act that changed the amending act; "som endret ved lov X" is the same
     outside one; "se", "sjå" and "jf." are references; "Svarer til lov X" says the provision corresponds to one
     in another law. In a list, a link after a comma, "og", a closed parenthesis or acts written without a link
-    has the role of the link before it at the same depth. Anything else is ``not_read``.
+    has the role of the link before it at the same depth. "Som endret ved lov X" in the singular binds X only,
+    and the act after it takes up the role the list had. "Som endret ved lover X, Y og Z" in the plural binds
+    the acts up to and with the one after "og", and then the list's role comes back. Anything else is ``not_read``.
     """
     out: list[str] = []
     depth = 0
     last: dict[bool, str | None] = {False: None, True: None}  # the last role outside and inside a parenthesis
+    bound: dict[bool, bool] = {False: False, True: False}  # inside the list of a plural "som endret ved lover"
+    resume: dict[bool, str | None] = {False: None, True: None}  # the role the list had before that cue
     for before, _ in parts:
         words = before.lower()
         cut = 0
         for position, character in enumerate(words):
             if character == "(":
                 depth += 1
-                last[True] = None  # a new parenthesis starts with no role
+                last[True], bound[True] = None, False  # a new parenthesis starts with no role
                 cut = position + 1
             elif character == ")":
                 depth = max(0, depth - 1)
                 cut = position + 1
         inside = depth > 0
         words = words[cut:]  # what stands after the last parenthesis mark: the words at this depth
+        changed = _AS_CHANGED_GAP_RE.search(words) or (_CHANGED_AGAIN_GAP_RE.search(words) if inside else None)
         if _LIST_GAP_RE.match(words) and last[inside]:
             role = last[inside]
+            if bound[inside] and _OG_RE.search(words):
+                # "X, Y og Z" after the plural cue: the act after "og" is the last one it covers.
+                last[inside], bound[inside] = resume[inside], False
+                out.append(role)
+                continue
         elif _COMMENCEMENT_RE.search(words):
             role = "commencement"
         elif _REFERENCE_RE.search(words):
             role = "reference"
-        elif _AS_CHANGED_RE.search(words) or (inside and _CHANGED_AGAIN_RE.search(words)):
+        elif changed:
+            gap = changed.group("gap")
+            unlinked, joined = bool(re.search(_UNLINKED_ACT, gap, re.IGNORECASE)), bool(_OG_RE.search(gap))
+            if changed.group("noun") != "lover":
+                # The singular is about one act. When that act is written without a link, this link is the next in
+                # the list and has the role the list had; otherwise this link is that act, and the list goes on.
+                out.append((last[inside] or "not_read") if unlinked else "changed_the_amending_act")
+                continue
             role = "changed_the_amending_act"
+            if joined:  # "… lover X og Y" with X written without a link: Y is the last one the cue covers
+                out.append(role)
+                continue
+            bound[inside], resume[inside] = True, last[inside]
         elif _CORRESPONDS_RE.search(words):
             role = "corresponds_to"
         elif not inside and _BY_LIST_RE.search(words):
             role = "amending_act"
+            bound[inside] = False
         else:
             role = "not_read"
+            bound[inside] = False
         last[inside] = role
         out.append(role)
     return out
@@ -151,7 +180,9 @@ def _parts(block: Any) -> list[tuple[str, Any]]:
 def _links_with_roles(block: Any) -> list[dict[str, Any]]:
     parts = _parts(block)
     read = [read_link(link.get("href")) for _, link in parts]
-    found = roles([(before, True) for before, _ in parts])
+    # Lovdata often puts the noun inside the link ("ved <a>lover 26 jan 2007 nr. 3</a>"), and singular or plural
+    # decides how far "som endret ved" reaches. The noun is therefore read together with the words before.
+    found = roles([(before + " " + (_NOUN_RE.match(link.get_text()) or [""])[0], True) for before, link in parts])
     return [{**link, "role": role, "words_before": re.sub(r"\s+", " ", before).strip()[-60:]}
             for link, role, (before, _) in zip(read, found, parts)]
 
