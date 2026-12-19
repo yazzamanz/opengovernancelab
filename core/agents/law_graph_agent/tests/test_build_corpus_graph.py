@@ -6,6 +6,7 @@ import importlib.util
 import io
 import os
 import tarfile
+from datetime import datetime, timezone
 from pathlib import Path
 
 import pytest
@@ -123,3 +124,26 @@ def test_every_file_in_the_pinned_packs_is_a_document_or_is_listed():
     assert [s["id"] for s in meta["same_document_id"]] == ["law:1814-05-17-0"]
     constitution = next(n for n in documents if n["id"] == "law:1814-05-17-0")
     assert constitution["title"] == "Kongeriket Norges Grunnlov"
+
+
+def test_the_pack_date_is_the_time_of_the_newest_file_in_the_pack(tmp_path):
+    from law_graph_agent.packs import pack_date
+
+    path = tmp_path / "pack.tar.bz2"
+    with tarfile.open(path, "w:bz2") as archive:
+        for name, when in (("nl/a.xml", 1792463491), ("nl/b.xml", 1787535081), ("nl", 1799999999)):
+            info = tarfile.TarInfo(name=name)
+            info.mtime = when
+            if name == "nl":
+                info.type = tarfile.DIRTYPE  # a folder's time is not a document's
+            archive.addfile(info, io.BytesIO(b"") if name != "nl" else None)
+    assert pack_date(path) == datetime.fromtimestamp(1792463491, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    assert pack_date(path).endswith("Z") and len(pack_date(path)) == 20
+    empty = tmp_path / "empty.tar.bz2"
+    tarfile.open(empty, "w:bz2").close()
+    assert pack_date(empty) is None
+
+
+def test_the_combined_graph_records_the_date_of_each_pack(graph):
+    dates = graph["meta"]["pack_dates"]
+    assert set(dates) == {"laws", "regulations"} and all(d.endswith("Z") and len(d) == 20 for d in dates.values())

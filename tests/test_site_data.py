@@ -43,6 +43,16 @@ def test_page_reads_the_data_file_and_names_its_limits():
     assert 'href="${esc(q.query.eli)}"' not in html and 'href="${esc(r.eli)}"' not in html  # the ELI is not the reading link
 
 
+def test_the_page_says_how_old_the_law_data_is():
+    data = json.loads((SITE / "data" / "impact.json").read_text("utf-8"))
+    for key in ("laws_pack_date", "regulations_pack_date"):
+        date = data["inputs"][key]
+        assert len(date) == 20 and date.endswith("Z") and date <= data["built_at"], key
+    html = (SITE / "index.html").read_text("utf-8")
+    assert "d.inputs.laws_pack_date" in html and "d.inputs.regulations_pack_date" in html and "ukjent dato" in html
+    assert "hver natt" in html
+
+
 def test_reading_links_go_to_the_document_page_and_sources_say_when_they_were_fetched():
     data = json.loads((SITE / "data" / "impact.json").read_text("utf-8"))
     for query in data["queries"]:
