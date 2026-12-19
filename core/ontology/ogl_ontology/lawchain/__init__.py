@@ -148,3 +148,69 @@ def amendment_coverage(amendment_links: Iterable[Mapping[str, Any]], origins: Ma
         "amending_acts_before_2001": sum(a[4:8] < "2001" for a in acts),
         "note": "The open Lovtidend packs start in 2001, so an older act has no origin record.",
     }
+
+
+CHANGE_LINK_TYPE = "ENDRER_DEL"  # the act changes this part of a law, by the marking Lovdata puts in the act
+
+
+def _change_link_id(act: str, node: str, change: str) -> str:
+    import hashlib
+    return "link:" + hashlib.sha256(f"{CHANGE_LINK_TYPE}\n{act}\n{node}\n{change}".encode()).hexdigest()[:20]
+
+
+def change_links(changes: Iterable[Mapping[str, Any]], documents: Iterable[str],
+                 find_sections: Any) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Links from an act to the sections it changes, where the section is a node of the law graph.
+
+    ``changes`` are ``law_change`` records from the ``lovtidend`` connector. ``documents`` are the ids of the
+    documents in the graph, and ``find_sections(document, number)`` returns the graph's section nodes with that
+    number (``LawGraph.find_sections``). The section is looked up; it is never built from the path. Each
+    change gets a status, and only ``section_in_graph`` gives a link:
+
+    * ``document_not_listed_by_the_act``: the act's header does not list the document the marking names.
+    * ``document_not_in_graph``: the changed law is not in the graph (repealed since, or not a current law).
+    * ``not_a_section``: the marking names a chapter, a part or the whole law.
+    * ``section_not_in_graph``: the law is in the graph and has no section with that number today.
+    * ``section_number_ambiguous``: more than one section of the law has that number.
+
+    For a move the section is the one moved from. Several changes inside one section give one link per kind
+    of change, with every path kept.
+    """
+    documents = set(documents)
+    links: dict[str, dict[str, Any]] = {}
+    statuses: Counter[str] = Counter()
+    by_year: dict[str, Counter[str]] = defaultdict(Counter)
+    for change in sorted(changes, key=lambda c: (c["act"], c["id"])):
+        if not change["document_in_the_acts_list"]:
+            status, node = "document_not_listed_by_the_act", None
+        elif change["document"] not in documents:
+            status, node = "document_not_in_graph", None
+        elif change["unit_kind"] != "section":
+            status, node = "not_a_section", None
+        else:
+            found = find_sections(change["document"], change["unit"])
+            status = "section_in_graph" if len(found) == 1 else "section_not_in_graph" if not found else "section_number_ambiguous"
+            node = found[0] if len(found) == 1 else None
+        statuses[status] += 1
+        by_year[change["act"][4:8]][status] += 1
+        if node is None:
+            continue
+        identity = _change_link_id(change["act"], node, change["change"])
+        link = links.setdefault(identity, {
+            "type": CHANGE_LINK_TYPE, "id": identity, "link_class": "asserted", "method": "source_asserted",
+            "asserted_by": "lovdata", "from": change["act"], "to": node, "change": change["change"], "paths": [],
+            "changes": [], "confidence": None, "review_status": None, "provenance": change["provenance"]})
+        link["changes"].append(change["id"])
+        if change["path"] not in link["paths"]:
+            link["paths"].append(change["path"])
+    out = sorted(links.values(), key=lambda l: (l["from"], l["to"], l["change"]))
+    return out, {
+        "changes": sum(statuses.values()), "by_status": dict(sorted(statuses.items())),
+        "by_year_of_the_act": {year: dict(sorted(counts.items())) for year, counts in sorted(by_year.items())},
+        "links": len(out), "acts": len({l["from"] for l in out}), "sections": len({l["to"] for l in out}),
+        "links_by_change": dict(sorted(Counter(l["change"] for l in out).items())),
+        "coverage_note": "Lovdata marks changes this way from 2022 on, and for most acts only from 2024 on. "
+                         "No link from an act is not a statement that the act changed nothing.",
+        "section_lookup_note": "A section is looked up in today's law. A section an act added and a later act "
+                               "repealed, or one in a law that is no longer in force, has no node and no link.",
+    }

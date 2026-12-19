@@ -187,8 +187,21 @@ python core/ontology/lab/run_section_history.py --notes /tmp/notes --lovtidend /
 
 For privatskolelova § 2-1 that gives the acts in its note, each with its proposition and law decision. Across the pack, the notes name 3,139 acts. All 2,346 of them from 2001 or later have an origin, so 26,588 of the 32,457 amendment links can be followed to a law decision. The other 793 acts are older than the open Lovtidend packs.
 
+**From an act to the sections it changes (issue #72, second part).** `change_links` takes the `law_change` records of the `lovtidend` connector and looks each section up in the law graph. A link `ENDRER_DEL` is written only where the graph has exactly one section with that number in that law.
+
+```bash
+python -m lovtidend changes --pack lovtidend-avd1-2001-2025.tar.bz2 --pack lovtidend-avd1-2026.tar.bz2 --out /tmp/lt
+python core/ontology/lab/run_change_links.py --lovtidend /tmp/lt --graph corpus_graph.json --out /tmp/lt
+```
+
+Of the 5,771 changes read, 5,479 name a section that is in the graph today. They give 4,472 links from 329 acts to 3,227 sections (2,877 change, 970 add, 326 repeal, 299 move). The rest: 119 name a chapter, a part or a whole law; 98 name a section the law does not have today; 70 name a law that is not in the graph; 5 name a document the act does not list.
+
+This is finer than the note under a section, and newer: it says whether the act changed, added, moved or repealed, and down to the paragraph and sentence, but only for acts from 2022 on.
+
 Limits:
 
+- **No link is not no change.** Lovdata marks changes this way from 2022 on, and for most acts only from 2024 on.
+- **A section is looked up in today's law.** A section an act added and a later act repealed has no node and no link.
 - **The history is what the note says.** It is not a complete list back in time, and it does not say who wrote a change.
 - **Dates are set side by side and not explained.** Stortinget does not document its event codes. The event coded `LOVVEDT` carries the date in the law's id in 95 of the 95 cases where it has a date, and the view reports that count; it does not say what the event is.
 - **Before October 2009 the join gives no case.** QA's baseline found that for 2001–2009 Stortinget's case reference never names the Besl. O., so those laws reach a law decision and no case this way. Those sessions were not read here.
