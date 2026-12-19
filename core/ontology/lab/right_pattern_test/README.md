@@ -41,6 +41,10 @@ Both readers are AI sessions. No lawyer has judged a section.
 
 `python core/ontology/lab/run_right_pattern_test.py count GRAPH.json --out DIR` writes `right_pattern_test.json`: of candidates, the share that give a right, the share where a kommune must give it, and the share that are a service; of rights that are not candidates, the share where a kommune must give it all the same; of sections neither reader marks, the share that make a kommune give persons something; and how often the two readers agree. Each share has a range (Wilson, 95 per cent).
 
+## A question the readers answered differently
+
+Question 1 says `no` when a section "only points to a right given elsewhere". A section such as "Fylkeskommunen skal oppfylle retten til … for innsette i fengsel" points to a right given elsewhere and also says who must meet it. The builder answered `no` and set `service_in_other_words`. QA answered `yes`. The question does not settle it, and neither reader's answers were changed.
+
 ## What the test cannot tell
 
 - Who must give what a right is to is often not in the section. A reader who does not know the law well may answer wrongly, and both readers here are AI sessions.

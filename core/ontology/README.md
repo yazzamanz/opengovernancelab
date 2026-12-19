@@ -300,18 +300,25 @@ A right can be against anyone: an employer, a court, the state. So a section is 
 python core/ontology/lab/run_right_pattern_test.py count GRAPH.json --out /tmp/duty
 ```
 
-| Question | Answer (one reader, 19 December 2026) |
-|---|---|
-| Of candidates, how many give someone a right? | 46 of 80 |
-| Of candidates, in how many must a kommune give it? | 22 of 80 (0.28, range 0.19 to 0.38) |
-| Of candidates, how many are a service to persons? | 15 of 80 (0.19). Multiplied up, about 70 sections |
-| Of sections with the words of a right that are not candidates, in how many must a kommune give it? | 0 of 50 (range 0 to 0.07) |
-| Of sections neither reader marks, how many make a kommune give persons something? | 2 of 40, in other words than a right or a duty |
-| Of the 22 rights a kommune must give, how many does the duty reader also mark? | 6 |
+| Question (19 December 2026) | Builder | QA |
+|---|---|---|
+| Of candidates, how many give someone a right? | 46 of 80 | 55 of 80 |
+| Of candidates, in how many must a kommune give it? | 22 of 80 (0.28, range 0.19 to 0.38) | 27 of 80 (0.34, range 0.24 to 0.45) |
+| Of candidates, how many are a service to persons? | 15 of 80. Multiplied up, about 70 sections | 21 of 80. Multiplied up, about 100 sections |
+| Of sections with the words of a right that are not candidates, in how many must a kommune give it? | 0 of 50 (range 0 to 0.07) | 0 of 50 |
+| Of sections neither reader marks, how many give such a right? | 0 of 40 | 1 of 40 |
+| Of sections neither reader marks, how many make a kommune give persons something in other words? | 2 of 40 | 2 of 40 |
+| Of the rights a kommune must give, how many does the duty reader also mark? | 6 of 22 | 10 of 27 |
 
-**What the two readers give together.** An editor's queue of about 750 sections in which, by these counts, roughly 125 sections state a service as a duty and roughly 70 state one as a right, with some overlap. Outside the queue the samples found little: no missed right among 50, and 2 services in other words among 40. Both ranges are wide.
+The builder session wrote the method. The QA session read the same 170 sections without the builder's answers. They agree in 164 on "a right that a kommune must give" (kappa 0.86).
 
-**What they do not give.** Three in four candidates are not a right a kommune must give, so the rights reader is a noisier queue than the duty reader. Who must give a right is often not in the section: "Elevane har rett til …" names no kommune, and the reader has to know that grunnskolen is the kommune's. No lawyer has judged a section.
+**One question they answered differently, and it is open.** Some sections say the kommune must meet a right that another section gives: "Fylkeskommunen skal oppfylle retten til grunnskoleopplæring … for innsette i fengsel." The builder wrote no, because the section only points to the right. QA wrote yes, because it names who must give it. Five of the six differences are this question. Nobody's answers were changed. It must be settled before the labels are used to pick service candidates.
+
+**What the two readers give together.** An editor's queue of about 750 sections in which, by these counts, roughly 125 sections state a service as a duty and between 70 and 100 state one as a right, with some overlap. Outside the queue the samples found little: no missed right among 50, and 2 services in other words among 40. Both ranges are wide.
+
+**What they do not give.** About two in three candidates are not a right a kommune must give, so the rights reader is a noisier queue than the duty reader. Who must give a right is often not in the section: "Elevane har rett til …" names no kommune, and the reader has to know that grunnskolen is the kommune's. No lawyer has judged a section.
+
+**Two known faults, left in.** The reader sees "rett og plikt til" only after "har" and so misses 13 sections. It reads "har … krav til" as a right in 4 records. Mending either changes the reader, and a changed reader needs a new draw.
 
 ## `storting/` (issues #53 and #56)
 

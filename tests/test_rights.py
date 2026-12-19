@@ -110,10 +110,12 @@ def test_count_of_one_group():
 def test_the_committed_sample_and_labels_fit_together():
     here = Path(__file__).parents[1] / "core/ontology/lab/right_pattern_test"
     sample = json.loads((here / "sample.json").read_text("utf-8"))
-    labels = json.loads((here / "labels_builder.json").read_text("utf-8"))
     drawn = [s for group in runner.SIZES for s in sample[group]]
-    assert len(drawn) == len(set(drawn)) == 170 and set(drawn) == set(labels) and not set(drawn) & set(sample["seen_before"])
+    assert len(drawn) == len(set(drawn)) == 170 and not set(drawn) & set(sample["seen_before"])
     assert len(sample["seen_before"]) == 9
-    for label in labels.values():
-        assert label["right"] in ("yes", "no") and (label["from_kommune"] in ("yes", "no", "unclear")) == (label["right"] == "yes")
-        assert (label["kind"] in runner.KINDS) == (label["from_kommune"] == "yes")
+    for name in ("labels_builder.json", "labels.json"):  # both readers' files are held to the same rules
+        labels = json.loads((here / name).read_text("utf-8"))
+        assert set(drawn) == set(labels), name
+        for label in labels.values():
+            assert label["right"] in ("yes", "no") and (label.get("from_kommune") in ("yes", "no", "unclear")) == (label["right"] == "yes"), name
+            assert (label.get("kind") in runner.KINDS) == (label.get("from_kommune") == "yes"), name

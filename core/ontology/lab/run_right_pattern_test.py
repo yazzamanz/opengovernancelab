@@ -37,6 +37,8 @@ LIMITS = (
     "Who must give what a right is to is often not in the section. The readers used the rest of the law, and may be wrong.",
     "The counts over all sections are shares of small samples multiplied up. Their ranges are wide.",
     "The group that neither reader marks is drawn only in laws where the duty reader marks at least three sections.",
+    "The readers answered one question differently: whether a section that says the kommune must meet a right given elsewhere itself gives a right. Five of their six differences are that question. No answer was changed.",
+    "Two faults in the reader are known and left in: 'rett og plikt til' is read only after 'har' (13 sections not marked), and 'har … krav til' is read as a right (4 records, none in the sample).",
     "The order of work: the reader was committed; the draw and the questions were committed; then the sections were judged. The reader was not changed after a section was judged.",
 )
 
