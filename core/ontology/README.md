@@ -77,6 +77,21 @@ python core/ontology/lab/run_kommune_groups.py --population /tmp/ssb/ssb_populat
     --users /tmp/ssb/ssb_service_users.jsonl --laws-pack gjeldende-lover.tar.bz2 --out /tmp/ssb --show 0301
 ```
 
+### Cost per service area (issue #13, first part)
+
+`ogl_ontology.groups.costs` splits what each service area costs the kommune into the kommune's own production, purchased production, transfers paid, and what users pay, from SSB's KOSTRA accounts. `groups/data/service_area_costs.csv` says which KOSTRA functions make up each of the eight cost lines.
+
+```bash
+python -m ssb_pxweb accounts --out /tmp/ssb                   # live, about 45 MB
+python core/ontology/lab/run_kommune_costs.py --accounts /tmp/ssb/ssb_kommune_accounts.jsonl \
+    --profiles /tmp/ssb/kommune_user_groups.jsonl --users /tmp/ssb/ssb_service_users.jsonl --out /tmp/ssb --show 0301
+```
+
+- These are accounts for the latest year, not budgets.
+- The general grant and tax are not earmarked, so nothing of them is attributed to a service. The record says what share of the kommune's net operating expenditure each line takes.
+- Cost per resident is given only where the law sets an age. Care services are divided by users of all ages instead.
+- Benefits the state pays to households, tax deductions and the state budget are not in yet.
+
 ## `impact/` (issue #18, without cost)
 
 `ogl_ontology.impact` answers: if this law or section changes, what does it touch? It follows the links that already exist: regulations issued under it, catalogue services that state it as legal basis, service areas that rest on it, and for every kommune the residents and users in those service areas' groups.
