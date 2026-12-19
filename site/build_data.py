@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import sys
 import tarfile
 from datetime import datetime, timezone
 from pathlib import Path
@@ -70,6 +71,9 @@ def main() -> int:
     parser.add_argument("--users-manifest", type=Path)
     parser.add_argument("--out", type=Path, default=Path(__file__).parent / "data" / "impact.json")
     args = parser.parse_args()
+    if not args.users_manifest:
+        print("warning: no --users-manifest. The page will show sums of kommuner for the whole country, which are "
+              "too low where SSB withholds a kommune's figure.", file=sys.stderr)
 
     group_links = _jsonl(args.group_links)
     profiles = _jsonl(args.profiles)

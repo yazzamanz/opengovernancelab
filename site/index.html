@@ -97,7 +97,7 @@ function render() {
   const q = D.queries[+document.getElementById('q').value];
   const code = document.getElementById('k').value;
   const kommune = code ? D.kommuner.find(k => k.code === code) : null;
-  const where = kommune ? esc(kommune.name) : `Hele landet (sum av ${D.kommuner.length} kommuner)`;
+  const where = kommune ? esc(kommune.name) : `hele landet (${D.kommuner.length} kommuner)`;
   const onSection = q.regulations.filter(r => r.match === 'section');
   const areas = q.service_areas.filter(a => a.match === 'section');
   const otherAreas = q.service_areas.filter(a => a.match !== 'section');
