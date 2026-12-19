@@ -12,7 +12,9 @@ from .api import CASE_STATUSES, CASE_TYPES, DOCUMENT_GROUPS, parse_date
 CASE_TYPE = "storting_case"
 DECISION_TYPE = "storting_decision"
 # Stortinget's own type codes for a decision.
-DECISION_KINDS = {"ANMOD": "request_to_government", "BUDSJETT": "budget", "ANNET": "general", "GRUNNLOV": "constitution"}
+# "RO" is what Stortinget names "Henstillinger". It is in every session from 2013-2014 to 2024-2025 and in neither of
+# the two after (issue #102). The Norwegian word is kept: it is not the same as a request to the government.
+DECISION_KINDS = {"ANMOD": "request_to_government", "BUDSJETT": "budget", "ANNET": "general", "GRUNNLOV": "constitution", "RO": "henstilling"}
 _BLOCKS = {"p", "div", "tr", "td", "th", "li", "table", "br"}
 _APPROPRIATION_RE = re.compile(r"\bbevilges\s+under\b", re.IGNORECASE)
 _AMOUNT_RE = re.compile(r"^-?\d{1,3}(?: \d{3})*$|^-?\d+$")
