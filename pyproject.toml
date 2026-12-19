@@ -39,11 +39,12 @@ ogl-dfo = "dfo_statsregnskap.__main__:main"
 ogl-stortinget = "stortinget.__main__:main"
 ogl-regjeringen = "regjeringen.__main__:main"
 ogl-oppgaveregisteret = "oppgaveregisteret.__main__:main"
+ogl-altinn-resources = "altinn_resources.__main__:main"
 ogl-lovtidend = "lovtidend.__main__:main"
 
 [tool.setuptools.packages.find]
-where = ["core/agents/law_graph_agent", "core/connectors/public_services", "core/connectors/ssb_pxweb", "core/connectors/dfo_statsregnskap", "core/connectors/stortinget", "core/connectors/regjeringen", "core/connectors/lovtidend", "core/connectors/oppgaveregisteret", "core/ontology"]
-include = ["law_graph_agent*", "public_services*", "ssb_pxweb*", "dfo_statsregnskap*", "stortinget*", "regjeringen*", "lovtidend*", "oppgaveregisteret*", "ogl_ontology*"]
+where = ["core/agents/law_graph_agent", "core/connectors/public_services", "core/connectors/ssb_pxweb", "core/connectors/dfo_statsregnskap", "core/connectors/stortinget", "core/connectors/regjeringen", "core/connectors/lovtidend", "core/connectors/oppgaveregisteret", "core/connectors/altinn_resources", "core/ontology"]
+include = ["law_graph_agent*", "public_services*", "ssb_pxweb*", "dfo_statsregnskap*", "stortinget*", "regjeringen*", "lovtidend*", "oppgaveregisteret*", "altinn_resources*", "ogl_ontology*"]
 
 [tool.setuptools.package-data]
 law_graph_agent = ["schema.yaml", "shapes/*.ttl"]
@@ -52,7 +53,7 @@ ogl_ontology = ["groups/data/*.csv", "budget/data/*.csv", "storting/data/*.json"
 
 [tool.pytest.ini_options]
 testpaths = ["core/agents/law_graph_agent/tests", "tests"]
-pythonpath = ["core/agents/law_graph_agent", "core/connectors/public_services", "core/connectors/ssb_pxweb", "core/connectors/dfo_statsregnskap", "core/connectors/stortinget", "core/connectors/regjeringen", "core/connectors/lovtidend", "core/connectors/oppgaveregisteret", "core/ontology"]
+pythonpath = ["core/agents/law_graph_agent", "core/connectors/public_services", "core/connectors/ssb_pxweb", "core/connectors/dfo_statsregnskap", "core/connectors/stortinget", "core/connectors/regjeringen", "core/connectors/lovtidend", "core/connectors/oppgaveregisteret", "core/connectors/altinn_resources", "core/ontology"]
 markers = [
   "pack_smoke: full NLOD pack smoke (--pack-report); requires NLOD pack",
 ]
