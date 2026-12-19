@@ -158,7 +158,7 @@ python -m ogl_ontology.lawgraph GRAPH.json kinds                         # what 
 
 The folder is Lovdata's own, from the document's `dokid`. The kind of act is read from how the title starts, because Lovdata gives no flag for it; an amendment act titled another way is counted as a law in its own right. For forvaltningsloven, 809 other documents refer to it: 231 laws in their own right, 7 amendment or repeal acts, 510 regulations, 47 delegations, 12 instructions and 2 Storting resolutions.
 
-## `lawchain/` (issues #70 and #71)
+## `lawchain/` (issues #70, #71 and #72)
 
 `ogl_ontology.lawchain` takes a law to the Stortinget case it came from. It puts two statements together and infers nothing: Lovdata names the law decision of a law (`HAR_LOVVEDTAK` links from the `lovtidend` connector), and Stortinget names the law decision of a case (`storting_law_case` from the `stortinget` connector).
 
@@ -177,8 +177,19 @@ On 19 December 2026, with sessions 2025-2026 and 2026-2027 read from Stortinget:
 
 Each row has the law, the law decision, the case with its title, documents, proposition id and number of votes, and which of Stortinget's two places named the decision (`named_in`).
 
+**From a section to the bills that changed it (issue #72, first part).** `section_history` takes the acts Lovdata's note under a section names (`HAR_ENDRINGSLOV` links from `law_graph_agent.section_notes`) and gives each act its origin from the Lovtidend packs.
+
+```bash
+python -m law_graph_agent.section_notes --laws gjeldende-lover.tar.bz2 --out /tmp/notes
+python core/ontology/lab/run_section_history.py --notes /tmp/notes --lovtidend /tmp/lt \
+    --part section:2003-07-04-84:kapittel-2-paragraf-1
+```
+
+For privatskolelova § 2-1 that gives the acts in its note, each with its proposition and law decision. Across the pack, the notes name 3,082 acts as amending acts. All 2,301 of them from 2001 or later have an origin, so 25,086 of the 30,888 amendment links can be followed to a law decision. The other 781 acts are older than the open Lovtidend packs. `run_section_history.py` without `--part` prints the counts.
+
 Limits:
 
+- **The history is what the note says.** It is not a complete list back in time, and it does not say who wrote a change.
 - **Dates are set side by side and not explained.** Stortinget does not document its event codes. The event coded `LOVVEDT` carries the date in the law's id in 95 of the 95 cases where it has a date, and the view reports that count; it does not say what the event is.
 - **Before October 2009 the join gives no case.** QA's baseline found that for 2001–2009 Stortinget's case reference never names the Besl. O., so those laws reach a law decision and no case this way. Those sessions were not read here.
 - **A law decision can be named by more than one case** (`more_than_one_case`), and a law can have more than one decision. Neither is resolved.

@@ -242,3 +242,23 @@ def test_a_case_read_under_two_sessions_is_one_case(tmp_path):
     again = [{**cases[0], "session": "2026-2027"}]
     view = law_chain([_link("law:2026-06-19-58", "vedtak-202526-072")], cases + again, publications)
     assert view["rows"][0]["status"] == "one_case" and view["sessions_read_from_stortinget"] == ["2025-2026", "2026-2027"]
+
+
+def test_the_history_of_a_section_lists_the_acts_its_note_names_with_the_origin_of_each():
+    from ogl_ontology.lawchain import amendment_coverage, section_history
+    part = "section:2003-07-04-84:kapittel-2-paragraf-1"
+    links = [{"from": part, "to": "law:2026-06-19-58", "note_starts": "Endra ved", "evidence": "Endra ved lover …"},
+             {"from": part, "to": "law:1998-07-17-61", "note_starts": "Endra ved", "evidence": "Endra ved lover …"},
+             {"from": "section:x", "to": "law:2026-06-19-58", "note_starts": "Tilføyd ved", "evidence": "…"}]
+    origins = {"law:2026-06-19-58": {"short_title": "Endringslov til privatskolelova", "origin_text": "Prop. 42 L (2025–2026), …",
+                                     "citations": [{"kind": "prop", "text": "Prop. 42 L (2025–2026)"}, {"kind": "innst", "text": "Innst. 372 L (2025–2026)"}],
+                                     "law_decisions": [{"stortinget_publication_id": "vedtak-202526-072"}]}}
+    history = section_history(part, links, origins)
+    assert [(a["act"], a["origin"], a["law_decisions"], a["propositions"]) for a in history["acts"]] == [
+        ("law:1998-07-17-61", "not_in_lovtidend_packs", [], []),
+        ("law:2026-06-19-58", "found", ["storting:publication:vedtak-202526-072"], ["Prop. 42 L (2025–2026)"])]
+    assert "complete list" in history["is_not"] and history["evidence"] == "Endra ved lover …"
+    coverage = amendment_coverage(links, origins)
+    assert coverage["amendment_links"] == 3 and coverage["parts"] == 2 and coverage["amending_acts"] == 2
+    assert coverage["amending_acts_with_an_origin"] == 1 and coverage["amendment_links_whose_act_has_an_origin"] == 2
+    assert coverage["amending_acts_before_2001"] == 1 and coverage["amending_acts_from_2001_on_without_an_origin"] == []
