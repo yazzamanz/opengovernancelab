@@ -142,6 +142,42 @@ def test_the_command_line_runs_and_says_when_a_pack_cannot_be_read(tmp_path, cap
     assert "not a readable pack" in capsys.readouterr().err
 
 
+def _change(act, kind, path, moved_to=None):
+    read = changes.read_path(path)
+    return {"id": f"law_change:{act}:{kind}:{path}", "act": act, "change": kind, **read,
+            "moved_to": changes.read_path(moved_to) if moved_to else None, "document_in_the_acts_list": True,
+            "provenance": {}}
+
+
+def _find(document, number):
+    return [f"section:{document.split(':')[1]}:p{number}"]
+
+
+def test_a_change_to_a_number_that_a_later_act_moves_gets_no_link():
+    law = "lov/2002-06-21-45"
+    rows = [_change("law:2024-03-15-10", "change", f"{law}/§9d"),            # the earlier act changes § 9 d
+            _change("law:2024-03-15-10", "change", f"{law}/§5"),             # a number nothing moves
+            _change("law:2025-06-20-111", "move", f"{law}/§9c", f"{law}/§9d"),  # a later act moves § 9 c to § 9 d
+            _change("law:2025-06-20-111", "move", f"{law}/§9d", f"{law}/§9e"),
+            _change("law:2026-01-01-1", "change", f"{law}/§9d")]            # after the move, § 9 d is what it is today
+    links, summary = change_links(rows, {"law:2002-06-21-45"}, _find)
+    assert summary["by_status"] == {"section_in_graph": 2, "section_number_changed_since": 3}
+    assert [(l["from"], l["to"].rsplit(":", 1)[-1]) for l in links] == [("law:2024-03-15-10", "p5"), ("law:2026-01-01-1", "p9d")]
+    assert summary["whole_section_moves"] == 2 and summary["laws_with_a_whole_section_move"] == 1
+    assert "may mean another section today" in summary["section_lookup_note"]
+
+
+def test_a_change_to_a_number_the_same_act_renumbers_gets_no_link():
+    law = "lov/2010-06-25-28"
+    rows = [_change("law:2024-04-12-14", "move", f"{law}/§7", f"{law}/§6"), _change("law:2024-04-12-14", "move", f"{law}/§6", f"{law}/§15"),
+            _change("law:2024-04-12-14", "change", f"{law}/§6"), _change("law:2024-04-12-14", "change", f"{law}/§7/ledd/2"),
+            _change("law:2024-04-12-14", "change", f"{law}/§3"),
+            _change("law:2024-04-12-14", "move", f"{law}/§3/ledd/2", f"{law}/§3/ledd/3")]  # a move inside a section renumbers no section
+    links, summary = change_links(rows, {"law:2010-06-25-28"}, _find)
+    assert summary["by_status"] == {"section_in_graph": 2, "section_number_changed_since": 4}
+    assert sorted((l["to"].rsplit(":", 1)[-1], l["change"]) for l in links) == [("p3", "change"), ("p3", "move")]
+
+
 def test_a_link_is_written_only_where_the_section_is_found_in_the_graph(out):
     _, rows = out
     sections = {("law:1997-02-28-19", "22-9"): ["section:1997-02-28-19:p22-9"], ("law:1997-02-28-19", "3"): ["section:1997-02-28-19:p3"],
