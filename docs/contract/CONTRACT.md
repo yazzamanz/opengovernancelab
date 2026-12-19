@@ -229,7 +229,7 @@ A section id in `to` is looked up in the law graph by law and section number. It
 - **Id.** `link:` plus 20 hex characters (section 2). It shares the `link:` prefix with service legal links and asserted links; read `type` to tell them apart.
 - **Fields.** `id`, `type`, `link_class` (`context`), `method` (`shared_legal_basis`), `confidence` and `review_status` (null), `match`, `service_id`, `service_uri`, `service_link_id`, `service_target`, `service_target_status`, `law`, `lov_id`, `section_number`, `regulation_id`, `regulation_eli`, `regulation_title`, `regulation_in_pack`, `based_on_edges`.
 
-**`GJELDER_GRUPPE`.** The name is from the draft contract. The record form is the Claude track's proposal for issue #41 and awaits the owner.
+**`GJELDER_GRUPPE`.** The name is from the draft contract. The record form is the Claude track's proposal for issue #41. The owner accepted `curated` as a link class on 2026-12-19; the id forms stay provisional.
 
 - **Meaning.** The residents in an age band are the user base of a service area. Seven service areas and eight links are curated so far.
 - **`link_class: curated` is a fourth class, next to `asserted`, `suggested` and `context`.** The link is not stated by a source, so it is not `asserted`. It is not produced by a scoring method, so it is not `suggested` and `confidence` is null. A person wrote it down and pointed at the rule. `review_status` is `unreviewed` until the owner or a domain reviewer accepts it. It is never presented as a fact from a source.
