@@ -99,7 +99,9 @@ def roles(parts: list[tuple[str, bool]]) -> list[str]:
     force and "endret ved lov X" is an act that changed the amending act; "som endret ved lov X" is the same
     outside one; "se", "sjå" and "jf." are references; "Svarer til lov X" says the provision corresponds to one
     in another law. In a list, a link after a comma, "og", a closed parenthesis or acts written without a link
-    has the role of the link before it at the same depth. Anything else is ``not_read``.
+    has the role of the link before it at the same depth. "Som endret ved lov X" in the singular binds X only,
+    and the act after it takes up the role the list had; "som endret ved lover X, Y" binds the acts that follow.
+    Anything else is ``not_read``.
     """
     out: list[str] = []
     depth = 0
@@ -125,6 +127,11 @@ def roles(parts: list[tuple[str, bool]]) -> list[str]:
             role = "reference"
         elif _AS_CHANGED_RE.search(words) or (inside and _CHANGED_AGAIN_RE.search(words)):
             role = "changed_the_amending_act"
+            cue = (_AS_CHANGED_RE.search(words) or _CHANGED_AGAIN_RE.search(words)).group(0)
+            if "lover" not in cue:
+                # "som endret ved lov X" in the singular is about X alone. The list goes on with the role it had.
+                out.append(role)
+                continue
         elif _CORRESPONDS_RE.search(words):
             role = "corresponds_to"
         elif not inside and _BY_LIST_RE.search(words):
