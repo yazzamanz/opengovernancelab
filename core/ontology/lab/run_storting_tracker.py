@@ -1,9 +1,11 @@
 """Stortinget's requests and law cases against the law graph, and its budget decisions against DFØ.
 
     python core/ontology/lab/run_storting_tracker.py --stortinget DIR --session 2025-2026 [--session …] \\
-        --graph corpus_graph.json [--budget state_budget_lines.jsonl --year 2026] --out DIR [--show N]
+        --graph corpus_graph.json [--budget state_budget_lines.jsonl --year 2026] \\
+        [--follow-up government_follow_up_2026-2027.jsonl] --out DIR [--show N]
 
-``--stortinget`` is the folder ``python -m stortinget session`` wrote to. Writes ``storting_tracker.json``.
+``--stortinget`` is the folder ``python -m stortinget session`` wrote to. ``--follow-up`` is a file
+``python -m regjeringen requests`` wrote, and can be given once per report. Writes ``storting_tracker.json``.
 """
 
 from __future__ import annotations
@@ -29,6 +31,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--graph", type=Path, required=True)
     parser.add_argument("--budget", type=Path)
     parser.add_argument("--year")
+    parser.add_argument("--follow-up", type=Path, action="append")
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--show", type=int, default=10)
     args = parser.parse_args(argv)
@@ -43,12 +46,17 @@ def main(argv: list[str] | None = None) -> int:
     graph = LawGraph(data["nodes"], data["edges"])
     names = LawNames(data["nodes"])
     lines = [line for line in _jsonl(args.budget) if str(line["year"]) == args.year] if args.budget else None
-    view = tracker(cases, decisions, names, sections=graph.find_sections, budget_lines=lines, year=args.year)
+    reported = [record for path in args.follow_up for record in _jsonl(path)] if args.follow_up else None
+    view = tracker(cases, decisions, names, sections=graph.find_sections, budget_lines=lines, year=args.year,
+                   follow_up=reported)
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / "storting_tracker.json").write_text(json.dumps(view, ensure_ascii=False, indent=1, sort_keys=True) + "\n")
     print(json.dumps(view["summary"], ensure_ascii=False, indent=2))
     for slot in view["by_law"][: args.show]:
         print(f"{len(slot['requests']):3d} requests {len(slot['law_cases']):3d} law cases  {slot['law_title']}  ({slot['law']})",
+              file=sys.stderr)
+    for row in (view["follow_up_report"] or {}).get("by_ministry", [])[: args.show]:
+        print(f"{row.get('reporting_continues', 0):3d} of {row['requests']:3d} requests still reported on  {row['ministry']}",
               file=sys.stderr)
     return 0
 
