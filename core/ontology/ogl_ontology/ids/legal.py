@@ -82,6 +82,23 @@ def normalise_lov_id(lov_id: str) -> str:
     return f"{year}-{month}-{day}-{int(number)}"
 
 
+DOCUMENT_BASE = "https://lovdata.no/dokument"
+_DOCUMENT_FOLDERS = {"lov": "NL/lov", "forskrift": "SF/forskrift"}  # current laws, and central regulations
+
+
+def document_url(lov_id: str, kind: str = "lov", section_number: str | None = None) -> str:
+    """The page where a person reads the law or central regulation on lovdata.no.
+
+    The ELI is the identifier. Opened in a browser it shows a table of metadata that Lovdata marks as a beta,
+    not the text. This address is the one for reading. It is built from the id and is not checked against
+    lovdata.no, whose robots.txt disallows automated access.
+    """
+    if kind not in _DOCUMENT_FOLDERS:
+        raise InvalidLegalId(f"kind must be one of {tuple(_DOCUMENT_FOLDERS)}: {kind!r}")
+    address = f"{DOCUMENT_BASE}/{_DOCUMENT_FOLDERS[kind]}/{normalise_lov_id(lov_id)}"
+    return f"{address}/§{section_number}" if section_number else address
+
+
 def canonical_eli(lov_id: str, kind: str = "lov") -> str:
     """Canonical ELI for a date-number id: ``https://lovdata.no/eli/{kind}/YYYY/MM/DD/N``."""
     if kind not in KINDS:

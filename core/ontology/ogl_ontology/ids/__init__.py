@@ -11,6 +11,7 @@ from .builders import (
 from .legal import (
     InvalidLegalId,
     canonical_eli,
+    document_url,
     law_graph_id,
     lov_id_from_any,
     lov_id_from_eli,
@@ -25,6 +26,7 @@ __all__ = [
     "budget_id",
     "budget_id_from_post_id",
     "canonical_eli",
+    "document_url",
     "kostra_id",
     "law_graph_id",
     "lov_id_from_any",

@@ -155,6 +155,22 @@ def _change(now: int | None, then: int | None) -> float | None:
     return round(100 * (then - now) / now, 1)
 
 
+STATBANK_PAGE = "https://www.ssb.no/statbank/table/{number}"  # the table as a person reads it
+
+
+def source_details(records: Iterable[Mapping[str, Any]]) -> list[dict[str, Any]]:
+    """Per SSB table behind the records: a page a reader can open, when it was fetched and when SSB last changed it."""
+    found: dict[str, dict[str, Any]] = {}
+    for record in records:
+        table = record.get("table") if record else None
+        if not table or table in found:
+            continue
+        found[table] = {"table": table, "link": STATBANK_PAGE.format(number=table.rsplit(":", 1)[-1]),
+                        "retrieved_at": (record.get("provenance") or {}).get("retrieved_at"),
+                        "table_updated": record.get("table_updated")}
+    return [found[table] for table in sorted(found)]
+
+
 def kommune_profiles(
     population: Iterable[Mapping[str, Any]],
     links: Sequence[Mapping[str, Any]],
@@ -219,6 +235,7 @@ def kommune_profiles(
                 "counts_are": "residents_in_age_band",
                 "groups": out_groups,
                 "sources": sorted({r["table"] for r in [registered, *slot["projected"].values()] if r}),
+                "source_details": source_details([registered, *slot["projected"].values()]),
             }
         )
     return profiles

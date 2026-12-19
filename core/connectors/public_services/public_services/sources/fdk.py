@@ -17,7 +17,10 @@ from .. import vocab as v
 from ..http import HttpConfig, SourceError, get_json
 from ..model import Row, SourceProfile, Term, sha256_of
 
-ENDPOINT = "https://sparql.fellesdatakatalog.digdir.no"
+ENDPOINT = "https://sparql.fellesdatakatalog.digdir.no"  # answers a query only; opened without one it says 404
+SOURCE_PAGE = "https://data.norge.no/nb/datasets/1c1bea60-90de-3f52-9b2f-0329386a1013"  # the dataset, for a reader
+CATALOGUE_PAGE = "https://data.norge.no/nb/services/{id}"  # the page about one service; opened on 2026-12-19
+_CATALOGUE_ID_RE = re.compile(r"^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$")
 PAGE_SIZE = 5000
 
 # Document URLs (lovdata.no/dokument/NL/lov/1997-06-13-44/§8-2), short URLs
@@ -93,6 +96,7 @@ PROFILE = SourceProfile(
     key="fdk",
     jurisdiction="NO",
     source_url=ENDPOINT,
+    source_page=SOURCE_PAGE,
     export_mode="passthrough",
     service_types=(v.CPSV_PUBLIC_SERVICE,),
     id_sources={"platform.altinn.no": "altinn", "data.brreg.no": "brreg"},
@@ -151,6 +155,14 @@ QUERIES = {
     + "SELECT DISTINCT ?s ?p ?o WHERE { ?svc a cpsv:PublicService ; cpsv:follows ?rule . "
     + "?rule cpsv:implements ?s . ?s ?p ?o }\nORDER BY ?s ?p ?o",
 }
+# The catalogue's own record of each service carries the id its page on data.norge.no is built from. This is
+# asked apart from QUERIES: it adds a link for readers and no triple to the export.
+CATALOGUE_RECORD_QUERY = (
+    _PREFIXES
+    + "PREFIX foaf: <http://xmlns.com/foaf/0.1/>\nPREFIX dct: <http://purl.org/dc/terms/>\n"
+    + "SELECT DISTINCT ?s ?id WHERE { ?s a cpsv:PublicService . ?record foaf:primaryTopic ?s ; dct:identifier ?id }"
+    + "\nORDER BY ?s ?id"
+)
 QUERY_SHA256 = sha256_of(*(QUERIES[name] for name in sorted(QUERIES)))
 
 Fetcher = Callable[[str], Any]
@@ -242,6 +254,25 @@ def fetch_rows(fetch: Fetcher, page_size: int = PAGE_SIZE) -> list[Row]:
                 break
             offset += page_size
     return sorted(seen, key=lambda r: (r[0], r[1], r[2].kind, r[2].value, r[2].lang or "", r[2].datatype or ""))
+
+
+def fetch_catalogue_pages(fetch: Fetcher, page_size: int = PAGE_SIZE) -> dict[str, str]:
+    """Service URI to the page about the service on data.norge.no.
+
+    A service is left out when the catalogue gives it no record id, more than one, or one that is not shaped
+    like the ids the pages use. Nothing is guessed from the service URI.
+    """
+    ids: dict[str, set[str]] = {}
+    offset = 0
+    while True:
+        bindings = _bindings(fetch(f"{CATALOGUE_RECORD_QUERY}\nLIMIT {page_size} OFFSET {offset}"), ("s", "id"))
+        for b in bindings:
+            ids.setdefault(_subject(b["s"]), set()).add(b["id"]["value"])
+        if len(bindings) < page_size:
+            break
+        offset += page_size
+    return {service: CATALOGUE_PAGE.format(id=next(iter(found))) for service, found in sorted(ids.items())
+            if len(found) == 1 and _CATALOGUE_ID_RE.match(next(iter(found)))}
 
 
 def node_types(fetch: Fetcher, nodes: set[str], max_query_chars: int = 3000) -> dict[str, set[str]]:

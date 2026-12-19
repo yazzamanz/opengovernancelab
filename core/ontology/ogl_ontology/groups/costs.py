@@ -30,7 +30,7 @@ from __future__ import annotations
 from typing import Any, Iterable, Mapping, Sequence
 
 from ..ids.builders import region_id
-from . import _rows, load_service_areas
+from . import _rows, load_service_areas, source_details
 
 RECORD_TYPE = "kommune_service_costs"
 ACCOUNTS_TABLE = "ssb:table:12367"
@@ -86,6 +86,8 @@ def kommune_costs(
 ) -> list[dict[str, Any]]:
     """One record per kommune. ``profiles`` gives residents per group, ``user_observations`` SSB's user counts."""
     lines = list(lines if lines is not None else load_cost_lines())
+    accounts, user_observations = list(accounts), list(user_observations)
+    tables = {d["table"]: d for d in source_details([*accounts, *user_observations])}
     amounts: dict[str, dict[tuple[str, str], Any]] = {}
     financing: dict[str, dict[str, Any]] = {}
     regions: dict[str, Mapping[str, Any]] = {}
@@ -169,6 +171,7 @@ def kommune_costs(
             "lines_net_share_of_kommune_net_pct": _pct(sum(covered), total_net) if covered else None,
             "sources": sorted({ACCOUNTS_TABLE, FINANCING_TABLE} | {l["per_user"]["table"] for l in out_lines if l["per_user"]}),
         })
+        out[-1]["source_details"] = [tables[table] for table in out[-1]["sources"] if table in tables]
     return out
 
 
