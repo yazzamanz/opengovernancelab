@@ -54,7 +54,8 @@ The table above is from the run without the regulations pack. With it (issue #89
 | To a regulation that is not in that pack | 150, to 71 regulations. Not called repealed: local regulations and others were never in the pack |
 | Stating a section | 529 |
 | Resolved to a section in the regulation | 449, on 308 sections, from 261 forms |
-| Stating a section the regulation does not have | 12 (five are §§ 7-3, 7-6, 7-10 and 8-4 of skatteforvaltningsforskriften, which has only three-part numbers under those) |
+| Stating a number that is a heading over a group of sections | 5: §§ 7-3, 7-6, 7-10 and 8-4 of skatteforvaltningsforskriften. "§ 7-6" stands over §§ 7-6-1 to 7-6-7. The link names the group and lands on no single section |
+| Stating a section the regulation does not have | 7 |
 | A number alone after a double section sign, not looked up | 9 ("§§ 15-19", "§§ 95-97" and the like: a section or a span, the text does not say) |
 | Section not looked up, regulation not in the pack | 59 |
 | Title the form writes and the regulation its code names share no word | 8 links, 6 pairs. Two are spellings ("Fôrvareforskriften", "Ekslplosivforskriften"); the mark does not tell those apart |

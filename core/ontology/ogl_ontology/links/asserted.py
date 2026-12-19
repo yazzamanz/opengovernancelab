@@ -56,6 +56,7 @@ class PackSectionIndex:
         self.laws_pack = Path(laws_pack)
         self._folders: dict[str, str] = {}
         self._raw: dict[str, bytes] = {}
+        self._groups: dict[str, dict[str, list[dict[str, Any]]]] = {}
         self._members: dict[str, str] | None = None
         self._cache: dict[str, dict[str, list[str]] | None] = {}
         self._titles: dict[str, str | None] = {}
@@ -96,6 +97,17 @@ class PackSectionIndex:
             self._cache[lov_id] = self._load(lov_id)
         return self._cache[lov_id]
 
+    def groups(self, lov_id: str) -> Mapping[str, list[dict[str, Any]]]:
+        """``number -> headings`` that carry a section sign and stand over a group of sections.
+
+        Skatteforvaltningsforskriften has "§ 7-6. Oppdragstakere og arbeidstakere" as a heading over §§ 7-6-1 to
+        7-6-7. There is no section 7-6, and the heading is not one. The headings are read from the pack's own
+        ``data-name`` on the element that holds the group. Each has the pack's anchor, and the law graph's node for
+        it where the graph has one; the graph leaves out a heading that holds only further headings.
+        """
+        self.sections(lov_id)
+        return self._groups.get(lov_id, {})
+
     def title(self, lov_id: str) -> str | None:
         """The law's title and short title as the pack has them, or None when the law is not in the graph."""
         self.sections(lov_id)
@@ -111,16 +123,34 @@ class PackSectionIndex:
         if raw is None:
             with tarfile.open(self.laws_pack) as archive:
                 raw = archive.extractfile(member).read()
-        graph = parse_law_html(raw.decode("utf-8", "replace"), source=member)
+        text = raw.decode("utf-8", "replace")
+        graph = parse_law_html(text, source=member)
         document = next(n for n in graph["nodes"] if n["type"] in ("law", "forskrift"))
         if lov_id_from_any(str(document["id"])) != lov_id:
             return None  # the filename and the header disagree: do not trust the lookup
         self._titles[lov_id] = " ".join(t for t in (document.get("title"), document.get("short_title")) if t) or None
         by_number: dict[str, list[str]] = {}
+        chapters: dict[str, str] = {}
         for node in graph["nodes"]:
             if node["type"] == "section" and node.get("number"):
                 by_number.setdefault(str(node["number"]).lower(), []).append(node["id"])
+            elif node["type"] == "chapter":
+                chapters[str(node["id"]).rsplit(":", 1)[-1]] = node["id"]
+        groups: dict[str, list[dict[str, Any]]] = {}
+        for element in _GROUP_ELEMENT_RE.finditer(text):
+            attributes = element.group(0)
+            name, anchor = _ATTRIBUTE_RE["data-name"].search(attributes), _ATTRIBUTE_RE["id"].search(attributes)
+            if name and anchor:
+                number = re.sub(r"\s+", "", name.group(1).lstrip("§")).lower()
+                groups.setdefault(number, []).append({"anchor": anchor.group(1), "chapter": chapters.get(anchor.group(1))})
+        self._groups[lov_id] = groups
         return by_number
+
+
+# An element that holds a group of sections and is itself named with a section sign:
+# <section class="section" data-name="§7-6" id="kapittel-6-kapittel-4" …>
+_GROUP_ELEMENT_RE = re.compile(r"<section\b[^>]*\bdata-name=\"§[^\"]+\"[^>]*>")
+_ATTRIBUTE_RE = {name: re.compile(rf"\b{name}=\"([^\"]+)\"") for name in ("data-name", "id")}
 
 
 class PackRegulationIndex(PackSectionIndex):
@@ -200,6 +230,7 @@ def resolve_asserted_link(
         "title_as_written_names_another_document": None,
         "target_collection": None,
         "regulation_with_the_same_number": None,
+        "section_group": None,
         "provenance": source_link.get("provenance"),
     }
     notes: list[str] = record["resolution_notes"]
@@ -233,7 +264,7 @@ def resolve_asserted_link(
         if ref["section_number"]:
             _look_up_section(record, regulations.sections(ref["lov_id"]), ref["section_number"],
                              missing="regulation_could_not_be_read_from_pack", not_found="section_not_found_in_regulation",
-                             ambiguous="section_number_ambiguous_in_regulation")
+                             ambiguous="section_number_ambiguous_in_regulation", groups=_groups_of(regulations, ref["lov_id"]))
         return record
 
     record.update(to=ref["law_graph_id"], target_granularity="law")
@@ -260,8 +291,14 @@ def resolve_asserted_link(
         _compare_title(record, source_link, title(ref["lov_id"]), "title_as_written_names_another_law")
     if ref["section_number"]:
         _look_up_section(record, index.sections(ref["lov_id"]), ref["section_number"], missing="law_graph_missing_for_law",
-                         not_found="section_not_found_in_law_graph", ambiguous="section_number_ambiguous_in_law_graph")
+                         not_found="section_not_found_in_law_graph", ambiguous="section_number_ambiguous_in_law_graph",
+                         groups=_groups_of(index, ref["lov_id"]))
     return record
+
+
+def _groups_of(index: Any, lov_id: str) -> Mapping[str, list[Mapping[str, Any]]]:
+    groups = getattr(index, "groups", None)
+    return groups(lov_id) if callable(groups) else {}
 
 
 def _compare_title(record: dict[str, Any], source_link: Mapping[str, Any], title_of_target: str | None, note: str) -> None:
@@ -294,7 +331,8 @@ def number_may_be_a_span(record: Mapping[str, Any], number: str) -> bool:
     return bool(re.search(rf"§§\s*{first}\s*-\s*{second}(?!\d)(?!\s*(?:-|–|—|,|til\b|t\.o\.m|og\b|flg|ff\b))", written, re.IGNORECASE))
 
 
-def _look_up_section(record: dict[str, Any], sections: Mapping[str, list[str]] | None, number: str, *, missing: str, not_found: str, ambiguous: str) -> None:
+def _look_up_section(record: dict[str, Any], sections: Mapping[str, list[str]] | None, number: str, *, missing: str, not_found: str, ambiguous: str,
+                     groups: Mapping[str, list[Mapping[str, Any]]] | None = None) -> None:
     if number_may_be_a_span(record, number):
         record["resolution_notes"].append("section_not_looked_up_number_may_be_a_span")
         return
@@ -303,6 +341,11 @@ def _look_up_section(record: dict[str, Any], sections: Mapping[str, list[str]] |
         record["resolution_notes"].append(missing)
     elif len(found) == 1:
         record.update(to=found[0], target_granularity="section")
+    elif not found and (groups or {}).get(number.lower()):
+        # The number is a heading over several sections. The link stays on the document: it lands on no single
+        # section, and the group is named so that a reader can show its sections.
+        record["resolution_notes"].append("number_names_a_group_of_sections")
+        record["section_group"] = list(groups[number.lower()])
     elif not found:
         record["resolution_notes"].append(not_found)
     else:
