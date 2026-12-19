@@ -8,7 +8,7 @@ import pytest
 
 from ogl_ontology import groups
 from ogl_ontology.groups import costs
-from ssb_pxweb import accounts
+from ssb_pxweb import accounts, users
 from ssb_pxweb.__main__ import ACCOUNTS_FILE, ACCOUNTS_MANIFEST, run_accounts
 from test_ssb_service_users import FakeSsb
 
@@ -60,6 +60,14 @@ def test_cost_lines_are_curated_and_disjoint():
     care = [l for l in lines if l["service_area"] == "service_area:omsorgstjenester"]
     assert len(care) == 3 and all(l["per_resident_group"] == "" for l in care)  # no age limit in the law
     assert all("F000-120" in l["users_cell"] for l in care)  # all ages, because the cost is for all ages
+    school = next(l for l in lines if l["id"] == "cost:grunnskole")
+    assert "KOKeierfh0000=K;" in school["users_cell"] + ";"  # municipal pupils only: the state pays for private schools
+    assert "kommunale grunnskoler" in school["users_label_nb"] and "private" in school["users_label_nb"]
+    for line in lines:  # every user cell is one the connector fetches
+        if line["users_cell"]:
+            spec = users.TABLES[line["users_table"]]
+            assert line["users_contents"] in spec["contents"]
+            assert all(part.split("=")[1] in spec["select"][part.split("=")[0]] for part in line["users_cell"].split(";"))
 
 
 def test_split_sums_functions_and_keeps_the_remainder():
