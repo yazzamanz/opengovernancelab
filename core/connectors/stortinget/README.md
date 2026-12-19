@@ -46,13 +46,33 @@ What the connector does to the answers:
 
 The run fails (`ok: false`, exit code 1) when there are no cases, when an id occurs twice, or when a code is not in the code lists (decision kinds seen so far: `ANMOD`, `BUDSJETT`, `ANNET`, `GRUNNLOV`). Exit code 2 means an answer could not be read and nothing was written.
 
+## Committee hearings (issue #74)
+
+```bash
+python -m stortinget hearings 2025-2026 --out data/derived/stortinget
+```
+
+It reads the committee hearings of the session (`horinger?sesjonid=`), the programme of each oral hearing (`horingsprogram`), and who sent input (`horingsinnspill` for an oral hearing, `skriftligInnspill` for a written one). It writes `stortinget_hearings_{session}.jsonl`, `stortinget_hearing_cases_{session}.jsonl` and `stortinget_hearings_{session}.manifest.json`. One call per written hearing and two per oral one: 400 calls and about seven minutes for 2025-2026.
+
+- **A hearing is oral or written, and the two are separate hearings** even on the same case. Each is asked at the endpoint for its kind only; Stortinget answers with an error on the other one. A call that fails stops the run. It is never read as "no input".
+- **A hearing on several cases gives one row per case** in `stortinget_hearing_cases_{session}.jsonl`.
+- **Organisations are kept exactly as Stortinget writes them** (`organisation_as_written`). "NHO" and "Nho" are two strings. Nothing is merged and no organisation number is added.
+- **A programme line** has its order, time slot and text. A line with a time slot and more than one part separated by `;` is an organisation followed by the people who appear for it, and the first part is `organisation_as_written`. A line with one part is a heading, a round of questions, or an organisation written alone; the reader does not decide which.
+- **Input** is stored as id, date, organisation and title. **The text of an input is not stored.**
+- **Persons.** A programme line that names people is kept as source text on the hearing (`text_as_written`). No field, id, index or count is made per person.
+- The numbers Stortinget gives the status and the kind of hearing are kept next to the names its XML answer gives them (`publisert`, `avlyst`; `komite`, `kontroll`). An unknown number fails the run. A date Stortinget has not set (it writes year 1) is null.
+
+On 19 December 2026, session 2025-2026: 351 hearings, 48 oral and 303 written; 338 on one case, 11 on two, 1 on three and 1 on four, which is 367 rows of hearing and case and 343 cases with a hearing. 42 oral hearings have a programme, with 2,840 lines, 1,803 of them an organisation with named speakers. 7,834 inputs to 305 hearings. 4,523 different organisation strings.
+
+**This is participation in the formal channel:** who was on a hearing's programme and who sent input. It says nothing about what came of it, and the number of strings is not a number of organisations.
+
 What the source does not hold:
 
 - **Whether the government has followed up a request** (anmodningsvedtak). `follow_up` is always null here. The government reports this once a year in a white paper, which the [`regjeringen` connector](../regjeringen/README.md) reads.
 - **One list of cases across sessions.** A case carried over to the next session is in both sessions' answers with the same id: 133 of the cases in 2025-2026 and 2026-2027. Whoever reads two sessions together must count a case once; `ogl_ontology.storting` does.
 - **Laws passed.** The decision list has requests, budget decisions, general decisions and constitutional decisions. A law case is followed through its case record and status.
 
-Not read yet: votes per party and representative, questions, hearings. For law cases, vote counts are read (above).
+Not read yet: votes per party and representative, questions. For law cases, vote counts are read (above).
 
 It links nothing. The laws a request names, and the check of budget amounts against DFØ, are in [`ogl_ontology.storting`](../../ontology/README.md).
 
