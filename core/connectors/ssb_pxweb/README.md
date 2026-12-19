@@ -1,0 +1,23 @@
+# SSB population connector
+
+Package `ssb_pxweb` (issue #41). It reads three things from Statistisk sentralbyrå and writes them down unchanged:
+
+| Source | What |
+| --- | --- |
+| Klass classification 131 | The kommuner valid on one date. `9999` (Uoppgitt) is left out. |
+| Statistikkbanken table 07459 | Registered population on 1 January, by kommune and one-year age. |
+| Statistikkbanken table 14746 | Projected population 2026–2050, by kommune and one-year age, for the alternatives asked for (default `MMMM`, `LLML`, `HHMH`). |
+
+```bash
+python -m ssb_pxweb population --out data/derived/ssb --date 2026-01-01
+```
+
+It writes `ssb_population_by_age.jsonl` (one record per kommune and series, about 14 MB, not committed) and `ssb_population.manifest.json` (counts, table dates, checksum, licence, `ok`).
+
+The run fails (`ok: false`, exit code 1) when a kommune from Klass is missing in either table, when a cell has no value, or when an id occurs twice. Exit code 2 means a source could not be read and nothing was written.
+
+The connector does not group ages or link anything. That is done in [`ogl_ontology.groups`](../../ontology/README.md).
+
+Sex is summed over. The projection table is fetched five years at a time to stay under SSB's limit of 800,000 cells per request.
+
+Licence: SSB states `https://www.ssb.no/en/diverse/lisens` at its API. The manifest records CC BY 4.0 as claimed, not verified.
