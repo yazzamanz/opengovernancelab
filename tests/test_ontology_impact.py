@@ -64,15 +64,17 @@ def test_section_query_follows_every_link():
     assert record["query"]["document"] == f"law:{HOL}" and record["query"]["section_number"] == "3-2"
     assert record["query"]["status"] == "ok" and record["query"]["section"] is None  # no section index given
     assert [(r["id"], r["match"], r["based_on_sections"]) for r in record["regulations"]] == [
-        ("forskrift:2010-11-12-1426", "section", ["3-1", "3-2"]), ("forskrift:2016-10-28-1250", "law", ["3-1"])]
+        ("forskrift:2010-11-12-1426", "section", ["3-1", "3-2"]), ("forskrift:2016-10-28-1250", "same_law", ["3-1"])]
     assert record["regulations"][0]["title"] == "Verdighetsgarantiforskriften"
     assert record["regulations"][1]["title"] == "Forskrift om ledelse"
     assert [(s["id"], s["match"], s["links"]) for s in record["services"]] == [
-        ("service:x:1", "section", ["link:a", "link:b"]), ("service:x:2", "law", ["link:c"])]
+        ("service:x:1", "section", ["link:a", "link:b"]), ("service:x:2", "same_law", ["link:c"])]
     assert [(a["id"], a["match"]) for a in record["service_areas"]] == [
         ("service_area:helsestasjon-skolehelse", "section"), ("service_area:omsorgstjenester", "section")]
     assert record["groups"] == ["group:age:0-20", "group:age:67+", "group:age:80+"]
-    assert record["totals"]["kommuner"] == 2 and record["totals"]["regulations_on_the_section"] == 1
+    assert record["totals"]["kommuner_with_people_figures"] == 2
+    assert record["totals"]["regulations_matching_the_query"] == 1 and record["totals"]["regulations"] == 2
+    assert record["query"]["scope"] == "section" and record["people"]["status"] == "ok"
     assert record["not_answered"] and "cost" in record["not_answered"][0]
 
 
@@ -84,28 +86,41 @@ def test_kommune_rows_and_totals():
     assert old["registered"] == 26 * 10 and old["projected"] == {"2030": 520, "2040": 520, "2050": 780}
     (measure,) = old["measures"]
     assert measure["measure_id"] == "measure:omsorg:heimeteneste-80" and measure["users"] == 52
-    assert measure["per_100_residents"] == 20.0 and measure["estimate"] == {"2030": 104, "2040": 104, "2050": 156}
+    assert measure["per_100_residents"] == 20.0
+    assert measure["estimate"] == {"method": "constant_rate", "alternative": "MMMM", "is_ssb_figure": False,
+                                   "users": {"2030": 104, "2040": 104, "2050": 156}}
+    assert old["service_areas"] == ["service_area:omsorgstjenester"]
     held = next(g for g in halden["groups"] if g["group_id"] == "group:age:80+")["measures"][0]
     assert held["users"] is None and held["estimate"] is None
     total = record["totals"]["groups"]["group:age:80+"]
     assert total["registered"] == 26 * 11 and total["projected"]["2050"] == 26 * 33 and total["kommuner"] == 2
     assert total["measures"]["measure:omsorg:heimeteneste-80"] == {
-        "label": "Brukere av heimeteneste 80 år og over", "year": "2025", "users": 52, "kommuner_with_figure": 1,
-        "estimate": {"2030": 104, "2040": 104, "2050": 156}}
+        "label": "Brukere av heimeteneste 80 år og over", "service_area": "service_area:omsorgstjenester",
+        "year": "2025", "users": 52, "kommuner_with_figure": 1,
+        "estimate": {"method": "constant_rate", "alternative": "MMMM", "is_ssb_figure": False,
+                     "users": {"2030": 104, "2040": 104, "2050": 156}}}
+    assert total["service_areas"] == ["service_area:omsorgstjenester"]
     assert "group:age:1-5" not in record["totals"]["groups"]
 
 
-def test_law_query_gives_only_law_matches():
+def test_whole_law_query_matches_everything_under_the_law():
     record = impact(f"LOV-{HOL}", **inputs())
+    assert record["query"]["scope"] == "law"
     assert {r["match"] for r in record["regulations"]} == {"law"}
     assert {s["match"] for s in record["services"]} == {"law"}
     assert {a["match"] for a in record["service_areas"]} == {"law"}
+    assert record["totals"]["regulations_matching_the_query"] == record["totals"]["regulations"] == 2
+    assert record["people"]["status"] == "ok" and len(record["kommuner"]) == 2  # asked for the law: its areas count
 
 
 def test_other_section_of_the_same_law_is_a_law_match():
     record = impact(f"LOV-{HOL} § 4-1", **inputs())
-    assert [(s["id"], s["match"]) for s in record["services"]] == [("service:x:1", "law"), ("service:x:2", "section")]
-    assert {a["match"] for a in record["service_areas"]} == {"law"}
+    assert [(s["id"], s["match"]) for s in record["services"]] == [("service:x:1", "same_law"), ("service:x:2", "section")]
+    assert {a["match"] for a in record["service_areas"]} == {"same_law"}
+    # the service areas rest on § 3-2, not § 4-1: they are listed, but give no people figures
+    assert record["kommuner"] == [] and record["groups"] == [] and record["totals"]["groups"] == {}
+    assert record["people"]["status"] == "no_service_area_rests_on_this"
+    assert "does not mean" in record["people"]["explanation"]
 
 
 def test_section_index_is_used():
@@ -117,12 +132,15 @@ def test_section_index_is_used():
     assert found["query"]["section"] == "section:2011-06-24-30:kapittel-3-paragraf-2"
     missing = impact(f"LOV-{HOL} § 99", **inputs(), section_index=Index())
     assert missing["query"]["status"] == "section_not_found_in_law_graph" and missing["query"]["section"] is None
+    assert missing["kommuner"] == [] and missing["totals"]["groups"] == {}
 
 
 def test_a_law_with_a_service_but_no_service_area_has_no_kommuner():
     record = impact("https://lovdata.no/dokument/NL/lov/1997-06-13-44/§12-2", **inputs())
     assert [s["id"] for s in record["services"]] == ["service:x:3"]
-    assert record["kommuner"] == [] and record["service_areas"] == [] and record["totals"]["kommuner"] == 0
+    assert record["kommuner"] == [] and record["service_areas"] == []
+    assert record["totals"]["kommuner_with_people_figures"] == 0
+    assert record["people"]["status"] == "no_service_area_rests_on_this"
 
 
 def test_what_is_not_a_law_is_refused():
@@ -150,5 +168,31 @@ def test_cli_prints_a_summary_and_writes_the_record(tmp_path, capsys, monkeypatc
     assert code == 0
     summary = json.loads(capsys.readouterr().out)
     assert "kommuner" not in summary and summary["kommune"]["region_code"] == "0301"
-    assert [r["id"] for r in summary["regulations"]] == ["forskrift:2010-11-12-1426"]  # section matches only
+    assert [r["id"] for r in summary["regulations"]] == ["forskrift:2010-11-12-1426"]  # not the same_law hit
+    assert summary["totals"]["regulations"] == 2
     assert len(json.loads((tmp_path / "out.json").read_text("utf-8"))["kommuner"]) == 2
+
+
+def test_cli_lists_every_regulation_for_a_whole_law(tmp_path, capsys):
+    data = inputs()
+    reg = tmp_path / "reg"
+    reg.mkdir()
+    write = lambda path, rows: path.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), "utf-8")
+    write(reg / "based_on.jsonl", BASED_ON)
+    write(reg / "regulations.jsonl", REGULATIONS.values())
+    for name, rows in (("links", SERVICE_LINKS), ("groups", data["group_links"]), ("profiles", data["profiles"])):
+        write(tmp_path / f"{name}.jsonl", rows)
+    main([f"LOV-{HOL}", "--regulations", str(reg), "--service-links", str(tmp_path / "links.jsonl"),
+          "--group-links", str(tmp_path / "groups.jsonl"), "--profiles", str(tmp_path / "profiles.jsonl")])
+    assert len(json.loads(capsys.readouterr().out)["regulations"]) == 2
+
+
+def test_section_query_takes_people_only_from_areas_on_that_section():
+    """opplæringslova § 2-1 is grunnskole; SFO (§ 4-5) and vgo (§ 5-1) are the same law and must not add people."""
+    data = inputs()
+    record = impact("LOV-2023-06-09-30 § 2-1", **data)
+    assert {(a["id"], a["match"]) for a in record["service_areas"]} == {
+        ("service_area:grunnskole", "section"), ("service_area:skolefritidsordning", "same_law"),
+        ("service_area:vidaregaande-opplaering", "same_law")}
+    assert record["groups"] == ["group:age:6-15"] and list(record["totals"]["groups"]) == ["group:age:6-15"]
+    assert all([g["group_id"] for g in k["groups"]] == ["group:age:6-15"] for k in record["kommuner"])

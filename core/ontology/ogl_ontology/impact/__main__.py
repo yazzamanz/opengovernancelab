@@ -4,7 +4,9 @@
         --service-links OUT/service_law_links_asserted.jsonl --group-links SSB/group_links.jsonl \
         --profiles SSB/kommune_user_groups.jsonl [--laws-pack gjeldende-lover.tar.bz2] [--kommune 0301] [--out FILE]
 
-Prints a summary. ``--out`` writes the full record, with every kommune.
+Prints a summary: the full record without the kommune rows, and with only the
+regulations that match what was asked (``same_law`` hits are counted in
+``totals`` and left out of the list). ``--out`` writes the full record.
 """
 
 from __future__ import annotations
@@ -14,7 +16,7 @@ import json
 from pathlib import Path
 
 from ..links import BasedOnIndex, PackSectionIndex
-from . import impact
+from . import EXACT, impact
 
 
 def _jsonl(path: Path) -> list[dict]:
@@ -45,7 +47,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.out:
         args.out.write_text(json.dumps(record, ensure_ascii=False, sort_keys=True) + "\n", "utf-8")
     summary = {k: v for k, v in record.items() if k != "kommuner"}
-    summary["regulations"] = [r for r in record["regulations"] if r["match"] == "section"]
+    summary["regulations"] = [r for r in record["regulations"] if r["match"] in EXACT]
     if args.kommune:
         summary["kommune"] = next((k for k in record["kommuner"] if k["region_code"] == args.kommune), None)
     print(json.dumps(summary, ensure_ascii=False, indent=2))

@@ -87,7 +87,7 @@ python -m ogl_ontology.impact "LOV-2011-06-24-30 § 3-2" --regulations REG_DIR \
     --profiles SSB/kommune_user_groups.jsonl --laws-pack gjeldende-lover.tar.bz2 --kommune 0301
 ```
 
-- Each hit is marked `match: section` or `match: law`. A law-level match is weak: a large law has regulations that have nothing to do with the section asked about.
-- Every kommune is listed, because a national law applies in all of them. The record says how many people, not whether a kommune is affected.
+- Each hit is marked `match: section`, `law` (the whole law was asked about) or `same_law` (another part of the law than the section asked about). A `same_law` hit is weak, and people figures never come through one.
+- A national law applies in every kommune. Kommune rows are written where the project has people figures for what was asked; when there are none, `people.status` says why. An empty list does not mean that no kommune is affected.
 - Cost is not answered; `not_answered` says so in the record.
 - Only seven service areas are linked to laws so far, so most sections return regulations and nothing about people.

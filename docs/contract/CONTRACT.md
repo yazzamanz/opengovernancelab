@@ -256,15 +256,17 @@ A section id in `to` is looked up in the law graph by law and section number. It
 
 **`impact_query` (issue #18, without cost).** What `ogl_ontology.impact` returns for one law or section. It adds no new link; it follows the ones above. It is written only when the caller asks for a file.
 
-- **`query`.** `input`, `document`, `eli`, `section_number`, `section` (the law-graph node, looked up, or null), `in_current_laws`, `status` (`ok`, `not_a_law_reference`, `law_not_in_current_pack`, `section_not_found_in_law_graph`).
+- **`query`.** `input`, `document`, `eli`, `section_number`, `section` (the law-graph node, looked up, or null), `in_current_laws`, `scope` (`section` or `law`), `status` (`ok`, `not_a_law_reference`, `law_not_in_current_pack`, `section_not_found_in_law_graph`).
 - **`regulations`.** Regulations with a `basedOn` edge into the law: `id`, `title`, `eli`, `match`, `based_on_sections`.
 - **`services`.** Catalogue services with an asserted `HAR_LOVHJEMMEL` link to the law: `id`, `uri`, `link_class`, `match`, `links`.
 - **`service_areas`.** Service areas whose `GJELDER_GRUPPE` link rests on the law: `id`, `label`, `level`, `link_class` (`curated`), `review_status`, `match`, `groups`.
-- **`kommuner`.** One row per kommune with the groups of those service areas: residents registered and projected (main alternative), `change_pct`, and the measures with SSB's users and the estimate.
+- **`people`.** `status` (`ok`, `no_service_area_rests_on_this`, `no_profiles`) and `explanation`. It says why `kommuner` is empty when it is.
+- **`kommuner`.** One row per kommune with people figures: the groups of the service areas that match what was asked, each with `service_areas`, residents registered and projected (main alternative), `change_pct`, and the measures with SSB's users and the full `estimate` object (`method`, `alternative`, `is_ssb_figure: false`, `users`).
 - **`totals`.** Counts, and per group the sums over kommuner. A measure's sum covers only the kommuner where SSB gives a figure (`kommuner_with_figure`).
-- **`match`** is `section` when the hit names the very section asked about, otherwise `law`. A law-level match is weak and must be shown as such.
+- **`match`.** `section`: a section was asked about and the hit names it. `law`: the whole law was asked about. `same_law`: a section was asked about and the hit names another part of the same law, or the law as a whole; this is weak and must be shown as such.
+- **People figures never come through `same_law` hits.** A service area that rests on another section of the law is listed, but its groups are not counted.
 - **`not_answered`** lists what the record does not cover. Today: cost.
-- **Every kommune is listed.** A national law applies in all of them. The record says how many people, not whether the kommune is affected.
+- **An empty `kommuner` list does not mean that no kommune is affected.** A national law applies in all of them. Rows are written only where the project has people figures for what was asked; `people` says which case it is.
 
 **`service_legal_link`.** What the connector (PR #21) emits for legal links the catalogue states. `HAR_LOVHJEMMEL` records are derived from these:
 
