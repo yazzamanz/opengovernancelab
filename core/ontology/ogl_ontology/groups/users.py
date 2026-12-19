@@ -23,6 +23,9 @@ from typing import Any, Iterable, Mapping, Sequence
 from . import MAIN_ALTERNATIVE, _rows, load_groups, load_service_areas
 
 ESTIMATE_METHOD = "constant_rate"
+RATE_NOTE = ("Users are counted in the kommune where the service is (the barnehage, the school), residents in the "
+             "kommune where they live, and the two are counted on different dates. Users per 100 residents can "
+             "therefore be above 100, and the estimate carries that forward.")
 
 
 def load_measures() -> list[dict[str, Any]]:
@@ -108,6 +111,7 @@ def add_users(
                         "marks": got["marks"],
                         "residents_year": profile["registered_year"],
                         "per_100_residents": None if rate is None else round(100 * rate, 1),
+                        "more_users_than_residents": None if rate is None else round(100 * rate, 1) > 100,
                         "estimate": None if rate is None else {
                             "method": ESTIMATE_METHOD,
                             "alternative": MAIN_ALTERNATIVE,
