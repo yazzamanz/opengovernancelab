@@ -65,6 +65,7 @@ const pct = (now, then) => {
   return `<span class="${p > 0 ? 'up' : p < 0 ? 'down' : ''}">${t}</span>`;
 };
 const YEARS = ['2030', '2040', '2050'];
+const KINDS = {del: 'delegering', ins: 'instruks', stv: 'stortingsvedtak'};  // sf is a regulation and gets no mark
 let D;
 
 function national(groupId) {
@@ -133,8 +134,8 @@ function render() {
   h += `</div>`;
 
   h += `<div class="card"><h2>Forskrifter gitt med hjemmel i bestemmelsen</h2>
-    <p class="muted">${onSection.length} forskrifter oppgir denne paragrafen som hjemmel. ${q.regulations.length - onSection.length} andre har hjemmel i en annen paragraf i loven, eller i loven som helhet, og vises ikke.</p>`;
-  h += onSection.length ? `<ul>${onSection.map(r => `<li>${r.read_url ? `<a href="${esc(r.read_url)}">${esc(r.title)}</a>` : esc(r.title)}</li>`).join('')}</ul>` : '';
+    <p class="muted">${onSection.length} dokumenter i Lovdatas forskriftspakke oppgir denne paragrafen som hjemmel${onSection.some(r => r.collection !== 'sf') ? ' (ikke alle er forskrifter; se merkene)' : ''}. ${q.regulations.length - onSection.length} andre har hjemmel i en annen paragraf i loven, eller i loven som helhet, og vises ikke.</p>`;
+  h += onSection.length ? `<ul>${onSection.map(r => `<li>${r.read_url ? `<a href="${esc(r.read_url)}">${esc(r.title)}</a>` : esc(r.title)}${KINDS[r.collection] ? `<span class="chip">${KINDS[r.collection]}</span>` : ''}</li>`).join('')}</ul>` : '';
   h += `</div>`;
 
   h += `<div class="card"><h2>Tjenester i Felles datakatalog</h2>
@@ -151,7 +152,7 @@ fetch('data/impact.json').then(r => { if (!r.ok) throw new Error(r.status); retu
   D = d;
   const c = d.counts;
   document.getElementById('tiles').innerHTML = [
-    [c.regulations, 'sentrale forskrifter i grafen'], [c.catalogue_services, 'tjenester fra Felles datakatalog'],
+    [c.regulations, `forskrifter i grafen (pakken har også ${n(c.delegations)} delegeringer, ${n(c.instructions)} instrukser og ${n(c.storting_resolutions)} stortingsvedtak)`], [c.catalogue_services, 'tjenester fra Felles datakatalog'],
     [c.catalogue_services_with_stated_legal_basis, 'av dem oppgir lovhjemmel'], [c.kommuner, 'kommuner med innbygger- og brukertall'],
     [c.service_areas, 'tjenesteområder koblet til lov (kuratert)'],
   ].map(([v, t]) => `<div class="tile"><b>${n(v)}</b><span>${t}</span></div>`).join('');

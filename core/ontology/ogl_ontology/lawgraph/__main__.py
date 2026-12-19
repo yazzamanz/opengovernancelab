@@ -3,6 +3,7 @@
     python -m ogl_ontology.lawgraph GRAPH.json refs "LOV-1967-02-10 § 28" [--out FILE]
     python -m ogl_ontology.lawgraph GRAPH.json top [--level section|document] [--limit 25]
     python -m ogl_ontology.lawgraph GRAPH.json eu [--celex 32016R0679] [--limit 25] [--out FILE]
+    python -m ogl_ontology.lawgraph GRAPH.json kinds
 
 ``GRAPH.json`` is a law-graph file with ``nodes`` and ``edges``, for one law or the whole corpus.
 """
@@ -13,7 +14,7 @@ import argparse
 import json
 from pathlib import Path
 
-from . import LawGraph, eu_acts, most_referenced, referring_to
+from . import LawGraph, document_kinds, eu_acts, most_referenced, referring_to
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -28,7 +29,8 @@ def main(argv: list[str] | None = None) -> int:
     eu.add_argument("--celex", help="show one act with every document that cites it")
     for command in (top, eu):
         command.add_argument("--limit", type=int, default=25)
-    for command in (refs, top, eu):
+    kinds = commands.add_parser("kinds", help="how many documents of each kind the graph holds")
+    for command in (refs, top, eu, kinds):
         command.add_argument("--out", type=Path, help="write the full record here")
     args = parser.parse_args(argv)
 
@@ -37,6 +39,8 @@ def main(argv: list[str] | None = None) -> int:
         record = referring_to(graph, args.ref)
     elif args.command == "top":
         record = most_referenced(graph, args.level, args.limit)
+    elif args.command == "kinds":
+        record = document_kinds(graph)
     else:
         record = eu_acts(graph)
     if args.out:
