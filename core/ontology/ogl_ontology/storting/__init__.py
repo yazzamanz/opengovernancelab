@@ -48,6 +48,7 @@ CLOSE_WORDING = 0.9  # share of the two texts that is the same; bokmål against 
 _NAME_RE = re.compile(r"^[a-zæøåéèóò0-9 ,./-]*(?:lov|loven|lova)$")
 _TITLE_RE = re.compile(r"^lov (?:om|um|for|til) .{6,}$")
 _TRAILING_RE = re.compile(r"(?:\s*(?:\([^()]*\)|\[[^\[\]]*\]))+\s*$")  # "(straffeloven)", "[Nav-loven]", or both
+_LANGUAGE_NOTE_RE = re.compile(r"\s*\((?:bokmål|nynorsk)\)$")
 _BRACKETED_RE = re.compile(r"[(\[]([^()\[\]]+)[)\]]")
 _SECTION_RE = re.compile(r"\s*§§?\s*(\d+(?:-\d+)?(?: ?[a-z]\b)?)")
 _CHAPTER_RE = re.compile(r"\bkap(?:ittel|\.)\s*(\d{1,4})(?:/(\d{4}))?(?:,?\s*post(?:ene)?\s*(\d{1,2}))?", re.IGNORECASE)
@@ -60,7 +61,7 @@ def _variants(name: str) -> set[str]:
     if name.endswith("loven"):
         return {name, name[:-5] + "lova", name + "s"}
     if name.endswith("lova"):
-        return {name, name[:-4] + "loven"}
+        return {name, name[:-4] + "loven", name[:-4] + "lovens"}
     return {name}
 
 
@@ -80,6 +81,7 @@ class LawNames:
             if law.get("type") != "law":
                 continue
             short = re.split(r"\s[–-]\s", law.get("short_title") or "")[0].strip().lower()
+            short = _LANGUAGE_NOTE_RE.sub("", short)  # "Grunnloven (bokmål) – Grl." is the law "Grunnloven"
             self.titles[law["id"]] = law.get("short_title") or law.get("title") or law["id"]
             if short.startswith("endringslov"):
                 continue

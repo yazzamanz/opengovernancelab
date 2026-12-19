@@ -8,6 +8,16 @@ date-nr collisions with statutes need no remap. basedOn / citation references
 whose ``target_law`` + ``target_section`` match an existing document or section
 node are rewritten onto that node.
 
+A file the parser cannot read gives no node. It is listed in ``meta.files_left_out`` with the reason, for
+both packs alike; any other error stops the build. The parser reads a regulation that has no sections as a
+document with no children (many are resolutions with a heading only) and refuses a law that has none, so in
+the pinned packs the list holds four old laws. ``meta.documents_without_sections`` counts the regulations.
+
+Two files can give the same document id: the laws pack has the Constitution in bokmål and in nynorsk under
+``law:1814-05-17-0``. One file is kept and the other left out whole, so no document is a mix of two files.
+The bokmål file (``<html lang="nb">``) is kept when there is one, else the first by file name. Both are
+listed in ``meta.same_document_id``.
+
 The combined JSON is a benchmark input, not a committed artifact.
 """
 
@@ -15,6 +25,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 import tarfile
 from pathlib import Path
@@ -23,7 +34,11 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from law_graph_agent.errors import InputError  # noqa: E402
 from law_graph_agent.parser import parse_law_html  # noqa: E402
+
+KEPT_LANGUAGE = "nb"
+_LANG_RE = re.compile(r"<html[^>]*\blang=[\"']([a-zA-Z-]+)[\"']")
 
 DEFAULT_LAWS = Path("/tmp/nlod/gjeldende-lover.tar.bz2")
 DEFAULT_FORSKRIFT = Path("/tmp/nlod/gjeldende-sentrale-forskrifter.tar.bz2")
@@ -74,17 +89,35 @@ def _namespace_graph(graph: dict[str, Any]) -> dict[str, Any]:
 
 
 def build_corpus_graph(laws_pack: Path, forskrift_pack: Path) -> dict[str, Any]:
-    parsed: list[tuple[str, dict[str, Any]]] = []
-    for name, html in _iter_xml(laws_pack):
-        try:
-            graph = parse_law_html(html, source=name, validate=False)
-        except Exception:
-            continue
-        parsed.append((name, graph))
+    read: list[tuple[str, str | None, dict[str, Any]]] = []
+    files: dict[str, int] = {}
+    left_out: list[dict[str, str]] = []
+    for label, pack in (("laws", laws_pack), ("regulations", forskrift_pack)):
+        files[label] = 0
+        for name, html in _iter_xml(pack):
+            files[label] += 1
+            try:
+                graph = parse_law_html(html, source=name, validate=False)
+            except InputError as error:  # the parser found nothing to build a document from
+                left_out.append({"file": name, "pack": label, "reason": str(error)})
+                continue
+            language = _LANG_RE.search(html[:2000])
+            read.append((name, language.group(1).lower() if language else None, graph))
 
-    for name, html in _iter_xml(forskrift_pack):
-        graph = parse_law_html(html, source=name, validate=False)
-        parsed.append((name, graph))
+    by_document: dict[str, list[tuple[str, str | None, dict[str, Any]]]] = {}
+    for item in read:
+        document = next(n for n in item[2]["nodes"] if n["type"] in {"law", "forskrift"})
+        by_document.setdefault(str(document["id"]), []).append(item)
+    same_id: list[dict[str, Any]] = []
+    dropped: set[str] = set()
+    for document_id, group in sorted(by_document.items()):
+        if len(group) == 1:
+            continue
+        group = sorted(group, key=lambda item: (item[1] != KEPT_LANGUAGE, item[0]))
+        same_id.append({"id": document_id, "kept": {"file": group[0][0], "language": group[0][1]},
+                        "left_out": [{"file": name, "language": language} for name, language, _ in group[1:]]})
+        dropped.update(name for name, _, _ in group[1:])
+    parsed = [(name, graph) for name, _, graph in read if name not in dropped]
 
     nodes: list[dict[str, Any]] = []
     edges: list[dict[str, Any]] = []
@@ -159,12 +192,21 @@ def build_corpus_graph(laws_pack: Path, forskrift_pack: Path) -> dict[str, Any]:
         item["id"] = f"edge:{item['type']}:{item['from']}:{item['to']}:{len(rewritten) + 1}"
         rewritten.append(item)
 
+    with_sections = {str(n.get("law_id")) for n in nodes if n["type"] == "section"}
     return {
         "meta": {
             "schema_version": "1.3.0",
             "source": "gjeldende-lover+gjeldende-sentrale-forskrifter",
             "agent": "law_graph_agent",
             "resolved_reference_edges": resolved_edges,
+            "files": files,
+            "documents": sum(1 for n in nodes if n["type"] in {"law", "forskrift"}),
+            "documents_without_sections": sum(
+                1 for n in nodes if n["type"] in {"law", "forskrift"} and str(n["id"]) not in with_sections),
+            "files_left_out": left_out,
+            "files_left_out_count": len(left_out),
+            "same_document_id": same_id,
+            "files_left_out_for_same_document_id": len(dropped),
         },
         "nodes": nodes,
         "edges": rewritten,
@@ -186,7 +228,9 @@ def main(argv: list[str] | None = None) -> int:
                 "out": str(args.out),
                 "nodes": len(graph["nodes"]),
                 "edges": len(graph["edges"]),
-                "resolved_reference_edges": graph["meta"]["resolved_reference_edges"],
+                **{key: value for key, value in graph["meta"].items()
+                   if key in ("resolved_reference_edges", "files", "documents", "documents_without_sections",
+                              "files_left_out", "same_document_id")},
             },
             indent=2,
         )
