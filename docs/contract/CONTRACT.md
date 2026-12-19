@@ -252,6 +252,7 @@ Cross-layer types. Five are emitted, by `ogl_ontology.links`, `ogl_ontology.grou
 | `resolution_notes` | why a link stopped short: `bare_section_sign_in_source`, `section_not_found_in_law_graph`, `section_number_ambiguous_in_law_graph`, `law_not_in_current_pack`, and others |
 | `source_link_id`, `source_pattern`, `source_predicate`, `provenance` | copied from the `service_legal_link` |
 | `reference_as_written`, `reference_may_be_a_span` | copied from the `service_legal_link` when the source has them (Oppgaveregisteret, issue #87); null otherwise. A link whose reference may be a span of sections must not be presented as covering one section only |
+| `title_as_written`, `title_of_target`, `title_as_written_names_another_document` | the title the source wrote beside its code, the title of the law the code names (from the laws pack), and whether the two share no word (words of four letters or more, compared on their first seven letters, common words left out). True adds `title_as_written_names_another_law` to `resolution_notes`. **The mark decides nothing and the target is not corrected:** the link follows the code the source states, and the source may have written the wrong code or the wrong title. A misspelt title, or an address written where the title should be, is marked too. Null when the source gives no title, the law is not in the pack, or the target is a regulation (regulation titles are not looked up) |
 
 A section id in `to` is looked up in the law graph by law and section number. It is never built from the number.
 

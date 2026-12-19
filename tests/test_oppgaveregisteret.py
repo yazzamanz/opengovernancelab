@@ -10,11 +10,17 @@ from oppgaveregisteret import forms
 from oppgaveregisteret.__main__ import SourceError, fetch, run
 from ogl_ontology.links.asserted import resolve_asserted_links
 
-LAWS = {"2022-05-12-28": "Eksempelloven", "1999-03-26-14": "Eldreloven"}
+LAWS = {"2022-05-12-28": "Eksempelloven", "1999-03-26-14": "Eldreloven", "2018-06-15-38": "x"}
 
 
 class Sections:
+    def title(self, lov_id):
+        return {"2022-05-12-28": "Lov om eksempler og prøver (eksempelloven) Eksempelloven",
+                "2018-06-15-38": "Lov om behandling av personopplysninger (personopplysningsloven) Personopplysningsloven – popplyl"}.get(lov_id)
+
     def sections(self, lov_id):
+        if lov_id == "2018-06-15-38":
+            return {"6": ["section:2018-06-15-38:paragraf-6"]}
         return {"42": ["section:2022-05-12-28:paragraf-42"], "3-2b": ["section:2022-05-12-28:kapittel-3-paragraf-2b"]} if lov_id == "2022-05-12-28" else {}
 
 
@@ -191,3 +197,27 @@ def test_no_field_for_a_person_is_read():
     extra = item(kontaktperson={"navn": "Kari Eksempel"}, saksbehandler="Ola Eksempel")
     form, links = forms.build_form(extra, "t", "x")
     assert "Eksempel" not in json.dumps([form, links], ensure_ascii=False).replace("Eksempelloven", "").replace("EKSEMPELTILSYNET", "")
+
+
+def test_a_title_that_names_another_law_than_the_code_is_marked_and_the_target_is_not_corrected():
+    from ogl_ontology.links.asserted import summarise, title_names_another_document
+    # as in the register: the form writes matloven, and the date code is that of personopplysningsloven
+    _, links = forms.build_form(item(laws=[
+        {"tittel": "Lov om matproduksjon og mattrygghet mv. (matloven)", "henvisning": "§ 6", "dato": "LOV-2018-06-15-38", "forskrifter": []},
+        {"tittel": "Eksempellova", "henvisning": "§ 42", "dato": "LOV-2022-05-12-28", "forskrifter": []}]), "t", "x")
+    wrong, right = resolve_asserted_links(links, Sections(), LAWS)
+    assert wrong["to"] == "section:2018-06-15-38:paragraf-6" and wrong["target_status"] == "current"  # follows the code, as stated
+    assert wrong["title_as_written_names_another_document"] is True and "title_as_written_names_another_law" in wrong["resolution_notes"]
+    assert wrong["title_as_written"].startswith("Lov om matproduksjon") and "personopplysninger" in wrong["title_of_target"]
+    assert right["title_as_written_names_another_document"] is False and "title_as_written_names_another_law" not in right["resolution_notes"]
+    counted = summarise([wrong, right])
+    assert counted["title_as_written_names_another_law"] == 1 and counted["titles_compared"] == 2
+    assert title_names_another_document("Statistikkloven", "Lov om folkeregistrering (folkeregisterloven)") is True
+    assert title_names_another_document("Lov om folkeregistrering", "Lov om folkeregistrering (folkeregisterloven)") is False
+    assert title_names_another_document(None, "Lov om noe") is None and title_names_another_document("Lov om", "Lov om noe") is None
+
+
+def test_links_from_a_source_without_titles_are_not_compared():
+    link = {"id": "link:1", "service_id": "service:x:1", "service_uri": "u", "target_url": "https://lovdata.no/lov/2022-05-12-28/§42"}
+    got = resolve_asserted_links([link], Sections(), LAWS)[0]
+    assert got["title_as_written_names_another_document"] is None and got["title_of_target"] is None

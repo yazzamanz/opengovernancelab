@@ -40,6 +40,7 @@ A form record (`type: reporting_form`) has the id `service:brreg:{guid}`, the id
 | Law links to a law in the current pack, without a section or with one the graph does not have | 324 (17 of them state a section the graph does not have) |
 | Law links to a law that is not in the current pack | 171, to 34 laws |
 | Links whose reference is or may be a span of sections | 34 (16 written with "til" or a spaced dash, not expanded) |
+| Law links where the title the form writes and the law its code names share no word | 10 of 1,136 compared (8 pairs of title and law) |
 | Links with no readable target | 2 (one date code that is not a date code, one address on Lovdata Pro) |
 | Forms with at least one link to a section | 534 |
 | Forms with at least one link to a current law or section | 796 |
@@ -50,6 +51,7 @@ The regulation links are not checked against the regulations pack; the resolver 
 ## Limits
 
 - **Scope.** These are duties of businesses to report to the state. The register does not hold the services people receive, so it does not answer who is affected by a welfare service.
+- **A form can write one law's title and another law's code.** Five pairs in the register do: a form writes matloven with the code of personopplysningsloven, Akvakulturloven with the code of havne- og farvannsloven, statistikkloven with the code of folkeregisterloven, and two tax laws with the code of the act that put the penal code into force. The link follows the code, because that is what the source states as the id, and the resolved link is marked `title_as_written_names_another_document` with both titles on it. The target is not corrected. Three more pairs are marked for a misspelt title or an address written as the title. Regulation titles are not compared.
 - **A law that is not in the current pack is not called repealed.** No source here says so. Thirty-three forms cite the statistics act of 1989 (`LOV-1989-06-16-54`), which is not in the pack.
 - **The eight forms that are also in Felles datakatalog get links from both sources.** The link ids differ, and both are kept.
 - **The reader of free-text references is rule-based and conservative.** A reference it cannot read gives a link to the law, never a guessed section.

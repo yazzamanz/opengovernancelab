@@ -47,6 +47,7 @@ class PackSectionIndex:
         self.laws_pack = Path(laws_pack)
         self._members: dict[str, str] | None = None
         self._cache: dict[str, dict[str, list[str]] | None] = {}
+        self._titles: dict[str, str | None] = {}
 
     def _member_for(self, lov_id: str) -> str | None:
         if self._members is None:
@@ -69,6 +70,11 @@ class PackSectionIndex:
             self._cache[lov_id] = self._load(lov_id)
         return self._cache[lov_id]
 
+    def title(self, lov_id: str) -> str | None:
+        """The law's title and short title as the pack has them, or None when the law is not in the graph."""
+        self.sections(lov_id)
+        return self._titles.get(lov_id)
+
     def _load(self, lov_id: str) -> dict[str, list[str]] | None:
         from law_graph_agent.parser import parse_law_html
 
@@ -81,11 +87,35 @@ class PackSectionIndex:
         document = next(n for n in graph["nodes"] if n["type"] in ("law", "forskrift"))
         if lov_id_from_any(str(document["id"])) != lov_id:
             return None  # the filename and the header disagree: do not trust the lookup
+        self._titles[lov_id] = " ".join(t for t in (document.get("title"), document.get("short_title")) if t) or None
         by_number: dict[str, list[str]] = {}
         for node in graph["nodes"]:
             if node["type"] == "section" and node.get("number"):
                 by_number.setdefault(str(node["number"]).lower(), []).append(node["id"])
         return by_number
+
+
+_TITLE_WORD_RE = re.compile(r"[a-zæøåéèöäü]{4,}")
+# Words nearly every law title has. Two titles that share only these do not name the same law.
+_TITLE_COMMON = {"lova", "loven", "forskrift", "forskriften", "endring", "endringer", "endringar", "visse", "andre",
+                 "enkelte", "samt", "eller", "under", "etter", "over", "fra", "med", "til", "mellom", "midlertidig"}
+
+
+def _title_words(title: str | None) -> set[str]:
+    return {w[:7] for w in _TITLE_WORD_RE.findall((title or "").lower())} - {w[:7] for w in _TITLE_COMMON}
+
+
+def title_names_another_document(title_as_written: str | None, title_of_target: str | None) -> bool | None:
+    """True when the title the source wrote and the title of the document its code names share no word.
+
+    Words of four letters or more are compared on their first seven letters, so ``matloven`` meets ``matlova``.
+    None when either title is missing or has no word to compare. It marks; it decides nothing: the source can
+    have written the wrong code or the wrong title, and this does not say which.
+    """
+    ours, theirs = _title_words(title_as_written), _title_words(title_of_target)
+    if not ours or not theirs:
+        return None
+    return not (ours & theirs)
 
 
 def link_id(source_link_id: str) -> str:
@@ -126,6 +156,9 @@ def resolve_asserted_link(
         "source_predicate": source_link.get("predicate"),
         "reference_as_written": source_link.get("reference_as_written"),
         "reference_may_be_a_span": source_link.get("reference_may_be_a_span"),
+        "title_as_written": source_link.get("title_as_written"),
+        "title_of_target": None,
+        "title_as_written_names_another_document": None,
         "provenance": source_link.get("provenance"),
     }
     notes: list[str] = record["resolution_notes"]
@@ -154,6 +187,15 @@ def resolve_asserted_link(
         return record
 
     record["target_status"] = "current"
+    title = getattr(index, "title", None)
+    if callable(title) and source_link.get("title_as_written"):
+        record["title_of_target"] = title(ref["lov_id"])
+        differs = title_names_another_document(source_link["title_as_written"], record["title_of_target"])
+        record["title_as_written_names_another_document"] = differs
+        if differs:
+            # The source's code and the title it wrote point to different laws. The link follows the code, as
+            # stated, and is not corrected: nothing here says which of the two the source meant.
+            notes.append("title_as_written_names_another_law")
     if ref["section_number"]:
         sections = index.sections(ref["lov_id"])
         found = (sections or {}).get(ref["section_number"].lower(), [])
@@ -199,6 +241,8 @@ def summarise(records: list[dict[str, Any]]) -> dict[str, Any]:
         "target_status": count("target_status"),
         "target_granularity": count("target_granularity"),
         "resolved_to_section_node": sum(1 for r in records if r["target_granularity"] == "section"),
+        "title_as_written_names_another_law": sum(1 for r in records if r.get("title_as_written_names_another_document")),
+        "titles_compared": sum(1 for r in records if r.get("title_as_written_names_another_document") is not None),
         "resolution_notes": dict(sorted(notes.items())),
         "laws_not_in_current_pack": sorted(
             {r["to_document"] for r in records if r["target_status"] == "not_in_current_pack"}
