@@ -12,6 +12,12 @@ lists of law decisions and law remarks. Two calls per case, with a pause between
 ``stortinget_law_cases_{session}.jsonl``, ``stortinget_publications_{session}.jsonl`` and
 ``stortinget_law_cases_{session}.manifest.json``.
 
+    python -m stortinget hearings 2025-2026 --out data/derived/stortinget
+
+``hearings`` reads the committee hearings of the session: the cases each was on, the programme of an oral
+hearing, and who sent input. One or two calls per hearing. It writes ``stortinget_hearings_{session}.jsonl``,
+``stortinget_hearing_cases_{session}.jsonl`` and ``stortinget_hearings_{session}.manifest.json``.
+
 Exit codes: 0 all hard checks pass; 1 a hard check failed (files are still
 written, with ``ok: false``); 2 the source could not be read (nothing is written).
 """
@@ -27,7 +33,7 @@ from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import __version__, api, lawcases, records
+from . import __version__, api, hearings, lawcases, records
 
 STAMP_FORMAT = "%Y-%m-%dT%H:%M:%SZ"
 LICENCE = {
@@ -198,6 +204,94 @@ def run_law_cases(out: Path, session: str, get: api.Get = api.http_get, retrieve
     return manifest
 
 
+def run_hearings(out: Path, session: str, get: api.Get = api.http_get, retrieved_at: str | None = None,
+                 pause: float = PAUSE_SECONDS) -> dict:
+    api.check_session(session)
+    retrieved_at = retrieved_at or datetime.now(timezone.utc).strftime(STAMP_FORMAT)
+    calls = 0
+
+    def fetch(address: str) -> bytes:
+        nonlocal calls
+        if calls and pause:
+            time.sleep(pause)
+        calls += 1
+        return get(address)  # an HTTP error raises SourceError: a failed call is never read as an empty list
+
+    listed_address = api.url("horinger", sesjonid=session)
+    listed = api.read(fetch(listed_address), "horinger_liste")
+    fetched = []
+    for row in sorted(listed, key=lambda r: r["id"]):
+        written = bool(row.get("skriftlig"))
+        endpoint, list_key = hearings.INPUT_ENDPOINTS[written]  # the one that matches the kind of hearing
+        input_address = api.url(endpoint, horingid=str(row["id"]))
+        programme, programme_address = [], None
+        try:
+            if not written:
+                programme_address = api.url("horingsprogram", horingid=str(row["id"]))
+                programme = api.read(fetch(programme_address), "horingsprogram_liste")
+            input_rows = api.read(fetch(input_address), list_key)
+            provenance = {"source": "stortinget", "source_url": listed_address, "programme_source_url": programme_address,
+                          "inputs_source_url": input_address, "licence": LICENCE["claimed"],
+                          "attribution": LICENCE["attribution"], "retrieved_at": retrieved_at}
+            fetched.append((row, programme, input_rows, provenance))
+        except (KeyError, ValueError, TypeError) as error:
+            raise api.SourceError(f"hearing {row.get('id')} could not be read: {type(error).__name__}: {error}") from error
+    # The organisations on the session's hearing programmes, as a positive sign that a sender string is one.
+    on_programmes = {hearings.normalised(entry["organisation_as_written"]) for _, programme, _, _ in fetched
+                     for entry in hearings.programme_entries(programme) if entry["organisation_as_written"]}
+    built = []
+    for row, programme, input_rows, provenance in fetched:
+        try:
+            built.append(hearings.build_hearing(row, programme, input_rows, session, provenance, on_programmes))
+        except (KeyError, ValueError, TypeError) as error:
+            raise api.SourceError(f"hearing {row.get('id')} could not be read: {type(error).__name__}: {error}") from error
+    links = hearings.case_links(built)
+    failures = []
+    if len({h["id"] for h in built}) != len(built):
+        failures.append("duplicate_ids")
+    if any(h["status"] is None or h["hearing_type"] is None for h in built):
+        failures.append("unknown_hearing_code")
+    outputs = {}
+    out.mkdir(parents=True, exist_ok=True)
+    for label, rows in (("hearings", built), ("hearing_cases", links)):
+        body = "".join(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n" for r in rows).encode()
+        (out / f"stortinget_{label}_{session}.jsonl").write_bytes(body)
+        outputs[f"stortinget_{label}_{session}.jsonl"] = {"sha256": hashlib.sha256(body).hexdigest(), "bytes": len(body)}
+    oral = [h for h in built if not h["written"]]
+    manifest = {
+        "connector": "stortinget", "connector_version": __version__, "retrieved_at": retrieved_at, "session": session,
+        "calls": calls, "hearings": len(built), "oral": len(oral), "written": len(built) - len(oral),
+        "by_state_as_written": dict(sorted(Counter(str(h["state_as_written"]) for h in built).items())),
+        "by_status": dict(sorted(Counter(f"{h['status_code']} {h['status']}" for h in built).items())),
+        "by_hearing_type": dict(sorted(Counter(f"{h['hearing_type_code']} {h['hearing_type']}" for h in built).items())),
+        "hearings_by_number_of_cases": dict(sorted(Counter(str(len(h["cases"])) for h in built).items())),
+        "hearing_case_links": len(links), "cases_with_a_hearing": len({l["case"] for l in links}),
+        "oral_hearings_with_a_programme": sum(bool(h["programme"]) for h in oral),
+        "programme_lines": sum(len(h["programme"]) for h in built),
+        "programme_lines_with_an_organisation": sum(len(h["organisations_on_the_programme"]) for h in built),
+        "inputs": sum(len(h["inputs"]) for h in built), "hearings_with_input": sum(bool(h["inputs"]) for h in built),
+        "inputs_by_sender_kind": dict(sorted(Counter(i["sender_kind"] for h in built for i in h["inputs"]).items())),
+        "senders": "The sender of an input is free text the sender fills in, often a private person's name. It is "
+                   "stored only on a positive sign that it is an organisation (it is on a hearing programme of the "
+                   "session, or it holds a word only an organisation's name has). Other inputs are kept without "
+                   "sender and title; anonymous and private_person are the source's own words. An organisation the "
+                   "reader does not recognise is not shown either.",
+        "organisation_strings": len({i["organisation_as_written"] for h in built for i in h["inputs"]
+                                     if i["organisation_as_written"]}
+                                    | {o for h in built for o in h["organisations_on_the_programme"]}),
+        "what_this_is": "Participation in the formal channel: who was on a hearing's programme and who sent input.",
+        "organisations": "Kept exactly as Stortinget writes them. Two spellings are two strings; nothing is merged.",
+        "persons": "A programme line that names people is kept as source text on the hearing. No field, id, index or "
+                   "count is made per person.",
+        "not_stored": "the text of an input",
+        "source_sha256_note": "The answers carry the time they were made, so no checksum of them is recorded.",
+        "licence": LICENCE, "outputs": outputs, "failures": failures, "ok": not failures,
+    }
+    (out / f"stortinget_hearings_{session}.manifest.json").write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2, sort_keys=True) + "\n")
+    return manifest
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="stortinget", description=__doc__.split("\n\n")[0])
     commands = parser.add_subparsers(dest="command", required=True)
@@ -209,9 +303,15 @@ def main(argv: list[str] | None = None) -> int:
     law.add_argument("session", help="for example 2025-2026")
     law.add_argument("--out", type=Path, required=True)
     law.add_argument("--retrieved-at")
+    heard = commands.add_parser("hearings", help="the committee hearings of one session and who took part")
+    heard.add_argument("session", help="for example 2025-2026")
+    heard.add_argument("--out", type=Path, required=True)
+    heard.add_argument("--retrieved-at")
     args = parser.parse_args(argv)
     try:
-        if args.command == "law-cases":
+        if args.command == "hearings":
+            manifest = run_hearings(args.out, args.session, retrieved_at=args.retrieved_at)
+        elif args.command == "law-cases":
             manifest = run_law_cases(args.out, args.session, retrieved_at=args.retrieved_at)
         else:
             manifest = run(args.out, args.session, retrieved_at=args.retrieved_at)
