@@ -62,6 +62,7 @@ class SourceProfile:
     key: str  # short name, used in record IDs: "fdk", "ptv"
     jurisdiction: str  # ISO 3166-1 alpha-2
     source_url: str
+    source_page: str | None = None  # a page a reader can open; ``source_url`` may be an endpoint that only takes queries
     export_mode: str = "passthrough"  # "passthrough": source RDF as is; "mapped": RDF made by us
     service_types: tuple[str, ...] = (v.CPSV_PUBLIC_SERVICE,)
     id_sources: Mapping[str, str] = field(default_factory=dict)  # host name -> short key
@@ -183,9 +184,14 @@ def _concepts(index: _Index, refs: list[str]) -> list[dict[str, Any]]:
 
 
 def build_records(
-    rows: Iterable[Row], profile: SourceProfile, retrieved_at: str, query_sha256: str
+    rows: Iterable[Row], profile: SourceProfile, retrieved_at: str, query_sha256: str,
+    pages: Mapping[str, str] | None = None,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
-    """Turn rows into service records and source-asserted legal links."""
+    """Turn rows into service records and source-asserted legal links.
+
+    ``pages`` maps a service URI to the page about it in the source's catalogue. ``uri`` is the identifier the
+    source published and need not open in a browser; ``catalogue_page`` is the link for a reader, or null.
+    """
     import re
 
     index = _Index(rows)
@@ -235,6 +241,7 @@ def build_records(
         provenance = {
             "source": profile.key,
             "source_url": profile.source_url,
+            "source_page": profile.source_page,
             "source_uri": subject,
             "retrieved_at": retrieved_at,
             "query_sha256": query_sha256,
@@ -250,6 +257,7 @@ def build_records(
                 "type": "public_service",
                 "jurisdiction": profile.jurisdiction,
                 "uri": subject,
+                "catalogue_page": (pages or {}).get(subject),
                 "identifier": identifier,
                 "rdf_types": sorted(types),
                 "title": title,
@@ -489,6 +497,7 @@ def run(
     extra: Mapping[str, Any] | None = None,
     extra_failures: Iterable[str] = (),
     max_triples: int = DEFAULT_MAX_TRIPLES,
+    pages: Mapping[str, str] | None = None,
 ) -> dict[str, Any]:
     """Normalise, validate and write one source. Returns the validation report.
 
@@ -502,7 +511,7 @@ def run(
             f"{len(rows):,} triples exceed the limit of {max_triples:,}. This connector holds all data "
             "in memory (about 2 kB per triple). Raise --max-triples only if the machine has the memory."
         )
-    services, links = build_records(rows, profile, retrieved_at, query_sha256)
+    services, links = build_records(rows, profile, retrieved_at, query_sha256, pages)
     report = validate(services, links, expected_count, profile)
     report["failures"] = sorted(set(report["failures"]) | set(extra_failures))
     report["ok"] = not report["failures"]
@@ -516,6 +525,8 @@ def run(
         {
             "retrieved_at": retrieved_at,
             "source_url": profile.source_url,
+            "source_page": profile.source_page,
+            "services_with_catalogue_page": sum(1 for s in services if s["catalogue_page"]),
             "connector_version": CONNECTOR_VERSION,
             "query_sha256": query_sha256,
             "triple_count": ntriples.count("\n"),

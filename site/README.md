@@ -19,6 +19,7 @@ What the page says about itself, and must keep saying:
 
 - **The row for the whole country shows SSB's own figure** (issue #61), read from the users connector's manifest. SSB withholds small counts for single kommuner, so adding up the kommuner gives too little: 32,078 against SSB's 37,278 users of institutions aged 67+ in 2025. Where a kommune is missing, the page gives the sum next to SSB's figure and shows no estimate for the country. Where SSB withholds the country figure too, the page shows the sum and says how many kommuner it covers.
 - **Users per 100 residents above 100 are marked** (issue #62). Users are counted where the service is, residents where they live.
+- **Links to laws and regulations go to the page for reading on lovdata.no** (issue #64), built from the document path Lovdata gives in the pack. A document without one is shown without a link. The ELI is shown as the identifier; opened in a browser it gives a table of metadata that Lovdata marks as a beta. The footer links each SSB table and says when it was fetched.
 - Figures marked ≈ are this project's estimate (today's share of users times projected residents), not SSB figures.
 - The links from service area to target group are curated by the project and not reviewed.
 - It does not answer what a change costs, and it is not a simulation of a specific change.

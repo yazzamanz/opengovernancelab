@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import sys
 import tarfile
 from datetime import datetime, timezone
 from pathlib import Path
@@ -24,7 +25,7 @@ from pathlib import Path
 from law_graph_agent.parser import parse_law_html
 from ogl_ontology.groups import MAIN_ALTERNATIVE
 from ogl_ontology.groups.users import load_measures
-from ogl_ontology.ids import lov_id_from_any
+from ogl_ontology.ids import document_url, lov_id_from_any
 from ogl_ontology.impact import impact
 from ogl_ontology.links import BasedOnIndex, PackSectionIndex
 
@@ -46,7 +47,7 @@ def law_titles(pack: Path, law_ids: set[str]) -> dict[str, dict[str, str | None]
             member = index.member(lov_id_from_any(law_id))
             graph = parse_law_html(archive.extractfile(member).read().decode("utf-8", "replace"), source=member)
             node = next(n for n in graph["nodes"] if n["type"] == "law")
-            out[law_id] = {"title": node.get("title"), "short_title": node.get("short_title")}
+            out[law_id] = {"title": node.get("title"), "short_title": node.get("short_title"), "dokid": node.get("dokid")}
     return out
 
 
@@ -70,6 +71,9 @@ def main() -> int:
     parser.add_argument("--users-manifest", type=Path)
     parser.add_argument("--out", type=Path, default=Path(__file__).parent / "data" / "impact.json")
     args = parser.parse_args()
+    if not args.users_manifest:
+        print("warning: no --users-manifest. The page will show sums of kommuner for the whole country, which are "
+              "too low where SSB withholds a kommune's figure.", file=sys.stderr)
 
     group_links = _jsonl(args.group_links)
     profiles = _jsonl(args.profiles)
@@ -90,6 +94,12 @@ def main() -> int:
     for ref in sorted({l["legal_basis"]["ref"] for l in group_links}):
         record = impact(ref, **shared)
         record.pop("kommuner")
+        # The ELI stays as the identifier. The address for reading is the document page on lovdata.no.
+        query = record["query"]
+        # It is Lovdata's own document path (dokid) from the pack; a document without one gets no link.
+        query["read_url"] = document_url(titles[query["document"]]["dokid"], query.get("section_number"))
+        for regulation in record["regulations"]:
+            regulation["read_url"] = document_url(regulation.get("dokid"))
         record["law"] = titles[record["query"]["document"]]
         queries.append(record)
 
@@ -139,6 +149,8 @@ def main() -> int:
             "group_links_sha256": _sha(args.group_links),
             "service_links_sha256": _sha(args.service_links),
             "users_manifest_sha256": _sha(args.users_manifest) if args.users_manifest else None,
+            "ssb_sources": sorted({d["table"]: d for p in profiles for d in p.get("source_details", [])}.values(),
+                                  key=lambda d: d["table"]),
             "ssb_tables": sorted({t for p in profiles for t in p["sources"]}
                                  | {m["table"] for p in profiles for g in p["groups"] for a in g["service_areas"]
                                     for m in a.get("measures", [])}),

@@ -20,7 +20,7 @@ from itertools import product
 from statistics import median
 from typing import Any, Iterable, Mapping, Sequence
 
-from . import MAIN_ALTERNATIVE, _rows, load_groups, load_service_areas
+from . import MAIN_ALTERNATIVE, _rows, load_groups, load_service_areas, source_details
 
 ESTIMATE_METHOD = "constant_rate"
 RATE_NOTE = ("Users are counted in the kommune where the service is (the barnehage, the school), residents in the "
@@ -85,8 +85,11 @@ def add_users(
 ) -> Sequence[dict[str, Any]]:
     """Add ``measures`` to every service area on every profile. The profiles are changed in place and returned."""
     measures = list(measures if measures is not None else load_measures())
+    observations = list(observations)
     values = measure_values(observations, measures)
+    tables = {detail["table"]: detail for detail in source_details(observations)}
     for profile in profiles:
+        used: set[str] = set()
         for group in profile["groups"]:
             residents = group["registered"]
             main = group["projected"].get(MAIN_ALTERNATIVE, {})
@@ -100,6 +103,7 @@ def add_users(
                         continue
                     users = got["users"]
                     rate = users / residents if users is not None and residents else None
+                    used.add(f"ssb:table:{measure['table']}")
                     area["measures"].append({
                         "measure_id": measure["id"],
                         "label": measure["label_nb"],
@@ -120,6 +124,9 @@ def add_users(
                                       for year, persons in main.items()},
                         },
                     })
+        details = {d["table"]: d for d in profile.get("source_details", [])}
+        details.update({table: tables[table] for table in used if table in tables})
+        profile["source_details"] = [details[table] for table in sorted(details)]
     return profiles
 
 

@@ -72,6 +72,8 @@ A count is the number of residents in the age band. It is not the number of peop
 
 **Users per 100 residents can be above 100 (issue #62).** SSB counts children in barnehage and pupils in the kommune where the barnehage or school is. Residents are counted where they live, and on another date (users in 2025, residents on 1 January 2026). In 2025, 13 kommuner have more children in barnehage than residents aged 1–5 (Modalen 122.2 per 100) and 69 have more pupils than residents aged 6–15 (Engerdal 121.0). The measure then has `more_users_than_residents: true`. The estimate multiplies this rate by projected residents, so it carries the same effect forward.
 
+**Where the figures came from (issue #64).** Each profile and each cost record has `source_details`: per SSB table a link a reader can open, when the table was fetched and when SSB last changed it.
+
 **A sum of kommuner is not the country (issue #61).** SSB withholds small counts for single kommuner. Where a kommune is missing, the sum of the rest is lower than SSB's own figure for the country.
 
 ```bash

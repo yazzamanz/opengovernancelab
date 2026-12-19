@@ -82,6 +82,27 @@ def normalise_lov_id(lov_id: str) -> str:
     return f"{year}-{month}-{day}-{int(number)}"
 
 
+DOCUMENT_BASE = "https://lovdata.no/dokument"
+_DOCUMENT_PATH_RE = re.compile(r"^[A-Z]{2,5}/(?:lov|forskrift)/\d{4}-\d{2}-\d{2}(?:-\d+)?$")
+
+
+def document_url(dokid: str | None, section_number: str | None = None) -> str | None:
+    """The page where a person reads a law or regulation on lovdata.no, from Lovdata's own document path.
+
+    ``dokid`` is the path Lovdata writes in the header of every file in its packs, such as ``NL/lov/2005-06-17-64``,
+    ``SF/forskrift/2005-12-16-1477`` or ``DEL/forskrift/2011-12-16-1253``. The folder cannot be worked out from
+    the id: central regulations, delegations, instructions and Storting resolutions lie in different folders.
+    Without a ``dokid`` of that shape there is no link, and None is returned.
+
+    The ELI is the identifier. Opened in a browser it shows a table of metadata that Lovdata marks as a beta,
+    not the text. Nothing here is checked against lovdata.no, whose robots.txt disallows automated access.
+    """
+    if not dokid or not _DOCUMENT_PATH_RE.match(dokid):
+        return None
+    address = f"{DOCUMENT_BASE}/{dokid}"
+    return f"{address}/§{section_number}" if section_number else address
+
+
 def canonical_eli(lov_id: str, kind: str = "lov") -> str:
     """Canonical ELI for a date-number id: ``https://lovdata.no/eli/{kind}/YYYY/MM/DD/N``."""
     if kind not in KINDS:

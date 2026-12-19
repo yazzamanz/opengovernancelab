@@ -49,7 +49,7 @@ def fdk_rows():
 class RecordedSparql:
     """Answers the connector's SPARQL queries from a recorded real slice of FDK."""
 
-    def __init__(self, count=None, count_after=None, mutate=None, linked_count=None):
+    def __init__(self, count=None, count_after=None, mutate=None, linked_count=None, record_ids=None):
         slice_ = json.loads((FIXTURES / "fdk_slice.sparql.json").read_text("utf-8"))
         self.bindings = slice_["bindings"]
         described = len({b["s"]["value"] for b in self.bindings["linked"]})  # what the endpoint holds
@@ -60,6 +60,9 @@ class RecordedSparql:
         self.counts.append(count_after if count_after is not None else self.counts[0])
         self.linked_count = linked_count if linked_count is not None else described
         self.queries = []
+        uris = sorted(self.services)
+        self.record_ids = record_ids if record_ids is not None else {
+            uri: [f"{n:08x}-0000-4000-8000-000000000000"] for n, uri in enumerate(uris)}
 
     def _name(self, query):
         if "cpsv:implements" in query:
@@ -72,6 +75,10 @@ class RecordedSparql:
 
     def __call__(self, query):
         self.queries.append(query)
+        if "foaf:primaryTopic" in query:
+            rows = [{"s": {"type": "uri", "value": uri}, "id": {"type": "literal", "value": value}}
+                    for uri, values in sorted(self.record_ids.items()) for value in values]
+            return {"results": {"bindings": rows}}
         if "COUNT(DISTINCT ?s)" in query and "?link ?s" in query:
             return {"results": {"bindings": [{"n": {"type": "literal", "value": str(self.linked_count)}}]}}
         if "COUNT(DISTINCT ?s)" in query:

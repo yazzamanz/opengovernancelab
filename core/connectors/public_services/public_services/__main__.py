@@ -61,6 +61,7 @@ def run_fdk(
     changed = before != after
     linked_expected = fdk.fetch_linked_count(fetch)
     linked_got = fdk.linked_records_in(rows)
+    pages = fdk.fetch_catalogue_pages(fetch)
     failures = []
     if changed:
         # A catalogue that changed while we read it gives a mix of two states.
@@ -89,6 +90,7 @@ def run_fdk(
         },
         extra_failures=failures,
         max_triples=max_triples,
+        pages=pages,
     )
 
 

@@ -111,6 +111,7 @@ def impact(
             "id": regulation_id,
             "title": regulation.get("short_title") or regulation.get("title"),
             "eli": regulation.get("eli"),
+            "dokid": regulation.get("dokid"),
             "match": _strongest(_match(number, e["section_number"]) for e in edges),
             "based_on_sections": sorted({e["section_number"] for e in edges if e["section_number"]}),
         })

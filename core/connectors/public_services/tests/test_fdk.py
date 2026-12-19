@@ -194,3 +194,25 @@ def test_node_types_asks_in_short_queries_and_returns_what_the_source_holds():
     }
     assert len(asked) == 4 and all(len(q) < 250 for q in asked)
     assert fdk.node_types(fetch, set()) == {}
+
+
+def test_every_service_gets_the_page_a_reader_can_open_and_the_uri_stays_the_identifier(out):
+    report, services, _, _ = out
+    brreg = services["service:brreg:103"]
+    assert brreg["uri"] == "https://data.brreg.no/oppgaveregisteret/api/skjema/103"
+    assert brreg["catalogue_page"].startswith("https://data.norge.no/nb/services/") and len(brreg["catalogue_page"]) == 70
+    assert report["services_with_catalogue_page"] == 8 and len({s["catalogue_page"] for s in services.values()}) == 8
+    assert brreg["provenance"]["source_url"] == fdk.ENDPOINT and brreg["provenance"]["source_page"] == fdk.SOURCE_PAGE
+    assert report["source_page"] == fdk.SOURCE_PAGE
+
+
+def test_no_page_is_made_up_when_the_catalogue_gives_no_id_two_ids_or_an_odd_one(tmp_path):
+    fake = RecordedSparql()
+    first, second, third, *_ = sorted(fake.record_ids)
+    del fake.record_ids[first]
+    fake.record_ids[second] = ["00000001-0000-4000-8000-000000000000", "00000002-0000-4000-8000-000000000000"]
+    fake.record_ids[third] = ["../admin"]
+    report = cli.run_fdk(tmp_path, RETRIEVED_AT, fake)
+    services = {s["uri"]: s for s in map(json.loads, (tmp_path / "fdk_services.jsonl").read_text().splitlines())}
+    assert [services[uri]["catalogue_page"] for uri in (first, second, third)] == [None, None, None]
+    assert report["services_with_catalogue_page"] == 5 and report["ok"] is True

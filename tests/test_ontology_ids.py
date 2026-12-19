@@ -347,3 +347,28 @@ def test_node_ids_match_what_the_law_graph_emits_for_every_law_in_the_pack():
     assert len(emitted) >= 740
     assert any(node_id.endswith("-0") for node_id in emitted.values())
     assert {lov_id: ids.law_graph_id(lov_id) for lov_id in emitted} == emitted
+
+
+def test_the_reading_address_is_lovdatas_document_path_for_every_document_in_both_packs():
+    """No request to lovdata.no: the path is the ``dokid`` Lovdata writes in the header of each pack file."""
+    import re
+
+    packs = [Path(os.environ.get("NLOD_PACK") or "/tmp/nlod/gjeldende-lover.tar.bz2"),
+             Path(os.environ.get("NLOD_FORSKRIFT_PACK") or "/tmp/nlod/gjeldende-sentrale-forskrifter.tar.bz2")]
+    if not all(pack.is_file() for pack in packs):
+        pytest.skip("NLOD packs not available")
+    header = re.compile(rb'<dd class="dokid">([^<]+)</dd>')
+    folders: dict[str, int] = {}
+    for pack in packs:
+        with tarfile.open(pack) as archive:
+            for member in archive:
+                if not member.isfile() or not member.name.endswith(".xml"):
+                    continue
+                found = header.search(archive.extractfile(member).read(20000))
+                assert found, f"{member.name} has no dokid"
+                dokid = found.group(1).decode("utf-8")
+                assert ids.document_url(dokid) == f"https://lovdata.no/dokument/{dokid}", member.name
+                assert ids.document_url(dokid, "1") == f"https://lovdata.no/dokument/{dokid}/§1"
+                folder = dokid.rsplit("/", 1)[0]
+                folders[folder] = folders.get(folder, 0) + 1
+    assert set(folders) >= {"NL/lov", "SF/forskrift", "DEL/forskrift"}  # regulations are not all in one folder
