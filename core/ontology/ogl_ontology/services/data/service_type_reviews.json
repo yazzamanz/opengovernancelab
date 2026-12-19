@@ -1,5 +1,4 @@
 {
- "about": "The owner's decisions on proposed service types. Only the owner, Jan Eivind Danielsen, adds to this file. Shape: {service type id: {\"decision\": \"accepted\" or \"rejected\", \"date\": \"YYYY-MM-DD\", \"note\": optional}}.",
- "decided_by": "owner",
+ "about": "Decisions on proposed service types. A decision is made by a person who knows the field, named by the owner, through the review screen planned for the release. No AI session adds a decision. Shape: {service type id: {\"decision\": \"accepted\" or \"rejected\", \"by\": who decided and in what role, \"date\": \"YYYY-MM-DD\", \"note\": optional}}.",
  "decisions": {}
 }

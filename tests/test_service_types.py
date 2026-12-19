@@ -34,7 +34,7 @@ DRAFT = {"drafted": "2026-12-19", "laws_gone_through": ["Tjenesteloven"], "laws_
      "legal_basis": [{"ref": "LOV-2001-01-01-1 § 3", "role": "duty"}, {"ref": "LOV-2001-01-01-1 § 4", "role": "duty"}],
      "kostra_functions": [], "service_area": None, "rationale": "Section 3 says so.", "open_point": "No function."},
 ]}
-NO_REVIEWS = {"decided_by": "owner", "decisions": {}}
+NO_REVIEWS = {"decisions": {}}
 
 
 def test_each_section_is_checked_and_the_readers_marks_are_worked_out():
@@ -55,9 +55,9 @@ def test_every_entry_is_a_proposal_until_the_owner_decides():
     records = service_types(GRAPH, DRAFT, NO_REVIEWS)["records"]
     assert {r["review_status"] for r in records} == {"unreviewed"} and all(r["reviewed_by"] is None for r in records)
     assert all(r["link_class"] == "curated" and r["confidence"] is None and r["proposed_by"] == "builder session (AI)" for r in records)
-    decided = {"decided_by": "owner", "decisions": {"service_type:stoenad": {"decision": "accepted", "date": "2026-12-20", "note": "ok"}}}
+    decided = {"decisions": {"service_type:stoenad": {"decision": "accepted", "by": "en fagperson (oppdiktet)", "date": "2026-12-20", "note": "ok"}}}
     records = service_types(GRAPH, DRAFT, decided)["records"]
-    assert [(r["review_status"], r["reviewed_by"], r["review_date"]) for r in records] == [("accepted", "owner", "2026-12-20"), ("unreviewed", None, None)]
+    assert [(r["review_status"], r["reviewed_by"], r["review_date"]) for r in records] == [("accepted", "en fagperson (oppdiktet)", "2026-12-20"), ("unreviewed", None, None)]
 
 
 @pytest.mark.parametrize("change", [
@@ -70,9 +70,10 @@ def test_every_entry_is_a_proposal_until_the_owner_decides():
     lambda d, r: d["service_types"][0]["legal_basis"][0].update(ref="sosialtjenesteloven § 18"),
     lambda d, r: d["service_types"][0].update(kostra_functions=["28"]),
     lambda d, r: d["service_types"][0].update(service_area="service_area:finnes-ikke"),
-    lambda d, r: r["decisions"].update({"service_type:ukjent": {"decision": "accepted", "date": "2026-12-20"}}),
-    lambda d, r: r["decisions"].update({"service_type:stoenad": {"decision": "ok", "date": "2026-12-20"}}),
-    lambda d, r: r["decisions"].update({"service_type:stoenad": {"decision": "accepted"}}),
+    lambda d, r: r["decisions"].update({"service_type:ukjent": {"decision": "accepted", "by": "x", "date": "2026-12-20"}}),
+    lambda d, r: r["decisions"].update({"service_type:stoenad": {"decision": "ok", "by": "x", "date": "2026-12-20"}}),
+    lambda d, r: r["decisions"].update({"service_type:stoenad": {"decision": "accepted", "by": "x"}}),
+    lambda d, r: r["decisions"].update({"service_type:stoenad": {"decision": "accepted", "date": "2026-12-20"}}),   # nobody named
 ])
 def test_a_broken_draft_is_refused(change):
     draft, reviews = copy.deepcopy(DRAFT), copy.deepcopy(NO_REVIEWS)

@@ -328,7 +328,7 @@ The first draft of the list the value cases need: the services a kommune or fylk
 python -m ogl_ontology.services GRAPH.json --out /tmp/svc
 ```
 
-**Every entry is a proposal.** The owner asked the builder to draft and propose with a rationale. The 45 entries in `services/data/service_types.json` are `unreviewed`. The owner accepts or rejects each one in `service_type_reviews.json`, and only then may an entry be shown or have figures joined to it. The command writes `service_types_review.md`, a page for that reading.
+**Every entry is a proposal.** The owner asked the builder to draft and propose with a rationale. The 45 entries in `services/data/service_types.json` are `unreviewed`. The owner has said the field is not theirs to judge, and that the release will have a screen for the review. So a person who knows the field, named by the owner, accepts or rejects each entry; the decision goes in `service_type_reviews.json` with that person's name or role, and only then may an entry be shown or have figures joined to it. Who that person is has not been decided. The command writes `service_types_review.md`, the same proposals as a page to read.
 
 **What is typed and what is worked out.** An editor typed the name, who gets the service, which sections it rests on and what each does (gives the right, puts the duty, places the responsibility), the KOSTRA functions and the reason. Code works out whether each section is in force in the law graph and which of the two readers in `duties/` marks it.
 

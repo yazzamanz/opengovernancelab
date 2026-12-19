@@ -4,9 +4,11 @@ The list in ``data/service_types.json`` is written by hand, by an editor who rea
 ``ogl_ontology.duties`` give. Each entry has a name, who receives the service, the sections it rests on and what
 each section does, KOSTRA function codes, and a reason in words.
 
-**Every entry is a proposal.** The owner said: the builder drafts and proposes with a rationale. An entry is
-``unreviewed`` until the owner's decision stands in ``data/service_type_reviews.json``. Nothing here is a link
-a source states, and no entry may be shown as a fact before it is accepted.
+**Every entry is a proposal.** The owner said: the builder drafts and proposes with a rationale. The owner
+also said that the field is not theirs to judge and that the release will have a screen for the review. So an
+entry is ``unreviewed`` until a person who knows the field, named by the owner, has decided on it and the
+decision stands in ``data/service_type_reviews.json`` with that person's name or role. No AI session adds a
+decision. Nothing here is a link a source states, and no entry may be shown as a fact before it is accepted.
 
 What this module adds to the hand-written file is a check against the law graph, worked out and never typed:
 does each section exist and is it in force, and does the duty reader or the rights reader mark it.
@@ -70,8 +72,9 @@ def check_draft(draft: Mapping[str, Any], reviews: Mapping[str, Any], areas: Ite
         if entry["service_area"] is not None and entry["service_area"] not in known_areas:
             raise ValueError(f"{name}: unknown service area {entry['service_area']}")
     for name, decision in reviews["decisions"].items():
-        if name not in seen or decision.get("decision") not in DECISIONS or not re.match(r"^\d{4}-\d{2}-\d{2}$", str(decision.get("date"))):
-            raise ValueError(f"{name}: a decision is for a known entry, is 'accepted' or 'rejected', and has a date")
+        if (name not in seen or decision.get("decision") not in DECISIONS or not str(decision.get("by") or "").strip()
+                or not re.match(r"^\d{4}-\d{2}-\d{2}$", str(decision.get("date")))):
+            raise ValueError(f"{name}: a decision is for a known entry, is 'accepted' or 'rejected', says who made it, and has a date")
 
 
 def _marked_by(section: str, found: Mapping[str, Any], by_section: Mapping[str, Mapping[str, Any]]) -> list[str]:
@@ -122,7 +125,7 @@ def service_types(nodes: Iterable[Mapping[str, Any]], draft: Mapping[str, Any] |
             "link_class": "curated", "method": "editor_reading_of_the_law", "confidence": None,
             "proposed_by": "builder session (AI)", "drafted": draft["drafted"],
             "review_status": decision["decision"] if decision else "unreviewed",
-            "reviewed_by": reviews["decided_by"] if decision else None,
+            "reviewed_by": decision["by"] if decision else None,
             "review_date": decision["date"] if decision else None, "review_note": (decision or {}).get("note"),
             "every_section_found": all(b["section"] for b in basis_out),
             "found_by_a_reader": any(b["marked_by"] and b["marked_by"] != ["rights_reader_words_only"] for b in basis_out),
@@ -142,15 +145,15 @@ def service_types(nodes: Iterable[Mapping[str, Any]], draft: Mapping[str, Any] |
         "with_an_open_point": sum(bool(r["open_point"]) for r in records),
         "laws_gone_through": draft["laws_gone_through"], "laws_not_gone_through_nb": draft["laws_not_gone_through_nb"],
         "left_out_on_purpose": draft["left_out_on_purpose"], "kostra_functions_note": draft["kostra_functions_note"],
-        "what_an_entry_is": "A proposal by the builder session. Not reviewed by the owner unless review_status says so. No lawyer has read it.",
+        "what_an_entry_is": "A proposal by the builder session. Not reviewed unless review_status says so, and then by the person named in reviewed_by. No lawyer has read it.",
     }
     return {"records": records, "report": report}
 
 
 def review_sheet(records: Iterable[Mapping[str, Any]], report: Mapping[str, Any]) -> str:
-    """The proposals as a page for the owner to read, one entry per service."""
+    """The proposals as a page for a reviewer to read, one entry per service."""
     marks = {"duty_reader": "duty reader", "rights_reader": "rights reader", "rights_reader_words_only": "rights reader (words only, not a candidate)"}
-    lines = ["# Proposed service types, for the owner to accept or reject", "",
+    lines = ["# Proposed service types, for a reviewer who knows the field to accept or reject", "",
              f"{report['service_types']} proposals, drafted {report['drafted']} by the builder session (AI). No lawyer has read them.", "",
              "For each: the name, who gets it, the sections it rests on, the KOSTRA functions, and why. "
              "\"Found by\" says which of the two readers of the law marks the section; it is worked out by code.", ""]
