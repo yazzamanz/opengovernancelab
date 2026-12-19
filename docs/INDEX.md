@@ -9,6 +9,7 @@ Path, type, status, date, and related issues and pull requests. The convention i
 | [docs/architecture.md](architecture.md) | architecture | — | 2026-12-18 | — |
 | [docs/design/service-law-ontology-mapping.md](design/service-law-ontology-mapping.md) | design | draft | 2026-12-18 | issues #3, #4, #6, #8, #9, #19, #23; PRs #21, #22, #26 |
 | [docs/research/2026-12-18-service-law-mapping-international.md](research/2026-12-18-service-law-mapping-international.md) | research | proposed | 2026-12-18 | issues #6, #8, #9, #23; PR #21 |
+| [docs/research/2026-12-19-linking-services-to-forskrifter.md](research/2026-12-19-linking-services-to-forskrifter.md) | research | proposed | 2026-12-19 | issues #8, #23; PR #38 |
 | [docs/notes/project-knowledge-base.md](notes/project-knowledge-base.md) | notes | draft | 2026-12-18 | PRs #21, #22, #25 |
 | [docs/adr/0001-national-core-vs-tenant-configuration.md](adr/0001-national-core-vs-tenant-configuration.md) | adr | proposed | 2026-12-18 | PR #22 |
 | [docs/contract/CONTRACT.md](contract/CONTRACT.md) | contract | proposed | 2026-12-18 | issues #3, #18, #41, #43; PRs #21, #22, #26, #32, #34, #35, #38, #42, #44, #45 |
