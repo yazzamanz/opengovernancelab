@@ -140,3 +140,45 @@ def test_the_command_line_says_when_the_pack_cannot_be_read(tmp_path, capsys):
     broken.write_bytes(b"no")
     assert section_notes.main(["--laws", str(broken), "--out", str(tmp_path / "out")]) == 2
     assert "could not be read" in capsys.readouterr().err
+
+
+def _roles(inner):
+    from bs4 import BeautifulSoup
+    block = BeautifulSoup(_note(inner), "html.parser").select_one(".changesToParent")
+    return [(l["target"], l["role"]) for l in section_notes._links_with_roles(block) if l["kind"] == "law"]
+
+
+def test_the_role_of_an_act_is_read_from_the_words_before_it():
+    act = lambda n: f'<a href="lov/2010-01-0{n}-{n}">x</a>'
+    res = '<a href="forskrift/2010-01-01-99">res.</a>'
+    assert _roles(f"Endret ved lover {act(1)}, {act(2)} (ikr. 1 juli 2010 iflg. {res}), {act(3)} og {act(4)}.") == [
+        ("law:2010-01-01-1", "amending_act"), ("law:2010-01-02-2", "amending_act"), ("law:2010-01-03-3", "amending_act"),
+        ("law:2010-01-04-4", "amending_act")]
+    assert _roles(f"Tilføyd ved lov {act(1)} som endret ved lov {act(2)}.") == [
+        ("law:2010-01-01-1", "amending_act"), ("law:2010-01-02-2", "changed_the_amending_act")]
+    assert _roles(f"Endret ved lov {act(1)} (ikr. 1 jan 2011 iflg. lov {act(2)}, endring endret ved lov {act(3)}), {act(4)}.") == [
+        ("law:2010-01-01-1", "amending_act"), ("law:2010-01-02-2", "commencement"),
+        ("law:2010-01-03-3", "changed_the_amending_act"), ("law:2010-01-04-4", "amending_act")]
+    assert _roles(f"Opphevet ved lov {act(1)}, se {act(2)}. Jf. {act(3)}, sjå {act(4)}.") == [
+        ("law:2010-01-01-1", "amending_act"), ("law:2010-01-02-2", "reference"), ("law:2010-01-03-3", "reference"),
+        ("law:2010-01-04-4", "reference")]
+    assert _roles(f"Svarer til {act(1)}.") == [("law:2010-01-01-1", "corresponds_to")]
+    assert _roles(f"Endra med lover 14 juni 1956 nr. 3, 8 juni 1979 nr. 43, {act(1)}.") == [("law:2010-01-01-1", "amending_act")]
+    assert _roles(f"Endret ved protokoll nr. 14 til EMK ({act(1)}).") == [("law:2010-01-01-1", "not_read")]
+    assert _roles(f"Amended by Acts {act(1)} and {act(2)}.") == [("law:2010-01-01-1", "amending_act"), ("law:2010-01-02-2", "amending_act")]
+
+
+def test_only_an_act_the_note_says_changed_the_part_gets_a_link(tmp_path):
+    note = _note('Endret ved lov <a href="lov/2015-06-19-75">a</a> (ikr. 1 jan 2016 iflg. lov <a href="lov/2015-12-18-100">b</a>) '
+                 'som endret ved lov <a href="lov/2016-06-17-50">c</a>, jf. <a href="lov/2001-01-01-1">d</a>. '
+                 'Svarer til <a href="lov/1950-01-01-1">e</a>. Noe ukjent <a href="lov/1999-01-01-1">f</a>.')
+    pack = _pack(tmp_path / "p.tar.bz2", {"nl/nl-20000101-001.xml": _law("NL/lov/2000-01-01-1", "LOV-2000-01-01-1", "Lov", _section("1", "paragraf-1", note))})
+    manifest = section_notes.run(tmp_path / "out", pack, "x")
+    links = [json.loads(line) for line in (tmp_path / "out" / "section_amendment_links.jsonl").read_text().splitlines()]
+    assert [l["to"] for l in links] == ["law:2015-06-19-75"]
+    assert manifest["law_links_by_role"] == {"amending_act": 1, "changed_the_amending_act": 1, "commencement": 1,
+                                            "corresponds_to": 1, "not_read": 1, "reference": 1}
+    assert [x["act"] for x in manifest["law_links_whose_role_was_not_read"]] == ["law:1999-01-01-1"]
+    (record,) = [json.loads(line) for line in (tmp_path / "out" / "section_notes.jsonl").read_text().splitlines()]
+    assert [l["role"] for l in record["links"]] == ["amending_act", "commencement", "changed_the_amending_act", "reference",
+                                                    "corresponds_to", "not_read"]  # every act stays in the note record

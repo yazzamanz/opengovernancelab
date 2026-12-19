@@ -72,6 +72,90 @@ def read_link(href: str | None) -> dict[str, Any]:
     return {"href": href, "kind": kind, "target": target, "part": found["rest"]}
 
 
+# What an act named in a note is there for, read from the words in front of it. Only the first gives a link.
+ROLES = ("amending_act", "changed_the_amending_act", "commencement", "reference", "corresponds_to", "not_read")
+_SEPARATOR_RE = re.compile(r"^[\s,;]*(?:og|and)?[\s,;]*$")
+_BY_RE = re.compile(r"\b(?:ved|med|by)\s+(?:lov|lover|lovene|act|acts)?\s*$")
+_COMMENCEMENT_RE = re.compile(r"\b(?:iflg|ifølge)\.?\s*(?:lov|lover)?\s*$")
+_REFERENCE_RE = re.compile(r"\b(?:se|sjå|jf|jfr|cf)\.?\s*(?:også\s+|òg\s+)?(?:lov|lover)?\s*$")
+_CHANGED_AGAIN_RE = re.compile(r"\b(?:som\s+)?(?:endret|endra|endres|amended)\s+(?:igjen\s+)?(?:ved|med|by)\s+(?:lov|lover)?\s*$")
+_AS_CHANGED_RE = re.compile(r"\bsom\s+(?:endret|endra)\s+(?:ved|med)\s+(?:lov|lover)?\s*$")
+_CORRESPONDS_RE = re.compile(r"\bsvarer\s+til\b[^.;]*$")
+
+
+_MONTH = r"(?:jan|feb|mar|apr|mai|jun|jul|aug|sep|okt|nov|des)[a-zæøå]*\.?"
+# An act written without a link, as in "8 juni 1979 nr. 43" or "14 aug 1918 nr. 4 § 84".
+_UNLINKED_ACT = rf"(?:\d{{1,2}}\.?\s+{_MONTH}\s+\d{{4}}(?:\s+nr\.?\s*\d+)?(?:\s+§+\s*[\w-]+)?)"
+_GAP = rf"(?:[\s,;]|og\b|and\b|{_UNLINKED_ACT})*"
+_LIST_GAP_RE = re.compile(rf"^{_GAP}$", re.IGNORECASE)
+_BY_LIST_RE = re.compile(rf"\b(?:ved|med|by)\s+(?:lov|lover|lovene|act|acts)?\s*{_GAP}$", re.IGNORECASE)
+
+
+def roles(parts: list[tuple[str, bool]]) -> list[str]:
+    """The role of each link in a note, from the text in front of it.
+
+    ``parts`` is the note in order: (text before the link, unused). The words that decide are the ones Lovdata
+    writes: "… ved lov X" names the act that made the change; in a parenthesis "iflg. lov X" is how it came into
+    force and "endret ved lov X" is an act that changed the amending act; "som endret ved lov X" is the same
+    outside one; "se", "sjå" and "jf." are references; "Svarer til lov X" says the provision corresponds to one
+    in another law. In a list, a link after a comma, "og", a closed parenthesis or acts written without a link
+    has the role of the link before it at the same depth. Anything else is ``not_read``.
+    """
+    out: list[str] = []
+    depth = 0
+    last: dict[bool, str | None] = {False: None, True: None}  # the last role outside and inside a parenthesis
+    for before, _ in parts:
+        words = before.lower()
+        cut = 0
+        for position, character in enumerate(words):
+            if character == "(":
+                depth += 1
+                last[True] = None  # a new parenthesis starts with no role
+                cut = position + 1
+            elif character == ")":
+                depth = max(0, depth - 1)
+                cut = position + 1
+        inside = depth > 0
+        words = words[cut:]  # what stands after the last parenthesis mark: the words at this depth
+        if _LIST_GAP_RE.match(words) and last[inside]:
+            role = last[inside]
+        elif _COMMENCEMENT_RE.search(words):
+            role = "commencement"
+        elif _REFERENCE_RE.search(words):
+            role = "reference"
+        elif _AS_CHANGED_RE.search(words) or (inside and _CHANGED_AGAIN_RE.search(words)):
+            role = "changed_the_amending_act"
+        elif _CORRESPONDS_RE.search(words):
+            role = "corresponds_to"
+        elif not inside and _BY_LIST_RE.search(words):
+            role = "amending_act"
+        else:
+            role = "not_read"
+        last[inside] = role
+        out.append(role)
+    return out
+
+
+def _parts(block: Any) -> list[tuple[str, Any]]:
+    """The links of a note in order, each with the text that stands between it and the link before."""
+    found, text = [], []
+    for node in block.descendants:
+        if getattr(node, "name", None) == "a":
+            found.append(("".join(text), node))
+            text = []
+        elif isinstance(node, str) and not any(getattr(parent, "name", None) == "a" for parent in node.parents if parent is not block):
+            text.append(str(node))
+    return found
+
+
+def _links_with_roles(block: Any) -> list[dict[str, Any]]:
+    parts = _parts(block)
+    read = [read_link(link.get("href")) for _, link in parts]
+    found = roles([(before, True) for before, _ in parts])
+    return [{**link, "role": role, "words_before": re.sub(r"\s+", " ", before).strip()[-60:]}
+            for link, role, (before, _) in zip(read, found, parts)]
+
+
 def notes_in(markup: str, source: str) -> tuple[str | None, str | None, list[dict[str, Any]]]:
     """(law id, language, notes) for one file. The parent of a note is looked up in the graph of the same file."""
     try:
@@ -97,7 +181,7 @@ def notes_in(markup: str, source: str) -> tuple[str | None, str | None, list[dic
         notes.append({
             "position": position, "parent_kind": kind, "parent_classes": classes, "parent_anchor": anchor,
             "parent_node": node, "text": text, "starts": " ".join(text.split()[:2]),
-            "links": [read_link(a.get("href")) for a in block.find_all("a")],
+            "links": _links_with_roles(block),
         })
     return (document["id"] if document else None), (language.group(1).lower() if language else None), notes
 
@@ -142,7 +226,8 @@ def build(pack: Path, retrieved_at: str) -> tuple[list[dict[str, Any]], list[dic
             records.append(record)
             if note["parent_node"] is None:
                 continue
-            for act in sorted({l["target"] for l in note["links"] if l["kind"] == "law" and l["part"] is None}):
+            for act in sorted({l["target"] for l in note["links"]
+                               if l["kind"] == "law" and l["part"] is None and l["role"] == "amending_act"}):
                 identity = link_id(note["parent_node"], act)
                 if identity in by_link:  # a part with two notes that name the same act: one link, both notes
                     by_link[identity]["notes"].append(record["id"])
@@ -189,10 +274,18 @@ def run(out: Path, pack: Path, retrieved_at: str | None = None) -> dict[str, Any
         "links_in_notes": len(all_links),
         "links_in_notes_by_kind": dict(sorted(Counter(l["kind"] for l in all_links).items())),
         "law_links_that_name_a_part_of_the_act": sum(l["kind"] == "law" and l["part"] is not None for l in all_links),
+        "law_links_by_role": dict(sorted(Counter(l["role"] for l in all_links if l["kind"] == "law" and l["part"] is None).items())),
+        "law_links_whose_role_was_not_read": [
+            {"note": r["id"], "words_before": l["words_before"], "act": l["target"]}
+            for r in records for l in r["links"] if l["kind"] == "law" and l["part"] is None and l["role"] == "not_read"][:200],
+        "roles": "amending_act: the note says the part was changed, added or repealed by this act. "
+                 "changed_the_amending_act: this act changed the amending act named before it. commencement: how a change "
+                 "came into force. reference: after se, sjå or jf. corresponds_to: after Svarer til. Only amending_act gives a link.",
         "amendment_links": len(links), "amending_acts": len({l["to"] for l in links}),
         "parts_with_an_amendment_link": len({l["from"] for l in links}),
         "amendment_links_by_how_the_note_starts": dict(Counter(l["note_starts"] for l in links).most_common(40)),
-        "the_link_is": "Lovdata's note under this part of the law names this act. The note's wording is kept and not classified.",
+        "the_link_is": "Lovdata's note under this part of the law says the part was changed, added or repealed by this act. "
+                       "Which of the three is in the note's own words (note_starts, evidence), not in a field.",
         "not_claimed": "that the list of acts under a part is complete back in time, or who wrote a change. A link to a "
                        "regulation in a note is a commencement order and gives no amendment link; HIST/ links are not "
                        "current documents; a note under a chapter gives no link because chapters are not matched to graph nodes.",
