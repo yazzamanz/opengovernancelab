@@ -117,10 +117,15 @@ python core/agents/law_graph_agent/benchmarks/run_age.py
 Exit code `0` means the engine ran and matched gold; `1` means a parity miss;
 `2` means the engine was skipped.
 
-## After a full corpus run
+## Corpus results
 
-No corpus results are committed. `docs/architecture.md` §2 says the corpus
-benchmark is pending. When a corpus run on the pinned images succeeds, commit
-`results/corpus_benchmark_results.json` and update that section from
-`decision_note_update.md` in the same change, so figures and conclusion land
-together.
+`results/corpus_benchmark_results.json` is the run of 19 Dec 2026 on the pinned
+images: 620,839 nodes and 668,193 edges, one warm-up and seven timed runs per
+query. All three engines completed and agreed with the SQL baseline. The corpus
+query set has no gold answers, so `parity_vs_gold` in that file is true without
+having checked anything; `parity_vs_sql` is the check that counts.
+
+The AGE part took over eight hours: "forskrifter on one law" ran for about an
+hour each time. Start it in the background. `docs/architecture.md` §2 has the
+table and what the figures do not show. When the run is repeated, commit the
+new results file and update that section in the same change.

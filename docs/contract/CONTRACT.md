@@ -101,7 +101,7 @@ Checked on 18 December 2026 against:
 
 | Path | What exists | Status |
 | --- | --- | --- |
-| `core/agents/law_graph_agent/` | Builder track on main. Schema 1.3.0. Statutes and regulations, SHACL shapes (`shapes/law_graph.shacl.ttl`), `export_regulations.py`, and the store benchmark scripts under `benchmarks/`. No corpus benchmark results are committed (issue #37). | Emitted |
+| `core/agents/law_graph_agent/` | Builder track on main. Schema 1.3.0. Statutes and regulations, SHACL shapes (`shapes/law_graph.shacl.ttl`), `export_regulations.py`, and the store benchmark scripts under `benchmarks/`. The corpus benchmark results of 19 Dec 2026 are in `benchmarks/results/corpus_benchmark_results.json` (issue #37). | Emitted |
 | `core/connectors/public_services/` | Sources `fdk.py` and `ptv.py` inside one package. Not `core/connectors/fdk_services/`. | On main (merged PR #21) |
 | `core/connectors/ssb_pxweb/` | Package `ssb_pxweb`: population by kommune and one-year age from SSB tables 07459 (registered) and 14746 (projected), and the kommune list from Klass 131. For issue #43 it also reads the users of municipal services from four KOSTRA tables (14522, 11980 for all schools and for municipal schools, 12275, 12003), latest year. For issue #13 it also reads kommune accounts for the latest year: spending and income per service function (table 12367, kommunekonsern) and how the kommune is financed (table 12364). It is not a table catalogue (issue #15) and not a region history (issue #5). | Added for issue #41 |
 | `core/connectors/dfo_statsregnskap/` | Package `dfo_statsregnskap`: state budget appropriations per chapter and post from DFØ's open file, all years in the file. It does not read the state accounts (what was spent) yet. | Added for issue #10 |
@@ -175,7 +175,7 @@ Rows marked **emitted** were read from the code named in the source column. Rows
 
 **Numbers.** No DFØ connector exists. The draft rule (NOK with `.` in JSON; DFØ CSV is ISO-8859-1, `;`-separated, `,` decimals) stays provisional.
 
-**Graph store.** main writes JSON. There is no PostgreSQL or Oxigraph package in the repository. [`docs/architecture.md`](../architecture.md) plans PostgreSQL 17 as a bitemporal store and Oxigraph as the RDF projection, and says the corpus benchmark is pending. The benchmark scripts are on main under `core/agents/law_graph_agent/benchmarks/`; no corpus results are committed (issue #37). Until that store is in the repository, JSON remains the artifact the code produces. The Claude track does not treat a planned database as the source of truth.
+**Graph store.** main writes JSON. There is no PostgreSQL or Oxigraph package in the repository. [`docs/architecture.md`](../architecture.md) plans PostgreSQL 17 as a bitemporal store and Oxigraph as the RDF projection, and reports the corpus benchmark of 19 Dec 2026. The benchmark scripts and that run's results file are under `core/agents/law_graph_agent/benchmarks/` (issue #37). Until that store is in the repository, JSON remains the artifact the code produces. The Claude track does not treat a planned database as the source of truth.
 
 ## 4. Cross-layer link types
 
@@ -403,7 +403,7 @@ PR #21's `vocab.py` uses these IRIs. JSON and N-Triples are what the connector w
 
 | Topic | Notes file | What the code does |
 | --- | --- | --- |
-| Graph store | Says PostgreSQL 17 is the store on main, preliminary pending a benchmark rerun. | main emits JSON. No PostgreSQL or Oxigraph store is in the repository. The benchmark scripts are on main; no corpus results are committed, and `docs/architecture.md` says the corpus benchmark is pending (issue #37). |
+| Graph store | Says PostgreSQL 17 is the store on main, preliminary pending a benchmark rerun. | main emits JSON. No PostgreSQL or Oxigraph store is in the repository. The benchmark scripts and the corpus results of 19 Dec 2026 are in the repository (issue #37); they compare engines and do not make any of them the store. |
 | SHACL in CI | Says pyshacl is the CI and publication gate. | The law-graph SHACL shapes and `shacl_validate.py` are on main and exercised by `core/agents/law_graph_agent/tests/test_shacl_gate.py` in CI. The in-parser `schema.yaml` validator still runs on every parse. No SHACL shapes exist for cross-layer links (issue #19). |
 | LLM | Says an LLM is used only for hard cases. | `law_graph_agent` does not call a model. It is structure-only. A residual LLM is a plan in `docs/architecture.md`, and vLLM is listed there as not yet exercised. |
 | Suggested lovhjemler | The architecture note, which the notes point at, proposes suggesting lovhjemler for unlinked services. | Only links the source asserts are emitted: `service_legal_link` (`asserted_by: source`) and the `HAR_LOVHJEMMEL` records resolved from them (`link_class: asserted`). Suggested links are not written. |

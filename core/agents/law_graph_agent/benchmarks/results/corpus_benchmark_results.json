@@ -1,0 +1,1603 @@
+{
+  "generated_at": "2026-12-19T08:29:28.732206+00:00",
+  "graph": "/tmp/claude-1000/nlod/corpus_graph.json",
+  "node_count": 620839,
+  "edge_count": 668193,
+  "query_ids": [
+    "forskrifter_on_section",
+    "forskrifter_on_law",
+    "transitive_endrer",
+    "henviser_fan_in"
+  ],
+  "warmup": 1,
+  "repeats": 7,
+  "versions": {
+    "pyoxigraph": "0.5.14",
+    "psycopg": "3.3.10",
+    "postgres_image": "postgres:17",
+    "age_image": "apache/age:release_PG17_1.7.0",
+    "warmup": 1,
+    "repeats": 7,
+    "pyoxigraph_runtime": "0.5.14",
+    "psycopg_runtime": "3.3.10"
+  },
+  "reference": "gold answers in queries.json; SQL engine is the operational baseline",
+  "engines": {
+    "sql": {
+      "engine": "postgres",
+      "status": "ok",
+      "server_version": "17.12 (Debian 17.12-1.pgdg13+1)",
+      "dsn": "postgresql://postgres:ogl@127.0.0.1:55432/postgres",
+      "load_time_ms": 31539.796,
+      "queries": {
+        "forskrifter_on_section": {
+          "query_latency_ms": 0.472,
+          "raw_timings_ms": [
+            0.768,
+            0.561,
+            0.531,
+            0.418,
+            0.472,
+            0.35,
+            0.341
+          ],
+          "result": [
+            "forskrift:1988-11-14-932",
+            "forskrift:2005-06-17-610",
+            "forskrift:2006-02-17-204",
+            "forskrift:2009-10-02-1229",
+            "forskrift:2010-11-12-1426",
+            "forskrift:2011-12-16-1254",
+            "forskrift:2011-12-16-1256",
+            "forskrift:2011-12-16-1392",
+            "forskrift:2013-11-29-1373",
+            "forskrift:2015-03-20-231",
+            "forskrift:2017-02-17-192",
+            "forskrift:2017-09-01-1334",
+            "forskrift:2018-10-19-1584",
+            "forskrift:2022-06-22-1110",
+            "forskrift:2024-06-17-1184",
+            "forskrift:2025-12-02-2405",
+            "forskrift:2026-09-23-1891"
+          ],
+          "parity_ok": true,
+          "gold": null
+        },
+        "forskrifter_on_law": {
+          "query_latency_ms": 1.049,
+          "raw_timings_ms": [
+            1.069,
+            1.024,
+            1.126,
+            1.049,
+            1.088,
+            0.98,
+            0.969
+          ],
+          "result": [
+            "forskrift:1983-11-23-1779",
+            "forskrift:1984-03-30-820",
+            "forskrift:1988-11-14-932",
+            "forskrift:1992-12-04-915",
+            "forskrift:2000-12-21-1384",
+            "forskrift:2003-06-27-792",
+            "forskrift:2003-12-19-1728",
+            "forskrift:2004-02-17-408",
+            "forskrift:2005-06-17-610",
+            "forskrift:2005-12-19-1653",
+            "forskrift:2006-02-17-204",
+            "forskrift:2008-04-03-320",
+            "forskrift:2009-09-09-1175",
+            "forskrift:2009-10-02-1229",
+            "forskrift:2010-11-12-1426",
+            "forskrift:2010-11-22-1466",
+            "forskrift:2011-11-18-1115",
+            "forskrift:2011-12-16-1253",
+            "forskrift:2011-12-16-1254",
+            "forskrift:2011-12-16-1256",
+            "forskrift:2011-12-16-1348",
+            "forskrift:2011-12-16-1349",
+            "forskrift:2011-12-16-1392",
+            "forskrift:2011-12-16-1393",
+            "forskrift:2013-11-29-1373",
+            "forskrift:2014-02-14-137",
+            "forskrift:2015-03-20-231",
+            "forskrift:2015-11-13-1287",
+            "forskrift:2016-08-26-1003",
+            "forskrift:2016-10-28-1250",
+            "forskrift:2016-12-08-1482",
+            "forskrift:2017-02-17-192",
+            "forskrift:2017-09-01-1334",
+            "forskrift:2018-10-19-1584",
+            "forskrift:2020-03-12-399",
+            "forskrift:2022-06-22-1110",
+            "forskrift:2024-06-17-1184",
+            "forskrift:2025-12-02-2405",
+            "forskrift:2026-06-19-1319",
+            "forskrift:2026-09-23-1891",
+            "forskrift:2026-12-16-2882"
+          ],
+          "parity_ok": true,
+          "gold": null
+        },
+        "transitive_endrer": {
+          "query_latency_ms": 0.194,
+          "raw_timings_ms": [
+            0.241,
+            0.205,
+            0.194,
+            0.192,
+            0.267,
+            0.179,
+            0.176
+          ],
+          "result": [
+            "law:1999-03-26-14",
+            "law:2000-03-24-16",
+            "law:2000-11-24-81"
+          ],
+          "parity_ok": true,
+          "gold": null
+        },
+        "henviser_fan_in": {
+          "query_latency_ms": 264.98,
+          "raw_timings_ms": [
+            267.968,
+            270.797,
+            263.308,
+            263.623,
+            264.98,
+            267.059,
+            263.851
+          ],
+          "result": [
+            {
+              "section_id": "section:1925-07-17-11:kapittel-1-paragraf-4",
+              "fan_in": 27
+            },
+            {
+              "section_id": "section:1967-02-10-0:kapittel-1-paragraf-2",
+              "fan_in": 47
+            },
+            {
+              "section_id": "section:1967-02-10-0:kapittel-2-paragraf-1",
+              "fan_in": 76
+            },
+            {
+              "section_id": "section:1967-02-10-0:kapittel-2-paragraf-5",
+              "fan_in": 30
+            },
+            {
+              "section_id": "section:1967-02-10-0:kapittel-3-paragraf-10",
+              "fan_in": 38
+            },
+            {
+              "section_id": "section:1967-02-10-0:kapittel-3-paragraf-12",
+              "fan_in": 29
+            },
+            {
+              "section_id": "section:1967-02-10-0:kapittel-3-paragraf-13",
+              "fan_in": 75
+            },
+            {
+              "section_id": "section:1967-02-10-0:kapittel-3-paragraf-14",
+              "fan_in": 27
+            },
+            {
+              "section_id": "section:1967-02-10-0:kapittel-3-paragraf-15",
+              "fan_in": 43
+            },
+            {
+              "section_id": "section:1967-02-10-0:kapittel-3-paragraf-8",
+              "fan_in": 153
+            },
+            {
+              "section_id": "section:1967-02-10-0:kapittel-4-paragraf-1",
+              "fan_in": 36
+            },
+            {
+              "section_id": "section:1967-02-10-0:kapittel-4-paragraf-3",
+              "fan_in": 23
+            },
+            {
+              "section_id": "section:1967-02-10-0:kapittel-5-paragraf-2",
+              "fan_in": 32
+            },
+            {
+              "section_id": "section:1967-02-10-0:kapittel-5-paragraf-5",
+              "fan_in": 24
+            },
+            {
+              "section_id": "section:1967-02-10-0:kapittel-6-paragraf-1",
+              "fan_in": 127
+            },
+            {
+              "section_id": "section:1967-02-10-0:kapittel-6-paragraf-2",
+              "fan_in": 43
+            },
+            {
+              "section_id": "section:1967-02-10-0:kapittel-6-paragraf-4",
+              "fan_in": 25
+            },
+            {
+              "section_id": "section:1967-02-10-0:kapittel-6-paragraf-5",
+              "fan_in": 25
+            },
+            {
+              "section_id": "section:1967-02-10-0:kapittel-6-paragraf-8",
+              "fan_in": 36
+            },
+            {
+              "section_id": "section:1967-02-10-0:kapittel-6-paragraf-9",
+              "fan_in": 29
+            },
+            {
+              "section_id": "section:1967-02-10-0:kapittel-9-paragraf-4",
+              "fan_in": 36
+            },
+            {
+              "section_id": "section:1969-06-13-26:kapittel-5-paragraf-2",
+              "fan_in": 23
+            },
+            {
+              "section_id": "section:1975-06-13-35:paragraf-5",
+              "fan_in": 21
+            },
+            {
+              "section_id": "section:1976-12-17-100:paragraf-2",
+              "fan_in": 23
+            },
+            {
+              "section_id": "section:1976-12-17-100:paragraf-5",
+              "fan_in": 51
+            },
+            {
+              "section_id": "section:1976-12-17-91:paragraf-10",
+              "fan_in": 33
+            },
+            {
+              "section_id": "section:1976-12-17-91:paragraf-11",
+              "fan_in": 26
+            },
+            {
+              "section_id": "section:1981-05-22-25:kapittel-3-kapittel-1-paragraf-12",
+              "fan_in": 27
+            },
+            {
+              "section_id": "section:1993-06-11-101:kapittel-2-kapittel-13-paragraf-5",
+              "fan_in": 27
+            },
+            {
+              "section_id": "section:1997-02-28-19:kapittel-2-kapittel-1-kapittel-2-paragraf-8",
+              "fan_in": 21
+            },
+            {
+              "section_id": "section:1997-02-28-19:kapittel-8-kapittel-1-paragraf-3",
+              "fan_in": 25
+            },
+            {
+              "section_id": "section:1998-07-17-56:kapittel-1-paragraf-4",
+              "fan_in": 20
+            },
+            {
+              "section_id": "section:1999-03-26-14:kapittel-2-kapittel-1-paragraf-3",
+              "fan_in": 26
+            },
+            {
+              "section_id": "section:1999-03-26-14:kapittel-2-kapittel-4-paragraf-7",
+              "fan_in": 21
+            },
+            {
+              "section_id": "section:1999-03-26-15:kapittel-6-paragraf-6",
+              "fan_in": 37
+            },
+            {
+              "section_id": "section:1999-07-02-64:kapittel-5-paragraf-1",
+              "fan_in": 28
+            },
+            {
+              "section_id": "section:2003-12-19-124:kapittel-5-paragraf-1",
+              "fan_in": 107
+            },
+            {
+              "section_id": "section:2003-12-19-124:kapittel-5-paragraf-2",
+              "fan_in": 75
+            },
+            {
+              "section_id": "section:2003-12-19-124:kapittel-5-paragraf-4",
+              "fan_in": 80
+            },
+            {
+              "section_id": "section:2003-12-19-124:kapittel-5-paragraf-8",
+              "fan_in": 162
+            },
+            {
+              "section_id": "section:2005-05-20-28:kapittel-2-kapittel-6-paragraf-9",
+              "fan_in": 42
+            },
+            {
+              "section_id": "section:2005-05-26-876:kapittel-4-paragraf-1",
+              "fan_in": 22
+            },
+            {
+              "section_id": "section:2005-06-17-90:kapittel-4-kapittel-6-kapittel-3-paragraf-10",
+              "fan_in": 36
+            },
+            {
+              "section_id": "section:2005-06-17-90:kapittel-4-kapittel-6-kapittel-3-paragraf-8",
+              "fan_in": 37
+            },
+            {
+              "section_id": "section:2005-06-17-90:kapittel-5-kapittel-2-paragraf-3",
+              "fan_in": 22
+            },
+            {
+              "section_id": "section:2008-06-06-37:kapittel-12-paragraf-2",
+              "fan_in": 64
+            },
+            {
+              "section_id": "section:2008-06-06-37:kapittel-13-paragraf-1",
+              "fan_in": 60
+            },
+            {
+              "section_id": "section:2008-06-06-37:kapittel-13-paragraf-2",
+              "fan_in": 88
+            },
+            {
+              "section_id": "section:2008-06-06-37:kapittel-13-paragraf-3",
+              "fan_in": 50
+            },
+            {
+              "section_id": "section:2008-06-06-37:kapittel-13-paragraf-5",
+              "fan_in": 114
+            },
+            {
+              "section_id": "section:2008-06-06-37:kapittel-13-paragraf-6",
+              "fan_in": 97
+            },
+            {
+              "section_id": "section:2009-06-19-103:kapittel-3-paragraf-3",
+              "fan_in": 47
+            },
+            {
+              "section_id": "section:2009-06-19-97:kapittel-3-paragraf-11",
+              "fan_in": 44
+            },
+            {
+              "section_id": "section:2010-05-28-16:kapittel-7-paragraf-4",
+              "fan_in": 59
+            },
+            {
+              "section_id": "section:2010-05-28-16:kapittel-7-paragraf-5",
+              "fan_in": 31
+            },
+            {
+              "section_id": "section:2010-05-28-16:kapittel-7-paragraf-6",
+              "fan_in": 33
+            },
+            {
+              "section_id": "section:2010-05-28-16:kapittel-7-paragraf-8",
+              "fan_in": 23
+            },
+            {
+              "section_id": "section:2014-06-20-43:kapittel-2-paragraf-1",
+              "fan_in": 22
+            },
+            {
+              "section_id": "section:2014-06-20-43:kapittel-3-paragraf-1",
+              "fan_in": 23
+            },
+            {
+              "section_id": "section:2014-06-20-43:kapittel-3-paragraf-11",
+              "fan_in": 20
+            },
+            {
+              "section_id": "section:2014-06-20-43:kapittel-3-paragraf-3",
+              "fan_in": 21
+            },
+            {
+              "section_id": "section:2016-08-12-77:kapittel-3-paragraf-1",
+              "fan_in": 31
+            },
+            {
+              "section_id": "section:2017-04-28-23:paragraf-8",
+              "fan_in": 23
+            },
+            {
+              "section_id": "section:2017-06-16-51:kapittel-2-paragraf-8",
+              "fan_in": 20
+            },
+            {
+              "section_id": "section:2018-06-08-28:kapittel-2-paragraf-12",
+              "fan_in": 26
+            },
+            {
+              "section_id": "section:2018-06-08-28:kapittel-3-paragraf-4",
+              "fan_in": 21
+            },
+            {
+              "section_id": "section:2018-06-08-28:kapittel-4-paragraf-1",
+              "fan_in": 25
+            },
+            {
+              "section_id": "section:2018-06-08-28:kapittel-4-paragraf-2",
+              "fan_in": 34
+            },
+            {
+              "section_id": "section:2018-06-08-28:kapittel-4-paragraf-9",
+              "fan_in": 41
+            },
+            {
+              "section_id": "section:2018-06-08-28:kapittel-5-paragraf-1",
+              "fan_in": 39
+            },
+            {
+              "section_id": "section:2018-06-08-28:kapittel-5-paragraf-2",
+              "fan_in": 42
+            },
+            {
+              "section_id": "section:2018-06-08-28:kapittel-5-paragraf-3",
+              "fan_in": 40
+            },
+            {
+              "section_id": "section:2018-06-08-28:kapittel-5-paragraf-4",
+              "fan_in": 50
+            },
+            {
+              "section_id": "section:2018-06-08-28:kapittel-5-paragraf-5",
+              "fan_in": 50
+            },
+            {
+              "section_id": "section:2018-06-08-28:kapittel-5-paragraf-6",
+              "fan_in": 43
+            },
+            {
+              "section_id": "section:2018-06-08-28:kapittel-5-paragraf-7",
+              "fan_in": 45
+            },
+            {
+              "section_id": "section:2018-06-15-38:kapittel-3-paragraf-6",
+              "fan_in": 56
+            },
+            {
+              "section_id": "section:2019-07-11-1005:kapittel-2-paragraf-1",
+              "fan_in": 20
+            },
+            {
+              "section_id": "section:2019-07-11-1005:kapittel-3-paragraf-1",
+              "fan_in": 23
+            },
+            {
+              "section_id": "section:2021-04-16-18:paragraf-4",
+              "fan_in": 32
+            },
+            {
+              "section_id": "section:2024-03-08-9:kapittel-10-paragraf-5",
+              "fan_in": 25
+            },
+            {
+              "section_id": "section:2024-03-08-9:kapittel-10-paragraf-6",
+              "fan_in": 41
+            },
+            {
+              "section_id": "section:2024-03-08-9:kapittel-10-paragraf-7",
+              "fan_in": 30
+            },
+            {
+              "section_id": "section:2024-03-08-9:kapittel-11-paragraf-10",
+              "fan_in": 47
+            },
+            {
+              "section_id": "section:2024-03-08-9:kapittel-11-paragraf-11",
+              "fan_in": 21
+            },
+            {
+              "section_id": "section:2024-03-08-9:kapittel-11-paragraf-4",
+              "fan_in": 26
+            },
+            {
+              "section_id": "section:2024-03-08-9:kapittel-11-paragraf-6",
+              "fan_in": 20
+            },
+            {
+              "section_id": "section:2024-03-08-9:kapittel-11-paragraf-7",
+              "fan_in": 31
+            },
+            {
+              "section_id": "section:2024-03-08-9:kapittel-11-paragraf-8",
+              "fan_in": 22
+            },
+            {
+              "section_id": "section:2024-03-08-9:kapittel-11-paragraf-9",
+              "fan_in": 48
+            },
+            {
+              "section_id": "section:2024-03-08-9:kapittel-12-paragraf-4",
+              "fan_in": 52
+            },
+            {
+              "section_id": "section:2024-03-08-9:kapittel-13-paragraf-2",
+              "fan_in": 30
+            },
+            {
+              "section_id": "section:2024-03-08-9:kapittel-14-paragraf-1",
+              "fan_in": 25
+            },
+            {
+              "section_id": "section:2024-03-08-9:kapittel-9-paragraf-1",
+              "fan_in": 48
+            },
+            {
+              "section_id": "section:2024-03-08-9:kapittel-9-paragraf-2",
+              "fan_in": 26
+            },
+            {
+              "section_id": "section:2024-03-08-9:kapittel-9-paragraf-3",
+              "fan_in": 38
+            },
+            {
+              "section_id": "section:2025-07-04-1478:paragraf-2",
+              "fan_in": 20
+            }
+          ],
+          "parity_ok": true,
+          "gold": null
+        }
+      },
+      "parity_ok": true,
+      "parity_vs_gold": true
+    },
+    "oxigraph": {
+      "engine": "oxigraph",
+      "backend": "pyoxigraph",
+      "status": "ok",
+      "load_time_ms": 9515.769,
+      "queries": {
+        "forskrifter_on_section": {
+          "query_latency_ms": 0.224,
+          "raw_timings_ms": [
+            0.268,
+            0.243,
+            0.224,
+            0.225,
+            0.219,
+            0.216,
+            0.216
+          ],
+          "result": [
+            "forskrift:1988-11-14-932",
+            "forskrift:2005-06-17-610",
+            "forskrift:2006-02-17-204",
+            "forskrift:2009-10-02-1229",
+            "forskrift:2010-11-12-1426",
+            "forskrift:2011-12-16-1254",
+            "forskrift:2011-12-16-1256",
+            "forskrift:2011-12-16-1392",
+            "forskrift:2013-11-29-1373",
+            "forskrift:2015-03-20-231",
+            "forskrift:2017-02-17-192",
+            "forskrift:2017-09-01-1334",
+            "forskrift:2018-10-19-1584",
+            "forskrift:2022-06-22-1110",
+            "forskrift:2024-06-17-1184",
+            "forskrift:2025-12-02-2405",
+            "forskrift:2026-09-23-1891"
+          ],
+          "parity_ok": true,
+          "gold": null
+        },
+        "forskrifter_on_law": {
+          "query_latency_ms": 46799.4,
+          "raw_timings_ms": [
+            46769.407,
+            46868.354,
+            46844.548,
+            46688.426,
+            46799.4,
+            46930.566,
+            46791.708
+          ],
+          "result": [
+            "forskrift:1983-11-23-1779",
+            "forskrift:1984-03-30-820",
+            "forskrift:1988-11-14-932",
+            "forskrift:1992-12-04-915",
+            "forskrift:2000-12-21-1384",
+            "forskrift:2003-06-27-792",
+            "forskrift:2003-12-19-1728",
+            "forskrift:2004-02-17-408",
+            "forskrift:2005-06-17-610",
+            "forskrift:2005-12-19-1653",
+            "forskrift:2006-02-17-204",
+            "forskrift:2008-04-03-320",
+            "forskrift:2009-09-09-1175",
+            "forskrift:2009-10-02-1229",
+            "forskrift:2010-11-12-1426",
+            "forskrift:2010-11-22-1466",
+            "forskrift:2011-11-18-1115",
+            "forskrift:2011-12-16-1253",
+            "forskrift:2011-12-16-1254",
+            "forskrift:2011-12-16-1256",
+            "forskrift:2011-12-16-1348",
+            "forskrift:2011-12-16-1349",
+            "forskrift:2011-12-16-1392",
+            "forskrift:2011-12-16-1393",
+            "forskrift:2013-11-29-1373",
+            "forskrift:2014-02-14-137",
+            "forskrift:2015-03-20-231",
+            "forskrift:2015-11-13-1287",
+            "forskrift:2016-08-26-1003",
+            "forskrift:2016-10-28-1250",
+            "forskrift:2016-12-08-1482",
+            "forskrift:2017-02-17-192",
+            "forskrift:2017-09-01-1334",
+            "forskrift:2018-10-19-1584",
+            "forskrift:2020-03-12-399",
+            "forskrift:2022-06-22-1110",
+            "forskrift:2024-06-17-1184",
+            "forskrift:2025-12-02-2405",
+            "forskrift:2026-06-19-1319",
+            "forskrift:2026-09-23-1891",
+            "forskrift:2026-12-16-2882"
+          ],
+          "parity_ok": true,
+          "gold": null
+        },
+        "transitive_endrer": {
+          "query_latency_ms": 22.882,
+          "raw_timings_ms": [
+            24.328,
+            23.531,
+            22.964,
+            22.882,
+            21.2,
+            20.743,
+            20.31
+          ],
+          "result": [
+            "law:1999-03-26-14",
+            "law:2000-03-24-16",
+            "law:2000-11-24-81"
+          ],
+          "parity_ok": true,
+          "gold": null
+        },
+        "henviser_fan_in": {
+          "query_latency_ms": 532.045,
+          "raw_timings_ms": [
+            532.064,
+            532.77,
+            531.63,
+            532.045,
+            531.629,
+            531.222,
+            532.429
+          ],
+          "result": [
+            {
+              "section_id": "section:1925-07-17-11:kapittel-1-paragraf-4",
+              "fan_in": 27
+            },
+            {
+              "section_id": "section:1967-02-10-0:kapittel-1-paragraf-2",
+              "fan_in": 47
+            },
+            {
+              "section_id": "section:1967-02-10-0:kapittel-2-paragraf-1",
+              "fan_in": 76
+            },
+            {
+              "section_id": "section:1967-02-10-0:kapittel-2-paragraf-5",
+              "fan_in": 30
+            },
+            {
+              "section_id": "section:1967-02-10-0:kapittel-3-paragraf-10",
+              "fan_in": 38
+            },
+            {
+              "section_id": "section:1967-02-10-0:kapittel-3-paragraf-12",
+              "fan_in": 29
+            },
+            {
+              "section_id": "section:1967-02-10-0:kapittel-3-paragraf-13",
+              "fan_in": 75
+            },
+            {
+              "section_id": "section:1967-02-10-0:kapittel-3-paragraf-14",
+              "fan_in": 27
+            },
+            {
+              "section_id": "section:1967-02-10-0:kapittel-3-paragraf-15",
+              "fan_in": 43
+            },
+            {
+              "section_id": "section:1967-02-10-0:kapittel-3-paragraf-8",
+              "fan_in": 153
+            },
+            {
+              "section_id": "section:1967-02-10-0:kapittel-4-paragraf-1",
+              "fan_in": 36
+            },
+            {
+              "section_id": "section:1967-02-10-0:kapittel-4-paragraf-3",
+              "fan_in": 23
+            },
+            {
+              "section_id": "section:1967-02-10-0:kapittel-5-paragraf-2",
+              "fan_in": 32
+            },
+            {
+              "section_id": "section:1967-02-10-0:kapittel-5-paragraf-5",
+              "fan_in": 24
+            },
+            {
+              "section_id": "section:1967-02-10-0:kapittel-6-paragraf-1",
+              "fan_in": 127
+            },
+            {
+              "section_id": "section:1967-02-10-0:kapittel-6-paragraf-2",
+              "fan_in": 43
+            },
+            {
+              "section_id": "section:1967-02-10-0:kapittel-6-paragraf-4",
+              "fan_in": 25
+            },
+            {
+              "section_id": "section:1967-02-10-0:kapittel-6-paragraf-5",
+              "fan_in": 25
+            },
+            {
+              "section_id": "section:1967-02-10-0:kapittel-6-paragraf-8",
+              "fan_in": 36
+            },
+            {
+              "section_id": "section:1967-02-10-0:kapittel-6-paragraf-9",
+              "fan_in": 29
+            },
+            {
+              "section_id": "section:1967-02-10-0:kapittel-9-paragraf-4",
+              "fan_in": 36
+            },
+            {
+              "section_id": "section:1969-06-13-26:kapittel-5-paragraf-2",
+              "fan_in": 23
+            },
+            {
+              "section_id": "section:1975-06-13-35:paragraf-5",
+              "fan_in": 21
+            },
+            {
+              "section_id": "section:1976-12-17-100:paragraf-2",
+              "fan_in": 23
+            },
+            {
+              "section_id": "section:1976-12-17-100:paragraf-5",
+              "fan_in": 51
+            },
+            {
+              "section_id": "section:1976-12-17-91:paragraf-10",
+              "fan_in": 33
+            },
+            {
+              "section_id": "section:1976-12-17-91:paragraf-11",
+              "fan_in": 26
+            },
+            {
+              "section_id": "section:1981-05-22-25:kapittel-3-kapittel-1-paragraf-12",
+              "fan_in": 27
+            },
+            {
+              "section_id": "section:1993-06-11-101:kapittel-2-kapittel-13-paragraf-5",
+              "fan_in": 27
+            },
+            {
+              "section_id": "section:1997-02-28-19:kapittel-2-kapittel-1-kapittel-2-paragraf-8",
+              "fan_in": 21
+            },
+            {
+              "section_id": "section:1997-02-28-19:kapittel-8-kapittel-1-paragraf-3",
+              "fan_in": 25
+            },
+            {
+              "section_id": "section:1998-07-17-56:kapittel-1-paragraf-4",
+              "fan_in": 20
+            },
+            {
+              "section_id": "section:1999-03-26-14:kapittel-2-kapittel-1-paragraf-3",
+              "fan_in": 26
+            },
+            {
+              "section_id": "section:1999-03-26-14:kapittel-2-kapittel-4-paragraf-7",
+              "fan_in": 21
+            },
+            {
+              "section_id": "section:1999-03-26-15:kapittel-6-paragraf-6",
+              "fan_in": 37
+            },
+            {
+              "section_id": "section:1999-07-02-64:kapittel-5-paragraf-1",
+              "fan_in": 28
+            },
+            {
+              "section_id": "section:2003-12-19-124:kapittel-5-paragraf-1",
+              "fan_in": 107
+            },
+            {
+              "section_id": "section:2003-12-19-124:kapittel-5-paragraf-2",
+              "fan_in": 75
+            },
+            {
+              "section_id": "section:2003-12-19-124:kapittel-5-paragraf-4",
+              "fan_in": 80
+            },
+            {
+              "section_id": "section:2003-12-19-124:kapittel-5-paragraf-8",
+              "fan_in": 162
+            },
+            {
+              "section_id": "section:2005-05-20-28:kapittel-2-kapittel-6-paragraf-9",
+              "fan_in": 42
+            },
+            {
+              "section_id": "section:2005-05-26-876:kapittel-4-paragraf-1",
+              "fan_in": 22
+            },
+            {
+              "section_id": "section:2005-06-17-90:kapittel-4-kapittel-6-kapittel-3-paragraf-10",
+              "fan_in": 36
+            },
+            {
+              "section_id": "section:2005-06-17-90:kapittel-4-kapittel-6-kapittel-3-paragraf-8",
+              "fan_in": 37
+            },
+            {
+              "section_id": "section:2005-06-17-90:kapittel-5-kapittel-2-paragraf-3",
+              "fan_in": 22
+            },
+            {
+              "section_id": "section:2008-06-06-37:kapittel-12-paragraf-2",
+              "fan_in": 64
+            },
+            {
+              "section_id": "section:2008-06-06-37:kapittel-13-paragraf-1",
+              "fan_in": 60
+            },
+            {
+              "section_id": "section:2008-06-06-37:kapittel-13-paragraf-2",
+              "fan_in": 88
+            },
+            {
+              "section_id": "section:2008-06-06-37:kapittel-13-paragraf-3",
+              "fan_in": 50
+            },
+            {
+              "section_id": "section:2008-06-06-37:kapittel-13-paragraf-5",
+              "fan_in": 114
+            },
+            {
+              "section_id": "section:2008-06-06-37:kapittel-13-paragraf-6",
+              "fan_in": 97
+            },
+            {
+              "section_id": "section:2009-06-19-103:kapittel-3-paragraf-3",
+              "fan_in": 47
+            },
+            {
+              "section_id": "section:2009-06-19-97:kapittel-3-paragraf-11",
+              "fan_in": 44
+            },
+            {
+              "section_id": "section:2010-05-28-16:kapittel-7-paragraf-4",
+              "fan_in": 59
+            },
+            {
+              "section_id": "section:2010-05-28-16:kapittel-7-paragraf-5",
+              "fan_in": 31
+            },
+            {
+              "section_id": "section:2010-05-28-16:kapittel-7-paragraf-6",
+              "fan_in": 33
+            },
+            {
+              "section_id": "section:2010-05-28-16:kapittel-7-paragraf-8",
+              "fan_in": 23
+            },
+            {
+              "section_id": "section:2014-06-20-43:kapittel-2-paragraf-1",
+              "fan_in": 22
+            },
+            {
+              "section_id": "section:2014-06-20-43:kapittel-3-paragraf-1",
+              "fan_in": 23
+            },
+            {
+              "section_id": "section:2014-06-20-43:kapittel-3-paragraf-11",
+              "fan_in": 20
+            },
+            {
+              "section_id": "section:2014-06-20-43:kapittel-3-paragraf-3",
+              "fan_in": 21
+            },
+            {
+              "section_id": "section:2016-08-12-77:kapittel-3-paragraf-1",
+              "fan_in": 31
+            },
+            {
+              "section_id": "section:2017-04-28-23:paragraf-8",
+              "fan_in": 23
+            },
+            {
+              "section_id": "section:2017-06-16-51:kapittel-2-paragraf-8",
+              "fan_in": 20
+            },
+            {
+              "section_id": "section:2018-06-08-28:kapittel-2-paragraf-12",
+              "fan_in": 26
+            },
+            {
+              "section_id": "section:2018-06-08-28:kapittel-3-paragraf-4",
+              "fan_in": 21
+            },
+            {
+              "section_id": "section:2018-06-08-28:kapittel-4-paragraf-1",
+              "fan_in": 25
+            },
+            {
+              "section_id": "section:2018-06-08-28:kapittel-4-paragraf-2",
+              "fan_in": 34
+            },
+            {
+              "section_id": "section:2018-06-08-28:kapittel-4-paragraf-9",
+              "fan_in": 41
+            },
+            {
+              "section_id": "section:2018-06-08-28:kapittel-5-paragraf-1",
+              "fan_in": 39
+            },
+            {
+              "section_id": "section:2018-06-08-28:kapittel-5-paragraf-2",
+              "fan_in": 42
+            },
+            {
+              "section_id": "section:2018-06-08-28:kapittel-5-paragraf-3",
+              "fan_in": 40
+            },
+            {
+              "section_id": "section:2018-06-08-28:kapittel-5-paragraf-4",
+              "fan_in": 50
+            },
+            {
+              "section_id": "section:2018-06-08-28:kapittel-5-paragraf-5",
+              "fan_in": 50
+            },
+            {
+              "section_id": "section:2018-06-08-28:kapittel-5-paragraf-6",
+              "fan_in": 43
+            },
+            {
+              "section_id": "section:2018-06-08-28:kapittel-5-paragraf-7",
+              "fan_in": 45
+            },
+            {
+              "section_id": "section:2018-06-15-38:kapittel-3-paragraf-6",
+              "fan_in": 56
+            },
+            {
+              "section_id": "section:2019-07-11-1005:kapittel-2-paragraf-1",
+              "fan_in": 20
+            },
+            {
+              "section_id": "section:2019-07-11-1005:kapittel-3-paragraf-1",
+              "fan_in": 23
+            },
+            {
+              "section_id": "section:2021-04-16-18:paragraf-4",
+              "fan_in": 32
+            },
+            {
+              "section_id": "section:2024-03-08-9:kapittel-10-paragraf-5",
+              "fan_in": 25
+            },
+            {
+              "section_id": "section:2024-03-08-9:kapittel-10-paragraf-6",
+              "fan_in": 41
+            },
+            {
+              "section_id": "section:2024-03-08-9:kapittel-10-paragraf-7",
+              "fan_in": 30
+            },
+            {
+              "section_id": "section:2024-03-08-9:kapittel-11-paragraf-10",
+              "fan_in": 47
+            },
+            {
+              "section_id": "section:2024-03-08-9:kapittel-11-paragraf-11",
+              "fan_in": 21
+            },
+            {
+              "section_id": "section:2024-03-08-9:kapittel-11-paragraf-4",
+              "fan_in": 26
+            },
+            {
+              "section_id": "section:2024-03-08-9:kapittel-11-paragraf-6",
+              "fan_in": 20
+            },
+            {
+              "section_id": "section:2024-03-08-9:kapittel-11-paragraf-7",
+              "fan_in": 31
+            },
+            {
+              "section_id": "section:2024-03-08-9:kapittel-11-paragraf-8",
+              "fan_in": 22
+            },
+            {
+              "section_id": "section:2024-03-08-9:kapittel-11-paragraf-9",
+              "fan_in": 48
+            },
+            {
+              "section_id": "section:2024-03-08-9:kapittel-12-paragraf-4",
+              "fan_in": 52
+            },
+            {
+              "section_id": "section:2024-03-08-9:kapittel-13-paragraf-2",
+              "fan_in": 30
+            },
+            {
+              "section_id": "section:2024-03-08-9:kapittel-14-paragraf-1",
+              "fan_in": 25
+            },
+            {
+              "section_id": "section:2024-03-08-9:kapittel-9-paragraf-1",
+              "fan_in": 48
+            },
+            {
+              "section_id": "section:2024-03-08-9:kapittel-9-paragraf-2",
+              "fan_in": 26
+            },
+            {
+              "section_id": "section:2024-03-08-9:kapittel-9-paragraf-3",
+              "fan_in": 38
+            },
+            {
+              "section_id": "section:2025-07-04-1478:paragraf-2",
+              "fan_in": 20
+            }
+          ],
+          "parity_ok": true,
+          "gold": null
+        }
+      },
+      "parity_ok": true,
+      "parity_vs_gold": true,
+      "parity_vs_sql": true,
+      "sql_mismatches": []
+    },
+    "age": {
+      "engine": "age",
+      "status": "ok",
+      "dsn": "postgresql://postgres:ogl@127.0.0.1:55433/postgres",
+      "graph": "ogl_bench",
+      "load_time_ms": 9744.84,
+      "queries": {
+        "forskrifter_on_section": {
+          "query_latency_ms": 97.204,
+          "raw_timings_ms": [
+            3597069.001,
+            689.899,
+            98.576,
+            97.204,
+            96.968,
+            95.857,
+            96.079
+          ],
+          "result": [
+            "forskrift:1988-11-14-932",
+            "forskrift:2005-06-17-610",
+            "forskrift:2006-02-17-204",
+            "forskrift:2009-10-02-1229",
+            "forskrift:2010-11-12-1426",
+            "forskrift:2011-12-16-1254",
+            "forskrift:2011-12-16-1256",
+            "forskrift:2011-12-16-1392",
+            "forskrift:2013-11-29-1373",
+            "forskrift:2015-03-20-231",
+            "forskrift:2017-02-17-192",
+            "forskrift:2017-09-01-1334",
+            "forskrift:2018-10-19-1584",
+            "forskrift:2022-06-22-1110",
+            "forskrift:2024-06-17-1184",
+            "forskrift:2025-12-02-2405",
+            "forskrift:2026-09-23-1891"
+          ],
+          "parity_ok": true,
+          "gold": null
+        },
+        "forskrifter_on_law": {
+          "query_latency_ms": 3707098.112,
+          "raw_timings_ms": [
+            3707098.112,
+            3701384.039,
+            3704141.254,
+            3758006.031,
+            3731308.7,
+            3767647.772,
+            3700773.46
+          ],
+          "result": [
+            "forskrift:1983-11-23-1779",
+            "forskrift:1984-03-30-820",
+            "forskrift:1988-11-14-932",
+            "forskrift:1992-12-04-915",
+            "forskrift:2000-12-21-1384",
+            "forskrift:2003-06-27-792",
+            "forskrift:2003-12-19-1728",
+            "forskrift:2004-02-17-408",
+            "forskrift:2005-06-17-610",
+            "forskrift:2005-12-19-1653",
+            "forskrift:2006-02-17-204",
+            "forskrift:2008-04-03-320",
+            "forskrift:2009-09-09-1175",
+            "forskrift:2009-10-02-1229",
+            "forskrift:2010-11-12-1426",
+            "forskrift:2010-11-22-1466",
+            "forskrift:2011-11-18-1115",
+            "forskrift:2011-12-16-1253",
+            "forskrift:2011-12-16-1254",
+            "forskrift:2011-12-16-1256",
+            "forskrift:2011-12-16-1348",
+            "forskrift:2011-12-16-1349",
+            "forskrift:2011-12-16-1392",
+            "forskrift:2011-12-16-1393",
+            "forskrift:2013-11-29-1373",
+            "forskrift:2014-02-14-137",
+            "forskrift:2015-03-20-231",
+            "forskrift:2015-11-13-1287",
+            "forskrift:2016-08-26-1003",
+            "forskrift:2016-10-28-1250",
+            "forskrift:2016-12-08-1482",
+            "forskrift:2017-02-17-192",
+            "forskrift:2017-09-01-1334",
+            "forskrift:2018-10-19-1584",
+            "forskrift:2020-03-12-399",
+            "forskrift:2022-06-22-1110",
+            "forskrift:2024-06-17-1184",
+            "forskrift:2025-12-02-2405",
+            "forskrift:2026-06-19-1319",
+            "forskrift:2026-09-23-1891",
+            "forskrift:2026-12-16-2882"
+          ],
+          "parity_ok": true,
+          "gold": null
+        },
+        "transitive_endrer": {
+          "query_latency_ms": 698.804,
+          "raw_timings_ms": [
+            697.277,
+            698.27,
+            699.543,
+            689.825,
+            698.804,
+            699.413,
+            699.938
+          ],
+          "result": [
+            "law:1999-03-26-14",
+            "law:2000-03-24-16",
+            "law:2000-11-24-81"
+          ],
+          "parity_ok": true,
+          "gold": null
+        },
+        "henviser_fan_in": {
+          "query_latency_ms": 742.554,
+          "raw_timings_ms": [
+            743.366,
+            738.556,
+            742.554,
+            735.181,
+            738.589,
+            779.835,
+            746.919
+          ],
+          "result": [
+            {
+              "section_id": "section:1925-07-17-11:kapittel-1-paragraf-4",
+              "fan_in": 27
+            },
+            {
+              "section_id": "section:1967-02-10-0:kapittel-1-paragraf-2",
+              "fan_in": 47
+            },
+            {
+              "section_id": "section:1967-02-10-0:kapittel-2-paragraf-1",
+              "fan_in": 76
+            },
+            {
+              "section_id": "section:1967-02-10-0:kapittel-2-paragraf-5",
+              "fan_in": 30
+            },
+            {
+              "section_id": "section:1967-02-10-0:kapittel-3-paragraf-10",
+              "fan_in": 38
+            },
+            {
+              "section_id": "section:1967-02-10-0:kapittel-3-paragraf-12",
+              "fan_in": 29
+            },
+            {
+              "section_id": "section:1967-02-10-0:kapittel-3-paragraf-13",
+              "fan_in": 75
+            },
+            {
+              "section_id": "section:1967-02-10-0:kapittel-3-paragraf-14",
+              "fan_in": 27
+            },
+            {
+              "section_id": "section:1967-02-10-0:kapittel-3-paragraf-15",
+              "fan_in": 43
+            },
+            {
+              "section_id": "section:1967-02-10-0:kapittel-3-paragraf-8",
+              "fan_in": 153
+            },
+            {
+              "section_id": "section:1967-02-10-0:kapittel-4-paragraf-1",
+              "fan_in": 36
+            },
+            {
+              "section_id": "section:1967-02-10-0:kapittel-4-paragraf-3",
+              "fan_in": 23
+            },
+            {
+              "section_id": "section:1967-02-10-0:kapittel-5-paragraf-2",
+              "fan_in": 32
+            },
+            {
+              "section_id": "section:1967-02-10-0:kapittel-5-paragraf-5",
+              "fan_in": 24
+            },
+            {
+              "section_id": "section:1967-02-10-0:kapittel-6-paragraf-1",
+              "fan_in": 127
+            },
+            {
+              "section_id": "section:1967-02-10-0:kapittel-6-paragraf-2",
+              "fan_in": 43
+            },
+            {
+              "section_id": "section:1967-02-10-0:kapittel-6-paragraf-4",
+              "fan_in": 25
+            },
+            {
+              "section_id": "section:1967-02-10-0:kapittel-6-paragraf-5",
+              "fan_in": 25
+            },
+            {
+              "section_id": "section:1967-02-10-0:kapittel-6-paragraf-8",
+              "fan_in": 36
+            },
+            {
+              "section_id": "section:1967-02-10-0:kapittel-6-paragraf-9",
+              "fan_in": 29
+            },
+            {
+              "section_id": "section:1967-02-10-0:kapittel-9-paragraf-4",
+              "fan_in": 36
+            },
+            {
+              "section_id": "section:1969-06-13-26:kapittel-5-paragraf-2",
+              "fan_in": 23
+            },
+            {
+              "section_id": "section:1975-06-13-35:paragraf-5",
+              "fan_in": 21
+            },
+            {
+              "section_id": "section:1976-12-17-100:paragraf-2",
+              "fan_in": 23
+            },
+            {
+              "section_id": "section:1976-12-17-100:paragraf-5",
+              "fan_in": 51
+            },
+            {
+              "section_id": "section:1976-12-17-91:paragraf-10",
+              "fan_in": 33
+            },
+            {
+              "section_id": "section:1976-12-17-91:paragraf-11",
+              "fan_in": 26
+            },
+            {
+              "section_id": "section:1981-05-22-25:kapittel-3-kapittel-1-paragraf-12",
+              "fan_in": 27
+            },
+            {
+              "section_id": "section:1993-06-11-101:kapittel-2-kapittel-13-paragraf-5",
+              "fan_in": 27
+            },
+            {
+              "section_id": "section:1997-02-28-19:kapittel-2-kapittel-1-kapittel-2-paragraf-8",
+              "fan_in": 21
+            },
+            {
+              "section_id": "section:1997-02-28-19:kapittel-8-kapittel-1-paragraf-3",
+              "fan_in": 25
+            },
+            {
+              "section_id": "section:1998-07-17-56:kapittel-1-paragraf-4",
+              "fan_in": 20
+            },
+            {
+              "section_id": "section:1999-03-26-14:kapittel-2-kapittel-1-paragraf-3",
+              "fan_in": 26
+            },
+            {
+              "section_id": "section:1999-03-26-14:kapittel-2-kapittel-4-paragraf-7",
+              "fan_in": 21
+            },
+            {
+              "section_id": "section:1999-03-26-15:kapittel-6-paragraf-6",
+              "fan_in": 37
+            },
+            {
+              "section_id": "section:1999-07-02-64:kapittel-5-paragraf-1",
+              "fan_in": 28
+            },
+            {
+              "section_id": "section:2003-12-19-124:kapittel-5-paragraf-1",
+              "fan_in": 107
+            },
+            {
+              "section_id": "section:2003-12-19-124:kapittel-5-paragraf-2",
+              "fan_in": 75
+            },
+            {
+              "section_id": "section:2003-12-19-124:kapittel-5-paragraf-4",
+              "fan_in": 80
+            },
+            {
+              "section_id": "section:2003-12-19-124:kapittel-5-paragraf-8",
+              "fan_in": 162
+            },
+            {
+              "section_id": "section:2005-05-20-28:kapittel-2-kapittel-6-paragraf-9",
+              "fan_in": 42
+            },
+            {
+              "section_id": "section:2005-05-26-876:kapittel-4-paragraf-1",
+              "fan_in": 22
+            },
+            {
+              "section_id": "section:2005-06-17-90:kapittel-4-kapittel-6-kapittel-3-paragraf-10",
+              "fan_in": 36
+            },
+            {
+              "section_id": "section:2005-06-17-90:kapittel-4-kapittel-6-kapittel-3-paragraf-8",
+              "fan_in": 37
+            },
+            {
+              "section_id": "section:2005-06-17-90:kapittel-5-kapittel-2-paragraf-3",
+              "fan_in": 22
+            },
+            {
+              "section_id": "section:2008-06-06-37:kapittel-12-paragraf-2",
+              "fan_in": 64
+            },
+            {
+              "section_id": "section:2008-06-06-37:kapittel-13-paragraf-1",
+              "fan_in": 60
+            },
+            {
+              "section_id": "section:2008-06-06-37:kapittel-13-paragraf-2",
+              "fan_in": 88
+            },
+            {
+              "section_id": "section:2008-06-06-37:kapittel-13-paragraf-3",
+              "fan_in": 50
+            },
+            {
+              "section_id": "section:2008-06-06-37:kapittel-13-paragraf-5",
+              "fan_in": 114
+            },
+            {
+              "section_id": "section:2008-06-06-37:kapittel-13-paragraf-6",
+              "fan_in": 97
+            },
+            {
+              "section_id": "section:2009-06-19-103:kapittel-3-paragraf-3",
+              "fan_in": 47
+            },
+            {
+              "section_id": "section:2009-06-19-97:kapittel-3-paragraf-11",
+              "fan_in": 44
+            },
+            {
+              "section_id": "section:2010-05-28-16:kapittel-7-paragraf-4",
+              "fan_in": 59
+            },
+            {
+              "section_id": "section:2010-05-28-16:kapittel-7-paragraf-5",
+              "fan_in": 31
+            },
+            {
+              "section_id": "section:2010-05-28-16:kapittel-7-paragraf-6",
+              "fan_in": 33
+            },
+            {
+              "section_id": "section:2010-05-28-16:kapittel-7-paragraf-8",
+              "fan_in": 23
+            },
+            {
+              "section_id": "section:2014-06-20-43:kapittel-2-paragraf-1",
+              "fan_in": 22
+            },
+            {
+              "section_id": "section:2014-06-20-43:kapittel-3-paragraf-1",
+              "fan_in": 23
+            },
+            {
+              "section_id": "section:2014-06-20-43:kapittel-3-paragraf-11",
+              "fan_in": 20
+            },
+            {
+              "section_id": "section:2014-06-20-43:kapittel-3-paragraf-3",
+              "fan_in": 21
+            },
+            {
+              "section_id": "section:2016-08-12-77:kapittel-3-paragraf-1",
+              "fan_in": 31
+            },
+            {
+              "section_id": "section:2017-04-28-23:paragraf-8",
+              "fan_in": 23
+            },
+            {
+              "section_id": "section:2017-06-16-51:kapittel-2-paragraf-8",
+              "fan_in": 20
+            },
+            {
+              "section_id": "section:2018-06-08-28:kapittel-2-paragraf-12",
+              "fan_in": 26
+            },
+            {
+              "section_id": "section:2018-06-08-28:kapittel-3-paragraf-4",
+              "fan_in": 21
+            },
+            {
+              "section_id": "section:2018-06-08-28:kapittel-4-paragraf-1",
+              "fan_in": 25
+            },
+            {
+              "section_id": "section:2018-06-08-28:kapittel-4-paragraf-2",
+              "fan_in": 34
+            },
+            {
+              "section_id": "section:2018-06-08-28:kapittel-4-paragraf-9",
+              "fan_in": 41
+            },
+            {
+              "section_id": "section:2018-06-08-28:kapittel-5-paragraf-1",
+              "fan_in": 39
+            },
+            {
+              "section_id": "section:2018-06-08-28:kapittel-5-paragraf-2",
+              "fan_in": 42
+            },
+            {
+              "section_id": "section:2018-06-08-28:kapittel-5-paragraf-3",
+              "fan_in": 40
+            },
+            {
+              "section_id": "section:2018-06-08-28:kapittel-5-paragraf-4",
+              "fan_in": 50
+            },
+            {
+              "section_id": "section:2018-06-08-28:kapittel-5-paragraf-5",
+              "fan_in": 50
+            },
+            {
+              "section_id": "section:2018-06-08-28:kapittel-5-paragraf-6",
+              "fan_in": 43
+            },
+            {
+              "section_id": "section:2018-06-08-28:kapittel-5-paragraf-7",
+              "fan_in": 45
+            },
+            {
+              "section_id": "section:2018-06-15-38:kapittel-3-paragraf-6",
+              "fan_in": 56
+            },
+            {
+              "section_id": "section:2019-07-11-1005:kapittel-2-paragraf-1",
+              "fan_in": 20
+            },
+            {
+              "section_id": "section:2019-07-11-1005:kapittel-3-paragraf-1",
+              "fan_in": 23
+            },
+            {
+              "section_id": "section:2021-04-16-18:paragraf-4",
+              "fan_in": 32
+            },
+            {
+              "section_id": "section:2024-03-08-9:kapittel-10-paragraf-5",
+              "fan_in": 25
+            },
+            {
+              "section_id": "section:2024-03-08-9:kapittel-10-paragraf-6",
+              "fan_in": 41
+            },
+            {
+              "section_id": "section:2024-03-08-9:kapittel-10-paragraf-7",
+              "fan_in": 30
+            },
+            {
+              "section_id": "section:2024-03-08-9:kapittel-11-paragraf-10",
+              "fan_in": 47
+            },
+            {
+              "section_id": "section:2024-03-08-9:kapittel-11-paragraf-11",
+              "fan_in": 21
+            },
+            {
+              "section_id": "section:2024-03-08-9:kapittel-11-paragraf-4",
+              "fan_in": 26
+            },
+            {
+              "section_id": "section:2024-03-08-9:kapittel-11-paragraf-6",
+              "fan_in": 20
+            },
+            {
+              "section_id": "section:2024-03-08-9:kapittel-11-paragraf-7",
+              "fan_in": 31
+            },
+            {
+              "section_id": "section:2024-03-08-9:kapittel-11-paragraf-8",
+              "fan_in": 22
+            },
+            {
+              "section_id": "section:2024-03-08-9:kapittel-11-paragraf-9",
+              "fan_in": 48
+            },
+            {
+              "section_id": "section:2024-03-08-9:kapittel-12-paragraf-4",
+              "fan_in": 52
+            },
+            {
+              "section_id": "section:2024-03-08-9:kapittel-13-paragraf-2",
+              "fan_in": 30
+            },
+            {
+              "section_id": "section:2024-03-08-9:kapittel-14-paragraf-1",
+              "fan_in": 25
+            },
+            {
+              "section_id": "section:2024-03-08-9:kapittel-9-paragraf-1",
+              "fan_in": 48
+            },
+            {
+              "section_id": "section:2024-03-08-9:kapittel-9-paragraf-2",
+              "fan_in": 26
+            },
+            {
+              "section_id": "section:2024-03-08-9:kapittel-9-paragraf-3",
+              "fan_in": 38
+            },
+            {
+              "section_id": "section:2025-07-04-1478:paragraf-2",
+              "fan_in": 20
+            }
+          ],
+          "parity_ok": true,
+          "gold": null
+        }
+      },
+      "parity_ok": true,
+      "parity_vs_gold": true,
+      "parity_vs_sql": true,
+      "sql_mismatches": []
+    }
+  },
+  "corpus": "gjeldende-lover + gjeldende-sentrale-forskrifter"
+}

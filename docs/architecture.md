@@ -98,28 +98,52 @@ tail.
 
 **Improvement:** use **PostgreSQL 17** as the bitemporal source of truth and
 **Oxigraph** as the RDF/SPARQL read projection, instead of **Apache AGE** as the
-query engine. This is the working decision. It is **not yet backed by a
-reproduced corpus benchmark**.
+query engine. This is the working decision. A corpus benchmark on pinned images
+(19 Dec 2026) is consistent with it; what it shows and does not show is below.
 
 The Phase 1B suite (`core/agents/law_graph_agent/benchmarks/`) loads one
 structure-only graph into PostgreSQL 17 (plain tables + recursive CTE),
 Oxigraph (pyoxigraph) and Apache AGE, and checks that the engines return the
-same answers. The corpus run on the combined gjeldende-lover +
-sentrale-forskrifter graph (**620,839** nodes / **668,193** edges) is pending:
+same answers. The corpus run used the combined gjeldende-lover +
+sentrale-forskrifter graph (**620,839** nodes / **668,193** edges), images
+`postgres:17` (server 17.12) and `apache/age:release_PG17_1.7.0`, one warm-up
+and seven timed runs per query. The figures are in
+`benchmarks/results/corpus_benchmark_results.json`, with raw timings.
 
-- An earlier head of the Phase 1B branch (`dd346f6`, 18 Dec 2026) recorded
-  corpus load times and query latencies for all three engines. Those figures
-  were produced before the current corpus builder and runner, the results file
-  carried no engine versions, timestamp or raw timings, and they were **not
-  reproduced** at merge. They are not quoted here.
-- A rerun on 18 Dec 2026 completed PostgreSQL 17 and Oxigraph, then failed in
-  Apache AGE on a query (`unknown type of agtype container`). The documented
-  command pulled `apache/age:latest`, which was AGE 1.8.0 on PostgreSQL 18, not
-  the AGE 1.7 on PostgreSQL 17 the suite names. The image is now pinned in the
-  benchmark README.
+All three engines completed, and Oxigraph and AGE returned the same answers as
+the SQL baseline on all four queries. The corpus query set has no gold
+answers, so agreement with SQL is the only parity check.
 
-Corpus figures, and any conclusion drawn from them, land together in a
-follow-up to Phase 1B once a rerun on the pinned images succeeds.
+| | PostgreSQL 17 | Oxigraph | Apache AGE 1.7 |
+| --- | --- | --- | --- |
+| Load | 31.5 s | 9.5 s | 9.7 s |
+| Forskrifter on one section (17 rows) | 0.5 ms | 0.2 ms | 97 ms |
+| Forskrifter on one law (41 rows) | 1.0 ms | 46.8 s | 61.8 min |
+| Transitive `ENDRER` (3 rows) | 0.2 ms | 23 ms | 699 ms |
+| `HENVISER_TIL` fan-in (97 rows) | 265 ms | 532 ms | 743 ms |
+
+Query times are medians of seven runs.
+
+What this shows: with the queries as written in `queries_corpus.json`,
+PostgreSQL answered every query in under 0.3 s, and AGE took about an hour per
+run on one of them. The whole AGE run took over eight hours.
+
+What it does not show:
+
+- **It is one machine, one run, four queries.** Nothing was repeated on other
+  hardware.
+- **The SPARQL and Cypher queries were not tuned.** The slow figures for
+  "forskrifter on one law" measure those query texts, not the best either
+  engine can do. No indexes were added to AGE beyond what the loader creates.
+- **AGE's first timed run of the first query took 60 minutes** and the next six
+  under a second (raw timings in the file). The median hides that.
+- **The images are pinned by tag, not by digest.** On the machine that ran it
+  the tags resolved to `postgres@sha256:2c8b5bd9…a49` and
+  `apache/age@sha256:92a5d223…0a8`, read after the run; the results file does
+  not record them.
+- An earlier results file (`dd346f6`) reported 85,711 resolved reference edges
+  where the current graph has 85,697. The difference of 14 is not explained
+  (issue #37).
 
 Oxigraph speaks the same **RDF/SPARQL** stack as Digdir FDK and EUR-Lex, so
 Lag 1 joins cleanly to national and European linked-data consumers.
