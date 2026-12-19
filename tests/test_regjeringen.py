@@ -184,6 +184,23 @@ def test_the_tracker_puts_the_status_on_the_request_by_session_and_number(tmp_pa
     assert found["by_ministry"] == [{"ministry": "Digitaliseringsdepartementet", "requests": 3, "no_status": 1,
                                      "reporting_continues": 1, "wording_differs": 1}]
     assert view["summary"]["requests_with_follow_up_status"] == 1 and "control committee" in view["follow_up_note"]
+    assert found["wording_differs_but_reviewed_as_the_same_request"] == []
+    # a reviewer has read the entry under number 82 as the same request in other words: it gets its status back
+    entry = swapped["follow_up"][0]["id"]
+    review = {entry: {"follow_up": entry, "finding": "same_request_reworded", "reviewed_on": "2026-12-19", "reviewed_by": "a test"}}
+    again = tracker([], [dict(d, follow_up=None) for d in decisions], LawNames([]), follow_up=records.values(), reviewed=review)
+    back = {(r["session"], r["number"]): r for r in again["requests"]}[("2025-2026", 82)]
+    assert back["follow_up_status"] == "ministry_ends_reporting"
+    assert back["follow_up"][0]["wording"] == "differs" and back["follow_up"][0]["wording_reviewed"]["reviewed_by"] == "a test"
+    assert again["follow_up_report"]["wording_differs"] == []
+    assert again["follow_up_report"]["wording_differs_but_reviewed_as_the_same_request"] == [entry]
+
+
+def test_the_reviewed_list_names_report_records_and_who_read_them():
+    from ogl_ontology.storting import reviewed_wording
+    listed = reviewed_wording()
+    assert set(listed) == {"regjeringen:follow_up:2026-2027:15:2025-2026:58", "regjeringen:follow_up:2026-2027:15:2025-2026:437"}
+    assert all(item["reviewed_on"] and item["reviewed_by"] and item["note"] for item in listed.values())
 
 
 def test_a_request_worded_the_same_in_both_sources_keeps_the_ministrys_status(tmp_path):

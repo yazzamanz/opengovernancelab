@@ -47,7 +47,7 @@ include = ["law_graph_agent*", "public_services*", "ssb_pxweb*", "dfo_statsregns
 [tool.setuptools.package-data]
 law_graph_agent = ["schema.yaml", "shapes/*.ttl"]
 public_services = ["reference/*.json", "reference/*.ttl"]
-ogl_ontology = ["groups/data/*.csv", "budget/data/*.csv"]
+ogl_ontology = ["groups/data/*.csv", "budget/data/*.csv", "storting/data/*.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["core/agents/law_graph_agent/tests", "tests"]

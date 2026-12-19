@@ -136,7 +136,6 @@ def main() -> int:
         kommuner.append({"code": profile["region_code"], "name": profile["region_name"],
                          "region_id": profile["region_id"], "groups": groups})
 
-    manifest = json.loads((args.regulations / "manifest.json").read_text("utf-8"))
     data = {
         "built_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "registered_year": profiles[0]["registered_year"],
@@ -155,9 +154,9 @@ def main() -> int:
             # When Lovdata last changed each pack. The regulations pack's date comes from the export's manifest;
             # an export made before the manifest had it gives null, and the page then says the date is unknown.
             "laws_pack_date": pack_date(args.laws_pack),
-            "regulations_pack_date": manifest.get("regulations_pack_date"),
-            "regulations_pack_sha256": manifest.get("regulations_pack_sha256"),
-            "regulations_licence": manifest.get("license"),
+            "regulations_pack_date": export_manifest.get("regulations_pack_date"),
+            "regulations_pack_sha256": export_manifest.get("regulations_pack_sha256"),
+            "regulations_licence": export_manifest.get("license"),
             "profiles_sha256": _sha(args.profiles),
             "group_links_sha256": _sha(args.group_links),
             "service_links_sha256": _sha(args.service_links),

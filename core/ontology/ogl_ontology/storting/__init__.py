@@ -205,8 +205,23 @@ def wording(request_text: str, text_in_report: str | None) -> dict[str, Any]:
     return {"wording": "close" if share >= CLOSE_WORDING else "differs", "share_the_same": share}
 
 
-def _follow_up(requests: list[dict[str, Any]], records: Iterable[Mapping[str, Any]]) -> dict[str, Any]:
-    """Put the report's records on the requests, by session and number, and count what that gives."""
+def reviewed_wording() -> dict[str, dict[str, Any]]:
+    """Entries of the report read by a reviewer and found to be the same request in other words, by record id."""
+    import json
+    from pathlib import Path
+
+    listed = json.loads((Path(__file__).parent / "data" / "reviewed_wording.json").read_text(encoding="utf-8"))["reviewed"]
+    return {item["follow_up"]: item for item in listed if item["finding"] == "same_request_reworded"}
+
+
+def _follow_up(requests: list[dict[str, Any]], records: Iterable[Mapping[str, Any]],
+               reviewed: Mapping[str, Mapping[str, Any]] | None = None) -> dict[str, Any]:
+    """Put the report's records on the requests, by session and number, and count what that gives.
+
+    ``reviewed`` names entries whose wording differs but which a reviewer has read as the same request. Such an
+    entry keeps ``wording: differs`` and says who reviewed it, and the request gets the ministry's status.
+    """
+    reviewed = reviewed_wording() if reviewed is None else reviewed
     records = list(records)
     sessions_read = {r["session"] for r in requests}
     by_key: dict[tuple[str, int], list[Mapping[str, Any]]] = defaultdict(list)
@@ -219,7 +234,7 @@ def _follow_up(requests: list[dict[str, Any]], records: Iterable[Mapping[str, An
     by_session: dict[str, Counter[str]] = defaultdict(Counter)
     by_ministry: dict[str, Counter[str]] = defaultdict(Counter)
     checks: Counter[str] = Counter()
-    differs, joined = [], set()
+    differs, joined, reviewed_used = [], set(), []
     for request in requests:
         found = by_key.get((request["session"], request["number"]), [])
         last = max((r["report_session"] for r in found), default=None)
@@ -230,7 +245,11 @@ def _follow_up(requests: list[dict[str, Any]], records: Iterable[Mapping[str, An
             check = wording(request["text"], record["request_text_in_report"]) if record["point"] is None else \
                 {"wording": "one_point_of_the_request", "share_the_same": None}
             checks[check["wording"]] += 1
-            if check["wording"] == "differs":
+            review = reviewed.get(record["id"]) if check["wording"] == "differs" else None
+            if review:
+                check = {**check, "wording_reviewed": {k: review[k] for k in ("finding", "reviewed_on", "reviewed_by")}}
+                reviewed_used.append(record["id"])
+            elif check["wording"] == "differs":
                 differs.append({"request": request["id"], "number": request["number"], "session": request["session"],
                                 "follow_up": record["id"], "share_the_same": check["share_the_same"]})
             entries.append({"id": record["id"], "report": record["report"], "ministry": record["ministry"],
@@ -238,7 +257,7 @@ def _follow_up(requests: list[dict[str, Any]], records: Iterable[Mapping[str, An
                             "reporting_ends": record["reporting_ends"], "status_as_written": record["status_as_written"],
                             **check, "follow_up_text": record["follow_up_text"],
                             "source_url": (record.get("provenance") or {}).get("source_url")})
-        if any(e["wording"] == "differs" for e in entries):
+        if any(e["wording"] == "differs" and "wording_reviewed" not in e for e in entries):
             status = "wording_differs"  # the report may have another request under this number: no status is given
         elif any(e["reporting_ends"] is False for e in entries):
             status = "reporting_continues"
@@ -266,6 +285,7 @@ def _follow_up(requests: list[dict[str, Any]], records: Iterable[Mapping[str, An
         "by_ministry": [{"ministry": k, "requests": sum(v.values()), **dict(sorted(v.items()))}
                         for k, v in sorted(by_ministry.items(), key=lambda kv: (-kv[1]["reporting_continues"], kv[0]))],
         "wording": dict(sorted(checks.items())), "wording_differs": differs,
+        "wording_differs_but_reviewed_as_the_same_request": sorted(reviewed_used),
         "report_rows": len(in_table),
         "report_rows_for_sessions_not_read": sum(r["session"] not in sessions_read for r in in_table),
         "report_rows_without_a_request": sorted(r["id"] for r in in_table
@@ -277,10 +297,12 @@ def _follow_up(requests: list[dict[str, Any]], records: Iterable[Mapping[str, An
 def tracker(cases: Iterable[Mapping[str, Any]], decisions: Iterable[Mapping[str, Any]], names: LawNames, *,
             sections: Callable[[str, str], list[str]] | None = None,
             budget_lines: Iterable[Mapping[str, Any]] | None = None, year: str | None = None,
-            follow_up: Iterable[Mapping[str, Any]] | None = None) -> dict[str, Any]:
+            follow_up: Iterable[Mapping[str, Any]] | None = None,
+            reviewed: Mapping[str, Mapping[str, Any]] | None = None) -> dict[str, Any]:
     """Requests to the government and law cases with the laws they name, grouped by law, and the budget check.
 
     ``follow_up`` is the records of the ``regjeringen`` connector. Without it every request has ``follow_up`` null.
+    ``reviewed`` replaces the list in ``data/reviewed_wording.json``; ``{}`` turns it off.
     """
     decisions = list(decisions)
     case_by_id: dict[str, dict[str, Any]] = {}
@@ -322,7 +344,7 @@ def tracker(cases: Iterable[Mapping[str, Any]], decisions: Iterable[Mapping[str,
                           "document_group": case["document_group"], "law_mentions": mentions,
                           "source_page": (case.get("provenance") or {}).get("source_page")})
         note(mentions, "law_cases", case["id"])
-    report = _follow_up(requests, follow_up) if follow_up is not None else None
+    report = _follow_up(requests, follow_up, reviewed) if follow_up is not None else None
     view = {"type": "storting_tracker", "case_rows": case_rows, "cases": len(cases),
             "cases_in_more_than_one_session": sum(len(c["sessions"]) > 1 for c in cases), "sessions": sorted({d["session"] for d in decisions} | {s for c in cases for s in c["sessions"]}),
             "requests": requests, "law_cases": law_cases,
