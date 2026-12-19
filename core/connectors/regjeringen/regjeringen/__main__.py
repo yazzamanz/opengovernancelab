@@ -11,6 +11,14 @@ session before, and older requests the ministries still report on). Writes
 Reads the list of all ministry consultations since 2009, which regjeringen.no offers as one CSV file, in one
 request. Writes ``consultations.jsonl``, ``consultations_summary.json`` and ``consultations.manifest.json``.
 
+    python -m regjeringen consultation-pages --index DIR/consultations.jsonl --cache CACHE_DIR --year 2025 \\
+        --out data/derived/regjeringen
+
+Reads the page of each consultation in the index, and its list of responses, one request at a time with a
+pause. Pages are cached in ``CACHE_DIR``, so a rerun asks for nothing twice. The cache holds the pages as the
+site served them, names included: keep it outside the repository. Writes ``consultation_pages.jsonl`` and
+``consultation_pages.manifest.json``, which hold no name of a sender and no text of a response.
+
 Exit codes: 0 all hard checks pass; 1 a hard check failed (files are still
 written, with ``ok: false``); 2 the source could not be read (nothing is written).
 """
@@ -22,11 +30,13 @@ import hashlib
 import json
 import sys
 import time
+import urllib.error
+import urllib.request
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import __version__, consultations, report
+from . import __version__, consultations, pages, report
 
 STAMP_FORMAT = "%Y-%m-%dT%H:%M:%SZ"
 LICENCE = {
@@ -198,7 +208,11 @@ def run_consultations(out: Path, get: report.Get = report.http_get, retrieved_at
     (out / "consultations_summary.json").write_bytes(summary_out)
     manifest = {
         "connector": "regjeringen", "connector_version": __version__, "retrieved_at": retrieved_at,
-        "source": {"url": consultations.URL, "sha256": checksum, "bytes": len(body), "requests": 1},
+        "source": {"url": consultations.URL, "sha256": checksum, "bytes": len(body), "requests": 1,
+                   # The site serves the rows in another order on each fetch, so the checksum of the file changes
+                   # while the rows are the same. This one is over the rows sorted, and tells whether they changed.
+                   "rows_sorted_sha256": hashlib.sha256("\n".join(sorted(
+                       ";".join(row) for row in consultations.rows(body))).encode()).hexdigest()},
         "consultations": len(records), "problems": problems,
         "by_status_as_written": dict(sorted(Counter(r["status_as_written"] for r in records).items())),
         "not_finished_and_sent_three_or_more_years_ago": {"consultations": sum(open_old.values()),
@@ -221,6 +235,140 @@ def run_consultations(out: Path, get: report.Get = report.http_get, retrieved_at
     return manifest
 
 
+PAGE_PAUSE_SECONDS = 3.0
+BACK_OFF_LIMIT = 5
+NOT_KEPT = ("No name of a sender, no address of a response and no text of a response is kept. Only the number of "
+            "responses in each of the source's own sender categories. The bodies invited to answer are counted, not listed.")
+
+
+def http_page(address: str, timeout: float = 60.0) -> tuple[int, str, str | None]:
+    """(status, page, Retry-After) for one address. A status the site answers with is returned, not raised."""
+    request = urllib.request.Request(address, headers={"User-Agent": f"opengovernancelab-regjeringen/{__version__}"})
+    try:
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            return response.status, response.read().decode("utf-8", "replace"), None
+    except urllib.error.HTTPError as error:
+        return error.code, error.read().decode("utf-8", "replace"), error.headers.get("Retry-After")
+    except (urllib.error.URLError, TimeoutError, ConnectionError) as error:
+        raise report.SourceError(f"{address} could not be fetched: {type(error).__name__}: {error}") from error
+
+
+class PageFetcher:
+    """One request at a time, with a pause, a cache, back-off when the site says 429, and a stop at a challenge."""
+
+    def __init__(self, cache: Path, pause: float = PAGE_PAUSE_SECONDS, http=http_page, sleep=time.sleep):
+        self.cache, self.pause, self.http, self.sleep = cache, pause, http, sleep
+        self.requested: list[str] = []
+        self.from_cache = self.back_offs = 0
+        cache.mkdir(parents=True, exist_ok=True)
+
+    def get(self, address: str) -> str | None:
+        pages.allowed(address)  # refuses any address but a consultation page and its list of responses
+        stored = self.cache / (hashlib.sha256(address.encode()).hexdigest() + ".html")
+        if stored.exists():
+            self.from_cache += 1
+            return stored.read_text("utf-8")
+        for attempt in range(BACK_OFF_LIMIT + 1):
+            if self.requested:
+                self.sleep(self.pause)
+            self.requested.append(address)
+            status, markup, retry_after = self.http(address)
+            if status == 429:
+                self.back_offs += 1
+                wait = float(retry_after) if (retry_after or "").isdigit() else self.pause * 2 ** (attempt + 2)
+                self.sleep(min(wait, 600.0))
+                continue
+            if pages.is_challenge(markup) or status in (403, 503):
+                raise pages.Challenge(f"{address} answered {status} with a page that is not the document")
+            if status == 404:
+                return None
+            if status != 200:
+                raise report.SourceError(f"{address} answered {status}")
+            stored.write_text(markup, "utf-8")
+            return markup
+        raise report.SourceError(f"{address} kept answering 429 after {BACK_OFF_LIMIT} waits")
+
+
+def run_pages(out: Path, index: Path, cache: Path, year: int | None = None, limit: int | None = None,
+              page_ids: list[str] | None = None, fetcher: PageFetcher | None = None, retrieved_at: str | None = None) -> dict:
+    retrieved_at = retrieved_at or datetime.now(timezone.utc).strftime(STAMP_FORMAT)
+    fetcher = fetcher or PageFetcher(cache)
+    with index.open(encoding="utf-8") as handle:
+        listed = [json.loads(line) for line in handle if line.strip()]
+    chosen = [r for r in listed if (year is None or r["year_sent"] == year) and (not page_ids or r["page_id"] in page_ids)]
+    chosen.sort(key=lambda r: (r["sent"] or "", r["page_id"]), reverse=True)
+    chosen = chosen[:limit] if limit else chosen
+    records, unknown, gone, mismatched = [], [], [], []
+    stopped = None
+    for item in chosen:
+        try:
+            markup = fetcher.get(item["url"])
+            if markup is None:
+                gone.append(item["id"])
+                continue
+            read = pages.read_page(markup)
+            if read is None:
+                unknown.append(item["id"])  # a layout the reader does not know: listed, and nothing is read from it
+                continue
+            counts = None
+            if read["has_a_list_of_responses"]:
+                lists = []
+                for number in range(1, pages.MAX_PAGES + 1):
+                    part = pages.read_list(fetcher.get(pages.list_address(item["url"], number)) or "")
+                    if part is None:
+                        break
+                    lists.append(part)
+                    total = lists[0]["stated_total"]
+                    if not part["categories"] or total is None or sum(len(p["categories"]) for p in lists) >= total:
+                        break
+                counts = pages.count_responses(lists) if lists else None
+                if counts and counts["counted_equals_stated"] is False:
+                    mismatched.append(item["id"])
+        except pages.Challenge as error:
+            stopped = str(error)
+            break
+        records.append({"type": "consultation_page", "id": item["id"], "page_id": item["page_id"], "url": item["url"],
+                        **read, "responses": counts,
+                        "provenance": {"source": "regjeringen", "source_url": item["url"], "licence": LICENCE["claimed"],
+                                       "attribution": LICENCE["attribution"], "retrieved_at": retrieved_at}})
+    failures = []
+    if stopped:
+        failures.append("stopped_at_a_challenge_page")
+    if unknown:
+        failures.append("page_layout_not_known")
+    if len({r["id"] for r in records}) != len(records):
+        failures.append("duplicate_ids")
+    by_category: Counter[str] = Counter()
+    for record in records:
+        by_category.update((record["responses"] or {}).get("responses_by_sender_category", {}))
+    out.mkdir(parents=True, exist_ok=True)
+    body = "".join(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n" for r in records).encode()
+    (out / "consultation_pages.jsonl").write_bytes(body)
+    manifest = {
+        "connector": "regjeringen", "connector_version": __version__, "retrieved_at": retrieved_at,
+        "index": {"file": index.name, "consultations": len(listed)},
+        "chosen": {"year_sent": year, "limit": limit, "page_ids": page_ids, "consultations": len(chosen)},
+        "pages_read": len(records), "pages_gone": gone, "pages_with_a_layout_not_known": unknown, "stopped": stopped,
+        "requests": len(fetcher.requested), "answers_from_cache": fetcher.from_cache, "back_offs_on_429": fetcher.back_offs,
+        "pause_seconds": fetcher.pause, "addresses_requested": fetcher.requested,
+        "address_rule": "Only a consultation page and its list of responses (?showSvar=true, with &page=N) are requested.",
+        "with_a_case_reference": sum(r["ministry_case"] is not None for r in records),
+        "with_result_links": sum(bool(r["result_links"]) for r in records),
+        "result_links": sum(len(r["result_links"]) for r in records),
+        "with_a_list_of_responses": sum(r["has_a_list_of_responses"] for r in records),
+        "responses_counted": sum((r["responses"] or {}).get("responses_counted", 0) for r in records),
+        "responses_by_sender_category": dict(sorted(by_category.items())),
+        "pages_where_counted_differs_from_stated": mismatched,
+        "sender_categories_are": "the source's own words. A category is a count of responses, not of organisations, "
+                                 "and the list of responses is not claimed to be complete.",
+        "not_kept": NOT_KEPT, "licence": LICENCE,
+        "outputs": {"consultation_pages.jsonl": {"sha256": hashlib.sha256(body).hexdigest(), "bytes": len(body)}},
+        "failures": failures, "ok": not failures,
+    }
+    (out / "consultation_pages.manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2, sort_keys=True) + "\n")
+    return manifest
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="regjeringen", description=__doc__.split("\n\n")[0])
     commands = parser.add_subparsers(dest="command", required=True)
@@ -233,9 +381,19 @@ def main(argv: list[str] | None = None) -> int:
     two = commands.add_parser("consultations", help="the list of all ministry consultations since 2009")
     two.add_argument("--out", type=Path, required=True)
     two.add_argument("--retrieved-at")
+    three = commands.add_parser("consultation-pages", help="the pages of consultations in the index: references, links, response counts")
+    three.add_argument("--index", type=Path, required=True, help="consultations.jsonl from the consultations command")
+    three.add_argument("--cache", type=Path, required=True, help="a folder outside the repository for the fetched pages")
+    three.add_argument("--out", type=Path, required=True)
+    three.add_argument("--year", type=int, help="only consultations sent in this year")
+    three.add_argument("--limit", type=int, help="only the newest N of those chosen")
+    three.add_argument("--page-id", action="append", help="only this page id; can be given more than once")
+    three.add_argument("--retrieved-at")
     args = parser.parse_args(argv)
     try:
-        if args.command == "consultations":
+        if args.command == "consultation-pages":
+            manifest = run_pages(args.out, args.index, args.cache, args.year, args.limit, args.page_id, retrieved_at=args.retrieved_at)
+        elif args.command == "consultations":
             manifest = run_consultations(args.out, retrieved_at=args.retrieved_at)
         else:
             manifest = run(args.out, args.session, args.url, args.name, retrieved_at=args.retrieved_at)
@@ -244,7 +402,7 @@ def main(argv: list[str] | None = None) -> int:
     except (report.SourceError, OSError) as error:
         print(f"error: {error}", file=sys.stderr)
         return 2
-    print(json.dumps({k: v for k, v in manifest.items() if k not in ("licence", "chapters", "notes")}, ensure_ascii=False, indent=2))
+    print(json.dumps({k: v for k, v in manifest.items() if k not in ("licence", "chapters", "notes", "addresses_requested")}, ensure_ascii=False, indent=2))
     return 0 if manifest["ok"] else 1
 
 

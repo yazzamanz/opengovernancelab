@@ -45,6 +45,14 @@ def _run(tmp_path, body=FILE, at="2026-12-19T00:00:00Z"):
     return manifest, records, asked
 
 
+def test_the_same_rows_in_another_order_give_another_file_checksum_and_the_same_rows_checksum(tmp_path):
+    shuffled = ("\ufeff" + "\r\n".join([HEAD, *reversed(ROWS)]) + "\r\n").encode("utf-8")
+    first, second = _run(tmp_path / "a")[0]["source"], _run(tmp_path / "b", shuffled)[0]["source"]
+    assert first["sha256"] != second["sha256"] and first["rows_sorted_sha256"] == second["rows_sorted_sha256"]
+    changed = FILE.replace(b"Seks uker", b"Sju uker")
+    assert _run(tmp_path / "c", changed)[0]["source"]["rows_sorted_sha256"] != first["rows_sorted_sha256"]
+
+
 def test_the_whole_index_is_one_request_to_an_address_without_parameters(tmp_path):
     manifest, _, asked = _run(tmp_path)
     assert asked == [consultations.URL] and "?" not in consultations.URL and manifest["source"]["requests"] == 1

@@ -50,11 +50,40 @@ Four things in the file are not what they look like:
 - **The status is the source's own label, kept by hand** (`status_as_written`). 462 consultations sent three or more years ago are not marked finished.
 - **22 rows have a deadline before the date sent, and one has both on the same day.** They get no length and no mark, and are counted.
 
+The site serves the rows in a different order on every fetch, so the file's checksum changes while the rows are the same. The manifest also has `rows_sorted_sha256`, a checksum over the sorted rows, which changes only when a row does.
+
 On 19 December 2026: 5,083 consultations from 16 ministries. Of the 5,060 with a usable deadline, the median is 78 days; 696 (13.8 %) are under six weeks and 2,654 (52.5 %) under twelve weeks. `consultations_summary.json` has the same per year, per ministry, and per ministry and year.
 
 **`under_six_weeks` and `under_twelve_weeks` are deadline lengths, not findings.** The rules allow a shorter deadline for some matters, EEA matters among them, and the file does not say which matters those are.
 
 Not covered: consultations by directorates and other agencies, consultations before 2009, and matters that were never sent on consultation.
+
+## Consultation pages (issue #75)
+
+```bash
+python -m regjeringen consultation-pages --index data/derived/regjeringen/consultations.jsonl \
+    --cache ~/ogl-cache/regjeringen --year 2025 --out data/derived/regjeringen
+```
+
+For each consultation in the index it reads the consultation's page and its list of responses, and writes `consultation_pages.jsonl` and `consultation_pages.manifest.json`.
+
+**What is asked for, and how.** Two shapes of address and no others: the page (`…/id3048094/`) and its list of responses (`…/id3048094/?showSvar=true`, and `&page=2` and on when the list is longer than 100). The reader refuses any other address before it is sent: the site's robots.txt disallows the address of a single response and the filter parameters. One request at a time with three seconds between; every page is cached, so a rerun asks for nothing twice; when the site answers 429 the reader waits and tries again; a page that asks the client to prove it is a browser stops the run and is never read as a consultation. The manifest lists every address requested.
+
+**The cache holds the pages as the site served them, names included. Keep it outside the repository.**
+
+What a record holds:
+
+- **The ministry's case reference**, kept together with the ministry (`ministry_case`). The number is unique inside one ministry only, so it is never used alone.
+- **`result_links`**: what the ministry links to under "Høringsresultat" on the page: the regulation, law or proposition that came of the consultation, when the ministry has put it there.
+- **`paper_links`**: the consultation letter and paper.
+- **`invited_lines`**: how many bodies were invited to answer. A count, not a list.
+- **`responses`**: how many responses the list holds in each sender category, in the source's own words ("Kommune", "Privatperson", "Bruker- og interesseorganisasjon", …), and the total the page states.
+
+**What is not kept.** No name of a sender, no address of a response and no text of a response, in any record, manifest or log. A category is a count of responses, not of organisations, and the list of responses is not claimed to be complete.
+
+A page whose layout the reader does not know is listed in the manifest and nothing is read from it; that fails the run.
+
+On 19 December 2026, the 277 consultations sent in 2025: all 277 pages read in 894 requests (277 pages and 617 list pages), no wait asked for by the site, no unknown layout. 276 have a case reference. 272 have a list of responses, with 42,194 responses in all, and the number counted equals the number the page states on every one. 31,161 of the responses are from private persons, 19,749 of them to a single consultation. 80 pages have result links, 102 in all: 40 to a proposition, 31 to a law or regulation on lovdata.no, and 31 to other pages and documents.
 
 It links nothing. The join to Stortinget's requests is in [`ogl_ontology.storting`](../../ontology/README.md).
 
