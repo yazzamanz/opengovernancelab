@@ -202,7 +202,8 @@ def kommune_profiles(
                     "registered": now,
                     "projected": projected,
                     "change_pct": {m: _change(now, main.get(m)) for m in milestones if m in main},
-                    "service_areas": sorted(areas.get(group.id, []), key=lambda a: a["service_area"]),
+                    # a fresh dict per kommune: later steps add kommune-specific figures to it
+                    "service_areas": [dict(a) for a in sorted(areas.get(group.id, []), key=lambda a: a["service_area"])],
                 }
             )
         total = sum(v for v in registered["years"][year] if v is not None) if registered else None
