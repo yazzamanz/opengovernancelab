@@ -79,3 +79,11 @@ def cells(dataset: Mapping[str, Any]) -> Iterator[tuple[tuple[str, ...], Any]]:
             if position[d] < len(axes[d]):
                 break
             position[d] = 0
+
+
+def statuses(dataset: Mapping[str, Any]) -> dict[int, str]:
+    """SSB's marks for cells without a figure (``.`` not possible, ``..`` not available, ``:`` withheld), by cell position."""
+    status = dataset.get("status") or {}
+    if isinstance(status, list):
+        return {i: mark for i, mark in enumerate(status) if mark}
+    return {int(i): mark for i, mark in status.items()}

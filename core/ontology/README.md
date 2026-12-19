@@ -66,10 +66,13 @@ python core/ontology/lab/run_chain.py OUT/service_law_links_asserted.jsonl REG O
 - **`GJELDER_GRUPPE` links** come from `groups/data/service_areas.csv`: service area, group, the section that sets up the service and the section that states the age. They are curated by the Claude track and carry `link_class: curated`, `review_status: unreviewed`. A link whose `basis` is `not_age_limited` says the law sets no age and the group is a planning choice.
 - **Kommune profiles** count each group in the registered population and in the projection for 2030, 2040 and 2050 (main, low and high national growth), from the `ssb_pxweb` connector's records.
 
-A count is the number of residents in the age band. It is not the number of people who use the service; actual users (KOSTRA) are not in yet.
+A count is the number of residents in the age band. It is not the number of people who use the service.
+
+**Actual users (issue #43).** `groups/data/service_area_measures.csv` names the cells of four SSB KOSTRA tables that count users: children in barnehage, pupils, children with barnevern measures, and users of three groups of care services aged 67+ and 80+. `ogl_ontology.groups.users.add_users` puts SSB's count, users per 100 residents in the group, and an estimate for 2030, 2040 and 2050 on each profile. The estimate is today's rate times the projected residents; it is this project's arithmetic, marked `is_ssb_figure: false`. There is no kommune table of users for skolefritidsordning, helsestasjon or vidaregåande opplæring, so those have no measure.
 
 ```bash
 python -m ssb_pxweb population --out /tmp/ssb                 # live, about 14 MB
+python -m ssb_pxweb service-users --out /tmp/ssb              # live, about 5 MB
 python core/ontology/lab/run_kommune_groups.py --population /tmp/ssb/ssb_population_by_age.jsonl \
-    --laws-pack gjeldende-lover.tar.bz2 --out /tmp/ssb --show 0301
+    --users /tmp/ssb/ssb_service_users.jsonl --laws-pack gjeldende-lover.tar.bz2 --out /tmp/ssb --show 0301
 ```

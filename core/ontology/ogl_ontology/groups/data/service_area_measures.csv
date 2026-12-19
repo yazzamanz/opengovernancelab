@@ -1,0 +1,11 @@
+id,service_area,group_id,label_nb,table,contents_code,selection
+measure:barnehage:barn,service_area:barnehage,group:age:1-5,Barn 1–5 år i barnehage,14522,KOSbhgbarn0000,KOKalder0000=F001-005;KOKeierforhold0000=0;KOKoppholdstid0000=0000
+measure:grunnskole:elever,service_area:grunnskole,group:age:6-15,Elever i kommunale og private grunnskoler,11980,KOSelev0000,KOKeierfh0000=KP;KOKtrinn0000=0
+measure:barnevern:tiltak-i-aaret,service_area:barnevern,group:age:0-17,Barn 0–17 år med barnevernstiltak i løpet av året,12275,KOSbvbarntiltaka0000,KOKalder0000=F000-017;KOKbvfunksjon0000=0
+measure:barnevern:tiltak-31-12,service_area:barnevern,group:age:0-17,Barn 0–17 år med barnevernstiltak per 31.12.,12275,KOSbvbarntiltak30001,KOKalder0000=F000-017;KOKbvfunksjon0000=0
+measure:omsorg:heimeteneste-67,service_area:omsorgstjenester,group:age:67+,Brukere av heimeteneste 67 år og over,12003,KOSomsorgantbruk0000,KOKalder0000=F067-079|F080-120;KOKTenesteGrp0000=A
+measure:omsorg:institusjon-67,service_area:omsorgstjenester,group:age:67+,Brukere av institusjonstenester 67 år og over,12003,KOSomsorgantbruk0000,KOKalder0000=F067-079|F080-120;KOKTenesteGrp0000=B
+measure:omsorg:aktivisering-67,service_area:omsorgstjenester,group:age:67+,Brukere av aktiviserings- og servicetenester 67 år og over,12003,KOSomsorgantbruk0000,KOKalder0000=F067-079|F080-120;KOKTenesteGrp0000=C
+measure:omsorg:heimeteneste-80,service_area:omsorgstjenester,group:age:80+,Brukere av heimeteneste 80 år og over,12003,KOSomsorgantbruk0000,KOKalder0000=F080-120;KOKTenesteGrp0000=A
+measure:omsorg:institusjon-80,service_area:omsorgstjenester,group:age:80+,Brukere av institusjonstenester 80 år og over,12003,KOSomsorgantbruk0000,KOKalder0000=F080-120;KOKTenesteGrp0000=B
+measure:omsorg:aktivisering-80,service_area:omsorgstjenester,group:age:80+,Brukere av aktiviserings- og servicetenester 80 år og over,12003,KOSomsorgantbruk0000,KOKalder0000=F080-120;KOKTenesteGrp0000=C

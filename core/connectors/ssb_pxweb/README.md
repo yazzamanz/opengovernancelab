@@ -12,7 +12,9 @@ Package `ssb_pxweb` (issue #41). It reads three things from Statistisk sentralby
 python -m ssb_pxweb population --out data/derived/ssb --date 2026-01-01
 ```
 
-It writes `ssb_population_by_age.jsonl` (one record per kommune and series, about 14 MB, not committed) and `ssb_population.manifest.json` (counts, table dates, checksum, licence, `ok`).
+`python -m ssb_pxweb service-users --out data/derived/ssb` reads the users of municipal services from four KOSTRA tables for the latest year (14522 barnehage, 11980 grunnskole, 12275 barnevern, 12003 omsorgstjenester) and writes `ssb_service_users.jsonl` and `ssb_service_users.manifest.json`. A cell SSB gives no figure for keeps SSB's mark and has no value. The manifest also records SSB's national figure for each cell.
+
+`population` writes `ssb_population_by_age.jsonl` (one record per kommune and series, about 14 MB, not committed) and `ssb_population.manifest.json` (counts, table dates, checksum, licence, `ok`).
 
 The run fails (`ok: false`, exit code 1) when a kommune from Klass is missing in either table, when a cell has no value, or when an id occurs twice. Exit code 2 means a source could not be read and nothing was written.
 

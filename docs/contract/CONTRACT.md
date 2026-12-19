@@ -3,10 +3,10 @@ title: Open Governance Lab shared data contract
 type: contract
 date: "2026-12-18"
 status: proposed
-source: "Issue #3 draft v0.1, reconciled on 18 Dec 2026 with main law_graph_agent and merged PR #21; sections 1-4 brought in line with main ea946c3 (PRs #32, #34, #35) in PR #38; SSB population, user groups and `GJELDER_GRUPPE` added for issue #41"
+source: "Issue #3 draft v0.1, reconciled on 18 Dec 2026 with main law_graph_agent and merged PR #21; sections 1-4 brought in line with main ea946c3 (PRs #32, #34, #35) in PR #38; SSB population, user groups and `GJELDER_GRUPPE` added for issue #41; KOSTRA service users for issue #43"
 related:
-  issues: [3, 41]
-  prs: [21, 22, 26, 32, 34, 35, 38, 42]
+  issues: [3, 41, 43]
+  prs: [21, 22, 26, 32, 34, 35, 38, 42, 44]
 sources:
   - id: issue-3
     url: https://github.com/yazzamanz/opengovernancelab/issues/3
@@ -103,14 +103,14 @@ Checked on 18 December 2026 against:
 | --- | --- | --- |
 | `core/agents/law_graph_agent/` | Builder track on main. Schema 1.3.0. Statutes and regulations, SHACL shapes (`shapes/law_graph.shacl.ttl`), `export_regulations.py`, and the store benchmark scripts under `benchmarks/`. No corpus benchmark results are committed (issue #37). | Emitted |
 | `core/connectors/public_services/` | Sources `fdk.py` and `ptv.py` inside one package. Not `core/connectors/fdk_services/`. | On main (merged PR #21) |
-| `core/connectors/ssb_pxweb/` | Package `ssb_pxweb`: population by kommune and one-year age from SSB tables 07459 (registered) and 14746 (projected), and the kommune list from Klass 131. It is not a table catalogue (issue #15) and not a region history (issue #5). | Added for issue #41 |
+| `core/connectors/ssb_pxweb/` | Package `ssb_pxweb`: population by kommune and one-year age from SSB tables 07459 (registered) and 14746 (projected), and the kommune list from Klass 131. For issue #43 it also reads the users of municipal services from four KOSTRA tables (14522, 11980, 12275, 12003), latest year. It is not a table catalogue (issue #15) and not a region history (issue #5). | Added for issue #41 |
 | `core/connectors/altinn_resources/`, `dfo_statsregnskap/`, `ssb_klass/`, `stortinget/` | Not in the repository. | Provisional |
 | `core/ontology/` | Package `ogl_ontology` at `core/ontology/ogl_ontology/`: `ids` (id builders and the legal-reference resolver) and `links` (asserted service-to-law links, and the shared-basis join) and `groups` (user groups, `GJELDER_GRUPPE` links, kommune profiles; issue #41). Lab scripts in `core/ontology/lab/`. No SHACL shapes for cross-layer links and no `levels.ttl` yet. Changes need review from both tracks. | On main (PRs #32, #35); join added by PR #38 |
 | `data/raw/<source>/<YYYY-MM-DD>/` | Not the path PR #21 uses. Raw downloads are not committed. | Provisional |
 | `data/derived/services/` | The connector writes `{prefix}_services.jsonl`, `{prefix}_legal_links.jsonl`, `{prefix}_services.ttl`, and `{prefix}_services.manifest.json`. The committed manifest is `fdk_services.manifest.json`. The generated JSONL and N-Triples are not in git. The lab scripts write `service_law_links_asserted.jsonl` and `service_regulation_context.jsonl` to a folder the caller names; neither is committed. | On main (merged PR #21) |
 | `data/manifests/<source>.json` | Not created. Checksums live in the derived-services manifest. | Draft path, unused |
 | `data/curated/` | Not in the repository. The curated user groups and service areas ship inside the package, at `core/ontology/ogl_ontology/groups/data/`. | Provisional |
-| `data/derived/ssb/` | `python -m ssb_pxweb population --out …` writes `ssb_population_by_age.jsonl` (about 14 MB, not committed) and `ssb_population.manifest.json`. The lab script writes `group_links.jsonl` and `kommune_user_groups.jsonl` to a folder the caller names. Nothing is committed yet. | Added for issue #41 |
+| `data/derived/ssb/` | `python -m ssb_pxweb population --out …` writes `ssb_population_by_age.jsonl` (about 14 MB, not committed) and `ssb_population.manifest.json`; `python -m ssb_pxweb service-users --out …` writes `ssb_service_users.jsonl` (about 5 MB, not committed) and `ssb_service_users.manifest.json`. The lab script writes `group_links.jsonl` and `kommune_user_groups.jsonl` to a folder the caller names. Nothing is committed yet. | Added for issue #41 |
 | `data/derived/<layer>/` for budget, KOSTRA | No connector emits these. | Provisional |
 | `docs/contract/` | This file. Issues stay on GitHub. | On main |
 | `docs/notes/project-knowledge-base.md` | Reference notes from PR #24. Not a second contract. | On main; not edited here |
@@ -141,6 +141,8 @@ Rows marked **emitted** were read from the code named in the source column. Rows
 | Organisation | **Emitted as a field on the service, not as its own node.** `competent_authority[].uri` is the source URI. `id` is the 9-digit orgnr when the URI matches `/organizations/(\d{9})$`, with `id_scheme: no-orgnr`. | PR #21 `fdk.py`, test fixture | `974760673`, `https://organization-catalogue.fellesdatakatalog.digdir.no/organizations/974760673` |
 | State budget line, KOSTRA concept, region | **Provisional. Builders on main; `region_id` is written on kommune profiles (issue #41), the others have no emitter.** `ogl_ontology.ids` has `budget_id` (`budget:state:{year}:{kapittel}[:{post}]`), `kostra_id` (`kostra:{funksjon\|art}:{code}`) and `region_id` (`region:{klass}:{code}@{valid_from}`, from issue #5). No connector writes these ids; `ogl_ontology.groups` composes the region id from the Klass code and validity date the SSB connector records. The budget and KOSTRA forms are a proposal awaiting the owner. | main `ogl_ontology.ids.builders` | `budget:state:2025:0571:60`, `kostra:funksjon:202`, `region:131:0301@2026-01-01` (Oslo as emitted; Klass began a new period at the 2026 name change) |
 | SSB population record | **Emitted for issue #41. Provisional form.** `ssb:table:{table}:{contents code}:{kommune code}`, one record per kommune and series. The table itself is `ssb:table:{table}`. | `ssb_pxweb.population` | `ssb:table:14746:Personer:0301` |
+| SSB table observation | **Emitted for issue #43. Provisional form.** `ssb:table:{table}:{contents code}:{variable=code;…}:{kommune code}`, with the variables in name order. One record per kommune and cell. | `ssb_pxweb.users.observation_id` | `ssb:table:11980:KOSelev0000:KOKeierfh0000=KP;KOKtrinn0000=0:0301` |
+| Measure | **Emitted for issue #43. Provisional form.** `measure:{service area slug}:{slug}`, written by hand in `service_area_measures.csv`. | `ogl_ontology.groups.users` | `measure:barnehage:barn` |
 | User group | **Emitted for issue #41. Provisional form.** `group:age:{from}-{to}`, `group:age:{from}+` with no upper limit, `group:age:{n}` for one year. Defined in `population_groups.csv`. | `ogl_ontology.groups` | `group:age:1-5`, `group:age:80+` |
 | Service area | **Emitted for issue #41. Provisional, until issue #9 defines municipal service types.** `service_area:{slug}`, written by hand in `service_areas.csv`, never derived from a title. | `ogl_ontology.groups` | `service_area:barnehage` |
 | Group link | **Emitted for issue #41.** `link:` plus the first 20 hex characters of sha256(`GJELDER_GRUPPE`, newline, service area id, newline, group id). | `ogl_ontology.groups.link_id` | `link:` + 20 hex digits |
@@ -241,6 +243,16 @@ A section id in `to` is looked up in the law graph by law and section number. It
 **`population_by_age`.** What `ssb_pxweb` emits: SSB's figures, unchanged. One record per kommune and series. Fields: `id`, `type`, `table`, `table_updated`, `contents_code`, `series` (`registered` or `projected`), `alternative` and `alternative_label` (null for registered; `MMMM`, `LLML`, `HHMH` by default), `region_klass`, `region_code`, `region_name`, `region_valid_from`, `age_codes`, `years` (year to a list of persons, one per age code), `provenance`. Age is age on 1 January. Klass starts a new period when a kommune changes name, so `region_valid_from` is the start of the current name.
 
 **`kommune_user_groups`.** One record per kommune, built by `ogl_ontology.groups` from the records above and the links. Fields: `id`, `type`, `region_id`, `region_code`, `region_name`, `registered_year`, `registered_total`, `counts_are` (`residents_in_age_band`), `sources`, and `groups`: `group_id`, `label`, `partition`, `registered`, `projected` (alternative to year to persons, for 2030, 2040 and 2050), `change_pct` (main alternative against registered; a large percentage on a small count, such as 3 residents, says little), `service_areas`. A count is the number of residents in the age band. It is not the number of people who use the service.
+
+**`table_observation`.** What `ssb_pxweb service-users` emits: one cell of a KOSTRA table for one kommune, unchanged. Fields: `id`, `type`, `table`, `table_updated`, `contents_code`, `contents_label`, `dimensions` (variable to value code), `dimension_labels`, `region_klass`, `region_code`, `region_name`, `region_valid_from`, `years` (the latest year to the figure, or null), `status` (year to SSB's mark when there is no figure: `.`, `..` or `:`), `provenance`.
+
+**Measures on a kommune profile (issue #43).** Each entry in a group's `service_areas` gets `measures`, one per curated measure for that service area and group: `measure_id`, `label`, `table`, `contents_code`, `cells` (the cells added together), `year`, `users`, `marks`, `residents_year`, `per_100_residents`, `estimate`.
+
+- **`users` is SSB's count.** It is null when SSB gives no figure for any cell the measure needs; `marks` then holds SSB's marks, and no rate or estimate is computed.
+- **`per_100_residents`** is users divided by the registered residents in the group. Users are from `year` (2025) and residents from 1 January of `residents_year` (2026). It can pass 100: 69 kommuner have more pupils than residents aged 6–15.
+- **`estimate` is not an SSB figure.** `method: constant_rate`, `is_ssb_figure: false`: today's rate times the projected residents in the main alternative. It assumes the share who use the service stays as it is.
+- **Measures are never added together.** The three care service groups overlap.
+- **The groups are not the only users.** In 2025, 100,332 of 213,658 users of home services were under 67. The measures count users in the group's age band only.
 
 **`service_legal_link`.** What the connector (PR #21) emits for legal links the catalogue states. `HAR_LOVHJEMMEL` records are derived from these:
 
