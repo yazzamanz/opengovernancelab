@@ -1,0 +1,161 @@
+[
+ {
+  "method": "a_explicit",
+  "coverage_all": "12/1610",
+  "coverage_sample": "0/40",
+  "p1_correct": "0/0",
+  "p1_correct_or_plausible": "0/0",
+  "p5_correct": "0/0",
+  "p5_correct_or_plausible": "0/0",
+  "services_with_correct_in_top5": "0/40",
+  "services_with_correct_or_plausible_in_top5": "0/40",
+  "top5_labels": {}
+ },
+ {
+  "method": "b_shared_section",
+  "coverage_all": "7/1610",
+  "coverage_sample": "7/40",
+  "p1_correct": "0/7",
+  "p1_correct_or_plausible": "3/7",
+  "p5_correct": "3/19",
+  "p5_correct_or_plausible": "6/19",
+  "services_with_correct_in_top5": "3/40",
+  "services_with_correct_or_plausible_in_top5": "3/40",
+  "top5_labels": {
+   "plausible": 3,
+   "wrong": 13,
+   "correct": 3
+  }
+ },
+ {
+  "method": "b_shared_law",
+  "coverage_all": "8/1610",
+  "coverage_sample": "8/40",
+  "p1_correct": "0/8",
+  "p1_correct_or_plausible": "1/8",
+  "p5_correct": "0/40",
+  "p5_correct_or_plausible": "1/40",
+  "services_with_correct_in_top5": "0/40",
+  "services_with_correct_or_plausible_in_top5": "1/40",
+  "top5_labels": {
+   "unjudged": 28,
+   "plausible": 1,
+   "wrong": 11
+  }
+ },
+ {
+  "method": "c1_bm25_title",
+  "coverage_all": "1513/1610",
+  "coverage_sample": "39/40",
+  "p1_correct": "3/39",
+  "p1_correct_or_plausible": "6/39",
+  "p5_correct": "6/192",
+  "p5_correct_or_plausible": "10/192",
+  "services_with_correct_in_top5": "5/40",
+  "services_with_correct_or_plausible_in_top5": "7/40",
+  "top5_labels": {
+   "wrong": 182,
+   "correct": 6,
+   "plausible": 4
+  }
+ },
+ {
+  "method": "c2_bm25_title_text",
+  "coverage_all": "1574/1610",
+  "coverage_sample": "40/40",
+  "p1_correct": "4/40",
+  "p1_correct_or_plausible": "8/40",
+  "p5_correct": "16/200",
+  "p5_correct_or_plausible": "26/200",
+  "services_with_correct_in_top5": "13/40",
+  "services_with_correct_or_plausible_in_top5": "21/40",
+  "top5_labels": {
+   "plausible": 10,
+   "wrong": 173,
+   "correct": 16,
+   "unknown": 1
+  }
+ },
+ {
+  "method": "d_filter_ministry",
+  "coverage_all": "1338/1610",
+  "coverage_sample": "37/40",
+  "p1_correct": "4/37",
+  "p1_correct_or_plausible": "11/37",
+  "p5_correct": "14/182",
+  "p5_correct_or_plausible": "30/182",
+  "services_with_correct_in_top5": "11/40",
+  "services_with_correct_or_plausible_in_top5": "19/40",
+  "top5_labels": {
+   "plausible": 16,
+   "correct": 14,
+   "wrong": 149,
+   "unknown": 3
+  }
+ },
+ {
+  "method": "d_rerank_authority",
+  "coverage_all": "1574/1610",
+  "coverage_sample": "40/40",
+  "p1_correct": "7/40",
+  "p1_correct_or_plausible": "13/40",
+  "p5_correct": "18/200",
+  "p5_correct_or_plausible": "34/200",
+  "services_with_correct_in_top5": "15/40",
+  "services_with_correct_or_plausible_in_top5": "22/40",
+  "top5_labels": {
+   "plausible": 16,
+   "correct": 18,
+   "wrong": 166
+  }
+ },
+ {
+  "method": "e_two_hop_law",
+  "coverage_all": "1313/1610",
+  "coverage_sample": "36/40",
+  "p1_correct": "3/36",
+  "p1_correct_or_plausible": "5/36",
+  "p5_correct": "7/155",
+  "p5_correct_or_plausible": "13/155",
+  "services_with_correct_in_top5": "7/40",
+  "services_with_correct_or_plausible_in_top5": "11/40",
+  "top5_labels": {
+   "wrong": 142,
+   "correct": 7,
+   "plausible": 6
+  }
+ },
+ {
+  "method": "f_combined",
+  "coverage_all": "1574/1610",
+  "coverage_sample": "40/40",
+  "p1_correct": "6/40",
+  "p1_correct_or_plausible": "12/40",
+  "p5_correct": "17/200",
+  "p5_correct_or_plausible": "32/200",
+  "services_with_correct_in_top5": "14/40",
+  "services_with_correct_or_plausible_in_top5": "21/40",
+  "top5_labels": {
+   "plausible": 15,
+   "correct": 17,
+   "wrong": 168
+  }
+ },
+ {
+  "method": "g_rerank_filtered_abstain",
+  "coverage_all": "1177/1610",
+  "coverage_sample": "33/40",
+  "p1_correct": "7/33",
+  "p1_correct_or_plausible": "13/33",
+  "p5_correct": "16/161",
+  "p5_correct_or_plausible": "30/161",
+  "services_with_correct_in_top5": "13/40",
+  "services_with_correct_or_plausible_in_top5": "20/40",
+  "top5_labels": {
+   "plausible": 14,
+   "correct": 16,
+   "wrong": 130,
+   "unknown": 1
+  }
+ }
+]
