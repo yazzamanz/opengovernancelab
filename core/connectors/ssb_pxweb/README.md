@@ -16,6 +16,8 @@ python -m ssb_pxweb population --out data/derived/ssb --date 2026-01-01
 
 `python -m ssb_pxweb accounts --out data/derived/ssb` reads kommune accounts for the latest year: spending and income per service function from table 12367 (kommunekonsern), and how the kommune is financed from table 12364. It writes `ssb_kommune_accounts.jsonl` (about 45 MB, not committed) and `ssb_kommune_accounts.manifest.json`. These are accounts, not budgets; amounts are in 1000 kroner.
 
+`python -m ssb_pxweb tables --out data/derived/ssb` reads SSB's own list of tables (issue #15) and writes `tables.jsonl`, one record per table with its title, period, variable names and the subject paths SSB files it under. For the tables named with `--variables` (default 14746, 07459, 12367, 11642, 12209 and 11805) it also writes `variables.jsonl`, one record per variable with its value codes. The run fails when the number of tables differs from the number SSB states. On 19 December 2026 there were 3,795 tables. Value codes are not read for every table: that is thousands of requests, and nothing here needs it.
+
 `population` writes `ssb_population_by_age.jsonl` (one record per kommune and series, about 14 MB, not committed) and `ssb_population.manifest.json` (counts, table dates, checksum, licence, `ok`).
 
 The run fails (`ok: false`, exit code 1) when a kommune from Klass is missing in either table, when a cell has no value, or when an id occurs twice. Exit code 2 means a source could not be read and nothing was written.

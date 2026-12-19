@@ -5,7 +5,7 @@ date: "2026-12-18"
 status: proposed
 source: "Issue #3 draft v0.1, reconciled on 18 Dec 2026 with main law_graph_agent and merged PR #21; sections 1-4 brought in line with main ea946c3 (PRs #32, #34, #35) in PR #38; SSB population, user groups and `GJELDER_GRUPPE` added for issue #41; KOSTRA service users for issue #43"
 related:
-  issues: [3, 10, 12, 13, 18, 39, 41, 43, 51, 53, 56, 58, 59, 60, 61, 62, 63, 64, 70, 71, 72, 73, 74, 75, 76, 87, 90, 92]
+  issues: [3, 10, 12, 13, 15, 18, 39, 41, 43, 51, 53, 56, 58, 59, 60, 61, 62, 63, 64, 70, 71, 72, 73, 74, 75, 76, 87, 90, 92]
   prs: [21, 22, 26, 32, 34, 35, 38, 42, 44, 45, 49, 50, 52]
 sources:
   - id: issue-3
@@ -275,6 +275,15 @@ A section id in `to` is looked up in the law graph by law and section number. It
 - **Not linked to catalogue services.** None of the 1,610 services in Felles datakatalog states an audience, and none has an asserted legal link to the five laws the service areas rest on. The service area stands in for municipal services until issues #7 and #9 bring them in.
 
 **`population_by_age`.** What `ssb_pxweb` emits: SSB's figures, unchanged. One record per kommune and series. Fields: `id`, `type`, `table`, `table_updated`, `contents_code`, `series` (`registered` or `projected`), `alternative` and `alternative_label` (null for registered; `MMMM`, `LLML`, `HHMH` by default), `region_klass`, `region_code`, `region_name`, `region_valid_from`, `age_codes`, `years` (year to a list of persons, one per age code), `provenance`. Age is age on 1 January. Klass starts a new period when a kommune changes name, so `region_valid_from` is the start of the current name.
+
+**SSB's table catalogue (issue #15).** What `python -m ssb_pxweb tables` emits.
+
+- **`ssb_table`** (`tables.jsonl`): one record per table SSB lists in Statistikkbanken. `id` `ssb:table:{number}`, `type`, `table`, `label`, `updated`, `first_period`, `last_period`, `time_unit`, `category`, `subject_code`, `variable_names`, `paths` (the subject paths SSB files the table under, each step with `id` and `label`), `link`, `provenance`.
+- **`ssb_table_variable`** (`variables.jsonl`): one record per variable of the tables named with `--variables`. `id` `ssb:table:{number}:{variable}`, `type`, `table`, `table_label`, `table_updated`, `variable`, `position`, `label`, `role`, `values`, `value_codes`, `value_labels`, `provenance`. Value codes are read only for the tables named; the metadata of every table would be thousands of requests.
+- **Hard checks:** the number of tables equals the number SSB states in the same answer; no id is used twice; every table named with `--variables` is in the list.
+- **On 19 December 2026:** 3,795 tables, the number SSB states, under 23 top subjects. Table 14746 has 373 regions, 106 ages, 9 alternatives and 25 years.
+- **Nothing is linked.** A table is not tied to a law, a service or a KOSTRA function here.
+- **Licence:** SSB's CC BY 4.0, claimed, not verified.
 
 **`kommune_user_groups`.** One record per kommune, built by `ogl_ontology.groups` from the records above and the links. Fields: `id`, `type`, `region_id`, `region_code`, `region_name`, `registered_year`, `registered_total`, `counts_are` (`residents_in_age_band`), `sources`, and `groups`: `group_id`, `label`, `partition`, `registered`, `projected` (alternative to year to persons, for 2030, 2040 and 2050), `change_pct` (main alternative against registered; a large percentage on a small count, such as 3 residents, says little), `service_areas`. A count is the number of residents in the age band. It is not the number of people who use the service.
 
