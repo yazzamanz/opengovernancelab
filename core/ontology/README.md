@@ -72,6 +72,7 @@ A count is the number of residents in the age band. It is not the number of peop
 
 ```bash
 python -m ssb_pxweb population --out /tmp/ssb                 # live, about 14 MB
+python -m ssb_pxweb service-users --out /tmp/ssb              # live, about 5 MB
 python core/ontology/lab/run_kommune_groups.py --population /tmp/ssb/ssb_population_by_age.jsonl \
-    --laws-pack gjeldende-lover.tar.bz2 --out /tmp/ssb --show 0301
+    --users /tmp/ssb/ssb_service_users.jsonl --laws-pack gjeldende-lover.tar.bz2 --out /tmp/ssb --show 0301
 ```
