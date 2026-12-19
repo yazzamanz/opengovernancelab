@@ -5,7 +5,7 @@ date: "2026-12-18"
 status: proposed
 source: "Issue #3 draft v0.1, reconciled on 18 Dec 2026 with main law_graph_agent and merged PR #21; sections 1-4 brought in line with main ea946c3 (PRs #32, #34, #35) in PR #38; SSB population, user groups and `GJELDER_GRUPPE` added for issue #41; KOSTRA service users for issue #43"
 related:
-  issues: [3, 10, 12, 13, 18, 41, 43, 51, 53, 56, 58, 59, 60, 61, 62, 63, 64, 70, 71, 72, 73, 75]
+  issues: [3, 10, 12, 13, 18, 41, 43, 51, 53, 56, 58, 59, 60, 61, 62, 63, 64, 70, 71, 72, 73, 75, 76]
   prs: [21, 22, 26, 32, 34, 35, 38, 42, 44, 45, 49, 50, 52]
 sources:
   - id: issue-3
@@ -381,6 +381,14 @@ A section id in `to` is looked up in the law graph by law and section number. It
 - **The manifest says how it counts** (`attributes`, `items`, `changes`), gives coverage by year (`by_year`), and says that an act without markings has not thereby changed nothing. No act before 2022 has them.
 - **`document_in_the_acts_list`** is false where the marking names a document the act's own header does not list. The record is kept and the manifest lists it; no link is written for it.
 - **`ENDRER_DEL`** (`ogl_ontology.lawchain.change_links`). The act changes this part of a law, by Lovdata's marking in the act. `from` the act, `to` a section node of the law graph, `change`, `paths`, `changes` (the records behind it), `link_class` `asserted`, `method` `source_asserted`, `asserted_by` `lovdata`, hashed `id`. The section is looked up in the graph by law and section number and never built from the path. Each change gets a status (`section_in_graph`, `section_number_changed_since`, `section_not_in_graph`, `section_number_ambiguous`, `not_a_section`, `document_not_in_graph`, `document_not_listed_by_the_act`), and only the first gives a link. `section_number_changed_since` is given when the same act, or a later one, moves a whole section from or to that number in that law: the number may then mean another section than the one that has it today, so no link is written. The change is not followed through the move. The summary counts the statuses in all and per year of the act.
+
+**Consultation results (issue #76, first part).** What `ogl_ontology.lawchain.consultation_result_links` returns: one link per document a consultation page links to under "Høringsresultat".
+
+- **`HAR_HORINGSRESULTAT`.** The consultation has this result, by the ministry's own link on its page. `from` the consultation, `to` the result, `target_kind` (`law`, `regulation`, `proposition_page`, `government_page`), `proposition_in_the_address`, `direction` (`consultation_page_to_result`), `stated_on` (the page that states it), `href`, `text_as_written`, `link_class` `asserted`, `method` `source_asserted`, `asserted_by` `regjeringen`, hashed `id`, `confidence` and `review_status` null.
+- **The target is named from the address alone.** A law or regulation on lovdata.no gets `law:…` or `forskrift:…`. A page on regjeringen.no gets `regjeringen:page:{id}`, the number in its address; this is not the `regjeringen:document:PRP…` id Stortinget gives a proposition, and the two are not joined here. For a proposition's page, `proposition_in_the_address` holds the number, letter and session the address writes. A link to a file gives no link and is listed.
+- **Nothing is matched on titles, dates or names.** Many-to-many is kept: a consultation can state several results, and a result can be stated by several consultations.
+- **A page without a stated result has no link, and that says nothing about what became of the consultation.** The section is filled in by hand. No output of this project may describe such a consultation as ended or as having no result; the words are "no result link stated on the page".
+- **Only one direction is read.** A proposition's page that names its consultation is not read.
 
 **`law_chain` (issues #70 and #71).** What `ogl_ontology.lawchain` returns: one row per `HAR_LOVVEDTAK` link whose law decision is from a session that was read from Stortinget.
 
