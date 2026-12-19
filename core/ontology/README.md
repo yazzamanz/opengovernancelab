@@ -158,6 +158,8 @@ python core/ontology/lab/run_storting_tracker.py --stortinget /tmp/stortinget --
     --follow-up /tmp/regjeringen/government_follow_up_2026-2027.jsonl --out /tmp/stortinget
 ```
 
+The script looks for the connector's manifest next to the `--follow-up` file. It refuses records from a run that failed its checks, and warns when there is no manifest.
+
 On 19 December 2026, sessions 2025-2026 and 2026-2027 together:
 
 - 860 cases (993 rows: 133 cases were carried over and are listed under both sessions) and 1,627 decisions.
@@ -165,9 +167,9 @@ On 19 December 2026, sessions 2025-2026 and 2026-2027 together:
 - 133 law cases. The title of 112 names a law in the graph.
 - 105 laws are named by a unique name at least once.
 - Budget 2026: 1,598 chapters and posts in Stortinget's decisions. 1,597 have the same amount as DFØ's adopted budget. One (chapter 5999 post 90) is not in DFØ's file. Four posts with an adopted amount in DFØ's file are not in the decisions' amounts: post 24 "Driftsresultat" under chapters 2445, 2460, 2470 and 5440, where Stortinget's table gives the parts on the rows below and no amount on the post row. The connector counts four such rows. A further 46 posts in DFØ's file have no adopted row; they came into the budget during the year and are counted apart.
-- Follow-up, from Meld. St. 4 (2026–2027): of the 486 requests from 2025-2026, the ministries keep reporting on 271 and end their reporting on 211. One is in the report with an empty status (request 76) and three are not in it (requests 4, 43 and 455). The 169 requests from 2026-2027 were made after the report. Of the 35 requests from 2025-2026 that name a law, 25 are still reported on.
-- The wording check on the 483 joined requests: 441 read the same in both sources, 31 are close (mostly bokmål against nynorsk), 5 start the same, 1 has no quote in the report, and 5 differ. Two of the five are requests 566 and 567, which the report has under each other's numbers; the status of those two follows the number and may belong to the other one.
-- Still reported on, per ministry (requests from 2025-2026): Helse- og omsorgsdepartementet 66 of 103, Nærings- og fiskeridepartementet 30 of 36, Finansdepartementet 24 of 35, Justis- og beredskapsdepartementet 24 of 37, Forsvarsdepartementet 21 of 27.
+- Follow-up, from Meld. St. 4 (2026–2027): of the 486 requests from 2025-2026, the ministries keep reporting on 270 and end their reporting on 208. Four are worded differently in the report and get no status (requests 58, 437, 566 and 567). One is in the report with an empty status (request 76) and three are not in it (requests 4, 43 and 455). The 169 requests from 2026-2027 were made after the report. Of the 35 requests from 2025-2026 that name a law, 25 are still reported on.
+- The wording check on the 483 joined requests: 442 read the same in both sources, 31 are close (mostly bokmål against nynorsk), 5 start the same, 1 has no quote in the report, and 4 differ. Requests 566 and 567 stand under each other's numbers in the report, so each would get the other's text and status. A request with a wording that differs therefore has the status `wording_differs`; what the report says under its number is kept in `follow_up` for a person to read.
+- Still reported on, per ministry (requests from 2025-2026): Helse- og omsorgsdepartementet 66 of 103, Nærings- og fiskeridepartementet 29 of 36, Finansdepartementet 24 of 35, Justis- og beredskapsdepartementet 24 of 37, Forsvarsdepartementet 21 of 27.
 
 Limits:
 

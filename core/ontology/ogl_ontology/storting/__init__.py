@@ -18,8 +18,9 @@ A fourth is added when the government's yearly report on requests is given:
   number. The status is the ministry's own: whether it ends its reporting on
   the request or keeps reporting. Stortinget's control committee decides
   afterwards whether it agrees, and that is not read. The wording of the
-  request in the report is compared with Stortinget's, so a wrong number in
-  the report shows.
+  request in the report is compared with Stortinget's. Where it differs,
+  the report may have another request under that number, so the request
+  gets the status ``wording_differs`` and neither of the ministry's two.
 
 Stortinget's own data does not say whether a request has been followed up.
 Laws without a name ending in "lov", "loven" or "lova" are found by their
@@ -41,7 +42,8 @@ FOLLOW_UP_NOTE_WITH_REPORT = (
     "The status is the ministry's own view in the government's yearly report: it either ends its reporting on the "
     "request or keeps reporting. Stortinget's control committee decides afterwards whether it agrees; that is not "
     "read. A request made after the report was written has no status. A request the report does not list is one "
-    "the ministries no longer report on, or one the report left out.")
+    "the ministries no longer report on, or one the report left out. Where the report words a request differently "
+    "from Stortinget, it may have another request under that number: the entries are kept and no status is given.")
 CLOSE_WORDING = 0.9  # share of the two texts that is the same; bokmål against nynorsk of one request is above this
 _NAME_RE = re.compile(r"^[a-zæøåéèóò0-9 ,./-]*(?:lov|loven|lova)$")
 _TITLE_RE = re.compile(r"^lov (?:om|um|for|til) .{6,}$")
@@ -234,7 +236,9 @@ def _follow_up(requests: list[dict[str, Any]], records: Iterable[Mapping[str, An
                             "reporting_ends": record["reporting_ends"], "status_as_written": record["status_as_written"],
                             **check, "follow_up_text": record["follow_up_text"],
                             "source_url": (record.get("provenance") or {}).get("source_url")})
-        if any(e["reporting_ends"] is False for e in entries):
+        if any(e["wording"] == "differs" for e in entries):
+            status = "wording_differs"  # the report may have another request under this number: no status is given
+        elif any(e["reporting_ends"] is False for e in entries):
             status = "reporting_continues"
         elif entries and all(e["reporting_ends"] is True for e in entries):
             status = "ministry_ends_reporting"
@@ -249,7 +253,8 @@ def _follow_up(requests: list[dict[str, Any]], records: Iterable[Mapping[str, An
         by_session[request["session"]][status] += 1
         for ministry in {e["ministry"] for e in entries}:
             own = [e["reporting_ends"] for e in entries if e["ministry"] == ministry]
-            by_ministry[ministry]["reporting_continues" if False in own else
+            by_ministry[ministry]["wording_differs" if status == "wording_differs" else
+                                  "reporting_continues" if False in own else
                                   "ministry_ends_reporting" if all(o is True for o in own) else "no_status"] += 1
     in_table = [r for r in records if r.get("in_table")]
     return {

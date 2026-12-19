@@ -172,6 +172,8 @@ def _status(written: str) -> bool | None | str:
 def read_chapter(markup: str) -> dict[str, Any]:
     """One chapter: its heading, the rows of the status table, the text about each request and what was not read.
 
+    Under a request's heading, the quotes that come before any other text are the request as the report words it.
+
     A chapter without a status table is not a ministry's chapter; its other tables are returned as they are.
     """
     heading, rows, entries, other_tables, problems = None, [], [], [], []
@@ -208,7 +210,9 @@ def read_chapter(markup: str) -> dict[str, Any]:
             elif entry is not None:
                 entry["text"].append(value)  # a heading inside a ministry's text
         elif entry is not None:
-            entry["quoted" if kind == "quote" else "text"].append(value)
+            # The request is quoted first. A quote after the ministry's text has begun is a committee remark or a
+            # proposal the ministry cites, and belongs to its text.
+            entry["quoted" if kind == "quote" and not entry["text"] else "text"].append(value)
     return {"heading": heading, "rows": rows, "entries": entries, "other_tables": other_tables, "problems": problems}
 
 

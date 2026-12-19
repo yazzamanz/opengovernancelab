@@ -31,7 +31,8 @@ MINISTRY = FRAME.format("""<h1 class="K-DEL-KAPITTEL">2 Digitaliseringsdeparteme
 <div id="k2"><h2 class="K-DEL-SEKSJON">2.1 Stortingssesjon (2025–2026)</h2>
 <h2 class="K-TIT-MTIT">Datasenter</h2><h2 class="K-TIT-MUTIT">Vedtak nr. 81, 5. desember 2025</h2>
 <blockquote><i>«Stortinget ber regjeringen sende et forslag på høring som vil hindre datasenter for kryptovaluta.»</i></blockquote>
-<p>Dokumenta som ligg til grunn, er Innst. 2 S (2025–2026).</p><p>Regjeringa er i gang.</p>
+<p>Dokumenta som ligg til grunn, er Innst. 2 S (2025–2026).</p>
+<blockquote><i>«Komiteens flertall viser til at kryptoutvinning er kraftkrevende.»</i></blockquote><p>Regjeringa er i gang.</p>
 <h2 class="K-TIT-MUTIT2">Vidare arbeid</h2><p>Departementet vil kome tilbake.</p>
 <h2 class="K-TIT-UNDERTIT">Vedtak under digitaliseringsministeren</h2>
 <h2 class="K-TIT-MUTIT">eID</h2><h2 class="K-TIT-MUTIT">Vedtak 82, 16.12.2025</h2>
@@ -80,8 +81,11 @@ def test_a_row_and_its_text_become_one_record_with_the_ministrys_own_status(tmp_
     assert one["status_heading"] == "Rapporteringa blir avslutta (Ja/Nei)"
     assert one["title"] == "Datasenter" and one["heading"] == "Vedtak nr. 81, 5. desember 2025"
     assert one["request_text_in_report"].startswith("«Stortinget ber regjeringen sende")
-    assert one["follow_up_text"].split("\n") == ["Dokumenta som ligg til grunn, er Innst. 2 S (2025–2026).",
-                                                 "Regjeringa er i gang.", "Vidare arbeid", "Departementet vil kome tilbake."]
+    assert one["request_text_in_report"].endswith("for kryptovaluta.»")  # the committee's remark is not the request
+    assert one["follow_up_text"].split("\n") == [
+        "Dokumenta som ligg til grunn, er Innst. 2 S (2025–2026).",
+        "«Komiteens flertall viser til at kryptoutvinning er kraftkrevende.»",
+        "Regjeringa er i gang.", "Vidare arbeid", "Departementet vil kome tilbake."]
     assert one["provenance"]["source_url"] == ADDRESS + "?ch=2" and one["provenance"]["licence"] == "no licence stated"
     two = records["regjeringen:follow_up:2026-2027:2:2025-2026:82"]
     assert two["reporting_ends"] is True and two["title"] == "eID" and two["follow_up_text"] == "Følgt opp i Prop. 9 L."
@@ -165,20 +169,62 @@ def test_the_tracker_puts_the_status_on_the_request_by_session_and_number(tmp_pa
     assert first["follow_up_status"] == "reporting_continues" and len(first["follow_up"]) == 1
     assert first["follow_up"][0]["wording"] == "same" and first["follow_up"][0]["ministry"] == "Digitaliseringsdepartementet"
     assert first["follow_up"][0]["source_url"] == ADDRESS + "?ch=2"
-    assert by_number[("2025-2026", 82)]["follow_up_status"] == "ministry_ends_reporting"
+    swapped = by_number[("2025-2026", 82)]  # the report has another request under this number
+    assert swapped["follow_up_status"] == "wording_differs" and swapped["follow_up"][0]["reporting_ends"] is True
     assert by_number[("2025-2026", 83)]["follow_up_status"] == "in_report_without_status"
     assert by_number[("2025-2026", 90)]["follow_up_status"] == "not_in_report"
     assert by_number[("2026-2027", 81)]["follow_up_status"] == "after_the_report"  # not the 81 of the session before
     found = view["follow_up_report"]
-    assert found["by_status"] == {"after_the_report": 1, "in_report_without_status": 1, "ministry_ends_reporting": 1,
-                                  "not_in_report": 1, "reporting_continues": 1}
+    assert found["by_status"] == {"after_the_report": 1, "in_report_without_status": 1, "not_in_report": 1,
+                                  "reporting_continues": 1, "wording_differs": 1}
     assert found["wording"] == {"differs": 1, "no_text_in_report": 1, "same": 1}
-    assert [d["number"] for d in found["wording_differs"]] == [82]  # the report has another request under this number
+    assert [d["number"] for d in found["wording_differs"]] == [82]
     assert found["report_rows"] == 7 and found["report_rows_for_sessions_not_read"] == 3
     assert found["report_rows_without_a_request"] == ["regjeringen:follow_up:2026-2027:2:2025-2026:84"]
-    assert found["by_ministry"] == [{"ministry": "Digitaliseringsdepartementet", "requests": 3, "ministry_ends_reporting": 1,
-                                     "no_status": 1, "reporting_continues": 1}]
-    assert view["summary"]["requests_with_follow_up_status"] == 2 and "control committee" in view["follow_up_note"]
+    assert found["by_ministry"] == [{"ministry": "Digitaliseringsdepartementet", "requests": 3, "no_status": 1,
+                                     "reporting_continues": 1, "wording_differs": 1}]
+    assert view["summary"]["requests_with_follow_up_status"] == 1 and "control committee" in view["follow_up_note"]
+
+
+def test_a_request_worded_the_same_in_both_sources_keeps_the_ministrys_status(tmp_path):
+    _, records = _records(tmp_path)
+    view = tracker([], [_request(82, "Stortinget ber regjeringa ta omsyn til sårbare grupper i ny eID-lov.")], LawNames([]),
+                   follow_up=records.values())
+    assert view["requests"][0]["follow_up_status"] == "ministry_ends_reporting"
+
+
+def _lab(tmp_path, ok):
+    import importlib.util
+    from pathlib import Path
+    script = Path(__file__).resolve().parents[1] / "core/ontology/lab/run_storting_tracker.py"
+    spec = importlib.util.spec_from_file_location("run_storting_tracker", script)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    _records(tmp_path)
+    manifest = tmp_path / "government_follow_up_2026-2027.manifest.json"
+    if ok is None:
+        manifest.unlink()
+    else:
+        manifest.write_text(json.dumps({**json.loads(manifest.read_text()), "ok": ok}))
+    request = _request(81, "Stortinget ber regjeringen sende et forslag på høring som vil hindre datasenter for kryptovaluta.")
+    (tmp_path / "stortinget_cases_2025-2026.jsonl").write_text("")
+    (tmp_path / "stortinget_decisions_2025-2026.jsonl").write_text(json.dumps(request) + "\n")
+    (tmp_path / "graph.json").write_text(json.dumps({"nodes": [], "edges": []}))
+    return module.main(["--stortinget", str(tmp_path), "--session", "2025-2026", "--graph", str(tmp_path / "graph.json"),
+                        "--follow-up", str(tmp_path / "government_follow_up_2026-2027.jsonl"), "--out", str(tmp_path / "out")])
+
+
+def test_the_lab_script_refuses_records_from_a_run_that_failed_its_checks(tmp_path, capsys):
+    assert _lab(tmp_path, False) == 1
+    assert "failed its checks" in capsys.readouterr().err and not (tmp_path / "out").exists()
+
+
+def test_the_lab_script_joins_a_passed_run_and_warns_when_there_is_no_manifest(tmp_path, capsys):
+    assert _lab(tmp_path, True) == 0
+    view = json.loads((tmp_path / "out" / "storting_tracker.json").read_text())
+    assert view["follow_up_report"]["files"] == [{"file": "government_follow_up_2026-2027.jsonl", "manifest_ok": True}]
+    assert view["requests"][0]["follow_up_status"] == "reporting_continues" and "warning" not in capsys.readouterr().err
+    assert _lab(tmp_path, None) == 0 and "no manifest next to" in capsys.readouterr().err
 
 
 def test_points_of_one_request_are_all_listed_and_one_still_open_keeps_it_open(tmp_path):

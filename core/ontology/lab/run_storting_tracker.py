@@ -5,7 +5,9 @@
         [--follow-up government_follow_up_2026-2027.jsonl] --out DIR [--show N]
 
 ``--stortinget`` is the folder ``python -m stortinget session`` wrote to. ``--follow-up`` is a file
-``python -m regjeringen requests`` wrote, and can be given once per report. Writes ``storting_tracker.json``.
+``python -m regjeringen requests`` wrote, and can be given once per report. Its manifest is looked for next to
+it: a run that failed its checks is refused (exit code 1), and a missing manifest gives a warning.
+Writes ``storting_tracker.json``.
 """
 
 from __future__ import annotations
@@ -46,9 +48,22 @@ def main(argv: list[str] | None = None) -> int:
     graph = LawGraph(data["nodes"], data["edges"])
     names = LawNames(data["nodes"])
     lines = [line for line in _jsonl(args.budget) if str(line["year"]) == args.year] if args.budget else None
-    reported = [record for path in args.follow_up for record in _jsonl(path)] if args.follow_up else None
+    reported, runs = None, []
+    for path in args.follow_up or []:
+        manifest = path.with_name(path.name.removesuffix(".jsonl") + ".manifest.json")
+        ok = json.loads(manifest.read_text(encoding="utf-8")).get("ok") if manifest.exists() else None
+        if ok is False:
+            print(f"error: {manifest} says the run that wrote {path.name} failed its checks (ok: false). "
+                  "Its records are not joined.", file=sys.stderr)
+            return 1
+        if ok is None:
+            print(f"warning: no manifest next to {path}; cannot tell whether that run passed its checks.", file=sys.stderr)
+        runs.append({"file": path.name, "manifest_ok": ok})
+        reported = (reported or []) + _jsonl(path)
     view = tracker(cases, decisions, names, sections=graph.find_sections, budget_lines=lines, year=args.year,
                    follow_up=reported)
+    if view["follow_up_report"] is not None:
+        view["follow_up_report"]["files"] = runs
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / "storting_tracker.json").write_text(json.dumps(view, ensure_ascii=False, indent=1, sort_keys=True) + "\n")
     print(json.dumps(view["summary"], ensure_ascii=False, indent=2))
