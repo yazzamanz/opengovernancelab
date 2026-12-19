@@ -85,6 +85,9 @@ def run(out: Path, session: str, get: api.Get = api.http_get, retrieved_at: str 
         "cases_by_type": dict(sorted(Counter(str(c["case_type"]) for c in cases).items())),
         "cases_by_status": dict(sorted(Counter(str(c["status"]) for c in cases).items())),
         "decisions_by_kind": dict(sorted(Counter(d["kind"] for d in decisions).items())),
+        # What the connector has no name for, by the value the source gives. Empty when the run is ok on these two checks.
+        "unknown_case_codes": dict(sorted(Counter(f"{field}:{c[field + '_code']}" for c in cases for field in ("case_type", "status", "document_group") if c[field] is None).items())),
+        "unknown_decision_kinds": dict(sorted(Counter(f"{d['kind_code']} ({d.get('kind_name')})" for d in decisions if d["kind"] == "other").items())),
         "decisions_without_case_in_session": without_case,
         "budget_decisions_with_appropriations": sum(bool(d["appropriations"]) for d in budget),
         "appropriation_rows": sum(len(d["appropriations"]) for d in budget),
