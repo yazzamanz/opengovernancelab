@@ -2,7 +2,8 @@
 
     python -m ogl_ontology.duties GRAPH.json --out DIR
 
-Writes ``kommune_duty_sections.jsonl`` and ``kommune_duty_sections_report.json`` into ``DIR``.
+Writes ``kommune_duty_sections.jsonl`` and ``kommune_duty_sections_report.json`` into ``DIR``, and beside them
+``right_sections.jsonl`` and ``right_sections_report.json`` (issue #92).
 """
 
 from __future__ import annotations
@@ -13,6 +14,7 @@ import json
 from pathlib import Path
 
 from . import candidates
+from .rights import rights
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -28,6 +30,13 @@ def main(argv: list[str] | None = None) -> int:
     report = dict(found["report"], graph=args.graph.name, graph_source=graph.get("meta", {}).get("source"),
                   output=out.name, output_sha256=hashlib.sha256(out.read_bytes()).hexdigest())
     (args.out / "kommune_duty_sections_report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True) + "\n", "utf-8")
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+    right = rights(graph["nodes"])
+    out = args.out / "right_sections.jsonl"
+    out.write_text("".join(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n" for r in right["records"]), "utf-8")
+    report = dict(right["report"], graph=args.graph.name, graph_source=graph.get("meta", {}).get("source"),
+                  output=out.name, output_sha256=hashlib.sha256(out.read_bytes()).hexdigest())
+    (args.out / "right_sections_report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True) + "\n", "utf-8")
     print(json.dumps(report, ensure_ascii=False, indent=2))
     return 0 if found["records"] else 1
 
