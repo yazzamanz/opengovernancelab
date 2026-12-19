@@ -8,6 +8,7 @@ Path, type, status, date, and related issues and pull requests. The convention i
 | --- | --- | --- | --- | --- |
 | [docs/architecture.md](architecture.md) | architecture | — | 2026-12-19 | issue #37 |
 | [docs/design/service-law-ontology-mapping.md](design/service-law-ontology-mapping.md) | design | draft | 2026-12-18 | issues #3, #4, #6, #8, #9, #19, #23; PRs #21, #22, #26 |
+| [docs/design/2026-12-19-open-portal-api-forecast-simulation.md](design/2026-12-19-open-portal-api-forecast-simulation.md) | design | proposed | 2026-12-19 | issues #5, #14, #17, #18, #37, #94, #96, #100; PRs #95, #98, #105 |
 | [docs/research/2026-12-18-service-law-mapping-international.md](research/2026-12-18-service-law-mapping-international.md) | research | proposed | 2026-12-18 | issues #6, #8, #9, #23; PR #21 |
 | [docs/research/2026-12-19-linking-services-to-forskrifter.md](research/2026-12-19-linking-services-to-forskrifter.md) | research | proposed | 2026-12-19 | issues #8, #23; PR #38 |
 | [docs/notes/project-knowledge-base.md](notes/project-knowledge-base.md) | notes | draft | 2026-12-18 | PRs #21, #22, #25 |
