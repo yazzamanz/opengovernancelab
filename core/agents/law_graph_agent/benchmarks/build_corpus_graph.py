@@ -89,6 +89,23 @@ def _namespace_graph(graph: dict[str, Any]) -> dict[str, Any]:
     return {"nodes": nodes, "edges": edges, "doc": doc, "lov_id": lov_id}
 
 
+def _shared_numbers(nodes: list[dict[str, Any]]) -> dict[str, int]:
+    """How many sections in force share their number with another section of the same document, per kind of document."""
+    kinds = {str(n["id"]): n["type"] for n in nodes if n["type"] in {"law", "forskrift"}}
+    seen: dict[tuple[str, str], int] = {}
+    for node in nodes:
+        if node["type"] == "section" and node.get("number") and node.get("status") == "in_force" and node.get("law_id") in kinds:
+            key = (str(node["law_id"]), str(node["number"]).lower())
+            seen[key] = seen.get(key, 0) + 1
+    out = {"law": 0, "forskrift": 0, "documents": 0}
+    for document in {document for (document, _), count in seen.items() if count > 1}:
+        out["documents"] += 1
+    for (document, _), count in seen.items():
+        if count > 1:
+            out[kinds[document]] += count
+    return out
+
+
 def build_corpus_graph(laws_pack: Path, forskrift_pack: Path) -> dict[str, Any]:
     read: list[tuple[str, str | None, dict[str, Any]]] = []
     files: dict[str, int] = {}
@@ -206,6 +223,10 @@ def build_corpus_graph(laws_pack: Path, forskrift_pack: Path) -> dict[str, Any]:
             "documents": sum(1 for n in nodes if n["type"] in {"law", "forskrift"}),
             "documents_without_sections": sum(
                 1 for n in nodes if n["type"] in {"law", "forskrift"} and str(n["id"]) not in with_sections),
+            # Sections in force that carry the same number as another section of the same document. A regulation
+            # whose numbering starts again in each chapter gives some; a rise here after a parser change is a
+            # fault (issue #100: three-part numbers were cut to two, and thousands of sections then shared one).
+            "sections_sharing_a_number_within_a_document": _shared_numbers(nodes),
             "files_left_out": left_out,
             "files_left_out_count": len(left_out),
             "same_document_id": same_id,
@@ -233,7 +254,7 @@ def main(argv: list[str] | None = None) -> int:
                 "edges": len(graph["edges"]),
                 **{key: value for key, value in graph["meta"].items()
                    if key in ("resolved_reference_edges", "pack_dates", "files", "documents", "documents_without_sections",
-                              "files_left_out", "same_document_id")},
+                              "sections_sharing_a_number_within_a_document", "files_left_out", "same_document_id")},
             },
             indent=2,
         )
