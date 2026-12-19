@@ -5,7 +5,7 @@ date: "2026-12-18"
 status: proposed
 source: "Issue #3 draft v0.1, reconciled on 18 Dec 2026 with main law_graph_agent and merged PR #21; sections 1-4 brought in line with main ea946c3 (PRs #32, #34, #35) in PR #38; SSB population, user groups and `GJELDER_GRUPPE` added for issue #41; KOSTRA service users for issue #43"
 related:
-  issues: [3, 5, 10, 12, 13, 18, 41, 43, 51, 53, 56, 58, 59, 60, 61, 62, 63, 64, 70, 71, 72, 73, 74, 75, 76, 87, 90, 92]
+  issues: [3, 5, 10, 12, 13, 18, 39, 41, 43, 51, 53, 56, 58, 59, 60, 61, 62, 63, 64, 70, 71, 72, 73, 74, 75, 76, 87, 90, 92]
   prs: [21, 22, 26, 32, 34, 35, 38, 42, 44, 45, 49, 50, 52]
 sources:
   - id: issue-3
@@ -179,7 +179,7 @@ Rows marked **emitted** were read from the code named in the source column. Rows
 
 **Law graph (emitted on main).** `{ "meta", "nodes", "edges" }`. `meta` requires `schema_version`, `source`, `agent`. On main, `schema_version` is `1.3.0`, which added node type `forskrift`. The draft's "schema 1.1.0" is not what main emits.
 
-**Regulations export (on main).** `python -m law_graph_agent.export_regulations` writes `regulations.jsonl` (one forskrift node per line), `based_on.jsonl` (one `basedOn` edge per line, with `from_id`, `href`, `section`, `target_eli`, `resolved_node_id`, `resolution_status`) and `manifest.json` (pack sha256s, licence). None is committed. `target_eli` in `based_on.jsonl` is not a canonical ELI (the number is unpadded and the section is appended); consumers read `href`.
+**Regulations export (on main).** `python -m law_graph_agent.export_regulations` writes `regulations.jsonl` (one forskrift node per line), `based_on.jsonl` (one `basedOn` edge per line, with `from_id`, `href`, `section`, `target_eli`, `target_eli_source`, `resolved_node_id`, `resolution_status`) and `manifest.json` (pack sha256s, licence). None is committed. `target_eli` is the ELI of the document the href names, never of a section: the one the pack states when the document is in a pack (`target_eli_source: pack`), otherwise built by the rule of section 2 with the number in at least two digits (`rule`). The section stands in `section`, without punctuation that only ended the sentence it stood in (`§4.` is section 4); `href` is kept as written (issue #39). On the pinned packs: 22,483 edges, every `target_eli` a document ELI (19,841 from the pack, 2,642 by rule), and 72 `missing_section` against 93 before the trailing punctuation was taken off.
 
 **Resolved and context links (on main, and PR #38).** JSON Lines written by the lab scripts in `core/ontology/lab/`: `service_law_links_asserted.jsonl` (`HAR_LOVHJEMMEL`, one per input link, input order) and `service_regulation_context.jsonl` (`DELER_LOVHJEMMEL`). Keys inside each object are sorted. Field lists are in section 4.
 
