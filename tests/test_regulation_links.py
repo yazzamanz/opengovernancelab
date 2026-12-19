@@ -117,3 +117,20 @@ def test_pack_index_reads_the_file_names_of_the_regulations_pack(tmp_path):
     index = PackRegulationIndex(pack)
     assert index.folder("1995-02-09-114") == "sf" and index.folder("2003-01-01-5") == "del" and index.folder("1999-09-09-999") is None
     assert index.member("1995-02-09-114") == "sf/sf-19950209-0114.xml"
+
+
+def test_a_number_written_after_a_double_section_sign_is_not_looked_up():
+    """"§§ 3-9" can be section 3-9 or sections 3 to 9. Where a section 3-9 exists the link would land on it."""
+    index = FakeIndex({REG: ("sf", "Forskrift om registrering", {"3-9": [f"section:{REG}:p39"], "3": [f"section:{REG}:p3"]})})
+    span = {**link(f"https://lovdata.no/forskrift/{REG}/§3-9"), "reference_as_written": "§§ 3-9", "reference_may_be_a_span": True}
+    got = resolve_asserted_link(span, LAW_INDEX, LAWS, index)
+    assert (got["to"], got["target_granularity"], got["target_status"]) == (f"forskrift:{REG}", "forskrift", "current")
+    assert got["resolution_notes"] == ["section_not_looked_up_number_may_be_a_span"]
+    # the same number without the double sign is looked up, and so is another section of a reference that holds a span elsewhere
+    plain = {**link(f"https://lovdata.no/forskrift/{REG}/§3-9"), "reference_as_written": "§ 3-9", "reference_may_be_a_span": False}
+    assert resolve_asserted_link(plain, LAW_INDEX, LAWS, index)["to"] == f"section:{REG}:p39"
+    for written in ("Kapittel 3, §§ 3-9 flg", "§§ 3-9 til 3-12", "§§ 3-9, 3-10", "§§ 3-9 og 3-10", "§§ 3-9 - 3-12"):   # the first of several: looked up
+        first = {**link(f"https://lovdata.no/forskrift/{REG}/§3-9"), "reference_as_written": written, "reference_may_be_a_span": True}
+        assert resolve_asserted_link(first, LAW_INDEX, LAWS, index)["to"] == f"section:{REG}:p39", written
+    other = {**link(f"https://lovdata.no/forskrift/{REG}/§3"), "reference_as_written": "§ 3, §§ 11-2 til 11-5", "reference_may_be_a_span": True}
+    assert resolve_asserted_link(other, LAW_INDEX, LAWS, index)["to"] == f"section:{REG}:p3"

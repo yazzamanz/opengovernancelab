@@ -236,3 +236,32 @@ def test_linked_section_list_comma_til_style():
         for n in graph["nodes"]
         if n["type"] == "reference"
     )
+
+
+def test_a_three_part_section_number_is_read_in_full():
+    """Issue #100: ``data-name="§7-5-10"`` was read as 7-5, so every section 7-5-n carried the same number."""
+    from law_graph_agent.parser import _parse_section_number
+
+    assert _parse_section_number("§ 7-5-10") == "7-5-10"
+    assert _parse_section_number("§ 16-10-7") == "16-10-7"
+    assert _parse_section_number("§ 7-5-10 a") == "7-5-10a"
+    # a two-part number beside three-part ones stays two-part, and letters and chapter letters are read as before
+    assert _parse_section_number("§ 7-5") == "7-5"
+    assert _parse_section_number("§ 3-2 a") == "3-2a"
+    assert _parse_section_number("§ 2 A-1") == "2A-1"
+    assert _parse_section_number("§ 12") == "12"
+
+
+def test_sections_with_three_part_numbers_do_not_share_a_number():
+    from law_graph_agent.parser import parse_law_html
+
+    html = """<html lang="nb"><head><title>Forskrift om oppdiktet forvaltning</title></head><body>
+    <header><dl class="data-document-key-info"><dt class="dokid">Dato</dt><dd class="dokid">SF/forskrift/2016-11-23-1360</dd>
+    <dt class="title">Tittel</dt><dd class="title">Forskrift om oppdiktet forvaltning</dd></dl></header><main>
+    <article class="legalArticle" data-name="§7-5" id="p1"><h4 class="legalArticleHeader"><span class="legalArticleValue">§ 7-5</span></h4><article class="legalP">Første.</article></article>
+    <article class="legalArticle" data-name="§7-5-1" id="p2"><h4 class="legalArticleHeader"><span class="legalArticleValue">§ 7-5-1</span></h4><article class="legalP">Andre.</article></article>
+    <article class="legalArticle" data-name="§7-5-10" id="p3"><h4 class="legalArticleHeader"><span class="legalArticleValue">§ 7-5-10</span></h4><article class="legalP">Tredje.</article></article>
+    </main></body></html>"""
+    graph = parse_law_html(html, source="sf/sf-20161123-1360.xml", validate=False)
+    numbers = [n["number"] for n in graph["nodes"] if n["type"] == "section"]
+    assert numbers == ["7-5", "7-5-1", "7-5-10"]

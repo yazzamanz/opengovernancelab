@@ -276,7 +276,28 @@ def _compare_title(record: dict[str, Any], source_link: Mapping[str, Any], title
         record["resolution_notes"].append(note)
 
 
+_TWO_NUMBERS_RE = re.compile(r"^\d+-\d+$")
+
+
+def number_may_be_a_span(record: Mapping[str, Any], number: str) -> bool:
+    """True when the source wrote the number alone after a double section sign, as in "§§ 15-19".
+
+    That can be section 15-19 or sections 15 to 19, and the text does not say which. Such a number is not looked
+    up: where a section 15-19 exists, the link would land on it and could be wrong. When more follows the number
+    ("§§ 12-1 flg", "§§ 11-2 til 11-5", "§§ 3-1, 3-2"), the number is the first of several sections and is
+    looked up.
+    """
+    written = str(record.get("reference_as_written") or "")
+    if not record.get("reference_may_be_a_span") or not _TWO_NUMBERS_RE.match(number):
+        return False
+    first, second = number.split("-")
+    return bool(re.search(rf"§§\s*{first}\s*-\s*{second}(?!\d)(?!\s*(?:-|–|—|,|til\b|t\.o\.m|og\b|flg|ff\b))", written, re.IGNORECASE))
+
+
 def _look_up_section(record: dict[str, Any], sections: Mapping[str, list[str]] | None, number: str, *, missing: str, not_found: str, ambiguous: str) -> None:
+    if number_may_be_a_span(record, number):
+        record["resolution_notes"].append("section_not_looked_up_number_may_be_a_span")
+        return
     found = (sections or {}).get(number.lower(), [])
     if sections is None:
         record["resolution_notes"].append(missing)
