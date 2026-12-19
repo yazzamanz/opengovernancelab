@@ -2,7 +2,11 @@
 
     python site/build_data.py --regulations REG_DIR --service-links OUT/service_law_links_asserted.jsonl \
         --group-links SSB/group_links.jsonl --profiles SSB/kommune_user_groups.jsonl \
-        --laws-pack gjeldende-lover.tar.bz2 --services OUT/fdk_services.jsonl
+        --laws-pack gjeldende-lover.tar.bz2 --services OUT/fdk_services.jsonl \
+        [--users-manifest SSB/ssb_service_users.manifest.json]
+
+``--users-manifest`` gives the page SSB's own figure for the whole country. SSB withholds small counts for
+single kommuner, so a sum of kommuner is lower than that figure.
 
 Nothing is typed in by hand: every number comes from the files named on the
 command line, and the file records which inputs it was built from.
@@ -19,6 +23,7 @@ from pathlib import Path
 
 from law_graph_agent.parser import parse_law_html
 from ogl_ontology.groups import MAIN_ALTERNATIVE
+from ogl_ontology.groups.users import load_measures
 from ogl_ontology.ids import lov_id_from_any
 from ogl_ontology.impact import impact
 from ogl_ontology.links import BasedOnIndex, PackSectionIndex
@@ -45,10 +50,24 @@ def law_titles(pack: Path, law_ids: set[str]) -> dict[str, dict[str, str | None]
     return out
 
 
+def national_users(manifest: dict, measures: list[dict] | None = None) -> dict[str, dict]:
+    """SSB's figure for the whole country per measure, from what the users connector recorded for each table."""
+    out = {}
+    for measure in measures if measures is not None else load_measures():
+        table = manifest["tables"].get(measure["table"])
+        if table is None:
+            continue
+        cells = [table["national"].get(f"{measure['contents_code']}:{cell}") for cell in measure["cells"]]
+        out[measure["id"]] = {"users": None if any(c is None for c in cells) else sum(cells), "year": table["year"],
+                              "table": f"ssb:table:{measure['table']}"}
+    return out
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     for name in ("regulations", "service-links", "group-links", "profiles", "laws-pack", "services"):
         parser.add_argument(f"--{name}", type=Path, required=True)
+    parser.add_argument("--users-manifest", type=Path)
     parser.add_argument("--out", type=Path, default=Path(__file__).parent / "data" / "impact.json")
     args = parser.parse_args()
 
@@ -90,6 +109,7 @@ def main() -> int:
                     measures[m["measure_id"]] = {
                         "area": area["service_area"], "year": m["year"], "users": m["users"], "marks": m["marks"],
                         "per_100": m["per_100_residents"], "estimate": (m["estimate"] or {}).get("users"),
+                        "more_users_than_residents": m.get("more_users_than_residents"),
                     }
             groups[group["group_id"]] = {
                 "registered": group["registered"],
@@ -118,11 +138,13 @@ def main() -> int:
             "profiles_sha256": _sha(args.profiles),
             "group_links_sha256": _sha(args.group_links),
             "service_links_sha256": _sha(args.service_links),
+            "users_manifest_sha256": _sha(args.users_manifest) if args.users_manifest else None,
             "ssb_tables": sorted({t for p in profiles for t in p["sources"]}
                                  | {m["table"] for p in profiles for g in p["groups"] for a in g["service_areas"]
                                     for m in a.get("measures", [])}),
         },
         "labels": labels,
+        "national_users": national_users(json.loads(args.users_manifest.read_text("utf-8"))) if args.users_manifest else {},
         "queries": queries,
         "kommuner": kommuner,
     }

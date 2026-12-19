@@ -9,13 +9,16 @@ Every figure on the page comes from `data/impact.json`, and that file is built f
 ```bash
 python site/build_data.py --regulations REG_DIR --service-links OUT/service_law_links_asserted.jsonl \
     --group-links SSB/group_links.jsonl --profiles SSB/kommune_user_groups.jsonl \
-    --laws-pack gjeldende-lover.tar.bz2 --services OUT/fdk_services.jsonl
+    --laws-pack gjeldende-lover.tar.bz2 --services OUT/fdk_services.jsonl \
+    --users-manifest SSB/ssb_service_users.manifest.json
 ```
 
-The file is committed (under 1 MB) so the page works when the folder is served as it is. Rebuild it when the inputs change; it records the checksums of what it was built from.
+The file is committed (about 1 MB) so the page works when the folder is served as it is. Rebuild it when the inputs change; it records the checksums of what it was built from.
 
 What the page says about itself, and must keep saying:
 
+- **The row for the whole country shows SSB's own figure** (issue #61), read from the users connector's manifest. SSB withholds small counts for single kommuner, so adding up the kommuner gives too little: 32,078 against SSB's 37,278 users of institutions aged 67+ in 2025. Where a kommune is missing, the page gives the sum next to SSB's figure and shows no estimate for the country. Where SSB withholds the country figure too, the page shows the sum and says how many kommuner it covers.
+- **Users per 100 residents above 100 are marked** (issue #62). Users are counted where the service is, residents where they live.
 - Figures marked ≈ are this project's estimate (today's share of users times projected residents), not SSB figures.
 - The links from service area to target group are curated by the project and not reviewed.
 - It does not answer what a change costs, and it is not a simulation of a specific change.

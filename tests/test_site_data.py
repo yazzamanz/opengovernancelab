@@ -37,4 +37,41 @@ def test_page_reads_the_data_file_and_names_its_limits():
     for phrase in ("ikke SSB-tall", "Hva det koster", "kuratert"):
         assert phrase in html
     assert "357" not in html  # counts come from the data file
-    assert "s.residents += g.registered" in html  # national rate uses only kommuner with a figure
+    assert "D.national_users" in html and "ikke hele landet" in html  # the country row is SSB's figure or says what it sums
+    assert "if (!m.complete) m.estimate = null" in html  # no estimate for the country from some of the kommuner
+    assert "flere brukere enn innbyggere" in html
+
+
+def test_the_country_figure_is_ssbs_own_and_not_below_the_sum_of_kommuner():
+    data = json.loads((SITE / "data" / "impact.json").read_text("utf-8"))
+    assert len(data["inputs"]["users_manifest_sha256"]) == 64
+    sums: dict[str, list[int]] = {}
+    for kommune in data["kommuner"]:
+        for group in kommune["groups"].values():
+            for measure_id, measure in group["measures"].items():
+                slot = sums.setdefault(measure_id, [0, 0, 0])
+                slot[0] += measure["users"] or 0
+                slot[1] += measure["users"] is not None
+                slot[2] += 1
+                assert measure["more_users_than_residents"] == (None if measure["per_100"] is None else measure["per_100"] > 100)
+    assert set(sums) == set(data["national_users"])
+    for measure_id, (total, with_figure, kommuner) in sums.items():
+        national = data["national_users"][measure_id]["users"]
+        if national is None:  # SSB withholds a cell of the country figure too; the page then shows the sum and says so
+            assert with_figure < kommuner, measure_id
+            continue
+        assert national >= total and (national == total or with_figure < kommuner), measure_id
+
+
+def test_national_users_adds_the_cells_of_a_measure_and_gives_none_when_one_is_withheld():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("build_data", SITE / "build_data.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    measures = [{"id": "m:1", "table": "1", "contents_code": "C", "cells": ["A=1", "A=2"]},
+                {"id": "m:2", "table": "1", "contents_code": "C", "cells": ["A=3"]},
+                {"id": "m:3", "table": "9", "contents_code": "C", "cells": ["A=1"]}]
+    manifest = {"tables": {"1": {"year": "2025", "national": {"C:A=1": 10, "C:A=2": 5, "C:A=3": None}}}}
+    assert module.national_users(manifest, measures) == {
+        "m:1": {"users": 15, "year": "2025", "table": "ssb:table:1"},
+        "m:2": {"users": None, "year": "2025", "table": "ssb:table:1"}}
