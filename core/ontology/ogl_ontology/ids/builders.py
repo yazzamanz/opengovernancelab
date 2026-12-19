@@ -1,10 +1,9 @@
 """Builders for the non-legal ids in the shared data contract (issue #4).
 
 ``service_id`` is the form the public-service connector already emits.
-``region_id``, ``budget_id`` and ``kostra_id`` have no emitter yet: the contract
-lists them as provisional, and the forms here are the proposal for the
-connectors in issues #5, #10 and #13 to use. Changing them later is cheap only
-while nothing emits them.
+``region_id`` is the form ``python -m ssb_pxweb regions`` writes (issue #5).
+``budget_id`` and ``kostra_id`` are the forms the connectors of issues #10 and
+#13 format; the contract lists them as provisional.
 """
 
 from __future__ import annotations
