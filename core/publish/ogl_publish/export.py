@@ -161,8 +161,8 @@ def export(database: Path, out: Path, site: Path | None = None) -> dict[str, Any
     for document in documents:
         key = document["id"]
         chapters = _rows(db, 'SELECT id, parent_chapter_id, number, title FROM "chapter" WHERE document_id = ? ORDER BY id', (key,))
-        sections = _rows(db, 'SELECT id, chapter_id, number, number_first, number_last, title, status, source_anchor, text, referred_by '
-                             'FROM "section" WHERE document_id = ? ORDER BY id', (key,))
+        sections = _rows(db, 'SELECT id, ordinal, chapter_id, number, number_first, number_last, title, status, source_anchor, text, referred_by '
+                             'FROM "section" WHERE document_id = ? ORDER BY ordinal', (key,))  # the order of the source
         incoming = _rows(db, 'SELECT r.id, r.type, r.from_document_id, r.from_section_id, s.number AS from_section_number, r.to_id, r.evidence '
                              'FROM "reference" AS r LEFT JOIN "section" AS s ON s.id = r.from_section_id WHERE r.to_document_id = ? ORDER BY r.id', (key,))
         outgoing = _rows(db, 'SELECT r.id, r.type, r.from_section_id, r.to_id, r.to_kind, r.to_document_id, s.number AS to_section_number, '
@@ -188,17 +188,19 @@ def export(database: Path, out: Path, site: Path | None = None) -> dict[str, Any
     writer.write("data/eu_acts.json", acts)
 
     # --- the build, its sources, and what every view must say ------------------------------------------------
+    too_common_en = f"A word that stands in more than {TOO_COMMON} sections is not searched for."
+    local = {too_common_en: f"Et ord som står i mer enn {TOO_COMMON} paragrafer, søkes det ikke etter."}
+    caveats = {
+        "section": [api.NOT_LEGAL_ADVICE, api.CURRENT_LAW_ONLY],
+        "references": [api.REFERENCES_COVER, api.CURRENT_LAW_ONLY],
+        "eu_acts": [api.EU_MENTION, api.EU_RELATION, api.EU_MEASURED, api.CURRENT_LAW_ONLY],
+        "search": [api.SEARCH_WORDS, too_common_en, api.CURRENT_LAW_ONLY],
+    }
     writer.write("data/build.json", {
         "build": {"id": manifest["build_id"], "law_data_as_of": (manifest["notes"].get("law_graph") or {}).get("pack_dates")},
         "provenance": {"law_graph": provenance("document", "section", "reference"), "eu_acts": provenance("eu_act_mention")},
-        "caveats": {
-            "section": [api.NOT_LEGAL_ADVICE, api.CURRENT_LAW_ONLY],
-            "references": [api.REFERENCES_COVER, api.CURRENT_LAW_ONLY],
-            "eu_acts": [api.EU_MENTION, api.EU_RELATION, api.EU_MEASURED, api.CURRENT_LAW_ONLY],
-            "search": ["Word search: a word is found as written, or by its beginning with * at the end. It does not know that two words mean the same. "
-                       f"A word that stands in more than {TOO_COMMON} sections is not searched for. "
-                       "A hit is a record with words from the source, never a written answer.", api.CURRENT_LAW_ONLY],
-        },
+        "caveats": caveats,
+        "caveats_nb": {kind: [api.NORWEGIAN.get(c) or local.get(c) or c for c in lines] for kind, lines in caveats.items()},
         "statements": {"references": api.ASSERTED, "eu_acts": api.EU_STATEMENTS},
         "notes": manifest["notes"],
         "tables": [{k: t[k] for k in ("table", "rows", "sha256")} for t in manifest["tables"]],

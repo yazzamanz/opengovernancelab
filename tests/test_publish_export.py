@@ -39,6 +39,8 @@ def test_the_folder_holds_the_page_the_headers_and_the_build(exported):
     assert all(p["licence"] == "NLOD-2.0" and p["licence_verified"] is True for p in build["provenance"]["law_graph"])
     assert any("not legal advice" in c for c in build["caveats"]["section"])
     assert any("has not been measured" in c for c in build["caveats"]["eu_acts"])
+    assert {k: len(v) for k, v in build["caveats_nb"].items()} == {k: len(v) for k, v in build["caveats"].items()}
+    assert all(nb != en for kind in build["caveats"] for nb, en in zip(build["caveats_nb"][kind], build["caveats"][kind]))
     assert report["files"] == sum(1 for p in (folder / "data").rglob("*.json"))
 
 
@@ -126,3 +128,14 @@ def test_the_page_reads_plain_files_when_they_are_there():
     page = (Path(__file__).resolve().parents[1] / "site" / "portal" / "index.html").read_text("utf-8")
     assert 'fetch("data/build.json"' in page and "async function staticApi(" in page and "async function serverApi(" in page
     assert "innerHTML" not in page and "location.search" not in page
+
+
+def test_the_sections_in_a_document_file_come_in_the_order_of_the_source(tmp_path: Path):
+    from test_publish import small_graph
+
+    graph = small_graph()
+    graph["nodes"].append({"id": "section:2001-01-01-1:paragraf-0", "type": "section", "law_id": LAW, "chapter_id": "chapter:2001-01-01-1:kapittel-1",
+                           "number": "0", "title": "Sist i kilden", "status": "in_force"})
+    database = load(make_build(tmp_path, graph).write(tmp_path / "builds"), tmp_path / "served")
+    export(database, tmp_path / "dist")
+    assert [s["number"] for s in read(tmp_path / "dist", "doc/law-2001-01-01-1.json")["sections"]] == ["1", "2", "0"]
