@@ -798,9 +798,16 @@ def test_the_feed_of_last_changes_is_made_from_the_build_alone(tmp_path: Path):
     assert root.find("a:updated", atom).text == in_force + "T00:00:00Z" and entries
     first = entries[0]
     assert first.find("a:link", atom).get("href") == "https://example.test/#document/" + LAW.replace(":", "%3A")
-    assert first.find("a:id", atom).text.startswith(f"https://example.test/feed/{LAW}/{in_force}/")
+    assert first.find("a:id", atom).text.startswith(f"tag:github.com,2026-12-20:yazzamanz/opengovernancelab:change:{LAW}:{in_force}:")
+    # QA on PR 139: an entry's id holds no address, so it is the same wherever the folder is served
+    moved = ET.fromstring(feed.atom(open_readonly(database), "https://another.test"))
+    assert [e.find("a:id", atom).text for e in moved.findall("a:entry", atom)] == [e.find("a:id", atom).text for e in entries]
+    assert moved.find("a:id", atom).text == "https://another.test/feed/changes.xml"   # the feed's own id is its address
+    # and the feed cannot know what day it is read, so it never says a change has taken effect
+    whole = (tmp_path / "one" / "feed" / "changes.xml").read_text("utf-8")
+    assert "trådte i kraft" not in whole and "gjelder fra " in whole
     summary = first.find("a:summary", atom).text
-    assert "2 skjemaer i Oppgaveregisteret oppgir det som lovhjemmel (lisens ikke bekreftet)" in summary and "trådte i kraft " + ".".join(reversed(in_force.split("-"))) in summary
+    assert "2 skjemaer i Oppgaveregisteret oppgir det som lovhjemmel (lisens ikke bekreftet)" in summary and "gjelder fra " + ".".join(reversed(in_force.split("-"))) in summary
     assert "ikke bekreftet av utgiveren" in root.find("a:rights", atom).text and "ikke en offentlig tjeneste" in root.find("a:subtitle", atom).text
     only = ET.fromstring((tmp_path / "one" / "feed" / "changes-with-forms.xml").read_text("utf-8"))
     assert all("Ingen skjemaer" not in e.find("a:summary", atom).text for e in only.findall("a:entry", atom))
