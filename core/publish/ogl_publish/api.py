@@ -485,6 +485,60 @@ def document_changes(request: Request) -> Answer:
     return Answer(rows, ("document_change",) + (_origin_tables(request) if has else ()), statements=ASSERTED, caveats=(CHANGES_ARE,) + ((ORIGIN_IS,) if has else ()))
 
 
+CHANGED_SECTIONS_ARE = ("A changed section is a section of a law whose note names the act that the law's header says changed the law last. Both "
+                        "are Lovdata's own words in the pack of one day; two days are not held against each other. A section the act repealed "
+                        "whole can be gone from the pack and is then not listed, so a law with no section listed is not said to be unchanged. A note "
+                        "names an act because it changed the section, added it, or set when a change applies. What the change said is not here. "
+                        "Only laws: the notes under regulations are not read.")
+CHANGED_SECTIONS_REST = ("What rests on a changed section is counted from links in the build: the reporting forms that state the section as legal "
+                         "basis, and, where the build has them, this project's own draft service types and candidates for duties on kommuner, which "
+                         "no person has validated. A count says that something is tied to the section. It does not say that the change matters "
+                         "for it: whoever owns the form or the service must read the change.")
+CHANGED_STATEMENTS = {"link_class": "asserted", "review_status": None,
+                      "meaning": "the section and the act are named together by Lovdata's own note and header; the counts beside them are of links in "
+                                 "this build, and those of service types and duty candidates count the project's unreviewed drafts"}
+CHANGED_ON = {"forms": "forms", "service-types": "service_types", "duties": "duty_candidates"}
+CHANGED_ROW = ('SELECT x.document_id, x.act_id, x.section_id, x.in_force, x.roles, x.forms, x.service_types, x.duty_candidates, s.number, '
+               's.title AS section_title, d.title, d.short_title, (SELECT c.act_href FROM "document_change" AS c WHERE c.document_id = x.document_id '
+               'AND c.act_id = x.act_id ORDER BY c.ordinal LIMIT 1) AS act_href FROM "changed_section" AS x JOIN "section" AS s ON s.id = x.section_id '
+               'JOIN "document" AS d ON d.id = x.document_id')
+CHANGED_TABLES = ("changed_section", "section", "document")
+
+
+def changed_sections_of(db: sqlite3.Connection, where: str = "", args: tuple[Any, ...] = ()) -> list[dict[str, Any]]:
+    """The changed sections, newest change first, then law by law in the law's own order. A change with no day comes last."""
+    return [dict(r, roles=json.loads(r["roles"]))
+            for r in map(dict, db.execute(f"{CHANGED_ROW} {where} ORDER BY x.in_force IS NULL, x.in_force DESC, x.document_id, x.act_id, s.ordinal", args))]
+
+
+def changed_totals(db: sqlite3.Connection) -> dict[str, Any]:
+    row = db.execute('SELECT COUNT(*), COUNT(DISTINCT document_id), SUM(forms > 0), SUM(service_types > 0), SUM(duty_candidates > 0) FROM "changed_section"').fetchone()
+    return {"sections": row[0], "laws": row[1], "with_forms": row[2], "with_service_types": row[3], "with_duty_candidates": row[4]}
+
+
+def _changed_caveats(db: sqlite3.Connection) -> tuple[str, ...]:
+    return (CHANGED_SECTIONS_ARE, CHANGED_SECTIONS_REST) + ((FORMS_LICENCE,) if _has_table(db, "form_link") else ())
+
+
+def changed_sections(request: Request) -> Answer:
+    """Sections of laws whose note names the act that changed the law last, with what rests on each (value case 7)."""
+    after, on = request.get("after"), request.get("on")
+    if after is not None and not after.isdigit():
+        raise ApiError(400, "after must be the page.next_after of the answer before")
+    if on is not None and on not in CHANGED_ON:
+        raise ApiError(400, "on must be one of: " + ", ".join(CHANGED_ON))
+    start = int(after or 0)
+    rows = changed_sections_of(request.db, f"WHERE x.{CHANGED_ON[on]} > 0" if on else "")
+    return Answer(rows[start: start + request.limit], CHANGED_TABLES, statements=CHANGED_STATEMENTS, caveats=_changed_caveats(request.db) + (CURRENT_LAW_ONLY,),
+                  page={"limit": request.limit, "next_after": str(start + request.limit) if start + request.limit < len(rows) else None, **changed_totals(request.db)})
+
+
+def document_changed_sections(request: Request) -> Answer:
+    request.one("document", request.path_args["id"])
+    return Answer(changed_sections_of(request.db, "WHERE x.document_id = ?", (request.path_args["id"],)), CHANGED_TABLES, statements=CHANGED_STATEMENTS,
+                  caveats=_changed_caveats(request.db))
+
+
 SERVICE_AREAS_ARE = ("A service area is a group of services a kommune provides, such as barnehage or barnevern. The link from a section of a law to a "
                      "service area is written by this project: the section that sets up the service, and the age group it is for. No person who "
                      "knows the field has gone through the links; each is a draft for a person to judge. A service area rests on many provisions, "
@@ -926,6 +980,15 @@ NORWEGIAN: dict[str, str] = {
     CHANGES_REACH: ("Det som henger på et endret dokument, er talt fra lenkene i dataene: paragrafene som nevner endringsloven, og det som viser til "
                     "dokumentet fra andre dokumenter. Tallet sier hva som er knyttet til dokumentet, ikke hva endringen betydde for noe av det. "
                     "For en forskrift telles ingen paragrafer som nevner endringen: notene under forskrifter er ikke lest."),
+    CHANGED_SECTIONS_ARE: ("En endret paragraf er en paragraf i en lov der noten nevner den loven som lovens hode oppgir som siste endring. Begge deler "
+                           "er Lovdatas egne ord i filene fra én dag; to dager er ikke sammenlignet. En paragraf som endringsloven opphevet helt, kan "
+                           "være borte fra filene og står da ikke i listen, så en lov uten paragrafer i listen er ikke dermed uendret. En note nevner "
+                           "en lov fordi den endret paragrafen, tilføyde den eller fastsatte når en endring gjelder fra. Hva endringen gikk ut på, "
+                           "står ikke her. Bare lover: notene under forskrifter er ikke lest."),
+    CHANGED_SECTIONS_REST: ("Det som hviler på en endret paragraf, er talt fra lenker i bygget: rapporteringsskjemaene som oppgir paragrafen som "
+                            "lovhjemmel, og, der bygget har dem, prosjektets egne utkast til tjenestetyper og mulige kommuneplikter, som ingen person "
+                            "har validert. Et tall sier at noe er knyttet til paragrafen. Det sier ikke at endringen betyr noe for det: den som "
+                            "eier skjemaet eller tjenesten, må selv lese endringen."),
     FORMS_ARE: ("Et skjema er et rapporteringsskjema i Oppgaveregisteret hos Brønnøysundregistrene: et skjema en statlig etat bruker for å hente inn "
                 "opplysninger fra næringslivet. Lovhjemmelen er den registeret selv oppgir, slått opp i Lovdatas filer. Ingenting er utledet av skjemaets "
                 "navn eller formål. Skjemaer og tjenester for innbyggere, og kommunenes, står ikke i registeret og er ikke med."),
@@ -967,6 +1030,9 @@ ROUTES: tuple[Route, ...] = (
           (Param("by", "the count to order by: " + ", ".join(SCREENING_BY)), *PAGING), ("section_indicator",)),
     Route("/v1/changes", "Documents by the day their last change applies from, newest first; the day can lie ahead (value case 7, first step)", changes, PAGING,
           ("document_change", "document")),
+    Route("/v1/changed-sections", "Sections of laws whose note names the act that changed the law last, newest first, with the forms and drafts that rest on each (value case 7)",
+          changed_sections, (Param("on", "only sections with at least one of these resting on them: " + ", ".join(CHANGED_ON)), *PAGING), CHANGED_TABLES),
+    Route("/v1/documents/{id}/changed-sections", "The sections of a law whose note names the act that changed the law last", document_changed_sections, (), CHANGED_TABLES),
     Route("/v1/documents/{id}/changes", "The act a document's header names as the one that changed it last", document_changes, (), ("document_change",)),
     Route("/v1/sections/{id}/changes", "The acts named in the notes under a section, newest first, each with the Storting decision behind it where Lovtidend has it (value case 4)", section_changes, (), ("section_change", "act_origin")),
     Route("/v1/service-types", "The project's draft list of the services of kommuner and fylkeskommuner, each with its legal basis: unreviewed (value case 5, a draft)",
