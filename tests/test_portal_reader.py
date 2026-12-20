@@ -85,6 +85,7 @@ REQUESTS: list[tuple[str, dict]] = [
     (f"/documents/{LAW}/screening", {"by": "forms", "limit": 200}), (f"/documents/{LAW}/screening", {"limit": 200}),
     (f"/sections/{S1}/changes", {}),
     (f"/documents/{LAW}/changes", {}),
+    (f"/documents/{LAW}/origin", {}), (f"/documents/{REG}/origin", {}),
     ("/changes", {"limit": 200}),
     (f"/sections/{S1}/eu-acts", {}),
     (f"/sections/{R1}/eu-acts", {}),
@@ -121,6 +122,9 @@ def test_the_reader_gives_what_the_api_gives(both):
             assert (mine["caveats"], mine["caveats_nb"], mine["provenance"], mine["statements"]) == (theirs["caveats"], theirs["caveats_nb"], theirs["provenance"], theirs["statements"]), route
             if route.endswith(f"{LAW}/forms"):
                 assert (mine["page"]["links"], mine["page"]["forms"]) == (theirs["page"]["links"], theirs["page"]["forms"])
+            continue
+        if route.endswith("/origin"):   # where a document came from: the whole answer, also when it is "nothing here"
+            assert all(mine.get(k) == theirs.get(k) for k in ("data", "caveats", "caveats_nb", "provenance", "statements")), route
             continue
         if isinstance(theirs["data"], dict):
             for key in ("id", "number", "title", "text", "status", "kind", "lov_id", "sections", "referred_by"):

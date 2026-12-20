@@ -11,7 +11,7 @@ import pytest
 
 from ogl_publish.api import FORMS_LICENCE, ROUTES, Api, openapi
 from ogl_publish.build import Build, BuildFailed, Input, publish
-from ogl_publish.steps import changes, duties, euacts, forms, lawgraph, screening
+from ogl_publish.steps import changes, duties, euacts, forms, lawgraph, origin, screening
 from ogl_publish.store import load, open_readonly
 from ogl_publish.tables import Column, Table, TableError, write_table
 
@@ -122,6 +122,33 @@ DUTY = {"id": "kommune_duty:2001-01-01-1:paragraf-2", "section": S2, "law": LAW,
         "review_status": "unreviewed", "type": "kommune_duty_section"}
 
 
+origin.FEWEST_ACTS = 1   # the bound is for Lovtidend's packs whole
+
+
+def origin_record(law: str, line: str, citations: list[tuple[str, int, str | None, str, str]], decisions: list[tuple[str, int, str, str | None]], **more) -> dict:
+    """A record as the connector ``lovtidend`` writes it: the line of the header and what was read from it."""
+    return {"law": law, "id": "law_origin:" + law[4:], "title": "Lov om endringer i lov om prøving", "short_title": None, "origin_text": line,
+            "citations": [{"kind": k, "number": n, "letter": letter, "session": s, "session_inherited": False, "supplement": None, "text": text} for k, n, letter, s, text in citations],
+            "law_decisions": [{"kind": k, "number": n, "session": s, "session_inherited": False, "stortinget_publication_id": pid} for k, n, s, pid in decisions],
+            "handling_text": "Stortingets første og andre gangs behandling hhv. 4. og 8. juni 2020.", "proposed_by": "Kunnskapsdepartementet", "changes_laws": [LAW],
+            "provenance": {"file": "lti/2020/nl-20200619-077.xml", "pack": "lovtidend-avd1-2001-2025.tar.bz2", "pack_sha256": "a" * 64, "retrieved_at": "2026-12-19T13:16:53Z"},
+            **more}
+
+
+AMENDING = "law:2020-06-19-77"
+ORIGINS = [
+    origin_record(AMENDING, "Prop. 96 L (2019–2020), Innst. 302 L (2019–2020), Lovvedtak 132 (2019–2020). Stortingets første og andre gangs behandling hhv. 4. og 8. juni 2020. "
+                            "Fremmet av Kunnskapsdepartementet.",
+                  [("prop", 96, "L", "2019-2020", "Prop. 96 L (2019–2020)"), ("innst", 302, "L", "2019-2020", "Innst. 302 L (2019–2020)"),
+                   ("lovvedtak", 132, None, "2019-2020", "Lovvedtak 132 (2019–2020)")], [("lovvedtak", 132, "2019-2020", "vedtak-201920-132")]),
+    origin_record(LAW, "Ot.prp.nr.54 (1999–2000), Innst.O.nr.20 (2000–2001) og Besl.O.nr.15 (2000–2001). Odels- og lagtingsvedtak hhv. 24. og 30. november 2000.",
+                  [("ot_prp", 54, None, "1999-2000", "Ot.prp.nr.54 (1999–2000)"), ("innst_o", 20, None, "2000-2001", "Innst.O.nr.20 (2000–2001)"),
+                   ("besl_o", 15, None, "2000-2001", "Besl.O.nr.15 (2000–2001)")], [("besl_o", 15, "2000-2001", "beso-200001-015")],
+                  title="Lov om prøving", handling_text="Odels- og lagtingsvedtak hhv. 24. og 30. november 2000. Fremmet av en som ikke er et departement", proposed_by="en som ikke er et departement"),
+]
+LOVTIDEND = dict(source="lovdata-lovtidend", licence="NLOD-2.0 (not stated for these files by the publisher)", licence_verified=False, attribution="Kilde: Lovdata, Norsk Lovtidend")
+
+
 def make_build(tmp_path: Path, graph: dict | None = None, **stated) -> Build:
     tmp_path.mkdir(parents=True, exist_ok=True)
     path = tmp_path / "graph.json"
@@ -129,17 +156,21 @@ def make_build(tmp_path: Path, graph: dict | None = None, **stated) -> Build:
     lovdata = {**dict(source="lovdata", licence="NLOD-2.0", licence_verified=True, attribution="Lovdata, NLOD 2.0"), **stated}
     (tmp_path / "forms.jsonl").write_text("".join(json.dumps(f) + "\n" for f in FORMS), "utf-8")
     (tmp_path / "duties.jsonl").write_text(json.dumps(DUTY) + "\n", "utf-8")
+    (tmp_path / "law_origin.jsonl").write_text("".join(json.dumps(o) + "\n" for o in ORIGINS), "utf-8")
     (tmp_path / "form_links.jsonl").write_text("".join(json.dumps(link) + "\n" for link in FORM_LINKS), "utf-8")
     brreg = dict(source="brreg-oppgaveregisteret", licence="NLOD-2.0 (not confirmed by the publisher)", licence_verified=False, attribution="Brønnøysundregistrene")
     build = Build([Input(name="law_graph", path=str(path), **lovdata),
                    Input(name="laws_pack", path=str(pack(tmp_path / "laws.tar.bz2", {"nl/nl-20010101-001.xml": LAW_FILE})), **lovdata),
                    Input(name="regulations_pack", path=str(pack(tmp_path / "regs.tar.bz2", {"sf/sf-20020202-0002.xml": REG_FILE})), **lovdata),
                    Input(name="forms", path=str(tmp_path / "forms.jsonl"), **brreg), Input(name="form_links", path=str(tmp_path / "form_links.jsonl"), **brreg),
-                   Input(name="kommune_duties", path=str(tmp_path / "duties.jsonl"), **lovdata)])
+                   Input(name="kommune_duties", path=str(tmp_path / "duties.jsonl"), **lovdata),
+                   Input(name="law_origin", path=str(tmp_path / "law_origin.jsonl"), **LOVTIDEND, content_sha256=origin.records_sha256(tmp_path / "law_origin.jsonl"),
+                         sha256_covers=origin.COVERS)])
     lawgraph.run(build, {})
     euacts.run(build, {})
     changes.run(build, {})
     forms.run(build, {})
+    origin.run(build, {})
     duties.run(build, {})
     screening.run(build, {})
     return build
@@ -245,6 +276,8 @@ def test_every_route_answers_with_the_envelope(api: Api):
             for entry in body["provenance"]:
                 if entry["input"] in ("forms", "form_links"):   # the register: its licence is not confirmed, and every answer says so
                     assert entry["source"] == "brreg-oppgaveregisteret" and entry["licence_verified"] is False and "not confirmed" in entry["licence"]
+                elif entry["input"] == "law_origin":   # Lovtidend: Lovdata's list names no licence for the files, and every answer built on them says so
+                    assert entry["source"] == "lovdata-lovtidend" and entry["licence_verified"] is False and "not stated" in entry["licence"]
                 else:
                     assert entry["source"] == "lovdata" and entry["licence"] == "NLOD-2.0" and entry["licence_verified"] is True
                     assert entry["input"] in ("law_graph", "laws_pack", "regulations_pack", "kommune_duties")   # the last: our reading of Lovdata's words
@@ -638,6 +671,88 @@ def test_a_sections_history_is_the_acts_its_note_names_newest_first(api: Api):
     assert all(r["note"].startswith("Endret ved lover 7 mai 2010 nr. 16") for r in body["data"])
     assert get(api, f"/v1/sections/{S2}/changes")["data"] == [] and any("as it stands, not as it stood" in c for c in body["caveats"])
     assert body["statements"]["link_class"] == "asserted" and len(body["caveats_nb"]) == len(body["caveats"])
+
+
+def test_an_act_in_a_sections_history_comes_with_the_storting_decision_lovtidend_names(api: Api):
+    body = get(api, f"/v1/sections/{S1}/changes")
+    by_act = {r["act_id"]: r["origin"] for r in body["data"]}
+    found = by_act[AMENDING]
+    assert (found["proposal"], found["recommendation"], found["law_decision"]) == ("Prop. 96 L (2019–2020)", "Innst. 302 L (2019–2020)", "Lovvedtak 132 (2019–2020)")
+    assert found["law_decision_id"] == "vedtak-201920-132" and found["proposed_by"] == "Kunnskapsdepartementet" and found["in_build"] is False
+    assert found["law_decision_url"] == "https://www.stortinget.no/no/Saker-og-publikasjoner/Vedtak/Beslutninger/Lovvedtak/2019-2020/vedtak-201920-132/"
+    assert [(n["part"], n.get("id")) for n in found["named"]] == [("proposal", None), ("recommendation", None), ("law_decision", "vedtak-201920-132")]
+    # an act Lovtidend's files do not hold, and a regulation, have none: the answer says nothing of them, and says from which year it knows
+    assert by_act["law:2010-05-07-16"] is None and by_act["forskrift:2020-12-11-2700"] is None
+    assert any("start in 2001" in c for c in body["caveats"]) and len(body["caveats_nb"]) == len(body["caveats"])
+    assert [(e["input"], e["licence_verified"]) for e in body["provenance"]] == [("law_origin", False), ("laws_pack", True)]
+    (last,) = get(api, f"/v1/documents/{LAW}/changes")["data"]
+    assert last["origin"]["law_decision_id"] == "vedtak-201920-132"
+
+
+def test_where_a_law_itself_came_from_and_that_a_regulation_has_no_such_line(api: Api):
+    body = get(api, f"/v1/documents/{LAW}/origin")
+    found = body["data"]["origin"]
+    assert body["data"]["known_from"] == 2001 and body["statements"]["link_class"] == "asserted" and found["in_build"] is True
+    assert found["law_decision_url"] == "https://www.stortinget.no/no/Saker-og-publikasjoner/Vedtak/Beslutninger/Odelstinget/2000-2001/beso-200001-015/"
+    # who put it forward is kept only when it is a ministry or Stortinget; anything else is left out, also from the words on the handling
+    assert found["proposed_by"] is None and found["handling"] == "Odels- og lagtingsvedtak hhv. 24. og 30. november 2000."
+    assert "ikke er et departement" not in json.dumps(body, ensure_ascii=False)
+    assert get(api, f"/v1/documents/{REG}/origin")["data"] == {"document_id": REG, "kind": "forskrift", "origin": None, "known_from": 2001}
+
+
+@pytest.mark.parametrize(("change", "check"), [
+    ({"law": "law:1999-06-19-77"}, "dated 2001 or later"),
+    ({"law": LAW}, "no act is there twice"),
+    ({"law_decisions": [], "citations": ORIGINS[0]["citations"][:2]}, "every act names a law decision"),
+    ({"law_decisions": [{"kind": "lovvedtak", "number": 132, "session": "2019-2020", "stortinget_publication_id": "vedtak-2019-132"}]}, "every law decision named has an id and an address"),
+])
+def test_an_origin_that_is_not_a_law_from_2001_with_a_law_decision_stops_the_build(tmp_path: Path, change: dict, check: str):
+    build = make_build(tmp_path)
+    build.checks.clear()
+    build.tables.pop("act_origin")
+    (tmp_path / "law_origin.jsonl").write_text("".join(json.dumps(o) + "\n" for o in [{**ORIGINS[0], **change}, ORIGINS[1]]), "utf-8")
+    origin.run(build, {})
+    assert [c["check"] for c in build.checks if not c["passed"] and check in c["check"]], [c for c in build.checks if not c["passed"]]
+
+
+@pytest.mark.parametrize(("value", "kept"), [
+    ("Kunnskapsdepartementet", True), ("Barne-, likestillings- og inkluderingsdepartementet", True), ("Klima- og miljødepartement", True),
+    ("Departementet", True), ("Stortinget", True), ("en som ikke er et departement", False), ("Kari Nordmann", False),
+    ("representanten Kari Nordmann og Kunnskapsdepartementet", False), ("", False),
+])
+def test_who_put_a_law_forward_is_kept_only_when_it_has_the_shape_of_a_ministrys_name(value: str, kept: bool):
+    assert origin.is_body(value) is kept
+
+
+def test_the_address_of_a_law_decision_is_built_only_for_shapes_that_have_been_opened():
+    assert origin.decision_url("vedtak-202526-072").endswith("/Lovvedtak/2025-2026/vedtak-202526-072/")
+    assert origin.decision_url("beso-199900-015").endswith("/Odelstinget/1999-2000/beso-199900-015/")
+    assert origin.decision_url("vedtak-202527-072") is None and origin.decision_url("besl-200001-015") is None and origin.decision_url("") is None
+
+
+def test_when_and_from_which_nights_pack_the_lines_were_read_is_not_in_the_build(tmp_path: Path):
+    first, second = tmp_path / "a.jsonl", tmp_path / "b.jsonl"
+    first.write_text("".join(json.dumps(o) + "\n" for o in ORIGINS), "utf-8")
+    later = [dict(o, provenance=dict(o["provenance"], retrieved_at="2026-12-21T02:00:00Z", pack_sha256="b" * 64)) for o in ORIGINS]
+    second.write_text("".join(json.dumps(o) + "\n" for o in later), "utf-8")
+    assert origin.records_sha256(first) == origin.records_sha256(second)
+    second.write_text("".join(json.dumps(dict(o, origin_text="x")) + "\n" for o in later), "utf-8")
+    assert origin.records_sha256(first) != origin.records_sha256(second)
+
+
+def test_a_build_without_lovtidend_says_nothing_of_where_acts_came_from(tmp_path: Path):
+    path = tmp_path / "graph.json"
+    path.write_text(json.dumps(small_graph()), "utf-8")
+    lovdata = dict(source="lovdata", licence="NLOD-2.0", licence_verified=True, attribution="Lovdata, NLOD 2.0")
+    build = Build([Input(name="law_graph", path=str(path), **lovdata),
+                   Input(name="laws_pack", path=str(pack(tmp_path / "laws.tar.bz2", {"nl/nl-20010101-001.xml": LAW_FILE})), **lovdata),
+                   Input(name="regulations_pack", path=str(pack(tmp_path / "regs.tar.bz2", {"sf/sf-20020202-0002.xml": REG_FILE})), **lovdata)])
+    for step in (lawgraph.run, euacts.run, changes.run, screening.run):
+        step(build, {})
+    without = Api(load(build.write(tmp_path / "builds"), tmp_path / "served"))
+    status, body = without.answer("GET", f"/v1/sections/{S1}/changes", "")
+    assert status == 200 and all("origin" not in r for r in body["data"]) and not any("Lovtidend" in c for c in body["caveats"])
+    assert [e["input"] for e in body["provenance"]] == ["laws_pack"] and without.answer("GET", f"/v1/documents/{LAW}/origin", "")[0] == 404
 
 
 def test_what_changed_last_comes_newest_first_with_what_hangs_on_it(api: Api):

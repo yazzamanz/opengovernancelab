@@ -294,9 +294,9 @@ const NOW = [
     go: ["search/section/" + encodeURIComponent("rett til plass i barnehage"), "Se eksempel: rett til plass i barnehage"],
     limits: "Søket finner ord, ikke mening, og skriver ingen svar. Et treff er alltid tekst fra kilden." },
   { over: "Paragrafens historikk", title: "Hva har endret en paragraf?",
-    text: "Se hvilke lover som har endret en paragraf, nyeste først, slik Lovdata oppgir det i noten under paragrafen.",
+    text: "Se hvilke lover som har endret en paragraf, nyeste først, slik Lovdata oppgir det i noten under paragrafen. For lover fra 2001 står proposisjonen, innstillingen og Stortingets lovvedtak ved siden av.",
     go: ["section/" + encodeURIComponent("section:2005-06-17-64:kapittel-4-paragraf-6"), "Se eksempel: barnehageloven § 16"],
-    limits: "Gjelder lover, ikke forskrifter. Hva hver endring gikk ut på, og stortingsvedtaket bak, er ikke med." },
+    limits: "Gjelder lover, ikke forskrifter. Hva hver endring gikk ut på, er ikke med. Stortingets vedtak er med for lover kunngjort fra 2001, slik Lovdata oppgir det; saken og voteringen i Stortinget er ikke med." },
   { over: "Verdieksempel 5 · første steg", title: "Hva er endret sist?",
     text: "Se hvilke lover og forskrifter som sist ble endret, og hvor mye som viser til hver av dem.",
     go: ["changes", "Se listen over sist endrede dokumenter"],
@@ -316,9 +316,8 @@ const NOW = [
 ];
 const LATER = [
   { title: "Tjenester for innbyggere, og kommunenes", text: "Koble tjenestene folk og kommuner bruker til lovhjemlene sine. Felles datakatalog oppgir i dag lovhjemmel for 8 av 1 610 tjenester.", issue: 23, over: "Verdieksempel 5" },
-  { title: "Stortingsvedtaket bak en endring", text: "Koble hver endring av en paragraf til vedtaket og saken i Stortinget.", issue: 119 },
   { title: "Varsel når en lov endres", text: "Si fra til dem som eier et skjema eller en tjeneste når lovgrunnlaget endres. Første steg er lagt ut: listen over sist endrede dokumenter, som kan følges som feed. Det som gjenstår, er hvilken paragraf som ble endret.", issue: 120, over: "Verdieksempel 5" },
-  { title: "Fra høring til vedtak", text: "Følg en lov fra høring og proposisjon til vedtak og votering, på én side.", issue: 121 },
+  { title: "Fra høring til vedtak", text: "Følg en lov fra høring og proposisjon til sak, vedtak og votering i Stortinget, på én side. Lovvedtaket bak hver endring er lagt ut; saken og voteringen gjenstår.", issue: 121 },
   { title: "Kostnad og brukere per bestemmelse", text: "Hvor mange som bruker tjenestene under en bestemmelse, og hva de koster.", issue: 18, over: "Verdieksempel 1" },
 ];
 async function home() {
@@ -679,7 +678,8 @@ async function section(id) {
   // data is a link; most amending acts are not, since the packs hold the laws in force and not the acts that changed them.
   const actName = r => r.act_title ? docName(r.act_title, r.act_short_title) : actWords(r.act_href);
   const endrer = unique(history.data.filter(r => r.role !== "commencement").map(r => ({ label: actName(r), sub: r.act_title && r.act_date ? day(r.act_date) : null,
-    hash: r.act_title ? "document/" + enc(r.act_id) : "act:" + r.act_href, real: Boolean(r.act_title) }))).map(n => n.real ? n : { ...n, hash: null });
+    hash: r.act_title ? "document/" + enc(r.act_id) : "act:" + r.act_href, real: Boolean(r.act_title), origin: r.origin, act: r.act_id, date: r.act_date }))).map(n => n.real ? n : { ...n, hash: null });
+  const withOrigin = history.data.some(r => r.origin !== undefined);   // the build knows where acts came from
   const ut = unique(outgoing.data.map(r => r.to_id
     ? { label: r.to_kind === "section" ? sectionName(r.to_section_number) : docName(r.to_document_title, r.to_document_short_title),
         sub: r.to_kind === "section" ? docName(r.to_document_title, r.to_document_short_title) : (KIND[r.to_kind] || ""), hash: r.to_kind === "section" ? "section/" + enc(r.to_id) : "document/" + enc(r.to_document_id), row: r }
@@ -725,8 +725,11 @@ async function section(id) {
     list("hjemmel", hjemmel, "Ingen i datagrunnlaget."), list("henviser", henviser, "Ingen i datagrunnlaget."),
     el("section", { class: "group", id: "liste-endrer", tabindex: "-1", "aria-label": "Paragrafens historikk" },
       el("h3", {}, "Paragrafens historikk (" + number(endrer.length) + ")"),
-      endrer.length ? [el("p", { class: "soft" }, "Lover og forskrifter som noten under paragrafen nevner, nyeste først. Hva hver endring gikk ut på, står ikke i dataene."),
-        el("ul", { class: "list" }, endrer.map(n => el("li", {}, n.hash ? link(n.hash, n.label) : n.label, n.sub ? el("span", { class: "tag", style: "margin-left:8px" }, n.sub) : null))),
+      endrer.length ? [el("p", { class: "soft" }, "Lover og forskrifter som noten under paragrafen nevner, nyeste først. ",
+          withOrigin ? "For lover kunngjort fra " + ORIGIN_FROM + " står forslaget, innstillingen og Stortingets lovvedtak under, slik Lovdata oppgir dem i Norsk Lovtidend. " : "",
+          "Hva hver endring gikk ut på, står ikke i dataene."),
+        el("ul", { class: "list" }, endrer.map(n => el("li", {}, n.hash ? link(n.hash, n.label) : n.label, n.sub ? el("span", { class: "tag", style: "margin-left:8px" }, n.sub) : null,
+          n.origin ? originLine(n.origin) : withOrigin && beforeOrigin(n.act) ? el("div", { class: "soft" }, "Kunngjort før " + ORIGIN_FROM + ": Stortingets vedtak er ikke i dataene.") : null))),
         el("details", {}, el("summary", {}, "Noten slik Lovdata skriver den"), el("p", { class: "soft" }, history.data[0].note))]
         : el("p", { class: "soft" }, d.kind === "law" ? "Paragrafen har ingen note om endringer i datagrunnlaget." : "Notene i forskrifter er ikke lest, så historikken til paragrafer i forskrifter er ikke med.")),
     list("ut", ut, "Ingen som er plassert på et dokument i datagrunnlaget."),
@@ -739,7 +742,7 @@ async function section(id) {
       el("ul", { class: "list" }, duty.data.map(dutyItem)), caveats(duty)) : null,
     incoming.cut || outgoing.cut ? el("p", { class: "soft" }, "Listene er kuttet ved 1000 rader.") : null,
     caveats(incoming));
-  foot(body, onSection);
+  foot(body, onSection, withOrigin ? history : null);
   // Layer 2, fetched after the view is shown: how much refers in turn to each regulation issued under the section.
   if (regs.length) {
     const BOUND = 40;
@@ -766,6 +769,7 @@ async function documentView(id) {
   acts.page.next_after = null;
   const d = body.data;
   const lastChange = (await api("/documents/" + enc(id) + "/changes").catch(() => ({ data: [] }))).data;
+  const origin = await api("/documents/" + enc(id) + "/origin").catch(() => null);   // null when the build does not know where acts came from
   visit(short(docName(d.title, d.short_title), 30));
   const sectionList = el("ul", { class: "list" });
   const addSections = b => sectionList.append(...b.data.map(s => el("li", {}, link("section/" + enc(s.id), (s.number.startsWith("art-") ? "Art. " + s.number.slice(4) : "§ " + s.number) + (s.title && !s.title.startsWith("§") ? " " + s.title : "")),
@@ -807,7 +811,10 @@ async function documentView(id) {
     d.eli ? el("p", { class: "soft" }, "Kjennemerke (ELI): ", d.eli) : null,
     d.sections ? el("p", {}, link("screening-doc/" + enc(id) + "/regulations_under", "Se tellinger per paragraf: hva som henger på hver av dem")) : null,
     lastChange.length ? el("p", {}, el("span", { class: "tag draft" }, "Sist endret"), " ", lastChange[0].in_force ? "Siste endring gjelder fra " + day(lastChange[0].in_force) + ", ved " : "Ved ",
-      lastChange.map((c, i) => [i ? ", " : "", actWords(c.act_href)]), ". ", lastChange[0].sections_naming_the_act ? number(lastChange[0].sections_naming_the_act) + " paragrafer nevner den i sin note." : "") : null,
+      lastChange.map((c, i) => [i ? ", " : "", actWords(c.act_href)]), ". ", lastChange[0].sections_naming_the_act ? number(lastChange[0].sections_naming_the_act) + " paragrafer nevner den i sin note." : "",
+      lastChange.filter(c => c.origin).map(c => originLine(c.origin))) : null,
+    origin && origin.data.origin ? el("p", { id: "opphav" }, el("span", { class: "tag draft" }, "Stortingets vedtak"), " Loven kom fra: ", originLine(origin.data.origin)) : null,
+    origin && !origin.data.origin && beforeOrigin(d.id) ? el("p", { class: "soft", id: "opphav" }, "Loven er kunngjort før " + ORIGIN_FROM + ". Stortingets vedtak bak den er ikke i dataene.") : null,
     hasPicture ? [el("p", { class: "overline" }, "Utforsker"), el("h2", { class: "small" }, "Dokumentet og det det henger sammen med"),
       el("p", { class: "soft" }, "Velg en boks for å sette den i midten. Tallene under hver boks sier hvor mange bestemmelser som viser hit, eller hvor mange som viser til paragrafen."), picture,
       into.cut ? el("p", { class: "soft" }, "Bildet bygger på de første 1000 henvisningene til dokumentet.") : null] : null,
@@ -817,7 +824,7 @@ async function documentView(id) {
       named.length ? [el("p", {}, el("span", { class: "tag" }, "Nevnt"), " (også endringsrettsakter)"), el("ul", {}, named.map(actItem))] : null, caveats(acts)] : null,
     skjema.length ? formsList("liste-skjema", "Skjemaer som oppgir dokumentet eller en paragraf i det som hjemmel", onDocument.data, onDocument) : null,
     ...inBlock, caveats(incoming));
-  foot(body, onDocument);
+  foot(body, onDocument, origin);
 }
 
 async function euAct(act) {
@@ -850,6 +857,14 @@ async function euAct(act) {
   foot(body);
 }
 
+// Where an act came from, as Lovdata's line in Norsk Lovtidend names it: the proposal, the committee's recommendation and
+// the law decision. A law decision is a link to its page at stortinget.no. The open files of Lovtidend start in 2001.
+const ORIGIN_FROM = 2001;
+const beforeOrigin = act => /^law:\d{4}-/.test(act || "") && Number(act.slice(4, 8)) < ORIGIN_FROM;
+function originLine(o) {
+  return el("div", { class: "soft" }, o.named.flatMap((n, i) => [i ? " · " : "", n.url ? el("a", { href: n.url, rel: "noopener" }, n.text) : n.text]),
+    o.proposed_by ? " · fremmet av " + o.proposed_by : "");
+}
 // "lov/2020-06-19-91" as it is cited: "lov 19.6.2020 nr. 91".
 function actWords(href) {
   const m = /^(lov|forskrift)\/(\d{4})-(\d{2})-(\d{2})(?:-(\d+))?/.exec(href || "");

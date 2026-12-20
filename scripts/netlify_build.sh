@@ -4,7 +4,7 @@
 #   bash scripts/netlify_build.sh
 #
 # What it does, in order: installs this repository, fetches Lovdata's two packs of current law (NLOD 2.0), builds the
-# law graph, reads Brønnøysund's register of reporting forms, makes the build (hard checks; a failed check stops here and nothing is published), loads it, and writes
+# law graph, reads Brønnøysund's register of reporting forms and Lovdata's packs of Norsk Lovtidend, makes the build (hard checks; a failed check stops here and nothing is published), loads it, and writes
 # it out as plain files with the portal page (docs/adr/0003). Netlify then publishes dist/.
 #
 # Set OGL_PACKS_DIR to a folder that already holds the two packs to build without fetching them.
@@ -59,6 +59,26 @@ echo "== duty candidates (this project's reader, on the graph)"
 "$PYTHON" -m ogl_ontology.duties "$WORK/corpus_graph.json" --out "$WORK/duties" > "$WORK/duties.log"
 wc -l "$WORK/duties/kommune_duty_sections.jsonl"
 
+# Where each act came from: the proposal, the committee's recommendation and Stortinget's law decision, as Lovdata's
+# header in Norsk Lovtidend names them. The packs of Lovtidend avd. I are Lovdata's open data; which files there are is
+# read from Lovdata's own list, since the file for the years behind us changes its name at each new year. Lovdata's
+# list names no licence for these files; the build carries them with licence_verified false, and the owner decided on
+# 20 Dec 2026 that the source is used and named. If the packs cannot be read the script stops here and the live site
+# stays as it is. Set OGL_LOVTIDEND_DIR to a folder that already holds the packs to build without fetching them.
+echo "== Norsk Lovtidend: where each act came from"
+LTI="${OGL_LOVTIDEND_DIR:-$WORK/lovtidend}"
+mkdir -p "$LTI" "$WORK/origin"
+if ! ls "$LTI"/lovtidend-avd1-*.tar.bz2 > /dev/null 2>&1; then
+  curl -fsSL --retry 3 -o "$WORK/lovdata-list.json" "https://api.lovdata.no/v1/publicData/list"
+  for pack in $("$PYTHON" -c "import json, re, sys; print(' '.join(f['filename'] for f in json.load(open(sys.argv[1])) if re.fullmatch(r'lovtidend-avd1-[0-9-]+\.tar\.bz2', f['filename'])))" "$WORK/lovdata-list.json"); do
+    curl -fsSL --retry 3 -o "$LTI/$pack" "https://api.lovdata.no/v1/publicData/get/$pack"
+  done
+fi
+lovtidend_packs=()
+for pack in "$LTI"/lovtidend-avd1-*.tar.bz2; do lovtidend_packs+=(--pack "$pack"); done
+"$PYTHON" -m lovtidend origin "${lovtidend_packs[@]}" --out "$WORK/origin" > "$WORK/origin.log"
+wc -l "$WORK/origin/law_origin.jsonl"
+
 # No time of fetching goes into the build: the same packs and the same code then give the same build id and the same
 # files, byte for byte, so a night when Lovdata changed nothing publishes nothing new. When the law data is from is
 # read from the packs themselves.
@@ -68,6 +88,7 @@ rm -rf "$WORK/builds" "$WORK/served" dist
   --laws "$PACKS/gjeldende-lover.tar.bz2" --forskrifter "$PACKS/gjeldende-sentrale-forskrifter.tar.bz2" \
   --forms "$FORMS/oppgaveregisteret_forms.jsonl" --form-links "$WORK/form-links/service_law_links_asserted.jsonl" \
   --duties "$WORK/duties/kommune_duty_sections.jsonl" \
+  --law-origin "$WORK/origin/law_origin.jsonl" \
   --out "$WORK/builds" --publish
 build=$("$PYTHON" -c "import json; print(json.load(open('$WORK/builds/current.json'))['build_id'])")
 
@@ -97,7 +118,8 @@ echo "== the page's own reader, run over the folder, against the database (stops
 
 # The earlier page for six sections (site/index.html) is not copied into dist/. Its data file is built from sources whose
 # licence the contract marks as not verified (SSB, Klass, Felles datakatalog), and issue #125 says such data is linked
-# and counted, not offered for download, until the publisher has confirmed. The forms from Oppgaveregisteret are the
-# one exception, by the owner's decision of 20 Dec 2026: they are in the build, marked as not confirmed everywhere.
+# and counted, not offered for download, until the publisher has confirmed. The owner decided on 20 Dec 2026 that such
+# sources are used and named: the forms from Oppgaveregisteret and the lines from Norsk Lovtidend are in the build, each
+# with its licence flag false. The earlier page is still not copied; its value cases enter the build as steps.
 
 echo "== done: build $build in dist/"

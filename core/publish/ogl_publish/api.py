@@ -323,6 +323,47 @@ CHANGES_REACH = ("What hangs on a changed document is counted from the links in 
                  "For a regulation no section is counted as naming the act: the notes under regulations are not read.")
 
 
+ORIGIN_IS = ("Where an act came from is the line Lovdata writes in the act's header in Norsk Lovtidend: the proposal, the committee's recommendation "
+             "and Stortinget's law decision. It is Lovdata's statement. Stortinget has not been asked, and the text of the documents named is not "
+             "here. Lovtidend's open files start in 2001: an act announced before that has no origin here, which does not say that it had no decision. "
+             "The address of a law decision is built from its number the way Stortinget numbers them.")
+ORIGIN_FIELDS = "act_id, title, short_title, in_build, proposal, recommendation, law_decision, law_decision_id, law_decision_url, named, handling, proposed_by"
+ORIGIN_FIRST_YEAR = 2001
+
+
+def _has_origin(request: Request) -> bool:
+    return bool(request.rows("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'act_origin'"))
+
+
+def _origin(row: dict[str, Any]) -> dict[str, Any]:
+    return dict(row, named=json.loads(row["named"]) if isinstance(row["named"], str) else row["named"], in_build=bool(row["in_build"]))
+
+
+def _with_origin(request: Request, rows: list[dict[str, Any]]) -> bool:
+    """Put on each row the origin of the act it names, or None. False, and nothing is put, when the build has no origins."""
+    if not _has_origin(request):
+        return False
+    acts = sorted({r["act_id"] for r in rows if r.get("act_id")})
+    found: dict[str, dict[str, Any]] = {}
+    for start in range(0, len(acts), 500):
+        part = acts[start:start + 500]
+        for row in request.rows(f'SELECT {ORIGIN_FIELDS} FROM "act_origin" WHERE act_id IN ({", ".join("?" * len(part))})', part):
+            found[row["act_id"]] = _origin(row)
+    for row in rows:
+        row["origin"] = found.get(row.get("act_id"))
+    return True
+
+
+def document_origin(request: Request) -> Answer:
+    """Where a document itself came from: the proposal, the recommendation and the law decision (value case 4)."""
+    if not _has_origin(request):
+        raise ApiError(404, "this build has no origins of acts")
+    document = request.one("document", request.path_args["id"])
+    found = request.rows(f'SELECT {ORIGIN_FIELDS} FROM "act_origin" WHERE act_id = ?', (document["id"],))
+    return Answer({"document_id": document["id"], "kind": document["kind"], "origin": _origin(found[0]) if found else None, "known_from": ORIGIN_FIRST_YEAR},
+                  ("act_origin", "document"), statements=ASSERTED, caveats=(ORIGIN_IS,))
+
+
 def section_changes(request: Request) -> Answer:
     """The acts named in the notes under one section, newest first (value case 4)."""
     request.one("section", request.path_args["id"])
@@ -330,7 +371,9 @@ def section_changes(request: Request) -> Answer:
         'SELECT c.id, c.act_id, c.act_href, c.act_date, c.role, c.note, d.title AS act_title, d.short_title AS act_short_title '
         'FROM "section_change" AS c LEFT JOIN "document" AS d ON d.id = c.act_id WHERE c.section_id = ? '
         "ORDER BY COALESCE(c.act_date, '') DESC, c.id", (request.path_args["id"],))
-    return Answer(rows, ("section_change",), statements=ASSERTED, caveats=(CHANGES_ARE, CURRENT_LAW_ONLY))
+    has = _with_origin(request, rows)
+    return Answer(rows, ("section_change",) + (("act_origin",) if has else ()), statements=ASSERTED,
+                  caveats=(CHANGES_ARE,) + ((ORIGIN_IS,) if has else ()) + (CURRENT_LAW_ONLY,))
 
 
 def changes(request: Request) -> Answer:
@@ -360,7 +403,8 @@ def document_changes(request: Request) -> Answer:
     request.one("document", request.path_args["id"])
     rows = request.rows('SELECT document_id, ordinal, act_id, act_href, from_date, in_force, sections_naming_the_act FROM "document_change" '
                         "WHERE document_id = ? ORDER BY ordinal", (request.path_args["id"],))
-    return Answer(rows, ("document_change",), statements=ASSERTED, caveats=(CHANGES_ARE,))
+    has = _with_origin(request, rows)
+    return Answer(rows, ("document_change",) + (("act_origin",) if has else ()), statements=ASSERTED, caveats=(CHANGES_ARE,) + ((ORIGIN_IS,) if has else ()))
 
 
 FORMS_ARE = ("A form is a reporting form in Brønnøysund's Oppgaveregisteret: a form a state body uses to collect information from businesses. "
@@ -621,6 +665,10 @@ NORWEGIAN: dict[str, str] = {
                        "lokale forskrifter; henvisninger som ikke kunne plasseres på et dokument; hvor lang eller vanskelig en tekst er; hva pliktene "
                        "i den koster. Endringslover i noter telles bare for lover, fordi notene i forskrifter ikke er lest, og notene går ulikt langt "
                        "tilbake for ulike paragrafer. Tallene kan ikke sammenlignes mellom lover av ulik alder og størrelse uten å vite det."),
+    ORIGIN_IS: ("Hvor en lov kom fra, er linjen Lovdata skriver i lovens hode i Norsk Lovtidend: forslaget, komiteens innstilling og Stortingets "
+                "lovvedtak. Det er Lovdatas opplysning. Stortinget er ikke spurt, og teksten i dokumentene som nevnes, er ikke her. De åpne filene "
+                "fra Lovtidend begynner i 2001: en lov kunngjort før det har ingen slik opplysning her, og det betyr ikke at den ikke hadde noe vedtak. "
+                "Adressen til et lovvedtak er laget av nummeret slik Stortinget nummererer dem."),
     CHANGES_ARE: ("En endring er det Lovdatas filer sier om den: noten under en del av en lov, som nevner lovene som har endret den, og dokumenthodets "
                   "opplysning om hvilken lov eller forskrift som endret dokumentet sist. Notene i forskrifter er ikke lest. Hva en endring gikk ut på, "
                   "står ikke her: filene har loven slik den er nå, ikke slik den var. Ingenting etter datoen for filene er med."),
@@ -669,7 +717,8 @@ ROUTES: tuple[Route, ...] = (
     Route("/v1/changes", "Documents by the day their last change applies from, newest first; the day can lie ahead (value case 7, first step)", changes, PAGING,
           ("document_change", "document")),
     Route("/v1/documents/{id}/changes", "The act a document's header names as the one that changed it last", document_changes, (), ("document_change",)),
-    Route("/v1/sections/{id}/changes", "The acts named in the notes under a section, newest first (value case 4)", section_changes, (), ("section_change",)),
+    Route("/v1/sections/{id}/changes", "The acts named in the notes under a section, newest first, each with the Storting decision behind it where Lovtidend has it (value case 4)", section_changes, (), ("section_change", "act_origin")),
+    Route("/v1/documents/{id}/origin", "Where a law came from: the proposal, the recommendation and Stortinget's law decision, for laws announced from 2001 on (value case 4)", document_origin, (), ("act_origin", "document")),
     Route("/v1/sections/{id}/eu-acts", "The EU acts linked from inside a section, one row per act", section_eu_acts, (), ("eu_act_mention",)),
     Route("/v1/sections/{id}/refers-to", "What a section refers to", section_refers_to,
           (Param("type", "one of " + ", ".join(REFERENCE_TYPES)), *PAGING), ("reference",)),
