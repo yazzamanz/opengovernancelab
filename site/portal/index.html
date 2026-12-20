@@ -125,6 +125,23 @@
   .trail [aria-current] { font-weight: 600; }
   .explorer { display:grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 20px; align-items: start; margin: 8px 0 20px; }
   @media (max-width: 58rem) { .explorer { grid-template-columns: minmax(0, 1fr); } }
+  .charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin: 12px 0; }
+  @media (max-width: 46rem) { .charts { grid-template-columns: minmax(0, 1fr); } }
+  .chart { margin: 0; border: 1px solid var(--line); border-radius: 8px; padding: 14px 14px 10px; background: var(--bg); }
+  .chart figcaption { font-weight: 500; margin-bottom: 4px; }
+  .chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .chart .band { fill: var(--accent); opacity: .16; }
+  .chart .main { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .chart .dot { fill: var(--accent); stroke: var(--bg); stroke-width: 2; }
+  .chart .hit { fill: transparent; }
+  .chart .grid { stroke: var(--line); stroke-width: 1; }
+  .chart text { fill: var(--soft); font-size: 12px; }
+  .chart text.value { fill: var(--ink); font-weight: 500; }
+  .figures { border-collapse: collapse; width: 100%; font-size: .95rem; margin: 8px 0 4px; }
+  .figures th, .figures td { text-align: right; padding: 6px 8px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+  .figures th:first-child, .figures td:first-child { text-align: left; }
+  .figures th:not(:first-child), .figures td:not(:first-child) { white-space: nowrap; }
+  .figures-wrap { overflow-x: auto; }
   .graphbox { margin: 10px 0 0; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); padding: 8px; }
   svg.graph { width: 100%; height: auto; display:block; }
   svg.graph .edge { stroke-width: 2; fill: none; }
@@ -1022,7 +1039,7 @@ async function serviceAreaView(id, line) {
     }
     const list = el("ol", { class: "list" });
     const draw = text => list.replaceChildren(...rows.filter(r => !text || r.region_name.toLowerCase().includes(text.toLowerCase()))
-      .sort((x, y) => x.region_name.localeCompare(y.region_name, "nb")).map(r => el("li", {}, el("strong", {}, r.region_name), el("span", { class: "tag", style: "margin-left:8px" }, r.region_code),
+      .sort((x, y) => x.region_name.localeCompare(y.region_name, "nb")).map(r => el("li", {}, el("strong", {}, link("service-area-kommune/" + enc(id) + "/" + enc(r.region_code), r.region_name)), el("span", { class: "tag", style: "margin-left:8px" }, r.region_code),
         el("div", {}, "Netto " + kroner(r.net) + (r.net_share_of_kommune_net_pct === null ? "" : " · " + number(r.net_share_of_kommune_net_pct) + " % av kommunens netto driftsutgifter")),
         chosen.users_label ? el("div", { class: "soft" }, r.users === null ? "SSB oppgir ikke brukertall for kommunen." : number(r.users) + " brukere · " + number(r.net_kroner_per_user) + " kr netto per bruker") : null,
         r.residents ? el("div", { class: "soft" }, number(r.residents) + " innbyggere i aldersgruppen · " + number(r.net_kroner_per_resident) + " kr netto per innbygger i gruppen") : null)));
@@ -1031,7 +1048,7 @@ async function serviceAreaView(id, line) {
     draw("");
     table.append(el("h2", { class: "small" }, "Kommune for kommune"),
       a.cost_lines.length > 1 ? el("p", {}, "Linje: ", a.cost_lines.flatMap((l, i) => [i ? " · " : "", l.id === chosen.id ? el("strong", {}, l.label) : link("service-area/" + enc(id) + "/" + enc(l.id), l.label)])) : null,
-      el("p", { class: "soft" }, chosen.label + ", regnskap " + chosen.year + ". " + number(rows.length) + " kommuner, i alfabetisk rekkefølge."), search, list);
+      el("p", { class: "soft" }, chosen.label + ", regnskap " + chosen.year + ". " + number(rows.length) + " kommuner, i alfabetisk rekkefølge. Velg en kommune for å se SSBs framskriving av aldersgruppen og kostnaden regnet framover."), search, list);
   }
   show(trailBar(), el("p", {}, el("span", { class: "tag draft" }, "Første utkast"), notReviewed(), el("span", { class: "tag" }, "ytes av " + (LEVEL[a.level] || a.level))),
     el("p", { class: "overline" }, "Brukere og kostnad"), el("h1", { class: "small" }, a.label),
@@ -1044,6 +1061,81 @@ async function serviceAreaView(id, line) {
       serviceAreaBlock({ ...a, label: "Samlet" }).lastChild),
     caveats(body), table);
   foot(body, kommuner);
+}
+// ---- one kommune: SSB's projection of the age group, and the cost carried forward at the same amount per resident ----
+const SVG = "http://www.w3.org/2000/svg";
+function svg(tag, attrs, ...children) {
+  const node = document.createElementNS(SVG, tag);
+  for (const [k, v] of Object.entries(attrs || {})) node.setAttribute(k, v);
+  for (const c of children.flat(Infinity)) if (c !== null && c !== undefined) node.append(c);
+  return node;
+}
+const signed = (n, words) => (n > 0 ? "+" : n < 0 ? "−" : "") + words(Math.abs(n));
+const percent = (now, then) => now ? signed(Math.round((then - now) / now * 1000) / 10, x => x.toLocaleString("nb-NO") + " %") : "";
+// One line with a band: `points` are {year, main, low, high}; the first is today and has main alone. The scale starts at zero.
+function forecastChart(title, points, words, describe) {
+  const W = 340, H = 190, left = 8, right = 8, top = 26, bottom = 28;
+  const years = points.map(p => Number(p.year)), y0 = Math.min(...years), y1 = Math.max(...years);
+  const top_value = Math.max(...points.flatMap(p => [p.main, p.low, p.high].filter(v => v !== null && v !== undefined)), 1) * 1.12;
+  const x = year => left + (W - left - right) * (y1 === y0 ? 0.5 : (Number(year) - y0) / (y1 - y0));
+  const y = value => top + (H - top - bottom) * (1 - value / top_value);
+  const path = list => list.map((p, i) => (i ? "L" : "M") + x(p[0]).toFixed(1) + " " + y(p[1]).toFixed(1)).join(" ");
+  const upper = points.map(p => [p.year, p.high ?? p.main]), lower = points.map(p => [p.year, p.low ?? p.main]).reverse();
+  const last = points.length - 1;
+  return el("figure", { class: "chart" }, el("figcaption", {}, title),
+    svg("svg", { viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": describe },
+      svg("line", { class: "grid", x1: left, x2: W - right, y1: y(0), y2: y(0) }),
+      svg("path", { class: "band", d: path(upper) + " " + path(lower).replace("M", "L") + " Z" }),
+      svg("path", { class: "main", d: path(points.map(p => [p.year, p.main])) }),
+      points.map((p, i) => [
+        svg("circle", { class: "dot", cx: x(p.year), cy: y(p.main), r: 4.5 }),
+        svg("text", { x: x(p.year), y: H - 8, "text-anchor": i === 0 ? "start" : i === last ? "end" : "middle" }, String(p.year)),
+        // the first value goes under its point when the line rises from it, so the label does not lie across the line
+        i === 0 ? svg("text", { class: "value", x: x(p.year), y: last > 0 && points[1].main > p.main ? y(p.main) + 20 : y(p.main) - 9, "text-anchor": "start" }, words(p.main)) : null,
+        i === last && i > 0 ? svg("text", { class: "value", x: x(p.year), y: y(p.high ?? p.main) - 9, "text-anchor": "end" }, words(p.main)) : null,
+        svg("circle", { class: "hit", cx: x(p.year), cy: y(p.main), r: 16 },
+          svg("title", {}, p.year + ": " + words(p.main) + (p.low !== undefined && p.low !== null ? " (lav " + words(p.low) + ", høy " + words(p.high) + ")" : ""))),
+      ])),
+    el("p", { class: "soft", style: "margin:6px 0 0" }, "Linjen er SSBs hovedalternativ. Feltet går fra lav til høy nasjonal vekst."));
+}
+function forecastOfLine(l, name) {
+  const by = {};
+  for (const f of l.forecast) (by[f.year] = by[f.year] || {})[f.alternative] = f;
+  const years = Object.keys(by).filter(y => by[y].MMMM).sort();
+  const head = el("h2", { class: "small" }, l.label);
+  const today = el("p", {}, "Regnskap " + l.year + ": netto " + kroner(l.net) + (l.net_share_of_kommune_net_pct === null ? "" : ", " + number(l.net_share_of_kommune_net_pct) + " % av kommunens netto driftsutgifter") + ". ",
+    l.residents ? number(l.residents) + " innbyggere " + groupWords(l.group_id) + " i " + l.residents_year + ", " + number(l.net_kroner_per_resident) + " kr netto per innbygger i gruppen." : "");
+  if (!years.length || !l.residents) return el("section", { class: "group" }, head, today,
+    el("p", { class: "soft" }, l.group_id ? "SSB har ingen framskriving som kan brukes for denne linjen i kommunen." : "Linjen har ingen aldersgruppe i loven, så den har ingen framskriving her."));
+  const pick = (year, field) => ({ year, main: by[year].MMMM[field], low: (by[year].LLML || by[year].MMMM)[field], high: (by[year].HHMH || by[year].MMMM)[field] });
+  const people = [{ year: l.residents_year, main: l.residents }, ...years.map(y => pick(y, "residents"))];
+  const money = [{ year: l.year, main: l.net }, ...years.map(y => pick(y, "net_at_unchanged_cost_per_resident"))];
+  const end = years[years.length - 1], final = by[end].MMMM;
+  const direction = final.residents === l.residents ? "like mange som" : final.residents > l.residents ? "flere enn" : "færre enn";
+  return el("section", { class: "group" }, head, today,
+    el("p", {}, el("strong", {}, "I " + end + " venter SSB " + number(final.residents) + " innbyggere " + groupWords(l.group_id) + " i " + name + " (" + percent(l.residents, final.residents) + "), " + direction + " i dag. "),
+      "Med samme beløp per innbygger i gruppen som i " + l.year + " blir det " + kroner(final.net_at_unchanged_cost_per_resident) + " i året, " + signed(final.net_change, kroner) + " mot regnskapet."),
+    el("div", { class: "charts" },
+      forecastChart("Innbyggere " + groupWords(l.group_id), people, number, "Innbyggere " + groupWords(l.group_id) + " i " + name + ": " + people.map(p => p.year + " " + number(p.main)).join(", ")),
+      forecastChart("Netto driftsutgifter ved uendret beløp per innbygger", money, kroner, "Netto driftsutgifter i " + name + " ved uendret beløp per innbygger: " + money.map(p => p.year + " " + kroner(p.main)).join(", "))),
+    el("p", { class: "soft" }, "De to linjene har samme form: kostnaden er regnet som innbyggertallet ganget med dagens beløp per innbygger, i " + l.year + "-kroner. Det er en utregning, ikke en prognose for budsjettet."),
+    el("div", { class: "figures-wrap" }, el("table", { class: "figures" },
+      el("thead", {}, el("tr", {}, ["År", "Innbyggere i gruppen", "Lav–høy", "Netto ved uendret beløp", "Lav–høy", "Endring mot " + l.year].map(h => el("th", { scope: "col" }, h)))),
+      el("tbody", {}, el("tr", {}, el("td", {}, "I dag (innbyggere " + l.residents_year + ", regnskap " + l.year + ")"), el("td", {}, number(l.residents)), el("td", {}, ""), el("td", {}, kroner(l.net)), el("td", {}, ""), el("td", {}, "")),
+        years.map((yr, i) => el("tr", {}, el("td", {}, yr), el("td", {}, number(people[i + 1].main)), el("td", {}, number(people[i + 1].low) + "–" + number(people[i + 1].high)),
+          el("td", {}, kroner(money[i + 1].main)), el("td", {}, kroner(money[i + 1].low) + " – " + kroner(money[i + 1].high)), el("td", {}, signed(by[yr].MMMM.net_change, kroner))))))));
+}
+async function serviceAreaKommuneView(id, code) {
+  const [area, body] = await Promise.all([api("/service-areas/" + enc(id)), api("/service-areas/" + enc(id) + "/kommuner/" + enc(code))]);
+  const k = body.data;
+  visit(short(k.region_name, 24) + " · " + short(area.data.label, 20));
+  show(trailBar(), el("p", {}, el("span", { class: "tag draft" }, "Første utkast"), el("span", { class: "tag" }, "Utregning, ikke budsjettprognose")),
+    el("p", { class: "overline" }, "Brukere og kostnad · framskriving"), el("h1", { class: "small" }, k.region_name + ": " + area.data.label),
+    el("p", {}, link("service-area/" + enc(id), "Alle kommuner i " + area.data.label)),
+    el("p", { class: "lead" }, "Hvor mange i aldersgruppen SSB venter i kommunen fram mot 2050, og hva tjenesten ville kostet om kommunen brukte like mye per innbygger i gruppen som i dag."),
+    el("p", {}, "Tallene for folk er SSBs. Tallene for kroner er prosjektets egen utregning: priser, lønn, hvor mange som bruker tjenesten, og kommunens egne valg er holdt uendret. Et lavere tall betyr færre innbyggere ganget med samme beløp, ikke en innsparing noen har funnet."),
+    k.lines.map(l => forecastOfLine(l, k.region_name)), caveats(body));
+  foot(body);
 }
 // ---- from proposal to vote (issue #121): a law decision with its case in Stortinget, for the sessions that were read ----
 const sessionWords = s => String(s || "").replace("-", "–");
@@ -1201,7 +1293,7 @@ function route() {
   if (ANCHORS.includes(name)) { home().then(() => { const target = document.getElementById(name); if (target) target.scrollIntoView(); }).catch(fail); return; }
   show(el("p", { class: "soft" }, "Henter …"));
   const go = name === "search" ? search(args[0], args.slice(1).join("/")) : name === "section" ? section(args.join("/")) : name === "document" ? documentView(args.join("/"))
-    : name === "eu-act" ? euAct(args.join("/")) : name === "changes" ? changesView() : name === "changed-sections" ? changedSectionsView(args[0]) : name === "changed-doc" ? changedDocumentView(args[0]) : name === "service-types" ? serviceTypesView() : name === "service-type" ? serviceTypeView(args[0]) : name === "catalogue" ? catalogueView() : name === "service-areas" ? serviceAreasView() : name === "service-area" ? serviceAreaView(args[0], args[1]) : name === "law-decisions" ? lawDecisionsView() : name === "law-decision" ? lawDecisionView(args[0]) : name === "duties" ? dutiesView() : name === "duties-doc" ? dutiesDocument(args[0]) : name === "screening" ? screeningView(args[0], null) : name === "screening-law" ? screeningView(args[0], "law") : name === "screening-forskrift" ? screeningView(args[0], "forskrift")
+    : name === "eu-act" ? euAct(args.join("/")) : name === "changes" ? changesView() : name === "changed-sections" ? changedSectionsView(args[0]) : name === "changed-doc" ? changedDocumentView(args[0]) : name === "service-types" ? serviceTypesView() : name === "service-type" ? serviceTypeView(args[0]) : name === "catalogue" ? catalogueView() : name === "service-areas" ? serviceAreasView() : name === "service-area-kommune" ? serviceAreaKommuneView(args[0], args[1]) : name === "service-area" ? serviceAreaView(args[0], args[1]) : name === "law-decisions" ? lawDecisionsView() : name === "law-decision" ? lawDecisionView(args[0]) : name === "duties" ? dutiesView() : name === "duties-doc" ? dutiesDocument(args[0]) : name === "screening" ? screeningView(args[0], null) : name === "screening-law" ? screeningView(args[0], "law") : name === "screening-forskrift" ? screeningView(args[0], "forskrift")
     : name === "screening-doc" ? screeningDocument(args[0], args[1]) : name === "form" ? formView(args.join("/")) : name === "forms" ? formsView(false) : name === "forms-outside" ? formsView(true) : home();
   go.then(() => { if (name) view.focus({ preventScroll: true }); }).catch(fail);  // after a change of view, the keyboard and a screen reader start at its top
   window.scrollTo(0, 0);

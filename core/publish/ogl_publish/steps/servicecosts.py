@@ -20,6 +20,13 @@ are in it. Kroner per user is worked out only over the kommuner that have both t
 and what households pay outside the kommune's accounts, is not here. A service area of the fylkeskommune has no
 figures here.
 
+**The forecast is SSB's projection of people and this project's arithmetic on the money.** For a line of cost with
+an age group, ``service_area_forecast_kommune`` has the residents SSB projects for the group in the kommune (main, low
+and high alternative), and what the line would cost if the kommune spent as much per resident in the group as in
+the accounting year, at that year's prices. It is not a forecast of a budget: prices, wages, the share of the group
+that uses the service, and what the kommune chooses to do are all held still. A lower figure is fewer residents
+times the same amount, not a saving anyone has found. Lines without an age group have no forecast.
+
 **Licence.** SSB states CC BY 4.0 for its statistics; this project's contract does not mark it as verified, so the
 inputs have ``licence_verified: false``. The owner decided on 20 December 2026 that the source is used and named.
 """
@@ -92,7 +99,26 @@ SERVICE_AREA_COST_KOMMUNE = Table(
         Column("net_kroner_per_user", "integer"), Column("residents", "integer"), Column("net_kroner_per_resident", "integer"),
     ))
 
-TABLES = (SERVICE_AREA_LINK, SERVICE_AREA_COST, SERVICE_AREA_COST_KOMMUNE)
+
+
+ALTERNATIVES = {"MMMM": "main", "LLML": "low", "HHMH": "high"}  # SSB's names for its main, low and high national growth alternatives
+
+SERVICE_AREA_FORECAST_KOMMUNE = Table(
+    name="service_area_forecast_kommune", sources=(COSTS,),
+    description="SSB's projection of the age group of a line of cost, per kommune, and what the line would cost if the kommune spent as much per "
+                "resident in the group as in the accounting year. An arithmetic carried forward, not a forecast of any budget.",
+    key=("cost_id", "region_code", "alternative", "year"), indexes=(("region_code", "cost_id"),),
+    columns=(
+        Column("cost_id", nullable=False), Column("service_area_id", nullable=False), Column("region_code", nullable=False),
+        Column("alternative", nullable=False, description="SSB's alternative: MMMM (main), LLML (low national growth) or HHMH (high national growth)"),
+        Column("year", nullable=False, description="the year of the projection"),
+        Column("residents", "integer", nullable=False, description="residents in the age group, as SSB projects them"),
+        Column("net_at_unchanged_cost_per_resident", "integer",
+               description="1000 NOK at the accounting year's prices: the line's net expenditure times projected residents over residents today; empty when the group has no resident today"),
+        Column("net_change", "integer", description="that figure less the net expenditure of the accounting year; below zero when the group shrinks"),
+    ))
+
+TABLES = (SERVICE_AREA_LINK, SERVICE_AREA_COST, SERVICE_AREA_COST_KOMMUNE, SERVICE_AREA_FORECAST_KOMMUNE)
 
 
 def _lines(path: str | Path) -> list[dict[str, Any]]:
@@ -132,6 +158,26 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
                 "users": per_user.get("users"), "net_kroner_per_user": per_user.get("net_kroner"),
                 "residents": per_resident.get("residents"), "net_kroner_per_resident": per_resident.get("net_kroner"),
             })
+    # The age group carried forward with SSB's projection, at the same net expenditure per resident as in the accounts.
+    forecast: list[dict[str, Any]] = []
+    unknown_alternatives: set[str] = set()
+    for kommune in kommuner:
+        for line in kommune["lines"]:
+            per_resident = line.get("per_resident") or {}
+            today = per_resident.get("residents")
+            for alternative, years in sorted((per_resident.get("projected_residents") or {}).items()):
+                if alternative not in ALTERNATIVES:
+                    unknown_alternatives.add(alternative)
+                    continue
+                for year, residents in sorted(years.items()):
+                    if residents is None:
+                        continue
+                    net = round(line["net"] * residents / today) if today and line.get("net") is not None else None
+                    forecast.append({"cost_id": line["id"], "service_area_id": line["service_area"], "region_code": kommune["region_code"], "alternative": alternative,
+                                     "year": str(year), "residents": residents, "net_at_unchanged_cost_per_resident": net,
+                                     "net_change": net - line["net"] if net is not None else None})
+    build.add(SERVICE_AREA_FORECAST_KOMMUNE, forecast)
+
     cost_rows = []
     for cost_id, pairs in sorted(by_line.items()):
         first = pairs[0][1]
@@ -164,6 +210,18 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     build.check("service areas: the accounts were read for the kommuner whole", len(kommuner) >= FEWEST_KOMMUNER, f"{len(kommuner)} kommuner; at least {FEWEST_KOMMUNER}")
     build.check("service areas: the accounts are of one year and in one unit", len(years) == 1 and {k["unit"] for k in kommuner} == {"1000 NOK"}, f"years {sorted(years)}")
     build.check_none("service areas: every line of cost belongs to a service area that has a link to a section", sorted({r["service_area_id"] for r in cost_rows} - areas))
+    today_of = {(r["cost_id"], r["region_code"]): r for r in per_kommune if r["residents"] is not None}
+    build.check_none("service areas: SSB's projection has no alternative the step does not know", sorted(unknown_alternatives))
+    build.check_none("service areas: a projection stands on a line the kommune has residents for",
+                     sorted({f"{r['cost_id']} {r['region_code']}" for r in forecast if (r["cost_id"], r["region_code"]) not in today_of}))
+    placed = [(r, today_of[(r["cost_id"], r["region_code"])]) for r in forecast if (r["cost_id"], r["region_code"]) in today_of]
+    build.check_none("service areas: a projected cost is there exactly when the group has a resident today and the line has a net amount",
+                     sorted({f"{r['cost_id']} {r['region_code']}" for r, now in placed
+                             if (r["net_at_unchanged_cost_per_resident"] is None) != (not now["residents"] or now["net"] is None)}))
+    # Held a second way, without the division: cost over residents is the same in the projection as today, to the rounding.
+    build.check_none("service areas: a projected cost follows the projected residents",
+                     sorted({f"{r['cost_id']} {r['region_code']} {r['alternative']} {r['year']}" for r, now in placed if r["net_at_unchanged_cost_per_resident"] is not None
+                             and abs(r["net_at_unchanged_cost_per_resident"] * now["residents"] - now["net"] * r["residents"]) > now["residents"]}))
     build.check_none("service areas: no kommune has a line twice", [k for k, n in Counter((r["cost_id"], r["region_code"]) for r in per_kommune).items() if n > 1])
     # The sums are made a second way, from the rows per kommune, so a slip above stops the build.
     for name in ("gross", "net"):
@@ -182,6 +240,8 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
         "service_areas_without_figures": sorted(areas - {r["service_area_id"] for r in cost_rows}),
         "kommuner": len(kommuner), "year": max(years) if years else None, "reviewed": 0,
         "kommuner_without_a_count_of_users": {r["id"]: r["kommuner"] - r["kommuner_with_users"] for r in cost_rows if r["users_label"]},
+        "forecast_rows": len(forecast), "forecast_years": sorted({r["year"] for r in forecast}), "forecast_alternatives": sorted({r["alternative"] for r in forecast}),
+        "lines_with_a_forecast": sorted({r["cost_id"] for r in forecast}), "kommuner_with_a_forecast": len({r["region_code"] for r in forecast}),
         "what_is_not_here": "what one section costs; the state's own spending and transfers; what households pay outside the kommune's accounts; "
                             "fylkeskommuner; budgets; SSB's own figure for the country",
     }

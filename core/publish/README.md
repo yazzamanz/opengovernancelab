@@ -173,6 +173,16 @@ Routes: `/v1/service-areas`, `/v1/service-areas/{id}`, `/v1/service-areas/{id}/k
 
 What it is not: the cost of a provision; a full list of service areas (seven are written down); a forecast (the earlier page's projections are not in the build); who in the end pays.
 
+### A forecast line per kommune (issue #18)
+
+For a line of cost with an age group, the build also has `service_area_forecast_kommune`: per kommune, the residents SSB projects for the group in 2030, 2040 and 2050 in its main, low and high alternatives (MMMM, LLML, HHMH), and the line's net expenditure carried forward. The file `kommune_service_costs.jsonl` brings the projection along as `per_resident.projected_residents`; nothing new is fetched.
+
+**The people are SSB's. The money is this project's arithmetic**: net expenditure in the accounting year times projected residents over residents today, at that year's prices. Prices, wages, the share of the group that uses the service, and what the kommune decides are held still. It is not a forecast of a budget, and a lower figure is fewer residents times the same amount, never called a saving. The three lines of omsorgstjenester have no age group in the law and so no forecast.
+
+Hard checks: SSB's projection has no alternative the step does not know; a projection stands on a line the kommune has residents for; a projected cost is there exactly when the group has a resident today and the line has a net amount; cost over residents is the same in the projection as today, to the rounding.
+
+Route: `/v1/service-areas/{id}/kommuner/{code}` gives the kommune's lines in the area, each with today's figures and `forecast`. Its statements say `link_class: derived`. The export writes `data/service_area_forecasts.json`. The page has a view per kommune, reached from the list of kommuner: per line a sentence on the last year, two line charts (residents, and net expenditure at an unchanged amount per resident; the main alternative as a line, low to high as a band, each scale from zero) and the same figures as a table. On 20 December 2026: 16,065 rows, five lines, 357 kommuner.
+
 ## A feed of last changes (issue #120)
 
 `python -m ogl_publish export … --site-url https://…` also writes `feed/changes.xml` and, when the build has forms, `feed/changes-with-forms.xml` (only documents some form states as legal basis): Atom 1.0, the 200 documents changed last, each with the act its header names, the day the change took effect, what refers to it, and how many forms rest on it. The build script passes Netlify's `URL` (or `OGL_SITE_URL`). The page links the feeds from "Sist endrede lover og forskrifter" when `data/build.json` lists them.

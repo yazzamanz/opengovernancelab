@@ -78,6 +78,7 @@ def main(argv: list[str]) -> int:
             line = db.execute('SELECT id FROM "service_area_cost" ORDER BY id DESC LIMIT 1').fetchone()[0]
             of_line = db.execute('SELECT service_area_id FROM "service_area_cost" WHERE id = ?', (line,)).fetchone()[0]
             whole += [("/service-areas", {}), (f"/service-areas/{area}", {}), (f"/sections/{on}/service-areas", {}), (f"/sections/{section}/service-areas", {}),
+                      (f"/service-areas/{of_line}/kommuner/0301", {}), (f"/service-areas/{of_line}/kommuner/1820", {}),
                       (f"/service-areas/{of_line}/kommuner", {"line": line, "limit": 200}), (f"/service-areas/{of_line}/kommuner", {"limit": 200, "after": "200"})]
         if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'service_type'").fetchone():
             a_type, on = db.execute('SELECT service_type_id, section_id FROM "service_type_basis" WHERE section_id IS NOT NULL ORDER BY section_id LIMIT 1').fetchone()
