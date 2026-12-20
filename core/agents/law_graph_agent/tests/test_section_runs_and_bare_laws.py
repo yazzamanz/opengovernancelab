@@ -56,3 +56,22 @@ def test_an_article_headed_in_another_language_is_numbered_from_its_name(data_na
     """Issue #114: 50 such articles in five regulations in the pinned pack had no section node."""
     found = sections(article(data_name, value, "paragraf-1"))
     assert [n["number"] for n in found] == [number]
+
+
+def test_a_link_inside_a_document_to_a_number_two_sections_share_lands_on_neither():
+    """Issue #114, QA on PR 126: the link is read before the second section with the number is seen."""
+    def part(anchor: str, body: str) -> str:
+        return (f'<article class="legalArticle" data-name="§1" id="{anchor}"><h3 class="legalArticleHeader">'
+                f'<span class="legalArticleValue">§ 1</span></h3><article class="legalP">{body}</article></article>')
+    link = 'Se <a href="lov/1918-08-14-4/§1">§ 1</a> og <a href="lov/1918-08-14-4/§2">§ 2</a>.'
+    two = ('<article class="legalArticle" data-name="§2" id="del-1-paragraf-2"><h3 class="legalArticleHeader">'
+           f'<span class="legalArticleValue">§ 2</span></h3><article class="legalP">{link}</article></article>')
+    graph = parse_law_html(HEAD + part("del-1-paragraf-1", "Tekst.") + two + part("del-2-paragraf-1", "Tekst.") + TAIL,
+                           source="nl/nl-19180814-004.xml", validate=True)
+    nodes = {n["id"]: n for n in graph["nodes"]}
+    links = [e for e in graph["edges"] if e["type"] == "HENVISER_TIL"]
+    to_one = [e for e in links if nodes[e["to"]].get("target_section") == "1"]
+    assert len(to_one) == 1 and nodes[to_one[0]["to"]]["type"] == "reference" and nodes[to_one[0]["to"]]["resolved"] is False
+    assert not any(nodes[e["to"]]["type"] == "section" and nodes[e["to"]]["number"] == "1" for e in links)
+    numbers = [int(e["id"].rsplit(":", 1)[1]) for e in graph["edges"]]
+    assert numbers == sorted(numbers) and len(numbers) == len(set(numbers))

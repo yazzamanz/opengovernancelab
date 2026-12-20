@@ -807,6 +807,37 @@ class GraphBuilder:
         ids = self.section_ids_by_number.get(str(target_section)) or []
         return len(ids) == 1
 
+    def move_links_off_shared_numbers(self) -> int:
+        """Take a link off a section whose number another section of the document also carries (issue #114).
+
+        A link is placed while the document is read, and at that point only the first section with the number
+        has been seen. The source names the number alone, so once all sections exist such a link is moved to a
+        reference node that keeps the number and the link as written. The edge keeps its place and its running
+        number. Returns how many edges were moved.
+        """
+        shared = {ids_id: number for number, ids in self.section_ids_by_number.items() if len(ids) > 1 for ids_id in ids}
+        moved = 0
+        kept: list[dict[str, Any]] = []
+        for edge in self.edges:
+            number = shared.get(edge["to"]) if edge["type"] != "CONTAINS" else None
+            if number is None:
+                kept.append(edge)
+                continue
+            evidence = str(edge.get("evidence") or "")
+            reference = self.get_or_create_reference(
+                evidence if "/" in evidence else f"§ {number}", href=evidence if "/" in evidence else None,
+                target_section=number, target_law=self.lov_id)
+            self._edge_keys.discard((edge["type"], edge["from"], edge["to"]))
+            moved += 1
+            key = (edge["type"], edge["from"], reference)
+            if reference is None or key in self._edge_keys:
+                continue  # the same link from the same place is already there
+            self._edge_keys.add(key)
+            ordinal = edge["id"].rsplit(":", 1)[1]
+            kept.append({**edge, "to": reference, "id": f"edge:{edge['type']}:{edge['from']}:{reference}:{ordinal}"})
+        self.edges[:] = kept
+        return moved
+
     def resolve_references(self) -> None:
         """Mark same-law reference targets resolved once all sections exist.
 
@@ -2577,6 +2608,7 @@ def parse_law_html(
         parsed = _parse_legacy(soup, builder=builder, law_node_id=law_node_id, lov_id=lov_id)
 
     _ingest_metadata_edges(builder, soup, law_node_id)
+    builder.move_links_off_shared_numbers()
     builder.resolve_references()
     _add_headings_above(builder, law_node_id, lov_id, nesting)
     # valid_from/valid_to stay on the law node only (never copy dateInForce onto
