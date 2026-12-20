@@ -171,3 +171,20 @@ def test_a_reference_id_with_something_else_in_front_is_refused():
     graph = {"meta": {"schema_version": "1.3.0", "source": "x", "agent": "law_graph_agent"},
              "nodes": [{"id": "section:1-1:p|reference:x", "type": "reference", "citation": "x"}], "edges": []}
     assert any("id_conventions" in error for error in validate_graph(graph))
+
+
+def test_a_reference_to_a_number_that_two_sections_share_is_left_on_the_reference(tmp_path):
+    """Issue #114: Lovdata's link names the number alone, so neither section is picked."""
+    twice = _document("SF/forskrift/2002-02-02-2", "FOR-2002-02-02-2", "Forskrift om prøving", "Prøveforskriften", sections=("1", "2"))
+    twice = twice.replace('id="paragraf-2"', 'id="del-2-paragraf-1"').replace("<span class=\"legalArticleValue\">§ 2</span>",
+                                                                             "<span class=\"legalArticleValue\">§ 1</span>")
+    link = 'Tekst, jf. <a href="forskrift/2002-02-02-2/§1">forskriften § 1</a>.'
+    law = _document("NL/lov/2001-01-01-1", "LOV-2001-01-01-1", "Lov om prøving", "Prøveloven").replace("Tekst i Prøveloven § 1.", link)
+    graph = build.build_corpus_graph(_pack(tmp_path / "laws.tar.bz2", {"nl/nl-20010101-001.xml": law}),
+                                     _pack(tmp_path / "regulations.tar.bz2", {"sf/sf-20020202-0002.xml": twice}))
+    numbers = [n["number"] for n in graph["nodes"] if n["type"] == "section" and n["law_id"] == "forskrift:2002-02-02-2"]
+    assert numbers == ["1", "1"]
+    edge = next(e for e in graph["edges"] if e["type"] == "HENVISER_TIL")
+    assert edge["to"].startswith("law:2001-01-01-1|reference:")
+    assert graph["meta"]["reference_edges_to_a_shared_section_number"] == 1
+    assert graph["meta"]["resolved_reference_edges"] == 0
