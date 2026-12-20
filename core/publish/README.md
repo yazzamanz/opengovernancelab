@@ -94,6 +94,8 @@ Routes: `/v1/sections/{id}/forms` and `/v1/documents/{id}/forms` (the forms that
 
 **The licence is not confirmed.** Brønnøysundregistrene publishes its open data under NLOD, but the terms for this dataset are not confirmed by the publisher. The owner decided on 20 December 2026 to publish the forms so marked. Every input from the register has `licence_verified: false`; a hard check stops a build where it is anything else; every answer about forms carries the caveat; and the page shows "Lisens ikke bekreftet" beside every block of forms and in the footer. The flag changes only when the publisher has confirmed in writing.
 
+No time of fetching goes into the build. The connector writes it into every record, so the checksum of the two register inputs is made of the records without it (`forms.records_sha256`; the manifest says so in `sha256_covers`), and `as_of` is the newest approval of a form the register itself states. An unchanged register fetched another night gives the same build id and the same files: measured on two fetches, 19 and 20 December 2026.
+
 What it is not: services and forms for citizens, or the kommuner's (the register has forms to businesses; Felles datakatalog states a legal basis for 8 of 1,610 services); a reading of a form's name or purpose (nothing is inferred); a span of sections worked out (`§§ 4-1 til 4-3` stays at the law, marked `may_be_a_span`). A basis that is not in the packs is called that and never repealed: it can be a local regulation, an act that has been replaced, or an entry the register has not updated.
 
 ## Reports from readers (issue #131)

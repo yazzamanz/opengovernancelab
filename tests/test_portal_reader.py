@@ -240,6 +240,7 @@ def test_the_explorer_shows_a_section_among_its_relations_with_no_example_figure
     # the owner asked on 20 Dec 2026 to be named as the private person behind it, and to thank Aker ASA
     assert "utviklet av en privatperson, Jan Eivind Raa Danielsen, som et personlig initiativ" in page and "Takk til Aker ASA for tokens til å bygge løsningen." in page
     assert "ikke en offentlig tjeneste" in page and "fra andre dokumenter lander i sin tur" in page and "Hva henger sammen med " in page
+    assert 'body.data.tables.some(t => t.table === "form")' in page and "foot(body, register)" in page   # the front page's footer names the register
     assert "function focusGraph(" in page and 'role: "group"' in page and "Det samme står som lister under" in page
     assert 'id: "liste-" + key' in page and "function trailBar()" in page and '"aria-current": "page"' in page
     assert "Den sier hva som er knyttet til bestemmelsen, ikke hva en endring vil bety." in page
