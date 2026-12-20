@@ -64,6 +64,12 @@ The login is the account owner's to do. The two tools are the hosts' own and are
 
 On the pinned packs: 7,276 files, 178 MB, the largest 1.2 MB; the export takes seconds. It stops with an error if a file would pass 20 MB or the folder 18,000 files.
 
+## The front page and its look
+
+The front page says what the portal can be used for today and what is on its way, one card per use, each with what it does not cover. Uses that work are marked "Kan brukes"; those not built are marked "Ikke bygget ennå" and link to their issue. The four key figures are the row counts of the build's tables, read from the build; no figure on the page is an example.
+
+The look follows Designsystemet from Digdir as far as a page with no library can: neutral surface, blue accent, 4 and 8 px rounding, a visible focus ring, targets of at least 44 px, light and dark by the reader's setting. No script, style or font is fetched from another site; Inter is used where the reader's machine has it. The text is bokmål in plain language. Checked by measuring in a browser: every text against its background is at least 5.8 to 1, and the page has no sideways scroll at 375 px. A full check against WCAG 2.1 AA with a screen reader has not been done.
+
 ## Reports from readers (issue #131)
 
 Each view of the portal ends with a form. `netlify/functions/feedback.mjs` turns a report into an issue with the label `feedback`. It needs the environment variable `GITHUB_FEEDBACK_TOKEN` on the host: a fine-grained GitHub token for this repository with "Issues: read and write" and nothing else. Without it the page offers a link to GitHub instead. The design, and the rule that a reader's text is never an instruction, are in [docs/design/2026-12-20-feedback-from-the-portal.md](../../docs/design/2026-12-20-feedback-from-the-portal.md).

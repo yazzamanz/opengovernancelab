@@ -179,3 +179,30 @@ def test_the_check_before_publishing_passes_on_a_good_folder_and_fails_on_a_chan
     index.write_text(json.dumps(files), "utf-8")
     bad = subprocess.run([*script, str(changed)], capture_output=True, text=True)
     assert bad.returncode == 1 and any("search" in line for line in json.loads(bad.stdout)["wrong"])
+
+
+def test_the_front_page_counts_come_from_the_build(both):
+    folder, api = both
+    (answer,), _ = run_reader(folder, [("/build", {})])
+    assert answer["ok"]
+    theirs = from_api(api, "/build", {})
+    assert {t["table"]: t["rows"] for t in answer["body"]["data"]["tables"]} == {t["table"]: t["rows"] for t in theirs["data"]["tables"]}
+    assert answer["body"]["build"] == theirs["build"]
+
+
+def test_the_page_keeps_to_the_rules_for_a_public_norwegian_site():
+    """What can be checked from the source: language, landmarks, a way past the menu, no code or fonts from other sites."""
+    import re
+
+    page = (ROOT / "site" / "portal" / "index.html").read_text("utf-8")
+    assert '<html lang="nb">' in page and "<title>Lovgraf Norge" in page and '<meta name="viewport"' in page
+    assert page.index('class="skip" href="#view"') < page.index("<header") < page.index("<nav") < page.index("<main") < page.index("<footer")
+    assert 'aria-label="Hovedmeny"' in page and 'role="search"' in page and '<label for="q">' in page and 'aria-describedby="q-hint"' in page
+    assert "prefers-reduced-motion" in page and "prefers-color-scheme: dark" in page and ":focus-visible" in page
+    outside = [u for u in re.findall(r'(?:src|href)="(https?://[^"]+)"', page) + re.findall(r"url\((https?://[^)]+)\)", page)]
+    assert outside == [], outside                                                  # no script, style or font is fetched from another site
+    assert "@import" not in page and "fonts.googleapis" not in page
+    assert page.count("<h1") == 0 and 'el("h1"' in page                           # one h1, written by the view
+    for words in ("Kan brukes", "Første utkast", "Ikke bygget ennå", "Dette kan du gjøre nå", "Dette arbeider vi med", "Hvor opplysningene kommer fra"):
+        assert words in page
+    assert "ISO 27001" not in page and "DPIA" not in page and "Synkronisert" not in page   # nothing is claimed that is not so

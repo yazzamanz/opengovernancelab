@@ -3,60 +3,153 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lovgraf – hva viser til en paragraf</title>
+<title>Lovgraf Norge – se hva en lovbestemmelse henger sammen med</title>
+<meta name="description" content="Åpen kunnskapsgraf over gjeldende norske lover og sentrale forskrifter: hva som viser til en paragraf, hvilke EU-rettsakter regelverket bygger på, og søk i lovteksten.">
 <style>
-  :root { --ink:#1b1f24; --soft:#57606a; --line:#d0d7de; --bg:#ffffff; --panel:#f6f8fa; --link:#0b57a4; --mark:#fff3b0; --warn:#7a4b00; --warnbg:#fff8e6; }
-  @media (prefers-color-scheme: dark) { :root { --ink:#e6edf3; --soft:#9aa5b1; --line:#30363d; --bg:#0d1117; --panel:#161b22; --link:#79b8ff; --mark:#5c4a00; --warn:#f0c674; --warnbg:#2b2410; } }
+  /* Farger, typografi og former følger Designsystemet (Digdir): nøytral flate, blå aksent, tydelig fokus, 4 og 8 px
+     avrunding. Ingen skrift eller kode hentes fra andre nettsteder; Inter brukes der den finnes på maskinen. */
+  :root {
+    --ink:#1e2b3c; --soft:#4f5562; --line:#d2d5d8; --bg:#ffffff; --panel:#f4f5f6; --tint:#e9f1fa;
+    --accent:#0062ba; --accent-strong:#004e95; --on-accent:#ffffff; --link:#0062ba;
+    --ok:#0a6b1d; --okbg:#e6f3e8; --okline:#9fd0a8; --info:#0b4f91; --infobg:#e9f1fa; --infoline:#a9c9ea;
+    --wait:#4f5562; --waitbg:#f4f5f6; --mark:#fff0a6; --warn:#5c3d00; --warnbg:#fff6e0; --warnline:#e6c877; --error:#b3251e;
+    --focus:#1e2b3c;
+  }
+  @media (prefers-color-scheme: dark) { :root {
+    --ink:#e8ebef; --soft:#aab2be; --line:#3a4350; --bg:#12171e; --panel:#1a212b; --tint:#17293d;
+    --accent:#6fb1f2; --accent-strong:#93c5f7; --on-accent:#0b1622; --link:#8cc1f6;
+    --ok:#8fd89b; --okbg:#143021; --okline:#2f6b3e; --info:#9ccbf7; --infobg:#17293d; --infoline:#2c5682;
+    --wait:#aab2be; --waitbg:#1a212b; --mark:#5a4a00; --warn:#f2d58a; --warnbg:#2c2410; --warnline:#6b5720; --error:#ff9a92;
+    --focus:#ffffff;
+  } }
   * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
-  header, main, footer { max-width: 60rem; margin: 0 auto; padding: 0 16px; }
-  header { padding-top: 20px; }
-  h1 { font-size: 1.4rem; margin: 0 0 4px; }
-  h2 { font-size: 1.15rem; margin: 28px 0 8px; }
-  h3 { font-size: 1rem; margin: 20px 0 6px; }
-  a { color: var(--link); }
-  .soft { color: var(--soft); font-size: .9rem; }
-  form { display:flex; gap:8px; flex-wrap:wrap; margin: 16px 0 4px; }
-  input[type=search] { flex: 1 1 16rem; padding: 10px 12px; font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; }
-  select, button { padding: 10px 14px; font: inherit; color: inherit; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
-  button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin:0; background:var(--bg); color:var(--ink); font: 1.0625rem/1.6 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width: 68rem; margin: 0 auto; padding: 0 20px; }
+  .skip { position:absolute; left:-999px; top:8px; background:var(--ink); color:var(--bg); padding:10px 16px; border-radius:4px; z-index:10; }
+  .skip:focus { left: 8px; }
+  a { color: var(--link); text-underline-offset: 3px; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 2px; box-shadow: 0 0 0 6px var(--bg); }
+  h1, h2, h3 { color: var(--ink); font-weight: 500; line-height: 1.2; letter-spacing: -0.01em; }
+  h1 { font-size: clamp(1.9rem, 4.2vw, 2.6rem); margin: 10px 0 14px; max-width: 22ch; }
+  h2 { font-size: 1.6rem; margin: 6px 0 10px; }
+  h3 { font-size: 1.15rem; margin: 22px 0 8px; }
+  p { margin: 0 0 12px; }
+  .lead { font-size: 1.15rem; color: var(--soft); max-width: 60ch; }
+  .soft { color: var(--soft); font-size: .95rem; }
+  .overline { color: var(--accent); font-size: .9rem; font-weight: 500; margin: 0; }
+  code { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: .92em; }
+
+  /* topp */
+  .top { border-bottom: 1px solid var(--line); background: var(--bg); }
+  .top .wrap { display:flex; align-items:center; gap: 12px 20px; flex-wrap: wrap; padding-top: 14px; padding-bottom: 14px; }
+  .brand { display:flex; align-items:center; gap: 12px; text-decoration:none; color: var(--ink); margin-right: auto; }
+  .brand .mark { width: 36px; height: 36px; border-radius: 6px; background: var(--accent); color: var(--on-accent); display:grid; place-items:center; font-weight: 600; }
+  .brand strong { display:block; font-weight: 600; line-height: 1.2; }
+  .brand span span { display:block; font-size: .82rem; color: var(--soft); }
+  nav ul { list-style:none; display:flex; gap: 4px 18px; flex-wrap: wrap; margin:0; padding:0; }
+  nav a { display:inline-block; padding: 10px 2px; color: var(--ink); text-decoration: none; border-bottom: 2px solid transparent; }
+  nav a:hover { border-bottom-color: var(--accent); }
+  .status { display:inline-flex; align-items:center; gap:6px; font-size:.82rem; padding: 4px 10px; border-radius: 4px; border: 1px solid var(--okline); background: var(--okbg); color: var(--ok); }
+
+  /* søk */
+  .searchband { background: var(--panel); border-bottom: 1px solid var(--line); }
+  .searchband .wrap { padding-top: 16px; padding-bottom: 16px; }
+  #search { display:flex; gap:8px; flex-wrap:wrap; margin: 0; align-items: end; }
+  #search label { flex-basis: 100%; font-weight: 500; }
+  #search .hint { flex-basis: 100%; margin: 0; }
+  input[type=search], select, textarea { font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--soft); border-radius: 4px; padding: 11px 12px; min-height: 48px; }
+  input[type=search] { flex: 1 1 18rem; }
+  button { font: inherit; font-weight: 500; min-height: 48px; padding: 11px 18px; border-radius: 4px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
+  button:hover { border-color: var(--soft); }
+  button.primary, #search button, #feedback-form button { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  button.primary:hover, #search button:hover, #feedback-form button:hover { background: var(--accent-strong); border-color: var(--accent-strong); }
+  button[disabled] { opacity: .6; cursor: default; }
+
+  main.wrap { padding-top: 28px; padding-bottom: 8px; min-height: 40vh; }
+  .hero { padding: 12px 0 8px; }
+  .stats { display:grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 14px; margin: 22px 0 8px; padding: 0; list-style: none; }
+  .stat { border: 1px solid var(--line); border-radius: 8px; padding: 18px 20px; background: var(--bg); }
+  .stat .label { font-size: .95rem; font-weight: 500; }
+  .stat .figure { font-size: 2.3rem; line-height: 1.15; color: var(--accent); font-weight: 500; font-variant-numeric: tabular-nums; margin: 4px 0; }
+  .stat .sub { font-size: .86rem; color: var(--soft); }
+  section.block { margin: 44px 0 0; }
+  .cards { display:grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 16px; margin: 16px 0 0; padding: 0; list-style: none; }
+  .card { border: 1px solid var(--line); border-radius: 8px; padding: 20px; background: var(--bg); display:flex; flex-direction: column; gap: 8px; }
+  .card h3 { margin: 4px 0 0; font-size: 1.2rem; }
+  .card p { margin: 0; color: var(--soft); font-size: .98rem; }
+  .card .limits { font-size: .88rem; border-top: 1px solid var(--line); padding-top: 10px; margin-top: auto; }
+  .card .go { font-weight: 500; }
+  .card.later { background: var(--panel); }
+  .tag { display:inline-block; font-size:.8rem; font-weight: 500; padding: 2px 9px; border:1px solid var(--line); border-radius: 4px; color: var(--wait); background: var(--waitbg); margin-right: 6px; white-space: nowrap; align-self: flex-start; }
+  .tag.ok { color: var(--ok); background: var(--okbg); border-color: var(--okline); }
+  .tag.draft { color: var(--info); background: var(--infobg); border-color: var(--infoline); }
+  .tag.strong { color: var(--ink); border-color: var(--ink); background: transparent; }
+  .about { border: 1px solid var(--infoline); background: var(--infobg); border-radius: 8px; padding: 20px; margin-top: 16px; }
+  .about ul { margin: 8px 0 0; padding-left: 1.2rem; }
+  .about li { margin: 4px 0; }
+
   ul.list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
-  ul.list > li { padding: 10px 0; border-bottom: 1px solid var(--line); }
-  .tag { display:inline-block; font-size:.78rem; padding: 1px 8px; border:1px solid var(--line); border-radius: 999px; color: var(--soft); margin-right: 6px; white-space: nowrap; }
-  .tag.strong { color: var(--ink); border-color: var(--ink); }
+  ul.list > li { padding: 12px 0; border-bottom: 1px solid var(--line); }
   mark { background: var(--mark); color: inherit; padding: 0 2px; }
-  .text { white-space: pre-wrap; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; overflow-wrap: anywhere; }
-  .note { background: var(--warnbg); color: var(--warn); border: 1px solid var(--line); border-radius: 6px; padding: 10px 14px; margin: 16px 0; font-size: .92rem; }
-  .note ul { margin: 0; padding-left: 1.2rem; }
-  .counts { display:flex; gap: 8px; flex-wrap: wrap; margin: 6px 0 10px; }
-  .crumbs { font-size: .92rem; color: var(--soft); overflow-wrap: anywhere; }
-  footer { margin-top: 40px; padding-bottom: 40px; border-top: 1px solid var(--line); padding-top: 14px; }
-  .error { color: #b42318; }
-  #feedback { max-width: 60rem; margin: 0 auto; padding: 0 16px 48px; }
-  #feedback form { display: block; margin: 8px 0; }
-  #feedback fieldset { border: 0; padding: 0; margin: 0 0 10px; display: flex; gap: 6px 18px; flex-wrap: wrap; }
-  #feedback textarea { display: block; width: 100%; margin: 6px 0 10px; padding: 10px 12px; font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; }
-  #feedback textarea:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+  .text { white-space: pre-wrap; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; overflow-wrap: anywhere; }
+  .note { background: var(--warnbg); color: var(--warn); border: 1px solid var(--warnline); border-radius: 8px; padding: 14px 18px; margin: 20px 0; font-size: .95rem; }
+  .note ul { margin: 6px 0 0; padding-left: 1.2rem; }
+  .counts { display:flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 12px; }
+  .crumbs { font-size: .95rem; color: var(--soft); overflow-wrap: anywhere; }
+  .error { color: var(--error); }
+  footer { margin-top: 48px; border-top: 1px solid var(--line); background: var(--panel); }
+  footer .wrap { padding-top: 18px; padding-bottom: 22px; }
+  #feedback { border-top: 1px solid var(--line); margin-top: 48px; }
+  #feedback .wrap { padding-top: 28px; padding-bottom: 12px; max-width: 46rem; margin-left: max(20px, calc((100vw - 68rem) / 2 + 20px)); margin-right: auto; padding-left: 0; }
+  #feedback form { display: block; margin: 12px 0; }
+  #feedback fieldset { border: 0; padding: 0; margin: 0 0 12px; display: grid; gap: 4px; }
+  #feedback fieldset label { display:flex; align-items:center; gap: 10px; min-height: 44px; }
+  #feedback input[type=radio] { width: 22px; height: 22px; accent-color: var(--accent); }
+  #feedback legend, #feedback label[for] { font-weight: 500; padding: 0; margin-bottom: 4px; }
+  #feedback textarea { display: block; width: 100%; margin: 6px 0 12px; }
   .trap { position: absolute; left: -5000px; width: 1px; height: 1px; opacity: 0; }
+  @media (max-width: 40rem) { #feedback .wrap { margin-left: 20px; margin-right: 20px; } }
+  @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
 </style>
 </head>
 <body>
-<header>
-  <h1><a href="#" style="color:inherit;text-decoration:none">Lovgraf</a></h1>
-  <p class="soft">Søk i gjeldende lover og sentrale forskrifter, og se hva som viser til en paragraf. Dette er data lest av et program fra åpne kilder. Det er ikke juridisk rådgivning.</p>
-  <form id="search" role="search">
-    <label class="soft" for="q" style="flex-basis:100%">Søk etter ord i paragrafer eller titler. En stjerne til slutt finner ord som begynner slik: <code>barnehage*</code></label>
-    <input id="q" type="search" name="q" autocomplete="off" required>
-    <select id="in" aria-label="Hvor det søkes">
-      <option value="section">i paragrafer</option>
-      <option value="document">i titler</option>
-    </select>
-    <button type="submit">Søk</button>
-  </form>
+<a class="skip" href="#view">Hopp til hovedinnhold</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="Lovgraf Norge, til forsiden">
+      <span class="mark" aria-hidden="true">L</span>
+      <span><strong>Lovgraf Norge</strong><span>Open Governance Lab · første utkast</span></span>
+    </a>
+    <nav aria-label="Hovedmeny">
+      <ul>
+        <li><a href="#bruk">Bruksområder</a></li>
+        <li><a href="#om-dataene">Om dataene</a></li>
+        <li><a href="#feedback">Si fra</a></li>
+      </ul>
+    </nav>
+    <span class="status" id="status" hidden></span>
+  </div>
 </header>
-<main id="view" aria-live="polite"></main>
-<footer class="soft" id="foot"></footer>
-<section id="feedback" aria-labelledby="feedback-title">
+<div class="searchband">
+  <div class="wrap">
+    <form id="search" role="search" aria-label="Søk i lover og forskrifter">
+      <label for="q">Søk i gjeldende lover og sentrale forskrifter</label>
+      <input id="q" type="search" name="q" autocomplete="off" required aria-describedby="q-hint">
+      <select id="in" aria-label="Hvor det søkes">
+        <option value="section">i paragrafer</option>
+        <option value="document">i titler</option>
+      </select>
+      <button type="submit">Søk</button>
+      <p class="soft hint" id="q-hint">Søket finner ord slik de er skrevet. En stjerne til slutt finner ord som begynner slik: <code>barnehage*</code></p>
+    </form>
+  </div>
+</div>
+<main id="view" class="wrap" tabindex="-1" aria-live="polite"></main>
+
+<section id="feedback" aria-labelledby="feedback-title"><div class="wrap">
+  <p class="overline">Tilbakemelding</p>
   <h2 id="feedback-title">Si fra om feil, foreslå en forbedring, eller kom med en idé</h2>
   <p class="soft">Det du skriver, blir en <strong>offentlig</strong> sak i prosjektets saksliste på GitHub, sammen med hvilken side du sto på. Ikke skriv navn, kontaktopplysninger eller andre personopplysninger. Du får ikke svar på e-post; saken kan følges på GitHub.</p>
   <form id="feedback-form">
@@ -68,12 +161,13 @@
       <label><input type="radio" name="kind" value="annet"> Annet</label>
     </fieldset>
     <label for="feedback-message" class="soft">Beskriv det med egne ord (minst noen ord, høyst 4000 tegn)</label>
-    <textarea id="feedback-message" name="message" rows="5" maxlength="4000" required></textarea>
+    <textarea id="feedback-message" name="message" rows="6" maxlength="4000" required></textarea>
     <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="trap">
     <button type="submit">Send inn</button>
   </form>
   <p id="feedback-result" role="status" aria-live="polite"></p>
-</section>
+</div></section>
+<footer><div class="wrap soft" id="foot"></div></footer>
 
 <script src="reader.js"></script>
 <script>
@@ -110,6 +204,9 @@ function foot(body) {
   const footer = document.getElementById("foot");
   footer.replaceChildren();
   if (!body) return;
+  const pill = document.getElementById("status");
+  const newest = [(body.build.law_data_as_of || {}).laws, (body.build.law_data_as_of || {}).regulations].filter(Boolean).sort().pop();
+  if (newest) { pill.hidden = false; pill.replaceChildren("Lovdata per " + day(newest)); }
   const dates = body.build.law_data_as_of || {};
   footer.append(
     el("p", {}, "Lovdata endret sist lovene ", (dates.laws || "ukjent").slice(0, 10), " og forskriftene ", (dates.regulations || "ukjent").slice(0, 10),
@@ -126,12 +223,82 @@ function show(...nodes) { view.replaceChildren(...nodes.flat(4).filter(n => n !=
 function fail(error) { show(el("p", { class: "error", role: "alert" }, "Det gikk ikke: " + error.message)); foot(null); }
 
 // ---- views ----------------------------------------------------------------------------------------------
-function home() {
-  show(el("h2", {}, "Prøv for eksempel"), el("ul", {},
-    el("li", {}, link("search/section/" + enc("rett til plass i barnehage"), "rett til plass i barnehage")),
-    el("li", {}, link("search/document/forvaltningsloven", "forvaltningsloven"), " (i titler)"),
-    el("li", {}, link("eu-act/32016r0679", "Hvilke lover og forskrifter lenker til personvernforordningen (32016R0679)?"))));
-  foot(null);
+// ---- the front page: what the portal can be used for today, and what is on its way -----------------------
+const number = n => Number(n).toLocaleString("nb-NO");
+const day = text => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(text || ""); return m ? Number(m[3]) + "." + Number(m[2]) + "." + m[1] : "ukjent dato"; };
+const ISSUES = "https://github.com/yazzamanz/opengovernancelab/issues/";
+const NOW = [
+  { over: "Verdieksempel 1 · konsekvens av lovendring", title: "Hva viser til en paragraf?",
+    text: "Velg en paragraf og se hvilke forskrifter som har hjemmel i den, og hvilke andre bestemmelser som viser til den.",
+    go: ["section/" + encodeURIComponent("section:1967-02-10-0:kapittel-6-paragraf-1"), "Se eksempel: forvaltningsloven § 28"],
+    limits: "Dekker gjeldende lover og sentrale forskrifter. Rundskriv, rettsavgjørelser og forarbeider er ikke med." },
+  { over: "Verdieksempel 3 · EØS-regelverk", title: "Hvilke EU-rettsakter bygger regelverket på?",
+    text: "Se hvilke lover og forskrifter som lenker til en EU-rettsakt, og hvilke som selv sier at de gjennomfører den.",
+    go: ["eu-act/32016r0679", "Se eksempel: personvernforordningen"],
+    limits: "Opplysningen er dokumentets egen og er ikke kontrollert mot EØS-avtalen. Hvilken artikkel en paragraf gjennomfører, er ikke kartlagt." },
+  { over: "Verdieksempel 2 · første steg", title: "Søk i lovteksten",
+    text: "Søk etter ord i alle paragrafer eller i titler, og gå rett til paragrafen.",
+    go: ["search/section/" + encodeURIComponent("rett til plass i barnehage"), "Se eksempel: rett til plass i barnehage"],
+    limits: "Søket finner ord, ikke mening, og skriver ingen svar. Et treff er alltid tekst fra kilden." },
+];
+const LATER = [
+  { title: "Skjemaer og lovhjemler", text: "Hvilke rapporteringsskjemaer hviler på en paragraf, og hvilke viser til en lov som ikke lenger gjelder.", issue: 117, over: "Verdieksempel 5" },
+  { title: "Paragrafens historikk", text: "Hvilke lover har endret en paragraf, og hvilket stortingsvedtak som sto bak.", issue: 119 },
+  { title: "Varsel når en lov endres", text: "Si fra til dem som eier et skjema eller en tjeneste når lovgrunnlaget endres.", issue: 120, over: "Verdieksempel 5" },
+  { title: "Fra høring til vedtak", text: "Følg en lov fra høring og proposisjon til vedtak og votering, på én side.", issue: 121 },
+  { title: "Kommunenes plikter i lov", text: "Et utkast til oversikt over hva lovene pålegger kommunene. Ingen slik samlet oversikt finnes i dag.", issue: 122 },
+  { title: "Kostnad og brukere per bestemmelse", text: "Hvor mange som bruker tjenestene under en bestemmelse, og hva de koster.", issue: 18, over: "Verdieksempel 1" },
+  { title: "Kandidater for forenkling", text: "En liste til faglig vurdering: bestemmelser med mange henvisninger, forskrifter og plikter.", issue: 123, over: "Verdieksempel 4" },
+];
+async function home() {
+  const stats = el("ul", { class: "stats", "aria-label": "Nøkkeltall fra datagrunnlaget" });
+  const about = el("ul", {});
+  show(
+    el("div", { class: "hero" },
+      el("p", { class: "overline" }, "Åpen kunnskapsgraf over norsk regelverk"),
+      el("h1", {}, "Se hva en lovbestemmelse henger sammen med."),
+      el("p", { class: "lead" }, "Lovgraf Norge kobler gjeldende lover og sentrale forskrifter sammen, paragraf for paragraf. Du kan se hva som viser til en bestemmelse, hvilke EU-rettsakter regelverket bygger på, og søke i lovteksten. Alt er lest fra åpne kilder, og hver side viser hvor opplysningene kommer fra.")),
+    stats,
+    el("section", { class: "block", id: "bruk", "aria-labelledby": "bruk-tittel" },
+      el("p", { class: "overline" }, "Bruksområder"),
+      el("h2", { id: "bruk-tittel" }, "Dette kan du gjøre nå"),
+      el("ul", { class: "cards" }, NOW.map(c => el("li", { class: "card" },
+        el("span", { class: "tag ok" }, "Kan brukes"), el("p", { class: "overline" }, c.over), el("h3", {}, c.title), el("p", {}, c.text),
+        el("p", { class: "go" }, link(c.go[0], c.go[1])), el("p", { class: "limits" }, c.limits))),
+        el("li", { class: "card" }, el("span", { class: "tag draft" }, "Første utkast"), el("p", { class: "overline" }, "Tilbakemelding"),
+          el("h3", {}, "Si fra om feil, og kom med ideer"), el("p", {}, "Meld en feil, foreslå en forbedring, eller kom med en idé til ny bruk av dataene. Det tar et minutt og krever ingen konto."),
+          el("p", { class: "go" }, el("a", { href: "#feedback" }, "Gå til skjemaet")), el("p", { class: "limits" }, "Det du skriver, blir en offentlig sak på GitHub. Ikke skriv personopplysninger.")))),
+    el("section", { class: "block", "aria-labelledby": "senere-tittel" },
+      el("p", { class: "overline" }, "På vei"),
+      el("h2", { id: "senere-tittel" }, "Dette arbeider vi med"),
+      el("p", { class: "soft" }, "Ikke bygget ennå. Dataene finnes for flere av dem; det som mangler, står i saken det lenkes til."),
+      el("ul", { class: "cards" }, LATER.map(c => el("li", { class: "card later" },
+        el("span", { class: "tag" }, "Ikke bygget ennå"), c.over ? el("p", { class: "overline" }, c.over) : null, el("h3", {}, c.title), el("p", {}, c.text),
+        el("p", { class: "limits" }, el("a", { href: ISSUES + c.issue, rel: "noopener" }, "Følg arbeidet i sak " + c.issue + " på GitHub")))))),
+    el("section", { class: "block", id: "om-dataene", "aria-labelledby": "om-tittel" },
+      el("p", { class: "overline" }, "Om dataene"),
+      el("h2", { id: "om-tittel" }, "Hvor opplysningene kommer fra"),
+      el("div", { class: "about" }, about)));
+  let body = null;
+  try { body = await api("/build"); } catch (error) { stats.replaceChildren(el("li", { class: "stat" }, el("div", { class: "label" }, "Nøkkeltall"), el("div", { class: "sub error" }, "Kunne ikke hentes: " + error.message))); }
+  const dates = body ? body.build.law_data_as_of || {} : {};
+  about.append(
+    el("li", {}, "Kilden er Lovdatas åpne datasett for gjeldende lover og sentrale forskrifter, under Norsk lisens for offentlige data (NLOD 2.0)."),
+    el("li", {}, body ? "Lovdata endret sist lovene " + day(dates.laws) + " og forskriftene " + day(dates.regulations) + ". Portalen følger ikke med før et nytt bygg er lagt ut." : "Datoen for lovdataene kunne ikke hentes."),
+    el("li", {}, "Bare lover og sentrale forskrifter som gjelder nå, er med. Et dokument som ikke er her, er ikke dermed opphevet."),
+    el("li", {}, "Dette er data lest av et program. Det er ikke juridisk rådgivning, og det er ikke en uttalelse om hva som er gjeldende rett."),
+    el("li", {}, "Alt er åpen kildekode: ", el("a", { href: "https://github.com/yazzamanz/opengovernancelab", rel: "noopener" }, "prosjektet på GitHub"), "."));
+  if (body) {
+    const rows = Object.fromEntries(body.data.tables.map(t => [t.table, t.rows]));
+    const stat = (label, figure, sub) => el("li", { class: "stat" }, el("div", { class: "label" }, label), el("div", { class: "figure" }, number(figure)), el("div", { class: "sub" }, sub));
+    stats.replaceChildren(
+      stat("Lover og forskrifter", rows.document, "gjeldende dokumenter fra Lovdata"),
+      stat("Paragrafer", rows.section, "med tekst, slik kilden har den"),
+      stat("Henvisninger", rows.reference, "mellom dokumenter og paragrafer"),
+      stat("Lenker til EU-rettsakter", rows.eu_act_mention, "i lover og forskrifter"));
+  }
+  foot(body);
+  return body;
 }
 
 async function search(where, q) {
@@ -253,13 +420,16 @@ async function euAct(act) {
   foot(body);
 }
 
+const ANCHORS = ["bruk", "om-dataene"];   // places on the front page that the menu links to
 function route() {
   const [name, ...rest] = location.hash.replace(/^#/, "").split("/");
   const args = rest.map(decodeURIComponent);
+  if (name === "feedback") { document.getElementById("feedback").scrollIntoView(); document.getElementById("feedback-message").focus({ preventScroll: true }); return; }
+  if (ANCHORS.includes(name)) { home().then(() => { const target = document.getElementById(name); if (target) target.scrollIntoView(); }).catch(fail); return; }
   show(el("p", { class: "soft" }, "Henter …"));
   const go = name === "search" ? search(args[0], args.slice(1).join("/")) : name === "section" ? section(args.join("/")) : name === "document" ? documentView(args.join("/"))
-    : name === "eu-act" ? euAct(args.join("/")) : Promise.resolve(home());
-  go.catch(fail);
+    : name === "eu-act" ? euAct(args.join("/")) : home();
+  go.then(() => { if (name) view.focus({ preventScroll: true }); }).catch(fail);  // after a change of view, the keyboard and a screen reader start at its top
   window.scrollTo(0, 0);
 }
 document.getElementById("search").addEventListener("submit", event => {

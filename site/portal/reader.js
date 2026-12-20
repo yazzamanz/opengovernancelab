@@ -213,6 +213,10 @@ async function staticApi(path, params) {
   params = params || {};
   const parts = path.split("/").filter(Boolean).map(decodeURIComponent);
   const docs = await documents();
+  if (parts[0] === "build") {  // what the front page counts: the rows of each table, and the dates of the law data
+    const build = await file("build.json");
+    return envelope({ build_id: build.build.id, tables: build.tables, notes: build.notes }, "section");
+  }
   if (parts[0] === "search") {
     return (params.in || "section") === "section" ? searchSections(params.q || "", Number(params.limit || 50)) : searchTitles(params.q || "", Number(params.limit || 50));
   }
