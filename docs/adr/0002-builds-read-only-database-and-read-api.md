@@ -90,7 +90,7 @@ These are single requests on one machine. No load test has been run.
 - The six-section site file and `site/build_data.py` stay as they are until the pages for the cases replace them.
 - Every later layer (services, forms, user groups, budget, Storting, consultations) enters as a step with its own inputs and licence flags. Until a layer has a step, the API does not have it.
 - Word search has no stemming: "barnehage" does not find "barnehager" unless the reader writes `barnehage*`. Whether that is good enough is to be measured against a hand-made test set that QA holds, as the design note says.
-- Unreviewed curated content is not in any table yet. When it enters, the owner's decision 1 in the design note (shown and marked, or held back) must be made first.
+- Unreviewed content enters a build shown and marked. The owner made decision 1 of the design note on 20 December 2026: it is shown, and the mark on the page is "Ikke validert". The first such table is `duty_candidate`.
 
 ## Not decided here
 

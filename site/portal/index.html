@@ -308,7 +308,7 @@ const NOW = [
   { over: "Mulige kommuneplikter i lov", title: "Hvilke paragrafer kan legge en plikt på kommunen?", draft: true,
     text: "Et utkast: paragrafer i lovene der et program har funnet «kommunen skal» og lignende, lov for lov, med setningen det reagerte på.",
     go: ["duties", "Se utkastet, lov for lov"],
-    limits: "Ingen paragraf er vurdert av en person. Programmet treffer i omtrent 8–9 av 10 merkede paragrafer i en test, og det mangler paragrafer. Forskrifter er ikke lest." },
+    limits: "Ingen paragraf er validert av en person. Programmet treffer i omtrent 8–9 av 10 merkede paragrafer i en test, og det mangler paragrafer. Forskrifter er ikke lest." },
   { over: "Verdieksempel 4 · første steg", title: "Hva henger det mest på?", draft: true,
     text: "Se hvilke lover og paragrafer som har flest forskrifter under seg, flest dokumenter som viser til dem, flest endringslover nevnt i notene og flest skjemaer. En liste til faglig vurdering.",
     go: ["screening", "Se tellingene per lov"],
@@ -499,7 +499,7 @@ async function formsView(outside) {
 }
 
 // ---- duty candidates (value case 9): sections whose words may put a duty on a kommune. A draft; no row is reviewed ----
-const notReviewed = () => el("span", { class: "tag warn" }, "Ikke vurdert");
+const notReviewed = () => el("span", { class: "tag warn" }, "Ikke validert");
 const LEVELS = { kommune: "kommune", fylkeskommune: "fylkeskommune", "fylkeskommune+kommune": "kommune og fylkeskommune" };
 function dutyItem(r) {
   return el("li", {}, link("section/" + enc(r.section_id), "§ " + r.section_number + (r.section_title && r.section_title !== "§ " + r.section_number ? " " + r.section_title : "")),
@@ -521,7 +521,7 @@ async function dutiesView() {
   visit("Pliktkandidater (utkast)");
   show(trailBar(), el("p", {}, el("span", { class: "tag draft" }, "Første utkast"), notReviewed()),
     el("p", { class: "overline" }, "Mulige kommuneplikter i lov"), el("h1", { class: "small" }, "Paragrafer som kan legge en plikt på kommunen"),
-    el("p", { class: "lead" }, number(body.page.candidates) + " paragrafer i " + number(body.page.laws) + " lover er funnet av et program som leter etter «kommunen skal» og lignende. Ingen av dem er vurdert av en person. Listen er et utkast til gjennomgang, ikke en oversikt over pliktene."),
+    el("p", { class: "lead" }, number(body.page.candidates) + " paragrafer i " + number(body.page.laws) + " lover er funnet av et program som leter etter «kommunen skal» og lignende. Ingen av dem er validert av en person. Listen er et utkast til gjennomgang, ikke en oversikt over pliktene."),
     caveats(body), wrap);
   foot(body);
 }
@@ -532,7 +532,7 @@ async function dutiesDocument(id) {
   visit(short(docName(d.title, d.short_title), 24) + " · pliktkandidater");
   show(trailBar(), el("p", {}, el("span", { class: "tag draft" }, "Første utkast"), notReviewed()),
     el("p", { class: "overline" }, "Paragrafer som kan legge en plikt på kommunen"), el("h1", { class: "small" }, docName(d.title, d.short_title)),
-    el("p", { class: "lead" }, number(body.data.length) + " av " + number(d.sections) + " paragrafer er kandidater. Setningen programmet reagerte på, står under hver. Ingen er vurdert av en person."),
+    el("p", { class: "lead" }, number(body.data.length) + " av " + number(d.sections) + " paragrafer er kandidater. Setningen programmet reagerte på, står under hver. Ingen er validert av en person."),
     el("p", {}, link("document/" + enc(id), "Åpne loven"), " · ", link("duties", "Tilbake til alle lover")),
     caveats(body),
     [...groups].map(([chapter, rows]) => el("section", { class: "group" }, el("h3", {}, chapter), el("ul", { class: "list" }, rows.map(dutyItem)))));
@@ -540,7 +540,7 @@ async function dutiesDocument(id) {
 }
 
 // ---- counts for screening (value case 11): what hangs on a law or a section. Counts only; nothing is a proposal ---
-const COUNTS = { regulations_under: "Forskrifter med hjemmel her", referring_documents: "Dokumenter som viser hit", acts_in_notes: "Endringslover i notene", forms: "Skjemaer", duty_candidates: "Pliktkandidater (ikke vurdert)" };
+const COUNTS = { regulations_under: "Forskrifter med hjemmel her", referring_documents: "Dokumenter som viser hit", acts_in_notes: "Endringslover i notene", forms: "Skjemaer", duty_candidates: "Pliktkandidater (ikke validert)" };
 const countLine = r => Object.entries(COUNTS).filter(([key]) => r[key] !== null && r[key] !== undefined)
   .map(([key, label]) => el("span", { class: "tag" }, label + ": " + number(r[key])));
 function countChoice(base, by, withForms, withDuties) {
@@ -735,7 +735,7 @@ async function section(id) {
     skjema.length ? formsList("liste-skjema", "Skjemaer som oppgir paragrafen som hjemmel", onSection.data, onSection) : null,
     duty && duty.data.length ? el("section", { class: "group", id: "liste-plikt", "aria-label": "Kandidat: plikt for kommunen" },
       el("h3", {}, "Kandidat: kan legge en plikt på kommunen ", notReviewed()),
-      el("p", { class: "soft" }, "Et program har funnet ord som «kommunen skal» i paragrafen. Ingen person har vurdert om den legger en plikt på kommunen. ", link("duties-doc/" + enc(s.document_id || d.id), "Se alle kandidatene i loven")),
+      el("p", { class: "soft" }, "Et program har funnet ord som «kommunen skal» i paragrafen. Ingen person har validert at den legger en plikt på kommunen. ", link("duties-doc/" + enc(s.document_id || d.id), "Se alle kandidatene i loven")),
       el("ul", { class: "list" }, duty.data.map(dutyItem)), caveats(duty)) : null,
     incoming.cut || outgoing.cut ? el("p", { class: "soft" }, "Listene er kuttet ved 1000 rader.") : null,
     caveats(incoming));

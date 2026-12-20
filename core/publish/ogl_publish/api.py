@@ -604,7 +604,7 @@ NORWEGIAN: dict[str, str] = {
                   "den endringen er ikke målt."),
     DUTIES_ARE: ("En kandidat er en paragraf i en lov der et program har funnet en kommune eller fylkeskommune som subjekt rett ved et pliktverb "
                  "(«Kommunen skal …»). Programmet leser ordene og ikke noe annet. Det vet ikke hva en mulig plikt gjelder, eller om setningen er et unntak "
-                 "eller et vilkår. Ingen rad er vurdert, og ingen jurist har sett på en eneste paragraf: dette er et utkast en person må gå gjennom, "
+                 "eller et vilkår. Ingen rad er validert, og ingen jurist har sett på en eneste paragraf: dette er et utkast en person må gå gjennom, "
                  "ikke en oversikt over kommunenes plikter."),
     DUTIES_MEASURED: ("Målt én gang, 19. desember 2026, på et trukket utvalg lest av to KI-økter: av 80 merkede paragrafer la 70 og 71 en plikt på en kommune (mellom "
                       "omtrent 8 og 9 av 10; usikkerheten i anslaget er 78 til 94 prosent). Av 60 trukne paragrafer som nevner en kommune og ikke "

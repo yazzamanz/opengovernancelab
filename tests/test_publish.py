@@ -827,7 +827,7 @@ def test_a_duty_candidate_is_shown_as_an_unreviewed_candidate_with_what_was_meas
     for body in (laws, get(api, f"/v1/documents/{LAW}/duties"), get(api, f"/v1/sections/{S2}/duties")):
         assert body["statements"]["link_class"] == "suggested" and body["statements"]["review_status"] == "unreviewed"
         assert DUTIES_ARE in body["caveats"] and DUTIES_MEASURED in body["caveats"]
-        assert "Ingen rad er vurdert" in body["caveats_nb"][0] and "70 og 71" in body["caveats_nb"][1]
+        assert "Ingen rad er validert" in body["caveats_nb"][0] and "70 og 71" in body["caveats_nb"][1]
         assert "en mulig plikt" in body["caveats_nb"][0] and "19. desember 2026" in body["caveats_nb"][1]   # QA on PR 140
     (row,) = get(api, f"/v1/sections/{S2}/duties")["data"]
     assert row["review_status"] == "unreviewed" and row["levels"] == "fylkeskommune+kommune" and row["also_states_a_right"] is True
