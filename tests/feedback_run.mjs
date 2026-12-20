@@ -1,0 +1,21 @@
+// Runs the feedback function outside Netlify.  node tests/feedback_run.mjs <cases.json>
+// Each case: { report | raw, method?, token?, github? }. Prints one JSON line per case with what the function answered
+// and what it sent to GitHub. Used by tests/test_feedback_function.py.
+import { readFileSync } from "node:fs";
+import { handle, issueFor } from "../netlify/functions/feedback.mjs";
+
+for (const one of JSON.parse(readFileSync(process.argv[2], "utf8"))) {
+  const sent = [];
+  const github = async (url, init) => {
+    sent.push({ url, authorization: init.headers.authorization, body: JSON.parse(init.body) });
+    if (one.github === "down") throw new Error("down");
+    if (one.github === "refuses") return { ok: false, status: 403, json: async () => ({ message: "secret detail from GitHub" }) };
+    return { ok: true, status: 201, json: async () => ({ number: 7, html_url: "https://github.com/o/r/issues/7" }) };
+  };
+  const request = new Request("https://portal.example/api/feedback", { method: one.method || "POST",
+    body: (one.method || "POST") === "POST" ? (one.raw ?? JSON.stringify(one.report)) : undefined });
+  const env = { GITHUB_FEEDBACK_TOKEN: one.token === undefined ? "t0ken" : one.token, FEEDBACK_REPO: one.repo };
+  const answer = await handle(request, env, github);
+  console.log(JSON.stringify({ status: answer.status, body: await answer.json(), sent,
+                               issue: one.report ? issueFor(one.report, new Date("2026-12-20T12:00:00Z")) : null }));
+}
