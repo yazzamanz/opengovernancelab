@@ -22,7 +22,7 @@ python -m ogl_publish serve served/<build id>.sqlite --site site/portal     # th
 ## Adding a value case
 
 1. Describe its tables with `Table` and fill them in a step in `steps/`. Name the inputs the rows come from in `sources`, and add hard checks with `build.check`.
-2. Add the step to `STEPS` in `__main__.py`.
+2. Add the step to `steps` in `_build` in `__main__.py`.
 3. Add routes to `ROUTES` in `api.py`. A handler returns an `Answer` and names the tables it read; the envelope does the rest.
 4. Add tests in `tests/test_publish*.py`. `test_every_route_answers_with_the_envelope` covers a new route by itself.
 
