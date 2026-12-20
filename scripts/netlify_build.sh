@@ -33,6 +33,11 @@ echo "== law graph"
   --out "$WORK/corpus_graph.json" --workers "$(nproc 2>/dev/null || echo 2)" > "$WORK/graph.log"
 tail -n 12 "$WORK/graph.log"
 
+# The suites run on two pinned packs. These are the packs of tonight, so the checks that must hold for any packs are
+# run on the graph here, before anything is made from it (stops here if one fails).
+echo "== is the graph sound"
+"$PYTHON" scripts/check_graph.py "$WORK/corpus_graph.json"
+
 # No time of fetching goes into the build: the same packs and the same code then give the same build id and the same
 # files, byte for byte, so a night when Lovdata changed nothing publishes nothing new. When the law data is from is
 # read from the packs themselves.

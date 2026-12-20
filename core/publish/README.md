@@ -72,7 +72,7 @@ The look follows Designsystemet from Digdir as far as a page with no library can
 
 ## The explorer
 
-A section's page is an explorer, after the owner's demo page and on real data only. The section stands at the centre of a picture of what it is connected to: the document it stands in, what is issued under it, what refers to it, what it refers to, and the EU acts linked from inside it. Every box is a link that puts that box at the centre; a trail at the top shows the path taken and leads back. The same content stands as lists under the picture, so nothing is only in the picture.
+A section's page is an explorer, after the owner's demo page and on real data only. A document and an EU act have the same picture: a document with its most referred sections, the documents issued under it or referring to it, its EU acts and its last change; an EU act with the documents that say they carry it out and those that name it. The section stands at the centre of a picture of what it is connected to: the document it stands in, what is issued under it, what refers to it, what it refers to, and the EU acts linked from inside it. Every box is a link that puts that box at the centre; a trail at the top shows the path taken and leads back. The same content stands as lists under the picture, so nothing is only in the picture.
 
 Beside it, "Hva henger sammen med § N" counts outward one layer at a time: what is issued under the section and what refers to it (layer 1), and what in turn lands, from another document, on those regulations or on sections of them (layer 2; `document.referred_by_others`). It says what is connected to the provision, not what a change would mean, and it lists what is not counted. No severity, no confidence and no proposal is shown: the build has no model behind it.
 
@@ -81,6 +81,8 @@ Beside it, "Hva henger sammen med § N" counts outward one layer at a time: what
 `steps/changes.py` reads what the packs themselves say about change: the note under a part of a law that names the acts that have changed it (through `law_graph_agent.section_notes`), and the header's word on which act changed a document last and when that took effect. On the pinned packs: 55,383 links in 15,177 notes, 14,161 sections with a history, and a last change for 2,992 documents.
 
 Routes: `/v1/sections/{id}/changes` (a section's history, newest first), `/v1/documents/{id}/changes`, and `/v1/changes` (documents by when their last change took effect, with what hangs on each). The page shows the history in a section's explorer and has a view "Sist endrede lover og forskrifter".
+
+Before a build is made, `scripts/check_graph.py` runs on the graph the checks that must hold for any packs (the schema check, no id twice, no edge to a missing node, every section in a document and under a heading, no file left out, a size that is Lovdata's two packs whole), since the test suites run on two pinned packs and a nightly build reads the packs of that night.
 
 What it is not: what a change said (the packs hold the law as it stands); notes under regulations; anything after the date of the packs; a notice to anyone. The Storting decision behind a change is not joined in yet.
 
