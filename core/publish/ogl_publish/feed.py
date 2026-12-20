@@ -6,9 +6,11 @@ what the list "Sist endrede lover og forskrifter" says: which document, which ac
 changed it last, when that change took effect, and how many forms rest on the document.
 
 It is made from the build alone, so the same build gives the same feed, byte for byte: an entry's time is the day
-the change took effect and the feed's time is the newest of those, never the time of writing. An entry's id is the
-document, the act and the day, so a reader's feed program shows a new entry when a document is changed again and
-nothing new on a night when Lovdata changed nothing.
+the header gives for the change and the feed's time is the newest of those, never the time of writing. The feed
+does not know what day it is read, so it says "gjelder fra" and never that a change has taken effect: the header's
+day can lie ahead. An entry's id is the document, the day and the acts, and holds no address: it is the same
+wherever the folder is served, so a reader's feed program shows a new entry when a document is changed again and
+nothing new on a night when Lovdata changed nothing, or when the site moves.
 
 What it is not: a notice of what the change said (the packs hold the law as it stands), or of which section changed.
 """
@@ -21,6 +23,8 @@ from urllib.parse import quote
 from xml.sax.saxutils import escape, quoteattr
 
 ENTRIES = 200
+# A tag URI (RFC 4151) for entry ids: this project's repository on GitHub and the day the feed was first made.
+TAG = "tag:github.com,2026-12-20:yazzamanz/opengovernancelab"
 TITLE = "Lovgraf Norge: sist endrede lover og forskrifter"
 TITLE_WITH_FORMS = "Lovgraf Norge: endrede lover og forskrifter som skjemaer hviler på"
 KIND = {"law": "Lov", "forskrift": "Forskrift"}
@@ -79,7 +83,7 @@ def atom(db: sqlite3.Connection, site_url: str, *, only_with_forms: bool = False
     for row in rows:
         title = (row["short_title"] or "").split(" – ")[0] or row["title"]
         acts = ", ".join(_act(a) for a in row["acts"])
-        words = [f"{KIND.get(row['kind'], row['kind'])}. Siste endring trådte i kraft {_day(row['in_force'])}, ved {acts}."]
+        words = [f"{KIND.get(row['kind'], row['kind'])}. Siste endring gjelder fra {_day(row['in_force'])}, ved {acts}."]
         words.append(f"{row['referred_by_others']} henvisninger og hjemler fra andre dokumenter lander på dokumentet eller paragrafer i det."
                      if row["referred_by_others"] else "Ingen andre dokumenter viser til det i datagrunnlaget.")
         if with_forms:
@@ -89,7 +93,7 @@ def atom(db: sqlite3.Connection, site_url: str, *, only_with_forms: bool = False
         lines += [
             "  <entry>",
             f"    <title>{escape(title)}</title>",
-            f"    <id>{escape(site)}/feed/{escape(row['document_id'])}/{row['in_force']}/{escape('+'.join(row['acts']))}</id>",
+            f"    <id>{escape(TAG)}:change:{escape(row['document_id'])}:{row['in_force']}:{escape('+'.join(row['acts']))}</id>",
             f"    <link rel=\"alternate\" type=\"text/html\" href={quoteattr(link)}/>",
             f"    <updated>{row['in_force']}T00:00:00Z</updated>",
             f"    <summary>{escape(' '.join(words))}</summary>",
