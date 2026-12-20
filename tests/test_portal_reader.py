@@ -7,8 +7,10 @@
 from __future__ import annotations
 
 import json
+import os
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 from urllib.parse import urlencode
 
@@ -22,7 +24,8 @@ from test_publish import LAW, R1, REG, S1, S2, make_build, small_graph
 
 ROOT = Path(__file__).resolve().parents[1]
 NODE = shutil.which("node")
-pytestmark = pytest.mark.skipif(NODE is None, reason="node is needed to run the page's reader")
+# Where Node is missing on a person's machine the tests are skipped. In CI they must run: a missing Node there fails.
+pytestmark = pytest.mark.skipif(NODE is None and not os.environ.get("CI"), reason="node is needed to run the page's reader")
 
 
 def run_reader(folder: Path, requests: list[tuple[str, dict]]) -> tuple[list[dict], list[str]]:
@@ -161,3 +164,18 @@ def test_a_star_search_reads_every_file_the_words_can_be_in(both, tmp_path, monk
     for q, answer in zip(queries, answers):
         assert answer["ok"], (q, answer)
         assert {r["id"] for r in answer["body"]["data"]} == {r["id"] for r in from_api(api, "/search", {"q": q, "limit": 200})["data"]}, q
+
+
+def test_the_check_before_publishing_passes_on_a_good_folder_and_fails_on_a_changed_one(both, tmp_path):
+    folder, api = both
+    script = [sys.executable, str(ROOT / "scripts" / "check_export.py"), str(api.database)]
+    good = subprocess.run([*script, str(folder)], capture_output=True, text=True)
+    assert good.returncode == 0 and json.loads(good.stdout)["wrong"] == [], good.stdout + good.stderr
+    changed = tmp_path / "changed"
+    shutil.copytree(folder, changed)
+    index = changed / "data" / "search" / "index.json"
+    files = json.loads(index.read_text("utf-8"))
+    files["files"] = {key: None if name else name for key, name in files["files"].items()}   # the word files can no longer be found
+    index.write_text(json.dumps(files), "utf-8")
+    bad = subprocess.run([*script, str(changed)], capture_output=True, text=True)
+    assert bad.returncode == 1 and any("search" in line for line in json.loads(bad.stdout)["wrong"])

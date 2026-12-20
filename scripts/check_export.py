@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+"""Before a folder is published: does the page's own reader, run over it, say what the build's database says?
+
+    python scripts/check_export.py DATABASE.sqlite DIST
+
+Runs ``site/portal/reader.js`` in Node over the exported folder and compares with the API on the same database
+file: a document, its sections, the references to a much-referred section, the documents of an EU act, and
+word and title searches with and without a star. Exits 1 with the differences if any is found. The hard
+checks in the build look at the tables; this looks at what a reader of the published site would get.
+"""
+
+from __future__ import annotations
+
+import json
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+from urllib.parse import urlencode
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "core" / "publish"))
+
+from ogl_publish.api import Api  # noqa: E402
+
+
+def main(argv: list[str]) -> int:
+    database, dist = Path(argv[0]), Path(argv[1])
+    node = shutil.which("node")
+    if node is None:
+        print("check_export: node is not installed, so the page's reader cannot be run; nothing is published unchecked", file=sys.stderr)
+        return 1
+    api = Api(database)
+    db = api.db
+    document = db.execute('SELECT id FROM "document" ORDER BY sections DESC, id LIMIT 1').fetchone()[0]
+    section = db.execute('SELECT id FROM "section" ORDER BY referred_by DESC, id LIMIT 1').fetchone()[0]
+    act = db.execute('SELECT act FROM "eu_act_document" GROUP BY act ORDER BY COUNT(*) DESC, act LIMIT 1').fetchone()[0]
+    words = [r[0] for r in db.execute("SELECT title FROM section WHERE title GLOB '[A-Za-z][a-z][a-z][a-z][a-z]*' ORDER BY id LIMIT 400")]
+    word = next((w.split()[0].lower().strip(".,()") for w in words[200:] if w.split()[0].isalpha() and len(w.split()[0]) > 5), "kommunen")
+    requests = [
+        (f"/documents/{document}", {}), (f"/documents/{document}/sections", {"limit": 200}),
+        (f"/sections/{section}", {}), (f"/sections/{section}/referred-by", {"limit": 200}),
+        (f"/eu-acts/{act}", {"limit": 200}),
+        ("/search", {"q": word, "limit": 200}), ("/search", {"q": word[:4] + "*", "limit": 200}),
+        ("/search", {"q": word, "in": "document", "limit": 200}),
+    ]
+    with tempfile.TemporaryDirectory() as scratch:
+        wanted = Path(scratch) / "requests.json"
+        wanted.write_text(json.dumps(requests), "utf-8")
+        done = subprocess.run([node, str(ROOT / "tests" / "portal_reader_run.js"), str(ROOT / "site" / "portal" / "reader.js"), str(dist), str(wanted)],
+                              capture_output=True, text=True)
+    if done.returncode != 0:
+        print("check_export: the reader could not be run:\n" + done.stderr[-2000:], file=sys.stderr)
+        return 1
+    lines = [json.loads(line) for line in done.stdout.splitlines()]
+    answers, outside = lines[:-1], lines[-1]["fetched_outside_the_folder"]
+    wrong: list[str] = []
+    if outside:
+        wrong.append(f"the reader asked outside the folder: {outside}")
+    for (route, params), answer in zip(requests, answers):
+        if not answer["ok"]:
+            wrong.append(f"{route} {params}: {answer['error']}")
+            continue
+        status, theirs = api.answer("GET", "/v1" + route, urlencode(params))
+        mine = answer["body"]
+        if status != 200:
+            wrong.append(f"{route}: the API answered {status}")
+        elif mine["build"] != theirs["build"]:
+            wrong.append(f"{route}: the folder is build {mine['build']} and the database {theirs['build']}")
+        elif isinstance(theirs["data"], dict):
+            for key in ("id", "title", "number", "text", "sections", "referred_by"):
+                if key in theirs["data"] and mine["data"].get(key) != theirs["data"][key]:
+                    wrong.append(f"{route}: {key} differs")
+        elif route == "/search":
+            table = "document" if params.get("in") == "document" else "section"
+            match = " ".join(f'"{w.rstrip("*")}"*' if w.endswith("*") else f'"{w}"' for w in params["q"].split())
+            true = db.execute(f"SELECT COUNT(*) FROM {table}_fts WHERE {table}_fts MATCH ?", (match,)).fetchone()[0]
+            if mine.get("total") != true:
+                wrong.append(f"search {params}: the folder says {mine.get('total')} and the database {true}")
+        else:
+            key = "document_id" if "eu-acts" in route else "id"
+            if "referred-by" in route:
+                if mine["page"]["total_by_type"] != theirs["page"]["total_by_type"]:
+                    wrong.append(f"{route}: totals per type differ")
+            elif [r[key] for r in mine["data"]] != [r[key] for r in theirs["data"]]:
+                wrong.append(f"{route}: the rows differ")
+    print(json.dumps({"checked": [f"{route} {params}" for route, params in requests], "wrong": wrong}, ensure_ascii=False, indent=2))
+    return 1 if wrong else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv[1:]))

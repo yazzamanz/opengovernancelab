@@ -33,16 +33,22 @@ echo "== law graph"
   --out "$WORK/corpus_graph.json" --workers "$(nproc 2>/dev/null || echo 2)" > "$WORK/graph.log"
 tail -n 12 "$WORK/graph.log"
 
+# No time of fetching goes into the build: the same packs and the same code then give the same build id and the same
+# files, byte for byte, so a night when Lovdata changed nothing publishes nothing new. When the law data is from is
+# read from the packs themselves.
 echo "== build (stops here if a hard check fails)"
 rm -rf "$WORK/builds" "$WORK/served" dist
 "$PYTHON" -m ogl_publish build --corpus-graph "$WORK/corpus_graph.json" \
   --laws "$PACKS/gjeldende-lover.tar.bz2" --forskrifter "$PACKS/gjeldende-sentrale-forskrifter.tar.bz2" \
-  --retrieved-at "$(date -u +%Y-%m-%dT%H:%M:%SZ)" --out "$WORK/builds" --publish
+  --out "$WORK/builds" --publish
 build=$("$PYTHON" -c "import json; print(json.load(open('$WORK/builds/current.json'))['build_id'])")
 
 echo "== plain files"
 "$PYTHON" -m ogl_publish load "$WORK/builds/$build" --out "$WORK/served"
 "$PYTHON" -m ogl_publish export "$WORK/served/$build.sqlite" --out dist --site site/portal
+
+echo "== the page's own reader, run over the folder, against the database (stops here if they differ)"
+"$PYTHON" scripts/check_export.py "$WORK/served/$build.sqlite" dist
 
 # The earlier page for six sections and 357 kommuner, with the data file it reads, kept at its own address.
 mkdir -p dist/forvaltningstvilling
