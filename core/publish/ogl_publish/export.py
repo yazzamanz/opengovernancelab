@@ -112,7 +112,8 @@ def export(database: Path, out: Path, site: Path | None = None) -> dict[str, Any
     # --- documents -----------------------------------------------------------------------------------------
     documents = _rows(db, 'SELECT * FROM "document" ORDER BY id')
     titles = {d["id"]: (d["title"], d["short_title"]) for d in documents}
-    writer.write("data/documents.json", [[d["id"], d["kind"], d["lov_id"], d["title"], d["short_title"], d["sections"], d["referred_by"]] for d in documents])
+    writer.write("data/documents.json", [[d["id"], d["kind"], d["lov_id"], d["title"], d["short_title"], d["sections"], d["referred_by"],
+                                           d["referred_by_all"], d["referred_by_others"]] for d in documents])
 
     # --- sections by number, for search results --------------------------------------------------------------
     order: dict[str, int] = {}

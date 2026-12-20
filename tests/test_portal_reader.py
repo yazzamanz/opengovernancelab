@@ -218,6 +218,8 @@ def test_the_explorer_shows_a_section_among_its_relations_with_no_example_figure
     """What can be read from the source of the view: every node is a link, the same content stands as lists, and the
     count of what a change touches says what it is and what it leaves out."""
     page = (ROOT / "site" / "portal" / "index.html").read_text("utf-8")
+    assert "Lovgraf Norge er et åpent kildekodeprosjekt fra Open Governance Lab, ikke en tjeneste fra en offentlig myndighet." in page
+    assert "ikke en offentlig tjeneste" in page and "fra andre dokumenter lander i sin tur" in page and "Hva henger sammen med " in page
     assert "function focusGraph(" in page and 'role: "group"' in page and "Det samme står som lister under" in page
     assert 'id: "liste-" + key' in page and "function trailBar()" in page and '"aria-current": "page"' in page
     assert "Den sier hva som er knyttet til bestemmelsen, ikke hva en endring vil bety." in page
@@ -230,4 +232,8 @@ def test_a_brief_document_answer_has_the_same_counts_as_the_whole_one(both):
     folder, api = both
     (brief,), _ = run_reader(folder, [(f"/documents/{LAW}", {"brief": 1})])
     whole = from_api(api, f"/documents/{LAW}", {"brief": 1})["data"]
-    assert brief["ok"] and all(brief["body"]["data"][k] == whole[k] for k in ("id", "kind", "title", "short_title", "sections", "referred_by"))
+    assert brief["ok"] and all(brief["body"]["data"][k] == whole[k] for k in ("id", "kind", "title", "short_title", "sections", "referred_by",
+                                                                               "referred_by_all", "referred_by_others"))
+    # QA on PR 133: what lands on the document or a section of it; and of that, what comes from another document
+    assert (whole["referred_by"], whole["referred_by_all"], whole["referred_by_others"]) == (0, 3, 2)
+    assert whole["referred_by_all"] == sum(from_api(api, f"/documents/{LAW}/referred-by", {"limit": 1})["page"]["total_by_type"].values())

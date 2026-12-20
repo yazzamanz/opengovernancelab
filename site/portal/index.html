@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lovgraf Norge – se hva en lovbestemmelse henger sammen med</title>
-<meta name="description" content="Åpen kunnskapsgraf over gjeldende norske lover og sentrale forskrifter: hva som viser til en paragraf, hvilke EU-rettsakter regelverket bygger på, og søk i lovteksten.">
+<meta name="description" content="Et åpent kildekodeprosjekt, ikke en offentlig tjeneste. Kunnskapsgraf over gjeldende norske lover og sentrale forskrifter: hva som viser til en paragraf, hvilke EU-rettsakter regelverket lenker til, og søk i lovteksten.">
 <style>
   /* Farger, typografi og former følger Designsystemet (Digdir): nøytral flate, blå aksent, tydelig fokus, 4 og 8 px
      avrunding. Ingen skrift eller kode hentes fra andre nettsteder; Inter brukes der den finnes på maskinen. */
@@ -166,7 +166,7 @@
   <div class="wrap">
     <a class="brand" href="#" aria-label="Lovgraf Norge, til forsiden">
       <span class="mark" aria-hidden="true">L</span>
-      <span><strong>Lovgraf Norge</strong><span>Open Governance Lab · første utkast</span></span>
+      <span><strong>Lovgraf Norge</strong><span>Åpent kildekodeprosjekt · ikke en offentlig tjeneste</span></span>
     </a>
     <nav aria-label="Hovedmeny">
       <ul>
@@ -252,9 +252,11 @@ function foot(body) {
   if (!body) return;
   const pill = document.getElementById("status");
   const newest = [(body.build.law_data_as_of || {}).laws, (body.build.law_data_as_of || {}).regulations].filter(Boolean).sort().pop();
-  if (newest) { pill.hidden = false; pill.replaceChildren("Lovdata per " + day(newest)); }
+  const asOf = body.build.law_data_as_of || {};
+  if (newest) { pill.hidden = false; pill.replaceChildren("Lover per " + day(asOf.laws) + " · forskrifter per " + day(asOf.regulations)); }
   const dates = body.build.law_data_as_of || {};
   footer.append(
+    el("p", {}, el("strong", {}, "Lovgraf Norge er et åpent kildekodeprosjekt fra Open Governance Lab, ikke en tjeneste fra en offentlig myndighet.")),
     el("p", {}, "Lovdata endret sist lovene ", (dates.laws || "ukjent").slice(0, 10), " og forskriftene ", (dates.regulations || "ukjent").slice(0, 10),
        ". Lovdata endrer filene hver natt; denne siden følger ikke med før et nytt bygg er lagt ut. Bygg ", el("code", {}, body.build.id), "."),
     ...body.provenance.map(p => el("p", {}, p.attribution, " Lisens: ", p.licence || "ikke oppgitt", p.licence_verified ? " (bekreftet)." : " (ikke bekreftet).")));
@@ -274,12 +276,12 @@ const number = n => Number(n).toLocaleString("nb-NO");
 const day = text => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(text || ""); return m ? Number(m[3]) + "." + Number(m[2]) + "." + m[1] : "ukjent dato"; };
 const ISSUES = "https://github.com/yazzamanz/opengovernancelab/issues/";
 const NOW = [
-  { over: "Verdieksempel 1 · konsekvens av lovendring", title: "Hva viser til en paragraf?",
+  { over: "Verdieksempel 1 · grunnlag for konsekvensanalyse", title: "Hva viser til en paragraf?",
     text: "Velg en paragraf og se hvilke forskrifter som har hjemmel i den, og hvilke andre bestemmelser som viser til den.",
     go: ["section/" + encodeURIComponent("section:1967-02-10-0:kapittel-6-paragraf-1"), "Se eksempel: forvaltningsloven § 28"],
     limits: "Dekker gjeldende lover og sentrale forskrifter. Rundskriv, rettsavgjørelser og forarbeider er ikke med." },
-  { over: "Verdieksempel 3 · EØS-regelverk", title: "Hvilke EU-rettsakter bygger regelverket på?",
-    text: "Se hvilke lover og forskrifter som lenker til en EU-rettsakt, og hvilke som selv sier at de gjennomfører den.",
+  { over: "Verdieksempel 3 · EØS-regelverk", title: "Hvilke EU-rettsakter nevner regelverket?",
+    text: "Se hvilke lover og forskrifter som lenker til en EU-rettsakt, og hvilke av dem som selv sier at de gjennomfører den. De fleste lenkene bare nevner rettsakten.",
     go: ["eu-act/32016r0679", "Se eksempel: personvernforordningen"],
     limits: "Opplysningen er dokumentets egen og er ikke kontrollert mot EØS-avtalen. Hvilken artikkel en paragraf gjennomfører, er ikke kartlagt." },
   { over: "Verdieksempel 2 · første steg", title: "Søk i lovteksten",
@@ -303,7 +305,7 @@ async function home() {
     el("div", { class: "hero" },
       el("p", { class: "overline" }, "Åpen kunnskapsgraf over norsk regelverk"),
       el("h1", {}, "Se hva en lovbestemmelse henger sammen med."),
-      el("p", { class: "lead" }, "Lovgraf Norge kobler gjeldende lover og sentrale forskrifter sammen, paragraf for paragraf. Du kan se hva som viser til en bestemmelse, hvilke EU-rettsakter regelverket bygger på, og søke i lovteksten. Alt er lest fra åpne kilder, og hver side viser hvor opplysningene kommer fra.")),
+      el("p", { class: "lead" }, "Lovgraf Norge kobler gjeldende lover og sentrale forskrifter sammen, paragraf for paragraf. Du kan se hva som viser til en bestemmelse, hvilke EU-rettsakter regelverket lenker til, og søke i lovteksten. Alt er lest fra åpne kilder, og hver side viser hvor opplysningene kommer fra.")),
     stats,
     el("section", { class: "block", id: "bruk", "aria-labelledby": "bruk-tittel" },
       el("p", { class: "overline" }, "Bruksområder"),
@@ -333,14 +335,17 @@ async function home() {
     el("li", {}, body ? "Lovdata endret sist lovene " + day(dates.laws) + " og forskriftene " + day(dates.regulations) + ". Portalen følger ikke med før et nytt bygg er lagt ut." : "Datoen for lovdataene kunne ikke hentes."),
     el("li", {}, "Bare lover og sentrale forskrifter som gjelder nå, er med. Et dokument som ikke er her, er ikke dermed opphevet."),
     el("li", {}, "Dette er data lest av et program. Det er ikke juridisk rådgivning, og det er ikke en uttalelse om hva som er gjeldende rett."),
+    el("li", {}, "Lovgraf Norge er et åpent kildekodeprosjekt fra Open Governance Lab og et første utkast. Det er ikke en tjeneste fra en offentlig myndighet, og ingen myndighet står bak innholdet."),
     el("li", {}, "Alt er åpen kildekode: ", el("a", { href: "https://github.com/yazzamanz/opengovernancelab", rel: "noopener" }, "prosjektet på GitHub"), "."));
   if (body) {
     const rows = Object.fromEntries(body.data.tables.map(t => [t.table, t.rows]));
+    const notPlaced = ((body.data.notes || {}).law_graph || {}).references_not_placed;
+    const placed = typeof notPlaced === "number" ? rows.reference - notPlaced : null;
     const stat = (label, figure, sub) => el("li", { class: "stat" }, el("div", { class: "label" }, label), el("div", { class: "figure" }, number(figure)), el("div", { class: "sub" }, sub));
     stats.replaceChildren(
       stat("Lover og forskrifter", rows.document, "gjeldende dokumenter fra Lovdata"),
-      stat("Paragrafer", rows.section, "med tekst, slik kilden har den"),
-      stat("Henvisninger", rows.reference, "mellom dokumenter og paragrafer"),
+      stat("Paragrafer", rows.section, "i lover og forskrifter"),
+      stat("Henvisninger", rows.reference, placed === null ? "som dokumentene selv oppgir" : number(placed) + " av dem peker på et dokument eller en paragraf i datagrunnlaget"),
       stat("Lenker til EU-rettsakter", rows.eu_act_mention, "i lover og forskrifter"));
   }
   foot(body);
@@ -490,8 +495,8 @@ async function section(id) {
   const ownRefs = henviser.filter(n => n.doc === d.id).length;
   const layer3 = el("div", {}, el("p", { class: "soft" }, regs.length ? "Henter …" : "Ingen forskrifter er gitt med hjemmel her, så det er ikke noe neste ledd å telle."));
   const impact = el("section", { class: "impact", "aria-labelledby": "impact-title" },
-    el("p", { class: "overline" }, "Verdieksempel 1 · konsekvens av lovendring"),
-    el("h3", { id: "impact-title" }, "Hvis " + name + " endres"),
+    el("p", { class: "overline" }, "Verdieksempel 1 · grunnlag for konsekvensanalyse"),
+    el("h3", { id: "impact-title" }, "Hva henger sammen med " + name),
     el("p", { class: "soft" }, "Tellingen følger lenkene utover fra paragrafen, ett ledd om gangen. Den sier hva som er knyttet til bestemmelsen, ikke hva en endring vil bety."),
     el("ol", { class: "layers" },
       el("li", {}, el("span", { class: "figure" }, number(hjemmel.length)), el("span", {}, el("strong", {}, "Ledd 1: gitt med hjemmel her. "), "Forskrifter og bestemmelser, i " + number(regs.length) + (regs.length === 1 ? " dokument" : " dokumenter") + ", som har denne paragrafen som hjemmel.")),
@@ -525,12 +530,14 @@ async function section(id) {
   if (regs.length) {
     const BOUND = 40;
     const briefs = await Promise.all(regs.slice(0, BOUND).map(doc => api("/documents/" + enc(doc), { brief: 1 }).then(b => b.data).catch(() => null)));
-    const known = briefs.filter(Boolean).sort((x, y) => y.referred_by - x.referred_by);
-    const total = known.reduce((n, b) => n + b.referred_by, 0);
+    // What lands on each of those documents or on a section of it, from another document. A regulation's references to
+    // itself are left out: they say nothing about how far a change reaches.
+    const known = briefs.filter(Boolean).sort((x, y) => y.referred_by_others - x.referred_by_others);
+    const total = known.reduce((n, b) => n + b.referred_by_others, 0);
     layer3.replaceChildren(
-      el("p", {}, el("span", { class: "figure inline" }, number(total)), " henvisninger og hjemler lander i sin tur på " + (regs.length > BOUND ? "de " + BOUND + " første av " : "") + "disse " + number(regs.length) + " dokumentene eller paragrafene i dem."),
-      known.filter(b => b.referred_by).length ? el("ul", { class: "list" }, known.filter(b => b.referred_by).slice(0, 5).map(b => el("li", {}, link("document/" + enc(b.id), docName(b.title, b.short_title)), el("span", { class: "tag", style: "margin-left:8px" }, number(b.referred_by) + " viser hit")))) : null,
-      el("p", { class: "soft" }, "Tallet teller alt som viser til dokumentet, ikke bare det som har med denne paragrafen å gjøre."));
+      el("p", {}, el("span", { class: "figure inline" }, number(total)), " henvisninger og hjemler fra andre dokumenter lander i sin tur på " + (regs.length > BOUND ? "de " + BOUND + " første av " : "") + "disse " + number(regs.length) + " dokumentene eller på paragrafer i dem."),
+      known.filter(b => b.referred_by_others).length ? el("ul", { class: "list" }, known.filter(b => b.referred_by_others).slice(0, 5).map(b => el("li", {}, link("document/" + enc(b.id), docName(b.title, b.short_title)), el("span", { class: "tag", style: "margin-left:8px" }, number(b.referred_by_others) + " fra andre dokumenter")))) : null,
+      el("p", { class: "soft" }, "Tallet teller alt som viser til dokumentet eller en paragraf i det fra et annet dokument, ikke bare det som har med denne paragrafen å gjøre. Dokumentets henvisninger til seg selv er ikke med."));
   }
 }
 

@@ -74,7 +74,7 @@ The look follows Designsystemet from Digdir as far as a page with no library can
 
 A section's page is an explorer, after the owner's demo page and on real data only. The section stands at the centre of a picture of what it is connected to: the document it stands in, what is issued under it, what refers to it, what it refers to, and the EU acts linked from inside it. Every box is a link that puts that box at the centre; a trail at the top shows the path taken and leads back. The same content stands as lists under the picture, so nothing is only in the picture.
 
-Beside it, "Hvis § N endres" counts outward one layer at a time: what is issued under the section and what refers to it (layer 1), and what in turn refers to those regulations (layer 2, from each document's own count). It says what is connected to the provision, not what a change would mean, and it lists what is not counted. No severity, no confidence and no proposal is shown: the build has no model behind it.
+Beside it, "Hva henger sammen med § N" counts outward one layer at a time: what is issued under the section and what refers to it (layer 1), and what in turn lands, from another document, on those regulations or on sections of them (layer 2; `document.referred_by_others`). It says what is connected to the provision, not what a change would mean, and it lists what is not counted. No severity, no confidence and no proposal is shown: the build has no model behind it.
 
 ## Reports from readers (issue #131)
 

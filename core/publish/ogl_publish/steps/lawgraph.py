@@ -32,7 +32,10 @@ DOCUMENT = Table(
         Column("source_path", description="the file in the pack"),
         Column("valid_from"), Column("valid_to"),
         Column("sections", "integer", nullable=False, description="sections in the document"),
-        Column("referred_by", "integer", nullable=False, description="references that land on the document itself"),
+        Column("referred_by", "integer", nullable=False, description="references that land on the document itself, not on a section of it"),
+        Column("referred_by_all", "integer", nullable=False, description="references that land on the document or on any section of it"),
+        Column("referred_by_others", "integer", nullable=False,
+               description="of referred_by_all, those that come from another document; a document's references to itself are left out"),
     ))
 
 CHAPTER = Table(
@@ -135,10 +138,13 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
             lands_on[target["id"]] += 1
 
     sections_in: Counter[str] = Counter(n["law_id"] for n in nodes.values() if n["type"] == "section")
+    lands_in: Counter[str] = Counter(r["to_document_id"] for r in references if r["to_document_id"])
+    lands_in_from_others: Counter[str] = Counter(r["to_document_id"] for r in references if r["to_document_id"] and r["from_document_id"] != r["to_document_id"])
     build.add(DOCUMENT, ({
         "id": n["id"], "kind": n["type"], "lov_id": n.get("lov_id"), "title": n["title"], "short_title": n.get("short_title"),
         "eli": n.get("eli"), "dokid": n.get("dokid"), "source_path": n.get("source_path"), "valid_from": n.get("valid_from"),
         "valid_to": n.get("valid_to"), "sections": sections_in[n["id"]], "referred_by": lands_on[n["id"]],
+        "referred_by_all": lands_in[n["id"]], "referred_by_others": lands_in_from_others[n["id"]],
     } for n in nodes.values() if n["type"] in DOCUMENT_KINDS))
     build.add(CHAPTER, ({"id": n["id"], "document_id": n["law_id"], "parent_chapter_id": n.get("parent_chapter_id"),
                          "number": n.get("number"), "title": n.get("title")} for n in nodes.values() if n["type"] == "chapter"))
