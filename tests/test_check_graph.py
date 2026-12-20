@@ -83,21 +83,57 @@ def test_a_named_law_that_is_gone_or_halved_and_a_section_without_text_are_found
     assert check_graph.check(graph)[0] == ["prøveloven § 99 is not there with text"]
 
 
-def test_a_named_law_may_stand_in_the_pack_under_the_id_of_the_act_that_took_its_place(graph, monkeypatch):
-    """Forvaltningsloven of 1967 or of 2025: the checks hold for whichever is in the pack, and fail when neither is."""
+def with_a_second_law(graph: dict, sections: int) -> tuple[dict, str]:
+    """The graph with one more law beside the first: ``sections`` sections, each with text, numbered from 1."""
+    two = copy.deepcopy(graph)
+    first = next(n for n in two["nodes"] if n["type"] == "law")
+    other = "law:1900-01-01-1"
+    two["nodes"].append(dict(first, id=other))
+    one_section = next(n for n in two["nodes"] if n["type"] == "section" and n["law_id"] == first["id"])
+    one_paragraph = next(n for n in two["nodes"] if n["type"] == "paragraph" and n.get("text"))
+    for number in range(1, sections + 1):
+        section_id = f"section:1900-01-01-1:paragraf-{number}"
+        two["nodes"].append(dict(one_section, id=section_id, law_id=other, number=str(number)))
+        two["nodes"].append(dict(one_paragraph, id=f"paragraph:1900-01-01-1:{number}", section_id=section_id))
+    return two, other
+
+
+def test_of_two_acts_for_one_named_law_each_that_is_in_the_pack_must_pass(graph, monkeypatch):
+    """QA on PR 137: both forvaltningslover stand in the pack. One of them emptied must fail, though the other is whole."""
     law = next(n["id"] for n in graph["nodes"] if n["type"] == "law")
-    old = "law:1900-01-01-1"
-    monkeypatch.setattr(check_graph, "NAMED_LAWS", {old: ("prøveloven", 2)})
-    monkeypatch.setattr(check_graph, "MUST_HAVE_TEXT", (old, "1", "prøveloven § 1"))
-    monkeypatch.setattr(check_graph, "ALSO_KNOWN_AS", {})
-    assert check_graph.check(graph)[0] == [f"prøveloven ({old}) is not in the graph", "prøveloven § 1 is not there with text"]
-    monkeypatch.setattr(check_graph, "ALSO_KNOWN_AS", {old: (law,)})
-    assert check_graph.check(graph)[0] == []
-    monkeypatch.setattr(check_graph, "NAMED_LAWS", {old: ("prøveloven", 3)})
-    assert any("fewer than 3 is less than half" in f for f in check_graph.check(graph)[0])
-    monkeypatch.setattr(check_graph, "ALSO_KNOWN_AS", {old: ("law:1900-01-01-2",)})
-    assert f"prøveloven ({old} or law:1900-01-01-2) is not in the graph" in check_graph.check(graph)[0]
-    assert check_graph.ALSO_KNOWN_AS is not None and "law:2025-06-20-81" in load("check_graph_again", ROOT / "scripts" / "check_graph.py").ALSO_KNOWN_AS["law:1967-02-10-0"]
+    both, other = with_a_second_law(graph, 2)
+    monkeypatch.setattr(check_graph, "NAMED_LAWS", {law: ("prøveloven", 2)})
+    monkeypatch.setattr(check_graph, "MUST_HAVE_TEXT", (law, "1", "prøveloven § 1"))
+    monkeypatch.setattr(check_graph, "ALSO_KNOWN_AS", {law: {other: 2}})
+    for name in ("FEWEST_DOCUMENTS", "FEWEST_SECTIONS", "LEAST_SHARE_LANDING"):
+        monkeypatch.setattr(check_graph, name, 0)
+    assert [f for f in check_graph.check(both)[0] if "prøveloven" in f] == []
+
+    def without_sections_of(g: dict, gone: str) -> dict:
+        out = copy.deepcopy(g)
+        keep = {n["id"] for n in out["nodes"] if n["type"] == "section" and n["law_id"] != gone}
+        out["nodes"] = [n for n in out["nodes"] if not (n["type"] == "section" and n["id"] not in keep)
+                        and not (n["type"] == "paragraph" and n.get("section_id") not in keep)]
+        return out
+
+    for emptied in (law, other):   # the named law emptied, then the act that took its place emptied
+        found = [f for f in check_graph.check(without_sections_of(both, emptied))[0] if "prøveloven" in f]
+        assert found == [f"prøveloven ({emptied}) has 0 sections; fewer than 2 is less than half of what it had", f"prøveloven § 1 is not there with text ({emptied})"]
+
+    def without_law(g: dict, gone: str) -> dict:
+        out = without_sections_of(g, gone)
+        out["nodes"] = [n for n in out["nodes"] if n["id"] != gone]
+        return out
+
+    for gone in (law, other):      # one of them out of the pack altogether: the checks hold for the one that is there
+        assert [f for f in check_graph.check(without_law(both, gone))[0] if "prøveloven" in f] == []
+    neither = [f for f in check_graph.check(without_law(without_law(both, law), other))[0] if "prøveloven" in f]
+    assert neither == [f"prøveloven ({law} or {other}) is not in the graph", f"prøveloven § 1 is not there with text ({law})"]
+
+
+def test_both_forvaltningslover_are_named_with_their_own_floor():
+    assert check_graph.ALSO_KNOWN_AS == {"law:1967-02-10-0": {"law:2025-06-20-81": 50}}
+    assert check_graph.NAMED_LAWS["law:1967-02-10-0"] == ("forvaltningsloven", 35) and check_graph.MUST_HAVE_TEXT[:2] == ("law:1967-02-10-0", "28")
 
 
 def test_too_few_sections_with_text_and_too_few_references_landing_are_found(graph, monkeypatch):
