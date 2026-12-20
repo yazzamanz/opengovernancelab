@@ -173,6 +173,13 @@ Routes: `/v1/service-areas`, `/v1/service-areas/{id}`, `/v1/service-areas/{id}/k
 
 What it is not: the cost of a provision; a full list of service areas (seven are written down); a forecast (the earlier page's projections are not in the build); who in the end pays.
 
+### What the service is, and the parts of its cost (issue #18)
+
+The owner asked on 20 December 2026 where the service description and the cost elements were. Two things were added to what was already there:
+
+- **The description.** An answer about a service area now has `service_types`: the project's draft service types that belong to the area (`service_type.service_area_id`), each with its name, who receives it and how many sections it is read from. It is `curated` and `unreviewed`; the page shows it under "Hva tjenesten er", marked "Ikke validert", on the area's page and on a kommune's page. Such an answer names `service_types` as a source and carries the caveat on service types.
+- **The cost elements.** `service_area_cost_kommune` also has `own_production`, `purchased_production`, `transfers`, `not_in_the_split`, `user_fees` and `operating_income`, as SSB gives them for the kommune. A hard check holds that the three parts and what is left over add up to the gross figure. What users paid is an income and is shown apart. Net expenditure is SSB's own figure and is not worked out from the others. The page shows them as a table on a kommune's page, and every kommune in the list has a link "Se kostnadselementer og framskriving".
+
 ### A forecast line per kommune (issue #18)
 
 For a line of cost with an age group, the build also has `service_area_forecast_kommune`: per kommune, the residents SSB projects for the group in 2030, 2040 and 2050 in its main, low and high alternatives (MMMM, LLML, HHMH), and the line's net expenditure carried forward. The file `kommune_service_costs.jsonl` brings the projection along as `per_resident.projected_residents`; nothing new is fetched.
