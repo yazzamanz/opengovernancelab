@@ -12,6 +12,11 @@ the packs of that night, which no suite has run on. This runs the checks that mu
 - no file of the packs was left out because the parser could not read it;
 - the graph is not much smaller than one would expect of Lovdata's two packs.
 
+- ten named laws are there, each with at least half the sections it had when the list was written, and
+  forvaltningsloven has a § 28 with text (named by QA; a law that is repealed must be taken off the list by hand,
+  and until then the build stops, which is the point: someone should look);
+- at least nine in ten sections have text, and at least six in ten references land on a node.
+
 Exits 1 with what failed. It prints, and does not judge, what may change from night to night (how many documents,
 how many sections share a number).
 """
@@ -32,11 +37,22 @@ from law_graph_agent.validate import validate_graph  # noqa: E402
 # was not the pack; the bound is wide on purpose and is not a count anyone must keep up to date.
 FEWEST_DOCUMENTS = 4000
 FEWEST_SECTIONS = 60000
+# Laws that must be there, with half the number of sections each had in the packs of 16 December 2026.
+NAMED_LAWS = {
+    "law:1814-05-17-0": ("Grunnloven", 61), "law:1967-02-10-0": ("forvaltningsloven", 35), "law:2018-06-22-83": ("kommuneloven", 94),
+    "law:2011-06-24-30": ("helse- og omsorgstjenesteloven", 45), "law:2005-06-17-64": ("barnehageloven", 38),
+    "law:2023-06-09-30": ("opplæringslova", 101), "law:2008-06-27-71": ("plan- og bygningsloven", 131),
+    "law:2016-05-27-14": ("skatteforvaltningsloven", 75), "law:2005-05-20-28": ("straffeloven", 200), "law:2005-06-17-62": ("arbeidsmiljøloven", 98),
+}
+MUST_HAVE_TEXT = ("law:1967-02-10-0", "28", "forvaltningsloven § 28")
+LEAST_SHARE_WITH_TEXT = 0.90   # 0.96 on the packs of 16 and 18 December 2026
+LEAST_SHARE_LANDING = 0.60     # 0.74 on the same packs
 
 
 def check(graph: dict) -> tuple[list[str], dict]:
     failed: list[str] = []
     nodes, edges, meta = graph["nodes"], graph["edges"], graph.get("meta", {})
+    by_type = Counter(n["type"] for n in nodes)
     errors = validate_graph(graph)
     if errors:
         failed.append(f"the schema check gives {len(errors)} errors; first: {errors[:3]}")
@@ -58,11 +74,28 @@ def check(graph: dict) -> tuple[list[str], dict]:
     left_out = meta.get("files_left_out") or []
     if left_out:
         failed.append(f"{len(left_out)} files were left out because the parser could not read them; first: {left_out[:3]}")
-    by_type = Counter(n["type"] for n in nodes)
     documents = by_type["law"] + by_type["forskrift"]
     if documents < FEWEST_DOCUMENTS or by_type["section"] < FEWEST_SECTIONS:
         failed.append(f"the graph has {documents} documents and {by_type['section']} sections; fewer than {FEWEST_DOCUMENTS} and {FEWEST_SECTIONS} is not Lovdata's two packs whole")
-    seen = {"nodes": len(nodes), "edges": len(edges), "documents": documents, "laws": by_type["law"], "sections": by_type["section"],
+    in_law = Counter(str(n.get("law_id")) for n in nodes if n["type"] == "section")
+    for law, (name, fewest) in NAMED_LAWS.items():
+        if kinds.get(law) != "law":
+            failed.append(f"{name} ({law}) is not in the graph")
+        elif in_law[law] < fewest:
+            failed.append(f"{name} has {in_law[law]} sections; fewer than {fewest} is less than half of what it had")
+    with_text = {str(n["section_id"]) for n in nodes if n["type"] == "paragraph" and n.get("text")}
+    law, wanted, name = MUST_HAVE_TEXT
+    if not any(n["type"] == "section" and str(n.get("law_id")) == law and str(n.get("number")) == wanted and str(n["id"]) in with_text for n in nodes):
+        failed.append(f"{name} is not there with text")
+    share_text = (sum(1 for n in nodes if n["type"] == "section" and str(n["id"]) in with_text) / by_type["section"]) if by_type["section"] else 0.0
+    if share_text < LEAST_SHARE_WITH_TEXT:
+        failed.append(f"{share_text:.1%} of sections have text; fewer than {LEAST_SHARE_WITH_TEXT:.0%}")
+    references = [e for e in edges if e["type"] != "CONTAINS"]
+    share_landing = (sum(1 for e in references if kinds.get(str(e["to"])) not in (None, "reference")) / len(references)) if references else 0.0
+    if share_landing < LEAST_SHARE_LANDING:
+        failed.append(f"{share_landing:.1%} of references land on a node; fewer than {LEAST_SHARE_LANDING:.0%}")
+    seen = {"share_of_sections_with_text": round(share_text, 4), "share_of_references_landing": round(share_landing, 4),
+            "nodes": len(nodes), "edges": len(edges), "documents": documents, "laws": by_type["law"], "sections": by_type["section"],
             "pack_dates": meta.get("pack_dates"), "files": meta.get("files"), "same_document_id": len(meta.get("same_document_id") or []),
             "sections_sharing_a_number_within_a_document": meta.get("sections_sharing_a_number_within_a_document"),
             "reference_edges_to_a_shared_section_number": meta.get("reference_edges_to_a_shared_section_number")}

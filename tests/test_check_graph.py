@@ -30,6 +30,10 @@ build = load("build_corpus_graph_for_check", ROOT / "core" / "agents" / "law_gra
 def graph(tmp_path, monkeypatch):
     monkeypatch.setattr(check_graph, "FEWEST_DOCUMENTS", 2)
     monkeypatch.setattr(check_graph, "FEWEST_SECTIONS", 3)
+    # The bounds and names below are for Lovdata's packs; the small graph of the tests has its own.
+    monkeypatch.setattr(check_graph, "NAMED_LAWS", {})
+    monkeypatch.setattr(check_graph, "MUST_HAVE_TEXT", ("law:2001-01-01-1", "1", "prøveloven § 1"))
+    monkeypatch.setattr(check_graph, "LEAST_SHARE_LANDING", 0.0)
     return build.build_corpus_graph(pack(tmp_path / "laws.tar.bz2", {"nl/nl-20010101-001.xml": LAW_FILE}),
                                     pack(tmp_path / "regs.tar.bz2", {"sf/sf-20020202-0002.xml": REG_FILE}))
 
@@ -62,3 +66,98 @@ def test_a_graph_far_too_small_is_not_the_packs_whole(graph, monkeypatch):
 def test_the_build_script_runs_the_check_before_the_build():
     script = (ROOT / "scripts" / "netlify_build.sh").read_text("utf-8")
     assert script.index("scripts/check_graph.py") < script.index("-m ogl_publish build")
+
+
+# --- content checks named by QA, and the comparison with the live build ---------------------------------------
+
+def test_a_named_law_that_is_gone_or_halved_and_a_section_without_text_are_found(graph, monkeypatch):
+    law = next(n["id"] for n in graph["nodes"] if n["type"] == "law")
+    monkeypatch.setattr(check_graph, "NAMED_LAWS", {law: ("prøveloven", 2), "law:1900-01-01-1": ("en lov som ikke finnes", 1)})
+    monkeypatch.setattr(check_graph, "MUST_HAVE_TEXT", (law, "1", "prøveloven § 1"))
+    failed, seen = check_graph.check(graph)
+    assert failed == ["en lov som ikke finnes (law:1900-01-01-1) is not in the graph"] and seen["share_of_sections_with_text"] == 1.0
+    monkeypatch.setattr(check_graph, "NAMED_LAWS", {law: ("prøveloven", 3)})
+    assert any("fewer than 3 is less than half" in f for f in check_graph.check(graph)[0])
+    monkeypatch.setattr(check_graph, "NAMED_LAWS", {})
+    monkeypatch.setattr(check_graph, "MUST_HAVE_TEXT", (law, "99", "prøveloven § 99"))
+    assert check_graph.check(graph)[0] == ["prøveloven § 99 is not there with text"]
+
+
+def test_too_few_sections_with_text_and_too_few_references_landing_are_found(graph, monkeypatch):
+    law = next(n["id"] for n in graph["nodes"] if n["type"] == "law")
+    monkeypatch.setattr(check_graph, "NAMED_LAWS", {})
+    monkeypatch.setattr(check_graph, "MUST_HAVE_TEXT", (law, "1", "prøveloven § 1"))
+    bare = copy.deepcopy(graph)
+    for node in bare["nodes"]:
+        if node["type"] == "paragraph" and not node["section_id"].endswith("paragraf-1"):
+            node["text"] = ""
+    assert any("of sections have text" in f for f in check_graph.check(bare)[0])
+    monkeypatch.setattr(check_graph, "LEAST_SHARE_LANDING", 0.99)
+    assert any("of references land on a node" in f for f in check_graph.check(graph)[0])
+
+
+against_live = load("check_against_live", ROOT / "scripts" / "check_against_live.py")
+
+
+@pytest.fixture
+def served(tmp_path):
+    from ogl_publish.export import export
+    from ogl_publish.store import load as load_build
+    from test_publish import make_build
+
+    database = load_build(make_build(tmp_path).write(tmp_path / "builds"), tmp_path / "served")
+    export(database, tmp_path / "dist")
+    return database, tmp_path / "dist" / "data"
+
+
+def test_a_build_equal_to_the_live_one_passes_and_one_that_lost_sections_does_not(served, tmp_path):
+    import json
+
+    database, live = served
+    failed, seen = against_live.compare(database, live)
+    assert failed == [] and seen["compared"] and seen["section_ids_gone"] == 0 and seen["live_section_ids"] == 3
+    more = tmp_path / "more"
+    more.mkdir()
+    build = json.loads((live / "build.json").read_text("utf-8"))
+    for table in build["tables"]:
+        if table["table"] == "section":
+            table["rows"] = 4
+    (more / "build.json").write_text(json.dumps(build), "utf-8")
+    (more / "section_ids.txt").write_text((live / "section_ids.txt").read_text("utf-8") + "section:2001-01-01-1:paragraf-9\n", "utf-8")
+    failed, seen = against_live.compare(database, more)
+    assert len(failed) == 2 and "section: 4 in the live build and 3 in the new one" in failed[0] and "1 of the live build's 4 section ids are gone" in failed[1]
+    assert seen["first_gone"] == ["section:2001-01-01-1:paragraf-9"]
+
+
+def test_with_nothing_to_compare_with_it_says_so_and_goes_on(served, tmp_path, monkeypatch, capsys):
+    database, live = served
+    empty = tmp_path / "empty"
+    empty.mkdir()
+    assert against_live.compare(database, empty) == ([], {"compared": False, "why": "no live build was fetched"})
+    (empty / "build.json").write_text("<html>not found</html>", "utf-8")
+    assert against_live.compare(database, empty)[1]["compared"] is False
+    only_counts = tmp_path / "counts"
+    only_counts.mkdir()
+    (only_counts / "build.json").write_text((live / "build.json").read_text("utf-8"), "utf-8")
+    failed, seen = against_live.compare(database, only_counts)
+    assert failed == [] and "no list of section ids" in seen["section_ids"]
+
+
+def test_a_large_change_is_let_through_only_when_someone_says_so(served, tmp_path, monkeypatch, capsys):
+    import json
+
+    database, live = served
+    more = tmp_path / "more"
+    more.mkdir()
+    build = json.loads((live / "build.json").read_text("utf-8"))
+    for table in build["tables"]:
+        table["rows"] = table["rows"] * 2
+    (more / "build.json").write_text(json.dumps(build), "utf-8")
+    assert against_live.main([str(database), str(more)]) == 1
+    monkeypatch.setenv("OGL_ACCEPT_LARGE_CHANGE", "1")
+    assert against_live.main([str(database), str(more)]) == 0 and '"accepted_by_OGL_ACCEPT_LARGE_CHANGE": true' in capsys.readouterr().out
+
+
+def test_the_build_script_compares_with_the_live_build_before_writing_the_folder():
+    script = (ROOT / "scripts" / "netlify_build.sh").read_text("utf-8")
+    assert script.index("scripts/check_against_live.py") < script.index("-m ogl_publish export")

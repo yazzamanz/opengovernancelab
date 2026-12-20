@@ -125,6 +125,10 @@ def export(database: Path, out: Path, site: Path | None = None) -> dict[str, Any
         catalogue.append([row["id"], position[row["document_id"]], row["number"], row["title"]])
         for word in sorted({w.lower() for w in WORD.findall(f"{row['title'] or ''} {row['text'] or ''}")}):
             postings[word].append(number)
+    # Every section id, one per line: what the next build is compared with before it replaces this one
+    # (scripts/check_against_live.py).
+    (out / "data").mkdir(parents=True, exist_ok=True)
+    (out / "data" / "section_ids.txt").write_text("".join(row[0] + "\n" for row in catalogue), "utf-8")
     for start in range(0, len(catalogue), SECTIONS_PER_FILE):
         writer.write(f"data/search/s-{start // SECTIONS_PER_FILE}.json", catalogue[start:start + SECTIONS_PER_FILE])
 
