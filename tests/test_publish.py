@@ -202,6 +202,10 @@ LAW_CASES = [
     law_case(900, "2020-2021", "Endringer i lov om prøving", [DECISION], [DECISION], [COUNTED, NOT_COUNTED], finished=True),
 ]
 STORTINGET = dict(source="stortinget", licence="NLOD", licence_verified=True, attribution="Kilde: Stortinget, data.stortinget.no")
+# A law decision can become two laws (three have since 2001, for example vedtak-202425-041): a second act that names the same decision.
+SECOND_ACT = "law:2020-06-26-99"
+ORIGINS.append(origin_record(SECOND_ACT, ORIGINS[0]["origin_text"], [(c["kind"], c["number"], c["letter"], c["session"], c["text"]) for c in ORIGINS[0]["citations"]],
+                             [("lovvedtak", 132, "2019-2020", "vedtak-201920-132")], title="Lov om endringer i lov om annen prøving"))
 LOVTIDEND = dict(source="lovdata-lovtidend", licence="NLOD-2.0 (not stated for these files by the publisher)", licence_verified=False, attribution="Kilde: Lovdata, Norsk Lovtidend")
 
 
@@ -894,7 +898,9 @@ def test_a_law_decision_comes_with_its_act_its_cases_their_events_and_their_vote
     body = get(api, f"/v1/law-decisions/{DECISION}")
     data = body["data"]
     assert data["sessions_read"] == ["2019-2020", "2020-2021"] and data["session"] == "2019-2020" and data["law_decision_url"].endswith(f"/Lovvedtak/2019-2020/{DECISION}/")
-    assert [a["act_id"] for a in data["acts"]] == [AMENDING] and data["acts"][0]["proposal"] == "Prop. 96 L (2019–2020)"
+    # the decision became two laws: both are there, and each case is there once
+    assert [a["act_id"] for a in data["acts"]] == [AMENDING, SECOND_ACT] and data["acts"][0]["proposal"] == "Prop. 96 L (2019–2020)"
+    assert all(a["has_case"] for a in data["acts"]) and len(data["cases"]) == 2
     first, second = data["cases"]
     # a case carried over is one case, read from the newest session's list; the second case names the decision in its reference text only
     assert (first["id"], first["session"], first["named_in"], first["votes"]) == ("storting:case:900", "2020-2021", "both", 2)
@@ -915,7 +921,8 @@ def test_a_law_decision_comes_with_its_act_its_cases_their_events_and_their_vote
 def test_the_list_of_law_decisions_says_which_sessions_were_read_and_which_decision_no_act_names(api: Api):
     body = get(api, "/v1/law-decisions")
     assert [(r["law_decision_id"], r["case_id"], r["act_id"]) for r in body["data"]] == [
-        ("vedtak-201920-140", "storting:case:901", None), (DECISION, "storting:case:900", AMENDING), (DECISION, "storting:case:901", AMENDING)]
+        ("vedtak-201920-140", "storting:case:901", None), (DECISION, "storting:case:900", AMENDING), (DECISION, "storting:case:900", SECOND_ACT),
+        (DECISION, "storting:case:901", AMENDING), (DECISION, "storting:case:901", SECOND_ACT)]
     assert body["page"]["sessions_read"] == ["2019-2020", "2020-2021"] and body["page"]["law_decisions"] == 2
     assert get(api, "/v1/law-decisions/vedtak-201920-140")["data"]["acts"] == []
     status, missing = api.answer("GET", "/v1/law-decisions/vedtak-200910-001", "")
@@ -940,6 +947,50 @@ def test_a_case_that_does_not_fit_stops_the_build(tmp_path: Path, change: dict, 
     except TableError:
         return   # a row that does not fit the table stops the build before the checks
     assert [c["check"] for c in build.checks if not c["passed"] and check in c["check"]], [c for c in build.checks if not c["passed"]]
+
+
+def test_a_law_decision_that_became_two_laws_carries_both(tmp_path: Path):
+    """The real case QA found: vedtak-202425-041 is named by law:2025-04-25-13 and by law:2025-06-20-67. The first version kept one."""
+    decision, acts = "vedtak-202425-041", ["law:2025-04-25-13", "law:2025-06-20-67"]
+    build = make_build(tmp_path)
+    build.checks.clear()
+    for name in ("act_origin", "storting_case", "storting_case_decision", "storting_vote"):
+        build.tables.pop(name)
+    line = [("prop", 41, "L", "2024-2025", "Prop. 41 L (2024–2025)"), ("lovvedtak", 41, None, "2024-2025", "Lovvedtak 41 (2024–2025)")]
+    (tmp_path / "law_origin.jsonl").write_text("".join(json.dumps(origin_record(act, "x", line, [("lovvedtak", 41, "2024-2025", decision)])) + "\n" for act in reversed(acts))
+                                           + json.dumps(ORIGINS[1]) + "\n", "utf-8")   # and the origin of the fixture's own law
+    (tmp_path / "law_cases.jsonl").write_text(json.dumps(law_case(950, "2024-2025", "Endringer i to lover", [decision], [decision], [])) + "\n", "utf-8")
+    origin.run(build, {})
+    lawcases.run(build, {})
+    assert all(c["passed"] for c in build.checks), [c for c in build.checks if not c["passed"]]
+    assert [(r["law_decision_id"], r["ordinal"], r["act_id"]) for r in build.rows("storting_case_decision")] == [(decision, 1, acts[0]), (decision, 2, acts[1])]
+    assert build.notes["law_cases"]["law_decisions_named_by_more_than_one_act"] == 1 and build.notes["law_cases"]["law_decisions_named"] == 1
+
+
+def test_a_kommune_with_no_users_is_a_count_of_zero_and_not_a_missing_count(tmp_path: Path):
+    build = make_build(tmp_path)
+    build.checks.clear()
+    for name in ("service_area_link", "service_area_cost", "service_area_cost_kommune"):
+        build.tables.pop(name)
+    zero = kommune_costs("1820", "Alstahaug", 200, 150, None, 5)
+    zero["lines"][0]["per_user"] = dict(zero["lines"][0]["per_user"], users=0)
+    (tmp_path / "kommune_costs.jsonl").write_text("".join(json.dumps(c) + "\n" for c in [KOMMUNE_COSTS[0], zero]), "utf-8")
+    servicecosts.run(build, {})
+    assert all(c["passed"] for c in build.checks), [c for c in build.checks if not c["passed"]]
+    line = next(r for r in build.rows("service_area_cost") if r["id"] == "cost:proving")
+    assert (line["users"], line["kommuner_with_users"]) == (30, 2)
+    assert next(r for r in build.rows("service_area_cost_kommune") if (r["cost_id"], r["region_code"]) == ("cost:proving", "1820"))["users"] == 0
+
+
+def test_the_footer_says_of_each_source_what_is_the_case_for_its_licence():
+    """SSB states its licence itself; what is missing there is this project's check. The footer must not say the publisher has not confirmed it."""
+    page = (Path(__file__).resolve().parents[1] / "site" / "portal" / "index.html").read_text("utf-8")
+    assert '" (ikke bekreftet av utgiveren)."' not in page and "licenceNote(p.licence)" in page
+    from ogl_publish import __main__ as command
+    source = Path(command.__file__).read_text("utf-8")
+    import re
+    notes = set(re.findall(r'licence="[^"(]*\(([^)]*)\)"', source))
+    assert notes and all(f'"{note}":' in page for note in notes), notes   # every note the build command writes has its own Norwegian sentence
 
 
 def test_when_stortinget_was_asked_is_not_in_the_build(tmp_path: Path):
