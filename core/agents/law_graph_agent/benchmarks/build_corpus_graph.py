@@ -9,9 +9,9 @@ whose ``target_law`` + ``target_section`` match an existing document or section
 node are rewritten onto that node.
 
 A file the parser cannot read gives no node. It is listed in ``meta.files_left_out`` with the reason, for
-both packs alike; any other error stops the build. The parser reads a regulation that has no sections as a
-document with no children (many are resolutions with a heading only) and refuses a law that has none, so in
-the pinned packs the list holds four old laws. ``meta.documents_without_sections`` counts the regulations.
+both packs alike; any other error stops the build. The parser reads a document that has no sections as a
+document with no children (a resolution with a heading only, or an old law written as running text), so in
+the pinned packs the list is empty. ``meta.documents_without_sections`` counts them.
 
 Two files can give the same document id: the laws pack has the Constitution in bokmål and in nynorsk under
 ``law:1814-05-17-0``. One file is kept and the other left out whole, so no document is a mix of two files.

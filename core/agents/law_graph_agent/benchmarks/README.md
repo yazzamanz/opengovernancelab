@@ -122,8 +122,8 @@ Exit code `0` means the engine ran and matched gold; `1` means a parity miss;
 `build_corpus_graph.py` prints, and writes to `meta`, what became of every file in the two packs (issues #58 and #59):
 
 - `files` per pack and `documents`: 754 law files and 5,276 regulation files give 6,025 documents.
-- `files_left_out`: files the parser could not read, with its reason. In the pinned laws pack these are four old laws without sections (`nl-17410217-000`, `nl-18120225-000`, `nl-18450607-000`, `nl-19831223-076`). Any other error stops the build.
-- `documents_without_sections`: regulations that are a heading only are kept as a document with no children (1,294).
+- `files_left_out`: files the parser could not read, with its reason. In the pinned packs there are none: the four old laws without sections (`nl-17410217-000`, `nl-18120225-000`, `nl-18450607-000`, `nl-19831223-076`) are bare law nodes since issue #113 and are counted in `documents_without_sections`. Any other error stops the build.
+- `documents_without_sections`: a document with no sections is kept as a document with no children (1,298: 1,294 regulations that are a heading only, and four old laws written as running text).
 - `same_document_id`: the Constitution is in the pack in bokmål and in nynorsk under one id. The bokmål file is kept and the nynorsk file left out whole. Before this, the graph had the nynorsk titles and structure with eight nodes from the bokmål file added.
 
 The graph is now 620,837 nodes and 668,180 edges.

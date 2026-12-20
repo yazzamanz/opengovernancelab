@@ -2142,12 +2142,30 @@ def _ingest_metadata_edges(builder: GraphBuilder, soup: BeautifulSoup, law_node_
             )
 
 
+SECTION_RANGE_RE = re.compile(rf"§§\s*(\d+\s*[{LETTER}]?)\s*(?:til|[-–—])\s*(\d+\s*[{LETTER}]?)", re.IGNORECASE)
+
+
+def _section_range(data_name: str) -> tuple[str, str] | None:
+    """First and last number of an article that stands for a run of sections, as "§§ 14 til 91" (issue #112).
+
+    Lovdata marks such an article with ``§§`` in ``data-name``. It is one node; its ``number`` is the run,
+    written with an en dash, and never the first number alone.
+    """
+    match = SECTION_RANGE_RE.fullmatch(data_name.strip())
+    if not match:
+        return None
+    return _normalize_section_body(match.group(1)), _normalize_section_body(match.group(2))
+
+
 def _extract_article_number(article: Tag) -> str | None:
     data_name = article.get("data-name") or ""
     value = article.select_one(".legalArticleValue")
     header_text = _text_of(article.select_one(".legalArticleHeader")) or _text_of(value)
     number = None
 
+    span = _section_range(data_name)
+    if span:
+        return f"{span[0]}–{span[1]}"
     if data_name.startswith("§"):
         number = _parse_section_number(data_name if "§ " in data_name else data_name.replace("§", "§ ", 1))
         if number is None:
@@ -2230,6 +2248,9 @@ def _parse_nlod(
                 "source_anchor": article.get("id"),
             }
         )
+        span = _section_range(article.get("data-name") or "")
+        if span:
+            builder.nodes[-1]["number_first"], builder.nodes[-1]["number_last"] = span
         article_section_ids.append(section_id)
         builder.add_edge("CONTAINS", chapter_id, section_id)
 
@@ -2558,9 +2579,12 @@ def parse_law_html(
     # later-added sections/edges). Section-level amendment dates are future work.
 
     section_count = sum(1 for n in builder.nodes if n["type"] == "section")
-    # Forskrifter may be header-only (resolutions without § articles); emit the
-    # document node plus metadata edges. Laws still require ≥1 section.
-    if section_count == 0 and kind != "forskrift":
+    # A document may have no sections: a resolution with a heading only, or an old law written as running text
+    # (issue #113). It is then the document node and its metadata edges alone. That is accepted for a regulation,
+    # and for a law only when the file is a Lovdata document (it states its DokumentID and has a document body);
+    # anything else with no sections is refused, so that a wrong or cut input does not pass as an empty law.
+    is_lovdata_document = bool(dokid) and soup.find("main", class_="documentBody") is not None
+    if section_count == 0 and kind != "forskrift" and not is_lovdata_document:
         raise InputError(
             f"no sections extracted from {source!r}; "
             "expected NLOD article.legalArticle or legacy § headers"

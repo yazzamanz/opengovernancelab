@@ -47,6 +47,8 @@ _STRING_FIELDS = (
     "source_path",
     "eli",
     "number",
+    "number_first",
+    "number_last",
     "citation",
     "href",
     "target_law",
