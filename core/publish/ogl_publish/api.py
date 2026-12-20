@@ -261,10 +261,11 @@ EU_RELATION = ("carries_out is the document's own statement, in its header's EEA
                "\"gjelder som lov\". It is not checked against the EEA Agreement. names is every other mention, including amending acts; it does not say "
                "the document has nothing to do with the act. Some laws write their EEA reference in a footnote and not in the header; a footnote is "
                "not read as a statement, so those are names. Which article of the act a section carries out is not mapped.")
-EU_MEASURED = ("How often the rule is right: QA labelled mentions by hand without seeing the program's answer. On the version before this one, "
-               "100 of 100 mentions of all kinds agreed, and 57 of 60 links that stand before the clause words in an incorporation clause. "
-               "The fault found there, an act named in the title of the act carried out, was then changed. "
-               "This version has not been measured yet.")
+EU_MEASURED = ("How often the rule is right: QA labelled mentions by hand without seeing the program's answer, and scored the version of the rule "
+               "in commit b9df1a6. Of 100 mentions of all kinds, 100 agreed. Of 60 links that stand before the clause words in an incorporation "
+               "clause, 59 agreed; the one that did not is a label QA had marked as unsure. Four forms that this version read as names were mended "
+               "afterwards (entries written without a space, entry numbers with dots, acts listed in brackets after a description, and "
+               "\"samt tilhørende\"); that change has not been measured.")
 EU_STATEMENTS = {"link_class": "asserted", "review_status": None,
                  "meaning": "the link is the source's own; carries_out or names is read from where the link stands by the rule in basis"}
 
@@ -360,9 +361,11 @@ NORWEGIAN: dict[str, str] = {
                   "endringsrettsakter; det betyr ikke at dokumentet ikke har noe med rettsakten å gjøre. Noen lover har EØS-henvisningen i en fotnote og "
                   "ikke i hodet; en fotnote leses ikke som en slik opplysning, så de står som «nevner». Hvilken artikkel i rettsakten en paragraf "
                   "gjennomfører, er ikke kartlagt."),
-    EU_MEASURED: ("Hvor ofte regelen treffer: QA merket omtaler for hånd uten å se programmets svar. På versjonen før denne stemte 100 av 100 omtaler av "
-                  "alle slag, og 57 av 60 lenker som står før ordene «gjelder som …» i en inkorporasjonsbestemmelse. Feilen som ble funnet der, en "
-                  "rettsakt nevnt i tittelen til rettsakten som gjennomføres, ble så rettet. Denne versjonen er ikke målt ennå."),
+    EU_MEASURED: ("Hvor ofte regelen treffer: QA merket omtaler for hånd uten å se programmets svar, og målte regelen slik den var i commit b9df1a6. "
+                  "Av 100 omtaler av alle slag stemte 100. Av 60 lenker som står før ordene «gjelder som …» i en inkorporasjonsbestemmelse, stemte 59; "
+                  "den ene er en merking QA selv var usikker på. Fire skrivemåter som den versjonen leste som «nevner», er rettet etterpå (oppføringer "
+                  "skrevet uten mellomrom, oppføringsnummer med punktum, rettsakter listet i parentes etter en beskrivelse, og «samt tilhørende»); "
+                  "den endringen er ikke målt."),
     SEARCH_WORDS: ("Ordsøk: et ord finnes slik det er skrevet, eller etter begynnelsen med * til slutt. Søket vet ikke at to ord betyr det samme. "
                    "Et treff er en post med ord fra kilden, aldri et skrevet svar."),
     SEARCH_SIGN: ("Tegnet § søkes det ikke etter, og et tall finnes hvor som helst i teksten. "

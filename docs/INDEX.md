@@ -14,5 +14,6 @@ Path, type, status, date, and related issues and pull requests. The convention i
 | [docs/notes/project-knowledge-base.md](notes/project-knowledge-base.md) | notes | draft | 2026-12-18 | PRs #21, #22, #25 |
 | [docs/adr/0001-national-core-vs-tenant-configuration.md](adr/0001-national-core-vs-tenant-configuration.md) | adr | proposed | 2026-12-18 | PR #22 |
 | [docs/adr/0002-builds-read-only-database-and-read-api.md](adr/0002-builds-read-only-database-and-read-api.md) | adr | proposed | 2026-12-20 | issues #37, #96, #116, #117, #118, #119, #120, #121, #122, #123, #124, #125 |
+| [docs/adr/0003-static-export-for-hosts-without-a-server.md](adr/0003-static-export-for-hosts-without-a-server.md) | adr | proposed | 2026-12-20 | issues #116, #118, #124, #125; PRs #128, #129 |
 | [docs/contract/CONTRACT.md](contract/CONTRACT.md) | contract | proposed | 2026-12-18 | issues #3, #5, #7, #10, #11, #12, #13, #14, #15, #18, #39, #41, #43, #51, #53, #56, #58, #59, #60, #61, #62, #63, #64, #70, #71, #72, #73, #74, #75, #76, #87, #89, #90, #92, #94, #100, #102, #108, #110, #111, #112, #113, #114, #125, #116, #118; PRs #21, #22, #26, #32, #34, #35, #38, #42, #44, #45, #49, #50, #52 |
 | [docs/lab/public-services-lab-2026-12-18.md](lab/public-services-lab-2026-12-18.md) | lab | draft | 2026-12-18 | issues #6, #9; PRs #21 |

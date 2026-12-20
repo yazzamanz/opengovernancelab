@@ -1,0 +1,14 @@
+# How Netlify builds and publishes this repository.
+#
+# The portal is one build of the data, written out as plain files (docs/adr/0003). The data is not in git: the
+# build command fetches Lovdata's two packs of current law, builds everything, runs the hard checks, and writes
+# the folder dist/. If a check fails the command fails, and Netlify keeps what was published before.
+[build]
+  command = "bash scripts/netlify_build.sh"
+  publish = "dist"
+  # Build when a build hook asked for it (the nightly run), or when a push changed what the portal is made from.
+  # Any other push is skipped: the exit code 0 means "skip", 1 means "build".
+  ignore = "if [ -n \"$INCOMING_HOOK_TITLE\" ] || [ -n \"$INCOMING_HOOK_URL\" ]; then exit 1; fi; git diff --quiet \"$CACHED_COMMIT_REF\" \"$COMMIT_REF\" -- core/publish core/agents/law_graph_agent site scripts/netlify_build.sh netlify.toml pyproject.toml"
+
+[build.environment]
+  PYTHON_VERSION = "3.12"

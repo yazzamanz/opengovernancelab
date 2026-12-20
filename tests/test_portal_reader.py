@@ -1,0 +1,181 @@
+"""The page's own reader, run over an exported build, against the API on the same build (QA on PR 130).
+
+``site/portal/reader.js`` is the code the browser runs. Node runs the same file here with a stand-in for
+``fetch`` that reads the exported folder. Each answer is compared with what the API gives for the same request.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+from urllib.parse import urlencode
+
+import pytest
+
+from ogl_publish.api import Api
+from ogl_publish.export import export
+from ogl_publish.store import load
+
+from test_publish import LAW, R1, REG, S1, S2, make_build, small_graph
+
+ROOT = Path(__file__).resolve().parents[1]
+NODE = shutil.which("node")
+# Where Node is missing on a person's machine the tests are skipped. In CI they must run: a missing Node there fails.
+pytestmark = pytest.mark.skipif(NODE is None and not os.environ.get("CI"), reason="node is needed to run the page's reader")
+
+
+def run_reader(folder: Path, requests: list[tuple[str, dict]]) -> tuple[list[dict], list[str]]:
+    wanted = folder / "requests.json"
+    wanted.write_text(json.dumps(requests), "utf-8")
+    done = subprocess.run([NODE, str(ROOT / "tests" / "portal_reader_run.js"), str(ROOT / "site" / "portal" / "reader.js"), str(folder), str(wanted)],
+                          capture_output=True, text=True, check=True)
+    lines = [json.loads(line) for line in done.stdout.splitlines()]
+    return lines[:-1], lines[-1]["fetched_outside_the_folder"]
+
+
+def from_api(api: Api, route: str, params: dict) -> dict:
+    status, body = api.answer("GET", "/v1" + route, urlencode(params))
+    assert status == 200, (route, params, body)
+    return body
+
+
+@pytest.fixture(scope="module")
+def both(tmp_path_factory) -> tuple[Path, Api]:
+    """A build with enough words to tell searches apart: many sections that share beginnings."""
+    tmp = tmp_path_factory.mktemp("reader")
+    graph = small_graph()
+    words = ["kommune", "kommunen", "kommunal", "kommunestyret", "helse", "helsehjelp", "helsetjeneste", "barnehage", "barnehager", "bane"]
+    for n, word in enumerate(words, start=3):
+        sid = f"section:2001-01-01-1:paragraf-{n}"
+        graph["nodes"].append({"id": sid, "type": "section", "law_id": LAW, "chapter_id": "chapter:2001-01-01-1:kapittel-1", "number": str(n),
+                               "title": f"Om {word}" if n % 2 else "Annet", "status": "in_force"})
+        graph["nodes"].append({"id": f"paragraph:{sid}:1", "type": "paragraph", "section_id": sid, "ordinal": 1,
+                               "text": f"Denne paragrafen gjelder {word} og forvaltningsloven i praksis."})
+    graph["nodes"].append({"id": "forskrift:2003-03-03-3", "type": "forskrift", "title": "Delegering av myndighet etter forvaltningsloven-forskriften",
+                           "eli": "https://lovdata.no/eli/forskrift/2003/03/03/3", "lov_id": "2003-03-03-3"})
+    graph["nodes"].append({"id": "law:1967-02-10-0", "type": "law", "title": "Lov om behandlingsmåten i forvaltningssaker (forvaltningsloven)",
+                           "short_title": "Forvaltningsloven – fvl", "eli": "https://lovdata.no/eli/lov/1967/02/10/0", "lov_id": "1967-02-10-0"})
+    graph["nodes"].append({"id": "law:1999-01-01-9", "type": "law", "title": "Lov om forvaltningslovens anvendelse på Svalbard",
+                           "eli": "https://lovdata.no/eli/lov/1999/01/01/9", "lov_id": "1999-01-01-9"})
+    database = load(make_build(tmp, graph).write(tmp / "builds"), tmp / "served")
+    export(database, tmp / "dist")
+    return tmp / "dist", Api(database)
+
+
+REQUESTS: list[tuple[str, dict]] = [
+    (f"/documents/{LAW}", {}),
+    (f"/documents/{LAW}/sections", {"limit": 200}),
+    (f"/documents/{LAW}/referred-by", {"limit": 200}),
+    (f"/documents/{LAW}/eu-acts", {"limit": 200}),
+    (f"/documents/{REG}/eu-acts", {"limit": 200}),
+    (f"/sections/{S1}", {}),
+    (f"/sections/{S1}/referred-by", {"limit": 200}),
+    (f"/sections/{S2}/referred-by", {"limit": 200, "type": "HJEMLER"}),
+    (f"/sections/{R1}/refers-to", {"limit": 200}),
+    ("/eu-acts/32009l0103", {"limit": 200}),
+    ("/eu-acts/32011l0083*", {"limit": 200}),
+]
+SEARCHES = ["kommun*", "helse*", "ba*", "barnehage*", "barnehage", "kommune", "forvaltningsloven", "gjelder helse*", "paragrafen kommunen", "prøving", "finnesikke"]
+TITLES = ["forvaltningsloven", "forvaltnings*", "lov", "prøving", "delegering myndighet", "finnesikke"]
+
+
+def test_the_reader_gives_what_the_api_gives(both):
+    folder, api = both
+    answers, outside = run_reader(folder, REQUESTS)
+    assert outside == ["data/build.json"] or outside == [], outside
+    for (route, params), answer in zip(REQUESTS, answers):
+        assert answer["ok"], (route, answer)
+        mine, theirs = answer["body"], from_api(api, route, params)
+        assert mine["build"] == theirs["build"] and mine["caveats_nb"], route
+        if isinstance(theirs["data"], dict):
+            for key in ("id", "number", "title", "text", "status", "kind", "lov_id", "sections", "referred_by"):
+                if key in theirs["data"]:
+                    assert mine["data"][key] == theirs["data"][key], (route, key)
+            if "chapters" in theirs["data"]:
+                assert [c["id"] for c in mine["data"]["chapters"]] == [c["id"] for c in theirs["data"]["chapters"]]
+            continue
+        if route.endswith(("referred-by", "refers-to")):
+            keys = ("type", "from_document_id", "from_section_id", "from_section_number", "to_id", "to_kind", "to_document_id", "to_section_number",
+                    "from_document_title", "to_document_title", "evidence")
+            row = lambda r: tuple(r.get(k) for k in keys)  # noqa: E731
+            assert sorted(map(row, mine["data"]), key=str) == sorted(map(row, theirs["data"]), key=str), route
+            assert mine["page"]["total_by_type"] == theirs["page"]["total_by_type"], route
+        elif "eu-acts" in route:
+            keys = ("act", "document_id", "mentions", "carries_out")
+            assert [tuple(r[k] for k in keys) for r in mine["data"]] == [tuple(r[k] for k in keys) for r in theirs["data"]], route
+            assert mine["page"].get("other_form") == theirs["page"].get("other_form")
+        else:
+            assert [r["id"] for r in mine["data"]] == [r["id"] for r in theirs["data"]], route
+
+
+def test_word_search_finds_the_same_sections_as_the_api_with_and_without_a_star(both):
+    folder, api = both
+    answers, _ = run_reader(folder, [("/search", {"q": q, "limit": 200}) for q in SEARCHES])
+    for q, answer in zip(SEARCHES, answers):
+        assert answer["ok"], (q, answer)
+        theirs = {r["id"] for r in from_api(api, "/search", {"q": q, "limit": 200})["data"]}
+        assert {r["id"] for r in answer["body"]["data"]} == theirs, q
+        assert answer["body"]["total"] == len(theirs), q
+    by_query = dict(zip(SEARCHES, answers))
+    assert len(by_query["kommun*"]["body"]["data"]) == 5 and len(by_query["finnesikke"]["body"]["data"]) == 0
+
+
+def test_title_search_takes_whole_words_as_the_api_does(both):
+    folder, api = both
+    answers, _ = run_reader(folder, [("/search", {"q": q, "in": "document", "limit": 200}) for q in TITLES])
+    for q, answer in zip(TITLES, answers):
+        assert answer["ok"], (q, answer)
+        assert {r["id"] for r in answer["body"]["data"]} == {r["id"] for r in from_api(api, "/search", {"q": q, "in": "document", "limit": 200})["data"]}, q
+    plain = dict(zip(TITLES, answers))["forvaltningsloven"]["body"]["data"]
+    assert [r["id"] for r in plain][0] == "law:1967-02-10-0"                     # the law itself first: the word is in its short title
+    assert "law:1999-01-01-9" not in [r["id"] for r in plain]                    # "forvaltningslovens" is another word
+    assert "law:1999-01-01-9" in [r["id"] for r in dict(zip(TITLES, answers))["forvaltnings*"]["body"]["data"]]
+
+
+def test_a_star_needs_two_letters_and_a_file_from_another_build_is_refused(both, tmp_path):
+    folder, _ = both
+    answers, _ = run_reader(folder, [("/search", {"q": "b*"})])
+    assert not answers[0]["ok"] and "to bokstaver" in answers[0]["error"]
+    mixed = tmp_path / "mixed"
+    shutil.copytree(folder, mixed)
+    name = mixed / "data" / "doc" / "law-2001-01-01-1.json"
+    changed = json.loads(name.read_text("utf-8"))
+    changed["build"] = "b0000000000000000"
+    name.write_text(json.dumps(changed), "utf-8")
+    answers, _ = run_reader(mixed, [(f"/sections/{S1}", {})])
+    assert not answers[0]["ok"] and "annet bygg" in answers[0]["error"]
+
+
+def test_a_star_search_reads_every_file_the_words_can_be_in(both, tmp_path, monkeypatch):
+    """Where the file of two letters is split by the third, "ba*" must read all its parts, and "bar*" the one part."""
+    from ogl_publish import export as module
+
+    _, api = both
+    monkeypatch.setattr(module, "SPLIT_WORD_FILE_AT", 1)
+    export(api.database, tmp_path / "split")
+    index = json.loads((tmp_path / "split" / "data" / "search" / "index.json").read_text("utf-8"))
+    assert index["files"]["ba"] is None and index["files"]["ko"] is None
+    queries = ["ba*", "bar*", "kommun*", "ko*", "helse*", "he*", "barnehage", "gjelder ba*"]
+    answers, _ = run_reader(tmp_path / "split", [("/search", {"q": q, "limit": 200}) for q in queries])
+    for q, answer in zip(queries, answers):
+        assert answer["ok"], (q, answer)
+        assert {r["id"] for r in answer["body"]["data"]} == {r["id"] for r in from_api(api, "/search", {"q": q, "limit": 200})["data"]}, q
+
+
+def test_the_check_before_publishing_passes_on_a_good_folder_and_fails_on_a_changed_one(both, tmp_path):
+    folder, api = both
+    script = [sys.executable, str(ROOT / "scripts" / "check_export.py"), str(api.database)]
+    good = subprocess.run([*script, str(folder)], capture_output=True, text=True)
+    assert good.returncode == 0 and json.loads(good.stdout)["wrong"] == [], good.stdout + good.stderr
+    changed = tmp_path / "changed"
+    shutil.copytree(folder, changed)
+    index = changed / "data" / "search" / "index.json"
+    files = json.loads(index.read_text("utf-8"))
+    files["files"] = {key: None if name else name for key, name in files["files"].items()}   # the word files can no longer be found
+    index.write_text(json.dumps(files), "utf-8")
+    bad = subprocess.run([*script, str(changed)], capture_output=True, text=True)
+    assert bad.returncode == 1 and any("search" in line for line in json.loads(bad.stdout)["wrong"])

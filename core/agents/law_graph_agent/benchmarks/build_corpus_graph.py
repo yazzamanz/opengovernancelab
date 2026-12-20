@@ -35,6 +35,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from law_graph_agent.errors import InputError  # noqa: E402
+from law_graph_agent.pack_member import parse_member  # noqa: E402
 from law_graph_agent.packs import pack_date  # noqa: E402
 from law_graph_agent.parser import parse_law_html  # noqa: E402
 
@@ -107,21 +108,41 @@ def _shared_numbers(nodes: list[dict[str, Any]]) -> dict[str, int]:
     return out
 
 
-def build_corpus_graph(laws_pack: Path, forskrift_pack: Path) -> dict[str, Any]:
+def _parse_here(item: tuple[str, str]) -> tuple[str, str | None, dict[str, Any] | None, str | None]:
+    """The same as ``pack_member.parse_member``, in this process. Any error but an unreadable document stops the build."""
+    name, html = item
+    try:
+        graph = parse_law_html(html, source=name, validate=False)
+    except InputError as error:  # the parser found nothing to build a document from
+        return name, None, None, str(error)
+    language = _LANG_RE.search(html[:2000])
+    return name, language.group(1).lower() if language else None, graph, None
+
+
+def build_corpus_graph(laws_pack: Path, forskrift_pack: Path, workers: int = 1) -> dict[str, Any]:
+    """``workers`` above 1 reads the files in that many processes. The files come back in the order of the pack, so the
+    graph is the same, byte for byte, whatever the number."""
     read: list[tuple[str, str | None, dict[str, Any]]] = []
     files: dict[str, int] = {}
     left_out: list[dict[str, str]] = []
-    for label, pack in (("laws", laws_pack), ("regulations", forskrift_pack)):
-        files[label] = 0
-        for name, html in _iter_xml(pack):
-            files[label] += 1
-            try:
-                graph = parse_law_html(html, source=name, validate=False)
-            except InputError as error:  # the parser found nothing to build a document from
-                left_out.append({"file": name, "pack": label, "reason": str(error)})
-                continue
-            language = _LANG_RE.search(html[:2000])
-            read.append((name, language.group(1).lower() if language else None, graph))
+    pool = None
+    if workers > 1:
+        from concurrent.futures import ProcessPoolExecutor
+
+        pool = ProcessPoolExecutor(max_workers=workers)
+    try:
+        for label, pack in (("laws", laws_pack), ("regulations", forskrift_pack)):
+            files[label] = 0
+            parsed_files = pool.map(parse_member, _iter_xml(pack), chunksize=16) if pool else map(_parse_here, _iter_xml(pack))
+            for name, language, graph, reason in parsed_files:
+                files[label] += 1
+                if graph is None:
+                    left_out.append({"file": name, "pack": label, "reason": str(reason)})
+                    continue
+                read.append((name, language, graph))
+    finally:
+        if pool:
+            pool.shutdown()
 
     by_document: dict[str, list[tuple[str, str | None, dict[str, Any]]]] = {}
     for item in read:
@@ -252,8 +273,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--laws", type=Path, default=DEFAULT_LAWS)
     parser.add_argument("--forskrifter", type=Path, default=DEFAULT_FORSKRIFT)
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
+    parser.add_argument("--workers", type=int, default=1, help="processes that read the files; the graph is the same whatever the number")
     args = parser.parse_args(argv)
-    graph = build_corpus_graph(args.laws, args.forskrifter)
+    graph = build_corpus_graph(args.laws, args.forskrifter, workers=max(1, args.workers))
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(graph, ensure_ascii=False), encoding="utf-8")
     print(

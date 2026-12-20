@@ -43,6 +43,17 @@ def _load(args: argparse.Namespace) -> int:
     return 0
 
 
+def _export(args: argparse.Namespace) -> int:
+    from .export import ExportError, export
+
+    try:
+        print(json.dumps(export(args.database, args.out, args.site), indent=2))
+    except ExportError as error:
+        print(str(error), file=sys.stderr)
+        return 1
+    return 0
+
+
 def _serve(args: argparse.Namespace) -> int:
     from wsgiref.simple_server import make_server
 
@@ -85,6 +96,11 @@ def main(argv: list[str] | None = None) -> int:
     loader.add_argument("build", type=Path)
     loader.add_argument("--out", type=Path, required=True)
     loader.set_defaults(run=_load)
+    exporter = commands.add_parser("export", help="write a build as plain files for a static host")
+    exporter.add_argument("database", type=Path)
+    exporter.add_argument("--out", type=Path, required=True, help="a new, empty folder")
+    exporter.add_argument("--site", type=Path, help="the portal's files to put at the top of the folder, for example site/portal")
+    exporter.set_defaults(run=_export)
     serve = commands.add_parser("serve", help="answer from a database file on this machine")
     serve.add_argument("database", type=Path)
     serve.add_argument("--site", type=Path, help="a folder of the portal's files to serve beside the API, for example site/portal")

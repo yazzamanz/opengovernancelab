@@ -16,3 +16,8 @@ data/derived/**/*.jsonl
 data/derived/**/*.ttl
 # Regulations export (issue #23) — generate locally, never commit.
 **/regulations_export/
+
+# Netlify build: the working folder and the published folder (scripts/netlify_build.sh)
+.netlify-work/
+/dist/
+.netlify/

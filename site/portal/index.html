@@ -51,10 +51,9 @@
 <main id="view" aria-live="polite"></main>
 <footer class="soft" id="foot"></footer>
 
+<script src="reader.js"></script>
 <script>
 "use strict";
-// The API this page reads is the one served from the page's own address. A link cannot point the page at another server.
-const API = "/v1";
 const view = document.getElementById("view");
 const TYPE = { HENVISER_TIL: "viser til", HJEMLER: "har hjemmel i", ENDRER: "endrer", OPPHEVER: "opphever" };
 const TYPE_IN = { HENVISER_TIL: "henvisninger", HJEMLER: "hjemler (forskrifter og bestemmelser gitt med hjemmel her)", ENDRER: "endringer", OPPHEVER: "opphevelser" };
@@ -68,13 +67,6 @@ function el(tag, attrs, ...children) {
   }
   for (const child of children.flat(Infinity)) if (child !== null && child !== undefined && child !== false) node.append(child.nodeType ? child : document.createTextNode(String(child)));
   return node;
-}
-async function api(path, params) {
-  const query = new URLSearchParams(Object.entries(params || {}).filter(([, v]) => v !== null && v !== undefined && v !== ""));
-  const response = await fetch(API + path + (query.size ? "?" + query : ""));
-  const body = await response.json();
-  if (!response.ok) throw new Error(body.error ? body.error.message : response.statusText);
-  return body;
 }
 const enc = encodeURIComponent;
 const link = (hash, text) => el("a", { href: "#" + hash }, text);
