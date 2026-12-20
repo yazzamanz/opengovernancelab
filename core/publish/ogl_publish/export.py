@@ -8,6 +8,7 @@ API answers from is also written as a folder of JSON files, shaped by what the p
     data/doc/<id>.json         one document whole: its sections with text, the headings, what refers to it,
                                what it refers to, the EU acts it links, and where it and the acts it names came from
     data/eu_acts.json          every EU act linked, with the documents that link it
+    data/law_decisions.json    the law decisions of the sessions read from Stortinget, each with its acts, cases, events and votes
     data/search/index.json     which file holds the words that begin with a given two or three letters
     data/search/w-*.json       word -> the sections it stands in
     data/search/s-*.json       the sections by number: id, document, number, title
@@ -172,7 +173,9 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
     has_screening = bool(_rows(db, "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'document_indicator'"))
     has_origin = bool(_rows(db, "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'act_origin'"))
     # Where an act came from, by act: a document's file carries those of the acts it names and its own.
-    origins = {r["act_id"]: api._origin(dict(r)) for r in db.execute(f'SELECT {api.ORIGIN_FIELDS} FROM "act_origin"')} if has_origin else {}
+    origins = {r["act_id"]: api._origin(dict(r)) for r in db.execute(api.origin_select(db))} if has_origin else {}
+    has_cases = api._has_table(db, "storting_case")
+    origin_tables = ("act_origin",) + (("storting_case_decision",) if has_cases else ())
     # --- one file per document -------------------------------------------------------------------------------
     largest = ("", 0)
     for document in documents:
@@ -240,6 +243,11 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         writer.write("data/form_links.json", [dict(r) for r in db.execute(api.FORM_LINK_ROW + " ORDER BY l.id")])
         forms_on = {r[0]: r[1] for r in db.execute('SELECT to_document_id, COUNT(DISTINCT form_id) FROM "form_link" WHERE to_document_id IS NOT NULL GROUP BY to_document_id')}
 
+    # --- law decisions from proposal to vote: each whole, newest first (only when the build has cases from Stortinget) ----
+    if has_cases:
+        keys = [r[0] for r in db.execute('SELECT DISTINCT law_decision_id FROM "storting_case_decision" ORDER BY law_decision_id DESC')]
+        writer.write("data/law_decisions.json", {"sessions_read": api._sessions_read(db), "decisions": [api.law_decision_of(db, key) for key in keys]})
+
     # --- duty candidates: every row, in the order of each law (only when the build has them) --------------------------
     has_duties = bool(_rows(db, "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'duty_candidate'"))
     if has_duties:
@@ -269,6 +277,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "section_changes": [api.CHANGES_ARE] + ([api.ORIGIN_IS] if has_origin else []) + [api.CURRENT_LAW_ONLY],
         "document_changes": [api.CHANGES_ARE] + ([api.ORIGIN_IS] if has_origin else []),
         "document_origin": [api.ORIGIN_IS],
+        "law_decisions": [api.LAW_CASES_ARE, api.ORIGIN_IS], "law_decision": [api.LAW_CASES_ARE, api.ORIGIN_IS],
         "screening": [api.SCREENING_IS, api.SCREENING_OVERLAP, api.SCREENING_LIMITS, api.CURRENT_LAW_ONLY] + ([api.FORMS_LICENCE] if has_forms else []) + ([api.DUTIES_ARE] if has_duties else []),
         "document_screening": [api.SCREENING_IS, api.SCREENING_OVERLAP, api.SCREENING_LIMITS] + ([api.FORMS_LICENCE] if has_forms else []) + ([api.DUTIES_ARE] if has_duties else []),
         "duties": [api.DUTIES_ARE, api.DUTIES_MEASURED, api.CURRENT_LAW_ONLY],
@@ -281,9 +290,10 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
     writer.write("data/build.json", {
         "build": {"id": manifest["build_id"], "law_data_as_of": (manifest["notes"].get("law_graph") or {}).get("pack_dates")},
         "provenance": {"law_graph": provenance("document", "section", "reference"), "eu_acts": provenance("eu_act_mention"),
-                       "changes": provenance("document_change", "document", *(("form_link",) if has_forms else ())), "section_changes": provenance("section_change", *(("act_origin",) if has_origin else ())),
-                       "document_changes": provenance("document_change", *(("act_origin",) if has_origin else ())),
-                       "document_origin": provenance("act_origin", "document"),
+                       "changes": provenance("document_change", "document", *(("form_link",) if has_forms else ())), "section_changes": provenance("section_change", *(origin_tables if has_origin else ())),
+                       "document_changes": provenance("document_change", *(origin_tables if has_origin else ())),
+                       "document_origin": provenance(*origin_tables, "document"),
+                       "law_decisions": provenance("storting_case_decision", "storting_case"), "law_decision": provenance("storting_case_decision", "storting_case", "storting_vote"),
                        "duties": provenance("duty_candidate", "document"), "document_duties": provenance("duty_candidate", "section"),
                        "screening": provenance("document_indicator", "document"), "document_screening": provenance("section_indicator", "section"), "forms_list": provenance("form"),
                        "forms": provenance("form_link", "form"), "form": provenance("form", "form_link"), "forms_outside": provenance("form_link", "form")},
@@ -292,11 +302,12 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "has_screening": has_screening,
         "has_duties": has_duties,
         "has_origin": has_origin,
+        "has_law_cases": has_cases,
         "origin_known_from": api.ORIGIN_FIRST_YEAR if has_origin else None,
         "caveats": caveats,
         "caveats_nb": {kind: [api.NORWEGIAN.get(c) or local.get(c) or c for c in lines] for kind, lines in caveats.items()},
         "statements": {"references": api.ASSERTED, "eu_acts": api.EU_STATEMENTS, "changes": api.ASSERTED, "section_changes": api.ASSERTED,
-                       "document_changes": api.ASSERTED, "document_origin": api.ASSERTED, "screening": api.COUNTED, "document_screening": api.COUNTED, "duties": api.SUGGESTED, "document_duties": api.SUGGESTED, "forms": api.FORMS_STATEMENTS, "forms_list": api.FORMS_STATEMENTS, "form": api.FORMS_STATEMENTS,
+                       "document_changes": api.ASSERTED, "document_origin": api.ASSERTED, "law_decisions": api.ASSERTED, "law_decision": api.ASSERTED, "screening": api.COUNTED, "document_screening": api.COUNTED, "duties": api.SUGGESTED, "document_duties": api.SUGGESTED, "forms": api.FORMS_STATEMENTS, "forms_list": api.FORMS_STATEMENTS, "form": api.FORMS_STATEMENTS,
                        "forms_outside": api.FORMS_STATEMENTS},
         "notes": manifest["notes"],
         "tables": [{k: t[k] for k in ("table", "rows", "sha256")} for t in manifest["tables"]],

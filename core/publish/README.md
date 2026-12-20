@@ -60,7 +60,7 @@ python -m ogl_publish export served/<build id>.sqlite --out dist --site site/por
 
 The login is the account owner's to do. The two tools are the hosts' own and are not part of this repository.
 
-**Netlify builds it itself.** `netlify.toml` names `bash scripts/netlify_build.sh` as the build command and `dist` as the folder to publish. The script fetches Lovdata's two packs of current law and its packs of Norsk Lovtidend, builds the graph and the build (a failed hard check fails the script), and writes the plain files. A push that changes what the portal is made from starts a build; a build hook starts one whenever it is called, which is how the nightly run is done. To run it on your own machine: `OGL_PACKS_DIR=<folder with the two packs> bash scripts/netlify_build.sh`.
+**Netlify builds it itself.** `netlify.toml` names `bash scripts/netlify_build.sh` as the build command and `dist` as the folder to publish. The script fetches Lovdata's two packs of current law and its packs of Norsk Lovtidend, asks Stortinget for the law cases of the two newest sessions, builds the graph and the build (a failed hard check fails the script), and writes the plain files. A push that changes what the portal is made from starts a build; a build hook starts one whenever it is called, which is how the nightly run is done. To run it on your own machine: `OGL_PACKS_DIR=<folder with the two packs> bash scripts/netlify_build.sh`.
 
 On the pinned packs: 7,276 files, 178 MB, the largest 1.2 MB; the export takes seconds. It stops with an error if a file would pass 20 MB or the folder 18,000 files.
 
@@ -98,7 +98,23 @@ Each row of `/v1/sections/{id}/changes` and `/v1/documents/{id}/changes` now has
 - **Licence.** Lovdata's list of its open files names no licence for the files of Lovtidend, so the input has `licence_verified: false` and the page's footer says so. The owner decided on 20 December 2026 that the source is used and named.
 - **No time of fetching and no checksum of a night's pack is in the build**, so a night when no law was announced gives the same build.
 
-What it is not: the Storting case, its events and its votes (issue #121); the text of the documents named; which part of a section an act changed.
+What it is not: the text of the documents named; which part of a section an act changed.
+
+## From proposal to vote (issue #121, without the consultation)
+
+With `--law-cases` (which needs `--law-origin`) the build has `storting_case`, `storting_case_decision` and `storting_vote`: the law cases of the sessions that were read from Stortinget's data service, the law decisions each case names, and the votes of each case. The connector `stortinget` reads them (`python -m stortinget law-cases {session}`); the build script asks for the two newest sessions beside the rest of its work (about 430 requests and four minutes) and puts the files together. On 20 December 2026, sessions 2025-2026 and 2026-2027: 134 cases, 127 law decisions named, 110 of them named by an act in Lovtidend, and all 110 acts whose law decision is of those sessions have a case; 497 votes.
+
+Routes: `/v1/law-decisions` (the decisions, newest first, with `page.sessions_read`) and `/v1/law-decisions/{id}` (one decision whole: the acts Lovtidend names for it, and each case with its documents, dated events and votes). An origin now has `has_case`, and the page links from an act in a section's history to "Følg saken i Stortinget". The page has the list and one page per law decision.
+
+- **Two sources say one thing each.** Lovdata says which law decision a law came from; Stortinget says which case a decision belongs to. The join is on the decision's id. Nothing is inferred.
+- **Only the sessions read.** A decision of another session is answered with 404 and the sessions that were read. Nothing is said about that decision.
+- **Event codes are Stortinget's and are not explained.** `FREMMET`, `BEH1LOV`, `LOVVEDT` and the rest are shown as given under the name Stortinget gives the step. Events without a date are not shown.
+- **Votes are counts.** Who voted what is not read. For 148 of 497 votes Stortinget writes -1 where a count would stand; what that says is not documented, so the count is empty and the page says "Stortinget oppgir ingen tall for denne voteringen". It is never shown as a number.
+- **A vote can stand under two cases** that were handled together (7 on the real data); the key is case and vote.
+- **A case carried over** is in two sessions' lists and is one row, from the newer answer.
+- **No time of asking is in the build:** the checksum of the input leaves out each record's provenance.
+
+What it is not: the consultation before the proposal (the government's consultation pages take about 900 slow requests a year to read and are not read in a build; the link from a consultation to its proposition is the next step of issue #121); sessions before the two newest; who voted what; the text of any document.
 
 ## Reporting forms (issue #117)
 
