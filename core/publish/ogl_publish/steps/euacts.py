@@ -50,14 +50,14 @@ WELL_FORMED = re.compile(r"^[0-9ec]\d{4}[a-z]{1,2}\d{4}(?:r\(\d+\))?$", re.IGNOR
 INCORPORATES = re.compile(r"gjelder\s+som\s+(?:norsk\s+)?(?:forskrift|lov)\b", re.IGNORECASE)
 AMENDED_BY = re.compile(r"\bendr[ae]t\s+(?:ved|av)\b|\bmed\s+endring(?:er|ar)?\b", re.IGNORECASE)
 # Where a new entry of the Agreement starts: "vedlegg XIII", or "nr. 24c" (not the "nr. 1331/2008" of an act).
-ENTRY_START = re.compile(r"\bvedlegg\s+[IVXLC]+\b|\bnr\.\s*\d+[a-zæøå]*(?![\w/])(?:\s[a-zæøå]{1,2}(?=\s*\())?", re.IGNORECASE)
+ENTRY_START = re.compile(r"\b(?i:vedlegg)\s+[IVXLC]+\b|(?:\b|(?<=[IVXLC]))(?i:nr)\.\s*\d+(?:\.\d+)*[a-zæøå]*(?![\w/])(?:\s[a-zæøå]{1,2}(?=\s*\())?")
 # The words an act is written with, and the words that say where in the Agreement an entry stands. An act is the act
 # of its entry only when nothing else stands between the start of the entry and the link (the words of earlier links
 # left out). Anything else in between is a title or a description, and the act is one the statement names.
 ACT_WORDS = (r"(?:europaparlamentets?-?\s*og\s*råds|europaparlaments-?|kommisjons|kommisjonens|rådets|råds|delegerte?|gjennomførings|"
              r"(?:[RK]|EP)?(?:dir|fo|vedtak|besl)\.?(?=\s|$)|"
              r"forordning(?:a|en|ene|er)?|direktiv(?:et|ene|er)?|vedtak(?:et|ene)?|beslutning(?:en|ene|er)?|avgjørelse(?:n|ne|r)?|avgjerd(?:a|er)?|"
-             r"rekommandasjon(?:en|ene|er)?|tilråding(?:a|ar)?|rammebeslutning|"
+             r"rekommandasjon(?:en|ene|er)?|tilråding(?:a|ar)?|rammebeslutning|tilhørende|"
              r"\(?(?:EU|EF|EØF|Euratom)(?:[,/]\s*Euratom)?\)?|nr\.|og|samt|,|;|:|–|-|\(|\)|\s)")
 PLACE_WORDS = r"(?:kap(?:ittel)?\.?|del|punkt|pkt\.?|avsnitt|protokoll|(?-i:[IVXLC]+)\b|\d+(?:\.\d+)*[a-zæøå]{0,6}\b\.?)"
 ONLY_ACT_WORDS = re.compile(rf"^(?:{ACT_WORDS}|{PLACE_WORDS})*$", re.IGNORECASE)
@@ -173,7 +173,52 @@ def _in_statement(layout: _Layout, link: Tag, begin: int = 0) -> str:
         pieces.append(layout.text[at:max(at, layout.start[other])])
         at = max(at, layout.end[other])
     pieces.append(layout.text[at:start])
-    return "the_act" if ONLY_ACT_WORDS.match(" ".join(pieces).strip()) else "other_act_in_statement"
+    between = " ".join(pieces).strip()
+    # "(forordning A om …, samt tilhørende forordning B og forordning C)": what follows "samt tilhørende" is listed
+    # beside A, whatever A's title said before it.
+    beside = re.split(r"\bsamt\s+tilhørende\b", between, flags=re.IGNORECASE)
+    if ONLY_ACT_WORDS.match(between) or (len(beside) > 1 and ONLY_ACT_WORDS.match(beside[-1].strip())):
+        return "the_act"
+    # "Direktivene i vedlegg XX om utslipp av farlige stoffer til vann (direktiv A, direktiv B, …": the entry says what
+    # its acts are about and then lists them in brackets. That holds only when no act stands before the bracket; with one
+    # before it, the bracket is that act's title ("forordning A (om … og om endring av direktiv B)").
+    plain = EU_BRACKET.sub(" ", entry)
+    opened = plain.rfind("(")
+    if opened >= 0 and ")" not in plain[opened:]:
+        before_bracket = _position_of_bracket(entry, opened)
+        if not any(entry_start <= layout.start[other] < entry_start + before_bracket for other in layout.order):
+            inside = _without_links(layout, entry_start + before_bracket, start)
+            if ONLY_ACT_WORDS.match(inside.strip()):
+                return "the_act"
+    return "other_act_in_statement"
+
+
+EU_BRACKET = re.compile(r"\((?:EU|EF|EØF|Euratom)(?:[,/]\s*Euratom)?\)", re.IGNORECASE)
+
+
+def _position_of_bracket(entry: str, opened_in_plain: int) -> int:
+    """Where in ``entry`` the bracket stands that is at ``opened_in_plain`` once "(EU)", "(EF)" are taken out."""
+    plain_at = 0
+    at = 0
+    for match in EU_BRACKET.finditer(entry):
+        gap = match.start() - at
+        if plain_at + gap > opened_in_plain:
+            break
+        plain_at += gap + 1  # the bracket became one space
+        at = match.end()
+    return at + (opened_in_plain - plain_at)
+
+
+def _without_links(layout: _Layout, begin: int, end: int) -> str:
+    pieces: list[str] = []
+    at = begin
+    for other in layout.order:
+        if layout.end[other] <= begin or layout.start[other] >= end:
+            continue
+        pieces.append(layout.text[at:max(at, layout.start[other])])
+        at = max(at, layout.end[other])
+    pieces.append(layout.text[at:end])
+    return " ".join(pieces)
 
 
 def _top_paragraph(link: Tag) -> Tag | None:

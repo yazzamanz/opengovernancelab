@@ -170,6 +170,7 @@ def export(database: Path, out: Path, site: Path | None = None) -> dict[str, Any
                              'WHERE r.from_document_id = ? ORDER BY r.id', (key,))
         acts = _rows(db, 'SELECT act, mentions, carries_out, names FROM "eu_act_document" WHERE document_id = ? ORDER BY act', (key,))
         size = writer.write(f"data/doc/{file_name(key)}.json", {
+            "build": manifest["build_id"],  # every document file names its build, so one kept by a cache from an older build is seen
             "document": dict(document),
             "chapters": [list(c) for c in chapters],
             "sections": [dict(s) for s in sections],

@@ -1,0 +1,258 @@
+"use strict";
+// What the portal page reads its data with. Two ways, the same answers:
+//   serverApi  asks the read API under /v1 at the page's own address;
+//   staticApi  reads one build written out as plain files under data/ (`ogl_publish export`), for a host that serves
+//              files only. Each of its answers has the shape of the API route of the same name.
+// The page calls api(path, params) and does not know which of the two answered. Nothing here touches the page itself,
+// so the same file is run by the test that compares the two ways on one build (tests/test_portal_reader.py).
+// The API is the one at the page's own address; a link cannot point the page at another server.
+const API = "/v1";
+
+async function serverApi(path, params) {
+  const query = new URLSearchParams(Object.entries(params || {}).filter(([, v]) => v !== null && v !== undefined && v !== ""));
+  const response = await fetch(API + path + (query.size ? "?" + query : ""));
+  const body = await response.json();
+  if (!response.ok) throw new Error(body.error ? body.error.message : response.statusText);
+  return body;
+}
+
+// ---- the same answers read from plain files (a static host: Cloudflare Pages, Netlify) -------------------
+// The folder "data/" is one build written out by `ogl_publish export`. Each function below gives the page what
+// the API route of the same name gives, so the views do not know which of the two they read.
+const files = new Map();
+function file(name) {
+  if (!files.has(name)) files.set(name, fetch("data/" + name).then(r => { if (!r.ok) throw new Error("Fant ikke " + name); return r.json(); }));
+  return files.get(name);
+}
+const fileName = id => id.replace(/:/g, "-");
+let catalogue = null;
+async function documents() {
+  if (!catalogue) {
+    const rows = await file("documents.json");
+    catalogue = { rows, byId: new Map(rows.map((r, i) => [r[0], i])) };
+  }
+  return catalogue;
+}
+async function envelope(data, kind, page, extraCaveats) {
+  const build = await file("build.json");
+  return { data, build: build.build, provenance: build.provenance[kind === "eu_acts" ? "eu_acts" : "law_graph"],
+           statements: build.statements[kind] || { link_class: null, review_status: null },
+           caveats: [...(extraCaveats || []).map(c => c[0]), ...(build.caveats[kind] || [])],
+           caveats_nb: [...(extraCaveats || []).map(c => c[1]), ...(build.caveats_nb[kind] || [])], ...(page ? { page } : {}) };
+}
+function paged(rows, params) {
+  const limit = Number(params.limit || 50), start = Number(params.after || 0);
+  return [rows.slice(start, start + limit), { limit, next_after: start + limit < rows.length ? String(start + limit) : null }];
+}
+// Every file names the build it was written from. A file kept from an older build by a cache would mix two builds in
+// one view, so it is refused and the reader is asked to load the page again.
+async function sameBuild(value, name) {
+  const build = await file("build.json");
+  if (value && value.build && value.build !== build.build.id) throw new Error("Filen " + name + " er fra et annet bygg enn resten av siden. Last siden på nytt.");
+  return value;
+}
+async function documentFileByName(id) { const name = "doc/" + fileName(id) + ".json"; return sameBuild(await file(name), name); }
+async function documentFile(id) {
+  const docs = await documents();
+  if (!docs.byId.has(id)) throw new Error("Ingen lov eller forskrift har id " + id + " i dette bygget");
+  return documentFileByName(id);
+}
+async function documentOfSection(id) {  // a section id names the date and number, not whether it is a law or a regulation
+  const lov = id.split(":")[1], docs = await documents();
+  for (const candidate of ["law:" + lov, "forskrift:" + lov]) {
+    if (!docs.byId.has(candidate)) continue;
+    const doc = await documentFileByName(candidate);
+    const found = doc.sections.find(s => s.id === id);
+    if (found) return [doc, found];
+  }
+  throw new Error("Ingen paragraf har id " + id + " i dette bygget");
+}
+async function referenceRows(doc, rows, incoming) {
+  const docs = await documents();
+  const title = id => { const r = docs.rows[docs.byId.get(id)]; return r ? [r[3], r[4]] : [id, null]; };
+  const numberOf = new Map(doc.sections.map(s => [s.id, s.number]));
+  const own = doc.document;
+  return rows.map(r => {
+    if (incoming) {
+      const [type, fromDoc, fromSection, fromNumber, toId, evidence] = r;
+      const [t, st] = title(fromDoc);
+      return { type, evidence, from_document_id: fromDoc, from_document_title: t, from_document_short_title: st, from_section_id: fromSection,
+               from_section_number: fromNumber, to_id: toId, to_kind: numberOf.has(toId) ? "section" : own.kind, to_document_id: own.id,
+               to_document_title: own.title, to_document_short_title: own.short_title, to_section_number: numberOf.get(toId) ?? null };
+    }
+    const [type, fromSection, toId, toKind, toDoc, toNumber, citation, href, evidence] = r;
+    const [t, st] = toDoc ? title(toDoc) : [null, null];
+    return { type, evidence, citation, href, from_document_id: own.id, from_document_title: own.title, from_document_short_title: own.short_title,
+             from_section_id: fromSection, from_section_number: numberOf.get(fromSection) ?? null, to_id: toId, to_kind: toKind, to_document_id: toDoc,
+             to_document_title: t, to_document_short_title: st, to_section_number: toNumber };
+  });
+}
+async function staticReferences(doc, rows, incoming, params) {
+  const totals = {};
+  for (const r of rows) totals[r[0]] = (totals[r[0]] || 0) + 1;
+  const wanted = params.type ? rows.filter(r => r[0] === params.type) : rows;
+  const [slice, page] = paged(wanted, params);
+  page.total_by_type = Object.fromEntries(Object.entries(totals).sort());
+  return envelope(await referenceRows(doc, slice, incoming), "references", page);
+}
+const wordsOf = text => (String(text || "").toLowerCase().match(/[\p{L}\p{N}_]+/gu) || []);
+const keyOf = (word, n) => { const k = word.slice(0, n); return /^[a-z0-9æøå]+$/.test(k) ? k : "_"; };
+const opened = packed => { let n = 0; return packed.map(step => (n += step)); };
+// The sections a word stands in. With beginning=true, the sections of every word that begins so: all of them, from
+// every file that can hold such a word.
+async function sectionsOf(word, beginning) {
+  const index = await file("search/index.json");
+  if (!beginning) {
+    if (index.too_common.includes(word)) return { tooCommon: true, sections: new Set() };
+    let name = index.files[keyOf(word, 2)];
+    if (name === null) name = word.length >= 3 && keyOf(word, 3) !== "_" ? index.files[keyOf(word, 3)] : index.files[keyOf(word, 2) + "_"];
+    const part = name ? await file("search/" + name) : {};
+    return { tooCommon: false, sections: new Set(part[word] ? opened(part[word]) : []) };
+  }
+  // Every file whose words can begin with this: the file of the first two letters, or, where that one is split by the
+  // third letter, each of its parts. Words that are not plain letters and digits are in the file "_".
+  const two = keyOf(word, 2);
+  const names = new Set();
+  if (two === "_") names.add(index.files["_"]);
+  else if (index.files[two] !== null) names.add(index.files[two]);
+  else for (const [key, name] of Object.entries(index.files)) if (name && key.startsWith(two) && key !== two && (word.length < 3 || key === keyOf(word, 3) || key === two + "_")) names.add(name);
+  const sections = new Set();
+  let words = 0;
+  for (const name of names) {
+    if (!name) continue;
+    const part = await file("search/" + name);
+    for (const [w, packed] of Object.entries(part)) if (w.startsWith(word)) { words += 1; for (const n of opened(packed)) sections.add(n); }
+  }
+  // A too common word that begins so is not in the files; its sections are missing from the answer, and the reader is told.
+  const left = index.too_common.filter(w => w.startsWith(word));
+  return { tooCommon: false, sections, words, leftOut: left };
+}
+const TITLE_FIRST_AMONG = 3000;
+async function searchSections(q, limit) {
+  const asked = (q.match(/[\p{L}\p{N}_]+(?:-[\p{L}\p{N}_]+)*\*?/gu) || []).slice(0, 12);
+  if (!asked.length) throw new Error("Skriv minst ett ord");
+  const notes = [];
+  if (q.includes("§")) notes.push(["The sign § is not searched for, and a number is found wherever it stands in the text.", "Tegnet § søkes det ikke etter, og et tall finnes hvor som helst i teksten."]);
+  let hits = null;
+  for (const raw of asked) {
+    const beginning = raw.endsWith("*");
+    const parts = wordsOf(raw);  // "helse-og" in the text is two words in the index
+    for (const [i, word] of parts.entries()) {
+      const last = i === parts.length - 1;
+      if (beginning && last && word.length < 2) throw new Error("Skriv minst to bokstaver foran stjernen");
+      const found = await sectionsOf(word, beginning && last);
+      if (found.tooCommon) { notes.push(["The word '" + word + "' stands in too many sections to be searched for and was left out.", "Ordet «" + word + "» står i for mange paragrafer til å søkes etter, og er holdt utenfor."]); continue; }
+      if (found.leftOut && found.leftOut.length) notes.push(["Words that begin with '" + word + "' and stand in too many sections are not counted: " + found.leftOut.join(", ") + ".", "Ord som begynner med «" + word + "» og står i for mange paragrafer, er ikke regnet med: " + found.leftOut.join(", ") + "."]);
+      hits = hits === null ? found.sections : new Set([...hits].filter(n => found.sections.has(n)));
+    }
+  }
+  const numbers = [...(hits || [])].sort((x, y) => x - y);
+  const index = await file("search/index.json"), docs = await documents();
+  const candidates = numbers.slice(0, TITLE_FIRST_AMONG);
+  const rows = await Promise.all(candidates.map(async n => {
+    const part = await file("search/s-" + Math.floor(n / index.sections_per_file) + ".json");
+    const [id, docIndex, number, title] = part[n % index.sections_per_file];
+    const d = docs.rows[docIndex];
+    return { id, document_id: d[0], document_title: d[3], document_short_title: d[4], number, title, status: null, snippet: null };
+  }));
+  const plain = asked.map(w => w.replace(/\*$/, "").toLowerCase());
+  const inTitle = r => { const t = wordsOf(r.title); return plain.filter(w => t.some(x => x === w || (asked.includes(w + "*") && x.startsWith(w)))).length; };
+  rows.sort((x, y) => inTitle(y) - inTitle(x));  // sections with the words in the title first; otherwise the order of the files
+  const shown = rows.slice(0, limit);
+  const esc = w => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  await Promise.all(shown.slice(0, 20).map(async row => {  // words from the source around the first hit, for the first twenty
+    const doc = await file("doc/" + fileName(row.document_id) + ".json");
+    const section = doc.sections.find(s => s.id === row.id);
+    row.status = section ? section.status : null;
+    const text = section && section.text ? section.text.replace(/\s+/g, " ") : "";
+    const lower = text.toLowerCase();
+    let at = -1;
+    for (const w of plain) { if (index.too_common.includes(w)) continue; at = lower.search(new RegExp("(?<![\\p{L}\\p{N}_])" + esc(w), "u")); if (at >= 0) break; }
+    if (at < 0) { row.snippet = text.slice(0, 160); return; }
+    let from = Math.max(0, at - 70);
+    if (from > 0) { const space = text.indexOf(" ", from); if (space >= 0 && space < at) from = space + 1; }  // start at a word, not inside one
+    let to = Math.min(text.length, at + 110);
+    if (to < text.length) { const space = text.lastIndexOf(" ", to); if (space > at) to = space; }
+    let out = (from ? "… " : "") + text.slice(from, to) + (to < text.length ? " …" : "");
+    for (const raw of asked) {  // a whole word as asked for; with * also the words that begin so
+      const w = esc(raw.replace(/\*$/, "").toLowerCase());
+      out = out.replace(new RegExp("(?<![\\p{L}\\p{N}_\\[])(" + w + (raw.endsWith("*") ? "[\\p{L}\\p{N}_]*" : "") + ")(?![\\p{L}\\p{N}_])", "giu"), "[$1]");
+    }
+    row.snippet = out;
+  }));
+  if (numbers.length > shown.length) notes.push([numbers.length + " sections hold all the words; the first " + shown.length + " are shown.", numbers.length + " paragrafer har alle ordene; de første " + shown.length + " vises."]);
+  if (numbers.length > TITLE_FIRST_AMONG) notes.push(["Sections with the words in the title are put first among the first " + TITLE_FIRST_AMONG + " hits only.", "Paragrafer med ordene i tittelen er satt først bare blant de første " + TITLE_FIRST_AMONG + " treffene."]);
+  const body = await envelope(shown, "search", null, notes);
+  body.total = numbers.length;
+  return body;
+}
+// Titles: a word is found as a whole word of the title or short title, or by its beginning with * at the end. That is
+// what the API does. The order differs: here documents with the words in the short title come first, then laws before
+// regulations, then the shortest titles, since the files have no measure of weight.
+async function searchTitles(q, limit) {
+  const asked = (q.match(/[\p{L}\p{N}_]+(?:-[\p{L}\p{N}_]+)*\*?/gu) || []).slice(0, 12);
+  if (!asked.length) throw new Error("Skriv minst ett ord");
+  const docs = await documents();
+  const wanted = asked.flatMap(raw => { const parts = wordsOf(raw); return parts.map((w, i) => [w, raw.endsWith("*") && i === parts.length - 1]); });
+  const found = [];
+  for (const r of docs.rows) {
+    const words = wordsOf((r[3] || "") + " " + (r[4] || ""));
+    if (!wanted.every(([w, beginning]) => words.some(x => beginning ? x.startsWith(w) : x === w))) continue;
+    const short = wordsOf(r[4] || "");
+    const inShort = wanted.every(([w, beginning]) => short.some(x => beginning ? x.startsWith(w) : x === w));
+    found.push([(inShort ? 0 : 1) * 1e6 + (r[1] === "law" ? 0 : 1) * 1e5 + words.length, r]);  // short title first, then laws, then the shortest title
+  }
+  found.sort((x, y) => x[0] - y[0] || (x[1][0] < y[1][0] ? -1 : 1));
+  const rows = found.slice(0, limit).map(([, r]) => ({ id: r[0], kind: r[1], lov_id: r[2], title: r[3], short_title: r[4] }));
+  const notes = found.length > rows.length ? [[found.length + " titles hold all the words; the first " + rows.length + " are shown.", found.length + " titler har alle ordene; de første " + rows.length + " vises."]] : [];
+  const body = await envelope(rows, "search", null, notes);
+  body.total = found.length;
+  return body;
+}
+async function staticApi(path, params) {
+  params = params || {};
+  const parts = path.split("/").filter(Boolean).map(decodeURIComponent);
+  const docs = await documents();
+  if (parts[0] === "search") {
+    return (params.in || "section") === "section" ? searchSections(params.q || "", Number(params.limit || 50)) : searchTitles(params.q || "", Number(params.limit || 50));
+  }
+  if (parts[0] === "sections") {
+    const [doc, section] = await documentOfSection(parts[1]);
+    if (parts[2] === "referred-by") return staticReferences(doc, doc.referred_by.filter(r => r[4] === section.id), true, params);
+    if (parts[2] === "refers-to") return staticReferences(doc, doc.refers_to.filter(r => r[1] === section.id), false, params);
+    const byId = new Map(doc.chapters.map(c => [c[0], c]));
+    const chain = [];
+    for (let c = byId.get(section.chapter_id); c && chain.length < 12; c = byId.get(c[1])) chain.push({ id: c[0], parent_chapter_id: c[1], number: c[2], title: c[3] });
+    return envelope({ ...section, document_id: doc.document.id, document: doc.document, chapters: chain }, "section");
+  }
+  if (parts[0] === "documents") {
+    const doc = await documentFile(parts[1]);
+    if (!parts[2]) return envelope(doc.document, "section");
+    if (parts[2] === "sections") { const [rows, page] = paged(doc.sections.map(s => ({ ...s, text: undefined, document_id: doc.document.id })), params); return envelope(rows, "section", page); }
+    if (parts[2] === "referred-by") return staticReferences(doc, doc.referred_by, true, params);
+    if (parts[2] === "eu-acts") {
+      const [rows, page] = paged(doc.eu_acts.map(a => ({ act: a[0], document_id: doc.document.id, mentions: a[1], carries_out: a[2], names: a[3] })), params);
+      return envelope(rows, "eu_acts", page);
+    }
+  }
+  if (parts[0] === "eu-acts" && parts[1]) {
+    const acts = await file("eu_acts.json"), act = parts[1];
+    if (!acts[act]) throw new Error("Ingen lov eller forskrift i dette bygget lenker til EU-rettsakten " + act);
+    const all = acts[act].map(([d, mentions, carried]) => { const r = docs.rows[d]; return { act, document_id: r[0], kind: r[1], title: r[3], short_title: r[4], mentions, carries_out: carried }; });
+    const [rows, page] = paged(all, params);
+    const other = act.endsWith("*") ? act.slice(0, -1) : act + "*";
+    const extra = [];
+    if (acts[other]) {
+      page.other_form = { act: other, documents: acts[other].length };
+      extra.push(["The same number is also written '" + other + "' in links, in " + acts[other].length + " document(s) that are not in this answer. The two forms are not merged, since it is not known what the star says.",
+                  "Samme nummer er også skrevet «" + other + "» i lenker, i " + acts[other].length + " dokument(er) som ikke står i dette svaret. De to skrivemåtene er ikke slått sammen, fordi det ikke er kjent hva stjernen betyr."]);
+    }
+    return envelope(rows, "eu_acts", page, extra);
+  }
+  throw new Error("Denne siden kan ikke svare på " + path);
+}
+// Which of the two the page reads is decided once: a folder "data/" beside the page means plain files.
+const mode = fetch("data/build.json", { method: "HEAD" }).then(r => r.ok && (r.headers.get("content-type") || "").includes("json")).catch(() => false);
+async function api(path, params) { return (await mode) ? staticApi(path, params) : serverApi(path, params); }
+
+if (typeof module !== "undefined") module.exports = { api, staticApi, serverApi };

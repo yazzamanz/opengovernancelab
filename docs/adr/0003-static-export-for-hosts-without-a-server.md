@@ -63,7 +63,7 @@ Deploying is uploading the folder. No build runs on the host.
 
 ## What it costs
 
-- **Search is plainer than the API's.** A word is found as written or by its beginning. Hits with the words in the section's title come first; otherwise there is no ranking. 45 words that stand in more than 12,000 sections are not in the index (function words, the digits 1 to 5, and "forskrift", "krav", "ledd", "gjelder"); the page says so when one is asked for.
+- **Search is plainer than the API's.** It finds the same sections and titles as the API for the same words, with or without a star (a test runs the page's own reader against the API; on the full build the totals equal the database's for every query tried). What differs is the order: sections with the words in their title come first, among the first 3,000 hits, and otherwise the order of the files; titles come with the short title first, then laws, then the shortest. 45 words that stand in more than 12,000 sections are not in the index (function words, the digits 1 to 5, and "forskrift", "krav", "ledd", "gjelder"); the page says so when one is asked for, and when a star would have taken one in. A star needs two letters before it.
 - **No API for other programs on a static host.** The files are a stable, documented way to read the data, but they are not the `/v1` routes. Other programs and AI agents that need the API need it run somewhere (below).
 - **A document is fetched whole.** Opening one section of a large law fetches up to 1.2 MB before compression.
 - **The whole folder is uploaded for each build** (about 190 MB). Hosts upload only changed files, and most files do not change from one night to the next.
@@ -89,9 +89,18 @@ Export of build `bc93b6dbb4d7953c6` (both pinned packs) on one desk machine [mea
 
 Looked at in a browser, served by a plain file server with no API: search, forvaltningsloven § 28 with its 222 references, a document with 864 EU acts, and an EU act's page.
 
+## Netlify, linked to the repository
+
+The owner linked the repository to a Netlify project on 20 December 2026. Netlify then published the repository as it is: the front page was "not found", and the portal page under `/site/portal/` had no data. Two files change that:
+
+- `netlify.toml` tells Netlify to skip every build a push starts. The site is not built from the repository, since the data is not in it.
+- `.github/workflows/publish.yml` runs each night and by hand: it fetches Lovdata's two packs, builds the graph, makes the build (and stops if a hard check fails), writes it out as plain files, and uploads the folder to Netlify with Netlify's own command-line tool. It needs a Netlify access token as the secret `NETLIFY_AUTH_TOKEN` and the project's id as the variable `NETLIFY_SITE_ID`; the owner sets both. Without them it builds and checks, and uploads nothing.
+
+Until the workflow has uploaded once, the site keeps showing what Netlify published last.
+
 ## Not done
 
-- Nothing is deployed. Deploying needs the owner's account on the host.
-- No schedule builds and uploads each night (issue #125).
-- The file reader in the page is tested by hand in a browser and by comparing the files with the API; there is no automated test that runs the page's own code.
+- The workflow has not run. It cannot be tried before it is on the default branch and the owner has set the token.
+- The reader in the page is now run by a test (Node) against the API on the same build, for documents, sections, references, EU acts and searches. The views that draw the page are still tested by hand in a browser.
 - The limits of Netlify were not looked up; the figures above are well inside what I know of them.
+- The nightly run fetches both packs whole each night and uploads the whole folder; Netlify keeps the files that did not change.

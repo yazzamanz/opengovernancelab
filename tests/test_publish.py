@@ -471,7 +471,7 @@ def test_an_answer_for_one_form_of_an_act_says_the_starred_form_exists(api: Api)
     assert plain[0] == 404                                   # only the starred form is linked in the fixture
     starred = get(api, "/v1/eu-acts/32011l0083%2A")
     assert "other_form" not in starred["page"]
-    assert any("has not been measured yet" in c for c in starred["caveats"])
+    assert any("59 agreed" in c for c in starred["caveats"])
 
 
 def test_both_forms_point_at_each_other(tmp_path: Path):
@@ -498,8 +498,11 @@ def test_med_endring_before_a_list_makes_the_listed_acts_amending_acts():
 
 
 def test_the_page_reads_only_the_api_at_its_own_address():
-    page = (Path(__file__).resolve().parents[1] / "site" / "portal" / "index.html").read_text("utf-8")
-    assert 'const API = "/v1";' in page and "location.search" not in page and "innerHTML" not in page
+    folder = Path(__file__).resolve().parents[1] / "site" / "portal"
+    page, reader = (folder / "index.html").read_text("utf-8"), (folder / "reader.js").read_text("utf-8")
+    assert 'const API = "/v1";' in reader and '<script src="reader.js"></script>' in page
+    for text in (page, reader):
+        assert "location.search" not in text and "innerHTML" not in text
 
 
 @pytest.mark.parametrize(("clause", "expected"), [
@@ -540,3 +543,33 @@ def test_the_sections_of_a_document_come_in_the_order_of_the_source(tmp_path: Pa
     first = get(api, f"/v1/documents/{LAW}/sections", "limit=3")
     assert first["page"]["next_after"] == "3"
     assert [r["number"] for r in get(api, f"/v1/documents/{LAW}/sections", "limit=3&after=3")["data"]] == ["0"]
+
+
+@pytest.mark.parametrize(("header", "expected"), [
+    # the pack writes some entries with no space: "kap. VInr. 63"
+    ('EØS-avtalen vedlegg XIII kap. VInr. 63 (forordning <a href="eu/32009r0080">(EF) nr. 80/2009</a>).', ["carries_out"]),
+    # an entry number with dots
+    ('EØS-avtalen vedlegg I kap. I nr. 7.1.2 (direktiv <a href="eu/31996l0023">96/23/EF</a>).', ["carries_out"]),
+])
+def test_entries_written_in_other_ways_are_still_entries(header, expected):
+    from ogl_publish.steps.euacts import mentions_in
+
+    html = document_file("NL/lov/2001-01-01-1", "Lov om prøving", f'<dt class="eeaReferences">EØS</dt><dd class="eeaReferences">{header}</dd>',
+                         legal_article("1", "paragraf-1", "Tekst."))
+    assert [r["relation"] for r in mentions_in("nl/nl-20010101-001.xml", html)] == expected
+
+
+@pytest.mark.parametrize(("clause", "expected"), [
+    # a description of the acts, then the acts in brackets
+    ('Direktivene i EØS-avtalen vedlegg XX om utslipp av farlige stoffer til vann (direktiv <a href="eu/31982l0176">82/176/EØF</a>, direktiv '
+     '<a href="eu/31983l0513">83/513/EØF</a> med endringer) gjelder som forskrift.', ["carries_out", "carries_out"]),
+    # what follows "samt tilhørende" is listed beside the act, whatever its title said
+    ('EØS-avtalen vedlegg II kap. XVII nr. 9c (forordning <a href="eu/32010r0995">(EU) nr. 995/2010</a> om fastsettelse av forpliktelser for '
+     'virksomheter, samt tilhørende forordning <a href="eu/32012r0363">(EU) nr. 363/2012</a> og forordning <a href="eu/32012r0607">(EU) nr. 607/2012</a>) '
+     'gjelder som forskrift.', ["carries_out", "carries_out", "carries_out"]),
+    # a bracket after an act is that act's title, as before
+    ('EØS-avtalen vedlegg IX nr. 31bf forordning <a href="eu/32014r0909">(EU) nr. 909/2014</a> (om forbedring og om endring av direktiv '
+     '<a href="eu/31998l0026">98/26/EF</a>) gjelder som lov.', ["carries_out", "names"]),
+])
+def test_acts_listed_in_brackets_after_a_description_are_the_acts(clause, expected):
+    assert [r[1] for r in relations(legal_article("1", "paragraf-1", clause))] == expected

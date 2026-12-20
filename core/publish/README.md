@@ -42,7 +42,7 @@ What the rule on shape gives up: an entry that describes its acts before naming 
 
 ## The portal page
 
-`site/portal/index.html` is one static file that reads the API: word search, a document, a section with what refers to it and what it refers to, and the documents that link an EU act. It has no build step and holds no data.
+`site/portal/index.html` and `site/portal/reader.js` are two static files. The page reads the API, or the build written as plain files: word search, a document, a section with what refers to it and what it refers to, and the documents that link an EU act. It has no build step and holds no data.
 
 ## Putting it on a static host (ADR 0003)
 
@@ -59,5 +59,7 @@ python -m ogl_publish export served/<build id>.sqlite --out dist --site site/por
 | Any file server | copy `dist/`; for a look on your own machine: `python -m http.server --directory dist` |
 
 The login is the account owner's to do. The two tools are the hosts' own and are not part of this repository.
+
+**Netlify, each night.** `.github/workflows/publish.yml` does all of the above on a schedule and uploads the folder. Set the secret `NETLIFY_AUTH_TOKEN` and the variable `NETLIFY_SITE_ID` in the repository's settings; without them it builds and uploads nothing. `netlify.toml` makes Netlify skip the builds that a push would start, since the site is not built from the repository.
 
 On the pinned packs: 7,276 files, 178 MB, the largest 1.2 MB; the export takes seconds. It stops with an error if a file would pass 20 MB or the folder 18,000 files.

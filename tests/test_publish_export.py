@@ -125,9 +125,8 @@ def test_a_folder_that_is_not_empty_is_not_written_into(tmp_path: Path):
 
 
 def test_the_page_reads_plain_files_when_they_are_there():
-    page = (Path(__file__).resolve().parents[1] / "site" / "portal" / "index.html").read_text("utf-8")
-    assert 'fetch("data/build.json"' in page and "async function staticApi(" in page and "async function serverApi(" in page
-    assert "innerHTML" not in page and "location.search" not in page
+    reader = (Path(__file__).resolve().parents[1] / "site" / "portal" / "reader.js").read_text("utf-8")
+    assert 'fetch("data/build.json"' in reader and "async function staticApi(" in reader and "async function serverApi(" in reader
 
 
 def test_the_sections_in_a_document_file_come_in_the_order_of_the_source(tmp_path: Path):

@@ -1,0 +1,8 @@
+# Netlify is linked to this repository, but the site is not built from it.
+#
+# The portal is one build of the data written out as plain files (docs/adr/0003). That takes Lovdata's two packs
+# and several minutes, and the result is not in git. The workflow .github/workflows/publish.yml makes it and
+# uploads the folder to Netlify. So a push to the repository must not publish anything: the command below tells
+# Netlify to skip every build that a push starts, and what is live stays what the workflow uploaded last.
+[build]
+  ignore = "exit 0"
