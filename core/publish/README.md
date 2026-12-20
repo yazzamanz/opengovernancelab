@@ -86,6 +86,18 @@ Before a build is made, `scripts/check_graph.py` runs on the graph the checks th
 
 What it is not: what a change said (the packs hold the law as it stands); notes under regulations; anything after the date of the packs; a notice to anyone. The Storting decision behind a change is not joined in yet.
 
+## Reporting forms (issue #117)
+
+`steps/forms.py` adds two tables when the build is given `--forms` and `--form-links`: `form`, one row per reporting form in Brønnøysund's Oppgaveregisteret (the forms state bodies use to collect information from businesses), and `form_link`, one row per legal basis a form states, looked up in the two packs by the resolver the project already has (`core/ontology/lab/run_asserted.py`). On the register as read on 19 December 2026 and the pinned packs: 908 forms from 53 bodies, 2,202 stated bases, 603 sections and 359 documents with at least one form, and 219 forms with a basis that is not in the packs.
+
+Routes: `/v1/sections/{id}/forms` and `/v1/documents/{id}/forms` (the forms that state the section, or the document or a section of it, as legal basis), `/v1/forms`, `/v1/forms/{id}` (a form with every basis it states and where each one landed) and `/v1/forms-not-in-packs`. `/v1/changes` says how many forms rest on each changed document, and then names the register as a source. The page shows forms in a section's and a document's explorer, has a view per form and two lists, and counts forms in "Sist endrede lover og forskrifter".
+
+**The licence is not confirmed.** Brønnøysundregistrene publishes its open data under NLOD, but the terms for this dataset are not confirmed by the publisher. The owner decided on 20 December 2026 to publish the forms so marked. Every input from the register has `licence_verified: false`; a hard check stops a build where it is anything else; every answer about forms carries the caveat; and the page shows "Lisens ikke bekreftet" beside every block of forms and in the footer. The flag changes only when the publisher has confirmed in writing.
+
+No time of fetching goes into the build. The connector writes it into every record, so the checksum of the two register inputs is made of the records without it (`forms.records_sha256`; the manifest says so in `sha256_covers`), and `as_of` is the newest approval of a form the register itself states. An unchanged register fetched another night gives the same build id and the same files: measured on two fetches, 19 and 20 December 2026.
+
+What it is not: services and forms for citizens, or the kommuner's (the register has forms to businesses; Felles datakatalog states a legal basis for 8 of 1,610 services); a reading of a form's name or purpose (nothing is inferred); a span of sections worked out (`§§ 4-1 til 4-3` stays at the law, marked `may_be_a_span`). A basis that is not in the packs is called that and never repealed: it can be a local regulation, an act that has been replaced, or an entry the register has not updated.
+
 ## Reports from readers (issue #131)
 
 Each view of the portal ends with a form. `netlify/functions/feedback.mjs` turns a report into an issue with the label `feedback`. It needs the environment variable `GITHUB_FEEDBACK_TOKEN` on the host: a fine-grained GitHub token for this repository with "Issues: read and write" and nothing else. Without it the page offers a link to GitHub instead. The design, and the rule that a reader's text is never an instruction, are in [docs/design/2026-12-20-feedback-from-the-portal.md](../../docs/design/2026-12-20-feedback-from-the-portal.md).

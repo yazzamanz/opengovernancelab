@@ -217,6 +217,15 @@ async function staticApi(path, params) {
     const build = await file("build.json");
     return envelope({ build_id: build.build.id, tables: build.tables, notes: build.notes }, "section");
   }
+  // Reporting forms and the legal basis each states. Two files hold all of it: the forms, and every stated basis.
+  const formLinks = () => file("form_links.json").catch(() => { throw new Error("Dette bygget har ingen skjemaer"); });
+  if (parts[0] === "forms" && !parts[1]) { const [rows, page] = paged(await file("forms.json").catch(() => { throw new Error("Dette bygget har ingen skjemaer"); }), params); return envelope(rows, "forms_list", page); }
+  if (parts[0] === "forms-not-in-packs") { const [rows, page] = paged((await formLinks()).filter(l => l.target_status === "not_in_current_pack"), params); return envelope(rows, "forms_outside", page); }
+  if (parts[0] === "forms" && parts[1]) {
+    const form = (await file("forms.json")).find(f => f.id === parts[1]);
+    if (!form) throw new Error("Ingen skjema har id " + parts[1] + " i dette bygget");
+    return envelope({ ...form, legal_basis: (await formLinks()).filter(l => l.form_id === form.id) }, "form");
+  }
   if (parts[0] === "changes") {  // documents by when their last change took effect, newest first
     const [rows, page] = paged(await file("changes.json"), params);
     return envelope(rows, "changes", page);
@@ -226,6 +235,7 @@ async function staticApi(path, params) {
   }
   if (parts[0] === "sections") {
     const [doc, section] = await documentOfSection(parts[1]);
+    if (parts[2] === "forms") { const [rows, page] = paged((await formLinks()).filter(l => l.to_id === section.id), params); return envelope(rows, "forms", page); }
     if (parts[2] === "changes") {
       const kept = (doc.section_changes || {})[section.id] || { notes: [], rows: [] };  // each note is in the file once; put its words back on every row
       return envelope(kept.rows.map(r => ({ ...r, note: kept.notes[r.note] })), "section_changes");
@@ -246,6 +256,11 @@ async function staticApi(path, params) {
     }
     const doc = await documentFile(parts[1]);
     if (!parts[2]) return envelope(doc.document, "section");
+    if (parts[2] === "forms") {
+      const on = (await formLinks()).filter(l => l.to_document_id === doc.document.id);
+      const [rows, page] = paged(on, params);
+      return envelope(rows, "forms", { ...page, links: on.length, forms: new Set(on.map(l => l.form_id)).size });
+    }
     if (parts[2] === "changes") return envelope(doc.last_change || [], "document_changes");
     if (parts[2] === "sections") { const [rows, page] = paged(doc.sections.map(s => ({ ...s, text: undefined, document_id: doc.document.id })), params); return envelope(rows, "section", page); }
     if (parts[2] === "referred-by") return staticReferences(doc, doc.referred_by, true, params);

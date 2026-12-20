@@ -141,13 +141,14 @@
   svg.graph a:hover .node, svg.graph a:focus .node { stroke-width: 3; }
   svg.graph a:focus { outline: none; }
   svg.graph a:focus-visible .node { stroke: var(--focus); stroke-width: 4; }
-  .g-hjemmel { stroke: var(--accent); } .g-henviser { stroke: #6b7280; } .g-endrer { stroke: #b3251e; } .g-ut { stroke: #8a6100; } .g-eu { stroke: #0a6b1d; } .g-over { stroke: var(--ink); }
-  @media (prefers-color-scheme: dark) { .g-henviser { stroke: #aab2be; } .g-endrer { stroke: #ff9a92; } .g-ut { stroke: #f2d58a; } .g-eu { stroke: #8fd89b; } }
+  .g-hjemmel { stroke: var(--accent); } .g-henviser { stroke: #6b7280; } .g-endrer { stroke: #b3251e; } .g-ut { stroke: #8a6100; } .g-eu { stroke: #0a6b1d; } .g-over { stroke: var(--ink); } .g-skjema { stroke: #6b3fa0; }
+  @media (prefers-color-scheme: dark) { .g-henviser { stroke: #aab2be; } .g-endrer { stroke: #ff9a92; } .g-ut { stroke: #f2d58a; } .g-eu { stroke: #8fd89b; } .g-skjema { stroke: #c7a6f2; } }
   .legend { list-style:none; display:flex; flex-wrap:wrap; gap: 6px 18px; margin: 6px 8px 6px; padding: 8px 0 0; border-top: 1px solid var(--line); font-size: .88rem; color: var(--soft); }
   .legend li { display:flex; align-items:center; gap: 8px; }
   .swatch { display:inline-block; width: 28px; height: 0; border-top-width: 3px; border-top-style: solid; }
   .swatch.dashed { border-top-style: dashed; } .swatch.dotted { border-top-style: dotted; }
-  .swatch.g-hjemmel { border-color: var(--accent); } .swatch.g-henviser { border-color: #6b7280; } .swatch.g-endrer { border-color: #b3251e; } .swatch.g-ut { border-color: #8a6100; } .swatch.g-eu { border-color: #0a6b1d; } .swatch.g-over { border-color: var(--ink); }
+  .swatch.g-hjemmel { border-color: var(--accent); } .swatch.g-henviser { border-color: #6b7280; } .swatch.g-endrer { border-color: #b3251e; } .swatch.g-ut { border-color: #8a6100; } .swatch.g-eu { border-color: #0a6b1d; } .swatch.g-over { border-color: var(--ink); } .swatch.g-skjema { border-color: #6b3fa0; }
+  .tag.warn { color: var(--warn); background: var(--warnbg); border-color: var(--warnline); }
   .impact { border: 1px solid var(--infoline); background: var(--infobg); border-radius: 8px; padding: 18px 20px; }
   .impact h3 { margin: 4px 0 8px; font-size: 1.25rem; }
   .layers { list-style: none; margin: 12px 0 0; padding: 0; display:grid; gap: 10px; }
@@ -248,7 +249,8 @@ function caveats(body) {
   return el("div", { class: "note", role: "note" }, el("strong", {}, "Les dette først"),
     el("ul", {}, lines.map(c => el("li", body.caveats_nb && body.caveats_nb.length ? {} : { lang: "en" }, c))));
 }
-function foot(body) {
+// The sources of everything on the view: the main answer's, and those of any other answer shown with it (forms).
+function foot(body, ...others) {
   const footer = document.getElementById("foot");
   footer.replaceChildren();
   if (!body) return;
@@ -261,7 +263,8 @@ function foot(body) {
     el("p", {}, el("strong", {}, "Betaversjon. Lovgraf Norge er et privat initiativ og et åpent kildekodeprosjekt, ikke en tjeneste fra en offentlig myndighet.")),
     el("p", {}, "Lovdata endret sist lovene ", (dates.laws || "ukjent").slice(0, 10), " og forskriftene ", (dates.regulations || "ukjent").slice(0, 10),
        ". Lovdata endrer filene hver natt; denne siden følger ikke med før et nytt bygg er lagt ut. Bygg ", el("code", {}, body.build.id), "."),
-    ...body.provenance.map(p => el("p", {}, p.attribution, " Lisens: ", p.licence || "ikke oppgitt", p.licence_verified ? " (bekreftet)." : " (ikke bekreftet).")));
+    ...[...new Set([body, ...others.filter(Boolean)].flatMap(b => b.provenance).map(p => JSON.stringify([p.attribution, p.licence_verified ? (p.licence || "ikke oppgitt") + " (bekreftet)." : (p.licence || "ikke oppgitt").replace(/\s*\(.*\)$/, "") + " (ikke bekreftet av utgiveren)."])))]
+      .map(line => JSON.parse(line)).map(([attribution, licence]) => el("p", {}, attribution, " Lisens: ", licence)));
 }
 function more(body, load) {
   if (!body.page || !body.page.next_after) return null;
@@ -298,9 +301,13 @@ const NOW = [
     text: "Se hvilke lover og forskrifter som sist ble endret, og hvor mye som viser til hver av dem.",
     go: ["changes", "Se listen over sist endrede dokumenter"],
     limits: "Bygger på filene fra Lovdata og følger ikke med før et nytt bygg er lagt ut. Ingen varsles ennå." },
+  { over: "Verdieksempel 5 · lovgraf koblet til tjenester", title: "Hvilke skjemaer hviler på en lov?",
+    text: "Se hvilke rapporteringsskjemaer fra statlige etater som oppgir en paragraf eller en lov som hjemmel, og hvilke som oppgir en hjemmel som ikke er i datagrunnlaget.",
+    go: ["forms", "Se skjemaene og lovhjemlene de oppgir"],
+    limits: "Gjelder skjemaer til næringslivet i Oppgaveregisteret. Lisensen for registerets data er ikke bekreftet av Brønnøysundregistrene." },
 ];
 const LATER = [
-  { title: "Skjemaer og lovhjemler", text: "Hvilke rapporteringsskjemaer hviler på en paragraf, og hvilke viser til en lov som ikke lenger gjelder.", issue: 117, over: "Verdieksempel 5" },
+  { title: "Tjenester for innbyggere, og kommunenes", text: "Koble tjenestene folk og kommuner bruker til lovhjemlene sine. Felles datakatalog oppgir i dag lovhjemmel for 8 av 1 610 tjenester.", issue: 23, over: "Verdieksempel 5" },
   { title: "Stortingsvedtaket bak en endring", text: "Koble hver endring av en paragraf til vedtaket og saken i Stortinget.", issue: 119 },
   { title: "Varsel når en lov endres", text: "Si fra til dem som eier et skjema eller en tjeneste når lovgrunnlaget endres. Listen over sist endrede dokumenter er første steg.", issue: 120, over: "Verdieksempel 5" },
   { title: "Fra høring til vedtak", text: "Følg en lov fra høring og proposisjon til vedtak og votering, på én side.", issue: 121 },
@@ -343,6 +350,7 @@ async function home() {
   about.append(
     el("li", {}, "Kilden er Lovdatas åpne datasett for gjeldende lover og sentrale forskrifter, under Norsk lisens for offentlige data (NLOD 2.0)."),
     el("li", {}, body ? "Lovdata endret sist lovene " + day(dates.laws) + " og forskriftene " + day(dates.regulations) + ". Portalen følger ikke med før et nytt bygg er lagt ut." : "Datoen for lovdataene kunne ikke hentes."),
+    el("li", {}, "Skjemaene er fra Oppgaveregisteret hos Brønnøysundregistrene. Lisensen for de dataene er ikke bekreftet av utgiveren, og de vises med det forbeholdet."),
     el("li", {}, "Bare lover og sentrale forskrifter som gjelder nå, er med. Et dokument som ikke er her, er ikke dermed opphevet."),
     el("li", {}, "Dette er data lest av et program. Det er ikke juridisk rådgivning, og det er ikke en uttalelse om hva som er gjeldende rett."),
     el("li", {}, el("strong", {}, "Dette er en betaversjon. "), "Innholdet kan ha feil og mangler, og sidene endres uten varsel."),
@@ -354,13 +362,17 @@ async function home() {
     const notPlaced = ((body.data.notes || {}).law_graph || {}).references_not_placed;
     const placed = typeof notPlaced === "number" ? rows.reference - notPlaced : null;
     const stat = (label, figure, sub) => el("li", { class: "stat" }, el("div", { class: "label" }, label), el("div", { class: "figure" }, number(figure)), el("div", { class: "sub" }, sub));
-    stats.replaceChildren(
+    stats.replaceChildren(...[
       stat("Lover og forskrifter", rows.document, "gjeldende dokumenter fra Lovdata"),
       stat("Paragrafer", rows.section, "i lover og forskrifter"),
       stat("Henvisninger", rows.reference, placed === null ? "som dokumentene selv oppgir" : number(placed) + " av dem peker på et dokument eller en paragraf i datagrunnlaget"),
-      stat("Lenker til EU-rettsakter", rows.eu_act_mention, "i lover og forskrifter"));
+      stat("Lenker til EU-rettsakter", rows.eu_act_mention, "i lover og forskrifter"),
+      rows.form ? stat("Skjemaer", rows.form, number(rows.form_link) + " oppgitte lovhjemler · lisens ikke bekreftet") : null].filter(Boolean));
   }
-  foot(body);
+  // The front page shows a figure from the register, so its footer names the register and its licence too.
+  let register = null;
+  if (body && body.data.tables.some(t => t.table === "form")) { try { register = await api("/forms", { limit: 1 }); } catch (error) { register = null; } }
+  foot(body, register);
   return body;
 }
 
@@ -412,6 +424,74 @@ function referenceBlock(title, path, incoming, totals) {
   return [el("h3", { id: "liste-alle", tabindex: "-1" }, title + " (" + total + ")"), total ? chips : el("p", { class: "soft" }, "Ingen i datagrunnlaget."), holder];
 }
 
+// ---- reporting forms (Brønnøysund's Oppgaveregisteret) ---------------------------------------------------------
+// A build may be without forms; then these give nothing and the views leave the forms out.
+const licenceNotConfirmed = () => el("span", { class: "tag warn" }, "Lisens ikke bekreftet");
+async function formsOn(path) { try { return await all(path); } catch (error) { return null; } }
+const formNode = l => ({ label: l.form_number || short(l.form_title, 22), sub: short(l.form_title, 28), hash: "form/" + enc(l.form_id), link: l });
+const formsWords = links => { const forms = new Set(links.map(l => l.form_id)), bodies = new Set(links.map(l => l.owner_name));
+  return number(forms.size) + (forms.size === 1 ? " skjema fra " : " skjemaer fra ") + number(bodies.size) + (bodies.size === 1 ? " etat" : " etater"); };
+function formsList(id, heading, links, body) {
+  const byForm = new Map();
+  for (const l of links) if (!byForm.has(l.form_id)) byForm.set(l.form_id, l);
+  return el("section", { class: "group", id, tabindex: "-1", "aria-label": heading },
+    el("h3", {}, heading + " (" + number(byForm.size) + ") ", licenceNotConfirmed()),
+    el("p", { class: "soft" }, "Rapporteringsskjemaer i Oppgaveregisteret hos Brønnøysundregistrene som selv oppgir dette som lovhjemmel. Skjemaer og tjenester for innbyggere, og kommunenes, er ikke med."),
+    el("ul", { class: "list" }, [...byForm.values()].map(l => el("li", {}, l.form_number ? el("span", { class: "tag" }, l.form_number) : null, link("form/" + enc(l.form_id), l.form_title),
+      el("div", { class: "soft" }, l.owner_name || "", l.units_stated ? " · gjelder " + number(l.units_stated) + " enheter ifølge registeret" : "", l.reference_as_written ? " · oppgir: " + l.reference_as_written : "")))), body ? caveats(body) : null);
+}
+function basisItem(l) {
+  const target = l.to_id
+    ? link(l.to_kind === "section" ? "section/" + enc(l.to_id) : "document/" + enc(l.to_id), (l.to_kind === "section" && l.section_number ? "§ " + l.section_number + " " : "") + docName(l.to_document_title, l.to_document_short_title))
+    : el("span", {}, l.title_as_written || l.to_document_id || "ukjent");
+  const status = l.target_status === "current" ? null
+    : l.target_status === "not_in_current_pack" ? el("span", { class: "tag warn" }, "ikke i datagrunnlaget") : el("span", { class: "tag warn" }, "hjemmelen kunne ikke leses");
+  return el("li", {}, status, target, l.to_id && l.to_kind !== "section" && l.section_number ? el("span", { class: "soft" }, " (oppgir § " + l.section_number + ", som ikke er plassert på en paragraf)") : null,
+    el("div", { class: "soft" }, "Registeret skriver: ", [l.title_as_written, l.reference_as_written].filter(Boolean).join(", ") || "ingenting", l.may_be_a_span ? " · kan være et spenn av paragrafer, som ikke er regnet ut" : "",
+      !l.to_id && l.target_url ? [" · ", el("a", { href: l.target_url, rel: "noopener" }, "åpne adressen hos Lovdata")] : null));
+}
+async function formView(id) {
+  const body = await api("/forms/" + enc(id));
+  const f = body.data, inside = f.legal_basis.filter(l => l.to_id), outside = f.legal_basis.filter(l => !l.to_id);
+  visit(short(f.number || f.title, 26));
+  const picture = focusGraph({ label: f.number || short(f.title, 24), sub: "Skjema" }, [
+    { key: "skjemahjemmel", nodes: inside.map(l => ({ label: l.to_kind === "section" ? "§ " + l.section_number : short(docName(l.to_document_title, l.to_document_short_title), 24),
+      sub: l.to_kind === "section" ? docName(l.to_document_title, l.to_document_short_title) : (KIND[l.to_kind] || ""), hash: l.to_kind === "section" ? "section/" + enc(l.to_id) : "document/" + enc(l.to_id) })), max: 8 }]);
+  show(trailBar(), el("p", {}, el("span", { class: "tag strong" }, "Skjema"), f.number ? el("span", { class: "tag" }, f.number) : null, licenceNotConfirmed()),
+    el("h1", { class: "small" }, f.title),
+    el("p", { class: "soft" }, f.owner_name || "", f.units_stated ? " · gjelder " + number(f.units_stated) + " enheter ifølge registeret" : ""),
+    f.purpose ? el("p", {}, f.purpose) : null,
+    f.web_address ? el("p", {}, el("a", { href: f.web_address, rel: "noopener" }, "Skjemaets side hos etaten")) : null,
+    inside.length ? [el("p", { class: "overline" }, "Utforsker"), el("h2", { class: "small" }, "Skjemaet og lovhjemlene det oppgir"), picture] : null,
+    el("h3", { id: "liste-skjemahjemmel", tabindex: "-1" }, "Lovhjemler skjemaet oppgir (" + number(f.legal_bases) + ")"),
+    el("ul", { class: "list" }, f.legal_basis.map(basisItem)),
+    outside.length ? el("p", { class: "soft" }, number(outside.length) + " av hjemlene er ikke i datagrunnlaget. Det betyr ikke at loven eller forskriften er opphevet.") : null,
+    caveats(body));
+  foot(body);
+}
+async function formsView(outside) {
+  const list = el("ul", { class: "list" }), wrap = el("div", {}, list);
+  const load = async (after, button) => {
+    const body = await api(outside ? "/forms-not-in-packs" : "/forms", { limit: 100, after });
+    list.append(...body.data.map(r => outside
+      ? el("li", {}, r.form_number ? el("span", { class: "tag" }, r.form_number) : null, link("form/" + enc(r.form_id), r.form_title),
+          el("div", { class: "soft" }, (r.owner_name || "") + " · oppgir: " + [r.title_as_written, r.reference_as_written].filter(Boolean).join(", ")))
+      : el("li", {}, r.number ? el("span", { class: "tag" }, r.number) : null, link("form/" + enc(r.id), r.title),
+          el("div", { class: "soft" }, (r.owner_name || "") + " · " + number(r.legal_bases) + " oppgitte hjemler, " + number(r.legal_bases_in_the_packs) + " i datagrunnlaget"))));
+    if (button) button.remove();
+    const next = more(body, load); if (next) wrap.append(next);
+    return body;
+  };
+  const body = await load(null, null);
+  visit(outside ? "Hjemler utenfor datagrunnlaget" : "Skjemaer");
+  show(trailBar(), el("p", { class: "overline" }, "Verdieksempel 5 · lovgraf koblet til tjenester"), el("h1", { class: "small" }, outside ? "Skjemaer som oppgir en hjemmel som ikke er i datagrunnlaget" : "Rapporteringsskjemaer og lovhjemlene de oppgir", " ", licenceNotConfirmed()),
+    el("p", { class: "lead" }, outside ? "Hver linje er en lovhjemmel et skjema oppgir, der loven eller forskriften ikke finnes blant gjeldende lover og sentrale forskrifter hos Lovdata. Det kan være en lokal forskrift, en lov som er avløst, eller en opplysning i registeret som ikke er oppdatert."
+      : "Skjemaene statlige etater bruker for å hente inn opplysninger fra næringslivet, slik de står i Oppgaveregisteret, med lovhjemlene hvert skjema selv oppgir."),
+    el("p", {}, outside ? link("forms", "Se alle skjemaene") : link("forms-outside", "Se hjemlene som ikke er i datagrunnlaget")),
+    wrap, caveats(body));
+  foot(body);
+}
+
 // ---- the explorer: a section at the centre of what it is connected to ----------------------------------------
 // The reader's path through the graph, so that every step can be taken back. Kept in memory for the visit only.
 const trail = [];
@@ -440,6 +520,8 @@ const KINDS_OF_LINK = {
   gjennomforer: { label: "Sier selv at det gjennomfører", line: "solid", cls: "g-eu" },
   nevner: { label: "Nevner rettsakten", line: "dashed", cls: "g-henviser" },
   sistendret: { label: "Sist endret ved", line: "dotted", cls: "g-endrer" },
+  skjema: { label: "Skjemaer som oppgir dette som hjemmel", line: "solid", cls: "g-skjema" },
+  skjemahjemmel: { label: "Lovhjemler skjemaet oppgir", line: "solid", cls: "g-skjema" },
 };
 // One picture of a node and what is nearest to it. Every node is a link; the same content stands as lists below it,
 // so nothing is only in the picture.
@@ -484,6 +566,7 @@ function focusGraph(centre, groups) {
 async function section(id) {
   const [body, incoming, outgoing, acts, history] = await Promise.all([api("/sections/" + enc(id)), all("/sections/" + enc(id) + "/referred-by"), all("/sections/" + enc(id) + "/refers-to"),
                                                               api("/sections/" + enc(id) + "/eu-acts"), api("/sections/" + enc(id) + "/changes")]);
+  const onSection = await formsOn("/sections/" + enc(id) + "/forms");
   const s = body.data, d = s.document;
   const name = sectionName(s.number), law = docName(d.title, d.short_title);
   const title = (s.number.startsWith("art-") ? "Artikkel " + s.number.slice(4) : "§ " + s.number) + (s.title && !s.title.startsWith("§") ? " " + s.title : "");
@@ -491,6 +574,7 @@ async function section(id) {
   const fromNode = r => ({ label: r.from_section_id ? sectionName(r.from_section_number) : docName(r.from_document_title, r.from_document_short_title),
                            sub: r.from_section_id ? docName(r.from_document_title, r.from_document_short_title) : (KIND[(r.from_document_id || "").split(":")[0]] || ""), hash: r.from_section_id ? "section/" + enc(r.from_section_id) : "document/" + enc(r.from_document_id), doc: r.from_document_id, row: r });
   const unique = nodes => { const seen = new Set(); return nodes.filter(n => !seen.has(n.hash) && seen.add(n.hash)); };
+  const skjema = onSection ? unique(onSection.data.map(formNode)) : [];
   const hjemmel = unique(incoming.data.filter(r => r.type === "HJEMLER").map(fromNode));
   const henviser = unique(incoming.data.filter(r => r.type === "HENVISER_TIL").map(fromNode));
   // What has changed the section: the acts Lovdata's note under it names, newest first. An act that is itself in the
@@ -507,7 +591,7 @@ async function section(id) {
   const groups = [
     { key: "over", nodes: [{ label: law, sub: KIND[d.kind] || d.kind, hash: "document/" + enc(d.id) }], max: 1 },
     { key: "hjemmel", nodes: hjemmel, max: 4 }, { key: "henviser", nodes: henviser, max: 4 }, { key: "endrer", nodes: endrer, max: 2 },
-    { key: "ut", nodes: ut, max: 3 }, { key: "eu", nodes: eu, max: 3 },
+    { key: "ut", nodes: ut, max: 3 }, { key: "eu", nodes: eu, max: 3 }, { key: "skjema", nodes: skjema, max: 3 },
   ];
   // --- what is touched if this provision is changed: counted outward from the section, one layer at a time ---
   const regs = [...new Set(hjemmel.map(n => n.doc))];
@@ -521,9 +605,10 @@ async function section(id) {
     el("ol", { class: "layers" },
       el("li", {}, el("span", { class: "figure" }, number(hjemmel.length)), el("span", {}, el("strong", {}, "Ledd 1: gitt med hjemmel her. "), "Forskrifter og bestemmelser, i " + number(regs.length) + (regs.length === 1 ? " dokument" : " dokumenter") + ", som har denne paragrafen som hjemmel.")),
       el("li", {}, el("span", { class: "figure" }, number(henviser.length)), el("span", {}, el("strong", {}, "Ledd 1: viser hit. "), "Bestemmelser i " + number(refDocs.length) + (refDocs.length === 1 ? " dokument" : " dokumenter") + " viser til paragrafen" + (ownRefs ? ", " + number(ownRefs) + " av dem i samme lov." : "."))),
-      el("li", {}, el("span", { class: "figure" }, number(eu.length)), el("span", {}, el("strong", {}, "EU-rettsakter. "), "Rettsakter det lenkes til fra selve paragrafen."))),
+      el("li", {}, el("span", { class: "figure" }, number(eu.length)), el("span", {}, el("strong", {}, "EU-rettsakter. "), "Rettsakter det lenkes til fra selve paragrafen.")),
+      onSection ? el("li", {}, el("span", { class: "figure" }, number(skjema.length)), el("span", {}, el("strong", {}, "Skjemaer. "), skjema.length ? formsWords(onSection.data) + " oppgir paragrafen som lovhjemmel. " : "Ingen rapporteringsskjemaer i Oppgaveregisteret oppgir paragrafen som lovhjemmel. ", licenceNotConfirmed())) : null),
     el("h4", {}, "Ledd 2: det som viser til forskriftene under paragrafen"), layer3,
-    el("p", { class: "limits" }, "Ikke med i tellingen: rundskriv, rettsavgjørelser, forarbeider, tjenester og skjemaer. Hvem som bruker tjenestene under bestemmelsen, og hva de koster, er ikke koblet inn ennå."));
+    el("p", { class: "limits" }, "Ikke med i tellingen: rundskriv, rettsavgjørelser, forarbeider, og tjenester og skjemaer for innbyggere og i kommunene. Hvem som bruker tjenestene under bestemmelsen, og hva de koster, er ikke koblet inn ennå."));
   const list = (key, nodes, empty) => el("section", { class: "group", id: "liste-" + key, tabindex: "-1", "aria-label": KINDS_OF_LINK[key].label },
     el("h3", {}, KINDS_OF_LINK[key].label + " (" + number(nodes.length) + ")"),
     nodes.length ? el("ul", { class: "list" }, nodes.map(n => el("li", {}, n.hash ? link(n.hash, n.label + (n.sub && n.sub.length > 12 ? " " + n.sub : "")) : n.label, n.sub && n.sub.length <= 12 ? el("span", { class: "tag", style: "margin-left:8px" }, n.sub) : null,
@@ -549,9 +634,10 @@ async function section(id) {
     list("ut", ut, "Ingen som er plassert på et dokument i datagrunnlaget."),
     notPlaced.length ? el("p", { class: "soft" }, number(notPlaced.length) + " henvisninger fra paragrafen er ikke plassert på et dokument i datagrunnlaget, for eksempel til avtaler og dokumenter utenfor de to datasettene.") : null,
     eu.length ? list("eu", eu, "") : null,
+    skjema.length ? formsList("liste-skjema", "Skjemaer som oppgir paragrafen som hjemmel", onSection.data, onSection) : null,
     incoming.cut || outgoing.cut ? el("p", { class: "soft" }, "Listene er kuttet ved 1000 rader.") : null,
     caveats(incoming));
-  foot(body);
+  foot(body, onSection);
   // Layer 2, fetched after the view is shown: how much refers in turn to each regulation issued under the section.
   if (regs.length) {
     const BOUND = 40;
@@ -560,10 +646,10 @@ async function section(id) {
     // itself are left out: they say nothing about how far a change reaches.
     const known = briefs.filter(Boolean).sort((x, y) => y.referred_by_others - x.referred_by_others);
     const total = known.reduce((n, b) => n + b.referred_by_others, 0);
-    layer3.replaceChildren(
+    layer3.replaceChildren(...[
       el("p", {}, el("span", { class: "figure inline" }, number(total)), " henvisninger og hjemler fra andre dokumenter lander i sin tur på " + (regs.length > BOUND ? "de " + BOUND + " første av " : "") + "disse " + number(regs.length) + " dokumentene eller på paragrafer i dem."),
       known.filter(b => b.referred_by_others).length ? el("ul", { class: "list" }, known.filter(b => b.referred_by_others).slice(0, 5).map(b => el("li", {}, link("document/" + enc(b.id), docName(b.title, b.short_title)), el("span", { class: "tag", style: "margin-left:8px" }, number(b.referred_by_others) + " fra andre dokumenter")))) : null,
-      el("p", { class: "soft" }, "Tallet teller alt som viser til dokumentet eller en paragraf i det fra et annet dokument, ikke bare det som har med denne paragrafen å gjøre. Dokumentets henvisninger til seg selv er ikke med."));
+      el("p", { class: "soft" }, "Tallet teller alt som viser til dokumentet eller en paragraf i det fra et annet dokument, ikke bare det som har med denne paragrafen å gjøre. Dokumentets henvisninger til seg selv er ikke med.")].filter(Boolean));
   }
 }
 
@@ -602,11 +688,15 @@ async function documentView(id) {
   const most = allSections.data.filter(x => x.referred_by > 0).sort((x, y) => y.referred_by - x.referred_by)
     .map(x => ({ label: sectionName(x.number), sub: number(x.referred_by) + " viser hit", hash: "section/" + enc(x.id) }));
   const euNodes = [...carried, ...named].map(a => ({ label: a.act.toUpperCase(), sub: a.carries_out ? "sier selv: gjennomfører" : "nevnt", hash: "eu-act/" + enc(a.act) }));
+  const onDocument = await formsOn("/documents/" + enc(id) + "/forms");
+  const seenForms = new Set();
+  const skjema = onDocument ? onDocument.data.map(formNode).filter(n => !seenForms.has(n.hash) && seenForms.add(n.hash)) : [];
   const picture = focusGraph({ label: short(docName(d.title, d.short_title), 26), sub: KIND[d.kind] || d.kind }, [
     { key: "paragraf", nodes: most, max: 4 }, { key: "hjemmel", nodes: byDocument("HJEMLER"), max: 3 }, { key: "henviser", nodes: byDocument("HENVISER_TIL"), max: 3 },
     { key: "eu", nodes: euNodes, max: 3 }, { key: "sistendret", nodes: lastChange.map(c => ({ label: actWords(c.act_href), sub: c.in_force ? "i kraft " + day(c.in_force) : null, hash: null })), max: 1 },
+    { key: "skjema", nodes: skjema, max: 3 },
   ]);
-  const hasPicture = most.length || into.data.length || euNodes.length || lastChange.length;
+  const hasPicture = most.length || into.data.length || euNodes.length || lastChange.length || skjema.length;
   const actItem = a => el("li", {}, link("eu-act/" + enc(a.act), a.act.toUpperCase()), " ", el("span", { class: "soft" }, a.mentions + (a.mentions === 1 ? " lenke" : " lenker")));
   const inBlock = referenceBlock("Hva viser til dokumentet eller en av paragrafene", "/documents/" + enc(id) + "/referred-by", true, incoming.page.total_by_type);
   show(trailBar(),
@@ -622,8 +712,9 @@ async function documentView(id) {
     acts.data.length ? [el("h3", { id: "liste-eu", tabindex: "-1" }, "EU-rettsakter dokumentet lenker til (" + acts.data.length + (acts.page.next_after ? "+" : "") + ")"),
       carried.length ? [el("p", {}, el("span", { class: "tag strong" }, "Dokumentet sier selv at det gjennomfører"), " (EØS-henvisning i hodet, eller «gjelder som forskrift/lov»)"), el("ul", {}, carried.map(actItem))] : null,
       named.length ? [el("p", {}, el("span", { class: "tag" }, "Nevnt"), " (også endringsrettsakter)"), el("ul", {}, named.map(actItem))] : null, caveats(acts)] : null,
+    skjema.length ? formsList("liste-skjema", "Skjemaer som oppgir dokumentet eller en paragraf i det som hjemmel", onDocument.data, onDocument) : null,
     ...inBlock, caveats(incoming));
-  foot(body);
+  foot(body, onDocument);
 }
 
 async function euAct(act) {
@@ -665,7 +756,8 @@ function changeItem(r) {
   return el("li", {}, el("span", { class: "tag" }, day(r.in_force)), el("span", { class: "tag" }, KIND[r.kind] || r.kind), link("document/" + enc(r.document_id), docName(r.title, r.short_title)),
     el("div", { class: "soft" }, "Endret ved " + actWords(r.act_href) + ". ",
       r.sections_naming_the_act ? number(r.sections_naming_the_act) + (r.sections_naming_the_act === 1 ? " paragraf nevner" : " paragrafer nevner") + " endringen i sin note. " : "",
-      r.referred_by_others ? number(r.referred_by_others) + " henvisninger og hjemler fra andre dokumenter lander på dokumentet eller paragrafer i det." : "Ingen andre dokumenter viser til det i datagrunnlaget."));
+      r.referred_by_others ? number(r.referred_by_others) + " henvisninger og hjemler fra andre dokumenter lander på dokumentet eller paragrafer i det." : "Ingen andre dokumenter viser til det i datagrunnlaget.",
+      r.forms ? [" ", el("strong", {}, number(r.forms) + (r.forms === 1 ? " skjema" : " skjemaer") + " i Oppgaveregisteret oppgir det som lovhjemmel.")] : null));
 }
 async function changesView() {
   const list = el("ul", { class: "list" }), wrap = el("div", {}, list);
@@ -692,7 +784,7 @@ function route() {
   if (ANCHORS.includes(name)) { home().then(() => { const target = document.getElementById(name); if (target) target.scrollIntoView(); }).catch(fail); return; }
   show(el("p", { class: "soft" }, "Henter …"));
   const go = name === "search" ? search(args[0], args.slice(1).join("/")) : name === "section" ? section(args.join("/")) : name === "document" ? documentView(args.join("/"))
-    : name === "eu-act" ? euAct(args.join("/")) : name === "changes" ? changesView() : home();
+    : name === "eu-act" ? euAct(args.join("/")) : name === "changes" ? changesView() : name === "form" ? formView(args.join("/")) : name === "forms" ? formsView(false) : name === "forms-outside" ? formsView(true) : home();
   go.then(() => { if (name) view.focus({ preventScroll: true }); }).catch(fail);  // after a change of view, the keyboard and a screen reader start at its top
   window.scrollTo(0, 0);
 }
