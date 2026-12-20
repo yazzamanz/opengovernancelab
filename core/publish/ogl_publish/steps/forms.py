@@ -19,7 +19,9 @@ The register names bodies and forms. No field that could name a person is read.
 
 from __future__ import annotations
 
+import hashlib
 import json
+import re
 from collections import Counter
 from collections.abc import Mapping
 from pathlib import Path
@@ -73,14 +75,43 @@ def _lines(path: str) -> list[dict[str, Any]]:
     return [json.loads(line) for line in Path(path).read_text("utf-8").splitlines() if line.strip()]
 
 
+COVERS = "the records, in the file's order, without the time each was fetched"
+
+
+def records_sha256(path: str | Path) -> str:
+    """A checksum of what the register says, not of when it was read.
+
+    The connector writes the time of fetching into every record. With that time in the checksum, a night when the
+    register changed nothing would still give a new build id and new files. The time is left out here, and only here.
+    """
+    digest = hashlib.sha256()
+    for record in _lines(str(path)):
+        if isinstance(record.get("provenance"), dict):
+            record = dict(record, provenance={k: v for k, v in record["provenance"].items() if k != "retrieved_at"})
+        digest.update(json.dumps(record, sort_keys=True, ensure_ascii=False).encode("utf-8") + b"\n")
+    return digest.hexdigest()
+
+
+def _newest_approval(forms: list[dict[str, Any]]) -> str | None:
+    """The newest time a form was approved, as the register writes it (``23.01.2025 09:22:19``), as a date."""
+    days = []
+    for form in forms:
+        found = re.match(r"(\d{2})\.(\d{2})\.(\d{4})\b", str(form.get("approved_as_written") or ""))
+        if found:
+            days.append(f"{found.group(3)}-{found.group(2)}-{found.group(1)}")
+    return max(days) if days else None
+
+
 def run(build: Build, options: Mapping[str, Any]) -> None:
     forms, links = _lines(build.input("forms").path), _lines(build.input("form_links").path)
     documents = {r["id"] for r in build.rows("document")}
     sections = {r["id"] for r in build.rows("section")}
-    when = sorted({f["provenance"]["retrieved_at"] for f in forms if f.get("provenance", {}).get("retrieved_at")})
-    if when:
-        for name in INPUTS:  # when the register was read is in the register's own records, not typed
-            build.state(name, retrieved_at=when[-1])
+    # No time of fetching goes into the build (it would make every night a new build). What the build says about how
+    # fresh the register is comes from the register's own records: the newest approval of a form.
+    newest = _newest_approval(forms)
+    if newest:
+        for name in INPUTS:
+            build.state(name, as_of=newest)
 
     rows: list[dict[str, Any]] = []
     for link in links:

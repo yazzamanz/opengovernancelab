@@ -369,7 +369,10 @@ async function home() {
       stat("Lenker til EU-rettsakter", rows.eu_act_mention, "i lover og forskrifter"),
       rows.form ? stat("Skjemaer", rows.form, number(rows.form_link) + " oppgitte lovhjemler · lisens ikke bekreftet") : null].filter(Boolean));
   }
-  foot(body);
+  // The front page shows a figure from the register, so its footer names the register and its licence too.
+  let register = null;
+  if (body && body.data.tables.some(t => t.table === "form")) { try { register = await api("/forms", { limit: 1 }); } catch (error) { register = null; } }
+  foot(body, register);
   return body;
 }
 

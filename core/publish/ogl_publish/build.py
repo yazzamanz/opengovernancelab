@@ -39,6 +39,11 @@ class Input:
     attribution: str
     as_of: str | None = None  # when the source last changed the data, where it says so
     retrieved_at: str | None = None
+    # A checksum the caller made of what the file says, for a file that also holds when it was fetched: the same
+    # content fetched another night then gives the same build. sha256_covers says in words what it was made of.
+    # With neither, the checksum is of the file's bytes.
+    content_sha256: str | None = None
+    sha256_covers: str | None = None
 
 
 def code_sha256() -> str:
@@ -61,7 +66,7 @@ def sha256_of(path: Path) -> str:
 class Build:
     def __init__(self, inputs: Iterable[Input]) -> None:
         self.inputs = list(inputs)
-        self.input_sha256 = {i.name: sha256_of(Path(i.path)) for i in self.inputs}
+        self.input_sha256 = {i.name: i.content_sha256 or sha256_of(Path(i.path)) for i in self.inputs}
         self.tables: dict[str, Table] = {}
         self._rows: dict[str, list[Mapping[str, Any]]] = {}
         self.checks: list[dict[str, Any]] = []
@@ -101,7 +106,8 @@ class Build:
         written = [write_table(table, self._rows[name], scratch / "tables") for name, table in sorted(self.tables.items())]
         # The id covers everything an answer from this build can say: the bytes that went in, what the build states
         # about each input (licence, whether it is verified, dates, attribution), the tables, and the code.
-        stated = [dict(asdict(i), path=Path(i.path).name, sha256=self.input_sha256[i.name]) for i in self.inputs]
+        stated = [dict({k: v for k, v in asdict(i).items() if k != "content_sha256"}, path=Path(i.path).name, sha256=self.input_sha256[i.name])
+                  for i in self.inputs]
         code = code_sha256()
         identity = json.dumps({"code": code, "inputs": stated, "tables": {w["table"]: w["sha256"] for w in written},
                                "checks": self.checks, "notes": self.notes}, sort_keys=True, ensure_ascii=False)

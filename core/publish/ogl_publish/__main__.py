@@ -33,7 +33,7 @@ def _build(args: argparse.Namespace) -> int:
         # Brønnøysundregistrene publishes its open data under NLOD; the terms for this API are not confirmed by the publisher.
         for name, path in (("forms", args.forms), ("form_links", args.form_links)):
             inputs.append(Input(name=name, path=str(path), source="brreg-oppgaveregisteret", licence="NLOD-2.0 (not confirmed by the publisher)",
-                                licence_verified=False, attribution=BRREG))
+                                licence_verified=False, attribution=BRREG, content_sha256=forms.records_sha256(path), sha256_covers=forms.COVERS))
     build = Build(inputs)
     for step in steps:
         step(build, vars(args))

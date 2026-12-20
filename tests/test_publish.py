@@ -688,6 +688,31 @@ def test_the_list_of_last_changes_names_the_register_when_it_counts_forms(api: A
     assert FORMS_LICENCE in body["caveats"]
 
 
+def test_the_time_the_register_was_fetched_is_not_in_the_build(tmp_path: Path):
+    """An unchanged register fetched another night gives the same checksum; a changed form gives another (QA on PR 136)."""
+    def write(name: str, when: str, title: str = "Melding om prøving") -> Path:
+        path = tmp_path / name
+        path.write_text("".join(json.dumps(dict(f, title=title if f["id"] == FORM else f["title"], provenance={"retrieved_at": when, "source": "oppgaveregisteret"}))
+                                + "\n" for f in FORMS), "utf-8")
+        return path
+
+    one, next_night = write("one.jsonl", "2026-12-19T17:50:07Z"), write("two.jsonl", "2026-12-20T14:20:03Z")
+    assert one.read_bytes() != next_night.read_bytes()
+    assert forms.records_sha256(one) == forms.records_sha256(next_night)
+    assert forms.records_sha256(one) != forms.records_sha256(write("three.jsonl", "2026-12-19T17:50:07Z", title="Melding om noe annet"))
+    build = Build([Input(name="forms", path=str(one), source="brreg-oppgaveregisteret", licence=None, licence_verified=False, attribution="x",
+                         content_sha256=forms.records_sha256(one), sha256_covers=forms.COVERS)])
+    assert build.input_sha256["forms"] == forms.records_sha256(one)
+    stated = json.loads((make_build(tmp_path / "whole").write(tmp_path / "builds") / "build.json").read_text("utf-8"))["inputs"]
+    register = [i for i in stated if i["name"] in forms.INPUTS]
+    assert register and all(i["retrieved_at"] is None and "content_sha256" not in i for i in register)
+
+
+def test_the_registers_date_is_the_newest_approval_it_states():
+    assert forms._newest_approval([{"approved_as_written": "23.01.2025 09:22:19"}, {"approved_as_written": "07.12.2026 15:07:20"}, {"approved_as_written": None}, {}]) == "2026-12-07"
+    assert forms._newest_approval([{"approved_as_written": "not a date"}]) is None
+
+
 def test_the_licence_mark_cannot_be_lifted_by_the_build(tmp_path: Path):
     build = make_build(tmp_path)
     assert next(c for c in build.checks if "licence is marked as not confirmed" in c["check"])["passed"]
