@@ -250,6 +250,21 @@ async function staticApi(path, params) {
     const [rows, page] = paged(all, params);
     return envelope(rows, "screening", { ...page, by });
   }
+  if (parts[0] === "service-areas") {  // service areas the project has linked to sections, with users and cost
+    const all = await file("service_areas.json");
+    if (!parts[1]) return envelope(all.areas, "service_areas");
+    const area = all.areas.find(a => a.id === parts[1]);
+    if (parts[2] === "kommuner") {
+      const lines = area ? area.cost_lines.map(l => l.id) : [];
+      if (!lines.length) throw new Error("Ingen tjenesteområde med tall har id " + parts[1] + " i dette bygget");
+      const line = params.line || lines[0];
+      if (!lines.includes(line)) throw new Error("line må være en av " + lines.join(", "));
+      const [rows, page] = paged(all.kommuner[line] || [], params);
+      return envelope(rows, "service_area_kommuner", { ...page, line, lines });
+    }
+    if (!area) throw new Error("Ingen tjenesteområde har id " + parts[1] + " i dette bygget");
+    return envelope(area, "service_area");
+  }
   if (parts[0] === "law-decisions") {  // law decisions from proposal to vote, for the sessions read from Stortinget
     const all = await file("law_decisions.json");
     if (parts[1]) {
@@ -258,12 +273,11 @@ async function staticApi(path, params) {
       return envelope({ ...found, sessions_read: all.sessions_read }, "law_decision");
     }
     // one row per decision and case, as the API gives them: the decision, the case, and the act Lovtidend names for the decision
-    const rows = all.decisions.flatMap(d => d.cases.map(c => {
-      const act = d.acts.find(a => a.named.some(n => n.id === d.law_decision_id)) || null;
+    const rows = all.decisions.flatMap(d => d.cases.flatMap(c => (d.acts.length ? d.acts : [null]).map(act => {  // a decision that became two laws: a row per act
       return { law_decision_id: d.law_decision_id, session: d.session, law_decision_url: d.law_decision_url, named_in: c.named_in, case_id: c.id, case_title: c.title,
                last_event: c.last_event, votes: c.votes, finished: c.finished, act_id: act ? act.act_id : null, act_title: act ? act.title : null,
                act_short_title: act ? act.short_title : null, act_in_build: act ? act.in_build : null };
-    }));
+    })));
     const [shown, page] = paged(rows, params);
     return envelope(shown, "law_decisions", { ...page, sessions_read: all.sessions_read, law_decisions: all.decisions.length });
   }
@@ -278,6 +292,7 @@ async function staticApi(path, params) {
     const [doc, section] = await documentOfSection(parts[1]);
     if (parts[2] === "forms") { const [rows, page] = paged((await formLinks()).filter(l => l.to_id === section.id), params); return envelope(rows, "forms", page); }
     if (parts[2] === "duties") return envelope((await duties()).filter(r => r.section_id === section.id), "document_duties");
+    if (parts[2] === "service-areas") return envelope((await file("service_areas.json")).areas.filter(a => a.links.some(l => l.section_id === section.id)), "service_area");
     if (parts[2] === "changes") {
       const kept = (doc.section_changes || {})[section.id] || { notes: [], rows: [] };  // each note is in the file once; put its words back on every row
       return envelope(kept.rows.map(r => ({ ...r, note: kept.notes[r.note], ...(doc.origins ? { origin: doc.origins[r.act_id] || null } : {}) })), "section_changes");

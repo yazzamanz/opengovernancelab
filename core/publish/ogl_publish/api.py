@@ -390,7 +390,7 @@ LAW_CASES_ARE = ("A case is what Stortinget's data service gives for it: its doc
 LAW_DECISION_ROW = ('SELECT n.law_decision_id, n.session, n.law_decision_url, n.named_in, n.case_id, c.title AS case_title, c.last_event, c.votes, c.finished, '
                     'n.act_id, o.title AS act_title, o.short_title AS act_short_title, o.in_build AS act_in_build '
                     'FROM "storting_case_decision" AS n JOIN "storting_case" AS c ON c.id = n.case_id LEFT JOIN "act_origin" AS o ON o.act_id = n.act_id')
-LAW_DECISION_ORDER = " ORDER BY n.law_decision_id DESC, n.case_id"
+LAW_DECISION_ORDER = " ORDER BY n.law_decision_id DESC, n.case_id, n.ordinal"
 
 
 def _sessions_read(db: sqlite3.Connection) -> list[str]:
@@ -405,7 +405,8 @@ def _law_decision_row(row: dict[str, Any]) -> dict[str, Any]:
 
 def law_decision_of(db: sqlite3.Connection, key: str) -> dict[str, Any] | None:
     """One law decision whole: the acts Lovtidend names for it and the cases Stortinget names it in, each with documents, events and votes."""
-    rows = [dict(r) for r in db.execute('SELECT * FROM "storting_case_decision" WHERE law_decision_id = ? ORDER BY case_id', (key,))]
+    # a decision that became two laws has a row per act; the cases are taken once each
+    rows = [dict(r) for r in db.execute('SELECT * FROM "storting_case_decision" WHERE law_decision_id = ? AND ordinal = 1 ORDER BY case_id', (key,))]
     if not rows:
         return None
     cases = []
@@ -484,6 +485,84 @@ def document_changes(request: Request) -> Answer:
     return Answer(rows, ("document_change",) + (_origin_tables(request) if has else ()), statements=ASSERTED, caveats=(CHANGES_ARE,) + ((ORIGIN_IS,) if has else ()))
 
 
+SERVICE_AREAS_ARE = ("A service area is a group of services a kommune provides, such as barnehage or barnevern. The link from a section of a law to a "
+                     "service area is written by this project: the section that sets up the service, and the age group it is for. No person who "
+                     "knows the field has gone through the links; each is a draft for a person to judge. A service area rests on many provisions, "
+                     "and only the one the project has written down is linked.")
+SERVICE_FIGURES = ("The figures are for the whole service area, not for the section: nothing here says what one provision costs. They are the kommuner's "
+                   "accounts for the latest year in SSB's KOSTRA (the kommune with its enterprises), not budgets, and the users SSB counts. A national "
+                   "figure is the sum of the kommuner that have a figure; SSB withholds small counts for single kommuner, so the sum can be lower "
+                   "than SSB's own figure for the country, and each sum says how many kommuner are in it. Kroner per user is worked out over the "
+                   "kommuner that have both. What the state spends, what households pay outside the kommune's accounts, and the fylkeskommuner are "
+                   "not here. A kommune's grant from the state and its taxes are not earmarked, so nothing says who in the end pays for a service area.")
+CURATED = {"link_class": "curated", "review_status": "unreviewed", "method": "written by the project (ogl_ontology.groups)",
+           "meaning": "the link from a section to a service area is this project's own and is not reviewed; the figures are SSB's"}
+SERVICE_TABLES = ("service_area_link", "service_area_cost")
+
+
+def _has_service_areas(db: sqlite3.Connection) -> None:
+    if not _has_table(db, "service_area_link"):
+        raise ApiError(404, "this build has no service areas")
+
+
+def service_areas_of(db: sqlite3.Connection, where: str = "", args: tuple[Any, ...] = ()) -> list[dict[str, Any]]:
+    """Service areas whole: the sections each is linked from, its age groups, and its lines of cost summed over the kommuner."""
+    links = [dict(r) for r in db.execute(
+        'SELECT l.*, s.number AS section_number, s.title AS section_title, d.title AS document_title, d.short_title AS document_short_title '
+        'FROM "service_area_link" AS l JOIN "section" AS s ON s.id = l.section_id JOIN "document" AS d ON d.id = l.document_id '
+        f'WHERE l.service_area_id IN (SELECT service_area_id FROM "service_area_link" {where}) ORDER BY l.service_area_id, l.id', args)]
+    areas: dict[str, dict[str, Any]] = {}
+    for link in links:
+        area = areas.setdefault(link["service_area_id"], {"id": link["service_area_id"], "label": link["label"], "level": link["level"], "links": [], "cost_lines": []})
+        area["links"].append({k: link[k] for k in ("id", "group_id", "basis", "section_id", "section_number", "section_title", "document_id", "document_title",
+                                                   "document_short_title", "age_rule_section_id", "age_rule_ref", "evidence", "link_class", "review_status")})
+    for key, area in areas.items():
+        area["cost_lines"] = [dict(r, functions=json.loads(r["functions"])) for r in map(dict, db.execute('SELECT * FROM "service_area_cost" WHERE service_area_id = ? ORDER BY id', (key,)))]
+    return list(areas.values())
+
+
+def service_areas(request: Request) -> Answer:
+    """Every service area the project has linked to a section, with its figures (value cases 1 and 6, a draft)."""
+    _has_service_areas(request.db)
+    return Answer(service_areas_of(request.db), SERVICE_TABLES, statements=CURATED, caveats=(SERVICE_AREAS_ARE, SERVICE_FIGURES, CURRENT_LAW_ONLY))
+
+
+def service_area(request: Request) -> Answer:
+    _has_service_areas(request.db)
+    found = service_areas_of(request.db, "WHERE service_area_id = ?", (request.path_args["id"],))
+    if not found:
+        raise ApiError(404, f"no service area has the id {request.path_args['id']!r} in this build")
+    return Answer(found[0], SERVICE_TABLES, statements=CURATED, caveats=(SERVICE_AREAS_ARE, SERVICE_FIGURES))
+
+
+def section_service_areas(request: Request) -> Answer:
+    """The service areas the project has linked from this section: none for nearly every section."""
+    _has_service_areas(request.db)
+    request.one("section", request.path_args["id"])
+    return Answer(service_areas_of(request.db, "WHERE section_id = ?", (request.path_args["id"],)), SERVICE_TABLES, statements=CURATED,
+                  caveats=(SERVICE_AREAS_ARE, SERVICE_FIGURES))
+
+
+KOMMUNE_COST_FIELDS = "cost_id, region_code, region_name, gross, net, net_share_of_kommune_net_pct, users, net_kroner_per_user, residents, net_kroner_per_resident"
+
+
+def service_area_kommuner(request: Request) -> Answer:
+    """One line of cost of a service area, kommune by kommune, in the order of the kommune's number."""
+    _has_service_areas(request.db)
+    lines = [r["id"] for r in request.rows('SELECT id FROM "service_area_cost" WHERE service_area_id = ? ORDER BY id', (request.path_args["id"],))]
+    if not lines:
+        raise ApiError(404, f"no service area with figures has the id {request.path_args['id']!r} in this build")
+    line = request.get("line") or lines[0]
+    if line not in lines:
+        raise ApiError(400, "line must be one of " + ", ".join(lines))
+    start = _offset(request)
+    rows = request.rows(f'SELECT {KOMMUNE_COST_FIELDS} FROM "service_area_cost_kommune" WHERE cost_id = ? ORDER BY region_code LIMIT ? OFFSET ?', (line, request.limit + 1, start))
+    more = len(rows) > request.limit
+    return Answer(rows[: request.limit], ("service_area_cost_kommune",), statements=COUNTED_FROM_SSB, caveats=(SERVICE_FIGURES,),
+                  page={"limit": request.limit, "next_after": str(start + request.limit) if more else None, "line": line, "lines": lines})
+
+
+COUNTED_FROM_SSB = {"link_class": "asserted", "review_status": None, "meaning": "figures from SSB's KOSTRA tables, put on the lines of cost the project has defined from KOSTRA functions"}
 FORMS_ARE = ("A form is a reporting form in Brønnøysund's Oppgaveregisteret: a form a state body uses to collect information from businesses. "
              "Its legal basis is what the register itself states, looked up in Lovdata's packs. Nothing is inferred from a form's name or purpose. "
              "Forms and services for citizens, and those of kommuner, are not in the register and are not here.")
@@ -753,6 +832,16 @@ NORWEGIAN: dict[str, str] = {
                     "Stortinget gir trinnet. En votering er bare tall: hvem som stemte hva, er ikke lest. Der Stortinget ikke oppgir tall for en "
                     "votering, vises ingen; det leses verken som ingen eller som alle. Høringen før forslaget er ikke med, og heller ikke "
                     "teksten i noe dokument."),
+    SERVICE_AREAS_ARE: ("Et tjenesteområde er en gruppe tjenester kommunen yter, som barnehage eller barnevern. Koblingen fra en paragraf til et "
+                        "tjenesteområde er skrevet av dette prosjektet: paragrafen som setter opp tjenesten, og aldersgruppen den er for. Ingen som "
+                        "kjenner fagfeltet, har gått gjennom koblingene; hver av dem er et utkast en person må vurdere. Et tjenesteområde hviler på "
+                        "mange bestemmelser, og bare den prosjektet har skrevet ned, er koblet."),
+    SERVICE_FIGURES: ("Tallene gjelder hele tjenesteområdet, ikke paragrafen: ingenting her sier hva én bestemmelse koster. De er kommunenes "
+                      "regnskap for siste år i SSBs KOSTRA (kommunen med sine foretak), ikke budsjett, og brukerne SSB teller. Et tall for landet "
+                      "er summen av kommunene som har et tall; SSB holder tilbake små tall for enkeltkommuner, så summen kan være lavere enn SSBs "
+                      "eget tall for landet, og hver sum sier hvor mange kommuner som er med. Kroner per bruker er regnet over kommunene som har "
+                      "begge deler. Det staten bruker, det husholdningene betaler utenom kommunens regnskap, og fylkeskommunene er ikke med. "
+                      "Kommunens rammetilskudd og skatt er ikke øremerket, så ingenting sier hvem som til slutt betaler for et tjenesteområde."),
     CHANGES_ARE: ("En endring er det Lovdatas filer sier om den: noten under en del av en lov, som nevner lovene som har endret den, og dokumenthodets "
                   "opplysning om hvilken lov eller forskrift som endret dokumentet sist. Notene i forskrifter er ikke lest. Hva en endring gikk ut på, "
                   "står ikke her: filene har loven slik den er nå, ikke slik den var. Ingenting etter datoen for filene er med."),
@@ -802,6 +891,12 @@ ROUTES: tuple[Route, ...] = (
           ("document_change", "document")),
     Route("/v1/documents/{id}/changes", "The act a document's header names as the one that changed it last", document_changes, (), ("document_change",)),
     Route("/v1/sections/{id}/changes", "The acts named in the notes under a section, newest first, each with the Storting decision behind it where Lovtidend has it (value case 4)", section_changes, (), ("section_change", "act_origin")),
+    Route("/v1/service-areas", "Service areas the project has linked to a section, with users and cost from SSB's KOSTRA: unreviewed links (value cases 1 and 6, a draft)",
+          service_areas, (), SERVICE_TABLES),
+    Route("/v1/service-areas/{id}", "One service area: the sections it is linked from and its lines of cost", service_area, (), SERVICE_TABLES),
+    Route("/v1/service-areas/{id}/kommuner", "One line of cost of a service area, kommune by kommune", service_area_kommuner,
+          (Param("line", "the line of cost, for example cost:barnehage; the first when not given"), *PAGING), ("service_area_cost_kommune",)),
+    Route("/v1/sections/{id}/service-areas", "The service areas the project has linked from a section", section_service_areas, (), SERVICE_TABLES),
     Route("/v1/law-decisions", "The law decisions named by the cases of the sessions read from Stortinget, newest first (value case 8)", law_decisions, PAGING,
           ("storting_case_decision", "storting_case")),
     Route("/v1/law-decisions/{id}", "One law decision from proposal to vote: the act, the case, its documents, events and votes (value case 8)", law_decision, (),

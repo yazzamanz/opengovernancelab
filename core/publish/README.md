@@ -60,7 +60,7 @@ python -m ogl_publish export served/<build id>.sqlite --out dist --site site/por
 
 The login is the account owner's to do. The two tools are the hosts' own and are not part of this repository.
 
-**Netlify builds it itself.** `netlify.toml` names `bash scripts/netlify_build.sh` as the build command and `dist` as the folder to publish. The script fetches Lovdata's two packs of current law and its packs of Norsk Lovtidend, asks Stortinget for the law cases of the two newest sessions, builds the graph and the build (a failed hard check fails the script), and writes the plain files. A push that changes what the portal is made from starts a build; a build hook starts one whenever it is called, which is how the nightly run is done. To run it on your own machine: `OGL_PACKS_DIR=<folder with the two packs> bash scripts/netlify_build.sh`.
+**Netlify builds it itself.** `netlify.toml` names `bash scripts/netlify_build.sh` as the build command and `dist` as the folder to publish. The script fetches Lovdata's two packs of current law and its packs of Norsk Lovtidend, asks Stortinget for the law cases of the two newest sessions and SSB for the figures of the service areas, builds the graph and the build (a failed hard check fails the script), and writes the plain files. A push that changes what the portal is made from starts a build; a build hook starts one whenever it is called, which is how the nightly run is done. To run it on your own machine: `OGL_PACKS_DIR=<folder with the two packs> bash scripts/netlify_build.sh`.
 
 On the pinned packs: 7,276 files, 178 MB, the largest 1.2 MB; the export takes seconds. It stops with an error if a file would pass 20 MB or the folder 18,000 files.
 
@@ -111,6 +111,8 @@ Routes: `/v1/law-decisions` (the decisions, newest first, with `page.sessions_re
 - **Event codes are Stortinget's and are not explained.** `FREMMET`, `BEH1LOV`, `LOVVEDT` and the rest are shown as given under the name Stortinget gives the step. Events without a date are not shown.
 - **Votes are counts.** Who voted what is not read. For 148 of 497 votes Stortinget writes -1 where a count would stand; what that says is not documented, so the count is empty and the page says "Stortinget oppgir ingen tall for denne voteringen". It is never shown as a number.
 - **A vote can stand under two cases** that were handled together (7 on the real data); the key is case and vote.
+- **A law decision that became two laws** has a row per act in `storting_case_decision` (three since 2001: beso-200607-002, vedtak-201213-005, vedtak-202425-041; QA found that the first version kept one), and the decision's page lists every act.
+- **Members of Stortinget are named where Stortinget names them**: 13 case titles are members' bills. They are Stortinget's own words about people in an official role and are kept as written; no field or count is made per person.
 - **A case carried over** is in two sessions' lists and is one row, from the newer answer.
 - **No time of asking is in the build:** the checksum of the input leaves out each record's provenance.
 
@@ -137,6 +139,21 @@ Routes: `/v1/duties` (laws by number of candidates), `/v1/documents/{id}/duties`
 **Every row is a candidate nobody has reviewed.** `review_status` is `unreviewed` and a hard check holds it there; the class of statement is `suggested`; the page shows "Ikke validert" (the owner's term, 20 December 2026) beside every list. The figures in the caveat (`DUTIES_MEASURED`) were counted once for version 1 of the reader on a drawn sample read by two AI sessions (`core/ontology/lab/duty_pattern_test`): of 80 marked sections 70 and 71 put a duty on a kommune; of 60 unmarked sections that name a kommune, 5 and 6 did so all the same. No lawyer has judged a section. A build given rows from another version of the reader is stopped, since the figures would not be about them.
 
 What it is not: an overview of the duties of the kommuner; regulations (not read; the issue asks for a count of hits and misses on regulations before they are shown); a reading of what a duty is about; a list of services. Review through the screen of issue #96 is not built.
+
+## Users and cost of a service area (issue #18, a draft)
+
+With `--service-area-links` and `--kommune-costs` the build has `service_area_link`, `service_area_cost` and `service_area_cost_kommune`. The links are this project's own (`ogl_ontology.groups`): a section of a law set next to the service area it sets up and the age group the service is for. The figures are SSB's: the kommuner's KOSTRA accounts for the latest year and the users SSB counts, put on lines of cost by `ogl_ontology.groups.costs`. The build script asks SSB (about a minute and a half) and runs both. On 20 December 2026: 8 links from 6 sections to 7 service areas, 8 lines of cost for 6 of the areas, 357 kommuner, accounts for 2025.
+
+Routes: `/v1/service-areas`, `/v1/service-areas/{id}`, `/v1/service-areas/{id}/kommuner?line=` (one line kommune by kommune) and `/v1/sections/{id}/service-areas` (empty for nearly every section). The page has a list, a page per area with a kommune list and a search box, and a block on the six sections.
+
+- **The link is curated and unreviewed**, held there by a hard check; the class of statement is `curated`, and the page shows "Ikke validert" beside it. The owner decided on 20 December 2026 that unreviewed content is shown so marked.
+- **The figures are for the service area, not the section.** Every answer and every block says so. Nothing says what one provision costs.
+- **A national figure is the sum of the kommuner that have a figure**, and says how many are in it. SSB withholds small counts: 17 kommuner have no count of children with child-welfare measures, 3 none for institutions, 2 none for home care. Kroner per user is worked out over the kommuner that have both. A kommune without a count has an empty field, never 0.
+- **The sums are made twice**, once from the records and once from the rows per kommune, and a hard check stops a build where they differ.
+- **Accounts, not budgets**, for the kommune with its enterprises. The state's spending, what households pay outside the kommune's accounts, and the fylkeskommuner are not here; "vidaregåande opplæring" has a link and no figures.
+- **Licence.** SSB states CC BY 4.0. The contract does not mark it verified, so the input has `licence_verified: false` and the footer says so. The owner decided on 20 December 2026 that the source is used and named.
+
+What it is not: the cost of a provision; a full list of service areas (seven are written down); a forecast (the earlier page's projections are not in the build); who in the end pays.
 
 ## A feed of last changes (issue #120, first step)
 

@@ -73,6 +73,12 @@ def main(argv: list[str]) -> int:
             two_cases = db.execute('SELECT law_decision_id FROM "storting_case_decision" GROUP BY law_decision_id ORDER BY COUNT(*) DESC, law_decision_id LIMIT 1').fetchone()[0]
             no_act = db.execute('SELECT law_decision_id FROM "storting_case_decision" ORDER BY act_id IS NOT NULL, law_decision_id LIMIT 1').fetchone()[0]
             whole += [(f"/law-decisions/{most_votes}", {}), (f"/law-decisions/{two_cases}", {}), (f"/law-decisions/{no_act}", {}), ("/law-decisions", {"limit": 200})]
+        if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'service_area_link'").fetchone():
+            area, on = db.execute('SELECT service_area_id, section_id FROM "service_area_link" ORDER BY service_area_id DESC LIMIT 1').fetchone()
+            line = db.execute('SELECT id FROM "service_area_cost" ORDER BY id DESC LIMIT 1').fetchone()[0]
+            of_line = db.execute('SELECT service_area_id FROM "service_area_cost" WHERE id = ?', (line,)).fetchone()[0]
+            whole += [("/service-areas", {}), (f"/service-areas/{area}", {}), (f"/sections/{on}/service-areas", {}), (f"/sections/{section}/service-areas", {}),
+                      (f"/service-areas/{of_line}/kommuner", {"line": line, "limit": 200}), (f"/service-areas/{of_line}/kommuner", {"limit": 200, "after": "200"})]
         requests += whole
     with tempfile.TemporaryDirectory() as scratch:
         wanted = Path(scratch) / "requests.json"

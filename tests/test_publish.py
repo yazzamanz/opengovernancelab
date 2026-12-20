@@ -11,7 +11,7 @@ import pytest
 
 from ogl_publish.api import FORMS_LICENCE, ROUTES, Api, openapi
 from ogl_publish.build import Build, BuildFailed, Input, publish
-from ogl_publish.steps import changes, duties, euacts, forms, lawcases, lawgraph, origin, screening
+from ogl_publish.steps import changes, duties, euacts, forms, lawcases, lawgraph, origin, screening, servicecosts
 from ogl_publish.store import load, open_readonly
 from ogl_publish.tables import Column, Table, TableError, write_table
 
@@ -146,6 +146,33 @@ ORIGINS = [
                    ("besl_o", 15, None, "2000-2001", "Besl.O.nr.15 (2000–2001)")], [("besl_o", 15, "2000-2001", "beso-200001-015")],
                   title="Lov om prøving", handling_text="Odels- og lagtingsvedtak hhv. 24. og 30. november 2000. Fremmet av en som ikke er et departement", proposed_by="en som ikke er et departement"),
 ]
+servicecosts.FEWEST_KOMMUNER = 1   # the bound is for the country whole
+AREA, AREA_FYLKE = "service_area:proving", "service_area:vidare"
+
+
+def area_link(n: int, area: str, label: str, level: str, group: str, section: str, **more) -> dict:
+    """A record as ``run_kommune_groups.py`` writes it: a section set next to a service area and an age group, by the project."""
+    return {"id": f"link:{n}", "type": "GJELDER_GRUPPE", "from": area, "to": group, "service_area_label": label, "level": level, "basis": "age_in_law",
+            "legal_basis": {"document": LAW, "section": section, "ref": "LOV-2001-01-01-1 § 2"}, "age_rule_source": {"document": LAW, "section": section, "ref": "LOV-2001-01-01-1 § 2"},
+            "evidence": "Rett til prøving fra fylte ett år.", "link_class": "curated", "method": "curated_age_rule", "confidence": None, "review_status": "unreviewed", **more}
+
+
+def kommune_costs(code: str, name: str, gross: int, net: int, users: int | None, residents: int) -> dict:
+    """A record as ``run_kommune_costs.py`` writes it, with two lines: one with users from SSB and one without."""
+    line = {"service_area": AREA, "functions": ["kostra:funksjon:201", "kostra:funksjon:211"], "gross": gross, "net": net, "user_fees": 10, "own_production": gross - 20,
+            "purchased_production": 20, "net_share_of_kommune_net_pct": 14.7}
+    return {"id": f"costs:{code}", "type": "kommune_service_costs", "region_code": code, "region_name": name, "year": "2025", "unit": "1000 NOK",
+            "source_details": [{"table": "ssb:table:12367", "retrieved_at": "2026-12-20T19:00:00Z"}],
+            "lines": [dict(line, id="cost:proving", label="Prøving, med lokaler",
+                           per_user={"label": "Barn i prøving", "table": "ssb:table:14522", "users": users, "users_year": "2025", "net_kroner": round(net * 1000 / users) if users else None},
+                           per_resident={"group_id": "group:age:1-5", "residents": residents, "residents_year": "2026", "net_kroner": round(net * 1000 / residents)}),
+                      dict(line, id="cost:proving-annet", label="Annen prøving", gross=5, net=4, own_production=5, purchased_production=0, user_fees=0, per_user=None, per_resident=None)]}
+
+
+AREA_LINKS = [area_link(1, AREA, "Prøving", "kommune", "group:age:1-5", S2), area_link(2, AREA_FYLKE, "Vidaregåande prøving", "fylkeskommune", "group:age:16-18", S1)]
+# the second kommune has no count of users: SSB withholds small counts
+KOMMUNE_COSTS = [kommune_costs("0301", "Oslo", 1000, 900, 30, 45), kommune_costs("1820", "Alstahaug", 200, 150, None, 5)]
+SSB = dict(source="ssb-kostra", licence="CC-BY-4.0 (as SSB states it; not marked verified in the contract)", licence_verified=False, attribution="Kilde: Statistisk sentralbyrå")
 lawcases.FEWEST_CASES = 1   # the bound is for a session whole
 DECISION = "vedtak-201920-132"
 
@@ -175,6 +202,10 @@ LAW_CASES = [
     law_case(900, "2020-2021", "Endringer i lov om prøving", [DECISION], [DECISION], [COUNTED, NOT_COUNTED], finished=True),
 ]
 STORTINGET = dict(source="stortinget", licence="NLOD", licence_verified=True, attribution="Kilde: Stortinget, data.stortinget.no")
+# A law decision can become two laws (three have since 2001, for example vedtak-202425-041): a second act that names the same decision.
+SECOND_ACT = "law:2020-06-26-99"
+ORIGINS.append(origin_record(SECOND_ACT, ORIGINS[0]["origin_text"], [(c["kind"], c["number"], c["letter"], c["session"], c["text"]) for c in ORIGINS[0]["citations"]],
+                             [("lovvedtak", 132, "2019-2020", "vedtak-201920-132")], title="Lov om endringer i lov om annen prøving"))
 LOVTIDEND = dict(source="lovdata-lovtidend", licence="NLOD-2.0 (not stated for these files by the publisher)", licence_verified=False, attribution="Kilde: Lovdata, Norsk Lovtidend")
 
 
@@ -188,6 +219,8 @@ def make_build(tmp_path: Path, graph: dict | None = None, **stated) -> Build:
     (tmp_path / "law_origin.jsonl").write_text("".join(json.dumps(o) + "\n" for o in ORIGINS), "utf-8")
     (tmp_path / "form_links.jsonl").write_text("".join(json.dumps(link) + "\n" for link in FORM_LINKS), "utf-8")
     (tmp_path / "law_cases.jsonl").write_text("".join(json.dumps(c) + "\n" for c in LAW_CASES), "utf-8")
+    (tmp_path / "area_links.jsonl").write_text("".join(json.dumps(c) + "\n" for c in AREA_LINKS), "utf-8")
+    (tmp_path / "kommune_costs.jsonl").write_text("".join(json.dumps(c) + "\n" for c in KOMMUNE_COSTS), "utf-8")
     brreg = dict(source="brreg-oppgaveregisteret", licence="NLOD-2.0 (not confirmed by the publisher)", licence_verified=False, attribution="Brønnøysundregistrene")
     build = Build([Input(name="law_graph", path=str(path), **lovdata),
                    Input(name="laws_pack", path=str(pack(tmp_path / "laws.tar.bz2", {"nl/nl-20010101-001.xml": LAW_FILE})), **lovdata),
@@ -197,13 +230,17 @@ def make_build(tmp_path: Path, graph: dict | None = None, **stated) -> Build:
                    Input(name="law_origin", path=str(tmp_path / "law_origin.jsonl"), **LOVTIDEND, content_sha256=origin.records_sha256(tmp_path / "law_origin.jsonl"),
                          sha256_covers=origin.COVERS),
                    Input(name="storting_law_cases", path=str(tmp_path / "law_cases.jsonl"), **STORTINGET, content_sha256=lawcases.records_sha256(tmp_path / "law_cases.jsonl"),
-                         sha256_covers=lawcases.COVERS)])
+                         sha256_covers=lawcases.COVERS),
+                   Input(name="service_area_links", path=str(tmp_path / "area_links.jsonl"), **lovdata),
+                   Input(name="kommune_service_costs", path=str(tmp_path / "kommune_costs.jsonl"), **SSB, content_sha256=servicecosts.records_sha256(tmp_path / "kommune_costs.jsonl"),
+                         sha256_covers=servicecosts.COVERS)])
     lawgraph.run(build, {})
     euacts.run(build, {})
     changes.run(build, {})
     forms.run(build, {})
     origin.run(build, {})
     lawcases.run(build, {})
+    servicecosts.run(build, {})
     duties.run(build, {})
     screening.run(build, {})
     return build
@@ -299,7 +336,7 @@ def test_the_database_file_is_named_by_the_build_and_cannot_be_written(tmp_path:
 def test_every_route_answers_with_the_envelope(api: Api):
     queries = {"/v1/lookup": f"document={LAW}&number=1", "/v1/search": "q=prøving"}
     for route in ROUTES:
-        path = route.path.replace("{id}", S1 if "/sections/" in route.path else FORM if route.path == "/v1/forms/{id}" else DECISION if "law-decisions" in route.path else LAW).replace("{act}", "32009l0103")
+        path = route.path.replace("{id}", S1 if "/sections/" in route.path else FORM if route.path == "/v1/forms/{id}" else DECISION if "law-decisions" in route.path else AREA if "service-areas" in route.path else LAW).replace("{act}", "32009l0103")
         body = get(api, path, queries.get(route.path, ""))
         assert set(body) >= {"data", "build", "provenance", "statements", "caveats"}, route.path
         assert body["build"]["id"] == api.manifest["build_id"]
@@ -309,13 +346,15 @@ def test_every_route_answers_with_the_envelope(api: Api):
             for entry in body["provenance"]:
                 if entry["input"] in ("forms", "form_links"):   # the register: its licence is not confirmed, and every answer says so
                     assert entry["source"] == "brreg-oppgaveregisteret" and entry["licence_verified"] is False and "not confirmed" in entry["licence"]
+                elif entry["input"] == "kommune_service_costs":   # SSB: the contract does not mark its licence as verified, and every answer built on it says so
+                    assert entry["source"] == "ssb-kostra" and entry["licence_verified"] is False and "CC-BY-4.0" in entry["licence"]
                 elif entry["input"] == "storting_law_cases":   # Stortinget's data service states NLOD in its terms
                     assert entry["source"] == "stortinget" and entry["licence"] == "NLOD" and entry["licence_verified"] is True
                 elif entry["input"] == "law_origin":   # Lovtidend: Lovdata's list names no licence for the files, and every answer built on them says so
                     assert entry["source"] == "lovdata-lovtidend" and entry["licence_verified"] is False and "not stated" in entry["licence"]
                 else:
                     assert entry["source"] == "lovdata" and entry["licence"] == "NLOD-2.0" and entry["licence_verified"] is True
-                    assert entry["input"] in ("law_graph", "laws_pack", "regulations_pack", "kommune_duties")   # the last: our reading of Lovdata's words
+                    assert entry["input"] in ("law_graph", "laws_pack", "regulations_pack", "kommune_duties", "service_area_links")   # the last two: our own reading of, and links on, Lovdata's words
                 assert len(entry["sha256"]) == 64
     assert [e["input"] for e in get(api, f"/v1/sections/{S1}")["provenance"]] == ["law_graph"]
     assert [e["input"] for e in get(api, f"/v1/documents/{LAW}/eu-acts")["provenance"]] == ["laws_pack", "regulations_pack"]
@@ -430,7 +469,7 @@ def test_the_build_id_covers_what_the_build_says_about_its_inputs(tmp_path: Path
     not_verified = make_build(tmp_path / "b", licence_verified=False).write(root)
     other_date = make_build(tmp_path / "c", retrieved_at="2026-12-19").write(root)
     assert len({verified, not_verified, other_date}) == 3
-    assert all(i["licence_verified"] is False for i in json.loads((not_verified / "build.json").read_text())["inputs"] if i["source"] != "stortinget")   # the tests state Stortinget's licence apart
+    assert all(i["licence_verified"] is False for i in json.loads((not_verified / "build.json").read_text())["inputs"] if i["source"] not in ("stortinget", "ssb-kostra"))   # the tests state Stortinget's licence apart
     assert json.loads((other_date / "build.json").read_text())["inputs"][0]["retrieved_at"] == "2026-12-19"
 
 
@@ -789,7 +828,68 @@ def test_a_build_without_lovtidend_says_nothing_of_where_acts_came_from(tmp_path
     status, body = without.answer("GET", f"/v1/sections/{S1}/changes", "")
     assert status == 200 and all("origin" not in r for r in body["data"]) and not any("Lovtidend" in c for c in body["caveats"])
     assert [e["input"] for e in body["provenance"]] == ["laws_pack"] and without.answer("GET", f"/v1/documents/{LAW}/origin", "")[0] == 404
-    assert without.answer("GET", "/v1/law-decisions", "")[0] == 404
+    assert without.answer("GET", "/v1/law-decisions", "")[0] == 404 and without.answer("GET", "/v1/service-areas", "")[0] == 404
+
+
+# --- users and cost of a service area (issue #18) ----------------------------------------------------------------
+
+def test_a_section_comes_with_the_service_area_the_project_linked_it_to_and_the_areas_figures(api: Api):
+    body = get(api, f"/v1/sections/{S2}/service-areas")
+    (area,) = body["data"]
+    assert (area["id"], area["label"], area["level"]) == (AREA, "Prøving", "kommune")
+    (link,) = area["links"]
+    # the link is the project's own and nobody has reviewed it: the row and the answer both say so
+    assert (link["section_id"], link["group_id"], link["link_class"], link["review_status"]) == (S2, "group:age:1-5", "curated", "unreviewed")
+    assert body["statements"]["link_class"] == "curated" and body["statements"]["review_status"] == "unreviewed"
+    with_users, without = area["cost_lines"]
+    # amounts are sums over the kommuner; users are summed over the kommuner that have a count, and kroner per user over those alone
+    assert (with_users["id"], with_users["kommuner"], with_users["gross"], with_users["net"], with_users["functions"]) == ("cost:proving", 2, 1200, 1050, ["201", "211"])
+    assert (with_users["users"], with_users["kommuner_with_users"], with_users["net_kroner_per_user"]) == (30, 1, 30000)
+    assert (with_users["residents"], with_users["net_kroner_per_resident"]) == (50, 21000)
+    assert (without["users"], without["users_label"], without["net_kroner_per_user"], without["residents"]) == (None, None, None, None)
+    assert "not for the section" in body["caveats"][1] and "not reviewed" not in body["caveats"][1] and "No person who" in body["caveats"][0]
+    assert [(e["input"], e["licence_verified"]) for e in body["provenance"]] == [("kommune_service_costs", False), ("service_area_links", True)]
+    assert get(api, f"/v1/sections/{R1}/service-areas")["data"] == []   # nearly every section has none
+
+
+def test_a_service_area_of_the_fylkeskommune_has_no_figures_and_a_line_comes_kommune_by_kommune(api: Api):
+    areas = {a["id"]: a for a in get(api, "/v1/service-areas")["data"]}
+    assert set(areas) == {AREA, AREA_FYLKE} and areas[AREA_FYLKE]["cost_lines"] == [] and areas[AREA_FYLKE]["level"] == "fylkeskommune"
+    assert get(api, f"/v1/service-areas/{AREA}")["data"] == areas[AREA]
+    body = get(api, f"/v1/service-areas/{AREA}/kommuner")
+    assert body["page"]["line"] == "cost:proving" and body["page"]["lines"] == ["cost:proving", "cost:proving-annet"]
+    oslo, alstahaug = body["data"]
+    assert (oslo["region_code"], oslo["net"], oslo["users"], oslo["net_kroner_per_user"]) == ("0301", 900, 30, 30000)
+    assert (alstahaug["region_name"], alstahaug["users"], alstahaug["net_kroner_per_user"]) == ("Alstahaug", None, None)   # no count from SSB is empty, never 0
+    assert api.answer("GET", f"/v1/service-areas/{AREA}/kommuner", "line=cost:annet")[0] == 400
+    assert api.answer("GET", f"/v1/service-areas/{AREA_FYLKE}/kommuner", "")[0] == 404 and api.answer("GET", "/v1/service-areas/service_area:finnes-ikke", "")[0] == 404
+
+
+@pytest.mark.parametrize(("links", "costs", "check"), [
+    ([dict(AREA_LINKS[0], review_status="approved")], KOMMUNE_COSTS, "curated and unreviewed"),
+    ([dict(AREA_LINKS[0], legal_basis={"document": REG, "section": S2})], KOMMUNE_COSTS, "stands on a section of this build"),
+    ([AREA_LINKS[0], dict(AREA_LINKS[0], id="link:9")], KOMMUNE_COSTS, "no link is there twice"),
+    ([AREA_LINKS[1]], KOMMUNE_COSTS, "belongs to a service area that has a link"),
+    (AREA_LINKS, [KOMMUNE_COSTS[0], dict(KOMMUNE_COSTS[1], year="2024")], "of one year and in one unit"),
+])
+def test_a_link_or_an_account_that_does_not_fit_stops_the_build(tmp_path: Path, links: list, costs: list, check: str):
+    build = make_build(tmp_path)
+    build.checks.clear()
+    for name in ("service_area_link", "service_area_cost", "service_area_cost_kommune"):
+        build.tables.pop(name)
+    (tmp_path / "area_links.jsonl").write_text("".join(json.dumps(c) + "\n" for c in links), "utf-8")
+    (tmp_path / "kommune_costs.jsonl").write_text("".join(json.dumps(c) + "\n" for c in costs), "utf-8")
+    servicecosts.run(build, {})
+    assert [c["check"] for c in build.checks if not c["passed"] and check in c["check"]], [c for c in build.checks if not c["passed"]]
+
+
+def test_when_ssb_was_asked_is_not_in_the_build(tmp_path: Path):
+    first, second = tmp_path / "a.jsonl", tmp_path / "b.jsonl"
+    first.write_text("".join(json.dumps(c) + "\n" for c in KOMMUNE_COSTS), "utf-8")
+    second.write_text("".join(json.dumps(dict(c, source_details=[{"retrieved_at": "2027-01-01T00:00:00Z"}])) + "\n" for c in KOMMUNE_COSTS), "utf-8")
+    assert servicecosts.records_sha256(first) == servicecosts.records_sha256(second)
+    second.write_text("".join(json.dumps(dict(c, year="2026")) + "\n" for c in KOMMUNE_COSTS), "utf-8")
+    assert servicecosts.records_sha256(first) != servicecosts.records_sha256(second)
 
 
 # --- from proposal to vote (issue #121) ------------------------------------------------------------------------
@@ -798,7 +898,9 @@ def test_a_law_decision_comes_with_its_act_its_cases_their_events_and_their_vote
     body = get(api, f"/v1/law-decisions/{DECISION}")
     data = body["data"]
     assert data["sessions_read"] == ["2019-2020", "2020-2021"] and data["session"] == "2019-2020" and data["law_decision_url"].endswith(f"/Lovvedtak/2019-2020/{DECISION}/")
-    assert [a["act_id"] for a in data["acts"]] == [AMENDING] and data["acts"][0]["proposal"] == "Prop. 96 L (2019–2020)"
+    # the decision became two laws: both are there, and each case is there once
+    assert [a["act_id"] for a in data["acts"]] == [AMENDING, SECOND_ACT] and data["acts"][0]["proposal"] == "Prop. 96 L (2019–2020)"
+    assert all(a["has_case"] for a in data["acts"]) and len(data["cases"]) == 2
     first, second = data["cases"]
     # a case carried over is one case, read from the newest session's list; the second case names the decision in its reference text only
     assert (first["id"], first["session"], first["named_in"], first["votes"]) == ("storting:case:900", "2020-2021", "both", 2)
@@ -819,7 +921,8 @@ def test_a_law_decision_comes_with_its_act_its_cases_their_events_and_their_vote
 def test_the_list_of_law_decisions_says_which_sessions_were_read_and_which_decision_no_act_names(api: Api):
     body = get(api, "/v1/law-decisions")
     assert [(r["law_decision_id"], r["case_id"], r["act_id"]) for r in body["data"]] == [
-        ("vedtak-201920-140", "storting:case:901", None), (DECISION, "storting:case:900", AMENDING), (DECISION, "storting:case:901", AMENDING)]
+        ("vedtak-201920-140", "storting:case:901", None), (DECISION, "storting:case:900", AMENDING), (DECISION, "storting:case:900", SECOND_ACT),
+        (DECISION, "storting:case:901", AMENDING), (DECISION, "storting:case:901", SECOND_ACT)]
     assert body["page"]["sessions_read"] == ["2019-2020", "2020-2021"] and body["page"]["law_decisions"] == 2
     assert get(api, "/v1/law-decisions/vedtak-201920-140")["data"]["acts"] == []
     status, missing = api.answer("GET", "/v1/law-decisions/vedtak-200910-001", "")
@@ -844,6 +947,50 @@ def test_a_case_that_does_not_fit_stops_the_build(tmp_path: Path, change: dict, 
     except TableError:
         return   # a row that does not fit the table stops the build before the checks
     assert [c["check"] for c in build.checks if not c["passed"] and check in c["check"]], [c for c in build.checks if not c["passed"]]
+
+
+def test_a_law_decision_that_became_two_laws_carries_both(tmp_path: Path):
+    """The real case QA found: vedtak-202425-041 is named by law:2025-04-25-13 and by law:2025-06-20-67. The first version kept one."""
+    decision, acts = "vedtak-202425-041", ["law:2025-04-25-13", "law:2025-06-20-67"]
+    build = make_build(tmp_path)
+    build.checks.clear()
+    for name in ("act_origin", "storting_case", "storting_case_decision", "storting_vote"):
+        build.tables.pop(name)
+    line = [("prop", 41, "L", "2024-2025", "Prop. 41 L (2024–2025)"), ("lovvedtak", 41, None, "2024-2025", "Lovvedtak 41 (2024–2025)")]
+    (tmp_path / "law_origin.jsonl").write_text("".join(json.dumps(origin_record(act, "x", line, [("lovvedtak", 41, "2024-2025", decision)])) + "\n" for act in reversed(acts))
+                                           + json.dumps(ORIGINS[1]) + "\n", "utf-8")   # and the origin of the fixture's own law
+    (tmp_path / "law_cases.jsonl").write_text(json.dumps(law_case(950, "2024-2025", "Endringer i to lover", [decision], [decision], [])) + "\n", "utf-8")
+    origin.run(build, {})
+    lawcases.run(build, {})
+    assert all(c["passed"] for c in build.checks), [c for c in build.checks if not c["passed"]]
+    assert [(r["law_decision_id"], r["ordinal"], r["act_id"]) for r in build.rows("storting_case_decision")] == [(decision, 1, acts[0]), (decision, 2, acts[1])]
+    assert build.notes["law_cases"]["law_decisions_named_by_more_than_one_act"] == 1 and build.notes["law_cases"]["law_decisions_named"] == 1
+
+
+def test_a_kommune_with_no_users_is_a_count_of_zero_and_not_a_missing_count(tmp_path: Path):
+    build = make_build(tmp_path)
+    build.checks.clear()
+    for name in ("service_area_link", "service_area_cost", "service_area_cost_kommune"):
+        build.tables.pop(name)
+    zero = kommune_costs("1820", "Alstahaug", 200, 150, None, 5)
+    zero["lines"][0]["per_user"] = dict(zero["lines"][0]["per_user"], users=0)
+    (tmp_path / "kommune_costs.jsonl").write_text("".join(json.dumps(c) + "\n" for c in [KOMMUNE_COSTS[0], zero]), "utf-8")
+    servicecosts.run(build, {})
+    assert all(c["passed"] for c in build.checks), [c for c in build.checks if not c["passed"]]
+    line = next(r for r in build.rows("service_area_cost") if r["id"] == "cost:proving")
+    assert (line["users"], line["kommuner_with_users"]) == (30, 2)
+    assert next(r for r in build.rows("service_area_cost_kommune") if (r["cost_id"], r["region_code"]) == ("cost:proving", "1820"))["users"] == 0
+
+
+def test_the_footer_says_of_each_source_what_is_the_case_for_its_licence():
+    """SSB states its licence itself; what is missing there is this project's check. The footer must not say the publisher has not confirmed it."""
+    page = (Path(__file__).resolve().parents[1] / "site" / "portal" / "index.html").read_text("utf-8")
+    assert '" (ikke bekreftet av utgiveren)."' not in page and "licenceNote(p.licence)" in page
+    from ogl_publish import __main__ as command
+    source = Path(command.__file__).read_text("utf-8")
+    import re
+    notes = set(re.findall(r'licence="[^"(]*\(([^)]*)\)"', source))
+    assert notes and all(f'"{note}":' in page for note in notes), notes   # every note the build command writes has its own Norwegian sentence
 
 
 def test_when_stortinget_was_asked_is_not_in_the_build(tmp_path: Path):
