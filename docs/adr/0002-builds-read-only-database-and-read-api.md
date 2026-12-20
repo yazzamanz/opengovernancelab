@@ -45,7 +45,7 @@ The design note for the running stack [stack-design] already sets the principles
 
 ## Decision
 
-**1. A build is a folder of tables, checked and never changed.** A step reads pinned inputs and writes rows into tables. A table is described once (columns, key, indexes, which columns word search reads, which inputs it comes from), and that one description checks the rows, creates the database table and feeds the API document. The build's id is a checksum over the inputs, the tables and the code version, so the same inputs give the same id and the same bytes. Hard checks run in the build; if one fails the build is written, for reading why, and is not published.
+**1. A build is a folder of tables, checked and never changed.** A step reads pinned inputs and writes rows into tables. A table is described once (columns, key, indexes, which columns word search reads, which inputs it comes from), and that one description checks the rows, creates the database table and feeds the API document. The build's id is a checksum over the bytes of the inputs, what the build states about each input (licence, whether it is verified, dates, attribution), the tables, the checks and the package's own source. The same inputs, terms and code give the same id and the same bytes; a changed licence flag or a changed check gives another build. Hard checks run in the build; if one fails the build is written, for reading why, and is not published.
 
 **2. One build is loaded into one database file that is only read.** The file is SQLite, named by the build id, made once and then set read-only. Serving a new build is putting a new file beside the old one and moving a pointer; going back is moving it back.
 
@@ -57,7 +57,7 @@ The design note for the running stack [stack-design] already sets the principles
 
 ## Why this scales
 
-- **More readers:** the API holds no state and the file is never written, so it runs in as many processes on as many machines as needed, each with a copy of the same file, behind an ordinary cache. There is no database server to size, fail over or keep in step.
+- **More readers:** the API holds no state and the file is never written, so it runs in as many processes on as many machines as needed, each with a copy of the same file, behind an ordinary cache. Inside a process each thread has its own read-only connection; a test runs eight threads against one application and compares every answer with the single-thread answer (the first version shared one connection and gave wrong answers under threads; QA found it). There is no database server to size, fail over or keep in step.
 - **More data:** tables are loaded in batches and never held whole by the API; every list is paged by key on an index.
 - **More cases and layers:** a new table costs a description and a step. The envelope takes its provenance from the build's manifest, so a new source's licence appears on answers without code in the route.
 - **More builds:** a build is a folder and a file. Old builds stay readable, so an answer can be reproduced from its build id.

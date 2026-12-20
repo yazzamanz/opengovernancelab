@@ -3,7 +3,7 @@
 From pinned inputs to a build the read API answers from. The decision and the reasons are in [ADR 0002](../../docs/adr/0002-builds-read-only-database-and-read-api.md).
 
 ```
-python -m ogl_publish build --corpus-graph GRAPH.json --law-data-as-of 2026-12-18 --out builds/ --publish
+python -m ogl_publish build --corpus-graph GRAPH.json --out builds/ --publish
 python -m ogl_publish load builds/<build id> --out served/
 python -m ogl_publish serve served/<build id>.sqlite        # http://127.0.0.1:8000/v1/openapi.json
 ```
@@ -13,7 +13,7 @@ python -m ogl_publish serve served/<build id>.sqlite        # http://127.0.0.1:8
 | File | What it is |
 | --- | --- |
 | `tables.py` | What a table is. One description checks rows, creates the database table and feeds the API document |
-| `build.py` | Inputs with licence flags, hard checks, the manifest `build.json`, the build id, and `publish` |
+| `build.py` | Inputs with licence flags, hard checks, the manifest `build.json`, the build id (a checksum of input bytes, what is stated about each input, tables, checks and this package's source), and `publish` |
 | `steps/` | One module per layer or value case. `lawgraph.py` writes `document`, `chapter`, `section`, `reference` |
 | `store.py` | Loads a build into `<build id>.sqlite`, read-only, with indexes and word search |
 | `api.py` | The WSGI application. `ROUTES` is the list of everything it answers |

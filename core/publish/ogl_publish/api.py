@@ -17,13 +17,17 @@ import hashlib
 import json
 import re
 import sqlite3
+import sys
+import threading
+import traceback
 from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass
 from typing import Any
+from pathlib import Path
 from urllib.parse import parse_qs, unquote
 
 from . import VERSION
-from .store import manifest_of
+from .store import manifest_of, open_readonly
 
 MAX_LIMIT = 200
 DEFAULT_LIMIT = 50
@@ -206,11 +210,17 @@ def document_referred_by(request: Request) -> Answer:
 
 
 def search(request: Request) -> Answer:
-    words = re.findall(r"[\w§-]+\*?", request.get("q") or "", re.UNICODE)
+    query = request.get("q") or ""
+    # A word is letters and digits, as the index has them. Signs such as § are not words and are not searched for.
+    words = re.findall(r"\w+(?:-\w+)*\*?", query, re.UNICODE)
     if not words:
         raise ApiError(400, "q must hold at least one word")
     # Each word is quoted, so nothing the reader types is read as a search operator; a trailing * finds by beginning.
     match = " ".join(f'"{w.rstrip("*")}"*' if w.endswith("*") else f'"{w}"' for w in words[:12])
+    notes = []
+    if "§" in query:
+        notes.append("The sign § is not searched for, and a number is found wherever it stands in the text. "
+                     "To find a section by its number use /v1/lookup with the document and the number.")
     table = request.get("in") or "section"
     if table not in ("section", "document"):
         raise ApiError(400, "in must be section or document")
@@ -223,7 +233,7 @@ def search(request: Request) -> Answer:
         (match, request.limit))
     return Answer(rows, (table,), caveats=("Word search: a word is found as written, or by its beginning with * at the end. "
                                            "It does not know that two words mean the same. A hit is a record with words from the source, never a written answer.",
-                                           CURRENT_LAW_ONLY))
+                                           *notes, CURRENT_LAW_ONLY))
 
 
 ROUTES: tuple[Route, ...] = (
@@ -270,14 +280,26 @@ def openapi() -> dict[str, Any]:
 
 
 class Api:
-    """WSGI application over one database file."""
+    """WSGI application over one database file.
 
-    def __init__(self, db: sqlite3.Connection) -> None:
-        self.db = db
-        self.manifest = manifest_of(db)
+    It can be called from many threads and run in many processes. Each thread opens its own read-only connection
+    to the file the first time it answers; a connection is never used by two threads.
+    """
+
+    def __init__(self, database: Path) -> None:
+        self.database = Path(database)
+        self._local = threading.local()
+        self.manifest = manifest_of(self.db)
         self.inputs = {i["name"]: i for i in self.manifest["inputs"]}
         self.sources = {t["table"]: t["sources"] for t in self.manifest["tables"]}
         self.routes = [(route.pattern, route) for route in ROUTES]
+
+    @property
+    def db(self) -> sqlite3.Connection:
+        connection = getattr(self._local, "connection", None)
+        if connection is None:
+            connection = self._local.connection = open_readonly(self.database)
+        return connection
 
     def envelope(self, answer: Answer) -> dict[str, Any]:
         names = sorted({name for table in answer.tables for name in self.sources.get(table, ())})
@@ -307,12 +329,16 @@ class Api:
             raise ApiError(404, f"no route {path!r}; see /v1/openapi.json")
         except ApiError as error:
             return error.status, {"error": {"status": error.status, "message": error.message}, "build": {"id": self.manifest["build_id"]}}
+        except Exception:  # a fault of ours: say so in one sentence, guess nothing, and leave the trace for the operator
+            traceback.print_exc(file=sys.stderr)
+            return 500, {"error": {"status": 500, "message": "the server failed to answer this request; no answer is given"},
+                         "build": {"id": self.manifest["build_id"]}}
 
     def __call__(self, environ: Mapping[str, Any], start_response: Callable[..., Any]) -> list[bytes]:
         status, body = self.answer(environ.get("REQUEST_METHOD", "GET"), environ.get("PATH_INFO", "/"), environ.get("QUERY_STRING", ""))
         payload = json.dumps(body, ensure_ascii=False, sort_keys=True).encode("utf-8")
         etag = '"' + hashlib.sha256(payload).hexdigest()[:32] + '"'
-        reasons = {200: "OK", 304: "Not Modified", 400: "Bad Request", 404: "Not Found", 405: "Method Not Allowed"}
+        reasons = {200: "OK", 304: "Not Modified", 400: "Bad Request", 404: "Not Found", 405: "Method Not Allowed", 500: "Internal Server Error"}
         headers = [("Content-Type", "application/json; charset=utf-8"), ("ETag", etag), ("X-Build-Id", self.manifest["build_id"]),
                    ("Access-Control-Allow-Origin", "*"),
                    # The answer cannot change while this build is served, so a cache in front may keep it.

@@ -85,7 +85,8 @@ def load(build_dir: Path, out_dir: Path) -> Path:
 
 
 def open_readonly(path: Path) -> sqlite3.Connection:
-    db = sqlite3.connect(f"file:{path}?mode=ro&immutable=1", uri=True, check_same_thread=False)
+    """A connection for the thread that opens it. A connection is not shared between threads."""
+    db = sqlite3.connect(f"file:{path}?mode=ro&immutable=1", uri=True)
     db.row_factory = sqlite3.Row
     return db
 

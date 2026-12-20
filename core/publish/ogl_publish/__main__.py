@@ -9,7 +9,7 @@ from pathlib import Path
 
 from .build import Build, BuildFailed, Input, publish
 from .steps import lawgraph
-from .store import load, open_readonly
+from .store import load
 
 STEPS = (lawgraph.run,)
 LOVDATA = "Inneholder data under Norsk lisens for offentlige data (NLOD 2.0) tilgjengeliggjort av Stiftelsen Lovdata."
@@ -17,7 +17,7 @@ LOVDATA = "Inneholder data under Norsk lisens for offentlige data (NLOD 2.0) til
 
 def _build(args: argparse.Namespace) -> int:
     inputs = [Input(name=lawgraph.INPUT, path=str(args.corpus_graph), source="lovdata", licence="NLOD-2.0", licence_verified=True,
-                    attribution=LOVDATA, as_of=args.law_data_as_of, retrieved_at=args.retrieved_at)]
+                    attribution=LOVDATA, retrieved_at=args.retrieved_at)]
     build = Build(inputs)
     for step in STEPS:
         step(build, vars(args))
@@ -43,7 +43,7 @@ def _serve(args: argparse.Namespace) -> int:
 
     from .api import Api
 
-    app = Api(open_readonly(args.database))
+    app = Api(args.database)
     with make_server(args.host, args.port, app) as server:  # for a person at a desk; production runs the same app under a WSGI server
         print(f"build {app.manifest['build_id']} on http://{args.host}:{args.port}/v1/openapi.json", file=sys.stderr)
         server.serve_forever()
@@ -55,7 +55,6 @@ def main(argv: list[str] | None = None) -> int:
     commands = parser.add_subparsers(dest="command", required=True)
     build = commands.add_parser("build", help="make a build from pinned inputs")
     build.add_argument("--corpus-graph", type=Path, required=True, help="the combined law graph (build_corpus_graph.py)")
-    build.add_argument("--law-data-as-of", help="when Lovdata last changed the packs, if known")
     build.add_argument("--retrieved-at", help="when the packs were fetched")
     build.add_argument("--out", type=Path, required=True, help="the folder that holds builds")
     build.add_argument("--publish", action="store_true", help="point current.json at the build when it passes")
