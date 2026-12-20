@@ -589,7 +589,7 @@ ROUTES: tuple[Route, ...] = (
           ("document_indicator",)),
     Route("/v1/documents/{id}/screening", "The sections of a document by a count of what hangs on them", document_screening,
           (Param("by", "the count to order by: " + ", ".join(SCREENING_BY)), *PAGING), ("section_indicator",)),
-    Route("/v1/changes", "Documents by when their last change took effect, newest first (value case 7, first step)", changes, PAGING,
+    Route("/v1/changes", "Documents by the day their last change applies from, newest first; the day can lie ahead (value case 7, first step)", changes, PAGING,
           ("document_change", "document")),
     Route("/v1/documents/{id}/changes", "The act a document's header names as the one that changed it last", document_changes, (), ("document_change",)),
     Route("/v1/sections/{id}/changes", "The acts named in the notes under a section, newest first (value case 4)", section_changes, (), ("section_change",)),

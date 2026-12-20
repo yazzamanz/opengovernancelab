@@ -102,7 +102,7 @@ What it is not: services and forms for citizens, or the kommuner's (the register
 
 `python -m ogl_publish export … --site-url https://…` also writes `feed/changes.xml` and, when the build has forms, `feed/changes-with-forms.xml` (only documents some form states as legal basis): Atom 1.0, the 200 documents changed last, each with the act its header names, the day the change took effect, what refers to it, and how many forms rest on it. The build script passes Netlify's `URL` (or `OGL_SITE_URL`). The page links the feeds from "Sist endrede lover og forskrifter" when `data/build.json` lists them.
 
-The feed is made from the build alone: an entry's time is the day the change took effect and the feed's time is the newest of those, never the time of writing, so an unchanged build gives the same bytes. An entry's id is the document, the day and the acts, so a feed program shows a new entry when a document is changed again.
+The feed is made from the build alone: an entry's time is the day the change took effect and the feed's time is the newest of those, never the time of writing, so an unchanged build gives the same bytes. An entry's id is the document, the day and the acts as a tag URI with no address in it, so a feed program shows a new entry when a document is changed again and none when the site moves. The feed cannot know what day it is read and the header's day can lie ahead, so an entry says "gjelder fra" and never that a change has taken effect.
 
 What it is not yet (the rest of issue #120): which section changed, read by comparing two packs; a notice sent to anyone; a feed per body or per form. It does not say what a change said.
 
