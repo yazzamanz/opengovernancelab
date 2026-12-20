@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+# Builds the portal as plain files in dist/, for Netlify or any host that runs a build and serves a folder.
+#
+#   bash scripts/netlify_build.sh
+#
+# What it does, in order: installs this repository, fetches Lovdata's two packs of current law (NLOD 2.0), builds the
+# law graph, makes the build (hard checks; a failed check stops here and nothing is published), loads it, and writes
+# it out as plain files with the portal page (docs/adr/0003). Netlify then publishes dist/.
+#
+# Set OGL_PACKS_DIR to a folder that already holds the two packs to build without fetching them.
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+WORK="${OGL_WORK_DIR:-.netlify-work}"
+PACKS="${OGL_PACKS_DIR:-$WORK/packs}"
+PYTHON="${PYTHON:-python}"
+mkdir -p "$WORK" "$PACKS"
+
+echo "== install"
+"$PYTHON" -m pip install --quiet --disable-pip-version-check -e .
+
+echo "== Lovdata's packs"
+for pack in gjeldende-lover gjeldende-sentrale-forskrifter; do
+  if [ ! -s "$PACKS/$pack.tar.bz2" ]; then
+    curl -fsSL --retry 3 -o "$PACKS/$pack.tar.bz2" "https://api.lovdata.no/v1/publicData/get/$pack.tar.bz2"
+  fi
+  sha256sum "$PACKS/$pack.tar.bz2"
+done
+
+echo "== law graph"
+"$PYTHON" core/agents/law_graph_agent/benchmarks/build_corpus_graph.py \
+  --laws "$PACKS/gjeldende-lover.tar.bz2" --forskrifter "$PACKS/gjeldende-sentrale-forskrifter.tar.bz2" \
+  --out "$WORK/corpus_graph.json" --workers "$(nproc 2>/dev/null || echo 2)" > "$WORK/graph.log"
+tail -n 12 "$WORK/graph.log"
+
+echo "== build (stops here if a hard check fails)"
+rm -rf "$WORK/builds" "$WORK/served" dist
+"$PYTHON" -m ogl_publish build --corpus-graph "$WORK/corpus_graph.json" \
+  --laws "$PACKS/gjeldende-lover.tar.bz2" --forskrifter "$PACKS/gjeldende-sentrale-forskrifter.tar.bz2" \
+  --retrieved-at "$(date -u +%Y-%m-%dT%H:%M:%SZ)" --out "$WORK/builds" --publish
+build=$("$PYTHON" -c "import json; print(json.load(open('$WORK/builds/current.json'))['build_id'])")
+
+echo "== plain files"
+"$PYTHON" -m ogl_publish load "$WORK/builds/$build" --out "$WORK/served"
+"$PYTHON" -m ogl_publish export "$WORK/served/$build.sqlite" --out dist --site site/portal
+
+# The earlier page for six sections and 357 kommuner, with the data file it reads, kept at its own address.
+mkdir -p dist/forvaltningstvilling
+cp site/index.html dist/forvaltningstvilling/index.html
+cp -r site/data dist/forvaltningstvilling/data
+
+echo "== done: build $build in dist/"

@@ -188,3 +188,19 @@ def test_a_reference_to_a_number_that_two_sections_share_is_left_on_the_referenc
     assert edge["to"].startswith("law:2001-01-01-1|reference:")
     assert graph["meta"]["reference_edges_to_a_shared_section_number"] == 1
     assert graph["meta"]["resolved_reference_edges"] == 0
+
+
+def test_reading_the_files_in_several_processes_gives_the_same_graph(tmp_path):
+    """The Netlify build reads the packs in as many processes as the machine has; the graph must not depend on that."""
+    import json
+
+    link = 'Tekst, jf. <a href="lov/1999-01-01-1/§5">lov 1. januar 1999 nr. 1 § 5</a>.'
+    laws = _pack(tmp_path / "laws.tar.bz2", {
+        f"nl/nl-200{n}0101-00{n}.xml": _document(f"NL/lov/200{n}-01-01-{n}", f"LOV-200{n}-01-01-{n}", f"Lov nummer {n}", f"Lov {n}",
+                                                 sections=("1", "2")).replace(f"Tekst i Lov {n} § 1.", link) for n in range(1, 8)})
+    regulations = _pack(tmp_path / "regulations.tar.bz2", {
+        "sf/sf-20020202-0002.xml": _document("SF/forskrift/2002-02-02-2", "FOR-2002-02-02-2", "Forskrift om prøving", "Prøveforskriften"),
+        "sf/sf-20030303-0003.xml": _document("SF/forskrift/2003-03-03-3", "FOR-2003-03-03-3", "Tom forskrift", "Tom forskrift", sections=())})
+    one = json.dumps(build.build_corpus_graph(laws, regulations), sort_keys=True)
+    three = json.dumps(build.build_corpus_graph(laws, regulations, workers=3), sort_keys=True)
+    assert one == three and '"documents": 9' in one

@@ -60,6 +60,6 @@ python -m ogl_publish export served/<build id>.sqlite --out dist --site site/por
 
 The login is the account owner's to do. The two tools are the hosts' own and are not part of this repository.
 
-**Netlify, each night.** `.github/workflows/publish.yml` does all of the above on a schedule and uploads the folder. Set the secret `NETLIFY_AUTH_TOKEN` and the variable `NETLIFY_SITE_ID` in the repository's settings; without them it builds and uploads nothing. `netlify.toml` makes Netlify skip the builds that a push would start, since the site is not built from the repository.
+**Netlify builds it itself.** `netlify.toml` names `bash scripts/netlify_build.sh` as the build command and `dist` as the folder to publish. The script fetches Lovdata's two packs, builds the graph and the build (a failed hard check fails the script), and writes the plain files. A push that changes what the portal is made from starts a build; a build hook starts one whenever it is called, which is how the nightly run is done. To run it on your own machine: `OGL_PACKS_DIR=<folder with the two packs> bash scripts/netlify_build.sh`.
 
 On the pinned packs: 7,276 files, 178 MB, the largest 1.2 MB; the export takes seconds. It stops with an error if a file would pass 20 MB or the folder 18,000 files.

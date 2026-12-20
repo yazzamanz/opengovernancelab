@@ -91,16 +91,20 @@ Looked at in a browser, served by a plain file server with no API: search, forva
 
 ## Netlify, linked to the repository
 
-The owner linked the repository to a Netlify project on 20 December 2026. Netlify then published the repository as it is: the front page was "not found", and the portal page under `/site/portal/` had no data. Two files change that:
+The owner linked the repository to a Netlify project on 20 December 2026 and wants Netlify to build it, each night and when the repository changes. Netlify first published the repository as it is: the front page was "not found" and the portal page had no data. Two files change that:
 
-- `netlify.toml` tells Netlify to skip every build a push starts. The site is not built from the repository, since the data is not in it.
-- `.github/workflows/publish.yml` runs each night and by hand: it fetches Lovdata's two packs, builds the graph, makes the build (and stops if a hard check fails), writes it out as plain files, and uploads the folder to Netlify with Netlify's own command-line tool. It needs a Netlify access token as the secret `NETLIFY_AUTH_TOKEN` and the project's id as the variable `NETLIFY_SITE_ID`; the owner sets both. Without them it builds and checks, and uploads nothing.
+- **`scripts/netlify_build.sh`** is the build. It installs the repository, fetches Lovdata's two packs, builds the law graph, makes the build with its hard checks, loads it, and writes the plain files into `dist/` with the portal page. A failed check fails the script, and Netlify keeps what was published before. The earlier page for six sections is copied to `dist/forvaltningstvilling/`.
+- **`netlify.toml`** names that script as the build command, `dist` as the folder to publish, and Python 3.12. It also says when to build: when a build hook asked for it (the nightly run), or when a push changed what the portal is made from (`core/publish`, the law graph agent, `site`, the script, the configuration). Other pushes are skipped.
 
-Until the workflow has uploaded once, the site keeps showing what Netlify published last.
+The script is not tied to Netlify. Cloudflare Pages takes the same command and the same folder.
+
+**The nightly run is the owner's to set up on Netlify:** a build hook for the project, called once a night (Netlify's scheduled functions can do that). Lovdata's packs carry times around 02:30 UTC.
+
+**Time.** In a clean copy with a new Python environment and the packs already on disk, the whole script took 1 minute on a desk machine with 20 cores. The law graph is read in as many processes as the machine has; the graph is the same byte for byte whatever the number (checked against the graph QA built: same checksum). On one core that step takes about a minute and a half of processor time. Netlify's build limit as I know it is 15 minutes.
 
 ## Not done
 
-- The workflow has not run. It cannot be tried before it is on the default branch and the owner has set the token.
+- The build has not run on Netlify. It ran in a clean copy on a desk machine. What can differ there: the build image's Python and `curl`, the number of cores, and the two environment variables the skip rule reads (`INCOMING_HOOK_TITLE`, `INCOMING_HOOK_URL`), which are from my knowledge of Netlify and not tried.
 - The reader in the page is now run by a test (Node) against the API on the same build, for documents, sections, references, EU acts and searches. The views that draw the page are still tested by hand in a browser.
 - The limits of Netlify were not looked up; the figures above are well inside what I know of them.
-- The nightly run fetches both packs whole each night and uploads the whole folder; Netlify keeps the files that did not change.
+- Each build fetches both packs whole from Lovdata and writes the whole folder; Netlify keeps the files that did not change.
