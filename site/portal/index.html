@@ -409,7 +409,7 @@ function referenceBlock(title, path, incoming, totals) {
   const show = type => references(holder, path, incoming, type).catch(fail);
   chips.append(el("button", { type: "button", onclick: () => show(null) }, "Alle " + total),
     ...Object.entries(totals).map(([type, n]) => el("button", { type: "button", onclick: () => show(type) }, n + " " + (TYPE_IN[type] || type))));
-  return [el("h3", {}, title + " (" + total + ")"), total ? chips : el("p", { class: "soft" }, "Ingen i datagrunnlaget."), holder];
+  return [el("h3", { id: "liste-alle", tabindex: "-1" }, title + " (" + total + ")"), total ? chips : el("p", { class: "soft" }, "Ingen i datagrunnlaget."), holder];
 }
 
 // ---- the explorer: a section at the centre of what it is connected to ----------------------------------------
@@ -436,6 +436,10 @@ const KINDS_OF_LINK = {
   ut: { label: "Paragrafen viser til", line: "dashed", cls: "g-ut" },
   eu: { label: "EU-rettsakter i paragrafen", line: "solid", cls: "g-eu" },
   over: { label: "Står i", line: "solid", cls: "g-over" },
+  paragraf: { label: "Paragrafer flest viser til", line: "solid", cls: "g-over" },
+  gjennomforer: { label: "Sier selv at det gjennomfører", line: "solid", cls: "g-eu" },
+  nevner: { label: "Nevner rettsakten", line: "dashed", cls: "g-henviser" },
+  sistendret: { label: "Sist endret ved", line: "dotted", cls: "g-endrer" },
 };
 // One picture of a node and what is nearest to it. Every node is a link; the same content stands as lists below it,
 // so nothing is only in the picture.
@@ -468,7 +472,7 @@ function focusGraph(centre, groups) {
       const [x, y] = place();
       lines.append(svg("line", { x1: cx, y1: cy, x2: x, y2: y, class: "edge " + kind.cls + " " + kind.line }));
       nodes.append(box(x, y, 168, 46, kind.cls + " more", "+ " + number(g.nodes.length - g.picked.length) + " til", "se listen under", null,
-        kind.label + ": " + (g.nodes.length - g.picked.length) + " til, se listen under", () => { const t = document.getElementById("liste-" + g.key); if (t) { t.scrollIntoView(); t.focus({ preventScroll: true }); } }));
+        kind.label + ": " + (g.nodes.length - g.picked.length) + " til, se listen under", () => { const t = document.getElementById("liste-" + g.key) || document.getElementById("liste-alle"); if (t) { t.scrollIntoView(); t.focus({ preventScroll: true }); } }));
     }
   }
   nodes.append(box(cx, cy, 210, 58, "centre", short(centre.label, 26), centre.sub ? short(centre.sub, 32) : null, null, centre.label));
@@ -583,6 +587,26 @@ async function documentView(id) {
   const loadSections = async (after, button) => { const b = await api("/documents/" + enc(id) + "/sections", { limit: 200, after }); addSections(b); button.remove(); const n = more(b, loadSections); if (n) sectionHolder.append(n); };
   const nextSections = more(sections, loadSections); if (nextSections) sectionHolder.append(nextSections);
   const carried = acts.data.filter(a => a.carries_out > 0), named = acts.data.filter(a => a.carries_out === 0);
+  // The document at the centre of what is nearest to it: its most referred sections, the documents that are issued
+  // under it or refer to it (each with how many of its provisions do), the EU acts it links, and its last change.
+  const into = await all("/documents/" + enc(id) + "/referred-by");
+  const byDocument = type => {
+    const found = new Map();
+    for (const r of into.data) if (r.type === type && r.from_document_id !== d.id) {
+      const at = found.get(r.from_document_id) || { label: docName(r.from_document_title, r.from_document_short_title), hash: "document/" + enc(r.from_document_id), n: 0 };
+      at.n += 1; found.set(r.from_document_id, at);
+    }
+    return [...found.values()].sort((x, y) => y.n - x.n).map(n => ({ ...n, sub: number(n.n) + (n.n === 1 ? " bestemmelse" : " bestemmelser") }));
+  };
+  const allSections = await all("/documents/" + enc(id) + "/sections");
+  const most = allSections.data.filter(x => x.referred_by > 0).sort((x, y) => y.referred_by - x.referred_by)
+    .map(x => ({ label: sectionName(x.number), sub: number(x.referred_by) + " viser hit", hash: "section/" + enc(x.id) }));
+  const euNodes = [...carried, ...named].map(a => ({ label: a.act.toUpperCase(), sub: a.carries_out ? "sier selv: gjennomfører" : "nevnt", hash: "eu-act/" + enc(a.act) }));
+  const picture = focusGraph({ label: short(docName(d.title, d.short_title), 26), sub: KIND[d.kind] || d.kind }, [
+    { key: "paragraf", nodes: most, max: 4 }, { key: "hjemmel", nodes: byDocument("HJEMLER"), max: 3 }, { key: "henviser", nodes: byDocument("HENVISER_TIL"), max: 3 },
+    { key: "eu", nodes: euNodes, max: 3 }, { key: "sistendret", nodes: lastChange.map(c => ({ label: actWords(c.act_href), sub: c.in_force ? "i kraft " + day(c.in_force) : null, hash: null })), max: 1 },
+  ]);
+  const hasPicture = most.length || into.data.length || euNodes.length || lastChange.length;
   const actItem = a => el("li", {}, link("eu-act/" + enc(a.act), a.act.toUpperCase()), " ", el("span", { class: "soft" }, a.mentions + (a.mentions === 1 ? " lenke" : " lenker")));
   const inBlock = referenceBlock("Hva viser til dokumentet eller en av paragrafene", "/documents/" + enc(id) + "/referred-by", true, incoming.page.total_by_type);
   show(trailBar(),
@@ -591,8 +615,11 @@ async function documentView(id) {
     d.eli ? el("p", { class: "soft" }, "Kjennemerke (ELI): ", d.eli) : null,
     lastChange.length ? el("p", {}, el("span", { class: "tag draft" }, "Sist endret"), " ", lastChange[0].in_force ? "Siste endring trådte i kraft " + day(lastChange[0].in_force) + ", ved " : "Ved ",
       lastChange.map((c, i) => [i ? ", " : "", actWords(c.act_href)]), ". ", lastChange[0].sections_naming_the_act ? number(lastChange[0].sections_naming_the_act) + " paragrafer nevner den i sin note." : "") : null,
-    el("h3", {}, "Paragrafer (" + d.sections + ")"), d.sections ? sectionHolder : el("p", { class: "soft" }, "Dokumentet har ingen paragrafer i datagrunnlaget."),
-    acts.data.length ? [el("h3", {}, "EU-rettsakter dokumentet lenker til (" + acts.data.length + (acts.page.next_after ? "+" : "") + ")"),
+    hasPicture ? [el("p", { class: "overline" }, "Utforsker"), el("h2", { class: "small" }, "Dokumentet og det det henger sammen med"),
+      el("p", { class: "soft" }, "Velg en boks for å sette den i midten. Tallene under hver boks sier hvor mange bestemmelser som viser hit, eller hvor mange som viser til paragrafen."), picture,
+      into.cut ? el("p", { class: "soft" }, "Bildet bygger på de første 1000 henvisningene til dokumentet.") : null] : null,
+    el("h3", { id: "liste-paragraf", tabindex: "-1" }, "Paragrafer (" + d.sections + ")"), d.sections ? sectionHolder : el("p", { class: "soft" }, "Dokumentet har ingen paragrafer i datagrunnlaget."),
+    acts.data.length ? [el("h3", { id: "liste-eu", tabindex: "-1" }, "EU-rettsakter dokumentet lenker til (" + acts.data.length + (acts.page.next_after ? "+" : "") + ")"),
       carried.length ? [el("p", {}, el("span", { class: "tag strong" }, "Dokumentet sier selv at det gjennomfører"), " (EØS-henvisning i hodet, eller «gjelder som forskrift/lov»)"), el("ul", {}, carried.map(actItem))] : null,
       named.length ? [el("p", {}, el("span", { class: "tag" }, "Nevnt"), " (også endringsrettsakter)"), el("ul", {}, named.map(actItem))] : null, caveats(acts)] : null,
     ...inBlock, caveats(incoming));
@@ -614,10 +641,17 @@ async function euAct(act) {
   const body = await load(null, null);
   const other = body.page.other_form;
   visit("EU " + act.toUpperCase());
+  const linking = await all("/eu-acts/" + enc(act));
+  const node = r => ({ label: short(docName(r.title, r.short_title), 24), sub: number(r.mentions) + (r.mentions === 1 ? " lenke" : " lenker"), hash: "document/" + enc(r.document_id), n: r.mentions });
+  const picture = focusGraph({ label: act.toUpperCase(), sub: "EU-rettsakt" }, [
+    { key: "gjennomforer", nodes: linking.data.filter(r => r.carries_out).map(node).sort((x, y) => y.n - x.n), max: 5 },
+    { key: "nevner", nodes: linking.data.filter(r => !r.carries_out).map(node).sort((x, y) => y.n - x.n), max: 5 }]);
   show(trailBar(), el("h1", { class: "small" }, "EU-rettsakt " + act.toUpperCase()),
     el("p", { class: "soft" }, "Nummeret er hentet fra lenken i kilden, slik det står der. Lover og forskrifter som lenker til rettsakten:"),
     other ? el("p", {}, "Samme nummer er også skrevet ", link("eu-act/" + enc(other.act), other.act.toUpperCase()), " i lenker, i " + other.documents +
       (other.documents === 1 ? " dokument" : " dokumenter") + " som ikke står i denne listen. De to skrivemåtene er ikke slått sammen, fordi det ikke er kjent hva stjernen betyr.") : null,
+    el("p", { class: "overline" }, "Utforsker"), el("h2", { class: "small" }, "Rettsakten og dokumentene som lenker til den"), picture,
+    el("h3", { id: "liste-alle", tabindex: "-1" }, "Alle dokumenter som lenker til rettsakten"),
     wrap, caveats(body));
   foot(body);
 }
@@ -646,6 +680,7 @@ async function changesView() {
   visit("Sist endret");
   show(trailBar(), el("p", { class: "overline" }, "Verdieksempel 5 · første steg mot varsling"), el("h1", { class: "small" }, "Sist endrede lover og forskrifter"),
     el("p", { class: "lead" }, "Dokumentene er ordnet etter når siste endring trådte i kraft, nyeste først, med det som henger på hvert av dem. Listen bygger på det Lovdatas filer selv sier om endringer."),
+    el("p", { class: "soft" }, "For lover står det hvor mange paragrafer som nevner endringen i sin note. For forskrifter står det ikke: notene under forskrifter er ikke lest."),
     wrap, caveats(body));
   foot(body);
 }

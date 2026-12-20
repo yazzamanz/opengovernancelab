@@ -175,12 +175,18 @@ def export(database: Path, out: Path, site: Path | None = None) -> dict[str, Any
                               'SUM(relation = \'names\') AS names FROM "eu_act_mention" WHERE document_id = ? AND section_id IS NOT NULL '
                               'GROUP BY section_id, act ORDER BY section_id, act', (key,)):
             in_sections[row["section_id"]].append([row["act"], row["mentions"], row["carries_out"], row["names"]])
-        history: dict[str, list[dict[str, Any]]] = defaultdict(list)
+        # A section's history: the acts its note names, newest first. The note's own words are long and the same for every
+        # act it names, so each note is written once per section and the rows point at it by place.
+        history: dict[str, dict[str, list[Any]]] = {}
         for row in db.execute('SELECT c.section_id, c.id, c.act_id, c.act_href, c.act_date, c.role, c.note, d.title AS act_title, d.short_title AS act_short_title '
                               'FROM "section_change" AS c LEFT JOIN "document" AS d ON d.id = c.act_id WHERE c.document_id = ? AND c.section_id IS NOT NULL '
                               "ORDER BY c.section_id, COALESCE(c.act_date, '') DESC, c.id", (key,)):
             entry = dict(row)
-            history[entry.pop("section_id")].append(entry)
+            of_section = history.setdefault(entry.pop("section_id"), {"notes": [], "rows": []})
+            note = entry.pop("note")
+            if note not in of_section["notes"]:
+                of_section["notes"].append(note)
+            of_section["rows"].append({**entry, "note": of_section["notes"].index(note)})
         size = writer.write(f"data/doc/{file_name(key)}.json", {
             "build": manifest["build_id"],  # every document file names its build, so one kept by a cache from an older build is seen
             "document": dict(document),
@@ -191,7 +197,7 @@ def export(database: Path, out: Path, site: Path | None = None) -> dict[str, Any
                            r["href"], r["evidence"]] for r in outgoing],
             "eu_acts": [list(a) for a in acts],
             "section_eu_acts": in_sections,  # section id -> the EU acts linked from inside it
-            "section_changes": history,       # section id -> the acts named in the notes under it, newest first
+            "section_changes": history,       # section id -> {notes: the notes' words, rows: the acts named, newest first, each with the place of its note}
             "last_change": [dict(r) for r in _rows(db, 'SELECT document_id, ordinal, act_id, act_href, from_date, in_force, sections_naming_the_act '
                                                        'FROM "document_change" WHERE document_id = ? ORDER BY ordinal', (key,))],
         })

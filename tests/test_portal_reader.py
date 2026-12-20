@@ -246,3 +246,18 @@ def test_a_brief_document_answer_has_the_same_counts_as_the_whole_one(both):
     # QA on PR 133: what lands on the document or a section of it; and of that, what comes from another document
     assert (whole["referred_by"], whole["referred_by_all"], whole["referred_by_others"]) == (0, 3, 2)
     assert whole["referred_by_all"] == sum(from_api(api, f"/documents/{LAW}/referred-by", {"limit": 1})["page"]["total_by_type"].values())
+
+
+def test_documents_and_eu_acts_have_the_picture_too_and_the_change_list_says_what_is_not_read():
+    page = (ROOT / "site" / "portal" / "index.html").read_text("utf-8")
+    assert "Dokumentet og det det henger sammen med" in page and "Rettsakten og dokumentene som lenker til den" in page
+    assert 'id: "liste-paragraf"' in page and 'id: "liste-eu"' in page and 'id: "liste-alle"' in page   # where "+ N til" in a picture leads
+    assert "For forskrifter står det ikke: notene under forskrifter er ikke lest." in page
+
+
+def test_a_note_is_in_a_document_file_once_and_the_reader_puts_it_back_on_every_row(both):
+    folder, api = both
+    kept = json.loads((folder / "data" / "doc" / "law-2001-01-01-1.json").read_text("utf-8"))["section_changes"][S1]
+    assert len(kept["notes"]) == 1 and [r["note"] for r in kept["rows"]] == [0, 0, 0]
+    (answer,), _ = run_reader(folder, [(f"/sections/{S1}/changes", {})])
+    assert answer["body"]["data"] == from_api(api, f"/sections/{S1}/changes", {})["data"]

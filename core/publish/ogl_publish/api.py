@@ -319,7 +319,8 @@ CHANGES_ARE = ("A change is what Lovdata's pack says of one: the note under a pa
                "header's word on which act changed a document last. The notes of regulations are not read. What a change said is not here: "
                "the packs hold the law as it stands, not as it stood. Nothing after the date of the packs is here.")
 CHANGES_REACH = ("What hangs on a changed document is counted from the links in the data: its sections that name the act, and what refers to "
-                 "the document from other documents. It says what is connected to it, not what the change meant for any of that.")
+                 "the document from other documents. It says what is connected to it, not what the change meant for any of that. "
+                 "For a regulation no section is counted as naming the act: the notes under regulations are not read.")
 
 
 def section_changes(request: Request) -> Answer:
@@ -419,7 +420,8 @@ NORWEGIAN: dict[str, str] = {
                   "opplysning om hvilken lov eller forskrift som endret dokumentet sist. Notene i forskrifter er ikke lest. Hva en endring gikk ut på, "
                   "står ikke her: filene har loven slik den er nå, ikke slik den var. Ingenting etter datoen for filene er med."),
     CHANGES_REACH: ("Det som henger på et endret dokument, er talt fra lenkene i dataene: paragrafene som nevner endringsloven, og det som viser til "
-                    "dokumentet fra andre dokumenter. Tallet sier hva som er knyttet til dokumentet, ikke hva endringen betydde for noe av det."),
+                    "dokumentet fra andre dokumenter. Tallet sier hva som er knyttet til dokumentet, ikke hva endringen betydde for noe av det. "
+                    "For en forskrift telles ingen paragrafer som nevner endringen: notene under forskrifter er ikke lest."),
     SEARCH_WORDS: ("Ordsøk: et ord finnes slik det er skrevet, eller etter begynnelsen med * til slutt. Søket vet ikke at to ord betyr det samme. "
                    "Et treff er en post med ord fra kilden, aldri et skrevet svar."),
     SEARCH_SIGN: ("Tegnet § søkes det ikke etter, og et tall finnes hvor som helst i teksten. "

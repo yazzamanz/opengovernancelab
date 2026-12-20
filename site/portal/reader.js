@@ -226,7 +226,10 @@ async function staticApi(path, params) {
   }
   if (parts[0] === "sections") {
     const [doc, section] = await documentOfSection(parts[1]);
-    if (parts[2] === "changes") return envelope((doc.section_changes || {})[section.id] || [], "section_changes");
+    if (parts[2] === "changes") {
+      const kept = (doc.section_changes || {})[section.id] || { notes: [], rows: [] };  // each note is in the file once; put its words back on every row
+      return envelope(kept.rows.map(r => ({ ...r, note: kept.notes[r.note] })), "section_changes");
+    }
     if (parts[2] === "eu-acts") return envelope(((doc.section_eu_acts || {})[section.id] || []).map(a => ({ act: a[0], mentions: a[1], carries_out: a[2], names: a[3] })), "eu_acts");
     if (parts[2] === "referred-by") return staticReferences(doc, doc.referred_by.filter(r => r[4] === section.id), true, params);
     if (parts[2] === "refers-to") return staticReferences(doc, doc.refers_to.filter(r => r[1] === section.id), false, params);
