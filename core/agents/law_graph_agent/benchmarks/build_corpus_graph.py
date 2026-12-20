@@ -39,6 +39,7 @@ from law_graph_agent.packs import pack_date  # noqa: E402
 from law_graph_agent.parser import parse_law_html  # noqa: E402
 
 KEPT_LANGUAGE = "nb"
+SHARED_NUMBER = ""  # in the section index: more than one section of the document carries this number
 _LANG_RE = re.compile(r"<html[^>]*\blang=[\"']([a-zA-Z-]+)[\"']")
 
 DEFAULT_LAWS = Path("/tmp/nlod/gjeldende-lover.tar.bz2")
@@ -171,13 +172,16 @@ def build_corpus_graph(laws_pack: Path, forskrift_pack: Path) -> dict[str, Any]:
             parent = nodes_by_id.get(str(node["law_id"]))
             parent_lov = str(parent.get("lov_id")) if parent else ""
             if parent_lov:
-                section_index[(parent_lov, str(node["number"]).lower())] = str(node["id"])
+                keys = [(parent_lov, str(node["number"]).lower())]
                 if parent and parent.get("type") == "forskrift":
-                    section_index[
-                        (f"forskrift:{parent_lov}", str(node["number"]).lower())
-                    ] = str(node["id"])
+                    keys.append((f"forskrift:{parent_lov}", str(node["number"]).lower()))
+                for key in keys:
+                    # Two sections of one document with the same number (a part or annex that starts again
+                    # at § 1): Lovdata's link names the number alone, so neither is picked (issue #114).
+                    section_index[key] = SHARED_NUMBER if key in section_index and section_index[key] != str(node["id"]) else str(node["id"])
 
     resolved_edges = 0
+    shared_number_edges = 0
     rewritten: list[dict[str, Any]] = []
     seen_rewritten: set[tuple[str, str, str]] = set()
     for edge in edges:
@@ -193,9 +197,12 @@ def build_corpus_graph(laws_pack: Path, forskrift_pack: Path) -> dict[str, Any]:
                 if href.startswith("forskrift/") or "/forskrift/" in href:
                     lookup_law = f"forskrift:{target_law}"
                 if target_section:
-                    resolved_id = section_index.get(
-                        (lookup_law, str(target_section).lower())
-                    ) or section_index.get((str(target_law), str(target_section).lower()))
+                    found = section_index.get((lookup_law, str(target_section).lower()))
+                    if found is None:
+                        found = section_index.get((str(target_law), str(target_section).lower()))
+                    if found == SHARED_NUMBER:
+                        shared_number_edges += 1
+                    resolved_id = found or None
                 else:
                     resolved_id = doc_index.get(lookup_law) or doc_index.get(str(target_law))
                     if not resolved_id:
@@ -217,6 +224,9 @@ def build_corpus_graph(laws_pack: Path, forskrift_pack: Path) -> dict[str, Any]:
             "source": "gjeldende-lover+gjeldende-sentrale-forskrifter",
             "agent": "law_graph_agent",
             "resolved_reference_edges": resolved_edges,
+            # Reference edges left on the reference node because the section number named is carried by more
+            # than one section of the target document.
+            "reference_edges_to_a_shared_section_number": shared_number_edges,
             # When Lovdata last changed each pack: the time of the newest file in it.
             "pack_dates": {"laws": pack_date(laws_pack), "regulations": pack_date(forskrift_pack)},
             "files": files,
@@ -253,7 +263,7 @@ def main(argv: list[str] | None = None) -> int:
                 "nodes": len(graph["nodes"]),
                 "edges": len(graph["edges"]),
                 **{key: value for key, value in graph["meta"].items()
-                   if key in ("resolved_reference_edges", "pack_dates", "files", "documents", "documents_without_sections",
+                   if key in ("resolved_reference_edges", "reference_edges_to_a_shared_section_number", "pack_dates", "files", "documents", "documents_without_sections",
                               "sections_sharing_a_number_within_a_document", "files_left_out", "same_document_id")},
             },
             indent=2,

@@ -49,3 +49,10 @@ def test_a_law_with_no_sections_and_no_lovdata_header_is_refused():
     with pytest.raises(InputError, match="no sections extracted"):
         parse_law_html("<html><head><title>Lov om prøving</title></head><body><p>Tekst uten paragrafer.</p></body></html>",
                        source="nl/nl-20010101-001.xml")
+
+
+@pytest.mark.parametrize(("data_name", "value", "number"), [("a1", "Article 1", "art-1"), ("a5a", "Artikel 5a", "art-5a")])
+def test_an_article_headed_in_another_language_is_numbered_from_its_name(data_name, value, number):
+    """Issue #114: 50 such articles in five regulations in the pinned pack had no section node."""
+    found = sections(article(data_name, value, "paragraf-1"))
+    assert [n["number"] for n in found] == [number]

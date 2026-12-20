@@ -2174,6 +2174,10 @@ def _extract_article_number(article: Tag) -> str | None:
         number = _parse_article_number(data_name)
         if number is None and re.fullmatch(rf"a[IVXLCDM]+", data_name, re.I):
             number = f"art-{data_name[1:].upper()}"
+        # "a5", "a5a": Lovdata's own name for article 5 and 5a. The heading may be in another language
+        # ("Article 5", "Artikel 5a") and is then not read, so the name is used (issue #114).
+        if number is None and (named := re.fullmatch(rf"a(\d+[{LETTER}]?)", data_name, re.I)):
+            number = f"art-{named.group(1)}"
         if number is None and "/" in data_name:
             number = data_name.replace("/", "-")
         elif number is None and re.fullmatch(rf"\d+[{LETTER}]?", data_name.strip()):
