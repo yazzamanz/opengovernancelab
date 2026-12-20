@@ -883,6 +883,12 @@ def test_a_build_without_lovtidend_says_nothing_of_where_acts_came_from(tmp_path
 
 # --- services of kommuner and the catalogue's services (issue #23) -----------------------------------------------
 
+def test_the_page_does_not_say_that_a_section_gives_what_the_project_only_read_out_of_it():
+    """QA on PR 145: "paragrafene som gir rettigheten og plikten" states the project's reading as what the law does."""
+    page = (Path(__file__).resolve().parents[1] / "site" / "portal" / "index.html").read_text("utf-8")
+    assert "som gir rettigheten" not in page and "lest ut av" in page
+
+
 def test_a_service_type_comes_with_the_sections_it_is_read_from_and_says_it_is_a_draft(api: Api):
     body = get(api, f"/v1/service-types/{TYPE}")
     data = body["data"]
