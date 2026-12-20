@@ -69,13 +69,195 @@ function el(tag, attrs, ...children) {
   for (const child of children.flat(Infinity)) if (child !== null && child !== undefined && child !== false) node.append(child.nodeType ? child : document.createTextNode(String(child)));
   return node;
 }
-async function api(path, params) {
+async function serverApi(path, params) {
   const query = new URLSearchParams(Object.entries(params || {}).filter(([, v]) => v !== null && v !== undefined && v !== ""));
   const response = await fetch(API + path + (query.size ? "?" + query : ""));
   const body = await response.json();
   if (!response.ok) throw new Error(body.error ? body.error.message : response.statusText);
   return body;
 }
+
+// ---- the same answers read from plain files (a static host: Cloudflare Pages, Netlify) -------------------
+// The folder "data/" is one build written out by `ogl_publish export`. Each function below gives the page what
+// the API route of the same name gives, so the views do not know which of the two they read.
+const files = new Map();
+function file(name) {
+  if (!files.has(name)) files.set(name, fetch("data/" + name).then(r => { if (!r.ok) throw new Error("Fant ikke " + name); return r.json(); }));
+  return files.get(name);
+}
+const fileName = id => id.replace(/:/g, "-");
+let catalogue = null;
+async function documents() {
+  if (!catalogue) {
+    const rows = await file("documents.json");
+    catalogue = { rows, byId: new Map(rows.map((r, i) => [r[0], i])) };
+  }
+  return catalogue;
+}
+async function envelope(data, kind, page, extraCaveats) {
+  const build = await file("build.json");
+  return { data, build: build.build, provenance: build.provenance[kind === "eu_acts" ? "eu_acts" : "law_graph"],
+           statements: build.statements[kind] || { link_class: null, review_status: null },
+           caveats: [...(extraCaveats || []), ...(build.caveats[kind] || [])], ...(page ? { page } : {}) };
+}
+function paged(rows, params) {
+  const limit = Number(params.limit || 50), start = Number(params.after || 0);
+  return [rows.slice(start, start + limit), { limit, next_after: start + limit < rows.length ? String(start + limit) : null }];
+}
+async function documentFile(id) {
+  const docs = await documents();
+  if (!docs.byId.has(id)) throw new Error("Ingen lov eller forskrift har id " + id + " i dette bygget");
+  return file("doc/" + fileName(id) + ".json");
+}
+async function documentOfSection(id) {  // a section id names the date and number, not whether it is a law or a regulation
+  const lov = id.split(":")[1], docs = await documents();
+  for (const candidate of ["law:" + lov, "forskrift:" + lov]) {
+    if (!docs.byId.has(candidate)) continue;
+    const doc = await file("doc/" + fileName(candidate) + ".json");
+    const found = doc.sections.find(s => s.id === id);
+    if (found) return [doc, found];
+  }
+  throw new Error("Ingen paragraf har id " + id + " i dette bygget");
+}
+async function referenceRows(doc, rows, incoming) {
+  const docs = await documents();
+  const title = id => { const r = docs.rows[docs.byId.get(id)]; return r ? [r[3], r[4]] : [id, null]; };
+  const numberOf = new Map(doc.sections.map(s => [s.id, s.number]));
+  const own = doc.document;
+  return rows.map(r => {
+    if (incoming) {
+      const [type, fromDoc, fromSection, fromNumber, toId, evidence] = r;
+      const [t, st] = title(fromDoc);
+      return { type, evidence, from_document_id: fromDoc, from_document_title: t, from_document_short_title: st, from_section_id: fromSection,
+               from_section_number: fromNumber, to_id: toId, to_kind: numberOf.has(toId) ? "section" : own.kind, to_document_id: own.id,
+               to_document_title: own.title, to_document_short_title: own.short_title, to_section_number: numberOf.get(toId) ?? null };
+    }
+    const [type, fromSection, toId, toKind, toDoc, toNumber, citation, href, evidence] = r;
+    const [t, st] = toDoc ? title(toDoc) : [null, null];
+    return { type, evidence, citation, href, from_document_id: own.id, from_document_title: own.title, from_document_short_title: own.short_title,
+             from_section_id: fromSection, from_section_number: numberOf.get(fromSection) ?? null, to_id: toId, to_kind: toKind, to_document_id: toDoc,
+             to_document_title: t, to_document_short_title: st, to_section_number: toNumber };
+  });
+}
+async function staticReferences(doc, rows, incoming, params) {
+  const totals = {};
+  for (const r of rows) totals[r[0]] = (totals[r[0]] || 0) + 1;
+  const wanted = params.type ? rows.filter(r => r[0] === params.type) : rows;
+  const [slice, page] = paged(wanted, params);
+  page.total_by_type = Object.fromEntries(Object.entries(totals).sort());
+  return envelope(await referenceRows(doc, slice, incoming), "references", page);
+}
+const wordsOf = text => (String(text || "").toLowerCase().match(/[\p{L}\p{N}_]+/gu) || []);
+async function wordLists(word, prefix) {
+  const index = await file("search/index.json");
+  if (!prefix && index.too_common.includes(word)) return { tooCommon: true, lists: [] };
+  const key = n => { const k = word.slice(0, n); return /^[a-z0-9æøå]+$/.test(k) ? k : "_"; };
+  let name = index.files[key(2)];
+  if (name === null) name = word.length >= 3 && key(3) !== "_" ? index.files[key(3)] : index.files[key(2) + "_"];
+  if (name === undefined && word.length < 2) name = undefined;
+  if (!name) return { tooCommon: false, lists: [] };
+  const shard = await file("search/" + name);
+  const open = packed => { let n = 0; return packed.map(step => (n += step)); };
+  if (!prefix) return { tooCommon: false, lists: shard[word] ? [open(shard[word])] : [] };
+  return { tooCommon: false, lists: Object.keys(shard).filter(w => w.startsWith(word)).slice(0, 200).map(w => open(shard[w])) };
+}
+async function searchSections(q, limit) {
+  const asked = (q.match(/[\p{L}\p{N}_]+(?:-[\p{L}\p{N}_]+)*\*?/gu) || []).slice(0, 12);
+  if (!asked.length) throw new Error("Skriv minst ett ord");
+  const notes = [];
+  if (q.includes("§")) notes.push("The sign § is not searched for, and a number is found wherever it stands in the text.");
+  let hits = null;
+  for (const raw of asked) {
+    const prefix = raw.endsWith("*");
+    for (const word of wordsOf(raw)) {  // "helse-og" in the text is two words in the index
+      const found = await wordLists(word, prefix);
+      if (found.tooCommon) { notes.push("The word '" + word + "' stands in too many sections to be searched for and was left out."); continue; }
+      const any = new Set(found.lists.flat());
+      hits = hits === null ? any : new Set([...hits].filter(n => any.has(n)));
+    }
+  }
+  const numbers = [...(hits || [])].sort((x, y) => x - y);
+  const index = await file("search/index.json"), docs = await documents();
+  const candidates = numbers.slice(0, 400);
+  const rows = await Promise.all(candidates.map(async n => {
+    const part = await file("search/s-" + Math.floor(n / index.sections_per_file) + ".json");
+    const [id, docIndex, number, title] = part[n % index.sections_per_file];
+    const d = docs.rows[docIndex];
+    return { id, document_id: d[0], document_title: d[3], document_short_title: d[4], number, title, status: null, snippet: null };
+  }));
+  const plain = asked.map(w => w.replace(/\*$/, "").toLowerCase());
+  const inTitle = r => plain.filter(w => (r.title || "").toLowerCase().includes(w)).length;
+  rows.sort((x, y) => inTitle(y) - inTitle(x));  // sections with the words in the title first; otherwise the order of the files
+  const shown = rows.slice(0, limit);
+  await Promise.all(shown.slice(0, 20).map(async row => {  // words from the source around the first hit, for the first twenty
+    const doc = await file("doc/" + fileName(row.document_id) + ".json");
+    const section = doc.sections.find(s => s.id === row.id);
+    row.status = section ? section.status : null;
+    const text = section && section.text ? section.text.replace(/\s+/g, " ") : "";
+    const lower = text.toLowerCase();
+    let at = -1;
+    const index = await file("search/index.json");
+    for (const w of plain) { if (index.too_common.includes(w)) continue; at = lower.search(new RegExp("(?<![\\p{L}\\p{N}_])" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "u")); if (at >= 0) break; }
+    if (at < 0) { row.snippet = text.slice(0, 160); return; }
+    const from = Math.max(0, at - 70), piece = text.slice(from, at + 110);
+    let out = (from ? "… " : "") + piece + (at + 110 < text.length ? " …" : "");
+    for (const raw of asked) {  // a whole word as asked for; with * also the words that begin so
+      const w = raw.replace(/\*$/, "").toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      out = out.replace(new RegExp("(?<![\\p{L}\\p{N}_\\[])(" + w + (raw.endsWith("*") ? "[\\p{L}\\p{N}_]*" : "") + ")(?![\\p{L}\\p{N}_])", "giu"), "[$1]");
+    }
+    row.snippet = out;
+  }));
+  if (numbers.length > shown.length) notes.push(numbers.length + " sections hold all the words; the first " + shown.length + " are shown.");
+  return envelope(shown, "search", null, notes);
+}
+async function staticApi(path, params) {
+  params = params || {};
+  const parts = path.split("/").filter(Boolean).map(decodeURIComponent);
+  const docs = await documents();
+  if (parts[0] === "search") {
+    if ((params.in || "section") === "section") return searchSections(params.q || "", Number(params.limit || 50));
+    const words = wordsOf(params.q);
+    const rows = docs.rows.filter(r => words.every(w => ((r[3] || "") + " " + (r[4] || "")).toLowerCase().includes(w))).slice(0, Number(params.limit || 50))
+      .map(r => ({ id: r[0], kind: r[1], lov_id: r[2], title: r[3], short_title: r[4] }));
+    return envelope(rows, "search", null);
+  }
+  if (parts[0] === "sections") {
+    const [doc, section] = await documentOfSection(parts[1]);
+    if (parts[2] === "referred-by") return staticReferences(doc, doc.referred_by.filter(r => r[4] === section.id), true, params);
+    if (parts[2] === "refers-to") return staticReferences(doc, doc.refers_to.filter(r => r[1] === section.id), false, params);
+    const byId = new Map(doc.chapters.map(c => [c[0], c]));
+    const chain = [];
+    for (let c = byId.get(section.chapter_id); c && chain.length < 12; c = byId.get(c[1])) chain.push({ id: c[0], parent_chapter_id: c[1], number: c[2], title: c[3] });
+    return envelope({ ...section, document_id: doc.document.id, document: doc.document, chapters: chain }, "section");
+  }
+  if (parts[0] === "documents") {
+    const doc = await documentFile(parts[1]);
+    if (!parts[2]) return envelope(doc.document, "section");
+    if (parts[2] === "sections") { const [rows, page] = paged(doc.sections.map(s => ({ ...s, text: undefined, document_id: doc.document.id })), params); return envelope(rows, "section", page); }
+    if (parts[2] === "referred-by") return staticReferences(doc, doc.referred_by, true, params);
+    if (parts[2] === "eu-acts") {
+      const [rows, page] = paged(doc.eu_acts.map(a => ({ act: a[0], document_id: doc.document.id, mentions: a[1], carries_out: a[2], names: a[3] })), params);
+      return envelope(rows, "eu_acts", page);
+    }
+  }
+  if (parts[0] === "eu-acts" && parts[1]) {
+    const acts = await file("eu_acts.json"), act = parts[1];
+    if (!acts[act]) throw new Error("Ingen lov eller forskrift i dette bygget lenker til EU-rettsakten " + act);
+    const all = acts[act].map(([d, mentions, carried]) => { const r = docs.rows[d]; return { act, document_id: r[0], kind: r[1], title: r[3], short_title: r[4], mentions, carries_out: carried }; });
+    const [rows, page] = paged(all, params);
+    const other = act.endsWith("*") ? act.slice(0, -1) : act + "*";
+    const extra = [];
+    if (acts[other]) {
+      page.other_form = { act: other, documents: acts[other].length };
+      extra.push("The same number is also written '" + other + "' in links, in " + acts[other].length + " document(s) that are not in this answer. The two forms are not merged, since it is not known what the star says.");
+    }
+    return envelope(rows, "eu_acts", page, extra);
+  }
+  throw new Error("Denne siden kan ikke svare på " + path);
+}
+// Which of the two the page reads is decided once: a folder "data/" beside the page means plain files.
+const mode = fetch("data/build.json", { method: "HEAD" }).then(r => r.ok && (r.headers.get("content-type") || "").includes("json")).catch(() => false);
+async function api(path, params) { return (await mode) ? staticApi(path, params) : serverApi(path, params); }
 const enc = encodeURIComponent;
 const link = (hash, text) => el("a", { href: "#" + hash }, text);
 const docName = (title, short) => short ? short.split(" – ")[0] : title;

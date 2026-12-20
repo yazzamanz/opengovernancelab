@@ -1,0 +1,128 @@
+"""A build written out as plain files for a static host (ADR 0003)."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import pytest
+
+from ogl_publish import export as module
+from ogl_publish.api import Api
+from ogl_publish.export import ExportError, export
+from ogl_publish.store import load
+
+from test_publish import LAW, R1, REG, S1, S2, get, make_build
+
+
+@pytest.fixture
+def exported(tmp_path: Path) -> tuple[Path, Api, dict]:
+    database = load(make_build(tmp_path).write(tmp_path / "builds"), tmp_path / "served")
+    site = tmp_path / "site"
+    site.mkdir()
+    (site / "index.html").write_text("<!doctype html><title>portal</title>", "utf-8")
+    report = export(database, tmp_path / "dist", site)
+    return tmp_path / "dist", Api(database), report
+
+
+def read(folder: Path, name: str):
+    return json.loads((folder / "data" / name).read_text("utf-8"))
+
+
+def test_the_folder_holds_the_page_the_headers_and_the_build(exported):
+    folder, api, report = exported
+    assert (folder / "index.html").read_text("utf-8").startswith("<!doctype html>")
+    assert "/data/*" in (folder / "_headers").read_text("utf-8")
+    build = read(folder, "build.json")
+    assert build["build"]["id"] == api.manifest["build_id"] == report["build"]
+    assert [p["input"] for p in build["provenance"]["eu_acts"]] == ["laws_pack", "regulations_pack"]
+    assert all(p["licence"] == "NLOD-2.0" and p["licence_verified"] is True for p in build["provenance"]["law_graph"])
+    assert any("not legal advice" in c for c in build["caveats"]["section"])
+    assert any("has not been measured" in c for c in build["caveats"]["eu_acts"])
+    assert report["files"] == sum(1 for p in (folder / "data").rglob("*.json"))
+
+
+def test_a_document_file_says_what_the_api_says(exported):
+    folder, api, _ = exported
+    law = read(folder, "doc/law-2001-01-01-1.json")
+    assert law["document"] == get(api, f"/v1/documents/{LAW}")["data"]
+    sections = {s["id"]: s for s in law["sections"]}
+    full = get(api, f"/v1/sections/{S1}")["data"]
+    assert {k: sections[S1][k] for k in ("number", "title", "status", "text", "referred_by")} == {k: full[k] for k in ("number", "title", "status", "text", "referred_by")}
+    by_api = sorted((r["type"], r["from_document_id"], r["from_section_id"], r["to_id"]) for r in get(api, f"/v1/documents/{LAW}/referred-by")["data"])
+    assert sorted((r[0], r[1], r[2], r[4]) for r in law["referred_by"]) == by_api and len(by_api) == 3
+    assert [[r["act"], r["mentions"], r["carries_out"], r["names"]] for r in get(api, f"/v1/documents/{LAW}/eu-acts")["data"]] == law["eu_acts"]
+    regulation = read(folder, "doc/forskrift-2002-02-02-2.json")
+    out = get(api, f"/v1/sections/{R1}/refers-to")["data"]
+    assert sorted((r[0], r[2] or "", r[6] or "") for r in regulation["refers_to"] if r[1] == R1) == sorted((r["type"], r["to_id"] or "", r["citation"] or "") for r in out)
+
+
+def test_the_list_of_documents_and_of_eu_acts(exported):
+    folder, api, _ = exported
+    documents = read(folder, "documents.json")
+    assert [d[0] for d in documents] == [REG, LAW] and documents[1][3] == "Lov om prøving"
+    acts = read(folder, "eu_acts.json")
+    pairs = {(act, documents[i][0]): (mentions, carried) for act, rows in acts.items() for i, mentions, carried in rows}
+    by_api = {(r["act"], r["document_id"]): (r["mentions"], r["carries_out"]) for doc in (LAW, REG) for r in get(api, f"/v1/documents/{doc}/eu-acts")["data"]}
+    assert pairs == by_api and len(pairs) == 9
+
+
+def sections_with(folder: Path, word: str) -> list[str]:
+    index = read(folder, "search/index.json")
+    name = index["files"].get(module.word_key(word, 2))
+    found, number = [], 0
+    for step in (read(folder, "search/" + name) if name else {}).get(word, []):
+        number += step
+        found.append(read(folder, f"search/s-{number // index['sections_per_file']}.json")[number % index["sections_per_file"]][0])
+    return found
+
+
+def test_the_word_index_finds_the_sections_the_api_finds(exported):
+    folder, api, _ = exported
+    for word in ("barnehager", "prøving", "loven", "ledd", "1"):
+        assert sorted(sections_with(folder, word)) == sorted(r["id"] for r in get(api, "/v1/search", f"q={word}")["data"]), word
+    assert sections_with(folder, "barnehage") == [] and sections_with(folder, "virkeområde") == [S2]
+    assert read(folder, "search/index.json")["too_common"] == []
+
+
+def test_a_word_in_too_many_sections_is_left_out_and_named(tmp_path: Path, monkeypatch):
+    monkeypatch.setattr(module, "TOO_COMMON", 1)
+    database = load(make_build(tmp_path).write(tmp_path / "builds"), tmp_path / "served")
+    export(database, tmp_path / "dist")
+    index = read(tmp_path / "dist", "search/index.json")
+    assert index["too_common"] == ["loven"] and sections_with(tmp_path / "dist", "loven") == []
+    assert sections_with(tmp_path / "dist", "barnehager") == [R1]
+
+
+def test_a_large_file_of_words_is_split_by_the_third_letter(tmp_path: Path, monkeypatch):
+    monkeypatch.setattr(module, "SPLIT_WORD_FILE_AT", 1)
+    database = load(make_build(tmp_path).write(tmp_path / "builds"), tmp_path / "served")
+    export(database, tmp_path / "dist")
+    index = read(tmp_path / "dist", "search/index.json")
+    assert index["files"]["ba"] is None and index["files"]["bar"] == "w-bar.json"
+    assert "barnehager" in read(tmp_path / "dist", "search/w-bar.json")
+
+
+def test_the_export_stops_when_the_folder_would_not_fit_a_host(tmp_path: Path, monkeypatch):
+    database = load(make_build(tmp_path).write(tmp_path / "builds"), tmp_path / "served")
+    monkeypatch.setattr(module, "MAX_FILES", 3)
+    with pytest.raises(ExportError, match="more than 3 files"):
+        export(database, tmp_path / "a")
+    monkeypatch.setattr(module, "MAX_FILES", 18_000)
+    monkeypatch.setattr(module, "MAX_FILE_BYTES", 100)
+    with pytest.raises(ExportError, match="the limit is 100"):
+        export(database, tmp_path / "b")
+
+
+def test_a_folder_that_is_not_empty_is_not_written_into(tmp_path: Path):
+    database = load(make_build(tmp_path).write(tmp_path / "builds"), tmp_path / "served")
+    (tmp_path / "dist").mkdir()
+    (tmp_path / "dist" / "old.txt").write_text("x")
+    with pytest.raises(ExportError, match="not empty"):
+        export(database, tmp_path / "dist")
+
+
+def test_the_page_reads_plain_files_when_they_are_there():
+    page = (Path(__file__).resolve().parents[1] / "site" / "portal" / "index.html").read_text("utf-8")
+    assert 'fetch("data/build.json"' in page and "async function staticApi(" in page and "async function serverApi(" in page
+    assert "innerHTML" not in page and "location.search" not in page

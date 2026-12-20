@@ -1,0 +1,215 @@
+"""A build written out as plain files that any static host can serve (ADR 0003).
+
+Cloudflare Pages, Netlify and the like serve files and run no program of ours. So the same build that the
+API answers from is also written as a folder of JSON files, shaped by what the portal page asks for:
+
+    data/build.json            the build, its sources and licences, and the caveats every view shows
+    data/documents.json        every law and regulation: id, kind, titles, counts
+    data/doc/<id>.json         one document whole: its sections with text, the headings, what refers to it,
+                               what it refers to, and the EU acts it links
+    data/eu_acts.json          every EU act linked, with the documents that link it
+    data/search/index.json     which file holds the words that begin with a given two or three letters
+    data/search/w-*.json       word -> the sections it stands in
+    data/search/s-*.json       the sections by number: id, document, number, title
+
+Nothing in the files is computed differently from the API: each is read from the build's database file, and
+the folder carries the build's id. The folder is made anew for each build; nothing in it is changed by hand.
+
+Limits the hosts set, and how the folder keeps them: Cloudflare Pages takes at most 20,000 files of at most
+25 MB each. The export stops with an error if a file would be larger than ``MAX_FILE_BYTES`` or the folder
+would hold more than ``MAX_FILES`` files.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import shutil
+import sqlite3
+from collections import defaultdict
+from pathlib import Path
+from typing import Any
+
+from . import api
+from .store import manifest_of, open_readonly
+
+MAX_FILE_BYTES = 20 * 1024 * 1024
+MAX_FILES = 18_000
+SECTIONS_PER_FILE = 2_000
+SPLIT_WORD_FILE_AT = 1_500_000  # bytes; a two-letter file larger than this is split by the third letter
+WORD = re.compile(r"\w+", re.UNICODE)
+# A word that stands in more sections than this is not in the index: it tells almost nothing apart and its list
+# would be most of the index. The page says so when such a word is searched for.
+TOO_COMMON = 12_000
+
+HEADERS = """/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  X-Frame-Options: DENY
+/data/*
+  Cache-Control: public, max-age=300
+  Access-Control-Allow-Origin: *
+"""
+
+
+class ExportError(RuntimeError):
+    """The folder would not fit a static host, or the build is not one to publish."""
+
+
+def file_name(document_id: str) -> str:
+    """``law:2005-06-17-64`` -> ``law-2005-06-17-64``. Document ids hold only letters, digits, ``:`` and ``-``."""
+    name = document_id.replace(":", "-")
+    if not re.fullmatch(r"[A-Za-z0-9-]+", name):
+        raise ExportError(f"document id {document_id!r} cannot be a file name")
+    return name
+
+
+def word_key(word: str, length: int) -> str:
+    key = word[:length]
+    return key if re.fullmatch(r"[a-z0-9æøå]+", key) else "_"
+
+
+class _Writer:
+    def __init__(self, root: Path) -> None:
+        self.root, self.files, self.bytes = root, 0, 0
+
+    def write(self, relative: str, value: Any) -> int:
+        data = json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
+        if len(data) > MAX_FILE_BYTES:
+            raise ExportError(f"{relative} would be {len(data)} bytes; the limit is {MAX_FILE_BYTES}")
+        path = self.root / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(data)
+        self.files += 1
+        self.bytes += len(data)
+        if self.files > MAX_FILES:
+            raise ExportError(f"the folder would hold more than {MAX_FILES} files")
+        return len(data)
+
+
+def _rows(db: sqlite3.Connection, sql: str, args: tuple[Any, ...] = ()) -> list[sqlite3.Row]:
+    return db.execute(sql, args).fetchall()
+
+
+def export(database: Path, out: Path, site: Path | None = None) -> dict[str, Any]:
+    """Write the folder for one build. ``site`` is the portal's own files, copied to the top of the folder."""
+    db = open_readonly(database)
+    manifest = manifest_of(db)
+    if not manifest["passed"]:
+        raise ExportError(f"build {manifest['build_id']} did not pass its checks")
+    if out.exists() and any(out.iterdir()):
+        raise ExportError(f"{out} is not empty; a build is exported into a new folder")
+    out.mkdir(parents=True, exist_ok=True)
+    writer = _Writer(out)
+    inputs = {i["name"]: i for i in manifest["inputs"]}
+    sources = {t["table"]: t["sources"] for t in manifest["tables"]}
+
+    def provenance(*tables: str) -> list[dict[str, Any]]:
+        names = sorted({name for table in tables for name in sources.get(table, ())})
+        return [{"input": n, **{k: inputs[n].get(k) for k in ("source", "licence", "licence_verified", "attribution", "as_of", "retrieved_at", "sha256")}}
+                for n in names]
+
+    # --- documents -----------------------------------------------------------------------------------------
+    documents = _rows(db, 'SELECT * FROM "document" ORDER BY id')
+    titles = {d["id"]: (d["title"], d["short_title"]) for d in documents}
+    writer.write("data/documents.json", [[d["id"], d["kind"], d["lov_id"], d["title"], d["short_title"], d["sections"], d["referred_by"]] for d in documents])
+
+    # --- sections by number, for search results --------------------------------------------------------------
+    order: dict[str, int] = {}
+    position = {d["id"]: n for n, d in enumerate(documents)}
+    catalogue: list[list[Any]] = []
+    postings: dict[str, list[int]] = defaultdict(list)
+    for number, row in enumerate(db.execute('SELECT id, document_id, number, title, text FROM "section" ORDER BY id')):
+        order[row["id"]] = number
+        catalogue.append([row["id"], position[row["document_id"]], row["number"], row["title"]])
+        for word in sorted({w.lower() for w in WORD.findall(f"{row['title'] or ''} {row['text'] or ''}")}):
+            postings[word].append(number)
+    for start in range(0, len(catalogue), SECTIONS_PER_FILE):
+        writer.write(f"data/search/s-{start // SECTIONS_PER_FILE}.json", catalogue[start:start + SECTIONS_PER_FILE])
+
+    # --- words -----------------------------------------------------------------------------------------------
+    too_common = sorted(word for word, found in postings.items() if len(found) > TOO_COMMON)
+    for word in too_common:
+        del postings[word]
+
+    def packed(found: list[int]) -> list[int]:  # each number as the step from the one before; the list is in rising order
+        return [n - (found[i - 1] if i else 0) for i, n in enumerate(found)]
+
+    by_two: dict[str, dict[str, list[int]]] = defaultdict(dict)
+    for word, found in postings.items():
+        by_two[word_key(word, 2)][word] = packed(found)
+    word_files: dict[str, str] = {}
+    for key, words in sorted(by_two.items()):
+        size = sum(len(w) + 4 + 3 * len(p) for w, p in words.items())  # a rough size; the real one is checked on writing
+        if size <= SPLIT_WORD_FILE_AT or key == "_":
+            word_files[key] = f"w-{key}.json"
+            writer.write(f"data/search/w-{key}.json", words)
+            continue
+        by_three: dict[str, dict[str, list[int]]] = defaultdict(dict)
+        for word, found in words.items():
+            third = word_key(word, 3)
+            by_three[third if third != "_" and len(word) >= 3 else key + "_"][word] = found
+        for third, part in sorted(by_three.items()):
+            word_files[third] = f"w-{third}.json"
+            writer.write(f"data/search/w-{third}.json", part)
+        word_files[key] = None  # split: look under three letters
+    writer.write("data/search/index.json", {"files": word_files, "sections": len(catalogue), "sections_per_file": SECTIONS_PER_FILE,
+                                            "too_common": too_common, "too_common_above": TOO_COMMON, "words": len(postings)})
+
+    # --- one file per document -------------------------------------------------------------------------------
+    largest = ("", 0)
+    for document in documents:
+        key = document["id"]
+        chapters = _rows(db, 'SELECT id, parent_chapter_id, number, title FROM "chapter" WHERE document_id = ? ORDER BY id', (key,))
+        sections = _rows(db, 'SELECT id, chapter_id, number, number_first, number_last, title, status, source_anchor, text, referred_by '
+                             'FROM "section" WHERE document_id = ? ORDER BY id', (key,))
+        incoming = _rows(db, 'SELECT r.id, r.type, r.from_document_id, r.from_section_id, s.number AS from_section_number, r.to_id, r.evidence '
+                             'FROM "reference" AS r LEFT JOIN "section" AS s ON s.id = r.from_section_id WHERE r.to_document_id = ? ORDER BY r.id', (key,))
+        outgoing = _rows(db, 'SELECT r.id, r.type, r.from_section_id, r.to_id, r.to_kind, r.to_document_id, s.number AS to_section_number, '
+                             "r.citation, r.href, r.evidence FROM \"reference\" AS r LEFT JOIN \"section\" AS s ON s.id = r.to_id AND r.to_kind = 'section' "
+                             'WHERE r.from_document_id = ? ORDER BY r.id', (key,))
+        acts = _rows(db, 'SELECT act, mentions, carries_out, names FROM "eu_act_document" WHERE document_id = ? ORDER BY act', (key,))
+        size = writer.write(f"data/doc/{file_name(key)}.json", {
+            "document": dict(document),
+            "chapters": [list(c) for c in chapters],
+            "sections": [dict(s) for s in sections],
+            "referred_by": [[r["type"], r["from_document_id"], r["from_section_id"], r["from_section_number"], r["to_id"], r["evidence"]] for r in incoming],
+            "refers_to": [[r["type"], r["from_section_id"], r["to_id"], r["to_kind"], r["to_document_id"], r["to_section_number"], r["citation"],
+                           r["href"], r["evidence"]] for r in outgoing],
+            "eu_acts": [list(a) for a in acts],
+        })
+        if size > largest[1]:
+            largest = (key, size)
+
+    # --- EU acts ---------------------------------------------------------------------------------------------
+    acts: dict[str, list[list[Any]]] = defaultdict(list)
+    for row in db.execute('SELECT act, document_id, mentions, carries_out FROM "eu_act_document" ORDER BY act, document_id'):
+        acts[row["act"]].append([position[row["document_id"]], row["mentions"], row["carries_out"]])
+    writer.write("data/eu_acts.json", acts)
+
+    # --- the build, its sources, and what every view must say ------------------------------------------------
+    writer.write("data/build.json", {
+        "build": {"id": manifest["build_id"], "law_data_as_of": (manifest["notes"].get("law_graph") or {}).get("pack_dates")},
+        "provenance": {"law_graph": provenance("document", "section", "reference"), "eu_acts": provenance("eu_act_mention")},
+        "caveats": {
+            "section": [api.NOT_LEGAL_ADVICE, api.CURRENT_LAW_ONLY],
+            "references": [api.REFERENCES_COVER, api.CURRENT_LAW_ONLY],
+            "eu_acts": [api.EU_MENTION, api.EU_RELATION, api.EU_MEASURED, api.CURRENT_LAW_ONLY],
+            "search": ["Word search: a word is found as written, or by its beginning with * at the end. It does not know that two words mean the same. "
+                       f"A word that stands in more than {TOO_COMMON} sections is not searched for. "
+                       "A hit is a record with words from the source, never a written answer.", api.CURRENT_LAW_ONLY],
+        },
+        "statements": {"references": api.ASSERTED, "eu_acts": api.EU_STATEMENTS},
+        "notes": manifest["notes"],
+        "tables": [{k: t[k] for k in ("table", "rows", "sha256")} for t in manifest["tables"]],
+    })
+
+    (out / "_headers").write_text(HEADERS, "utf-8")
+    if site is not None:
+        for path in sorted(site.iterdir()):
+            if path.is_file():
+                shutil.copy2(path, out / path.name)
+    db.close()
+    return {"build": manifest["build_id"], "folder": str(out), "files": writer.files, "bytes": writer.bytes, "documents": len(documents),
+            "sections": len(catalogue), "words": len(postings), "words_too_common": len(too_common), "word_files": sum(1 for v in word_files.values() if v),
+            "largest_document_file": {"document": largest[0], "bytes": largest[1]}}

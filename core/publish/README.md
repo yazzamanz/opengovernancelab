@@ -41,3 +41,21 @@ The split between `carries_out` and `names` is a rule on where the link stands. 
 ## The portal page
 
 `site/portal/index.html` is one static file that reads the API: word search, a document, a section with what refers to it and what it refers to, and the documents that link an EU act. It has no build step and holds no data.
+
+## Putting it on a static host (ADR 0003)
+
+```
+python -m ogl_publish export served/<build id>.sqlite --out dist --site site/portal
+```
+
+`dist/` is then the whole site: the page, `_headers`, and `data/` with the build as plain files. The page reads `data/` when it is there and the API under `/v1` when it is not. Upload the folder; nothing is built on the host.
+
+| Host | Upload |
+| --- | --- |
+| Cloudflare Pages | `npx wrangler pages deploy dist --project-name <name>` after `npx wrangler login` |
+| Netlify | `npx netlify-cli deploy --dir dist --prod` after `npx netlify-cli login` |
+| Any file server | copy `dist/`; for a look on your own machine: `python -m http.server --directory dist` |
+
+The login is the account owner's to do. The two tools are the hosts' own and are not part of this repository.
+
+On the pinned packs: 7,276 files, 178 MB, the largest 1.2 MB; the export takes seconds. It stops with an error if a file would pass 20 MB or the folder 18,000 files.
