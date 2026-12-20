@@ -123,6 +123,9 @@ def _build_indexes(laws_pack: Path, forskrift_pack: Path) -> tuple[dict[str, str
     return doc_id_by_key, law_lov_ids, eli_by_doc_id
 
 
+SHARED_NUMBER = ""  # in the section index: more than one section of the law carries this number
+
+
 def _section_index_from_laws(laws_pack: Path) -> dict[tuple[str, str], str]:
     index: dict[tuple[str, str], str] = {}
     for name, html in _iter_xml(laws_pack):
@@ -136,7 +139,10 @@ def _section_index_from_laws(laws_pack: Path) -> dict[tuple[str, str], str]:
         lov_id = str(doc.get("lov_id") or "")
         for node in graph["nodes"]:
             if node["type"] == "section" and node.get("number") and lov_id:
-                index[(lov_id, str(node["number"]).lower())] = str(node["id"])
+                key = (lov_id, str(node["number"]).lower())
+                # Two sections of one law with the same number: the link cannot say which, so neither is picked.
+                # The same section read twice (the Constitution is in the pack in bokmål and nynorsk) has one id.
+                index[key] = SHARED_NUMBER if key in index and index[key] != str(node["id"]) else str(node["id"])
     return index
 
 
@@ -182,6 +188,8 @@ def classify_based_on(
         if resolved:
             record["resolved_node_id"] = resolved
             record["resolution_status"] = "resolved_section"
+        elif resolved == SHARED_NUMBER:
+            record["resolution_status"] = "section_number_shared"
         else:
             record["resolution_status"] = "missing_section"
         return record
