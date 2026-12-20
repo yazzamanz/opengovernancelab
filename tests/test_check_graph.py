@@ -83,6 +83,23 @@ def test_a_named_law_that_is_gone_or_halved_and_a_section_without_text_are_found
     assert check_graph.check(graph)[0] == ["prøveloven § 99 is not there with text"]
 
 
+def test_a_named_law_may_stand_in_the_pack_under_the_id_of_the_act_that_took_its_place(graph, monkeypatch):
+    """Forvaltningsloven of 1967 or of 2025: the checks hold for whichever is in the pack, and fail when neither is."""
+    law = next(n["id"] for n in graph["nodes"] if n["type"] == "law")
+    old = "law:1900-01-01-1"
+    monkeypatch.setattr(check_graph, "NAMED_LAWS", {old: ("prøveloven", 2)})
+    monkeypatch.setattr(check_graph, "MUST_HAVE_TEXT", (old, "1", "prøveloven § 1"))
+    monkeypatch.setattr(check_graph, "ALSO_KNOWN_AS", {})
+    assert check_graph.check(graph)[0] == [f"prøveloven ({old}) is not in the graph", "prøveloven § 1 is not there with text"]
+    monkeypatch.setattr(check_graph, "ALSO_KNOWN_AS", {old: (law,)})
+    assert check_graph.check(graph)[0] == []
+    monkeypatch.setattr(check_graph, "NAMED_LAWS", {old: ("prøveloven", 3)})
+    assert any("fewer than 3 is less than half" in f for f in check_graph.check(graph)[0])
+    monkeypatch.setattr(check_graph, "ALSO_KNOWN_AS", {old: ("law:1900-01-01-2",)})
+    assert f"prøveloven ({old} or law:1900-01-01-2) is not in the graph" in check_graph.check(graph)[0]
+    assert check_graph.ALSO_KNOWN_AS is not None and "law:2025-06-20-81" in load("check_graph_again", ROOT / "scripts" / "check_graph.py").ALSO_KNOWN_AS["law:1967-02-10-0"]
+
+
 def test_too_few_sections_with_text_and_too_few_references_landing_are_found(graph, monkeypatch):
     law = next(n["id"] for n in graph["nodes"] if n["type"] == "law")
     monkeypatch.setattr(check_graph, "NAMED_LAWS", {})
@@ -156,6 +173,46 @@ def test_a_large_change_is_let_through_only_when_someone_says_so(served, tmp_pat
     assert against_live.main([str(database), str(more)]) == 1
     monkeypatch.setenv("OGL_ACCEPT_LARGE_CHANGE", "1")
     assert against_live.main([str(database), str(more)]) == 0 and '"accepted_by_OGL_ACCEPT_LARGE_CHANGE": true' in capsys.readouterr().out
+
+
+def test_with_a_live_address_a_build_that_could_not_be_compared_is_stopped(served, tmp_path, monkeypatch, capsys):
+    """On production the comparison is the strongest check; a fetch that failed must not pass with only a log line."""
+    database, live = served
+    empty = tmp_path / "empty"
+    empty.mkdir()
+    assert against_live.main([str(database), str(empty)]) == 0            # a desk: no address, nothing to compare with
+    assert against_live.main([str(database), str(empty), ""]) == 0        # the script's empty address is the same
+    assert against_live.main([str(database), str(empty), "https://example.invalid"]) == 1
+    assert "could not be compared with the one that is live at https://example.invalid: no live build was fetched" in capsys.readouterr().out
+    (empty / "build.json").write_text("<html>not found</html>", "utf-8")
+    assert against_live.main([str(database), str(empty), "https://example.invalid"]) == 1
+    monkeypatch.setenv("OGL_ACCEPT_LARGE_CHANGE", "1")                    # that switch is for a large change, not for this
+    assert against_live.main([str(database), str(empty), "https://example.invalid"]) == 1
+    monkeypatch.delenv("OGL_ACCEPT_LARGE_CHANGE")
+    monkeypatch.setenv("OGL_FIRST_BUILD", "1")
+    capsys.readouterr()
+    assert against_live.main([str(database), str(empty), "https://example.invalid"]) == 0
+    assert '"let_through_by_OGL_FIRST_BUILD": true' in capsys.readouterr().out
+    assert against_live.main([str(database), str(live), "https://example.invalid"]) == 0   # compared: the switch changes nothing
+
+
+def test_the_first_build_switch_does_not_let_a_large_change_through(served, tmp_path, monkeypatch):
+    import json
+
+    database, live = served
+    more = tmp_path / "more"
+    more.mkdir()
+    build = json.loads((live / "build.json").read_text("utf-8"))
+    for table in build["tables"]:
+        table["rows"] = table["rows"] * 2
+    (more / "build.json").write_text(json.dumps(build), "utf-8")
+    monkeypatch.setenv("OGL_FIRST_BUILD", "1")
+    assert against_live.main([str(database), str(more), "https://example.invalid"]) == 1
+
+
+def test_the_build_script_gives_the_live_address_to_the_comparison():
+    script = (ROOT / "scripts" / "netlify_build.sh").read_text("utf-8")
+    assert 'scripts/check_against_live.py "$WORK/served/$build.sqlite" "$WORK/live" "$LIVE"' in script
 
 
 def test_the_build_script_compares_with_the_live_build_before_writing_the_folder():

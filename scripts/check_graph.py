@@ -44,6 +44,10 @@ NAMED_LAWS = {
     "law:2023-06-09-30": ("opplæringslova", 101), "law:2008-06-27-71": ("plan- og bygningsloven", 131),
     "law:2016-05-27-14": ("skatteforvaltningsloven", 75), "law:2005-05-20-28": ("straffeloven", 200), "law:2005-06-17-62": ("arbeidsmiljøloven", 98),
 }
+# A law that may stand in the packs under another id: a new act that takes the place of the named one. The check holds
+# for whichever of them is there. The new forvaltningslov (20 June 2025 no. 81) is not in the packs of December 2026,
+# so the fewest sections asked of it is the old law's figure, a floor and not a measure of the new law.
+ALSO_KNOWN_AS = {"law:1967-02-10-0": ("law:2025-06-20-81",)}
 MUST_HAVE_TEXT = ("law:1967-02-10-0", "28", "forvaltningsloven § 28")
 LEAST_SHARE_WITH_TEXT = 0.90   # 0.96 on the packs of 16 and 18 December 2026
 LEAST_SHARE_LANDING = 0.60     # 0.74 on the same packs
@@ -78,14 +82,18 @@ def check(graph: dict) -> tuple[list[str], dict]:
     if documents < FEWEST_DOCUMENTS or by_type["section"] < FEWEST_SECTIONS:
         failed.append(f"the graph has {documents} documents and {by_type['section']} sections; fewer than {FEWEST_DOCUMENTS} and {FEWEST_SECTIONS} is not Lovdata's two packs whole")
     in_law = Counter(str(n.get("law_id")) for n in nodes if n["type"] == "section")
+    def ids_of(law: str) -> tuple[str, ...]:
+        return (law, *ALSO_KNOWN_AS.get(law, ()))
+
     for law, (name, fewest) in NAMED_LAWS.items():
-        if kinds.get(law) != "law":
-            failed.append(f"{name} ({law}) is not in the graph")
-        elif in_law[law] < fewest:
-            failed.append(f"{name} has {in_law[law]} sections; fewer than {fewest} is less than half of what it had")
+        there = [i for i in ids_of(law) if kinds.get(i) == "law"]
+        if not there:
+            failed.append(f"{name} ({' or '.join(ids_of(law))}) is not in the graph")
+        elif max(in_law[i] for i in there) < fewest:
+            failed.append(f"{name} has {max(in_law[i] for i in there)} sections; fewer than {fewest} is less than half of what it had")
     with_text = {str(n["section_id"]) for n in nodes if n["type"] == "paragraph" and n.get("text")}
     law, wanted, name = MUST_HAVE_TEXT
-    if not any(n["type"] == "section" and str(n.get("law_id")) == law and str(n.get("number")) == wanted and str(n["id"]) in with_text for n in nodes):
+    if not any(n["type"] == "section" and str(n.get("law_id")) in ids_of(law) and str(n.get("number")) == wanted and str(n["id"]) in with_text for n in nodes):
         failed.append(f"{name} is not there with text")
     share_text = (sum(1 for n in nodes if n["type"] == "section" and str(n["id"]) in with_text) / by_type["section"]) if by_type["section"] else 0.0
     if share_text < LEAST_SHARE_WITH_TEXT:
