@@ -5,7 +5,7 @@ date: "2026-12-18"
 status: proposed
 source: "Issue #3 draft v0.1, reconciled on 18 Dec 2026 with main law_graph_agent and merged PR #21; sections 1-4 brought in line with main ea946c3 (PRs #32, #34, #35) in PR #38; SSB population, user groups and `GJELDER_GRUPPE` added for issue #41; KOSTRA service users for issue #43"
 related:
-  issues: [3, 5, 7, 10, 11, 12, 13, 14, 15, 18, 39, 41, 43, 51, 53, 56, 58, 59, 60, 61, 62, 63, 64, 70, 71, 72, 73, 74, 75, 76, 87, 89, 90, 92, 94, 100, 102, 108, 110, 111, 112, 113, 114, 125, 116, 118, 117, 123]
+  issues: [3, 5, 7, 10, 11, 12, 13, 14, 15, 18, 39, 41, 43, 51, 53, 56, 58, 59, 60, 61, 62, 63, 64, 70, 71, 72, 73, 74, 75, 76, 87, 89, 90, 92, 94, 100, 102, 108, 110, 111, 112, 113, 114, 125, 116, 118, 117, 123, 120]
   prs: [21, 22, 26, 32, 34, 35, 38, 42, 44, 45, 49, 50, 52]
 sources:
   - id: issue-3

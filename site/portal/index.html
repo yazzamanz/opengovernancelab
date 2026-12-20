@@ -300,7 +300,7 @@ const NOW = [
   { over: "Verdieksempel 5 · første steg", title: "Hva er endret sist?",
     text: "Se hvilke lover og forskrifter som sist ble endret, og hvor mye som viser til hver av dem.",
     go: ["changes", "Se listen over sist endrede dokumenter"],
-    limits: "Bygger på filene fra Lovdata og følger ikke med før et nytt bygg er lagt ut. Ingen varsles ennå." },
+    limits: "Bygger på filene fra Lovdata og følger ikke med før et nytt bygg er lagt ut. Listen kan følges som feed; hvilken paragraf som ble endret, står ikke der ennå." },
   { over: "Verdieksempel 5 · lovgraf koblet til tjenester", title: "Hvilke skjemaer hviler på en lov?",
     text: "Se hvilke rapporteringsskjemaer fra statlige etater som oppgir en paragraf eller en lov som hjemmel, og hvilke som oppgir en hjemmel som ikke er i datagrunnlaget.",
     go: ["forms", "Se skjemaene og lovhjemlene de oppgir"],
@@ -313,7 +313,7 @@ const NOW = [
 const LATER = [
   { title: "Tjenester for innbyggere, og kommunenes", text: "Koble tjenestene folk og kommuner bruker til lovhjemlene sine. Felles datakatalog oppgir i dag lovhjemmel for 8 av 1 610 tjenester.", issue: 23, over: "Verdieksempel 5" },
   { title: "Stortingsvedtaket bak en endring", text: "Koble hver endring av en paragraf til vedtaket og saken i Stortinget.", issue: 119 },
-  { title: "Varsel når en lov endres", text: "Si fra til dem som eier et skjema eller en tjeneste når lovgrunnlaget endres. Listen over sist endrede dokumenter er første steg.", issue: 120, over: "Verdieksempel 5" },
+  { title: "Varsel når en lov endres", text: "Si fra til dem som eier et skjema eller en tjeneste når lovgrunnlaget endres. Første steg er lagt ut: listen over sist endrede dokumenter, som kan følges som feed. Det som gjenstår, er hvilken paragraf som ble endret.", issue: 120, over: "Verdieksempel 5" },
   { title: "Fra høring til vedtak", text: "Følg en lov fra høring og proposisjon til vedtak og votering, på én side.", issue: 121 },
   { title: "Kommunenes plikter i lov", text: "Et utkast til oversikt over hva lovene pålegger kommunene. Ingen slik samlet oversikt finnes i dag.", issue: 122 },
   { title: "Kostnad og brukere per bestemmelse", text: "Hvor mange som bruker tjenestene under en bestemmelse, og hva de koster.", issue: 18, over: "Verdieksempel 1" },
@@ -821,10 +821,17 @@ async function changesView() {
     return body;
   };
   const body = await load(null, null);
+  // Feeds are written with the plain files when the build knows the site's address; a server answering the API has none.
+  let feeds = [];
+  try { feeds = (await api("/build")).data.feeds || []; } catch (error) { feeds = []; }
+  const feedWords = { "feed/changes.xml": "alle endrede lover og forskrifter", "feed/changes-with-forms.xml": "bare dem som skjemaer hviler på" };
   visit("Sist endret");
   show(trailBar(), el("p", { class: "overline" }, "Verdieksempel 5 · første steg mot varsling"), el("h1", { class: "small" }, "Sist endrede lover og forskrifter"),
     el("p", { class: "lead" }, "Dokumentene er ordnet etter når siste endring trådte i kraft, nyeste først, med det som henger på hvert av dem. Listen bygger på det Lovdatas filer selv sier om endringer."),
     el("p", { class: "soft" }, "For lover står det hvor mange paragrafer som nevner endringen i sin note. For forskrifter står det ikke: notene under forskrifter er ikke lest."),
+    feeds.length ? el("p", {}, el("strong", {}, "Følg med: "), "listen finnes som feed (Atom) du kan abonnere på i et feed-program: ",
+      feeds.map((f, i) => [i ? " · " : "", el("a", { href: f, type: "application/atom+xml" }, feedWords[f] || f)]),
+      ". Feeden oppdateres når et nytt bygg legges ut, og sier ikke hva en endring gikk ut på.") : null,
     wrap, caveats(body));
   foot(body);
 }

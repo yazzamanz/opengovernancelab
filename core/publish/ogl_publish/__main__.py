@@ -59,7 +59,7 @@ def _export(args: argparse.Namespace) -> int:
     from .export import ExportError, export
 
     try:
-        print(json.dumps(export(args.database, args.out, args.site), indent=2))
+        print(json.dumps(export(args.database, args.out, args.site, args.site_url), indent=2))
     except ExportError as error:
         print(str(error), file=sys.stderr)
         return 1
@@ -114,6 +114,7 @@ def main(argv: list[str] | None = None) -> int:
     exporter.add_argument("database", type=Path)
     exporter.add_argument("--out", type=Path, required=True, help="a new, empty folder")
     exporter.add_argument("--site", type=Path, help="the portal's files to put at the top of the folder, for example site/portal")
+    exporter.add_argument("--site-url", help="the address the folder is served at; with it the feeds of last changes are written")
     exporter.set_defaults(run=_export)
     serve = commands.add_parser("serve", help="answer from a database file on this machine")
     serve.add_argument("database", type=Path)

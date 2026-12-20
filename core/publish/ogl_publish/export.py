@@ -49,6 +49,10 @@ HEADERS = """/*
 /data/*
   Cache-Control: public, max-age=300
   Access-Control-Allow-Origin: *
+/feed/*
+  Content-Type: application/atom+xml; charset=utf-8
+  Cache-Control: public, max-age=300
+  Access-Control-Allow-Origin: *
 """
 
 
@@ -91,8 +95,12 @@ def _rows(db: sqlite3.Connection, sql: str, args: tuple[Any, ...] = ()) -> list[
     return db.execute(sql, args).fetchall()
 
 
-def export(database: Path, out: Path, site: Path | None = None) -> dict[str, Any]:
-    """Write the folder for one build. ``site`` is the portal's own files, copied to the top of the folder."""
+def export(database: Path, out: Path, site: Path | None = None, site_url: str | None = None) -> dict[str, Any]:
+    """Write the folder for one build. ``site`` is the portal's own files, copied to the top of the folder.
+
+    ``site_url`` is the address the folder will be served at. With it the feeds of last changes are written
+    (``feed/``); a feed needs whole addresses, so without it there is none.
+    """
     db = open_readonly(database)
     manifest = manifest_of(db)
     if not manifest["passed"]:
@@ -264,6 +272,7 @@ def export(database: Path, out: Path, site: Path | None = None) -> dict[str, Any
                        "screening": provenance("document_indicator", "document"), "document_screening": provenance("section_indicator", "section"), "forms_list": provenance("form"),
                        "forms": provenance("form_link", "form"), "form": provenance("form", "form_link"), "forms_outside": provenance("form_link", "form")},
         "has_forms": has_forms,
+        "feeds": (["feed/changes.xml"] + (["feed/changes-with-forms.xml"] if has_forms else [])) if site_url else [],
         "has_screening": has_screening,
         "caveats": caveats,
         "caveats_nb": {kind: [api.NORWEGIAN.get(c) or local.get(c) or c for c in lines] for kind, lines in caveats.items()},
@@ -274,6 +283,13 @@ def export(database: Path, out: Path, site: Path | None = None) -> dict[str, Any
         "tables": [{k: t[k] for k in ("table", "rows", "sha256")} for t in manifest["tables"]],
     })
 
+    feeds: list[str] = []
+    if site_url:
+        from . import feed
+        (out / "feed").mkdir(exist_ok=True)
+        for name, only in (("changes.xml", False), *((("changes-with-forms.xml", True),) if has_forms else ())):
+            (out / "feed" / name).write_text(feed.atom(db, site_url, only_with_forms=only), "utf-8")
+            feeds.append(f"feed/{name}")
     (out / "_headers").write_text(HEADERS, "utf-8")
     if site is not None:
         for path in sorted(site.iterdir()):
@@ -281,5 +297,5 @@ def export(database: Path, out: Path, site: Path | None = None) -> dict[str, Any
                 shutil.copy2(path, out / path.name)
     db.close()
     return {"build": manifest["build_id"], "folder": str(out), "files": writer.files, "bytes": writer.bytes, "documents": len(documents),
-            "sections": len(catalogue), "words": len(postings), "words_too_common": len(too_common), "word_files": sum(1 for v in word_files.values() if v),
+            "sections": len(catalogue), "feeds": feeds, "words": len(postings), "words_too_common": len(too_common), "word_files": sum(1 for v in word_files.values() if v),
             "largest_document_file": {"document": largest[0], "bytes": largest[1]}}

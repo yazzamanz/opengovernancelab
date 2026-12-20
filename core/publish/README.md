@@ -98,6 +98,14 @@ No time of fetching goes into the build. The connector writes it into every reco
 
 What it is not: services and forms for citizens, or the kommuner's (the register has forms to businesses; Felles datakatalog states a legal basis for 8 of 1,610 services); a reading of a form's name or purpose (nothing is inferred); a span of sections worked out (`§§ 4-1 til 4-3` stays at the law, marked `may_be_a_span`). A basis that is not in the packs is called that and never repealed: it can be a local regulation, an act that has been replaced, or an entry the register has not updated.
 
+## A feed of last changes (issue #120, first step)
+
+`python -m ogl_publish export … --site-url https://…` also writes `feed/changes.xml` and, when the build has forms, `feed/changes-with-forms.xml` (only documents some form states as legal basis): Atom 1.0, the 200 documents changed last, each with the act its header names, the day the change took effect, what refers to it, and how many forms rest on it. The build script passes Netlify's `URL` (or `OGL_SITE_URL`). The page links the feeds from "Sist endrede lover og forskrifter" when `data/build.json` lists them.
+
+The feed is made from the build alone: an entry's time is the day the change took effect and the feed's time is the newest of those, never the time of writing, so an unchanged build gives the same bytes. An entry's id is the document, the day and the acts, so a feed program shows a new entry when a document is changed again.
+
+What it is not yet (the rest of issue #120): which section changed, read by comparing two packs; a notice sent to anyone; a feed per body or per form. It does not say what a change said.
+
 ## Counts for screening (issue #123)
 
 `steps/screening.py` runs last and reads nothing new. It counts what the tables before it hold, per section (`section_indicator`, one row per section with a count above zero) and per document (`document_indicator`): references and legal bases that land on it from other documents and how many documents they come from, regulations that state it as legal basis, acts its note names as having changed it, and, when the build has forms, the forms that state it. On the pinned packs: 20,975 sections with a count, 5,938 with a regulation under them, 14,161 with an act in the note, 603 with a form.
