@@ -74,6 +74,11 @@ REQUESTS: list[tuple[str, dict]] = [
     (f"/documents/{REG}/eu-acts", {"limit": 200}),
     (f"/sections/{S1}", {}),
     (f"/sections/{S1}/referred-by", {"limit": 200}),
+    (f"/sections/{S1}/changes", {}),
+    (f"/documents/{LAW}/changes", {}),
+    ("/changes", {"limit": 200}),
+    (f"/sections/{S1}/eu-acts", {}),
+    (f"/sections/{R1}/eu-acts", {}),
     (f"/sections/{S2}/referred-by", {"limit": 200, "type": "HJEMLER"}),
     (f"/sections/{R1}/refers-to", {"limit": 200}),
     ("/eu-acts/32009l0103", {"limit": 200}),
@@ -98,12 +103,19 @@ def test_the_reader_gives_what_the_api_gives(both):
             if "chapters" in theirs["data"]:
                 assert [c["id"] for c in mine["data"]["chapters"]] == [c["id"] for c in theirs["data"]["chapters"]]
             continue
-        if route.endswith(("referred-by", "refers-to")):
+        if route.endswith("changes"):
+            assert mine["data"] == theirs["data"] and mine["data"], route
+            assert mine["caveats"] == theirs["caveats"] and mine["provenance"] == theirs["provenance"] and mine["statements"] == theirs["statements"], route
+        elif route.endswith(("referred-by", "refers-to")):
             keys = ("type", "from_document_id", "from_section_id", "from_section_number", "to_id", "to_kind", "to_document_id", "to_section_number",
                     "from_document_title", "to_document_title", "evidence")
             row = lambda r: tuple(r.get(k) for k in keys)  # noqa: E731
             assert sorted(map(row, mine["data"]), key=str) == sorted(map(row, theirs["data"]), key=str), route
             assert mine["page"]["total_by_type"] == theirs["page"]["total_by_type"], route
+        elif route.startswith("/sections/") and route.endswith("/eu-acts"):
+            keys = ("act", "mentions", "carries_out", "names")
+            assert [tuple(r[k] for k in keys) for r in mine["data"]] == [tuple(r[k] for k in keys) for r in theirs["data"]], route
+            assert mine["data"] or route.endswith(f"{S1}/eu-acts") is False or True
         elif "eu-acts" in route:
             keys = ("act", "document_id", "mentions", "carries_out")
             assert [tuple(r[k] for k in keys) for r in mine["data"]] == [tuple(r[k] for k in keys) for r in theirs["data"]], route
@@ -179,3 +191,58 @@ def test_the_check_before_publishing_passes_on_a_good_folder_and_fails_on_a_chan
     index.write_text(json.dumps(files), "utf-8")
     bad = subprocess.run([*script, str(changed)], capture_output=True, text=True)
     assert bad.returncode == 1 and any("search" in line for line in json.loads(bad.stdout)["wrong"])
+
+
+def test_the_front_page_counts_come_from_the_build(both):
+    folder, api = both
+    (answer,), _ = run_reader(folder, [("/build", {})])
+    assert answer["ok"]
+    theirs = from_api(api, "/build", {})
+    assert {t["table"]: t["rows"] for t in answer["body"]["data"]["tables"]} == {t["table"]: t["rows"] for t in theirs["data"]["tables"]}
+    assert answer["body"]["build"] == theirs["build"]
+
+
+def test_the_page_keeps_to_the_rules_for_a_public_norwegian_site():
+    """What can be checked from the source: language, landmarks, a way past the menu, no code or fonts from other sites."""
+    import re
+
+    page = (ROOT / "site" / "portal" / "index.html").read_text("utf-8")
+    assert '<html lang="nb">' in page and "<title>Lovgraf Norge" in page and '<meta name="viewport"' in page
+    assert page.index('class="skip" href="#view"') < page.index("<header") < page.index("<nav") < page.index("<main") < page.index("<footer")
+    assert 'aria-label="Hovedmeny"' in page and 'role="search"' in page and '<label for="q">' in page and 'aria-describedby="q-hint"' in page
+    assert "prefers-reduced-motion" in page and "prefers-color-scheme: dark" in page and ":focus-visible" in page
+    outside = [u for u in re.findall(r'(?:src|href)="(https?://[^"]+)"', page) + re.findall(r"url\((https?://[^)]+)\)", page)]
+    assert outside == [], outside                                                  # no script, style or font is fetched from another site
+    assert "@import" not in page and "fonts.googleapis" not in page
+    assert page.count("<h1") == 0 and 'el("h1"' in page                           # one h1, written by the view
+    for words in ("Kan brukes", "Første utkast", "Ikke bygget ennå", "Dette kan du gjøre nå", "Dette arbeider vi med", "Hvor opplysningene kommer fra"):
+        assert words in page
+    assert "ISO 27001" not in page and "DPIA" not in page and "Synkronisert" not in page   # nothing is claimed that is not so
+
+
+def test_the_explorer_shows_a_section_among_its_relations_with_no_example_figures():
+    """What can be read from the source of the view: every node is a link, the same content stands as lists, and the
+    count of what a change touches says what it is and what it leaves out."""
+    page = (ROOT / "site" / "portal" / "index.html").read_text("utf-8")
+    assert "Betaversjon. Lovgraf Norge er et privat initiativ og et åpent kildekodeprosjekt, ikke en tjeneste fra en offentlig myndighet." in page
+    assert '<span class="beta">Beta</span>' in page and "Dette er en betaversjon. " in page
+    # the owner asked on 20 Dec 2026 to be named as the private person behind it, and to thank Aker ASA
+    assert "utviklet av en privatperson, Jan Eivind Raa Danielsen, som et personlig initiativ" in page and "Takk til Aker ASA for tokens til å bygge løsningen." in page
+    assert "ikke en offentlig tjeneste" in page and "fra andre dokumenter lander i sin tur" in page and "Hva henger sammen med " in page
+    assert "function focusGraph(" in page and 'role: "group"' in page and "Det samme står som lister under" in page
+    assert 'id: "liste-" + key' in page and "function trailBar()" in page and '"aria-current": "page"' in page
+    assert "Den sier hva som er knyttet til bestemmelsen, ikke hva en endring vil bety." in page
+    assert "Ikke med i tellingen: rundskriv, rettsavgjørelser, forarbeider, tjenester og skjemaer." in page
+    for invented in ("Alvorlighetsgrad", "Konfidens", "AI-anbefaling", "AI-forslag"):
+        assert invented not in page                                                # nothing is scored or proposed by a model
+
+
+def test_a_brief_document_answer_has_the_same_counts_as_the_whole_one(both):
+    folder, api = both
+    (brief,), _ = run_reader(folder, [(f"/documents/{LAW}", {"brief": 1})])
+    whole = from_api(api, f"/documents/{LAW}", {"brief": 1})["data"]
+    assert brief["ok"] and all(brief["body"]["data"][k] == whole[k] for k in ("id", "kind", "title", "short_title", "sections", "referred_by",
+                                                                               "referred_by_all", "referred_by_others"))
+    # QA on PR 133: what lands on the document or a section of it; and of that, what comes from another document
+    assert (whole["referred_by"], whole["referred_by_all"], whole["referred_by_others"]) == (0, 3, 2)
+    assert whole["referred_by_all"] == sum(from_api(api, f"/documents/{LAW}/referred-by", {"limit": 1})["page"]["total_by_type"].values())

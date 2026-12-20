@@ -35,7 +35,7 @@ async function documents() {
 }
 async function envelope(data, kind, page, extraCaveats) {
   const build = await file("build.json");
-  return { data, build: build.build, provenance: build.provenance[kind === "eu_acts" ? "eu_acts" : "law_graph"],
+  return { data, build: build.build, provenance: build.provenance[kind] || build.provenance.law_graph,
            statements: build.statements[kind] || { link_class: null, review_status: null },
            caveats: [...(extraCaveats || []).map(c => c[0]), ...(build.caveats[kind] || [])],
            caveats_nb: [...(extraCaveats || []).map(c => c[1]), ...(build.caveats_nb[kind] || [])], ...(page ? { page } : {}) };
@@ -213,11 +213,21 @@ async function staticApi(path, params) {
   params = params || {};
   const parts = path.split("/").filter(Boolean).map(decodeURIComponent);
   const docs = await documents();
+  if (parts[0] === "build") {  // what the front page counts: the rows of each table, and the dates of the law data
+    const build = await file("build.json");
+    return envelope({ build_id: build.build.id, tables: build.tables, notes: build.notes }, "section");
+  }
+  if (parts[0] === "changes") {  // documents by when their last change took effect, newest first
+    const [rows, page] = paged(await file("changes.json"), params);
+    return envelope(rows, "changes", page);
+  }
   if (parts[0] === "search") {
     return (params.in || "section") === "section" ? searchSections(params.q || "", Number(params.limit || 50)) : searchTitles(params.q || "", Number(params.limit || 50));
   }
   if (parts[0] === "sections") {
     const [doc, section] = await documentOfSection(parts[1]);
+    if (parts[2] === "changes") return envelope((doc.section_changes || {})[section.id] || [], "section_changes");
+    if (parts[2] === "eu-acts") return envelope(((doc.section_eu_acts || {})[section.id] || []).map(a => ({ act: a[0], mentions: a[1], carries_out: a[2], names: a[3] })), "eu_acts");
     if (parts[2] === "referred-by") return staticReferences(doc, doc.referred_by.filter(r => r[4] === section.id), true, params);
     if (parts[2] === "refers-to") return staticReferences(doc, doc.refers_to.filter(r => r[1] === section.id), false, params);
     const byId = new Map(doc.chapters.map(c => [c[0], c]));
@@ -226,8 +236,14 @@ async function staticApi(path, params) {
     return envelope({ ...section, document_id: doc.document.id, document: doc.document, chapters: chain }, "section");
   }
   if (parts[0] === "documents") {
+    if (!parts[2] && params.brief) {  // title and counts alone, from the list of documents, without fetching the document's own file
+      const row = docs.rows[docs.byId.get(parts[1])];
+      if (!row) throw new Error("Ingen lov eller forskrift har id " + parts[1] + " i dette bygget");
+      return envelope({ id: row[0], kind: row[1], lov_id: row[2], title: row[3], short_title: row[4], sections: row[5], referred_by: row[6], referred_by_all: row[7], referred_by_others: row[8] }, "section");
+    }
     const doc = await documentFile(parts[1]);
     if (!parts[2]) return envelope(doc.document, "section");
+    if (parts[2] === "changes") return envelope(doc.last_change || [], "document_changes");
     if (parts[2] === "sections") { const [rows, page] = paged(doc.sections.map(s => ({ ...s, text: undefined, document_id: doc.document.id })), params); return envelope(rows, "section", page); }
     if (parts[2] === "referred-by") return staticReferences(doc, doc.referred_by, true, params);
     if (parts[2] === "eu-acts") {
@@ -255,4 +271,16 @@ async function staticApi(path, params) {
 const mode = fetch("data/build.json", { method: "HEAD" }).then(r => r.ok && (r.headers.get("content-type") || "").includes("json")).catch(() => false);
 async function api(path, params) { return (await mode) ? staticApi(path, params) : serverApi(path, params); }
 
-if (typeof module !== "undefined") module.exports = { api, staticApi, serverApi };
+// Every row of a paged list, up to a bound, for views that group what they show. Says whether the bound cut it.
+async function all(path, params, bound = 1000) {
+  const rows = [];
+  let first = null, after = null;
+  do {
+    const body = await api(path, { ...(params || {}), limit: 200, ...(after ? { after } : {}) });
+    first = first || body;
+    rows.push(...body.data);
+    after = body.page ? body.page.next_after : null;
+  } while (after && rows.length < bound);
+  return { ...first, data: rows, cut: Boolean(after) };
+}
+if (typeof module !== "undefined") module.exports = { api, staticApi, serverApi, all };

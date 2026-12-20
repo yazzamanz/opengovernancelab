@@ -112,7 +112,8 @@ def export(database: Path, out: Path, site: Path | None = None) -> dict[str, Any
     # --- documents -----------------------------------------------------------------------------------------
     documents = _rows(db, 'SELECT * FROM "document" ORDER BY id')
     titles = {d["id"]: (d["title"], d["short_title"]) for d in documents}
-    writer.write("data/documents.json", [[d["id"], d["kind"], d["lov_id"], d["title"], d["short_title"], d["sections"], d["referred_by"]] for d in documents])
+    writer.write("data/documents.json", [[d["id"], d["kind"], d["lov_id"], d["title"], d["short_title"], d["sections"], d["referred_by"],
+                                           d["referred_by_all"], d["referred_by_others"]] for d in documents])
 
     # --- sections by number, for search results --------------------------------------------------------------
     order: dict[str, int] = {}
@@ -169,6 +170,17 @@ def export(database: Path, out: Path, site: Path | None = None) -> dict[str, Any
                              "r.citation, r.href, r.evidence FROM \"reference\" AS r LEFT JOIN \"section\" AS s ON s.id = r.to_id AND r.to_kind = 'section' "
                              'WHERE r.from_document_id = ? ORDER BY r.id', (key,))
         acts = _rows(db, 'SELECT act, mentions, carries_out, names FROM "eu_act_document" WHERE document_id = ? ORDER BY act', (key,))
+        in_sections: dict[str, list[list[Any]]] = defaultdict(list)
+        for row in db.execute('SELECT section_id, act, COUNT(*) AS mentions, SUM(relation = \'carries_out\') AS carries_out, '
+                              'SUM(relation = \'names\') AS names FROM "eu_act_mention" WHERE document_id = ? AND section_id IS NOT NULL '
+                              'GROUP BY section_id, act ORDER BY section_id, act', (key,)):
+            in_sections[row["section_id"]].append([row["act"], row["mentions"], row["carries_out"], row["names"]])
+        history: dict[str, list[dict[str, Any]]] = defaultdict(list)
+        for row in db.execute('SELECT c.section_id, c.id, c.act_id, c.act_href, c.act_date, c.role, c.note, d.title AS act_title, d.short_title AS act_short_title '
+                              'FROM "section_change" AS c LEFT JOIN "document" AS d ON d.id = c.act_id WHERE c.document_id = ? AND c.section_id IS NOT NULL '
+                              "ORDER BY c.section_id, COALESCE(c.act_date, '') DESC, c.id", (key,)):
+            entry = dict(row)
+            history[entry.pop("section_id")].append(entry)
         size = writer.write(f"data/doc/{file_name(key)}.json", {
             "build": manifest["build_id"],  # every document file names its build, so one kept by a cache from an older build is seen
             "document": dict(document),
@@ -178,6 +190,10 @@ def export(database: Path, out: Path, site: Path | None = None) -> dict[str, Any
             "refers_to": [[r["type"], r["from_section_id"], r["to_id"], r["to_kind"], r["to_document_id"], r["to_section_number"], r["citation"],
                            r["href"], r["evidence"]] for r in outgoing],
             "eu_acts": [list(a) for a in acts],
+            "section_eu_acts": in_sections,  # section id -> the EU acts linked from inside it
+            "section_changes": history,       # section id -> the acts named in the notes under it, newest first
+            "last_change": [dict(r) for r in _rows(db, 'SELECT document_id, ordinal, act_id, act_href, from_date, in_force, sections_naming_the_act '
+                                                       'FROM "document_change" WHERE document_id = ? ORDER BY ordinal', (key,))],
         })
         if size > largest[1]:
             largest = (key, size)
@@ -188,6 +204,12 @@ def export(database: Path, out: Path, site: Path | None = None) -> dict[str, Any
         acts[row["act"]].append([position[row["document_id"]], row["mentions"], row["carries_out"]])
     writer.write("data/eu_acts.json", acts)
 
+    # --- what changed last -----------------------------------------------------------------------------------
+    writer.write("data/changes.json", [dict(r) for r in db.execute(
+        'SELECT c.document_id, c.act_id, c.act_href, c.from_date, c.in_force, c.sections_naming_the_act, d.kind, d.title, d.short_title, '
+        'd.sections, d.referred_by_others, a.title AS act_title FROM "document_change" AS c JOIN "document" AS d ON d.id = c.document_id '
+        'LEFT JOIN "document" AS a ON a.id = c.act_id WHERE c.in_force IS NOT NULL ORDER BY c.in_force DESC, c.document_id, c.ordinal')])
+
     # --- the build, its sources, and what every view must say ------------------------------------------------
     too_common_en = f"A word that stands in more than {TOO_COMMON} sections is not searched for."
     local = {too_common_en: f"Et ord som står i mer enn {TOO_COMMON} paragrafer, søkes det ikke etter."}
@@ -196,13 +218,19 @@ def export(database: Path, out: Path, site: Path | None = None) -> dict[str, Any
         "references": [api.REFERENCES_COVER, api.CURRENT_LAW_ONLY],
         "eu_acts": [api.EU_MENTION, api.EU_RELATION, api.EU_MEASURED, api.CURRENT_LAW_ONLY],
         "search": [api.SEARCH_WORDS, too_common_en, api.CURRENT_LAW_ONLY],
+        "changes": [api.CHANGES_ARE, api.CHANGES_REACH, api.CURRENT_LAW_ONLY],
+        "section_changes": [api.CHANGES_ARE, api.CURRENT_LAW_ONLY],
+        "document_changes": [api.CHANGES_ARE],
     }
     writer.write("data/build.json", {
         "build": {"id": manifest["build_id"], "law_data_as_of": (manifest["notes"].get("law_graph") or {}).get("pack_dates")},
-        "provenance": {"law_graph": provenance("document", "section", "reference"), "eu_acts": provenance("eu_act_mention")},
+        "provenance": {"law_graph": provenance("document", "section", "reference"), "eu_acts": provenance("eu_act_mention"),
+                       "changes": provenance("document_change", "document"), "section_changes": provenance("section_change"),
+                       "document_changes": provenance("document_change")},
         "caveats": caveats,
         "caveats_nb": {kind: [api.NORWEGIAN.get(c) or local.get(c) or c for c in lines] for kind, lines in caveats.items()},
-        "statements": {"references": api.ASSERTED, "eu_acts": api.EU_STATEMENTS},
+        "statements": {"references": api.ASSERTED, "eu_acts": api.EU_STATEMENTS, "changes": api.ASSERTED, "section_changes": api.ASSERTED,
+                       "document_changes": api.ASSERTED},
         "notes": manifest["notes"],
         "tables": [{k: t[k] for k in ("table", "rows", "sha256")} for t in manifest["tables"]],
     })

@@ -15,9 +15,9 @@ LOVDATA = "Inneholder data under Norsk lisens for offentlige data (NLOD 2.0) til
 
 def _build(args: argparse.Namespace) -> int:
     # The steps read the sources and need the parser; loading and serving a build do not, so they are imported here.
-    from .steps import euacts, lawgraph
+    from .steps import changes, euacts, lawgraph
 
-    steps = (lawgraph.run, euacts.run)
+    steps = (lawgraph.run, euacts.run, changes.run)
     inputs = [Input(name=lawgraph.INPUT, path=str(args.corpus_graph), source="lovdata", licence="NLOD-2.0", licence_verified=True,
                     attribution=LOVDATA, retrieved_at=args.retrieved_at)]
     for name, path in (("laws_pack", args.laws), ("regulations_pack", args.forskrifter)):
