@@ -214,8 +214,16 @@ def export(database: Path, out: Path, site: Path | None = None) -> dict[str, Any
         acts[row["act"]].append([position[row["document_id"]], row["mentions"], row["carries_out"]])
     writer.write("data/eu_acts.json", acts)
 
+    # --- reporting forms and the legal basis each states (only when the build has them) ---------------------------
+    has_forms = bool(_rows(db, "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'form'"))
+    forms_on: dict[str, int] = {}
+    if has_forms:
+        writer.write("data/forms.json", [dict(r) for r in db.execute('SELECT * FROM "form" ORDER BY id')])
+        writer.write("data/form_links.json", [dict(r) for r in db.execute(api.FORM_LINK_ROW + " ORDER BY l.id")])
+        forms_on = {r[0]: r[1] for r in db.execute('SELECT to_document_id, COUNT(DISTINCT form_id) FROM "form_link" WHERE to_document_id IS NOT NULL GROUP BY to_document_id')}
+
     # --- what changed last -----------------------------------------------------------------------------------
-    writer.write("data/changes.json", [dict(r) for r in db.execute(
+    writer.write("data/changes.json", [dict(r, **({"forms": forms_on.get(r["document_id"], 0)} if has_forms else {})) for r in db.execute(
         'SELECT c.document_id, c.act_id, c.act_href, c.from_date, c.in_force, c.sections_naming_the_act, d.kind, d.title, d.short_title, '
         'd.sections, d.referred_by_others, a.title AS act_title FROM "document_change" AS c JOIN "document" AS d ON d.id = c.document_id '
         'LEFT JOIN "document" AS a ON a.id = c.act_id WHERE c.in_force IS NOT NULL ORDER BY c.in_force DESC, c.document_id, c.ordinal')])
@@ -228,19 +236,26 @@ def export(database: Path, out: Path, site: Path | None = None) -> dict[str, Any
         "references": [api.REFERENCES_COVER, api.CURRENT_LAW_ONLY],
         "eu_acts": [api.EU_MENTION, api.EU_RELATION, api.EU_MEASURED, api.CURRENT_LAW_ONLY],
         "search": [api.SEARCH_WORDS, too_common_en, api.CURRENT_LAW_ONLY],
-        "changes": [api.CHANGES_ARE, api.CHANGES_REACH, api.CURRENT_LAW_ONLY],
+        "changes": [api.CHANGES_ARE, api.CHANGES_REACH, api.CURRENT_LAW_ONLY] + ([api.FORMS_LICENCE] if has_forms else []),
         "section_changes": [api.CHANGES_ARE, api.CURRENT_LAW_ONLY],
         "document_changes": [api.CHANGES_ARE],
+        "forms": [api.FORMS_ARE, api.FORMS_LICENCE],
+        "forms_list": [api.FORMS_ARE, api.FORMS_LICENCE],
+        "form": [api.FORMS_ARE, api.FORMS_NOT_IN_PACK, api.FORMS_LICENCE],
+        "forms_outside": [api.FORMS_NOT_IN_PACK, api.FORMS_ARE, api.FORMS_LICENCE],
     }
     writer.write("data/build.json", {
         "build": {"id": manifest["build_id"], "law_data_as_of": (manifest["notes"].get("law_graph") or {}).get("pack_dates")},
         "provenance": {"law_graph": provenance("document", "section", "reference"), "eu_acts": provenance("eu_act_mention"),
-                       "changes": provenance("document_change", "document"), "section_changes": provenance("section_change"),
-                       "document_changes": provenance("document_change")},
+                       "changes": provenance("document_change", "document", *(("form_link",) if has_forms else ())), "section_changes": provenance("section_change"),
+                       "document_changes": provenance("document_change"), "forms_list": provenance("form"),
+                       "forms": provenance("form_link", "form"), "form": provenance("form", "form_link"), "forms_outside": provenance("form_link", "form")},
+        "has_forms": has_forms,
         "caveats": caveats,
         "caveats_nb": {kind: [api.NORWEGIAN.get(c) or local.get(c) or c for c in lines] for kind, lines in caveats.items()},
         "statements": {"references": api.ASSERTED, "eu_acts": api.EU_STATEMENTS, "changes": api.ASSERTED, "section_changes": api.ASSERTED,
-                       "document_changes": api.ASSERTED},
+                       "document_changes": api.ASSERTED, "forms": api.FORMS_STATEMENTS, "forms_list": api.FORMS_STATEMENTS, "form": api.FORMS_STATEMENTS,
+                       "forms_outside": api.FORMS_STATEMENTS},
         "notes": manifest["notes"],
         "tables": [{k: t[k] for k in ("table", "rows", "sha256")} for t in manifest["tables"]],
     })

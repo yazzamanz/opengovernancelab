@@ -4,7 +4,8 @@
     python scripts/check_export.py DATABASE.sqlite DIST
 
 Runs ``site/portal/reader.js`` in Node over the exported folder and compares with the API on the same database
-file: a document, its sections, the references to a much-referred section, the documents of an EU act, and
+file: a document, its sections, the references to a much-referred section, the documents of an EU act, the list of last changes, the forms
+when the build has them, and
 word and title searches with and without a star. Exits 1 with the differences if any is found. The hard
 checks in the build look at the tables; this looks at what a reader of the published site would get.
 """
@@ -41,10 +42,16 @@ def main(argv: list[str]) -> int:
     requests = [
         (f"/documents/{document}", {}), (f"/documents/{document}/sections", {"limit": 200}),
         (f"/sections/{section}", {}), (f"/sections/{section}/referred-by", {"limit": 200}),
-        (f"/eu-acts/{act}", {"limit": 200}),
+        (f"/eu-acts/{act}", {"limit": 200}), ("/changes", {"limit": 200}),
         ("/search", {"q": word, "limit": 200}), ("/search", {"q": word[:4] + "*", "limit": 200}),
         ("/search", {"q": word, "in": "document", "limit": 200}),
     ]
+    if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'form_link'").fetchone():
+        with_forms = db.execute('SELECT to_id FROM "form_link" WHERE to_kind = \'section\' AND to_id IS NOT NULL GROUP BY to_id ORDER BY COUNT(*) DESC, to_id LIMIT 1').fetchone()[0]
+        on_document = db.execute('SELECT to_document_id FROM "form_link" WHERE in_build = 1 GROUP BY to_document_id ORDER BY COUNT(*) DESC, to_document_id LIMIT 1').fetchone()[0]
+        a_form = db.execute('SELECT id FROM "form" ORDER BY legal_bases DESC, id LIMIT 1').fetchone()[0]
+        requests += [(f"/sections/{with_forms}/forms", {"limit": 200}), (f"/documents/{on_document}/forms", {"limit": 200}),
+                     (f"/forms/{a_form}", {}), ("/forms", {"limit": 200}), ("/forms-not-in-packs", {"limit": 200})]
     with tempfile.TemporaryDirectory() as scratch:
         wanted = Path(scratch) / "requests.json"
         wanted.write_text(json.dumps(requests), "utf-8")
@@ -69,7 +76,7 @@ def main(argv: list[str]) -> int:
         elif mine["build"] != theirs["build"]:
             wrong.append(f"{route}: the folder is build {mine['build']} and the database {theirs['build']}")
         elif isinstance(theirs["data"], dict):
-            for key in ("id", "title", "number", "text", "sections", "referred_by"):
+            for key in ("id", "title", "number", "text", "sections", "referred_by", "legal_basis", "legal_bases"):
                 if key in theirs["data"] and mine["data"].get(key) != theirs["data"][key]:
                     wrong.append(f"{route}: {key} differs")
         elif route == "/search":
@@ -83,6 +90,10 @@ def main(argv: list[str]) -> int:
             if "referred-by" in route:
                 if mine["page"]["total_by_type"] != theirs["page"]["total_by_type"]:
                     wrong.append(f"{route}: totals per type differ")
+            elif "forms" in route or route == "/changes":
+                # the folder's reader pages by position and the API by key, so the cursors are not compared
+                if mine["data"] != theirs["data"] or mine.get("caveats_nb") != theirs.get("caveats_nb") or mine.get("provenance") != theirs.get("provenance"):
+                    wrong.append(f"{route}: the rows, the caveats or the provenance differ")
             elif [r[key] for r in mine["data"]] != [r[key] for r in theirs["data"]]:
                 wrong.append(f"{route}: the rows differ")
     print(json.dumps({"checked": [f"{route} {params}" for route, params in requests], "wrong": wrong}, ensure_ascii=False, indent=2))

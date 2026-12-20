@@ -4,7 +4,7 @@
 #   bash scripts/netlify_build.sh
 #
 # What it does, in order: installs this repository, fetches Lovdata's two packs of current law (NLOD 2.0), builds the
-# law graph, makes the build (hard checks; a failed check stops here and nothing is published), loads it, and writes
+# law graph, reads Brønnøysund's register of reporting forms, makes the build (hard checks; a failed check stops here and nothing is published), loads it, and writes
 # it out as plain files with the portal page (docs/adr/0003). Netlify then publishes dist/.
 #
 # Set OGL_PACKS_DIR to a folder that already holds the two packs to build without fetching them.
@@ -38,6 +38,21 @@ tail -n 12 "$WORK/graph.log"
 echo "== is the graph sound"
 "$PYTHON" scripts/check_graph.py "$WORK/corpus_graph.json"
 
+# Reporting forms and the legal basis each one states, from Brønnøysund's Oppgaveregisteret (two requests to its open
+# API), and each basis looked up in the two packs. The register's licence is not confirmed by the publisher, and the
+# build carries the forms so marked. If the register cannot be read the script stops here: the site that is live
+# stays as it is, with its forms, until a later run. Set OGL_FORMS_DIR to a folder that already holds
+# oppgaveregisteret_forms.jsonl and oppgaveregisteret_legal_links.jsonl to build without fetching them.
+echo "== reporting forms (Oppgaveregisteret)"
+FORMS="${OGL_FORMS_DIR:-$WORK/forms}"
+mkdir -p "$FORMS" "$WORK/form-links"
+if [ ! -s "$FORMS/oppgaveregisteret_forms.jsonl" ]; then
+  "$PYTHON" -m oppgaveregisteret forms --out "$FORMS" > "$WORK/forms.log"
+fi
+"$PYTHON" core/ontology/lab/run_asserted.py "$FORMS/oppgaveregisteret_legal_links.jsonl" \
+  "$PACKS/gjeldende-lover.tar.bz2" "$WORK/form-links" "$PACKS/gjeldende-sentrale-forskrifter.tar.bz2" > "$WORK/form-links.log"
+wc -l "$FORMS/oppgaveregisteret_forms.jsonl" "$WORK/form-links/service_law_links_asserted.jsonl"
+
 # No time of fetching goes into the build: the same packs and the same code then give the same build id and the same
 # files, byte for byte, so a night when Lovdata changed nothing publishes nothing new. When the law data is from is
 # read from the packs themselves.
@@ -45,6 +60,7 @@ echo "== build (stops here if a hard check fails)"
 rm -rf "$WORK/builds" "$WORK/served" dist
 "$PYTHON" -m ogl_publish build --corpus-graph "$WORK/corpus_graph.json" \
   --laws "$PACKS/gjeldende-lover.tar.bz2" --forskrifter "$PACKS/gjeldende-sentrale-forskrifter.tar.bz2" \
+  --forms "$FORMS/oppgaveregisteret_forms.jsonl" --form-links "$WORK/form-links/service_law_links_asserted.jsonl" \
   --out "$WORK/builds" --publish
 build=$("$PYTHON" -c "import json; print(json.load(open('$WORK/builds/current.json'))['build_id'])")
 
@@ -70,6 +86,7 @@ echo "== the page's own reader, run over the folder, against the database (stops
 
 # The earlier page for six sections (site/index.html) is not copied into dist/. Its data file is built from sources whose
 # licence the contract marks as not verified (SSB, Klass, Felles datakatalog), and issue #125 says such data is linked
-# and counted, not offered for download, until the publisher has confirmed.
+# and counted, not offered for download, until the publisher has confirmed. The forms from Oppgaveregisteret are the
+# one exception, by the owner's decision of 20 Dec 2026: they are in the build, marked as not confirmed everywhere.
 
 echo "== done: build $build in dist/"

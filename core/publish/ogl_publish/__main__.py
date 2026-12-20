@@ -10,19 +10,30 @@ from pathlib import Path
 from .build import Build, BuildFailed, Input, publish
 from .store import load
 
+BRREG = "Kilde: Brønnøysundregistrene, Oppgaveregisteret. Lisensen for dette datasettet er ikke bekreftet av utgiveren."
 LOVDATA = "Inneholder data under Norsk lisens for offentlige data (NLOD 2.0) tilgjengeliggjort av Stiftelsen Lovdata."
 
 
 def _build(args: argparse.Namespace) -> int:
     # The steps read the sources and need the parser; loading and serving a build do not, so they are imported here.
-    from .steps import changes, euacts, lawgraph
+    from .steps import changes, euacts, forms, lawgraph
 
-    steps = (lawgraph.run, euacts.run, changes.run)
+    steps = [lawgraph.run, euacts.run, changes.run]
+    if args.forms or args.form_links:
+        if not (args.forms and args.form_links):
+            print("--forms and --form-links go together", file=sys.stderr)
+            return 2
+        steps.append(forms.run)
     inputs = [Input(name=lawgraph.INPUT, path=str(args.corpus_graph), source="lovdata", licence="NLOD-2.0", licence_verified=True,
                     attribution=LOVDATA, retrieved_at=args.retrieved_at)]
     for name, path in (("laws_pack", args.laws), ("regulations_pack", args.forskrifter)):
         inputs.append(Input(name=name, path=str(path), source="lovdata", licence="NLOD-2.0", licence_verified=True,
                             attribution=LOVDATA, retrieved_at=args.retrieved_at))
+    if args.forms and args.form_links:
+        # Brønnøysundregistrene publishes its open data under NLOD; the terms for this API are not confirmed by the publisher.
+        for name, path in (("forms", args.forms), ("form_links", args.form_links)):
+            inputs.append(Input(name=name, path=str(path), source="brreg-oppgaveregisteret", licence="NLOD-2.0 (not confirmed by the publisher)",
+                                licence_verified=False, attribution=BRREG))
     build = Build(inputs)
     for step in steps:
         step(build, vars(args))
@@ -88,6 +99,8 @@ def main(argv: list[str] | None = None) -> int:
     build.add_argument("--corpus-graph", type=Path, required=True, help="the combined law graph (build_corpus_graph.py)")
     build.add_argument("--laws", type=Path, required=True, help="Lovdata's pack of current laws")
     build.add_argument("--forskrifter", type=Path, required=True, help="Lovdata's pack of current central regulations")
+    build.add_argument("--forms", type=Path, help="oppgaveregisteret_forms.jsonl from the connector oppgaveregisteret")
+    build.add_argument("--form-links", type=Path, help="service_law_links_asserted.jsonl: the forms' stated legal bases, looked up in the packs")
     build.add_argument("--retrieved-at", help="when the packs were fetched")
     build.add_argument("--out", type=Path, required=True, help="the folder that holds builds")
     build.add_argument("--publish", action="store_true", help="point current.json at the build when it passes")

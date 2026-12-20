@@ -20,7 +20,7 @@ from ogl_publish.api import Api
 from ogl_publish.export import export
 from ogl_publish.store import load
 
-from test_publish import LAW, R1, REG, S1, S2, make_build, small_graph
+from test_publish import FORM, LAW, R1, REG, S1, S2, make_build, small_graph
 
 ROOT = Path(__file__).resolve().parents[1]
 NODE = shutil.which("node")
@@ -74,6 +74,11 @@ REQUESTS: list[tuple[str, dict]] = [
     (f"/documents/{REG}/eu-acts", {"limit": 200}),
     (f"/sections/{S1}", {}),
     (f"/sections/{S1}/referred-by", {"limit": 200}),
+    (f"/sections/{S1}/forms", {"limit": 200}),
+    (f"/documents/{LAW}/forms", {"limit": 200}),
+    ("/forms", {"limit": 200}),
+    (f"/forms/{FORM}", {}),
+    ("/forms-not-in-packs", {"limit": 200}),
     (f"/sections/{S1}/changes", {}),
     (f"/documents/{LAW}/changes", {}),
     ("/changes", {"limit": 200}),
@@ -96,6 +101,12 @@ def test_the_reader_gives_what_the_api_gives(both):
         assert answer["ok"], (route, answer)
         mine, theirs = answer["body"], from_api(api, route, params)
         assert mine["build"] == theirs["build"] and mine["caveats_nb"], route
+        if "forms" in route:   # forms: the rows, the caveats in both languages, the sources with their licence mark, the class of statement
+            assert mine["data"] == theirs["data"] and mine["data"], route
+            assert (mine["caveats"], mine["caveats_nb"], mine["provenance"], mine["statements"]) == (theirs["caveats"], theirs["caveats_nb"], theirs["provenance"], theirs["statements"]), route
+            if route.endswith(f"{LAW}/forms"):
+                assert (mine["page"]["links"], mine["page"]["forms"]) == (theirs["page"]["links"], theirs["page"]["forms"])
+            continue
         if isinstance(theirs["data"], dict):
             for key in ("id", "number", "title", "text", "status", "kind", "lov_id", "sections", "referred_by"):
                 if key in theirs["data"]:
@@ -232,7 +243,7 @@ def test_the_explorer_shows_a_section_among_its_relations_with_no_example_figure
     assert "function focusGraph(" in page and 'role: "group"' in page and "Det samme står som lister under" in page
     assert 'id: "liste-" + key' in page and "function trailBar()" in page and '"aria-current": "page"' in page
     assert "Den sier hva som er knyttet til bestemmelsen, ikke hva en endring vil bety." in page
-    assert "Ikke med i tellingen: rundskriv, rettsavgjørelser, forarbeider, tjenester og skjemaer." in page
+    assert "Ikke med i tellingen: rundskriv, rettsavgjørelser, forarbeider, og tjenester og skjemaer for innbyggere og i kommunene." in page
     for invented in ("Alvorlighetsgrad", "Konfidens", "AI-anbefaling", "AI-forslag"):
         assert invented not in page                                                # nothing is scored or proposed by a model
 
