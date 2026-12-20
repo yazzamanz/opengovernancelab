@@ -11,7 +11,7 @@ import pytest
 
 from ogl_publish.api import FORMS_LICENCE, ROUTES, Api, openapi
 from ogl_publish.build import Build, BuildFailed, Input, publish
-from ogl_publish.steps import changes, euacts, forms, lawgraph
+from ogl_publish.steps import changes, euacts, forms, lawgraph, screening
 from ogl_publish.store import load, open_readonly
 from ogl_publish.tables import Column, Table, TableError, write_table
 
@@ -130,6 +130,7 @@ def make_build(tmp_path: Path, graph: dict | None = None, **stated) -> Build:
     euacts.run(build, {})
     changes.run(build, {})
     forms.run(build, {})
+    screening.run(build, {})
     return build
 
 
@@ -711,6 +712,55 @@ def test_the_time_the_register_was_fetched_is_not_in_the_build(tmp_path: Path):
 def test_the_registers_date_is_the_newest_approval_it_states():
     assert forms._newest_approval([{"approved_as_written": "23.01.2025 09:22:19"}, {"approved_as_written": "07.12.2026 15:07:20"}, {"approved_as_written": None}, {}]) == "2026-12-07"
     assert forms._newest_approval([{"approved_as_written": "not a date"}]) is None
+
+
+def test_the_counts_for_screening_are_what_the_tables_hold(api: Api):
+    """Value case 11: each count is made again here from the rows of the other tables."""
+    db = api.db
+    for row in get(api, "/v1/screening", "by=references_from_others")["data"] + get(api, "/v1/screening", "by=forms")["data"]:
+        doc = row["document_id"]
+        placed = db.execute('SELECT COUNT(*), COUNT(DISTINCT from_document_id) FROM "reference" WHERE to_document_id = ? AND from_document_id != ?', (doc, doc)).fetchone()
+        assert (row["references_from_others"], row["referring_documents"]) == tuple(placed), doc
+        under = db.execute('SELECT COUNT(DISTINCT from_document_id) FROM "reference" WHERE to_document_id = ? AND from_document_id != ? '
+                           "AND type = 'HJEMLER' AND from_kind = 'forskrift'", (doc, doc)).fetchone()[0]
+        assert row["regulations_under"] == under, doc
+        assert row["forms"] == db.execute('SELECT COUNT(DISTINCT form_id) FROM "form_link" WHERE to_document_id = ? AND in_build', (doc,)).fetchone()[0], doc
+        assert row["acts_in_notes"] == db.execute('SELECT COUNT(DISTINCT COALESCE(act_id, act_href)) FROM "section_change" WHERE document_id = ? AND section_id IS NOT NULL', (doc,)).fetchone()[0]
+    sections = get(api, f"/v1/documents/{LAW}/screening", "by=forms")
+    first = sections["data"][0]
+    assert first["section_id"] == S1 and first["forms"] == 2 and sections["page"]["by"] == "forms"
+    assert all(any(r[name] for name in screening.COUNTS) for r in sections["data"])   # a section with no count is not a row
+
+
+def test_screening_says_what_it_is_and_takes_only_a_known_count(api: Api):
+    from ogl_publish.api import SCREENING_IS, SCREENING_LIMITS
+    body = get(api, "/v1/screening")
+    assert body["page"]["by"] == "regulations_under" and body["statements"]["review_status"] is None
+    assert SCREENING_IS in body["caveats"] and SCREENING_LIMITS in body["caveats"] and FORMS_LICENCE in body["caveats"]
+    assert "ikke et forslag" in " ".join(body["caveats_nb"]).replace("ingenting her er et forslag", "ikke et forslag")
+    assert all(r["regulations_under"] > 0 for r in body["data"])
+    assert api.answer("GET", "/v1/screening", "by=score")[0] == 400 and api.answer("GET", "/v1/screening", "kind=x")[0] == 400
+    assert api.answer("GET", f"/v1/documents/{LAW}/screening", "after=x")[0] == 400
+    assert api.answer("GET", "/v1/documents/law:1900-01-01-1/screening", "")[0] == 404
+    laws = get(api, "/v1/screening", "by=references_from_others&kind=law")["data"]
+    assert laws and all(r["kind"] == "law" for r in laws)
+
+
+def test_a_build_without_forms_has_counts_without_a_forms_figure(tmp_path: Path):
+    path = tmp_path / "graph.json"
+    path.write_text(json.dumps(small_graph()), "utf-8")
+    lovdata = dict(source="lovdata", licence="NLOD-2.0", licence_verified=True, attribution="Lovdata, NLOD 2.0")
+    build = Build([Input(name="law_graph", path=str(path), **lovdata),
+                   Input(name="laws_pack", path=str(pack(tmp_path / "laws.tar.bz2", {"nl/nl-20010101-001.xml": LAW_FILE})), **lovdata),
+                   Input(name="regulations_pack", path=str(pack(tmp_path / "regs.tar.bz2", {"sf/sf-20020202-0002.xml": REG_FILE})), **lovdata)])
+    for step in (lawgraph.run, euacts.run, changes.run, screening.run):
+        step(build, {})
+    assert all(c["passed"] for c in build.checks), [c for c in build.checks if not c["passed"]]
+    assert all(r["forms"] is None for r in build.rows("document_indicator")) and build.tables["document_indicator"].sources == ("law_graph", "laws_pack")
+    without = Api(load(build.write(tmp_path / "builds"), tmp_path / "served"))
+    assert without.answer("GET", "/v1/screening", "by=forms")[0] == 400
+    status, body = without.answer("GET", "/v1/screening", "by=references_from_others")
+    assert status == 200 and FORMS_LICENCE not in body["caveats"] and all(p["licence_verified"] for p in body["provenance"])
 
 
 def test_the_licence_mark_cannot_be_lifted_by_the_build(tmp_path: Path):

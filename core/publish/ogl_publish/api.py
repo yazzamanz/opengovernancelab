@@ -420,6 +420,66 @@ def forms_not_in_packs(request: Request) -> Answer:
     return Answer(rows, ("form_link", "form"), statements=FORMS_STATEMENTS, caveats=(FORMS_NOT_IN_PACK, FORMS_ARE, FORMS_LICENCE), page=page)
 
 
+SCREENING_IS = ("These are counts of links that are already in the data: what refers to a provision from other documents, the regulations "
+                "that state it as their legal basis, the acts its note names as having changed it, and the reporting forms that state it. "
+                "There is no score and no ranking beyond the count asked for, and nothing here is a proposal. A high count says that much "
+                "hangs on a provision; whether it can or should be made simpler is for a person who knows the field to judge.")
+SCREENING_LIMITS = ("What the counts do not see: circulars, court decisions and preparatory works; services and forms for citizens and in the "
+                    "kommuner; local regulations; references that could not be placed on a document; how long or how hard a text is; what the "
+                    "duties in it cost. Acts in notes are counted for laws only, since the notes of regulations are not read, and a law's note "
+                    "names acts back to different years for different sections. A count cannot be compared across laws of different age and size "
+                    "without knowing that.")
+COUNTED = {"link_class": "asserted", "review_status": None,
+           "meaning": "counts of links the sources themselves state; no link is made by this project and no row is a proposal"}
+SCREENING_BY = ("regulations_under", "referring_documents", "references_from_others", "acts_in_notes", "forms")
+
+
+def _screening(request: Request) -> tuple[str, bool]:
+    if not request.rows("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'document_indicator'"):
+        raise ApiError(404, "this build has no counts for screening")
+    with_forms = bool(request.rows("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'form_link'"))
+    by = request.get("by") or "regulations_under"
+    if by not in SCREENING_BY or (by == "forms" and not with_forms):
+        raise ApiError(400, "by must be one of " + ", ".join(b for b in SCREENING_BY if with_forms or b != "forms"))
+    return by, with_forms
+
+
+def _offset(request: Request) -> int:
+    after = request.get("after")
+    if after is not None and not after.isdigit():
+        raise ApiError(400, "after must be the page.next_after of the answer before")
+    return int(after or 0)
+
+
+def screening(request: Request) -> Answer:
+    """Documents by one count, largest first (value case 11). The order is the count asked for and nothing else."""
+    by, with_forms = _screening(request)
+    sql, args = ('SELECT i.*, d.title, d.short_title FROM "document_indicator" AS i JOIN "document" AS d ON d.id = i.document_id WHERE i."' + by + '" > 0', [])
+    if kind := request.get("kind"):
+        if kind not in ("law", "forskrift"):
+            raise ApiError(400, "kind must be law or forskrift")
+        sql, args = sql + " AND i.kind = ?", [kind]
+    start = _offset(request)
+    rows = request.rows(f'{sql} ORDER BY i."{by}" DESC, i.document_id LIMIT ? OFFSET ?', [*args, request.limit + 1, start])
+    more = len(rows) > request.limit
+    return Answer(rows[: request.limit], ("document_indicator", "document"), statements=COUNTED,
+                  caveats=(SCREENING_IS, SCREENING_LIMITS, CURRENT_LAW_ONLY) + ((FORMS_LICENCE,) if with_forms else ()),
+                  page={"limit": request.limit, "next_after": str(start + request.limit) if more else None, "by": by})
+
+
+def document_screening(request: Request) -> Answer:
+    """The sections of one document that have a count, by one count, largest first."""
+    by, with_forms = _screening(request)
+    request.one("document", request.path_args["id"])
+    start = _offset(request)
+    rows = request.rows('SELECT i.*, s.number, s.title FROM "section_indicator" AS i JOIN "section" AS s ON s.id = i.section_id '
+                        f'WHERE i.document_id = ? ORDER BY i."{by}" DESC, s.ordinal LIMIT ? OFFSET ?', (request.path_args["id"], request.limit + 1, start))
+    more = len(rows) > request.limit
+    return Answer(rows[: request.limit], ("section_indicator", "section"), statements=COUNTED,
+                  caveats=(SCREENING_IS, SCREENING_LIMITS) + ((FORMS_LICENCE,) if with_forms else ()),
+                  page={"limit": request.limit, "next_after": str(start + request.limit) if more else None, "by": by})
+
+
 def eu_act(request: Request) -> Answer:
     """The documents that link one EU act."""
     act = request.path_args["act"]
@@ -480,6 +540,14 @@ NORWEGIAN: dict[str, str] = {
                   "den ene er en merking QA selv var usikker på. Fire skrivemåter som den versjonen leste som «nevner», er rettet etterpå (oppføringer "
                   "skrevet uten mellomrom, oppføringsnummer med punktum, rettsakter listet i parentes etter en beskrivelse, og «samt tilhørende»); "
                   "den endringen er ikke målt."),
+    SCREENING_IS: ("Dette er tellinger av lenker som allerede er i dataene: hva som viser til en bestemmelse fra andre dokumenter, forskriftene som "
+                   "oppgir den som hjemmel, lovene noten under den nevner som endringer, og rapporteringsskjemaene som oppgir den. Det finnes "
+                   "ingen poengsum og ingen rangering ut over tallet du har valgt, og ingenting her er et forslag. Et høyt tall sier at mye henger "
+                   "på en bestemmelse. Om den kan eller bør forenkles, må en som kjenner fagfeltet vurdere."),
+    SCREENING_LIMITS: ("Dette ser tellingene ikke: rundskriv, rettsavgjørelser og forarbeider; tjenester og skjemaer for innbyggere og i kommunene; "
+                       "lokale forskrifter; henvisninger som ikke kunne plasseres på et dokument; hvor lang eller vanskelig en tekst er; hva pliktene "
+                       "i den koster. Endringslover i noter telles bare for lover, fordi notene i forskrifter ikke er lest, og notene går ulikt langt "
+                       "tilbake for ulike paragrafer. Tallene kan ikke sammenlignes mellom lover av ulik alder og størrelse uten å vite det."),
     CHANGES_ARE: ("En endring er det Lovdatas filer sier om den: noten under en del av en lov, som nevner lovene som har endret den, og dokumenthodets "
                   "opplysning om hvilken lov eller forskrift som endret dokumentet sist. Notene i forskrifter er ikke lest. Hva en endring gikk ut på, "
                   "står ikke her: filene har loven slik den er nå, ikke slik den var. Ingenting etter datoen for filene er med."),
@@ -516,6 +584,11 @@ ROUTES: tuple[Route, ...] = (
     Route("/v1/forms/{id}", "One form with the legal bases it states", form, (), ("form", "form_link")),
     Route("/v1/documents/{id}/forms", "The forms that state a document, or a section of it, as legal basis", document_forms, PAGING, ("form_link", "form")),
     Route("/v1/sections/{id}/forms", "The forms that state a section as legal basis", section_forms, PAGING, ("form_link", "form")),
+    Route("/v1/screening", "Documents by a count of what hangs on them, for a person to screen (value case 11)", screening,
+          (Param("by", "the count to order by: " + ", ".join(SCREENING_BY) + "; regulations_under when not given"), Param("kind", "law or forskrift"), *PAGING),
+          ("document_indicator",)),
+    Route("/v1/documents/{id}/screening", "The sections of a document by a count of what hangs on them", document_screening,
+          (Param("by", "the count to order by: " + ", ".join(SCREENING_BY)), *PAGING), ("section_indicator",)),
     Route("/v1/changes", "Documents by when their last change took effect, newest first (value case 7, first step)", changes, PAGING,
           ("document_change", "document")),
     Route("/v1/documents/{id}/changes", "The act a document's header names as the one that changed it last", document_changes, (), ("document_change",)),

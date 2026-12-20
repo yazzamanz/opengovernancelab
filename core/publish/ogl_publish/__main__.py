@@ -16,7 +16,7 @@ LOVDATA = "Inneholder data under Norsk lisens for offentlige data (NLOD 2.0) til
 
 def _build(args: argparse.Namespace) -> int:
     # The steps read the sources and need the parser; loading and serving a build do not, so they are imported here.
-    from .steps import changes, euacts, forms, lawgraph
+    from .steps import changes, euacts, forms, lawgraph, screening
 
     steps = [lawgraph.run, euacts.run, changes.run]
     if args.forms or args.form_links:
@@ -34,6 +34,7 @@ def _build(args: argparse.Namespace) -> int:
         for name, path in (("forms", args.forms), ("form_links", args.form_links)):
             inputs.append(Input(name=name, path=str(path), source="brreg-oppgaveregisteret", licence="NLOD-2.0 (not confirmed by the publisher)",
                                 licence_verified=False, attribution=BRREG, content_sha256=forms.records_sha256(path), sha256_covers=forms.COVERS))
+    steps.append(screening.run)  # last: it counts what the steps before it made
     build = Build(inputs)
     for step in steps:
         step(build, vars(args))

@@ -98,6 +98,14 @@ No time of fetching goes into the build. The connector writes it into every reco
 
 What it is not: services and forms for citizens, or the kommuner's (the register has forms to businesses; Felles datakatalog states a legal basis for 8 of 1,610 services); a reading of a form's name or purpose (nothing is inferred); a span of sections worked out (`§§ 4-1 til 4-3` stays at the law, marked `may_be_a_span`). A basis that is not in the packs is called that and never repealed: it can be a local regulation, an act that has been replaced, or an entry the register has not updated.
 
+## Counts for screening (issue #123)
+
+`steps/screening.py` runs last and reads nothing new. It counts what the tables before it hold, per section (`section_indicator`, one row per section with a count above zero) and per document (`document_indicator`): references and legal bases that land on it from other documents and how many documents they come from, regulations that state it as legal basis, acts its note names as having changed it, and, when the build has forms, the forms that state it. On the pinned packs: 20,975 sections with a count, 5,938 with a regulation under them, 14,161 with an act in the note, 603 with a form.
+
+Routes: `/v1/screening?by=…&kind=…` (documents by one count, largest first) and `/v1/documents/{id}/screening?by=…` (its sections). `by` is one of `regulations_under`, `referring_documents`, `references_from_others`, `acts_in_notes`, `forms`. The page has "Hva henger det mest på?" and a list per document, both marked "Første utkast".
+
+What it is not: a score, a ranking of its own, or a proposal. The order is the one count the reader asked for. A high count says that much hangs on a provision; whether it can be made simpler is for a person who knows the field. The counts do not see circulars, court decisions, preparatory works, services for citizens, local regulations, unplaced references, the length of a text or the cost of a duty; acts in notes are counted for laws only. Duty candidates (issue #122) are not counted yet. Each count is made a second way in the build's checks and a third way in the tests.
+
 ## Reports from readers (issue #131)
 
 Each view of the portal ends with a form. `netlify/functions/feedback.mjs` turns a report into an issue with the label `feedback`. It needs the environment variable `GITHUB_FEEDBACK_TOKEN` on the host: a fine-grained GitHub token for this repository with "Issues: read and write" and nothing else. Without it the page offers a link to GitHub instead. The design, and the rule that a reader's text is never an instruction, are in [docs/design/2026-12-20-feedback-from-the-portal.md](../../docs/design/2026-12-20-feedback-from-the-portal.md).
