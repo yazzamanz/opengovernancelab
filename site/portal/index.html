@@ -53,8 +53,8 @@
 
 <script>
 "use strict";
-// The API this page reads. Same origin by default; ?api=https://host can point it elsewhere.
-const API = (new URLSearchParams(location.search).get("api") || "").replace(/\/$/, "") + "/v1";
+// The API this page reads is the one served from the page's own address. A link cannot point the page at another server.
+const API = "/v1";
 const view = document.getElementById("view");
 const TYPE = { HENVISER_TIL: "viser til", HJEMLER: "har hjemmel i", ENDRER: "endrer", OPPHEVER: "opphever" };
 const TYPE_IN = { HENVISER_TIL: "henvisninger", HJEMLER: "hjemler (forskrifter og bestemmelser gitt med hjemmel her)", ENDRER: "endringer", OPPHEVER: "opphevelser" };
@@ -220,8 +220,12 @@ async function euAct(act) {
     return body;
   };
   const body = await load(null, null);
+  const other = body.page.other_form;
   show(el("h2", {}, "EU-rettsakt " + act.toUpperCase()),
-    el("p", { class: "soft" }, "Nummeret er hentet fra lenken i kilden, slik det står der. Lover og forskrifter som lenker til rettsakten:"), wrap, caveats(body));
+    el("p", { class: "soft" }, "Nummeret er hentet fra lenken i kilden, slik det står der. Lover og forskrifter som lenker til rettsakten:"),
+    other ? el("p", {}, "Samme nummer er også skrevet ", link("eu-act/" + enc(other.act), other.act.toUpperCase()), " i lenker, i " + other.documents +
+      (other.documents === 1 ? " dokument" : " dokumenter") + " som ikke står i denne listen. De to skrivemåtene er ikke slått sammen, fordi det ikke er kjent hva stjernen betyr.") : null,
+    wrap, caveats(body));
   foot(body);
 }
 

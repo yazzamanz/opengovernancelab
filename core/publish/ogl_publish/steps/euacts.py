@@ -12,12 +12,15 @@ statement is about:
 
 - the header's EEA reference: the field ``eeaReferences`` of a law, or the sentence of a regulation's header
   note that names "EØS-avtalen";
-- an incorporation clause in the text: a paragraph that says the act "gjelder som forskrift" or "gjelder som
-  lov", for links that stand before those words.
+- an incorporation clause in the text: a paragraph of a section that says the act "gjelder som forskrift" or
+  "gjelder som lov", for links that stand before those words. The paragraph is read whole, also when the acts
+  stand in a list inside it.
 
-Inside such a statement an act listed after "endret ved" is an amending act, and an act that follows other
-words than a plain list ("med utfyllende bestemmelser til …") is another act the statement mentions. Both are
-``names``, as is every mention anywhere else. A mention is a mention: ``names`` does not say the document has
+Inside such a statement an act listed after "endret ved" is an amending act. An act that stands after title
+words ("om endring av", "i henhold til", "med utfyllende bestemmelser til" and the like), or after other words
+than a plain list, is another act the statement mentions. Both are ``names``, as is every mention anywhere
+else. An EEA reference a law writes in a footnote instead of the header is ``names`` too: a footnote is not
+read as a statement. A mention is a mention: ``names`` does not say the document has
 nothing to do with the act, and ``carries_out`` is the document's own statement, not a check against the EEA
 Agreement.
 """
@@ -43,7 +46,7 @@ from ..tables import Column, Table
 INPUTS = ("laws_pack", "regulations_pack")
 WELL_FORMED = re.compile(r"^[0-9ec]\d{4}[a-z]{1,2}\d{4}(?:r\(\d+\))?$", re.IGNORECASE)
 INCORPORATES = re.compile(r"gjelder\s+som\s+(?:norsk\s+)?(?:forskrift|lov)\b", re.IGNORECASE)
-AMENDED_BY = re.compile(r"\bendr[ae]t\s+(?:ved|av)\b", re.IGNORECASE)
+AMENDED_BY = re.compile(r"\bendr[ae]t\s+(?:ved|av)\b|\bmed\s+endring(?:er|ar)?\b", re.IGNORECASE)
 # Where a new entry of the Agreement starts: "vedlegg XIII", or "nr. 24c" (not the "nr. 1331/2008" of an act).
 ENTRY_START = re.compile(r"\bvedlegg\s+[IVXLC]+\b|\bnr\.\s*\d+[a-zæøå]*(?![\w/])", re.IGNORECASE)
 ACT_WORDS = (r"(?:europaparlaments-\s*og\s*råds|kommisjons|kommisjonens|rådets|råds|delegert|gjennomførings|"
@@ -51,6 +54,11 @@ ACT_WORDS = (r"(?:europaparlaments-\s*og\s*råds|kommisjons|kommisjonens|rådets
              r"forordning|forordningene|direktiv|direktivene|vedtak|beslutning|avgjørelse|rekommandasjon|rammebeslutning|"
              r"\((?:EU|EF|EØF|Euratom)(?:,\s*Euratom)?\)|nr\.|og|samt|,|\(|\)|\s)+")
 STATEMENT_ENDED = re.compile(r"\.\s+(?:Endr[ae]t|Rettet|Opphevet|Tilføyd|Kunngjort|Jf)\b")
+TITLE_WORDS = re.compile(
+    r"\bom\s+(?:endring(?:er)?|oppheving|opphevelse|retting|gjennomføring|utfylling|anvendelse|erstatning|tilpasning|supplering)\s+(?:av|i)\b"
+    r"|\bgjennomføringsbestemmelser\s+til\b|\butfyllende\s+bestemmelser\s+til\b|\bi\s+samsvar\s+med\b|\bi\s+henhold\s+til\b"
+    r"|\bi\s+medhold\s+av\b|\bsom\s+erstatter\b|\btil\s+erstatning\s+for\b|\bfastsatt\s+(?:i|ved)\b|\bnevnt\s+i\b|\bomhandlet\s+i\b"
+    r"|\bpå\s+grunnlag\s+av\b|\better\b|\bjf\.", re.IGNORECASE)
 PLAIN_LIST = re.compile(rf"^{ACT_WORDS}$|^$", re.IGNORECASE)
 
 MENTION = Table(
@@ -97,38 +105,98 @@ def _is_eu_link(node: Any) -> bool:
     return isinstance(node, Tag) and node.name == "a" and str(node.get("href") or "").startswith("eu/")
 
 
-def _text_before(container: Tag, link: Tag) -> tuple[str, str, bool]:
-    """The container's text up to the link; the text between the EU link before this one and this one; whether this is the first."""
-    before: list[str] = []
-    gap: list[str] = []
-    first = True
-    for node in container.descendants:
-        if node is link:
-            break
-        if _is_eu_link(node):
-            first, gap = False, []
-            continue
-        if isinstance(node, Tag):
-            continue
-        before.append(str(node))
-        if not any(_is_eu_link(parent) for parent in node.parents):  # the words of an earlier link are not part of the gap
-            gap.append(str(node))
-    return "".join(before), "".join(gap), first
+class _Layout:
+    """The text of one container and where each EU link stands in it. Made once per container, in one pass."""
+
+    def __init__(self, container: Tag) -> None:
+        parts: list[str] = []
+        length = 0
+        self.start: dict[int, int] = {}       # link -> where its words begin in the text
+        self.end: dict[int, int] = {}         # link -> where its words end
+        self.item_start: dict[int, int] = {}  # link -> where the list element it stands in begins, 0 when in none
+        self.list_start: dict[int, int] = {}  # link -> where the list that element belongs to begins
+        self.order: list[int] = []
+        open_links: list[tuple[Tag, int]] = []
+        item_starts: dict[int, int] = {}
+        for node in container.descendants:
+            if isinstance(node, Tag):
+                if node.name in ("li", "ul", "ol"):
+                    item_starts[id(node)] = length
+                if _is_eu_link(node):
+                    self.start[id(node)] = length
+                    self.end[id(node)] = length + len(node.get_text())
+                    item = node.find_parent("li")
+                    self.item_start[id(node)] = item_starts.get(id(item), 0) if item is not None else 0
+                    holder = item.find_parent(("ul", "ol")) if item is not None else None
+                    self.list_start[id(node)] = item_starts.get(id(holder), 0) if holder is not None else 0
+                    self.order.append(id(node))
+                continue
+            text = str(node)
+            parts.append(text)
+            length += len(text)
+        del open_links
+        self.text = "".join(parts)
 
 
-def _in_statement(before: str, gap: str, first: bool) -> str:
-    """For a link inside a statement that an act is carried out: is this the act, an amending act, or another act named."""
-    starts = list(ENTRY_START.finditer(before))
-    entry = before[starts[-1].end():] if starts else before
+def _in_statement(layout: _Layout, link: Tag, begin: int = 0) -> str:
+    """For a link inside a statement that an act is carried out: is this the act, an amending act, or another act named.
+
+    ``begin`` is where the statement starts in the container's text. An entry of the statement starts at the
+    last "vedlegg XIII" or "nr. 24c" before the link, or at the list element the link stands in, whichever is
+    later: "endret ved" in one entry or list element says nothing about the next.
+    """
+    start = layout.start[id(link)]
+    marks = [m.end() for m in ENTRY_START.finditer(layout.text, begin, start)]
+    entry_start = max(begin, marks[-1] if marks else begin)
+    item = layout.item_start[id(link)]
+    if item > entry_start:
+        # The link stands in a list element. What the words before the list say holds for every element:
+        # "forordning A, som endret ved" followed by a list makes each listed act an amending act.
+        before_list = [m for m in marks if m <= layout.list_start[id(link)]]
+        intro = layout.text[max(begin, before_list[-1] if before_list else begin):layout.list_start[id(link)]]
+        if AMENDED_BY.search(intro):
+            return "amending_act"
+        if TITLE_WORDS.search(intro):
+            return "other_act_in_statement"
+        entry_start = item
+    entry = layout.text[entry_start:start]
     if AMENDED_BY.search(entry):
         return "amending_act"
-    if first or len(entry) < len(gap):  # the first link of the statement, or of a new entry of the Agreement
+    if TITLE_WORDS.search(entry):
+        # "forordning A (om … og om endring av direktiv B og forordning C) gjelder som lov": B and C stand in the
+        # title of A. Everything after such words in the entry is an act the statement mentions, not the act.
+        return "other_act_in_statement"
+    place = layout.order.index(id(link))
+    earlier = layout.end[layout.order[place - 1]] if place else None
+    if earlier is None or earlier <= entry_start:  # the first link of the entry
         return "the_act"
-    return "the_act" if PLAIN_LIST.match(gap.strip()) else "other_act_in_statement"
+    return "the_act" if PLAIN_LIST.match(layout.text[earlier:start].strip()) else "other_act_in_statement"
 
 
-def classify(link: Tag) -> tuple[str, str, str]:
+def _top_paragraph(link: Tag) -> Tag | None:
+    """The paragraph of the section the link stands in: the child of the legal article that holds it.
+
+    An incorporation clause may be written as a list, with each act in its own list element and "gjelder som
+    forskrift" after the list. The clause is the whole paragraph, so that is what is read, not the list element.
+    """
+    article = link.find_parent("article", class_="legalArticle")
+    if article is None:
+        return link.find_parent(lambda tag: tag.name in ("article", "td", "li", "p", "div"))
+    node: Tag = link
+    while node.parent is not None and node.parent is not article:
+        node = node.parent
+    return node if node is not link else article
+
+
+def classify(link: Tag, layouts: dict[int, _Layout] | None = None) -> tuple[str, str, str]:
     """(stands_in, relation, basis) for one link."""
+    layouts = layouts if layouts is not None else {}
+
+    def layout_of(container: Tag) -> _Layout:
+        if id(container) not in layouts:
+            layouts[id(container)] = _Layout(container)
+        return layouts[id(container)]
+
     header = link.find_parent("header")
     if header is not None:
         field = link.find_parent("dd")
@@ -136,34 +204,34 @@ def classify(link: Tag) -> tuple[str, str, str]:
         stands_in = f"header:{name}"
         if field is None:
             return stands_in, "names", "header_other"
-        before, gap, first = _text_before(field, link)
+        layout = layout_of(field)
+        begin = 0
         if name != "eeaReferences":
             # A regulation's header note is one run of sentences: the legal basis, then "EØS-henvisninger: EØS-avtalen
             # vedlegg … (…)", then the list of changes. The statement runs from the last "EØS-avtalen" to its closing
             # full stop; "kap. II" and "nr. 31o" inside it are not sentence ends.
-            start = before.rfind("EØS-avtal")
-            if start < 0 or STATEMENT_ENDED.search(before[start:]):
+            begin = layout.text.rfind("EØS-avtal", 0, layout.start[id(link)])
+            if begin < 0 or STATEMENT_ENDED.search(layout.text, begin, layout.start[id(link)]):
                 return stands_in, "names", "header_other"
-            before = before[start:]
-        role = _in_statement(before, gap, first)
+        role = _in_statement(layout, link, begin)
         return (stands_in, "carries_out", "header_eea_reference") if role == "the_act" else (stands_in, "names", role)
-    container = link.find_parent(lambda tag: tag.name in ("article", "td", "li", "p", "div"))
-    kind = " ".join(container.get("class") or []) if container is not None else ""
+    nearest = link.find_parent(lambda tag: tag.name in ("article", "td", "li", "p", "div"))
+    kind = " ".join(nearest.get("class") or []) if nearest is not None else ""
     stands_in = f"text:{kind or 'unmarked'}"
     if link.find_parent(class_="footnote") is not None:
         return stands_in, "names", "footnote"
     if link.find_parent(class_="changesToParent") is not None:
         return stands_in, "names", "note_on_changes"
-    if container is None or "legalArticle" in (container.get("class") or []):
+    container = _top_paragraph(link)
+    if container is None or "legalArticle" in (container.get("class") or []) or "legalArticleHeader" in (container.get("class") or []):
         return stands_in, "names", "text"
-    text = container.get_text()
-    clause = INCORPORATES.search(text)
-    if not clause or "EØS-avtal" not in text:
+    layout = layout_of(container)
+    clause = INCORPORATES.search(layout.text)
+    if not clause or "EØS-avtal" not in layout.text:
         return stands_in, "names", "text"
-    before, gap, first = _text_before(container, link)
-    if len(before) > clause.start():
+    if layout.start[id(link)] > clause.start():
         return stands_in, "names", "text"  # the link stands after "gjelder som …"
-    role = _in_statement(before, gap, first)
+    role = _in_statement(layout, link)
     return (stands_in, "carries_out", "incorporation_clause") if role == "the_act" else (stands_in, "names", role)
 
 
@@ -175,11 +243,12 @@ def mentions_in(name: str, html: str) -> list[dict[str, Any]]:
     kind = _detect_document_kind(soup, source_hint=name)
     document_id = f"forskrift:{lov_id}" if kind == "forskrift" else f"law:{lov_id}"
     rows = []
+    layouts: dict[int, _Layout] = {}
     for ordinal, link in enumerate((a for a in soup.find_all("a") if str(a.get("href") or "").startswith("eu/")), start=1):
         href = str(link["href"])
         act, _, part = href[3:].partition("/")
         article = link.find_parent("article", class_="legalArticle")
-        stands_in, relation, basis = classify(link)
+        stands_in, relation, basis = classify(link, layouts)
         rows.append({
             "id": f"{document_id}#{ordinal}", "document_id": document_id,
             "section_id": _article_section_id(article, lov_id) if article is not None and (article.get("id") or article.get("data-name")) else None,

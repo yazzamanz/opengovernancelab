@@ -409,3 +409,94 @@ def test_mentions_come_in_the_order_of_the_file_and_say_what_they_are(api: Api):
     assert any("not checked against the EEA Agreement" in c for c in first["caveats"])
     assert [r["basis"] for r in get(api, f"/v1/documents/{REG}/eu-act-mentions", "relation=carries_out")["data"]] == [
         "header_eea_reference", "incorporation_clause", "incorporation_clause"]
+
+
+# --- QA on PR 129 -------------------------------------------------------------------------------------------
+
+def relations(body: str) -> list[tuple[str, str, str]]:
+    from ogl_publish.steps.euacts import mentions_in
+
+    html = document_file("SF/forskrift/2002-02-02-2", "Forskrift om prøving", "", body)
+    return [(r["act"], r["relation"], r["basis"]) for r in mentions_in("sf/sf-20020202-0002.xml", html)]
+
+
+def test_an_act_named_in_the_title_of_the_act_carried_out_is_not_carried_out():
+    """Verdipapirsentralloven § 1-1: 909/2014 "(om … samt om endring av direktiv 98/26/EF og 2014/65/EU og forordning 236/2012)"."""
+    clause = ('EØS-avtalen vedlegg IX nr. 31bf (forordning <a href="eu/32014r0909">(EU) nr. 909/2014</a> om forbedring av verdipapiroppgjør '
+              'samt om endring av direktiv <a href="eu/31998l0026">98/26/EF</a> og <a href="eu/32014l0065">2014/65/EU</a> og forordning '
+              '<a href="eu/32012r0236">(EU) nr. 236/2012</a>) gjelder som lov med de tilpasninger som følger av vedlegg IX.')
+    assert relations(legal_article("1", "paragraf-1", clause)) == [
+        ("32014r0909", "carries_out", "incorporation_clause"), ("31998l0026", "names", "other_act_in_statement"),
+        ("32014l0065", "names", "other_act_in_statement"), ("32012r0236", "names", "other_act_in_statement")]
+
+
+def test_an_incorporation_clause_written_as_a_list_is_read_as_one_clause():
+    """forskrift 2005-04-12-319 § 3: each act in its own list element, "gjelder som forskrift" after the list."""
+    def item(text: str) -> str:
+        return f'<li><article class="listArticle"><article class="legalP">{text}</article></article></li>'
+    listed = ('<article class="legalArticle" data-name="§3" id="paragraf-3"><h2 class="legalArticleHeader"><span class="legalArticleValue">§ 3</span></h2>'
+              '<article class="legalP" id="paragraf-3-ledd-1">EØS-avtalen vedlegg I, kapittel II, med følgende forordninger<ul class="defaultList">'
+              + item('forordning <a href="eu/31998r1436">(EF) nr. 1436/98</a>,')
+              + item('forordning <a href="eu/31998r2316">(EF) nr. 2316/98</a> (endret ved forordning <a href="eu/32017r1145">(EU) 2017/1145</a>),')
+              + item('forordning <a href="eu/31998r2374">(EF) nr. 2374/98</a> og')
+              + item('forordning <a href="eu/32026r1234">(EU) 2026/1234</a>')
+              + '</ul><p class="leddfortsettelse">gjelder som forskrift med de tilpasninger som følger av '
+                'forordning <a href="eu/32002r0178">(EF) nr. 178/2002</a>.</p></article>'
+              '<article class="legalP" id="paragraf-3-ledd-2">Godkjent etter direktiv <a href="eu/31970l0524">70/524/EØF</a>.</article></article>')
+    assert relations(listed) == [
+        ("31998r1436", "carries_out", "incorporation_clause"), ("31998r2316", "carries_out", "incorporation_clause"),
+        ("32017r1145", "names", "amending_act"),
+        ("31998r2374", "carries_out", "incorporation_clause"),   # "endret ved" in the list element before says nothing about this one
+        ("32026r1234", "carries_out", "incorporation_clause"),
+        ("32002r0178", "names", "text"),                          # after "gjelder som forskrift"
+        ("31970l0524", "names", "text"),                          # another paragraph of the section, with no clause
+    ]
+
+
+def test_a_list_of_amending_acts_is_not_a_list_of_acts_carried_out():
+    """finansforetaksloven: "(forordning 648/2012) om OTC-derivater, som endret ved" and then one amending act per list element."""
+    def item(text: str) -> str:
+        return f'<li><article class="listArticle"><article class="legalP">{text}</article></article></li>'
+    listed = ('<article class="legalArticle" data-name="§1" id="paragraf-1"><h2 class="legalArticleHeader"><span class="legalArticleValue">§ 1</span></h2>'
+              '<article class="legalP" id="paragraf-1-ledd-1">EØS-avtalen vedlegg IX nr. 31bc (forordning <a href="eu/32012r0648">(EU) nr. 648/2012</a>) '
+              'om OTC-derivater, som endret ved<ul class="defaultList">'
+              + item('forordning <a href="eu/32013r1002">(EU) nr. 1002/2013</a>') + item('direktiv <a href="eu/32014l0059">2014/59/EU</a>')
+              + '</ul><p class="leddfortsettelse">gjelder som lov med de tilpasninger som følger av vedlegg IX.</p></article></article>')
+    assert relations(listed) == [("32012r0648", "carries_out", "incorporation_clause"), ("32013r1002", "names", "amending_act"),
+                                 ("32014l0059", "names", "amending_act")]
+
+
+def test_an_answer_for_one_form_of_an_act_says_the_starred_form_exists(api: Api):
+    plain = api.answer("GET", "/v1/eu-acts/32011l0083", "")
+    assert plain[0] == 404                                   # only the starred form is linked in the fixture
+    starred = get(api, "/v1/eu-acts/32011l0083%2A")
+    assert "other_form" not in starred["page"]
+    assert any("has not been measured on a new sample" in c for c in starred["caveats"])
+
+
+def test_both_forms_point_at_each_other(tmp_path: Path):
+    both = LAW_FILE.replace("Tekst.", 'Se <a href="eu/32011l0083">2011/83/EU</a>.')
+    folder_inputs = make_build(tmp_path)
+    del folder_inputs
+    lovdata = dict(source="lovdata", licence="NLOD-2.0", licence_verified=True, attribution="Lovdata, NLOD 2.0")
+    build = Build([Input(name="law_graph", path=str(tmp_path / "graph.json"), **lovdata),
+                   Input(name="laws_pack", path=str(pack(tmp_path / "laws2.tar.bz2", {"nl/nl-20010101-001.xml": both})), **lovdata),
+                   Input(name="regulations_pack", path=str(tmp_path / "regs.tar.bz2"), **lovdata)])
+    lawgraph.run(build, {})
+    euacts.run(build, {})
+    api = Api(load(build.write(tmp_path / "builds"), tmp_path / "served"))
+    plain = get(api, "/v1/eu-acts/32011l0083")
+    assert plain["page"]["other_form"] == {"act": "32011l0083*", "documents": 1} and "not merged" in plain["caveats"][0]
+    assert get(api, "/v1/eu-acts/32011l0083%2A")["page"]["other_form"] == {"act": "32011l0083", "documents": 1}
+
+
+def test_med_endring_before_a_list_makes_the_listed_acts_amending_acts():
+    clause = ('EØS-avtalen vedlegg XIII nr. 64a (forordning <a href="eu/32008r1008">(EF) nr. 1008/2008</a>) om felles regler med endring: forordning '
+              '<a href="eu/32019r0002">(EU) 2019/2</a> av 11. desember 2018, forordning <a href="eu/32020r0696">(EU) 2020/696</a> gjelder som forskrift.')
+    assert [r[1:] for r in relations(legal_article("1", "paragraf-1", clause))] == [
+        ("carries_out", "incorporation_clause"), ("names", "amending_act"), ("names", "amending_act")]
+
+
+def test_the_page_reads_only_the_api_at_its_own_address():
+    page = (Path(__file__).resolve().parents[1] / "site" / "portal" / "index.html").read_text("utf-8")
+    assert 'const API = "/v1";' in page and "location.search" not in page and "innerHTML" not in page

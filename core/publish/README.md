@@ -34,9 +34,9 @@ python -m ogl_publish serve served/<build id>.sqlite --site site/portal     # th
 
 ## EU acts (issue #118)
 
-`steps/euacts.py` reads every link to an EU act in the two packs. Its module text is the rule: what a mention is, how a link is counted, and the two places where a mention says `carries_out`. On the pinned packs: 50,271 mentions (1,920 in 173 law files, 48,351 in 873 regulation files; 7,117 in a header), 9,882 different acts as written, 4,980 `carries_out`.
+`steps/euacts.py` reads every link to an EU act in the two packs. Its module text is the rule: what a mention is, how a link is counted, and the two places where a mention says `carries_out`. On the pinned packs: 50,271 mentions (1,920 in 173 law files, 48,351 in 873 regulation files; 7,117 in a header), 9,882 different acts as written, 5,874 `carries_out` (3,611 from a header's EEA reference, 2,263 from an incorporation clause).
 
-The split between `carries_out` and `names` is a rule on where the link stands. Its error rate is not measured by the builder; QA holds 100 labelled mentions for that.
+The split between `carries_out` and `names` is a rule on where the link stands. QA labelled 100 mentions by hand without seeing the output: the first version agreed on 98. The two faults found were changed (an act named in the title of the act carried out; a clause written as a list). The changed rule has not been measured on a new sample. Known doubt: in `forskrift:2018-12-28-2247` one clause says the annex is "endret og utfylt ved" an act and then lists 30 decisions; they come out as `carries_out`.
 
 ## The portal page
 

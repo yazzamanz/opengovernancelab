@@ -251,7 +251,11 @@ EU_MENTION = ("A mention is a link to an EU act in the document, as Lovdata's pa
               "a number ending in * is not merged with the same number without it.")
 EU_RELATION = ("carries_out is the document's own statement, in its header's EEA reference or in a clause that says the act \"gjelder som forskrift\" or "
                "\"gjelder som lov\". It is not checked against the EEA Agreement. names is every other mention, including amending acts; it does not say "
-               "the document has nothing to do with the act. Which article of the act a section carries out is not mapped.")
+               "the document has nothing to do with the act. Some laws write their EEA reference in a footnote and not in the header; a footnote is "
+               "not read as a statement, so those are names. Which article of the act a section carries out is not mapped.")
+EU_MEASURED = ("How often the rule is right: QA labelled 100 mentions by hand without seeing the program's answer (30 from headers, 20 from law text, "
+               "50 from regulation text). The first version of the rule agreed on 98. The two faults found, acts named in the title of the act carried "
+               "out and clauses written as a list, were then changed. The changed rule has not been measured on a new sample.")
 EU_STATEMENTS = {"link_class": "asserted", "review_status": None,
                  "meaning": "the link is the source's own; carries_out or names is read from where the link stands by the rule in basis"}
 
@@ -270,7 +274,7 @@ def document_eu_acts(request: Request) -> Answer:
     if relation := _relation(request):
         sql += f" AND {relation} > 0"
     rows, page = request.page(sql, args, key="act")
-    return Answer(rows, ("eu_act_document",), statements=EU_STATEMENTS, caveats=(EU_MENTION, EU_RELATION, CURRENT_LAW_ONLY), page=page)
+    return Answer(rows, ("eu_act_document",), statements=EU_STATEMENTS, caveats=(EU_MENTION, EU_RELATION, EU_MEASURED, CURRENT_LAW_ONLY), page=page)
 
 
 def document_eu_mentions(request: Request) -> Answer:
@@ -288,7 +292,7 @@ def document_eu_mentions(request: Request) -> Answer:
     rows = request.rows(sql + " ORDER BY ordinal LIMIT ?", [*args, request.limit + 1])
     more = len(rows) > request.limit
     rows = rows[: request.limit]
-    return Answer(rows, ("eu_act_mention",), statements=EU_STATEMENTS, caveats=(EU_MENTION, EU_RELATION),
+    return Answer(rows, ("eu_act_mention",), statements=EU_STATEMENTS, caveats=(EU_MENTION, EU_RELATION, EU_MEASURED),
                   page={"limit": request.limit, "next_after": str(rows[-1]["ordinal"]) if more else None})
 
 
@@ -301,7 +305,17 @@ def eu_act(request: Request) -> Answer:
     rows, page = request.page(sql, args, key="document_id", alias="p")
     if not rows and request.get("after") is None and not request.rows('SELECT 1 FROM "eu_act_document" WHERE act = ? LIMIT 1', (act,)):
         raise ApiError(404, f"no document in this build links the EU act {act!r}")
-    return Answer(rows, ("eu_act_document", "document"), statements=EU_STATEMENTS, caveats=(EU_MENTION, EU_RELATION, CURRENT_LAW_ONLY), page=page)
+    # Lovdata writes some links to an act with a * at the end. Nobody here knows what the star says, so the two forms are
+    # kept apart; an answer for one says that the other exists.
+    other = act[:-1] if act.endswith("*") else act + "*"
+    others = request.rows('SELECT COUNT(*) AS n FROM "eu_act_document" WHERE act = ?', (other,))[0]["n"]
+    notes = ()
+    if others:
+        page["other_form"] = {"act": other, "documents": others}
+        notes = (f"The same number is also written {other!r} in links, in {others} document(s) that are not in this answer. "
+                 "The two forms are not merged, since it is not known what the star says.",)
+    return Answer(rows, ("eu_act_document", "document"), statements=EU_STATEMENTS,
+                  caveats=(*notes, EU_MENTION, EU_RELATION, EU_MEASURED, CURRENT_LAW_ONLY), page=page)
 
 
 def eu_acts(request: Request) -> Answer:
