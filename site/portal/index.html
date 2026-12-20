@@ -32,6 +32,12 @@
   .crumbs { font-size: .92rem; color: var(--soft); overflow-wrap: anywhere; }
   footer { margin-top: 40px; padding-bottom: 40px; border-top: 1px solid var(--line); padding-top: 14px; }
   .error { color: #b42318; }
+  #feedback { max-width: 60rem; margin: 0 auto; padding: 0 16px 48px; }
+  #feedback form { display: block; margin: 8px 0; }
+  #feedback fieldset { border: 0; padding: 0; margin: 0 0 10px; display: flex; gap: 6px 18px; flex-wrap: wrap; }
+  #feedback textarea { display: block; width: 100%; margin: 6px 0 10px; padding: 10px 12px; font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; }
+  #feedback textarea:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+  .trap { position: absolute; left: -5000px; width: 1px; height: 1px; opacity: 0; }
 </style>
 </head>
 <body>
@@ -50,6 +56,24 @@
 </header>
 <main id="view" aria-live="polite"></main>
 <footer class="soft" id="foot"></footer>
+<section id="feedback" aria-labelledby="feedback-title">
+  <h2 id="feedback-title">Si fra om feil, foreslå en forbedring, eller kom med en idé</h2>
+  <p class="soft">Det du skriver, blir en <strong>offentlig</strong> sak i prosjektets saksliste på GitHub, sammen med hvilken side du sto på. Ikke skriv navn, kontaktopplysninger eller andre personopplysninger. Du får ikke svar på e-post; saken kan følges på GitHub.</p>
+  <form id="feedback-form">
+    <fieldset>
+      <legend class="soft">Hva gjelder det?</legend>
+      <label><input type="radio" name="kind" value="feil" checked> Noe er feil</label>
+      <label><input type="radio" name="kind" value="forslag"> Forslag til forbedring</label>
+      <label><input type="radio" name="kind" value="ide"> Idé til ny bruk av dataene</label>
+      <label><input type="radio" name="kind" value="annet"> Annet</label>
+    </fieldset>
+    <label for="feedback-message" class="soft">Beskriv det med egne ord (minst noen ord, høyst 4000 tegn)</label>
+    <textarea id="feedback-message" name="message" rows="5" maxlength="4000" required></textarea>
+    <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="trap">
+    <button type="submit">Send inn</button>
+  </form>
+  <p id="feedback-result" role="status" aria-live="polite"></p>
+</section>
 
 <script src="reader.js"></script>
 <script>
@@ -244,6 +268,36 @@ document.getElementById("search").addEventListener("submit", event => {
 });
 window.addEventListener("hashchange", route);
 route();
+
+// ---- a reader's report (issue #131) ---------------------------------------------------------------------
+// Sent to the function at /api/feedback on the page's own address, which writes it as an issue. Where there is no such
+// function (another host, a fault), the reader gets a link that opens the same report as a new issue on GitHub.
+const REPOSITORY = "https://github.com/yazzamanz/opengovernancelab";
+document.getElementById("feedback-form").addEventListener("submit", async event => {
+  event.preventDefault();
+  const form = event.target, result = document.getElementById("feedback-result"), button = form.querySelector("button");
+  const heading = view.querySelector("h2");
+  const report = { kind: form.elements.kind.value, message: form.elements.message.value, website: form.elements.website.value,
+                   page: location.hash || "#", view: heading ? heading.textContent : "", build: (document.querySelector("#foot code") || {}).textContent || "" };
+  button.disabled = true;
+  result.replaceChildren("Sender …");
+  try {
+    const response = await fetch("/api/feedback", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(report) });
+    const body = await response.json();
+    if (response.status === 201) {
+      form.elements.message.value = "";
+      result.replaceChildren("Takk. Meldingen er lagt inn som ", el("a", { href: body.url, rel: "noopener" }, "sak " + body.number + " på GitHub"), ".");
+    } else if (response.status === 400) {
+      result.replaceChildren(el("span", { class: "error" }, body.error || "Meldingen ble ikke tatt imot."));
+    } else throw new Error(body.error || "ikke tilgjengelig");
+  } catch (error) {
+    const title = "[Portalen] " + report.message.replace(/\s+/g, " ").slice(0, 70);
+    const text = "Side: " + report.page + "\nBygg: " + report.build + "\n\n" + report.message;
+    result.replaceChildren("Meldingen kunne ikke sendes herfra. Du kan legge den inn selv: ",
+      el("a", { href: REPOSITORY + "/issues/new?labels=feedback&title=" + encodeURIComponent(title) + "&body=" + encodeURIComponent(text), rel: "noopener" }, "åpne en ny sak på GitHub med teksten ferdig utfylt"),
+      " (krever en GitHub-konto).");
+  } finally { button.disabled = false; }
+});
 </script>
 </body>
 </html>
