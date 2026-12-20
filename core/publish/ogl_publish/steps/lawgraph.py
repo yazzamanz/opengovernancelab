@@ -43,9 +43,11 @@ CHAPTER = Table(
 
 SECTION = Table(
     name="section", description="A section (paragraf) or article of a document, with its text as the pack has it.", sources=(INPUT,),
-    key=("id",), indexes=(("document_id", "id"), ("document_id", "number"), ("chapter_id",)), search=("title", "text"),
+    key=("id",), indexes=(("document_id", "ordinal"), ("document_id", "number"), ("chapter_id",)), search=("title", "text"),
     columns=(
-        Column("id", nullable=False), Column("document_id", nullable=False), Column("chapter_id"),
+        Column("id", nullable=False), Column("document_id", nullable=False),
+        Column("ordinal", "integer", nullable=False, description="the section's place in its document, counted from 1 in the order of the source"),
+        Column("chapter_id"),
         Column("number", nullable=False, description="not unique in a document: a part or annex may start again at 1"),
         Column("number_first", description="set when the article stands for a run of sections"), Column("number_last"),
         Column("title"), Column("status"), Column("source_anchor"),
@@ -140,8 +142,14 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     } for n in nodes.values() if n["type"] in DOCUMENT_KINDS))
     build.add(CHAPTER, ({"id": n["id"], "document_id": n["law_id"], "parent_chapter_id": n.get("parent_chapter_id"),
                          "number": n.get("number"), "title": n.get("title")} for n in nodes.values() if n["type"] == "chapter"))
+    place: Counter[str] = Counter()
+
+    def next_place(document: str) -> int:
+        place[document] += 1
+        return place[document]
+
     build.add(SECTION, ({
-        "id": n["id"], "document_id": n["law_id"], "chapter_id": n.get("chapter_id"), "number": str(n["number"]),
+        "id": n["id"], "document_id": n["law_id"], "ordinal": next_place(n["law_id"]), "chapter_id": n.get("chapter_id"), "number": str(n["number"]),
         "number_first": n.get("number_first"), "number_last": n.get("number_last"), "title": n.get("title"), "status": n.get("status"),
         "source_anchor": n.get("source_anchor"), "text": "\n".join(text for _, text in sorted(texts.get(n["id"], []))) or None,
         "referred_by": lands_on[n["id"]],
