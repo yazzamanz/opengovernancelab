@@ -117,8 +117,10 @@ def atom(db: sqlite3.Connection, site_url: str, *, only_with_forms: bool = False
             if on:
                 words.append(f"Skjemaer i Oppgaveregisteret oppgir {_named(on)} som lovhjemmel.")
         if with_forms:
-            words.append(f"{row['forms']} {'skjema' if row['forms'] == 1 else 'skjemaer'} i Oppgaveregisteret oppgir det som lovhjemmel (lisens ikke bekreftet)." if row["forms"]
-                         else "Ingen skjemaer i Oppgaveregisteret oppgir det som lovhjemmel.")
+            # "det" would point back at the section named in the sentence before; the count is for the whole document
+            whole = "loven eller en paragraf i den" if row["kind"] == "law" else "forskriften eller en paragraf i den"
+            words.append(f"{row['forms']} {'skjema' if row['forms'] == 1 else 'skjemaer'} i Oppgaveregisteret oppgir {whole} som lovhjemmel (lisens ikke bekreftet)." if row["forms"]
+                         else f"Ingen skjemaer i Oppgaveregisteret oppgir {whole} som lovhjemmel.")
         link = f"{site}/#document/{quote(row['document_id'], safe='')}"
         lines += [
             "  <entry>",

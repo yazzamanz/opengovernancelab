@@ -1214,7 +1214,7 @@ function changeItem(r) {
     el("div", { class: "soft" }, "Endret ved " + changeWords(r.kind, r.act_href) + ". ",
       r.sections_naming_the_act ? [link("changed-doc/" + enc(r.document_id), number(r.sections_naming_the_act) + (r.sections_naming_the_act === 1 ? " paragraf nevner" : " paragrafer nevner") + " endringen i sin note"), ". "] : "",
       r.referred_by_others ? number(r.referred_by_others) + " henvisninger og hjemler fra andre dokumenter lander på dokumentet eller paragrafer i det." : "Ingen andre dokumenter viser til det i datagrunnlaget.",
-      r.forms ? [" ", el("strong", {}, number(r.forms) + (r.forms === 1 ? " skjema" : " skjemaer") + " i Oppgaveregisteret oppgir det som lovhjemmel.")] : null));
+      r.forms ? [" ", el("strong", {}, number(r.forms) + (r.forms === 1 ? " skjema" : " skjemaer") + " i Oppgaveregisteret oppgir dokumentet eller en paragraf i det som lovhjemmel.")] : null));
 }
 async function changesView() {
   const list = el("ul", { class: "list" }), wrap = el("div", {}, list);

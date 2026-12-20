@@ -1396,7 +1396,7 @@ def test_the_feed_of_last_changes_is_made_from_the_build_alone(tmp_path: Path):
     whole = (tmp_path / "one" / "feed" / "changes.xml").read_text("utf-8")
     assert "trådte i kraft" not in whole and "gjelder fra " in whole
     summary = first.find("a:summary", atom).text
-    assert "2 skjemaer i Oppgaveregisteret oppgir det som lovhjemmel (lisens ikke bekreftet)" in summary and "gjelder fra " + ".".join(reversed(in_force.split("-"))) in summary
+    assert "2 skjemaer i Oppgaveregisteret oppgir loven eller en paragraf i den som lovhjemmel (lisens ikke bekreftet)" in summary and " oppgir det som" not in whole and "gjelder fra " + ".".join(reversed(in_force.split("-"))) in summary
     assert "ikke bekreftet av utgiveren" in root.find("a:rights", atom).text and "ikke en offentlig tjeneste" in root.find("a:subtitle", atom).text
     only = ET.fromstring((tmp_path / "one" / "feed" / "changes-with-forms.xml").read_text("utf-8"))
     assert all("Ingen skjemaer" not in e.find("a:summary", atom).text for e in only.findall("a:entry", atom))
