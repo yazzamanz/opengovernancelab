@@ -173,13 +173,27 @@ Routes: `/v1/service-areas`, `/v1/service-areas/{id}`, `/v1/service-areas/{id}/k
 
 What it is not: the cost of a provision; a full list of service areas (seven are written down); a forecast (the earlier page's projections are not in the build); who in the end pays.
 
-## A feed of last changes (issue #120, first step)
+## A feed of last changes (issue #120)
 
 `python -m ogl_publish export … --site-url https://…` also writes `feed/changes.xml` and, when the build has forms, `feed/changes-with-forms.xml` (only documents some form states as legal basis): Atom 1.0, the 200 documents changed last, each with the act its header names, the day the change took effect, what refers to it, and how many forms rest on it. The build script passes Netlify's `URL` (or `OGL_SITE_URL`). The page links the feeds from "Sist endrede lover og forskrifter" when `data/build.json` lists them.
 
 The feed is made from the build alone: an entry's time is the day the change took effect and the feed's time is the newest of those, never the time of writing, so an unchanged build gives the same bytes. An entry's id is the document, the day and the acts as a tag URI with no address in it, so a feed program shows a new entry when a document is changed again and none when the site moves. The feed cannot know what day it is read and the header's day can lie ahead, so an entry says "gjelder fra" and never that a change has taken effect.
 
-What it is not yet (the rest of issue #120): which section changed, read by comparing two packs; a notice sent to anyone; a feed per body or per form. It does not say what a change said.
+What it is not yet (the rest of issue #120): sections found by comparing two packs, which would also give regulations and sections repealed whole; a notice sent to anyone; a feed per body or per form. It does not say what a change said.
+
+## Which sections the last change touched, and what rests on them (issue #120)
+
+The step `changedsections` reads nothing new. A law's header names the act that changed it last (`document_change`); the note under a section names the acts that have changed that section (`section_change`). Where both name the same act, Lovdata itself ties the act to the section. The table `changed_section` has one row per law, act and section, with counts of what the build has resting on the section: reporting forms that state it as legal basis (`forms`), the project's draft service types read from it (`service_types`) and whether it is a duty candidate (`duty_candidates`). A count is empty when the build has nothing of that kind. On 20 December 2026 the build had 1,734 rows in 533 laws; 30 of the sections had a form on them.
+
+What it is not:
+
+- **Not a comparison of two packs.** It is what the notes of one day say. A section the act repealed whole can be gone from the pack and has no row, so a law with no row is not said to be unchanged (the build's notes count those laws).
+- **Only laws, and only the last change.** The notes under regulations are not read.
+- **Not what the change said**, and not a statement that a form or a service must be changed. The counts are of links. The service types and duty candidates are unreviewed drafts and the page marks them "Ikke validert".
+
+Hard checks: every section stands in the law of its row; each last change has as many rows as the `changes` step counted in `sections_naming_the_act`; each count is there exactly when the build has what it counts.
+
+Routes: `/v1/changed-sections` (newest change first; `on=forms`, `on=service-types` or `on=duties` keeps the sections with at least one of that kind; `page` has the totals) and `/v1/documents/{id}/changed-sections`. The export writes `data/changed_sections.json`. The page has the view "Paragrafer som siste endring gjaldt" and one per law, linked from "Sist endrede lover og forskrifter" and from a law's own page. In the feeds an entry for a law names the sections (the first twelve, the rest counted) and those a form states as legal basis.
 
 ## Counts for screening (issue #123)
 

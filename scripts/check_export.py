@@ -84,6 +84,12 @@ def main(argv: list[str]) -> int:
             body = db.execute('SELECT authority_name FROM "catalogue_service" WHERE authority_name IS NOT NULL GROUP BY authority_name ORDER BY COUNT(*) DESC, authority_name LIMIT 1').fetchone()[0]
             whole += [("/service-types", {}), (f"/service-types/{a_type}", {}), (f"/sections/{on}/service-types", {}), (f"/sections/{section}/service-types", {}),
                       ("/catalogue-services", {"limit": 200}), ("/catalogue-services", {"limit": 200, "after": "1600"}), ("/catalogue-services", {"authority": body, "limit": 200})]
+        if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'changed_section'").fetchone():
+            most = db.execute('SELECT document_id FROM "changed_section" GROUP BY document_id ORDER BY COUNT(*) DESC, document_id LIMIT 1').fetchone()[0]
+            whole += [("/changed-sections", {"limit": 200}), ("/changed-sections", {"limit": 200, "after": "200"}), (f"/documents/{most}/changed-sections", {}),
+                      (f"/documents/{old}/changed-sections", {})]
+            whole += [("/changed-sections", {"on": on, "limit": 200}) for on, table in (("forms", "form_link"), ("service-types", "service_type"), ("duties", "duty_candidate"))
+                      if db.execute("SELECT 1 FROM sqlite_master WHERE name = ?", (table,)).fetchone()]
         requests += whole
     with tempfile.TemporaryDirectory() as scratch:
         wanted = Path(scratch) / "requests.json"
@@ -111,7 +117,7 @@ def main(argv: list[str]) -> int:
         elif (route, params) in whole:
             if any(mine.get(k) != theirs.get(k) for k in ("data", "caveats", "caveats_nb", "provenance", "statements")):
                 wrong.append(f"{route}: the answer differs")
-            if route == "/catalogue-services" and mine["page"] != theirs["page"]:
+            if route in ("/catalogue-services", "/changed-sections") and mine["page"] != theirs["page"]:
                 wrong.append(f"{route} {params}: the page differs")
             if route == "/law-decisions" and any(mine["page"].get(k) != theirs["page"].get(k) for k in ("sessions_read", "law_decisions", "next_after")):
                 wrong.append(f"{route}: the sessions read, the number of law decisions or the next page differ")

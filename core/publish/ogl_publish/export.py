@@ -8,6 +8,7 @@ API answers from is also written as a folder of JSON files, shaped by what the p
     data/doc/<id>.json         one document whole: its sections with text, the headings, what refers to it,
                                what it refers to, the EU acts it links, and where it and the acts it names came from
     data/eu_acts.json          every EU act linked, with the documents that link it
+    data/changed_sections.json  the sections of laws whose note names the act that changed the law last, with what rests on each
     data/service_types.json    the project's draft list of the services of kommuner, each with its legal basis (unreviewed)
     data/catalogue_services.json  the services registered in Felles datakatalog
     data/service_areas.json    service areas linked to sections (unreviewed), with users and cost per area and per kommune
@@ -282,6 +283,11 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         'd.sections, d.referred_by_others, a.title AS act_title FROM "document_change" AS c JOIN "document" AS d ON d.id = c.document_id '
         'LEFT JOIN "document" AS a ON a.id = c.act_id WHERE c.in_force IS NOT NULL ORDER BY c.in_force DESC, c.document_id, c.ordinal')])
 
+    # Which sections the last change touched, with what rests on each. Every build has the table; a build made before it has not.
+    has_changed = api._has_table(db, "changed_section")
+    if has_changed:
+        writer.write("data/changed_sections.json", {"totals": api.changed_totals(db), "rows": api.changed_sections_of(db)})
+
     # --- the build, its sources, and what every view must say ------------------------------------------------
     too_common_en = f"A word that stands in more than {TOO_COMMON} sections is not searched for."
     local = {too_common_en: f"Et ord som står i mer enn {TOO_COMMON} paragrafer, søkes det ikke etter."}
@@ -294,6 +300,8 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "section_changes": [api.CHANGES_ARE] + ([api.ORIGIN_IS] if has_origin else []) + [api.CURRENT_LAW_ONLY],
         "document_changes": [api.CHANGES_ARE] + ([api.ORIGIN_IS] if has_origin else []),
         "document_origin": [api.ORIGIN_IS],
+        "changed_sections": ([*api._changed_caveats(db), api.CURRENT_LAW_ONLY] if has_changed else []),
+        "document_changed_sections": (list(api._changed_caveats(db)) if has_changed else []),
         "law_decisions": [api.LAW_CASES_ARE, api.ORIGIN_IS], "law_decision": [api.LAW_CASES_ARE, api.ORIGIN_IS],
         "service_types": [api.SERVICE_TYPES_ARE, api.CURRENT_LAW_ONLY], "service_type": [api.SERVICE_TYPES_ARE], "catalogue_services": [api.CATALOGUE_IS],
         "service_areas": [api.SERVICE_AREAS_ARE, api.SERVICE_FIGURES, api.CURRENT_LAW_ONLY], "service_area": [api.SERVICE_AREAS_ARE, api.SERVICE_FIGURES],
@@ -313,6 +321,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
                        "changes": provenance("document_change", "document", *(("form_link",) if has_forms else ())), "section_changes": provenance("section_change", *(origin_tables if has_origin else ())),
                        "document_changes": provenance("document_change", *(origin_tables if has_origin else ())),
                        "document_origin": provenance(*origin_tables, "document"),
+                       **({"changed_sections": provenance(*api.CHANGED_TABLES), "document_changed_sections": provenance(*api.CHANGED_TABLES)} if has_changed else {}),
                        "service_types": provenance(*api.SERVICE_TYPE_TABLES), "service_type": provenance(*api.SERVICE_TYPE_TABLES),
                        "catalogue_services": provenance("catalogue_service"),
                        "service_areas": provenance(*api.SERVICE_TABLES), "service_area": provenance(*api.SERVICE_TABLES),
@@ -329,12 +338,13 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "has_law_cases": has_cases,
         "has_service_areas": has_service_areas,
         "has_services": has_services,
+        "has_changed_sections": has_changed,
         "origin_known_from": api.ORIGIN_FIRST_YEAR if has_origin else None,
         "caveats": caveats,
         "caveats_nb": {kind: [api.NORWEGIAN.get(c) or local.get(c) or c for c in lines] for kind, lines in caveats.items()},
         "statements": {"references": api.ASSERTED, "eu_acts": api.EU_STATEMENTS, "changes": api.ASSERTED, "section_changes": api.ASSERTED,
                        "document_changes": api.ASSERTED, "document_origin": api.ASSERTED, "law_decisions": api.ASSERTED, "law_decision": api.ASSERTED, "service_areas": api.CURATED, "service_area": api.CURATED, "service_types": api.CURATED_TYPES, "service_type": api.CURATED_TYPES,
-                       "catalogue_services": api.ASSERTED,
+                       "catalogue_services": api.ASSERTED, "changed_sections": api.CHANGED_STATEMENTS, "document_changed_sections": api.CHANGED_STATEMENTS,
                        "service_area_kommuner": api.COUNTED_FROM_SSB, "screening": api.COUNTED, "document_screening": api.COUNTED, "duties": api.SUGGESTED, "document_duties": api.SUGGESTED, "forms": api.FORMS_STATEMENTS, "forms_list": api.FORMS_STATEMENTS, "form": api.FORMS_STATEMENTS,
                        "forms_outside": api.FORMS_STATEMENTS},
         "notes": manifest["notes"],

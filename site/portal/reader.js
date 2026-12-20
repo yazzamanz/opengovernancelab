@@ -294,6 +294,12 @@ async function staticApi(path, params) {
     const [shown, page] = paged(rows, params);
     return envelope(shown, "law_decisions", { ...page, sessions_read: all.sessions_read, law_decisions: all.decisions.length });
   }
+  if (parts[0] === "changed-sections") {  // sections whose note names the act that changed the law last, with what rests on each
+    const all = await file("changed_sections.json"), column = { forms: "forms", "service-types": "service_types", duties: "duty_candidates" }[params.on];
+    if (params.on && !column) throw new Error("on må være forms, service-types eller duties");
+    const [rows, page] = paged(column ? all.rows.filter(r => r[column] > 0) : all.rows, params);
+    return envelope(rows, "changed_sections", { ...page, ...all.totals });
+  }
   if (parts[0] === "changes") {  // documents by when their last change took effect, newest first
     const [rows, page] = paged(await file("changes.json"), params);
     return envelope(rows, "changes", page);
@@ -332,6 +338,7 @@ async function staticApi(path, params) {
       const [rows, page] = paged(on, params);
       return envelope(rows, "forms", { ...page, links: on.length, forms: new Set(on.map(l => l.form_id)).size });
     }
+    if (parts[2] === "changed-sections") return envelope((await file("changed_sections.json")).rows.filter(r => r.document_id === doc.document.id), "document_changed_sections");
     if (parts[2] === "changes") return envelope((doc.last_change || []).map(r => doc.origins ? { ...r, origin: doc.origins[r.act_id] || null } : r), "document_changes");
     if (parts[2] === "origin") {  // where the document itself came from; null for one announced before the year the build names
       if (!doc.origins) throw new Error("Dette bygget har ingen opplysninger om hvor lovene kom fra");

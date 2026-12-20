@@ -11,7 +11,7 @@ import pytest
 
 from ogl_publish.api import FORMS_LICENCE, ROUTES, Api, openapi
 from ogl_publish.build import Build, BuildFailed, Input, publish
-from ogl_publish.steps import changes, duties, euacts, forms, lawcases, lawgraph, origin, screening, servicecosts, services
+from ogl_publish.steps import changedsections, changes, duties, euacts, forms, lawcases, lawgraph, origin, screening, servicecosts, services
 from ogl_publish.store import load, open_readonly
 from ogl_publish.tables import Column, Table, TableError, write_table
 
@@ -273,6 +273,7 @@ def make_build(tmp_path: Path, graph: dict | None = None, **stated) -> Build:
     servicecosts.run(build, {})
     services.run(build, {})
     duties.run(build, {})
+    changedsections.run(build, {})
     screening.run(build, {})
     return build
 
@@ -1123,6 +1124,69 @@ def test_what_changed_last_comes_newest_first_with_what_hangs_on_it(api: Api):
 def test_a_header_whose_document_id_is_not_read_fails_the_build(tmp_path: Path):
     odd = LAW_FILE.replace('<dd class="dokid">NL/lov/2001-01-01-1</dd>', '<dd class="dokid">NL/lov/2001-01-01-1</dd><!-- kept -->')
     assert odd != LAW_FILE and all(c["passed"] for c in make_build(tmp_path).checks)
+
+
+# --- which sections the last change touched, and what rests on them (issue #120) ----------------------------
+
+def test_a_changed_section_is_one_whose_note_names_the_act_of_the_header_with_what_rests_on_it(api: Api):
+    from ogl_publish.api import CHANGED_SECTIONS_ARE, CHANGED_SECTIONS_REST
+    body = get(api, "/v1/changed-sections")
+    (row,) = body["data"]
+    change = get(api, "/v1/changes")["data"][0]
+    assert (row["document_id"], row["act_id"], row["in_force"], row["act_href"]) == (LAW, change["act_id"], change["in_force"], change["act_href"])
+    assert row["section_id"] in (S1, S2) and row["roles"] == ["amending_act"] and row["title"] == "Lov om prøving"
+    forms_on = len({r["form_id"] for r in get(api, f"/v1/sections/{row['section_id']}/forms")["data"]})
+    types_on = len(get(api, f"/v1/sections/{row['section_id']}/service-types")["data"])
+    duties_on = len(get(api, f"/v1/sections/{row['section_id']}/duties")["data"])
+    assert (row["forms"], row["service_types"], row["duty_candidates"]) == (forms_on, types_on, duties_on)
+    assert body["page"] == {"limit": 50, "next_after": None, "sections": 1, "laws": 1, "with_forms": int(forms_on > 0), "with_service_types": int(types_on > 0),
+                            "with_duty_candidates": int(duties_on > 0)}
+    assert body["caveats"][:2] == [CHANGED_SECTIONS_ARE, CHANGED_SECTIONS_REST] and FORMS_LICENCE in body["caveats"]
+    assert "to dager er ikke sammenlignet" in body["caveats_nb"][0] and "ingen person" in body["caveats_nb"][1]
+    assert body["statements"]["link_class"] == "asserted" and "unreviewed drafts" in body["statements"]["meaning"]
+    assert any(e["licence_verified"] is False for e in body["provenance"])   # the register's forms are counted, so the register is named
+    for on, n in (("forms", forms_on), ("service-types", types_on), ("duties", duties_on)):
+        assert len(get(api, "/v1/changed-sections", f"on={on}")["data"]) == int(n > 0), on
+    assert api.answer("GET", "/v1/changed-sections", "on=people")[0] == 400 and api.answer("GET", "/v1/changed-sections", "after=x")[0] == 400
+    assert get(api, f"/v1/documents/{LAW}/changed-sections")["data"] == [row]
+    # a regulation has none: its notes are not read. The answer is empty and does not say that nothing changed.
+    assert get(api, f"/v1/documents/{REG}/changed-sections")["data"] == [] and api.answer("GET", "/v1/documents/law:1900-01-01-1/changed-sections", "")[0] == 404
+
+
+def test_the_changed_sections_are_counted_the_way_the_changes_step_counted_them(tmp_path: Path):
+    build = make_build(tmp_path)
+    rows = build.rows("changed_section")
+    assert sum(r["sections_naming_the_act"] for r in build.rows("document_change")) == len(rows) == 1
+    assert build.notes["changed_sections"]["laws_whose_last_change_names_no_section"] == 0
+    assert all(c["passed"] for c in build.checks if c["check"].startswith("changed sections:")) and sum(1 for c in build.checks if c["check"].startswith("changed sections:")) == 4
+    assert {"forms", "form_links", "service_types", "kommune_duties"} <= set(build.tables["changed_section"].sources)
+
+
+def test_a_build_without_forms_and_drafts_has_changed_sections_with_the_counts_empty(tmp_path: Path):
+    path = tmp_path / "graph.json"
+    path.write_text(json.dumps(small_graph()), "utf-8")
+    lovdata = dict(source="lovdata", licence="NLOD-2.0", licence_verified=True, attribution="Lovdata, NLOD 2.0")
+    build = Build([Input(name="law_graph", path=str(path), **lovdata),
+                   Input(name="laws_pack", path=str(pack(tmp_path / "laws.tar.bz2", {"nl/nl-20010101-001.xml": LAW_FILE})), **lovdata),
+                   Input(name="regulations_pack", path=str(pack(tmp_path / "regs.tar.bz2", {"sf/sf-20020202-0002.xml": REG_FILE})), **lovdata)])
+    for step in (lawgraph.run, euacts.run, changes.run, changedsections.run, screening.run):
+        step(build, {})
+    (row,) = build.rows("changed_section")
+    assert (row["forms"], row["service_types"], row["duty_candidates"]) == (None, None, None) and build.tables["changed_section"].sources == ("laws_pack",)
+    folder = build.write(tmp_path / "builds")
+    body = get(Api(load(folder, tmp_path / "served")), "/v1/changed-sections")
+    assert body["page"]["with_forms"] is None and FORMS_LICENCE not in body["caveats"] and all(e["licence_verified"] for e in body["provenance"])
+
+
+def test_the_feed_names_the_changed_sections_and_those_a_form_rests_on(tmp_path: Path):
+    from ogl_publish import feed
+    database = load(make_build(tmp_path).write(tmp_path / "builds"), tmp_path / "served")
+    db = open_readonly(database)
+    (row,) = [dict(r) for r in db.execute('SELECT s.number, x.forms FROM "changed_section" AS x JOIN "section" AS s ON s.id = x.section_id')]
+    text = feed.atom(db, "https://example.test")
+    assert f"Lovdatas noter nevner endringen under 1 paragraf: § {row['number']}." in text
+    assert (f"Skjemaer i Oppgaveregisteret oppgir § {row['number']} som lovhjemmel." in text) == bool(row["forms"])
+    assert feed._named([f"§ {n}" for n in range(1, 15)]).endswith("§ 12 og 2 til")
 
 
 # --- forms and their stated legal basis (issue #117) --------------------------------------------------------
