@@ -41,6 +41,11 @@ const buildOf = text => (/^b[0-9a-f]{16}$/.test(String(text ?? "")) ? String(tex
  */
 export function issueFor(report, now = new Date()) {
   if (!report || typeof report !== "object" || Array.isArray(report)) return { error: "Meldingen kunne ikke leses." };
+  // Every field is text or is not there. An object or a list in its place is not read, whatever it claims to turn into.
+  for (const field of ["kind", "message", "page", "view", "build", "website"]) {
+    const value = report[field];
+    if (value !== undefined && value !== null && typeof value !== "string") return { error: "Meldingen kunne ikke leses." };
+  }
   if (oneLine(report.website)) return { error: "Meldingen ble ikke tatt imot." };  // a field no person sees or fills in
   const kind = Object.hasOwn(KINDS, report.kind) ? report.kind : "annet";
   const message = String(report.message ?? "").replace(UNSEEN, "").replace(/\r\n?/g, "\n").replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, "").trim();
@@ -81,7 +86,8 @@ export async function handle(request, env = process.env, fetcher = fetch) {
     if (text.length > MAX_MESSAGE * 4) return json(413, { error: "Meldingen er for lang." });
     report = JSON.parse(text);
   } catch { return json(400, { error: "Meldingen kunne ikke leses." }); }
-  const issue = issueFor(report);
+  let issue;
+  try { issue = issueFor(report); } catch { return json(400, { error: "Meldingen kunne ikke leses." }); }  // nothing a report holds may bring the function down
   if (issue.error) return json(400, { error: issue.error });
   const token = env.GITHUB_FEEDBACK_TOKEN;
   if (!token) return json(503, { error: "Tjenesten for tilbakemelding er ikke satt opp." });

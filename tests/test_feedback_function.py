@@ -137,3 +137,11 @@ def test_an_idea_for_a_new_use_has_its_own_kind_and_label(tmp_path):
 def test_the_portals_own_page_is_let_in(tmp_path):
     (got,) = run(tmp_path, [{"report": GOOD, "fetchSite": "same-origin"}])
     assert got["status"] == 201
+
+
+@pytest.mark.parametrize("field", ["kind", "message", "page", "view", "build", "website"])
+@pytest.mark.parametrize("value", [{"toString": "x"}, {"valueOf": 1}, ["a"], 7, True, {"length": 9}])
+def test_a_field_that_is_not_text_is_refused_and_nothing_is_thrown(tmp_path, field, value):
+    """QA on PR 132: {"kind": {"toString": "x"}} made the function throw, and the host answered with its own error."""
+    (got,) = run(tmp_path, [{"report": {**GOOD, field: value}}])
+    assert got["status"] == 400 and "kunne ikke leses" in got["body"]["error"] and got["sent"] == []
