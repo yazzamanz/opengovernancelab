@@ -1019,16 +1019,34 @@ def _is_div_heading(tag: Tag) -> bool:
     return tag.name == "div" and tag.get("role") == "heading"
 
 
-def _heading_of(parent: Tag, *, div_headings: bool = False) -> tuple[str, str, str] | None:
+def _own_div_heading(parent: Tag) -> Tag | None:
+    """The ``<div role="heading">`` that is this section's own heading, or None.
+
+    It must be a child of the section itself, and not the header of a legal article, which the pack writes the
+    same way at that depth. A section without an ``id`` gives None: a chapter id is taken from the source's anchor.
+    """
+    if not parent.get("id"):
+        return None
+    for child in parent.children:
+        if isinstance(child, Tag) and _is_div_heading(child) and not _has_class(child, "legalArticleHeader"):
+            return child
+    return None
+
+
+def _heading_of(parent: Tag, *, div_headings: bool = False, own_div: bool = False) -> tuple[str, str, str] | None:
     """Number, title and key of one ``<section>`` read as a heading, or None when it has no heading to read.
 
-    Lovdata writes a heading below level 6 as ``<div role="heading" aria-level="7">``. It is read only with
-    ``div_headings``, which is used for the headings above a section's own heading (issue #108). A section's own
-    heading is read from ``h1`` to ``h6`` alone, as before, so that no ``chapter_id`` from before changes.
+    Lovdata writes a heading below level 6 as ``<div role="heading" aria-level="7">``. With ``own_div`` such a
+    heading is read when it is the section's own (issue #110). With ``div_headings`` it is also looked for
+    further down, as for the headings above a section's own heading (issue #108).
     """
-    if div_headings:
-        heading = parent.find(lambda tag: bool(re.match(r"^h[1-6]$", tag.name)) or _is_div_heading(tag))
-    else:
+    heading = _own_div_heading(parent) if (own_div or div_headings) else None
+    if heading is None and div_headings:
+        heading = parent.find(
+            lambda tag: bool(re.match(r"^h[1-6]$", tag.name))
+            or (_is_div_heading(tag) and not _has_class(tag, "legalArticleHeader"))
+        )
+    elif heading is None:
         heading = parent.find(re.compile(r"^h[1-6]$"))
     if heading is not None and _is_div_heading(heading):
         # The pack breaks such a heading in two lines with <br/>: a line break stands for a space.
@@ -1055,7 +1073,7 @@ def _chapter_context(article: Tag, lov_id: str) -> tuple[str, str, str]:
     for parent in article.parents:
         if not isinstance(parent, Tag) or parent.name != "section":
             continue
-        found = _heading_of(parent)
+        found = _heading_of(parent, own_div=True)
         if found:
             return found
     return "0", "Uten kapittel", "0"
@@ -1073,8 +1091,8 @@ def _headings_above(article: Tag) -> list[tuple[str, str, str]]:
         if not isinstance(parent, Tag) or parent.name != "section":
             continue
         if not own_seen:
-            # The section's own heading is the one ``_chapter_context`` gives: read from h1 to h6 alone.
-            own_seen = _heading_of(parent) is not None
+            # The section's own heading is the one ``_chapter_context`` gives.
+            own_seen = _heading_of(parent, own_div=True) is not None
             continue
         found = _heading_of(parent, div_headings=True)
         if found and parent.get("id"):
