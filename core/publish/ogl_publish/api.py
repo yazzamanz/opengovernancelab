@@ -437,10 +437,10 @@ SCREENING_BY = ("regulations_under", "referring_documents", "references_from_oth
 
 
 DUTIES_ARE = ("A candidate is a section of a law where a program found a kommune or fylkeskommune as the subject right beside a verb of duty "
-              "(\"Kommunen skal …\"). The program reads the words and nothing else. It does not know what the duty is about, or whether the "
+              "(\"Kommunen skal …\"). The program reads the words and nothing else. It does not know what a possible duty is about, or whether the "
               "sentence is an exception or a condition. No row is reviewed, and no lawyer has judged a section: this is a draft for a person "
               "to go through, not an overview of the duties of the kommuner.")
-DUTIES_MEASURED = ("Measured once, on a drawn sample read by two AI sessions: of 80 marked sections, 70 and 71 put a duty on a kommune (between "
+DUTIES_MEASURED = ("Measured once, on 19 December 2026, on a drawn sample read by two AI sessions: of 80 marked sections, 70 and 71 put a duty on a kommune (between "
                    "about 8 and 9 in 10; the range of the estimate is 78 to 94 per cent). Of 60 drawn sections that name a kommune and are not "
                    "marked, 5 and 6 put a duty on one all the same, so the list lacks sections: a law may say \"the owner of the school\" or "
                    "\"the child welfare service\", and the program does not know that this is a kommune. A section that only gives a person "
@@ -603,10 +603,10 @@ NORWEGIAN: dict[str, str] = {
                   "skrevet uten mellomrom, oppføringsnummer med punktum, rettsakter listet i parentes etter en beskrivelse, og «samt tilhørende»); "
                   "den endringen er ikke målt."),
     DUTIES_ARE: ("En kandidat er en paragraf i en lov der et program har funnet en kommune eller fylkeskommune som subjekt rett ved et pliktverb "
-                 "(«Kommunen skal …»). Programmet leser ordene og ikke noe annet. Det vet ikke hva plikten gjelder, eller om setningen er et unntak "
+                 "(«Kommunen skal …»). Programmet leser ordene og ikke noe annet. Det vet ikke hva en mulig plikt gjelder, eller om setningen er et unntak "
                  "eller et vilkår. Ingen rad er vurdert, og ingen jurist har sett på en eneste paragraf: dette er et utkast en person må gå gjennom, "
                  "ikke en oversikt over kommunenes plikter."),
-    DUTIES_MEASURED: ("Målt én gang, på et trukket utvalg lest av to KI-økter: av 80 merkede paragrafer la 70 og 71 en plikt på en kommune (mellom "
+    DUTIES_MEASURED: ("Målt én gang, 19. desember 2026, på et trukket utvalg lest av to KI-økter: av 80 merkede paragrafer la 70 og 71 en plikt på en kommune (mellom "
                       "omtrent 8 og 9 av 10; usikkerheten i anslaget er 78 til 94 prosent). Av 60 trukne paragrafer som nevner en kommune og ikke "
                       "er merket, la 5 og 6 likevel en plikt på en, så listen mangler paragrafer: en lov kan si «skoleeieren» eller "
                       "«barneverntjenesten», og programmet vet ikke at det er en kommune. En paragraf som bare gir en person en rettighet, blir "

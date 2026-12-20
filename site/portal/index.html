@@ -305,7 +305,7 @@ const NOW = [
     text: "Se hvilke rapporteringsskjemaer fra statlige etater som oppgir en paragraf eller en lov som hjemmel, og hvilke som oppgir en hjemmel som ikke er i datagrunnlaget.",
     go: ["forms", "Se skjemaene og lovhjemlene de oppgir"],
     limits: "Gjelder skjemaer til næringslivet i Oppgaveregisteret. Lisensen for registerets data er ikke bekreftet av Brønnøysundregistrene." },
-  { over: "Kommunenes plikter i lov", title: "Hvilke paragrafer kan legge en plikt på kommunen?", draft: true,
+  { over: "Mulige kommuneplikter i lov", title: "Hvilke paragrafer kan legge en plikt på kommunen?", draft: true,
     text: "Et utkast: paragrafer i lovene der et program har funnet «kommunen skal» og lignende, lov for lov, med setningen det reagerte på.",
     go: ["duties", "Se utkastet, lov for lov"],
     limits: "Ingen paragraf er vurdert av en person. Programmet treffer i omtrent 8–9 av 10 merkede paragrafer i en test, og det mangler paragrafer. Forskrifter er ikke lest." },
@@ -518,9 +518,9 @@ async function dutiesView() {
     return body;
   };
   const body = await load(null, null);
-  visit("Kommunenes plikter (utkast)");
+  visit("Pliktkandidater (utkast)");
   show(trailBar(), el("p", {}, el("span", { class: "tag draft" }, "Første utkast"), notReviewed()),
-    el("p", { class: "overline" }, "Kommunenes plikter i lov"), el("h1", { class: "small" }, "Paragrafer som kan legge en plikt på kommunen"),
+    el("p", { class: "overline" }, "Mulige kommuneplikter i lov"), el("h1", { class: "small" }, "Paragrafer som kan legge en plikt på kommunen"),
     el("p", { class: "lead" }, number(body.page.candidates) + " paragrafer i " + number(body.page.laws) + " lover er funnet av et program som leter etter «kommunen skal» og lignende. Ingen av dem er vurdert av en person. Listen er et utkast til gjennomgang, ikke en oversikt over pliktene."),
     caveats(body), wrap);
   foot(body);
@@ -529,7 +529,7 @@ async function dutiesDocument(id) {
   const [doc, body] = await Promise.all([api("/documents/" + enc(id), { brief: 1 }), all("/documents/" + enc(id) + "/duties")]);
   const d = doc.data, groups = new Map();
   for (const r of body.data) { const key = r.chapter_title || "Uten kapitteloverskrift"; if (!groups.has(key)) groups.set(key, []); groups.get(key).push(r); }
-  visit(short(docName(d.title, d.short_title), 24) + " · plikter");
+  visit(short(docName(d.title, d.short_title), 24) + " · pliktkandidater");
   show(trailBar(), el("p", {}, el("span", { class: "tag draft" }, "Første utkast"), notReviewed()),
     el("p", { class: "overline" }, "Paragrafer som kan legge en plikt på kommunen"), el("h1", { class: "small" }, docName(d.title, d.short_title)),
     el("p", { class: "lead" }, number(body.data.length) + " av " + number(d.sections) + " paragrafer er kandidater. Setningen programmet reagerte på, står under hver. Ingen er vurdert av en person."),
