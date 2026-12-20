@@ -38,6 +38,10 @@ CURRENT_LAW_ONLY = ("Only laws and central regulations in force are covered, as 
 REFERENCES_COVER = ("References are those the documents themselves state: links and header fields in the source, and citations read from its text. "
                     "Circulars, court decisions and preparatory works are not covered.")
 SHARED_NUMBER = "A section number is not unique within a document: a part or annex may start again at § 1."
+SEARCH_WORDS = ("Word search: a word is found as written, or by its beginning with * at the end. It does not know that two words mean the same. "
+                "A hit is a record with words from the source, never a written answer.")
+SEARCH_SIGN = ("The sign § is not searched for, and a number is found wherever it stands in the text. "
+               "To find a section by its number use /v1/lookup with the document and the number.")
 
 
 class ApiError(Exception):
@@ -72,6 +76,7 @@ class Answer:
     tables: tuple[str, ...]
     statements: Mapping[str, Any] | None = None
     caveats: tuple[str, ...] = ()
+    norwegian: Mapping[str, str] | None = None  # for sentences made for this answer alone
     page: Mapping[str, Any] | None = None
 
 
@@ -124,7 +129,7 @@ PAGING = (Param("limit", f"rows per page, 1 to {MAX_LIMIT}; {DEFAULT_LIMIT} when
           Param("after", "the page.next_after of the answer before, to get the next page"))
 ASSERTED = {"link_class": "asserted", "review_status": None,
             "meaning": "stated by the source itself; evidence on each row says what in the source it was read from"}
-SECTION_FIELDS = 'id, document_id, chapter_id, number, number_first, number_last, title, status, source_anchor, referred_by'
+SECTION_FIELDS = 'id, document_id, ordinal, chapter_id, number, number_first, number_last, title, status, source_anchor, referred_by'
 
 
 def _reference_type(request: Request) -> str | None:
@@ -160,8 +165,16 @@ def document(request: Request) -> Answer:
 
 def document_sections(request: Request) -> Answer:
     request.one("document", request.path_args["id"])
-    rows, page = request.page(f'SELECT {SECTION_FIELDS} FROM "section" WHERE document_id = ?', [request.path_args["id"]])
-    return Answer(rows, ("section",), caveats=(SHARED_NUMBER,), page=page)
+    # In the order of the document, not of the ids: "paragraf-12" sorts before "paragraf-4" as text.
+    sql, args = f'SELECT {SECTION_FIELDS} FROM "section" WHERE document_id = ?', [request.path_args["id"]]
+    if (after := request.get("after")) is not None:
+        if not after.isdigit():
+            raise ApiError(400, "after must be the page.next_after of the answer before")
+        sql, args = sql + " AND ordinal > ?", [*args, int(after)]
+    rows = request.rows(sql + " ORDER BY ordinal LIMIT ?", [*args, request.limit + 1])
+    more = len(rows) > request.limit
+    rows = rows[: request.limit]
+    return Answer(rows, ("section",), caveats=(SHARED_NUMBER,), page={"limit": request.limit, "next_after": str(rows[-1]["ordinal"]) if more else None})
 
 
 def section(request: Request) -> Answer:
@@ -226,10 +239,7 @@ def search(request: Request) -> Answer:
         raise ApiError(400, "q must hold at least one word")
     # Each word is quoted, so nothing the reader types is read as a search operator; a trailing * finds by beginning.
     match = " ".join(f'"{w.rstrip("*")}"*' if w.endswith("*") else f'"{w}"' for w in words[:12])
-    notes = []
-    if "§" in query:
-        notes.append("The sign § is not searched for, and a number is found wherever it stands in the text. "
-                     "To find a section by its number use /v1/lookup with the document and the number.")
+    notes = [SEARCH_SIGN] if "§" in query else []
     table = request.get("in") or "section"
     if table not in ("section", "document"):
         raise ApiError(400, "in must be section or document")
@@ -242,9 +252,7 @@ def search(request: Request) -> Answer:
         f"snippet({table}_fts, {column}, '[', ']', ' … ', 24) AS snippet FROM {table}_fts "
         f'JOIN "{table}" AS t ON t.rowid = {table}_fts.rowid{join} WHERE {table}_fts MATCH ? ORDER BY bm25({table}_fts), t.id LIMIT ?',
         (match, request.limit))
-    return Answer(rows, (table,), caveats=("Word search: a word is found as written, or by its beginning with * at the end. "
-                                           "It does not know that two words mean the same. A hit is a record with words from the source, never a written answer.",
-                                           *notes, CURRENT_LAW_ONLY))
+    return Answer(rows, (table,), caveats=(SEARCH_WORDS, *notes, CURRENT_LAW_ONLY))
 
 
 EU_MENTION = ("A mention is a link to an EU act in the document, as Lovdata's pack has it. The act's number is taken from the link, as written; "
@@ -253,9 +261,10 @@ EU_RELATION = ("carries_out is the document's own statement, in its header's EEA
                "\"gjelder som lov\". It is not checked against the EEA Agreement. names is every other mention, including amending acts; it does not say "
                "the document has nothing to do with the act. Some laws write their EEA reference in a footnote and not in the header; a footnote is "
                "not read as a statement, so those are names. Which article of the act a section carries out is not mapped.")
-EU_MEASURED = ("How often the rule is right: QA labelled 100 mentions by hand without seeing the program's answer (30 from headers, 20 from law text, "
-               "50 from regulation text). The first version of the rule agreed on 98. The two faults found, acts named in the title of the act carried "
-               "out and clauses written as a list, were then changed. The changed rule has not been measured on a new sample.")
+EU_MEASURED = ("How often the rule is right: QA labelled mentions by hand without seeing the program's answer. On the version before this one, "
+               "100 of 100 mentions of all kinds agreed, and 57 of 60 links that stand before the clause words in an incorporation clause. "
+               "The fault found there, an act named in the title of the act carried out, was then changed. "
+               "This version has not been measured yet.")
 EU_STATEMENTS = {"link_class": "asserted", "review_status": None,
                  "meaning": "the link is the source's own; carries_out or names is read from where the link stands by the rule in basis"}
 
@@ -310,12 +319,15 @@ def eu_act(request: Request) -> Answer:
     other = act[:-1] if act.endswith("*") else act + "*"
     others = request.rows('SELECT COUNT(*) AS n FROM "eu_act_document" WHERE act = ?', (other,))[0]["n"]
     notes = ()
+    local: dict[str, str] = {}
     if others:
         page["other_form"] = {"act": other, "documents": others}
         notes = (f"The same number is also written {other!r} in links, in {others} document(s) that are not in this answer. "
                  "The two forms are not merged, since it is not known what the star says.",)
+        local = {notes[0]: f"Samme nummer er også skrevet «{other}» i lenker, i {others} dokument(er) som ikke står i dette svaret. "
+                           "De to skrivemåtene er ikke slått sammen, fordi det ikke er kjent hva stjernen betyr."}
     return Answer(rows, ("eu_act_document", "document"), statements=EU_STATEMENTS,
-                  caveats=(*notes, EU_MENTION, EU_RELATION, EU_MEASURED, CURRENT_LAW_ONLY), page=page)
+                  caveats=(*notes, EU_MENTION, EU_RELATION, EU_MEASURED, CURRENT_LAW_ONLY), page=page, norwegian=local)
 
 
 def eu_acts(request: Request) -> Answer:
@@ -331,6 +343,31 @@ def eu_acts(request: Request) -> Answer:
 
 
 RELATION = Param("relation", "carries_out or names")
+
+# The same sentences in Norwegian, for a page in Norwegian. The English ones stay the API's own words; an answer carries
+# both, in the same order. A sentence made for one answer brings its Norwegian with it in ``Answer.norwegian``.
+NORWEGIAN: dict[str, str] = {
+    NOT_LEGAL_ADVICE: "Dette er data lest av et program fra åpne kilder. Det er ikke juridisk rådgivning, og det er ikke en uttalelse om hva som er gjeldende rett.",
+    CURRENT_LAW_ONLY: ("Bare gjeldende lover og sentrale forskrifter er med, slik Lovdatas filer hadde dem på datoen som står nederst på siden. "
+                       "Et dokument som ikke er i filene, er ikke dermed opphevet."),
+    REFERENCES_COVER: ("Henvisningene er de dokumentene selv oppgir: lenker og felt i dokumenthodet i kilden, og henvisninger lest fra teksten. "
+                       "Rundskriv, rettsavgjørelser og forarbeider er ikke med."),
+    SHARED_NUMBER: "Et paragrafnummer er ikke entydig i et dokument: en del eller et vedlegg kan begynne på § 1 igjen.",
+    EU_MENTION: ("En omtale er en lenke til en EU-rettsakt i dokumentet, slik den står i Lovdatas fil. Nummeret er hentet fra lenken, slik det er skrevet; "
+                 "et nummer som slutter med *, er ikke slått sammen med det samme nummeret uten."),
+    EU_RELATION: ("«Sier selv at det gjennomfører» er dokumentets egen opplysning, i EØS-henvisningen i dokumenthodet eller i en bestemmelse som sier at "
+                  "rettsakten «gjelder som forskrift» eller «gjelder som lov». Det er ikke kontrollert mot EØS-avtalen. «Nevner» er alle andre omtaler, også "
+                  "endringsrettsakter; det betyr ikke at dokumentet ikke har noe med rettsakten å gjøre. Noen lover har EØS-henvisningen i en fotnote og "
+                  "ikke i hodet; en fotnote leses ikke som en slik opplysning, så de står som «nevner». Hvilken artikkel i rettsakten en paragraf "
+                  "gjennomfører, er ikke kartlagt."),
+    EU_MEASURED: ("Hvor ofte regelen treffer: QA merket omtaler for hånd uten å se programmets svar. På versjonen før denne stemte 100 av 100 omtaler av "
+                  "alle slag, og 57 av 60 lenker som står før ordene «gjelder som …» i en inkorporasjonsbestemmelse. Feilen som ble funnet der, en "
+                  "rettsakt nevnt i tittelen til rettsakten som gjennomføres, ble så rettet. Denne versjonen er ikke målt ennå."),
+    SEARCH_WORDS: ("Ordsøk: et ord finnes slik det er skrevet, eller etter begynnelsen med * til slutt. Søket vet ikke at to ord betyr det samme. "
+                   "Et treff er en post med ord fra kilden, aldri et skrevet svar."),
+    SEARCH_SIGN: ("Tegnet § søkes det ikke etter, og et tall finnes hvor som helst i teksten. "
+                  "For å finne en paragraf etter nummer, slå opp på dokument og nummer."),
+}
 
 ROUTES: tuple[Route, ...] = (
     Route("/v1/build", "The build this server answers from: inputs, checks and tables", build_info),
@@ -375,7 +412,8 @@ def openapi() -> dict[str, Any]:
             "input": {"type": "string"}, "sha256": {"type": "string"}, "source": {"type": "string"}, "licence": {"type": "string"}, "licence_verified": {"type": "boolean"},
             "attribution": {"type": "string"}, "as_of": {"type": "string"}, "retrieved_at": {"type": "string"}}}},
         "statements": {"type": "object", "properties": {"link_class": {"type": "string"}, "review_status": {"type": "string"}}},
-        "caveats": {"type": "array", "items": {"type": "string"}}}}
+        "caveats": {"type": "array", "items": {"type": "string"}},
+        "caveats_nb": {"type": "array", "items": {"type": "string"}, "description": "the same sentences in Norwegian, in the same order"}}}
     return {"openapi": "3.0.3", "info": {"title": "Open Governance Lab read API", "version": VERSION,
                                          "description": "Read-only. Every answer names its build and its sources."},
             "paths": paths, "components": {"schemas": {"Envelope": envelope}}}
@@ -412,6 +450,7 @@ class Api:
                                                                              "retrieved_at", "sha256")}} for n in names],
             "statements": dict(answer.statements) if answer.statements else {"link_class": None, "review_status": None},
             "caveats": list(answer.caveats),
+            "caveats_nb": [(answer.norwegian or {}).get(c) or NORWEGIAN.get(c) or c for c in answer.caveats],
         }
         if answer.page is not None:
             body["page"] = dict(answer.page)

@@ -16,9 +16,11 @@ statement is about:
   "gjelder som lov", for links that stand before those words. The paragraph is read whole, also when the acts
   stand in a list inside it.
 
-Inside such a statement an act listed after "endret ved" is an amending act. An act that stands after title
-words ("om endring av", "i henhold til", "med utfyllende bestemmelser til" and the like), or after other words
-than a plain list, is another act the statement mentions. Both are ``names``, as is every mention anywhere
+Inside such a statement an act listed after "endret ved" is an amending act. An act is the act of its entry only
+when nothing but act words ("forordning", "(EU)", "nr.", "og") and the entry's place in the Agreement stands between
+the start of the entry and the link, the words of earlier links left out. Anything else in between is a title or a
+description ("om utfyllende regler til direktiv …", "fastsatt i artikkel 2 i delegert forordning …"), and the act
+is one the statement mentions. Both are ``names``, as is every mention anywhere
 else. An EEA reference a law writes in a footnote instead of the header is ``names`` too: a footnote is not
 read as a statement. A mention is a mention: ``names`` does not say the document has
 nothing to do with the act, and ``carries_out`` is the document's own statement, not a check against the EEA
@@ -48,18 +50,18 @@ WELL_FORMED = re.compile(r"^[0-9ec]\d{4}[a-z]{1,2}\d{4}(?:r\(\d+\))?$", re.IGNOR
 INCORPORATES = re.compile(r"gjelder\s+som\s+(?:norsk\s+)?(?:forskrift|lov)\b", re.IGNORECASE)
 AMENDED_BY = re.compile(r"\bendr[ae]t\s+(?:ved|av)\b|\bmed\s+endring(?:er|ar)?\b", re.IGNORECASE)
 # Where a new entry of the Agreement starts: "vedlegg XIII", or "nr. 24c" (not the "nr. 1331/2008" of an act).
-ENTRY_START = re.compile(r"\bvedlegg\s+[IVXLC]+\b|\bnr\.\s*\d+[a-zæøå]*(?![\w/])", re.IGNORECASE)
-ACT_WORDS = (r"(?:europaparlaments-\s*og\s*råds|kommisjons|kommisjonens|rådets|råds|delegert|gjennomførings|"
-             r"(?:[RK]|EP)?(?:dir|fo|vedtak|besl)\.?(?=\s)|\d+\.(?=\s)|"
-             r"forordning|forordningene|direktiv|direktivene|vedtak|beslutning|avgjørelse|rekommandasjon|rammebeslutning|"
-             r"\((?:EU|EF|EØF|Euratom)(?:,\s*Euratom)?\)|nr\.|og|samt|,|\(|\)|\s)+")
-STATEMENT_ENDED = re.compile(r"\.\s+(?:Endr[ae]t|Rettet|Opphevet|Tilføyd|Kunngjort|Jf)\b")
-TITLE_WORDS = re.compile(
-    r"\bom\s+(?:endring(?:er)?|oppheving|opphevelse|retting|gjennomføring|utfylling|anvendelse|erstatning|tilpasning|supplering)\s+(?:av|i)\b"
-    r"|\bgjennomføringsbestemmelser\s+til\b|\butfyllende\s+bestemmelser\s+til\b|\bi\s+samsvar\s+med\b|\bi\s+henhold\s+til\b"
-    r"|\bi\s+medhold\s+av\b|\bsom\s+erstatter\b|\btil\s+erstatning\s+for\b|\bfastsatt\s+(?:i|ved)\b|\bnevnt\s+i\b|\bomhandlet\s+i\b"
-    r"|\bpå\s+grunnlag\s+av\b|\better\b|\bjf\.", re.IGNORECASE)
-PLAIN_LIST = re.compile(rf"^{ACT_WORDS}$|^$", re.IGNORECASE)
+ENTRY_START = re.compile(r"\bvedlegg\s+[IVXLC]+\b|\bnr\.\s*\d+[a-zæøå]*(?![\w/])(?:\s[a-zæøå]{1,2}(?=\s*\())?", re.IGNORECASE)
+# The words an act is written with, and the words that say where in the Agreement an entry stands. An act is the act
+# of its entry only when nothing else stands between the start of the entry and the link (the words of earlier links
+# left out). Anything else in between is a title or a description, and the act is one the statement names.
+ACT_WORDS = (r"(?:europaparlamentets?-?\s*og\s*råds|europaparlaments-?|kommisjons|kommisjonens|rådets|råds|delegerte?|gjennomførings|"
+             r"(?:[RK]|EP)?(?:dir|fo|vedtak|besl)\.?(?=\s|$)|"
+             r"forordning(?:a|en|ene|er)?|direktiv(?:et|ene|er)?|vedtak(?:et|ene)?|beslutning(?:en|ene|er)?|avgjørelse(?:n|ne|r)?|avgjerd(?:a|er)?|"
+             r"rekommandasjon(?:en|ene|er)?|tilråding(?:a|ar)?|rammebeslutning|"
+             r"\(?(?:EU|EF|EØF|Euratom)(?:[,/]\s*Euratom)?\)?|nr\.|og|samt|,|;|:|–|-|\(|\)|\s)")
+PLACE_WORDS = r"(?:kap(?:ittel)?\.?|del|punkt|pkt\.?|avsnitt|protokoll|(?-i:[IVXLC]+)\b|\d+(?:\.\d+)*[a-zæøå]{0,6}\b\.?)"
+ONLY_ACT_WORDS = re.compile(rf"^(?:{ACT_WORDS}|{PLACE_WORDS})*$", re.IGNORECASE)
+STATEMENT_ENDED = re.compile(r"\.\s+(?:Endr[ae]t|Rettet|Rettelser|Opphevet|Tilføyd|Kunngjort|Fremmet|Se|Jf)\b")
 
 MENTION = Table(
     name="eu_act_mention", sources=INPUTS,
@@ -156,21 +158,22 @@ def _in_statement(layout: _Layout, link: Tag, begin: int = 0) -> str:
         intro = layout.text[max(begin, before_list[-1] if before_list else begin):layout.list_start[id(link)]]
         if AMENDED_BY.search(intro):
             return "amending_act"
-        if TITLE_WORDS.search(intro):
-            return "other_act_in_statement"
         entry_start = item
     entry = layout.text[entry_start:start]
     if AMENDED_BY.search(entry):
         return "amending_act"
-    if TITLE_WORDS.search(entry):
-        # "forordning A (om … og om endring av direktiv B og forordning C) gjelder som lov": B and C stand in the
-        # title of A. Everything after such words in the entry is an act the statement mentions, not the act.
-        return "other_act_in_statement"
-    place = layout.order.index(id(link))
-    earlier = layout.end[layout.order[place - 1]] if place else None
-    if earlier is None or earlier <= entry_start:  # the first link of the entry
-        return "the_act"
-    return "the_act" if PLAIN_LIST.match(layout.text[earlier:start].strip()) else "other_act_in_statement"
+    # The entry without the words of the links before this one: "forordning A og forordning B" leaves "forordning og
+    # forordning", which is only act words, so B is an act of the entry like A. "forordning A om utfyllende regler til
+    # direktiv B og forordning C" leaves a title, so B and C are acts the statement names.
+    pieces: list[str] = []
+    at = entry_start
+    for other in layout.order:
+        if layout.end[other] <= entry_start or layout.start[other] >= start:
+            continue
+        pieces.append(layout.text[at:max(at, layout.start[other])])
+        at = max(at, layout.end[other])
+    pieces.append(layout.text[at:start])
+    return "the_act" if ONLY_ACT_WORDS.match(" ".join(pieces).strip()) else "other_act_in_statement"
 
 
 def _top_paragraph(link: Tag) -> Tag | None:

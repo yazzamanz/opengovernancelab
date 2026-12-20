@@ -471,7 +471,7 @@ def test_an_answer_for_one_form_of_an_act_says_the_starred_form_exists(api: Api)
     assert plain[0] == 404                                   # only the starred form is linked in the fixture
     starred = get(api, "/v1/eu-acts/32011l0083%2A")
     assert "other_form" not in starred["page"]
-    assert any("has not been measured on a new sample" in c for c in starred["caveats"])
+    assert any("has not been measured yet" in c for c in starred["caveats"])
 
 
 def test_both_forms_point_at_each_other(tmp_path: Path):
@@ -500,3 +500,43 @@ def test_med_endring_before_a_list_makes_the_listed_acts_amending_acts():
 def test_the_page_reads_only_the_api_at_its_own_address():
     page = (Path(__file__).resolve().parents[1] / "site" / "portal" / "index.html").read_text("utf-8")
     assert 'const API = "/v1";' in page and "location.search" not in page and "innerHTML" not in page
+
+
+@pytest.mark.parametrize(("clause", "expected"), [
+    # legemiddelforskriften § 5-11: two acts in the title of the act carried out
+    ('EØS-avtalen vedlegg II kapittel XIII nr. 15zb (forordning <a href="eu/32014r0357">(EU) nr. 357/2014</a> om utfyllende regler til direktiv '
+     '<a href="eu/32001l0083">2001/83/EF</a> og forordning <a href="eu/32004r0726">(EF) nr. 726/2004</a>) gjelder som forskrift.',
+     ["carries_out", "names", "names"]),
+    # an act named in a description of what is carried out
+    ('EØS-avtalen vedlegg I kapittel I nr. 13 om krav fastsatt i artikkel 2 nr. 2 og 3 i delegert forordning <a href="eu/32018r0772">(EU) 2018/772</a> '
+     'gjelder som forskrift.', ["names"]),
+    # two acts of one entry, with nothing but act words between them
+    ('EØS-avtalen vedlegg IX nr. 8 (direktiv <a href="eu/32009l0103">2009/103/EF</a> og kommisjonens delegerte forordning '
+     '<a href="eu/32020r0691">(EU) 2020/691</a>) gjelder som forskrift.', ["carries_out", "carries_out"]),
+    # the place of the entry in the Agreement is not a title
+    ('EØS-avtalen vedlegg II kap. XV del 1.1 (direktiv <a href="eu/32009l0103">2009/103/EF</a>) gjelder som forskrift.', ["carries_out"]),
+])
+def test_an_act_is_the_act_of_its_entry_only_when_nothing_but_act_words_stands_before_it(clause, expected):
+    assert [r[1] for r in relations(legal_article("1", "paragraf-1", clause))] == expected
+
+
+def test_every_caveat_comes_in_norwegian_too(api: Api):
+    for path, query in ((f"/v1/sections/{S1}", ""), (f"/v1/sections/{S1}/referred-by", ""), ("/v1/search", "q=§ prøving"),
+                        (f"/v1/documents/{LAW}/eu-acts", ""), (f"/v1/documents/{LAW}/sections", "")):
+        body = get(api, path, query)
+        assert len(body["caveats_nb"]) == len(body["caveats"]), path
+        assert all(nb != en for nb, en in zip(body["caveats_nb"], body["caveats"])), path
+    assert any("ikke juridisk rådgivning" in c for c in get(api, f"/v1/sections/{S1}")["caveats_nb"])
+
+
+def test_the_sections_of_a_document_come_in_the_order_of_the_source(tmp_path: Path):
+    graph = small_graph()
+    late = {"id": "section:2001-01-01-1:paragraf-12", "type": "section", "law_id": LAW, "chapter_id": "chapter:2001-01-01-1:kapittel-1",
+            "number": "12", "title": "Sist", "status": "in_force"}
+    early = dict(late, id="section:2001-01-01-1:paragraf-0", number="0", title="Aller sist i kilden")
+    graph["nodes"] += [late, early]            # after § 1 and § 2 in the source; "paragraf-0" and "paragraf-12" sort before "paragraf-2" as text
+    api = Api(load(make_build(tmp_path, graph).write(tmp_path / "builds"), tmp_path / "served"))
+    assert [r["number"] for r in get(api, f"/v1/documents/{LAW}/sections")["data"]] == ["1", "2", "12", "0"]
+    first = get(api, f"/v1/documents/{LAW}/sections", "limit=3")
+    assert first["page"]["next_after"] == "3"
+    assert [r["number"] for r in get(api, f"/v1/documents/{LAW}/sections", "limit=3&after=3")["data"]] == ["0"]
