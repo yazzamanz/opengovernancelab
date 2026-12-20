@@ -86,7 +86,14 @@ def test_split_sums_functions_and_keeps_the_remainder():
     assert line["not_in_the_split"] == 0 and line["functions_without_figure"] == []
     assert line["transfers_share_of_gross_pct"] == 1.7 and line["purchased_share_of_gross_pct"] == 50.4
     assert line["net_share_of_kommune_net_pct"] == 26.0
+    projected = line["per_resident"].pop("projected_residents")   # SSB's projection of the group, carried along as the profile has it
     assert line["per_resident"] == {"group_id": "group:age:1-5", "residents": 10, "residents_year": "2026", "net_kroner": 104000}
+    assert projected == {}   # this profile has registered residents only
+    # with SSB's projection in the profile, it is carried along untouched: alternative, year, residents
+    profiles = profile("3101", 2)
+    next(g for g in profiles[0]["groups"] if g["group_id"] == "group:age:1-5")["projected"] = {"MMMM": {"2030": 12, "2040": 9}, "LLML": {"2030": 8}}
+    again = costs.kommune_costs(barnehage("3101") + [finance("3101", "AGD1", 4000)], profiles, [])
+    assert next(l for l in again[0]["lines"] if l["id"] == "cost:barnehage")["per_resident"]["projected_residents"] == {"MMMM": {"2030": 12, "2040": 9}, "LLML": {"2030": 8}}
     assert line["per_user"] == {"label": "Barn 1–5 år i barnehage", "table": "ssb:table:14522", "users": 8,
                                 "users_year": "2025", "net_kroner": 130000, "gross_kroner": 143750}
     school = next(l for l in record["lines"] if l["id"] == "cost:grunnskole")

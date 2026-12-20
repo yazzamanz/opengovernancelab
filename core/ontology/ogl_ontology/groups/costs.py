@@ -106,6 +106,8 @@ def kommune_costs(
         raise ValueError(f"accounts records are from more than one year: {sorted(years)}")
     residents = {(p["region_code"], g["group_id"]): g["registered"] for p in profiles for g in p["groups"]}
     residents_year = {p["region_code"]: p["registered_year"] for p in profiles}
+    # SSB's own projection of the age group, per alternative and year, carried along as SSB gives it.
+    projected = {(p["region_code"], g["group_id"]): g.get("projected") or {} for p in profiles for g in p["groups"]}
     users: dict[tuple[str, str, str, str], tuple[str, Any]] = {}
     for record in user_observations:
         cell = ";".join(f"{name}={value}" for name, value in sorted(record["dimensions"].items()))
@@ -144,7 +146,8 @@ def kommune_costs(
             if group and (code, group) in residents:
                 count = residents[(code, group)]
                 entry["per_resident"] = {"group_id": group, "residents": count, "residents_year": residents_year[code],
-                                         "net_kroner": _kroner(parts["net"], count)}
+                                         "net_kroner": _kroner(parts["net"], count),
+                                         "projected_residents": projected.get((code, group)) or {}}
             if line["users_cell"]:
                 found = users.get((code, f"ssb:table:{line['users_table']}", line["users_contents"], line["users_cell"]))
                 if found is not None:

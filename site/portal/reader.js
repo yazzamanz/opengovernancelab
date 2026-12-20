@@ -267,6 +267,20 @@ async function staticApi(path, params) {
     const all = await file("service_areas.json");
     if (!parts[1]) return envelope(all.areas, "service_areas");
     const area = all.areas.find(a => a.id === parts[1]);
+    if (parts[2] === "kommuner" && parts[3]) {  // one kommune: its lines of cost, each with the projection of its age group
+      const forecasts = await file("service_area_forecasts.json"), lines = [];
+      let name = null;
+      for (const line of area ? area.cost_lines : []) {
+        const row = (all.kommuner[line.id] || []).find(r => r.region_code === parts[3]);
+        if (!row) continue;
+        name = row.region_name;
+        const { region_code, region_name, ...figures } = row;
+        lines.push({ ...figures, label: line.label, year: line.year, unit: line.unit, group_id: line.group_id, residents_year: line.residents_year, users_label: line.users_label, users_year: line.users_year,
+                     forecast: ((forecasts[line.id] || {})[parts[3]] || []).map(f => ({ alternative: f[0], year: f[1], residents: f[2], net_at_unchanged_cost_per_resident: f[3], net_change: f[4] })) });
+      }
+      if (!lines.length) throw new Error("Ingen kommune " + parts[3] + " har tall for tjenesteområdet " + parts[1] + " i dette bygget");
+      return envelope({ service_area_id: parts[1], region_code: parts[3], region_name: name, lines }, "service_area_kommune");
+    }
     if (parts[2] === "kommuner") {
       const lines = area ? area.cost_lines.map(l => l.id) : [];
       if (!lines.length) throw new Error("Ingen tjenesteområde med tall har id " + parts[1] + " i dette bygget");

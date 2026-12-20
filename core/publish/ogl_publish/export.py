@@ -9,6 +9,7 @@ API answers from is also written as a folder of JSON files, shaped by what the p
                                what it refers to, the EU acts it links, and where it and the acts it names came from
     data/eu_acts.json          every EU act linked, with the documents that link it
     data/changed_sections.json  the sections of laws whose note names the act that changed the law last, with what rests on each
+    data/service_area_forecasts.json  SSB's projection of each line's age group per kommune, with the cost carried forward
     data/service_types.json    the project's draft list of the services of kommuner, each with its legal basis (unreviewed)
     data/catalogue_services.json  the services registered in Felles datakatalog
     data/service_areas.json    service areas linked to sections (unreviewed), with users and cost per area and per kommune
@@ -259,6 +260,12 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         for row in db.execute(f'SELECT {api.KOMMUNE_COST_FIELDS} FROM "service_area_cost_kommune" ORDER BY cost_id, region_code'):
             by_line[row["cost_id"]].append(dict(row))
         writer.write("data/service_areas.json", {"areas": api.service_areas_of(db), "kommuner": by_line})
+        # SSB's projection of each line's age group per kommune, with the cost carried forward: line -> kommune -> rows of
+        # [alternative, year, residents, net at unchanged cost per resident, change].
+        forecasts: dict[str, dict[str, list[list[Any]]]] = defaultdict(dict)
+        for (cost_id, code), rows in api.kommune_forecasts_of(db).items():
+            forecasts[cost_id][code] = [[r["alternative"], r["year"], r["residents"], r["net_at_unchanged_cost_per_resident"], r["net_change"]] for r in rows]
+        writer.write("data/service_area_forecasts.json", forecasts)
 
     # --- service types (the project's draft) and the catalogue's services (only when the build has them) -------------------
     has_services = api._has_table(db, "service_type")
@@ -305,7 +312,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "law_decisions": [api.LAW_CASES_ARE, api.ORIGIN_IS], "law_decision": [api.LAW_CASES_ARE, api.ORIGIN_IS],
         "service_types": [api.SERVICE_TYPES_ARE, api.CURRENT_LAW_ONLY], "service_type": [api.SERVICE_TYPES_ARE], "catalogue_services": [api.CATALOGUE_IS],
         "service_areas": [api.SERVICE_AREAS_ARE, api.SERVICE_FIGURES, api.CURRENT_LAW_ONLY], "service_area": [api.SERVICE_AREAS_ARE, api.SERVICE_FIGURES],
-        "service_area_kommuner": [api.SERVICE_FIGURES],
+        "service_area_kommuner": [api.SERVICE_FIGURES], "service_area_kommune": [api.FORECAST_IS, api.SERVICE_FIGURES],
         "screening": [api.SCREENING_IS, api.SCREENING_OVERLAP, api.SCREENING_LIMITS, api.CURRENT_LAW_ONLY] + ([api.FORMS_LICENCE] if has_forms else []) + ([api.DUTIES_ARE] if has_duties else []),
         "document_screening": [api.SCREENING_IS, api.SCREENING_OVERLAP, api.SCREENING_LIMITS] + ([api.FORMS_LICENCE] if has_forms else []) + ([api.DUTIES_ARE] if has_duties else []),
         "duties": [api.DUTIES_ARE, api.DUTIES_MEASURED, api.CURRENT_LAW_ONLY],
@@ -326,6 +333,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
                        "catalogue_services": provenance("catalogue_service"),
                        "service_areas": provenance(*api.SERVICE_TABLES), "service_area": provenance(*api.SERVICE_TABLES),
                        "service_area_kommuner": provenance("service_area_cost_kommune"),
+                       **({"service_area_kommune": provenance(*api.FORECAST_TABLES)} if has_service_areas and api._has_table(db, "service_area_forecast_kommune") else {}),
                        "law_decisions": provenance("storting_case_decision", "storting_case"), "law_decision": provenance("storting_case_decision", "storting_case", "storting_vote"),
                        "duties": provenance("duty_candidate", "document"), "document_duties": provenance("duty_candidate", "section"),
                        "screening": provenance("document_indicator", "document"), "document_screening": provenance("section_indicator", "section"), "forms_list": provenance("form"),
@@ -345,7 +353,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "statements": {"references": api.ASSERTED, "eu_acts": api.EU_STATEMENTS, "changes": api.ASSERTED, "section_changes": api.ASSERTED,
                        "document_changes": api.ASSERTED, "document_origin": api.ASSERTED, "law_decisions": api.ASSERTED, "law_decision": api.ASSERTED, "service_areas": api.CURATED, "service_area": api.CURATED, "service_types": api.CURATED_TYPES, "service_type": api.CURATED_TYPES,
                        "catalogue_services": api.ASSERTED, "changed_sections": api.CHANGED_STATEMENTS, "document_changed_sections": api.CHANGED_STATEMENTS,
-                       "service_area_kommuner": api.COUNTED_FROM_SSB, "screening": api.COUNTED, "document_screening": api.COUNTED, "duties": api.SUGGESTED, "document_duties": api.SUGGESTED, "forms": api.FORMS_STATEMENTS, "forms_list": api.FORMS_STATEMENTS, "form": api.FORMS_STATEMENTS,
+                       "service_area_kommuner": api.COUNTED_FROM_SSB, "service_area_kommune": api.FORECAST_STATEMENTS, "screening": api.COUNTED, "document_screening": api.COUNTED, "duties": api.SUGGESTED, "document_duties": api.SUGGESTED, "forms": api.FORMS_STATEMENTS, "forms_list": api.FORMS_STATEMENTS, "form": api.FORMS_STATEMENTS,
                        "forms_outside": api.FORMS_STATEMENTS},
         "notes": manifest["notes"],
         "tables": [{k: t[k] for k in ("table", "rows", "sha256")} for t in manifest["tables"]],

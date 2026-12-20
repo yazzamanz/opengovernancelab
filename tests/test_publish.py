@@ -190,7 +190,10 @@ def kommune_costs(code: str, name: str, gross: int, net: int, users: int | None,
             "source_details": [{"table": "ssb:table:12367", "retrieved_at": "2026-12-20T19:00:00Z"}],
             "lines": [dict(line, id="cost:proving", label="Prøving, med lokaler",
                            per_user={"label": "Barn i prøving", "table": "ssb:table:14522", "users": users, "users_year": "2025", "net_kroner": round(net * 1000 / users) if users else None},
-                           per_resident={"group_id": "group:age:1-5", "residents": residents, "residents_year": "2026", "net_kroner": round(net * 1000 / residents)}),
+                           per_resident={"group_id": "group:age:1-5", "residents": residents, "residents_year": "2026", "net_kroner": round(net * 1000 / residents),
+                                         # SSB's projection of the group: more in 2030 and as many as today in 2040 in the main alternative
+                                         "projected_residents": {"MMMM": {"2030": residents * 6 // 5, "2040": residents}, "LLML": {"2030": residents * 4 // 5, "2040": residents * 2 // 3},
+                                                                 "HHMH": {"2030": residents * 4 // 3, "2040": residents * 7 // 5}}}),
                       dict(line, id="cost:proving-annet", label="Annen prøving", gross=5, net=4, own_production=5, purchased_production=0, user_fees=0, per_user=None, per_resident=None)]}
 
 
@@ -368,7 +371,7 @@ def test_the_database_file_is_named_by_the_build_and_cannot_be_written(tmp_path:
 def test_every_route_answers_with_the_envelope(api: Api):
     queries = {"/v1/lookup": f"document={LAW}&number=1", "/v1/search": "q=prøving"}
     for route in ROUTES:
-        path = route.path.replace("{id}", S1 if "/sections/" in route.path else FORM if route.path == "/v1/forms/{id}" else DECISION if "law-decisions" in route.path else AREA if "service-areas" in route.path else TYPE if "service-types" in route.path else LAW).replace("{act}", "32009l0103")
+        path = route.path.replace("{id}", S1 if "/sections/" in route.path else FORM if route.path == "/v1/forms/{id}" else DECISION if "law-decisions" in route.path else AREA if "service-areas" in route.path else TYPE if "service-types" in route.path else LAW).replace("{act}", "32009l0103").replace("{code}", "0301")
         body = get(api, path, queries.get(route.path, ""))
         assert set(body) >= {"data", "build", "provenance", "statements", "caveats"}, route.path
         assert body["build"]["id"] == api.manifest["build_id"]
@@ -975,17 +978,51 @@ def test_a_service_area_of_the_fylkeskommune_has_no_figures_and_a_line_comes_kom
     assert api.answer("GET", f"/v1/service-areas/{AREA_FYLKE}/kommuner", "")[0] == 404 and api.answer("GET", "/v1/service-areas/service_area:finnes-ikke", "")[0] == 404
 
 
+def test_a_kommune_has_ssbs_projection_of_the_group_and_the_cost_carried_forward_at_the_same_amount_per_resident(api: Api):
+    """The owner asked on 20 December 2026 for a forecast line per kommune: people, and cost."""
+    from ogl_publish.api import FORECAST_IS, SERVICE_FIGURES
+    body = get(api, f"/v1/service-areas/{AREA}/kommuner/0301")
+    data = body["data"]
+    assert (data["region_code"], data["region_name"], [l["cost_id"] for l in data["lines"]]) == ("0301", "Oslo", ["cost:proving", "cost:proving-annet"])
+    line, other = data["lines"]
+    assert (line["net"], line["residents"], line["residents_year"], line["year"], line["group_id"]) == (900, 45, "2026", "2025", "group:age:1-5")
+    main = {f["year"]: f for f in line["forecast"] if f["alternative"] == "MMMM"}
+    # 54 residents where there are 45: 900 * 54 / 45; and a group as large as today costs what it costs today
+    assert (main["2030"]["residents"], main["2030"]["net_at_unchanged_cost_per_resident"], main["2030"]["net_change"]) == (54, 1080, 180)
+    assert (main["2040"]["residents"], main["2040"]["net_at_unchanged_cost_per_resident"], main["2040"]["net_change"]) == (45, 900, 0)
+    low = {f["year"]: f for f in line["forecast"] if f["alternative"] == "LLML"}
+    assert (low["2040"]["residents"], low["2040"]["net_at_unchanged_cost_per_resident"], low["2040"]["net_change"]) == (30, 600, -300)
+    assert [f["alternative"] for f in line["forecast"]] == ["HHMH", "HHMH", "LLML", "LLML", "MMMM", "MMMM"]
+    assert other["forecast"] == [] and other["group_id"] is None       # a line without an age group has no projection
+    assert body["caveats"] == [FORECAST_IS, SERVICE_FIGURES] and "ikke en innsparing noen har funnet" in body["caveats_nb"][0]
+    assert body["statements"]["link_class"] == "derived" and body["statements"]["method"] == "unchanged_net_per_resident_in_group"
+    assert {e["input"] for e in body["provenance"]} == {"kommune_service_costs"} and not any(e["licence_verified"] for e in body["provenance"])
+    assert "saving" not in json.dumps(data) and "innsparing" not in json.dumps(data, ensure_ascii=False)
+    assert api.answer("GET", f"/v1/service-areas/{AREA}/kommuner/9999", "")[0] == 404 and api.answer("GET", f"/v1/service-areas/{AREA_FYLKE}/kommuner/0301", "")[0] == 404
+
+
+def test_the_projection_rows_are_checked_and_counted(tmp_path: Path):
+    build = make_build(tmp_path)
+    rows = build.rows("service_area_forecast_kommune")
+    assert len(rows) == 12 and {r["cost_id"] for r in rows} == {"cost:proving"} and {r["region_code"] for r in rows} == {"0301", "1820"}
+    notes = build.notes["service_areas"]
+    assert (notes["forecast_rows"], notes["forecast_years"], notes["forecast_alternatives"], notes["kommuner_with_a_forecast"]) == (12, ["2030", "2040"], ["HHMH", "LLML", "MMMM"], 2)
+    assert sum(1 for c in build.checks if "projecti" in c["check"] or "projected" in c["check"]) == 4 and all(c["passed"] for c in build.checks)
+
+
 @pytest.mark.parametrize(("links", "costs", "check"), [
     ([dict(AREA_LINKS[0], review_status="approved")], KOMMUNE_COSTS, "curated and unreviewed"),
     ([dict(AREA_LINKS[0], legal_basis={"document": REG, "section": S2})], KOMMUNE_COSTS, "stands on a section of this build"),
     ([AREA_LINKS[0], dict(AREA_LINKS[0], id="link:9")], KOMMUNE_COSTS, "no link is there twice"),
     ([AREA_LINKS[1]], KOMMUNE_COSTS, "belongs to a service area that has a link"),
     (AREA_LINKS, [KOMMUNE_COSTS[0], dict(KOMMUNE_COSTS[1], year="2024")], "of one year and in one unit"),
+    (AREA_LINKS, [KOMMUNE_COSTS[0], dict(KOMMUNE_COSTS[1], lines=[dict(KOMMUNE_COSTS[1]["lines"][0], per_resident=dict(
+        KOMMUNE_COSTS[1]["lines"][0]["per_resident"], projected_residents={"XXXX": {"2030": 4}}))])], "no alternative the step does not know"),
 ])
 def test_a_link_or_an_account_that_does_not_fit_stops_the_build(tmp_path: Path, links: list, costs: list, check: str):
     build = make_build(tmp_path)
     build.checks.clear()
-    for name in ("service_area_link", "service_area_cost", "service_area_cost_kommune"):
+    for name in ("service_area_link", "service_area_cost", "service_area_cost_kommune", "service_area_forecast_kommune"):
         build.tables.pop(name)
     (tmp_path / "area_links.jsonl").write_text("".join(json.dumps(c) + "\n" for c in links), "utf-8")
     (tmp_path / "kommune_costs.jsonl").write_text("".join(json.dumps(c) + "\n" for c in costs), "utf-8")
@@ -1080,7 +1117,7 @@ def test_a_law_decision_that_became_two_laws_carries_both(tmp_path: Path):
 def test_a_kommune_with_no_users_is_a_count_of_zero_and_not_a_missing_count(tmp_path: Path):
     build = make_build(tmp_path)
     build.checks.clear()
-    for name in ("service_area_link", "service_area_cost", "service_area_cost_kommune"):
+    for name in ("service_area_link", "service_area_cost", "service_area_cost_kommune", "service_area_forecast_kommune"):
         build.tables.pop(name)
     zero = kommune_costs("1820", "Alstahaug", 200, 150, None, 5)
     zero["lines"][0]["per_user"] = dict(zero["lines"][0]["per_user"], users=0)

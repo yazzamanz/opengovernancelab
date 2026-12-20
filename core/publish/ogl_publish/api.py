@@ -616,6 +616,43 @@ def service_area_kommuner(request: Request) -> Answer:
                   page={"limit": request.limit, "next_after": str(start + request.limit) if more else None, "line": line, "lines": lines})
 
 
+FORECAST_IS = ("The projected residents are SSB's population projection for the age group in the kommune, in three alternatives: main (MMMM), low "
+               "national growth (LLML) and high national growth (HHMH). The projected cost is this project's arithmetic, not SSB's and not a forecast "
+               "of any budget: the line's net expenditure in the accounting year times projected residents over residents today, at that year's "
+               "prices. Prices, wages, how many in the group use the service, and what the kommune decides are all held still. A lower figure is "
+               "fewer residents times the same amount; it is not a saving anyone has found. A small kommune's projection is uncertain, and SSB "
+               "says so. Lines of cost without an age group have no projection.")
+FORECAST_STATEMENTS = {"link_class": "derived", "review_status": None, "method": "unchanged_net_per_resident_in_group",
+                       "meaning": "residents as SSB projects them; the cost beside them is worked out by this project and holds everything but the number of residents still"}
+FORECAST_TABLES = ("service_area_cost_kommune", "service_area_forecast_kommune", "service_area_cost")
+FORECAST_FIELDS = "alternative, year, residents, net_at_unchanged_cost_per_resident, net_change"
+
+
+def kommune_forecasts_of(db: sqlite3.Connection, where: str = "", args: tuple[Any, ...] = ()) -> dict[tuple[str, str], list[dict[str, Any]]]:
+    """The projections per line of cost and kommune, each list by alternative and year."""
+    found: dict[tuple[str, str], list[dict[str, Any]]] = {}
+    if _has_table(db, "service_area_forecast_kommune"):
+        for row in map(dict, db.execute(f'SELECT cost_id, region_code, {FORECAST_FIELDS} FROM "service_area_forecast_kommune" {where} '
+                                        "ORDER BY cost_id, region_code, alternative, year", args)):
+            found.setdefault((row.pop("cost_id"), row.pop("region_code")), []).append(row)
+    return found
+
+
+def service_area_kommune(request: Request) -> Answer:
+    """One kommune's lines of cost in a service area, each with SSB's projection of its age group and the cost carried forward."""
+    _has_service_areas(request.db)
+    area, code = request.path_args["id"], request.path_args["code"]
+    rows = request.rows(f'SELECT k.{KOMMUNE_COST_FIELDS.replace(", ", ", k.")}, c.label, c.year, c.unit, c.group_id, c.residents_year, c.users_label, c.users_year '
+                        'FROM "service_area_cost_kommune" AS k JOIN "service_area_cost" AS c ON c.id = k.cost_id WHERE k.service_area_id = ? AND k.region_code = ? '
+                        "ORDER BY k.cost_id", (area, code))
+    if not rows:
+        raise ApiError(404, f"no kommune {code!r} has figures for the service area {area!r} in this build")
+    forecasts = kommune_forecasts_of(request.db, "WHERE service_area_id = ? AND region_code = ?", (area, code))
+    lines = [dict({k: v for k, v in r.items() if k not in ("region_code", "region_name")}, forecast=forecasts.get((r["cost_id"], code), [])) for r in rows]
+    return Answer({"service_area_id": area, "region_code": code, "region_name": rows[0]["region_name"], "lines": lines}, FORECAST_TABLES,
+                  statements=FORECAST_STATEMENTS, caveats=(FORECAST_IS, SERVICE_FIGURES))
+
+
 COUNTED_FROM_SSB = {"link_class": "asserted", "review_status": None, "meaning": "figures from SSB's KOSTRA tables, put on the lines of cost the project has defined from KOSTRA functions"}
 SERVICE_TYPES_ARE = ("A service type is a kind of service a kommune or fylkeskommune provides, written down by this project from the text of the law: "
                      "who receives it, and the sections it is read from, each with a role (the right, the duty, who is responsible). The list was "
@@ -957,6 +994,12 @@ NORWEGIAN: dict[str, str] = {
                         "tjenesteområde er skrevet av dette prosjektet: paragrafen som setter opp tjenesten, og aldersgruppen den er for. Ingen som "
                         "kjenner fagfeltet, har gått gjennom koblingene; hver av dem er et utkast en person må vurdere. Et tjenesteområde hviler på "
                         "mange bestemmelser, og bare den prosjektet har skrevet ned, er koblet."),
+    FORECAST_IS: ("Framskrevne innbyggere er SSBs befolkningsframskriving for aldersgruppen i kommunen, i tre alternativer: hovedalternativet (MMMM), lav "
+                  "nasjonal vekst (LLML) og høy nasjonal vekst (HHMH). Den framskrevne kostnaden er prosjektets egen utregning, ikke SSBs og ikke en "
+                  "prognose for noe budsjett: linjens netto driftsutgifter i regnskapsåret ganget med framskrevne innbyggere delt på innbyggere i dag, i "
+                  "det årets priser. Priser, lønn, hvor mange i gruppen som bruker tjenesten, og hva kommunen bestemmer, er holdt uendret. Et lavere "
+                  "tall er færre innbyggere ganget med samme beløp; det er ikke en innsparing noen har funnet. Framskrivingen for en liten kommune er "
+                  "usikker, og det sier SSB selv. Kostnadslinjer uten aldersgruppe har ingen framskriving."),
     SERVICE_FIGURES: ("Tallene gjelder hele tjenesteområdet, ikke paragrafen: ingenting her sier hva én bestemmelse koster. De er kommunenes "
                       "regnskap for siste år i SSBs KOSTRA (kommunen med sine foretak), ikke budsjett, og brukerne SSB teller. Et tall for landet "
                       "er summen av kommunene som har et tall; SSB holder tilbake små tall for enkeltkommuner, så summen kan være lavere enn SSBs "
@@ -1046,6 +1089,8 @@ ROUTES: tuple[Route, ...] = (
     Route("/v1/service-areas/{id}", "One service area: the sections it is linked from and its lines of cost", service_area, (), SERVICE_TABLES),
     Route("/v1/service-areas/{id}/kommuner", "One line of cost of a service area, kommune by kommune", service_area_kommuner,
           (Param("line", "the line of cost, for example cost:barnehage; the first when not given"), *PAGING), ("service_area_cost_kommune",)),
+    Route("/v1/service-areas/{id}/kommuner/{code}", "One kommune's lines of cost in a service area, with SSB's projection of the age group and the cost carried forward at "
+          "unchanged net expenditure per resident (an arithmetic, not a forecast of a budget)", service_area_kommune, (), FORECAST_TABLES),
     Route("/v1/sections/{id}/service-areas", "The service areas the project has linked from a section", section_service_areas, (), SERVICE_TABLES),
     Route("/v1/law-decisions", "The law decisions named by the cases of the sessions read from Stortinget, newest first (value case 8)", law_decisions, PAGING,
           ("storting_case_decision", "storting_case")),
