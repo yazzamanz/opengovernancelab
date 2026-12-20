@@ -80,7 +80,10 @@ if [ -n "$LIVE" ]; then
 fi
 "$PYTHON" scripts/check_against_live.py "$WORK/served/$build.sqlite" "$WORK/live" "$LIVE"
 
-"$PYTHON" -m ogl_publish export "$WORK/served/$build.sqlite" --out dist --site site/portal
+# The feeds of last changes need the address the folder is served at. On Netlify that is URL, the main site's address;
+# OGL_SITE_URL says it elsewhere. With neither there is no feed, and the page shows no link to one.
+SITE_URL="${OGL_SITE_URL:-${URL:-}}"
+"$PYTHON" -m ogl_publish export "$WORK/served/$build.sqlite" --out dist --site site/portal ${SITE_URL:+--site-url "$SITE_URL"}
 
 echo "== the page's own reader, run over the folder, against the database (stops here if they differ)"
 "$PYTHON" scripts/check_export.py "$WORK/served/$build.sqlite" dist

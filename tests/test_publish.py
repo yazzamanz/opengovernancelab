@@ -763,6 +763,40 @@ def test_a_build_without_forms_has_counts_without_a_forms_figure(tmp_path: Path)
     assert status == 200 and FORMS_LICENCE not in body["caveats"] and all(p["licence_verified"] for p in body["provenance"])
 
 
+def test_the_feed_of_last_changes_is_made_from_the_build_alone(tmp_path: Path):
+    """Issue #120, first step: the same build gives the same feed; no time of writing; forms counted and marked."""
+    import xml.etree.ElementTree as ET
+
+    from ogl_publish import feed
+    from ogl_publish.export import export
+
+    database = load(make_build(tmp_path).write(tmp_path / "builds"), tmp_path / "served")
+    one = export(database, tmp_path / "one", site_url="https://example.test/")
+    two = export(database, tmp_path / "two", site_url="https://example.test")
+    assert one["feeds"] == ["feed/changes.xml", "feed/changes-with-forms.xml"]
+    for name in one["feeds"]:
+        assert (tmp_path / "one" / name).read_bytes() == (tmp_path / "two" / name).read_bytes()
+    assert json.loads((tmp_path / "one" / "data" / "build.json").read_text("utf-8"))["feeds"] == one["feeds"]
+    atom = {"a": "http://www.w3.org/2005/Atom"}
+    root = ET.fromstring((tmp_path / "one" / "feed" / "changes.xml").read_text("utf-8"))
+    entries = root.findall("a:entry", atom)
+    in_force = open_readonly(database).execute('SELECT MAX(in_force) FROM "document_change"').fetchone()[0]
+    assert root.find("a:updated", atom).text == in_force + "T00:00:00Z" and entries
+    first = entries[0]
+    assert first.find("a:link", atom).get("href") == "https://example.test/#document/" + LAW.replace(":", "%3A")
+    assert first.find("a:id", atom).text.startswith(f"https://example.test/feed/{LAW}/{in_force}/")
+    summary = first.find("a:summary", atom).text
+    assert "2 skjemaer i Oppgaveregisteret oppgir det som lovhjemmel (lisens ikke bekreftet)" in summary and "trådte i kraft " + ".".join(reversed(in_force.split("-"))) in summary
+    assert "ikke bekreftet av utgiveren" in root.find("a:rights", atom).text and "ikke en offentlig tjeneste" in root.find("a:subtitle", atom).text
+    only = ET.fromstring((tmp_path / "one" / "feed" / "changes-with-forms.xml").read_text("utf-8"))
+    assert all("Ingen skjemaer" not in e.find("a:summary", atom).text for e in only.findall("a:entry", atom))
+    without = export(database, tmp_path / "three")
+    assert without["feeds"] == [] and not (tmp_path / "three" / "feed").exists()
+    assert json.loads((tmp_path / "three" / "data" / "build.json").read_text("utf-8"))["feeds"] == []
+    assert feed._act("lov/2025-12-19-112") == "lov 19.12.2025 nr. 112" and feed._act("forskrift/2026-10-01-1998") == "forskrift 01.10.2026 nr. 1998"
+    assert "/feed/*" in (tmp_path / "one" / "_headers").read_text("utf-8")
+
+
 def test_the_licence_mark_cannot_be_lifted_by_the_build(tmp_path: Path):
     build = make_build(tmp_path)
     assert next(c for c in build.checks if "licence is marked as not confirmed" in c["check"])["passed"]

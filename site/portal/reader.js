@@ -215,7 +215,7 @@ async function staticApi(path, params) {
   const docs = await documents();
   if (parts[0] === "build") {  // what the front page counts: the rows of each table, and the dates of the law data
     const build = await file("build.json");
-    return envelope({ build_id: build.build.id, tables: build.tables, notes: build.notes }, "section");
+    return envelope({ build_id: build.build.id, tables: build.tables, notes: build.notes, feeds: build.feeds || [] }, "section");
   }
   // Reporting forms and the legal basis each states. Two files hold all of it: the forms, and every stated basis.
   const formLinks = () => file("form_links.json").catch(() => { throw new Error("Dette bygget har ingen skjemaer"); });
