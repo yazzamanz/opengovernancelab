@@ -13,6 +13,7 @@ for (const one of JSON.parse(readFileSync(process.argv[2], "utf8"))) {
     return { ok: true, status: 201, json: async () => ({ number: 7, html_url: "https://github.com/o/r/issues/7" }) };
   };
   const request = new Request("https://portal.example/api/feedback", { method: one.method || "POST",
+    headers: { "content-type": one.contentType ?? "application/json", ...(one.fetchSite ? { "sec-fetch-site": one.fetchSite } : {}) },
     body: (one.method || "POST") === "POST" ? (one.raw ?? JSON.stringify(one.report)) : undefined });
   const env = { GITHUB_FEEDBACK_TOKEN: one.token === undefined ? "t0ken" : one.token, FEEDBACK_REPO: one.repo };
   const answer = await handle(request, env, github);

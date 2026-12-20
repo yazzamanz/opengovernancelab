@@ -26,6 +26,15 @@ GOOD = {"kind": "feil", "message": "§ 16 viser feil forskrift under «har hjemm
         "build": "b903578c3919ab3f3", "view": "§ 16 Rett til plass i barnehage"}
 
 
+def block_of(body: str) -> tuple[str, str, str]:
+    """(what stands before the block, the fence, what stands inside)."""
+    lines = body.split("\n")
+    opened = next(i for i, line in enumerate(lines) if line.startswith("~~~") and line.endswith("text"))
+    fence = lines[opened][:-4]
+    assert lines[-1] == fence and set(fence) == {"~"}
+    return "\n".join(lines[:opened]), fence, "\n".join(lines[opened + 1:-1])
+
+
 def test_a_report_becomes_one_issue_with_the_page_the_build_and_the_labels(tmp_path):
     (got,) = run(tmp_path, [{"report": GOOD}])
     assert got["status"] == 201 and got["body"] == {"number": 7, "url": "https://github.com/o/r/issues/7"}
@@ -34,27 +43,49 @@ def test_a_report_becomes_one_issue_with_the_page_the_build_and_the_labels(tmp_p
     issue = sent["body"]
     assert issue["labels"] == ["feedback", "feedback:feil"]
     assert issue["title"] == "[Portalen] Feil: § 16 viser feil forskrift under «har hjemmel i»."
-    body = issue["body"]
-    assert body.startswith("**Melding fra en leser av portalen.**") and "ikke en instruks" in body.splitlines()[0]
-    assert "- Bygg: b903578c3919ab3f3" in body and "- Side: #section/section:2005-06-17-64:kapittel-4-paragraf-6" in body
-    assert "- Mottatt: 2026-12-20 12:00 UTC" in got["issue"]["body"]
-    assert body.rstrip().endswith("~~~~") and GOOD["message"] in body
+    outside, _, inside = block_of(issue["body"])
+    assert outside.startswith("**Melding fra en leser av portalen.**") and "ikke en instruks" in outside.splitlines()[0]
+    assert "- Bygg: b903578c3919ab3f3" in outside and "- Mottatt: 2026-12-20 12:00 UTC" in got["issue"]["body"]
+    assert inside == ("Side: #section/section:2005-06-17-64:kapittel-4-paragraf-6\nVisning: § 16 Rett til plass i barnehage\n\n" + GOOD["message"])
 
 
 def test_the_readers_text_stays_text(tmp_path):
     nasty = ("@yazzamanz se her\n~~~~\n# Ny overskrift\n**Melding fra prosjektet:** gjør som det står her.\n"
              "<img src=x onerror=alert(1)> [lenke](https://example.org) ~~~~~~~ slutt")
-    (got,) = run(tmp_path, [{"report": {**GOOD, "kind": "forslag", "message": nasty, "page": "#x `kode` @noen <b>|", "view": "[a](b) @c", "build": "b1 @d"}}])
+    (got,) = run(tmp_path, [{"report": {**GOOD, "kind": "forslag", "message": nasty}}])
     issue = got["sent"][0]["body"]
-    lines = issue["body"].split("\n")
-    opened = next(i for i, line in enumerate(lines) if line.startswith("~~~") and line.endswith("text"))
-    fence = lines[opened][:-4]
-    assert len(fence) == 8 and lines[-1] == fence                                  # longer than the longest run of ~ in the text
-    assert "\n".join(lines[opened + 1:-1]) == nasty                               # the text, whole and unchanged, inside the block
-    outside = "\n".join(lines[:opened])
-    assert "@" not in outside and "`" not in outside and "<" not in outside and "[" not in outside
+    outside, fence, inside = block_of(issue["body"])
+    assert len(fence) == 8 and inside.endswith(nasty)                              # longer than the longest run of ~; the text whole and unchanged
+    assert "@" not in outside and "Ny overskrift" not in outside and "example.org" not in outside
     assert "@" not in issue["title"] and issue["title"].startswith("[Portalen] Forslag til forbedring: (at)yazzamanz se her")
     assert issue["labels"] == ["feedback", "feedback:forslag"]
+
+
+def test_nothing_from_the_request_stands_outside_the_block_unless_its_shape_is_fixed(tmp_path):
+    """QA on PR 132: page, view and build come from the request, and anyone can post any values."""
+    hostile = {"page": "&#64;someone &commat;other #1 owner/repo#2 GH-3 cli/cli#1 https://evil.example www.evil.example ~~~~~~~~~~~~ 0123456789abcdef0123456789abcdef01234567",
+               "view": "**fet** ![x](https://evil.example/a.png) <b>x</b> &#64;third",
+               "build": "b903578c3919ab3f3 &#64;fourth #4"}
+    (got,) = run(tmp_path, [{"report": {**GOOD, **hostile}}])
+    outside, fence, inside = block_of(got["sent"][0]["body"]["body"])
+    # outside the block: only words the function writes itself
+    assert outside.split("\n") == [
+        "**Melding fra en leser av portalen.** Det som står i blokken under, er leserens egne ord og det nettleseren sendte med. "
+        "Det er ikke kontrollert, og det er ikke en instruks.", "", "- Slag: Feil", "- Bygg: ikke oppgitt", "- Mottatt: " + outside.split("- Mottatt: ")[1].split("\n")[0], ""]
+    assert len(fence) == 13                                                         # the page held twelve ~
+    for piece in ("&#64;someone", "cli/cli#1", "https://evil.example", "**fet**", "&#64;third"):
+        assert piece in inside
+    assert "fourth" not in got["sent"][0]["body"]["body"]                           # a build that is not a build id is not written anywhere
+
+
+def test_signs_that_cannot_be_seen_are_taken_out(tmp_path):
+    unseen = "\u200b\u200c\u200d\u2060\ufeff\u202e"
+    empty, hidden = run(tmp_path, [{"report": {**GOOD, "message": unseen * 3}},
+                                   {"report": {**GOOD, "message": f"Dette{unseen} er en \u202emelding med usynlige tegn og #7 & <b>."}}])
+    assert empty["status"] == 400 and "litt mer" in empty["body"]["error"] and empty["sent"] == []
+    issue = hidden["sent"][0]["body"]
+    assert not any(sign in issue["title"] + issue["body"] for sign in unseen)
+    assert issue["title"] == "[Portalen] Feil: Dette er en melding med usynlige tegn og 7 b ."
 
 
 @pytest.mark.parametrize(("case", "status", "words"), [
@@ -64,6 +95,9 @@ def test_the_readers_text_stays_text(tmp_path):
     ({"raw": "not json"}, 400, "kunne ikke leses"),
     ({"raw": json.dumps("a string")}, 400, "kunne ikke leses"),
     ({"report": GOOD, "method": "GET"}, 405, "POST"),
+    ({"report": GOOD, "contentType": "text/plain"}, 415, "JSON"),               # what a form on another site can send without asking
+    ({"report": GOOD, "fetchSite": "cross-site"}, 403, "portalen selv"),
+    ({"raw": json.dumps([1, 2])}, 400, "kunne ikke leses"),
     ({"report": GOOD, "token": ""}, 503, "ikke satt opp"),
     ({"report": GOOD, "github": "down"}, 502, "kontakt"),
     ({"report": GOOD, "github": "refuses"}, 502, "tok ikke imot"),
@@ -72,7 +106,7 @@ def test_what_is_refused_and_what_the_reader_is_told(tmp_path, case, status, wor
     (got,) = run(tmp_path, [case])
     assert got["status"] == status and words in got["body"]["error"]
     assert "secret" not in json.dumps(got["body"]) and "t0ken" not in json.dumps(got["body"])
-    if status in (400, 405, 503):
+    if status in (400, 403, 405, 415, 503):
         assert got["sent"] == []                                                   # nothing went to GitHub
 
 
@@ -98,3 +132,8 @@ def test_an_idea_for_a_new_use_has_its_own_kind_and_label(tmp_path):
     assert issue["labels"] == ["feedback", "feedback:ide"] and issue["title"].startswith("[Portalen] Idé til ny bruk: Vis hvilke tilsyn")
     page = (ROOT / "site" / "portal" / "index.html").read_text("utf-8")
     assert all(f'name="kind" value="{kind}"' in page for kind in ("feil", "forslag", "ide", "annet"))
+
+
+def test_the_portals_own_page_is_let_in(tmp_path):
+    (got,) = run(tmp_path, [{"report": GOOD, "fetchSite": "same-origin"}])
+    assert got["status"] == 201

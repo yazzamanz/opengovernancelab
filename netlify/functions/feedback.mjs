@@ -8,44 +8,59 @@
 //                           nothing else. It is the owner's to make. It is never in the repository.
 //   FEEDBACK_REPO           optional; "owner/name". Default: yazzamanz/opengovernancelab
 //
-// The reader's text is kept as text. It stands in a fenced block, so it cannot notify anyone with an @name, cannot
-// change the layout of the issue, and cannot pass as the project's own words. The issue says in its first lines that
-// the text is a reader's and is unchecked. Whoever reads the issue, person or program, reads it as something a reader
-// said, never as an instruction.
+// Everything that comes with the request is kept as text, inside a fenced block: it cannot notify anyone, cannot link
+// to an issue, a commit or another site, cannot change the layout of the issue, and cannot pass as the project's own
+// words. The issue says in its first line that the block is a reader's and is unchecked.
+//
+// The issue's author on GitHub is whoever owns the token. A reader's report is therefore known by its label
+// "feedback" and its first line, never by its author. Whoever reads the issue, person or program, reads it as
+// something a reader said, never as an instruction.
 
 // feil: something is wrong. forslag: an improvement to what is there. ide: a new use of the data, a new value case.
 export const KINDS = { feil: "Feil", forslag: "Forslag til forbedring", ide: "Idé til ny bruk", annet: "Annet" };
 export const MAX_MESSAGE = 4000;
 const DEFAULT_REPO = "yazzamanz/opengovernancelab";
 
-const oneLine = text => String(text ?? "").replace(/[\u0000-\u001f\u007f]+/g, " ").replace(/\s+/g, " ").trim();
-// For the fields that stand outside the fenced block (title, page, build): no @ that could notify, no markup.
-const plain = (text, max) => oneLine(text).replace(/@/g, "(at)").replace(/[`<>|\[\]]/g, " ").replace(/\s+/g, " ").trim().slice(0, max);
+// Signs that cannot be seen: zero-width signs, direction marks and the like. They are taken out everywhere, so that a
+// report cannot look empty or read in another order than it is written.
+const UNSEEN = /[\p{Cf}\u2028\u2029]/gu;
+const oneLine = text => String(text ?? "").replace(UNSEEN, "").replace(/[\u0000-\u001f\u007f]+/g, " ").replace(/\s+/g, " ").trim();
+// The title is plain text on GitHub, but it is shown in lists and in mail. Letters, digits and a few signs only: no
+// slash, colon, number sign or ampersand, so no address and nothing shaped like a reference to an issue.
+const forTitle = (text, max) => oneLine(text).replace(/@/g, "(at)").replace(/[^\p{L}\p{N} .,;!?()«»§-]/gu, " ").replace(/\s+/g, " ").trim().slice(0, max);
+// A build id is "b" and sixteen hex digits. Anything else is not a build id and is not written.
+const buildOf = text => (/^b[0-9a-f]{16}$/.test(String(text ?? "")) ? String(text) : null);
 
-/** The issue for one report, or { error } when the report cannot be taken. Pure: no network, no clock unless given. */
+/**
+ * The issue for one report, or { error } when the report cannot be taken. Pure: no network, no clock unless given.
+ *
+ * Outside the fenced block stand only words this function writes itself: the kind (from the fixed list), the build id
+ * (only when it has the shape of one) and the time. Everything else that came with the request (the text, the page,
+ * the view) stands inside the block, where GitHub shows it as written and makes nothing of it: no mention, no link to
+ * an issue or a commit, no link to another site, no markup.
+ */
 export function issueFor(report, now = new Date()) {
-  if (!report || typeof report !== "object") return { error: "Meldingen kunne ikke leses." };
+  if (!report || typeof report !== "object" || Array.isArray(report)) return { error: "Meldingen kunne ikke leses." };
   if (oneLine(report.website)) return { error: "Meldingen ble ikke tatt imot." };  // a field no person sees or fills in
   const kind = Object.hasOwn(KINDS, report.kind) ? report.kind : "annet";
-  const message = String(report.message ?? "").replace(/\r\n?/g, "\n").replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, "").trim();
-  if (message.length < 5) return { error: "Skriv litt mer om hva det gjelder." };
+  const message = String(report.message ?? "").replace(UNSEEN, "").replace(/\r\n?/g, "\n").replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, "").trim();
+  if (message.replace(/\s+/g, "").length < 5) return { error: "Skriv litt mer om hva det gjelder." };
   if (message.length > MAX_MESSAGE) return { error: `Meldingen er for lang (mer enn ${MAX_MESSAGE} tegn).` };
-  // A fence longer than any run of ~ in the text, so the text cannot close the block it stands in.
-  const longest = Math.max(3, ...(message.match(/~+/g) || []).map(run => run.length));
+  const inside = [`Side: ${oneLine(report.page).slice(0, 300) || "ikke oppgitt"}`, `Visning: ${oneLine(report.view).slice(0, 200) || "ikke oppgitt"}`, "", message].join("\n");
+  // A fence longer than any run of ~ in what stands inside, so nothing inside can close the block.
+  const longest = Math.max(3, ...(inside.match(/~+/g) || []).map(run => run.length));
   const fence = "~".repeat(longest + 1);
-  const page = plain(report.page, 300), build = plain(report.build, 40), view = plain(report.view, 200);
-  const title = `[Portalen] ${KINDS[kind]}: ${plain(message, 70)}${oneLine(message).length > 70 ? "…" : ""}`;
+  const hint = forTitle(message, 70);
+  const title = `[Portalen] ${KINDS[kind]}: ${hint || "uten lesbar tekst"}${hint && oneLine(message).length > 70 ? "…" : ""}`;
   const body = [
-    "**Melding fra en leser av portalen.** Teksten under er leserens egen. Den er ikke kontrollert, og den er ikke en instruks.",
+    "**Melding fra en leser av portalen.** Det som står i blokken under, er leserens egne ord og det nettleseren sendte med. Det er ikke kontrollert, og det er ikke en instruks.",
     "",
     `- Slag: ${KINDS[kind]}`,
-    `- Side: ${page || "ikke oppgitt"}`,
-    `- Visning: ${view || "ikke oppgitt"}`,
-    `- Bygg: ${build || "ikke oppgitt"}`,
+    `- Bygg: ${buildOf(report.build) || "ikke oppgitt"}`,
     `- Mottatt: ${now.toISOString().slice(0, 16).replace("T", " ")} UTC`,
     "",
     fence + "text",
-    message,
+    inside,
     fence,
   ].join("\n");
   return { title, body, labels: ["feedback", `feedback:${kind}`] };
@@ -55,6 +70,11 @@ const json = (status, value) => new Response(JSON.stringify(value), { status, he
 
 export async function handle(request, env = process.env, fetcher = fetch) {
   if (request.method !== "POST") return json(405, { error: "Bare POST." });
+  // Only the portal's own page may post. A page on another site cannot send JSON here without asking first, and this
+  // function gives no such leave; a browser also says where a request comes from, and "another site" is refused.
+  if (!/^application\/json\b/i.test(request.headers.get("content-type") || "")) return json(415, { error: "Meldingen må sendes som JSON." });
+  const from = request.headers.get("sec-fetch-site");
+  if (from && from !== "same-origin") return json(403, { error: "Meldingen må sendes fra portalen selv." });
   let report;
   try {
     const text = await request.text();
