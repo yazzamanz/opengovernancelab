@@ -1015,24 +1015,79 @@ def _detect_document_validity(
     return valid_from, valid_to, raw
 
 
+def _heading_of(parent: Tag) -> tuple[str, str, str] | None:
+    """Number, title and key of one ``<section>`` read as a heading, or None when it has no heading to read."""
+    heading = parent.find(re.compile(r"^h[1-6]$"))
+    text = _text_of(heading) if heading else ""
+    match = CHAPTER_RE.match(text) if text else None
+    section_key = parent.get("id") or parent.get("data-name") or "kap"
+    if match:
+        number, title = match.groups()
+        return number, _norm_space(title), section_key
+    data_name = parent.get("data-name") or ""
+    if data_name.startswith("kap"):
+        number = data_name.replace("kap", "")
+        return number, text or f"Kapittel {number}", section_key
+    if text:
+        return section_key, text, section_key
+    return None
+
+
 def _chapter_context(article: Tag, lov_id: str) -> tuple[str, str, str]:
     for parent in article.parents:
         if not isinstance(parent, Tag) or parent.name != "section":
             continue
-        heading = parent.find(re.compile(r"^h[1-6]$"))
-        text = _text_of(heading) if heading else ""
-        match = CHAPTER_RE.match(text) if text else None
-        section_key = parent.get("id") or parent.get("data-name") or "kap"
-        if match:
-            number, title = match.groups()
-            return number, _norm_space(title), section_key
-        data_name = parent.get("data-name") or ""
-        if data_name.startswith("kap"):
-            number = data_name.replace("kap", "")
-            return number, text or f"Kapittel {number}", section_key
-        if text:
-            return section_key, text, section_key
+        found = _heading_of(parent)
+        if found:
+            return found
     return "0", "Uten kapittel", "0"
+
+
+def _headings_above(article: Tag) -> list[tuple[str, str, str]]:
+    """The headings above the section's own heading, nearest first (issue #108).
+
+    Only a heading the source gives an ``id`` is returned: a chapter id is taken from the source's anchor and
+    never made up. A heading without one is passed over, and the chain goes on to the next heading above it.
+    """
+    chain: list[tuple[str, str, str]] = []
+    own_seen = False
+    for parent in article.parents:
+        if not isinstance(parent, Tag) or parent.name != "section":
+            continue
+        found = _heading_of(parent)
+        if not found:
+            continue
+        if not own_seen:
+            own_seen = True
+            continue
+        if parent.get("id"):
+            chain.append(found)
+    return chain
+
+
+def _add_headings_above(
+    builder: GraphBuilder, law_node_id: str, lov_id: str, nesting: dict[str, list[tuple[str, str, str]]]
+) -> None:
+    """Add a chapter node for each heading that stands above another heading, and the edge between the two.
+
+    Run last for a document, so that no edge made before it gets another number in its id.
+    """
+    by_id = {node["id"]: node for node in builder.nodes if node.get("type") == "chapter"}
+    for lower_id, chain in nesting.items():
+        child_id = lower_id
+        for number, title, key in chain:
+            upper_id = f"chapter:{lov_id}:{_slug(str(key))}"
+            child = by_id[child_id]
+            if upper_id == child_id or "parent_chapter_id" in child:
+                # The same anchor twice, or the headings above this one are already in from another chapter.
+                break
+            if upper_id not in by_id:
+                by_id[upper_id] = {"id": upper_id, "type": "chapter", "law_id": law_node_id, "number": str(number), "title": title}
+                builder.add_node(by_id[upper_id])
+                builder.add_edge("CONTAINS", law_node_id, upper_id)
+            child["parent_chapter_id"] = upper_id
+            builder.add_edge("CONTAINS", upper_id, child_id)
+            child_id = upper_id
 
 
 def _article_section_id(article: Tag, lov_id: str) -> str:
@@ -2080,7 +2135,10 @@ def _extract_article_number(article: Tag) -> str | None:
     return number
 
 
-def _parse_nlod(soup: BeautifulSoup, *, source: str, builder: GraphBuilder, law_node_id: str, lov_id: str) -> bool:
+def _parse_nlod(
+    soup: BeautifulSoup, *, source: str, builder: GraphBuilder, law_node_id: str, lov_id: str,
+    nesting: dict[str, list[tuple[str, str, str]]] | None = None,
+) -> bool:
     main = soup.find("main", class_="documentBody")
     articles = soup.select("main.documentBody article.legalArticle") or soup.select("article.legalArticle")
     if main is None and not articles:
@@ -2120,6 +2178,8 @@ def _parse_nlod(soup: BeautifulSoup, *, source: str, builder: GraphBuilder, law_
                 }
             )
             builder.add_edge("CONTAINS", law_node_id, chapter_id)
+            if nesting is not None:
+                nesting[chapter_id] = _headings_above(article)
 
         section_id = _article_section_id(article, lov_id)
         status = "repealed" if re.search(r"\(Opphevet\)", title, re.I) else "in_force"
@@ -2451,12 +2511,14 @@ def parse_law_html(
         law_node["dokid"] = dokid
     builder.add_node(law_node)
 
-    parsed = _parse_nlod(soup, source=source, builder=builder, law_node_id=law_node_id, lov_id=lov_id)
+    nesting: dict[str, list[tuple[str, str, str]]] = {}
+    parsed = _parse_nlod(soup, source=source, builder=builder, law_node_id=law_node_id, lov_id=lov_id, nesting=nesting)
     if not parsed:
         parsed = _parse_legacy(soup, builder=builder, law_node_id=law_node_id, lov_id=lov_id)
 
     _ingest_metadata_edges(builder, soup, law_node_id)
     builder.resolve_references()
+    _add_headings_above(builder, law_node_id, lov_id, nesting)
     # valid_from/valid_to stay on the law node only (never copy dateInForce onto
     # later-added sections/edges). Section-level amendment dates are future work.
 

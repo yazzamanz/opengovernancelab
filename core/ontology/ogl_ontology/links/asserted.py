@@ -103,7 +103,7 @@ class PackSectionIndex:
         Skatteforvaltningsforskriften has "§ 7-6. Oppdragstakere og arbeidstakere" as a heading over §§ 7-6-1 to
         7-6-7. There is no section 7-6, and the heading is not one. The headings are read from the pack's own
         ``data-name`` on the element that holds the group. Each has the pack's anchor, and the law graph's node for
-        it where the graph has one; the graph leaves out a heading that holds only further headings.
+        it where the graph has one; a graph built before issue #108 leaves out a heading that holds only further headings.
         """
         self.sections(lov_id)
         return self._groups.get(lov_id, {})

@@ -107,8 +107,11 @@ lg:ChapterContainsShape
     sh:targetClass lg:Chapter ;
     sh:property [
         sh:path lg:CONTAINS ;
-        sh:class lg:Section ;
-        sh:message "chapter CONTAINS only section" ;
+        sh:or (
+            [ sh:class lg:Chapter ]
+            [ sh:class lg:Section ]
+        ) ;
+        sh:message "chapter CONTAINS only chapter or section" ;
     ] ;
     sh:property [
         sh:path lg:HJEMLER ;

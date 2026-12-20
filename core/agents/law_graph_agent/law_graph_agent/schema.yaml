@@ -49,8 +49,9 @@ node_types:
     parent_fields: []
   chapter:
     required: [id, type, law_id, number, title]
-    optional: [source_anchor, valid_from, valid_to]
-    parent_fields: [law_id]
+    # parent_chapter_id: the heading this heading stands under in the source (issue #108). Absent on a top heading.
+    optional: [source_anchor, parent_chapter_id, valid_from, valid_to]
+    parent_fields: [law_id, parent_chapter_id]
   section:
     required: [id, type, law_id, chapter_id, number, title]
     optional: [status, source_anchor, valid_from, valid_to]
@@ -70,7 +71,7 @@ node_types:
 
 edge_types:
   CONTAINS:
-    description: Hierarchical containment (law/forskrift→chapter→section→paragraph/condition; paragraph→punkt).
+    description: Hierarchical containment (law/forskrift→chapter→section→paragraph/condition; chapter→chapter where one heading stands under another; paragraph→punkt).
     from: [law, forskrift, chapter, section, paragraph]
     to: [chapter, section, paragraph, condition]
   HJEMLER:

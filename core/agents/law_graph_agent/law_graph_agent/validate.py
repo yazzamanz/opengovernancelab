@@ -170,6 +170,7 @@ def validate_graph(graph: dict[str, Any], schema: dict[str, Any] | None = None) 
         parent_expected_types = {
             "law_id": {"law", "forskrift"},
             "chapter_id": {"chapter"},
+            "parent_chapter_id": {"chapter"},
             "section_id": {"section"},
             "parent_id": {"section", "paragraph", "law", "forskrift", "chapter"},
         }
