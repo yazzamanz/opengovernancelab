@@ -53,6 +53,12 @@ fi
   "$PACKS/gjeldende-lover.tar.bz2" "$WORK/form-links" "$PACKS/gjeldende-sentrale-forskrifter.tar.bz2" > "$WORK/form-links.log"
 wc -l "$FORMS/oppgaveregisteret_forms.jsonl" "$WORK/form-links/service_law_links_asserted.jsonl"
 
+# Candidate sections that may put a duty on a kommune: this project's own reader, run on the graph just made. Every row
+# is unreviewed and the build holds it there.
+echo "== duty candidates (this project's reader, on the graph)"
+"$PYTHON" -m ogl_ontology.duties "$WORK/corpus_graph.json" --out "$WORK/duties" > "$WORK/duties.log"
+wc -l "$WORK/duties/kommune_duty_sections.jsonl"
+
 # No time of fetching goes into the build: the same packs and the same code then give the same build id and the same
 # files, byte for byte, so a night when Lovdata changed nothing publishes nothing new. When the law data is from is
 # read from the packs themselves.
@@ -61,6 +67,7 @@ rm -rf "$WORK/builds" "$WORK/served" dist
 "$PYTHON" -m ogl_publish build --corpus-graph "$WORK/corpus_graph.json" \
   --laws "$PACKS/gjeldende-lover.tar.bz2" --forskrifter "$PACKS/gjeldende-sentrale-forskrifter.tar.bz2" \
   --forms "$FORMS/oppgaveregisteret_forms.jsonl" --form-links "$WORK/form-links/service_law_links_asserted.jsonl" \
+  --duties "$WORK/duties/kommune_duty_sections.jsonl" \
   --out "$WORK/builds" --publish
 build=$("$PYTHON" -c "import json; print(json.load(open('$WORK/builds/current.json'))['build_id'])")
 

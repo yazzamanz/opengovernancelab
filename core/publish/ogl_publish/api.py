@@ -431,17 +431,77 @@ SCREENING_LIMITS = ("What the counts do not see: circulars, court decisions and 
                     "without knowing that.")
 COUNTED = {"link_class": "asserted", "review_status": None,
            "meaning": "counts of links the sources themselves state; no link is made by this project and no row is a proposal"}
-SCREENING_BY = ("regulations_under", "referring_documents", "references_from_others", "acts_in_notes", "forms")
+SCREENING_BY = ("regulations_under", "referring_documents", "references_from_others", "acts_in_notes", "forms", "duty_candidates")
 
 
-def _screening(request: Request) -> tuple[str, bool]:
+DUTIES_ARE = ("A candidate is a section of a law where a program found a kommune or fylkeskommune as the subject right beside a verb of duty "
+              "(\"Kommunen skal …\"). The program reads the words and nothing else. It does not know what the duty is about, or whether the "
+              "sentence is an exception or a condition. No row is reviewed, and no lawyer has judged a section: this is a draft for a person "
+              "to go through, not an overview of the duties of the kommuner.")
+DUTIES_MEASURED = ("Measured once, on a drawn sample read by two AI sessions: of 80 marked sections, 70 and 71 put a duty on a kommune (between "
+                   "about 8 and 9 in 10; the range of the estimate is 78 to 94 per cent). Of 60 drawn sections that name a kommune and are not "
+                   "marked, 5 and 6 put a duty on one all the same, so the list lacks sections: a law may say \"the owner of the school\" or "
+                   "\"the child welfare service\", and the program does not know that this is a kommune. A section that only gives a person "
+                   "a right is not found. Regulations are not read.")
+SUGGESTED = {"link_class": "suggested", "review_status": "unreviewed", "method": "subject_beside_duty_verb, version 1",
+             "meaning": "found by this project's program from the words of the law; a candidate for a person to judge, never a statement of what the law requires"}
+DUTY_ROW = ('SELECT c.*, s.number AS section_number, s.title AS section_title, s.ordinal, d.title AS document_title, d.short_title AS document_short_title '
+            'FROM "duty_candidate" AS c JOIN "section" AS s ON s.id = c.section_id JOIN "document" AS d ON d.id = c.document_id')
+
+
+def _has_duties(request: Request) -> None:
+    if not request.rows("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'duty_candidate'"):
+        raise ApiError(404, "this build has no duty candidates")
+
+
+def _duty(row: dict[str, Any]) -> dict[str, Any]:
+    return dict(row, statements=json.loads(row["statements"]) if isinstance(row["statements"], str) else row["statements"],
+                also_states_a_right=bool(row["also_states_a_right"]), every_statement_followed_by_not=bool(row["every_statement_followed_by_not"]))
+
+
+def duties(request: Request) -> Answer:
+    """The laws that have a candidate, most candidates first (value case 9, a draft)."""
+    _has_duties(request)
+    start = _offset(request)
+    rows = request.rows('SELECT c.document_id, d.title, d.short_title, d.sections, COUNT(*) AS candidates, '
+                        "SUM(c.levels != 'fylkeskommune') AS naming_a_kommune, SUM(c.levels != 'kommune') AS naming_a_fylkeskommune "
+                        'FROM "duty_candidate" AS c JOIN "document" AS d ON d.id = c.document_id GROUP BY c.document_id '
+                        "ORDER BY candidates DESC, c.document_id LIMIT ? OFFSET ?", (request.limit + 1, start))
+    more = len(rows) > request.limit
+    total = request.rows('SELECT COUNT(*) AS candidates, COUNT(DISTINCT document_id) AS laws FROM "duty_candidate"')[0]
+    return Answer(rows[: request.limit], ("duty_candidate", "document"), statements=SUGGESTED, caveats=(DUTIES_ARE, DUTIES_MEASURED, CURRENT_LAW_ONLY),
+                  page={"limit": request.limit, "next_after": str(start + request.limit) if more else None, **total})
+
+
+def document_duties(request: Request) -> Answer:
+    """The candidates of one law, in the order of the law."""
+    _has_duties(request)
+    request.one("document", request.path_args["id"])
+    start = _offset(request)
+    rows = request.rows(DUTY_ROW + " WHERE c.document_id = ? ORDER BY s.ordinal LIMIT ? OFFSET ?", (request.path_args["id"], request.limit + 1, start))
+    more = len(rows) > request.limit
+    return Answer([_duty(r) for r in rows[: request.limit]], ("duty_candidate", "section"), statements=SUGGESTED, caveats=(DUTIES_ARE, DUTIES_MEASURED),
+                  page={"limit": request.limit, "next_after": str(start + request.limit) if more else None})
+
+
+def section_duties(request: Request) -> Answer:
+    """Whether a section is a candidate: one row or none."""
+    _has_duties(request)
+    request.one("section", request.path_args["id"])
+    rows = request.rows(DUTY_ROW + " WHERE c.section_id = ?", (request.path_args["id"],))
+    return Answer([_duty(r) for r in rows], ("duty_candidate", "section"), statements=SUGGESTED, caveats=(DUTIES_ARE, DUTIES_MEASURED))
+
+
+def _screening(request: Request) -> tuple[str, bool, bool]:
     if not request.rows("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'document_indicator'"):
         raise ApiError(404, "this build has no counts for screening")
     with_forms = bool(request.rows("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'form_link'"))
+    with_duties = bool(request.rows("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'duty_candidate'"))
+    known = [b for b in SCREENING_BY if (with_forms or b != "forms") and (with_duties or b != "duty_candidates")]
     by = request.get("by") or "regulations_under"
-    if by not in SCREENING_BY or (by == "forms" and not with_forms):
-        raise ApiError(400, "by must be one of " + ", ".join(b for b in SCREENING_BY if with_forms or b != "forms"))
-    return by, with_forms
+    if by not in known:
+        raise ApiError(400, "by must be one of " + ", ".join(known))
+    return by, with_forms, with_duties
 
 
 def _offset(request: Request) -> int:
@@ -453,7 +513,7 @@ def _offset(request: Request) -> int:
 
 def screening(request: Request) -> Answer:
     """Documents by one count, largest first (value case 11). The order is the count asked for and nothing else."""
-    by, with_forms = _screening(request)
+    by, with_forms, with_duties = _screening(request)
     sql, args = ('SELECT i.*, d.title, d.short_title FROM "document_indicator" AS i JOIN "document" AS d ON d.id = i.document_id WHERE i."' + by + '" > 0', [])
     if kind := request.get("kind"):
         if kind not in ("law", "forskrift"):
@@ -463,20 +523,20 @@ def screening(request: Request) -> Answer:
     rows = request.rows(f'{sql} ORDER BY i."{by}" DESC, i.document_id LIMIT ? OFFSET ?', [*args, request.limit + 1, start])
     more = len(rows) > request.limit
     return Answer(rows[: request.limit], ("document_indicator", "document"), statements=COUNTED,
-                  caveats=(SCREENING_IS, SCREENING_LIMITS, CURRENT_LAW_ONLY) + ((FORMS_LICENCE,) if with_forms else ()),
+                  caveats=(SCREENING_IS, SCREENING_LIMITS, CURRENT_LAW_ONLY) + ((FORMS_LICENCE,) if with_forms else ()) + ((DUTIES_ARE,) if with_duties else ()),
                   page={"limit": request.limit, "next_after": str(start + request.limit) if more else None, "by": by})
 
 
 def document_screening(request: Request) -> Answer:
     """The sections of one document that have a count, by one count, largest first."""
-    by, with_forms = _screening(request)
+    by, with_forms, with_duties = _screening(request)
     request.one("document", request.path_args["id"])
     start = _offset(request)
     rows = request.rows('SELECT i.*, s.number, s.title FROM "section_indicator" AS i JOIN "section" AS s ON s.id = i.section_id '
                         f'WHERE i.document_id = ? ORDER BY i."{by}" DESC, s.ordinal LIMIT ? OFFSET ?', (request.path_args["id"], request.limit + 1, start))
     more = len(rows) > request.limit
     return Answer(rows[: request.limit], ("section_indicator", "section"), statements=COUNTED,
-                  caveats=(SCREENING_IS, SCREENING_LIMITS) + ((FORMS_LICENCE,) if with_forms else ()),
+                  caveats=(SCREENING_IS, SCREENING_LIMITS) + ((FORMS_LICENCE,) if with_forms else ()) + ((DUTIES_ARE,) if with_duties else ()),
                   page={"limit": request.limit, "next_after": str(start + request.limit) if more else None, "by": by})
 
 
@@ -540,6 +600,15 @@ NORWEGIAN: dict[str, str] = {
                   "den ene er en merking QA selv var usikker på. Fire skrivemåter som den versjonen leste som «nevner», er rettet etterpå (oppføringer "
                   "skrevet uten mellomrom, oppføringsnummer med punktum, rettsakter listet i parentes etter en beskrivelse, og «samt tilhørende»); "
                   "den endringen er ikke målt."),
+    DUTIES_ARE: ("En kandidat er en paragraf i en lov der et program har funnet en kommune eller fylkeskommune som subjekt rett ved et pliktverb "
+                 "(«Kommunen skal …»). Programmet leser ordene og ikke noe annet. Det vet ikke hva plikten gjelder, eller om setningen er et unntak "
+                 "eller et vilkår. Ingen rad er vurdert, og ingen jurist har sett på en eneste paragraf: dette er et utkast en person må gå gjennom, "
+                 "ikke en oversikt over kommunenes plikter."),
+    DUTIES_MEASURED: ("Målt én gang, på et trukket utvalg lest av to KI-økter: av 80 merkede paragrafer la 70 og 71 en plikt på en kommune (mellom "
+                      "omtrent 8 og 9 av 10; usikkerheten i anslaget er 78 til 94 prosent). Av 60 trukne paragrafer som nevner en kommune og ikke "
+                      "er merket, la 5 og 6 likevel en plikt på en, så listen mangler paragrafer: en lov kan si «skoleeieren» eller "
+                      "«barneverntjenesten», og programmet vet ikke at det er en kommune. En paragraf som bare gir en person en rettighet, blir "
+                      "ikke funnet. Forskrifter er ikke lest."),
     SCREENING_IS: ("Dette er tellinger av lenker som allerede er i dataene: hva som viser til en bestemmelse fra andre dokumenter, forskriftene som "
                    "oppgir den som hjemmel, lovene noten under den nevner som endringer, og rapporteringsskjemaene som oppgir den. Det finnes "
                    "ingen poengsum og ingen rangering ut over tallet du har valgt, og ingenting her er et forslag. Et høyt tall sier at mye henger "
@@ -584,6 +653,10 @@ ROUTES: tuple[Route, ...] = (
     Route("/v1/forms/{id}", "One form with the legal bases it states", form, (), ("form", "form_link")),
     Route("/v1/documents/{id}/forms", "The forms that state a document, or a section of it, as legal basis", document_forms, PAGING, ("form_link", "form")),
     Route("/v1/sections/{id}/forms", "The forms that state a section as legal basis", section_forms, PAGING, ("form_link", "form")),
+    Route("/v1/duties", "Laws with sections that may put a duty on a kommune: unreviewed candidates (value case 9, a draft)", duties, PAGING,
+          ("duty_candidate",)),
+    Route("/v1/documents/{id}/duties", "The duty candidates of one law, in the order of the law", document_duties, PAGING, ("duty_candidate",)),
+    Route("/v1/sections/{id}/duties", "Whether a section is a duty candidate: one row or none", section_duties, (), ("duty_candidate",)),
     Route("/v1/screening", "Documents by a count of what hangs on them, for a person to screen (value case 11)", screening,
           (Param("by", "the count to order by: " + ", ".join(SCREENING_BY) + "; regulations_under when not given"), Param("kind", "law or forskrift"), *PAGING),
           ("document_indicator",)),

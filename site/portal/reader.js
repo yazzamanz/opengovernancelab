@@ -227,7 +227,20 @@ async function staticApi(path, params) {
     return envelope({ ...form, legal_basis: (await formLinks()).filter(l => l.form_id === form.id) }, "form");
   }
   // Counts for screening. The order is the count asked for, largest first, then the id: the same as the API's.
-  const BY = ["regulations_under", "referring_documents", "references_from_others", "acts_in_notes", "forms"];
+  const BY = ["regulations_under", "referring_documents", "references_from_others", "acts_in_notes", "forms", "duty_candidates"];
+  // Duty candidates: one file holds every row, in the order of each law.
+  const duties = () => file("duties.json").catch(() => { throw new Error("Dette bygget har ingen pliktkandidater"); });
+  if (parts[0] === "duties") {
+    const rows = await duties(), laws = new Map();
+    for (const r of rows) {
+      const law = laws.get(r.document_id) || { document_id: r.document_id, title: r.document_title, short_title: r.document_short_title,
+        sections: (docs.rows[docs.byId.get(r.document_id)] || [])[5], candidates: 0, naming_a_kommune: 0, naming_a_fylkeskommune: 0 };
+      law.candidates += 1; if (r.levels !== "fylkeskommune") law.naming_a_kommune += 1; if (r.levels !== "kommune") law.naming_a_fylkeskommune += 1;
+      laws.set(r.document_id, law);
+    }
+    const [page, cursor] = paged([...laws.values()].sort((x, y) => y.candidates - x.candidates || (x.document_id < y.document_id ? -1 : 1)), params);
+    return envelope(page, "duties", { ...cursor, candidates: rows.length, laws: laws.size });
+  }
   const byOf = () => { const by = params.by || "regulations_under"; if (!BY.includes(by)) throw new Error("by må være en av " + BY.join(", ")); return by; };
   if (parts[0] === "screening") {
     const by = byOf();
@@ -247,6 +260,7 @@ async function staticApi(path, params) {
   if (parts[0] === "sections") {
     const [doc, section] = await documentOfSection(parts[1]);
     if (parts[2] === "forms") { const [rows, page] = paged((await formLinks()).filter(l => l.to_id === section.id), params); return envelope(rows, "forms", page); }
+    if (parts[2] === "duties") return envelope((await duties()).filter(r => r.section_id === section.id), "document_duties");
     if (parts[2] === "changes") {
       const kept = (doc.section_changes || {})[section.id] || { notes: [], rows: [] };  // each note is in the file once; put its words back on every row
       return envelope(kept.rows.map(r => ({ ...r, note: kept.notes[r.note] })), "section_changes");
@@ -273,6 +287,7 @@ async function staticApi(path, params) {
       return envelope(rows, "forms", { ...page, links: on.length, forms: new Set(on.map(l => l.form_id)).size });
     }
     if (parts[2] === "changes") return envelope(doc.last_change || [], "document_changes");
+    if (parts[2] === "duties") { const [rows, page] = paged((await duties()).filter(r => r.document_id === doc.document.id), params); return envelope(rows, "document_duties", page); }
     if (parts[2] === "screening") {
       const by = byOf();
       if (!doc.section_indicators) throw new Error("Dette bygget har ingen tellinger");

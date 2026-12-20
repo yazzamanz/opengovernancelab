@@ -11,7 +11,7 @@ import pytest
 
 from ogl_publish.api import FORMS_LICENCE, ROUTES, Api, openapi
 from ogl_publish.build import Build, BuildFailed, Input, publish
-from ogl_publish.steps import changes, euacts, forms, lawgraph, screening
+from ogl_publish.steps import changes, duties, euacts, forms, lawgraph, screening
 from ogl_publish.store import load, open_readonly
 from ogl_publish.tables import Column, Table, TableError, write_table
 
@@ -114,22 +114,33 @@ FORM_LINKS = [
 ]
 
 
+duties.FEWEST_CANDIDATES = 1   # the bound is for the laws whole; the tests' law has two sections
+DUTY = {"id": "kommune_duty:2001-01-01-1:paragraf-2", "section": S2, "law": LAW, "chapter_title": "Kapittel 1. Prøving", "levels": ["kommune", "fylkeskommune"],
+        "statements": [{"sentence": "Kommunen og fylkeskommunen skal sørge for prøving.", "words": "Kommunen og fylkeskommunen skal", "paragraph": 1,
+                        "followed_by_not": False, "order": "subject_first"}],
+        "also_states_a_right": True, "every_statement_followed_by_not": False, "method": "subject_beside_duty_verb", "method_version": 1,
+        "review_status": "unreviewed", "type": "kommune_duty_section"}
+
+
 def make_build(tmp_path: Path, graph: dict | None = None, **stated) -> Build:
     tmp_path.mkdir(parents=True, exist_ok=True)
     path = tmp_path / "graph.json"
     path.write_text(json.dumps(graph or small_graph()), "utf-8")
     lovdata = {**dict(source="lovdata", licence="NLOD-2.0", licence_verified=True, attribution="Lovdata, NLOD 2.0"), **stated}
     (tmp_path / "forms.jsonl").write_text("".join(json.dumps(f) + "\n" for f in FORMS), "utf-8")
+    (tmp_path / "duties.jsonl").write_text(json.dumps(DUTY) + "\n", "utf-8")
     (tmp_path / "form_links.jsonl").write_text("".join(json.dumps(link) + "\n" for link in FORM_LINKS), "utf-8")
     brreg = dict(source="brreg-oppgaveregisteret", licence="NLOD-2.0 (not confirmed by the publisher)", licence_verified=False, attribution="Brønnøysundregistrene")
     build = Build([Input(name="law_graph", path=str(path), **lovdata),
                    Input(name="laws_pack", path=str(pack(tmp_path / "laws.tar.bz2", {"nl/nl-20010101-001.xml": LAW_FILE})), **lovdata),
                    Input(name="regulations_pack", path=str(pack(tmp_path / "regs.tar.bz2", {"sf/sf-20020202-0002.xml": REG_FILE})), **lovdata),
-                   Input(name="forms", path=str(tmp_path / "forms.jsonl"), **brreg), Input(name="form_links", path=str(tmp_path / "form_links.jsonl"), **brreg)])
+                   Input(name="forms", path=str(tmp_path / "forms.jsonl"), **brreg), Input(name="form_links", path=str(tmp_path / "form_links.jsonl"), **brreg),
+                   Input(name="kommune_duties", path=str(tmp_path / "duties.jsonl"), **lovdata)])
     lawgraph.run(build, {})
     euacts.run(build, {})
     changes.run(build, {})
     forms.run(build, {})
+    duties.run(build, {})
     screening.run(build, {})
     return build
 
@@ -236,7 +247,7 @@ def test_every_route_answers_with_the_envelope(api: Api):
                     assert entry["source"] == "brreg-oppgaveregisteret" and entry["licence_verified"] is False and "not confirmed" in entry["licence"]
                 else:
                     assert entry["source"] == "lovdata" and entry["licence"] == "NLOD-2.0" and entry["licence_verified"] is True
-                    assert entry["input"] in ("law_graph", "laws_pack", "regulations_pack")
+                    assert entry["input"] in ("law_graph", "laws_pack", "regulations_pack", "kommune_duties")   # the last: our reading of Lovdata's words
                 assert len(entry["sha256"]) == 64
     assert [e["input"] for e in get(api, f"/v1/sections/{S1}")["provenance"]] == ["law_graph"]
     assert [e["input"] for e in get(api, f"/v1/documents/{LAW}/eu-acts")["provenance"]] == ["laws_pack", "regulations_pack"]
@@ -795,6 +806,45 @@ def test_the_feed_of_last_changes_is_made_from_the_build_alone(tmp_path: Path):
     assert json.loads((tmp_path / "three" / "data" / "build.json").read_text("utf-8"))["feeds"] == []
     assert feed._act("lov/2025-12-19-112") == "lov 19.12.2025 nr. 112" and feed._act("forskrift/2026-10-01-1998") == "forskrift 01.10.2026 nr. 1998"
     assert "/feed/*" in (tmp_path / "one" / "_headers").read_text("utf-8")
+
+
+def test_a_duty_candidate_is_shown_as_an_unreviewed_candidate_with_what_was_measured(api: Api):
+    from ogl_publish.api import DUTIES_ARE, DUTIES_MEASURED
+    laws = get(api, "/v1/duties")
+    assert laws["data"] == [{"document_id": LAW, "title": laws["data"][0]["title"], "short_title": laws["data"][0]["short_title"], "sections": 2,
+                             "candidates": 1, "naming_a_kommune": 1, "naming_a_fylkeskommune": 1}]
+    assert laws["page"]["candidates"] == 1 and laws["page"]["laws"] == 1
+    for body in (laws, get(api, f"/v1/documents/{LAW}/duties"), get(api, f"/v1/sections/{S2}/duties")):
+        assert body["statements"]["link_class"] == "suggested" and body["statements"]["review_status"] == "unreviewed"
+        assert DUTIES_ARE in body["caveats"] and DUTIES_MEASURED in body["caveats"]
+        assert "Ingen rad er vurdert" in body["caveats_nb"][0] and "70 og 71" in body["caveats_nb"][1]
+    (row,) = get(api, f"/v1/sections/{S2}/duties")["data"]
+    assert row["review_status"] == "unreviewed" and row["levels"] == "fylkeskommune+kommune" and row["also_states_a_right"] is True
+    assert row["statements"] == [{"sentence": "Kommunen og fylkeskommunen skal sørge for prøving.", "words": "Kommunen og fylkeskommunen skal", "paragraph": 1, "followed_by_not": False}]
+    assert get(api, f"/v1/sections/{S1}/duties")["data"] == []
+    counts = {r["section_id"]: r["duty_candidates"] for r in get(api, f"/v1/documents/{LAW}/screening", "by=duty_candidates")["data"]}
+    assert counts[S2] == 1 and DUTIES_ARE in get(api, "/v1/screening", "by=duty_candidates")["caveats"]
+
+
+@pytest.mark.parametrize("change, check", [
+    ({"review_status": "approved"}, "every candidate is unreviewed"),
+    ({"method_version": 2}, "the version of the reader that was measured"),
+    ({"section": "section:2001-01-01-1:paragraf-99"}, "every candidate is a section of this build"),
+    ({"law": REG}, "every candidate is a section of this build"),
+    ({"statements": []}, "has a sentence that was marked"),
+])
+def test_a_duty_row_that_is_not_an_unreviewed_candidate_from_the_measured_reader_stops_the_build(tmp_path: Path, change: dict, check: str):
+    path = tmp_path / "graph.json"
+    path.write_text(json.dumps(small_graph()), "utf-8")
+    (tmp_path / "duties.jsonl").write_text(json.dumps({**DUTY, **change}) + "\n", "utf-8")
+    lovdata = dict(source="lovdata", licence="NLOD-2.0", licence_verified=True, attribution="Lovdata, NLOD 2.0")
+    build = Build([Input(name="law_graph", path=str(path), **lovdata), Input(name="kommune_duties", path=str(tmp_path / "duties.jsonl"), **lovdata)])
+    lawgraph.run(build, {})
+    duties.run(build, {})
+    failed = [c["check"] for c in build.checks if not c["passed"]]
+    assert any(check in name for name in failed), failed
+    with pytest.raises(BuildFailed):
+        build.write(tmp_path / "builds")
 
 
 def test_the_licence_mark_cannot_be_lifted_by_the_build(tmp_path: Path):

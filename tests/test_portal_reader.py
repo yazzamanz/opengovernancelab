@@ -79,6 +79,8 @@ REQUESTS: list[tuple[str, dict]] = [
     ("/forms", {"limit": 200}),
     (f"/forms/{FORM}", {}),
     ("/forms-not-in-packs", {"limit": 200}),
+    ("/duties", {"limit": 200}), (f"/documents/{LAW}/duties", {"limit": 200}), (f"/sections/{S2}/duties", {}),
+    ("/screening", {"by": "duty_candidates", "limit": 200}),
     ("/screening", {"limit": 200}), ("/screening", {"by": "forms", "limit": 200}), ("/screening", {"by": "references_from_others", "kind": "law", "limit": 200}),
     (f"/documents/{LAW}/screening", {"by": "forms", "limit": 200}), (f"/documents/{LAW}/screening", {"limit": 200}),
     (f"/sections/{S1}/changes", {}),
@@ -103,6 +105,12 @@ def test_the_reader_gives_what_the_api_gives(both):
         assert answer["ok"], (route, answer)
         mine, theirs = answer["body"], from_api(api, route, params)
         assert mine["build"] == theirs["build"] and mine["caveats_nb"], route
+        if route.endswith("duties"):   # candidates: the rows, and that each answer says they are unreviewed and what was measured
+            assert mine["data"] == theirs["data"] and mine["data"], route
+            assert (mine["caveats"], mine["caveats_nb"], mine["provenance"], mine["statements"]) == (theirs["caveats"], theirs["caveats_nb"], theirs["provenance"], theirs["statements"]), route
+            if route == "/duties":
+                assert (mine["page"]["candidates"], mine["page"]["laws"]) == (theirs["page"]["candidates"], theirs["page"]["laws"])
+            continue
         if "screening" in route:   # counts: the rows in the same order, what the answer says of itself, and its sources
             assert mine["data"] == theirs["data"] and mine["data"], (route, params)
             assert (mine["caveats"], mine["caveats_nb"], mine["provenance"], mine["statements"], mine["page"]["by"]) == \

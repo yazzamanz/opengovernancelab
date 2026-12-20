@@ -18,7 +18,7 @@ from typing import Any
 from ..build import Build
 from ..tables import Column, Table
 
-COUNTS = ("referring_documents", "regulations_under", "acts_in_notes", "forms")
+COUNTS = ("referring_documents", "regulations_under", "acts_in_notes", "forms", "duty_candidates")
 
 SECTION_INDICATOR = Table(
     name="section_indicator", sources=("law_graph", "laws_pack"),
@@ -32,6 +32,8 @@ SECTION_INDICATOR = Table(
         Column("acts_in_notes", "integer", nullable=False,
                description="acts the note under the section names as having changed it; 0 for every section of a regulation, whose notes are not read"),
         Column("forms", "integer", description="reporting forms that state the section as legal basis; empty when the build has no forms"),
+        Column("duty_candidates", "integer",
+               description="1 when the section is an unreviewed candidate for a duty on a kommune (duty_candidate); empty when the build has none"),
     ))
 
 DOCUMENT_INDICATOR = Table(
@@ -45,6 +47,7 @@ DOCUMENT_INDICATOR = Table(
         Column("acts_in_notes", "integer", nullable=False, description="distinct acts named in the notes under its sections; 0 for a regulation"),
         Column("sections_with_a_note", "integer", nullable=False),
         Column("forms", "integer", description="reporting forms that state the document or a section of it as legal basis; empty when the build has no forms"),
+        Column("duty_candidates", "integer", description="its sections that are unreviewed candidates for a duty on a kommune; empty when the build has none"),
         Column("sections_with_a_count", "integer", nullable=False, description="its rows in section_indicator"),
     ))
 
@@ -86,9 +89,17 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
             if link["in_build"] and link["to_document_id"]:
                 forms[link["to_document_id"]].add(link["form_id"])
 
+    with_duties = "duty_candidate" in build.tables
+    duties: dict[str, int] = defaultdict(int)
+    if with_duties:
+        for candidate in build.rows("duty_candidate"):
+            duties[candidate["section_id"]] += 1
+            duties[candidate["document_id"]] += 1
+
     def counts(key: str) -> dict[str, Any]:
         return {"references_from_others": references[key], "referring_documents": len(referring[key]), "regulations_under": len(regulations[key]),
-                "acts_in_notes": len(acts[key]), "forms": len(forms[key]) if with_forms else None}
+                "acts_in_notes": len(acts[key]), "forms": len(forms[key]) if with_forms else None,
+                "duty_candidates": duties[key] if with_duties else None}
 
     section_rows = []
     for section, document in section_document.items():
@@ -102,7 +113,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
                       "sections_with_a_note": len(noted[key]), "sections_with_a_count": per_document[key]}
                      for key, document in documents.items()]
 
-    sources = SECTION_INDICATOR.sources + (("forms", "form_links") if with_forms else ())
+    sources = SECTION_INDICATOR.sources + (("forms", "form_links") if with_forms else ()) + (("kommune_duties",) if with_duties else ())
     build.add(replace(SECTION_INDICATOR, sources=sources), section_rows)
     build.add(replace(DOCUMENT_INDICATOR, sources=sources), document_rows)
 
@@ -121,6 +132,9 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     build.check_none("screening: every row of a section is a section of its document", [r["section_id"] for r in section_rows if r["section_id"] not in section_document])
     build.check("screening: the forms count is there exactly when the build has forms",
                 all((r["forms"] is not None) == with_forms for r in section_rows + document_rows), f"forms in the build: {with_forms}")
+    build.check("screening: the duty candidates counted are the rows of duty_candidate",
+                not with_duties or sum(r["duty_candidates"] for r in document_rows) == len(build.rows("duty_candidate")) == sum(r["duty_candidates"] for r in section_rows),
+                f"duty candidates in the build: {with_duties}")
     build.notes["screening"] = {
         "sections_with_a_count": len(section_rows), "documents": len(document_rows),
         "sections_with_a_regulation_under": sum(1 for r in section_rows if r["regulations_under"]),

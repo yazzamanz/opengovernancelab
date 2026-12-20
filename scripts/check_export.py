@@ -56,6 +56,10 @@ def main(argv: list[str]) -> int:
         most = db.execute('SELECT document_id FROM "document_indicator" ORDER BY sections_with_a_count DESC, document_id LIMIT 1').fetchone()[0]
         requests += [("/screening", {"limit": 200}), ("/screening", {"by": "acts_in_notes", "kind": "law", "limit": 200}),
                      ("/screening", {"by": "referring_documents", "limit": 200, "after": "200"}), (f"/documents/{most}/screening", {"by": "referring_documents", "limit": 200})]
+    if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'duty_candidate'").fetchone():
+        law, a_section = db.execute('SELECT document_id, MIN(section_id) FROM "duty_candidate" GROUP BY document_id ORDER BY COUNT(*) DESC, document_id LIMIT 1').fetchone()
+        requests += [("/duties", {"limit": 200}), (f"/documents/{law}/duties", {"limit": 200}), (f"/sections/{a_section}/duties", {}),
+                     ("/screening", {"by": "duty_candidates", "limit": 200})]
     with tempfile.TemporaryDirectory() as scratch:
         wanted = Path(scratch) / "requests.json"
         wanted.write_text(json.dumps(requests), "utf-8")
@@ -94,7 +98,7 @@ def main(argv: list[str]) -> int:
             if "referred-by" in route:
                 if mine["page"]["total_by_type"] != theirs["page"]["total_by_type"]:
                     wrong.append(f"{route}: totals per type differ")
-            elif "forms" in route or route == "/changes" or "screening" in route:
+            elif "forms" in route or route == "/changes" or "screening" in route or route.endswith("duties"):
                 # the folder's reader pages by position and the API by key, so the cursors are not compared
                 if mine["data"] != theirs["data"] or mine.get("caveats_nb") != theirs.get("caveats_nb") or mine.get("provenance") != theirs.get("provenance"):
                     wrong.append(f"{route}: the rows, the caveats or the provenance differ")
