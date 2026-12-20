@@ -315,6 +315,46 @@ def section_eu_acts(request: Request) -> Answer:
     return Answer(rows, ("eu_act_mention",), statements=EU_STATEMENTS, caveats=(EU_MENTION, EU_RELATION, EU_MEASURED))
 
 
+CHANGES_ARE = ("A change is what Lovdata's pack says of one: the note under a part of a law that names the acts that have changed it, and the "
+               "header's word on which act changed a document last. The notes of regulations are not read. What a change said is not here: "
+               "the packs hold the law as it stands, not as it stood. Nothing after the date of the packs is here.")
+CHANGES_REACH = ("What hangs on a changed document is counted from the links in the data: its sections that name the act, and what refers to "
+                 "the document from other documents. It says what is connected to it, not what the change meant for any of that.")
+
+
+def section_changes(request: Request) -> Answer:
+    """The acts named in the notes under one section, newest first (value case 4)."""
+    request.one("section", request.path_args["id"])
+    rows = request.rows(
+        'SELECT c.id, c.act_id, c.act_href, c.act_date, c.role, c.note, d.title AS act_title, d.short_title AS act_short_title '
+        'FROM "section_change" AS c LEFT JOIN "document" AS d ON d.id = c.act_id WHERE c.section_id = ? '
+        "ORDER BY COALESCE(c.act_date, '') DESC, c.id", (request.path_args["id"],))
+    return Answer(rows, ("section_change",), statements=ASSERTED, caveats=(CHANGES_ARE, CURRENT_LAW_ONLY))
+
+
+def changes(request: Request) -> Answer:
+    """Documents by when their last change took effect, newest first, with what hangs on each (value case 7, first step)."""
+    after = request.get("after")
+    if after is not None and not after.isdigit():
+        raise ApiError(400, "after must be the page.next_after of the answer before")
+    start = int(after or 0)
+    rows = request.rows(
+        'SELECT c.document_id, c.act_id, c.act_href, c.from_date, c.in_force, c.sections_naming_the_act, d.kind, d.title, d.short_title, '
+        'd.sections, d.referred_by_others, a.title AS act_title FROM "document_change" AS c JOIN "document" AS d ON d.id = c.document_id '
+        'LEFT JOIN "document" AS a ON a.id = c.act_id WHERE c.in_force IS NOT NULL ORDER BY c.in_force DESC, c.document_id, c.ordinal LIMIT ? OFFSET ?',
+        (request.limit + 1, start))
+    more = len(rows) > request.limit
+    return Answer(rows[: request.limit], ("document_change", "document"), statements=ASSERTED, caveats=(CHANGES_ARE, CHANGES_REACH, CURRENT_LAW_ONLY),
+                  page={"limit": request.limit, "next_after": str(start + request.limit) if more else None})
+
+
+def document_changes(request: Request) -> Answer:
+    request.one("document", request.path_args["id"])
+    rows = request.rows('SELECT document_id, ordinal, act_id, act_href, from_date, in_force, sections_naming_the_act FROM "document_change" '
+                        "WHERE document_id = ? ORDER BY ordinal", (request.path_args["id"],))
+    return Answer(rows, ("document_change",), statements=ASSERTED, caveats=(CHANGES_ARE,))
+
+
 def eu_act(request: Request) -> Answer:
     """The documents that link one EU act."""
     act = request.path_args["act"]
@@ -375,6 +415,11 @@ NORWEGIAN: dict[str, str] = {
                   "den ene er en merking QA selv var usikker på. Fire skrivemåter som den versjonen leste som «nevner», er rettet etterpå (oppføringer "
                   "skrevet uten mellomrom, oppføringsnummer med punktum, rettsakter listet i parentes etter en beskrivelse, og «samt tilhørende»); "
                   "den endringen er ikke målt."),
+    CHANGES_ARE: ("En endring er det Lovdatas filer sier om den: noten under en del av en lov, som nevner lovene som har endret den, og dokumenthodets "
+                  "opplysning om hvilken lov eller forskrift som endret dokumentet sist. Notene i forskrifter er ikke lest. Hva en endring gikk ut på, "
+                  "står ikke her: filene har loven slik den er nå, ikke slik den var. Ingenting etter datoen for filene er med."),
+    CHANGES_REACH: ("Det som henger på et endret dokument, er talt fra lenkene i dataene: paragrafene som nevner endringsloven, og det som viser til "
+                    "dokumentet fra andre dokumenter. Tallet sier hva som er knyttet til dokumentet, ikke hva endringen betydde for noe av det."),
     SEARCH_WORDS: ("Ordsøk: et ord finnes slik det er skrevet, eller etter begynnelsen med * til slutt. Søket vet ikke at to ord betyr det samme. "
                    "Et treff er en post med ord fra kilden, aldri et skrevet svar."),
     SEARCH_SIGN: ("Tegnet § søkes det ikke etter, og et tall finnes hvor som helst i teksten. "
@@ -393,6 +438,10 @@ ROUTES: tuple[Route, ...] = (
     Route("/v1/sections/{id}", "One section with its text, its document and the headings above it", section, (), ("section",)),
     Route("/v1/sections/{id}/referred-by", "What refers to a section (value case 1)", section_referred_by,
           (Param("type", "one of " + ", ".join(REFERENCE_TYPES)), *PAGING), ("reference",)),
+    Route("/v1/changes", "Documents by when their last change took effect, newest first (value case 7, first step)", changes, PAGING,
+          ("document_change", "document")),
+    Route("/v1/documents/{id}/changes", "The act a document's header names as the one that changed it last", document_changes, (), ("document_change",)),
+    Route("/v1/sections/{id}/changes", "The acts named in the notes under a section, newest first (value case 4)", section_changes, (), ("section_change",)),
     Route("/v1/sections/{id}/eu-acts", "The EU acts linked from inside a section, one row per act", section_eu_acts, (), ("eu_act_mention",)),
     Route("/v1/sections/{id}/refers-to", "What a section refers to", section_refers_to,
           (Param("type", "one of " + ", ".join(REFERENCE_TYPES)), *PAGING), ("reference",)),

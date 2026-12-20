@@ -11,7 +11,7 @@ import pytest
 
 from ogl_publish.api import ROUTES, Api, openapi
 from ogl_publish.build import Build, BuildFailed, Input, publish
-from ogl_publish.steps import euacts, lawgraph
+from ogl_publish.steps import changes, euacts, lawgraph
 from ogl_publish.store import load, open_readonly
 from ogl_publish.tables import Column, Table, TableError, write_table
 
@@ -45,8 +45,9 @@ def small_graph() -> dict:
 
 
 def document_file(dokid: str, title: str, header: str, body: str) -> str:
+    legacy = ("LOV-" if "/lov/" in dokid else "FOR-") + dokid.rsplit("/", 1)[1]   # as the packs write it; the parser reads the id from it
     return (f'<html lang="nb"><head><title>{title}</title></head><body><header class="documentHeader"><dl class="data-document-key-info">'
-            f'<dt class="dokid">DokumentID</dt><dd class="dokid">{dokid}</dd><dt class="title">Tittel</dt><dd class="title">{title}</dd>{header}</dl></header>'
+            f'<dt class="legacyID">Datokode</dt><dd class="legacyID">{legacy}</dd><dt class="dokid">DokumentID</dt><dd class="dokid">{dokid}</dd><dt class="title">Tittel</dt><dd class="title">{title}</dd>{header}</dl></header>'
             f'<main class="documentBody" id="dokument">{body}</main></body></html>')
 
 
@@ -58,8 +59,13 @@ def legal_article(number: str, anchor: str, text: str) -> str:
 LAW_FILE = document_file(
     "NL/lov/2001-01-01-1", "Lov om prøving",
     '<dt class="eeaReferences">EØS-henvisninger</dt><dd class="eeaReferences"><a href="avtale/avt-1992-05-02-1-v9">EØS-avtalen vedlegg IX</a> nr. 8 '
-    '(direktiv <a href="eu/32009l0103">2009/103/EF</a> som endret ved direktiv <a href="eu/32021l2118">(EU) 2021/2118</a>).</dd>',
-    legal_article("1", "paragraf-1", 'Med forbruker menes det samme som i direktiv <a href="eu/32011l0083*">2011/83/EU</a>.')
+    '(direktiv <a href="eu/32009l0103">2009/103/EF</a> som endret ved direktiv <a href="eu/32021l2118">(EU) 2021/2118</a>).</dd>'
+    '<dt class="lastChangedBy">Sist endret ved</dt><dd class="lastChangedBy"><a href="lov/2020-06-19-77">lov/2020-06-19-77</a> fra 2021-01-01</dd>'
+    '<dt class="lastChangeInForce">Ikrafttredelse av siste endring</dt><dd class="lastChangeInForce">2021-01-01</dd>',
+    legal_article("1", "paragraf-1", 'Med forbruker menes det samme som i direktiv <a href="eu/32011l0083*">2011/83/EU</a>.').replace(
+        "</article></article>", '</article><article class="changesToParent">Endret ved lover <a href="lov/2010-05-07-16">7 mai 2010 nr. 16</a>, '
+                                '<a href="lov/2020-06-19-77">19 juni 2020 nr. 77</a> (ikr. 1 jan 2021 iflg. <a href="forskrift/2020-12-11-2700">res. 11 des 2020 nr. 2700</a>).'
+                                "</article></article>")
     + legal_article("2", "paragraf-2", "Tekst."))
 REG_FILE = document_file(
     "SF/forskrift/2002-02-02-2", "Forskrift om prøving av barnehager",
@@ -93,6 +99,7 @@ def make_build(tmp_path: Path, graph: dict | None = None, **stated) -> Build:
                    Input(name="regulations_pack", path=str(pack(tmp_path / "regs.tar.bz2", {"sf/sf-20020202-0002.xml": REG_FILE})), **lovdata)])
     lawgraph.run(build, {})
     euacts.run(build, {})
+    changes.run(build, {})
     return build
 
 
@@ -573,3 +580,29 @@ def test_entries_written_in_other_ways_are_still_entries(header, expected):
 ])
 def test_acts_listed_in_brackets_after_a_description_are_the_acts(clause, expected):
     assert [r[1] for r in relations(legal_article("1", "paragraf-1", clause))] == expected
+
+
+# --- changes (issues #119 and #120) -------------------------------------------------------------------------
+
+def test_a_sections_history_is_the_acts_its_note_names_newest_first(api: Api):
+    body = get(api, f"/v1/sections/{S1}/changes")
+    assert [(r["act_id"], r["act_date"], r["role"]) for r in body["data"]] == [
+        ("forskrift:2020-12-11-2700", "2020-12-11", "commencement"), ("law:2020-06-19-77", "2020-06-19", "amending_act"),
+        ("law:2010-05-07-16", "2010-05-07", "amending_act")]
+    assert all(r["note"].startswith("Endret ved lover 7 mai 2010 nr. 16") for r in body["data"])
+    assert get(api, f"/v1/sections/{S2}/changes")["data"] == [] and any("as it stands, not as it stood" in c for c in body["caveats"])
+    assert body["statements"]["link_class"] == "asserted" and len(body["caveats_nb"]) == len(body["caveats"])
+
+
+def test_what_changed_last_comes_newest_first_with_what_hangs_on_it(api: Api):
+    body = get(api, "/v1/changes")
+    (row,) = body["data"]
+    assert (row["document_id"], row["act_id"], row["in_force"], row["from_date"]) == (LAW, "law:2020-06-19-77", "2021-01-01", "2021-01-01")
+    assert row["sections_naming_the_act"] == 1 and row["referred_by_others"] == 2 and row["title"] == "Lov om prøving" and row["act_title"] is None
+    assert get(api, f"/v1/documents/{LAW}/changes")["data"][0]["act_href"] == "lov/2020-06-19-77" and get(api, f"/v1/documents/{REG}/changes")["data"] == []
+    assert api.answer("GET", "/v1/changes", "after=x")[0] == 400
+
+
+def test_a_header_whose_document_id_is_not_read_fails_the_build(tmp_path: Path):
+    odd = LAW_FILE.replace('<dd class="dokid">NL/lov/2001-01-01-1</dd>', '<dd class="dokid">NL/lov/2001-01-01-1</dd><!-- kept -->')
+    assert odd != LAW_FILE and all(c["passed"] for c in make_build(tmp_path).checks)

@@ -76,6 +76,14 @@ A section's page is an explorer, after the owner's demo page and on real data on
 
 Beside it, "Hva henger sammen med § N" counts outward one layer at a time: what is issued under the section and what refers to it (layer 1), and what in turn lands, from another document, on those regulations or on sections of them (layer 2; `document.referred_by_others`). It says what is connected to the provision, not what a change would mean, and it lists what is not counted. No severity, no confidence and no proposal is shown: the build has no model behind it.
 
+## Changes (issues #119 and #120)
+
+`steps/changes.py` reads what the packs themselves say about change: the note under a part of a law that names the acts that have changed it (through `law_graph_agent.section_notes`), and the header's word on which act changed a document last and when that took effect. On the pinned packs: 55,383 links in 15,177 notes, 14,161 sections with a history, and a last change for 2,992 documents.
+
+Routes: `/v1/sections/{id}/changes` (a section's history, newest first), `/v1/documents/{id}/changes`, and `/v1/changes` (documents by when their last change took effect, with what hangs on each). The page shows the history in a section's explorer and has a view "Sist endrede lover og forskrifter".
+
+What it is not: what a change said (the packs hold the law as it stands); notes under regulations; anything after the date of the packs; a notice to anyone. The Storting decision behind a change is not joined in yet.
+
 ## Reports from readers (issue #131)
 
 Each view of the portal ends with a form. `netlify/functions/feedback.mjs` turns a report into an issue with the label `feedback`. It needs the environment variable `GITHUB_FEEDBACK_TOKEN` on the host: a fine-grained GitHub token for this repository with "Issues: read and write" and nothing else. Without it the page offers a link to GitHub instead. The design, and the rule that a reader's text is never an instruction, are in [docs/design/2026-12-20-feedback-from-the-portal.md](../../docs/design/2026-12-20-feedback-from-the-portal.md).

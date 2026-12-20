@@ -290,11 +290,19 @@ const NOW = [
     text: "Søk etter ord i alle paragrafer eller i titler, og gå rett til paragrafen.",
     go: ["search/section/" + encodeURIComponent("rett til plass i barnehage"), "Se eksempel: rett til plass i barnehage"],
     limits: "Søket finner ord, ikke mening, og skriver ingen svar. Et treff er alltid tekst fra kilden." },
+  { over: "Paragrafens historikk", title: "Hva har endret en paragraf?",
+    text: "Se hvilke lover som har endret en paragraf, nyeste først, slik Lovdata oppgir det i noten under paragrafen.",
+    go: ["section/" + encodeURIComponent("section:2005-06-17-64:kapittel-4-paragraf-6"), "Se eksempel: barnehageloven § 16"],
+    limits: "Gjelder lover, ikke forskrifter. Hva hver endring gikk ut på, og stortingsvedtaket bak, er ikke med." },
+  { over: "Verdieksempel 5 · første steg", title: "Hva er endret sist?",
+    text: "Se hvilke lover og forskrifter som sist ble endret, og hvor mye som viser til hver av dem.",
+    go: ["changes", "Se listen over sist endrede dokumenter"],
+    limits: "Bygger på filene fra Lovdata og følger ikke med før et nytt bygg er lagt ut. Ingen varsles ennå." },
 ];
 const LATER = [
   { title: "Skjemaer og lovhjemler", text: "Hvilke rapporteringsskjemaer hviler på en paragraf, og hvilke viser til en lov som ikke lenger gjelder.", issue: 117, over: "Verdieksempel 5" },
-  { title: "Paragrafens historikk", text: "Hvilke lover har endret en paragraf, og hvilket stortingsvedtak som sto bak.", issue: 119 },
-  { title: "Varsel når en lov endres", text: "Si fra til dem som eier et skjema eller en tjeneste når lovgrunnlaget endres.", issue: 120, over: "Verdieksempel 5" },
+  { title: "Stortingsvedtaket bak en endring", text: "Koble hver endring av en paragraf til vedtaket og saken i Stortinget.", issue: 119 },
+  { title: "Varsel når en lov endres", text: "Si fra til dem som eier et skjema eller en tjeneste når lovgrunnlaget endres. Listen over sist endrede dokumenter er første steg.", issue: 120, over: "Verdieksempel 5" },
   { title: "Fra høring til vedtak", text: "Følg en lov fra høring og proposisjon til vedtak og votering, på én side.", issue: 121 },
   { title: "Kommunenes plikter i lov", text: "Et utkast til oversikt over hva lovene pålegger kommunene. Ingen slik samlet oversikt finnes i dag.", issue: 122 },
   { title: "Kostnad og brukere per bestemmelse", text: "Hvor mange som bruker tjenestene under en bestemmelse, og hva de koster.", issue: 18, over: "Verdieksempel 1" },
@@ -424,7 +432,7 @@ const short = (text, n) => { const t = String(text || ""); return t.length > n ?
 const KINDS_OF_LINK = {
   hjemmel: { label: "Gitt med hjemmel her", line: "solid", cls: "g-hjemmel" },
   henviser: { label: "Viser hit", line: "dashed", cls: "g-henviser" },
-  endrer: { label: "Endrer eller opphever", line: "dotted", cls: "g-endrer" },
+  endrer: { label: "Har endret paragrafen", line: "dotted", cls: "g-endrer" },
   ut: { label: "Paragrafen viser til", line: "dashed", cls: "g-ut" },
   eu: { label: "EU-rettsakter i paragrafen", line: "solid", cls: "g-eu" },
   over: { label: "Står i", line: "solid", cls: "g-over" },
@@ -470,8 +478,8 @@ function focusGraph(centre, groups) {
 }
 
 async function section(id) {
-  const [body, incoming, outgoing, acts] = await Promise.all([api("/sections/" + enc(id)), all("/sections/" + enc(id) + "/referred-by"), all("/sections/" + enc(id) + "/refers-to"),
-                                                              api("/sections/" + enc(id) + "/eu-acts")]);
+  const [body, incoming, outgoing, acts, history] = await Promise.all([api("/sections/" + enc(id)), all("/sections/" + enc(id) + "/referred-by"), all("/sections/" + enc(id) + "/refers-to"),
+                                                              api("/sections/" + enc(id) + "/eu-acts"), api("/sections/" + enc(id) + "/changes")]);
   const s = body.data, d = s.document;
   const name = sectionName(s.number), law = docName(d.title, d.short_title);
   const title = (s.number.startsWith("art-") ? "Artikkel " + s.number.slice(4) : "§ " + s.number) + (s.title && !s.title.startsWith("§") ? " " + s.title : "");
@@ -481,7 +489,11 @@ async function section(id) {
   const unique = nodes => { const seen = new Set(); return nodes.filter(n => !seen.has(n.hash) && seen.add(n.hash)); };
   const hjemmel = unique(incoming.data.filter(r => r.type === "HJEMLER").map(fromNode));
   const henviser = unique(incoming.data.filter(r => r.type === "HENVISER_TIL").map(fromNode));
-  const endrer = unique(incoming.data.filter(r => r.type === "ENDRER" || r.type === "OPPHEVER").map(fromNode));
+  // What has changed the section: the acts Lovdata's note under it names, newest first. An act that is itself in the
+  // data is a link; most amending acts are not, since the packs hold the laws in force and not the acts that changed them.
+  const actName = r => r.act_title ? docName(r.act_title, r.act_short_title) : actWords(r.act_href);
+  const endrer = unique(history.data.filter(r => r.role !== "commencement").map(r => ({ label: actName(r), sub: r.act_title && r.act_date ? day(r.act_date) : null,
+    hash: r.act_title ? "document/" + enc(r.act_id) : "act:" + r.act_href, real: Boolean(r.act_title) }))).map(n => n.real ? n : { ...n, hash: null });
   const ut = unique(outgoing.data.map(r => r.to_id
     ? { label: r.to_kind === "section" ? sectionName(r.to_section_number) : docName(r.to_document_title, r.to_document_short_title),
         sub: r.to_kind === "section" ? docName(r.to_document_title, r.to_document_short_title) : (KIND[r.to_kind] || ""), hash: r.to_kind === "section" ? "section/" + enc(r.to_id) : "document/" + enc(r.to_document_id), row: r }
@@ -523,7 +535,13 @@ async function section(id) {
       impact),
     el("details", { class: "lawtext", open: s.text && s.text.length < 1200 ? "" : null }, el("summary", {}, "Paragrafens tekst"),
       s.text ? el("div", { class: "text" }, s.text) : el("p", { class: "soft" }, "Ingen tekst i datagrunnlaget for denne paragrafen.")),
-    list("hjemmel", hjemmel, "Ingen i datagrunnlaget."), list("henviser", henviser, "Ingen i datagrunnlaget."), endrer.length ? list("endrer", endrer, "") : null,
+    list("hjemmel", hjemmel, "Ingen i datagrunnlaget."), list("henviser", henviser, "Ingen i datagrunnlaget."),
+    el("section", { class: "group", id: "liste-endrer", tabindex: "-1", "aria-label": "Paragrafens historikk" },
+      el("h3", {}, "Paragrafens historikk (" + number(endrer.length) + ")"),
+      endrer.length ? [el("p", { class: "soft" }, "Lover og forskrifter som noten under paragrafen nevner, nyeste først. Hva hver endring gikk ut på, står ikke i dataene."),
+        el("ul", { class: "list" }, endrer.map(n => el("li", {}, n.hash ? link(n.hash, n.label) : n.label, n.sub ? el("span", { class: "tag", style: "margin-left:8px" }, n.sub) : null))),
+        el("details", {}, el("summary", {}, "Noten slik Lovdata skriver den"), el("p", { class: "soft" }, history.data[0].note))]
+        : el("p", { class: "soft" }, d.kind === "law" ? "Paragrafen har ingen note om endringer i datagrunnlaget." : "Notene i forskrifter er ikke lest, så historikken til paragrafer i forskrifter er ikke med.")),
     list("ut", ut, "Ingen som er plassert på et dokument i datagrunnlaget."),
     notPlaced.length ? el("p", { class: "soft" }, number(notPlaced.length) + " henvisninger fra paragrafen er ikke plassert på et dokument i datagrunnlaget, for eksempel til avtaler og dokumenter utenfor de to datasettene.") : null,
     eu.length ? list("eu", eu, "") : null,
@@ -555,6 +573,7 @@ async function documentView(id) {
   }
   acts.page.next_after = null;
   const d = body.data;
+  const lastChange = (await api("/documents/" + enc(id) + "/changes").catch(() => ({ data: [] }))).data;
   visit(short(docName(d.title, d.short_title), 30));
   const sectionList = el("ul", { class: "list" });
   const addSections = b => sectionList.append(...b.data.map(s => el("li", {}, link("section/" + enc(s.id), (s.number.startsWith("art-") ? "Art. " + s.number.slice(4) : "§ " + s.number) + (s.title && !s.title.startsWith("§") ? " " + s.title : "")),
@@ -570,6 +589,8 @@ async function documentView(id) {
     el("p", {}, el("span", { class: "tag strong" }, KIND[d.kind] || d.kind), d.lov_id ? el("span", { class: "tag" }, d.lov_id) : null),
     el("h1", { class: "small" }, d.title), d.short_title ? el("p", { class: "soft" }, d.short_title) : null,
     d.eli ? el("p", { class: "soft" }, "Kjennemerke (ELI): ", d.eli) : null,
+    lastChange.length ? el("p", {}, el("span", { class: "tag draft" }, "Sist endret"), " ", lastChange[0].in_force ? "Siste endring trådte i kraft " + day(lastChange[0].in_force) + ", ved " : "Ved ",
+      lastChange.map((c, i) => [i ? ", " : "", actWords(c.act_href)]), ". ", lastChange[0].sections_naming_the_act ? number(lastChange[0].sections_naming_the_act) + " paragrafer nevner den i sin note." : "") : null,
     el("h3", {}, "Paragrafer (" + d.sections + ")"), d.sections ? sectionHolder : el("p", { class: "soft" }, "Dokumentet har ingen paragrafer i datagrunnlaget."),
     acts.data.length ? [el("h3", {}, "EU-rettsakter dokumentet lenker til (" + acts.data.length + (acts.page.next_after ? "+" : "") + ")"),
       carried.length ? [el("p", {}, el("span", { class: "tag strong" }, "Dokumentet sier selv at det gjennomfører"), " (EØS-henvisning i hodet, eller «gjelder som forskrift/lov»)"), el("ul", {}, carried.map(actItem))] : null,
@@ -601,6 +622,33 @@ async function euAct(act) {
   foot(body);
 }
 
+// "lov/2020-06-19-91" as it is cited: "lov 19.6.2020 nr. 91".
+function actWords(href) {
+  const m = /^(lov|forskrift)\/(\d{4})-(\d{2})-(\d{2})(?:-(\d+))?/.exec(href || "");
+  return m ? m[1] + " " + Number(m[4]) + "." + Number(m[3]) + "." + m[2] + (m[5] ? " nr. " + Number(m[5]) : "") : String(href || "");
+}
+function changeItem(r) {
+  return el("li", {}, el("span", { class: "tag" }, day(r.in_force)), el("span", { class: "tag" }, KIND[r.kind] || r.kind), link("document/" + enc(r.document_id), docName(r.title, r.short_title)),
+    el("div", { class: "soft" }, "Endret ved " + actWords(r.act_href) + ". ",
+      r.sections_naming_the_act ? number(r.sections_naming_the_act) + (r.sections_naming_the_act === 1 ? " paragraf nevner" : " paragrafer nevner") + " endringen i sin note. " : "",
+      r.referred_by_others ? number(r.referred_by_others) + " henvisninger og hjemler fra andre dokumenter lander på dokumentet eller paragrafer i det." : "Ingen andre dokumenter viser til det i datagrunnlaget."));
+}
+async function changesView() {
+  const list = el("ul", { class: "list" }), wrap = el("div", {}, list);
+  const load = async (after, button) => {
+    const body = await api("/changes", { limit: 50, after });
+    list.append(...body.data.map(changeItem));
+    if (button) button.remove();
+    const next = more(body, load); if (next) wrap.append(next);
+    return body;
+  };
+  const body = await load(null, null);
+  visit("Sist endret");
+  show(trailBar(), el("p", { class: "overline" }, "Verdieksempel 5 · første steg mot varsling"), el("h1", { class: "small" }, "Sist endrede lover og forskrifter"),
+    el("p", { class: "lead" }, "Dokumentene er ordnet etter når siste endring trådte i kraft, nyeste først, med det som henger på hvert av dem. Listen bygger på det Lovdatas filer selv sier om endringer."),
+    wrap, caveats(body));
+  foot(body);
+}
 const ANCHORS = ["bruk", "om-dataene"];   // places on the front page that the menu links to
 function route() {
   const [name, ...rest] = location.hash.replace(/^#/, "").split("/");
@@ -609,7 +657,7 @@ function route() {
   if (ANCHORS.includes(name)) { home().then(() => { const target = document.getElementById(name); if (target) target.scrollIntoView(); }).catch(fail); return; }
   show(el("p", { class: "soft" }, "Henter …"));
   const go = name === "search" ? search(args[0], args.slice(1).join("/")) : name === "section" ? section(args.join("/")) : name === "document" ? documentView(args.join("/"))
-    : name === "eu-act" ? euAct(args.join("/")) : home();
+    : name === "eu-act" ? euAct(args.join("/")) : name === "changes" ? changesView() : home();
   go.then(() => { if (name) view.focus({ preventScroll: true }); }).catch(fail);  // after a change of view, the keyboard and a screen reader start at its top
   window.scrollTo(0, 0);
 }

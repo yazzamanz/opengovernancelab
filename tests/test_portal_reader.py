@@ -74,6 +74,9 @@ REQUESTS: list[tuple[str, dict]] = [
     (f"/documents/{REG}/eu-acts", {"limit": 200}),
     (f"/sections/{S1}", {}),
     (f"/sections/{S1}/referred-by", {"limit": 200}),
+    (f"/sections/{S1}/changes", {}),
+    (f"/documents/{LAW}/changes", {}),
+    ("/changes", {"limit": 200}),
     (f"/sections/{S1}/eu-acts", {}),
     (f"/sections/{R1}/eu-acts", {}),
     (f"/sections/{S2}/referred-by", {"limit": 200, "type": "HJEMLER"}),
@@ -100,7 +103,10 @@ def test_the_reader_gives_what_the_api_gives(both):
             if "chapters" in theirs["data"]:
                 assert [c["id"] for c in mine["data"]["chapters"]] == [c["id"] for c in theirs["data"]["chapters"]]
             continue
-        if route.endswith(("referred-by", "refers-to")):
+        if route.endswith("changes"):
+            assert mine["data"] == theirs["data"] and mine["data"], route
+            assert mine["caveats"] == theirs["caveats"] and mine["provenance"] == theirs["provenance"] and mine["statements"] == theirs["statements"], route
+        elif route.endswith(("referred-by", "refers-to")):
             keys = ("type", "from_document_id", "from_section_id", "from_section_number", "to_id", "to_kind", "to_document_id", "to_section_number",
                     "from_document_title", "to_document_title", "evidence")
             row = lambda r: tuple(r.get(k) for k in keys)  # noqa: E731

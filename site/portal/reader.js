@@ -35,7 +35,7 @@ async function documents() {
 }
 async function envelope(data, kind, page, extraCaveats) {
   const build = await file("build.json");
-  return { data, build: build.build, provenance: build.provenance[kind === "eu_acts" ? "eu_acts" : "law_graph"],
+  return { data, build: build.build, provenance: build.provenance[kind] || build.provenance.law_graph,
            statements: build.statements[kind] || { link_class: null, review_status: null },
            caveats: [...(extraCaveats || []).map(c => c[0]), ...(build.caveats[kind] || [])],
            caveats_nb: [...(extraCaveats || []).map(c => c[1]), ...(build.caveats_nb[kind] || [])], ...(page ? { page } : {}) };
@@ -217,11 +217,16 @@ async function staticApi(path, params) {
     const build = await file("build.json");
     return envelope({ build_id: build.build.id, tables: build.tables, notes: build.notes }, "section");
   }
+  if (parts[0] === "changes") {  // documents by when their last change took effect, newest first
+    const [rows, page] = paged(await file("changes.json"), params);
+    return envelope(rows, "changes", page);
+  }
   if (parts[0] === "search") {
     return (params.in || "section") === "section" ? searchSections(params.q || "", Number(params.limit || 50)) : searchTitles(params.q || "", Number(params.limit || 50));
   }
   if (parts[0] === "sections") {
     const [doc, section] = await documentOfSection(parts[1]);
+    if (parts[2] === "changes") return envelope((doc.section_changes || {})[section.id] || [], "section_changes");
     if (parts[2] === "eu-acts") return envelope(((doc.section_eu_acts || {})[section.id] || []).map(a => ({ act: a[0], mentions: a[1], carries_out: a[2], names: a[3] })), "eu_acts");
     if (parts[2] === "referred-by") return staticReferences(doc, doc.referred_by.filter(r => r[4] === section.id), true, params);
     if (parts[2] === "refers-to") return staticReferences(doc, doc.refers_to.filter(r => r[1] === section.id), false, params);
@@ -238,6 +243,7 @@ async function staticApi(path, params) {
     }
     const doc = await documentFile(parts[1]);
     if (!parts[2]) return envelope(doc.document, "section");
+    if (parts[2] === "changes") return envelope(doc.last_change || [], "document_changes");
     if (parts[2] === "sections") { const [rows, page] = paged(doc.sections.map(s => ({ ...s, text: undefined, document_id: doc.document.id })), params); return envelope(rows, "section", page); }
     if (parts[2] === "referred-by") return staticReferences(doc, doc.referred_by, true, params);
     if (parts[2] === "eu-acts") {
