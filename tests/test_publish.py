@@ -11,7 +11,7 @@ import pytest
 
 from ogl_publish.api import FORMS_LICENCE, ROUTES, Api, openapi
 from ogl_publish.build import Build, BuildFailed, Input, publish
-from ogl_publish.steps import changes, duties, euacts, forms, lawcases, lawgraph, origin, screening, servicecosts
+from ogl_publish.steps import changes, duties, euacts, forms, lawcases, lawgraph, origin, screening, servicecosts, services
 from ogl_publish.store import load, open_readonly
 from ogl_publish.tables import Column, Table, TableError, write_table
 
@@ -146,6 +146,31 @@ ORIGINS = [
                    ("besl_o", 15, None, "2000-2001", "Besl.O.nr.15 (2000–2001)")], [("besl_o", 15, "2000-2001", "beso-200001-015")],
                   title="Lov om prøving", handling_text="Odels- og lagtingsvedtak hhv. 24. og 30. november 2000. Fremmet av en som ikke er et departement", proposed_by="en som ikke er et departement"),
 ]
+services.FEWEST_TYPES = services.FEWEST_SERVICES = 1   # the bounds are for the list and the catalogue whole
+TYPE, TYPE_GONE = "service_type:proving", "service_type:gammel-proving"
+
+
+def type_record(key: str, label: str, bases: list[tuple[str, str, str | None]], **more) -> dict:
+    """A record as ``python -m ogl_ontology.services`` writes it: a service type and the sections the editor read it from."""
+    return {"id": key, "type": "service_type", "label_nb": label, "level": "kommune", "recipients_nb": "Barn fra ett år", "kostra_functions": ["201"],
+            "service_area": "service_area:proving", "rationale": "Section 2 gives the right.", "open_point": None, "drafted": "2026-12-19", "proposed_by": "builder session (AI)",
+            "legal_basis": [{"role": role, "ref": ref, "law": LAW, "section": section, "section_number": ref.rsplit(" ", 1)[-1], "status": "in_force"} for role, ref, section in bases],
+            "link_class": "curated", "method": "editor_reading_of_the_law", "review_status": "unreviewed", "reviewed_by": None, **more}
+
+
+SERVICE_TYPES = [
+    type_record(TYPE, "Prøving for barn", [("right", "LOV-2001-01-01-1 § 2", S2), ("duty", "LOV-2001-01-01-1 § 1", S1)]),
+    # written against an older law: the section it names is not in this build under that number
+    type_record(TYPE_GONE, "Eldre prøving", [("duty", "LOV-2001-01-01-1 § 9", "section:2001-01-01-1:paragraf-9")], service_area=None),
+]
+CATALOGUE = [
+    {"id": FORM, "type": "public_service", "title": {"nb": "Melding om prøving", "en": "Notice of testing"}, "legal_link_count": 3, "catalogue_page": "https://data.norge.no/nb/services/1",
+     "competent_authority": [{"id": "974760673", "id_scheme": "no-orgnr", "name": {"nb": "Registerenheten i Brønnøysund"}}],
+     "contact_points": [{"email": ["en.person@etat.example"]}], "provenance": {"retrieved_at": "2026-12-20T19:00:00Z", "query_sha256": "e" * 64}},
+    {"id": "service:altinn:prove", "type": "public_service", "title": {"nn": "Søknad om prøving"}, "legal_link_count": 0, "catalogue_page": "https://data.norge.no/nb/services/2",
+     "competent_authority": [{"id": "971526920", "id_scheme": "no-orgnr", "name": {"nb": "Prøvingsetaten"}}], "contact_points": [], "provenance": {"retrieved_at": "2026-12-20T19:00:00Z"}},
+]
+FDK = dict(source="fdk", licence="CC0-1.0 (as the dataset's page states it; not marked verified in the contract)", licence_verified=False, attribution="Kilde: Felles datakatalog")
 servicecosts.FEWEST_KOMMUNER = 1   # the bound is for the country whole
 AREA, AREA_FYLKE = "service_area:proving", "service_area:vidare"
 
@@ -221,6 +246,8 @@ def make_build(tmp_path: Path, graph: dict | None = None, **stated) -> Build:
     (tmp_path / "law_cases.jsonl").write_text("".join(json.dumps(c) + "\n" for c in LAW_CASES), "utf-8")
     (tmp_path / "area_links.jsonl").write_text("".join(json.dumps(c) + "\n" for c in AREA_LINKS), "utf-8")
     (tmp_path / "kommune_costs.jsonl").write_text("".join(json.dumps(c) + "\n" for c in KOMMUNE_COSTS), "utf-8")
+    (tmp_path / "service_types.jsonl").write_text("".join(json.dumps(c) + "\n" for c in SERVICE_TYPES), "utf-8")
+    (tmp_path / "catalogue.jsonl").write_text("".join(json.dumps(c) + "\n" for c in CATALOGUE), "utf-8")
     brreg = dict(source="brreg-oppgaveregisteret", licence="NLOD-2.0 (not confirmed by the publisher)", licence_verified=False, attribution="Brønnøysundregistrene")
     build = Build([Input(name="law_graph", path=str(path), **lovdata),
                    Input(name="laws_pack", path=str(pack(tmp_path / "laws.tar.bz2", {"nl/nl-20010101-001.xml": LAW_FILE})), **lovdata),
@@ -233,7 +260,10 @@ def make_build(tmp_path: Path, graph: dict | None = None, **stated) -> Build:
                          sha256_covers=lawcases.COVERS),
                    Input(name="service_area_links", path=str(tmp_path / "area_links.jsonl"), **lovdata),
                    Input(name="kommune_service_costs", path=str(tmp_path / "kommune_costs.jsonl"), **SSB, content_sha256=servicecosts.records_sha256(tmp_path / "kommune_costs.jsonl"),
-                         sha256_covers=servicecosts.COVERS)])
+                         sha256_covers=servicecosts.COVERS),
+                   Input(name="service_types", path=str(tmp_path / "service_types.jsonl"), **lovdata),
+                   Input(name="catalogue_services", path=str(tmp_path / "catalogue.jsonl"), **FDK, content_sha256=services.records_sha256(tmp_path / "catalogue.jsonl"),
+                         sha256_covers=services.COVERS)])
     lawgraph.run(build, {})
     euacts.run(build, {})
     changes.run(build, {})
@@ -241,6 +271,7 @@ def make_build(tmp_path: Path, graph: dict | None = None, **stated) -> Build:
     origin.run(build, {})
     lawcases.run(build, {})
     servicecosts.run(build, {})
+    services.run(build, {})
     duties.run(build, {})
     screening.run(build, {})
     return build
@@ -336,7 +367,7 @@ def test_the_database_file_is_named_by_the_build_and_cannot_be_written(tmp_path:
 def test_every_route_answers_with_the_envelope(api: Api):
     queries = {"/v1/lookup": f"document={LAW}&number=1", "/v1/search": "q=prøving"}
     for route in ROUTES:
-        path = route.path.replace("{id}", S1 if "/sections/" in route.path else FORM if route.path == "/v1/forms/{id}" else DECISION if "law-decisions" in route.path else AREA if "service-areas" in route.path else LAW).replace("{act}", "32009l0103")
+        path = route.path.replace("{id}", S1 if "/sections/" in route.path else FORM if route.path == "/v1/forms/{id}" else DECISION if "law-decisions" in route.path else AREA if "service-areas" in route.path else TYPE if "service-types" in route.path else LAW).replace("{act}", "32009l0103")
         body = get(api, path, queries.get(route.path, ""))
         assert set(body) >= {"data", "build", "provenance", "statements", "caveats"}, route.path
         assert body["build"]["id"] == api.manifest["build_id"]
@@ -346,6 +377,8 @@ def test_every_route_answers_with_the_envelope(api: Api):
             for entry in body["provenance"]:
                 if entry["input"] in ("forms", "form_links"):   # the register: its licence is not confirmed, and every answer says so
                     assert entry["source"] == "brreg-oppgaveregisteret" and entry["licence_verified"] is False and "not confirmed" in entry["licence"]
+                elif entry["input"] == "catalogue_services":   # Felles datakatalog: the contract does not mark its licence as verified
+                    assert entry["source"] == "fdk" and entry["licence_verified"] is False and "CC0" in entry["licence"]
                 elif entry["input"] == "kommune_service_costs":   # SSB: the contract does not mark its licence as verified, and every answer built on it says so
                     assert entry["source"] == "ssb-kostra" and entry["licence_verified"] is False and "CC-BY-4.0" in entry["licence"]
                 elif entry["input"] == "storting_law_cases":   # Stortinget's data service states NLOD in its terms
@@ -354,7 +387,7 @@ def test_every_route_answers_with_the_envelope(api: Api):
                     assert entry["source"] == "lovdata-lovtidend" and entry["licence_verified"] is False and "not stated" in entry["licence"]
                 else:
                     assert entry["source"] == "lovdata" and entry["licence"] == "NLOD-2.0" and entry["licence_verified"] is True
-                    assert entry["input"] in ("law_graph", "laws_pack", "regulations_pack", "kommune_duties", "service_area_links")   # the last two: our own reading of, and links on, Lovdata's words
+                    assert entry["input"] in ("law_graph", "laws_pack", "regulations_pack", "kommune_duties", "service_area_links", "service_types")   # the last three: our own reading of, and links on, Lovdata's words
                 assert len(entry["sha256"]) == 64
     assert [e["input"] for e in get(api, f"/v1/sections/{S1}")["provenance"]] == ["law_graph"]
     assert [e["input"] for e in get(api, f"/v1/documents/{LAW}/eu-acts")["provenance"]] == ["laws_pack", "regulations_pack"]
@@ -469,7 +502,7 @@ def test_the_build_id_covers_what_the_build_says_about_its_inputs(tmp_path: Path
     not_verified = make_build(tmp_path / "b", licence_verified=False).write(root)
     other_date = make_build(tmp_path / "c", retrieved_at="2026-12-19").write(root)
     assert len({verified, not_verified, other_date}) == 3
-    assert all(i["licence_verified"] is False for i in json.loads((not_verified / "build.json").read_text())["inputs"] if i["source"] not in ("stortinget", "ssb-kostra"))   # the tests state Stortinget's licence apart
+    assert all(i["licence_verified"] is False for i in json.loads((not_verified / "build.json").read_text())["inputs"] if i["source"] not in ("stortinget", "ssb-kostra", "fdk"))   # the tests state Stortinget's licence apart
     assert json.loads((other_date / "build.json").read_text())["inputs"][0]["retrieved_at"] == "2026-12-19"
 
 
@@ -665,6 +698,23 @@ def test_the_page_reads_only_the_api_at_its_own_address():
         assert "location.search" not in text and "innerHTML" not in text
 
 
+def test_the_pages_script_is_one_that_a_browser_can_read(tmp_path: Path):
+    """A name declared twice stops the whole page: nothing is shown at all. Node reads the script the way a browser does."""
+    import re
+    import shutil
+    import subprocess
+
+    node = shutil.which("node")
+    if node is None:
+        pytest.skip("node is not installed")
+    page = (Path(__file__).resolve().parents[1] / "site" / "portal" / "index.html").read_text("utf-8")
+    scripts = re.findall(r"<script(?![^>]*src)[^>]*>(.*?)</script>", page, re.DOTALL)
+    assert len(scripts) == 1
+    (tmp_path / "page.js").write_text(scripts[0], "utf-8")
+    done = subprocess.run([node, "--check", str(tmp_path / "page.js")], capture_output=True, text=True)
+    assert done.returncode == 0, done.stderr[-600:]
+
+
 @pytest.mark.parametrize(("clause", "expected"), [
     # legemiddelforskriften § 5-11: two acts in the title of the act carried out
     ('EØS-avtalen vedlegg II kapittel XIII nr. 15zb (forordning <a href="eu/32014r0357">(EU) nr. 357/2014</a> om utfyllende regler til direktiv '
@@ -828,7 +878,66 @@ def test_a_build_without_lovtidend_says_nothing_of_where_acts_came_from(tmp_path
     status, body = without.answer("GET", f"/v1/sections/{S1}/changes", "")
     assert status == 200 and all("origin" not in r for r in body["data"]) and not any("Lovtidend" in c for c in body["caveats"])
     assert [e["input"] for e in body["provenance"]] == ["laws_pack"] and without.answer("GET", f"/v1/documents/{LAW}/origin", "")[0] == 404
-    assert without.answer("GET", "/v1/law-decisions", "")[0] == 404 and without.answer("GET", "/v1/service-areas", "")[0] == 404
+    assert without.answer("GET", "/v1/law-decisions", "")[0] == 404 and without.answer("GET", "/v1/service-areas", "")[0] == 404 and without.answer("GET", "/v1/service-types", "")[0] == 404
+
+
+# --- services of kommuner and the catalogue's services (issue #23) -----------------------------------------------
+
+def test_the_page_does_not_say_that_a_section_gives_what_the_project_only_read_out_of_it():
+    """QA on PR 145: "paragrafene som gir rettigheten og plikten" states the project's reading as what the law does."""
+    page = (Path(__file__).resolve().parents[1] / "site" / "portal" / "index.html").read_text("utf-8")
+    assert "som gir rettigheten" not in page and "lest ut av" in page
+
+
+def test_a_service_type_comes_with_the_sections_it_is_read_from_and_says_it_is_a_draft(api: Api):
+    body = get(api, f"/v1/service-types/{TYPE}")
+    data = body["data"]
+    assert (data["label"], data["level"], data["recipients"], data["kostra_functions"], data["service_area_id"]) == ("Prøving for barn", "kommune", "Barn fra ett år", ["201"], AREA)
+    assert [(b["role"], b["section_id"], b["section_number"], b["in_build"]) for b in data["legal_basis"]] == [("right", S2, "2", True), ("duty", S1, "1", True)]
+    # drafted by an AI session and reviewed by nobody: the row, the answer and the caveat all say so; no reviewer is named anywhere
+    assert (data["link_class"], data["review_status"], data["proposed_by"]) == ("curated", "unreviewed", "builder session (AI)") and "reviewed_by" not in data
+    assert body["statements"]["review_status"] == "unreviewed" and "drafted by an AI session" in body["caveats"][0] and "not complete" in body["caveats"][0]
+    assert [t["id"] for t in get(api, f"/v1/sections/{S2}/service-types")["data"]] == [TYPE] and get(api, f"/v1/sections/{R1}/service-types")["data"] == []
+    assert [t["id"] for t in get(api, "/v1/service-types")["data"]] == [TYPE_GONE, TYPE]
+
+
+def test_a_basis_whose_section_is_not_in_the_build_is_kept_and_not_called_repealed(api: Api):
+    body = get(api, f"/v1/service-types/{TYPE_GONE}")
+    (basis,) = body["data"]["legal_basis"]
+    assert (basis["ref"], basis["section_id"], basis["in_build"], basis["section_number"]) == ("LOV-2001-01-01-1 § 9", None, False, None)
+    assert body["data"]["legal_bases_in_build"] == 0 and "not thereby repealed" in body["caveats"][0]
+    assert "repealed" not in json.dumps(body["data"]) and "opphevet" not in json.dumps(body["data"], ensure_ascii=False)
+
+
+def test_the_catalogues_services_come_as_registered_with_no_legal_basis_made_up_and_no_contact(api: Api):
+    body = get(api, "/v1/catalogue-services")
+    plain, form_too = body["data"]   # in the order of their ids
+    # the one that states a legal basis is a form of this build: its bases are shown there, not here
+    assert (form_too["id"], form_too["title"], form_too["legal_bases_stated"], form_too["form_id"]) == (FORM, "Melding om prøving", 3, FORM)
+    assert (plain["title"], plain["authority_name"], plain["authority_organisation_number"], plain["legal_bases_stated"], plain["form_id"]) == (
+        "Søknad om prøving", "Prøvingsetaten", "971526920", 0, None)
+    assert body["page"]["services"] == 2 and body["page"]["stating_a_legal_basis"] == 1 and body["page"]["bodies"] == 2
+    assert "en.person" not in json.dumps(body) and "contact" not in json.dumps(body["data"])   # contact points are not read
+    assert [r["id"] for r in get(api, "/v1/catalogue-services", "authority=Pr%C3%B8vingsetaten")["data"]] == ["service:altinn:prove"]
+    assert [(e["input"], e["licence_verified"]) for e in body["provenance"]] == [("catalogue_services", False)]
+
+
+@pytest.mark.parametrize(("types", "catalogue", "check"), [
+    ([dict(SERVICE_TYPES[0], review_status="accepted")], CATALOGUE, "curated and unreviewed"),
+    ([dict(SERVICE_TYPES[0], legal_basis=[])], CATALOGUE, "has a legal basis"),
+    ([dict(SERVICE_TYPES[0], legal_basis=[dict(SERVICE_TYPES[0]["legal_basis"][0], role="guess")])], CATALOGUE, "a role the page knows"),
+    ([dict(SERVICE_TYPES[0], legal_basis=[dict(SERVICE_TYPES[0]["legal_basis"][0], law=REG)])], CATALOGUE, "stands in the law it names"),
+    (SERVICE_TYPES, [dict(CATALOGUE[1], legal_link_count=2)], "is a form of this build"),
+])
+def test_a_service_type_or_a_catalogue_service_that_does_not_fit_stops_the_build(tmp_path: Path, types: list, catalogue: list, check: str):
+    build = make_build(tmp_path)
+    build.checks.clear()
+    for name in ("service_type", "service_type_basis", "catalogue_service"):
+        build.tables.pop(name)
+    (tmp_path / "service_types.jsonl").write_text("".join(json.dumps(c) + "\n" for c in types), "utf-8")
+    (tmp_path / "catalogue.jsonl").write_text("".join(json.dumps(c) + "\n" for c in catalogue), "utf-8")
+    services.run(build, {})
+    assert [c["check"] for c in build.checks if not c["passed"] and check in c["check"]], [c for c in build.checks if not c["passed"]]
 
 
 # --- users and cost of a service area (issue #18) ----------------------------------------------------------------

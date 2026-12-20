@@ -1,0 +1,166 @@
+"""Services for citizens, and those of the kommuner, set next to their legal basis (issue #23, value case 5).
+
+Two different things, kept apart:
+
+- **Service types of kommuner and fylkeskommuner** (``service_type``). A list written by this project
+  (``ogl_ontology.services``, ``services/data/service_types.json``): a service a kommune provides, who receives it, and the
+  sections of law the editor read it from, each with its role (the right, the duty, who is responsible). It was drafted
+  by an AI session and **no person who knows the field has gone through it**. Every row is ``curated`` and
+  ``unreviewed``, a hard check holds it there, and the page marks it "Ikke validert". The list is not complete: the
+  input says which laws were gone through and which were not.
+- **Services in Felles datakatalog** (``catalogue_service``). What public bodies themselves have registered at
+  data.norge.no, read by the connector ``public_services``: the name of the service and the body that offers it.
+  Nearly none of them state a legal basis, and this step makes none up. The few that do are reporting forms that
+  the build already has from Oppgaveregisteret itself (``form``), so their bases are not listed a second time.
+
+**A section that is not found is never called repealed.** The list was written against the laws of one day. When a
+later pack does not have a section under the same number, the row says ``in_build: false`` and nothing more.
+
+**No person is named.** The catalogue's contact points and the name of whoever reviewed an entry are not read.
+
+**Licence.** The list of service types is this project's own, on Lovdata's text. For the catalogue the dataset's own
+page states CC0; this project's contract does not mark it verified, so the input has ``licence_verified: false``.
+The owner decided on 20 December 2026 that the source is used and named.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+from collections import Counter
+from collections.abc import Mapping
+from pathlib import Path
+from typing import Any
+
+from ..build import Build
+from ..tables import Column, Table
+
+TYPES, CATALOGUE = "service_types", "catalogue_services"
+INPUTS = (TYPES, CATALOGUE)
+# The catalogue has held about 1,600 services. Far fewer means it was not read whole.
+FEWEST_SERVICES = 500
+FEWEST_TYPES = 20
+COVERS = "the records, in the file's order, without the time and the query of each fetch"
+ROLES = ("right", "duty", "responsibility", "procedure", "may", "purpose")
+
+SERVICE_TYPE = Table(
+    name="service_type", sources=(TYPES,),
+    description="A kind of service a kommune or fylkeskommune provides, as this project has written it down from the law. A draft; not reviewed by anyone.",
+    key=("id",), indexes=(("level", "id"),),
+    columns=(
+        Column("id", nullable=False), Column("label", nullable=False), Column("level", nullable=False, description="kommune, fylkeskommune, or both"),
+        Column("recipients", description="who receives the service, in the project's words"),
+        Column("kostra_functions", "json", nullable=False, description="the KOSTRA functions the project reads the service into; not checked against the KOSTRA guide"),
+        Column("service_area_id", description="the service area with figures the type belongs to, where the project has one"),
+        Column("rationale", description="the project's own reasoning for the legal basis, as written (in English)"),
+        Column("open_point", description="what the project itself is unsure of"),
+        Column("drafted", description="the day the entry was drafted"), Column("proposed_by", description="who drafted it: an AI session"),
+        Column("legal_bases", "integer", nullable=False), Column("legal_bases_in_build", "integer", nullable=False),
+        Column("link_class", nullable=False, description="curated on every row"), Column("review_status", nullable=False, description="unreviewed on every row; a hard check holds it there"),
+    ))
+
+SERVICE_TYPE_BASIS = Table(
+    name="service_type_basis", sources=(TYPES,),
+    description="One section of law a service type is read from, with the role the project gives it. A draft; not reviewed by anyone.",
+    key=("service_type_id", "ordinal"), indexes=(("section_id", "service_type_id"), ("document_id", "service_type_id")),
+    columns=(
+        Column("service_type_id", nullable=False), Column("ordinal", "integer", nullable=False),
+        Column("role", nullable=False, description="right, duty, responsibility, procedure, may or purpose: what the project reads the section as"),
+        Column("ref", nullable=False, description="the provision as the project wrote it"),
+        Column("section_id", description="the section in this build; empty when the build has no section under that number"),
+        Column("document_id", description="the law named"), Column("in_build", "boolean", nullable=False),
+    ))
+
+CATALOGUE_SERVICE = Table(
+    name="catalogue_service", sources=(CATALOGUE,),
+    description="A public service as a public body has registered it in Felles datakatalog (data.norge.no). No legal basis is made up for it.",
+    key=("id",), indexes=(("authority_name", "id"),),
+    columns=(
+        Column("id", nullable=False), Column("title", nullable=False, description="the name in bokmål, or the first name given"),
+        Column("authority_name", description="the body the catalogue names as responsible"), Column("authority_organisation_number"),
+        Column("catalogue_page", description="the service's page at data.norge.no"),
+        Column("legal_bases_stated", "integer", nullable=False, description="how many legal bases the catalogue states for the service; 0 for nearly all"),
+        Column("form_id", description="the same record in this build's table of reporting forms, where there is one"),
+    ))
+
+TABLES = (SERVICE_TYPE, SERVICE_TYPE_BASIS, CATALOGUE_SERVICE)
+
+
+def _lines(path: str | Path) -> list[dict[str, Any]]:
+    return [json.loads(line) for line in Path(path).read_text("utf-8").splitlines() if line.strip()]
+
+
+def records_sha256(path: str | Path) -> str:
+    """A checksum of what the records say, not of when the catalogue was asked."""
+    digest = hashlib.sha256()
+    for record in _lines(path):
+        digest.update(json.dumps({k: v for k, v in record.items() if k != "provenance"}, sort_keys=True, ensure_ascii=False).encode("utf-8") + b"\n")
+    return digest.hexdigest()
+
+
+def _text(value: Any) -> str | None:
+    """A name the catalogue gives in several languages: bokmål first, then nynorsk, then whatever is there."""
+    if isinstance(value, Mapping):
+        return next((value[k] for k in ("nb", "nn", "no", "en") if value.get(k)), None) or next(iter(value.values()), None)
+    return value or None
+
+
+def run(build: Build, options: Mapping[str, Any]) -> None:
+    types, catalogue = _lines(build.input(TYPES).path), _lines(build.input(CATALOGUE).path)
+    sections = {r["id"]: r["document_id"] for r in build.rows("section")}
+    forms = {r["id"] for r in build.rows("form")} if "form" in build.tables else set()
+    areas = {r["service_area_id"] for r in build.rows("service_area_link")} if "service_area_link" in build.tables else set()
+
+    type_rows, basis_rows = [], []
+    for record in types:
+        bases = []
+        for ordinal, basis in enumerate(record["legal_basis"], start=1):
+            found = basis.get("section") if basis.get("section") in sections else None
+            bases.append({"service_type_id": record["id"], "ordinal": ordinal, "role": basis["role"], "ref": basis["ref"], "section_id": found,
+                          "document_id": basis.get("law"), "in_build": found is not None})
+        basis_rows += bases
+        type_rows.append({
+            "id": record["id"], "label": record["label_nb"], "level": record["level"], "recipients": record.get("recipients_nb"),
+            "kostra_functions": list(record.get("kostra_functions") or []),
+            "service_area_id": record.get("service_area") if record.get("service_area") in areas else None,
+            "rationale": record.get("rationale"), "open_point": record.get("open_point"), "drafted": record.get("drafted"), "proposed_by": record.get("proposed_by"),
+            "legal_bases": len(bases), "legal_bases_in_build": sum(1 for b in bases if b["in_build"]),
+            "link_class": record["link_class"], "review_status": record["review_status"],
+        })
+    build.add(SERVICE_TYPE, type_rows)
+    build.add(SERVICE_TYPE_BASIS, basis_rows)
+
+    service_rows = []
+    for record in catalogue:
+        authority = (record.get("competent_authority") or [{}])[0]
+        service_rows.append({
+            "id": record["id"], "title": _text(record.get("title")) or record["id"], "authority_name": _text(authority.get("name")),
+            "authority_organisation_number": authority.get("id") if authority.get("id_scheme") == "no-orgnr" else None,
+            "catalogue_page": record.get("catalogue_page"), "legal_bases_stated": record.get("legal_link_count") or 0,
+            "form_id": record["id"] if record["id"] in forms else None,
+        })
+    build.add(CATALOGUE_SERVICE, service_rows)
+
+    build.check("services: the list of service types was read whole", len(type_rows) >= FEWEST_TYPES, f"{len(type_rows)} service types; at least {FEWEST_TYPES}")
+    build.check_none("services: every service type is curated and unreviewed", [r["id"] for r in type_rows if (r["link_class"], r["review_status"]) != ("curated", "unreviewed")])
+    build.check_none("services: every service type has a legal basis", [r["id"] for r in type_rows if not r["legal_bases"]])
+    build.check_none("services: every legal basis has a role the page knows", [f"{b['service_type_id']} {b['ref']}" for b in basis_rows if b["role"] not in ROLES])
+    build.check_none("services: a legal basis that is in the build stands in the law it names",
+                     [f"{b['service_type_id']} {b['ref']}" for b in basis_rows if b["in_build"] and sections[b["section_id"]] != b["document_id"]])
+    build.check_none("services: no service type is there twice", [k for k, n in Counter(r["id"] for r in type_rows).items() if n > 1])
+    build.check("services: the catalogue was read whole", len(service_rows) >= FEWEST_SERVICES, f"{len(service_rows)} services; at least {FEWEST_SERVICES}")
+    build.check_none("services: no catalogue service is there twice", [k for k, n in Counter(r["id"] for r in service_rows).items() if n > 1])
+    # The catalogue's own legal bases are shown only through the forms the build already has; one that states a basis and is no form would be lost.
+    build.check_none("services: every catalogue service that states a legal basis is a form of this build, when the build has forms",
+                     [r["id"] for r in service_rows if forms and r["legal_bases_stated"] and not r["form_id"]])
+    build.notes["services"] = {
+        "service_types": len(type_rows), "by_level": dict(Counter(r["level"] for r in type_rows)), "reviewed": 0,
+        "legal_bases": len(basis_rows), "legal_bases_not_in_build": sum(1 for b in basis_rows if not b["in_build"]),
+        "sections_with_a_service_type": len({b["section_id"] for b in basis_rows if b["section_id"]}),
+        "laws_with_a_service_type": len({b["document_id"] for b in basis_rows if b["in_build"]}),
+        "by_role": dict(Counter(b["role"] for b in basis_rows)),
+        "catalogue_services": len(service_rows), "catalogue_services_that_state_a_legal_basis": sum(1 for r in service_rows if r["legal_bases_stated"]),
+        "catalogue_bodies": len({r["authority_name"] for r in service_rows if r["authority_name"]}),
+        "what_is_not_here": "a full list of the services of kommuner; review by a person who knows the field; a legal basis for a catalogue service that states none; "
+                            "contact points; who reviewed an entry",
+    }
