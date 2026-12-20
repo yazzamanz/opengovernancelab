@@ -9,9 +9,9 @@ from pathlib import Path
 
 import pytest
 
-from ogl_publish.api import ROUTES, Api, openapi
+from ogl_publish.api import FORMS_LICENCE, ROUTES, Api, openapi
 from ogl_publish.build import Build, BuildFailed, Input, publish
-from ogl_publish.steps import changes, euacts, lawgraph
+from ogl_publish.steps import changes, euacts, forms, lawgraph
 from ogl_publish.store import load, open_readonly
 from ogl_publish.tables import Column, Table, TableError, write_table
 
@@ -89,17 +89,47 @@ def pack(path: Path, files: dict[str, str]) -> Path:
     return path
 
 
+forms.FEWEST_FORMS = 2   # the bound is for the register whole; the tests' register has two forms
+FORM, FORM2 = "service:brreg:101", "service:brreg:102"
+WHEN = {"provenance": {"retrieved_at": "2026-12-19T17:50:07Z"}}
+FORMS = [
+    {"id": FORM, "form_number": "BR-1080", "title": "Melding om prøving", "owner": {"id": "974760673", "name": "REGISTERENHETEN I BRØNNØYSUND"},
+     "purpose": "Holde oversikt over prøving.", "target_group": {"units_stated": 11923}, "web_addresses": ["https://www.brreg.no/skjema"],
+     "uri": "https://data.brreg.no/oppgaveregisteret/api/skjema/101", **WHEN},
+    {"id": FORM2, "form_number": "RF-1", "title": "Oppgave over barnehager", "owner": {"id": "974761076", "name": "SKATTEETATEN"}, "purpose": None,
+     "target_group": {}, "web_addresses": [], "uri": "https://data.brreg.no/oppgaveregisteret/api/skjema/102", **WHEN},
+]
+
+
+def form_link(n: int, form: str, to: str | None, document: str | None, status: str, section: str | None = None, **more) -> dict:
+    return {"id": f"link:{n:020d}", "from": form, "to": to, "to_document": document, "target_status": status, "section_number": section,
+            "reference_as_written": f"§ {section}" if section else None, "title_as_written": "Lov om prøving", "reference_may_be_a_span": False,
+            "target_url": f"https://lovdata.no/lov/{(document or 'x').split(':')[-1]}", **more}
+
+
+FORM_LINKS = [
+    form_link(1, FORM, S1, LAW, "current", "1"), form_link(2, FORM, LAW, LAW, "current"),
+    form_link(3, FORM, "law:1985-06-21-78", "law:1985-06-21-78", "not_in_current_pack", "4-1"),
+    form_link(4, FORM2, S1, LAW, "current", "1"), form_link(5, FORM2, REG, REG, "current"), form_link(6, FORM2, None, None, "unresolved"),
+]
+
+
 def make_build(tmp_path: Path, graph: dict | None = None, **stated) -> Build:
     tmp_path.mkdir(parents=True, exist_ok=True)
     path = tmp_path / "graph.json"
     path.write_text(json.dumps(graph or small_graph()), "utf-8")
     lovdata = {**dict(source="lovdata", licence="NLOD-2.0", licence_verified=True, attribution="Lovdata, NLOD 2.0"), **stated}
+    (tmp_path / "forms.jsonl").write_text("".join(json.dumps(f) + "\n" for f in FORMS), "utf-8")
+    (tmp_path / "form_links.jsonl").write_text("".join(json.dumps(link) + "\n" for link in FORM_LINKS), "utf-8")
+    brreg = dict(source="brreg-oppgaveregisteret", licence="NLOD-2.0 (not confirmed by the publisher)", licence_verified=False, attribution="Brønnøysundregistrene")
     build = Build([Input(name="law_graph", path=str(path), **lovdata),
                    Input(name="laws_pack", path=str(pack(tmp_path / "laws.tar.bz2", {"nl/nl-20010101-001.xml": LAW_FILE})), **lovdata),
-                   Input(name="regulations_pack", path=str(pack(tmp_path / "regs.tar.bz2", {"sf/sf-20020202-0002.xml": REG_FILE})), **lovdata)])
+                   Input(name="regulations_pack", path=str(pack(tmp_path / "regs.tar.bz2", {"sf/sf-20020202-0002.xml": REG_FILE})), **lovdata),
+                   Input(name="forms", path=str(tmp_path / "forms.jsonl"), **brreg), Input(name="form_links", path=str(tmp_path / "form_links.jsonl"), **brreg)])
     lawgraph.run(build, {})
     euacts.run(build, {})
     changes.run(build, {})
+    forms.run(build, {})
     return build
 
 
@@ -193,7 +223,7 @@ def test_the_database_file_is_named_by_the_build_and_cannot_be_written(tmp_path:
 def test_every_route_answers_with_the_envelope(api: Api):
     queries = {"/v1/lookup": f"document={LAW}&number=1", "/v1/search": "q=prøving"}
     for route in ROUTES:
-        path = route.path.replace("{id}", S1 if "/sections/" in route.path else LAW).replace("{act}", "32009l0103")
+        path = route.path.replace("{id}", S1 if "/sections/" in route.path else FORM if route.path == "/v1/forms/{id}" else LAW).replace("{act}", "32009l0103")
         body = get(api, path, queries.get(route.path, ""))
         assert set(body) >= {"data", "build", "provenance", "statements", "caveats"}, route.path
         assert body["build"]["id"] == api.manifest["build_id"]
@@ -201,8 +231,12 @@ def test_every_route_answers_with_the_envelope(api: Api):
         if route.path != "/v1/build":
             assert body["provenance"], route.path
             for entry in body["provenance"]:
-                assert entry["source"] == "lovdata" and entry["licence"] == "NLOD-2.0" and entry["licence_verified"] is True
-                assert entry["input"] in ("law_graph", "laws_pack", "regulations_pack") and len(entry["sha256"]) == 64
+                if entry["input"] in ("forms", "form_links"):   # the register: its licence is not confirmed, and every answer says so
+                    assert entry["source"] == "brreg-oppgaveregisteret" and entry["licence_verified"] is False and "not confirmed" in entry["licence"]
+                else:
+                    assert entry["source"] == "lovdata" and entry["licence"] == "NLOD-2.0" and entry["licence_verified"] is True
+                    assert entry["input"] in ("law_graph", "laws_pack", "regulations_pack")
+                assert len(entry["sha256"]) == 64
     assert [e["input"] for e in get(api, f"/v1/sections/{S1}")["provenance"]] == ["law_graph"]
     assert [e["input"] for e in get(api, f"/v1/documents/{LAW}/eu-acts")["provenance"]] == ["laws_pack", "regulations_pack"]
 
@@ -606,3 +640,86 @@ def test_what_changed_last_comes_newest_first_with_what_hangs_on_it(api: Api):
 def test_a_header_whose_document_id_is_not_read_fails_the_build(tmp_path: Path):
     odd = LAW_FILE.replace('<dd class="dokid">NL/lov/2001-01-01-1</dd>', '<dd class="dokid">NL/lov/2001-01-01-1</dd><!-- kept -->')
     assert odd != LAW_FILE and all(c["passed"] for c in make_build(tmp_path).checks)
+
+
+# --- forms and their stated legal basis (issue #117) --------------------------------------------------------
+
+def test_the_forms_that_rest_on_a_section_and_on_a_document(api: Api):
+    on_section = get(api, f"/v1/sections/{S1}/forms")
+    assert [(r["form_id"], r["form_number"], r["owner_name"]) for r in on_section["data"]] == [
+        (FORM, "BR-1080", "REGISTERENHETEN I BRØNNØYSUND"), (FORM2, "RF-1", "SKATTEETATEN")]
+    on_law = get(api, f"/v1/documents/{LAW}/forms")
+    assert on_law["page"]["links"] == 3 and on_law["page"]["forms"] == 2
+    assert [r["to_kind"] for r in on_law["data"]] == ["section", "law", "section"]
+    assert get(api, f"/v1/sections/{S2}/forms")["data"] == []
+
+
+def test_every_answer_about_forms_says_the_licence_is_not_confirmed(api: Api):
+    for path in (f"/v1/sections/{S1}/forms", f"/v1/documents/{LAW}/forms", "/v1/forms", f"/v1/forms/{FORM}", "/v1/forms-not-in-packs"):
+        body = get(api, path)
+        assert any("licence for the register's data is not confirmed" in c for c in body["caveats"]), path
+        assert any("Lisensen for registerets data er ikke bekreftet" in c for c in body["caveats_nb"]), path
+        assert any(e["licence_verified"] is False for e in body["provenance"]), path
+        assert body["statements"]["link_class"] == "asserted"
+
+
+def test_a_form_with_what_it_states_and_a_basis_not_in_the_packs_is_not_called_repealed(api: Api):
+    data = get(api, f"/v1/forms/{FORM}")["data"]
+    assert (data["title"], data["units_stated"], data["legal_bases"], data["legal_bases_in_the_packs"]) == ("Melding om prøving", 11923, 3, 2)
+    statuses = {r["id"][-1]: (r["target_status"], r["to_id"], r["in_build"]) for r in data["legal_basis"]}
+    assert statuses == {"1": ("current", S1, True), "2": ("current", LAW, True), "3": ("not_in_current_pack", None, False)}
+    outside = get(api, "/v1/forms-not-in-packs")
+    assert [r["to_document_id"] for r in outside["data"]] == ["law:1985-06-21-78"] and "not thereby repealed" in outside["caveats"][0]
+    assert "repealed" not in json.dumps(outside["data"]) and "opphevet" not in json.dumps(outside["data"])
+    unresolved = [r for r in get(api, f"/v1/forms/{FORM2}")["data"]["legal_basis"] if r["target_status"] == "unresolved"]
+    assert len(unresolved) == 1 and unresolved[0]["to_id"] is None
+
+
+def test_the_list_of_last_changes_says_how_many_forms_rest_on_the_document(api: Api):
+    (row,) = get(api, "/v1/changes")["data"]
+    assert row["document_id"] == LAW and row["forms"] == 2
+
+
+def test_the_list_of_last_changes_names_the_register_when_it_counts_forms(api: Api):
+    """A count of forms is data from the register, so the answer carries that source and that its licence is not confirmed."""
+    body = get(api, "/v1/changes")
+    register = [p for p in body["provenance"] if p["input"] in forms.INPUTS]
+    assert register and all(p["licence_verified"] is False for p in register)
+    assert FORMS_LICENCE in body["caveats"]
+
+
+def test_the_time_the_register_was_fetched_is_not_in_the_build(tmp_path: Path):
+    """An unchanged register fetched another night gives the same checksum; a changed form gives another (QA on PR 136)."""
+    def write(name: str, when: str, title: str = "Melding om prøving") -> Path:
+        path = tmp_path / name
+        path.write_text("".join(json.dumps(dict(f, title=title if f["id"] == FORM else f["title"], provenance={"retrieved_at": when, "source": "oppgaveregisteret"}))
+                                + "\n" for f in FORMS), "utf-8")
+        return path
+
+    one, next_night = write("one.jsonl", "2026-12-19T17:50:07Z"), write("two.jsonl", "2026-12-20T14:20:03Z")
+    assert one.read_bytes() != next_night.read_bytes()
+    assert forms.records_sha256(one) == forms.records_sha256(next_night)
+    assert forms.records_sha256(one) != forms.records_sha256(write("three.jsonl", "2026-12-19T17:50:07Z", title="Melding om noe annet"))
+    build = Build([Input(name="forms", path=str(one), source="brreg-oppgaveregisteret", licence=None, licence_verified=False, attribution="x",
+                         content_sha256=forms.records_sha256(one), sha256_covers=forms.COVERS)])
+    assert build.input_sha256["forms"] == forms.records_sha256(one)
+    stated = json.loads((make_build(tmp_path / "whole").write(tmp_path / "builds") / "build.json").read_text("utf-8"))["inputs"]
+    register = [i for i in stated if i["name"] in forms.INPUTS]
+    assert register and all(i["retrieved_at"] is None and "content_sha256" not in i for i in register)
+
+
+def test_the_registers_date_is_the_newest_approval_it_states():
+    assert forms._newest_approval([{"approved_as_written": "23.01.2025 09:22:19"}, {"approved_as_written": "07.12.2026 15:07:20"}, {"approved_as_written": None}, {}]) == "2026-12-07"
+    assert forms._newest_approval([{"approved_as_written": "not a date"}]) is None
+
+
+def test_the_licence_mark_cannot_be_lifted_by_the_build(tmp_path: Path):
+    build = make_build(tmp_path)
+    assert next(c for c in build.checks if "licence is marked as not confirmed" in c["check"])["passed"]
+    from dataclasses import replace
+    build.inputs = [replace(i, licence_verified=True) if i.name == "forms" else i for i in build.inputs]
+    build.checks.clear()
+    for name in ("form", "form_link"):
+        build.tables.pop(name)
+    forms.run(build, {})
+    assert not next(c for c in build.checks if "licence is marked as not confirmed" in c["check"])["passed"]

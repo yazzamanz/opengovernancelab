@@ -344,8 +344,15 @@ def changes(request: Request) -> Answer:
         'd.sections, d.referred_by_others, a.title AS act_title FROM "document_change" AS c JOIN "document" AS d ON d.id = c.document_id '
         'LEFT JOIN "document" AS a ON a.id = c.act_id WHERE c.in_force IS NOT NULL ORDER BY c.in_force DESC, c.document_id, c.ordinal LIMIT ? OFFSET ?',
         (request.limit + 1, start))
+    with_forms = bool(request.rows("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'form_link'"))
+    if with_forms:
+        # How many forms state the changed document, or a section of it, as legal basis: who may need to look at the change.
+        # The count is from the register, so the answer names that source and says its licence is not confirmed.
+        for row in rows:
+            row["forms"] = request.rows('SELECT COUNT(DISTINCT form_id) AS n FROM "form_link" WHERE to_document_id = ?', (row["document_id"],))[0]["n"]
     more = len(rows) > request.limit
-    return Answer(rows[: request.limit], ("document_change", "document"), statements=ASSERTED, caveats=(CHANGES_ARE, CHANGES_REACH, CURRENT_LAW_ONLY),
+    return Answer(rows[: request.limit], ("document_change", "document") + (("form_link",) if with_forms else ()), statements=ASSERTED,
+                  caveats=(CHANGES_ARE, CHANGES_REACH, CURRENT_LAW_ONLY) + ((FORMS_LICENCE,) if with_forms else ()),
                   page={"limit": request.limit, "next_after": str(start + request.limit) if more else None})
 
 
@@ -354,6 +361,63 @@ def document_changes(request: Request) -> Answer:
     rows = request.rows('SELECT document_id, ordinal, act_id, act_href, from_date, in_force, sections_naming_the_act FROM "document_change" '
                         "WHERE document_id = ? ORDER BY ordinal", (request.path_args["id"],))
     return Answer(rows, ("document_change",), statements=ASSERTED, caveats=(CHANGES_ARE,))
+
+
+FORMS_ARE = ("A form is a reporting form in Brønnøysund's Oppgaveregisteret: a form a state body uses to collect information from businesses. "
+             "Its legal basis is what the register itself states, looked up in Lovdata's packs. Nothing is inferred from a form's name or purpose. "
+             "Forms and services for citizens, and those of kommuner, are not in the register and are not here.")
+FORMS_NOT_IN_PACK = ("A basis that is not in the packs is not thereby repealed: the packs hold current laws and central regulations, a local regulation "
+                     "was never in them, and the register may be out of date. It says only that the document named is not in the data.")
+FORMS_LICENCE = ("The licence for the register's data is not confirmed. Brønnøysundregistrene publishes its open data under NLOD, but the terms for "
+                 "this API have not been confirmed by the publisher. The data is shown so marked.")
+FORMS_STATEMENTS = {"link_class": "asserted", "review_status": None,
+                    "meaning": "stated by the register itself; target_status says whether the document named is in Lovdata's packs"}
+FORM_LINK_ROW = ('SELECT l.*, f.number AS form_number, f.title AS form_title, f.owner_name, f.units_stated, d.title AS to_document_title, '
+                 'd.short_title AS to_document_short_title, d.kind AS to_document_kind FROM "form_link" AS l JOIN "form" AS f ON f.id = l.form_id '
+                 'LEFT JOIN "document" AS d ON d.id = l.to_document_id')
+
+
+def _has_forms(request: Request) -> None:
+    if not request.rows("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'form'"):
+        raise ApiError(404, "this build has no forms")
+
+
+def forms(request: Request) -> Answer:
+    _has_forms(request)
+    rows, page = request.page('SELECT * FROM "form" WHERE 1 = 1', [])
+    return Answer(rows, ("form",), statements=FORMS_STATEMENTS, caveats=(FORMS_ARE, FORMS_LICENCE), page=page)
+
+
+def form(request: Request) -> Answer:
+    _has_forms(request)
+    row = request.one("form", request.path_args["id"])
+    row["legal_basis"] = request.rows(f"{FORM_LINK_ROW} WHERE l.form_id = ? ORDER BY l.id", (request.path_args["id"],))
+    return Answer(row, ("form", "form_link"), statements=FORMS_STATEMENTS, caveats=(FORMS_ARE, FORMS_NOT_IN_PACK, FORMS_LICENCE))
+
+
+def section_forms(request: Request) -> Answer:
+    """The forms that state this section as a legal basis."""
+    request.one("section", request.path_args["id"])
+    _has_forms(request)
+    rows, page = request.page(f"{FORM_LINK_ROW} WHERE l.to_id = ?", [request.path_args["id"]], alias="l")
+    return Answer(rows, ("form_link", "form"), statements=FORMS_STATEMENTS, caveats=(FORMS_ARE, FORMS_LICENCE), page=page)
+
+
+def document_forms(request: Request) -> Answer:
+    """The forms that state this document, or a section of it, as a legal basis."""
+    request.one("document", request.path_args["id"])
+    _has_forms(request)
+    rows, page = request.page(f"{FORM_LINK_ROW} WHERE l.to_document_id = ?", [request.path_args["id"]], alias="l")
+    total = request.rows('SELECT COUNT(*) AS links, COUNT(DISTINCT form_id) AS forms FROM "form_link" WHERE to_document_id = ?', (request.path_args["id"],))[0]
+    page.update(links=total["links"], forms=total["forms"])
+    return Answer(rows, ("form_link", "form"), statements=FORMS_STATEMENTS, caveats=(FORMS_ARE, FORMS_LICENCE), page=page)
+
+
+def forms_not_in_packs(request: Request) -> Answer:
+    """Stated legal bases whose document is not in Lovdata's packs (value case 2, the second list)."""
+    _has_forms(request)
+    rows, page = request.page(f"{FORM_LINK_ROW} WHERE l.target_status = 'not_in_current_pack'", [], alias="l")
+    return Answer(rows, ("form_link", "form"), statements=FORMS_STATEMENTS, caveats=(FORMS_NOT_IN_PACK, FORMS_ARE, FORMS_LICENCE), page=page)
 
 
 def eu_act(request: Request) -> Answer:
@@ -422,6 +486,13 @@ NORWEGIAN: dict[str, str] = {
     CHANGES_REACH: ("Det som henger på et endret dokument, er talt fra lenkene i dataene: paragrafene som nevner endringsloven, og det som viser til "
                     "dokumentet fra andre dokumenter. Tallet sier hva som er knyttet til dokumentet, ikke hva endringen betydde for noe av det. "
                     "For en forskrift telles ingen paragrafer som nevner endringen: notene under forskrifter er ikke lest."),
+    FORMS_ARE: ("Et skjema er et rapporteringsskjema i Oppgaveregisteret hos Brønnøysundregistrene: et skjema en statlig etat bruker for å hente inn "
+                "opplysninger fra næringslivet. Lovhjemmelen er den registeret selv oppgir, slått opp i Lovdatas filer. Ingenting er utledet av skjemaets "
+                "navn eller formål. Skjemaer og tjenester for innbyggere, og kommunenes, står ikke i registeret og er ikke med."),
+    FORMS_NOT_IN_PACK: ("En hjemmel som ikke er i filene, er ikke dermed opphevet: filene har gjeldende lover og sentrale forskrifter, en lokal forskrift "
+                        "har aldri vært i dem, og registeret kan være utdatert. Det betyr bare at dokumentet som er oppgitt, ikke er i datagrunnlaget."),
+    FORMS_LICENCE: ("Lisensen for registerets data er ikke bekreftet. Brønnøysundregistrene legger ut sine åpne data under NLOD, men vilkårene for dette "
+                    "datasettet er ikke bekreftet av utgiveren. Dataene vises med dette forbeholdet."),
     SEARCH_WORDS: ("Ordsøk: et ord finnes slik det er skrevet, eller etter begynnelsen med * til slutt. Søket vet ikke at to ord betyr det samme. "
                    "Et treff er en post med ord fra kilden, aldri et skrevet svar."),
     SEARCH_SIGN: ("Tegnet § søkes det ikke etter, og et tall finnes hvor som helst i teksten. "
@@ -440,6 +511,11 @@ ROUTES: tuple[Route, ...] = (
     Route("/v1/sections/{id}", "One section with its text, its document and the headings above it", section, (), ("section",)),
     Route("/v1/sections/{id}/referred-by", "What refers to a section (value case 1)", section_referred_by,
           (Param("type", "one of " + ", ".join(REFERENCE_TYPES)), *PAGING), ("reference",)),
+    Route("/v1/forms", "Reporting forms in Brønnøysund's Oppgaveregisteret (value case 5, the narrow form)", forms, PAGING, ("form",)),
+    Route("/v1/forms-not-in-packs", "Stated legal bases whose document is not in Lovdata's packs", forms_not_in_packs, PAGING, ("form_link", "form")),
+    Route("/v1/forms/{id}", "One form with the legal bases it states", form, (), ("form", "form_link")),
+    Route("/v1/documents/{id}/forms", "The forms that state a document, or a section of it, as legal basis", document_forms, PAGING, ("form_link", "form")),
+    Route("/v1/sections/{id}/forms", "The forms that state a section as legal basis", section_forms, PAGING, ("form_link", "form")),
     Route("/v1/changes", "Documents by when their last change took effect, newest first (value case 7, first step)", changes, PAGING,
           ("document_change", "document")),
     Route("/v1/documents/{id}/changes", "The act a document's header names as the one that changed it last", document_changes, (), ("document_change",)),
