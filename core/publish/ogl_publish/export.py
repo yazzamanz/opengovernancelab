@@ -8,6 +8,8 @@ API answers from is also written as a folder of JSON files, shaped by what the p
     data/doc/<id>.json         one document whole: its sections with text, the headings, what refers to it,
                                what it refers to, the EU acts it links, and where it and the acts it names came from
     data/eu_acts.json          every EU act linked, with the documents that link it
+    data/service_types.json    the project's draft list of the services of kommuner, each with its legal basis (unreviewed)
+    data/catalogue_services.json  the services registered in Felles datakatalog
     data/service_areas.json    service areas linked to sections (unreviewed), with users and cost per area and per kommune
     data/law_decisions.json    the law decisions of the sessions read from Stortinget, each with its acts, cases, events and votes
     data/search/index.json     which file holds the words that begin with a given two or three letters
@@ -257,6 +259,12 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
             by_line[row["cost_id"]].append(dict(row))
         writer.write("data/service_areas.json", {"areas": api.service_areas_of(db), "kommuner": by_line})
 
+    # --- service types (the project's draft) and the catalogue's services (only when the build has them) -------------------
+    has_services = api._has_table(db, "service_type")
+    if has_services:
+        writer.write("data/service_types.json", api.service_types_of(db))
+        writer.write("data/catalogue_services.json", [dict(r) for r in db.execute('SELECT * FROM "catalogue_service" ORDER BY id')])
+
     # --- duty candidates: every row, in the order of each law (only when the build has them) --------------------------
     has_duties = bool(_rows(db, "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'duty_candidate'"))
     if has_duties:
@@ -287,6 +295,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "document_changes": [api.CHANGES_ARE] + ([api.ORIGIN_IS] if has_origin else []),
         "document_origin": [api.ORIGIN_IS],
         "law_decisions": [api.LAW_CASES_ARE, api.ORIGIN_IS], "law_decision": [api.LAW_CASES_ARE, api.ORIGIN_IS],
+        "service_types": [api.SERVICE_TYPES_ARE, api.CURRENT_LAW_ONLY], "service_type": [api.SERVICE_TYPES_ARE], "catalogue_services": [api.CATALOGUE_IS],
         "service_areas": [api.SERVICE_AREAS_ARE, api.SERVICE_FIGURES, api.CURRENT_LAW_ONLY], "service_area": [api.SERVICE_AREAS_ARE, api.SERVICE_FIGURES],
         "service_area_kommuner": [api.SERVICE_FIGURES],
         "screening": [api.SCREENING_IS, api.SCREENING_OVERLAP, api.SCREENING_LIMITS, api.CURRENT_LAW_ONLY] + ([api.FORMS_LICENCE] if has_forms else []) + ([api.DUTIES_ARE] if has_duties else []),
@@ -304,6 +313,8 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
                        "changes": provenance("document_change", "document", *(("form_link",) if has_forms else ())), "section_changes": provenance("section_change", *(origin_tables if has_origin else ())),
                        "document_changes": provenance("document_change", *(origin_tables if has_origin else ())),
                        "document_origin": provenance(*origin_tables, "document"),
+                       "service_types": provenance(*api.SERVICE_TYPE_TABLES), "service_type": provenance(*api.SERVICE_TYPE_TABLES),
+                       "catalogue_services": provenance("catalogue_service"),
                        "service_areas": provenance(*api.SERVICE_TABLES), "service_area": provenance(*api.SERVICE_TABLES),
                        "service_area_kommuner": provenance("service_area_cost_kommune"),
                        "law_decisions": provenance("storting_case_decision", "storting_case"), "law_decision": provenance("storting_case_decision", "storting_case", "storting_vote"),
@@ -317,11 +328,13 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "has_origin": has_origin,
         "has_law_cases": has_cases,
         "has_service_areas": has_service_areas,
+        "has_services": has_services,
         "origin_known_from": api.ORIGIN_FIRST_YEAR if has_origin else None,
         "caveats": caveats,
         "caveats_nb": {kind: [api.NORWEGIAN.get(c) or local.get(c) or c for c in lines] for kind, lines in caveats.items()},
         "statements": {"references": api.ASSERTED, "eu_acts": api.EU_STATEMENTS, "changes": api.ASSERTED, "section_changes": api.ASSERTED,
-                       "document_changes": api.ASSERTED, "document_origin": api.ASSERTED, "law_decisions": api.ASSERTED, "law_decision": api.ASSERTED, "service_areas": api.CURATED, "service_area": api.CURATED,
+                       "document_changes": api.ASSERTED, "document_origin": api.ASSERTED, "law_decisions": api.ASSERTED, "law_decision": api.ASSERTED, "service_areas": api.CURATED, "service_area": api.CURATED, "service_types": api.CURATED_TYPES, "service_type": api.CURATED_TYPES,
+                       "catalogue_services": api.ASSERTED,
                        "service_area_kommuner": api.COUNTED_FROM_SSB, "screening": api.COUNTED, "document_screening": api.COUNTED, "duties": api.SUGGESTED, "document_duties": api.SUGGESTED, "forms": api.FORMS_STATEMENTS, "forms_list": api.FORMS_STATEMENTS, "form": api.FORMS_STATEMENTS,
                        "forms_outside": api.FORMS_STATEMENTS},
         "notes": manifest["notes"],

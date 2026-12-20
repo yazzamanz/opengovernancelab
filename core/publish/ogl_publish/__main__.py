@@ -14,12 +14,13 @@ BRREG = "Kilde: Brønnøysundregistrene, Oppgaveregisteret. Lisensen for dette d
 LOVTIDEND = "Kilde: Lovdata, Norsk Lovtidend avd. I (Lovdatas åpne data)."
 STORTINGET = "Kilde: Stortinget, data.stortinget.no (NLOD)."
 SSB = "Kilde: Statistisk sentralbyrå, KOSTRA (tabell 12367, 12364, 14522, 11980, 12275, 12003) og befolkning."
+FDK = "Kilde: Digitaliseringsdirektoratet, Felles datakatalog (data.norge.no)."
 LOVDATA = "Inneholder data under Norsk lisens for offentlige data (NLOD 2.0) tilgjengeliggjort av Stiftelsen Lovdata."
 
 
 def _build(args: argparse.Namespace) -> int:
     # The steps read the sources and need the parser; loading and serving a build do not, so they are imported here.
-    from .steps import changes, duties, euacts, forms, lawcases, lawgraph, origin, screening, servicecosts
+    from .steps import changes, duties, euacts, forms, lawcases, lawgraph, origin, screening, servicecosts, services
 
     steps = [lawgraph.run, euacts.run, changes.run]
     if args.forms or args.form_links:
@@ -62,6 +63,17 @@ def _build(args: argparse.Namespace) -> int:
         inputs.append(Input(name=servicecosts.COSTS, path=str(args.kommune_costs), source="ssb-kostra", licence="CC-BY-4.0 (as SSB states it; not marked verified in the contract)",
                             licence_verified=False, attribution=SSB, content_sha256=servicecosts.records_sha256(args.kommune_costs), sha256_covers=servicecosts.COVERS))
         steps.append(servicecosts.run)
+    if args.service_types or args.catalogue_services:
+        if not (args.service_types and args.catalogue_services):
+            print("--service-types and --catalogue-services go together", file=sys.stderr)
+            return 2
+        # The service types are this project's own draft, on Lovdata's text. The catalogue is Felles datakatalog: its dataset page states
+        # CC0; the contract does not mark it verified. The owner decided on 20 December 2026 that the source is used and named.
+        inputs.append(Input(name=services.TYPES, path=str(args.service_types), source="ogl_ontology.services, on lovdata", licence="NLOD-2.0", licence_verified=True,
+                            attribution=LOVDATA))
+        inputs.append(Input(name=services.CATALOGUE, path=str(args.catalogue_services), source="fdk", licence="CC0-1.0 (as the dataset's page states it; not marked verified in the contract)",
+                            licence_verified=False, attribution=FDK, content_sha256=services.records_sha256(args.catalogue_services), sha256_covers=services.COVERS))
+        steps.append(services.run)  # after forms and service areas: it points at both
     if args.duties:
         # This project's own reading of the laws in the graph: the words are Lovdata's, the marking is ours and is not reviewed.
         inputs.append(Input(name=duties.INPUT, path=str(args.duties), source="lovdata, read by ogl_ontology.duties", licence="NLOD-2.0",
@@ -139,6 +151,8 @@ def main(argv: list[str] | None = None) -> int:
     build.add_argument("--law-cases", type=Path, help="the stortinget_law_cases_{session}.jsonl files of python -m stortinget law-cases, put together in one file")
     build.add_argument("--service-area-links", type=Path, help="group_links.jsonl from core/ontology/lab/run_kommune_groups.py: sections set next to service areas, unreviewed")
     build.add_argument("--kommune-costs", type=Path, help="kommune_service_costs.jsonl from core/ontology/lab/run_kommune_costs.py: KOSTRA accounts and users per service area")
+    build.add_argument("--service-types", type=Path, help="service_types.jsonl from python -m ogl_ontology.services: the project's draft list of the services of kommuner")
+    build.add_argument("--catalogue-services", type=Path, help="fdk_services.jsonl from python -m public_services fdk: the services in Felles datakatalog")
     build.add_argument("--duties", type=Path, help="kommune_duty_sections.jsonl from python -m ogl_ontology.duties, run on the same graph")
     build.add_argument("--retrieved-at", help="when the packs were fetched")
     build.add_argument("--out", type=Path, required=True, help="the folder that holds builds")

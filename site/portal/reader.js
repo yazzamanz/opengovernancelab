@@ -250,6 +250,19 @@ async function staticApi(path, params) {
     const [rows, page] = paged(all, params);
     return envelope(rows, "screening", { ...page, by });
   }
+  if (parts[0] === "service-types") {  // the project's draft list of the services of kommuner, each with its legal basis
+    const all = await file("service_types.json");
+    if (!parts[1]) return envelope(all, "service_types");
+    const found = all.find(t => t.id === parts[1]);
+    if (!found) throw new Error("Ingen tjenestetype har id " + parts[1] + " i dette bygget");
+    return envelope(found, "service_type");
+  }
+  if (parts[0] === "catalogue-services") {  // what public bodies have registered in Felles datakatalog
+    const all = await file("catalogue_services.json");
+    const [rows, page] = paged(params.authority ? all.filter(r => r.authority_name === params.authority) : all, params);
+    return envelope(rows, "catalogue_services", { ...page, services: all.length, stating_a_legal_basis: all.filter(r => r.legal_bases_stated > 0).length,
+                                                 bodies: new Set(all.map(r => r.authority_name).filter(Boolean)).size });
+  }
   if (parts[0] === "service-areas") {  // service areas the project has linked to sections, with users and cost
     const all = await file("service_areas.json");
     if (!parts[1]) return envelope(all.areas, "service_areas");
@@ -293,6 +306,7 @@ async function staticApi(path, params) {
     const [doc, section] = await documentOfSection(parts[1]);
     if (parts[2] === "forms") { const [rows, page] = paged((await formLinks()).filter(l => l.to_id === section.id), params); return envelope(rows, "forms", page); }
     if (parts[2] === "duties") return envelope((await duties()).filter(r => r.section_id === section.id), "document_duties");
+    if (parts[2] === "service-types") return envelope((await file("service_types.json")).filter(t => t.legal_basis.some(b => b.section_id === section.id)), "service_type");
     if (parts[2] === "service-areas") return envelope((await file("service_areas.json")).areas.filter(a => a.links.some(l => l.section_id === section.id)), "service_area");
     if (parts[2] === "changes") {
       const kept = (doc.section_changes || {})[section.id] || { notes: [], rows: [] };  // each note is in the file once; put its words back on every row

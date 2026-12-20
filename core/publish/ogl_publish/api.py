@@ -562,6 +562,73 @@ def service_area_kommuner(request: Request) -> Answer:
 
 
 COUNTED_FROM_SSB = {"link_class": "asserted", "review_status": None, "meaning": "figures from SSB's KOSTRA tables, put on the lines of cost the project has defined from KOSTRA functions"}
+SERVICE_TYPES_ARE = ("A service type is a kind of service a kommune or fylkeskommune provides, written down by this project from the text of the law: "
+                     "who receives it, and the sections it is read from, each with a role (the right, the duty, who is responsible). The list was "
+                     "drafted by an AI session. No person who knows the field has gone through it, and no lawyer has judged an entry: it is a draft "
+                     "for a person to go through, not an overview of what kommuner must provide. It is not complete: seventeen laws were gone "
+                     "through, and not every service of those laws has an entry. A basis whose section is not in the data is not thereby repealed.")
+CATALOGUE_IS = ("A catalogue service is what a public body itself has registered in Felles datakatalog (data.norge.no): the name of the service and "
+                "the body responsible. Nearly none of them state a legal basis, and none is made up here. The few that do are reporting forms; "
+                "their bases are shown with the forms from Oppgaveregisteret. The catalogue is not a full list of public services: a body that "
+                "has registered nothing is not in it, and most entries are digital services registered through Altinn.")
+SERVICE_TYPE_TABLES = ("service_type", "service_type_basis")
+BASIS_ROW = ('SELECT b.service_type_id, b.ordinal, b.role, b.ref, b.section_id, b.document_id, b.in_build, s.number AS section_number, s.title AS section_title, '
+             'd.title AS document_title, d.short_title AS document_short_title FROM "service_type_basis" AS b '
+             'LEFT JOIN "section" AS s ON s.id = b.section_id LEFT JOIN "document" AS d ON d.id = b.document_id')
+
+
+def _has_services(db: sqlite3.Connection) -> None:
+    if not _has_table(db, "service_type"):
+        raise ApiError(404, "this build has no service types")
+
+
+def service_types_of(db: sqlite3.Connection, where: str = "", args: tuple[Any, ...] = ()) -> list[dict[str, Any]]:
+    """Service types whole, each with the sections it is read from, in the order the project wrote them."""
+    bases: dict[str, list[dict[str, Any]]] = {}
+    for row in map(dict, db.execute(BASIS_ROW + " ORDER BY b.service_type_id, b.ordinal")):
+        bases.setdefault(row.pop("service_type_id"), []).append(dict(row, in_build=bool(row["in_build"])))
+    return [dict(r, kostra_functions=json.loads(r["kostra_functions"]), legal_basis=bases.get(r["id"], []))
+            for r in map(dict, db.execute(f'SELECT * FROM "service_type" {where} ORDER BY id', args))]
+
+
+def service_types(request: Request) -> Answer:
+    """The project's draft list of the services of kommuner and fylkeskommuner, each with its legal basis (value case 5, a draft)."""
+    _has_services(request.db)
+    return Answer(service_types_of(request.db), SERVICE_TYPE_TABLES, statements=CURATED_TYPES, caveats=(SERVICE_TYPES_ARE, CURRENT_LAW_ONLY))
+
+
+def service_type(request: Request) -> Answer:
+    _has_services(request.db)
+    found = service_types_of(request.db, "WHERE id = ?", (request.path_args["id"],))
+    if not found:
+        raise ApiError(404, f"no service type has the id {request.path_args['id']!r} in this build")
+    return Answer(found[0], SERVICE_TYPE_TABLES, statements=CURATED_TYPES, caveats=(SERVICE_TYPES_ARE,))
+
+
+def section_service_types(request: Request) -> Answer:
+    """The service types the project reads from this section, each with the role it gives the section."""
+    _has_services(request.db)
+    request.one("section", request.path_args["id"])
+    found = service_types_of(request.db, 'WHERE id IN (SELECT service_type_id FROM "service_type_basis" WHERE section_id = ?)', (request.path_args["id"],))
+    return Answer(found, SERVICE_TYPE_TABLES, statements=CURATED_TYPES, caveats=(SERVICE_TYPES_ARE,))
+
+
+def catalogue_services(request: Request) -> Answer:
+    """The services public bodies have registered in Felles datakatalog, in the order of their ids."""
+    _has_services(request.db)
+    sql, args = 'SELECT * FROM "catalogue_service" WHERE 1 = 1', []
+    if authority := request.get("authority"):
+        sql, args = sql + " AND authority_name = ?", [authority]
+    start = _offset(request)
+    rows = request.rows(sql + " ORDER BY id LIMIT ? OFFSET ?", [*args, request.limit + 1, start])
+    more = len(rows) > request.limit
+    total = request.rows('SELECT COUNT(*) AS services, SUM(legal_bases_stated > 0) AS stating_a_legal_basis, COUNT(DISTINCT authority_name) AS bodies FROM "catalogue_service"')[0]
+    return Answer(rows[: request.limit], ("catalogue_service",), statements=ASSERTED, caveats=(CATALOGUE_IS,),
+                  page={"limit": request.limit, "next_after": str(start + request.limit) if more else None, **total})
+
+
+CURATED_TYPES = {"link_class": "curated", "review_status": "unreviewed", "method": "editor_reading_of_the_law, drafted by an AI session",
+                 "meaning": "written by this project from the text of the law; a draft for a person to judge, never a statement of what a kommune must provide"}
 FORMS_ARE = ("A form is a reporting form in Brønnøysund's Oppgaveregisteret: a form a state body uses to collect information from businesses. "
              "Its legal basis is what the register itself states, looked up in Lovdata's packs. Nothing is inferred from a form's name or purpose. "
              "Forms and services for citizens, and those of kommuner, are not in the register and are not here.")
@@ -841,6 +908,17 @@ NORWEGIAN: dict[str, str] = {
                       "eget tall for landet, og hver sum sier hvor mange kommuner som er med. Kroner per bruker er regnet over kommunene som har "
                       "begge deler. Det staten bruker, det husholdningene betaler utenom kommunens regnskap, og fylkeskommunene er ikke med. "
                       "Kommunens rammetilskudd og skatt er ikke øremerket, så ingenting sier hvem som til slutt betaler for et tjenesteområde."),
+    SERVICE_TYPES_ARE: ("En tjenestetype er en type tjeneste en kommune eller fylkeskommune yter, skrevet ned av dette prosjektet ut fra lovteksten: "
+                        "hvem som får den, og paragrafene den er lest ut av, hver med en rolle (rettigheten, plikten, hvem som har ansvaret). Listen "
+                        "er skrevet av en KI-økt. Ingen som kjenner fagfeltet, har gått gjennom den, og ingen jurist har vurdert en oppføring: den "
+                        "er et utkast en person må gå gjennom, ikke en oversikt over hva kommunene må tilby. Den er ikke fullstendig: sytten lover "
+                        "er gjennomgått, og ikke alle tjenester i de lovene har en oppføring. En hjemmel der paragrafen ikke er i dataene, er ikke "
+                        "dermed opphevet."),
+    CATALOGUE_IS: ("En tjeneste i katalogen er det et offentlig organ selv har registrert i Felles datakatalog (data.norge.no): navnet på tjenesten og "
+                   "organet som har ansvaret. Nesten ingen av dem oppgir lovhjemmel, og ingen er lagt til her. De få som gjør det, er "
+                   "rapporteringsskjemaer; hjemlene deres vises sammen med skjemaene fra Oppgaveregisteret. Katalogen er ikke en full liste over "
+                   "offentlige tjenester: et organ som ikke har registrert noe, er ikke med, og de fleste oppføringene er digitale tjenester "
+                   "registrert gjennom Altinn."),
     CHANGES_ARE: ("En endring er det Lovdatas filer sier om den: noten under en del av en lov, som nevner lovene som har endret den, og dokumenthodets "
                   "opplysning om hvilken lov eller forskrift som endret dokumentet sist. Notene i forskrifter er ikke lest. Hva en endring gikk ut på, "
                   "står ikke her: filene har loven slik den er nå, ikke slik den var. Ingenting etter datoen for filene er med."),
@@ -890,6 +968,12 @@ ROUTES: tuple[Route, ...] = (
           ("document_change", "document")),
     Route("/v1/documents/{id}/changes", "The act a document's header names as the one that changed it last", document_changes, (), ("document_change",)),
     Route("/v1/sections/{id}/changes", "The acts named in the notes under a section, newest first, each with the Storting decision behind it where Lovtidend has it (value case 4)", section_changes, (), ("section_change", "act_origin")),
+    Route("/v1/service-types", "The project's draft list of the services of kommuner and fylkeskommuner, each with its legal basis: unreviewed (value case 5, a draft)",
+          service_types, (), SERVICE_TYPE_TABLES),
+    Route("/v1/service-types/{id}", "One service type with the sections it is read from", service_type, (), SERVICE_TYPE_TABLES),
+    Route("/v1/sections/{id}/service-types", "The service types the project reads from a section", section_service_types, (), SERVICE_TYPE_TABLES),
+    Route("/v1/catalogue-services", "The services public bodies have registered in Felles datakatalog; nearly none state a legal basis", catalogue_services,
+          (Param("authority", "the responsible body, by its name as the catalogue writes it"), *PAGING), ("catalogue_service",)),
     Route("/v1/service-areas", "Service areas the project has linked to a section, with users and cost from SSB's KOSTRA: unreviewed links (value cases 1 and 6, a draft)",
           service_areas, (), SERVICE_TABLES),
     Route("/v1/service-areas/{id}", "One service area: the sections it is linked from and its lines of cost", service_area, (), SERVICE_TABLES),

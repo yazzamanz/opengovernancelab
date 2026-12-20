@@ -79,6 +79,11 @@ def main(argv: list[str]) -> int:
             of_line = db.execute('SELECT service_area_id FROM "service_area_cost" WHERE id = ?', (line,)).fetchone()[0]
             whole += [("/service-areas", {}), (f"/service-areas/{area}", {}), (f"/sections/{on}/service-areas", {}), (f"/sections/{section}/service-areas", {}),
                       (f"/service-areas/{of_line}/kommuner", {"line": line, "limit": 200}), (f"/service-areas/{of_line}/kommuner", {"limit": 200, "after": "200"})]
+        if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'service_type'").fetchone():
+            a_type, on = db.execute('SELECT service_type_id, section_id FROM "service_type_basis" WHERE section_id IS NOT NULL ORDER BY section_id LIMIT 1').fetchone()
+            body = db.execute('SELECT authority_name FROM "catalogue_service" WHERE authority_name IS NOT NULL GROUP BY authority_name ORDER BY COUNT(*) DESC, authority_name LIMIT 1').fetchone()[0]
+            whole += [("/service-types", {}), (f"/service-types/{a_type}", {}), (f"/sections/{on}/service-types", {}), (f"/sections/{section}/service-types", {}),
+                      ("/catalogue-services", {"limit": 200}), ("/catalogue-services", {"limit": 200, "after": "1600"}), ("/catalogue-services", {"authority": body, "limit": 200})]
         requests += whole
     with tempfile.TemporaryDirectory() as scratch:
         wanted = Path(scratch) / "requests.json"
@@ -106,6 +111,8 @@ def main(argv: list[str]) -> int:
         elif (route, params) in whole:
             if any(mine.get(k) != theirs.get(k) for k in ("data", "caveats", "caveats_nb", "provenance", "statements")):
                 wrong.append(f"{route}: the answer differs")
+            if route == "/catalogue-services" and mine["page"] != theirs["page"]:
+                wrong.append(f"{route} {params}: the page differs")
             if route == "/law-decisions" and any(mine["page"].get(k) != theirs["page"].get(k) for k in ("sessions_read", "law_decisions", "next_after")):
                 wrong.append(f"{route}: the sessions read, the number of law decisions or the next page differ")
         elif isinstance(theirs["data"], dict):

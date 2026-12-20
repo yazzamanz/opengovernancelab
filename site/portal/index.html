@@ -297,6 +297,10 @@ const NOW = [
     text: "Se hvilke lover som har endret en paragraf, nyeste først, slik Lovdata oppgir det i noten under paragrafen. For lover fra 2001 står proposisjonen, innstillingen og Stortingets lovvedtak ved siden av.",
     go: ["section/" + encodeURIComponent("section:2005-06-17-64:kapittel-4-paragraf-6"), "Se eksempel: barnehageloven § 16"],
     limits: "Gjelder lover, ikke forskrifter. Hva hver endring gikk ut på, er ikke med. Stortingets vedtak er med for lover kunngjort fra 2001, slik Lovdata oppgir det; saken og voteringene er med for de to nyeste sesjonene." },
+  { over: "Tjenester og lovhjemler", title: "Hvilke tjenester yter kommunen, og hvor står det i loven?", draft: true,
+    text: "Et utkast: 49 tjenester kommuner og fylkeskommuner yter, hver med paragrafene som gir rettigheten og plikten. I tillegg tjenestene offentlige organer selv har registrert i Felles datakatalog.",
+    go: ["service-types", "Se tjenestene og paragrafene"],
+    limits: "Listen er skrevet av en KI-økt og er ikke validert av noen som kjenner fagfeltet. Den er ikke fullstendig. I Felles datakatalog oppgir 8 av 1 610 tjenester en lovhjemmel." },
   { over: "Brukere og kostnad", title: "Hvor mange bruker tjenesten, og hva koster den?", draft: true,
     text: "For sju tjenesteområder, som barnehage, grunnskole og barnevern: en paragraf prosjektet har koblet tjenesten til, hvor mange brukere SSB teller, og hva kommunene brukte i regnskapet, for landet og kommune for kommune.",
     go: ["service-areas", "Se tjenesteområdene"],
@@ -323,7 +327,7 @@ const NOW = [
     limits: "Bare tellinger av lenker i dataene. Ingen poengsum og ingen forslag: om noe kan forenkles, må en som kjenner fagfeltet vurdere. Plikter og kostnader er ikke med." },
 ];
 const LATER = [
-  { title: "Tjenester for innbyggere, og kommunenes", text: "Koble tjenestene folk og kommuner bruker til lovhjemlene sine. Felles datakatalog oppgir i dag lovhjemmel for 8 av 1 610 tjenester.", issue: 23, over: "Verdieksempel 5" },
+  { title: "Tjenester og lovhjemler, videre", text: "Første utkast er lagt ut: 49 tjenestetyper for kommunene. Det som gjenstår: validering av en som kjenner fagfeltet, flere lover, og lovhjemler for statlige tjenester, som katalogen nesten ikke oppgir.", issue: 23, over: "Verdieksempel 5" },
   { title: "Varsel når en lov endres", text: "Si fra til dem som eier et skjema eller en tjeneste når lovgrunnlaget endres. Første steg er lagt ut: listen over sist endrede dokumenter, som kan følges som feed. Det som gjenstår, er hvilken paragraf som ble endret.", issue: 120, over: "Verdieksempel 5" },
   { title: "Fra høring til vedtak", text: "Koble høringen til lovforslaget den førte til. Forslaget, saken, vedtaket og voteringene i Stortinget er lagt ut for de to nyeste sesjonene; høringen og eldre sesjoner gjenstår.", issue: 121 },
   { title: "Kostnad og brukere, videre", text: "Første utkast er lagt ut for sju tjenesteområder. Det som gjenstår: validering av koblingene, flere tjenesteområder, statens utgifter og fylkeskommunene.", issue: 18, over: "Verdieksempel 1" },
@@ -672,6 +676,7 @@ async function section(id) {
                                                               api("/sections/" + enc(id) + "/eu-acts"), api("/sections/" + enc(id) + "/changes")]);
   const onSection = await formsOn("/sections/" + enc(id) + "/forms");
   const duty = await formsOn("/sections/" + enc(id) + "/duties");   // null when the build has no duty candidates
+  const types = await api("/sections/" + enc(id) + "/service-types").catch(() => null);   // null when the build has no service types; an empty list for most sections
   const areas = await api("/sections/" + enc(id) + "/service-areas").catch(() => null);   // null when the build has no service areas; an empty list for nearly every section
   const s = body.data, d = s.document;
   const name = sectionName(s.number), law = docName(d.title, d.short_title);
@@ -749,6 +754,10 @@ async function section(id) {
       el("h3", {}, "Kandidat: kan legge en plikt på kommunen ", notReviewed()),
       el("p", { class: "soft" }, "Et program har funnet ord som «kommunen skal» i paragrafen. Ingen person har validert at den legger en plikt på kommunen. ", link("duties-doc/" + enc(s.document_id || d.id), "Se alle kandidatene i loven")),
       el("ul", { class: "list" }, duty.data.map(dutyItem)), caveats(duty)) : null,
+    types && types.data.length ? el("section", { class: "group", id: "liste-tjenestetype", "aria-label": "Tjenester lest ut av paragrafen" },
+      el("h3", {}, "Tjenester prosjektet har lest ut av paragrafen (" + number(types.data.length) + ") ", notReviewed()),
+      el("p", { class: "soft" }, "Et utkast skrevet av en KI-økt ut fra lovteksten. Ingen som kjenner fagfeltet, har validert det. ", link("service-types", "Se hele listen")),
+      el("ul", { class: "list" }, types.data.map(t => serviceTypeItem(t, s.id))), caveats(types)) : null,
     areas && areas.data.length ? el("section", { class: "group", id: "liste-tjeneste", "aria-label": "Tjenesteområde, brukere og kostnad" },
       el("h3", {}, "Tjenesteområde prosjektet har koblet paragrafen til ", notReviewed()),
       el("p", { class: "soft" }, "Prosjektet har koblet paragrafen til et tjenesteområde. Koblingen er ikke validert. Tallene under er for hele tjenesteområdet i kommunenes regnskap, ikke for denne paragrafen."),
@@ -878,6 +887,78 @@ function originLine(o) {
   return el("div", { class: "soft" }, o.named.flatMap((n, i) => [i ? " · " : "", n.url ? el("a", { href: n.url, rel: "noopener" }, n.text) : n.text]),
     o.proposed_by ? " · fremmet av " + o.proposed_by : "",
     o.has_case ? [" · ", link("law-decision/" + enc(o.law_decision_id), "Følg saken i Stortinget")] : "");
+}
+// ---- services of kommuner and their legal basis (issue #23): the project's own draft, not validated; and the catalogue's services ----
+const ROLE = { right: "rettigheten", duty: "plikten", responsibility: "hvem som har ansvaret", procedure: "saksbehandlingen", may: "noe kommunen kan gjøre", purpose: "formålet" };
+const PROVIDER = { kommune: "kommunen", fylkeskommune: "fylkeskommunen", "kommune og fylkeskommune": "kommunen og fylkeskommunen" };
+const typeBasisItem = b => el("li", {}, b.in_build ? link("section/" + enc(b.section_id), docName(b.document_title, b.document_short_title) + " " + sectionName(b.section_number)) : b.ref,
+  el("span", { class: "tag", style: "margin-left:8px" }, "lest som " + (ROLE[b.role] || b.role)),
+  b.in_build ? null : el("div", { class: "soft" }, "Paragrafen er ikke funnet under dette nummeret i dataene. Det betyr ikke at den er opphevet."));
+function serviceTypeItem(t, section) {  // one service type in a list; on a section's page, the role the project gives that section
+  const here = section ? t.legal_basis.filter(b => b.section_id === section) : [];
+  return el("li", {}, link("service-type/" + enc(t.id), t.label), el("span", { class: "tag", style: "margin-left:8px" }, "ytes av " + (PROVIDER[t.level] || t.level)),
+    here.length ? el("span", { class: "tag" }, "paragrafen er lest som " + here.map(b => ROLE[b.role] || b.role).join(" og ")) : null,
+    t.recipients ? el("div", { class: "soft" }, "For: " + t.recipients) : null);
+}
+async function serviceTypesView() {
+  const body = await api("/service-types");
+  visit("Kommunenes tjenester");
+  const levels = ["kommune", "kommune og fylkeskommune", "fylkeskommune"];
+  show(trailBar(), el("p", {}, el("span", { class: "tag draft" }, "Første utkast"), notReviewed()),
+    el("p", { class: "overline" }, "Tjenester og lovhjemler"), el("h1", { class: "small" }, "Tjenester kommunene yter, og paragrafene de er lest ut av"),
+    el("p", { class: "lead" }, number(body.data.length) + " tjenestetyper, hver med paragrafene som gir rettigheten og plikten. Listen er skrevet av en KI-økt ut fra lovteksten. Ingen som kjenner fagfeltet, har validert den, og den er ikke fullstendig."),
+    el("p", {}, link("catalogue", "Se også tjenestene offentlige organer selv har registrert i Felles datakatalog")),
+    caveats(body),
+    levels.filter(l => body.data.some(t => t.level === l)).map(l => el("section", { class: "group" },
+      el("h2", { class: "small" }, "Ytes av " + PROVIDER[l] + " (" + number(body.data.filter(t => t.level === l).length) + ")"),
+      el("ul", { class: "list" }, body.data.filter(t => t.level === l).sort((x, y) => x.label.localeCompare(y.label, "nb")).map(t => serviceTypeItem(t))))));
+  foot(body);
+}
+async function serviceTypeView(id) {
+  const body = await api("/service-types/" + enc(id));
+  const t = body.data;
+  visit(short(t.label, 30));
+  show(trailBar(), el("p", {}, el("span", { class: "tag draft" }, "Første utkast"), notReviewed(), el("span", { class: "tag" }, "ytes av " + (PROVIDER[t.level] || t.level))),
+    el("p", { class: "overline" }, "Tjenester og lovhjemler"), el("h1", { class: "small" }, t.label),
+    t.recipients ? el("p", {}, "For: " + t.recipients) : null,
+    el("p", {}, link("service-types", "Alle tjenestetypene"), t.service_area_id ? [" · ", link("service-area/" + enc(t.service_area_id), "Brukere og kostnad for tjenesteområdet")] : null),
+    el("section", { class: "group" }, el("h2", { class: "small" }, "Paragrafene tjenesten er lest ut av (" + number(t.legal_basis.length) + ")"),
+      el("p", { class: "soft" }, "Rollen ved hver paragraf er prosjektets lesning, ikke en opplysning fra loven eller fra en myndighet."),
+      el("ul", { class: "list" }, t.legal_basis.map(typeBasisItem))),
+    t.rationale ? el("section", { class: "group" }, el("h2", { class: "small" }, "Prosjektets begrunnelse"),
+      el("p", { class: "soft" }, "Skrevet på engelsk av KI-økten som laget utkastet" + (t.drafted ? ", " + day(t.drafted) : "") + "."), el("p", { lang: "en" }, t.rationale),
+      t.open_point ? [el("h3", {}, "Det prosjektet selv er usikker på"), el("p", { lang: "en" }, t.open_point)] : null) : null,
+    t.kostra_functions.length ? el("p", { class: "soft" }, "KOSTRA-funksjon " + t.kostra_functions.join(", ") + " (prosjektets lesning av funksjonsnavnene, ikke kontrollert mot KOSTRA-veilederen).") : null,
+    caveats(body));
+  foot(body);
+}
+async function catalogueView() {
+  const rows = [];
+  let body = null;
+  for (let after = null, first = true; first || after; first = false) {
+    const part = await api("/catalogue-services", { limit: 200, after });
+    body = body || part; rows.push(...part.data); after = part.page.next_after;
+  }
+  visit("Felles datakatalog");
+  const list = el("ol", { class: "list" }), count = el("p", { class: "soft", role: "status" });
+  const bodies = [...new Set(rows.map(r => r.authority_name).filter(Boolean))].sort((x, y) => x.localeCompare(y, "nb"));
+  const search = el("input", { type: "search", id: "katalog-filter", "aria-label": "Søk i tjenestenavn", placeholder: "Søk i tjenestenavn" });
+  const choose = el("select", { id: "katalog-organ", "aria-label": "Velg organ" }, el("option", { value: "" }, "Alle organer (" + number(bodies.length) + ")"), bodies.map(b => el("option", { value: b }, b)));
+  const draw = () => {
+    const text = search.value.trim().toLowerCase(), organ = choose.value;
+    const found = rows.filter(r => (!organ || r.authority_name === organ) && (!text || r.title.toLowerCase().includes(text)));
+    count.replaceChildren(number(found.length) + " av " + number(rows.length) + " tjenester" + (found.length > 300 ? ". De første 300 vises; søk eller velg et organ for å snevre inn." : "."));
+    list.replaceChildren(...found.slice(0, 300).map(r => el("li", {}, r.catalogue_page ? el("a", { href: r.catalogue_page, rel: "noopener" }, r.title) : r.title,
+      el("div", { class: "soft" }, r.authority_name || "Organet er ikke oppgitt",
+        r.form_id ? [" · oppgir " + number(r.legal_bases_stated) + (r.legal_bases_stated === 1 ? " lovhjemmel" : " lovhjemler") + ": ", link("form/" + enc(r.form_id), "se skjemaet og hjemlene")] : " · oppgir ingen lovhjemmel"))));
+  };
+  search.addEventListener("input", draw); choose.addEventListener("change", draw);
+  draw();
+  show(trailBar(), el("p", { class: "overline" }, "Tjenester og lovhjemler"), el("h1", { class: "small" }, "Tjenester i Felles datakatalog"),
+    el("p", { class: "lead" }, number(body.page.services) + " tjenester fra " + number(body.page.bodies) + " offentlige organer, slik organene selv har registrert dem. " + number(body.page.stating_a_legal_basis) + " av dem oppgir en lovhjemmel."),
+    el("p", {}, "Navnet lenker til tjenestens side på data.norge.no. ", link("service-types", "Se også prosjektets utkast: tjenester kommunene yter, med lovhjemler")),
+    caveats(body), el("p", {}, search, " ", choose), count, list);
+  foot(body);
 }
 // ---- users and cost of a service area (issue #18): the link from a section is the project's own and not validated; the figures are SSB's ----
 // Amounts come in 1000 kroner, as SSB publishes them.
@@ -1056,7 +1137,7 @@ function route() {
   if (ANCHORS.includes(name)) { home().then(() => { const target = document.getElementById(name); if (target) target.scrollIntoView(); }).catch(fail); return; }
   show(el("p", { class: "soft" }, "Henter …"));
   const go = name === "search" ? search(args[0], args.slice(1).join("/")) : name === "section" ? section(args.join("/")) : name === "document" ? documentView(args.join("/"))
-    : name === "eu-act" ? euAct(args.join("/")) : name === "changes" ? changesView() : name === "service-areas" ? serviceAreasView() : name === "service-area" ? serviceAreaView(args[0], args[1]) : name === "law-decisions" ? lawDecisionsView() : name === "law-decision" ? lawDecisionView(args[0]) : name === "duties" ? dutiesView() : name === "duties-doc" ? dutiesDocument(args[0]) : name === "screening" ? screeningView(args[0], null) : name === "screening-law" ? screeningView(args[0], "law") : name === "screening-forskrift" ? screeningView(args[0], "forskrift")
+    : name === "eu-act" ? euAct(args.join("/")) : name === "changes" ? changesView() : name === "service-types" ? serviceTypesView() : name === "service-type" ? serviceTypeView(args[0]) : name === "catalogue" ? catalogueView() : name === "service-areas" ? serviceAreasView() : name === "service-area" ? serviceAreaView(args[0], args[1]) : name === "law-decisions" ? lawDecisionsView() : name === "law-decision" ? lawDecisionView(args[0]) : name === "duties" ? dutiesView() : name === "duties-doc" ? dutiesDocument(args[0]) : name === "screening" ? screeningView(args[0], null) : name === "screening-law" ? screeningView(args[0], "law") : name === "screening-forskrift" ? screeningView(args[0], "forskrift")
     : name === "screening-doc" ? screeningDocument(args[0], args[1]) : name === "form" ? formView(args.join("/")) : name === "forms" ? formsView(false) : name === "forms-outside" ? formsView(true) : home();
   go.then(() => { if (name) view.focus({ preventScroll: true }); }).catch(fail);  // after a change of view, the keyboard and a screen reader start at its top
   window.scrollTo(0, 0);

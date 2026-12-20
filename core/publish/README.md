@@ -60,7 +60,7 @@ python -m ogl_publish export served/<build id>.sqlite --out dist --site site/por
 
 The login is the account owner's to do. The two tools are the hosts' own and are not part of this repository.
 
-**Netlify builds it itself.** `netlify.toml` names `bash scripts/netlify_build.sh` as the build command and `dist` as the folder to publish. The script fetches Lovdata's two packs of current law and its packs of Norsk Lovtidend, asks Stortinget for the law cases of the two newest sessions and SSB for the figures of the service areas, builds the graph and the build (a failed hard check fails the script), and writes the plain files. A push that changes what the portal is made from starts a build; a build hook starts one whenever it is called, which is how the nightly run is done. To run it on your own machine: `OGL_PACKS_DIR=<folder with the two packs> bash scripts/netlify_build.sh`.
+**Netlify builds it itself.** `netlify.toml` names `bash scripts/netlify_build.sh` as the build command and `dist` as the folder to publish. The script fetches Lovdata's two packs of current law and its packs of Norsk Lovtidend, asks Stortinget for the law cases of the two newest sessions SSB for the figures of the service areas and Felles datakatalog for its services, builds the graph and the build (a failed hard check fails the script), and writes the plain files. A push that changes what the portal is made from starts a build; a build hook starts one whenever it is called, which is how the nightly run is done. To run it on your own machine: `OGL_PACKS_DIR=<folder with the two packs> bash scripts/netlify_build.sh`.
 
 On the pinned packs: 7,276 files, 178 MB, the largest 1.2 MB; the export takes seconds. It stops with an error if a file would pass 20 MB or the folder 18,000 files.
 
@@ -137,6 +137,24 @@ Routes: `/v1/duties` (laws by number of candidates), `/v1/documents/{id}/duties`
 **Every row is a candidate nobody has reviewed.** `review_status` is `unreviewed` and a hard check holds it there; the class of statement is `suggested`; the page shows "Ikke validert" (the owner's term, 20 December 2026) beside every list. The figures in the caveat (`DUTIES_MEASURED`) were counted once for version 1 of the reader on a drawn sample read by two AI sessions (`core/ontology/lab/duty_pattern_test`): of 80 marked sections 70 and 71 put a duty on a kommune; of 60 unmarked sections that name a kommune, 5 and 6 did so all the same. No lawyer has judged a section. A build given rows from another version of the reader is stopped, since the figures would not be about them.
 
 What it is not: an overview of the duties of the kommuner; regulations (not read; the issue asks for a count of hits and misses on regulations before they are shown); a reading of what a duty is about; a list of services. Review through the screen of issue #96 is not built.
+
+## Services of kommuner and their legal basis; the catalogue's services (issue #23, a draft)
+
+With `--service-types` and `--catalogue-services` the build has `service_type`, `service_type_basis` and `catalogue_service`.
+
+- **Service types** are this project's own list (`ogl_ontology.services`, 49 entries drafted by an AI session on 19 December 2026): a service a kommune or fylkeskommune provides, who receives it, and the sections of law it is read from, each with a role (right, duty, responsibility, procedure, may, purpose). On 20 December 2026: 98 legal bases on 86 sections in 17 laws, all found in the build.
+- **Catalogue services** are what public bodies have registered in Felles datakatalog: 1,610 services from 76 bodies, 1,602 of them through Altinn. Eight state a legal basis; all eight are reporting forms that the build already has from Oppgaveregisteret, so the catalogue's row points at the form and no basis is listed twice. A hard check stops a build where a catalogue service states a basis and is no form of the build.
+
+Routes: `/v1/service-types`, `/v1/service-types/{id}`, `/v1/sections/{id}/service-types`, `/v1/catalogue-services?authority=`. The page has the list of service types by who provides them, a page per type with its sections, the project's reasoning (in English, as drafted) and what the project itself is unsure of, a block on each of the 86 sections, and the catalogue with a search box and a choice of body.
+
+- **Every service type is `curated` and `unreviewed`**, held there by a hard check, and shown as "Ikke validert". The owner has said the field is not theirs to judge; review is to come from a person who knows it (issue #96). No reviewer is named in any output.
+- **The role at a section is the project's reading**, and the page says so beside the list.
+- **A section that is not found is `in_build: false`** and the page says that this does not mean it is repealed. The build script lets the list's own check fail on such a section and goes on.
+- **No legal basis is made up for a catalogue service.** "Oppgir ingen lovhjemmel" is the catalogue's silence, not a finding that there is none.
+- **Contact points are not read**, so no e-mail address or name from the catalogue is in the build.
+- **Licence.** The catalogue's dataset page states CC0; the contract does not mark it verified, so `licence_verified: false`. The owner decided on 20 December 2026 that the source is used and named.
+
+What it is not: a full list of what kommuner must provide (seventeen laws were gone through, and not each in full); reviewed; a legal basis for the state's services; services in Finland or elsewhere, which the connector can also read.
 
 ## Users and cost of a service area (issue #18, a draft)
 

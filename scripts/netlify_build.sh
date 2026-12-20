@@ -4,7 +4,7 @@
 #   bash scripts/netlify_build.sh
 #
 # What it does, in order: installs this repository, fetches Lovdata's two packs of current law (NLOD 2.0), builds the
-# law graph, reads Brønnøysund's register of reporting forms, Lovdata's packs of Norsk Lovtidend, Stortinget's law cases and SSB's figures for service areas, makes the build (hard checks; a failed check stops here and nothing is published), loads it, and writes
+# law graph, reads Brønnøysund's register of reporting forms, Lovdata's packs of Norsk Lovtidend, Stortinget's law cases, SSB's figures for service areas and the services in Felles datakatalog, makes the build (hard checks; a failed check stops here and nothing is published), loads it, and writes
 # it out as plain files with the portal page (docs/adr/0003). Netlify then publishes dist/.
 #
 # Set OGL_PACKS_DIR to a folder that already holds the two packs to build without fetching them.
@@ -113,6 +113,21 @@ fi
   --users "$SSBDIR/ssb_service_users.jsonl" --out "$WORK/service-areas" > "$WORK/service-area-costs.log"
 wc -l "$WORK/service-areas/group_links.jsonl" "$WORK/service-areas/kommune_service_costs.jsonl"
 
+# Services (issue #23). The project's own draft list of the services of kommuner is checked against tonight's graph: a
+# section it names that is no longer there under that number gives exit code 1 and is kept in the build as "not in the
+# build", never as repealed, so the script goes on. Felles datakatalog is asked for the services public bodies have
+# registered (one query, a few seconds). Its dataset page states CC0; the contract does not mark it verified, and the
+# owner decided on 20 Dec 2026 that the source is used and named. If the catalogue cannot be read the script stops here.
+# Set OGL_FDK_DIR to a folder that already holds fdk_services.jsonl to build without asking.
+echo "== services: the project's draft for kommuner, and Felles datakatalog"
+FDKDIR="${OGL_FDK_DIR:-$WORK/fdk}"
+mkdir -p "$FDKDIR" "$WORK/service-types"
+"$PYTHON" -m ogl_ontology.services "$WORK/corpus_graph.json" --out "$WORK/service-types" > "$WORK/service-types.log" || [ $? -eq 1 ]
+if [ ! -s "$FDKDIR/fdk_services.jsonl" ]; then
+  "$PYTHON" -m public_services fdk --out "$FDKDIR" > "$WORK/fdk.log"
+fi
+wc -l "$WORK/service-types/service_types.jsonl" "$FDKDIR/fdk_services.jsonl"
+
 # The law cases asked for at the start. If Stortinget could not be read the script stops here and the live site stays
 # as it is.
 echo "== Stortinget's law cases (waiting for them)"
@@ -135,6 +150,7 @@ rm -rf "$WORK/builds" "$WORK/served" dist
   --duties "$WORK/duties/kommune_duty_sections.jsonl" \
   --law-origin "$WORK/origin/law_origin.jsonl" --law-cases "$WORK/storting_law_cases.jsonl" \
   --service-area-links "$WORK/service-areas/group_links.jsonl" --kommune-costs "$WORK/service-areas/kommune_service_costs.jsonl" \
+  --service-types "$WORK/service-types/service_types.jsonl" --catalogue-services "$FDKDIR/fdk_services.jsonl" \
   --out "$WORK/builds" --publish
 build=$("$PYTHON" -c "import json; print(json.load(open('$WORK/builds/current.json'))['build_id'])")
 
@@ -165,7 +181,7 @@ echo "== the page's own reader, run over the folder, against the database (stops
 # The earlier page for six sections (site/index.html) is not copied into dist/. Its data file is built from sources whose
 # licence the contract marks as not verified (SSB, Klass, Felles datakatalog), and issue #125 says such data is linked
 # and counted, not offered for download, until the publisher has confirmed. The owner decided on 20 Dec 2026 that such
-# sources are used and named: the forms from Oppgaveregisteret, the lines from Norsk Lovtidend and SSB's figures are in
-# the build, each with its licence flag false. The earlier page is still not copied; its value cases enter the build as steps.
+# sources are used and named: the forms from Oppgaveregisteret, the lines from Norsk Lovtidend, SSB's figures and the
+# services of Felles datakatalog are in the build, each with its licence flag false. The earlier page is still not copied; its value cases enter the build as steps.
 
 echo "== done: build $build in dist/"
