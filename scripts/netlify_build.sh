@@ -50,6 +50,19 @@ build=$("$PYTHON" -c "import json; print(json.load(open('$WORK/builds/current.js
 
 echo "== plain files"
 "$PYTHON" -m ogl_publish load "$WORK/builds/$build" --out "$WORK/served"
+
+# Has the new build quietly lost something that the live one has? The live site's own files are fetched and compared.
+# OGL_LIVE_URL is the site that is live; on Netlify that is URL. With none, or nothing to fetch, there is nothing to
+# compare with and the script goes on.
+echo "== against the build that is live (stops here if much is gone)"
+LIVE="${OGL_LIVE_URL:-${URL:-}}"
+rm -rf "$WORK/live" && mkdir -p "$WORK/live"
+if [ -n "$LIVE" ]; then
+  curl -fsSL --retry 2 -o "$WORK/live/build.json" "$LIVE/data/build.json" || rm -f "$WORK/live/build.json"
+  curl -fsSL --retry 2 -o "$WORK/live/section_ids.txt" "$LIVE/data/section_ids.txt" || rm -f "$WORK/live/section_ids.txt"
+fi
+"$PYTHON" scripts/check_against_live.py "$WORK/served/$build.sqlite" "$WORK/live"
+
 "$PYTHON" -m ogl_publish export "$WORK/served/$build.sqlite" --out dist --site site/portal
 
 echo "== the page's own reader, run over the folder, against the database (stops here if they differ)"
