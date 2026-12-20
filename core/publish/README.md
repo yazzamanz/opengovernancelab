@@ -34,9 +34,11 @@ python -m ogl_publish serve served/<build id>.sqlite --site site/portal     # th
 
 ## EU acts (issue #118)
 
-`steps/euacts.py` reads every link to an EU act in the two packs. Its module text is the rule: what a mention is, how a link is counted, and the two places where a mention says `carries_out`. On the pinned packs: 50,271 mentions (1,920 in 173 law files, 48,351 in 873 regulation files; 7,117 in a header), 9,882 different acts as written, 5,874 `carries_out` (3,611 from a header's EEA reference, 2,263 from an incorporation clause).
+`steps/euacts.py` reads every link to an EU act in the two packs. Its module text is the rule: what a mention is, how a link is counted, and the two places where a mention says `carries_out`. On the pinned packs: 50,271 mentions (1,920 in 173 law files, 48,351 in 873 regulation files; 7,117 in a header), 9,882 different acts as written, 5,792 `carries_out` (3,583 from a header's EEA reference, 2,209 from an incorporation clause).
 
-The split between `carries_out` and `names` is a rule on where the link stands. QA labelled 100 mentions by hand without seeing the output: the first version agreed on 98. The two faults found were changed (an act named in the title of the act carried out; a clause written as a list). The changed rule has not been measured on a new sample. Known doubt: in `forskrift:2018-12-28-2247` one clause says the annex is "endret og utfylt ved" an act and then lists 30 decisions; they come out as `carries_out`.
+The split between `carries_out` and `names` is a rule on where the link stands and on what stands between the start of an entry and the link. QA measured the version before this one on two samples labelled by hand without seeing the output: 100 of 100 mentions of all kinds, and 57 of 60 links that stand before the clause words in an incorporation clause. The fault found there (an act named in the title of the act carried out) was then changed from a list of title words to a rule on shape. This version is not measured yet.
+
+What the rule on shape gives up: an entry that describes its acts before naming them ("Direktivene i EØS-avtalen vedlegg XX om utslipp av farlige stoffer til vann (direktiv …") comes out as `names`, since words stand between the entry's start and the acts. Known doubt: in `forskrift:2018-12-28-2247` one clause says the annex is "endret og utfylt ved" an act and then lists 30 decisions.
 
 ## The portal page
 

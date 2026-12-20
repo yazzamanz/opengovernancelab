@@ -267,8 +267,10 @@ function marked(snippet) {  // "[word]" from the API becomes <mark>word</mark>; 
   return out;
 }
 function caveats(body) {
-  if (!body.caveats || !body.caveats.length) return null;
-  return el("div", { class: "note", role: "note" }, el("strong", {}, "Les dette først"), el("ul", {}, body.caveats.map(c => el("li", { lang: "en" }, c))));
+  const lines = body.caveats_nb && body.caveats_nb.length ? body.caveats_nb : body.caveats;
+  if (!lines || !lines.length) return null;
+  return el("div", { class: "note", role: "note" }, el("strong", {}, "Les dette først"),
+    el("ul", {}, lines.map(c => el("li", body.caveats_nb && body.caveats_nb.length ? {} : { lang: "en" }, c))));
 }
 function foot(body) {
   const footer = document.getElementById("foot");
@@ -366,6 +368,12 @@ async function section(id) {
 async function documentView(id) {
   const [body, sections, incoming, acts] = await Promise.all([api("/documents/" + enc(id)), api("/documents/" + enc(id) + "/sections", { limit: 200 }),
     api("/documents/" + enc(id) + "/referred-by", { limit: 1 }), api("/documents/" + enc(id) + "/eu-acts", { limit: 200 })]);
+  for (let next = acts.page.next_after; next; ) {  // every act the document links, however many
+    const more = await api("/documents/" + enc(id) + "/eu-acts", { limit: 200, after: next });
+    acts.data.push(...more.data);
+    next = more.page.next_after;
+  }
+  acts.page.next_after = null;
   const d = body.data;
   const sectionList = el("ul", { class: "list" });
   const addSections = b => sectionList.append(...b.data.map(s => el("li", {}, link("section/" + enc(s.id), (s.number.startsWith("art-") ? "Art. " + s.number.slice(4) : "§ " + s.number) + (s.title && !s.title.startsWith("§") ? " " + s.title : "")),
