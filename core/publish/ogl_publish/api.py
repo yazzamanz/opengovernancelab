@@ -306,6 +306,15 @@ def document_eu_mentions(request: Request) -> Answer:
                   page={"limit": request.limit, "next_after": str(rows[-1]["ordinal"]) if more else None})
 
 
+def section_eu_acts(request: Request) -> Answer:
+    """The EU acts linked from inside one section, one row per act."""
+    request.one("section", request.path_args["id"])
+    rows = request.rows(
+        'SELECT act, COUNT(*) AS mentions, SUM(relation = \'carries_out\') AS carries_out, SUM(relation = \'names\') AS names '
+        'FROM "eu_act_mention" WHERE section_id = ? GROUP BY act ORDER BY act', (request.path_args["id"],))
+    return Answer(rows, ("eu_act_mention",), statements=EU_STATEMENTS, caveats=(EU_MENTION, EU_RELATION, EU_MEASURED))
+
+
 def eu_act(request: Request) -> Answer:
     """The documents that link one EU act."""
     act = request.path_args["act"]
@@ -376,13 +385,15 @@ ROUTES: tuple[Route, ...] = (
     Route("/v1/build", "The build this server answers from: inputs, checks and tables", build_info),
     Route("/v1/documents", "Laws and regulations", documents,
           (Param("kind", "law or forskrift"), Param("lov_id", "date and number, YYYY-MM-DD-N"), *PAGING), ("document",)),
-    Route("/v1/documents/{id}", "One law or regulation", document, (), ("document",)),
+    Route("/v1/documents/{id}", "One law or regulation", document,
+          (Param("brief", "a reader of plain files may answer from its list of documents; the API answers the same either way"),), ("document",)),
     Route("/v1/documents/{id}/sections", "The sections of a document", document_sections, PAGING, ("section",)),
     Route("/v1/documents/{id}/referred-by", "References that land on a document or on any of its sections", document_referred_by,
           (Param("type", "one of " + ", ".join(REFERENCE_TYPES)), *PAGING), ("reference",)),
     Route("/v1/sections/{id}", "One section with its text, its document and the headings above it", section, (), ("section",)),
     Route("/v1/sections/{id}/referred-by", "What refers to a section (value case 1)", section_referred_by,
           (Param("type", "one of " + ", ".join(REFERENCE_TYPES)), *PAGING), ("reference",)),
+    Route("/v1/sections/{id}/eu-acts", "The EU acts linked from inside a section, one row per act", section_eu_acts, (), ("eu_act_mention",)),
     Route("/v1/sections/{id}/refers-to", "What a section refers to", section_refers_to,
           (Param("type", "one of " + ", ".join(REFERENCE_TYPES)), *PAGING), ("reference",)),
     Route("/v1/documents/{id}/eu-acts", "The EU acts a document links, one row per act (value cases 3 and 10)", document_eu_acts,

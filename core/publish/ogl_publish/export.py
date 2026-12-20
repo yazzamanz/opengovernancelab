@@ -169,6 +169,11 @@ def export(database: Path, out: Path, site: Path | None = None) -> dict[str, Any
                              "r.citation, r.href, r.evidence FROM \"reference\" AS r LEFT JOIN \"section\" AS s ON s.id = r.to_id AND r.to_kind = 'section' "
                              'WHERE r.from_document_id = ? ORDER BY r.id', (key,))
         acts = _rows(db, 'SELECT act, mentions, carries_out, names FROM "eu_act_document" WHERE document_id = ? ORDER BY act', (key,))
+        in_sections: dict[str, list[list[Any]]] = defaultdict(list)
+        for row in db.execute('SELECT section_id, act, COUNT(*) AS mentions, SUM(relation = \'carries_out\') AS carries_out, '
+                              'SUM(relation = \'names\') AS names FROM "eu_act_mention" WHERE document_id = ? AND section_id IS NOT NULL '
+                              'GROUP BY section_id, act ORDER BY section_id, act', (key,)):
+            in_sections[row["section_id"]].append([row["act"], row["mentions"], row["carries_out"], row["names"]])
         size = writer.write(f"data/doc/{file_name(key)}.json", {
             "build": manifest["build_id"],  # every document file names its build, so one kept by a cache from an older build is seen
             "document": dict(document),
@@ -178,6 +183,7 @@ def export(database: Path, out: Path, site: Path | None = None) -> dict[str, Any
             "refers_to": [[r["type"], r["from_section_id"], r["to_id"], r["to_kind"], r["to_document_id"], r["to_section_number"], r["citation"],
                            r["href"], r["evidence"]] for r in outgoing],
             "eu_acts": [list(a) for a in acts],
+            "section_eu_acts": in_sections,  # section id -> the EU acts linked from inside it
         })
         if size > largest[1]:
             largest = (key, size)

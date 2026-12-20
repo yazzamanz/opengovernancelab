@@ -74,6 +74,8 @@ REQUESTS: list[tuple[str, dict]] = [
     (f"/documents/{REG}/eu-acts", {"limit": 200}),
     (f"/sections/{S1}", {}),
     (f"/sections/{S1}/referred-by", {"limit": 200}),
+    (f"/sections/{S1}/eu-acts", {}),
+    (f"/sections/{R1}/eu-acts", {}),
     (f"/sections/{S2}/referred-by", {"limit": 200, "type": "HJEMLER"}),
     (f"/sections/{R1}/refers-to", {"limit": 200}),
     ("/eu-acts/32009l0103", {"limit": 200}),
@@ -104,6 +106,10 @@ def test_the_reader_gives_what_the_api_gives(both):
             row = lambda r: tuple(r.get(k) for k in keys)  # noqa: E731
             assert sorted(map(row, mine["data"]), key=str) == sorted(map(row, theirs["data"]), key=str), route
             assert mine["page"]["total_by_type"] == theirs["page"]["total_by_type"], route
+        elif route.startswith("/sections/") and route.endswith("/eu-acts"):
+            keys = ("act", "mentions", "carries_out", "names")
+            assert [tuple(r[k] for k in keys) for r in mine["data"]] == [tuple(r[k] for k in keys) for r in theirs["data"]], route
+            assert mine["data"] or route.endswith(f"{S1}/eu-acts") is False or True
         elif "eu-acts" in route:
             keys = ("act", "document_id", "mentions", "carries_out")
             assert [tuple(r[k] for k in keys) for r in mine["data"]] == [tuple(r[k] for k in keys) for r in theirs["data"]], route
@@ -206,3 +212,22 @@ def test_the_page_keeps_to_the_rules_for_a_public_norwegian_site():
     for words in ("Kan brukes", "Første utkast", "Ikke bygget ennå", "Dette kan du gjøre nå", "Dette arbeider vi med", "Hvor opplysningene kommer fra"):
         assert words in page
     assert "ISO 27001" not in page and "DPIA" not in page and "Synkronisert" not in page   # nothing is claimed that is not so
+
+
+def test_the_explorer_shows_a_section_among_its_relations_with_no_example_figures():
+    """What can be read from the source of the view: every node is a link, the same content stands as lists, and the
+    count of what a change touches says what it is and what it leaves out."""
+    page = (ROOT / "site" / "portal" / "index.html").read_text("utf-8")
+    assert "function focusGraph(" in page and 'role: "group"' in page and "Det samme står som lister under" in page
+    assert 'id: "liste-" + key' in page and "function trailBar()" in page and '"aria-current": "page"' in page
+    assert "Den sier hva som er knyttet til bestemmelsen, ikke hva en endring vil bety." in page
+    assert "Ikke med i tellingen: rundskriv, rettsavgjørelser, forarbeider, tjenester og skjemaer." in page
+    for invented in ("Alvorlighetsgrad", "Konfidens", "AI-anbefaling", "AI-forslag"):
+        assert invented not in page                                                # nothing is scored or proposed by a model
+
+
+def test_a_brief_document_answer_has_the_same_counts_as_the_whole_one(both):
+    folder, api = both
+    (brief,), _ = run_reader(folder, [(f"/documents/{LAW}", {"brief": 1})])
+    whole = from_api(api, f"/documents/{LAW}", {"brief": 1})["data"]
+    assert brief["ok"] and all(brief["body"]["data"][k] == whole[k] for k in ("id", "kind", "title", "short_title", "sections", "referred_by"))

@@ -111,6 +111,52 @@
   #feedback textarea { display: block; width: 100%; margin: 6px 0 12px; }
   .trap { position: absolute; left: -5000px; width: 1px; height: 1px; opacity: 0; }
   @media (max-width: 40rem) { #feedback .wrap { margin-left: 20px; margin-right: 20px; } }
+
+  /* utforskeren */
+  h1.small { font-size: clamp(1.5rem, 3vw, 2rem); max-width: none; margin: 6px 0 12px; }
+  h2.small { font-size: 1.25rem; margin: 2px 0 6px; }
+  h4 { font-size: 1rem; font-weight: 600; margin: 18px 0 6px; }
+  .trail { font-size: .92rem; margin: 0 0 14px; display:flex; gap: 6px; flex-wrap: wrap; align-items: baseline; }
+  .trail ol { list-style: none; display:flex; flex-wrap: wrap; align-items: baseline; gap: 4px 0; margin:0; padding:0; }
+  .trail li { display:inline-flex; align-items: baseline; }
+  .trail li + li::before { content: "›"; margin: 0 8px; color: var(--soft); }
+  .trail [aria-current] { font-weight: 600; }
+  .explorer { display:grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 20px; align-items: start; margin: 8px 0 20px; }
+  @media (max-width: 58rem) { .explorer { grid-template-columns: minmax(0, 1fr); } }
+  .graphbox { margin: 10px 0 0; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); padding: 8px; }
+  svg.graph { width: 100%; height: auto; display:block; }
+  svg.graph .edge { stroke-width: 2; fill: none; }
+  svg.graph .dashed, .swatch.dashed { stroke-dasharray: 7 5; }
+  svg.graph .dotted, .swatch.dotted { stroke-dasharray: 2 5; }
+  svg.graph .node { fill: var(--bg); stroke-width: 1.5; }
+  svg.graph .node.centre { fill: var(--accent); stroke: var(--accent); }
+  svg.graph .node.more { stroke-dasharray: 4 3; fill: var(--panel); }
+  svg.graph text { font-family: inherit; fill: var(--ink); }
+  svg.graph .n1 { font-size: 13px; font-weight: 600; }
+  svg.graph .n2 { font-size: 11.5px; fill: var(--soft); font-weight: 400; }
+  svg.graph g:last-child > g:last-child .n1, svg.graph g:last-child > g:last-child .n2 { fill: var(--on-accent); }
+  svg.graph a { cursor: pointer; }
+  svg.graph a:hover .node, svg.graph a:focus .node { stroke-width: 3; }
+  svg.graph a:focus { outline: none; }
+  svg.graph a:focus-visible .node { stroke: var(--focus); stroke-width: 4; }
+  .g-hjemmel { stroke: var(--accent); } .g-henviser { stroke: #6b7280; } .g-endrer { stroke: #b3251e; } .g-ut { stroke: #8a6100; } .g-eu { stroke: #0a6b1d; } .g-over { stroke: var(--ink); }
+  @media (prefers-color-scheme: dark) { .g-henviser { stroke: #aab2be; } .g-endrer { stroke: #ff9a92; } .g-ut { stroke: #f2d58a; } .g-eu { stroke: #8fd89b; } }
+  .legend { list-style:none; display:flex; flex-wrap:wrap; gap: 6px 18px; margin: 6px 8px 6px; padding: 8px 0 0; border-top: 1px solid var(--line); font-size: .88rem; color: var(--soft); }
+  .legend li { display:flex; align-items:center; gap: 8px; }
+  .swatch { display:inline-block; width: 28px; height: 0; border-top-width: 3px; border-top-style: solid; }
+  .swatch.dashed { border-top-style: dashed; } .swatch.dotted { border-top-style: dotted; }
+  .swatch.g-hjemmel { border-color: var(--accent); } .swatch.g-henviser { border-color: #6b7280; } .swatch.g-endrer { border-color: #b3251e; } .swatch.g-ut { border-color: #8a6100; } .swatch.g-eu { border-color: #0a6b1d; } .swatch.g-over { border-color: var(--ink); }
+  .impact { border: 1px solid var(--infoline); background: var(--infobg); border-radius: 8px; padding: 18px 20px; }
+  .impact h3 { margin: 4px 0 8px; font-size: 1.25rem; }
+  .layers { list-style: none; margin: 12px 0 0; padding: 0; display:grid; gap: 10px; }
+  .layers li { display:grid; grid-template-columns: 4.6rem 1fr; gap: 12px; align-items: baseline; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; }
+  .figure { font-size: 1.7rem; line-height: 1.1; color: var(--accent); font-weight: 500; font-variant-numeric: tabular-nums; }
+  .figure.inline { font-size: 1.35rem; }
+  .impact .limits { font-size: .88rem; color: var(--soft); border-top: 1px solid var(--infoline); padding-top: 10px; margin: 14px 0 0; }
+  details.lawtext { border: 1px solid var(--line); border-radius: 8px; margin: 0 0 8px; }
+  details.lawtext summary { padding: 14px 18px; font-weight: 500; cursor: pointer; min-height: 48px; }
+  details.lawtext .text { border: 0; border-top: 1px solid var(--line); border-radius: 0 0 8px 8px; }
+  section.group:focus { outline: none; }
   @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
 </style>
 </head>
@@ -349,21 +395,143 @@ function referenceBlock(title, path, incoming, totals) {
   return [el("h3", {}, title + " (" + total + ")"), total ? chips : el("p", { class: "soft" }, "Ingen i datagrunnlaget."), holder];
 }
 
+// ---- the explorer: a section at the centre of what it is connected to ----------------------------------------
+// The reader's path through the graph, so that every step can be taken back. Kept in memory for the visit only.
+const trail = [];
+function visit(label) {
+  const hash = location.hash;
+  const at = trail.findIndex(t => t.hash === hash);
+  if (at >= 0) trail.splice(at);
+  trail.push({ hash, label });
+  if (trail.length > 7) trail.shift();
+}
+function trailBar() {
+  if (trail.length < 2) return null;
+  return el("nav", { class: "trail", "aria-label": "Din sti hit" }, el("span", { class: "soft" }, "Din sti: "),
+    el("ol", {}, trail.map((t, i) => el("li", {}, i === trail.length - 1 ? el("span", { "aria-current": "page" }, t.label) : el("a", { href: t.hash }, t.label)))));
+}
+const sectionName = number => (String(number).startsWith("art-") ? "art. " + String(number).slice(4) : "§ " + number);
+const short = (text, n) => { const t = String(text || ""); return t.length > n ? t.slice(0, n - 1).trimEnd() + "…" : t; };
+const KINDS_OF_LINK = {
+  hjemmel: { label: "Gitt med hjemmel her", line: "solid", cls: "g-hjemmel" },
+  henviser: { label: "Viser hit", line: "dashed", cls: "g-henviser" },
+  endrer: { label: "Endrer eller opphever", line: "dotted", cls: "g-endrer" },
+  ut: { label: "Paragrafen viser til", line: "dashed", cls: "g-ut" },
+  eu: { label: "EU-rettsakter i paragrafen", line: "solid", cls: "g-eu" },
+  over: { label: "Står i", line: "solid", cls: "g-over" },
+};
+// One picture of a node and what is nearest to it. Every node is a link; the same content stands as lists below it,
+// so nothing is only in the picture.
+function focusGraph(centre, groups) {
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = (tag, attrs, ...children) => { const n = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs || {})) if (v !== null && v !== undefined) n.setAttribute(k, v); n.append(...children.flat().filter(c => c !== null && c !== undefined)); return n; };
+  const W = 760, H = 470, cx = W / 2, cy = H / 2, rx = 285, ry = 175;
+  const shown = groups.filter(g => g.nodes.length).map(g => ({ ...g, picked: g.nodes.slice(0, g.max || 4) }));
+  const slots = shown.reduce((n, g) => n + g.picked.length + (g.nodes.length > g.picked.length ? 1 : 0), 0);
+  const root = svg("svg", { viewBox: `0 0 ${W} ${H}`, class: "graph", role: "group", "aria-label": "Bilde av " + centre.label + " og det som er nærmest knyttet til den. Det samme står som lister under." });
+  const lines = svg("g", {}), nodes = svg("g", {});
+  let slot = 0;
+  const place = () => { const angle = -Math.PI / 2 + (2 * Math.PI * slot++) / Math.max(slots, 1); return [cx + rx * Math.cos(angle), cy + ry * Math.sin(angle)]; };
+  const box = (x, y, w, h, cls, first, second, hash, title, onClick) => {
+    const inner = [svg("rect", { x: x - w / 2, y: y - h / 2, width: w, height: h, rx: 8, class: "node " + cls }),
+      svg("text", { x, y: second ? y - 3 : y + 5, "text-anchor": "middle", class: "n1" }, first), second ? svg("text", { x, y: y + 14, "text-anchor": "middle", class: "n2" }, second) : null];
+    if (!hash && !onClick) return svg("g", {}, svg("title", {}, title), inner);
+    const a = svg("a", { href: hash ? "#" + hash : "#", "aria-label": title }, svg("title", {}, title), inner);
+    if (onClick) a.addEventListener("click", event => { event.preventDefault(); onClick(); });
+    return a;
+  };
+  for (const g of shown) {
+    const kind = KINDS_OF_LINK[g.key];
+    for (const n of g.picked) {
+      const [x, y] = place();
+      lines.append(svg("line", { x1: cx, y1: cy, x2: x, y2: y, class: "edge " + kind.cls + " " + kind.line }));
+      nodes.append(box(x, y, 168, 46, kind.cls, short(n.label, 24), n.sub ? short(n.sub, 28) : null, n.hash, kind.label + ": " + n.label + (n.sub ? ", " + n.sub : "")));
+    }
+    if (g.nodes.length > g.picked.length) {
+      const [x, y] = place();
+      lines.append(svg("line", { x1: cx, y1: cy, x2: x, y2: y, class: "edge " + kind.cls + " " + kind.line }));
+      nodes.append(box(x, y, 168, 46, kind.cls + " more", "+ " + number(g.nodes.length - g.picked.length) + " til", "se listen under", null,
+        kind.label + ": " + (g.nodes.length - g.picked.length) + " til, se listen under", () => { const t = document.getElementById("liste-" + g.key); if (t) { t.scrollIntoView(); t.focus({ preventScroll: true }); } }));
+    }
+  }
+  nodes.append(box(cx, cy, 210, 58, "centre", short(centre.label, 26), centre.sub ? short(centre.sub, 32) : null, null, centre.label));
+  root.append(lines, nodes);
+  const legend = el("ul", { class: "legend", "aria-label": "Tegnforklaring" }, shown.map(g => el("li", {}, el("span", { class: "swatch " + KINDS_OF_LINK[g.key].cls + " " + KINDS_OF_LINK[g.key].line, "aria-hidden": "true" }), KINDS_OF_LINK[g.key].label + " (" + number(g.nodes.length) + ")")));
+  return el("figure", { class: "graphbox" }, root, legend);
+}
+
 async function section(id) {
-  const [body, incoming, outgoing] = await Promise.all([api("/sections/" + enc(id)), api("/sections/" + enc(id) + "/referred-by", { limit: 1 }),
-                                                       api("/sections/" + enc(id) + "/refers-to", { limit: 1 })]);
+  const [body, incoming, outgoing, acts] = await Promise.all([api("/sections/" + enc(id)), all("/sections/" + enc(id) + "/referred-by"), all("/sections/" + enc(id) + "/refers-to"),
+                                                              api("/sections/" + enc(id) + "/eu-acts")]);
   const s = body.data, d = s.document;
-  const inBlock = referenceBlock("Hva viser til denne paragrafen", "/sections/" + enc(id) + "/referred-by", true, incoming.page.total_by_type);
-  const outBlock = referenceBlock("Hva paragrafen viser til", "/sections/" + enc(id) + "/refers-to", false, outgoing.page.total_by_type);
-  show(
+  const name = sectionName(s.number), law = docName(d.title, d.short_title);
+  const title = (s.number.startsWith("art-") ? "Artikkel " + s.number.slice(4) : "§ " + s.number) + (s.title && !s.title.startsWith("§") ? " " + s.title : "");
+  visit(name + " " + short(law, 26));
+  const fromNode = r => ({ label: r.from_section_id ? sectionName(r.from_section_number) : docName(r.from_document_title, r.from_document_short_title),
+                           sub: r.from_section_id ? docName(r.from_document_title, r.from_document_short_title) : (KIND[(r.from_document_id || "").split(":")[0]] || ""), hash: r.from_section_id ? "section/" + enc(r.from_section_id) : "document/" + enc(r.from_document_id), doc: r.from_document_id, row: r });
+  const unique = nodes => { const seen = new Set(); return nodes.filter(n => !seen.has(n.hash) && seen.add(n.hash)); };
+  const hjemmel = unique(incoming.data.filter(r => r.type === "HJEMLER").map(fromNode));
+  const henviser = unique(incoming.data.filter(r => r.type === "HENVISER_TIL").map(fromNode));
+  const endrer = unique(incoming.data.filter(r => r.type === "ENDRER" || r.type === "OPPHEVER").map(fromNode));
+  const ut = unique(outgoing.data.map(r => r.to_id
+    ? { label: r.to_kind === "section" ? sectionName(r.to_section_number) : docName(r.to_document_title, r.to_document_short_title),
+        sub: r.to_kind === "section" ? docName(r.to_document_title, r.to_document_short_title) : (KIND[r.to_kind] || ""), hash: r.to_kind === "section" ? "section/" + enc(r.to_id) : "document/" + enc(r.to_document_id), row: r }
+    : { label: r.citation || r.href || "ukjent mål", sub: "ikke plassert", hash: null, row: r }).filter(n => n.hash));
+  const notPlaced = outgoing.data.filter(r => !r.to_id);
+  const eu = acts.data.map(a => ({ label: a.act.toUpperCase(), sub: a.carries_out ? "sier selv: gjennomfører" : "nevnt", hash: "eu-act/" + enc(a.act), act: a }));
+  const groups = [
+    { key: "over", nodes: [{ label: law, sub: KIND[d.kind] || d.kind, hash: "document/" + enc(d.id) }], max: 1 },
+    { key: "hjemmel", nodes: hjemmel, max: 4 }, { key: "henviser", nodes: henviser, max: 4 }, { key: "endrer", nodes: endrer, max: 2 },
+    { key: "ut", nodes: ut, max: 3 }, { key: "eu", nodes: eu, max: 3 },
+  ];
+  // --- what is touched if this provision is changed: counted outward from the section, one layer at a time ---
+  const regs = [...new Set(hjemmel.map(n => n.doc))];
+  const refDocs = [...new Set(henviser.map(n => n.doc))];
+  const ownRefs = henviser.filter(n => n.doc === d.id).length;
+  const layer3 = el("div", {}, el("p", { class: "soft" }, regs.length ? "Henter …" : "Ingen forskrifter er gitt med hjemmel her, så det er ikke noe neste ledd å telle."));
+  const impact = el("section", { class: "impact", "aria-labelledby": "impact-title" },
+    el("p", { class: "overline" }, "Verdieksempel 1 · konsekvens av lovendring"),
+    el("h3", { id: "impact-title" }, "Hvis " + name + " endres"),
+    el("p", { class: "soft" }, "Tellingen følger lenkene utover fra paragrafen, ett ledd om gangen. Den sier hva som er knyttet til bestemmelsen, ikke hva en endring vil bety."),
+    el("ol", { class: "layers" },
+      el("li", {}, el("span", { class: "figure" }, number(hjemmel.length)), el("span", {}, el("strong", {}, "Ledd 1: gitt med hjemmel her. "), "Forskrifter og bestemmelser, i " + number(regs.length) + (regs.length === 1 ? " dokument" : " dokumenter") + ", som har denne paragrafen som hjemmel.")),
+      el("li", {}, el("span", { class: "figure" }, number(henviser.length)), el("span", {}, el("strong", {}, "Ledd 1: viser hit. "), "Bestemmelser i " + number(refDocs.length) + (refDocs.length === 1 ? " dokument" : " dokumenter") + " viser til paragrafen" + (ownRefs ? ", " + number(ownRefs) + " av dem i samme lov." : "."))),
+      el("li", {}, el("span", { class: "figure" }, number(eu.length)), el("span", {}, el("strong", {}, "EU-rettsakter. "), "Rettsakter det lenkes til fra selve paragrafen."))),
+    el("h4", {}, "Ledd 2: det som viser til forskriftene under paragrafen"), layer3,
+    el("p", { class: "limits" }, "Ikke med i tellingen: rundskriv, rettsavgjørelser, forarbeider, tjenester og skjemaer. Hvem som bruker tjenestene under bestemmelsen, og hva de koster, er ikke koblet inn ennå."));
+  const list = (key, nodes, empty) => el("section", { class: "group", id: "liste-" + key, tabindex: "-1", "aria-label": KINDS_OF_LINK[key].label },
+    el("h3", {}, KINDS_OF_LINK[key].label + " (" + number(nodes.length) + ")"),
+    nodes.length ? el("ul", { class: "list" }, nodes.map(n => el("li", {}, n.hash ? link(n.hash, n.label + (n.sub && n.sub.length > 12 ? " " + n.sub : "")) : n.label, n.sub && n.sub.length <= 12 ? el("span", { class: "tag", style: "margin-left:8px" }, n.sub) : null,
+      n.row && n.row.evidence ? el("div", { class: "soft" }, "Lest fra: ", n.row.evidence) : null))) : el("p", { class: "soft" }, empty));
+  show(trailBar(),
     el("p", { class: "crumbs" }, link("document/" + enc(d.id), d.title), s.chapters.slice().reverse().map(c => [" › ", c.title || c.number])),
-    el("h2", {}, (s.number.startsWith("art-") ? "Artikkel " + s.number.slice(4) : "§ " + s.number) + (s.title && !s.title.startsWith("§") ? " " + s.title : "")),
+    el("h1", { class: "small" }, title),
     s.status !== "in_force" ? el("p", {}, el("span", { class: "tag strong" }, "Paragrafen er merket som opphevet i kilden")) : null,
     s.number_first ? el("p", { class: "soft" }, "Denne posten står for paragrafene " + s.number_first + " til " + s.number_last + ".") : null,
-    s.text ? el("div", { class: "text" }, s.text) : el("p", { class: "soft" }, "Ingen tekst i datagrunnlaget for denne paragrafen."),
-    ...inBlock, ...outBlock, caveats(incoming));
+    el("div", { class: "explorer" },
+      el("div", {}, el("p", { class: "overline" }, "Utforsker"), el("h2", { class: "small" }, "Paragrafen og det den henger sammen med"),
+        el("p", { class: "soft" }, "Velg en boks for å sette den i midten. Stien øverst viser veien du har gått."), focusGraph({ label: name, sub: law }, groups)),
+      impact),
+    el("details", { class: "lawtext", open: s.text && s.text.length < 1200 ? "" : null }, el("summary", {}, "Paragrafens tekst"),
+      s.text ? el("div", { class: "text" }, s.text) : el("p", { class: "soft" }, "Ingen tekst i datagrunnlaget for denne paragrafen.")),
+    list("hjemmel", hjemmel, "Ingen i datagrunnlaget."), list("henviser", henviser, "Ingen i datagrunnlaget."), endrer.length ? list("endrer", endrer, "") : null,
+    list("ut", ut, "Ingen som er plassert på et dokument i datagrunnlaget."),
+    notPlaced.length ? el("p", { class: "soft" }, number(notPlaced.length) + " henvisninger fra paragrafen er ikke plassert på et dokument i datagrunnlaget, for eksempel til avtaler og dokumenter utenfor de to datasettene.") : null,
+    eu.length ? list("eu", eu, "") : null,
+    incoming.cut || outgoing.cut ? el("p", { class: "soft" }, "Listene er kuttet ved 1000 rader.") : null,
+    caveats(incoming));
   foot(body);
-  if (Object.keys(incoming.page.total_by_type).length) references(inBlock[2], "/sections/" + enc(id) + "/referred-by", true, null).catch(fail);
+  // Layer 2, fetched after the view is shown: how much refers in turn to each regulation issued under the section.
+  if (regs.length) {
+    const BOUND = 40;
+    const briefs = await Promise.all(regs.slice(0, BOUND).map(doc => api("/documents/" + enc(doc), { brief: 1 }).then(b => b.data).catch(() => null)));
+    const known = briefs.filter(Boolean).sort((x, y) => y.referred_by - x.referred_by);
+    const total = known.reduce((n, b) => n + b.referred_by, 0);
+    layer3.replaceChildren(
+      el("p", {}, el("span", { class: "figure inline" }, number(total)), " henvisninger og hjemler lander i sin tur på " + (regs.length > BOUND ? "de " + BOUND + " første av " : "") + "disse " + number(regs.length) + " dokumentene eller paragrafene i dem."),
+      known.filter(b => b.referred_by).length ? el("ul", { class: "list" }, known.filter(b => b.referred_by).slice(0, 5).map(b => el("li", {}, link("document/" + enc(b.id), docName(b.title, b.short_title)), el("span", { class: "tag", style: "margin-left:8px" }, number(b.referred_by) + " viser hit")))) : null,
+      el("p", { class: "soft" }, "Tallet teller alt som viser til dokumentet, ikke bare det som har med denne paragrafen å gjøre."));
+  }
 }
 
 async function documentView(id) {
@@ -376,6 +544,7 @@ async function documentView(id) {
   }
   acts.page.next_after = null;
   const d = body.data;
+  visit(short(docName(d.title, d.short_title), 30));
   const sectionList = el("ul", { class: "list" });
   const addSections = b => sectionList.append(...b.data.map(s => el("li", {}, link("section/" + enc(s.id), (s.number.startsWith("art-") ? "Art. " + s.number.slice(4) : "§ " + s.number) + (s.title && !s.title.startsWith("§") ? " " + s.title : "")),
     s.referred_by ? el("span", { class: "tag", style: "margin-left:8px" }, s.referred_by + " viser hit") : null)));
@@ -386,9 +555,9 @@ async function documentView(id) {
   const carried = acts.data.filter(a => a.carries_out > 0), named = acts.data.filter(a => a.carries_out === 0);
   const actItem = a => el("li", {}, link("eu-act/" + enc(a.act), a.act.toUpperCase()), " ", el("span", { class: "soft" }, a.mentions + (a.mentions === 1 ? " lenke" : " lenker")));
   const inBlock = referenceBlock("Hva viser til dokumentet eller en av paragrafene", "/documents/" + enc(id) + "/referred-by", true, incoming.page.total_by_type);
-  show(
+  show(trailBar(),
     el("p", {}, el("span", { class: "tag strong" }, KIND[d.kind] || d.kind), d.lov_id ? el("span", { class: "tag" }, d.lov_id) : null),
-    el("h2", {}, d.title), d.short_title ? el("p", { class: "soft" }, d.short_title) : null,
+    el("h1", { class: "small" }, d.title), d.short_title ? el("p", { class: "soft" }, d.short_title) : null,
     d.eli ? el("p", { class: "soft" }, "Kjennemerke (ELI): ", d.eli) : null,
     el("h3", {}, "Paragrafer (" + d.sections + ")"), d.sections ? sectionHolder : el("p", { class: "soft" }, "Dokumentet har ingen paragrafer i datagrunnlaget."),
     acts.data.length ? [el("h3", {}, "EU-rettsakter dokumentet lenker til (" + acts.data.length + (acts.page.next_after ? "+" : "") + ")"),
@@ -412,7 +581,8 @@ async function euAct(act) {
   };
   const body = await load(null, null);
   const other = body.page.other_form;
-  show(el("h2", {}, "EU-rettsakt " + act.toUpperCase()),
+  visit("EU " + act.toUpperCase());
+  show(trailBar(), el("h1", { class: "small" }, "EU-rettsakt " + act.toUpperCase()),
     el("p", { class: "soft" }, "Nummeret er hentet fra lenken i kilden, slik det står der. Lover og forskrifter som lenker til rettsakten:"),
     other ? el("p", {}, "Samme nummer er også skrevet ", link("eu-act/" + enc(other.act), other.act.toUpperCase()), " i lenker, i " + other.documents +
       (other.documents === 1 ? " dokument" : " dokumenter") + " som ikke står i denne listen. De to skrivemåtene er ikke slått sammen, fordi det ikke er kjent hva stjernen betyr.") : null,

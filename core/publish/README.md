@@ -70,6 +70,12 @@ The front page says what the portal can be used for today and what is on its way
 
 The look follows Designsystemet from Digdir as far as a page with no library can: neutral surface, blue accent, 4 and 8 px rounding, a visible focus ring, targets of at least 44 px, light and dark by the reader's setting. No script, style or font is fetched from another site; Inter is used where the reader's machine has it. The text is bokmål in plain language. Checked by measuring in a browser: every text against its background is at least 5.8 to 1, and the page has no sideways scroll at 375 px. A full check against WCAG 2.1 AA with a screen reader has not been done.
 
+## The explorer
+
+A section's page is an explorer, after the owner's demo page and on real data only. The section stands at the centre of a picture of what it is connected to: the document it stands in, what is issued under it, what refers to it, what it refers to, and the EU acts linked from inside it. Every box is a link that puts that box at the centre; a trail at the top shows the path taken and leads back. The same content stands as lists under the picture, so nothing is only in the picture.
+
+Beside it, "Hvis § N endres" counts outward one layer at a time: what is issued under the section and what refers to it (layer 1), and what in turn refers to those regulations (layer 2, from each document's own count). It says what is connected to the provision, not what a change would mean, and it lists what is not counted. No severity, no confidence and no proposal is shown: the build has no model behind it.
+
 ## Reports from readers (issue #131)
 
 Each view of the portal ends with a form. `netlify/functions/feedback.mjs` turns a report into an issue with the label `feedback`. It needs the environment variable `GITHUB_FEEDBACK_TOKEN` on the host: a fine-grained GitHub token for this repository with "Issues: read and write" and nothing else. Without it the page offers a link to GitHub instead. The design, and the rule that a reader's text is never an instruction, are in [docs/design/2026-12-20-feedback-from-the-portal.md](../../docs/design/2026-12-20-feedback-from-the-portal.md).
