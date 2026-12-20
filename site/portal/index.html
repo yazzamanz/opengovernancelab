@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lovgraf Norge – se hva en lovbestemmelse henger sammen med</title>
-<meta name="description" content="Et åpent kildekodeprosjekt, ikke en offentlig tjeneste. Kunnskapsgraf over gjeldende norske lover og sentrale forskrifter: hva som viser til en paragraf, hvilke EU-rettsakter regelverket lenker til, og søk i lovteksten.">
+<meta name="description" content="Betaversjon. Et privat initiativ og åpent kildekodeprosjekt, ikke en offentlig tjeneste. Kunnskapsgraf over gjeldende norske lover og sentrale forskrifter: hva som viser til en paragraf, hvilke EU-rettsakter regelverket lenker til, og søk i lovteksten.">
 <style>
   /* Farger, typografi og former følger Designsystemet (Digdir): nøytral flate, blå aksent, tydelig fokus, 4 og 8 px
      avrunding. Ingen skrift eller kode hentes fra andre nettsteder; Inter brukes der den finnes på maskinen. */
@@ -48,6 +48,8 @@
   .brand .mark { width: 36px; height: 36px; border-radius: 6px; background: var(--accent); color: var(--on-accent); display:grid; place-items:center; font-weight: 600; }
   .brand strong { display:block; font-weight: 600; line-height: 1.2; }
   .brand span span { display:block; font-size: .82rem; color: var(--soft); }
+  .brand .beta { display:inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 4px; font-size: .74rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
+                 color: var(--warn); background: var(--warnbg); border: 1px solid var(--warnline); vertical-align: 2px; }
   nav ul { list-style:none; display:flex; gap: 4px 18px; flex-wrap: wrap; margin:0; padding:0; }
   nav a { display:inline-block; padding: 10px 2px; color: var(--ink); text-decoration: none; border-bottom: 2px solid transparent; }
   nav a:hover { border-bottom-color: var(--accent); }
@@ -166,7 +168,7 @@
   <div class="wrap">
     <a class="brand" href="#" aria-label="Lovgraf Norge, til forsiden">
       <span class="mark" aria-hidden="true">L</span>
-      <span><strong>Lovgraf Norge</strong><span>Åpent kildekodeprosjekt · ikke en offentlig tjeneste</span></span>
+      <span><strong>Lovgraf Norge <span class="beta">Beta</span></strong><span>Privat initiativ · ikke en offentlig tjeneste</span></span>
     </a>
     <nav aria-label="Hovedmeny">
       <ul>
@@ -256,7 +258,7 @@ function foot(body) {
   if (newest) { pill.hidden = false; pill.replaceChildren("Lover per " + day(asOf.laws) + " · forskrifter per " + day(asOf.regulations)); }
   const dates = body.build.law_data_as_of || {};
   footer.append(
-    el("p", {}, el("strong", {}, "Lovgraf Norge er et åpent kildekodeprosjekt fra Open Governance Lab, ikke en tjeneste fra en offentlig myndighet.")),
+    el("p", {}, el("strong", {}, "Betaversjon. Lovgraf Norge er et privat initiativ og et åpent kildekodeprosjekt, ikke en tjeneste fra en offentlig myndighet.")),
     el("p", {}, "Lovdata endret sist lovene ", (dates.laws || "ukjent").slice(0, 10), " og forskriftene ", (dates.regulations || "ukjent").slice(0, 10),
        ". Lovdata endrer filene hver natt; denne siden følger ikke med før et nytt bygg er lagt ut. Bygg ", el("code", {}, body.build.id), "."),
     ...body.provenance.map(p => el("p", {}, p.attribution, " Lisens: ", p.licence || "ikke oppgitt", p.licence_verified ? " (bekreftet)." : " (ikke bekreftet).")));
@@ -303,7 +305,7 @@ async function home() {
   const about = el("ul", {});
   show(
     el("div", { class: "hero" },
-      el("p", { class: "overline" }, "Åpen kunnskapsgraf over norsk regelverk"),
+      el("p", { class: "overline" }, "Åpen kunnskapsgraf over norsk regelverk · beta"),
       el("h1", {}, "Se hva en lovbestemmelse henger sammen med."),
       el("p", { class: "lead" }, "Lovgraf Norge kobler gjeldende lover og sentrale forskrifter sammen, paragraf for paragraf. Du kan se hva som viser til en bestemmelse, hvilke EU-rettsakter regelverket lenker til, og søke i lovteksten. Alt er lest fra åpne kilder, og hver side viser hvor opplysningene kommer fra.")),
     stats,
@@ -335,7 +337,9 @@ async function home() {
     el("li", {}, body ? "Lovdata endret sist lovene " + day(dates.laws) + " og forskriftene " + day(dates.regulations) + ". Portalen følger ikke med før et nytt bygg er lagt ut." : "Datoen for lovdataene kunne ikke hentes."),
     el("li", {}, "Bare lover og sentrale forskrifter som gjelder nå, er med. Et dokument som ikke er her, er ikke dermed opphevet."),
     el("li", {}, "Dette er data lest av et program. Det er ikke juridisk rådgivning, og det er ikke en uttalelse om hva som er gjeldende rett."),
-    el("li", {}, "Lovgraf Norge er et åpent kildekodeprosjekt fra Open Governance Lab og et første utkast. Det er ikke en tjeneste fra en offentlig myndighet, og ingen myndighet står bak innholdet."),
+    el("li", {}, el("strong", {}, "Dette er en betaversjon. "), "Innholdet kan ha feil og mangler, og sidene endres uten varsel."),
+    el("li", {}, "Lovgraf Norge er utviklet av en privatperson, Jan Eivind Raa Danielsen, som et personlig initiativ under navnet Open Governance Lab. Det er ikke en tjeneste fra en offentlig myndighet, og ingen myndighet står bak innholdet."),
+    el("li", {}, "Takk til Aker ASA for tokens til å bygge løsningen."),
     el("li", {}, "Alt er åpen kildekode: ", el("a", { href: "https://github.com/yazzamanz/opengovernancelab", rel: "noopener" }, "prosjektet på GitHub"), "."));
   if (body) {
     const rows = Object.fromEntries(body.data.tables.map(t => [t.table, t.rows]));

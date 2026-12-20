@@ -218,7 +218,10 @@ def test_the_explorer_shows_a_section_among_its_relations_with_no_example_figure
     """What can be read from the source of the view: every node is a link, the same content stands as lists, and the
     count of what a change touches says what it is and what it leaves out."""
     page = (ROOT / "site" / "portal" / "index.html").read_text("utf-8")
-    assert "Lovgraf Norge er et åpent kildekodeprosjekt fra Open Governance Lab, ikke en tjeneste fra en offentlig myndighet." in page
+    assert "Betaversjon. Lovgraf Norge er et privat initiativ og et åpent kildekodeprosjekt, ikke en tjeneste fra en offentlig myndighet." in page
+    assert '<span class="beta">Beta</span>' in page and "Dette er en betaversjon. " in page
+    # the owner asked on 20 Dec 2026 to be named as the private person behind it, and to thank Aker ASA
+    assert "utviklet av en privatperson, Jan Eivind Raa Danielsen, som et personlig initiativ" in page and "Takk til Aker ASA for tokens til å bygge løsningen." in page
     assert "ikke en offentlig tjeneste" in page and "fra andre dokumenter lander i sin tur" in page and "Hva henger sammen med " in page
     assert "function focusGraph(" in page and 'role: "group"' in page and "Det samme står som lister under" in page
     assert 'id: "liste-" + key' in page and "function trailBar()" in page and '"aria-current": "page"' in page
