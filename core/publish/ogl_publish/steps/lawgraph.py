@@ -158,15 +158,19 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
                 f"{len(documents)} documents, {len(chapters)} chapters, {len(sections)} sections")
     build.check("lawgraph: every reference edge of the graph is a row", len(references) == edges_in_graph and not_from_a_known_node == 0,
                 f"{len(references)} rows for {edges_in_graph} edges; {not_from_a_known_node} edges from or to a node that is not in the graph")
-    build.check("lawgraph: every section stands in a document that is a row",
-                all(r["document_id"] in documents for r in build.rows("section")))
-    build.check("lawgraph: every chapter a section or chapter names is a row",
-                all(r["chapter_id"] is None or r["chapter_id"] in chapters for r in build.rows("section"))
-                and all(r["parent_chapter_id"] is None or r["parent_chapter_id"] in chapters for r in build.rows("chapter")))
+    build.check_none("lawgraph: every section stands in a document that is a row",
+                     (r["id"] for r in build.rows("section") if r["document_id"] not in documents))
+    build.check_none("lawgraph: every chapter a section or chapter names is a row",
+                     [r["id"] for r in build.rows("section") if r["chapter_id"] is not None and r["chapter_id"] not in chapters]
+                     + [r["id"] for r in build.rows("chapter") if r["parent_chapter_id"] is not None and r["parent_chapter_id"] not in chapters])
     known = documents | sections | chapters
-    build.check("lawgraph: a placed reference lands on a row", all(r["to_id"] is None or r["to_id"] in known for r in references))
-    build.check("lawgraph: the graph is not empty", bool(documents) and bool(sections))
+    build.check_none("lawgraph: a placed reference lands on a row", (r["id"] for r in references if r["to_id"] is not None and r["to_id"] not in known))
+    build.check("lawgraph: the graph is not empty", bool(documents) and bool(sections), f"{len(documents)} documents, {len(sections)} sections")
     meta = graph.get("meta", {})
+    dates = meta.get("pack_dates") or {}
+    if dates:
+        # When the law data is from is read from the graph, which has it from the packs. It is not typed by hand.
+        build.state(INPUT, as_of="; ".join(f"{name} {dates[name]}" for name in sorted(dates)))
     build.notes["law_graph"] = {key: meta.get(key) for key in ("schema_version", "source", "pack_dates", "files", "documents",
                                                                "documents_without_sections", "resolved_reference_edges")}
     build.notes["law_graph"]["references_not_placed"] = sum(1 for r in references if r["to_id"] is None)

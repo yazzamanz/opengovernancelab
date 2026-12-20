@@ -34,6 +34,7 @@ from typing import Any
 from bs4 import BeautifulSoup
 from bs4.element import Tag
 
+from law_graph_agent.packs import pack_date
 from law_graph_agent.parser import _article_section_id, _detect_document_kind, _detect_lov_id
 
 from ..build import Build
@@ -194,6 +195,8 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     links_in_files = 0
     files_with_links: Counter[str] = Counter()
     for name in INPUTS:
+        # When Lovdata last changed the pack is read from the pack: the time of its newest file.
+        build.state(name, as_of=pack_date(Path(build.input(name).path)))
         for member, html in _members(Path(build.input(name).path)):
             found = mentions_in(member, html)
             links_in_files += len(re.findall(r'href="eu/', html))
@@ -213,8 +216,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
                       "names": count["names"]} for (act, document), count in pairs.items()))
     left_out = sorted({r["document_id"] for r in rows} - documents)
     build.check("euacts: every link to an EU act in the packs is a row", len(rows) == links_in_files, f"{len(rows)} rows, {links_in_files} links in the files")
-    build.check("euacts: every mention stands in a document that is a row", not left_out,
-                f"{len(left_out)} documents with links are not in the law graph: {left_out[:5]}")
+    build.check_none("euacts: every mention stands in a document that is a row", left_out)
     build.check("euacts: acts per document and documents per act are the same pairs",
                 sum(p["mentions"] for p in build.rows("eu_act_document")) == len(rows))
     build.notes["eu_acts"] = {

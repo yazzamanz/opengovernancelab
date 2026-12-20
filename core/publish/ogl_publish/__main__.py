@@ -9,7 +9,7 @@ from pathlib import Path
 
 from .build import Build, BuildFailed, Input, publish
 from .steps import euacts, lawgraph
-from .store import load, open_readonly
+from .store import load
 
 STEPS = (lawgraph.run, euacts.run)
 LOVDATA = "Inneholder data under Norsk lisens for offentlige data (NLOD 2.0) tilgjengeliggjort av Stiftelsen Lovdata."
@@ -17,10 +17,10 @@ LOVDATA = "Inneholder data under Norsk lisens for offentlige data (NLOD 2.0) til
 
 def _build(args: argparse.Namespace) -> int:
     inputs = [Input(name=lawgraph.INPUT, path=str(args.corpus_graph), source="lovdata", licence="NLOD-2.0", licence_verified=True,
-                    attribution=LOVDATA, as_of=args.law_data_as_of, retrieved_at=args.retrieved_at)]
-    for name, path, as_of in (("laws_pack", args.laws, args.laws_as_of), ("regulations_pack", args.forskrifter, args.forskrifter_as_of)):
+                    attribution=LOVDATA, retrieved_at=args.retrieved_at)]
+    for name, path in (("laws_pack", args.laws), ("regulations_pack", args.forskrifter)):
         inputs.append(Input(name=name, path=str(path), source="lovdata", licence="NLOD-2.0", licence_verified=True,
-                            attribution=LOVDATA, as_of=as_of, retrieved_at=args.retrieved_at))
+                            attribution=LOVDATA, retrieved_at=args.retrieved_at))
     build = Build(inputs)
     for step in STEPS:
         step(build, vars(args))
@@ -46,7 +46,7 @@ def _serve(args: argparse.Namespace) -> int:
 
     from .api import Api
 
-    api = Api(open_readonly(args.database))
+    api = Api(args.database)
     site = args.site.resolve() if args.site else None
     kinds = {".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8"}
 
@@ -75,9 +75,6 @@ def main(argv: list[str] | None = None) -> int:
     build.add_argument("--corpus-graph", type=Path, required=True, help="the combined law graph (build_corpus_graph.py)")
     build.add_argument("--laws", type=Path, required=True, help="Lovdata's pack of current laws")
     build.add_argument("--forskrifter", type=Path, required=True, help="Lovdata's pack of current central regulations")
-    build.add_argument("--laws-as-of")
-    build.add_argument("--forskrifter-as-of")
-    build.add_argument("--law-data-as-of", help="when Lovdata last changed the packs, if known")
     build.add_argument("--retrieved-at", help="when the packs were fetched")
     build.add_argument("--out", type=Path, required=True, help="the folder that holds builds")
     build.add_argument("--publish", action="store_true", help="point current.json at the build when it passes")

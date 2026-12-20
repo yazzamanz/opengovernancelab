@@ -83,11 +83,11 @@ def pack(path: Path, files: dict[str, str]) -> Path:
     return path
 
 
-def make_build(tmp_path: Path, graph: dict | None = None) -> Build:
+def make_build(tmp_path: Path, graph: dict | None = None, **stated) -> Build:
     tmp_path.mkdir(parents=True, exist_ok=True)
     path = tmp_path / "graph.json"
     path.write_text(json.dumps(graph or small_graph()), "utf-8")
-    lovdata = dict(source="lovdata", licence="NLOD-2.0", licence_verified=True, attribution="Lovdata, NLOD 2.0", as_of="2026-12-18")
+    lovdata = {**dict(source="lovdata", licence="NLOD-2.0", licence_verified=True, attribution="Lovdata, NLOD 2.0"), **stated}
     build = Build([Input(name="law_graph", path=str(path), **lovdata),
                    Input(name="laws_pack", path=str(pack(tmp_path / "laws.tar.bz2", {"nl/nl-20010101-001.xml": LAW_FILE})), **lovdata),
                    Input(name="regulations_pack", path=str(pack(tmp_path / "regs.tar.bz2", {"sf/sf-20020202-0002.xml": REG_FILE})), **lovdata)])
@@ -99,7 +99,7 @@ def make_build(tmp_path: Path, graph: dict | None = None) -> Build:
 @pytest.fixture
 def api(tmp_path: Path) -> Api:
     folder = make_build(tmp_path).write(tmp_path / "builds")
-    return Api(open_readonly(load(folder, tmp_path / "served")))
+    return Api(load(folder, tmp_path / "served"))
 
 
 def get(api: Api, path: str, query: str = "") -> dict:
@@ -273,6 +273,85 @@ def test_the_api_document_lists_every_route(api: Api):
     document = openapi()
     assert set(document["paths"]) == {route.path for route in ROUTES}
     assert api.answer("GET", "/v1/openapi.json", "")[1] == document
+
+
+# --- QA on PR 128 -------------------------------------------------------------------------------------------
+
+def test_many_threads_on_one_api_get_the_same_answers_as_one(api: Api):
+    import threading
+
+    requests = [(f"/v1/sections/{S1}", ""), (f"/v1/sections/{S1}/referred-by", ""), (f"/v1/documents/{LAW}/referred-by", "limit=2"),
+                ("/v1/search", "q=prøving"), ("/v1/lookup", f"document={LAW}&number=2"), (f"/v1/sections/{S2}/refers-to", "")]
+    expected = [json.dumps(api.answer("GET", path, query), sort_keys=True) for path, query in requests]
+    wrong: list[str] = []
+
+    def work() -> None:
+        for _ in range(150):
+            for (path, query), right in zip(requests, expected):
+                try:
+                    got = json.dumps(api.answer("GET", path, query), sort_keys=True)
+                except Exception as error:  # noqa: BLE001 - any fault in a thread is a wrong answer here
+                    got = repr(error)
+                if got != right:
+                    wrong.append(f"{path}: {got[:120]}")
+
+    threads = [threading.Thread(target=work) for _ in range(8)]
+    for thread in threads:
+        thread.start()
+    for thread in threads:
+        thread.join()
+    assert wrong == []
+
+
+def test_the_build_id_covers_what_the_build_says_about_its_inputs(tmp_path: Path):
+    root = tmp_path / "builds"
+    verified = make_build(tmp_path / "a").write(root)
+    not_verified = make_build(tmp_path / "b", licence_verified=False).write(root)
+    other_date = make_build(tmp_path / "c", retrieved_at="2026-12-19").write(root)
+    assert len({verified, not_verified, other_date}) == 3
+    assert all(i["licence_verified"] is False for i in json.loads((not_verified / "build.json").read_text())["inputs"])
+    assert json.loads((other_date / "build.json").read_text())["inputs"][0]["retrieved_at"] == "2026-12-19"
+
+
+def test_a_build_folder_that_was_changed_is_not_written_over(tmp_path: Path):
+    root = tmp_path / "builds"
+    folder = make_build(tmp_path / "a").write(root)
+    manifest = json.loads((folder / "build.json").read_text())
+    manifest["inputs"][0]["licence_verified"] = False
+    (folder / "build.json").write_text(json.dumps(manifest))
+    with pytest.raises(BuildFailed, match="left as it is"):
+        make_build(tmp_path / "b").write(root)
+    assert json.loads((folder / "build.json").read_text())["inputs"][0]["licence_verified"] is False
+
+
+def test_the_date_of_the_law_data_is_read_from_the_graph(api: Api):
+    entry = get(api, f"/v1/sections/{S1}")["provenance"][0]
+    assert entry["as_of"] == "laws 2026-12-16T02:31:31Z; regulations 2026-12-18T02:31:43Z"
+
+
+def test_a_failed_check_says_what_failed(tmp_path: Path):
+    broken = small_graph()
+    broken["nodes"][6]["law_id"] = "forskrift:missing"
+    with pytest.raises(BuildFailed, match=r"every section stands in a document that is a row: 1 offending, first: \['section:2002-02-02-2:paragraf-1'\]"):
+        make_build(tmp_path, broken).write(tmp_path / "builds")
+
+
+def test_a_fault_of_the_server_is_answered_in_one_sentence(api: Api, monkeypatch, capsys):
+    import ogl_publish.api as module
+
+    def broken(request):
+        raise RuntimeError("secret detail")
+    route = next(r for r in module.ROUTES if r.path == "/v1/documents/{id}")
+    monkeypatch.setattr(api, "routes", [(route.pattern, module.Route(route.path, route.summary, broken))])
+    status, body = api.answer("GET", f"/v1/documents/{LAW}", "")
+    assert status == 500 and set(body) == {"error", "build"} and "secret" not in json.dumps(body)
+    assert "secret detail" in capsys.readouterr().err
+
+
+def test_the_sign_for_section_is_not_a_search_word(api: Api):
+    body = get(api, "/v1/search", "q=§ 1")
+    assert any("/v1/lookup" in caveat for caveat in body["caveats"])
+    assert api.answer("GET", "/v1/search", "q=§")[0] == 400
 
 
 # --- EU acts (issue #118) -----------------------------------------------------------------------------------
