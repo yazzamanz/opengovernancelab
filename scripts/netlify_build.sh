@@ -50,9 +50,8 @@ echo "== plain files"
 echo "== the page's own reader, run over the folder, against the database (stops here if they differ)"
 "$PYTHON" scripts/check_export.py "$WORK/served/$build.sqlite" dist
 
-# The earlier page for six sections and 357 kommuner, with the data file it reads, kept at its own address.
-mkdir -p dist/forvaltningstvilling
-cp site/index.html dist/forvaltningstvilling/index.html
-cp -r site/data dist/forvaltningstvilling/data
+# The earlier page for six sections (site/index.html) is not copied into dist/. Its data file is built from sources whose
+# licence the contract marks as not verified (SSB, Klass, Felles datakatalog), and issue #125 says such data is linked
+# and counted, not offered for download, until the publisher has confirmed.
 
 echo "== done: build $build in dist/"
