@@ -572,13 +572,29 @@ def service_areas_of(db: sqlite3.Connection, where: str = "", args: tuple[Any, .
                                                    "document_short_title", "age_rule_section_id", "age_rule_ref", "evidence", "link_class", "review_status")})
     for key, area in areas.items():
         area["cost_lines"] = [dict(r, functions=json.loads(r["functions"])) for r in map(dict, db.execute('SELECT * FROM "service_area_cost" WHERE service_area_id = ? ORDER BY id', (key,)))]
+    if _has_table(db, "service_type"):
+        # The project's own draft description of the services in the area: what a service is and who receives it. Unreviewed.
+        for row in map(dict, db.execute('SELECT id, label, level, recipients, legal_bases, service_area_id FROM "service_type" WHERE service_area_id IS NOT NULL ORDER BY id')):
+            if row["service_area_id"] in areas:
+                areas[row.pop("service_area_id")].setdefault("service_types", []).append(row)
+        for area in areas.values():
+            area.setdefault("service_types", [])
     return list(areas.values())
+
+
+def area_tables(db: sqlite3.Connection) -> tuple[str, ...]:
+    """The tables an answer about service areas is made of: with service types in the build, their description is in it too."""
+    return SERVICE_TABLES + (("service_type",) if _has_table(db, "service_type") else ())
+
+
+def _area_caveats(db: sqlite3.Connection, *more: str) -> tuple[str, ...]:
+    return (SERVICE_AREAS_ARE, SERVICE_FIGURES) + ((SERVICE_TYPES_ARE,) if _has_table(db, "service_type") else ()) + more
 
 
 def service_areas(request: Request) -> Answer:
     """Every service area the project has linked to a section, with its figures (value cases 1 and 6, a draft)."""
     _has_service_areas(request.db)
-    return Answer(service_areas_of(request.db), SERVICE_TABLES, statements=CURATED, caveats=(SERVICE_AREAS_ARE, SERVICE_FIGURES, CURRENT_LAW_ONLY))
+    return Answer(service_areas_of(request.db), area_tables(request.db), statements=CURATED, caveats=_area_caveats(request.db, CURRENT_LAW_ONLY))
 
 
 def service_area(request: Request) -> Answer:
@@ -586,18 +602,22 @@ def service_area(request: Request) -> Answer:
     found = service_areas_of(request.db, "WHERE service_area_id = ?", (request.path_args["id"],))
     if not found:
         raise ApiError(404, f"no service area has the id {request.path_args['id']!r} in this build")
-    return Answer(found[0], SERVICE_TABLES, statements=CURATED, caveats=(SERVICE_AREAS_ARE, SERVICE_FIGURES))
+    return Answer(found[0], area_tables(request.db), statements=CURATED, caveats=_area_caveats(request.db))
 
 
 def section_service_areas(request: Request) -> Answer:
     """The service areas the project has linked from this section: none for nearly every section."""
     _has_service_areas(request.db)
     request.one("section", request.path_args["id"])
-    return Answer(service_areas_of(request.db, "WHERE section_id = ?", (request.path_args["id"],)), SERVICE_TABLES, statements=CURATED,
-                  caveats=(SERVICE_AREAS_ARE, SERVICE_FIGURES))
+    return Answer(service_areas_of(request.db, "WHERE section_id = ?", (request.path_args["id"],)), area_tables(request.db), statements=CURATED,
+                  caveats=_area_caveats(request.db))
 
 
-KOMMUNE_COST_FIELDS = "cost_id, region_code, region_name, gross, net, net_share_of_kommune_net_pct, users, net_kroner_per_user, residents, net_kroner_per_resident"
+KOMMUNE_COST_FIELDS = ("cost_id, region_code, region_name, gross, net, net_share_of_kommune_net_pct, users, net_kroner_per_user, residents, net_kroner_per_resident, "
+                       "own_production, purchased_production, transfers, not_in_the_split, user_fees, operating_income")
+COST_ELEMENTS = ("The parts of a line are SSB's own figures for the kommune: the kommune's own production, services bought from others, and transfers. "
+                 "They do not always add up to SSB's gross figure; what is left over is shown as not split. What users paid is an income and is not "
+                 "a part of the gross figure. Net expenditure is SSB's own figure, not worked out here from the others.")
 
 
 def service_area_kommuner(request: Request) -> Answer:
@@ -650,7 +670,7 @@ def service_area_kommune(request: Request) -> Answer:
     forecasts = kommune_forecasts_of(request.db, "WHERE service_area_id = ? AND region_code = ?", (area, code))
     lines = [dict({k: v for k, v in r.items() if k not in ("region_code", "region_name")}, forecast=forecasts.get((r["cost_id"], code), [])) for r in rows]
     return Answer({"service_area_id": area, "region_code": code, "region_name": rows[0]["region_name"], "lines": lines}, FORECAST_TABLES,
-                  statements=FORECAST_STATEMENTS, caveats=(FORECAST_IS, SERVICE_FIGURES))
+                  statements=FORECAST_STATEMENTS, caveats=(FORECAST_IS, COST_ELEMENTS, SERVICE_FIGURES))
 
 
 COUNTED_FROM_SSB = {"link_class": "asserted", "review_status": None, "meaning": "figures from SSB's KOSTRA tables, put on the lines of cost the project has defined from KOSTRA functions"}
@@ -1000,6 +1020,9 @@ NORWEGIAN: dict[str, str] = {
                   "det årets priser. Priser, lønn, hvor mange i gruppen som bruker tjenesten, og hva kommunen bestemmer, er holdt uendret. Et lavere "
                   "tall er færre innbyggere ganget med samme beløp; det er ikke en innsparing noen har funnet. Framskrivingen for en liten kommune er "
                   "usikker, og det sier SSB selv. Kostnadslinjer uten aldersgruppe har ingen framskriving."),
+    COST_ELEMENTS: ("Delene av en kostnadslinje er SSBs egne tall for kommunen: kommunens egen produksjon, tjenester kjøpt fra andre, og overføringer. "
+                    "De summerer seg ikke alltid til SSBs bruttotall; det som blir til overs, vises som ikke fordelt. Det brukerne betalte, er en inntekt "
+                    "og ikke en del av bruttotallet. Netto driftsutgifter er SSBs eget tall og er ikke regnet ut her fra de andre."),
     SERVICE_FIGURES: ("Tallene gjelder hele tjenesteområdet, ikke paragrafen: ingenting her sier hva én bestemmelse koster. De er kommunenes "
                       "regnskap for siste år i SSBs KOSTRA (kommunen med sine foretak), ikke budsjett, og brukerne SSB teller. Et tall for landet "
                       "er summen av kommunene som har et tall; SSB holder tilbake små tall for enkeltkommuner, så summen kan være lavere enn SSBs "

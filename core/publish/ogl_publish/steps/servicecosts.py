@@ -48,6 +48,7 @@ INPUTS = (LINKS, COSTS)
 # Norway has 357 kommuner in 2026. Far fewer records means the accounts were not read whole.
 FEWEST_KOMMUNER = 300
 COVERS = "the records, in the file's order, without the times their sources were fetched"
+ELEMENTS = ("own_production", "purchased_production", "transfers", "not_in_the_split", "user_fees", "operating_income")
 AMOUNTS = ("gross", "net", "user_fees", "own_production", "purchased_production")
 
 SERVICE_AREA_LINK = Table(
@@ -94,6 +95,12 @@ SERVICE_AREA_COST_KOMMUNE = Table(
     columns=(
         Column("cost_id", nullable=False), Column("service_area_id", nullable=False), Column("region_code", nullable=False, description="the kommune's number"),
         Column("region_name", nullable=False), Column("gross", "integer", nullable=False), Column("net", "integer", nullable=False),
+        Column("own_production", "integer", description="the part of gross expenditure that is the kommune's own production (KOSTRA AGD4)"),
+        Column("purchased_production", "integer", description="the part that is services bought from others in place of own production (AGD51)"),
+        Column("transfers", "integer", description="the part that is transfers (AG34)"),
+        Column("not_in_the_split", "integer", description="gross less the three parts above; SSB's parts do not always add up to its gross figure"),
+        Column("user_fees", "integer", description="what users paid (art 600); an income, not a part of gross expenditure"),
+        Column("operating_income", "integer", description="operating income on the line (AGD14)"),
         Column("net_share_of_kommune_net_pct", "real", description="the line's share of the kommune's whole net operating expenditure"),
         Column("users", "integer", description="empty when SSB gives no count for the kommune"),
         Column("net_kroner_per_user", "integer"), Column("residents", "integer"), Column("net_kroner_per_resident", "integer"),
@@ -155,6 +162,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
             per_kommune.append({
                 "cost_id": line["id"], "service_area_id": line["service_area"], "region_code": kommune["region_code"], "region_name": kommune["region_name"],
                 "gross": line["gross"], "net": line["net"], "net_share_of_kommune_net_pct": line.get("net_share_of_kommune_net_pct"),
+                **{name: line.get(name) for name in ELEMENTS},
                 "users": per_user.get("users"), "net_kroner_per_user": per_user.get("net_kroner"),
                 "residents": per_resident.get("residents"), "net_kroner_per_resident": per_resident.get("net_kroner"),
             })
@@ -222,6 +230,10 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     build.check_none("service areas: a projected cost follows the projected residents",
                      sorted({f"{r['cost_id']} {r['region_code']} {r['alternative']} {r['year']}" for r, now in placed if r["net_at_unchanged_cost_per_resident"] is not None
                              and abs(r["net_at_unchanged_cost_per_resident"] * now["residents"] - now["net"] * r["residents"]) > now["residents"]}))
+    build.check_none("service areas: the parts of a kommune's gross expenditure and what is left over add up to it",
+                     sorted(f"{r['cost_id']} {r['region_code']}" for r in per_kommune
+                            if None not in (r["own_production"], r["purchased_production"], r["transfers"], r["not_in_the_split"])
+                            and r["own_production"] + r["purchased_production"] + r["transfers"] + r["not_in_the_split"] != r["gross"]))
     build.check_none("service areas: no kommune has a line twice", [k for k, n in Counter((r["cost_id"], r["region_code"]) for r in per_kommune).items() if n > 1])
     # The sums are made a second way, from the rows per kommune, so a slip above stops the build.
     for name in ("gross", "net"):

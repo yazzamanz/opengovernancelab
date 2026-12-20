@@ -184,8 +184,8 @@ def area_link(n: int, area: str, label: str, level: str, group: str, section: st
 
 def kommune_costs(code: str, name: str, gross: int, net: int, users: int | None, residents: int) -> dict:
     """A record as ``run_kommune_costs.py`` writes it, with two lines: one with users from SSB and one without."""
-    line = {"service_area": AREA, "functions": ["kostra:funksjon:201", "kostra:funksjon:211"], "gross": gross, "net": net, "user_fees": 10, "own_production": gross - 20,
-            "purchased_production": 20, "net_share_of_kommune_net_pct": 14.7}
+    line = {"service_area": AREA, "functions": ["kostra:funksjon:201", "kostra:funksjon:211"], "gross": gross, "net": net, "user_fees": 10, "own_production": gross - 25,
+            "purchased_production": 20, "transfers": 3, "not_in_the_split": 2, "operating_income": 60, "net_share_of_kommune_net_pct": 14.7}
     return {"id": f"costs:{code}", "type": "kommune_service_costs", "region_code": code, "region_name": name, "year": "2025", "unit": "1000 NOK",
             "source_details": [{"table": "ssb:table:12367", "retrieved_at": "2026-12-20T19:00:00Z"}],
             "lines": [dict(line, id="cost:proving", label="Prøving, med lokaler",
@@ -194,7 +194,8 @@ def kommune_costs(code: str, name: str, gross: int, net: int, users: int | None,
                                          # SSB's projection of the group: more in 2030 and as many as today in 2040 in the main alternative
                                          "projected_residents": {"MMMM": {"2030": residents * 6 // 5, "2040": residents}, "LLML": {"2030": residents * 4 // 5, "2040": residents * 2 // 3},
                                                                  "HHMH": {"2030": residents * 4 // 3, "2040": residents * 7 // 5}}}),
-                      dict(line, id="cost:proving-annet", label="Annen prøving", gross=5, net=4, own_production=5, purchased_production=0, user_fees=0, per_user=None, per_resident=None)]}
+                      dict(line, id="cost:proving-annet", label="Annen prøving", gross=5, net=4, own_production=5, purchased_production=0, transfers=0, not_in_the_split=0, user_fees=0,
+                           per_user=None, per_resident=None)]}
 
 
 AREA_LINKS = [area_link(1, AREA, "Prøving", "kommune", "group:age:1-5", S2), area_link(2, AREA_FYLKE, "Vidaregåande prøving", "fylkeskommune", "group:age:16-18", S1)]
@@ -961,7 +962,7 @@ def test_a_section_comes_with_the_service_area_the_project_linked_it_to_and_the_
     assert (with_users["residents"], with_users["net_kroner_per_resident"]) == (50, 21000)
     assert (without["users"], without["users_label"], without["net_kroner_per_user"], without["residents"]) == (None, None, None, None)
     assert "not for the section" in body["caveats"][1] and "not reviewed" not in body["caveats"][1] and "No person who" in body["caveats"][0]
-    assert [(e["input"], e["licence_verified"]) for e in body["provenance"]] == [("kommune_service_costs", False), ("service_area_links", True)]
+    assert [(e["input"], e["licence_verified"]) for e in body["provenance"]] == [("kommune_service_costs", False), ("service_area_links", True), ("service_types", True)]  # the area's description is from the service types
     assert get(api, f"/v1/sections/{R1}/service-areas")["data"] == []   # nearly every section has none
 
 
@@ -994,11 +995,39 @@ def test_a_kommune_has_ssbs_projection_of_the_group_and_the_cost_carried_forward
     assert (low["2040"]["residents"], low["2040"]["net_at_unchanged_cost_per_resident"], low["2040"]["net_change"]) == (30, 600, -300)
     assert [f["alternative"] for f in line["forecast"]] == ["HHMH", "HHMH", "LLML", "LLML", "MMMM", "MMMM"]
     assert other["forecast"] == [] and other["group_id"] is None       # a line without an age group has no projection
-    assert body["caveats"] == [FORECAST_IS, SERVICE_FIGURES] and "ikke en innsparing noen har funnet" in body["caveats_nb"][0]
+    # the owner asked on 20 December 2026 where the cost elements are: SSB's parts of the gross figure, and what users paid
+    assert (line["gross"], line["own_production"], line["purchased_production"], line["transfers"], line["not_in_the_split"]) == (1000, 975, 20, 3, 2)
+    assert (line["user_fees"], line["operating_income"]) == (10, 60)
+    from ogl_publish.api import COST_ELEMENTS
+    assert body["caveats"] == [FORECAST_IS, COST_ELEMENTS, SERVICE_FIGURES] and "ikke en innsparing noen har funnet" in body["caveats_nb"][0] and "ikke fordelt" in body["caveats_nb"][1]
     assert body["statements"]["link_class"] == "derived" and body["statements"]["method"] == "unchanged_net_per_resident_in_group"
     assert {e["input"] for e in body["provenance"]} == {"kommune_service_costs"} and not any(e["licence_verified"] for e in body["provenance"])
     assert "saving" not in json.dumps(data) and "innsparing" not in json.dumps(data, ensure_ascii=False)
     assert api.answer("GET", f"/v1/service-areas/{AREA}/kommuner/9999", "")[0] == 404 and api.answer("GET", f"/v1/service-areas/{AREA_FYLKE}/kommuner/0301", "")[0] == 404
+
+
+def test_a_service_area_says_what_the_service_is_in_the_projects_unreviewed_words(api: Api):
+    """The owner asked on 20 December 2026 where the service description is."""
+    from ogl_publish.api import SERVICE_TYPES_ARE
+    body = get(api, f"/v1/service-areas/{AREA}")
+    types = body["data"]["service_types"]
+    described = [t for t in get(api, "/v1/service-types")["data"] if t["service_area_id"] == AREA]
+    assert described and [(t["id"], t["label"], t["recipients"]) for t in types] == [(t["id"], t["label"], t["recipients"]) for t in described]
+    assert SERVICE_TYPES_ARE in body["caveats"] and "service_types" in {e["input"] for e in body["provenance"]}
+    assert all("service_types" in a for a in get(api, "/v1/service-areas")["data"])
+
+
+def test_parts_of_a_gross_figure_that_do_not_add_up_stop_the_build(tmp_path: Path):
+    build = make_build(tmp_path)
+    build.checks.clear()
+    for name in ("service_area_link", "service_area_cost", "service_area_cost_kommune", "service_area_forecast_kommune"):
+        build.tables.pop(name)
+    wrong = json.loads(json.dumps(KOMMUNE_COSTS[1]))
+    wrong["lines"][0]["transfers"] = 99
+    (tmp_path / "kommune_costs.jsonl").write_text("".join(json.dumps(c) + "\n" for c in [KOMMUNE_COSTS[0], wrong]), "utf-8")
+    servicecosts.run(build, {})
+    failed = [c["check"] for c in build.checks if not c["passed"]]
+    assert failed == ["service areas: the parts of a kommune's gross expenditure and what is left over add up to it"]
 
 
 def test_the_projection_rows_are_checked_and_counted(tmp_path: Path):
