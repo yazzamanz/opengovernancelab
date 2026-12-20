@@ -104,7 +104,8 @@ def atom(db: sqlite3.Connection, site_url: str, *, only_with_forms: bool = False
     ]
     for row in rows:
         title = (row["short_title"] or "").split(" – ")[0] or row["title"]
-        acts = ", ".join(_act(a) for a in row["acts"])
+        # A law is changed by a law: a link filed as a regulation (a constitutional amendment announced by resolution) is not called one.
+        acts = ", ".join(("vedtak ført hos Lovdata som " if row["kind"] == "law" and a.startswith("forskrift/") else "") + _act(a) for a in row["acts"])
         words = [f"{KIND.get(row['kind'], row['kind'])}. Siste endring gjelder fra {_day(row['in_force'])}, ved {acts}."]
         words.append(f"{row['referred_by_others']} henvisninger og hjemler fra andre dokumenter lander på dokumentet eller paragrafer i det."
                      if row["referred_by_others"] else "Ingen andre dokumenter viser til det i datagrunnlaget.")

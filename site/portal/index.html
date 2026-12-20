@@ -323,9 +323,9 @@ const NOW = [
     text: "Se hvilke lover og forskrifter som sist ble endret, og hvor mye som viser til hver av dem.",
     go: ["changes", "Se listen over sist endrede dokumenter"],
     limits: "Bygger på filene fra Lovdata og følger ikke med før et nytt bygg er lagt ut. Listen kan følges som feed." },
-  { over: "Verdieksempel 5 · varsel når en lov endres", title: "Hvilke paragrafer ble endret, og hva hviler på dem?",
+  { over: "Verdieksempel 5 · varsel når en lov endres", title: "Hvilke paragrafer nevner lovens siste endring, og hva hviler på dem?",
     text: "Se paragrafene der Lovdatas note nevner lovens siste endring, og hvilke skjemaer som oppgir akkurat den paragrafen som lovhjemmel.",
-    go: ["changed-sections", "Se de endrede paragrafene"],
+    go: ["changed-sections", "Se paragrafene"],
     limits: "Leser Lovdatas noter i filene fra én dag; to dager er ikke sammenlignet. Bare lover, og bare siste endring. En paragraf som er opphevet helt, kan mangle. Hva endringen gikk ut på, står ikke der." },
   { over: "Verdieksempel 5 · lovgraf koblet til tjenester", title: "Hvilke skjemaer hviler på en lov?",
     text: "Se hvilke rapporteringsskjemaer fra statlige etater som oppgir en paragraf eller en lov som hjemmel, og hvilke som oppgir en hjemmel som ikke er i datagrunnlaget.",
@@ -847,7 +847,7 @@ async function documentView(id) {
     d.eli ? el("p", { class: "soft" }, "Kjennemerke (ELI): ", d.eli) : null,
     d.sections ? el("p", {}, link("screening-doc/" + enc(id) + "/regulations_under", "Se tellinger per paragraf: hva som henger på hver av dem")) : null,
     lastChange.length ? el("p", {}, el("span", { class: "tag draft" }, "Sist endret"), " ", lastChange[0].in_force ? "Siste endring gjelder fra " + day(lastChange[0].in_force) + ", ved " : "Ved ",
-      lastChange.map((c, i) => [i ? ", " : "", actWords(c.act_href)]), ". ", lastChange[0].sections_naming_the_act ? [link("changed-doc/" + enc(id), "Se paragrafene der noten nevner endringen"), "."] : "",
+      lastChange.map((c, i) => [i ? ", " : "", changeWords(d.kind, c.act_href)]), ". ", lastChange[0].sections_naming_the_act ? [link("changed-doc/" + enc(id), "Se paragrafene der noten nevner endringen"), "."] : "",
       lastChange.filter(c => c.origin).map(c => originLine(c.origin))) : null,
     origin && origin.data.origin ? el("p", { id: "opphav" }, el("span", { class: "tag draft" }, "Stortingets vedtak"), " Loven kom fra: ", originLine(origin.data.origin)) : null,
     origin && !origin.data.origin && beforeOrigin(d.id) ? el("p", { class: "soft", id: "opphav" }, "Loven er kunngjort før " + ORIGIN_FROM + ". Stortingets vedtak bak den er ikke i dataene.") : null,
@@ -1112,9 +1112,14 @@ function actWords(href) {
   const m = /^(lov|forskrift)\/(\d{4})-(\d{2})-(\d{2})(?:-(\d+))?/.exec(href || "");
   return m ? m[1] + " " + Number(m[4]) + "." + Number(m[3]) + "." + m[2] + (m[5] ? " nr. " + Number(m[5]) : "") : String(href || "");
 }
+// A law is changed by a law. When Lovdata's link for a law's change goes to something filed as a regulation (a constitutional
+// amendment announced by resolution, a treaty change), it is not called a regulation: it is a decision Lovdata files as one.
+const changeWords = (kind, href) => kind === "law" && /^forskrift\//.test(href || "") ? "vedtak ført hos Lovdata som " + actWords(href) : actWords(href);
+const ROLE_WORDS = { commencement: "som ikrafttredelse, ikke som endring av paragrafen", changed_the_amending_act: "som endring av endringsloven", reference: "som henvisning", not_read: "på en måte programmet ikke har tolket" };
+const roleWords = roles => roles.includes("amending_act") ? "" : " " + roles.map(r => ROLE_WORDS[r] || r).join(", ");
 function changeItem(r) {
   return el("li", {}, el("span", { class: "tag" }, day(r.in_force)), el("span", { class: "tag" }, KIND[r.kind] || r.kind), link("document/" + enc(r.document_id), docName(r.title, r.short_title)),
-    el("div", { class: "soft" }, "Endret ved " + actWords(r.act_href) + ". ",
+    el("div", { class: "soft" }, "Endret ved " + changeWords(r.kind, r.act_href) + ". ",
       r.sections_naming_the_act ? [link("changed-doc/" + enc(r.document_id), number(r.sections_naming_the_act) + (r.sections_naming_the_act === 1 ? " paragraf nevner" : " paragrafer nevner") + " endringen i sin note"), ". "] : "",
       r.referred_by_others ? number(r.referred_by_others) + " henvisninger og hjemler fra andre dokumenter lander på dokumentet eller paragrafer i det." : "Ingen andre dokumenter viser til det i datagrunnlaget.",
       r.forms ? [" ", el("strong", {}, number(r.forms) + (r.forms === 1 ? " skjema" : " skjemaer") + " i Oppgaveregisteret oppgir det som lovhjemmel.")] : null));
@@ -1137,7 +1142,7 @@ async function changesView() {
   show(trailBar(), el("p", { class: "overline" }, "Verdieksempel 5 · første steg mot varsling"), el("h1", { class: "small" }, "Sist endrede lover og forskrifter"),
     el("p", { class: "lead" }, "Dokumentene er ordnet etter dagen siste endring gjelder fra, nyeste først, med det som henger på hvert av dem. Listen bygger på det Lovdatas filer selv sier om endringer."),
     el("p", { class: "soft" }, "For lover står det hvor mange paragrafer som nevner endringen i sin note. For forskrifter står det ikke: notene under forskrifter er ikke lest. ",
-      link("changed-sections", "Se de endrede paragrafene samlet, med skjemaene som hviler på dem"), "."),
+      link("changed-sections", "Se paragrafene samlet, med skjemaene som hviler på dem"), "."),
     feeds.length ? el("p", {}, el("strong", {}, "Følg med: "), "listen finnes som feed (Atom) du kan abonnere på i et feed-program: ",
       feeds.map((f, i) => [i ? " · " : "", el("a", { href: f, type: "application/atom+xml" }, feedWords[f] || f)]),
       ". Feeden oppdateres når et nytt bygg legges ut, og sier ikke hva en endring gikk ut på.") : null,
@@ -1152,7 +1157,7 @@ function restsOn(r) {
   if (r.duty_candidates) parts.push(["mulig kommuneplikt ", el("span", { class: "tag draft" }, "Ikke validert")]);
   return parts.length ? parts.map((x, i) => [i ? " · " : "", x]) : null;
 }
-const sectionWords = r => "§ " + r.number + (r.section_title && !r.section_title.startsWith("§") ? " " + r.section_title : "");
+const sectionWords = r => sectionName(r.number) + (r.section_title && !/^(§|art\.?\s)/i.test(r.section_title) ? " " + r.section_title : "");
 const CHANGED_ON = { forms: "med skjema", "service-types": "med tjenestetype (utkast)", duties: "mulig kommuneplikt (utkast)" };
 async function changedSectionsView(on) {
   if (on && !CHANGED_ON[on]) on = null;
@@ -1161,7 +1166,7 @@ async function changedSectionsView(on) {
     const body = await api("/changed-sections", { limit: 100, after, ...(on ? { on } : {}) });
     list.append(...body.data.map(r => el("li", {}, r.in_force ? el("span", { class: "tag" }, day(r.in_force)) : null, link("section/" + enc(r.section_id), sectionWords(r)),
       " i ", link("document/" + enc(r.document_id), docName(r.title, r.short_title)),
-      el("div", { class: "soft" }, "Noten nevner " + actWords(r.act_href) + ". ", restsOn(r)))));
+      el("div", { class: "soft" }, "Noten nevner " + changeWords("law", r.act_href) + roleWords(r.roles) + ". ", restsOn(r)))));
     if (button) button.remove();
     const next = more(body, load); if (next) wrap.append(next);
     return body;
@@ -1170,7 +1175,7 @@ async function changedSectionsView(on) {
   const counts = { forms: t.with_forms, "service-types": t.with_service_types, duties: t.with_duty_candidates };
   const choice = (key, words, n) => (key || null) === (on || null) ? el("strong", {}, words + " (" + number(n) + ")") : link("changed-sections" + (key ? "/" + key : ""), words + " (" + number(n) + ")");
   visit("Endrede paragrafer");
-  show(trailBar(), el("p", { class: "overline" }, "Verdieksempel 5 · varsel når en lov endres"), el("h1", { class: "small" }, "Paragrafer som siste endring gjaldt"),
+  show(trailBar(), el("p", { class: "overline" }, "Verdieksempel 5 · varsel når en lov endres"), el("h1", { class: "small" }, "Paragrafer der noten nevner lovens siste endring"),
     el("p", { class: "lead" }, "Lovens hode sier hvilken lov som endret den sist, og noten under en paragraf sier hvilke lover som har endret paragrafen. Her står paragrafene der de to nevner samme lov: "
       + number(t.sections) + " paragrafer i " + number(t.laws) + " lover, nyeste endring først."),
     el("p", {}, "Eier du et skjema eller en tjeneste som hviler på en av dem, er det endringen du bør lese. Tallene sier bare at noe er knyttet til paragrafen, ikke at endringen betyr noe for det."),
@@ -1185,11 +1190,11 @@ async function changedDocumentView(id) {
   const [doc, body] = await Promise.all([api("/documents/" + enc(id), { brief: 1 }), api("/documents/" + enc(id) + "/changed-sections")]);
   const d = doc.data, first = body.data[0];
   visit(short(docName(d.title, d.short_title), 24) + " · endrede paragrafer");
-  show(trailBar(), el("p", { class: "overline" }, "Paragrafer som siste endring gjaldt"), el("h1", { class: "small" }, link("document/" + enc(id), docName(d.title, d.short_title))),
-    first ? el("p", { class: "lead" }, "Lovdatas noter nevner " + [...new Set(body.data.map(r => actWords(r.act_href)))].join(", ") + " under " + number(body.data.length)
+  show(trailBar(), el("p", { class: "overline" }, "Paragrafer der noten nevner lovens siste endring"), el("h1", { class: "small" }, link("document/" + enc(id), docName(d.title, d.short_title))),
+    first ? el("p", { class: "lead" }, "Lovdatas noter nevner " + [...new Set(body.data.map(r => changeWords("law", r.act_href)))].join(", ") + " under " + number(body.data.length)
         + (body.data.length === 1 ? " paragraf" : " paragrafer") + (first.in_force ? ". Endringen gjelder fra " + day(first.in_force) + "." : "."))
       : el("p", { class: "lead" }, "Ingen note under en paragraf nevner lovens siste endring. Det sier ikke at ingenting ble endret: en paragraf som er opphevet helt, kan være borte fra filene, og notene under forskrifter er ikke lest."),
-    el("ul", { class: "list" }, body.data.map(r => el("li", {}, link("section/" + enc(r.section_id), sectionWords(r)), restsOn(r) ? el("div", { class: "soft" }, restsOn(r)) : null))),
+    el("ul", { class: "list" }, body.data.map(r => el("li", {}, link("section/" + enc(r.section_id), sectionWords(r)), roleWords(r.roles) ? el("span", { class: "soft" }, " (nevnt" + roleWords(r.roles) + ")") : null, restsOn(r) ? el("div", { class: "soft" }, restsOn(r)) : null))),
     caveats(body));
   foot(body);
 }
