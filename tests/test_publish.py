@@ -2,14 +2,16 @@
 
 from __future__ import annotations
 
+import io
 import json
+import tarfile
 from pathlib import Path
 
 import pytest
 
 from ogl_publish.api import ROUTES, Api, openapi
 from ogl_publish.build import Build, BuildFailed, Input, publish
-from ogl_publish.steps import lawgraph
+from ogl_publish.steps import euacts, lawgraph
 from ogl_publish.store import load, open_readonly
 from ogl_publish.tables import Column, Table, TableError, write_table
 
@@ -42,13 +44,55 @@ def small_graph() -> dict:
             "nodes": nodes, "edges": edges}
 
 
+def document_file(dokid: str, title: str, header: str, body: str) -> str:
+    return (f'<html lang="nb"><head><title>{title}</title></head><body><header class="documentHeader"><dl class="data-document-key-info">'
+            f'<dt class="dokid">DokumentID</dt><dd class="dokid">{dokid}</dd><dt class="title">Tittel</dt><dd class="title">{title}</dd>{header}</dl></header>'
+            f'<main class="documentBody" id="dokument">{body}</main></body></html>')
+
+
+def legal_article(number: str, anchor: str, text: str) -> str:
+    return (f'<article class="legalArticle" data-name="§{number}" id="{anchor}"><h2 class="legalArticleHeader">'
+            f'<span class="legalArticleValue">§ {number}</span></h2><article class="legalP">{text}</article></article>')
+
+
+LAW_FILE = document_file(
+    "NL/lov/2001-01-01-1", "Lov om prøving",
+    '<dt class="eeaReferences">EØS-henvisninger</dt><dd class="eeaReferences"><a href="avtale/avt-1992-05-02-1-v9">EØS-avtalen vedlegg IX</a> nr. 8 '
+    '(direktiv <a href="eu/32009l0103">2009/103/EF</a> som endret ved direktiv <a href="eu/32021l2118">(EU) 2021/2118</a>).</dd>',
+    legal_article("1", "paragraf-1", 'Med forbruker menes det samme som i direktiv <a href="eu/32011l0083*">2011/83/EU</a>.')
+    + legal_article("2", "paragraf-2", "Tekst."))
+REG_FILE = document_file(
+    "SF/forskrift/2002-02-02-2", "Forskrift om prøving av barnehager",
+    '<dt class="miscInformation">Annet</dt><dd class="miscInformation">Hjemmel: Fastsatt med hjemmel i lov 1. januar 2001 nr. 1 § 2. '
+    'EØS-henvisninger: EØS-avtalen vedlegg II kap. XII nr. 54zzzzp (forordning <a href="eu/32008r1331">(EF) nr. 1331/2008</a>). '
+    'Endret ved forskrift 3 mars 2020 nr. 1, som gjennomfører forordning <a href="eu/32019r1381">(EU) 2019/1381</a>.</dd>',
+    legal_article("1", "paragraf-1",
+                  'EØS-avtalen vedlegg II kapittel XII nr. 54zzzzp (forordning <a href="eu/32008r1331">(EF) nr. 1331/2008</a> som endret ved forordning '
+                  '<a href="eu/32019r1381">(EU) 2019/1381</a>) og nr. 13i (forordning <a href="eu/32020r0691">(EU) 2020/691</a> med utfyllende bestemmelser til '
+                  'forordning <a href="eu/32016r0429">(EU) 2016/429</a>) gjelder som forskrift med de tilpasninger som følger av vedlegg II, jf. '
+                  'forordning <a href="eu/32002r0178">(EF) nr. 178/2002</a>.<sup class="footnote">Se <a href="eu/12016e/a288">TEUV art. 288</a>.</sup>'))
+
+
+def pack(path: Path, files: dict[str, str]) -> Path:
+    with tarfile.open(path, "w:bz2") as archive:
+        for name, text in files.items():
+            data = text.encode("utf-8")
+            info = tarfile.TarInfo(name=name)
+            info.size = len(data)
+            archive.addfile(info, io.BytesIO(data))
+    return path
+
+
 def make_build(tmp_path: Path, graph: dict | None = None) -> Build:
     tmp_path.mkdir(parents=True, exist_ok=True)
     path = tmp_path / "graph.json"
     path.write_text(json.dumps(graph or small_graph()), "utf-8")
-    build = Build([Input(name="law_graph", path=str(path), source="lovdata", licence="NLOD-2.0", licence_verified=True,
-                         attribution="Lovdata, NLOD 2.0", as_of="2026-12-18")])
+    lovdata = dict(source="lovdata", licence="NLOD-2.0", licence_verified=True, attribution="Lovdata, NLOD 2.0", as_of="2026-12-18")
+    build = Build([Input(name="law_graph", path=str(path), **lovdata),
+                   Input(name="laws_pack", path=str(pack(tmp_path / "laws.tar.bz2", {"nl/nl-20010101-001.xml": LAW_FILE})), **lovdata),
+                   Input(name="regulations_pack", path=str(pack(tmp_path / "regs.tar.bz2", {"sf/sf-20020202-0002.xml": REG_FILE})), **lovdata)])
     lawgraph.run(build, {})
+    euacts.run(build, {})
     return build
 
 
@@ -142,14 +186,18 @@ def test_the_database_file_is_named_by_the_build_and_cannot_be_written(tmp_path:
 def test_every_route_answers_with_the_envelope(api: Api):
     queries = {"/v1/lookup": f"document={LAW}&number=1", "/v1/search": "q=prøving"}
     for route in ROUTES:
-        path = route.path.replace("{id}", S1 if "/sections/" in route.path else LAW)
+        path = route.path.replace("{id}", S1 if "/sections/" in route.path else LAW).replace("{act}", "32009l0103")
         body = get(api, path, queries.get(route.path, ""))
         assert set(body) >= {"data", "build", "provenance", "statements", "caveats"}, route.path
         assert body["build"]["id"] == api.manifest["build_id"]
         assert set(body["statements"]) >= {"link_class", "review_status"}
         if route.path != "/v1/build":
-            assert body["provenance"] == [{"source": "lovdata", "licence": "NLOD-2.0", "licence_verified": True,
-                                           "attribution": "Lovdata, NLOD 2.0", "as_of": "2026-12-18", "retrieved_at": None}], route.path
+            assert body["provenance"], route.path
+            for entry in body["provenance"]:
+                assert entry["source"] == "lovdata" and entry["licence"] == "NLOD-2.0" and entry["licence_verified"] is True
+                assert entry["input"] in ("law_graph", "laws_pack", "regulations_pack") and len(entry["sha256"]) == 64
+    assert [e["input"] for e in get(api, f"/v1/sections/{S1}")["provenance"]] == ["law_graph"]
+    assert [e["input"] for e in get(api, f"/v1/documents/{LAW}/eu-acts")["provenance"]] == ["laws_pack", "regulations_pack"]
 
 
 def test_what_refers_to_a_section(api: Api):
@@ -225,3 +273,60 @@ def test_the_api_document_lists_every_route(api: Api):
     document = openapi()
     assert set(document["paths"]) == {route.path for route in ROUTES}
     assert api.answer("GET", "/v1/openapi.json", "")[1] == document
+
+
+# --- EU acts (issue #118) -----------------------------------------------------------------------------------
+
+def mentions(build: Build) -> dict[str, dict]:
+    return {f"{r['document_id']} {r['act']} {r['stands_in'].split(':')[0]}": r for r in build.rows("eu_act_mention")}
+
+
+def test_every_link_to_an_eu_act_is_a_row_with_the_act_as_written(tmp_path: Path):
+    build = make_build(tmp_path)
+    rows = build.rows("eu_act_mention")
+    assert len(rows) == 11 and all(c["passed"] for c in build.checks)
+    starred = next(r for r in rows if r["act"] == "32011l0083*")
+    assert starred["starred"] and starred["act_well_formed"] and starred["section_id"] == S1 and starred["anchor"] == "paragraf-1"
+    treaty = next(r for r in rows if r["act"] == "12016e")
+    assert not treaty["act_well_formed"] and treaty["part"] == "a288" and treaty["href"] == "eu/12016e/a288"
+    assert [r["ordinal"] for r in rows if r["document_id"] == REG] == list(range(1, 9))
+
+
+def test_carries_out_is_said_in_two_places_only_and_only_of_the_act_itself(tmp_path: Path):
+    found = {key: (r["relation"], r["basis"]) for key, r in mentions(make_build(tmp_path)).items()}
+    assert found == {
+        f"{LAW} 32009l0103 header": ("carries_out", "header_eea_reference"),
+        f"{LAW} 32021l2118 header": ("names", "amending_act"),
+        f"{LAW} 32011l0083* text": ("names", "text"),                       # named in a definition
+        f"{REG} 32008r1331 header": ("carries_out", "header_eea_reference"),
+        f"{REG} 32019r1381 header": ("names", "header_other"),              # in the list of changes, after the statement ended
+        f"{REG} 32008r1331 text": ("carries_out", "incorporation_clause"),
+        f"{REG} 32019r1381 text": ("names", "amending_act"),
+        f"{REG} 32020r0691 text": ("carries_out", "incorporation_clause"),  # a new entry of the Agreement in the same clause
+        f"{REG} 32016r0429 text": ("names", "other_act_in_statement"),      # "med utfyllende bestemmelser til …"
+        f"{REG} 32002r0178 text": ("names", "text"),                        # after "gjelder som forskrift"
+        f"{REG} 12016e text": ("names", "footnote"),
+    }
+
+
+def test_acts_per_document_and_documents_per_act_are_the_same_pairs(api: Api):
+    by_document = {(r["act"], r["document_id"]) for doc in (LAW, REG) for r in get(api, f"/v1/documents/{doc}/eu-acts")["data"]}
+    acts = [r["act"] for r in get(api, "/v1/eu-acts")["data"]]
+    by_act = {(r["act"], r["document_id"]) for act in acts for r in get(api, f"/v1/eu-acts/{act.replace('*', '%2A')}")["data"]}
+    assert by_document == by_act and len(by_document) == 9
+    carried = get(api, f"/v1/documents/{REG}/eu-acts", "relation=carries_out")["data"]
+    assert [r["act"] for r in carried] == ["32008r1331", "32020r0691"]
+    both = next(r for r in get(api, f"/v1/documents/{REG}/eu-acts")["data"] if r["act"] == "32019r1381")
+    assert (both["mentions"], both["carries_out"], both["names"]) == (2, 0, 2)
+    assert get(api, "/v1/eu-acts/32008r1331")["data"][0]["title"].startswith("Forskrift om prøving")
+    assert api.answer("GET", "/v1/eu-acts/39999r0001", "")[0] == 404
+
+
+def test_mentions_come_in_the_order_of_the_file_and_say_what_they_are(api: Api):
+    first = get(api, f"/v1/documents/{REG}/eu-act-mentions", "limit=3")
+    assert [r["ordinal"] for r in first["data"]] == [1, 2, 3] and first["page"]["next_after"] == "3"
+    rest = get(api, f"/v1/documents/{REG}/eu-act-mentions", "limit=200&after=3")
+    assert [r["ordinal"] for r in rest["data"]] == [4, 5, 6, 7, 8] and rest["page"]["next_after"] is None
+    assert any("not checked against the EEA Agreement" in c for c in first["caveats"])
+    assert [r["basis"] for r in get(api, f"/v1/documents/{REG}/eu-act-mentions", "relation=carries_out")["data"]] == [
+        "header_eea_reference", "incorporation_clause", "incorporation_clause"]

@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lovgraf – hva viser til en paragraf</title>
+<style>
+  :root { --ink:#1b1f24; --soft:#57606a; --line:#d0d7de; --bg:#ffffff; --panel:#f6f8fa; --link:#0b57a4; --mark:#fff3b0; --warn:#7a4b00; --warnbg:#fff8e6; }
+  @media (prefers-color-scheme: dark) { :root { --ink:#e6edf3; --soft:#9aa5b1; --line:#30363d; --bg:#0d1117; --panel:#161b22; --link:#79b8ff; --mark:#5c4a00; --warn:#f0c674; --warnbg:#2b2410; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  header, main, footer { max-width: 60rem; margin: 0 auto; padding: 0 16px; }
+  header { padding-top: 20px; }
+  h1 { font-size: 1.4rem; margin: 0 0 4px; }
+  h2 { font-size: 1.15rem; margin: 28px 0 8px; }
+  h3 { font-size: 1rem; margin: 20px 0 6px; }
+  a { color: var(--link); }
+  .soft { color: var(--soft); font-size: .9rem; }
+  form { display:flex; gap:8px; flex-wrap:wrap; margin: 16px 0 4px; }
+  input[type=search] { flex: 1 1 16rem; padding: 10px 12px; font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; }
+  select, button { padding: 10px 14px; font: inherit; color: inherit; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+  ul.list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+  ul.list > li { padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .tag { display:inline-block; font-size:.78rem; padding: 1px 8px; border:1px solid var(--line); border-radius: 999px; color: var(--soft); margin-right: 6px; white-space: nowrap; }
+  .tag.strong { color: var(--ink); border-color: var(--ink); }
+  mark { background: var(--mark); color: inherit; padding: 0 2px; }
+  .text { white-space: pre-wrap; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; overflow-wrap: anywhere; }
+  .note { background: var(--warnbg); color: var(--warn); border: 1px solid var(--line); border-radius: 6px; padding: 10px 14px; margin: 16px 0; font-size: .92rem; }
+  .note ul { margin: 0; padding-left: 1.2rem; }
+  .counts { display:flex; gap: 8px; flex-wrap: wrap; margin: 6px 0 10px; }
+  .crumbs { font-size: .92rem; color: var(--soft); overflow-wrap: anywhere; }
+  footer { margin-top: 40px; padding-bottom: 40px; border-top: 1px solid var(--line); padding-top: 14px; }
+  .error { color: #b42318; }
+</style>
+</head>
+<body>
+<header>
+  <h1><a href="#" style="color:inherit;text-decoration:none">Lovgraf</a></h1>
+  <p class="soft">Søk i gjeldende lover og sentrale forskrifter, og se hva som viser til en paragraf. Dette er data lest av et program fra åpne kilder. Det er ikke juridisk rådgivning.</p>
+  <form id="search" role="search">
+    <label class="soft" for="q" style="flex-basis:100%">Søk etter ord i paragrafer eller titler. En stjerne til slutt finner ord som begynner slik: <code>barnehage*</code></label>
+    <input id="q" type="search" name="q" autocomplete="off" required>
+    <select id="in" aria-label="Hvor det søkes">
+      <option value="section">i paragrafer</option>
+      <option value="document">i titler</option>
+    </select>
+    <button type="submit">Søk</button>
+  </form>
+</header>
+<main id="view" aria-live="polite"></main>
+<footer class="soft" id="foot"></footer>
+
+<script>
+"use strict";
+// The API this page reads. Same origin by default; ?api=https://host can point it elsewhere.
+const API = (new URLSearchParams(location.search).get("api") || "").replace(/\/$/, "") + "/v1";
+const view = document.getElementById("view");
+const TYPE = { HENVISER_TIL: "viser til", HJEMLER: "har hjemmel i", ENDRER: "endrer", OPPHEVER: "opphever" };
+const TYPE_IN = { HENVISER_TIL: "henvisninger", HJEMLER: "hjemler (forskrifter og bestemmelser gitt med hjemmel her)", ENDRER: "endringer", OPPHEVER: "opphevelser" };
+const KIND = { law: "Lov", forskrift: "Forskrift" };
+
+function el(tag, attrs, ...children) {
+  const node = document.createElement(tag);
+  for (const [key, value] of Object.entries(attrs || {})) {
+    if (value === null || value === undefined || value === false) continue;
+    if (key === "class") node.className = value; else if (key === "onclick") node.addEventListener("click", value); else node.setAttribute(key, value);
+  }
+  for (const child of children.flat(Infinity)) if (child !== null && child !== undefined && child !== false) node.append(child.nodeType ? child : document.createTextNode(String(child)));
+  return node;
+}
+async function api(path, params) {
+  const query = new URLSearchParams(Object.entries(params || {}).filter(([, v]) => v !== null && v !== undefined && v !== ""));
+  const response = await fetch(API + path + (query.size ? "?" + query : ""));
+  const body = await response.json();
+  if (!response.ok) throw new Error(body.error ? body.error.message : response.statusText);
+  return body;
+}
+const enc = encodeURIComponent;
+const link = (hash, text) => el("a", { href: "#" + hash }, text);
+const docName = (title, short) => short ? short.split(" – ")[0] : title;
+function marked(snippet) {  // "[word]" from the API becomes <mark>word</mark>; everything is set as text
+  const out = [];
+  for (const part of String(snippet || "").split(/(\[[^\]]*\])/)) out.push(part.startsWith("[") && part.endsWith("]") ? el("mark", {}, part.slice(1, -1)) : part);
+  return out;
+}
+function caveats(body) {
+  if (!body.caveats || !body.caveats.length) return null;
+  return el("div", { class: "note", role: "note" }, el("strong", {}, "Les dette først"), el("ul", {}, body.caveats.map(c => el("li", { lang: "en" }, c))));
+}
+function foot(body) {
+  const footer = document.getElementById("foot");
+  footer.replaceChildren();
+  if (!body) return;
+  const dates = body.build.law_data_as_of || {};
+  footer.append(
+    el("p", {}, "Lovdata endret sist lovene ", (dates.laws || "ukjent").slice(0, 10), " og forskriftene ", (dates.regulations || "ukjent").slice(0, 10),
+       ". Lovdata endrer filene hver natt; denne siden følger ikke med før et nytt bygg er lagt ut. Bygg ", el("code", {}, body.build.id), "."),
+    ...body.provenance.map(p => el("p", {}, p.attribution, " Lisens: ", p.licence || "ikke oppgitt", p.licence_verified ? " (bekreftet)." : " (ikke bekreftet).")));
+}
+function more(body, load) {
+  if (!body.page || !body.page.next_after) return null;
+  const button = el("button", { type: "button" }, "Vis flere");
+  button.addEventListener("click", async () => { button.disabled = true; await load(body.page.next_after, button); });
+  return button;
+}
+function show(...nodes) { view.replaceChildren(...nodes.flat(4).filter(n => n !== null && n !== undefined && n !== false)); }
+function fail(error) { show(el("p", { class: "error", role: "alert" }, "Det gikk ikke: " + error.message)); foot(null); }
+
+// ---- views ----------------------------------------------------------------------------------------------
+function home() {
+  show(el("h2", {}, "Prøv for eksempel"), el("ul", {},
+    el("li", {}, link("search/section/" + enc("rett til plass i barnehage"), "rett til plass i barnehage")),
+    el("li", {}, link("search/document/forvaltningsloven", "forvaltningsloven"), " (i titler)"),
+    el("li", {}, link("eu-act/32016r0679", "Hvilke lover og forskrifter lenker til personvernforordningen (32016R0679)?"))));
+  foot(null);
+}
+
+async function search(where, q) {
+  document.getElementById("q").value = q; document.getElementById("in").value = where;
+  const body = await api("/search", { q, in: where, limit: 50 });
+  const items = body.data.map(row => where === "section"
+    ? el("li", {}, link("section/" + enc(row.id), "§ " + row.number + (row.title && !row.title.startsWith("§") ? " " + row.title : "")),
+         row.status && row.status !== "in_force" ? el("span", { class: "tag" }, "opphevet paragraf") : null,
+         el("div", { class: "soft" }, marked(row.snippet)), el("div", { class: "crumbs" }, link("document/" + enc(row.document_id), docName(row.document_title, row.document_short_title))))
+    : el("li", {}, el("span", { class: "tag" }, KIND[row.kind] || row.kind), link("document/" + enc(row.id), row.title)));
+  show(el("h2", {}, body.data.length + (body.data.length === 50 ? " første treff" : " treff") + " på «" + q + "»"),
+    body.data.length ? el("ul", { class: "list" }, items) : el("p", {}, "Ingen treff. Søket finner ord slik de er skrevet; prøv en stjerne til slutt."), caveats(body));
+  foot(body);
+}
+
+function referenceItem(row, incoming) {
+  const from = el("span", {}, link("document/" + enc(row.from_document_id), docName(row.from_document_title, row.from_document_short_title)),
+    row.from_section_id ? [" ", link("section/" + enc(row.from_section_id), "§ " + row.from_section_number)] : null);
+  let to;
+  if (row.to_id) to = el("span", {}, link("document/" + enc(row.to_document_id), docName(row.to_document_title, row.to_document_short_title)),
+    row.to_kind === "section" ? [" ", link("section/" + enc(row.to_id), "§ " + row.to_section_number)] : null);
+  else to = el("span", {}, row.citation || row.href || "ukjent mål", " ", el("span", { class: "tag" }, "ikke plassert på et dokument i datagrunnlaget"));
+  return el("li", {}, el("span", { class: "tag" }, TYPE[row.type] || row.type), incoming ? from : to,
+    el("div", { class: "soft" }, "Lest fra: ", row.evidence || "ikke oppgitt"));
+}
+
+async function references(container, path, incoming, type) {
+  const list = el("ul", { class: "list" });
+  const load = async (after, button) => {
+    const body = await api(path, { type, after, limit: 50 });
+    list.append(...body.data.map(row => referenceItem(row, incoming)));
+    if (button) button.remove();
+    const next = more(body, load);
+    if (next) container.append(next);
+    return body;
+  };
+  container.replaceChildren(list);
+  return load(null, null);
+}
+
+function referenceBlock(title, path, incoming, totals) {
+  const total = Object.values(totals).reduce((a, b) => a + b, 0);
+  const holder = el("div");
+  const chips = el("div", { class: "counts" });
+  const show = type => references(holder, path, incoming, type).catch(fail);
+  chips.append(el("button", { type: "button", onclick: () => show(null) }, "Alle " + total),
+    ...Object.entries(totals).map(([type, n]) => el("button", { type: "button", onclick: () => show(type) }, n + " " + (TYPE_IN[type] || type))));
+  return [el("h3", {}, title + " (" + total + ")"), total ? chips : el("p", { class: "soft" }, "Ingen i datagrunnlaget."), holder];
+}
+
+async function section(id) {
+  const [body, incoming, outgoing] = await Promise.all([api("/sections/" + enc(id)), api("/sections/" + enc(id) + "/referred-by", { limit: 1 }),
+                                                       api("/sections/" + enc(id) + "/refers-to", { limit: 1 })]);
+  const s = body.data, d = s.document;
+  const inBlock = referenceBlock("Hva viser til denne paragrafen", "/sections/" + enc(id) + "/referred-by", true, incoming.page.total_by_type);
+  const outBlock = referenceBlock("Hva paragrafen viser til", "/sections/" + enc(id) + "/refers-to", false, outgoing.page.total_by_type);
+  show(
+    el("p", { class: "crumbs" }, link("document/" + enc(d.id), d.title), s.chapters.slice().reverse().map(c => [" › ", c.title || c.number])),
+    el("h2", {}, (s.number.startsWith("art-") ? "Artikkel " + s.number.slice(4) : "§ " + s.number) + (s.title && !s.title.startsWith("§") ? " " + s.title : "")),
+    s.status !== "in_force" ? el("p", {}, el("span", { class: "tag strong" }, "Paragrafen er merket som opphevet i kilden")) : null,
+    s.number_first ? el("p", { class: "soft" }, "Denne posten står for paragrafene " + s.number_first + " til " + s.number_last + ".") : null,
+    s.text ? el("div", { class: "text" }, s.text) : el("p", { class: "soft" }, "Ingen tekst i datagrunnlaget for denne paragrafen."),
+    ...inBlock, ...outBlock, caveats(incoming));
+  foot(body);
+  if (Object.keys(incoming.page.total_by_type).length) references(inBlock[2], "/sections/" + enc(id) + "/referred-by", true, null).catch(fail);
+}
+
+async function documentView(id) {
+  const [body, sections, incoming, acts] = await Promise.all([api("/documents/" + enc(id)), api("/documents/" + enc(id) + "/sections", { limit: 200 }),
+    api("/documents/" + enc(id) + "/referred-by", { limit: 1 }), api("/documents/" + enc(id) + "/eu-acts", { limit: 200 })]);
+  const d = body.data;
+  const sectionList = el("ul", { class: "list" });
+  const addSections = b => sectionList.append(...b.data.map(s => el("li", {}, link("section/" + enc(s.id), (s.number.startsWith("art-") ? "Art. " + s.number.slice(4) : "§ " + s.number) + (s.title && !s.title.startsWith("§") ? " " + s.title : "")),
+    s.referred_by ? el("span", { class: "tag", style: "margin-left:8px" }, s.referred_by + " viser hit") : null)));
+  addSections(sections);
+  const sectionHolder = el("div", {}, sectionList);
+  const loadSections = async (after, button) => { const b = await api("/documents/" + enc(id) + "/sections", { limit: 200, after }); addSections(b); button.remove(); const n = more(b, loadSections); if (n) sectionHolder.append(n); };
+  const nextSections = more(sections, loadSections); if (nextSections) sectionHolder.append(nextSections);
+  const carried = acts.data.filter(a => a.carries_out > 0), named = acts.data.filter(a => a.carries_out === 0);
+  const actItem = a => el("li", {}, link("eu-act/" + enc(a.act), a.act.toUpperCase()), " ", el("span", { class: "soft" }, a.mentions + (a.mentions === 1 ? " lenke" : " lenker")));
+  const inBlock = referenceBlock("Hva viser til dokumentet eller en av paragrafene", "/documents/" + enc(id) + "/referred-by", true, incoming.page.total_by_type);
+  show(
+    el("p", {}, el("span", { class: "tag strong" }, KIND[d.kind] || d.kind), d.lov_id ? el("span", { class: "tag" }, d.lov_id) : null),
+    el("h2", {}, d.title), d.short_title ? el("p", { class: "soft" }, d.short_title) : null,
+    d.eli ? el("p", { class: "soft" }, "Kjennemerke (ELI): ", d.eli) : null,
+    el("h3", {}, "Paragrafer (" + d.sections + ")"), d.sections ? sectionHolder : el("p", { class: "soft" }, "Dokumentet har ingen paragrafer i datagrunnlaget."),
+    acts.data.length ? [el("h3", {}, "EU-rettsakter dokumentet lenker til (" + acts.data.length + (acts.page.next_after ? "+" : "") + ")"),
+      carried.length ? [el("p", {}, el("span", { class: "tag strong" }, "Dokumentet sier selv at det gjennomfører"), " (EØS-henvisning i hodet, eller «gjelder som forskrift/lov»)"), el("ul", {}, carried.map(actItem))] : null,
+      named.length ? [el("p", {}, el("span", { class: "tag" }, "Nevnt"), " (også endringsrettsakter)"), el("ul", {}, named.map(actItem))] : null, caveats(acts)] : null,
+    ...inBlock, caveats(incoming));
+  foot(body);
+}
+
+async function euAct(act) {
+  const holder = el("ul", { class: "list" });
+  const wrap = el("div", {}, holder);
+  const load = async (after, button) => {
+    const body = await api("/eu-acts/" + enc(act), { limit: 100, after });
+    holder.append(...body.data.map(r => el("li", {}, el("span", { class: "tag" }, KIND[r.kind] || r.kind),
+      r.carries_out ? el("span", { class: "tag strong" }, "sier selv at det gjennomfører") : el("span", { class: "tag" }, "nevner"),
+      link("document/" + enc(r.document_id), r.title), " ", el("span", { class: "soft" }, r.mentions + (r.mentions === 1 ? " lenke" : " lenker")))));
+    if (button) button.remove();
+    const next = more(body, load); if (next) wrap.append(next);
+    return body;
+  };
+  const body = await load(null, null);
+  show(el("h2", {}, "EU-rettsakt " + act.toUpperCase()),
+    el("p", { class: "soft" }, "Nummeret er hentet fra lenken i kilden, slik det står der. Lover og forskrifter som lenker til rettsakten:"), wrap, caveats(body));
+  foot(body);
+}
+
+function route() {
+  const [name, ...rest] = location.hash.replace(/^#/, "").split("/");
+  const args = rest.map(decodeURIComponent);
+  show(el("p", { class: "soft" }, "Henter …"));
+  const go = name === "search" ? search(args[0], args.slice(1).join("/")) : name === "section" ? section(args.join("/")) : name === "document" ? documentView(args.join("/"))
+    : name === "eu-act" ? euAct(args.join("/")) : Promise.resolve(home());
+  go.catch(fail);
+  window.scrollTo(0, 0);
+}
+document.getElementById("search").addEventListener("submit", event => {
+  event.preventDefault();
+  location.hash = "search/" + document.getElementById("in").value + "/" + enc(document.getElementById("q").value.trim());
+});
+window.addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>

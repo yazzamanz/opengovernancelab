@@ -103,13 +103,14 @@ class Request:
             raise ApiError(404, f"no {table} has the id {key!r} in this build")
         return found[0]
 
-    def page(self, sql: str, args: list[Any], *, key: str = "id") -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    def page(self, sql: str, args: list[Any], *, key: str = "id", alias: str | None = None) -> tuple[list[dict[str, Any]], dict[str, Any]]:
         """Rows after the cursor in key order, and where the next page starts. ``sql`` must end in a WHERE clause."""
         after = self.get("after")
+        column = f'{alias}."{key}"' if alias else f'"{key}"'
         if after is not None:
-            sql += f' AND "{key}" > ?'
+            sql += f" AND {column} > ?"
             args = [*args, after]
-        found = self.rows(f'{sql} ORDER BY "{key}" LIMIT ?', [*args, self.limit + 1])
+        found = self.rows(f"{sql} ORDER BY {column} LIMIT ?", [*args, self.limit + 1])
         more = len(found) > self.limit
         found = found[: self.limit]
         return found, {"limit": self.limit, "next_after": found[-1][key] if more and found else None}
@@ -179,11 +180,19 @@ def lookup(request: Request) -> Answer:
     return Answer(rows, ("section",), caveats=(SHARED_NUMBER,) if len(rows) > 1 else ())
 
 
+REFERENCE_ROW = (
+    'SELECT r.*, fd.title AS from_document_title, fd.short_title AS from_document_short_title, fs.number AS from_section_number, '
+    'fs.title AS from_section_title, td.title AS to_document_title, td.short_title AS to_document_short_title, ts.number AS to_section_number, '
+    'ts.title AS to_section_title FROM "reference" AS r LEFT JOIN "document" AS fd ON fd.id = r.from_document_id '
+    'LEFT JOIN "section" AS fs ON fs.id = r.from_section_id LEFT JOIN "document" AS td ON td.id = r.to_document_id '
+    'LEFT JOIN "section" AS ts ON ts.id = r.to_id AND r.to_kind = \'section\'')
+
+
 def _references(request: Request, where: str, key: str, tables: tuple[str, ...]) -> Answer:
-    sql, args = f'SELECT * FROM "reference" WHERE {where} = ?', [key]
+    sql, args = f"{REFERENCE_ROW} WHERE r.{where} = ?", [key]
     if kind := _reference_type(request):
-        sql, args = sql + " AND type = ?", [*args, kind]
-    rows, page = request.page(sql, args)
+        sql, args = sql + " AND r.type = ?", [*args, kind]
+    rows, page = request.page(sql, args, alias="r")
     counts = request.rows(f'SELECT type, COUNT(*) AS n FROM "reference" WHERE {where} = ? GROUP BY type ORDER BY type', (key,))
     page["total_by_type"] = {c["type"]: c["n"] for c in counts}
     return Answer(rows, tables, statements=ASSERTED, caveats=(REFERENCES_COVER, CURRENT_LAW_ONLY), page=page)
@@ -216,15 +225,88 @@ def search(request: Request) -> Answer:
         raise ApiError(400, "in must be section or document")
     fields = SECTION_FIELDS if table == "section" else "id, kind, lov_id, title, short_title, eli"
     column = 1 if table == "section" else 0
+    titles = ', d.title AS document_title, d.short_title AS document_short_title' if table == "section" else ""
+    join = ' JOIN "document" AS d ON d.id = t.document_id' if table == "section" else ""
     rows = request.rows(
-        f'SELECT {", ".join("t." + f.strip() for f in fields.split(","))}, '
+        f'SELECT {", ".join("t." + f.strip() for f in fields.split(","))}{titles}, '
         f"snippet({table}_fts, {column}, '[', ']', ' … ', 24) AS snippet FROM {table}_fts "
-        f'JOIN "{table}" AS t ON t.rowid = {table}_fts.rowid WHERE {table}_fts MATCH ? ORDER BY bm25({table}_fts), t.id LIMIT ?',
+        f'JOIN "{table}" AS t ON t.rowid = {table}_fts.rowid{join} WHERE {table}_fts MATCH ? ORDER BY bm25({table}_fts), t.id LIMIT ?',
         (match, request.limit))
     return Answer(rows, (table,), caveats=("Word search: a word is found as written, or by its beginning with * at the end. "
                                            "It does not know that two words mean the same. A hit is a record with words from the source, never a written answer.",
                                            CURRENT_LAW_ONLY))
 
+
+EU_MENTION = ("A mention is a link to an EU act in the document, as Lovdata's pack has it. The act's number is taken from the link, as written; "
+              "a number ending in * is not merged with the same number without it.")
+EU_RELATION = ("carries_out is the document's own statement, in its header's EEA reference or in a clause that says the act \"gjelder som forskrift\" or "
+               "\"gjelder som lov\". It is not checked against the EEA Agreement. names is every other mention, including amending acts; it does not say "
+               "the document has nothing to do with the act. Which article of the act a section carries out is not mapped.")
+EU_STATEMENTS = {"link_class": "asserted", "review_status": None,
+                 "meaning": "the link is the source's own; carries_out or names is read from where the link stands by the rule in basis"}
+
+
+def _relation(request: Request) -> str | None:
+    relation = request.get("relation")
+    if relation is not None and relation not in ("carries_out", "names"):
+        raise ApiError(400, "relation must be carries_out or names")
+    return relation
+
+
+def document_eu_acts(request: Request) -> Answer:
+    """The EU acts a document links, one row per act."""
+    request.one("document", request.path_args["id"])
+    sql, args = 'SELECT * FROM "eu_act_document" WHERE document_id = ?', [request.path_args["id"]]
+    if relation := _relation(request):
+        sql += f" AND {relation} > 0"
+    rows, page = request.page(sql, args, key="act")
+    return Answer(rows, ("eu_act_document",), statements=EU_STATEMENTS, caveats=(EU_MENTION, EU_RELATION, CURRENT_LAW_ONLY), page=page)
+
+
+def document_eu_mentions(request: Request) -> Answer:
+    request.one("document", request.path_args["id"])
+    sql, args = 'SELECT * FROM "eu_act_mention" WHERE document_id = ?', [request.path_args["id"]]
+    if relation := _relation(request):
+        sql, args = sql + " AND relation = ?", [*args, relation]
+    if act := request.get("act"):
+        sql, args = sql + " AND act = ?", [*args, act]
+    after = request.get("after")
+    if after is not None:
+        if not after.isdigit():
+            raise ApiError(400, "after must be the page.next_after of the answer before")
+        sql, args = sql + " AND ordinal > ?", [*args, int(after)]
+    rows = request.rows(sql + " ORDER BY ordinal LIMIT ?", [*args, request.limit + 1])
+    more = len(rows) > request.limit
+    rows = rows[: request.limit]
+    return Answer(rows, ("eu_act_mention",), statements=EU_STATEMENTS, caveats=(EU_MENTION, EU_RELATION),
+                  page={"limit": request.limit, "next_after": str(rows[-1]["ordinal"]) if more else None})
+
+
+def eu_act(request: Request) -> Answer:
+    """The documents that link one EU act."""
+    act = request.path_args["act"]
+    sql, args = 'SELECT p.*, d.kind, d.title, d.short_title FROM "eu_act_document" AS p JOIN "document" AS d ON d.id = p.document_id WHERE p.act = ?', [act]
+    if relation := _relation(request):
+        sql += f" AND p.{relation} > 0"
+    rows, page = request.page(sql, args, key="document_id", alias="p")
+    if not rows and request.get("after") is None and not request.rows('SELECT 1 FROM "eu_act_document" WHERE act = ? LIMIT 1', (act,)):
+        raise ApiError(404, f"no document in this build links the EU act {act!r}")
+    return Answer(rows, ("eu_act_document", "document"), statements=EU_STATEMENTS, caveats=(EU_MENTION, EU_RELATION, CURRENT_LAW_ONLY), page=page)
+
+
+def eu_acts(request: Request) -> Answer:
+    """Every EU act some document links, with how many documents."""
+    sql, args = "SELECT act, COUNT(*) AS documents, SUM(mentions) AS mentions, SUM(carries_out > 0) AS documents_that_carry_it_out FROM eu_act_document", []
+    if (after := request.get("after")) is not None:
+        sql, args = sql + " WHERE act > ?", [after]
+    rows = request.rows(sql + " GROUP BY act ORDER BY act LIMIT ?", [*args, request.limit + 1])
+    more = len(rows) > request.limit
+    rows = rows[: request.limit]
+    return Answer(rows, ("eu_act_document",), statements=EU_STATEMENTS, caveats=(EU_MENTION, EU_RELATION, CURRENT_LAW_ONLY),
+                  page={"limit": request.limit, "next_after": rows[-1]["act"] if more else None})
+
+
+RELATION = Param("relation", "carries_out or names")
 
 ROUTES: tuple[Route, ...] = (
     Route("/v1/build", "The build this server answers from: inputs, checks and tables", build_info),
@@ -239,6 +321,12 @@ ROUTES: tuple[Route, ...] = (
           (Param("type", "one of " + ", ".join(REFERENCE_TYPES)), *PAGING), ("reference",)),
     Route("/v1/sections/{id}/refers-to", "What a section refers to", section_refers_to,
           (Param("type", "one of " + ", ".join(REFERENCE_TYPES)), *PAGING), ("reference",)),
+    Route("/v1/documents/{id}/eu-acts", "The EU acts a document links, one row per act (value cases 3 and 10)", document_eu_acts,
+          (RELATION, *PAGING), ("eu_act_document",)),
+    Route("/v1/documents/{id}/eu-act-mentions", "Each link to an EU act in a document, in the order of the file", document_eu_mentions,
+          (RELATION, Param("act", "the act as written in the link"), *PAGING), ("eu_act_mention",)),
+    Route("/v1/eu-acts", "Every EU act some document links", eu_acts, PAGING, ("eu_act_document",)),
+    Route("/v1/eu-acts/{act}", "The documents that link one EU act", eu_act, (RELATION, *PAGING), ("eu_act_document",)),
     Route("/v1/lookup", "Sections of a document by number; may be more than one", lookup,
           (Param("document", "document id", True), Param("number", "section number as in the field number", True)), ("section",)),
     Route("/v1/search", "Word search in section text or document titles (value case 12, first step)", search,
@@ -260,7 +348,7 @@ def openapi() -> dict[str, Any]:
         "data": {}, "page": {"type": "object"},
         "build": {"type": "object", "properties": {"id": {"type": "string"}, "law_data_as_of": {"type": "object"}}},
         "provenance": {"type": "array", "items": {"type": "object", "properties": {
-            "source": {"type": "string"}, "licence": {"type": "string"}, "licence_verified": {"type": "boolean"},
+            "input": {"type": "string"}, "sha256": {"type": "string"}, "source": {"type": "string"}, "licence": {"type": "string"}, "licence_verified": {"type": "boolean"},
             "attribution": {"type": "string"}, "as_of": {"type": "string"}, "retrieved_at": {"type": "string"}}}},
         "statements": {"type": "object", "properties": {"link_class": {"type": "string"}, "review_status": {"type": "string"}}},
         "caveats": {"type": "array", "items": {"type": "string"}}}}
@@ -284,8 +372,8 @@ class Api:
         body: dict[str, Any] = {
             "data": answer.data,
             "build": {"id": self.manifest["build_id"], "law_data_as_of": (self.manifest["notes"].get("law_graph") or {}).get("pack_dates")},
-            "provenance": [{k: self.inputs[n].get(k) for k in ("source", "licence", "licence_verified", "attribution", "as_of", "retrieved_at")}
-                           for n in names],
+            "provenance": [{"input": n, **{k: self.inputs[n].get(k) for k in ("source", "licence", "licence_verified", "attribution", "as_of",
+                                                                             "retrieved_at", "sha256")}} for n in names],
             "statements": dict(answer.statements) if answer.statements else {"link_class": None, "review_status": None},
             "caveats": list(answer.caveats),
         }

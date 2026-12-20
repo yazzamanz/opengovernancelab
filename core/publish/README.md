@@ -3,9 +3,10 @@
 From pinned inputs to a build the read API answers from. The decision and the reasons are in [ADR 0002](../../docs/adr/0002-builds-read-only-database-and-read-api.md).
 
 ```
-python -m ogl_publish build --corpus-graph GRAPH.json --law-data-as-of 2026-12-18 --out builds/ --publish
+python -m ogl_publish build --corpus-graph GRAPH.json --laws gjeldende-lover.tar.bz2 --forskrifter gjeldende-sentrale-forskrifter.tar.bz2 \
+    --laws-as-of 2026-12-16 --forskrifter-as-of 2026-12-18 --out builds/ --publish
 python -m ogl_publish load builds/<build id> --out served/
-python -m ogl_publish serve served/<build id>.sqlite        # http://127.0.0.1:8000/v1/openapi.json
+python -m ogl_publish serve served/<build id>.sqlite --site site/portal     # the portal on http://127.0.0.1:8000/, the API under /v1
 ```
 
 `GRAPH.json` is the combined law graph from `core/agents/law_graph_agent/benchmarks/build_corpus_graph.py`.
@@ -14,7 +15,7 @@ python -m ogl_publish serve served/<build id>.sqlite        # http://127.0.0.1:8
 | --- | --- |
 | `tables.py` | What a table is. One description checks rows, creates the database table and feeds the API document |
 | `build.py` | Inputs with licence flags, hard checks, the manifest `build.json`, the build id, and `publish` |
-| `steps/` | One module per layer or value case. `lawgraph.py` writes `document`, `chapter`, `section`, `reference` |
+| `steps/` | One module per layer or value case. `lawgraph.py` writes `document`, `chapter`, `section`, `reference`. `euacts.py` writes `eu_act_mention`, `eu_act_document` |
 | `store.py` | Loads a build into `<build id>.sqlite`, read-only, with indexes and word search |
 | `api.py` | The WSGI application. `ROUTES` is the list of everything it answers |
 
@@ -27,6 +28,16 @@ python -m ogl_publish serve served/<build id>.sqlite        # http://127.0.0.1:8
 
 ## What it does not do yet
 
-- It reads the law graph only. Services, forms, user groups, budget, Storting and consultations have no step.
+- It reads the law graph and the two packs only. Services, forms, user groups, budget, Storting and consultations have no step.
 - No schedule, no hosting, no keys or rate limits (issue #125).
 - Word search has no stemming and its quality is not measured.
+
+## EU acts (issue #118)
+
+`steps/euacts.py` reads every link to an EU act in the two packs. Its module text is the rule: what a mention is, how a link is counted, and the two places where a mention says `carries_out`. On the pinned packs: 50,271 mentions (1,920 in 173 law files, 48,351 in 873 regulation files; 7,117 in a header), 9,882 different acts as written, 4,980 `carries_out`.
+
+The split between `carries_out` and `names` is a rule on where the link stands. Its error rate is not measured by the builder; QA holds 100 labelled mentions for that.
+
+## The portal page
+
+`site/portal/index.html` is one static file that reads the API: word search, a document, a section with what refers to it and what it refers to, and the documents that link an EU act. It has no build step and holds no data.
