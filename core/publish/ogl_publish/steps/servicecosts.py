@@ -135,7 +135,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     cost_rows = []
     for cost_id, pairs in sorted(by_line.items()):
         first = pairs[0][1]
-        with_users = [(k, l) for k, l in pairs if (l.get("per_user") or {}).get("users")]
+        with_users = [(k, l) for k, l in pairs if (l.get("per_user") or {}).get("users") is not None]   # a count of 0 is a count; None is no count
         with_residents = [(k, l) for k, l in pairs if (l.get("per_resident") or {}).get("residents")]
         users = sum(l["per_user"]["users"] for _, l in with_users)
         residents = sum(l["per_resident"]["residents"] for _, l in with_residents)
@@ -145,7 +145,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
             "year": pairs[0][0]["year"], "unit": pairs[0][0]["unit"], "kommuner": len(pairs),
             **{name: sum(l[name] for _, l in pairs) for name in AMOUNTS},
             "users_label": some_user.get("label"), "users_table": some_user.get("table"), "users_year": some_user.get("users_year"),
-            "users": users or None, "kommuner_with_users": len(with_users),
+            "users": users if with_users else None, "kommuner_with_users": len(with_users),
             "net_kroner_per_user": round(sum(l["net"] for _, l in with_users) * 1000 / users) if users else None,
             "group_id": some_resident.get("group_id"), "residents": residents or None, "residents_year": some_resident.get("residents_year"),
             "net_kroner_per_resident": round(sum(l["net"] for _, l in with_residents) * 1000 / residents) if residents else None,
@@ -175,7 +175,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     for row in per_kommune:
         counted[row["cost_id"]] += row["users"] or 0
     build.check_none("service areas: a line's users are the sum of the kommuner that have a count", [r["id"] for r in cost_rows if (r["users"] or 0) != counted[r["id"]]])
-    build.check_none("service areas: kroner per user is given only where there are users", [r["id"] for r in cost_rows if (r["net_kroner_per_user"] is None) != (r["users"] is None)])
+    build.check_none("service areas: kroner per user is given only where there are users", [r["id"] for r in cost_rows if (r["net_kroner_per_user"] is None) != (not r["users"])])
     build.notes["service_areas"] = {
         "links": len(link_rows), "service_areas": len(areas), "sections_with_a_service_area": len({r["section_id"] for r in link_rows}),
         "cost_lines": len(cost_rows), "service_areas_with_a_cost_line": len({r["service_area_id"] for r in cost_rows}),

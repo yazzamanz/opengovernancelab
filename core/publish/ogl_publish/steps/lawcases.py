@@ -14,8 +14,14 @@ and a law decision of another session has no case here; that says nothing about 
 **Stortinget does not document the codes of the events.** They are kept as given, with the name Stortinget gives
 the step each belongs to, and no meaning is added. A date Stortinget has not set is empty.
 
-**Votes are counts.** Who voted what is not read by the connector, and no person is in any table. Stortinget's vote
-data starts in session 2011-2012. For many votes Stortinget gives -1 where a count would stand. What that says is not
+**Votes are counts.** Who voted what is not read by the connector. Stortinget's vote data starts in session 2011-2012.
+
+**Members of Stortinget are named where Stortinget names them in its own words.** The title of a case that is a
+members' bill names the members ("Representantforslag fra stortingsrepresentantene …"), and a vote's topic can name a
+party. These are Stortinget's texts about people in an official role, and they are kept as written. No field, id,
+index or count is made per person.
+
+**A law decision can become more than one law.** Each act that names the decision has its own row. For many votes Stortinget gives -1 where a count would stand. What that says is not
 documented, so such a count is empty here and the page says that Stortinget gives no count. It is never read as
 "nobody" and never as "everybody".
 
@@ -70,12 +76,13 @@ STORTING_CASE = Table(
 CASE_DECISION = Table(
     name="storting_case_decision", sources=(INPUT, "law_origin"),
     description="A law decision a case names, and the act Lovdata says came from that decision. Stortinget's statement on the one side, Lovdata's on the other.",
-    key=("case_id", "law_decision_id"), indexes=(("law_decision_id", "case_id"), ("act_id",)),
+    key=("case_id", "law_decision_id", "ordinal"), indexes=(("law_decision_id", "case_id", "ordinal"), ("act_id",)),
     columns=(
         Column("case_id", nullable=False), Column("law_decision_id", nullable=False, description="Stortinget's id of the law decision, for example vedtak-202526-072"),
+        Column("ordinal", "integer", nullable=False, description="1 for the first act that names the decision, in the order of the acts' ids; a decision that became two laws has two rows"),
         Column("session", nullable=False, description="the session of the law decision"),
         Column("named_in", nullable=False, description="where Stortinget names it: publications (the case's list of documents), reference (its reference text), or both"),
-        Column("act_id", description="the act whose header in Norsk Lovtidend names this decision; empty when no act in the packs names it"),
+        Column("act_id", description="an act whose header in Norsk Lovtidend names this decision; empty when no act in the packs names it"),
         Column("law_decision_url", description="the decision's page at stortinget.no"),
     ))
 
@@ -137,8 +144,8 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
             found = _DECISION.match(publication)
             decision = found.group(1) if found else publication
             start = int(found.group(2)) if found else None
-            for act in acts_of.get(decision) or [None]:
-                decisions.append({"case_id": case["id"], "law_decision_id": decision, "session": f"{start}-{start + 1}" if start else "",
+            for ordinal, act in enumerate(sorted(set(acts_of.get(decision) or [])) or [None], start=1):
+                decisions.append({"case_id": case["id"], "law_decision_id": decision, "ordinal": ordinal, "session": f"{start}-{start + 1}" if start else "",
                                   "named_in": "both" if len(where) == 2 else next(iter(where)), "act_id": act, "law_decision_url": decision_url(decision)})
         for vote in case.get("votes") or []:
             votes.append({"id": vote["id"], "case_id": case["id"], "time": vote.get("time"), "topic": vote.get("topic"),
@@ -153,10 +160,8 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
             "first_event": dated[0] if dated else None, "last_event": dated[-1] if dated else None,
             "votes": len(case.get("votes") or []), "law_decisions": len(named),
         })
-    # One decision can be named by an act twice over only if the act is there twice, which origin's own check stops.
-    seen: set[tuple[str, str]] = set()
-    unique = [d for d in decisions if (d["case_id"], d["law_decision_id"]) not in seen and not seen.add((d["case_id"], d["law_decision_id"]))]
-    more_than_one_act = len(decisions) - len(unique)
+    unique = decisions  # one row per case, decision and act that names the decision
+    more_than_one_act = len({d["law_decision_id"] for d in decisions if d["ordinal"] > 1})
     build.add(STORTING_CASE, cases)
     build.add(CASE_DECISION, unique)
     build.add(STORTING_VOTE, votes)

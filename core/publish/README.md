@@ -111,6 +111,8 @@ Routes: `/v1/law-decisions` (the decisions, newest first, with `page.sessions_re
 - **Event codes are Stortinget's and are not explained.** `FREMMET`, `BEH1LOV`, `LOVVEDT` and the rest are shown as given under the name Stortinget gives the step. Events without a date are not shown.
 - **Votes are counts.** Who voted what is not read. For 148 of 497 votes Stortinget writes -1 where a count would stand; what that says is not documented, so the count is empty and the page says "Stortinget oppgir ingen tall for denne voteringen". It is never shown as a number.
 - **A vote can stand under two cases** that were handled together (7 on the real data); the key is case and vote.
+- **A law decision that became two laws** has a row per act in `storting_case_decision` (three since 2001: beso-200607-002, vedtak-201213-005, vedtak-202425-041; QA found that the first version kept one), and the decision's page lists every act.
+- **Members of Stortinget are named where Stortinget names them**: 13 case titles are members' bills. They are Stortinget's own words about people in an official role and are kept as written; no field or count is made per person.
 - **A case carried over** is in two sessions' lists and is one row, from the newer answer.
 - **No time of asking is in the build:** the checksum of the input leaves out each record's provenance.
 

@@ -286,12 +286,11 @@ async function staticApi(path, params) {
       return envelope({ ...found, sessions_read: all.sessions_read }, "law_decision");
     }
     // one row per decision and case, as the API gives them: the decision, the case, and the act Lovtidend names for the decision
-    const rows = all.decisions.flatMap(d => d.cases.map(c => {
-      const act = d.acts.find(a => a.named.some(n => n.id === d.law_decision_id)) || null;
+    const rows = all.decisions.flatMap(d => d.cases.flatMap(c => (d.acts.length ? d.acts : [null]).map(act => {  // a decision that became two laws: a row per act
       return { law_decision_id: d.law_decision_id, session: d.session, law_decision_url: d.law_decision_url, named_in: c.named_in, case_id: c.id, case_title: c.title,
                last_event: c.last_event, votes: c.votes, finished: c.finished, act_id: act ? act.act_id : null, act_title: act ? act.title : null,
                act_short_title: act ? act.short_title : null, act_in_build: act ? act.in_build : null };
-    }));
+    })));
     const [shown, page] = paged(rows, params);
     return envelope(shown, "law_decisions", { ...page, sessions_read: all.sessions_read, law_decisions: all.decisions.length });
   }

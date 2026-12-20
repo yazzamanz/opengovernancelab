@@ -390,7 +390,7 @@ LAW_CASES_ARE = ("A case is what Stortinget's data service gives for it: its doc
 LAW_DECISION_ROW = ('SELECT n.law_decision_id, n.session, n.law_decision_url, n.named_in, n.case_id, c.title AS case_title, c.last_event, c.votes, c.finished, '
                     'n.act_id, o.title AS act_title, o.short_title AS act_short_title, o.in_build AS act_in_build '
                     'FROM "storting_case_decision" AS n JOIN "storting_case" AS c ON c.id = n.case_id LEFT JOIN "act_origin" AS o ON o.act_id = n.act_id')
-LAW_DECISION_ORDER = " ORDER BY n.law_decision_id DESC, n.case_id"
+LAW_DECISION_ORDER = " ORDER BY n.law_decision_id DESC, n.case_id, n.ordinal"
 
 
 def _sessions_read(db: sqlite3.Connection) -> list[str]:
@@ -405,7 +405,8 @@ def _law_decision_row(row: dict[str, Any]) -> dict[str, Any]:
 
 def law_decision_of(db: sqlite3.Connection, key: str) -> dict[str, Any] | None:
     """One law decision whole: the acts Lovtidend names for it and the cases Stortinget names it in, each with documents, events and votes."""
-    rows = [dict(r) for r in db.execute('SELECT * FROM "storting_case_decision" WHERE law_decision_id = ? ORDER BY case_id', (key,))]
+    # a decision that became two laws has a row per act; the cases are taken once each
+    rows = [dict(r) for r in db.execute('SELECT * FROM "storting_case_decision" WHERE law_decision_id = ? AND ordinal = 1 ORDER BY case_id', (key,))]
     if not rows:
         return None
     cases = []

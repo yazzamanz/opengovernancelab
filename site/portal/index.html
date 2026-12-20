@@ -250,6 +250,16 @@ function caveats(body) {
     el("ul", {}, lines.map(c => el("li", body.caveats_nb && body.caveats_nb.length ? {} : { lang: "en" }, c))));
 }
 // The sources of everything on the view: the main answer's, and those of any other answer shown with it (forms).
+// What is the case for a licence that is not marked as verified. The words follow the input's own text, source by source:
+// one publisher has confirmed nothing, another names no licence for the files, a third states the licence itself and
+// only this project's own check is missing.
+const LICENCE_NOTES = {
+  "not confirmed by the publisher": "ikke bekreftet av utgiveren",
+  "not stated for these files by the publisher": "utgiveren oppgir ingen lisens for akkurat disse filene",
+  "as SSB states it; not marked verified in the contract": "slik SSB selv oppgir den; prosjektet har ikke kontrollert vilkårene",
+  "as the dataset's page states it; not marked verified in the contract": "slik datasettets side oppgir den; prosjektet har ikke kontrollert vilkårene",
+};
+const licenceNote = licence => { const m = /\((.*)\)\s*$/.exec(licence || ""); return (m && LICENCE_NOTES[m[1]]) || "ikke kontrollert av prosjektet"; };
 function foot(body, ...others) {
   const footer = document.getElementById("foot");
   footer.replaceChildren();
@@ -263,7 +273,7 @@ function foot(body, ...others) {
     el("p", {}, el("strong", {}, "Betaversjon. Lovgraf Norge er et privat initiativ og et åpent kildekodeprosjekt, ikke en tjeneste fra en offentlig myndighet.")),
     el("p", {}, "Lovdata endret sist lovene ", (dates.laws || "ukjent").slice(0, 10), " og forskriftene ", (dates.regulations || "ukjent").slice(0, 10),
        ". Lovdata endrer filene hver natt; denne siden følger ikke med før et nytt bygg er lagt ut. Bygg ", el("code", {}, body.build.id), "."),
-    ...[...new Set([body, ...others.filter(Boolean)].flatMap(b => b.provenance).map(p => JSON.stringify([p.attribution, p.licence_verified ? (p.licence || "ikke oppgitt") + " (bekreftet)." : (p.licence || "ikke oppgitt").replace(/\s*\(.*\)$/, "") + " (ikke bekreftet av utgiveren)."])))]
+    ...[...new Set([body, ...others.filter(Boolean)].flatMap(b => b.provenance).map(p => JSON.stringify([p.attribution, p.licence_verified ? (p.licence || "ikke oppgitt") + " (bekreftet)." : (p.licence || "ikke oppgitt").replace(/\s*\(.*\)$/, "") + " (" + licenceNote(p.licence) + ")."])))]
       .map(line => JSON.parse(line)).map(([attribution, licence]) => el("p", {}, attribution, " Lisens: ", licence)));
 }
 function more(body, load) {
@@ -1019,14 +1029,14 @@ async function serviceAreaView(id, line) {
       a.cost_lines.length > 1 ? el("p", {}, "Linje: ", a.cost_lines.flatMap((l, i) => [i ? " · " : "", l.id === chosen.id ? el("strong", {}, l.label) : link("service-area/" + enc(id) + "/" + enc(l.id), l.label)])) : null,
       el("p", { class: "soft" }, chosen.label + ", regnskap " + chosen.year + ". " + number(rows.length) + " kommuner, i alfabetisk rekkefølge."), search, list);
   }
-  show(trailBar(), el("p", {}, el("span", { class: "tag draft" }, "Første utkast"), el("span", { class: "tag" }, "ytes av " + (LEVEL[a.level] || a.level))),
+  show(trailBar(), el("p", {}, el("span", { class: "tag draft" }, "Første utkast"), notReviewed(), el("span", { class: "tag" }, "ytes av " + (LEVEL[a.level] || a.level))),
     el("p", { class: "overline" }, "Brukere og kostnad"), el("h1", { class: "small" }, a.label),
     el("p", {}, link("service-areas", "Alle tjenesteområdene")),
     el("section", { class: "group" }, el("h2", { class: "small" }, "Paragrafen prosjektet har koblet tjenesteområdet til"),
       el("p", { class: "soft" }, "Koblingen er skrevet av prosjektet og er ikke validert av noen som kjenner fagfeltet. Et tjenesteområde hviler på mange bestemmelser; bare denne er koblet."),
       el("ul", { class: "list" }, a.links.map(serviceLink))),
     el("section", { class: "group" }, el("h2", { class: "small" }, "Brukere og kostnad for hele tjenesteområdet"),
-      el("p", { class: "soft" }, "Tallene gjelder tjenesteområdet, ikke paragrafen. Summen er over kommunene som har tall, og kan være lavere enn SSBs tall for landet."),
+      el("p", { class: "soft" }, "Tallene gjelder tjenesteområdet, ikke paragrafen. Summen er over kommunene som har tall, og kan være lavere enn SSBs tall for landet. Regnskap og brukertall er for regnskapsåret; innbyggertallet er fra året etter, og årstallet står ved hvert tall."),
       serviceAreaBlock({ ...a, label: "Samlet" }).lastChild),
     caveats(body), table);
   foot(body, kommuner);
@@ -1079,12 +1089,12 @@ async function lawDecisionView(id) {
     el("p", { class: "soft" }, "Trinnene heter det Stortinget kaller dem. Koden etter trinnet er Stortingets egen. Stortinget forklarer ikke kodene, og vi legger ikke noe i dem."),
     el("ol", { class: "list" }, c.events.map(e => el("li", {}, day(e.date) + " · " + (e.step || "uten trinn") + " ", el("code", {}, e.code)))),
     el("h3", {}, "Voteringer (" + number(c.vote_list.length) + ")"),
-    c.vote_list.length ? [el("p", { class: "soft" }, "Tallene er Stortingets. Hvem som stemte hva, er ikke med."), el("ol", { class: "list" }, c.vote_list.map(vote))]
+    c.vote_list.length ? [el("p", { class: "soft" }, "Tallene er Stortingets. Hvem som stemte hva, er ikke med. En alternativ votering står som to rader, én for hvert alternativ, slik Stortinget oppgir den."), el("ol", { class: "list" }, c.vote_list.map(vote))]
       : el("p", { class: "soft" }, "Stortinget oppgir ingen voteringer for saken."));
   show(trailBar(), el("p", {}, el("span", { class: "tag strong" }, "Lovvedtak"), el("span", { class: "tag" }, "sesjon " + sessionWords(d.session))),
     el("p", { class: "overline" }, "Fra forslag til vedtak"), el("h1", { class: "small" }, words),
     el("p", {}, el("a", { href: d.law_decision_url, rel: "noopener" }, "Åpne lovvedtaket hos Stortinget"), " · ", link("law-decisions", "Alle lovvedtak i sesjonene som er lest")),
-    el("section", { class: "group" }, el("h2", { class: "small" }, d.acts.length === 1 ? "Loven vedtaket ble til" : "Lovene vedtaket ble til (" + number(d.acts.length) + ")"),
+    el("section", { class: "group" }, el("h2", { class: "small" }, d.acts.length > 1 ? "Lovene vedtaket ble til (" + number(d.acts.length) + ")" : "Loven vedtaket ble til"),
       d.acts.length ? [el("p", { class: "soft" }, "Slik Lovdata oppgir det i lovens hode i Norsk Lovtidend."), el("ul", { class: "list" }, d.acts.map(act))]
         : el("p", { class: "soft" }, "Ingen lov i Norsk Lovtidend oppgir dette vedtaket i dataene. Det sier ikke at vedtaket ikke ble til en lov: den kan være kunngjort etter at filene ble hentet.")),
     d.cases.length > 1 ? el("p", { class: "soft" }, "Stortinget nevner vedtaket i " + number(d.cases.length) + " saker. Alle står under.") : null,
