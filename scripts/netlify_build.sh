@@ -4,7 +4,7 @@
 #   bash scripts/netlify_build.sh
 #
 # What it does, in order: installs this repository, fetches Lovdata's two packs of current law (NLOD 2.0), builds the
-# law graph, reads Brønnøysund's register of reporting forms and Lovdata's packs of Norsk Lovtidend, makes the build (hard checks; a failed check stops here and nothing is published), loads it, and writes
+# law graph, reads Brønnøysund's register of reporting forms, Lovdata's packs of Norsk Lovtidend and Stortinget's law cases, makes the build (hard checks; a failed check stops here and nothing is published), loads it, and writes
 # it out as plain files with the portal page (docs/adr/0003). Netlify then publishes dist/.
 #
 # Set OGL_PACKS_DIR to a folder that already holds the two packs to build without fetching them.
@@ -18,6 +18,20 @@ mkdir -p "$WORK" "$PACKS"
 
 echo "== install"
 "$PYTHON" -m pip install --quiet --disable-pip-version-check -e .
+
+# Stortinget's law cases for the two newest sessions, with the events of each case and its vote counts (NLOD, by the
+# terms of Stortinget's data service). It is a few hundred requests and takes some minutes at the pace the service
+# allows, so it runs beside the rest and is waited for before the build is made. A session starts on 1 October.
+# Set OGL_STORTINGET_DIR to a folder that already holds stortinget_law_cases_{session}.jsonl files to build without asking.
+echo "== Stortinget's law cases (runs beside the rest)"
+CASES="${OGL_STORTINGET_DIR:-$WORK/stortinget}"
+mkdir -p "$CASES"
+cases_pid=""
+if ! ls "$CASES"/stortinget_law_cases_*.jsonl > /dev/null 2>&1; then
+  sessions=$("$PYTHON" -c "import datetime; d = datetime.date.today(); y = d.year if d.month >= 10 else d.year - 1; print(f'{y - 1}-{y} {y}-{y + 1}')")
+  ( for session in $sessions; do "$PYTHON" -m stortinget law-cases "$session" --out "$CASES" || exit 1; done ) > "$WORK/stortinget.log" 2>&1 &
+  cases_pid=$!
+fi
 
 echo "== Lovdata's packs"
 for pack in gjeldende-lover gjeldende-sentrale-forskrifter; do
@@ -79,6 +93,17 @@ for pack in "$LTI"/lovtidend-avd1-*.tar.bz2; do lovtidend_packs+=(--pack "$pack"
 "$PYTHON" -m lovtidend origin "${lovtidend_packs[@]}" --out "$WORK/origin" > "$WORK/origin.log"
 wc -l "$WORK/origin/law_origin.jsonl"
 
+# The law cases asked for at the start. If Stortinget could not be read the script stops here and the live site stays
+# as it is.
+echo "== Stortinget's law cases (waiting for them)"
+if [ -n "$cases_pid" ] && ! wait "$cases_pid"; then
+  tail -n 20 "$WORK/stortinget.log"
+  echo "Stortinget's law cases could not be read" >&2
+  exit 1
+fi
+cat "$CASES"/stortinget_law_cases_*.jsonl > "$WORK/storting_law_cases.jsonl"
+wc -l "$WORK/storting_law_cases.jsonl"
+
 # No time of fetching goes into the build: the same packs and the same code then give the same build id and the same
 # files, byte for byte, so a night when Lovdata changed nothing publishes nothing new. When the law data is from is
 # read from the packs themselves.
@@ -88,7 +113,7 @@ rm -rf "$WORK/builds" "$WORK/served" dist
   --laws "$PACKS/gjeldende-lover.tar.bz2" --forskrifter "$PACKS/gjeldende-sentrale-forskrifter.tar.bz2" \
   --forms "$FORMS/oppgaveregisteret_forms.jsonl" --form-links "$WORK/form-links/service_law_links_asserted.jsonl" \
   --duties "$WORK/duties/kommune_duty_sections.jsonl" \
-  --law-origin "$WORK/origin/law_origin.jsonl" \
+  --law-origin "$WORK/origin/law_origin.jsonl" --law-cases "$WORK/storting_law_cases.jsonl" \
   --out "$WORK/builds" --publish
 build=$("$PYTHON" -c "import json; print(json.load(open('$WORK/builds/current.json'))['build_id'])")
 

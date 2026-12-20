@@ -331,12 +331,28 @@ ORIGIN_FIELDS = "act_id, title, short_title, in_build, proposal, recommendation,
 ORIGIN_FIRST_YEAR = 2001
 
 
+def _has_table(db: sqlite3.Connection, table: str) -> bool:
+    return bool(db.execute("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?", (table,)).fetchone())
+
+
 def _has_origin(request: Request) -> bool:
-    return bool(request.rows("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'act_origin'"))
+    return _has_table(request.db, "act_origin")
+
+
+def origin_select(db: sqlite3.Connection) -> str:
+    """The rows of act_origin as answers give them. With law cases in the build, each says whether its law decision has a case here."""
+    has_case = (', EXISTS(SELECT 1 FROM "storting_case_decision" AS n WHERE n.law_decision_id = o.law_decision_id) AS has_case'
+                if _has_table(db, "storting_case_decision") else "")
+    return "SELECT " + ", ".join("o." + f for f in ORIGIN_FIELDS.split(", ")) + has_case + ' FROM "act_origin" AS o'
 
 
 def _origin(row: dict[str, Any]) -> dict[str, Any]:
-    return dict(row, named=json.loads(row["named"]) if isinstance(row["named"], str) else row["named"], in_build=bool(row["in_build"]))
+    return dict(row, named=json.loads(row["named"]) if isinstance(row["named"], str) else row["named"], in_build=bool(row["in_build"]),
+                **({"has_case": bool(row["has_case"])} if "has_case" in row else {}))
+
+
+def _origin_tables(request: Request) -> tuple[str, ...]:
+    return ("act_origin",) + (("storting_case_decision",) if _has_table(request.db, "storting_case_decision") else ())
 
 
 def _with_origin(request: Request, rows: list[dict[str, Any]]) -> bool:
@@ -347,7 +363,7 @@ def _with_origin(request: Request, rows: list[dict[str, Any]]) -> bool:
     found: dict[str, dict[str, Any]] = {}
     for start in range(0, len(acts), 500):
         part = acts[start:start + 500]
-        for row in request.rows(f'SELECT {ORIGIN_FIELDS} FROM "act_origin" WHERE act_id IN ({", ".join("?" * len(part))})', part):
+        for row in request.rows(f'{origin_select(request.db)} WHERE o.act_id IN ({", ".join("?" * len(part))})', part):
             found[row["act_id"]] = _origin(row)
     for row in rows:
         row["origin"] = found.get(row.get("act_id"))
@@ -359,9 +375,70 @@ def document_origin(request: Request) -> Answer:
     if not _has_origin(request):
         raise ApiError(404, "this build has no origins of acts")
     document = request.one("document", request.path_args["id"])
-    found = request.rows(f'SELECT {ORIGIN_FIELDS} FROM "act_origin" WHERE act_id = ?', (document["id"],))
+    found = request.rows(f"{origin_select(request.db)} WHERE o.act_id = ?", (document["id"],))
     return Answer({"document_id": document["id"], "kind": document["kind"], "origin": _origin(found[0]) if found else None, "known_from": ORIGIN_FIRST_YEAR},
-                  ("act_origin", "document"), statements=ASSERTED, caveats=(ORIGIN_IS,))
+                  (*_origin_tables(request), "document"), statements=ASSERTED, caveats=(ORIGIN_IS,))
+
+
+LAW_CASES_ARE = ("A case is what Stortinget's data service gives for it: its documents, the dated events of its handling and its votes. Lovdata says "
+                 "which law decision a law came from, Stortinget says which case a law decision belongs to, and the two are joined on the id of the "
+                 "decision; nothing is inferred. Only the sessions named in sessions_read are read: a law decision of another session has no case "
+                 "here, which says nothing about that decision. Stortinget does not document the codes of the events; they are given as they "
+                 "are, under the name Stortinget gives the step. A vote is counts only: who voted what is not read. Where Stortinget gives no "
+                 "count for a vote, none is shown; that is not read as nobody and not as everybody. The consultation before the proposal is "
+                 "not here, and neither is the text of any document.")
+LAW_DECISION_ROW = ('SELECT n.law_decision_id, n.session, n.law_decision_url, n.named_in, n.case_id, c.title AS case_title, c.last_event, c.votes, c.finished, '
+                    'n.act_id, o.title AS act_title, o.short_title AS act_short_title, o.in_build AS act_in_build '
+                    'FROM "storting_case_decision" AS n JOIN "storting_case" AS c ON c.id = n.case_id LEFT JOIN "act_origin" AS o ON o.act_id = n.act_id')
+LAW_DECISION_ORDER = " ORDER BY n.law_decision_id DESC, n.case_id"
+
+
+def _sessions_read(db: sqlite3.Connection) -> list[str]:
+    if not _has_table(db, "storting_case"):
+        raise ApiError(404, "this build has no cases from Stortinget")
+    return [r[0] for r in db.execute('SELECT DISTINCT session FROM "storting_case" ORDER BY session')]
+
+
+def _law_decision_row(row: dict[str, Any]) -> dict[str, Any]:
+    return dict(row, finished=None if row["finished"] is None else bool(row["finished"]), act_in_build=None if row["act_in_build"] is None else bool(row["act_in_build"]))
+
+
+def law_decision_of(db: sqlite3.Connection, key: str) -> dict[str, Any] | None:
+    """One law decision whole: the acts Lovtidend names for it and the cases Stortinget names it in, each with documents, events and votes."""
+    rows = [dict(r) for r in db.execute('SELECT * FROM "storting_case_decision" WHERE law_decision_id = ? ORDER BY case_id', (key,))]
+    if not rows:
+        return None
+    cases = []
+    for row in rows:
+        case = dict(db.execute('SELECT * FROM "storting_case" WHERE id = ?', (row["case_id"],)).fetchone())
+        case.update(documents=json.loads(case["documents"]), events=json.loads(case["events"]), finished=None if case["finished"] is None else bool(case["finished"]),
+                    named_in=row["named_in"])
+        case["vote_list"] = [dict(v, adopted=None if v["adopted"] is None else bool(v["adopted"]))
+                             for v in map(dict, db.execute('SELECT id, time, topic, adopted, votes_for, votes_against, absent, alternative_to FROM "storting_vote" '
+                                                           "WHERE case_id = ? ORDER BY COALESCE(time, ''), id", (row["case_id"],)))]
+        cases.append(case)
+    acts = [_origin(dict(r)) for r in db.execute(origin_select(db) + " WHERE o.act_id IN (SELECT act_id FROM \"storting_case_decision\" WHERE law_decision_id = ?) ORDER BY o.act_id", (key,))]
+    return {"law_decision_id": key, "session": rows[0]["session"], "law_decision_url": rows[0]["law_decision_url"], "acts": acts, "cases": cases}
+
+
+def law_decisions(request: Request) -> Answer:
+    """The law decisions the cases of the sessions read name, newest first (value case 8)."""
+    sessions = _sessions_read(request.db)
+    start = _offset(request)
+    rows = request.rows(LAW_DECISION_ROW + LAW_DECISION_ORDER + " LIMIT ? OFFSET ?", (request.limit + 1, start))
+    more = len(rows) > request.limit
+    total = request.rows('SELECT COUNT(DISTINCT law_decision_id) AS n FROM "storting_case_decision"')[0]["n"]
+    return Answer([_law_decision_row(r) for r in rows[: request.limit]], ("storting_case_decision", "storting_case"), statements=ASSERTED, caveats=(LAW_CASES_ARE, ORIGIN_IS),
+                  page={"limit": request.limit, "next_after": str(start + request.limit) if more else None, "sessions_read": sessions, "law_decisions": total})
+
+
+def law_decision(request: Request) -> Answer:
+    """One law decision from proposal to vote: the acts, and the cases with their documents, events and votes."""
+    sessions = _sessions_read(request.db)
+    found = law_decision_of(request.db, request.path_args["id"])
+    if found is None:
+        raise ApiError(404, f"no case in the sessions read ({', '.join(sessions)}) names the law decision {request.path_args['id']!r}")
+    return Answer({**found, "sessions_read": sessions}, ("storting_case_decision", "storting_case", "storting_vote"), statements=ASSERTED, caveats=(LAW_CASES_ARE, ORIGIN_IS))
 
 
 def section_changes(request: Request) -> Answer:
@@ -372,7 +449,7 @@ def section_changes(request: Request) -> Answer:
         'FROM "section_change" AS c LEFT JOIN "document" AS d ON d.id = c.act_id WHERE c.section_id = ? '
         "ORDER BY COALESCE(c.act_date, '') DESC, c.id", (request.path_args["id"],))
     has = _with_origin(request, rows)
-    return Answer(rows, ("section_change",) + (("act_origin",) if has else ()), statements=ASSERTED,
+    return Answer(rows, ("section_change",) + (_origin_tables(request) if has else ()), statements=ASSERTED,
                   caveats=(CHANGES_ARE,) + ((ORIGIN_IS,) if has else ()) + (CURRENT_LAW_ONLY,))
 
 
@@ -404,7 +481,7 @@ def document_changes(request: Request) -> Answer:
     rows = request.rows('SELECT document_id, ordinal, act_id, act_href, from_date, in_force, sections_naming_the_act FROM "document_change" '
                         "WHERE document_id = ? ORDER BY ordinal", (request.path_args["id"],))
     has = _with_origin(request, rows)
-    return Answer(rows, ("document_change",) + (("act_origin",) if has else ()), statements=ASSERTED, caveats=(CHANGES_ARE,) + ((ORIGIN_IS,) if has else ()))
+    return Answer(rows, ("document_change",) + (_origin_tables(request) if has else ()), statements=ASSERTED, caveats=(CHANGES_ARE,) + ((ORIGIN_IS,) if has else ()))
 
 
 FORMS_ARE = ("A form is a reporting form in Brønnøysund's Oppgaveregisteret: a form a state body uses to collect information from businesses. "
@@ -669,6 +746,13 @@ NORWEGIAN: dict[str, str] = {
                 "lovvedtak. Det er Lovdatas opplysning. Stortinget er ikke spurt, og teksten i dokumentene som nevnes, er ikke her. De åpne filene "
                 "fra Lovtidend begynner i 2001: en lov kunngjort før det har ingen slik opplysning her, og det betyr ikke at den ikke hadde noe vedtak. "
                 "Adressen til et lovvedtak er laget av nummeret slik Stortinget nummererer dem."),
+    LAW_CASES_ARE: ("En sak er det Stortingets datatjeneste oppgir om den: dokumentene, de daterte hendelsene i behandlingen og voteringene. Lovdata "
+                    "sier hvilket lovvedtak en lov kom fra, Stortinget sier hvilken sak et lovvedtak hører til, og de to er koblet på vedtakets "
+                    "nummer; ingenting er utledet. Bare sesjonene som er nevnt som lest, er med: et lovvedtak fra en annen sesjon har ingen sak "
+                    "her, og det sier ingenting om vedtaket. Stortinget dokumenterer ikke kodene for hendelsene; de vises som de er, under navnet "
+                    "Stortinget gir trinnet. En votering er bare tall: hvem som stemte hva, er ikke lest. Der Stortinget ikke oppgir tall for en "
+                    "votering, vises ingen; det leses verken som ingen eller som alle. Høringen før forslaget er ikke med, og heller ikke "
+                    "teksten i noe dokument."),
     CHANGES_ARE: ("En endring er det Lovdatas filer sier om den: noten under en del av en lov, som nevner lovene som har endret den, og dokumenthodets "
                   "opplysning om hvilken lov eller forskrift som endret dokumentet sist. Notene i forskrifter er ikke lest. Hva en endring gikk ut på, "
                   "står ikke her: filene har loven slik den er nå, ikke slik den var. Ingenting etter datoen for filene er med."),
@@ -718,6 +802,10 @@ ROUTES: tuple[Route, ...] = (
           ("document_change", "document")),
     Route("/v1/documents/{id}/changes", "The act a document's header names as the one that changed it last", document_changes, (), ("document_change",)),
     Route("/v1/sections/{id}/changes", "The acts named in the notes under a section, newest first, each with the Storting decision behind it where Lovtidend has it (value case 4)", section_changes, (), ("section_change", "act_origin")),
+    Route("/v1/law-decisions", "The law decisions named by the cases of the sessions read from Stortinget, newest first (value case 8)", law_decisions, PAGING,
+          ("storting_case_decision", "storting_case")),
+    Route("/v1/law-decisions/{id}", "One law decision from proposal to vote: the act, the case, its documents, events and votes (value case 8)", law_decision, (),
+          ("storting_case_decision", "storting_case", "storting_vote")),
     Route("/v1/documents/{id}/origin", "Where a law came from: the proposal, the recommendation and Stortinget's law decision, for laws announced from 2001 on (value case 4)", document_origin, (), ("act_origin", "document")),
     Route("/v1/sections/{id}/eu-acts", "The EU acts linked from inside a section, one row per act", section_eu_acts, (), ("eu_act_mention",)),
     Route("/v1/sections/{id}/refers-to", "What a section refers to", section_refers_to,

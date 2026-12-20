@@ -68,6 +68,11 @@ def main(argv: list[str]) -> int:
         old = db.execute("SELECT id FROM document WHERE kind = 'law' AND id < 'law:2001' ORDER BY id LIMIT 1").fetchone()[0]
         last = db.execute('SELECT c.document_id FROM "document_change" AS c JOIN "act_origin" AS o ON o.act_id = c.act_id ORDER BY c.document_id LIMIT 1').fetchone()[0]
         whole = [(f"/sections/{noted[0]}/changes", {}), (f"/documents/{a_law}/origin", {}), (f"/documents/{old}/origin", {}), (f"/documents/{last}/changes", {})]
+        if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'storting_case_decision'").fetchone():
+            most_votes = db.execute('SELECT n.law_decision_id FROM "storting_case_decision" AS n JOIN "storting_case" AS c ON c.id = n.case_id ORDER BY c.votes DESC, n.law_decision_id LIMIT 1').fetchone()[0]
+            two_cases = db.execute('SELECT law_decision_id FROM "storting_case_decision" GROUP BY law_decision_id ORDER BY COUNT(*) DESC, law_decision_id LIMIT 1').fetchone()[0]
+            no_act = db.execute('SELECT law_decision_id FROM "storting_case_decision" ORDER BY act_id IS NOT NULL, law_decision_id LIMIT 1').fetchone()[0]
+            whole += [(f"/law-decisions/{most_votes}", {}), (f"/law-decisions/{two_cases}", {}), (f"/law-decisions/{no_act}", {}), ("/law-decisions", {"limit": 200})]
         requests += whole
     with tempfile.TemporaryDirectory() as scratch:
         wanted = Path(scratch) / "requests.json"
@@ -95,6 +100,8 @@ def main(argv: list[str]) -> int:
         elif (route, params) in whole:
             if any(mine.get(k) != theirs.get(k) for k in ("data", "caveats", "caveats_nb", "provenance", "statements")):
                 wrong.append(f"{route}: the answer differs")
+            if route == "/law-decisions" and any(mine["page"].get(k) != theirs["page"].get(k) for k in ("sessions_read", "law_decisions", "next_after")):
+                wrong.append(f"{route}: the sessions read, the number of law decisions or the next page differ")
         elif isinstance(theirs["data"], dict):
             for key in ("id", "title", "number", "text", "sections", "referred_by", "legal_basis", "legal_bases"):
                 if key in theirs["data"] and mine["data"].get(key) != theirs["data"][key]:

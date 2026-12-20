@@ -12,12 +12,13 @@ from .store import load
 
 BRREG = "Kilde: Brønnøysundregistrene, Oppgaveregisteret. Lisensen for dette datasettet er ikke bekreftet av utgiveren."
 LOVTIDEND = "Kilde: Lovdata, Norsk Lovtidend avd. I (Lovdatas åpne data)."
+STORTINGET = "Kilde: Stortinget, data.stortinget.no (NLOD)."
 LOVDATA = "Inneholder data under Norsk lisens for offentlige data (NLOD 2.0) tilgjengeliggjort av Stiftelsen Lovdata."
 
 
 def _build(args: argparse.Namespace) -> int:
     # The steps read the sources and need the parser; loading and serving a build do not, so they are imported here.
-    from .steps import changes, duties, euacts, forms, lawgraph, origin, screening
+    from .steps import changes, duties, euacts, forms, lawcases, lawgraph, origin, screening
 
     steps = [lawgraph.run, euacts.run, changes.run]
     if args.forms or args.form_links:
@@ -41,6 +42,14 @@ def _build(args: argparse.Namespace) -> int:
         inputs.append(Input(name=origin.INPUT, path=str(args.law_origin), source="lovdata-lovtidend", licence="NLOD-2.0 (not stated for these files by the publisher)",
                             licence_verified=False, attribution=LOVTIDEND, content_sha256=origin.records_sha256(args.law_origin), sha256_covers=origin.COVERS))
         steps.append(origin.run)
+    if args.law_cases and not args.law_origin:
+        print("--law-cases needs --law-origin: a case is set next to the act Lovtidend names for its law decision", file=sys.stderr)
+        return 2
+    if args.law_cases:
+        # Stortinget's data service: the law cases of the sessions that were read, with their events and vote counts.
+        inputs.append(Input(name=lawcases.INPUT, path=str(args.law_cases), source="stortinget", licence="NLOD", licence_verified=True,
+                            attribution=STORTINGET, content_sha256=lawcases.records_sha256(args.law_cases), sha256_covers=lawcases.COVERS))
+        steps.append(lawcases.run)  # after origin: it sets each case next to the act Lovtidend names for its law decision
     if args.duties:
         # This project's own reading of the laws in the graph: the words are Lovdata's, the marking is ours and is not reviewed.
         inputs.append(Input(name=duties.INPUT, path=str(args.duties), source="lovdata, read by ogl_ontology.duties", licence="NLOD-2.0",
@@ -115,6 +124,7 @@ def main(argv: list[str] | None = None) -> int:
     build.add_argument("--forms", type=Path, help="oppgaveregisteret_forms.jsonl from the connector oppgaveregisteret")
     build.add_argument("--form-links", type=Path, help="service_law_links_asserted.jsonl: the forms' stated legal bases, looked up in the packs")
     build.add_argument("--law-origin", type=Path, help="law_origin.jsonl from python -m lovtidend origin, run on Lovdata's packs of Norsk Lovtidend avd. I")
+    build.add_argument("--law-cases", type=Path, help="the stortinget_law_cases_{session}.jsonl files of python -m stortinget law-cases, put together in one file")
     build.add_argument("--duties", type=Path, help="kommune_duty_sections.jsonl from python -m ogl_ontology.duties, run on the same graph")
     build.add_argument("--retrieved-at", help="when the packs were fetched")
     build.add_argument("--out", type=Path, required=True, help="the folder that holds builds")

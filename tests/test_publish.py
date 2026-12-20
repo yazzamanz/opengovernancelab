@@ -11,7 +11,7 @@ import pytest
 
 from ogl_publish.api import FORMS_LICENCE, ROUTES, Api, openapi
 from ogl_publish.build import Build, BuildFailed, Input, publish
-from ogl_publish.steps import changes, duties, euacts, forms, lawgraph, origin, screening
+from ogl_publish.steps import changes, duties, euacts, forms, lawcases, lawgraph, origin, screening
 from ogl_publish.store import load, open_readonly
 from ogl_publish.tables import Column, Table, TableError, write_table
 
@@ -146,6 +146,35 @@ ORIGINS = [
                    ("besl_o", 15, None, "2000-2001", "Besl.O.nr.15 (2000–2001)")], [("besl_o", 15, "2000-2001", "beso-200001-015")],
                   title="Lov om prøving", handling_text="Odels- og lagtingsvedtak hhv. 24. og 30. november 2000. Fremmet av en som ikke er et departement", proposed_by="en som ikke er et departement"),
 ]
+lawcases.FEWEST_CASES = 1   # the bound is for a session whole
+DECISION = "vedtak-201920-132"
+
+
+def law_case(number: int, session: str, title: str, decisions: list[str], in_reference: list[str], votes: list[dict], **more) -> dict:
+    """A record as ``python -m stortinget law-cases`` writes it."""
+    return {"id": f"storting:case:{number}", "source_id": number, "type": "storting_law_case", "title": title, "case_type": "lovsak", "session": session,
+            "reference": "Prop. 96 L (2019-2020), Innst. 302 L (2019-2020), Lovvedtak 132 (2019-2020)", "procedure": {"code": "KPRPLOV", "name": "KLovforslag fra Regjeringen"},
+            "finished": True, "short_decision": "Stortinget har vedtatt endringer i lov om prøving.\r\n",
+            "law_decision_ids": [f"storting:publication:{d}" for d in decisions], "law_decision_ids_in_reference": [f"storting:publication:{d}" for d in in_reference],
+            "publications": [{"type_name": "regjering", "text": "Prop. 96 L (2019-2020)", "url": "http://www.regjeringen.no/id/PRP201920200096000DDDEPIS"},
+                             {"type_name": "referat", "text": "Stortingsreferat 4.6.2020", "url": "https://www.stortinget.no/referat"},
+                             {"type_name": "innstilling", "text": "Innst. 302 L (2019-2020)", "url": "https://www.stortinget.no/inns-201920-302l"}],
+            "events": [{"code": "FREMMET", "date": "2020-04-03", "step_name": "Lovforslag"}, {"code": "KOMITE", "date": None, "step_name": "Komitebehandling"},
+                       {"code": "LOVVEDT", "date": "2020-06-08", "step_name": "Lov"}],
+            "votes": votes, "provenance": {"retrieved_at": "2026-12-20T19:00:00Z", "source_sha256": "c" * 64}, **more}
+
+
+COUNTED = {"id": "storting:vote:1", "time": "2020-06-04T15:10:46+02:00", "topic": "Forslag nr. 1 på vegne av A.", "adopted": False, "for": 40, "against": 60, "absent": 69, "alternative_to": None}
+NOT_COUNTED = {"id": "storting:vote:2", "time": "2020-06-04T15:11:00+02:00", "topic": "Lovens overskrift og loven i sin helhet.", "adopted": True, "for": -1, "against": -1, "absent": -1,
+               "alternative_to": None}
+LAW_CASES = [
+    law_case(900, "2019-2020", "Endringer i lov om prøving", [DECISION], [DECISION], [COUNTED, NOT_COUNTED]),
+    # handled together with the first: Stortinget names the same decision in its reference only, and the same vote stands under both
+    law_case(901, "2019-2020", "Representantforslag om prøving", [], [DECISION, "vedtak-201920-140"], [NOT_COUNTED], case_type="alminneligsak"),
+    # a case carried over is in two sessions' lists: one case, and the newer answer is the one kept
+    law_case(900, "2020-2021", "Endringer i lov om prøving", [DECISION], [DECISION], [COUNTED, NOT_COUNTED], finished=True),
+]
+STORTINGET = dict(source="stortinget", licence="NLOD", licence_verified=True, attribution="Kilde: Stortinget, data.stortinget.no")
 LOVTIDEND = dict(source="lovdata-lovtidend", licence="NLOD-2.0 (not stated for these files by the publisher)", licence_verified=False, attribution="Kilde: Lovdata, Norsk Lovtidend")
 
 
@@ -158,6 +187,7 @@ def make_build(tmp_path: Path, graph: dict | None = None, **stated) -> Build:
     (tmp_path / "duties.jsonl").write_text(json.dumps(DUTY) + "\n", "utf-8")
     (tmp_path / "law_origin.jsonl").write_text("".join(json.dumps(o) + "\n" for o in ORIGINS), "utf-8")
     (tmp_path / "form_links.jsonl").write_text("".join(json.dumps(link) + "\n" for link in FORM_LINKS), "utf-8")
+    (tmp_path / "law_cases.jsonl").write_text("".join(json.dumps(c) + "\n" for c in LAW_CASES), "utf-8")
     brreg = dict(source="brreg-oppgaveregisteret", licence="NLOD-2.0 (not confirmed by the publisher)", licence_verified=False, attribution="Brønnøysundregistrene")
     build = Build([Input(name="law_graph", path=str(path), **lovdata),
                    Input(name="laws_pack", path=str(pack(tmp_path / "laws.tar.bz2", {"nl/nl-20010101-001.xml": LAW_FILE})), **lovdata),
@@ -165,12 +195,15 @@ def make_build(tmp_path: Path, graph: dict | None = None, **stated) -> Build:
                    Input(name="forms", path=str(tmp_path / "forms.jsonl"), **brreg), Input(name="form_links", path=str(tmp_path / "form_links.jsonl"), **brreg),
                    Input(name="kommune_duties", path=str(tmp_path / "duties.jsonl"), **lovdata),
                    Input(name="law_origin", path=str(tmp_path / "law_origin.jsonl"), **LOVTIDEND, content_sha256=origin.records_sha256(tmp_path / "law_origin.jsonl"),
-                         sha256_covers=origin.COVERS)])
+                         sha256_covers=origin.COVERS),
+                   Input(name="storting_law_cases", path=str(tmp_path / "law_cases.jsonl"), **STORTINGET, content_sha256=lawcases.records_sha256(tmp_path / "law_cases.jsonl"),
+                         sha256_covers=lawcases.COVERS)])
     lawgraph.run(build, {})
     euacts.run(build, {})
     changes.run(build, {})
     forms.run(build, {})
     origin.run(build, {})
+    lawcases.run(build, {})
     duties.run(build, {})
     screening.run(build, {})
     return build
@@ -266,7 +299,7 @@ def test_the_database_file_is_named_by_the_build_and_cannot_be_written(tmp_path:
 def test_every_route_answers_with_the_envelope(api: Api):
     queries = {"/v1/lookup": f"document={LAW}&number=1", "/v1/search": "q=prøving"}
     for route in ROUTES:
-        path = route.path.replace("{id}", S1 if "/sections/" in route.path else FORM if route.path == "/v1/forms/{id}" else LAW).replace("{act}", "32009l0103")
+        path = route.path.replace("{id}", S1 if "/sections/" in route.path else FORM if route.path == "/v1/forms/{id}" else DECISION if "law-decisions" in route.path else LAW).replace("{act}", "32009l0103")
         body = get(api, path, queries.get(route.path, ""))
         assert set(body) >= {"data", "build", "provenance", "statements", "caveats"}, route.path
         assert body["build"]["id"] == api.manifest["build_id"]
@@ -276,6 +309,8 @@ def test_every_route_answers_with_the_envelope(api: Api):
             for entry in body["provenance"]:
                 if entry["input"] in ("forms", "form_links"):   # the register: its licence is not confirmed, and every answer says so
                     assert entry["source"] == "brreg-oppgaveregisteret" and entry["licence_verified"] is False and "not confirmed" in entry["licence"]
+                elif entry["input"] == "storting_law_cases":   # Stortinget's data service states NLOD in its terms
+                    assert entry["source"] == "stortinget" and entry["licence"] == "NLOD" and entry["licence_verified"] is True
                 elif entry["input"] == "law_origin":   # Lovtidend: Lovdata's list names no licence for the files, and every answer built on them says so
                     assert entry["source"] == "lovdata-lovtidend" and entry["licence_verified"] is False and "not stated" in entry["licence"]
                 else:
@@ -395,7 +430,7 @@ def test_the_build_id_covers_what_the_build_says_about_its_inputs(tmp_path: Path
     not_verified = make_build(tmp_path / "b", licence_verified=False).write(root)
     other_date = make_build(tmp_path / "c", retrieved_at="2026-12-19").write(root)
     assert len({verified, not_verified, other_date}) == 3
-    assert all(i["licence_verified"] is False for i in json.loads((not_verified / "build.json").read_text())["inputs"])
+    assert all(i["licence_verified"] is False for i in json.loads((not_verified / "build.json").read_text())["inputs"] if i["source"] != "stortinget")   # the tests state Stortinget's licence apart
     assert json.loads((other_date / "build.json").read_text())["inputs"][0]["retrieved_at"] == "2026-12-19"
 
 
@@ -684,7 +719,8 @@ def test_an_act_in_a_sections_history_comes_with_the_storting_decision_lovtidend
     # an act Lovtidend's files do not hold, and a regulation, have none: the answer says nothing of them, and says from which year it knows
     assert by_act["law:2010-05-07-16"] is None and by_act["forskrift:2020-12-11-2700"] is None
     assert any("start in 2001" in c for c in body["caveats"]) and len(body["caveats_nb"]) == len(body["caveats"])
-    assert [(e["input"], e["licence_verified"]) for e in body["provenance"]] == [("law_origin", False), ("laws_pack", True)]
+    assert [(e["input"], e["licence_verified"]) for e in body["provenance"]] == [("law_origin", False), ("laws_pack", True), ("storting_law_cases", True)]
+    assert found["has_case"] is True   # the page links to the case in Stortinget only where the build has one
     (last,) = get(api, f"/v1/documents/{LAW}/changes")["data"]
     assert last["origin"]["law_decision_id"] == "vedtak-201920-132"
 
@@ -753,6 +789,70 @@ def test_a_build_without_lovtidend_says_nothing_of_where_acts_came_from(tmp_path
     status, body = without.answer("GET", f"/v1/sections/{S1}/changes", "")
     assert status == 200 and all("origin" not in r for r in body["data"]) and not any("Lovtidend" in c for c in body["caveats"])
     assert [e["input"] for e in body["provenance"]] == ["laws_pack"] and without.answer("GET", f"/v1/documents/{LAW}/origin", "")[0] == 404
+    assert without.answer("GET", "/v1/law-decisions", "")[0] == 404
+
+
+# --- from proposal to vote (issue #121) ------------------------------------------------------------------------
+
+def test_a_law_decision_comes_with_its_act_its_cases_their_events_and_their_votes(api: Api):
+    body = get(api, f"/v1/law-decisions/{DECISION}")
+    data = body["data"]
+    assert data["sessions_read"] == ["2019-2020", "2020-2021"] and data["session"] == "2019-2020" and data["law_decision_url"].endswith(f"/Lovvedtak/2019-2020/{DECISION}/")
+    assert [a["act_id"] for a in data["acts"]] == [AMENDING] and data["acts"][0]["proposal"] == "Prop. 96 L (2019–2020)"
+    first, second = data["cases"]
+    # a case carried over is one case, read from the newest session's list; the second case names the decision in its reference text only
+    assert (first["id"], first["session"], first["named_in"], first["votes"]) == ("storting:case:900", "2020-2021", "both", 2)
+    assert (second["id"], second["named_in"], second["case_type"]) == ("storting:case:901", "reference", "alminneligsak")
+    assert first["url"] == "https://www.stortinget.no/no/Saker-og-publikasjoner/Saker/Sak/?p=900" and first["summary"] == "Stortinget har vedtatt endringer i lov om prøving."
+    # minutes of meetings are not documents of the case here; an event without a date is not shown; codes are Stortinget's own
+    assert [d["kind"] for d in first["documents"]] == ["regjering", "innstilling"]
+    assert first["events"] == [{"step": "Lovforslag", "code": "FREMMET", "date": "2020-04-03"}, {"step": "Lov", "code": "LOVVEDT", "date": "2020-06-08"}]
+    counted, not_counted = first["vote_list"]
+    assert (counted["votes_for"], counted["votes_against"], counted["absent"], counted["adopted"]) == (40, 60, 69, False)
+    # where Stortinget writes -1 there is no count: it is empty, never a number
+    assert (not_counted["votes_for"], not_counted["votes_against"], not_counted["absent"], not_counted["adopted"]) == (None, None, None, True)
+    assert [v["id"] for v in second["vote_list"]] == ["storting:vote:2"]   # the same vote stands under both cases
+    assert any("sessions_read" in c for c in body["caveats"]) and len(body["caveats_nb"]) == len(body["caveats"]) and body["statements"]["link_class"] == "asserted"
+    assert "voted what is not read" in body["caveats"][0] and "not read as nobody" in body["caveats"][0]
+
+
+def test_the_list_of_law_decisions_says_which_sessions_were_read_and_which_decision_no_act_names(api: Api):
+    body = get(api, "/v1/law-decisions")
+    assert [(r["law_decision_id"], r["case_id"], r["act_id"]) for r in body["data"]] == [
+        ("vedtak-201920-140", "storting:case:901", None), (DECISION, "storting:case:900", AMENDING), (DECISION, "storting:case:901", AMENDING)]
+    assert body["page"]["sessions_read"] == ["2019-2020", "2020-2021"] and body["page"]["law_decisions"] == 2
+    assert get(api, "/v1/law-decisions/vedtak-201920-140")["data"]["acts"] == []
+    status, missing = api.answer("GET", "/v1/law-decisions/vedtak-200910-001", "")
+    assert status == 404 and "2019-2020, 2020-2021" in json.dumps(missing)   # a decision of a session not read: no case here, and the answer says which were read
+
+
+@pytest.mark.parametrize(("change", "check"), [
+    ({"votes": [dict(COUNTED, **{"for": 1.5})]}, "whole numbers that are not negative"),
+    ({"votes": [dict(COUNTED, against=-2)]}, "whole numbers that are not negative"),
+    ({"votes": [COUNTED, COUNTED]}, "no vote is there twice under one case"),
+    ({"law_decision_ids": ["storting:publication:vedtak-2019-132"]}, "an id and an address of a shape that has been opened"),
+    ({"session": "2019"}, "each has the shape of a session"),
+])
+def test_a_case_that_does_not_fit_stops_the_build(tmp_path: Path, change: dict, check: str):
+    build = make_build(tmp_path)
+    build.checks.clear()
+    for name in ("storting_case", "storting_case_decision", "storting_vote"):
+        build.tables.pop(name)
+    (tmp_path / "law_cases.jsonl").write_text(json.dumps({**LAW_CASES[0], **change}) + "\n", "utf-8")
+    try:
+        lawcases.run(build, {})
+    except TableError:
+        return   # a row that does not fit the table stops the build before the checks
+    assert [c["check"] for c in build.checks if not c["passed"] and check in c["check"]], [c for c in build.checks if not c["passed"]]
+
+
+def test_when_stortinget_was_asked_is_not_in_the_build(tmp_path: Path):
+    first, second = tmp_path / "a.jsonl", tmp_path / "b.jsonl"
+    first.write_text("".join(json.dumps(c) + "\n" for c in LAW_CASES), "utf-8")
+    second.write_text("".join(json.dumps(dict(c, provenance={"retrieved_at": "2027-01-01T00:00:00Z", "source_sha256": "d" * 64})) + "\n" for c in LAW_CASES), "utf-8")
+    assert lawcases.records_sha256(first) == lawcases.records_sha256(second)
+    second.write_text("".join(json.dumps(dict(c, title="x")) + "\n" for c in LAW_CASES), "utf-8")
+    assert lawcases.records_sha256(first) != lawcases.records_sha256(second)
 
 
 def test_what_changed_last_comes_newest_first_with_what_hangs_on_it(api: Api):
