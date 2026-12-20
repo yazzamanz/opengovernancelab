@@ -44,6 +44,11 @@ NAMED_LAWS = {
     "law:2023-06-09-30": ("opplæringslova", 101), "law:2008-06-27-71": ("plan- og bygningsloven", 131),
     "law:2016-05-27-14": ("skatteforvaltningsloven", 75), "law:2005-05-20-28": ("straffeloven", 200), "law:2005-06-17-62": ("arbeidsmiljøloven", 98),
 }
+# An act that takes the place of a named law, with half the sections it had in the same packs. While both stand in the
+# pack (the forvaltningslov of 1967, 71 sections, and that of 20 June 2025 no. 81, 100 sections, both in the pack of
+# 16 December 2026) each of them must meet its own floor, and each must have the section that must have text. When
+# one of them is gone from the pack, the checks hold for the one that is there. At least one must be there.
+ALSO_KNOWN_AS = {"law:1967-02-10-0": {"law:2025-06-20-81": 50}}
 MUST_HAVE_TEXT = ("law:1967-02-10-0", "28", "forvaltningsloven § 28")
 LEAST_SHARE_WITH_TEXT = 0.90   # 0.96 on the packs of 16 and 18 December 2026
 LEAST_SHARE_LANDING = 0.60     # 0.74 on the same packs
@@ -78,15 +83,23 @@ def check(graph: dict) -> tuple[list[str], dict]:
     if documents < FEWEST_DOCUMENTS or by_type["section"] < FEWEST_SECTIONS:
         failed.append(f"the graph has {documents} documents and {by_type['section']} sections; fewer than {FEWEST_DOCUMENTS} and {FEWEST_SECTIONS} is not Lovdata's two packs whole")
     in_law = Counter(str(n.get("law_id")) for n in nodes if n["type"] == "section")
+    def floors(law: str, fewest: int) -> dict[str, int]:
+        return {law: fewest, **ALSO_KNOWN_AS.get(law, {})}
+
     for law, (name, fewest) in NAMED_LAWS.items():
-        if kinds.get(law) != "law":
-            failed.append(f"{name} ({law}) is not in the graph")
-        elif in_law[law] < fewest:
-            failed.append(f"{name} has {in_law[law]} sections; fewer than {fewest} is less than half of what it had")
+        there = {i: floor for i, floor in floors(law, fewest).items() if kinds.get(i) == "law"}
+        if not there:
+            failed.append(f"{name} ({' or '.join(floors(law, fewest))}) is not in the graph")
+        for i, floor in there.items():
+            if in_law[i] < floor:
+                failed.append(f"{name} ({i}) has {in_law[i]} sections; fewer than {floor} is less than half of what it had")
     with_text = {str(n["section_id"]) for n in nodes if n["type"] == "paragraph" and n.get("text")}
     law, wanted, name = MUST_HAVE_TEXT
-    if not any(n["type"] == "section" and str(n.get("law_id")) == law and str(n.get("number")) == wanted and str(n["id"]) in with_text for n in nodes):
-        failed.append(f"{name} is not there with text")
+    has_it = {str(n.get("law_id")) for n in nodes if n["type"] == "section" and str(n.get("number")) == wanted and str(n["id"]) in with_text}
+    ids = [i for i in floors(law, 0) if kinds.get(i) == "law"] or [law]   # each of them that is in the pack; the named one if none is
+    for i in ids:
+        if i not in has_it:
+            failed.append(f"{name} is not there with text" + (f" ({i})" if len(floors(law, 0)) > 1 else ""))
     share_text = (sum(1 for n in nodes if n["type"] == "section" and str(n["id"]) in with_text) / by_type["section"]) if by_type["section"] else 0.0
     if share_text < LEAST_SHARE_WITH_TEXT:
         failed.append(f"{share_text:.1%} of sections have text; fewer than {LEAST_SHARE_WITH_TEXT:.0%}")

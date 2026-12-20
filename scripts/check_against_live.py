@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Before a new build replaces the one that is live: has it quietly lost something?
 
-    python scripts/check_against_live.py DATABASE.sqlite LIVE_FOLDER
+    python scripts/check_against_live.py DATABASE.sqlite LIVE_FOLDER [LIVE_ADDRESS]
 
 ``LIVE_FOLDER`` holds what the build script fetched from the site that is live now: ``build.json`` and, when the
 live build has one, ``section_ids.txt``. The new build is compared with it:
@@ -13,7 +13,13 @@ A night's packs change a little; a parser that starts dropping things changes a 
 passed, and the site keeps the build that is live. A real large change (a big reform taking effect) is let
 through by setting ``OGL_ACCEPT_LARGE_CHANGE=1`` for that one build; the comparison is still printed.
 
-With no live build to compare with (the first build, or a build on a desk), it says so and exits 0.
+With no live address (a build on a desk) and nothing to compare with, it says so and exits 0. With a live address
+given, a build that could not be compared is stopped: the live site's files were not fetched, or what came was not
+a build. Otherwise the strongest check would be skipped with only a log line to say so. The first build to a new
+site has nothing to compare with; ``OGL_FIRST_BUILD=1`` lets that one through.
+
+Both switches are environment variables of the build, set where the build runs (on Netlify: by the owner, in the
+site's settings), for one build, and taken away after.
 """
 
 from __future__ import annotations
@@ -65,8 +71,15 @@ def compare(database: Path, live: Path) -> tuple[list[str], dict]:
 def main(argv: list[str]) -> int:
     failed, seen = compare(Path(argv[0]), Path(argv[1]))
     accepted = bool(failed) and os.environ.get("OGL_ACCEPT_LARGE_CHANGE") == "1"
-    print(json.dumps({"seen": seen, "failed": failed, "accepted_by_OGL_ACCEPT_LARGE_CHANGE": accepted}, ensure_ascii=False, indent=2))
-    return 1 if failed and not accepted else 0
+    address = argv[2].strip() if len(argv) > 2 else ""
+    first = os.environ.get("OGL_FIRST_BUILD") == "1"
+    not_compared: list[str] = []
+    if address and not seen["compared"] and not first:
+        not_compared.append(f"the build could not be compared with the one that is live at {address}: {seen['why']}. "
+                            "Nothing is published unchecked; set OGL_FIRST_BUILD=1 only for the first build to a new site")
+    print(json.dumps({"seen": seen, "failed": failed + not_compared, "accepted_by_OGL_ACCEPT_LARGE_CHANGE": accepted,
+                      "let_through_by_OGL_FIRST_BUILD": bool(address) and not seen["compared"] and first}, ensure_ascii=False, indent=2))
+    return 1 if (failed and not accepted) or not_compared else 0
 
 
 if __name__ == "__main__":

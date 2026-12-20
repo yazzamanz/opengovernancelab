@@ -68,8 +68,9 @@ echo "== plain files"
 "$PYTHON" -m ogl_publish load "$WORK/builds/$build" --out "$WORK/served"
 
 # Has the new build quietly lost something that the live one has? The live site's own files are fetched and compared.
-# OGL_LIVE_URL is the site that is live; on Netlify that is URL. With none, or nothing to fetch, there is nothing to
-# compare with and the script goes on.
+# OGL_LIVE_URL is the site that is live; on Netlify that is URL. With no address (a build on a desk) there is nothing
+# to compare with and the script goes on. With an address, a build that could not be compared is stopped, unless
+# OGL_FIRST_BUILD=1 says this is the first build to a new site.
 echo "== against the build that is live (stops here if much is gone)"
 LIVE="${OGL_LIVE_URL:-${URL:-}}"
 rm -rf "$WORK/live" && mkdir -p "$WORK/live"
@@ -77,7 +78,7 @@ if [ -n "$LIVE" ]; then
   curl -fsSL --retry 2 -o "$WORK/live/build.json" "$LIVE/data/build.json" || rm -f "$WORK/live/build.json"
   curl -fsSL --retry 2 -o "$WORK/live/section_ids.txt" "$LIVE/data/section_ids.txt" || rm -f "$WORK/live/section_ids.txt"
 fi
-"$PYTHON" scripts/check_against_live.py "$WORK/served/$build.sqlite" "$WORK/live"
+"$PYTHON" scripts/check_against_live.py "$WORK/served/$build.sqlite" "$WORK/live" "$LIVE"
 
 "$PYTHON" -m ogl_publish export "$WORK/served/$build.sqlite" --out dist --site site/portal
 

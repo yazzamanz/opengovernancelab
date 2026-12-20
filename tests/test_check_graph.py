@@ -83,6 +83,59 @@ def test_a_named_law_that_is_gone_or_halved_and_a_section_without_text_are_found
     assert check_graph.check(graph)[0] == ["prøveloven § 99 is not there with text"]
 
 
+def with_a_second_law(graph: dict, sections: int) -> tuple[dict, str]:
+    """The graph with one more law beside the first: ``sections`` sections, each with text, numbered from 1."""
+    two = copy.deepcopy(graph)
+    first = next(n for n in two["nodes"] if n["type"] == "law")
+    other = "law:1900-01-01-1"
+    two["nodes"].append(dict(first, id=other))
+    one_section = next(n for n in two["nodes"] if n["type"] == "section" and n["law_id"] == first["id"])
+    one_paragraph = next(n for n in two["nodes"] if n["type"] == "paragraph" and n.get("text"))
+    for number in range(1, sections + 1):
+        section_id = f"section:1900-01-01-1:paragraf-{number}"
+        two["nodes"].append(dict(one_section, id=section_id, law_id=other, number=str(number)))
+        two["nodes"].append(dict(one_paragraph, id=f"paragraph:1900-01-01-1:{number}", section_id=section_id))
+    return two, other
+
+
+def test_of_two_acts_for_one_named_law_each_that_is_in_the_pack_must_pass(graph, monkeypatch):
+    """QA on PR 137: both forvaltningslover stand in the pack. One of them emptied must fail, though the other is whole."""
+    law = next(n["id"] for n in graph["nodes"] if n["type"] == "law")
+    both, other = with_a_second_law(graph, 2)
+    monkeypatch.setattr(check_graph, "NAMED_LAWS", {law: ("prøveloven", 2)})
+    monkeypatch.setattr(check_graph, "MUST_HAVE_TEXT", (law, "1", "prøveloven § 1"))
+    monkeypatch.setattr(check_graph, "ALSO_KNOWN_AS", {law: {other: 2}})
+    for name in ("FEWEST_DOCUMENTS", "FEWEST_SECTIONS", "LEAST_SHARE_LANDING"):
+        monkeypatch.setattr(check_graph, name, 0)
+    assert [f for f in check_graph.check(both)[0] if "prøveloven" in f] == []
+
+    def without_sections_of(g: dict, gone: str) -> dict:
+        out = copy.deepcopy(g)
+        keep = {n["id"] for n in out["nodes"] if n["type"] == "section" and n["law_id"] != gone}
+        out["nodes"] = [n for n in out["nodes"] if not (n["type"] == "section" and n["id"] not in keep)
+                        and not (n["type"] == "paragraph" and n.get("section_id") not in keep)]
+        return out
+
+    for emptied in (law, other):   # the named law emptied, then the act that took its place emptied
+        found = [f for f in check_graph.check(without_sections_of(both, emptied))[0] if "prøveloven" in f]
+        assert found == [f"prøveloven ({emptied}) has 0 sections; fewer than 2 is less than half of what it had", f"prøveloven § 1 is not there with text ({emptied})"]
+
+    def without_law(g: dict, gone: str) -> dict:
+        out = without_sections_of(g, gone)
+        out["nodes"] = [n for n in out["nodes"] if n["id"] != gone]
+        return out
+
+    for gone in (law, other):      # one of them out of the pack altogether: the checks hold for the one that is there
+        assert [f for f in check_graph.check(without_law(both, gone))[0] if "prøveloven" in f] == []
+    neither = [f for f in check_graph.check(without_law(without_law(both, law), other))[0] if "prøveloven" in f]
+    assert neither == [f"prøveloven ({law} or {other}) is not in the graph", f"prøveloven § 1 is not there with text ({law})"]
+
+
+def test_both_forvaltningslover_are_named_with_their_own_floor():
+    assert check_graph.ALSO_KNOWN_AS == {"law:1967-02-10-0": {"law:2025-06-20-81": 50}}
+    assert check_graph.NAMED_LAWS["law:1967-02-10-0"] == ("forvaltningsloven", 35) and check_graph.MUST_HAVE_TEXT[:2] == ("law:1967-02-10-0", "28")
+
+
 def test_too_few_sections_with_text_and_too_few_references_landing_are_found(graph, monkeypatch):
     law = next(n["id"] for n in graph["nodes"] if n["type"] == "law")
     monkeypatch.setattr(check_graph, "NAMED_LAWS", {})
@@ -156,6 +209,46 @@ def test_a_large_change_is_let_through_only_when_someone_says_so(served, tmp_pat
     assert against_live.main([str(database), str(more)]) == 1
     monkeypatch.setenv("OGL_ACCEPT_LARGE_CHANGE", "1")
     assert against_live.main([str(database), str(more)]) == 0 and '"accepted_by_OGL_ACCEPT_LARGE_CHANGE": true' in capsys.readouterr().out
+
+
+def test_with_a_live_address_a_build_that_could_not_be_compared_is_stopped(served, tmp_path, monkeypatch, capsys):
+    """On production the comparison is the strongest check; a fetch that failed must not pass with only a log line."""
+    database, live = served
+    empty = tmp_path / "empty"
+    empty.mkdir()
+    assert against_live.main([str(database), str(empty)]) == 0            # a desk: no address, nothing to compare with
+    assert against_live.main([str(database), str(empty), ""]) == 0        # the script's empty address is the same
+    assert against_live.main([str(database), str(empty), "https://example.invalid"]) == 1
+    assert "could not be compared with the one that is live at https://example.invalid: no live build was fetched" in capsys.readouterr().out
+    (empty / "build.json").write_text("<html>not found</html>", "utf-8")
+    assert against_live.main([str(database), str(empty), "https://example.invalid"]) == 1
+    monkeypatch.setenv("OGL_ACCEPT_LARGE_CHANGE", "1")                    # that switch is for a large change, not for this
+    assert against_live.main([str(database), str(empty), "https://example.invalid"]) == 1
+    monkeypatch.delenv("OGL_ACCEPT_LARGE_CHANGE")
+    monkeypatch.setenv("OGL_FIRST_BUILD", "1")
+    capsys.readouterr()
+    assert against_live.main([str(database), str(empty), "https://example.invalid"]) == 0
+    assert '"let_through_by_OGL_FIRST_BUILD": true' in capsys.readouterr().out
+    assert against_live.main([str(database), str(live), "https://example.invalid"]) == 0   # compared: the switch changes nothing
+
+
+def test_the_first_build_switch_does_not_let_a_large_change_through(served, tmp_path, monkeypatch):
+    import json
+
+    database, live = served
+    more = tmp_path / "more"
+    more.mkdir()
+    build = json.loads((live / "build.json").read_text("utf-8"))
+    for table in build["tables"]:
+        table["rows"] = table["rows"] * 2
+    (more / "build.json").write_text(json.dumps(build), "utf-8")
+    monkeypatch.setenv("OGL_FIRST_BUILD", "1")
+    assert against_live.main([str(database), str(more), "https://example.invalid"]) == 1
+
+
+def test_the_build_script_gives_the_live_address_to_the_comparison():
+    script = (ROOT / "scripts" / "netlify_build.sh").read_text("utf-8")
+    assert 'scripts/check_against_live.py "$WORK/served/$build.sqlite" "$WORK/live" "$LIVE"' in script
 
 
 def test_the_build_script_compares_with_the_live_build_before_writing_the_folder():
