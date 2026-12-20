@@ -53,7 +53,7 @@ def test_the_readers_text_stays_text(tmp_path):
     assert "\n".join(lines[opened + 1:-1]) == nasty                               # the text, whole and unchanged, inside the block
     outside = "\n".join(lines[:opened])
     assert "@" not in outside and "`" not in outside and "<" not in outside and "[" not in outside
-    assert "@" not in issue["title"] and issue["title"].startswith("[Portalen] Forslag: (at)yazzamanz se her")
+    assert "@" not in issue["title"] and issue["title"].startswith("[Portalen] Forslag til forbedring: (at)yazzamanz se her")
     assert issue["labels"] == ["feedback", "feedback:forslag"]
 
 
@@ -90,3 +90,11 @@ def test_the_page_says_the_report_is_public_before_it_is_sent():
     assert "offentlig" in form and "personopplysninger" in form and form.index("offentlig") < form.index("<form")
     assert 'fetch("/api/feedback"' in page and "/issues/new?labels=feedback" in page and "innerHTML" not in page
     assert 'directory = "netlify/functions"' in (ROOT / "netlify.toml").read_text("utf-8")
+
+
+def test_an_idea_for_a_new_use_has_its_own_kind_and_label(tmp_path):
+    (got,) = run(tmp_path, [{"report": {**GOOD, "kind": "ide", "message": "Vis hvilke tilsyn som følger av en paragraf, for kommuner som planlegger internkontroll."}}])
+    issue = got["sent"][0]["body"]
+    assert issue["labels"] == ["feedback", "feedback:ide"] and issue["title"].startswith("[Portalen] Idé til ny bruk: Vis hvilke tilsyn")
+    page = (ROOT / "site" / "portal" / "index.html").read_text("utf-8")
+    assert all(f'name="kind" value="{kind}"' in page for kind in ("feil", "forslag", "ide", "annet"))

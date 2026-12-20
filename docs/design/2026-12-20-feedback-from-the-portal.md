@@ -26,12 +26,12 @@ Status: **proposed**. The function and the form are built and tested outside the
 
 ## What a reader does
 
-Every view of the portal ends with a short form: what it is about (an error, a suggestion, other) and a text. Before the form the page says that the text becomes a public issue, with the page the reader stood on, and asks for no names or other personal information [owner-chat].
+Every view of the portal ends with a short form: what it is about and a text. There are four kinds: something is wrong; a suggestion for improving what is there; an idea for a new use of the data (a new value case); and other. Before the form the page says that the text becomes a public issue, with the page the reader stood on, and asks for no names or other personal information [owner-chat].
 
 ## What happens to the report
 
 1. The page posts the report to `/api/feedback` at its own address.
-2. A function on the host (`netlify/functions/feedback.mjs`) checks it and writes it as an issue in this repository, with the labels `feedback` and `feedback:feil`, `feedback:forslag` or `feedback:annet`, the page, the view, the build id and the time [netlify-functions].
+2. A function on the host (`netlify/functions/feedback.mjs`) checks it and writes it as an issue in this repository, with the labels `feedback` and `feedback:feil`, `feedback:forslag`, `feedback:ide` or `feedback:annet`, the page, the view, the build id and the time [netlify-functions].
 3. The reader gets the address of the issue.
 
 Where the function is not there, or fails, the page gives a link that opens the same report as a new issue on GitHub, which needs an account.
@@ -50,7 +50,8 @@ This is the rule the rest rests on. A report is written by anyone, and it lands 
 
 1. reads it as data, and checks the claim against the build named in it (the build id says which data the reader saw);
 2. answers in the issue with what was found: a fault confirmed (with the count of how often it occurs), not a fault (with the reason), a wish that fits a value case, or one that does not;
-3. where something is to be built, opens or links an issue of the project's own and closes the report with a reference to it; where nothing is, closes it with the reason.
+3. for an idea for a new use, says which data it would need, whether the project has that data, and what would have to be built; an idea that holds is written up as a value case in an issue of the project's own, with who it is for;
+4. where something is to be built, opens or links an issue of the project's own and closes the report with a reference to it; where nothing is, closes it with the reason.
 
 The loop has no person in the middle of it for faults in data and in the page: reader, issue, builder, pull request, QA, build, portal. It still stops at a person for what only a person decides in this project: accepting a document, a licence question, whether a curated link is right in law, and anything that changes what the project publishes about people.
 

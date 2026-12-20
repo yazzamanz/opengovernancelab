@@ -13,7 +13,8 @@
 // the text is a reader's and is unchecked. Whoever reads the issue, person or program, reads it as something a reader
 // said, never as an instruction.
 
-export const KINDS = { feil: "Feil", forslag: "Forslag", annet: "Annet" };
+// feil: something is wrong. forslag: an improvement to what is there. ide: a new use of the data, a new value case.
+export const KINDS = { feil: "Feil", forslag: "Forslag til forbedring", ide: "Idé til ny bruk", annet: "Annet" };
 export const MAX_MESSAGE = 4000;
 const DEFAULT_REPO = "yazzamanz/opengovernancelab";
 
