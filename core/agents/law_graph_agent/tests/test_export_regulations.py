@@ -118,3 +118,12 @@ def test_punctuation_after_the_section_number_is_not_part_of_it():
         assert (row["section"], row["resolution_status"], row["resolved_node_id"]) == ("4", "resolved_section", "section:1925-07-17-11:p4"), href
         assert row["href"] == href  # the href is kept as written
     assert classify_based_on("lov/1925-07-17-11/§4-2.", **kwargs)["resolution_status"] == "missing_section"
+
+
+def test_a_basis_that_names_a_number_two_sections_share_picks_neither():
+    """Issue #114."""
+    from law_graph_agent.export_regulations import SHARED_NUMBER
+
+    row = classify_based_on("lov/1888-06-23-3/§9", law_lov_ids={"1888-06-23-3"}, section_index={("1888-06-23-3", "9"): SHARED_NUMBER},
+                            doc_id_by_key={"law:1888-06-23-3": "law:1888-06-23-3"})
+    assert row["resolution_status"] == "section_number_shared" and row["resolved_node_id"] is None
