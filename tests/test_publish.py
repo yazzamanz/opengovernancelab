@@ -1226,6 +1226,23 @@ def test_the_feed_names_the_changed_sections_and_those_a_form_rests_on(tmp_path:
     assert feed._named([f"§ {n}" for n in range(1, 15)]).endswith("§ 12 og 2 til")
 
 
+def test_a_laws_change_that_lovdata_files_as_a_regulation_is_not_called_a_regulation_in_the_feed(tmp_path: Path):
+    """QA on PR 146: Grunnloven's amendment, announced by resolution, was shown as "forskrift 20.11.2026 nr. 2435"."""
+    from ogl_publish import feed
+    filed = LAW_FILE.replace('<a href="lov/2020-06-19-77">', '<a href="forskrift/2020-06-19-77">')
+    assert filed != LAW_FILE
+    path = tmp_path / "graph.json"
+    path.write_text(json.dumps(small_graph()), "utf-8")
+    lovdata = dict(source="lovdata", licence="NLOD-2.0", licence_verified=True, attribution="Lovdata, NLOD 2.0")
+    build = Build([Input(name="law_graph", path=str(path), **lovdata),
+                   Input(name="laws_pack", path=str(pack(tmp_path / "laws.tar.bz2", {"nl/nl-20010101-001.xml": filed})), **lovdata),
+                   Input(name="regulations_pack", path=str(pack(tmp_path / "regs.tar.bz2", {"sf/sf-20020202-0002.xml": REG_FILE})), **lovdata)])
+    for step in (lawgraph.run, euacts.run, changes.run, changedsections.run, screening.run):
+        step(build, {})
+    text = feed.atom(open_readonly(load(build.write(tmp_path / "builds"), tmp_path / "served")), "https://example.test")
+    assert "ved vedtak ført hos Lovdata som forskrift 19.06.2020 nr. 77" in text and ", ved forskrift" not in text
+
+
 # --- forms and their stated legal basis (issue #117) --------------------------------------------------------
 
 def test_the_forms_that_rest_on_a_section_and_on_a_document(api: Api):
