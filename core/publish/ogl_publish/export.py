@@ -6,7 +6,7 @@ API answers from is also written as a folder of JSON files, shaped by what the p
     data/build.json            the build, its sources and licences, and the caveats every view shows
     data/documents.json        every law and regulation: id, kind, titles, counts
     data/doc/<id>.json         one document whole: its sections with text, the headings, what refers to it,
-                               what it refers to, and the EU acts it links
+                               what it refers to, the EU acts it links, and where it and the acts it names came from
     data/eu_acts.json          every EU act linked, with the documents that link it
     data/search/index.json     which file holds the words that begin with a given two or three letters
     data/search/w-*.json       word -> the sections it stands in
@@ -170,6 +170,9 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
                                             "too_common": too_common, "too_common_above": TOO_COMMON, "words": len(postings)})
 
     has_screening = bool(_rows(db, "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'document_indicator'"))
+    has_origin = bool(_rows(db, "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'act_origin'"))
+    # Where an act came from, by act: a document's file carries those of the acts it names and its own.
+    origins = {r["act_id"]: api._origin(dict(r)) for r in db.execute(f'SELECT {api.ORIGIN_FIELDS} FROM "act_origin"')} if has_origin else {}
     # --- one file per document -------------------------------------------------------------------------------
     largest = ("", 0)
     for document in documents:
@@ -202,6 +205,9 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
             of_section["rows"].append({**entry, "note": of_section["notes"].index(note)})
         indicators = [dict(r) for r in db.execute('SELECT i.*, s.number, s.title FROM "section_indicator" AS i JOIN "section" AS s ON s.id = i.section_id '
                                                   'WHERE i.document_id = ? ORDER BY s.ordinal', (key,))] if has_screening else None
+        last_change = [dict(r) for r in _rows(db, 'SELECT document_id, ordinal, act_id, act_href, from_date, in_force, sections_naming_the_act '
+                                                  'FROM "document_change" WHERE document_id = ? ORDER BY ordinal', (key,))]
+        named_here = {key, *(r["act_id"] for r in last_change), *(r["act_id"] for of_section in history.values() for r in of_section["rows"])}
         size = writer.write(f"data/doc/{file_name(key)}.json", {
             "build": manifest["build_id"],  # every document file names its build, so one kept by a cache from an older build is seen
             "document": dict(document),
@@ -214,8 +220,8 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
             "section_eu_acts": in_sections,  # section id -> the EU acts linked from inside it
             "section_changes": history,       # section id -> {notes: the notes' words, rows: the acts named, newest first, each with the place of its note}
             **({"section_indicators": indicators} if has_screening else {}),  # the sections with a count, in the order of the source
-            "last_change": [dict(r) for r in _rows(db, 'SELECT document_id, ordinal, act_id, act_href, from_date, in_force, sections_naming_the_act '
-                                                       'FROM "document_change" WHERE document_id = ? ORDER BY ordinal', (key,))],
+            "last_change": last_change,
+            **({"origins": {act: origins[act] for act in sorted(a for a in named_here if a in origins)}} if has_origin else {}),  # act id -> where it came from
         })
         if size > largest[1]:
             largest = (key, size)
@@ -260,8 +266,9 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "eu_acts": [api.EU_MENTION, api.EU_RELATION, api.EU_MEASURED, api.CURRENT_LAW_ONLY],
         "search": [api.SEARCH_WORDS, too_common_en, api.CURRENT_LAW_ONLY],
         "changes": [api.CHANGES_ARE, api.CHANGES_REACH, api.CURRENT_LAW_ONLY] + ([api.FORMS_LICENCE] if has_forms else []),
-        "section_changes": [api.CHANGES_ARE, api.CURRENT_LAW_ONLY],
-        "document_changes": [api.CHANGES_ARE],
+        "section_changes": [api.CHANGES_ARE] + ([api.ORIGIN_IS] if has_origin else []) + [api.CURRENT_LAW_ONLY],
+        "document_changes": [api.CHANGES_ARE] + ([api.ORIGIN_IS] if has_origin else []),
+        "document_origin": [api.ORIGIN_IS],
         "screening": [api.SCREENING_IS, api.SCREENING_OVERLAP, api.SCREENING_LIMITS, api.CURRENT_LAW_ONLY] + ([api.FORMS_LICENCE] if has_forms else []) + ([api.DUTIES_ARE] if has_duties else []),
         "document_screening": [api.SCREENING_IS, api.SCREENING_OVERLAP, api.SCREENING_LIMITS] + ([api.FORMS_LICENCE] if has_forms else []) + ([api.DUTIES_ARE] if has_duties else []),
         "duties": [api.DUTIES_ARE, api.DUTIES_MEASURED, api.CURRENT_LAW_ONLY],
@@ -274,8 +281,9 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
     writer.write("data/build.json", {
         "build": {"id": manifest["build_id"], "law_data_as_of": (manifest["notes"].get("law_graph") or {}).get("pack_dates")},
         "provenance": {"law_graph": provenance("document", "section", "reference"), "eu_acts": provenance("eu_act_mention"),
-                       "changes": provenance("document_change", "document", *(("form_link",) if has_forms else ())), "section_changes": provenance("section_change"),
-                       "document_changes": provenance("document_change"),
+                       "changes": provenance("document_change", "document", *(("form_link",) if has_forms else ())), "section_changes": provenance("section_change", *(("act_origin",) if has_origin else ())),
+                       "document_changes": provenance("document_change", *(("act_origin",) if has_origin else ())),
+                       "document_origin": provenance("act_origin", "document"),
                        "duties": provenance("duty_candidate", "document"), "document_duties": provenance("duty_candidate", "section"),
                        "screening": provenance("document_indicator", "document"), "document_screening": provenance("section_indicator", "section"), "forms_list": provenance("form"),
                        "forms": provenance("form_link", "form"), "form": provenance("form", "form_link"), "forms_outside": provenance("form_link", "form")},
@@ -283,10 +291,12 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "feeds": (["feed/changes.xml"] + (["feed/changes-with-forms.xml"] if has_forms else [])) if site_url else [],
         "has_screening": has_screening,
         "has_duties": has_duties,
+        "has_origin": has_origin,
+        "origin_known_from": api.ORIGIN_FIRST_YEAR if has_origin else None,
         "caveats": caveats,
         "caveats_nb": {kind: [api.NORWEGIAN.get(c) or local.get(c) or c for c in lines] for kind, lines in caveats.items()},
         "statements": {"references": api.ASSERTED, "eu_acts": api.EU_STATEMENTS, "changes": api.ASSERTED, "section_changes": api.ASSERTED,
-                       "document_changes": api.ASSERTED, "screening": api.COUNTED, "document_screening": api.COUNTED, "duties": api.SUGGESTED, "document_duties": api.SUGGESTED, "forms": api.FORMS_STATEMENTS, "forms_list": api.FORMS_STATEMENTS, "form": api.FORMS_STATEMENTS,
+                       "document_changes": api.ASSERTED, "document_origin": api.ASSERTED, "screening": api.COUNTED, "document_screening": api.COUNTED, "duties": api.SUGGESTED, "document_duties": api.SUGGESTED, "forms": api.FORMS_STATEMENTS, "forms_list": api.FORMS_STATEMENTS, "form": api.FORMS_STATEMENTS,
                        "forms_outside": api.FORMS_STATEMENTS},
         "notes": manifest["notes"],
         "tables": [{k: t[k] for k in ("table", "rows", "sha256")} for t in manifest["tables"]],

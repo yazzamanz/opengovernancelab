@@ -263,7 +263,7 @@ async function staticApi(path, params) {
     if (parts[2] === "duties") return envelope((await duties()).filter(r => r.section_id === section.id), "document_duties");
     if (parts[2] === "changes") {
       const kept = (doc.section_changes || {})[section.id] || { notes: [], rows: [] };  // each note is in the file once; put its words back on every row
-      return envelope(kept.rows.map(r => ({ ...r, note: kept.notes[r.note] })), "section_changes");
+      return envelope(kept.rows.map(r => ({ ...r, note: kept.notes[r.note], ...(doc.origins ? { origin: doc.origins[r.act_id] || null } : {}) })), "section_changes");
     }
     if (parts[2] === "eu-acts") return envelope(((doc.section_eu_acts || {})[section.id] || []).map(a => ({ act: a[0], mentions: a[1], carries_out: a[2], names: a[3] })), "eu_acts");
     if (parts[2] === "referred-by") return staticReferences(doc, doc.referred_by.filter(r => r[4] === section.id), true, params);
@@ -286,7 +286,11 @@ async function staticApi(path, params) {
       const [rows, page] = paged(on, params);
       return envelope(rows, "forms", { ...page, links: on.length, forms: new Set(on.map(l => l.form_id)).size });
     }
-    if (parts[2] === "changes") return envelope(doc.last_change || [], "document_changes");
+    if (parts[2] === "changes") return envelope((doc.last_change || []).map(r => doc.origins ? { ...r, origin: doc.origins[r.act_id] || null } : r), "document_changes");
+    if (parts[2] === "origin") {  // where the document itself came from; null for one announced before the year the build names
+      if (!doc.origins) throw new Error("Dette bygget har ingen opplysninger om hvor lovene kom fra");
+      return envelope({ document_id: doc.document.id, kind: doc.document.kind, origin: doc.origins[doc.document.id] || null, known_from: (await file("build.json")).origin_known_from }, "document_origin");
+    }
     if (parts[2] === "duties") { const [rows, page] = paged((await duties()).filter(r => r.document_id === doc.document.id), params); return envelope(rows, "document_duties", page); }
     if (parts[2] === "screening") {
       const by = byOf();

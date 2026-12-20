@@ -60,7 +60,7 @@ python -m ogl_publish export served/<build id>.sqlite --out dist --site site/por
 
 The login is the account owner's to do. The two tools are the hosts' own and are not part of this repository.
 
-**Netlify builds it itself.** `netlify.toml` names `bash scripts/netlify_build.sh` as the build command and `dist` as the folder to publish. The script fetches Lovdata's two packs, builds the graph and the build (a failed hard check fails the script), and writes the plain files. A push that changes what the portal is made from starts a build; a build hook starts one whenever it is called, which is how the nightly run is done. To run it on your own machine: `OGL_PACKS_DIR=<folder with the two packs> bash scripts/netlify_build.sh`.
+**Netlify builds it itself.** `netlify.toml` names `bash scripts/netlify_build.sh` as the build command and `dist` as the folder to publish. The script fetches Lovdata's two packs of current law and its packs of Norsk Lovtidend, builds the graph and the build (a failed hard check fails the script), and writes the plain files. A push that changes what the portal is made from starts a build; a build hook starts one whenever it is called, which is how the nightly run is done. To run it on your own machine: `OGL_PACKS_DIR=<folder with the two packs> bash scripts/netlify_build.sh`.
 
 On the pinned packs: 7,276 files, 178 MB, the largest 1.2 MB; the export takes seconds. It stops with an error if a file would pass 20 MB or the folder 18,000 files.
 
@@ -84,7 +84,21 @@ Routes: `/v1/sections/{id}/changes` (a section's history, newest first), `/v1/do
 
 Before a build is made, `scripts/check_graph.py` runs on the graph the checks that must hold for any packs (the schema check, no id twice, no edge to a missing node, every section in a document and under a heading, no file left out, a size that is Lovdata's two packs whole), since the test suites run on two pinned packs and a nightly build reads the packs of that night. It also checks content that must hold any night: ten named laws are there with at least half their sections, forvaltningsloven has a § 28 with text, at least nine in ten sections have text, and at least six in ten references land on a node. After the build is loaded, `scripts/check_against_live.py` compares it with the build that is live (fetched from the site's own `data/build.json` and `data/section_ids.txt`): documents and sections within 3 per cent, and no more than 2 per cent of the live section ids gone. A real large change is let through for one build with `OGL_ACCEPT_LARGE_CHANGE=1`. When the script has a live address and the live build could not be fetched, or what came is not a build, the build is stopped; `OGL_FIRST_BUILD=1` lets the first build to a new site through. Both switches are environment variables set where the build runs. On Netlify that is the site's settings, so only the owner can use them; each is for one build and is taken away after. Forvaltningsloven stands in the pack as two acts, that of 1967 and that of 20 June 2025 no. 81. Each of them that is in the pack must meet its own floor of sections and have its § 28 with text, and at least one of them must be there.
 
-What it is not: what a change said (the packs hold the law as it stands); notes under regulations; anything after the date of the packs; a notice to anyone. The Storting decision behind a change is not joined in yet.
+What it is not: what a change said (the packs hold the law as it stands); notes under regulations; anything after the date of the packs; a notice to anyone.
+
+## The Storting decision behind an act (issue #119)
+
+With `--law-origin` the build has `act_origin`: one row per law announced in Norsk Lovtidend from 2001 on, with the proposal, the committee's recommendation and Stortinget's law decision that Lovdata's header names for it. The connector `lovtidend` reads the line; `steps/origin.py` puts it in the table. The build script fetches Lovdata's packs of Lovtidend avd. I (the file names are read from Lovdata's own list) and runs the connector. On the packs of 20 December 2026: 3,103 acts. All 2,356 acts from 2001 on that a note under a section names have a row, and so have all 437 laws of the build from 2001 on; 823 acts named in notes are older and have none.
+
+Each row of `/v1/sections/{id}/changes` and `/v1/documents/{id}/changes` now has `origin` (the row of the act it names, or null), and `/v1/documents/{id}/origin` says where a law itself came from. The page shows the line under each act in a section's history and on a law's own page, with the law decision as a link to its page at stortinget.no.
+
+- **It is Lovdata's statement.** Stortinget is not asked. The id of a law decision (`vedtak-202526-072`, `beso-200001-015`) and its address are built from the number the way Stortinget numbers them; both shapes were opened and found on 20 December 2026, and a hard check stops a build with an id of another shape.
+- **From 2001 only.** The open packs start there. An older act has `origin: null` and the page says "Kunngjort før 2001: Stortingets vedtak er ikke i dataene". Nothing says that such an act had no decision.
+- **Who put the proposal forward** is kept only when the words have the shape of a ministry's name, or are "Stortinget" (`origin.is_body`). Anything else is left out, also from the words on the handling. On the real data one value is left out: "Olje og energidepartementet", written without its hyphen.
+- **Licence.** Lovdata's list of its open files names no licence for the files of Lovtidend, so the input has `licence_verified: false` and the page's footer says so. The owner decided on 20 December 2026 that the source is used and named.
+- **No time of fetching and no checksum of a night's pack is in the build**, so a night when no law was announced gives the same build.
+
+What it is not: the Storting case, its events and its votes (issue #121); the text of the documents named; which part of a section an act changed.
 
 ## Reporting forms (issue #117)
 

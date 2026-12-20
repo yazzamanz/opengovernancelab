@@ -8,7 +8,7 @@
   publish = "dist"
   # Build when a build hook asked for it (the nightly run), or when a push changed what the portal is made from.
   # Any other push is skipped: the exit code 0 means "skip", 1 means "build".
-  ignore = "if [ -n \"$INCOMING_HOOK_TITLE\" ] || [ -n \"$INCOMING_HOOK_URL\" ]; then exit 1; fi; git diff --quiet \"$CACHED_COMMIT_REF\" \"$COMMIT_REF\" -- core/publish core/agents/law_graph_agent core/connectors/oppgaveregisteret core/ontology site netlify scripts netlify.toml pyproject.toml"
+  ignore = "if [ -n \"$INCOMING_HOOK_TITLE\" ] || [ -n \"$INCOMING_HOOK_URL\" ]; then exit 1; fi; git diff --quiet \"$CACHED_COMMIT_REF\" \"$COMMIT_REF\" -- core/publish core/agents/law_graph_agent core/connectors/oppgaveregisteret core/connectors/lovtidend core/ontology site netlify scripts netlify.toml pyproject.toml"
 
 # The function that turns a reader's report into an issue (netlify/functions/feedback.mjs, issue #131). It needs the
 # environment variable GITHUB_FEEDBACK_TOKEN, which the owner sets on Netlify; without it the function says that the

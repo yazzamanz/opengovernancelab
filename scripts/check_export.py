@@ -60,6 +60,15 @@ def main(argv: list[str]) -> int:
         law, a_section = db.execute('SELECT document_id, MIN(section_id) FROM "duty_candidate" GROUP BY document_id ORDER BY COUNT(*) DESC, document_id LIMIT 1').fetchone()
         requests += [("/duties", {"limit": 200}), (f"/documents/{law}/duties", {"limit": 200}), (f"/sections/{a_section}/duties", {}),
                      ("/screening", {"by": "duty_candidates", "limit": 200})]
+    whole = []  # routes whose whole answer must be the same from the folder and from the database
+    if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'act_origin'").fetchone():
+        noted = db.execute('SELECT c.section_id, c.document_id FROM "section_change" AS c JOIN "act_origin" AS o ON o.act_id = c.act_id WHERE c.section_id IS NOT NULL '
+                           'GROUP BY c.section_id ORDER BY COUNT(*) DESC, c.section_id LIMIT 1').fetchone()
+        a_law = db.execute('SELECT act_id FROM "act_origin" WHERE in_build = 1 ORDER BY act_id DESC LIMIT 1').fetchone()[0]
+        old = db.execute("SELECT id FROM document WHERE kind = 'law' AND id < 'law:2001' ORDER BY id LIMIT 1").fetchone()[0]
+        last = db.execute('SELECT c.document_id FROM "document_change" AS c JOIN "act_origin" AS o ON o.act_id = c.act_id ORDER BY c.document_id LIMIT 1').fetchone()[0]
+        whole = [(f"/sections/{noted[0]}/changes", {}), (f"/documents/{a_law}/origin", {}), (f"/documents/{old}/origin", {}), (f"/documents/{last}/changes", {})]
+        requests += whole
     with tempfile.TemporaryDirectory() as scratch:
         wanted = Path(scratch) / "requests.json"
         wanted.write_text(json.dumps(requests), "utf-8")
@@ -83,6 +92,9 @@ def main(argv: list[str]) -> int:
             wrong.append(f"{route}: the API answered {status}")
         elif mine["build"] != theirs["build"]:
             wrong.append(f"{route}: the folder is build {mine['build']} and the database {theirs['build']}")
+        elif (route, params) in whole:
+            if any(mine.get(k) != theirs.get(k) for k in ("data", "caveats", "caveats_nb", "provenance", "statements")):
+                wrong.append(f"{route}: the answer differs")
         elif isinstance(theirs["data"], dict):
             for key in ("id", "title", "number", "text", "sections", "referred_by", "legal_basis", "legal_bases"):
                 if key in theirs["data"] and mine["data"].get(key) != theirs["data"][key]:
