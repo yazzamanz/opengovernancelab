@@ -748,6 +748,9 @@ def test_screening_says_what_it_is_and_takes_only_a_known_count(api: Api):
     body = get(api, "/v1/screening")
     assert body["page"]["by"] == "regulations_under" and body["statements"]["review_status"] is None
     assert SCREENING_IS in body["caveats"] and SCREENING_LIMITS in body["caveats"] and FORMS_LICENCE in body["caveats"]
+    from ogl_publish.api import SCREENING_OVERLAP
+    assert SCREENING_OVERLAP in body["caveats"] and "kan ikke legges sammen" in " ".join(body["caveats_nb"])   # QA on PR 138
+    assert all(r["regulations_under"] <= r["referring_documents"] for r in get(api, "/v1/screening", "by=referring_documents")["data"])
     assert "ikke et forslag" in " ".join(body["caveats_nb"]).replace("ingenting her er et forslag", "ikke et forslag")
     assert all(r["regulations_under"] > 0 for r in body["data"])
     assert api.answer("GET", "/v1/screening", "by=score")[0] == 400 and api.answer("GET", "/v1/screening", "kind=x")[0] == 400
