@@ -161,6 +161,7 @@ def export(database: Path, out: Path, site: Path | None = None) -> dict[str, Any
     writer.write("data/search/index.json", {"files": word_files, "sections": len(catalogue), "sections_per_file": SECTIONS_PER_FILE,
                                             "too_common": too_common, "too_common_above": TOO_COMMON, "words": len(postings)})
 
+    has_screening = bool(_rows(db, "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'document_indicator'"))
     # --- one file per document -------------------------------------------------------------------------------
     largest = ("", 0)
     for document in documents:
@@ -191,6 +192,8 @@ def export(database: Path, out: Path, site: Path | None = None) -> dict[str, Any
             if note not in of_section["notes"]:
                 of_section["notes"].append(note)
             of_section["rows"].append({**entry, "note": of_section["notes"].index(note)})
+        indicators = [dict(r) for r in db.execute('SELECT i.*, s.number, s.title FROM "section_indicator" AS i JOIN "section" AS s ON s.id = i.section_id '
+                                                  'WHERE i.document_id = ? ORDER BY s.ordinal', (key,))] if has_screening else None
         size = writer.write(f"data/doc/{file_name(key)}.json", {
             "build": manifest["build_id"],  # every document file names its build, so one kept by a cache from an older build is seen
             "document": dict(document),
@@ -202,6 +205,7 @@ def export(database: Path, out: Path, site: Path | None = None) -> dict[str, Any
             "eu_acts": [list(a) for a in acts],
             "section_eu_acts": in_sections,  # section id -> the EU acts linked from inside it
             "section_changes": history,       # section id -> {notes: the notes' words, rows: the acts named, newest first, each with the place of its note}
+            **({"section_indicators": indicators} if has_screening else {}),  # the sections with a count, in the order of the source
             "last_change": [dict(r) for r in _rows(db, 'SELECT document_id, ordinal, act_id, act_href, from_date, in_force, sections_naming_the_act '
                                                        'FROM "document_change" WHERE document_id = ? ORDER BY ordinal', (key,))],
         })
@@ -222,6 +226,12 @@ def export(database: Path, out: Path, site: Path | None = None) -> dict[str, Any
         writer.write("data/form_links.json", [dict(r) for r in db.execute(api.FORM_LINK_ROW + " ORDER BY l.id")])
         forms_on = {r[0]: r[1] for r in db.execute('SELECT to_document_id, COUNT(DISTINCT form_id) FROM "form_link" WHERE to_document_id IS NOT NULL GROUP BY to_document_id')}
 
+    # --- counts for screening: one row per document that has at least one count (only when the build has them) ------
+    if has_screening:
+        writer.write("data/screening.json", [dict(r) for r in db.execute(
+            'SELECT i.*, d.title, d.short_title FROM "document_indicator" AS i JOIN "document" AS d ON d.id = i.document_id '
+            'WHERE i.references_from_others > 0 OR i.acts_in_notes > 0 OR COALESCE(i.forms, 0) > 0 ORDER BY i.document_id')])
+
     # --- what changed last -----------------------------------------------------------------------------------
     writer.write("data/changes.json", [dict(r, **({"forms": forms_on.get(r["document_id"], 0)} if has_forms else {})) for r in db.execute(
         'SELECT c.document_id, c.act_id, c.act_href, c.from_date, c.in_force, c.sections_naming_the_act, d.kind, d.title, d.short_title, '
@@ -239,6 +249,8 @@ def export(database: Path, out: Path, site: Path | None = None) -> dict[str, Any
         "changes": [api.CHANGES_ARE, api.CHANGES_REACH, api.CURRENT_LAW_ONLY] + ([api.FORMS_LICENCE] if has_forms else []),
         "section_changes": [api.CHANGES_ARE, api.CURRENT_LAW_ONLY],
         "document_changes": [api.CHANGES_ARE],
+        "screening": [api.SCREENING_IS, api.SCREENING_LIMITS, api.CURRENT_LAW_ONLY] + ([api.FORMS_LICENCE] if has_forms else []),
+        "document_screening": [api.SCREENING_IS, api.SCREENING_LIMITS] + ([api.FORMS_LICENCE] if has_forms else []),
         "forms": [api.FORMS_ARE, api.FORMS_LICENCE],
         "forms_list": [api.FORMS_ARE, api.FORMS_LICENCE],
         "form": [api.FORMS_ARE, api.FORMS_NOT_IN_PACK, api.FORMS_LICENCE],
@@ -248,13 +260,15 @@ def export(database: Path, out: Path, site: Path | None = None) -> dict[str, Any
         "build": {"id": manifest["build_id"], "law_data_as_of": (manifest["notes"].get("law_graph") or {}).get("pack_dates")},
         "provenance": {"law_graph": provenance("document", "section", "reference"), "eu_acts": provenance("eu_act_mention"),
                        "changes": provenance("document_change", "document", *(("form_link",) if has_forms else ())), "section_changes": provenance("section_change"),
-                       "document_changes": provenance("document_change"), "forms_list": provenance("form"),
+                       "document_changes": provenance("document_change"),
+                       "screening": provenance("document_indicator", "document"), "document_screening": provenance("section_indicator", "section"), "forms_list": provenance("form"),
                        "forms": provenance("form_link", "form"), "form": provenance("form", "form_link"), "forms_outside": provenance("form_link", "form")},
         "has_forms": has_forms,
+        "has_screening": has_screening,
         "caveats": caveats,
         "caveats_nb": {kind: [api.NORWEGIAN.get(c) or local.get(c) or c for c in lines] for kind, lines in caveats.items()},
         "statements": {"references": api.ASSERTED, "eu_acts": api.EU_STATEMENTS, "changes": api.ASSERTED, "section_changes": api.ASSERTED,
-                       "document_changes": api.ASSERTED, "forms": api.FORMS_STATEMENTS, "forms_list": api.FORMS_STATEMENTS, "form": api.FORMS_STATEMENTS,
+                       "document_changes": api.ASSERTED, "screening": api.COUNTED, "document_screening": api.COUNTED, "forms": api.FORMS_STATEMENTS, "forms_list": api.FORMS_STATEMENTS, "form": api.FORMS_STATEMENTS,
                        "forms_outside": api.FORMS_STATEMENTS},
         "notes": manifest["notes"],
         "tables": [{k: t[k] for k in ("table", "rows", "sha256")} for t in manifest["tables"]],

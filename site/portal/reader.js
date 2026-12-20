@@ -226,6 +226,17 @@ async function staticApi(path, params) {
     if (!form) throw new Error("Ingen skjema har id " + parts[1] + " i dette bygget");
     return envelope({ ...form, legal_basis: (await formLinks()).filter(l => l.form_id === form.id) }, "form");
   }
+  // Counts for screening. The order is the count asked for, largest first, then the id: the same as the API's.
+  const BY = ["regulations_under", "referring_documents", "references_from_others", "acts_in_notes", "forms"];
+  const byOf = () => { const by = params.by || "regulations_under"; if (!BY.includes(by)) throw new Error("by må være en av " + BY.join(", ")); return by; };
+  if (parts[0] === "screening") {
+    const by = byOf();
+    const all = (await file("screening.json").catch(() => { throw new Error("Dette bygget har ingen tellinger"); }))
+      .filter(r => r[by] > 0 && (!params.kind || r.kind === params.kind))
+      .sort((x, y) => y[by] - x[by] || (x.document_id < y.document_id ? -1 : 1));
+    const [rows, page] = paged(all, params);
+    return envelope(rows, "screening", { ...page, by });
+  }
   if (parts[0] === "changes") {  // documents by when their last change took effect, newest first
     const [rows, page] = paged(await file("changes.json"), params);
     return envelope(rows, "changes", page);
@@ -262,6 +273,14 @@ async function staticApi(path, params) {
       return envelope(rows, "forms", { ...page, links: on.length, forms: new Set(on.map(l => l.form_id)).size });
     }
     if (parts[2] === "changes") return envelope(doc.last_change || [], "document_changes");
+    if (parts[2] === "screening") {
+      const by = byOf();
+      if (!doc.section_indicators) throw new Error("Dette bygget har ingen tellinger");
+      const order = new Map(doc.sections.map((s, i) => [s.id, i]));
+      const all = [...doc.section_indicators].sort((x, y) => y[by] - x[by] || order.get(x.section_id) - order.get(y.section_id));
+      const [rows, page] = paged(all, params);
+      return envelope(rows, "document_screening", { ...page, by });
+    }
     if (parts[2] === "sections") { const [rows, page] = paged(doc.sections.map(s => ({ ...s, text: undefined, document_id: doc.document.id })), params); return envelope(rows, "section", page); }
     if (parts[2] === "referred-by") return staticReferences(doc, doc.referred_by, true, params);
     if (parts[2] === "eu-acts") {

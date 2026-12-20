@@ -305,6 +305,10 @@ const NOW = [
     text: "Se hvilke rapporteringsskjemaer fra statlige etater som oppgir en paragraf eller en lov som hjemmel, og hvilke som oppgir en hjemmel som ikke er i datagrunnlaget.",
     go: ["forms", "Se skjemaene og lovhjemlene de oppgir"],
     limits: "Gjelder skjemaer til næringslivet i Oppgaveregisteret. Lisensen for registerets data er ikke bekreftet av Brønnøysundregistrene." },
+  { over: "Verdieksempel 4 · første steg", title: "Hva henger det mest på?", draft: true,
+    text: "Se hvilke lover og paragrafer som har flest forskrifter under seg, flest henvisninger fra andre dokumenter, flest endringer og flest skjemaer. En liste til faglig vurdering.",
+    go: ["screening", "Se tellingene per lov"],
+    limits: "Bare tellinger av lenker i dataene. Ingen poengsum og ingen forslag: om noe kan forenkles, må en som kjenner fagfeltet vurdere. Plikter og kostnader er ikke med." },
 ];
 const LATER = [
   { title: "Tjenester for innbyggere, og kommunenes", text: "Koble tjenestene folk og kommuner bruker til lovhjemlene sine. Felles datakatalog oppgir i dag lovhjemmel for 8 av 1 610 tjenester.", issue: 23, over: "Verdieksempel 5" },
@@ -313,7 +317,6 @@ const LATER = [
   { title: "Fra høring til vedtak", text: "Følg en lov fra høring og proposisjon til vedtak og votering, på én side.", issue: 121 },
   { title: "Kommunenes plikter i lov", text: "Et utkast til oversikt over hva lovene pålegger kommunene. Ingen slik samlet oversikt finnes i dag.", issue: 122 },
   { title: "Kostnad og brukere per bestemmelse", text: "Hvor mange som bruker tjenestene under en bestemmelse, og hva de koster.", issue: 18, over: "Verdieksempel 1" },
-  { title: "Kandidater for forenkling", text: "En liste til faglig vurdering: bestemmelser med mange henvisninger, forskrifter og plikter.", issue: 123, over: "Verdieksempel 4" },
 ];
 async function home() {
   const stats = el("ul", { class: "stats", "aria-label": "Nøkkeltall fra datagrunnlaget" });
@@ -328,7 +331,7 @@ async function home() {
       el("p", { class: "overline" }, "Bruksområder"),
       el("h2", { id: "bruk-tittel" }, "Dette kan du gjøre nå"),
       el("ul", { class: "cards" }, NOW.map(c => el("li", { class: "card" },
-        el("span", { class: "tag ok" }, "Kan brukes"), el("p", { class: "overline" }, c.over), el("h3", {}, c.title), el("p", {}, c.text),
+        c.draft ? el("span", { class: "tag draft" }, "Første utkast") : el("span", { class: "tag ok" }, "Kan brukes"), el("p", { class: "overline" }, c.over), el("h3", {}, c.title), el("p", {}, c.text),
         el("p", { class: "go" }, link(c.go[0], c.go[1])), el("p", { class: "limits" }, c.limits))),
         el("li", { class: "card" }, el("span", { class: "tag draft" }, "Første utkast"), el("p", { class: "overline" }, "Tilbakemelding"),
           el("h3", {}, "Si fra om feil, og kom med ideer"), el("p", {}, "Meld en feil, foreslå en forbedring, eller kom med en idé til ny bruk av dataene. Det tar et minutt og krever ingen konto."),
@@ -489,6 +492,54 @@ async function formsView(outside) {
       : "Skjemaene statlige etater bruker for å hente inn opplysninger fra næringslivet, slik de står i Oppgaveregisteret, med lovhjemlene hvert skjema selv oppgir."),
     el("p", {}, outside ? link("forms", "Se alle skjemaene") : link("forms-outside", "Se hjemlene som ikke er i datagrunnlaget")),
     wrap, caveats(body));
+  foot(body);
+}
+
+// ---- counts for screening (value case 11): what hangs on a law or a section. Counts only; nothing is a proposal ---
+const COUNTS = { regulations_under: "Forskrifter med hjemmel her", referring_documents: "Dokumenter som viser hit", acts_in_notes: "Endringslover i notene", forms: "Skjemaer" };
+const countLine = r => Object.entries(COUNTS).filter(([key]) => r[key] !== null && r[key] !== undefined)
+  .map(([key, label]) => el("span", { class: "tag" }, label + ": " + number(r[key])));
+function countChoice(base, by, withForms) {
+  return el("p", { role: "group", "aria-label": "Velg hva listen ordnes etter" }, "Ordne etter: ",
+    Object.entries(COUNTS).filter(([key]) => withForms || key !== "forms").map(([key, label]) =>
+      key === by ? el("strong", { class: "tag strong", "aria-current": "true" }, label) : el("a", { class: "tag", href: "#" + base + "/" + key }, label)));
+}
+async function screeningView(by, kind) {
+  by = COUNTS[by] ? by : "regulations_under";
+  const list = el("ol", { class: "list" }), wrap = el("div", {}, list);
+  const load = async (after, button) => {
+    const body = await api("/screening", { by, limit: 50, after, ...(kind ? { kind } : {}) });
+    list.append(...body.data.map(r => el("li", {}, el("span", { class: "tag" }, KIND[r.kind] || r.kind), link("screening-doc/" + enc(r.document_id) + "/" + by, docName(r.title, r.short_title)),
+      el("div", {}, countLine(r)), el("div", { class: "soft" }, number(r.sections) + " paragrafer, " + number(r.sections_with_a_count) + " av dem med minst én telling"))));
+    if (button) button.remove();
+    const next = more(body, load); if (next) wrap.append(next);
+    return body;
+  };
+  const body = await load(null, null);
+  const withForms = body.data.some(r => r.forms !== null && r.forms !== undefined) || body.provenance.some(p => p.input === "forms");
+  visit("Hva henger det mest på");
+  show(trailBar(), el("p", {}, el("span", { class: "tag draft" }, "Første utkast"), withForms ? licenceNotConfirmed() : null),
+    el("p", { class: "overline" }, "Verdieksempel 4 · første steg mot forenkling"), el("h1", { class: "small" }, "Hva henger det mest på?"),
+    el("p", { class: "lead" }, "Lover og forskrifter ordnet etter én telling om gangen, størst først. Tallene sier hvor mye som er knyttet til et dokument, ikke at det bør endres."),
+    countChoice(kind ? "screening-" + kind : "screening", by, withForms),
+    el("p", {}, "Vis: ", kind ? link("screening/" + by, "alle") : el("strong", {}, "alle"), " · ", kind === "law" ? el("strong", {}, "bare lover") : el("a", { href: "#screening-law/" + by }, "bare lover"),
+      " · ", kind === "forskrift" ? el("strong", {}, "bare forskrifter") : el("a", { href: "#screening-forskrift/" + by }, "bare forskrifter")),
+    caveats(body), wrap);
+  foot(body);
+}
+async function screeningDocument(id, by) {
+  by = COUNTS[by] ? by : "regulations_under";
+  const [doc, body] = await Promise.all([api("/documents/" + enc(id), { brief: 1 }), all("/documents/" + enc(id) + "/screening", { by })]);
+  const d = doc.data, withForms = body.data.some(r => r.forms !== null && r.forms !== undefined);
+  visit(short(docName(d.title, d.short_title), 26) + " · tellinger");
+  show(trailBar(), el("p", {}, el("span", { class: "tag draft" }, "Første utkast"), withForms ? licenceNotConfirmed() : null),
+    el("p", { class: "overline" }, "Tellinger per paragraf"), el("h1", { class: "small" }, docName(d.title, d.short_title)),
+    el("p", { class: "lead" }, number(body.data.length) + " av " + number(d.sections) + " paragrafer har minst én telling. Paragrafer uten noen telling står ikke i listen."),
+    el("p", {}, link("document/" + enc(id), "Åpne dokumentet"), " · ", link("screening/" + by, "Tilbake til alle dokumenter")),
+    countChoice("screening-doc/" + enc(id), by, withForms),
+    caveats(body),
+    el("ol", { class: "list" }, body.data.map(r => el("li", {}, link("section/" + enc(r.section_id), "§ " + r.number + (r.title ? " " + r.title : "")), el("div", {}, countLine(r))))),
+    body.cut ? el("p", { class: "soft" }, "Listen er kuttet ved " + number(body.data.length) + " paragrafer.") : null);
   foot(body);
 }
 
@@ -703,6 +754,7 @@ async function documentView(id) {
     el("p", {}, el("span", { class: "tag strong" }, KIND[d.kind] || d.kind), d.lov_id ? el("span", { class: "tag" }, d.lov_id) : null),
     el("h1", { class: "small" }, d.title), d.short_title ? el("p", { class: "soft" }, d.short_title) : null,
     d.eli ? el("p", { class: "soft" }, "Kjennemerke (ELI): ", d.eli) : null,
+    d.sections ? el("p", {}, link("screening-doc/" + enc(id) + "/regulations_under", "Se tellinger per paragraf: hva som henger på hver av dem")) : null,
     lastChange.length ? el("p", {}, el("span", { class: "tag draft" }, "Sist endret"), " ", lastChange[0].in_force ? "Siste endring trådte i kraft " + day(lastChange[0].in_force) + ", ved " : "Ved ",
       lastChange.map((c, i) => [i ? ", " : "", actWords(c.act_href)]), ". ", lastChange[0].sections_naming_the_act ? number(lastChange[0].sections_naming_the_act) + " paragrafer nevner den i sin note." : "") : null,
     hasPicture ? [el("p", { class: "overline" }, "Utforsker"), el("h2", { class: "small" }, "Dokumentet og det det henger sammen med"),
@@ -784,7 +836,8 @@ function route() {
   if (ANCHORS.includes(name)) { home().then(() => { const target = document.getElementById(name); if (target) target.scrollIntoView(); }).catch(fail); return; }
   show(el("p", { class: "soft" }, "Henter …"));
   const go = name === "search" ? search(args[0], args.slice(1).join("/")) : name === "section" ? section(args.join("/")) : name === "document" ? documentView(args.join("/"))
-    : name === "eu-act" ? euAct(args.join("/")) : name === "changes" ? changesView() : name === "form" ? formView(args.join("/")) : name === "forms" ? formsView(false) : name === "forms-outside" ? formsView(true) : home();
+    : name === "eu-act" ? euAct(args.join("/")) : name === "changes" ? changesView() : name === "screening" ? screeningView(args[0], null) : name === "screening-law" ? screeningView(args[0], "law") : name === "screening-forskrift" ? screeningView(args[0], "forskrift")
+    : name === "screening-doc" ? screeningDocument(args[0], args[1]) : name === "form" ? formView(args.join("/")) : name === "forms" ? formsView(false) : name === "forms-outside" ? formsView(true) : home();
   go.then(() => { if (name) view.focus({ preventScroll: true }); }).catch(fail);  // after a change of view, the keyboard and a screen reader start at its top
   window.scrollTo(0, 0);
 }
