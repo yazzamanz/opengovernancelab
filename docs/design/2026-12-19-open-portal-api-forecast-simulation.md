@@ -337,7 +337,7 @@ Issues are not opened by this document; opening them is the owner's call.
 
 ## Decisions for the owner
 
-1. **Unreviewed links:** shown and marked, or held back until reviewed.
+1. **Unreviewed links:** shown and marked, or held back until reviewed. **Decided 20 December 2026: shown and marked, with the term "Ikke validert".**
 2. **Who reviews** (issue #96), and whether a reviewer's name is published.
 3. **Who operates** the service.
 4. **Which sources may be public** before their licence is verified.

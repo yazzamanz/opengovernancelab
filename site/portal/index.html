@@ -305,8 +305,12 @@ const NOW = [
     text: "Se hvilke rapporteringsskjemaer fra statlige etater som oppgir en paragraf eller en lov som hjemmel, og hvilke som oppgir en hjemmel som ikke er i datagrunnlaget.",
     go: ["forms", "Se skjemaene og lovhjemlene de oppgir"],
     limits: "Gjelder skjemaer til næringslivet i Oppgaveregisteret. Lisensen for registerets data er ikke bekreftet av Brønnøysundregistrene." },
+  { over: "Mulige kommuneplikter i lov", title: "Hvilke paragrafer kan legge en plikt på kommunen?", draft: true,
+    text: "Et utkast: paragrafer i lovene der et program har funnet «kommunen skal» og lignende, lov for lov, med setningen det reagerte på.",
+    go: ["duties", "Se utkastet, lov for lov"],
+    limits: "Ingen paragraf er validert av en person. Programmet treffer i omtrent 8–9 av 10 merkede paragrafer i en test, og det mangler paragrafer. Forskrifter er ikke lest." },
   { over: "Verdieksempel 4 · første steg", title: "Hva henger det mest på?", draft: true,
-    text: "Se hvilke lover og paragrafer som har flest forskrifter under seg, flest henvisninger fra andre dokumenter, flest endringer og flest skjemaer. En liste til faglig vurdering.",
+    text: "Se hvilke lover og paragrafer som har flest forskrifter under seg, flest dokumenter som viser til dem, flest endringslover nevnt i notene og flest skjemaer. En liste til faglig vurdering.",
     go: ["screening", "Se tellingene per lov"],
     limits: "Bare tellinger av lenker i dataene. Ingen poengsum og ingen forslag: om noe kan forenkles, må en som kjenner fagfeltet vurdere. Plikter og kostnader er ikke med." },
 ];
@@ -315,7 +319,6 @@ const LATER = [
   { title: "Stortingsvedtaket bak en endring", text: "Koble hver endring av en paragraf til vedtaket og saken i Stortinget.", issue: 119 },
   { title: "Varsel når en lov endres", text: "Si fra til dem som eier et skjema eller en tjeneste når lovgrunnlaget endres. Første steg er lagt ut: listen over sist endrede dokumenter, som kan følges som feed. Det som gjenstår, er hvilken paragraf som ble endret.", issue: 120, over: "Verdieksempel 5" },
   { title: "Fra høring til vedtak", text: "Følg en lov fra høring og proposisjon til vedtak og votering, på én side.", issue: 121 },
-  { title: "Kommunenes plikter i lov", text: "Et utkast til oversikt over hva lovene pålegger kommunene. Ingen slik samlet oversikt finnes i dag.", issue: 122 },
   { title: "Kostnad og brukere per bestemmelse", text: "Hvor mange som bruker tjenestene under en bestemmelse, og hva de koster.", issue: 18, over: "Verdieksempel 1" },
 ];
 async function home() {
@@ -495,13 +498,54 @@ async function formsView(outside) {
   foot(body);
 }
 
+// ---- duty candidates (value case 9): sections whose words may put a duty on a kommune. A draft; no row is reviewed ----
+const notReviewed = () => el("span", { class: "tag warn" }, "Ikke validert");
+const LEVELS = { kommune: "kommune", fylkeskommune: "fylkeskommune", "fylkeskommune+kommune": "kommune og fylkeskommune" };
+function dutyItem(r) {
+  return el("li", {}, link("section/" + enc(r.section_id), "§ " + r.section_number + (r.section_title && r.section_title !== "§ " + r.section_number ? " " + r.section_title : "")),
+    el("span", { class: "tag" }, "nevner " + (LEVELS[r.levels] || r.levels)), r.also_states_a_right ? el("span", { class: "tag" }, "har også ord om en rettighet") : null,
+    r.every_statement_followed_by_not ? el("span", { class: "tag warn" }, "«ikke» rett etter verbet") : null,
+    el("ul", {}, r.statements.map(st => el("li", { class: "soft" }, "«" + st.sentence + "»", st.followed_by_not ? " (med «ikke» rett etter verbet)" : ""))));
+}
+async function dutiesView() {
+  const list = el("ol", { class: "list" }), wrap = el("div", {}, list);
+  const load = async (after, button) => {
+    const body = await api("/duties", { limit: 100, after });
+    list.append(...body.data.map(r => el("li", {}, link("duties-doc/" + enc(r.document_id), docName(r.title, r.short_title)),
+      el("div", { class: "soft" }, number(r.candidates) + (r.candidates === 1 ? " kandidat" : " kandidater") + " blant " + number(r.sections) + " paragrafer · " + number(r.naming_a_kommune) + " nevner kommunen, " + number(r.naming_a_fylkeskommune) + " fylkeskommunen"))));
+    if (button) button.remove();
+    const next = more(body, load); if (next) wrap.append(next);
+    return body;
+  };
+  const body = await load(null, null);
+  visit("Pliktkandidater (utkast)");
+  show(trailBar(), el("p", {}, el("span", { class: "tag draft" }, "Første utkast"), notReviewed()),
+    el("p", { class: "overline" }, "Mulige kommuneplikter i lov"), el("h1", { class: "small" }, "Paragrafer som kan legge en plikt på kommunen"),
+    el("p", { class: "lead" }, number(body.page.candidates) + " paragrafer i " + number(body.page.laws) + " lover er funnet av et program som leter etter «kommunen skal» og lignende. Ingen av dem er validert av en person. Listen er et utkast til gjennomgang, ikke en oversikt over pliktene."),
+    caveats(body), wrap);
+  foot(body);
+}
+async function dutiesDocument(id) {
+  const [doc, body] = await Promise.all([api("/documents/" + enc(id), { brief: 1 }), all("/documents/" + enc(id) + "/duties")]);
+  const d = doc.data, groups = new Map();
+  for (const r of body.data) { const key = r.chapter_title || "Uten kapitteloverskrift"; if (!groups.has(key)) groups.set(key, []); groups.get(key).push(r); }
+  visit(short(docName(d.title, d.short_title), 24) + " · pliktkandidater");
+  show(trailBar(), el("p", {}, el("span", { class: "tag draft" }, "Første utkast"), notReviewed()),
+    el("p", { class: "overline" }, "Paragrafer som kan legge en plikt på kommunen"), el("h1", { class: "small" }, docName(d.title, d.short_title)),
+    el("p", { class: "lead" }, number(body.data.length) + " av " + number(d.sections) + " paragrafer er kandidater. Setningen programmet reagerte på, står under hver. Ingen er validert av en person."),
+    el("p", {}, link("document/" + enc(id), "Åpne loven"), " · ", link("duties", "Tilbake til alle lover")),
+    caveats(body),
+    [...groups].map(([chapter, rows]) => el("section", { class: "group" }, el("h3", {}, chapter), el("ul", { class: "list" }, rows.map(dutyItem)))));
+  foot(body);
+}
+
 // ---- counts for screening (value case 11): what hangs on a law or a section. Counts only; nothing is a proposal ---
-const COUNTS = { regulations_under: "Forskrifter med hjemmel her", referring_documents: "Dokumenter som viser hit", acts_in_notes: "Endringslover i notene", forms: "Skjemaer" };
+const COUNTS = { regulations_under: "Forskrifter med hjemmel her", referring_documents: "Dokumenter som viser hit", acts_in_notes: "Endringslover i notene", forms: "Skjemaer", duty_candidates: "Pliktkandidater (ikke validert)" };
 const countLine = r => Object.entries(COUNTS).filter(([key]) => r[key] !== null && r[key] !== undefined)
   .map(([key, label]) => el("span", { class: "tag" }, label + ": " + number(r[key])));
-function countChoice(base, by, withForms) {
+function countChoice(base, by, withForms, withDuties) {
   return el("p", { role: "group", "aria-label": "Velg hva listen ordnes etter" }, "Ordne etter: ",
-    Object.entries(COUNTS).filter(([key]) => withForms || key !== "forms").map(([key, label]) =>
+    Object.entries(COUNTS).filter(([key]) => (withForms || key !== "forms") && (withDuties || key !== "duty_candidates")).map(([key, label]) =>
       key === by ? el("strong", { class: "tag strong", "aria-current": "true" }, label) : el("a", { class: "tag", href: "#" + base + "/" + key }, label)));
 }
 async function screeningView(by, kind) {
@@ -521,7 +565,8 @@ async function screeningView(by, kind) {
   show(trailBar(), el("p", {}, el("span", { class: "tag draft" }, "Første utkast"), withForms ? licenceNotConfirmed() : null),
     el("p", { class: "overline" }, "Verdieksempel 4 · første steg mot forenkling"), el("h1", { class: "small" }, "Hva henger det mest på?"),
     el("p", { class: "lead" }, "Lover og forskrifter ordnet etter én telling om gangen, størst først. Tallene sier hvor mye som er knyttet til et dokument, ikke at det bør endres."),
-    countChoice(kind ? "screening-" + kind : "screening", by, withForms),
+    el("p", { class: "soft" }, "En forskrift med hjemmel i et dokument er også et dokument som viser til det. Det første tallet er derfor en del av det andre; de to kan ikke legges sammen."),
+    countChoice(kind ? "screening-" + kind : "screening", by, withForms, body.provenance.some(p => p.input === "kommune_duties")),
     el("p", {}, "Vis: ", kind ? link("screening/" + by, "alle") : el("strong", {}, "alle"), " · ", kind === "law" ? el("strong", {}, "bare lover") : el("a", { href: "#screening-law/" + by }, "bare lover"),
       " · ", kind === "forskrift" ? el("strong", {}, "bare forskrifter") : el("a", { href: "#screening-forskrift/" + by }, "bare forskrifter")),
     caveats(body), wrap);
@@ -535,8 +580,9 @@ async function screeningDocument(id, by) {
   show(trailBar(), el("p", {}, el("span", { class: "tag draft" }, "Første utkast"), withForms ? licenceNotConfirmed() : null),
     el("p", { class: "overline" }, "Tellinger per paragraf"), el("h1", { class: "small" }, docName(d.title, d.short_title)),
     el("p", { class: "lead" }, number(body.data.length) + " av " + number(d.sections) + " paragrafer har minst én telling. Paragrafer uten noen telling står ikke i listen."),
+    el("p", { class: "soft" }, "En forskrift med hjemmel i en paragraf er også et dokument som viser til den. Det første tallet er derfor en del av det andre; de to kan ikke legges sammen."),
     el("p", {}, link("document/" + enc(id), "Åpne dokumentet"), " · ", link("screening/" + by, "Tilbake til alle dokumenter")),
-    countChoice("screening-doc/" + enc(id), by, withForms),
+    countChoice("screening-doc/" + enc(id), by, withForms, body.provenance.some(p => p.input === "kommune_duties")),
     caveats(body),
     el("ol", { class: "list" }, body.data.map(r => el("li", {}, link("section/" + enc(r.section_id), "§ " + r.number + (r.title ? " " + r.title : "")), el("div", {}, countLine(r))))),
     body.cut ? el("p", { class: "soft" }, "Listen er kuttet ved " + number(body.data.length) + " paragrafer.") : null);
@@ -618,6 +664,7 @@ async function section(id) {
   const [body, incoming, outgoing, acts, history] = await Promise.all([api("/sections/" + enc(id)), all("/sections/" + enc(id) + "/referred-by"), all("/sections/" + enc(id) + "/refers-to"),
                                                               api("/sections/" + enc(id) + "/eu-acts"), api("/sections/" + enc(id) + "/changes")]);
   const onSection = await formsOn("/sections/" + enc(id) + "/forms");
+  const duty = await formsOn("/sections/" + enc(id) + "/duties");   // null when the build has no duty candidates
   const s = body.data, d = s.document;
   const name = sectionName(s.number), law = docName(d.title, d.short_title);
   const title = (s.number.startsWith("art-") ? "Artikkel " + s.number.slice(4) : "§ " + s.number) + (s.title && !s.title.startsWith("§") ? " " + s.title : "");
@@ -686,6 +733,10 @@ async function section(id) {
     notPlaced.length ? el("p", { class: "soft" }, number(notPlaced.length) + " henvisninger fra paragrafen er ikke plassert på et dokument i datagrunnlaget, for eksempel til avtaler og dokumenter utenfor de to datasettene.") : null,
     eu.length ? list("eu", eu, "") : null,
     skjema.length ? formsList("liste-skjema", "Skjemaer som oppgir paragrafen som hjemmel", onSection.data, onSection) : null,
+    duty && duty.data.length ? el("section", { class: "group", id: "liste-plikt", "aria-label": "Kandidat: plikt for kommunen" },
+      el("h3", {}, "Kandidat: kan legge en plikt på kommunen ", notReviewed()),
+      el("p", { class: "soft" }, "Et program har funnet ord som «kommunen skal» i paragrafen. Ingen person har validert at den legger en plikt på kommunen. ", link("duties-doc/" + enc(s.document_id || d.id), "Se alle kandidatene i loven")),
+      el("ul", { class: "list" }, duty.data.map(dutyItem)), caveats(duty)) : null,
     incoming.cut || outgoing.cut ? el("p", { class: "soft" }, "Listene er kuttet ved 1000 rader.") : null,
     caveats(incoming));
   foot(body, onSection);
@@ -843,7 +894,7 @@ function route() {
   if (ANCHORS.includes(name)) { home().then(() => { const target = document.getElementById(name); if (target) target.scrollIntoView(); }).catch(fail); return; }
   show(el("p", { class: "soft" }, "Henter …"));
   const go = name === "search" ? search(args[0], args.slice(1).join("/")) : name === "section" ? section(args.join("/")) : name === "document" ? documentView(args.join("/"))
-    : name === "eu-act" ? euAct(args.join("/")) : name === "changes" ? changesView() : name === "screening" ? screeningView(args[0], null) : name === "screening-law" ? screeningView(args[0], "law") : name === "screening-forskrift" ? screeningView(args[0], "forskrift")
+    : name === "eu-act" ? euAct(args.join("/")) : name === "changes" ? changesView() : name === "duties" ? dutiesView() : name === "duties-doc" ? dutiesDocument(args[0]) : name === "screening" ? screeningView(args[0], null) : name === "screening-law" ? screeningView(args[0], "law") : name === "screening-forskrift" ? screeningView(args[0], "forskrift")
     : name === "screening-doc" ? screeningDocument(args[0], args[1]) : name === "form" ? formView(args.join("/")) : name === "forms" ? formsView(false) : name === "forms-outside" ? formsView(true) : home();
   go.then(() => { if (name) view.focus({ preventScroll: true }); }).catch(fail);  // after a change of view, the keyboard and a screen reader start at its top
   window.scrollTo(0, 0);

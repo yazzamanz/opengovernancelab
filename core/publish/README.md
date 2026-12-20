@@ -98,6 +98,16 @@ No time of fetching goes into the build. The connector writes it into every reco
 
 What it is not: services and forms for citizens, or the kommuner's (the register has forms to businesses; Felles datakatalog states a legal basis for 8 of 1,610 services); a reading of a form's name or purpose (nothing is inferred); a span of sections worked out (`§§ 4-1 til 4-3` stays at the law, marked `may_be_a_span`). A basis that is not in the packs is called that and never repealed: it can be a local regulation, an act that has been replaced, or an entry the register has not updated.
 
+## Duty candidates for kommuner (issue #122, a draft)
+
+With `--duties` the build has `duty_candidate`: the sections of laws that this project's reader (`ogl_ontology.duties`) marks because a kommune or fylkeskommune stands as the subject right beside a verb of duty. The build script runs the reader on the graph it has just made. On the pinned packs: 416 candidates in 81 laws.
+
+Routes: `/v1/duties` (laws by number of candidates), `/v1/documents/{id}/duties` (a law's candidates in the order of the law, each with the sentences that were marked) and `/v1/sections/{id}/duties` (one row or none). The page has the list by law, a law's candidates by chapter, and a block on a section that is a candidate. The screening counts get `duty_candidates`.
+
+**Every row is a candidate nobody has reviewed.** `review_status` is `unreviewed` and a hard check holds it there; the class of statement is `suggested`; the page shows "Ikke validert" (the owner's term, 20 December 2026) beside every list. The figures in the caveat (`DUTIES_MEASURED`) were counted once for version 1 of the reader on a drawn sample read by two AI sessions (`core/ontology/lab/duty_pattern_test`): of 80 marked sections 70 and 71 put a duty on a kommune; of 60 unmarked sections that name a kommune, 5 and 6 did so all the same. No lawyer has judged a section. A build given rows from another version of the reader is stopped, since the figures would not be about them.
+
+What it is not: an overview of the duties of the kommuner; regulations (not read; the issue asks for a count of hits and misses on regulations before they are shown); a reading of what a duty is about; a list of services. Review through the screen of issue #96 is not built.
+
 ## A feed of last changes (issue #120, first step)
 
 `python -m ogl_publish export … --site-url https://…` also writes `feed/changes.xml` and, when the build has forms, `feed/changes-with-forms.xml` (only documents some form states as legal basis): Atom 1.0, the 200 documents changed last, each with the act its header names, the day the change took effect, what refers to it, and how many forms rest on it. The build script passes Netlify's `URL` (or `OGL_SITE_URL`). The page links the feeds from "Sist endrede lover og forskrifter" when `data/build.json` lists them.
