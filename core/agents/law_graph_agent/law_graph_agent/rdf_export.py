@@ -53,6 +53,7 @@ _STRING_FIELDS = (
     "target_section",
     "law_id",
     "chapter_id",
+    "parent_chapter_id",
     "section_id",
     "parent_id",
     "status",
