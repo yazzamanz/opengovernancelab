@@ -22,7 +22,9 @@ _ID_PATTERNS: dict[str, re.Pattern[str]] = {
     "section": re.compile(r"^section:[^:]+:.+$"),
     "paragraph": re.compile(r"^paragraph:.+:\d+$"),
     "condition": re.compile(r"^condition:.+:\d+$"),
-    "reference": re.compile(r"^reference:.+$"),
+    # In a graph of several documents a reference carries the document that makes it:
+    # "law:2003-06-27-57|reference:lov-1812-02-25" (issue #111). The same slug in two documents is two nodes.
+    "reference": re.compile(r"^(?:(?:law|forskrift):[^:|]+\|)?reference:.+$"),
 }
 _EDGE_ID_RE = re.compile(r"^edge:[A-ZÆØÅ_]+:.+:.+:\d+$")
 # Canonical Lovdata ELI only (https://lovdata.no/eli/…).

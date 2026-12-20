@@ -1019,16 +1019,34 @@ def _is_div_heading(tag: Tag) -> bool:
     return tag.name == "div" and tag.get("role") == "heading"
 
 
-def _heading_of(parent: Tag, *, div_headings: bool = False) -> tuple[str, str, str] | None:
+def _own_div_heading(parent: Tag) -> Tag | None:
+    """The ``<div role="heading">`` that is this section's own heading, or None.
+
+    It must be a child of the section itself, and not the header of a legal article, which the pack writes the
+    same way at that depth. A section without an ``id`` gives None: a chapter id is taken from the source's anchor.
+    """
+    if not parent.get("id"):
+        return None
+    for child in parent.children:
+        if isinstance(child, Tag) and _is_div_heading(child) and not _has_class(child, "legalArticleHeader"):
+            return child
+    return None
+
+
+def _heading_of(parent: Tag, *, div_headings: bool = False, own_div: bool = False) -> tuple[str, str, str] | None:
     """Number, title and key of one ``<section>`` read as a heading, or None when it has no heading to read.
 
-    Lovdata writes a heading below level 6 as ``<div role="heading" aria-level="7">``. It is read only with
-    ``div_headings``, which is used for the headings above a section's own heading (issue #108). A section's own
-    heading is read from ``h1`` to ``h6`` alone, as before, so that no ``chapter_id`` from before changes.
+    Lovdata writes a heading below level 6 as ``<div role="heading" aria-level="7">``. With ``own_div`` such a
+    heading is read when it is the section's own (issue #110). With ``div_headings`` it is also looked for
+    further down, as for the headings above a section's own heading (issue #108).
     """
-    if div_headings:
-        heading = parent.find(lambda tag: bool(re.match(r"^h[1-6]$", tag.name)) or _is_div_heading(tag))
-    else:
+    heading = _own_div_heading(parent) if (own_div or div_headings) else None
+    if heading is None and div_headings:
+        heading = parent.find(
+            lambda tag: bool(re.match(r"^h[1-6]$", tag.name))
+            or (_is_div_heading(tag) and not _has_class(tag, "legalArticleHeader"))
+        )
+    elif heading is None:
         heading = parent.find(re.compile(r"^h[1-6]$"))
     if heading is not None and _is_div_heading(heading):
         # The pack breaks such a heading in two lines with <br/>: a line break stands for a space.
@@ -1055,7 +1073,7 @@ def _chapter_context(article: Tag, lov_id: str) -> tuple[str, str, str]:
     for parent in article.parents:
         if not isinstance(parent, Tag) or parent.name != "section":
             continue
-        found = _heading_of(parent)
+        found = _heading_of(parent, own_div=True)
         if found:
             return found
     return "0", "Uten kapittel", "0"
@@ -1073,8 +1091,8 @@ def _headings_above(article: Tag) -> list[tuple[str, str, str]]:
         if not isinstance(parent, Tag) or parent.name != "section":
             continue
         if not own_seen:
-            # The section's own heading is the one ``_chapter_context`` gives: read from h1 to h6 alone.
-            own_seen = _heading_of(parent) is not None
+            # The section's own heading is the one ``_chapter_context`` gives.
+            own_seen = _heading_of(parent, own_div=True) is not None
             continue
         found = _heading_of(parent, div_headings=True)
         if found and parent.get("id"):
@@ -2124,12 +2142,30 @@ def _ingest_metadata_edges(builder: GraphBuilder, soup: BeautifulSoup, law_node_
             )
 
 
+SECTION_RANGE_RE = re.compile(rf"§§\s*(\d+\s*[{LETTER}]?)\s*(?:til|[-–—])\s*(\d+\s*[{LETTER}]?)", re.IGNORECASE)
+
+
+def _section_range(data_name: str) -> tuple[str, str] | None:
+    """First and last number of an article that stands for a run of sections, as "§§ 14 til 91" (issue #112).
+
+    Lovdata marks such an article with ``§§`` in ``data-name``. It is one node; its ``number`` is the run,
+    written with an en dash, and never the first number alone.
+    """
+    match = SECTION_RANGE_RE.fullmatch(data_name.strip())
+    if not match:
+        return None
+    return _normalize_section_body(match.group(1)), _normalize_section_body(match.group(2))
+
+
 def _extract_article_number(article: Tag) -> str | None:
     data_name = article.get("data-name") or ""
     value = article.select_one(".legalArticleValue")
     header_text = _text_of(article.select_one(".legalArticleHeader")) or _text_of(value)
     number = None
 
+    span = _section_range(data_name)
+    if span:
+        return f"{span[0]}–{span[1]}"
     if data_name.startswith("§"):
         number = _parse_section_number(data_name if "§ " in data_name else data_name.replace("§", "§ ", 1))
         if number is None:
@@ -2212,6 +2248,9 @@ def _parse_nlod(
                 "source_anchor": article.get("id"),
             }
         )
+        span = _section_range(article.get("data-name") or "")
+        if span:
+            builder.nodes[-1]["number_first"], builder.nodes[-1]["number_last"] = span
         article_section_ids.append(section_id)
         builder.add_edge("CONTAINS", chapter_id, section_id)
 
@@ -2540,9 +2579,12 @@ def parse_law_html(
     # later-added sections/edges). Section-level amendment dates are future work.
 
     section_count = sum(1 for n in builder.nodes if n["type"] == "section")
-    # Forskrifter may be header-only (resolutions without § articles); emit the
-    # document node plus metadata edges. Laws still require ≥1 section.
-    if section_count == 0 and kind != "forskrift":
+    # A document may have no sections: a resolution with a heading only, or an old law written as running text
+    # (issue #113). It is then the document node and its metadata edges alone. That is accepted for a regulation,
+    # and for a law only when the file is a Lovdata document (it states its DokumentID and has a document body);
+    # anything else with no sections is refused, so that a wrong or cut input does not pass as an empty law.
+    is_lovdata_document = bool(dokid) and soup.find("main", class_="documentBody") is not None
+    if section_count == 0 and kind != "forskrift" and not is_lovdata_document:
         raise InputError(
             f"no sections extracted from {source!r}; "
             "expected NLOD article.legalArticle or legacy § headers"

@@ -58,14 +58,14 @@ def graph(tmp_path):
     return build.build_corpus_graph(laws, regulations)
 
 
-def test_a_law_without_sections_is_listed_as_left_out_and_a_regulation_without_sections_is_a_bare_document(graph):
+def test_a_document_without_sections_is_a_bare_document(graph):
+    """Issue #113: an old law written as running text has a node, so that a reference to it has a target."""
     meta = graph["meta"]
     assert meta["files"] == {"laws": 4, "regulations": 2}
-    assert [(f["file"], f["pack"]) for f in meta["files_left_out"]] == [("nl/nl-17410217-000.xml", "laws")]
-    assert "no sections extracted" in meta["files_left_out"][0]["reason"] and meta["files_left_out_count"] == 1
+    assert meta["files_left_out"] == [] and meta["files_left_out_count"] == 0
     documents = sorted(n["id"] for n in graph["nodes"] if n["type"] in {"law", "forskrift"})
-    assert documents == ["forskrift:2002-02-02-2", "forskrift:2003-03-03-3", "law:1814-05-17-0", "law:2001-01-01-1"]
-    assert meta["documents_without_sections"] == 1  # the regulation with a heading only
+    assert documents == ["forskrift:2002-02-02-2", "forskrift:2003-03-03-3", "law:1741-02-17-0", "law:1814-05-17-0", "law:2001-01-01-1"]
+    assert meta["documents_without_sections"] == 2
     assert sum(meta["files"].values()) == meta["documents"] + meta["files_left_out_count"] + meta["files_left_out_for_same_document_id"]
 
 
@@ -147,3 +147,27 @@ def test_the_pack_date_is_the_time_of_the_newest_file_in_the_pack(tmp_path):
 def test_the_combined_graph_records_the_date_of_each_pack(graph):
     dates = graph["meta"]["pack_dates"]
     assert set(dates) == {"laws", "regulations"} and all(d.endswith("Z") and len(d) == 20 for d in dates.values())
+
+
+def test_the_combined_graph_passes_the_schema_check(tmp_path):
+    """Issue #111: a reference id in a combined graph carries its document, and the check knows that form."""
+    from law_graph_agent.validate import validate_graph
+
+    link = 'Tekst, jf. <a href="lov/1999-01-01-1/§5">lov 1. januar 1999 nr. 1 § 5</a>.'
+    law = _document("NL/lov/2001-01-01-1", "LOV-2001-01-01-1", "Lov om prøving", "Prøveloven").replace("Tekst i Prøveloven § 1.", link)
+    regulation = _document("SF/forskrift/2002-02-02-2", "FOR-2002-02-02-2", "Forskrift om prøving",
+                           "Prøveforskriften").replace("Tekst i Prøveforskriften § 1.", link)
+    graph = build.build_corpus_graph(_pack(tmp_path / "laws.tar.bz2", {"nl/nl-20010101-001.xml": law}),
+                                     _pack(tmp_path / "regulations.tar.bz2", {"sf/sf-20020202-0002.xml": regulation}))
+    references = sorted(n["id"] for n in graph["nodes"] if n["type"] == "reference")
+    assert len(references) == 2 and references[0].startswith("forskrift:2002-02-02-2|reference:")
+    assert references[1].startswith("law:2001-01-01-1|reference:")
+    assert validate_graph(graph) == []
+
+
+def test_a_reference_id_with_something_else_in_front_is_refused():
+    from law_graph_agent.validate import validate_graph
+
+    graph = {"meta": {"schema_version": "1.3.0", "source": "x", "agent": "law_graph_agent"},
+             "nodes": [{"id": "section:1-1:p|reference:x", "type": "reference", "citation": "x"}], "edges": []}
+    assert any("id_conventions" in error for error in validate_graph(graph))

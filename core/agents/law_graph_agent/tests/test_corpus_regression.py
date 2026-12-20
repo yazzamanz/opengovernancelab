@@ -624,15 +624,14 @@ def test_pack_smoke_counts(nlod_pack: Path):
         text=True,
         check=False,
     )
-    # Exit 2 is expected when a few empty historical members lack sections;
-    # assert on the JSON summary, not process exit code.
+    # The four old laws written as running text are bare law nodes since issue #113, so every member reads.
     assert result.stdout.strip(), result.stderr[-2000:]
     summary = json.loads(result.stdout)
     assert summary["validation_fail"] == 0
-    assert summary["ok"] == 750
+    assert summary["ok"] == 754
     assert summary["total"] == 754
     assert summary["sections_extracted"] == 29008
-    assert summary["zero_or_input_fail"] == 4
+    assert summary["zero_or_input_fail"] == 0
     assert summary["other_fail"] == 0
 
 

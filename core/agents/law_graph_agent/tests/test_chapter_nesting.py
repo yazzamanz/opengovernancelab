@@ -134,10 +134,29 @@ def div_article(number: str, anchor: str) -> str:
             f'<article class="legalP">Tekst.</article></article>')
 
 
-def test_a_div_heading_right_above_a_section_is_still_not_its_chapter():
-    """Known limit, kept so that no chapter_id from before changes: the section names the next heading above."""
+def test_a_div_heading_right_above_a_section_is_its_chapter():
+    """Issue #110: the nearest heading is the section's chapter, also when it is written as a div."""
     html = HEAD + section("kapittel-4", "kap4", "Kapittel 4. Øverst",
-                          div_section("kapittel-4-kapittel-2", "avsnitt2", "Avsnitt 2 Nederst", 7, div_article("4-1", "p1"))) + TAIL
+                          div_section("kapittel-4-kapittel-2", "avsnitt2", "Avsnitt 2<br />Nederst", 7, div_article("4-1", "p1"))) + TAIL
+    graph = parse(html)
+    found = chapters(graph)
+    assert set(found) == {"kapittel-4", "kapittel-4-kapittel-2"}
+    assert found["kapittel-4-kapittel-2"]["title"] == "Avsnitt 2 Nederst"
+    assert found["kapittel-4-kapittel-2"]["parent_chapter_id"] == f"chapter:{DOC}:kapittel-4"
+    assert next(n for n in graph["nodes"] if n["type"] == "section")["chapter_id"] == f"chapter:{DOC}:kapittel-4-kapittel-2"
+
+
+def test_the_header_of_an_article_is_never_read_as_a_heading():
+    """At that depth an article's own header is a div with role heading too. It is not a chapter."""
+    html = HEAD + section("kapittel-4", "kap4", "Kapittel 4. Øverst",
+                          '<section class="section" data-name="del1" id="kapittel-4-kapittel-1">' + div_article("4-1", "p1") + "</section>") + TAIL
     graph = parse(html)
     assert set(chapters(graph)) == {"kapittel-4"}
-    assert next(n for n in graph["nodes"] if n["type"] == "section")["chapter_id"] == f"chapter:{DOC}:kapittel-4"
+
+
+def test_a_div_heading_on_a_section_without_an_anchor_is_passed_over():
+    html = HEAD + section("kapittel-4", "kap4", "Kapittel 4. Øverst",
+                          '<section class="section" data-name="del1"><div role="heading" aria-level="7">Avsnitt 1</div>'
+                          + div_article("4-1", "p1") + "</section>") + TAIL
+    graph = parse(html)
+    assert set(chapters(graph)) == {"kapittel-4"}
