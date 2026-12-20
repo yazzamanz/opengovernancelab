@@ -18,5 +18,5 @@ for (const one of JSON.parse(readFileSync(process.argv[2], "utf8"))) {
   const env = { GITHUB_FEEDBACK_TOKEN: one.token === undefined ? "t0ken" : one.token, FEEDBACK_REPO: one.repo };
   const answer = await handle(request, env, github);
   console.log(JSON.stringify({ status: answer.status, body: await answer.json(), sent,
-                               issue: one.report ? issueFor(one.report, new Date("2026-12-20T12:00:00Z")) : null }));
+                               issue: one.report ? (() => { try { return issueFor(one.report, new Date("2026-12-20T12:00:00Z")); } catch (error) { return { threw: String(error) }; } })() : null }));
 }
