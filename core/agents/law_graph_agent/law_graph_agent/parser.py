@@ -1015,10 +1015,28 @@ def _detect_document_validity(
     return valid_from, valid_to, raw
 
 
-def _heading_of(parent: Tag) -> tuple[str, str, str] | None:
-    """Number, title and key of one ``<section>`` read as a heading, or None when it has no heading to read."""
-    heading = parent.find(re.compile(r"^h[1-6]$"))
-    text = _text_of(heading) if heading else ""
+def _is_div_heading(tag: Tag) -> bool:
+    return tag.name == "div" and tag.get("role") == "heading"
+
+
+def _heading_of(parent: Tag, *, div_headings: bool = False) -> tuple[str, str, str] | None:
+    """Number, title and key of one ``<section>`` read as a heading, or None when it has no heading to read.
+
+    Lovdata writes a heading below level 6 as ``<div role="heading" aria-level="7">``. It is read only with
+    ``div_headings``, which is used for the headings above a section's own heading (issue #108). A section's own
+    heading is read from ``h1`` to ``h6`` alone, as before, so that no ``chapter_id`` from before changes.
+    """
+    if div_headings:
+        heading = parent.find(lambda tag: bool(re.match(r"^h[1-6]$", tag.name)) or _is_div_heading(tag))
+    else:
+        heading = parent.find(re.compile(r"^h[1-6]$"))
+    if heading is not None and _is_div_heading(heading):
+        # The pack breaks such a heading in two lines with <br/>: a line break stands for a space.
+        text = _norm_space(" ".join(
+            "" if isinstance(child, Tag) and child.name == "br" else _text_of(child) for child in heading.children
+        ))
+    else:
+        text = _text_of(heading) if heading else ""
     match = CHAPTER_RE.match(text) if text else None
     section_key = parent.get("id") or parent.get("data-name") or "kap"
     if match:
@@ -1054,13 +1072,12 @@ def _headings_above(article: Tag) -> list[tuple[str, str, str]]:
     for parent in article.parents:
         if not isinstance(parent, Tag) or parent.name != "section":
             continue
-        found = _heading_of(parent)
-        if not found:
-            continue
         if not own_seen:
-            own_seen = True
+            # The section's own heading is the one ``_chapter_context`` gives: read from h1 to h6 alone.
+            own_seen = _heading_of(parent) is not None
             continue
-        if parent.get("id"):
+        found = _heading_of(parent, div_headings=True)
+        if found and parent.get("id"):
             chain.append(found)
     return chain
 

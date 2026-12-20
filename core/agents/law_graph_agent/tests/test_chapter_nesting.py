@@ -107,3 +107,37 @@ def test_a_document_with_one_level_of_headings_is_as_before():
 
 def test_the_nested_graph_passes_the_shapes():
     assert validate_graph_shacl(parse(NESTED)) == []
+
+
+def div_section(anchor: str, name: str, heading: str, level: int, inner: str) -> str:
+    return (f'<section class="section" data-name="{name}" id="{anchor}">'
+            f'<div role="heading" aria-level="{level}">{heading}</div>{inner}</section>')
+
+
+def test_an_upper_heading_written_as_a_div_is_read():
+    """Lovdata writes a heading below level 6 as a div with role heading. Above other headings it is a chapter."""
+    html = HEAD + section("kapittel-4", "kap4", "Kapittel 4. Øverst",
+                          div_section("kapittel-4-kapittel-2", "avsnitt2", "Avsnitt 2<br />Midten", 7,
+                                      section("kapittel-4-kapittel-2-kapittel-1", "kapA", "A. Nederst", article("4-1", "p1"))
+                                      + section("kapittel-4-kapittel-2-kapittel-2", "kapB", "B. Nederst", article("4-2", "p2")))) + TAIL
+    found = chapters(parse(html))
+    assert found["kapittel-4-kapittel-2"]["title"] == "Avsnitt 2 Midten"
+    assert found["kapittel-4-kapittel-2"]["parent_chapter_id"] == f"chapter:{DOC}:kapittel-4"
+    for lower in ("kapittel-4-kapittel-2-kapittel-1", "kapittel-4-kapittel-2-kapittel-2"):
+        assert found[lower]["parent_chapter_id"] == f"chapter:{DOC}:kapittel-4-kapittel-2"
+
+
+def div_article(number: str, anchor: str) -> str:
+    """At that depth the pack writes the section's own header as a div too."""
+    return (f'<article class="legalArticle" data-name="§{number}" id="{anchor}"><div role="heading" aria-level="8" '
+            f'class="legalArticleHeader"><span class="legalArticleValue">§ {number}</span></div>'
+            f'<article class="legalP">Tekst.</article></article>')
+
+
+def test_a_div_heading_right_above_a_section_is_still_not_its_chapter():
+    """Known limit, kept so that no chapter_id from before changes: the section names the next heading above."""
+    html = HEAD + section("kapittel-4", "kap4", "Kapittel 4. Øverst",
+                          div_section("kapittel-4-kapittel-2", "avsnitt2", "Avsnitt 2 Nederst", 7, div_article("4-1", "p1"))) + TAIL
+    graph = parse(html)
+    assert set(chapters(graph)) == {"kapittel-4"}
+    assert next(n for n in graph["nodes"] if n["type"] == "section")["chapter_id"] == f"chapter:{DOC}:kapittel-4"
