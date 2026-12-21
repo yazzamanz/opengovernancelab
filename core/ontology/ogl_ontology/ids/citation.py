@@ -21,7 +21,7 @@ CITATION = re.compile(rf"^\s*(?P<name>[^§]+?)[\s,]*(?P<signs>§§?)\s*(?P<numbe
                       re.IGNORECASE | re.DOTALL)
 _FIRST = re.compile(rf"(?P<signs>§§?)\s*(?P<number>{NUMBER})(?=$|[\s,.;])", re.IGNORECASE)
 # After "§§": more numbers joined by a comma or "og", or a range with "til" or a dash between spaces.
-_MORE = re.compile(rf"^\s*(?P<joint>,|og\b|til\b|[–—]|-(?=\s))\s*(?:§\s*)?(?P<number>{NUMBER})", re.IGNORECASE)
+MORE = re.compile(rf"^\s*(?P<joint>,|og\b|til\b|[–—]|-(?=\s))\s*(?:§\s*)?(?P<number>{NUMBER})", re.IGNORECASE)
 
 
 def name_key(text: str | None) -> str:
@@ -86,7 +86,7 @@ def read_sections(text: str) -> dict[str, Any] | None:
         return None
     numbers, ranges = [_compact(found.group("number"))], []
     rest = text[found.end():]
-    while found.group("signs") == "§§" and (more := _MORE.match(rest)):
+    while found.group("signs") == "§§" and (more := MORE.match(rest)):
         number = _compact(more.group("number"))
         if more.group("joint").lower() in ("til", "–", "—", "-"):
             ranges.append([numbers[-1], number])

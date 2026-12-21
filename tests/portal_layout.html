@@ -1,0 +1,51 @@
+<!doctype html>
+<meta charset="utf-8"><title>layout</title>
+<!-- Opened by tests/test_portal_layout.py from the folder of an exported build, in a browser without a window. Each view is
+     loaded in a frame of each width, since media queries inside a frame follow the frame. What is measured is written in <pre>. -->
+<pre id="measured"></pre>
+<script>
+const WIDTHS = [375, 1440, 1920, 2560];
+const VIEWS = JSON.parse(decodeURIComponent(location.hash.slice(1)));
+const wait = ms => new Promise(r => setTimeout(r, ms));
+function longestLine(doc) {   // characters on the longest line of running text, counted from where the browser broke the lines
+  const range = doc.createRange(), walk = doc.createTreeWalker(doc.body, NodeFilter.SHOW_TEXT);
+  let longest = 0;
+  for (let t; (t = walk.nextNode());) {
+    if (t.nodeValue.trim().length < 100 || !t.parentElement.offsetParent || t.parentElement.closest("#xp, .hint, svg, script, style, option, textarea")) continue;
+    let top = null, n = 0;
+    for (let i = 0; i < t.length; i++) {
+      range.setStart(t, i); range.setEnd(t, i + 1);
+      const box = range.getBoundingClientRect();
+      if (!box.width) continue;
+      if (top === null || Math.abs(box.top - top) > 4) { top = box.top; n = 0; }
+      longest = Math.max(longest, ++n);
+    }
+  }
+  return longest;
+}
+async function measure(width, hash) {
+  const frame = document.createElement("iframe");
+  frame.style.cssText = `width:${width}px;height:1080px;border:0`;
+  frame.src = "index.html#" + hash;
+  document.body.append(frame);
+  await new Promise(r => frame.addEventListener("load", r));
+  const doc = frame.contentDocument, win = frame.contentWindow, view = doc.getElementById("view");
+  frame.focus(); win.focus();
+  for (let i = 0; i < 100 && (!view.childElementCount || /^Henter/.test(view.innerText) || (hash && doc.activeElement !== view)); i++) await wait(50);
+  const style = node => node && win.getComputedStyle(node);
+  const list = style(view.querySelector(".list")), focus = view.matches(":focus-visible") ? style(view) : null;
+  const out = { width, hash, sideways: doc.documentElement.scrollWidth - doc.documentElement.clientWidth, view: view.offsetWidth, longest: longestLine(doc),
+    columns: list && list.display === "grid" ? list.gridTemplateColumns.split(" ").length : 1,
+    focus: focus && { outline: focus.outlineColor, shadow: focus.boxShadow },
+    gaps: [...view.querySelectorAll("a:not(.tag) + .tag")].filter(t => t.previousSibling === t.previousElementSibling).map(t => style(t).marginLeft) };
+  const control = view.querySelector("a[href]:not(details a)");   // a link inside a closed box cannot take focus
+  if (control) { control.focus(); if (control.matches(":focus-visible")) out.control = { style: style(control).outlineStyle, width: style(control).outlineWidth, colour: style(control).outlineColor }; }
+  frame.remove();
+  return out;
+}
+(async () => {
+  const all = [];
+  for (const hash of VIEWS) for (const width of WIDTHS) all.push(await measure(width, hash));
+  document.getElementById("measured").textContent = JSON.stringify(all);
+})().catch(error => { document.getElementById("measured").textContent = JSON.stringify({ error: String(error.stack || error) }); });
+</script>
