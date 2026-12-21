@@ -240,7 +240,7 @@ def comment_record(section: str, comment: str, rundskriv: str = RUNDSKRIV) -> di
     """One block of a directorate's page 'med kommentarer', as the connector helsedirektoratet writes it."""
     document, anchor = section.split(":")[1], section.split(":")[2]
     page = f"https://www.helsedirektoratet.no/rundskriv/{rundskriv}/kapittel-1"
-    return {"id": f"helsedirektoratet:{rundskriv}:{document}:{anchor}", "rundskriv": rundskriv, "rundskriv_title": "Prøveloven med kommentarer", "chapter_page": "kapittel-1", "page_url": page,
+    return {"id": f"helsedirektoratet:{rundskriv}:{document}:{anchor}", "rundskriv": rundskriv, "rundskriv_title": "Prøveloven med kommentarer", "chapter_heading": "1. Formål", "chapter_page": "kapittel-1", "page_url": page,
             "section_url": f"{page}#{anchor}", "document_id": f"law:{document}", "section_id": section, "lovdata_url": f"NL/lov/{document}/§1",
             "heading": "§ 1. Formål", "comment": comment, "comment_characters": len(comment), "last_changed": "2025-05-28",
             "provenance": {"page_url": page, "page_sha256": "0" * 64, "retrieved_at": "2026-12-21T11:52:01Z"}}
@@ -1665,7 +1665,7 @@ def test_a_block_without_a_comment_and_a_section_not_in_the_graph_are_left_out(t
 
 def test_the_rundskrivs_title_is_kept_and_a_record_without_one_has_none(tmp_path: Path):
     build = make_build(tmp_path)
-    assert [r["rundskriv_title"] for r in build.rows("rundskriv_comment")] == ["Prøveloven med kommentarer"]
+    assert [(r["rundskriv_title"], r["chapter_heading"]) for r in build.rows("rundskriv_comment")] == [("Prøveloven med kommentarer", "1. Formål")]
     path = tmp_path / "untitled.jsonl"
     record = {k: v for k, v in COMMENTS[0].items() if k != "rundskriv_title"}
     path.write_text(json.dumps(record) + "\n", "utf-8")

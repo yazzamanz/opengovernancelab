@@ -175,7 +175,7 @@ function commentsBlock(body) {
     el("p", { class: "soft" }, "Teksten under er direktoratets egen tolkning av paragrafen, med direktoratets egne ord, uendret og uforkortet. ",
       "Den er ikke lovens tekst og ikke dette prosjektets syn. ", commentLicence(body)),
     rows.map(c => el("article", { class: "comment" },
-      el("p", {}, "Fra rundskrivet ", el("a", { href: c.page_url, rel: "noopener" }, c.rundskriv_title || c.rundskriv), " · ",
+      el("p", {}, "Fra rundskrivet ", el("a", { href: c.page_url, rel: "noopener" }, c.rundskriv_title || c.rundskriv), c.chapter_heading ? ", " + c.chapter_heading : null, " · ",
         c.last_changed ? "Siste faglige endring " + day(c.last_changed) : "Siste faglige endring er ikke oppgitt", " · ",
         el("a", { href: c.section_url, rel: "noopener" }, "Les kommentaren hos " + c.issuer)),
       c.comment.length > LONG_COMMENT
