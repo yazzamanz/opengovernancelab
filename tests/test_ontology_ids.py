@@ -183,6 +183,8 @@ def test_resolves_a_section_link_to_the_stated_eli():
         "section_raw": "25-1",
         "sections": ["25-1"],
         "section_range": [],
+        "places": [{"section": "25-1"}],
+        "unread": [],
         "candidates": [],
         "granularity": "section",
         "status": "resolved",
@@ -438,6 +440,99 @@ def test_after_one_section_sign_only_the_first_number_is_read():
     assert resolve_legal_ref("pbl. § 12-1 og 12-3")["sections"] == ["12-1"]
 
 
+# --------------------------- lists with a tail, chapters, regulations by name, and what is not read (issue #319)
+
+
+@pytest.mark.parametrize("ref, places, unread", [
+    ("kommuneloven §§ 19-1 andre ledd og 19-4", [{"section": "19-1", "ledd": [2]}, {"section": "19-4"}], []),
+    ("kommuneloven §§ 5-1 første og andre ledd, 5-2 bokstav a og § 5-3",
+     [{"section": "5-1", "ledd": [1, 2]}, {"section": "5-2", "letter": "a"}, {"section": "5-3"}], []),
+    ("kommuneloven § 5-1 første til tredje ledd", [{"section": "5-1", "ledd": [1, 2, 3]}], []),
+    ("pbl. § 12-1 og § 12-3", [{"section": "12-1"}, {"section": "12-3"}], []),
+    ("pbl. § 12-1 tredje ledd og kapittel 19", [{"section": "12-1", "ledd": [3]}, {"chapter": "19"}], []),
+    ("Kommuneloven kapittel 20", [{"chapter": "20"}], []),
+    ("kommuneloven kapitlene 17 til 19 og 24", [{"chapter": n} for n in ("17", "18", "19", "24")], []),
+    ("pbl. kap. 12 A", [{"chapter": "12A"}], []),
+    ("fvl. kapittel VI", [{"chapter": "VI"}], []),
+    ("LOV-2018-06-22-83 kapittel 5 og § 7-1", [{"chapter": "5"}, {"section": "7-1"}], []),
+    # What is not read is said, word for word.
+    ("pbl. § 12-1 og 12-3", [{"section": "12-1"}], ["12-3"]),
+    ("lov 24. juni 2011 nr. 30 § 4 og 5", [{"section": "4"}], ["5"]),
+    ("pbl. §§ 12-1 nr. 2 og 12-3", [{"section": "12-1"}], ["nr. 2 og 12-3"]),
+    ("fvl. § 28 siste ledd", [{"section": "28"}], ["siste ledd"]),
+    ("straffeloven § 216 i", [{"section": "216"}], ["i"]),
+    ("kommuneloven § 5-2 bokstav a og b", [{"section": "5-2", "letter": "a"}], ["b"]),
+    ("pbl. kapitlene 12A til 14", [{"chapter": "12A"}, {"chapter": "14"}], ["12A til 14"]),   # what lies between is not known
+    ("kommuneloven kapittel 5 i del 2", [{"chapter": "5"}], ["i del 2"]),
+    ("barnehageloven § 8 og matloven § 7", [{"section": "8"}], ["matloven § 7"]),
+])
+def test_every_place_is_read_or_given_as_unread(ref, places, unread):
+    got = resolve_legal_ref(ref)
+    assert (got["status"], got["places"], got["unread"]) == ("resolved", places, unread)
+    assert got["sections"] == [p["section"] for p in places if "section" in p]
+
+
+@pytest.mark.parametrize("ref, lov_id, place", [
+    ("integreringsforskriften § 3", "2020-12-15-2912", {"section": "3"}),
+    ("Forskrift til integreringsloven § 3", "2020-12-15-2912", {"section": "3"}),           # not integreringsloven § 3
+    ("Forurensningsforskriften § 11-3 bokstav k", "2004-06-01-931", {"section": "11-3", "letter": "k"}),
+    ("Bestemmelser om økonomistyring i staten pkt. 6.3.6", "2003-12-12-1939", {"point": "6.3.6"}),
+])
+def test_a_regulation_is_read_by_its_title(ref, lov_id, place):
+    got = resolve_legal_ref(ref)
+    assert (got["kind"], got["lov_id"], got["law_graph_id"]) == ("forskrift", lov_id, f"forskrift:{lov_id}")
+    assert (got["form"], got["status"], got["places"], got["unread"], got["in_current_laws"]) == ("name", "resolved", [place], [], None)
+
+
+def test_a_law_comes_before_a_regulation_that_carries_its_name_in_brackets():
+    regulations = [("2002-02-02-2", ({"prøveloven"}, set()))]
+    from ogl_ontology.ids.citation import law_names
+    names = law_names({"2001-01-01-1": {"title": "Lov om prøver (prøveloven)", "short_title": None}})
+    assert resolve_legal_ref("prøveloven § 1", {}, names, regulations)["kind"] == "lov"
+    assert resolve_legal_ref("prøveloven § 1", {}, [], regulations)["kind"] == "forskrift"
+
+
+def read(text):
+    got = ids.resolve_legal_refs(text)
+    return [(r["lov_id"], r["places"]) for r in got["refs"]], got["unread"]
+
+
+def test_a_text_gives_every_document_it_names_and_the_words_left():
+    assert read("Integreringsloven §§ 8 og 14 med integreringsforskriften § 3") == (
+        [("2020-11-06-127", [{"section": "8"}, {"section": "14"}]), ("2020-12-15-2912", [{"section": "3"}])], [])
+    assert read("Rundskriv R-35, kravet om enkeltvedtak etter sosialtjenesteloven § 17") == (
+        [("2009-12-18-131", [{"section": "17"}])], ["Rundskriv R-35, kravet om enkeltvedtak"])
+    assert read("lov 17. juni 2005 nr. 64 om barnehager (barnehageloven) § 10 og LOV-2003-12-19-124 § 7") == (
+        [("2005-06-17-64", [{"section": "10"}]), ("2003-12-19-124", [{"section": "7"}])], [])
+    assert read("Kommuneloven, reglene om særskilt klagenemnd") == ([], ["Kommuneloven, reglene om særskilt klagenemnd"])
+    assert read("https://lovdata.no/dokument/NL/lov/2008-06-27-71/§11-10") == ([("2008-06-27-71", [{"section": "11-10"}])], [])
+
+
+@pytest.mark.parametrize("text", [
+    "sosialtjenesteloven og forskriften § 3",                          # which regulation is not said
+    "forskrift til opplæringslova og privatskolelova § 3",             # the regulation's § 3, not privatskolelova's
+    "endringer i prøveforskriften og kommuneloven § 5-1",
+    "arbeidsmiljø- og ferieloven § 5",
+    "Kommuneloven 1992 § 3",                                           # the current act is of 2018
+    "Kommuneloven, reglene i forskriften kapittel 3",
+    "kommuneloven kapittel 4.2",
+])
+def test_a_place_whose_document_is_not_plain_is_unread_and_never_given_to_a_law_nearby(text):
+    assert read(text) == ([], [text])
+
+
+def test_a_year_after_a_shared_name_says_which_law():
+    assert read("forvaltningsloven 1967 § 28") == ([("1967-02-10", [{"section": "28"}])], [])
+
+
+def test_the_pinned_regulations_are_the_pack_the_note_names():
+    from importlib import resources
+    pinned = json.loads(resources.files("public_services").joinpath("reference/no_current_regulations.json").read_text("utf-8"))
+    assert pinned["source"].endswith("/gjeldende-sentrale-forskrifter.tar.bz2") and pinned["licence"] == "NLOD-2.0"
+    assert pinned["pack_sha256"].startswith("5d554d7c") and pinned["regulation_count"] == len(pinned["names"]) == 5307
+    assert all(title for title, _ in pinned["names"].values())
+
+
 def test_the_pinned_titles_come_from_the_same_pack_as_the_ids():
     from importlib import resources
     pinned = json.loads(resources.files("public_services").joinpath("reference/no_current_laws.json").read_text("utf-8"))
@@ -463,3 +558,23 @@ def test_the_reference_builder_keeps_the_title_and_short_title_from_each_header(
     built = builder.build(pack, "2026-12-19T02:31:00Z")
     assert built["laws"] == {"2005-06-17-64": "https://lovdata.no/eli/lov/2005/06/17/64"}
     assert built["names"] == {"2005-06-17-64": {"title": "Lov om barnehager (barnehageloven) & mer", "short_title": "Barnehageloven – bhl"}}
+
+
+def test_the_regulation_builder_reads_a_title_far_into_a_long_header(tmp_path):
+    import importlib.util
+    import io
+    script = Path(__file__).resolve().parents[1] / "core/connectors/public_services/lab/build_law_reference.py"
+    spec = importlib.util.spec_from_file_location("build_law_reference", script)
+    builder = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(builder)
+    body = ('<header><dd class="dokid">SF/forskrift/2004-06-01-931</dd>' + "<li>§ 1</li>" * 2000
+            + '<dd class="title">Forskrift om prøver</dd></header><dd class="titleShort">not the header</dd>').encode()
+    pack = tmp_path / "pack.tar.bz2"
+    with tarfile.open(pack, "w:bz2") as archive:
+        member = tarfile.TarInfo("sf/sf-20040601-0931.xml")
+        member.size = len(body)
+        archive.addfile(member, io.BytesIO(body))
+    record = builder.build_regulations(pack, "2026-12-19T02:31:00Z")
+    assert record["names"] == {"2004-06-01-931": ["Forskrift om prøver", None]}
+    builder.write_regulations(record, tmp_path / "out.json")
+    assert json.loads((tmp_path / "out.json").read_text("utf-8")) == record

@@ -15,7 +15,8 @@ One place that builds and normalises the ids in section 2 of the contract, impor
 | `canonical_eli(lov_id, kind="lov")` | `https://lovdata.no/eli/lov/2011/06/24/30` | Checked against the 752 ELIs Lovdata states in the current-laws pack. Not checked for `forskrift`: no regulation pack is on main. |
 | `lov_id_from_any(ref)`, `lov_id_from_eli(eli)` | `2011-06-24-30` | Reads Lovdata URLs, ELIs, `LOV-…`/`FOR-…` document ids, `law:`/`forskrift:` node ids and written citations. |
 | `law_graph_id(lov_id, kind="lov")` | `law:2011-06-24-30`, `forskrift:2011-12-16-1256`, `law:1814-05-17-0` | A law Lovdata writes without a number gets `-0`, because that is the node id the law graph emits. Checked against every law in the pack. `law:` is what main emits. `forskrift:` is what PR #26 emits; the contract on main still says `law:` for both until that PR merges. |
-| `resolve_legal_ref(ref)` | `{eli, lov_id, section_number, granularity, status, …}` | Reads the reference only. It does not look the section up in the law graph. |
+| `resolve_legal_ref(ref)` | `{eli, lov_id, section_number, granularity, status, …}` | Reads the reference only. It does not look the section up in the law graph. `places` has the sections, chapters and points, `unread` the words it could not read. |
+| `resolve_legal_refs(text)` | `{refs, unread}` | Every document a text names with a place, such as the legal basis in a report, and the words left. |
 | `service_id(uri, identifier, source=…, host_sources=…)` | `service:altinn:ssb-vedtak` | Same result as the public-service connector; a test holds the two together. |
 | `region_id(klass, code, valid_from)` | `region:131:0301@2026-01-01` | Proposed in issue #5. Written on kommune profiles (`groups/`). |
 | `budget_id(year, kapittel, post)` | `budget:state:2025:0571:60` | Proposed here. No emitter. |

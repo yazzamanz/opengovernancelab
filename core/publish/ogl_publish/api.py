@@ -54,7 +54,8 @@ CITE_READS = ("A citation is read as a document's name, the sign § and a sectio
               "brackets at its end, that name in brackets, its short title or the abbreviation after the dash in it, or its id with LOV- or FOR- before the date and "
               "number. A name read from the title or a bracket is used only when no document has it as its short title or id. Capital letters, a full stop at the end and a genitive s are not told apart; nothing else is guessed, and a name that is "
               "no document's in the build gives no answer. After §§ the citation may list numbers with commas and \"og\" and give a range with \"til\" "
-              "or a dash; a range is every section from one end to the other in the document's order. After a single § only the first number is read. "
+              "or a dash; a range is every section from one end to the other in the document's order. After a single § a further number is read only when it has its own §. "
+              "Words the reading stops at, such as a chapter or a second law, are given in unread. "
               "A section that stands for a run of sections is not found by one number in the run.")
 
 
@@ -268,7 +269,7 @@ def cite(request: Request) -> Answer:
     query = request.get("q") or ""
     read = read_citation(query)
     if read is None:
-        return Answer({"name": None, "number": None, "numbers": [], "range": [], "documents": [], "sections": []}, ("document", "section"),
+        return Answer({"name": None, "number": None, "numbers": [], "range": [], "unread": [], "documents": [], "sections": []}, ("document", "section"),
                       caveats=(CITE_READS, CURRENT_LAW_ONLY))
     name, numbers = read["name"], read["numbers"]
     documents = [(d, citation_names(d["kind"], d["lov_id"], d["title"], d["short_title"]))
@@ -286,7 +287,7 @@ def cite(request: Request) -> Answer:
         sections += [{**r, "document_title": document["title"], "document_short_title": document["short_title"],
                       "document_in_force_state": document["in_force_state"], "document_in_force_next": document["in_force_next"]}
                      for r in rows if r["id"] in ids]
-    data = {"name": name, "number": numbers[0], "numbers": numbers, "range": read["range"],
+    data = {"name": name, "number": numbers[0], "numbers": numbers, "range": read["range"], "unread": read["unread"],
             "documents": [{k: d[k] for k in ("id", "kind", "title", "short_title", "in_force_state", "in_force_next")} for d in matched], "sections": sections}
     return Answer(data, ("document", "section"), caveats=(*((SHARED_NUMBER,) if shared else ()), CITE_READS, CURRENT_LAW_ONLY))
 
@@ -1526,7 +1527,8 @@ NORWEGIAN: dict[str, str] = {
                  "slutt, navnet i parentesen, korttittelen eller forkortelsen etter tankestreken i den, eller id-en med LOV- eller FOR- foran dato og nummer. "
                  "Et navn fra tittelen eller en parentes brukes bare når ingen dokumenter har det som korttittel eller id. Store og små bokstaver, punktum til slutt og en genitivs-s skilles ikke; ellers gjettes det ikke, og et navn som ikke er et "
                  "dokuments i bygget, gir ikke noe svar. Etter §§ kan henvisningen liste numre med komma og «og» og gi et spenn med «til» eller tankestrek; "
-                 "et spenn er alle paragrafer fra den ene enden til den andre i dokumentets rekkefølge. Etter én § leses bare det første nummeret. "
+                 "et spenn er alle paragrafer fra den ene enden til den andre i dokumentets rekkefølge. Etter én § leses et nummer til bare når det har sin egen §. "
+                 "Ord som lesingen stopper ved, som et kapittel eller en lov til, står i unread. "
                  "En paragraf som står for en rekke paragrafer, finnes ikke på ett nummer i rekken."),
 }
 
