@@ -368,9 +368,11 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
             feeds.append(f"feed/{name}")
     (out / "_headers").write_text(HEADERS, "utf-8")
     if site is not None:
+        from .portal import page
         for path in sorted(site.iterdir()):
             if path.is_file():
                 shutil.copy2(path, out / path.name)
+        (out / "index.html").write_text(page(site), "utf-8")  # joined from site/src when the parts are there (issue #179)
     db.close()
     return {"build": manifest["build_id"], "folder": str(out), "files": writer.files, "bytes": writer.bytes, "documents": len(documents),
             "sections": len(catalogue), "feeds": feeds, "words": len(postings), "words_too_common": len(too_common), "word_files": sum(1 for v in word_files.values() if v),

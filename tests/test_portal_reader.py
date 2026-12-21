@@ -19,6 +19,7 @@ import pytest
 from ogl_publish.api import Api
 from ogl_publish.export import export
 from ogl_publish.store import load
+from ogl_publish.portal import page as portal_page
 
 from test_publish import FORM, LAW, R1, REG, S1, S2, make_build, small_graph
 
@@ -251,7 +252,7 @@ def test_the_page_keeps_to_the_rules_for_a_public_norwegian_site():
     """What can be checked from the source: language, landmarks, a way past the menu, no code or fonts from other sites."""
     import re
 
-    page = (ROOT / "site" / "portal" / "index.html").read_text("utf-8")
+    page = portal_page(ROOT / "site" / "portal")
     assert '<html lang="nb">' in page and "<title>Lovgraf Norge" in page and '<meta name="viewport"' in page
     assert page.index('class="skip" href="#view"') < page.index("<header") < page.index("<nav") < page.index("<main") < page.index("<footer")
     assert 'aria-label="Hovedmeny"' in page and 'role="search"' in page and '<label for="q">' in page and 'aria-describedby="q-hint"' in page
@@ -268,7 +269,7 @@ def test_the_page_keeps_to_the_rules_for_a_public_norwegian_site():
 def test_the_explorer_shows_a_section_among_its_relations_with_no_example_figures():
     """What can be read from the source of the view: every node is a link, the same content stands as lists, and the
     count of what a change touches says what it is and what it leaves out."""
-    page = (ROOT / "site" / "portal" / "index.html").read_text("utf-8")
+    page = portal_page(ROOT / "site" / "portal")
     assert "Betaversjon. Lovgraf Norge er et privat initiativ og et åpent kildekodeprosjekt, ikke en tjeneste fra en offentlig myndighet." in page
     assert '<span class="beta">Beta</span>' in page and "Dette er en betaversjon. " in page
     # the owner asked on 20 Dec 2026 to be named as the private person behind it, and to thank Aker ASA
@@ -295,7 +296,7 @@ def test_a_brief_document_answer_has_the_same_counts_as_the_whole_one(both):
 
 
 def test_documents_and_eu_acts_have_the_picture_too_and_the_change_list_says_what_is_not_read():
-    page = (ROOT / "site" / "portal" / "index.html").read_text("utf-8")
+    page = portal_page(ROOT / "site" / "portal")
     assert "Dokumentet og det det henger sammen med" in page and "Rettsakten og dokumentene som lenker til den" in page
     assert 'id: "liste-paragraf"' in page and 'id: "liste-eu"' in page and 'id: "liste-alle"' in page   # where "+ N til" in a picture leads
     assert "For forskrifter står det ikke: notene under forskrifter er ikke lest." in page
@@ -312,7 +313,7 @@ def test_a_note_is_in_a_document_file_once_and_the_reader_puts_it_back_on_every_
 def test_the_lab_and_the_page_for_a_kommune_say_what_they_are_and_work_nothing_out_for_the_reader():
     """What can be read from the source: both views are routed, the lab's percent is the reader's own, and a lower
     figure is not called a saving. The drafts are marked, and a card says when a part of it is out."""
-    page = (ROOT / "site" / "portal" / "index.html").read_text("utf-8")
+    page = portal_page(ROOT / "site" / "portal")
     assert 'name === "lab" ? (args.length ? labView(args.join("/")) : labHome())' in page and 'name === "kommune" ? kommuneView(args[0])' in page
     assert 'link("lab/" + enc(s.id), "Prøv en endring i lovlaben")' in page                       # the way in from a section's page
     assert "Laben regner ikke ut hva en lovendring vil bety, og den foreslår ingen endring." in page
@@ -332,7 +333,7 @@ def test_a_view_can_be_taken_along_as_a_note_and_as_a_brief_for_the_readers_own_
     out; the brief puts rules for the assistant first; nothing is sent anywhere and no assistant's site is linked."""
     import re
 
-    page = (ROOT / "site" / "portal" / "index.html").read_text("utf-8")
+    page = portal_page(ROOT / "site" / "portal")
     assert 'if (name && name !== "search" && name !== "assistant" && name !== "bidra") takeAway(name);' in page and 'name === "assistant" ? assistantView()' in page
     assert '"Kopier som notat"' in page and '"Til KI-assistenten din"' in page and '"Kopier utdrag og oppgave"' in page
     assert 'node.matches(".tag") ? " [" + inner.trim() + "] "' in page                    # "Ikke validert" goes along, in brackets
@@ -363,7 +364,7 @@ def test_the_role_is_a_lens_over_the_same_pages_and_hides_nothing():
     shown, the choice is kept in the reader's own browser, and no banner claims what is not so."""
     import re
 
-    page = (ROOT / "site" / "portal" / "index.html").read_text("utf-8")
+    page = portal_page(ROOT / "site" / "portal")
     assert '<label class="lens" for="vis-som">Vis som <select id="vis-som"></select></label>' in page
     for name in ("Kommuneleder", "Utreder", "Høringsinstans", "Stortingsrådgiver", "Næringsrådgiver", "Kommunejurist", "Skjemaeier"):
         assert f'name: "{name}"' in page
@@ -381,7 +382,7 @@ def test_the_role_is_a_lens_over_the_same_pages_and_hides_nothing():
 def test_a_service_types_page_gives_the_laws_own_text_and_the_regulations_under_it():
     """What can be read from the source (the owner, 21 Dec 2026: the text describing the service and its rules was not to
     be found): the page of a service type quotes each section it is read from and lists what is issued under it."""
-    page = (ROOT / "site" / "portal" / "index.html").read_text("utf-8")
+    page = portal_page(ROOT / "site" / "portal")
     assert '"Lovteksten i paragrafene tjenesten er lest ut av"' in page and 'el("div", { class: "text" }, r.section.text)' in page
     assert "Prosjektet har ikke skrevet om eller oppsummert noe." in page                      # the law's words, not the project's
     # QA on PR 173: the heading claims no more than the page holds, and only a basis stated in a regulation's header is listed as one
@@ -395,7 +396,7 @@ def test_a_service_types_page_gives_the_laws_own_text_and_the_regulations_under_
 def test_a_basis_read_from_running_text_is_never_shown_or_counted_as_issued_under():
     """Issue #174: the words "hjemmel i" in running text are often a mention of a provision, not the provision's own basis.
     Only a basis a regulation's header names is "gitt med hjemmel her"; the other kind is shown under its own name."""
-    page = (ROOT / "site" / "portal" / "index.html").read_text("utf-8")
+    page = portal_page(ROOT / "site" / "portal")
     assert 'const HEADER_BASIS = "metadata basedOn";' in page
     assert 'const issuedUnder = r => r.type === "HJEMLER" && r.evidence === HEADER_BASIS;' in page
     assert 'const basisInText = r => r.type === "HJEMLER" && r.evidence !== HEADER_BASIS;' in page
