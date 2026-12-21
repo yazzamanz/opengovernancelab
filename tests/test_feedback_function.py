@@ -145,3 +145,24 @@ def test_a_field_that_is_not_text_is_refused_and_nothing_is_thrown(tmp_path, fie
     """QA on PR 132: {"kind": {"toString": "x"}} made the function throw, and the host answered with its own error."""
     (got,) = run(tmp_path, [{"report": {**GOOD, field: value}}])
     assert got["status"] == 400 and "kunne ikke leses" in got["body"]["error"] and got["sent"] == []
+
+
+def test_a_push_to_the_production_branch_is_never_skipped_by_the_build_rule(tmp_path):
+    """The rule in netlify.toml, run as the shell runs it: production always builds (exit 1); a deploy preview with no
+    change to what the portal is made from is skipped (exit 0). The skipped production build of PR 167 is the reason."""
+    import re
+    import subprocess
+
+    rule = re.search(r'^\s*ignore = "(.*)"\s*$', (ROOT / "netlify.toml").read_text("utf-8"), re.M).group(1).replace('\\"', '"')
+    repo = tmp_path / "r"
+    repo.mkdir()
+    git = lambda *a: subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid", *a], cwd=repo, check=True, capture_output=True)
+    git("init", "-q")
+    (repo / "README.md").write_text("a", "utf-8")
+    git("add", "."); git("commit", "-qm", "one")
+    head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=repo, capture_output=True, text=True).stdout.strip()
+    def run_rule(**env):
+        return subprocess.run(["bash", "-c", rule], cwd=repo, env={"PATH": os.environ["PATH"], "CACHED_COMMIT_REF": head, "COMMIT_REF": head, **env}).returncode
+    assert run_rule(CONTEXT="production") == 1                       # same tree as the last build, and still built
+    assert run_rule(CONTEXT="deploy-preview") == 0                   # nothing the portal is made from changed
+    assert run_rule(CONTEXT="deploy-preview", INCOMING_HOOK_TITLE="nightly") == 1
