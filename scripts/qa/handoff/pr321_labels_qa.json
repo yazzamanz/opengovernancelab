@@ -1,0 +1,486 @@
+{
+ "generated_by": "QA second reader (Claude Code, claude-opus-5-5), holdout only, read blind to labels.json and rule hits",
+ "review_status": "unreviewed",
+ "labels": {
+  "section:2008-06-27-71:kapittel-2-kapittel-4-kapittel-3-paragraf-6": {
+   "passive_duty": "yes",
+   "kommune_duty_in_other_form": false,
+   "bearer": "kommune (planmyndighet)",
+   "note": "pbl 12-6: hensynssoner 'skal legges til grunn' / 'skal alltid videreføres' in reguleringsplan; the kommune is plan authority (pbl 3-3), though private proposers draft too"
+  },
+  "section:2023-06-09-30:kapittel-4-kapittel-6-paragraf-2": {
+   "passive_duty": "yes",
+   "kommune_duty_in_other_form": false,
+   "bearer": "kommune",
+   "note": "oppl. 15-2: 'skal det haldast rådgivande røysting' on change of hovudmål; the kommune holds it (it decides hovudmål); also 'Kommunen gir forskrift', 'Skolen skal bruke'"
+  },
+  "section:2005-06-10-44:kapittel-4-paragraf-6": {
+   "passive_duty": "no",
+   "kommune_duty_in_other_form": false,
+   "bearer": "insurer / pension scheme",
+   "note": "fvl 4-6: premium calculation in fellesordninger; duties on the insurer, kommune only as customer"
+  },
+  "section:2018-06-22-83:kapittel-2-kapittel-3-paragraf-12": {
+   "passive_duty": "yes",
+   "kommune_duty_in_other_form": false,
+   "bearer": "kommunestyret/fylkestinget",
+   "note": "kl 7-11: 'Settemedlemmet skal velges fra den samme gruppen' binds the electing kommunestyre/organ"
+  },
+  "section:2018-06-22-83:kapittel-2-kapittel-3-paragraf-7": {
+   "passive_duty": "yes",
+   "kommune_duty_in_other_form": false,
+   "bearer": "kommune organ (electing body)",
+   "note": "kl 7-6: 'Hver liste skal tildeles varamedlemmer', 'skal reglene i tredje ledd følges' bind the electing kommune organ"
+  },
+  "section:2018-06-22-83:kapittel-7-kapittel-3-paragraf-9": {
+   "passive_duty": "no",
+   "kommune_duty_in_other_form": false,
+   "bearer": "revisor",
+   "note": "kl 24-9: risk assessment 'skal legges fram for kontrollutvalget' by the revisor; revisor may be an external firm, not a kommune body"
+  },
+  "section:2018-06-22-83:kapittel-9-kapittel-1-paragraf-3": {
+   "passive_duty": "yes",
+   "kommune_duty_in_other_form": false,
+   "bearer": "kommunedirektøren",
+   "note": "kl 31-3: 'I årsberetningen skal det redegjøres for tiltak' - the årsberetning is the kommunedirektør's (kl 14-7)"
+  },
+  "section:2008-06-27-71:kapittel-4-kapittel-6-paragraf-4": {
+   "passive_duty": "yes",
+   "kommune_duty_in_other_form": false,
+   "bearer": "kommune (plan- og bygningsmyndighet)",
+   "note": "pbl 25-4: 'Tilsynet skal begrenses til ...' binds the kommune when it uses its tilsyn power"
+  },
+  "section:2018-06-22-83:kapittel-2-kapittel-5-paragraf-1": {
+   "passive_duty": "yes",
+   "kommune_duty_in_other_form": false,
+   "bearer": "kommune",
+   "note": "kl 9-1: 'Kommunale ... foretak skal registreres i foretaksregisteret' - the foretak is part of the kommune; also kommunestyret 'skal selv treffe vedtak'"
+  },
+  "section:2023-06-09-30:kapittel-4-kapittel-3-paragraf-9": {
+   "passive_duty": "no",
+   "kommune_duty_in_other_form": false,
+   "bearer": "court",
+   "note": "oppl. 12-9: 'skal det leggjast vekt på' in judging criminal liability is for the court; the kommune is only liable to fine"
+  },
+  "section:2018-06-22-83:kapittel-8-kapittel-1-paragraf-1": {
+   "passive_duty": "yes",
+   "kommune_duty_in_other_form": false,
+   "bearer": "kommune organ",
+   "note": "kl 27-1: 'Hvis organet opprettholder vedtaket, skal saken sendes til departementet' - duty on the kommune organ"
+  },
+  "section:2008-06-27-71:kapittel-2-kapittel-4-kapittel-3-paragraf-8": {
+   "passive_duty": "yes",
+   "kommune_duty_in_other_form": false,
+   "bearer": "kommune (planmyndighet) / forslagsstiller",
+   "note": "pbl 12-8: 'skal berørte offentlige organer ... varsles', 'Det skal skrives referat fra møtet' - kommune as plan authority (and proposer where private)"
+  },
+  "section:2018-06-22-83:kapittel-5-kapittel-1-paragraf-5": {
+   "passive_duty": "yes",
+   "kommune_duty_in_other_form": false,
+   "bearer": "kommunestyret/fylkestinget",
+   "note": "kl 14-5: 'Saken skal behandles av kommunestyret eller fylkestinget senest 30. juni'"
+  },
+  "section:2023-06-09-30:kapittel-4-kapittel-1-paragraf-2": {
+   "passive_duty": "yes",
+   "kommune_duty_in_other_form": false,
+   "bearer": "kommune (skole)",
+   "note": "oppl. 10-2: 'Elevane skal bli høyrde, og det skal leggjast vekt på meiningane deira' - on the school, the kommune's (oppl. 28-1)"
+  },
+  "section:2018-06-22-83:kapittel-5-kapittel-1-paragraf-9": {
+   "passive_duty": "yes",
+   "kommune_duty_in_other_form": false,
+   "bearer": "kommune",
+   "note": "kl 14-9: 'Utgifter til drift skal føres i ...', 'skal settes av til driftsfond' - kommune's budgeting and accounts"
+  },
+  "section:2018-06-22-83:kapittel-2-kapittel-1-paragraf-10": {
+   "passive_duty": "no",
+   "kommune_duty_in_other_form": true,
+   "bearer": "none (power)",
+   "note": "kl 5-10: passives sit inside 'Det kan fastsettes'; but 'Slike styrer skal ha minst tre medlemmer' binds the kommune when it sets up a board"
+  },
+  "section:2025-06-20-40:kapittel-17-paragraf-3": {
+   "passive_duty": "no",
+   "kommune_duty_in_other_form": true,
+   "bearer": "state bodies / doctors",
+   "note": "barnelova 17-3 (amendments): passives bind NAV, courts, doctors; other form: 'Barnevernstjenesten skal ... gi Arbeids- og velferdsetaten de opplysninger'"
+  },
+  "section:2023-06-09-30:kapittel-4-kapittel-3-paragraf-8": {
+   "passive_duty": "no",
+   "kommune_duty_in_other_form": false,
+   "bearer": "statsforvaltaren",
+   "note": "oppl. 12-8: 'Avgjerda om tvangsmulkt skal behandlast etter ... forvaltningsloven' - by statsforvaltaren; kommune is the one fined"
+  },
+  "section:2018-06-22-83:kapittel-2-kapittel-5-paragraf-10": {
+   "passive_duty": "yes",
+   "kommune_duty_in_other_form": false,
+   "bearer": "kommune and counterparty",
+   "note": "kl 9-10: 'skal ytelsene tilbakeføres' when an unapproved contract is void - restitution duty on both parties, the kommune among them"
+  },
+  "section:2018-06-22-83:kapittel-2-kapittel-6-paragraf-7": {
+   "passive_duty": "yes",
+   "kommune_duty_in_other_form": false,
+   "bearer": "kommunestyret/fylkestinget",
+   "note": "kl 10-7: 'Forslaget skal behandles i neste møte'"
+  },
+  "section:2008-06-27-71:kapittel-3-kapittel-5-paragraf-2": {
+   "passive_duty": "yes",
+   "kommune_duty_in_other_form": false,
+   "bearer": "kommune",
+   "note": "pbl 19-2: 'skal det legges særlig vekt på ...' binds the kommune in dispensation decisions (inside its power)"
+  },
+  "section:2023-06-16-62:kapittel-14-paragraf-2": {
+   "passive_duty": "no",
+   "kommune_duty_in_other_form": false,
+   "bearer": "voters",
+   "note": "valgloven 14-2: 'det skal velges representanter' is descriptive; rules on how voters fill the ballot"
+  },
+  "section:2008-06-27-71:kapittel-5-kapittel-1-paragraf-8": {
+   "passive_duty": "yes",
+   "kommune_duty_in_other_form": false,
+   "bearer": "kommune (plan- og bygningsmyndighet)",
+   "note": "pbl 32-8: 'Den ansvarlige skal varsles særskilt ... og gis anledning til å uttale seg', 'Forhåndsvarsel skal gis skriftlig' - by the kommune that imposes the fee"
+  },
+  "section:2005-06-10-44:kapittel-4-paragraf-16": {
+   "passive_duty": "no",
+   "kommune_duty_in_other_form": false,
+   "bearer": "insurer",
+   "note": "fvl 4-15: 'skal differansen kreves dekket' - the insurer claims; the kommune (forsikringstaker) only pays"
+  },
+  "section:2005-06-10-44:kapittel-4-paragraf-7": {
+   "passive_duty": "no",
+   "kommune_duty_in_other_form": false,
+   "bearer": "insurer",
+   "note": "fvl 4-7: premium calculation rules for the insurer"
+  },
+  "section:2008-06-27-71:kapittel-2-kapittel-4-kapittel-3-paragraf-9": {
+   "passive_duty": "yes",
+   "kommune_duty_in_other_form": false,
+   "bearer": "kommune (planmyndighet)",
+   "note": "pbl 12-9: 'skal det utarbeides planprogram', 'skal sendes på høring og legges ut til offentlig ettersyn'"
+  },
+  "section:2018-06-22-83:kapittel-2-kapittel-6-paragraf-4": {
+   "passive_duty": "yes",
+   "kommune_duty_in_other_form": false,
+   "bearer": "kommunestyret/fylkestinget",
+   "note": "kl 10-4: 'skal rådet velges i det konstituerende møtet', 'skal nytt råd velges senest i det neste møtet'"
+  },
+  "section:2012-08-24-64:kapittel-2-paragraf-1": {
+   "passive_duty": "yes",
+   "kommune_duty_in_other_form": false,
+   "bearer": "kommune",
+   "note": "bustøttelova 14: 'Personar med langvarige økonomiske problem skal prioriterast' binds the kommune when granting tilskot (inside a power)"
+  },
+  "section:2018-06-22-83:kapittel-2-kapittel-7-paragraf-9": {
+   "passive_duty": "yes",
+   "kommune_duty_in_other_form": false,
+   "bearer": "kommunestyret/fylkestinget",
+   "note": "kl 11-9: 'skal det deretter stemmes over bare de to forslagene'"
+  },
+  "section:2008-06-27-71:kapittel-2-kapittel-1-kapittel-3-paragraf-4": {
+   "passive_duty": "yes",
+   "kommune_duty_in_other_form": false,
+   "bearer": "state/regional bodies, other kommuner, Sametinget",
+   "note": "pbl 5-4: 'Innsigelse skal fremmes så tidlig som mulig', 'skal begrunnes' - binds an objecting neighbour kommune among others (conditional on its power to object)"
+  },
+  "section:2021-06-18-97:kapittel-2-paragraf-2": {
+   "passive_duty": "yes",
+   "kommune_duty_in_other_form": false,
+   "bearer": "barnevernstjenesten",
+   "note": "bvl 2-2: 'Undersøkelsen skal gjennomføres snarest ... systematisk ... skånsomt'"
+  },
+  "section:2018-06-22-83:kapittel-2-kapittel-3-paragraf-8": {
+   "passive_duty": "yes",
+   "kommune_duty_in_other_form": false,
+   "bearer": "kommunestyret/fylkestinget",
+   "note": "kl 7-7: 'skal det nødvendige antallet kandidater ... settes inn', 'skal framgangsmåten ... følges'"
+  },
+  "section:2018-06-22-83:kapittel-3-kapittel-1-paragraf-1": {
+   "passive_duty": "yes",
+   "kommune_duty_in_other_form": false,
+   "bearer": "kommune",
+   "note": "kl 12-1: 'Forslagsstillerne skal informeres om vedtak som treffes'"
+  },
+  "section:2023-06-09-30:kapittel-3-kapittel-3-paragraf-2": {
+   "passive_duty": "yes",
+   "kommune_duty_in_other_form": false,
+   "bearer": "fylkeskommunen",
+   "note": "oppl. 7-2: 'Kontrakten skal godkjennast av fylkeskommunen'"
+  },
+  "section:2008-06-27-71:kapittel-2-kapittel-4-kapittel-3-paragraf-3": {
+   "passive_duty": "unclear",
+   "kommune_duty_in_other_form": false,
+   "bearer": "plan-maker (kommune or private)",
+   "note": "pbl 12-3: 'Reguleringsplan skal utarbeides av fagkyndige' - binds whoever draws the plan, the kommune for its own plans, private proposers otherwise"
+  },
+  "section:2023-06-09-30:kapittel-4-kapittel-2-paragraf-7": {
+   "passive_duty": "yes",
+   "kommune_duty_in_other_form": false,
+   "bearer": "kommune/fylkeskommune",
+   "note": "oppl. 11-7: 'Ei slik avgjerd skal vere grunngitt', 'tilbod ... skal utarbeidast i samråd', 'det skal leggjast stor vekt'"
+  },
+  "section:2018-06-22-83:kapittel-2-kapittel-6-paragraf-9": {
+   "passive_duty": "no",
+   "kommune_duty_in_other_form": false,
+   "bearer": "members of kommunestyret",
+   "note": "kl 10-9: 'kan det ikke fremmes forslag' bars members; 'avgjør selv hvordan forslaget skal behandles' is competence, not a passive duty"
+  },
+  "section:1992-06-26-86:kapittel-1-kapittel-2-kapittel-2-paragraf-2": {
+   "passive_duty": "yes",
+   "kommune_duty_in_other_form": false,
+   "bearer": "kommune (namsmyndighet)",
+   "note": "tvfbl 2-15: 'skal skyldneren varsles', 'må skyldneren varsles på nytt', 'underrettes skyldneren' - by the kommune"
+  },
+  "section:2011-06-24-29:kapittel-3-paragraf-1": {
+   "passive_duty": "no",
+   "kommune_duty_in_other_form": false,
+   "bearer": "businesses and property owners",
+   "note": "folkehelseloven 8: 'Virksomheter og eiendommer skal planlegges ...' binds businesses; 'skal det tas utgangspunkt i' is an assessment rule"
+  },
+  "section:2008-06-27-71:kapittel-2-kapittel-4-kapittel-3-paragraf-14": {
+   "passive_duty": "yes",
+   "kommune_duty_in_other_form": false,
+   "bearer": "kommune",
+   "note": "pbl 12-14: 'skal saken forelegges berørte myndigheter', 'skal ... gis anledning til å uttale seg'"
+  },
+  "section:2018-06-22-83:kapittel-7-kapittel-2-paragraf-3": {
+   "passive_duty": "yes",
+   "kommune_duty_in_other_form": false,
+   "bearer": "kommunestyret/fylkestinget, kontrollutvalget",
+   "note": "kl 23-3: 'Planen skal vedtas av kommunestyret og fylkestinget selv', 'skal baseres på en risiko- og vesentlighetsvurdering'"
+  },
+  "section:2018-06-22-83:kapittel-8-kapittel-2-paragraf-3": {
+   "passive_duty": "no",
+   "kommune_duty_in_other_form": false,
+   "bearer": "departementet",
+   "note": "kl 28-3: state control of ROBEK kommuner; only the ministry acts"
+  },
+  "section:2018-06-22-83:kapittel-2-kapittel-4-paragraf-3": {
+   "passive_duty": "yes",
+   "kommune_duty_in_other_form": false,
+   "bearer": "kommunestyret/fylkestinget",
+   "note": "kl 8-3: 'Det skal fastsettes ulike satser' in the kommunestyre's forskrift"
+  },
+  "section:2021-06-18-97:kapittel-16-paragraf-10": {
+   "passive_duty": "no",
+   "kommune_duty_in_other_form": true,
+   "bearer": "none (counting rule)",
+   "note": "bvl 15-10: the passive 'skal regnes som et tiltak' is a counting rule; other form: 'skal barnevernstjenesten holde jevnlig kontakt', 'være til stede'"
+  },
+  "section:2008-06-27-71:kapittel-2-kapittel-4-kapittel-2-paragraf-18": {
+   "passive_duty": "yes",
+   "kommune_duty_in_other_form": false,
+   "bearer": "kommune",
+   "note": "pbl 11-17: 'skal saken forelegges berørte myndigheter' before a delegated change"
+  },
+  "section:2018-06-22-83:kapittel-2-kapittel-5-paragraf-3": {
+   "passive_duty": "no",
+   "kommune_duty_in_other_form": true,
+   "bearer": "kommune (foretak)",
+   "note": "kl 9-3: only passive with skal is the list item 'annet som etter lov skal fastsettes'; other form: 'Foretaket skal ha vedtekter som minst skal angi'"
+  },
+  "section:2018-06-22-83:kapittel-8-kapittel-3-paragraf-4": {
+   "passive_duty": "no",
+   "kommune_duty_in_other_form": false,
+   "bearer": "statlig tilsynsnemnd",
+   "note": "kl 29-4: 'skal sendes til departementet' by the state tilsynsnemnd; the kommune only gives its view"
+  },
+  "section:2018-06-22-83:kapittel-2-kapittel-7-paragraf-3": {
+   "passive_duty": "yes",
+   "kommune_duty_in_other_form": false,
+   "bearer": "kommune organ (leader)",
+   "note": "kl 11-3: 'Innkalling ... skal sendes', 'Møtet skal kunngjøres', 'skal være tilgjengelige for allmennheten'"
+  },
+  "section:2003-12-12-108:paragraf-16": {
+   "passive_duty": "yes",
+   "kommune_duty_in_other_form": false,
+   "bearer": "kommune (compensation recipient)",
+   "note": "mva-kompensasjonsloven 16: 'Det skal justeres for kompensert merverdiavgift' - on the compensated kommune (and other recipients)"
+  },
+  "section:2023-06-09-30:kapittel-4-kapittel-3-paragraf-4": {
+   "passive_duty": "no",
+   "kommune_duty_in_other_form": true,
+   "bearer": "none",
+   "note": "oppl. 12-4: passives ('når tiltaka skal gjennomførast') are list items in indirect questions; other form: 'Skolen skal snarast undersøkje', 'Skolen skal lage ein skriftleg plan'"
+  },
+  "section:1984-06-08-58:kapittel-3-paragraf-12": {
+   "passive_duty": "no",
+   "kommune_duty_in_other_form": false,
+   "bearer": "court/bostyrer",
+   "note": "konkursloven 156: 'kommunikasjon' only; no kommune"
+  },
+  "section:1996-06-07-32:kapittel-4-paragraf-7": {
+   "passive_duty": "no",
+   "kommune_duty_in_other_form": false,
+   "bearer": "none",
+   "note": "gravplassloven 26: powers ('kan behandle'); no duty"
+  },
+  "section:1967-02-10-0:kapittel-3-paragraf-18": {
+   "passive_duty": "no",
+   "kommune_duty_in_other_form": false,
+   "bearer": "none",
+   "note": "fvl 15a: 'kommunikasjon' only; powers"
+  },
+  "section:2026-06-19-53:kapittel-7-paragraf-6": {
+   "passive_duty": "no",
+   "kommune_duty_in_other_form": false,
+   "bearer": "direktoratet/departementet",
+   "note": "motorferdselloven 54: 'kommunalt oppkrevde gebyrer skal brukes' is inside 'Departementet kan gi forskrift'"
+  },
+  "section:1994-08-05-55:kapittel-6-paragraf-2": {
+   "passive_duty": "yes",
+   "kommune_duty_in_other_form": false,
+   "bearer": "kommunelegen",
+   "note": "smittevernloven 5-2: 'skal den smittede personen gis varsel' before a coercive decision; the case is prepared by kommunelegen (5-5)"
+  },
+  "section:2023-06-16-62:kapittel-17-paragraf-1": {
+   "passive_duty": "yes",
+   "kommune_duty_in_other_form": false,
+   "bearer": "valgstyret (kommune)",
+   "note": "valgloven 17-1: 'Det skal holdes omvalg', 'skal manntallet ... brukes', 'skal strykes fra manntallet' - run by the kommune's valgstyre"
+  },
+  "section:1963-06-21-23:kapittel-5-paragraf-7": {
+   "passive_duty": "no",
+   "kommune_duty_in_other_form": false,
+   "bearer": "none (power)",
+   "note": "veglova 18: 'skal haldast ved like av kommunen' only if the fylkeskommune uses its power to decide so"
+  },
+  "section:2008-06-27-71:kapittel-4-kapittel-8-paragraf-2": {
+   "passive_duty": "no",
+   "kommune_duty_in_other_form": false,
+   "bearer": "owner / tiltakshaver",
+   "note": "pbl 27-2: 'skal ... være sikret', 'skal bygning ... knyttes til' bind the builder; the kommune approves"
+  },
+  "section:2024-12-13-76:kapittel-14-paragraf-9": {
+   "passive_duty": "no",
+   "kommune_duty_in_other_form": false,
+   "bearer": "departementet",
+   "note": "ekomloven 14-9: 'kommunikasjon' only"
+  },
+  "section:2008-06-27-71:kapittel-2-kapittel-3-kapittel-2-paragraf-2": {
+   "passive_duty": "yes",
+   "kommune_duty_in_other_form": false,
+   "bearer": "kommune, fylkeskommune, state",
+   "note": "pbl 8-2: 'Regional plan skal legges til grunn for ... kommunal ... planlegging og virksomhet'"
+  },
+  "section:2001-06-15-70:kapittel-2-paragraf-2": {
+   "passive_duty": "no",
+   "kommune_duty_in_other_form": false,
+   "bearer": "Kongen/departementet",
+   "note": "inndelingslova 5: 'skal saka leggjast fram for Stortinget' by the government; the kommune only heard"
+  },
+  "section:1994-03-25-7:paragraf-22": {
+   "passive_duty": "yes",
+   "kommune_duty_in_other_form": false,
+   "bearer": "kommune",
+   "note": "naturskadeloven 22: 'Vedtaket skal angi ...', 'Området skal kartfestes' bind the kommune when it imposes a ban"
+  },
+  "section:1989-06-02-27:kapittel-3-kapittel-1-paragraf-4": {
+   "passive_duty": "no",
+   "kommune_duty_in_other_form": false,
+   "bearer": "bevillingshaver",
+   "note": "alkoholloven 3-1c: conditions for a power to grant a licence"
+  },
+  "section:2023-06-09-30:kapittel-4-kapittel-1-paragraf-7": {
+   "passive_duty": "no",
+   "kommune_duty_in_other_form": true,
+   "bearer": "none",
+   "note": "oppl. 10-7: 'korleis slike saker skal behandlast' is inside 'kan angi'; other form: 'Kommunen og fylkeskommunen gir forskrift om ... skolereglar'"
+  },
+  "section:2000-11-24-82:kapittel-2-paragraf-7": {
+   "passive_duty": "no",
+   "kommune_duty_in_other_form": true,
+   "bearer": "landowners",
+   "note": "vannressursloven 11: 'skal det opprettholdes ... vegetasjonsbelte' binds landowners; other form: others may demand that the kommune fixes the belt width"
+  },
+  "section:1994-08-05-55:kapittel-4-paragraf-6": {
+   "passive_duty": "no",
+   "kommune_duty_in_other_form": false,
+   "bearer": "none (power)",
+   "note": "smittevernloven 4-5: kommunelegen 'kan vedta' obduction; power only"
+  },
+  "section:1992-06-26-87:paragraf-5": {
+   "passive_duty": "yes",
+   "kommune_duty_in_other_form": false,
+   "bearer": "kommunestyret/fylkestinget (forsøkskommune)",
+   "note": "forsøksloven 5: 'skal det utarbeides nærmere regler'; for kommune trials the vedtekter are fixed by kommunestyret"
+  },
+  "section:1999-03-26-14:kapittel-2-kapittel-4-paragraf-7": {
+   "passive_duty": "no",
+   "kommune_duty_in_other_form": false,
+   "bearer": "none",
+   "note": "skatteloven 2-36: tax exemptions; 'skal overføres' binds research institutes"
+  },
+  "section:2025-06-20-81:kapittel-2-paragraf-1": {
+   "passive_duty": "no",
+   "kommune_duty_in_other_form": false,
+   "bearer": "all administrative bodies",
+   "note": "fvl 2025 9: 'skal være skriftlig', 'skal skrives ned av forvaltningsorganet' - general duty on every forvaltningsorgan, not a kommune duty as such; matched on 'kommunisere'"
+  },
+  "section:1992-06-19-59:kapittel-7-paragraf-5": {
+   "passive_duty": "no",
+   "kommune_duty_in_other_form": false,
+   "bearer": "allmenningsstyret",
+   "note": "bygdeallmenningsloven 7-5: draft 'skal ha vært forelagt kommunen til uttalelse' - kommune only heard"
+  },
+  "section:2008-06-27-71:kapittel-4-kapittel-2-paragraf-3": {
+   "passive_duty": "no",
+   "kommune_duty_in_other_form": false,
+   "bearer": "søker",
+   "note": "pbl 21-3: 'skal naboer ... varsles av søker'; kommune only has powers"
+  },
+  "section:2010-05-28-16:kapittel-8-paragraf-3": {
+   "passive_duty": "no",
+   "kommune_duty_in_other_form": false,
+   "bearer": "police",
+   "note": "politiregisterloven 50: 'kommunikasjonskontroll' only"
+  },
+  "section:1999-03-26-14:kapittel-8-kapittel-1-paragraf-1": {
+   "passive_duty": "no",
+   "kommune_duty_in_other_form": false,
+   "bearer": "none",
+   "note": "skatteloven 8-1: tax rules; kommune only named as grant giver"
+  },
+  "section:2020-11-20-128:kapittel-9-paragraf-12": {
+   "passive_duty": "no",
+   "kommune_duty_in_other_form": false,
+   "bearer": "revisor",
+   "note": "revisorloven 9-10: 'kommunisere' only"
+  },
+  "section:2023-06-16-62:kapittel-10-paragraf-5": {
+   "passive_duty": "yes",
+   "kommune_duty_in_other_form": false,
+   "bearer": "valgstyret (kommune)",
+   "note": "valgloven 10-5: 'Alle stemmesedler skal telles to ganger i kommunen', 'Opptellingen skal være offentlig' - the kommune's valgstyre counts"
+  },
+  "section:2025-06-20-105:kapittel-4-paragraf-8": {
+   "passive_duty": "no",
+   "kommune_duty_in_other_form": false,
+   "bearer": "departementet",
+   "note": "enhetsregisterloven 4-8: power to make forskrift; kommune only named"
+  },
+  "section:1981-05-22-25:kapittel-5-kapittel-1-paragraf-8": {
+   "passive_duty": "no",
+   "kommune_duty_in_other_form": false,
+   "bearer": "police",
+   "note": "strpl 230: 'Forklaringen skal skrives ned' by the police; kommune staff's duty to testify is personal"
+  },
+  "section:1963-06-21-23:kapittel-5-paragraf-4": {
+   "passive_duty": "yes",
+   "kommune_duty_in_other_form": false,
+   "bearer": "fylkeskommunen (or kommune assigned)",
+   "note": "veglova 15: 'Arbeidet skal gjerast i samsvar med godkjent plan' binds the fylkeskommune building the road, or the kommune it assigns"
+  },
+  "section:1981-03-13-6:kapittel-6-paragraf-10": {
+   "passive_duty": "no",
+   "kommune_duty_in_other_form": true,
+   "bearer": "none (power)",
+   "note": "forurensningsloven 47: passive 'skal stilles til rådighet' is inside 'kan fastsette'; other form: 'skal andre kommuner såvidt mulig yte bistand', kommuner 'plikter etter pålegg'"
+  },
+  "section:1963-06-21-23:kapittel-7-paragraf-13": {
+   "passive_duty": "no",
+   "kommune_duty_in_other_form": false,
+   "bearer": "road owners/private",
+   "note": "veglova 40: 'skal byggast etter ein plan' inside 'kan krevje'; prohibitions on private parties"
+  }
+ }
+}
