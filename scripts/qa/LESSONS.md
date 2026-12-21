@@ -106,3 +106,9 @@ The word index has files such as `data/search/w-åm.json`. urllib refuses non-AS
 
 ## The portal is for office desktops (owner, 21 Dec 2026)
 "The UI is for a high resolution office computer." The main browser check is at 1920×1080 and 2560×1440: `node scripts/qa/desk.cjs <base> <out dir> '#hash' ...`. It prints the content's left edge, width, widest text, characters per line and scroll width, and takes screenshots. **Look at the screenshot.** The first desktop look (PR 277) showed what 375 px never shows: the content sits in a 1088 px column with 43 % of the screen empty, long lists make long pages, and the focus frame around the main area is heavy at that size. 375 px stays as a smoke test.
+
+## Match a chain's result by run label and sha, never the label alone (PR 282)
+I reused run labels (B1, D1) later in the same day, and a wait loop that grepped `DONE D1` returned an old run's line: another sha, 1018 tests. `merge_batch.sh` matches both label and sha, so no merge was at risk, but a reading of "passed" was. Wait with `grep "DONE <label> <sha7>"`, and pick labels not yet in chain.log.
+
+## An editable install shadows sys.path (PR 282)
+To compare main's code with a PR's in one venv, inserting the worktree into `sys.path` is not enough: the editable install's finder in `sys.meta_path` wins, and both runs silently import the same package. Drop the editable finders (`sys.meta_path[:] = [f for f in sys.meta_path if "editable" not in repr(f).lower()]`), add every package the code reads (here `core/connectors/public_services` as well) and print each module's `__file__`. Identical results from old and new code are a reason to check the imports, not a result.
