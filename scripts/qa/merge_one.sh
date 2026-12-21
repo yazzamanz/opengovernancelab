@@ -7,8 +7,9 @@ n=$1; want=$2; review=$3; run=${4:-$1}; tested=${5:-$2}
 line=$(grep "^DONE $run $tested " $QA_LOGS/chain.log | tail -1)
 [ -n "$line" ] || { echo "no suite result for run $run at $tested"; exit 1; }
 if [ "$tested" != "$want" ]; then
-  git -C $REPO fetch -q origin main "pull/$n/head"
-  t_tree=$(git -C $REPO rev-parse "$tested^{tree}"); m_tree=$(git -C $REPO merge-tree --write-tree origin/main FETCH_HEAD | head -1)
+  git -C $REPO fetch -q origin main; git -C $REPO fetch -q origin "pull/$n/head:refs/qa/pr$n"
+  [ "$(git -C $REPO rev-parse --short=7 refs/qa/pr$n)" = "$want" ] || { echo "head moved"; exit 1; }
+  t_tree=$(git -C $REPO rev-parse "$tested^{tree}"); m_tree=$(git -C $REPO merge-tree --write-tree origin/main refs/qa/pr$n | head -1)
   [ "$t_tree" = "$m_tree" ] || { echo "main moved since the tested merge: tested tree $t_tree, merge with main now $m_tree. Retest, or check the difference by hand."; exit 1; }
 fi
 echo "$line" | grep -q "conn: [0-9]* passed in" && echo "$line" | grep -q "lint: docs-lint: ok" || { echo "suites not clean: $line"; exit 1; }

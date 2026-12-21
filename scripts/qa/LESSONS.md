@@ -35,3 +35,6 @@ because tail succeeds, so an empty line fell through to "suites not clean: " wit
 `merge_one.sh PR HEAD REVIEW RUN TESTED` reads the named run, refuses an empty line, and checks that the
 tested tree equals the merge of the head with main as it is now. When main moved in between (PR 187), it
 refuses; retest the new merge (run `186n`) rather than merging on a hand check of the difference.
+Second hole, found the same hour: `git fetch origin main pull/N/head` leaves FETCH_HEAD on the first ref
+(main), so the guard merged main with itself and refused for a wrong reason. Fetch the head into its own ref
+(refs/qa/prN) and merge with that. A guard that refuses for a wrong reason is still a bug: read its numbers.
