@@ -1,0 +1,38 @@
+<!doctype html>
+<meta charset="utf-8"><title>titles</title>
+<!-- Opened by tests/test_portal_titles.py from the folder of an exported build. Each address is loaded in a frame; what the
+     tab says, the headings, what names the content area and where the focus stands are written in <pre>. -->
+<pre id="found"></pre>
+<script>
+const VIEWS = JSON.parse(decodeURIComponent(location.hash.slice(1)));
+const wait = ms => new Promise(r => setTimeout(r, ms));
+async function one(hash) {
+  const frame = document.createElement("iframe");
+  frame.style.cssText = "width:1440px;height:900px;border:0";
+  frame.src = "index.html#" + hash;
+  document.body.append(frame);
+  await new Promise(r => frame.addEventListener("load", r));
+  const doc = frame.contentDocument, view = doc.getElementById("view");
+  frame.focus(); frame.contentWindow.focus();
+  for (let i = 0; i < 100 && (!view.childElementCount || /^Henter/.test(view.innerText)); i++) await wait(50);
+  await wait(100);
+  const named = view.getAttribute("aria-labelledby"), h1 = [...view.querySelectorAll("h1")];
+  const out = { hash, title: doc.title, h1: h1.map(h => h.textContent), named: named ? doc.getElementById(named).textContent : null, live: view.getAttribute("aria-live"),
+    focus: doc.activeElement === view ? "view" : doc.activeElement.tagName.toLowerCase(), q: doc.getElementById("q").value };
+  frame.remove();
+  return out;
+}
+(async () => {
+  const rows = [];
+  for (const hash of VIEWS) rows.push(await one(hash));
+  // One frame that goes from a search to another view: the field is emptied, and the tab follows.
+  const frame = document.createElement("iframe"); frame.style.cssText = "width:1440px;height:900px;border:0"; frame.src = "index.html#search/section/barnehage*"; document.body.append(frame);
+  await new Promise(r => frame.addEventListener("load", r)); await wait(800);
+  const doc = frame.contentDocument, before = { q: doc.getElementById("q").value, title: doc.title };
+  frame.contentWindow.location.hash = "bidra"; await wait(800);
+  const after = { q: doc.getElementById("q").value, title: doc.title };
+  frame.contentWindow.location.hash = ""; await wait(800);
+  rows.push({ hash: "__walk", before, after, home: doc.title });
+  document.getElementById("found").textContent = JSON.stringify(rows);
+})();
+</script>
