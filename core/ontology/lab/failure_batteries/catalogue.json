@@ -582,9 +582,10 @@
     "manual"
    ],
    "existing_tests": [
-    "tests/test_feedback_function.py"
+    "tests/test_feedback_function.py",
+    "tests/test_privacy.py"
    ],
-   "new_work": "issue: minimum cell size and a person-field check in the export contract, before any telemetry",
+   "new_work": "done in #258: hard checks over every table and exported file; a new source is still read by a person",
    "issues": [
     258
    ]
