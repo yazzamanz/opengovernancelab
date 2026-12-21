@@ -77,3 +77,11 @@ a chapter that does not exist. Rule now: when a PR changes how data is turned in
 function over every row of a real build. Count the shapes, read a sample of each and every fall-through case, and
 check that the Python and JS copies agree on every row (extract the JS function and run it with node). Script:
 dump (number, title, python label) to JSON, then `new Function(core.js slice)` in node.
+
+## Production waits behind previews (21 Dec, 489afd0)
+The deploying merge at 15:47 went live at 16:36 (49 min), and the one before took about 70 min, while new PR heads
+kept starting previews in the single build slot. Neither was a failure. Rule now: after a deploying merge, watch
+for a code marker for 75 minutes before asking the owner for the Deploys page; keep merging with `[skip netlify]`
+meanwhile, since that adds no build. Previews are also QA's only real-source build for hosts QA cannot reach (SSB,
+Helsedirektoratet): if previews are narrowed to site/ (PR 246), the first real-source build of a data PR is
+production, so check the new tables in live build.json after every such deploy.
