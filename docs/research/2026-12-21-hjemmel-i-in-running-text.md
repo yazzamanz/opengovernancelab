@@ -21,6 +21,8 @@ The reading the code follows: an edge read from running text is a type of its ow
 
 Stricter patterns are not built. One in ten is too few to justify the work for now, and a regulation's own basis is already in its header. See "What a stricter pattern would find" below.
 
+**Settled later the same day (issue #174):** the type is now in the graph itself. A text-read edge is `HJEMMEL_IN_TEXT` in the graph, the tables, the API and the export, and `HJEMLER` is only what a header states. The counts below are from before that, when both were `HJEMLER`. On the packs of 19 Dec 2026 the 24,287 became 22,541 `HJEMLER` and 1,746 `HJEMMEL_IN_TEXT`.
+
 ## What was counted
 
 The law graph built from the packs of 21 Dec 2026 has 24,287 HJEMLER edges:
@@ -73,4 +75,4 @@ A sentence that opens with "Med hjemmel i" or "Fastsatt med hjemmel i" is the mo
 
 ## How to repeat it
 
-Build the graph with `core/agents/law_graph_agent/benchmarks/build_corpus_graph.py` on the two packs. Take the HJEMLER edges whose evidence is `hjemmel i`, shuffle them with `random.Random(174)` and take the first 80. Read the sentence around "hjemmel i" in the paragraphs of each source section. The packs change nightly, so a later run draws a different sample.
+Build the graph with `core/agents/law_graph_agent/benchmarks/build_corpus_graph.py` on the two packs. Take the `HJEMMEL_IN_TEXT` edges (before issue #174: the HJEMLER edges whose evidence is `hjemmel i`), shuffle them with `random.Random(174)` and take the first 80. Read the sentence around "hjemmel i" in the paragraphs of each source section. The packs change nightly, so a later run draws a different sample.
