@@ -105,8 +105,6 @@ const taskCard = c => el("li", { class: "card" },
   el("p", { class: "go" }, link(c.go[0], c.go[1])), el("p", { class: "limits" }, c.limits));
 async function home() {
   const role = lens(), as = ROLES[role], mine = as ? NOW.filter(c => (c.roles || []).includes(role)) : [], rest = NOW.filter(c => !mine.includes(c));
-  const stats = el("ul", { class: "stats", "aria-label": "Nøkkeltall fra datagrunnlaget" });
-  const about = el("ul", {});
   show(
     as ? el("section", { class: "workspace", "aria-label": "Arbeidsflate for " + as.name }, el("span", { class: "mark not-in-note", "aria-hidden": "true" }, as.letter),
       el("div", {}, el("p", { class: "overline" }, as.name + " · arbeidsflate"), el("h1", { class: "small" }, as.title), el("p", {}, as.text),
@@ -118,7 +116,6 @@ async function home() {
       el("p", { class: "overline" }, "Åpen kunnskapsgraf over norsk regelverk · beta"),
       el("h1", {}, "Se hva en lovbestemmelse henger sammen med."),
       el("p", { class: "lead" }, "Lovgraf Norge kobler gjeldende lover og sentrale forskrifter sammen, paragraf for paragraf. Du kan se hva som viser til en bestemmelse, hvilke EU-rettsakter regelverket lenker til, og søke i lovteksten. Alt er lest fra åpne kilder, og hver side viser hvor opplysningene kommer fra.")),
-    stats,
     el("section", { class: "block", id: as ? "annet" : "bruk", "aria-labelledby": "bruk-tittel" },
       el("p", { class: "overline" }, "Bruksområder"),
       el("h2", { id: "bruk-tittel" }, as ? "Alt annet du kan gjøre" : "Dette kan du gjøre nå"),
@@ -127,17 +124,26 @@ async function home() {
         el("li", { class: "card" }, el("span", { class: "tag draft" }, "Første utkast"), el("p", { class: "overline" }, "Tilbakemelding"),
           el("h3", {}, "Si fra om feil, og kom med ideer"), el("p", {}, "Meld en feil, foreslå en forbedring, eller kom med en idé til ny bruk av dataene. Det tar et minutt og krever ingen konto."),
           el("p", { class: "go" }, el("a", { href: "#feedback" }, "Gå til skjemaet")), el("p", { class: "limits" }, "Det du skriver, blir en offentlig sak på GitHub. Ikke skriv personopplysninger.")))),
-    el("section", { class: "block", "aria-labelledby": "senere-tittel" },
+    el("p", { class: "soft" }, "Tallene fra datagrunnlaget, kildene og det vi arbeider med, står under ", link("om-dataene", "Om dataene"), "."));
+  let body = null;
+  try { body = await api("/build"); } catch (error) { body = null; }
+  foot(body);
+  return body;
+}
+
+// ---- about the data (issue #297): the counts, the sources and what is on its way, on an address of their own ----
+async function aboutView() {
+  const stats = el("ul", { class: "stats", "aria-label": "Nøkkeltall fra datagrunnlaget" });
+  const about = el("ul", {});
+  show(el("p", { class: "overline" }, "Om dataene"), el("h1", { class: "small" }, "Hvor opplysningene kommer fra"),
+    stats, el("div", { class: "about" }, about),
+    el("section", { class: "block", id: "pa-vei", "aria-labelledby": "senere-tittel" },
       el("p", { class: "overline" }, "På vei"),
       el("h2", { id: "senere-tittel" }, "Dette arbeider vi med"),
       el("p", { class: "soft" }, "Hvert kort sier hva som er lagt ut, og hva som gjenstår. Resten står i saken det lenkes til."),
       el("ul", { class: "cards" }, LATER.map(c => el("li", { class: "card later" },
         c.part ? el("span", { class: "tag draft" }, "Delvis lagt ut") : el("span", { class: "tag" }, "Ikke bygget ennå"), c.over ? el("p", { class: "overline" }, c.over) : null, el("h3", {}, c.title), el("p", {}, c.text),
-        el("p", { class: "limits" }, el("a", { href: ISSUES + c.issue, rel: "noopener" }, "Følg arbeidet i sak " + c.issue + " på GitHub")))))),
-    el("section", { class: "block", id: "om-dataene", "aria-labelledby": "om-tittel" },
-      el("p", { class: "overline" }, "Om dataene"),
-      el("h2", { id: "om-tittel" }, "Hvor opplysningene kommer fra"),
-      el("div", { class: "about" }, about)));
+        el("p", { class: "limits" }, el("a", { href: ISSUES + c.issue, rel: "noopener" }, "Følg arbeidet i sak " + c.issue + " på GitHub")))))));
   let body = null;
   try { body = await api("/build"); } catch (error) { stats.replaceChildren(el("li", { class: "stat" }, el("div", { class: "label" }, "Nøkkeltall"), el("div", { class: "sub error" }, "Kunne ikke hentes: " + error.message))); }
   const dates = body ? body.build.law_data_as_of || {} : {};
@@ -163,11 +169,10 @@ async function home() {
       stat("Lenker til EU-rettsakter", rows.eu_act_mention, "i lover og forskrifter"),
       rows.form ? stat("Skjemaer", rows.form, number(rows.form_link) + " oppgitte lovhjemler · lisens ikke bekreftet") : null].filter(Boolean));
   }
-  // The front page shows a figure from the register, so its footer names the register and its licence too.
+  // The page shows a figure from the register, so its footer names the register and its licence too.
   let register = null;
   if (body && body.data.tables.some(t => t.table === "form")) { try { register = await api("/forms", { limit: 1 }); } catch (error) { register = null; } }
   foot(body, register);
-  return body;
 }
 
 // A citation such as "matloven § 7" (issue #223): the section it names, put above the word hits. The route /cite reads
