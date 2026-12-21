@@ -6,7 +6,7 @@ status: proposed
 source: "Direktoratet for byggkvalitet, Nasjonale sjekklister for byggesak, read 21 Dec 2026; Lovdata's packs of current laws and central regulations of 19 Dec 2026"
 related:
   issues: [116, 122, 198, 215, 253, 254, 319]
-  prs: [288, 315]
+  prs: [288, 315, 328]
 sources:
   - id: dibk-checklists
     url: https://sjekkliste-bygg-api.ft.dibk.no/api/sjekkliste/ES
@@ -55,7 +55,7 @@ The ten points from Nesodden are their local additions to the national list. The
 - **The one section not found** is "TEK17 § 7-2-1", an unusual way to write a place in § 7-2.
 - **Regulations.** TEK17 and SAK10 are what a building caseworker cites most, and the reader knows neither. This is the gap in #319, now with 95 test wordings.
 - **The duty reader** gives the same answer in version 1 and version 2 (PR #288). It misses pbl §§ 6-4 ("plikter å gi"), 12-14, 19-2, 21-6 ("skal bygningsmyndighetene ikke"), 28-7 and 32-8. It marks one section both control readers say has no duty on a kommune: § 21-2.
-- 13 of 19 is a small sample from one field of law. It agrees with the 66 to 73 % measured in PR #288, and is no better proof than that.
+- 13 of 19 (68 %) is a small sample from one field of law, and the interval is wide. It cannot settle whether the share found is the 66 to 73 % of PR #288 or the 59 to 78 % of the separate legal check in PR #328.
 
 ## What the control found
 
