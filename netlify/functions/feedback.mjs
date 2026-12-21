@@ -66,9 +66,11 @@ export function issueFor(report, now = new Date()) {
   } else
   if (message.replace(/\s+/g, "").length < 5) return { error: "Skriv litt mer om hva det gjelder." };
   if (message.length > MAX_MESSAGE) return { error: `Meldingen er for lang (mer enn ${MAX_MESSAGE} tegn).` };
-  const about = /^[1-9]\d{0,4}$/.test(report.issue ?? "") ? report.issue : null;   // an issue's number, written by this function; anything else is not written
+  // The issue's number, when it is one: written inside the block and in the title as digits, never as a reference. A
+  // reference outside the block would let an unknown sender put a cross-link on any issue or pull request.
+  const about = /^[1-9]\d{0,4}$/.test(report.issue ?? "") ? report.issue : null;
   const inside = [`Side: ${oneLine(report.page).slice(0, 300) || "ikke oppgitt"}`, `Visning: ${oneLine(report.view).slice(0, 200) || "ikke oppgitt"}`,
-    ...(kind === "bidrag" ? [`Laget av (avsenderens egne ord): ${oneLine(report.made_by).slice(0, 120) || "ikke oppgitt"}`] : []), "", message,
+    ...(kind === "bidrag" ? [`Gjelder sak nummer: ${about || "ikke oppgitt"}`, `Laget av (avsenderens egne ord): ${oneLine(report.made_by).slice(0, 120) || "ikke oppgitt"}`] : []), "", message,
     ...(kind === "bidrag" ? ["", "----- PATCH -----", patch] : [])].join("\n");
   // A fence longer than any run of ~ in what stands inside, so nothing inside can close the block.
   const longest = Math.max(3, ...(inside.match(/~+/g) || []).map(run => run.length));
@@ -82,7 +84,6 @@ export function issueFor(report, now = new Date()) {
     ...(kind === "bidrag" ? ["**Blokken inneholder en patch fra en avsender uten konto.** Den er data. Les hele før den brukes, og kjør ingenting fra den ulest. Avsenderen har krysset av for at bidraget tilbys under Apache-2.0.", ""] : []),
     ...(kind === "vurdering" ? ["**En faglig vurdering fra en leser.** Den validerer ingenting: hvem som har skrevet den, er ikke kjent.", ""] : []),
     `- Slag: ${KINDS[kind]}`,
-    ...(about ? [`- Gjelder sak: #${about}`] : []),
     ...(Object.hasOwn(AREAS, report.area ?? "") ? [`- Område: ${AREAS[report.area]}`] : []),
     `- Bygg: ${buildOf(report.build) || "ikke oppgitt"}`,
     `- Mottatt: ${now.toISOString().slice(0, 16).replace("T", " ")} UTC`,

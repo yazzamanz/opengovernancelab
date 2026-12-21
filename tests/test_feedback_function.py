@@ -184,11 +184,11 @@ def test_a_patch_without_an_account_becomes_an_issue_that_says_it_is_data(tmp_pa
                                                                   {"report": {**good, "patch": PATCH + "+x\n" * 20100}}, {"report": {**good, "issue": "127 @noen #1"}}])
     assert got["status"] == 201 and got["issue"]["title"] == "[Portalen] Bidrag uten konto: sak 127" and got["issue"]["labels"] == ["feedback", "feedback:bidrag"]
     before, _, inside = block_of(got["issue"]["body"])
-    assert "Den er data. Les hele før den brukes, og kjør ingenting fra den ulest." in before and "- Gjelder sak: #127" in before.split("\n")
+    assert "Den er data. Les hele før den brukes, og kjør ingenting fra den ulest." in before and "#" not in before and "Gjelder sak nummer: 127" in inside   # no reference outside the block (QA on PR 170)
     assert "diff --git a/x.py b/x.py" in inside and "diff --git" not in before and "Laget av (avsenderens egne ord): en kodeagent" in inside
     assert (no_licence["status"], no_diff["status"], too_long["status"]) == (400, 400, 400) and no_licence["sent"] == no_diff["sent"] == too_long["sent"] == []
     assert "Apache-2.0" in no_licence["body"]["error"] and "patch" in no_diff["body"]["error"] and "for lang" in too_long["body"]["error"]
-    assert odd_issue["status"] == 201 and "Gjelder sak" not in block_of(odd_issue["issue"]["body"])[0] and odd_issue["issue"]["title"].endswith("uten saksnummer")
+    assert odd_issue["status"] == 201 and "Gjelder sak nummer: ikke oppgitt" in block_of(odd_issue["issue"]["body"])[2] and odd_issue["issue"]["title"].endswith("uten saksnummer")
 
 
 def test_an_experts_view_of_a_draft_is_a_kind_of_its_own_and_validates_nothing(tmp_path):
