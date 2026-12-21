@@ -12,6 +12,7 @@ from .store import load
 
 BRREG = "Kilde: Brønnøysundregistrene, Oppgaveregisteret. Lisensen for dette datasettet er ikke bekreftet av utgiveren."
 LOVTIDEND = "Kilde: Lovdata, Norsk Lovtidend avd. I (Lovdatas åpne data)."
+LOVTIDEND_II = "Kilde: Lovdata, Norsk Lovtidend avd. II (Lovdatas åpne data)."
 STORTINGET = "Kilde: Stortinget, data.stortinget.no (NLOD)."
 SSB = "Kilde: Statistisk sentralbyrå, KOSTRA (tabell 12367, 12364, 14522, 11980, 12275, 12003) og befolkning."
 FDK = "Kilde: Digitaliseringsdirektoratet, Felles datakatalog (data.norge.no)."
@@ -20,7 +21,7 @@ LOVDATA = "Inneholder data under Norsk lisens for offentlige data (NLOD 2.0) til
 
 def _build(args: argparse.Namespace) -> int:
     # The steps read the sources and need the parser; loading and serving a build do not, so they are imported here.
-    from .steps import changedsections, changes, duties, euacts, forms, kostrafunctions, lawcases, lawgraph, origin, rundskrivcomments, screening, servicecosts, services
+    from .steps import changedsections, changes, duties, euacts, forms, kostrafunctions, lawcases, lawgraph, localregulations, origin, rundskrivcomments, screening, servicecosts, services
 
     steps = [lawgraph.run, euacts.run, changes.run]
     if args.forms or args.form_links:
@@ -93,6 +94,13 @@ def _build(args: argparse.Namespace) -> int:
                             licence_verified=False, attribution="Kilde: Helsedirektoratet",
                             content_sha256=rundskrivcomments.records_sha256(args.rundskriv_comments), sha256_covers=rundskrivcomments.COVERS))
         steps.append(rundskrivcomments.run)
+    if args.local_regulations:
+        # Lovdata's open packs of Norsk Lovtidend avd. II, the local regulations (issue #276). As for avd. I, Lovdata's list of the
+        # files names no licence for them, so the licence is not marked as verified. The owner said on 21 December 2026 to use them.
+        inputs.append(Input(name=localregulations.INPUT, path=str(args.local_regulations), source="lovdata-lovtidend",
+                            licence="NLOD-2.0 (not stated for these files by the publisher)", licence_verified=False, attribution=LOVTIDEND_II,
+                            content_sha256=localregulations.records_sha256(args.local_regulations), sha256_covers=localregulations.COVERS))
+        steps.append(localregulations.run)
     steps.append(changedsections.run)  # after forms, services and duties: it counts what rests on a changed section
     steps.append(screening.run)  # last: it counts what the steps before it made
     build = Build(inputs)
@@ -178,6 +186,7 @@ def main(argv: list[str] | None = None) -> int:
     build.add_argument("--forskrifter", type=Path, required=True, help="Lovdata's pack of current central regulations")
     build.add_argument("--forms", type=Path, help="oppgaveregisteret_forms.jsonl from the connector oppgaveregisteret")
     build.add_argument("--form-links", type=Path, help="service_law_links_asserted.jsonl: the forms' stated legal bases, looked up in the packs")
+    build.add_argument("--local-regulations", type=Path, help="local_regulations.jsonl from python -m lovtidend local, run on Lovdata's packs of Norsk Lovtidend avd. II")
     build.add_argument("--law-origin", type=Path, help="law_origin.jsonl from python -m lovtidend origin, run on Lovdata's packs of Norsk Lovtidend avd. I")
     build.add_argument("--law-cases", type=Path, help="the stortinget_law_cases_{session}.jsonl files of python -m stortinget law-cases, put together in one file")
     build.add_argument("--service-area-links", type=Path, help="group_links.jsonl from core/ontology/lab/run_kommune_groups.py: sections set next to service areas, unreviewed")

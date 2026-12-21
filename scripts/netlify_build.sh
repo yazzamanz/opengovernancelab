@@ -4,7 +4,7 @@
 #   bash scripts/netlify_build.sh
 #
 # What it does, in order: installs this repository, fetches Lovdata's two packs of current law (NLOD 2.0), builds the
-# law graph, reads Brønnøysund's register of reporting forms, Lovdata's packs of Norsk Lovtidend, Stortinget's law cases, SSB's figures for service areas and the services in Felles datakatalog, makes the build (hard checks; a failed check stops here and nothing is published), loads it, and writes
+# law graph, reads Brønnøysund's register of reporting forms, Lovdata's packs of Norsk Lovtidend (avd. I and the local regulations of avd. II), Stortinget's law cases, SSB's figures for service areas and the services in Felles datakatalog, makes the build (hard checks; a failed check stops here and nothing is published), loads it, and writes
 # it out as plain files with the portal page (docs/adr/0003). Netlify then publishes dist/.
 #
 # Set OGL_PACKS_DIR to a folder that already holds the two packs to build without fetching them.
@@ -115,6 +115,23 @@ for pack in "$LTI"/lovtidend-avd1-*.tar.bz2; do lovtidend_packs+=(--pack "$pack"
 "$PYTHON" -m lovtidend origin "${lovtidend_packs[@]}" --out "$WORK/origin" > "$WORK/origin.log"
 wc -l "$WORK/origin/law_origin.jsonl"
 
+# The local regulations (issue #276): Norsk Lovtidend avd. II, what kommuner, fylkeskommuner and regional state bodies make
+# under a law, each with the list of legal bases its header gives. The packs are read the same way as avd. I, from
+# Lovdata's own list, and carried with licence_verified false; the owner said on 21 Dec 2026 to use api.lovdata.no. If
+# the packs cannot be read the script stops here and the live site stays as it is. OGL_LOVTIDEND_DIR may hold them too.
+step "Norsk Lovtidend avd. II: local regulations"
+mkdir -p "$WORK/local-regulations"
+if ! ls "$LTI"/lovtidend-avd2-*.tar.bz2 > /dev/null 2>&1; then
+  [ -s "$WORK/lovdata-list.json" ] || curl -fsSL --retry 3 -o "$WORK/lovdata-list.json" "https://api.lovdata.no/v1/publicData/list"
+  for pack in $("$PYTHON" -c "import json, re, sys; print(' '.join(f['filename'] for f in json.load(open(sys.argv[1])) if re.fullmatch(r'lovtidend-avd2-[0-9-]+\.tar\.bz2', f['filename'])))" "$WORK/lovdata-list.json"); do
+    curl -fsSL --retry 3 -o "$LTI/$pack" "https://api.lovdata.no/v1/publicData/get/$pack"
+  done
+fi
+local_packs=()
+for pack in "$LTI"/lovtidend-avd2-*.tar.bz2; do local_packs+=(--pack "$pack"); done
+"$PYTHON" -m lovtidend local "${local_packs[@]}" --out "$WORK/local-regulations" > "$WORK/local-regulations.log"
+wc -l "$WORK/local-regulations/local_regulations.jsonl"
+
 # Users and cost of service areas (issue #18). SSB's open API gives the residents by age, the users KOSTRA counts and the
 # kommuner's accounts for the latest year (about a minute and a half). This project's own links from a section to a service
 # area are then looked up in tonight's pack of laws, and the accounts are put on the lines of cost. The links are
@@ -189,6 +206,7 @@ rm -rf "$WORK/builds" "$WORK/served" dist
   --forms "$FORMS/oppgaveregisteret_forms.jsonl" --form-links "$WORK/form-links/service_law_links_asserted.jsonl" \
   --duties "$WORK/duties/kommune_duty_sections.jsonl" \
   --law-origin "$WORK/origin/law_origin.jsonl" --law-cases "$WORK/storting_law_cases.jsonl" \
+  --local-regulations "$WORK/local-regulations/local_regulations.jsonl" \
   --service-area-links "$WORK/service-areas/group_links.jsonl" --kommune-costs "$WORK/service-areas/kommune_service_costs.jsonl" \
   --service-types "$WORK/service-types/service_types.jsonl" --catalogue-services "$FDKDIR/fdk_services.jsonl" \
   --kostra-functions "$SSBDIR/ssb_kostra_function_totals.jsonl" \

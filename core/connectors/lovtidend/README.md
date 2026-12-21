@@ -59,9 +59,30 @@ From 2022 on, and for most acts only from 2024 on, Lovdata marks each change in 
 
 The connector does not look the section up in the law graph. That is done in [`ogl_ontology.lawchain`](../../ontology/README.md), which writes a link only where the section is a node of the graph.
 
+## Local regulations: Norsk Lovtidend avd. II (issue #276)
+
+```bash
+curl -O https://api.lovdata.no/v1/publicData/get/lovtidend-avd2-2001-2025.tar.bz2   # 25 MB
+curl -O https://api.lovdata.no/v1/publicData/get/lovtidend-avd2-2026.tar.bz2        # 2 MB, rebuilt every night
+python -m lovtidend local --pack lovtidend-avd2-2001-2025.tar.bz2 --pack lovtidend-avd2-2026.tar.bz2 \
+    --out data/derived/lovtidend
+```
+
+It writes `local_regulations.jsonl` (37 MB) and `local_regulations.manifest.json`: one record per regulation that a kommune, a fylkeskommune or a regional state body made under a law, read from the header of its file and nothing else.
+
+- **`legal_basis`**: the header's own list of legal bases (`basedOn`, "Hjemmel"), one entry per link, such as `lov/1981-03-13-6/§26`: the document in the law graph's id (`law:1981-03-13-6`) and the number after `§` as written. A link of another shape (a chapter, an EU act, words) keeps `read: false`. The build looks the number up among the sections of that document; the connector makes no section id.
+- **`issued_by`**: the words after "Fastsatt av" (or "Fastsett av", "Vedtatt av") up to the first date in the header's line. Where several bodies made a regulation together, that is the first one named. A regulation made "ved kgl.res." has none.
+- **`issuer_level`**: `kommune` or `fylkeskommune` only when those words name one of their bodies (kommunestyre, bystyre, heradsstyre, formannskap, byråd, bydelsutval, "… kommune"; fylkesting, fylkesutval, fylkesråd, "… fylkeskommune"). Fylkesmannen, Statsforvalteren and the directorates have none.
+- **`kommune_name`** and **`kommune_county`**: the kommune and county the header's "Gjelder for" names, when it names exactly one kommune ("Lillesand kommune, Agder") and the level is `kommune`. The name is the pack's, as it was then; the pack gives no kommune number and none is made.
+- **`applies_to`**, **`title`**, **`date`**, **`published`**, **`date_in_force_raw`**, **`changes_documents`**: as the header writes them.
+
+**What the packs gave on 21 December 2026:** 22,713 regulations (21,153 and 1,560). 20,187 have an issuer read; 13,947 are made by a kommune body and 614 by a fylkeskommune body; 13,545 name one kommune. Their headers list 60,494 links of legal basis; 25 are of another shape. On the law graph of that night, 39,193 links land on exactly one section, 7,013 name a whole document, 256 name a section number the document no longer has, and 14,007 name a document that is not in the packs of current law (a repealed law, or a delegation). No link named two sections.
+
+**A regulation missing from the pack of this year is not repealed.** The packs hold regulations as they were announced; whether one is still in force is not in them. Licence as for avd. I.
+
 ## When the run fails
 
-`ok: false` and exit code 1 when there is no law, an id occurs twice (the same law in two packs), a law has no origin line, a law's line names no law decision, or a law decision has years that are not one session. Exit code 2 means a pack could not be read and nothing was written.
+`ok: false` and exit code 1 when there is no law, an id occurs twice (the same law in two packs), a law has no origin line, a law's line names no law decision, or a law decision has years that are not one session. For `local`: no regulation, or one id twice (the same regulation in two packs). Exit code 2 means a pack could not be read, or a file has no id of the form `FOR-…-N`, and nothing was written.
 
 ## What it does not hold
 
