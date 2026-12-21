@@ -239,7 +239,7 @@ def comment_record(section: str, comment: str, rundskriv: str = RUNDSKRIV) -> di
     """One block of a directorate's page 'med kommentarer', as the connector helsedirektoratet writes it."""
     document, anchor = section.split(":")[1], section.split(":")[2]
     page = f"https://www.helsedirektoratet.no/rundskriv/{rundskriv}/kapittel-1"
-    return {"id": f"helsedirektoratet:{rundskriv}:{document}:{anchor}", "rundskriv": rundskriv, "chapter_page": "kapittel-1", "page_url": page,
+    return {"id": f"helsedirektoratet:{rundskriv}:{document}:{anchor}", "rundskriv": rundskriv, "rundskriv_title": "Prøveloven med kommentarer", "chapter_page": "kapittel-1", "page_url": page,
             "section_url": f"{page}#{anchor}", "document_id": f"law:{document}", "section_id": section, "lovdata_url": f"NL/lov/{document}/§1",
             "heading": "§ 1. Formål", "comment": comment, "comment_characters": len(comment), "last_changed": "2025-05-28",
             "provenance": {"page_url": page, "page_sha256": "0" * 64, "retrieved_at": "2026-12-21T11:52:01Z"}}
@@ -1583,6 +1583,32 @@ def test_a_block_without_a_comment_and_a_section_not_in_the_graph_are_left_out(t
     assert [r["section_id"] for r in build.rows("rundskriv_comment")] == [S1]
     notes = build.notes["rundskriv_comments"]
     assert notes["blocks_without_a_comment"] == 1 and notes["sections_not_in_the_graph"] == [COMMENTS[2]["id"]]
+
+
+def test_the_rundskrivs_title_is_kept_and_a_record_without_one_has_none(tmp_path: Path):
+    build = make_build(tmp_path)
+    assert [r["rundskriv_title"] for r in build.rows("rundskriv_comment")] == ["Prøveloven med kommentarer"]
+    path = tmp_path / "untitled.jsonl"
+    record = {k: v for k, v in COMMENTS[0].items() if k != "rundskriv_title"}
+    path.write_text(json.dumps(record) + "\n", "utf-8")
+    other = make_build(tmp_path / "other")
+    other.tables.pop("rundskriv_comment")
+    other.state("helsedirektoratet_commentaries", path=str(path))
+    rundskrivcomments.run(other, {"fewest_rundskriv_comments": 1})
+    assert [r["rundskriv_title"] for r in other.rows("rundskriv_comment")] == [None]
+
+
+def test_a_foreign_address_fails_the_build_s_check(tmp_path: Path):
+    build = make_build(tmp_path)
+    for field in ("page_url", "section_url"):
+        other = make_build(tmp_path / field)
+        other.tables.pop("rundskriv_comment")
+        path = tmp_path / (field + ".jsonl")
+        path.write_text(json.dumps({**COMMENTS[0], field: "https://example.org/rundskriv/x"}) + "\n", "utf-8")
+        other.state("helsedirektoratet_commentaries", path=str(path))
+        rundskrivcomments.run(other, {"fewest_rundskriv_comments": 1})
+        assert any("every address is the directorate's own page" in c["check"] and not c["passed"] for c in other.checks)
+    assert all(c["passed"] for c in build.checks if "every address is the directorate's own page" in c["check"])
 
 
 def test_too_few_comments_fail_the_build(tmp_path: Path):
