@@ -183,6 +183,7 @@ What a build and an exported file may hold about people, readers and protected t
 | `data/forms.json` | `web_address` | the web address of the form |
 | `table service_area_cost_kommune` | `region_name` | a kommune, by SSB's name for it |
 | `data/service_areas.json` | `region_name` | a kommune, by SSB's name for it |
+| `table local_regulation` | `kommune_name` | a kommune, by the name Norsk Lovtidend's header gives it in "Gjelder for" |
 | `table rundskriv_comment` | `comment` | a directorate's own comment to a section, from its published rundskriv |
 | `data/doc/*.json` | `comment` | a directorate's own comment to a section, from its published rundskriv |
 | `data/build.json` | `section_comments` | the caveats and the class of statement for a directorate's comments |

@@ -72,6 +72,7 @@ NAMED: dict[tuple[str, str], str] = {
     ("data/forms.json", "web_address"): _WEB,
     ("table service_area_cost_kommune", "region_name"): _KOMMUNE,
     ("data/service_areas.json", "region_name"): _KOMMUNE,
+    ("table local_regulation", "kommune_name"): "a kommune, by the name Norsk Lovtidend's header gives it in \"Gjelder for\"",
     ("table rundskriv_comment", "comment"): _COMMENT,
     ("data/doc/*.json", "comment"): _COMMENT,
     ("data/build.json", "section_comments"): "the caveats and the class of statement for a directorate's comments",
@@ -83,7 +84,7 @@ NAMED: dict[tuple[str, str], str] = {
 }
 # (file, field) whose value is a map from a value of the data to a count, so that its keys are not names of fields: a
 # rundskriv's slug may say "helse". The map's own name is still judged, and so is what stands under each key.
-KEYED_BY_DATA = {("data/build.json", field) for field in ("by_basis", "by_level", "by_relation", "by_role", "by_rundskriv", "by_status")}
+KEYED_BY_DATA = {("data/build.json", field) for field in ("by_basis", "by_issuer_level", "by_level", "by_relation", "by_role", "by_rundskriv", "by_status")}
 # Where an e-mail address may stand: the words of an official text, kept as its publisher writes them. Regulations give the
 # mailboxes a report is to be sent to.
 _FORM = "the purpose of a form, as Oppgaveregisteret writes it"
