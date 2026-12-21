@@ -129,6 +129,10 @@ if [ ! -s "$SSBDIR/ssb_kommune_accounts.jsonl" ]; then
   "$PYTHON" -m ssb_pxweb service-users --out "$SSBDIR" >> "$WORK/ssb.log"
   "$PYTHON" -m ssb_pxweb accounts --out "$SSBDIR" >> "$WORK/ssb.log"
 fi
+# The whole country's spending on every KOSTRA function (issue #191): one small query.
+if [ ! -s "$SSBDIR/ssb_kostra_function_totals.jsonl" ]; then
+  "$PYTHON" -m ssb_pxweb function-totals --out "$SSBDIR" >> "$WORK/ssb.log"
+fi
 "$PYTHON" core/ontology/lab/run_kommune_groups.py --population "$SSBDIR/ssb_population_by_age.jsonl" --users "$SSBDIR/ssb_service_users.jsonl" \
   --laws-pack "$PACKS/gjeldende-lover.tar.bz2" --out "$WORK/service-areas" > "$WORK/service-area-links.log"
 "$PYTHON" core/ontology/lab/run_kommune_costs.py --accounts "$SSBDIR/ssb_kommune_accounts.jsonl" --profiles "$WORK/service-areas/kommune_user_groups.jsonl" \
@@ -173,6 +177,7 @@ rm -rf "$WORK/builds" "$WORK/served" dist
   --law-origin "$WORK/origin/law_origin.jsonl" --law-cases "$WORK/storting_law_cases.jsonl" \
   --service-area-links "$WORK/service-areas/group_links.jsonl" --kommune-costs "$WORK/service-areas/kommune_service_costs.jsonl" \
   --service-types "$WORK/service-types/service_types.jsonl" --catalogue-services "$FDKDIR/fdk_services.jsonl" \
+  --kostra-functions "$SSBDIR/ssb_kostra_function_totals.jsonl" \
   --out "$WORK/builds" --publish
 build=$("$PYTHON" -c "import json; print(json.load(open('$WORK/builds/current.json'))['build_id'])")
 

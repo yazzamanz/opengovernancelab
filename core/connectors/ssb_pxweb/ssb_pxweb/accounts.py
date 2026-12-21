@@ -51,3 +51,37 @@ TABLES: dict[str, dict[str, Any]] = {
               "select": {"KOKregnskapsomfa0000": [SCOPE], "KOKfunksjon0000": FUNCTIONS, "KOKart0000": list(ARTS)}},
     "12364": {"contents": ["KOSbelop0000"], "select": {"KOKartkap0000": list(FINANCING)}},
 }
+
+
+# The whole country, every function: what the kommuner spend on each KOSTRA function, summed by SSB itself (issue #191).
+# Region EAK is SSB's "Landet" for the kommuner; the sum is SSB's, not this project's.
+COUNTRY = "EAK"
+TOTAL_ARTS = {"AGD2": "net_operating_expenditure", "AGD10": "gross_operating_expenditure"}
+TOTALS_TABLE = "12367"
+TOTALS_SELECT = {"KOKkommuneregion0000": [COUNTRY], "KOKregnskapsomfa0000": [SCOPE], "KOKfunksjon0000": "*",
+                 "KOKart0000": list(TOTAL_ARTS), "ContentsCode": ["KOSbelop0000"], "Tid": "top(1)"}
+
+
+def function_totals(dataset: dict[str, Any], url: str, retrieved_at: str) -> list[dict[str, Any]]:
+    """One record per KOSTRA function: SSB's code and label, the year, net and gross expenditure in 1000 kroner.
+
+    A cell SSB leaves without a figure is ``None``, with SSB's own mark; it is never read as zero.
+    """
+    from .pxweb import cells, labels, statuses
+
+    names = labels(dataset, "KOKfunksjon0000")
+    marks = statuses(dataset)
+    by_function: dict[tuple[str, str], dict[str, Any]] = {}
+    for position, (codes, value) in enumerate(cells(dataset)):
+        cell = dict(zip(dataset["id"], codes))
+        key = (cell["KOKfunksjon0000"], cell["Tid"])
+        record = by_function.setdefault(key, {
+            "id": f"ssb:{TOTALS_TABLE}:{COUNTRY}:{key[1]}:{key[0]}", "table": TOTALS_TABLE, "region": COUNTRY, "scope": SCOPE,
+            "year": key[1], "function": key[0], "function_label": names.get(key[0], key[0]), "unit": "1000 kr", "marks": {},
+        })
+        field = TOTAL_ARTS[cell["KOKart0000"]]
+        record[field] = value
+        if value is None and position in marks:
+            record["marks"][field] = marks[position]
+    provenance = {"source_url": url, "table_updated": dataset.get("updated"), "retrieved_at": retrieved_at}
+    return [{**record, "provenance": provenance} for record in by_function.values()]
