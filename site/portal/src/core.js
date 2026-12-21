@@ -22,6 +22,40 @@ function el(tag, attrs, ...children) {
 const enc = encodeURIComponent;
 const link = (hash, text) => el("a", { href: "#" + hash }, text);
 const docName = (title, short) => short ? short.split(" – ")[0] : title;
+// A document with no articles has its sections made from its parts, and such a section's number is Lovdata's own name for
+// the part: "kapII", "kap3", "vedlegg3" (issue #224). It is a chapter or an appendix, shown by its own label ("Kapittel II",
+// "Vedlegg 3") and never with "§" before the internal name. ogl_publish.api.section_label keeps the same rule.
+const PART_WORDS = { kapittel: "Kapittel", kap: "Kapittel", vedlegg: "Vedlegg", del: "Del" };
+// The prefix also matches a slug made from a title ("Delegering", "Vedlegg-til-punkt-11"); such a title starts with the same
+// word and is then shown alone, so no head is made from the slug.
+const sectionPart = number => { const m = /^(kapittel|kap|vedlegg|del)[-_]?(.*)$/i.exec(String(number || "")); return m ? [PART_WORDS[m[1].toLowerCase()], m[2]] : null; };
+// Without its title, a part's name says its number only when it is a figure or a roman numeral of two letters or more
+// ("kap3", "kapII"). One letter may be a chapter letter ("kapA") or the first letter of the title ("kapR" for "Råd og
+// utvalg"), and the name alone cannot tell which: the word alone is given. A slug made from a title ("Delegering",
+// "Vedlegg-til-punkt-11") names no part at all (QA on PR 237).
+const PART_NUMBER = /^(\d+[a-z]?|[IVXLCDM]{2,})$/, PART_LETTER = /^[A-Z]?$/, NO_PART_NAMED = "Del av dokumentet";
+// A section's head alone: "§ 3", "art. 5" (or as the caller writes an article), or what a part's name alone can say of it.
+function sectionHead(number, art) {
+  const n = String(number || ""), part = sectionPart(n);
+  if (part) return PART_NUMBER.test(part[1]) ? part[0] + " " + part[1] : PART_LETTER.test(part[1]) ? part[0] : NO_PART_NAMED;
+  return n.startsWith("art-") ? (art || "Art. ") + n.slice(4) : "§ " + n;
+}
+// A section's head and title, as a reader names it.
+function sectionLabel(number, title, art) {
+  const n = String(number || ""), t = String(title || "").trim(), part = sectionPart(n), head = sectionHead(n, art);
+  if (part) {
+    const [word, own] = part;
+    if (!t || t === own || t.toLowerCase() === head.toLowerCase()) return head;
+    if (t.toLowerCase().startsWith(word.toLowerCase())) return t;   // "Vedlegg 3 Skjema …"
+    if (own && t.startsWith(own) && !/[0-9A-Za-zÆØÅæøå]/.test(t.charAt(own.length))) return word + " " + t;   // "3. Delegering …"
+    // The title does not carry the part's number, and the name may not be a number at all: Lovdata makes "kapR" from the
+    // title "Råd og utvalg". The title alone is the publisher's own words; no chapter is made up (QA on PR 237).
+    return t;
+  }
+  const said = /^(kapittel|vedlegg|del)\s+(\S+?)[.:]?(\s|$)/i.exec(t);
+  if (said && said[2] === n) return t;   // a part whose number is a bare figure, titled "Kapittel 3. …": the title says what it is
+  return head + (t && !t.startsWith("§") ? " " + t : "");
+}
 function marked(snippet) {  // "[word]" from the API becomes <mark>word</mark>; everything is set as text
   const out = [];
   for (const part of String(snippet || "").split(/(\[[^\]]*\])/)) out.push(part.startsWith("[") && part.endsWith("]") ? el("mark", {}, part.slice(1, -1)) : part);

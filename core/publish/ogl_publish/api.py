@@ -747,8 +747,60 @@ EXPLORE_NEWS = 40  # documents of the latest changes shown
 EXPLORE_TEXT = 700  # characters of a section's text carried in the slice
 
 
-def _section_name(number: str | None, title: str | None) -> str:
+# A document with no articles has its sections made from its parts, and such a section's number is Lovdata's own name
+# for the part: "kapII", "kap3", "vedlegg3" (issue #224). It is a chapter or an appendix, shown by its own label
+# ("Kapittel II", "Vedlegg 3") and never with "§" before the internal name. site/portal/src/core.js keeps the same rule.
+PART_WORDS = {"kapittel": "Kapittel", "kap": "Kapittel", "vedlegg": "Vedlegg", "del": "Del"}
+# The prefix also matches a slug made from a title ("Delegering", "Vedlegg-til-punkt-11"); such a title starts with the
+# same word and is then shown alone, so no head is made from the slug.
+PART_RE = re.compile(r"(kapittel|kap|vedlegg|del)[-_]?(.*)", re.I)
+PART_TITLE_RE = re.compile(r"(kapittel|vedlegg|del)\b", re.I)
+
+
+def section_part(number: str | None) -> tuple[str, str] | None:
+    """The kind of part and its own number, when a section's number is Lovdata's name for a chapter or an appendix."""
+    match = PART_RE.fullmatch(str(number or ""))
+    return (PART_WORDS[match.group(1).lower()], match.group(2)) if match else None
+
+
+# Without its title, a part's name says its number only when it is a figure or a roman numeral of two letters or more
+# ("kap3", "kapII"). One letter may be a chapter letter ("kapA") or the first letter of the title ("kapR" for "Råd og
+# utvalg"), and the name alone cannot tell which: the word alone is given. A slug made from a title ("Delegering",
+# "Vedlegg-til-punkt-11") names no part at all (QA on PR 237).
+PART_NUMBER_RE = re.compile(r"\d+[a-z]?|[IVXLCDM]{2,}")
+PART_LETTER_RE = re.compile(r"[A-Z]?")
+NO_PART_NAMED = "Del av dokumentet"
+
+
+def section_head(number: str | None) -> str:
+    """A section's head without its title: "§ 3", "Art. 5", or what the part's name alone can say of it."""
     number = str(number or "")
+    part = section_part(number)
+    if part:
+        word, own = part
+        if PART_NUMBER_RE.fullmatch(own):
+            return f"{word} {own}"
+        return word if PART_LETTER_RE.fullmatch(own) else NO_PART_NAMED
+    return "Art. " + number[4:] if number.startswith("art-") else "§ " + number
+
+
+def section_label(number: str | None, title: str | None) -> str:
+    number, title = str(number or ""), (title or "").strip()
+    part = section_part(number)
+    if part:
+        word, own = part
+        head = section_head(number)
+        if not title or title == own or title.lower() == head.lower():
+            return head
+        if title.lower().startswith(word.lower()):  # "Vedlegg 3 Skjema …"
+            return title
+        if own and title.startswith(own) and not title[len(own):len(own) + 1].isalnum():  # "3. Delegering …"
+            return f"{word} {title}"
+        # The title does not carry the part's number, and the name may not be a number at all: Lovdata makes "kapR"
+        # from the title "Råd og utvalg". The title alone is the publisher's own words; no chapter is made up (QA on PR 237).
+        return title
+    if title and (m := PART_TITLE_RE.match(title)) and re.match(rf"\s+{re.escape(number)}\b", title[m.end():]):
+        return title  # a part whose number is a bare figure, titled "Kapittel 3. …": the title says what it is
     head = "Art. " + number[4:] if number.startswith("art-") else "§ " + number
     return head + (" " + title if title and not title.startswith("§") else "")
 
@@ -796,7 +848,7 @@ def explore_graph(db: sqlite3.Connection) -> dict[str, Any]:
         if row is None:
             continue
         text = row["text"] or ""
-        nodes[key] = {"id": key, "t": "section", "name": _section_name(row["number"], row["title"]), "doc": row["document_id"], "status": row["status"],
+        nodes[key] = {"id": key, "t": "section", "name": section_label(row["number"], row["title"]), "doc": row["document_id"], "status": row["status"],
                       "text": text[:EXPLORE_TEXT], "text_cut": len(text) > EXPLORE_TEXT, "referring": row["referring_documents"], "regs": row["regulations_under"]}
         document(row["document_id"])
         edge(key, row["document_id"], "DEL_AV")
