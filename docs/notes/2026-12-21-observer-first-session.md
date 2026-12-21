@@ -42,12 +42,14 @@ So the code starts clean from a fresh copy. What does not start clean is everyth
 
 ## 3. Findings
 
+The figures below are as of main at 40b97b4 on 21 Dec 2026 and will drift; any page built from them should compute them, not copy them.
+
 What works, first: main is protected, every merge has a green check, QA's median time from pull request to merge is about half an hour (99 merged, longest 10.6 h), the docs linter holds the front matter, and the hard rules in AGENTS.md are written as checks where they can be.
 
-1. **Most learning is prose, and it lives outside what travels** (patterns 1 and 3). QA's warnings ("do not let a string test stand in for looking", the 901 px page, "Ikke validert" where the claim stands) are text in a handover note. QA's suite runner, merge guard and eight browser scripts are on one machine's disk (#176). A new QA session starts with none of them running.
+1. **Most learning is prose, and it lives outside what travels** (patterns 1 and 3). QA's warnings ("do not let a string test stand in for looking", the 901 px page, "Ikke validert" where the claim stands) are text in a handover note. QA's suite runner, merge guard, browser scripts and a `LESSONS.md` are in `scripts/qa/` on QA's working branch `claude/great-shannon-6a6b37`, not on main (#176). A session that starts from main starts with none of them running.
 2. **The loop is open** (pattern 2). The proposal to Digdir promises measured results (missed references for UC1, reference precision for UC2, alert quality for UC5). None exists. No change so far named its count before it was made.
 3. **The owner is the queue** (pattern 7). Two producers ask; one person answers, in chat, with no list. Questions waiting on the owner are scattered across at least eight issues. Nothing counts asks against answers.
-4. **Infrastructure debt.** 111 branches on GitHub: 67 already merged and not deleted, 44 not merged, many from the first days (`claude/4-id-normalisation`, `claude/great-shannon-6a6b37`). Seven pull requests open at once, against the handover note's own advice of two or three. Issues #8–#23 from the first epics still carry `needs-qa` and `start-now` labels that no longer mean anything; `track:claude` and `track:builder` predate the two-session model. No issue is labelled `agent-ready`, so AGENTS.md section 1 leads an outside agent to nothing.
+4. **Infrastructure debt.** 111 branches on GitHub: 67 already merged and not deleted, 44 not merged, many from the first days (`claude/4-id-normalisation`); `claude/great-shannon-6a6b37` is QA's working branch and is not stale. Seven pull requests open at once, against the handover note's own advice of two or three. Issues #8–#23 from the first epics still carry `needs-qa` and `start-now` labels that no longer mean anything; `track:claude` and `track:builder` predate the two-session model. No issue is labelled `agent-ready`, so AGENTS.md section 1 leads an outside agent to nothing.
 5. **The seed pack does not exist.** A new entity gets AGENTS.md, CONTRACT.md and a long handover note. It starts with zero learnings running beyond the test suite.
 
 ## 4. The two needs handed on
