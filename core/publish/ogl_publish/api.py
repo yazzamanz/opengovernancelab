@@ -911,6 +911,33 @@ def section_head(number: str | None) -> str:
     return NO_PART_NAMED
 
 
+ARTICLE_WORD_RE = re.compile(r"(?:artikkel|art\.?)\s*", re.I)
+
+
+def _own_number(number: str) -> str | None:
+    """The number a section's or an article's head is made from; None for a name made from a title ("Fond")."""
+    if number.startswith("art-"):
+        return number[4:]
+    if article := ARTICLE_TAIL_RE.fullmatch(number):
+        return article.group(1)
+    return number if SECTION_NUMBER_RE.fullmatch(number) else None
+
+
+def section_own_title(number: str | None, title: str | None) -> str:
+    """A section's own title, or "" when it says nothing the head does not (issue #262).
+
+    Lovdata gives each section of Grunnloven the title "§ 100", and the law graph gives an untitled article "Art 5": the
+    head again, which is shown once. A title that starts with "§" is not shown either. core.js sectionOwnTitle keeps the
+    same rule."""
+    title = (title or "").strip()
+    if not title or title.startswith("§"):
+        return ""
+    bare = title[m.end():] if (m := ARTICLE_WORD_RE.match(title)) else title
+    bare = re.sub(r"[.:]$", "", bare).strip()
+    own = _own_number(str(number or ""))
+    return "" if own is not None and bare.lower() == own.lower() else title
+
+
 def section_label(number: str | None, title: str | None) -> str:
     number, title = str(number or ""), (title or "").strip()
     part = section_part(number)
@@ -929,7 +956,7 @@ def section_label(number: str | None, title: str | None) -> str:
     if title and (m := PART_TITLE_RE.match(title)) and re.match(rf"\s+{re.escape(number)}\b", title[m.end():]):
         return title  # a part whose number is a bare figure, titled "Kapittel 3. …": the title says what it is
     head = section_head(number)
-    own_title = title if title and not title.startswith("§") else ""  # a title that is only "§ " and the name says nothing
+    own_title = section_own_title(number, title)
     if head == NO_PART_NAMED:
         return own_title or head
     return head + (" " + own_title if own_title else "")

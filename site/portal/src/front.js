@@ -186,7 +186,7 @@ function citationBlock(cite) {
       link("section/" + enc(s.id), "Gå til " + docName(s.document_title, s.document_short_title) + " " + sectionHead(s.number)),
       // Two documents can share a name (the forvaltningsloven of 1967 and of 2025); the id as Lovdata writes it tells them apart.
       cite.documents.length > 1 ? [" ", el("span", { class: "soft id" }, "(" + citeId(s.document_id) + ")")] : null,
-      s.title ? el("span", { class: "soft" }, " " + s.title) : null,
+      sectionOwnTitle(s.number, s.title) ? el("span", { class: "soft" }, " " + sectionOwnTitle(s.number, s.title)) : null,
       s.status && s.status !== "in_force" ? el("span", { class: "tag" }, "opphevet paragraf") : null))),
     several ? el("p", { class: "soft" }, "Nummeret står mer enn én gang, i en del eller et vedlegg som begynner på nytt eller i flere dokumenter med samme navn. Alle vises.") : null,
     el("p", { class: "soft" }, "Lest som en henvisning til en paragraf. Treffene under er fra ordsøket."));
