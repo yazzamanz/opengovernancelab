@@ -408,3 +408,30 @@ def test_a_basis_read_from_running_text_is_never_shown_or_counted_as_issued_unde
                 "const basis = incoming.data.filter(issuedUnder), inText = incoming.data.filter(basisInText)"):
         assert use in page, use
     assert "så de er ikke talt med over." in page and "Programmet skiller ikke de to." in page
+
+
+def test_the_kommune_page_counts_only_changes_inside_the_window_and_dates_each_one():
+    """Issue #222: a law's latest change from 2014 is not news. Each item carries its day, the count keeps to a window the reader
+    picks (from 1 January last year unless widened), a row with no day is never inside a window, and the page says by the
+    number that only each law's latest change is counted."""
+    page = portal_page(ROOT / "site" / "portal")
+    lab = page[page.index("// ---- for a kommune"):]
+    helpers = "\n".join(line for line in lab.splitlines() if line.startswith(("const changedFrom = ", "const WINDOWS = ", "const windowStart = ")))
+    rows = [{"id": "krisesenter", "in_force": "2026-01-01"}, {"id": "bibliotek-1", "in_force": "2014-01-01"}, {"id": "bibliotek-4", "in_force": "2014-01-01"},
+            {"id": "uten-dag", "in_force": None}, {"id": "nyttaar", "in_force": "2025-01-01"}, {"id": "nyttaarsaften", "in_force": "2024-12-31"}]
+    script = helpers + f"""
+const rows = {json.dumps(rows)}, now = new Date(2026, 11, 21), ids = from => changedFrom(rows, from).map(r => r.id);
+process.stdout.write(JSON.stringify({{ starts: WINDOWS.map(w => windowStart(w[0], now)), first: WINDOWS[0][0],
+  last_year: ids(windowStart("1", now)), ten: ids(windowStart("10", now)), every: ids(windowStart("alle", now)) }}));"""
+    done = subprocess.run([NODE, "-e", script], capture_output=True, text=True, check=True)
+    out = json.loads(done.stdout)
+    assert out["first"] == "1" and out["starts"] == ["2025-01-01", "2023-01-01", "2016-01-01", None]
+    assert out["last_year"] == ["krisesenter", "nyttaar"]                                      # the 2014 changes and the row with no day are out
+    assert out["ten"] == ["krisesenter", "nyttaar", "nyttaarsaften"]
+    assert out["every"] == [r["id"] for r in rows]                                              # widened to all: nothing is left out
+    assert '"siste endring i loven, fra " + day(r.in_force)' in lab and '"siste endring i loven, uten dato i dataene"' in lab
+    assert "Bare den siste endringen i hver lov telles, ikke de før den." in lab                # next to the number, in the tile
+    assert '"Ikke med i tallet: eldre eller uten dato ("' in lab
+    assert 'changed.page.with_service_types' not in lab                                         # the tile no longer shows the undated total
+    for word in ("opphevet", "innsparing", "sparer"):
+        assert word not in lab[lab.index("const changedFrom"):lab.index("show(trailBar()")]
