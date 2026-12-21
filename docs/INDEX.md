@@ -15,6 +15,7 @@ Path, type, status, date, and related issues and pull requests. The convention i
 | [docs/research/2026-12-19-linking-services-to-forskrifter.md](research/2026-12-19-linking-services-to-forskrifter.md) | research | proposed | 2026-12-19 | issues #8, #23; PR #38 |
 | [docs/research/2026-12-21-hjemmel-i-in-running-text.md](research/2026-12-21-hjemmel-i-in-running-text.md) | research | proposed | 2026-12-21 | issue #174 |
 | [docs/research/2026-12-21-personas-and-interaction-ideas.md](research/2026-12-21-personas-and-interaction-ideas.md) | research | proposed | 2026-12-21 | issues #159, #160, #161, #162, #163, #164, #165, #166 |
+| [docs/research/2026-12-21-regel-ide-lessons-for-precision-and-services.md](research/2026-12-21-regel-ide-lessons-for-precision-and-services.md) | research | proposed | 2026-12-21 | issues #23, #116, #198, #201, #202 |
 | [docs/research/2026-12-19-service-to-law-linking-norway.md](research/2026-12-19-service-to-law-linking-norway.md) | research | proposed | 2026-12-19 | issues #8, #9, #23 |
 | [docs/research/2026-12-19-norwegian-consultations-and-bills-data.md](research/2026-12-19-norwegian-consultations-and-bills-data.md) | research | proposed | 2026-12-19 | issues #119, #121 |
 | [docs/research/2026-12-20-value-cases-on-current-foundation.md](research/2026-12-20-value-cases-on-current-foundation.md) | research | proposed | 2026-12-20 | issues #116, #117, #118, #119, #120, #121, #122, #123, #124 |
