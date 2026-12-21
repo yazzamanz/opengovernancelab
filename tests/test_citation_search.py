@@ -218,7 +218,7 @@ def test_the_search_view_asks_for_a_citation_only_when_the_query_has_the_sign():
 
 @needs_node
 def test_two_laws_of_one_name_are_told_apart_by_their_id():
-    # As the pack of 21 Dec 2026 has it: the forvaltningsloven of 1967 and the one of 2025 are both in force.
+    # As the pack of 21 Dec 2026 has it: the forvaltningsloven of 1967 and the one of 2025 are both in the pack; the one of 2025 is not in force (issue #255).
     cite_data = {"name": "forvaltningsloven", "number": "17",
                  "documents": [{"id": "law:1967-02-10-0", "kind": "law", "title": "Lov om behandlingsmåten i forvaltningssaker (forvaltningsloven)",
                                 "short_title": "Forvaltningsloven – fvl"},
