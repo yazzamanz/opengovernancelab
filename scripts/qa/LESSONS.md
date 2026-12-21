@@ -68,3 +68,12 @@ build from one that never ran (credits spent, or a queue) without the owner's De
 - 30 minutes with no change: stop merging to main and ask the owner for the Deploys page. Since PR 190, the
   log's last lines name the step that failed.
 - Previews are full builds too. With several builders pushing, they can use up the credits that production needs.
+
+## A display rule checked only on hand-picked cases (21 Dec, PR 237)
+PR 237 changed how a section is named ("§ kapII" became "Kapittel II"). Its tests covered the cases from the
+issue, and Python and JS agreed on them. Run over all 99,862 sections of a real build, the rule also made
+"Kapittel R Råd og utvalg" for 44 sections whose Lovdata name (`kapR`) comes from the title's first letter:
+a chapter that does not exist. Rule now: when a PR changes how data is turned into words on the page, run the new
+function over every row of a real build. Count the shapes, read a sample of each and every fall-through case, and
+check that the Python and JS copies agree on every row (extract the JS function and run it with node). Script:
+dump (number, title, python label) to JSON, then `new Function(core.js slice)` in node.
