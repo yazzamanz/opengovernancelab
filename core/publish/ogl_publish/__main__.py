@@ -20,7 +20,7 @@ LOVDATA = "Inneholder data under Norsk lisens for offentlige data (NLOD 2.0) til
 
 def _build(args: argparse.Namespace) -> int:
     # The steps read the sources and need the parser; loading and serving a build do not, so they are imported here.
-    from .steps import changedsections, changes, duties, euacts, forms, lawcases, lawgraph, origin, screening, servicecosts, services
+    from .steps import changedsections, changes, duties, euacts, forms, kostrafunctions, lawcases, lawgraph, origin, rundskrivcomments, screening, servicecosts, services
 
     steps = [lawgraph.run, euacts.run, changes.run]
     if args.forms or args.form_links:
@@ -74,11 +74,25 @@ def _build(args: argparse.Namespace) -> int:
         inputs.append(Input(name=services.CATALOGUE, path=str(args.catalogue_services), source="fdk", licence="CC0-1.0 (as the dataset's page states it; not marked verified in the contract)",
                             licence_verified=False, attribution=FDK, content_sha256=services.records_sha256(args.catalogue_services), sha256_covers=services.COVERS))
         steps.append(services.run)  # after forms and service areas: it points at both
+    if args.kostra_functions:
+        # SSB's sums for the whole country per KOSTRA function (issue #191). SSB states CC BY 4.0; the contract does not mark it verified.
+        inputs.append(Input(name=kostrafunctions.INPUT, path=str(args.kostra_functions), source="ssb-kostra", licence="CC-BY-4.0 (as SSB states it; not marked verified in the contract)",
+                            licence_verified=False, attribution=SSB, content_sha256=kostrafunctions.records_sha256(args.kostra_functions), sha256_covers=kostrafunctions.COVERS))
+        steps.append(kostrafunctions.run)  # after services: it names the service types of each function
     if args.duties:
         # This project's own reading of the laws in the graph: the words are Lovdata's, the marking is ours and is not reviewed.
         inputs.append(Input(name=duties.INPUT, path=str(args.duties), source="lovdata, read by ogl_ontology.duties", licence="NLOD-2.0",
                             licence_verified=True, attribution=LOVDATA))
         steps.append(duties.run)
+    if args.rundskriv_comments:
+        # Helsedirektoratet's comments to the sections of the laws it publishes "med kommentarer". The directorate states NLOD for
+        # the content of its open data APIs; these are ordinary web pages, so the licence is not marked as verified (rule 6). The
+        # owner gave the source his yes on 21 December 2026 (issue #191).
+        inputs.append(Input(name=rundskrivcomments.INPUT, path=str(args.rundskriv_comments), source="helsedirektoratet",
+                            licence="NLOD (as Helsedirektoratet states it for its open data; not marked verified for these pages)",
+                            licence_verified=False, attribution="Kilde: Helsedirektoratet",
+                            content_sha256=rundskrivcomments.records_sha256(args.rundskriv_comments), sha256_covers=rundskrivcomments.COVERS))
+        steps.append(rundskrivcomments.run)
     steps.append(changedsections.run)  # after forms, services and duties: it counts what rests on a changed section
     steps.append(screening.run)  # last: it counts what the steps before it made
     build = Build(inputs)
@@ -170,7 +184,9 @@ def main(argv: list[str] | None = None) -> int:
     build.add_argument("--kommune-costs", type=Path, help="kommune_service_costs.jsonl from core/ontology/lab/run_kommune_costs.py: KOSTRA accounts and users per service area")
     build.add_argument("--service-types", type=Path, help="service_types.jsonl from python -m ogl_ontology.services: the project's draft list of the services of kommuner")
     build.add_argument("--catalogue-services", type=Path, help="fdk_services.jsonl from python -m public_services fdk: the services in Felles datakatalog")
+    build.add_argument("--kostra-functions", type=Path, help="ssb_kostra_function_totals.jsonl from python -m ssb_pxweb function-totals: the whole country's spending per KOSTRA function")
     build.add_argument("--duties", type=Path, help="kommune_duty_sections.jsonl from python -m ogl_ontology.duties, run on the same graph")
+    build.add_argument("--rundskriv-comments", type=Path, help="helsedirektoratet_commentaries.jsonl from python -m helsedirektoratet commentaries")
     build.add_argument("--retrieved-at", help="when the packs were fetched")
     build.add_argument("--out", type=Path, required=True, help="the folder that holds builds")
     build.add_argument("--publish", action="store_true", help="point current.json at the build when it passes")

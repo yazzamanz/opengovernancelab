@@ -7,6 +7,7 @@
 <meta name="description" content="Betaversjon. Et privat initiativ og åpent kildekodeprosjekt, ikke en offentlig tjeneste. Kunnskapsgraf over gjeldende norske lover og sentrale forskrifter: hva som viser til en paragraf, hvilke EU-rettsakter regelverket lenker til, og søk i lovteksten.">
 <style>
 <!-- include: styles.css -->
+<!-- include: explore.css -->
 </style>
 </head>
 <body>
@@ -19,6 +20,7 @@
     </a>
     <nav aria-label="Hovedmeny">
       <ul>
+        <li><a href="#utforsk">Utforsk</a></li>
         <li><a href="#bruk">Bruksområder</a></li>
         <li><a href="#om-dataene">Om dataene</a></li>
         <li><a href="#feedback">Si fra</a></li>
@@ -39,7 +41,7 @@
         <option value="document">i titler</option>
       </select>
       <button type="submit">Søk</button>
-      <p class="soft hint" id="q-hint">Søket finner ord slik de er skrevet. En stjerne til slutt finner ord som begynner slik: <code>barnehage*</code></p>
+      <p class="soft hint" id="q-hint">Søket finner ord slik de er skrevet, på bokmål eller nynorsk som i teksten. En stjerne til slutt finner ord som begynner slik: <code>barnehage*</code></p>
     </form>
   </div>
 </div>
@@ -91,7 +93,9 @@
 <!-- include: front.js -->
 <!-- include: lists.js -->
 <!-- include: explorer.js -->
+<!-- include: explore.js -->
 <!-- include: services.js -->
+<!-- include: kostra.js -->
 <!-- include: storting.js -->
 <!-- include: lab.js -->
 <!-- include: share.js -->

@@ -94,6 +94,27 @@ def test_a_word_in_too_many_sections_is_left_out_and_named(tmp_path: Path, monke
     index = read(tmp_path / "dist", "search/index.json")
     assert index["too_common"] == ["loven"] and sections_with(tmp_path / "dist", "loven") == []
     assert sections_with(tmp_path / "dist", "barnehager") == [R1]
+    build = read(tmp_path / "dist", "build.json")  # the words left out are named before anyone searches for them
+    assert any(c.startswith("A word that stands in more than 1 sections is not searched for: loven.") for c in build["caveats"]["search"])
+    assert any(c.startswith("Et ord som står i mer enn 1 paragrafer, søkes det ikke etter: loven.") for c in build["caveats_nb"]["search"])
+
+
+def test_the_search_says_how_bokmal_and_nynorsk_are_searched(exported):
+    """Issue #124: the search answer says that every file is searched alike, that a word is found only in the form the text
+    has it, and that the Constitution is searched in bokmål only. What it says of æ, ø and å holds for both the API and the files."""
+    from ogl_publish.api import NORWEGIAN, SEARCH_LANGUAGE
+
+    folder, api, _ = exported
+    build = read(folder, "build.json")
+    assert SEARCH_LANGUAGE in build["caveats"]["search"] and NORWEGIAN[SEARCH_LANGUAGE] in build["caveats_nb"]["search"]
+    assert "only Norwegian" in SEARCH_LANGUAGE and "Constitution is searched in bokmål only" in SEARCH_LANGUAGE
+    assert any(c.endswith("; no word in this build does.") for c in build["caveats"]["search"])
+    for where in ("section", "document"):
+        body = get(api, "/v1/search", f"q=pr%C3%B8ving&in={where}")
+        assert SEARCH_LANGUAGE in body["caveats"] and NORWEGIAN[SEARCH_LANGUAGE] in body["caveats_nb"]
+    assert sections_with(folder, "prøving") and get(api, "/v1/search", "q=pr%C3%B8ving")["data"]
+    for other in ("proving", "proeving"):  # ø is not matched with o or oe
+        assert sections_with(folder, other) == [] and get(api, "/v1/search", f"q={other}")["data"] == []
 
 
 def test_a_large_file_of_words_is_split_by_the_third_letter(tmp_path: Path, monkeypatch):

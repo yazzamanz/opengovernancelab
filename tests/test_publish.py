@@ -12,7 +12,7 @@ import pytest
 from ogl_publish.api import FORMS_LICENCE, ROUTES, Api, openapi
 from ogl_publish.build import Build, BuildFailed, Input, publish
 from ogl_publish.portal import page as portal_page
-from ogl_publish.steps import changedsections, changes, duties, euacts, forms, lawcases, lawgraph, origin, screening, servicecosts, services
+from ogl_publish.steps import changedsections, changes, duties, euacts, forms, lawcases, lawgraph, origin, rundskrivcomments, screening, servicecosts, services
 from ogl_publish.store import load, open_readonly
 from ogl_publish.tables import Column, Table, TableError, write_table
 
@@ -231,6 +231,23 @@ LAW_CASES = [
     # a case carried over is in two sessions' lists: one case, and the newer answer is the one kept
     law_case(900, "2020-2021", "Endringer i lov om prøving", [DECISION], [DECISION], [COUNTED, NOT_COUNTED], finished=True),
 ]
+HELSEDIR = dict(source="helsedirektoratet", licence="NLOD (as Helsedirektoratet states it for its open data; not marked verified for these pages)", licence_verified=False, attribution="Kilde: Helsedirektoratet")
+RUNDSKRIV = "proveloven-med-kommentarer"
+
+
+def comment_record(section: str, comment: str, rundskriv: str = RUNDSKRIV) -> dict:
+    """One block of a directorate's page 'med kommentarer', as the connector helsedirektoratet writes it."""
+    document, anchor = section.split(":")[1], section.split(":")[2]
+    page = f"https://www.helsedirektoratet.no/rundskriv/{rundskriv}/kapittel-1"
+    return {"id": f"helsedirektoratet:{rundskriv}:{document}:{anchor}", "rundskriv": rundskriv, "chapter_page": "kapittel-1", "page_url": page,
+            "section_url": f"{page}#{anchor}", "document_id": f"law:{document}", "section_id": section, "lovdata_url": f"NL/lov/{document}/§1",
+            "heading": "§ 1. Formål", "comment": comment, "comment_characters": len(comment), "last_changed": "2025-05-28",
+            "provenance": {"page_url": page, "page_sha256": "0" * 64, "retrieved_at": "2026-12-21T11:52:01Z"}}
+
+
+COMMENTS = [comment_record(S1, "Bestemmelsen sier hva loven skal sikre."), comment_record(S2, ""),
+            comment_record("section:2001-01-01-1:paragraf-9", "En paragraf som ikke er i loven.")]
+
 STORTINGET = dict(source="stortinget", licence="NLOD", licence_verified=True, attribution="Kilde: Stortinget, data.stortinget.no")
 # A law decision can become two laws (three have since 2001, for example vedtak-202425-041): a second act that names the same decision.
 SECOND_ACT = "law:2020-06-26-99"
@@ -252,6 +269,7 @@ def make_build(tmp_path: Path, graph: dict | None = None, **stated) -> Build:
     (tmp_path / "area_links.jsonl").write_text("".join(json.dumps(c) + "\n" for c in AREA_LINKS), "utf-8")
     (tmp_path / "kommune_costs.jsonl").write_text("".join(json.dumps(c) + "\n" for c in KOMMUNE_COSTS), "utf-8")
     (tmp_path / "service_types.jsonl").write_text("".join(json.dumps(c) + "\n" for c in SERVICE_TYPES), "utf-8")
+    (tmp_path / "comments.jsonl").write_text("".join(json.dumps(c) + "\n" for c in COMMENTS), "utf-8")
     (tmp_path / "catalogue.jsonl").write_text("".join(json.dumps(c) + "\n" for c in CATALOGUE), "utf-8")
     brreg = dict(source="brreg-oppgaveregisteret", licence="NLOD-2.0 (not confirmed by the publisher)", licence_verified=False, attribution="Brønnøysundregistrene")
     build = Build([Input(name="law_graph", path=str(path), **lovdata),
@@ -268,7 +286,9 @@ def make_build(tmp_path: Path, graph: dict | None = None, **stated) -> Build:
                          sha256_covers=servicecosts.COVERS),
                    Input(name="service_types", path=str(tmp_path / "service_types.jsonl"), **lovdata),
                    Input(name="catalogue_services", path=str(tmp_path / "catalogue.jsonl"), **FDK, content_sha256=services.records_sha256(tmp_path / "catalogue.jsonl"),
-                         sha256_covers=services.COVERS)])
+                         sha256_covers=services.COVERS),
+                   Input(name="helsedirektoratet_commentaries", path=str(tmp_path / "comments.jsonl"), **HELSEDIR,
+                         content_sha256=rundskrivcomments.records_sha256(tmp_path / "comments.jsonl"), sha256_covers=rundskrivcomments.COVERS)])
     lawgraph.run(build, {})
     euacts.run(build, {})
     changes.run(build, {})
@@ -278,6 +298,7 @@ def make_build(tmp_path: Path, graph: dict | None = None, **stated) -> Build:
     servicecosts.run(build, {})
     services.run(build, {})
     duties.run(build, {})
+    rundskrivcomments.run(build, {"fewest_rundskriv_comments": 1})
     changedsections.run(build, {})
     screening.run(build, {})
     return build
@@ -373,6 +394,8 @@ def test_the_database_file_is_named_by_the_build_and_cannot_be_written(tmp_path:
 def test_every_route_answers_with_the_envelope(api: Api):
     queries = {"/v1/lookup": f"document={LAW}&number=1", "/v1/search": "q=prøving"}
     for route in ROUTES:
+        if route.path == "/v1/kostra-functions":   # this build has no such table; tests/test_kostra_portal.py checks the envelope on one that has
+            continue
         path = route.path.replace("{id}", S1 if "/sections/" in route.path else FORM if route.path == "/v1/forms/{id}" else DECISION if "law-decisions" in route.path else AREA if "service-areas" in route.path else TYPE if "service-types" in route.path else LAW).replace("{act}", "32009l0103").replace("{code}", "0301")
         body = get(api, path, queries.get(route.path, ""))
         assert set(body) >= {"data", "build", "provenance", "statements", "caveats"}, route.path
@@ -389,6 +412,8 @@ def test_every_route_answers_with_the_envelope(api: Api):
                     assert entry["source"] == "ssb-kostra" and entry["licence_verified"] is False and "CC-BY-4.0" in entry["licence"]
                 elif entry["input"] == "storting_law_cases":   # Stortinget's data service states NLOD in its terms
                     assert entry["source"] == "stortinget" and entry["licence"] == "NLOD" and entry["licence_verified"] is True
+                elif entry["input"] == "helsedirektoratet_commentaries":   # the directorate states NLOD for its open data APIs, not for these pages
+                    assert entry["source"] == "helsedirektoratet" and entry["licence_verified"] is False and "not marked verified" in entry["licence"]
                 elif entry["input"] == "law_origin":   # Lovtidend: Lovdata's list names no licence for the files, and every answer built on them says so
                     assert entry["source"] == "lovdata-lovtidend" and entry["licence_verified"] is False and "not stated" in entry["licence"]
                 else:
@@ -801,6 +826,8 @@ def test_a_sections_history_is_the_acts_its_note_names_newest_first(api: Api):
     assert all(r["note"].startswith("Endret ved lover 7 mai 2010 nr. 16") for r in body["data"])
     assert get(api, f"/v1/sections/{S2}/changes")["data"] == [] and any("as it stands, not as it stood" in c for c in body["caveats"])
     assert body["statements"]["link_class"] == "asserted" and len(body["caveats_nb"]) == len(body["caveats"])
+    # issue #119: the answer says the list is complete from no year, in both languages
+    assert any("It is not complete from any year" in c for c in body["caveats"]) and any("ikke fullstendig fra noe bestemt år" in c for c in body["caveats_nb"])
 
 
 def test_an_act_in_a_sections_history_comes_with_the_storting_decision_lovtidend_names(api: Api):
@@ -885,6 +912,7 @@ def test_a_build_without_lovtidend_says_nothing_of_where_acts_came_from(tmp_path
     assert status == 200 and all("origin" not in r for r in body["data"]) and not any("Lovtidend" in c for c in body["caveats"])
     assert [e["input"] for e in body["provenance"]] == ["laws_pack"] and without.answer("GET", f"/v1/documents/{LAW}/origin", "")[0] == 404
     assert without.answer("GET", "/v1/law-decisions", "")[0] == 404 and without.answer("GET", "/v1/service-areas", "")[0] == 404 and without.answer("GET", "/v1/service-types", "")[0] == 404
+    assert without.answer("GET", "/v1/explore", "")[0] == 404   # the Explore slice is drawn around the service types
 
 
 # --- services of kommuner and the catalogue's services (issue #23) -----------------------------------------------
@@ -905,6 +933,36 @@ def test_a_service_type_comes_with_the_sections_it_is_read_from_and_says_it_is_a
     assert body["statements"]["review_status"] == "unreviewed" and "drafted by an AI session" in body["caveats"][0] and "not complete" in body["caveats"][0]
     assert [t["id"] for t in get(api, f"/v1/sections/{S2}/service-types")["data"]] == [TYPE] and get(api, f"/v1/sections/{R1}/service-types")["data"] == []
     assert [t["id"] for t in get(api, "/v1/service-types")["data"]] == [TYPE_GONE, TYPE]
+
+
+def test_the_explore_slice_holds_the_service_types_their_sections_and_what_the_build_links_to_them(api: Api):
+    """Issue #185: the full-screen Explore view draws this slice; every edge is one the build holds."""
+    body = get(api, "/v1/explore")
+    nodes = {n["id"]: n for n in body["data"]["nodes"]}
+    edges = {(e["s"], e["o"], e["k"]): e for e in body["data"]["edges"]}
+    assert {TYPE, TYPE_GONE, S1, S2, LAW} <= set(nodes)
+    assert nodes[TYPE]["t"] == "service" and nodes[TYPE]["unreviewed"] is True and nodes[TYPE]["name"] == "Prøving for barn"
+    # the draft's links, with the role the draft gives each section; a basis not in the build gives no edge and no node
+    assert edges[(TYPE, S2, "GRUNNLAG")]["role"] == "right" and edges[(TYPE, S1, "GRUNNLAG")]["role"] == "duty"
+    assert not [e for e in edges if e[0] == TYPE_GONE]
+    assert (S1, LAW, "DEL_AV") in edges and nodes[S1]["doc"] == LAW and nodes[S1]["name"].startswith("§ 1")
+    # a regulation comes in only where its header names one of the sections as basis
+    assert [e for e in edges if e[2] == "HJEMLER"] == [(REG, S2, "HJEMLER")] and nodes[REG]["t"] == "forskrift"
+    assert all(e[0] in nodes and e[1] in nodes for e in edges)
+    # the latest changes, in the order /v1/changes gives them
+    changed = [r["document_id"] for r in get(api, "/v1/changes", "limit=40")["data"]]
+    assert [n["doc"] for n in body["data"]["news"]] == changed[: len(body["data"]["news"])]
+    assert body["statements"]["review_status"] == "unreviewed" and "Nothing is scored or ranked" in body["caveats"][0]
+
+
+def test_the_explore_slice_never_takes_hjemmel_i_in_running_text_for_the_basis_a_regulation_is_issued_under(tmp_path: Path):
+    """Issue #174 holds in the Explore view too: its HJEMLER links are only those a regulation's header names."""
+    graph = small_graph()
+    graph["edges"].append({"id": "edge:HJEMLER:text", "type": "HJEMLER", "from": REG, "to": S1, "evidence": "hjemmel i"})
+    api = Api(load(make_build(tmp_path, graph).write(tmp_path / "builds"), tmp_path / "served"))
+    assert get(api, f"/v1/sections/{S1}/referred-by", "type=HJEMLER")["data"]   # the mention is in the build
+    edges = [(e["s"], e["o"]) for e in get(api, "/v1/explore")["data"]["edges"] if e["k"] == "HJEMLER"]
+    assert edges == [(REG, S2)]
 
 
 def test_a_basis_whose_section_is_not_in_the_build_is_kept_and_not_called_repealed(api: Api):
@@ -1507,3 +1565,43 @@ def test_the_licence_mark_cannot_be_lifted_by_the_build(tmp_path: Path):
         build.tables.pop(name)
     forms.run(build, {})
     assert not next(c for c in build.checks if "licence is marked as not confirmed" in c["check"])["passed"]
+
+
+# --- a directorate's comments to sections (issue #191) -------------------------------------------------------
+
+def test_a_directorates_comment_is_under_its_section_in_its_own_words(api: Api):
+    body = get(api, f"/v1/sections/{S1}/comments")
+    [row] = body["data"]
+    assert row["comment"] == "Bestemmelsen sier hva loven skal sikre." and row["issuer"] == "Helsedirektoratet"
+    assert row["comment_characters"] == len(row["comment"]) and row["last_changed"] == "2025-05-28" and row["page_url"].startswith("https://www.helsedirektoratet.no/")
+    assert body["statements"]["link_class"] == "asserted" and "not the law" in body["caveats"][0]
+    assert [e["input"] for e in body["provenance"]] == ["helsedirektoratet_commentaries"]
+
+
+def test_a_block_without_a_comment_and_a_section_not_in_the_graph_are_left_out(tmp_path: Path):
+    build = make_build(tmp_path)
+    assert [r["section_id"] for r in build.rows("rundskriv_comment")] == [S1]
+    notes = build.notes["rundskriv_comments"]
+    assert notes["blocks_without_a_comment"] == 1 and notes["sections_not_in_the_graph"] == [COMMENTS[2]["id"]]
+
+
+def test_too_few_comments_fail_the_build(tmp_path: Path):
+    build = make_build(tmp_path)
+    build.tables.pop("rundskriv_comment")
+    rundskrivcomments.run(build, {})
+    assert any(c["check"].startswith("rundskriv comments: the directorate's pages were read whole") and not c["passed"] for c in build.checks)
+
+
+def test_every_caveat_a_route_gives_has_its_norwegian_sentence(api: Api):
+    """A caveat without a Norwegian entry falls back to English on a Norwegian page; this catches it for every route."""
+    queries = {"/v1/lookup": f"document={LAW}&number=1", "/v1/search": "q=prøving"}
+    missing = {}
+    for route in ROUTES:
+        if route.path == "/v1/kostra-functions":   # this build has no such table; tests/test_kostra_portal.py checks its caveats on one that has
+            continue
+        path = route.path.replace("{id}", S1 if "/sections/" in route.path else FORM if route.path == "/v1/forms/{id}" else DECISION if "law-decisions" in route.path else AREA if "service-areas" in route.path else TYPE if "service-types" in route.path else LAW).replace("{act}", "32009l0103").replace("{code}", "0301")
+        body = get(api, path, queries.get(route.path, ""))
+        untranslated = [c for c, nb in zip(body["caveats"], body["caveats_nb"]) if c == nb]
+        if untranslated:
+            missing[route.path] = untranslated
+    assert missing == {}

@@ -40,6 +40,11 @@ REFERENCES_COVER = ("References are those the documents themselves state: links 
 SHARED_NUMBER = "A section number is not unique within a document: a part or annex may start again at § 1."
 SEARCH_WORDS = ("Word search: a word is found as written, or by its beginning with * at the end. It does not know that two words mean the same. "
                 "A hit is a record with words from the source, never a written answer.")
+SEARCH_LANGUAGE = ("Bokmål and nynorsk: every law and regulation in the build is searched alike, whether Lovdata marks its file bokmål, nynorsk "
+                   "or only Norwegian; the build does not keep which. A word is found in the form the text has it: a nynorsk word does not find "
+                   "its bokmål form, or the other way round (\"kommunar\" does not find \"kommuner\"), and æ, ø and å are not matched with ae, oe "
+                   "and aa. The Constitution is searched in bokmål only: the pack has it in bokmål and nynorsk under one id, and the build keeps "
+                   "the bokmål file.")
 SEARCH_SIGN = ("The sign § is not searched for, and a number is found wherever it stands in the text. "
                "To find a section by its number use /v1/lookup with the document and the number.")
 
@@ -252,7 +257,7 @@ def search(request: Request) -> Answer:
         f"snippet({table}_fts, {column}, '[', ']', ' … ', 24) AS snippet FROM {table}_fts "
         f'JOIN "{table}" AS t ON t.rowid = {table}_fts.rowid{join} WHERE {table}_fts MATCH ? ORDER BY bm25({table}_fts), t.id LIMIT ?',
         (match, request.limit))
-    return Answer(rows, (table,), caveats=(SEARCH_WORDS, *notes, CURRENT_LAW_ONLY))
+    return Answer(rows, (table,), caveats=(SEARCH_WORDS, SEARCH_LANGUAGE, *notes, CURRENT_LAW_ONLY))
 
 
 EU_MENTION = ("A mention is a link to an EU act in the document, as Lovdata's pack has it. The act's number is taken from the link, as written; "
@@ -318,6 +323,10 @@ def section_eu_acts(request: Request) -> Answer:
 CHANGES_ARE = ("A change is what Lovdata's pack says of one: the note under a part of a law that names the acts that have changed it, and the "
                "header's word on which act changed a document last. The notes of regulations are not read. What a change said is not here: "
                "the packs hold the law as it stands, not as it stood. Nothing after the date of the packs is here.")
+NOTE_NOT_COMPLETE = ("A section's history is the acts the note under it names. It is not complete from any year. Acts announced from 2024 on "
+                     "mark the sections they change, and set against those markings the notes leave some of those changes out "
+                     "(ogl_ontology.lawchain.notes_against_markings; CONTRACT.md has the counts). Before 2024 only some acts mark their "
+                     "changes, and none before 2022, so older years cannot be checked this way. A section with no note is not thereby unchanged.")
 CHANGES_REACH = ("What hangs on a changed document is counted from the links in the data: its sections that name the act, and what refers to "
                  "the document from other documents. It says what is connected to it, not what the change meant for any of that. "
                  "For a regulation no section is counted as naming the act: the notes under regulations are not read.")
@@ -451,7 +460,7 @@ def section_changes(request: Request) -> Answer:
         "ORDER BY COALESCE(c.act_date, '') DESC, c.id", (request.path_args["id"],))
     has = _with_origin(request, rows)
     return Answer(rows, ("section_change",) + (_origin_tables(request) if has else ()), statements=ASSERTED,
-                  caveats=(CHANGES_ARE,) + ((ORIGIN_IS,) if has else ()) + (CURRENT_LAW_ONLY,))
+                  caveats=(CHANGES_ARE, NOTE_NOT_COMPLETE) + ((ORIGIN_IS,) if has else ()) + (CURRENT_LAW_ONLY,))
 
 
 def changes(request: Request) -> Answer:
@@ -725,6 +734,114 @@ def section_service_types(request: Request) -> Answer:
     return Answer(found, SERVICE_TYPE_TABLES, statements=CURATED_TYPES, caveats=(SERVICE_TYPES_ARE,))
 
 
+EXPLORE_IS = ("The explore graph is a slice of the build drawn as one picture: the project's draft service types, the sections each is read from, "
+              "the laws those sections stand in, the regulations whose header names one of those sections as its basis, the references from one of those "
+              "laws to another, and the documents whose last change applies from the most recent days, with what each regulation among them is issued "
+              "under. Every link is one the build holds; the counts on a document or section are those of the build's own indicators. Nothing is "
+              "scored or ranked. The service types are unreviewed drafts.")
+EXPLORE_TABLES = SERVICE_TYPE_TABLES + ("section", "document", "reference", "document_change", "document_indicator", "section_indicator")
+EXPLORE_STATEMENTS = {"link_class": "mixed", "review_status": "unreviewed",
+                      "meaning": "service types and their links to sections are the project's unreviewed drafts; every other link is asserted by Lovdata's "
+                                 "own header, note or link"}
+EXPLORE_NEWS = 40  # documents of the latest changes shown
+EXPLORE_TEXT = 700  # characters of a section's text carried in the slice
+
+
+def _section_name(number: str | None, title: str | None) -> str:
+    number = str(number or "")
+    head = "Art. " + number[4:] if number.startswith("art-") else "§ " + number
+    return head + (" " + title if title and not title.startswith("§") else "")
+
+
+def explore_graph(db: sqlite3.Connection) -> dict[str, Any]:
+    """The slice the Explore view draws: nodes, edges, and the latest changes (issue #185). Read only from the build's tables."""
+    _has_services(db)
+    nodes: dict[str, dict[str, Any]] = {}
+    edges: dict[tuple[str, str, str], dict[str, Any]] = {}
+    counted = _has_table(db, "section_indicator")  # the counts of a screening build; without them a count is left out, never made 0
+    indicator = {r[0]: r[1:] for r in db.execute('SELECT document_id, referring_documents, regulations_under FROM "document_indicator"')} \
+        if _has_table(db, "document_indicator") else {}
+
+    def edge(s: str, o: str, k: str, **more: Any) -> None:
+        edges.setdefault((s, o, k), {"s": s, "o": o, "k": k, **more})
+
+    changes: dict[str, list[dict[str, Any]]] = {}
+    for r in map(dict, db.execute('SELECT document_id, act_id, from_date, in_force, sections_naming_the_act FROM "document_change" ORDER BY document_id, ordinal')):
+        changes.setdefault(r.pop("document_id"), []).append(r)
+
+    def document(key: str) -> dict[str, Any] | None:
+        if key in nodes:
+            return nodes[key]
+        row = db.execute('SELECT id, kind, title, short_title, valid_from, sections FROM "document" WHERE id = ?', (key,)).fetchone()
+        if row is None:
+            return None
+        counts = indicator.get(key, (None, None))
+        nodes[key] = {"id": key, "t": row["kind"], "name": docName(row["title"], row["short_title"]), "full": row["title"], "sections": row["sections"],
+                      "referring": counts[0], "regs": counts[1], "from": row["valid_from"], "changes": changes.get(key, [])}
+        return nodes[key]
+
+    # Service types and the sections each is read from.
+    for st in service_types_of(db):
+        nodes[st["id"]] = {"id": st["id"], "t": "service", "name": st["label"], "level": st["level"], "recipients": st["recipients"],
+                           "kostra": st["kostra_functions"], "unreviewed": st["review_status"] == "unreviewed"}
+        for b in st["legal_basis"]:
+            if b["in_build"] and b["section_id"]:
+                edge(st["id"], b["section_id"], "GRUNNLAG", role=b["role"])
+    basis = sorted({e["o"] for e in edges.values()})
+    for key in basis:
+        row = db.execute('SELECT s.id, s.document_id, s.number, s.title, s.status, s.text, i.referring_documents, i.regulations_under FROM "section" AS s '
+                         'LEFT JOIN "section_indicator" AS i ON i.section_id = s.id WHERE s.id = ?' if counted else
+                         'SELECT id, document_id, number, title, status, text, NULL AS referring_documents, NULL AS regulations_under FROM "section" WHERE id = ?',
+                         (key,)).fetchone()
+        if row is None:
+            continue
+        text = row["text"] or ""
+        nodes[key] = {"id": key, "t": "section", "name": _section_name(row["number"], row["title"]), "doc": row["document_id"], "status": row["status"],
+                      "text": text[:EXPLORE_TEXT], "text_cut": len(text) > EXPLORE_TEXT, "referring": row["referring_documents"], "regs": row["regulations_under"]}
+        document(row["document_id"])
+        edge(key, row["document_id"], "DEL_AV")
+    # Regulations whose header names one of these sections as the basis they are issued under.
+    marks = ",".join("?" * len(basis))
+    for r in db.execute('SELECT DISTINCT from_document_id, to_id FROM "reference" WHERE type = \'HJEMLER\' AND evidence = \'metadata basedOn\' '
+                        f"AND to_kind = 'section' AND to_id IN ({marks}) ORDER BY from_document_id, to_id", basis):
+        if document(r[0]):
+            edge(r[0], r[1], "HJEMLER")
+    # References from one law in the slice to another, counted.
+    laws = sorted(k for k, n in nodes.items() if n["t"] == "law")
+    marks = ",".join("?" * len(laws))
+    for r in db.execute('SELECT from_document_id, to_document_id, COUNT(*) FROM "reference" WHERE type = \'HENVISER_TIL\' '
+                        f"AND from_document_id IN ({marks}) AND to_document_id IN ({marks}) AND from_document_id <> to_document_id "
+                        "GROUP BY from_document_id, to_document_id ORDER BY from_document_id, to_document_id", laws + laws):
+        edge(r[0], r[1], "HENVISER_TIL", n=r[2])
+    # The latest changes, newest first, as /v1/changes orders them; each changed document with what it is issued under.
+    news = []
+    for r in db.execute('SELECT c.document_id, c.act_id, c.in_force, c.sections_naming_the_act, a.title AS act_title, a.kind AS act_kind FROM "document_change" AS c '
+                        'LEFT JOIN "document" AS a ON a.id = c.act_id WHERE c.in_force IS NOT NULL ORDER BY c.in_force DESC, c.document_id, c.ordinal LIMIT ?',
+                        (EXPLORE_NEWS,)):
+        doc = document(r["document_id"])
+        if doc is None:
+            continue
+        news.append({"doc": r["document_id"], "act": r["act_id"], "in_force": r["in_force"], "sections": r["sections_naming_the_act"]})
+        if doc["t"] == "forskrift":
+            for t in db.execute('SELECT DISTINCT to_document_id FROM "reference" WHERE type = \'HJEMLER\' AND evidence = \'metadata basedOn\' '
+                                'AND from_document_id = ? AND to_document_id IS NOT NULL ORDER BY to_document_id', (r["document_id"],)):
+                if document(t[0]):
+                    edge(r["document_id"], t[0], "HJEMLER")
+        if r["act_id"] and r["act_id"] in nodes:
+            edge(r["act_id"], r["document_id"], "ENDRER")
+    return {"nodes": sorted(nodes.values(), key=lambda n: n["id"]), "edges": sorted(edges.values(), key=lambda e: (e["s"], e["o"], e["k"])), "news": news}
+
+
+def docName(title: str | None, short: str | None) -> str:
+    """The name a document goes by: its short title before the dash, else its title."""
+    return short.split(" – ")[0] if short else (title or "")
+
+
+def explore(request: Request) -> Answer:
+    """The slice the full-screen Explore view draws (issue #185)."""
+    return Answer(explore_graph(request.db), EXPLORE_TABLES, statements=EXPLORE_STATEMENTS, caveats=(EXPLORE_IS, SERVICE_TYPES_ARE, CURRENT_LAW_ONLY))
+
+
 def catalogue_services(request: Request) -> Answer:
     """The services public bodies have registered in Felles datakatalog, in the order of their ids."""
     _has_services(request.db)
@@ -737,6 +854,51 @@ def catalogue_services(request: Request) -> Answer:
     total = request.rows('SELECT COUNT(*) AS services, SUM(legal_bases_stated > 0) AS stating_a_legal_basis, COUNT(DISTINCT authority_name) AS bodies FROM "catalogue_service"')[0]
     return Answer(rows[: request.limit], ("catalogue_service",), statements=ASSERTED, caveats=(CATALOGUE_IS,),
                   page={"limit": request.limit, "next_after": str(start + request.limit) if more else None, **total})
+
+
+KOSTRA_FUNCTIONS_ARE = ("The figures are SSB's sum for the whole country of what the kommuner spent on each KOSTRA function in one year (table 12367, "
+                        "the kommune with its own enterprises): net and gross operating expenditure in 1000 kroner, as SSB gives them. They are "
+                        "accounts, not budgets, and not the cost of a service: a function can hold several services, and a service can be spread "
+                        "over several functions. SSB's own groups of functions are SSB's sums and are kept apart; they are never added to the "
+                        "functions. A figure SSB does not give is empty with SSB's mark, never zero. The fylkeskommuner's functions are not here.")
+KOSTRA_TIES_ARE = ("The service types beside a function are the project's draft: each names the function itself, and none is reviewed. A function "
+                   "no service type names is only not described yet; nothing more is said of it. The share of net spending on functions with a "
+                   "service type is a count in kroner, not a score.")
+KOSTRA_STATEMENTS = {"link_class": "asserted", "review_status": None,
+                     "meaning": "the figures and the names of the functions are SSB's own; the service types beside each function are this project's "
+                                "unreviewed draft (review_status on each)"}
+
+
+def _has_kostra_functions(db: sqlite3.Connection) -> None:
+    if not _has_table(db, "kostra_function"):
+        raise ApiError(404, "this build has no KOSTRA functions")
+
+
+def kostra_tables(db: sqlite3.Connection) -> tuple[str, ...]:
+    return ("kostra_function",) + (("service_type",) if _has_table(db, "service_type") else ())
+
+
+def kostra_functions_of(db: sqlite3.Connection) -> dict[str, Any]:
+    """SSB's functions by net spending, largest first (a function without a figure last), each with the service types that name it;
+    SSB's groups apart, by code; and the build's totals, which are over the functions alone."""
+    types = {r["id"]: {"id": r["id"], "label": r["label"], "review_status": r["review_status"]}
+             for r in map(dict, db.execute('SELECT id, label, review_status FROM "service_type"'))} if _has_table(db, "service_type") else {}
+    rows = []
+    for r in map(dict, db.execute('SELECT * FROM "kostra_function" ORDER BY code')):
+        rows.append(dict(r, ssb_marks=json.loads(r["ssb_marks"]),
+                         service_types=[types.get(t, {"id": t, "label": None, "review_status": None}) for t in json.loads(r["service_types"])]))
+    functions = sorted((r for r in rows if r["kind"] == "function"),
+                       key=lambda r: (r["net_operating_expenditure"] is None, -(r["net_operating_expenditure"] or 0), r["code"]))
+    totals = dict(manifest_of(db)["notes"].get("kostra_functions") or {})
+    net, described = totals.get("net_operating_expenditure_1000_kr"), totals.get("of_which_on_functions_with_a_service_type")
+    totals["share_of_net_on_functions_with_a_service_type_pct"] = round(100 * described / net, 1) if net and described is not None else None
+    return {"functions": functions, "groups": [r for r in rows if r["kind"] == "group"], "totals": totals}
+
+
+def kostra_functions(request: Request) -> Answer:
+    """What the kommuner in the whole country spent on each KOSTRA function, and the draft service types that name it (issue #191)."""
+    _has_kostra_functions(request.db)
+    return Answer(kostra_functions_of(request.db), kostra_tables(request.db), statements=KOSTRA_STATEMENTS, caveats=(KOSTRA_FUNCTIONS_ARE, KOSTRA_TIES_ARE))
 
 
 CURATED_TYPES = {"link_class": "curated", "review_status": "unreviewed", "method": "editor_reading_of_the_law, drafted by an AI session",
@@ -827,6 +989,20 @@ SUGGESTED = {"link_class": "suggested", "review_status": "unreviewed", "method":
              "meaning": "found by this project's program from the words of the law; a candidate for a person to judge, never a statement of what the law requires"}
 DUTY_ROW = ('SELECT c.*, s.number AS section_number, s.title AS section_title, s.ordinal, d.title AS document_title, d.short_title AS document_short_title '
             'FROM "duty_candidate" AS c JOIN "section" AS s ON s.id = c.section_id JOIN "document" AS d ON d.id = c.document_id')
+
+
+COMMENTS_ARE = ("A comment is a directorate's own reading of a section, in its own words, from its rundskriv 'med kommentarer'. It is "
+               "tied to the section by the Lovdata link the directorate gives. It is not the law and not this project's reading. A section "
+               "with no comment here may still be commented on elsewhere: in a veileder, a letter or another directorate's rundskriv.")
+
+
+def section_comments(request: Request) -> Answer:
+    """The directorates' comments to one section, in their own words."""
+    if not request.rows("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'rundskriv_comment'"):
+        raise ApiError(404, "this build has no comments from rundskriv")
+    request.one("section", request.path_args["id"])
+    rows = request.rows('SELECT * FROM "rundskriv_comment" WHERE section_id = ? ORDER BY issuer, rundskriv', (request.path_args["id"],))
+    return Answer(rows, ("rundskriv_comment",), statements=ASSERTED, caveats=(COMMENTS_ARE,))
 
 
 def _has_duties(request: Request) -> None:
@@ -962,6 +1138,21 @@ RELATION = Param("relation", "carries_out or names")
 # The same sentences in Norwegian, for a page in Norwegian. The English ones stay the API's own words; an answer carries
 # both, in the same order. A sentence made for one answer brings its Norwegian with it in ``Answer.norwegian``.
 NORWEGIAN: dict[str, str] = {
+    KOSTRA_FUNCTIONS_ARE: ("Tallene er SSBs sum for hele landet av hva kommunene brukte på hver KOSTRA-funksjon i ett år (tabell 12367, kommunen med "
+                           "sine egne foretak): netto og brutto driftsutgifter i 1000 kroner, slik SSB oppgir dem. De er regnskap, ikke budsjett, og "
+                           "ikke hva en tjeneste koster: en funksjon kan romme flere tjenester, og en tjeneste kan være fordelt på flere funksjoner. "
+                           "SSBs egne grupper av funksjoner er SSBs summer og står for seg; de er aldri lagt sammen med funksjonene. Et tall SSB ikke "
+                           "oppgir, står tomt med SSBs merke, aldri som null. Fylkeskommunenes funksjoner er ikke med."),
+    KOSTRA_TIES_ARE: ("Tjenestetypene ved en funksjon er prosjektets utkast: hver av dem nevner selv funksjonen, og ingen er validert. En funksjon som "
+                      "ingen tjenestetype nevner, er bare ikke beskrevet ennå; noe mer sies ikke om den. Andelen av netto driftsutgifter på funksjoner "
+                      "med en tjenestetype er en telling i kroner, ikke en poengsum."),
+    COMMENTS_ARE: ("En kommentar er et direktorats egen lesning av en paragraf, med direktoratets egne ord, fra et rundskriv «med kommentarer». "
+                   "Den er knyttet til paragrafen med Lovdata-lenken direktoratet selv oppgir. Den er ikke loven og ikke dette prosjektets lesning. "
+                   "En paragraf uten kommentar her kan likevel være kommentert andre steder: i en veileder, et brev eller et annet direktorats rundskriv."),
+    EXPLORE_IS: ("Utforsk viser et utsnitt av bygget som ett bilde: prosjektets utkast til tjenestetyper, paragrafene hver av dem bygger på, lovene "
+                 "paragrafene står i, forskriftene som i hodet sitt oppgir en av disse paragrafene som hjemmel, henvisningene fra én av disse lovene til en "
+                 "annen, og dokumentene med de siste endringene, med det hver forskrift blant dem er gitt med hjemmel i. Hver kobling er en som bygget har; "
+                 "tallene er byggets egne tellinger. Ingenting er vurdert eller rangert. Tjenestetypene er utkast som ingen har validert."),
     NOT_LEGAL_ADVICE: "Dette er data lest av et program fra åpne kilder. Det er ikke juridisk rådgivning, og det er ikke en uttalelse om hva som er gjeldende rett.",
     CURRENT_LAW_ONLY: ("Bare gjeldende lover og sentrale forskrifter er med, slik Lovdatas filer hadde dem på datoen som står nederst på siden. "
                        "Et dokument som ikke er i filene, er ikke dermed opphevet."),
@@ -1043,6 +1234,10 @@ NORWEGIAN: dict[str, str] = {
     CHANGES_ARE: ("En endring er det Lovdatas filer sier om den: noten under en del av en lov, som nevner lovene som har endret den, og dokumenthodets "
                   "opplysning om hvilken lov eller forskrift som endret dokumentet sist. Notene i forskrifter er ikke lest. Hva en endring gikk ut på, "
                   "står ikke her: filene har loven slik den er nå, ikke slik den var. Ingenting etter datoen for filene er med."),
+    NOTE_NOT_COMPLETE: ("Historikken til en paragraf er lovene noten under den nevner. Den er ikke fullstendig fra noe bestemt år. Lover kunngjort "
+                        "fra 2024 merker paragrafene de endrer, og holdt mot disse merkene utelater notene noen av endringene "
+                        "(ogl_ontology.lawchain.notes_against_markings; tallene står i CONTRACT.md). Før 2024 merker bare noen lover endringene sine, "
+                        "og ingen før 2022, så eldre år kan ikke kontrolleres slik. En paragraf uten note er ikke dermed uendret."),
     CHANGES_REACH: ("Det som henger på et endret dokument, er talt fra lenkene i dataene: paragrafene som nevner endringsloven, og det som viser til "
                     "dokumentet fra andre dokumenter. Tallet sier hva som er knyttet til dokumentet, ikke hva endringen betydde for noe av det. "
                     "For en forskrift telles ingen paragrafer som nevner endringen: notene under forskrifter er ikke lest."),
@@ -1064,6 +1259,10 @@ NORWEGIAN: dict[str, str] = {
                     "datasettet er ikke bekreftet av utgiveren. Dataene vises med dette forbeholdet."),
     SEARCH_WORDS: ("Ordsøk: et ord finnes slik det er skrevet, eller etter begynnelsen med * til slutt. Søket vet ikke at to ord betyr det samme. "
                    "Et treff er en post med ord fra kilden, aldri et skrevet svar."),
+    SEARCH_LANGUAGE: ("Bokmål og nynorsk: alle lover og forskrifter i bygget søkes likt, enten Lovdata merker filen bokmål, nynorsk eller bare "
+                      "norsk; bygget tar ikke vare på hvilken. Et ord finnes i den formen teksten har det: et nynorskord finner ikke bokmålsformen, "
+                      "eller omvendt («kommunar» finner ikke «kommuner»), og æ, ø og å blir ikke likestilt med ae, oe og aa. Grunnloven søkes bare "
+                      "på bokmål: filene har den på bokmål og nynorsk under samme id, og bygget beholder bokmålsfilen."),
     SEARCH_SIGN: ("Tegnet § søkes det ikke etter, og et tall finnes hvor som helst i teksten. "
                   "For å finne en paragraf etter nummer, slå opp på dokument og nummer."),
 }
@@ -1088,6 +1287,8 @@ ROUTES: tuple[Route, ...] = (
     Route("/v1/duties", "Laws with sections that may put a duty on a kommune: unreviewed candidates (value case 9, a draft)", duties, PAGING,
           ("duty_candidate",)),
     Route("/v1/documents/{id}/duties", "The duty candidates of one law, in the order of the law", document_duties, PAGING, ("duty_candidate",)),
+    Route("/v1/sections/{id}/comments", "A directorate's own comments to a section, from its rundskriv 'med kommentarer' (issue #191)",
+          section_comments, (), ("rundskriv_comment",)),
     Route("/v1/sections/{id}/duties", "Whether a section is a duty candidate: one row or none", section_duties, (), ("duty_candidate",)),
     Route("/v1/screening", "Documents by a count of what hangs on them, for a person to screen (value case 11)", screening,
           (Param("by", "the count to order by: " + ", ".join(SCREENING_BY) + "; regulations_under when not given"), Param("kind", "law or forskrift"), *PAGING),
@@ -1105,6 +1306,10 @@ ROUTES: tuple[Route, ...] = (
           service_types, (), SERVICE_TYPE_TABLES),
     Route("/v1/service-types/{id}", "One service type with the sections it is read from", service_type, (), SERVICE_TYPE_TABLES),
     Route("/v1/sections/{id}/service-types", "The service types the project reads from a section", section_service_types, (), SERVICE_TYPE_TABLES),
+    Route("/v1/kostra-functions", "What the kommuner in the whole country spent on each KOSTRA function in the latest year, as SSB sums it, with the draft "
+          "service types that name each function; SSB's groups apart (issue #191)", kostra_functions, (), ("kostra_function", "service_type")),
+    Route("/v1/explore", "The slice the full-screen Explore view draws: draft service types, their sections and laws, the regulations issued under "
+          "those sections, the references between those laws, and the latest changes (issue #185)", explore, (), EXPLORE_TABLES),
     Route("/v1/catalogue-services", "The services public bodies have registered in Felles datakatalog; nearly none state a legal basis", catalogue_services,
           (Param("authority", "the responsible body, by its name as the catalogue writes it"), *PAGING), ("catalogue_service",)),
     Route("/v1/service-areas", "Service areas the project has linked to a section, with users and cost from SSB's KOSTRA: unreviewed links (value cases 1 and 6, a draft)",

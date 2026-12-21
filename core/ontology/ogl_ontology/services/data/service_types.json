@@ -1,5 +1,5 @@
 {
- "about": "Proposed service types, drafted by the builder session (AI) on the owner's word of 19 December 2026: 'You draft/propose with rationale'. Every entry is a proposal until the owner accepts or rejects it in service_type_reviews.json.",
+ "about": "Proposed service types, drafted by the builder session (AI) on the owner's word of 19 December 2026: 'You draft/propose with rationale'. Every entry is a proposal until the owner accepts or rejects it in service_type_reviews.json. The ten entries that carry their own drafted date of 21 December 2026 were added for issues #9 and #191: KOSTRA functions without a service type, taken in order of the kommuner's net spending. That order is only the order of work.",
  "drafted": "2026-12-19",
  "laws_gone_through": [
   "Opplæringslova",
@@ -18,15 +18,26 @@
   "Ekteskapsloven",
   "Vass- og avløpsanleggslova",
   "Forurensningsloven",
-  "Brann- og eksplosjonsvernloven"
+  "Brann- og eksplosjonsvernloven",
+  "Veglova",
+  "Plan- og bygningsloven",
+  "Eierseksjonsloven",
+  "Matrikkellova",
+  "Jordlova",
+  "Konsesjonsloven",
+  "Skogbrukslova",
+  "Kulturlova",
+  "Friluftsloven"
  ],
- "laws_not_gone_through_nb": "Plan- og bygningsloven, kommuneloven, folkehelseloven, yrkestransportlova, matrikkellova og de øvrige lovene i køen er ikke gjennomgått.",
+ "laws_not_gone_through_nb": "Kommuneloven, folkehelseloven, yrkestransportlova og de øvrige lovene i køen er ikke gjennomgått. Plan- og bygningsloven, matrikkellova, jordlova, konsesjonsloven, skogbrukslova og friluftsloven er bare lest for tjenestene i KOSTRA-funksjonene 301, 302, 303, 329 og 360.",
  "left_out_on_purpose": [
   "Grants from the kommune to private barnehager (barnehageloven §§ 19 to 19 c): money to firms, not a service a person receives.",
-  "Case handling such as building permits and licences: a duty to decide cases, not a service in this list's sense.",
-  "Duties about the kommune's own running: plans, internal control, staff."
+  "Duties about the kommune's own running: plans, internal control, staff.",
+  "Case handling was left out of the first draft. Planning, building permits, seksjonering, oppmåling and land cases were added on 21 December 2026 because KOSTRA counts them as functions of their own (301, 302, 303, 329).",
+  "Grants from the kommune to Den norske kirke and to other tros- og livssynssamfunn (KOSTRA 390, 392; trossamfunnsloven section 14): money to an organisation, not a service a person receives from the kommune.",
+  "KOSTRA functions for which no section in the laws read gives the kommune the task: sport (380, 381), activities for children and young people (231), rekreasjon i tettsted (335), arbeidsrettede tiltak (273), næringsliv (325), boligbygging (315), kulturminneforvaltning (365), kino (373)."
  ],
- "kostra_functions_note": "Function codes are from SSB Klass classification 277. Those of the seven hand-written service areas are taken from service_area_costs.csv. The rest are the builder's reading of the function names and are not checked line by line against the KOSTRA guide.",
+ "kostra_functions_note": "Function codes are from SSB Klass classification 277. Those of the seven hand-written service areas are taken from service_area_costs.csv. The rest are the builder's reading of the function names and are not checked line by line against the KOSTRA guide. For the entries of 21 December 2026, the functions are those SSB table 12367 gives without a service type, matched by name.",
  "service_types": [
   {
    "id": "service_type:grunnskoleopplaering",
@@ -1134,6 +1145,275 @@
    "service_area": null,
    "rationale": "Section 9 says the kommune must have a fire service. Section 11 lists what the fire service must do, feiing and inspection of fireplaces among it.",
    "open_point": "A service to everyone, not to a named person."
+  },
+  {
+   "id": "service_type:kommunale-veier",
+   "label_nb": "Kommunale veier",
+   "level": "kommune",
+   "recipients_nb": "Alle som ferdes på kommunale veier og gater",
+   "legal_basis": [
+    {
+     "ref": "LOV-1963-06-21-23 § 9",
+     "role": "responsibility"
+    },
+    {
+     "ref": "LOV-1963-06-21-23 § 20",
+     "role": "duty"
+    }
+   ],
+   "kostra_functions": [
+    "332"
+   ],
+   "service_area": null,
+   "rationale": "Section 9 of veglova makes the kommune the road authority for kommunale vegar. Section 20 says the kommune bears the cost of planning, building, improving, maintaining and running them. Together they give the kommune the task; no section gives a person a right to a road.",
+   "open_point": "Which roads are kommunale is the kommune's own decision (veglova section 5). The sections give the task for the roads that are, not a duty to have any given road.",
+   "drafted": "2026-12-21"
+  },
+  {
+   "id": "service_type:tjenester-til-personer-med-rusmiddelproblemer",
+   "label_nb": "Tjenester til personer med rusmiddelproblemer",
+   "level": "kommune",
+   "recipients_nb": "Personer med rusmiddelproblemer som oppholder seg i kommunen, og deres pårørende",
+   "legal_basis": [
+    {
+     "ref": "LOV-2011-06-24-30 § 3-1",
+     "role": "responsibility"
+    },
+    {
+     "ref": "LOV-2011-06-24-30 § 3-2",
+     "role": "duty"
+    },
+    {
+     "ref": "LOV-1999-07-02-63 § 2-1",
+     "role": "right"
+    },
+    {
+     "ref": "LOV-2011-06-24-30 § 10-1",
+     "role": "duty"
+    }
+   ],
+   "kostra_functions": [
+    "243"
+   ],
+   "service_area": null,
+   "rationale": "Section 3-1 of helse- og omsorgstjenesteloven makes the kommune responsible for the necessary services to everyone who stays there, and names persons with a rusmiddelproblem among the groups. Section 3-2 lists the services the kommune must offer, and pasient- og brukerrettighetsloven section 2-1 gives the right to necessary services. Section 10-1 says the kommune must look into a report from relatives of extensive substance misuse.",
+   "open_point": "No section lists a service only for this group. The entry is the general duty read for one group, which KOSTRA counts as a function of its own.",
+   "drafted": "2026-12-21"
+  },
+  {
+   "id": "service_type:kommunal-planlegging",
+   "label_nb": "Kommunal planlegging og medvirkning i planarbeid",
+   "level": "kommune",
+   "recipients_nb": "Innbyggere, grunneiere og andre som berøres av kommunens planer, og den som fremmer et planforslag",
+   "legal_basis": [
+    {
+     "ref": "LOV-2008-06-27-71 § 3-3",
+     "role": "responsibility"
+    },
+    {
+     "ref": "LOV-2008-06-27-71 § 11-1",
+     "role": "duty"
+    },
+    {
+     "ref": "LOV-2008-06-27-71 § 11-5",
+     "role": "duty"
+    },
+    {
+     "ref": "LOV-2008-06-27-71 § 12-1",
+     "role": "duty"
+    },
+    {
+     "ref": "LOV-2008-06-27-71 § 5-1",
+     "role": "duty"
+    }
+   ],
+   "kostra_functions": [
+    "301"
+   ],
+   "service_area": null,
+   "rationale": "Section 3-3 of plan- og bygningsloven puts the kommunestyre in charge of the kommune's planning and says it must adopt planstrategi, kommuneplan and reguleringsplan. Sections 11-1 and 11-5 say the kommune must have a kommuneplan and an arealdel for the whole kommune; section 12-1 that it must see to a reguleringsplan where one is needed. Section 5-1 gives the kommune a particular duty to secure participation, not least by children and young people.",
+   "open_point": "Planning is a task for the whole kommune more than a service to one person. It is here because KOSTRA counts it as function 301; what a person receives is the plan and the chance to take part in making it.",
+   "drafted": "2026-12-21"
+  },
+  {
+   "id": "service_type:byggesaksbehandling",
+   "label_nb": "Behandling av byggesøknader",
+   "level": "kommune",
+   "recipients_nb": "Den som søker om tillatelse til et tiltak etter plan- og bygningsloven, for eksempel å bygge, rive, endre bruk eller dele en eiendom",
+   "legal_basis": [
+    {
+     "ref": "LOV-2008-06-27-71 § 21-4",
+     "role": "duty"
+    },
+    {
+     "ref": "LOV-2008-06-27-71 § 21-7",
+     "role": "procedure"
+    },
+    {
+     "ref": "LOV-2008-06-27-71 § 20-1",
+     "role": "procedure"
+    },
+    {
+     "ref": "LOV-2008-06-27-71 § 25-1",
+     "role": "duty"
+    }
+   ],
+   "kostra_functions": [
+    "302"
+   ],
+   "service_area": null,
+   "rationale": "Section 21-4 of plan- og bygningsloven says the kommune must decide a complete application as soon as possible and give permission when the measure is lawful. Section 21-7 sets the time limits, with the fee repaid or the permission deemed given when they are passed. Section 20-1 lists the measures the rules cover, creating and changing property among them. Section 25-1 gives the kommune a duty to supervise the work.",
+   "open_point": "A duty to decide cases, which the first draft left out on purpose. It is here because KOSTRA counts it as function 302 and the applicant receives the decision.",
+   "drafted": "2026-12-21"
+  },
+  {
+   "id": "service_type:seksjonering",
+   "label_nb": "Seksjonering av eiendom",
+   "level": "kommune",
+   "recipients_nb": "Hjemmelshaver som søker om å dele en eiendom i eierseksjoner",
+   "legal_basis": [
+    {
+     "ref": "LOV-2017-06-16-65 § 11",
+     "role": "procedure"
+    },
+    {
+     "ref": "LOV-2017-06-16-65 § 12",
+     "role": "duty"
+    },
+    {
+     "ref": "LOV-2017-06-16-65 § 13",
+     "role": "duty"
+    },
+    {
+     "ref": "LOV-2017-06-16-65 § 14",
+     "role": "procedure"
+    }
+   ],
+   "kostra_functions": [
+    "302"
+   ],
+   "service_area": null,
+   "rationale": "Section 11 of eierseksjonsloven lets the hjemmelshaver apply and says what the application holds. Sections 12 and 13 say how the kommune must treat it, and that it must make the decision and enter the sections in the matrikkel. Section 14 gives the kommune twelve weeks and cuts the fee when the time is passed.",
+   "open_point": "A duty to decide cases, like building permits. KOSTRA names eierseksjonering in function 302.",
+   "drafted": "2026-12-21"
+  },
+  {
+   "id": "service_type:oppmaalingsforretning-og-matrikkelfoering",
+   "label_nb": "Oppmålingsforretning og føring av matrikkelen",
+   "level": "kommune",
+   "recipients_nb": "Eiere og festere som krever oppmålingsforretning, for eksempel for en ny eiendom eller for å klarlegge en grense",
+   "legal_basis": [
+    {
+     "ref": "LOV-2005-06-17-101 § 5a",
+     "role": "responsibility"
+    },
+    {
+     "ref": "LOV-2005-06-17-101 § 35",
+     "role": "duty"
+    },
+    {
+     "ref": "LOV-2005-06-17-101 § 6",
+     "role": "procedure"
+    }
+   ],
+   "kostra_functions": [
+    "303"
+   ],
+   "service_area": null,
+   "rationale": "Section 5a of matrikkellova makes the kommune the local matrikkel authority, responsible for oppmålingsforretninger and for keeping the matrikkel. Section 35 says a request goes to the kommune, which must carry out and register the forretning without undue delay. Section 6 says when an oppmålingsforretning must be held before a unit is entered.",
+   "open_point": null,
+   "drafted": "2026-12-21"
+  },
+  {
+   "id": "service_type:offentlig-kartgrunnlag",
+   "label_nb": "Offentlig kartgrunnlag",
+   "level": "kommune",
+   "recipients_nb": "De som trenger kart i plan- og byggesaker, og andre offentlige og private brukere",
+   "legal_basis": [
+    {
+     "ref": "LOV-2008-06-27-71 § 2-1",
+     "role": "duty"
+    }
+   ],
+   "kostra_functions": [
+    "303"
+   ],
+   "service_area": null,
+   "rationale": "Section 2-1 of plan- og bygningsloven says the kommune must see that there is an up-to-date public map base for the purposes of the law, and that it shall also be usable for other public and private purposes.",
+   "open_point": "A base for the kommune's own case handling as much as a service to a person.",
+   "drafted": "2026-12-21"
+  },
+  {
+   "id": "service_type:landbruksforvaltning",
+   "label_nb": "Behandling av landbrukssaker",
+   "level": "kommune",
+   "recipients_nb": "Eiere og drivere av jord og skog, og den som søker konsesjon for å erverve fast eiendom",
+   "legal_basis": [
+    {
+     "ref": "LOV-1995-05-12-23 § 3",
+     "role": "responsibility"
+    },
+    {
+     "ref": "LOV-2003-11-28-98 § 12",
+     "role": "procedure"
+    },
+    {
+     "ref": "LOV-2005-05-27-31 § 20",
+     "role": "duty"
+    }
+   ],
+   "kostra_functions": [
+    "329"
+   ],
+   "service_area": null,
+   "rationale": "Section 3 of jordlova gives the kommune, with statsforvaltaren and fylkeskommunen, the responsibility for handling land cases. Section 12 of konsesjonsloven says an application for konsesjon goes to the kommune where the property lies. Section 20 of skogbrukslova says the kommune must supervise that the law is kept.",
+   "open_point": "Much of the kommune's power in these cases is given by regulation (jordlova section 3, skogbrukslova section 3), and regulations are not read here. KOSTRA 329 also holds landbruksbasert næringsutvikling, which no section cited here names.",
+   "drafted": "2026-12-21"
+  },
+  {
+   "id": "service_type:tilrettelegging-for-kulturliv",
+   "label_nb": "Tilrettelegging for kulturliv",
+   "level": "kommune",
+   "recipients_nb": "Alle som bor i kommunen, og kunstnere, lag og organisasjoner i kulturlivet",
+   "legal_basis": [
+    {
+     "ref": "LOV-2007-06-29-89 § 4",
+     "role": "duty"
+    }
+   ],
+   "kostra_functions": [
+    "375",
+    "377",
+    "385",
+    "386"
+   ],
+   "service_area": null,
+   "rationale": "Section 4 of kulturlova says the kommune must provide economic, organisational, informative and other means and measures that promote and make room for a broad range of cultural activity locally.",
+   "open_point": "The section gives a broad task and no person a right to any offer. Which functions it covers is the builder's reading of their names: 375 muséer, 377 kunstformidling, 385 andre kulturaktiviteter, 386 kommunale kulturbygg. Sport (380, 381) is left out: kulturlova section 2 does not name it.",
+   "drafted": "2026-12-21"
+  },
+  {
+   "id": "service_type:tilrettelegging-for-friluftsliv",
+   "label_nb": "Tilrettelegging for friluftsliv",
+   "level": "kommune",
+   "recipients_nb": "Alle som ferdes i naturen",
+   "legal_basis": [
+    {
+     "ref": "LOV-1957-06-28-16 § 22",
+     "role": "duty"
+    },
+    {
+     "ref": "LOV-1957-06-28-16 § 35",
+     "role": "may"
+    }
+   ],
+   "kostra_functions": [
+    "360"
+   ],
+   "service_area": null,
+   "rationale": "Section 22 of friluftsloven says the kommune must work to promote outdoor recreation within its area. Section 35 lets it mark routes and paths and build bridges to make passage easier.",
+   "open_point": "KOSTRA 360 is naturforvaltning og friluftsliv; the nature-management part rests on other laws not read here.",
+   "drafted": "2026-12-21"
   }
  ],
  "coverage_note": "A law that is gone through is not covered in full. The editor picked the services the queue and the law's own lists make plain, and has not checked that every service of each law has an entry. Known to be missing from helse- og omsorgstjenesteloven section 3-2: svangerskaps- og barselomsorgstjenester, medisinsk nødmeldetjeneste, and utredning, diagnostisering og behandling other than the fastlege."

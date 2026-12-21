@@ -1,0 +1,48 @@
+# Helsedirektoratet connector
+
+Package `helsedirektoratet` (issues #152 and #191). It reads Helsedirektoratet's lovkommentarer: rundskriv published as a law "med kommentarer", where the directorate comments on each section. For a kommune these comments often say most about what a section requires in practice.
+
+```bash
+python -m helsedirektoratet commentaries --out data/derived/helsedirektoratet --cache .cache/helsedirektoratet
+```
+
+It reads `https://www.helsedirektoratet.no/sitemap.xml` and then each chapter page of every `/rundskriv/<name>-med-kommentarer/` the sitemap lists. It asks for one page at a time, with a pause of three seconds, and keeps the pages in the cache folder so a rerun asks for nothing twice. It writes `helsedirektoratet_commentaries.jsonl` and `helsedirektoratet_commentaries.manifest.json`. Nothing is committed.
+
+## How a comment is tied to a section
+
+Each section block on a page carries the section in the publisher's own markup:
+- `data-lovdata-url="NL/lov/1999-07-02-63/§2-1"` names the law or regulation;
+- the block's id `kapittel-2-paragraf-1` is Lovdata's own anchor.
+
+Together they give the section id of this project's build, `section:1999-07-02-63:kapittel-2-paragraf-1`, with no guess. A block without them is listed in the manifest (`blocks_not_read`) and nothing is read from it.
+
+## What a record holds
+
+| Field | What it is |
+| --- | --- |
+| `rundskriv`, `chapter_page`, `page_url`, `section_url` | where the comment stands |
+| `document_id`, `section_id`, `lovdata_url` | the section it is about |
+| `heading` | the section's heading, as the page writes it |
+| `comment` | "Helsedirektoratets kommentarer" as plain text; empty for a section with no comment, for example a repealed one |
+| `comment_characters` | the comment's length |
+| `last_changed` | "Siste faglige endring" as a date |
+| `provenance` | the page, when it was read, and a checksum of the page |
+
+The law text the page quotes is not kept: it is Lovdata's, and the build already has it.
+
+## What was read on 21 Dec 2026
+
+- **Pages:** the sitemap listed 44 chapter pages of six lovkommentarer. 37 were read. The 7 pages of psykisk-helsevernforskriften answered 404, and the manifest lists them as gone.
+- **Sections:** 232 section blocks, 212 with a comment. All 232 land on a section of the build:
+  - pasient- og brukerrettighetsloven: 67;
+  - helsepersonelloven: 48;
+  - abortloven: 24;
+  - psykisk helsevernloven: 11;
+  - alkoholforskriften: 82.
+- **Not read:** three blocks of alkoholforskriften have no section link and are listed in the manifest.
+
+## Licence and limits
+
+- **Licence.** Helsedirektoratet states that content fetched from helsedirektoratet.no is under the Norwegian licence for public data (NLOD), and that Helsedirektoratet is to be named as the source (helsedirektoratet.no/om-oss/apne-data-api/om-api-tjenesten, read 21 Dec 2026). That page is about the directorate's open data APIs; the rundskriv pages are ordinary web pages, not API content. So the licence is not marked as verified (rule 6): it is NLOD as the publisher states it for its open data, as for SSB and Felles datakatalog.
+- **Limits.** robots.txt allows `/rundskriv/`. The reader refuses any address but the sitemap and the shape `/rundskriv/<name>-med-kommentarer/<page>`.
+- **Approval.** The owner approved Helsedirektoratet as a source under the grant recorded on issue #191.

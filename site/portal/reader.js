@@ -205,7 +205,8 @@ async function searchTitles(q, limit) {
   found.sort((x, y) => x[0] - y[0] || (x[1][0] < y[1][0] ? -1 : 1));
   const rows = found.slice(0, limit).map(([, r]) => ({ id: r[0], kind: r[1], lov_id: r[2], title: r[3], short_title: r[4] }));
   const notes = found.length > rows.length ? [[found.length + " titles hold all the words; the first " + rows.length + " are shown.", found.length + " titler har alle ordene; de første " + rows.length + " vises."]] : [];
-  const body = await envelope(rows, "search", null, notes);
+  const build = await file("build.json");  // titles are not read from the word index, so its caveat on too common words is not theirs
+  const body = await envelope(rows, build.caveats.search_titles ? "search_titles" : "search", null, notes);
   body.total = found.length;
   return body;
 }
@@ -250,6 +251,11 @@ async function staticApi(path, params) {
     const [rows, page] = paged(all, params);
     return envelope(rows, "screening", { ...page, by });
   }
+  if (parts[0] === "explore") {  // the slice the Explore view draws; written only when the build has service types
+    const graph = await sameBuild(await file("explore.json").catch(() => { throw new Error("Dette bygget har ingen tjenestetyper"); }), "explore.json");
+    const { build, ...data } = graph;
+    return envelope(data, "explore");
+  }
   if (parts[0] === "service-types") {  // the project's draft list of the services of kommuner, each with its legal basis
     const all = await file("service_types.json");
     if (!parts[1]) return envelope(all, "service_types");
@@ -262,6 +268,9 @@ async function staticApi(path, params) {
     const [rows, page] = paged(params.authority ? all.filter(r => r.authority_name === params.authority) : all, params);
     return envelope(rows, "catalogue_services", { ...page, services: all.length, stating_a_legal_basis: all.filter(r => r.legal_bases_stated > 0).length,
                                                  bodies: new Set(all.map(r => r.authority_name).filter(Boolean)).size });
+  }
+  if (parts[0] === "kostra-functions") {  // SSB's spending per KOSTRA function, with the service types that name each; SSB's groups apart
+    return envelope(await file("kostra_functions.json").catch(() => { throw new Error("Dette bygget har ingen KOSTRA-funksjoner"); }), "kostra_functions");
   }
   if (parts[0] === "service-areas") {  // service areas the project has linked to sections, with users and cost
     const all = await file("service_areas.json");
