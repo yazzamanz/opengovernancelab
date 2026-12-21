@@ -628,9 +628,9 @@ def test_pack_smoke_counts(nlod_pack: Path):
     assert result.stdout.strip(), result.stderr[-2000:]
     summary = json.loads(result.stdout)
     assert summary["validation_fail"] == 0
-    assert summary["ok"] == 754
-    assert summary["total"] == 754
-    assert summary["sections_extracted"] == 29008
+    assert summary["ok"] == 767
+    assert summary["total"] == 767
+    assert summary["sections_extracted"] == 29100
     assert summary["zero_or_input_fail"] == 0
     assert summary["other_fail"] == 0
 

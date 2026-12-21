@@ -1,5 +1,5 @@
 {
-"law_count": 753,
+"law_count": 766,
 "laws": {
 "1687-04-15": "https://lovdata.no/eli/lov/1687/04/15/0",
 "1741-02-17": "https://lovdata.no/eli/lov/1741/02/17/0",
@@ -753,11 +753,24 @@
 "2026-06-23-64": "https://lovdata.no/eli/lov/2026/06/23/64",
 "2026-06-23-73": "https://lovdata.no/eli/lov/2026/06/23/73",
 "2026-06-23-75": "https://lovdata.no/eli/lov/2026/06/23/75",
-"2026-12-11-78": "https://lovdata.no/eli/lov/2026/12/11/78"
+"2026-12-11-78": "https://lovdata.no/eli/lov/2026/12/11/78",
+"2026-12-18-79": "https://lovdata.no/eli/lov/2026/12/18/79",
+"2026-12-18-80": "https://lovdata.no/eli/lov/2026/12/18/80",
+"2026-12-18-81": "https://lovdata.no/eli/lov/2026/12/18/81",
+"2026-12-18-82": "https://lovdata.no/eli/lov/2026/12/18/82",
+"2026-12-18-83": "https://lovdata.no/eli/lov/2026/12/18/83",
+"2026-12-18-84": "https://lovdata.no/eli/lov/2026/12/18/84",
+"2026-12-18-85": "https://lovdata.no/eli/lov/2026/12/18/85",
+"2026-12-18-86": "https://lovdata.no/eli/lov/2026/12/18/86",
+"2026-12-18-87": "https://lovdata.no/eli/lov/2026/12/18/87",
+"2026-12-18-88": "https://lovdata.no/eli/lov/2026/12/18/88",
+"2026-12-18-89": "https://lovdata.no/eli/lov/2026/12/18/89",
+"2026-12-18-90": "https://lovdata.no/eli/lov/2026/12/18/90",
+"2026-12-18-91": "https://lovdata.no/eli/lov/2026/12/18/91"
 },
 "licence": "NLOD-2.0",
-"member_count": 754,
-"pack_last_modified": "2026-12-16T02:31:00Z",
-"pack_sha256": "433ebd31318b873773ffe37b80001b32929ba8b6a4378bb865e2b6057227ab4b",
+"member_count": 767,
+"pack_last_modified": "2026-12-19T02:31:00Z",
+"pack_sha256": "6ac0e72438b88264f42a0fb04c6bd4be67a8b2806d4f16a031e23d7ee14064c3",
 "source": "https://api.lovdata.no/v1/publicData/get/gjeldende-lover.tar.bz2"
 }
