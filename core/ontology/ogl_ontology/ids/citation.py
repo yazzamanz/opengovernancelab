@@ -203,21 +203,21 @@ def chapter_key(number: str) -> tuple[int, str] | None:
 
 
 def chapter_number(number: str | None, title: str | None) -> str | None:
-    """The number a citation may give a heading of the law graph by, or None when the heading is no numbered chapter.
+    """The number a citation may give a heading of the law graph by, or None when the document does not call it a chapter.
 
-    Lovdata names some chapters "kap3" and "kapII"; the citation says "3" and "II". A heading that calls itself something
-    else ("Avsnitt II. Erstatning.", "Part III") is no chapter. One Roman letter may be the first letter of a title
-    ("V" for "Vedtak"), so it is a number only when the title starts with it as one ("V. Vedtaket", "Kapittel V").
+    The heading must say so itself: "Kapittel V. Om vedtaket", "Kap. II A.", "4. kapitlet.", "2det kapitel.". The parser cuts "Kapittel 20."
+    from such a title and keeps the number, so a figure beside a title with no number of its own is a chapter too. Lovdata
+    names many other headings "kap" in its anchors: a part inside a chapter ("II. Tilleggspensjon"), a part of an amending
+    act ("II"), a point ("3. Betinget dømte."). They are not chapters, and neither is "Avsnitt II" or "Part III".
     """
     found = re.fullmatch(r"(?:kap)?(\d+(?:-\d+)*|[IVXLC]+)([A-Za-zÆØÅæøå]?)", re.sub(r"\s+", "", number or ""))
     if not found or found[1] + found[2] == "0":  # "0" is the graph's own mark for sections outside any chapter
         return None
     own, title = found[1] + found[2], (title or "").strip()
     written = rf"{found[1]}\s*{found[2]}" if found[2] else own  # "28A" is "Kapittel 28 A" in the title
-    word = re.match(rf"([^\W\d_]+)\.?\s+{written}(?!\w)", title, re.IGNORECASE)
-    if word and not word[1].lower().startswith(("kap", "chap")):
-        return None
-    if not own[0].isdigit() and (len(own) == 1 or found[2]) and not re.match(rf"(?i:(?:kap|chap)\w*\.?)\s*{written}|{written}(?:\s*$|\s*[.:,)–-]|\s+[A-ZÆØÅ])", title):
+    if re.match(rf"(?:kap|chap)\w*\.?\s*{written}|{written}[a-zæøå]{{0,4}}\.?\s*kap(?:it(?!al)|(?!\w))", title, re.IGNORECASE):
+        return own
+    if not own[0].isdigit() or re.match(rf"\d|[^\W\d_]+\.?\s+{written}(?!\w)", title):
         return None
     return own
 

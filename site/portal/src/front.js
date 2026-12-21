@@ -175,8 +175,8 @@ async function home() {
 const citeId = id => (id.startsWith("law:") ? "LOV-" : "FOR-") + id.slice(id.indexOf(":") + 1).replace(/-0$/, "");
 // The query names a chapter: "kapittel 20", "kap. 3" (issue #323). /cite decides whether it is a citation.
 const CITES = /§|(?<![\p{L}\p{N}_])kap(?:it(?:tel(?:et)?|let|lene|ler|la))?(?![\p{L}\p{N}_])\.?\s*[\dIVXLC]/iu;
-// A chapter's title without its own number, which the link says: "Kapittel 28 A. Rett til innsyn" is "Rett til innsyn".
-const chapterTitle = c => String(c.title || "").replace(new RegExp("^(?:kap\\p{L}*\\.?\\s*)?" + c.number.replace(/(.)(\p{L})$/u, "$1\\s*$2") + "(?![\\p{L}\\p{N}])[\\s.:–-]*", "iu"), "");
+// A chapter's title without its own number, which the link says: "Kapittel 28 A. Rett til innsyn" is "Rett til innsyn", and "2det kapitel. Om fuldmagt." is "Om fuldmagt.".
+const chapterTitle = c => String(c.title || "").replace(new RegExp("^(?:kap\\p{L}*\\.?\\s*)?" + c.number.replace(/(.)(\p{L})$/u, "$1\\s*$2") + "(?:[a-zæøå]{0,4}\\.?\\s*kapit(?!al)\\p{L}*|(?![\\p{L}\\p{N}]))[\\s.:–-]*", "iu"), "");
 function citationBlock(cite) {
   if (!cite || !cite.documents || !cite.documents.length) return null;
   const numbers = cite.numbers && cite.numbers.length ? cite.numbers : cite.number ? [cite.number] : [];  // a list or range names more than one (issue #253)
@@ -216,7 +216,7 @@ function citationBlock(cite) {
           " vedtatt, men ikke i kraft ifølge Lovdatas data. Treffet i det som er i kraft, står først.") : null,
     unread,
     several ? el("p", { class: "soft" }, "Nummeret står mer enn én gang, i en del eller et vedlegg som begynner på nytt eller i flere dokumenter med samme navn. Alle vises.") : null,
-    severalChapters ? el("p", { class: "soft" }, "Kapittelnummeret står mer enn én gang, i en del, et vedlegg eller et kapittel med egne overskrifter eller i flere dokumenter med samme navn. Alle vises.") : null,
+    severalChapters ? el("p", { class: "soft" }, "Kapittelnummeret står mer enn én gang, i en del eller et vedlegg med egne kapitler eller i flere dokumenter med samme navn. Alle vises.") : null,
     el("p", { class: "soft" }, "Lest som en henvisning til " + readAs + ". Treffene under er fra ordsøket."));
 }
 

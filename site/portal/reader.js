@@ -244,16 +244,15 @@ function citeUnread(text) {  // [what is left when signs and joining words at th
 }
 const citeChapterKey = n => { const m = /^(\d+)([a-zæøå]?)$/.exec(citeCompact(n)); return m ? [+m[1], m[2]] : null; };  // null for a Roman number
 const citeBefore = (a, b) => a[0] - b[0] || (a[1] < b[1] ? -1 : a[1] > b[1] ? 1 : 0);
-// The number a citation may give a heading by, or null when it is no numbered chapter: "kap3" is 3, "Avsnitt II" is none, and
-// one Roman letter counts only when the title starts with it as a number ("V. Vedtaket", not "Vedtak").
+// The number a citation may give a heading by, or null when the document does not call it a chapter. The heading says so itself
+// ("Kapittel V. Om vedtaket", "4. kapitlet."), or it has a figure and a title with no number of its own, since the parser cuts
+// "Kapittel 20." from the title. "II. Tilleggspensjon", "II" and "3. Betinget dømte." are no chapters (chapter_number in Python).
 function citeChapterNumber(number, title) {
   const found = /^(?:kap)?(\d+(?:-\d+)*|[IVXLC]+)([A-Za-zÆØÅæøå]?)$/.exec(String(number || "").replace(/\s+/g, ""));
   if (!found || found[1] + found[2] === "0") return null;
   const own = found[1] + found[2], t = String(title || "").trim(), written = found[2] ? found[1] + "\\s*" + found[2] : own;  // "28A" is "Kapittel 28 A" in the title
-  const word = new RegExp(String.raw`^(\p{L}+)\.?\s+` + written + String.raw`(?![\p{L}\p{N}_])`, "iu").exec(t);
-  if (word && !/^(?:kap|chap)/i.test(word[1])) return null;
-  if (/^[IVXLC]$|^[IVXLC]+[^\dIVXLC]$/.test(own) && !new RegExp(String.raw`^(?:(?:[Kk][Aa][Pp]|[Cc][Hh][Aa][Pp])[\p{L}\p{N}_]*\.?\s*${written}|${written}(?:\s*$|\s*[.:,)–\-]|\s+[A-ZÆØÅ]))`, "u").test(t)) return null;
-  return own;
+  if (new RegExp(String.raw`^(?:(?:kap|chap)[\p{L}\p{N}_]*\.?\s*${written}|${written}[a-zæøå]{0,4}\.?\s*kap(?:it(?!al)|(?![\p{L}\p{N}_])))`, "iu").test(t)) return own;
+  return /^\d/.test(own) && !new RegExp(String.raw`^(?:\d|\p{L}+\.?\s+${written}(?![\p{L}\p{N}_]))`, "u").test(t) ? own : null;
 }
 function citePlaces(text, at) {  // the sections and chapters from the mark at `at`, or null; a ledd or a letter is read and not given
   let numbers = [], chapters = [], kind = "", listed = false, lastStart = at;
@@ -376,8 +375,8 @@ async function staticCite(q) {
   return envelope(data, "cite", null, [
     ...(shared ? [["A section number is not unique within a document: a part or annex may start again at § 1.",
       "Et paragrafnummer er ikke entydig i et dokument: en del eller et vedlegg kan begynne på § 1 igjen."]] : []),
-    ...(sharedChapter ? [["A chapter number is not unique within a document: a part or annex may have a chapter 1 of its own, and a heading inside a chapter may have a Roman number.",
-      "Et kapittelnummer er ikke entydig i et dokument: en del eller et vedlegg kan ha sitt eget kapittel 1, og en overskrift inne i et kapittel kan ha romertall."]] : [])]);
+    ...(sharedChapter ? [["A chapter number is not unique within a document: a part or annex may have a chapter 1 of its own.",
+      "Et kapittelnummer er ikke entydig i et dokument: en del eller et vedlegg kan ha sitt eget kapittel 1."]] : [])]);
 }
 // A directorate's comments to sections (issue #243): in the document's file, by section, only when the build has them.
 function commentsOf(doc) {

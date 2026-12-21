@@ -52,7 +52,7 @@ def citation_graph() -> dict:
         {"id": FVL_REG, "type": "forskrift", "title": "Forskrift til forvaltningsloven (forvaltningslovforskriften)", "short_title": "Forvaltningslovforskriften",
          "eli": "https://lovdata.no/eli/forskrift/2006/12/15/1456", "lov_id": "2006-12-15-1456"},
         {"id": "chapter:1997-02-28-19:kapittel-8", "type": "chapter", "law_id": FTRL, "number": "8", "title": "Sykepenger"},
-        {"id": "chapter:1967-02-10-0:kapVI", "type": "chapter", "law_id": FVL, "number": "VI", "title": "Om klage og omgjøring"},
+        {"id": "chapter:1967-02-10-0:kapVI", "type": "chapter", "law_id": FVL, "number": "VI", "title": "Kapittel VI. Om klage og omgjøring"},
         {"id": "chapter:2006-12-15-1456:del-1", "type": "chapter", "law_id": FVL_REG, "number": "1", "title": "Del 1"},
         {"id": "chapter:2006-12-15-1456:del-2", "type": "chapter", "law_id": FVL_REG, "number": "2", "title": "Del 2"},
         {"id": S81, "type": "section", "law_id": FTRL, "chapter_id": "chapter:1997-02-28-19:kapittel-8", "number": "8-1", "title": "Formål",
@@ -86,8 +86,8 @@ def citation_graph() -> dict:
         {"id": "section:1997-03-14-220:paragraf-1", "type": "section", "law_id": FTRL_DELEG, "chapter_id": "chapter:1997-03-14-220:0", "number": "8-1",
          "title": "Delegering", "status": "in_force"},
     ]
-    # Chapters as the graph has them: a letter in the number, a heading inside a chapter, one named "kapII", and one whose
-    # number is the first letter of its title. A regulation whose own title holds "kapittel II" (issue #323).
+    # Chapters as the graph has them: a letter in the number, a heading with a Roman number inside a chapter, and a part
+    # Lovdata names "kapII" that is no chapter. A regulation whose own title holds "kapittel II" (issue #323).
     nodes += [
         {"id": KAP11, "type": "chapter", "law_id": FTRL, "number": "11", "title": "Arbeidsavklaringspenger"},
         {"id": KAP11A, "type": "chapter", "law_id": FTRL, "number": "11A", "title": "Kapittel 11 A. Tilleggsstønader"},
@@ -339,14 +339,21 @@ def test_a_chapter_is_found_by_its_number_as_the_law_writes_it(both):
 def test_a_title_that_holds_a_chapter_is_still_a_title(both):
     body = cite(both[1], "Ikrafttr. av småbåtregisterloven kapittel II § 1")
     assert (ids(body), chapter_ids(body)) == ([BOAT1], [])
-    assert chapter_ids(cite(both[1], "FOR-1997-12-12-1295 kapittel II")) == [BOAT_KAP]   # Lovdata's own name for it is "kapII"
+
+
+def test_only_what_the_document_calls_a_chapter_is_one(both):
+    # QA on PR 342: "ftrl kapittel I" gave a part inside chapter 12, and a part of an amending regulation titled "II" was "kapittel II".
+    assert chapter_ids(cite(both[1], "ftrl. kapittel I")) == []
+    assert chapter_ids(cite(both[1], "FOR-1997-12-12-1295 kapittel II")) == []   # Lovdata's anchor for it is "kapII"
 
 
 @pytest.mark.parametrize("number, title, read", [
-    ("20", "Vertskommune", "20"), ("28A", "Kapittel 28 A. Rett til innsyn", "28A"), ("5a", "Kapittel 5 a. Alderspensjon", "5a"), ("kap3", "3. Betinget dømte.", "3"),
-    ("kapII", "II. Privatallmenninger", "II"), ("V", "Kapitel V. Om vekslens forfallstid.", "V"), ("I", "I Saklig domsmyndighet", "I"), ("V", "KAPITTEL VSLUTTBESTEMMELSER", "V"),
-    ("II", "Avsnitt II. Erstatning.", None), ("III", "Part III", None), ("L", "Løyvehavar sine plikter", None), ("C", "Celler og vev", None), ("I", "I samsvar med loven", None),
-    ("IIA", "Kap. II A. Tilsyn med riksveg.", "IIA"), ("XIIIa", "Kapittel XIII a. Håndheving, tvangsmulkt", "XIIIa"), ("Va", "Vannkvalitet", None),
+    ("20", "Vertskommune", "20"), ("28A", "Kapittel 28 A. Rett til innsyn", "28A"), ("5a", "Kapittel 5 a. Alderspensjon", "5a"), ("4", "4. kapitlet. – Skattesatser.", "4"), ("2", "2det kapitel. Om fuldmagt.", "2"),
+    ("kap2", "Kapittel 2 Hovedredningssentralen", "2"), ("V", "Kapitel V. Om vekslens forfallstid.", "V"), ("V", "KAPITTEL VSLUTTBESTEMMELSER", "V"), ("II", "Chapter II. Constitution", "II"),
+    ("IIA", "Kap. II A. Tilsyn med riksveg.", "IIA"), ("XIIIa", "Kapittel XIII a. Håndheving, tvangsmulkt", "XIIIa"), ("14", "Kapital- og soliditetskrav", "14"),
+    ("I", "I. Innledende bestemmelser", None), ("I", "I Saklig domsmyndighet", None), ("kapII", "II", None), ("kapI", "I.", None), ("kapII", "II. Privatallmenninger", None),
+    ("kap3", "3. Betinget dømte.", None), ("kap2", "2", None), ("3", "3. Kapital og reserver", None), ("II", "Avsnitt II. Erstatning.", None), ("III", "Part III", None),
+    ("L", "Løyvehavar sine plikter", None), ("Va", "Vannkvalitet", None),
     ("0", "Uten kapittel", None), ("kapittel-1", "Første del. Generelle bestemmelser", None), ("vedlegg1", "Vedlegg 1. Kommunal planlegging", None), (None, None, None)])
 def test_which_headings_are_numbered_chapters(number, title, read):  # numbers and titles from the packs of 19 Dec 2026
     assert chapter_number(number, title) == read
@@ -384,6 +391,13 @@ def test_the_search_view_links_to_the_chapter_and_says_where_the_link_goes(both)
     assert "ikke noe kapittel 1, 2, 3, 4, 5 og 92 til der" in long
     assert "Datagrunnlaget har ingen § 99 der." in text(view("citationBlock", cite(both[1], "ftrl. § 99 og kapittel 8")["data"]))
     assert "har ingen § 99 og ikke noe kapittel 9 der" in text(view("citationBlock", cite(both[1], "ftrl. § 99 og kapittel 9")["data"]))
+
+
+@needs_node
+def test_the_search_view_shows_a_chapters_title_without_its_number():
+    titles = view("((...rows) => el('p', {}, rows.map(([number, title]) => chapterTitle({ number, title })).join('|')))", {"__args": [
+        ["28A", "Kapittel 28 A. Rett til innsyn"], ["2", "2det kapitel. Om fuldmagt."], ["4", "4. kapitlet. – Skattesatser."], ["V", "Kapittel V. Om vedtaket."], ["20", "Vertskommune"]]})
+    assert text(titles) == "Rett til innsyn|Om fuldmagt.|Skattesatser.|Om vedtaket.|Vertskommune"
 
 
 @needs_node
