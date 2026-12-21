@@ -1,0 +1,1325 @@
+{
+ "generated_by": {
+  "a": "claude-opus-5-6",
+  "b": "claude-sonnet-5-6",
+  "arbiter": "claude-opus-5-6"
+ },
+ "review_status": "unreviewed",
+ "counts_as_legal_review": false,
+ "note": "Kontroll gjort av KI. Teller ikke som kontroll av en jurist.",
+ "items": [
+  {
+   "id": "R002",
+   "task": "refers",
+   "key": "section:2014-06-20-43:kapittel-2-paragraf-1|forskrift:2009-02-13-205|outside",
+   "about": "Forskrift om tuberkulosekontroll (forskrift:2009-02-13-205), outside",
+   "check_says": "no",
+   "earlier": {
+    "count": "no",
+    "graph": false
+   },
+   "readings": [
+    {
+     "answer": "no",
+     "numbers": null,
+     "quote": "er å anse som behandlingsrettede helseregistre (jf. helseregisterloven § 6)",
+     "reason": "other_law",
+     "note": "Earlier act of the same name: the regulation is from 2009, before the 2014 act, and § 6 is described as covering treatment registers."
+    },
+    {
+     "answer": "unsure",
+     "numbers": null,
+     "quote": "behandlingsrettede helseregistre (jf. helseregisterloven § 6).",
+     "reason": null,
+     "note": "Teksten nevner helseregisterloven § 6, men forskriften er fra 2009 og loven på arket fra 2014, så henvisningen kan gjelde en tidligere lov med samme navn."
+    },
+    {
+     "answer": "no",
+     "numbers": null,
+     "quote": "er å anse som behandlingsrettede helseregistre (jf. helseregisterloven § 6)",
+     "reason": "other_law",
+     "note": "An earlier law of the same name is 'no': the regulation is from 2009 and the law from 2014; inferred from the dates, as the sheet does not show whether the notes were updated later."
+    }
+   ]
+  },
+  {
+   "id": "R038",
+   "task": "refers",
+   "key": "section:1999-03-26-14:kapittel-3-paragraf-2|forskrift:2017-12-12-2183|kapittel-3-paragraf-5",
+   "about": "Stortingsvedtak om skatt av inntekt og formue mv. for inntektsåret 2018 (Stortingets skattevedtak) (forskrift:2017-12-12-2183), § 3-5",
+   "check_says": "no",
+   "earlier": {
+    "count": "no",
+    "graph": true
+   },
+   "readings": [
+    {
+     "answer": "no",
+     "numbers": null,
+     "quote": "i dette vedtaket § 3-2 annet ledd annet strekpunkt",
+     "reason": "own_section",
+     "note": null
+    },
+    {
+     "answer": "no",
+     "numbers": null,
+     "quote": "i dette vedtaket § 3-2 annet ledd",
+     "reason": "own_section",
+     "note": null
+    },
+    {
+     "answer": "no",
+     "numbers": null,
+     "quote": "svares skatt til staten etter skattesatsene som følger av § 3-1, § 3-2 og § 3-8",
+     "reason": "own_section",
+     "note": "The number belongs to the document itself: '§ 3-2' stands without a law's name beside § 3-1 and § 3-8, and the text earlier says 'dette vedtaket § 3-2'."
+    }
+   ]
+  },
+  {
+   "id": "R088",
+   "task": "refers",
+   "key": "section:1999-03-26-14:kapittel-3-paragraf-2|forskrift:2019-12-13-1820|kapittel-3-paragraf-5",
+   "about": "Stortingsvedtak om skatt av inntekt og formue mv. for inntektsåret 2020 (Stortingets skattevedtak) (forskrift:2019-12-13-1820), § 3-5",
+   "check_says": "no",
+   "earlier": {
+    "count": "no",
+    "graph": true
+   },
+   "readings": [
+    {
+     "answer": "no",
+     "numbers": null,
+     "quote": "i dette vedtaket § 3-2 annet ledd annet strekpunkt",
+     "reason": "own_section",
+     "note": null
+    },
+    {
+     "answer": "no",
+     "numbers": null,
+     "quote": "i dette vedtaket § 3-2 annet ledd",
+     "reason": "own_section",
+     "note": null
+    },
+    {
+     "answer": "no",
+     "numbers": null,
+     "quote": "svares skatt til staten etter skattesatsene som følger av § 3-1, § 3-2 og § 3-8",
+     "reason": "own_section",
+     "note": "The number belongs to the document itself: '§ 3-2' stands without a law's name beside § 3-1 and § 3-8, and the text earlier says 'dette vedtaket § 3-2'."
+    }
+   ]
+  },
+  {
+   "id": "R142",
+   "task": "refers",
+   "key": "section:1999-03-26-14:kapittel-3-paragraf-2|forskrift:2018-12-12-1992|kapittel-3-paragraf-5",
+   "about": "Stortingsvedtak om skatt av inntekt og formue mv. for inntektsåret 2019 (Stortingets skattevedtak) (forskrift:2018-12-12-1992), § 3-5",
+   "check_says": "no",
+   "earlier": {
+    "count": "no",
+    "graph": true
+   },
+   "readings": [
+    {
+     "answer": "no",
+     "numbers": null,
+     "quote": "i dette vedtaket § 3-2 annet ledd annet strekpunkt",
+     "reason": "own_section",
+     "note": null
+    },
+    {
+     "answer": "no",
+     "numbers": null,
+     "quote": "i dette vedtaket § 3-2 annet ledd",
+     "reason": "own_section",
+     "note": null
+    },
+    {
+     "answer": "no",
+     "numbers": null,
+     "quote": "svares skatt til staten etter skattesatsene som følger av § 3-1, § 3-2 og § 3-8",
+     "reason": "own_section",
+     "note": "The number belongs to the document itself: '§ 3-2' stands without a law's name beside § 3-1 and § 3-8, and the text earlier says 'dette vedtaket § 3-2'."
+    }
+   ]
+  },
+  {
+   "id": "R253",
+   "task": "refers",
+   "key": "section:2014-06-20-43:kapittel-2-paragraf-1|forskrift:2005-06-17-610|outside",
+   "about": "Forskrift om smittevern i helse- og omsorgstjenesten (forskrift:2005-06-17-610), outside",
+   "check_says": "open",
+   "earlier": {
+    "count": "no",
+    "graph": false
+   },
+   "readings": [
+    {
+     "answer": "yes",
+     "numbers": null,
+     "quote": "behandlingsrettede helseregistre, jf. helseregisterloven § 6",
+     "reason": null,
+     "note": null
+    },
+    {
+     "answer": "unsure",
+     "numbers": null,
+     "quote": "å anse som behandlingsrettede helseregistre, jf. helseregisterloven § 6.",
+     "reason": null,
+     "note": "A 2005 regulation's commentary may mean an earlier health register act of the same name."
+    },
+    {
+     "answer": "no",
+     "numbers": null,
+     "quote": "er å anse som behandlingsrettede helseregistre, jf. helseregisterloven § 6",
+     "reason": "other_law",
+     "note": "An earlier law of the same name is 'no': the regulation is from 2005 and the law from 2014; inferred from the dates alone, as the sheet does not show whether the notes were updated later."
+    }
+   ]
+  },
+  {
+   "id": "R260",
+   "task": "refers",
+   "key": "section:2014-06-20-43:kapittel-2-paragraf-1|forskrift:2007-12-07-1389|outside",
+   "about": "Forskrift om innsamling og behandling av helseopplysninger i Norsk pasientregister (Norsk pasientregisterforskriften) (forskrift:2007-12-07-1389), outside",
+   "check_says": "no",
+   "earlier": {
+    "count": "no",
+    "graph": false
+   },
+   "readings": [
+    {
+     "answer": "yes",
+     "numbers": null,
+     "quote": "forskrift etter helseregisterloven § 6 til § 8",
+     "reason": null,
+     "note": "The range starts at § 6."
+    },
+    {
+     "answer": "no",
+     "numbers": null,
+     "quote": "regulert i forskrift etter helseregisterloven § 6 til § 8, herunder denne forskriften",
+     "reason": "other_law",
+     "note": "A 2007 regulation made under § 6 to § 8 refers to an earlier act than the 2014 one."
+    },
+    {
+     "answer": "no",
+     "numbers": null,
+     "quote": "regulert i forskrift etter helseregisterloven § 6 til § 8, herunder denne forskriften",
+     "reason": "other_law",
+     "note": "An earlier law of the same name is 'no': the text says this 2007 regulation was itself made under §§ 6 to 8, so the law meant is older than the one from 2014."
+    }
+   ]
+  },
+  {
+   "id": "R265",
+   "task": "refers",
+   "key": "section:1999-03-26-14:kapittel-3-paragraf-2|forskrift:2021-12-14-3571|kapittel-3-paragraf-5",
+   "about": "Stortingsvedtak om skatt av inntekt og formue mv. for inntektsåret 2022 (Stortingets skattevedtak) (forskrift:2021-12-14-3571), § 3-5",
+   "check_says": "no",
+   "earlier": {
+    "count": "no",
+    "graph": true
+   },
+   "readings": [
+    {
+     "answer": "no",
+     "numbers": null,
+     "quote": "i dette vedtaket § 3-2 annet ledd annet strekpunkt",
+     "reason": "own_section",
+     "note": null
+    },
+    {
+     "answer": "no",
+     "numbers": null,
+     "quote": "dette vedtaket § 3-2 annet ledd annet strekpunkt",
+     "reason": "own_section",
+     "note": null
+    },
+    {
+     "answer": "no",
+     "numbers": null,
+     "quote": "svares skatt til staten etter skattesatsene som følger av § 3-1, § 3-2 og § 3-8",
+     "reason": "own_section",
+     "note": "The number belongs to the document itself: '§ 3-2' stands without a law's name beside § 3-1 and § 3-8, and the text earlier says 'dette vedtaket § 3-2'."
+    }
+   ]
+  },
+  {
+   "id": "S005",
+   "task": "states",
+   "key": "link:b76d8c2d19f226f7a67e",
+   "about": "Forskrift om tidligpensjon til jordbrukere",
+   "check_says": [
+    "sections",
+    [
+     "12"
+    ],
+    "no"
+   ],
+   "earlier": {
+    "stated": "section",
+    "document": "forskrift:1999-02-03-190",
+    "numbers": [
+     "12"
+    ],
+    "landed_document": "forskrift:1999-02-03-190",
+    "landed_number": "12",
+    "numbers_in_packs": [
+     "12"
+    ]
+   },
+   "readings": [
+    {
+     "answer": "sections",
+     "numbers": [
+      "12"
+     ],
+     "quote": "§ 12",
+     "reason": null,
+     "note": "The title given differs from the title of the act in the pack."
+    },
+    {
+     "answer": "sections",
+     "numbers": [
+      "12"
+     ],
+     "quote": "§ 12",
+     "reason": null,
+     "note": "The two titles are worded differently."
+    },
+    {
+     "answer": "sections",
+     "numbers": [
+      "12"
+     ],
+     "quote": "§ 12",
+     "reason": null,
+     "note": "One section is stated; the written title differs from the act's title and gives no date or number, so it does not name that act, though the subject is close."
+    }
+   ]
+  },
+  {
+   "id": "S061",
+   "task": "states",
+   "key": "link:bb75a8d2f0459b4a6656",
+   "about": "Lov om forskningsavgift på landbruksprodukter",
+   "check_says": [
+    "sections",
+    [
+     "5"
+    ],
+    null
+   ],
+   "earlier": {
+    "stated": "unsure",
+    "document": null,
+    "numbers": [],
+    "landed_document": "law:2015-06-19-65",
+    "landed_number": "5",
+    "numbers_in_packs": []
+   },
+   "readings": [
+    {
+     "answer": "sections",
+     "numbers": [
+      "5"
+     ],
+     "quote": "§ 5",
+     "reason": null,
+     "note": null
+    },
+    {
+     "answer": "sections",
+     "numbers": [
+      "5"
+     ],
+     "quote": "§ 5",
+     "reason": null,
+     "note": null
+    },
+    {
+     "answer": "sections",
+     "numbers": [
+      "5"
+     ],
+     "quote": "§ 5",
+     "reason": null,
+     "note": "One section is stated; same_law is null because the act field is empty."
+    }
+   ]
+  },
+  {
+   "id": "D023",
+   "task": "duty",
+   "key": "section:2008-06-27-71:kapittel-2-kapittel-2-kapittel-1-paragraf-1",
+   "about": "Plan- og bygningsloven – pbl § 6-1. Nasjonale forventninger til regional og kommunal planlegging",
+   "check_says": "no",
+   "earlier": {
+    "group": "unmarked_more"
+   },
+   "readings": [
+    {
+     "answer": "no",
+     "numbers": null,
+     "quote": "Dette skal følges opp i planleggingen etter denne lov",
+     "reason": "names_nobody",
+     "note": "The named duty is on Kongen; the follow-up names nobody."
+    },
+    {
+     "answer": "unsure",
+     "numbers": null,
+     "quote": "Dette skal følges opp i planleggingen etter denne lov",
+     "reason": null,
+     "note": "Kommunen nevnes ikke i pliktsetningen, men kommunal planlegging er med i sammenhengen."
+    },
+    {
+     "answer": "no",
+     "numbers": null,
+     "quote": "Dette skal følges opp i planleggingen etter denne lov",
+     "reason": "names_nobody",
+     "note": "A duty that names nobody counts only if the section makes clear the kommune must do it; the named duty is on Kongen, and 'planleggingen etter denne lov' does not say whose."
+    }
+   ]
+  },
+  {
+   "id": "D028",
+   "task": "duty",
+   "key": "section:2018-06-22-83:kapittel-2-kapittel-3-paragraf-8",
+   "about": "Kommuneloven § 7-7. Avtalevalg",
+   "check_says": "yes",
+   "earlier": {
+    "group": "unmarked_2",
+    "builder": "no",
+    "qa": "no"
+   },
+   "readings": [
+    {
+     "answer": "yes",
+     "numbers": null,
+     "quote": "Når varamedlemmer skal velges, skal framgangsmåten i tredje ledd følges",
+     "reason": null,
+     "note": "Passive, but the section makes clear that kommunestyret or fylkestinget holds the election."
+    },
+    {
+     "answer": "yes",
+     "numbers": null,
+     "quote": "skal hvert kjønn være representert i organet med minst 40 prosent",
+     "reason": null,
+     "note": "Avtalevalg er frivillig, men reglene binder kommunestyret når det brukes."
+    },
+    {
+     "answer": "yes",
+     "numbers": null,
+     "quote": "skal det nødvendige antallet kandidater fra det underrepresenterte kjønnet settes inn for å oppfylle kravet",
+     "reason": null,
+     "note": "The section makes clear that kommunestyret or fylkestinget holds the election, so the unnamed duty is theirs; that the method is optional does not remove the duty once it is chosen."
+    }
+   ]
+  },
+  {
+   "id": "D040",
+   "task": "duty",
+   "key": "section:1963-06-21-23:kapittel-5-paragraf-4",
+   "about": "Veglova – vegl § 15.",
+   "check_says": "unsure",
+   "earlier": {
+    "group": "unmarked_more"
+   },
+   "readings": [
+    {
+     "answer": "no",
+     "numbers": null,
+     "quote": "kan fylkeskommunen fastsette at vedkomande kommune skal syte for eigedomsinngrep",
+     "reason": "power_only",
+     "note": "The kommune's duty arises only if the fylkeskommune chooses to impose it."
+    },
+    {
+     "answer": "unsure",
+     "numbers": null,
+     "quote": "kan fylkeskommunen fastsette at vedkomande kommune skal syte for eigedomsinngrep",
+     "reason": null,
+     "note": "Kommunen får plikt bare om fylkeskommunen fastsetter det."
+    },
+    {
+     "answer": "unsure",
+     "numbers": null,
+     "quote": "vedkomande kommune skal syte for eigedomsinngrep",
+     "reason": null,
+     "note": "The fylkeskommune only may decide, but the decision puts a 'skal' on the kommune, and the work must then follow the plan; it can be read as a power or as a duty."
+    }
+   ]
+  },
+  {
+   "id": "D047",
+   "task": "duty",
+   "key": "section:1994-08-05-55:kapittel-4-paragraf-2",
+   "about": "Smittevernloven – smvl § 4-2. Forbud mot utførelse av arbeid m.m.",
+   "check_says": "yes",
+   "earlier": {
+    "group": "unmarked_more"
+   },
+   "readings": [
+    {
+     "answer": "yes",
+     "numbers": null,
+     "quote": "Vedtak etter første ledd skal gjøres av kommunelegen",
+     "reason": null,
+     "note": "The task of deciding is assigned to the municipal doctor, although whether to impose a ban is discretionary."
+    },
+    {
+     "answer": "unsure",
+     "numbers": null,
+     "quote": "Vedtak etter første ledd skal gjøres av kommunelegen",
+     "reason": null,
+     "note": "Setningen kan leses som oppgavetildeling eller bare kompetanse til et vedtak som kan treffes."
+    },
+    {
+     "answer": "yes",
+     "numbers": null,
+     "quote": "Vedtak etter første ledd skal gjøres av kommunelegen",
+     "reason": null,
+     "note": "A duty on a body or service of the kommune counts, and 'skal gjøres av' assigns the decision to kommunelegen, although the ban itself is a 'kan'."
+    }
+   ]
+  },
+  {
+   "id": "D059",
+   "task": "duty",
+   "key": "section:2021-05-21-42:paragraf-9",
+   "about": "Språklova § 9. Klart språk",
+   "check_says": "unsure",
+   "earlier": {
+    "group": "unmarked_more",
+    "builder": "no",
+    "qa": "no"
+   },
+   "readings": [
+    {
+     "answer": "unsure",
+     "numbers": null,
+     "quote": "Offentlege organ skal kommunisere på eit klart og korrekt språk",
+     "reason": null,
+     "note": "Public bodies would ordinarily include a kommune, but the section does not say so."
+    },
+    {
+     "answer": "unsure",
+     "numbers": null,
+     "quote": "Offentlege organ skal kommunisere på eit klart og korrekt språk",
+     "reason": null,
+     "note": "Kommunen nevnes ikke, men er vanligvis et offentlig organ."
+    },
+    {
+     "answer": "no",
+     "numbers": null,
+     "quote": "Offentlege organ skal kommunisere på eit klart og korrekt språk",
+     "reason": "no_kommune",
+     "note": "The section names only public bodies in general and never a kommune or fylkeskommune."
+    }
+   ]
+  },
+  {
+   "id": "D063",
+   "task": "duty",
+   "key": "section:2025-06-20-40:kapittel-17-paragraf-3",
+   "about": "Barnelova § 17-3. Endringar i andre lover",
+   "check_says": "yes",
+   "earlier": {
+    "group": "newly_marked",
+    "builder": "no",
+    "qa": "yes"
+   },
+   "readings": [
+    {
+     "answer": "yes",
+     "numbers": null,
+     "quote": "Barnevernstjenesten skal, uten hinder av taushetsplikt, gi Arbeids- og velferdsetaten de opplysninger som er nødvendige",
+     "reason": null,
+     "note": "The duty stands in the wording of an amendment to another act."
+    },
+    {
+     "answer": "yes",
+     "numbers": null,
+     "quote": "Barnevernstjenesten skal, uten hinder av taushetsplikt, gi Arbeids- og velferdsetaten",
+     "reason": null,
+     "note": "Plikten står i endringsteksten som paragrafen gjengir."
+    },
+    {
+     "answer": "yes",
+     "numbers": null,
+     "quote": "Barnevernstjenesten skal, uten hinder av taushetsplikt, gi Arbeids- og velferdsetaten de opplysninger som er nødvendige",
+     "reason": null,
+     "note": "A duty on barnevernstjenesten counts as a duty on the kommune; it stands in the amended text at no. 21."
+    }
+   ]
+  },
+  {
+   "id": "D086",
+   "task": "duty",
+   "key": "section:2021-06-18-97:kapittel-13-paragraf-8",
+   "about": "Barnevernsloven – bvl § 12-7. Bruk av sakkyndige",
+   "check_says": "unsure",
+   "earlier": {
+    "group": "unmarked_more"
+   },
+   "readings": [
+    {
+     "answer": "unsure",
+     "numbers": null,
+     "quote": "Sakkyndigrapporter skal være vurdert av kommisjonen også før de legges til grunn for barnevernstjenestens beslutning",
+     "reason": null,
+     "note": "May be read as binding barnevernstjenesten, but the duties are passive and name nobody."
+    },
+    {
+     "answer": "unsure",
+     "numbers": null,
+     "quote": "Sakkyndigrapporter skal være vurdert av kommisjonen også før de legges til grunn",
+     "reason": null,
+     "note": "Kravet binder barnevernstjenestens bruk av rapporten, men er formulert uten pliktsubjekt."
+    }
+   ]
+  },
+  {
+   "id": "D111",
+   "task": "duty",
+   "key": "section:2011-06-24-30:kapittel-5-paragraf-9",
+   "about": "Helse- og omsorgstjenesteloven – hol § 5-8. Meldingsplikt til kommuneadministrasjonen",
+   "check_says": "yes",
+   "earlier": {
+    "group": "unmarked_2",
+    "builder": "no",
+    "qa": "no"
+   },
+   "readings": [
+    {
+     "answer": "yes",
+     "numbers": null,
+     "quote": "Pålegg etter denne bestemmelsen skal være saklig begrunnet",
+     "reason": null,
+     "note": "The power is optional, but the section binds how the kommune may use it."
+    },
+    {
+     "answer": "yes",
+     "numbers": null,
+     "quote": "Pålegg etter denne bestemmelsen skal være saklig begrunnet",
+     "reason": null,
+     "note": "Begrunnelseskravet binder kommunen når den gir pålegg."
+    },
+    {
+     "answer": "yes",
+     "numbers": null,
+     "quote": "Pålegg etter denne bestemmelsen skal være saklig begrunnet og ikke omfatte flere opplysninger enn det som er nødvendig",
+     "reason": null,
+     "note": "The order is a 'kan', but only the kommune gives it, so the section makes clear that the requirement and the ban bind the kommune."
+    }
+   ]
+  },
+  {
+   "id": "D113",
+   "task": "duty",
+   "key": "section:2018-06-22-83:kapittel-6-kapittel-4-paragraf-2",
+   "about": "Kommuneloven § 20-2. Administrativt vertskommunesamarbeid",
+   "check_says": "unsure",
+   "earlier": {
+    "group": "unmarked_more"
+   },
+   "readings": [
+    {
+     "answer": "no",
+     "numbers": null,
+     "quote": "kan avtale med en annen kommune (vertskommune) at vertskommunen skal utføre oppgaver",
+     "reason": "power_only",
+     "note": null
+    },
+    {
+     "answer": "unsure",
+     "numbers": null,
+     "quote": "Kommunestyret eller fylkestinget delegerer selv myndighet til å treffe vedtak",
+     "reason": null,
+     "note": "Kan leses som påbudt fremgangsmåte ved frivillig samarbeid eller bare som kompetanseregel."
+    },
+    {
+     "answer": "unsure",
+     "numbers": null,
+     "quote": "Kommunestyret eller fylkestinget delegerer selv myndighet til å treffe vedtak som er nevnt i første ledd",
+     "reason": null,
+     "note": "The present tense can assign a task, or only say who holds the power and how it is used within a voluntary cooperation."
+    }
+   ]
+  },
+  {
+   "id": "D124",
+   "task": "duty",
+   "key": "section:2006-06-16-20:kapittel-3-paragraf-5",
+   "about": "Nav-loven § 15 a. Samarbeid med andre offentlige organer og tjenesteytere",
+   "check_says": "unsure",
+   "earlier": {
+    "group": "unmarked_more"
+   },
+   "readings": [
+    {
+     "answer": "no",
+     "numbers": null,
+     "quote": "Kontoret skal samarbeide med andre offentlige organer og tjenesteytere",
+     "reason": "duty_on_someone_else",
+     "note": "The section does not say that the office is the kommune's."
+    },
+    {
+     "answer": "unsure",
+     "numbers": null,
+     "quote": "Kontoret skal samarbeide med andre offentlige organer og tjenesteytere",
+     "reason": null,
+     "note": "Paragrafen sier ikke om kontoret er et organ for kommunen."
+    },
+    {
+     "answer": "unsure",
+     "numbers": null,
+     "quote": "Kontoret skal samarbeide med andre offentlige organer og tjenesteytere",
+     "reason": null,
+     "note": "There is a clear duty, but the section does not say whether 'kontoret' is a body of the kommune, which decides the answer."
+    }
+   ]
+  },
+  {
+   "id": "D139",
+   "task": "duty",
+   "key": "section:2018-06-22-83:kapittel-6-kapittel-3-paragraf-1",
+   "about": "Kommuneloven § 19-1. Kommunalt oppgavefellesskap",
+   "check_says": "no",
+   "earlier": {
+    "group": "unmarked_more",
+    "builder": "no",
+    "qa": "no"
+   },
+   "readings": [
+    {
+     "answer": "unsure",
+     "numbers": null,
+     "quote": "Et oppgavefellesskap kan ikke gis myndighet til å treffe enkeltvedtak",
+     "reason": null,
+     "note": "Setting up the body is optional; the limits may be read as binding the kommuner or only the joint body."
+    },
+    {
+     "answer": "no",
+     "numbers": null,
+     "quote": "kan sammen opprette et kommunalt oppgavefellesskap",
+     "reason": "power_only",
+     "note": null
+    },
+    {
+     "answer": "no",
+     "numbers": null,
+     "quote": "Kommunestyrene og fylkestingene vedtar selv å opprette et oppgavefellesskap",
+     "reason": "power_only",
+     "note": "The kommuner may ('kan') set it up; 'vedtar selv' only says who holds that power, and the rule on the name is on the oppgavefellesskap."
+    }
+   ]
+  },
+  {
+   "id": "D206",
+   "task": "duty",
+   "key": "section:1975-06-06-29:kapittel-3-paragraf-4",
+   "about": "Eigedomsskattelova § 8 A-2. Verdet",
+   "check_says": "no",
+   "earlier": {
+    "group": "unmarked_more"
+   },
+   "readings": [
+    {
+     "answer": "no",
+     "numbers": null,
+     "quote": "Verdet av eigedomen skal setjast til det beløp ein må gå ut frå",
+     "reason": "names_nobody",
+     "note": "The kommune is only given a power; the valuation duty names nobody."
+    },
+    {
+     "answer": "unsure",
+     "numbers": null,
+     "quote": "skal ein berre nytte lokal reduksjonsfaktor når denne er høgare",
+     "reason": null,
+     "note": "Begrensningen gjelder kommunens skatt, men pliktsubjektet er ikke nevnt."
+    },
+    {
+     "answer": "no",
+     "numbers": null,
+     "quote": "Verdet av eigedomen skal setjast til det beløp ein må gå ut frå",
+     "reason": "names_nobody",
+     "note": "The valuation duties name nobody and the section does not say who values; kommunestyret itself only has a 'kan'."
+    }
+   ]
+  },
+  {
+   "id": "D209",
+   "task": "duty",
+   "key": "section:2021-06-18-97:kapittel-15-paragraf-7",
+   "about": "Barnevernsloven – bvl § 14-7. Advokater for partene",
+   "check_says": "yes",
+   "earlier": {
+    "group": "unmarked_more"
+   },
+   "readings": [
+    {
+     "answer": "yes",
+     "numbers": null,
+     "quote": "Den offentlige parten skal normalt være representert av en advokat",
+     "reason": null,
+     "note": "The public party is the kommune, as the words \"kommunens begjæring om tiltak\" show."
+    },
+    {
+     "answer": "unsure",
+     "numbers": null,
+     "quote": "Den offentlige parten skal normalt være representert av en advokat.",
+     "reason": null,
+     "note": "Paragrafen sier ikke uttrykkelig at den offentlige parten er kommunen."
+    },
+    {
+     "answer": "yes",
+     "numbers": null,
+     "quote": "Den offentlige parten skal normalt være representert av en advokat",
+     "reason": null,
+     "note": "The section speaks of 'kommunens begjæring om tiltak', which makes clear that the public party with the duty is the kommune."
+    }
+   ]
+  },
+  {
+   "id": "D220",
+   "task": "duty",
+   "key": "section:2009-12-18-131:kapittel-5-paragraf-3",
+   "about": "Sosialtjenesteloven – sotjl § 43. Innhenting av opplysninger",
+   "check_says": "yes",
+   "earlier": {
+    "group": "marked_1",
+    "builder": "no",
+    "qa": "yes"
+   },
+   "readings": [
+    {
+     "answer": "yes",
+     "numbers": null,
+     "quote": "Opplysninger skal så langt som mulig innhentes i samarbeid med tjenestemottaker",
+     "reason": null,
+     "note": "Passive, but the section makes clear that the kommune collects the information."
+    },
+    {
+     "answer": "yes",
+     "numbers": null,
+     "quote": "Opplysninger skal så langt som mulig innhentes i samarbeid med tjenestemottaker",
+     "reason": null,
+     "note": "Etter paragrafen er det kommunen som innhenter opplysningene."
+    },
+    {
+     "answer": "yes",
+     "numbers": null,
+     "quote": "Opplysninger skal så langt som mulig innhentes i samarbeid med tjenestemottaker",
+     "reason": null,
+     "note": "The duty names nobody, but the section makes clear that the kommune collects the information; the access to Folkeregisteret is a right, not the duty."
+    }
+   ]
+  },
+  {
+   "id": "D225",
+   "task": "duty",
+   "key": "section:2018-06-22-83:kapittel-2-kapittel-1-paragraf-9",
+   "about": "Kommuneloven § 5-9. Kommunestyre- og fylkestingskomiteer",
+   "check_says": "yes",
+   "earlier": {
+    "group": "unmarked_2",
+    "builder": "no",
+    "qa": "no"
+   },
+   "readings": [
+    {
+     "answer": "yes",
+     "numbers": null,
+     "quote": "Kommunestyret og fylkestinget deler selv alle kommunestyrets og fylkestingets medlemmer inn i kommunestyrekomiteer og fylkestingskomiteer",
+     "reason": null,
+     "note": "Creating committees is optional, but the present tense assigns this task once they exist."
+    },
+    {
+     "answer": "yes",
+     "numbers": null,
+     "quote": "Kommunestyret og fylkestinget deler selv alle kommunestyrets og fylkestingets medlemmer inn i kommunestyrekomiteer og fylkestingskomiteer",
+     "reason": null,
+     "note": null
+    },
+    {
+     "answer": "yes",
+     "numbers": null,
+     "quote": "Kommunestyret og fylkestinget deler selv alle kommunestyrets og fylkestingets medlemmer inn i kommunestyrekomiteer og fylkestingskomiteer",
+     "reason": null,
+     "note": "A present tense that assigns a task counts; setting up committees is optional, but once they exist all members must be placed."
+    }
+   ]
+  },
+  {
+   "id": "D236",
+   "task": "duty",
+   "key": "section:2017-06-16-64:paragraf-3",
+   "about": "Lov om overføring av ansvar for kollektivtransport § 3. Framgangsmåte for overføring av ansvar",
+   "check_says": "yes",
+   "earlier": {
+    "group": "marked_1",
+    "builder": "no",
+    "qa": "no"
+   },
+   "readings": [
+    {
+     "answer": "yes",
+     "numbers": null,
+     "quote": "må kommunen også dokumentere at vilkåret om samarbeid med fylkeskommunen",
+     "reason": null,
+     "note": "Applies when the kommune applies."
+    },
+    {
+     "answer": "yes",
+     "numbers": null,
+     "quote": "Kommunen må på tidspunktet for innsending av søknad dokumentere at vilkårene",
+     "reason": null,
+     "note": null
+    },
+    {
+     "answer": "yes",
+     "numbers": null,
+     "quote": "Kommunen må på tidspunktet for innsending av søknad dokumentere at vilkårene",
+     "reason": null,
+     "note": "'Kommunen må' is a stated duty, even though applying is voluntary."
+    }
+   ]
+  },
+  {
+   "id": "D242",
+   "task": "duty",
+   "key": "section:2019-06-21-70:kapittel-4-paragraf-1",
+   "about": "Havne- og farvannsloven § 33. Saksbehandlingsgebyr",
+   "check_says": "yes",
+   "earlier": {
+    "group": "unmarked_more"
+   },
+   "readings": [
+    {
+     "answer": "yes",
+     "numbers": null,
+     "quote": "Gebyret skal ikke overskride selvkost",
+     "reason": null,
+     "note": "Setting a fee is optional, but this ban binds the kommunestyret that sets it."
+    },
+    {
+     "answer": "unsure",
+     "numbers": null,
+     "quote": "Gebyret skal ikke overskride selvkost.",
+     "reason": null,
+     "note": "The fee power is optional, but the cost ceiling can be read as a ban on the kommune."
+    },
+    {
+     "answer": "yes",
+     "numbers": null,
+     "quote": "Gebyret skal ikke overskride selvkost",
+     "reason": null,
+     "note": "A ban counts, and the section makes clear that it binds whoever sets the fee, kommunestyret for the kommune's own processing."
+    }
+   ]
+  },
+  {
+   "id": "D282",
+   "task": "duty",
+   "key": "section:2018-06-22-83:kapittel-8-kapittel-3-paragraf-1",
+   "about": "Kommuneloven § 29-1. Utlegg og arrest, konkurs og gjeldsforhandling",
+   "check_says": "unsure",
+   "earlier": {
+    "group": "unmarked_more"
+   },
+   "readings": [
+    {
+     "answer": "yes",
+     "numbers": null,
+     "quote": "En kommune eller fylkeskommune kan ikke tas under konkursbehandling eller begjære åpning av gjeldsforhandling",
+     "reason": null,
+     "note": "Read as a ban on petitioning; it could also be read as only describing the kommune's status."
+    },
+    {
+     "answer": "unsure",
+     "numbers": null,
+     "quote": "kan ikke tas under konkursbehandling eller begjære åpning av gjeldsforhandling",
+     "reason": null,
+     "note": "Can be read as a ban on the kommune or as a statement of its legal status."
+    },
+    {
+     "answer": "unsure",
+     "numbers": null,
+     "quote": "En kommune eller fylkeskommune kan ikke tas under konkursbehandling eller begjære åpning av gjeldsforhandling",
+     "reason": null,
+     "note": "'Kan ikke begjære' can be a ban on the kommune, which counts, or only a statement of what applies to it."
+    }
+   ]
+  },
+  {
+   "id": "D302",
+   "task": "duty",
+   "key": "section:2025-06-20-105:kapittel-3-paragraf-1",
+   "about": "Enhetsregisterloven § 3-1. Registreringsplikt i Enhetsregisteret",
+   "check_says": "unsure",
+   "earlier": {
+    "group": "unmarked_more"
+   },
+   "readings": [
+    {
+     "answer": "no",
+     "numbers": null,
+     "quote": "Følgende enheter skal registreres i Enhetsregisteret hvis de registreres i et tilknyttet register",
+     "reason": "names_nobody",
+     "note": "Kommuner are listed as units to be registered; no one is told to act."
+    },
+    {
+     "answer": "unsure",
+     "numbers": null,
+     "quote": "Følgende enheter skal registreres i Enhetsregisteret hvis de registreres i et tilknyttet register",
+     "reason": null,
+     "note": "Kommuner are listed among units to be registered, but no actor is told to act."
+    },
+    {
+     "answer": "unsure",
+     "numbers": null,
+     "quote": "Følgende enheter skal registreres i Enhetsregisteret hvis de registreres i et tilknyttet register",
+     "reason": null,
+     "note": "Kommuner are listed under a heading on 'registreringsplikt', but the passive can mean that they must register or only that they are to be entered by someone."
+    }
+   ]
+  },
+  {
+   "id": "D328",
+   "task": "duty",
+   "key": "section:1989-06-02-27:kapittel-6-paragraf-3",
+   "about": "Alkoholloven – alkhl § 5-3. Skjenkebevilling til Forsvarets messer for militært tilsatte m.v.",
+   "check_says": "no",
+   "earlier": {
+    "group": "unmarked_2",
+    "builder": "no",
+    "qa": "no"
+   },
+   "readings": [
+    {
+     "answer": "no",
+     "numbers": null,
+     "quote": "skal det foreligge uttalelser fra politiet, sosialtjenesten og kommunestyret",
+     "reason": "only_named",
+     "note": "A condition for the ministry's licence; the kommunestyre is not told to act."
+    },
+    {
+     "answer": "unsure",
+     "numbers": null,
+     "quote": "skal det foreligge uttalelser fra politiet, sosialtjenesten og kommunestyret",
+     "reason": null,
+     "note": "Can be read as requiring the municipal council to give a statement or only as a condition for the licence."
+    },
+    {
+     "answer": "no",
+     "numbers": null,
+     "quote": "skal det foreligge uttalelser fra politiet, sosialtjenesten og kommunestyret",
+     "reason": "only_named",
+     "note": "The words set a condition for the ministry's licence; kommunestyret is named as a source and is not told to give a statement."
+    }
+   ]
+  },
+  {
+   "id": "D407",
+   "task": "duty",
+   "key": "section:1981-03-13-6:kapittel-8-paragraf-6",
+   "about": "Forurensningsloven – forurl § 58. (gjenopprettingserstatning til allmennheten ved skade som rammer utøvelse av allemannsretter utenfor næring m.v.)",
+   "check_says": "yes",
+   "earlier": {
+    "group": "unmarked_2",
+    "builder": "no",
+    "qa": "yes"
+   },
+   "readings": [
+    {
+     "answer": "yes",
+     "numbers": null,
+     "quote": "Krav om erstatning etter første ledd fremmes av den kommunale forurensningsmyndighet",
+     "reason": null,
+     "note": "Present tense that assigns the task."
+    },
+    {
+     "answer": "unsure",
+     "numbers": null,
+     "quote": "fremmes av den kommunale forurensningsmyndighet",
+     "reason": null,
+     "note": "The present tense may assign a task or only say who has standing to claim."
+    },
+    {
+     "answer": "yes",
+     "numbers": null,
+     "quote": "Krav om erstatning etter første ledd fremmes av den kommunale forurensningsmyndighet",
+     "reason": null,
+     "note": "A present tense that assigns a task counts, and the task is given to a body of the kommune."
+    }
+   ]
+  },
+  {
+   "id": "D438",
+   "task": "duty",
+   "key": "section:2017-06-16-51:kapittel-3-paragraf-5",
+   "about": "Likestillings- og diskrimineringsloven – ldl § 20. Rett til individuell tilrettelegging av kommunale tjenester",
+   "check_says": "open",
+   "earlier": {
+    "group": "unmarked_more"
+   },
+   "readings": [
+    {
+     "answer": "unsure",
+     "numbers": null,
+     "quote": "rett til egnet individuell tilrettelegging av kommunale tjenestetilbud",
+     "reason": null,
+     "note": "Gives a person a right to kommunale services; the kommune's matching duty is implied, not stated."
+    },
+    {
+     "answer": "yes",
+     "numbers": null,
+     "quote": "har rett til egnet individuell tilrettelegging av kommunale barnehagetilbud",
+     "reason": null,
+     "note": "A right to adapted municipal services is a duty on the kommune."
+    },
+    {
+     "answer": "no",
+     "numbers": null,
+     "quote": "Barn med funksjonsnedsettelse har rett til egnet individuell tilrettelegging av kommunale barnehagetilbud",
+     "reason": "names_nobody",
+     "note": "The section gives persons a right and does not say who must act; 'kommunale' only describes the services."
+    }
+   ]
+  },
+  {
+   "id": "D441",
+   "task": "duty",
+   "key": "section:2018-06-22-83:kapittel-2-kapittel-3-paragraf-13",
+   "about": "Kommuneloven § 7-12. Suspensjon o.l.",
+   "check_says": "no",
+   "earlier": {
+    "group": "unmarked_more"
+   },
+   "readings": [
+    {
+     "answer": "no",
+     "numbers": null,
+     "quote": "kan kommunestyret eller fylkestinget selv vedta å suspendere den folkevalgte",
+     "reason": "power_only",
+     "note": "The majority rules are conditions for using the power."
+    },
+    {
+     "answer": "yes",
+     "numbers": null,
+     "quote": "En folkevalgt som er suspendert, har krav på erstatning for tapt arbeidsfortjeneste",
+     "reason": null,
+     "note": "The suspended member's claim is a duty on the kommune to pay."
+    },
+    {
+     "answer": "no",
+     "numbers": null,
+     "quote": "kan kommunestyret eller fylkestinget selv vedta å suspendere den folkevalgte fra vervet",
+     "reason": "power_only",
+     "note": "The kommunestyre may but need not; the majority rules say what a valid decision takes, not that it must act."
+    }
+   ]
+  },
+  {
+   "id": "D445",
+   "task": "duty",
+   "key": "section:1971-05-21-47:kapittel-6-paragraf-4",
+   "about": "Brannfarligvareloven (Svalbard) § 38. Klage.",
+   "check_says": "unsure",
+   "earlier": {
+    "group": "unmarked_more"
+   },
+   "readings": [
+    {
+     "answer": "unsure",
+     "numbers": null,
+     "quote": "Kommunestyret for så vidt avgjørelsen er truffet av brannvesenets eller feiervesenets tjenestemenn",
+     "reason": null,
+     "note": "Names the kommunestyret as appeal body; this can be read as an assigned task or only as competence."
+    },
+    {
+     "answer": "unsure",
+     "numbers": null,
+     "quote": "Kommunestyret for så vidt avgjørelsen er truffet av brannvesenets eller feiervesenets tjenestemenn.",
+     "reason": null,
+     "note": "Naming the council as appeal body may assign it a task or only state jurisdiction."
+    }
+   ]
+  },
+  {
+   "id": "D446",
+   "task": "duty",
+   "key": "section:1963-06-21-23:kapittel-7-paragraf-16",
+   "about": "Veglova – vegl § 43.",
+   "check_says": "yes",
+   "earlier": {
+    "group": "unmarked_2",
+    "builder": "no",
+    "qa": "yes"
+   },
+   "readings": [
+    {
+     "answer": "yes",
+     "numbers": null,
+     "quote": "fylkeskommunen for fylkesvegar og kommunen for kommunale vegar",
+     "reason": null,
+     "note": "The kommune decides for its roads, and the road authority must keep watercourses under the access open."
+    },
+    {
+     "answer": "yes",
+     "numbers": null,
+     "quote": "fylkeskommunen for fylkesvegar og kommunen for kommunale vegar",
+     "reason": null,
+     "note": "The present tense assigns the decision to the kommune."
+    },
+    {
+     "answer": "yes",
+     "numbers": null,
+     "quote": "syter vegstyremakta for at vasslaup under avkjørsla blir halde ope",
+     "reason": null,
+     "note": "A present tense that assigns a task counts, and the last sentence makes the kommune and fylkeskommune responsible for their own roads."
+    }
+   ]
+  },
+  {
+   "id": "D453",
+   "task": "duty",
+   "key": "section:2023-06-09-30:kapittel-3-kapittel-3-paragraf-2",
+   "about": "Opplæringslova § 7-2. Inngåing og endring av kontrakt om opplæring",
+   "check_says": "yes",
+   "earlier": {
+    "group": "newly_marked",
+    "builder": "yes",
+    "qa": "yes"
+   },
+   "readings": [
+    {
+     "answer": "yes",
+     "numbers": null,
+     "quote": "Kontrakten skal godkjennast av fylkeskommunen",
+     "reason": null,
+     "note": null
+    },
+    {
+     "answer": "unsure",
+     "numbers": null,
+     "quote": "Kontrakten skal godkjennast av fylkeskommunen",
+     "reason": null,
+     "note": "Can be read as a task for the county or only as a validity requirement."
+    },
+    {
+     "answer": "yes",
+     "numbers": null,
+     "quote": "Kontrakten skal godkjennast av fylkeskommunen",
+     "reason": null,
+     "note": "'Skal' with the fylkeskommune as the one who acts assigns it the task of deciding on approval, though it need not say yes."
+    }
+   ]
+  },
+  {
+   "id": "D467",
+   "task": "duty",
+   "key": "section:2023-06-16-62:kapittel-9-paragraf-4",
+   "about": "Valgloven § 9-4. Bruk av elektronisk manntall eller papirmanntall",
+   "check_says": "yes",
+   "earlier": {
+    "group": "marked_1",
+    "builder": "yes",
+    "qa": "no"
+   },
+   "readings": [
+    {
+     "answer": "yes",
+     "numbers": null,
+     "quote": "Valgstyret skal senest 31. mai i valgåret orientere Valgdirektoratet",
+     "reason": null,
+     "note": null
+    },
+    {
+     "answer": "yes",
+     "numbers": null,
+     "quote": "Valgstyret skal senest 31. mai i valgåret orientere Valgdirektoratet",
+     "reason": null,
+     "note": null
+    },
+    {
+     "answer": "yes",
+     "numbers": null,
+     "quote": "Valgstyret skal senest 31. mai i valgåret orientere Valgdirektoratet",
+     "reason": null,
+     "note": "A duty on a body of the kommune counts; the section shows that valgstyret acts for the kommune."
+    }
+   ]
+  },
+  {
+   "id": "D472",
+   "task": "duty",
+   "key": "section:2025-06-20-102:kapittel-9-paragraf-4",
+   "about": "Viltressursloven § 52. Skuddpremieordninger",
+   "check_says": "yes",
+   "earlier": {
+    "group": "newly_marked",
+    "builder": "yes",
+    "qa": "yes"
+   },
+   "readings": [
+    {
+     "answer": "yes",
+     "numbers": null,
+     "quote": "Fastsetting av skuddpremieordninger skal godkjennes av kommunen",
+     "reason": null,
+     "note": null
+    },
+    {
+     "answer": "unsure",
+     "numbers": null,
+     "quote": "Fastsetting av skuddpremieordninger skal godkjennes av kommunen.",
+     "reason": null,
+     "note": "Can be read as a task for the kommune or only as a validity requirement."
+    },
+    {
+     "answer": "yes",
+     "numbers": null,
+     "quote": "Fastsetting av skuddpremieordninger skal godkjennes av kommunen",
+     "reason": null,
+     "note": "'Skal' with the kommune as the one who acts assigns it the task of deciding on approval, though it need not say yes."
+    }
+   ]
+  },
+  {
+   "id": "D498",
+   "task": "duty",
+   "key": "section:2005-06-17-101:kapittel-8-paragraf-4",
+   "about": "Matrikkellova § 42. Fjerning av merke og signal",
+   "check_says": "no",
+   "earlier": {
+    "group": "unmarked_more"
+   },
+   "readings": [
+    {
+     "answer": "yes",
+     "numbers": null,
+     "quote": "kan ikkje krevjast fjerna etter første ledd eller fjernast av kommunen etter andre ledd første punktum",
+     "reason": null,
+     "note": "A ban on the kommune; the rest of the section gives only powers."
+    },
+    {
+     "answer": "no",
+     "numbers": null,
+     "quote": "Fjerning av grensemerke kan berre skje etter avtale med kommunen.",
+     "reason": "power_only",
+     "note": null
+    },
+    {
+     "answer": "no",
+     "numbers": null,
+     "quote": "kan i alle tilfelle fjernast av kommunen",
+     "reason": "power_only",
+     "note": "The kommune may remove marks; the duty to carry out removal is on the owners of the mark."
+    }
+   ]
+  }
+ ]
+}

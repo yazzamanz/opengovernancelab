@@ -9,7 +9,7 @@
   {"id": "C-06", "claim": "NOU 2026: 1: ingen samlet oversikt over kommunesektorens ansvar", "stated_in": "#214", "kind": "quote", "text": "NOU-2026-1-En-baerekraftig-kommunesektor.txt", "quote": "samlet oversikt over alt kommunesektoren har"},
   {"id": "C-07", "claim": "Om lag 700 lover gjelder", "stated_in": "#122", "kind": "count", "counts": "laws_in_the_pack", "low": 650, "high": 850},
   {"id": "C-08", "claim": "Om lag 5000 forskrifter gjelder", "stated_in": "#122", "kind": "count", "counts": "regulations_in_the_pack", "low": 4500, "high": 5500},
-  {"id": "C-09", "claim": "Den nye forvaltningsloven (LOV-2025-06-20-81) er ikke i kraft", "stated_in": "#255; failure mode F-04", "kind": "in_force", "law": "law:2025-06-20-81", "states": "Kongen fastset"},
+  {"id": "C-09", "claim": "Den nye forvaltningsloven (LOV-2025-06-20-81) er ikke i kraft", "stated_in": "#255; failure mode F-04", "kind": "in_force", "law": "law:2025-06-20-81", "states": "Kongen bestemmer"},
   {"id": "C-10", "claim": "Forvaltningsloven av 1967 gjelder", "stated_in": "#255; failure mode F-04", "kind": "in_force", "law": "law:1967-02-10-0", "states": "1970-01-01"}
  ]
 }

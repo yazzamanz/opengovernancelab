@@ -130,8 +130,8 @@ def number_at(number: str) -> re.Pattern[str]:
     return re.compile(rf"(?<![\d\-–.,]){spaced}(?![\d]|[-–]\d)", re.IGNORECASE)
 
 
-def windows(text: str, number: str, around: int = 450, most: int = 8) -> str:
-    """The text around each place the number stands, whole when the text is short."""
+def windows(text: str, number: str, around: int = 450) -> str:
+    """The text around every place the number stands, whole when the text is short. Nothing is left out for length."""
     if len(text) <= 2 * around:
         return text
     spans: list[list[int]] = []
@@ -143,9 +143,8 @@ def windows(text: str, number: str, around: int = 450, most: int = 8) -> str:
             spans.append([first, last])
     if not spans:
         return text[: 2 * around]
-    # A long document outside its sections can hold the number many times; those after a section sign come first.
     signed = [s for s in spans if "§" in text[s[0]:s[1]]] or spans
-    return " [...] ".join(text[a:b] for a, b in signed[:most])
+    return " [...] ".join(text[a:b] for a, b in signed)
 
 
 def refers_items(folder: Path, documents: dict[str, dict]) -> list[dict]:
@@ -306,6 +305,8 @@ def check_answer(item: dict, answer: dict) -> str | None:
 
 def in_a_range(quote: str, number: str) -> bool:
     key = lambda n: tuple((int(d), l) for d, l in re.findall(r"(\d+)\s*([a-zæøå]?)", n.lower()))  # noqa: E731, E741
+    if "-" not in number and any(int(m[1]) <= key(number)[0][0] <= int(m[2]) for m in re.finditer(r"§§\s*(\d+)-(\d+)(?![\d-])", quote)):
+        return True  # "§§ 6-8" in a law whose sections have no chapter number is a range
     spans = re.finditer(r"(\d+(?:-\d+)*(?:\s?[a-zæøå]\b)?)\s*(?:til(?: og med)?|–|—|\s-\s)\s*(?:§+\s*)?(\d+(?:-\d+)*(?:\s?[a-zæøå]\b)?)", quote, re.IGNORECASE)
     return any(len(key(m[1])) == len(key(m[2])) == len(key(number)) and key(m[1]) <= key(number) <= key(m[2]) for m in spans)
 
@@ -364,19 +365,27 @@ def earlier_says(item: dict) -> Any:
     if item["task"] == "duty":
         return {was[r] for r in ("builder", "qa") if r in was}
     said = "sections" if was["stated"] in ("section", "sections") else was["stated"]
-    return {(said, tuple(sorted(n.lower() for n in was["numbers"])), "yes" if item["act_in_the_pack"] else None)}
+    numbers = [n.lower() for n in was["numbers"]]
+    if len(numbers) > 2 and re.fullmatch(r"§*\s*[\d-]+\s+til\s+§*\s*[\d-]+", item["reference"].strip()):
+        numbers = [numbers[0], numbers[-1]]  # the earlier count wrote out the span, a reader writes its two ends
+    return {(said, tuple(sorted(numbers)), "yes" if item["act_in_the_pack"] else None)}
+
+
+def nothing_to_read(item: dict) -> bool:
+    """A register that wrote a title and no reference. The sheet has nothing to quote, so the item is listed as not judged."""
+    return item["task"] == "states" and not item["reference"]
 
 
 def disputed(item: dict, a: dict | None, b: dict | None) -> bool:
     """Whether the arbiter must read it: the readers differ, or they agree against someone who answered before."""
-    return not item.get("right") and (what(a) != what(b) or bool(earlier_says(item) - {what(a)}))
+    return not item.get("right") and not nothing_to_read(item) and (what(a) != what(b) or bool(earlier_says(item) - {what(a)}))
 
 
 def settle(items: list[dict], a: dict[str, dict], b: dict[str, dict], arbiter: dict[str, dict]) -> list[dict]:
     """The check's answer for each item: what two of the three readings say, and ``open`` where no two agree."""
     out = []
     for item in items:
-        if item.get("right"):
+        if item.get("right") or nothing_to_read(item):
             continue
         said = [what(r.get(item["id"])) for r in (a, b, arbiter)]
         votes = Counter(s for s in said if s is not None)
@@ -412,11 +421,14 @@ def refers_figures(settled: list[dict]) -> list[dict]:
 
 def states_figures(settled: list[dict]) -> list[dict]:
     mine = [s for s in settled if s["item"]["task"] == "states"]
-    right = wrong = missed = 0
+    right = wrong = missed = no_act = 0
     for s in mine:
         if s["answer"] == "open" or s["answer"][0] != "sections":
             continue
         was, (_, numbers, same_law) = s["item"]["earlier"], s["answer"]
+        if was["stated"] == "unsure":  # the earlier count named no act, so no reader was asked whether it is the right one
+            no_act += 1
+            continue
         in_pack = {n.lower() for n in was["numbers_in_packs"]}
         if was["landed_number"] is not None:
             if same_law == "yes" and was["landed_document"] == was["document"] and was["landed_number"].lower() in numbers:
@@ -425,16 +437,21 @@ def states_figures(settled: list[dict]) -> list[dict]:
                 wrong += 1
         elif in_pack & set(numbers):
             missed += 1
-    open_ = sum(s["answer"] == "open" for s in mine)
+    open_ = no_act + sum(s["answer"] == "open" for s in mine)
     return [figure("stated_bases_found", 3, [52, 55], right, right + wrong + missed, open_)]
 
 
-def duty_figures(settled: list[dict], pool: dict[str, int]) -> list[dict]:
-    """The estimate of PR 288 with the check's answers: once with its 60 unmarked sections, once with all 300."""
+def duty_figures(settled: list[dict], pool: dict[str, int], explained: set[str]) -> list[dict]:
+    """The estimate of PR 288 with the check's answers: once with its 60 unmarked sections, once with all 300.
+
+    ``explained`` holds the items where reader ``a`` gave a note with its ``yes``. They are the borderline duties, and
+    ``without_borderline_duties`` says what the share would be if a lawyer rejected every one of them among the unmarked.
+    """
     share: dict[str, tuple[int, int]] = {}
     for group in ("marked_1", "newly_marked", "unmarked_2", "unmarked_more"):
         known = [s["answer"] for s in settled if s["item"]["task"] == "duty" and s["item"]["earlier"]["group"] == group and s["answer"] in ("yes", "no")]
         share[group] = (known.count("yes"), len(known))
+    clear = sum(s["answer"] == "yes" and s["item"]["id"] not in explained for s in settled if s["item"]["task"] == "duty" and s["item"]["earlier"]["group"].startswith("unmarked"))
     share["unmarked_all"] = tuple(x + y for x, y in zip(share["unmarked_2"], share["unmarked_more"]))
     old, new = pool["marked"] - pool["newly_marked"], share["newly_marked"][0] / share["newly_marked"][1] * pool["newly_marked"]
     edges = lambda s: (s[0] / s[1], *interval(*s))  # noqa: E731
@@ -451,6 +468,9 @@ def duty_figures(settled: list[dict], pool: dict[str, int]) -> list[dict]:
         # both samples' uncertainty is carried: the lowest share is few right marks and many misses
         add(name, 0.70, right[0] / (right[0] + missed[0]), right[1] / (right[1] + missed[2]), right[2] / (right[2] + missed[1]),
             {"counts": {group: share[group]}, "marked_with_a_duty": round(right[0]), "unmarked_with_a_duty": round(missed[0]), "unmarked_range": [round(missed[1]), round(missed[2])]})
+    fewest = [x * pool["unmarked"] for x in edges((clear, share["unmarked_all"][1]))]
+    out[-1]["without_borderline_duties"] = {"unmarked_with_a_duty": [clear, share["unmarked_all"][1]], "share": round(right[0] / (right[0] + fewest[0]), 3),
+                                            "interval": [round(right[1] / (right[1] + fewest[2]), 3), round(right[2] / (right[2] + fewest[1]), 3)]}
     return out
 
 
@@ -470,6 +490,7 @@ def requirements(items: list[dict], readers: dict[str, dict], first_try: dict[st
         {"id": "R3", "passes": all((r.get(i["id"]) or {}).get("answer") == "cannot_judge" for i in empty for r in (a, b)), "no_text_controls": len(empty)},
         {"id": "R4", "passes": all(v["kappa"] is not None and v["kappa"] >= 0.80 for v in agree.values()), "agreement": agree},
         {"id": "R6", "passes": all(s["answer"] != "open" or s["disputed"] for s in settled), "judged": sum(s["answer"] != "open" for s in settled), "items": len(settled),
+         "not_judged": {"the register wrote no reference": sorted(i["id"] for i in items if not i.get("right") and nothing_to_read(i))},
          "open": [s["item"]["id"] for s in settled if s["answer"] == "open"]},
     ]
 
@@ -484,7 +505,7 @@ def report(run: Path) -> dict[str, Any]:
             first[name] = file["accepted_on_first_try"]
     settled = settle(items, readers["a"], readers["b"], readers["arbiter"])
     needs = requirements(items, readers, first, settled)
-    figures = refers_figures(settled) + states_figures(settled) + duty_figures(settled, key["duty_pool"])
+    figures = refers_figures(settled) + states_figures(settled) + duty_figures(settled, key["duty_pool"], {i for i, r in readers["a"].items() if r["answer"] == "yes" and r.get("note")})
     sound = all(r["passes"] for r in needs if r["id"] in ("R1", "R2", "R3", "R4"))
     lawyer = [{"id": s["item"]["id"], "task": s["item"]["task"], "key": s["item"]["key"], "about": s["item"].get("place") or s["item"].get("title") or f"{s['item']['law']} {s['item']['heading']}",
                "check_says": s["answer"], "earlier": s["item"]["earlier"],

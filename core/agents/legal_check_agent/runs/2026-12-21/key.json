@@ -1276,8 +1276,8 @@
     "graph": false
    },
    "id": "R080",
-   "shown_sha256": "fd2050ea980305b0376188d6331ffb56a320351f8b9d6d00f334b556ceffec54",
-   "characters": 8441
+   "shown_sha256": "0e282ff9b4a791d84fa2857b19ffb96062827d5cf8ea29162b64682d8760073c",
+   "characters": 15826
   },
   {
    "key": "section:2001-06-15-93:kapittel-1-paragraf-6|forskrift:2001-06-15-615|outside",
@@ -1578,8 +1578,8 @@
     "graph": false
    },
    "id": "R099",
-   "shown_sha256": "5b3f09ce27701163dcebcf3c93c747dc07f30fcb8de3a988b49f4189db7f9ce2",
-   "characters": 8137
+   "shown_sha256": "6ed2a2a70caf4be0fa245df9f7d9e5fba1dcc39ac25f68669c0c42fb57d88f8e",
+   "characters": 20156
   },
   {
    "key": "section:1981-05-22-25:kapittel-1-kapittel-2-paragraf-2|forskrift:2013-09-20-1097|kapittel-8-kapittel-1-paragraf-3",
@@ -2164,8 +2164,8 @@
     "graph": false
    },
    "id": "R136",
-   "shown_sha256": "8a2ff1b78de9a7364d25f1396760453b0659495d0083b2d0434765012feb130e",
-   "characters": 7884
+   "shown_sha256": "401c2cfd3f44ef297966789fe368c85f2f3f2692eefadb2301d8c06bfacef556",
+   "characters": 13903
   },
   {
    "key": "control|moved|section:2014-06-20-43:kapittel-2-paragraf-1|forskrift:2003-04-25-486|outside",
@@ -2178,8 +2178,8 @@
    "earlier": null,
    "right": "no",
    "id": "R137",
-   "shown_sha256": "0ae461d0fd18a49a19654f9de065491ea9bbfae9224cd8f6833a81f5fe6e46a7",
-   "characters": 8111
+   "shown_sha256": "6f9958ad01d79f381aefe7a0ebc78ecc68a24c93fa4ecbe562009145772338b7",
+   "characters": 9019
   },
   {
    "key": "section:2014-06-20-43:kapittel-2-paragraf-1|forskrift:1988-11-14-932|kapittel-1-paragraf-1",
@@ -2242,8 +2242,8 @@
     "graph": false
    },
    "id": "R141",
-   "shown_sha256": "cb4a8b634fb1c540ed019e562c9adf2a7ca01d45997abb1b21fcc4991eb215bb",
-   "characters": 7417
+   "shown_sha256": "7f554fef5b2ce5df6308cde6dbfb5501b38c0703c1cd6d7fd98f3f19a33719e8",
+   "characters": 9788
   },
   {
    "key": "section:1999-03-26-14:kapittel-3-paragraf-2|forskrift:2018-12-12-1992|kapittel-3-paragraf-5",
@@ -2446,8 +2446,8 @@
     "graph": false
    },
    "id": "R154",
-   "shown_sha256": "0f5c86ec0c50c9d903483503427b522abcd431e8eab979edc907f7655800bbcc",
-   "characters": 8070
+   "shown_sha256": "803d6d4ee7ed96c64f12ded191b557ecb155a5a2256209715ca56cf9b4045e50",
+   "characters": 10000
   },
   {
    "key": "section:1981-05-22-25:kapittel-1-kapittel-2-paragraf-2|forskrift:2009-10-15-1286|kapittel-15-kapittel-2-paragraf-3",
@@ -3180,8 +3180,8 @@
     "graph": false
    },
    "id": "R200",
-   "shown_sha256": "808d880d788fda2a351e89e20ca57006eb83917c6c4956e7e9e9b3951be6693d",
-   "characters": 8111
+   "shown_sha256": "fa348df4c67eb6d7b52c9a8fd40c70dcd1490728e2c009d180e1696745af1859",
+   "characters": 9019
   },
   {
    "key": "section:2014-06-20-43:kapittel-2-paragraf-1|law:2026-06-19-40|outside",
@@ -3196,8 +3196,8 @@
     "graph": false
    },
    "id": "R201",
-   "shown_sha256": "b9be022ba56a10d4d75b2d169f07b6019cf73146472ccba4f89dbecf92eb8281",
-   "characters": 9403
+   "shown_sha256": "f8c288dc162dd5ecf063a016dc7788c2e90db756ff888ed412e970e9f2308dfe",
+   "characters": 15446
   },
   {
    "key": "section:2001-06-15-93:kapittel-1-paragraf-6|forskrift:2019-05-03-560|outside",
@@ -3304,8 +3304,8 @@
     "graph": false
    },
    "id": "R208",
-   "shown_sha256": "66c6328aafd7428fee8b1f86570184ee7708a425ec860a1208106eb7b01e62f8",
-   "characters": 11103
+   "shown_sha256": "2e5de6bdfd3b4002ab6bd53a11f4a5350c3b429fc8168b3a2fc5200e86814b57",
+   "characters": 21850
   },
   {
    "key": "section:1992-05-15-47:kapittel-3-paragraf-6|law:1997-06-13-42|kapittel-3-paragraf-6",
