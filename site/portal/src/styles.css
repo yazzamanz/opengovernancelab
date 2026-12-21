@@ -170,6 +170,30 @@
   .figures tbody th { font-weight: 500; }
   .figures th:not(:first-child), .figures td:not(:first-child) { white-space: nowrap; }
   .figures-wrap { overflow-x: auto; }
+  .datatable { margin: 16px 0; }
+  .tablebar { display:flex; flex-wrap:wrap; gap: 8px 16px; align-items:end; margin: 0 0 10px; }
+  .tablebar label { display:grid; grid-template-columns: minmax(0, 1fr); gap: 4px; font-size: .92rem; color: var(--soft); min-width: 0; max-width: 100%; }
+  .tablebar label.check { display:flex; align-items:center; gap: 8px; min-height: 48px; color: var(--ink); }
+  .tablebar input[type=search] { flex: none; width: min(22rem, 100%); } .tablebar select { max-width: min(22rem, 100%); }
+  .tablebar input[type=checkbox] { width: 22px; height: 22px; accent-color: var(--accent); flex: none; }
+  .tablebar .count { margin: 0 0 0 auto; align-self: end; min-height: 48px; display: flex; align-items: center; }
+  table.rows { border-collapse: collapse; width: 100%; font-size: .95rem; }
+  table.rows caption { text-align: left; color: var(--soft); font-size: .9rem; padding: 0 0 8px; }
+  table.rows th, table.rows td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); overflow-wrap: break-word; }
+  table.rows thead th { background: var(--panel); white-space: nowrap; }
+  table.rows tbody th { font-weight: 500; }
+  table.rows thead button { min-height: 0; padding: 4px 0; border: 0; background: none; font-weight: 600; text-align: inherit; border-radius: 2px; }
+  table.rows thead th[aria-sort="ascending"] button::after { content: " ↑"; } table.rows thead th[aria-sort="descending"] button::after { content: " ↓"; }
+  table.rows .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  @media (max-width: 46rem) {
+    .tablebar label, .tablebar input[type=search], .tablebar select { width: 100%; max-width: 100%; }
+    table.rows, table.rows tbody, table.rows tr, table.rows td, table.rows tbody th { display: block; }
+    table.rows thead tr { display: flex; flex-wrap: wrap; gap: 4px 14px; } table.rows thead th { border: 0; padding: 4px 8px; white-space: normal; }
+    table.rows tbody tr { border-bottom: 1px solid var(--line); padding: 10px 0; }
+    table.rows tbody th, table.rows td { border: 0; padding: 2px 0; text-align: left; white-space: normal; }
+    table.rows td[data-head]::before { content: attr(data-head) ": "; color: var(--soft); }
+  }
+  .pager { margin: 10px 0 0; } .pager button { min-height: 40px; padding: 6px 14px; }
   .graphbox { margin: 10px 0 0; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); padding: 8px; }
   svg.graph { width: 100%; height: auto; display:block; }
   svg.graph .edge { stroke-width: 2; fill: none; }

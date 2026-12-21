@@ -80,7 +80,7 @@ REQUESTS: list[tuple[str, dict]] = [
     (f"/documents/{LAW}/forms", {"limit": 200}),
     ("/forms", {"limit": 200}),
     (f"/forms/{FORM}", {}),
-    ("/forms-not-in-packs", {"limit": 200}),
+    ("/forms-not-in-packs", {"limit": 200}), ("/form-links", {"limit": 200}),
     ("/duties", {"limit": 200}), (f"/documents/{LAW}/duties", {"limit": 200}), (f"/sections/{S2}/duties", {}),
     ("/screening", {"by": "duty_candidates", "limit": 200}),
     ("/screening", {"limit": 200}), ("/screening", {"by": "forms", "limit": 200}), ("/screening", {"by": "references_from_others", "kind": "law", "limit": 200}),
