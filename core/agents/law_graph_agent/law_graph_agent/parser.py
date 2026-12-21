@@ -160,6 +160,10 @@ _JUNK_OM_TAILS = frozenset(
         "å",
     }
 )
+# The reader of "hjemmel i" in running text: the patterns below and the last part of _extract_structure_refs. A change to what
+# it reads is a new version (core/ontology/lab/reader_rules.py, issue #289). It has no labelled count yet.
+HJEMMEL_METHOD = "hjemmel_i_in_text"
+HJEMMEL_METHOD_VERSION = 1
 # Start of an authorization phrase; body runs to the clause end (see _hjemmel_clause_body).
 # Exclude "uten hjemmel" and compound "registerhjemmel".
 HJEMMEL_START_RE = re.compile(

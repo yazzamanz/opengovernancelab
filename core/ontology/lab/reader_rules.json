@@ -1,0 +1,65 @@
+{
+ "type": "reader_rules",
+ "readers": {
+  "subject_beside_duty_verb": {
+   "rules_start_at": [
+    "section_texts",
+    "candidate"
+   ],
+   "versions": [
+    {
+     "method_version": 1,
+     "rules": "0637e9a926194999fac2aec959af79b2529bab74e293e4cb7b5cf103a5d7c6a2"
+    }
+   ]
+  },
+  "words_of_a_right": {
+   "rules_start_at": [
+    "rights"
+   ],
+   "versions": [
+    {
+     "method_version": 1,
+     "rules": "02a9e7f9790c70044831fdafbaae3ed807c25218ecac2c34affc184a1091f390"
+    }
+   ]
+  },
+  "hjemmel_i_in_text": {
+   "rules_start_at": [
+    "_extract_structure_refs:hjemmel_scan_texts"
+   ],
+   "versions": [
+    {
+     "method_version": 1,
+     "rules": "2f55b47e54a10da9c89a552b2c4e573ea6022ffd61c262a8993dc03dcf665576"
+    }
+   ]
+  },
+  "eu_act_by_place_of_link": {
+   "rules_start_at": [
+    "classify"
+   ],
+   "versions": [
+    {
+     "method_version": 1,
+     "rules": "4d2048b5496a7b534e1f52a2438e5455ea6bdfe8e627ae83ce4225f203067c14"
+    },
+    {
+     "method_version": 2,
+     "rules": "185ce462b8f8b215954697aef4833e72cb12e3dcdce75a9532f3ff51389102fa"
+    }
+   ]
+  },
+  "consultation_by_date": {
+   "rules_start_at": [
+    "match_proposition"
+   ],
+   "versions": [
+    {
+     "method_version": 1,
+     "rules": "6672906f269a2ba9b2c61a5a0620b0bac66b9d485f3164a2605a6f29932e4cff"
+    }
+   ]
+  }
+ }
+}

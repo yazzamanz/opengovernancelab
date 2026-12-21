@@ -45,6 +45,11 @@ from law_graph_agent.parser import _article_section_id, _detect_document_kind, _
 from ..build import Build
 from ..tables import Column, Table
 
+# The rule that says carries_out or names (``classify``). A change to what it says is a new version (issue #289,
+# core/ontology/lab/reader_rules.py), and api.EU_MEASURED says which version was measured. Version 1 is commit b9df1a6.
+METHOD = "eu_act_by_place_of_link"
+METHOD_VERSION = 2
+
 INPUTS = ("laws_pack", "regulations_pack")
 WELL_FORMED = re.compile(r"^[0-9ec]\d{4}[a-z]{1,2}\d{4}(?:r\(\d+\))?$", re.IGNORECASE)
 INCORPORATES = re.compile(r"gjelder\s+som\s+(?:norsk\s+)?(?:forskrift|lov)\b", re.IGNORECASE)
