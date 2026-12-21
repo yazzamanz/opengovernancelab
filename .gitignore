@@ -21,3 +21,6 @@ data/derived/**/*.ttl
 .netlify-work/
 /dist/
 .netlify/
+
+# The portal page is joined from site/portal/src/ by the export, the server and `python -m ogl_publish page` (issue #179).
+/site/portal/index.html

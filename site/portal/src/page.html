@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lovgraf Norge – se hva en lovbestemmelse henger sammen med</title>
+<meta name="description" content="Betaversjon. Et privat initiativ og åpent kildekodeprosjekt, ikke en offentlig tjeneste. Kunnskapsgraf over gjeldende norske lover og sentrale forskrifter: hva som viser til en paragraf, hvilke EU-rettsakter regelverket lenker til, og søk i lovteksten.">
+<style>
+<!-- include: styles.css -->
+</style>
+</head>
+<body>
+<a class="skip" href="#view">Hopp til hovedinnhold</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="Lovgraf Norge, til forsiden">
+      <span class="mark" aria-hidden="true">L</span>
+      <span><strong>Lovgraf Norge <span class="beta">Beta</span></strong><span>Privat initiativ · ikke en offentlig tjeneste</span></span>
+    </a>
+    <nav aria-label="Hovedmeny">
+      <ul>
+        <li><a href="#bruk">Bruksområder</a></li>
+        <li><a href="#om-dataene">Om dataene</a></li>
+        <li><a href="#feedback">Si fra</a></li>
+        <li><a href="#bidra">Bidra</a></li>
+      </ul>
+    </nav>
+    <label class="lens" for="vis-som">Vis som <select id="vis-som"></select></label>
+    <span class="status" id="status" hidden></span>
+  </div>
+</header>
+<div class="searchband">
+  <div class="wrap">
+    <form id="search" role="search" aria-label="Søk i lover og forskrifter">
+      <label for="q">Søk i gjeldende lover og sentrale forskrifter</label>
+      <input id="q" type="search" name="q" autocomplete="off" required aria-describedby="q-hint">
+      <select id="in" aria-label="Hvor det søkes">
+        <option value="section">i paragrafer</option>
+        <option value="document">i titler</option>
+      </select>
+      <button type="submit">Søk</button>
+      <p class="soft hint" id="q-hint">Søket finner ord slik de er skrevet. En stjerne til slutt finner ord som begynner slik: <code>barnehage*</code></p>
+    </form>
+  </div>
+</div>
+<main id="view" class="wrap" tabindex="-1" aria-live="polite"></main>
+
+<section id="feedback" aria-labelledby="feedback-title"><div class="wrap">
+  <p class="overline">Tilbakemelding</p>
+  <h2 id="feedback-title">Si fra om feil, foreslå en forbedring, eller kom med en idé</h2>
+  <p class="soft">Det du skriver, blir en <strong>offentlig</strong> sak i prosjektets saksliste på GitHub, sammen med hvilken side du sto på. Ikke skriv navn, kontaktopplysninger eller andre personopplysninger. Du får ikke svar på e-post; saken kan følges på GitHub.</p>
+  <form id="feedback-form">
+    <fieldset>
+      <legend class="soft">Hva gjelder det?</legend>
+      <label><input type="radio" name="kind" value="feil" checked> Noe er feil</label>
+      <label><input type="radio" name="kind" value="forslag"> Forslag til forbedring</label>
+      <label><input type="radio" name="kind" value="ide"> Idé til ny bruk av dataene</label>
+      <label><input type="radio" name="kind" value="vurdering"> Faglig vurdering av et utkast merket «Ikke validert»</label>
+      <label><input type="radio" name="kind" value="annet"> Annet</label>
+    </fieldset>
+    <label for="feedback-area" class="soft">Hvilket område gjelder det?</label>
+    <select id="feedback-area" name="area">
+      <option value="">Vet ikke, eller noe annet</option>
+      <option value="paragraf">Paragrafer og hva som viser til dem</option>
+      <option value="sok">Søk i lovteksten</option>
+      <option value="historikk">Paragrafens historikk og Stortingets vedtak</option>
+      <option value="horing">Fra høring til vedtak</option>
+      <option value="eu">EU-rettsakter</option>
+      <option value="skjema">Skjemaer og lovhjemler</option>
+      <option value="kommune">Kommunens oppgaver og plikter</option>
+      <option value="kostnad">Brukere, kostnad og framskriving</option>
+      <option value="lab">Lovlab (prøv en endring)</option>
+      <option value="endringer">Endringer og varsel</option>
+      <option value="assistent">Ta med videre og KI-assistent</option>
+      <option value="roller">Roller («Vis som») og forsiden</option>
+      <option value="data">Dataene, kilder og lisens</option>
+    </select>
+    <label for="feedback-message" class="soft">Beskriv det med egne ord (minst noen ord, høyst 4000 tegn)</label>
+    <textarea id="feedback-message" name="message" rows="6" maxlength="4000" required></textarea>
+    <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="trap">
+    <button type="submit">Send inn</button>
+  </form>
+  <p class="soft">Vil du vise det med bilder, ett av hvordan det er i dag og ett av hvordan du ønsker det? Bilder kan ikke legges ved her. <span id="feedback-pictures"></span> <a href="#bidra">Se også hvordan du kan bidra.</a></p>
+  <p id="feedback-result" role="status" aria-live="polite"></p>
+</div></section>
+<footer><div class="wrap soft" id="foot"></div></footer>
+
+<script src="reader.js"></script>
+<script>
+<!-- include: core.js -->
+<!-- include: front.js -->
+<!-- include: lists.js -->
+<!-- include: explorer.js -->
+<!-- include: services.js -->
+<!-- include: storting.js -->
+<!-- include: lab.js -->
+<!-- include: share.js -->
+</script>
+</body>
+</html>
