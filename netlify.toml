@@ -12,8 +12,14 @@
   # A push to main is never skipped. $CACHED_COMMIT_REF is the last commit Netlify built in any context, and that is
   # often the deploy preview of the very pull request that was then merged: the merge commit has the same tree, the
   # diff is empty, and the production build was skipped although production had never had that tree (PR 167, 21 Dec
-  # 2026). Only a deploy preview is skipped when the pull request changed nothing the portal is made from.
-  ignore = "if [ -n \"$INCOMING_HOOK_TITLE\" ] || [ -n \"$INCOMING_HOOK_URL\" ]; then exit 1; fi; if [ \"$CONTEXT\" = \"production\" ]; then exit 1; fi; git diff --quiet \"$CACHED_COMMIT_REF\" \"$COMMIT_REF\" -- core/publish core/agents/law_graph_agent core/connectors/oppgaveregisteret core/connectors/lovtidend core/connectors/stortinget core/connectors/ssb_pxweb core/connectors/public_services core/ontology site netlify scripts netlify.toml pyproject.toml"
+  # 2026).
+  #
+  # A deploy preview is built only when the pull request changed the portal's own files (site/) or this file (issue
+  # #236). Every preview runs the whole build, previews wait in the same single build slot as production, and on 21 Dec
+  # 2026 production waited behind them for 40 minutes. A change to the data, the steps or the connectors is tested by QA
+  # from the branch and reaches the site with the next deploying merge. Where the clone has origin/main, the pull
+  # request is compared with where it left main; otherwise with $CACHED_COMMIT_REF.
+  ignore = "if [ -n \"$INCOMING_HOOK_TITLE\" ] || [ -n \"$INCOMING_HOOK_URL\" ]; then exit 1; fi; if [ \"$CONTEXT\" = \"production\" ]; then exit 1; fi; base=$(git merge-base \"$COMMIT_REF\" origin/main 2>/dev/null || echo \"$CACHED_COMMIT_REF\"); git diff --quiet \"$base\" \"$COMMIT_REF\" -- site netlify.toml"
 
 # The function that turns a reader's report into an issue (netlify/functions/feedback.mjs, issue #131). It needs the
 # environment variable GITHUB_FEEDBACK_TOKEN, which the owner sets on Netlify; without it the function says that the
