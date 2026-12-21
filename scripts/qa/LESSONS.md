@@ -17,3 +17,8 @@ Each entry: date, what happened, the check that now catches it.
 - 2026-12-21  PR 186 split the portal page into parts (site/portal/src); the page file no longer exists in the tree, and
   serve_page.py served it as a file. Check: serve_page.py joins src/ as ogl_publish.portal does, and for such a PR the
   joined page is compared byte for byte with main's (`python -m ogl_publish page --out`, then cmp).
+- 2026-12-21  PR 184 (merged 10:13) not live after 35 min, while the previews were done by 10:12. QA cannot see Netlify's log.
+  Check: when no marker after 25 min, reproduce the build's tail locally on main with the same packs (check_graph, duties,
+  services, `ogl_publish build` with packs + duties, load, export, check_export.py, check_against_live.py against the live
+  files). If all pass, the cause is outside the code (a source fetch or Netlify): ask the owner for the deploy log, and hold
+  the next merge.
