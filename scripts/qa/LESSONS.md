@@ -49,3 +49,12 @@ the merges that main's tree is that tree. PRs that touch the same long line of C
 merge the first, and ask the others' authors to merge main in, rather than resolving it on their branches.
 Netlify's deploy previews for a PR post their result as a commit status: a "ready" preview is a real build from
 the real sources, which proves a fetch QA cannot make from its own network (SSB, for PR 192).
+
+## One long line in CONTRACT.md serialises every PR (21 Dec)
+docs/contract/CONTRACT.md keeps all of core/publish in one table cell on one line. Every PR that adds a table or a
+route edits that line, so any two parallel PRs conflict, and with five builder sessions each merge forced a round of
+"merge main in" for every other PR (195, 204, 205, 227, 228). Asked the builder to split the cell into one line per
+table or route. Until then: order a batch so the PRs that touch that line merge one at a time, and check each new
+head with `git merge-base --is-ancestor origin/main HEAD` before testing it; a head that lacks main is not tested.
+Also: a PR head can change between the author's message and QA's fetch. Always test the fetched head, and
+name it in the review.
