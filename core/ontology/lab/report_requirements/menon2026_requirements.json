@@ -1,0 +1,1265 @@
+{
+ "source": "Menon Economics, rapport 143/2026, «Godt begrunnet, hver for seg», for KS",
+ "address": "https://www.ks.no/contentassets/72f2d3a7ca674a9bb507f6951b67369a/Menon-rapport-143-2026-Godt-begrunnet-hver-for-seg.pdf",
+ "publisher": "KS (www.ks.no); written by Menon Economics",
+ "file_sha256": "144f68370c6b4da4cea4af7bd88e1b3e50a90e1c34a856c7c50f00ff20052081",
+ "read": "2026-12-21",
+ "what_this_is": "All 40 measures of table 2-4, each with the requirement and legal basis as appendix C writes it, and for the 13 candidates also the place table 3-6 gives. The report says appendix C is made by AI, and that the bases in table 3-6 are Menon's assessment and must be checked (p. 22).",
+ "page_numbers": "The number printed at the foot of the page. The page of the PDF file is one higher.",
+ "generated_by": {
+  "agent": "Claude Code",
+  "model": "claude-opus-5-6",
+  "date": "2026-12-21",
+  "how": "names and bases copied from the text of the PDF, words split over two lines joined; the cites were read from those words by the AI session"
+ },
+ "review_status": "unreviewed",
+ "reviewed_by": null,
+ "licence": {
+  "claimed": null,
+  "verified": false,
+  "note": "The report states no licence. The file holds only the name of each measure and its legal basis, quoted with the page."
+ },
+ "how_to_read": {
+  "group": "Where table 2-4 places the requirement.",
+  "reports": "How many of the 38 reports propose the measure (table 2-4).",
+  "cites": "The parts of as_written, in order. quote is the exact words.",
+  "place": "A document and the sections, ledd, letters or chapters the words name.",
+  "document": "A law or regulation is named and the rule is described in words, but no section or chapter is given. No section is filled in for the report.",
+  "outside": "A circular, guide, agreement or practice. look_for holds words the runner searches for in the titles of the graph's documents, so that 'not there' is measured.",
+  "unnamed": "Rules are described and no single document is named.",
+  "forvaltningsloven": "Read as the act of 1967, the one in force when the report was written. The report says (p. 22) that the new act was passed in June 2025 and is still to be introduced.",
+  "kap6.3.6": "How the law graph numbers point 6.3.6 of Bestemmelser om økonomistyring i staten."
+ },
+ "requirements": [
+  {
+   "id": "M26-T01",
+   "number": 1,
+   "group": "law",
+   "measure": "Myke opp de absolutte forbudene i forsøksloven § 4",
+   "where_measure": "table 2-4, p. 14",
+   "reports": 2,
+   "as_written": "Forsøksloven § 4 første og andre ledd",
+   "page": 52,
+   "where_in_report": "appendix C, p. 52",
+   "cites": [
+    {
+     "quote": "Forsøksloven § 4 første og andre ledd",
+     "what": "place",
+     "document": "law:1992-06-26-87",
+     "places": [
+      {
+       "section": "4",
+       "ledd": [
+        1,
+        2
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M26-T02",
+   "number": 2,
+   "group": "law",
+   "measure": "Utvide forsøkslovens formål og definisjon av forsøk",
+   "where_measure": "table 2-4, p. 14",
+   "reports": 1,
+   "as_written": "Forsøksloven §§ 1 og 3",
+   "page": 52,
+   "where_in_report": "appendix C, p. 52",
+   "cites": [
+    {
+     "quote": "Forsøksloven §§ 1 og 3",
+     "what": "place",
+     "document": "law:1992-06-26-87",
+     "places": [
+      {
+       "section": "1"
+      },
+      {
+       "section": "3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M26-T03",
+   "number": 3,
+   "group": "law",
+   "measure": "Redusere omfanget av statlig tilsyn med kommunene",
+   "where_measure": "table 2-4, p. 14",
+   "reports": 2,
+   "as_written": "Kommuneloven kapittel 30 og tilsynshjemlene i særlovgivningen",
+   "page": 52,
+   "where_in_report": "appendix C, p. 52",
+   "cites": [
+    {
+     "quote": "Kommuneloven kapittel 30",
+     "what": "place",
+     "document": "law:2018-06-22-83",
+     "places": [
+      {
+       "chapter": "30"
+      }
+     ]
+    },
+    {
+     "quote": "tilsynshjemlene i særlovgivningen",
+     "what": "unnamed"
+    }
+   ]
+  },
+  {
+   "id": "M26-T04",
+   "number": 4,
+   "group": "law",
+   "measure": "Avvikle klagebehandling i kommunestyret som normalordning",
+   "where_measure": "table 2-4, p. 14",
+   "reports": 1,
+   "as_written": "Forvaltningsloven § 28 andre ledd",
+   "page": 52,
+   "where_in_report": "appendix C, p. 52",
+   "cites": [
+    {
+     "quote": "Forvaltningsloven § 28 andre ledd",
+     "what": "place",
+     "document": "law:1967-02-10-0",
+     "places": [
+      {
+       "section": "28",
+       "ledd": [
+        2
+       ]
+      }
+     ]
+    }
+   ],
+   "table_3_6": {
+    "candidate": "M26-K05",
+    "as_written": "Forvaltningsloven § 28 andre ledd",
+    "page": 21,
+    "cites": [
+     {
+      "quote": "Forvaltningsloven § 28 andre ledd",
+      "what": "place",
+      "document": "law:1967-02-10-0",
+      "places": [
+       {
+        "section": "28",
+        "ledd": [
+         2
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "M26-T05",
+   "number": 5,
+   "group": "law",
+   "measure": "Gjøre oppheving til hovedregel fremfor statlig realitetsvedtak",
+   "where_measure": "table 2-4, p. 14",
+   "reports": 1,
+   "as_written": "Forvaltningsloven § 34 fjerde ledd",
+   "page": 52,
+   "where_in_report": "appendix C, p. 52",
+   "cites": [
+    {
+     "quote": "Forvaltningsloven § 34 fjerde ledd",
+     "what": "place",
+     "document": "law:1967-02-10-0",
+     "places": [
+      {
+       "section": "34",
+       "ledd": [
+        4
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M26-T06",
+   "number": 6,
+   "group": "law",
+   "measure": "Fjerne aktivitetsplikten og kravet om skriftlig plan i skolemiljøsaker",
+   "where_measure": "table 2-4, p. 14",
+   "reports": 1,
+   "as_written": "Opplæringslova § 12-4 tredje ledd",
+   "page": 52,
+   "where_in_report": "appendix C, p. 52",
+   "cites": [
+    {
+     "quote": "Opplæringslova § 12-4 tredje ledd",
+     "what": "place",
+     "document": "law:2023-06-09-30",
+     "places": [
+      {
+       "section": "12-4",
+       "ledd": [
+        3
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M26-T07",
+   "number": 7,
+   "group": "law",
+   "measure": "Begrense statlige klageorganers prøving av kommunens frie skjønn",
+   "where_measure": "table 2-4, p. 14",
+   "reports": 4,
+   "as_written": "Forvaltningsloven § 34 andre ledd og pasient- og brukerrettighetsloven § 7-7",
+   "page": 52,
+   "where_in_report": "appendix C, p. 52",
+   "cites": [
+    {
+     "quote": "Forvaltningsloven § 34 andre ledd",
+     "what": "place",
+     "document": "law:1967-02-10-0",
+     "places": [
+      {
+       "section": "34",
+       "ledd": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "quote": "pasient- og brukerrettighetsloven § 7-7",
+     "what": "place",
+     "document": "law:1999-07-02-63",
+     "places": [
+      {
+       "section": "7-7"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M26-T08",
+   "number": 8,
+   "group": "law",
+   "measure": "Åpne for at interkommunale samarbeid kan fatte enkeltvedtak",
+   "where_measure": "table 2-4, p. 14",
+   "reports": 2,
+   "as_written": "Kommuneloven §§ 19-1 andre ledd og 19-4 og kapittel 20",
+   "page": 52,
+   "where_in_report": "appendix C, p. 52",
+   "cites": [
+    {
+     "quote": "Kommuneloven §§ 19-1 andre ledd og 19-4 og kapittel 20",
+     "what": "place",
+     "document": "law:2018-06-22-83",
+     "places": [
+      {
+       "section": "19-1",
+       "ledd": [
+        2
+       ]
+      },
+      {
+       "section": "19-4"
+      },
+      {
+       "chapter": "20"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M26-T09",
+   "number": 9,
+   "group": "law",
+   "measure": "Klargjøre vilkårene for statlig innsigelse",
+   "where_measure": "table 2-4, p. 14",
+   "reports": 1,
+   "as_written": "Plan- og bygningsloven §§ 5-4 og 5-7",
+   "page": 52,
+   "where_in_report": "appendix C, p. 52",
+   "cites": [
+    {
+     "quote": "Plan- og bygningsloven §§ 5-4 og 5-7",
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "places": [
+      {
+       "section": "5-4"
+      },
+      {
+       "section": "5-7"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M26-T10",
+   "number": 10,
+   "group": "law",
+   "measure": "Gjeninnføre en lovregulert modell for forsterket samarbeid",
+   "where_measure": "table 2-4, p. 14",
+   "reports": 2,
+   "as_written": "Kommuneloven 2018, samarbeidsmodellene i kapitlene 17 til 20",
+   "page": 52,
+   "where_in_report": "appendix C, p. 52",
+   "cites": [
+    {
+     "quote": "Kommuneloven 2018, samarbeidsmodellene i kapitlene 17 til 20",
+     "what": "place",
+     "document": "law:2018-06-22-83",
+     "places": [
+      {
+       "chapter": "17"
+      },
+      {
+       "chapter": "18"
+      },
+      {
+       "chapter": "19"
+      },
+      {
+       "chapter": "20"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M26-T11",
+   "number": 11,
+   "group": "law",
+   "measure": "Åpne for vertskommunesamarbeid uten folkevalgt organ",
+   "where_measure": "table 2-4, p. 14",
+   "reports": 1,
+   "as_written": "Kommuneloven kapittel 20",
+   "page": 53,
+   "where_in_report": "appendix C, p. 53",
+   "cites": [
+    {
+     "quote": "Kommuneloven kapittel 20",
+     "what": "place",
+     "document": "law:2018-06-22-83",
+     "places": [
+      {
+       "chapter": "20"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M26-T12",
+   "number": 12,
+   "group": "law",
+   "measure": "Åpne for interkommunale særskilte klagenemnder",
+   "where_measure": "table 2-4, p. 14",
+   "reports": 1,
+   "as_written": "Kommuneloven, reglene om særskilt klagenemnd",
+   "page": 53,
+   "where_in_report": "appendix C, p. 53",
+   "cites": [
+    {
+     "quote": "Kommuneloven, reglene om særskilt klagenemnd",
+     "what": "document",
+     "document": "law:2018-06-22-83"
+    }
+   ],
+   "table_3_6": {
+    "candidate": "M26-K11",
+    "as_written": "Forvaltningsloven § 28, kommuneloven kapittel 17–20",
+    "page": 22,
+    "cites": [
+     {
+      "quote": "Forvaltningsloven § 28",
+      "what": "place",
+      "document": "law:1967-02-10-0",
+      "places": [
+       {
+        "section": "28"
+       }
+      ]
+     },
+     {
+      "quote": "kommuneloven kapittel 17–20",
+      "what": "place",
+      "document": "law:2018-06-22-83",
+      "places": [
+       {
+        "chapter": "17"
+       },
+       {
+        "chapter": "18"
+       },
+       {
+        "chapter": "19"
+       },
+       {
+        "chapter": "20"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "M26-T13",
+   "number": 13,
+   "group": "law",
+   "measure": "Utvide kommunens hjemmel til klima- og naturkrav i planer",
+   "where_measure": "table 2-4, p. 14",
+   "reports": 1,
+   "as_written": "Plan- og bygningsloven §§ 11-9 til 11-11 og § 12-7",
+   "page": 53,
+   "where_in_report": "appendix C, p. 53",
+   "cites": [
+    {
+     "quote": "Plan- og bygningsloven §§ 11-9 til 11-11 og § 12-7",
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "places": [
+      {
+       "section": "11-9"
+      },
+      {
+       "section": "11-10"
+      },
+      {
+       "section": "11-11"
+      },
+      {
+       "section": "12-7"
+      }
+     ]
+    }
+   ],
+   "table_3_6": {
+    "candidate": "M26-K03",
+    "as_written": "Plan- og bygningsloven kapittel 11 og 12",
+    "page": 21,
+    "cites": [
+     {
+      "quote": "Plan- og bygningsloven kapittel 11 og 12",
+      "what": "place",
+      "document": "law:2008-06-27-71",
+      "places": [
+       {
+        "chapter": "11"
+       },
+       {
+        "chapter": "12"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "M26-T14",
+   "number": 14,
+   "group": "law",
+   "measure": "Forenkle prosessen for oppheving av reguleringsplan",
+   "where_measure": "table 2-4, p. 14",
+   "reports": 1,
+   "as_written": "Plan- og bygningslovens regler om forenklet planprosess",
+   "page": 53,
+   "where_in_report": "appendix C, p. 53",
+   "cites": [
+    {
+     "quote": "Plan- og bygningslovens regler om forenklet planprosess",
+     "what": "document",
+     "document": "law:2008-06-27-71"
+    }
+   ],
+   "table_3_6": {
+    "candidate": "M26-K12",
+    "as_written": "Plan- og bygningsloven § 12-14",
+    "page": 22,
+    "cites": [
+     {
+      "quote": "Plan- og bygningsloven § 12-14",
+      "what": "place",
+      "document": "law:2008-06-27-71",
+      "places": [
+       {
+        "section": "12-14"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "M26-T15",
+   "number": 15,
+   "group": "law",
+   "measure": "Forenkle byggesøknad for tiltak som ivaretar naturhensyn",
+   "where_measure": "table 2-4, p. 14",
+   "reports": 1,
+   "as_written": "Plan- og bygningslovens krav til byggesøknad og saksbehandling",
+   "page": 53,
+   "where_in_report": "appendix C, p. 53",
+   "cites": [
+    {
+     "quote": "Plan- og bygningslovens krav til byggesøknad og saksbehandling",
+     "what": "document",
+     "document": "law:2008-06-27-71"
+    }
+   ],
+   "table_3_6": {
+    "candidate": "M26-K04",
+    "as_written": "Byggesaksforskriften (SAK10)",
+    "page": 21,
+    "cites": [
+     {
+      "quote": "Byggesaksforskriften (SAK10)",
+      "what": "document",
+      "document": "forskrift:2010-03-26-488"
+     }
+    ]
+   }
+  },
+  {
+   "id": "M26-T16",
+   "number": 16,
+   "group": "law",
+   "measure": "Innføre fritak fra planplikten og differensiere dispensasjonsreglene",
+   "where_measure": "table 2-4, p. 14",
+   "reports": 1,
+   "as_written": "Plan- og bygningsloven § 12-1 tredje ledd og kapittel 19",
+   "page": 53,
+   "where_in_report": "appendix C, p. 53",
+   "cites": [
+    {
+     "quote": "Plan- og bygningsloven § 12-1 tredje ledd og kapittel 19",
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "places": [
+      {
+       "section": "12-1",
+       "ledd": [
+        3
+       ]
+      },
+      {
+       "chapter": "19"
+      }
+     ]
+    }
+   ],
+   "table_3_6": {
+    "candidate": "M26-K06",
+    "as_written": "Plan- og bygningsloven §§ 12-1 og 19-2",
+    "page": 21,
+    "cites": [
+     {
+      "quote": "Plan- og bygningsloven §§ 12-1 og 19-2",
+      "what": "place",
+      "document": "law:2008-06-27-71",
+      "places": [
+       {
+        "section": "12-1"
+       },
+       {
+        "section": "19-2"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "M26-T17",
+   "number": 17,
+   "group": "law",
+   "measure": "Begrense statens adgang til lovlighetskontroll",
+   "where_measure": "table 2-4, p. 14",
+   "reports": 1,
+   "as_written": "Kommuneloven §§ 27-1 og 27-3",
+   "page": 53,
+   "where_in_report": "appendix C, p. 53",
+   "cites": [
+    {
+     "quote": "Kommuneloven §§ 27-1 og 27-3",
+     "what": "place",
+     "document": "law:2018-06-22-83",
+     "places": [
+      {
+       "section": "27-1"
+      },
+      {
+       "section": "27-3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M26-T18",
+   "number": 18,
+   "group": "law",
+   "measure": "Fjerne kravet om at kommuneleger skal være ansatt i kommunen",
+   "where_measure": "table 2-4, p. 14",
+   "reports": 1,
+   "as_written": "Folkehelseloven, ansettelseskravet for kommuneleger",
+   "page": 53,
+   "where_in_report": "appendix C, p. 53",
+   "cites": [
+    {
+     "quote": "Folkehelseloven, ansettelseskravet for kommuneleger",
+     "what": "document",
+     "document": "law:2011-06-24-29"
+    }
+   ]
+  },
+  {
+   "id": "M26-T19",
+   "number": 19,
+   "group": "regulation",
+   "measure": "Fjerne de detaljerte innholdskravene i introduksjonsprogrammet",
+   "where_measure": "table 2-4, p. 14",
+   "reports": 1,
+   "as_written": "Integreringsloven §§ 8 og 14 med integreringsforskriften § 3",
+   "page": 53,
+   "where_in_report": "appendix C, p. 53",
+   "cites": [
+    {
+     "quote": "Integreringsloven §§ 8 og 14",
+     "what": "place",
+     "document": "law:2020-11-06-127",
+     "places": [
+      {
+       "section": "8"
+      },
+      {
+       "section": "14"
+      }
+     ]
+    },
+    {
+     "quote": "integreringsforskriften § 3",
+     "what": "place",
+     "document": "forskrift:2020-12-15-2912",
+     "places": [
+      {
+       "section": "3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M26-T20",
+   "number": 20,
+   "group": "regulation",
+   "measure": "Innføre tell oss en gang i statlig rapportering",
+   "where_measure": "table 2-4, p. 14",
+   "reports": 1,
+   "as_written": "Rapporteringskravene hjemlet i kommuneloven og forskrifter",
+   "page": 53,
+   "where_in_report": "appendix C, p. 53",
+   "cites": [
+    {
+     "quote": "Rapporteringskravene hjemlet i kommuneloven",
+     "what": "document",
+     "document": "law:2018-06-22-83"
+    },
+    {
+     "quote": "forskrifter",
+     "what": "unnamed"
+    }
+   ],
+   "table_3_6": {
+    "candidate": "M26-K01",
+    "as_written": "Rapporteringskrav i rundskriv, tildelingsbrev og KOSTRA-veiledning",
+    "page": 21,
+    "cites": [
+     {
+      "quote": "Rapporteringskrav i rundskriv, tildelingsbrev og KOSTRA-veiledning",
+      "what": "outside",
+      "source_kind": "circular",
+      "look_for": [
+       "KOSTRA-veiled"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "M26-T21",
+   "number": 21,
+   "group": "regulation",
+   "measure": "Endre definisjonen av tettbebyggelse i avløpsregelverket",
+   "where_measure": "table 2-4, p. 14",
+   "reports": 1,
+   "as_written": "Forurensningsforskriften § 11-3 bokstav k",
+   "page": 53,
+   "where_in_report": "appendix C, p. 53",
+   "cites": [
+    {
+     "quote": "Forurensningsforskriften § 11-3 bokstav k",
+     "what": "place",
+     "document": "forskrift:2004-06-01-931",
+     "places": [
+      {
+       "section": "11-3",
+       "letter": "k"
+      }
+     ]
+    }
+   ],
+   "table_3_6": {
+    "candidate": "M26-K13",
+    "as_written": "Forurensningsforskriften kapittel 14",
+    "page": 22,
+    "cites": [
+     {
+      "quote": "Forurensningsforskriften kapittel 14",
+      "what": "place",
+      "document": "forskrift:2004-06-01-931",
+      "places": [
+       {
+        "chapter": "14"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "M26-T22",
+   "number": 22,
+   "group": "regulation",
+   "measure": "Standardisere begrunnelsen ved unntak fra miljøvekting",
+   "where_measure": "table 2-4, p. 14",
+   "reports": 1,
+   "as_written": "Anskaffelsesregelverkets krav om 30 prosent miljøvekting",
+   "page": 53,
+   "where_in_report": "appendix C, p. 53",
+   "cites": [
+    {
+     "quote": "Anskaffelsesregelverkets krav om 30 prosent miljøvekting",
+     "what": "unnamed"
+    }
+   ]
+  },
+  {
+   "id": "M26-T23",
+   "number": 23,
+   "group": "circular_or_interpretation",
+   "measure": "Oppheve de uhjemlede kravene i rundskriv R-35",
+   "where_measure": "table 2-4, p. 14",
+   "reports": 1,
+   "as_written": "Rundskriv R-35, kategori A og strykningslisten i kapittel 9",
+   "page": 54,
+   "where_in_report": "appendix C, p. 54",
+   "cites": [
+    {
+     "quote": "Rundskriv R-35, kategori A og strykningslisten i kapittel 9",
+     "what": "outside",
+     "source_kind": "circular",
+     "look_for": [
+      "R-35"
+     ]
+    }
+   ],
+   "table_3_6": {
+    "candidate": "M26-K07",
+    "as_written": "Rundskriv R-35 til sosialtjenesteloven",
+    "page": 21,
+    "cites": [
+     {
+      "quote": "Rundskriv R-35 til sosialtjenesteloven",
+      "what": "outside",
+      "source_kind": "circular",
+      "look_for": [
+       "R-35"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "M26-T24",
+   "number": 24,
+   "group": "circular_or_interpretation",
+   "measure": "Gjøre Helsedirektoratets normerende produkter tydelig veiledende",
+   "where_measure": "table 2-4, p. 14",
+   "reports": 1,
+   "as_written": "Nasjonale faglige retningslinjer og veiledere etter helse- og omsorgstjenesteloven § 12-5",
+   "page": 54,
+   "where_in_report": "appendix C, p. 54",
+   "cites": [
+    {
+     "quote": "Nasjonale faglige retningslinjer og veiledere",
+     "what": "outside",
+     "source_kind": "guideline",
+     "look_for": [
+      "faglig retningslinje",
+      "faglige retningslinjer"
+     ]
+    },
+    {
+     "quote": "helse- og omsorgstjenesteloven § 12-5",
+     "what": "place",
+     "document": "law:2011-06-24-30",
+     "places": [
+      {
+       "section": "12-5"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M26-T25",
+   "number": 25,
+   "group": "circular_or_interpretation",
+   "measure": "Gjøre rundskriv R-35 og direktoratets tolkningsuttalelser veiledende",
+   "where_measure": "table 2-4, p. 14",
+   "reports": 1,
+   "as_written": "Rundskriv R-35 og Arbeids- og velferdsdirektoratets tolkningsuttalelser",
+   "page": 54,
+   "where_in_report": "appendix C, p. 54",
+   "cites": [
+    {
+     "quote": "Rundskriv R-35",
+     "what": "outside",
+     "source_kind": "circular",
+     "look_for": [
+      "R-35"
+     ]
+    },
+    {
+     "quote": "Arbeids- og velferdsdirektoratets tolkningsuttalelser",
+     "what": "outside",
+     "source_kind": "interpretive_statement",
+     "look_for": [
+      "tolkningsuttalelse"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M26-T26",
+   "number": 26,
+   "group": "circular_or_interpretation",
+   "measure": "Fjerne innsigelsesrundskrivenes styrende virkning",
+   "where_measure": "table 2-4, p. 14",
+   "reports": 1,
+   "as_written": "Rundskriv H-2/14 og senere innsigelsesrundskriv",
+   "page": 54,
+   "where_in_report": "appendix C, p. 54",
+   "cites": [
+    {
+     "quote": "Rundskriv H-2/14 og senere innsigelsesrundskriv",
+     "what": "outside",
+     "source_kind": "circular",
+     "look_for": [
+      "H-2/14",
+      "innsigelsesrundskriv"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M26-T27",
+   "number": 27,
+   "group": "circular_or_interpretation",
+   "measure": "Forankre tilsynsveiledere og målepunkter i loven",
+   "where_measure": "table 2-4, p. 14",
+   "reports": 1,
+   "as_written": "Helsetilsynets nasjonale tilsynsveiledere og Internserien 2/2024",
+   "page": 54,
+   "where_in_report": "appendix C, p. 54",
+   "cites": [
+    {
+     "quote": "Helsetilsynets nasjonale tilsynsveiledere og Internserien 2/2024",
+     "what": "outside",
+     "source_kind": "supervision_guide",
+     "look_for": [
+      "tilsynsveileder",
+      "Internserien"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M26-T28",
+   "number": 28,
+   "group": "circular_or_interpretation",
+   "measure": "Fjerne kravet om enkeltvedtak ved lavterskelrådgivning",
+   "where_measure": "table 2-4, p. 14",
+   "reports": 1,
+   "as_written": "Rundskriv R-35, kravet om enkeltvedtak etter sosialtjenesteloven § 17",
+   "page": 54,
+   "where_in_report": "appendix C, p. 54",
+   "cites": [
+    {
+     "quote": "Rundskriv R-35, kravet om enkeltvedtak",
+     "what": "outside",
+     "source_kind": "circular",
+     "look_for": [
+      "R-35"
+     ]
+    },
+    {
+     "quote": "sosialtjenesteloven § 17",
+     "what": "place",
+     "document": "law:2009-12-18-131",
+     "places": [
+      {
+       "section": "17"
+      }
+     ]
+    }
+   ],
+   "table_3_6": {
+    "candidate": "M26-K09",
+    "as_written": "Sosialtjenesteloven § 17, jf. forvaltningsloven",
+    "page": 22,
+    "cites": [
+     {
+      "quote": "Sosialtjenesteloven § 17",
+      "what": "place",
+      "document": "law:2009-12-18-131",
+      "places": [
+       {
+        "section": "17"
+       }
+      ]
+     },
+     {
+      "quote": "forvaltningsloven",
+      "what": "document",
+      "document": "law:1967-02-10-0"
+     }
+    ]
+   }
+  },
+  {
+   "id": "M26-T29",
+   "number": 29,
+   "group": "circular_or_interpretation",
+   "measure": "Trekke tilbake tolkningsuttalelsen om inntil-vedtak",
+   "where_measure": "table 2-4, p. 14",
+   "reports": 1,
+   "as_written": "Arbeids- og velferdsdirektoratets tolkningsuttalelse fra desember 2021",
+   "page": 54,
+   "where_in_report": "appendix C, p. 54",
+   "cites": [
+    {
+     "quote": "Arbeids- og velferdsdirektoratets tolkningsuttalelse fra desember 2021",
+     "what": "outside",
+     "source_kind": "interpretive_statement",
+     "look_for": [
+      "tolkningsuttalelse"
+     ]
+    }
+   ],
+   "table_3_6": {
+    "candidate": "M26-K10",
+    "as_written": "Tolkningsuttalelse fra Arbeids- og velferdsdirektoratet",
+    "page": 22,
+    "cites": [
+     {
+      "quote": "Tolkningsuttalelse fra Arbeids- og velferdsdirektoratet",
+      "what": "outside",
+      "source_kind": "interpretive_statement",
+      "look_for": [
+       "tolkningsuttalelse"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "M26-T30",
+   "number": 30,
+   "group": "circular_or_interpretation",
+   "measure": "Skalere rundskriv R-35s prosedyrekrav etter sakens kompleksitet",
+   "where_measure": "table 2-4, p. 14",
+   "reports": 1,
+   "as_written": "Rundskriv R-35, prosedyre- og dokumentasjonskravene",
+   "page": 54,
+   "where_in_report": "appendix C, p. 54",
+   "cites": [
+    {
+     "quote": "Rundskriv R-35, prosedyre- og dokumentasjonskravene",
+     "what": "outside",
+     "source_kind": "circular",
+     "look_for": [
+      "R-35"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M26-T31",
+   "number": 31,
+   "group": "circular_or_interpretation",
+   "measure": "Myke opp rundskrivets begrensninger i midlertidig botilbud",
+   "where_measure": "table 2-4, p. 14",
+   "reports": 1,
+   "as_written": "Rundskriv R-35, tremånedersgrensen og gruppeforbudet etter sosialtjenesteloven § 27",
+   "page": 54,
+   "where_in_report": "appendix C, p. 54",
+   "cites": [
+    {
+     "quote": "Rundskriv R-35, tremånedersgrensen og gruppeforbudet",
+     "what": "outside",
+     "source_kind": "circular",
+     "look_for": [
+      "R-35"
+     ]
+    },
+    {
+     "quote": "sosialtjenesteloven § 27",
+     "what": "place",
+     "document": "law:2009-12-18-131",
+     "places": [
+      {
+       "section": "27"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M26-T32",
+   "number": 32,
+   "group": "circular_or_interpretation",
+   "measure": "Fjerne forbudet mot vilkår i nødssituasjoner",
+   "where_measure": "table 2-4, p. 14",
+   "reports": 1,
+   "as_written": "Rundskriv R-35, forbudet mot vilkår etter sosialtjenesteloven § 20",
+   "page": 54,
+   "where_in_report": "appendix C, p. 54",
+   "cites": [
+    {
+     "quote": "Rundskriv R-35, forbudet mot vilkår",
+     "what": "outside",
+     "source_kind": "circular",
+     "look_for": [
+      "R-35"
+     ]
+    },
+    {
+     "quote": "sosialtjenesteloven § 20",
+     "what": "place",
+     "document": "law:2009-12-18-131",
+     "places": [
+      {
+       "section": "20"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M26-T33",
+   "number": 33,
+   "group": "circular_or_interpretation",
+   "measure": "Heve beløpsgrensen for rapportering på øremerkede tilskudd",
+   "where_measure": "table 2-4, p. 14",
+   "reports": 1,
+   "as_written": "Bestemmelser om økonomistyring i staten pkt. 6.3.6",
+   "page": 54,
+   "where_in_report": "appendix C, p. 54",
+   "cites": [
+    {
+     "quote": "Bestemmelser om økonomistyring i staten pkt. 6.3.6",
+     "what": "place",
+     "document": "forskrift:2003-12-12-1939",
+     "places": [
+      {
+       "section": "kap6.3.6"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M26-T34",
+   "number": 34,
+   "group": "grant_terms",
+   "measure": "Innlemme øremerkede tilskudd i rammetilskuddet",
+   "where_measure": "table 2-4, p. 14",
+   "reports": 2,
+   "as_written": "Øremerkede tilskuddsordninger rettet mot kommunesektoren",
+   "page": 55,
+   "where_in_report": "appendix C, p. 55",
+   "cites": [
+    {
+     "quote": "Øremerkede tilskuddsordninger rettet mot kommunesektoren",
+     "what": "outside",
+     "source_kind": "grant_terms",
+     "look_for": [
+      "øremerkede tilskudd"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M26-T35",
+   "number": 35,
+   "group": "grant_terms",
+   "measure": "Begrense søknads- og rapporteringskravene i tilskuddsordningene",
+   "where_measure": "table 2-4, p. 14",
+   "reports": 1,
+   "as_written": "Bestemmelser om økonomistyring i staten, søknads- og rapporteringskravene",
+   "page": 55,
+   "where_in_report": "appendix C, p. 55",
+   "cites": [
+    {
+     "quote": "Bestemmelser om økonomistyring i staten, søknads- og rapporteringskravene",
+     "what": "document",
+     "document": "forskrift:2003-12-12-1939"
+    }
+   ],
+   "table_3_6": {
+    "candidate": "M26-K02",
+    "as_written": "Regelverk for den enkelte ordning, tildelingsbrev",
+    "page": 21,
+    "cites": [
+     {
+      "quote": "Regelverk for den enkelte ordning, tildelingsbrev",
+      "what": "unnamed"
+     }
+    ]
+   }
+  },
+  {
+   "id": "M26-T36",
+   "number": 36,
+   "group": "agreement",
+   "measure": "Fjerne overlapp mellom byvekstavtalene og regional plan",
+   "where_measure": "table 2-4, p. 14",
+   "reports": 1,
+   "as_written": "Arealindikatorene i byvekstavtalene",
+   "page": 55,
+   "where_in_report": "appendix C, p. 55",
+   "cites": [
+    {
+     "quote": "Arealindikatorene i byvekstavtalene",
+     "what": "outside",
+     "source_kind": "agreement",
+     "look_for": [
+      "byvekstavtale",
+      "arealindikator"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M26-T37",
+   "number": 37,
+   "group": "agreement",
+   "measure": "Gi byområdene større lokal valgfrihet i arealindikatorene",
+   "where_measure": "table 2-4, p. 14",
+   "reports": 1,
+   "as_written": "Arealindikatorene og de nasjonalt definerte områdeavgrensningene",
+   "page": 55,
+   "where_in_report": "appendix C, p. 55",
+   "cites": [
+    {
+     "quote": "Arealindikatorene og de nasjonalt definerte områdeavgrensningene",
+     "what": "outside",
+     "source_kind": "agreement",
+     "look_for": [
+      "arealindikator",
+      "byvekstavtale"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M26-T38",
+   "number": 38,
+   "group": "agreement",
+   "measure": "Differensiere nullvekstmålets virkeområde",
+   "where_measure": "table 2-4, p. 14",
+   "reports": 1,
+   "as_written": "Nullvekstmålet i byvekstavtalene",
+   "page": 55,
+   "where_in_report": "appendix C, p. 55",
+   "cites": [
+    {
+     "quote": "Nullvekstmålet i byvekstavtalene",
+     "what": "outside",
+     "source_kind": "agreement",
+     "look_for": [
+      "nullvekstmål",
+      "byvekstavtale"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M26-T39",
+   "number": 39,
+   "group": "practice",
+   "measure": "Stanse statsforvalterens prøving av kommunale vedtak mot rundskriv",
+   "where_measure": "table 2-4, p. 14",
+   "reports": 1,
+   "as_written": "Statsforvalterens praksis i tilsyn og klagesaker etter sosialtjenesteloven",
+   "page": 55,
+   "where_in_report": "appendix C, p. 55",
+   "cites": [
+    {
+     "quote": "Statsforvalterens praksis i tilsyn og klagesaker",
+     "what": "outside",
+     "source_kind": "practice",
+     "look_for": []
+    },
+    {
+     "quote": "sosialtjenesteloven",
+     "what": "document",
+     "document": "law:2009-12-18-131"
+    }
+   ],
+   "table_3_6": {
+    "candidate": "M26-K08",
+    "as_written": "Tilsynsveiledere og instruks til statsforvalterne",
+    "page": 21,
+    "cites": [
+     {
+      "quote": "Tilsynsveiledere og instruks til statsforvalterne",
+      "what": "outside",
+      "source_kind": "supervision_guide",
+      "look_for": [
+       "tilsynsveileder"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "M26-T40",
+   "number": 40,
+   "group": "unclear",
+   "measure": "Sette en skranke for dokumentasjonskrav i statlig tilsyn",
+   "where_measure": "table 2-4, p. 14",
+   "reports": 1,
+   "as_written": "Dokumentasjonskravene tilsynsmyndighetene stiller i tilsyn",
+   "page": 55,
+   "where_in_report": "appendix C, p. 55",
+   "cites": [
+    {
+     "quote": "Dokumentasjonskravene tilsynsmyndighetene stiller i tilsyn",
+     "what": "unnamed"
+    }
+   ]
+  }
+ ]
+}

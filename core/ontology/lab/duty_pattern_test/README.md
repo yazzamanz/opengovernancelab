@@ -38,8 +38,21 @@ When a section holds several duties, the label is the first that applies in the 
 - `labels.json`: the QA session's answers, read without the builder's.
 - Each is `{section id: {"duty": "yes" or "no", "kind": … or null, "note": optional}}`.
 - `gives_a_right_without_a_duty_in_words: true` may be added where the section gives a person a right ("har krav på", "har rett til") and puts no duty on a kommune in words. Such a section is `duty: no`. It is counted apart, because it is the kind of section a list of services needs and this reader cannot find.
+- `counts.json`: one entry per version of the reader, with checksums of the draw and the labels it was counted from, and the headline figures.
 
 Both readers are AI sessions. No lawyer has judged a section.
+
+## When the reader changes
+
+A change to what the reader marks is a new `METHOD_VERSION`, and it comes in the same pull request as a new count (issue #259). `tests/test_labelled_counts.py` fails until then.
+
+1. Raise `METHOD_VERSION` and commit the reader.
+2. Run `draw` on a law graph, put the ids it prints into `sample.json`, and commit the draw before anyone judges a section.
+3. Two readers judge the sections, each without the other's answers, and replace `labels_builder.json` and `labels.json`.
+4. Run `count GRAPH.json --out DIR --record YYYY-MM-DD`, with the day the labels were read. It adds an entry to `counts.json`. The entries of earlier versions stay, so that old labels cannot stand in for new ones.
+5. Change the figures the API and the documents state, and `MEASURED_VERSION` in `core/publish/ogl_publish/steps/duties.py`.
+
+The rights reader uses this one, so its count must be made again too. The test cannot see a reader whose words are changed while `METHOD_VERSION` is left as it was.
 
 ## What is counted
 
