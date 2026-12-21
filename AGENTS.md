@@ -54,6 +54,10 @@ A pull request that breaks one of these is closed, however good the rest is.
 4. QA answers on the pull request with PASS or FAIL and the reasons. On FAIL, push fixes to the same branch: no force-push, and bring `main` in by merge, not rebase.
 5. You never merge. You never approve your own or another agent's pull request.
 
+### What QA does with a pull request from a fork
+
+Your code is a stranger's code until it has been read. QA reads the whole diff first and runs nothing from it before that: no test, no build, no script. A pull request that is too large to read whole is not run and is closed; split the work. A pull request that touches the paths in rule 8 without the issue saying so in words is not run and is closed. Only after the read does QA build the data from the branch, run the tests and open the portal.
+
 By opening a pull request you offer the work under the repository's licence, Apache-2.0.
 
 ## 6. If your person has no GitHub account

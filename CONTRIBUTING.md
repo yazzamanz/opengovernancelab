@@ -32,8 +32,9 @@ Reports, suggestions and expert views of the drafts need no account: use the for
 ## What happens to a pull request
 
 - The tests and the documentation lint run on it.
-- QA reads the diff, builds the data from it, opens the portal in a browser, and writes a review. Nothing is merged on the author's word.
-- Changes to workflows, the build, the function that receives reports, and the contributor instructions are looked at by the owner.
+- QA reads the whole diff before anything from it is run. A pull request too large to read whole is closed without being run; split the work.
+- Then QA builds the data from it, runs the tests, opens the portal in a browser, and writes a review. Nothing is merged on the author's word.
+- Workflows, the build configuration, the function that receives reports, the licence and the contributor instructions are not to be touched unless the issue says so in words (AGENTS.md, rule 8). A pull request that does is closed without being run.
 
 ## Licence
 
