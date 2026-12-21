@@ -1,7 +1,7 @@
 """Draw the sample for the test of the duty reader, and count it against the readers' labels (issue #90).
 
     python core/ontology/lab/run_duty_pattern_test.py draw GRAPH.json --out DIR
-    python core/ontology/lab/run_duty_pattern_test.py count GRAPH.json --out DIR
+    python core/ontology/lab/run_duty_pattern_test.py count GRAPH.json --out DIR [--record YYYY-MM-DD]
 
 ``draw`` writes ``duty_pattern_sample.jsonl`` (the text of each drawn section, for the readers) into ``DIR`` and
 prints the ids, which are kept in ``duty_pattern_test/sample.json`` (version 1 of the reader) and ``sample_2.json``
@@ -11,6 +11,7 @@ the labels beside them, and writes ``duty_pattern_test.json``.
 Version 2 marks every section version 1 marked and some more. So the labels of version 1's marked sample still hold
 for that part, the sections only version 2 marks are all judged and not drawn, and a new sample is drawn from the
 sections version 2 does not mark.
+With ``--record`` it also writes the count into ``duty_pattern_test/counts.json``, which a test holds to the version of the reader (issue #259).
 
 The draw and the questions are described in ``duty_pattern_test/README.md``. Nothing here makes a link.
 """
@@ -22,9 +23,13 @@ import hashlib
 import json
 import math
 import sys
+from datetime import date
 from pathlib import Path
 
-from ogl_ontology.duties import METHOD, METHOD_VERSION, candidates, names_a_kommune, names_a_kommune_or_its_body, text_of, variety
+sys.path.insert(0, str(Path(__file__).parent))
+from labelled_counts import record  # noqa: E402
+
+from ogl_ontology.duties import METHOD, METHOD_VERSION, candidates, names_a_kommune, names_a_kommune_or_its_body, text_of, variety  # noqa: E402
 
 HERE = Path(__file__).with_name("duty_pattern_test")
 SALT = "duty-test-1|"
@@ -200,7 +205,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("command", choices=("draw", "count"))
     parser.add_argument("graph", type=Path)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--record", metavar="YYYY-MM-DD", type=lambda day: date.fromisoformat(day).isoformat(),
+                        help="with count: also write the count into counts.json, with the day the labels were read")
     args = parser.parse_args(argv)
+    if args.record and args.command != "count":
+        parser.error("--record goes with count")
     found = candidates(json.loads(args.graph.read_text("utf-8"))["nodes"])
     drawn, drawn_2 = draw(found), draw_2(found)
     guide_path = HERE / "kostra_guide_citations.json"
@@ -252,6 +261,10 @@ def main(argv: list[str] | None = None) -> int:
     }
     (args.out / "duty_pattern_test.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", "utf-8")
     print(json.dumps(result, ensure_ascii=False, indent=2))
+    if args.record:
+        wrong = record(HERE, METHOD, METHOD_VERSION, {}, args.record)
+        print("\n".join(wrong) or f"recorded in {HERE.name}/counts.json", file=sys.stderr)
+        return 1 if wrong else 0
     return 0
 
 

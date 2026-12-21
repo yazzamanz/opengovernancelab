@@ -1,0 +1,57 @@
+{
+ "type": "labelled_counts",
+ "method": "words_of_a_right",
+ "counts": [
+  {
+   "method_version": 1,
+   "rests_on": {},
+   "labelled_on": "2026-12-19",
+   "sample": "582c4ea67e8b1f06b527ff43ff3c169b79303d7db98775225da0166371d32ed4",
+   "labels": {
+    "builder": "efaca33e6f66474c6d2778358035225e7dd920d6a4b9e125027b2385966e4bfc",
+    "qa": "e6f887331ffab4f876ae3a23fc0070fbcdeae630b54a9ba73ffc7bce5311e188"
+   },
+   "pool": {
+    "candidates": 387,
+    "rights_not_candidates": 3388,
+    "neither": 1566
+   },
+   "figures": {
+    "builder": {
+     "candidates": {
+      "yes": 22,
+      "labelled": 80,
+      "drawn": 80
+     },
+     "rights_not_candidates": {
+      "yes": 0,
+      "labelled": 50,
+      "drawn": 50
+     },
+     "neither": {
+      "yes": 0,
+      "labelled": 40,
+      "drawn": 40
+     }
+    },
+    "qa": {
+     "candidates": {
+      "yes": 27,
+      "labelled": 80,
+      "drawn": 80
+     },
+     "rights_not_candidates": {
+      "yes": 0,
+      "labelled": 50,
+      "drawn": 50
+     },
+     "neither": {
+      "yes": 1,
+      "labelled": 40,
+      "drawn": 40
+     }
+    }
+   }
+  }
+ ]
+}
