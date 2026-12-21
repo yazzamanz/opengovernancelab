@@ -100,9 +100,9 @@ The order of work follows the twin. The loop's later steps can only be as good a
 
 ## 3. Where the deck goes further than the rules of today
 
-These are not refusals. They are the points where the deck describes a later stage than the project's rules now allow, and each needs the owner's decision and a change to `AGENTS.md` before any code does it.
+These are not refusals. They are the points where the deck describes a later stage than the project's rules allowed when this note was written, and each needs the owner's decision and a change to `AGENTS.md` before any code does it. The first has since been decided (PR 203).
 
-- **The Habermas Machine (steps 1 and 3)** "interprets and aggregates wishes and needs". Rule 4 says nothing is summarised, scored or proposed by a model. Until it is changed, the build keeps what people wrote as they wrote it and counts it; it does not interpret it.
+- **The Habermas Machine (steps 1 and 3)** "interprets and aggregates wishes and needs". The owner opened rule 4 for this on 21 Dec 2026 (PR 203): a model may propose and summarise, but always openly, and never decide. The page marks AI text where it stands ("Forslag fra KI", "Oppsummert av KI") with the model and the date. The data carries `generated_by` and `review_status: unreviewed`, held by a hard check. Every claim links to what it rests on, a summary of many voices keeps minority positions visible, and a model's score or ranking is never mixed with a measured count. What is still to build: a summary step with that mark and check, and the input to summarise (the feedback form's reports are the first candidate).
 - **Optimal setpoints and scored simulators (steps 2 and 6)** rank alternatives and score precision. Today the build shows counts and SSB's own figures side by side, each with its source, and makes no score.
 - **Telemetry and "what people think" (steps 1 and 6)** means data about people. Rule 3 names no private person. Anonymous telemetry would need its own design for consent, aggregation and storage before it is collected.
 - **The pilot slide's mock-up** shows claims the product does not make: a public body's name, a certification, "synchronised" and an agent precision figure. Rule 5 keeps them off the portal until each is true. The README already says the strategy document is a proposal to Digdir and not issued or endorsed by Digdir.
