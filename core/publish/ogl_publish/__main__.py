@@ -20,7 +20,7 @@ LOVDATA = "Inneholder data under Norsk lisens for offentlige data (NLOD 2.0) til
 
 def _build(args: argparse.Namespace) -> int:
     # The steps read the sources and need the parser; loading and serving a build do not, so they are imported here.
-    from .steps import changedsections, changes, duties, euacts, forms, lawcases, lawgraph, origin, screening, servicecosts, services
+    from .steps import changedsections, changes, duties, euacts, forms, lawcases, lawgraph, origin, rundskrivcomments, screening, servicecosts, services
 
     steps = [lawgraph.run, euacts.run, changes.run]
     if args.forms or args.form_links:
@@ -79,6 +79,13 @@ def _build(args: argparse.Namespace) -> int:
         inputs.append(Input(name=duties.INPUT, path=str(args.duties), source="lovdata, read by ogl_ontology.duties", licence="NLOD-2.0",
                             licence_verified=True, attribution=LOVDATA))
         steps.append(duties.run)
+    if args.rundskriv_comments:
+        # Helsedirektoratet's comments to the sections of the laws it publishes "med kommentarer". The directorate states that
+        # its content on helsedirektoratet.no is under NLOD; the owner gave the source his yes on 21 December 2026 (issue #191).
+        inputs.append(Input(name=rundskrivcomments.INPUT, path=str(args.rundskriv_comments), source="helsedirektoratet", licence="NLOD",
+                            licence_verified=True, attribution="Kilde: Helsedirektoratet",
+                            content_sha256=rundskrivcomments.records_sha256(args.rundskriv_comments), sha256_covers=rundskrivcomments.COVERS))
+        steps.append(rundskrivcomments.run)
     steps.append(changedsections.run)  # after forms, services and duties: it counts what rests on a changed section
     steps.append(screening.run)  # last: it counts what the steps before it made
     build = Build(inputs)
@@ -171,6 +178,7 @@ def main(argv: list[str] | None = None) -> int:
     build.add_argument("--service-types", type=Path, help="service_types.jsonl from python -m ogl_ontology.services: the project's draft list of the services of kommuner")
     build.add_argument("--catalogue-services", type=Path, help="fdk_services.jsonl from python -m public_services fdk: the services in Felles datakatalog")
     build.add_argument("--duties", type=Path, help="kommune_duty_sections.jsonl from python -m ogl_ontology.duties, run on the same graph")
+    build.add_argument("--rundskriv-comments", type=Path, help="helsedirektoratet_commentaries.jsonl from python -m helsedirektoratet commentaries")
     build.add_argument("--retrieved-at", help="when the packs were fetched")
     build.add_argument("--out", type=Path, required=True, help="the folder that holds builds")
     build.add_argument("--publish", action="store_true", help="point current.json at the build when it passes")

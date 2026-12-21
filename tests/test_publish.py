@@ -12,7 +12,7 @@ import pytest
 from ogl_publish.api import FORMS_LICENCE, ROUTES, Api, openapi
 from ogl_publish.build import Build, BuildFailed, Input, publish
 from ogl_publish.portal import page as portal_page
-from ogl_publish.steps import changedsections, changes, duties, euacts, forms, lawcases, lawgraph, origin, screening, servicecosts, services
+from ogl_publish.steps import changedsections, changes, duties, euacts, forms, lawcases, lawgraph, origin, rundskrivcomments, screening, servicecosts, services
 from ogl_publish.store import load, open_readonly
 from ogl_publish.tables import Column, Table, TableError, write_table
 
@@ -231,6 +231,23 @@ LAW_CASES = [
     # a case carried over is in two sessions' lists: one case, and the newer answer is the one kept
     law_case(900, "2020-2021", "Endringer i lov om prøving", [DECISION], [DECISION], [COUNTED, NOT_COUNTED], finished=True),
 ]
+HELSEDIR = dict(source="helsedirektoratet", licence="NLOD", licence_verified=True, attribution="Kilde: Helsedirektoratet")
+RUNDSKRIV = "proveloven-med-kommentarer"
+
+
+def comment_record(section: str, comment: str, rundskriv: str = RUNDSKRIV) -> dict:
+    """One block of a directorate's page 'med kommentarer', as the connector helsedirektoratet writes it."""
+    document, anchor = section.split(":")[1], section.split(":")[2]
+    page = f"https://www.helsedirektoratet.no/rundskriv/{rundskriv}/kapittel-1"
+    return {"id": f"helsedirektoratet:{rundskriv}:{document}:{anchor}", "rundskriv": rundskriv, "chapter_page": "kapittel-1", "page_url": page,
+            "section_url": f"{page}#{anchor}", "document_id": f"law:{document}", "section_id": section, "lovdata_url": f"NL/lov/{document}/§1",
+            "heading": "§ 1. Formål", "comment": comment, "comment_characters": len(comment), "last_changed": "2025-05-28",
+            "provenance": {"page_url": page, "page_sha256": "0" * 64, "retrieved_at": "2026-12-21T11:52:01Z"}}
+
+
+COMMENTS = [comment_record(S1, "Bestemmelsen sier hva loven skal sikre."), comment_record(S2, ""),
+            comment_record("section:2001-01-01-1:paragraf-9", "En paragraf som ikke er i loven.")]
+
 STORTINGET = dict(source="stortinget", licence="NLOD", licence_verified=True, attribution="Kilde: Stortinget, data.stortinget.no")
 # A law decision can become two laws (three have since 2001, for example vedtak-202425-041): a second act that names the same decision.
 SECOND_ACT = "law:2020-06-26-99"
@@ -252,6 +269,7 @@ def make_build(tmp_path: Path, graph: dict | None = None, **stated) -> Build:
     (tmp_path / "area_links.jsonl").write_text("".join(json.dumps(c) + "\n" for c in AREA_LINKS), "utf-8")
     (tmp_path / "kommune_costs.jsonl").write_text("".join(json.dumps(c) + "\n" for c in KOMMUNE_COSTS), "utf-8")
     (tmp_path / "service_types.jsonl").write_text("".join(json.dumps(c) + "\n" for c in SERVICE_TYPES), "utf-8")
+    (tmp_path / "comments.jsonl").write_text("".join(json.dumps(c) + "\n" for c in COMMENTS), "utf-8")
     (tmp_path / "catalogue.jsonl").write_text("".join(json.dumps(c) + "\n" for c in CATALOGUE), "utf-8")
     brreg = dict(source="brreg-oppgaveregisteret", licence="NLOD-2.0 (not confirmed by the publisher)", licence_verified=False, attribution="Brønnøysundregistrene")
     build = Build([Input(name="law_graph", path=str(path), **lovdata),
@@ -268,7 +286,9 @@ def make_build(tmp_path: Path, graph: dict | None = None, **stated) -> Build:
                          sha256_covers=servicecosts.COVERS),
                    Input(name="service_types", path=str(tmp_path / "service_types.jsonl"), **lovdata),
                    Input(name="catalogue_services", path=str(tmp_path / "catalogue.jsonl"), **FDK, content_sha256=services.records_sha256(tmp_path / "catalogue.jsonl"),
-                         sha256_covers=services.COVERS)])
+                         sha256_covers=services.COVERS),
+                   Input(name="helsedirektoratet_commentaries", path=str(tmp_path / "comments.jsonl"), **HELSEDIR,
+                         content_sha256=rundskrivcomments.records_sha256(tmp_path / "comments.jsonl"), sha256_covers=rundskrivcomments.COVERS)])
     lawgraph.run(build, {})
     euacts.run(build, {})
     changes.run(build, {})
@@ -278,6 +298,7 @@ def make_build(tmp_path: Path, graph: dict | None = None, **stated) -> Build:
     servicecosts.run(build, {})
     services.run(build, {})
     duties.run(build, {})
+    rundskrivcomments.run(build, {"fewest_rundskriv_comments": 1})
     changedsections.run(build, {})
     screening.run(build, {})
     return build
@@ -389,6 +410,8 @@ def test_every_route_answers_with_the_envelope(api: Api):
                     assert entry["source"] == "ssb-kostra" and entry["licence_verified"] is False and "CC-BY-4.0" in entry["licence"]
                 elif entry["input"] == "storting_law_cases":   # Stortinget's data service states NLOD in its terms
                     assert entry["source"] == "stortinget" and entry["licence"] == "NLOD" and entry["licence_verified"] is True
+                elif entry["input"] == "helsedirektoratet_commentaries":   # the directorate states NLOD for its content
+                    assert entry["source"] == "helsedirektoratet" and entry["licence"] == "NLOD" and entry["licence_verified"] is True
                 elif entry["input"] == "law_origin":   # Lovtidend: Lovdata's list names no licence for the files, and every answer built on them says so
                     assert entry["source"] == "lovdata-lovtidend" and entry["licence_verified"] is False and "not stated" in entry["licence"]
                 else:
@@ -508,7 +531,7 @@ def test_the_build_id_covers_what_the_build_says_about_its_inputs(tmp_path: Path
     not_verified = make_build(tmp_path / "b", licence_verified=False).write(root)
     other_date = make_build(tmp_path / "c", retrieved_at="2026-12-19").write(root)
     assert len({verified, not_verified, other_date}) == 3
-    assert all(i["licence_verified"] is False for i in json.loads((not_verified / "build.json").read_text())["inputs"] if i["source"] not in ("stortinget", "ssb-kostra", "fdk"))   # the tests state Stortinget's licence apart
+    assert all(i["licence_verified"] is False for i in json.loads((not_verified / "build.json").read_text())["inputs"] if i["source"] not in ("stortinget", "ssb-kostra", "fdk", "helsedirektoratet"))   # the tests state Stortinget's licence apart
     assert json.loads((other_date / "build.json").read_text())["inputs"][0]["retrieved_at"] == "2026-12-19"
 
 
@@ -1507,3 +1530,28 @@ def test_the_licence_mark_cannot_be_lifted_by_the_build(tmp_path: Path):
         build.tables.pop(name)
     forms.run(build, {})
     assert not next(c for c in build.checks if "licence is marked as not confirmed" in c["check"])["passed"]
+
+
+# --- a directorate's comments to sections (issue #191) -------------------------------------------------------
+
+def test_a_directorates_comment_is_under_its_section_in_its_own_words(api: Api):
+    body = get(api, f"/v1/sections/{S1}/comments")
+    [row] = body["data"]
+    assert row["comment"] == "Bestemmelsen sier hva loven skal sikre." and row["issuer"] == "Helsedirektoratet"
+    assert row["comment_characters"] == len(row["comment"]) and row["last_changed"] == "2025-05-28" and row["page_url"].startswith("https://www.helsedirektoratet.no/")
+    assert body["statements"]["link_class"] == "asserted" and "not the law" in body["caveats"][0]
+    assert [e["input"] for e in body["provenance"]] == ["helsedirektoratet_commentaries"]
+
+
+def test_a_block_without_a_comment_and_a_section_not_in_the_graph_are_left_out(tmp_path: Path):
+    build = make_build(tmp_path)
+    assert [r["section_id"] for r in build.rows("rundskriv_comment")] == [S1]
+    notes = build.notes["rundskriv_comments"]
+    assert notes["blocks_without_a_comment"] == 1 and notes["sections_not_in_the_graph"] == [COMMENTS[2]["id"]]
+
+
+def test_too_few_comments_fail_the_build(tmp_path: Path):
+    build = make_build(tmp_path)
+    build.tables.pop("rundskriv_comment")
+    rundskrivcomments.run(build, {})
+    assert any(c["check"].startswith("rundskriv comments: the directorate's pages were read whole") and not c["passed"] for c in build.checks)
