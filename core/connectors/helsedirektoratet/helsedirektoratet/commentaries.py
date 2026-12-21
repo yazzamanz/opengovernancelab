@@ -1,0 +1,181 @@
+"""Read Helsedirektoratet's lovkommentarer: per section, the law text it quotes and the directorate's own comment.
+
+Helsedirektoratet publishes some of its rundskriv as a law "med kommentarer": a page per chapter, and on it one block
+per section with the section's text (quoted from Lovdata, marked so) and "Helsedirektoratets kommentarer". Each block
+names its section in a ``data-lovdata-url`` such as ``NL/lov/1999-07-02-63/§2-1`` and carries Lovdata's own anchor
+(``kapittel-2-paragraf-1``) as its id. So a comment is tied to a section of this project's build by the publisher's own
+markup, not by a guess.
+
+**Licence.** Helsedirektoratet states that content fetched from helsedirektoratet.no is under the Norwegian licence for
+public data (NLOD) and that Helsedirektoratet is to be named as the source (helsedirektoratet.no/om-oss/apne-data-api/
+om-api-tjenesten, read 21 Dec 2026). The law text the page quotes is not kept: it is Lovdata's, and the build has it.
+
+**What is asked for.** Only the addresses the sitemap lists under ``/rundskriv/<name>-med-kommentarer/``; robots.txt
+allows ``/rundskriv/``. One page at a time, with a pause.
+"""
+
+from __future__ import annotations
+
+import html
+import re
+from html.parser import HTMLParser
+from typing import Any
+from urllib.parse import urlparse
+
+SITE = "https://www.helsedirektoratet.no"
+SITEMAP = f"{SITE}/sitemap.xml"
+LICENCE = "NLOD (as Helsedirektoratet states for content from helsedirektoratet.no)"
+ATTRIBUTION = "Kilde: Helsedirektoratet"
+PAGE = re.compile(r"^https://www\.helsedirektoratet\.no/rundskriv/([a-z0-9-]+-med-kommentarer)/([A-Za-z0-9-]+)$")
+LOVDATA_URL = re.compile(r"^(NL|SF)/(lov|forskrift)/(\d{4}-\d{2}-\d{2}-\d+)/")
+FOOTER = re.compile(r"\n*(?:Lukk\s*)?Siste faglige endring:\s*(\d{1,2}\.\s*\w+\s+\d{4}).*$", re.S)
+MONTHS = {m: n for n, m in enumerate(("januar", "februar", "mars", "april", "mai", "juni", "juli", "august", "september",
+                                      "oktober", "november", "desember"), start=1)}
+ANCHOR = re.compile(r"^(?:kapittel-[0-9a-z-]+-)?paragraf-[0-9a-z-]+$")
+
+
+def _date(text: str) -> str | None:
+    """"31. mai 2024" as 2024-05-31; None for a form not known."""
+    match = re.match(r"(\d{1,2})\.\s*(\w+)\s+(\d{4})$", " ".join(text.split()))
+    if not match or match.group(2).lower() not in MONTHS:
+        return None
+    return f"{match.group(3)}-{MONTHS[match.group(2).lower()]:02d}-{int(match.group(1)):02d}"
+
+
+class NotAllowed(ValueError):
+    """An address this reader may not ask for."""
+
+
+def allowed(address: str) -> str:
+    if address != SITEMAP and not PAGE.match(address):
+        raise NotAllowed(f"{address} is not a page of a lovkommentar under /rundskriv/")
+    return address
+
+
+def pages_in_sitemap(xml: str) -> list[str]:
+    """The chapter pages of every "…-med-kommentarer" rundskriv the sitemap lists, sorted, each once."""
+    found = {html.unescape(u).strip().rstrip("/") for u in re.findall(r"<loc>([^<]+)</loc>", xml)}
+    return sorted(u for u in found if PAGE.match(u))
+
+
+class _Blocks(HTMLParser):
+    """Walks the page and collects, per section block, the lovdata address, the anchor, the heading and the comment text."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.blocks: list[dict[str, Any]] = []
+        self.title: list[str] = []
+        self._in_title = self._in_h1 = False
+        self._skip = 0           # inside <script> or <style>
+        self._quote = 0          # depth inside the quoted law text (<section class="… lovdata-raw-content">)
+        self._heading: list[str] | None = None
+        self._comment: list[str] | None = None
+        self._h3: list[str] | None = None
+        self._divs = 0           # open <div> elements
+        self._block_at: int | None = None   # the depth of the open section block's own <div>
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        a = dict(attrs)
+        classes = (a.get("class") or "").split()
+        if tag in ("script", "style"):
+            self._skip += 1
+            return
+        elif tag == "h1":
+            self._in_h1 = True
+        if tag == "div":
+            self._divs += 1
+        if tag == "div" and "b-collapsible--background" in classes:
+            self._flush()
+            self.blocks.append({"lovdata_url": None, "anchor": None, "heading": "", "comment": "", "last_changed": None})
+            self._block_at = self._divs
+        elif tag == "span" and "b-collapsible__heading" in classes and self.blocks and not self.blocks[-1]["heading"]:
+            self._heading = []
+        elif tag == "section" and "lovdata-raw-content" in classes:
+            self._quote += 1
+        elif self._quote and tag == "section":
+            self._quote += 1
+        elif tag == "article" and "legalArticle" in classes and self.blocks and self.blocks[-1]["lovdata_url"] is None:
+            self.blocks[-1]["lovdata_url"] = a.get("data-lovdata-url")
+            self.blocks[-1]["anchor"] = a.get("id")
+        elif tag == "h3" and not self._quote:
+            self._h3 = []
+        elif self._comment is not None and tag in ("p", "li", "br", "h4", "h5", "tr"):
+            self._comment.append("\n")
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "div":
+            if self._block_at is not None and self._divs == self._block_at:
+                self._flush()          # the block is closed: what follows is not its comment
+                self._block_at = None
+            self._divs -= 1
+        elif tag in ("script", "style") and self._skip:
+            self._skip -= 1
+        elif tag == "h1":
+            self._in_h1 = False
+        elif tag == "span" and self._heading is not None:
+            self.blocks[-1]["heading"] = " ".join("".join(self._heading).split())
+            self._heading = None
+        elif tag == "section" and self._quote:
+            self._quote -= 1
+        elif tag == "h3" and self._h3 is not None:
+            text = " ".join("".join(self._h3).split())
+            self._h3 = None
+            if text == "Helsedirektoratets kommentarer" and self.blocks:
+                self._comment = []
+            elif self._comment is not None and self.blocks:
+                self._flush()
+
+    def handle_data(self, data: str) -> None:
+        if self._skip:
+            return
+        if self._in_h1:
+            self.title.append(data)
+        if self._heading is not None:
+            self._heading.append(data)
+        if self._h3 is not None:
+            self._h3.append(data)
+        elif self._comment is not None and not self._quote:
+            self._comment.append(data)
+
+    def _flush(self) -> None:
+        if self._comment is not None and self.blocks:
+            text = "\n".join(" ".join(line.split()) for line in "".join(self._comment).split("\n"))
+            text = re.sub(r"\n{2,}", "\n\n", text).strip()
+            # The block ends in the page's own controls and the date of the last change: kept as a date, not as comment.
+            tail = FOOTER.search(text)
+            if tail:
+                self.blocks[-1]["last_changed"] = _date(tail.group(1))
+                text = text[:tail.start()].strip()
+            self.blocks[-1]["comment"] = text
+        self._comment = None
+
+    def close(self) -> None:
+        super().close()
+        self._flush()
+
+
+def read_page(markup: str, address: str) -> dict[str, Any]:
+    """Every section block on one chapter page: the section it is about and the directorate's comment to it."""
+    match = PAGE.match(address)
+    if not match:
+        raise NotAllowed(address)
+    parser = _Blocks()
+    parser.feed(markup)
+    parser.close()
+    records, unread = [], []
+    for block in parser.blocks:
+        where = LOVDATA_URL.match(block["lovdata_url"] or "")
+        anchor = block["anchor"] or ""
+        if not where or not ANCHOR.match(anchor):
+            unread.append(block["heading"] or block["lovdata_url"] or "a block without a heading")
+            continue
+        kind, number = ("law" if where.group(2) == "lov" else "forskrift"), where.group(3)
+        records.append({
+            "id": f"helsedirektoratet:{match.group(1)}:{number}:{anchor}",
+            "rundskriv": match.group(1), "chapter_page": match.group(2), "page_url": address, "section_url": f"{address}#{anchor}",
+            "document_id": f"{kind}:{number}", "section_id": f"section:{number}:{anchor}", "lovdata_url": block["lovdata_url"],
+            "heading": block["heading"], "comment": block["comment"] or None, "comment_characters": len(block["comment"] or ""),
+            "last_changed": block["last_changed"],
+        })
+    title = " ".join("".join(parser.title).split()) or None
+    return {"title": title, "records": records, "blocks": len(parser.blocks), "unread": unread, "host": urlparse(address).netloc}
