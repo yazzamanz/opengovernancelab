@@ -47,7 +47,7 @@ When a section holds several duties, the label is the first that applies in the 
 
 - `labels_builder.json`: the builder session's answers.
 - `labels.json`: the QA session's answers, read without the builder's.
-- `labels_2_builder.json`: the builder session's answers for version 2. `labels_2.json` is the place for a second reader's, given without looking at the builder's.
+- `labels_2_builder.json`: the builder session's answers for version 2. `labels_2.json`: a QA reader's, given without seeing the builder's, the change or the reader's output. The two differ on three sections, and neither's answers were changed. On veglova § 43 the builder had read the text cut short and was wrong.
 - Each is `{section id: {"duty": "yes" or "no", "kind": … or null, "note": optional}}`.
 - `gives_a_right_without_a_duty_in_words: true` may be added where the section gives a person a right ("har krav på", "har rett til") and puts no duty on a kommune in words. Such a section is `duty: no`. It is counted apart, because it is the kind of section a list of services needs and this reader cannot find.
 

@@ -1213,12 +1213,12 @@ DUTIES_ARE = ("A candidate is a section of a law where a program found words tha
               "The program reads the words and nothing else. It does not know what a possible duty is about, or whether the "
               "sentence is an exception or a condition. No row is reviewed, and no lawyer has judged a section: this is a draft for a person "
               "to go through, not an overview of the duties of the kommuner.")
-DUTIES_MEASURED = ("Measured on 21 December 2026, for version 2 of the program, by the AI session that wrote it: about 9 in 10 marked sections put a duty on a kommune "
-                   "(the range of the estimate is 83 to 95 per cent). That rests on 80 sections drawn from the 416 the first version also marks, which a "
-                   "second AI session has read too, and on all the 98 that only the second version marks, which nobody else has read. Of 60 drawn sections that "
-                   "name a kommune or a body of one and are not marked, 5 put a duty on one all the same, so the list lacks sections: a law may say \"a plan "
-                   "shall be made\" and not by whom, and the program does not know every body of a kommune, such as the election board. A section that only "
-                   "gives a person a right is not found. Regulations are not read.")
+DUTIES_MEASURED = ("Measured on 21 December 2026, for version 2 of the program, by two AI sessions that read apart, one of them the session that wrote it: about 9 in 10 marked "
+                   "sections put a duty on a kommune (the range of the estimate is 83 to 95 per cent). That rests on 80 sections drawn from the 416 the first version "
+                   "also marks, and on all the 98 that only the second version marks, where 96 and 97 do. The writer had seen most of those 98 before, so that part is "
+                   "not a test on unseen sections. Of 60 drawn sections that name a kommune or a body of one and are not marked, 5 and 7 put a duty on one all the "
+                   "same, so the list lacks sections: a law may say \"a plan shall be made\" and not by whom, and the program does not know every body of a kommune, "
+                   "such as the election board. A section that only gives a person a right is not found. Regulations are not read.")
 SUGGESTED = {"link_class": "suggested", "review_status": "unreviewed", "method": "subject_beside_duty_verb, version 2",
              "meaning": "found by this project's program from the words of the law; a candidate for a person to judge, never a statement of what the law requires"}
 DUTY_ROW = ('SELECT c.*, s.number AS section_number, s.title AS section_title, s.ordinal, d.title AS document_title, d.short_title AS document_short_title '
@@ -1427,12 +1427,13 @@ NORWEGIAN: dict[str, str] = {
                  "Programmet leser ordene og ikke noe annet. Det vet ikke hva en mulig plikt gjelder, eller om setningen er et unntak "
                  "eller et vilkår. Ingen rad er validert, og ingen jurist har sett på en eneste paragraf: dette er et utkast en person må gå gjennom, "
                  "ikke en oversikt over kommunenes plikter."),
-    DUTIES_MEASURED: ("Målt 21. desember 2026, for versjon 2 av programmet, av KI-økten som skrev det: omtrent 9 av 10 merkede paragrafer legger en plikt på en kommune "
-                      "(usikkerheten i anslaget er 83 til 95 prosent). Det bygger på 80 paragrafer trukket blant de 416 som også den første versjonen merker, og som "
-                      "enda en KI-økt har lest, og på alle de 98 som bare den andre versjonen merker, og som ingen andre har lest. Av 60 trukne paragrafer som "
-                      "nevner en kommune eller et organ i den og ikke er merket, la 5 likevel en plikt på en, så listen mangler paragrafer: en lov kan si «det skal "
-                      "utarbeides en plan» uten å si av hvem, og programmet kjenner ikke alle organer i en kommune, for eksempel valgstyret. En paragraf som bare "
-                      "gir en person en rettighet, blir ikke funnet. Forskrifter er ikke lest."),
+    DUTIES_MEASURED: ("Målt 21. desember 2026, for versjon 2 av programmet, av to KI-økter som leste hver for seg, den ene økten som skrev programmet: omtrent 9 av 10 merkede "
+                      "paragrafer legger en plikt på en kommune (usikkerheten i anslaget er 83 til 95 prosent). Det bygger på 80 paragrafer trukket blant de 416 som også "
+                      "den første versjonen merker, og på alle de 98 som bare den andre versjonen merker, der 96 og 97 gjør det. Økten som skrev programmet, hadde sett de fleste av "
+                      "de 98 på forhånd, så den delen er ikke en prøve på ukjente paragrafer. Av 60 trukne paragrafer som nevner en kommune eller et organ i den og ikke "
+                      "er merket, la 5 og 7 likevel en plikt på en, så listen mangler paragrafer: en lov kan si «det skal utarbeides en plan» uten å si av hvem, og "
+                      "programmet kjenner ikke alle organer i en kommune, for eksempel valgstyret. En paragraf som bare gir en person en rettighet, blir "
+                      "ikke funnet. Forskrifter er ikke lest."),
     SCREENING_IS: ("Dette er tellinger av lenker som allerede er i dataene: hva som viser til en bestemmelse fra andre dokumenter, forskriftene som "
                    "oppgir den som hjemmel, lovene noten under den nevner som endringer, og rapporteringsskjemaene som oppgir den. Det finnes "
                    "ingen poengsum og ingen rangering ut over tallet du har valgt, og ingenting her er et forslag. Et høyt tall sier at mye henger "

@@ -324,16 +324,16 @@ python core/ontology/lab/run_duty_pattern_test.py count GRAPH.json --out /tmp/du
 
 The two readers agree on duty in 168 of the 170 drawn sections (kappa 0.98), and on duty and kind in 157. On the 19 guide sections they agree in 18. The range on how much the reader marks moves only with the unmarked sample of 60.
 
-The table is for version 1. **Version 2 (issue #254)** also reads bodies and services of the kommune (kommunestyret, barnevernstjenesten), a passive that names the kommune, a kommune first in a list of subjects, and the present tense of giving, paying and carrying out. It keeps all 416 and adds 98. The builder session judged all 98 and a new draw of 60 unmarked sections; no second reader has yet.
+The table is for version 1. **Version 2 (issue #254)** also reads bodies and services of the kommune (kommunestyret, barnevernstjenesten), a passive that names the kommune, a kommune first in a list of subjects, and the present tense of giving, paying and carrying out. It keeps all 416 and adds 98. The builder session and a QA reader, which did not see the builder's answers, each judged all 98 and a new draw of 60 unmarked sections. The builder had seen most of the 98 while writing the reader, so they are not a test on unseen sections. The two agree on duty in 155 of 158 (kappa 0.96).
 
-| Question (21 December 2026, builder only, the wider definition) | Version 1 | Version 2 |
+| Question (21 December 2026, the wider definition; builder / QA) | Version 1 | Version 2 |
 |---|---|---|
 | Marked sections | 416 in 81 laws | 514 in 92 laws |
-| Of the 98 new, how many put a duty on a kommune? | | 96 |
-| Of all marked, how many put a duty on a kommune? | 71 of 80 drawn (0.89) | about 465 of 514 (0.90, range 0.83 to 0.95) |
-| Of unmarked sections that name a kommune or a body of one, how many put a duty on one all the same? | | 5 of 60 |
-| Of the duty sections that name a kommune or a body of one, how much does the reader mark? | 0.58 | 0.73 (range 0.56 to 0.87) |
-| Sections the KOSTRA guide cites that put a duty on a kommune, and how many are marked | 3 of 5 | 5 of 5 |
+| Of the 98 new, how many put a duty on a kommune? | | 96 / 97 |
+| Of all marked, how many put a duty on a kommune? | 71 / 71 of 80 drawn (0.89) | about 465 / 466 of 514 (0.90 / 0.91, range 0.83 to 0.95) |
+| Of unmarked sections that name a kommune or a body of one, how many put a duty on one all the same? | | 5 / 7 of 60 |
+| Of the duty sections that name a kommune or a body of one, how much does the reader mark? | 0.58 / 0.53 | 0.73 (range 0.56 to 0.87) / 0.66 (range 0.51 to 0.80) |
+| Sections the KOSTRA guide cites that put a duty on a kommune, and how many are marked | 3 of 5 / 3 of 6 | 5 of 5 / 5 of 6 |
 
 **What this means for the list of services.** Two things, and both say the reader is a start and not enough.
 

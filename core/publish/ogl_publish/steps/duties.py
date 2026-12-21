@@ -4,8 +4,8 @@ The rows come from this project's own reader (``ogl_ontology.duties``), run on t
 whose words put a duty on a kommune or fylkeskommune ("Kommunen skal …"), on a body or service of one ("Kommunestyret
 skal …", "Barnevernstjenesten skal …"), or say so in a passive that names it. It reads the words and nothing else. Every row is a candidate for a person to judge and has ``review_status: unreviewed``.
 
-How often the reader is right, and what it misses, was counted for version 2 of the reader by the AI session that wrote
-it (``core/ontology/lab/duty_pattern_test``); the part version 1 also marks was read by a second session as well. The figures the API states belong to that version.
+How often the reader is right, and what it misses, was counted for version 2 of the reader by two AI sessions,
+one of them the session that wrote it (``core/ontology/lab/duty_pattern_test``). The figures the API states belong to that version.
 A build given rows from another version is stopped: the figures would no longer be about the rows.
 """
 

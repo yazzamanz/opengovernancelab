@@ -49,6 +49,7 @@ LIMITS_2 = (
     "So the share of the newly marked sections that is right is not a test on sections the author had not seen.",
     "The sample of 60 unmarked sections was drawn after the reader was committed.",
     "The labels of version 1's marked sample were given under a narrower definition. The builder read the 10 'no' again under the wider one; one became 'yes' and stands in labels_2_builder.json.",
+    "The builder read the longest of the 60 unmarked sections cut short. Read whole, one of the builder's 'no' (veglova § 43) is a 'yes', which the second reader had found. The first answer is kept.",
     "The unmarked sections are those that have the letters 'kommun' or name a body the reader knows. A duty on the kommune in any other section is not counted as missed.",
 )
 

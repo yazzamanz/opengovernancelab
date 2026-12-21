@@ -131,7 +131,7 @@
  "section:2005-05-20-28:kapittel-1-kapittel-11-paragraf-3": {"duty": "no", "kind": null},
  "section:2018-06-22-83:kapittel-4-kapittel-1-paragraf-5": {"duty": "no", "kind": null},
  "section:2008-06-27-71:kapittel-2-kapittel-4-kapittel-2-paragraf-16": {"duty": "yes", "kind": "organisation", "note": "'Planen skal kunngjøres', after 'Kommunestyret selv vedtar': a passive that names nobody."},
- "section:1963-06-21-23:kapittel-7-paragraf-16": {"duty": "no", "kind": null},
+ "section:1963-06-21-23:kapittel-7-paragraf-16": {"duty": "no", "kind": null, "note": "Judged on text cut short, and wrong: read whole, the section says vegstyremakta 'syter for' open culverts, and that this is the kommune for municipal roads. Seen after the QA answer; the first answer is kept so that the agreement is between independent readings."},
  "section:1991-07-04-47:kapittel-1-kapittel-3-paragraf-2": {"duty": "no", "kind": null},
  "section:2008-06-27-71:kapittel-2-kapittel-4-kapittel-3-paragraf-14": {"duty": "yes", "kind": "organisation", "note": "'skal saken forelegges berørte myndigheter': a passive that names nobody. One of Menon 2026's sections."},
  "section:1999-01-29-6:paragraf-16": {"duty": "no", "kind": null},
