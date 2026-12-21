@@ -85,10 +85,12 @@ def _build(args: argparse.Namespace) -> int:
                             licence_verified=True, attribution=LOVDATA))
         steps.append(duties.run)
     if args.rundskriv_comments:
-        # Helsedirektoratet's comments to the sections of the laws it publishes "med kommentarer". The directorate states that
-        # its content on helsedirektoratet.no is under NLOD; the owner gave the source his yes on 21 December 2026 (issue #191).
-        inputs.append(Input(name=rundskrivcomments.INPUT, path=str(args.rundskriv_comments), source="helsedirektoratet", licence="NLOD",
-                            licence_verified=True, attribution="Kilde: Helsedirektoratet",
+        # Helsedirektoratet's comments to the sections of the laws it publishes "med kommentarer". The directorate states NLOD for
+        # the content of its open data APIs; these are ordinary web pages, so the licence is not marked as verified (rule 6). The
+        # owner gave the source his yes on 21 December 2026 (issue #191).
+        inputs.append(Input(name=rundskrivcomments.INPUT, path=str(args.rundskriv_comments), source="helsedirektoratet",
+                            licence="NLOD (as Helsedirektoratet states it for its open data; not marked verified for these pages)",
+                            licence_verified=False, attribution="Kilde: Helsedirektoratet",
                             content_sha256=rundskrivcomments.records_sha256(args.rundskriv_comments), sha256_covers=rundskrivcomments.COVERS))
         steps.append(rundskrivcomments.run)
     steps.append(changedsections.run)  # after forms, services and duties: it counts what rests on a changed section

@@ -42,6 +42,7 @@ const LICENCE_NOTES = {
   "not stated for these files by the publisher": "utgiveren oppgir ingen lisens for akkurat disse filene",
   "as SSB states it; not marked verified in the contract": "slik SSB selv oppgir den; prosjektet har ikke kontrollert vilkårene",
   "as the dataset's page states it; not marked verified in the contract": "slik datasettets side oppgir den; prosjektet har ikke kontrollert vilkårene",
+  "as Helsedirektoratet states it for its open data; not marked verified for these pages": "slik Helsedirektoratet oppgir den for sine åpne data; ikke bekreftet for akkurat disse sidene",
 };
 const licenceNote = licence => { const m = /\((.*)\)\s*$/.exec(licence || ""); return (m && LICENCE_NOTES[m[1]]) || "ikke kontrollert av prosjektet"; };
 function foot(body, ...others) {

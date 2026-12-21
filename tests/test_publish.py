@@ -231,7 +231,7 @@ LAW_CASES = [
     # a case carried over is in two sessions' lists: one case, and the newer answer is the one kept
     law_case(900, "2020-2021", "Endringer i lov om prøving", [DECISION], [DECISION], [COUNTED, NOT_COUNTED], finished=True),
 ]
-HELSEDIR = dict(source="helsedirektoratet", licence="NLOD", licence_verified=True, attribution="Kilde: Helsedirektoratet")
+HELSEDIR = dict(source="helsedirektoratet", licence="NLOD (as Helsedirektoratet states it for its open data; not marked verified for these pages)", licence_verified=False, attribution="Kilde: Helsedirektoratet")
 RUNDSKRIV = "proveloven-med-kommentarer"
 
 
@@ -410,8 +410,8 @@ def test_every_route_answers_with_the_envelope(api: Api):
                     assert entry["source"] == "ssb-kostra" and entry["licence_verified"] is False and "CC-BY-4.0" in entry["licence"]
                 elif entry["input"] == "storting_law_cases":   # Stortinget's data service states NLOD in its terms
                     assert entry["source"] == "stortinget" and entry["licence"] == "NLOD" and entry["licence_verified"] is True
-                elif entry["input"] == "helsedirektoratet_commentaries":   # the directorate states NLOD for its content
-                    assert entry["source"] == "helsedirektoratet" and entry["licence"] == "NLOD" and entry["licence_verified"] is True
+                elif entry["input"] == "helsedirektoratet_commentaries":   # the directorate states NLOD for its open data APIs, not for these pages
+                    assert entry["source"] == "helsedirektoratet" and entry["licence_verified"] is False and "not marked verified" in entry["licence"]
                 elif entry["input"] == "law_origin":   # Lovtidend: Lovdata's list names no licence for the files, and every answer built on them says so
                     assert entry["source"] == "lovdata-lovtidend" and entry["licence_verified"] is False and "not stated" in entry["licence"]
                 else:
@@ -531,7 +531,7 @@ def test_the_build_id_covers_what_the_build_says_about_its_inputs(tmp_path: Path
     not_verified = make_build(tmp_path / "b", licence_verified=False).write(root)
     other_date = make_build(tmp_path / "c", retrieved_at="2026-12-19").write(root)
     assert len({verified, not_verified, other_date}) == 3
-    assert all(i["licence_verified"] is False for i in json.loads((not_verified / "build.json").read_text())["inputs"] if i["source"] not in ("stortinget", "ssb-kostra", "fdk", "helsedirektoratet"))   # the tests state Stortinget's licence apart
+    assert all(i["licence_verified"] is False for i in json.loads((not_verified / "build.json").read_text())["inputs"] if i["source"] not in ("stortinget", "ssb-kostra", "fdk"))   # the tests state Stortinget's licence apart
     assert json.loads((other_date / "build.json").read_text())["inputs"][0]["retrieved_at"] == "2026-12-19"
 
 
@@ -1555,3 +1555,16 @@ def test_too_few_comments_fail_the_build(tmp_path: Path):
     build.tables.pop("rundskriv_comment")
     rundskrivcomments.run(build, {})
     assert any(c["check"].startswith("rundskriv comments: the directorate's pages were read whole") and not c["passed"] for c in build.checks)
+
+
+def test_every_caveat_a_route_gives_has_its_norwegian_sentence(api: Api):
+    """A caveat without a Norwegian entry falls back to English on a Norwegian page; this catches it for every route."""
+    queries = {"/v1/lookup": f"document={LAW}&number=1", "/v1/search": "q=prøving"}
+    missing = {}
+    for route in ROUTES:
+        path = route.path.replace("{id}", S1 if "/sections/" in route.path else FORM if route.path == "/v1/forms/{id}" else DECISION if "law-decisions" in route.path else AREA if "service-areas" in route.path else TYPE if "service-types" in route.path else LAW).replace("{act}", "32009l0103").replace("{code}", "0301")
+        body = get(api, path, queries.get(route.path, ""))
+        untranslated = [c for c, nb in zip(body["caveats"], body["caveats_nb"]) if c == nb]
+        if untranslated:
+            missing[route.path] = untranslated
+    assert missing == {}

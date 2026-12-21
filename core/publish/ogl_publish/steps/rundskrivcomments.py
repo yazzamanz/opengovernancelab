@@ -11,7 +11,8 @@ comments whose section is in the law graph and puts each one under its section.
 - **A section with no comment here has no comment from these pages.** It does not mean the directorate has not
   written about it elsewhere (in a veileder, a letter or another rundskriv).
 
-**Licence.** Helsedirektoratet states that its content on helsedirektoratet.no is under NLOD.
+**Licence.** Helsedirektoratet states NLOD for the content of its open data APIs (om-oss/apne-data-api). The rundskriv
+pages are ordinary web pages, not API content, so the licence is not marked as verified (rule 6).
 """
 
 from __future__ import annotations
