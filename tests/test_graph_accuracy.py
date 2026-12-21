@@ -16,7 +16,8 @@ from ogl_publish.api import NORWEGIAN, Api
 from ogl_publish.build import Input
 from ogl_publish.export import export
 from ogl_publish.portal import page as portal_page
-from ogl_publish.steps import accuracy
+from ogl_publish.steps import accuracy, modeltext
+from ogl_publish.tables import Column, Table
 from ogl_publish.store import load
 
 from test_portal_reader import NODE, ROOT, run_reader
@@ -207,6 +208,22 @@ def test_a_figure_without_its_rows_or_a_row_called_reviewed_stops_the_build(tmp_
                                        (uneven, "accuracy: every section's counts are the count of its rows"))):
         (tmp_path / str(n)).mkdir()
         assert failed(with_accuracy(tmp_path / str(n), data)) == {check}
+
+
+def test_the_guard_on_model_text_lets_the_count_in_and_nothing_else(tmp_path: Path):
+    build = with_accuracy(tmp_path, result())
+    modeltext.guard(build, {})
+    assert not failed(build)
+    assert not any(c.name == "note" for t in accuracy.TABLES for c in t.columns)   # the reader's sentences are not in the build
+    build.add(Table(name="other", description="x", key=("id",), columns=(Column("id"), Column("generated_by", "json"))), [])
+    modeltext.guard(build, {})
+    assert len(failed(build)) == 1
+
+
+def test_an_answer_outside_the_fixed_lists_stops_the_build(tmp_path: Path):
+    data = result()
+    next(r for r in data["references"] if r["cause"])["cause"] = "A sentence a model wrote."
+    assert failed(with_accuracy(tmp_path, data)) == {"accuracy: every answer is one of the fixed lists, so no text a model wrote is here"}
 
 
 def test_the_route_gives_the_figures_and_every_row_behind_them(built):

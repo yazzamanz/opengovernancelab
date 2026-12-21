@@ -6,6 +6,10 @@ names. It is not made again each night, and the figures are about that graph and
 
 **The count is an AI session's draft.** Every row is ``unreviewed``, and a hard check holds it there. A second check
 counts the figures again from the rows, so that no figure stands without the rows it is counted from.
+
+**No sentence a model wrote is in these tables.** The rows carry ``generated_by``, which ``modeltext.guard`` allows here
+because every answer is one of a fixed list, and a hard check holds that. The reader's notes stay in the files beside
+the count.
 """
 
 from __future__ import annotations
@@ -16,7 +20,7 @@ from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
 
-from ogl_ontology.accuracy import figures
+from ogl_ontology.accuracy import LINK_OUTCOMES, SIDES, figures
 
 from ..build import Build
 from ..tables import Column, Table
@@ -52,7 +56,7 @@ REFERENCE = Table(
         Column("place", nullable=False, description="the section's anchor in the source, header, or outside (text outside the document's sections)"),
         Column("found_by", nullable=False, description="both, count, graph or unsure"), Column("by_range", "boolean", nullable=False),
         Column("verdict", description="after the second reading: graph_missed, reader_wrong, graph_wrong, reader_missed or outside"),
-        Column("cause", description="link_in_the_source or outside_sections, where the reason is known"), Column("note"), *WHO))
+        Column("cause", description="link_in_the_source or outside_sections, where the reason is known"), *WHO))
 
 LINK = Table(
     name="accuracy_link", sources=(INPUT,), key=("id",), description="A legal basis a form states, as a reader reads it, and where it landed.",
@@ -61,22 +65,28 @@ LINK = Table(
         Column("stated", nullable=False, description="section, sections, document or unsure"), Column("stated_document"), Column("stated_numbers", "json", nullable=False),
         Column("landed_document"), Column("landed_number"),
         Column("outcome", nullable=False, description="right, wrong, missed, right_document, not_in_the_packs or unsure"),
-        Column("not_covered", "json", description="of several stated sections, those no link of the form lands on; empty where one or none is stated"),
-        Column("note"), *WHO))
+        Column("not_covered", "json", description="of several stated sections, those no link of the form lands on; empty where one or none is stated"), *WHO))
 
 TABLES = (FIGURE, SECTION, REFERENCE, LINK)
+FOUND_BY, CAUSES = ("both", "count", "graph", "unsure"), (None, "link_in_the_source", "outside_sections")
+VERDICTS = (None, *SIDES["graph"], *SIDES["count"])
+STATED = ("section", "sections", "document", "unsure")
 
 
 def run(build: Build, options: Mapping[str, Any]) -> None:
     result = json.loads(Path(build.input(INPUT).path).read_text("utf-8"))
     build.add(FIGURE, result["figures"])
     build.add(SECTION, result["sections"])
-    build.add(REFERENCE, result["references"])
-    build.add(LINK, result["links"])
+    without_notes = lambda rows: [{k: v for k, v in r.items() if k != "note"} for r in rows]  # noqa: E731
+    build.add(REFERENCE, without_notes(result["references"]))
+    build.add(LINK, without_notes(result["links"]))
     judged = [*result["sections"], *result["references"], *result["links"]]
     build.check("accuracy: every figure is the count of its rows", figures(result["references"], result["links"]) == result["figures"], f"{len(result['figures'])} figures")
     build.check_none("accuracy: every row is unreviewed and says who counted, with agent, model and date",
                      [r["id"] for r in judged if r["review_status"] != "unreviewed" or not r["counted_by"] or not all((r.get("generated_by") or {}).get(k) for k in ("agent", "model", "date"))])
+    build.check_none("accuracy: every answer is one of the fixed lists, so no text a model wrote is here",
+                     [r["id"] for r in result["references"] if r["found_by"] not in FOUND_BY or r["verdict"] not in VERDICTS or r["cause"] not in CAUSES]
+                     + [r["id"] for r in result["links"] if r["outcome"] not in LINK_OUTCOMES or r["stated"] not in STATED])
     by_section = {s["id"]: Counter() for s in result["sections"]}
     for r in result["references"]:
         by_section.setdefault(r["section_id"], Counter())[r["found_by"]] += 1
