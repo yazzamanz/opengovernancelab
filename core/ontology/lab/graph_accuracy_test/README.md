@@ -109,6 +109,7 @@ After the count, when the graph had been opened:
 
 - **A place in a document without sections.** For a document with no articles the graph makes sections from its parts, such as a chapter. The count calls the same text "outside its sections". `compare` treats the two as one place. This turned two differences, both in references to helseforetaksloven § 5, into references found by both.
 - **A figure was added,** `uc5_whole_statement`: of the stated bases that name several sections, all in the packs, how many have a link to every one of them. The register's connector makes one link for each section, so a link that lands on one of several is not in itself incomplete. The figure takes the place of `lands_on_one_of_several`, which is not published.
+- **The sheet cuts long places short.** It shows at most four passages for a place, and the reader first read three. The 12 places answered `no` that had more were read whole after the comparison. No answer changed.
 - No answer in the count was changed.
 
 ## What was found
