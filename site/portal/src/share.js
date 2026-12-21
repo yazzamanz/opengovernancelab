@@ -177,6 +177,8 @@ const ANCHORS = ["bruk", "om-dataene"];   // places on the front page that the m
 function route() {
   const [name, ...rest] = location.hash.replace(/^#/, "").split("/");
   const args = rest.map(decodeURIComponent);
+  if (name === "utforsk") { exploreView.open(); return; }  // the full-screen view lies over the page; every other address closes it
+  exploreView.close();
   if (name === "feedback") { document.getElementById("feedback").scrollIntoView(); document.getElementById("feedback-message").focus({ preventScroll: true }); return; }
   if (ANCHORS.includes(name)) { home().then(() => { const target = document.getElementById(name); if (target) target.scrollIntoView(); }).catch(fail); return; }
   show(el("p", { class: "soft" }, "Henter …"));
