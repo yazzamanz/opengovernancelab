@@ -176,6 +176,27 @@ def test_the_instructions_for_contributors_carry_the_rules_and_the_portal_points
         assert "Slik er det i dag" in text and "Slik ønsker jeg det" in text and "personopplysninger" in text
 
 
+def test_a_push_to_the_production_branch_is_never_skipped_by_the_build_rule(tmp_path):
+    """The rule in netlify.toml, run as the shell runs it: production always builds (exit 1); a deploy preview with no
+    change to what the portal is made from is skipped (exit 0). The skipped production build of PR 167 is the reason."""
+    import re
+    import subprocess
+
+    rule = re.search(r'^\s*ignore = "(.*)"\s*$', (ROOT / "netlify.toml").read_text("utf-8"), re.M).group(1).replace('\\"', '"')
+    repo = tmp_path / "r"
+    repo.mkdir()
+    git = lambda *a: subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid", *a], cwd=repo, check=True, capture_output=True)
+    git("init", "-q")
+    (repo / "README.md").write_text("a", "utf-8")
+    git("add", "."); git("commit", "-qm", "one")
+    head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=repo, capture_output=True, text=True).stdout.strip()
+    def run_rule(**env):
+        return subprocess.run(["bash", "-c", rule], cwd=repo, env={"PATH": os.environ["PATH"], "CACHED_COMMIT_REF": head, "COMMIT_REF": head, **env}).returncode
+    assert run_rule(CONTEXT="production") == 1                       # same tree as the last build, and still built
+    assert run_rule(CONTEXT="deploy-preview") == 0                   # nothing the portal is made from changed
+    assert run_rule(CONTEXT="deploy-preview", INCOMING_HOOK_TITLE="nightly") == 1
+
+
 def test_an_experts_view_of_a_draft_is_a_kind_of_its_own_and_validates_nothing(tmp_path):
     (got,) = run(tmp_path, [{"report": {**GOOD, "kind": "vurdering", "area": "kommune"}}])
     before, _, _ = block_of(got["issue"]["body"])
