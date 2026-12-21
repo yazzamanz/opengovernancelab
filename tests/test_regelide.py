@@ -35,7 +35,7 @@ def test_the_connector_reads_the_catalogue_through_the_common_core(tmp_path: Pat
     assert (report["service_count"], report["services_in_file"], report["legal_link_count"]) == (2, 2, 5)
     assert report["commit"] == REGELIDE_COMMIT and report["file_sha256"] == source.file_sha256(path)
     assert report["source_url"] == f"https://raw.githubusercontent.com/FinnurO/regel-ide/{REGELIDE_COMMIT}/nettside/katalog/tjenester/catalog-full.jsonld"
-    assert report["licence"] == {"claimed": "NLOD-2.0", "verified": True, "attribution": "Kilde: Regel-IDE, åpen tjenestekatalog (FinnurO)",
+    assert report["licence"] == {"claimed": "NLOD-2.0", "verified": True, "attribution": "Kilde: Regel-IDE, åpen tjenestekatalog",
                                  "evidence": report["licence"]["evidence"]} and "dct:license" in report["licence"]["evidence"]
     assert report["catalogue_statement"].endswith("ikke av et menneske.")   # its own words on how it was made, kept as written
     # The file goes through unchanged; a break of a CPSV-AP-NO rule is then the source's, and none is ours.
@@ -145,3 +145,27 @@ def test_the_page_says_ai_made_it_next_to_the_text():
     assert "Forslag fra KI" in mark and "notReviewed()" in mark and "Katalogen oppgir ikke hvilken modell" in mark and "as_of" in mark
     item = page[page.index("function regelideItem"):page.index("async function regelideView")]
     assert "Forslag fra KI" in item   # on every service, beside its description
+
+
+def _words(value):
+    """Every string in an answer that is not an address. An address is where the data is read from and may hold the account."""
+    if isinstance(value, dict):
+        for item in value.values():
+            yield from _words(item)
+    elif isinstance(value, list):
+        for item in value:
+            yield from _words(item)
+    elif isinstance(value, str) and not value.startswith(("http://", "https://")):
+        yield value
+
+
+def test_no_answer_or_page_text_names_the_person_behind_the_account(tmp_path: Path):
+    """AGENTS.md rule 3 (QA on PR 228): the catalogue's publisher is "Regel-IDE"; the account name stays in addresses only."""
+    api = Api(load(make_build(tmp_path).write(tmp_path / "builds"), tmp_path / "served"))
+    for path in ("/v1/regelide-services", f"/v1/sections/{S1}/regelide-services", "/v1/build", "/v1/openapi.json"):
+        status, body = api.answer("GET", path, "")
+        assert status == 200, path
+        assert not [w for w in _words(body) if "finnuro" in w.lower()], path
+    assert get(api, "/v1/regelide-services")["provenance"][0]["attribution"] == "Kilde: Regel-IDE, åpen tjenestekatalog"
+    page = portal_page(ROOT / "site" / "portal")
+    assert "finnuro" not in page.lower()

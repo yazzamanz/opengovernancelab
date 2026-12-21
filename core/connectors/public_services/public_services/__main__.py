@@ -219,7 +219,7 @@ def main(argv: list[str] | None = None) -> int:
             p.add_argument("--key", type=_source_key, required=True, help="Short name for the output files and ids.")
             p.add_argument("--jurisdiction", required=True)
         if name == "regelide":
-            p.add_argument("--commit", required=True, help="The commit of FinnurO/regel-ide to read, in full (40 hex digits).")
+            p.add_argument("--commit", required=True, help="The commit of the Regel-IDE repository to read, in full (40 hex digits).")
             p.add_argument("--file", type=Path, default=None, help="A copy of catalog-full.jsonld already fetched; read instead of fetching.")
     args = parser.parse_args(argv)
     try:

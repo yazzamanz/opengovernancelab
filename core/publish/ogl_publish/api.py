@@ -925,7 +925,7 @@ def catalogue_services(request: Request) -> Answer:
                   page={"limit": request.limit, "next_after": str(start + request.limit) if more else None, **total})
 
 
-REGELIDE_IS = ("A Regel-IDE service is an entry in Regel-IDE's open service catalogue (FinnurO): public services for families with a seriously ill "
+REGELIDE_IS = ("A Regel-IDE service is an entry in Regel-IDE's open service catalogue: public services for families with a seriously ill "
                "child. The catalogue says it is a machine proposal, checked by an AI and not by a person, and it does not name the model. It is "
                "neither a public body's register nor this project's list. Each legal basis is a Lovdata ELI address the catalogue states; it is set "
                "on a section here only where the address names exactly one section of a document in the data, and build.notes.regelide counts "
@@ -1357,7 +1357,7 @@ NORWEGIAN: dict[str, str] = {
                    "rapporteringsskjemaer; hjemlene deres vises sammen med skjemaene fra Oppgaveregisteret. Katalogen er ikke en full liste over "
                    "offentlige tjenester: et organ som ikke har registrert noe, er ikke med, og de fleste oppføringene er digitale tjenester "
                    "registrert gjennom Altinn."),
-    REGELIDE_IS: ("En tjeneste fra Regel-IDE står i Regel-IDEs åpne tjenestekatalog (FinnurO): offentlige tjenester for familier med et alvorlig sykt "
+    REGELIDE_IS: ("En tjeneste fra Regel-IDE står i Regel-IDEs åpne tjenestekatalog: offentlige tjenester for familier med et alvorlig sykt "
                   "barn. Katalogen sier selv at den er et maskinelt forslag, kontrollert av en KI og ikke av et menneske, og den oppgir ikke hvilken "
                   "modell. Den er verken et offentlig organs register eller prosjektets egen liste. Hver hjemmel er en ELI-adresse hos Lovdata som "
                   "katalogen oppgir. Den er satt på en paragraf her bare der adressen peker på nøyaktig én paragraf i et dokument i dataene, og "
@@ -1445,7 +1445,7 @@ ROUTES: tuple[Route, ...] = (
           "those sections, the references between those laws, and the latest changes (issue #185)", explore, (), EXPLORE_TABLES),
     Route("/v1/catalogue-services", "The services public bodies have registered in Felles datakatalog; nearly none state a legal basis", catalogue_services,
           (Param("authority", "the responsible body, by its name as the catalogue writes it"), *PAGING), ("catalogue_service",)),
-    Route("/v1/regelide-services", "Regel-IDE's open service catalogue (FinnurO), each service with the sections it names: a machine proposal, unreviewed",
+    Route("/v1/regelide-services", "Regel-IDE's open service catalogue, each service with the sections it names: a machine proposal, unreviewed",
           regelide_services, (), REGELIDE_TABLES),
     Route("/v1/sections/{id}/regelide-services", "The services in Regel-IDE's catalogue that name a section as legal basis", section_regelide_services, (), REGELIDE_TABLES),
     Route("/v1/service-areas", "Service areas the project has linked to a section, with users and cost from SSB's KOSTRA: unreviewed links (value cases 1 and 6, a draft)",

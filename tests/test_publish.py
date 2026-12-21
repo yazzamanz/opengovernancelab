@@ -469,7 +469,7 @@ def test_every_route_answers_with_the_envelope(api: Api):
                     assert entry["source"] == "stortinget" and entry["licence"] == "NLOD" and entry["licence_verified"] is True
                 elif entry["input"] == "regelide":   # Regel-IDE states NLOD 2.0 in the catalogue's own data
                     assert entry["source"] == regelide.SOURCE and entry["licence"] == "NLOD-2.0" and entry["licence_verified"] is True
-                    assert entry["attribution"] == "Kilde: Regel-IDE, åpen tjenestekatalog (FinnurO)"
+                    assert entry["attribution"] == "Kilde: Regel-IDE, åpen tjenestekatalog"
                 elif entry["input"] == "helsedirektoratet_commentaries":   # the directorate states NLOD for its open data APIs, not for these pages
                     assert entry["source"] == "helsedirektoratet" and entry["licence_verified"] is False and "not marked verified" in entry["licence"]
                 elif entry["input"] == "law_origin":   # Lovtidend: Lovdata's list names no licence for the files, and every answer built on them says so

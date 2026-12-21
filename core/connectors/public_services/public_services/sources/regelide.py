@@ -1,7 +1,7 @@
 """Regel-IDE's open service catalogue (issue #209): one CPSV-AP-NO file in JSON-LD, read at a pinned commit.
 
-Regel-IDE (https://github.com/FinnurO/regel-ide) publishes a small catalogue of public services for families with a
-seriously ill child, each with its legal basis as Lovdata ELI addresses at section level. The owner said yes to the
+Regel-IDE publishes a small catalogue of public services for families with a
+seriously ill child, from its repository (``REPOSITORY``), each with its legal basis as Lovdata ELI addresses at section level. The owner said yes to the
 source on 21 December 2026 (issue #209).
 
 What is read, and how:
@@ -38,7 +38,7 @@ FILE = "nettside/katalog/tjenester/catalog-full.jsonld"
 RAW = "https://raw.githubusercontent.com/FinnurO/regel-ide/{commit}/" + FILE
 PAGE = "https://finnuro.github.io/regel-ide/katalog/tjenester/"  # the catalogue as Regel-IDE shows it on GitHub Pages
 NLOD = "http://publications.europa.eu/resource/authority/licence/NLOD_2_0"
-ATTRIBUTION = "Kilde: Regel-IDE, åpen tjenestekatalog (FinnurO)"
+ATTRIBUTION = "Kilde: Regel-IDE, åpen tjenestekatalog"  # the catalogue's dct:publisher is foaf:name "Regel-IDE"; no person is named (rule 3)
 COMMIT_RE = re.compile(r"[0-9a-f]{40}")
 
 

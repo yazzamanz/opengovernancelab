@@ -276,9 +276,12 @@ async function serviceAreaKommuneView(id, code) {
 // ---- Regel-IDE's open service catalogue (issue #209): another's machine proposal, checked by an AI and not by a person ----
 function regelideMark(body) {  // who made the text, said next to the text itself (AGENTS.md rule 4)
   const p = (body.provenance || []).find(x => x.input === "regelide") || {};
+  const first = Array.isArray(body.data) && body.data[0];
+  const home = first && first.uri ? first.uri.replace(/[^/]*$/, "") : null;   // the catalogue's own page: the folder its services are published in
   return el("p", {}, el("span", { class: "tag draft" }, "Forslag fra KI"), notReviewed(), " ",
     el("span", { class: "soft" }, "Maskinelt forslag fra Regel-IDE, kontrollert av en KI og ikke av et menneske" + (p.as_of ? ", datert " + day(p.as_of) : "") +
-      ". Katalogen oppgir ikke hvilken modell. Det er ikke et offentlig organs register. " + (p.attribution || "")));
+      ". Katalogen oppgir ikke hvilken modell. Det er ikke et offentlig organs register. " + (p.attribution || ""),
+      home ? [" · ", el("a", { href: home, rel: "noopener" }, "Katalogens egen side")] : null));
 }
 function regelideItem(t, section) {  // one service; on a section's page the other sections it names are left out
   return el("li", {}, el("strong", {}, t.title), " ", el("span", { class: "tag draft" }, "Forslag fra KI"),
@@ -293,7 +296,7 @@ async function regelideView() {
   visit("Regel-IDEs tjenestekatalog");
   show(trailBar(), regelideMark(body),
     el("p", { class: "overline" }, "Tjenester og lovhjemler"), el("h1", { class: "small" }, "Tjenester for familier med alvorlig sykt barn, fra Regel-IDE"),
-    el("p", { class: "lead" }, number(body.data.length) + " tjenester fra Regel-IDEs åpne tjenestekatalog, hver med paragrafene katalogen oppgir som hjemmel. Katalogen er laget av FinnurO, ikke av dette prosjektet og ikke av en offentlig myndighet."),
+    el("p", { class: "lead" }, number(body.data.length) + " tjenester fra Regel-IDEs åpne tjenestekatalog, hver med paragrafene katalogen oppgir som hjemmel. Katalogen er Regel-IDEs, ikke dette prosjektets og ikke en offentlig myndighets."),
     el("p", {}, link("service-types", "Se også prosjektets eget utkast: tjenester kommunene yter, med lovhjemler")),
     caveats(body),
     el("ul", { class: "list" }, body.data.map(t => regelideItem(t))));

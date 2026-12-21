@@ -1,6 +1,6 @@
 """Regel-IDE's open service catalogue, set on the sections it names (issue #209).
 
-Regel-IDE is a catalogue of public services for families with a seriously ill child, curated by FinnurO and published
+Regel-IDE is a catalogue of public services for families with a seriously ill child, published by Regel-IDE
 in CPSV-AP-NO with NLOD 2.0 stated in its own data. The connector ``public_services`` reads one pinned file of it
 (``python -m public_services regelide``); this step reads what the connector wrote.
 
@@ -31,7 +31,7 @@ from ..tables import Column, Table
 
 INPUT = "regelide"
 # The terms the build states for the input. The catalogue states NLOD 2.0 in its own data, so the licence is verified; run() checks the statement again.
-SOURCE, LICENCE, ATTRIBUTION = "regel-ide (FinnurO), read by public_services", "NLOD-2.0", "Kilde: Regel-IDE, åpen tjenestekatalog (FinnurO)"
+SOURCE, LICENCE, ATTRIBUTION = "regel-ide, read by public_services", "NLOD-2.0", "Kilde: Regel-IDE, åpen tjenestekatalog"
 COVERS = ("the pinned commit and file sha256 from the connector's manifest, and the service and legal-link records "
           "without the time of each fetch")
 NOT_MAPPED = ("not_a_section_eli", "document_not_in_build", "section_not_in_document", "section_number_not_unique")

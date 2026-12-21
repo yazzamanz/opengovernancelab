@@ -26,7 +26,7 @@ source (catalogue, API or file)  ->  rows (CPSV-AP triples)  ->  records + check
 | Norway, Felles datakatalog | `sources/fdk.py` | pass-through | SPARQL endpoint; triples copied unchanged |
 | Finland, Suomi.fi PTV | `sources/ptv.py` | mapped | Open JSON API v11; mapped to CPSV-AP by this module |
 | Any CPSV-AP file | `sources/rdf_file.py` | pass-through | Turtle, N-Triples, RDF/XML, JSON-LD |
-| Norway, Regel-IDE's open service catalogue | `sources/regelide.py` | pass-through | One JSON-LD file at a pinned commit of FinnurO/regel-ide (issue #209), read by the RDF file source |
+| Norway, Regel-IDE's open service catalogue | `sources/regelide.py` | pass-through | One JSON-LD file at a pinned commit of the Regel-IDE repository (issue #209), read by the RDF file source |
 
 Adding a country means adding one module under `sources/`.
 

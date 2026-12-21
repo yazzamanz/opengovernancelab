@@ -169,7 +169,7 @@ if [ ! -s "$HDDIR/helsedirektoratet_commentaries.jsonl" ]; then
 fi
 wc -l "$HDDIR/helsedirektoratet_commentaries.jsonl"
 
-# Regel-IDE's open service catalogue (issue #209): one JSON-LD file from FinnurO/regel-ide, fetched with one request at
+# Regel-IDE's open service catalogue (issue #209): one JSON-LD file from its repository, fetched with one request at
 # a pinned commit, so a newer catalogue comes in only by a reviewed change to REGELIDE_COMMIT. The catalogue states NLOD
 # 2.0 in its own data; the connector stops if it does not, and runs the CPSV-AP-NO SHACL gate. It is a machine proposal
 # checked by an AI, and the build marks every row unreviewed. If the file cannot be read the script stops here. Set
