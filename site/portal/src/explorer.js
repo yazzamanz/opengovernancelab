@@ -13,7 +13,10 @@ function trailBar() {
   return el("nav", { class: "trail", "aria-label": "Din sti hit" }, el("span", { class: "soft" }, "Din sti: "),
     el("ol", {}, trail.map((t, i) => el("li", {}, i === trail.length - 1 ? el("span", { "aria-current": "page" }, t.label) : el("a", { href: t.hash }, t.label)))));
 }
-const sectionName = number => (String(number).startsWith("art-") ? "art. " + String(number).slice(4) : "§ " + number);
+const sectionName = number => sectionHead(number, "art. ");
+// The name of a section on a page that holds its title: a part is named by its label, cut short, so no chapter its
+// title does not carry is made up (QA on PR 237).
+const sectionNameWithTitle = (number, title) => sectionPart(number) ? short(sectionLabel(number, title), 40) : sectionName(number);
 const short = (text, n) => { const t = String(text || ""); return t.length > n ? t.slice(0, n - 1).trimEnd() + "…" : t; };
 const KINDS_OF_LINK = {
   hjemmel: { label: "Gitt med hjemmel her", line: "solid", cls: "g-hjemmel" },
@@ -79,8 +82,8 @@ async function section(id) {
   const areas = await api("/sections/" + enc(id) + "/service-areas").catch(() => null);   // null when the build has no service areas; an empty list for nearly every section
   const regelide = await api("/sections/" + enc(id) + "/regelide-services").catch(() => null);   // null when the build has no Regel-IDE services
   const s = body.data, d = s.document;
-  const name = sectionName(s.number), law = docName(d.title, d.short_title);
-  const title = (s.number.startsWith("art-") ? "Artikkel " + s.number.slice(4) : "§ " + s.number) + (s.title && !s.title.startsWith("§") ? " " + s.title : "");
+  const name = sectionNameWithTitle(s.number, s.title), law = docName(d.title, d.short_title);
+  const title = sectionLabel(s.number, s.title, "Artikkel ");
   visit(name + " " + short(law, 26));
   const fromNode = r => ({ label: r.from_section_id ? sectionName(r.from_section_number) : docName(r.from_document_title, r.from_document_short_title),
                            sub: r.from_section_id ? docName(r.from_document_title, r.from_document_short_title) : (KIND[(r.from_document_id || "").split(":")[0]] || ""), hash: r.from_section_id ? "section/" + enc(r.from_section_id) : "document/" + enc(r.from_document_id), doc: r.from_document_id, row: r });
@@ -203,7 +206,7 @@ async function documentView(id) {
   const origin = await api("/documents/" + enc(id) + "/origin").catch(() => null);   // null when the build does not know where acts came from
   visit(short(docName(d.title, d.short_title), 30));
   const sectionList = el("ul", { class: "list" });
-  const addSections = b => sectionList.append(...b.data.map(s => el("li", {}, link("section/" + enc(s.id), (s.number.startsWith("art-") ? "Art. " + s.number.slice(4) : "§ " + s.number) + (s.title && !s.title.startsWith("§") ? " " + s.title : "")),
+  const addSections = b => sectionList.append(...b.data.map(s => el("li", {}, link("section/" + enc(s.id), sectionLabel(s.number, s.title)),
     s.referred_by ? el("span", { class: "tag", style: "margin-left:8px" }, s.referred_by + " viser hit") : null)));
   addSections(sections);
   const sectionHolder = el("div", {}, sectionList);
