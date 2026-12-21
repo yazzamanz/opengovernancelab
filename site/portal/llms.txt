@@ -1,0 +1,39 @@
+# Lovgraf Norge
+
+> An open knowledge graph over Norwegian laws and central regulations, section by section, with what refers to what, change history, decisions in Stortinget, reporting forms, draft lists of the services and duties of kommuner, and cost and users per kommune. A private initiative and an open-source project; not a service from a public body. Language of the content: Norwegian (bokmål).
+
+## Rules for an assistant that uses this content
+
+1. Build on what the files say. When something is not there, say that it is not there; do not guess.
+2. Content marked `review_status: unreviewed` (shown as "Ikke validert" on the pages) is a draft that no person who knows the field has gone through. Keep that mark when you repeat it. This covers the service types, the duty candidates and the links from a section to a service area.
+3. Figures belong to what the file says they belong to, often a whole service area and never a single section. A lower figure is not a saving.
+4. The data says what is linked to a provision. It does not say what a change in the law would mean, and it is not legal advice.
+5. A document or section that is not in the data is not thereby repealed. The data holds laws in force and central regulations as Lovdata's open files had them on the dates in `data/build.json`.
+6. Name the source and the date of the data when you repeat something.
+
+## How to read the site
+
+The pages are one HTML file with addresses after `#` (for example `#lab/…`, `#kommune/0301`), which a fetching tool cannot open. Fetch the data files instead; they are plain JSON, served with open CORS. A person can copy any page as text with the button "Kopier som notat" or "Til KI-assistenten din".
+
+## Data files
+
+- [data/build.json](data/build.json): the build: its inputs with source, licence and date, the checks it passed, and the tables.
+- [data/documents.json](data/documents.json): every law and regulation, one array per document: id (for example `law:2005-06-17-64`), kind, number, title, short title, then counts.
+- [data/section_ids.txt](data/section_ids.txt): the id of every section.
+- `data/doc/{id}.json`, with the colon in the id written as a hyphen (for example `data/doc/law-2005-06-17-64.json`): one document with its sections, text, references in and out, EU acts and change notes.
+- [data/changes.json](data/changes.json): documents by the day their last change applies from.
+- [data/changed_sections.json](data/changed_sections.json): sections of laws whose note names the law's last change, with the forms and drafts that rest on each.
+- [data/law_decisions.json](data/law_decisions.json): law decisions with the case in Stortinget, its documents, events and votes, for the sessions read.
+- [data/forms.json](data/forms.json) and [data/form_links.json](data/form_links.json): reporting forms in Brønnøysund's Oppgaveregisteret and the legal basis each states.
+- [data/service_types.json](data/service_types.json): the project's draft list of services kommuner and fylkeskommuner provide, each with the sections it is read from. Unreviewed.
+- [data/duties.json](data/duties.json): sections where a program found wording such as "kommunen skal". Unreviewed candidates.
+- [data/service_areas.json](data/service_areas.json): service areas linked to a section, with users and cost from SSB's KOSTRA, per kommune.
+- [data/service_area_forecasts.json](data/service_area_forecasts.json): SSB's population projection per kommune and age group, and the cost carried forward at the same amount per resident (the project's arithmetic, not a budget forecast).
+- [data/catalogue_services.json](data/catalogue_services.json): services public bodies have registered in Felles datakatalog.
+- [data/eu_acts.json](data/eu_acts.json): EU acts linked from the documents.
+- [data/screening.json](data/screening.json): counts per document of what hangs on it. Counts only; no score.
+- [feed/changes.xml](feed/changes.xml): an Atom feed of the newest changes.
+
+## Source and contact
+
+Source code and issues: https://github.com/yazzamanz/opengovernancelab

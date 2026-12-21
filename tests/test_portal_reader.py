@@ -322,6 +322,37 @@ def test_the_lab_and_the_page_for_a_kommune_say_what_they_are_and_work_nothing_o
     assert "Hva må en kommune levere, hvordan og hvorfor?" in page and '"Hva: "' in page and '"Hvorfor: "' in page and '"Hvordan: "' in page
     assert "Ingen som kjenner fagfeltet, har validert den, og den er ikke fullstendig. Rollen ved hver paragraf er prosjektets lesning." in page
     assert page.count("part: true") == 4 and '"Delvis lagt ut"' in page
-    lab = page[page.index("async function labHome()"):page.index("const ANCHORS")]
+    lab = page[page.index("async function labHome()"):page.index("// ---- for a kommune")]
     for word in ("innsparing du", "sparer", "besparelse", "anbefal", "forslag til"):
         assert word not in lab.lower()
+
+
+def test_a_view_can_be_taken_along_as_a_note_and_as_a_brief_for_the_readers_own_assistant():
+    """What can be read from the source (issue #164): the note keeps marks, caveats and source and leaves the controls
+    out; the brief puts rules for the assistant first; nothing is sent anywhere and no assistant's site is linked."""
+    import re
+
+    page = (ROOT / "site" / "portal" / "index.html").read_text("utf-8")
+    assert 'if (name && name !== "search" && name !== "assistant") takeAway(name);' in page and 'name === "assistant" ? assistantView()' in page
+    assert '"Kopier som notat"' in page and '"Til KI-assistenten din"' in page and '"Kopier utdrag og oppgave"' in page
+    assert 'node.matches(".tag") ? " [" + inner.trim() + "] "' in page                    # "Ikke validert" goes along, in brackets
+    assert 'const LEFT_OUT = "button, input, select, textarea, svg, label, script, .takeaway, .trail, [hidden]"' in page
+    assert "Behold merkingen [Ikke validert] når du gjengir noe som har den." in page and "Kall ikke et lavere tall en innsparing." in page
+    assert "Lovgraf Norge er et privat initiativ og ikke en offentlig tjeneste." in page and "Utdraget er ikke en juridisk vurdering." in page
+    assert "Lovgraf Norge sender ingenting til noen assistent, og skriver ingen svar." in page
+    take = page[page.index("// ---- take it with you"):page.index("const ANCHORS")]
+    assert "fetch(" not in take and not re.search(r"https?://", take)                       # the page calls no assistant and links none
+    assert "Teksten står i boksen under: merk den og kopier selv." in take                  # where the browser will not copy
+
+
+def test_llms_txt_names_only_files_the_export_writes_and_carries_the_rules():
+    import re
+
+    text = (ROOT / "site" / "portal" / "llms.txt").read_text("utf-8")
+    export = (ROOT / "core" / "publish" / "ogl_publish" / "export.py").read_text("utf-8")
+    assert text.startswith("# Lovgraf Norge\n") and "not a service from a public body" in text
+    for name in re.findall(r"\]\(data/([a-z_]+\.(?:json|txt))\)", text):
+        assert name in export, name
+    assert "feed/changes.xml" in text and "changes.xml" in export
+    for words in ("review_status: unreviewed", "A lower figure is not a saving", "is not thereby repealed", "not legal advice"):
+        assert words in text
