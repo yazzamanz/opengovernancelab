@@ -1,0 +1,336 @@
+{
+ "what_this_is": "Written citations of Norwegian law in the forms reports, rundskriv and model answers use, each with the document and sections it names. The lab run counts how many the resolver gets; pytest holds every case listed in passes_today.",
+ "generated_by": {
+  "agent": "Claude Code",
+  "model": "claude-opus-5-5",
+  "date": "2026-12-21",
+  "how": "written by an AI session; law ids checked against public_services/reference/no_current_laws.json"
+ },
+ "review_status": "unreviewed",
+ "reviewed_by": null,
+ "cases": [
+  {
+   "id": "C-01",
+   "group": "dated",
+   "citation": "lov 27. juni 2008 nr. 71 § 11-10",
+   "expect": {
+    "document": "2008-06-27-71",
+    "sections": [
+     "11-10"
+    ],
+    "status": "resolved"
+   }
+  },
+  {
+   "id": "C-02",
+   "group": "dated",
+   "citation": "LOV-2008-06-27-71 § 12-1",
+   "expect": {
+    "document": "2008-06-27-71",
+    "sections": [
+     "12-1"
+    ],
+    "status": "resolved"
+   }
+  },
+  {
+   "id": "C-03",
+   "group": "url",
+   "citation": "https://lovdata.no/dokument/NL/lov/2008-06-27-71/§11-10",
+   "expect": {
+    "document": "2008-06-27-71",
+    "sections": [
+     "11-10"
+    ],
+    "status": "resolved"
+   }
+  },
+  {
+   "id": "C-04",
+   "group": "url",
+   "citation": "https://lovdata.no/eli/lov/2008/06/27/71/§11-10",
+   "expect": {
+    "document": "2008-06-27-71",
+    "sections": [
+     "11-10"
+    ],
+    "status": "resolved"
+   }
+  },
+  {
+   "id": "C-05",
+   "group": "short_title",
+   "citation": "plan- og bygningsloven § 11-10",
+   "expect": {
+    "document": "2008-06-27-71",
+    "sections": [
+     "11-10"
+    ],
+    "status": "resolved"
+   }
+  },
+  {
+   "id": "C-06",
+   "group": "short_title",
+   "citation": "forvaltningsloven § 28",
+   "expect": {
+    "document": "1967-02-10",
+    "sections": [
+     "28"
+    ],
+    "status": "resolved"
+   }
+  },
+  {
+   "id": "C-07",
+   "group": "short_title",
+   "citation": "kommuneloven § 14-2",
+   "expect": {
+    "document": "2018-06-22-83",
+    "sections": [
+     "14-2"
+    ],
+    "status": "resolved"
+   }
+  },
+  {
+   "id": "C-08",
+   "group": "short_title",
+   "citation": "helse- og omsorgstjenesteloven § 3-2",
+   "expect": {
+    "document": "2011-06-24-30",
+    "sections": [
+     "3-2"
+    ],
+    "status": "resolved"
+   }
+  },
+  {
+   "id": "C-09",
+   "group": "short_title",
+   "citation": "barnehageloven § 10",
+   "expect": {
+    "document": "2005-06-17-64",
+    "sections": [
+     "10"
+    ],
+    "status": "resolved"
+   }
+  },
+  {
+   "id": "C-10",
+   "group": "short_title",
+   "citation": "barnevernsloven § 2-1",
+   "expect": {
+    "document": "2021-06-18-97",
+    "sections": [
+     "2-1"
+    ],
+    "status": "resolved"
+   }
+  },
+  {
+   "id": "C-11",
+   "group": "short_title",
+   "citation": "folkehelseloven § 5",
+   "expect": {
+    "document": "2011-06-24-29",
+    "sections": [
+     "5"
+    ],
+    "status": "resolved"
+   }
+  },
+  {
+   "id": "C-12",
+   "group": "short_title",
+   "citation": "Grunnloven § 49",
+   "expect": {
+    "document": "1814-05-17",
+    "sections": [
+     "49"
+    ],
+    "status": "resolved"
+   }
+  },
+  {
+   "id": "C-13",
+   "group": "short_title",
+   "citation": "EØS-loven § 2",
+   "expect": {
+    "document": "1992-11-27-109",
+    "sections": [
+     "2"
+    ],
+    "status": "resolved"
+   }
+  },
+  {
+   "id": "C-14",
+   "group": "nynorsk_title",
+   "citation": "opplæringslova § 13-1",
+   "expect": {
+    "document": "2023-06-09-30",
+    "sections": [
+     "13-1"
+    ],
+    "status": "resolved"
+   }
+  },
+  {
+   "id": "C-15",
+   "group": "abbreviation",
+   "citation": "pbl. § 12-1",
+   "expect": {
+    "document": "2008-06-27-71",
+    "sections": [
+     "12-1"
+    ],
+    "status": "resolved"
+   }
+  },
+  {
+   "id": "C-16",
+   "group": "abbreviation",
+   "citation": "hol. § 3-2",
+   "expect": {
+    "document": "2011-06-24-30",
+    "sections": [
+     "3-2"
+    ],
+    "status": "resolved"
+   }
+  },
+  {
+   "id": "C-17",
+   "group": "long_title",
+   "citation": "lov om kommunale helse- og omsorgstjenester m.m. § 3-2",
+   "expect": {
+    "document": "2011-06-24-30",
+    "sections": [
+     "3-2"
+    ],
+    "status": "resolved"
+   }
+  },
+  {
+   "id": "C-18",
+   "group": "qualifier",
+   "citation": "kommuneloven § 14-2 første ledd bokstav a",
+   "expect": {
+    "document": "2018-06-22-83",
+    "sections": [
+     "14-2"
+    ],
+    "status": "resolved"
+   }
+  },
+  {
+   "id": "C-19",
+   "group": "qualifier",
+   "citation": "helse- og omsorgstjenesteloven § 3-2 første ledd nr. 6",
+   "expect": {
+    "document": "2011-06-24-30",
+    "sections": [
+     "3-2"
+    ],
+    "status": "resolved"
+   }
+  },
+  {
+   "id": "C-20",
+   "group": "qualifier",
+   "citation": "lov 22. juni 2018 nr. 83 § 14-2 første ledd bokstav a",
+   "expect": {
+    "document": "2018-06-22-83",
+    "sections": [
+     "14-2"
+    ],
+    "status": "resolved"
+   }
+  },
+  {
+   "id": "C-21",
+   "group": "section_lists",
+   "citation": "lov 27. juni 2008 nr. 71 §§ 11-10 og 11-11",
+   "expect": {
+    "document": "2008-06-27-71",
+    "sections": [
+     "11-10",
+     "11-11"
+    ],
+    "status": "resolved"
+   }
+  },
+  {
+   "id": "C-22",
+   "group": "section_lists",
+   "citation": "plan- og bygningsloven §§ 11-9 til 11-11",
+   "expect": {
+    "document": "2008-06-27-71",
+    "sections": [
+     "11-9",
+     "11-10",
+     "11-11"
+    ],
+    "status": "resolved"
+   }
+  },
+  {
+   "id": "C-23",
+   "group": "replaced_law",
+   "citation": "lov 17. juli 1992 nr. 100 § 4-5",
+   "expect": {
+    "document": "1992-07-17-100",
+    "sections": [
+     "4-5"
+    ],
+    "status": "not_in_current_laws"
+   }
+  },
+  {
+   "id": "C-24",
+   "group": "replaced_law",
+   "citation": "LOV-1992-07-17-100 § 4-5",
+   "expect": {
+    "document": "1992-07-17-100",
+    "sections": [
+     "4-5"
+    ],
+    "status": "not_in_current_laws"
+   }
+  },
+  {
+   "id": "C-25",
+   "group": "regulation",
+   "citation": "forskrift 26. juni 2002 nr. 729",
+   "expect": {
+    "document": "2002-06-26-729",
+    "sections": [],
+    "status": "regulation_unverified"
+   }
+  },
+  {
+   "id": "C-26",
+   "group": "no_document",
+   "citation": "§ 3-2",
+   "expect": {
+    "document": null,
+    "sections": [],
+    "status": "unparsed"
+   }
+  }
+ ],
+ "passes_today": [
+  "C-01",
+  "C-02",
+  "C-03",
+  "C-04",
+  "C-20",
+  "C-23",
+  "C-24",
+  "C-25",
+  "C-26"
+ ],
+ "passes_today_note": "Cases the resolver on main (ba4bf19) gets right. pytest fails if one of them stops passing. When a fix makes another case pass, add it here in the same pull request."
+}
