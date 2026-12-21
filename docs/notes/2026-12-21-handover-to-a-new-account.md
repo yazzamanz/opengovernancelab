@@ -32,7 +32,7 @@ A Claude session's memory, its transcript and its scratch folders belong to the 
 - **Sources** (20 Dec): to the builder, "Use the sources, their licences are ok, we document the source"; to QA, "yes, OK to use", about the four that were then open: Norsk Lovtidend, regjeringen.no, SSB/KOSTRA and Felles datakatalog. `licence_verified` still means that the publisher itself states the licence. A source not used before is a new question for him.
 - **Legal content** (19 Dec, to the builder): "We will have a UI for that in the release.. I dont know this field.." and "You draft/propose with rationale". Review by a person who knows the field comes through the review screen (issue #96).
 - **Names** (19 Dec): to the builder, "If names are official and open, then OK to name names I think"; to QA, "Ok keep it narrow", on this reading: both conditions must hold. A person named in an official role in an open source may be named, such as a speaker appearing for an organisation on a hearing programme, a minister or an official. A private person who writes to Stortinget as themselves is in an open source but not in an official role, so their name stays out. A free-text sender field is shown only on a positive sign that it is an organisation. No field or count per person, no reviewer's name.
-- **Contributions from outside** (21 Dec, to the builder): "We follow your recommendations on all items": pictures through GitHub's issue forms, nothing merges or starts by itself, main protected. He has not said yes to QA for PR 169 or PR 148. After QA's review: no code from senders without an account.
+- **Contributions from outside** (21 Dec, to the builder): "We follow your recommendations on all items": pictures through GitHub's issue forms, nothing merges or starts by itself, main protected. To QA the same day: "yes to PR 169 and PR 148." After QA's review: no code from senders without an account.
 - **Personas and entry** (21 Dec, to the builder): "I really like your backlog and your priorities." The role is a lens over shared pages ("Vis som"), tasks first; order: Kommuneleder, Utreder, Høringsinstans, then the four others (issues #159–#163).
 
 ## 3. Rules the product keeps
@@ -69,10 +69,7 @@ The repository is `yazzamanz/opengovernancelab` on GitHub (public). Its name is 
 
 Live on the portal: the law graph with references, EU acts, change history, Storting decisions and votes, forms, duty candidates, service types, cost and users for seven service areas with projection, changed sections with a feed, the lab, the kommune page as a workspace, "Vis som" with seven roles, copy as note and copy for an AI assistant, `llms.txt`.
 
-Open pull requests:
-- **#148** weekly read of regjeringen.no consultations. Passed QA. Waits for the owner's yes to QA. The builder's advice on the first fill: let it fill over five Sundays.
-- **#169** contributor instructions (`AGENTS.md`, `CONTRIBUTING.md`), issue forms, the page "Bidra", the area on the suggestion form. Passed QA. Waits for the owner's yes to QA, since it invites strangers' code.
-- **#170** contributing without a GitHub account: an expert's view of a draft, and a guide to making an account. Stacked on #169.
+Decided on 21 Dec and merged or merging as this is written, each on the owner's yes to QA: the weekly read of regjeringen.no consultations (PR 148; the first fill runs over the Sundays that follow, at the builder's advice), the contributor instructions with `AGENTS.md`, `CONTRIBUTING.md`, the issue forms and the page "Bidra" (PR 169), and contributing without a GitHub account (PR 170). `gh pr list` says what is open now.
 
 Next, in the builder's order:
 1. The Utreder workspace (issue #161): the lab as a stepwise case, and a note laid out after utredningsinstruksen's questions.
