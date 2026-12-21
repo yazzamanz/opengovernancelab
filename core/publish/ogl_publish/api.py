@@ -35,7 +35,8 @@ MAX_LIMIT = 200
 DEFAULT_LIMIT = 50
 REFERENCE_TYPES = ("HENVISER_TIL", "HJEMLER", "ENDRER", "OPPHEVER")
 NOT_LEGAL_ADVICE = "This is data read from open sources by a program. It is not legal advice, and it is not a statement of what the law is."
-CURRENT_LAW_ONLY = ("Only laws and central regulations in force are covered, as Lovdata's packs had them on the date in build.law_data_as_of. "
+CURRENT_LAW_ONLY = ("Only Lovdata's packs of current laws and central regulations are covered, as they were on the date in build.law_data_as_of. "
+                    "The packs also hold laws that are passed and not yet in force; a document's in_force_state says which (issue #255). "
                     "A document that is not in the packs is not thereby repealed.")
 REFERENCES_COVER = ("References are those the documents themselves state: links and header fields in the source, and citations read from its text. "
                     "Circulars, court decisions and preparatory works are not covered.")
@@ -160,6 +161,14 @@ def build_info(request: Request) -> Answer:
                   tables=tuple(t["table"] for t in manifest["tables"]))
 
 
+DOCUMENT_JSON = ("will_repeal", "will_be_repealed_by")  # the document table's lists, kept as JSON text in the database (issue #255)
+
+
+def document_row(row: dict[str, Any]) -> dict[str, Any]:
+    """A row of ``document`` with its lists read back from their JSON text."""
+    return {**row, **{k: json.loads(row[k]) for k in DOCUMENT_JSON if isinstance(row.get(k), str)}}
+
+
 def documents(request: Request) -> Answer:
     sql, args = 'SELECT * FROM "document" WHERE 1 = 1', []
     if kind := request.get("kind"):
@@ -169,11 +178,11 @@ def documents(request: Request) -> Answer:
     if lov_id := request.get("lov_id"):
         sql, args = sql + " AND lov_id = ?", [*args, lov_id]
     rows, page = request.page(sql, args)
-    return Answer(rows, ("document",), caveats=(CURRENT_LAW_ONLY,), page=page)
+    return Answer([document_row(r) for r in rows], ("document",), caveats=(CURRENT_LAW_ONLY,), page=page)
 
 
 def document(request: Request) -> Answer:
-    return Answer(request.one("document", request.path_args["id"]), ("document",), caveats=(CURRENT_LAW_ONLY,))
+    return Answer(document_row(request.one("document", request.path_args["id"])), ("document",), caveats=(CURRENT_LAW_ONLY,))
 
 
 def document_sections(request: Request) -> Answer:
@@ -192,7 +201,7 @@ def document_sections(request: Request) -> Answer:
 
 def section(request: Request) -> Answer:
     row = request.one("section", request.path_args["id"])
-    row["document"] = request.one("document", row["document_id"])
+    row["document"] = document_row(request.one("document", row["document_id"]))
     chain, chapter_id = [], row["chapter_id"]
     while chapter_id and len(chain) < 12:
         chapter = request.rows('SELECT * FROM "chapter" WHERE id = ?', (chapter_id,))
@@ -263,8 +272,10 @@ def cite(request: Request) -> Answer:
                       caveats=(CITE_READS, CURRENT_LAW_ONLY))
     name, numbers = read["name"], read["numbers"]
     documents = [(d, citation_names(d["kind"], d["lov_id"], d["title"], d["short_title"]))
-                 for d in request.rows('SELECT id, kind, lov_id, title, short_title FROM "document"', ())]
-    matched = sorted(match_names(name, documents), key=lambda d: (d["kind"] != "law", d["id"]))
+                 for d in request.rows('SELECT id, kind, lov_id, title, short_title, in_force_state, in_force_next FROM "document"', ())]
+    # Laws first, and of two with one name the one in force first: "forvaltningsloven § 28" is the act of 1967 until the
+    # one of 2025 is in force (issue #255).
+    matched = sorted(match_names(name, documents), key=lambda d: (d["kind"] != "law", d["in_force_state"] == "not_in_force", d["id"]))
     sections, shared = [], False
     for document in matched:
         rows = request.rows('SELECT id, document_id, number, title, status FROM "section" WHERE document_id = ? ORDER BY ordinal, id', (document["id"],))
@@ -272,9 +283,11 @@ def cite(request: Request) -> Answer:
         shared = shared or len(own) > len({r["number"] for r in own})
         # A range is every section from one end to the other in the document's own order, so 11-9a is there too.
         ids = {r["id"] for r in own} | {r["id"] for first, last in read["range"] for r in _in_range(rows, first, last)}
-        sections += [{**r, "document_title": document["title"], "document_short_title": document["short_title"]} for r in rows if r["id"] in ids]
+        sections += [{**r, "document_title": document["title"], "document_short_title": document["short_title"],
+                      "document_in_force_state": document["in_force_state"], "document_in_force_next": document["in_force_next"]}
+                     for r in rows if r["id"] in ids]
     data = {"name": name, "number": numbers[0], "numbers": numbers, "range": read["range"],
-            "documents": [{k: d[k] for k in ("id", "kind", "title", "short_title")} for d in matched], "sections": sections}
+            "documents": [{k: d[k] for k in ("id", "kind", "title", "short_title", "in_force_state", "in_force_next")} for d in matched], "sections": sections}
     return Answer(data, ("document", "section"), caveats=(*((SHARED_NUMBER,) if shared else ()), CITE_READS, CURRENT_LAW_ONLY))
 
 
@@ -290,9 +303,9 @@ def search(request: Request) -> Answer:
     table = request.get("in") or "section"
     if table not in ("section", "document"):
         raise ApiError(400, "in must be section or document")
-    fields = SECTION_FIELDS if table == "section" else "id, kind, lov_id, title, short_title, eli"
+    fields = SECTION_FIELDS if table == "section" else "id, kind, lov_id, title, short_title, eli, in_force_state"
     column = 1 if table == "section" else 0
-    titles = ', d.title AS document_title, d.short_title AS document_short_title' if table == "section" else ""
+    titles = ', d.title AS document_title, d.short_title AS document_short_title, d.in_force_state AS document_in_force_state' if table == "section" else ""
     join = ' JOIN "document" AS d ON d.id = t.document_id' if table == "section" else ""
     rows = request.rows(
         f'SELECT {", ".join("t." + f.strip() for f in fields.split(","))}{titles}, '
@@ -1389,7 +1402,8 @@ NORWEGIAN: dict[str, str] = {
                  "annen, og dokumentene med de siste endringene, med det hver forskrift blant dem er gitt med hjemmel i. Hver kobling er en som bygget har; "
                  "tallene er byggets egne tellinger. Ingenting er vurdert eller rangert. Tjenestetypene er utkast som ingen har validert."),
     NOT_LEGAL_ADVICE: "Dette er data lest av et program fra åpne kilder. Det er ikke juridisk rådgivning, og det er ikke en uttalelse om hva som er gjeldende rett.",
-    CURRENT_LAW_ONLY: ("Bare gjeldende lover og sentrale forskrifter er med, slik Lovdatas filer hadde dem på datoen som står nederst på siden. "
+    CURRENT_LAW_ONLY: ("Bare Lovdatas filer med gjeldende lover og sentrale forskrifter er med, slik de var på datoen som står nederst på siden. "
+                       "Filene har også lover som er vedtatt, men ikke trådt i kraft; siden sier det ved hver av dem. "
                        "Et dokument som ikke er i filene, er ikke dermed opphevet."),
     REFERENCES_COVER: ("Henvisningene er de dokumentene selv oppgir: lenker og felt i dokumenthodet i kilden, og henvisninger lest fra teksten. "
                        "Rundskriv, rettsavgjørelser og forarbeider er ikke med."),
