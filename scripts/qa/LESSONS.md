@@ -58,3 +58,13 @@ table or route. Until then: order a batch so the PRs that touch that line merge 
 head with `git merge-base --is-ancestor origin/main HEAD` before testing it; a head that lacks main is not tested.
 Also: a PR head can change between the author's message and QA's fetch. Always test the fetched head, and
 name it in the review.
+
+## A deploying merge that does not go live (21 Dec, 9f44e41)
+After the batch merge of 195 (the one commit without "[skip netlify]"), the live build id stayed the same for
+40 minutes, while PR previews kept finishing. Production builds post no GitHub status, so QA cannot tell a failed
+build from one that never ran (credits spent, or a queue) without the owner's Deploys page. Rules now:
+- After a deploying merge, watch build.json for a marker of the new code (a caveat key or a table), not only the
+  id. The id also changes when only the day's data changes (b01dd67 became b4c97025 between my checks, with old code).
+- 30 minutes with no change: stop merging to main and ask the owner for the Deploys page. Since PR 190, the
+  log's last lines name the step that failed.
+- Previews are full builds too. With several builders pushing, they can use up the credits that production needs.
