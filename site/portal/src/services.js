@@ -20,6 +20,7 @@ async function serviceTypesView() {
     el("p", { class: "lead" }, number(body.data.length) + " tjenestetyper, hver med paragrafene den er lest ut av og rollen prosjektet har lest hver paragraf som. Listen er skrevet av en KI-økt ut fra lovteksten. Ingen som kjenner fagfeltet, har validert den, og den er ikke fullstendig."),
     el("p", {}, link("catalogue", "Se også tjenestene offentlige organer selv har registrert i Felles datakatalog"),
       regelide ? [" · ", link("regelide", "Regel-IDEs katalog over tjenester for familier med alvorlig sykt barn (forslag fra KI)")] : null),
+    el("p", {}, link("kostra-functions", "Se hva kommunene bruker på hver KOSTRA-funksjon, og hvilke funksjoner ingen tjenestetype nevner ennå")),
     caveats(body),
     levels.filter(l => body.data.some(t => t.level === l)).map(l => el("section", { class: "group" },
       el("h2", { class: "small" }, "Ytes av " + PROVIDER[l] + " (" + number(body.data.filter(t => t.level === l).length) + ")"),

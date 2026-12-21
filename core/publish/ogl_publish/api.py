@@ -897,6 +897,51 @@ def section_regelide_services(request: Request) -> Answer:
     return Answer(found, REGELIDE_TABLES, statements=REGELIDE_STATEMENTS, caveats=(REGELIDE_IS,))
 
 
+KOSTRA_FUNCTIONS_ARE = ("The figures are SSB's sum for the whole country of what the kommuner spent on each KOSTRA function in one year (table 12367, "
+                        "the kommune with its own enterprises): net and gross operating expenditure in 1000 kroner, as SSB gives them. They are "
+                        "accounts, not budgets, and not the cost of a service: a function can hold several services, and a service can be spread "
+                        "over several functions. SSB's own groups of functions are SSB's sums and are kept apart; they are never added to the "
+                        "functions. A figure SSB does not give is empty with SSB's mark, never zero. The fylkeskommuner's functions are not here.")
+KOSTRA_TIES_ARE = ("The service types beside a function are the project's draft: each names the function itself, and none is reviewed. A function "
+                   "no service type names is only not described yet; nothing more is said of it. The share of net spending on functions with a "
+                   "service type is a count in kroner, not a score.")
+KOSTRA_STATEMENTS = {"link_class": "asserted", "review_status": None,
+                     "meaning": "the figures and the names of the functions are SSB's own; the service types beside each function are this project's "
+                                "unreviewed draft (review_status on each)"}
+
+
+def _has_kostra_functions(db: sqlite3.Connection) -> None:
+    if not _has_table(db, "kostra_function"):
+        raise ApiError(404, "this build has no KOSTRA functions")
+
+
+def kostra_tables(db: sqlite3.Connection) -> tuple[str, ...]:
+    return ("kostra_function",) + (("service_type",) if _has_table(db, "service_type") else ())
+
+
+def kostra_functions_of(db: sqlite3.Connection) -> dict[str, Any]:
+    """SSB's functions by net spending, largest first (a function without a figure last), each with the service types that name it;
+    SSB's groups apart, by code; and the build's totals, which are over the functions alone."""
+    types = {r["id"]: {"id": r["id"], "label": r["label"], "review_status": r["review_status"]}
+             for r in map(dict, db.execute('SELECT id, label, review_status FROM "service_type"'))} if _has_table(db, "service_type") else {}
+    rows = []
+    for r in map(dict, db.execute('SELECT * FROM "kostra_function" ORDER BY code')):
+        rows.append(dict(r, ssb_marks=json.loads(r["ssb_marks"]),
+                         service_types=[types.get(t, {"id": t, "label": None, "review_status": None}) for t in json.loads(r["service_types"])]))
+    functions = sorted((r for r in rows if r["kind"] == "function"),
+                       key=lambda r: (r["net_operating_expenditure"] is None, -(r["net_operating_expenditure"] or 0), r["code"]))
+    totals = dict(manifest_of(db)["notes"].get("kostra_functions") or {})
+    net, described = totals.get("net_operating_expenditure_1000_kr"), totals.get("of_which_on_functions_with_a_service_type")
+    totals["share_of_net_on_functions_with_a_service_type_pct"] = round(100 * described / net, 1) if net and described is not None else None
+    return {"functions": functions, "groups": [r for r in rows if r["kind"] == "group"], "totals": totals}
+
+
+def kostra_functions(request: Request) -> Answer:
+    """What the kommuner in the whole country spent on each KOSTRA function, and the draft service types that name it (issue #191)."""
+    _has_kostra_functions(request.db)
+    return Answer(kostra_functions_of(request.db), kostra_tables(request.db), statements=KOSTRA_STATEMENTS, caveats=(KOSTRA_FUNCTIONS_ARE, KOSTRA_TIES_ARE))
+
+
 CURATED_TYPES = {"link_class": "curated", "review_status": "unreviewed", "method": "editor_reading_of_the_law, drafted by an AI session",
                  "meaning": "written by this project from the text of the law; a draft for a person to judge, never a statement of what a kommune must provide"}
 FORMS_ARE = ("A form is a reporting form in Brønnøysund's Oppgaveregisteret: a form a state body uses to collect information from businesses. "
@@ -1134,6 +1179,14 @@ RELATION = Param("relation", "carries_out or names")
 # The same sentences in Norwegian, for a page in Norwegian. The English ones stay the API's own words; an answer carries
 # both, in the same order. A sentence made for one answer brings its Norwegian with it in ``Answer.norwegian``.
 NORWEGIAN: dict[str, str] = {
+    KOSTRA_FUNCTIONS_ARE: ("Tallene er SSBs sum for hele landet av hva kommunene brukte på hver KOSTRA-funksjon i ett år (tabell 12367, kommunen med "
+                           "sine egne foretak): netto og brutto driftsutgifter i 1000 kroner, slik SSB oppgir dem. De er regnskap, ikke budsjett, og "
+                           "ikke hva en tjeneste koster: en funksjon kan romme flere tjenester, og en tjeneste kan være fordelt på flere funksjoner. "
+                           "SSBs egne grupper av funksjoner er SSBs summer og står for seg; de er aldri lagt sammen med funksjonene. Et tall SSB ikke "
+                           "oppgir, står tomt med SSBs merke, aldri som null. Fylkeskommunenes funksjoner er ikke med."),
+    KOSTRA_TIES_ARE: ("Tjenestetypene ved en funksjon er prosjektets utkast: hver av dem nevner selv funksjonen, og ingen er validert. En funksjon som "
+                      "ingen tjenestetype nevner, er bare ikke beskrevet ennå; noe mer sies ikke om den. Andelen av netto driftsutgifter på funksjoner "
+                      "med en tjenestetype er en telling i kroner, ikke en poengsum."),
     COMMENTS_ARE: ("En kommentar er et direktorats egen lesning av en paragraf, med direktoratets egne ord, fra et rundskriv «med kommentarer». "
                    "Den er knyttet til paragrafen med Lovdata-lenken direktoratet selv oppgir. Den er ikke loven og ikke dette prosjektets lesning. "
                    "En paragraf uten kommentar her kan likevel være kommentert andre steder: i en veileder, et brev eller et annet direktorats rundskriv."),
@@ -1299,6 +1352,8 @@ ROUTES: tuple[Route, ...] = (
           service_types, (), SERVICE_TYPE_TABLES),
     Route("/v1/service-types/{id}", "One service type with the sections it is read from", service_type, (), SERVICE_TYPE_TABLES),
     Route("/v1/sections/{id}/service-types", "The service types the project reads from a section", section_service_types, (), SERVICE_TYPE_TABLES),
+    Route("/v1/kostra-functions", "What the kommuner in the whole country spent on each KOSTRA function in the latest year, as SSB sums it, with the draft "
+          "service types that name each function; SSB's groups apart (issue #191)", kostra_functions, (), ("kostra_function", "service_type")),
     Route("/v1/explore", "The slice the full-screen Explore view draws: draft service types, their sections and laws, the regulations issued under "
           "those sections, the references between those laws, and the latest changes (issue #185)", explore, (), EXPLORE_TABLES),
     Route("/v1/catalogue-services", "The services public bodies have registered in Felles datakatalog; nearly none state a legal basis", catalogue_services,
