@@ -164,6 +164,59 @@ One line per table, route or export, so that pull requests that add one touch di
 - For issue #18 the step `servicecosts` also writes `service_area_forecast_kommune`: SSB's projection of a line's age group per kommune (alternatives MMMM, LLML, HHMH), and the line's net expenditure carried forward at an unchanged amount per resident in the group; that amount is this project's arithmetic (`link_class` `derived`), not SSB's and not a forecast of a budget, and is never called a saving.
 - Issue #225: a service area rests on one list of sections, `sections`, in every answer about service areas (`/v1/service-areas`, `/v1/service-areas/{id}`, `/v1/sections/{id}/service-areas`) and in `data/service_areas.json`: the section its link stands on and every section of the build a service type in the area is read from (`service_type_basis`), each once with `roles` (the service types' roles), `service_type_ids`, `area_link` and `outside_service_types`. `/v1/sections/{id}/service-areas` finds an area through either, so the lab shows the area's users and cost on the sections the kommune page lists. `service_area_link` has the column `outside_service_types`, from the column of that name in `service_areas.csv`; a hard check in the step `services` holds that a link of an area with service types stands on a section they are read from, or says why not, and that no reason stands where none is needed. `ogl_ontology.services.check_area_sections` refuses the same in the curated files. Every row stays `curated` and `unreviewed`.
 - The step `changedsections` reads no new input and writes `changed_section` (issue #120): the sections of a law whose note names the act the law's header says changed it last, with counts of the forms, draft service types and duty candidates that rest on each; it is the pack of one day and not a comparison of two, so a section repealed whole can be missing and no law is called unchanged. When the build has service types, the API also answers `/v1/explore` and `export` writes the same answer to `data/explore.json` with the build id (issue #185): the slice the portal's full-screen Explore view draws, read by one function, `api.explore_graph`. It holds `nodes` (the service types, with `unreviewed` from their review status; the sections they are read from, with the first 700 characters of the text, `text_cut` when there is more, and the counts of `section_indicator`; the laws and regulations, with the counts of `document_indicator` and the rows of `document_change`), `edges` (`GRUNNLAG` service type to section, the project's unreviewed draft; `DEL_AV` section to its document; `HJEMLER` regulation to a section or a law, only where the regulation's header names it, evidence `metadata basedOn`; `HENVISER_TIL` from one law in the slice to another, with `n` the number of links; `ENDRER` from an act in the slice to the document it last changed) and `news` (the 40 rows of `document_change` whose day the change applies from is latest, in the order of `/v1/changes`). Nothing in it is scored or ranked; a count missing from the build is left out, never made 0. No new table and no new input. A section node's `name` is its head and title as a reader names it (`api.section_label`): a section whose number is Lovdata's own name for a chapter or an appendix of a document with no articles (`kapII`, `kap3`, `vedlegg3`) is named by its own label, "Kapittel II" or "Vedlegg 3", and never with "§" before the name; where its title does not carry the part's number (Lovdata's `kapR` for "Råd og utvalg"), the title alone, so no chapter is made up (issue #224). "§" stands only before a section number (digits, a letter after them, sub-numbers, a run such as "14–91"); a name Lovdata ends in an article (`oas-a1`, `lk-p1-aIII`) is "Art. 1", "Art. III", a rule `regel1` is "Regel 1", and any other name, made from the title (`Kjøleutstyr`, `Barn-og-barndom`), gives the title alone, or "Del av dokumentet" without one (issue #241). The field lists are the table descriptions in `steps/`; the routes are `ROUTES` in `api.py`. Decision: ADR 0002. Nothing it writes is committed.
+- Privacy, issue #258: two hard checks no step or file has to ask for. `Build.write` checks every table, and `export` reads every file of the finished folder, the site's own files and the feeds too; a finding stops the build or the export. They hold the three rules in [Fields that could be about a person](#fields-that-could-be-about-a-person), and the build's manifest has one check per table whose name begins with `privacy:`. No table, route or file changed. `ogl_publish/privacy.py` has the rules and `tests/test_privacy.py` holds this document and the code to the same lists.
+
+### Fields that could be about a person
+
+What a build and an exported file may hold about people, readers and protected traits (issue #258, failure mode F-17). It adds to rule 7 above and does not loosen it.
+
+1. **No field is about a person.** A field whose name says a name, a birth date, a national id, a postal or e-mail address, a telephone number, a device, a sender or a free text (the words are `PERSON` and `WORDS` in `privacy.py`) stands only where this table names it. A new one is a change to this table, with what it names. A number with the check digits of a Norwegian national id stops the publication wherever it stands.
+
+| Table or file | Field | What it names |
+|---|---|---|
+| `table catalogue_service` | `authority_name` | the public body that owns the form or is responsible for the service |
+| `data/catalogue_services.json` | `authority_name` | the public body that owns the form or is responsible for the service |
+| `table form` | `owner_name` | the public body that owns the form or is responsible for the service |
+| `data/forms.json` | `owner_name` | the public body that owns the form or is responsible for the service |
+| `data/form_links.json` | `owner_name` | the public body that owns the form or is responsible for the service |
+| `table form` | `web_address` | the web address of the form |
+| `data/forms.json` | `web_address` | the web address of the form |
+| `table service_area_cost_kommune` | `region_name` | a kommune, by SSB's name for it |
+| `data/service_areas.json` | `region_name` | a kommune, by SSB's name for it |
+| `table rundskriv_comment` | `comment` | a directorate's own comment to a section, from its published rundskriv |
+| `data/doc/*.json` | `comment` | a directorate's own comment to a section, from its published rundskriv |
+| `data/build.json` | `section_comments` | the caveats and the class of statement for a directorate's comments |
+| `data/explore.json` | `name` | a law, a regulation or a service type |
+| `feed/changes.xml` | `author` | the project itself, as the feed's author |
+| `feed/changes.xml` | `name` | the project itself, as the feed's author |
+| `feed/changes-with-forms.xml` | `author` | the project itself, as the feed's author |
+| `feed/changes-with-forms.xml` | `name` | the project itself, as the feed's author |
+
+An e-mail address stands only in these places, where it is part of an official text:
+
+| Table or file | What the text is |
+|---|---|
+| `table section` | the text of a law or a regulation, as Lovdata publishes it |
+| `table reference` | the text of a law or a regulation, as Lovdata publishes it |
+| `table section_change` | the text of a law or a regulation, as Lovdata publishes it |
+| `data/doc/*.json` | the text of a law or a regulation, as Lovdata publishes it, and a directorate's comments to it |
+| `data/explore.json` | the text of a law or a regulation, as Lovdata publishes it |
+| `table duty_candidate` | the text of a law or a regulation, as Lovdata publishes it |
+| `data/duties.json` | the text of a law or a regulation, as Lovdata publishes it |
+| `table rundskriv_comment` | a directorate's published comments to a law |
+| `table form` | the purpose of a form, as Oppgaveregisteret writes it |
+| `data/forms.json` | the purpose of a form, as Oppgaveregisteret writes it |
+
+2. **No small count of readers.** The smallest count from telemetry or from readers' reports that is published is 10. A smaller one, zero too, is written `under 10`. The size is a proposal for the owner to confirm (issue #258 names none) and stands in one place, `SMALLEST_CELL`. When one cell of a split is hidden, the total is not given, since the hidden cell could be worked out from it; two splits of the same count are not published side by side for the same reason. A table, input, file or field with what readers did or wrote says so in its name with one of the words in `READERS` (`telemetry`, `usage`, `feedback`, `readers`, `views`, `visits`, `sessions` and their Norwegian forms), also when the count itself is called something else, and holds counts and codes, never a reader's own words. No such table exists today, and collecting telemetry needs the owner's decision first.
+3. **No protected trait is a feature of any model the portal uses.** Nationality, ethnicity, health and religion, and also citizenship, country of birth, disability, sexual orientation, political view and trade union membership, are never a field of a table or an exported file, and there is no list of exceptions. A model or a method whose output is published lists what it reads under `features`, and the check reads that list. The portal uses no model today.
+
+**Counts over groups.** Sex is a field about a person under point 1, so an official statistic split by sex can be published when the table above names its field; the row says whose statistic it is. The traits in point 3 have no such way in: a statistic split by one of them, official or not, needs the owner's decision and a change to this section.
+
+**Maps keyed by data.** In a map whose keys are values of the data and not names of fields (`by_rundskriv` in the build's notes is keyed by a directorate's own slugs), the keys are not judged as names. Such maps are listed in `KEYED_BY_DATA`; a new one is added there.
+
+**Every file is read as text.** A file that is not UTF-8 text, for example a picture put in `site/portal`, stops the export until the check has been taught what to do with it.
+
+The checks read names of fields, not meaning. A person's name in a field called something else, and in a list written without field names (`data/documents.json`), is not found by them: a new source is still read by a person before it is used.
 
 ## 2. Identifiers
 

@@ -40,7 +40,7 @@ from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
-from . import api
+from . import api, privacy
 from .store import manifest_of, open_readonly
 
 MAX_FILE_BYTES = 20 * 1024 * 1024
@@ -416,6 +416,9 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
                 shutil.copy2(path, out / path.name)
         (out / "index.html").write_text(page(site), "utf-8")  # joined from site/src when the parts are there (issue #179)
     db.close()
+    found = privacy.folder_faults(out)  # every file of the folder, the site's own too (issue #258)
+    if found:
+        raise ExportError(f"{len(found)} privacy fault(s) in the folder, which is not to be published: " + "; ".join(found[:20]))
     return {"build": manifest["build_id"], "folder": str(out), "files": writer.files, "bytes": writer.bytes, "documents": len(documents),
             "sections": len(catalogue), "feeds": feeds, "words": len(postings), "words_too_common": len(too_common), "word_files": sum(1 for v in word_files.values() if v),
             "largest_document_file": {"document": largest[0], "bytes": largest[1]}}
