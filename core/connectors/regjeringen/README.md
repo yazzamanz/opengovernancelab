@@ -89,6 +89,30 @@ It links nothing. The join to Stortinget's requests is in [`ogl_ontology.stortin
 
 Licence: regjeringen.no states terms of use for pictures and video only. A white paper is a document from a public authority, which åndsverkloven § 14 leaves without copyright; that is our reading of the law, not a statement from the source, so the manifest has `licence.verified` false. Attribution: "Kilde: regjeringen.no".
 
+## The weekly read: which consultations state what came of them (issue #121)
+
+```bash
+python -m regjeringen consultation-results --state previous/consultation_results.jsonl --out out --since-year 2022
+```
+
+This is the small, repeated read behind "from consultation to vote". It finds the consultations whose page names the proposition, law or regulation that came of them, without reading every page every week.
+
+**How it chooses.** It fetches the index (one request) and reads the page of a consultation only when the index marks it `Ferdigbehandlet` and it was sent in `--since-year` or later. In the 277 consultations sent in 2025, all read on 19 December 2026, every one of the 80 pages that stated a result had that status, and none of the 157 marked `Under behandling` stated one. That is one year's pages, not a rule of the site: a ministry that states a result and leaves the status alone is not found.
+
+- A page that states a result is not read again.
+- A page that states none is read again after `--reread-days` (180), until five years have gone since the consultation was sent. The section is filled in by hand, and often later.
+- At most `--budget` pages in one run (150), newest first, then those read longest ago. The manifest says how many are left.
+
+**What is asked for.** The index file and the consultation's own page (`…/id3048094/`). Never a list of responses, never an address with a parameter; `pages.allowed_page` refuses them before they are sent. regjeringen.no's robots.txt, read on 20 December 2026, disallows neither shape. One request at a time, three seconds apart, with the same back-off and the same stop at a challenge page as the other readers.
+
+**What is kept.** `consultation_results.jsonl`: per page read, the title, the ministry, the links under "Høringsresultat", the day it was read and how many times. `--state` is that file from the run before. No fetched page is kept after the run, and since no list of responses is fetched, no name of anyone who answered is fetched either. The bodies invited to answer stand on the page; they are not read into the record.
+
+**Where it runs.** The workflow `.github/workflows/consultation-links.yml` runs it on Sundays, then `core/ontology/lab/run_consultation_links.py` on its file, and keeps both files on the release `consultation-links` of the repository (data, not a version of the code). Nothing is committed. The first fill is about 760 pages; started by hand with `budget` 800 it takes about 40 minutes. After that a week is the index and a handful of pages. A run that stops at a challenge page keeps what it read and fails, so it is seen. GitHub turns off a scheduled workflow after 60 days without activity in the repository.
+
+On 20 December 2026, a run with `--budget 30`: 758 finished consultations sent since 2022, the 30 newest read in 31 requests, 25 state a result, 31 links: 17 to a regulation, 7 to a proposition, 4 to another page on regjeringen.no, and 3 to files.
+
+**A page without a stated result says nothing about what became of the consultation.**
+
 ## What a proposition says about consultations (issue #76)
 
 ```bash

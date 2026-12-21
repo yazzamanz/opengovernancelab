@@ -36,6 +36,7 @@ import argparse
 import hashlib
 import json
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.request
@@ -376,6 +377,116 @@ def run_pages(out: Path, index: Path, cache: Path, year: int | None = None, limi
     return manifest
 
 
+RESULTS_FILE = "consultation_results.jsonl"
+FINISHED = "Ferdigbehandlet"
+RESULTS_NOTES = (
+    "A page is read only when the index says the consultation is finished ('Ferdigbehandlet'). In the 277 consultations sent in 2025, read whole on "
+    "19 December 2026, every page that stated a result had that status and no page with another status stated one. That is one year's pages, "
+    "not a rule of the site: a ministry that states a result without changing the status is not found.",
+    "Only the consultation's own page is asked for. The list of responses is not asked for, so no name of a sender is fetched.",
+    "A page that states no result says nothing about what became of the consultation. It is read again after a while, because the section is filled in by hand.",
+    "No fetched page is kept. The record holds the title, the ministry, the links under 'Høringsresultat', and the day the page was read.",
+)
+
+
+def _days_between(earlier: str, later: str) -> int:
+    return (datetime.strptime(later[:10], "%Y-%m-%d") - datetime.strptime(earlier[:10], "%Y-%m-%d")).days
+
+
+def due_for_reading(listed: list[dict], known: dict[str, dict], today: str, since_year: int, reread_days: int, stop_after_days: int) -> list[dict]:
+    """The finished consultations whose page should be read now: those never read first, newest first, then those read longest ago.
+
+    A page that stated a result is not read again. One that stated none is read again when ``reread_days`` have gone
+    since it was read, until ``stop_after_days`` have gone since the consultation was sent.
+    """
+    never, again = [], []
+    for row in listed:
+        if row["status_as_written"] != FINISHED or not row["sent"] or (row["year_sent"] or 0) < since_year:
+            continue
+        seen = known.get(row["id"])
+        if seen is None:
+            never.append(row)
+        elif (not seen["result_links"] and _days_between(seen["read_on"], today) >= reread_days
+              and _days_between(row["sent"], today) <= stop_after_days):
+            again.append(row)
+    never.sort(key=lambda r: (r["sent"], r["page_id"]), reverse=True)
+    again.sort(key=lambda r: (known[r["id"]]["read_on"], r["page_id"]))
+    return never + again
+
+
+def run_results(out: Path, state: Path, since_year: int, budget: int = 150, reread_days: int = 180, stop_after_days: int = 5 * 365,
+                get: report.Get = report.http_get, fetcher: PageFetcher | None = None, cache: Path | None = None, retrieved_at: str | None = None) -> dict:
+    """The weekly read: the index in one request, then the pages of finished consultations that are due, at most ``budget`` of them.
+
+    ``state`` is ``consultation_results.jsonl`` from the run before; it is read when it exists and the new file is
+    written to ``out``. A run that stops at a challenge page or meets a layout it does not know says ``ok: false``,
+    and still writes what it read, so the caller can decide to keep the file from before.
+    """
+    retrieved_at = retrieved_at or datetime.now(timezone.utc).strftime(STAMP_FORMAT)
+    today = retrieved_at[:10]
+    index = run_consultations(out, get=get, retrieved_at=retrieved_at)
+    with (out / "consultations.jsonl").open(encoding="utf-8") as handle:
+        listed = [json.loads(line) for line in handle if line.strip()]
+    known: dict[str, dict] = {}
+    if state.exists():
+        with state.open(encoding="utf-8") as handle:
+            known = {r["id"]: r for r in (json.loads(line) for line in handle if line.strip())}
+    before = len(known)
+    due = due_for_reading(listed, known, today, since_year, reread_days, stop_after_days)
+    chosen = due[:budget]
+    with tempfile.TemporaryDirectory() as scratch:  # fetched pages are not kept after the run
+        fetcher = fetcher or PageFetcher(cache or Path(scratch))
+        unknown, gone, new_results = [], [], []
+        stopped = None
+        for row in chosen:
+            try:
+                markup = fetcher.get(pages.allowed_page(row["url"]))
+            except pages.Challenge as error:
+                stopped = str(error)
+                break
+            if markup is None:
+                gone.append(row["id"])
+                continue
+            read = pages.read_page(markup)
+            if read is None:
+                unknown.append(row["id"])
+                continue
+            if read["result_links"] and not (known.get(row["id"]) or {}).get("result_links"):
+                new_results.append(row["id"])
+            known[row["id"]] = {
+                "type": "consultation_page", "id": row["id"], "page_id": row["page_id"], "url": row["url"], "title": read["title"] or row["title"],
+                "ministry_on_the_page": read["ministry_on_the_page"], "sent": row["sent"], "deadline": row["deadline"],
+                "status_in_the_index": row["status_as_written"], "sections": read["sections"], "result_links": read["result_links"],
+                "read_on": today, "times_read": (known.get(row["id"]) or {}).get("times_read", 0) + 1,
+                "provenance": {"source": "regjeringen", "source_url": row["url"], "licence": LICENCE["claimed"],
+                               "attribution": LICENCE["attribution"], "retrieved_at": retrieved_at}}
+    failures = list(index["failures"])
+    if stopped:
+        failures.append("stopped_at_a_challenge_page")
+    if unknown:
+        failures.append("page_layout_not_known")
+    records = sorted(known.values(), key=lambda r: int(r["page_id"]))
+    body = "".join(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n" for r in records).encode()
+    (out / RESULTS_FILE).write_bytes(body)
+    manifest = {
+        "connector": "regjeringen", "connector_version": __version__, "retrieved_at": retrieved_at,
+        "index": {"consultations": len(listed), "finished_since": sum(1 for r in listed if r["status_as_written"] == FINISHED and (r["year_sent"] or 0) >= since_year)},
+        "rule": {"since_year": since_year, "budget": budget, "reread_days": reread_days, "stop_after_days": stop_after_days, "status_read": FINISHED},
+        "pages_known_before": before, "pages_known": len(records), "pages_due": len(due), "pages_chosen": len(chosen),
+        "pages_left_for_a_later_run": len(due) - len(chosen), "pages_gone": gone, "pages_with_a_layout_not_known": unknown, "stopped": stopped,
+        "requests": len(fetcher.requested) + 1, "back_offs_on_429": fetcher.back_offs, "pause_seconds": fetcher.pause,
+        "addresses_requested": [consultations.URL, *fetcher.requested],
+        "address_rule": "The index file, and the page of a consultation. No list of responses and no address with a parameter.",
+        "with_result_links": sum(bool(r["result_links"]) for r in records), "result_links": sum(len(r["result_links"]) for r in records),
+        "consultations_with_a_result_first_seen_in_this_run": new_results,
+        "notes": RESULTS_NOTES, "licence": LICENCE,
+        "outputs": {RESULTS_FILE: {"sha256": hashlib.sha256(body).hexdigest(), "bytes": len(body)}},
+        "failures": failures, "ok": not failures,
+    }
+    (out / "consultation_results.manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2, sort_keys=True) + "\n")
+    return manifest
+
+
 def run_propositions(out: Path, case_files: list[Path], cache: Path, case_ids: list[str] | None = None,
                      proposition_ids: list[str] | None = None, limit: int | None = None,
                      fetcher: PageFetcher | None = None, retrieved_at: str | None = None) -> dict:
@@ -488,12 +599,23 @@ def main(argv: list[str] | None = None) -> int:
     four.add_argument("--out", type=Path, required=True)
     four.add_argument("--limit", type=int)
     four.add_argument("--retrieved-at")
+    five = commands.add_parser("consultation-results", help="the weekly read: which finished consultations state a result, and what")
+    five.add_argument("--state", type=Path, required=True, help="consultation_results.jsonl from the run before; need not exist")
+    five.add_argument("--out", type=Path, required=True)
+    five.add_argument("--since-year", type=int, required=True, help="only consultations sent in this year or later")
+    five.add_argument("--budget", type=int, default=150, help="at most this many pages in one run (150)")
+    five.add_argument("--reread-days", type=int, default=180, help="a page that stated no result is read again after this many days (180)")
+    five.add_argument("--retrieved-at")
     args = parser.parse_args(argv)
     try:
         if args.command == "proposition-statements":
             if not args.cases and not args.proposition_id:
                 parser.error("give --cases or --proposition-id")
             manifest = run_propositions(args.out, args.cases, args.cache, args.case_id, args.proposition_id, args.limit, retrieved_at=args.retrieved_at)
+        elif args.command == "consultation-results":
+            if args.budget < 0 or args.reread_days < 1:
+                parser.error("--budget must be 0 or more and --reread-days 1 or more")
+            manifest = run_results(args.out, args.state, args.since_year, args.budget, args.reread_days, retrieved_at=args.retrieved_at)
         elif args.command == "consultation-pages":
             manifest = run_pages(args.out, args.index, args.cache, args.year, args.limit, args.page_id, retrieved_at=args.retrieved_at)
         elif args.command == "consultations":
