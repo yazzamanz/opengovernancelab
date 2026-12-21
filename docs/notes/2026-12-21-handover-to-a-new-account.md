@@ -37,7 +37,7 @@ A Claude session's memory, its transcript and its scratch folders belong to the 
 
 ## 3. Rules the product keeps
 
-They are in `AGENTS.md`, section 4, and hold for the builder as for anyone: real data only; no new source without the owner; no private person named; nothing scored, ranked, proposed or summarised by a model; nothing claimed that is not so; `licence_verified` honest; generated data not committed. In addition, from the work so far:
+They are in `AGENTS.md`, section 4, and hold for the builder as for anyone: real data only; no new source without the owner; no private person named; a model may propose and summarise only when the page and the data mark it as AI, and never decides (changed by the owner on 21 Dec 2026, after this note was written); nothing claimed that is not so; `licence_verified` honest; generated data not committed. In addition, from the work so far:
 
 - No automated request to lovdata.no pages; only Lovdata's open packs. regjeringen.no only where robots.txt allows, three seconds apart, cached, only the address shapes the connector has. No response texts and no lists of responses from consultations.
 - A document or section that is not in the data is never called repealed. A lower figure is never called a saving. Figures belong to the service area, never the section. Duty rows are candidates. Counts in the screening list are counts: no score, ranking or "proposal".
