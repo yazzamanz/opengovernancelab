@@ -328,7 +328,8 @@
     "lab"
    ],
    "existing_tests": [
-    "core/ontology/lab/run_duty_pattern_test.py"
+    "core/ontology/lab/run_duty_pattern_test.py",
+    "tests/test_duties.py::test_bodies_services_passives_and_the_present_tense_are_read"
    ],
    "new_work": "run_failure_batteries.py duty-misses (this PR); issue to widen the reader or the definition",
    "issues": [
@@ -582,9 +583,10 @@
     "manual"
    ],
    "existing_tests": [
-    "tests/test_feedback_function.py"
+    "tests/test_feedback_function.py",
+    "tests/test_privacy.py"
    ],
-   "new_work": "issue: minimum cell size and a person-field check in the export contract, before any telemetry",
+   "new_work": "done in #258: hard checks over every table and exported file; a new source is still read by a person",
    "issues": [
     258
    ]
