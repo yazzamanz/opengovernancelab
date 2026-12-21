@@ -10,6 +10,7 @@ Path, type, status, date, and related issues and pull requests. The convention i
 | [docs/design/service-law-ontology-mapping.md](design/service-law-ontology-mapping.md) | design | draft | 2026-12-18 | issues #3, #4, #6, #8, #9, #19, #23; PRs #21, #22, #26 |
 | [docs/design/2026-12-19-open-portal-api-forecast-simulation.md](design/2026-12-19-open-portal-api-forecast-simulation.md) | design | proposed | 2026-12-19 | issues #5, #14, #17, #18, #37, #94, #96, #100; PRs #95, #98, #105 |
 | [docs/design/2026-12-20-feedback-from-the-portal.md](design/2026-12-20-feedback-from-the-portal.md) | design | proposed | 2026-12-20 | issues #125, #131; PR #130 |
+| [docs/design/2026-12-21-democracy-2-0-the-development-loop.md](design/2026-12-21-democracy-2-0-the-development-loop.md) | design | proposed | 2026-12-21 | issues #121, #125, #147, #151, #152, #153, #157, #159, #160, #161, #162, #165, #185, #191; PR #192 |
 | [docs/research/2026-12-18-service-law-mapping-international.md](research/2026-12-18-service-law-mapping-international.md) | research | proposed | 2026-12-18 | issues #6, #8, #9, #23; PR #21 |
 | [docs/research/2026-12-19-linking-services-to-forskrifter.md](research/2026-12-19-linking-services-to-forskrifter.md) | research | proposed | 2026-12-19 | issues #8, #23; PR #38 |
 | [docs/research/2026-12-21-hjemmel-i-in-running-text.md](research/2026-12-21-hjemmel-i-in-running-text.md) | research | proposed | 2026-12-21 | issue #174 |

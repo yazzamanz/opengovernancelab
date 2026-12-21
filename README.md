@@ -2,6 +2,10 @@
 
 Open Governance Lab — an open-source, AI-driven, human-in-the-loop policy stack. It connects official data (stats & laws), runs transparent simulations, checks legal/equity constraints, and provides an open UI for proposals, evidence, and critique — closing the loop via Outcome Accounts and Decision Records. Deployable anywhere: inject laws and regulations, hook up your stats, and go governance.
 
+## Why: Democracy 2.0
+
+Democracy must keep pace to harness AI for the people's benefit. This repository is the open governance part of that idea: a continuous loop where laws, regulations and services are improved (propose, simulate, involve, decide, implement, measure), and where the next round starts with evidence, not opinion. Every step reads from and writes back to one open governance twin: the law graph, its consequences in Statistics Norway's figures, and the services tied to their legal basis. The owner's intent, and where the build stands in it, is in [`docs/design/2026-12-21-democracy-2-0-the-development-loop.md`](docs/design/2026-12-21-democracy-2-0-the-development-loop.md).
+
 ## The Agentic Core
 
 OpenGovernanceLab is built around an agentic core.
