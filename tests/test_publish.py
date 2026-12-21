@@ -11,6 +11,7 @@ import pytest
 
 from ogl_publish.api import FORMS_LICENCE, ROUTES, Api, openapi
 from ogl_publish.build import Build, BuildFailed, Input, publish
+from ogl_publish.portal import page as portal_page
 from ogl_publish.steps import changedsections, changes, duties, euacts, forms, lawcases, lawgraph, origin, screening, servicecosts, services
 from ogl_publish.store import load, open_readonly
 from ogl_publish.tables import Column, Table, TableError, write_table
@@ -697,7 +698,7 @@ def test_med_endring_before_a_list_makes_the_listed_acts_amending_acts():
 
 def test_the_page_reads_only_the_api_at_its_own_address():
     folder = Path(__file__).resolve().parents[1] / "site" / "portal"
-    page, reader = (folder / "index.html").read_text("utf-8"), (folder / "reader.js").read_text("utf-8")
+    page, reader = portal_page(folder), (folder / "reader.js").read_text("utf-8")
     assert 'const API = "/v1";' in reader and '<script src="reader.js"></script>' in page
     for text in (page, reader):
         assert "location.search" not in text and "innerHTML" not in text
@@ -712,7 +713,7 @@ def test_the_pages_script_is_one_that_a_browser_can_read(tmp_path: Path):
     node = shutil.which("node")
     if node is None:
         pytest.skip("node is not installed")
-    page = (Path(__file__).resolve().parents[1] / "site" / "portal" / "index.html").read_text("utf-8")
+    page = portal_page(Path(__file__).resolve().parents[1] / "site" / "portal")
     scripts = re.findall(r"<script(?![^>]*src)[^>]*>(.*?)</script>", page, re.DOTALL)
     assert len(scripts) == 1
     (tmp_path / "page.js").write_text(scripts[0], "utf-8")
@@ -890,7 +891,7 @@ def test_a_build_without_lovtidend_says_nothing_of_where_acts_came_from(tmp_path
 
 def test_the_page_does_not_say_that_a_section_gives_what_the_project_only_read_out_of_it():
     """QA on PR 145: "paragrafene som gir rettigheten og plikten" states the project's reading as what the law does."""
-    page = (Path(__file__).resolve().parents[1] / "site" / "portal" / "index.html").read_text("utf-8")
+    page = portal_page(Path(__file__).resolve().parents[1] / "site" / "portal")
     assert "som gir rettigheten" not in page and "lest ut av" in page
 
 
@@ -1160,7 +1161,7 @@ def test_a_kommune_with_no_users_is_a_count_of_zero_and_not_a_missing_count(tmp_
 
 def test_the_footer_says_of_each_source_what_is_the_case_for_its_licence():
     """SSB states its licence itself; what is missing there is this project's check. The footer must not say the publisher has not confirmed it."""
-    page = (Path(__file__).resolve().parents[1] / "site" / "portal" / "index.html").read_text("utf-8")
+    page = portal_page(Path(__file__).resolve().parents[1] / "site" / "portal")
     assert '" (ikke bekreftet av utgiveren)."' not in page and "licenceNote(p.licence)" in page
     from ogl_publish import __main__ as command
     source = Path(command.__file__).read_text("utf-8")

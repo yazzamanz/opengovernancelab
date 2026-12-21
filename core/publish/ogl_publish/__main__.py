@@ -125,6 +125,11 @@ def _serve(args: argparse.Namespace) -> int:
         path = environ.get("PATH_INFO", "/")
         if site is None or path.startswith("/v1"):
             return api(environ, start_response)
+        if path in ("/", "/index.html"):  # the page joined from its parts on each request, so an edit shows at once
+            from .portal import page
+
+            start_response("200 OK", [("Content-Type", kinds[".html"]), ("Cache-Control", "no-cache")])
+            return [page(site).encode("utf-8")]
         target = (site / (path.lstrip("/") or "index.html")).resolve()
         if site not in target.parents or not target.is_file() or target.suffix not in kinds:
             start_response("404 Not Found", [("Content-Type", "text/plain; charset=utf-8")])
@@ -136,6 +141,17 @@ def _serve(args: argparse.Namespace) -> int:
     with make_server(args.host, args.port, app) as server:  # for a person at a desk; production runs the same app under a WSGI server
         print(f"build {app.manifest['build_id']} on http://{args.host}:{args.port}/v1/openapi.json", file=sys.stderr)
         server.serve_forever()
+    return 0
+
+
+def _page(args: argparse.Namespace) -> int:
+    from .portal import page
+
+    text = page(args.site)
+    if args.out:
+        args.out.write_text(text, "utf-8")
+    else:
+        sys.stdout.write(text)
     return 0
 
 
@@ -169,6 +185,10 @@ def main(argv: list[str] | None = None) -> int:
     exporter.add_argument("--site", type=Path, help="the portal's files to put at the top of the folder, for example site/portal")
     exporter.add_argument("--site-url", help="the address the folder is served at; with it the feeds of last changes are written")
     exporter.set_defaults(run=_export)
+    joiner = commands.add_parser("page", help="write the portal page joined from its parts in site/portal/src (issue #179)")
+    joiner.add_argument("--site", type=Path, default=Path("site/portal"), help="the portal's folder, with its parts in src/")
+    joiner.add_argument("--out", type=Path, help="the file to write; without it the page goes to standard output")
+    joiner.set_defaults(run=_page)
     serve = commands.add_parser("serve", help="answer from a database file on this machine")
     serve.add_argument("database", type=Path)
     serve.add_argument("--site", type=Path, help="a folder of the portal's files to serve beside the API, for example site/portal")

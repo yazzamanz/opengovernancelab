@@ -1,0 +1,272 @@
+// ---- services of kommuner and their legal basis (issue #23): the project's own draft, not validated; and the catalogue's services ----
+const ROLE = { right: "rettigheten", duty: "plikten", responsibility: "hvem som har ansvaret", procedure: "saksbehandlingen", may: "noe kommunen kan gjøre", purpose: "formålet" };
+const PROVIDER = { kommune: "kommunen", fylkeskommune: "fylkeskommunen", "kommune og fylkeskommune": "kommunen og fylkeskommunen" };
+const typeBasisItem = b => el("li", {}, b.in_build ? link("section/" + enc(b.section_id), docName(b.document_title, b.document_short_title) + " " + sectionName(b.section_number)) : b.ref,
+  el("span", { class: "tag", style: "margin-left:8px" }, "lest som " + (ROLE[b.role] || b.role)),
+  b.in_build ? null : el("div", { class: "soft" }, "Paragrafen er ikke funnet under dette nummeret i dataene. Det betyr ikke at den er opphevet."));
+function serviceTypeItem(t, section) {  // one service type in a list; on a section's page, the role the project gives that section
+  const here = section ? t.legal_basis.filter(b => b.section_id === section) : [];
+  return el("li", {}, link("service-type/" + enc(t.id), t.label), el("span", { class: "tag", style: "margin-left:8px" }, "ytes av " + (PROVIDER[t.level] || t.level)),
+    here.length ? el("span", { class: "tag" }, "paragrafen er lest som " + here.map(b => ROLE[b.role] || b.role).join(" og ")) : null,
+    t.recipients ? el("div", { class: "soft" }, "For: " + t.recipients) : null);
+}
+async function serviceTypesView() {
+  const body = await api("/service-types");
+  visit("Kommunenes tjenester");
+  const levels = ["kommune", "kommune og fylkeskommune", "fylkeskommune"];
+  show(trailBar(), el("p", {}, el("span", { class: "tag draft" }, "Første utkast"), notReviewed()),
+    el("p", { class: "overline" }, "Tjenester og lovhjemler"), el("h1", { class: "small" }, "Tjenester kommunene yter, og paragrafene de er lest ut av"),
+    el("p", { class: "lead" }, number(body.data.length) + " tjenestetyper, hver med paragrafene den er lest ut av og rollen prosjektet har lest hver paragraf som. Listen er skrevet av en KI-økt ut fra lovteksten. Ingen som kjenner fagfeltet, har validert den, og den er ikke fullstendig."),
+    el("p", {}, link("catalogue", "Se også tjenestene offentlige organer selv har registrert i Felles datakatalog")),
+    caveats(body),
+    levels.filter(l => body.data.some(t => t.level === l)).map(l => el("section", { class: "group" },
+      el("h2", { class: "small" }, "Ytes av " + PROVIDER[l] + " (" + number(body.data.filter(t => t.level === l).length) + ")"),
+      el("ul", { class: "list" }, body.data.filter(t => t.level === l).sort((x, y) => x.label.localeCompare(y.label, "nb")).map(t => serviceTypeItem(t))))));
+  foot(body);
+}
+async function serviceTypeView(id) {
+  const body = await api("/service-types/" + enc(id));
+  const t = body.data;
+  // What the service is and the rules for it, in the law's own words: the text of each section the service is read from, and
+  // the regulations issued with that section as legal basis. Nothing is rewritten or summed up here.
+  const read = await Promise.all(t.legal_basis.filter(b => b.in_build).map(async b => {
+    const [section, incoming] = await Promise.all([api("/sections/" + enc(b.section_id)).catch(() => null), all("/sections/" + enc(b.section_id) + "/referred-by").catch(() => null)]);
+    // A regulation's header names its legal basis ("metadata basedOn"). The words "hjemmel i" in running text are read as a
+    // basis too, and can be a mention of the section and not the regulation's own basis; those are shown apart.
+    const under = incoming ? incoming.data.filter(r => r.type === "HJEMLER") : [];
+    const documents = [...new Map(under.filter(issuedUnder).map(r => [r.from_document_id, r])).values()];
+    const mentions = under.filter(basisInText);
+    return { basis: b, section: section && section.data, documents, mentions, refers: incoming ? incoming.data.filter(r => r.type === "HENVISER_TIL").length : 0 };
+  }));
+  visit(short(t.label, 30));
+  show(trailBar(), el("p", {}, el("span", { class: "tag draft" }, "Første utkast"), notReviewed(), el("span", { class: "tag" }, "ytes av " + (PROVIDER[t.level] || t.level))),
+    el("p", { class: "overline" }, "Tjenester og lovhjemler"), el("h1", { class: "small" }, t.label),
+    t.recipients ? el("p", {}, "For: " + t.recipients) : null,
+    reviewIt(),
+    el("p", {}, link("service-types", "Alle tjenestetypene"), t.service_area_id ? [" · ", link("service-area/" + enc(t.service_area_id), "Brukere og kostnad for tjenesteområdet")] : null),
+    el("section", { class: "group" }, el("h2", { class: "small" }, "Paragrafene tjenesten er lest ut av (" + number(t.legal_basis.length) + ")"),
+      el("p", { class: "soft" }, "Rollen ved hver paragraf er prosjektets lesning, ikke en opplysning fra loven eller fra en myndighet."),
+      el("ul", { class: "list" }, t.legal_basis.map(typeBasisItem))),
+    read.length ? el("section", { class: "group" }, el("h2", { class: "small" }, "Lovteksten i paragrafene tjenesten er lest ut av"),
+      el("p", { class: "soft" }, "Teksten slik den står i Lovdatas åpne filer, og forskriftene som i hodet sitt oppgir paragrafen som hjemmel. Dette er paragrafene prosjektet har lest tjenesten ut av. Krav til tjenesten kan også stå i andre paragrafer og i forskrifter som ikke vises her. Prosjektet har ikke skrevet om eller oppsummert noe."),
+      read.map(r => { const name = docName(r.basis.document_title, r.basis.document_short_title) + " " + sectionName(r.basis.section_number);
+        return el("div", { class: "lawquote" }, el("h3", {}, link("section/" + enc(r.basis.section_id), name), r.section && r.section.title && !r.section.title.startsWith("§") ? " " + r.section.title : "", " ",
+            el("span", { class: "tag" }, "lest som " + (ROLE[r.basis.role] || r.basis.role))),
+          r.section && r.section.text ? el("div", { class: "text" }, r.section.text) : el("p", { class: "soft" }, "Teksten til paragrafen er ikke i datagrunnlaget."),
+          r.documents.length ? [el("p", {}, el("strong", {}, "Forskrifter som oppgir paragrafen som hjemmel (" + number(r.documents.length) + "):")),
+            el("ul", { class: "list" }, r.documents.slice(0, 12).map(d => el("li", {}, link("document/" + enc(d.from_document_id), docName(d.from_document_title, d.from_document_short_title))))),
+            r.documents.length > 12 ? el("p", { class: "soft" }, "Viser de 12 første. ", link("section/" + enc(r.basis.section_id), "Se alle på paragrafens side")) : null]
+            : el("p", { class: "soft" }, "Ingen forskrift i dataene oppgir denne paragrafen som hjemmel i hodet sitt."),
+          r.mentions.length ? [el("p", { class: "soft" }, "Bestemmelser der ordene «hjemmel i» står ved paragrafen i teksten (" + number(r.mentions.length) + "). Det kan være en omtale av paragrafen og ikke bestemmelsens egen hjemmel:"),
+            el("ul", { class: "list" }, r.mentions.slice(0, 12).map(m => el("li", {}, m.from_section_id ? link("section/" + enc(m.from_section_id), docName(m.from_document_title, m.from_document_short_title) + " " + sectionName(m.from_section_number))
+              : link("document/" + enc(m.from_document_id), docName(m.from_document_title, m.from_document_short_title)))))] : null,
+          el("p", { class: "soft" }, r.refers ? number(r.refers) + (r.refers === 1 ? " bestemmelse viser" : " bestemmelser viser") + " til paragrafen. " : "", link("section/" + enc(r.basis.section_id), "Se alt som henger sammen med " + sectionName(r.basis.section_number)), " · ", link("lab/" + enc(r.basis.section_id), "Prøv en endring i lovlaben"))); }),
+      el("p", { class: "soft" }, "Ikke med: resten av loven (", [...new Map(read.map(r => [r.basis.document_id, r.basis])).values()].flatMap((b, i) => [i ? ", " : "", link("document/" + enc(b.document_id), "se hele " + docName(b.document_title, b.document_short_title))]),
+        "), og rundskriv og veiledere, som ofte sier mest om hvordan kravene skal forstås. De er ikke lest inn ennå.")) : null,
+    t.rationale ? el("section", { class: "group" }, el("h2", { class: "small" }, "Prosjektets begrunnelse"),
+      el("p", { class: "soft" }, "Skrevet på engelsk av KI-økten som laget utkastet" + (t.drafted ? ", " + day(t.drafted) : "") + "."), el("p", { lang: "en" }, t.rationale),
+      t.open_point ? [el("h3", {}, "Det prosjektet selv er usikker på"), el("p", { lang: "en" }, t.open_point)] : null) : null,
+    t.kostra_functions.length ? el("p", { class: "soft" }, "KOSTRA-funksjon " + t.kostra_functions.join(", ") + " (prosjektets lesning av funksjonsnavnene, ikke kontrollert mot KOSTRA-veilederen).") : null,
+    caveats(body));
+  foot(body);
+}
+async function catalogueView() {
+  const rows = [];
+  let body = null;
+  for (let after = null, first = true; first || after; first = false) {
+    const part = await api("/catalogue-services", { limit: 200, after });
+    body = body || part; rows.push(...part.data); after = part.page.next_after;
+  }
+  visit("Felles datakatalog");
+  const list = el("ol", { class: "list" }), count = el("p", { class: "soft", role: "status" });
+  const bodies = [...new Set(rows.map(r => r.authority_name).filter(Boolean))].sort((x, y) => x.localeCompare(y, "nb"));
+  const search = el("input", { type: "search", id: "katalog-filter", "aria-label": "Søk i tjenestenavn", placeholder: "Søk i tjenestenavn" });
+  const choose = el("select", { id: "katalog-organ", "aria-label": "Velg organ" }, el("option", { value: "" }, "Alle organer (" + number(bodies.length) + ")"), bodies.map(b => el("option", { value: b }, b)));
+  const draw = () => {
+    const text = search.value.trim().toLowerCase(), organ = choose.value;
+    const found = rows.filter(r => (!organ || r.authority_name === organ) && (!text || r.title.toLowerCase().includes(text)));
+    count.replaceChildren(number(found.length) + " av " + number(rows.length) + " tjenester" + (found.length > 300 ? ". De første 300 vises; søk eller velg et organ for å snevre inn." : "."));
+    list.replaceChildren(...found.slice(0, 300).map(r => el("li", {}, r.catalogue_page ? el("a", { href: r.catalogue_page, rel: "noopener" }, r.title) : r.title,
+      el("div", { class: "soft" }, r.authority_name || "Organet er ikke oppgitt",
+        r.form_id ? [" · oppgir " + number(r.legal_bases_stated) + (r.legal_bases_stated === 1 ? " lovhjemmel" : " lovhjemler") + ": ", link("form/" + enc(r.form_id), "se skjemaet og hjemlene")] : " · oppgir ingen lovhjemmel"))));
+  };
+  search.addEventListener("input", draw); choose.addEventListener("change", draw);
+  draw();
+  show(trailBar(), el("p", { class: "overline" }, "Tjenester og lovhjemler"), el("h1", { class: "small" }, "Tjenester i Felles datakatalog"),
+    el("p", { class: "lead" }, number(body.page.services) + " tjenester fra " + number(body.page.bodies) + " offentlige organer, slik organene selv har registrert dem. " + number(body.page.stating_a_legal_basis) + " av dem oppgir en lovhjemmel."),
+    el("p", {}, "Navnet lenker til tjenestens side på data.norge.no. ", link("service-types", "Se også prosjektets utkast: tjenester kommunene yter, med lovhjemler")),
+    caveats(body), el("p", {}, search, " ", choose), count, list);
+  foot(body);
+}
+// ---- users and cost of a service area (issue #18): the link from a section is the project's own and not validated; the figures are SSB's ----
+// Amounts come in 1000 kroner, as SSB publishes them.
+const kroner = thousands => { const n = Number(thousands) * 1000; return n >= 1e9 ? (n / 1e9).toLocaleString("nb-NO", { maximumFractionDigits: 1 }) + " mrd. kr" : (n / 1e6).toLocaleString("nb-NO", { maximumFractionDigits: 1 }) + " mill. kr"; };
+const LEVEL = { kommune: "kommunen", fylkeskommune: "fylkeskommunen" };
+const BASIS = { age_in_law: "loven oppgir alderen", age_from_grade: "alderen følger av klassetrinn", not_age_limited: "loven setter ingen aldersgrense; gruppen er valgt for planlegging" };
+const groupWords = id => { const m = /^group:age:(\d+)(?:-(\d+)|(\+))?$/.exec(id || ""); return m ? (m[3] ? m[1] + " år og eldre" : m[2] ? m[1] + "–" + m[2] + " år" : m[1] + " år") : String(id || ""); };
+function costLine(l) {
+  return el("li", {}, el("strong", {}, l.label), el("span", { class: "tag", style: "margin-left:8px" }, "regnskap " + l.year),
+    el("div", {}, "Netto driftsutgifter " + kroner(l.net) + " (brutto " + kroner(l.gross) + ") i " + number(l.kommuner) + " kommuner."),
+    l.users ? el("div", {}, number(l.users) + " brukere (" + l.users_label + ", " + l.users_year + ") i " + number(l.kommuner_with_users) + " kommuner med tall: "
+      + number(l.net_kroner_per_user) + " kr netto per bruker.") : el("div", { class: "soft" }, "Prosjektet har ikke et brukertall fra SSB for denne linjen."),
+    l.residents ? el("div", {}, number(l.residents) + " innbyggere " + groupWords(l.group_id) + " (" + l.residents_year + "): " + number(l.net_kroner_per_resident) + " kr netto per innbygger i gruppen.") : null,
+    el("div", { class: "soft" }, "KOSTRA-funksjon " + l.functions.join(", ") + "."));
+}
+function serviceAreaBlock(a) {
+  return el("div", {}, el("p", {}, link("service-area/" + enc(a.id), a.label), el("span", { class: "tag", style: "margin-left:8px" }, "ytes av " + (LEVEL[a.level] || a.level))),
+    a.cost_lines.length ? el("ul", { class: "list" }, a.cost_lines.map(costLine))
+      : el("p", { class: "soft" }, a.level === "fylkeskommune" ? "Tjenesten ytes av fylkeskommunen. Bare kommunenes regnskap er lest, så det er ingen tall her." : "Prosjektet har ingen tall for dette tjenesteområdet."));
+}
+const serviceLink = l => el("li", {}, link("section/" + enc(l.section_id), docName(l.document_title, l.document_short_title) + " " + sectionName(l.section_number)), notReviewed(),
+  el("div", { class: "soft" }, "Aldersgruppe " + groupWords(l.group_id) + " (" + (BASIS[l.basis] || l.basis) + ")." + (l.evidence ? " Prosjektets begrunnelse: " + l.evidence : "")));
+async function serviceAreasView() {
+  const body = await api("/service-areas");
+  visit("Brukere og kostnad");
+  show(trailBar(), el("p", {}, el("span", { class: "tag draft" }, "Første utkast"), notReviewed()),
+    el("p", { class: "overline" }, "Brukere og kostnad"), el("h1", { class: "small" }, "Tjenesteområder, brukerne og hva kommunene bruker"),
+    el("p", { class: "lead" }, number(body.data.length) + " tjenesteområder er koblet til en paragraf prosjektet mener setter opp tjenesten. Koblingene er prosjektets egne og er ikke validert. Tallene er kommunenes regnskap og brukertall fra SSB, og gjelder hele tjenesteområdet, ikke paragrafen."),
+    caveats(body),
+    body.data.map(a => el("section", { class: "group" }, el("h2", { class: "small" }, a.label), serviceAreaBlock(a),
+      el("p", { class: "soft" }, "Koblet fra: ", a.links.filter((l, i, all) => all.findIndex(x => x.section_id === l.section_id) === i)
+        .flatMap((l, i) => [i ? ", " : "", link("section/" + enc(l.section_id), docName(l.document_title, l.document_short_title) + " " + sectionName(l.section_number))])))));
+  foot(body);
+}
+// What the service is, in the project's own draft words: the service types that belong to the area, with who receives each.
+function serviceDescription(a) {
+  const types = a.service_types || [];
+  if (!types.length) return null;
+  return el("section", { class: "group" }, el("h2", { class: "small" }, "Hva tjenesten er"),
+    el("p", { class: "soft" }, "Prosjektets egen beskrivelse, lest ut av loven. Den er et utkast og er ikke validert av noen som kjenner fagfeltet."),
+    el("ul", { class: "list" }, types.map(t => el("li", {}, link("service-type/" + enc(t.id), t.label), notReviewed(),
+      el("div", { class: "soft" }, (t.recipients ? "Mottakere: " + t.recipients + ". " : "") + "Ytes av " + (LEVEL[t.level] || t.level) + ". Lest ut av " + number(t.legal_bases) + (t.legal_bases === 1 ? " paragraf." : " paragrafer."))))));
+}
+// The parts of a kommune's line of cost, as SSB gives them. Nothing is worked out here but what is left over of the gross figure.
+function costElements(l) {
+  const rows = [["Kommunens egen produksjon", l.own_production], ["Kjøp av tjenester fra andre", l.purchased_production], ["Overføringer", l.transfers],
+    ...(l.not_in_the_split ? [["Ikke fordelt på delene over", l.not_in_the_split]] : [])].filter(r => r[1] !== null && r[1] !== undefined);
+  if (!rows.length && l.user_fees === null) return null;
+  const share = v => l.gross ? " (" + number(Math.round(v / l.gross * 1000) / 10) + " %)" : "";
+  return el("div", { class: "figures-wrap" }, el("table", { class: "figures" },
+    el("caption", { class: "soft", style: "text-align:left; padding-bottom:4px" }, "Kostnadselementer, regnskap " + l.year + " (SSB KOSTRA)"),
+    el("tbody", {},
+      el("tr", {}, el("th", { scope: "row" }, "Brutto driftsutgifter"), el("td", {}, el("strong", {}, kroner(l.gross)))),
+      rows.map(r => el("tr", {}, el("th", { scope: "row", style: "font-weight:400; padding-left:20px" }, r[0]), el("td", {}, kroner(r[1]) + share(r[1])))),
+      l.user_fees === null || l.user_fees === undefined ? null : el("tr", {}, el("th", { scope: "row" }, "Brukerbetaling (inntekt)"), el("td", {}, kroner(l.user_fees))),
+      l.operating_income === null || l.operating_income === undefined ? null : el("tr", {}, el("th", { scope: "row" }, "Driftsinntekter i alt"), el("td", {}, kroner(l.operating_income))),
+      el("tr", {}, el("th", { scope: "row" }, "Netto driftsutgifter (SSBs tall)"), el("td", {}, el("strong", {}, kroner(l.net)))))));
+}
+async function serviceAreaView(id, line) {
+  const body = await api("/service-areas/" + enc(id));
+  const a = body.data;
+  visit(short(a.label, 30));
+  const table = el("div", {});
+  let kommuner = null;
+  if (a.cost_lines.length) {
+    const chosen = a.cost_lines.find(l => l.id === line) || a.cost_lines[0];
+    const rows = [];
+    for (let after = null, first = true; first || after; first = false) {
+      const part = await api("/service-areas/" + enc(id) + "/kommuner", { line: chosen.id, limit: 200, after });
+      kommuner = kommuner || part; rows.push(...part.data); after = part.page.next_after;
+    }
+    const list = el("ol", { class: "list" });
+    const draw = text => list.replaceChildren(...rows.filter(r => !text || r.region_name.toLowerCase().includes(text.toLowerCase()))
+      .sort((x, y) => x.region_name.localeCompare(y.region_name, "nb")).map(r => el("li", {}, el("strong", {}, link("service-area-kommune/" + enc(id) + "/" + enc(r.region_code), r.region_name)), el("span", { class: "tag", style: "margin-left:8px" }, r.region_code),
+        el("div", {}, "Netto " + kroner(r.net) + (r.net_share_of_kommune_net_pct === null ? "" : " · " + number(r.net_share_of_kommune_net_pct) + " % av kommunens netto driftsutgifter")),
+        chosen.users_label ? el("div", { class: "soft" }, r.users === null ? "SSB oppgir ikke brukertall for kommunen." : number(r.users) + " brukere · " + number(r.net_kroner_per_user) + " kr netto per bruker") : null,
+        r.residents ? el("div", { class: "soft" }, number(r.residents) + " innbyggere i aldersgruppen · " + number(r.net_kroner_per_resident) + " kr netto per innbygger i gruppen") : null,
+        el("div", {}, link("service-area-kommune/" + enc(id) + "/" + enc(r.region_code), chosen.group_id ? "Se kostnadselementer og framskriving for " + r.region_name : "Se kostnadselementer for " + r.region_name)))));
+    const search = el("input", { type: "search", id: "kommune-filter", "aria-label": "Finn en kommune", placeholder: "Finn en kommune" });
+    search.addEventListener("input", () => draw(search.value.trim()));
+    draw("");
+    table.append(el("h2", { class: "small" }, "Kommune for kommune"),
+      a.cost_lines.length > 1 ? el("p", {}, "Linje: ", a.cost_lines.flatMap((l, i) => [i ? " · " : "", l.id === chosen.id ? el("strong", {}, l.label) : link("service-area/" + enc(id) + "/" + enc(l.id), l.label)])) : null,
+      el("p", { class: "soft" }, chosen.label + ", regnskap " + chosen.year + ". " + number(rows.length) + " kommuner, i alfabetisk rekkefølge. Velg en kommune for å se SSBs framskriving av aldersgruppen og kostnaden regnet framover."), search, list);
+  }
+  show(trailBar(), el("p", {}, el("span", { class: "tag draft" }, "Første utkast"), notReviewed(), el("span", { class: "tag" }, "ytes av " + (LEVEL[a.level] || a.level))),
+    el("p", { class: "overline" }, "Brukere og kostnad"), el("h1", { class: "small" }, a.label),
+    el("p", {}, link("service-areas", "Alle tjenesteområdene")),
+    serviceDescription(a),
+    el("section", { class: "group" }, el("h2", { class: "small" }, "Paragrafen prosjektet har koblet tjenesteområdet til"),
+      el("p", { class: "soft" }, "Koblingen er skrevet av prosjektet og er ikke validert av noen som kjenner fagfeltet. Et tjenesteområde hviler på mange bestemmelser; bare denne er koblet."),
+      el("ul", { class: "list" }, a.links.map(serviceLink))),
+    el("section", { class: "group" }, el("h2", { class: "small" }, "Brukere og kostnad for hele tjenesteområdet"),
+      el("p", { class: "soft" }, "Tallene gjelder tjenesteområdet, ikke paragrafen. Summen er over kommunene som har tall, og kan være lavere enn SSBs tall for landet. Regnskap og brukertall er for regnskapsåret; innbyggertallet er fra året etter, og årstallet står ved hvert tall."),
+      serviceAreaBlock({ ...a, label: "Samlet" }).lastChild),
+    caveats(body), table);
+  foot(body, kommuner);
+}
+// ---- one kommune: SSB's projection of the age group, and the cost carried forward at the same amount per resident ----
+const SVG = "http://www.w3.org/2000/svg";
+function svg(tag, attrs, ...children) {
+  const node = document.createElementNS(SVG, tag);
+  for (const [k, v] of Object.entries(attrs || {})) node.setAttribute(k, v);
+  for (const c of children.flat(Infinity)) if (c !== null && c !== undefined) node.append(c);
+  return node;
+}
+const signed = (n, words) => (n > 0 ? "+" : n < 0 ? "−" : "") + words(Math.abs(n));
+const percent = (now, then) => now ? signed(Math.round((then - now) / now * 1000) / 10, x => x.toLocaleString("nb-NO") + " %") : "";
+// One line with a band: `points` are {year, main, low, high}; the first is today and has main alone. The scale starts at zero.
+function forecastChart(title, points, words, describe) {
+  const W = 340, H = 190, left = 8, right = 8, top = 26, bottom = 28;
+  const years = points.map(p => Number(p.year)), y0 = Math.min(...years), y1 = Math.max(...years);
+  const top_value = Math.max(...points.flatMap(p => [p.main, p.low, p.high].filter(v => v !== null && v !== undefined)), 1) * 1.12;
+  const x = year => left + (W - left - right) * (y1 === y0 ? 0.5 : (Number(year) - y0) / (y1 - y0));
+  const y = value => top + (H - top - bottom) * (1 - value / top_value);
+  const path = list => list.map((p, i) => (i ? "L" : "M") + x(p[0]).toFixed(1) + " " + y(p[1]).toFixed(1)).join(" ");
+  const upper = points.map(p => [p.year, p.high ?? p.main]), lower = points.map(p => [p.year, p.low ?? p.main]).reverse();
+  const last = points.length - 1;
+  return el("figure", { class: "chart" }, el("figcaption", {}, title),
+    svg("svg", { viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": describe },
+      svg("line", { class: "grid", x1: left, x2: W - right, y1: y(0), y2: y(0) }),
+      svg("path", { class: "band", d: path(upper) + " " + path(lower).replace("M", "L") + " Z" }),
+      svg("path", { class: "main", d: path(points.map(p => [p.year, p.main])) }),
+      points.map((p, i) => [
+        svg("circle", { class: "dot", cx: x(p.year), cy: y(p.main), r: 4.5 }),
+        svg("text", { x: x(p.year), y: H - 8, "text-anchor": i === 0 ? "start" : i === last ? "end" : "middle" }, String(p.year)),
+        // the first value goes under its point when the line rises from it, so the label does not lie across the line
+        i === 0 ? svg("text", { class: "value", x: x(p.year), y: last > 0 && points[1].main > p.main ? y(p.main) + 20 : y(p.main) - 9, "text-anchor": "start" }, words(p.main)) : null,
+        i === last && i > 0 ? svg("text", { class: "value", x: x(p.year), y: y(p.high ?? p.main) - 9, "text-anchor": "end" }, words(p.main)) : null,
+        svg("circle", { class: "hit", cx: x(p.year), cy: y(p.main), r: 16 },
+          svg("title", {}, p.year + ": " + words(p.main) + (p.low !== undefined && p.low !== null ? " (lav " + words(p.low) + ", høy " + words(p.high) + ")" : ""))),
+      ])),
+    el("p", { class: "soft", style: "margin:6px 0 0" }, "Linjen er SSBs hovedalternativ. Feltet går fra lav til høy nasjonal vekst."));
+}
+function forecastOfLine(l, name) {
+  const by = {};
+  for (const f of l.forecast) (by[f.year] = by[f.year] || {})[f.alternative] = f;
+  const years = Object.keys(by).filter(y => by[y].MMMM).sort();
+  const head = el("h2", { class: "small" }, l.label);
+  const today = el("p", {}, "Regnskap " + l.year + ": netto " + kroner(l.net) + (l.net_share_of_kommune_net_pct === null ? "" : ", " + number(l.net_share_of_kommune_net_pct) + " % av kommunens netto driftsutgifter") + ". ",
+    l.residents ? number(l.residents) + " innbyggere " + groupWords(l.group_id) + " i " + l.residents_year + ", " + number(l.net_kroner_per_resident) + " kr netto per innbygger i gruppen." : "");
+  if (!years.length || !l.residents) return el("section", { class: "group" }, head, today, costElements(l),
+    el("p", { class: "soft" }, l.group_id ? "SSB har ingen framskriving som kan brukes for denne linjen i kommunen." : "Linjen har ingen aldersgruppe i loven, så den har ingen framskriving her."));
+  const pick = (year, field) => ({ year, main: by[year].MMMM[field], low: (by[year].LLML || by[year].MMMM)[field], high: (by[year].HHMH || by[year].MMMM)[field] });
+  const people = [{ year: l.residents_year, main: l.residents }, ...years.map(y => pick(y, "residents"))];
+  const money = [{ year: l.year, main: l.net }, ...years.map(y => pick(y, "net_at_unchanged_cost_per_resident"))];
+  const end = years[years.length - 1], final = by[end].MMMM;
+  const direction = final.residents === l.residents ? "like mange som" : final.residents > l.residents ? "flere enn" : "færre enn";
+  return el("section", { class: "group" }, head, today, costElements(l), el("h3", { class: "small" }, "Framskriving"),
+    el("p", {}, el("strong", {}, "I " + end + " venter SSB " + number(final.residents) + " innbyggere " + groupWords(l.group_id) + " i " + name + " (" + percent(l.residents, final.residents) + "), " + direction + " i dag. "),
+      "Med samme beløp per innbygger i gruppen som i " + l.year + " blir det " + kroner(final.net_at_unchanged_cost_per_resident) + " i året, " + signed(final.net_change, kroner) + " mot regnskapet."),
+    el("div", { class: "charts" },
+      forecastChart("Innbyggere " + groupWords(l.group_id), people, number, "Innbyggere " + groupWords(l.group_id) + " i " + name + ": " + people.map(p => p.year + " " + number(p.main)).join(", ")),
+      forecastChart("Netto driftsutgifter ved uendret beløp per innbygger", money, kroner, "Netto driftsutgifter i " + name + " ved uendret beløp per innbygger: " + money.map(p => p.year + " " + kroner(p.main)).join(", "))),
+    el("p", { class: "soft" }, "De to linjene har samme form: kostnaden er regnet som innbyggertallet ganget med dagens beløp per innbygger, i " + l.year + "-kroner. Det er en utregning, ikke en prognose for budsjettet."),
+    el("div", { class: "figures-wrap" }, el("table", { class: "figures" },
+      el("thead", {}, el("tr", {}, ["År", "Innbyggere i gruppen", "Lav–høy", "Netto ved uendret beløp", "Lav–høy", "Endring mot " + l.year].map(h => el("th", { scope: "col" }, h)))),
+      el("tbody", {}, el("tr", {}, el("td", {}, "I dag (innbyggere " + l.residents_year + ", regnskap " + l.year + ")"), el("td", {}, number(l.residents)), el("td", {}, ""), el("td", {}, kroner(l.net)), el("td", {}, ""), el("td", {}, "")),
+        years.map((yr, i) => el("tr", {}, el("td", {}, yr), el("td", {}, number(people[i + 1].main)), el("td", {}, number(people[i + 1].low) + "–" + number(people[i + 1].high)),
+          el("td", {}, kroner(money[i + 1].main)), el("td", {}, kroner(money[i + 1].low) + " – " + kroner(money[i + 1].high)), el("td", {}, signed(by[yr].MMMM.net_change, kroner))))))));
+}
+async function serviceAreaKommuneView(id, code) {
+  const [area, body] = await Promise.all([api("/service-areas/" + enc(id)), api("/service-areas/" + enc(id) + "/kommuner/" + enc(code))]);
+  const k = body.data;
+  visit(short(k.region_name, 24) + " · " + short(area.data.label, 20));
+  show(trailBar(), el("p", {}, el("span", { class: "tag draft" }, "Første utkast"), el("span", { class: "tag" }, "Utregning, ikke budsjettprognose")),
+    el("p", { class: "overline" }, "Brukere og kostnad · kostnadselementer og framskriving"), el("h1", { class: "small" }, k.region_name + ": " + area.data.label),
+    el("p", {}, link("service-area/" + enc(id), "Alle kommuner i " + area.data.label)),
+    el("p", { class: "lead" }, "Hva tjenesten er, hva kommunen brukte på den og på hva, hvor mange i aldersgruppen SSB venter fram mot 2050, og hva tjenesten ville kostet om kommunen brukte like mye per innbygger i gruppen som i dag."),
+    el("p", {}, "Regnskapstallene og kostnadselementene er SSBs, og det er også tallene for folk. Kronene i framskrivingen er prosjektets egen utregning: priser, lønn, hvor mange som bruker tjenesten, og kommunens egne valg er holdt uendret. Et lavere tall der betyr færre innbyggere ganget med samme beløp, ikke en innsparing noen har funnet."),
+    serviceDescription(area.data), k.lines.map(l => forecastOfLine(l, k.region_name)), caveats(body));
+  foot(body);
+}
