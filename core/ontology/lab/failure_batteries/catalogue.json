@@ -391,8 +391,10 @@
     "pytest",
     "lab"
    ],
-   "existing_tests": [],
-   "new_work": "issue: citation verifier as a gate for #201 and #202",
+   "existing_tests": [
+    "tests/test_model_text_gate.py"
+   ],
+   "new_work": "done in part: the gate (ogl_publish.modeltext) and its question set; a model's answers are scored with #201 and #202",
    "issues": [
     256
    ]
@@ -415,8 +417,10 @@
    "how_checked": [
     "lab"
    ],
-   "existing_tests": [],
-   "new_work": "same issue as F-10",
+   "existing_tests": [
+    "tests/test_model_text_gate.py"
+   ],
+   "new_work": "done in part: the gate (ogl_publish.modeltext) and its question set; a model's answers are scored with #201 and #202",
    "issues": [
     256
    ]
