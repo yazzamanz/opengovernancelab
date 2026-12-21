@@ -3,12 +3,15 @@
     python -m ssb_pxweb population --out data/derived/ssb
     python -m ssb_pxweb service-users --out data/derived/ssb
     python -m ssb_pxweb accounts --out data/derived/ssb
+    python -m ssb_pxweb function-totals --out data/derived/ssb
     python -m ssb_pxweb regions --out data/derived/regions
     python -m ssb_pxweb tables --out data/derived/ssb [--variables 14746,11642]
 
 ``population`` writes ``ssb_population_by_age.jsonl`` and ``ssb_population.manifest.json``.
 ``service-users`` writes ``ssb_service_users.jsonl`` and ``ssb_service_users.manifest.json``.
 ``accounts`` writes ``ssb_kommune_accounts.jsonl`` and ``ssb_kommune_accounts.manifest.json``.
+``function-totals`` writes ``ssb_kostra_function_totals.jsonl`` and ``ssb_kostra_function_totals.manifest.json``: the whole
+country's net and gross expenditure on every KOSTRA function, latest year (issue #191).
 ``regions`` writes ``regions.jsonl``, ``region_changes.jsonl`` and ``ssb_regions.manifest.json``.
 ``tables`` writes ``tables.jsonl``, ``variables.jsonl`` and ``ssb_tables.manifest.json``.
 
@@ -36,6 +39,10 @@ USERS_FILE = "ssb_service_users.jsonl"
 USERS_MANIFEST = "ssb_service_users.manifest.json"
 ACCOUNTS_FILE = "ssb_kommune_accounts.jsonl"
 ACCOUNTS_MANIFEST = "ssb_kommune_accounts.manifest.json"
+TOTALS_FILE = "ssb_kostra_function_totals.jsonl"
+TOTALS_MANIFEST = "ssb_kostra_function_totals.manifest.json"
+# KOSTRA has had about a hundred kommune functions; far fewer means the table was not read whole.
+FEWEST_FUNCTIONS = 60
 
 
 def _day(text: str) -> str:
@@ -127,6 +134,36 @@ def _run_tables(out: Path, on: str, tables, records_file: str, manifest_file: st
     out.mkdir(parents=True, exist_ok=True)
     (out / records_file).write_bytes(body)
     (out / manifest_file).write_text(json.dumps(manifest, ensure_ascii=False, indent=2, sort_keys=True) + "\n")
+    return manifest
+
+
+def run_function_totals(out: Path, retrieved_at: str | None = None, get=get_json) -> dict:
+    """The whole country's spending on every KOSTRA function, latest year, as SSB sums it (table 12367, region EAK)."""
+    from . import pxweb
+
+    retrieved_at = retrieved_at or datetime.now(timezone.utc).strftime(STAMP_FORMAT)
+    url = pxweb.data_url(accounts.TOTALS_TABLE, accounts.TOTALS_SELECT)
+    dataset = get(url)
+    pxweb.check(dataset, accounts.TOTALS_TABLE)
+    records = accounts.function_totals(dataset, url, retrieved_at)
+    failures = []
+    if len(records) < FEWEST_FUNCTIONS:
+        failures.append("too_few_functions")
+    if len({r["id"] for r in records}) != len(records):
+        failures.append("duplicate_ids")
+    if len({r["year"] for r in records}) != 1:
+        failures.append("more_than_one_year")
+    body = "".join(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n" for r in records).encode()
+    manifest = {
+        "connector": "ssb_pxweb", "connector_version": __version__, "retrieved_at": retrieved_at, "table": accounts.TOTALS_TABLE,
+        "table_updated": dataset.get("updated"), "region": accounts.COUNTRY, "records": len(records),
+        "year": records[0]["year"] if records else None, "licence": population.LICENCE,
+        "outputs": {TOTALS_FILE: {"sha256": hashlib.sha256(body).hexdigest(), "bytes": len(body)}},
+        "failures": failures, "ok": not failures,
+    }
+    out.mkdir(parents=True, exist_ok=True)
+    (out / TOTALS_FILE).write_bytes(body)
+    (out / TOTALS_MANIFEST).write_text(json.dumps(manifest, ensure_ascii=False, indent=2, sort_keys=True) + "\n")
     return manifest
 
 
@@ -227,6 +264,9 @@ def main(argv: list[str] | None = None) -> int:
     acc.add_argument("--out", type=Path, required=True)
     acc.add_argument("--date", type=_day, default=f"{date.today().year}-01-01", help="kommune set (default: 1 January this year)")
     acc.add_argument("--retrieved-at", type=_stamp)
+    tot = commands.add_parser("function-totals", help="the whole country's spending on every KOSTRA function, latest year")
+    tot.add_argument("--out", type=Path, required=True)
+    tot.add_argument("--retrieved-at", type=_stamp)
     reg = commands.add_parser("regions", help="region codes with validity dates and changes, from Klass")
     reg.add_argument("--out", type=Path, required=True)
     reg.add_argument("--to", type=_day, default=date.today().isoformat(), help="last day to cover (default: today)")
@@ -243,6 +283,8 @@ def main(argv: list[str] | None = None) -> int:
             manifest = run_tables(args.out, [t for t in args.variables.split(",") if t], args.retrieved_at)
         elif args.command == "service-users":
             manifest = run_service_users(args.out, args.date, args.retrieved_at)
+        elif args.command == "function-totals":
+            manifest = run_function_totals(args.out, args.retrieved_at)
         elif args.command == "accounts":
             manifest = run_accounts(args.out, args.date, args.retrieved_at)
         else:
