@@ -359,10 +359,10 @@ EU_RELATION = ("carries_out is the document's own statement, in its header's EEA
                "the document has nothing to do with the act. Some laws write their EEA reference in a footnote and not in the header; a footnote is "
                "not read as a statement, so those are names. Which article of the act a section carries out is not mapped.")
 EU_MEASURED = ("How often the rule is right: QA labelled mentions by hand without seeing the program's answer, and scored the version of the rule "
-               "in commit b9df1a6. Of 100 mentions of all kinds, 100 agreed. Of 60 links that stand before the clause words in an incorporation "
+               "in commit b9df1a6 (version 1). Of 100 mentions of all kinds, 100 agreed. Of 60 links that stand before the clause words in an incorporation "
                "clause, 59 agreed; the one that did not is a label QA had marked as unsure. Four forms that this version read as names were mended "
                "afterwards (entries written without a space, entry numbers with dots, acts listed in brackets after a description, and "
-               "\"samt tilhørende\"); that change has not been measured.")
+               "\"samt tilhørende\"); that is version 2, the one used here, and it has not been measured.")
 EU_STATEMENTS = {"link_class": "asserted", "review_status": None,
                  "meaning": "the link is the source's own; carries_out or names is read from where the link stands by the rule in basis"}
 
@@ -1222,6 +1222,13 @@ def document_forms(request: Request) -> Answer:
     return Answer(rows, ("form_link", "form"), statements=FORMS_STATEMENTS, caveats=(FORMS_ARE, FORMS_LICENCE), page=page)
 
 
+def form_links(request: Request) -> Answer:
+    """Every legal basis a form states, in or out of the packs (issue #302): what a reader filters the forms on."""
+    _has_forms(request)
+    rows, page = request.page(f"{FORM_LINK_ROW} WHERE 1 = 1", [], alias="l")
+    return Answer(rows, ("form_link", "form"), statements=FORMS_STATEMENTS, caveats=(FORMS_ARE, FORMS_NOT_IN_PACK, FORMS_LICENCE), page=page)
+
+
 def forms_not_in_packs(request: Request) -> Answer:
     """Stated legal bases whose document is not in Lovdata's packs (value case 2, the second list)."""
     _has_forms(request)
@@ -1455,11 +1462,11 @@ NORWEGIAN: dict[str, str] = {
                   "endringsrettsakter; det betyr ikke at dokumentet ikke har noe med rettsakten å gjøre. Noen lover har EØS-henvisningen i en fotnote og "
                   "ikke i hodet; en fotnote leses ikke som en slik opplysning, så de står som «nevner». Hvilken artikkel i rettsakten en paragraf "
                   "gjennomfører, er ikke kartlagt."),
-    EU_MEASURED: ("Hvor ofte regelen treffer: QA merket omtaler for hånd uten å se programmets svar, og målte regelen slik den var i commit b9df1a6. "
+    EU_MEASURED: ("Hvor ofte regelen treffer: QA merket omtaler for hånd uten å se programmets svar, og målte regelen slik den var i commit b9df1a6 (versjon 1). "
                   "Av 100 omtaler av alle slag stemte 100. Av 60 lenker som står før ordene «gjelder som …» i en inkorporasjonsbestemmelse, stemte 59; "
                   "den ene er en merking QA selv var usikker på. Fire skrivemåter som den versjonen leste som «nevner», er rettet etterpå (oppføringer "
                   "skrevet uten mellomrom, oppføringsnummer med punktum, rettsakter listet i parentes etter en beskrivelse, og «samt tilhørende»); "
-                  "den endringen er ikke målt."),
+                  "det er versjon 2, som brukes her, og den er ikke målt."),
     DUTIES_ARE: ("En kandidat er en paragraf i en lov der et program har funnet ord som kan legge en plikt på en kommune eller fylkeskommune («Kommunen skal …»), "
                  "på et organ eller en tjeneste i den («Kommunestyret skal …», «Barnevernstjenesten skal …»), eller i en passiv setning som nevner den. "
                  "Programmet leser ordene og ikke noe annet. Det vet ikke hva en mulig plikt gjelder, eller om setningen er et unntak "
@@ -1583,6 +1590,7 @@ ROUTES: tuple[Route, ...] = (
     Route("/v1/sections/{id}/referred-by", "What refers to a section (value case 1)", section_referred_by,
           (Param("type", "one of " + ", ".join(REFERENCE_TYPES)), *PAGING), ("reference",)),
     Route("/v1/forms", "Reporting forms in Brønnøysund's Oppgaveregisteret (value case 5, the narrow form)", forms, PAGING, ("form",)),
+    Route("/v1/form-links", "Every legal basis a form states, whether or not its document is in Lovdata's packs", form_links, PAGING, ("form_link", "form")),
     Route("/v1/forms-not-in-packs", "Stated legal bases whose document is not in Lovdata's packs", forms_not_in_packs, PAGING, ("form_link", "form")),
     Route("/v1/forms/{id}", "One form with the legal bases it states", form, (), ("form", "form_link")),
     Route("/v1/documents/{id}/forms", "The forms that state a document, or a section of it, as legal basis", document_forms, PAGING, ("form_link", "form")),

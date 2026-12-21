@@ -1425,7 +1425,7 @@ def test_the_forms_that_rest_on_a_section_and_on_a_document(api: Api):
 
 
 def test_every_answer_about_forms_says_the_licence_is_not_confirmed(api: Api):
-    for path in (f"/v1/sections/{S1}/forms", f"/v1/documents/{LAW}/forms", "/v1/forms", f"/v1/forms/{FORM}", "/v1/forms-not-in-packs"):
+    for path in (f"/v1/sections/{S1}/forms", f"/v1/documents/{LAW}/forms", "/v1/forms", f"/v1/forms/{FORM}", "/v1/forms-not-in-packs", "/v1/form-links"):
         body = get(api, path)
         assert any("licence for the register's data is not confirmed" in c for c in body["caveats"]), path
         assert any("Lisensen for registerets data er ikke bekreftet" in c for c in body["caveats_nb"]), path

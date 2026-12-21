@@ -395,6 +395,7 @@ async function staticApi(path, params) {
   // Reporting forms and the legal basis each states. Two files hold all of it: the forms, and every stated basis.
   const formLinks = () => file("form_links.json").catch(() => { throw new Error("Dette bygget har ingen skjemaer"); });
   if (parts[0] === "forms" && !parts[1]) { const [rows, page] = paged(await file("forms.json").catch(() => { throw new Error("Dette bygget har ingen skjemaer"); }), params); return envelope(rows, "forms_list", page); }
+  if (parts[0] === "form-links") { const [rows, page] = paged(await formLinks(), params); return envelope(rows, "form_links", page); }
   if (parts[0] === "forms-not-in-packs") { const [rows, page] = paged((await formLinks()).filter(l => l.target_status === "not_in_current_pack"), params); return envelope(rows, "forms_outside", page); }
   if (parts[0] === "forms" && parts[1]) {
     const form = (await file("forms.json")).find(f => f.id === parts[1]);
