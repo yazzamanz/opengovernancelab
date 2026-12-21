@@ -74,11 +74,15 @@
    "group": "short_title",
    "citation": "forvaltningsloven § 28",
    "expect": {
-    "document": "1967-02-10",
+    "document": null,
     "sections": [
      "28"
     ],
-    "status": "resolved"
+    "status": "ambiguous_name",
+    "candidates": [
+     "1967-02-10",
+     "2025-06-20-81"
+    ]
    }
   },
   {
@@ -327,6 +331,7 @@
   "C-03",
   "C-04",
   "C-05",
+  "C-06",
   "C-07",
   "C-08",
   "C-09",
@@ -348,5 +353,5 @@
   "C-25",
   "C-26"
  ],
- "passes_today_note": "Cases the resolver gets right: on main at ba4bf19 nine; with the one citation reader of issue #253, every case but C-06. C-06 (\"forvaltningsloven § 28\") names two current laws, the act of 1967 and the act of 2025 that is passed but not in force; the resolver returns both as ambiguous_name, as issue #253 asks, and does not pick one. pytest fails if a listed case stops passing. When a fix makes another case pass, add it here in the same pull request."
+ "passes_today_note": "Cases the resolver gets right: on main at ba4bf19 nine; with the one citation reader of issue #253, all 26. C-06 (\"forvaltningsloven § 28\") names two current laws and is expected as ambiguous_name with both as candidates, as issue #253 asks (QA's decision on PR #282). The 2025 act is passed but not in force (#255). pytest fails if a listed case stops passing. When a fix makes another case pass, add it here in the same pull request."
 }

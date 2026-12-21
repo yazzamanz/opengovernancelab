@@ -62,7 +62,8 @@ def citation_outcome(case: Mapping[str, Any]) -> dict[str, Any]:
     expect = case["expect"]
     got = {"document": result.get("lov_id"), "sections": _sections_named(result), "status": result.get("status"),
            "candidates": result.get("candidates") or []}
-    wrong = [key for key in ("document", "sections", "status") if got[key] != expect[key]]
+    # candidates is checked where a case expects a shared name (issue #253).
+    wrong = [key for key in ("document", "sections", "status", "candidates") if key in expect and got[key] != expect[key]]
     return {"id": case["id"], "group": case["group"], "citation": case["citation"], "passes": not wrong,
             "wrong": wrong, "got": got, "expect": expect, "section_raw": result.get("section_raw")}
 
