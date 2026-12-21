@@ -1,13 +1,12 @@
 "use strict";
 const view = document.getElementById("view");
-const TYPE = { HENVISER_TIL: "viser til", HJEMLER: "har hjemmel i", ENDRER: "endrer", OPPHEVER: "opphever" };
-const TYPE_IN = { HENVISER_TIL: "henvisninger", HJEMLER: "hjemler (fra forskriftens hode, eller fra ordene «hjemmel i» i teksten)", ENDRER: "endringer", OPPHEVER: "opphevelser" };
-// A HJEMLER edge is of two kinds (issue #174). A regulation's header names the provisions it is issued under ("metadata basedOn"):
-// that is "gitt med hjemmel her". The words "hjemmel i" in running text are read as a basis too, and are often a mention of
+const TYPE = { HENVISER_TIL: "viser til", HJEMLER: "har hjemmel i", HJEMMEL_IN_TEXT: "nevner som hjemmel i teksten", ENDRER: "endrer", OPPHEVER: "opphever" };
+const TYPE_IN = { HENVISER_TIL: "henvisninger", HJEMLER: "hjemler (fra forskriftens hode)", HJEMMEL_IN_TEXT: "steder der ordene «hjemmel i» står i teksten", ENDRER: "endringer", OPPHEVER: "opphevelser" };
+// A legal basis is of two types (issue #174). A regulation's header names the provisions it is issued under (HJEMLER):
+// that is "gitt med hjemmel her". The words "hjemmel i" in running text (HJEMMEL_IN_TEXT) are mostly a mention of
 // another provision, not the provision's own basis; those are shown under their own name and never counted as issued under.
-const HEADER_BASIS = "metadata basedOn";
-const issuedUnder = r => r.type === "HJEMLER" && r.evidence === HEADER_BASIS;
-const basisInText = r => r.type === "HJEMLER" && r.evidence !== HEADER_BASIS;
+const issuedUnder = r => r.type === "HJEMLER";
+const basisInText = r => r.type === "HJEMMEL_IN_TEXT";
 const KIND = { law: "Lov", forskrift: "Forskrift" };
 
 function el(tag, attrs, ...children) {

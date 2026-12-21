@@ -188,6 +188,31 @@ lg:HjemlerForbiddenSourceShape
         sh:message "HJEMLER source must not be reference, condition, or chapter" ;
     ] .
 
+# --- HJEMMEL_IN_TEXT ("hjemmel i" in running text, issue #174) --------------
+
+lg:HjemmelInTextFromDocumentOrProvisionShape
+    a sh:NodeShape ;
+    sh:targetClass lg:Law , lg:Forskrift , lg:Section , lg:Paragraph ;
+    sh:property [
+        sh:path lg:HJEMMEL_IN_TEXT ;
+        sh:or (
+            [ sh:class lg:Law ]
+            [ sh:class lg:Forskrift ]
+            [ sh:class lg:Section ]
+            [ sh:class lg:Reference ]
+        ) ;
+        sh:message "HJEMMEL_IN_TEXT target must be law, forskrift, section, or reference" ;
+    ] .
+
+lg:HjemmelInTextForbiddenSourceShape
+    a sh:NodeShape ;
+    sh:targetClass lg:Reference , lg:Condition , lg:Chapter ;
+    sh:property [
+        sh:path lg:HJEMMEL_IN_TEXT ;
+        sh:maxCount 0 ;
+        sh:message "HJEMMEL_IN_TEXT source must not be reference, condition, or chapter" ;
+    ] .
+
 # --- HENVISER_TIL ----------------------------------------------------------
 
 lg:HenviserFromDocumentOrProvisionShape
@@ -335,6 +360,7 @@ lg:UnknownNoEdgesShape
     sh:targetClass lg:Unknown ;
     sh:property [ sh:path lg:CONTAINS ; sh:maxCount 0 ] ;
     sh:property [ sh:path lg:HJEMLER ; sh:maxCount 0 ] ;
+    sh:property [ sh:path lg:HJEMMEL_IN_TEXT ; sh:maxCount 0 ] ;
     sh:property [ sh:path lg:HENVISER_TIL ; sh:maxCount 0 ] ;
     sh:property [ sh:path lg:TOLKER ; sh:maxCount 0 ] ;
     sh:property [ sh:path lg:FORARBEIDER_TIL ; sh:maxCount 0 ] ;

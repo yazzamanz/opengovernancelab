@@ -217,7 +217,7 @@ function referenceItem(row, incoming) {
   if (row.to_id) to = el("span", {}, link("document/" + enc(row.to_document_id), docName(row.to_document_title, row.to_document_short_title)),
     row.to_kind === "section" ? [" ", link("section/" + enc(row.to_id), sectionHead(row.to_section_number))] : null);
   else to = el("span", {}, row.citation || row.href || "ukjent mål", " ", el("span", { class: "tag" }, "ikke plassert på et dokument i datagrunnlaget"));
-  return el("li", {}, el("span", { class: "tag" }, basisInText(row) ? "nevner som hjemmel i teksten" : TYPE[row.type] || row.type), incoming ? from : to,
+  return el("li", {}, el("span", { class: "tag" }, TYPE[row.type] || row.type), incoming ? from : to,
     el("div", { class: "soft" }, "Lest fra: ", row.evidence || "ikke oppgitt"));
 }
 
