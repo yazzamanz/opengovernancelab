@@ -392,7 +392,7 @@ def test_the_database_file_is_named_by_the_build_and_cannot_be_written(tmp_path:
 # --- API ----------------------------------------------------------------------------------------------------
 
 def test_every_route_answers_with_the_envelope(api: Api):
-    queries = {"/v1/lookup": f"document={LAW}&number=1", "/v1/search": "q=prøving"}
+    queries = {"/v1/lookup": f"document={LAW}&number=1", "/v1/search": "q=prøving", "/v1/cite": "q=Prøveloven § 1"}
     for route in ROUTES:
         if route.path == "/v1/kostra-functions":   # this build has no such table; tests/test_kostra_portal.py checks the envelope on one that has
             continue
@@ -1656,7 +1656,7 @@ def test_too_few_comments_fail_the_build(tmp_path: Path):
 
 def test_every_caveat_a_route_gives_has_its_norwegian_sentence(api: Api):
     """A caveat without a Norwegian entry falls back to English on a Norwegian page; this catches it for every route."""
-    queries = {"/v1/lookup": f"document={LAW}&number=1", "/v1/search": "q=prøving"}
+    queries = {"/v1/lookup": f"document={LAW}&number=1", "/v1/search": "q=prøving", "/v1/cite": "q=Prøveloven § 1"}
     missing = {}
     for route in ROUTES:
         if route.path == "/v1/kostra-functions":   # this build has no such table; tests/test_kostra_portal.py checks its caveats on one that has

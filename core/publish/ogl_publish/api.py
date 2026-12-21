@@ -47,6 +47,10 @@ SEARCH_LANGUAGE = ("Bokmål and nynorsk: every law and regulation in the build i
                    "the bokmål file.")
 SEARCH_SIGN = ("The sign § is not searched for, and a number is found wherever it stands in the text. "
                "To find a section by its number use /v1/lookup with the document and the number.")
+CITE_READS = ("A citation is read as a document's name, the sign § and a section number. The name is the document's title, the name in brackets "
+              "at the end of the title, its short title or the abbreviation after the dash in it, or its id with LOV- or FOR- before the date and "
+              "number. A name read from the title or a bracket is used only when no document has it as its short title or id. Capital letters, a full stop at the end and a genitive s are not told apart; nothing else is guessed, and a name that is "
+              "no document's in the build gives no answer. A section that stands for a run of sections is not found by one number in the run.")
 
 
 class ApiError(Exception):
@@ -234,6 +238,74 @@ def document_referred_by(request: Request) -> Answer:
     """References that land on the document or on any section of it."""
     request.one("document", request.path_args["id"])
     return _references(request, "to_document_id", request.path_args["id"], ("reference",))
+
+
+# A citation as lawyers write it: "matloven § 7", "matl. § 7", "LOV-2003-12-19-124 § 7 annet ledd". The number is digits with
+# hyphens and at most one letter after it ("7 a", "1-1a"); words after the number, such as "annet ledd", are left alone.
+CITATION = re.compile(r"^\s*(?P<name>[^§]+?)[\s,]*§\s*(?P<number>\d+(?:-\d+)*(?:\s?[a-zæøå](?![\w]))?)(?:[\s,.;].*)?$", re.IGNORECASE | re.DOTALL)
+
+
+def _name(text: str | None) -> str:
+    """A name as compared: lower case, one space between words, no full stop at the end."""
+    return re.sub(r"\s+", " ", (text or "").lower()).strip().rstrip(".").strip()
+
+
+def citation_names(kind: str, lov_id: str | None, title: str | None, short_title: str | None) -> tuple[set[str], set[str]]:
+    """The names a citation may give one document by, in two ranks. The first is the document's own short name: its short title,
+    each side of the dash in it, each of those without a bracket at the end ("Grunnloven (bokmål) – Grl."), and its id with LOV-
+    or FOR-. The second is read from longer text: the title, and the name in brackets at the end of the title or the short title
+    ("(matloven)", "(TEK17)"). An amending act often carries the same bracket, so the second rank is asked only when no document
+    has the name in the first. The portal's static reader (reader.js, citeNames) holds the same rule."""
+    own: set[str] = set()
+    if short_title:
+        for part in [short_title, *re.split(r"\s[–-]\s", short_title)]:
+            own.add(_name(part))
+            own.add(_name(re.sub(r"\s*\([^()]*\)\s*$", "", part)))
+    if lov_id:
+        prefix = "lov-" if kind == "law" else "for-"
+        own.add(prefix + lov_id.lower())
+        if lov_id.endswith("-0"):  # a statute Lovdata writes without a number has number 0 in the build (LOV-1967-02-10)
+            own.add(prefix + lov_id[:-2].lower())
+    read = {_name(title)}
+    for text in (title, short_title):
+        bracket = re.search(r"\(([^()]+)\)\s*$", text or "")
+        if bracket:
+            read.add(_name(bracket.group(1)))
+    own.discard("")
+    read.discard("")
+    return own, read
+
+
+def read_citation(query: str) -> tuple[str, str] | None:
+    """The name and the section number a query cites, or None when it is not read as a citation."""
+    found = CITATION.match(query)
+    if not found:
+        return None
+    name = _name(found.group("name"))
+    return (name, re.sub(r"\s+", "", found.group("number")).lower()) if name else None
+
+
+def cite(request: Request) -> Answer:
+    query = request.get("q") or ""
+    read = read_citation(query)
+    if read is None:
+        return Answer({"name": None, "number": None, "documents": [], "sections": []}, ("document", "section"), caveats=(CITE_READS, CURRENT_LAW_ONLY))
+    name, number = read
+    documents = [(d, citation_names(d["kind"], d["lov_id"], d["title"], d["short_title"]))
+                 for d in request.rows('SELECT id, kind, lov_id, title, short_title FROM "document"', ())]
+    matched: list[dict] = []
+    for asked in (name, name[:-1]) if name.endswith("s") else (name,):  # "matlovens § 7" is read as "matloven" when no name has the s
+        for rank in (0, 1):
+            matched = matched or [d for d, names in documents if asked in names[rank]]
+    matched.sort(key=lambda d: (d["kind"] != "law", d["id"]))
+    sections = []
+    for document in matched:
+        rows = request.rows('SELECT id, document_id, number, title, status FROM "section" WHERE document_id = ? ORDER BY ordinal, id', (document["id"],))
+        sections += [{**r, "document_title": document["title"], "document_short_title": document["short_title"]}
+                     for r in rows if re.sub(r"\s+", "", r["number"] or "").lower() == number]
+    shared = any(sum(s["document_id"] == d["id"] for s in sections) > 1 for d in matched)
+    data = {"name": name, "number": number, "documents": [{k: d[k] for k in ("id", "kind", "title", "short_title")} for d in matched], "sections": sections}
+    return Answer(data, ("document", "section"), caveats=(*((SHARED_NUMBER,) if shared else ()), CITE_READS, CURRENT_LAW_ONLY))
 
 
 def search(request: Request) -> Answer:
@@ -1392,6 +1464,10 @@ NORWEGIAN: dict[str, str] = {
                       "på bokmål: filene har den på bokmål og nynorsk under samme id, og bygget beholder bokmålsfilen."),
     SEARCH_SIGN: ("Tegnet § søkes det ikke etter, og et tall finnes hvor som helst i teksten. "
                   "For å finne en paragraf etter nummer, slå opp på dokument og nummer."),
+    CITE_READS: ("En henvisning leses som et dokuments navn, tegnet § og et paragrafnummer. Navnet er dokumentets tittel, navnet i parentes til "
+                 "slutt i tittelen, korttittelen eller forkortelsen etter tankestreken i den, eller id-en med LOV- eller FOR- foran dato og nummer. "
+                 "Et navn fra tittelen eller en parentes brukes bare når ingen dokumenter har det som korttittel eller id. Store og små bokstaver, punktum til slutt og en genitivs-s skilles ikke; ellers gjettes det ikke, og et navn som ikke er et "
+                 "dokuments i bygget, gir ikke noe svar. En paragraf som står for en rekke paragrafer, finnes ikke på ett nummer i rekken."),
 }
 
 ROUTES: tuple[Route, ...] = (
@@ -1465,6 +1541,8 @@ ROUTES: tuple[Route, ...] = (
     Route("/v1/eu-acts/{act}", "The documents that link one EU act", eu_act, (RELATION, *PAGING), ("eu_act_document",)),
     Route("/v1/lookup", "Sections of a document by number; may be more than one", lookup,
           (Param("document", "document id", True), Param("number", "section number as in the field number", True)), ("section",)),
+    Route("/v1/cite", "A citation such as \"matloven § 7\" read as the sections it names; none when it is not read as one (issue #223)", cite,
+          (Param("q", "a document's name or id, the sign § and a section number", True),), ("document", "section")),
     Route("/v1/search", "Word search in section text or document titles (value case 12, first step)", search,
           (Param("q", "words to find", True), Param("in", "section (default) or document"), Param("limit", f"1 to {MAX_LIMIT}")), ("section", "document")),
 )

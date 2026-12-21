@@ -210,6 +210,45 @@ async function searchTitles(q, limit) {
   body.total = found.length;
   return body;
 }
+// A citation such as "matloven § 7" read as the sections it names (issue #223). The same rule as the API's cite
+// (api.py: CITATION, citation_names, read_citation): a name the build has for a document, the sign § and a number.
+const CITATION = /^\s*([^§]+?)[\s,]*§\s*(\d+(?:-\d+)*(?:\s?[a-zæøå](?![\p{L}\p{N}_]))?)(?:[\s,.;][\s\S]*)?$/iu;
+const citeName = text => String(text || "").toLowerCase().replace(/\s+/g, " ").trim().replace(/\.+$/, "").trim();
+function citeNames(kind, lovId, title, shortTitle) {  // [the document's own names, names read from longer text]
+  const own = new Set(), read = new Set([citeName(title)]);
+  if (shortTitle) for (const part of [shortTitle, ...shortTitle.split(/\s[–-]\s/)]) { own.add(citeName(part)); own.add(citeName(part.replace(/\s*\([^()]*\)\s*$/, ""))); }
+  if (lovId) {
+    const prefix = kind === "law" ? "lov-" : "for-";
+    own.add(prefix + lovId.toLowerCase());
+    if (lovId.endsWith("-0")) own.add(prefix + lovId.slice(0, -2).toLowerCase());  // a statute Lovdata writes without a number
+  }
+  for (const text of [title, shortTitle]) { const bracket = /\(([^()]+)\)\s*$/.exec(text || ""); if (bracket) read.add(citeName(bracket[1])); }
+  own.delete(""); read.delete("");
+  return [own, read];
+}
+async function staticCite(q) {
+  const found = CITATION.exec(q), name = found ? citeName(found[1]) : "";
+  if (!name) return envelope({ name: null, number: null, documents: [], sections: [] }, "cite");
+  const number = found[2].replace(/\s+/g, "").toLowerCase();
+  const docs = await documents();
+  const names = docs.rows.map(r => citeNames(r[1], r[2], r[3], r[4]));
+  let matched = [];
+  for (const asked of name.endsWith("s") ? [name, name.slice(0, -1)] : [name])  // "matlovens § 7" is read as "matloven" when no name has the s
+    for (const rank of [0, 1]) if (!matched.length) matched = docs.rows.filter((r, i) => names[i][rank].has(asked));
+  matched.sort((x, y) => ((x[1] !== "law") - (y[1] !== "law")) || (x[0] < y[0] ? -1 : x[0] > y[0] ? 1 : 0));
+  const sections = [];
+  let shared = false;
+  for (const r of matched) {
+    const doc = await documentFileByName(r[0]);
+    const own = doc.sections.filter(s => String(s.number || "").replace(/\s+/g, "").toLowerCase() === number)
+      .sort((x, y) => (x.ordinal - y.ordinal) || (x.id < y.id ? -1 : x.id > y.id ? 1 : 0));
+    if (own.length > 1) shared = true;
+    sections.push(...own.map(s => ({ id: s.id, document_id: r[0], number: s.number, title: s.title, status: s.status, document_title: r[3], document_short_title: r[4] })));
+  }
+  const data = { name, number, documents: matched.map(r => ({ id: r[0], kind: r[1], title: r[3], short_title: r[4] })), sections };
+  return envelope(data, "cite", null, shared ? [["A section number is not unique within a document: a part or annex may start again at § 1.",
+    "Et paragrafnummer er ikke entydig i et dokument: en del eller et vedlegg kan begynne på § 1 igjen."]] : []);
+}
 // A directorate's comments to sections (issue #243): in the document's file, by section, only when the build has them.
 function commentsOf(doc) {
   if (!doc.section_comments) throw new Error("Dette bygget har ingen kommentarer fra rundskriv");
@@ -332,6 +371,7 @@ async function staticApi(path, params) {
     const [rows, page] = paged(await file("changes.json"), params);
     return envelope(rows, "changes", page);
   }
+  if (parts[0] === "cite") return staticCite(params.q || "");
   if (parts[0] === "search") {
     return (params.in || "section") === "section" ? searchSections(params.q || "", Number(params.limit || 50)) : searchTitles(params.q || "", Number(params.limit || 50));
   }
