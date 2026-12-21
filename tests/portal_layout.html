@@ -74,6 +74,19 @@ function picture(win, doc, groups) {
   figure.remove();
   return { boxes: boxes.length, overlaps, outside, behind, split };
 }
+// The lines of text in a picture's boxes that come closer than 4 units to the side of their box, or pass it (issue #333).
+function labels(win, doc) {
+  const long = "Helse- og omsorgstjenesteloven med tilhørende forskrifter", wide = "M".repeat(60), narrow = "i".repeat(30);
+  const figure = win.focusGraph({ label: long, sub: wide }, [{ key: "henviser", nodes: [{ label: long, sub: long, hash: "bidra" }, { label: wide, sub: wide, hash: "bidra" }, { label: narrow, sub: "kort", hash: "bidra" }] }]);
+  doc.getElementById("view").append(figure);
+  const texts = [...figure.querySelectorAll("svg text")];
+  const out = { texts: texts.length, past: texts.filter(t => {
+    const box = t.parentNode.querySelector("rect").getBBox(), line = t.getBBox();
+    return line.x < box.x + 4 || line.x + line.width > box.x + box.width - 4;
+  }).map(t => t.textContent), whole: texts.map(t => t.textContent).filter(t => !t.endsWith("…")) };
+  figure.remove();
+  return out;
+}
 async function pictures() {
   const frame = document.createElement("iframe");
   frame.src = "index.html";
@@ -82,7 +95,7 @@ async function pictures() {
   const win = frame.contentWindow, doc = frame.contentDocument;
   const nodes = n => Array.from({ length: n }, (_, i) => ({ label: "boks " + i, sub: "under", hash: "bidra" }));
   const view = (...sizes) => sizes.map(([key, max, more]) => ({ key, max, nodes: nodes(max + (more ? 1 : 0)) }));
-  const out = { width: 0, hash: "pictures",
+  const out = { width: 0, hash: "pictures", labels: labels(win, doc),
     counts: Array.from({ length: 40 }, (_, i) => picture(win, doc, view(["henviser", i + 1, false]))),
     // every group of the view full, and each group that can be cut short also with its "til" box
     section: picture(win, doc, view(["over", 1], ["hjemmel", 4, true], ["hjemmeltekst", 2, true], ["henviser", 4, true], ["endrer", 2, true], ["ut", 3, true], ["eu", 3, true], ["skjema", 3, true])),

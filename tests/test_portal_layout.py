@@ -122,3 +122,10 @@ def test_no_line_in_a_picture_runs_behind_another_box(measured):
 def test_one_kind_of_link_stands_together_on_one_side_of_a_full_picture(measured):
     pictures = measured["pictures", 0]
     assert (pictures["section"]["split"], pictures["document"]["split"]) == (0, 0)
+
+
+def test_a_long_label_stays_inside_its_box(measured):
+    """A label was cut by number of characters, so a bold one of wide letters reached past its box (issue #333)."""
+    labels = measured["pictures", 0]["labels"]
+    assert labels["texts"] == 8 and labels["past"] == []
+    assert labels["whole"] == ["i" * 30, "kort"], "a label that fits its box is not cut"
