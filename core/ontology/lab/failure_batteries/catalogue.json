@@ -328,7 +328,8 @@
     "lab"
    ],
    "existing_tests": [
-    "core/ontology/lab/run_duty_pattern_test.py"
+    "core/ontology/lab/run_duty_pattern_test.py",
+    "tests/test_duties.py::test_bodies_services_passives_and_the_present_tense_are_read"
    ],
    "new_work": "run_failure_batteries.py duty-misses (this PR); issue to widen the reader or the definition",
    "issues": [
