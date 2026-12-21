@@ -11,6 +11,7 @@ API answers from is also written as a folder of JSON files, shaped by what the p
     data/changed_sections.json  the sections of laws whose note names the act that changed the law last, with what rests on each
     data/service_area_forecasts.json  SSB's projection of each line's age group per kommune, with the cost carried forward
     data/service_types.json    the project's draft list of the services of kommuner, each with its legal basis (unreviewed)
+    data/explore.json          the slice the Explore view draws: service types, their sections and laws, regulations, references, latest changes
     data/catalogue_services.json  the services registered in Felles datakatalog
     data/service_areas.json    service areas linked to sections (unreviewed), with users and cost per area and per kommune
     data/law_decisions.json    the law decisions of the sessions read from Stortinget, each with its acts, cases, events and votes
@@ -272,6 +273,8 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
     if has_services:
         writer.write("data/service_types.json", api.service_types_of(db))
         writer.write("data/catalogue_services.json", [dict(r) for r in db.execute('SELECT * FROM "catalogue_service" ORDER BY id')])
+        # The slice the Explore view draws (issue #185): the same function the API's /v1/explore answers with.
+        writer.write("data/explore.json", {"build": manifest["build_id"], **api.explore_graph(db)})
 
     # --- duty candidates: every row, in the order of each law (only when the build has them) --------------------------
     has_duties = bool(_rows(db, "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'duty_candidate'"))
@@ -321,6 +324,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "forms_list": [api.FORMS_ARE, api.FORMS_LICENCE],
         "form": [api.FORMS_ARE, api.FORMS_NOT_IN_PACK, api.FORMS_LICENCE],
         "forms_outside": [api.FORMS_NOT_IN_PACK, api.FORMS_ARE, api.FORMS_LICENCE],
+        "explore": [api.EXPLORE_IS, api.SERVICE_TYPES_ARE, api.CURRENT_LAW_ONLY],
     }
     writer.write("data/build.json", {
         "build": {"id": manifest["build_id"], "law_data_as_of": (manifest["notes"].get("law_graph") or {}).get("pack_dates")},
@@ -337,7 +341,8 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
                        "law_decisions": provenance("storting_case_decision", "storting_case"), "law_decision": provenance("storting_case_decision", "storting_case", "storting_vote"),
                        "duties": provenance("duty_candidate", "document"), "document_duties": provenance("duty_candidate", "section"),
                        "screening": provenance("document_indicator", "document"), "document_screening": provenance("section_indicator", "section"), "forms_list": provenance("form"),
-                       "forms": provenance("form_link", "form"), "form": provenance("form", "form_link"), "forms_outside": provenance("form_link", "form")},
+                       "forms": provenance("form_link", "form"), "form": provenance("form", "form_link"), "forms_outside": provenance("form_link", "form"),
+                       "explore": provenance(*api.EXPLORE_TABLES)},
         "has_forms": has_forms,
         "feeds": (["feed/changes.xml"] + (["feed/changes-with-forms.xml"] if has_forms else [])) if site_url else [],
         "has_screening": has_screening,
@@ -354,7 +359,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
                        "document_changes": api.ASSERTED, "document_origin": api.ASSERTED, "law_decisions": api.ASSERTED, "law_decision": api.ASSERTED, "service_areas": api.CURATED, "service_area": api.CURATED, "service_types": api.CURATED_TYPES, "service_type": api.CURATED_TYPES,
                        "catalogue_services": api.ASSERTED, "changed_sections": api.CHANGED_STATEMENTS, "document_changed_sections": api.CHANGED_STATEMENTS,
                        "service_area_kommuner": api.COUNTED_FROM_SSB, "service_area_kommune": api.FORECAST_STATEMENTS, "screening": api.COUNTED, "document_screening": api.COUNTED, "duties": api.SUGGESTED, "document_duties": api.SUGGESTED, "forms": api.FORMS_STATEMENTS, "forms_list": api.FORMS_STATEMENTS, "form": api.FORMS_STATEMENTS,
-                       "forms_outside": api.FORMS_STATEMENTS},
+                       "forms_outside": api.FORMS_STATEMENTS, "explore": api.EXPLORE_STATEMENTS},
         "notes": manifest["notes"],
         "tables": [{k: t[k] for k in ("table", "rows", "sha256")} for t in manifest["tables"]],
     })
