@@ -25,20 +25,30 @@ const docName = (title, short) => short ? short.split(" – ")[0] : title;
 // A document with no articles has its sections made from its parts, and such a section's number is Lovdata's own name for
 // the part: "kapII", "kap3", "vedlegg3" (issue #224). It is a chapter or an appendix, shown by its own label ("Kapittel II",
 // "Vedlegg 3") and never with "§" before the internal name. ogl_publish.api.section_label keeps the same rule.
-const PART_WORDS = { kapittel: "Kapittel", kap: "Kapittel", vedlegg: "Vedlegg", del: "Del" };
+// A rule of a convention is named the same way: "regel1", "regel53a" (issue #241).
+const PART_WORDS = { kapittel: "Kapittel", kap: "Kapittel", vedlegg: "Vedlegg", del: "Del", regel: "Regel" };
 // The prefix also matches a slug made from a title ("Delegering", "Vedlegg-til-punkt-11"); such a title starts with the same
 // word and is then shown alone, so no head is made from the slug.
-const sectionPart = number => { const m = /^(kapittel|kap|vedlegg|del)[-_]?(.*)$/i.exec(String(number || "")); return m ? [PART_WORDS[m[1].toLowerCase()], m[2]] : null; };
+const sectionPart = number => { const m = /^(kapittel|kap|vedlegg|del|regel)[-_]?(.*)$/i.exec(String(number || "")); return m ? [PART_WORDS[m[1].toLowerCase()], m[2]] : null; };
 // Without its title, a part's name says its number only when it is a figure or a roman numeral of two letters or more
 // ("kap3", "kapII"). One letter may be a chapter letter ("kapA") or the first letter of the title ("kapR" for "Råd og
 // utvalg"), and the name alone cannot tell which: the word alone is given. A slug made from a title ("Delegering",
 // "Vedlegg-til-punkt-11") names no part at all (QA on PR 237).
 const PART_NUMBER = /^(\d+[a-z]?|[IVXLCDM]{2,})$/, PART_LETTER = /^[A-Z]?$/, NO_PART_NAMED = "Del av dokumentet";
+// "§" is written only before a section number: digits, a letter after them, sub-numbers and a run of sections ("7", "120a",
+// "8A-1", "2-1-1", "14–91"). Lovdata names the other parts of a document itself (issue #241): an article inside a named part
+// of a convention or an annex ends in "a" and its number ("oas-a1", "lk-p1-aIII", "ctt-a45bis") and is shown as that article;
+// any other name is made from the part's title ("Kjøleutstyr", "Barn-og-barndom", "Rule-A") and the title alone is shown, or,
+// without the title, "Del av dokumentet". ogl_publish.api.section_head keeps the same rule.
+const SECTION_NUMBER = /^\d+[A-Za-z]*(?:[-–]\d+[A-Za-z]*)*$/, ARTICLE_TAIL = /^[a-zæøå0-9]+(?:-[a-zæøå0-9]+)*-a(\d+[a-z]*|[IVXLCDM]+)$/;
 // A section's head alone: "§ 3", "art. 5" (or as the caller writes an article), or what a part's name alone can say of it.
 function sectionHead(number, art) {
   const n = String(number || ""), part = sectionPart(n);
   if (part) return PART_NUMBER.test(part[1]) ? part[0] + " " + part[1] : PART_LETTER.test(part[1]) ? part[0] : NO_PART_NAMED;
-  return n.startsWith("art-") ? (art || "Art. ") + n.slice(4) : "§ " + n;
+  if (n.startsWith("art-")) return (art || "Art. ") + n.slice(4);
+  if (SECTION_NUMBER.test(n)) return "§ " + n;
+  const article = ARTICLE_TAIL.exec(n);
+  return article ? (art || "Art. ") + article[1] : NO_PART_NAMED;
 }
 // A section's head and title, as a reader names it.
 function sectionLabel(number, title, art) {
@@ -54,7 +64,9 @@ function sectionLabel(number, title, art) {
   }
   const said = /^(kapittel|vedlegg|del)\s+(\S+?)[.:]?(\s|$)/i.exec(t);
   if (said && said[2] === n) return t;   // a part whose number is a bare figure, titled "Kapittel 3. …": the title says what it is
-  return head + (t && !t.startsWith("§") ? " " + t : "");
+  const ownTitle = t && !t.startsWith("§") ? t : "";   // a title that is only "§ " and the name says nothing
+  if (head === NO_PART_NAMED) return ownTitle || head;
+  return head + (ownTitle ? " " + ownTitle : "");
 }
 function marked(snippet) {  // "[word]" from the API becomes <mark>word</mark>; everything is set as text
   const out = [];
