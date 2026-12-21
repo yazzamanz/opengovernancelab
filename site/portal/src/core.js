@@ -248,3 +248,10 @@ function repealNotes(d) {
   }
   return out.length ? el("div", {}, out) : null;
 }
+// Lovdata's link goes to another document, but the words beside it name none, and the document it stands in has a
+// section with the same number (issue #313). A mark: the link is shown as Lovdata has it.
+function ownNumberNote(row) {
+  return row.own_section_number == null ? null : el("div", { class: "soft" }, el("span", { class: "tag warn" }, "Usikker lenke"),
+    "Henvisningen følger Lovdatas lenke. Ordene ved siden av nevner ikke et annet dokument, og ", docName(row.from_document_title, row.from_document_short_title),
+    " har selv en " + sectionHead(row.own_section_number) + ". Lenken kan gå til feil dokument. Den er merket, ikke rettet.");
+}

@@ -12,6 +12,7 @@ from typing import Any, Iterable
 from bs4 import BeautifulSoup, NavigableString, Tag
 
 from .errors import InputError
+from .own_numbers import names_no_other_document
 from .validate import assert_valid, load_schema
 
 AGENT_NAME = "law_graph_agent"
@@ -714,6 +715,10 @@ class GraphBuilder:
         self._edge_ordinal = 0
         self._ref_keys: dict[str, str] = {}
         self.section_ids_by_number: dict[str, list[str]] = {}
+        # Edges made from links that go to a section of another document and whose own words are a section number alone,
+        # each with every such link it was read from (issue #313). See mark_own_numbers.
+        self.bare_links: dict[tuple[str, str, str], list[Tag]] = {}
+        self._named_links: set[tuple[str, str, str]] = set()
 
     def add_node(self, node: dict[str, Any], *, allow_existing: bool = False) -> str:
         node_id = str(node["id"])
@@ -856,6 +861,39 @@ class GraphBuilder:
             kept.append({**edge, "to": reference, "id": f"edge:{edge['type']}:{edge['from']}:{reference}:{ordinal}"})
         self.edges[:] = kept
         return moved
+
+    def note_link(self, source_id: str, anchor: Tag, label: str, target_law: str | None, target_section: str) -> None:
+        """Remember a link to a section of another document, for mark_own_numbers."""
+        if not target_law or target_law == self.lov_id:
+            return
+        key = (source_id, target_law, target_section.lower())
+        if BARE_NUMBER_RE.fullmatch(label):
+            self.bare_links.setdefault(key, []).append(anchor)
+        else:
+            self._named_links.add(key)
+
+    def mark_own_numbers(self) -> int:
+        """Set ``own_section_number`` on an edge whose link can as well mean a section of its own document (issue #313).
+
+        That is: the link's words are a section number alone, the words beside it name no other document, and this
+        document has a section with that number. The edge still goes where Lovdata's link goes. When the same section
+        names the target in several places, all of them must be like this. Returns how many edges were marked.
+        """
+        numbers = {number.lower(): number for number in self.section_ids_by_number}
+        references = {node["id"]: node for node in self.nodes if node["type"] == "reference"}
+        marked = 0
+        for edge in self.edges:
+            target = references.get(edge["to"])
+            if edge["type"] != "HENVISER_TIL" or target is None:
+                continue
+            key = (edge["from"], str(target.get("target_law")), str(target.get("target_section")).lower())
+            links = self.bare_links.get(key)
+            if not links or key in self._named_links or key[2] not in numbers:
+                continue
+            if all(names_no_other_document(*_text_beside(anchor)) for anchor in links):
+                edge["own_section_number"] = numbers[key[2]]
+                marked += 1
+        return marked
 
     def resolve_references(self) -> None:
         """Mark same-law reference targets resolved once all sections exist.
@@ -1290,6 +1328,37 @@ def _extract_conditions(builder: GraphBuilder, parent_id: str, texts: Iterable[s
         builder.add_edge("CONTAINS", parent_id, condition_id, evidence="conditional phrasing")
 
 
+# A link whose words are a section number and nothing else: "§ 3-2", "§§ 6", "13".
+BARE_NUMBER_RE = re.compile(rf"§{{0,2}}\s*{SECTION_BODY}", re.UNICODE)
+_BLOCK_TAGS = frozenset({"article", "section", "div", "p", "li", "ul", "ol", "table", "tr", "td", "h1", "h2", "h3", "h4", "h5", "h6"})
+
+
+def _text_beside(anchor: Tag) -> tuple[str, str]:
+    """The text of the section before and after a link, with a line break between blocks and without Lovdata's notes."""
+    section = anchor.find_parent("article", class_="legalArticle") or anchor.find_parent("section") or anchor.parent
+    before: list[str] = []
+    after: list[str] = []
+    side = before
+
+    def walk(node: Tag) -> None:
+        nonlocal side
+        for child in node.children:
+            if child is anchor:
+                side = after
+            elif isinstance(child, NavigableString):
+                side.append(str(child))
+            elif isinstance(child, Tag) and not _is_skipped(child) and not _has_class(child, "changesToParent"):
+                block = child.name in _BLOCK_TAGS
+                if block:
+                    side.append("\n")
+                walk(child)
+                if block:
+                    side.append("\n")
+
+    walk(section)
+    return tuple(re.sub(r"\s*\n\s*", "\n", re.sub(r"[^\S\n]+", " ", "".join(part))) for part in (before, after))
+
+
 def _href_law_id(href: str | None) -> str | None:
     if not href:
         return None
@@ -1659,6 +1728,7 @@ def _extract_structure_refs(
                 evidence=href or "anchor citation",
                 mark_linked=True,
             )
+            builder.note_link(source_id, anchor, label, target_law, section)
             letter_tail = None
             if re.fullmatch(r"\d+(?:-\d+)?", str(section)):
                 letter_tail = LETTER_RANGE_TAIL_RE.match(following)
@@ -1680,6 +1750,8 @@ def _extract_structure_refs(
                     target_law=target_law,
                     evidence="linked section list",
                 )
+                for number in cont:  # "§§ 27, 29": one link, and the words beside it are beside the whole list
+                    builder.note_link(source_id, anchor, label, target_law, number)
             _cover_label_in_texts(label, target_law=target_law, extra_after=following)
         else:
             # Named-law link without § — still emit the law reference, then §§ ranges after it. A chapter link carries
@@ -2637,6 +2709,7 @@ def parse_law_html(
 
     _ingest_metadata_edges(builder, soup, law_node_id)
     builder.move_links_off_shared_numbers()
+    builder.mark_own_numbers()
     builder.resolve_references()
     _add_headings_above(builder, law_node_id, lov_id, nesting)
     # valid_from/valid_to stay on the law node only (never copy dateInForce onto

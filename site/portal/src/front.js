@@ -226,7 +226,7 @@ function referenceItem(row, incoming) {
     row.to_kind === "section" ? [" ", link("section/" + enc(row.to_id), sectionHead(row.to_section_number))] : null);
   else to = el("span", {}, row.citation || row.href || "ukjent mål", " ", el("span", { class: "tag" }, "ikke plassert på et dokument i datagrunnlaget"));
   return el("li", {}, el("span", { class: "tag" }, TYPE[row.type] || row.type), incoming ? from : to,
-    el("div", { class: "soft" }, "Lest fra: ", row.evidence || "ikke oppgitt"));
+    el("div", { class: "soft" }, "Lest fra: ", row.evidence || "ikke oppgitt"), ownNumberNote(row));
 }
 
 async function references(container, path, incoming, type) {

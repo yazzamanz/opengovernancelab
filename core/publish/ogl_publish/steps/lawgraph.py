@@ -87,6 +87,9 @@ REFERENCE = Table(
         Column("href", description="the link as the source wrote it, when it is not placed"),
         Column("target_law"), Column("target_section"),
         Column("evidence", description="what in the source the reference was read from"),
+        Column("own_section_number", description="a mark on a HENVISER_TIL row (issue #313): the source's link goes to another document, the words "
+                                                 "beside it name none, and the document it stands in has a section with this number. The link can "
+                                                 "go to the wrong document. It is not corrected; null on every other row"),
     ))
 
 TABLES = (DOCUMENT, CHAPTER, SECTION, REFERENCE)
@@ -143,7 +146,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
             "to_document_id": document_of.get(target["id"]) if placed else None,
             "citation": None if placed else target.get("citation"), "href": None if placed else target.get("href"),
             "target_law": None if placed else target.get("target_law"), "target_section": None if placed else target.get("target_section"),
-            "evidence": edge.get("evidence"),
+            "evidence": edge.get("evidence"), "own_section_number": edge.get("own_section_number"),
         }
         references.append(row)
         if placed:
@@ -218,6 +221,11 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     build.check_none("lawgraph: a placed reference lands on a row", (r["id"] for r in references if r["to_id"] is not None and r["to_id"] not in known))
     build.check_none("lawgraph: a legal basis (HJEMLER) is one a regulation's header states, never one read from running text",
                      (r["id"] for r in references if r["type"] == "HJEMLER" and (r["evidence"] != HEADER_BASIS or r["from_kind"] != "forskrift")))
+    own_numbers = {(r["document_id"], r["number"].lower()) for r in build.rows("section")}
+    build.check_none("lawgraph: a link marked with an own section number goes to another document, and its own has that number",
+                     (r["id"] for r in references if r["own_section_number"] is not None and (
+                         r["type"] != "HENVISER_TIL" or r["to_document_id"] == r["from_document_id"]
+                         or (r["from_document_id"], r["own_section_number"].lower()) not in own_numbers)))
     build.check("lawgraph: the graph is not empty", bool(documents) and bool(sections), f"{len(documents)} documents, {len(sections)} sections")
     build.check_none("lawgraph: every document has an in-force state when the graph names the day of its pack",
                      [k for k, v in state.items() if v["as_of"] and v["state"] not in inforce.STATES])
@@ -227,7 +235,8 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
         # When the law data is from is read from the graph, which has it from the packs. It is not typed by hand.
         build.state(INPUT, as_of="; ".join(f"{name} {dates[name]}" for name in sorted(dates)))
     build.notes["law_graph"] = {key: meta.get(key) for key in ("schema_version", "source", "pack_dates", "files", "documents",
-                                                               "documents_without_sections", "resolved_reference_edges")}
+                                                               "documents_without_sections", "resolved_reference_edges",
+                                                               "links_whose_words_fit_an_own_section")}
     build.notes["law_graph"]["references_not_placed"] = sum(1 for r in references if r["to_id"] is None)
     build.notes["law_graph"]["in_force_states"] = {kind: {str(s): n for s, n in sorted(Counter(str(state[k]["state"]) for k, node in nodes.items()
                                                                                                 if node["type"] == kind).items())}
