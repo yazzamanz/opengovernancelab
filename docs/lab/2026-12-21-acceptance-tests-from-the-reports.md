@@ -1,0 +1,82 @@
+---
+title: "Acceptance tests from the reports: what the supervisory and government reports ask for, and how QA checks it"
+type: lab
+date: 2026-12-21
+status: proposed
+source: "Riksrevisjonen Dokument 3:15 (2025-2026); Innst. 53 S (2026-2027); NOU 2026: 1; Menon 46/2022; Menon 143/2026; DFØ 2017:1 and 2025:1; the Danish evaluation of digitaliseringsklar lovgivning (2025)"
+related:
+  issues: [122, 198, 214, 215, 216, 217, 219, 220, 226, 232, 233, 234, 235]
+  prs: []
+---
+
+# Acceptance tests from the reports
+
+The backlog rests on a handful of reports that say what the state and kommuner lack. This note turns what they ask for into tests the QA session can run. It has three layers:
+
+1. **A catalogue of needs**, `core/ontology/lab/report_requirements/requirements.json`. Each need (R-01 to R-13) has where it is written, what would show it is met, how it is checked and which issues build it. Quotes are verbatim; summaries are our English wording and are marked as such.
+2. **Fixtures from the reports**, in the same folder. The 40 indicators of Menon 46/2022 (law section → indicator → data source), the 13 candidate changes of Menon 143/2026, and seven outside counts of kommune duties, each with what the count left out.
+3. **Tests at three depths**:
+   - `tests/test_report_requirements.py` runs in CI with no packs. It checks the fixtures are whole and traceable, that every cited section parses to a Lovdata id, that replaced laws are flagged, and that the runner reports the right thing on a hand-made graph.
+   - `core/ontology/lab/run_report_requirements.py GRAPH.json --out DIR` runs on the full law graph. It reports, for each cited section, whether the graph has it as exactly one section, whether the duty reader marks it, and how many laws and regulations refer to it. It sets our duty count beside the outside counts.
+   - The persona tasks below are done on the live portal, by a person or a browser session (issue #226).
+
+Nothing here says a need is met. Most are not yet built; the catalogue says so in `state_today`.
+
+## What the reports ask for, in one line each
+
+| Need | Strongest source | How it is checked | Issues |
+| --- | --- | --- | --- |
+| R-01 One overview of kommune duties from the law text | Riksrevisjonen Dok. 3:15 ch. 12.6.2: "det ikke foreligger noen totaloversikter"; Menon 2022 ch. 11.2 | lab run | #122, #214, #232 |
+| R-02 Each requirement traced to section, indicator and data source | Menon 2022 table 7.1 | pytest | #232, #233 |
+| R-03 Requirements outside law kept apart | Menon 2026 p. 14 (18 of 40 outside law and regulation) | pytest | #214, #216 |
+| R-04 Replaced laws never counted as current | Menon 2022 cites barnevernloven 1992 | pytest | #232 |
+| R-05 Our count beside the others, with what each left out | Dok. 3:15, NOU 2026: 1, Menon 2022 | pytest, lab run | #122, #214 |
+| R-06 How far kommuner meet each duty | Menon 2022: average a little over 80 per cent | persona P-2 | #233 |
+| R-07 Who supervises each duty, with what powers | Dok. 3:15 ch. 5.8 | lab, not written | #234 |
+| R-08 Reporting duties, for "tell us once" | Menon 2026 measure 20 | lab, not written | #235 |
+| R-09 Every provision that refers to a rule before it changes | Innst. 53 S; Menon 2026 table 3-2 | lab run | #216 |
+| R-10 Impact assessments see alternatives and who is hit | DFØ: alternatives not assessed in 65 per cent of cases (2023) | persona P-4 | #216, #219 |
+| R-11 Legal terms defined once | Danish evaluation ch. 4 | lab, not written | #217 |
+| R-12 Model output shown as such, never deciding | AGENTS.md rule 4; AI Act | pytest (existing) | #220 |
+| R-13 Gains measured, not claimed | Danish evaluation; Menon 2026 | manual | #198, #219 |
+
+## How QA runs the lab check
+
+```
+# GRAPH.json is the corpus graph from core/agents/law_graph_agent/benchmarks/build_corpus_graph.py (both Lovdata packs)
+python core/ontology/lab/run_report_requirements.py GRAPH.json --out /tmp/rr
+```
+
+Read three numbers first:
+
+- `menon2022_indicators.summary.refs_by_graph_status`: how many cited sections the graph has. Everything other than `ok` and the three replaced-law references is a gap to explain.
+- `share_marked` and its interval: the share of cited law sections the duty reader marks. A low share is not a failure of Menon; it is how much the reader misses on duties a report found important.
+- `counts_side_by_side`: our count next to 420/564, 450/550 and the others. The point is to explain the difference (#214), not to win.
+
+`law_sections_not_marked` is the list to read by hand: each is a duty an outside report measured that our reader does not find.
+
+## Persona tasks for the live portal
+
+Each task has a pass mark a person can judge in a minute. Do them after each deploy (issue #226). Do not send the feedback form during a test: it opens a public issue.
+
+**P-1 Kommunedirektør: "What must my kommune do in helse og omsorg?"** (R-01)
+From the page for one kommune, find the duties in helse- og omsorgstjenesteloven. Pass: the list shows section numbers that link to Lovdata, says how it was made and that a person has not checked every row, and § 3-2 is on it.
+
+**P-2 Byggesaksleder: "Do we meet the supervision duty?"** (R-06, #215)
+Find plan- og bygningsloven § 25-1 and the KOSTRA figure for byggtilsyn for one kommune. Pass: the section, the table number (13124 or its successor) and the year of the figure are on one page. Menon 2022 found 36.7 per cent of kommuner reported no time spent on supervision in 2020; the page should make that kind of gap visible.
+
+**P-3 Kommunejurist: "This duty moved to a new law. Where is it now?"** (R-04)
+Search for barnevernloven § 4-5 (1992). Pass: the portal says the law is replaced and points to barnevernsloven (2021), or says plainly that it cannot.
+
+**P-4 Utreder in a ministry: "Who is hit if we change this section?"** (R-09, R-10)
+Pick forvaltningsloven § 28. Pass: in under ten minutes the adviser finds the laws and regulations that refer to it, and the kommune cost tables that bear on the area, without leaving the portal.
+
+**P-5 Any user: "Was this written by a model?"** (R-12)
+Open any summary or proposal text. Pass: it says it was made by AI and has not been checked by a person, where that is so.
+
+## Limits
+
+- The fixtures were typed from the reports by an AI session. Each row says where in the report it stands, so a person can check it; none has been checked by a person yet.
+- Forty indicators are those Menon could measure with public data. They are not a random sample of kommune duties and cannot give a recall figure for the reader as a whole.
+- The duty reader reads laws only. Regulation sections can be found in the graph but are never marked.
+- The page numbers are the report's printed numbers where we checked them, and PDF pages where marked "(PDF)".

@@ -1,0 +1,178 @@
+{
+ "source": "Menon Economics, rapport 143/2026, «Godt begrunnet, hver for seg», for KS",
+ "read": "2026-12-21, whole report with appendices, by an AI session",
+ "what_this_is": "The 13 requirements Menon flags for further assessment, with the legal basis as the report states it. The report says the bases are its own assessment and 'må kontrolleres' (p. 22), checked against Lovdata by AI (p. 48).",
+ "generated_by": {
+  "agent": "Claude Code",
+  "model": "claude-opus-5-5",
+  "date": "2026-12-21",
+  "how": "typed from full-text reading of the reports"
+ },
+ "review_status": "unreviewed",
+ "reviewed_by": null,
+ "known_slips_in_the_source": [
+  "Measure 21: appendix C gives forurensningsforskriften § 11-3 k, table 3-6 says 'kapittel 14'.",
+  "Forvaltningsloven §§ 28 and 34 are cited while the report also notes a new forvaltningslov was passed in June 2025 (p. 22).",
+  "Measure 20 is listed under 'Forskrift' but its basis is 'kommuneloven og forskrifter'."
+ ],
+ "licence": {
+  "claimed": null,
+  "verified": false,
+  "note": "Only measure names in our words and the legal bases as written."
+ },
+ "candidates": [
+  {
+   "id": "M26-K01",
+   "rank": 1,
+   "measure_in_report": 20,
+   "measure": "«Tell oss en gang» in state reporting",
+   "as_written": "kommuneloven og forskrifter, rundskriv, tildelingsbrev, KOSTRA-veiledning",
+   "refs": [],
+   "change_by": "administrative",
+   "where_in_report": "table 3-2, pp. 17-18; appendix C, pp. 52-55"
+  },
+  {
+   "id": "M26-K02",
+   "rank": 2,
+   "measure_in_report": 35,
+   "measure": "Limit application and reporting requirements in grant schemes",
+   "as_written": "Bestemmelser om økonomistyring i staten",
+   "refs": [],
+   "change_by": "administrative",
+   "where_in_report": "table 3-2, pp. 17-18; appendix C, pp. 52-55"
+  },
+  {
+   "id": "M26-K03",
+   "rank": 3,
+   "measure_in_report": 13,
+   "measure": "Widen the kommune's power to set climate and nature requirements in plans",
+   "as_written": "plan- og bygningsloven §§ 11-9 til 11-11 og § 12-7",
+   "refs": [
+    "https://lovdata.no/dokument/NL/lov/2008-06-27-71/§11-9",
+    "https://lovdata.no/dokument/NL/lov/2008-06-27-71/§11-10",
+    "https://lovdata.no/dokument/NL/lov/2008-06-27-71/§11-11",
+    "https://lovdata.no/dokument/NL/lov/2008-06-27-71/§12-7"
+   ],
+   "change_by": "law",
+   "where_in_report": "table 3-2, pp. 17-18; appendix C, pp. 52-55"
+  },
+  {
+   "id": "M26-K04",
+   "rank": 4,
+   "measure_in_report": 15,
+   "measure": "Simpler building applications for measures that protect nature",
+   "as_written": "byggesaksforskriften (SAK10), krav til byggesøknad",
+   "refs": [
+    "https://lovdata.no/dokument/SF/forskrift/2010-03-26-488"
+   ],
+   "change_by": "regulation",
+   "where_in_report": "table 3-2, pp. 17-18; appendix C, pp. 52-55"
+  },
+  {
+   "id": "M26-K05",
+   "rank": 5,
+   "measure_in_report": 4,
+   "measure": "End complaint handling in the municipal council as the normal rule",
+   "as_written": "forvaltningsloven § 28 andre ledd",
+   "refs": [
+    "https://lovdata.no/dokument/NL/lov/1967-02-10/§28"
+   ],
+   "change_by": "law",
+   "where_in_report": "table 3-2, pp. 17-18; appendix C, pp. 52-55"
+  },
+  {
+   "id": "M26-K06",
+   "rank": 6,
+   "measure_in_report": 16,
+   "measure": "Exemption from the plan duty and differentiated dispensation rules",
+   "as_written": "plan- og bygningsloven §§ 12-1 og 19-2",
+   "refs": [
+    "https://lovdata.no/dokument/NL/lov/2008-06-27-71/§12-1",
+    "https://lovdata.no/dokument/NL/lov/2008-06-27-71/§19-2"
+   ],
+   "change_by": "law",
+   "where_in_report": "table 3-2, pp. 17-18; appendix C, pp. 52-55"
+  },
+  {
+   "id": "M26-K07",
+   "rank": 7,
+   "measure_in_report": 23,
+   "measure": "Repeal the requirements in circular R-35 that lack a legal basis",
+   "as_written": "rundskriv R-35",
+   "refs": [],
+   "change_by": "administrative",
+   "where_in_report": "table 3-2, pp. 17-18; appendix C, pp. 52-55"
+  },
+  {
+   "id": "M26-K08",
+   "rank": 8,
+   "measure_in_report": 39,
+   "measure": "Stop the county governor testing decisions against circulars",
+   "as_written": "praksis etter sosialtjenesteloven; tilsynsveiledere og instruks",
+   "refs": [
+    "https://lovdata.no/dokument/NL/lov/2009-12-18-131"
+   ],
+   "change_by": "administrative",
+   "where_in_report": "table 3-2, pp. 17-18; appendix C, pp. 52-55"
+  },
+  {
+   "id": "M26-K09",
+   "rank": 9,
+   "measure_in_report": 28,
+   "measure": "Remove the requirement of an individual decision for low-threshold advice",
+   "as_written": "R-35, jf. sosialtjenesteloven § 17",
+   "refs": [
+    "https://lovdata.no/dokument/NL/lov/2009-12-18-131/§17"
+   ],
+   "change_by": "interpretation_or_law",
+   "where_in_report": "table 3-2, pp. 17-18; appendix C, pp. 52-55"
+  },
+  {
+   "id": "M26-K10",
+   "rank": 10,
+   "measure_in_report": 29,
+   "measure": "Withdraw the interpretive statement on 'up to' decisions",
+   "as_written": "Arbeids- og velferdsdirektoratets tolkningsuttalelse, desember 2021",
+   "refs": [],
+   "change_by": "administrative",
+   "where_in_report": "table 3-2, pp. 17-18; appendix C, pp. 52-55"
+  },
+  {
+   "id": "M26-K11",
+   "rank": 11,
+   "measure_in_report": 12,
+   "measure": "Allow inter-municipal special complaint boards",
+   "as_written": "forvaltningsloven § 28; kommuneloven kapittel 17-20",
+   "refs": [
+    "https://lovdata.no/dokument/NL/lov/1967-02-10/§28",
+    "https://lovdata.no/dokument/NL/lov/2018-06-22-83"
+   ],
+   "change_by": "law",
+   "where_in_report": "table 3-2, pp. 17-18; appendix C, pp. 52-55"
+  },
+  {
+   "id": "M26-K12",
+   "rank": 12,
+   "measure_in_report": 14,
+   "measure": "Simpler repeal of zoning plans",
+   "as_written": "plan- og bygningsloven § 12-14",
+   "refs": [
+    "https://lovdata.no/dokument/NL/lov/2008-06-27-71/§12-14"
+   ],
+   "change_by": "law",
+   "where_in_report": "table 3-2, pp. 17-18; appendix C, pp. 52-55"
+  },
+  {
+   "id": "M26-K13",
+   "rank": 13,
+   "measure_in_report": 21,
+   "measure": "Change the definition of a built-up area",
+   "as_written": "forurensningsforskriften § 11-3 bokstav k",
+   "refs": [
+    "https://lovdata.no/dokument/SF/forskrift/2004-06-01-931/§11-3"
+   ],
+   "change_by": "regulation",
+   "where_in_report": "table 3-2, pp. 17-18; appendix C, pp. 52-55"
+  }
+ ]
+}
