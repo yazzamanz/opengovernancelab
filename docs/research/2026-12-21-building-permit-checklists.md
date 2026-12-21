@@ -29,7 +29,7 @@ sources:
 
 # Checklists for building permits
 
-An AI session wrote this. Pages were read through a tool that passes the text through a small model, so counts must be taken again from the raw data before they are used.
+An AI session wrote this. The counts of DiBK's lists were made by a program from the raw data of 21 December 2026. The other pages were read through a tool that passes the text through a small model.
 
 ## Answer
 
@@ -39,8 +39,11 @@ An AI session wrote this. Pages were read through a tool that passes the text th
 
 - **Form.** JSON, one list for each of eight application types (ES, ET, FA, IG, MB, NV, RS, TA). Example: point 1.1 rests on "pbl. § 21-2 syvende ledd".
 - **Standing.** DiBK requires case systems to be able to use the latest version (requirement 036).
-- **Not every point has a legal basis.** For temporary permits to use a building (MB), read whole, 26 of 39 points have one. DiBK's list for automatic approval of chimney renovation has 13 points, 9 with a basis.
-- **Some references look wrong.** A few say "pbl. § 6-4" where SAK10 § 6-4 is probably meant. That is our reading, for a lawyer to confirm.
+- **Size.** 441 different points across the eight lists, 409 of them DiBK's own. The same point can stand in several lists.
+- **Just over half have a legal basis:** 252 of 441, and 223 of DiBK's 409.
+- **They name about 80 different sections** of plan- og bygningsloven, SAK10, TEK17 and forvaltningsloven, and a few in other acts. Each section number we could read is in Lovdata's packs.
+- **Eight points name the wrong act.** Points 1.12, 1.82, 2.1, 6.3, 6.8, 10.1, 11.8 and 15.2 say "pbl. § 6-4", which is "Statlig arealplan". SAK10 § 6-4, "Rammetillatelse", fits what they are about. Two points (6.33, 6.34) write "§ 28.10" for § 28-10. This is our reading, for DiBK or a lawyer to confirm.
+- **Neighbour notice is covered better than deadlines.** pbl § 21-3 is the basis of five points. Deadlines (pbl § 21-7, SAK10 chapter 7) stand in two points, and pbl § 21-8 in none that we could read.
 - **It changes often.** A key must be a dated copy.
 - **Stavanger.** The supplier says the first automatic approval, on 18 September 2026, follows DiBK's list "punkt for punkt".
 - **Nesodden.** "Rundt 300 punkter" is the journalist's wording, not a figure from the kommune. Nesodden's own points in DiBK's service are open: 10 for one-step applications, 7 with a basis, mostly the municipal plan.
@@ -48,13 +51,12 @@ An AI session wrote this. Pages were read through a tool that passes the text th
 ## What we do not know
 
 - The licence. None was found, so nothing from the lists is stored in this repository.
-- The total number of points. Two lists were not read and others were cut off.
-- Whether the lists cover neighbour notice (pbl § 21-3) and deadlines (pbl §§ 21-7 and 21-8, SAK10 chapter 7). A bill, Prop. 35 L (2026–2027), changes §§ 21-4, 21-7 and 21-8, so entries on deadlines need a date.
+- Whether an entry on deadlines will last. A bill, Prop. 35 L (2026–2027), changes pbl §§ 21-4, 21-7 and 21-8, so entries need a date.
 - No kommune's or KS's list with a section on every point was found. The search was short.
 
 ## Proposal
 
-1. Ask DiBK for the licence and the total number of points.
-2. Start with MB and the chimney list, and only the points with a stated basis.
+1. Ask DiBK for the licence, and tell them about the eight references.
+2. Use the 223 points of DiBK's own that have a stated basis.
 3. Compare the sections named with what the graph has, and give a lawyer a sample. A stated basis is the authority's word. It is not proof that nothing else applies.
 4. Keep empty points apart: they mean "not stated", not "no basis".
