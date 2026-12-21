@@ -10,6 +10,10 @@
     {
      "method_version": 1,
      "rules": "0637e9a926194999fac2aec959af79b2529bab74e293e4cb7b5cf103a5d7c6a2"
+    },
+    {
+     "method_version": 2,
+     "rules": "b145f207bdd08d4a2912f3aebaec9507d505a7b556016250c2e5fc9e7c9fbad9"
     }
    ]
   },
@@ -20,7 +24,13 @@
    "versions": [
     {
      "method_version": 1,
-     "rules": "02a9e7f9790c70044831fdafbaae3ed807c25218ecac2c34affc184a1091f390"
+     "rules": "02a9e7f9790c70044831fdafbaae3ed807c25218ecac2c34affc184a1091f390",
+     "same_answers": [
+      {
+       "rules": "1cf1a90a0ce09f7a0cfdcb682f650c0a6527e5da043b3c06949395e23b8ca874",
+       "checked": "#288 takes the rule of duty reader version 1 by name instead of through the duty reader. All 3,815 records, the report and the 416 duty sections are equal before and after, on the law graph from the packs of 19 Dec 2026 that CI pins (6ac0e724, 5d554d7c)."
+      }
+     ]
     }
    ]
   },

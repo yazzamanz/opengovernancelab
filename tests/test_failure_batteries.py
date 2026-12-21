@@ -90,6 +90,11 @@ def test_every_sentence_form_the_duty_reader_gets_right_today_it_still_does():
     assert broken == []
 
 
+def test_the_duty_reader_misses_only_the_passive_that_names_nobody():
+    record = runner.run_constructions()
+    assert record["missed"] == ["passive"] and record["false_marks"] == []
+
+
 def test_the_citation_run_counts_passes_and_lists_what_fails():
     record = runner.run_citations()
     fixture = load("citation_cases.json")
@@ -117,10 +122,11 @@ GRAPH = [
     law("2025-06-20-81", valid_from=None, date_in_force_raw="Kongen bestemmer"),
     law("2030-01-01-1", valid_from="2030-01-01"),
     *section("2001-01-01-1", 1, "Kommunen skal sørge for et tilbud."),
-    *section("2001-01-01-1", 2, "Kommunestyret skal selv vedta planen."),
+    *section("2001-01-01-1", 2, "Skoleeier skal ha et forsvarlig system."),
     *section("2001-01-01-1", 3, "Det skal utarbeides en plan for tilbudet i kommunen."),
     *section("2001-01-01-1", 4, "Kommunen kan gi forskrift om gebyr."),
     *section("2001-01-01-1", 5, "Forordning (EU) 2016/679 gjelder som lov, jf. EØS-avtalen."),
+    *section("2001-01-01-1", 6, "Kommunestyret skal selv vedta planen."),
     *section("2025-06-20-81", 1, "Kommunen skal gi veiledning."),
     *section("2030-01-01-1", 1, "Loven gjelder fra 2030."),
 ]
@@ -139,7 +145,8 @@ def test_duty_misses_sorts_unmarked_sections_by_the_form_that_hid_them():
     record = runner.run_duty_misses(GRAPH)
     forms = record["unmarked_by_form"]
     assert forms["kommune_body_as_subject"] == 1 and forms["passive_duty"] == 1 and forms["power_kan"] == 1
-    assert "section:2001-01-01-1:p1" not in {s for ids in record["sample_to_read_by_hand"].values() for s in ids}
+    # p1 names the kommune, p6 its council: both are marked, so neither is a miss
+    assert not {"section:2001-01-01-1:p1", "section:2001-01-01-1:p6"} & {s for ids in record["sample_to_read_by_hand"].values() for s in ids}
     assert record["review_status"] == "unreviewed"
 
 

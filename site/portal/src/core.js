@@ -10,6 +10,36 @@ const issuedUnder = r => r.type === "HJEMLER" && r.evidence === HEADER_BASIS;
 const basisInText = r => r.type === "HJEMLER" && r.evidence !== HEADER_BASIS;
 const KIND = { law: "Lov", forskrift: "Forskrift" };
 
+// ---- day and night (issue #316) ---------------------------------------------------------------------------
+// The page follows the system's setting until the reader chooses. The choice is data-theme on the root element, which the
+// colour tokens in styles.css read, and it is kept in the reader's own browser where the browser allows it; a kept choice
+// is set as the first thing the page's script does. Utforsk follows through color-scheme.
+const theme = {
+  dark: () => document.documentElement.dataset.theme ? document.documentElement.dataset.theme === "dark" : !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches),
+  // The button says what a press gives: "Natt" by day, "Dag" by night. aria-pressed says whether night is on.
+  paint(button) {
+    const dark = theme.dark(), [sign, word] = button.children;
+    button.setAttribute("aria-pressed", String(dark));
+    button.setAttribute("aria-label", dark ? "Bytt til dagvisning" : "Bytt til nattvisning");
+    sign.textContent = dark ? "☀" : "☾"; word.textContent = dark ? "Dag" : "Natt";
+  },
+  choose(button) {
+    const next = theme.dark() ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem("lovgraf.tema", next); } catch (error) { /* kept for this visit only */ }
+    theme.paint(button);
+  },
+};
+{
+  try { const kept = localStorage.getItem("lovgraf.tema"); if (kept === "dark" || kept === "light") document.documentElement.dataset.theme = kept; } catch (error) { /* no kept choice */ }
+  const button = document.getElementById("tema");
+  if (button && button.children && button.children.length === 2) {
+    theme.paint(button);
+    button.addEventListener("click", () => theme.choose(button));
+    if (window.matchMedia) window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => theme.paint(button));
+  }
+}
+
 function el(tag, attrs, ...children) {
   const node = document.createElement(tag);
   for (const [key, value] of Object.entries(attrs || {})) {
