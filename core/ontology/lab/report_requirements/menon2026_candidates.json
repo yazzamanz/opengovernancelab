@@ -2,6 +2,14 @@
  "source": "Menon Economics, rapport 143/2026, «Godt begrunnet, hver for seg», for KS",
  "read": "2026-12-21, whole report with appendices, by an AI session",
  "what_this_is": "The 13 requirements Menon flags for further assessment, with the legal basis as the report states it. The report says the bases are its own assessment and 'må kontrolleres' (p. 22), checked against Lovdata by AI (p. 48).",
+ "generated_by": {
+  "agent": "Claude Code",
+  "model": "claude-opus-5-5",
+  "date": "2026-12-21",
+  "how": "typed from full-text reading of the reports"
+ },
+ "review_status": "unreviewed",
+ "reviewed_by": null,
  "known_slips_in_the_source": [
   "Measure 21: appendix C gives forurensningsforskriften § 11-3 k, table 3-6 says 'kapittel 14'.",
   "Forvaltningsloven §§ 28 and 34 are cited while the report also notes a new forvaltningslov was passed in June 2025 (p. 22).",

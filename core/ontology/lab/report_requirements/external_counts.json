@@ -1,5 +1,13 @@
 {
  "what_this_is": "Counts of kommune duties and related documents that outside reports give. They are the yardstick issue #214 compares the duty reader with. Each is stated as the source states it, with what the source left out.",
+ "generated_by": {
+  "agent": "Claude Code",
+  "model": "claude-opus-5-5",
+  "date": "2026-12-21",
+  "how": "typed from full-text reading of the reports"
+ },
+ "review_status": "unreviewed",
+ "reviewed_by": null,
  "counts": [
   {
    "id": "C-01",

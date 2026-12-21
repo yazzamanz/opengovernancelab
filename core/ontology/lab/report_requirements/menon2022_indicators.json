@@ -2,6 +2,14 @@
  "source": "Menon Economics, rapport 46/2022, «Ståa i norske kommuner. En kartlegging av kommunenes oppfyllelse av lovpålagte oppgaver», for Generalistkommuneutvalget",
  "read": "2026-12-21, whole report, by an AI session; the owner supplied the PDF",
  "what_this_is": "The legal requirements Menon measured compliance with, one row per indicator in table 7.1 (40 unique; the emergency 24-hour offer is counted once although the report lists it under two areas). Each row gives the requirement as the report's tables state it, the section as the report writes it, and the Lovdata address of that section. The address is built from the Lovdata links in the report's appendix 2.",
+ "generated_by": {
+  "agent": "Claude Code",
+  "model": "claude-opus-5-5",
+  "date": "2026-12-21",
+  "how": "typed from full-text reading of the reports"
+ },
+ "review_status": "unreviewed",
+ "reviewed_by": null,
  "what_this_is_not": "Not a list of all duties, and not a measure of quality (report ch. 2.1). No compliance figures are copied here; only the requirement, the section, the kind of requirement and the data source.",
  "licence": {
   "claimed": null,

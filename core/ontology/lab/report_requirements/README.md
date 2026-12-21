@@ -13,5 +13,7 @@ Fixtures that turn what outside reports ask for into things a test can check. Th
 `tests/test_report_requirements.py` checks these files in CI. `../run_report_requirements.py GRAPH.json --out DIR`
 checks the full law graph against them.
 
-The rows were typed from the reports by an AI session and have not yet been checked by a person. Each says where in
+The rows were typed from the reports by an AI session and have not yet been checked by a person. Each file says so in its
+data: `generated_by` names the agent, model and date, and `review_status` is `unreviewed` until a person named in
+`reviewed_by` has checked it (AGENTS.md rule 4). The runner copies these marks into its record. Each says where in
 the report it stands. A row may be corrected, never made to fit the graph.

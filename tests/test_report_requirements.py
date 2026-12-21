@@ -105,6 +105,27 @@ def test_external_counts_are_well_formed():
         assert c["source"] and c["left_out"], c["id"]
 
 
+# --- the AI mark (AGENTS.md rule 4) ---------------------------------------------------------------------------
+
+@pytest.mark.parametrize("name", runner.FIXTURES)
+def test_every_fixture_is_marked_as_generated_and_unreviewed(name):
+    data = load(name)
+    assert data.get("generated_by"), name
+    assert data["generated_by"].get("agent") and data["generated_by"].get("model") and data["generated_by"].get("date"), name
+    assert data.get("review_status") in {"unreviewed", "reviewed"}, name
+    if data["review_status"] != "unreviewed":
+        assert data.get("reviewed_by"), f"{name} says it is reviewed but names no reviewer"
+
+
+def test_record_is_unreviewed_while_any_fixture_is():
+    fixtures = {name: load(name) for name in runner.FIXTURES}
+    assert runner.marks(fixtures)["review_status"] == "unreviewed"
+    checked = {name: {**data, "review_status": "reviewed", "reviewed_by": "a person"} for name, data in fixtures.items()}
+    assert runner.marks(checked)["review_status"] == "reviewed"
+    checked[runner.FIXTURES[0]] = {**checked[runner.FIXTURES[0]], "reviewed_by": None}
+    assert runner.marks(checked)["review_status"] == "unreviewed"
+
+
 # --- the requirement catalogue ----------------------------------------------------------------------------
 
 def test_requirements_catalogue():
@@ -186,6 +207,8 @@ def test_runner_command_writes_the_record(tmp_path):
     graph.write_text(json.dumps({"nodes": NODES, "edges": EDGES}), "utf-8")
     assert runner.main([str(graph), "--out", str(tmp_path / "out")]) == 0
     record = json.loads((tmp_path / "out/report_requirements.json").read_text("utf-8"))
-    assert record["type"] == "report_requirements_check"
+    assert record["type"] == "report_requirements_check" and record["review_status"] == "unreviewed"
+    assert set(record["fixtures"]) == set(runner.FIXTURES)
+    assert all(m["generated_by"] and m["review_status"] == "unreviewed" for m in record["fixtures"].values())
     assert record["menon2022_indicators"]["summary"]["rows"] == 40
     assert record["menon2026_candidates"]["summary"]["rows"] == 13

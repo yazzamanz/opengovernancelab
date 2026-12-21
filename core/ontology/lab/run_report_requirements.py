@@ -28,7 +28,8 @@ from ogl_ontology.lawgraph import LawGraph, referring_to
 
 HERE = Path(__file__).with_name("report_requirements")
 LIMITS = (
-    "The fixtures were typed from the reports by an AI session. A person should check a row before it is cited.",
+    "The fixtures were typed from the reports by an AI session and carry review_status 'unreviewed' until a person "
+    "named in reviewed_by has checked them. A person should check a row before it is cited.",
     "Menon 2022 names some duties by law and chapter, not by section. Those rows are reported as having no section.",
     "Some indicators cite acts that have since been replaced: barnevernloven 1992 (now 2021) and the 2006 regulation to "
     "opplæringslova (the new opplæringslova of 2023 has its own). They show where the law has moved on, not a fault in the graph.",
@@ -102,8 +103,23 @@ def summarise(rows: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
+FIXTURES = ("menon2022_indicators.json", "menon2026_candidates.json", "external_counts.json", "requirements.json")
+MARK = ("generated_by", "review_status", "reviewed_by")
+
+
+def marks(fixtures: Mapping[str, Mapping[str, Any]]) -> dict[str, Any]:
+    """Who made each fixture and whether a person has checked it (AGENTS.md rule 4), copied into the record.
+
+    The record is ``unreviewed`` while any fixture is.
+    """
+    by_file = {name: {key: data.get(key) for key in MARK} for name, data in fixtures.items()}
+    reviewed = bool(by_file) and all(m["review_status"] == "reviewed" and m["reviewed_by"] for m in by_file.values())
+    return {"review_status": "reviewed" if reviewed else "unreviewed", "fixtures": by_file}
+
+
 def check(nodes: list[dict[str, Any]], edges: list[dict[str, Any]], indicators: Mapping[str, Any], menon2026: Mapping[str, Any],
-          counts: Mapping[str, Any], laws: Mapping[str, str | None] | None = None) -> dict[str, Any]:
+          counts: Mapping[str, Any], laws: Mapping[str, str | None] | None = None,
+          requirements: Mapping[str, Any] | None = None) -> dict[str, Any]:
     graph = LawGraph(nodes, edges)
     found = candidates(nodes)
     duty_sections = {r["section"] for r in found["records"]}
@@ -111,6 +127,7 @@ def check(nodes: list[dict[str, Any]], edges: list[dict[str, Any]], indicators: 
     m26 = check_rows(graph, menon2026["candidates"], duty_sections, laws)
     return {
         "type": "report_requirements_check",
+        **marks({name: data for name, data in zip(FIXTURES, (indicators, menon2026, counts, requirements)) if data is not None}),
         "duty_reader_method_version": METHOD_VERSION,
         "menon2022_indicators": {"summary": summarise(m22), "rows": m22},
         "menon2026_candidates": {"summary": summarise(m26), "rows": m26},
@@ -131,7 +148,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     data = json.loads(args.graph.read_text("utf-8"))
     result = check(data["nodes"], data["edges"], load("menon2022_indicators.json"), load("menon2026_candidates.json"),
-                   load("external_counts.json"))
+                   load("external_counts.json"), requirements=load("requirements.json"))
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / "report_requirements.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", "utf-8")
     print(json.dumps({k: result[k]["summary"] for k in ("menon2022_indicators", "menon2026_candidates")}
