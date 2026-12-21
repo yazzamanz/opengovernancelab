@@ -85,3 +85,9 @@ for a code marker for 75 minutes before asking the owner for the Deploys page; k
 meanwhile, since that adds no build. Previews are also QA's only real-source build for hosts QA cannot reach (SSB,
 Helsedirektoratet): if previews are narrowed to site/ (PR 246), the first real-source build of a data PR is
 production, so check the new tables in live build.json after every such deploy.
+
+## A page's heading is not always the document's title (PR 249, issue 261)
+A connector that keeps a page's `<h1>` as a document's title is only right when one page is one document. Helsedirektoratet puts each chapter of a rundskriv on its own page, so the `<h1>` is the chapter's heading. Unit tests on one stored page cannot show this; reading the live block can. **Check:** when a field is named `*_title`, open two records from different pages of the same source and see whether they share the title they should share.
+
+## After every production deploy, run live_check.py
+`scripts/qa/live_check.py --base <live> --export <export of the merged main> --expect-flag <new flags>` compares live build.json's flags and tables with the export and requests a seeded sample of real paths. A flag that is missing live usually means the deploy hasn't landed yet, not that the code is wrong. Check what main's export.py writes before treating it as a bug. A stale export gives table differences that reflect its age, not the deploy.
