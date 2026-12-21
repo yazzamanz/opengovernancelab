@@ -200,7 +200,7 @@ const exploreView = (() => {
         svg("circle", { r: r.toFixed(1), fill: `url(#xpg-${n.t})` }), svg("circle", { r: r.toFixed(1), fill: "url(#xpg-dk)" }),
         svg("circle", { class: "rim", r: (r - 0.75).toFixed(1), style: "opacity:" + (id === sel ? 1 : 0.45) }),
         n.recent ? svg("circle", { class: "chgmark", cx: (r * 0.75).toFixed(1), cy: (-r * 0.75).toFixed(1), r: "3.5" }) : null,
-        named ? svg("text", { class: id === sel ? "big" : "", x: (r + 5).toFixed(1), y: "4" }, label(n, on)) : null);
+        named ? svg("text", { class: id === sel ? "big" : "", x: (r + 5).toFixed(1), y: "4" }, label(n, on), n.unreviewed ? svg("tspan", { class: "draft" }, " · ikke validert") : null) : null);
     }));
     ring();
   }

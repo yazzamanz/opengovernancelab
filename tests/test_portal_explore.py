@@ -55,6 +55,7 @@ def test_a_draft_service_type_is_marked_wherever_the_view_shows_it_or_hands_it_o
     assert 'const draft = n => n.unreviewed ? [" ", el("span", { class: "badge" }, "Ikke validert")] : null;' in JS
     assert 'const note = n => n.unreviewed ? "Ikke validert: utkast laget av en AI-sesjon" : "";' in JS
     # in the details, the lists, the table, the keyboard hint, the choice of one service, and what is copied or downloaded
+    assert 'n.unreviewed ? svg("tspan", { class: "draft" }, " · ikke validert") : null' in JS   # on the label in the graph too (QA on PR 195)
     assert JS.count("draft(n)") >= 3 and "draft(x.n)" in JS and '" · Ikke validert"' in JS and '" (ikke validert)"' in JS
     assert JS.count('"Merknad"') == 2 and JS.count("note(n)") == 2
     assert "Utkast til tjenestetype laget av en AI-sesjon. Ingen jurist har vurdert det." in JS

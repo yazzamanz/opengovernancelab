@@ -18,6 +18,7 @@
   #xp #xp-title:focus{outline:none;box-shadow:none}
   #xp .news .close{flex:none;display:flex;align-items:center;height:100%;padding:0 16px;color:#fff;font-size:14px;font-weight:600;border-left:1px solid #ffffff22;background:#ffffff14}
   #xp .news .close:hover{background:#ffffff26}
+  #xp svg tspan.draft{fill:var(--warn);font-weight:400}
   #xp .saverow{display:flex;gap:6px;margin-top:8px}
   #xp .saverow input{height:36px}
   #xp .saved .one{display:inline-flex}
