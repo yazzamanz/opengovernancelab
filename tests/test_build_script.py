@@ -78,3 +78,18 @@ def test_the_build_script_runs_the_helsedirektoratet_connector_before_the_build(
     connector = script.index("-m helsedirektoratet commentaries")
     assert connector < script.index("-m ogl_publish build")
     assert 'OGL_HELSEDIR_DIR' in script
+
+
+@pytest.mark.skipif(shutil.which("bash") is None, reason="needs bash")
+def test_the_build_script_gives_the_gate_drafts_only_when_a_file_is_named():
+    """The script's own call of the build, run with echo for Python (issue #256)."""
+    script = SCRIPT.read_text("utf-8")
+    call = script[script.index('"$PYTHON" -m ogl_publish build'):]
+    call = call[:call.index("--publish") + len("--publish")]
+
+    def words(**more):
+        env = {k: v for k, v in os.environ.items() if k != "OGL_MODEL_DRAFTS"} | {"PYTHON": "echo"} | more
+        return subprocess.run(["bash", "-c", call], env=env, capture_output=True, text=True, timeout=60, check=True).stdout
+
+    assert "--model-drafts" not in words() and words().rstrip().endswith("--publish")
+    assert "--model-drafts a file.jsonl --out" in words(OGL_MODEL_DRAFTS="a file.jsonl")

@@ -66,7 +66,11 @@ The batteries do not depend on each other. Give each to its own subagent with th
 - `python core/ontology/lab/run_failure_batteries.py duty-misses GRAPH.json --out /tmp/b4`. Report `unmarked_by_form` and `laws_with_most_unmarked_forms`. Read the 15 sampled sections for `kommune_body_as_subject` and `passive_duty` and say how many put a duty on the kommune. That count is the evidence #254 needs.
 - With PR 239 merged: `run_report_requirements.py` and compare `law_sections_not_marked` with the forms found here.
 
-**B-5 Model answers** (F-10, F-11). Waits for #201 and #202. Until then: check that no page shows model text without the AI mark (rule 4), and report BLOCKED for the rest.
+**B-5 Model answers** (F-10, F-11). Repository and full graph.
+- `pytest -q tests/test_model_text_gate.py`. The gate (`ogl_publish.modeltext`, #256) lets a stored draft into a build only when its citations, its quotes and the premise of its question hold.
+- `python core/ontology/lab/run_model_text_gate.py questions GRAPH.json --out /tmp/b5`. Report `drawn`, `drawn_wrong` and `written`. On the packs of 19 Dec 2026 the gate finds all 126 drawn false premises and none in 40 controls, and 14 of 17 written ones with none found in 6 true ones. The drawn questions have one form per kind, so they test names and graph, not how people write.
+- `python core/ontology/lab/run_model_text_gate.py score GRAPH.json DRAFTS.jsonl --out /tmp/b5` gives the share a model corrected or declined. BLOCKED until #201 has a model's drafts; no model has been scored.
+- Check that no page shows model text without the AI mark (rule 4).
 
 **B-6 SSB joins** (F-12, F-13, F-14). Repository and live portal.
 - `pytest -q tests/test_ssb_regions.py tests/test_ssb_pxweb.py tests/test_kostra_functions.py tests/test_kostra_portal.py tests/test_ssb_service_users.py`.
