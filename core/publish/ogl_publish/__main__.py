@@ -15,7 +15,6 @@ LOVTIDEND = "Kilde: Lovdata, Norsk Lovtidend avd. I (Lovdatas åpne data)."
 STORTINGET = "Kilde: Stortinget, data.stortinget.no (NLOD)."
 SSB = "Kilde: Statistisk sentralbyrå, KOSTRA (tabell 12367, 12364, 14522, 11980, 12275, 12003) og befolkning."
 FDK = "Kilde: Digitaliseringsdirektoratet, Felles datakatalog (data.norge.no)."
-REGELIDE = "Kilde: Regel-IDE, åpen tjenestekatalog (FinnurO)"
 LOVDATA = "Inneholder data under Norsk lisens for offentlige data (NLOD 2.0) tilgjengeliggjort av Stiftelsen Lovdata."
 
 
@@ -83,8 +82,8 @@ def _build(args: argparse.Namespace) -> int:
     if args.regelide:
         # Regel-IDE's open service catalogue (issue #209), read by the connector at a pinned commit. The catalogue states NLOD 2.0 in its
         # own data, so the licence is verified; the step checks the statement again. The owner said yes to the source on 21 December 2026.
-        inputs.append(Input(name=regelide.INPUT, path=str(args.regelide), source="regel-ide (FinnurO), read by public_services", licence="NLOD-2.0",
-                            licence_verified=True, attribution=REGELIDE, content_sha256=regelide.records_sha256(args.regelide), sha256_covers=regelide.COVERS))
+        inputs.append(Input(name=regelide.INPUT, path=str(args.regelide), source=regelide.SOURCE, licence=regelide.LICENCE,
+                            licence_verified=True, attribution=regelide.ATTRIBUTION, content_sha256=regelide.records_sha256(args.regelide), sha256_covers=regelide.COVERS))
         steps.append(regelide.run)
     if args.duties:
         # This project's own reading of the laws in the graph: the words are Lovdata's, the marking is ours and is not reviewed.

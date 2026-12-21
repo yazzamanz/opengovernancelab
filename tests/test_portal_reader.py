@@ -90,6 +90,7 @@ REQUESTS: list[tuple[str, dict]] = [
     ("/service-types", {}), ("/service-types/service_type:proving", {}), ("/service-types/service_type:gammel-proving", {}),
     (f"/sections/{S2}/service-types", {}), (f"/sections/{R1}/service-types", {}),
     ("/catalogue-services", {"limit": 200}), ("/catalogue-services", {"limit": 1, "after": "1"}), ("/catalogue-services", {"authority": "Prøvingsetaten", "limit": 200}),
+    ("/regelide-services", {}), (f"/sections/{S1}/regelide-services", {}), (f"/sections/{R1}/regelide-services", {}), (f"/sections/{S2}/regelide-services", {}),
     ("/service-areas", {}), ("/service-areas/service_area:proving", {}), ("/service-areas/service_area:proving/kommuner", {"limit": 200}),
     ("/service-areas/service_area:proving/kommuner", {"line": "cost:proving-annet", "limit": 1, "after": "1"}),
     (f"/sections/{S2}/service-areas", {}), (f"/sections/{S1}/service-areas", {}),
@@ -131,7 +132,7 @@ def test_the_reader_gives_what_the_api_gives(both):
             if route.endswith(f"{LAW}/forms"):
                 assert (mine["page"]["links"], mine["page"]["forms"]) == (theirs["page"]["links"], theirs["page"]["forms"])
             continue
-        if "service-types" in route or route == "/catalogue-services":   # the whole answer, with the catalogue's totals
+        if "service-types" in route or "regelide" in route or route == "/catalogue-services":   # the whole answer, with the catalogue's totals
             assert all(mine.get(k) == theirs.get(k) for k in ("data", "caveats", "caveats_nb", "provenance", "statements", "page")), (route, params)
             continue
         if "service-areas" in route:   # the whole answer: the links, the figures, what the answer says of itself, and the page of a line's kommuner

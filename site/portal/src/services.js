@@ -281,7 +281,7 @@ function regelideMark(body) {  // who made the text, said next to the text itsel
 }
 function regelideItem(t, section) {  // one service; on a section's page the other sections it names are left out
   return el("li", {}, el("strong", {}, t.title), " ", el("span", { class: "tag draft" }, "Forslag fra KI"),
-    t.authorities.length ? el("span", { class: "tag", style: "margin-left:8px" }, "gis av " + t.authorities.map(a => a.name).join(", ")) : null,
+    t.authorities.length ? el("div", { class: "soft" }, "Gis av: " + t.authorities.map(a => a.name).join(", ")) : null,
     t.description ? el("div", { class: "soft" }, t.description) : null,
     section ? null : el("ul", { class: "list" }, t.legal_basis.map(b => el("li", {},
       b.in_build ? link("section/" + enc(b.section_id), docName(b.document_title, b.document_short_title) + " " + sectionName(b.section_number)) : (b.ref || b.eli),
