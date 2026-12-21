@@ -53,6 +53,17 @@ function graphPlaces(W, sizes) {
   const column = (count, x, side) => Array.from({ length: count }, (_, row) => { const y = cy + (row - (count - 1) / 2) * step; return { x, y, end: [x + side * 84, y] }; });
   return { H, cx, cy, at: [...column(left, 92, 1), ...column(slots - left, W - 92, -1)] };
 }
+// A label cut to the width it has in the picture, measured in the page's own font: letters differ too much in width for
+// a number of characters to say what fits.
+let pen;   // made at the first picture: the tests run this file without a page
+function fitted(text, width, font) {
+  let t = String(text || "");
+  pen ||= document.createElement("canvas").getContext("2d");
+  pen.font = font + " " + getComputedStyle(document.body).fontFamily;
+  if (pen.measureText(t).width <= width) return t;
+  while (t && pen.measureText(t.trimEnd() + "…").width > width) t = t.slice(0, -1);
+  return t.trimEnd() + "…";
+}
 // One picture of a node and what is nearest to it. Every node is a link; the same content stands as lists below it,
 // so nothing is only in the picture.
 function focusGraph(centre, groups) {
@@ -66,6 +77,8 @@ function focusGraph(centre, groups) {
   let slot = 0;
   const place = () => at[slot++];
   const box = (x, y, w, h, cls, first, second, hash, title, onClick) => {
+    first = fitted(first, w - 16, "600 13px");   // the sizes of .n1 and .n2 in styles.css
+    second = second && fitted(second, w - 16, "400 11.5px");
     const inner = [svg("rect", { x: x - w / 2, y: y - h / 2, width: w, height: h, rx: 8, class: "node " + cls }),
       svg("text", { x, y: second ? y - 3 : y + 5, "text-anchor": "middle", class: "n1" }, first), second ? svg("text", { x, y: y + 14, "text-anchor": "middle", class: "n2" }, second) : null];
     if (!hash && !onClick) return svg("g", {}, svg("title", {}, title), inner);
@@ -78,7 +91,7 @@ function focusGraph(centre, groups) {
     for (const n of g.picked) {
       const { x, y, end } = place();
       lines.append(svg("line", { x1: cx, y1: cy, x2: end[0], y2: end[1], class: "edge " + kind.cls + " " + kind.line }));
-      nodes.append(box(x, y, 168, 46, kind.cls, short(n.label, 24), n.sub ? short(n.sub, 28) : null, n.hash, kind.label + ": " + n.label + (n.sub ? ", " + n.sub : "")));
+      nodes.append(box(x, y, 168, 46, kind.cls, n.label, n.sub, n.hash, kind.label + ": " + n.label + (n.sub ? ", " + n.sub : "")));
     }
     if (g.nodes.length > g.picked.length) {
       const { x, y, end } = place();
@@ -87,7 +100,7 @@ function focusGraph(centre, groups) {
         kind.label + ": " + (g.nodes.length - g.picked.length) + " til, se listen under", () => { const t = document.getElementById("liste-" + g.key) || document.getElementById("liste-alle"); if (t) { t.scrollIntoView(); t.focus({ preventScroll: true }); } }));
     }
   }
-  nodes.append(box(cx, cy, 210, 58, "centre", short(centre.label, 26), centre.sub ? short(centre.sub, 32) : null, null, centre.label));
+  nodes.append(box(cx, cy, 210, 58, "centre", centre.label, centre.sub, null, centre.label));
   root.append(lines, nodes);
   const legend = el("ul", { class: "legend", "aria-label": "Tegnforklaring" }, shown.map(g => el("li", {}, el("span", { class: "swatch " + KINDS_OF_LINK[g.key].cls + " " + KINDS_OF_LINK[g.key].line, "aria-hidden": "true" }), KINDS_OF_LINK[g.key].label + " (" + number(g.nodes.length) + ")")));
   return el("figure", { class: "graphbox" }, root, legend);
@@ -261,7 +274,7 @@ async function documentView(id) {
   const onDocument = await formsOn("/documents/" + enc(id) + "/forms");
   const seenForms = new Set();
   const skjema = onDocument ? onDocument.data.map(formNode).filter(n => !seenForms.has(n.hash) && seenForms.add(n.hash)) : [];
-  const picture = focusGraph({ label: short(docName(d.title, d.short_title), 26), sub: KIND[d.kind] || d.kind }, [
+  const picture = focusGraph({ label: docName(d.title, d.short_title), sub: KIND[d.kind] || d.kind }, [
     { key: "paragraf", nodes: most, max: 4 }, { key: "hjemmel", nodes: byDocument(issuedUnder), max: 3 }, { key: "hjemmeltekst", nodes: byDocument(basisInText), max: 2 }, { key: "henviser", nodes: byDocument(r => r.type === "HENVISER_TIL"), max: 3 },
     { key: "eu", nodes: euNodes, max: 3 }, { key: "sistendret", nodes: lastChange.map(c => ({ label: actWords(c.act_href), sub: c.in_force ? "i kraft " + day(c.in_force) : null, hash: null })), max: 1 },
     { key: "skjema", nodes: skjema, max: 3 },
