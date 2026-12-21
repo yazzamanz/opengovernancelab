@@ -19,6 +19,7 @@ import random
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -74,7 +75,7 @@ def export_paths(root):
 
 def check_path(base, path):
     """Return None if the path is fine, else a short reason."""
-    status, ctype, body = get(base + path)
+    status, ctype, body = get(base + urllib.parse.quote(path))  # paths may hold å, ø, æ
     if status != 200:
         return f"{path} {status or ctype}"
     ext = Path(path).suffix

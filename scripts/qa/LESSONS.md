@@ -97,3 +97,9 @@ A connector that keeps a page's `<h1>` as a document's title is only right when 
 
 ## When a source is blocked here, say so and check it live
 SSB is blocked in QA's environment, so service-area tables cannot be built from the real files. Test on the fixture build (`make_build` from tests/test_publish.py, exported with `--site site/portal`), write "real data not tested" in the review, and check the named sections on the live site after the deploy.
+
+## Never guess a section id from its number (live check of PR 251)
+I opened `kapittel-15-paragraf-2` for barnevernsloven § 15-2 and saw "not linked". The real id is `kapittel-16-paragraf-2`, because ids follow the pack's structure, not the printed number. Take ids from the data (`service_areas.json`, the `section` table, a citation-search link), never from the number. This is the same mistake as guessing file paths.
+
+## Percent-encode paths with æ, ø and å
+The word index has files such as `data/search/w-åm.json`. urllib refuses non-ASCII in a URL, so `live_check.py` quotes every path.
