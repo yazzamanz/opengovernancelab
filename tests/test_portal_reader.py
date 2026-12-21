@@ -336,7 +336,7 @@ def test_a_view_can_be_taken_along_as_a_note_and_as_a_brief_for_the_readers_own_
     assert 'if (name && name !== "search" && name !== "assistant") takeAway(name);' in page and 'name === "assistant" ? assistantView()' in page
     assert '"Kopier som notat"' in page and '"Til KI-assistenten din"' in page and '"Kopier utdrag og oppgave"' in page
     assert 'node.matches(".tag") ? " [" + inner.trim() + "] "' in page                    # "Ikke validert" goes along, in brackets
-    assert 'const LEFT_OUT = "button, input, select, textarea, svg, label, script, .takeaway, .trail, [hidden]"' in page
+    assert 'const LEFT_OUT = "button, input, select, textarea, svg, label, script, .takeaway, .trail, .not-in-note, [hidden]"' in page
     assert "Behold merkingen [Ikke validert] når du gjengir noe som har den." in page and "Kall ikke et lavere tall en innsparing." in page
     assert "Lovgraf Norge er et privat initiativ og ikke en offentlig tjeneste." in page and "Utdraget er ikke en juridisk vurdering." in page
     assert "Lovgraf Norge sender ingenting til noen assistent, og skriver ingen svar." in page
@@ -356,3 +356,23 @@ def test_llms_txt_names_only_files_the_export_writes_and_carries_the_rules():
     assert "feed/changes.xml" in text and "changes.xml" in export
     for words in ("review_status: unreviewed", "A lower figure is not a saving", "is not thereby repealed", "not legal advice"):
         assert words in text
+
+
+def test_the_role_is_a_lens_over_the_same_pages_and_hides_nothing():
+    """What can be read from the source (issue #159): the reader's role puts its tasks first, every card is still
+    shown, the choice is kept in the reader's own browser, and no banner claims what is not so."""
+    import re
+
+    page = (ROOT / "site" / "portal" / "index.html").read_text("utf-8")
+    assert '<label class="lens" for="vis-som">Vis som <select id="vis-som"></select></label>' in page
+    for name in ("Kommuneleder", "Utreder", "Høringsinstans", "Stortingsrådgiver", "Næringsrådgiver", "Kommunejurist", "Skjemaeier"):
+        assert f'name: "{name}"' in page
+    assert "rest = NOW.filter(c => !mine.includes(c))" in page and "rest.map(taskCard)" in page and "mine.map(taskCard)" in page   # the two lists are all of NOW
+    assert "Rollen setter oppgavene dine først. Alt annet står under, og ingenting er skjult. Valget ligger i din egen nettleser." in page
+    assert 'localStorage.getItem("lovgraf." + key)' in page and "catch (error) { return kept[key] || null; }" in page     # a browser that keeps nothing holds the choice for the visit
+    assert "tjenestene prosjektet har lest ut av lovene (utkast, ikke validert)" in page and "tjenestene loven krever" not in page   # QA on PR 168
+    used = set(re.findall(r'roles: \[([^\]]*)\]', page) and re.findall(r'"([a-z]+)"', " ".join(re.findall(r'roles: \[([^\]]*)\]', page))))
+    assert used == {"kommuneleder", "utreder", "horingsinstans", "storting", "naering", "jurist", "skjemaeier"}   # every role has a task, and no task names a role that is not there
+    assert "Kommuneleder · arbeidsflate" in page and "Det erstatter ikke kommunens egne systemer eller en juridisk vurdering." in page
+    for claim in ("Digitaliseringsdirektoratet", "KI-innovatør", "agent-presisjon", "AI-spor"):
+        assert claim not in page
