@@ -5,7 +5,7 @@ date: 2026-12-21
 status: proposed
 source: "the owner's request on 21 Dec 2026 ('optimize the user surfaces for the key personas; start with exploring the whole scope to make a total concept that makes sense'); a walk of every route of the live portal at 1920, 1440 and 375 px on 21 Dec 2026, and a read of the portal source, the persona research and the backlog, by a UI session (AI). No interviews and no user test."
 related:
-  issues: [159, 160, 161, 162, 163, 164, 181, 185, 201, 202, 226, 256, 257, 266, 267, 281]
+  issues: [159, 160, 161, 162, 163, 164, 181, 185, 201, 202, 226, 256, 257, 266, 267, 281, 296, 297, 298, 299, 300, 301, 302, 303, 304, 305, 306, 307, 308]
   prs: []
 depends_on: "issue #281 (the layout shell on office screens, with another builder); the persona research in docs/research/2026-12-21-personas-and-interaction-ideas.md"
 ---
@@ -273,41 +273,41 @@ Issue #257 then runs the battery per route (keyboard, axe-core in the test brows
 
 ## 9. The plan: fourteen steps, one issue and one pull request each
 
-Each step ships alone, changes no data, adds no dependency, and has a test for the behaviour it changes and screenshots at 1920, 1440 and 375 px. The issue numbers are filled in when the issues are filed.
+Each step ships alone, changes no data, adds no dependency, and has a test for the behaviour it changes and screenshots at 1920, 1440 and 375 px.
 
 **Phase A: the frame**
 
 | Step | What | Issue |
 |---|---|---|
 | A0 | The layout shell on office screens and the lighter focus ring (another builder) | #281 |
-| A1 | A page title and one `h1` per route; focus to the heading; no live region on `main`; the search field cleared outside search | to be filed |
-| A2 | The menu by thing and tool, with the current item marked; "Om dataene" as its own route | to be filed |
-| A3 | One header row with search in it on wide screens; a folded menu at 375 px | to be filed |
-| A4 | The start page: search, grouped tasks, "Sist sett"; one breadcrumb per page | to be filed |
-| A5 | Plain words: no ids, codes or project jargon in running text; "KI" everywhere; the English reasoning | to be filed |
+| A1 | A page title and one `h1` per route; focus to the heading; no live region on `main`; the search field cleared outside search | #296 |
+| A2 | The menu by thing and tool, with the current item marked; "Om dataene" as its own route | #297 |
+| A3 | One header row with search in it on wide screens; a folded menu at 375 px | #298 |
+| A4 | The start page: search, grouped tasks, "Sist sett"; one breadcrumb per page | #299 |
+| A5 | Plain words: no ids, codes or project jargon in running text; "KI" everywhere; the English reasoning | #300 |
 
 **Phase B: the pages**
 
 | Step | What | Issue |
 |---|---|---|
-| B1 | The page template (head, key facts, main, rail) on the section and law pages | to be filed |
-| B2 | The shared data table, first on forms (with law and agency filters) and duty candidates | to be filed |
-| B3 | The kommune page: the picker first and remembered, service areas as a table, the long list folded | to be filed |
-| B4 | "Vis som" as a lens on every page, without navigating | to be filed |
+| B1 | The page template (head, key facts, main, rail) on the section and law pages | #301 |
+| B2 | The shared data table, first on forms (with law and agency filters) and duty candidates | #302 |
+| B3 | The kommune page: the picker first and remembered, service areas as a table, the long list folded | #303 |
+| B4 | "Vis som" as a lens on every page, without navigating | #304 |
 
 **Phase C: the tools**
 
 | Step | What | Issue |
 |---|---|---|
-| C1 | Utforsk in the shared frame and colours, opened on a thing, with a still change list | to be filed |
-| C2 | Lovlab from the rail, and the lab for a whole law | to be filed |
+| C1 | Utforsk in the shared frame and colours, opened on a thing, with a still change list | #305 |
+| C2 | Lovlab from the rail, and the lab for a whole law | #306 |
 
 **Phase D: AI text and accessibility**
 
 | Step | What | Issue |
 |---|---|---|
-| D1 | The KI block with its fail-closed test, first on the service type's reasoning | to be filed |
-| D2 | Reflow at 375 px on the catalogue and assistant pages; then the battery and statement | to be filed, with #257 |
+| D1 | The KI block with its fail-closed test, first on the service type's reasoning | #307 |
+| D2 | Reflow at 375 px on the catalogue and assistant pages; then the battery and statement | #308 and #257 |
 
 Phase A comes first because every later step stands in its frame. B2 is the step that turns a failing persona task (Næringsrådgiver) into a passing one, and can be moved up if the owner wants a visible gain early.
 
