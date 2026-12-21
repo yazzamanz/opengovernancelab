@@ -125,6 +125,47 @@ function more(body, load) {
   button.addEventListener("click", async () => { button.disabled = true; await load(body.page.next_after, button); });
   return button;
 }
+// ---- the shared table (issue #302) -------------------------------------------------------------------------
+// One table for lists of rows a reader sorts and narrows: a caption, a header cell per column that sorts on a press, a text
+// field that narrows on what the columns say, and 50 rows at a time. A column is { head, value, number, cell }: value(row)
+// is what is sorted and searched, cell(row) what is shown when that is more than the value. Sorting is the reader's own
+// choice of order; nothing here scores or ranks. On a narrow screen each row is set as a small block, with the column's
+// head before each value (data-head), and the order is chosen in the head row as before. options: { id, label, hint, text, keep(row), extra, empty, sort, down }.
+const TABLE_ROWS = 50;
+function dataTable(caption, columns, rows, options) {
+  const o = options || {}, id = o.id || "tabell";
+  let sort = o.sort === undefined ? null : o.sort, down = !!o.down, page = 0, text = o.text || "";
+  const body = el("tbody"), count = el("p", { class: "soft count", role: "status" }), pager = el("p", { class: "pager" });
+  const field = el("input", { type: "search", id: id + "-filter", value: text, placeholder: o.hint || null, autocomplete: "off" });
+  const heads = columns.map((c, i) => el("th", { scope: "col", class: c.number ? "num" : null },
+    el("button", { type: "button", onclick: () => { if (sort === i) down = !down; else { sort = i; down = !!c.number; } page = 0; draw(); } }, c.head)));
+  const said = v => v === null || v === undefined || v === "" ? "–" : v;
+  function draw() {
+    const needle = text.trim().toLowerCase();
+    let seen = o.keep ? rows.filter(o.keep) : rows;
+    if (needle) seen = seen.filter(r => columns.some(c => String(c.value(r) === null || c.value(r) === undefined ? "" : c.value(r)).toLowerCase().includes(needle)));
+    if (sort !== null) {
+      const c = columns[sort];
+      seen = [...seen].sort((a, b) => { const x = c.value(a), y = c.value(b);   // a row without the value comes last, whichever way the column is ordered
+        if (x === null || x === undefined || x === "") return 1; if (y === null || y === undefined || y === "") return -1;
+        return (down ? -1 : 1) * (c.number ? x - y : String(x).localeCompare(String(y), "nb")); });
+    }
+    heads.forEach((h, i) => h.setAttribute("aria-sort", sort === i ? (down ? "descending" : "ascending") : "none"));
+    const pages = Math.max(1, Math.ceil(seen.length / TABLE_ROWS)); if (page >= pages) page = 0;
+    body.replaceChildren(...seen.slice(page * TABLE_ROWS, (page + 1) * TABLE_ROWS).map(r => el("tr", {}, columns.map((c, i) =>
+      el(i ? "td" : "th", { scope: i ? null : "row", class: c.number ? "num" : null, "data-head": i ? c.head : null }, c.cell ? c.cell(r) : c.number ? said(c.value(r) === null || c.value(r) === undefined ? null : number(c.value(r))) : said(c.value(r)))))));
+    if (!seen.length) body.append(el("tr", {}, el("td", { colspan: columns.length }, o.empty || "Ingen rader passer.")));
+    count.replaceChildren(number(seen.length) + " av " + number(rows.length) + " rader");
+    pager.replaceChildren(...(pages > 1 ? [el("button", { type: "button", disabled: page === 0 ? "" : null, onclick: () => { page--; draw(); } }, "Forrige"),
+      " Side " + (page + 1) + " av " + pages + " ", el("button", { type: "button", disabled: page >= pages - 1 ? "" : null, onclick: () => { page++; draw(); } }, "Neste")] : []));
+  }
+  field.addEventListener("input", () => { text = field.value; page = 0; draw(); });
+  const node = el("div", { class: "datatable" }, el("div", { class: "tablebar" }, el("label", { for: id + "-filter" }, o.label || "Avgrens", field), o.extra || null, count),
+    el("div", { class: "figures-wrap" }, el("table", { class: "rows" }, el("caption", {}, caption), el("thead", {}, el("tr", {}, heads)), body)), pager);
+  node.redraw = () => { page = 0; draw(); };
+  draw();
+  return node;
+}
 function show(...nodes) { view.replaceChildren(...nodes.flat(4).filter(n => n !== null && n !== undefined && n !== false)); }
 function fail(error) { show(el("p", { class: "error", role: "alert" }, "Det gikk ikke: " + error.message)); foot(null); }
 

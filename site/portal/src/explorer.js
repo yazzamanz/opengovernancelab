@@ -191,9 +191,18 @@ async function section(id) {
   }
 }
 
+// How many reporting forms state the document, or a section of it, as legal basis (issue #302), with the way to the same forms.
+function formsOnDocument(d, forms) {
+  const n = forms && forms.page ? forms.page.forms : null;
+  if (n === null || n === undefined) return null;
+  const name = docName(d.title, d.short_title);
+  return el("p", {}, el("span", { class: "tag" }, "Skjemaer"), " ", n ? [number(n) + (n === 1 ? " rapporteringsskjema oppgir" : " rapporteringsskjemaer oppgir") + " dokumentet eller en paragraf i det som lovhjemmel. ",
+    link("forms/" + enc(d.id), "Se skjemaene som oppgir " + name), ". "] : "Ingen rapporteringsskjemaer i Oppgaveregisteret oppgir dokumentet som lovhjemmel i dataene. ", licenceNotConfirmed());
+}
 async function documentView(id) {
-  const [body, sections, incoming, acts] = await Promise.all([api("/documents/" + enc(id)), api("/documents/" + enc(id) + "/sections", { limit: 200 }),
-    api("/documents/" + enc(id) + "/referred-by", { limit: 1 }), api("/documents/" + enc(id) + "/eu-acts", { limit: 200 })]);
+  const [body, sections, incoming, acts, forms] = await Promise.all([api("/documents/" + enc(id)), api("/documents/" + enc(id) + "/sections", { limit: 200 }),
+    api("/documents/" + enc(id) + "/referred-by", { limit: 1 }), api("/documents/" + enc(id) + "/eu-acts", { limit: 200 }),
+    api("/documents/" + enc(id) + "/forms", { limit: 1 }).catch(() => null)]);   // a build without forms says nothing about them
   for (let next = acts.page.next_after; next; ) {  // every act the document links, however many
     const more = await api("/documents/" + enc(id) + "/eu-acts", { limit: 200, after: next });
     acts.data.push(...more.data);
@@ -246,6 +255,7 @@ async function documentView(id) {
     inForceNote(d), repealNotes(d),
     d.eli ? el("p", { class: "soft" }, "Kjennemerke (ELI): ", d.eli) : null,
     d.sections ? el("p", {}, link("screening-doc/" + enc(id) + "/regulations_under", "Se tellinger per paragraf: hva som henger på hver av dem")) : null,
+    formsOnDocument(d, forms),
     lastChange.length ? el("p", {}, el("span", { class: "tag draft" }, "Sist endret"), " ", lastChange[0].in_force ? "Siste endring gjelder fra " + day(lastChange[0].in_force) + ", ved " : "Ved ",
       lastChange.map((c, i) => [i ? ", " : "", changeWords(d.kind, c.act_href)]), ". ", lastChange[0].sections_naming_the_act ? [link("changed-doc/" + enc(id), "Se paragrafene der noten nevner endringen"), "."] : "",
       lastChange.filter(c => c.origin).map(c => originLine(c.origin))) : null,
