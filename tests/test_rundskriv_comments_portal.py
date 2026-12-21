@@ -136,13 +136,23 @@ def test_the_section_shows_the_directorates_words_whole_with_source_date_and_lic
     assert "Helsedirektoratets kommentar" in words and "Direktoratets tolkning" in words and "Lisens ikke bekreftet" in words
     assert "egen tolkning av paragrafen" in words and "ikke lovens tekst og ikke dette prosjektets syn" in words
     assert "Kilde: Helsedirektoratet. Lisens: " + LICENCE_NB in words
-    assert "Siste faglige endring 28.5.2025" in words and "proveloven-med-kommentarer" in words
+    assert "Siste faglige endring 28.5.2025" in words and "Prøveloven med kommentarer" in words
+    assert "proveloven-med-kommentarer" not in words                                       # the title, not the address slug (issue #247)
     assert [d for d in find(shown, "div") if d["attrs"].get("class") == "text"] == [{"tag": "div", "attrs": {"class": "text"}, "children": [COMMENT]}]
     hrefs = [a["attrs"]["href"] for a in find(shown, "a")]
     row = body["data"][0]
     assert hrefs == [row["page_url"], row["section_url"]]
     assert "tolkning av en paragraf" not in words and "lesning av en paragraf" in words   # the caveat, in Norwegian
     assert not find(shown, "details")                                                     # a short comment is not folded
+
+
+@needs_node
+def test_a_record_without_a_title_shows_the_short_name(built):
+    _, api = built
+    body = get(api, f"/v1/sections/{S1}/comments")
+    body["data"][0]["rundskriv_title"] = None
+    words = text(render("commentsBlock", body))
+    assert "Fra rundskrivet " + body["data"][0]["rundskriv"] in words
 
 
 @needs_node
