@@ -1,0 +1,248 @@
+"""No person in a build or in an exported file, no small count of readers, no protected trait (issue #258, failure mode F-17).
+
+Three rules, held by hard checks in two places: over every table when a build is written (``Build.write``), and over
+every file of the folder when it is exported (``export``). Neither place is asked for by a step, so a new table or a
+new file cannot forget them. A finding stops the publication.
+
+1. **No field about a person** unless ``NAMED`` says, for that table or file, what the field names. A field is known by
+   the words of its name (``first_name``, ``birth_date``, ``email``, ``message``). The contract holds the same list,
+   and a test holds the two together. The values are read too: a Norwegian national id is found by its check digits
+   wherever it stands, and an e-mail address stands only in the places ``ADDRESSES`` names.
+2. **No small count of readers.** What comes from telemetry or from readers' reports is written with ``cell`` or
+   ``cells``: a count below ``SMALLEST_CELL`` is "under 10". The check finds what comes from readers by the words of the
+   table's, input's, file's or field's name, and there takes only counts of at least that size, "under 10", and short
+   codes, so that a reader's own words are never published either.
+3. **No protected trait** (nationality, ethnicity, health, religion and the others in ``TRAITS``) is a field, or is
+   listed under ``features`` as something a model reads. There is no list of exceptions.
+
+What the checks cannot see: a person's name in a field whose name says something else, and a list without field names
+(``data/documents.json``), whose values come from tables that are checked by name. A new source is still read by a person.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+from collections.abc import Iterable, Iterator, Mapping
+from pathlib import Path
+from typing import Any
+from xml.etree import ElementTree
+
+SMALLEST_CELL = 10
+SMALL = f"under {SMALLEST_CELL}"
+
+# Words in a field's name that say it is about a person. A phrase is words next to each other.
+PERSON = (
+    "firstname", "lastname", "first name", "last name", "fullname", "full name", "surname", "username", "user name", "fornavn", "etternavn",
+    "person", "persons", "personal", "people",
+    "birth", "birthdate", "birthday", "born", "dob", "fodselsdato", "fodselsar", "fodt", "fodselsnummer", "personnummer", "fnr", "ssn", "national id", "passport",
+    "gender", "sex", "kjonn",
+    "address", "adresse", "street", "postcode", "email", "mail", "epost", "e post", "phone", "telephone", "mobile", "telefon", "mobil", "contact", "kontakt",
+    "ip", "user agent", "useragent", "user id", "userid", "reader id", "visitor id", "device", "cookie", "fingerprint", "latitude", "longitude",
+    "sender", "author", "signed by", "signature", "submitted by", "reviewed by", "reviewer", "avsender", "forfatter",
+)
+# Words that say so only when the field holds text: ``names: 3`` is a count, ``name: "…"`` names someone or something.
+WORDS = ("name", "names", "navn", "message", "messages", "comment", "comments", "free text", "freetext", "fritekst", "melding", "kommentar", "tilbakemelding", "innspill")
+TRAITS = (
+    "nationality", "citizenship", "nasjonalitet", "statsborgerskap", "ethnicity", "ethnic", "etnisitet", "etnisk", "race", "country of birth", "fodeland", "landbakgrunn",
+    "immigrant", "innvandrer", "health", "diagnosis", "diagnose", "disability", "disabled", "helse", "helsetilstand", "funksjonsnedsettelse",
+    "religion", "religious", "faith", "livssyn", "tro", "sexual", "sexuality", "orientation", "seksuell", "political", "politisk", "union", "fagforening",
+)
+# Words that say a table, an input, a file or a field holds what readers did or wrote.
+READERS = ("telemetry", "telemetri", "feedback", "tilbakemeldinger", "reader", "readers", "leser", "lesere", "visitor", "visitors", "visits", "pageviews", "page views", "clicks")
+FEATURES = {"feature", "features"}  # where a model or a method lists what it reads
+
+# (table or file, field) -> what it names. The contract has the same rows, under "Fields that could be about a person".
+_BODY = "the public body that owns the form or is responsible for the service"
+_KOMMUNE = "a kommune, by SSB's name for it"
+_WEB = "the web address of the form"
+_COMMENT = "a directorate's own comment to a section, from its published rundskriv"
+_PROJECT = "the project itself, as the feed's author"
+NAMED: dict[tuple[str, str], str] = {
+    ("table catalogue_service", "authority_name"): _BODY,
+    ("data/catalogue_services.json", "authority_name"): _BODY,
+    ("table form", "owner_name"): _BODY,
+    ("data/forms.json", "owner_name"): _BODY,
+    ("data/form_links.json", "owner_name"): _BODY,
+    ("table form", "web_address"): _WEB,
+    ("data/forms.json", "web_address"): _WEB,
+    ("table service_area_cost_kommune", "region_name"): _KOMMUNE,
+    ("data/service_areas.json", "region_name"): _KOMMUNE,
+    ("table rundskriv_comment", "comment"): _COMMENT,
+    ("data/doc/*.json", "comment"): _COMMENT,
+    ("data/build.json", "section_comments"): "the caveats and the class of statement for a directorate's comments",
+    ("data/explore.json", "name"): "a law, a regulation or a service type",
+    ("feed/changes.xml", "author"): _PROJECT,
+    ("feed/changes.xml", "name"): _PROJECT,
+    ("feed/changes-with-forms.xml", "author"): _PROJECT,
+    ("feed/changes-with-forms.xml", "name"): _PROJECT,
+}
+# Where an e-mail address may stand: the words of an official text, kept as its publisher writes them. Regulations give the
+# mailboxes a report is to be sent to.
+_FORM = "the purpose of a form, as Oppgaveregisteret writes it"
+_LAW = "the text of a law or a regulation, as Lovdata publishes it"
+ADDRESSES: dict[str, str] = {
+    "table section": _LAW,
+    "table reference": _LAW,
+    "table section_change": _LAW,
+    "data/doc/*.json": _LAW + ", and a directorate's comments to it",
+    "data/explore.json": _LAW,
+    "table rundskriv_comment": "a directorate's published comments to a law",
+    "table form": _FORM,
+    "data/forms.json": _FORM,
+}
+
+_FOLD = str.maketrans({"ø": "o", "æ": "ae", "å": "a"})
+_WORDS = re.compile(r"[a-z]+")
+_CAMEL = re.compile(r"(?<=[a-z0-9])(?=[A-Z])")
+_FIELD = re.compile(r"[A-Za-zÆØÅæøå][\wæøå -]*")
+_EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
+_ELEVEN = re.compile(r"(?<![0-9A-Za-z.])\d{6} ?\d{5}(?![0-9A-Za-z])")  # not a run of digits inside a checksum
+_NUMBER = re.compile(r"-?\d+(?:[.,]\d+)?")
+_CODE = re.compile(r"[a-z0-9æøå][a-z0-9æøå_:.-]{0,59}")
+
+
+def cell(count: int) -> int | str:
+    """A count of readers as it may be published: the count, or "under 10". Zero is "under 10" too, since it also tells."""
+    if isinstance(count, bool) or not isinstance(count, int) or count < 0:
+        raise ValueError(f"a count is a whole number from zero up, got {count!r}")
+    return count if count >= SMALLEST_CELL else SMALL
+
+
+def cells(counts: Mapping[str, int]) -> dict[str, Any]:
+    """A split of a count of readers. The total is given only when no cell is hidden: with it, a hidden cell could be worked out."""
+    written = {key: cell(count) for key, count in counts.items()}
+    hidden = SMALL in written.values()
+    return {"cells": written, "total": None if hidden else cell(sum(counts.values()))}
+
+
+def _spaced(name: str) -> str:
+    return " " + " ".join(_WORDS.findall(_CAMEL.sub(" ", name).lower().translate(_FOLD))) + " "
+
+
+def _matcher(words: Iterable[str]) -> re.Pattern[str]:
+    return re.compile(" (?:" + "|".join(sorted(map(re.escape, words), key=len, reverse=True)) + ") ")
+
+
+_PERSON, _TRAIT, _READER, _WORD = _matcher(PERSON), _matcher(TRAITS), _matcher(READERS), _matcher(WORDS)
+
+
+def from_readers(name: str) -> bool:
+    return bool(_READER.search(_spaced(name)))
+
+
+def is_national_id(digits: str) -> bool:
+    """Whether eleven digits are a Norwegian national id: a day, a month and two check digits (modulus 11).
+
+    A D-number has 40 added to the day. The numbers made for testing have 40 or 80 added to the month; they are found
+    too, so that the tests here need no number that could be someone's.
+    """
+    d = [int(c) for c in digits if c.isdigit()]
+    if len(d) != 11:
+        return False
+    day, month = d[0] * 10 + d[1], d[2] * 10 + d[3]
+    if not (1 <= day <= 31 or 41 <= day <= 71) or not (1 <= month <= 12 or 41 <= month <= 52 or 81 <= month <= 92):
+        return False
+    return (sum(w * n for w, n in zip((3, 7, 6, 1, 8, 9, 4, 5, 2, 1), d)) % 11 == 0
+            and sum(w * n for w, n in zip((5, 4, 3, 2, 7, 6, 5, 4, 3, 2, 1), d)) % 11 == 0)
+
+
+def _name_faults(place: str, field: str, holds_text: bool = True) -> Iterator[str]:
+    spaced = _spaced(field)
+    if _TRAIT.search(spaced):
+        yield f"{place}: the field {field!r} is a protected trait"
+    if (_PERSON.search(spaced) or holds_text and _WORD.search(spaced)) and (place, field) not in NAMED:
+        yield f"{place}: the field {field!r} can be about a person and the contract does not name it"
+
+
+def _text_faults(place: str, text: str) -> Iterator[str]:
+    # What was found is not repeated in the message: a build's log is read by more people than the file.
+    if any(is_national_id(m) for m in _ELEVEN.findall(text)):
+        yield f"{place}: holds a number with the check digits of a national id"
+    if place not in ADDRESSES and "@" in text and _EMAIL.search(text):
+        yield f"{place}: holds an e-mail address"
+
+
+def _reader_faults(place: str, value: Any) -> Iterator[str]:
+    if isinstance(value, bool) or value is None or value == SMALL:
+        return
+    if isinstance(value, (int, float)):
+        small = value < SMALLEST_CELL
+    else:
+        small = bool(_NUMBER.fullmatch(value)) and float(value.replace(",", ".")) < SMALLEST_CELL
+        if not _CODE.fullmatch(value):
+            yield f"{place}: text from readers, not a count or a code"
+    if small:
+        yield f"{place}: a count from readers below {SMALLEST_CELL} that is not written {SMALL!r}"
+
+
+def value_faults(place: str, value: Any, readers: bool = False, field: str = "") -> Iterator[str]:
+    """What is wrong in a value and everything in it: names of fields, features of a model, counts and words from readers."""
+    if isinstance(value, Mapping):
+        for key, inner in value.items():
+            if _FIELD.fullmatch(key):
+                yield from _name_faults(place, key, isinstance(inner, str) or isinstance(inner, (list, tuple)) and any(isinstance(i, str) for i in inner))
+            if readers and not _CODE.fullmatch(key):
+                yield f"{place}: text from readers as the name of a field, not a code"
+            yield from value_faults(place, inner, readers or from_readers(key), key)
+    elif isinstance(value, (list, tuple)):
+        for inner in value:
+            yield from value_faults(place, inner, readers, field)
+    else:
+        if field in FEATURES and isinstance(value, str) and _TRAIT.search(_spaced(value)):
+            yield f"{place}: {value!r} is a protected trait and is listed under {field!r}"
+        if readers:
+            yield from _reader_faults(f"{place}, {field}" if field else place, value)
+
+
+def table_faults(table: Any, rows: Iterable[Mapping[str, Any]], sources: Iterable[str] = ()) -> Iterator[str]:
+    """What is wrong in one table of a build. ``sources`` are the names of its inputs and of who published them."""
+    place = f"table {table.name}"
+    readers = any(from_readers(name) for name in (table.name, *sources))
+    for column in table.columns:
+        yield from _name_faults(place, column.name, column.type in ("text", "json"))
+    nested = {c.name for c in table.columns if c.type == "json"}
+    of_readers = {c.name for c in table.columns if readers or from_readers(c.name)}
+    seen: set[str] = set()
+    for row in rows:
+        found = list(_text_faults(place, "\n".join(v if isinstance(v, str) else json.dumps(v, ensure_ascii=False) for v in row.values() if v is not None)))
+        for name in nested | of_readers | (FEATURES & set(row)):
+            found += value_faults(place, row.get(name), name in of_readers, name)
+        for fault in found:
+            if fault not in seen:  # one line per kind of fault and place, however many rows have it
+                seen.add(fault)
+                yield fault
+
+
+def place_of(relative: str) -> str:
+    """The name one kind of exported file has here: ``data/doc/law-2005-06-17-64.json`` is ``data/doc/*.json``."""
+    for folder, prefix in (("data/doc/", ""), ("data/search/", "w-"), ("data/search/", "s-")):
+        if relative.startswith(folder + prefix) and relative.endswith(".json"):
+            return f"{folder}{prefix}*.json"
+    return relative
+
+
+def file_faults(path: Path, relative: str) -> Iterator[str]:
+    """What is wrong in one file of the exported folder. A file that cannot be read as text is a fault: nothing is published unread."""
+    place = place_of(relative)
+    try:
+        text = path.read_text("utf-8")
+    except UnicodeDecodeError:
+        yield f"{place}: is not text, so it cannot be checked"
+        return
+    yield from _text_faults(place, text)
+    if path.suffix == ".json":
+        value = json.loads(text)
+        # The word index: its names of fields are the words of the law, each with the numbers of the sections it stands in.
+        if place == "data/search/w-*.json" and all(isinstance(n, int) for found in value.values() for n in found):
+            return
+        yield from value_faults(place, value, from_readers(relative))
+    elif path.suffix == ".xml":
+        for element in ElementTree.fromstring(text).iter():
+            for name in (element.tag.rpartition("}")[2], *(a.rpartition("}")[2] for a in element.attrib)):
+                yield from _name_faults(place, name)
+
+
+def folder_faults(folder: Path) -> list[str]:
+    """What is wrong in the exported folder, every file of it read: each fault once, in order."""
+    return sorted({fault for path in folder.rglob("*") if path.is_file() for fault in file_faults(path, path.relative_to(folder).as_posix())})
