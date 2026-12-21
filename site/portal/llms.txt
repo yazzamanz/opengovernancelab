@@ -34,6 +34,10 @@ The pages are one HTML file with addresses after `#` (for example `#lab/…`, `#
 - [data/screening.json](data/screening.json): counts per document of what hangs on it. Counts only; no score.
 - [feed/changes.xml](feed/changes.xml): an Atom feed of the newest changes.
 
+## Contributing
+
+The project takes contributions from people and from coding agents working on a person's behalf. The whole procedure is in AGENTS.md in the repository: https://github.com/yazzamanz/opengovernancelab/blob/main/AGENTS.md. Tasks made ready for agents carry the label `agent-ready`.
+
 ## Source and contact
 
 Source code and issues: https://github.com/yazzamanz/opengovernancelab
