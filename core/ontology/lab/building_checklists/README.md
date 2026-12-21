@@ -37,3 +37,22 @@ A share is k of n with a Wilson 95 per cent interval. Points that share a sectio
 ## The control
 
 A second AI session, which is not given the first one's reading, reads the legal basis of a drawn sample from the same words. The draw is the first 60 points in the order of `sha256("building-checklists-1|" + id)`. Disagreements are listed. It is a check by an AI, not by a lawyer, and is recorded as such.
+
+## Files
+
+| File | What it holds |
+| --- | --- |
+| `points.json` | The key: 441 points with owner, id, name, theme, categories, last update and legal basis, word for word and with the publisher's link |
+| `readings.json` | What each wording names: document, section or chapter, ledd. Read by an AI session, `unreviewed` |
+| `control.json` | The answers of the two control readers. AI, not lawyers |
+
+`../run_building_checklists.py copy DIR` makes `points.json` from the publisher's eight JSON files. `check GRAPH.json --out DIR` makes the figures. The results are in [docs/lab/2026-12-21-building-permit-checklists.md](../../../../docs/lab/2026-12-21-building-permit-checklists.md).
+
+**Requirement K-5 is met:** all eight categories were read. **The licence is not known (K-6).** The guidance texts, outcome texts and rules in the source are therefore left out.
+
+## Changes after the first commit
+
+- The readings hold section and ledd. Letters, sentences and numbers in a list stay in `as_written` and are not checked by the script.
+- The control became two readers. The second was asked whether the cited text fits the point. Both were asked which of the cited law sections put a duty on a kommune, so that the duty reader has something to be compared with.
+- "Reach" is counted as a link between the section, or its document, and plan- og bygningsloven. The count in two steps was dropped: almost every document is reached in one.
+- One reading is known to be doubtful and was not changed: "TEK17 § 7-2-1" is kept as a section of that number. The first control reader took it as § 7-2.
