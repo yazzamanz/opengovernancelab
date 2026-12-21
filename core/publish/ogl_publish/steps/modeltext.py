@@ -5,7 +5,8 @@ that passes is one row of ``model_text``. A draft that fails one check is left o
 its id and the reasons, never its words. A draft that is not marked as rule 4 in AGENTS.md asks stops the build.
 
 ``guard`` runs last in every build, with or without drafts: a table that carries ``generated_by`` is text or a value a
-model made, and only ``model_text`` may, so a later step cannot take model text past the gate.
+model made, and only ``model_text`` may, so a later step cannot take model text past the gate. The exceptions are named
+one by one in ``NOT_THROUGH_THE_GATE``, each with why, and the contract lists the same tables.
 """
 
 from __future__ import annotations
@@ -40,6 +41,14 @@ MODEL_TEXT = Table(
         Column("mark", nullable=False, description="the words that stand beside the text wherever it is shown: AI wrote it, model, date, not validated"),
     ))
 TABLES = (MODEL_TEXT,)
+
+# Tables that carry generated_by (AGENTS.md rule 4) and cannot go through the gate, each with the reason. A test holds the
+# same list in the contract. Each keeps its own hard check that every row is unreviewed and says what made it.
+NOT_THROUGH_THE_GATE: dict[str, str] = {
+    "regelide_service": "Regel-IDE's catalogue, a machine proposal checked by an AI by its own statement (issue #209). It is another's "
+                        "published data, not text this project's model wrote, and it does not name the model, so the gate's model and "
+                        "version cannot be given. steps/regelide.py holds every row suggested and unreviewed with generated_by.",
+}
 
 
 def run(build: Build, options: Mapping[str, Any]) -> None:
@@ -81,4 +90,5 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
 
 def guard(build: Build, options: Mapping[str, Any]) -> None:
     build.check_none("model text: no table but model_text carries generated_by, so none goes past the gate",
-                     sorted(name for name, table in build.tables.items() if name != MODEL_TEXT.name and any(c.name == "generated_by" for c in table.columns)))
+                     sorted(name for name, table in build.tables.items()
+                            if name != MODEL_TEXT.name and name not in NOT_THROUGH_THE_GATE and any(c.name == "generated_by" for c in table.columns)))

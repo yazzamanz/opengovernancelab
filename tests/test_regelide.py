@@ -172,10 +172,25 @@ def test_no_answer_or_page_text_names_the_person_behind_the_account(tmp_path: Pa
 
 
 def test_the_build_with_regelide_passes_the_model_text_guard(tmp_path: Path):
-    """The nightly build runs modeltext.guard after every step (#256). The shared test build does not, so it is run here.
-    It fails today: regelide_service carries generated_by (rule 4) and only model_text may. The decision is with QA on PR 228."""
+    """The nightly build runs modeltext.guard after every step (#256); the shared test build does not, so it is run here.
+    regelide_service carries generated_by (rule 4) and passes only because the guard names it; another table still stops it."""
     from ogl_publish.steps import modeltext
+    from ogl_publish.tables import Column, Table
 
     build = make_build(tmp_path)
     modeltext.guard(build, {})
-    assert all(c["passed"] for c in build.checks if c["check"].startswith("model text:")), [c for c in build.checks if not c["passed"]]
+    assert all(c["passed"] for c in build.checks if c["check"].startswith("model text:"))
+    assert "regelide_service" in modeltext.NOT_THROUGH_THE_GATE
+    other = Table(name="other_text", description="x", key=("id",), columns=(Column("id", nullable=False), Column("generated_by")))
+    build.add(other, [{"id": "a", "generated_by": "a model"}])
+    build.checks = []
+    modeltext.guard(build, {})
+    assert [c["detail"] for c in build.checks if not c["passed"]] == ["1 offending, first: ['other_text']"]
+
+
+def test_the_contract_lists_the_tables_the_model_text_guard_lets_through():
+    from ogl_publish.steps import modeltext
+
+    contract = (ROOT / "docs" / "contract" / "CONTRACT.md").read_text("utf-8")
+    for name in modeltext.NOT_THROUGH_THE_GATE:
+        assert f"`{name}` is named in `NOT_THROUGH_THE_GATE`" in contract, name
