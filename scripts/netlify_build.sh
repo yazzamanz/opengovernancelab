@@ -154,6 +154,20 @@ if [ ! -s "$FDKDIR/fdk_services.jsonl" ]; then
 fi
 wc -l "$WORK/service-types/service_types.jsonl" "$FDKDIR/fdk_services.jsonl"
 
+# Helsedirektoratet's comments to each section (issue #191, #238): the rundskriv it publishes as a law "med kommentarer".
+# The connector reads the sitemap and each chapter page, one at a time with a pause of three seconds (about two and a half
+# minutes). The directorate states NLOD for its open data; the contract does not mark these pages verified (rule 6). The
+# build id leaves out the time of the fetch, so the same comments give the same build. If the directorate cannot be read
+# the script stops here. Set OGL_HELSEDIR_DIR to a folder that already holds helsedirektoratet_commentaries.jsonl to build
+# without asking.
+step "Helsedirektoratet's comments to sections"
+HDDIR="${OGL_HELSEDIR_DIR:-$WORK/helsedirektoratet}"
+mkdir -p "$HDDIR"
+if [ ! -s "$HDDIR/helsedirektoratet_commentaries.jsonl" ]; then
+  "$PYTHON" -m helsedirektoratet commentaries --out "$HDDIR" --cache "$WORK/helsedirektoratet-cache" > "$WORK/helsedirektoratet.log"
+fi
+wc -l "$HDDIR/helsedirektoratet_commentaries.jsonl"
+
 # The law cases asked for at the start. If Stortinget could not be read the script stops here and the live site stays
 # as it is.
 step "Stortinget's law cases (waiting for them)"
@@ -178,6 +192,7 @@ rm -rf "$WORK/builds" "$WORK/served" dist
   --service-area-links "$WORK/service-areas/group_links.jsonl" --kommune-costs "$WORK/service-areas/kommune_service_costs.jsonl" \
   --service-types "$WORK/service-types/service_types.jsonl" --catalogue-services "$FDKDIR/fdk_services.jsonl" \
   --kostra-functions "$SSBDIR/ssb_kostra_function_totals.jsonl" \
+  --rundskriv-comments "$HDDIR/helsedirektoratet_commentaries.jsonl" \
   --out "$WORK/builds" --publish
 build=$("$PYTHON" -c "import json; print(json.load(open('$WORK/builds/current.json'))['build_id'])")
 

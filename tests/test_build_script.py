@@ -53,3 +53,28 @@ def test_a_build_that_stops_at_its_first_step_names_that_step(tmp_path):
     run = subprocess.run(["bash", str(SCRIPT)], env=env, capture_output=True, text=True, timeout=60)
     assert run.returncode == 1
     assert 'build stopped in step "install" with exit code 1' in run.stderr
+
+
+def test_the_build_script_passes_every_input_the_build_takes():
+    """An input the build can read but the nightly build never passes is a table that never reaches the portal (#238).
+    --retrieved-at is the one option that is not a file of data."""
+    import argparse
+    import re
+
+    from ogl_publish import __main__ as cli
+
+    source = Path(cli.__file__).read_text("utf-8")
+    options = set(re.findall(r'build\.add_argument\("(--[a-z-]+)"', source)) - {"--out", "--publish", "--retrieved-at"}
+    assert "--rundskriv-comments" in options
+    script = SCRIPT.read_text("utf-8")
+    call = script[script.index("-m ogl_publish build"):]
+    call = call[:call.index("--publish")]
+    missing = sorted(option for option in options if option not in call)
+    assert not missing, f"the build script does not pass {missing}"
+
+
+def test_the_build_script_runs_the_helsedirektoratet_connector_before_the_build():
+    script = SCRIPT.read_text("utf-8")
+    connector = script.index("-m helsedirektoratet commentaries")
+    assert connector < script.index("-m ogl_publish build")
+    assert 'OGL_HELSEDIR_DIR' in script
