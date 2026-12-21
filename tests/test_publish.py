@@ -928,6 +928,16 @@ def test_the_explore_slice_holds_the_service_types_their_sections_and_what_the_b
     assert body["statements"]["review_status"] == "unreviewed" and "Nothing is scored or ranked" in body["caveats"][0]
 
 
+def test_the_explore_slice_never_takes_hjemmel_i_in_running_text_for_the_basis_a_regulation_is_issued_under(tmp_path: Path):
+    """Issue #174 holds in the Explore view too: its HJEMLER links are only those a regulation's header names."""
+    graph = small_graph()
+    graph["edges"].append({"id": "edge:HJEMLER:text", "type": "HJEMLER", "from": REG, "to": S1, "evidence": "hjemmel i"})
+    api = Api(load(make_build(tmp_path, graph).write(tmp_path / "builds"), tmp_path / "served"))
+    assert get(api, f"/v1/sections/{S1}/referred-by", "type=HJEMLER")["data"]   # the mention is in the build
+    edges = [(e["s"], e["o"]) for e in get(api, "/v1/explore")["data"]["edges"] if e["k"] == "HJEMLER"]
+    assert edges == [(REG, S2)]
+
+
 def test_a_basis_whose_section_is_not_in_the_build_is_kept_and_not_called_repealed(api: Api):
     body = get(api, f"/v1/service-types/{TYPE_GONE}")
     (basis,) = body["data"]["legal_basis"]
