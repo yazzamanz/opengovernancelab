@@ -120,6 +120,12 @@ function serviceAreaBlock(a) {
     a.cost_lines.length ? el("ul", { class: "list" }, a.cost_lines.map(costLine))
       : el("p", { class: "soft" }, a.level === "fylkeskommune" ? "Tjenesten ytes av fylkeskommunen. Bare kommunenes regnskap er lest, så det er ingen tall her." : "Prosjektet har ingen tall for dette tjenesteområdet."));
 }
+// What a section does for a service area (issue #225): the roles the draft service types give it, and whether the age group is set against it.
+// The same words on the lab, the list of areas and the area's own page, from the one list the API gives (`sections`).
+const areaRoles = s => [...s.roles.map(r => ROLE[r] || r), ...(s.area_link ? ["aldersgruppen er satt mot den"] : [])].join(", ");
+const areaSectionName = s => docName(s.document_title, s.document_short_title) + " " + sectionName(s.section_number);
+const areaSection = s => el("li", {}, link("section/" + enc(s.section_id), areaSectionName(s)), notReviewed(),
+  el("div", { class: "soft" }, areaRoles(s) + "." + (s.outside_service_types ? " Prosjektets merknad: " + s.outside_service_types : "")));
 const serviceLink = l => el("li", {}, link("section/" + enc(l.section_id), docName(l.document_title, l.document_short_title) + " " + sectionName(l.section_number)), notReviewed(),
   el("div", { class: "soft" }, "Aldersgruppe " + groupWords(l.group_id) + " (" + (BASIS[l.basis] || l.basis) + ")." + (l.evidence ? " Prosjektets begrunnelse: " + l.evidence : "")));
 async function serviceAreasView() {
@@ -130,8 +136,7 @@ async function serviceAreasView() {
     el("p", { class: "lead" }, number(body.data.length) + " tjenesteområder er koblet til en paragraf prosjektet mener setter opp tjenesten. Koblingene er prosjektets egne og er ikke validert. Tallene er kommunenes regnskap og brukertall fra SSB, og gjelder hele tjenesteområdet, ikke paragrafen."),
     caveats(body),
     body.data.map(a => el("section", { class: "group" }, el("h2", { class: "small" }, a.label), serviceAreaBlock(a),
-      el("p", { class: "soft" }, "Koblet fra: ", a.links.filter((l, i, all) => all.findIndex(x => x.section_id === l.section_id) === i)
-        .flatMap((l, i) => [i ? ", " : "", link("section/" + enc(l.section_id), docName(l.document_title, l.document_short_title) + " " + sectionName(l.section_number))])))));
+      el("p", { class: "soft" }, "Koblet fra: ", a.sections.flatMap((s, i) => [i ? "; " : "", link("section/" + enc(s.section_id), areaSectionName(s)), " (" + areaRoles(s) + ")"])))));
   foot(body);
 }
 // What the service is, in the project's own draft words: the service types that belong to the area, with who receives each.
@@ -189,9 +194,10 @@ async function serviceAreaView(id, line) {
     el("p", { class: "overline" }, "Brukere og kostnad"), el("h1", { class: "small" }, a.label),
     el("p", {}, link("service-areas", "Alle tjenesteområdene")),
     serviceDescription(a),
-    el("section", { class: "group" }, el("h2", { class: "small" }, "Paragrafen prosjektet har koblet tjenesteområdet til"),
-      el("p", { class: "soft" }, "Koblingen er skrevet av prosjektet og er ikke validert av noen som kjenner fagfeltet. Et tjenesteområde hviler på mange bestemmelser; bare denne er koblet."),
-      el("ul", { class: "list" }, a.links.map(serviceLink))),
+    el("section", { class: "group" }, el("h2", { class: "small" }, "Paragrafene prosjektet har koblet tjenesteområdet til"),
+      el("p", { class: "soft" }, "Koblingene er skrevet av prosjektet og er ikke validert av noen som kjenner fagfeltet. Her står paragrafene tjenestene i området er lest ut av, hver med sin rolle, og paragrafen aldersgruppen er satt mot. Et tjenesteområde hviler på flere bestemmelser enn disse."),
+      el("ul", { class: "list" }, a.sections.map(areaSection)),
+      el("h3", { class: "small" }, "Aldersgruppen"), el("ul", { class: "list" }, a.links.map(serviceLink))),
     el("section", { class: "group" }, el("h2", { class: "small" }, "Brukere og kostnad for hele tjenesteområdet"),
       el("p", { class: "soft" }, "Tallene gjelder tjenesteområdet, ikke paragrafen. Summen er over kommunene som har tall, og kan være lavere enn SSBs tall for landet. Regnskap og brukertall er for regnskapsåret; innbyggertallet er fra året etter, og årstallet står ved hvert tall."),
       serviceAreaBlock({ ...a, label: "Samlet" }).lastChild),

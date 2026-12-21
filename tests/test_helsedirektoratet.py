@@ -43,6 +43,7 @@ def test_each_section_block_is_tied_to_its_section_by_the_pages_own_markup():
     first, repealed, regulation = page["records"]
     assert first["section_id"] == "section:2001-01-01-1:kapittel-2-paragraf-1" and first["document_id"] == "law:2001-01-01-1"
     assert first["comment"] == "Kommunen skal prøve.\nAndre avsnitt." and first["last_changed"] == "2024-05-31"
+    assert {r["rundskriv_title"] for r in page["records"]} == {"2. Rett til prøving"}   # the page's own first heading, on every record
     assert first["section_url"] == PAGE + "#kapittel-2-paragraf-1" and first["heading"] == "§ 2-1 Rett til prøving"
     assert "Lovteksten" not in first["comment"] and "ikke tekst" not in first["comment"]   # the quoted law text and scripts are not kept
     assert "Kontakt oss" not in (regulation["comment"] or "")                               # the page footer is not part of the last comment

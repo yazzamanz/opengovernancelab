@@ -136,6 +136,8 @@ def group_links(
                 "legal_basis": _legal(area["legal_basis"], index, laws),
                 "age_rule_source": _legal(area["age_rule_source"], index, laws) if area["age_rule_source"] else None,
                 "evidence": area["evidence"],
+                # Why the section is not one the area's service types are read from; empty when it is one (issue #225).
+                "outside_service_types": area.get("outside_service_types") or None,
             }
         )
     if len({r["id"] for r in records}) != len(records):

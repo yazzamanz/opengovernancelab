@@ -71,6 +71,11 @@ CASES = [
     ("Annex-1.-Definisjoner-og-standar", "Annex 1. Definisjoner og standardkrav", "Annex 1. Definisjoner og standardkrav"),
     ("Punkt-5-a.", "Punkt 5 a.", "Punkt 5 a."), ("(b)-Tanker-for-flytende-næringsm", "(b) Tanker for flytende næringsmiddel.", "(b) Tanker for flytende næringsmiddel."),
     ("Kategori-1:-Kommuner-i-regioner-", "Kategori 1: Kommuner i regioner med større byer", "Kategori 1: Kommuner i regioner med større byer"),
+    # issue #248: a chapter named by dotted or hyphenated figures (490 sections in the build of 21 Dec 2026)
+    ("kap5.1", None, "Kapittel 5.1"), ("kap3.4.3.3", None, "Kapittel 3.4.3.3"), ("kap2-1", None, "Kapittel 2-1"),
+    ("kap5.1", "5.1 Tilskudd", "Kapittel 5.1 Tilskudd"), ("kap2.1", "Saksbehandling", "Saksbehandling"),
+    # Lovdata's own text calls this "Art 1a. Vedlegg": an article titled "Vedlegg", not an annex, so it stays an article
+    ("sjøl1-a1a", "Vedlegg", "Art. 1a Vedlegg"),
     ("Nivåbeskrivelse-A1", None, "Del av dokumentet"), ("Fond", "§ Fond", "Del av dokumentet"),
 ]
 
@@ -85,7 +90,9 @@ def test_the_api_names_a_chapter_or_appendix_by_its_own_label(number, title, exp
 # numeral of two letters or more; a letter gets the word alone, and a slug made from a title names no part (QA on PR 237).
 HEADS = [
     ("kapII", "Kapittel II"), ("kapIV", "Kapittel IV"), ("kap3", "Kapittel 3"), ("kap12a", "Kapittel 12a"), ("vedlegg3", "Vedlegg 3"),
-    ("delIII", "Del III"), ("kapR", "Kapittel"), ("kapN", "Kapittel"), ("kapB", "Kapittel"), ("kapI", "Kapittel"), ("vedlegg", "Vedlegg"),
+    ("delIII", "Del III"),
+    ("kap5.1", "Kapittel 5.1"), ("kap3.4.3.3", "Kapittel 3.4.3.3"), ("kap2-1", "Kapittel 2-1"), ("kap5.", "Del av dokumentet"), ("kap5.1.", "Del av dokumentet"),
+    ("sjøl1-a1a", "Art. 1a"), ("kapR", "Kapittel"), ("kapN", "Kapittel"), ("kapB", "Kapittel"), ("kapI", "Kapittel"), ("vedlegg", "Vedlegg"),
     ("Delegering-til-Longyearbyen-loka", "Del av dokumentet"), ("Delegering", "Del av dokumentet"),
     ("Vedlegg-til-punkt-11.-Instruks-f", "Del av dokumentet"),
     ("7", "§ 7"), ("14–91", "§ 14–91"), ("art-5", "Art. 5"),

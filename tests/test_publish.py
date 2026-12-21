@@ -239,7 +239,7 @@ def comment_record(section: str, comment: str, rundskriv: str = RUNDSKRIV) -> di
     """One block of a directorate's page 'med kommentarer', as the connector helsedirektoratet writes it."""
     document, anchor = section.split(":")[1], section.split(":")[2]
     page = f"https://www.helsedirektoratet.no/rundskriv/{rundskriv}/kapittel-1"
-    return {"id": f"helsedirektoratet:{rundskriv}:{document}:{anchor}", "rundskriv": rundskriv, "chapter_page": "kapittel-1", "page_url": page,
+    return {"id": f"helsedirektoratet:{rundskriv}:{document}:{anchor}", "rundskriv": rundskriv, "rundskriv_title": "Prøveloven med kommentarer", "chapter_page": "kapittel-1", "page_url": page,
             "section_url": f"{page}#{anchor}", "document_id": f"law:{document}", "section_id": section, "lovdata_url": f"NL/lov/{document}/§1",
             "heading": "§ 1. Formål", "comment": comment, "comment_characters": len(comment), "last_changed": "2025-05-28",
             "provenance": {"page_url": page, "page_sha256": "0" * 64, "retrieved_at": "2026-12-21T11:52:01Z"}}
@@ -447,7 +447,7 @@ def test_the_database_file_is_named_by_the_build_and_cannot_be_written(tmp_path:
 # --- API ----------------------------------------------------------------------------------------------------
 
 def test_every_route_answers_with_the_envelope(api: Api):
-    queries = {"/v1/lookup": f"document={LAW}&number=1", "/v1/search": "q=prøving"}
+    queries = {"/v1/lookup": f"document={LAW}&number=1", "/v1/search": "q=prøving", "/v1/cite": "q=Prøveloven § 1"}
     for route in ROUTES:
         if route.path == "/v1/kostra-functions":   # this build has no such table; tests/test_kostra_portal.py checks the envelope on one that has
             continue
@@ -1083,6 +1083,22 @@ def test_a_section_comes_with_the_service_area_the_project_linked_it_to_and_the_
     assert get(api, f"/v1/sections/{R1}/service-areas")["data"] == []   # nearly every section has none
 
 
+def test_a_section_a_service_type_in_the_area_is_read_from_has_the_areas_users_and_cost_too(api: Api):
+    """Issue #225: the lab found an area only on the section of its age group, while the kommune page showed the sections its service types rest on."""
+    areas = {a["id"]: a for a in get(api, f"/v1/sections/{S1}/service-areas")["data"]}
+    # S1 is the duty of the area's service type; the fylkeskommune's area is linked from S1 itself
+    assert set(areas) == {AREA, AREA_FYLKE}
+    area = areas[AREA]
+    assert [l["id"] for l in area["cost_lines"]] == ["cost:proving", "cost:proving-annet"] and area == get(api, f"/v1/service-areas/{AREA}")["data"]
+    # one list of sections, with the role each has: the link's section first, then the service types' in the order the project wrote them
+    assert [(s["section_id"], s["section_number"], s["document_id"], s["roles"], s["service_type_ids"], s["area_link"], s["outside_service_types"]) for s in area["sections"]] == [
+        (S2, "2", LAW, ["right"], [TYPE], True, None), (S1, "1", LAW, ["duty"], [TYPE], False, None)]
+    # the same sections the kommune page shows for the area's service types, so the two views cannot part again
+    types = [t for t in get(api, "/v1/service-types")["data"] if t["service_area_id"] == AREA]
+    assert {b["section_id"] for t in types for b in t["legal_basis"] if b["in_build"]} == {s["section_id"] for s in area["sections"] if s["roles"]}
+    assert areas[AREA_FYLKE]["sections"] == [dict(areas[AREA_FYLKE]["sections"][0], section_id=S1, roles=[], service_type_ids=[], area_link=True)]
+
+
 def test_a_service_area_of_the_fylkeskommune_has_no_figures_and_a_line_comes_kommune_by_kommune(api: Api):
     areas = {a["id"]: a for a in get(api, "/v1/service-areas")["data"]}
     assert set(areas) == {AREA, AREA_FYLKE} and areas[AREA_FYLKE]["cost_lines"] == [] and areas[AREA_FYLKE]["level"] == "fylkeskommune"
@@ -1174,6 +1190,26 @@ def test_a_link_or_an_account_that_does_not_fit_stops_the_build(tmp_path: Path, 
     (tmp_path / "kommune_costs.jsonl").write_text("".join(json.dumps(c) + "\n" for c in costs), "utf-8")
     servicecosts.run(build, {})
     assert [c["check"] for c in build.checks if not c["passed"] and check in c["check"]], [c for c in build.checks if not c["passed"]]
+
+
+@pytest.mark.parametrize(("reason", "bases", "passes"), [
+    (None, [("right", "LOV-2001-01-01-1 § 2", S2), ("duty", "LOV-2001-01-01-1 § 1", S1)], True),
+    (None, [("duty", "LOV-2001-01-01-1 § 1", S1)], False),                               # the link stands where no service type is read from, and says nothing
+    ("Aldersgruppen er lest herfra.", [("duty", "LOV-2001-01-01-1 § 1", S1)], True),      # ... and says why
+    ("Aldersgruppen er lest herfra.", [("right", "LOV-2001-01-01-1 § 2", S2)], False),    # a reason where none is needed is stale
+])
+def test_a_service_areas_linked_section_is_one_its_service_types_are_read_from_or_the_link_says_why_not(tmp_path: Path, reason, bases, passes):
+    """Issue #225: the hard check that holds the two curated files together."""
+    build = make_build(tmp_path)
+    build.checks.clear()
+    for name in ("service_area_link", "service_area_cost", "service_area_cost_kommune", "service_area_forecast_kommune", "service_type", "service_type_basis", "catalogue_service"):
+        build.tables.pop(name)
+    (tmp_path / "area_links.jsonl").write_text("".join(json.dumps(c) + "\n" for c in [dict(AREA_LINKS[0], outside_service_types=reason), AREA_LINKS[1]]), "utf-8")
+    (tmp_path / "service_types.jsonl").write_text(json.dumps(type_record(TYPE, "Prøving for barn", bases)) + "\n", "utf-8")
+    servicecosts.run(build, {})
+    services.run(build, {})
+    (check,) = [c for c in build.checks if "linked section is one its service types are read from" in c["check"]]
+    assert check["passed"] == passes, check
 
 
 def test_when_ssb_was_asked_is_not_in_the_build(tmp_path: Path):
@@ -1643,6 +1679,32 @@ def test_a_block_without_a_comment_and_a_section_not_in_the_graph_are_left_out(t
     assert notes["blocks_without_a_comment"] == 1 and notes["sections_not_in_the_graph"] == [COMMENTS[2]["id"]]
 
 
+def test_the_rundskrivs_title_is_kept_and_a_record_without_one_has_none(tmp_path: Path):
+    build = make_build(tmp_path)
+    assert [r["rundskriv_title"] for r in build.rows("rundskriv_comment")] == ["Prøveloven med kommentarer"]
+    path = tmp_path / "untitled.jsonl"
+    record = {k: v for k, v in COMMENTS[0].items() if k != "rundskriv_title"}
+    path.write_text(json.dumps(record) + "\n", "utf-8")
+    other = make_build(tmp_path / "other")
+    other.tables.pop("rundskriv_comment")
+    other.state("helsedirektoratet_commentaries", path=str(path))
+    rundskrivcomments.run(other, {"fewest_rundskriv_comments": 1})
+    assert [r["rundskriv_title"] for r in other.rows("rundskriv_comment")] == [None]
+
+
+def test_a_foreign_address_fails_the_build_s_check(tmp_path: Path):
+    build = make_build(tmp_path)
+    for field in ("page_url", "section_url"):
+        other = make_build(tmp_path / field)
+        other.tables.pop("rundskriv_comment")
+        path = tmp_path / (field + ".jsonl")
+        path.write_text(json.dumps({**COMMENTS[0], field: "https://example.org/rundskriv/x"}) + "\n", "utf-8")
+        other.state("helsedirektoratet_commentaries", path=str(path))
+        rundskrivcomments.run(other, {"fewest_rundskriv_comments": 1})
+        assert any("every address is the directorate's own page" in c["check"] and not c["passed"] for c in other.checks)
+    assert all(c["passed"] for c in build.checks if "every address is the directorate's own page" in c["check"])
+
+
 def test_too_few_comments_fail_the_build(tmp_path: Path):
     build = make_build(tmp_path)
     build.tables.pop("rundskriv_comment")
@@ -1652,7 +1714,7 @@ def test_too_few_comments_fail_the_build(tmp_path: Path):
 
 def test_every_caveat_a_route_gives_has_its_norwegian_sentence(api: Api):
     """A caveat without a Norwegian entry falls back to English on a Norwegian page; this catches it for every route."""
-    queries = {"/v1/lookup": f"document={LAW}&number=1", "/v1/search": "q=prøving"}
+    queries = {"/v1/lookup": f"document={LAW}&number=1", "/v1/search": "q=prøving", "/v1/cite": "q=Prøveloven § 1"}
     missing = {}
     for route in ROUTES:
         if route.path == "/v1/kostra-functions":   # this build has no such table; tests/test_kostra_portal.py checks its caveats on one that has

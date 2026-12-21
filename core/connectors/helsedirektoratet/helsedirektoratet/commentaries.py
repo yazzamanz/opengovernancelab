@@ -163,6 +163,7 @@ def read_page(markup: str, address: str) -> dict[str, Any]:
     parser = _Blocks()
     parser.feed(markup)
     parser.close()
+    title = " ".join("".join(parser.title).split()) or None
     records, unread = [], []
     for block in parser.blocks:
         where = LOVDATA_URL.match(block["lovdata_url"] or "")
@@ -173,10 +174,9 @@ def read_page(markup: str, address: str) -> dict[str, Any]:
         kind, number = ("law" if where.group(2) == "lov" else "forskrift"), where.group(3)
         records.append({
             "id": f"helsedirektoratet:{match.group(1)}:{number}:{anchor}",
-            "rundskriv": match.group(1), "chapter_page": match.group(2), "page_url": address, "section_url": f"{address}#{anchor}",
+            "rundskriv": match.group(1), "rundskriv_title": title, "chapter_page": match.group(2), "page_url": address, "section_url": f"{address}#{anchor}",
             "document_id": f"{kind}:{number}", "section_id": f"section:{number}:{anchor}", "lovdata_url": block["lovdata_url"],
             "heading": block["heading"], "comment": block["comment"] or None, "comment_characters": len(block["comment"] or ""),
             "last_changed": block["last_changed"],
         })
-    title = " ".join("".join(parser.title).split()) or None
     return {"title": title, "records": records, "blocks": len(parser.blocks), "unread": unread, "host": urlparse(address).netloc}

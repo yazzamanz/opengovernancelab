@@ -170,15 +170,40 @@ async function home() {
   return body;
 }
 
+// A citation such as "matloven § 7" (issue #223): the section it names, put above the word hits. The route /cite reads
+// the name against the titles, short titles and ids in the build; nothing is guessed, so no match gives no block.
+const citeId = id => (id.startsWith("law:") ? "LOV-" : "FOR-") + id.slice(id.indexOf(":") + 1).replace(/-0$/, "");
+function citationBlock(cite) {
+  if (!cite || !cite.documents || !cite.documents.length) return null;
+  const head = sectionHead(cite.sections.length ? cite.sections[0].number : cite.number);
+  if (!cite.sections.length) {
+    return el("div", { class: "cite" }, el("p", {}, "Fant ", cite.documents.map((d, i) => [i ? ", " : "", link("document/" + enc(d.id), docName(d.title, d.short_title))]),
+      ", men datagrunnlaget har ingen ", head, " der. Treffene under er fra ordsøket."));
+  }
+  const several = cite.sections.length > 1;
+  return el("div", { class: "cite" },
+    el("ul", { class: "list" }, cite.sections.map(s => el("li", {},
+      link("section/" + enc(s.id), "Gå til " + docName(s.document_title, s.document_short_title) + " " + sectionHead(s.number)),
+      // Two documents can share a name (the forvaltningsloven of 1967 and of 2025); the id as Lovdata writes it tells them apart.
+      cite.documents.length > 1 ? [" ", el("span", { class: "soft id" }, "(" + citeId(s.document_id) + ")")] : null,
+      s.title ? el("span", { class: "soft" }, " " + s.title) : null,
+      s.status && s.status !== "in_force" ? el("span", { class: "tag" }, "opphevet paragraf") : null))),
+    several ? el("p", { class: "soft" }, "Nummeret står mer enn én gang, i en del eller et vedlegg som begynner på nytt eller i flere dokumenter med samme navn. Alle vises.") : null,
+    el("p", { class: "soft" }, "Lest som en henvisning til en paragraf. Treffene under er fra ordsøket."));
+}
+
 async function search(where, q) {
   document.getElementById("q").value = q; document.getElementById("in").value = where;
+  // A citation is looked up beside the word search; an answer without one, or an error from it, leaves the word hits alone.
+  const citing = q.includes("§") ? api("/cite", { q }).catch(() => null) : null;
   const body = await api("/search", { q, in: where, limit: 50 });
+  const cited = citing ? citationBlock((await citing || {}).data) : null;
   const items = body.data.map(row => where === "section"
     ? el("li", {}, link("section/" + enc(row.id), sectionLabel(row.number, row.title)),
          row.status && row.status !== "in_force" ? el("span", { class: "tag" }, "opphevet paragraf") : null,
          el("div", { class: "soft" }, marked(row.snippet)), el("div", { class: "crumbs" }, link("document/" + enc(row.document_id), docName(row.document_title, row.document_short_title))))
     : el("li", {}, el("span", { class: "tag" }, KIND[row.kind] || row.kind), link("document/" + enc(row.id), row.title)));
-  show(el("h2", {}, body.data.length + (body.data.length === 50 ? " første treff" : " treff") + " på «" + q + "»"),
+  show(cited, el("h2", {}, body.data.length + (body.data.length === 50 ? " første treff" : " treff") + " på «" + q + "»"),
     body.data.length ? el("ul", { class: "list" }, items) : el("p", {}, "Ingen treff. Søket finner ord slik de er skrevet i teksten, på bokmål eller nynorsk, og gjetter ikke på andre former. En stjerne til slutt finner ord som begynner slik."), caveats(body));
   foot(body);
 }

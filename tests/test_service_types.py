@@ -4,7 +4,8 @@ import copy
 
 import pytest
 
-from ogl_ontology.services import check_draft, load_draft, load_reviews, review_sheet, service_types
+from ogl_ontology.groups import load_service_areas
+from ogl_ontology.services import check_area_sections, check_draft, load_draft, load_reviews, review_sheet, service_types
 
 
 def node(type_, id_, **fields):
@@ -109,3 +110,24 @@ def test_the_committed_draft_keeps_the_rules_and_holds_no_decision_yet():
     added = [entry for entry in draft["service_types"] if entry.get("drafted") == "2026-12-21"]
     assert len(added) == 10 and all(entry["kostra_functions"] for entry in added)
     assert {"Veglova", "Plan- og bygningsloven", "Matrikkellova", "Kulturlova", "Friluftsloven"} <= set(draft["laws_gone_through"])
+
+
+def test_barnevern_rests_on_the_sections_its_service_type_is_read_from_and_says_why_its_age_section_is_not_one():
+    """Issue #225: the lab offered barnevernsloven § 1-2, the kommune page § 1-6 and § 15-2. The files must agree, or say why not."""
+    draft, areas = load_draft(), load_service_areas()
+    check_area_sections(draft, areas)
+    refs = {b["ref"] for e in draft["service_types"] if e["service_area"] == "service_area:barnevern" for b in e["legal_basis"]}
+    assert {"LOV-2021-06-18-97 § 1-6", "LOV-2021-06-18-97 § 15-2"} <= refs
+    (barnevern,) = [a for a in areas if a["id"] == "service_area:barnevern"]
+    assert barnevern["legal_basis"] not in refs and "aldersgruppen er lest herfra" in barnevern["outside_service_types"]
+    assert [a["id"] for a in areas if a["outside_service_types"]] == ["service_area:barnevern"]
+
+
+@pytest.mark.parametrize(("area", "reason"), [
+    ("service_area:barnevern", ""),                       # outside its service types, and no reason
+    ("service_area:barnehage", "Ingen grunn."),           # among them, so a reason is stale
+])
+def test_a_service_area_and_its_service_types_that_disagree_are_refused(area: str, reason: str):
+    areas = [dict(a, outside_service_types=reason) if a["id"] == area else a for a in load_service_areas()]
+    with pytest.raises(ValueError, match=area):
+        check_area_sections(load_draft(), areas)
