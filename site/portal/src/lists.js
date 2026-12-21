@@ -175,7 +175,7 @@ function commentsBlock(body) {
     el("p", { class: "soft" }, "Teksten under er direktoratets egen tolkning av paragrafen, med direktoratets egne ord, uendret og uforkortet. ",
       "Den er ikke lovens tekst og ikke dette prosjektets syn. ", commentLicence(body)),
     rows.map(c => el("article", { class: "comment" },
-      el("p", {}, "Fra rundskrivet ", el("a", { href: c.page_url, rel: "noopener" }, c.rundskriv_title || c.rundskriv), " · ",
+      el("p", {}, "Fra rundskrivet ", el("a", { href: c.page_url, rel: "noopener" }, c.rundskriv_title || c.rundskriv), c.chapter_heading ? ", " + c.chapter_heading : null, " · ",
         c.last_changed ? "Siste faglige endring " + day(c.last_changed) : "Siste faglige endring er ikke oppgitt", " · ",
         el("a", { href: c.section_url, rel: "noopener" }, "Les kommentaren hos " + c.issuer)),
       c.comment.length > LONG_COMMENT
@@ -191,6 +191,6 @@ function commentedSections(body) {
     el("h3", {}, "Paragrafer med " + issuersOf(rows) + " kommentar (" + number(sections.length) + ") ", el("span", { class: "tag draft" }, "Direktoratets tolkning"), licenceNotConfirmed()),
     el("p", { class: "soft" }, number(sections.length) + (sections.length === 1 ? " paragraf" : " paragrafer") + " i dokumentet har en kommentar fra " + [...new Set(rows.map(r => r.issuer))].join(" og ") +
       " i et rundskriv «med kommentarer». Kommentaren står med direktoratets egne ord på siden for paragrafen. Den er direktoratets tolkning, ikke lovens tekst og ikke dette prosjektets syn. ", commentLicence(body)),
-    el("ul", { class: "list" }, sections.map(r => el("li", {}, link("section/" + enc(r.section_id), sectionName(r.section_number) + (r.section_title && !r.section_title.startsWith("§") ? " " + r.section_title : "")),
+    el("ul", { class: "list" }, sections.map(r => el("li", {}, link("section/" + enc(r.section_id), sectionName(r.section_number) + (sectionOwnTitle(r.section_number, r.section_title) ? " " + sectionOwnTitle(r.section_number, r.section_title) : "")),
       r.last_changed ? el("span", { class: "tag", style: "margin-left:8px" }, "siste faglige endring " + day(r.last_changed)) : null))));
 }

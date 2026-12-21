@@ -19,7 +19,7 @@ from pathlib import Path
 
 import pytest
 
-from ogl_publish.api import section_head, section_label
+from ogl_publish.api import section_head, section_label, section_own_title
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "site" / "portal" / "src"
@@ -77,6 +77,11 @@ CASES = [
     # Lovdata's own text calls this "Art 1a. Vedlegg": an article titled "Vedlegg", not an annex, so it stays an article
     ("sjøl1-a1a", "Vedlegg", "Art. 1a Vedlegg"),
     ("Nivåbeskrivelse-A1", None, "Del av dokumentet"), ("Fond", "§ Fond", "Del av dokumentet"),
+    # issue #262: a title that is only the section's own head is shown once. Grunnloven's real shape is number "100",
+    # title "§ 100"; the law graph titles an untitled article "Art 5".
+    ("100", "§ 100", "§ 100"), ("100", "100", "§ 100"), ("100", "§100", "§ 100"), ("100", "100.", "§ 100"), ("121", " § 121 ", "§ 121"),
+    ("art-5", "Art 5", "Art. 5"), ("art-5", "art. 5", "Art. 5"), ("art-5", "ARTIKKEL 5", "Art. 5"), ("oas-a1", "Art 1", "Art. 1"),
+    ("art-5", "Art 6", "Art. 5 Art 6"), ("100", "100 år", "§ 100 100 år"), ("100", "Artig", "§ 100 Artig"),
 ]
 
 
@@ -125,6 +130,37 @@ def test_the_page_uses_the_same_rule_as_the_api(tmp_path):
     assert labels == [expected for _, _, expected in CASES]
     # the head alone, as the explorer's boxes and the links of a reference show it
     assert heads == [expected for _, expected in HEADS]
+
+
+# (number, title, the title shown after the head): issue #262
+OWN_TITLES = [
+    ("100", "§ 100", ""), ("100", "100", ""), ("100", "§ 100.", ""), ("100", None, ""), ("art-5", "Art 5", ""), ("art-5", "Artikkel 5.", ""),
+    ("3-2", "§ 3-2. Vilkår", ""), ("7", "Krav til næringsmidler", "Krav til næringsmidler"), ("100", "100 år", "100 år"), ("Fond", "Fond", "Fond"),
+]
+
+
+@pytest.mark.parametrize("number, title, expected", OWN_TITLES)
+def test_a_title_that_is_only_the_head_is_not_shown_again(number, title, expected):
+    assert section_own_title(number, title) == expected
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="node is not installed")
+def test_the_page_drops_a_title_that_is_only_the_head_as_the_api_does(tmp_path):
+    script = tmp_path / "own.js"
+    script.write_text(_rule_from_core_js() + "\nconst cases = " + json.dumps(OWN_TITLES, ensure_ascii=False) + ";\n"
+                      "process.stdout.write(JSON.stringify(cases.map(([n, t]) => sectionOwnTitle(n, t))));\n", "utf-8")
+    got = json.loads(subprocess.run(["node", str(script)], capture_output=True, text=True, check=True).stdout)
+    assert got == [expected for _, _, expected in OWN_TITLES]
+
+
+def test_no_part_of_the_page_sets_a_sections_title_after_its_head_by_itself():
+    # the citation hits ("Gå til Grunnloven § 100" and then "§ 100"), the services and the comment lists put a head and a
+    # title side by side; the title goes through sectionOwnTitle, which drops a title that is only the head (issue #262)
+    front = (SRC / "front.js").read_text("utf-8")
+    assert 's.title ? el("span", { class: "soft" }, " " + s.title)' not in front
+    assert "sectionOwnTitle(s.number, s.title)" in front
+    for part in SRC.glob("*.js"):
+        assert not re.search(r'title\.startsWith\("§"\)', part.read_text("utf-8")), part.name
 
 
 def test_a_sections_own_page_names_a_part_by_its_title():

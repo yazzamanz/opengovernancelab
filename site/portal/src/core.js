@@ -50,6 +50,18 @@ function sectionHead(number, art) {
   const article = ARTICLE_TAIL.exec(n);
   return article ? (art || "Art. ") + article[1] : NO_PART_NAMED;
 }
+// A section's own title, or "" when the title says nothing the head does not (issue #262). Lovdata gives each section of
+// Grunnloven the title "§ 100", and the law graph gives an untitled article "Art 5": the head again, which is shown once.
+// A title that starts with "§" is not shown either ("§ 3-2. Vilkår" repeats the head). ogl_publish.api.section_own_title
+// keeps the same rule.
+// Only a section or an article has a head made from its number; a name made from a title ("Fond") is not compared.
+const OWN_NUMBER = number => { const n = String(number || ""), a = ARTICLE_TAIL.exec(n); return n.startsWith("art-") ? n.slice(4) : a ? a[1] : SECTION_NUMBER.test(n) ? n : null; };
+function sectionOwnTitle(number, title) {
+  const t = String(title || "").trim(), own = OWN_NUMBER(number);
+  if (!t || t.startsWith("§")) return "";
+  const bare = t.replace(/^(?:artikkel|art\.?)\s*/i, "").replace(/[.:]$/, "").trim();
+  return own !== null && bare.toLowerCase() === own.toLowerCase() ? "" : t;
+}
 // A section's head and title, as a reader names it.
 function sectionLabel(number, title, art) {
   const n = String(number || ""), t = String(title || "").trim(), part = sectionPart(n), head = sectionHead(n, art);
@@ -64,7 +76,7 @@ function sectionLabel(number, title, art) {
   }
   const said = /^(kapittel|vedlegg|del)\s+(\S+?)[.:]?(\s|$)/i.exec(t);
   if (said && said[2] === n) return t;   // a part whose number is a bare figure, titled "Kapittel 3. …": the title says what it is
-  const ownTitle = t && !t.startsWith("§") ? t : "";   // a title that is only "§ " and the name says nothing
+  const ownTitle = sectionOwnTitle(n, t);
   if (head === NO_PART_NAMED) return ownTitle || head;
   return head + (ownTitle ? " " + ownTitle : "");
 }
@@ -116,3 +128,53 @@ function more(body, load) {
 function show(...nodes) { view.replaceChildren(...nodes.flat(4).filter(n => n !== null && n !== undefined && n !== false)); }
 function fail(error) { show(el("p", { class: "error", role: "alert" }, "Det gikk ikke: " + error.message)); foot(null); }
 
+// Whether a law or regulation was in force on the day of Lovdata's pack (issue #255). The build reads Lovdata's own field
+// "I kraft fra" against that day (ogl_publish.inforce); the page says what the field says, with the day, and adds nothing.
+// A law that is passed and not in force is never shown as current law without these words beside it.
+const IT = { law: ["loven", "Loven"], forskrift: ["forskriften", "Forskriften"] };
+const itOf = d => IT[d.kind] || ["dokumentet", "Dokumentet"];
+const kindOfId = id => String(id || "").startsWith("law:") ? "law" : "forskrift";
+function inForceTag(state, next, kind) {
+  if (state === "not_in_force") return el("span", { class: "tag warn" }, (kind === "law" ? "Vedtatt, ikke i kraft" : "Ikke i kraft") + (next ? " før " + day(next) : ""));
+  if (state === "in_force_in_part") return el("span", { class: "tag warn" }, "Bare delvis i kraft");
+  return null;
+}
+function inForceNote(d) {
+  const [it, It] = itOf(d);
+  const field = d.date_in_force_raw ? ["Lovdata oppgir «I kraft fra: ", d.date_in_force_raw, "»."] : ["Lovdata oppgir ingen dato for ikrafttredelse."];
+  const asOf = d.in_force_as_of ? " per " + day(d.in_force_as_of) : "";
+  if (d.in_force_state === "not_in_force") {
+    return el("div", { class: "note", role: "note", id: "ikraft" },
+      el("strong", {}, (d.kind === "forskrift" ? "Forskriften er fastsatt, men var ikke i kraft" : "Loven er vedtatt, men var ikke i kraft") + asOf + ". "),
+      d.in_force_next ? It + " trer i kraft " + day(d.in_force_next) + ". " : "Dataene har ingen dato for når " + it + " trer i kraft. ", field,
+      " Teksten var derfor ikke gjeldende rett da dataene ble hentet.");
+  }
+  if (d.in_force_state === "in_force_in_part") {
+    return el("div", { class: "note", role: "note", id: "ikraft" }, el("strong", {}, "Bare deler av " + it + " var i kraft" + asOf + ". "),
+      "Neste del trer i kraft " + day(d.in_force_next) + ". ", field, " Dataene sier ikke hvilke paragrafer som er i kraft.");
+  }
+  if (d.in_force_state === "in_force_open") {
+    return el("p", { class: "soft", id: "ikraft" }, field, " Feltet sier også at noen skal bestemme når deler av " + it + " trer i kraft, og dataene sier ikke om alle deler er satt i kraft.");
+  }
+  return d.date_in_force_raw ? el("p", { class: "soft", id: "ikraft" }, field) : null;
+}
+// A law not in force that says in its own words that it repeals another: the new forvaltningslov and the one of 1967.
+// Only the build's OPPHEVER references to a whole document are used; nothing is called repealed before it is.
+function repealNotes(d) {
+  const [it] = itOf(d);
+  const named = x => link("document/" + enc(x.id), docName(x.title, x.short_title) + " (" + citeId(x.id) + ")");
+  const out = [];
+  if (d.will_be_repealed_by) {
+    const by = d.will_be_repealed_by;
+    out.push(el("div", { class: "note", role: "note", id: "ny-lov" },
+      el("strong", {}, (by.length === 1 ? "En ny " + (kindOfId(by[0].id) === "law" ? "lov" : "forskrift") + " som etter sin egen tekst opphever denne, er vedtatt, men ikke i kraft: "
+        : "Nye regler som etter sin egen tekst opphever denne, er vedtatt, men ikke i kraft: ")),
+      by.map((x, i) => [i ? ", " : "", named(x), x.in_force_next ? " (trer i kraft " + day(x.in_force_next) + ")" : " (dataene har ingen dato for når den trer i kraft)"]), ". ",
+      d.in_force_state === "in_force" ? "Til da er det denne " + it + " som er i kraft, ifølge Lovdatas data" + (d.in_force_as_of ? " per " + day(d.in_force_as_of) : "") + "." : ""));
+  }
+  if (d.will_repeal) {
+    out.push(el("p", { id: "opphever" }, el("span", { class: "tag draft" }, "Opphever"), " Når " + it + " trer i kraft, opphever den etter sin egen tekst ",
+      d.will_repeal.map((x, i) => [i ? ", " : "", named(x)]), ". Til da står " + (d.will_repeal.length === 1 ? "den" : "de") + " i Lovdatas data over gjeldende regler."));
+  }
+  return out.length ? el("div", {}, out) : null;
+}

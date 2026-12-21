@@ -155,7 +155,7 @@ def test_nothing_is_guessed(both):
         assert cite(api, q)["data"]["documents"] == [], q
     missing = cite(api, "folketrygdloven § 99")["data"]
     assert [d["id"] for d in missing["documents"]] == [FTRL] and missing["sections"] == []   # the law is named; it has no such section
-    assert read_citation("folketrygdloven 8-1") is None and read_citation("ftrl. § 8-1 b") == ("ftrl", "8-1b")
+    assert read_citation("folketrygdloven 8-1") is None and read_citation("ftrl. § 8-1 b") == {"name": "ftrl", "numbers": ["8-1b"], "range": []}
 
 
 def test_every_answer_says_how_a_citation_is_read(both):
@@ -166,11 +166,33 @@ def test_every_answer_says_how_a_citation_is_read(both):
     assert status == 400 and "q" in error["error"]["message"]
 
 
+def test_every_section_of_a_list_or_range_is_found(both):
+    api = both[1]
+    listed = cite(api, "ftrl. §§ 8-1 og 8-2")
+    assert ids(listed) == [S81, S82] and (listed["data"]["number"], listed["data"]["numbers"], listed["data"]["range"]) == ("8-1", ["8-1", "8-2"], [])
+    assert SHARED_NUMBER not in listed["caveats"]   # two numbers are not one number twice
+    # A range is every section from one end to the other in the document's order, so the lettered 8-1a is there too.
+    ranged = cite(api, "folketrygdloven §§ 8-1 til 8-2")
+    assert ids(ranged) == [S81, S81A, S82] and ranged["data"]["range"] == [["8-1", "8-2"]]
+    assert ids(cite(api, "ftrl. §§ 8-1 – 8-2")) == [S81, S81A, S82]
+    # One end missing: the range gives nothing from the document's order, and the numbers counted from end to end still find theirs.
+    assert ids(cite(api, "ftrl. §§ 8-1 til 8-9")) == [S81, S82]
+    # After one § only the first number is read: "§ 8-1 og 2" may be § 8-1 second ledd.
+    assert ids(cite(api, "ftrl. § 8-1 og 8-2")) == [S81]
+
+
+def test_a_title_without_its_bracket_names_the_document(both):
+    assert ids(cite(both[1], "Lov om folketrygd § 8-1")) == [S81]
+    assert ids(cite(both[1], "lov om behandlingsmåten i forvaltningssaker § 28")) == [F28]
+
+
 @needs_node
 def test_the_static_reader_reads_a_citation_as_the_api_does(both):
     folder, api = both
     queries = ["TEK17 § 12-2", "Byggteknisk forskrift § 12-2", "Grunnloven § 100", "Grl. § 100", "folketrygdloven § 8-1", "ftrl. § 8-1", "LOV-1997-02-28-19 § 8-1", "folketrygdlovens § 8-1", "ftrl. § 8-1 a", "ftrl. § 8-1 annet ledd", "LOV-1967-02-10 § 28",
-               "fvl. § 28", "FOR-1967-02-10 § 28", "forvaltningslovforskriften § 1", "folketrygdloven § 99", "folketrygdlov § 8-1", "folketrygdloven 8-1", "§ 8-1"]
+               "fvl. § 28", "FOR-1967-02-10 § 28", "forvaltningslovforskriften § 1", "folketrygdloven § 99", "folketrygdlov § 8-1", "folketrygdloven 8-1", "§ 8-1",
+               "ftrl. §§ 8-1 og 8-2", "folketrygdloven §§ 8-1 til 8-2", "ftrl. §§ 8-1 – 8-2", "ftrl. §§ 8-1 til 8-9", "ftrl. § 8-1 og 8-2",
+               "Lov om folketrygd § 8-1", "lov om behandlingsmåten i forvaltningssaker § 28", "  ftrl ,  §§  8-1 ,  8-2. "]
     answers, outside = run_reader(folder, [("/cite", {"q": q}) for q in queries])
     assert outside == []
     for q, answer in zip(queries, answers):
@@ -211,6 +233,15 @@ def test_the_search_view_puts_the_section_first_and_says_what_it_is(both):
     assert "opphevet" not in text(missing)   # a section that is not in the data is never called repealed
 
 
+@needs_node
+def test_the_search_view_lists_every_section_of_a_list_and_does_not_call_them_one_number_twice(both):
+    page = text(view("citationBlock", cite(both[1], "folketrygdloven §§ 8-1 til 8-2")["data"]))
+    assert all(f"Gå til Folketrygdloven § {n}" in page for n in ("8-1", "8-1a", "8-2"))
+    assert "Nummeret står mer enn én gang" not in page and "Lest som en henvisning til flere paragrafer" in page
+    missing = text(view("citationBlock", cite(both[1], "ftrl. §§ 8-7 og 8-9")["data"]))
+    assert "ingen §§ 8-7, 8-9 der" in missing
+
+
 def test_the_search_view_asks_for_a_citation_only_when_the_query_has_the_sign():
     source = (ROOT / "site" / "portal" / "src" / "front.js").read_text("utf-8")
     assert 'q.includes("§") ? api("/cite", { q })' in source and "show(cited, " in source
@@ -218,7 +249,7 @@ def test_the_search_view_asks_for_a_citation_only_when_the_query_has_the_sign():
 
 @needs_node
 def test_two_laws_of_one_name_are_told_apart_by_their_id():
-    # As the pack of 21 Dec 2026 has it: the forvaltningsloven of 1967 and the one of 2025 are both in force.
+    # As the pack of 21 Dec 2026 has it: the forvaltningsloven of 1967 and the one of 2025 are both in the pack; the one of 2025 is not in force (issue #255).
     cite_data = {"name": "forvaltningsloven", "number": "17",
                  "documents": [{"id": "law:1967-02-10-0", "kind": "law", "title": "Lov om behandlingsmåten i forvaltningssaker (forvaltningsloven)",
                                 "short_title": "Forvaltningsloven – fvl"},

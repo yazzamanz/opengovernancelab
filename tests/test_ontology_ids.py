@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import os
 import tarfile
 from pathlib import Path
@@ -9,7 +10,7 @@ from pathlib import Path
 import pytest
 
 from ogl_ontology import ids
-from ogl_ontology.ids.legal import parse_document_ref
+from ogl_ontology.ids.legal import law_graph_id, parse_document_ref
 from ogl_ontology.ids.resolve_legal_ref import current_laws, main, resolve_legal_ref
 from public_services.model import service_id as connector_service_id
 from public_services.sources import fdk
@@ -180,6 +181,9 @@ def test_resolves_a_section_link_to_the_stated_eli():
         "law_graph_id": "law:1997-02-28-19",
         "section_number": "25-1",
         "section_raw": "25-1",
+        "sections": ["25-1"],
+        "section_range": [],
+        "candidates": [],
         "granularity": "section",
         "status": "resolved",
     }
@@ -243,7 +247,7 @@ def test_law_node_id_names_a_law_even_outside_the_pack():
 def test_unparsed_reference_keeps_every_field_empty():
     got = resolve_legal_ref("https://www.regjeringen.no/no/dokumenter/id123/")
     assert got["status"] == got["granularity"] == "unparsed"
-    assert all(got[key] is None for key in got if key not in ("input", "status", "granularity"))
+    assert all(got[key] in (None, []) for key in got if key not in ("input", "status", "granularity"))
 
 
 @pytest.mark.parametrize(
@@ -372,3 +376,90 @@ def test_the_reading_address_is_lovdatas_document_path_for_every_document_in_bot
                 folder = dokid.rsplit("/", 1)[0]
                 folders[folder] = folders.get(folder, 0) + 1
     assert set(folders) >= {"NL/lov", "SF/forskrift", "DEL/forskrift"}  # regulations are not all in one folder
+
+
+# ------------------------------------------------------------- citations by name (issue #253)
+
+
+@pytest.mark.parametrize("ref, lov_id, number", [
+    ("plan- og bygningsloven § 11-10", "2008-06-27-71", "11-10"),
+    ("pbl. § 12-1", "2008-06-27-71", "12-1"),
+    ("hol. § 3-2", "2011-06-24-30", "3-2"),
+    ("opplæringslova § 13-1", "2023-06-09-30", "13-1"),
+    ("Grunnloven § 49", "1814-05-17", "49"),
+    ("EØS-loven § 2", "1992-11-27-109", "2"),
+    ("lov om kommunale helse- og omsorgstjenester m.m. § 3-2", "2011-06-24-30", "3-2"),   # the title without its bracket
+    ("Lov om barnehager (barnehageloven) § 10", "2005-06-17-64", "10"),                   # the whole title
+    ("kommunelovens § 14-2 første ledd bokstav a", "2018-06-22-83", "14-2"),             # genitive s, words after the number
+])
+def test_a_citation_by_a_laws_name_resolves_against_the_pinned_titles(ref, lov_id, number):
+    got = resolve_legal_ref(ref)
+    assert (got["form"], got["lov_id"], got["status"], got["section_number"], got["sections"]) == ("name", lov_id, "resolved", number, [number])
+    assert got["kind"] == "lov" and got["law_graph_id"] == law_graph_id(lov_id) and got["eli_source"] == "pack"
+
+
+def test_a_name_two_current_laws_share_is_not_resolved_to_either():
+    got = resolve_legal_ref("forvaltningsloven § 28")
+    assert (got["status"], got["lov_id"], got["kind"], got["law_graph_id"]) == ("ambiguous_name", None, None, None)
+    assert got["candidates"] == ["1967-02-10", "2025-06-20-81"] and got["sections"] == ["28"]
+    assert resolve_legal_ref("fvl. § 28")["lov_id"] == "1967-02-10"   # the abbreviation is the act of 1967's alone
+
+
+def test_a_name_no_current_law_has_stays_unparsed():
+    for ref in ("plan og bygningslov § 1", "loven § 3-2", "pbl 12-1", "plan- og bygningsloven", "§ 3-2"):
+        got = resolve_legal_ref(ref)
+        assert (got["status"], got["lov_id"], got["candidates"]) == ("unparsed", None, []), ref
+
+
+def test_names_can_be_given_by_the_caller():
+    from ogl_ontology.ids.citation import law_names
+    names = law_names({"2001-01-01-1": {"title": "Lov om prøving (prøveloven)", "short_title": "Prøveloven – prl"}})
+    got = resolve_legal_ref("prl. § 2", laws={}, names=names)
+    assert (got["lov_id"], got["status"], got["eli_source"]) == ("2001-01-01-1", "not_in_current_laws", "rule")
+
+
+@pytest.mark.parametrize("ref, sections, ends", [
+    ("lov 27. juni 2008 nr. 71 §§ 11-10 og 11-11", ["11-10", "11-11"], []),
+    ("plan- og bygningsloven §§ 11-9 til 11-11", ["11-9", "11-10", "11-11"], [["11-9", "11-11"]]),
+    ("LOV-2008-06-27-71 §§ 11-9 – 11-11", ["11-9", "11-10", "11-11"], [["11-9", "11-11"]]),
+    ("pbl. §§ 12-1, 12-3 og 12-7 annet ledd", ["12-1", "12-3", "12-7"], []),
+    ("pbl. §§ 12-1 og § 12-3", ["12-1", "12-3"], []),
+    ("pbl. §§ 12-1 til 13-2", ["12-1", "13-2"], [["12-1", "13-2"]]),          # two chapters: only the ends are known
+    ("https://lovdata.no/dokument/NL/lov/2008-06-27-71/§11-10", ["11-10"], []),
+])
+def test_every_section_of_a_list_or_range_is_returned(ref, sections, ends):
+    got = resolve_legal_ref(ref)
+    assert (got["lov_id"], got["sections"], got["section_range"], got["section_number"]) == ("2008-06-27-71", sections, ends, sections[0])
+
+
+def test_after_one_section_sign_only_the_first_number_is_read():
+    # "§ 4 og 5" may be § 4 fifth ledd as well as two sections; only §§ says a list.
+    assert resolve_legal_ref("lov 24. juni 2011 nr. 30 § 4 og 5")["sections"] == ["4"]
+    assert resolve_legal_ref("pbl. § 12-1 og 12-3")["sections"] == ["12-1"]
+
+
+def test_the_pinned_titles_come_from_the_same_pack_as_the_ids():
+    from importlib import resources
+    pinned = json.loads(resources.files("public_services").joinpath("reference/no_current_laws.json").read_text("utf-8"))
+    assert set(pinned["names"]) == set(pinned["laws"])
+    assert pinned["names"]["2008-06-27-71"] == {"title": "Lov om planlegging og byggesaksbehandling (plan- og bygningsloven)",
+                                                "short_title": "Plan- og bygningsloven – pbl"}
+
+
+def test_the_reference_builder_keeps_the_title_and_short_title_from_each_header(tmp_path):
+    import importlib.util
+    import io
+    script = Path(__file__).resolve().parents[1] / "core/connectors/public_services/lab/build_law_reference.py"
+    spec = importlib.util.spec_from_file_location("build_law_reference", script)
+    builder = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(builder)
+    head = ('<dd class="dokid">NL/lov/2005-06-17-64</dd><dd class="titleShort">Barnehageloven – bhl</dd>'
+            '<dd class="title">Lov om barnehager\n (barnehageloven) &amp; <i>mer</i></dd><dd class="eli">/eli/lov/2005/06/17/64</dd>').encode()
+    pack = tmp_path / "pack.tar.bz2"
+    with tarfile.open(pack, "w:bz2") as archive:
+        member = tarfile.TarInfo("nl/nl-20050617-064.xml")
+        member.size = len(head)
+        archive.addfile(member, io.BytesIO(head))
+    built = builder.build(pack, "2026-12-19T02:31:00Z")
+    assert built["laws"] == {"2005-06-17-64": "https://lovdata.no/eli/lov/2005/06/17/64"}
+    assert built["names"] == {"2005-06-17-64": {"title": "Lov om barnehager (barnehageloven) & mer", "short_title": "Barnehageloven – bhl"}}

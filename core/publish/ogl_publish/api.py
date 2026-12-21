@@ -26,6 +26,8 @@ from typing import Any
 from pathlib import Path
 from urllib.parse import parse_qs, unquote
 
+from ogl_ontology.ids.citation import citation_names, match_names, read_citation
+
 from . import VERSION
 from .store import manifest_of, open_readonly
 
@@ -33,7 +35,8 @@ MAX_LIMIT = 200
 DEFAULT_LIMIT = 50
 REFERENCE_TYPES = ("HENVISER_TIL", "HJEMLER", "ENDRER", "OPPHEVER")
 NOT_LEGAL_ADVICE = "This is data read from open sources by a program. It is not legal advice, and it is not a statement of what the law is."
-CURRENT_LAW_ONLY = ("Only laws and central regulations in force are covered, as Lovdata's packs had them on the date in build.law_data_as_of. "
+CURRENT_LAW_ONLY = ("Only Lovdata's packs of current laws and central regulations are covered, as they were on the date in build.law_data_as_of. "
+                    "The packs also hold laws that are passed and not yet in force; a document's in_force_state says which (issue #255). "
                     "A document that is not in the packs is not thereby repealed.")
 REFERENCES_COVER = ("References are those the documents themselves state: links and header fields in the source, and citations read from its text. "
                     "Circulars, court decisions and preparatory works are not covered.")
@@ -47,10 +50,12 @@ SEARCH_LANGUAGE = ("Bokmål and nynorsk: every law and regulation in the build i
                    "the bokmål file.")
 SEARCH_SIGN = ("The sign § is not searched for, and a number is found wherever it stands in the text. "
                "To find a section by its number use /v1/lookup with the document and the number.")
-CITE_READS = ("A citation is read as a document's name, the sign § and a section number. The name is the document's title, the name in brackets "
-              "at the end of the title, its short title or the abbreviation after the dash in it, or its id with LOV- or FOR- before the date and "
+CITE_READS = ("A citation is read as a document's name, the sign § and a section number. The name is the document's title, the title without the name in "
+              "brackets at its end, that name in brackets, its short title or the abbreviation after the dash in it, or its id with LOV- or FOR- before the date and "
               "number. A name read from the title or a bracket is used only when no document has it as its short title or id. Capital letters, a full stop at the end and a genitive s are not told apart; nothing else is guessed, and a name that is "
-              "no document's in the build gives no answer. A section that stands for a run of sections is not found by one number in the run.")
+              "no document's in the build gives no answer. After §§ the citation may list numbers with commas and \"og\" and give a range with \"til\" "
+              "or a dash; a range is every section from one end to the other in the document's order. After a single § only the first number is read. "
+              "A section that stands for a run of sections is not found by one number in the run.")
 
 
 class ApiError(Exception):
@@ -156,6 +161,14 @@ def build_info(request: Request) -> Answer:
                   tables=tuple(t["table"] for t in manifest["tables"]))
 
 
+DOCUMENT_JSON = ("will_repeal", "will_be_repealed_by")  # the document table's lists, kept as JSON text in the database (issue #255)
+
+
+def document_row(row: dict[str, Any]) -> dict[str, Any]:
+    """A row of ``document`` with its lists read back from their JSON text."""
+    return {**row, **{k: json.loads(row[k]) for k in DOCUMENT_JSON if isinstance(row.get(k), str)}}
+
+
 def documents(request: Request) -> Answer:
     sql, args = 'SELECT * FROM "document" WHERE 1 = 1', []
     if kind := request.get("kind"):
@@ -165,11 +178,11 @@ def documents(request: Request) -> Answer:
     if lov_id := request.get("lov_id"):
         sql, args = sql + " AND lov_id = ?", [*args, lov_id]
     rows, page = request.page(sql, args)
-    return Answer(rows, ("document",), caveats=(CURRENT_LAW_ONLY,), page=page)
+    return Answer([document_row(r) for r in rows], ("document",), caveats=(CURRENT_LAW_ONLY,), page=page)
 
 
 def document(request: Request) -> Answer:
-    return Answer(request.one("document", request.path_args["id"]), ("document",), caveats=(CURRENT_LAW_ONLY,))
+    return Answer(document_row(request.one("document", request.path_args["id"])), ("document",), caveats=(CURRENT_LAW_ONLY,))
 
 
 def document_sections(request: Request) -> Answer:
@@ -188,7 +201,7 @@ def document_sections(request: Request) -> Answer:
 
 def section(request: Request) -> Answer:
     row = request.one("section", request.path_args["id"])
-    row["document"] = request.one("document", row["document_id"])
+    row["document"] = document_row(request.one("document", row["document_id"]))
     chain, chapter_id = [], row["chapter_id"]
     while chapter_id and len(chain) < 12:
         chapter = request.rows('SELECT * FROM "chapter" WHERE id = ?', (chapter_id,))
@@ -240,71 +253,41 @@ def document_referred_by(request: Request) -> Answer:
     return _references(request, "to_document_id", request.path_args["id"], ("reference",))
 
 
-# A citation as lawyers write it: "matloven § 7", "matl. § 7", "LOV-2003-12-19-124 § 7 annet ledd". The number is digits with
-# hyphens and at most one letter after it ("7 a", "1-1a"); words after the number, such as "annet ledd", are left alone.
-CITATION = re.compile(r"^\s*(?P<name>[^§]+?)[\s,]*§\s*(?P<number>\d+(?:-\d+)*(?:\s?[a-zæøå](?![\w]))?)(?:[\s,.;].*)?$", re.IGNORECASE | re.DOTALL)
-
-
-def _name(text: str | None) -> str:
-    """A name as compared: lower case, one space between words, no full stop at the end."""
-    return re.sub(r"\s+", " ", (text or "").lower()).strip().rstrip(".").strip()
-
-
-def citation_names(kind: str, lov_id: str | None, title: str | None, short_title: str | None) -> tuple[set[str], set[str]]:
-    """The names a citation may give one document by, in two ranks. The first is the document's own short name: its short title,
-    each side of the dash in it, each of those without a bracket at the end ("Grunnloven (bokmål) – Grl."), and its id with LOV-
-    or FOR-. The second is read from longer text: the title, and the name in brackets at the end of the title or the short title
-    ("(matloven)", "(TEK17)"). An amending act often carries the same bracket, so the second rank is asked only when no document
-    has the name in the first. The portal's static reader (reader.js, citeNames) holds the same rule."""
-    own: set[str] = set()
-    if short_title:
-        for part in [short_title, *re.split(r"\s[–-]\s", short_title)]:
-            own.add(_name(part))
-            own.add(_name(re.sub(r"\s*\([^()]*\)\s*$", "", part)))
-    if lov_id:
-        prefix = "lov-" if kind == "law" else "for-"
-        own.add(prefix + lov_id.lower())
-        if lov_id.endswith("-0"):  # a statute Lovdata writes without a number has number 0 in the build (LOV-1967-02-10)
-            own.add(prefix + lov_id[:-2].lower())
-    read = {_name(title)}
-    for text in (title, short_title):
-        bracket = re.search(r"\(([^()]+)\)\s*$", text or "")
-        if bracket:
-            read.add(_name(bracket.group(1)))
-    own.discard("")
-    read.discard("")
-    return own, read
-
-
-def read_citation(query: str) -> tuple[str, str] | None:
-    """The name and the section number a query cites, or None when it is not read as a citation."""
-    found = CITATION.match(query)
-    if not found:
-        return None
-    name = _name(found.group("name"))
-    return (name, re.sub(r"\s+", "", found.group("number")).lower()) if name else None
+# A citation as lawyers write it: "matloven § 7", "matl. § 7", "LOV-2003-12-19-124 § 7 annet ledd", "pbl. §§ 11-9 til 11-11".
+# The name rule and the reading of § lists are ogl_ontology.ids.citation's, which resolve_legal_ref uses too (issue #253).
+def _in_range(rows: list[dict], first: str, last: str) -> list[dict]:
+    """The sections from the one numbered ``first`` to the one numbered ``last``, in the document's order; none unless both are there."""
+    numbers = [re.sub(r"\s+", "", r["number"] or "").lower() for r in rows]
+    if first not in numbers or last not in numbers[numbers.index(first):]:
+        return []
+    start = numbers.index(first)
+    return rows[start:numbers.index(last, start) + 1]
 
 
 def cite(request: Request) -> Answer:
     query = request.get("q") or ""
     read = read_citation(query)
     if read is None:
-        return Answer({"name": None, "number": None, "documents": [], "sections": []}, ("document", "section"), caveats=(CITE_READS, CURRENT_LAW_ONLY))
-    name, number = read
+        return Answer({"name": None, "number": None, "numbers": [], "range": [], "documents": [], "sections": []}, ("document", "section"),
+                      caveats=(CITE_READS, CURRENT_LAW_ONLY))
+    name, numbers = read["name"], read["numbers"]
     documents = [(d, citation_names(d["kind"], d["lov_id"], d["title"], d["short_title"]))
-                 for d in request.rows('SELECT id, kind, lov_id, title, short_title FROM "document"', ())]
-    matched: list[dict] = []
-    for asked in (name, name[:-1]) if name.endswith("s") else (name,):  # "matlovens § 7" is read as "matloven" when no name has the s
-        for rank in (0, 1):
-            matched = matched or [d for d, names in documents if asked in names[rank]]
-    matched.sort(key=lambda d: (d["kind"] != "law", d["id"]))
-    sections = []
+                 for d in request.rows('SELECT id, kind, lov_id, title, short_title, in_force_state, in_force_next FROM "document"', ())]
+    # Laws first, and of two with one name the one in force first: "forvaltningsloven § 28" is the act of 1967 until the
+    # one of 2025 is in force (issue #255).
+    matched = sorted(match_names(name, documents), key=lambda d: (d["kind"] != "law", d["in_force_state"] == "not_in_force", d["id"]))
+    sections, shared = [], False
     for document in matched:
         rows = request.rows('SELECT id, document_id, number, title, status FROM "section" WHERE document_id = ? ORDER BY ordinal, id', (document["id"],))
-        sections += [{**r, "document_title": document["title"], "document_short_title": document["short_title"]}
-                     for r in rows if re.sub(r"\s+", "", r["number"] or "").lower() == number]
-    shared = any(sum(s["document_id"] == d["id"] for s in sections) > 1 for d in matched)
-    data = {"name": name, "number": number, "documents": [{k: d[k] for k in ("id", "kind", "title", "short_title")} for d in matched], "sections": sections}
+        own = [r for r in rows if re.sub(r"\s+", "", r["number"] or "").lower() in numbers]
+        shared = shared or len(own) > len({r["number"] for r in own})
+        # A range is every section from one end to the other in the document's own order, so 11-9a is there too.
+        ids = {r["id"] for r in own} | {r["id"] for first, last in read["range"] for r in _in_range(rows, first, last)}
+        sections += [{**r, "document_title": document["title"], "document_short_title": document["short_title"],
+                      "document_in_force_state": document["in_force_state"], "document_in_force_next": document["in_force_next"]}
+                     for r in rows if r["id"] in ids]
+    data = {"name": name, "number": numbers[0], "numbers": numbers, "range": read["range"],
+            "documents": [{k: d[k] for k in ("id", "kind", "title", "short_title", "in_force_state", "in_force_next")} for d in matched], "sections": sections}
     return Answer(data, ("document", "section"), caveats=(*((SHARED_NUMBER,) if shared else ()), CITE_READS, CURRENT_LAW_ONLY))
 
 
@@ -320,9 +303,9 @@ def search(request: Request) -> Answer:
     table = request.get("in") or "section"
     if table not in ("section", "document"):
         raise ApiError(400, "in must be section or document")
-    fields = SECTION_FIELDS if table == "section" else "id, kind, lov_id, title, short_title, eli"
+    fields = SECTION_FIELDS if table == "section" else "id, kind, lov_id, title, short_title, eli, in_force_state"
     column = 1 if table == "section" else 0
-    titles = ', d.title AS document_title, d.short_title AS document_short_title' if table == "section" else ""
+    titles = ', d.title AS document_title, d.short_title AS document_short_title, d.in_force_state AS document_in_force_state' if table == "section" else ""
     join = ' JOIN "document" AS d ON d.id = t.document_id' if table == "section" else ""
     rows = request.rows(
         f'SELECT {", ".join("t." + f.strip() for f in fields.split(","))}{titles}, '
@@ -691,7 +674,7 @@ def service_areas_of(db: sqlite3.Connection, area_id: str | None = None, section
         area = areas.setdefault(link["service_area_id"], {"id": link["service_area_id"], "label": link["label"], "level": link["level"],
                                                           "sections": sections.get(link["service_area_id"], []), "links": [], "cost_lines": []})
         area["links"].append({k: link[k] for k in ("id", "group_id", "basis", "section_id", "section_number", "section_title", "document_id", "document_title",
-                                                   "document_short_title", "age_rule_section_id", "age_rule_ref", "evidence", "outside_service_types", "link_class", "review_status")})
+                                                   "document_short_title", "age_rule_section_id", "age_rule_ref", "evidence", "outside_service_types", "no_cost_line_reason", "link_class", "review_status")})
     for key, area in areas.items():
         area["cost_lines"] = [dict(r, functions=json.loads(r["functions"])) for r in map(dict, db.execute('SELECT * FROM "service_area_cost" WHERE service_area_id = ? ORDER BY id', (key,)))]
     if _has_table(db, "service_type"):
@@ -763,7 +746,9 @@ FORECAST_IS = ("The projected residents are SSB's population projection for the 
                "of any budget: the line's net expenditure in the accounting year times projected residents over residents today, at that year's "
                "prices. Prices, wages, how many in the group use the service, and what the kommune decides are all held still. A lower figure is "
                "fewer residents times the same amount; it is not a saving anyone has found. A small kommune's projection is uncertain, and SSB "
-               "says so. Lines of cost without an age group have no projection.")
+               "says so. Where the law sets no age, the age group is the project's planning choice, not the law's: the care lines are set against residents "
+               "aged 80 and over, although younger people receive the services too and the cost is for users of all ages. Lines of cost without an "
+               "age group have no projection.")
 FORECAST_STATEMENTS = {"link_class": "derived", "review_status": None, "method": "unchanged_net_per_resident_in_group",
                        "meaning": "residents as SSB projects them; the cost beside them is worked out by this project and holds everything but the number of residents still"}
 FORECAST_TABLES = ("service_area_cost_kommune", "service_area_forecast_kommune", "service_area_cost")
@@ -805,8 +790,8 @@ CATALOGUE_IS = ("A catalogue service is what a public body itself has registered
                 "the body responsible. Nearly none of them state a legal basis, and none is made up here. The few that do are reporting forms; "
                 "their bases are shown with the forms from Oppgaveregisteret. The catalogue is not a full list of public services: a body that "
                 "has registered nothing is not in it, and most entries are digital services registered through Altinn.")
-SERVICE_TYPE_TABLES = ("service_type", "service_type_basis")
-BASIS_ROW = ('SELECT b.service_type_id, b.ordinal, b.role, b.ref, b.section_id, b.document_id, b.in_build, s.number AS section_number, s.title AS section_title, '
+SERVICE_TYPE_TABLES = ("service_type", "service_type_basis", "section", "chapter", "document")
+BASIS_ROW = ('SELECT b.service_type_id, b.ordinal, b.role, b.ref, b.section_id, b.document_id, b.in_build, s.number AS section_number, s.title AS section_title, s.chapter_id, '
              'd.title AS document_title, d.short_title AS document_short_title FROM "service_type_basis" AS b '
              'LEFT JOIN "section" AS s ON s.id = b.section_id LEFT JOIN "document" AS d ON d.id = b.document_id')
 
@@ -816,12 +801,50 @@ def _has_services(db: sqlite3.Connection) -> None:
         raise ApiError(404, "this build has no service types")
 
 
+def _chapters_of(bases: list[dict[str, Any]], sections: Mapping[str, list[dict[str, Any]]],
+                 chapters: Mapping[str, dict[str, Any]]) -> list[dict[str, Any]]:
+    """The chapters a service type's sections stand in, each with every section of the chapter, as Lovdata's pack orders them (issue #157).
+
+    A chapter comes once, in the order of the first basis that stands in it. The sections that stand in no chapter of the law
+    come as one group with ``outside_chapters`` true and no number or title. A section of the chapter that the service type is
+    read from carries the roles the project gives it; every other section carries none, and no role is guessed for it.
+    """
+    out: dict[str, dict[str, Any]] = {}
+    for basis in bases:
+        chapter_id = basis["chapter_id"]
+        if not chapter_id or chapter_id not in chapters:
+            continue
+        if chapter_id not in out:
+            chapter = chapters[chapter_id]
+            # The law graph puts the sections no heading of the source gathers under a chapter of its own, "chapter:{lov id}:0"
+            # titled "Uten kapittel". It is no chapter of the law and is never shown as one.
+            outside = chapter_id.endswith(":0") and chapter["number"] == "0"
+            out[chapter_id] = {"id": chapter_id, "document_id": chapter["document_id"], "number": None if outside else chapter["number"],
+                               "title": None if outside else chapter["title"], "outside_chapters": outside,
+                               "sections": [dict(s, basis_roles=[]) for s in sections.get(chapter_id, [])]}
+        for section in out[chapter_id]["sections"]:
+            if section["id"] == basis["section_id"] and basis["role"] not in section["basis_roles"]:
+                section["basis_roles"].append(basis["role"])
+    return list(out.values())
+
+
 def service_types_of(db: sqlite3.Connection, where: str = "", args: tuple[Any, ...] = ()) -> list[dict[str, Any]]:
-    """Service types whole, each with the sections it is read from, in the order the project wrote them."""
+    """Service types whole, each with the sections it is read from, in the order the project wrote them, and the chapters those
+    sections stand in with all their sections (issue #157)."""
     bases: dict[str, list[dict[str, Any]]] = {}
     for row in map(dict, db.execute(BASIS_ROW + " ORDER BY b.service_type_id, b.ordinal")):
         bases.setdefault(row.pop("service_type_id"), []).append(dict(row, in_build=bool(row["in_build"])))
-    return [dict(r, kostra_functions=json.loads(r["kostra_functions"]), legal_basis=bases.get(r["id"], []))
+    chapter_ids = sorted({b["chapter_id"] for rows in bases.values() for b in rows if b["chapter_id"]})
+    chapters: dict[str, dict[str, Any]] = {}
+    sections: dict[str, list[dict[str, Any]]] = {}
+    for start in range(0, len(chapter_ids), 500):
+        part = chapter_ids[start:start + 500]
+        marks = ", ".join("?" * len(part))
+        chapters.update((r["id"], r) for r in map(dict, db.execute(f'SELECT id, document_id, number, title FROM "chapter" WHERE id IN ({marks})', part)))
+        for r in map(dict, db.execute(f'SELECT id, chapter_id, number, title FROM "section" WHERE chapter_id IN ({marks}) ORDER BY document_id, ordinal', part)):
+            sections.setdefault(r.pop("chapter_id"), []).append(r)
+    return [dict(r, kostra_functions=json.loads(r["kostra_functions"]), legal_basis=bases.get(r["id"], []),
+                 chapters=_chapters_of(bases.get(r["id"], []), sections, chapters))
             for r in map(dict, db.execute(f'SELECT * FROM "service_type" {where} ORDER BY id', args))]
 
 
@@ -911,6 +934,33 @@ def section_head(number: str | None) -> str:
     return NO_PART_NAMED
 
 
+ARTICLE_WORD_RE = re.compile(r"(?:artikkel|art\.?)\s*", re.I)
+
+
+def _own_number(number: str) -> str | None:
+    """The number a section's or an article's head is made from; None for a name made from a title ("Fond")."""
+    if number.startswith("art-"):
+        return number[4:]
+    if article := ARTICLE_TAIL_RE.fullmatch(number):
+        return article.group(1)
+    return number if SECTION_NUMBER_RE.fullmatch(number) else None
+
+
+def section_own_title(number: str | None, title: str | None) -> str:
+    """A section's own title, or "" when it says nothing the head does not (issue #262).
+
+    Lovdata gives each section of Grunnloven the title "§ 100", and the law graph gives an untitled article "Art 5": the
+    head again, which is shown once. A title that starts with "§" is not shown either. core.js sectionOwnTitle keeps the
+    same rule."""
+    title = (title or "").strip()
+    if not title or title.startswith("§"):
+        return ""
+    bare = title[m.end():] if (m := ARTICLE_WORD_RE.match(title)) else title
+    bare = re.sub(r"[.:]$", "", bare).strip()
+    own = _own_number(str(number or ""))
+    return "" if own is not None and bare.lower() == own.lower() else title
+
+
 def section_label(number: str | None, title: str | None) -> str:
     number, title = str(number or ""), (title or "").strip()
     part = section_part(number)
@@ -929,7 +979,7 @@ def section_label(number: str | None, title: str | None) -> str:
     if title and (m := PART_TITLE_RE.match(title)) and re.match(rf"\s+{re.escape(number)}\b", title[m.end():]):
         return title  # a part whose number is a bare figure, titled "Kapittel 3. …": the title says what it is
     head = section_head(number)
-    own_title = title if title and not title.startswith("§") else ""  # a title that is only "§ " and the name says nothing
+    own_title = section_own_title(number, title)
     if head == NO_PART_NAMED:
         return own_title or head
     return head + (" " + own_title if own_title else "")
@@ -1352,7 +1402,8 @@ NORWEGIAN: dict[str, str] = {
                  "annen, og dokumentene med de siste endringene, med det hver forskrift blant dem er gitt med hjemmel i. Hver kobling er en som bygget har; "
                  "tallene er byggets egne tellinger. Ingenting er vurdert eller rangert. Tjenestetypene er utkast som ingen har validert."),
     NOT_LEGAL_ADVICE: "Dette er data lest av et program fra åpne kilder. Det er ikke juridisk rådgivning, og det er ikke en uttalelse om hva som er gjeldende rett.",
-    CURRENT_LAW_ONLY: ("Bare gjeldende lover og sentrale forskrifter er med, slik Lovdatas filer hadde dem på datoen som står nederst på siden. "
+    CURRENT_LAW_ONLY: ("Bare Lovdatas filer med gjeldende lover og sentrale forskrifter er med, slik de var på datoen som står nederst på siden. "
+                       "Filene har også lover som er vedtatt, men ikke trådt i kraft; siden sier det ved hver av dem. "
                        "Et dokument som ikke er i filene, er ikke dermed opphevet."),
     REFERENCES_COVER: ("Henvisningene er de dokumentene selv oppgir: lenker og felt i dokumenthodet i kilden, og henvisninger lest fra teksten. "
                        "Rundskriv, rettsavgjørelser og forarbeider er ikke med."),
@@ -1409,7 +1460,9 @@ NORWEGIAN: dict[str, str] = {
                   "prognose for noe budsjett: linjens netto driftsutgifter i regnskapsåret ganget med framskrevne innbyggere delt på innbyggere i dag, i "
                   "det årets priser. Priser, lønn, hvor mange i gruppen som bruker tjenesten, og hva kommunen bestemmer, er holdt uendret. Et lavere "
                   "tall er færre innbyggere ganget med samme beløp; det er ikke en innsparing noen har funnet. Framskrivingen for en liten kommune er "
-                  "usikker, og det sier SSB selv. Kostnadslinjer uten aldersgruppe har ingen framskriving."),
+                  "usikker, og det sier SSB selv. Der loven ikke setter noen alder, er aldersgruppen prosjektets eget planleggingsvalg, ikke lovens: "
+                  "omsorgslinjene er satt mot innbyggere 80 år og eldre, selv om også yngre mottar tjenestene og kostnaden gjelder brukere i alle aldre. "
+                  "Kostnadslinjer uten aldersgruppe har ingen framskriving."),
     COST_ELEMENTS: ("Delene av en kostnadslinje er SSBs egne tall for kommunen: kommunens egen produksjon, tjenester kjøpt fra andre, og overføringer. "
                     "De summerer seg ikke alltid til SSBs bruttotall; det som blir til overs, vises som ikke fordelt. Det brukerne betalte, er en inntekt "
                     "og ikke en del av bruttotallet. Netto driftsutgifter er SSBs eget tall og er ikke regnet ut her fra de andre."),
@@ -1464,10 +1517,12 @@ NORWEGIAN: dict[str, str] = {
                       "på bokmål: filene har den på bokmål og nynorsk under samme id, og bygget beholder bokmålsfilen."),
     SEARCH_SIGN: ("Tegnet § søkes det ikke etter, og et tall finnes hvor som helst i teksten. "
                   "For å finne en paragraf etter nummer, slå opp på dokument og nummer."),
-    CITE_READS: ("En henvisning leses som et dokuments navn, tegnet § og et paragrafnummer. Navnet er dokumentets tittel, navnet i parentes til "
-                 "slutt i tittelen, korttittelen eller forkortelsen etter tankestreken i den, eller id-en med LOV- eller FOR- foran dato og nummer. "
+    CITE_READS: ("En henvisning leses som et dokuments navn, tegnet § og et paragrafnummer. Navnet er dokumentets tittel, tittelen uten navnet i parentes til "
+                 "slutt, navnet i parentesen, korttittelen eller forkortelsen etter tankestreken i den, eller id-en med LOV- eller FOR- foran dato og nummer. "
                  "Et navn fra tittelen eller en parentes brukes bare når ingen dokumenter har det som korttittel eller id. Store og små bokstaver, punktum til slutt og en genitivs-s skilles ikke; ellers gjettes det ikke, og et navn som ikke er et "
-                 "dokuments i bygget, gir ikke noe svar. En paragraf som står for en rekke paragrafer, finnes ikke på ett nummer i rekken."),
+                 "dokuments i bygget, gir ikke noe svar. Etter §§ kan henvisningen liste numre med komma og «og» og gi et spenn med «til» eller tankestrek; "
+                 "et spenn er alle paragrafer fra den ene enden til den andre i dokumentets rekkefølge. Etter én § leses bare det første nummeret. "
+                 "En paragraf som står for en rekke paragrafer, finnes ikke på ett nummer i rekken."),
 }
 
 ROUTES: tuple[Route, ...] = (
