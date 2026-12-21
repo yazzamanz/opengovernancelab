@@ -16,7 +16,7 @@ function formsList(id, heading, links, body) {
 }
 function basisItem(l) {
   const target = l.to_id
-    ? link(l.to_kind === "section" ? "section/" + enc(l.to_id) : "document/" + enc(l.to_id), (l.to_kind === "section" && l.section_number ? "§ " + l.section_number + " " : "") + docName(l.to_document_title, l.to_document_short_title))
+    ? link(l.to_kind === "section" ? "section/" + enc(l.to_id) : "document/" + enc(l.to_id), (l.to_kind === "section" && l.section_number ? sectionHead(l.section_number) + " " : "") + docName(l.to_document_title, l.to_document_short_title))
     : el("span", {}, l.title_as_written || l.to_document_id || "ukjent");
   const status = l.target_status === "current" ? null
     : l.target_status === "not_in_current_pack" ? el("span", { class: "tag warn" }, "ikke i datagrunnlaget") : el("span", { class: "tag warn" }, "hjemmelen kunne ikke leses");
@@ -29,7 +29,7 @@ async function formView(id) {
   const f = body.data, inside = f.legal_basis.filter(l => l.to_id), outside = f.legal_basis.filter(l => !l.to_id);
   visit(short(f.number || f.title, 26));
   const picture = focusGraph({ label: f.number || short(f.title, 24), sub: "Skjema" }, [
-    { key: "skjemahjemmel", nodes: inside.map(l => ({ label: l.to_kind === "section" ? "§ " + l.section_number : short(docName(l.to_document_title, l.to_document_short_title), 24),
+    { key: "skjemahjemmel", nodes: inside.map(l => ({ label: l.to_kind === "section" ? sectionHead(l.section_number) : short(docName(l.to_document_title, l.to_document_short_title), 24),
       sub: l.to_kind === "section" ? docName(l.to_document_title, l.to_document_short_title) : (KIND[l.to_kind] || ""), hash: l.to_kind === "section" ? "section/" + enc(l.to_id) : "document/" + enc(l.to_id) })), max: 8 }]);
   show(trailBar(), el("p", {}, el("span", { class: "tag strong" }, "Skjema"), f.number ? el("span", { class: "tag" }, f.number) : null, licenceNotConfirmed()),
     el("h1", { class: "small" }, f.title),
@@ -73,7 +73,7 @@ const reviewIt = () => el("p", {}, "Kjenner du fagfeltet? ", el("a", { href: "#f
   ". Det krever ingen konto. Skriv ikke navn; det du skriver, blir offentlig.");
 const LEVELS = { kommune: "kommune", fylkeskommune: "fylkeskommune", "fylkeskommune+kommune": "kommune og fylkeskommune" };
 function dutyItem(r) {
-  return el("li", {}, link("section/" + enc(r.section_id), "§ " + r.section_number + (r.section_title && r.section_title !== "§ " + r.section_number ? " " + r.section_title : "")),
+  return el("li", {}, link("section/" + enc(r.section_id), sectionLabel(r.section_number, r.section_title)),
     el("span", { class: "tag" }, "nevner " + (LEVELS[r.levels] || r.levels)), r.also_states_a_right ? el("span", { class: "tag" }, "har også ord om en rettighet") : null,
     r.every_statement_followed_by_not ? el("span", { class: "tag warn" }, "«ikke» rett etter verbet") : null,
     el("ul", {}, r.statements.map(st => el("li", { class: "soft" }, "«" + st.sentence + "»", st.followed_by_not ? " (med «ikke» rett etter verbet)" : ""))));
@@ -155,7 +155,7 @@ async function screeningDocument(id, by) {
     el("p", {}, link("document/" + enc(id), "Åpne dokumentet"), " · ", link("screening/" + by, "Tilbake til alle dokumenter")),
     countChoice("screening-doc/" + enc(id), by, withForms, body.provenance.some(p => p.input === "kommune_duties")),
     caveats(body),
-    el("ol", { class: "list" }, body.data.map(r => el("li", {}, link("section/" + enc(r.section_id), "§ " + r.number + (r.title ? " " + r.title : "")), el("div", {}, countLine(r))))),
+    el("ol", { class: "list" }, body.data.map(r => el("li", {}, link("section/" + enc(r.section_id), sectionLabel(r.number, r.title)), el("div", {}, countLine(r))))),
     body.cut ? el("p", { class: "soft" }, "Listen er kuttet ved " + number(body.data.length) + " paragrafer.") : null);
   foot(body);
 }

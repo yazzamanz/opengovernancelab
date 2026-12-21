@@ -174,7 +174,7 @@ async function search(where, q) {
   document.getElementById("q").value = q; document.getElementById("in").value = where;
   const body = await api("/search", { q, in: where, limit: 50 });
   const items = body.data.map(row => where === "section"
-    ? el("li", {}, link("section/" + enc(row.id), "§ " + row.number + (row.title && !row.title.startsWith("§") ? " " + row.title : "")),
+    ? el("li", {}, link("section/" + enc(row.id), sectionLabel(row.number, row.title)),
          row.status && row.status !== "in_force" ? el("span", { class: "tag" }, "opphevet paragraf") : null,
          el("div", { class: "soft" }, marked(row.snippet)), el("div", { class: "crumbs" }, link("document/" + enc(row.document_id), docName(row.document_title, row.document_short_title))))
     : el("li", {}, el("span", { class: "tag" }, KIND[row.kind] || row.kind), link("document/" + enc(row.id), row.title)));
@@ -185,10 +185,10 @@ async function search(where, q) {
 
 function referenceItem(row, incoming) {
   const from = el("span", {}, link("document/" + enc(row.from_document_id), docName(row.from_document_title, row.from_document_short_title)),
-    row.from_section_id ? [" ", link("section/" + enc(row.from_section_id), "§ " + row.from_section_number)] : null);
+    row.from_section_id ? [" ", link("section/" + enc(row.from_section_id), sectionHead(row.from_section_number))] : null);
   let to;
   if (row.to_id) to = el("span", {}, link("document/" + enc(row.to_document_id), docName(row.to_document_title, row.to_document_short_title)),
-    row.to_kind === "section" ? [" ", link("section/" + enc(row.to_id), "§ " + row.to_section_number)] : null);
+    row.to_kind === "section" ? [" ", link("section/" + enc(row.to_id), sectionHead(row.to_section_number))] : null);
   else to = el("span", {}, row.citation || row.href || "ukjent mål", " ", el("span", { class: "tag" }, "ikke plassert på et dokument i datagrunnlaget"));
   return el("li", {}, el("span", { class: "tag" }, basisInText(row) ? "nevner som hjemmel i teksten" : TYPE[row.type] || row.type), incoming ? from : to,
     el("div", { class: "soft" }, "Lest fra: ", row.evidence || "ikke oppgitt"));

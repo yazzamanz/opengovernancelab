@@ -22,6 +22,31 @@ function el(tag, attrs, ...children) {
 const enc = encodeURIComponent;
 const link = (hash, text) => el("a", { href: "#" + hash }, text);
 const docName = (title, short) => short ? short.split(" – ")[0] : title;
+// A document with no articles has its sections made from its parts, and such a section's number is Lovdata's own name for
+// the part: "kapII", "kap3", "vedlegg3" (issue #224). It is a chapter or an appendix, shown by its own label ("Kapittel II",
+// "Vedlegg 3") and never with "§" before the internal name. ogl_publish.api.section_label keeps the same rule.
+const PART_WORDS = { kapittel: "Kapittel", kap: "Kapittel", vedlegg: "Vedlegg", del: "Del" };
+const sectionPart = number => { const m = /^(kapittel|kap|vedlegg|del)[-_]?(.*)$/i.exec(String(number || "")); return m ? [PART_WORDS[m[1].toLowerCase()], m[2]] : null; };
+// A section's head alone: "§ 3", "art. 5" (or as the caller writes an article), or a part's own label.
+function sectionHead(number, art) {
+  const n = String(number || ""), part = sectionPart(n);
+  if (part) return part[1] ? part[0] + " " + part[1] : part[0];
+  return n.startsWith("art-") ? (art || "Art. ") + n.slice(4) : "§ " + n;
+}
+// A section's head and title, as a reader names it.
+function sectionLabel(number, title, art) {
+  const n = String(number || ""), t = String(title || "").trim(), part = sectionPart(n), head = sectionHead(n, art);
+  if (part) {
+    const [word, own] = part;
+    if (!t || t === own || t.toLowerCase() === head.toLowerCase()) return head;
+    if (t.toLowerCase().startsWith(word.toLowerCase())) return t;   // "Vedlegg 3 Skjema …"
+    if (own && t.startsWith(own) && !/[0-9A-Za-zÆØÅæøå]/.test(t.charAt(own.length))) return word + " " + t;   // "3. Delegering …"
+    return head + " " + t;
+  }
+  const said = /^(kapittel|vedlegg|del)\s+(\S+?)[.:]?(\s|$)/i.exec(t);
+  if (said && said[2] === n) return t;   // a part whose number is a bare figure, titled "Kapittel 3. …": the title says what it is
+  return head + (t && !t.startsWith("§") ? " " + t : "");
+}
 function marked(snippet) {  // "[word]" from the API becomes <mark>word</mark>; everything is set as text
   const out = [];
   for (const part of String(snippet || "").split(/(\[[^\]]*\])/)) out.push(part.startsWith("[") && part.endsWith("]") ? el("mark", {}, part.slice(1, -1)) : part);

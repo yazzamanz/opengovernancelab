@@ -37,14 +37,19 @@ async function lawDecisionView(id) {
       : "For " + number(v.votes_for) + " · mot " + number(v.votes_against) + (v.absent === null ? "" : " · ikke til stede " + number(v.absent)), v.time ? " · " + day(v.time) : ""));
   const oneCase = c => el("section", { class: "group" },
     el("h2", { class: "small" }, c.title),
-    el("p", { class: "soft" }, [c.case_type, c.procedure, c.finished === true ? "ferdig behandlet" : c.finished === false ? "ikke ferdig behandlet" : null].filter(Boolean).join(" · "), " · ",
+    // Stortinget's own name for the procedure reads like a code ("KLovforslag fra Regjeringen", issue #224). It is kept as
+    // Stortinget gives it, unchanged, in the tooltip of the case type, and is not set in the line as if it were text.
+    el("p", { class: "soft" }, [c.case_type ? el("span", { title: c.procedure ? "Saksgangen slik Stortinget navngir den: " + c.procedure : null }, c.case_type) : null,
+      c.finished === true ? "ferdig behandlet" : c.finished === false ? "ikke ferdig behandlet" : null].filter(Boolean).flatMap((x, i) => i ? [" · ", x] : [x]), " · ",
       el("a", { href: c.url, rel: "noopener" }, "saken hos Stortinget")),
     c.summary ? el("details", {}, el("summary", {}, "Stortingets korte omtale av vedtaket"), el("p", { class: "soft", style: "white-space:pre-line" }, c.summary)) : null,
     el("h3", {}, "Dokumentene i saken (" + number(c.documents.length) + ")"),
     el("ul", { class: "list" }, c.documents.map(p => el("li", {}, p.url ? el("a", { href: p.url, rel: "noopener" }, p.text) : p.text, el("span", { class: "tag", style: "margin-left:8px" }, DOCUMENT_KIND[p.kind] || p.kind)))),
     el("h3", {}, "Behandlingen, dato for dato (" + number(c.events.length) + ")"),
-    el("p", { class: "soft" }, "Trinnene heter det Stortinget kaller dem. Koden etter trinnet er Stortingets egen. Stortinget forklarer ikke kodene, og vi legger ikke noe i dem."),
-    el("ol", { class: "list" }, c.events.map(e => el("li", {}, day(e.date) + " · " + (e.step || "uten trinn") + " ", el("code", {}, e.code)))),
+    el("p", { class: "soft" }, "Trinnene heter det Stortinget kaller dem."),
+    // Stortinget's code for each event (REFS, BEH1LOV, …) is not explained by Stortinget and is not shown as text (issue #224);
+    // it stays in the data and in the tooltip of the line.
+    el("ol", { class: "list" }, c.events.map(e => el("li", { title: e.code ? "Stortingets kode for hendelsen: " + e.code : null }, day(e.date) + " · " + (e.step || "uten trinn")))),
     el("h3", {}, "Voteringer (" + number(c.vote_list.length) + ")"),
     c.vote_list.length ? [el("p", { class: "soft" }, "Tallene er Stortingets. Hvem som stemte hva, er ikke med. En alternativ votering står som to rader, én for hvert alternativ, slik Stortinget oppgir den."), el("ol", { class: "list" }, c.vote_list.map(vote))]
       : el("p", { class: "soft" }, "Stortinget oppgir ingen voteringer for saken."));
@@ -110,7 +115,7 @@ function restsOn(r) {
   if (r.duty_candidates) parts.push(["mulig kommuneplikt ", el("span", { class: "tag draft" }, "Ikke validert")]);
   return parts.length ? parts.map((x, i) => [i ? " · " : "", x]) : null;
 }
-const sectionWords = r => sectionName(r.number) + (r.section_title && !/^(§|art\.?\s)/i.test(r.section_title) ? " " + r.section_title : "");
+const sectionWords = r => /^art\.?\s/i.test(r.section_title || "") ? sectionName(r.number) : sectionLabel(r.number, r.section_title, "art. ");
 const CHANGED_ON = { forms: "med skjema", "service-types": "med tjenestetype (utkast)", duties: "mulig kommuneplikt (utkast)" };
 async function changedSectionsView(on) {
   if (on && !CHANGED_ON[on]) on = null;
