@@ -79,11 +79,11 @@ async function formsView(outside, narrowed) {
     { head: "Oppgitt hjemmel som ikke finnes i dataene", value: r => r.missing },
     { head: "Hjemler oppgitt", number: true, value: r => r.legal_bases },
   ], rows, { id: "skjema", label: "Avgrens på lov, forskrift eller skjema", hint: "f.eks. skatteforvaltning", text: onDocument ? "" : narrowed || "",
-    keep: r => (!owner.value || r.owner_name === owner.value) && (!only.checked || r.missing !== ""),
+    of: all.length, keep: r => (!owner.value || r.owner_name === owner.value) && (!only.checked || r.missing !== ""),
     extra: [el("label", { for: "skjema-etat" }, "Etat", owner), el("label", { class: "check", for: "skjema-utenfor" }, only, " Bare skjemaer med en oppgitt hjemmel som ikke finnes i dataene")],
     empty: "Ingen skjemaer oppgir dette i dataene. Det sier ikke at ingen skjemaer hviler på loven: registeret kan mangle opplysningen, eller skrive lovens navn på en annen måte." });
   owner.addEventListener("change", table.redraw); only.addEventListener("change", table.redraw);
-  visit(outside ? "Hjemler utenfor datagrunnlaget" : "Skjemaer");
+  visit(onDocument ? "Skjemaer: " + documentName : outside ? "Hjemler utenfor datagrunnlaget" : "Skjemaer");   // the narrowed view has a name of its own in the trail
   show(trailBar(), el("p", { class: "overline" }, "Skjemaer til næringslivet"), el("h1", { class: "small" }, outside ? "Skjemaer som oppgir en hjemmel som ikke er i datagrunnlaget" : "Rapporteringsskjemaer og lovhjemlene de oppgir", " ", licenceNotConfirmed()),
     el("p", { class: "lead" }, "Skjemaene statlige etater bruker for å hente inn opplysninger fra næringslivet, slik de står i Oppgaveregisteret, med lovhjemlene hvert skjema selv oppgir. En hjemmel som ikke finnes i dataene, kan være en lokal forskrift, en lov som er avløst, eller en opplysning i registeret som ikke er oppdatert."),
     onDocument ? el("p", { class: "cite" }, "Viser bare skjemaene som oppgir ", link("document/" + enc(onDocument), documentName), " eller en paragraf i det som lovhjemmel: " + number(rows.length) + " av " + number(all.length) + ". ", link(outside ? "forms-outside" : "forms", "Vis alle skjemaene"), ".") : null,

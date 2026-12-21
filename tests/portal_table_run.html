@@ -20,6 +20,7 @@ frame.addEventListener("load", () => setTimeout(() => {
   const field = table.querySelector("input"); field.value = "rad 01"; field.dispatchEvent(new w.Event("input")); out.narrowed = read();
   field.value = "finnes ikke"; field.dispatchEvent(new w.Event("input")); out.none = read();
   field.value = ""; field.dispatchEvent(new w.Event("input")); keepB.on = true; table.redraw(); out.kept = read();
+  const part = w.eval("dataTable")("Del", [{ head: "Navn", value: r => r.name }], [], { id: "d", of: 120 }); out.part = part.querySelector(".count").textContent;
   document.getElementById("out").textContent = JSON.stringify(out);
 }, 300));
 </script>

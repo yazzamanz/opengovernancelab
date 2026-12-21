@@ -65,6 +65,15 @@ def test_a_choice_outside_the_field_narrows_too(pressed: dict):
     assert pressed["kept"]["count"] == "40 av 120 rader"
 
 
+def test_a_part_of_a_list_is_counted_against_the_whole_list(pressed: dict):
+    assert pressed["part"] == "0 av 120 rader"
+
+
+def test_the_view_narrowed_to_one_document_has_its_own_name_in_the_trail():
+    view = (SRC / "lists.js").read_text("utf-8")
+    assert 'visit(onDocument ? "Skjemaer: " + documentName : outside' in view and "of: all.length" in view
+
+
 FORMS = [{"id": "f1", "title": "Melding", "owner_name": "ETAT A", "legal_bases": 3}, {"id": "f2", "title": "Oppgave", "owner_name": "ETAT B", "legal_bases": 0}]
 LINKS = [
     {"form_id": "f1", "title_as_written": "Skatteforvaltningsloven", "reference_as_written": "§ 7-1", "in_build": 1, "to_document_id": "law:2016-05-27-14", "target_status": "current"},

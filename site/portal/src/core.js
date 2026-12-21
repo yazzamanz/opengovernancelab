@@ -130,7 +130,7 @@ function more(body, load) {
 // field that narrows on what the columns say, and 50 rows at a time. A column is { head, value, number, cell }: value(row)
 // is what is sorted and searched, cell(row) what is shown when that is more than the value. Sorting is the reader's own
 // choice of order; nothing here scores or ranks. On a narrow screen each row is set as a small block, with the column's
-// head before each value (data-head), and the order is chosen in the head row as before. options: { id, label, hint, text, keep(row), extra, empty, sort, down }.
+// head before each value (data-head), and the order is chosen in the head row as before. options: { id, label, hint, text, keep(row), extra, empty, sort, down, of }.
 const TABLE_ROWS = 50;
 function dataTable(caption, columns, rows, options) {
   const o = options || {}, id = o.id || "tabell";
@@ -155,7 +155,7 @@ function dataTable(caption, columns, rows, options) {
     body.replaceChildren(...seen.slice(page * TABLE_ROWS, (page + 1) * TABLE_ROWS).map(r => el("tr", {}, columns.map((c, i) =>
       el(i ? "td" : "th", { scope: i ? null : "row", class: c.number ? "num" : null, "data-head": i ? c.head : null }, c.cell ? c.cell(r) : c.number ? said(c.value(r) === null || c.value(r) === undefined ? null : number(c.value(r))) : said(c.value(r)))))));
     if (!seen.length) body.append(el("tr", {}, el("td", { colspan: columns.length }, o.empty || "Ingen rader passer.")));
-    count.replaceChildren(number(seen.length) + " av " + number(rows.length) + " rader");
+    count.replaceChildren(number(seen.length) + " av " + number(o.of === undefined ? rows.length : o.of) + " rader");   // "of" is the whole list when the rows given are already a part of it
     pager.replaceChildren(...(pages > 1 ? [el("button", { type: "button", disabled: page === 0 ? "" : null, onclick: () => { page--; draw(); } }, "Forrige"),
       " Side " + (page + 1) + " av " + pages + " ", el("button", { type: "button", disabled: page >= pages - 1 ? "" : null, onclick: () => { page++; draw(); } }, "Neste")] : []));
   }

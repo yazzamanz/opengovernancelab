@@ -157,7 +157,7 @@
   .tablebar label.check { display:flex; align-items:center; gap: 8px; min-height: 48px; color: var(--ink); }
   .tablebar input[type=search] { flex: none; width: min(22rem, 100%); } .tablebar select { max-width: min(22rem, 100%); }
   .tablebar input[type=checkbox] { width: 22px; height: 22px; accent-color: var(--accent); flex: none; }
-  .tablebar .count { margin: 0 0 0 auto; align-self: center; }
+  .tablebar .count { margin: 0 0 0 auto; align-self: end; min-height: 48px; display: flex; align-items: center; }
   table.rows { border-collapse: collapse; width: 100%; font-size: .95rem; }
   table.rows caption { text-align: left; color: var(--soft); font-size: .9rem; padding: 0 0 8px; }
   table.rows th, table.rows td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); overflow-wrap: break-word; }
