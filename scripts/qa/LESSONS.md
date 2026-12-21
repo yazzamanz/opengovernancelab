@@ -112,3 +112,13 @@ I reused run labels (B1, D1) later in the same day, and a wait loop that grepped
 
 ## An editable install shadows sys.path (PR 282)
 To compare main's code with a PR's in one venv, inserting the worktree into `sys.path` is not enough: the editable install's finder in `sys.meta_path` wins, and both runs silently import the same package. Drop the editable finders (`sys.meta_path[:] = [f for f in sys.meta_path if "editable" not in repr(f).lower()]`), add every package the code reads (here `core/connectors/public_services` as well) and print each module's `__file__`. Identical results from old and new code are a reason to check the imports, not a result.
+
+## 2026-12-21 — a check that judges JSON keys can stop the nightly build on data (PR 293)
+
+- **What happened.** PR 293's privacy check judged every JSON key as a field name. Some keys are data, for example `build.json` → `notes.rundskriv_comments.by_rundskriv`, keyed by Helsedirektoratet's slugs from its sitemap. A slug with "helse" as its own word would have stopped the export as "a protected trait", and production would have stayed on the old build.
+- **The check now.** For any new hard check over the export, run `folder_faults` (or its like) over the live site's own files and over a full real build, then plant one key under each map keyed by data. A stop on data is a FAIL even if today's data passes.
+
+## 2026-12-21 — "the order can be read from the history" (PR 315)
+
+- **What happened.** A count claimed its order of work (rules, draw, answers, then the graph) could be read from git. All six commits fell within 15 minutes, written after the work.
+- **The check now.** When a PR claims an order of work, compare its commit times and contents. If they cannot show the order, the text must say it is the author's own account (rule 5).
