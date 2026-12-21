@@ -27,3 +27,11 @@ Each entry: date, what happened, the check that now catches it.
   transient, most likely a source fetch; a failed hard check exits 1, not 2. QA saw only that no marker came.
   Check: no marker after 25 min -> ask the owner for the Deploys page at once (Netlify's times are his local time, UTC+1);
   "Failed" with exit 2 on an unchanged commit -> re-trigger before suspecting the code; exit 1 -> a hard check, read the log.
+
+## Merge guard and tested merges (PR 186, 21 Dec)
+A PR tested as its merge with main is logged under the merge commit (run `186m`), not the PR head, so
+merge_one.sh found no suite line and refused. It also had a silent hole: `grep | tail || …` never fires
+because tail succeeds, so an empty line fell through to "suites not clean: " with no reason. Now:
+`merge_one.sh PR HEAD REVIEW RUN TESTED` reads the named run, refuses an empty line, and checks that the
+tested tree equals the merge of the head with main as it is now. When main moved in between (PR 187), it
+refuses; retest the new merge (run `186n`) rather than merging on a hand check of the difference.
