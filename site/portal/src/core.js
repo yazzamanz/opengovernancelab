@@ -134,24 +134,46 @@ function fail(error) { show(el("p", { class: "error", role: "alert" }, "Det gikk
 const IT = { law: ["loven", "Loven"], forskrift: ["forskriften", "Forskriften"] };
 const itOf = d => IT[d.kind] || ["dokumentet", "Dokumentet"];
 const kindOfId = id => String(id || "").startsWith("law:") ? "law" : "forskrift";
-function inForceTag(state, next, kind) {
-  if (state === "not_in_force") return el("span", { class: "tag warn" }, (kind === "law" ? "Vedtatt, ikke i kraft" : "Ikke i kraft") + (next ? " før " + day(next) : ""));
+// A decree in Norsk Lovtidend can have set the law in force while the field lags (issue #283): decree is {state, date, in_part}.
+// "set" replaces the words "ikke i kraft"; "ahead" gives the date the field lacks. Neither says that the whole law is meant.
+function inForceTag(state, next, kind, decree) {
+  if (state === "not_in_force" && decree && decree.state === "set") return el("span", { class: "tag warn" }, (decree.in_part ? "Delvis satt i kraft" : "Satt i kraft") + " ved forskrift fra " + day(decree.date));
+  const from = next || (decree && decree.state === "ahead" ? decree.date : null);
+  if (state === "not_in_force") return el("span", { class: "tag warn" }, (kind === "law" ? "Vedtatt, ikke i kraft" : "Ikke i kraft") + (from ? " før " + day(from) : ""));
   if (state === "in_force_in_part") return el("span", { class: "tag warn" }, "Bare delvis i kraft");
   return null;
+}
+// The decrees themselves, as Lovtidend has them: title, id, the day announced and the field "I kraft fra" as written.
+function decreeList(d) {
+  const found = d.in_force_decrees;
+  if (!found) return null;
+  const one = found.decrees.length === 1;
+  return el("div", { id: "ikraftsetting" },
+    el("p", {}, "Norsk Lovtidend har " + (one ? "en forskrift" : number(found.decrees.length) + " forskrifter") + " om ikraftsetting av " + itOf(d)[0] + ":"),
+    el("ul", {}, found.decrees.map(x => el("li", {}, x.title.replace(/\.$/, "") + " (" + x.legacy_id + ")", x.published ? ", kunngjort " + day(x.published.slice(0, 10)) : "",
+      x.date_in_force_raw ? [", «I kraft fra: ", x.date_in_force_raw, "»."] : "."))),
+    el("p", { class: "soft" }, (one ? "Teksten i forskriften sier hvilke deler av " : "Teksten i forskriftene sier hvilke deler av ") + itOf(d)[0] + " som er satt i kraft. Det er ikke lest inn i dataene."));
 }
 function inForceNote(d) {
   const [it, It] = itOf(d);
   const field = d.date_in_force_raw ? ["Lovdata oppgir «I kraft fra: ", d.date_in_force_raw, "»."] : ["Lovdata oppgir ingen dato for ikrafttredelse."];
   const asOf = d.in_force_as_of ? " per " + day(d.in_force_as_of) : "";
+  const decree = d.in_force_decrees || {};
+  if (d.in_force_state === "not_in_force" && decree.state === "set") {
+    return el("div", { class: "note", role: "note", id: "ikraft" },
+      el("strong", {}, (decree.in_part ? "Deler av " + it + " er satt i kraft" : It + " er satt i kraft") + " ved forskrift fra " + day(decree.date) + ". "),
+      "Lovdatas felt har ikke fått med dette" + asOf + ". ", field, decreeList(d));
+  }
   if (d.in_force_state === "not_in_force") {
     return el("div", { class: "note", role: "note", id: "ikraft" },
       el("strong", {}, (d.kind === "forskrift" ? "Forskriften er fastsatt, men var ikke i kraft" : "Loven er vedtatt, men var ikke i kraft") + asOf + ". "),
-      d.in_force_next ? It + " trer i kraft " + day(d.in_force_next) + ". " : "Dataene har ingen dato for når " + it + " trer i kraft. ", field,
-      " Teksten var derfor ikke gjeldende rett da dataene ble hentet.");
+      d.in_force_next ? It + " trer i kraft " + day(d.in_force_next) + ". "
+        : decree.state === "ahead" ? (decree.in_part ? "Deler av " + it : It) + " trer i kraft " + day(decree.date) + " ved forskrift. " : "Dataene har ingen dato for når " + it + " trer i kraft. ", field,
+      " Teksten var derfor ikke gjeldende rett da dataene ble hentet.", decreeList(d));
   }
   if (d.in_force_state === "in_force_in_part") {
     return el("div", { class: "note", role: "note", id: "ikraft" }, el("strong", {}, "Bare deler av " + it + " var i kraft" + asOf + ". "),
-      "Neste del trer i kraft " + day(d.in_force_next) + ". ", field, " Dataene sier ikke hvilke paragrafer som er i kraft.");
+      "Neste del trer i kraft " + day(d.in_force_next) + ". ", field, " Dataene sier ikke hvilke paragrafer som er i kraft.", decreeList(d));
   }
   if (d.in_force_state === "in_force_open") {
     return el("p", { class: "soft", id: "ikraft" }, field, " Feltet sier også at noen skal bestemme når deler av " + it + " trer i kraft, og dataene sier ikke om alle deler er satt i kraft.");
@@ -164,17 +186,25 @@ function repealNotes(d) {
   const [it] = itOf(d);
   const named = x => link("document/" + enc(x.id), docName(x.title, x.short_title) + " (" + citeId(x.id) + ")");
   const out = [];
-  if (d.will_be_repealed_by) {
-    const by = d.will_be_repealed_by;
+  // A new law a decree has set in force, though Lovdata's field does not say so yet (issue #283): not "ikke i kraft".
+  const isSet = x => (x.in_force_decree || {}).state === "set";
+  const set = (d.will_be_repealed_by || []).filter(isSet), by = (d.will_be_repealed_by || []).filter(x => !isSet(x));
+  if (set.length) {
+    out.push(el("div", { class: "note", role: "note", id: "ny-lov-satt-i-kraft" },
+      el("strong", {}, "Nye regler som etter sin egen tekst opphever denne, er helt eller delvis satt i kraft: "),
+      set.map((x, i) => [i ? ", " : "", named(x), " (ved forskrift fra " + day(x.in_force_decree.date) + ")"]), ". Denne " + it + " står fortsatt i Lovdatas data over gjeldende regler" + (d.in_force_as_of ? " per " + day(d.in_force_as_of) : "") + "."));
+  }
+  if (by.length) {
     out.push(el("div", { class: "note", role: "note", id: "ny-lov" },
       el("strong", {}, (by.length === 1 ? "En ny " + (kindOfId(by[0].id) === "law" ? "lov" : "forskrift") + " som etter sin egen tekst opphever denne, er vedtatt, men ikke i kraft: "
         : "Nye regler som etter sin egen tekst opphever denne, er vedtatt, men ikke i kraft: ")),
-      by.map((x, i) => [i ? ", " : "", named(x), x.in_force_next ? " (trer i kraft " + day(x.in_force_next) + ")" : " (dataene har ingen dato for når den trer i kraft)"]), ". ",
-      d.in_force_state === "in_force" ? "Til da er det denne " + it + " som er i kraft, ifølge Lovdatas data" + (d.in_force_as_of ? " per " + day(d.in_force_as_of) : "") + "." : ""));
+      by.map((x, i) => [i ? ", " : "", named(x), x.in_force_next ? " (trer i kraft " + day(x.in_force_next) + ")"
+        : x.in_force_decree ? " (" + (x.in_force_decree.in_part ? "deler av den " : "") + "trer i kraft " + day(x.in_force_decree.date) + " ved forskrift)" : " (dataene har ingen dato for når den trer i kraft)"]), ". ",
+      d.in_force_state === "in_force" && !set.length ? "Til da er det denne " + it + " som er i kraft, ifølge Lovdatas data" + (d.in_force_as_of ? " per " + day(d.in_force_as_of) : "") + "." : ""));
   }
   if (d.will_repeal) {
-    out.push(el("p", { id: "opphever" }, el("span", { class: "tag draft" }, "Opphever"), " Når " + it + " trer i kraft, opphever den etter sin egen tekst ",
-      d.will_repeal.map((x, i) => [i ? ", " : "", named(x)]), ". Til da står " + (d.will_repeal.length === 1 ? "den" : "de") + " i Lovdatas data over gjeldende regler."));
+    out.push(el("p", { id: "opphever" }, el("span", { class: "tag draft" }, "Opphever"), (d.in_force_decrees || {}).state === "set" ? " " + itOf(d)[1] + " opphever etter sin egen tekst " : " Når " + it + " trer i kraft, opphever den etter sin egen tekst ",
+      d.will_repeal.map((x, i) => [i ? ", " : "", named(x)]), (d.in_force_decrees || {}).state === "set" ? ". Nå står " : ". Til da står ", (d.will_repeal.length === 1 ? "den" : "de") + " i Lovdatas data over gjeldende regler."));
   }
   return out.length ? el("div", {}, out) : null;
 }
