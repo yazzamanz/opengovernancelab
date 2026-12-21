@@ -23,6 +23,10 @@ import re
 from datetime import date
 from typing import Any, Iterable, Mapping
 
+# A change to which page is chosen is a new version (issue #289, core/ontology/lab/reader_rules.py).
+METHOD = "consultation_by_date"
+METHOD_VERSION = 1
+
 SENT_SLACK_WITH_DEADLINE = 10
 SENT_SLACK = 1
 STEM = 6
