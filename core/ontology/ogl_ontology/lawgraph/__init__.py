@@ -7,8 +7,8 @@
 * ``eu_acts``: the EU acts that Norwegian laws and regulations cite, by CELEX
   number (the starting point for value example 3).
 
-All three read the edges the law graph already has (``HENVISER_TIL`` and
-``HJEMLER``). Nothing is inferred. What the graph does not hold cannot be
+All three read the edges the law graph already has (``HENVISER_TIL``,
+``HJEMLER`` and ``HJEMMEL_IN_TEXT``). Nothing is inferred. What the graph does not hold cannot be
 found: it has current laws and central regulations only, so circulars, court
 decisions and preparatory works are never in an answer. A reference written
 in running text without a link in Lovdata's source may be missing.
@@ -24,9 +24,9 @@ or an act on entry into force. Lovdata gives no flag for that, so it is read fro
 stay in the laws pack until their changes are merged, and they refer to the laws they change, so the
 counts of referring documents give them apart.
 
-``HJEMLER`` edges are of two kinds, told apart by their evidence. One comes
-from a regulation's own header, which names the provisions it is issued
-under. The other comes from running text that says "hjemmel i". Only the
+A legal basis is two edge types (issue #174). ``HJEMLER`` comes from a
+regulation's own header, which names the provisions it is issued under.
+``HJEMMEL_IN_TEXT`` comes from running text that says "hjemmel i". Only the
 first is counted as "issued under"; the second is reported under its own name.
 """
 
@@ -41,7 +41,7 @@ from typing import Any
 
 from ..ids.resolve_legal_ref import resolve_legal_ref
 
-REFERENCE_EDGES = ("HENVISER_TIL", "HJEMLER")
+REFERENCE_EDGES = ("HENVISER_TIL", "HJEMLER", "HJEMMEL_IN_TEXT")
 DOCUMENT_TYPES = ("law", "forskrift")
 # Lovdata writes a link to an EU act as eu/<celex>, sometimes followed by "*" or by a part of the act (/a119).
 _CELEX_RE = re.compile(r"^eu/(3\d{4}[a-z]\d{4})(?:\*|/.*)?$", re.IGNORECASE)
@@ -54,7 +54,6 @@ _ACT_KINDS = (
     ("repeal_act", re.compile(r"^Lov om opphev(?:ing|else) av\b", re.IGNORECASE)),
     ("entry_into_force_act", re.compile(r"^Lov om ikraft(?:tredelse|setting|setjing|setting)\b", re.IGNORECASE)),
 )
-HEADER_BASIS = "metadata basedOn"  # the regulation's own header names the provision it is issued under
 
 
 def collection_of(node: Mapping[str, Any]) -> str | None:
@@ -142,10 +141,8 @@ RELATIONS = ("ISSUED_UNDER", "HJEMMEL_IN_TEXT", "HENVISER_TIL")
 
 
 def relation_of(edge: Mapping[str, Any]) -> str:
-    """``ISSUED_UNDER`` for a legal basis from a regulation's header, ``HJEMMEL_IN_TEXT`` for one from running text."""
-    if edge["type"] != "HJEMLER":
-        return edge["type"]
-    return "ISSUED_UNDER" if edge.get("evidence") == HEADER_BASIS else "HJEMMEL_IN_TEXT"
+    """``ISSUED_UNDER`` for ``HJEMLER``, the legal basis a regulation's header states; else the edge's own type."""
+    return "ISSUED_UNDER" if edge["type"] == "HJEMLER" else edge["type"]
 
 
 def _sources(graph: LawGraph, targets: Iterable[str], own_document: str | None) -> dict[str, dict[str, Any]]:

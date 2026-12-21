@@ -33,7 +33,7 @@ from .store import manifest_of, open_readonly
 
 MAX_LIMIT = 200
 DEFAULT_LIMIT = 50
-REFERENCE_TYPES = ("HENVISER_TIL", "HJEMLER", "ENDRER", "OPPHEVER")
+REFERENCE_TYPES = ("HENVISER_TIL", "HJEMLER", "HJEMMEL_IN_TEXT", "ENDRER", "OPPHEVER")
 NOT_LEGAL_ADVICE = "This is data read from open sources by a program. It is not legal advice, and it is not a statement of what the law is."
 CURRENT_LAW_ONLY = ("Only Lovdata's packs of current laws and central regulations are covered, as they were on the date in build.law_data_as_of. "
                     "The packs also hold laws that are passed and not yet in force; a document's in_force_state says which (issue #255). "
@@ -1034,7 +1034,7 @@ def explore_graph(db: sqlite3.Connection) -> dict[str, Any]:
         edge(key, row["document_id"], "DEL_AV")
     # Regulations whose header names one of these sections as the basis they are issued under.
     marks = ",".join("?" * len(basis))
-    for r in db.execute('SELECT DISTINCT from_document_id, to_id FROM "reference" WHERE type = \'HJEMLER\' AND evidence = \'metadata basedOn\' '
+    for r in db.execute('SELECT DISTINCT from_document_id, to_id FROM "reference" WHERE type = \'HJEMLER\' '
                         f"AND to_kind = 'section' AND to_id IN ({marks}) ORDER BY from_document_id, to_id", basis):
         if document(r[0]):
             edge(r[0], r[1], "HJEMLER")
@@ -1055,7 +1055,7 @@ def explore_graph(db: sqlite3.Connection) -> dict[str, Any]:
             continue
         news.append({"doc": r["document_id"], "act": r["act_id"], "in_force": r["in_force"], "sections": r["sections_naming_the_act"]})
         if doc["t"] == "forskrift":
-            for t in db.execute('SELECT DISTINCT to_document_id FROM "reference" WHERE type = \'HJEMLER\' AND evidence = \'metadata basedOn\' '
+            for t in db.execute('SELECT DISTINCT to_document_id FROM "reference" WHERE type = \'HJEMLER\' '
                                 'AND from_document_id = ? AND to_document_id IS NOT NULL ORDER BY to_document_id', (r["document_id"],)):
                 if document(t[0]):
                     edge(r["document_id"], t[0], "HJEMLER")
