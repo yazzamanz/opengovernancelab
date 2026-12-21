@@ -14,6 +14,7 @@ from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
 
+from .. import inforce
 from ..build import Build
 from ..tables import Column, Table
 
@@ -33,6 +34,15 @@ DOCUMENT = Table(
         Column("title", nullable=False), Column("short_title"), Column("eli"), Column("dokid"),
         Column("source_path", description="the file in the pack"),
         Column("valid_from"), Column("valid_to"),
+        Column("date_in_force_raw", description="Lovdata's field \"I kraft fra\" as the pack writes it, for example \"Kongen bestemmer\""),
+        Column("in_force_as_of", description="the day the pack was made (YYYY-MM-DD): the day in_force_state is read against"),
+        Column("in_force_state", description="in_force, in_force_in_part, in_force_open, not_in_force or not_read: date_in_force_raw read against "
+                                             "in_force_as_of (ogl_publish.inforce, issue #255)"),
+        Column("in_force_next", description="the earliest date in date_in_force_raw after in_force_as_of, when there is one"),
+        Column("will_repeal", "json", description="when the document is not_in_force: the documents in the build its own words say it repeals "
+                                                  "(OPPHEVER to the whole document), each {id, title, short_title}; else null"),
+        Column("will_be_repealed_by", "json", description="the documents not in force whose own words say they repeal this one, each "
+                                                          "{id, title, short_title, in_force_next}; else null"),
         Column("sections", "integer", nullable=False, description="sections in the document"),
         Column("referred_by", "integer", nullable=False, description="references that land on the document itself, not on a section of it"),
         Column("referred_by_all", "integer", nullable=False, description="references that land on the document or on any section of it"),
@@ -142,10 +152,35 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     sections_in: Counter[str] = Counter(n["law_id"] for n in nodes.values() if n["type"] == "section")
     lands_in: Counter[str] = Counter(r["to_document_id"] for r in references if r["to_document_id"])
     lands_in_from_others: Counter[str] = Counter(r["to_document_id"] for r in references if r["to_document_id"] and r["from_document_id"] != r["to_document_id"])
+    # Whether each document was in force on the day of its pack (issue #255): Lovdata's field read against that day.
+    pack_day = {kind: (graph.get("meta", {}).get("pack_dates") or {}).get(pack, "")[:10] or None
+                for kind, pack in (("law", "laws"), ("forskrift", "regulations"))}
+    state = {key: {**inforce.read(n.get("date_in_force_raw"), pack_day[n["type"]]), "as_of": pack_day[n["type"]]}
+             for key, n in nodes.items() if n["type"] in DOCUMENT_KINDS}
+    # A document not in force that says in its own words that it repeals another document whole: the new law and the
+    # one it will replace. Only a reference to the whole document counts; a repealed section of another law does not.
+    will_repeal: dict[str, list[str]] = defaultdict(list)
+    for r in references:
+        if r["type"] == "OPPHEVER" and r["to_kind"] in DOCUMENT_KINDS and r["to_id"] != r["from_document_id"] \
+                and state[r["from_document_id"]]["state"] == "not_in_force" and r["to_id"] not in will_repeal[r["from_document_id"]]:
+            will_repeal[r["from_document_id"]].append(r["to_id"])
+    will_be_repealed_by: dict[str, list[str]] = defaultdict(list)
+    for source in sorted(will_repeal):
+        for target in will_repeal[source]:
+            will_be_repealed_by[target].append(source)
+
+    def named(key: str, *more: str) -> dict[str, Any]:
+        node = nodes[key]
+        return {"id": key, "title": node["title"], "short_title": node.get("short_title"), **{m: state[key]["next"] for m in more}}
+
     build.add(DOCUMENT, ({
         "id": n["id"], "kind": n["type"], "lov_id": n.get("lov_id"), "title": n["title"], "short_title": n.get("short_title"),
         "eli": n.get("eli"), "dokid": n.get("dokid"), "source_path": n.get("source_path"), "valid_from": n.get("valid_from"),
-        "valid_to": n.get("valid_to"), "sections": sections_in[n["id"]], "referred_by": lands_on[n["id"]],
+        "valid_to": n.get("valid_to"), "date_in_force_raw": n.get("date_in_force_raw"), "in_force_as_of": state[n["id"]]["as_of"],
+        "in_force_state": state[n["id"]]["state"], "in_force_next": state[n["id"]]["next"],
+        "will_repeal": [named(k) for k in sorted(will_repeal[n["id"]])] or None,
+        "will_be_repealed_by": [named(k, "in_force_next") for k in will_be_repealed_by[n["id"]]] or None,
+        "sections": sections_in[n["id"]], "referred_by": lands_on[n["id"]],
         "referred_by_all": lands_in[n["id"]], "referred_by_others": lands_in_from_others[n["id"]],
     } for n in nodes.values() if n["type"] in DOCUMENT_KINDS))
     build.add(CHAPTER, ({"id": n["id"], "document_id": n["law_id"], "parent_chapter_id": n.get("parent_chapter_id"),
@@ -184,6 +219,8 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     build.check_none("lawgraph: a legal basis (HJEMLER) is one a regulation's header states, never one read from running text",
                      (r["id"] for r in references if r["type"] == "HJEMLER" and (r["evidence"] != HEADER_BASIS or r["from_kind"] != "forskrift")))
     build.check("lawgraph: the graph is not empty", bool(documents) and bool(sections), f"{len(documents)} documents, {len(sections)} sections")
+    build.check_none("lawgraph: every document has an in-force state when the graph names the day of its pack",
+                     [k for k, v in state.items() if v["as_of"] and v["state"] not in inforce.STATES])
     meta = graph.get("meta", {})
     dates = meta.get("pack_dates") or {}
     if dates:
@@ -192,3 +229,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     build.notes["law_graph"] = {key: meta.get(key) for key in ("schema_version", "source", "pack_dates", "files", "documents",
                                                                "documents_without_sections", "resolved_reference_edges")}
     build.notes["law_graph"]["references_not_placed"] = sum(1 for r in references if r["to_id"] is None)
+    build.notes["law_graph"]["in_force_states"] = {kind: {str(s): n for s, n in sorted(Counter(str(state[k]["state"]) for k, node in nodes.items()
+                                                                                                if node["type"] == kind).items())}
+                                                   for kind in DOCUMENT_KINDS}
+    build.notes["law_graph"]["not_in_force"] = sorted(k for k, v in state.items() if v["state"] == "not_in_force")
