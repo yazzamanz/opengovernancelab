@@ -31,10 +31,10 @@ const PART_WORDS = { kapittel: "Kapittel", kap: "Kapittel", vedlegg: "Vedlegg", 
 // word and is then shown alone, so no head is made from the slug.
 const sectionPart = number => { const m = /^(kapittel|kap|vedlegg|del|regel)[-_]?(.*)$/i.exec(String(number || "")); return m ? [PART_WORDS[m[1].toLowerCase()], m[2]] : null; };
 // Without its title, a part's name says its number only when it is a figure or a roman numeral of two letters or more
-// ("kap3", "kapII"). One letter may be a chapter letter ("kapA") or the first letter of the title ("kapR" for "Råd og
+// ("kap3", "kapII") or figures joined by dots or hyphens ("kap5.1", "kap3.4.3.3", "kap2-1", issue #248). One letter may be a chapter letter ("kapA") or the first letter of the title ("kapR" for "Råd og
 // utvalg"), and the name alone cannot tell which: the word alone is given. A slug made from a title ("Delegering",
 // "Vedlegg-til-punkt-11") names no part at all (QA on PR 237).
-const PART_NUMBER = /^(\d+[a-z]?|[IVXLCDM]{2,})$/, PART_LETTER = /^[A-Z]?$/, NO_PART_NAMED = "Del av dokumentet";
+const PART_NUMBER = /^(\d+[a-z]?(?:[.-]\d+[a-z]?)*|[IVXLCDM]{2,})$/, PART_LETTER = /^[A-Z]?$/, NO_PART_NAMED = "Del av dokumentet";
 // "§" is written only before a section number: digits, a letter after them, sub-numbers and a run of sections ("7", "120a",
 // "8A-1", "2-1-1", "14–91"). Lovdata names the other parts of a document itself (issue #241): an article inside a named part
 // of a convention or an annex ends in "a" and its number ("oas-a1", "lk-p1-aIII", "ctt-a45bis") and is shown as that article;
