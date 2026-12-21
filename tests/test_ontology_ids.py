@@ -37,13 +37,13 @@ def test_canonical_eli_and_back(lov_id, eli):
 
 def test_every_law_in_the_pack_round_trips():
     laws = current_laws()
-    assert len(laws) == 753
+    assert len(laws) == 766
     stated = {lov_id: eli for lov_id, eli in laws.items() if eli}
-    assert len(stated) == 752
+    assert len(stated) == 765
     for lov_id, eli in stated.items():
         assert ids.canonical_eli(lov_id) == eli
         assert ids.lov_id_from_eli(eli) == ("lov", lov_id)
-    assert len({ids.canonical_eli(lov_id) for lov_id in laws}) == 753  # no two laws share an ELI
+    assert len({ids.canonical_eli(lov_id) for lov_id in laws}) == 766  # no two laws share an ELI
 
 
 def test_forskrift_eli_matches_the_contract_example():

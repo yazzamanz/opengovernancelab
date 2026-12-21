@@ -22,8 +22,8 @@ from typing import Any, Iterable
 from .packs import pack_date
 from .parser import parse_law_html
 
-LAWS_SHA256 = "433ebd31318b873773ffe37b80001b32929ba8b6a4378bb865e2b6057227ab4b"
-FORSKRIFT_SHA256 = "22f345502a85624f18e8dabf0cbb93cbdabaf7747119fa8046623480967cae04"
+LAWS_SHA256 = "6ac0e72438b88264f42a0fb04c6bd4be67a8b2806d4f16a031e23d7ee14064c3"
+FORSKRIFT_SHA256 = "5d554d7cb12cc8e5cf105c1410a7c1fb640a4c7910d6951de26a944fbfa7471a"
 LICENSE = "NLOD 2.0"
 
 _HREF_RE = re.compile(
