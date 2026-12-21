@@ -53,11 +53,24 @@ def test_links_from_the_curated_file():
     assert all(l["basis"] == "not_age_limited" and l["age_rule_source"] is None for l in care)
     assert {l["method"] for l in care} == {"curated_planning_group"}
     assert {l["method"] for l in links if l not in care} == {"curated_age_rule"}
+    # issue #221: 80+ is the planning group of the care lines; 67+ is not set against a cost and says why
+    reasons = {l["to"]: l["no_cost_line_reason"] for l in care}
+    assert reasons["group:age:80+"] is None and "80 år og eldre" in reasons["group:age:67+"]
+    assert all(l["no_cost_line_reason"] is None for l in links if l not in care)
+
+
+def test_every_planning_group_is_used_by_a_cost_line_or_says_why_not():
+    """Issue #221: the choice to leave a planning group without a cost line is written where a reader can see it."""
+    from ogl_ontology.groups import costs
+    used = {(l["service_area"], l["per_resident_group"]) for l in costs.load_cost_lines() if l["per_resident_group"]}
+    planning = [l for l in groups.group_links() if l["basis"] == "not_age_limited"]
+    assert planning and all(((l["from"], l["to"]) in used) != bool(l["no_cost_line_reason"]) for l in planning)
 
 
 @pytest.mark.parametrize("change", [
     {"group_id": "group:age:nope"}, {"basis": "guess"}, {"level": "stat"},
     {"basis": "not_age_limited"}, {"age_rule_source": ""},
+    {"no_cost_line_reason": "Bare en planleggingsgruppe kan si hvorfor den ikke brukes."},   # the first row has an age in law
 ])
 def test_links_refuse_a_bad_row(change):
     row = {**groups.load_service_areas()[0], **change}

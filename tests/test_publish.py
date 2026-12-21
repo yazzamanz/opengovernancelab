@@ -1122,6 +1122,10 @@ def test_the_projection_rows_are_checked_and_counted(tmp_path: Path):
     (AREA_LINKS, [KOMMUNE_COSTS[0], dict(KOMMUNE_COSTS[1], year="2024")], "of one year and in one unit"),
     (AREA_LINKS, [KOMMUNE_COSTS[0], dict(KOMMUNE_COSTS[1], lines=[dict(KOMMUNE_COSTS[1]["lines"][0], per_resident=dict(
         KOMMUNE_COSTS[1]["lines"][0]["per_resident"], projected_residents={"XXXX": {"2030": 4}}))])], "no alternative the step does not know"),
+    # issue #221: a planning group no line of cost uses must say why; a group a line uses must not
+    (AREA_LINKS + [area_link(3, AREA, "Prøving", "kommune", "group:age:80+", S2, basis="not_age_limited", age_rule_source=None)], KOMMUNE_COSTS,
+     "every planning group (not_age_limited) is used by a line of cost or states why not"),
+    ([dict(AREA_LINKS[0], no_cost_line_reason="Brukes ikke."), AREA_LINKS[1]], KOMMUNE_COSTS, "a link a line of cost uses gives no reason"),
 ])
 def test_a_link_or_an_account_that_does_not_fit_stops_the_build(tmp_path: Path, links: list, costs: list, check: str):
     build = make_build(tmp_path)
