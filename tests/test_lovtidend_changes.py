@@ -193,3 +193,28 @@ def test_a_link_is_written_only_where_the_section_is_found_in_the_graph(out):
     assert first["asserted_by"] == "lovdata" and first["confidence"] is None and len(first["id"]) == 25
     assert not any("p22-10" in l["to"] or "p99" in l["to"] for l in links)  # no node is made up for a section the graph lacks
     assert summary["links"] == 2 and summary["sections"] == 2 and "not a statement that the act changed nothing" in summary["coverage_note"]
+
+
+def test_every_act_marks_its_changes_from_the_first_year_with_no_gap_after_it():
+    from ogl_ontology.lawchain import every_act_marked_from
+    year = lambda listing, marked: {"laws_that_list_documents_they_change": listing, "laws_with_change_markings": marked}
+    assert every_act_marked_from({"2022": year(117, 1), "2023": year(112, 34), "2024": year(93, 93), "2025": year(126, 126)}) == "2024"
+    assert every_act_marked_from({"2023": year(5, 5), "2024": year(9, 8), "2025": year(4, 4)}) == "2025"  # a gap starts it again
+    assert every_act_marked_from({"2025": year(4, 4), "2026": year(3, 2)}) is None  # the last year read is not covered
+    assert every_act_marked_from({"2024": year(2, 2), "2025": year(0, 0)}) == "2024"  # a year with no amending act counts neither way
+
+
+def test_the_check_counts_per_act_and_section_whether_the_note_names_the_act():
+    from ogl_ontology.lawchain import notes_against_markings
+    s1, s2 = "section:1997-02-28-19:p3", "section:1997-02-28-19:p4"
+    notes = [{"from": s1, "to": "law:2024-03-15-10"}, {"from": s2, "to": "law:1998-07-17-61"}]
+    marks = [{"from": "law:2024-03-15-10", "to": s1, "change": "change"}, {"from": "law:2024-03-15-10", "to": s1, "change": "add"},
+             {"from": "law:2024-03-15-10", "to": s2, "change": "repeal"}, {"from": "law:2025-06-20-88", "to": s1, "change": "change"}]
+    by_year = {"2024": {"laws_that_list_documents_they_change": 1, "laws_with_change_markings": 1}}
+    check = notes_against_markings(notes, marks, by_year)
+    assert check["every_act_marked_from"] == "2024"
+    assert check["by_year_of_the_act"] == {"2024": {"marked": 2, "named_in_the_note": 1, "not_named_in_the_note": 1},
+                                           "2025": {"marked": 1, "named_in_the_note": 0, "not_named_in_the_note": 1}}
+    assert check["not_named_in_the_note"] == [{"act": "law:2024-03-15-10", "section": s2, "changes": ["repeal"]},
+                                              {"act": "law:2025-06-20-88", "section": s1, "changes": ["change"]}]
+    assert "reason" in check["is_not"]

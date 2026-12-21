@@ -239,6 +239,58 @@ def change_links(changes: Iterable[Mapping[str, Any]], documents: Iterable[str],
     }
 
 
+def every_act_marked_from(by_year: Mapping[str, Mapping[str, int]]) -> str | None:
+    """The first year from which every act that lists the laws it changes also marks the parts it changes.
+
+    ``by_year`` is the ``by_year`` of the manifest ``python -m lovtidend changes`` writes. A year with no such act
+    does not count either way. None when the last year read is not covered.
+    """
+    first = None
+    for year in sorted(by_year):
+        counts = by_year[year]
+        listing = counts.get("laws_that_list_documents_they_change", 0)
+        if listing and counts.get("laws_with_change_markings", 0) < listing:
+            first = None
+        elif listing and first is None:
+            first = year
+    return first
+
+
+def notes_against_markings(amendment_links: Iterable[Mapping[str, Any]], change_links: Iterable[Mapping[str, Any]],
+                           by_year: Mapping[str, Mapping[str, int]]) -> dict[str, Any]:
+    """Whether the note under a section names every act that, by its own marking, changed that section.
+
+    ``amendment_links`` are ``HAR_ENDRINGSLOV`` links (the note names the act as one that changed the part),
+    ``change_links`` are ``ENDRER_DEL`` links (the act marks the section as one it changes), and ``by_year`` is the
+    manifest's coverage of the markings. Both kinds of link are Lovdata's; the check sets one against the other per
+    act and section and counts. It says nothing of acts that mark no section, which before 2024 is most of them.
+    """
+    named = defaultdict(set)
+    for link in amendment_links:
+        named[link["from"]].add(link["to"])
+    pairs: dict[tuple[str, str], list[str]] = defaultdict(list)
+    for link in change_links:
+        pairs[(link["from"], link["to"])].append(link["change"])
+    counts: dict[str, Counter[str]] = defaultdict(Counter)
+    missing = []
+    for (act, section), kinds in sorted(pairs.items()):
+        year = counts[act[4:8]]
+        year["marked"] += 1
+        if act in named[section]:
+            year["named_in_the_note"] += 1
+        else:
+            year["not_named_in_the_note"] += 1
+            missing.append({"act": act, "section": section, "changes": sorted(set(kinds))})
+    return {
+        "type": "notes_against_markings",
+        "every_act_marked_from": every_act_marked_from(by_year),
+        "by_year_of_the_act": {y: {k: c[k] for k in ("marked", "named_in_the_note", "not_named_in_the_note")} for y, c in sorted(counts.items())},
+        "not_named_in_the_note": missing,
+        "counted": "one per act and section the act marks and the law graph has; a section is named when the note under it names the act as one that changed it",
+        "is_not": "a reason why a note leaves an act out, or a check of acts that mark no section",
+    }
+
+
 RESULT_LINK_TYPE = "HAR_HORINGSRESULTAT"  # the consultation has this result, by the ministry's own link on its page
 _LOVDATA_RE = __import__("re").compile(
     r"^https?://(?:www\.)?lovdata\.no/(?:dokument/)?(?:[A-Za-z]+/)?(?P<kind>lov|forskrift)/(?P<date>\d{4}-\d{2}-\d{2})(?:-(?P<number>\d+))?(?:[/?#].*)?$")
