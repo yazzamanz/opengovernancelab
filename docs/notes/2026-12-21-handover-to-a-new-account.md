@@ -69,7 +69,7 @@ The repository is `yazzamanz/opengovernancelab` on GitHub (public). Its name is 
 
 Live on the portal: the law graph with references, EU acts, change history, Storting decisions and votes, forms, duty candidates, service types, cost and users for seven service areas with projection, changed sections with a feed, the lab, the kommune page as a workspace, "Vis som" with seven roles, copy as note and copy for an AI assistant, `llms.txt`.
 
-Decided on 21 Dec and merged or merging as this is written, each on the owner's yes to QA: the weekly read of regjeringen.no consultations (PR 148; the first fill runs over the Sundays that follow, at the builder's advice), the contributor instructions with `AGENTS.md`, `CONTRIBUTING.md`, the issue forms and the page "Bidra" (PR 169), and contributing without a GitHub account (PR 170). `gh pr list` says what is open now.
+Decided on 21 Dec and merged or merging as this is written: on the owner's yes to QA, the weekly read of regjeringen.no consultations (PR 148; the first fill runs over the Sundays that follow, at the builder's advice) and the contributor instructions with `AGENTS.md`, `CONTRIBUTING.md`, the issue forms and the page "Bidra" (PR 169); and contributing without a GitHub account (PR 170), which the owner's yes did not name. `gh pr list` says what is open now.
 
 Next, in the builder's order:
 1. The Utreder workspace (issue #161): the lab as a stepwise case, and a note laid out after utredningsinstruksen's questions.
