@@ -210,13 +210,40 @@ async function searchTitles(q, limit) {
   body.total = found.length;
   return body;
 }
-// A citation such as "matloven § 7" read as the sections it names (issue #223). The same rule as the API's cite
-// (api.py: CITATION, citation_names, read_citation): a name the build has for a document, the sign § and a number.
-const CITATION = /^\s*([^§]+?)[\s,]*§\s*(\d+(?:-\d+)*(?:\s?[a-zæøå](?![\p{L}\p{N}_]))?)(?:[\s,.;][\s\S]*)?$/iu;
+// A citation such as "matloven § 7" or "pbl. §§ 11-9 til 11-11" read as the sections it names (issues #223, #253). The same rule as
+// the API's cite and resolve_legal_ref (ogl_ontology/ids/citation.py: CITATION, read_sections, citation_names, match_names).
+const CITE_NUMBER = String.raw`\d+(?:-\d+)*(?:\s?[a-zæøå](?![\p{L}\p{N}_]))?`;
+const CITATION = new RegExp(String.raw`^\s*([^§]+?)[\s,]*(§§?)\s*(${CITE_NUMBER})(?:[\s,.;][\s\S]*)?$`, "iu");
+const CITE_FIRST = new RegExp(String.raw`(§§?)\s*(${CITE_NUMBER})(?=$|[\s,.;])`, "iu");
+const CITE_MORE = new RegExp(String.raw`^\s*(,|og(?![\p{L}\p{N}_])|til(?![\p{L}\p{N}_])|[–—]|-(?=\s))\s*(?:§\s*)?(${CITE_NUMBER})`, "iu");
 const citeName = text => String(text || "").toLowerCase().replace(/\s+/g, " ").trim().replace(/\.+$/, "").trim();
+const citeCompact = n => n.replace(/\s+/g, "").toLowerCase();
+function citeRange(first, last) {  // every plain number from one end to the other in one chapter, or null
+  const a = /^((?:\d+-)*)(\d+)$/.exec(first), b = /^((?:\d+-)*)(\d+)$/.exec(last);
+  if (!a || !b || a[1] !== b[1] || +a[2] >= +b[2] || +b[2] - +a[2] > 200) return null;
+  const out = [];
+  for (let n = +a[2]; n <= +b[2]; n++) out.push(a[1] + n);
+  return out;
+}
+function citeSections(text) {  // {numbers, range} from the first §, or null
+  const found = CITE_FIRST.exec(text);
+  if (!found) return null;
+  let numbers = [citeCompact(found[2])], rest = text.slice(found.index + found[0].length), more;
+  const range = [];
+  while (found[1] === "§§" && (more = CITE_MORE.exec(rest))) {
+    const number = citeCompact(more[2]);
+    if (["til", "–", "—", "-"].includes(more[1].toLowerCase())) {
+      range.push([numbers[numbers.length - 1], number]);
+      numbers = numbers.concat((citeRange(numbers[numbers.length - 1], number) || [numbers[numbers.length - 1], number]).slice(1));
+    } else numbers.push(number);
+    rest = rest.slice(more[0].length);
+  }
+  return { numbers: [...new Set(numbers)], range };
+}
+const unbracket = text => String(text || "").replace(/\s*\([^()]*\)\s*$/, "");
 function citeNames(kind, lovId, title, shortTitle) {  // [the document's own names, names read from longer text]
-  const own = new Set(), read = new Set([citeName(title)]);
-  if (shortTitle) for (const part of [shortTitle, ...shortTitle.split(/\s[–-]\s/)]) { own.add(citeName(part)); own.add(citeName(part.replace(/\s*\([^()]*\)\s*$/, ""))); }
+  const own = new Set(), read = new Set([citeName(title), citeName(unbracket(title))]);
+  if (shortTitle) for (const part of [shortTitle, ...shortTitle.split(/\s[–-]\s/)]) { own.add(citeName(part)); own.add(citeName(unbracket(part))); }
   if (lovId) {
     const prefix = kind === "law" ? "lov-" : "for-";
     own.add(prefix + lovId.toLowerCase());
@@ -226,10 +253,15 @@ function citeNames(kind, lovId, title, shortTitle) {  // [the document's own nam
   own.delete(""); read.delete("");
   return [own, read];
 }
+function citeInRange(rows, first, last) {  // the sections from one end to the other in the document's order; none unless both are there
+  const numbers = rows.map(s => citeCompact(String(s.number || "")));
+  const start = numbers.indexOf(first), end = start < 0 ? -1 : numbers.indexOf(last, start);
+  return end < 0 ? [] : rows.slice(start, end + 1);
+}
 async function staticCite(q) {
   const found = CITATION.exec(q), name = found ? citeName(found[1]) : "";
-  if (!name) return envelope({ name: null, number: null, documents: [], sections: [] }, "cite");
-  const number = found[2].replace(/\s+/g, "").toLowerCase();
+  const read = name ? citeSections(q.slice(q.indexOf("§"))) : null;  // a name holds no §, so the first § is the citation's
+  if (!read) return envelope({ name: null, number: null, numbers: [], range: [], documents: [], sections: [] }, "cite");
   const docs = await documents();
   const names = docs.rows.map(r => citeNames(r[1], r[2], r[3], r[4]));
   let matched = [];
@@ -241,13 +273,15 @@ async function staticCite(q) {
   let shared = false;
   for (const r of matched) {
     const doc = await documentFileByName(r[0]);
-    const own = doc.sections.filter(s => String(s.number || "").replace(/\s+/g, "").toLowerCase() === number)
-      .sort((x, y) => (x.ordinal - y.ordinal) || (x.id < y.id ? -1 : x.id > y.id ? 1 : 0));
-    if (own.length > 1) shared = true;
-    sections.push(...own.map(s => ({ id: s.id, document_id: r[0], number: s.number, title: s.title, status: s.status, document_title: r[3], document_short_title: r[4],
-                                     document_in_force_state: r[9] ?? null, document_in_force_next: r[10] ?? null })));
+    const rows = doc.sections.slice().sort((x, y) => (x.ordinal - y.ordinal) || (x.id < y.id ? -1 : x.id > y.id ? 1 : 0));
+    const own = rows.filter(s => read.numbers.includes(citeCompact(String(s.number || ""))));
+    if (own.length > new Set(own.map(s => s.number)).size) shared = true;
+    const ids = new Set(own.map(s => s.id));
+    for (const [first, last] of read.range) for (const s of citeInRange(rows, first, last)) ids.add(s.id);
+    sections.push(...rows.filter(s => ids.has(s.id)).map(s => ({ id: s.id, document_id: r[0], number: s.number, title: s.title, status: s.status, document_title: r[3], document_short_title: r[4],
+                                                                      document_in_force_state: r[9] ?? null, document_in_force_next: r[10] ?? null })));
   }
-  const data = { name, number, documents: matched.map(r => ({ id: r[0], kind: r[1], title: r[3], short_title: r[4], in_force_state: r[9] ?? null, in_force_next: r[10] ?? null })), sections };
+  const data = { name, number: read.numbers[0], numbers: read.numbers, range: read.range, documents: matched.map(r => ({ id: r[0], kind: r[1], title: r[3], short_title: r[4], in_force_state: r[9] ?? null, in_force_next: r[10] ?? null })), sections };
   return envelope(data, "cite", null, shared ? [["A section number is not unique within a document: a part or annex may start again at § 1.",
     "Et paragrafnummer er ikke entydig i et dokument: en del eller et vedlegg kan begynne på § 1 igjen."]] : []);
 }

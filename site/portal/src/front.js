@@ -175,12 +175,14 @@ async function home() {
 const citeId = id => (id.startsWith("law:") ? "LOV-" : "FOR-") + id.slice(id.indexOf(":") + 1).replace(/-0$/, "");
 function citationBlock(cite) {
   if (!cite || !cite.documents || !cite.documents.length) return null;
-  const head = sectionHead(cite.sections.length ? cite.sections[0].number : cite.number);
+  const numbers = cite.numbers && cite.numbers.length ? cite.numbers : [cite.number];  // a list or range names more than one (issue #253)
+  const head = cite.sections.length ? sectionHead(cite.sections[0].number) : numbers.length > 1 ? "§§ " + numbers.join(", ") : sectionHead(numbers[0]);
   if (!cite.sections.length) {
     return el("div", { class: "cite" }, el("p", {}, "Fant ", cite.documents.map((d, i) => [i ? ", " : "", link("document/" + enc(d.id), docName(d.title, d.short_title)), inForceTag(d.in_force_state, d.in_force_next, d.kind) ? [" ", inForceTag(d.in_force_state, d.in_force_next, d.kind)] : null]),
       ", men datagrunnlaget har ingen ", head, " der. Treffene under er fra ordsøket."));
   }
-  const several = cite.sections.length > 1;
+  // The note on a number that stands twice is for that, not for the sections of a list: "§§ 11-10 og 11-11" names two.
+  const several = new Set(cite.sections.map(s => s.number)).size < cite.sections.length;
   return el("div", { class: "cite" },
     el("ul", { class: "list" }, cite.sections.map(s => el("li", {},
       link("section/" + enc(s.id), "Gå til " + docName(s.document_title, s.document_short_title) + " " + sectionHead(s.number)),
@@ -194,7 +196,7 @@ function citationBlock(cite) {
       ? el("p", {}, "Av dokumentene med dette navnet er ", cite.documents.filter(d => d.in_force_state === "not_in_force").map((d, i) => [i ? ", " : "", citeId(d.id)]),
           " vedtatt, men ikke i kraft ifølge Lovdatas data. Treffet i det som er i kraft, står først.") : null,
     several ? el("p", { class: "soft" }, "Nummeret står mer enn én gang, i en del eller et vedlegg som begynner på nytt eller i flere dokumenter med samme navn. Alle vises.") : null,
-    el("p", { class: "soft" }, "Lest som en henvisning til en paragraf. Treffene under er fra ordsøket."));
+    el("p", { class: "soft" }, "Lest som en henvisning til " + (numbers.length > 1 ? "flere paragrafer" : "en paragraf") + ". Treffene under er fra ordsøket."));
 }
 
 async function search(where, q) {
