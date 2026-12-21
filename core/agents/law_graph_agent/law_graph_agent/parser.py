@@ -218,6 +218,11 @@ HREF_SECTION_RE = re.compile(
     r"/§\s*(?P<body>[^/#?\s]+)",
     re.IGNORECASE | re.UNICODE,
 )
+# Lovdata's link to a chapter: lov/2005-06-17-90/kap30, forskrift/.../kapII (issue #127). Never a section.
+HREF_CHAPTER_RE = re.compile(
+    r"/kap(?P<num>\d+[a-z]?|[ivxlc]+)(?=$|[/#?\s])",
+    re.IGNORECASE | re.UNICODE,
+)
 CONDITION_TRIGGER_RE = re.compile(
     r"(?:^|[;:.]\s*)(?P<trigger>dersom|hvis|med mindre|forutsatt at|i den utstrekning)\b"
     r"|\b(?P<trigger2>vilkår for)\b",
@@ -362,6 +367,14 @@ def _parse_section_number(
             }:
                 return candidate
     return from_text
+
+
+def _chapter_from_href(href: str | None) -> str | None:
+    """The chapter number a Lovdata link names (``lov/2005-06-17-90/kap30`` gives ``30``), when it names no section."""
+    if not href or HREF_SECTION_RE.search(href):
+        return None
+    match = HREF_CHAPTER_RE.search(href)
+    return match.group("num") if match else None
 
 
 def _section_from_href(href: str | None) -> str | None:
@@ -744,6 +757,7 @@ class GraphBuilder:
         href: str | None = None,
         target_section: str | None = None,
         target_law: str | None = None,
+        target_chapter: str | None = None,
     ) -> str | None:
         citation_norm = _norm_space(citation)
         if not citation_norm:
@@ -776,6 +790,7 @@ class GraphBuilder:
                 "href": href,
                 "target_section": target_section,
                 "target_law": target_law,
+                **({"target_chapter": target_chapter} if target_chapter else {}),
                 "resolved": resolved,
             }
         )
@@ -1482,6 +1497,7 @@ def _extract_structure_refs(
         href: str | None = None,
         target_section: str | None = None,
         target_law: str | None = None,
+        target_chapter: str | None = None,
         evidence: str,
         require_concrete: bool = False,
         mark_linked: bool = False,
@@ -1524,6 +1540,7 @@ def _extract_structure_refs(
                 href=href,
                 target_section=target_section,
                 target_law=resolved_law,
+                target_chapter=target_chapter,
             )
         if to_id:
             builder.add_edge(edge_type, source_id, to_id, evidence=evidence)
@@ -1614,15 +1631,18 @@ def _extract_structure_refs(
         label = _text_of(anchor)
         if not label and not href:
             continue
-        section = _parse_section_number(label, href) if label and "§" in label else None
+        # A link to a chapter is never read as a link to a section, whatever its text says (issue #127).
+        chapter = _chapter_from_href(href)
+        section = _parse_section_number(label, href) if label and "§" in label and not chapter else None
         if not section:
             section = _section_from_href(href)
-        if not section and label and re.fullmatch(
+        if not section and not chapter and label and re.fullmatch(
             rf"\d+[{LETTER}]?(?:-\d+[{LETTER}]?)?", label
         ):
             section = _section_from_href(href) or _normalize_section_body(label)
         target_law = _href_law_id(href)
-        citation = label or href
+        # A chapter link is keyed by its href, so "30" for a chapter never merges with "30" for a section.
+        citation = href if chapter else (label or href)
         following = _anchor_following_text(anchor)
 
         if section:
@@ -1658,13 +1678,15 @@ def _extract_structure_refs(
                 )
             _cover_label_in_texts(label, target_law=target_law, extra_after=following)
         else:
-            # Named-law link without § — still emit the law reference, then §§ ranges after it.
+            # Named-law link without § — still emit the law reference, then §§ ranges after it. A chapter link carries
+            # its chapter; the corpus builder places it on the chapter node (issue #127).
             link_ref(
                 citation,
                 "HENVISER_TIL",
                 href=href,
                 target_section=None,
                 target_law=target_law,
+                target_chapter=chapter,
                 evidence=href or "anchor citation",
             )
             range_match = SECTION_RANGE_AFTER_RE.match(following)

@@ -203,7 +203,7 @@ Vedlegg A of the proposal defines the legal relations the law graph already emit
 | --- | --- | --- |
 | `CONTAINS` | law, chapter, section, paragraph | chapter, section, paragraph, condition |
 | `HJEMLER` | section, paragraph, law | section, law, reference |
-| `HENVISER_TIL` | section, paragraph, law | section, law, reference |
+| `HENVISER_TIL` | section, paragraph, law | section, chapter, law, reference |
 | `TOLKER` | reference | section, law, reference |
 | `FORARBEIDER_TIL` | reference | law, section |
 | `IMPLEMENTERER` | law, section | reference |
@@ -211,6 +211,8 @@ Vedlegg A of the proposal defines the legal relations the law graph already emit
 | `OPPHEVER` | law, section | law, section, reference |
 
 A forskrift node is an allowed endpoint of the same relations. A regulation's `basedOn` header becomes `HJEMLER` edges from the forskrift to the law, section or reference it names.
+
+A link that names a chapter (`lov/2005-06-17-90/kap30`, `.../kapII`) is never read as a link to a section, whatever its text says (issue #127). The parser keeps it on a `reference` node with `target_chapter`, keyed by its href; `build_corpus_graph.py` places it on the chapter node whose printed number it names, and on the document when no chapter or more than one chapter of the document carries that number. `meta.reference_edges_to_a_chapter` and `meta.chapter_links_to_a_shared_chapter_number` count the two. The chapter as a target of `HENVISER_TIL` was added without a new schema version, since no graph valid before is invalid now. On the packs of 21 Dec 2026: 6,455 edges land on a chapter, 102 links stay on the document because the number is shared, and no chapter link lands on a section (254 did before).
 
 Cross-layer types. Five are emitted, by `ogl_ontology.links`, `ogl_ontology.groups` and `ogl_ontology.budget`; none changes the law-graph schema.
 
