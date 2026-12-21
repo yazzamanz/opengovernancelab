@@ -1,0 +1,61 @@
+{
+ "what_this_is": "Counts of kommune duties and related documents that outside reports give. They are the yardstick issue #214 compares the duty reader with. Each is stated as the source states it, with what the source left out.",
+ "counts": [
+  {
+   "id": "C-01",
+   "what": "municipal tasks in laws",
+   "value": 420,
+   "qualifier": "at least",
+   "source": "students for KDD, cited in Menon 46/2022 p. 18 and Riksrevisjonen Dok. 3:15 (2025-2026) ch. 12.6.2, p. 94",
+   "left_out": "duties under kommuneloven and all aktørplikter (forvaltningsloven, offentleglova, arbeidsmiljøloven, procurement law and others); 'noen plikter de ikke har fått med seg' (Menon 46/2022 footnote 2)"
+  },
+  {
+   "id": "C-02",
+   "what": "municipal tasks in regulations",
+   "value": 564,
+   "qualifier": "at least",
+   "source": "as C-01",
+   "left_out": "as C-01"
+  },
+  {
+   "id": "C-03",
+   "what": "tasks that follow from law",
+   "value": 450,
+   "qualifier": "at least",
+   "source": "Generalistkommuneutvalget (NOU 2023: 9), cited in NOU 2026: 1 ch. 3.1.2, p. 27; KS 3 Dec 2026 credits Zynk with the same figure",
+   "left_out": "not stated in NOU 2026: 1"
+  },
+  {
+   "id": "C-04",
+   "what": "tasks in regulations",
+   "value": 550,
+   "qualifier": "at least",
+   "source": "as C-03",
+   "left_out": "not stated"
+  },
+  {
+   "id": "C-05",
+   "what": "guides and guidelines aimed at kommuner",
+   "value": 400,
+   "qualifier": "over",
+   "source": "KS manual count 2023, cited in NOU 2026: 1 ch. 4.3.3, p. 55",
+   "left_out": "not stated"
+  },
+  {
+   "id": "C-06",
+   "what": "earmarked grant schemes on posts 60-69",
+   "value": 130,
+   "qualifier": "about",
+   "source": "NOU 2026: 1 ch. 4.3.1, p. 53",
+   "left_out": "grants on other posts (table 7.1 shows posts 21, 22 and 70 too)"
+  },
+  {
+   "id": "C-07",
+   "what": "requirements Menon 143/2026 found proposals on",
+   "value": 40,
+   "qualifier": "exactly",
+   "source": "Menon 143/2026 p. 14",
+   "left_out": "18 of the 40 stand in neither law nor regulation"
+  }
+ ]
+}
