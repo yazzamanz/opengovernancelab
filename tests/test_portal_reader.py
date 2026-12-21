@@ -182,6 +182,21 @@ def test_word_search_finds_the_same_sections_as_the_api_with_and_without_a_star(
     assert len(by_query["kommun*"]["body"]["data"]) == 5 and len(by_query["finnesikke"]["body"]["data"]) == 0
 
 
+def test_the_static_search_says_what_the_api_says_of_language_and_names_no_answer(both):
+    """Issue #124: the page's reader gives the language caveat as the API does, for sections and titles; with no hits the page
+    says so plainly and suggests nothing from outside the index."""
+    from ogl_publish.api import NORWEGIAN, SEARCH_LANGUAGE
+
+    folder, api = both
+    answers, outside = run_reader(folder, [("/search", {"q": "kommune"}), ("/search", {"q": "forvaltningsloven", "in": "document"}), ("/search", {"q": "kommunar"})])
+    for answer in answers:
+        assert answer["ok"] and SEARCH_LANGUAGE in answer["body"]["caveats"] and NORWEGIAN[SEARCH_LANGUAGE] in answer["body"]["caveats_nb"]
+    assert answers[2]["body"]["data"] == [] and from_api(api, "/search", {"q": "kommunar"})["data"] == [] and outside == []
+    page = portal_page(ROOT / "site" / "portal")
+    assert "Ingen treff. Søket finner ord slik de er skrevet i teksten, på bokmål eller nynorsk, og gjetter ikke på andre former." in page
+    assert "Søket finner ord slik de er skrevet, på bokmål eller nynorsk som i teksten." in page
+
+
 def test_title_search_takes_whole_words_as_the_api_does(both):
     folder, api = both
     answers, _ = run_reader(folder, [("/search", {"q": q, "in": "document", "limit": 200}) for q in TITLES])

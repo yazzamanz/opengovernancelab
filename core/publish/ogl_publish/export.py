@@ -296,13 +296,17 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         writer.write("data/changed_sections.json", {"totals": api.changed_totals(db), "rows": api.changed_sections_of(db)})
 
     # --- the build, its sources, and what every view must say ------------------------------------------------
-    too_common_en = f"A word that stands in more than {TOO_COMMON} sections is not searched for."
-    local = {too_common_en: f"Et ord som står i mer enn {TOO_COMMON} paragrafer, søkes det ikke etter."}
+    # The words left out are named, so a reader knows before searching which words the files cannot find. A search
+    # with one of them and other words is answered by the other words.
+    too_common_en = f"A word that stands in more than {TOO_COMMON} sections is not searched for" + (
+        f": {', '.join(too_common)}. In a search with other words, the other words decide." if too_common else "; no word in this build does.")
+    local = {too_common_en: f"Et ord som står i mer enn {TOO_COMMON} paragrafer, søkes det ikke etter" + (
+        f": {', '.join(too_common)}. I et søk med andre ord er det de andre ordene som avgjør." if too_common else "; ingen ord i dette bygget gjør det.")}
     caveats = {
         "section": [api.NOT_LEGAL_ADVICE, api.CURRENT_LAW_ONLY],
         "references": [api.REFERENCES_COVER, api.CURRENT_LAW_ONLY],
         "eu_acts": [api.EU_MENTION, api.EU_RELATION, api.EU_MEASURED, api.CURRENT_LAW_ONLY],
-        "search": [api.SEARCH_WORDS, too_common_en, api.CURRENT_LAW_ONLY],
+        "search": [api.SEARCH_WORDS, api.SEARCH_LANGUAGE, too_common_en, api.CURRENT_LAW_ONLY],
         "changes": [api.CHANGES_ARE, api.CHANGES_REACH, api.CURRENT_LAW_ONLY] + ([api.FORMS_LICENCE] if has_forms else []),
         "section_changes": [api.CHANGES_ARE] + ([api.ORIGIN_IS] if has_origin else []) + [api.CURRENT_LAW_ONLY],
         "document_changes": [api.CHANGES_ARE] + ([api.ORIGIN_IS] if has_origin else []),
