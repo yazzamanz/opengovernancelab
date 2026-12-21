@@ -25,6 +25,10 @@ The same procedure by hand:
 5. Open a pull request against `main` and fill in the template.
 6. QA answers with PASS or FAIL. Fixes go to the same branch. QA merges.
 
+## Without a GitHub account
+
+Reports, suggestions and expert views of the drafts need no account: use the form on the portal. For code, either create an account (free, a few minutes; AGENTS.md section 6 says how an agent helps with the login), or let your agent make a patch and paste it into the form under "Bidra" on the portal. The builder session reads it and opens the pull request for you.
+
 ## What happens to a pull request
 
 - The tests and the documentation lint run on it.
