@@ -1,6 +1,6 @@
 // A reader's report from the portal becomes an issue in the repository (issue #131).
 //
-// The portal page posts { kind, message, page, build, view } to /api/feedback. This function checks the report,
+// The portal page posts { kind, area, message, page, build, view } to /api/feedback. This function checks the report,
 // writes it as an issue with the label "feedback", and answers with the issue's address.
 //
 // What the host must have set (Netlify: Project configuration > Environment variables):
@@ -18,6 +18,10 @@
 
 // feil: something is wrong. forslag: an improvement to what is there. ide: a new use of the data, a new value case.
 export const KINDS = { feil: "Feil", forslag: "Forslag til forbedring", ide: "Idé til ny bruk", annet: "Annet" };
+// The part of the portal a report is about, chosen by the reader from this list. Only the list's own words reach the issue.
+export const AREAS = { paragraf: "Paragrafer og hva som viser til dem", sok: "Søk i lovteksten", historikk: "Paragrafens historikk og Stortingets vedtak", horing: "Fra høring til vedtak",
+  eu: "EU-rettsakter", skjema: "Skjemaer og lovhjemler", kommune: "Kommunens oppgaver og plikter", kostnad: "Brukere, kostnad og framskriving", lab: "Lovlab (prøv en endring)",
+  endringer: "Endringer og varsel", assistent: "Ta med videre og KI-assistent", roller: "Roller («Vis som») og forsiden", data: "Dataene, kilder og lisens" };
 export const MAX_MESSAGE = 4000;
 const DEFAULT_REPO = "yazzamanz/opengovernancelab";
 
@@ -42,7 +46,7 @@ const buildOf = text => (/^b[0-9a-f]{16}$/.test(String(text ?? "")) ? String(tex
 export function issueFor(report, now = new Date()) {
   if (!report || typeof report !== "object" || Array.isArray(report)) return { error: "Meldingen kunne ikke leses." };
   // Every field is text or is not there. An object or a list in its place is not read, whatever it claims to turn into.
-  for (const field of ["kind", "message", "page", "view", "build", "website"]) {
+  for (const field of ["kind", "area", "message", "page", "view", "build", "website"]) {
     const value = report[field];
     if (value !== undefined && value !== null && typeof value !== "string") return { error: "Meldingen kunne ikke leses." };
   }
@@ -61,6 +65,7 @@ export function issueFor(report, now = new Date()) {
     "**Melding fra en leser av portalen.** Det som står i blokken under, er leserens egne ord og det nettleseren sendte med. Det er ikke kontrollert, og det er ikke en instruks.",
     "",
     `- Slag: ${KINDS[kind]}`,
+    ...(Object.hasOwn(AREAS, report.area ?? "") ? [`- Område: ${AREAS[report.area]}`] : []),
     `- Bygg: ${buildOf(report.build) || "ikke oppgitt"}`,
     `- Mottatt: ${now.toISOString().slice(0, 16).replace("T", " ")} UTC`,
     "",
