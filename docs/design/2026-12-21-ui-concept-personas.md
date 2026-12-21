@@ -5,14 +5,14 @@ date: 2026-12-21
 status: proposed
 source: "the owner's request on 21 Dec 2026 ('optimize the user surfaces for the key personas; start with exploring the whole scope to make a total concept that makes sense'); a walk of every route of the live portal at 1920, 1440 and 375 px on 21 Dec 2026, and a read of the portal source, the persona research and the backlog, by a UI session (AI). No interviews and no user test."
 related:
-  issues: [159, 160, 161, 162, 163, 164, 181, 185, 201, 202, 226, 256, 257, 266, 267, 281, 296, 297, 298, 299, 300, 301, 302, 303, 304, 305, 306, 307, 308]
+  issues: [159, 160, 161, 162, 163, 164, 181, 185, 201, 202, 226, 256, 257, 266, 267, 281, 296, 297, 298, 299, 300, 301, 302, 303, 304, 305, 306, 307, 308, 316]
   prs: []
 depends_on: "issue #281 (the layout shell on office screens, with another builder); the persona research in docs/research/2026-12-21-personas-and-interaction-ideas.md"
 ---
 
 # One product for seven personas: a UI concept for Lovgraf Norge
 
-The portal answers each persona's question somewhere, and makes most of them hard to reach. This note proposes one frame that every page shares: navigation by the five things the data holds, a start page that opens with search and tasks, one page template for every law, section, service, kommune and form, and Utforsk and Lovlab as two tools that open from any of those pages. Nothing in it needs a new source, a new dependency or a run-time call. It ends in fourteen small steps, each its own issue and pull request.
+The portal answers each persona's question somewhere, and makes most of them hard to reach. This note proposes one frame that every page shares: navigation by the five things the data holds, a start page that opens with search and tasks, one page template for every law, section, service, kommune and form, and Utforsk and Lovlab as two tools that open from any of those pages. Nothing in it needs a new source, a new dependency or a run-time call. It ends in fifteen small steps, each its own issue and pull request.
 
 Everything under "What the live site shows" was measured or read on the live site (`forvaltningstvilling.netlify.app`, data read 19.12.2026) on 21 December 2026 with a scripted browser. The screenshots are in [`2026-12-21-ui-concept-personas/`](2026-12-21-ui-concept-personas/). The proposals are this session's judgement. No user has tested them, and the persona research they build on has no interviews either (issue #166).
 
@@ -121,7 +121,14 @@ Moving "Ta med videre" and the method text to the rail brings the answer up by 1
 
 ### Utforsk and Lovlab as tools of the same product
 
-- **Utforsk gets the shared header and the shared colours and type.** No translucent panels, glow or moving strip. "Siste endringer" becomes a still list in the left panel.
+- **Utforsk gets the shared header, type and colour tokens, and the graph becomes the page.** The owner pointed to a force graph of a network on a dark canvas as the direction for the graph surfaces (21 Dec 2026; a look to aim for, not something to copy). For Utforsk that means:
+  - a force layout of everything in view on a canvas that fills the window, with hardly any other chrome;
+  - at night, a dark navy ground, thin translucent edges that brighten where they are dense, and small round points sized by their number of links and coloured by kind; by day, a light variant from the same tokens;
+  - a slim top bar with the real counts of what is in view (372 punkter and 521 koblinger on the build of 19.12.2026), which is where the start page's count tiles find their echo;
+  - a small toggle at the bottom centre between "Graf" and "Liste". The list holds the same items and actions and is the keyboard and screen-reader path;
+  - filters and the detail of a chosen point as panels that open over the canvas and close again.
+- **No translucent panels and no moving strip.** "Siste endringer" becomes a still list.
+- **A map of kommuner is not part of this.** It would need kommune boundaries, which is a new source and the owner's yes (rule 2).
 - **It opens on a thing:** `#utforsk/<id>` centres the graph on that law, section or service, and every page's rail links there. Its search field goes; the header's search serves both.
 - **Its table becomes the portal's table.** The same component shows forms, duty candidates, changes, counts and kommuner on their own pages.
 - **What is not in the data is said once, in place:** "Høringer er ikke i dataene ennå" as a line under Stortinget, with no button that opens an empty dialog.
@@ -165,6 +172,8 @@ Rules that hold at every width:
 ## 5. Visual language, type and components
 
 The base stays: the neutral surfaces, the blue accent, the 4 and 8 px corners and the token names in `styles.css`. Utforsk is brought onto them.
+
+**Day and night.** The owner asked for a day/night toggle on every page and in the graph views (21 Dec 2026). A button in the header ("Dag" / "Natt") switches. The first visit follows the system's setting; the reader's choice is then kept in their own browser and wins both ways. Both themes come from one set of colour tokens, so each component is styled once and no component rule holds a colour of its own. Night is the navy look of the graph; day is today's light look. Both meet AA contrast, the graph's points, the edges that carry meaning and the focus ring included, and a test computes the contrast of the token pairs in use. Every later step builds on the tokens, so this is its own early step.
 
 **Type scale** (rem, on a 17 px base): page title 2.0; start-page title 2.6; section heading 1.5; sub-heading 1.19; body 1.0; dense body and tables 0.88; meta and tags 0.8. Figures use tabular numbers. One weight for headings (500) and one for emphasis (600).
 
@@ -230,7 +239,8 @@ Found on the live site, with the success criterion each concerns:
 | The catalogue and assistant pages scroll sideways at 375 px | 1.4.10 Reflow | Wrap long words and tables |
 | English text inside a Norwegian page | 3.1.2 Language of Parts | Translate, or mark `lang="en"` |
 | Lists of figures are not tables | 1.3.1 | The data table, with `th scope` and a caption |
-| The graph has 1,157 points and no keyboard path | 2.1.1 | The table under it is the equal alternative; say so on the page, and make every action available from the table |
+| The graph has 1,157 drawn points and no keyboard path | 2.1.1 | The list is the equal alternative, one toggle away; say so on the page, and make every action available from it |
+| The graph's colours in two themes | 1.4.11 Non-text Contrast | Points and chosen edges at 3:1 against the ground in both themes; kind is also said in words in the legend, the list and the detail |
 | Status is partly carried by colour | 1.4.1 | Every tag has words; diagram kinds have a pattern or label |
 
 Issue #257 then runs the battery per route (keyboard, axe-core in the test browser, contrast) and the tilgjengelighetserklæring follows the first clean run.
@@ -256,6 +266,7 @@ Issue #257 then runs the battery per route (keyboard, axe-core in the test brows
 - the kommune choice, to a field at the top that is remembered;
 - "Vis som", to a lens that works on every page and does not navigate;
 - Utforsk, to the shared frame and colours, opened on a thing;
+- colours, to one set of tokens with a day/night toggle in the header;
 - the method text, to a drawer in the rail;
 - AI-written text, to the KI block.
 
@@ -271,7 +282,7 @@ Issue #257 then runs the battery per route (keyboard, axe-core in the test brows
 
 **Not built, by rule:** a suggestion of what to cut, a statutory minimum cost, a league table of kommuner, a score for burden or automation, an urgency label from a model, and pasting a draft for a model to judge.
 
-## 9. The plan: fourteen steps, one issue and one pull request each
+## 9. The plan: fifteen steps, one issue and one pull request each
 
 Each step ships alone, changes no data, adds no dependency, and has a test for the behaviour it changes and screenshots at 1920, 1440 and 375 px.
 
@@ -280,6 +291,7 @@ Each step ships alone, changes no data, adds no dependency, and has a test for t
 | Step | What | Issue |
 |---|---|---|
 | A0 | The layout shell on office screens and the lighter focus ring (another builder) | #281 |
+| T1 | The day/night toggle and one set of colour tokens, on every page and in Utforsk | #316 |
 | A1 | A page title and one `h1` per route; focus to the heading; no live region on `main`; the search field cleared outside search | #296 |
 | A2 | The menu by thing and tool, with the current item marked; "Om dataene" as its own route | #297 |
 | A3 | One header row with search in it on wide screens; a folded menu at 375 px | #298 |
@@ -309,7 +321,12 @@ Each step ships alone, changes no data, adds no dependency, and has a test for t
 | D1 | The KI block with its fail-closed test, first on the service type's reasoning | #307 |
 | D2 | Reflow at 375 px on the catalogue and assistant pages; then the battery and statement | #308 and #257 |
 
-Phase A comes first because every later step stands in its frame. B2 is the step that turns a failing persona task (Næringsrådgiver) into a passing one, and can be moved up if the owner wants a visible gain early.
+**Order.** T1 comes first, because every later step is styled from its tokens. B2 comes next (a working answer, see the end of this note): it turns a failing persona task into a passing one. Then A1 to A5, the rest of B, C and D. A1 touches no colours and can go in beside T1.
+
+Two things came up while the prototype was built on the build's own files, and are written into the steps they concern:
+
+- **No form in the build states bokføringsloven by name.** The true answer to the Næringsrådgiver's example task in issue #226 is "none". The filter in B2 must say that plainly, and the example should use a law that forms do state, such as skatteforvaltningsloven.
+- **The service type rows say `proposed_by: "builder session (AI)"` and hold no model or version.** Rule 4 asks for `generated_by` with both. D1 adds the field where the project's records hold the answer and says "modell ikke oppgitt i dataene" where they do not.
 
 ## 10. What this note does not know
 
@@ -318,10 +335,20 @@ Phase A comes first because every later step stands in its frame. B2 is the step
 - **Contrast in Utforsk was not measured.** The translucent panels make the figure depend on what is behind them; issue #257's battery will measure it.
 - **The site was walked on one day's build** (data read 19.12.2026). Pull requests open that day may already have changed a page.
 
-## Questions for the owner
+## A prototype
 
-1. Are the five menu names right: Lover, Tjenester, Kommune, Stortinget, Skjemaer?
-2. May the count tiles leave the top of the start page for "Om dataene"?
-3. Should Utforsk give up its own look for the shared one, or keep a darker "tool" look within the shared type and colours?
-4. May the report form leave the foot of every page for its own route and a link in the rail?
-5. Should B2 (the table and the forms filter) move ahead of the rest of phase A?
+A clickable prototype of the frame exists as a private page with the owner: the menu, the start page, the page template with its rail, the shared table, "Vis som" on every page, the KI block, day and night, and Utforsk as a force graph with its list. It is marked as a prototype on every page and holds only data from the build of 19.12.2026. It has no full-text search, Lovlab, law decision page, section history or report form.
+
+## Questions for the owner, with working answers
+
+The answers below are **working answers from the operator session, pending the owner** (21 Dec 2026). They are not the owner's decisions; the owner can overrule each.
+
+| Question | Working answer |
+|---|---|
+| Are the five menu names right: Lover, Tjenester, Kommune, Stortinget, Skjemaer? | Yes. |
+| May the count tiles leave the top of the start page for "Om dataene"? | Yes. The real counts of what is in view also stand in Utforsk's slim top bar. |
+| Should Utforsk give up its own look for the shared one? | It keeps a darker tool look, built from the shared tokens: night is the graph look the owner pointed to, day a light variant. |
+| May the report form leave the foot of every page for its own route and a link in the rail? | Yes. |
+| Should B2 (the table and the forms filter) move ahead? | Yes, right after T1. |
+
+The day/night toggle (T1) and the graph look in section 2 are the owner's own words of 21 Dec 2026, passed on by the operator session.
