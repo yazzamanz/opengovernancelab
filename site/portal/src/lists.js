@@ -100,7 +100,7 @@ const reviewIt = () => el("p", {}, "Kjenner du fagfeltet? ", el("a", { href: "#f
 const LEVELS = { kommune: "kommune", fylkeskommune: "fylkeskommune", "fylkeskommune+kommune": "kommune og fylkeskommune" };
 function dutyItem(r) {
   return el("li", {}, link("section/" + enc(r.section_id), sectionLabel(r.section_number, r.section_title)),
-    el("span", { class: "tag" }, "nevner " + (LEVELS[r.levels] || r.levels)), r.also_states_a_right ? el("span", { class: "tag" }, "har også ord om en rettighet") : null,
+    el("span", { class: "tag" }, "gjelder " + (LEVELS[r.levels] || r.levels)), r.also_states_a_right ? el("span", { class: "tag" }, "har også ord om en rettighet") : null,
     r.every_statement_followed_by_not ? el("span", { class: "tag warn" }, "«ikke» rett etter verbet") : null,
     el("ul", {}, r.statements.map(st => el("li", { class: "soft" }, "«" + st.sentence + "»", st.followed_by_not ? " (med «ikke» rett etter verbet)" : ""))));
 }
@@ -109,7 +109,7 @@ async function dutiesView() {
   const load = async (after, button) => {
     const body = await api("/duties", { limit: 100, after });
     list.append(...body.data.map(r => el("li", {}, link("duties-doc/" + enc(r.document_id), docName(r.title, r.short_title)),
-      el("div", { class: "soft" }, number(r.candidates) + (r.candidates === 1 ? " kandidat" : " kandidater") + " blant " + number(r.sections) + " paragrafer · " + number(r.naming_a_kommune) + " nevner kommunen, " + number(r.naming_a_fylkeskommune) + " fylkeskommunen"))));
+      el("div", { class: "soft" }, number(r.candidates) + (r.candidates === 1 ? " kandidat" : " kandidater") + " blant " + number(r.sections) + " paragrafer · " + number(r.naming_a_kommune) + " gjelder kommunen, " + number(r.naming_a_fylkeskommune) + " fylkeskommunen"))));
     if (button) button.remove();
     const next = more(body, load); if (next) wrap.append(next);
     return body;
@@ -118,7 +118,7 @@ async function dutiesView() {
   visit("Pliktkandidater (utkast)");
   show(trailBar(), el("p", {}, el("span", { class: "tag draft" }, "Første utkast"), notReviewed()),
     el("p", { class: "overline" }, "Mulige kommuneplikter i lov"), el("h1", { class: "small" }, "Paragrafer som kan legge en plikt på kommunen"),
-    el("p", { class: "lead" }, number(body.page.candidates) + " paragrafer i " + number(body.page.laws) + " lover er funnet av et program som leter etter «kommunen skal» og lignende. Ingen av dem er validert av en person. Listen er et utkast til gjennomgang, ikke en oversikt over pliktene."),
+    el("p", { class: "lead" }, number(body.page.candidates) + " paragrafer i " + number(body.page.laws) + " lover er funnet av et program som leter etter «kommunen skal», «kommunestyret skal», «barnevernstjenesten skal» og lignende. Ingen av dem er validert av en person. Listen er et utkast til gjennomgang, ikke en oversikt over pliktene."),
     caveats(body), wrap);
   foot(body);
 }

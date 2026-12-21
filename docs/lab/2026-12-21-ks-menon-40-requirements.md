@@ -94,7 +94,7 @@ Of the 21 requirements with a place in the graph:
 - 1 has a comment from Helsedirektoratet (7, pasient- og brukerrettighetsloven § 7-7).
 - 4 rest on a section that one of our proposed service types also rests on (16, 19, 28, 31).
 
-The duty reader marks 3 of the 24 law sections cited by number. Several of these sections set powers, definitions or procedure, so 24 is not the number it should mark (#254).
+Version 2 of the duty reader marks 4 of the 24 law sections cited by number; version 1 marked 3, without plan- og bygningsloven § 12-1. Several of these sections set powers, definitions or procedure, so 24 is not the number it should mark (#254).
 
 ## All 40
 

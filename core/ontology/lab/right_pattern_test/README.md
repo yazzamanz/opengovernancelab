@@ -34,11 +34,11 @@ When a section holds several, the label is the first that applies in the order s
 
 - `labels_builder.json`: the builder session's answers. `labels.json`: the QA session's, read without the builder's.
 - Each is `{section id: {"right": …, "from_kommune": … or null, "kind": … or null, "service_in_other_words": optional, "note": optional}}`.
-- `counts.json`: one entry per version of the reader, with the version of the duty reader it was counted with (`rests_on`), checksums of the draw and the labels, and the headline figures.
+- `counts.json`: one entry per version of the reader, with checksums of the draw and the labels, and the headline figures.
 
 Both readers are AI sessions. No lawyer has judged a section.
 
-A new `METHOD_VERSION` here, or in the duty reader this one uses, needs a new count in the same pull request. The steps are in [`duty_pattern_test/README.md`](../duty_pattern_test/README.md), under "When the reader changes".
+This reader uses the rule of version 1 of the duty reader (`kommune_beside_duty_verb`) and does not follow later versions. A new `METHOD_VERSION` here, or a change to that rule, needs a new count in the same pull request. The steps are in [`duty_pattern_test/README.md`](../duty_pattern_test/README.md), under "When the reader changes".
 
 ## What is counted
 

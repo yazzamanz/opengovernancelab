@@ -24,8 +24,7 @@ from collections import Counter
 from collections.abc import Iterable, Mapping
 from typing import Any
 
-from . import candidate as duty_candidate
-from . import section_texts, sentence_around, text_of, variety
+from . import kommune_beside_duty_verb, section_texts, sentence_around, text_of, variety
 
 RECORD_TYPE = "right_section"
 METHOD = "words_of_a_right"
@@ -39,6 +38,12 @@ _NAMED_RE = re.compile(r"\b(?:rett(?:en)?\s+til|krav\s+på)\b", re.IGNORECASE)
 # The word kommune, not "kommunikasjon".
 _KOMMUNE_RE = re.compile(r"\b(?:fylkes)?kommun(?:e|en|ens|er|ene|enes|ar|ane|al|ale|alt)\b", re.IGNORECASE)
 FORMS = ("has_a_right", "names_a_right", "in_heading", "denies_a_right")
+
+
+def _duty_section(entry: Mapping[str, Any]) -> bool:
+    """Whether version 1 of the duty reader marks the section. This reader was measured with that version (issue #92),
+    and a duty reader that marks more would change which rights are candidates without anyone counting them again."""
+    return any(kommune_beside_duty_verb(text) for _, _, text in entry["paragraphs"])
 
 
 def names_a_kommune(text: str) -> bool:
@@ -87,7 +92,7 @@ def right_section(section_id: str, entry: Mapping[str, Any], duty_sections_in_la
         "statements": statements,
         "names_a_kommune": names,
         "kommune_duty_sections_in_law": duty_sections_in_law,
-        "also_marked_by_the_duty_reader": duty_candidate(section_id, entry) is not None,
+        "also_marked_by_the_duty_reader": _duty_section(entry),
         "candidate": gives and (duty_sections_in_law >= MIN_DUTY_SECTIONS_IN_LAW or names),
         "variety_from_words": variety(text),
         "review_status": "unreviewed",
@@ -97,7 +102,7 @@ def right_section(section_id: str, entry: Mapping[str, Any], duty_sections_in_la
 def rights(nodes: Iterable[Mapping[str, Any]]) -> dict[str, Any]:
     """Every section with the words of a right in a law graph, and a count of what was read."""
     texts = section_texts(nodes)
-    duty = {section_id for section_id, entry in texts["sections"].items() if duty_candidate(section_id, entry)}
+    duty = {section_id for section_id, entry in texts["sections"].items() if _duty_section(entry)}
     in_law = Counter(texts["sections"][section_id]["law"]["id"] for section_id in duty)
     records = [record for section_id, entry in sorted(texts["sections"].items())
                if (record := right_section(section_id, entry, in_law[entry["law"]["id"]]))]

@@ -51,6 +51,47 @@
      }
     }
    }
+  },
+  {
+   "method_version": 2,
+   "rests_on": {},
+   "labelled_on": "2026-12-21",
+   "sample": "cf30f2746661ebdcfbd9a6f33165885692bb1fd045c2ac2a9456eede4317f032",
+   "labels": {
+    "builder": "176ca3b813b2ef803fbd2eb25d2547aad67c62c5bafb3d0028c8312e1ec516e0",
+    "qa": "4c716671dde373ae6250b2df87c0f7dffc846fdc12ed7d91970dc45dff6fe881"
+   },
+   "pool": {
+    "marked": 514,
+    "newly_marked": 98,
+    "unmarked_naming_a_kommune_or_its_body": 2019
+   },
+   "figures": {
+    "builder": {
+     "newly_marked": {
+      "yes": 96,
+      "labelled": 98,
+      "drawn": 98
+     },
+     "unmarked_2": {
+      "yes": 5,
+      "labelled": 60,
+      "drawn": 60
+     }
+    },
+    "qa": {
+     "newly_marked": {
+      "yes": 97,
+      "labelled": 98,
+      "drawn": 98
+     },
+     "unmarked_2": {
+      "yes": 7,
+      "labelled": 60,
+      "drawn": 60
+     }
+    }
+   }
   }
  ]
 }

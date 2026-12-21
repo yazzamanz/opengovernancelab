@@ -65,7 +65,7 @@ def measured(tmp_path_factory, built) -> dict[tuple[str, int], dict]:  # noqa: F
 
 
 def test_no_view_scrolls_sideways_at_any_width(measured):
-    assert {key: row["sideways"] for key, row in measured.items() if row["sideways"] > 0} == {}
+    assert {key: row["sideways"] for key, row in measured.items() if row.get("sideways", 0) > 0} == {}   # the row of pictures has no page to scroll
 
 
 @pytest.mark.parametrize("width", OFFICE)
@@ -100,3 +100,12 @@ def test_a_mark_never_stands_flush_against_the_link_before_it(measured):
     for view in (AREA, KOMMUNE, TYPE):
         gaps = measured[view, 1920]["gaps"]
         assert gaps and set(gaps) == {"8px"}, view
+
+
+def test_no_two_boxes_in_a_picture_lie_on_top_of_each_other(measured):
+    """A document's page put the boxes on one ring however many there were, so they covered each other (issue #309)."""
+    pictures = measured["pictures", 0]
+    # the most a view can ask for, the centre included: a section's page and a document's page
+    assert pictures["section"] == {"boxes": 30, "overlaps": 0, "outside": 0}
+    assert pictures["document"] == {"boxes": 27, "overlaps": 0, "outside": 0}
+    assert pictures["counts"] == [{"boxes": n + 1, "overlaps": 0, "outside": 0} for n in range(1, 41)]
