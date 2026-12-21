@@ -103,3 +103,6 @@ I opened `kapittel-15-paragraf-2` for barnevernsloven § 15-2 and saw "not linke
 
 ## Percent-encode paths with æ, ø and å
 The word index has files such as `data/search/w-åm.json`. urllib refuses non-ASCII in a URL, so `live_check.py` quotes every path.
+
+## The portal is for office desktops (owner, 21 Dec 2026)
+"The UI is for a high resolution office computer." The main browser check is at 1920×1080 and 2560×1440: `node scripts/qa/desk.cjs <base> <out dir> '#hash' ...`. It prints the content's left edge, width, widest text, characters per line and scroll width, and takes screenshots. **Look at the screenshot.** The first desktop look (PR 277) showed what 375 px never shows: the content sits in a 1088 px column with 43 % of the screen empty, long lists make long pages, and the focus frame around the main area is heavy at that size. 375 px stays as a smoke test.
