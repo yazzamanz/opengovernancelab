@@ -199,9 +199,10 @@ lg:HenviserFromDocumentOrProvisionShape
             [ sh:class lg:Law ]
             [ sh:class lg:Forskrift ]
             [ sh:class lg:Section ]
+            [ sh:class lg:Chapter ]
             [ sh:class lg:Reference ]
         ) ;
-        sh:message "HENVISER_TIL target must be law, forskrift, section, or reference" ;
+        sh:message "HENVISER_TIL target must be law, forskrift, section, chapter, or reference" ;
     ] .
 
 lg:HenviserForbiddenSourceShape
