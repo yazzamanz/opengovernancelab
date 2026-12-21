@@ -1351,7 +1351,7 @@ def test_the_counts_for_screening_are_what_the_tables_hold(api: Api):
         placed = db.execute('SELECT COUNT(*), COUNT(DISTINCT from_document_id) FROM "reference" WHERE to_document_id = ? AND from_document_id != ?', (doc, doc)).fetchone()
         assert (row["references_from_others"], row["referring_documents"]) == tuple(placed), doc
         under = db.execute('SELECT COUNT(DISTINCT from_document_id) FROM "reference" WHERE to_document_id = ? AND from_document_id != ? '
-                           "AND type = 'HJEMLER' AND from_kind = 'forskrift'", (doc, doc)).fetchone()[0]
+                           "AND type = 'HJEMLER' AND evidence = 'metadata basedOn' AND from_kind = 'forskrift'", (doc, doc)).fetchone()[0]
         assert row["regulations_under"] == under, doc
         assert row["forms"] == db.execute('SELECT COUNT(DISTINCT form_id) FROM "form_link" WHERE to_document_id = ? AND in_build', (doc,)).fetchone()[0], doc
         assert row["acts_in_notes"] == db.execute('SELECT COUNT(DISTINCT COALESCE(act_id, act_href)) FROM "section_change" WHERE document_id = ? AND section_id IS NOT NULL', (doc,)).fetchone()[0]
@@ -1393,6 +1393,26 @@ def test_a_build_without_forms_has_counts_without_a_forms_figure(tmp_path: Path)
     assert without.answer("GET", "/v1/screening", "by=forms")[0] == 400
     status, body = without.answer("GET", "/v1/screening", "by=references_from_others")
     assert status == 200 and FORMS_LICENCE not in body["caveats"] and all(p["licence_verified"] for p in body["provenance"])
+
+
+def test_a_regulation_that_says_hjemmel_i_in_its_text_is_not_counted_as_issued_under(tmp_path: Path):
+    """Issue #174: "hjemmel i" in running text is often a mention of a provision, not the regulation's own basis."""
+    graph = small_graph()
+    # From the regulation itself, as a "hjemmel i" read from text before its first section would be.
+    graph["edges"].append({"id": "edge:HJEMLER:text", "type": "HJEMLER", "from": REG, "to": S1, "evidence": "hjemmel i"})
+    path = tmp_path / "graph.json"
+    path.write_text(json.dumps(graph), "utf-8")
+    lovdata = dict(source="lovdata", licence="NLOD-2.0", licence_verified=True, attribution="Lovdata, NLOD 2.0")
+    build = Build([Input(name="law_graph", path=str(path), **lovdata),
+                   Input(name="laws_pack", path=str(pack(tmp_path / "laws.tar.bz2", {"nl/nl-20010101-001.xml": LAW_FILE})), **lovdata),
+                   Input(name="regulations_pack", path=str(pack(tmp_path / "regs.tar.bz2", {"sf/sf-20020202-0002.xml": REG_FILE})), **lovdata)])
+    for step in (lawgraph.run, euacts.run, changes.run, screening.run):
+        step(build, {})
+    assert all(c["passed"] for c in build.checks), [c for c in build.checks if not c["passed"]]
+    sections = {r["section_id"]: r for r in build.rows("section_indicator")}
+    assert sections[S1]["regulations_under"] == 0 and sections[S1]["references_from_others"] >= 2   # the mention is still a reference
+    assert sections[S2]["regulations_under"] == 1   # the header's basis
+    assert {r["document_id"]: r for r in build.rows("document_indicator")}[LAW]["regulations_under"] == 1
 
 
 def test_the_feed_of_last_changes_is_made_from_the_build_alone(tmp_path: Path):

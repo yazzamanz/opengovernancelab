@@ -386,7 +386,24 @@ def test_a_service_types_page_gives_the_laws_own_text_and_the_regulations_under_
     assert "Prosjektet har ikke skrevet om eller oppsummert noe." in page                      # the law's words, not the project's
     # QA on PR 173: the heading claims no more than the page holds, and only a basis stated in a regulation's header is listed as one
     assert "Krav til tjenesten kan også stå i andre paragrafer og i forskrifter som ikke vises her." in page and "Hva loven sier om tjenesten" not in page and "kravene til tjenesten står" not in page
-    assert 'under.filter(r => r.evidence === "metadata basedOn")' in page and "Forskrifter som oppgir paragrafen som hjemmel (" in page
+    assert "under.filter(issuedUnder)" in page and "Forskrifter som oppgir paragrafen som hjemmel (" in page
     assert "Det kan være en omtale av paragrafen og ikke bestemmelsens egen hjemmel:" in page
     assert "rundskriv og veiledere, som ofte sier mest om hvordan kravene skal forstås. De er ikke lest inn ennå." in page
     assert '"Les lovteksten")' in page and "Les lovteksten og kravene" not in page                                               # the way in from the kommune page
+
+
+def test_a_basis_read_from_running_text_is_never_shown_or_counted_as_issued_under():
+    """Issue #174: the words "hjemmel i" in running text are often a mention of a provision, not the provision's own basis.
+    Only a basis a regulation's header names is "gitt med hjemmel her"; the other kind is shown under its own name."""
+    page = (ROOT / "site" / "portal" / "index.html").read_text("utf-8")
+    assert 'const HEADER_BASIS = "metadata basedOn";' in page
+    assert 'const issuedUnder = r => r.type === "HJEMLER" && r.evidence === HEADER_BASIS;' in page
+    assert 'const basisInText = r => r.type === "HJEMLER" && r.evidence !== HEADER_BASIS;' in page
+    # Every other place that picks HJEMLER rows does it through the two; the service type page takes all and splits them at once.
+    picks = [line.strip() for line in page.splitlines() if '"HJEMLER"' in line and "const issuedUnder" not in line and "const basisInText" not in line]
+    assert picks == ['const under = incoming ? incoming.data.filter(r => r.type === "HJEMLER") : [];'], picks
+    assert 'hjemmeltekst: { label: "Nevner dette som hjemmel i teksten"' in page
+    for use in ("incoming.data.filter(issuedUnder).map(fromNode)", "incoming.data.filter(basisInText).map(fromNode)", "byDocument(issuedUnder)", "byDocument(basisInText)",
+                "const basis = incoming.data.filter(issuedUnder), inText = incoming.data.filter(basisInText)"):
+        assert use in page, use
+    assert "så de er ikke talt med over." in page and "Programmet skiller ikke de to." in page

@@ -18,6 +18,10 @@ from typing import Any
 from ..build import Build
 from ..tables import Column, Table
 
+# A regulation's header names the provisions it is issued under. A HJEMLER edge read from the words "hjemmel i" in running
+# text is often a mention of another provision and not the regulation's own basis (issue #174), so it is not counted here.
+HEADER_BASIS = "metadata basedOn"
+
 COUNTS = ("referring_documents", "regulations_under", "acts_in_notes", "forms", "duty_candidates")
 
 SECTION_INDICATOR = Table(
@@ -28,7 +32,7 @@ SECTION_INDICATOR = Table(
         Column("section_id", nullable=False), Column("document_id", nullable=False),
         Column("references_from_others", "integer", nullable=False, description="references and legal bases that land on the section from another document"),
         Column("referring_documents", "integer", nullable=False, description="how many other documents those come from"),
-        Column("regulations_under", "integer", nullable=False, description="regulations that state the section as their legal basis"),
+        Column("regulations_under", "integer", nullable=False, description="regulations whose header states the section as their legal basis"),
         Column("acts_in_notes", "integer", nullable=False,
                description="acts the note under the section names as having changed it; 0 for every section of a regulation, whose notes are not read"),
         Column("forms", "integer", description="reporting forms that state the section as legal basis; empty when the build has no forms"),
@@ -43,7 +47,7 @@ DOCUMENT_INDICATOR = Table(
     columns=(
         Column("document_id", nullable=False), Column("kind", nullable=False), Column("sections", "integer", nullable=False),
         Column("references_from_others", "integer", nullable=False), Column("referring_documents", "integer", nullable=False),
-        Column("regulations_under", "integer", nullable=False, description="regulations that state the document, or a section of it, as their legal basis"),
+        Column("regulations_under", "integer", nullable=False, description="regulations whose header states the document, or a section of it, as their legal basis"),
         Column("acts_in_notes", "integer", nullable=False, description="distinct acts named in the notes under its sections; 0 for a regulation"),
         Column("sections_with_a_note", "integer", nullable=False),
         Column("forms", "integer", description="reporting forms that state the document or a section of it as legal basis; empty when the build has no forms"),
@@ -69,7 +73,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
         for key in ({target, to_document} if target in section_document else {to_document}):
             references[key] += 1
             referring[key].add(from_document)
-            if reference["type"] == "HJEMLER" and reference["from_kind"] == "forskrift":
+            if reference["type"] == "HJEMLER" and reference["evidence"] == HEADER_BASIS and reference["from_kind"] == "forskrift":
                 regulations[key].add(from_document)
 
     acts: dict[str, set[str]] = defaultdict(set)
@@ -129,6 +133,9 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
                      [r["document_id"] for r in document_rows if r["references_from_others"] != by_id[r["document_id"]]["referred_by_others"]])
     build.check_none("screening: no regulation has a count of acts in notes (the notes of regulations are not read)",
                      [r["document_id"] for r in document_rows if r["kind"] != "law" and r["acts_in_notes"]])
+    header = {r["from_document_id"] for r in placed if r["type"] == "HJEMLER" and r["evidence"] == HEADER_BASIS and r["from_kind"] == "forskrift"}
+    build.check_none("screening: a regulation counted as issued under a document names it in its header, not only in its text",
+                     [r["document_id"] for r in document_rows if r["regulations_under"] and not regulations[r["document_id"]] <= header])
     build.check_none("screening: every row of a section is a section of its document", [r["section_id"] for r in section_rows if r["section_id"] not in section_document])
     build.check("screening: the forms count is there exactly when the build has forms",
                 all((r["forms"] is not None) == with_forms for r in section_rows + document_rows), f"forms in the build: {with_forms}")
