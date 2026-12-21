@@ -450,7 +450,7 @@ const exploreView = (() => {
         el("div", { class: "news", role: "region", "aria-label": "Siste endringer" },
           el("b", {}, "Siste endringer ", el("small", {}, "fra " + asOf)),
           el("div", { class: "tick", id: "xp-tick" }, el("div", {}, ticks, ticks.map(t => { const c = t.cloneNode(true); c.setAttribute("aria-hidden", "true"); c.tabIndex = -1; return c; }))),
-          button("hear", "Høringer", "hear"), el("a", { class: "close", href: "#" }, "Lukk Utforsk")),
+          button("hear", "Høringer", "hear"), button("tema", "", "hear"), el("a", { class: "close", href: "#" }, "Lukk Utforsk")),
         el("aside", { id: "xp-left", class: "xcard", "aria-label": "Søk og filter" },
           el("h1", { id: "xp-title", tabindex: "-1" }, "Utforsk lovgrafen"),
           el("label", { for: "xp-q", class: "xnote" }, "Søk i tjenester, lover, forskrifter og paragrafer"),
@@ -538,6 +538,14 @@ const exploreView = (() => {
     $("mcentre").addEventListener("click", () => { const id = modalFor; closeModal(); if (id) select(id); });
     $("modal").addEventListener("click", e => { if (e.target === $("modal")) closeModal(); });
     $("about").addEventListener("click", about);
+    // Day and night (issue #316): the header's button lies under this view, so the strip has one of its own. It presses the
+    // header's, so there is one choice and one place that keeps it.
+    {
+      const own = $("tema"), main = document.getElementById("tema");
+      const say = () => { const dark = theme.dark(); own.textContent = dark ? "☀ Dag" : "☾ Natt"; own.setAttribute("aria-pressed", String(dark)); own.setAttribute("aria-label", dark ? "Bytt til dagvisning" : "Bytt til nattvisning"); };
+      own.addEventListener("click", () => { theme.choose(main); say(); });
+      say();
+    }
     $("hear").addEventListener("click", () => modal("Høringer", [el("p", {}, "Høringer er ikke med i bygget ennå. Prosjektet har lesere for regjeringen.no (departementenes høringer) og for Stortingets datatjeneste (komitéhøringer), men bygget som denne siden leser, har dem ikke."),
       el("p", {}, "Når høringene er med i bygget, kommer de i båndet med sin egen dato fra kilden: høringsfristen eller datoen for komitéhøringen.")]));
     root.addEventListener("keydown", e => { if (e.key === "Escape" && $("modal").classList.contains("open")) { e.stopPropagation(); closeModal(); } });
