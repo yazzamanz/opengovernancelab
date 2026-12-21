@@ -6,7 +6,8 @@ const lineName = l => l.label.toLowerCase().startsWith(l.area.label.toLowerCase(
 async function labHome() {
   const areas = await api("/service-areas").catch(() => null);
   visit("Lovlab");
-  const linked = areas ? areas.data.filter(a => a.cost_lines.length).flatMap(a => a.links.map(l => ({ ...l, area: a.label }))) : [];
+  // Every section a service area with figures rests on (issue #225): the same list the area's page and the kommune page draw from.
+  const linked = areas ? areas.data.filter(a => a.cost_lines.length).flatMap(a => a.sections.map(s => ({ ...s, area: a.label + " · " + areaRoles(s) }))) : [];
   const starts = linked.filter((l, i) => linked.findIndex(x => x.section_id === l.section_id) === i).map(l => ({ ...l, areas: [...new Set(linked.filter(x => x.section_id === l.section_id).map(x => x.area))] }));
   const field = el("input", { type: "search", id: "lab-q", placeholder: "for eksempel rett til plass i barnehage" });
   const form = el("form", { role: "search", "aria-label": "Finn en paragraf til laben" }, el("label", { for: "lab-q" }, "Finn en paragraf i lovteksten"), el("p", {}, field, " ", el("button", { type: "submit" }, "Søk")));
