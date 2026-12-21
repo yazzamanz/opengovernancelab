@@ -251,6 +251,11 @@ async function staticApi(path, params) {
     const [rows, page] = paged(all, params);
     return envelope(rows, "screening", { ...page, by });
   }
+  if (parts[0] === "explore") {  // the slice the Explore view draws; written only when the build has service types
+    const graph = await sameBuild(await file("explore.json").catch(() => { throw new Error("Dette bygget har ingen tjenestetyper"); }), "explore.json");
+    const { build, ...data } = graph;
+    return envelope(data, "explore");
+  }
   if (parts[0] === "service-types") {  // the project's draft list of the services of kommuner, each with its legal basis
     const all = await file("service_types.json");
     if (!parts[1]) return envelope(all, "service_types");
