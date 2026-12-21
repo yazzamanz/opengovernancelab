@@ -137,6 +137,7 @@ async function section(id) {
     el("p", { class: "crumbs" }, link("document/" + enc(d.id), d.title), s.chapters.slice().reverse().map(c => [" › ", c.title || c.number])),
     el("h1", { class: "small" }, title),
     s.status !== "in_force" ? el("p", {}, el("span", { class: "tag strong" }, "Paragrafen er merket som opphevet i kilden")) : null,
+    ["not_in_force", "in_force_in_part"].includes(d.in_force_state) ? inForceNote(d) : null, d.will_be_repealed_by ? repealNotes(d) : null,
     s.number_first ? el("p", { class: "soft" }, "Denne posten står for paragrafene " + s.number_first + " til " + s.number_last + ".") : null,
     el("div", { class: "explorer" },
       el("div", { class: "not-in-note" }, el("p", { class: "overline" }, "Utforsker"), el("h2", { class: "small" }, "Paragrafen og det den henger sammen med"),
@@ -245,8 +246,9 @@ async function documentView(id) {
   const actItem = a => el("li", {}, link("eu-act/" + enc(a.act), a.act.toUpperCase()), " ", el("span", { class: "soft" }, a.mentions + (a.mentions === 1 ? " lenke" : " lenker")));
   const inBlock = referenceBlock("Hva viser til dokumentet eller en av paragrafene", "/documents/" + enc(id) + "/referred-by", true, incoming.page.total_by_type);
   show(trailBar(),
-    el("p", {}, el("span", { class: "tag strong" }, KIND[d.kind] || d.kind), d.lov_id ? el("span", { class: "tag" }, d.lov_id) : null),
+    el("p", {}, el("span", { class: "tag strong" }, KIND[d.kind] || d.kind), d.lov_id ? el("span", { class: "tag" }, d.lov_id) : null, inForceTag(d.in_force_state, d.in_force_next, d.kind)),
     el("h1", { class: "small" }, d.title), d.short_title ? el("p", { class: "soft" }, d.short_title) : null,
+    inForceNote(d), repealNotes(d),
     d.eli ? el("p", { class: "soft" }, "Kjennemerke (ELI): ", d.eli) : null,
     d.sections ? el("p", {}, link("screening-doc/" + enc(id) + "/regulations_under", "Se tellinger per paragraf: hva som henger på hver av dem")) : null,
     lastChange.length ? el("p", {}, el("span", { class: "tag draft" }, "Sist endret"), " ", lastChange[0].in_force ? "Siste endring gjelder fra " + day(lastChange[0].in_force) + ", ved " : "Ved ",

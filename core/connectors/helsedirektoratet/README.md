@@ -21,6 +21,8 @@ Together they give the section id of this project's build, `section:1999-07-02-6
 | Field | What it is |
 | --- | --- |
 | `rundskriv`, `chapter_page`, `page_url`, `section_url` | where the comment stands |
+| `rundskriv_title` | the rundskriv's own title, as the page's breadcrumb names it; empty if the page has none |
+| `chapter_heading` | the page's first heading: the chapter's |
 | `document_id`, `section_id`, `lovdata_url` | the section it is about |
 | `heading` | the section's heading, as the page writes it |
 | `comment` | "Helsedirektoratets kommentarer" as plain text; empty for a section with no comment, for example a repealed one |

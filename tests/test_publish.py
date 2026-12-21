@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import io
 import json
+import sys
 import tarfile
 from pathlib import Path
 
@@ -239,7 +240,7 @@ def comment_record(section: str, comment: str, rundskriv: str = RUNDSKRIV) -> di
     """One block of a directorate's page 'med kommentarer', as the connector helsedirektoratet writes it."""
     document, anchor = section.split(":")[1], section.split(":")[2]
     page = f"https://www.helsedirektoratet.no/rundskriv/{rundskriv}/kapittel-1"
-    return {"id": f"helsedirektoratet:{rundskriv}:{document}:{anchor}", "rundskriv": rundskriv, "rundskriv_title": "Prøveloven med kommentarer", "chapter_page": "kapittel-1", "page_url": page,
+    return {"id": f"helsedirektoratet:{rundskriv}:{document}:{anchor}", "rundskriv": rundskriv, "rundskriv_title": "Prøveloven med kommentarer", "chapter_heading": "1. Formål", "chapter_page": "kapittel-1", "page_url": page,
             "section_url": f"{page}#{anchor}", "document_id": f"law:{document}", "section_id": section, "lovdata_url": f"NL/lov/{document}/§1",
             "heading": "§ 1. Formål", "comment": comment, "comment_characters": len(comment), "last_changed": "2025-05-28",
             "provenance": {"page_url": page, "page_sha256": "0" * 64, "retrieved_at": "2026-12-21T11:52:01Z"}}
@@ -993,6 +994,43 @@ def test_a_service_type_comes_with_the_sections_it_is_read_from_and_says_it_is_a
     assert [t["id"] for t in get(api, "/v1/service-types")["data"]] == [TYPE_GONE, TYPE]
 
 
+def test_a_service_type_lists_every_section_of_the_chapters_its_sections_stand_in(tmp_path: Path):
+    """Issue #157: what the rest of the chapter says (application, decision, time limits, appeal) belongs with the service. The
+    chapter and its sections are Lovdata's own; only the sections the type is read from carry a role, and no role is guessed."""
+    graph = small_graph()
+    graph["nodes"] += [
+        {"id": "section:2001-01-01-1:paragraf-3", "type": "section", "law_id": LAW, "chapter_id": "chapter:2001-01-01-1:kapittel-1", "number": "3", "title": "Klage", "status": "in_force"},
+        {"id": "chapter:2001-01-01-1:kapittel-2", "type": "chapter", "law_id": LAW, "number": "2", "title": "Andre regler"},
+        {"id": "section:2001-01-01-1:paragraf-4", "type": "section", "law_id": LAW, "chapter_id": "chapter:2001-01-01-1:kapittel-2", "number": "4", "title": "Ikreftsetting", "status": "in_force"},
+    ]
+    folder = make_build(tmp_path, graph).write(tmp_path / "builds")
+    api = Api(load(folder, tmp_path / "served"))
+    body = get(api, f"/v1/service-types/{TYPE}")
+    assert [b["chapter_id"] for b in body["data"]["legal_basis"]] == ["chapter:2001-01-01-1:kapittel-1"] * 2
+    chapters = body["data"]["chapters"]
+    assert [(c["id"], c["document_id"], c["number"], c["title"], c["outside_chapters"]) for c in chapters] == [("chapter:2001-01-01-1:kapittel-1", LAW, "1", "Innledning", False)]   # once, and not chapter 2
+    assert [(s["id"], s["number"], s["title"], s["basis_roles"]) for s in chapters[0]["sections"]] == [
+        (S1, "1", "Formål", ["duty"]), (S2, "2", "Virkeområde", ["right"]), ("section:2001-01-01-1:paragraf-3", "3", "Klage", [])]
+    # a type whose section is not in the build has no chapter, and the answer names the inputs the chapters are read from
+    assert get(api, f"/v1/service-types/{TYPE_GONE}")["data"]["chapters"] == []
+    assert "law_graph" in [p["input"] for p in body["provenance"]]
+    # the list and the static export carry the same chapters
+    assert next(t for t in get(api, "/v1/service-types")["data"] if t["id"] == TYPE)["chapters"] == chapters
+
+
+def test_the_sections_outside_any_chapter_are_never_shown_as_a_chapter_of_the_law(tmp_path: Path, monkeypatch):
+    """The law graph puts the sections no heading of the source gathers under "chapter:{lov id}:0", titled "Uten kapittel"
+    (krisesenterlova has no chapters). That is no chapter of the law: the group says so and carries no number or title."""
+    outside = type_record("service_type:opptak", "Opptak", [("duty", "FOR-2002-02-02-2 § 1", R1)], service_area=None)
+    outside["legal_basis"][0]["law"] = REG
+    monkeypatch.setattr(sys.modules[__name__], "SERVICE_TYPES", SERVICE_TYPES + [outside])
+    api = Api(load(make_build(tmp_path).write(tmp_path / "builds"), tmp_path / "served"))
+    chapters = get(api, "/v1/service-types/service_type:opptak")["data"]["chapters"]
+    assert [(c["id"], c["number"], c["title"], c["outside_chapters"]) for c in chapters] == [("chapter:2002-02-02-2:0", None, None, True)]
+    assert [(s["id"], s["basis_roles"]) for s in chapters[0]["sections"]] == [(R1, ["duty"])]
+    assert all(not c["outside_chapters"] for c in get(api, f"/v1/service-types/{TYPE}")["data"]["chapters"])
+
+
 def test_the_explore_slice_holds_the_service_types_their_sections_and_what_the_build_links_to_them(api: Api):
     """Issue #185: the full-screen Explore view draws this slice; every edge is one the build holds."""
     body = get(api, "/v1/explore")
@@ -1685,7 +1723,7 @@ def test_a_block_without_a_comment_and_a_section_not_in_the_graph_are_left_out(t
 
 def test_the_rundskrivs_title_is_kept_and_a_record_without_one_has_none(tmp_path: Path):
     build = make_build(tmp_path)
-    assert [r["rundskriv_title"] for r in build.rows("rundskriv_comment")] == ["Prøveloven med kommentarer"]
+    assert [(r["rundskriv_title"], r["chapter_heading"]) for r in build.rows("rundskriv_comment")] == [("Prøveloven med kommentarer", "1. Formål")]
     path = tmp_path / "untitled.jsonl"
     record = {k: v for k, v in COMMENTS[0].items() if k != "rundskriv_title"}
     path.write_text(json.dumps(record) + "\n", "utf-8")
