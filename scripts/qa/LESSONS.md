@@ -38,3 +38,14 @@ refuses; retest the new merge (run `186n`) rather than merging on a hand check o
 Second hole, found the same hour: `git fetch origin main pull/N/head` leaves FETCH_HEAD on the first ref
 (main), so the guard merged main with itself and refused for a wrong reason. Fetch the head into its own ref
 (refs/qa/prN) and merge with that. A guard that refuses for a wrong reason is still a bug: read its numbers.
+
+## Netlify credits: batch merges, one deploy (21 Dec)
+The owner's Netlify credits ran low (69 of 1,000 at 11:30 UTC), and every push to main is a production build
+(netlify.toml's ignore never skips production). So: test several PRs as one tree (chain.sh on the batch commit), then
+merge_batch.sh merges them in order with "[skip netlify]" in each merge title (Netlify skips a commit whose message
+has it), all but the last, or all with DEPLOY=0 when the next merge or the nightly build hook will bring them live.
+The guard checks that the heads, merged onto main as it is now and in that order, give the tested tree, and after
+the merges that main's tree is that tree. PRs that touch the same long line of CONTRACT.md conflict with each other:
+merge the first, and ask the others' authors to merge main in, rather than resolving it on their branches.
+Netlify's deploy previews for a PR post their result as a commit status: a "ready" preview is a real build from
+the real sources, which proves a fetch QA cannot make from its own network (SSB, for PR 192).
