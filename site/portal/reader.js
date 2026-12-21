@@ -205,7 +205,8 @@ async function searchTitles(q, limit) {
   found.sort((x, y) => x[0] - y[0] || (x[1][0] < y[1][0] ? -1 : 1));
   const rows = found.slice(0, limit).map(([, r]) => ({ id: r[0], kind: r[1], lov_id: r[2], title: r[3], short_title: r[4] }));
   const notes = found.length > rows.length ? [[found.length + " titles hold all the words; the first " + rows.length + " are shown.", found.length + " titler har alle ordene; de første " + rows.length + " vises."]] : [];
-  const body = await envelope(rows, "search", null, notes);
+  const build = await file("build.json");  // titles are not read from the word index, so its caveat on too common words is not theirs
+  const body = await envelope(rows, build.caveats.search_titles ? "search_titles" : "search", null, notes);
   body.total = found.length;
   return body;
 }

@@ -146,11 +146,11 @@ async function section(id) {
       el("h3", {}, "Paragrafens historikk (" + number(endrer.length) + ")"),
       endrer.length ? [el("p", { class: "soft" }, "Lover og forskrifter som noten under paragrafen nevner, nyeste først. ",
           withOrigin ? "For lover kunngjort fra " + ORIGIN_FROM + " står forslaget, innstillingen og Stortingets lovvedtak under, slik Lovdata oppgir dem i Norsk Lovtidend. " : "",
-          "Hva hver endring gikk ut på, står ikke i dataene."),
+          "Hva hver endring gikk ut på, står ikke i dataene. ", notComplete),
         el("ul", { class: "list" }, endrer.map(n => el("li", {}, n.hash ? link(n.hash, n.label) : n.label, n.sub ? el("span", { class: "tag", style: "margin-left:8px" }, n.sub) : null,
           n.origin ? originLine(n.origin) : withOrigin && beforeOrigin(n.act) ? el("div", { class: "soft" }, "Kunngjort før " + ORIGIN_FROM + ": Stortingets vedtak er ikke i dataene.") : null))),
         el("details", {}, el("summary", {}, "Noten slik Lovdata skriver den"), el("p", { class: "soft" }, history.data[0].note))]
-        : el("p", { class: "soft" }, d.kind === "law" ? "Paragrafen har ingen note om endringer i datagrunnlaget." : "Notene i forskrifter er ikke lest, så historikken til paragrafer i forskrifter er ikke med.")),
+        : el("p", { class: "soft" }, d.kind === "law" ? ["Paragrafen har ingen note om endringer i datagrunnlaget. Det betyr ikke at den aldri er endret. ", notComplete] : "Notene i forskrifter er ikke lest, så historikken til paragrafer i forskrifter er ikke med.")),
     list("ut", ut, "Ingen som er plassert på et dokument i datagrunnlaget."),
     notPlaced.length ? el("p", { class: "soft" }, number(notPlaced.length) + " henvisninger fra paragrafen er ikke plassert på et dokument i datagrunnlaget, for eksempel til avtaler og dokumenter utenfor de to datasettene.") : null,
     eu.length ? list("eu", eu, "") : null,
@@ -291,6 +291,10 @@ async function euAct(act) {
 // Where an act came from, as Lovdata's line in Norsk Lovtidend names it: the proposal, the committee's recommendation and
 // the law decision. A law decision is a link to its page at stortinget.no. The open files of Lovtidend start in 2001.
 const ORIGIN_FROM = 2001;
+// From which year the list of amending acts is complete (issue #119): from none. Acts announced from MARKED_FROM on mark the
+// sections they change, and set against those markings the notes leave some changes out (ogl_ontology.lawchain.notes_against_markings).
+const MARKED_FROM = 2024;
+const notComplete = "Listen er ikke fullstendig fra noe bestemt år. Lover kunngjort fra " + MARKED_FROM + " sier selv hvilke paragrafer de endrer, og holdt mot dem mangler noen av endringene i notene. Før " + MARKED_FROM + " gjør bare noen lover det, så for de årene kan listen ikke kontrolleres slik.";
 const beforeOrigin = act => /^law:\d{4}-/.test(act || "") && Number(act.slice(4, 8)) < ORIGIN_FROM;
 function originLine(o) {
   return el("div", { class: "soft" }, o.named.flatMap((n, i) => [i ? " · " : "", n.url ? el("a", { href: n.url, rel: "noopener" }, n.text) : n.text]),

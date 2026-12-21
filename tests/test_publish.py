@@ -859,6 +859,8 @@ def test_a_sections_history_is_the_acts_its_note_names_newest_first(api: Api):
     assert all(r["note"].startswith("Endret ved lover 7 mai 2010 nr. 16") for r in body["data"])
     assert get(api, f"/v1/sections/{S2}/changes")["data"] == [] and any("as it stands, not as it stood" in c for c in body["caveats"])
     assert body["statements"]["link_class"] == "asserted" and len(body["caveats_nb"]) == len(body["caveats"])
+    # issue #119: the answer says the list is complete from no year, in both languages
+    assert any("It is not complete from any year" in c for c in body["caveats"]) and any("ikke fullstendig fra noe bestemt år" in c for c in body["caveats_nb"])
 
 
 def test_an_act_in_a_sections_history_comes_with_the_storting_decision_lovtidend_names(api: Api):
