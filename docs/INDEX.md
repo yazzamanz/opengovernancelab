@@ -14,6 +14,7 @@ Path, type, status, date, and related issues and pull requests. The convention i
 | [docs/research/2026-12-19-linking-services-to-forskrifter.md](research/2026-12-19-linking-services-to-forskrifter.md) | research | proposed | 2026-12-19 | issues #8, #23; PR #38 |
 | [docs/research/2026-12-21-personas-and-interaction-ideas.md](research/2026-12-21-personas-and-interaction-ideas.md) | research | proposed | 2026-12-21 | issues #159, #160, #161, #162, #163, #164, #165, #166 |
 | [docs/notes/project-knowledge-base.md](notes/project-knowledge-base.md) | notes | draft | 2026-12-18 | PRs #21, #22, #25 |
+| [docs/notes/2026-12-21-handover-to-a-new-account.md](notes/2026-12-21-handover-to-a-new-account.md) | notes | draft | 2026-12-21 | issues #96, #120, #121, #147, #151, #152, #153, #157, #159, #160, #161, #162, #163, #165, #166, #171, #174, #176; PRs #148, #169, #170 |
 | [docs/adr/0001-national-core-vs-tenant-configuration.md](adr/0001-national-core-vs-tenant-configuration.md) | adr | proposed | 2026-12-18 | PR #22 |
 | [docs/adr/0002-builds-read-only-database-and-read-api.md](adr/0002-builds-read-only-database-and-read-api.md) | adr | proposed | 2026-12-20 | issues #37, #96, #116, #117, #118, #119, #120, #121, #122, #123, #124, #125 |
 | [docs/adr/0003-static-export-for-hosts-without-a-server.md](adr/0003-static-export-for-hosts-without-a-server.md) | adr | proposed | 2026-12-20 | issues #116, #118, #124, #125; PRs #128, #129 |
