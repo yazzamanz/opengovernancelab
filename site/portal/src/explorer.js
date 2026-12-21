@@ -33,24 +33,25 @@ const KINDS_OF_LINK = {
   skjema: { label: "Skjemaer som oppgir dette som hjemmel", line: "solid", cls: "g-skjema" },
   skjemahjemmel: { label: "Lovhjemler skjemaet oppgir", line: "solid", cls: "g-skjema" },
 };
-// Where the boxes of a picture stand: the centre, and one place for each box around it. Up to nine boxes stand on a ring.
-// From ten the ring puts boxes on top of each other, so they stand in four columns instead, two on each side of the
-// centre, and the picture grows downwards to hold them. The columns are filled from the left, each from the top.
-function graphPlaces(W, slots) {
-  const cx = W / 2;
+// Where the boxes of a picture stand: the centre, and for each box around it its place and where its line ends. `sizes`
+// is the number of boxes of each kind of link, in the order they are drawn. Up to nine boxes stand on a ring. From ten
+// the ring puts boxes on top of each other, so they stand in two columns, one on each side of the centre, and the picture
+// grows downwards to hold them. A line ends at the side of its box that faces the centre, so it stays between the two
+// columns and never runs behind another box, which would read as a chain. The columns are split between two kinds where
+// that keeps them about even.
+function graphPlaces(W, sizes) {
+  const cx = W / 2, slots = sizes.reduce((n, size) => n + size, 0);
   if (slots <= 9) {
     const H = 470, cy = H / 2, rx = 285, ry = 175;
-    return { H, cx, cy, at: Array.from({ length: slots }, (_, i) => { const angle = -Math.PI / 2 + (2 * Math.PI * i) / slots; return [cx + rx * Math.cos(angle), cy + ry * Math.sin(angle)]; }) };
+    return { H, cx, cy, at: Array.from({ length: slots }, (_, i) => { const angle = -Math.PI / 2 + (2 * Math.PI * i) / slots, x = cx + rx * Math.cos(angle), y = cy + ry * Math.sin(angle); return { x, y, end: [x, y] }; }) };
   }
-  const columns = [92, 282, 478, 668], step = 60;
-  const rows = Math.ceil((slots + 2) / 4), middle = Math.floor(rows / 2), H = rows * step + 20;
-  const y = row => H / 2 + (row - (rows - 1) / 2) * step, cy = y(middle);
-  const cells = [];
-  columns.forEach((x, column) => { for (let row = 0; row < rows; row++) if (row !== middle || column === 0 || column === 3) cells.push([x, y(row)]); });   // the centre takes the middle two
-  // The places farthest from the centre are the ones left empty.
-  const far = ([x, py]) => Math.hypot((x - cx) / (W / 2), (py - cy) / (H / 2));
-  const kept = new Set([...cells].sort((a, b) => far(a) - far(b)).slice(0, slots));
-  return { H, cx, cy, at: cells.filter(c => kept.has(c)) };
+  let before = 0;
+  const ends = sizes.map(size => before += size);
+  const even = ends.reduce((best, n) => Math.abs(n - slots / 2) < Math.abs(best - slots / 2) ? n : best, 0);
+  const left = Math.abs(even - slots / 2) <= 3 ? even : Math.ceil(slots / 2);
+  const step = 56, H = Math.max(left, slots - left) * step + 20, cy = H / 2;
+  const column = (count, x, side) => Array.from({ length: count }, (_, row) => { const y = cy + (row - (count - 1) / 2) * step; return { x, y, end: [x + side * 84, y] }; });
+  return { H, cx, cy, at: [...column(left, 92, 1), ...column(slots - left, W - 92, -1)] };
 }
 // One picture of a node and what is nearest to it. Every node is a link; the same content stands as lists below it,
 // so nothing is only in the picture.
@@ -59,8 +60,7 @@ function focusGraph(centre, groups) {
   const svg = (tag, attrs, ...children) => { const n = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs || {})) if (v !== null && v !== undefined) n.setAttribute(k, v); n.append(...children.flat().filter(c => c !== null && c !== undefined)); return n; };
   const W = 760;
   const shown = groups.filter(g => g.nodes.length).map(g => ({ ...g, picked: g.nodes.slice(0, g.max || 4) }));
-  const slots = shown.reduce((n, g) => n + g.picked.length + (g.nodes.length > g.picked.length ? 1 : 0), 0);
-  const { H, cx, cy, at } = graphPlaces(W, slots);
+  const { H, cx, cy, at } = graphPlaces(W, shown.map(g => g.picked.length + (g.nodes.length > g.picked.length ? 1 : 0)));
   const root = svg("svg", { viewBox: `0 0 ${W} ${H}`, class: "graph", role: "group", "aria-label": "Bilde av " + centre.label + " og det som er nærmest knyttet til den. Det samme står som lister under." });
   const lines = svg("g", {}), nodes = svg("g", {});
   let slot = 0;
@@ -76,13 +76,13 @@ function focusGraph(centre, groups) {
   for (const g of shown) {
     const kind = KINDS_OF_LINK[g.key];
     for (const n of g.picked) {
-      const [x, y] = place();
-      lines.append(svg("line", { x1: cx, y1: cy, x2: x, y2: y, class: "edge " + kind.cls + " " + kind.line }));
+      const { x, y, end } = place();
+      lines.append(svg("line", { x1: cx, y1: cy, x2: end[0], y2: end[1], class: "edge " + kind.cls + " " + kind.line }));
       nodes.append(box(x, y, 168, 46, kind.cls, short(n.label, 24), n.sub ? short(n.sub, 28) : null, n.hash, kind.label + ": " + n.label + (n.sub ? ", " + n.sub : "")));
     }
     if (g.nodes.length > g.picked.length) {
-      const [x, y] = place();
-      lines.append(svg("line", { x1: cx, y1: cy, x2: x, y2: y, class: "edge " + kind.cls + " " + kind.line }));
+      const { x, y, end } = place();
+      lines.append(svg("line", { x1: cx, y1: cy, x2: end[0], y2: end[1], class: "edge " + kind.cls + " " + kind.line }));
       nodes.append(box(x, y, 168, 46, kind.cls + " more", "+ " + number(g.nodes.length - g.picked.length) + " til", "se listen under", null,
         kind.label + ": " + (g.nodes.length - g.picked.length) + " til, se listen under", () => { const t = document.getElementById("liste-" + g.key) || document.getElementById("liste-alle"); if (t) { t.scrollIntoView(); t.focus({ preventScroll: true }); } }));
     }
