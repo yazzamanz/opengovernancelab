@@ -318,6 +318,10 @@ def section_eu_acts(request: Request) -> Answer:
 CHANGES_ARE = ("A change is what Lovdata's pack says of one: the note under a part of a law that names the acts that have changed it, and the "
                "header's word on which act changed a document last. The notes of regulations are not read. What a change said is not here: "
                "the packs hold the law as it stands, not as it stood. Nothing after the date of the packs is here.")
+NOTE_NOT_COMPLETE = ("A section's history is the acts the note under it names. It is not complete from any year. Acts announced from 2024 on "
+                     "mark the sections they change, and set against those markings the notes leave some of those changes out "
+                     "(ogl_ontology.lawchain.notes_against_markings; CONTRACT.md has the counts). Before 2024 only some acts mark their "
+                     "changes, and none before 2022, so older years cannot be checked this way. A section with no note is not thereby unchanged.")
 CHANGES_REACH = ("What hangs on a changed document is counted from the links in the data: its sections that name the act, and what refers to "
                  "the document from other documents. It says what is connected to it, not what the change meant for any of that. "
                  "For a regulation no section is counted as naming the act: the notes under regulations are not read.")
@@ -451,7 +455,7 @@ def section_changes(request: Request) -> Answer:
         "ORDER BY COALESCE(c.act_date, '') DESC, c.id", (request.path_args["id"],))
     has = _with_origin(request, rows)
     return Answer(rows, ("section_change",) + (_origin_tables(request) if has else ()), statements=ASSERTED,
-                  caveats=(CHANGES_ARE,) + ((ORIGIN_IS,) if has else ()) + (CURRENT_LAW_ONLY,))
+                  caveats=(CHANGES_ARE, NOTE_NOT_COMPLETE) + ((ORIGIN_IS,) if has else ()) + (CURRENT_LAW_ONLY,))
 
 
 def changes(request: Request) -> Answer:
@@ -1043,6 +1047,10 @@ NORWEGIAN: dict[str, str] = {
     CHANGES_ARE: ("En endring er det Lovdatas filer sier om den: noten under en del av en lov, som nevner lovene som har endret den, og dokumenthodets "
                   "opplysning om hvilken lov eller forskrift som endret dokumentet sist. Notene i forskrifter er ikke lest. Hva en endring gikk ut på, "
                   "står ikke her: filene har loven slik den er nå, ikke slik den var. Ingenting etter datoen for filene er med."),
+    NOTE_NOT_COMPLETE: ("Historikken til en paragraf er lovene noten under den nevner. Den er ikke fullstendig fra noe bestemt år. Lover kunngjort "
+                        "fra 2024 merker paragrafene de endrer, og holdt mot disse merkene utelater notene noen av endringene "
+                        "(ogl_ontology.lawchain.notes_against_markings; tallene står i CONTRACT.md). Før 2024 merker bare noen lover endringene sine, "
+                        "og ingen før 2022, så eldre år kan ikke kontrolleres slik. En paragraf uten note er ikke dermed uendret."),
     CHANGES_REACH: ("Det som henger på et endret dokument, er talt fra lenkene i dataene: paragrafene som nevner endringsloven, og det som viser til "
                     "dokumentet fra andre dokumenter. Tallet sier hva som er knyttet til dokumentet, ikke hva endringen betydde for noe av det. "
                     "For en forskrift telles ingen paragrafer som nevner endringen: notene under forskrifter er ikke lest."),
