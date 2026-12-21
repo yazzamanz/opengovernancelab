@@ -15,6 +15,7 @@ python -m ogl_publish serve served/<build id>.sqlite --site site/portal     # th
 | --- | --- |
 | `tables.py` | What a table is. One description checks rows, creates the database table and feeds the API document |
 | `build.py` | Inputs with licence flags, hard checks, the manifest `build.json`, the build id (a checksum of input bytes, what is stated about each input, tables, checks and this package's source), and `publish` |
+| `privacy.py` | No person, no small count of readers and no protected trait: hard checks over every table (`Build.write`) and every exported file (`export`). `cell` and `cells` write a count of readers |
 | `steps/` | One module per layer or value case. `lawgraph.py` writes `document`, `chapter`, `section`, `reference`. `euacts.py` writes `eu_act_mention`, `eu_act_document` |
 | `store.py` | Loads a build into `<build id>.sqlite`, read-only, with indexes and word search |
 | `api.py` | The WSGI application. `ROUTES` is the list of everything it answers |
@@ -184,7 +185,7 @@ The owner asked on 20 December 2026 where the service description and the cost e
 
 For a line of cost with an age group, the build also has `service_area_forecast_kommune`: per kommune, the residents SSB projects for the group in 2030, 2040 and 2050 in its main, low and high alternatives (MMMM, LLML, HHMH), and the line's net expenditure carried forward. The file `kommune_service_costs.jsonl` brings the projection along as `per_resident.projected_residents`; nothing new is fetched.
 
-**The people are SSB's. The money is this project's arithmetic**: net expenditure in the accounting year times projected residents over residents today, at that year's prices. Prices, wages, the share of the group that uses the service, and what the kommune decides are held still. It is not a forecast of a budget, and a lower figure is fewer residents times the same amount, never called a saving. The three lines of omsorgstjenester have no age group in the law and so no forecast.
+**The people are SSB's. The money is this project's arithmetic**: net expenditure in the accounting year times projected residents over residents today, at that year's prices. Prices, wages, the share of the group that uses the service, and what the kommune decides are held still. It is not a forecast of a budget, and a lower figure is fewer residents times the same amount, never called a saving. The three lines of omsorgstjenester have no age group in the law; they are carried forward with SSB's projection of residents aged 80 and over, the project's own planning group by the owner's decision of 21 Dec 2026 (issue #221), and the page says so next to the figure. Younger people receive these services too.
 
 Hard checks: SSB's projection has no alternative the step does not know; a projection stands on a line the kommune has residents for; a projected cost is there exactly when the group has a resident today and the line has a net amount; cost over residents is the same in the projection as today, to the rounding.
 

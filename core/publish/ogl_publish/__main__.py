@@ -16,12 +16,13 @@ LOVTIDEND_II = "Kilde: Lovdata, Norsk Lovtidend avd. II (Lovdatas åpne data)."
 STORTINGET = "Kilde: Stortinget, data.stortinget.no (NLOD)."
 SSB = "Kilde: Statistisk sentralbyrå, KOSTRA (tabell 12367, 12364, 14522, 11980, 12275, 12003) og befolkning."
 FDK = "Kilde: Digitaliseringsdirektoratet, Felles datakatalog (data.norge.no)."
+DRAFTS = "Utkast skrevet av en språkmodell, med sitater fra Lovdatas data."
 LOVDATA = "Inneholder data under Norsk lisens for offentlige data (NLOD 2.0) tilgjengeliggjort av Stiftelsen Lovdata."
 
 
 def _build(args: argparse.Namespace) -> int:
     # The steps read the sources and need the parser; loading and serving a build do not, so they are imported here.
-    from .steps import changedsections, changes, duties, euacts, forms, kostrafunctions, lawcases, lawgraph, localregulations, origin, rundskrivcomments, screening, servicecosts, services
+    from .steps import changedsections, changes, duties, euacts, forms, kostrafunctions, lawcases, lawgraph, localregulations, modeltext, origin, rundskrivcomments, screening, servicecosts, services
 
     steps = [lawgraph.run, euacts.run, changes.run]
     if args.forms or args.form_links:
@@ -101,8 +102,15 @@ def _build(args: argparse.Namespace) -> int:
                             licence="NLOD-2.0 (not stated for these files by the publisher)", licence_verified=False, attribution=LOVTIDEND_II,
                             content_sha256=localregulations.records_sha256(args.local_regulations), sha256_covers=localregulations.COVERS))
         steps.append(localregulations.run)
+    if args.model_drafts:
+        # Texts a language model wrote earlier, each let in only through the gate (issue #256). They are marked as AI and
+        # unreviewed; no model is called here. No publisher states a licence for the file, so it is not marked as verified (rule 6).
+        inputs.append(Input(name=modeltext.INPUT, path=str(args.model_drafts), source="this project's drafts by a language model", licence="Apache-2.0",
+                            licence_verified=False, attribution=DRAFTS))
+        steps.append(modeltext.run)
     steps.append(changedsections.run)  # after forms, services and duties: it counts what rests on a changed section
     steps.append(screening.run)  # last: it counts what the steps before it made
+    steps.append(modeltext.guard)  # reads the tables of every step: no model text goes past the gate
     build = Build(inputs)
     for step in steps:
         step(build, vars(args))
@@ -196,6 +204,7 @@ def main(argv: list[str] | None = None) -> int:
     build.add_argument("--kostra-functions", type=Path, help="ssb_kostra_function_totals.jsonl from python -m ssb_pxweb function-totals: the whole country's spending per KOSTRA function")
     build.add_argument("--duties", type=Path, help="kommune_duty_sections.jsonl from python -m ogl_ontology.duties, run on the same graph")
     build.add_argument("--rundskriv-comments", type=Path, help="helsedirektoratet_commentaries.jsonl from python -m helsedirektoratet commentaries")
+    build.add_argument("--model-drafts", type=Path, help="a file of texts a language model wrote, one JSON object per line; each is checked by ogl_publish.modeltext")
     build.add_argument("--retrieved-at", help="when the packs were fetched")
     build.add_argument("--out", type=Path, required=True, help="the folder that holds builds")
     build.add_argument("--publish", action="store_true", help="point current.json at the build when it passes")

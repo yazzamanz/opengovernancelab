@@ -39,7 +39,7 @@ from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
-from . import api
+from . import api, privacy
 from .store import manifest_of, open_readonly
 
 MAX_FILE_BYTES = 20 * 1024 * 1024
@@ -130,7 +130,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
     documents = _rows(db, 'SELECT * FROM "document" ORDER BY id')
     titles = {d["id"]: (d["title"], d["short_title"]) for d in documents}
     writer.write("data/documents.json", [[d["id"], d["kind"], d["lov_id"], d["title"], d["short_title"], d["sections"], d["referred_by"],
-                                           d["referred_by_all"], d["referred_by_others"]] for d in documents])
+                                           d["referred_by_all"], d["referred_by_others"], d["in_force_state"], d["in_force_next"]] for d in documents])
 
     # --- sections by number, for search results --------------------------------------------------------------
     order: dict[str, int] = {}
@@ -228,7 +228,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         named_here = {key, *(r["act_id"] for r in last_change), *(r["act_id"] for of_section in history.values() for r in of_section["rows"])}
         size = writer.write(f"data/doc/{file_name(key)}.json", {
             "build": manifest["build_id"],  # every document file names its build, so one kept by a cache from an older build is seen
-            "document": dict(document),
+            "document": api.document_row(dict(document)),
             "chapters": [list(c) for c in chapters],
             "sections": [dict(s) for s in sections],
             "referred_by": [[r["type"], r["from_document_id"], r["from_section_id"], r["from_section_number"], r["to_id"], r["evidence"]] for r in incoming],
@@ -407,6 +407,9 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
                 shutil.copy2(path, out / path.name)
         (out / "index.html").write_text(page(site), "utf-8")  # joined from site/src when the parts are there (issue #179)
     db.close()
+    found = privacy.folder_faults(out)  # every file of the folder, the site's own too (issue #258)
+    if found:
+        raise ExportError(f"{len(found)} privacy fault(s) in the folder, which is not to be published: " + "; ".join(found[:20]))
     return {"build": manifest["build_id"], "folder": str(out), "files": writer.files, "bytes": writer.bytes, "documents": len(documents),
             "sections": len(catalogue), "feeds": feeds, "words": len(postings), "words_too_common": len(too_common), "word_files": sum(1 for v in word_files.values() if v),
             "largest_document_file": {"document": largest[0], "bytes": largest[1]}}

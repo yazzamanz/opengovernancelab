@@ -1,0 +1,56 @@
+{
+ "type": "labelled_counts",
+ "method": "subject_beside_duty_verb",
+ "counts": [
+  {
+   "method_version": 1,
+   "rests_on": {},
+   "labelled_on": "2026-12-19",
+   "sample": "3b150db0213f5afa4ea8bf9a65edb779c5e1f9836228fba13e850ef0f77507ab",
+   "labels": {
+    "builder": "15b487c868f290d9173c9c18210eecc37290ace02ab80d7481464aa8629cb7d0",
+    "qa": "033ea04afd61003139694c01b1758dfe002fb7fe7ba5bad09d053c5d085e45a7"
+   },
+   "pool": {
+    "marked": 416,
+    "unmarked_naming_a_kommune": 2011
+   },
+   "figures": {
+    "builder": {
+     "marked": {
+      "yes": 70,
+      "labelled": 80,
+      "drawn": 80
+     },
+     "marked_nynorsk": {
+      "yes": 29,
+      "labelled": 30,
+      "drawn": 30
+     },
+     "unmarked": {
+      "yes": 6,
+      "labelled": 60,
+      "drawn": 60
+     }
+    },
+    "qa": {
+     "marked": {
+      "yes": 71,
+      "labelled": 80,
+      "drawn": 80
+     },
+     "marked_nynorsk": {
+      "yes": 29,
+      "labelled": 30,
+      "drawn": 30
+     },
+     "unmarked": {
+      "yes": 5,
+      "labelled": 60,
+      "drawn": 60
+     }
+    }
+   }
+  }
+ ]
+}

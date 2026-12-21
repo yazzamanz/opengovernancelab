@@ -13,7 +13,7 @@ import sys
 from collections import Counter
 from datetime import datetime, timezone
 
-from ogl_ontology.ids.resolve_legal_ref import current_laws, resolve_legal_ref
+from ogl_ontology.ids.resolve_legal_ref import STATUSES, current_laws, resolve_legal_ref
 from public_services.sources import fdk
 
 PREFIXES = (
@@ -54,7 +54,7 @@ def main() -> int:
     best = []
     for resource, see_also in by_resource.items():
         candidates = [resolve_legal_ref(t) for t in (see_also or [resource])]
-        candidates.sort(key=lambda r: ("resolved", "not_in_current_laws", "regulation_unverified", "unparsed").index(r["status"]))
+        candidates.sort(key=lambda r: STATUSES.index(r["status"]))
         best.append(dict(candidates[0], legal_resource=resource))
 
     follows = fetch(BRREG_FOLLOWS)["results"]["bindings"]

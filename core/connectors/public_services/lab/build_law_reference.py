@@ -4,12 +4,15 @@
 
 The pack is https://api.lovdata.no/v1/publicData/get/gjeldende-lover.tar.bz2;
 its ``lastModified`` is in https://api.lovdata.no/v1/publicData/list. Only the
-law id and the ELI stated in each document header are kept, no law text.
+law id, the ELI, the title and the short title stated in each document header
+are kept, no law text. The titles let ``ogl_ontology.ids.resolve_legal_ref``
+read a citation by a law's name (issue #253).
 """
 
 from __future__ import annotations
 
 import hashlib
+import html
 import json
 import re
 import sys
@@ -19,10 +22,21 @@ from pathlib import Path
 PACK_URL = "https://api.lovdata.no/v1/publicData/get/gjeldende-lover.tar.bz2"
 DOKID = re.compile(r'<dd class="dokid">NL/lov/([^<]+)</dd>')
 ELI = re.compile(r'<dd class="eli">([^<]+)</dd>')
+TITLE = re.compile(r'<dd class="title">(.*?)</dd>', re.DOTALL)
+SHORT_TITLE = re.compile(r'<dd class="titleShort">(.*?)</dd>', re.DOTALL)
+
+
+def _text(match: re.Match[str] | None) -> str | None:
+    """The header field as plain text: tags dropped, entities read, one space between words."""
+    if not match:
+        return None
+    text = html.unescape(re.sub(r"<[^>]+>", "", match.group(1)))
+    return re.sub(r"\s+", " ", text).strip() or None
 
 
 def build(pack: Path, last_modified: str) -> dict:
     laws: dict[str, str | None] = {}
+    names: dict[str, dict[str, str | None]] = {}
     members = 0
     with tarfile.open(pack) as archive:
         for member in archive.getmembers():
@@ -33,6 +47,7 @@ def build(pack: Path, last_modified: str) -> dict:
             dokid, eli = DOKID.search(head), ELI.search(head)
             if dokid:
                 laws[dokid.group(1)] = "https://lovdata.no" + eli.group(1) if eli else None
+                names[dokid.group(1)] = {"title": _text(TITLE.search(head)), "short_title": _text(SHORT_TITLE.search(head))}
     return {
         "source": PACK_URL,
         "licence": "NLOD-2.0",
@@ -41,6 +56,7 @@ def build(pack: Path, last_modified: str) -> dict:
         "member_count": members,
         "law_count": len(laws),
         "laws": dict(sorted(laws.items())),
+        "names": dict(sorted(names.items())),
     }
 
 
