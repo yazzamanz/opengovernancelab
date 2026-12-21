@@ -38,3 +38,14 @@ Node 18+ and Playwright with Chromium (`require('playwright')`) for the browser 
 8. After the merge: a marker of the change on the live site, then 40 requests over the page, `reader.js`, data files and feed, all 200. The build id changes only when the data does.
 
 `LESSONS.md` is the log of what went wrong and the check that now catches it. Every miss becomes an entry and a check.
+
+## After a production deploy: `live_check.py`
+
+One command in place of hand-made curls (standard library only; requests only `--base`):
+
+```bash
+python3 scripts/qa/live_check.py --base https://forvaltningstvilling.netlify.app --export DIST \
+    [--expect-flag has_x ...] [--sample 60] [--seed N] [--wait-for-flag has_x --wait-minutes 80]
+```
+
+`DIST` is a local static export of the same code (it holds `data/build.json`). The script prints the live build id, every `has_*` flag and every table's row count beside the export's, and marks tables present on one side only; a count difference is reported, not failed. It then requests a seeded random sample of the export's own file paths (never guessed ones) plus the feeds that live `build.json` names, at most 4 at a time, and checks 200, a content type that fits the extension, and that JSON parses. `--expect-flag` fails if a flag is not true live; `--wait-for-flag` polls `build.json` every 30 s first, since a production deploy can take 50–80 minutes. The last line is `LIVE <build id> ok` or `LIVE <build id> FAIL <reasons>`; the exit code is 0 or 1.
