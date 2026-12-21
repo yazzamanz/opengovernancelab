@@ -203,6 +203,11 @@ def test_every_exception_is_used_by_a_table_or_a_file(database: Path, tmp_path: 
     export(database, folder, None, "https://portal.example")
     manifest = json.loads(next((database.parent.parent / "builds").glob("b*/build.json")).read_text("utf-8"))
     there = {(f"table {t['table']}", c["name"]) for t in manifest["tables"] for c in t["columns"]}
+    # A field can stand inside a json column too (regelide_service.authorities holds {"name": ...}); the build's check reads those.
+    build_folder = next((database.parent.parent / "builds").glob("b*/build.json")).parent
+    for t in manifest["tables"]:
+        text = (build_folder / t["file"]).read_text("utf-8")
+        there |= {(where, field) for (where, field) in privacy.NAMED if where == f"table {t['table']}" and f'"{field}":' in text}
     for path in folder.rglob("*"):
         if path.is_file():
             place, text = privacy.place_of(path.relative_to(folder).as_posix()), path.read_text("utf-8")

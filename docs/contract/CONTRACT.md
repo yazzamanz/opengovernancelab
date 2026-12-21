@@ -187,6 +187,8 @@ What a build and an exported file may hold about people, readers and protected t
 | `data/doc/*.json` | `comment` | a directorate's own comment to a section, from its published rundskriv |
 | `data/build.json` | `section_comments` | the caveats and the class of statement for a directorate's comments |
 | `data/explore.json` | `name` | a law, a regulation or a service type |
+| `table regelide_service` | `name` | a public body, or a class of them such as "Kommune (hver for sitt område)", that Regel-IDE's catalogue names as competent for a service |
+| `data/regelide_services.json` | `name` | a public body, or a class of them such as "Kommune (hver for sitt område)", that Regel-IDE's catalogue names as competent for a service |
 | `feed/changes.xml` | `author` | the project itself, as the feed's author |
 | `feed/changes.xml` | `name` | the project itself, as the feed's author |
 | `feed/changes-with-forms.xml` | `author` | the project itself, as the feed's author |

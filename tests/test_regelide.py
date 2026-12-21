@@ -169,3 +169,13 @@ def test_no_answer_or_page_text_names_the_person_behind_the_account(tmp_path: Pa
     assert get(api, "/v1/regelide-services")["provenance"][0]["attribution"] == "Kilde: Regel-IDE, åpen tjenestekatalog"
     page = portal_page(ROOT / "site" / "portal")
     assert "finnuro" not in page.lower()
+
+
+def test_the_build_with_regelide_passes_the_model_text_guard(tmp_path: Path):
+    """The nightly build runs modeltext.guard after every step (#256). The shared test build does not, so it is run here.
+    It fails today: regelide_service carries generated_by (rule 4) and only model_text may. The decision is with QA on PR 228."""
+    from ogl_publish.steps import modeltext
+
+    build = make_build(tmp_path)
+    modeltext.guard(build, {})
+    assert all(c["passed"] for c in build.checks if c["check"].startswith("model text:")), [c for c in build.checks if not c["passed"]]
