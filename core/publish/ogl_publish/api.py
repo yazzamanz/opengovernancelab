@@ -765,10 +765,10 @@ def section_part(number: str | None) -> tuple[str, str] | None:
 
 
 # Without its title, a part's name says its number only when it is a figure or a roman numeral of two letters or more
-# ("kap3", "kapII"). One letter may be a chapter letter ("kapA") or the first letter of the title ("kapR" for "Råd og
+# ("kap3", "kapII") or figures joined by dots or hyphens ("kap5.1", "kap3.4.3.3", "kap2-1", issue #248). One letter may be a chapter letter ("kapA") or the first letter of the title ("kapR" for "Råd og
 # utvalg"), and the name alone cannot tell which: the word alone is given. A slug made from a title ("Delegering",
 # "Vedlegg-til-punkt-11") names no part at all (QA on PR 237).
-PART_NUMBER_RE = re.compile(r"\d+[a-z]?|[IVXLCDM]{2,}")
+PART_NUMBER_RE = re.compile(r"\d+[a-z]?(?:[.-]\d+[a-z]?)*|[IVXLCDM]{2,}")
 PART_LETTER_RE = re.compile(r"[A-Z]?")
 NO_PART_NAMED = "Del av dokumentet"
 # "§" is written only before a section number: digits, a letter after them, sub-numbers and a run of sections ("7",
