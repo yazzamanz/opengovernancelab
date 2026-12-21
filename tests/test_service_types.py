@@ -70,6 +70,7 @@ def test_every_entry_is_a_proposal_until_the_owner_decides():
     lambda d, r: d["service_types"][0]["legal_basis"][0].update(ref="sosialtjenesteloven § 18"),
     lambda d, r: d["service_types"][0].update(kostra_functions=["28"]),
     lambda d, r: d["service_types"][0].update(service_area="service_area:finnes-ikke"),
+    lambda d, r: d["service_types"][0].update(drafted="21. desember 2026"),
     lambda d, r: r["decisions"].update({"service_type:ukjent": {"decision": "accepted", "by": "x", "date": "2026-12-20"}}),
     lambda d, r: r["decisions"].update({"service_type:stoenad": {"decision": "ok", "by": "x", "date": "2026-12-20"}}),
     lambda d, r: r["decisions"].update({"service_type:stoenad": {"decision": "accepted", "by": "x"}}),
@@ -80,6 +81,14 @@ def test_a_broken_draft_is_refused(change):
     change(draft, reviews)
     with pytest.raises(ValueError):
         check_draft(draft, reviews)
+
+
+def test_an_entry_added_later_keeps_its_own_drafted_date():
+    draft = copy.deepcopy(DRAFT)
+    draft["service_types"][1]["drafted"] = "2026-12-21"
+    records = service_types(GRAPH, draft, NO_REVIEWS)["records"]
+    assert [r["drafted"] for r in records] == ["2026-12-19", "2026-12-21"]
+    assert {r["review_status"] for r in records} == {"unreviewed"}
 
 
 def test_review_sheet_says_what_is_not_found():
@@ -93,6 +102,10 @@ def test_review_sheet_says_what_is_not_found():
 def test_the_committed_draft_keeps_the_rules_and_holds_no_decision_yet():
     draft, reviews = load_draft(), load_reviews()
     check_draft(draft, reviews)
-    assert len(draft["service_types"]) == 49 and reviews["decisions"] == {}
+    assert len(draft["service_types"]) == 59 and reviews["decisions"] == {}
     assert "not covered in full" in draft["coverage_note"]
     assert all(entry["rationale"][0].isupper() for entry in draft["service_types"])
+    # The entries of 21 December 2026 (issues #9 and #191) carry their date, a function each, and the laws they cite are listed as read.
+    added = [entry for entry in draft["service_types"] if entry.get("drafted") == "2026-12-21"]
+    assert len(added) == 10 and all(entry["kostra_functions"] for entry in added)
+    assert {"Veglova", "Plan- og bygningsloven", "Matrikkellova", "Kulturlova", "Friluftsloven"} <= set(draft["laws_gone_through"])
