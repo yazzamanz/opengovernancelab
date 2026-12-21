@@ -2,7 +2,8 @@
 
 The list in ``data/service_types.json`` is written by hand, by an editor who read the queue the two readers in
 ``ogl_ontology.duties`` give. Each entry has a name, who receives the service, the sections it rests on and what
-each section does, KOSTRA function codes, and a reason in words.
+each section does, KOSTRA function codes, and a reason in words. An entry added after the first draft carries its own ``drafted``
+date; the others take the file's.
 
 **Every entry is a proposal.** The owner said: the builder drafts and proposes with a rationale. The owner
 also said that the field is not theirs to judge and that the release will have a screen for the review. So an
@@ -71,6 +72,8 @@ def check_draft(draft: Mapping[str, Any], reviews: Mapping[str, Any], areas: Ite
             raise ValueError(f"{name}: KOSTRA functions are three digits each, once")
         if entry["service_area"] is not None and entry["service_area"] not in known_areas:
             raise ValueError(f"{name}: unknown service area {entry['service_area']}")
+        if "drafted" in entry and not re.match(r"^\d{4}-\d{2}-\d{2}$", str(entry["drafted"])):
+            raise ValueError(f"{name}: an entry's own drafted date is YYYY-MM-DD")
     for name, decision in reviews["decisions"].items():
         if (name not in seen or decision.get("decision") not in DECISIONS or not str(decision.get("by") or "").strip()
                 or not re.match(r"^\d{4}-\d{2}-\d{2}$", str(decision.get("date")))):
@@ -122,7 +125,7 @@ def service_types(nodes: Iterable[Mapping[str, Any]], draft: Mapping[str, Any] |
             "kostra_functions": entry["kostra_functions"], "service_area": entry["service_area"],
             "rationale": entry["rationale"], "open_point": entry["open_point"],
             "link_class": "curated", "method": "editor_reading_of_the_law", "confidence": None,
-            "proposed_by": "builder session (AI)", "drafted": draft["drafted"],
+            "proposed_by": "builder session (AI)", "drafted": entry.get("drafted", draft["drafted"]),
             "review_status": decision["decision"] if decision else "unreviewed",
             "reviewed_by": decision["by"] if decision else None,
             "review_date": decision["date"] if decision else None, "review_note": (decision or {}).get("note"),
