@@ -210,6 +210,11 @@ async function searchTitles(q, limit) {
   body.total = found.length;
   return body;
 }
+// A directorate's comments to sections (issue #243): in the document's file, by section, only when the build has them.
+function commentsOf(doc) {
+  if (!doc.section_comments) throw new Error("Dette bygget har ingen kommentarer fra rundskriv");
+  return doc.section_comments;
+}
 async function staticApi(path, params) {
   params = params || {};
   const parts = path.split("/").filter(Boolean).map(decodeURIComponent);
@@ -340,6 +345,7 @@ async function staticApi(path, params) {
       const kept = (doc.section_changes || {})[section.id] || { notes: [], rows: [] };  // each note is in the file once; put its words back on every row
       return envelope(kept.rows.map(r => ({ ...r, note: kept.notes[r.note], ...(doc.origins ? { origin: doc.origins[r.act_id] || null } : {}) })), "section_changes");
     }
+    if (parts[2] === "comments") return envelope(commentsOf(doc)[section.id] || [], "section_comments");
     if (parts[2] === "eu-acts") return envelope(((doc.section_eu_acts || {})[section.id] || []).map(a => ({ act: a[0], mentions: a[1], carries_out: a[2], names: a[3] })), "eu_acts");
     if (parts[2] === "referred-by") return staticReferences(doc, doc.referred_by.filter(r => r[4] === section.id), true, params);
     if (parts[2] === "refers-to") return staticReferences(doc, doc.refers_to.filter(r => r[1] === section.id), false, params);
@@ -360,6 +366,14 @@ async function staticApi(path, params) {
       const on = (await formLinks()).filter(l => l.to_document_id === doc.document.id);
       const [rows, page] = paged(on, params);
       return envelope(rows, "forms", { ...page, links: on.length, forms: new Set(on.map(l => l.form_id)).size });
+    }
+    if (parts[2] === "comments") {  // where the comments are, in the order of the document; their words are on each section
+      const byId = commentsOf(doc), rows = [];
+      for (const s of doc.sections) for (const c of byId[s.id] || []) {
+        rows.push({ id: c.id, issuer: c.issuer, rundskriv: c.rundskriv, section_id: c.section_id, section_number: s.number, section_title: s.title, heading: c.heading,
+                    comment_characters: c.comment_characters, last_changed: c.last_changed, page_url: c.page_url, section_url: c.section_url });
+      }
+      return envelope(rows, "section_comments", { comments: rows.length, sections: new Set(rows.map(r => r.section_id)).size });
     }
     if (parts[2] === "changed-sections") return envelope((await file("changed_sections.json")).rows.filter(r => r.document_id === doc.document.id), "document_changed_sections");
     if (parts[2] === "changes") return envelope((doc.last_change || []).map(r => doc.origins ? { ...r, origin: doc.origins[r.act_id] || null } : r), "document_changes");
