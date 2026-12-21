@@ -141,7 +141,11 @@ def test_each_kind_of_file_is_read(tmp_path: Path, file: str, text: str | None, 
 def test_the_words_of_the_law_in_the_word_index_are_not_names_of_fields(tmp_path: Path):
     (tmp_path / "data/search").mkdir(parents=True)
     (tmp_path / "data/search/w-na.json").write_text('{"navn": [1, 4], "nasjonalitet": [2]}', "utf-8")
+    index = tmp_path / "data/search/index.json"
+    index.write_text('{"files": {"ip": "w-ip.json", "sex": "w-sex.json", "tr": null}}', "utf-8")
     assert privacy.folder_faults(tmp_path) == []
+    index.write_text('{"files": {"ip": "10.0.0.1"}}', "utf-8")
+    assert "data/search/index.json: the field 'ip'" in privacy.folder_faults(tmp_path)[0]
 
 
 # --- the contract ------------------------------------------------------------------------------------------------

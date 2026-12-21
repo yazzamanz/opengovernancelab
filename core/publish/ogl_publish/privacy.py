@@ -98,6 +98,7 @@ _CAMEL = re.compile(r"(?<=[a-z0-9])(?=[A-Z])")
 _FIELD = re.compile(r"[A-Za-zÆØÅæøå][\wæøå -]*")
 _EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
 _ELEVEN = re.compile(r"(?<![0-9A-Za-z.])\d{6} ?\d{5}(?![0-9A-Za-z])")  # not a run of digits inside a checksum
+_WORD_FILE = re.compile(r"w-[a-z0-9æøå_]{1,3}\.json")
 _NUMBER = re.compile(r"-?\d+(?:[.,]\d+)?")
 _CODE = re.compile(r"[a-z0-9æøå][a-z0-9æøå_:.-]{0,59}")
 
@@ -233,9 +234,12 @@ def file_faults(path: Path, relative: str) -> Iterator[str]:
     yield from _text_faults(place, text)
     if path.suffix == ".json":
         value = json.loads(text)
-        # The word index: its names of fields are the words of the law, each with the numbers of the sections it stands in.
-        if place == "data/search/w-*.json" and all(isinstance(n, int) for found in value.values() for n in found):
+        # The word index: its names of fields are the words of the law, each with the numbers of the sections it stands in,
+        # and in the list of its files the first letters of a word ("ip", "tro"), each with the name of a file or nothing.
+        if place == "data/search/w-*.json" and all(isinstance(found, list) and all(isinstance(n, int) for n in found) for found in value.values()):
             return
+        if place == "data/search/index.json" and all(name is None or _WORD_FILE.fullmatch(name) for name in value["files"].values()):
+            value = {**value, "files": None}
         yield from value_faults(place, value, from_readers(relative))
     elif path.suffix == ".xml":
         for element in ElementTree.fromstring(text).iter():
