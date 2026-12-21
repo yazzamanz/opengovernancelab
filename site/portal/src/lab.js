@@ -74,7 +74,8 @@ async function labView(id) {
   const s = body.data, d = s.document, name = sectionNameWithTitle(s.number, s.title), law = docName(d.title, d.short_title);
   visit("Lab: " + name + " " + short(law, 20));
   const basis = incoming.data.filter(issuedUnder), inText = incoming.data.filter(basisInText), refs = incoming.data.filter(r => r.type === "HENVISER_TIL");
-  const amended = history.data.filter(r => r.role !== "commencement"), carries = acts.data.filter(a => a.carries_out).length;
+  // what the note names; an act that marks the section while the note leaves it out (issue #206) is not counted as named by the note
+  const amended = history.data.filter(r => r.role !== "commencement" && r.source !== "act_marking"), carries = acts.data.filter(a => a.carries_out).length;
   const lines = areas ? areas.data.flatMap(a => a.cost_lines.map(l => ({ ...l, area: a }))) : [];
   const roles = types ? [...new Set(types.data.flatMap(t => t.legal_basis.filter(b => b.section_id === s.id).map(b => ROLE[b.role] || b.role)))] : [];
   // One layer: the count, what it is, and what can be said of it when the section is changed or repealed. `draft` marks the project's own unreviewed content.

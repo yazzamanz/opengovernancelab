@@ -4,7 +4,7 @@
 #   bash scripts/netlify_build.sh
 #
 # What it does, in order: installs this repository, fetches Lovdata's two packs of current law (NLOD 2.0), builds the
-# law graph, reads Brønnøysund's register of reporting forms, Lovdata's packs of Norsk Lovtidend, Stortinget's law cases, SSB's figures for service areas and the services in Felles datakatalog, makes the build (hard checks; a failed check stops here and nothing is published), loads it, and writes
+# law graph, reads Brønnøysund's register of reporting forms, Lovdata's packs of Norsk Lovtidend (where each act came from, and the sections it marks as changed), Stortinget's law cases, SSB's figures for service areas and the services in Felles datakatalog, makes the build (hard checks; a failed check stops here and nothing is published), loads it, and writes
 # it out as plain files with the portal page (docs/adr/0003). Netlify then publishes dist/.
 #
 # Set OGL_PACKS_DIR to a folder that already holds the two packs to build without fetching them.
@@ -115,6 +115,14 @@ for pack in "$LTI"/lovtidend-avd1-*.tar.bz2; do lovtidend_packs+=(--pack "$pack"
 "$PYTHON" -m lovtidend origin "${lovtidend_packs[@]}" --out "$WORK/origin" > "$WORK/origin.log"
 wc -l "$WORK/origin/law_origin.jsonl"
 
+# The sections each act marks, in its own text, as ones it changes (issue #206): the same packs, read again, nothing fetched. The
+# build looks each marked section up in tonight's law, adds to a section's history an act the note under it leaves out, and reads
+# from this manifest the year from which every act marks its changes. If a check of the connector fails the script stops here.
+step "Norsk Lovtidend: the sections each act marks as changed"
+mkdir -p "$WORK/law-changes"
+"$PYTHON" -m lovtidend changes "${lovtidend_packs[@]}" --out "$WORK/law-changes" > "$WORK/law-changes.log"
+wc -l "$WORK/law-changes/law_changes.jsonl"
+
 # Users and cost of service areas (issue #18). SSB's open API gives the residents by age, the users KOSTRA counts and the
 # kommuner's accounts for the latest year (about a minute and a half). This project's own links from a section to a service
 # area are then looked up in tonight's pack of laws, and the accounts are put on the lines of cost. The links are
@@ -188,7 +196,7 @@ rm -rf "$WORK/builds" "$WORK/served" dist
   --laws "$PACKS/gjeldende-lover.tar.bz2" --forskrifter "$PACKS/gjeldende-sentrale-forskrifter.tar.bz2" \
   --forms "$FORMS/oppgaveregisteret_forms.jsonl" --form-links "$WORK/form-links/service_law_links_asserted.jsonl" \
   --duties "$WORK/duties/kommune_duty_sections.jsonl" \
-  --law-origin "$WORK/origin/law_origin.jsonl" --law-cases "$WORK/storting_law_cases.jsonl" \
+  --law-origin "$WORK/origin/law_origin.jsonl" --law-changes "$WORK/law-changes/law_changes.jsonl" --law-cases "$WORK/storting_law_cases.jsonl" \
   --service-area-links "$WORK/service-areas/group_links.jsonl" --kommune-costs "$WORK/service-areas/kommune_service_costs.jsonl" \
   --service-types "$WORK/service-types/service_types.jsonl" --catalogue-services "$FDKDIR/fdk_services.jsonl" \
   --kostra-functions "$SSBDIR/ssb_kostra_function_totals.jsonl" \
