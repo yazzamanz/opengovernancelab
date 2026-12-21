@@ -11,6 +11,8 @@ related:
 
 # Show what the graph already knows
 
+> **Read this first (added 21 Dec 2026).** This report was written on 20 Dec 2026, before several of the project's rules were settled, and is filed as a record of the research. Every figure of the project's own comes from single runs on that day, by AI sessions, with small samples and no lawyer. Where `docs/contract/CONTRACT.md`, the project's rules or the live build (`data/build.json` on the portal) say otherwise, they hold. A statement about a licence is the publisher's own unless the contract says the licence is verified. "Nobody" and "no service" mean that a search of a few hours found none. This report supersedes the counts in the report of 19 Dec on service-to-law linking. The portal has been live since 20 Dec 2026, so "a public address" is no longer missing. Two of the value cases listed here, an answer in plain words and simplification proposals written by an AI agent, are ruled out by the project's rules as they now stand.
+
 The Open Governance Lab can realize five value cases now, because the data joins already run and give measured results; what they lack is a page a user can open. They are: what refers to a law section, reporting forms with their legal basis, EU acts named in Norwegian rules, the history of a section, and residents and users per section and kommune. Seven more cases are close, meaning days to a few weeks of work on sources that are open: cost in the section view, change alerts, following a law from consultation to vote, an overview of kommune duties, marking which rules implement an EU act, a screening list for simplification, and word search. Five are further away, among them question answering for kommuner and an agent that proposes simplification. **The largest single finding is the distance between what is computed and what is visible**: nine data layers exist as programs a person runs, and the site shows six law sections on one static page ([portal design note](https://github.com/yazzamanz/opengovernancelab/blob/main/docs/design/2026-12-19-open-portal-api-forecast-simulation.md)). The best documented need is an overview of kommune duties: a government commission states that no such overview exists ([NOU 2026: 1](https://www.regjeringen.no/contentassets/edf80b0fe8604da4baf52a06d4093851/no/pdfs/nou202620260001000dddpdfs.pdf)). The evidence is thin in three places, and the report says so where it matters. No source asks for a law graph as such; sources document problems, and every step from a problem to a graph feature is an inference. Measured accuracy of legal question answering is poor. And nobody has documented how drafters or kommune staff find the rules that apply today.
 
 ## Nine layers run today, and one page shows six sections
@@ -19,7 +21,7 @@ The project is a set of batch programs. A person runs them. They write files wit
 
 The law graph holds **620,837 nodes and 668,180 edges**. It covers 749 law documents and 5,276 documents from the central regulations pack, of which 3,572 are regulations. It has 22,483 links from a regulation to the law it is issued under ([contract](https://github.com/yazzamanz/opengovernancelab/blob/main/docs/contract/CONTRACT.md)). Around it sit eight more layers: the national service catalogue (1,610 services), Brønnøysund's register of reporting forms (908 forms), population groups and users for 357 kommuner, kommune accounts, the state budget for 2014 to 2026, Storting cases and decisions, the law-making chain, and regions over time ([ontology README](https://github.com/yazzamanz/opengovernancelab/blob/main/core/ontology/README.md)).
 
-The site is one static page. It offers six law sections and 357 kommuner. For a section it shows the regulations under it, the service areas resting on it, and residents and users now and to 2050 ([site page](https://github.com/yazzamanz/opengovernancelab/blob/main/site/index.html)). The repository does not say whether the page is deployed anywhere public.
+The site is one static page. It offers six law sections and 357 kommuner. For a section it shows the regulations under it, the service areas resting on it, and residents and users now and to 2050 ([site page](https://github.com/yazzamanz/opengovernancelab/blob/main/site/index.html)). When this was written the repository did not say whether the page was deployed anywhere public; the portal has been live since 20 Dec 2026.
 
 Four conditions apply to every value case below. They are listed once here.
 
@@ -30,7 +32,7 @@ Four conditions apply to every value case below. They are listed once here.
 | No domain person has reviewed anything | Every hand-written link, service type, duty and right record is `unreviewed`. No reviewer is appointed ([issue #96](https://github.com/yazzamanz/opengovernancelab/issues/96)) | Build the review screen and name a reviewer. Until then, show such content as drafts, marked as not reviewed | Screen: days to a week. Review: weeks |
 | The law data is pinned by hand | Packs dated 16 and 18 December 2026. One day later the laws pack had 13 new and 38 changed files ([law graph agent README](https://github.com/yazzamanz/opengovernancelab/blob/main/core/agents/law_graph_agent/README.md)) | A scheduled daily pull with the same checksum checks | Days |
 
-All effort figures in this report are estimates by the researchers, taken from the gap notes (the builder session\'s working notes, not in the repository) or inferred here. None is measured.
+All effort figures in this report are estimates by the researchers, taken from the gap notes (the builder session's working notes, not in the repository) or inferred here. None is measured.
 
 ## The five proposal examples sit at five different distances
 
@@ -84,7 +86,7 @@ The proposal to Digdir names five "verdieksempler". None is finished as the prop
 
 **For whom, and the evidence.** The users are EEA coordinators and drafters in ministries, firms in regulated sectors, and kommuner. Documented: after the EEA Joint Committee meeting of 10 December 2026, 555 acts waited to be taken into the agreement ([regjeringen.no](https://www.regjeringen.no/no/aktuelt/nye-rettsakter-i-eos-avtalen-10.-desember/id3196790/)). About 40 per cent of the business rules the former Regelrådet reviewed came from the EEA, and "EØS-saker er dårligere utredet enn nasjonale saker" ([DFØ-rapport 2025:1](https://dfo.no/sites/default/files/2025-03/dfo-rapport-2025-1-tilfredsstiller-statlige-utredninger-utredningsinstruksens-krav-uu.pdf)). No open table links an EU act to the Norwegian rule that carries it out. The EU's own data on national measures covers 28 countries and not Norway, and EFTA's EEA-Lex shows an act's status in the EEA without naming the Norwegian rule ([CELLAR endpoint](https://publications.europa.eu/webapi/rdf/sparql); [EEA-Lex factsheet](https://www.efta.int/eea-lex/32016R0679)). Inferred: this is where the distance between available identifiers and available tools is widest. The evidence is thin: no source states that tracing is hard today, and no evidence of demand was collected.
 
-**What exists today.** A command lists EU acts by CELEX number, with the documents and sections that name them and a EUR-Lex address ([ontology README](https://github.com/yazzamanz/opengovernancelab/blob/main/core/ontology/README.md)). A check of the two pinned packs on 20 December 2026 found the links are in the files themselves, with the CELEX number in each link. The laws pack has **1,856 such links to 557 different EU acts in 173 files**. The regulations pack has **47,665 links to 9,418 different EU acts in 870 files** (pack check (the builder session\'s working notes, not in the repository)). A link is a mention. It does not say that the rule carries out the act.
+**What exists today.** A command lists EU acts by CELEX number, with the documents and sections that name them and a EUR-Lex address ([ontology README](https://github.com/yazzamanz/opengovernancelab/blob/main/core/ontology/README.md)). A check of the two pinned packs on 20 December 2026 found the links are in the files themselves, with the CELEX number in each link. The laws pack has **1,856 such links to 557 different EU acts in 173 files**. The regulations pack has **47,665 links to 9,418 different EU acts in 870 files** (pack check (the builder session's working notes, not in the repository)). A link is a mention. It does not say that the rule carries out the act.
 
 | Missing item | How to resolve it | Rough effort |
 |---|---|---|
@@ -96,7 +98,7 @@ The proposal to Digdir names five "verdieksempler". None is finished as the prop
 
 **Value.** For a law section: the acts that changed it, and for each act the proposition, the committee recommendation and the law decision.
 
-**For whom, and the evidence.** The users are researchers, legal staff, and policy staff in organisations who follow one field. Documented: other countries build services around this. The United Kingdom's legislation service recorded 28,887 amendments in one year and treats up-to-date text as its core measure of quality ([annual report 2024-25](https://www.gov.scot/publications/kings-printer-for-scotland-annual-report-2024-to-2025/pages/activities-and-developments/)). Inferred: the same need exists in Norway. The evidence is thin: no Norwegian source was found that documents this need.
+**For whom, and the evidence.** The users are researchers, legal staff, and policy staff in organisations who follow one field. Documented: other countries build services around this. An annual report on official legislation publishing in the United Kingdom records 28,887 amendments in one year and treats up-to-date text as its core measure of quality ([King's Printer for Scotland, annual report 2024-25](https://www.gov.scot/publications/kings-printer-for-scotland-annual-report-2024-to-2025/pages/activities-and-developments/)). Inferred: the same need exists in Norway. The evidence is thin: no Norwegian source was found that documents this need.
 
 **What exists today.** Lovdata's notes under each section give **30,888 links from 13,940 parts of laws to 3,082 amending acts**. 25,086 of these can be followed to a Storting law decision, for acts from 2001 on. From 2022, Lovdata also marks which section each act changes: 4,360 links from 326 acts to 3,176 sections ([ontology README](https://github.com/yazzamanz/opengovernancelab/blob/main/core/ontology/README.md); [law graph agent README](https://github.com/yazzamanz/opengovernancelab/blob/main/core/agents/law_graph_agent/README.md)).
 
@@ -151,7 +153,7 @@ The proposal to Digdir names five "verdieksempler". None is finished as the prop
 | Missing item | How to resolve it | Rough effort |
 |---|---|---|
 | The overlap between changed sections and sections that forms rest on | Run the join once and publish the count | Days |
-| A daily signal | The current-year file of Norsk Lovtidend is updated daily under NLOD 2.0 ([data.norge.no](https://data.norge.no/en/datasets/c0c6a87c-f597-3735-965f-650be23426a0/norsk-lovtidend-avdeling-i)). Or compare two downloads of the law pack | Law level: two to five days |
+| A daily signal | The current-year file of Norsk Lovtidend is updated daily, under NLOD 2.0 as the publisher states it (not verified by the project) ([data.norge.no](https://data.norge.no/en/datasets/c0c6a87c-f597-3735-965f-650be23426a0/norsk-lovtidend-avdeling-i)). Or compare two downloads of the law pack | Law level: two to five days |
 | Alerts per section | Walk from the changed section to regulations and forms. The project already reads Lovdata's change markings | Two to three weeks |
 | A way to deliver | A feed file on the static site first; email needs a server | Days for a feed (inferred) |
 | Early warning | Stortinget's API lists law decisions but carries no law id; the join is by title | About one week, imperfect |
@@ -167,7 +169,7 @@ The proposal to Digdir names five "verdieksempler". None is finished as the prop
 | Missing item | How to resolve it | Rough effort |
 |---|---|---|
 | 2,997 law decisions come from sessions not read | Read the remaining sessions from Stortinget's API (100 calls a minute). The join gives no case before October 2009 | Days to a week (inferred) |
-| The step from consultation to proposition exists only where a ministry linked it | Read consultation pages for more years. The date-matching method is under test and points to a wrong page about one time in six, so it stays unpublished until measured | One to two weeks for more years; the method needs a test set |
+| The step from consultation to proposition exists only where a ministry linked it | Read consultation pages for more years. The date-matching method has not been measured, so it stays unpublished until it has been | One to two weeks for more years; the method needs a test set |
 | One program that walks the whole trail, and a page | Join the existing files | One to two weeks (inferred) |
 | Reuse terms for regjeringen.no | No licence is stated. Link to the pages; do not republish text | A wording rule |
 
@@ -177,7 +179,7 @@ The proposal to Digdir names five "verdieksempler". None is finished as the prop
 
 **For whom, and the evidence.** The users are the staff of kommunedirektører, service managers and municipal lawyers, above all in small kommuner; and KS, the ministry and the commission, who want to see the sum. This is the best documented need in the notes. "Det finnes ingen samlet oversikt over alt kommunesektoren har ansvar for." A one-off count found **at least 450 tasks in law and at least 550 in regulation**. No kommune meets all legal requirements; the average is a little over 80 per cent, lower in small and remote kommuner ([NOU 2026: 1](https://www.regjeringen.no/contentassets/edf80b0fe8604da4baf52a06d4093851/no/pdfs/nou202620260001000dddpdfs.pdf)). A report for KS adds that none of the six questions drafters must answer asks which requirements a kommune already has ([Menon-rapport 143/2026](https://www.ks.no/contentassets/72f2d3a7ca674a9bb507f6951b67369a/Menon-rapport-143-2026-Godt-begrunnet-hver-for-seg.pdf)). Inferred: a list built from the law text meets this need. The sources ask for an overview; they do not ask for a graph. How kommuner look rules up today is not documented.
 
-**What exists today.** A reader has marked **416 sections in 81 laws** as placing a duty on a kommune, and 394 sections as candidates for a right. These are candidates in a queue, not links. Both readers are AI sessions; no lawyer has judged a section. Measured precision is 0.88 to 0.89. The reader finds 0.64 to 0.69 of the duty sections that name a kommune, and seven in ten marked sections are not a service ([contract](https://github.com/yazzamanz/opengovernancelab/blob/main/docs/contract/CONTRACT.md)).
+**What exists today.** A reader has marked **416 sections in 81 laws** as placing a duty on a kommune, and 394 sections as candidates for a right. These are candidates in a queue, not links. Both readers are AI sessions; no lawyer has judged a section. Precision was 0.88 to 0.89, and the reader found 0.64 to 0.69 of the duty sections that name a kommune, on the samples the contract describes with their sizes, judged by AI sessions; and seven in ten marked sections are not a service ([contract](https://github.com/yazzamanz/opengovernancelab/blob/main/docs/contract/CONTRACT.md)).
 
 | Missing item | How to resolve it | Rough effort |
 |---|---|---|
@@ -192,7 +194,7 @@ The proposal to Digdir names five "verdieksempler". None is finished as the prop
 
 **For whom, and the evidence.** As case 3. Documented: the Ministry of Justice's guide requires an EEA reference when an implementing law or regulation is announced, and says such references "hjelper bare et stykke på vei" for finding which provisions carry out which parts of an act ([Lovteknikk og lovforberedelse](https://www.regjeringen.no/contentassets/60ba043ef0cf4413ac2a5a8951c77e45/lovteknikk-og-lovforberedelse-gjennomforing-av-eos-avtalen-i-norsk-rett-oppdatert.pdf)).
 
-**What exists today.** In the laws pack, 136 of 754 files carry a header field that names the EEA annex and links each EU act. The regulations pack has no such header field; 652 of its 5,276 files have the words "EØS-avtalen vedlegg" in the text (pack check (the builder session\'s working notes, not in the repository)).
+**What exists today.** In the laws pack, 136 of 754 files carry a header field that names the EEA annex and links each EU act. The regulations pack has no such header field; 652 of its 5,276 files have the words "EØS-avtalen vedlegg" in the text (pack check (the builder session's working notes, not in the repository)).
 
 | Missing item | How to resolve it | Rough effort |
 |---|---|---|
@@ -258,9 +260,9 @@ These cases need sources the project does not read, review rounds with domain ex
 
 | Missing item | How to resolve it | Rough effort |
 |---|---|---|
-| Preparatory works linked to laws | Stortinget's API links each case to its proposition, recommendation and law decision, under NLOD; the data is already read | Days to two weeks |
+| Preparatory works linked to laws | Stortinget's API links each case to its proposition, recommendation and law decision, under NLOD as Stortinget states it (not verified by the project); the data is already read | Days to two weeks |
 | A citation parser shared across sources | No source gives cited sections as a structured field. Patterns plus a table of short titles, with an evaluation | Two to three weeks |
-| Health circulars and guidelines | Helsedirektoratet has a content API under NLOD; a key is needed ([Helsedirektoratet](https://www.helsedirektoratet.no/om-oss/apne-data-api/om-api-tjenesten)) | About one week |
+| Health circulars and guidelines | Helsedirektoratet has a content API, under NLOD as the publisher states it (not verified); a key is needed ([Helsedirektoratet](https://www.helsedirektoratet.no/om-oss/apne-data-api/om-api-tjenesten)) | About one week |
 | Ministry circulars | regjeringen.no has feeds by document type but states no API and no licence for text | Two to four weeks |
 | Supreme Court decisions | PDF only, no feed, no stated terms, and personal data. Link the citation and the cited sections only; wait for a statement on reuse | Weeks, after terms are clear |
 
@@ -274,12 +276,12 @@ These cases need sources the project does not read, review rounds with domain ex
 
 | Missing item | How to resolve it | Rough effort |
 |---|---|---|
-| Earlier wording | Norsk Lovtidend from 2001 is open under NLOD 2.0. Start from today's text and undo each amending act in reverse order | Three to six months, with some acts handled by hand |
+| Earlier wording | Norsk Lovtidend from 2001 is published under NLOD 2.0, as the publisher states it (not verified by the project). Start from today's text and undo each amending act in reverse order | Three to six months, with some acts handled by hand |
 | Laws from before 2001 | Their original text is not in the open packs | Not reachable from open data |
 
 ### 16. Question answering for kommuner, with references (verdieksempel 2, full form)
 
-**Value.** A case officer asks a question in plain words and gets an answer with references to sections.
+**Value.** A case officer asks a question in plain words and gets an answer with references to sections. The project's rules as of 21 Dec 2026 do not allow this: nothing is answered or summarised by a model.
 
 **For whom, and the evidence.** Case officers in kommuner, above all small ones. The need for competence is documented: access to the right competence is a problem throughout, and compliance is lowest where specialised staff are needed ([NOU 2026: 1](https://www.regjeringen.no/contentassets/edf80b0fe8604da4baf52a06d4093851/no/pdfs/nou202620260001000dddpdfs.pdf)). The measured accuracy of the method is poor, and this must be said plainly. A peer-reviewed study in 2025 found that leading commercial legal research tools gave false or unsupported answers in more than 17 per cent of queries ([Stanford Law](https://law.stanford.edu/publications/hallucination-free/)). A 2026 test of eight legal systems found rates from under 10 per cent to nearly 50 per cent ([arXiv 2608.14210](https://arxiv.org/abs/2608.14210), a preprint). Retrieval sets the ceiling: changing the retrieval model moved correctness by 17.5 points ([arXiv 2603.01710](https://arxiv.org/abs/2603.01710), a preprint). No published accuracy test of a deployed public service of this kind was found in the Nordic countries.
 
@@ -288,7 +290,7 @@ These cases need sources the project does not read, review rounds with domain ex
 | Missing item | How to resolve it | Rough effort |
 |---|---|---|
 | Retrieval that is measured | Case 12 first: the test set and the model comparison | Weeks |
-| Local regulations | Norsk Lovtidend Avdeling II is open under NLOD 2.0 ([data.norge.no](https://data.norge.no/en/datasets/13e488a6-8729-393c-81af-ae5c19dda813)) | Weeks (inferred) |
+| Local regulations | Norsk Lovtidend Avdeling II is published under NLOD 2.0, as the publisher states it (not verified by the project) ([data.norge.no](https://data.norge.no/en/datasets/13e488a6-8729-393c-81af-ae5c19dda813)) | Weeks (inferred) |
 | Answers that quote and link, and decline when nothing relevant is found | Build on retrieval; most of the work is evaluation | One to two months |
 | Versions in time; guidance and case law | Cases 15 and 14 | Months |
 
@@ -296,11 +298,11 @@ The defensible form is narrower than the proposal's: find and cite the provision
 
 ### 17. An agent that proposes simplifications (verdieksempel 4, full form)
 
-**Value.** Proposals for simplification, written by an AI agent and judged by experts.
+**Value.** Proposals for simplification, written by an AI agent and judged by experts. The project's rules as of 21 Dec 2026 do not allow this: nothing is proposed by a model.
 
 **For whom, and the evidence.** As case 11. No source found validates automated simplification proposals against outcomes. The project's own contract says that no suggestion is generated today and that a count is not a finding.
 
-**What exists today.** The ranking in case 11. No AI model is called anywhere in the pipeline.
+**What exists today.** The ranking in case 11. No AI model is called when the ranking is made. Elsewhere in the build the duty candidates and the service types are drafted by AI sessions, and are marked for that reason.
 
 | Missing item | How to resolve it | Rough effort |
 |---|---|---|
