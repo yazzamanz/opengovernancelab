@@ -195,6 +195,10 @@ def names_a_kommune(text: str) -> bool:
     return bool(re.search(r"kommun", text, re.IGNORECASE))
 
 
+def names_a_kommune_or_its_body(text: str) -> bool:
+    return names_a_kommune(text) or bool(_BODY_LEVEL_RE.search(text))
+
+
 def section_texts(nodes: Iterable[Mapping[str, Any]]) -> dict[str, Any]:
     """The laws that are read, their sections, and each section's paragraphs in order."""
     laws: dict[str, Mapping[str, Any]] = {}

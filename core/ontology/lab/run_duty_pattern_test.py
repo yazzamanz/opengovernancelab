@@ -4,8 +4,13 @@
     python core/ontology/lab/run_duty_pattern_test.py count GRAPH.json --out DIR
 
 ``draw`` writes ``duty_pattern_sample.jsonl`` (the text of each drawn section, for the readers) into ``DIR`` and
-prints the ids, which are kept in ``duty_pattern_test/sample.json`` beside this script. ``count`` checks that the
-draw still gives the ids in that file, reads the labels beside it, and writes ``duty_pattern_test.json``.
+prints the ids, which are kept in ``duty_pattern_test/sample.json`` (version 1 of the reader) and ``sample_2.json``
+(version 2, issue #254) beside this script. ``count`` checks that both draws still give the ids in those files, reads
+the labels beside them, and writes ``duty_pattern_test.json``.
+
+Version 2 marks every section version 1 marked and some more. So the labels of version 1's marked sample still hold
+for that part, the sections only version 2 marks are all judged and not drawn, and a new sample is drawn from the
+sections version 2 does not mark.
 
 The draw and the questions are described in ``duty_pattern_test/README.md``. Nothing here makes a link.
 """
@@ -19,11 +24,13 @@ import math
 import sys
 from pathlib import Path
 
-from ogl_ontology.duties import METHOD, METHOD_VERSION, candidates, names_a_kommune, text_of, variety
+from ogl_ontology.duties import METHOD, METHOD_VERSION, candidates, names_a_kommune, names_a_kommune_or_its_body, text_of, variety
 
 HERE = Path(__file__).with_name("duty_pattern_test")
 SALT = "duty-test-1|"
+SALT_2 = "duty-test-2|"
 SIZES = {"marked": 80, "marked_nynorsk": 30, "unmarked": 60}
+SIZE_2 = 60
 KINDS = ("service", "authority", "organisation", "other")
 LIMITS = (
     "Both readers are AI sessions. No lawyer has judged a section.",
@@ -37,6 +44,15 @@ LIMITS = (
 )
 
 
+LIMITS_2 = (
+    "The reader's author read the 94 rows of the failure battery that have a body beside a verb of duty, and changed the reader until it left out the false ones. "
+    "So the share of the newly marked sections that is right is not a test on sections the author had not seen.",
+    "The sample of 60 unmarked sections was drawn after the reader was committed.",
+    "The labels of version 1's marked sample were given under a narrower definition. Those labelled 'no' were read again under the wider one; none changes.",
+    "The unmarked sections are those that have the letters 'kommun' or name a body the reader knows. A duty on the kommune in any other section is not counted as missed.",
+)
+
+
 def interval(hits: int, of: int) -> list[float] | None:
     """Wilson's 95 per cent interval for a share: the range the true share plausibly lies in, given so few cases."""
     if not of:
@@ -46,19 +62,36 @@ def interval(hits: int, of: int) -> list[float] | None:
     return [round(max(0.0, (centre - half) / (1 + z * z / of)), 3), round(min(1.0, (centre + half) / (1 + z * z / of)), 3)]
 
 
-def order(section_id: str) -> str:
-    return hashlib.sha256((SALT + section_id).encode()).hexdigest()
+def order(section_id: str, salt: str = SALT) -> str:
+    return hashlib.sha256((salt + section_id).encode()).hexdigest()
+
+
+def marked_by_version_1(found: dict) -> set[str]:
+    """Version 1 read one form, a kommune beside a verb of duty; version 2 still reads it first."""
+    return {r["section"] for r in found["records"] if any(s["form"] == "kommune" for s in r["statements"])}
 
 
 def draw(found: dict) -> dict[str, list[str]]:
-    marked = sorted((r["section"] for r in found["records"]), key=order)
+    """The draw for version 1, as it was made on 19 December 2026."""
+    version_1 = marked_by_version_1(found)
+    marked = sorted(version_1, key=order)
     first = marked[: SIZES["marked"]]
-    nynorsk = {r["section"] for r in found["records"] if r["variety_from_words"] == "nn"}
+    nynorsk = {r["section"] for r in found["records"] if r["section"] in version_1 and r["variety_from_words"] == "nn"}
     second = [s for s in marked[SIZES["marked"]:] if s in nynorsk][: SIZES["marked_nynorsk"]]
     is_marked = set(marked)
     unmarked = sorted((s for s, entry in found["texts"]["sections"].items() if s not in is_marked and names_a_kommune(text_of(entry))), key=order)
     return {"marked": first, "marked_nynorsk": second, "unmarked": unmarked[: SIZES["unmarked"]],
             "_pool": {"marked": len(marked), "unmarked_naming_a_kommune": len(unmarked)}}
+
+
+def draw_2(found: dict) -> dict:
+    """The sections only version 2 marks, all of them, and a draw from those it does not mark."""
+    marked = {r["section"] for r in found["records"]}
+    unmarked = sorted((s for s, entry in found["texts"]["sections"].items() if s not in marked and names_a_kommune_or_its_body(text_of(entry))),
+                      key=lambda s: order(s, SALT_2))
+    newly = marked - marked_by_version_1(found)
+    return {"newly_marked": sorted(newly), "unmarked_2": unmarked[:SIZE_2],
+            "_pool": {"marked": len(marked), "newly_marked": len(newly), "unmarked_naming_a_kommune_or_its_body": len(unmarked)}}
 
 
 def share(hits: int, of: int) -> dict:
@@ -116,7 +149,7 @@ def count_reader(sample: dict, found: dict, labels: dict, guide: dict | None) ->
             "only_among_sections_that_name_a_kommune": True,
         }
     if guide:
-        is_marked = {r["section"] for r in found["records"]}
+        is_marked = marked_by_version_1(found)
         cited = [c["section"] for c in guide["citations"] if c.get("section")]
         cited = sorted(set(cited))
         with_duty = [s for s in cited if labels.get(s, {}).get("duty") == "yes"]
@@ -136,6 +169,31 @@ def count_reader(sample: dict, found: dict, labels: dict, guide: dict | None) ->
     return out
 
 
+def count_version_2(sample: dict, sample_2: dict, labels: dict, labels_2: dict, found: dict, guide: dict | None) -> dict:
+    """What version 2 marks and misses, under one reader's labels. The two marked parts are added by their size."""
+    newly, unmarked = judged(sample_2["newly_marked"], labels_2), judged(sample_2["unmarked_2"], labels_2)
+    old = judged(sample["marked"], labels)["duty_on_a_kommune"]
+    pool, new = sample_2["_pool"], newly["duty_on_a_kommune"]
+    out = {"marked_by_version_1_drawn": old, "newly_marked": newly, "unmarked": unmarked}
+    if guide:
+        marked = {r["section"] for r in found["records"]}
+        with_duty = sorted({c["section"] for c in guide["citations"] if labels.get(c.get("section"), {}).get("duty") == "yes"})
+        out["kostra_guide_sections_with_a_duty_marked"] = share(sum(s in marked for s in with_duty), len(with_duty))
+    if newly["not_labelled"] or unmarked["not_labelled"] or not old["of"]:
+        return out
+    in_old = pool["marked"] - pool["newly_marked"]
+    right = [old["share"] * in_old + new["hits"], *(edge * in_old + new["hits"] for edge in old["range"])]
+    missed = [x * pool["unmarked_naming_a_kommune_or_its_body"] for x in (unmarked["duty_on_a_kommune"]["share"], *unmarked["duty_on_a_kommune"]["range"])]
+    out["over_all_sections"] = {
+        "marked": pool["marked"], "marked_with_a_duty": round(right[0]), "share_of_marked_with_a_duty": round(right[0] / pool["marked"], 3),
+        "share_range": [round(right[1] / pool["marked"], 3), round(right[2] / pool["marked"], 3)],
+        "unmarked_with_a_duty": round(missed[0]), "unmarked_range": [round(missed[1]), round(missed[2])],
+        "share_of_duty_sections_the_reader_marks": round(right[0] / (right[0] + missed[0]), 3),
+        "share_of_duty_sections_range": [round(right[0] / (right[0] + missed[2]), 3), round(right[0] / (right[0] + missed[1]), 3)],
+    }
+    return out
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("command", choices=("draw", "count"))
@@ -143,13 +201,13 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args(argv)
     found = candidates(json.loads(args.graph.read_text("utf-8"))["nodes"])
-    drawn = draw(found)
+    drawn, drawn_2 = draw(found), draw_2(found)
     guide_path = HERE / "kostra_guide_citations.json"
     guide = json.loads(guide_path.read_text("utf-8")) if guide_path.exists() else None
     args.out.mkdir(parents=True, exist_ok=True)
     texts = found["texts"]["sections"]
     if args.command == "draw":
-        groups = dict(drawn, kostra_guide=sorted({c["section"] for c in (guide or {"citations": []})["citations"] if c.get("section")}))
+        groups = dict(drawn, **{k: v for k, v in drawn_2.items() if k != "_pool"}, kostra_guide=sorted({c["section"] for c in (guide or {"citations": []})["citations"] if c.get("section")}))
         with (args.out / "duty_pattern_sample.jsonl").open("w", encoding="utf-8") as handle:
             for group, sections in groups.items():
                 if group.startswith("_"):
@@ -161,16 +219,27 @@ def main(argv: list[str] | None = None) -> int:
                     handle.write(json.dumps({"group": group, "section": section, "law": entry["law"].get("short_title") or entry["law"].get("title"),
                                              "number": entry["section"].get("number"), "title": entry["section"].get("title"),
                                              "text": text_of(entry)}, ensure_ascii=False) + "\n")
-        print(json.dumps(drawn, ensure_ascii=False, indent=1))
+        print(json.dumps({"sample": drawn, "sample_2": drawn_2}, ensure_ascii=False, indent=1))
         return 0
     sample = json.loads((HERE / "sample.json").read_text("utf-8"))
     if any(sample[group] != drawn[group] for group in SIZES) or sample["_pool"] != drawn["_pool"]:
         print("The draw on this graph does not give the sections in sample.json. The graph or the reader has changed.", file=sys.stderr)
         return 1
+    sample_2 = json.loads((HERE / "sample_2.json").read_text("utf-8"))
+    if sample_2 != drawn_2:
+        print("The draw on this graph does not give the sections in sample_2.json. The graph or the reader has changed.", file=sys.stderr)
+        return 1
     readers = {name: json.loads(path.read_text("utf-8")) for name, path in (("builder", HERE / "labels_builder.json"), ("qa", HERE / "labels.json")) if path.exists()}
+    readers_2 = {name: json.loads(path.read_text("utf-8")) for name, path in (("builder", HERE / "labels_2_builder.json"), ("qa", HERE / "labels_2.json")) if path.exists()}
     everything = sample["marked"] + sample["marked_nynorsk"] + sample["unmarked"]
     result = {
         "type": "duty_pattern_test", "method": METHOD, "method_version": METHOD_VERSION,
+        "version_2": {
+            "pool": sample_2["_pool"], "by_reader": {name: count_version_2(sample, sample_2, readers[name], found_labels, found, guide) for name, found_labels in readers_2.items()},
+            "agreement": agreement(sample_2["newly_marked"] + sample_2["unmarked_2"], readers_2["builder"], readers_2["qa"]) if len(readers_2) == 2 else None,
+            "limits": list(LIMITS_2) + ([] if len(readers_2) == 2 else ["Only one reader has labelled the sections of version 2, and that reader wrote the method."]),
+        },
+        "what_follows": "The figures below are for version 1 and are kept as they were counted.",
         "reader_sha256": hashlib.sha256(Path(sys.modules["ogl_ontology.duties"].__file__).read_bytes()).hexdigest(),
         "sample_sha256": hashlib.sha256((HERE / "sample.json").read_bytes()).hexdigest(),
         "pool": sample["_pool"], "sizes": SIZES,
