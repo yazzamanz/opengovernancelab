@@ -122,3 +122,8 @@ To compare main's code with a PR's in one venv, inserting the worktree into `sys
 
 - **What happened.** A count claimed its order of work (rules, draw, answers, then the graph) could be read from git. All six commits fell within 15 minutes, written after the work.
 - **The check now.** When a PR claims an order of work, compare its commit times and contents. If they cannot show the order, the text must say it is the author's own account (rule 5).
+
+## 2026-12-21 — a production deploy can wait for hours behind previews, and "[skip netlify]" merges never catch up (PR 284)
+
+- **What happened.** PR 284 was merged with a deploy at 20:43 UTC. By midnight, 14 more PRs were merged with "[skip netlify]". The live site stayed on the 19:11 build. Netlify's team build queue held the production build behind deploy previews of about 17 open PRs ("Waiting for other deploys from your team to complete"), and the queue was later cleared by hand. While a deploy is not live, every later merge with DEPLOY=0 stays off the live site too.
+- **The check now.** After a deploying merge, poll `data/build.json` and a field the merge adds (for 284: an 11th column in `documents.json`). If it is not live within 30 minutes, ask the owner to look at Netlify's Deploys page, and do not take a "[skip netlify]" merge as shipped. Only a later deploying merge brings the backlog live. A merge loop must check that GitHub's pytest is *completed* and *success*, not just that it is not failing (310's merge was refused at HTTP 405 while pytest was still running).
