@@ -1,14 +1,43 @@
 "use strict";
 const view = document.getElementById("view");
-const TYPE = { HENVISER_TIL: "viser til", HJEMLER: "har hjemmel i", ENDRER: "endrer", OPPHEVER: "opphever" };
-const TYPE_IN = { HENVISER_TIL: "henvisninger", HJEMLER: "hjemler (fra forskriftens hode, eller fra ordene «hjemmel i» i teksten)", ENDRER: "endringer", OPPHEVER: "opphevelser" };
-// A HJEMLER edge is of two kinds (issue #174). A regulation's header names the provisions it is issued under ("metadata basedOn"):
-// that is "gitt med hjemmel her". The words "hjemmel i" in running text are read as a basis too, and are often a mention of
+const TYPE = { HENVISER_TIL: "viser til", HJEMLER: "har hjemmel i", HJEMMEL_IN_TEXT: "nevner som hjemmel i teksten", ENDRER: "endrer", OPPHEVER: "opphever" };
+const TYPE_IN = { HENVISER_TIL: "henvisninger", HJEMLER: "hjemler (fra forskriftens hode)", HJEMMEL_IN_TEXT: "steder der ordene «hjemmel i» står i teksten", ENDRER: "endringer", OPPHEVER: "opphevelser" };
+// A legal basis is of two types (issue #174). A regulation's header names the provisions it is issued under (HJEMLER):
+// that is "gitt med hjemmel her". The words "hjemmel i" in running text (HJEMMEL_IN_TEXT) are mostly a mention of
 // another provision, not the provision's own basis; those are shown under their own name and never counted as issued under.
-const HEADER_BASIS = "metadata basedOn";
-const issuedUnder = r => r.type === "HJEMLER" && r.evidence === HEADER_BASIS;
-const basisInText = r => r.type === "HJEMLER" && r.evidence !== HEADER_BASIS;
+const issuedUnder = r => r.type === "HJEMLER";
+const basisInText = r => r.type === "HJEMMEL_IN_TEXT";
 const KIND = { law: "Lov", forskrift: "Forskrift" };
+
+// ---- day and night (issue #316) ---------------------------------------------------------------------------
+// The page follows the system's setting until the reader chooses. The choice is data-theme on the root element, which the
+// colour tokens in styles.css read, and it is kept in the reader's own browser where the browser allows it; a kept choice
+// is set as the first thing the page's script does. Utforsk follows through color-scheme.
+const theme = {
+  dark: () => document.documentElement.dataset.theme ? document.documentElement.dataset.theme === "dark" : !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches),
+  // The button says what a press gives: "Natt" by day, "Dag" by night. aria-pressed says whether night is on.
+  paint(button) {
+    const dark = theme.dark(), [sign, word] = button.children;
+    button.setAttribute("aria-pressed", String(dark));
+    button.setAttribute("aria-label", dark ? "Bytt til dagvisning" : "Bytt til nattvisning");
+    sign.textContent = dark ? "☀" : "☾"; word.textContent = dark ? "Dag" : "Natt";
+  },
+  choose(button) {
+    const next = theme.dark() ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem("lovgraf.tema", next); } catch (error) { /* kept for this visit only */ }
+    theme.paint(button);
+  },
+};
+{
+  try { const kept = localStorage.getItem("lovgraf.tema"); if (kept === "dark" || kept === "light") document.documentElement.dataset.theme = kept; } catch (error) { /* no kept choice */ }
+  const button = document.getElementById("tema");
+  if (button && button.children && button.children.length === 2) {
+    theme.paint(button);
+    button.addEventListener("click", () => theme.choose(button));
+    if (window.matchMedia) window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => theme.paint(button));
+  }
+}
 
 function el(tag, attrs, ...children) {
   const node = document.createElement(tag);
@@ -124,6 +153,47 @@ function more(body, load) {
   const button = el("button", { type: "button" }, "Vis flere");
   button.addEventListener("click", async () => { button.disabled = true; await load(body.page.next_after, button); });
   return button;
+}
+// ---- the shared table (issue #302) -------------------------------------------------------------------------
+// One table for lists of rows a reader sorts and narrows: a caption, a header cell per column that sorts on a press, a text
+// field that narrows on what the columns say, and 50 rows at a time. A column is { head, value, number, cell }: value(row)
+// is what is sorted and searched, cell(row) what is shown when that is more than the value. Sorting is the reader's own
+// choice of order; nothing here scores or ranks. On a narrow screen each row is set as a small block, with the column's
+// head before each value (data-head), and the order is chosen in the head row as before. options: { id, label, hint, text, keep(row), extra, empty, sort, down, of }.
+const TABLE_ROWS = 50;
+function dataTable(caption, columns, rows, options) {
+  const o = options || {}, id = o.id || "tabell";
+  let sort = o.sort === undefined ? null : o.sort, down = !!o.down, page = 0, text = o.text || "";
+  const body = el("tbody"), count = el("p", { class: "soft count", role: "status" }), pager = el("p", { class: "pager" });
+  const field = el("input", { type: "search", id: id + "-filter", value: text, placeholder: o.hint || null, autocomplete: "off" });
+  const heads = columns.map((c, i) => el("th", { scope: "col", class: c.number ? "num" : null },
+    el("button", { type: "button", onclick: () => { if (sort === i) down = !down; else { sort = i; down = !!c.number; } page = 0; draw(); } }, c.head)));
+  const said = v => v === null || v === undefined || v === "" ? "–" : v;
+  function draw() {
+    const needle = text.trim().toLowerCase();
+    let seen = o.keep ? rows.filter(o.keep) : rows;
+    if (needle) seen = seen.filter(r => columns.some(c => String(c.value(r) === null || c.value(r) === undefined ? "" : c.value(r)).toLowerCase().includes(needle)));
+    if (sort !== null) {
+      const c = columns[sort];
+      seen = [...seen].sort((a, b) => { const x = c.value(a), y = c.value(b);   // a row without the value comes last, whichever way the column is ordered
+        if (x === null || x === undefined || x === "") return 1; if (y === null || y === undefined || y === "") return -1;
+        return (down ? -1 : 1) * (c.number ? x - y : String(x).localeCompare(String(y), "nb")); });
+    }
+    heads.forEach((h, i) => h.setAttribute("aria-sort", sort === i ? (down ? "descending" : "ascending") : "none"));
+    const pages = Math.max(1, Math.ceil(seen.length / TABLE_ROWS)); if (page >= pages) page = 0;
+    body.replaceChildren(...seen.slice(page * TABLE_ROWS, (page + 1) * TABLE_ROWS).map(r => el("tr", {}, columns.map((c, i) =>
+      el(i ? "td" : "th", { scope: i ? null : "row", class: c.number ? "num" : null, "data-head": i ? c.head : null }, c.cell ? c.cell(r) : c.number ? said(c.value(r) === null || c.value(r) === undefined ? null : number(c.value(r))) : said(c.value(r)))))));
+    if (!seen.length) body.append(el("tr", {}, el("td", { colspan: columns.length }, o.empty || "Ingen rader passer.")));
+    count.replaceChildren(number(seen.length) + " av " + number(o.of === undefined ? rows.length : o.of) + " rader");   // "of" is the whole list when the rows given are already a part of it
+    pager.replaceChildren(...(pages > 1 ? [el("button", { type: "button", disabled: page === 0 ? "" : null, onclick: () => { page--; draw(); } }, "Forrige"),
+      " Side " + (page + 1) + " av " + pages + " ", el("button", { type: "button", disabled: page >= pages - 1 ? "" : null, onclick: () => { page++; draw(); } }, "Neste")] : []));
+  }
+  field.addEventListener("input", () => { text = field.value; page = 0; draw(); });
+  const node = el("div", { class: "datatable" }, el("div", { class: "tablebar" }, el("label", { for: id + "-filter" }, o.label || "Avgrens", field), o.extra || null, count),
+    el("div", { class: "figures-wrap" }, el("table", { class: "rows" }, el("caption", {}, caption), el("thead", {}, el("tr", {}, heads)), body)), pager);
+  node.redraw = () => { page = 0; draw(); };
+  draw();
+  return node;
 }
 function show(...nodes) { view.replaceChildren(...nodes.flat(4).filter(n => n !== null && n !== undefined && n !== false)); }
 function fail(error) { show(el("p", { class: "error", role: "alert" }, "Det gikk ikke: " + error.message)); foot(null); }

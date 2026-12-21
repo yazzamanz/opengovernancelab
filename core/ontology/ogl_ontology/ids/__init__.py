@@ -18,7 +18,7 @@ from .legal import (
     normalise_lov_id,
     section_number,
 )
-from .resolve_legal_ref import resolve_legal_ref
+from .resolve_legal_ref import resolve_legal_ref, resolve_legal_refs
 
 __all__ = [
     "InvalidId",
@@ -34,6 +34,7 @@ __all__ = [
     "normalise_lov_id",
     "region_id",
     "resolve_legal_ref",
+    "resolve_legal_refs",
     "section_number",
     "service_id",
 ]

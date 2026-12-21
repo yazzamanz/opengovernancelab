@@ -60,9 +60,9 @@ async function serviceTypeView(id) {
   const read = await Promise.all(t.legal_basis.filter(b => b.in_build).map(async b => {
     const [section, incoming, comments] = await Promise.all([api("/sections/" + enc(b.section_id)).catch(() => null), all("/sections/" + enc(b.section_id) + "/referred-by").catch(() => null),
       api("/sections/" + enc(b.section_id) + "/comments").catch(() => null)]);   // null when the build has no comments from rundskriv
-    // A regulation's header names its legal basis ("metadata basedOn"). The words "hjemmel i" in running text are read as a
-    // basis too, and can be a mention of the section and not the regulation's own basis; those are shown apart.
-    const under = incoming ? incoming.data.filter(r => r.type === "HJEMLER") : [];
+    // A regulation's header names its legal basis (HJEMLER). The words "hjemmel i" in running text (HJEMMEL_IN_TEXT)
+    // can be a mention of the section and not the regulation's own basis; those are shown apart.
+    const under = incoming ? incoming.data : [];
     const documents = [...new Map(under.filter(issuedUnder).map(r => [r.from_document_id, r])).values()];
     const mentions = under.filter(basisInText);
     return { basis: b, section: section && section.data, documents, mentions, comments, refers: incoming ? incoming.data.filter(r => r.type === "HENVISER_TIL").length : 0 };

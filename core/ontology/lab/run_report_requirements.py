@@ -35,8 +35,9 @@ LIMITS = (
     "opplæringslova (the new opplæringslova of 2023 has its own). They show where the law has moved on, not a fault in the graph.",
     "The duty reader reads laws only. A cited section of a regulation can be found in the graph but never marked, so the "
     "share marked is counted over sections of laws.",
-    "A section the duty reader does not mark may still hold a duty: the reader looks for a kommune beside a verb of duty, "
-    "and many sections put the duty on a body or on 'kommunen' in an earlier sentence.",
+    "A section the duty reader does not mark may still hold a duty: a passive that names nobody ('skal saken forelegges') is not read.",
+    "Menon 2026's candidates are proposals to change the law, not a list of duties. Of the 9 sections of law they cite, plan- og bygningsloven "
+    "§§ 11-9, 11-10, 11-11 and 12-7 give a power ('kan') and forvaltningsloven § 28 says who hears an appeal. A duty reader should not mark those.",
     "Forty indicators are not a random sample of kommune duties. They are those Menon could measure.",
 )
 

@@ -33,7 +33,7 @@ from .store import manifest_of, open_readonly
 
 MAX_LIMIT = 200
 DEFAULT_LIMIT = 50
-REFERENCE_TYPES = ("HENVISER_TIL", "HJEMLER", "ENDRER", "OPPHEVER")
+REFERENCE_TYPES = ("HENVISER_TIL", "HJEMLER", "HJEMMEL_IN_TEXT", "ENDRER", "OPPHEVER")
 NOT_LEGAL_ADVICE = "This is data read from open sources by a program. It is not legal advice, and it is not a statement of what the law is."
 CURRENT_LAW_ONLY = ("Only Lovdata's packs of current laws and central regulations are covered, as they were on the date in build.law_data_as_of. "
                     "The packs also hold laws that are passed and not yet in force; a document's in_force_state says which (issue #255). "
@@ -54,7 +54,8 @@ CITE_READS = ("A citation is read as a document's name, the sign § and a sectio
               "brackets at its end, that name in brackets, its short title or the abbreviation after the dash in it, or its id with LOV- or FOR- before the date and "
               "number. A name read from the title or a bracket is used only when no document has it as its short title or id. Capital letters, a full stop at the end and a genitive s are not told apart; nothing else is guessed, and a name that is "
               "no document's in the build gives no answer. After §§ the citation may list numbers with commas and \"og\" and give a range with \"til\" "
-              "or a dash; a range is every section from one end to the other in the document's order. After a single § only the first number is read. "
+              "or a dash; a range is every section from one end to the other in the document's order. After a single § a further number is read only when it has its own §. "
+              "Words the reading stops at, such as a chapter or a second law, are given in unread. "
               "A section that stands for a run of sections is not found by one number in the run.")
 
 
@@ -268,7 +269,7 @@ def cite(request: Request) -> Answer:
     query = request.get("q") or ""
     read = read_citation(query)
     if read is None:
-        return Answer({"name": None, "number": None, "numbers": [], "range": [], "documents": [], "sections": []}, ("document", "section"),
+        return Answer({"name": None, "number": None, "numbers": [], "range": [], "unread": [], "documents": [], "sections": []}, ("document", "section"),
                       caveats=(CITE_READS, CURRENT_LAW_ONLY))
     name, numbers = read["name"], read["numbers"]
     documents = [(d, citation_names(d["kind"], d["lov_id"], d["title"], d["short_title"]))
@@ -286,7 +287,7 @@ def cite(request: Request) -> Answer:
         sections += [{**r, "document_title": document["title"], "document_short_title": document["short_title"],
                       "document_in_force_state": document["in_force_state"], "document_in_force_next": document["in_force_next"]}
                      for r in rows if r["id"] in ids]
-    data = {"name": name, "number": numbers[0], "numbers": numbers, "range": read["range"],
+    data = {"name": name, "number": numbers[0], "numbers": numbers, "range": read["range"], "unread": read["unread"],
             "documents": [{k: d[k] for k in ("id", "kind", "title", "short_title", "in_force_state", "in_force_next")} for d in matched], "sections": sections}
     return Answer(data, ("document", "section"), caveats=(*((SHARED_NUMBER,) if shared else ()), CITE_READS, CURRENT_LAW_ONLY))
 
@@ -1034,7 +1035,7 @@ def explore_graph(db: sqlite3.Connection) -> dict[str, Any]:
         edge(key, row["document_id"], "DEL_AV")
     # Regulations whose header names one of these sections as the basis they are issued under.
     marks = ",".join("?" * len(basis))
-    for r in db.execute('SELECT DISTINCT from_document_id, to_id FROM "reference" WHERE type = \'HJEMLER\' AND evidence = \'metadata basedOn\' '
+    for r in db.execute('SELECT DISTINCT from_document_id, to_id FROM "reference" WHERE type = \'HJEMLER\' '
                         f"AND to_kind = 'section' AND to_id IN ({marks}) ORDER BY from_document_id, to_id", basis):
         if document(r[0]):
             edge(r[0], r[1], "HJEMLER")
@@ -1055,7 +1056,7 @@ def explore_graph(db: sqlite3.Connection) -> dict[str, Any]:
             continue
         news.append({"doc": r["document_id"], "act": r["act_id"], "in_force": r["in_force"], "sections": r["sections_naming_the_act"]})
         if doc["t"] == "forskrift":
-            for t in db.execute('SELECT DISTINCT to_document_id FROM "reference" WHERE type = \'HJEMLER\' AND evidence = \'metadata basedOn\' '
+            for t in db.execute('SELECT DISTINCT to_document_id FROM "reference" WHERE type = \'HJEMLER\' '
                                 'AND from_document_id = ? AND to_document_id IS NOT NULL ORDER BY to_document_id', (r["document_id"],)):
                 if document(t[0]):
                     edge(r["document_id"], t[0], "HJEMLER")
@@ -1226,6 +1227,13 @@ def document_forms(request: Request) -> Answer:
     return Answer(rows, ("form_link", "form"), statements=FORMS_STATEMENTS, caveats=(FORMS_ARE, FORMS_LICENCE), page=page)
 
 
+def form_links(request: Request) -> Answer:
+    """Every legal basis a form states, in or out of the packs (issue #302): what a reader filters the forms on."""
+    _has_forms(request)
+    rows, page = request.page(f"{FORM_LINK_ROW} WHERE 1 = 1", [], alias="l")
+    return Answer(rows, ("form_link", "form"), statements=FORMS_STATEMENTS, caveats=(FORMS_ARE, FORMS_NOT_IN_PACK, FORMS_LICENCE), page=page)
+
+
 def forms_not_in_packs(request: Request) -> Answer:
     """Stated legal bases whose document is not in Lovdata's packs (value case 2, the second list)."""
     _has_forms(request)
@@ -1249,16 +1257,18 @@ COUNTED = {"link_class": "asserted", "review_status": None,
 SCREENING_BY = ("regulations_under", "referring_documents", "references_from_others", "acts_in_notes", "forms", "duty_candidates")
 
 
-DUTIES_ARE = ("A candidate is a section of a law where a program found a kommune or fylkeskommune as the subject right beside a verb of duty "
-              "(\"Kommunen skal …\"). The program reads the words and nothing else. It does not know what a possible duty is about, or whether the "
+DUTIES_ARE = ("A candidate is a section of a law where a program found words that may put a duty on a kommune or fylkeskommune (\"Kommunen skal …\"), "
+              "on a body or service of one (\"Kommunestyret skal …\", \"Barnevernstjenesten skal …\"), or in a passive that names it. "
+              "The program reads the words and nothing else. It does not know what a possible duty is about, or whether the "
               "sentence is an exception or a condition. No row is reviewed, and no lawyer has judged a section: this is a draft for a person "
               "to go through, not an overview of the duties of the kommuner.")
-DUTIES_MEASURED = ("Measured once, on 19 December 2026, on a drawn sample read by two AI sessions: of 80 marked sections, 70 and 71 put a duty on a kommune (between "
-                   "about 8 and 9 in 10; the range of the estimate is 78 to 94 per cent). Of 60 drawn sections that name a kommune and are not "
-                   "marked, 5 and 6 put a duty on one all the same, so the list lacks sections: a law may say \"the owner of the school\" or "
-                   "\"the child welfare service\", and the program does not know that this is a kommune. A section that only gives a person "
-                   "a right is not found. Regulations are not read.")
-SUGGESTED = {"link_class": "suggested", "review_status": "unreviewed", "method": "subject_beside_duty_verb, version 1",
+DUTIES_MEASURED = ("Measured on 21 December 2026, for version 2 of the program, by two AI sessions that read apart, one of them the session that wrote it: about 9 in 10 marked "
+                   "sections put a duty on a kommune (the range of the estimate is 83 to 95 per cent). That rests on 80 sections drawn from the 416 the first version "
+                   "also marks, and on all the 98 that only the second version marks, where 96 and 97 do. The writer had seen most of those 98 before, so that part is "
+                   "not a test on unseen sections. Of 60 drawn sections that name a kommune or a body of one and are not marked, 5 and 7 put a duty on one all the "
+                   "same, so the list lacks sections: a law may say \"a plan shall be made\" and not by whom, and the program does not know every body of a kommune, "
+                   "such as the election board. A section that only gives a person a right is not found. Regulations are not read.")
+SUGGESTED = {"link_class": "suggested", "review_status": "unreviewed", "method": "subject_beside_duty_verb, version 2",
              "meaning": "found by this project's program from the words of the law; a candidate for a person to judge, never a statement of what the law requires"}
 DUTY_ROW = ('SELECT c.*, s.number AS section_number, s.title AS section_title, s.ordinal, d.title AS document_title, d.short_title AS document_short_title '
             'FROM "duty_candidate" AS c JOIN "section" AS s ON s.id = c.section_id JOIN "document" AS d ON d.id = c.document_id')
@@ -1461,14 +1471,17 @@ NORWEGIAN: dict[str, str] = {
                   "den ene er en merking QA selv var usikker på. Fire skrivemåter som den versjonen leste som «nevner», er rettet etterpå (oppføringer "
                   "skrevet uten mellomrom, oppføringsnummer med punktum, rettsakter listet i parentes etter en beskrivelse, og «samt tilhørende»); "
                   "den endringen er ikke målt."),
-    DUTIES_ARE: ("En kandidat er en paragraf i en lov der et program har funnet en kommune eller fylkeskommune som subjekt rett ved et pliktverb "
-                 "(«Kommunen skal …»). Programmet leser ordene og ikke noe annet. Det vet ikke hva en mulig plikt gjelder, eller om setningen er et unntak "
+    DUTIES_ARE: ("En kandidat er en paragraf i en lov der et program har funnet ord som kan legge en plikt på en kommune eller fylkeskommune («Kommunen skal …»), "
+                 "på et organ eller en tjeneste i den («Kommunestyret skal …», «Barnevernstjenesten skal …»), eller i en passiv setning som nevner den. "
+                 "Programmet leser ordene og ikke noe annet. Det vet ikke hva en mulig plikt gjelder, eller om setningen er et unntak "
                  "eller et vilkår. Ingen rad er validert, og ingen jurist har sett på en eneste paragraf: dette er et utkast en person må gå gjennom, "
                  "ikke en oversikt over kommunenes plikter."),
-    DUTIES_MEASURED: ("Målt én gang, 19. desember 2026, på et trukket utvalg lest av to KI-økter: av 80 merkede paragrafer la 70 og 71 en plikt på en kommune (mellom "
-                      "omtrent 8 og 9 av 10; usikkerheten i anslaget er 78 til 94 prosent). Av 60 trukne paragrafer som nevner en kommune og ikke "
-                      "er merket, la 5 og 6 likevel en plikt på en, så listen mangler paragrafer: en lov kan si «skoleeieren» eller "
-                      "«barneverntjenesten», og programmet vet ikke at det er en kommune. En paragraf som bare gir en person en rettighet, blir "
+    DUTIES_MEASURED: ("Målt 21. desember 2026, for versjon 2 av programmet, av to KI-økter som leste hver for seg, den ene økten som skrev programmet: omtrent 9 av 10 merkede "
+                      "paragrafer legger en plikt på en kommune (usikkerheten i anslaget er 83 til 95 prosent). Det bygger på 80 paragrafer trukket blant de 416 som også "
+                      "den første versjonen merker, og på alle de 98 som bare den andre versjonen merker, der 96 og 97 gjør det. Økten som skrev programmet, hadde sett de fleste av "
+                      "de 98 på forhånd, så den delen er ikke en prøve på ukjente paragrafer. Av 60 trukne paragrafer som nevner en kommune eller et organ i den og ikke "
+                      "er merket, la 5 og 7 likevel en plikt på en, så listen mangler paragrafer: en lov kan si «det skal utarbeides en plan» uten å si av hvem, og "
+                      "programmet kjenner ikke alle organer i en kommune, for eksempel valgstyret. En paragraf som bare gir en person en rettighet, blir "
                       "ikke funnet. Forskrifter er ikke lest."),
     SCREENING_IS: ("Dette er tellinger av lenker som allerede er i dataene: hva som viser til en bestemmelse fra andre dokumenter, forskriftene som "
                    "oppgir den som hjemmel, lovene noten under den nevner som endringer, og rapporteringsskjemaene som oppgir den. Det finnes "
@@ -1567,7 +1580,8 @@ NORWEGIAN: dict[str, str] = {
                  "slutt, navnet i parentesen, korttittelen eller forkortelsen etter tankestreken i den, eller id-en med LOV- eller FOR- foran dato og nummer. "
                  "Et navn fra tittelen eller en parentes brukes bare når ingen dokumenter har det som korttittel eller id. Store og små bokstaver, punktum til slutt og en genitivs-s skilles ikke; ellers gjettes det ikke, og et navn som ikke er et "
                  "dokuments i bygget, gir ikke noe svar. Etter §§ kan henvisningen liste numre med komma og «og» og gi et spenn med «til» eller tankestrek; "
-                 "et spenn er alle paragrafer fra den ene enden til den andre i dokumentets rekkefølge. Etter én § leses bare det første nummeret. "
+                 "et spenn er alle paragrafer fra den ene enden til den andre i dokumentets rekkefølge. Etter én § leses et nummer til bare når det har sin egen §. "
+                 "Ord som lesingen stopper ved, som et kapittel eller en lov til, står i unread. "
                  "En paragraf som står for en rekke paragrafer, finnes ikke på ett nummer i rekken."),
 }
 
@@ -1584,6 +1598,7 @@ ROUTES: tuple[Route, ...] = (
     Route("/v1/sections/{id}/referred-by", "What refers to a section (value case 1)", section_referred_by,
           (Param("type", "one of " + ", ".join(REFERENCE_TYPES)), *PAGING), ("reference",)),
     Route("/v1/forms", "Reporting forms in Brønnøysund's Oppgaveregisteret (value case 5, the narrow form)", forms, PAGING, ("form",)),
+    Route("/v1/form-links", "Every legal basis a form states, whether or not its document is in Lovdata's packs", form_links, PAGING, ("form_link", "form")),
     Route("/v1/forms-not-in-packs", "Stated legal bases whose document is not in Lovdata's packs", forms_not_in_packs, PAGING, ("form_link", "form")),
     Route("/v1/forms/{id}", "One form with the legal bases it states", form, (), ("form", "form_link")),
     Route("/v1/documents/{id}/forms", "The forms that state a document, or a section of it, as legal basis", document_forms, PAGING, ("form_link", "form")),

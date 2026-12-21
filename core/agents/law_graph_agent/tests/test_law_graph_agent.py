@@ -76,6 +76,7 @@ def test_schema_loads_and_lists_vedlegg_a_edges():
     assert "date_in_force_raw" in schema["node_types"]["law"]["optional"]
     for edge in (
         "HJEMLER",
+        "HJEMMEL_IN_TEXT",
         "HENVISER_TIL",
         "TOLKER",
         "FORARBEIDER_TIL",

@@ -1,0 +1,705 @@
+{
+ "section:1981-05-22-25:kapittel-5-kapittel-1-paragraf-11": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:1996-06-07-32:kapittel-2-paragraf-1": {
+  "duty": "yes",
+  "kind": "service",
+  "note": "Kommunen decides disputes and must see to the funeral where nobody else does."
+ },
+ "section:2021-06-18-97:kapittel-17-paragraf-6": {
+  "duty": "yes",
+  "kind": "organisation",
+  "note": "Oslo kommune must carry out Bufetat's tasks; allocation of tasks, kind uncertain."
+ },
+ "section:2021-06-18-97:kapittel-9-paragraf-6": {
+  "duty": "yes",
+  "kind": "service"
+ },
+ "section:2000-11-24-82:kapittel-14-paragraf-1": {
+  "duty": "yes",
+  "kind": "authority",
+  "note": "Present tense 'Kommunen treffer vedtak ... fører tilsyn' read as an assigned task, not a mere power; unsure."
+ },
+ "section:2001-05-18-21:kapittel-7-paragraf-1": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:1963-06-21-23:kapittel-6-paragraf-2": {
+  "duty": "yes",
+  "kind": "organisation",
+  "note": "Present tense 'kommunen [ber utgiftene] for kommunale vegar'."
+ },
+ "section:2008-06-27-71:kapittel-2-kapittel-1-kapittel-1-paragraf-5": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2018-06-22-83:kapittel-5-kapittel-1-paragraf-2": {
+  "duty": "yes",
+  "kind": "organisation"
+ },
+ "section:2018-06-22-83:kapittel-3-kapittel-1-paragraf-1": {
+  "duty": "yes",
+  "kind": "organisation"
+ },
+ "section:2021-06-18-97:kapittel-4-paragraf-2": {
+  "duty": "yes",
+  "kind": "authority"
+ },
+ "section:2018-06-22-83:kapittel-7-kapittel-2-paragraf-5": {
+  "duty": "yes",
+  "kind": "organisation",
+  "note": "Kontrollutvalget is a body of the kommune."
+ },
+ "section:2008-05-15-35:kapittel-14-paragraf-24": {
+  "duty": "yes",
+  "kind": "organisation",
+  "note": "Barnevernstjenesten must give a statement and attend the court meeting; duty is secondary to police duties."
+ },
+ "section:2018-06-22-83:kapittel-2-kapittel-1-paragraf-12": {
+  "duty": "yes",
+  "kind": "organisation"
+ },
+ "section:2021-06-18-97:kapittel-16-paragraf-10": {
+  "duty": "yes",
+  "kind": "service"
+ },
+ "section:2011-06-24-29:kapittel-5-paragraf-11": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2021-06-18-97:kapittel-3-paragraf-6": {
+  "duty": "yes",
+  "kind": "service"
+ },
+ "section:2023-06-09-30:kapittel-2-kapittel-1-paragraf-2": {
+  "duty": "yes",
+  "kind": "authority",
+  "note": "Only 'Kommunen gir forskrift om permisjon' (present tense) reads as a duty; the rest are powers. Unsure."
+ },
+ "section:2005-06-17-64:kapittel-3-paragraf-11": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2008-06-27-71:kapittel-2-kapittel-4-kapittel-3-paragraf-1": {
+  "duty": "yes",
+  "kind": "organisation"
+ },
+ "section:2016-05-27-14:kapittel-15-paragraf-4": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:1999-03-26-14:kapittel-4-kapittel-4-paragraf-1": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2005-06-17-101:kapittel-5-paragraf-2": {
+  "duty": "yes",
+  "kind": "authority",
+  "note": "Present tense 'Kommunen tildeler matrikkelnummer' read as an assigned task."
+ },
+ "section:2005-05-20-28:kapittel-1-kapittel-11-paragraf-3": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2023-06-09-30:kapittel-4-kapittel-3-paragraf-10": {
+  "duty": "no",
+  "kind": null,
+  "note": "Rule of evidence; describes the kommune's duties elsewhere without telling it to act."
+ },
+ "section:2009-06-19-100:kapittel-6-paragraf-5": {
+  "duty": "yes",
+  "kind": "organisation",
+  "note": "Present tense 'Kommunen rapporterer' to state bodies; unsure whether this is a duty or a description."
+ },
+ "section:2015-04-10-17:kapittel-7-kapittel-1-paragraf-2": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2021-06-18-97:kapittel-6-paragraf-2": {
+  "duty": "yes",
+  "kind": "authority"
+ },
+ "section:1963-06-21-23:kapittel-7-paragraf-16": {
+  "duty": "yes",
+  "kind": "authority",
+  "note": "'kommunen [tar avgjerd] for kommunale vegar' allocates decisions; vegstyremakta also 'syter for' culverts. Unsure."
+ },
+ "section:2021-06-18-97:kapittel-4-paragraf-1": {
+  "duty": "yes",
+  "kind": "service"
+ },
+ "section:1973-03-09-14:kapittel-10-paragraf-1": {
+  "duty": "yes",
+  "kind": "authority",
+  "note": "Present tense 'Kommunen fører tilsyn'."
+ },
+ "section:2024-12-13-76:kapittel-3-paragraf-8": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2025-06-20-40:kapittel-13-paragraf-2": {
+  "duty": "yes",
+  "kind": "service",
+  "note": "Barnevernstenesta must decide where the child lives and follow it up."
+ },
+ "section:2022-12-16-90:kapittel-5-paragraf-3": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2005-06-17-64:kapittel-10-paragraf-1": {
+  "duty": "yes",
+  "kind": "authority",
+  "note": "Present tense 'Kommunen fører tilsyn'; rest are powers."
+ },
+ "section:2026-05-22-19:kapittel-3-kapittel-2-paragraf-10": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2002-06-21-45:kapittel-3-paragraf-2": {
+  "duty": "yes",
+  "kind": "authority",
+  "note": "'Kommunen gjev likevel løyve' only when transport responsibility is transferred; allocation of competence. Unsure."
+ },
+ "section:2018-06-22-83:kapittel-2-kapittel-5-paragraf-1": {
+  "duty": "yes",
+  "kind": "organisation"
+ },
+ "section:2021-06-18-97:kapittel-5-paragraf-3": {
+  "duty": "yes",
+  "kind": "authority",
+  "note": "Barnevernstjenesten must state its view to the nemnd and assess family placement."
+ },
+ "section:1981-03-13-6:kapittel-8-paragraf-6": {
+  "duty": "yes",
+  "kind": "authority",
+  "note": "Claim 'fremmes av den kommunale forurensningsmyndighet' (passive with municipal agent). Unsure."
+ },
+ "section:1975-06-06-29:kapittel-3-paragraf-5": {
+  "duty": "yes",
+  "kind": "authority",
+  "note": "'Kommunen dekkjer kostnadene ... kommunestyret utnemner' takstmenn; general valuation every ten years."
+ },
+ "section:2008-05-15-35:kapittel-12-kapittel-1-paragraf-7": {
+  "duty": "no",
+  "kind": null,
+  "note": "Another body may order the kommune to hand over information; the section gives that body a power, the kommune's duty arises only from an order. Unsure."
+ },
+ "section:1975-06-06-29:kapittel-7-paragraf-2": {
+  "duty": "no",
+  "kind": null,
+  "note": "'så som kommunestyret fastset' names who sets the terms, but the duty in words is the taxpayer's to pay. Unsure."
+ },
+ "section:2021-06-18-97:kapittel-5-paragraf-4": {
+  "duty": "yes",
+  "kind": "service"
+ },
+ "section:2021-06-18-97:kapittel-5-paragraf-8": {
+  "duty": "yes",
+  "kind": "organisation"
+ },
+ "section:2001-06-15-70:kapittel-3-paragraf-2": {
+  "duty": "yes",
+  "kind": "organisation",
+  "note": "Municipal bodies must give information; kommunestyret must give its view itself."
+ },
+ "section:2014-06-20-27:kapittel-1-paragraf-5": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2001-06-15-70:kapittel-4-paragraf-1": {
+  "duty": "yes",
+  "kind": "organisation",
+  "note": "New kommunestyre must decide tax rates for advance tax."
+ },
+ "section:2011-12-16-65:kapittel-6-paragraf-4": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:1963-06-21-23:kapittel-6-paragraf-8": {
+  "duty": "yes",
+  "kind": "organisation",
+  "note": "Present tense 'Kommunen ber utgiftene'."
+ },
+ "section:1991-07-04-47:kapittel-1-kapittel-3-paragraf-2": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:1994-08-05-55:kapittel-8-paragraf-2": {
+  "duty": "yes",
+  "kind": "service",
+  "note": "Kommunelegen must give information and advice to the population, plus plan tasks; kommunestyret must appoint. Kind uncertain (service vs organisation)."
+ },
+ "section:2026-06-19-53:kapittel-5-paragraf-2": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2021-06-18-97:kapittel-14-paragraf-3": {
+  "duty": "yes",
+  "kind": "authority",
+  "note": "Feedback to the reporter of a concern; kind uncertain."
+ },
+ "section:2008-06-27-71:kapittel-2-kapittel-4-kapittel-3-paragraf-14": {
+  "duty": "yes",
+  "kind": "authority",
+  "note": "Passive 'skal saken forelegges ... gis anledning' before the kommune's own delegated decision; kommune is plainly the actor."
+ },
+ "section:2021-06-18-97:kapittel-2-paragraf-1": {
+  "duty": "yes",
+  "kind": "authority"
+ },
+ "section:1999-01-29-6:paragraf-16": {
+  "duty": "no",
+  "kind": null,
+  "note": "Duty is on the daily manager of an intermunicipal company, a separate legal person, not a body of the kommune."
+ },
+ "section:2021-06-18-97:kapittel-8-paragraf-4": {
+  "duty": "yes",
+  "kind": "service"
+ },
+ "section:2008-06-27-71:kapittel-3-kapittel-2-paragraf-11": {
+  "duty": "yes",
+  "kind": "service",
+  "note": "Present tense 'Kommunen skaffer midlertidig husrom'."
+ },
+ "section:2008-06-27-71:kapittel-4-kapittel-12-paragraf-2": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:1997-06-13-43:kapittel-1-paragraf-9": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2021-06-18-97:kapittel-6-paragraf-6": {
+  "duty": "yes",
+  "kind": "service",
+  "note": "Barnevernstjenesten has responsibility for the child's care and must notify the nemnd."
+ },
+ "section:1993-06-11-101:kapittel-5-kapittel-7-paragraf-2": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2011-06-24-30:kapittel-10-paragraf-7": {
+  "duty": "yes",
+  "kind": "organisation",
+  "note": "Present tense 'Kommunen dekker sine egne omkostninger'; a cost rule more than an order to act. Unsure."
+ },
+ "section:2011-06-24-30:kapittel-5-paragraf-9": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2019-06-21-70:kapittel-2-paragraf-13": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2018-06-22-83:kapittel-7-kapittel-4-paragraf-2": {
+  "duty": "yes",
+  "kind": "organisation"
+ },
+ "section:2010-05-28-16:kapittel-6-paragraf-1": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2018-06-22-83:kapittel-7-kapittel-2-paragraf-7": {
+  "duty": "yes",
+  "kind": "organisation"
+ },
+ "section:2018-06-22-83:kapittel-8-kapittel-1-paragraf-3": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:1915-08-13-5:kapittel-5-paragraf-4": {
+  "duty": "yes",
+  "kind": "organisation",
+  "note": "Present tense 'Kommunen gjennomfører valget innen tre måneder'."
+ },
+ "section:2018-06-22-83:kapittel-5-kapittel-1-paragraf-5": {
+  "duty": "yes",
+  "kind": "organisation"
+ },
+ "section:1989-06-02-27:kapittel-6-paragraf-3": {
+  "duty": "no",
+  "kind": null,
+  "note": "'skal det foreligge uttalelser fra ... kommunestyret' is a condition on the ministry's licence, not an order to the kommune. Unsure."
+ },
+ "section:2018-06-22-83:kapittel-9-kapittel-1-paragraf-3": {
+  "duty": "yes",
+  "kind": "organisation"
+ },
+ "section:2021-06-18-97:kapittel-8-paragraf-7": {
+  "duty": "yes",
+  "kind": "service"
+ },
+ "section:2007-06-29-81:kapittel-8-paragraf-3": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2021-06-18-97:kapittel-3-paragraf-3": {
+  "duty": "yes",
+  "kind": "organisation",
+  "note": "Barnevernstjenesten must apply to UDI and see the child registered; otherwise powers. Kind uncertain."
+ },
+ "section:1999-07-02-61:kapittel-2-paragraf-14": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2021-06-18-97:kapittel-8-paragraf-3": {
+  "duty": "yes",
+  "kind": "service"
+ },
+ "section:2018-06-22-83:kapittel-7-kapittel-2-paragraf-2": {
+  "duty": "yes",
+  "kind": "organisation",
+  "note": "Kontrollutvalget is a body of the kommune."
+ },
+ "section:2005-06-17-64:kapittel-7-paragraf-5": {
+  "duty": "yes",
+  "kind": "authority",
+  "note": "Present tense 'Kommunen eller fylkeskommunen fatter vedtak'; reasons must be given."
+ },
+ "section:2002-06-21-45:kapittel-2-paragraf-12": {
+  "duty": "yes",
+  "kind": "authority",
+  "note": "Duty on fylkeskommunen (counts under README's question): 'fører nødvendig tilsyn'."
+ },
+ "section:2021-06-18-97:kapittel-16-paragraf-12": {
+  "duty": "yes",
+  "kind": "organisation",
+  "note": "Barnevernstjenesten must give the bidragsfogd information; the rest are powers."
+ },
+ "section:2018-06-22-83:kapittel-2-kapittel-3-paragraf-8": {
+  "duty": "no",
+  "kind": null,
+  "note": "Avtalevalg is optional ('kan'); the binding rules apply only once the kommunestyre chooses it, and are mostly passive. Unsure."
+ },
+ "section:2020-06-19-77:kapittel-7-paragraf-9": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:1999-03-26-14:kapittel-15-paragraf-3": {
+  "duty": "yes",
+  "kind": "organisation"
+ },
+ "section:2021-06-18-97:kapittel-4-paragraf-5": {
+  "duty": "yes",
+  "kind": "authority"
+ },
+ "section:2020-04-17-23:paragraf-3": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:1994-08-05-55:kapittel-9-paragraf-6": {
+  "duty": "no",
+  "kind": null,
+  "note": "The ministry may set a deadline; the kommune's duties are elsewhere."
+ },
+ "section:2025-06-20-104:kapittel-2-paragraf-8": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2021-06-18-97:kapittel-3-paragraf-1": {
+  "duty": "yes",
+  "kind": "service"
+ },
+ "section:1994-03-25-7:paragraf-21": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:1981-05-22-25:kapittel-2-kapittel-2-paragraf-11": {
+  "duty": "yes",
+  "kind": "organisation",
+  "note": "Barnevernstjenesten must tell the prosecuting authority whether it makes a decision."
+ },
+ "section:2021-06-18-97:kapittel-8-paragraf-2": {
+  "duty": "yes",
+  "kind": "service"
+ },
+ "section:2025-06-20-40:kapittel-17-paragraf-3": {
+  "duty": "yes",
+  "kind": "organisation",
+  "note": "A collection of amendments to other laws; one item says barnevernstjenesten must give NAV information. Unsure whether such a section should count."
+ },
+ "section:2023-06-09-30:kapittel-3-kapittel-3-paragraf-2": {
+  "duty": "yes",
+  "kind": "authority",
+  "note": "Passive 'Kontrakten skal godkjennast av fylkeskommunen'; duty on fylkeskommunen, which the README's question counts."
+ },
+ "section:2018-06-22-83:kapittel-5-kapittel-1-paragraf-13": {
+  "duty": "yes",
+  "kind": "organisation"
+ },
+ "section:1957-06-28-16:kapittel-3-paragraf-2": {
+  "duty": "yes",
+  "kind": "other",
+  "note": "'Kommunen, fylkeskommunen ... skal arbeide for å fremme friluftsformål'; a general task, kind uncertain."
+ },
+ "section:2007-06-29-75:kapittel-2-kapittel-3-kapittel-2-paragraf-8": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:1997-06-13-45:kapittel-8-kapittel-3-paragraf-1": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:1981-04-08-7:kapittel-8-kapittel-4-paragraf-1": {
+  "duty": "yes",
+  "kind": "service",
+  "note": "Barnevernstenesta must place and follow up the child."
+ },
+ "section:2018-06-22-83:kapittel-1-kapittel-2-paragraf-2": {
+  "duty": "no",
+  "kind": null,
+  "note": "'bør' principles addressed to national authorities."
+ },
+ "section:2001-06-15-93:kapittel-3-paragraf-4": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2008-06-27-71:kapittel-1-kapittel-1-paragraf-6": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:1999-01-29-6:paragraf-1": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2021-06-18-97:kapittel-4-paragraf-6": {
+  "duty": "yes",
+  "kind": "authority"
+ },
+ "section:1983-06-03-54:kapittel-6-paragraf-7": {
+  "duty": "no",
+  "kind": null,
+  "note": "Extends to Oslo by reference what applies to fylkeskommuner; no act stated in this section. Unsure."
+ },
+ "section:2013-06-21-100:kapittel-5-paragraf-3": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2021-06-18-97:kapittel-4-paragraf-4": {
+  "duty": "yes",
+  "kind": "authority"
+ },
+ "section:2021-06-18-97:kapittel-16-paragraf-3": {
+  "duty": "yes",
+  "kind": "service"
+ },
+ "section:2018-06-22-83:kapittel-7-kapittel-2-paragraf-3": {
+  "duty": "yes",
+  "kind": "organisation"
+ },
+ "section:2021-06-18-97:kapittel-8-paragraf-6": {
+  "duty": "yes",
+  "kind": "service"
+ },
+ "section:2021-06-18-97:kapittel-7-paragraf-7": {
+  "duty": "yes",
+  "kind": "authority"
+ },
+ "section:2008-05-15-35:kapittel-12-kapittel-2-paragraf-6": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2008-06-27-71:kapittel-2-kapittel-1-kapittel-2-paragraf-3": {
+  "duty": "yes",
+  "kind": "organisation",
+  "note": "Duty on 'planmyndigheten', which for most plans is the kommune but is not named; unsure."
+ },
+ "section:2018-06-22-83:kapittel-4-kapittel-1-paragraf-5": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2006-06-16-20:kapittel-2-paragraf-8": {
+  "duty": "yes",
+  "kind": "organisation",
+  "note": "Sosialtjenesten (a municipal service) 'plikter å gi opplysninger og bistand' to NAV."
+ },
+ "section:2025-06-20-81:kapittel-12-paragraf-5": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:1981-05-22-25:kapittel-4-kapittel-2-paragraf-14": {
+  "duty": "yes",
+  "kind": "organisation",
+  "note": "Barnevernstjenesten must attend detention hearings and give a statement."
+ },
+ "section:2021-06-18-97:kapittel-16-paragraf-13": {
+  "duty": "yes",
+  "kind": "organisation",
+  "note": "'Kommunestyret skal fastsette vedtekter' applies only to a trial the kommune chooses to run; unsure."
+ },
+ "section:2012-08-24-64:kapittel-1-paragraf-7": {
+  "duty": "yes",
+  "kind": "authority",
+  "note": "Present tense 'kommunane administrerer bustøtteordninga ... dekkjer sine eigne utgifter'; kind uncertain."
+ },
+ "section:2018-06-22-83:kapittel-5-kapittel-1-paragraf-3": {
+  "duty": "yes",
+  "kind": "organisation",
+  "note": "Passive 'skal vedtas' for budget and accounts, plainly the kommunestyre's; kontrollutvalget must give its view."
+ },
+ "section:2021-06-18-97:kapittel-7-paragraf-6": {
+  "duty": "yes",
+  "kind": "service",
+  "note": "Plan for contact between the child and family; kind uncertain."
+ },
+ "section:2021-06-18-97:kapittel-2-paragraf-2": {
+  "duty": "yes",
+  "kind": "authority"
+ },
+ "section:2018-06-22-83:kapittel-4-kapittel-1-paragraf-1": {
+  "duty": "yes",
+  "kind": "organisation"
+ },
+ "section:2025-06-20-102:kapittel-9-paragraf-4": {
+  "duty": "yes",
+  "kind": "authority",
+  "note": "Passive 'skal godkjennes av kommunen'."
+ },
+ "section:2001-01-05-1:paragraf-15": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2021-06-18-97:kapittel-9-paragraf-4": {
+  "duty": "yes",
+  "kind": "service"
+ },
+ "section:2018-06-22-83:kapittel-2-kapittel-1-paragraf-9": {
+  "duty": "no",
+  "kind": null,
+  "note": "Committees are optional ('kan selv opprette'); the binding rules follow only from that choice. Unsure."
+ },
+ "section:2021-06-18-97:kapittel-14-paragraf-5": {
+  "duty": "yes",
+  "kind": "organisation"
+ },
+ "section:2023-06-09-30:kapittel-4-kapittel-6-paragraf-2": {
+  "duty": "yes",
+  "kind": "authority",
+  "note": "Present tense 'Kommunen gir forskrift om ... hovudmålet'; advisory vote 'skal haldast' in the passive. Unsure."
+ },
+ "section:2008-06-27-71:kapittel-2-kapittel-4-kapittel-4-paragraf-3": {
+  "duty": "yes",
+  "kind": "organisation",
+  "note": "Mostly powers; only passive 'Innbetalte forskudd skal disponeres av kommunen'. Unsure."
+ },
+ "section:2021-06-18-97:kapittel-8-paragraf-1": {
+  "duty": "yes",
+  "kind": "service"
+ },
+ "section:1975-06-06-31:kapittel-3-paragraf-1": {
+  "duty": "yes",
+  "kind": "organisation",
+  "note": "Kommunestyret 'skal syte for' representation in the fjellstyre and elects it."
+ },
+ "section:2021-06-18-97:kapittel-13-paragraf-2": {
+  "duty": "yes",
+  "kind": "authority",
+  "note": "Must consider parents' party status and inform them of decisions."
+ },
+ "section:2005-06-17-102:kapittel-3-paragraf-1": {
+  "duty": "yes",
+  "kind": "organisation",
+  "note": "Present tense 'Kommunen finansierer de folkevalgte gruppene'."
+ },
+ "section:1957-06-28-16:kapittel-3-paragraf-4": {
+  "duty": "yes",
+  "kind": "authority",
+  "note": "Present tense 'Kommunen sørger for at vedtak ... straks blir kunngjort'."
+ },
+ "section:2021-06-18-97:kapittel-16-paragraf-9": {
+  "duty": "yes",
+  "kind": "service",
+  "note": "Barnevernstjenesten must cooperate on the child's individual plan."
+ },
+ "section:1915-08-13-5:kapittel-5-paragraf-14": {
+  "duty": "yes",
+  "kind": "authority",
+  "note": "Kommunedirektøren must strike members from the lay-judge register."
+ },
+ "section:2011-06-24-30:kapittel-6-paragraf-1": {
+  "duty": "yes",
+  "kind": "organisation"
+ },
+ "section:1975-06-06-29:kapittel-8-paragraf-1": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2008-06-27-71:kapittel-2-kapittel-4-kapittel-2-paragraf-16": {
+  "duty": "yes",
+  "kind": "organisation",
+  "note": "'Kommunestyret selv vedtar kommuneplanen'; passive 'skal kunngjøres ... sendes', plainly the kommune."
+ },
+ "section:2021-06-18-97:kapittel-8-paragraf-5": {
+  "duty": "yes",
+  "kind": "service"
+ },
+ "section:1999-01-29-6:paragraf-4": {
+  "duty": "yes",
+  "kind": "organisation",
+  "note": "Kommunestyret must itself adopt the agreement, for a kommune that takes part in an IKS."
+ },
+ "section:2008-06-27-71:kapittel-4-kapittel-4-paragraf-10": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2018-06-22-83:kapittel-7-kapittel-2-paragraf-4": {
+  "duty": "yes",
+  "kind": "organisation"
+ },
+ "section:2023-06-16-62:kapittel-19-paragraf-2": {
+  "duty": "yes",
+  "kind": "organisation",
+  "note": "Ordføreren must notify, valgstyret (a municipal body) holds the new count, kommunestyret must propose."
+ },
+ "section:2008-06-27-71:kapittel-2-kapittel-1-kapittel-2-paragraf-1": {
+  "duty": "yes",
+  "kind": "organisation",
+  "note": "Mostly passive ('skal utarbeides et planprogram'); 'planmyndigheten skal sende' — the planning authority for kommuneplaner and regional plans is the kommune or fylkeskommune. Unsure."
+ },
+ "section:2008-06-27-71:kapittel-2-kapittel-1-kapittel-1-paragraf-3": {
+  "duty": "yes",
+  "kind": "organisation"
+ },
+ "section:1987-06-12-56:kapittel-3-paragraf-9": {
+  "duty": "no",
+  "kind": null,
+  "note": "Right of a person to be served in Sami; no kommune named as the one who must act.",
+  "gives_a_right_without_a_duty_in_words": true
+ },
+ "section:2018-06-22-83:kapittel-2-kapittel-4-paragraf-6": {
+  "duty": "yes",
+  "kind": "organisation"
+ },
+ "section:2018-06-22-83:kapittel-2-kapittel-1-paragraf-5": {
+  "duty": "yes",
+  "kind": "organisation"
+ },
+ "section:2000-05-12-36:kapittel-5-paragraf-6": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2021-06-18-97:kapittel-7-paragraf-5": {
+  "duty": "yes",
+  "kind": "service"
+ },
+ "section:2021-06-18-97:kapittel-3-paragraf-2": {
+  "duty": "yes",
+  "kind": "authority",
+  "note": "Mostly powers; 'må barnevernstjenesten vurdere' whether to bring a care order case."
+ },
+ "section:2020-04-24-31:kapittel-3-paragraf-5": {
+  "duty": "yes",
+  "kind": "organisation",
+  "note": "Present tense 'Kommunen gir tilskudd til kirkens virksomhet lokalt'; paying the parish, kind uncertain (organisation vs service)."
+ },
+ "section:2021-06-18-97:kapittel-4-paragraf-3": {
+  "duty": "yes",
+  "kind": "authority"
+ },
+ "section:1996-12-13-87:paragraf-5": {
+  "duty": "no",
+  "kind": null
+ }
+}
