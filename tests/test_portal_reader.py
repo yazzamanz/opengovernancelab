@@ -425,3 +425,11 @@ def test_a_basis_read_from_running_text_is_never_shown_or_counted_as_issued_unde
                 "const basis = incoming.data.filter(issuedUnder), inText = incoming.data.filter(basisInText)"):
         assert use in page, use
     assert "så de er ikke talt med over." in page and "Programmet skiller ikke de to." in page
+
+
+def test_a_sections_history_says_it_is_complete_from_no_year_and_why():
+    """Issue #119: the page says from which year the list of amending acts is complete, and the answer is none."""
+    page = portal_page(ROOT / "site" / "portal")
+    assert "Listen er ikke fullstendig fra noe bestemt år. Lover kunngjort fra " in page and "const MARKED_FROM = 2024;" in page
+    assert '"Hva hver endring gikk ut på, står ikke i dataene. ", notComplete' in page                          # under a list of acts
+    assert '"Paragrafen har ingen note om endringer i datagrunnlaget. Det betyr ikke at den aldri er endret. ", notComplete' in page  # and with none
