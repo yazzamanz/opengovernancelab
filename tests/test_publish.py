@@ -887,6 +887,7 @@ def test_a_build_without_lovtidend_says_nothing_of_where_acts_came_from(tmp_path
     assert status == 200 and all("origin" not in r for r in body["data"]) and not any("Lovtidend" in c for c in body["caveats"])
     assert [e["input"] for e in body["provenance"]] == ["laws_pack"] and without.answer("GET", f"/v1/documents/{LAW}/origin", "")[0] == 404
     assert without.answer("GET", "/v1/law-decisions", "")[0] == 404 and without.answer("GET", "/v1/service-areas", "")[0] == 404 and without.answer("GET", "/v1/service-types", "")[0] == 404
+    assert without.answer("GET", "/v1/explore", "")[0] == 404   # the Explore slice is drawn around the service types
 
 
 # --- services of kommuner and the catalogue's services (issue #23) -----------------------------------------------
@@ -907,6 +908,36 @@ def test_a_service_type_comes_with_the_sections_it_is_read_from_and_says_it_is_a
     assert body["statements"]["review_status"] == "unreviewed" and "drafted by an AI session" in body["caveats"][0] and "not complete" in body["caveats"][0]
     assert [t["id"] for t in get(api, f"/v1/sections/{S2}/service-types")["data"]] == [TYPE] and get(api, f"/v1/sections/{R1}/service-types")["data"] == []
     assert [t["id"] for t in get(api, "/v1/service-types")["data"]] == [TYPE_GONE, TYPE]
+
+
+def test_the_explore_slice_holds_the_service_types_their_sections_and_what_the_build_links_to_them(api: Api):
+    """Issue #185: the full-screen Explore view draws this slice; every edge is one the build holds."""
+    body = get(api, "/v1/explore")
+    nodes = {n["id"]: n for n in body["data"]["nodes"]}
+    edges = {(e["s"], e["o"], e["k"]): e for e in body["data"]["edges"]}
+    assert {TYPE, TYPE_GONE, S1, S2, LAW} <= set(nodes)
+    assert nodes[TYPE]["t"] == "service" and nodes[TYPE]["unreviewed"] is True and nodes[TYPE]["name"] == "Prøving for barn"
+    # the draft's links, with the role the draft gives each section; a basis not in the build gives no edge and no node
+    assert edges[(TYPE, S2, "GRUNNLAG")]["role"] == "right" and edges[(TYPE, S1, "GRUNNLAG")]["role"] == "duty"
+    assert not [e for e in edges if e[0] == TYPE_GONE]
+    assert (S1, LAW, "DEL_AV") in edges and nodes[S1]["doc"] == LAW and nodes[S1]["name"].startswith("§ 1")
+    # a regulation comes in only where its header names one of the sections as basis
+    assert [e for e in edges if e[2] == "HJEMLER"] == [(REG, S2, "HJEMLER")] and nodes[REG]["t"] == "forskrift"
+    assert all(e[0] in nodes and e[1] in nodes for e in edges)
+    # the latest changes, in the order /v1/changes gives them
+    changed = [r["document_id"] for r in get(api, "/v1/changes", "limit=40")["data"]]
+    assert [n["doc"] for n in body["data"]["news"]] == changed[: len(body["data"]["news"])]
+    assert body["statements"]["review_status"] == "unreviewed" and "Nothing is scored or ranked" in body["caveats"][0]
+
+
+def test_the_explore_slice_never_takes_hjemmel_i_in_running_text_for_the_basis_a_regulation_is_issued_under(tmp_path: Path):
+    """Issue #174 holds in the Explore view too: its HJEMLER links are only those a regulation's header names."""
+    graph = small_graph()
+    graph["edges"].append({"id": "edge:HJEMLER:text", "type": "HJEMLER", "from": REG, "to": S1, "evidence": "hjemmel i"})
+    api = Api(load(make_build(tmp_path, graph).write(tmp_path / "builds"), tmp_path / "served"))
+    assert get(api, f"/v1/sections/{S1}/referred-by", "type=HJEMLER")["data"]   # the mention is in the build
+    edges = [(e["s"], e["o"]) for e in get(api, "/v1/explore")["data"]["edges"] if e["k"] == "HJEMLER"]
+    assert edges == [(REG, S2)]
 
 
 def test_a_basis_whose_section_is_not_in_the_build_is_kept_and_not_called_repealed(api: Api):
