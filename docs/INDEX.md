@@ -12,6 +12,7 @@ Path, type, status, date, and related issues and pull requests. The convention i
 | [docs/design/2026-12-20-feedback-from-the-portal.md](design/2026-12-20-feedback-from-the-portal.md) | design | proposed | 2026-12-20 | issues #125, #131; PR #130 |
 | [docs/research/2026-12-18-service-law-mapping-international.md](research/2026-12-18-service-law-mapping-international.md) | research | proposed | 2026-12-18 | issues #6, #8, #9, #23; PR #21 |
 | [docs/research/2026-12-19-linking-services-to-forskrifter.md](research/2026-12-19-linking-services-to-forskrifter.md) | research | proposed | 2026-12-19 | issues #8, #23; PR #38 |
+| [docs/research/2026-12-21-hjemmel-i-in-running-text.md](research/2026-12-21-hjemmel-i-in-running-text.md) | research | proposed | 2026-12-21 | issue #174 |
 | [docs/research/2026-12-21-personas-and-interaction-ideas.md](research/2026-12-21-personas-and-interaction-ideas.md) | research | proposed | 2026-12-21 | issues #159, #160, #161, #162, #163, #164, #165, #166 |
 | [docs/research/2026-12-19-service-to-law-linking-norway.md](research/2026-12-19-service-to-law-linking-norway.md) | research | proposed | 2026-12-19 | issues #8, #9, #23 |
 | [docs/research/2026-12-19-norwegian-consultations-and-bills-data.md](research/2026-12-19-norwegian-consultations-and-bills-data.md) | research | proposed | 2026-12-19 | issues #119, #121 |
