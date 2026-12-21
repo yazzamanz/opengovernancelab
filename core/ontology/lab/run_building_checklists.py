@@ -207,7 +207,7 @@ def main(argv: list[str] | None = None) -> int:
             "read": args.read,
             "files": {c: {"sha256": hashlib.sha256(raw[c]).hexdigest(), "points": sum(1 for _ in walk(files[c]))} for c in CATEGORIES},
             "licence": {"claimed": None, "verified": False, "note": "No licence was found on the publisher's pages. Only id, name, theme and "
-                        "legal basis are kept, with the source; the guidance texts are left out."},
+                        "legal basis are kept, with the source; the guidance texts are left out. The owner decided on 21 Dec 2026 that the lists can be reused."},
             "owners": {"974760223": "DiBK", "971526920": "KOSTRA (Statistisk sentralbyrå)", "3205": "Lillestrøm kommune", "3212": "Nesodden kommune"},
             "points": points_of(files),
         }
