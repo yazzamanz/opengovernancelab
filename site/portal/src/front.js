@@ -179,7 +179,7 @@ async function search(where, q) {
          el("div", { class: "soft" }, marked(row.snippet)), el("div", { class: "crumbs" }, link("document/" + enc(row.document_id), docName(row.document_title, row.document_short_title))))
     : el("li", {}, el("span", { class: "tag" }, KIND[row.kind] || row.kind), link("document/" + enc(row.id), row.title)));
   show(el("h2", {}, body.data.length + (body.data.length === 50 ? " første treff" : " treff") + " på «" + q + "»"),
-    body.data.length ? el("ul", { class: "list" }, items) : el("p", {}, "Ingen treff. Søket finner ord slik de er skrevet; prøv en stjerne til slutt."), caveats(body));
+    body.data.length ? el("ul", { class: "list" }, items) : el("p", {}, "Ingen treff. Søket finner ord slik de er skrevet i teksten, på bokmål eller nynorsk, og gjetter ikke på andre former. En stjerne til slutt finner ord som begynner slik."), caveats(body));
   foot(body);
 }
 
