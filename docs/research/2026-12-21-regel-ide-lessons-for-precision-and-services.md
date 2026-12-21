@@ -52,9 +52,23 @@ For #198 this means: write the protocol first, draw the sample with a fixed seed
 
 ## 2. A second gold set for service-to-law links (#23)
 
-The catalogue covers 12 rights for families with a seriously ill or disabled child (pleiepenger, opplæringspenger, omsorgsdager, hjelpestønad, grunnstønad, hjelpemidler, pasientreiser, avlastning, omsorgsstønad, BPA, barnekoordinator, individuell plan). It lists 90 legal-basis links, each to a subsection: 47 in folketrygdloven, 14 each in pasient- og brukerrettighetsloven and helse- og omsorgstjenesteloven, and the rest in four regulations. Its lawyer review measured 103 of 111 statements right (0.93). It is published as CPSV-AP-NO 1.2 JSON-LD with a DCAT catalogue under NLOD 2.0.
+The catalogue covers 12 rights for families with a seriously ill or disabled child (pleiepenger, opplæringspenger, omsorgsdager, hjelpestønad, grunnstønad, hjelpemidler, pasientreiser, avlastning, omsorgsstønad, BPA, barnekoordinator, individuell plan). It is published as CPSV-AP-NO 1.2 JSON-LD with a DCAT catalogue under NLOD 2.0.
 
-For #23 it can be a second gold set beside the QA set of 130 services: the links are stated by a source, not inferred, so they test our resolver from a stated link to a canonical ELI section node. It also tests the path through regulations. Under AGENTS.md rule 2 a new source needs the owner's yes; the owner's message of 21 Dec 2026 is the go-ahead to use it as inspiration, but adding it to the build should still be named in #23.
+Counted from the published file `nettside/katalog/tjenester/catalog-full.jsonld` at commit 1837e82 (the `eli:LegalResource` nodes under the services): 89 legal-basis links to 51 distinct addresses.
+
+| Act or regulation | Links |
+| --- | ---: |
+| folketrygdloven (LOV-1997-02-28-19) | 52 |
+| pasient- og brukerrettighetsloven (LOV-1999-07-02-63) | 16 |
+| helse- og omsorgstjenesteloven (LOV-2011-06-24-30) | 7 |
+| spesialisthelsetjenesteloven (LOV-1999-07-02-61) | 2 |
+| forskrift 2015-06-25-793 | 7 |
+| forskrift 2022-06-22-1110 | 3 |
+| forskrift 1997-04-15-318 | 2 |
+
+The source file behind it, `data/fasit/tjenester/sykt-barn.json`, lists 90 links in its `hjemler` fields, with other per-act counts; use the published catalogue, which is what a connector reads. Its precision register (`data/fasit/presisjon.json`, rule `tjenestefasit-sykt-barn`) records 103 of 111 statements right (0.93, Wilson 95 % 0.86–0.96) on 11 Dec 2026, from `data/fasit/tjenester/juristrunde/sykt-barn/runde2-utfordringer.json`.
+
+For #23 it can be a second gold set beside the QA set of 130 services: the links are stated by a source, not inferred, so they test our resolver from a stated link to a canonical ELI section node. It also tests the path through regulations. The owner gave a standing yes on 21 Dec 2026 to openly available sources whose origin is stated, so it can be used with regel-ide named as the source.
 
 ## 3. Sections across versions
 
