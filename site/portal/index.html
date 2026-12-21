@@ -175,6 +175,7 @@
   .figure.inline { font-size: 1.35rem; }
   .labresult { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; margin: 10px 0; }
   .labresult h4 { margin: 0 0 4px; }
+  .impact select, #kommune-velg { max-width: 100%; }
   .labbar { display:grid; grid-template-columns: 9.5rem 1fr 7rem; gap: 8px; align-items: center; font-size: .9rem; margin: 4px 0; }
   .labbar .track { height: 14px; border-left: 1px solid var(--soft); }
   .labbar .fill { display:block; height: 100%; background: var(--accent); border-radius: 0 4px 4px 0; }
@@ -1342,7 +1343,8 @@ const lineName = l => l.label.toLowerCase().startsWith(l.area.label.toLowerCase(
 async function labHome() {
   const areas = await api("/service-areas").catch(() => null);
   visit("Lovlab");
-  const starts = (areas ? areas.data.flatMap(a => a.links.map(l => ({ ...l, area: a.label }))) : []).filter((l, i, every) => every.findIndex(x => x.section_id === l.section_id) === i);
+  const linked = areas ? areas.data.filter(a => a.cost_lines.length).flatMap(a => a.links.map(l => ({ ...l, area: a.label }))) : [];
+  const starts = linked.filter((l, i) => linked.findIndex(x => x.section_id === l.section_id) === i).map(l => ({ ...l, areas: [...new Set(linked.filter(x => x.section_id === l.section_id).map(x => x.area))] }));
   const field = el("input", { type: "search", id: "lab-q", placeholder: "for eksempel rett til plass i barnehage" });
   const form = el("form", { role: "search", "aria-label": "Finn en paragraf til laben" }, el("label", { for: "lab-q" }, "Finn en paragraf i lovteksten"), el("p", {}, field, " ", el("button", { type: "submit" }, "Søk")));
   form.addEventListener("submit", event => { event.preventDefault(); if (field.value.trim()) location.hash = "search/section/" + enc(field.value.trim()); });
@@ -1352,7 +1354,7 @@ async function labHome() {
     el("p", {}, "Laben regner ikke ut hva en lovendring vil bety, og den foreslår ingen endring. Den viser hva noen må se på."),
     starts.length ? el("section", { class: "group" }, el("h2", { class: "small" }, "Start med en paragraf som har hele bildet"),
       el("p", { class: "soft" }, "Disse paragrafene har prosjektet koblet til et tjenesteområde med brukertall og regnskap. Koblingene er ikke validert."),
-      el("ul", { class: "list" }, starts.map(l => el("li", {}, link("lab/" + enc(l.section_id), docName(l.document_title, l.document_short_title) + " " + sectionName(l.section_number)), el("span", { class: "tag", style: "margin-left:8px" }, l.area))))) : null,
+      el("ul", { class: "list" }, starts.map(l => el("li", {}, link("lab/" + enc(l.section_id), docName(l.document_title, l.document_short_title) + " " + sectionName(l.section_number)), " ", l.areas.map(a => el("span", { class: "tag" }, a)))))) : null,
     el("section", { class: "group" }, el("h2", { class: "small" }, "Eller finn en annen paragraf"),
       el("p", { class: "soft" }, "Søk, åpne paragrafen i treffene, og velg «Prøv en endring i lovlaben» på siden dens."), form));
   if (areas) foot(areas);
@@ -1361,17 +1363,19 @@ async function labHome() {
 function labAssumption(lines) {
   const out = el("div", { role: "status", "aria-live": "polite" });
   const percent = el("input", { type: "number", id: "lab-pct", min: "-100", max: "100", step: "1", value: "-5", inputmode: "decimal", style: "width:6.5rem" });
-  const line = el("select", { id: "lab-line", "aria-label": "Linje i regnskapet" }, lines.map((l, i) => el("option", { value: String(i) }, lineName(l))));
+  const line = el("select", { id: "lab-line", "aria-label": "Linje i regnskapet" }, lines.map((l, i) => el("option", { value: String(i) }, l.label)));
   const kommune = el("select", { id: "lab-kommune" }, el("option", { value: "" }, "Hele landet"));
   let rows = [];
   const bar = (label, value, top) => el("div", { class: "labbar" }, el("span", {}, label), el("span", { class: "track" }, el("span", { class: "fill", style: "width:" + Math.max(0, Math.min(100, value / top * 100)).toFixed(1) + "%" })), el("span", { class: "amount" }, kroner(value)));
+  const small = thousands => Math.abs(thousands) < 1000 ? number(Math.round(thousands * 1000)) + " kr" : kroner(thousands);   // under a million, kroner in full
   const draw = () => {
     const l = lines[Number(line.value)], p = Number(percent.value);
     if (!Number.isFinite(p) || percent.value === "" || p < -100 || p > 100) { out.replaceChildren(el("p", { class: "error" }, "Skriv et tall mellom −100 og 100.")); return; }
     const k = rows.find(r => r.region_code === kommune.value);
     const block = (name, net, users) => { const then = net * (1 + p / 100), top = Math.max(net, then, 1);
+      if (net <= 0) return el("div", { class: "labresult" }, el("h4", {}, name), el("p", {}, "Netto driftsutgifter er " + signed(net, kroner) + " i regnskapet for " + l.year + ": inntektene er minst like store som utgiftene. En prosent på et slikt tall sier lite, så laben regner ikke på det."));
       return el("div", { class: "labresult" }, el("h4", {}, name),
-        el("p", {}, el("strong", {}, signed(then - net, kroner) + " i året"), " med " + signed(p, x => x.toLocaleString("nb-NO") + " %") + " på netto driftsutgifter."),
+        el("p", {}, el("strong", {}, signed(then - net, small) + " i året"), " med " + signed(p, x => x.toLocaleString("nb-NO") + " %") + " på netto driftsutgifter."),
         bar("Regnskap " + l.year, net, top), bar("Med din forutsetning", then, top),
         users ? el("p", { class: "soft" }, number(users) + " brukere: fra " + number(Math.round(net * 1000 / users)) + " til " + number(Math.round(then * 1000 / users)) + " kr netto per bruker.") : null); };
     out.replaceChildren(block("Kommunene samlet", l.net, l.users), k ? block(k.region_name, k.net, k.users) : "");
@@ -1417,10 +1421,10 @@ async function labView(id) {
       change: "De viser til paragrafen slik den lyder i dag.", repeal: "Henvisningene peker da på en bestemmelse som ikke lenger gjelder." },
     forms ? { n: new Set(forms.data.map(f => f.form_id)).size, title: "Skjemaer", is: forms.data.length ? formsWords(forms.data) + " oppgir paragrafen som lovhjemmel." : "Ingen rapporteringsskjemaer i Oppgaveregisteret oppgir paragrafen som lovhjemmel.",
       change: "Etaten som eier skjemaet, er den som kan si om skjemaet må endres.", repeal: "Skjemaene oppgir da en lovhjemmel som ikke lenger gjelder." } : null,
-    types ? { n: types.data.length, title: "Kommunenes tjenester", draft: true, is: types.data.length ? "Prosjektet har lest " + (types.data.length === 1 ? "én tjeneste" : number(types.data.length) + " tjenester") + " ut av paragrafen: " + types.data.map(t => t.label).join(", ") + ". Paragrafen er lest som " + roles.join(" og ") + "." : "Prosjektet har ikke lest noen tjeneste ut av paragrafen. Listen er ikke fullstendig.",
+    types ? { n: types.data.length, title: "Tjenester lest ut av paragrafen", draft: true, is: types.data.length ? "Prosjektet har lest " + (types.data.length === 1 ? "én tjeneste" : number(types.data.length) + " tjenester") + " ut av paragrafen: " + types.data.map(t => t.label).join(", ") + ". I paragrafen har prosjektet lest: " + roles.join(" og ") + "." : "Prosjektet har ikke lest noen tjeneste ut av paragrafen. Listen er ikke fullstendig.",
       change: "Tjenestene hviler på ordlyden slik den er i dag.", repeal: "Det prosjektet har lest tjenestene ut av, er da borte i denne paragrafen." } : null,
     duty ? { n: duty.data.length, title: "Kandidat til plikt for kommunen", draft: true, is: duty.data.length ? "Et program har funnet ord som «kommunen skal» i paragrafen." : "Programmet har ikke funnet ord som «kommunen skal» i paragrafen. Det finner ikke alt." } : null,
-    areas ? { n: areas.data.length, title: "Tjenesteområde, brukere og kostnad", draft: true, is: areas.data.length ? lines.map(l => lineName(l) + ": " + (l.users ? number(l.users) + " brukere og " : "") + "netto " + kroner(l.net) + " i regnskapet for " + l.year).join(". ") + ". Tallene gjelder hele tjenesteområdet, ikke paragrafen." : "Prosjektet har ikke koblet paragrafen til et tjenesteområde med tall. Sju områder er koblet." } : null,
+    areas ? { n: areas.data.length, title: "Tjenesteområde, brukere og kostnad", draft: true, is: areas.data.length && !lines.length ? "Prosjektet har koblet paragrafen til " + areas.data.map(a => a.label).join(" og ") + ", men har ingen regnskapstall for området" + (areas.data.every(a => a.level === "fylkeskommune") ? ": tjenesten ytes av fylkeskommunen, og bare kommunenes regnskap er lest." : ".") : areas.data.length ? lines.map(l => lineName(l) + ": " + (l.users ? number(l.users) + " brukere og " : "") + "netto " + kroner(l.net) + " i regnskapet for " + l.year).join(". ") + ". Tallene gjelder hele tjenesteområdet, ikke paragrafen." : "Prosjektet har ikke koblet paragrafen til et tjenesteområde med tall. Sju områder er koblet." } : null,
     { n: acts.data.length, title: "EU-rettsakter", is: acts.data.length ? "Det lenkes til " + (acts.data.length === 1 ? "én rettsakt" : number(acts.data.length) + " rettsakter") + " fra paragrafen" + (carries ? ", og paragrafen sier selv at den gjennomfører " + number(carries) + " av dem." : ". Paragrafen sier ikke selv at den gjennomfører noen av dem.") : "Det lenkes ikke til noen EU-rettsakt fra paragrafen." },
     { n: amended.length, title: "Endret før", is: d.kind === "law" ? (amended.length ? "Noten under paragrafen nevner " + (amended.length === 1 ? "én lov eller forskrift" : number(amended.length) + " lover og forskrifter") + " som har endret den." : "Noten under paragrafen nevner ingen endring.") : "Notene i forskrifter er ikke lest." },
   ].filter(Boolean);
@@ -1441,7 +1445,7 @@ async function labView(id) {
     el("details", { class: "lawtext" }, el("summary", {}, "Paragrafens tekst"), s.text ? el("div", { class: "text" }, s.text) : el("p", { class: "soft" }, "Ingen tekst i datagrunnlaget for denne paragrafen.")),
     el("section", { class: "group" }, el("h2", { class: "small" }, "Hva tester du?"), el("p", { role: "group", "aria-label": "Hva som skjer med paragrafen" }, choose.change, " ", choose.repeal), list,
       el("p", {}, link("section/" + enc(s.id), "Se hver liste på paragrafens side"), " · ", link("document/" + enc(d.id), "Se hele " + law))),
-    lines.length ? labAssumption(lines) : el("p", { class: "soft" }, "Paragrafen er ikke koblet til et tjenesteområde med regnskapstall, så det er ikke noe å regne på her. ", link("lab", "Se paragrafene som er koblet")),
+    lines.length ? labAssumption(lines) : el("p", { class: "soft" }, (areas && areas.data.length ? "Tjenesteområdet paragrafen er koblet til, har ingen regnskapstall her" : "Paragrafen er ikke koblet til et tjenesteområde med regnskapstall") + ", så det er ikke noe å regne på. ", link("lab", "Se paragrafene som har tall")),
     el("p", { class: "soft" }, "Ikke med: rundskriv, rettsavgjørelser, forarbeider, statens utgifter, og hva endringen selv går ut på."),
     caveats(incoming), areas && areas.data.length ? caveats(areas) : null);
   foot(body, forms, areas && areas.data.length ? areas : null);
