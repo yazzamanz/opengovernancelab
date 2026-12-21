@@ -132,7 +132,7 @@ What it is not: services and forms for citizens, or the kommuner's (the register
 
 ## Duty candidates for kommuner (issue #122, a draft)
 
-With `--duties` the build has `duty_candidate`: the sections of laws that this project's reader (`ogl_ontology.duties`) marks because a kommune or fylkeskommune stands as the subject right beside a verb of duty. The build script runs the reader on the graph it has just made. On the pinned packs: 416 candidates in 81 laws.
+With `--duties` the build has `duty_candidate`: the sections of laws that this project's reader (`ogl_ontology.duties`) marks because their words put a duty on a kommune or fylkeskommune, or on a body or service of one. The build script runs the reader on the graph it has just made. On the pinned packs: 514 candidates in 92 laws (416 in 81 before version 2 of the reader).
 
 Routes: `/v1/duties` (laws by number of candidates), `/v1/documents/{id}/duties` (a law's candidates in the order of the law, each with the sentences that were marked) and `/v1/sections/{id}/duties` (one row or none). The page has the list by law, a law's candidates by chapter, and a block on a section that is a candidate. The screening counts get `duty_candidates`.
 

@@ -180,6 +180,29 @@ def test_count_of_one_group_and_what_is_not_labelled():
     assert runner.interval(0, 0) is None and runner.interval(5, 10) == [0.237, 0.763]
 
 
+def test_version_2_adds_what_only_it_marks_to_version_1s_sample():
+    extra = [node("section", "section:2001-01-01-1:p4", law_id="law:2001-01-01-1", number="4", title="§ 4", status="in_force"),
+             node("paragraph", "p:6:1", section_id="section:2001-01-01-1:p4", ordinal=1, kind="ledd", text="Kommunestyret skal vedta planen.")]
+    found = candidates(GRAPH + extra)
+    assert runner.draw(found)["marked"] == ["section:2001-01-01-1:p1"] and runner.draw(found)["_pool"]["marked"] == 1  # version 1's draw stands
+    second = runner.draw_2(found)
+    assert second["newly_marked"] == ["section:2001-01-01-1:p4"] and second["unmarked_2"] == ["section:2001-01-01-1:p2"]
+    counted = runner.count_version_2({"marked": ["section:2001-01-01-1:p1"]}, second, {"section:2001-01-01-1:p1": {"duty": "yes", "kind": "service"}},
+                                     {"section:2001-01-01-1:p4": {"duty": "yes", "kind": "organisation"}, "section:2001-01-01-1:p2": {"duty": "no", "kind": None}}, found, None)
+    assert counted["over_all_sections"]["marked_with_a_duty"] == 2 and counted["over_all_sections"]["unmarked_with_a_duty"] == 0
+
+
+def test_the_rights_reader_keeps_the_rule_it_was_measured_with():
+    from ogl_ontology.duties.rights import rights
+    graph = [node("law", "law:2001-01-01-1", title="Lov om oppdiktede tjenester", dokid="NL/lov/2001-01-01-1")]
+    for n, text in enumerate(["Kommunestyret skal vedta planen.", "Barnevernstjenesten skal gi hjelp.", "Kommunestyret skal føre register.", "Den som er syk, har rett til hjelp."], 1):
+        graph += [node("section", f"section:2001-01-01-1:p{n}", law_id="law:2001-01-01-1", number=str(n), title=f"§ {n}", status="in_force"),
+                  node("paragraph", f"p:{n}", section_id=f"section:2001-01-01-1:p{n}", ordinal=1, kind="ledd", text=text)]
+    assert candidates(graph)["report"]["candidate_sections"] == 3
+    (right,) = rights(graph)["records"]
+    assert right["kommune_duty_sections_in_law"] == 0 and right["candidate"] is False
+
+
 def test_agreement_between_two_readers():
     first = {"a": {"duty": "yes", "kind": "service"}, "b": {"duty": "no", "kind": None}, "c": {"duty": "yes", "kind": "other"}, "d": {"duty": "no", "kind": None}}
     second = {"a": {"duty": "yes", "kind": "authority"}, "b": {"duty": "no", "kind": None}, "c": {"duty": "no", "kind": None}, "d": {"duty": "no", "kind": None}}
@@ -196,6 +219,15 @@ def test_the_committed_sample_and_labels_fit_together():
     guide = json.loads((here / "kostra_guide_citations.json").read_text("utf-8"))
     drawn = sample["marked"] + sample["marked_nynorsk"] + sample["unmarked"]
     assert len(drawn) == len(set(drawn)) == 170
+    # version 2 (issue #254): every section only it marks, and a new draw; and the answers of version 1 the wider definition changed
+    second = json.loads((here / "sample_2.json").read_text("utf-8"))
+    drawn_2 = second["newly_marked"] + second["unmarked_2"]
+    assert len(drawn_2) == len(set(drawn_2)) == second["_pool"]["newly_marked"] + 60
+    for name in ("labels_2_builder.json", "labels_2.json"):
+        if (here / name).exists():
+            labels = json.loads((here / name).read_text("utf-8"))
+            assert set(drawn_2) <= set(labels) <= set(drawn_2) | set(sample["marked"]), name
+            assert all(label["duty"] in ("yes", "no") and (label["kind"] in runner.KINDS) == (label["duty"] == "yes") for label in labels.values()), name
     for name in ("labels_builder.json", "labels.json"):  # both readers' files are held to the same rules
         labels = json.loads((here / name).read_text("utf-8"))
         assert set(drawn) | {c["section"] for c in guide["citations"]} == set(labels), name

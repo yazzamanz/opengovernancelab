@@ -48,7 +48,7 @@ LIMITS_2 = (
     "The reader's author read the 94 rows of the failure battery that have a body beside a verb of duty, and changed the reader until it left out the false ones. "
     "So the share of the newly marked sections that is right is not a test on sections the author had not seen.",
     "The sample of 60 unmarked sections was drawn after the reader was committed.",
-    "The labels of version 1's marked sample were given under a narrower definition. Those labelled 'no' were read again under the wider one; none changes.",
+    "The labels of version 1's marked sample were given under a narrower definition. The builder read the 10 'no' again under the wider one; one became 'yes' and stands in labels_2_builder.json.",
     "The unmarked sections are those that have the letters 'kommun' or name a body the reader knows. A duty on the kommune in any other section is not counted as missed.",
 )
 
@@ -172,7 +172,7 @@ def count_reader(sample: dict, found: dict, labels: dict, guide: dict | None) ->
 def count_version_2(sample: dict, sample_2: dict, labels: dict, labels_2: dict, found: dict, guide: dict | None) -> dict:
     """What version 2 marks and misses, under one reader's labels. The two marked parts are added by their size."""
     newly, unmarked = judged(sample_2["newly_marked"], labels_2), judged(sample_2["unmarked_2"], labels_2)
-    old = judged(sample["marked"], labels)["duty_on_a_kommune"]
+    old = judged(sample["marked"], {**labels, **labels_2})["duty_on_a_kommune"]  # labels_2 holds the answers the wider definition changed
     pool, new = sample_2["_pool"], newly["duty_on_a_kommune"]
     out = {"marked_by_version_1_drawn": old, "newly_marked": newly, "unmarked": unmarked}
     if guide:

@@ -62,7 +62,7 @@ The batteries do not depend on each other. Give each to its own subagent with th
 - Type five of the failing citations into the portal's search. Report where each lands (#223).
 
 **B-4 Duty reader against outside gold** (F-08, F-09). Repository and full graph.
-- `python core/ontology/lab/run_failure_batteries.py constructions --out /tmp/b4`. Today 10 of 17 right, no false marks.
+- `python core/ontology/lab/run_failure_batteries.py constructions --out /tmp/b4`. With version 2 of the reader (#254) 16 of 17 right, no false marks; the passive that names nobody is not read. Version 1 had 10 of 17.
 - `python core/ontology/lab/run_failure_batteries.py duty-misses GRAPH.json --out /tmp/b4`. Report `unmarked_by_form` and `laws_with_most_unmarked_forms`. Read the 15 sampled sections for `kommune_body_as_subject` and `passive_duty` and say how many put a duty on the kommune. That count is the evidence #254 needs.
 - With PR 239 merged: `run_report_requirements.py` and compare `law_sections_not_marked` with the forms found here.
 

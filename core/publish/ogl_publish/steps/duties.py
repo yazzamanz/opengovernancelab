@@ -1,11 +1,11 @@
 """Candidate sections that put a duty on a kommune or fylkeskommune, as a draft nobody has reviewed (issue #122).
 
 The rows come from this project's own reader (``ogl_ontology.duties``), run on the law graph: it marks a section
-where a kommune or fylkeskommune stands as the subject right beside a verb of duty ("Kommunen skal …"). It reads the
-words and nothing else. Every row is a candidate for a person to judge and has ``review_status: unreviewed``.
+whose words put a duty on a kommune or fylkeskommune ("Kommunen skal …"), on a body or service of one ("Kommunestyret
+skal …", "Barnevernstjenesten skal …"), or say so in a passive that names it. It reads the words and nothing else. Every row is a candidate for a person to judge and has ``review_status: unreviewed``.
 
-How often the reader is right, and what it misses, was counted once, for version 1 of the reader, on a drawn sample
-read by two AI sessions (``core/ontology/lab/duty_pattern_test``). The figures the API states belong to that version.
+How often the reader is right, and what it misses, was counted for version 2 of the reader by the AI session that wrote
+it (``core/ontology/lab/duty_pattern_test``); the part version 1 also marks was read by a second session as well. The figures the API states belong to that version.
 A build given rows from another version is stopped: the figures would no longer be about the rows.
 """
 
@@ -21,8 +21,9 @@ from ..build import Build
 from ..tables import Column, Table
 
 INPUT = "kommune_duties"
-MEASURED_METHOD, MEASURED_VERSION = "subject_beside_duty_verb", 1
-# The reader has marked about 400 sections of law. Far fewer means the reader was not run on the laws whole.
+MEASURED_METHOD, MEASURED_VERSION = "subject_beside_duty_verb", 2
+FORMS = ("kommune", "body", "shared", "passive", "present")
+# The reader marks about 500 sections of law. Far fewer means the reader was not run on the laws whole.
 FEWEST_CANDIDATES = 200
 
 DUTY_CANDIDATE = Table(
@@ -32,8 +33,8 @@ DUTY_CANDIDATE = Table(
     columns=(
         Column("id", nullable=False), Column("section_id", nullable=False), Column("document_id", nullable=False),
         Column("chapter_title", description="the heading the section stands under, as the reader wrote it down"),
-        Column("levels", nullable=False, description="kommune, fylkeskommune, or fylkeskommune+kommune: who the words name"),
-        Column("statements", "json", nullable=False, description="each sentence the reader marked: sentence, the words that marked it, paragraph, followed_by_not"),
+        Column("levels", nullable=False, description="kommune, fylkeskommune, or fylkeskommune+kommune: who the words put the duty on, themselves or through a body of theirs"),
+        Column("statements", "json", nullable=False, description="each sentence the reader marked: sentence, the words that marked it, form (kommune, body, shared, passive or present), paragraph, followed_by_not"),
         Column("also_states_a_right", "boolean", nullable=False, description="the section also has words that give someone a right"),
         Column("every_statement_followed_by_not", "boolean", nullable=False,
                description="every marked sentence has 'ikke' right after the verb: the section may say what a kommune shall not do"),
@@ -50,7 +51,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     rows = [{
         "id": r["id"], "section_id": r["section"], "document_id": r["law"], "chapter_title": r.get("chapter_title"),
         "levels": "+".join(sorted(r["levels"])),
-        "statements": [{"sentence": s["sentence"], "words": s["words"], "paragraph": s.get("paragraph"), "followed_by_not": bool(s.get("followed_by_not"))}
+        "statements": [{"sentence": s["sentence"], "words": s["words"], "form": s.get("form"), "paragraph": s.get("paragraph"), "followed_by_not": bool(s.get("followed_by_not"))}
                        for s in r["statements"]],
         "also_states_a_right": bool(r.get("also_states_a_right")), "every_statement_followed_by_not": bool(r.get("every_statement_followed_by_not")),
         "method": r["method"], "method_version": r["method_version"], "review_status": r["review_status"],
@@ -64,6 +65,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     build.check_none("duties: every candidate is unreviewed", [r["id"] for r in rows if r["review_status"] != "unreviewed"])
     build.check_none("duties: the rows are from the version of the reader that was measured",
                      [r["id"] for r in rows if (r["method"], r["method_version"]) != (MEASURED_METHOD, MEASURED_VERSION)])
+    build.check_none("duties: every marked sentence says in which form", [r["id"] for r in rows if not all(s["form"] in FORMS for s in r["statements"])])
     build.check_none("duties: every candidate has a sentence that was marked", [r["id"] for r in rows if not r["statements"] or not all(s["sentence"] for s in r["statements"])])
     kinds = {r["id"]: r["kind"] for r in build.rows("document")}
     build.check_none("duties: every candidate stands in a law (regulations are not read)", [r["id"] for r in rows if kinds.get(r["document_id"]) != "law"])
