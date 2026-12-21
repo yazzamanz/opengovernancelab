@@ -996,9 +996,12 @@ def test_the_explore_slice_holds_the_service_types_their_sections_and_what_the_b
 def test_the_explore_slice_never_takes_hjemmel_i_in_running_text_for_the_basis_a_regulation_is_issued_under(tmp_path: Path):
     """Issue #174 holds in the Explore view too: its HJEMLER links are only those a regulation's header names."""
     graph = small_graph()
-    graph["edges"].append({"id": "edge:HJEMLER:text", "type": "HJEMLER", "from": REG, "to": S1, "evidence": "hjemmel i"})
+    graph["edges"].append({"id": "edge:HJEMMEL_IN_TEXT:text", "type": "HJEMMEL_IN_TEXT", "from": REG, "to": S1, "evidence": "hjemmel i"})
     api = Api(load(make_build(tmp_path, graph).write(tmp_path / "builds"), tmp_path / "served"))
-    assert get(api, f"/v1/sections/{S1}/referred-by", "type=HJEMLER")["data"]   # the mention is in the build
+    # the mention is in the build under a type of its own, and never among the bases
+    assert [r["from_id"] for r in get(api, f"/v1/sections/{S1}/referred-by", "type=HJEMMEL_IN_TEXT")["data"]] == [REG]
+    assert get(api, f"/v1/sections/{S1}/referred-by", "type=HJEMLER")["data"] == []
+    assert get(api, f"/v1/documents/{LAW}/referred-by")["page"]["total_by_type"] == {"HENVISER_TIL": 2, "HJEMLER": 1, "HJEMMEL_IN_TEXT": 1}
     edges = [(e["s"], e["o"]) for e in get(api, "/v1/explore")["data"]["edges"] if e["k"] == "HJEMLER"]
     assert edges == [(REG, S2)]
 
@@ -1422,7 +1425,7 @@ def test_the_forms_that_rest_on_a_section_and_on_a_document(api: Api):
 
 
 def test_every_answer_about_forms_says_the_licence_is_not_confirmed(api: Api):
-    for path in (f"/v1/sections/{S1}/forms", f"/v1/documents/{LAW}/forms", "/v1/forms", f"/v1/forms/{FORM}", "/v1/forms-not-in-packs"):
+    for path in (f"/v1/sections/{S1}/forms", f"/v1/documents/{LAW}/forms", "/v1/forms", f"/v1/forms/{FORM}", "/v1/forms-not-in-packs", "/v1/form-links"):
         body = get(api, path)
         assert any("licence for the register's data is not confirmed" in c for c in body["caveats"]), path
         assert any("Lisensen for registerets data er ikke bekreftet" in c for c in body["caveats_nb"]), path
@@ -1488,7 +1491,7 @@ def test_the_counts_for_screening_are_what_the_tables_hold(api: Api):
         placed = db.execute('SELECT COUNT(*), COUNT(DISTINCT from_document_id) FROM "reference" WHERE to_document_id = ? AND from_document_id != ?', (doc, doc)).fetchone()
         assert (row["references_from_others"], row["referring_documents"]) == tuple(placed), doc
         under = db.execute('SELECT COUNT(DISTINCT from_document_id) FROM "reference" WHERE to_document_id = ? AND from_document_id != ? '
-                           "AND type = 'HJEMLER' AND evidence = 'metadata basedOn' AND from_kind = 'forskrift'", (doc, doc)).fetchone()[0]
+                           "AND type = 'HJEMLER'", (doc, doc)).fetchone()[0]
         assert row["regulations_under"] == under, doc
         assert row["forms"] == db.execute('SELECT COUNT(DISTINCT form_id) FROM "form_link" WHERE to_document_id = ? AND in_build', (doc,)).fetchone()[0], doc
         assert row["acts_in_notes"] == db.execute('SELECT COUNT(DISTINCT COALESCE(act_id, act_href)) FROM "section_change" WHERE document_id = ? AND section_id IS NOT NULL', (doc,)).fetchone()[0]
@@ -1536,7 +1539,7 @@ def test_a_regulation_that_says_hjemmel_i_in_its_text_is_not_counted_as_issued_u
     """Issue #174: "hjemmel i" in running text is often a mention of a provision, not the regulation's own basis."""
     graph = small_graph()
     # From the regulation itself, as a "hjemmel i" read from text before its first section would be.
-    graph["edges"].append({"id": "edge:HJEMLER:text", "type": "HJEMLER", "from": REG, "to": S1, "evidence": "hjemmel i"})
+    graph["edges"].append({"id": "edge:HJEMMEL_IN_TEXT:text", "type": "HJEMMEL_IN_TEXT", "from": REG, "to": S1, "evidence": "hjemmel i"})
     path = tmp_path / "graph.json"
     path.write_text(json.dumps(graph), "utf-8")
     lovdata = dict(source="lovdata", licence="NLOD-2.0", licence_verified=True, attribution="Lovdata, NLOD 2.0")
@@ -1550,6 +1553,19 @@ def test_a_regulation_that_says_hjemmel_i_in_its_text_is_not_counted_as_issued_u
     assert sections[S1]["regulations_under"] == 0 and sections[S1]["references_from_others"] >= 2   # the mention is still a reference
     assert sections[S2]["regulations_under"] == 1   # the header's basis
     assert {r["document_id"]: r for r in build.rows("document_indicator")}[LAW]["regulations_under"] == 1
+
+
+def test_a_basis_read_from_running_text_under_the_type_of_a_stated_basis_stops_the_build(tmp_path: Path):
+    """Issue #174: HJEMLER is a basis a regulation's header states, so a reader needs no look at the evidence to know it."""
+    name = "lawgraph: a legal basis (HJEMLER) is one a regulation's header states, never one read from running text"
+    for source, evidence in ((REG, "hjemmel i"), (R1, "metadata basedOn")):   # from text; and from a section, which has no header
+        graph = small_graph()
+        graph["edges"].append({"id": "edge:HJEMLER:text", "type": "HJEMLER", "from": source, "to": S1, "evidence": evidence})
+        path = tmp_path / "graph.json"
+        path.write_text(json.dumps(graph), "utf-8")
+        build = Build([Input(name="law_graph", path=str(path), source="lovdata", licence="NLOD-2.0", licence_verified=True, attribution="Lovdata, NLOD 2.0")])
+        lawgraph.run(build, {})
+        assert [c["check"] for c in build.checks if not c["passed"]] == [name]
 
 
 def test_the_feed_of_last_changes_is_made_from_the_build_alone(tmp_path: Path):

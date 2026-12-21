@@ -44,7 +44,8 @@ async function measure(width, hash) {
   return out;
 }
 // The picture on a page of a document, a section, a form or an EU act, built by the page's own focusGraph with a given
-// number of boxes around the centre, and the pairs of boxes that lie on top of each other in it (issue #309).
+// number of boxes around the centre: the pairs of boxes that lie on top of each other in it (issue #309), the lines that
+// run behind a box they do not end at (issue #335), and the kinds of link whose boxes stand on both sides of the centre.
 function picture(win, doc, groups) {
   const figure = win.focusGraph({ label: "midten", sub: "" }, groups);
   doc.getElementById("view").append(figure);
@@ -55,8 +56,23 @@ function picture(win, doc, groups) {
     if (a.x < 0 || a.y < 0 || a.x + a.width > view.width || a.y + a.height > view.height) outside++;
     for (const b of boxes.slice(i + 1)) if (a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height) overlaps++;
   }
+  // The boxes and the lines are drawn in the same order, and the centre's box last. A line may touch its own box and the centre's.
+  let behind = 0;
+  for (const [i, line] of [...svg.querySelectorAll("line")].entries()) {
+    const [x1, y1, x2, y2] = ["x1", "y1", "x2", "y2"].map(n => +line.getAttribute(n));
+    boxes.forEach((b, j) => {
+      if (j === i || j === boxes.length - 1) return;
+      for (let t = 0; t <= 1; t += 1 / 1000) {
+        const x = x1 + (x2 - x1) * t, y = y1 + (y2 - y1) * t;
+        if (x > b.x && x < b.x + b.width && y > b.y && y < b.y + b.height) { behind++; return; }
+      }
+    });
+  }
+  const sides = {};
+  [...svg.querySelectorAll("a")].forEach((a, i) => { if (i < boxes.length - 1) (sides[a.getAttribute("aria-label").split(":")[0]] ||= new Set()).add(Math.sign(boxes[i].x + boxes[i].width / 2 - view.width / 2)); });
+  const split = Object.values(sides).filter(s => s.has(-1) && s.has(1)).length;
   figure.remove();
-  return { boxes: boxes.length, overlaps, outside };
+  return { boxes: boxes.length, overlaps, outside, behind, split };
 }
 async function pictures() {
   const frame = document.createElement("iframe");

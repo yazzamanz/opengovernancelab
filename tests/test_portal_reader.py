@@ -79,7 +79,7 @@ REQUESTS: list[tuple[str, dict]] = [
     (f"/documents/{LAW}/forms", {"limit": 200}),
     ("/forms", {"limit": 200}),
     (f"/forms/{FORM}", {}),
-    ("/forms-not-in-packs", {"limit": 200}),
+    ("/forms-not-in-packs", {"limit": 200}), ("/form-links", {"limit": 200}),
     ("/duties", {"limit": 200}), (f"/documents/{LAW}/duties", {"limit": 200}), (f"/sections/{S2}/duties", {}),
     ("/screening", {"by": "duty_candidates", "limit": 200}),
     ("/screening", {"limit": 200}), ("/screening", {"by": "forms", "limit": 200}), ("/screening", {"by": "references_from_others", "kind": "law", "limit": 200}),
@@ -425,17 +425,18 @@ def test_a_service_types_page_lists_the_rest_of_each_chapter_without_giving_it_a
 
 def test_a_basis_read_from_running_text_is_never_shown_or_counted_as_issued_under():
     """Issue #174: the words "hjemmel i" in running text are often a mention of a provision, not the provision's own basis.
-    Only a basis a regulation's header names is "gitt med hjemmel her"; the other kind is shown under its own name."""
+    Only a basis a regulation's header names is "gitt med hjemmel her"; the other has a type and a name of its own."""
     page = portal_page(ROOT / "site" / "portal")
-    assert 'const HEADER_BASIS = "metadata basedOn";' in page
-    assert 'const issuedUnder = r => r.type === "HJEMLER" && r.evidence === HEADER_BASIS;' in page
-    assert 'const basisInText = r => r.type === "HJEMLER" && r.evidence !== HEADER_BASIS;' in page
-    # Every other place that picks HJEMLER rows does it through the two; the service type page takes all and splits them at once.
+    assert 'const issuedUnder = r => r.type === "HJEMLER";' in page
+    assert 'const basisInText = r => r.type === "HJEMMEL_IN_TEXT";' in page
+    assert 'HJEMMEL_IN_TEXT: "nevner som hjemmel i teksten"' in page and 'HJEMMEL_IN_TEXT: "steder der ordene «hjemmel i» står i teksten"' in page
+    assert "metadata basedOn" not in page   # the type alone tells the two apart
+    # Every other place that picks one of the two types does it through these.
     # The Explore view (site/portal/src/explore.js) is left out here: its HJEMLER links come from /v1/explore, which holds only
     # those a regulation's header names (test_the_explore_slice_never_takes_hjemmel_i_in_running_text_for_the_basis_...).
     explore = (ROOT / "site" / "portal" / "src" / "explore.js").read_text("utf-8")
-    picks = [line.strip() for line in page.replace(explore, "").splitlines() if '"HJEMLER"' in line and "const issuedUnder" not in line and "const basisInText" not in line]
-    assert picks == ['const under = incoming ? incoming.data.filter(r => r.type === "HJEMLER") : [];'], picks
+    picks = [line.strip() for line in page.replace(explore, "").splitlines() if ('"HJEMLER"' in line or '"HJEMMEL_IN_TEXT"' in line) and "const issuedUnder" not in line and "const basisInText" not in line]
+    assert picks == [], picks
     assert 'hjemmeltekst: { label: "Nevner dette som hjemmel i teksten"' in page
     for use in ("incoming.data.filter(issuedUnder).map(fromNode)", "incoming.data.filter(basisInText).map(fromNode)", "byDocument(issuedUnder)", "byDocument(basisInText)",
                 "const basis = incoming.data.filter(issuedUnder), inText = incoming.data.filter(basisInText)"):

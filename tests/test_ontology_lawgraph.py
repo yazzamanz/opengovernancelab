@@ -53,7 +53,7 @@ def graph():
         edge("HENVISER_TIL", para["id"], s28["id"]),       # paragraph inside another section of the same law
         edge("HENVISER_TIL", h2["id"], s28["id"]),         # the same section again
         edge("HJEMLER", REG, s28["id"], "metadata basedOn"),  # a regulation issued under it, from its header
-        edge("HJEMLER", r2["id"], s28["id"], "hjemmel i"),  # running text in another regulation says "hjemmel i"
+        edge("HJEMMEL_IN_TEXT", r2["id"], s28["id"], "hjemmel i"),  # running text in another regulation says "hjemmel i"
         edge("HENVISER_TIL", r1["id"], s28["id"]),
         edge("HENVISER_TIL", s29["id"], s28["id"]),        # from inside the same law
         edge("HENVISER_TIL", m1["id"], FVL),                # to the law as a whole
