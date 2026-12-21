@@ -17,7 +17,7 @@ The pages are one HTML file with addresses after `#` (for example `#lab/…`, `#
 
 ## Data files
 
-- [data/build.json](data/build.json): the build: its inputs with source, licence and date, the checks it passed, and the tables.
+- [data/build.json](data/build.json): the build: its inputs with source, licence and date (`provenance`), the caveats that go with the data, notes from the build steps, and the tables.
 - [data/documents.json](data/documents.json): every law and regulation, one array per document: id (for example `law:2005-06-17-64`), kind, number, title, short title, then counts.
 - [data/section_ids.txt](data/section_ids.txt): the id of every section.
 - `data/doc/{id}.json`, with the colon in the id written as a hyphen (for example `data/doc/law-2005-06-17-64.json`): one document with its sections, text, references in and out, EU acts and change notes.
