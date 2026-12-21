@@ -42,7 +42,7 @@ What the rule on shape gives up: an entry that describes its acts before naming 
 
 ## The portal page
 
-`site/portal/index.html` and `site/portal/reader.js` are two static files. The page reads the API, or the build written as plain files: word search, a document, a section with what refers to it and what it refers to, and the documents that link an EU act. It has no build step and holds no data.
+`site/portal/index.html` and `site/portal/reader.js` are two static files. The page reads the API, or the build written as plain files: word search, a document, a section with what refers to it and what it refers to, and the documents that link an EU act. It holds no data. Since issue #179 the page is kept as parts under `site/portal/src/` (`page.html`, the styles, and one script file per group of views). `python -m ogl_publish export` and `serve` join them into the one `index.html` that is published, and `python -m ogl_publish page --out site/portal/index.html` writes it for a look on your own machine. The joined page is not committed.
 
 ## Putting it on a static host (ADR 0003)
 

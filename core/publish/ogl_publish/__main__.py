@@ -20,7 +20,7 @@ LOVDATA = "Inneholder data under Norsk lisens for offentlige data (NLOD 2.0) til
 
 def _build(args: argparse.Namespace) -> int:
     # The steps read the sources and need the parser; loading and serving a build do not, so they are imported here.
-    from .steps import changedsections, changes, duties, euacts, forms, lawcases, lawgraph, origin, screening, servicecosts, services
+    from .steps import changedsections, changes, duties, euacts, forms, kostrafunctions, lawcases, lawgraph, origin, screening, servicecosts, services
 
     steps = [lawgraph.run, euacts.run, changes.run]
     if args.forms or args.form_links:
@@ -74,6 +74,11 @@ def _build(args: argparse.Namespace) -> int:
         inputs.append(Input(name=services.CATALOGUE, path=str(args.catalogue_services), source="fdk", licence="CC0-1.0 (as the dataset's page states it; not marked verified in the contract)",
                             licence_verified=False, attribution=FDK, content_sha256=services.records_sha256(args.catalogue_services), sha256_covers=services.COVERS))
         steps.append(services.run)  # after forms and service areas: it points at both
+    if args.kostra_functions:
+        # SSB's sums for the whole country per KOSTRA function (issue #191). SSB states CC BY 4.0; the contract does not mark it verified.
+        inputs.append(Input(name=kostrafunctions.INPUT, path=str(args.kostra_functions), source="ssb-kostra", licence="CC-BY-4.0 (as SSB states it; not marked verified in the contract)",
+                            licence_verified=False, attribution=SSB, content_sha256=kostrafunctions.records_sha256(args.kostra_functions), sha256_covers=kostrafunctions.COVERS))
+        steps.append(kostrafunctions.run)  # after services: it names the service types of each function
     if args.duties:
         # This project's own reading of the laws in the graph: the words are Lovdata's, the marking is ours and is not reviewed.
         inputs.append(Input(name=duties.INPUT, path=str(args.duties), source="lovdata, read by ogl_ontology.duties", licence="NLOD-2.0",
@@ -125,6 +130,11 @@ def _serve(args: argparse.Namespace) -> int:
         path = environ.get("PATH_INFO", "/")
         if site is None or path.startswith("/v1"):
             return api(environ, start_response)
+        if path in ("/", "/index.html"):  # the page joined from its parts on each request, so an edit shows at once
+            from .portal import page
+
+            start_response("200 OK", [("Content-Type", kinds[".html"]), ("Cache-Control", "no-cache")])
+            return [page(site).encode("utf-8")]
         target = (site / (path.lstrip("/") or "index.html")).resolve()
         if site not in target.parents or not target.is_file() or target.suffix not in kinds:
             start_response("404 Not Found", [("Content-Type", "text/plain; charset=utf-8")])
@@ -136,6 +146,17 @@ def _serve(args: argparse.Namespace) -> int:
     with make_server(args.host, args.port, app) as server:  # for a person at a desk; production runs the same app under a WSGI server
         print(f"build {app.manifest['build_id']} on http://{args.host}:{args.port}/v1/openapi.json", file=sys.stderr)
         server.serve_forever()
+    return 0
+
+
+def _page(args: argparse.Namespace) -> int:
+    from .portal import page
+
+    text = page(args.site)
+    if args.out:
+        args.out.write_text(text, "utf-8")
+    else:
+        sys.stdout.write(text)
     return 0
 
 
@@ -154,6 +175,7 @@ def main(argv: list[str] | None = None) -> int:
     build.add_argument("--kommune-costs", type=Path, help="kommune_service_costs.jsonl from core/ontology/lab/run_kommune_costs.py: KOSTRA accounts and users per service area")
     build.add_argument("--service-types", type=Path, help="service_types.jsonl from python -m ogl_ontology.services: the project's draft list of the services of kommuner")
     build.add_argument("--catalogue-services", type=Path, help="fdk_services.jsonl from python -m public_services fdk: the services in Felles datakatalog")
+    build.add_argument("--kostra-functions", type=Path, help="ssb_kostra_function_totals.jsonl from python -m ssb_pxweb function-totals: the whole country's spending per KOSTRA function")
     build.add_argument("--duties", type=Path, help="kommune_duty_sections.jsonl from python -m ogl_ontology.duties, run on the same graph")
     build.add_argument("--retrieved-at", help="when the packs were fetched")
     build.add_argument("--out", type=Path, required=True, help="the folder that holds builds")
@@ -169,6 +191,10 @@ def main(argv: list[str] | None = None) -> int:
     exporter.add_argument("--site", type=Path, help="the portal's files to put at the top of the folder, for example site/portal")
     exporter.add_argument("--site-url", help="the address the folder is served at; with it the feeds of last changes are written")
     exporter.set_defaults(run=_export)
+    joiner = commands.add_parser("page", help="write the portal page joined from its parts in site/portal/src (issue #179)")
+    joiner.add_argument("--site", type=Path, default=Path("site/portal"), help="the portal's folder, with its parts in src/")
+    joiner.add_argument("--out", type=Path, help="the file to write; without it the page goes to standard output")
+    joiner.set_defaults(run=_page)
     serve = commands.add_parser("serve", help="answer from a database file on this machine")
     serve.add_argument("database", type=Path)
     serve.add_argument("--site", type=Path, help="a folder of the portal's files to serve beside the API, for example site/portal")

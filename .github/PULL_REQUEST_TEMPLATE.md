@@ -20,7 +20,7 @@ Closes or works on #
 
 ## Checklist
 
-- [ ] Real data only; nothing invented, scored, ranked or summarised by a model
+- [ ] Real data only; nothing invented. Anything a model proposed or summarised is marked as AI on the page and carries `generated_by` and `review_status: unreviewed` in the data (AGENTS.md rule 4)
 - [ ] No private person named; no token, key or new dependency
 - [ ] Drafts are marked unreviewed in the data and "Ikke validert" on the page
 - [ ] No change to workflows, `netlify.toml`, `netlify/functions/` or the build script, unless the issue says so

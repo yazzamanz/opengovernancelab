@@ -1,0 +1,71 @@
+"use strict";
+const view = document.getElementById("view");
+const TYPE = { HENVISER_TIL: "viser til", HJEMLER: "har hjemmel i", ENDRER: "endrer", OPPHEVER: "opphever" };
+const TYPE_IN = { HENVISER_TIL: "henvisninger", HJEMLER: "hjemler (fra forskriftens hode, eller fra ordene «hjemmel i» i teksten)", ENDRER: "endringer", OPPHEVER: "opphevelser" };
+// A HJEMLER edge is of two kinds (issue #174). A regulation's header names the provisions it is issued under ("metadata basedOn"):
+// that is "gitt med hjemmel her". The words "hjemmel i" in running text are read as a basis too, and are often a mention of
+// another provision, not the provision's own basis; those are shown under their own name and never counted as issued under.
+const HEADER_BASIS = "metadata basedOn";
+const issuedUnder = r => r.type === "HJEMLER" && r.evidence === HEADER_BASIS;
+const basisInText = r => r.type === "HJEMLER" && r.evidence !== HEADER_BASIS;
+const KIND = { law: "Lov", forskrift: "Forskrift" };
+
+function el(tag, attrs, ...children) {
+  const node = document.createElement(tag);
+  for (const [key, value] of Object.entries(attrs || {})) {
+    if (value === null || value === undefined || value === false) continue;
+    if (key === "class") node.className = value; else if (key === "onclick") node.addEventListener("click", value); else node.setAttribute(key, value);
+  }
+  for (const child of children.flat(Infinity)) if (child !== null && child !== undefined && child !== false) node.append(child.nodeType ? child : document.createTextNode(String(child)));
+  return node;
+}
+const enc = encodeURIComponent;
+const link = (hash, text) => el("a", { href: "#" + hash }, text);
+const docName = (title, short) => short ? short.split(" – ")[0] : title;
+function marked(snippet) {  // "[word]" from the API becomes <mark>word</mark>; everything is set as text
+  const out = [];
+  for (const part of String(snippet || "").split(/(\[[^\]]*\])/)) out.push(part.startsWith("[") && part.endsWith("]") ? el("mark", {}, part.slice(1, -1)) : part);
+  return out;
+}
+function caveats(body) {
+  const lines = body.caveats_nb && body.caveats_nb.length ? body.caveats_nb : body.caveats;
+  if (!lines || !lines.length) return null;
+  return el("div", { class: "note", role: "note" }, el("strong", {}, "Les dette først"),
+    el("ul", {}, lines.map(c => el("li", body.caveats_nb && body.caveats_nb.length ? {} : { lang: "en" }, c))));
+}
+// The sources of everything on the view: the main answer's, and those of any other answer shown with it (forms).
+// What is the case for a licence that is not marked as verified. The words follow the input's own text, source by source:
+// one publisher has confirmed nothing, another names no licence for the files, a third states the licence itself and
+// only this project's own check is missing.
+const LICENCE_NOTES = {
+  "not confirmed by the publisher": "ikke bekreftet av utgiveren",
+  "not stated for these files by the publisher": "utgiveren oppgir ingen lisens for akkurat disse filene",
+  "as SSB states it; not marked verified in the contract": "slik SSB selv oppgir den; prosjektet har ikke kontrollert vilkårene",
+  "as the dataset's page states it; not marked verified in the contract": "slik datasettets side oppgir den; prosjektet har ikke kontrollert vilkårene",
+};
+const licenceNote = licence => { const m = /\((.*)\)\s*$/.exec(licence || ""); return (m && LICENCE_NOTES[m[1]]) || "ikke kontrollert av prosjektet"; };
+function foot(body, ...others) {
+  const footer = document.getElementById("foot");
+  footer.replaceChildren();
+  if (!body) return;
+  const pill = document.getElementById("status");
+  const newest = [(body.build.law_data_as_of || {}).laws, (body.build.law_data_as_of || {}).regulations].filter(Boolean).sort().pop();
+  const asOf = body.build.law_data_as_of || {};
+  if (newest) { pill.hidden = false; pill.replaceChildren("Lover per " + day(asOf.laws) + " · forskrifter per " + day(asOf.regulations)); }
+  const dates = body.build.law_data_as_of || {};
+  footer.append(
+    el("p", {}, el("strong", {}, "Betaversjon. Lovgraf Norge er et privat initiativ og et åpent kildekodeprosjekt, ikke en tjeneste fra en offentlig myndighet.")),
+    el("p", {}, "Lovdata endret sist lovene ", (dates.laws || "ukjent").slice(0, 10), " og forskriftene ", (dates.regulations || "ukjent").slice(0, 10),
+       ". Lovdata endrer filene hver natt; denne siden følger ikke med før et nytt bygg er lagt ut. Bygg ", el("code", {}, body.build.id), "."),
+    ...[...new Set([body, ...others.filter(Boolean)].flatMap(b => b.provenance).map(p => JSON.stringify([p.attribution, p.licence_verified ? (p.licence || "ikke oppgitt") + " (bekreftet)." : (p.licence || "ikke oppgitt").replace(/\s*\(.*\)$/, "") + " (" + licenceNote(p.licence) + ")."])))]
+      .map(line => JSON.parse(line)).map(([attribution, licence]) => el("p", {}, attribution, " Lisens: ", licence)));
+}
+function more(body, load) {
+  if (!body.page || !body.page.next_after) return null;
+  const button = el("button", { type: "button" }, "Vis flere");
+  button.addEventListener("click", async () => { button.disabled = true; await load(body.page.next_after, button); });
+  return button;
+}
+function show(...nodes) { view.replaceChildren(...nodes.flat(4).filter(n => n !== null && n !== undefined && n !== false)); }
+function fail(error) { show(el("p", { class: "error", role: "alert" }, "Det gikk ikke: " + error.message)); foot(null); }
+

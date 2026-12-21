@@ -37,7 +37,7 @@ A Claude session's memory, its transcript and its scratch folders belong to the 
 
 ## 3. Rules the product keeps
 
-They are in `AGENTS.md`, section 4, and hold for the builder as for anyone: real data only; no new source without the owner; no private person named; nothing scored, ranked, proposed or summarised by a model; nothing claimed that is not so; `licence_verified` honest; generated data not committed. In addition, from the work so far:
+They are in `AGENTS.md`, section 4, and hold for the builder as for anyone: real data only; no new source without the owner; no private person named; a model may propose and summarise only when the page and the data mark it as AI, and never decides (changed by the owner on 21 Dec 2026, after this note was written); nothing claimed that is not so; `licence_verified` honest; generated data not committed. In addition, from the work so far:
 
 - No automated request to lovdata.no pages; only Lovdata's open packs. regjeringen.no only where robots.txt allows, three seconds apart, cached, only the address shapes the connector has. No response texts and no lists of responses from consultations.
 - A document or section that is not in the data is never called repealed. A lower figure is never called a saving. Figures belong to the service area, never the section. Duty rows are candidates. Counts in the screening list are counts: no score, ranking or "proposal".
@@ -69,7 +69,7 @@ The repository is `yazzamanz/opengovernancelab` on GitHub (public). Its name is 
 
 Live on the portal: the law graph with references, EU acts, change history, Storting decisions and votes, forms, duty candidates, service types, cost and users for seven service areas with projection, changed sections with a feed, the lab, the kommune page as a workspace, "Vis som" with seven roles, copy as note and copy for an AI assistant, `llms.txt`.
 
-Decided on 21 Dec and merged or merging as this is written, each on the owner's yes to QA: the weekly read of regjeringen.no consultations (PR 148; the first fill runs over the Sundays that follow, at the builder's advice), the contributor instructions with `AGENTS.md`, `CONTRIBUTING.md`, the issue forms and the page "Bidra" (PR 169), and contributing without a GitHub account (PR 170). `gh pr list` says what is open now.
+Decided on 21 Dec and merged or merging as this is written: on the owner's yes to QA, the weekly read of regjeringen.no consultations (PR 148; the first fill runs over the Sundays that follow, at the builder's advice) and the contributor instructions with `AGENTS.md`, `CONTRIBUTING.md`, the issue forms and the page "Bidra" (PR 169); and contributing without a GitHub account (PR 170), which the owner's yes did not name. `gh pr list` says what is open now.
 
 Next, in the builder's order:
 1. The Utreder workspace (issue #161): the lab as a stepwise case, and a note laid out after utredningsinstruksen's questions.
