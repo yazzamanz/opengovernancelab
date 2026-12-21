@@ -188,9 +188,10 @@
     "lab"
    ],
    "existing_tests": [
-    "tests/test_duties.py::test_the_committed_sample_and_labels_fit_together"
+    "tests/test_duties.py::test_the_committed_sample_and_labels_fit_together",
+    "tests/test_labelled_counts.py::test_every_reader_has_a_labelled_count_made_for_its_version"
    ],
-   "new_work": "issue: method_version bump requires a fresh count",
+   "new_work": "done in #259: counts.json beside each labelled sample, held to the version in the code",
    "issues": [
     259
    ]

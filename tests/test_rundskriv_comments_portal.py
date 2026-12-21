@@ -138,6 +138,7 @@ def test_the_section_shows_the_directorates_words_whole_with_source_date_and_lic
     assert "Kilde: Helsedirektoratet. Lisens: " + LICENCE_NB in words
     assert "Siste faglige endring 28.5.2025" in words and "Prøveloven med kommentarer" in words
     assert "proveloven-med-kommentarer" not in words                                       # the title, not the address slug (issue #247)
+    assert "Fra rundskrivet Prøveloven med kommentarer, 1. Formål · " in words            # and the chapter apart from it (issue #261)
     assert [d for d in find(shown, "div") if d["attrs"].get("class") == "text"] == [{"tag": "div", "attrs": {"class": "text"}, "children": [COMMENT]}]
     hrefs = [a["attrs"]["href"] for a in find(shown, "a")]
     row = body["data"][0]
@@ -182,3 +183,30 @@ def test_the_views_ask_for_the_comments_and_show_nothing_without_them():
     assert 'api("/sections/" + enc(id) + "/comments").catch(() => null)' in page and "commented ? commentsBlock(commented) : null" in page
     assert 'api("/documents/" + enc(id) + "/comments").catch(() => null)' in page and "commented ? commentedSections(commented) : null" in page
     assert "const commented = comments && comments.data.length ? comments : null;" in page   # an empty list shows nothing
+
+
+# --- a service type's page (issue #278) --------------------------------------------------------------------------
+
+READ = "Helsedirektoratets kommentarer fra rundskriv «med kommentarer» står på siden til hver paragraf som har en. Andre rundskriv og veiledere er ikke lest inn."
+
+
+@needs_node
+@pytest.mark.parametrize("fixture, expected, absent", [
+    ("built", READ, "De er ikke lest inn ennå"),
+    ("without", "Rundskriv og veiledere er ikke lest inn.", "Helsedirektoratets kommentarer"),
+])
+def test_a_service_types_page_says_which_rundskriv_the_build_has_read(request, fixture, expected, absent):
+    folder, api = request.getfixturevalue(fixture)
+    answers, _ = run_reader(folder, [(f"/sections/{S1}/comments", {})])   # what the page is given on this build
+    bases = [{"document_id": LAW, "document_title": "Prøveloven", "document_short_title": None}]
+    shown = render("typeNotIncluded", {"__args": [bases, False, answers[0].get("body")]})
+    words = text(shown)
+    assert words.startswith("Ikke med: resten av loven (se hele Prøveloven)") and words.endswith(expected) and absent not in words
+    assert [a["attrs"]["href"] for a in find(shown, "a")] == ["#document/" + LAW.replace(":", "%3A")]
+
+
+def test_a_service_types_page_asks_the_build_for_its_comments():
+    page = portal_page(ROOT / "site" / "portal")
+    view = page[page.index("async function serviceTypeView(id) {"):page.index("async function catalogueView() {")]
+    assert 'api("/sections/" + enc(b.section_id) + "/comments").catch(() => null)' in view
+    assert "typeNotIncluded(read.map(r => r.basis), (t.chapters || []).length, read.map(r => r.comments).find(Boolean))" in view

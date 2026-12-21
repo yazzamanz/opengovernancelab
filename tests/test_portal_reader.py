@@ -407,7 +407,7 @@ def test_a_service_types_page_gives_the_laws_own_text_and_the_regulations_under_
     assert "Krav til tjenesten kan også stå i andre paragrafer og i forskrifter som ikke vises her." in page and "Hva loven sier om tjenesten" not in page and "kravene til tjenesten står" not in page
     assert "under.filter(issuedUnder)" in page and "Forskrifter som oppgir paragrafen som hjemmel (" in page
     assert "Det kan være en omtale av paragrafen og ikke bestemmelsens egen hjemmel:" in page
-    assert "rundskriv og veiledere, som ofte sier mest om hvordan kravene skal forstås. De er ikke lest inn ennå." in page
+    assert "rundskriv og veiledere, som ofte sier mest om hvordan kravene skal forstås. " in page                              # and what of them is read in: test_rundskriv_comments_portal.py
     assert '"Les lovteksten")' in page and "Les lovteksten og kravene" not in page                                               # the way in from the kommune page
 
 

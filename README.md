@@ -21,6 +21,7 @@ Humans provide intent, constraints, and values. Agents execute, integrate, simul
 - Architecture (5-layer Norwegian stack + roadmap): [`docs/architecture.md`](docs/architecture.md)
 - Foundational agent (issue #1): [`core/agents/law_graph_agent/`](core/agents/law_graph_agent/)
 - Project knowledge base (consolidated notes from the OpenGovernance.ai project: legal framework, architecture, pilot plan, open questions): [`docs/notes/project-knowledge-base.md`](docs/notes/project-knowledge-base.md)
+- Report a vulnerability or a harmful error: [`SECURITY.md`](SECURITY.md)
 - Charter reference: [`Lovgraf_Norge_Digdir_Strategi.pdf`](Lovgraf_Norge_Digdir_Strategi.pdf) — a **proposal to Digitaliseringsdirektoratet (Digdir)**, prepared as a basis for a pilot decision; **not** issued or endorsed by Digdir. See [`Lovgraf_Norge_Digdir_Strategi.NOTE.md`](Lovgraf_Norge_Digdir_Strategi.NOTE.md).
 
 ## Phase 1 quick start
