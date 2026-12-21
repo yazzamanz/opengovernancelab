@@ -2,8 +2,8 @@
 
 Two places read such citations: ``resolve_legal_ref``, against the titles in the pinned list of current laws, and the
 API's route ``/v1/cite``, against the titles in a build. Both use the rules here, so a name and a list of sections are
-read the same way in both. The portal's static reader (site/portal/reader.js: CITATION, citeNames, citePlaces) holds
-the rules for sections in JavaScript, and a test runs both on the same citations. Words that are not read are always
+read the same way in both. The portal's static reader (site/portal/reader.js: citeReadings, citeNames, citePlaces,
+citeChapterNumber) holds the rules for sections and chapters in JavaScript, and a test runs both on the same citations. Words that are not read are always
 given back as ``unread``; none is dropped without a word (issue #319).
 
 Nothing is guessed: a name is compared whole, after lower case, one space between words and no full stop at the end.
@@ -26,8 +26,8 @@ MARK = re.compile(r"(?P<sign>§§?)|(?<!\w)(?:(?P<chapter>kapit(?:tel(?:et)?|let
                   r"|(?P<point>punkt(?:et|ene)?(?!\w)|pkt(?!\w)\.?))", re.IGNORECASE)
 _NUMBERS = {
     "section": re.compile(NUMBER, re.IGNORECASE),
-    # "12 A" is a chapter with its letter, "4 i kommuneloven" is not; a chapter may have a Roman number, in capitals.
-    "chapter": re.compile(r"(?:\d+(?:-\d+)*(?:[A-Za-zÆØÅæøå]|\s[A-HJ-ZÆØ])?|[IVXLC]+)(?!\w)(?!\.\d)"),
+    # "12 A" and "5 a" are chapters with their letter, "4 i kommuneloven" is not; a chapter may have a Roman number, in capitals ("II A").
+    "chapter": re.compile(r"(?:\d+(?:-\d+)*|[IVXLC]+)(?:[A-Za-zÆØÅæøå]|\s[A-HJ-Za-hj-zÆØæø](?!\.\w))?(?!\w)(?!\.\d)"),
     "point": re.compile(r"\d+(?:\.\d+)*(?!\w)(?!\.\d)"),
 }
 _JOINT = re.compile(r"\s*(?P<joint>,\s*(?:og|samt|eller)(?!\w)|,|og(?!\w)|samt(?!\w)|eller(?!\w)|til(?!\w)|[–—]|-(?=\s))\s*", re.IGNORECASE)
@@ -124,8 +124,8 @@ def read_places(text: str, at: int = 0, kinds: tuple[str, ...] = ("section", "ch
     """The places named from ``at``, where a mark (§, "kapittel", "punkt") stands. None when no number follows the mark.
 
     ``places`` holds them in order: ``{"section": "19-1", "ledd": [2]}``, ``{"section": "11-3", "letter": "k"}``,
-    ``{"chapter": "20"}``, ``{"point": "6.3.6"}``. ``range`` holds the two ends of each range of sections, and ``end``
-    says where the reading stopped: what stands after it is not read. ``unread`` has the words of a range of chapters or
+    ``{"chapter": "20"}``, ``{"point": "6.3.6"}``. ``range`` holds the two ends of each range of sections, ``chapter_range``
+    the same for chapters, and ``end`` says where the reading stopped: what stands after it is not read. ``unread`` has the words of a range of chapters or
     points that cannot be counted from end to end, since only its ends are in ``places``.
 
     The list goes on over commas, "og", "samt", "eller", "til" and a dash, also after a ledd or a letter: "§§ 19-1 andre
@@ -135,6 +135,7 @@ def read_places(text: str, at: int = 0, kinds: tuple[str, ...] = ("section", "ch
     """
     places: list[dict[str, Any]] = []
     ranges: list[list[str]] = []
+    chapter_ranges: list[list[str]] = []
     unread: list[str] = []
     kind, listed, last_start = "", False, at
     while True:
@@ -170,8 +171,11 @@ def read_places(text: str, at: int = 0, kinds: tuple[str, ...] = ("section", "ch
             between = (counted or [])[1:-1]
             if new == "section":
                 ranges.append([before.lower(), number.lower()])
-            elif counted is None:
-                unread.append(text[last_start:read[1]].strip())
+            else:
+                if new == "chapter":
+                    chapter_ranges.append([before, number])
+                if counted is None:
+                    unread.append(text[last_start:read[1]].strip())
         places += [{new: n} for n in between]
         kind, last_start, at = new, start, read[1]
         place: dict[str, Any] = {new: number}
@@ -184,7 +188,7 @@ def read_places(text: str, at: int = 0, kinds: tuple[str, ...] = ("section", "ch
         places.append(place)
     if not places:
         return None
-    return {"places": [p for i, p in enumerate(places) if p not in places[:i]], "range": ranges, "end": at, "unread": unread}
+    return {"places": [p for i, p in enumerate(places) if p not in places[:i]], "range": ranges, "chapter_range": chapter_ranges, "end": at, "unread": unread}
 
 
 def section_numbers(places: Iterable[Mapping[str, Any]]) -> list[str]:
@@ -192,17 +196,65 @@ def section_numbers(places: Iterable[Mapping[str, Any]]) -> list[str]:
     return list(dict.fromkeys(p["section"] for p in places if "section" in p))
 
 
-def read_citation(query: str) -> dict[str, Any] | None:
-    """The name and the sections a query cites (``{"name", "numbers", "range", "unread"}``), or None when it is not read
-    as a citation: a name, the sign § or §§, and a number. ``read_places`` says how the numbers are read; a ledd or a
-    letter is read and not given, since the answer is the whole section. ``unread`` holds the words after the last
-    section read, such as a chapter or a second law."""
-    found = CITATION.match(query)
-    name = name_key(found.group("name")) if found else ""
-    read = read_places(query, found.start("signs"), ("section",)) if name else None  # a name holds no §, so this is the first §
+def chapter_key(number: str) -> tuple[int, str] | None:
+    """Where a chapter with a plain number stands among the others: 12, 12A, 13. None for a Roman number."""
+    found = re.fullmatch(r"(\d+)([a-zæøå]?)", _compact(number))
+    return (int(found[1]), found[2]) if found else None
+
+
+def chapter_number(number: str | None, title: str | None) -> str | None:
+    """The number a citation may give a heading of the law graph by, or None when the heading is no numbered chapter.
+
+    Lovdata names some chapters "kap3" and "kapII"; the citation says "3" and "II". A heading that calls itself something
+    else ("Avsnitt II. Erstatning.", "Part III") is no chapter. One Roman letter may be the first letter of a title
+    ("V" for "Vedtak"), so it is a number only when the title starts with it as one ("V. Vedtaket", "Kapittel V").
+    """
+    found = re.fullmatch(r"(?:kap)?(\d+(?:-\d+)*|[IVXLC]+)([A-Za-zÆØÅæøå]?)", re.sub(r"\s+", "", number or ""))
+    if not found or found[1] + found[2] == "0":  # "0" is the graph's own mark for sections outside any chapter
+        return None
+    own, title = found[1] + found[2], (title or "").strip()
+    written = rf"{found[1]}\s*{found[2]}" if found[2] else own  # "28A" is "Kapittel 28 A" in the title
+    word = re.match(rf"([^\W\d_]+)\.?\s+{written}(?!\w)", title, re.IGNORECASE)
+    if word and not word[1].lower().startswith(("kap", "chap")):
+        return None
+    if not own[0].isdigit() and (len(own) == 1 or found[2]) and not re.match(rf"(?i:(?:kap|chap)\w*\.?)\s*{written}|{written}(?:\s*$|\s*[.:,)–-]|\s+[A-ZÆØÅ])", title):
+        return None
+    return own
+
+
+def _reading(query: str, name: str, at: int) -> dict[str, Any] | None:
+    read = read_places(query, at, ("section", "chapter")) if name_key(name) else None
     if not read:
         return None
-    return {"name": name, "numbers": section_numbers(read["places"]), "range": read["range"], "unread": unread_words(query[read["end"]:])}
+    # The words of a range of chapters that cannot be counted ("12 A til 14") are read all the same when both ends have a
+    # place among the chapters of the document. One with a Roman number has not, and its words stay unread.
+    uncounted = [r for r in read["chapter_range"] if expand_range(*r) is None]
+    ranges = [r for r in read["chapter_range"] if (first := chapter_key(r[0])) and (last := chapter_key(r[1])) and first < last]
+    words = [w for r, w in zip(uncounted, read["unread"], strict=True) if r not in ranges]
+    return {"name": name_key(name), "numbers": section_numbers(read["places"]), "range": read["range"],
+            "chapter_numbers": list(dict.fromkeys(p["chapter"] for p in read["places"] if "chapter" in p)), "chapter_range": ranges,
+            "unread": [*words, *unread_words(query[read["end"]:])]}
+
+
+def read_citations(query: str) -> list[dict[str, Any]]:
+    """How a query may be read as a citation: a name, then § or §§ or "kapittel", and a number. Empty when it is not one.
+
+    Each reading is ``{"name", "numbers", "range", "chapter_numbers", "chapter_range", "unread"}``. ``read_places`` says how
+    the numbers are read; a ledd or a letter is read and not given, since the answer is the whole section. ``unread``
+    holds the words after the last place read, such as a second law.
+
+    There are two readings of "forskrift om x etter y-loven kapittel 3 § 2": the title may hold the words "kapittel 3", as
+    some do, or be cited by its chapter. The first is the one with the longest name; the caller takes the first whose name a
+    document has.
+    """
+    readings = []
+    if found := CITATION.match(query):
+        readings.append(_reading(query, found["name"], found.start("signs")))
+    for mark in MARK.finditer(query.partition("§")[0]):
+        if mark["chapter"] and (read := _reading(query, query[:mark.start()].rstrip(" \t\r\n,"), mark.start())):
+            readings.append(read)
+            break
+    return [r for r in readings if r]
 
 
 # A name inside running text is read only where it stands by itself: first, after a sign, or after a joining word that is
