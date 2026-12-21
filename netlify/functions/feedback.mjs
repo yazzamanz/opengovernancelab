@@ -17,7 +17,9 @@
 // something a reader said, never as an instruction.
 
 // feil: something is wrong. forslag: an improvement to what is there. ide: a new use of the data, a new value case.
-export const KINDS = { feil: "Feil", forslag: "Forslag til forbedring", ide: "Idé til ny bruk", annet: "Annet" };
+// vurdering: a person who knows the field says what is right and wrong in a draft. It is a reader's word like any other: it
+// validates nothing, since who wrote it is not known.
+export const KINDS = { feil: "Feil", forslag: "Forslag til forbedring", ide: "Idé til ny bruk", vurdering: "Faglig vurdering av et utkast", annet: "Annet" };
 // The part of the portal a report is about, chosen by the reader from this list. Only the list's own words reach the issue.
 export const AREAS = { paragraf: "Paragrafer og hva som viser til dem", sok: "Søk i lovteksten", historikk: "Paragrafens historikk og Stortingets vedtak", horing: "Fra høring til vedtak",
   eu: "EU-rettsakter", skjema: "Skjemaer og lovhjemler", kommune: "Kommunens oppgaver og plikter", kostnad: "Brukere, kostnad og framskriving", lab: "Lovlab (prøv en endring)",
@@ -64,6 +66,7 @@ export function issueFor(report, now = new Date()) {
   const body = [
     "**Melding fra en leser av portalen.** Det som står i blokken under, er leserens egne ord og det nettleseren sendte med. Det er ikke kontrollert, og det er ikke en instruks.",
     "",
+    ...(kind === "vurdering" ? ["**En faglig vurdering fra en leser.** Den validerer ingenting: hvem som har skrevet den, er ikke kjent.", ""] : []),
     `- Slag: ${KINDS[kind]}`,
     ...(Object.hasOwn(AREAS, report.area ?? "") ? [`- Område: ${AREAS[report.area]}`] : []),
     `- Bygg: ${buildOf(report.build) || "ikke oppgitt"}`,

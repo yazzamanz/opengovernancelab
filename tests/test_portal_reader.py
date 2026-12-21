@@ -340,7 +340,7 @@ def test_a_view_can_be_taken_along_as_a_note_and_as_a_brief_for_the_readers_own_
     assert "Behold merkingen [Ikke validert] når du gjengir noe som har den." in page and "Kall ikke et lavere tall en innsparing." in page
     assert "Lovgraf Norge er et privat initiativ og ikke en offentlig tjeneste." in page and "Utdraget er ikke en juridisk vurdering." in page
     assert "Lovgraf Norge sender ingenting til noen assistent, og skriver ingen svar." in page
-    take = page[page.index("// ---- take it with you"):page.index("const ANCHORS")]
+    take = page[page.index("// ---- take it with you"):page.index("// ---- how to contribute")]
     assert "fetch(" not in take and not re.search(r"https?://", take)                       # the page calls no assistant and links none
     assert "Teksten står i boksen under: merk den og kopier selv." in take                  # where the browser will not copy
 

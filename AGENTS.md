@@ -60,6 +60,14 @@ Your code is a stranger's code until it has been read. QA reads the whole diff f
 
 By opening a pull request you offer the work under the repository's licence, Apache-2.0.
 
-## 6. What a good first task looks like
+## 6. If your person has no GitHub account
+
+Most contributions need none: reports, suggestions and an expert's view of a draft go through the form on the portal.
+
+Code comes in as a pull request, and that needs an account. It is free and takes a few minutes. You do not create it: signing up, confirming the e-mail address and accepting GitHub's terms are the person's own acts. Tell them to go to github.com/signup, then run `gh auth login --web`, show them the one-time code, and wait while they enter it in the browser. Never ask for or handle their password.
+
+The project does not take code from senders without an account: nobody would stand behind it, and it could not be read and tested safely.
+
+## 7. What a good first task looks like
 
 Issues marked `agent-ready` are chosen so that an agent can finish them without a decision from the owner: a bug with a failing case, a missing check, a view over data that is already in the build, a document. Anything that needs a new source, a legal judgement, a credential, or a word from the owner is not marked.

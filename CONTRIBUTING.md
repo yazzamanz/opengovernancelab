@@ -25,6 +25,10 @@ The same procedure by hand:
 5. Open a pull request against `main` and fill in the template.
 6. QA answers with PASS or FAIL. Fixes go to the same branch. QA merges.
 
+## Without a GitHub account
+
+Reports, suggestions and expert views of the drafts need no account: use the form on the portal. Code comes in as a pull request and needs an account, which is free and takes a few minutes; AGENTS.md section 6 says how an agent helps with the login. The project does not take code from senders without an account.
+
 ## What happens to a pull request
 
 - The tests and the documentation lint run on it.

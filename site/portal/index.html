@@ -252,6 +252,7 @@
       <label><input type="radio" name="kind" value="feil" checked> Noe er feil</label>
       <label><input type="radio" name="kind" value="forslag"> Forslag til forbedring</label>
       <label><input type="radio" name="kind" value="ide"> Idé til ny bruk av dataene</label>
+      <label><input type="radio" name="kind" value="vurdering"> Faglig vurdering av et utkast merket «Ikke validert»</label>
       <label><input type="radio" name="kind" value="annet"> Annet</label>
     </fieldset>
     <label for="feedback-area" class="soft">Hvilket område gjelder det?</label>
@@ -638,6 +639,9 @@ async function formsView(outside) {
 
 // ---- duty candidates (value case 9): sections whose words may put a duty on a kommune. A draft; no row is reviewed ----
 const notReviewed = () => el("span", { class: "tag warn" }, "Ikke validert");
+// From a draft to the form, with the kind set: a person who knows the field says what is right and what is not. No account is needed.
+const reviewIt = () => el("p", {}, "Kjenner du fagfeltet? ", el("a", { href: "#feedback", onclick: () => { const r = document.querySelector('#feedback-form input[value="vurdering"]'); if (r) r.checked = true; } }, "Si hva som stemmer og hva som ikke stemmer"),
+  ". Det krever ingen konto. Skriv ikke navn; det du skriver, blir offentlig.");
 const LEVELS = { kommune: "kommune", fylkeskommune: "fylkeskommune", "fylkeskommune+kommune": "kommune og fylkeskommune" };
 function dutyItem(r) {
   return el("li", {}, link("section/" + enc(r.section_id), "§ " + r.section_number + (r.section_title && r.section_title !== "§ " + r.section_number ? " " + r.section_title : "")),
@@ -1060,6 +1064,7 @@ async function serviceTypeView(id) {
   show(trailBar(), el("p", {}, el("span", { class: "tag draft" }, "Første utkast"), notReviewed(), el("span", { class: "tag" }, "ytes av " + (PROVIDER[t.level] || t.level))),
     el("p", { class: "overline" }, "Tjenester og lovhjemler"), el("h1", { class: "small" }, t.label),
     t.recipients ? el("p", {}, "For: " + t.recipients) : null,
+    reviewIt(),
     el("p", {}, link("service-types", "Alle tjenestetypene"), t.service_area_id ? [" · ", link("service-area/" + enc(t.service_area_id), "Brukere og kostnad for tjenesteområdet")] : null),
     el("section", { class: "group" }, el("h2", { class: "small" }, "Paragrafene tjenesten er lest ut av (" + number(t.legal_basis.length) + ")"),
       el("p", { class: "soft" }, "Rollen ved hver paragraf er prosjektets lesning, ikke en opplysning fra loven eller fra en myndighet."),
@@ -1609,6 +1614,7 @@ async function kommuneView(code) {
     el("p", { class: "lead" }, number(mine.length) + " tjenester prosjektet har lest ut av lovene. For hver står hva den er, hvorfor kommunen yter den (paragrafene som gir retten eller plikten), og hvordan (paragrafene om saksbehandlingen, og for områdene med regnskap: hva det kostet og hvordan det er løst)."),
     el("p", {}, el("strong", {}, "Hvordan er det tynneste: "), "prosjektet har lest ut en paragraf om saksbehandlingen eller om noe kommunen kan velge for " + number(mine.filter(t => t.legal_basis.some(b => HOW.includes(b.role))).length) + " av de " + number(mine.length) + " tjenestene. Det som ellers står om hvordan, er regnskapet: hva kommunen brukte, og om den produserer selv eller kjøper fra andre."),
     el("p", {}, "Listen er skrevet av en KI-økt ut fra lovteksten. Ingen som kjenner fagfeltet, har validert den, og den er ikke fullstendig. Rollen ved hver paragraf er prosjektets lesning."),
+    reviewIt(),
     kommuner.length ? el("p", {}, el("label", { for: "kommune-velg" }, "Vis tall for: "), pick) : null,
     el("div", { id: "k-tjenester", tabindex: "-1" }, groups.map(g => el("section", { class: "group" }, el("h2", { class: "small" }, g.label + " (" + number(g.types.length) + ")"), money(g.area), el("ul", { class: "list" }, g.types.map(item))))),
     changed ? el("section", { class: "group", id: "k-endringer", tabindex: "-1" }, el("h2", { class: "small" }, "Endringer i paragrafer en tjeneste er lest ut av"),
@@ -1757,6 +1763,7 @@ const AGENT_BRIEF = [
   "Du skal bidra til det åpne prosjektet Open Governance Lab (portalen Lovgraf Norge), på mine vegne og med min GitHub-konto.",
   "1. Les AGENTS.md i " + REPO + " og følg den til punkt og prikke. Reglene i punkt 4 kan ikke fravikes.",
   "2. Velg én åpen sak med merkelappen agent-ready som ingen har tatt, og skriv i saken at du tar den.",
+  "   Er jeg ikke logget inn på GitHub: kjør gh auth login --web og vis meg koden jeg skal skrive inn. Har jeg ingen konto, ber du meg lage en på github.com/signup. Du lager den ikke for meg.",
   "3. Arbeid i en fork, på en egen gren. Kjør testene før og etter.",
   "4. Åpne en pull request mot main og fyll ut malen. Si at en agent har gjort arbeidet, og hvilken modell.",
   "5. Du slår aldri sammen selv. Prosjektets QA tester og svarer på pull requesten; retter du noe, skyver du til samme gren.",
@@ -1787,6 +1794,13 @@ async function contributeView() {
         el("li", {}, "Agenten leser ", out("/blob/main/AGENTS.md", "AGENTS.md"), ", velger en sak merket ", out("/issues?q=is%3Aissue+is%3Aopen+label%3Aagent-ready", "agent-ready"), ", og åpner en pull request. Du får beskjed på GitHub når QA har svart.")),
       el("p", {}, copy, said), text,
       el("p", { class: "soft" }, "Agenten arbeider med din konto og på ditt ansvar. Les pull requesten før du lar den stå. Prosjektet slår ikke sammen noe uten at QA har testet det.")),
+    el("section", { class: "group" }, el("h2", { class: "small" }, "Har du ikke GitHub-konto?"),
+      el("p", {}, "Det meste krever ingen konto: meldinger, forslag og faglige vurderinger går gjennom skjemaet på denne siden. Kode leveres som en pull request på GitHub, og det krever en konto. Den er gratis og tar tre minutter:"),
+      el("ol", { class: "list" },
+        el("li", {}, "Gå til github.com/signup. Du trenger en e-postadresse. Kontoen er gratis, og du kan bruke et brukernavn som ikke er navnet ditt."),
+        el("li", {}, "Bekreft e-postadressen med koden GitHub sender deg. Dette må du gjøre selv; en agent kan ikke lage kontoen for deg."),
+        el("li", {}, "Start agenten og lim inn oppdraget over. Agenten kjører ", el("code", {}, "gh auth login --web"), " og viser deg en kode. Du skriver koden inn i nettleseren, og resten gjør agenten.")),
+      el("p", { class: "soft" }, "Kode fra avsendere uten konto tar prosjektet ikke imot nå: da står ingen bak bidraget, og det kan ikke leses og testes på en trygg måte.")),
     el("section", { class: "group" }, el("h2", { class: "small" }, "For hånd"),
       el("p", {}, out("/blob/main/CONTRIBUTING.md", "CONTRIBUTING.md"), " sier hvordan. ", out("/issues", "Sakslisten"), " er hele backloggen. Koden er lisensiert Apache-2.0.")));
   foot(body);

@@ -195,3 +195,18 @@ def test_a_push_to_the_production_branch_is_never_skipped_by_the_build_rule(tmp_
     assert run_rule(CONTEXT="production") == 1                       # same tree as the last build, and still built
     assert run_rule(CONTEXT="deploy-preview") == 0                   # nothing the portal is made from changed
     assert run_rule(CONTEXT="deploy-preview", INCOMING_HOOK_TITLE="nightly") == 1
+
+
+def test_an_experts_view_of_a_draft_is_a_kind_of_its_own_and_validates_nothing(tmp_path):
+    (got,) = run(tmp_path, [{"report": {**GOOD, "kind": "vurdering", "area": "kommune"}}])
+    before, _, _ = block_of(got["issue"]["body"])
+    assert got["issue"]["labels"] == ["feedback", "feedback:vurdering"] and "Den validerer ingenting" in before
+    page = (ROOT / "site" / "portal" / "index.html").read_text("utf-8")
+    agents = (ROOT / "AGENTS.md").read_text("utf-8")
+    assert 'name="kind" value="vurdering"' in page and "const reviewIt = () =>" in page and "Har du ikke GitHub-konto?" in page
+    assert "You do not create it" in agents and "Never ask for or handle their password." in agents
+    # QA on PR 170: no code from senders without an account. Nothing of the patch hand-in is left on the page or in the function.
+    function = (ROOT / "netlify" / "functions" / "feedback.mjs").read_text("utf-8")
+    for word in ("bidrag", "patch", "MAX_PATCH"):
+        assert word not in function and word not in page.split("// ---- how to contribute")[1].split("const ANCHORS")[0].replace("bidraget", ""), word
+    assert "does not take code from senders without an account" in agents
