@@ -22,7 +22,7 @@ python3 -m venv .venv && .venv/bin/pip install -e ".[dev]"
 .venv/bin/python scripts/docs_lint.py  # must say ok
 ```
 
-Python 3.11 or newer. Tests that need Lovdata's packs or the network skip themselves when those are not there; that is expected. The portal is one file, `site/portal/index.html`, with `site/portal/reader.js` for the static export; `docs/architecture.md` and `docs/contract/CONTRACT.md` say how the parts fit.
+Python 3.11 or newer. Tests that need Lovdata's packs or the network skip themselves when those are not there; that is expected. The portal page is joined from its parts in `site/portal/src/`, in the order `site/portal/src/page.html` names them (`python -m ogl_publish page --out site/portal/index.html` writes it; that file is not committed), with `site/portal/reader.js` for the static export; `docs/architecture.md` and `docs/contract/CONTRACT.md` say how the parts fit.
 
 ## 3. Do the work
 
@@ -39,7 +39,13 @@ A pull request that breaks one of these is closed, however good the rest is.
 1. **Real data only.** No invented figure, example row or placeholder on the portal or in a table.
 2. **No new source without the owner's yes.** Propose it in an issue. Never make automated requests to lovdata.no pages; only Lovdata's open packs are read. regjeringen.no only where its robots.txt allows, slowly, and only the address shapes the connector already uses.
 3. **No private person is named** in any output, table, test or document. Members of Stortinget may be named only as Stortinget's own official texts name them, and never with a field or a count per person.
-4. **Nothing is scored, ranked or proposed by a model, and nothing is summarised by a model.** Counts are counts. Drafts made by a program or an AI session are marked `review_status: unreviewed` in the data and "Ikke validert" on the page, and a hard check holds the mark there.
+4. **A model may propose and summarise, but always openly, and never decide.** An AI agent or a language model may write suggestions and summaries for the portal (for example an answer with references, a proposal to simplify a rule, or a summary of consultation input), on these conditions; the owner decided this on 21 Dec 2026:
+   - **Marked where it stands.** The page says in plain words, next to the text itself and not only on another page, that AI wrote it ("Forslag fra KI", "Oppsummert av KI" or the like), with the model and the date. A reader can never mistake it for a measured figure, the law's own text or a public body's position.
+   - **Marked in the data.** Every such row carries `generated_by` (model and version) and `review_status: unreviewed`, and a hard check holds both, as for other drafts.
+   - **Traceable.** Every claim links to the sections, documents or figures it rests on. A summary of many voices keeps minority positions visible; it does not vote them away.
+   - **People decide.** AI text informs a decision and never takes one; nothing changes the law graph, the data or a person's case on its own say.
+   - **Counts are still counts.** A measured figure is never mixed with a model's score or ranking; where a model scores or ranks, the page says it is the model's.
+   Drafts made by a program or an AI session are marked `review_status: unreviewed` in the data and "Ikke validert" on the page, and a hard check holds the mark there.
 5. **Nothing is claimed that is not so.** No public body's name on the product, no certification, no "live" or "synchronised". A document that is not in the data is never called repealed. A lower figure is never called a saving.
 6. **`licence_verified` is true only when the publisher itself states the licence for the data.**
 7. **Generated data is not committed.** Builds are made from the sources.

@@ -81,7 +81,7 @@ edge_types:
   HENVISER_TIL:
     description: Explicit cross-reference between legal texts.
     from: [section, paragraph, law, forskrift]
-    to: [section, law, forskrift, reference]
+    to: [section, chapter, law, forskrift, reference]  # chapter: a link to a chapter, lov/<id>/kap30 (issue #127)
   TOLKER:
     description: Court decision or interpretive source construes a provision.
     from: [reference]

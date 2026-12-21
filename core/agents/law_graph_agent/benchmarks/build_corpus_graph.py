@@ -181,6 +181,7 @@ def build_corpus_graph(laws_pack: Path, forskrift_pack: Path, workers: int = 1) 
 
     nodes_by_id = {str(n["id"]): n for n in nodes}
     section_index: dict[tuple[str, str], str] = {}
+    chapter_index: dict[tuple[str, str], str] = {}
     doc_index: dict[str, str] = {}
     for node in nodes:
         if node["type"] in {"law", "forskrift"} and node.get("lov_id"):
@@ -189,6 +190,17 @@ def build_corpus_graph(laws_pack: Path, forskrift_pack: Path, workers: int = 1) 
             if node["type"] == "law":
                 doc_index[key] = str(node["id"])
             doc_index[f"{node['type']}:{key}"] = str(node["id"])
+        if node["type"] == "chapter" and node.get("law_id") and node.get("number"):
+            # A link to a chapter names its printed number (kap30, kapII). A document where two chapters carry the
+            # same number (sub-chapters I, II under several chapters) gives neither: the link stays on the document.
+            parent = nodes_by_id.get(str(node["law_id"]))
+            parent_lov = str(parent.get("lov_id")) if parent else ""
+            if parent_lov:
+                keys = [(parent_lov, str(node["number"]).lower())]
+                if parent and parent.get("type") == "forskrift":
+                    keys.append((f"forskrift:{parent_lov}", str(node["number"]).lower()))
+                for key in keys:
+                    chapter_index[key] = SHARED_NUMBER if key in chapter_index and chapter_index[key] != str(node["id"]) else str(node["id"])
         if node["type"] == "section" and node.get("law_id") and node.get("number"):
             parent = nodes_by_id.get(str(node["law_id"]))
             parent_lov = str(parent.get("lov_id")) if parent else ""
@@ -203,6 +215,8 @@ def build_corpus_graph(laws_pack: Path, forskrift_pack: Path, workers: int = 1) 
 
     resolved_edges = 0
     shared_number_edges = 0
+    chapter_edges = 0
+    shared_chapter_edges = 0
     rewritten: list[dict[str, Any]] = []
     seen_rewritten: set[tuple[str, str, str]] = set()
     for edge in edges:
@@ -225,7 +239,18 @@ def build_corpus_graph(laws_pack: Path, forskrift_pack: Path, workers: int = 1) 
                         shared_number_edges += 1
                     resolved_id = found or None
                 else:
-                    resolved_id = doc_index.get(lookup_law) or doc_index.get(str(target_law))
+                    target_chapter = target.get("target_chapter")
+                    if target_chapter:
+                        found = chapter_index.get((lookup_law, str(target_chapter).lower()))
+                        if found is None:
+                            found = chapter_index.get((str(target_law), str(target_chapter).lower()))
+                        if found == SHARED_NUMBER:
+                            shared_chapter_edges += 1
+                        elif found:
+                            resolved_id = found
+                            chapter_edges += 1
+                    if not resolved_id:
+                        resolved_id = doc_index.get(lookup_law) or doc_index.get(str(target_law))
                     if not resolved_id:
                         resolved_id = doc_index.get(f"law:{target_law}")
             if resolved_id:
@@ -248,6 +273,10 @@ def build_corpus_graph(laws_pack: Path, forskrift_pack: Path, workers: int = 1) 
             # Reference edges left on the reference node because the section number named is carried by more
             # than one section of the target document.
             "reference_edges_to_a_shared_section_number": shared_number_edges,
+            # Links to a chapter (lov/.../kap30) placed on the chapter node, and those left on the document because
+            # the chapter number is carried by more than one chapter of it (issue #127).
+            "reference_edges_to_a_chapter": chapter_edges,
+            "chapter_links_to_a_shared_chapter_number": shared_chapter_edges,
             # When Lovdata last changed each pack: the time of the newest file in it.
             "pack_dates": {"laws": pack_date(laws_pack), "regulations": pack_date(forskrift_pack)},
             "files": files,

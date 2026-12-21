@@ -204,3 +204,43 @@ def test_reading_the_files_in_several_processes_gives_the_same_graph(tmp_path):
     one = json.dumps(build.build_corpus_graph(laws, regulations), sort_keys=True)
     three = json.dumps(build.build_corpus_graph(laws, regulations, workers=3), sort_keys=True)
     assert one == three and '"documents": 9' in one
+
+
+def _chapters(dokid: str, legacy: str, title: str, short: str, chapters: tuple[tuple[str, str], ...]) -> str:
+    """A law whose sections stand in chapters: (anchor, heading) for each, one section in each."""
+    body = "".join(
+        f'<section class="section" data-name="kap{n}" id="{anchor}"><h3>{heading}</h3>'
+        f'<article class="legalArticle" id="{anchor}-paragraf-{n}"><h2 class="legalArticleHeader"><span class="legalArticleValue">§ {n}</span></h2>'
+        f'<article class="legalP" id="{anchor}-paragraf-{n}-ledd-1">Tekst.</article></article></section>'
+        for n, (anchor, heading) in enumerate(chapters, start=1))
+    return (f'<html lang="nb"><head><title>{title}</title></head><body><header class="documentHeader">'
+            f'<dl class="data-document-key-info"><dd class="dokid">{dokid}</dd><dd class="legacyID">{legacy}</dd>'
+            f'<dd class="title">{title}</dd><dd class="titleShort">{short}</dd></dl></header>'
+            f'<main class="documentBody" id="dokument">{body}</main></body></html>')
+
+
+def test_a_link_to_a_chapter_lands_on_the_chapter_and_never_on_a_section(tmp_path):
+    """Issue #127: Lovdata links a chapter as lov/<id>/kap3, often with the number alone as its text."""
+    target = _chapters("NL/lov/2001-01-01-1", "LOV-2001-01-01-1", "Lov om prøving", "Prøveloven", (
+        ("kapittel-1", "Kapittel 1. Innledning"), ("kapittel-2", "Kapittel 3. Klage"), ("kapittel-3", "Kapittel 3. Klage igjen")))
+    source = _document("NL/lov/2002-02-02-2", "LOV-2002-02-02-2", "Lov om henvisning", "Henvisningsloven").replace(
+        "Tekst i Henvisningsloven § 1.",
+        'Se kapittel <a href="lov/2001-01-01-1/kap1">1</a>, kapittel <a href="lov/2001-01-01-1/kap3">3</a> og '
+        '<a href="lov/2001-01-01-1/kap9">kapittel 9</a>, og <a href="lov/2001-01-01-1/§2">§ 2</a>.')
+    laws = _pack(tmp_path / "laws.tar.bz2", {"nl/nl-20010101-001.xml": target, "nl/nl-20020202-002.xml": source})
+    graph = build.build_corpus_graph(laws, _pack(tmp_path / "regulations.tar.bz2", {}))
+    nodes = {n["id"]: n for n in graph["nodes"]}
+    out = {(nodes[e["to"]]["type"], e["to"]) for e in graph["edges"]
+           if e["type"] == "HENVISER_TIL" and str(e["from"]).startswith("section:2002-02-02-2")}
+    chapter_1 = next(n["id"] for n in graph["nodes"] if n["type"] == "chapter" and n["number"] == "1")
+    assert ("chapter", chapter_1) in out                       # kap1 lands on chapter 1, not on § 1
+    assert ("law", "law:2001-01-01-1") in out                  # kap3 is two chapters' number, kap9 is none: the document
+    assert {t for t, _ in out} == {"chapter", "law", "section"}
+    assert [i for t, i in out if t == "section"] == ["section:2001-01-01-1:kapittel-2-paragraf-2"]   # only the § link
+    assert graph["meta"]["reference_edges_to_a_chapter"] == 1 and graph["meta"]["chapter_links_to_a_shared_chapter_number"] == 1
+    assert not any(n["type"] == "reference" and "/kap" in str(n.get("href")) and n.get("target_section") for n in graph["nodes"])
+    from law_graph_agent.shacl_validate import validate_graph_shacl
+    from law_graph_agent.validate import validate_graph
+
+    assert validate_graph(graph) == []                         # the schema allows a chapter as the target
+    assert validate_graph_shacl(graph) == []
