@@ -62,6 +62,7 @@ def both(tmp_path_factory) -> tuple[Path, Api]:
                            "short_title": "Forvaltningsloven – fvl", "eli": "https://lovdata.no/eli/lov/1967/02/10/0", "lov_id": "1967-02-10-0"})
     graph["nodes"].append({"id": "law:1999-01-01-9", "type": "law", "title": "Lov om forvaltningslovens anvendelse på Svalbard",
                            "eli": "https://lovdata.no/eli/lov/1999/01/01/9", "lov_id": "1999-01-01-9"})
+    next(e for e in graph["edges"] if e["id"] == "edge:HENVISER_TIL:4").update({"from": REG, "to": S2, "place": "remarks"})   # issue #312
     database = load(make_build(tmp, graph).write(tmp / "builds"), tmp / "served")
     export(database, tmp / "dist")
     return tmp / "dist", Api(database)
@@ -155,7 +156,7 @@ def test_the_reader_gives_what_the_api_gives(both):
             assert mine["caveats"] == theirs["caveats"] and mine["provenance"] == theirs["provenance"] and mine["statements"] == theirs["statements"], route
         elif route.endswith(("referred-by", "refers-to")):
             keys = ("type", "from_document_id", "from_section_id", "from_section_number", "to_id", "to_kind", "to_document_id", "to_section_number",
-                    "from_document_title", "to_document_title", "evidence")
+                    "from_document_title", "to_document_title", "evidence", "place")
             row = lambda r: tuple(r.get(k) for k in keys)  # noqa: E731
             assert sorted(map(row, mine["data"]), key=str) == sorted(map(row, theirs["data"]), key=str), route
             assert mine["page"]["total_by_type"] == theirs["page"]["total_by_type"], route
@@ -309,7 +310,7 @@ def test_a_brief_document_answer_has_the_same_counts_as_the_whole_one(both):
     assert brief["ok"] and all(brief["body"]["data"][k] == whole[k] for k in ("id", "kind", "title", "short_title", "sections", "referred_by",
                                                                                "referred_by_all", "referred_by_others"))
     # QA on PR 133: what lands on the document or a section of it; and of that, what comes from another document
-    assert (whole["referred_by"], whole["referred_by_all"], whole["referred_by_others"]) == (0, 3, 2)
+    assert (whole["referred_by"], whole["referred_by_all"], whole["referred_by_others"]) == (0, 4, 3)   # with the link from the remarks (issue #312)
     assert whole["referred_by_all"] == sum(from_api(api, f"/documents/{LAW}/referred-by", {"limit": 1})["page"]["total_by_type"].values())
 
 

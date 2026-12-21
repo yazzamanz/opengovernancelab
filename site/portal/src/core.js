@@ -207,3 +207,6 @@ function repealNotes(d) {
   }
   return out.length ? el("div", {}, out) : null;
 }
+// Where Lovdata's link stands when it is outside the document's sections (issue #312). Remarks explain a regulation and do not bind.
+const placeWords = row => row.place === "remarks" ? " · står i merknadene til dokumentet, som forklarer det og ikke er en del av reglene"
+  : row.place ? " · står utenfor paragrafene, for eksempel i innledningen, en delegering eller et vedlegg" : "";
