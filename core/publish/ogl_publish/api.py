@@ -26,6 +26,8 @@ from typing import Any
 from pathlib import Path
 from urllib.parse import parse_qs, unquote
 
+from ogl_ontology.ids.citation import citation_names, match_names, read_citation
+
 from . import VERSION
 from .store import manifest_of, open_readonly
 
@@ -47,10 +49,12 @@ SEARCH_LANGUAGE = ("Bokmål and nynorsk: every law and regulation in the build i
                    "the bokmål file.")
 SEARCH_SIGN = ("The sign § is not searched for, and a number is found wherever it stands in the text. "
                "To find a section by its number use /v1/lookup with the document and the number.")
-CITE_READS = ("A citation is read as a document's name, the sign § and a section number. The name is the document's title, the name in brackets "
-              "at the end of the title, its short title or the abbreviation after the dash in it, or its id with LOV- or FOR- before the date and "
+CITE_READS = ("A citation is read as a document's name, the sign § and a section number. The name is the document's title, the title without the name in "
+              "brackets at its end, that name in brackets, its short title or the abbreviation after the dash in it, or its id with LOV- or FOR- before the date and "
               "number. A name read from the title or a bracket is used only when no document has it as its short title or id. Capital letters, a full stop at the end and a genitive s are not told apart; nothing else is guessed, and a name that is "
-              "no document's in the build gives no answer. A section that stands for a run of sections is not found by one number in the run.")
+              "no document's in the build gives no answer. After §§ the citation may list numbers with commas and \"og\" and give a range with \"til\" "
+              "or a dash; a range is every section from one end to the other in the document's order. After a single § only the first number is read. "
+              "A section that stands for a run of sections is not found by one number in the run.")
 
 
 class ApiError(Exception):
@@ -240,71 +244,37 @@ def document_referred_by(request: Request) -> Answer:
     return _references(request, "to_document_id", request.path_args["id"], ("reference",))
 
 
-# A citation as lawyers write it: "matloven § 7", "matl. § 7", "LOV-2003-12-19-124 § 7 annet ledd". The number is digits with
-# hyphens and at most one letter after it ("7 a", "1-1a"); words after the number, such as "annet ledd", are left alone.
-CITATION = re.compile(r"^\s*(?P<name>[^§]+?)[\s,]*§\s*(?P<number>\d+(?:-\d+)*(?:\s?[a-zæøå](?![\w]))?)(?:[\s,.;].*)?$", re.IGNORECASE | re.DOTALL)
-
-
-def _name(text: str | None) -> str:
-    """A name as compared: lower case, one space between words, no full stop at the end."""
-    return re.sub(r"\s+", " ", (text or "").lower()).strip().rstrip(".").strip()
-
-
-def citation_names(kind: str, lov_id: str | None, title: str | None, short_title: str | None) -> tuple[set[str], set[str]]:
-    """The names a citation may give one document by, in two ranks. The first is the document's own short name: its short title,
-    each side of the dash in it, each of those without a bracket at the end ("Grunnloven (bokmål) – Grl."), and its id with LOV-
-    or FOR-. The second is read from longer text: the title, and the name in brackets at the end of the title or the short title
-    ("(matloven)", "(TEK17)"). An amending act often carries the same bracket, so the second rank is asked only when no document
-    has the name in the first. The portal's static reader (reader.js, citeNames) holds the same rule."""
-    own: set[str] = set()
-    if short_title:
-        for part in [short_title, *re.split(r"\s[–-]\s", short_title)]:
-            own.add(_name(part))
-            own.add(_name(re.sub(r"\s*\([^()]*\)\s*$", "", part)))
-    if lov_id:
-        prefix = "lov-" if kind == "law" else "for-"
-        own.add(prefix + lov_id.lower())
-        if lov_id.endswith("-0"):  # a statute Lovdata writes without a number has number 0 in the build (LOV-1967-02-10)
-            own.add(prefix + lov_id[:-2].lower())
-    read = {_name(title)}
-    for text in (title, short_title):
-        bracket = re.search(r"\(([^()]+)\)\s*$", text or "")
-        if bracket:
-            read.add(_name(bracket.group(1)))
-    own.discard("")
-    read.discard("")
-    return own, read
-
-
-def read_citation(query: str) -> tuple[str, str] | None:
-    """The name and the section number a query cites, or None when it is not read as a citation."""
-    found = CITATION.match(query)
-    if not found:
-        return None
-    name = _name(found.group("name"))
-    return (name, re.sub(r"\s+", "", found.group("number")).lower()) if name else None
+# A citation as lawyers write it: "matloven § 7", "matl. § 7", "LOV-2003-12-19-124 § 7 annet ledd", "pbl. §§ 11-9 til 11-11".
+# The name rule and the reading of § lists are ogl_ontology.ids.citation's, which resolve_legal_ref uses too (issue #253).
+def _in_range(rows: list[dict], first: str, last: str) -> list[dict]:
+    """The sections from the one numbered ``first`` to the one numbered ``last``, in the document's order; none unless both are there."""
+    numbers = [re.sub(r"\s+", "", r["number"] or "").lower() for r in rows]
+    if first not in numbers or last not in numbers[numbers.index(first):]:
+        return []
+    start = numbers.index(first)
+    return rows[start:numbers.index(last, start) + 1]
 
 
 def cite(request: Request) -> Answer:
     query = request.get("q") or ""
     read = read_citation(query)
     if read is None:
-        return Answer({"name": None, "number": None, "documents": [], "sections": []}, ("document", "section"), caveats=(CITE_READS, CURRENT_LAW_ONLY))
-    name, number = read
+        return Answer({"name": None, "number": None, "numbers": [], "range": [], "documents": [], "sections": []}, ("document", "section"),
+                      caveats=(CITE_READS, CURRENT_LAW_ONLY))
+    name, numbers = read["name"], read["numbers"]
     documents = [(d, citation_names(d["kind"], d["lov_id"], d["title"], d["short_title"]))
                  for d in request.rows('SELECT id, kind, lov_id, title, short_title FROM "document"', ())]
-    matched: list[dict] = []
-    for asked in (name, name[:-1]) if name.endswith("s") else (name,):  # "matlovens § 7" is read as "matloven" when no name has the s
-        for rank in (0, 1):
-            matched = matched or [d for d, names in documents if asked in names[rank]]
-    matched.sort(key=lambda d: (d["kind"] != "law", d["id"]))
-    sections = []
+    matched = sorted(match_names(name, documents), key=lambda d: (d["kind"] != "law", d["id"]))
+    sections, shared = [], False
     for document in matched:
         rows = request.rows('SELECT id, document_id, number, title, status FROM "section" WHERE document_id = ? ORDER BY ordinal, id', (document["id"],))
-        sections += [{**r, "document_title": document["title"], "document_short_title": document["short_title"]}
-                     for r in rows if re.sub(r"\s+", "", r["number"] or "").lower() == number]
-    shared = any(sum(s["document_id"] == d["id"] for s in sections) > 1 for d in matched)
-    data = {"name": name, "number": number, "documents": [{k: d[k] for k in ("id", "kind", "title", "short_title")} for d in matched], "sections": sections}
+        own = [r for r in rows if re.sub(r"\s+", "", r["number"] or "").lower() in numbers]
+        shared = shared or len(own) > len({r["number"] for r in own})
+        # A range is every section from one end to the other in the document's own order, so 11-9a is there too.
+        ids = {r["id"] for r in own} | {r["id"] for first, last in read["range"] for r in _in_range(rows, first, last)}
+        sections += [{**r, "document_title": document["title"], "document_short_title": document["short_title"]} for r in rows if r["id"] in ids]
+    data = {"name": name, "number": numbers[0], "numbers": numbers, "range": read["range"],
+            "documents": [{k: d[k] for k in ("id", "kind", "title", "short_title")} for d in matched], "sections": sections}
     return Answer(data, ("document", "section"), caveats=(*((SHARED_NUMBER,) if shared else ()), CITE_READS, CURRENT_LAW_ONLY))
 
 
@@ -1495,10 +1465,12 @@ NORWEGIAN: dict[str, str] = {
                       "på bokmål: filene har den på bokmål og nynorsk under samme id, og bygget beholder bokmålsfilen."),
     SEARCH_SIGN: ("Tegnet § søkes det ikke etter, og et tall finnes hvor som helst i teksten. "
                   "For å finne en paragraf etter nummer, slå opp på dokument og nummer."),
-    CITE_READS: ("En henvisning leses som et dokuments navn, tegnet § og et paragrafnummer. Navnet er dokumentets tittel, navnet i parentes til "
-                 "slutt i tittelen, korttittelen eller forkortelsen etter tankestreken i den, eller id-en med LOV- eller FOR- foran dato og nummer. "
+    CITE_READS: ("En henvisning leses som et dokuments navn, tegnet § og et paragrafnummer. Navnet er dokumentets tittel, tittelen uten navnet i parentes til "
+                 "slutt, navnet i parentesen, korttittelen eller forkortelsen etter tankestreken i den, eller id-en med LOV- eller FOR- foran dato og nummer. "
                  "Et navn fra tittelen eller en parentes brukes bare når ingen dokumenter har det som korttittel eller id. Store og små bokstaver, punktum til slutt og en genitivs-s skilles ikke; ellers gjettes det ikke, og et navn som ikke er et "
-                 "dokuments i bygget, gir ikke noe svar. En paragraf som står for en rekke paragrafer, finnes ikke på ett nummer i rekken."),
+                 "dokuments i bygget, gir ikke noe svar. Etter §§ kan henvisningen liste numre med komma og «og» og gi et spenn med «til» eller tankestrek; "
+                 "et spenn er alle paragrafer fra den ene enden til den andre i dokumentets rekkefølge. Etter én § leses bare det første nummeret. "
+                 "En paragraf som står for en rekke paragrafer, finnes ikke på ett nummer i rekken."),
 }
 
 ROUTES: tuple[Route, ...] = (

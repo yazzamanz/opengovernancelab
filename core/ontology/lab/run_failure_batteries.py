@@ -53,15 +53,15 @@ def _load(name: str) -> dict[str, Any]:
 
 
 def _sections_named(result: Mapping[str, Any]) -> list[str]:
-    """The sections the resolver gives. It gives one ``section_number``; anything more stays in ``section_raw``."""
-    number = result.get("section_number")
-    return [number] if number else []
+    """The sections the resolver gives: every one of a list or range (issue #253)."""
+    return list(result.get("sections") or [])
 
 
 def citation_outcome(case: Mapping[str, Any]) -> dict[str, Any]:
     result = resolve_legal_ref(case["citation"])
     expect = case["expect"]
-    got = {"document": result.get("lov_id"), "sections": _sections_named(result), "status": result.get("status")}
+    got = {"document": result.get("lov_id"), "sections": _sections_named(result), "status": result.get("status"),
+           "candidates": result.get("candidates") or []}
     wrong = [key for key in ("document", "sections", "status") if got[key] != expect[key]]
     return {"id": case["id"], "group": case["group"], "citation": case["citation"], "passes": not wrong,
             "wrong": wrong, "got": got, "expect": expect, "section_raw": result.get("section_raw")}
