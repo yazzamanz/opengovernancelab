@@ -58,9 +58,9 @@ const NOW = [
     go: ["forms", "Se skjemaene og lovhjemlene de oppgir"],
     limits: "Gjelder skjemaer til næringslivet i Oppgaveregisteret. Lisensen for registerets data er ikke bekreftet av Brønnøysundregistrene." },
   { over: "Mulige kommuneplikter i lov", title: "Hvilke paragrafer kan legge en plikt på kommunen?", roles: ["jurist", "kommuneleder"], draft: true,
-    text: "Et utkast: paragrafer i lovene der et program har funnet «kommunen skal» og lignende, lov for lov, med setningen det reagerte på.",
+    text: "Et utkast: paragrafer i lovene der et program har funnet «kommunen skal», «kommunestyret skal» og lignende, lov for lov, med setningen det reagerte på.",
     go: ["duties", "Se utkastet, lov for lov"],
-    limits: "Ingen paragraf er validert av en person. Programmet treffer i omtrent 8–9 av 10 merkede paragrafer i en test, og det mangler paragrafer. Forskrifter er ikke lest." },
+    limits: "Ingen paragraf er validert av en person. Programmet treffer i omtrent 9 av 10 merkede paragrafer i en test, og det mangler paragrafer. Forskrifter er ikke lest." },
   { over: "Verdieksempel 4 · første steg", title: "Hva henger det mest på?", roles: ["utreder", "storting"], draft: true,
     text: "Se hvilke lover og paragrafer som har flest forskrifter under seg, flest dokumenter som viser til dem, flest endringslover nevnt i notene og flest skjemaer. En liste til faglig vurdering.",
     go: ["screening", "Se tellingene per lov"],
@@ -177,9 +177,11 @@ function citationBlock(cite) {
   if (!cite || !cite.documents || !cite.documents.length) return null;
   const numbers = cite.numbers && cite.numbers.length ? cite.numbers : [cite.number];  // a list or range names more than one (issue #253)
   const head = cite.sections.length ? sectionHead(cite.sections[0].number) : numbers.length > 1 ? "§§ " + numbers.join(", ") : sectionHead(numbers[0]);
+  // Words the reading stopped at, such as a chapter or a second law, are shown and never dropped without a word (issue #319).
+  const unread = cite.unread && cite.unread.length ? el("p", {}, "Ikke lest som del av henvisningen: «" + cite.unread.join("», «") + "».") : null;
   if (!cite.sections.length) {
     return el("div", { class: "cite" }, el("p", {}, "Fant ", cite.documents.map((d, i) => [i ? ", " : "", link("document/" + enc(d.id), docName(d.title, d.short_title)), inForceTag(d.in_force_state, d.in_force_next, d.kind) ? [" ", inForceTag(d.in_force_state, d.in_force_next, d.kind)] : null]),
-      ", men datagrunnlaget har ingen ", head, " der. Treffene under er fra ordsøket."));
+      ", men datagrunnlaget har ingen ", head, " der. Treffene under er fra ordsøket."), unread);
   }
   // The note on a number that stands twice is for that, not for the sections of a list: "§§ 11-10 og 11-11" names two.
   const several = new Set(cite.sections.map(s => s.number)).size < cite.sections.length;
@@ -195,6 +197,7 @@ function citationBlock(cite) {
     cite.documents.some(d => d.in_force_state === "not_in_force") && cite.documents.some(d => d.in_force_state !== "not_in_force")
       ? el("p", {}, "Av dokumentene med dette navnet er ", cite.documents.filter(d => d.in_force_state === "not_in_force").map((d, i) => [i ? ", " : "", citeId(d.id)]),
           " vedtatt, men ikke i kraft ifølge Lovdatas data. Treffet i det som er i kraft, står først.") : null,
+    unread,
     several ? el("p", { class: "soft" }, "Nummeret står mer enn én gang, i en del eller et vedlegg som begynner på nytt eller i flere dokumenter med samme navn. Alle vises.") : null,
     el("p", { class: "soft" }, "Lest som en henvisning til " + (numbers.length > 1 ? "flere paragrafer" : "en paragraf") + ". Treffene under er fra ordsøket."));
 }
@@ -222,7 +225,7 @@ function referenceItem(row, incoming) {
   if (row.to_id) to = el("span", {}, link("document/" + enc(row.to_document_id), docName(row.to_document_title, row.to_document_short_title)),
     row.to_kind === "section" ? [" ", link("section/" + enc(row.to_id), sectionHead(row.to_section_number))] : null);
   else to = el("span", {}, row.citation || row.href || "ukjent mål", " ", el("span", { class: "tag" }, "ikke plassert på et dokument i datagrunnlaget"));
-  return el("li", {}, el("span", { class: "tag" }, basisInText(row) ? "nevner som hjemmel i teksten" : TYPE[row.type] || row.type), incoming ? from : to,
+  return el("li", {}, el("span", { class: "tag" }, TYPE[row.type] || row.type), incoming ? from : to,
     el("div", { class: "soft" }, "Lest fra: ", row.evidence || "ikke oppgitt"));
 }
 

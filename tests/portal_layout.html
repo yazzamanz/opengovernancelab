@@ -1,0 +1,82 @@
+<!doctype html>
+<meta charset="utf-8"><title>layout</title>
+<!-- Opened by tests/test_portal_layout.py from the folder of an exported build, in a browser without a window. Each view is
+     loaded in a frame of each width, since media queries inside a frame follow the frame. What is measured is written in <pre>. -->
+<pre id="measured"></pre>
+<script>
+const WIDTHS = [375, 1440, 1920, 2560];
+const VIEWS = JSON.parse(decodeURIComponent(location.hash.slice(1)));
+const wait = ms => new Promise(r => setTimeout(r, ms));
+function longestLine(doc) {   // characters on the longest line of running text, counted from where the browser broke the lines
+  const range = doc.createRange(), walk = doc.createTreeWalker(doc.body, NodeFilter.SHOW_TEXT);
+  let longest = 0;
+  for (let t; (t = walk.nextNode());) {
+    if (t.nodeValue.trim().length < 100 || !t.parentElement.offsetParent || t.parentElement.closest("#xp, .hint, svg, script, style, option, textarea")) continue;
+    let top = null, n = 0;
+    for (let i = 0; i < t.length; i++) {
+      range.setStart(t, i); range.setEnd(t, i + 1);
+      const box = range.getBoundingClientRect();
+      if (!box.width) continue;
+      if (top === null || Math.abs(box.top - top) > 4) { top = box.top; n = 0; }
+      longest = Math.max(longest, ++n);
+    }
+  }
+  return longest;
+}
+async function measure(width, hash) {
+  const frame = document.createElement("iframe");
+  frame.style.cssText = `width:${width}px;height:1080px;border:0`;
+  frame.src = "index.html#" + hash;
+  document.body.append(frame);
+  await new Promise(r => frame.addEventListener("load", r));
+  const doc = frame.contentDocument, win = frame.contentWindow, view = doc.getElementById("view");
+  frame.focus(); win.focus();
+  for (let i = 0; i < 100 && (!view.childElementCount || /^Henter/.test(view.innerText) || (hash && doc.activeElement !== view)); i++) await wait(50);
+  const style = node => node && win.getComputedStyle(node);
+  const list = style(view.querySelector(".list")), focus = view.matches(":focus-visible") ? style(view) : null;
+  const out = { width, hash, sideways: doc.documentElement.scrollWidth - doc.documentElement.clientWidth, view: view.offsetWidth, longest: longestLine(doc),
+    columns: list && list.display === "grid" ? list.gridTemplateColumns.split(" ").length : 1,
+    focus: focus && { outline: focus.outlineColor, shadow: focus.boxShadow },
+    gaps: [...view.querySelectorAll("a:not(.tag) + .tag")].filter(t => t.previousSibling === t.previousElementSibling).map(t => style(t).marginLeft) };
+  const control = view.querySelector("a[href]:not(details a)");   // a link inside a closed box cannot take focus
+  if (control) { control.focus(); if (control.matches(":focus-visible")) out.control = { style: style(control).outlineStyle, width: style(control).outlineWidth, colour: style(control).outlineColor }; }
+  frame.remove();
+  return out;
+}
+// The picture on a page of a document, a section, a form or an EU act, built by the page's own focusGraph with a given
+// number of boxes around the centre, and the pairs of boxes that lie on top of each other in it (issue #309).
+function picture(win, doc, groups) {
+  const figure = win.focusGraph({ label: "midten", sub: "" }, groups);
+  doc.getElementById("view").append(figure);
+  const svg = figure.querySelector("svg"), view = svg.viewBox.baseVal;
+  const boxes = [...svg.querySelectorAll("rect")].map(r => r.getBBox());
+  let overlaps = 0, outside = 0;
+  for (const [i, a] of boxes.entries()) {
+    if (a.x < 0 || a.y < 0 || a.x + a.width > view.width || a.y + a.height > view.height) outside++;
+    for (const b of boxes.slice(i + 1)) if (a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height) overlaps++;
+  }
+  figure.remove();
+  return { boxes: boxes.length, overlaps, outside };
+}
+async function pictures() {
+  const frame = document.createElement("iframe");
+  frame.src = "index.html";
+  document.body.append(frame);
+  await new Promise(r => frame.addEventListener("load", r));
+  const win = frame.contentWindow, doc = frame.contentDocument;
+  const nodes = n => Array.from({ length: n }, (_, i) => ({ label: "boks " + i, sub: "under", hash: "bidra" }));
+  const view = (...sizes) => sizes.map(([key, max, more]) => ({ key, max, nodes: nodes(max + (more ? 1 : 0)) }));
+  const out = { width: 0, hash: "pictures",
+    counts: Array.from({ length: 40 }, (_, i) => picture(win, doc, view(["henviser", i + 1, false]))),
+    // every group of the view full, and each group that can be cut short also with its "til" box
+    section: picture(win, doc, view(["over", 1], ["hjemmel", 4, true], ["hjemmeltekst", 2, true], ["henviser", 4, true], ["endrer", 2, true], ["ut", 3, true], ["eu", 3, true], ["skjema", 3, true])),
+    document: picture(win, doc, view(["paragraf", 4, true], ["hjemmel", 3, true], ["hjemmeltekst", 2, true], ["henviser", 3, true], ["eu", 3, true], ["sistendret", 1, true], ["skjema", 3, true])) };
+  frame.remove();
+  return out;
+}
+(async () => {
+  const all = [await pictures()];
+  for (const hash of VIEWS) for (const width of WIDTHS) all.push(await measure(width, hash));
+  document.getElementById("measured").textContent = JSON.stringify(all);
+})().catch(error => { document.getElementById("measured").textContent = JSON.stringify({ error: String(error.stack || error) }); });
+</script>

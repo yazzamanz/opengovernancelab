@@ -3,13 +3,15 @@
     python core/ontology/lab/labelled_counts.py
 
 A reader is a module under ``core/`` that states a ``METHOD_VERSION``. How often it is right was counted on a drawn
-sample that two readers labelled. Each such test has a folder here with the draw (``sample.json``), the labels and
-``counts.json``: one entry per version of the reader, saying which draw and which labels the count was made from.
+sample that two readers labelled. Each such test has a folder here with the draw, the labels and ``counts.json``: one
+entry per version of the reader, saying which draw and which labels the count was made from. Version 1 has
+``sample.json``, ``labels_builder.json`` and ``labels.json``; version 2 has ``sample_2.json``, ``labels_2_builder.json``
+and ``labels_2.json``, and so on. The files of an earlier version stay and are still checked.
 
 ``problems`` names every reader whose newest entry is not for the version in the code, or was not made from new
 labels. ``tests/test_labelled_counts.py`` fails on any of them. An entry is written by the reader's own runner
-(``run_duty_pattern_test.py count … --record DATE``), which first checks that the draw on the graph is the one in
-``sample.json``.
+(``run_duty_pattern_test.py count … --record DATE``), which first checks that the draw on the graph is the one
+in the file.
 
 What this cannot see: a reader whose words are changed while its ``METHOD_VERSION`` is left as it was.
 """
@@ -26,17 +28,28 @@ from typing import Any, NamedTuple
 
 LAB = Path(__file__).parent
 CORE = LAB.parents[1]
-LABELS = {"builder": "labels_builder.json", "qa": "labels.json"}
+READERS = ("builder", "qa")
+
+
+class Files(NamedTuple):
+    sample: str
+    labels: dict[str, str]
+
+
+def files_of(version: int) -> Files:
+    """The names of the draw and the labels of one version of a reader."""
+    mark = "" if version == 1 else f"_{version}"
+    return Files(f"sample{mark}.json", {"builder": f"labels{mark}_builder.json", "qa": f"labels{mark}.json"})
 
 
 class Question(NamedTuple):
-    """The question a test's headline figures answer, and the groups of the draw it is asked of."""
+    """The question a test's headline figures answer, and the groups of the draws it is asked of. A version's draw may lack some."""
     groups: tuple[str, ...]
     yes: Callable[[Mapping[str, Any]], bool]
 
 
 QUESTIONS = {
-    "subject_beside_duty_verb": Question(("marked", "marked_nynorsk", "unmarked"), lambda label: label["duty"] == "yes"),
+    "subject_beside_duty_verb": Question(("marked", "marked_nynorsk", "unmarked", "newly_marked", "unmarked_2"), lambda label: label["duty"] == "yes"),
     "words_of_a_right": Question(("candidates", "rights_not_candidates", "neither"),
                                  lambda label: label["right"] == "yes" and label.get("from_kommune") == "yes"),
 }
@@ -72,17 +85,23 @@ def fingerprint(path: Path) -> str:
     return hashlib.sha256(json.dumps(_load(path), sort_keys=True, ensure_ascii=False).encode()).hexdigest()
 
 
+def missing_files(folder: Path, version: int) -> list[str]:
+    files = files_of(version)
+    return [name for name in (files.sample, *files.labels.values()) if not (folder / name).exists()]
+
+
 def entry_for(folder: Path, method: str, version: int, rests_on: Mapping[str, int], labelled_on: str) -> dict[str, Any]:
-    """What ``counts.json`` says about the draw and the labels that stand in ``folder`` now."""
-    question, sample = QUESTIONS[method], _load(folder / "sample.json")
+    """What ``counts.json`` says about the draw and the labels of this version that stand in ``folder`` now."""
+    question, files = QUESTIONS[method], files_of(version)
+    sample = _load(folder / files.sample)
     figures: dict[str, Any] = {}
-    for reader, name in LABELS.items():
+    for reader, name in files.labels.items():
         labels = _load(folder / name)
         figures[reader] = {group: {"yes": sum(question.yes(labels[s]) for s in sample[group] if s in labels),
                                    "labelled": sum(s in labels for s in sample[group]), "drawn": len(sample[group])}
-                           for group in question.groups}
-    return {"method_version": version, "rests_on": dict(rests_on), "labelled_on": labelled_on, "sample": fingerprint(folder / "sample.json"),
-            "labels": {reader: fingerprint(folder / name) for reader, name in LABELS.items()}, "pool": sample["_pool"], "figures": figures}
+                           for group in question.groups if group in sample}
+    return {"method_version": version, "rests_on": dict(rests_on), "labelled_on": labelled_on, "sample": fingerprint(folder / files.sample),
+            "labels": {reader: fingerprint(folder / name) for reader, name in files.labels.items()}, "pool": sample["_pool"], "figures": figures}
 
 
 def problems_of(entries: list[dict[str, Any]], folder: Path, method: str, readers: Mapping[str, Any]) -> list[str]:
@@ -99,15 +118,20 @@ def problems_of(entries: list[dict[str, Any]], folder: Path, method: str, reader
     for other, version in newest["rests_on"].items():
         if readers.get(other) != version:
             wrong.append(f"{method}: counted while {other} was version {version}; it is now version {readers.get(other)}, and this reader uses it")
-    for reader in LABELS:
+    for reader in READERS:
         if any(newest["labels"][reader] == earlier["labels"][reader] for earlier in entries[:-1]):
             wrong.append(f"{method}: the {reader} labels for version {newest['method_version']} are those of an earlier version")
-    now = entry_for(folder, method, newest["method_version"], newest["rests_on"], newest["labelled_on"])
-    if now != newest:
-        parts = sorted(key for key in now if now[key] != newest.get(key))
-        wrong.append(f"{method}: counts.json does not say what the draw and the labels beside it say ({', '.join(parts)})")
-    if any(group["labelled"] != group["drawn"] for groups in now["figures"].values() for group in groups.values()):
-        wrong.append(f"{method}: a drawn section has no label")
+    for entry in entries:
+        version = entry["method_version"]
+        if missing := missing_files(folder, version):
+            wrong.append(f"{method}: version {version} has no {', '.join(missing)}")
+            continue
+        now = entry_for(folder, method, version, entry["rests_on"], entry["labelled_on"])
+        if now != entry:
+            parts = sorted(key for key in now if now[key] != entry.get(key))
+            wrong.append(f"{method}: counts.json does not say what the draw and the labels of version {version} say ({', '.join(parts)})")
+        if any(group["labelled"] != group["drawn"] for groups in now["figures"].values() for group in groups.values()):
+            wrong.append(f"{method}: a drawn section of version {version} has no label")
     return wrong
 
 
@@ -126,6 +150,8 @@ def problems(readers: Mapping[str, Any] | None = None, lab: Path = LAB) -> list[
 
 def record(folder: Path, method: str, version: int, rests_on: Mapping[str, int], labelled_on: str) -> list[str]:
     """Write the count for ``version`` into ``counts.json``. Nothing is written when it would not hold."""
+    if missing := missing_files(folder, version):
+        return [f"{method}: version {version} has no {', '.join(missing)}"]
     path = folder / "counts.json"
     earlier = [e for e in (_load(path)["counts"] if path.exists() else []) if e["method_version"] != version]
     entries = [*earlier, entry_for(folder, method, version, rests_on, labelled_on)]

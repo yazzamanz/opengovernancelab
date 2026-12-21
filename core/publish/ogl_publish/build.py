@@ -15,7 +15,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from . import VERSION
+from . import VERSION, privacy
 from .tables import Table, write_table
 
 
@@ -100,6 +100,19 @@ class Build:
         found = list(offenders)
         self.check(name, not found, f"{len(found)} offending" + (f", first: {found[:5]}" if found else ""))
 
+    def _privacy_checks(self) -> list[dict[str, Any]]:
+        """One hard check per table that no step has to ask for (issue #258): no person, no small count of readers, no protected trait."""
+        checks = []
+        for name, table in sorted(self.tables.items()):
+            sources = [*table.sources, *(self.input(s).source for s in table.sources)]
+            found = list(privacy.table_faults(table, self._rows[name], sources))
+            checks.append({"check": f"privacy: {name} holds no field about a person the contract does not name, no small count of readers and no protected trait",
+                           "passed": not found, "detail": "; ".join(found[:5])})
+        # The notes are published in data/build.json, so what would stop the export stops the build.
+        found = sorted(set(privacy.value_faults("data/build.json", self.notes)))
+        checks.append({"check": "privacy: the build's notes hold none of these either", "passed": not found, "detail": "; ".join(found[:5])})
+        return checks
+
     def write(self, root: Path) -> Path:
         """Write the build under ``root`` in a folder named by its id. Raises BuildFailed after writing when a check failed."""
         scratch = root / f".writing-{os.getpid()}"
@@ -109,10 +122,11 @@ class Build:
         stated = [dict({k: v for k, v in asdict(i).items() if k != "content_sha256"}, path=Path(i.path).name, sha256=self.input_sha256[i.name])
                   for i in self.inputs]
         code = code_sha256()
+        checks = self.checks + self._privacy_checks()
         identity = json.dumps({"code": code, "inputs": stated, "tables": {w["table"]: w["sha256"] for w in written},
-                               "checks": self.checks, "notes": self.notes}, sort_keys=True, ensure_ascii=False)
+                               "checks": checks, "notes": self.notes}, sort_keys=True, ensure_ascii=False)
         build_id = "b" + hashlib.sha256(identity.encode("utf-8")).hexdigest()[:16]
-        passed = all(c["passed"] for c in self.checks)
+        passed = all(c["passed"] for c in checks)
         manifest = {
             "build_id": build_id,
             "code_version": VERSION,
@@ -123,7 +137,7 @@ class Build:
                             key=list(self.tables[w["table"]].key), indexes=[list(i) for i in self.tables[w["table"]].indexes],
                             search=list(self.tables[w["table"]].search), columns=[asdict(c) for c in self.tables[w["table"]].columns])
                        for w in written],
-            "checks": self.checks,
+            "checks": checks,
             "notes": self.notes,
         }
         text = json.dumps(manifest, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
@@ -141,7 +155,7 @@ class Build:
         else:
             scratch.rename(target)
         if not passed:
-            failed = [c for c in self.checks if not c["passed"]]
+            failed = [c for c in checks if not c["passed"]]
             raise BuildFailed(f"build {build_id} failed {len(failed)} check(s): "
                               + "; ".join(f"{c['check']}: {c['detail'] or 'no detail given'}" for c in failed))
         return target

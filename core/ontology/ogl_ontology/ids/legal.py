@@ -222,3 +222,9 @@ def section_number(text: str) -> tuple[str | None, str | None]:
     match = _SECTION_RE.search(decoded)
     number = re.sub(r"\s+", "", match["body"]) if match else None
     return number, raw
+
+
+def section_at(text: str, at: int) -> tuple[str, int] | None:
+    """The section number after the ``§`` that stands at ``at``, by the rule ``section_number`` uses, and where it ends."""
+    match = _SECTION_RE.match(text, at)
+    return (re.sub(r"\s+", "", match["body"]), match.end()) if match else None

@@ -1,28 +1,49 @@
   /* Farger, typografi og former følger Designsystemet (Digdir): nøytral flate, blå aksent, tydelig fokus, 4 og 8 px
      avrunding. Ingen skrift eller kode hentes fra andre nettsteder; Inter brukes der den finnes på maskinen. */
+  /* Day and night (issue #316). Every colour is a token, given once for day on :root and once for night. Night follows the
+     system's setting until the reader chooses with the button in the header; the choice is data-theme on the root element
+     and wins both ways. The two night blocks hold the same values, and a test holds them equal. No rule below this block
+     names a colour of its own. */
   :root {
     --ink:#1e2b3c; --soft:#4f5562; --line:#d2d5d8; --bg:#ffffff; --panel:#f4f5f6; --tint:#e9f1fa;
     --accent:#0062ba; --accent-strong:#004e95; --on-accent:#ffffff; --link:#0062ba;
     --ok:#0a6b1d; --okbg:#e6f3e8; --okline:#9fd0a8; --info:#0b4f91; --infobg:#e9f1fa; --infoline:#a9c9ea;
     --wait:#4f5562; --waitbg:#f4f5f6; --mark:#fff0a6; --warn:#5c3d00; --warnbg:#fff6e0; --warnline:#e6c877; --error:#b3251e;
     --focus:#1e2b3c;
+    --g-henviser:#6b7280; --g-endrer:#b3251e; --g-ut:#8a6100; --g-eu:#0a6b1d; --g-skjema:#6b3fa0;
+    color-scheme: light;
+    --page: 68rem;
   }
-  @media (prefers-color-scheme: dark) { :root {
-    --ink:#e8ebef; --soft:#aab2be; --line:#3a4350; --bg:#12171e; --panel:#1a212b; --tint:#17293d;
-    --accent:#6fb1f2; --accent-strong:#93c5f7; --on-accent:#0b1622; --link:#8cc1f6;
-    --ok:#8fd89b; --okbg:#143021; --okline:#2f6b3e; --info:#9ccbf7; --infobg:#17293d; --infoline:#2c5682;
-    --wait:#aab2be; --waitbg:#1a212b; --mark:#5a4a00; --warn:#f2d58a; --warnbg:#2c2410; --warnline:#6b5720; --error:#ff9a92;
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --ink:#e8edf5; --soft:#a9b5c7; --line:#2c3e5a; --bg:#0a1526; --panel:#101f36; --tint:#14294a;
+    --accent:#6fb9f5; --accent-strong:#9bd0f9; --on-accent:#071321; --link:#8cc7f8;
+    --ok:#8fd89b; --okbg:#12301f; --okline:#2f6b3e; --info:#9ccbf7; --infobg:#14294a; --infoline:#2c5682;
+    --wait:#a9b5c7; --waitbg:#101f36; --mark:#5a4a00; --warn:#f2d58a; --warnbg:#2c2410; --warnline:#6b5720; --error:#ff9a92;
     --focus:#ffffff;
+    --g-henviser:#a9b5c7; --g-endrer:#ff9a92; --g-ut:#f2d58a; --g-eu:#8fd89b; --g-skjema:#c7a6f2;
+    color-scheme: dark;
   } }
+  :root[data-theme="dark"] {
+    --ink:#e8edf5; --soft:#a9b5c7; --line:#2c3e5a; --bg:#0a1526; --panel:#101f36; --tint:#14294a;
+    --accent:#6fb9f5; --accent-strong:#9bd0f9; --on-accent:#071321; --link:#8cc7f8;
+    --ok:#8fd89b; --okbg:#12301f; --okline:#2f6b3e; --info:#9ccbf7; --infobg:#14294a; --infoline:#2c5682;
+    --wait:#a9b5c7; --waitbg:#101f36; --mark:#5a4a00; --warn:#f2d58a; --warnbg:#2c2410; --warnline:#6b5720; --error:#ff9a92;
+    --focus:#ffffff;
+    --g-henviser:#a9b5c7; --g-endrer:#ff9a92; --g-ut:#f2d58a; --g-eu:#8fd89b; --g-skjema:#c7a6f2;
+    color-scheme: dark;
+  }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
   body { margin:0; background:var(--bg); color:var(--ink); font: 1.0625rem/1.6 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  .wrap { max-width: 68rem; margin: 0 auto; padding: 0 20px; }
+  .wrap { max-width: var(--page); margin: 0 auto; padding: 0 20px; }
   .skip { position:absolute; left:-999px; top:8px; background:var(--ink); color:var(--bg); padding:10px 16px; border-radius:4px; z-index:10; }
   .skip:focus { left: 8px; }
   a { color: var(--link); text-underline-offset: 3px; }
   a:hover { text-decoration-thickness: 2px; }
   :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 2px; box-shadow: 0 0 0 6px var(--bg); }
+  /* After a change of view the content gets focus, so that a keyboard and a screen reader start at its top. It is no control: a line
+     over it says where the focus is, not a frame around the page. The clear outline is what a forced-colours mode draws. */
+  #view:focus-visible { outline: 2px solid transparent; outline-offset: -2px; border-radius: 0; box-shadow: inset 0 3px 0 var(--focus); }
   h1, h2, h3 { color: var(--ink); font-weight: 500; line-height: 1.2; letter-spacing: -0.01em; }
   h1 { font-size: clamp(1.9rem, 4.2vw, 2.6rem); margin: 10px 0 14px; max-width: 22ch; }
   h2 { font-size: 1.6rem; margin: 6px 0 10px; }
@@ -65,6 +86,8 @@
   .hero { padding: 12px 0 8px; }
   .lens { font-size: .92rem; color: var(--soft); display:inline-flex; align-items:center; gap: 8px; }
   .lens select { min-height: 40px; padding: 6px 10px; max-width: 12rem; }
+  #tema { min-height: 40px; padding: 6px 12px; font-size: .92rem; display:inline-flex; align-items:center; gap: 8px; }
+  #tema[aria-pressed="true"] { background: var(--panel); border-color: var(--line); color: var(--ink); }
   .workspace { border: 1px solid var(--infoline); background: var(--infobg); border-radius: 8px; padding: 18px 20px; margin: 8px 0 4px; display:grid; grid-template-columns: auto 1fr; gap: 14px; align-items: start; }
   .workspace .mark { width: 40px; height: 40px; border-radius: 6px; background: var(--accent); color: var(--on-accent); display:grid; place-items:center; font-weight: 600; }
   .workspace h1, .workspace h2 { margin: 2px 0 6px; }
@@ -85,6 +108,7 @@
   .card .go { font-weight: 500; }
   .card.later { background: var(--panel); }
   .tag { display:inline-block; font-size:.8rem; font-weight: 500; padding: 2px 9px; border:1px solid var(--line); border-radius: 4px; color: var(--wait); background: var(--waitbg); margin-right: 6px; white-space: nowrap; align-self: flex-start; }
+  a:not(.tag) + .tag { margin-left: 8px; }
   .tag.ok { color: var(--ok); background: var(--okbg); border-color: var(--okline); }
   .tag.draft { color: var(--info); background: var(--infobg); border-color: var(--infoline); }
   .tag.strong { color: var(--ink); border-color: var(--ink); background: transparent; }
@@ -106,7 +130,7 @@
   footer { margin-top: 48px; border-top: 1px solid var(--line); background: var(--panel); }
   footer .wrap { padding-top: 18px; padding-bottom: 22px; }
   #feedback { border-top: 1px solid var(--line); margin-top: 48px; }
-  #feedback .wrap { padding-top: 28px; padding-bottom: 12px; max-width: 46rem; margin-left: max(20px, calc((100vw - 68rem) / 2 + 20px)); margin-right: auto; padding-left: 0; }
+  #feedback .wrap { padding-top: 28px; padding-bottom: 12px; max-width: 46rem; margin-left: max(20px, calc((100vw - var(--page)) / 2 + 20px)); margin-right: auto; padding-left: 0; }
   #feedback form { display: block; margin: 12px 0; }
   #feedback fieldset { border: 0; padding: 0; margin: 0 0 12px; display: grid; gap: 4px; }
   #feedback fieldset label { display:flex; align-items:center; gap: 10px; min-height: 44px; }
@@ -162,13 +186,12 @@
   svg.graph a:hover .node, svg.graph a:focus .node { stroke-width: 3; }
   svg.graph a:focus { outline: none; }
   svg.graph a:focus-visible .node { stroke: var(--focus); stroke-width: 4; }
-  .g-hjemmel { stroke: var(--accent); } .g-henviser { stroke: #6b7280; } .g-endrer { stroke: #b3251e; } .g-ut { stroke: #8a6100; } .g-eu { stroke: #0a6b1d; } .g-over { stroke: var(--ink); } .g-skjema { stroke: #6b3fa0; }
-  @media (prefers-color-scheme: dark) { .g-henviser { stroke: #aab2be; } .g-endrer { stroke: #ff9a92; } .g-ut { stroke: #f2d58a; } .g-eu { stroke: #8fd89b; } .g-skjema { stroke: #c7a6f2; } }
+  .g-hjemmel { stroke: var(--accent); } .g-henviser { stroke: var(--g-henviser); } .g-endrer { stroke: var(--g-endrer); } .g-ut { stroke: var(--g-ut); } .g-eu { stroke: var(--g-eu); } .g-over { stroke: var(--ink); } .g-skjema { stroke: var(--g-skjema); }
   .legend { list-style:none; display:flex; flex-wrap:wrap; gap: 6px 18px; margin: 6px 8px 6px; padding: 8px 0 0; border-top: 1px solid var(--line); font-size: .88rem; color: var(--soft); }
   .legend li { display:flex; align-items:center; gap: 8px; }
   .swatch { display:inline-block; width: 28px; height: 0; border-top-width: 3px; border-top-style: solid; }
   .swatch.dashed { border-top-style: dashed; } .swatch.dotted { border-top-style: dotted; }
-  .swatch.g-hjemmel { border-color: var(--accent); } .swatch.g-henviser { border-color: #6b7280; } .swatch.g-endrer { border-color: #b3251e; } .swatch.g-ut { border-color: #8a6100; } .swatch.g-eu { border-color: #0a6b1d; } .swatch.g-over { border-color: var(--ink); } .swatch.g-skjema { border-color: #6b3fa0; }
+  .swatch.g-hjemmel { border-color: var(--accent); } .swatch.g-henviser { border-color: var(--g-henviser); } .swatch.g-endrer { border-color: var(--g-endrer); } .swatch.g-ut { border-color: var(--g-ut); } .swatch.g-eu { border-color: var(--g-eu); } .swatch.g-over { border-color: var(--ink); } .swatch.g-skjema { border-color: var(--g-skjema); }
   .tag.warn { color: var(--warn); background: var(--warnbg); border-color: var(--warnline); }
   .impact { border: 1px solid var(--infoline); background: var(--infobg); border-radius: 8px; padding: 18px 20px; }
   .impact h3 { margin: 4px 0 8px; font-size: 1.25rem; }
@@ -200,3 +223,24 @@
   article.comment { margin: 0 0 18px; }
   article.comment > p { margin: 0 0 8px; overflow-wrap: anywhere; }
   @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
+
+  /* Office screens (issue #281). The page follows the screen's width; running text does not: a line stays under about 100
+     characters, and lists, notes and quoted sections stand side by side instead. Below 80rem nothing here applies. */
+  @media (min-width: 80rem) {
+    :root { --page: min(100vw - 4rem, 150rem); }
+    main p, main li, main .soft, main .text, details.lawtext, #feedback p, footer p { max-width: 70ch; }
+    main .list { display: grid; grid-template-columns: repeat(auto-fill, minmax(30rem, 1fr)); column-gap: 40px; }
+    main .note ul, .about ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(30rem, 1fr)); column-gap: 40px; }
+    #search .hint { max-width: none; padding-right: calc(100% - 70ch); }
+    .cards { grid-template-columns: repeat(auto-fit, minmax(21rem, 1fr)); }
+    main .list .list, .explorer .list { display: block; }
+    /* the law's text to the left, what is issued under it to the right */
+    .lawquote { display: flow-root; }
+    .lawquote > .text { float: left; width: 48%; }
+    .lawquote > .text ~ * { margin-left: 50%; }
+    .layers { grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr)); }
+    .graphbox, .charts, .figures { max-width: 68rem; }   /* a picture's text grows with it, and a table's figures drift from their names */
+    .takeaway { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 20px; }
+    .takeaway details { flex: 0 1 auto; }
+    .takeaway details[open], .takeaway > .soft, .takeaway > textarea { flex-basis: 100%; }
+  }

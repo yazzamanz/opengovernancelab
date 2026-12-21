@@ -1,0 +1,26 @@
+{
+ "what_this_is": "Chapters of law where the kommune or fylkeskommune is the authority that acts, so that a passive duty with no agent in its sentence falls on it. Each row names the section that says so. Used only by the lab rule R5 in run_passive_duty_test.py; the duty reader does not read it.",
+ "generated_by": {"agent": "Claude Code", "model": "claude-opus-5-5", "date": "2026-12-21", "how": "chapter titles read from the law graph built from Lovdata's pack of 2026-12-21; the basis sections read in the same graph"},
+ "review_status": "unreviewed",
+ "reviewed_by": null,
+ "chapters": [
+  {"law": "law:2008-06-27-71", "chapter": "Kommuneplan", "authority": "kommune", "basis": "pbl § 3-3: Kommunestyret selv har ledelsen av den kommunale planleggingen"},
+  {"law": "law:2008-06-27-71", "chapter": "Reguleringsplan", "authority": "kommune", "basis": "pbl § 12-1: Kommunestyret skal sørge for at det blir utarbeidet reguleringsplan"},
+  {"law": "law:2008-06-27-71", "chapter": "Medvirkning i planleggingen", "authority": "kommune", "basis": "pbl § 5-1: Kommunen skal påse at dette er oppfylt"},
+  {"law": "law:2008-06-27-71", "chapter": "Midlertidig forbud mot tiltak", "authority": "kommune", "basis": "pbl § 13-1: Finner kommunen … kan den bestemme"},
+  {"law": "law:2008-06-27-71", "chapter": "Dispensasjon", "authority": "kommune", "basis": "pbl § 19-2: Kommunen kan gi varig eller midlertidig dispensasjon"},
+  {"law": "law:2008-06-27-71", "chapter": "Tilsyn", "authority": "kommune", "basis": "pbl § 25-1: Kommunen har plikt til å føre tilsyn i byggesaker"},
+  {"law": "law:2008-06-27-71", "chapter": "Ulovlighetsoppfølging", "authority": "kommune", "basis": "pbl § 32-1: Kommunen skal forfølge overtredelser"},
+  {"law": "law:2021-06-18-97", "chapter": "Bekymringsmelding og undersøkelse", "authority": "kommune", "basis": "bvl § 2-1: Barnevernstjenesten skal gjennomgå innkomne bekymringsmeldinger; bvl kapittel 15 makes barnevernstjenesten the kommune's"},
+  {"law": "law:2021-06-18-97", "chapter": "Hjelpetiltak", "authority": "kommune", "basis": "bvl kapittel 15 (Kommunens og barnevernstjenestens ansvar og oppgaver)"},
+  {"law": "law:2021-06-18-97", "chapter": "Oppfølging av barn og foreldre", "authority": "kommune", "basis": "bvl § 8-3: Barnevernstjenesten skal følge opp barnet"},
+  {"law": "law:2021-06-18-97", "chapter": "Kommunens og barnevernstjenestens ansvar og oppgaver", "authority": "kommune", "basis": "bvl § 15-1: Kommunen skal fremme gode oppvekstvilkår"},
+  {"law": "law:2023-06-09-30", "chapter": "Kapittel 10 Det beste for eleven, medverknad, skoledemokrati, foreldresamarbeid, skolereglar og plikt til å delta", "authority": "kommune or fylkeskommune", "basis": "opplæringslova § 28-1 and § 28-2: Kommunen/Fylkeskommunen har ansvaret for at reglane i lova som legg plikter på … skolen … blir oppfylte"},
+  {"law": "law:2023-06-09-30", "chapter": "Kapittel 11 Tilpassa opplæring og individuell tilrettelegging", "authority": "kommune or fylkeskommune", "basis": "opplæringslova §§ 28-1 and 28-2"},
+  {"law": "law:2023-06-09-30", "chapter": "Kapittel 12 Skolemiljøet til elevane", "authority": "kommune or fylkeskommune", "basis": "opplæringslova §§ 28-1 and 28-2"},
+  {"law": "law:2023-06-09-30", "chapter": "Kapittel 14 Organiseringa av opplæringa og reglar for livssynsopplæringa", "authority": "kommune or fylkeskommune", "basis": "opplæringslova §§ 28-1 and 28-2"},
+  {"law": "law:2023-06-09-30", "chapter": "Kapittel 15 Opplæringsspråk, læremiddel og skolebibliotek", "authority": "kommune or fylkeskommune", "basis": "opplæringslova §§ 28-1 and 28-2"},
+  {"law": "law:2023-06-09-30", "chapter": "Kapittel 19 Innhaldet i og organiseringa av den førebuande og den vidaregåande opplæringa for vaksne", "authority": "kommune or fylkeskommune", "basis": "opplæringslova §§ 28-1 and 28-2"},
+  {"law": "law:2023-06-09-30", "chapter": "Kapittel 20 Medverknad, læringsmiljø, lokale ordensreglar og bortvising i opplæringa for vaksne", "authority": "kommune or fylkeskommune", "basis": "opplæringslova §§ 28-1 and 28-2"}
+ ]
+}

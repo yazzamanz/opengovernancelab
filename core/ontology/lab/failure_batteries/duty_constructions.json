@@ -8,7 +8,7 @@
  },
  "review_status": "unreviewed",
  "reviewed_by": null,
- "note_on_definition": "duty_pattern_test/README.md counts a duty on kommunestyret, barneverntjenesten or skoleeier as 'no' unless the section says that body is the kommune's. Here they count as 'yes', because the reports that are our outside test sets count them. The difference is failure mode F-08.",
+ "note_on_definition": "A duty on a body or service of the kommune (kommunestyret, barnevernstjenesten) is a duty on the kommune, here and in duty_pattern_test/README.md since version 2 of the reader (issue #254). Version 1 was tested under a definition that left them out, which hid the misses: failure mode F-08.",
  "cases": [
   {
    "id": "S-01",
@@ -137,10 +137,16 @@
   "S-04",
   "S-05",
   "S-06",
+  "S-07",
+  "S-08",
+  "S-09",
+  "S-10",
+  "S-12",
   "S-13",
+  "S-14",
   "S-15",
   "S-16",
   "S-17"
  ],
- "right_today_note": "Cases the duty reader on main (ba4bf19) gets right. pytest fails if one of them goes wrong. When a change fixes another case, add it here in the same pull request."
+ "right_today_note": "Cases version 2 of the duty reader gets right (issue #254). S-11 is left out on purpose: the words name nobody who must act, and of 20 drawn sections with such a passive that also name a kommune, about 3 put the duty on it. pytest fails if one of them goes wrong. When a change fixes another case, add it here in the same pull request."
 }

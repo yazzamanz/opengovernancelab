@@ -155,7 +155,7 @@ def test_nothing_is_guessed(both):
         assert cite(api, q)["data"]["documents"] == [], q
     missing = cite(api, "folketrygdloven § 99")["data"]
     assert [d["id"] for d in missing["documents"]] == [FTRL] and missing["sections"] == []   # the law is named; it has no such section
-    assert read_citation("folketrygdloven 8-1") is None and read_citation("ftrl. § 8-1 b") == {"name": "ftrl", "numbers": ["8-1b"], "range": []}
+    assert read_citation("folketrygdloven 8-1") is None and read_citation("ftrl. § 8-1 b") == {"name": "ftrl", "numbers": ["8-1b"], "range": [], "unread": []}
 
 
 def test_every_answer_says_how_a_citation_is_read(both):
@@ -181,6 +181,17 @@ def test_every_section_of_a_list_or_range_is_found(both):
     assert ids(cite(api, "ftrl. § 8-1 og 8-2")) == [S81]
 
 
+def test_a_list_keeps_its_tail_after_a_ledd_and_words_not_read_are_given(both):
+    api = both[1]
+    listed = cite(api, "ftrl. §§ 8-1 andre ledd og 8-2")["data"]
+    assert ids({"data": listed}) == [S81, S82] and listed["unread"] == []
+    assert ids(cite(api, "ftrl. § 8-1 og § 8-2")) == [S81, S82]
+    for q, unread in (("ftrl. § 8-1 og 8-2", ["8-2"]), ("ftrl. §§ 8-1 og 8-2 og kapittel 9", ["kapittel 9"]),
+                      ("ftrl. § 8-1 første ledd bokstav a", []), ("ftrl. § 8-1 og fvl. § 28", ["fvl. § 28"])):
+        assert cite(api, q)["data"]["unread"] == unread, q
+    assert cite(api, "ftrl")["data"]["unread"] == []
+
+
 def test_a_title_without_its_bracket_names_the_document(both):
     assert ids(cite(both[1], "Lov om folketrygd § 8-1")) == [S81]
     assert ids(cite(both[1], "lov om behandlingsmåten i forvaltningssaker § 28")) == [F28]
@@ -192,7 +203,9 @@ def test_the_static_reader_reads_a_citation_as_the_api_does(both):
     queries = ["TEK17 § 12-2", "Byggteknisk forskrift § 12-2", "Grunnloven § 100", "Grl. § 100", "folketrygdloven § 8-1", "ftrl. § 8-1", "LOV-1997-02-28-19 § 8-1", "folketrygdlovens § 8-1", "ftrl. § 8-1 a", "ftrl. § 8-1 annet ledd", "LOV-1967-02-10 § 28",
                "fvl. § 28", "FOR-1967-02-10 § 28", "forvaltningslovforskriften § 1", "folketrygdloven § 99", "folketrygdlov § 8-1", "folketrygdloven 8-1", "§ 8-1",
                "ftrl. §§ 8-1 og 8-2", "folketrygdloven §§ 8-1 til 8-2", "ftrl. §§ 8-1 – 8-2", "ftrl. §§ 8-1 til 8-9", "ftrl. § 8-1 og 8-2",
-               "Lov om folketrygd § 8-1", "lov om behandlingsmåten i forvaltningssaker § 28", "  ftrl ,  §§  8-1 ,  8-2. "]
+               "Lov om folketrygd § 8-1", "lov om behandlingsmåten i forvaltningssaker § 28", "  ftrl ,  §§  8-1 ,  8-2. ",
+               "ftrl. §§ 8-1 andre ledd og 8-2", "ftrl. §§ 8-1 første, andre og 3. ledd, 8-1 a og § 8-2 bokstav b)", "ftrl. § 8-1 og § 8-2", "ftrl. §§ 8-1 og 8-2 og kapittel 9",
+               "ftrl. § 8-1 siste ledd", "ftrl. § 8-1 i kapittel 8", "ftrl. § 8-1 i", "ftrl. § 8-1 og fvl. § 28", "ftrl. §§ 8-1, og 8-2, jf.", "ftrl. §§ 8-1 eller 8-2 med mer"]
     answers, outside = run_reader(folder, [("/cite", {"q": q}) for q in queries])
     assert outside == []
     for q, answer in zip(queries, answers):
@@ -240,6 +253,14 @@ def test_the_search_view_lists_every_section_of_a_list_and_does_not_call_them_on
     assert "Nummeret står mer enn én gang" not in page and "Lest som en henvisning til flere paragrafer" in page
     missing = text(view("citationBlock", cite(both[1], "ftrl. §§ 8-7 og 8-9")["data"]))
     assert "ingen §§ 8-7, 8-9 der" in missing
+
+
+@needs_node
+def test_the_search_view_shows_the_words_that_were_not_read(both):
+    page = text(view("citationBlock", cite(both[1], "ftrl. § 8-1 og kapittel 9")["data"]))
+    assert "Ikke lest som del av henvisningen: «kapittel 9»." in page and "Gå til Folketrygdloven § 8-1" in page
+    assert "Ikke lest som del av henvisningen: «kapittel 9»." in text(view("citationBlock", cite(both[1], "ftrl. § 99 og kapittel 9")["data"]))
+    assert "Ikke lest" not in text(view("citationBlock", cite(both[1], "ftrl. §§ 8-1 andre ledd og 8-2")["data"]))
 
 
 def test_the_search_view_asks_for_a_citation_only_when_the_query_has_the_sign():

@@ -177,8 +177,8 @@ def run_duty_misses(nodes: list[Mapping[str, Any]]) -> dict[str, Any]:
         "laws_with_most_unmarked_forms": [{"law": law, "forms": dict(c)} for law, c in top_laws],
         "sample_to_read_by_hand": {form: _ordered(ids)[:SAMPLE_SIZE] for form, ids in by_form.items()},
         "how_to_read": "Counts are of sections, a section can show several forms. power_kan is listed so the reader is not "
-                       "widened to powers by mistake (F-09). passive_duty and the body forms are where Menon 2026's plan- og "
-                       "bygningsloven sections sit. Read the samples; the counts alone say nothing about precision.",
+                       "widened to powers by mistake (F-09). The body forms left after version 2 of the "
+                       "reader were read by hand and are not the kommune's duty. Read the samples; the counts alone say nothing about precision.",
     }
 
 
