@@ -89,6 +89,7 @@ REQUESTS: list[tuple[str, dict]] = [
     (f"/documents/{LAW}/origin", {}), (f"/documents/{REG}/origin", {}),
     ("/service-types", {}), ("/service-types/service_type:proving", {}), ("/service-types/service_type:gammel-proving", {}),
     (f"/sections/{S2}/service-types", {}), (f"/sections/{R1}/service-types", {}),
+    ("/explore", {}),
     ("/catalogue-services", {"limit": 200}), ("/catalogue-services", {"limit": 1, "after": "1"}), ("/catalogue-services", {"authority": "Prøvingsetaten", "limit": 200}),
     ("/service-areas", {}), ("/service-areas/service_area:proving", {}), ("/service-areas/service_area:proving/kommuner", {"limit": 200}),
     ("/service-areas/service_area:proving/kommuner", {"line": "cost:proving-annet", "limit": 1, "after": "1"}),
@@ -131,7 +132,7 @@ def test_the_reader_gives_what_the_api_gives(both):
             if route.endswith(f"{LAW}/forms"):
                 assert (mine["page"]["links"], mine["page"]["forms"]) == (theirs["page"]["links"], theirs["page"]["forms"])
             continue
-        if "service-types" in route or route == "/catalogue-services":   # the whole answer, with the catalogue's totals
+        if "service-types" in route or route in ("/catalogue-services", "/explore"):   # the whole answer, with the catalogue's totals
             assert all(mine.get(k) == theirs.get(k) for k in ("data", "caveats", "caveats_nb", "provenance", "statements", "page")), (route, params)
             continue
         if "service-areas" in route:   # the whole answer: the links, the figures, what the answer says of itself, and the page of a line's kommuner
@@ -418,7 +419,10 @@ def test_a_basis_read_from_running_text_is_never_shown_or_counted_as_issued_unde
     assert 'const issuedUnder = r => r.type === "HJEMLER" && r.evidence === HEADER_BASIS;' in page
     assert 'const basisInText = r => r.type === "HJEMLER" && r.evidence !== HEADER_BASIS;' in page
     # Every other place that picks HJEMLER rows does it through the two; the service type page takes all and splits them at once.
-    picks = [line.strip() for line in page.splitlines() if '"HJEMLER"' in line and "const issuedUnder" not in line and "const basisInText" not in line]
+    # The Explore view (site/portal/src/explore.js) is left out here: its HJEMLER links come from /v1/explore, which holds only
+    # those a regulation's header names (test_the_explore_slice_never_takes_hjemmel_i_in_running_text_for_the_basis_...).
+    explore = (ROOT / "site" / "portal" / "src" / "explore.js").read_text("utf-8")
+    picks = [line.strip() for line in page.replace(explore, "").splitlines() if '"HJEMLER"' in line and "const issuedUnder" not in line and "const basisInText" not in line]
     assert picks == ['const under = incoming ? incoming.data.filter(r => r.type === "HJEMLER") : [];'], picks
     assert 'hjemmeltekst: { label: "Nevner dette som hjemmel i teksten"' in page
     for use in ("incoming.data.filter(issuedUnder).map(fromNode)", "incoming.data.filter(basisInText).map(fromNode)", "byDocument(issuedUnder)", "byDocument(basisInText)",
