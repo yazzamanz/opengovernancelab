@@ -22,7 +22,7 @@ python3 -m venv .venv && .venv/bin/pip install -e ".[dev]"
 .venv/bin/python scripts/docs_lint.py  # must say ok
 ```
 
-Python 3.11 or newer. Tests that need Lovdata's packs or the network skip themselves when those are not there; that is expected. The portal is one file, `site/portal/index.html`, with `site/portal/reader.js` for the static export; `docs/architecture.md` and `docs/contract/CONTRACT.md` say how the parts fit.
+Python 3.11 or newer. Tests that need Lovdata's packs or the network skip themselves when those are not there; that is expected. The portal page is joined from its parts in `site/portal/src/`, in the order `site/portal/src/page.html` names them (`python -m ogl_publish page --out site/portal/index.html` writes it; that file is not committed), with `site/portal/reader.js` for the static export; `docs/architecture.md` and `docs/contract/CONTRACT.md` say how the parts fit.
 
 ## 3. Do the work
 
