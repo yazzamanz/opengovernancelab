@@ -66,10 +66,14 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
                      [r["id"] for r in rows if (r["method"], r["method_version"]) != (MEASURED_METHOD, MEASURED_VERSION)])
     build.check_none("duties: every candidate has a sentence that was marked", [r["id"] for r in rows if not r["statements"] or not all(s["sentence"] for s in r["statements"])])
     kinds = {r["id"]: r["kind"] for r in build.rows("document")}
+    # A law that is passed and not in force is in the pack too (issue #255). Its candidates are kept and named here, so a
+    # count of duties in force can leave them out; on the packs of 19 Dec 2026 there are none.
+    not_in_force = {r["id"] for r in build.rows("document") if r.get("in_force_state") == "not_in_force"}
     build.check_none("duties: every candidate stands in a law (regulations are not read)", [r["id"] for r in rows if kinds.get(r["document_id"]) != "law"])
     build.notes["duties"] = {
         "candidates": len(rows), "laws_with_a_candidate": len({r["document_id"] for r in rows}), "by_level": dict(Counter(r["levels"] for r in rows)),
         "also_states_a_right": sum(1 for r in rows if r["also_states_a_right"]),
         "method": MEASURED_METHOD, "method_version": MEASURED_VERSION, "reviewed": 0,
         "regulations": "not read",
+        "in_laws_not_in_force": sorted(r["id"] for r in rows if r["document_id"] in not_in_force),
     }

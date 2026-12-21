@@ -130,7 +130,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
     documents = _rows(db, 'SELECT * FROM "document" ORDER BY id')
     titles = {d["id"]: (d["title"], d["short_title"]) for d in documents}
     writer.write("data/documents.json", [[d["id"], d["kind"], d["lov_id"], d["title"], d["short_title"], d["sections"], d["referred_by"],
-                                           d["referred_by_all"], d["referred_by_others"]] for d in documents])
+                                           d["referred_by_all"], d["referred_by_others"], d["in_force_state"], d["in_force_next"]] for d in documents])
 
     # --- sections by number, for search results --------------------------------------------------------------
     order: dict[str, int] = {}
@@ -228,7 +228,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         named_here = {key, *(r["act_id"] for r in last_change), *(r["act_id"] for of_section in history.values() for r in of_section["rows"])}
         size = writer.write(f"data/doc/{file_name(key)}.json", {
             "build": manifest["build_id"],  # every document file names its build, so one kept by a cache from an older build is seen
-            "document": dict(document),
+            "document": api.document_row(dict(document)),
             "chapters": [list(c) for c in chapters],
             "sections": [dict(s) for s in sections],
             "referred_by": [[r["type"], r["from_document_id"], r["from_section_id"], r["from_section_number"], r["to_id"], r["evidence"]] for r in incoming],
