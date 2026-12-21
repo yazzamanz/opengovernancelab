@@ -376,3 +376,17 @@ def test_the_role_is_a_lens_over_the_same_pages_and_hides_nothing():
     assert "Kommuneleder · arbeidsflate" in page and "Det erstatter ikke kommunens egne systemer eller en juridisk vurdering." in page
     for claim in ("Digitaliseringsdirektoratet", "KI-innovatør", "agent-presisjon", "AI-spor"):
         assert claim not in page
+
+
+def test_a_service_types_page_gives_the_laws_own_text_and_the_regulations_under_it():
+    """What can be read from the source (the owner, 21 Dec 2026: the text describing the service and its rules was not to
+    be found): the page of a service type quotes each section it is read from and lists what is issued under it."""
+    page = (ROOT / "site" / "portal" / "index.html").read_text("utf-8")
+    assert '"Lovteksten i paragrafene tjenesten er lest ut av"' in page and 'el("div", { class: "text" }, r.section.text)' in page
+    assert "Prosjektet har ikke skrevet om eller oppsummert noe." in page                      # the law's words, not the project's
+    # QA on PR 173: the heading claims no more than the page holds, and only a basis stated in a regulation's header is listed as one
+    assert "Krav til tjenesten kan også stå i andre paragrafer og i forskrifter som ikke vises her." in page and "Hva loven sier om tjenesten" not in page and "kravene til tjenesten står" not in page
+    assert 'under.filter(r => r.evidence === "metadata basedOn")' in page and "Forskrifter som oppgir paragrafen som hjemmel (" in page
+    assert "Det kan være en omtale av paragrafen og ikke bestemmelsens egen hjemmel:" in page
+    assert "rundskriv og veiledere, som ofte sier mest om hvordan kravene skal forstås. De er ikke lest inn ennå." in page
+    assert '"Les lovteksten")' in page and "Les lovteksten og kravene" not in page                                               # the way in from the kommune page
