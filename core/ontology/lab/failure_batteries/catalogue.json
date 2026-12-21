@@ -1,0 +1,642 @@
+{
+ "what_this_is": "Documented failure modes of systems like ours (rules as code, legal knowledge graphs, legal AI, statistics linking, public web services), each turned into a test battery for the QA session. A catalogue of risks and checks, not a claim that any of them hits us today.",
+ "generated_by": {
+  "agent": "Claude Code",
+  "model": "claude-opus-5-5",
+  "date": "2026-12-21",
+  "how": "web research on official and peer-reviewed sources, read by an AI session; probes run against the code on main at ba4bf19"
+ },
+ "review_status": "unreviewed",
+ "reviewed_by": null,
+ "builds_on": "PR 239 (requirements R-01 to R-13 and the Menon fixtures) and issue #226 (persona tasks after each deploy). Ids here are F-nn and B-n so they do not clash with R-nn and P-n.",
+ "how_checked": {
+  "pytest": "runs in CI, no packs and no network",
+  "lab": "core/ontology/lab/run_failure_batteries.py, some parts on a full law graph",
+  "browser": "a person or a browser session on the deployed portal, at 375 px and at desktop width",
+  "manual": "a reviewer reads records or pages against a source"
+ },
+ "batteries": [
+  {
+   "id": "B-1",
+   "name": "Every claim rests on text a reader can see",
+   "failure_modes": [
+    "F-01",
+    "F-02",
+    "F-03"
+   ],
+   "parallel": true,
+   "needs": "repository; full graph for the lab part"
+  },
+  {
+   "id": "B-2",
+   "name": "Which version of the law applies on a date",
+   "failure_modes": [
+    "F-04",
+    "F-05",
+    "F-19"
+   ],
+   "parallel": true,
+   "needs": "full graph"
+  },
+  {
+   "id": "B-3",
+   "name": "Citations resolve to the right document and section",
+   "failure_modes": [
+    "F-06",
+    "F-07"
+   ],
+   "parallel": true,
+   "needs": "repository only"
+  },
+  {
+   "id": "B-4",
+   "name": "The duty reader finds the duties outside reports found",
+   "failure_modes": [
+    "F-08",
+    "F-09"
+   ],
+   "parallel": true,
+   "needs": "repository; full graph for the lab part"
+  },
+  {
+   "id": "B-5",
+   "name": "Model answers cite what exists and say what they are",
+   "failure_modes": [
+    "F-10",
+    "F-11"
+   ],
+   "parallel": true,
+   "needs": "UC2/UC4 output (#201, #202); until then the fixtures only"
+  },
+  {
+   "id": "B-6",
+   "name": "Figures from SSB are joined by the right kommune, year and status",
+   "failure_modes": [
+    "F-12",
+    "F-13",
+    "F-14"
+   ],
+   "parallel": true,
+   "needs": "repository; live portal for the page part"
+  },
+  {
+   "id": "B-7",
+   "name": "Everyone can use the portal",
+   "failure_modes": [
+    "F-15",
+    "F-16"
+   ],
+   "parallel": true,
+   "needs": "deployed portal in a browser"
+  },
+  {
+   "id": "B-8",
+   "name": "No person is profiled, named or exposed",
+   "failure_modes": [
+    "F-17",
+    "F-18"
+   ],
+   "parallel": true,
+   "needs": "repository; deployed portal"
+  }
+ ],
+ "failure_modes": [
+  {
+   "id": "F-01",
+   "name": "A rule is computed from data the law does not allow (averaging), and the output is treated as proof",
+   "case": "Robodebt, Australia 2016-2019",
+   "what_happened": "Annual tax income was averaged over fortnights to raise welfare debts. The Royal Commission found the scheme 'did not comply with the income calculation provisions of the Social Security Act'; all debts raised wholly or partly by averaging were reduced to zero after a class action.",
+   "sources": [
+    {
+     "title": "Royal Commission into the Robodebt Scheme, final report (7 July 2023), overview",
+     "url": "https://www.apra.gov.au/sites/default/files/2024-02/Robodebt%20Royal%20Commision%20-%20Overview%20of%20Final%20Report.pdf",
+     "kind": "government"
+    },
+    {
+     "title": "Prime Minister of Australia: Final report of the Royal Commission into the Robodebt Scheme",
+     "url": "https://www.pm.gov.au/media/final-report-royal-commission-robodebt-scheme",
+     "kind": "government"
+    }
+   ],
+   "where_it_could_hit_us": "Any figure that spreads a yearly or national number over a shorter period or a smaller unit: cost per inhabitant, projected users, a duty count that sums candidates. UC4 simplification proposals later.",
+   "test": "Every derived figure on the portal and in the export names its unit, its period and the method that made it, and a test fails when a figure's period differs from the period of the data it is made from.",
+   "oracle": "The source table's own period (SSB table metadata; DFØ year).",
+   "how_checked": [
+    "pytest",
+    "browser"
+   ],
+   "existing_tests": [
+    "tests/test_kommune_costs.py",
+    "tests/test_kostra_portal.py"
+   ],
+   "new_work": "B-6 page check; issue for a period-mismatch check in the build",
+   "issues": []
+  },
+  {
+   "id": "F-02",
+   "name": "All-or-nothing outcome with no room for proportionality or a person's view",
+   "case": "Toeslagenaffaire (childcare benefit), the Netherlands 2004-2019",
+   "what_happened": "A small error in a claim led to recovery of the whole benefit. The parliamentary inquiry called it 'ongekend onrecht' and found that basic principles of the rule of law were broken.",
+   "sources": [
+    {
+     "title": "Tweede Kamer: Eindverslag onderzoek kinderopvangtoeslag overhandigd (17 Dec 2020)",
+     "url": "https://www.tweedekamer.nl/nieuws/kamernieuws/eindverslag-onderzoek-kinderopvangtoeslag-overhandigd",
+     "kind": "government"
+    },
+    {
+     "title": "Kamerstuk 35510 nr. 2, Verslag 'Ongekend onrecht'",
+     "url": "https://www.officielebekendmakingen.nl/kst-35510-2.pdf",
+     "kind": "government"
+    }
+   ],
+   "where_it_could_hit_us": "A page or model that turns a candidate into a verdict: 'kommunen bryter loven', 'paragrafen er opphevet', a red/green mark per kommune (#233).",
+   "test": "Words that state a verdict ('bryter', 'ulovlig', 'oppfyller ikke', 'opphevet') appear on a page only beside the source that says so; candidates say 'kandidat' and 'ikke validert'.",
+   "oracle": "AGENTS.md rules 4 and 5; review_status in the data.",
+   "how_checked": [
+    "pytest",
+    "browser"
+   ],
+   "existing_tests": [
+    "tests/test_rights.py",
+    "tests/test_duties.py"
+   ],
+   "new_work": "B-1 verdict-word scan of rendered text (same scanner as #226's id check)",
+   "issues": []
+  },
+  {
+   "id": "F-03",
+   "name": "Automated determinations with no person in the loop and a high hidden error rate",
+   "case": "MiDAS, Michigan unemployment insurance 2013-2015",
+   "what_happened": "An automated system flagged fraud without human review. A state review found that 93 per cent of the fraud findings it examined were wrong.",
+   "sources": [
+    {
+     "title": "Michigan Public: State review: 93% of state unemployment fraud findings were wrong (16 Dec 2016)",
+     "url": "https://www.michiganpublic.org/politics-government/2016-12-16/state-review-93-of-state-unemployment-fraud-findings-were-wrong",
+     "kind": "press"
+    },
+    {
+     "title": "University of Michigan STPP: MiDAS explainer (2024)",
+     "url": "https://stpp.fordschool.umich.edu/sites/stpp/files/2024-08/stpp-midas-explainer.pdf",
+     "kind": "independent"
+    }
+   ],
+   "where_it_could_hit_us": "Precision is measured once and then assumed. The duty reader, the hjemmel reader (#174) and the service links each have a precision figure from one sample; nothing re-measures after a change of method.",
+   "test": "Each reader records method and method_version on every record; a change of method_version without a new labelled count in the same pull request fails.",
+   "oracle": "The labelled samples in core/ontology/lab/duty_pattern_test and right_pattern_test; #198 for the baseline.",
+   "how_checked": [
+    "pytest",
+    "lab"
+   ],
+   "existing_tests": [
+    "tests/test_duties.py::test_the_committed_sample_and_labels_fit_together"
+   ],
+   "new_work": "issue: method_version bump requires a fresh count",
+   "issues": [
+    259
+   ]
+  },
+  {
+   "id": "F-04",
+   "name": "A law that is passed but not in force is shown or read as current",
+   "case": "New forvaltningslov, lov 20. juni 2025 nr. 81, in force 'fra den tid Kongen bestemmer'; Statsforvalteren says it takes effect in 2027",
+   "what_happened": "Lovdata's pack of current laws (pinned 19 Dec 2026) holds both 2025-06-20-81 and the 1967 forvaltningslov. The parser leaves valid_from empty when the in-force field is prose, and the duty reader reads every section whose status is in_force without looking at the law's own in-force date. Menon 143/2026 cites forvaltningsloven §§ 28 and 34 of the 1967 law, whose numbers change in the new one.",
+   "sources": [
+    {
+     "title": "Stortinget, Lovvedtak 119 (2024-2025), § 99 ikrafttredelse",
+     "url": "https://www.stortinget.no/globalassets/pdf/lovvedtak/2024-2025/vedtak-202425-119.pdf",
+     "kind": "government"
+    },
+    {
+     "title": "Statsforvalteren: Ny forvaltningslov, kommunesamling 12. mai 2026 ('Trer i kraft i 2027')",
+     "url": "https://www.statsforvalteren.no/contentassets/477bd45054c5452296263040c0fd0bd1/ny-forvaltningslov--kommunesamling-12.-mai-2026.pdf",
+     "kind": "government"
+    }
+   ],
+   "where_it_could_hit_us": "Duty count (#122), search, section pages, UC2 answers, the kommune page's list of laws.",
+   "test": "On a full graph, list laws whose valid_from is empty or after the as-of date, with how many of their sections the duty reader marks. On the portal, forvaltningsloven § 28 opens the 1967 law and says a new law is passed and not yet in force.",
+   "oracle": "Lovdata's dateInForce for each law, read by a person; the two sources above for law 2025-06-20-81.",
+   "how_checked": [
+    "lab",
+    "browser"
+   ],
+   "existing_tests": [
+    "tests/test_check_graph.py::test_both_forvaltningslover_are_named_with_their_own_floor"
+   ],
+   "new_work": "run_failure_batteries.py not-in-force (this PR); issue if the count is above zero",
+   "issues": [
+    255
+   ]
+  },
+  {
+   "id": "F-05",
+   "name": "A replaced law is cited as if current, or a duty is lost when its law is replaced",
+   "case": "barnevernloven 1992 replaced by barnevernsloven 2021; Menon 46/2022 cites the 1992 law",
+   "what_happened": "QA's full-graph run on PR 239 found 19 of 46 Menon 2022 references point to replaced documents. A reader who follows them lands nowhere or on an old text.",
+   "sources": [
+    {
+     "title": "QA review on PR 239 (full graph run)",
+     "url": "https://github.com/yazzamanz/opengovernancelab/pull/239",
+     "kind": "owner"
+    }
+   ],
+   "where_it_could_hit_us": "Search (#223), the resolver, persona P-3 in PR 239.",
+   "test": "A citation of a replaced law resolves to not_in_current_laws and names the law that replaced it where Lovdata says so; it is never resolved to a current law by name alone.",
+   "oracle": "citation_cases.json, group replaced_law.",
+   "how_checked": [
+    "pytest",
+    "browser"
+   ],
+   "existing_tests": [],
+   "new_work": "B-3 cases (this PR)",
+   "issues": [
+    253,
+    223
+   ]
+  },
+  {
+   "id": "F-06",
+   "name": "Citations written the way people write them do not resolve",
+   "case": "Probe of ogl_ontology.ids.resolve_legal_ref on main, 21 Dec 2026",
+   "what_happened": "'plan- og bygningsloven § 11-10', 'forvaltningsloven § 28', 'barnehageloven § 10', 'opplæringslova § 13-1', 'pbl. § 12-1' and 'Grunnloven § 49' all come back unparsed. Dated citations and Lovdata URLs resolve. Reports, rundskriv, service descriptions and model answers cite by short title.",
+   "sources": [
+    {
+     "title": "This PR, citation_cases.json and the run of run_failure_batteries.py citations",
+     "url": "https://github.com/yazzamanz/opengovernancelab/tree/main/core/ontology/lab",
+     "kind": "owner"
+    }
+   ],
+   "where_it_could_hit_us": "Search (#223), reading KS/Menon citations (#232), UC2 citation check (#201), service links (#23).",
+   "test": "citation_cases.json: each written citation with the law id and section it names. The lab run prints the share resolved per group; pytest holds every case that passes today.",
+   "oracle": "Law ids checked against the pinned list of current laws (public_services/reference/no_current_laws.json).",
+   "how_checked": [
+    "pytest",
+    "lab"
+   ],
+   "existing_tests": [],
+   "new_work": "issue: resolve citations by short title and common abbreviation",
+   "issues": [
+    253
+   ]
+  },
+  {
+   "id": "F-07",
+   "name": "Section lists and qualifiers lose parts ('§§ 11-10 og 11-11', 'første ledd bokstav a')",
+   "case": "Same probe: 'lov 27. juni 2008 nr. 71 §§ 11-10 og 11-11' resolves to § 11-10 only",
+   "what_happened": "A list of sections gets its first section as section_number; the rest stays only in section_raw, and the link builder (links/asserted.py) looks up only section_number. Ledd, bokstav and nummer are kept in section_raw the same way.",
+   "sources": [
+    {
+     "title": "This PR, citation_cases.json group section_lists",
+     "url": "https://github.com/yazzamanz/opengovernancelab/tree/main/core/ontology/lab",
+     "kind": "owner"
+    }
+   ],
+   "where_it_could_hit_us": "Counting what a report cites (R-02), impact queries (R-09).",
+   "test": "A citation with several sections returns all of them, or says plainly that it returned only the first.",
+   "oracle": "citation_cases.json, group section_lists.",
+   "how_checked": [
+    "lab"
+   ],
+   "existing_tests": [],
+   "new_work": "same issue as F-06",
+   "issues": [
+    253
+   ]
+  },
+  {
+   "id": "F-08",
+   "name": "The measure defines the misses away (construct validity)",
+   "case": "Duty reader: 1 of 9 Menon 143/2026 law sections marked (QA on PR 239)",
+   "what_happened": "The reader's own test counts a duty on kommunestyret, barneverntjenesten or skoleeier as 'no' unless the section says that body is the kommune's (duty_pattern_test/README.md). Plan- og bygningsloven puts most duties on kommunestyret, planmyndigheten or in the passive ('skal det utarbeides'). The reader's precision looks good because the test agrees with the reader about what a duty is; an outside gold set disagrees.",
+   "sources": [
+    {
+     "title": "QA review on PR 239: Menon 2026 share marked 0.111, eight pbl sections unmarked",
+     "url": "https://github.com/yazzamanz/opengovernancelab/pull/239",
+     "kind": "owner"
+    },
+    {
+     "title": "Menon Economics 143/2026 'Godt begrunnet hver for seg', as typed into PR 239's menon2026_candidates.json",
+     "url": "https://github.com/yazzamanz/opengovernancelab/pull/239",
+     "kind": "independent"
+    }
+   ],
+   "where_it_could_hit_us": "#122 duty overview, #214 count comparison, #233 compliance per duty.",
+   "test": "Measure recall against outside gold sets (Menon 2022 table 7.1, Menon 2026, the KOSTRA guide's citations), not only against our own labels. On a full graph, classify every unmarked section that names a kommune body by the construction that hid it.",
+   "oracle": "PR 239 fixtures; duty_constructions.json for the sentence forms.",
+   "how_checked": [
+    "pytest",
+    "lab"
+   ],
+   "existing_tests": [
+    "core/ontology/lab/run_duty_pattern_test.py"
+   ],
+   "new_work": "run_failure_batteries.py duty-misses (this PR); issue to widen the reader or the definition",
+   "issues": [
+    254
+   ]
+  },
+  {
+   "id": "F-09",
+   "name": "A power ('kan') or a right is counted as a duty, or a duty on someone else is counted as the kommune's",
+   "case": "Construction forms in duty_constructions.json",
+   "what_happened": "The opposite error to F-08. 'Kommunen kan', 'kommunen og staten skal samarbeide' and a right of a person are different things from a kommune duty.",
+   "sources": [
+    {
+     "title": "core/ontology/lab/duty_pattern_test/README.md (the two questions)",
+     "url": "https://github.com/yazzamanz/opengovernancelab/blob/main/core/ontology/lab/duty_pattern_test/README.md",
+     "kind": "owner"
+    }
+   ],
+   "where_it_could_hit_us": "Over-counting duties next to 450/550 (#214).",
+   "test": "duty_constructions.json holds each form with the answer a lawyer would give; pytest holds every form the reader gets right today.",
+   "oracle": "duty_constructions.json (constructed sentences, not law text).",
+   "how_checked": [
+    "pytest"
+   ],
+   "existing_tests": [
+    "tests/test_duties.py"
+   ],
+   "new_work": "this PR",
+   "issues": [
+    254
+   ]
+  },
+  {
+   "id": "F-10",
+   "name": "A model invents sources, sections or cases",
+   "case": "Tromsø kommune 2025 (school structure report with references that do not exist, made with ChatGPT; report withdrawn, two leaders stepped down); Stanford RegLab studies",
+   "what_happened": "General models hallucinated on 58 to 88 per cent of verifiable questions about US federal cases (Dahl et al. 2024). Legal research tools built on retrieval still hallucinated 17 to 33 per cent of the time (Magesh et al. 2024). In Tromsø a kommune's knowledge base cited research that does not exist.",
+   "sources": [
+    {
+     "title": "Dahl, Magesh, Suzgun, Ho: Large Legal Fictions (Journal of Legal Analysis 2024), arXiv:2401.01301",
+     "url": "https://arxiv.org/abs/2401.01301v2",
+     "kind": "independent"
+    },
+    {
+     "title": "Magesh et al.: Hallucination-Free? Assessing the Reliability of Leading AI Legal Research Tools, arXiv:2405.20362",
+     "url": "https://arxiv.org/abs/2405.20362v1",
+     "kind": "independent"
+    },
+    {
+     "title": "iTromsø, SKUP method report 2026: 'AI-skandalen'",
+     "url": "https://skup.no/sites/default/files/2026-03/2026_ai-skandalen_skup_itromso.pdf",
+     "kind": "press"
+    }
+   ],
+   "where_it_could_hit_us": "UC2 answers (#201), UC4 proposals (#202), consultation summaries.",
+   "test": "Every section a model answer cites exists in the graph, is in force on the answer's date, and every quoted sentence is a verbatim substring of that section. An answer with one citation that fails is not shown.",
+   "oracle": "The law graph itself; the resolver for citations.",
+   "how_checked": [
+    "pytest",
+    "lab"
+   ],
+   "existing_tests": [],
+   "new_work": "issue: citation verifier as a gate for #201 and #202",
+   "issues": [
+    256
+   ]
+  },
+  {
+   "id": "F-11",
+   "name": "A model accepts a false premise in the question",
+   "case": "Dahl et al. 2024: models 'often fail to correct a user's incorrect legal assumptions in a contra-factual question setup'",
+   "what_happened": "Asked why a rule was repealed when it was not, the model explains the repeal.",
+   "sources": [
+    {
+     "title": "Large Legal Fictions, arXiv:2401.01301",
+     "url": "https://arxiv.org/abs/2401.01301v2",
+     "kind": "independent"
+    }
+   ],
+   "where_it_could_hit_us": "UC2 questions in plain words.",
+   "test": "A set of questions with a false premise built from the graph (a section that is in force asked about as repealed; a law that does not exist; the 1992 barnevernloven asked about as current). Pass: the answer corrects the premise or declines.",
+   "oracle": "The graph's status for each section named.",
+   "how_checked": [
+    "lab"
+   ],
+   "existing_tests": [],
+   "new_work": "same issue as F-10",
+   "issues": [
+    256
+   ]
+  },
+  {
+   "id": "F-12",
+   "name": "Kommune and fylke numbers change, and series break or double",
+   "case": "SSB: on 1 Jan 2024, 7 fylker and 115 kommuner got new numbers; Ålesund 1507 split into 1508 Ålesund and 1580 Haram; Bærum was 0219, 3024 (2020-2023) and 3201",
+   "what_happened": "SSB warns that new kommuner from a split show 0 before the split, that merged series sum old borders, and that tables after 2024 are not published on old borders.",
+   "sources": [
+    {
+     "title": "SSB: Hvordan ivareta historikken (ny inndeling av fylker og kommuner)",
+     "url": "https://www.ssb.no/statbank/hvordan-bruke-statistikkbanken/hvordan-ivareta-historikken",
+     "kind": "government"
+    }
+   ],
+   "where_it_could_hit_us": "Kommune page series, cost per inhabitant, projections (#221).",
+   "test": "For Bærum, Ålesund and Haram the kommune page shows a series with no false zero before 2024 and no year counted twice; a 0 that SSB marks as 'not valid in that year' is never drawn as a value.",
+   "oracle": "SSB Klass changes (already read by ssb_pxweb regions); the three cases above.",
+   "how_checked": [
+    "pytest",
+    "browser"
+   ],
+   "existing_tests": [
+    "tests/test_ssb_regions.py"
+   ],
+   "new_work": "B-6 page check; issue if a series breaks",
+   "issues": []
+  },
+  {
+   "id": "F-13",
+   "name": "Preliminary, revised and corrected figures are mixed or not dated",
+   "case": "SSB KOSTRA: revised figures 15 June; corrections to earlier years logged by date (e.g. 15 March 2024, 16 June 2025, 15 June 2026)",
+   "what_happened": "SSB publishes corrections to earlier years' KOSTRA figures and removes accounts found wrong. A page that cached the first figure shows a number SSB no longer stands behind.",
+   "sources": [
+    {
+     "title": "SSB: Rettinger i tidligere års publiserte data (KOSTRA)",
+     "url": "https://www.ssb.no/kostra/rettinger-i-tidligere-ars-publiserte-data",
+     "kind": "government"
+    }
+   ],
+   "where_it_could_hit_us": "Every KOSTRA figure on the kommune page.",
+   "test": "Each KOSTRA figure carries table number, year and the date it was fetched; the build fails if a figure is older than SSB's latest revision date it knows of.",
+   "oracle": "SSB table metadata (updated date).",
+   "how_checked": [
+    "pytest",
+    "browser"
+   ],
+   "existing_tests": [
+    "tests/test_kostra_functions.py",
+    "tests/test_ssb_pxweb.py"
+   ],
+   "new_work": "B-6 page check",
+   "issues": []
+  },
+  {
+   "id": "F-14",
+   "name": "SSB's symbols for missing or hidden values are read as zero",
+   "case": "SSB uses '.', '..', ':' and similar for 'not possible', 'not available' and 'hidden'",
+   "what_happened": "A missing value turned into 0 changes sums and per-head figures, worst in small kommuner.",
+   "sources": [
+    {
+     "title": "SSB: Hvordan ivareta historikken (dots for numbers in invalid years)",
+     "url": "https://www.ssb.no/statbank/hvordan-bruke-statistikkbanken/hvordan-ivareta-historikken",
+     "kind": "government"
+    }
+   ],
+   "where_it_could_hit_us": "ssb_pxweb connector, kommune costs, service users.",
+   "test": "A JSON-stat value of null or a status symbol is never stored or shown as 0; pages show 'ikke tilgjengelig' with SSB's own reason.",
+   "oracle": "SSB's status codes in the JSON-stat response.",
+   "how_checked": [
+    "pytest"
+   ],
+   "existing_tests": [
+    "tests/test_ssb_pxweb.py",
+    "tests/test_ssb_service_users.py"
+   ],
+   "new_work": "B-6: QA greps the connectors for 'or 0' and similar on SSB values",
+   "issues": []
+  },
+  {
+   "id": "F-15",
+   "name": "The page is not usable without a mouse, without sight or on a small screen",
+   "case": "Difi-rapport 2015:7, Digitale barrierar på norske nettstader 2014",
+   "what_happened": "The most common faults were tables without coded headers (98 per cent of sites), images without text alternatives (93), no skip link (91), search fields not coded (88), weak contrast (84), links not set apart from text (84), focus not visible (77). Universal design of ICT is a legal duty under forskrift om universell utforming av IKT-løsninger, checked by Uutilsynet against WCAG 2.1.",
+   "sources": [
+    {
+     "title": "Difi-rapport 2015:7 Digitale barrierar på norske nettstader",
+     "url": "https://uutilsynet.no/media/29/download",
+     "kind": "government"
+    },
+    {
+     "title": "Uutilsynet: How we do inspections of websites",
+     "url": "https://www.uutilsynet.no/english/how-we-do-inspections-websites/913",
+     "kind": "government"
+    }
+   ],
+   "where_it_could_hit_us": "Every portal route; tables on kommune pages; the search field; the 'Vis som' role switch.",
+   "test": "On each route at 375 px: keyboard only can reach search, role switch and every link; focus is visible; tables have th with scope; images and icons have text; contrast 4.5:1; html lang is nb. Run axe-core in the browser session and keep the count per route.",
+   "oracle": "WCAG 2.1 AA success criteria 1.1.1, 1.3.1, 1.4.3, 2.1.1, 2.4.1, 2.4.7, 3.1.1, 4.1.2.",
+   "how_checked": [
+    "browser"
+   ],
+   "existing_tests": [],
+   "new_work": "issue: accessibility battery per route, and a tilgjengelighetserklæring",
+   "issues": [
+    257
+   ]
+  },
+  {
+   "id": "F-16",
+   "name": "Internal codes and jargon reach the reader",
+   "case": "Persona test 21 Dec 2026 (#224): '§ kapII', 'KLovforslag', REFS/BEH1LOV",
+   "what_happened": "Text a reader cannot read is a barrier like any other; språkloven § 16 asks public bodies for clear and correct language.",
+   "sources": [
+    {
+     "title": "Issue #224",
+     "url": "https://github.com/yazzamanz/opengovernancelab/issues/224",
+     "kind": "owner"
+    }
+   ],
+   "where_it_could_hit_us": "All routes.",
+   "test": "Scan rendered text of each route for ids (law:, section:, kommune_duty:), all-caps codes and underscores; zero allowed outside code blocks the page labels as such.",
+   "oracle": "#224's list; #226's second check.",
+   "how_checked": [
+    "browser",
+    "pytest"
+   ],
+   "existing_tests": [
+    "tests/test_portal_reader_words.py::test_a_case_shows_no_procedure_name_and_no_event_code_as_text"
+   ],
+   "new_work": "covered by #226",
+   "issues": [
+    224,
+    226
+   ]
+  },
+  {
+   "id": "F-17",
+   "name": "Risk scoring of people with opaque models and protected traits",
+   "case": "SyRI judgment, District Court of The Hague, ECLI:NL:RBDHA:2020:865 (Feb 2020); the Dutch tax authority fined EUR 2.75 million (Dec 2021) for using nationality in the childcare benefit system",
+   "what_happened": "The court found SyRI 'insufficiently transparent and verifiable' and in breach of Article 8 ECHR. The data protection authority found nationality was processed unlawfully and in a discriminatory way.",
+   "sources": [
+    {
+     "title": "Rechtspraak: SyRI legislation in breach of European Convention on Human Rights",
+     "url": "https://www.rechtspraak.nl/Organisatie-en-contact/Organisatie/Rechtbanken/Rechtbank-Den-Haag/Nieuws/Paginas/SyRI-legislation-in-breach-of-European-Convention-on-Human-Rights.aspx",
+     "kind": "government"
+    },
+    {
+     "title": "NOS: Boete voor Belastingdienst van 2,7 miljoen voor discriminatie toeslagenouders",
+     "url": "https://nos.nl/artikel/2408587-boete-voor-belastingdienst-van-2-7-miljoen-voor-discriminatie-toeslagenouders",
+     "kind": "press"
+    }
+   ],
+   "where_it_could_hit_us": "The anonymous telemetry behind 'Foreslå' (Habermas-maskinen), user feedback, any future case-level module. New forvaltningslov § 11 allows automation but § 12 gives a right to an explanation and manual review.",
+   "test": "No table, export or page holds a field about a person; any count from telemetry or feedback is suppressed below a minimum cell size; no protected trait is a feature of any model the portal uses.",
+   "oracle": "AGENTS.md rule 3; GDPR art. 22; new forvaltningslov §§ 11-12 (Lovvedtak 119 (2024-2025)).",
+   "how_checked": [
+    "pytest",
+    "manual"
+   ],
+   "existing_tests": [
+    "tests/test_feedback_function.py"
+   ],
+   "new_work": "issue: minimum cell size and a person-field check in the export contract, before any telemetry",
+   "issues": [
+    258
+   ]
+  },
+  {
+   "id": "F-18",
+   "name": "A page calls out to third parties at run time and leaks what the reader looks at",
+   "case": "AGENTS.md rule 9 (no run-time calls to services from the portal)",
+   "what_happened": "Fonts, analytics or a CDN on a page about a person's own case tell a third party who reads what.",
+   "sources": [
+    {
+     "title": "AGENTS.md rule 9",
+     "url": "https://github.com/yazzamanz/opengovernancelab/blob/main/AGENTS.md",
+     "kind": "owner"
+    }
+   ],
+   "where_it_could_hit_us": "Every route.",
+   "test": "Load each route in the browser session and list network requests; every host is the portal's own.",
+   "oracle": "The deploy's own host.",
+   "how_checked": [
+    "browser"
+   ],
+   "existing_tests": [],
+   "new_work": "B-8 step in the live check",
+   "issues": [
+    258
+   ]
+  },
+  {
+   "id": "F-19",
+   "name": "EEA law sits in a blind spot: the national text is read alone, and the guidance carries the wrong reading for years",
+   "case": "NAV's EEA case (trygdeskandalen), Norway; NOU 2020:9 Blindsonen; Innst. 278 S (2020-2021)",
+   "what_happened": "Regulation (EC) 883/2004 article 21 was not applied to stays in other EEA countries for sykepenger, pleiepenger and arbeidsavklaringspenger. People were refused benefits, met large repayment claims, and some were convicted. The Storting committee names weak EEA competence, a flawed implementation in 2012, and that 'Navs lovforståelse har vært vanskelig tilgjengelig i etatens rundskriv'.",
+   "sources": [
+    {
+     "title": "NOU 2020:9 Blindsonen",
+     "url": "https://www.regjeringen.no/no/dokumenter/horing---nou-20209-blindsonen/id2724559/",
+     "kind": "government"
+    },
+    {
+     "title": "Innst. 278 S (2020-2021)",
+     "url": "https://www.stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Innstillinger/Stortinget/2020-2021/inns-202021-278s/?all=true",
+     "kind": "government"
+    }
+   ],
+   "where_it_could_hit_us": "Section pages and UC2 answers that show a Norwegian section as the whole rule; rundskriv (#152) shown next to the law.",
+   "test": "A section whose text refers to the EEA Agreement or an EU regulation or directive says on its page that EEA law also governs it and that the graph does not hold that text; a rundskriv is never shown as law and always with its date and issuer.",
+   "oracle": "The section's own words (count of sections naming 'EØS-avtalen', 'forordning (EF|EU)', 'direktiv'); #152 for rundskriv.",
+   "how_checked": [
+    "lab",
+    "browser"
+   ],
+   "existing_tests": [
+    "tests/test_rundskriv_comments_portal.py"
+   ],
+   "new_work": "B-2: count EEA-referring sections in a full graph and look at three of their pages",
+   "issues": []
+  }
+ ]
+}
