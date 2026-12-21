@@ -25,6 +25,21 @@ async function serviceTypesView() {
       el("ul", { class: "list" }, body.data.filter(t => t.level === l).sort((x, y) => x.label.localeCompare(y.label, "nb")).map(t => serviceTypeItem(t))))));
   foot(body);
 }
+// The rest of each chapter the service's sections stand in (issue #157): what the law says around them, often on application,
+// decision, time limits and appeal. The chapters and their sections are Lovdata's own. Only a section the service is read
+// from has a role, the project's; the others have none, and none is guessed.
+function chapterBlock(t) {
+  const chapters = t.chapters || [];
+  if (!chapters.length) return null;
+  const docOf = new Map(t.legal_basis.map(b => [b.document_id, docName(b.document_title, b.document_short_title)]));
+  const others = chapters.reduce((n, c) => n + c.sections.filter(s => !s.basis_roles.length).length, 0);
+  return el("section", { class: "group" }, el("h2", { class: "small" }, "Resten av kapitlene paragrafene står i"),
+    el("p", { class: "soft" }, "Alle paragrafene i " + (chapters.length === 1 ? "kapitlet" : "de " + number(chapters.length) + " kapitlene") + ", i lovens rekkefølge. Står en paragraf ikke i noe kapittel, vises paragrafene i loven som heller ikke gjør det. "
+      + number(others) + " av dem er ikke blant paragrafene tjenesten er lest ut av. Kapitlene kan si mer om tjenesten, for eksempel om søknad, vedtak, frister og klage. De andre har ingen rolle fra prosjektet; les teksten selv."),
+    chapters.map(c => el("div", {}, el("h3", {}, (docOf.get(c.document_id) ? docOf.get(c.document_id) + ", " : "") + (c.outside_chapters ? "paragrafene som ikke står i et kapittel" : c.title || "Kapittel " + c.number)),
+      el("ul", { class: "list" }, c.sections.map(s => el("li", {}, link("section/" + enc(s.id), sectionName(s.number)), sectionOwnTitle(s.number, s.title) ? " " + sectionOwnTitle(s.number, s.title) : "",
+        s.basis_roles.length ? el("span", { class: "tag", style: "margin-left:8px" }, "lest som " + s.basis_roles.map(r => ROLE[r] || r).join(" og ")) : null))))));
+}
 async function serviceTypeView(id) {
   const body = await api("/service-types/" + enc(id));
   const t = body.data;
@@ -62,8 +77,9 @@ async function serviceTypeView(id) {
             el("ul", { class: "list" }, r.mentions.slice(0, 12).map(m => el("li", {}, m.from_section_id ? link("section/" + enc(m.from_section_id), docName(m.from_document_title, m.from_document_short_title) + " " + sectionName(m.from_section_number))
               : link("document/" + enc(m.from_document_id), docName(m.from_document_title, m.from_document_short_title)))))] : null,
           el("p", { class: "soft" }, r.refers ? number(r.refers) + (r.refers === 1 ? " bestemmelse viser" : " bestemmelser viser") + " til paragrafen. " : "", link("section/" + enc(r.basis.section_id), "Se alt som henger sammen med " + sectionName(r.basis.section_number)), " · ", link("lab/" + enc(r.basis.section_id), "Prøv en endring i lovlaben"))); }),
-      el("p", { class: "soft" }, "Ikke med: resten av loven (", [...new Map(read.map(r => [r.basis.document_id, r.basis])).values()].flatMap((b, i) => [i ? ", " : "", link("document/" + enc(b.document_id), "se hele " + docName(b.document_title, b.document_short_title))]),
+      el("p", { class: "soft" }, (t.chapters || []).length ? "Ikke med her: paragrafene utenfor kapitlene som er listet nedenfor (" : "Ikke med: resten av loven (", [...new Map(read.map(r => [r.basis.document_id, r.basis])).values()].flatMap((b, i) => [i ? ", " : "", link("document/" + enc(b.document_id), "se hele " + docName(b.document_title, b.document_short_title))]),
         "), og rundskriv og veiledere, som ofte sier mest om hvordan kravene skal forstås. De er ikke lest inn ennå.")) : null,
+    chapterBlock(t),
     t.rationale ? el("section", { class: "group" }, el("h2", { class: "small" }, "Prosjektets begrunnelse"),
       el("p", { class: "soft" }, "Skrevet på engelsk av KI-økten som laget utkastet" + (t.drafted ? ", " + day(t.drafted) : "") + "."), el("p", { lang: "en" }, t.rationale),
       t.open_point ? [el("h3", {}, "Det prosjektet selv er usikker på"), el("p", { lang: "en" }, t.open_point)] : null) : null,

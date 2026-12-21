@@ -805,8 +805,8 @@ CATALOGUE_IS = ("A catalogue service is what a public body itself has registered
                 "the body responsible. Nearly none of them state a legal basis, and none is made up here. The few that do are reporting forms; "
                 "their bases are shown with the forms from Oppgaveregisteret. The catalogue is not a full list of public services: a body that "
                 "has registered nothing is not in it, and most entries are digital services registered through Altinn.")
-SERVICE_TYPE_TABLES = ("service_type", "service_type_basis")
-BASIS_ROW = ('SELECT b.service_type_id, b.ordinal, b.role, b.ref, b.section_id, b.document_id, b.in_build, s.number AS section_number, s.title AS section_title, '
+SERVICE_TYPE_TABLES = ("service_type", "service_type_basis", "section", "chapter", "document")
+BASIS_ROW = ('SELECT b.service_type_id, b.ordinal, b.role, b.ref, b.section_id, b.document_id, b.in_build, s.number AS section_number, s.title AS section_title, s.chapter_id, '
              'd.title AS document_title, d.short_title AS document_short_title FROM "service_type_basis" AS b '
              'LEFT JOIN "section" AS s ON s.id = b.section_id LEFT JOIN "document" AS d ON d.id = b.document_id')
 
@@ -816,12 +816,50 @@ def _has_services(db: sqlite3.Connection) -> None:
         raise ApiError(404, "this build has no service types")
 
 
+def _chapters_of(bases: list[dict[str, Any]], sections: Mapping[str, list[dict[str, Any]]],
+                 chapters: Mapping[str, dict[str, Any]]) -> list[dict[str, Any]]:
+    """The chapters a service type's sections stand in, each with every section of the chapter, as Lovdata's pack orders them (issue #157).
+
+    A chapter comes once, in the order of the first basis that stands in it. The sections that stand in no chapter of the law
+    come as one group with ``outside_chapters`` true and no number or title. A section of the chapter that the service type is
+    read from carries the roles the project gives it; every other section carries none, and no role is guessed for it.
+    """
+    out: dict[str, dict[str, Any]] = {}
+    for basis in bases:
+        chapter_id = basis["chapter_id"]
+        if not chapter_id or chapter_id not in chapters:
+            continue
+        if chapter_id not in out:
+            chapter = chapters[chapter_id]
+            # The law graph puts the sections no heading of the source gathers under a chapter of its own, "chapter:{lov id}:0"
+            # titled "Uten kapittel". It is no chapter of the law and is never shown as one.
+            outside = chapter_id.endswith(":0") and chapter["number"] == "0"
+            out[chapter_id] = {"id": chapter_id, "document_id": chapter["document_id"], "number": None if outside else chapter["number"],
+                               "title": None if outside else chapter["title"], "outside_chapters": outside,
+                               "sections": [dict(s, basis_roles=[]) for s in sections.get(chapter_id, [])]}
+        for section in out[chapter_id]["sections"]:
+            if section["id"] == basis["section_id"] and basis["role"] not in section["basis_roles"]:
+                section["basis_roles"].append(basis["role"])
+    return list(out.values())
+
+
 def service_types_of(db: sqlite3.Connection, where: str = "", args: tuple[Any, ...] = ()) -> list[dict[str, Any]]:
-    """Service types whole, each with the sections it is read from, in the order the project wrote them."""
+    """Service types whole, each with the sections it is read from, in the order the project wrote them, and the chapters those
+    sections stand in with all their sections (issue #157)."""
     bases: dict[str, list[dict[str, Any]]] = {}
     for row in map(dict, db.execute(BASIS_ROW + " ORDER BY b.service_type_id, b.ordinal")):
         bases.setdefault(row.pop("service_type_id"), []).append(dict(row, in_build=bool(row["in_build"])))
-    return [dict(r, kostra_functions=json.loads(r["kostra_functions"]), legal_basis=bases.get(r["id"], []))
+    chapter_ids = sorted({b["chapter_id"] for rows in bases.values() for b in rows if b["chapter_id"]})
+    chapters: dict[str, dict[str, Any]] = {}
+    sections: dict[str, list[dict[str, Any]]] = {}
+    for start in range(0, len(chapter_ids), 500):
+        part = chapter_ids[start:start + 500]
+        marks = ", ".join("?" * len(part))
+        chapters.update((r["id"], r) for r in map(dict, db.execute(f'SELECT id, document_id, number, title FROM "chapter" WHERE id IN ({marks})', part)))
+        for r in map(dict, db.execute(f'SELECT id, chapter_id, number, title FROM "section" WHERE chapter_id IN ({marks}) ORDER BY document_id, ordinal', part)):
+            sections.setdefault(r.pop("chapter_id"), []).append(r)
+    return [dict(r, kostra_functions=json.loads(r["kostra_functions"]), legal_basis=bases.get(r["id"], []),
+                 chapters=_chapters_of(bases.get(r["id"], []), sections, chapters))
             for r in map(dict, db.execute(f'SELECT * FROM "service_type" {where} ORDER BY id', args))]
 
 

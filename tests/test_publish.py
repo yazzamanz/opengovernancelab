@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import io
 import json
+import sys
 import tarfile
 from pathlib import Path
 
@@ -933,6 +934,43 @@ def test_a_service_type_comes_with_the_sections_it_is_read_from_and_says_it_is_a
     assert body["statements"]["review_status"] == "unreviewed" and "drafted by an AI session" in body["caveats"][0] and "not complete" in body["caveats"][0]
     assert [t["id"] for t in get(api, f"/v1/sections/{S2}/service-types")["data"]] == [TYPE] and get(api, f"/v1/sections/{R1}/service-types")["data"] == []
     assert [t["id"] for t in get(api, "/v1/service-types")["data"]] == [TYPE_GONE, TYPE]
+
+
+def test_a_service_type_lists_every_section_of_the_chapters_its_sections_stand_in(tmp_path: Path):
+    """Issue #157: what the rest of the chapter says (application, decision, time limits, appeal) belongs with the service. The
+    chapter and its sections are Lovdata's own; only the sections the type is read from carry a role, and no role is guessed."""
+    graph = small_graph()
+    graph["nodes"] += [
+        {"id": "section:2001-01-01-1:paragraf-3", "type": "section", "law_id": LAW, "chapter_id": "chapter:2001-01-01-1:kapittel-1", "number": "3", "title": "Klage", "status": "in_force"},
+        {"id": "chapter:2001-01-01-1:kapittel-2", "type": "chapter", "law_id": LAW, "number": "2", "title": "Andre regler"},
+        {"id": "section:2001-01-01-1:paragraf-4", "type": "section", "law_id": LAW, "chapter_id": "chapter:2001-01-01-1:kapittel-2", "number": "4", "title": "Ikreftsetting", "status": "in_force"},
+    ]
+    folder = make_build(tmp_path, graph).write(tmp_path / "builds")
+    api = Api(load(folder, tmp_path / "served"))
+    body = get(api, f"/v1/service-types/{TYPE}")
+    assert [b["chapter_id"] for b in body["data"]["legal_basis"]] == ["chapter:2001-01-01-1:kapittel-1"] * 2
+    chapters = body["data"]["chapters"]
+    assert [(c["id"], c["document_id"], c["number"], c["title"], c["outside_chapters"]) for c in chapters] == [("chapter:2001-01-01-1:kapittel-1", LAW, "1", "Innledning", False)]   # once, and not chapter 2
+    assert [(s["id"], s["number"], s["title"], s["basis_roles"]) for s in chapters[0]["sections"]] == [
+        (S1, "1", "Formål", ["duty"]), (S2, "2", "Virkeområde", ["right"]), ("section:2001-01-01-1:paragraf-3", "3", "Klage", [])]
+    # a type whose section is not in the build has no chapter, and the answer names the inputs the chapters are read from
+    assert get(api, f"/v1/service-types/{TYPE_GONE}")["data"]["chapters"] == []
+    assert "law_graph" in [p["input"] for p in body["provenance"]]
+    # the list and the static export carry the same chapters
+    assert next(t for t in get(api, "/v1/service-types")["data"] if t["id"] == TYPE)["chapters"] == chapters
+
+
+def test_the_sections_outside_any_chapter_are_never_shown_as_a_chapter_of_the_law(tmp_path: Path, monkeypatch):
+    """The law graph puts the sections no heading of the source gathers under "chapter:{lov id}:0", titled "Uten kapittel"
+    (krisesenterlova has no chapters). That is no chapter of the law: the group says so and carries no number or title."""
+    outside = type_record("service_type:opptak", "Opptak", [("duty", "FOR-2002-02-02-2 § 1", R1)], service_area=None)
+    outside["legal_basis"][0]["law"] = REG
+    monkeypatch.setattr(sys.modules[__name__], "SERVICE_TYPES", SERVICE_TYPES + [outside])
+    api = Api(load(make_build(tmp_path).write(tmp_path / "builds"), tmp_path / "served"))
+    chapters = get(api, "/v1/service-types/service_type:opptak")["data"]["chapters"]
+    assert [(c["id"], c["number"], c["title"], c["outside_chapters"]) for c in chapters] == [("chapter:2002-02-02-2:0", None, None, True)]
+    assert [(s["id"], s["basis_roles"]) for s in chapters[0]["sections"]] == [(R1, ["duty"])]
+    assert all(not c["outside_chapters"] for c in get(api, f"/v1/service-types/{TYPE}")["data"]["chapters"])
 
 
 def test_the_explore_slice_holds_the_service_types_their_sections_and_what_the_build_links_to_them(api: Api):
