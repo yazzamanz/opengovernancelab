@@ -48,7 +48,7 @@ A second AI session, which is not given the first one's reading, reads the legal
 
 `../run_building_checklists.py copy DIR` makes `points.json` from the publisher's eight JSON files. `check GRAPH.json --out DIR` makes the figures. The results are in [docs/lab/2026-12-21-building-permit-checklists.md](../../../../docs/lab/2026-12-21-building-permit-checklists.md).
 
-**Requirement K-5 is met:** all eight categories were read. **The licence is not known (K-6).** The guidance texts, outcome texts and rules in the source are therefore left out. The owner decided on 21 Dec 2026 that the lists can be reused. `verified` stays false until DiBK itself states a licence (AGENTS.md rule 6).
+**Requirement K-5 is met:** all eight categories were read. **The licence is not known (K-6).** The guidance texts, outcome texts and rules in the source are therefore left out. The owner decided on 21 Dec 2026 that the lists can be reused and published. They may be shown on the portal, with DiBK named as the source. `verified` stays false until DiBK itself states a licence (AGENTS.md rule 6).
 
 ## Changes after the first commit
 

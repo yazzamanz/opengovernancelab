@@ -26,7 +26,7 @@ People at DiBK, two kommuner and KOSTRA set the legal basis on each point. An AI
 
 | Source | Publisher | Address | Licence |
 | --- | --- | --- | --- |
-| National checklists, eight process categories | DiBK | `https://sjekkliste-bygg-api.ft.dibk.no/api/sjekkliste/{category}`, open without login | **None found.** We keep id, name, theme and legal basis, with the source |
+| National checklists, eight process categories | DiBK | `https://sjekkliste-bygg-api.ft.dibk.no/api/sjekkliste/{category}`, open without login | **None found.** We keep id, name, theme and legal basis, with the source. The owner decided on 21 Dec 2026 that the lists can be reused and published |
 | Current laws (sha256 `6ac0e724…64c3`) and central regulations (sha256 `5d554d7c…471a`) | Lovdata | api.lovdata.no, open packs | NLOD 2.0 |
 
 ## The key
