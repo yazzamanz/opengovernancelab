@@ -28,8 +28,8 @@ async function formView(id) {
   const body = await api("/forms/" + enc(id));
   const f = body.data, inside = f.legal_basis.filter(l => l.to_id), outside = f.legal_basis.filter(l => !l.to_id);
   visit(short(f.number || f.title, 26));
-  const picture = focusGraph({ label: f.number || short(f.title, 24), sub: "Skjema" }, [
-    { key: "skjemahjemmel", nodes: inside.map(l => ({ label: l.to_kind === "section" ? sectionHead(l.section_number) : short(docName(l.to_document_title, l.to_document_short_title), 24),
+  const picture = focusGraph({ label: f.number || f.title, sub: "Skjema" }, [
+    { key: "skjemahjemmel", nodes: inside.map(l => ({ label: l.to_kind === "section" ? sectionHead(l.section_number) : docName(l.to_document_title, l.to_document_short_title),
       sub: l.to_kind === "section" ? docName(l.to_document_title, l.to_document_short_title) : (KIND[l.to_kind] || ""), hash: l.to_kind === "section" ? "section/" + enc(l.to_id) : "document/" + enc(l.to_id) })), max: 8 }]);
   show(trailBar(), el("p", {}, el("span", { class: "tag strong" }, "Skjema"), f.number ? el("span", { class: "tag" }, f.number) : null, licenceNotConfirmed()),
     el("h1", { class: "small" }, f.title),
