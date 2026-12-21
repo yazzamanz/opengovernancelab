@@ -26,6 +26,8 @@ const docName = (title, short) => short ? short.split(" – ")[0] : title;
 // the part: "kapII", "kap3", "vedlegg3" (issue #224). It is a chapter or an appendix, shown by its own label ("Kapittel II",
 // "Vedlegg 3") and never with "§" before the internal name. ogl_publish.api.section_label keeps the same rule.
 const PART_WORDS = { kapittel: "Kapittel", kap: "Kapittel", vedlegg: "Vedlegg", del: "Del" };
+// The prefix also matches a slug made from a title ("Delegering", "Vedlegg-til-punkt-11"); such a title starts with the same
+// word and is then shown alone, so no head is made from the slug.
 const sectionPart = number => { const m = /^(kapittel|kap|vedlegg|del)[-_]?(.*)$/i.exec(String(number || "")); return m ? [PART_WORDS[m[1].toLowerCase()], m[2]] : null; };
 // A section's head alone: "§ 3", "art. 5" (or as the caller writes an article), or a part's own label.
 function sectionHead(number, art) {
@@ -41,7 +43,9 @@ function sectionLabel(number, title, art) {
     if (!t || t === own || t.toLowerCase() === head.toLowerCase()) return head;
     if (t.toLowerCase().startsWith(word.toLowerCase())) return t;   // "Vedlegg 3 Skjema …"
     if (own && t.startsWith(own) && !/[0-9A-Za-zÆØÅæøå]/.test(t.charAt(own.length))) return word + " " + t;   // "3. Delegering …"
-    return head + " " + t;
+    // The title does not carry the part's number, and the name may not be a number at all: Lovdata makes "kapR" from the
+    // title "Råd og utvalg". The title alone is the publisher's own words; no chapter is made up (QA on PR 237).
+    return t;
   }
   const said = /^(kapittel|vedlegg|del)\s+(\S+?)[.:]?(\s|$)/i.exec(t);
   if (said && said[2] === n) return t;   // a part whose number is a bare figure, titled "Kapittel 3. …": the title says what it is

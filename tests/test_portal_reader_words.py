@@ -32,8 +32,16 @@ CASES = [
     ("kap3", "3. Delegering av myndighet", "Kapittel 3. Delegering av myndighet"),
     ("vedlegg3", "Vedlegg 3 Skjema for melding", "Vedlegg 3 Skjema for melding"),
     ("vedlegg3", None, "Vedlegg 3"),
-    ("kap2", "Saksbehandling", "Kapittel 2 Saksbehandling"),
-    ("kapII", "IIa", "Kapittel II IIa"),
+    # a title that does not carry the part's number is shown alone: the name may be made from the title, and a chapter
+    # that does not exist is never made up (QA on PR 237: "Kapittel R Råd og utvalg")
+    ("kapR", "Råd og utvalg", "Råd og utvalg"),
+    ("kapI", "Rule I Jettison of Cargo", "Rule I Jettison of Cargo"),
+    ("kapB", "Kapitel B.", "Kapitel B."),
+    ("kapI", "a. I alminnelighet.", "a. I alminnelighet."),
+    ("kap2", "Saksbehandling", "Saksbehandling"),
+    ("kapII", "IIa", "IIa"),
+    ("Delegering", "Delegering", "Delegering"),
+    ("Vedlegg-til-punkt-11.-Instruks-f", "Vedlegg til punkt 11. Instruks for", "Vedlegg til punkt 11. Instruks for"),
     # a part whose number is a bare figure, titled as a chapter: the title says what it is, with no "§" before it
     ("3", "Kapittel 3. Tilsyn", "Kapittel 3. Tilsyn"),
     # sections and articles are as before

@@ -751,6 +751,8 @@ EXPLORE_TEXT = 700  # characters of a section's text carried in the slice
 # for the part: "kapII", "kap3", "vedlegg3" (issue #224). It is a chapter or an appendix, shown by its own label
 # ("Kapittel II", "Vedlegg 3") and never with "§" before the internal name. site/portal/src/core.js keeps the same rule.
 PART_WORDS = {"kapittel": "Kapittel", "kap": "Kapittel", "vedlegg": "Vedlegg", "del": "Del"}
+# The prefix also matches a slug made from a title ("Delegering", "Vedlegg-til-punkt-11"); such a title starts with the
+# same word and is then shown alone, so no head is made from the slug.
 PART_RE = re.compile(r"(kapittel|kap|vedlegg|del)[-_]?(.*)", re.I)
 PART_TITLE_RE = re.compile(r"(kapittel|vedlegg|del)\b", re.I)
 
@@ -773,7 +775,9 @@ def section_label(number: str | None, title: str | None) -> str:
             return title
         if own and title.startswith(own) and not title[len(own):len(own) + 1].isalnum():  # "3. Delegering …"
             return f"{word} {title}"
-        return f"{head} {title}"
+        # The title does not carry the part's number, and the name may not be a number at all: Lovdata makes "kapR"
+        # from the title "Råd og utvalg". The title alone is the publisher's own words; no chapter is made up (QA on PR 237).
+        return title
     if title and (m := PART_TITLE_RE.match(title)) and re.match(rf"\s+{re.escape(number)}\b", title[m.end():]):
         return title  # a part whose number is a bare figure, titled "Kapittel 3. …": the title says what it is
     head = "Art. " + number[4:] if number.startswith("art-") else "§ " + number
