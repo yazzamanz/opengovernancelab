@@ -1739,7 +1739,9 @@ def _extract_structure_refs(
                                 (match.start(), match.end() + trail.end(), target_law)
                             )
 
-    # HJEMLER from full "hjemmel i …" clauses (ledd-tolerant lists, dated lov, named laws).
+    # HJEMMEL_IN_TEXT from full "hjemmel i …" clauses (ledd-tolerant lists, dated lov, named laws). It is a type of its own:
+    # the words are mostly a mention of what something else was made under, not the provision's own basis (issue #174).
+    # HJEMLER is only what a regulation's header names (_ingest_metadata_edges).
     # Not an unbounded anchor-proximity window — only targets inside the clause text / matching hrefs.
     # Join blocks only when the hjemmel object is split across legalP siblings.
     hjemmel_scan_texts = list(text_list)
@@ -1754,7 +1756,7 @@ def _extract_structure_refs(
             hjemmel_scan_texts.append(joined)
 
     seen_hjemmel_bodies: set[str] = set()
-    # Dedupe HJEMLER on (source, href) — same Lovdata target once per section.
+    # Dedupe HJEMMEL_IN_TEXT on (source, href) — same Lovdata target once per section.
     seen_hjemmel_keys: set[tuple[str, ...]] = set()
 
     def _hjemmel_href_key(href: str | None) -> str | None:
@@ -1768,7 +1770,7 @@ def _extract_structure_refs(
             flags=re.IGNORECASE,
         )
 
-    def _emit_hjemler(
+    def _emit_hjemmel_in_text(
         citation: str,
         *,
         href: str | None = None,
@@ -1790,7 +1792,7 @@ def _extract_structure_refs(
             seen_hjemmel_keys.add(key)
         link_ref(
             citation,
-            "HJEMLER",
+            "HJEMMEL_IN_TEXT",
             href=href,
             target_section=target_section,
             target_law=target_law,
@@ -1837,7 +1839,7 @@ def _extract_structure_refs(
                         if a_label and law_label.lower()[:20] in a_label.lower():
                             matched_href = anchor.get("href")
                             break
-                _emit_hjemler(
+                _emit_hjemmel_in_text(
                     citation,
                     href=matched_href,
                     target_law=_href_law_id(matched_href)
@@ -1860,7 +1862,7 @@ def _extract_structure_refs(
                         ):
                             matched_href = anchor.get("href")
                             break
-                _emit_hjemler(
+                _emit_hjemmel_in_text(
                     dated_body,
                     href=matched_href,
                     # Dated statutes without a resolvable href still count as concrete
@@ -1897,7 +1899,7 @@ def _extract_structure_refs(
                         not target_law or target_law == builder.lov_id
                     ):
                         target_law = "other:named"
-                    _emit_hjemler(
+                    _emit_hjemmel_in_text(
                         f"§ {section}",
                         href=matched_href,
                         target_section=section,
@@ -1924,7 +1926,7 @@ def _extract_structure_refs(
                         ):
                             matched_href = anchor.get("href")
                             break
-                _emit_hjemler(
+                _emit_hjemmel_in_text(
                     citation,
                     href=matched_href,
                     target_section=named_section,
@@ -1932,7 +1934,7 @@ def _extract_structure_refs(
                 )
             # Path-style lov/… inside the clause
             if href and not sections:
-                _emit_hjemler(
+                _emit_hjemmel_in_text(
                     body,
                     href=href,
                     target_section=_section_from_href(href),

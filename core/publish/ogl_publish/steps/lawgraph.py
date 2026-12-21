@@ -20,7 +20,9 @@ from ..tables import Column, Table
 
 INPUT = "law_graph"
 DOCUMENT_KINDS = ("law", "forskrift")
-REFERENCE_TYPES = ("HENVISER_TIL", "HJEMLER", "ENDRER", "OPPHEVER")
+REFERENCE_TYPES = ("HENVISER_TIL", "HJEMLER", "HJEMMEL_IN_TEXT", "ENDRER", "OPPHEVER")
+# What a regulation's header names as the basis it is issued under. "hjemmel i" in running text is HJEMMEL_IN_TEXT (issue #174).
+HEADER_BASIS = "metadata basedOn"
 
 DOCUMENT = Table(
     name="document", description="A law or a regulation in Lovdata's packs of current law.", sources=(INPUT,),
@@ -75,7 +77,7 @@ REFERENCE = Table(
     key=("id",), indexes=(("to_id", "type", "id"), ("to_document_id", "type", "id"), ("from_document_id", "type", "id"), ("from_section_id",)),
     columns=(
         Column("id", nullable=False, description="20 hex digits of sha256 over type, from and to"),
-        Column("type", nullable=False, description="HENVISER_TIL, HJEMLER, ENDRER or OPPHEVER"),
+        Column("type", nullable=False, description="HENVISER_TIL, HJEMLER (the basis a regulation's header states), HJEMMEL_IN_TEXT (the words \"hjemmel i\" in running text, mostly a mention), ENDRER or OPPHEVER"),
         Column("from_id", nullable=False), Column("from_kind", nullable=False),
         Column("from_document_id", nullable=False), Column("from_section_id"),
         Column("to_id", description="the node the reference lands on; empty when the graph could not place it"),
@@ -214,6 +216,8 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
                      + [r["id"] for r in build.rows("chapter") if r["parent_chapter_id"] is not None and r["parent_chapter_id"] not in chapters])
     known = documents | sections | chapters
     build.check_none("lawgraph: a placed reference lands on a row", (r["id"] for r in references if r["to_id"] is not None and r["to_id"] not in known))
+    build.check_none("lawgraph: a legal basis (HJEMLER) is one a regulation's header states, never one read from running text",
+                     (r["id"] for r in references if r["type"] == "HJEMLER" and (r["evidence"] != HEADER_BASIS or r["from_kind"] != "forskrift")))
     build.check("lawgraph: the graph is not empty", bool(documents) and bool(sections), f"{len(documents)} documents, {len(sections)} sections")
     build.check_none("lawgraph: every document has an in-force state when the graph names the day of its pack",
                      [k for k, v in state.items() if v["as_of"] and v["state"] not in inforce.STATES])
