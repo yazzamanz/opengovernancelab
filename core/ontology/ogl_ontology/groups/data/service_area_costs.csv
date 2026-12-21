@@ -4,6 +4,6 @@ cost:grunnskole,service_area:grunnskole,"Grunnskole, med lokaler og skyss",202|2
 cost:skolefritidsordning,service_area:skolefritidsordning,Skolefritidstilbud,215,group:age:6-9,,,,
 cost:helsestasjon-skolehelse,service_area:helsestasjon-skolehelse,Helsestasjons- og skolehelsetjeneste,232,group:age:0-20,,,,
 cost:barnevern,service_area:barnevern,Barnevernstjeneste og barnevernstiltak,244|251|252,group:age:0-17,Barn 0–17 år med barnevernstiltak i løpet av året,12275,KOSbvbarntiltaka0000,KOKalder0000=F000-017;KOKbvfunksjon0000=0
-cost:omsorg-institusjon,service_area:omsorgstjenester,"Helse- og omsorgstjenester i institusjon, med lokaler",253|261,,"Brukere av institusjonstenester, alle aldre",12003,KOSomsorgantbruk0000,KOKalder0000=F000-120;KOKTenesteGrp0000=B
-cost:omsorg-hjemme,service_area:omsorgstjenester,Hjemmetjenester,257|258,,"Brukere av heimeteneste, alle aldre",12003,KOSomsorgantbruk0000,KOKalder0000=F000-120;KOKTenesteGrp0000=A
-cost:omsorg-aktivisering,service_area:omsorgstjenester,Aktiviserings- og servicetjenester,234,,"Brukere av aktiviserings- og servicetenester, alle aldre",12003,KOSomsorgantbruk0000,KOKalder0000=F000-120;KOKTenesteGrp0000=C
+cost:omsorg-institusjon,service_area:omsorgstjenester,"Helse- og omsorgstjenester i institusjon, med lokaler",253|261,group:age:80+,"Brukere av institusjonstenester, alle aldre",12003,KOSomsorgantbruk0000,KOKalder0000=F000-120;KOKTenesteGrp0000=B
+cost:omsorg-hjemme,service_area:omsorgstjenester,Hjemmetjenester,257|258,group:age:80+,"Brukere av heimeteneste, alle aldre",12003,KOSomsorgantbruk0000,KOKalder0000=F000-120;KOKTenesteGrp0000=A
+cost:omsorg-aktivisering,service_area:omsorgstjenester,Aktiviserings- og servicetjenester,234,group:age:80+,"Brukere av aktiviserings- og servicetenester, alle aldre",12003,KOSomsorgantbruk0000,KOKalder0000=F000-120;KOKTenesteGrp0000=C

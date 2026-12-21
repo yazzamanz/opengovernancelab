@@ -58,7 +58,8 @@ def test_cost_lines_are_curated_and_disjoint():
     assert sorted(functions) == sorted(accounts.FUNCTIONS)  # the connector fetches exactly what the lines use
     assert set(costs.PARTS.values()) == set(accounts.ARTS) and set(costs.FINANCING.values()) == set(accounts.FINANCING)
     care = [l for l in lines if l["service_area"] == "service_area:omsorgstjenester"]
-    assert len(care) == 3 and all(l["per_resident_group"] == "" for l in care)  # no age limit in the law
+    # the law sets no age; 80+ is the project's planning group, by the owner's decision of 21 Dec 2026 (issue #221)
+    assert len(care) == 3 and all(l["per_resident_group"] == "group:age:80+" for l in care)
     assert all("F000-120" in l["users_cell"] for l in care)  # all ages, because the cost is for all ages
     school = next(l for l in lines if l["id"] == "cost:grunnskole")
     assert "KOKeierfh0000=K;" in school["users_cell"] + ";"  # municipal pupils only: the state pays for private schools
@@ -163,3 +164,23 @@ def test_connector_writes_accounts(tmp_path):
     assert json.loads((tmp_path / ACCOUNTS_MANIFEST).read_text())["klass_date"] == "2026-01-01"
     records = costs.kommune_costs([json.loads(l) for l in lines])
     assert len(records) == 2 and all(l["gross"] is not None for r in records for l in r["lines"])
+
+
+def care(code):
+    """Home services (functions 257 and 258) for one kommune: net 300 and 200."""
+    return [account(code, function, art, value) for function, net in (("257", 300), ("258", 200))
+            for art, value in zip(("AGD10", "AGD2"), (net + 50, net))]
+
+
+def test_care_lines_are_set_against_residents_aged_80_and_over_with_ssbs_projection():
+    """Issue #221: the kommuneleder sees how many 80+ residents SSB expects, and the cost carried forward with them."""
+    profiles = profile("3101", 2)   # two residents of every age 0-105: 52 aged 80 and over
+    eldest = next(g for g in profiles[0]["groups"] if g["group_id"] == "group:age:80+")
+    eldest["projected"] = {"MMMM": {"2030": 60, "2050": 90}, "LLML": {"2050": 80}, "HHMH": {"2050": 100}}
+    (record,) = costs.kommune_costs(care("3101"), profiles, [])
+    home = next(l for l in record["lines"] if l["id"] == "cost:omsorg-hjemme")
+    assert home["net"] == 500
+    assert home["per_resident"] == {"group_id": "group:age:80+", "residents": 52, "residents_year": "2026", "net_kroner": round(500_000 / 52),
+                                    "projected_residents": {"MMMM": {"2030": 60, "2050": 90}, "LLML": {"2050": 80}, "HHMH": {"2050": 100}}}
+    # 67+ is not a cost group: it has its own measures of users, and the curated file says so
+    assert all((l["per_resident"] or {}).get("group_id") != "group:age:67+" for l in record["lines"])

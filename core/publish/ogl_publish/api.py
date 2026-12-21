@@ -578,7 +578,7 @@ def service_areas_of(db: sqlite3.Connection, where: str = "", args: tuple[Any, .
     for link in links:
         area = areas.setdefault(link["service_area_id"], {"id": link["service_area_id"], "label": link["label"], "level": link["level"], "links": [], "cost_lines": []})
         area["links"].append({k: link[k] for k in ("id", "group_id", "basis", "section_id", "section_number", "section_title", "document_id", "document_title",
-                                                   "document_short_title", "age_rule_section_id", "age_rule_ref", "evidence", "link_class", "review_status")})
+                                                   "document_short_title", "age_rule_section_id", "age_rule_ref", "evidence", "no_cost_line_reason", "link_class", "review_status")})
     for key, area in areas.items():
         area["cost_lines"] = [dict(r, functions=json.loads(r["functions"])) for r in map(dict, db.execute('SELECT * FROM "service_area_cost" WHERE service_area_id = ? ORDER BY id', (key,)))]
     if _has_table(db, "service_type"):
@@ -650,7 +650,9 @@ FORECAST_IS = ("The projected residents are SSB's population projection for the 
                "of any budget: the line's net expenditure in the accounting year times projected residents over residents today, at that year's "
                "prices. Prices, wages, how many in the group use the service, and what the kommune decides are all held still. A lower figure is "
                "fewer residents times the same amount; it is not a saving anyone has found. A small kommune's projection is uncertain, and SSB "
-               "says so. Lines of cost without an age group have no projection.")
+               "says so. Where the law sets no age, the age group is the project's planning choice, not the law's: the care lines are set against residents "
+               "aged 80 and over, although younger people receive the services too and the cost is for users of all ages. Lines of cost without an "
+               "age group have no projection.")
 FORECAST_STATEMENTS = {"link_class": "derived", "review_status": None, "method": "unchanged_net_per_resident_in_group",
                        "meaning": "residents as SSB projects them; the cost beside them is worked out by this project and holds everything but the number of residents still"}
 FORECAST_TABLES = ("service_area_cost_kommune", "service_area_forecast_kommune", "service_area_cost")
@@ -1295,7 +1297,9 @@ NORWEGIAN: dict[str, str] = {
                   "prognose for noe budsjett: linjens netto driftsutgifter i regnskapsåret ganget med framskrevne innbyggere delt på innbyggere i dag, i "
                   "det årets priser. Priser, lønn, hvor mange i gruppen som bruker tjenesten, og hva kommunen bestemmer, er holdt uendret. Et lavere "
                   "tall er færre innbyggere ganget med samme beløp; det er ikke en innsparing noen har funnet. Framskrivingen for en liten kommune er "
-                  "usikker, og det sier SSB selv. Kostnadslinjer uten aldersgruppe har ingen framskriving."),
+                  "usikker, og det sier SSB selv. Der loven ikke setter noen alder, er aldersgruppen prosjektets eget planleggingsvalg, ikke lovens: "
+                  "omsorgslinjene er satt mot innbyggere 80 år og eldre, selv om også yngre mottar tjenestene og kostnaden gjelder brukere i alle aldre. "
+                  "Kostnadslinjer uten aldersgruppe har ingen framskriving."),
     COST_ELEMENTS: ("Delene av en kostnadslinje er SSBs egne tall for kommunen: kommunens egen produksjon, tjenester kjøpt fra andre, og overføringer. "
                     "De summerer seg ikke alltid til SSBs bruttotall; det som blir til overs, vises som ikke fordelt. Det brukerne betalte, er en inntekt "
                     "og ikke en del av bruttotallet. Netto driftsutgifter er SSBs eget tall og er ikke regnet ut her fra de andre."),

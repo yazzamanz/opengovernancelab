@@ -120,6 +120,8 @@ def group_links(
             raise ValueError(f"{area['id']}: unknown level {area['level']}")
         if (area["basis"] == "not_age_limited") != (not area["age_rule_source"]):
             raise ValueError(f"{area['id']}: an age rule source is given exactly when the basis is an age rule")
+        if area.get("no_cost_line_reason") and area["basis"] != "not_age_limited":
+            raise ValueError(f"{area['id']}: only a planning group (not_age_limited) can state why no cost line uses it")
         records.append(
             {
                 "id": link_id(area["id"], area["group_id"]),
@@ -136,6 +138,8 @@ def group_links(
                 "legal_basis": _legal(area["legal_basis"], index, laws),
                 "age_rule_source": _legal(area["age_rule_source"], index, laws) if area["age_rule_source"] else None,
                 "evidence": area["evidence"],
+                # why no line of cost is set against this planning group, in the project's own words; None when one is
+                "no_cost_line_reason": area.get("no_cost_line_reason") or None,
             }
         )
     if len({r["id"] for r in records}) != len(records):
