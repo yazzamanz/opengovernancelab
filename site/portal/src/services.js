@@ -51,7 +51,7 @@ async function serviceTypeView(id) {
     read.length ? el("section", { class: "group" }, el("h2", { class: "small" }, "Lovteksten i paragrafene tjenesten er lest ut av"),
       el("p", { class: "soft" }, "Teksten slik den står i Lovdatas åpne filer, og forskriftene som i hodet sitt oppgir paragrafen som hjemmel. Dette er paragrafene prosjektet har lest tjenesten ut av. Krav til tjenesten kan også stå i andre paragrafer og i forskrifter som ikke vises her. Prosjektet har ikke skrevet om eller oppsummert noe."),
       read.map(r => { const name = docName(r.basis.document_title, r.basis.document_short_title) + " " + sectionName(r.basis.section_number);
-        return el("div", { class: "lawquote" }, el("h3", {}, link("section/" + enc(r.basis.section_id), name), r.section && r.section.title && !r.section.title.startsWith("§") ? " " + r.section.title : "", " ",
+        return el("div", { class: "lawquote" }, el("h3", {}, link("section/" + enc(r.basis.section_id), name), r.section && sectionOwnTitle(r.basis.section_number, r.section.title) ? " " + sectionOwnTitle(r.basis.section_number, r.section.title) : "", " ",
             el("span", { class: "tag" }, "lest som " + (ROLE[r.basis.role] || r.basis.role))),
           r.section && r.section.text ? el("div", { class: "text" }, r.section.text) : el("p", { class: "soft" }, "Teksten til paragrafen er ikke i datagrunnlaget."),
           r.documents.length ? [el("p", {}, el("strong", {}, "Forskrifter som oppgir paragrafen som hjemmel (" + number(r.documents.length) + "):")),

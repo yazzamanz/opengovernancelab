@@ -50,6 +50,18 @@ function sectionHead(number, art) {
   const article = ARTICLE_TAIL.exec(n);
   return article ? (art || "Art. ") + article[1] : NO_PART_NAMED;
 }
+// A section's own title, or "" when the title says nothing the head does not (issue #262). Lovdata gives each section of
+// Grunnloven the title "§ 100", and the law graph gives an untitled article "Art 5": the head again, which is shown once.
+// A title that starts with "§" is not shown either ("§ 3-2. Vilkår" repeats the head). ogl_publish.api.section_own_title
+// keeps the same rule.
+// Only a section or an article has a head made from its number; a name made from a title ("Fond") is not compared.
+const OWN_NUMBER = number => { const n = String(number || ""), a = ARTICLE_TAIL.exec(n); return n.startsWith("art-") ? n.slice(4) : a ? a[1] : SECTION_NUMBER.test(n) ? n : null; };
+function sectionOwnTitle(number, title) {
+  const t = String(title || "").trim(), own = OWN_NUMBER(number);
+  if (!t || t.startsWith("§")) return "";
+  const bare = t.replace(/^(?:artikkel|art\.?)\s*/i, "").replace(/[.:]$/, "").trim();
+  return own !== null && bare.toLowerCase() === own.toLowerCase() ? "" : t;
+}
 // A section's head and title, as a reader names it.
 function sectionLabel(number, title, art) {
   const n = String(number || ""), t = String(title || "").trim(), part = sectionPart(n), head = sectionHead(n, art);
@@ -64,7 +76,7 @@ function sectionLabel(number, title, art) {
   }
   const said = /^(kapittel|vedlegg|del)\s+(\S+?)[.:]?(\s|$)/i.exec(t);
   if (said && said[2] === n) return t;   // a part whose number is a bare figure, titled "Kapittel 3. …": the title says what it is
-  const ownTitle = t && !t.startsWith("§") ? t : "";   // a title that is only "§ " and the name says nothing
+  const ownTitle = sectionOwnTitle(n, t);
   if (head === NO_PART_NAMED) return ownTitle || head;
   return head + (ownTitle ? " " + ownTitle : "");
 }
