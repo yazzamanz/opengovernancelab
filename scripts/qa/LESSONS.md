@@ -22,3 +22,8 @@ Each entry: date, what happened, the check that now catches it.
   services, `ogl_publish build` with packs + duties, load, export, check_export.py, check_against_live.py against the live
   files). If all pass, the cause is outside the code (a source fetch or Netlify): ask the owner for the deploy log, and hold
   the next merge.
+- 2026-12-21  Netlify's production build of 598fa43 (PR 184) failed with exit code 2 at 10:13 UTC; the owner re-triggered
+  it at 11:14 and it went live (build b01dd67a69db9c393). The same commit built the second time, so the failure was
+  transient, most likely a source fetch; a failed hard check exits 1, not 2. QA saw only that no marker came.
+  Check: no marker after 25 min -> ask the owner for the Deploys page at once (Netlify's times are his local time, UTC+1);
+  "Failed" with exit 2 on an unchanged commit -> re-trigger before suspecting the code; exit 1 -> a hard check, read the log.
