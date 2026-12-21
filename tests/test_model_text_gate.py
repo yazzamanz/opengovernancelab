@@ -105,6 +105,7 @@ def test_a_claim_that_rests_on_the_build_passes(sources: Sources, good: dict):
     ({"text": "Kommunen skal.", "citations": [{"citation": "prøveloven § 1", "note": "x"}]}, "claim_not_read"),
     (claim("X.", "prøveloven § 99"), "section_not_in_build"),
     (claim("X.", "prøveloven §§ 1 og 99"), "section_not_in_build"),
+    (claim("X.", "prøveloven §§ 1, 2 første ledd og 99"), "section_not_in_build"),   # the list goes on after a ledd (issue #319)
     (claim("X.", {"section_id": "section:2001-01-01-1:paragraf-99"}), "section_not_in_build"),
     (claim("X.", {"section_id": S1, "citation": "prøveloven § 2"}), "section_id_is_another_section"),
     (claim("X.", "trivselsloven § 1"), "document_not_in_build"),

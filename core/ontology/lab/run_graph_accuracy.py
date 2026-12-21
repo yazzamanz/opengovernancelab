@@ -298,7 +298,7 @@ def link_sheet(links: list[dict], chosen: list[str]) -> list[dict]:
 
 def answer_of_the_graph(graph: dict, documents: list[Document], sample: dict, links: list[dict], count: list[dict], stated: list[dict]) -> dict:
     """What the graph has for the sampled sections, by place, and where the sampled links landed."""
-    from ogl_ontology.lawgraph import HEADER_BASIS, LawGraph
+    from ogl_ontology.lawgraph import REFERENCE_EDGES, LawGraph
 
     law_graph = LawGraph(graph["nodes"], graph["edges"])
     ours = {d.id: d for d in documents}
@@ -306,14 +306,14 @@ def answer_of_the_graph(graph: dict, documents: list[Document], sample: dict, li
     wanted = {s["section"] for group in sample["sections"].values() for s in group}
     found: dict[str, set[tuple[str, str]]] = {s: set() for s in sorted(wanted)}
     for edge in graph["edges"]:
-        if edge["to"] not in wanted or edge["type"] not in ("HENVISER_TIL", "HJEMLER", "ENDRER", "OPPHEVER"):
+        if edge["to"] not in wanted or edge["type"] not in (*REFERENCE_EDGES, "ENDRER", "OPPHEVER"):
             continue
         section, document = law_graph.section_of(edge["from"]), law_graph.document_of(edge["from"])
         if section == edge["to"]:
             continue  # the section naming itself
         anchor = section.split(":", 2)[2] if section else None
         # A document with no articles has sections the graph makes from its parts. In the packs that is text outside sections.
-        place = anchor if anchor in anchors[document] else "header" if edge.get("evidence") == HEADER_BASIS else "outside"
+        place = anchor if anchor in anchors[document] else "header" if edge["type"] == "HJEMLER" else "outside"  # HJEMLER is the header's own statement (issue #174)
         found[edge["to"]].add((document, place))
     by_id, landed = {r["id"]: r for r in links}, {}
     for row in stated:

@@ -30,7 +30,7 @@ from dataclasses import dataclass, field
 from datetime import date
 from typing import Any
 
-from ogl_ontology.ids.citation import MORE, citation_names, match_names, name_key, read_sections
+from ogl_ontology.ids.citation import citation_names, match_names, name_key, read_places, section_numbers
 from ogl_ontology.ids.legal import law_graph_id, parse_document_ref, section_number
 
 from . import inforce
@@ -230,13 +230,13 @@ class Sources:
             stop = next((s.start() for s in _SIGN.finditer(text, sign.end())), len(text)) if sign.group() == "§" else len(text)
             piece = text[sign.start():stop]
             number, _ = section_number(piece)
-            listed = read_sections(piece) if sign.group() == "§§" else None
+            listed = read_places(piece, kinds=("section",)) if sign.group() == "§§" else None
             numbers = [_compact(number)] if number else []
             if number and listed:
-                numbers += [n for n in listed["numbers"][1:] if n not in numbers]
+                numbers += [n for n in section_numbers(listed["places"])[1:] if n not in numbers]
             end = sign.end() + (len(re.match(r"\s*[\w-]*", text[sign.end():]).group()))  # type: ignore[union-attr]
-            while listed and (more := MORE.match(text[end:])):
-                end += more.end()
+            if listed:
+                end = max(end, sign.start() + listed["end"])
             whole = sign.group() == "§" or (len(numbers) > 1 and not _LIST_GOES_ON.match(text[end:]))  # "§§ 2-1 til" names more than was read
             before = text[:sign.start()].rstrip(" ,\u00a0(")
             law = next(((a, b, d) for a, b, d in laws if b == len(before)), None) or self._ending_at(text, len(before))

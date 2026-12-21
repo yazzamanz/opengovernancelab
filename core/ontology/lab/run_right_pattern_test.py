@@ -24,7 +24,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from labelled_counts import record  # noqa: E402
 from run_duty_pattern_test import interval, share  # noqa: E402
 
-from ogl_ontology.duties import METHOD as DUTY_METHOD, METHOD_VERSION as DUTY_METHOD_VERSION, text_of  # noqa: E402
+from ogl_ontology.duties import text_of  # noqa: E402
 from ogl_ontology.duties.rights import METHOD, METHOD_VERSION, MIN_DUTY_SECTIONS_IN_LAW, rights  # noqa: E402
 
 HERE = Path(__file__).with_name("right_pattern_test")
@@ -153,7 +153,7 @@ def main(argv: list[str] | None = None) -> int:
     (args.out / "right_pattern_test.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", "utf-8")
     print(json.dumps(result, ensure_ascii=False, indent=2))
     if args.record:
-        wrong = record(HERE, METHOD, METHOD_VERSION, {DUTY_METHOD: DUTY_METHOD_VERSION}, args.record)
+        wrong = record(HERE, METHOD, METHOD_VERSION, {}, args.record)
         print("\n".join(wrong) or f"recorded in {HERE.name}/counts.json", file=sys.stderr)
         return 1 if wrong else 0
     return 0

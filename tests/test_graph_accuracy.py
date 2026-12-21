@@ -123,9 +123,14 @@ def test_the_graphs_answer_is_read_by_place_and_a_made_section_is_text_outside_s
                        {"id": target, "type": "section", "law_id": own, "number": "3"}, {"id": made, "type": "section", "law_id": "law:2002-02-02-2", "number": "kapI"}],
              "edges": [{"type": "HENVISER_TIL", "from": made, "to": target}, {"type": "HENVISER_TIL", "from": target, "to": target},
                        {"type": "HJEMLER", "from": "law:2002-02-02-2", "to": target, "evidence": "metadata basedOn"}]}
+    article_two = "section:2002-02-02-2:paragraf-2"
+    act.places.append(lab.Place("paragraf-2", "2"))
+    graph["nodes"].append({"id": article_two, "type": "section", "law_id": "law:2002-02-02-2", "number": "2"})
+    graph["edges"].append({"type": "HJEMMEL_IN_TEXT", "from": article_two, "to": target, "evidence": "hjemmel i"})   # a type of its own since issue #174
     sample = {"sections": {"few": [{"section": target, "law": own, "number": "3", "places": 1}]}}
     answer = lab.answer_of_the_graph(graph, [law, act], sample, [], [], [])
-    assert answer["sections"][target] == [{"document": "law:2002-02-02-2", "place": "header"}, {"document": "law:2002-02-02-2", "place": "outside"}]
+    assert answer["sections"][target] == [{"document": "law:2002-02-02-2", "place": "header"}, {"document": "law:2002-02-02-2", "place": "outside"},
+                                          {"document": "law:2002-02-02-2", "place": "paragraf-2"}]
 
 
 # --- the count that is kept in the repository --------------------------------------------------------------------------

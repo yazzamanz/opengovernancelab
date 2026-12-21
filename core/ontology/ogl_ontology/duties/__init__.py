@@ -1,14 +1,24 @@
-"""Sections of current law whose words put a duty on a kommune or fylkeskommune (issue #90).
+"""Sections of current law whose words put a duty on a kommune or fylkeskommune (issues #90 and #254).
 
-The reader looks for one thing: a kommune or fylkeskommune as the subject, right beside a verb of duty.
-"Kommunen skal sørge for …", "… skal kommunen tilby …", "Fylkeskommunen har ansvaret for …". It reads the
-words and nothing else. It does not know what the duty is about, and it does not know whether the sentence is
-an exception, a condition or a prohibition, except that it marks a "not" right after the verb.
+The reader knows five forms. Each statement says in ``form`` which one it is.
+
+- ``kommune``: a kommune or fylkeskommune as the subject, right beside a verb of duty. "Kommunen skal sørge
+  for …", "… skal kommunen tilby …", "Fylkeskommunen har ansvaret for …". This is all version 1 read.
+- ``body``: a body or service of the kommune in the same place. "Kommunestyret skal selv vedta …",
+  "… skal barnevernstjenesten utarbeide …". The bodies are a fixed list, ``_BODIES``.
+- ``shared``: a kommune named first in a list of subjects. "Kommunen og staten skal …".
+- ``passive``: a passive that names the kommune or body as the one who acts. "… skal besørges av kommunen".
+- ``present``: a sentence that opens with the kommune and a verb of giving, paying or carrying out.
+  "Kommunen sørger for …". Verbs of deciding ("avgjør", "fastsetter") are not read.
+
+It reads the words and nothing else. It does not know what the duty is about, and it does not know whether the
+sentence is an exception, a condition or a prohibition, except that it marks a "not" right after the verb.
+"Kan" is a power and is never read.
 
 What comes out is a list of candidate sections for an editor. It is not a list of services, and no record
-here is a link. A section that is not marked may still put a duty on a kommune: the law may say "the owner of
-the school", "the child welfare service" or "the one who runs the kindergarten", and this reader does not know
-that those are a kommune. How often it is right, and how much it misses, is counted in
+here is a link. A section that is not marked may still put a duty on a kommune: a passive that names nobody
+("Det skal utarbeides en plan") leaves it to the rest of the law who must act, and a law may say "the owner of
+the school". How often the reader is right, and how much it misses, is counted in
 ``core/ontology/lab/run_duty_pattern_test.py``.
 
 Only laws are read (Lovdata's folder ``nl``), and not acts that only change, repeal or put into force other
@@ -26,7 +36,8 @@ from ..lawgraph import act_kind_of, collection_of
 
 RECORD_TYPE = "kommune_duty_section"
 METHOD = "subject_beside_duty_verb"
-METHOD_VERSION = 1
+METHOD_VERSION = 2
+FORMS = ("kommune", "body", "shared", "passive", "present")
 
 _KOMMUNE = r"kommun(?:en|ane|ene|ar|er)"
 _SUBJECT = rf"(?:fylkes)?{_KOMMUNE}"
@@ -39,6 +50,37 @@ _VERB_FIRST_RE = re.compile(rf"\b(?:skal|pliktar|plikter|må)\s+{_SUBJECTS}\b", 
 _NOT_RE = re.compile(r"^\s+(?:ikke|ikkje)\b", re.IGNORECASE)
 _RIGHT_RE = re.compile(r"\bhar\s+(?:rett|krav)\s+(?:til|på)\b|\bhar\s+rett\s+og\s+plikt\b", re.IGNORECASE)
 _LEVEL_RE = re.compile(rf"(fylkes)?{_KOMMUNE}", re.IGNORECASE)
+
+# Bodies and services that are the kommune's or the fylkeskommune's wherever current law names them, but for the
+# laws in _BODY_NOT_IN. Left out on purpose: skoleeier (may be private), helse- og omsorgstjenesten alone (may be
+# the state's), valgstyret, kommunelegen and oppfølgingstenesta (nobody has read the sections that name them).
+_KOMMUNE_BODY = (r"kommunestyre(?:t|ne|r)?|formannskapet|kommunedirektøren|kommunerådet|kontrollutvalget|planmyndigheten|"
+                 r"planstyresmakta|barnevernstjenesten|barneverntjenesten|barnevernstenesta|sosialtjenesten")
+_FYLKE_BODY = r"fylkesting(?:et|ene|a)?|fylkesutvalget|fylkesrådet"
+_BODY = rf"(?:{_KOMMUNE_BODY}|{_FYLKE_BODY})"
+_KOMMUNELOVEN = "law:2018-06-22-83"
+# Other laws use the same word for a body of the state or of the Nordic Council of Ministers.
+_BODY_ONLY_IN = {"kontrollutvalget": frozenset({_KOMMUNELOVEN})}
+_BODY_NOT_IN = {"formannskapet": frozenset({"law:1962-03-23-2"})}
+_BODY_LEVEL_RE = re.compile(rf"\b(?:(?P<fylke>{_FYLKE_BODY})|(?P<kommune>{_KOMMUNE_BODY}))\b", re.IGNORECASE)
+
+_BODY_FIRST_RE = re.compile(rf"\b{_BODY}(?:\s+(?:og|eller)\s+{_BODY})?(?:\s+(?:selv|sjølv))?\s+{_DUTY}\b", re.IGNORECASE)
+_VERB_BODY_RE = re.compile(rf"\b(?:skal|pliktar|plikter|må)\s+{_BODY}(?:\s+(?:og|eller)\s+{_BODY})?\b", re.IGNORECASE)
+_SHARED_RE = re.compile(rf"\b{_SUBJECT}(?:,\s+[\wæøåÆØÅ-]+)*\s+og\s+[\wæøåÆØÅ-]+\s+{_DUTY}\b", re.IGNORECASE)
+_BEARER = rf"(?:{_SUBJECT}|{_BODY})"
+_PASSIVE_RE = re.compile(rf"\bskal\s+(?:[\wæøåÆØÅ-]+\s+){{0,5}}?[\wæøåÆØÅ-]+(?:es|as|ast)\s+av\s+{_BEARER}\b", re.IGNORECASE)
+_PRESENT_RE = re.compile(
+    r"(?:^|(?<=[.;:)]\s))(?:Fylkesk|K)ommun(?:en|ane|ene)\s+"
+    r"(?:sørger|sørgjer|syter|dekker|dekkjer|betaler|betalar|bærer|ber|finansierer|tilbyr|skaffer|organiserer|gjennomfører|"
+    r"rapporterer|fører\s+(?:\w+\s+)?tilsyn|(?:gir|gjev)(?!\s+(?:\w+\s+)?(?:løyve|tillatelse)))\b")
+
+# The word before a body that shows it is not the subject of a main clause: "med bistand fra barnevernstjenesten
+# skal …", "i kommunestyret skal …", "for at barnevernstjenesten skal kunne …", "dersom kommunerådet skal …".
+_NOT_A_SUBJECT_RE = re.compile(r"\b(?:av|etter|for|fra|frå|hos|hjå|i|med|mellom|mot|om|overfor|på|til|under|ved|"
+                               r"at|dersom|hvis|når|som)\s+(?:den\s+|det\s+|de\s+)?$", re.IGNORECASE)
+_SUBORDINATE_RE = re.compile(r"\b(?:at|dersom|hvis|når|om|som)\b", re.IGNORECASE)
+# What follows when the body is the one something is done to or given ("skal kommunedirektøren varsles").
+_DONE_TO_RE = re.compile(r"^\s+(?:(?:også|selv|sjølv|alltid|straks)\s+)?(?:få|kunne|[\wæøåÆØÅ-]+(?:es|as|ast)|gis|gjevast|bli|verte?)\b", re.IGNORECASE)
 _SENTENCE_END_RE = re.compile(r"(?<=[a-zæøå)»]{2}[.;])\s+(?=[A-ZÆØÅ«])")
 
 # Words that tell Nynorsk from Bokmål. Used to report the two apart, never to decide a match.
@@ -74,24 +116,74 @@ def sentence_around(text: str, start: int, end: int) -> str:
 
 def _levels(words: str) -> list[str]:
     found = {"fylkeskommune" if match.group(1) else "kommune" for match in _LEVEL_RE.finditer(words)}
+    found |= {"fylkeskommune" if match.group("fylke") else "kommune" for match in _BODY_LEVEL_RE.finditer(words)}
     return sorted(found)
 
 
-def duty_statements(text: str) -> list[dict[str, Any]]:
-    """Every place in one piece of text where a kommune stands beside a verb of duty."""
-    found: list[dict[str, Any]] = []
-    for order, pattern in (("subject_first", _SUBJECT_FIRST_RE), ("verb_first", _VERB_FIRST_RE)):
-        for match in pattern.finditer(text):
-            found.append({
-                "words": match.group(0),
-                "order": order,
-                "levels": _levels(match.group(0)),
-                "followed_by_not": bool(_NOT_RE.match(text[match.end():])),
-                "sentence": sentence_around(text, match.start(), match.end()),
-                "_start": match.start(),
-            })
-    found.sort(key=lambda s: s["_start"])
-    return [{k: v for k, v in s.items() if k != "_start"} for s in found]
+def _is_the_kommunes(words: str, law_id: str | None) -> bool:
+    """False when the law read uses the body's name for somebody else's body. Without a law, only the plain words count."""
+    for match in _BODY_LEVEL_RE.finditer(words):
+        name = match.group(0).lower()
+        if name in _BODY_ONLY_IN and law_id not in _BODY_ONLY_IN[name] or law_id in _BODY_NOT_IN.get(name, ()):
+            return False
+    return True
+
+
+def _clause_before(text: str, start: int) -> str:
+    """What stands between the last full stop, comma or colon and the match."""
+    return re.split(r"[.,;:]", text[:start])[-1]
+
+
+def _kommune_matches(text: str) -> list[tuple[re.Match[str], str, str]]:
+    return [(match, order, "kommune") for order, pattern in (("subject_first", _SUBJECT_FIRST_RE), ("verb_first", _VERB_FIRST_RE))
+            for match in pattern.finditer(text)]
+
+
+def _other_matches(text: str, law_id: str | None) -> Iterable[tuple[re.Match[str], str, str]]:
+    for match in _BODY_FIRST_RE.finditer(text):
+        if not _NOT_A_SUBJECT_RE.search(text[:match.start()]) and not _DONE_TO_RE.match(text[match.end():]):
+            yield match, "subject_first", "body"
+    for match in _VERB_BODY_RE.finditer(text):
+        if not _DONE_TO_RE.match(text[match.end():]):
+            yield match, "verb_first", "body"
+    for match in _SHARED_RE.finditer(text):
+        if not _NOT_A_SUBJECT_RE.search(text[:match.start()]) and not _DONE_TO_RE.match(text[match.end():]):
+            yield match, "subject_first", "shared"
+    for match in _PASSIVE_RE.finditer(text):
+        if not _SUBORDINATE_RE.search(_clause_before(text, match.start())) and not _SUBORDINATE_RE.search(match.group(0)):
+            yield match, "agent", "passive"
+    for match in _PRESENT_RE.finditer(text):
+        yield match, "subject_first", "present"
+
+
+def duty_statements(text: str, law_id: str | None = None) -> list[dict[str, Any]]:
+    """Every place in one piece of text that puts a duty on a kommune in one of the forms the reader knows.
+
+    ``law_id`` is the law the text stands in. A few names of bodies mean the kommune's body in one law and another
+    body elsewhere, and are read only where the law is known.
+    """
+    taken = _kommune_matches(text)
+    for match, order, form in _other_matches(text, law_id):
+        overlaps = any(match.start() < other.end() and other.start() < match.end() for other, _, _ in taken)
+        if not overlaps and _is_the_kommunes(match.group(0), law_id):
+            taken.append((match, order, form))
+    taken.sort(key=lambda t: t[0].start())
+    return [{
+        "words": match.group(0),
+        "order": order,
+        "form": form,
+        "levels": _levels(match.group(0)),
+        "followed_by_not": bool(_NOT_RE.match(text[match.end():])),
+        "sentence": sentence_around(text, match.start(), match.end()),
+    } for match, order, form in taken]
+
+
+def kommune_beside_duty_verb(text: str) -> bool:
+    """What version 1 of this reader marked: the word kommune or fylkeskommune right beside a verb of duty.
+
+    The rights reader was measured with this rule (``rights.py``) and keeps it until it is measured again.
+    """
+    return bool(_kommune_matches(text))
 
 
 def states_a_right(text: str) -> bool:
@@ -101,6 +193,10 @@ def states_a_right(text: str) -> bool:
 
 def names_a_kommune(text: str) -> bool:
     return bool(re.search(r"kommun", text, re.IGNORECASE))
+
+
+def names_a_kommune_or_its_body(text: str) -> bool:
+    return names_a_kommune(text) or bool(_BODY_LEVEL_RE.search(text))
 
 
 def section_texts(nodes: Iterable[Mapping[str, Any]]) -> dict[str, Any]:
@@ -148,7 +244,7 @@ def candidate(section_id: str, entry: Mapping[str, Any]) -> dict[str, Any] | Non
     """The record for one section, or None when no paragraph of it has the words."""
     statements = []
     for ordinal, kind, text in entry["paragraphs"]:
-        for statement in duty_statements(text):
+        for statement in duty_statements(text, entry["law"]["id"]):
             statements.append({"paragraph": ordinal, "paragraph_kind": kind, **statement})
     if not statements:
         return None
@@ -192,6 +288,7 @@ def candidates(nodes: Iterable[Mapping[str, Any]]) -> dict[str, Any]:
         "laws_with_a_candidate": len(by_law),
         "by_level": dict(Counter("+".join(r["levels"]) for r in records)),
         "by_variety": dict(Counter(r["variety_from_words"] for r in records)),
+        "by_form": {form: sum(any(s["form"] == form for s in r["statements"]) for r in records) for form in FORMS},
         "by_order": dict(Counter(order for r in records for order in sorted({s["order"] for s in r["statements"]}))),
         "also_states_a_right": sum(r["also_states_a_right"] for r in records),
         "every_statement_followed_by_not": sum(r["every_statement_followed_by_not"] for r in records),
@@ -199,6 +296,6 @@ def candidates(nodes: Iterable[Mapping[str, Any]]) -> dict[str, Any]:
             {"law": law, "title": (texts["laws"][law].get("short_title") or texts["laws"][law].get("title")), "sections": n}
             for law, n in sorted(by_law.items(), key=lambda item: (-item[1], item[0]))[:15]
         ],
-        "what_a_candidate_is": "A section whose text has a kommune or fylkeskommune beside a verb of duty. An editor's queue, not a list of services and not a link.",
+        "what_a_candidate_is": "A section whose words put a duty on a kommune or fylkeskommune, or on a body of one, in a form the reader knows. An editor's queue, not a list of services and not a link.",
     }
     return {"records": records, "report": report, "texts": texts}
