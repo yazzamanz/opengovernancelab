@@ -78,3 +78,15 @@ def test_the_build_script_runs_the_helsedirektoratet_connector_before_the_build(
     connector = script.index("-m helsedirektoratet commentaries")
     assert connector < script.index("-m ogl_publish build")
     assert 'OGL_HELSEDIR_DIR' in script
+
+
+def test_the_build_script_reads_regelide_at_a_pinned_commit_before_the_build():
+    """Issue #209: one file at a full commit id, so a newer catalogue comes in only by a reviewed change; rdflib reads it."""
+    import re
+
+    script = SCRIPT.read_text("utf-8")
+    connector = script.index("-m public_services regelide")
+    assert connector < script.index("-m ogl_publish build")
+    assert re.search(r"^REGELIDE_COMMIT=[0-9a-f]{40}$", script, re.M)
+    assert '--commit "$REGELIDE_COMMIT"' in script and "OGL_REGELIDE_DIR" in script
+    assert '-e ".[conformance]"' in script   # rdflib and pyshacl, which the connector needs for JSON-LD and the SHACL gate

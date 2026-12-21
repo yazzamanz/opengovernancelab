@@ -168,7 +168,7 @@ With `--regelide` (the manifest `python -m public_services regelide --commit SHA
 
 Routes: `/v1/regelide-services` and `/v1/sections/{id}/regelide-services`. The page has the list (`#regelide`, linked from the service types) and a block on each section a service names.
 
-What it is not: a public body's register; the catalogue's requirements, appeal bodies, channels and references at the level of the ledd (not read); the repository's actor catalogue (no licence stated); anything from the build script, which does not run the step yet.
+What it is not: a public body's register; the catalogue's requirements, appeal bodies, channels and references at the level of the ledd (not read); the repository's actor catalogue (no licence stated). `scripts/netlify_build.sh` runs the connector at the pinned commit (`REGELIDE_COMMIT`; `OGL_REGELIDE_DIR` to build from a folder already fetched) and passes `--regelide`; it installs the `conformance` extra for it.
 
 ## Users and cost of a service area (issue #18, a draft)
 

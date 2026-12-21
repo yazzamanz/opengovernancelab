@@ -4,7 +4,7 @@
 #   bash scripts/netlify_build.sh
 #
 # What it does, in order: installs this repository, fetches Lovdata's two packs of current law (NLOD 2.0), builds the
-# law graph, reads Brønnøysund's register of reporting forms, Lovdata's packs of Norsk Lovtidend, Stortinget's law cases, SSB's figures for service areas and the services in Felles datakatalog, makes the build (hard checks; a failed check stops here and nothing is published), loads it, and writes
+# law graph, reads Brønnøysund's register of reporting forms, Lovdata's packs of Norsk Lovtidend, Stortinget's law cases, SSB's figures for service areas, the services in Felles datakatalog and Regel-IDE's open service catalogue at a pinned commit, makes the build (hard checks; a failed check stops here and nothing is published), loads it, and writes
 # it out as plain files with the portal page (docs/adr/0003). Netlify then publishes dist/.
 #
 # Set OGL_PACKS_DIR to a folder that already holds the two packs to build without fetching them.
@@ -39,7 +39,8 @@ stopped() {
 trap stopped EXIT
 
 step "install"
-"$PYTHON" -m pip install --quiet --disable-pip-version-check -e .
+# The conformance extra (rdflib, pyshacl) reads Regel-IDE's JSON-LD catalogue and checks it against CPSV-AP-NO (issue #209).
+"$PYTHON" -m pip install --quiet --disable-pip-version-check -e ".[conformance]"
 
 # Stortinget's law cases for the two newest sessions, with the events of each case and its vote counts (NLOD, by the
 # terms of Stortinget's data service). It is a few hundred requests and takes some minutes at the pace the service
@@ -168,6 +169,20 @@ if [ ! -s "$HDDIR/helsedirektoratet_commentaries.jsonl" ]; then
 fi
 wc -l "$HDDIR/helsedirektoratet_commentaries.jsonl"
 
+# Regel-IDE's open service catalogue (issue #209): one JSON-LD file from FinnurO/regel-ide, fetched with one request at
+# a pinned commit, so a newer catalogue comes in only by a reviewed change to REGELIDE_COMMIT. The catalogue states NLOD
+# 2.0 in its own data; the connector stops if it does not, and runs the CPSV-AP-NO SHACL gate. It is a machine proposal
+# checked by an AI, and the build marks every row unreviewed. If the file cannot be read the script stops here. Set
+# OGL_REGELIDE_DIR to a folder that already holds the connector's regelide_services.manifest.json to build without asking.
+step "Regel-IDE's open service catalogue"
+REGELIDE_COMMIT=1837e82729f4bf8b62116a049c8453366ac08971
+RIDIR="${OGL_REGELIDE_DIR:-$WORK/regelide}"
+mkdir -p "$RIDIR"
+if [ ! -s "$RIDIR/regelide_services.manifest.json" ]; then
+  "$PYTHON" -m public_services regelide --commit "$REGELIDE_COMMIT" --out "$RIDIR" > "$WORK/regelide.log"
+fi
+wc -l "$RIDIR/regelide_services.jsonl" "$RIDIR/regelide_legal_links.jsonl"
+
 # The law cases asked for at the start. If Stortinget could not be read the script stops here and the live site stays
 # as it is.
 step "Stortinget's law cases (waiting for them)"
@@ -193,6 +208,7 @@ rm -rf "$WORK/builds" "$WORK/served" dist
   --service-types "$WORK/service-types/service_types.jsonl" --catalogue-services "$FDKDIR/fdk_services.jsonl" \
   --kostra-functions "$SSBDIR/ssb_kostra_function_totals.jsonl" \
   --rundskriv-comments "$HDDIR/helsedirektoratet_commentaries.jsonl" \
+  --regelide "$RIDIR/regelide_services.manifest.json" \
   --out "$WORK/builds" --publish
 build=$("$PYTHON" -c "import json; print(json.load(open('$WORK/builds/current.json'))['build_id'])")
 
