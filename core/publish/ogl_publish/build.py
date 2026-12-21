@@ -108,6 +108,9 @@ class Build:
             found = list(privacy.table_faults(table, self._rows[name], sources))
             checks.append({"check": f"privacy: {name} holds no field about a person the contract does not name, no small count of readers and no protected trait",
                            "passed": not found, "detail": "; ".join(found[:5])})
+        # The notes are published in data/build.json, so what would stop the export stops the build.
+        found = sorted(set(privacy.value_faults("data/build.json", self.notes)))
+        checks.append({"check": "privacy: the build's notes hold none of these either", "passed": not found, "detail": "; ".join(found[:5])})
         return checks
 
     def write(self, root: Path) -> Path:

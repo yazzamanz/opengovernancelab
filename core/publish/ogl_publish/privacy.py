@@ -46,10 +46,14 @@ WORDS = ("name", "names", "navn", "message", "messages", "comment", "comments", 
 TRAITS = (
     "nationality", "citizenship", "nasjonalitet", "statsborgerskap", "ethnicity", "ethnic", "etnisitet", "etnisk", "race", "country of birth", "fodeland", "landbakgrunn",
     "immigrant", "innvandrer", "health", "diagnosis", "diagnose", "disability", "disabled", "helse", "helsetilstand", "funksjonsnedsettelse",
-    "religion", "religious", "faith", "livssyn", "tro", "sexual", "sexuality", "orientation", "seksuell", "political", "politisk", "union", "fagforening",
+    "religion", "religious", "faith", "livssyn", "tro", "sexual", "sexuality", "orientation", "seksuell", "political", "politisk", "trade union", "union member", "union membership", "fagforening",
 )
 # Words that say a table, an input, a file or a field holds what readers did or wrote.
-READERS = ("telemetry", "telemetri", "feedback", "tilbakemeldinger", "reader", "readers", "leser", "lesere", "visitor", "visitors", "visits", "pageviews", "page views", "clicks")
+READERS = (
+    "telemetry", "telemetri", "usage", "feedback", "tilbakemelding", "tilbakemeldinger", "reader", "readers", "leser", "lesere", "lesning", "lesninger",
+    "visitor", "visitors", "visit", "visits", "besok", "besokende", "view", "views", "pageview", "pageviews", "visning", "visninger", "sidevisning", "sidevisninger",
+    "sessions", "okter", "hits", "click", "clicks", "klikk", "downloads", "nedlastinger",
+)
 FEATURES = {"feature", "features"}  # where a model or a method lists what it reads
 
 # (table or file, field) -> what it names. The contract has the same rows, under "Fields that could be about a person".
@@ -77,6 +81,9 @@ NAMED: dict[tuple[str, str], str] = {
     ("feed/changes-with-forms.xml", "author"): _PROJECT,
     ("feed/changes-with-forms.xml", "name"): _PROJECT,
 }
+# (file, field) whose value is a map from a value of the data to a count, so that its keys are not names of fields: a
+# rundskriv's slug may say "helse". The map's own name is still judged, and so is what stands under each key.
+KEYED_BY_DATA = {("data/build.json", field) for field in ("by_basis", "by_level", "by_relation", "by_role", "by_rundskriv", "by_status")}
 # Where an e-mail address may stand: the words of an official text, kept as its publisher writes them. Regulations give the
 # mailboxes a report is to be sent to.
 _FORM = "the purpose of a form, as Oppgaveregisteret writes it"
@@ -87,6 +94,8 @@ ADDRESSES: dict[str, str] = {
     "table section_change": _LAW,
     "data/doc/*.json": _LAW + ", and a directorate's comments to it",
     "data/explore.json": _LAW,
+    "table duty_candidate": _LAW,
+    "data/duties.json": _LAW,
     "table rundskriv_comment": "a directorate's published comments to a law",
     "table form": _FORM,
     "data/forms.json": _FORM,
@@ -181,7 +190,7 @@ def value_faults(place: str, value: Any, readers: bool = False, field: str = "")
     """What is wrong in a value and everything in it: names of fields, features of a model, counts and words from readers."""
     if isinstance(value, Mapping):
         for key, inner in value.items():
-            if _FIELD.fullmatch(key):
+            if (place, field) not in KEYED_BY_DATA and _FIELD.fullmatch(key):
                 yield from _name_faults(place, key, isinstance(inner, str) or isinstance(inner, (list, tuple)) and any(isinstance(i, str) for i in inner))
             if readers and not _CODE.fullmatch(key):
                 yield f"{place}: text from readers as the name of a field, not a code"

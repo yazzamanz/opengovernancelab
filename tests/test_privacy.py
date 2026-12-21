@@ -68,7 +68,8 @@ def test_a_protected_trait_among_a_models_features_stops_the_build(tmp_path: Pat
         built_with(tmp_path, "score", (Column("features", "json"),), {"features": ["income", "applicant_nationality"]})
 
 
-@pytest.mark.parametrize("table, field", [("telemetry_route", "opened"), ("route", "readers")])
+@pytest.mark.parametrize("table, field", [("telemetry_route", "opened"), ("route", "readers"), ("route", "views"), ("route", "visninger"), ("route", "sidevisninger"),
+                                          ("route", "besøk"), ("route", "lesninger"), ("route", "sessions"), ("route", "hits"), ("usage", "n"), ("tilbakemelding", "n")])
 def test_a_small_count_of_readers_stops_the_build_and_the_same_count_as_a_cell_does_not(tmp_path: Path, table: str, field: str):
     with pytest.raises(BuildFailed, match="a count from readers below 10"):
         built_with(tmp_path / "small", table, (Column(field, "integer"),), {field: 9})
@@ -83,6 +84,41 @@ def test_a_table_made_from_readers_reports_is_known_by_its_input_and_cannot_hold
     faults = list(privacy.table_faults(table, [{"id": "a", "topic": "Jeg ønsker en ny oversikt"}], ["portal feedback"]))
     assert faults == ["table wish, topic: text from readers, not a count or a code"]
     assert list(privacy.table_faults(table, [{"id": "a", "topic": "Jeg ønsker en ny oversikt"}], ["lovdata"])) == []
+
+
+def test_a_slug_that_is_a_key_in_the_notes_is_not_the_name_of_a_field(tmp_path: Path):
+    """Helsedirektoratet's slugs are read every night; one with "helse" as a word of its own is no protected trait."""
+    build = make_build(tmp_path)
+    build.notes["rundskriv_comments"]["by_rundskriv"] = {"helse-og-omsorgstjenesteloven-med-kommentarer": 12}
+    database = load(build.write(tmp_path / "builds"), tmp_path / "served")
+    export(database, tmp_path / "dist")
+    fault = "data/build.json: the field 'helse' is a protected trait"
+    assert list(privacy.value_faults("data/build.json", {"notes": {"helse": 12}})) == [fault]  # a name of a field still is
+    assert fault in list(privacy.value_faults("data/build.json", {"by_rundskriv": {"a-slug": {"helse": 1}}}))  # and so is one under a slug
+
+
+def test_a_fault_in_the_notes_stops_the_build_and_not_only_the_export(tmp_path: Path):
+    build = make_build(tmp_path)
+    build.notes["wishes"] = {"by_religion": 40}
+    with pytest.raises(BuildFailed, match="'by_religion' is a protected trait"):
+        build.write(tmp_path / "builds")
+
+
+def test_every_map_by_a_value_in_the_notes_is_listed_as_keyed_by_data(tmp_path: Path):
+    def maps(value):
+        for key, inner in value.items() if isinstance(value, dict) else ():
+            if key.startswith("by_") and isinstance(inner, dict):
+                yield ("data/build.json", key)
+            yield from maps(inner)
+    found = set(maps(make_build(tmp_path).notes))
+    assert len(found) >= 5 and found == privacy.KEYED_BY_DATA
+
+
+def test_a_duty_sentence_may_hold_a_mailbox_and_the_european_union_is_no_trait():
+    assert list(privacy._text_faults("table duty_candidate", "sendes til post@example.org")) == list(privacy._text_faults("data/duties.json", "post@example.org")) == []
+    assert list(privacy.value_faults("data/new.json", {"european_union": 1})) == []
+    assert list(privacy.value_faults("data/new.json", {"union_membership": 1, "sex": 1})) == [
+        "data/new.json: the field 'union_membership' is a protected trait", "data/new.json: the field 'sex' can be about a person and the contract does not name it"]
 
 
 # --- counts of readers -------------------------------------------------------------------------------------------

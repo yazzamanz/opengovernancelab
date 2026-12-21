@@ -199,12 +199,20 @@ An e-mail address stands only in these places, where it is part of an official t
 | `table section_change` | the text of a law or a regulation, as Lovdata publishes it |
 | `data/doc/*.json` | the text of a law or a regulation, as Lovdata publishes it, and a directorate's comments to it |
 | `data/explore.json` | the text of a law or a regulation, as Lovdata publishes it |
+| `table duty_candidate` | the text of a law or a regulation, as Lovdata publishes it |
+| `data/duties.json` | the text of a law or a regulation, as Lovdata publishes it |
 | `table rundskriv_comment` | a directorate's published comments to a law |
 | `table form` | the purpose of a form, as Oppgaveregisteret writes it |
 | `data/forms.json` | the purpose of a form, as Oppgaveregisteret writes it |
 
-2. **No small count of readers.** The smallest count from telemetry or from readers' reports that is published is 10. A smaller one, zero too, is written `under 10`. The size is this project's choice and stands in one place, `SMALLEST_CELL`. When one cell of a split is hidden, the total is not given, since the hidden cell could be worked out from it; two splits of the same count are not published side by side for the same reason. A table, input, file or field with what readers did or wrote says so in its name (`telemetry`, `feedback`, `readers`), and holds counts and codes, never a reader's own words. No such table exists today, and collecting telemetry needs the owner's decision first.
-3. **No protected trait is a feature of any model the portal uses.** Nationality, ethnicity, health and religion, and also citizenship, country of birth, disability, sexual orientation, political view and union membership, are never a field of a table or an exported file, and there is no list of exceptions. A model or a method whose output is published lists what it reads under `features`, and the check reads that list. The portal uses no model today.
+2. **No small count of readers.** The smallest count from telemetry or from readers' reports that is published is 10. A smaller one, zero too, is written `under 10`. The size is a proposal for the owner to confirm (issue #258 names none) and stands in one place, `SMALLEST_CELL`. When one cell of a split is hidden, the total is not given, since the hidden cell could be worked out from it; two splits of the same count are not published side by side for the same reason. A table, input, file or field with what readers did or wrote says so in its name with one of the words in `READERS` (`telemetry`, `usage`, `feedback`, `readers`, `views`, `visits`, `sessions` and their Norwegian forms), also when the count itself is called something else, and holds counts and codes, never a reader's own words. No such table exists today, and collecting telemetry needs the owner's decision first.
+3. **No protected trait is a feature of any model the portal uses.** Nationality, ethnicity, health and religion, and also citizenship, country of birth, disability, sexual orientation, political view and trade union membership, are never a field of a table or an exported file, and there is no list of exceptions. A model or a method whose output is published lists what it reads under `features`, and the check reads that list. The portal uses no model today.
+
+**Counts over groups.** Sex is a field about a person under point 1, so an official statistic split by sex can be published when the table above names its field; the row says whose statistic it is. The traits in point 3 have no such way in: a statistic split by one of them, official or not, needs the owner's decision and a change to this section.
+
+**Maps keyed by data.** In a map whose keys are values of the data and not names of fields (`by_rundskriv` in the build's notes is keyed by a directorate's own slugs), the keys are not judged as names. Such maps are listed in `KEYED_BY_DATA`; a new one is added there.
+
+**Every file is read as text.** A file that is not UTF-8 text, for example a picture put in `site/portal`, stops the export until the check has been taught what to do with it.
 
 The checks read names of fields, not meaning. A person's name in a field called something else, and in a list written without field names (`data/documents.json`), is not found by them: a new source is still read by a person before it is used.
 
