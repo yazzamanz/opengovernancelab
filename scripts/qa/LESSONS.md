@@ -14,3 +14,6 @@ Each entry: date, what happened, the check that now catches it.
 - 2026-12-21  PR 184 changed where 6,455 edges land; the builder's run skipped the pack tests.
   Check: for a law-graph change, build the corpus graph from main and the head on the same packs, compare edge targets by type,
   check every moved edge against its href, and run scripts/check_graph.py on the head's graph.
+- 2026-12-21  PR 186 split the portal page into parts (site/portal/src); the page file no longer exists in the tree, and
+  serve_page.py served it as a file. Check: serve_page.py joins src/ as ogl_publish.portal does, and for such a PR the
+  joined page is compared byte for byte with main's (`python -m ogl_publish page --out`, then cmp).
