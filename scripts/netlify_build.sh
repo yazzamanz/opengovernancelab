@@ -16,14 +16,36 @@ PACKS="${OGL_PACKS_DIR:-$WORK/packs}"
 PYTHON="${PYTHON:-python}"
 mkdir -p "$WORK" "$PACKS"
 
-echo "== install"
+# When the build stops, the last lines of the log say in which step and with which exit code, and show the end of each
+# log the step wrote, so that a failed night's build can be read without running it again (issue #189).
+STEP="start"
+step() {
+  STEP="$1"
+  echo "== $1"
+  touch "$WORK/.step-started"
+}
+stopped() {
+  local code=$?
+  [ "$code" -eq 0 ] && return 0
+  echo "build stopped in step \"$STEP\" with exit code $code" >&2
+  for log in "$WORK"/*.log; do
+    if [ -f "$log" ] && [ -f "$WORK/.step-started" ] && ! [ "$WORK/.step-started" -nt "$log" ]; then
+      echo "-- the last lines of $log" >&2
+      tail -n 30 "$log" >&2
+    fi
+  done
+  return "$code"
+}
+trap stopped EXIT
+
+step "install"
 "$PYTHON" -m pip install --quiet --disable-pip-version-check -e .
 
 # Stortinget's law cases for the two newest sessions, with the events of each case and its vote counts (NLOD, by the
 # terms of Stortinget's data service). It is a few hundred requests and takes some minutes at the pace the service
 # allows, so it runs beside the rest and is waited for before the build is made. A session starts on 1 October.
 # Set OGL_STORTINGET_DIR to a folder that already holds stortinget_law_cases_{session}.jsonl files to build without asking.
-echo "== Stortinget's law cases (runs beside the rest)"
+step "Stortinget's law cases (runs beside the rest)"
 CASES="${OGL_STORTINGET_DIR:-$WORK/stortinget}"
 mkdir -p "$CASES"
 cases_pid=""
@@ -33,7 +55,7 @@ if ! ls "$CASES"/stortinget_law_cases_*.jsonl > /dev/null 2>&1; then
   cases_pid=$!
 fi
 
-echo "== Lovdata's packs"
+step "Lovdata's packs"
 for pack in gjeldende-lover gjeldende-sentrale-forskrifter; do
   if [ ! -s "$PACKS/$pack.tar.bz2" ]; then
     curl -fsSL --retry 3 -o "$PACKS/$pack.tar.bz2" "https://api.lovdata.no/v1/publicData/get/$pack.tar.bz2"
@@ -41,7 +63,7 @@ for pack in gjeldende-lover gjeldende-sentrale-forskrifter; do
   sha256sum "$PACKS/$pack.tar.bz2"
 done
 
-echo "== law graph"
+step "law graph"
 "$PYTHON" core/agents/law_graph_agent/benchmarks/build_corpus_graph.py \
   --laws "$PACKS/gjeldende-lover.tar.bz2" --forskrifter "$PACKS/gjeldende-sentrale-forskrifter.tar.bz2" \
   --out "$WORK/corpus_graph.json" --workers "$(nproc 2>/dev/null || echo 2)" > "$WORK/graph.log"
@@ -49,7 +71,7 @@ tail -n 12 "$WORK/graph.log"
 
 # The suites run on two pinned packs. These are the packs of tonight, so the checks that must hold for any packs are
 # run on the graph here, before anything is made from it (stops here if one fails).
-echo "== is the graph sound"
+step "is the graph sound"
 "$PYTHON" scripts/check_graph.py "$WORK/corpus_graph.json"
 
 # Reporting forms and the legal basis each one states, from Brønnøysund's Oppgaveregisteret (two requests to its open
@@ -57,7 +79,7 @@ echo "== is the graph sound"
 # build carries the forms so marked. If the register cannot be read the script stops here: the site that is live
 # stays as it is, with its forms, until a later run. Set OGL_FORMS_DIR to a folder that already holds
 # oppgaveregisteret_forms.jsonl and oppgaveregisteret_legal_links.jsonl to build without fetching them.
-echo "== reporting forms (Oppgaveregisteret)"
+step "reporting forms (Oppgaveregisteret)"
 FORMS="${OGL_FORMS_DIR:-$WORK/forms}"
 mkdir -p "$FORMS" "$WORK/form-links"
 if [ ! -s "$FORMS/oppgaveregisteret_forms.jsonl" ]; then
@@ -69,7 +91,7 @@ wc -l "$FORMS/oppgaveregisteret_forms.jsonl" "$WORK/form-links/service_law_links
 
 # Candidate sections that may put a duty on a kommune: this project's own reader, run on the graph just made. Every row
 # is unreviewed and the build holds it there.
-echo "== duty candidates (this project's reader, on the graph)"
+step "duty candidates (this project's reader, on the graph)"
 "$PYTHON" -m ogl_ontology.duties "$WORK/corpus_graph.json" --out "$WORK/duties" > "$WORK/duties.log"
 wc -l "$WORK/duties/kommune_duty_sections.jsonl"
 
@@ -79,7 +101,7 @@ wc -l "$WORK/duties/kommune_duty_sections.jsonl"
 # list names no licence for these files; the build carries them with licence_verified false, and the owner decided on
 # 20 Dec 2026 that the source is used and named. If the packs cannot be read the script stops here and the live site
 # stays as it is. Set OGL_LOVTIDEND_DIR to a folder that already holds the packs to build without fetching them.
-echo "== Norsk Lovtidend: where each act came from"
+step "Norsk Lovtidend: where each act came from"
 LTI="${OGL_LOVTIDEND_DIR:-$WORK/lovtidend}"
 mkdir -p "$LTI" "$WORK/origin"
 if ! ls "$LTI"/lovtidend-avd1-*.tar.bz2 > /dev/null 2>&1; then
@@ -99,13 +121,17 @@ wc -l "$WORK/origin/law_origin.jsonl"
 # unreviewed and the build holds them there. SSB states CC BY 4.0; the contract does not mark it verified, and the owner
 # decided on 20 Dec 2026 that the source is used and named. If SSB cannot be read the script stops here.
 # Set OGL_SSB_DIR to a folder that already holds the three ssb_*.jsonl files to build without asking SSB.
-echo "== users and cost of service areas (SSB)"
+step "users and cost of service areas (SSB)"
 SSBDIR="${OGL_SSB_DIR:-$WORK/ssb}"
 mkdir -p "$SSBDIR" "$WORK/service-areas"
 if [ ! -s "$SSBDIR/ssb_kommune_accounts.jsonl" ]; then
   "$PYTHON" -m ssb_pxweb population --out "$SSBDIR" > "$WORK/ssb.log"
   "$PYTHON" -m ssb_pxweb service-users --out "$SSBDIR" >> "$WORK/ssb.log"
   "$PYTHON" -m ssb_pxweb accounts --out "$SSBDIR" >> "$WORK/ssb.log"
+fi
+# The whole country's spending on every KOSTRA function (issue #191): one small query.
+if [ ! -s "$SSBDIR/ssb_kostra_function_totals.jsonl" ]; then
+  "$PYTHON" -m ssb_pxweb function-totals --out "$SSBDIR" >> "$WORK/ssb.log"
 fi
 "$PYTHON" core/ontology/lab/run_kommune_groups.py --population "$SSBDIR/ssb_population_by_age.jsonl" --users "$SSBDIR/ssb_service_users.jsonl" \
   --laws-pack "$PACKS/gjeldende-lover.tar.bz2" --out "$WORK/service-areas" > "$WORK/service-area-links.log"
@@ -119,7 +145,7 @@ wc -l "$WORK/service-areas/group_links.jsonl" "$WORK/service-areas/kommune_servi
 # registered (one query, a few seconds). Its dataset page states CC0; the contract does not mark it verified, and the
 # owner decided on 20 Dec 2026 that the source is used and named. If the catalogue cannot be read the script stops here.
 # Set OGL_FDK_DIR to a folder that already holds fdk_services.jsonl to build without asking.
-echo "== services: the project's draft for kommuner, and Felles datakatalog"
+step "services: the project's draft for kommuner, and Felles datakatalog"
 FDKDIR="${OGL_FDK_DIR:-$WORK/fdk}"
 mkdir -p "$FDKDIR" "$WORK/service-types"
 "$PYTHON" -m ogl_ontology.services "$WORK/corpus_graph.json" --out "$WORK/service-types" > "$WORK/service-types.log" || [ $? -eq 1 ]
@@ -130,7 +156,7 @@ wc -l "$WORK/service-types/service_types.jsonl" "$FDKDIR/fdk_services.jsonl"
 
 # The law cases asked for at the start. If Stortinget could not be read the script stops here and the live site stays
 # as it is.
-echo "== Stortinget's law cases (waiting for them)"
+step "Stortinget's law cases (waiting for them)"
 if [ -n "$cases_pid" ] && ! wait "$cases_pid"; then
   tail -n 20 "$WORK/stortinget.log"
   echo "Stortinget's law cases could not be read" >&2
@@ -142,7 +168,7 @@ wc -l "$WORK/storting_law_cases.jsonl"
 # No time of fetching goes into the build: the same packs and the same code then give the same build id and the same
 # files, byte for byte, so a night when Lovdata changed nothing publishes nothing new. When the law data is from is
 # read from the packs themselves.
-echo "== build (stops here if a hard check fails)"
+step "build (stops here if a hard check fails)"
 rm -rf "$WORK/builds" "$WORK/served" dist
 "$PYTHON" -m ogl_publish build --corpus-graph "$WORK/corpus_graph.json" \
   --laws "$PACKS/gjeldende-lover.tar.bz2" --forskrifter "$PACKS/gjeldende-sentrale-forskrifter.tar.bz2" \
@@ -151,17 +177,18 @@ rm -rf "$WORK/builds" "$WORK/served" dist
   --law-origin "$WORK/origin/law_origin.jsonl" --law-cases "$WORK/storting_law_cases.jsonl" \
   --service-area-links "$WORK/service-areas/group_links.jsonl" --kommune-costs "$WORK/service-areas/kommune_service_costs.jsonl" \
   --service-types "$WORK/service-types/service_types.jsonl" --catalogue-services "$FDKDIR/fdk_services.jsonl" \
+  --kostra-functions "$SSBDIR/ssb_kostra_function_totals.jsonl" \
   --out "$WORK/builds" --publish
 build=$("$PYTHON" -c "import json; print(json.load(open('$WORK/builds/current.json'))['build_id'])")
 
-echo "== plain files"
+step "plain files"
 "$PYTHON" -m ogl_publish load "$WORK/builds/$build" --out "$WORK/served"
 
 # Has the new build quietly lost something that the live one has? The live site's own files are fetched and compared.
 # OGL_LIVE_URL is the site that is live; on Netlify that is URL. With no address (a build on a desk) there is nothing
 # to compare with and the script goes on. With an address, a build that could not be compared is stopped, unless
 # OGL_FIRST_BUILD=1 says this is the first build to a new site.
-echo "== against the build that is live (stops here if much is gone)"
+step "against the build that is live (stops here if much is gone)"
 LIVE="${OGL_LIVE_URL:-${URL:-}}"
 rm -rf "$WORK/live" && mkdir -p "$WORK/live"
 if [ -n "$LIVE" ]; then
@@ -175,7 +202,7 @@ fi
 SITE_URL="${OGL_SITE_URL:-${URL:-}}"
 "$PYTHON" -m ogl_publish export "$WORK/served/$build.sqlite" --out dist --site site/portal ${SITE_URL:+--site-url "$SITE_URL"}
 
-echo "== the page's own reader, run over the folder, against the database (stops here if they differ)"
+step "the page's own reader, run over the folder, against the database (stops here if they differ)"
 "$PYTHON" scripts/check_export.py "$WORK/served/$build.sqlite" dist
 
 # The earlier page for six sections (site/index.html) is not copied into dist/. Its data file is built from sources whose
@@ -184,4 +211,4 @@ echo "== the page's own reader, run over the folder, against the database (stops
 # sources are used and named: the forms from Oppgaveregisteret, the lines from Norsk Lovtidend, SSB's figures and the
 # services of Felles datakatalog are in the build, each with its licence flag false. The earlier page is still not copied; its value cases enter the build as steps.
 
-echo "== done: build $build in dist/"
+step "done: build $build in dist/"
