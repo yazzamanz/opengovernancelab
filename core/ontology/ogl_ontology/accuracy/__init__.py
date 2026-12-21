@@ -116,7 +116,7 @@ def measure(sample: Mapping[str, Any], count: Mapping[str, Any], links: Mapping[
     drawn = [dict(s, group=group) for group, rows in sample["sections"].items() for s in rows]
     if {r["section"] for r in count["rows"]} != {s["section"] for s in drawn} or [r["link"] for r in links["rows"]] != sample["links"]:
         raise ValueError("the count is not of the sample that was drawn")
-    who = {"counted_by": count["counted_by"], "review_status": count["review_status"]}
+    who = {"counted_by": count["counted_by"], "generated_by": count["generated_by"], "review_status": count["review_status"]}
     references = compare_references(count["rows"], graph["sections"], second["rows"])
     documents = graph["documents"]
     sections = []
@@ -126,7 +126,7 @@ def measure(sample: Mapping[str, Any], count: Mapping[str, Any], links: Mapping[
         sections.append({"id": s["section"], "document_id": s["law"], "document_title": documents[s["law"]], "number": s["number"], "group": s["group"],
                          "places_read": s["places"], "both": by["both"], "only_count": by["count"], "only_graph": by["graph"], "unsure": by["unsure"], **who})
     rows = [dict(r, id="|".join((r["section_id"], r["document_id"], r["place"])), document_title=documents[r["document_id"]], **who) for r in references]
-    judged = [dict(r, counted_by=links["counted_by"], review_status=links["review_status"]) for r in compare_links(links["rows"], graph["links"])]
+    judged = [dict(r, counted_by=links["counted_by"], generated_by=links["generated_by"], review_status=links["review_status"]) for r in compare_links(links["rows"], graph["links"])]
     return {"type": "graph_accuracy", "measured_on": count["counted_on"], **who, "measured": graph["measured"],
             "sections_in_the_frame": sample["sections_in_the_frame"], "links_in_the_frame": sample["links_in_the_frame"],
             "figures": figures(rows, judged), "sections": sections, "references": rows, "links": judged}

@@ -142,6 +142,7 @@ def test_the_kept_count_is_of_the_drawn_sample_and_every_row_is_unreviewed():
 
 def test_the_figures_that_are_published():
     """Written out so that a change to the count, the graph's answer or the rules is seen as a change to a figure."""
+    assert {f["id"]: f["unsure"] for f in result()["figures"]}["uc5_found"] == 2
     assert {f["id"]: (f["hits"], f["of"]) for f in result()["figures"]} == {
         "uc1_precision_first": (53, 57), "uc1_found_first": (53, 58), "uc1_precision": (53, 57), "uc1_found": (53, 58),
         "uc5_precision": (52, 52), "uc5_found": (52, 55), "uc5_whole_statement": (20, 22)}
@@ -197,9 +198,12 @@ def test_a_figure_without_its_rows_or_a_row_called_reviewed_stops_the_build(tmp_
     better["figures"][0]["hits"] += 1
     reviewed = result()
     reviewed["references"][0]["review_status"] = "reviewed"
+    unnamed = result()
+    unnamed["links"][0]["generated_by"] = {"model": "x"}
     uneven = result()
     uneven["sections"][1]["both"] += 1
-    for n, (data, check) in enumerate(((better, "accuracy: every figure is the count of its rows"), (reviewed, "accuracy: every row is unreviewed and says who counted"),
+    for n, (data, check) in enumerate(((better, "accuracy: every figure is the count of its rows"), (reviewed, "accuracy: every row is unreviewed and says who counted, with agent, model and date"),
+                                       (unnamed, "accuracy: every row is unreviewed and says who counted, with agent, model and date"),
                                        (uneven, "accuracy: every section's counts are the count of its rows"))):
         (tmp_path / str(n)).mkdir()
         assert failed(with_accuracy(tmp_path / str(n), data)) == {check}
@@ -259,4 +263,5 @@ def test_the_page_marks_the_count_as_an_unvalidated_ai_draft_and_shows_no_share_
     assert 'name === "accuracy" ? accuracyView()' in page
     verdicts = {(r["verdict"], r["cause"]) for r in result()["references"] if r["verdict"]}
     assert all(f'"{v}/{c}"' in part for v, c in verdicts)   # every reason in the count has its sentence in Norwegian
+    assert "about.generated_by.model" in part and "about.generated_by.agent" in part and "Ifølge KI-økten som telte" in part
     assert not re.search(r"nøyaktighet på \d|\d+ prosent", part)   # no figure is written into the page

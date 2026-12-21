@@ -1,4 +1,5 @@
 {
+ "generated_by": {"agent": "Claude Code", "model": "claude-opus-5-6", "date": "2026-12-21"},
  "counted_by": "an AI session (builder)",
  "counted_on": "2026-12-21",
  "review_status": "unreviewed",
@@ -65,7 +66,7 @@
   {"link": "link:087ec00b53d00a6ab30d", "stated": "section", "document": "law:2018-06-15-32", "numbers": ["42"]},
   {"link": "link:2e0ff48bedb6fdc7dd99", "stated": "section", "document": "law:2003-12-19-124", "numbers": ["7"]},
   {"link": "link:498349c00c2b54e12653", "stated": "section", "document": "law:2005-06-17-79", "numbers": ["24"]},
-  {"link": "link:5c140a5d7ddef7ff90c8", "stated": "section", "document": "law:2017-12-19-113", "numbers": ["21"], "note": "written 'paragraf 21'"},
+  {"link": "link:5c140a5d7ddef7ff90c8", "stated": "unsure", "document": null, "numbers": [], "note": "the title is the act of 1948 on pensions for seafarers (law:1948-12-03-7), the date code is an act of 2017 that amended it"},
   {"link": "link:cd926198d53d9e9885d6", "stated": "section", "document": "law:1990-06-29-50", "numbers": ["4-1"]},
   {"link": "link:ce794e1ab81d2479f4f9", "stated": "document", "document": "law:2007-06-15-40", "numbers": []},
   {"link": "link:15b41c8eb369aabe6966", "stated": "sections", "document": "law:2019-06-21-32", "numbers": ["10", "20"]},

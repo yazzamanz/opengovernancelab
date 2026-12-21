@@ -23,6 +23,7 @@ from ..tables import Column, Table
 
 INPUT = "graph_accuracy"
 WHO = (Column("counted_by", nullable=False, description="who read the source and gave the answer"),
+       Column("generated_by", "json", nullable=False, description="the agent and model that gave the answer, and the date"),
        Column("review_status", nullable=False, description="unreviewed on every row; a hard check holds it there"))
 
 FIGURE = Table(
@@ -74,7 +75,8 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     build.add(LINK, result["links"])
     judged = [*result["sections"], *result["references"], *result["links"]]
     build.check("accuracy: every figure is the count of its rows", figures(result["references"], result["links"]) == result["figures"], f"{len(result['figures'])} figures")
-    build.check_none("accuracy: every row is unreviewed and says who counted", [r["id"] for r in judged if r["review_status"] != "unreviewed" or not r["counted_by"]])
+    build.check_none("accuracy: every row is unreviewed and says who counted, with agent, model and date",
+                     [r["id"] for r in judged if r["review_status"] != "unreviewed" or not r["counted_by"] or not all((r.get("generated_by") or {}).get(k) for k in ("agent", "model", "date"))])
     by_section = {s["id"]: Counter() for s in result["sections"]}
     for r in result["references"]:
         by_section.setdefault(r["section_id"], Counter())[r["found_by"]] += 1
@@ -82,4 +84,4 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
                      [s["id"] for s in result["sections"] if (s["both"], s["only_count"], s["only_graph"], s["unsure"])
                       != tuple(by_section[s["id"]][k] for k in ("both", "count", "graph", "unsure"))]
                      + sorted(set(by_section) - {s["id"] for s in result["sections"]}))
-    build.notes["accuracy"] = {k: result[k] for k in ("measured_on", "counted_by", "review_status", "measured", "sections_in_the_frame", "links_in_the_frame")}
+    build.notes["accuracy"] = {k: result[k] for k in ("measured_on", "counted_by", "generated_by", "review_status", "measured", "sections_in_the_frame", "links_in_the_frame")}

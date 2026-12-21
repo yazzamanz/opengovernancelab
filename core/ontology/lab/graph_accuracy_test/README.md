@@ -5,15 +5,23 @@ Two questions, one for each value case:
 1. **What refers to a section (UC1).** Of the references a reader finds to a section, how many does the graph have? Of the references the graph has, how many are right?
 2. **What a service states as its legal basis (UC5).** Of the legal bases the services state, how many land on the right section?
 
-This file was committed before the sample was drawn and before anything was counted. What was changed afterwards is listed at the end.
+This file was written before the sample was drawn and before anything was counted, by the account of the session that counted (see "The order of work"). What was changed afterwards is listed at the end.
 
 The way of measuring is taken from [regel-ide](https://github.com/FinnurO/regel-ide) (see `docs/research/2026-12-21-regel-ide-lessons-for-precision-and-services.md`): a figure is k of n from a stated sample, "unsure" is kept out of n and stated beside it, and every share has a Wilson 95 per cent interval.
 
 ## Who counts
 
-An AI session reads the passages one by one and writes down its answer. No person and no lawyer has counted. Every row therefore has `review_status: unreviewed` and says who counted. A count by a person is still open in #116, and can use the same sample and the same sheet.
+An AI session reads the passages one by one and writes down its answer. No person and no lawyer has counted. Every row therefore has `review_status: unreviewed`, says who counted, and has `generated_by` with the agent, the model and the date. A count by a person is still open in #116, and can use the same sample and the same sheet.
 
-The reader is not given the graph's answer. `draw` and `sheet` do not open the graph. The answers are committed before `compare` is run for the first time, so the order can be read from the history.
+The reader is not given the graph's answer. `draw` and `sheet` do not open the graph. The answers are written down before the graph's answer for the sample is looked up.
+
+### The order of work
+
+That the rules came first, then the draw, then the answers, and then the graph, is the counting session's own account. The commits were made in that order as the work went, within a quarter of an hour. They cannot show what the session had seen when it wrote an answer.
+
+By the same account, the session had built the graph before the rules were written, and had looked at its number of nodes and edges by type and at a few example edges, none of them to a section in the sample. It had also fetched the portal's file of form links, which holds where each link lands, and had not looked at that field.
+
+An independent second reading by another AI session (QA, 21 December 2026) came to the same answer for all 250 places. By its own account it had seen a few of the answers first.
 
 ## Part 1: what refers to a section
 
@@ -110,7 +118,9 @@ After the count, when the graph had been opened:
 - **A place in a document without sections.** For a document with no articles the graph makes sections from its parts, such as a chapter. The count calls the same text "outside its sections". `compare` treats the two as one place. This turned two differences, both in references to helseforetaksloven § 5, into references found by both.
 - **A figure was added,** `uc5_whole_statement`: of the stated bases that name several sections, all in the packs, how many have a link to every one of them. The register's connector makes one link for each section, so a link that lands on one of several is not in itself incomplete. The figure takes the place of `lands_on_one_of_several`, which is not published.
 - **The sheet cuts long places short.** It shows at most four passages for a place, and the reader first read three. The 12 places answered `no` that had more were read whole after the comparison. No answer changed.
-- No answer in the count was changed.
+- **One answer was corrected after QA's reading.** A form states "Lov om pensjonstrygd for sjømenn", paragraf 21, with the date code of an act of 2017 that only amended it. The title is the act of 1948, which is in the packs. By the rule for a title and a date code that name different laws, the answer is `unsure`. It first said that the act was not in the packs. No figure changed; one more link is now left out as unsure. Read as the act of 1948, the link would be `missed`, and the share found 52 of 56.
+- **Three notes were made clearer after QA's reading.** Three remarks that name "helseregisterloven § 6" are read as the act of 2001. They do not say which act by date, and Lovdata's link goes to the act of 2014. The answer rests on what the remarks say and on when the regulations were made.
+- No other answer in the count was changed.
 
 ## What was found
 
@@ -127,7 +137,7 @@ The second reading changed none of them. Of the 58 references the count found, 3
 - **Four references the graph has are wrong.** Four of Stortinget's yearly tax resolutions name their own § 3-2, and Lovdata's link on those words goes to skatteloven § 3-2. The graph follows the link.
 - **Five references are missing from the graph.** Four stand outside a regulation's sections, in the words of adoption or in the remarks, which the graph does not read. In the fifth, Lovdata's link on the words "§ 12-1" goes to another law.
 - **Three stated bases stop at the document.** Two forms write "§ 8-16, 1-ledd", which the connector reads as section 1. One writes "9-3" without a section sign.
-- **Two spans lose their middle.** Of "§ 7-10-34 til § 7-10-37" only the first and the last section have a link.
+- **Two spans lose their middle.** "§ 7-5-10 til § 7-5-12" and "§ 7-10-34 til § 7-10-37" have a link to the first and the last section, and none to those between.
 
 ## The files
 

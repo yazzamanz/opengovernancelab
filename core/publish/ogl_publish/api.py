@@ -1133,8 +1133,8 @@ def kostra_functions(request: Request) -> Answer:
     return Answer(kostra_functions_of(request.db), kostra_tables(request.db), statements=KOSTRA_STATEMENTS, caveats=(KOSTRA_FUNCTIONS_ARE, KOSTRA_TIES_ARE))
 
 
-ACCURACY_IS = ("These are counts on a drawn sample, not a score and not an estimate for the whole graph. An AI session read the source and wrote down "
-               "what it found before the graph's answer was opened. No person and no lawyer has counted, and every row is unreviewed.")
+ACCURACY_IS = ("These are counts on a drawn sample, not a score and not an estimate for the whole graph. An AI session read the source and, by its own "
+               "account, wrote down what it found before it opened the graph's answer. No person and no lawyer has counted, and every row is unreviewed.")
 ACCURACY_LIMITS = ("The sample is small, and references to one section are not independent of each other, so the true uncertainty is wider than the interval says. "
                    "The count was made once, on the packs and the code it names; it is not made again when the graph is built again. What a word search does not "
                    "bring up, the count does not have either. Circulars, judgments and preparatory works are in neither.")
@@ -1155,10 +1155,10 @@ def accuracy_of(db: sqlite3.Connection) -> dict[str, Any]:
     references: dict[str, list[dict[str, Any]]] = {}
     for r in map(dict, db.execute('SELECT * FROM "accuracy_reference" ORDER BY id')):
         place = f"section:{r['document_id'].split(':', 1)[1]}:{r['place']}"
-        references.setdefault(r["section_id"], []).append(dict(r, by_range=bool(r["by_range"]), from_section_id=place if place in sections else None,
+        references.setdefault(r["section_id"], []).append(dict(r, generated_by=json.loads(r["generated_by"]), by_range=bool(r["by_range"]), from_section_id=place if place in sections else None,
                                                                from_section_number=sections.get(place), document_in_build=r["document_id"] in documents))
-    rows = [dict(r, in_build=r["id"] in sections, references=references.get(r["id"], [])) for r in map(dict, db.execute('SELECT * FROM "accuracy_section"'))]
-    links = [dict(r, stated_numbers=json.loads(r["stated_numbers"]), not_covered=json.loads(r["not_covered"]) if r["not_covered"] else None)
+    rows = [dict(r, generated_by=json.loads(r["generated_by"]), in_build=r["id"] in sections, references=references.get(r["id"], [])) for r in map(dict, db.execute('SELECT * FROM "accuracy_section"'))]
+    links = [dict(r, generated_by=json.loads(r["generated_by"]), stated_numbers=json.loads(r["stated_numbers"]), not_covered=json.loads(r["not_covered"]) if r["not_covered"] else None)
              for r in map(dict, db.execute('SELECT * FROM "accuracy_link" ORDER BY id'))]
     return {"figures": {r["id"]: r for r in map(dict, db.execute('SELECT * FROM "accuracy_figure" ORDER BY id'))},
             "sections": sorted(rows, key=lambda r: (order.get(r["group"], 9), r["places_read"], r["id"])), "links": links,
@@ -1425,8 +1425,8 @@ RELATION = Param("relation", "carries_out or names")
 # The same sentences in Norwegian, for a page in Norwegian. The English ones stay the API's own words; an answer carries
 # both, in the same order. A sentence made for one answer brings its Norwegian with it in ``Answer.norwegian``.
 NORWEGIAN: dict[str, str] = {
-    ACCURACY_IS: ("Dette er tellinger i et trukket utvalg, ikke en poengsum og ikke et anslag for hele grafen. En KI-økt leste kilden og skrev ned hva den fant, "
-                  "før grafens svar ble åpnet. Ingen person og ingen jurist har telt, og ingen rad er validert."),
+    ACCURACY_IS: ("Dette er tellinger i et trukket utvalg, ikke en poengsum og ikke et anslag for hele grafen. En KI-økt leste kilden og skrev, etter eget utsagn, ned hva "
+                  "den fant før den åpnet grafens svar. Ingen person og ingen jurist har telt, og ingen rad er validert."),
     ACCURACY_LIMITS: ("Utvalget er lite, og henvisninger til samme paragraf er ikke uavhengige av hverandre. Den virkelige usikkerheten er derfor større enn intervallet "
                       "viser. Tellingen er gjort én gang, på filene og koden den oppgir, og gjøres ikke på nytt når grafen bygges igjen. Det ordsøket ikke fant, "
                       "mangler også i tellingen. Rundskriv, rettsavgjørelser og forarbeider er verken i grafen eller i tellingen."),
