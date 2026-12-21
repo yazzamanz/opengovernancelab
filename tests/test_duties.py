@@ -1,6 +1,11 @@
-"""The reader that marks sections whose words put a duty on a kommune (issue #90). Invented law text."""
+"""The reader that marks sections whose words put a duty on a kommune (issues #90 and #254).
 
-from ogl_ontology.duties import candidates, duty_statements, sentence_around, states_a_right, variety
+Invented law text, but for ``READ`` and ``NOT_THE_KOMMUNES``: those are sentences from sections of current law, some cut short (Lovdata, NLOD 2.0).
+"""
+
+import pytest
+
+from ogl_ontology.duties import candidates, duty_statements, kommune_beside_duty_verb, sentence_around, states_a_right, variety
 
 
 def words(text):
@@ -32,11 +37,66 @@ def test_what_is_not_read():
     for text in (
         "Kommunen kan gi tilskudd.",                      # may, not must
         "Kommunens ansvar følger av loven.",              # no verb of duty beside the subject
-        "Kommunestyret skal vedta planen.",               # the council, not the word kommune
+        "Det skal utarbeides en plan.",                   # a passive that names nobody
         "Departementet skal varsle kommunen.",            # the kommune is not the subject
         "Skolen skal gi eleven opplæring.",               # a duty, and no kommune named
     ):
         assert duty_statements(text) == [], text
+
+
+KOMMUNELOVEN = "law:2018-06-22-83"
+# (section, law, sentence, words, form, levels)
+READ = [
+    ("pbl § 3-3", "law:2008-06-27-71", "Kommunestyret skal vedta kommunal planstrategi, kommuneplan og reguleringsplan.", "Kommunestyret skal", "body", ["kommune"]),
+    ("hol § 6-1", "law:2011-06-24-30", "Kommunestyret selv skal inngå samarbeidsavtale med det regionale helseforetaket i helseregionen.", "Kommunestyret selv skal", "body", ["kommune"]),
+    ("kommuneloven § 14-2", KOMMUNELOVEN, "Kommunestyret og fylkestinget skal selv vedta økonomiplanen og årsbudsjettet.", "Kommunestyret og fylkestinget skal", "body", ["fylkeskommune", "kommune"]),
+    ("kommuneloven § 14-5", KOMMUNELOVEN, "Hvis utviklingen tilsier vesentlige avvik, skal kommunedirektøren foreslå endringer i årsbudsjettet.", "skal kommunedirektøren", "body", ["kommune"]),
+    ("kommuneloven § 23-5", KOMMUNELOVEN, "Kontrollutvalget skal rapportere resultatene av sitt arbeid til kommunestyret eller fylkestinget.", "Kontrollutvalget skal", "body", ["kommune"]),
+    ("bvl § 3-1", "law:2021-06-18-97", "Barnevernstjenesten skal tilby og iverksette hjelpetiltak for barnet og foreldrene.", "Barnevernstjenesten skal", "body", ["kommune"]),
+    ("bvl § 8-1", "law:2021-06-18-97", "Etter at et vedtak om hjelpetiltak er iverksatt, skal barnevernstjenesten følge med på hvordan det går med barnet.", "skal barnevernstjenesten", "body", ["kommune"]),
+    ("barnelova § 13-2", "law:2025-06-20-40", "Barnevernstenesta skal ta avgjerd om kor barnet skal bu.", "Barnevernstenesta skal", "body", ["kommune"]),
+    ("pbl § 4-3", "law:2008-06-27-71", "Ved utarbeidelse av planer for utbygging skal planmyndigheten påse at risiko- og sårbarhetsanalyse gjennomføres for planområdet.", "skal planmyndigheten", "body", ["kommune"]),
+    ("nav-loven § 8", "law:2006-06-16-20", "Sosialtjenesten plikter å gi opplysninger og bistand og avgi uttalelser til etaten.", "Sosialtjenesten plikter", "body", ["kommune"]),
+    ("friluftsloven § 22", "law:1957-06-28-16", "Kommunen, fylkeskommunen og statsforvalteren skal arbeide for å fremme friluftsformål innen sitt område.",
+     "Kommunen, fylkeskommunen og statsforvalteren skal", "shared", ["fylkeskommune", "kommune"]),
+    ("gravplassloven § 9", "law:1996-06-07-32", "Dersom ingen sørger for gravferd, skal denne besørges av kommunen hvor avdøde hadde bopel ved dødsfallet.", "skal denne besørges av kommunen", "passive", ["kommune"]),
+    ("kommuneloven § 23-3", KOMMUNELOVEN, "Planen skal vedtas av kommunestyret og fylkestinget selv.", "skal vedtas av kommunestyret", "passive", ["kommune"]),
+    ("friluftsloven", "law:1957-06-28-16", "Kommunen sørger for at vedtak straks blir kunngjort i en eller flere aviser.", "Kommunen sørger", "present", ["kommune"]),
+    ("eigedomsskattelova § 8 A-3", "law:1975-06-06-29", "Kommunen dekkjer kostnadene ved taksering.", "Kommunen dekkjer", "present", ["kommune"]),
+    ("tobakksskadeloven § 35", "law:1973-03-09-14", "Kommunen fører tilsyn med at registrerte salgssteder overholder loven.", "Kommunen fører tilsyn", "present", ["kommune"]),
+]
+
+
+@pytest.mark.parametrize(("section", "law", "sentence", "words_", "form", "levels"), READ, ids=[r[0] + " " + r[4] for r in READ])
+def test_bodies_services_passives_and_the_present_tense_are_read(section, law, sentence, words_, form, levels):
+    assert [(s["words"], s["form"], s["levels"]) for s in duty_statements(sentence, law)] == [(words_, form, levels)]
+    assert not kommune_beside_duty_verb(sentence)  # version 1 did not see it
+
+
+NOT_THE_KOMMUNES = [
+    ("straffeprosessloven § 216h: a committee of the state", "law:1981-05-22-25", "Kontrollutvalget skal føre kontroll med politiets og påtalemyndighetens behandling av saker etter dette kapittel."),
+    ("Helsingforsavtalen art. 61: the presidency of the Nordic Council of Ministers", "law:1962-03-23-2", "Formannskapet har ansvaret for å samordne det nordiske regjeringssamarbeidet."),
+    ("kommuneloven § 9-16: the body is given something", KOMMUNELOVEN, "Kommunedirektøren skal gis anledning til å uttale seg før styret treffer vedtak."),
+    ("kommuneloven § 9-9: the body is told", KOMMUNELOVEN, "Før styret behandler saken, skal kommunedirektøren varsles."),
+    ("bvl § 3-7: the child is examined", "law:2021-06-18-97", "Nemnda kan vedta at barnet med bistand fra barnevernstjenesten skal undersøkes av lege."),
+    ("bvl § 2-7: a purpose, not a duty", "law:2021-06-18-97", "Det er nødvendig for at barnevernstjenesten skal kunne gjennomføre sine oppgaver."),
+    ("partiloven § 10: the support is paid", "law:2005-06-17-102", "Støtten til de folkevalgte gruppene i fylkestinget og kommunestyret skal ytes forholdsmessig."),
+    ("barnehageloven § 55: the kommune gets a say", "law:2005-06-17-64", "Kommunen og foreldrerådet skal få mulighet til å uttale seg."),
+    ("akvakulturloven § 6: the ministry may decide which", "law:2005-06-17-79", "Departementet kan gi bestemmelser om hvilke søknader som skal behandles av fylkeskommunene."),
+    ("motorferdselloven § 41: a condition", "law:2026-06-19-53", "Når kommunen gir tillatelse til kjøring, skal den kartfeste traseen."),
+    ("yrkestransportlova § 13: who decides", "law:2002-06-21-45", "Kommunen gjev likevel løyve innanfor kommunegrensa."),
+    ("pbl § 11-9: a power", "law:2008-06-27-71", "Kommunen kan uavhengig av arealformål vedta bestemmelser til kommuneplanens arealdel."),
+    ("pbl § 12-14: a power", "law:2008-06-27-71", "Kommunestyret kan delegere myndigheten til å treffe vedtak om endringer i reguleringsplan."),
+]
+
+
+@pytest.mark.parametrize(("why", "law", "sentence"), NOT_THE_KOMMUNES, ids=[r[0].split(":")[0] for r in NOT_THE_KOMMUNES])
+def test_what_looks_like_a_duty_on_the_kommune_and_is_not(why, law, sentence):
+    assert duty_statements(sentence, law) == [], why
+
+
+def test_a_place_in_the_text_is_one_statement_in_its_first_form():
+    assert [(s["words"], s["form"]) for s in duty_statements("Kommunen og fylkeskommunen skal samarbeide.")] == [("Kommunen og fylkeskommunen skal", "kommune")]
 
 
 def test_sentence_is_the_one_the_words_stand_in():
