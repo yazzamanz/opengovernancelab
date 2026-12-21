@@ -248,11 +248,10 @@ def nets(pairs: list[tuple[Document, Place]], documents: list[Document], whole: 
         yield from zip(pairs, pool.imap(_cast_shared, range(len(pairs))))
 
 
-def draw(documents: list[Document], links: list[dict]) -> tuple[dict, list[dict]]:
+def draw(documents: list[Document], links: list[dict]) -> dict:
     whole = {d.id: everything(d) for d in documents}
     pairs, laws, passed = frame(documents), set(), Counter()
     groups: dict[str, list[dict]] = {g: [] for g in GROUPS}
-    sheets = []
     for (law, place), net in nets(pairs, documents, whole):
         if all(len(groups[g]) == GROUPS[g][2] for g in GROUPS):
             break
@@ -265,12 +264,20 @@ def draw(documents: list[Document], links: list[dict]) -> tuple[dict, list[dict]
         laws.add(law.id)
         section = f"section:{law.id.split(':')[1]}:{place.anchor}"
         groups[group].append({"section": section, "law": law.id, "number": place.number, "places": len(net)})
-        sheets.append({"section": section, "law": law.short or law.title, "number": place.number,
-                       "text": " ".join(b[0] for b in place.blocks)[:400], "places": net})
     drawn = sorted(links, key=lambda r: order(r["id"]))[:LINKS]
     sample = {"sections": groups, "sections_in_the_frame": len(pairs), "passed_over": dict(sorted(passed.items())),
               "links": [r["id"] for r in drawn], "links_in_the_frame": len(links)}
-    return sample, sheets
+    return sample
+
+
+def section_sheet(documents: list[Document], sample: dict) -> list[dict]:
+    """The places to read for each drawn section."""
+    whole = {d.id: everything(d) for d in documents}
+    laws = {d.id: d for d in documents}
+    chosen = [s for group in sample["sections"].values() for s in group]
+    pairs = [(laws[s["law"]], next(p for p in laws[s["law"]].places if p.anchor == s["section"].split(":", 2)[2])) for s in chosen]
+    return [{"section": s["section"], "law": law.short or law.title, "number": place.number, "text": " ".join(b[0] for b in place.blocks)[:400],
+             "places": net} for s, ((law, place), net) in zip(chosen, nets(pairs, documents, whole))]
 
 
 def link_sheet(links: list[dict], chosen: list[str]) -> list[dict]:
@@ -289,8 +296,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--out", type=Path)
     args = parser.parse_args(argv)
     links = json.loads(args.form_links.read_text("utf-8"))
-    sample, sheets = draw(read_packs(args.laws, args.regulations), links)
+    documents = read_packs(args.laws, args.regulations)
     if args.command == "draw":
+        sample = draw(documents, links)
         sample["sha256"] = {name: hashlib.sha256(path.read_bytes()).hexdigest() for name, path in
                             (("laws_pack", args.laws), ("regulations_pack", args.regulations), ("form_links", args.form_links))}
         (HERE / "sample.json").write_text(json.dumps(sample, ensure_ascii=False, indent=1) + "\n", "utf-8")
@@ -298,8 +306,9 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if args.out is None:
         parser.error("sheet needs --out")
+    sample = json.loads((HERE / "sample.json").read_text("utf-8"))
     args.out.mkdir(parents=True, exist_ok=True)
-    (args.out / "sections.json").write_text(json.dumps(sheets, ensure_ascii=False, indent=1), "utf-8")
+    (args.out / "sections.json").write_text(json.dumps(section_sheet(documents, sample), ensure_ascii=False, indent=1), "utf-8")
     (args.out / "links.json").write_text(json.dumps(link_sheet(links, sample["links"]), ensure_ascii=False, indent=1), "utf-8")
     return 0
 
