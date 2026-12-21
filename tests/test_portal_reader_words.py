@@ -9,7 +9,9 @@ on the same cases, so the two cannot drift apart.
 
 from __future__ import annotations
 
+import importlib.util
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -51,6 +53,25 @@ CASES = [
     ("art-5", "Formål", "Art. 5 Formål"),
     ("7", "Kapitteloverskrift", "§ 7 Kapitteloverskrift"),
     ("4", "Kapittel 3. Feil kapittel", "§ 4 Kapittel 3. Feil kapittel"),
+    # issue #241: one row of each shape of name in the build of 21 Dec 2026 that is not a section number, with its own title.
+    # "§" stands only before a section number. An article in a named part ends in "-a" and its number; a rule of a
+    # convention is "regel"; any other name is made from the title, and the title alone is shown.
+    ("8A-1", "Verkeområdet", "§ 8A-1 Verkeområdet"), ("13a-1", "Opplysningsplikt", "§ 13a-1 Opplysningsplikt"),
+    ("2-1-1", "Lønnsinntekt", "§ 2-1-1 Lønnsinntekt"), ("7-30b-1", "Definisjon av nærstående parter", "§ 7-30b-1 Definisjon av nærstående parter"),
+    ("11A-1a", None, "§ 11A-1a"), ("21A", "§ 21A", "§ 21A"), ("25-11A", None, "§ 25-11A"),
+    ("oas-a1", "§ oas-a1", "Art. 1"), ("pl1-a1", "Definisjoner", "Art. 1 Definisjoner"),
+    ("oad-p1-a1", "Alminnelige bestemmelser", "Art. 1 Alminnelige bestemmelser"), ("v22b-a1", "Mål", "Art. 1 Mål"),
+    ("ctt-aI", "Defined terms", "Art. I Defined terms"), ("ctt-a45bis", None, "Art. 45bis"), ("lk-p1-aIII", "§ lk-p1-aIII", "Art. III"),
+    ("b1-k21-a15", "§ b1-k21-a15", "Art. 15"), ("oda-a25a", "§ oda-a25a", "Art. 25a"), ("sjøl1-a4a", "Lovpliktig forsikring", "Art. 4a Lovpliktig forsikring"),
+    ("regel1", "Regel 1. Anvendelse", "Regel 1. Anvendelse"), ("regel53a", "Regel 53a.", "Regel 53a."), ("regelA", "Regel A", "Regel A"),
+    ("Lover", "Lover", "Lover"), ("Fond", "Fond", "Fond"), ("Kjøleutstyr", "Kjøleutstyr", "Kjøleutstyr"), ("Beholderen.", "Beholderen.", "Beholderen."),
+    ("Barn-og-barndom", "Barn og barndom", "Barn og barndom"), ("A1-lytte", "A1 lytte", "A1 lytte"), ("Rule-A", "Rule A", "Rule A"),
+    ("Helse--og-omsorgsdepartementet", "Helse- og omsorgsdepartementet", "Helse- og omsorgsdepartementet"),
+    ("Innsigelser,-klager-og-dispensas", "Innsigelser, klager og dispensasjon.", "Innsigelser, klager og dispensasjon."),
+    ("Annex-1.-Definisjoner-og-standar", "Annex 1. Definisjoner og standardkrav", "Annex 1. Definisjoner og standardkrav"),
+    ("Punkt-5-a.", "Punkt 5 a.", "Punkt 5 a."), ("(b)-Tanker-for-flytende-næringsm", "(b) Tanker for flytende næringsmiddel.", "(b) Tanker for flytende næringsmiddel."),
+    ("Kategori-1:-Kommuner-i-regioner-", "Kategori 1: Kommuner i regioner med større byer", "Kategori 1: Kommuner i regioner med større byer"),
+    ("Nivåbeskrivelse-A1", None, "Del av dokumentet"), ("Fond", "§ Fond", "Del av dokumentet"),
 ]
 
 
@@ -68,6 +89,10 @@ HEADS = [
     ("Delegering-til-Longyearbyen-loka", "Del av dokumentet"), ("Delegering", "Del av dokumentet"),
     ("Vedlegg-til-punkt-11.-Instruks-f", "Del av dokumentet"),
     ("7", "§ 7"), ("14–91", "§ 14–91"), ("art-5", "Art. 5"),
+    # issue #241
+    ("8A-1", "§ 8A-1"), ("2-1-1", "§ 2-1-1"), ("120a", "§ 120a"), ("oas-a1", "Art. 1"), ("lk-p1-aIII", "Art. III"), ("ctt-a45bis", "Art. 45bis"),
+    ("regel1", "Regel 1"), ("regel53a", "Regel 53a"), ("regelA", "Regel"), ("Lover", "Del av dokumentet"), ("Rule-A", "Del av dokumentet"),
+    ("A1-lytte", "Del av dokumentet"), ("Beholderen.", "Del av dokumentet"), ("", "Del av dokumentet"),
 ]
 
 
@@ -99,9 +124,48 @@ def test_a_sections_own_page_names_a_part_by_its_title():
     # the trail and "Hva henger sammen med …" on the section's page and in the lab have the title, and use it
     explorer = (SRC / "explorer.js").read_text("utf-8")
     lab = (SRC / "lab.js").read_text("utf-8")
-    assert "const sectionNameWithTitle = (number, title) => sectionPart(number) ? short(sectionLabel(number, title), 40) : sectionName(number);" in explorer
+    assert "const sectionNameWithTitle = (number, title) => sectionPart(number) || sectionHead(number) === NO_PART_NAMED ? short(sectionLabel(number, title), 40) : sectionName(number);" in explorer
     assert "const name = sectionNameWithTitle(s.number, s.title)" in explorer and "name = sectionNameWithTitle(s.number, s.title)" in lab
     assert "name = sectionName(s.number)" not in explorer + lab
+
+
+SECTION_NUMBER = re.compile(r"\d+[A-Za-z]*(?:[-–]\d+[A-Za-z]*)*")
+
+
+def test_the_paragraph_sign_stands_only_before_a_section_number():
+    for number, title, _ in CASES:
+        for shown in (section_label(number, title), section_head(number)):
+            assert not shown.startswith("§ ") or SECTION_NUMBER.fullmatch(number), (number, shown)
+
+
+def _pack(name: str, default: str) -> Path:
+    return Path(os.environ.get(name) or default)
+
+
+def test_no_section_in_lovdatas_two_packs_has_the_paragraph_sign_before_a_name_that_is_not_a_section_number(tmp_path):
+    """Issue #241: over every section the law graph makes of the two packs, in the API's rule and in the page's."""
+    laws = _pack("NLOD_PACK", "/tmp/nlod/gjeldende-lover.tar.bz2")
+    regulations = _pack("NLOD_FORSKRIFT_PACK", "/tmp/nlod/gjeldende-sentrale-forskrifter.tar.bz2")
+    if not (laws.is_file() and regulations.is_file()):
+        pytest.skip("NLOD packs not available")
+    spec = importlib.util.spec_from_file_location("build_corpus_graph", ROOT / "core" / "agents" / "law_graph_agent" / "benchmarks" / "build_corpus_graph.py")
+    build = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(build)
+    graph = build.build_corpus_graph(laws, regulations, workers=os.cpu_count() or 1)
+    sections = [(str(n.get("number") or ""), n.get("title") or "") for n in graph["nodes"] if n["type"] == "section"]
+    assert len(sections) > 50_000
+    shown = [(section_label(n, t), section_head(n)) for n, t in sections]
+    wrong = [(n, label, head) for (n, _), (label, head) in zip(sections, shown)
+             if (label.startswith("§ ") or head.startswith("§ ")) and not SECTION_NUMBER.fullmatch(n)]
+    assert wrong == [], wrong[:20]
+    if shutil.which("node"):
+        (tmp_path / "sections.json").write_text(json.dumps(sections, ensure_ascii=False), "utf-8")
+        script = tmp_path / "all.js"
+        script.write_text(_rule_from_core_js() + "\nconst s = JSON.parse(require('fs').readFileSync(process.argv[2], 'utf8'));\n"
+                          "process.stdout.write(JSON.stringify(s.map(([n, t]) => [sectionLabel(n, t), sectionHead(n)])));\n", "utf-8")
+        page = json.loads(subprocess.run(["node", str(script), str(tmp_path / "sections.json")], capture_output=True, text=True, check=True).stdout)
+        differ = [(sections[i], shown[i], tuple(page[i])) for i in range(len(sections)) if tuple(page[i]) != shown[i]]
+        assert differ == [], differ[:20]
 
 
 def test_no_part_of_the_page_puts_a_paragraph_sign_before_a_number_by_itself():
