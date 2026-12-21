@@ -43,7 +43,8 @@ RUNDSKRIV_COMMENT = Table(
         Column("id", nullable=False, description="issuer, rundskriv, document and section anchor"),
         Column("issuer", nullable=False, description="the directorate that wrote the comment"),
         Column("rundskriv", nullable=False, description="the rundskriv's short name in the directorate's address"),
-        Column("rundskriv_title", description="the rundskriv's own title, the first heading of the directorate's page; empty when the page gave none, and the portal then shows the short name"),
+        Column("rundskriv_title", description="the rundskriv's own title, as the breadcrumb of the directorate's page names it; empty when the page gave none, and the portal then shows the short name"),
+        Column("chapter_heading", description="the first heading of the directorate's page: the chapter the comment stands in; empty when the page gave none"),
         Column("document_id", nullable=False, description="the law or regulation the section is in"),
         Column("section_id", nullable=False, description="the section the comment is to, from the Lovdata link the directorate gives"),
         Column("heading", nullable=False, description="the section's heading as the directorate's page shows it"),
@@ -81,7 +82,8 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
             continue
         rows.append({
             "id": record["id"], "issuer": ISSUER, "rundskriv": record["rundskriv"],
-            "rundskriv_title": " ".join((record.get("rundskriv_title") or "").split()) or None, "document_id": record["document_id"],
+            "rundskriv_title": " ".join((record.get("rundskriv_title") or "").split()) or None,
+            "chapter_heading": " ".join((record.get("chapter_heading") or "").split()) or None, "document_id": record["document_id"],
             "section_id": record["section_id"], "heading": record["heading"], "comment": record["comment"],
             "comment_characters": len(record["comment"]), "last_changed": record.get("last_changed"),
             "page_url": record["page_url"], "section_url": record["section_url"],

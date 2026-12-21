@@ -138,6 +138,7 @@ def test_the_section_shows_the_directorates_words_whole_with_source_date_and_lic
     assert "Kilde: Helsedirektoratet. Lisens: " + LICENCE_NB in words
     assert "Siste faglige endring 28.5.2025" in words and "Prøveloven med kommentarer" in words
     assert "proveloven-med-kommentarer" not in words                                       # the title, not the address slug (issue #247)
+    assert "Fra rundskrivet Prøveloven med kommentarer, 1. Formål · " in words            # and the chapter apart from it (issue #261)
     assert [d for d in find(shown, "div") if d["attrs"].get("class") == "text"] == [{"tag": "div", "attrs": {"class": "text"}, "children": [COMMENT]}]
     hrefs = [a["attrs"]["href"] for a in find(shown, "a")]
     row = body["data"][0]
