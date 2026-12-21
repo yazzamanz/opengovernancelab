@@ -1057,6 +1057,22 @@ def section_comments(request: Request) -> Answer:
     return Answer(rows, ("rundskriv_comment",), statements=ASSERTED, caveats=(COMMENTS_ARE,))
 
 
+# The sections of one document that have a comment, in the order of the document: where each comment is, not its words.
+DOCUMENT_COMMENT_ROW = ('SELECT c.id, c.issuer, c.rundskriv, c.section_id, s.number AS section_number, s.title AS section_title, c.heading, '
+                        'c.comment_characters, c.last_changed, c.page_url, c.section_url FROM "rundskriv_comment" AS c JOIN "section" AS s ON s.id = c.section_id '
+                        'WHERE c.document_id = ? ORDER BY s.ordinal, c.issuer, c.rundskriv')
+
+
+def document_comments(request: Request) -> Answer:
+    """The sections of a document with a directorate's comment, in the order of the document; the comments' words are on each section."""
+    if not request.rows("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'rundskriv_comment'"):
+        raise ApiError(404, "this build has no comments from rundskriv")
+    request.one("document", request.path_args["id"])
+    rows = request.rows(DOCUMENT_COMMENT_ROW, (request.path_args["id"],))
+    return Answer(rows, ("rundskriv_comment",), statements=ASSERTED, caveats=(COMMENTS_ARE,),
+                  page={"comments": len(rows), "sections": len({r["section_id"] for r in rows})})
+
+
 def _has_duties(request: Request) -> None:
     if not request.rows("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'duty_candidate'"):
         raise ApiError(404, "this build has no duty candidates")
@@ -1341,6 +1357,8 @@ ROUTES: tuple[Route, ...] = (
     Route("/v1/documents/{id}/duties", "The duty candidates of one law, in the order of the law", document_duties, PAGING, ("duty_candidate",)),
     Route("/v1/sections/{id}/comments", "A directorate's own comments to a section, from its rundskriv 'med kommentarer' (issue #191)",
           section_comments, (), ("rundskriv_comment",)),
+    Route("/v1/documents/{id}/comments", "The sections of a document with a directorate's own comment, in the order of the document (issue #243)",
+          document_comments, (), ("rundskriv_comment",)),
     Route("/v1/sections/{id}/duties", "Whether a section is a duty candidate: one row or none", section_duties, (), ("duty_candidate",)),
     Route("/v1/screening", "Documents by a count of what hangs on them, for a person to screen (value case 11)", screening,
           (Param("by", "the count to order by: " + ", ".join(SCREENING_BY) + "; regulations_under when not given"), Param("kind", "law or forskrift"), *PAGING),

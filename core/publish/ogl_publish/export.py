@@ -6,7 +6,8 @@ API answers from is also written as a folder of JSON files, shaped by what the p
     data/build.json            the build, its sources and licences, and the caveats every view shows
     data/documents.json        every law and regulation: id, kind, titles, counts
     data/doc/<id>.json         one document whole: its sections with text, the headings, what refers to it,
-                               what it refers to, the EU acts it links, and where it and the acts it names came from
+                               what it refers to, the EU acts it links, where it and the acts it names came from,
+                               and a directorate's own comments to its sections, in the directorate's words
     data/eu_acts.json          every EU act linked, with the documents that link it
     data/changed_sections.json  the sections of laws whose note names the act that changed the law last, with what rests on each
     data/service_area_forecasts.json  SSB's projection of each line's age group per kommune, with the cost carried forward
@@ -183,6 +184,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
     origins = {r["act_id"]: api._origin(dict(r)) for r in db.execute(api.origin_select(db))} if has_origin else {}
     has_cases = api._has_table(db, "storting_case")
     origin_tables = ("act_origin",) + (("storting_case_decision",) if has_cases else ())
+    has_comments = api._has_table(db, "rundskriv_comment")
     # --- one file per document -------------------------------------------------------------------------------
     largest = ("", 0)
     for document in documents:
@@ -217,6 +219,12 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
                                                   'WHERE i.document_id = ? ORDER BY s.ordinal', (key,))] if has_screening else None
         last_change = [dict(r) for r in _rows(db, 'SELECT document_id, ordinal, act_id, act_href, from_date, in_force, sections_naming_the_act '
                                                   'FROM "document_change" WHERE document_id = ? ORDER BY ordinal', (key,))]
+        # A directorate's comments to the sections, whole and in its own words, in the order of the document (issue #243).
+        comments: dict[str, list[dict[str, Any]]] = defaultdict(list)
+        if has_comments:
+            for row in db.execute('SELECT c.* FROM "rundskriv_comment" AS c JOIN "section" AS s ON s.id = c.section_id WHERE c.document_id = ? '
+                                  'ORDER BY s.ordinal, c.issuer, c.rundskriv', (key,)):
+                comments[row["section_id"]].append(dict(row))
         named_here = {key, *(r["act_id"] for r in last_change), *(r["act_id"] for of_section in history.values() for r in of_section["rows"])}
         size = writer.write(f"data/doc/{file_name(key)}.json", {
             "build": manifest["build_id"],  # every document file names its build, so one kept by a cache from an older build is seen
@@ -231,6 +239,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
             "section_changes": history,       # section id -> {notes: the notes' words, rows: the acts named, newest first, each with the place of its note}
             **({"section_indicators": indicators} if has_screening else {}),  # the sections with a count, in the order of the source
             "last_change": last_change,
+            **({"section_comments": comments} if has_comments else {}),  # section id -> the directorates' comments to it; only sections that have one
             **({"origins": {act: origins[act] for act in sorted(a for a in named_here if a in origins)}} if has_origin else {}),  # act id -> where it came from
         })
         if size > largest[1]:
@@ -337,6 +346,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "form": [api.FORMS_ARE, api.FORMS_NOT_IN_PACK, api.FORMS_LICENCE],
         "forms_outside": [api.FORMS_NOT_IN_PACK, api.FORMS_ARE, api.FORMS_LICENCE],
         "explore": [api.EXPLORE_IS, api.SERVICE_TYPES_ARE, api.CURRENT_LAW_ONLY],
+        "section_comments": ([api.COMMENTS_ARE] if has_comments else []),
     }
     writer.write("data/build.json", {
         "build": {"id": manifest["build_id"], "law_data_as_of": (manifest["notes"].get("law_graph") or {}).get("pack_dates")},
@@ -355,7 +365,8 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
                        "duties": provenance("duty_candidate", "document"), "document_duties": provenance("duty_candidate", "section"),
                        "screening": provenance("document_indicator", "document"), "document_screening": provenance("section_indicator", "section"), "forms_list": provenance("form"),
                        "forms": provenance("form_link", "form"), "form": provenance("form", "form_link"), "forms_outside": provenance("form_link", "form"),
-                       "explore": provenance(*api.EXPLORE_TABLES)},
+                       "explore": provenance(*api.EXPLORE_TABLES),
+                       **({"section_comments": provenance("rundskriv_comment")} if has_comments else {})},
         "has_forms": has_forms,
         "feeds": (["feed/changes.xml"] + (["feed/changes-with-forms.xml"] if has_forms else [])) if site_url else [],
         "has_screening": has_screening,
@@ -366,6 +377,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "has_services": has_services,
         "has_kostra_functions": has_kostra,
         "has_changed_sections": has_changed,
+        "has_rundskriv_comments": has_comments,
         "origin_known_from": api.ORIGIN_FIRST_YEAR if has_origin else None,
         "caveats": caveats,
         "caveats_nb": {kind: [api.NORWEGIAN.get(c) or local.get(c) or c for c in lines] for kind, lines in caveats.items()},
@@ -373,7 +385,8 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
                        "document_changes": api.ASSERTED, "document_origin": api.ASSERTED, "law_decisions": api.ASSERTED, "law_decision": api.ASSERTED, "service_areas": api.CURATED, "service_area": api.CURATED, "service_types": api.CURATED_TYPES, "service_type": api.CURATED_TYPES,
                        "catalogue_services": api.ASSERTED, "kostra_functions": api.KOSTRA_STATEMENTS, "changed_sections": api.CHANGED_STATEMENTS, "document_changed_sections": api.CHANGED_STATEMENTS,
                        "service_area_kommuner": api.COUNTED_FROM_SSB, "service_area_kommune": api.FORECAST_STATEMENTS, "screening": api.COUNTED, "document_screening": api.COUNTED, "duties": api.SUGGESTED, "document_duties": api.SUGGESTED, "forms": api.FORMS_STATEMENTS, "forms_list": api.FORMS_STATEMENTS, "form": api.FORMS_STATEMENTS,
-                       "forms_outside": api.FORMS_STATEMENTS, "explore": api.EXPLORE_STATEMENTS},
+                       "forms_outside": api.FORMS_STATEMENTS, "explore": api.EXPLORE_STATEMENTS,
+                       "section_comments": api.ASSERTED},
         "notes": manifest["notes"],
         "tables": [{k: t[k] for k in ("table", "rows", "sha256")} for t in manifest["tables"]],
     })
