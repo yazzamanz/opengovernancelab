@@ -27,7 +27,7 @@ The same procedure by hand:
 
 ## Without a GitHub account
 
-Reports, suggestions and expert views of the drafts need no account: use the form on the portal. For code, either create an account (free, a few minutes; AGENTS.md section 6 says how an agent helps with the login), or let your agent make a patch and paste it into the form under "Bidra" on the portal. The builder session reads it and opens the pull request for you.
+Reports, suggestions and expert views of the drafts need no account: use the form on the portal. Code comes in as a pull request and needs an account, which is free and takes a few minutes; AGENTS.md section 6 says how an agent helps with the login. The project does not take code from senders without an account.
 
 ## What happens to a pull request
 

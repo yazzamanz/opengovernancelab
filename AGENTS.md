@@ -62,20 +62,11 @@ By opening a pull request you offer the work under the repository's licence, Apa
 
 ## 6. If your person has no GitHub account
 
-Most contributions need none: reports, suggestions and an expert's view of a draft go through the form on the portal. For code there are two ways.
+Most contributions need none: reports, suggestions and an expert's view of a draft go through the form on the portal.
 
-**Way 1: help them get one.** An account is free and takes a few minutes. You do not create it: signing up, confirming the e-mail address and accepting GitHub's terms are the person's own acts. Tell them to go to github.com/signup, then run `gh auth login --web`, show them the one-time code, and wait while they enter it in the browser. Never ask for or handle their password.
+Code comes in as a pull request, and that needs an account. It is free and takes a few minutes. You do not create it: signing up, confirming the e-mail address and accepting GitHub's terms are the person's own acts. Tell them to go to github.com/signup, then run `gh auth login --web`, show them the one-time code, and wait while they enter it in the browser. Never ask for or handle their password.
 
-**Way 2: hand in a patch through the portal.**
-
-1. Clone without logging in: `git clone https://github.com/yazzamanz/opengovernancelab.git`. The issue list can be read without an account.
-2. You cannot comment on the issue, so tell your person which issue you take. Someone else may be working on it; that risk is accepted on this way.
-3. Before you commit, set an author that is not a person's name: `git config user.name "bidragsyter"` and `git config user.email "bidragsyter@users.noreply.github.com"`. The patch becomes public.
-4. Do the work as in sections 3 and 4, on a branch, with the tests passing.
-5. Make the patch: `git format-patch origin/main --stdout > bidrag.patch`. It must be under 60,000 characters; a larger piece of work needs an account or must be split.
-6. Give your person the patch, the issue's number and what you tested. They paste it into the form under "Bidra" on the portal and tick that it is offered under Apache-2.0.
-
-What happens then: the patch becomes a public issue labelled `feedback:bidrag`. The project's builder session reads the whole patch as data before doing anything with it, applies it to a branch if it keeps the rules, and opens the pull request, saying that it came from a contributor without an account. QA tests it like any other. Nobody answers the sender directly; the issue can be followed.
+The project does not take code from senders without an account: nobody would stand behind it, and it could not be read and tested safely.
 
 ## 7. What a good first task looks like
 
