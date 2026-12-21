@@ -26,7 +26,7 @@ from typing import Any
 from urllib.parse import quote
 from xml.sax.saxutils import escape, quoteattr
 
-from .api import section_label
+from .api import section_head
 
 ENTRIES = 200
 # A tag URI (RFC 4151) for entry ids: this project's repository on GitHub and the day the feed was first made.
@@ -113,9 +113,9 @@ def atom(db: sqlite3.Connection, site_url: str, *, only_with_forms: bool = False
                      if row["referred_by_others"] else "Ingen andre dokumenter viser til det i datagrunnlaget.")
         if with_sections and row["kind"] == "law":
             changed = _changed(db, row["document_id"], row["act_ids"])
-            words.append(f"Lovdatas noter nevner endringen under {len(changed)} {'paragraf' if len(changed) == 1 else 'paragrafer'}: {_named([section_label(c['number'], None) for c in changed])}."
+            words.append(f"Lovdatas noter nevner endringen under {len(changed)} {'paragraf' if len(changed) == 1 else 'paragrafer'}: {_named([section_head(c['number']) for c in changed])}."
                          if changed else "Ingen note under en paragraf nevner endringen; en paragraf som er opphevet helt, kan være borte fra filene.")
-            on = [section_label(c["number"], None) for c in changed if c["forms"]]
+            on = [section_head(c["number"]) for c in changed if c["forms"]]
             if on:
                 words.append(f"Skjemaer i Oppgaveregisteret oppgir {_named(on)} som lovhjemmel.")
         if with_forms:

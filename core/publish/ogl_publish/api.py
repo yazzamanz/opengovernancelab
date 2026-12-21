@@ -763,12 +763,33 @@ def section_part(number: str | None) -> tuple[str, str] | None:
     return (PART_WORDS[match.group(1).lower()], match.group(2)) if match else None
 
 
+# Without its title, a part's name says its number only when it is a figure or a roman numeral of two letters or more
+# ("kap3", "kapII"). One letter may be a chapter letter ("kapA") or the first letter of the title ("kapR" for "Råd og
+# utvalg"), and the name alone cannot tell which: the word alone is given. A slug made from a title ("Delegering",
+# "Vedlegg-til-punkt-11") names no part at all (QA on PR 237).
+PART_NUMBER_RE = re.compile(r"\d+[a-z]?|[IVXLCDM]{2,}")
+PART_LETTER_RE = re.compile(r"[A-Z]?")
+NO_PART_NAMED = "Del av dokumentet"
+
+
+def section_head(number: str | None) -> str:
+    """A section's head without its title: "§ 3", "Art. 5", or what the part's name alone can say of it."""
+    number = str(number or "")
+    part = section_part(number)
+    if part:
+        word, own = part
+        if PART_NUMBER_RE.fullmatch(own):
+            return f"{word} {own}"
+        return word if PART_LETTER_RE.fullmatch(own) else NO_PART_NAMED
+    return "Art. " + number[4:] if number.startswith("art-") else "§ " + number
+
+
 def section_label(number: str | None, title: str | None) -> str:
     number, title = str(number or ""), (title or "").strip()
     part = section_part(number)
     if part:
         word, own = part
-        head = f"{word} {own}" if own else word
+        head = section_head(number)
         if not title or title == own or title.lower() == head.lower():
             return head
         if title.lower().startswith(word.lower()):  # "Vedlegg 3 Skjema …"

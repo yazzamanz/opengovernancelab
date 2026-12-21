@@ -17,7 +17,7 @@ from pathlib import Path
 
 import pytest
 
-from ogl_publish.api import section_label
+from ogl_publish.api import section_head, section_label
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "site" / "portal" / "src"
@@ -60,6 +60,22 @@ def test_the_api_names_a_chapter_or_appendix_by_its_own_label(number, title, exp
     assert not re.search(r"§\s*(kap|vedlegg|del)", section_label(number, title), re.I)
 
 
+# (number, the head without a title). The head names a chapter's number only when the name holds a figure or a roman
+# numeral of two letters or more; a letter gets the word alone, and a slug made from a title names no part (QA on PR 237).
+HEADS = [
+    ("kapII", "Kapittel II"), ("kapIV", "Kapittel IV"), ("kap3", "Kapittel 3"), ("kap12a", "Kapittel 12a"), ("vedlegg3", "Vedlegg 3"),
+    ("delIII", "Del III"), ("kapR", "Kapittel"), ("kapN", "Kapittel"), ("kapB", "Kapittel"), ("kapI", "Kapittel"), ("vedlegg", "Vedlegg"),
+    ("Delegering-til-Longyearbyen-loka", "Del av dokumentet"), ("Delegering", "Del av dokumentet"),
+    ("Vedlegg-til-punkt-11.-Instruks-f", "Del av dokumentet"),
+    ("7", "§ 7"), ("14–91", "§ 14–91"), ("art-5", "Art. 5"),
+]
+
+
+@pytest.mark.parametrize("number, expected", HEADS)
+def test_the_head_alone_names_no_chapter_the_name_does_not_hold(number, expected):
+    assert section_head(number) == expected
+
+
 def _rule_from_core_js() -> str:
     start = CORE.index("const PART_WORDS")
     end = CORE.index("\n}\n", CORE.index("function sectionLabel")) + 3
@@ -70,12 +86,22 @@ def _rule_from_core_js() -> str:
 def test_the_page_uses_the_same_rule_as_the_api(tmp_path):
     script = tmp_path / "labels.js"
     script.write_text(_rule_from_core_js() + "\nconst cases = " + json.dumps(CASES, ensure_ascii=False) + ";\n"
-                      "process.stdout.write(JSON.stringify(cases.map(([n, t]) => [sectionLabel(n, t), sectionHead(n)])));\n", "utf-8")
+                      "const heads = " + json.dumps(HEADS, ensure_ascii=False) + ";\n"
+                      "process.stdout.write(JSON.stringify([cases.map(([n, t]) => sectionLabel(n, t)), heads.map(([n]) => sectionHead(n))]));\n", "utf-8")
     got = json.loads(subprocess.run(["node", str(script)], capture_output=True, text=True, check=True).stdout)
-    assert [label for label, _ in got] == [expected for _, _, expected in CASES]
+    labels, heads = got
+    assert labels == [expected for _, _, expected in CASES]
     # the head alone, as the explorer's boxes and the links of a reference show it
-    heads = {n: head for (n, _, _), (_, head) in zip(CASES, got)}
-    assert heads["kapIV"] == "Kapittel IV" and heads["vedlegg3"] == "Vedlegg 3" and heads["7"] == "§ 7" and heads["art-5"] == "Art. 5"
+    assert heads == [expected for _, expected in HEADS]
+
+
+def test_a_sections_own_page_names_a_part_by_its_title():
+    # the trail and "Hva henger sammen med …" on the section's page and in the lab have the title, and use it
+    explorer = (SRC / "explorer.js").read_text("utf-8")
+    lab = (SRC / "lab.js").read_text("utf-8")
+    assert "const sectionNameWithTitle = (number, title) => sectionPart(number) ? short(sectionLabel(number, title), 40) : sectionName(number);" in explorer
+    assert "const name = sectionNameWithTitle(s.number, s.title)" in explorer and "name = sectionNameWithTitle(s.number, s.title)" in lab
+    assert "name = sectionName(s.number)" not in explorer + lab
 
 
 def test_no_part_of_the_page_puts_a_paragraph_sign_before_a_number_by_itself():

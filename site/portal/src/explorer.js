@@ -14,6 +14,9 @@ function trailBar() {
     el("ol", {}, trail.map((t, i) => el("li", {}, i === trail.length - 1 ? el("span", { "aria-current": "page" }, t.label) : el("a", { href: t.hash }, t.label)))));
 }
 const sectionName = number => sectionHead(number, "art. ");
+// The name of a section on a page that holds its title: a part is named by its label, cut short, so no chapter its
+// title does not carry is made up (QA on PR 237).
+const sectionNameWithTitle = (number, title) => sectionPart(number) ? short(sectionLabel(number, title), 40) : sectionName(number);
 const short = (text, n) => { const t = String(text || ""); return t.length > n ? t.slice(0, n - 1).trimEnd() + "…" : t; };
 const KINDS_OF_LINK = {
   hjemmel: { label: "Gitt med hjemmel her", line: "solid", cls: "g-hjemmel" },
@@ -78,7 +81,7 @@ async function section(id) {
   const types = await api("/sections/" + enc(id) + "/service-types").catch(() => null);   // null when the build has no service types; an empty list for most sections
   const areas = await api("/sections/" + enc(id) + "/service-areas").catch(() => null);   // null when the build has no service areas; an empty list for nearly every section
   const s = body.data, d = s.document;
-  const name = sectionName(s.number), law = docName(d.title, d.short_title);
+  const name = sectionNameWithTitle(s.number, s.title), law = docName(d.title, d.short_title);
   const title = sectionLabel(s.number, s.title, "Artikkel ");
   visit(name + " " + short(law, 26));
   const fromNode = r => ({ label: r.from_section_id ? sectionName(r.from_section_number) : docName(r.from_document_title, r.from_document_short_title),

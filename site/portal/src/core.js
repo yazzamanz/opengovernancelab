@@ -29,10 +29,15 @@ const PART_WORDS = { kapittel: "Kapittel", kap: "Kapittel", vedlegg: "Vedlegg", 
 // The prefix also matches a slug made from a title ("Delegering", "Vedlegg-til-punkt-11"); such a title starts with the same
 // word and is then shown alone, so no head is made from the slug.
 const sectionPart = number => { const m = /^(kapittel|kap|vedlegg|del)[-_]?(.*)$/i.exec(String(number || "")); return m ? [PART_WORDS[m[1].toLowerCase()], m[2]] : null; };
-// A section's head alone: "§ 3", "art. 5" (or as the caller writes an article), or a part's own label.
+// Without its title, a part's name says its number only when it is a figure or a roman numeral of two letters or more
+// ("kap3", "kapII"). One letter may be a chapter letter ("kapA") or the first letter of the title ("kapR" for "Råd og
+// utvalg"), and the name alone cannot tell which: the word alone is given. A slug made from a title ("Delegering",
+// "Vedlegg-til-punkt-11") names no part at all (QA on PR 237).
+const PART_NUMBER = /^(\d+[a-z]?|[IVXLCDM]{2,})$/, PART_LETTER = /^[A-Z]?$/, NO_PART_NAMED = "Del av dokumentet";
+// A section's head alone: "§ 3", "art. 5" (or as the caller writes an article), or what a part's name alone can say of it.
 function sectionHead(number, art) {
   const n = String(number || ""), part = sectionPart(n);
-  if (part) return part[1] ? part[0] + " " + part[1] : part[0];
+  if (part) return PART_NUMBER.test(part[1]) ? part[0] + " " + part[1] : PART_LETTER.test(part[1]) ? part[0] : NO_PART_NAMED;
   return n.startsWith("art-") ? (art || "Art. ") + n.slice(4) : "§ " + n;
 }
 // A section's head and title, as a reader names it.
