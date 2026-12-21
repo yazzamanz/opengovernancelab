@@ -307,3 +307,21 @@ def test_a_note_is_in_a_document_file_once_and_the_reader_puts_it_back_on_every_
     assert len(kept["notes"]) == 1 and [r["note"] for r in kept["rows"]] == [0, 0, 0]
     (answer,), _ = run_reader(folder, [(f"/sections/{S1}/changes", {})])
     assert answer["body"]["data"] == from_api(api, f"/sections/{S1}/changes", {})["data"]
+
+
+def test_the_lab_and_the_page_for_a_kommune_say_what_they_are_and_work_nothing_out_for_the_reader():
+    """What can be read from the source: both views are routed, the lab's percent is the reader's own, and a lower
+    figure is not called a saving. The drafts are marked, and a card says when a part of it is out."""
+    page = (ROOT / "site" / "portal" / "index.html").read_text("utf-8")
+    assert 'name === "lab" ? (args.length ? labView(args.join("/")) : labHome())' in page and 'name === "kommune" ? kommuneView(args[0])' in page
+    assert 'link("lab/" + enc(s.id), "Prøv en endring i lovlaben")' in page                       # the way in from a section's page
+    assert "Laben regner ikke ut hva en lovendring vil bety, og den foreslår ingen endring." in page
+    assert "Prosenten er din egen. Dataene sier ikke om en endring i paragrafen endrer kostnaden, eller med hvor mye." in page
+    assert "ikke paragrafen, og et lavere tall er ikke en innsparing noen har funnet." in page
+    assert '"aria-pressed"' in page and 'role: "status"' in page
+    assert "Hva må en kommune levere, hvordan og hvorfor?" in page and '"Hva: "' in page and '"Hvorfor: "' in page and '"Hvordan: "' in page
+    assert "Ingen som kjenner fagfeltet, har validert den, og den er ikke fullstendig. Rollen ved hver paragraf er prosjektets lesning." in page
+    assert page.count("part: true") == 4 and '"Delvis lagt ut"' in page
+    lab = page[page.index("async function labHome()"):page.index("const ANCHORS")]
+    for word in ("innsparing du", "sparer", "besparelse", "anbefal", "forslag til"):
+        assert word not in lab.lower()
