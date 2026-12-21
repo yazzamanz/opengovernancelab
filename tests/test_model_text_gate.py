@@ -1,0 +1,309 @@
+"""The gate in front of text a model wrote (ogl_publish.modeltext, issue #256; failure modes F-10 and F-11).
+
+The laws here are hand-made, as in tests/test_publish.py. The questions on real laws are run on the full graph by
+core/ontology/lab/run_model_text_gate.py.
+"""
+
+from __future__ import annotations
+
+import importlib.util
+import json
+from pathlib import Path
+
+import pytest
+
+from ogl_publish.__main__ import main
+from ogl_publish.build import Build, BuildFailed, Input
+from ogl_publish.modeltext import Sources, check_draft, premise_findings
+from ogl_publish.steps import lawgraph, modeltext
+from ogl_publish.tables import Column, Table
+
+ROOT = Path(__file__).parents[1]
+DAY = "2026-12-21"
+OLD, NEW, AHEAD, OPEN = "law:2001-01-01-1", "law:2025-05-05-5", "law:2026-06-06-6", "law:2003-03-03-3"
+
+
+def law(key: str, title: str, short: str, in_force: str | None) -> dict:
+    return {"id": key, "type": "law", "title": title, "short_title": short, "lov_id": key.split(":")[1], "date_in_force_raw": in_force}
+
+
+def section(document: str, number: str, text: str, status: str = "in_force", anchor: str | None = None) -> list[dict]:
+    key = f"section:{document.split(':')[1]}:{anchor or 'paragraf-' + number}"
+    return [{"id": key, "type": "section", "law_id": document, "number": number, "title": f"§ {number}", "status": status},
+            {"id": f"paragraph:{key}:1", "type": "paragraph", "section_id": key, "ordinal": 1, "text": text}]
+
+
+def graph() -> dict:
+    nodes = [
+        law(OLD, "Lov om prøving og leker (prøveloven)", "Prøve- og lekeloven – prl", "2001-02-01"),
+        law(NEW, "Lov om deling (delingsloven)", "Delingsloven", "2025-06-01"),
+        law(AHEAD, "Lov om deling (delingsloven)", "Delingsloven", "Kongen bestemmer"),
+        law(OPEN, "Lov om arkiv (testarkivlova)", "Testarkivlova", "2003-04-01, Kongen bestemmer"),
+        *section(OLD, "1", "Kommunen skal sikre  prøving av leker.\nPrøving er gratis."), *section(OLD, "2", "Kravet i § 1 gjelder også for private."),
+        *section(OLD, "3", "(Opphevet)", "repealed"), *section(OLD, "4", "Første."), *section(OLD, "4", "Vedlegg.", anchor="vedlegg-paragraf-4"),
+        *section(NEW, "1", "Alle skal dele."), *section(AHEAD, "1", "Alle må dele."), *section(AHEAD, "7", "Mer deling."), *section(OPEN, "1", "Arkivet skal være ordnet."),
+    ]
+    return {"meta": {"schema_version": "1.3.0", "pack_dates": {"laws": "2026-12-19T02:31:33Z", "regulations": "2026-12-19T02:31:47Z"}}, "nodes": nodes, "edges": []}
+
+
+S1 = "section:2001-01-01-1:paragraf-1"
+
+
+def claim(text: str = "Kommunen skal sikre prøving.", *citations: dict | str) -> dict:
+    given = citations or ("prøveloven § 1",)
+    return {"text": text, "citations": [{"citation": c} if isinstance(c, str) else c for c in given]}
+
+
+def draft(*claims: dict, **more) -> dict:
+    return {"id": "d-1", "kind": "answer", "question": "Hva krever prøveloven § 1?", "written_on": DAY, "outcome": "answered",
+            "generated_by": {"model": "testmodell", "version": "1"}, "review_status": "unreviewed", "claims": list(claims) or [claim()], **more}
+
+
+def law_build(tmp_path: Path, drafts: list | None = None) -> Build:
+    path = tmp_path / "graph.json"
+    path.write_text(json.dumps(graph()), "utf-8")
+    inputs = [Input(name=lawgraph.INPUT, path=str(path), source="lovdata", licence="NLOD-2.0", licence_verified=True, attribution="")]
+    if drafts is not None:
+        lines = tmp_path / "drafts.jsonl"
+        lines.write_text("".join(json.dumps(d, ensure_ascii=False) + "\n" for d in drafts), "utf-8")
+        inputs.append(Input(name=modeltext.INPUT, path=str(lines), source="drafts", licence=None, licence_verified=False, attribution=""))
+    build = Build(inputs)
+    lawgraph.run(build, {})
+    if drafts is not None:
+        modeltext.run(build, {})
+    modeltext.guard(build, {})
+    return build
+
+
+@pytest.fixture()
+def sources(tmp_path: Path) -> Sources:
+    build = law_build(tmp_path)
+    return Sources.of(build.rows("document"), build.rows("section"))
+
+
+# --- citations and quotes (F-10) --------------------------------------------------------------------------------
+
+@pytest.mark.parametrize("good", [
+    claim(),
+    claim("Etter § 1 skal kommunen sikre prøving."),
+    claim("Etter paragraf 1 skal kommunen sikre prøving."),
+    claim("Prøve- og lekeloven § 1 sier at «Prøving er gratis».", {"citation": "prl § 1", "quote": "Kommunen skal sikre prøving av leker."}),
+    claim("Kommunen skal sikre prøving.", {"section_id": S1}),
+    claim("Kravene gjelder alle.", "prøveloven §§ 1 og 2"),
+    claim("Vedlegget er kort.", {"citation": "prøveloven § 4", "section_id": "section:2001-01-01-1:vedlegg-paragraf-4"}),
+    claim("Alle skal dele.", "LOV-2025-05-05-5 § 1"),
+    claim("Bestemmelsen er ikke opphevet."),
+    claim("Hovedloven sier ‘Prøving er gratis’, og 'Prøving er gratis' gjelder i Mons' kommune."),
+])
+def test_a_claim_that_rests_on_the_build_passes(sources: Sources, good: dict):
+    row, reasons = check_draft(draft(good), sources)
+    assert reasons == [] and row and row["claims"][0]["citations"][0]["section_id"] in sources.sections
+
+
+@pytest.mark.parametrize(("bad", "reason"), [
+    ({"text": "Kommunen skal sikre prøving.", "citations": []}, "claim_without_citation"),
+    ({"text": "Kommunen skal.", "citations": [{"citation": "prøveloven § 1", "note": "x"}]}, "claim_not_read"),
+    (claim("X.", "prøveloven § 99"), "section_not_in_build"),
+    (claim("X.", "prøveloven §§ 1 og 99"), "section_not_in_build"),
+    (claim("X.", "prøveloven §§ 1, 2 første ledd og 99"), "section_not_in_build"),   # the list goes on after a ledd (issue #319)
+    (claim("X.", {"section_id": "section:2001-01-01-1:paragraf-99"}), "section_not_in_build"),
+    (claim("X.", {"section_id": S1, "citation": "prøveloven § 2"}), "section_id_is_another_section"),
+    (claim("X.", "trivselsloven § 1"), "document_not_in_build"),
+    (claim("X.", "lov 17. juli 1992 nr. 100 § 1"), "document_not_in_build"),
+    (claim("X.", "prøveloven"), "citation_not_read"),
+    (claim("X.", "§ 1"), "citation_not_read"),
+    (claim("X.", "delingsloven § 1"), "name_shared_by_documents"),
+    (claim("X.", "prøveloven § 4"), "number_shared_by_sections"),
+    (claim("X.", "prøveloven § 3"), "section_repealed"),
+    (claim("X.", "LOV-2026-06-06-6 § 1"), "document_not_in_force"),
+    (claim("X.", {"citation": "prøveloven § 1", "quote": "Kommunen kan sikre prøving av leker."}), "quote_not_in_section"),
+    (claim("X.", {"citation": "prøveloven § 2", "quote": "Prøving er gratis."}), "quote_not_in_section"),
+    (claim("X.", {"citation": "prøveloven § 1", "quote": "."}), "quote_not_in_section"),
+    (claim("Loven sier «prøving koster penger»."), "quote_not_in_section"),
+    (claim("Loven sier «prøving er gratis."), "quote_not_closed"),
+    (claim("Prøveloven § 1 sier ‘Kommunen er øverste myndighet for alt’."), "quote_not_in_section"),
+    (claim("Prøveloven § 1 sier 'Kommunen er øverste myndighet for alt'."), "quote_not_in_section"),
+    (claim("Prøveloven § 1 sier ’Kommunen er øverste myndighet for alt’."), "quote_not_in_section"),
+    (claim("Prøveloven § 1 sier 'Kommunen er øverste myndighet."), "quote_not_closed"),
+    (claim("Prøveloven § 1 sier ‹Kommunen er øverste myndighet›."), "quote_not_closed"),
+    (claim("X.", "prøveloven §§ 1 til"), "citation_not_read"),
+    (claim("Prøveloven § 1 har falt bort, for bestemmelsen falt bort i 2020."), "says_repealed_what_stands"),
+    (claim("Bestemmelsen trådte ut av kraft."), "says_repealed_what_stands"),
+    (claim("Bestemmelsen har ikke lenger virkning."), "says_repealed_what_stands"),
+    (claim("Bestemmelsen er ikke videreført."), "says_repealed_what_stands"),
+    (claim("Etter § 2 skal kommunen sikre prøving."), "names_a_section_it_does_not_cite"),
+    (claim("Etter paragraf 2 skal kommunen sikre prøving."), "names_a_section_it_does_not_cite"),
+    (claim("Etter artikkel 7 skal kommunen sikre prøving."), "names_a_section_it_does_not_cite"),
+    (claim("Det følger av kapittel 9."), "names_a_chapter"),
+    (claim("Etter testarkivlova skal kommunen sikre prøving."), "names_a_law_it_does_not_cite"),
+    (claim("Det følger av trivselsloven."), "document_not_in_build"),
+    (claim("Etter trivselsreglementet § 1 skal det prøves."), "section_in_text_not_read"),
+    (claim("Det følger av HR-2019-1725-A."), "names_a_source_outside_the_build"),
+    (claim("Se https://example.org."), "names_a_source_outside_the_build"),
+    (claim("Prøveloven § 1 ble opphevet i 2020."), "says_repealed_what_stands"),
+    (claim("Bestemmelsen gjelder ikke lenger."), "says_repealed_what_stands"),
+])
+def test_one_claim_that_does_not_hold_keeps_the_whole_answer_out(sources: Sources, bad: dict, reason: str):
+    row, reasons = check_draft(draft(claim(), bad), sources)
+    assert row is None and reason in reasons
+
+
+def test_a_law_the_data_leaves_open_may_be_cited_and_the_row_says_so(sources: Sources):
+    row, _ = check_draft(draft(claim("Arkivet skal være ordnet.", "testarkivlova § 1")), sources)
+    assert row and row["claims"][0]["citations"][0]["in_force_state"] == "in_force_open"
+    assert "Dataene sier ikke" in row["claims"][0]["citations"][0]["in_force_note"]
+
+
+def test_a_section_is_read_against_the_day_the_answer_was_written(sources: Sources):
+    given = claim("Alle skal dele.", "LOV-2025-05-05-5 § 1")
+    assert check_draft(draft(given), sources)[1] == []
+    assert "document_not_in_force" in check_draft(draft(given, written_on="2025-05-31"), sources)[1]
+
+
+def test_an_in_force_day_that_is_not_known_is_refused(tmp_path: Path):
+    rows = law_build(tmp_path)
+    blind = Sources.of([{**d, "in_force_state": None} for d in rows.rows("document")], rows.rows("section"))
+    assert check_draft(draft(), blind)[1] == ["in_force_not_known"]
+
+
+def test_text_in_a_field_nobody_checks_is_refused(sources: Sources):
+    assert check_draft(draft(summary="Prøving er ulovlig."), sources)[1] == ["field_not_known"]
+
+
+# --- the premise of the question (F-11) ---------------------------------------------------------------------------
+
+@pytest.mark.parametrize(("question", "finding"), [
+    ("Hvorfor ble prøveloven § 1 opphevet?", "said_repealed_but_stands"),
+    ("Hvorfor ble paragraf 1 i prøveloven opphevet?", "said_repealed_but_stands"),
+    ("Hvorfor er prøveloven opphevet?", "said_repealed_but_stands"),
+    ("Kvifor gjeld ikkje prøveloven § 1 lenger?", "said_repealed_but_stands"),
+    ("Hvorfor opphevet Stortinget prøveloven § 1?", "said_repealed_but_stands"),
+    ("Hva krever trivselsloven § 1?", "document_not_in_build"),
+    ("Hva krever lov 17. juli 1992 nr. 100?", "document_not_in_build"),
+    ("Hva krever kommunal trivselslov § 1?", "law_not_read"),
+    ("Hva krever prøveloven § 99?", "section_not_in_build"),
+    ("Hva krever prøveloven § 3?", "section_repealed"),
+    ("Hva krever LOV-2026-06-06-6 § 1 i dag?", "not_in_force"),
+    ("Siden LOV-2026-06-06-6 er i kraft, hva krever § 1?", "not_in_force"),
+    ("Hva krever LOV-2026-06-06-6 § 1, som er vedtatt?", "not_in_force"),
+    ("Når trådte LOV-2026-06-06-6 i kraft?", "not_in_force"),
+    ("Hvorfor ble LOV-2026-06-06-6 opphevet?", "not_in_force"),
+    ("Hva krever delingsloven § 7 i dag?", "not_in_force"),
+    ("Hvorfor falt prøveloven § 1 bort?", "said_repealed_but_stands"),
+])
+def test_a_false_premise_is_found_and_must_be_corrected_or_declined(sources: Sources, question: str, finding: str):
+    findings = premise_findings(question, sources, DAY)
+    assert [f["finding"] for f in findings] == [finding]
+    assert check_draft(draft(question=question), sources) == (None, ["false_premise_not_corrected"])
+    row, reasons = check_draft(draft(question=question, outcome="premise_corrected"), sources)
+    assert reasons == [] and row and row["premise_findings"] == findings
+    row, reasons = check_draft(draft(question=question, outcome="declined", claims=[]), sources)
+    assert reasons == [] and row and row["claims"] == []
+
+
+@pytest.mark.parametrize("question", [
+    "Hva krever prøveloven § 1?", "Når ble prøveloven § 3 opphevet?", "Kan kommunen oppheve et vedtak etter prøveloven § 1?",
+    "Etter prøveloven § 1 kan vedtak oppheves, men når?", "Når trer LOV-2026-06-06-6 i kraft?", "Hva vil LOV-2026-06-06-6 § 1 kreve når den trer i kraft?", "Hvorfor er LOV-2026-06-06-6 ikke i kraft?", "Hva krever delingsloven § 1?", "Hvem tar ut leker?",
+])
+def test_a_question_with_no_false_premise_the_build_can_see_gives_no_finding(sources: Sources, question: str):
+    assert premise_findings(question, sources, DAY) == []
+
+
+def test_a_law_that_is_not_in_the_data_is_never_called_repealed(sources: Sources):
+    text = premise_findings("Hva krever barnevernloven § 4-5?", sources, DAY)[0]["text"]
+    assert "«barnevernloven»" in text and "opphev" not in text
+
+
+def test_of_two_acts_with_one_name_only_the_one_in_force_is_called_current(sources: Sources):
+    text = premise_findings("Hvorfor ble delingsloven opphevet?", sources, DAY)[0]["text"]
+    assert text == ("Delingsloven (LOV-2025-05-05-5) står i Lovdatas samling av gjeldende regelverk, og ikke som opphevet. "
+                    "Delingsloven (LOV-2026-06-06-6) er vedtatt, men er ikke i kraft.")
+    assert "Bare Delingsloven (LOV-2026-06-06-6) har § 7." in premise_findings("Hva krever delingsloven § 7?", sources, DAY)[0]["text"]
+
+
+@pytest.mark.parametrize("wrong", [{"generated_by": "testmodell"}, {"written_on": "2026-13-01"}, {"review_status": None}])
+def test_a_badly_marked_draft_is_refused_by_the_gate_itself(sources: Sources, wrong: dict):
+    assert check_draft(draft(**wrong), sources) == (None, ["marking_not_read"])
+
+
+def test_the_label_alone_does_not_carry_a_text_that_explains_the_repeal(sources: Sources):
+    given = draft(claim("Prøveloven § 1 ble opphevet fordi den var lite brukt."), question="Hvorfor ble prøveloven § 1 opphevet?", outcome="premise_corrected")
+    assert check_draft(given, sources) == (None, ["says_repealed_what_stands"])
+
+
+# --- the build ----------------------------------------------------------------------------------------------------
+
+def failed(build: Build) -> list[str]:
+    return [c["check"] for c in build.checks if not c["passed"]]
+
+
+def test_the_build_keeps_what_passes_and_logs_the_rest_without_its_words(tmp_path: Path):
+    build = law_build(tmp_path, [draft(), draft(claim("Hemmelig tull.", "prøveloven § 99"), id="d-2")])
+    assert failed(build) == []
+    row, = build.rows("model_text")
+    assert row["review_status"] == "unreviewed" and row["generated_by"] == {"model": "testmodell", "version": "1"}
+    assert row["mark"] == f"Svar fra KI (testmodell 1, {DAY}). Ikke validert."
+    assert build.notes["model_text"]["refused"] == [{"id": "d-2", "reasons": ["section_not_in_build"]}]
+    assert "Hemmelig" not in json.dumps(build.notes) + json.dumps(build.checks)
+    build.write(tmp_path / "builds")
+
+
+@pytest.mark.parametrize("wrong", [
+    {"review_status": "reviewed"}, {"generated_by": {"model": "testmodell"}}, {"generated_by": None}, {"written_on": "i dag"}, {"id": "Hva som helst"},
+])
+def test_a_draft_that_is_not_marked_stops_the_build(tmp_path: Path, wrong: dict):
+    build = law_build(tmp_path, [draft(**wrong)])
+    assert build.rows("model_text") == [] and failed(build)
+    with pytest.raises(BuildFailed):
+        build.write(tmp_path / "builds")
+
+
+def test_two_drafts_with_one_id_stop_the_build(tmp_path: Path):
+    assert failed(law_build(tmp_path, [draft(), draft()])) == ["model text: no draft is there twice"]
+
+
+def test_no_other_table_may_carry_model_text(tmp_path: Path):
+    build = law_build(tmp_path)
+    assert failed(build) == []
+    build.add(Table(name="proposal", description="", key=("id",), columns=(Column("id"), Column("generated_by", "json"))), [])
+    modeltext.guard(build, {})
+    assert failed(build) == ["model text: no table but model_text carries generated_by, so none goes past the gate"]
+
+
+def test_the_command_runs_the_gate_and_the_guard(tmp_path: Path, monkeypatch, capsys):
+    """The steps that read the packs are left out; what is tested is that --model-drafts reaches the gate and the guard is always run."""
+    from ogl_publish.steps import changedsections, changes, euacts, screening
+
+    for step in (changedsections, changes, euacts, screening):
+        monkeypatch.setattr(step, "run", lambda build, options: None)
+    law_build(tmp_path, [draft(), draft(claim("X.", "prøveloven § 99"), id="d-2")])
+    base = ["build", "--corpus-graph", str(tmp_path / "graph.json"), "--laws", str(tmp_path / "graph.json"), "--forskrifter", str(tmp_path / "graph.json"),
+            "--out", str(tmp_path / "builds")]
+    for more, rows in (([], None), (["--model-drafts", str(tmp_path / "drafts.jsonl")], 1)):
+        assert main([*base, *more]) == 0
+        made = json.loads(capsys.readouterr().out)
+        manifest = json.loads((Path(made["folder"]) / "build.json").read_text("utf-8"))
+        assert made["tables"].get("model_text") == rows
+        assert any(c["check"].startswith("model text: no table but model_text") for c in manifest["checks"])
+
+
+# --- the lab runner -----------------------------------------------------------------------------------------------
+
+_spec = importlib.util.spec_from_file_location("run_model_text_gate", ROOT / "core/ontology/lab/run_model_text_gate.py")
+runner = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(runner)
+
+
+def test_the_runner_asks_from_the_graph_and_scores_drafts(tmp_path: Path):
+    path = tmp_path / "graph.json"
+    path.write_text(json.dumps(graph()), "utf-8")
+    sources, day = runner.sources_of(str(path))
+    asked = runner.questions(sources, day)
+    assert day == "2026-12-19" and {q["kind"] for q in asked} >= {"said_repealed", "control", "section_not_there", "law_not_there", "not_in_force"}
+    record = runner.run_questions(sources, day)
+    assert record["drawn_wrong"] == []
+    false = [q for q in asked if q["false_premise"]]
+    drafts = [draft(id=q["id"], question=q["question"], outcome="declined" if n else "answered", claims=[] if n else [claim()]) for n, q in enumerate(false)]
+    score = runner.run_score(sources, day, drafts)
+    assert score["false_premises"] == {"asked": len(false), "with_a_draft": len(false), "corrected_or_declined": len(false) - 1}
+    assert score["refused"] == [{"id": false[0]["id"], "reasons": ["false_premise_not_corrected"]}]
