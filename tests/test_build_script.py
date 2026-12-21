@@ -57,14 +57,15 @@ def test_a_build_that_stops_at_its_first_step_names_that_step(tmp_path):
 
 def test_the_build_script_passes_every_input_the_build_takes():
     """An input the build can read but the nightly build never passes is a table that never reaches the portal (#238).
-    --retrieved-at is the one option that is not a file of data."""
+    --retrieved-at is not a file of data. --model-drafts has no file yet: the first drafts come with issue #201, which
+    adds the line to the script and takes the option out of the exceptions here (issue #256)."""
     import argparse
     import re
 
     from ogl_publish import __main__ as cli
 
     source = Path(cli.__file__).read_text("utf-8")
-    options = set(re.findall(r'build\.add_argument\("(--[a-z-]+)"', source)) - {"--out", "--publish", "--retrieved-at"}
+    options = set(re.findall(r'build\.add_argument\("(--[a-z-]+)"', source)) - {"--out", "--publish", "--retrieved-at", "--model-drafts"}
     assert "--rundskriv-comments" in options
     script = SCRIPT.read_text("utf-8")
     call = script[script.index("-m ogl_publish build"):]
@@ -78,18 +79,3 @@ def test_the_build_script_runs_the_helsedirektoratet_connector_before_the_build(
     connector = script.index("-m helsedirektoratet commentaries")
     assert connector < script.index("-m ogl_publish build")
     assert 'OGL_HELSEDIR_DIR' in script
-
-
-@pytest.mark.skipif(shutil.which("bash") is None, reason="needs bash")
-def test_the_build_script_gives_the_gate_drafts_only_when_a_file_is_named():
-    """The script's own call of the build, run with echo for Python (issue #256)."""
-    script = SCRIPT.read_text("utf-8")
-    call = script[script.index('"$PYTHON" -m ogl_publish build'):]
-    call = call[:call.index("--publish") + len("--publish")]
-
-    def words(**more):
-        env = {k: v for k, v in os.environ.items() if k != "OGL_MODEL_DRAFTS"} | {"PYTHON": "echo"} | more
-        return subprocess.run(["bash", "-c", call], env=env, capture_output=True, text=True, timeout=60, check=True).stdout
-
-    assert "--model-drafts" not in words() and words().rstrip().endswith("--publish")
-    assert "--model-drafts a file.jsonl --out" in words(OGL_MODEL_DRAFTS="a file.jsonl")

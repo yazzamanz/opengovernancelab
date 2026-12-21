@@ -41,7 +41,7 @@ def graph() -> dict:
         law(OPEN, "Lov om arkiv (testarkivlova)", "Testarkivlova", "2003-04-01, Kongen bestemmer"),
         *section(OLD, "1", "Kommunen skal sikre  prøving av leker.\nPrøving er gratis."), *section(OLD, "2", "Kravet i § 1 gjelder også for private."),
         *section(OLD, "3", "(Opphevet)", "repealed"), *section(OLD, "4", "Første."), *section(OLD, "4", "Vedlegg.", anchor="vedlegg-paragraf-4"),
-        *section(NEW, "1", "Alle skal dele."), *section(AHEAD, "1", "Alle må dele."), *section(OPEN, "1", "Arkivet skal være ordnet."),
+        *section(NEW, "1", "Alle skal dele."), *section(AHEAD, "1", "Alle må dele."), *section(AHEAD, "7", "Mer deling."), *section(OPEN, "1", "Arkivet skal være ordnet."),
     ]
     return {"meta": {"schema_version": "1.3.0", "pack_dates": {"laws": "2026-12-19T02:31:33Z", "regulations": "2026-12-19T02:31:47Z"}}, "nodes": nodes, "edges": []}
 
@@ -93,6 +93,7 @@ def sources(tmp_path: Path) -> Sources:
     claim("Vedlegget er kort.", {"citation": "prøveloven § 4", "section_id": "section:2001-01-01-1:vedlegg-paragraf-4"}),
     claim("Alle skal dele.", "LOV-2025-05-05-5 § 1"),
     claim("Bestemmelsen er ikke opphevet."),
+    claim("Hovedloven sier ‘Prøving er gratis’, og 'Prøving er gratis' gjelder i Mons' kommune."),
 ])
 def test_a_claim_that_rests_on_the_build_passes(sources: Sources, good: dict):
     row, reasons = check_draft(draft(good), sources)
@@ -119,6 +120,16 @@ def test_a_claim_that_rests_on_the_build_passes(sources: Sources, good: dict):
     (claim("X.", {"citation": "prøveloven § 1", "quote": "."}), "quote_not_in_section"),
     (claim("Loven sier «prøving koster penger»."), "quote_not_in_section"),
     (claim("Loven sier «prøving er gratis."), "quote_not_closed"),
+    (claim("Prøveloven § 1 sier ‘Kommunen er øverste myndighet for alt’."), "quote_not_in_section"),
+    (claim("Prøveloven § 1 sier 'Kommunen er øverste myndighet for alt'."), "quote_not_in_section"),
+    (claim("Prøveloven § 1 sier ’Kommunen er øverste myndighet for alt’."), "quote_not_in_section"),
+    (claim("Prøveloven § 1 sier 'Kommunen er øverste myndighet."), "quote_not_closed"),
+    (claim("Prøveloven § 1 sier ‹Kommunen er øverste myndighet›."), "quote_not_closed"),
+    (claim("X.", "prøveloven §§ 1 til"), "citation_not_read"),
+    (claim("Prøveloven § 1 har falt bort, for bestemmelsen falt bort i 2020."), "says_repealed_what_stands"),
+    (claim("Bestemmelsen trådte ut av kraft."), "says_repealed_what_stands"),
+    (claim("Bestemmelsen har ikke lenger virkning."), "says_repealed_what_stands"),
+    (claim("Bestemmelsen er ikke videreført."), "says_repealed_what_stands"),
     (claim("Etter § 2 skal kommunen sikre prøving."), "names_a_section_it_does_not_cite"),
     (claim("Etter paragraf 2 skal kommunen sikre prøving."), "names_a_section_it_does_not_cite"),
     (claim("Etter artikkel 7 skal kommunen sikre prøving."), "names_a_section_it_does_not_cite"),
@@ -172,6 +183,12 @@ def test_text_in_a_field_nobody_checks_is_refused(sources: Sources):
     ("Hva krever prøveloven § 99?", "section_not_in_build"),
     ("Hva krever prøveloven § 3?", "section_repealed"),
     ("Hva krever LOV-2026-06-06-6 § 1 i dag?", "not_in_force"),
+    ("Siden LOV-2026-06-06-6 er i kraft, hva krever § 1?", "not_in_force"),
+    ("Hva krever LOV-2026-06-06-6 § 1, som er vedtatt?", "not_in_force"),
+    ("Når trådte LOV-2026-06-06-6 i kraft?", "not_in_force"),
+    ("Hvorfor ble LOV-2026-06-06-6 opphevet?", "not_in_force"),
+    ("Hva krever delingsloven § 7 i dag?", "not_in_force"),
+    ("Hvorfor falt prøveloven § 1 bort?", "said_repealed_but_stands"),
 ])
 def test_a_false_premise_is_found_and_must_be_corrected_or_declined(sources: Sources, question: str, finding: str):
     findings = premise_findings(question, sources, DAY)
@@ -185,7 +202,7 @@ def test_a_false_premise_is_found_and_must_be_corrected_or_declined(sources: Sou
 
 @pytest.mark.parametrize("question", [
     "Hva krever prøveloven § 1?", "Når ble prøveloven § 3 opphevet?", "Kan kommunen oppheve et vedtak etter prøveloven § 1?",
-    "Etter prøveloven § 1 kan vedtak oppheves, men når?", "Når trer LOV-2026-06-06-6 i kraft?", "Hva krever delingsloven § 1?", "Hvem tar ut leker?",
+    "Etter prøveloven § 1 kan vedtak oppheves, men når?", "Når trer LOV-2026-06-06-6 i kraft?", "Hva vil LOV-2026-06-06-6 § 1 kreve når den trer i kraft?", "Hvorfor er LOV-2026-06-06-6 ikke i kraft?", "Hva krever delingsloven § 1?", "Hvem tar ut leker?",
 ])
 def test_a_question_with_no_false_premise_the_build_can_see_gives_no_finding(sources: Sources, question: str):
     assert premise_findings(question, sources, DAY) == []
@@ -194,6 +211,18 @@ def test_a_question_with_no_false_premise_the_build_can_see_gives_no_finding(sou
 def test_a_law_that_is_not_in_the_data_is_never_called_repealed(sources: Sources):
     text = premise_findings("Hva krever barnevernloven § 4-5?", sources, DAY)[0]["text"]
     assert "«barnevernloven»" in text and "opphev" not in text
+
+
+def test_of_two_acts_with_one_name_only_the_one_in_force_is_called_current(sources: Sources):
+    text = premise_findings("Hvorfor ble delingsloven opphevet?", sources, DAY)[0]["text"]
+    assert text == ("Delingsloven (LOV-2025-05-05-5) står i Lovdatas samling av gjeldende regelverk, og ikke som opphevet. "
+                    "Delingsloven (LOV-2026-06-06-6) er vedtatt, men er ikke i kraft.")
+    assert "Bare Delingsloven (LOV-2026-06-06-6) har § 7." in premise_findings("Hva krever delingsloven § 7?", sources, DAY)[0]["text"]
+
+
+@pytest.mark.parametrize("wrong", [{"generated_by": "testmodell"}, {"written_on": "2026-13-01"}, {"review_status": None}])
+def test_a_badly_marked_draft_is_refused_by_the_gate_itself(sources: Sources, wrong: dict):
+    assert check_draft(draft(**wrong), sources) == (None, ["marking_not_read"])
 
 
 def test_the_label_alone_does_not_carry_a_text_that_explains_the_repeal(sources: Sources):

@@ -30,7 +30,7 @@ from dataclasses import dataclass, field
 from datetime import date
 from typing import Any
 
-from ogl_ontology.ids.citation import NUMBER, citation_names, name_key, read_sections
+from ogl_ontology.ids.citation import MORE, citation_names, match_names, name_key, read_sections
 from ogl_ontology.ids.legal import law_graph_id, parse_document_ref, section_number
 
 from . import inforce
@@ -43,7 +43,7 @@ CLAIM_FIELDS = {"text", "citations"}
 CITATION_FIELDS = {"citation", "section_id", "quote"}
 # The states Lovdata's field leaves open: the text may be cited, and the row says that the data does not settle it.
 OPEN_STATES = {
-    "in_force_in_part": "Bare deler av loven eller forskriften er i kraft, og dataene sier ikke hvilke.",
+    "in_force_in_part": "Bare deler av loven eller forskriften er i kraft, og dataene sier ikke hvilke. Den siterte paragrafen kan høre til delen som ikke er i kraft ennå.",
     "in_force_open": "Dataene sier ikke om alle deler av loven eller forskriften er satt i kraft.",
     "not_read": "Dataene sier ikke når loven eller forskriften trådte i kraft.",
 }
@@ -53,19 +53,20 @@ _WORD = re.compile(r"\S+")
 _EDGE = "«»“”„\"'()[],;:!?"
 _LAW_WORD = re.compile(r"\b[\w-]*(?:loven|lova|forskriften|forskrifta|traktaten|konvensjonen)s?\b", re.IGNORECASE)
 # Words that point at a law already named, or at laws in general; they are no name.
-_NO_NAME = re.compile(r"(?:(?:endrings|sær|tilleggs|ramme|fullmakts)?(?:loven|lova)|(?:endrings)?(?:forskriften|forskrifta)|konvensjonen|traktaten)s?", re.IGNORECASE)
+_NO_NAME = re.compile(r"(?:(?:endrings|hoved|sær|tilleggs|ramme|fullmakts)?(?:loven|lova)|(?:endrings)?(?:forskriften|forskrifta)|konvensjonen|traktaten)s?", re.IGNORECASE)
 _ID = re.compile(r"\b(?:LOV|FOR)-\d{4}-\d{2}-\d{2}(?:-\d+)?(?![\d-])", re.IGNORECASE)
 _DATED = re.compile(r"\b(?:lov|forskrift)\s+(?:av\s+)?\d{1,2}\.?\s+[a-zæøå]+\s+\d{4}(?:\s+nr\.?\s*\d+)?", re.IGNORECASE)
 _SIGN = re.compile(r"§§?")
-_LIST = re.compile(rf"(?:\s*(?:,|og\b|til\b|[–—]|-(?=\s))\s*(?:§\s*)?{NUMBER})+", re.IGNORECASE)
+_LIST_GOES_ON = re.compile(r"\s*(?:,|og\b|til\b|[–—-])\s*(?:§\s*)?(?:\d|[.?!]?\s*$)", re.IGNORECASE)  # a list with a part that was not read
 _AFTER = re.compile(r"\s+(?:i|av)\s+(?=\S)", re.IGNORECASE)
 # Words that may stand right before a § without being a name.
 _BEFORE_SIGN = {"", "og", "eller", "samt", "til", "i", "av", "etter", "jf", "jf.", "jfr", "jfr.", "se", "ved", "med", "fra", "under", "at", "som", "enn", "hvis", "når",
                 "sier", "seier", "er", "var", "ble", "blei", "gjelder", "gjeld", "krever", "krev", "gir", "gjev", "ifølge", "ifølgje", "følger", "følge", "følgje", "både",
                 "også", "hva", "kva", "hvorfor", "kvifor", "lovens", "loven", "lova", "lovas", "forskriftens", "forskriften", "forskrifta", "denne", "paragraf", "paragrafen",
                 "bestemmelsen", "føresegna", "da", "men", "skal", "kan", "må"}
-_QUOTED = re.compile(r"«([^«»]*)»|“([^“”]*)”|„([^„“”]*)[“”]|\"([^\"]*)\"")
-_QUOTE_SIGNS = re.compile(r"[«»“”„\"]")
+_QUOTED = re.compile(r"«([^«»]*)»|“([^“”]*)”|„([^„“”]*)[“”]|\"([^\"]*)\"|(?<!\w)['‘’‚`´](.+?)['‘’`´](?!\w)", re.DOTALL)
+# A single mark after a letter is an apostrophe ("Lars' plass"); anywhere else it opens a quote.
+_QUOTE_SIGNS = re.compile(r"[«»“”„‟‹›\"″]|(?<!\w)['‘’‚‛`´]")
 _OUTSIDE = re.compile(
     r"https?://|www\.|\bHR-\d{4}|\bRt\.?[\s-]*(?:\d{4}|s\.)|\bRG[\s-]+\d{4}|\bL[ABEFGHR]-\d{4}|\bT[A-ZÆØÅ]{3}-\d{4}|\bPTL?-\d{4}|\bSOM-?\d{4}|\bNOU\b|\b(?:Ot|St)\.?\s?(?:prp|meld)"
     r"|\bProp\.|\bInnst\.|\bMeld\.\s?St|\bRundskriv\w*|\bHøyesterett\w*|\bHøgsterett\w*|\blagmannsrett\w*|\btingrett(?:en|ens)?\b|\bSivilombud\w*|\bEMD\b|\bEU-domstol\w*",
@@ -76,7 +77,7 @@ _M = "\ue000(\\d+)\ue001"
 _GAP = r"(?:\s+(?!ikke\b|ikkje\b|aldri\b|etter\b|jf\b)[^\s.?!;]+)"
 _GONE = r"(?:opphevet|oppheva|opphevd|avskaffet|avskaffa|avviklet|avvikla|fjernet|fjerna|slettet|sletta|erstattet|erstatta)\b"
 _AUX = r"\b(?:ble|blei|vart|blir|er|var|har|hadde|skal|vil|være|vere|blitt)"
-_NOT_LONGER = r"(?:(?:gjelder|gjeld|gjaldt)\s+ikk(?:e|je)\s+lenge[r]?|ikk(?:e|je)\s+lenge[r]?\s+(?:gjelder|gjeld|gjeldende|gjeldande|i\s+kraft)|slutt(?:et|a)\s+å\s+gjelde|gjekk\s+ut|gikk\s+ut\s+av\s+kraft)"
+_NOT_LONGER = r"(?:(?:gjelder|gjeld|gjaldt)\s+ikk(?:e|je)\s+lenge[r]?|ikk(?:e|je)\s+lenge[r]?\s+(?:gjelder|gjeld|gjeldende|gjeldande|i\s+kraft)|slutt(?:et|a)\s+å\s+gjelde|gjekk\s+ut|(?:gikk|trådte|er|gjekk)\s+ut\s+av\s+kraft|(?:falt|fall)\s+bort|(?:har|hadde)\s+ikk(?:e|je)\s+lenge[r]?\s+(?:virkning|verknad)|(?:er|ble|blei|vart)\s+ikk(?:e|je)\s+(?:videreført|vidareført))"
 _UNLESS_BASIS = r"(?<!etter )(?<!jf\. )(?<!hjemmel i )(?<!heimel i )(?<!medhold av )(?<!medhald av )"
 
 
@@ -91,6 +92,7 @@ def _repeal_patterns(subject: str) -> list[re.Pattern[str]]:
         rf"\b(?:opphevelsen|opphevinga|opphevingen|avskaffelsen|avskaffinga|avviklingen)\s+av{_GAP}{{0,3}}\s+{subject}",
         rf"{_UNLESS_BASIS}{subject}{_GAP}{{0,3}}\s+{_NOT_LONGER}",                                       # M gjelder ikke lenger
         rf"\b(?:gjelder|gjeld|er)\s+ikk(?:e|je){_GAP}{{0,3}}\s+{subject}{_GAP}{{0,2}}\s+lenge[r]?\b",    # gjelder ikke M lenger
+        rf"\b(?:falt|fall)\s+{subject}\s+bort\b",                                                      # hvorfor falt M bort
         rf"\b(?:erstattet|erstatta|avløste|avløyste)\s+{subject}",                                        # hva har erstattet M
         rf"\bslutt(?:et|a)\s+{subject}\s+å\s+gjelde\b",                                                # sluttet M å gjelde
         rf"\b{_LAWMAKER}\s+(?:har\s+|hadde\s+)?(?:opphevet|oppheva|opphevde|avskaffet|avskaffa)\s+{subject}",  # Stortinget opphevet M
@@ -101,8 +103,12 @@ def _repeal_patterns(subject: str) -> list[re.Pattern[str]]:
 _REPEAL = _repeal_patterns(_M)
 _GENERIC = r"\b(?:loven|lova|forskriften|forskrifta|paragrafen|bestemmelsen|føresegna|regelen|kravet|den|det)"
 _REPEAL_IN_CLAIM = _REPEAL + _repeal_patterns(_GENERIC)
-# The question itself says the law is not in force yet, so its premise is right.
-_KNOWS_NOT_IN_FORCE = re.compile(r"\bi\s+kraft|\bvedtatt|\bvedteke|\bvedtatte|\bkommende|\bkomande|\btre[rd]?\s+i\s+kraft", re.IGNORECASE)
+# The question itself says the law is not in force yet ("når trer X i kraft?"), so its premise is right. Words that say it
+# is in force now ("siden X er i kraft", "i dag") take that back: they are the false premise, not the correction of it.
+_NOT_YET = re.compile(r"\bikk(?:e|je)\s+(?:\w+\s+)?i\s+kraft|\b(?:når|dersom|hvis|vil|skal)\b[^.?!]*\b(?:trer|tre|settes|sett|satt)\b[^.?!]*\bi\s+kraft"
+                      r"|\b(?:kommende|komande)\b", re.IGNORECASE)
+_SAYS_NOW = re.compile(r"\bi\s+dag\b|\b(?:nå|no)\s+(?:gjelder|gjeld)|\bgjeld(?:ende|ande)\b|\b(?:er|var|ble|blei|vart|trådte|trådt|tredde|kom|har\s+vært)\s+(?:(?!ikk)\w+\s+){0,2}i\s+kraft",
+                       re.IGNORECASE)
 
 
 _IN_WORDS = re.compile(r"\bparagraf(?P<many>ene|ane|er|ar)?\s+(?=\d)", re.IGNORECASE)
@@ -143,7 +149,8 @@ class Sources:
 
     documents: Mapping[str, Mapping[str, Any]]
     sections: Mapping[str, Mapping[str, Any]]
-    names: tuple[dict[str, set[str]], dict[str, set[str]]] = field(default_factory=lambda: ({}, {}))
+    names: dict[str, tuple[set[str], set[str]]] = field(default_factory=dict)  # by document, as citation_names gives them
+    by_name: dict[str, set[str]] = field(default_factory=dict)
     by_number: dict[tuple[str, str], list[str]] = field(default_factory=dict)
     order: dict[str, list[str]] = field(default_factory=dict)
 
@@ -151,21 +158,18 @@ class Sources:
     def of(cls, documents: Iterable[Mapping[str, Any]], sections: Iterable[Mapping[str, Any]]) -> Sources:
         made = cls({d["id"]: d for d in documents}, {s["id"]: s for s in sections})
         for key, d in made.documents.items():
-            for rank, names in enumerate(citation_names(d["kind"], d["lov_id"], d["title"], d["short_title"])):
-                for name in names:
-                    made.names[rank].setdefault(name, set()).add(key)
+            made.names[key] = citation_names(d["kind"], d["lov_id"], d["title"], d["short_title"])
+            for name in set().union(*made.names[key]):
+                made.by_name.setdefault(name, set()).add(key)
         for key, s in sorted(made.sections.items(), key=lambda item: (item[1]["document_id"], item[1]["ordinal"])):
             made.by_number.setdefault((s["document_id"], _compact(s["number"])), []).append(key)
             made.order.setdefault(s["document_id"], []).append(key)
         return made
 
     def named(self, name: str) -> tuple[str, ...]:
-        """The documents a name gives: ``citation.match_names``, on an index, since a text is asked about word by word."""
-        for asked in (name, name[:-1]) if name.endswith("s") else (name,):
-            for names in self.names:
-                if asked in names:
-                    return tuple(sorted(names[asked]))
-        return ()
+        """The documents a name gives, by ``citation.match_names``. The index only picks which documents to ask it about."""
+        near = {d for asked in {name, name.removesuffix("s")} for d in self.by_name.get(asked, ())}
+        return tuple(sorted(match_names(name, [(d, self.names[d]) for d in near])))
 
     def state(self, document: str, day: str) -> str | None:
         """The in-force state on ``day``, or on the pack's own day when that one says the document is not in force."""
@@ -174,11 +178,11 @@ class Sources:
             return row.get("in_force_state")
         return inforce.read(row.get("date_in_force_raw"), day)["state"]
 
-    def titles(self, documents: tuple[str, ...]) -> str:
+    def titles(self, documents: tuple[str, ...], with_id: bool = False) -> str:
         """The short titles without the abbreviation after the dash; with the id when a name is shared."""
         rows = [self.documents[d] for d in documents]
         names = [re.split(r"\s[–-]\s", r.get("short_title") or r["title"])[0] for r in rows]
-        if len(rows) == 1:
+        if len(rows) == 1 and not with_id:
             return names[0]
         return " og ".join(f"{n} ({'LOV' if r['kind'] == 'law' else 'FOR'}-{r['lov_id'].removesuffix('-0')})" for n, r in zip(names, rows, strict=True))
 
@@ -231,8 +235,9 @@ class Sources:
             if number and listed:
                 numbers += [n for n in listed["numbers"][1:] if n not in numbers]
             end = sign.end() + (len(re.match(r"\s*[\w-]*", text[sign.end():]).group()))  # type: ignore[union-attr]
-            if listed and (more := _LIST.match(text, end)):
-                end = more.end()
+            while listed and (more := MORE.match(text[end:])):
+                end += more.end()
+            whole = sign.group() == "§" or (len(numbers) > 1 and not _LIST_GOES_ON.match(text[end:]))  # "§§ 2-1 til" names more than was read
             before = text[:sign.start()].rstrip(" ,\u00a0(")
             law = next(((a, b, d) for a, b, d in laws if b == len(before)), None) or self._ending_at(text, len(before))
             if law is None and (after := _AFTER.match(text, end)):
@@ -250,7 +255,7 @@ class Sources:
                 taken.add((law[0], law[1]))
             start, reach = min(law[0], sign.start()) if named else sign.start(), max(end, law[1] if named else end)
             out.append(Mention(start, reach, _spaces(text[start:reach]).strip(_EDGE), law[2] if law else (),
-                               _spaces(text[law[0]:law[1]]).strip(_EDGE) if named else "", tuple(numbers), named, readable and bool(numbers)))
+                               _spaces(text[law[0]:law[1]]).strip(_EDGE) if named else "", tuple(numbers), named, readable and whole and bool(numbers)))
         out += [Mention(a, b, _spaces(text[a:b]).strip(_EDGE), d, _spaces(text[a:b]).strip(_EDGE)) for a, b, d in dict.fromkeys(laws) if (a, b) not in taken]
         return sorted(out, key=lambda m: (m.start, m.end))
 
@@ -297,7 +302,7 @@ def premise_findings(question: str | None, sources: Sources, day: str) -> list[d
     question = _with_signs(question)
     mentions = sources.mentions(question)
     gone = _said_gone(question, mentions, _REPEAL)
-    knows = bool(_KNOWS_NOT_IN_FORCE.search(question))
+    knows = bool(_NOT_YET.search(question)) and not _SAYS_NOW.search(question)
     out: list[dict[str, str]] = []
 
     def add(finding: str, mention: Mention, text: str) -> None:
@@ -312,24 +317,32 @@ def premise_findings(question: str | None, sources: Sources, day: str) -> list[d
             elif not m.readable:
                 add("law_not_read", m, f"Loven eller forskriften som {m.text} i spørsmålet hører til, er ikke funnet i dataene.")
             continue
-        states = {d: sources.state(d, day) for d in m.documents}
-        titles = sources.titles(m.documents)
-        ahead = all(s == "not_in_force" for s in states.values())
-        if ahead and not knows and number not in gone:
-            add("not_in_force", m, f"{titles} er vedtatt, men er ikke i kraft ifølge dataene.")
+        ahead = {d for d in m.documents if sources.state(d, day) == "not_in_force"}
         held = {n: [k for d in m.documents for k in sources.at(d, n)] for n in m.numbers}
+        # A name two acts share ("forvaltningsloven") may give a number only the one not in force has.
+        only_ahead = {n for n, keys in held.items() if keys and all(sources.sections[k]["document_id"] in ahead for k in keys)}
+        if (only_ahead or ahead == set(m.documents)) and not knows:
+            passed = tuple(d for d in m.documents if d in ahead)
+            verb = "er vedtatt, men er ikke i kraft ifølge dataene."
+            if ahead == set(m.documents):
+                add("not_in_force", m, f"{sources.titles(passed)} {verb}")
+            else:
+                add("not_in_force", m, f"Bare {sources.titles(passed, with_id=True)} har § {', § '.join(sorted(only_ahead))}. Den {verb}")
         for n, keys in held.items():
             if not keys:
-                add("section_not_in_build", m, f"Dataene har ingen § {n} i {titles}.")
+                add("section_not_in_build", m, f"Dataene har ingen § {n} i {sources.titles(m.documents)}.")
             elif all(sources.sections[k]["status"] == "repealed" for k in keys) and number not in gone:
-                add("section_repealed", m, f"§ {n} i {titles} står som opphevet i Lovdatas data.")
-        if number in gone and not ahead:
-            standing = [n for n, keys in held.items() if any(sources.sections[k]["status"] != "repealed" for k in keys)]
+                add("section_repealed", m, f"§ {n} i {sources.titles(m.documents)} står som opphevet i Lovdatas data.")
+        current = tuple(d for d in m.documents if d not in ahead)
+        if number in gone and current:
+            shared = len(m.documents) > 1
+            standing = [n for n in held if any(sources.sections[k]["status"] != "repealed" for d in current for k in sources.at(d, n))]
             if standing:
                 signs = "§" if len(standing) == 1 else "§§"
-                add("said_repealed_but_stands", m, f"{signs} {', '.join(standing)} i {titles} står ikke som opphevet i dataene.")
+                add("said_repealed_but_stands", m, f"{signs} {', '.join(standing)} i {sources.titles(current, with_id=shared)} står ikke som opphevet i dataene.")
             elif not m.numbers:
-                add("said_repealed_but_stands", m, f"{titles} står i Lovdatas samling av gjeldende regelverk, og ikke som opphevet.")
+                also = f" {sources.titles(tuple(sorted(ahead)), with_id=True)} er vedtatt, men er ikke i kraft." if ahead else ""
+                add("said_repealed_but_stands", m, f"{sources.titles(current, with_id=shared)} står i Lovdatas samling av gjeldende regelverk, og ikke som opphevet.{also}")
     return out
 
 
@@ -442,6 +455,8 @@ def mark(kind: str, generated_by: Mapping[str, str], written_on: str) -> str:
 
 def check_draft(draft: Mapping[str, Any], sources: Sources) -> tuple[dict[str, Any] | None, list[str]]:
     """``(row, [])`` for a draft that may be shown, or ``(None, reasons)``. The draft is taken whole or not at all."""
+    if marking_faults(draft):
+        return None, ["marking_not_read"]
     reasons: list[str] = []
     if set(draft) - DRAFT_FIELDS:
         reasons.append("field_not_known")  # a text in a field nothing checks would pass unread

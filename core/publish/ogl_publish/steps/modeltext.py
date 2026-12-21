@@ -65,9 +65,10 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     build.check_none("model text: every row carries generated_by, review_status unreviewed and the AI mark",
                      [r["id"] for r in rows if not (r["generated_by"].get("model") and r["generated_by"].get("version") and r["review_status"] == REVIEW_STATUS
                                                     and r["mark"] == mark(r["kind"], r["generated_by"], r["written_on"]))])
-    build.check_none("model text: every claim cites a section of this build that is not repealed",
+    build.check_none("model text: every claim cites a section of this build that is not repealed, in a document not marked as not in force",
                      [r["id"] for r in rows for c in r["claims"] if not c["citations"] or any(
-                         x["section_id"] not in sources.sections or sources.sections[x["section_id"]]["status"] == "repealed" for x in c["citations"])])
+                         x["section_id"] not in sources.sections or sources.sections[x["section_id"]]["status"] == "repealed"
+                         or sources.state(sources.sections[x["section_id"]]["document_id"], r["written_on"]) in (None, "not_in_force") for x in c["citations"])])
     build.check_none("model text: no question with a false premise is simply answered",
                      [r["id"] for r in rows if r["outcome"] not in OUTCOMES or (r["premise_findings"] and r["outcome"] == "answered")])
     build.notes["model_text"] = {
