@@ -407,8 +407,20 @@ def test_a_service_types_page_gives_the_laws_own_text_and_the_regulations_under_
     assert "Krav til tjenesten kan også stå i andre paragrafer og i forskrifter som ikke vises her." in page and "Hva loven sier om tjenesten" not in page and "kravene til tjenesten står" not in page
     assert "under.filter(issuedUnder)" in page and "Forskrifter som oppgir paragrafen som hjemmel (" in page
     assert "Det kan være en omtale av paragrafen og ikke bestemmelsens egen hjemmel:" in page
-    assert "rundskriv og veiledere, som ofte sier mest om hvordan kravene skal forstås. De er ikke lest inn ennå." in page
+    assert "rundskriv og veiledere, som ofte sier mest om hvordan kravene skal forstås. " in page                              # and what of them is read in: test_rundskriv_comments_portal.py
     assert '"Les lovteksten")' in page and "Les lovteksten og kravene" not in page                                               # the way in from the kommune page
+
+
+def test_a_service_types_page_lists_the_rest_of_each_chapter_without_giving_it_a_role():
+    """Issue #157: the other sections of the chapters a service is read from, by Lovdata's own chapters. Only a section the
+    service is read from carries a role; the law graph's "Uten kapittel" is never shown as a chapter of the law."""
+    page = portal_page(ROOT / "site" / "portal")
+    block = page[page.index("function chapterBlock(t) {"):page.index("async function serviceTypeView(id) {")]
+    assert '"Resten av kapitlene paragrafene står i"' in block and "chapterBlock(t)," in page
+    assert "De andre har ingen rolle fra prosjektet; les teksten selv." in block
+    assert '"Ikke med her: paragrafene utenfor kapitlene som er listet nedenfor ("' in page   # the note above no longer says the whole rest of the law is left out
+    assert 's.basis_roles.length ? el("span", { class: "tag", style: "margin-left:8px" }, "lest som "' in block   # a role only where the draft gives one
+    assert 'c.outside_chapters ? "paragrafene som ikke står i et kapittel"' in block and "Uten kapittel" not in block
 
 
 def test_a_basis_read_from_running_text_is_never_shown_or_counted_as_issued_under():

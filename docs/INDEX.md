@@ -11,6 +11,7 @@ Path, type, status, date, and related issues and pull requests. The convention i
 | [docs/design/2026-12-19-open-portal-api-forecast-simulation.md](design/2026-12-19-open-portal-api-forecast-simulation.md) | design | proposed | 2026-12-19 | issues #5, #14, #17, #18, #37, #94, #96, #100; PRs #95, #98, #105 |
 | [docs/design/2026-12-20-feedback-from-the-portal.md](design/2026-12-20-feedback-from-the-portal.md) | design | proposed | 2026-12-20 | issues #125, #131; PR #130 |
 | [docs/design/2026-12-21-democracy-2-0-the-development-loop.md](design/2026-12-21-democracy-2-0-the-development-loop.md) | design | proposed | 2026-12-21 | issues #121, #125, #147, #151, #152, #153, #157, #159, #160, #161, #162, #165, #185, #191; PR #192 |
+| [docs/design/2026-12-21-ui-concept-personas.md](design/2026-12-21-ui-concept-personas.md) | design | proposed | 2026-12-21 | issues #159, #160, #161, #162, #163, #164, #181, #185, #201, #202, #226, #256, #257, #266, #267, #281, #296, #297, #298, #299, #300, #301, #302, #303, #304, #305, #306, #307, #308, #316, #318 |
 | [docs/research/2026-12-18-service-law-mapping-international.md](research/2026-12-18-service-law-mapping-international.md) | research | proposed | 2026-12-18 | issues #6, #8, #9, #23; PR #21 |
 | [docs/research/2026-12-19-linking-services-to-forskrifter.md](research/2026-12-19-linking-services-to-forskrifter.md) | research | proposed | 2026-12-19 | issues #8, #23; PR #38 |
 | [docs/research/2026-12-21-hjemmel-i-in-running-text.md](research/2026-12-21-hjemmel-i-in-running-text.md) | research | proposed | 2026-12-21 | issue #174 |
@@ -30,3 +31,4 @@ Path, type, status, date, and related issues and pull requests. The convention i
 | [docs/lab/public-services-lab-2026-12-18.md](lab/public-services-lab-2026-12-18.md) | lab | draft | 2026-12-18 | issues #6, #9; PRs #21 |
 | [docs/lab/2026-12-21-failure-mode-test-batteries.md](lab/2026-12-21-failure-mode-test-batteries.md) | lab | proposed | 2026-12-21 | issues #122, #198, #201, #202, #214, #223, #224, #226, #232, #233, #253, #254, #255, #256, #257, #258, #259; PRs #239 |
 | [docs/lab/2026-12-21-acceptance-tests-from-the-reports.md](lab/2026-12-21-acceptance-tests-from-the-reports.md) | lab | proposed | 2026-12-21 | issues #122, #198, #214, #215, #216, #217, #219, #220, #226, #232, #233, #234, #235 |
+| [docs/lab/2026-12-21-ks-menon-40-requirements.md](lab/2026-12-21-ks-menon-40-requirements.md) | lab | proposed | 2026-12-21 | issues #116, #122, #152, #198, #214, #216, #232, #253, #254, #255; PRs #239, #282 |

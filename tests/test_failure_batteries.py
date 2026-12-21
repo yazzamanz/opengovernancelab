@@ -71,6 +71,8 @@ def test_citation_cases_name_laws_in_the_pinned_list_of_current_laws_unless_they
             assert expect["document"] in laws, case["id"]
         if expect["status"] == "not_in_current_laws":
             assert expect["document"] not in laws, case["id"]
+        if expect["status"] == "ambiguous_name":
+            assert expect["document"] is None and len(expect["candidates"]) > 1 and all(c in laws for c in expect["candidates"]), case["id"]
 
 
 def test_every_citation_that_resolves_today_still_does():
