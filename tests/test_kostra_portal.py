@@ -59,7 +59,8 @@ def test_the_route_lists_functions_by_net_spending_with_their_service_types_and_
     assert any("aldri lagt sammen med funksjonene" in c for c in body["caveats_nb"]) and any("ikke en poengsum" in c for c in body["caveats_nb"])
     sources = {p["input"]: p for p in body["provenance"]}
     assert sources[kostrafunctions.INPUT]["source"] == "ssb-kostra" and sources[kostrafunctions.INPUT]["licence_verified"] is False
-    assert "service_types" in sources
+    assert "service_types" in sources and all(len(p["sha256"]) == 64 for p in body["provenance"])
+    assert set(body) >= {"data", "build", "provenance", "statements", "caveats"} and set(body["statements"]) >= {"link_class", "review_status"}
 
 
 def test_a_build_without_the_table_says_so(tmp_path: Path):
@@ -101,7 +102,7 @@ def test_the_page_names_the_source_links_each_service_type_and_claims_nothing_mo
     assert "Kilde: Statistisk sentralbyrå, tabell 12367" in part
     assert "ikke beskrevet ennå" in part and "Dette er en telling i kroner, ikke en poengsum." in part
     assert 'link("service-type/" + enc(t.id)' in part and "notReviewed()" in part                  # each service type to its page, marked as a draft
-    assert "(1000 kr)" in part                                                                    # the figure as SSB gives it
+    assert "(1000\\u00a0kr)" in part                                                                    # the figure as SSB gives it
     assert "ikke lagt sammen med funksjonene" in part                                              # SSB's groups stand apart
     assert not re.search(r"besparelse|innsparing|sparer|spart", part, re.IGNORECASE)               # a figure is never called a saving
     assert not re.search(r"koster tjenesten|tjenestens kostnad|kostnaden for tjenesten", part, re.IGNORECASE)   # nor the cost of a service

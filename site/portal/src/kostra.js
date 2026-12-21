@@ -3,13 +3,15 @@
 // project's draft. SSB's own groups are sums over functions and stand apart; nothing here adds them to the functions.
 const SSB_MARK = { ".": "ikke mulig å oppgi", "..": "tall mangler", "...": "tall kan ikke offentliggjøres", ":": "vises ikke av hensyn til personvern" };
 const KOSTRA_SHOW = { all: "Alle funksjoner", described: "Med en tjenestetype", undescribed: "Ikke beskrevet ennå" };
+// A sum can be below zero (income larger than spending); the unit is chosen by its size, so it reads as SSB's figure does.
+const kostraKroner = thousands => (Number(thousands) < 0 ? "−" : "") + kroner(Math.abs(Number(thousands)));
 function kostraFigure(name, r, field) {
   const value = r[field];
   if (value === null || value === undefined) {
     const mark = (r.ssb_marks || {})[field];
     return el("div", { class: "soft" }, name + ": ingen tall fra SSB" + (mark ? " (merket «" + mark + "»" + (SSB_MARK[mark] ? ", " + SSB_MARK[mark] : "") + ")" : "") + ".");
   }
-  return el("div", {}, name + ": " + number(value) + " (1000 kr), det vil si " + kroner(value) + ".");
+  return el("div", {}, name + ": " + number(value) + " (1000\u00a0kr), det vil si " + kostraKroner(value) + ".");
 }
 function kostraItem(r) {
   return el("li", {}, el("strong", {}, r.code + " " + r.label),
@@ -33,10 +35,10 @@ async function kostraFunctionsView(shown) {
   const share = totals.share_of_net_on_functions_with_a_service_type_pct;
   show(trailBar(), el("p", { class: "overline" }, "Brukere og kostnad"),
     el("h1", { class: "small" }, "Hva kommunene bruker på hver KOSTRA-funksjon, og hvilke tjenester prosjektet har beskrevet"),
-    el("p", { class: "lead" }, "Kommunene i hele landet hadde " + kroner(totals.net_operating_expenditure_1000_kr) + " i netto driftsutgifter på "
+    el("p", { class: "lead" }, "Kommunene i hele landet hadde " + kostraKroner(totals.net_operating_expenditure_1000_kr) + " i netto driftsutgifter på "
       + number(totals.functions) + " KOSTRA-funksjoner i regnskapsåret " + year + ". "
       + number(totals.functions_with_a_service_type) + " av funksjonene er nevnt av minst én av prosjektets tjenestetyper. På dem brukte kommunene "
-      + kroner(totals.of_which_on_functions_with_a_service_type) + (share === null || share === undefined ? "" : ", " + share.toLocaleString("nb-NO") + " prosent av summen") + "."),
+      + kostraKroner(totals.of_which_on_functions_with_a_service_type) + (share === null || share === undefined ? "" : ", " + share.toLocaleString("nb-NO") + " prosent av summen") + "."),
     el("p", {}, el("strong", {}, "Dette er en telling i kroner, ikke en poengsum."), " Tallene er kommunenes regnskap, ikke budsjett, og sier ikke hva en tjeneste koster: en funksjon kan romme flere tjenester. Funksjonene står etter netto driftsutgifter, størst først."),
     el("p", {}, "Kilde: Statistisk sentralbyrå, tabell 12367", updated ? " (oppdatert av SSB " + day(updated) + ")" : "", ". ",
       source ? el("a", { href: source, rel: "noopener" }, "Tallene slik de ble hentet") : null),
