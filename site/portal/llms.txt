@@ -20,7 +20,7 @@ The pages are one HTML file with addresses after `#` (for example `#lab/…`, `#
 - [data/build.json](data/build.json): the build: its inputs with source, licence and date (`provenance`), the caveats that go with the data, notes from the build steps, and the tables.
 - [data/documents.json](data/documents.json): every law and regulation, one array per document: id (for example `law:2005-06-17-64`), kind, number, title, short title, then counts.
 - [data/section_ids.txt](data/section_ids.txt): the id of every section.
-- `data/doc/{id}.json`, with the colon in the id written as a hyphen (for example `data/doc/law-2005-06-17-64.json`): one document with its sections, text, references in and out, EU acts and change notes.
+- `data/doc/{id}.json`, with the colon in the id written as a hyphen (for example `data/doc/law-2005-06-17-64.json`): one document with its sections, text, references in and out, EU acts and change notes, and, where the build has them, Helsedirektoratet's comments to its sections in the directorate's own words (`section_comments`; the directorate's reading, not the law).
 - [data/changes.json](data/changes.json): documents by the day their last change applies from.
 - [data/changed_sections.json](data/changed_sections.json): sections of laws whose note names the law's last change, with the forms and drafts that rest on each.
 - [data/law_decisions.json](data/law_decisions.json): law decisions with the case in Stortinget, its documents, events and votes, for the sessions read.

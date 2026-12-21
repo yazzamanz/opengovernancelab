@@ -195,4 +195,6 @@
   details.lawtext summary { padding: 14px 18px; font-weight: 500; cursor: pointer; min-height: 48px; }
   details.lawtext .text { border: 0; border-top: 1px solid var(--line); border-radius: 0 0 8px 8px; }
   section.group:focus { outline: none; }
+  article.comment { margin: 0 0 18px; }
+  article.comment > p { margin: 0 0 8px; overflow-wrap: anywhere; }
   @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }

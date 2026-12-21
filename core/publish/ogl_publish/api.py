@@ -750,10 +750,11 @@ EXPLORE_TEXT = 700  # characters of a section's text carried in the slice
 # A document with no articles has its sections made from its parts, and such a section's number is Lovdata's own name
 # for the part: "kapII", "kap3", "vedlegg3" (issue #224). It is a chapter or an appendix, shown by its own label
 # ("Kapittel II", "Vedlegg 3") and never with "§" before the internal name. site/portal/src/core.js keeps the same rule.
-PART_WORDS = {"kapittel": "Kapittel", "kap": "Kapittel", "vedlegg": "Vedlegg", "del": "Del"}
+# A rule of a convention is named the same way: "regel1", "regel53a" (issue #241).
+PART_WORDS = {"kapittel": "Kapittel", "kap": "Kapittel", "vedlegg": "Vedlegg", "del": "Del", "regel": "Regel"}
 # The prefix also matches a slug made from a title ("Delegering", "Vedlegg-til-punkt-11"); such a title starts with the
 # same word and is then shown alone, so no head is made from the slug.
-PART_RE = re.compile(r"(kapittel|kap|vedlegg|del)[-_]?(.*)", re.I)
+PART_RE = re.compile(r"(kapittel|kap|vedlegg|del|regel)[-_]?(.*)", re.I)
 PART_TITLE_RE = re.compile(r"(kapittel|vedlegg|del)\b", re.I)
 
 
@@ -770,6 +771,13 @@ def section_part(number: str | None) -> tuple[str, str] | None:
 PART_NUMBER_RE = re.compile(r"\d+[a-z]?|[IVXLCDM]{2,}")
 PART_LETTER_RE = re.compile(r"[A-Z]?")
 NO_PART_NAMED = "Del av dokumentet"
+# "§" is written only before a section number: digits, a letter after them, sub-numbers and a run of sections ("7",
+# "120a", "8A-1", "2-1-1", "14–91"). Lovdata names the other parts of a document itself (issue #241): an article inside
+# a named part of a convention or an annex ends in "a" and its number ("oas-a1", "lk-p1-aIII", "ctt-a45bis") and is
+# shown as that article; any other name is made from the part's title ("Kjøleutstyr", "Barn-og-barndom", "Rule-A") and
+# the title alone is shown, or, without the title, "Del av dokumentet".
+SECTION_NUMBER_RE = re.compile(r"\d+[A-Za-z]*(?:[-–]\d+[A-Za-z]*)*")
+ARTICLE_TAIL_RE = re.compile(r"[a-zæøå0-9]+(?:-[a-zæøå0-9]+)*-a(\d+[a-z]*|[IVXLCDM]+)")
 
 
 def section_head(number: str | None) -> str:
@@ -781,7 +789,13 @@ def section_head(number: str | None) -> str:
         if PART_NUMBER_RE.fullmatch(own):
             return f"{word} {own}"
         return word if PART_LETTER_RE.fullmatch(own) else NO_PART_NAMED
-    return "Art. " + number[4:] if number.startswith("art-") else "§ " + number
+    if number.startswith("art-"):
+        return "Art. " + number[4:]
+    if SECTION_NUMBER_RE.fullmatch(number):
+        return "§ " + number
+    if article := ARTICLE_TAIL_RE.fullmatch(number):
+        return "Art. " + article.group(1)
+    return NO_PART_NAMED
 
 
 def section_label(number: str | None, title: str | None) -> str:
@@ -801,8 +815,11 @@ def section_label(number: str | None, title: str | None) -> str:
         return title
     if title and (m := PART_TITLE_RE.match(title)) and re.match(rf"\s+{re.escape(number)}\b", title[m.end():]):
         return title  # a part whose number is a bare figure, titled "Kapittel 3. …": the title says what it is
-    head = "Art. " + number[4:] if number.startswith("art-") else "§ " + number
-    return head + (" " + title if title and not title.startswith("§") else "")
+    head = section_head(number)
+    own_title = title if title and not title.startswith("§") else ""  # a title that is only "§ " and the name says nothing
+    if head == NO_PART_NAMED:
+        return own_title or head
+    return head + (" " + own_title if own_title else "")
 
 
 def explore_graph(db: sqlite3.Connection) -> dict[str, Any]:
@@ -1098,6 +1115,22 @@ def section_comments(request: Request) -> Answer:
     return Answer(rows, ("rundskriv_comment",), statements=ASSERTED, caveats=(COMMENTS_ARE,))
 
 
+# The sections of one document that have a comment, in the order of the document: where each comment is, not its words.
+DOCUMENT_COMMENT_ROW = ('SELECT c.id, c.issuer, c.rundskriv, c.section_id, s.number AS section_number, s.title AS section_title, c.heading, '
+                        'c.comment_characters, c.last_changed, c.page_url, c.section_url FROM "rundskriv_comment" AS c JOIN "section" AS s ON s.id = c.section_id '
+                        'WHERE c.document_id = ? ORDER BY s.ordinal, c.issuer, c.rundskriv')
+
+
+def document_comments(request: Request) -> Answer:
+    """The sections of a document with a directorate's comment, in the order of the document; the comments' words are on each section."""
+    if not request.rows("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'rundskriv_comment'"):
+        raise ApiError(404, "this build has no comments from rundskriv")
+    request.one("document", request.path_args["id"])
+    rows = request.rows(DOCUMENT_COMMENT_ROW, (request.path_args["id"],))
+    return Answer(rows, ("rundskriv_comment",), statements=ASSERTED, caveats=(COMMENTS_ARE,),
+                  page={"comments": len(rows), "sections": len({r["section_id"] for r in rows})})
+
+
 def _has_duties(request: Request) -> None:
     if not request.rows("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'duty_candidate'"):
         raise ApiError(404, "this build has no duty candidates")
@@ -1387,6 +1420,8 @@ ROUTES: tuple[Route, ...] = (
     Route("/v1/documents/{id}/duties", "The duty candidates of one law, in the order of the law", document_duties, PAGING, ("duty_candidate",)),
     Route("/v1/sections/{id}/comments", "A directorate's own comments to a section, from its rundskriv 'med kommentarer' (issue #191)",
           section_comments, (), ("rundskriv_comment",)),
+    Route("/v1/documents/{id}/comments", "The sections of a document with a directorate's own comment, in the order of the document (issue #243)",
+          document_comments, (), ("rundskriv_comment",)),
     Route("/v1/sections/{id}/duties", "Whether a section is a duty candidate: one row or none", section_duties, (), ("duty_candidate",)),
     Route("/v1/screening", "Documents by a count of what hangs on them, for a person to screen (value case 11)", screening,
           (Param("by", "the count to order by: " + ", ".join(SCREENING_BY) + "; regulations_under when not given"), Param("kind", "law or forskrift"), *PAGING),

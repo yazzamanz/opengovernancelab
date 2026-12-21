@@ -160,3 +160,37 @@ async function screeningDocument(id, by) {
   foot(body);
 }
 
+
+// ---- a directorate's comments to a section (issue #243) ---------------------------------------------------------
+// The comment is the directorate's own words. It is set as text, whole: never shortened or rewritten. A long one is
+// folded, and the fold says how long it is. The page says where it stands that it is the directorate's reading.
+const LONG_COMMENT = 1500;
+const commentLicence = body => [...new Set(body.provenance.map(p => p.attribution + ". Lisens: " + (p.licence_verified ? (p.licence || "ikke oppgitt") + " (bekreftet)."
+  : (p.licence || "ikke oppgitt").replace(/\s*\(.*\)$/, "") + " (" + licenceNote(p.licence) + ").")))].join(" ");
+const issuersOf = rows => [...new Set(rows.map(r => r.issuer))].map(i => i + "s").join(" og ");
+function commentsBlock(body) {
+  const rows = body.data;
+  return el("section", { class: "group", id: "liste-kommentar", tabindex: "-1", "aria-label": issuersOf(rows) + " kommentar" },
+    el("h3", {}, issuersOf(rows) + (rows.length > 1 ? " kommentarer " : " kommentar "), el("span", { class: "tag draft" }, "Direktoratets tolkning"), licenceNotConfirmed()),
+    el("p", { class: "soft" }, "Teksten under er direktoratets egen tolkning av paragrafen, med direktoratets egne ord, uendret og uforkortet. ",
+      "Den er ikke lovens tekst og ikke dette prosjektets syn. ", commentLicence(body)),
+    rows.map(c => el("article", { class: "comment" },
+      el("p", {}, "Fra rundskrivet ", el("a", { href: c.page_url, rel: "noopener" }, c.rundskriv), " · ",
+        c.last_changed ? "Siste faglige endring " + day(c.last_changed) : "Siste faglige endring er ikke oppgitt", " · ",
+        el("a", { href: c.section_url, rel: "noopener" }, "Les kommentaren hos " + c.issuer)),
+      c.comment.length > LONG_COMMENT
+        ? el("details", { class: "lawtext" }, el("summary", {}, "Vis hele kommentaren (" + number(c.comment.length) + " tegn)"), el("div", { class: "text" }, c.comment))
+        : el("div", { class: "text" }, c.comment))),
+    caveats(body));
+}
+// On a law's page: how many of its sections have a comment, and a link to each.
+function commentedSections(body) {
+  const rows = body.data, seen = new Set();
+  const sections = rows.filter(r => !seen.has(r.section_id) && seen.add(r.section_id));
+  return el("section", { class: "group", id: "liste-kommentar", tabindex: "-1", "aria-label": "Paragrafer med kommentar fra direktoratet" },
+    el("h3", {}, "Paragrafer med " + issuersOf(rows) + " kommentar (" + number(sections.length) + ") ", el("span", { class: "tag draft" }, "Direktoratets tolkning"), licenceNotConfirmed()),
+    el("p", { class: "soft" }, number(sections.length) + (sections.length === 1 ? " paragraf" : " paragrafer") + " i dokumentet har en kommentar fra " + [...new Set(rows.map(r => r.issuer))].join(" og ") +
+      " i et rundskriv «med kommentarer». Kommentaren står med direktoratets egne ord på siden for paragrafen. Den er direktoratets tolkning, ikke lovens tekst og ikke dette prosjektets syn. ", commentLicence(body)),
+    el("ul", { class: "list" }, sections.map(r => el("li", {}, link("section/" + enc(r.section_id), sectionName(r.section_number) + (r.section_title && !r.section_title.startsWith("§") ? " " + r.section_title : "")),
+      r.last_changed ? el("span", { class: "tag", style: "margin-left:8px" }, "siste faglige endring " + day(r.last_changed)) : null))));
+}
