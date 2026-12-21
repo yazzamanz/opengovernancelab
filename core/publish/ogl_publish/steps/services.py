@@ -147,6 +147,16 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     build.check_none("services: every legal basis has a role the page knows", [f"{b['service_type_id']} {b['ref']}" for b in basis_rows if b["role"] not in ROLES])
     build.check_none("services: a legal basis that is in the build stands in the law it names",
                      [f"{b['service_type_id']} {b['ref']}" for b in basis_rows if b["in_build"] and sections[b["section_id"]] != b["document_id"]])
+    # Issue #225: the lab and the kommune page must agree on which sections a service area rests on. A service area's linked
+    # section is one its service types are read from, or the link says why not; a reason on a section that is among them is stale.
+    if "service_area_link" in build.tables:
+        read_from: dict[str, set[str]] = {}
+        for row in type_rows:
+            if row["service_area_id"]:
+                read_from.setdefault(row["service_area_id"], set()).update(b["section_id"] for b in basis_rows if b["service_type_id"] == row["id"] and b["section_id"])
+        build.check_none("services: a service area's linked section is one its service types are read from, or the link says why not",
+                         sorted(f"{r['service_area_id']} {r['section_id']}" for r in build.rows("service_area_link") if r["service_area_id"] in read_from
+                                and (r["section_id"] in read_from[r["service_area_id"]]) == bool(r["outside_service_types"])))
     build.check_none("services: no service type is there twice", [k for k, n in Counter(r["id"] for r in type_rows).items() if n > 1])
     build.check("services: the catalogue was read whole", len(service_rows) >= FEWEST_SERVICES, f"{len(service_rows)} services; at least {FEWEST_SERVICES}")
     build.check_none("services: no catalogue service is there twice", [k for k, n in Counter(r["id"] for r in service_rows).items() if n > 1])

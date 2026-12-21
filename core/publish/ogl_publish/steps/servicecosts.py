@@ -70,6 +70,7 @@ SERVICE_AREA_LINK = Table(
         Column("age_rule_section_id", description="the section that states the age, where one does and it is a section of this build"),
         Column("age_rule_ref", description="the provision that states the age, as written by the project"),
         Column("evidence", description="the project's own sentence on why the section and the group are set together"),
+        Column("outside_service_types", description="why the section is not one the area's service types are read from, in the project's words; empty when it is one (issue #225)"),
         Column("no_cost_line_reason", description="for a planning group (basis not_age_limited) that no line of cost is set against: the project's own sentence on why; empty otherwise"),
         Column("link_class", nullable=False, description="curated on every row"), Column("review_status", nullable=False, description="unreviewed on every row; a hard check holds it there"),
     ))
@@ -155,7 +156,9 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
         "id": link["id"], "service_area_id": link["from"], "label": link["service_area_label"], "level": link["level"], "group_id": link["to"], "basis": link["basis"],
         "section_id": (link.get("legal_basis") or {}).get("section"), "document_id": (link.get("legal_basis") or {}).get("document"),
         "age_rule_section_id": (link.get("age_rule_source") or {}).get("section") if (link.get("age_rule_source") or {}).get("section") in sections else None,
-        "age_rule_ref": (link.get("age_rule_source") or {}).get("ref"), "evidence": link.get("evidence"), "no_cost_line_reason": link.get("no_cost_line_reason") or None,
+        "age_rule_ref": (link.get("age_rule_source") or {}).get("ref"), "evidence": link.get("evidence"),
+        "outside_service_types": link.get("outside_service_types") or None,
+        "no_cost_line_reason": link.get("no_cost_line_reason") or None,
         "link_class": link["link_class"], "review_status": link["review_status"],
     } for link in links]
     build.add(SERVICE_AREA_LINK, link_rows)

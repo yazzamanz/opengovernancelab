@@ -138,6 +138,8 @@ def group_links(
                 "legal_basis": _legal(area["legal_basis"], index, laws),
                 "age_rule_source": _legal(area["age_rule_source"], index, laws) if area["age_rule_source"] else None,
                 "evidence": area["evidence"],
+                # Why the section is not one the area's service types are read from; empty when it is one (issue #225).
+                "outside_service_types": area.get("outside_service_types") or None,
                 # why no line of cost is set against this planning group, in the project's own words; None when one is
                 "no_cost_line_reason": area.get("no_cost_line_reason") or None,
             }

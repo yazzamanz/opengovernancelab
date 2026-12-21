@@ -47,6 +47,10 @@ SEARCH_LANGUAGE = ("Bokmål and nynorsk: every law and regulation in the build i
                    "the bokmål file.")
 SEARCH_SIGN = ("The sign § is not searched for, and a number is found wherever it stands in the text. "
                "To find a section by its number use /v1/lookup with the document and the number.")
+CITE_READS = ("A citation is read as a document's name, the sign § and a section number. The name is the document's title, the name in brackets "
+              "at the end of the title, its short title or the abbreviation after the dash in it, or its id with LOV- or FOR- before the date and "
+              "number. A name read from the title or a bracket is used only when no document has it as its short title or id. Capital letters, a full stop at the end and a genitive s are not told apart; nothing else is guessed, and a name that is "
+              "no document's in the build gives no answer. A section that stands for a run of sections is not found by one number in the run.")
 
 
 class ApiError(Exception):
@@ -234,6 +238,74 @@ def document_referred_by(request: Request) -> Answer:
     """References that land on the document or on any section of it."""
     request.one("document", request.path_args["id"])
     return _references(request, "to_document_id", request.path_args["id"], ("reference",))
+
+
+# A citation as lawyers write it: "matloven § 7", "matl. § 7", "LOV-2003-12-19-124 § 7 annet ledd". The number is digits with
+# hyphens and at most one letter after it ("7 a", "1-1a"); words after the number, such as "annet ledd", are left alone.
+CITATION = re.compile(r"^\s*(?P<name>[^§]+?)[\s,]*§\s*(?P<number>\d+(?:-\d+)*(?:\s?[a-zæøå](?![\w]))?)(?:[\s,.;].*)?$", re.IGNORECASE | re.DOTALL)
+
+
+def _name(text: str | None) -> str:
+    """A name as compared: lower case, one space between words, no full stop at the end."""
+    return re.sub(r"\s+", " ", (text or "").lower()).strip().rstrip(".").strip()
+
+
+def citation_names(kind: str, lov_id: str | None, title: str | None, short_title: str | None) -> tuple[set[str], set[str]]:
+    """The names a citation may give one document by, in two ranks. The first is the document's own short name: its short title,
+    each side of the dash in it, each of those without a bracket at the end ("Grunnloven (bokmål) – Grl."), and its id with LOV-
+    or FOR-. The second is read from longer text: the title, and the name in brackets at the end of the title or the short title
+    ("(matloven)", "(TEK17)"). An amending act often carries the same bracket, so the second rank is asked only when no document
+    has the name in the first. The portal's static reader (reader.js, citeNames) holds the same rule."""
+    own: set[str] = set()
+    if short_title:
+        for part in [short_title, *re.split(r"\s[–-]\s", short_title)]:
+            own.add(_name(part))
+            own.add(_name(re.sub(r"\s*\([^()]*\)\s*$", "", part)))
+    if lov_id:
+        prefix = "lov-" if kind == "law" else "for-"
+        own.add(prefix + lov_id.lower())
+        if lov_id.endswith("-0"):  # a statute Lovdata writes without a number has number 0 in the build (LOV-1967-02-10)
+            own.add(prefix + lov_id[:-2].lower())
+    read = {_name(title)}
+    for text in (title, short_title):
+        bracket = re.search(r"\(([^()]+)\)\s*$", text or "")
+        if bracket:
+            read.add(_name(bracket.group(1)))
+    own.discard("")
+    read.discard("")
+    return own, read
+
+
+def read_citation(query: str) -> tuple[str, str] | None:
+    """The name and the section number a query cites, or None when it is not read as a citation."""
+    found = CITATION.match(query)
+    if not found:
+        return None
+    name = _name(found.group("name"))
+    return (name, re.sub(r"\s+", "", found.group("number")).lower()) if name else None
+
+
+def cite(request: Request) -> Answer:
+    query = request.get("q") or ""
+    read = read_citation(query)
+    if read is None:
+        return Answer({"name": None, "number": None, "documents": [], "sections": []}, ("document", "section"), caveats=(CITE_READS, CURRENT_LAW_ONLY))
+    name, number = read
+    documents = [(d, citation_names(d["kind"], d["lov_id"], d["title"], d["short_title"]))
+                 for d in request.rows('SELECT id, kind, lov_id, title, short_title FROM "document"', ())]
+    matched: list[dict] = []
+    for asked in (name, name[:-1]) if name.endswith("s") else (name,):  # "matlovens § 7" is read as "matloven" when no name has the s
+        for rank in (0, 1):
+            matched = matched or [d for d, names in documents if asked in names[rank]]
+    matched.sort(key=lambda d: (d["kind"] != "law", d["id"]))
+    sections = []
+    for document in matched:
+        rows = request.rows('SELECT id, document_id, number, title, status FROM "section" WHERE document_id = ? ORDER BY ordinal, id', (document["id"],))
+        sections += [{**r, "document_title": document["title"], "document_short_title": document["short_title"]}
+                     for r in rows if re.sub(r"\s+", "", r["number"] or "").lower() == number]
+    shared = any(sum(s["document_id"] == d["id"] for s in sections) > 1 for d in matched)
+    data = {"name": name, "number": number, "documents": [{k: d[k] for k in ("id", "kind", "title", "short_title")} for d in matched], "sections": sections}
+    return Answer(data, ("document", "section"), caveats=(*((SHARED_NUMBER,) if shared else ()), CITE_READS, CURRENT_LAW_ONLY))
 
 
 def search(request: Request) -> Answer:
@@ -550,8 +622,9 @@ def document_changed_sections(request: Request) -> Answer:
 
 SERVICE_AREAS_ARE = ("A service area is a group of services a kommune provides, such as barnehage or barnevern. The link from a section of a law to a "
                      "service area is written by this project: the section that sets up the service, and the age group it is for. No person who "
-                     "knows the field has gone through the links; each is a draft for a person to judge. A service area rests on many provisions, "
-                     "and only the one the project has written down is linked.")
+                     "knows the field has gone through the links; each is a draft for a person to judge. A service area rests on many provisions. "
+                     "Those linked are the section of the age group and the sections the project's draft service types in the area are read from, "
+                     "each with its role; the figures belong to the area, and so stand beside each of them.")
 SERVICE_FIGURES = ("The figures are for the whole service area, not for the section: nothing here says what one provision costs. They are the kommuner's "
                    "accounts for the latest year in SSB's KOSTRA (the kommune with its enterprises), not budgets, and the users SSB counts. A national "
                    "figure is the sum of the kommuner that have a figure; SSB withholds small counts for single kommuner, so the sum can be lower "
@@ -568,17 +641,57 @@ def _has_service_areas(db: sqlite3.Connection) -> None:
         raise ApiError(404, "this build has no service areas")
 
 
-def service_areas_of(db: sqlite3.Connection, where: str = "", args: tuple[Any, ...] = ()) -> list[dict[str, Any]]:
-    """Service areas whole: the sections each is linked from, its age groups, and its lines of cost summed over the kommuner."""
+def _area_sections(db: sqlite3.Connection) -> dict[str, list[dict[str, Any]]]:
+    """Every section a service area rests on, from one place (issue #225).
+
+    Two curated sources say how an area meets the law: its link (``service_area_link``, the section the age group is set
+    against) and the sections its service types are read from (``service_type_basis``, each with a role). Both are drafts.
+    Each section is given once, with the roles the service types give it and whether the link stands on it. The link's
+    section comes first, then the types' in the order the project wrote them.
+    """
+    found: dict[str, dict[str, dict[str, Any]]] = {}
+
+    def slot(area: str, section: str) -> dict[str, Any]:
+        return found.setdefault(area, {}).setdefault(section, {"section_id": section, "roles": [], "service_type_ids": [], "area_link": False, "outside_service_types": None})
+
+    for row in db.execute('SELECT service_area_id, section_id, outside_service_types FROM "service_area_link" ORDER BY service_area_id, id'):
+        entry = slot(row["service_area_id"], row["section_id"])
+        entry["area_link"], entry["outside_service_types"] = True, entry["outside_service_types"] or row["outside_service_types"]
+    if _has_table(db, "service_type_basis"):
+        for row in db.execute('SELECT t.service_area_id, b.service_type_id, b.role, b.section_id FROM "service_type_basis" AS b JOIN "service_type" AS t ON t.id = b.service_type_id '
+                              'WHERE t.service_area_id IS NOT NULL AND b.section_id IS NOT NULL ORDER BY t.service_area_id, t.id, b.ordinal'):
+            entry = slot(row["service_area_id"], row["section_id"])
+            if row["role"] not in entry["roles"]:
+                entry["roles"].append(row["role"])
+            if row["service_type_id"] not in entry["service_type_ids"]:
+                entry["service_type_ids"].append(row["service_type_id"])
+    named = {r["id"]: dict(r) for r in db.execute(
+        'SELECT s.id, s.number AS section_number, s.title AS section_title, s.document_id, d.title AS document_title, d.short_title AS document_short_title '
+        'FROM "section" AS s JOIN "document" AS d ON d.id = s.document_id WHERE s.id IN (SELECT section_id FROM "service_area_link"'
+        + (' UNION SELECT section_id FROM "service_type_basis"' if _has_table(db, "service_type_basis") else "") + ")")}
+    return {area: [dict(entry, **{k: v for k, v in named[key].items() if k != "id"}) for key, entry in sections.items() if key in named]
+            for area, sections in found.items()}
+
+
+def service_areas_of(db: sqlite3.Connection, area_id: str | None = None, section_id: str | None = None) -> list[dict[str, Any]]:
+    """Service areas whole: the sections each rests on, its links and age groups, and its lines of cost summed over the kommuner.
+
+    With ``section_id``, the areas that rest on that section: through the link or through a service type read from it (issue #225).
+    """
+    sections = _area_sections(db)
     links = [dict(r) for r in db.execute(
         'SELECT l.*, s.number AS section_number, s.title AS section_title, d.title AS document_title, d.short_title AS document_short_title '
-        'FROM "service_area_link" AS l JOIN "section" AS s ON s.id = l.section_id JOIN "document" AS d ON d.id = l.document_id '
-        f'WHERE l.service_area_id IN (SELECT service_area_id FROM "service_area_link" {where}) ORDER BY l.service_area_id, l.id', args)]
+        'FROM "service_area_link" AS l JOIN "section" AS s ON s.id = l.section_id JOIN "document" AS d ON d.id = l.document_id ORDER BY l.service_area_id, l.id')]
     areas: dict[str, dict[str, Any]] = {}
     for link in links:
-        area = areas.setdefault(link["service_area_id"], {"id": link["service_area_id"], "label": link["label"], "level": link["level"], "links": [], "cost_lines": []})
+        if area_id is not None and link["service_area_id"] != area_id:
+            continue
+        if section_id is not None and not any(e["section_id"] == section_id for e in sections.get(link["service_area_id"], [])):
+            continue
+        area = areas.setdefault(link["service_area_id"], {"id": link["service_area_id"], "label": link["label"], "level": link["level"],
+                                                          "sections": sections.get(link["service_area_id"], []), "links": [], "cost_lines": []})
         area["links"].append({k: link[k] for k in ("id", "group_id", "basis", "section_id", "section_number", "section_title", "document_id", "document_title",
-                                                   "document_short_title", "age_rule_section_id", "age_rule_ref", "evidence", "no_cost_line_reason", "link_class", "review_status")})
+                                                   "document_short_title", "age_rule_section_id", "age_rule_ref", "evidence", "outside_service_types", "no_cost_line_reason", "link_class", "review_status")})
     for key, area in areas.items():
         area["cost_lines"] = [dict(r, functions=json.loads(r["functions"])) for r in map(dict, db.execute('SELECT * FROM "service_area_cost" WHERE service_area_id = ? ORDER BY id', (key,)))]
     if _has_table(db, "service_type"):
@@ -593,7 +706,7 @@ def service_areas_of(db: sqlite3.Connection, where: str = "", args: tuple[Any, .
 
 def area_tables(db: sqlite3.Connection) -> tuple[str, ...]:
     """The tables an answer about service areas is made of: with service types in the build, their description is in it too."""
-    return SERVICE_TABLES + (("service_type",) if _has_table(db, "service_type") else ())
+    return SERVICE_TABLES + (("service_type", "service_type_basis") if _has_table(db, "service_type") else ())
 
 
 def _area_caveats(db: sqlite3.Connection, *more: str) -> tuple[str, ...]:
@@ -608,17 +721,17 @@ def service_areas(request: Request) -> Answer:
 
 def service_area(request: Request) -> Answer:
     _has_service_areas(request.db)
-    found = service_areas_of(request.db, "WHERE service_area_id = ?", (request.path_args["id"],))
+    found = service_areas_of(request.db, area_id=request.path_args["id"])
     if not found:
         raise ApiError(404, f"no service area has the id {request.path_args['id']!r} in this build")
     return Answer(found[0], area_tables(request.db), statements=CURATED, caveats=_area_caveats(request.db))
 
 
 def section_service_areas(request: Request) -> Answer:
-    """The service areas the project has linked from this section: none for nearly every section."""
+    """The service areas that rest on this section, through the project's link or a service type read from it: none for nearly every section."""
     _has_service_areas(request.db)
     request.one("section", request.path_args["id"])
-    return Answer(service_areas_of(request.db, "WHERE section_id = ?", (request.path_args["id"],)), area_tables(request.db), statements=CURATED,
+    return Answer(service_areas_of(request.db, section_id=request.path_args["id"]), area_tables(request.db), statements=CURATED,
                   caveats=_area_caveats(request.db))
 
 
@@ -1291,7 +1404,8 @@ NORWEGIAN: dict[str, str] = {
     SERVICE_AREAS_ARE: ("Et tjenesteområde er en gruppe tjenester kommunen yter, som barnehage eller barnevern. Koblingen fra en paragraf til et "
                         "tjenesteområde er skrevet av dette prosjektet: paragrafen som setter opp tjenesten, og aldersgruppen den er for. Ingen som "
                         "kjenner fagfeltet, har gått gjennom koblingene; hver av dem er et utkast en person må vurdere. Et tjenesteområde hviler på "
-                        "mange bestemmelser, og bare den prosjektet har skrevet ned, er koblet."),
+                        "mange bestemmelser. Koblet er paragrafen aldersgruppen er satt mot, og paragrafene prosjektets utkast til tjenestetyper i "
+                        "området er lest ut av, hver med sin rolle; tallene gjelder området og står derfor ved hver av dem."),
     FORECAST_IS: ("Framskrevne innbyggere er SSBs befolkningsframskriving for aldersgruppen i kommunen, i tre alternativer: hovedalternativet (MMMM), lav "
                   "nasjonal vekst (LLML) og høy nasjonal vekst (HHMH). Den framskrevne kostnaden er prosjektets egen utregning, ikke SSBs og ikke en "
                   "prognose for noe budsjett: linjens netto driftsutgifter i regnskapsåret ganget med framskrevne innbyggere delt på innbyggere i dag, i "
@@ -1354,6 +1468,10 @@ NORWEGIAN: dict[str, str] = {
                       "på bokmål: filene har den på bokmål og nynorsk under samme id, og bygget beholder bokmålsfilen."),
     SEARCH_SIGN: ("Tegnet § søkes det ikke etter, og et tall finnes hvor som helst i teksten. "
                   "For å finne en paragraf etter nummer, slå opp på dokument og nummer."),
+    CITE_READS: ("En henvisning leses som et dokuments navn, tegnet § og et paragrafnummer. Navnet er dokumentets tittel, navnet i parentes til "
+                 "slutt i tittelen, korttittelen eller forkortelsen etter tankestreken i den, eller id-en med LOV- eller FOR- foran dato og nummer. "
+                 "Et navn fra tittelen eller en parentes brukes bare når ingen dokumenter har det som korttittel eller id. Store og små bokstaver, punktum til slutt og en genitivs-s skilles ikke; ellers gjettes det ikke, og et navn som ikke er et "
+                 "dokuments i bygget, gir ikke noe svar. En paragraf som står for en rekke paragrafer, finnes ikke på ett nummer i rekken."),
 }
 
 ROUTES: tuple[Route, ...] = (
@@ -1427,6 +1545,8 @@ ROUTES: tuple[Route, ...] = (
     Route("/v1/eu-acts/{act}", "The documents that link one EU act", eu_act, (RELATION, *PAGING), ("eu_act_document",)),
     Route("/v1/lookup", "Sections of a document by number; may be more than one", lookup,
           (Param("document", "document id", True), Param("number", "section number as in the field number", True)), ("section",)),
+    Route("/v1/cite", "A citation such as \"matloven § 7\" read as the sections it names; none when it is not read as one (issue #223)", cite,
+          (Param("q", "a document's name or id, the sign § and a section number", True),), ("document", "section")),
     Route("/v1/search", "Word search in section text or document titles (value case 12, first step)", search,
           (Param("q", "words to find", True), Param("in", "section (default) or document"), Param("limit", f"1 to {MAX_LIMIT}")), ("section", "document")),
 )
