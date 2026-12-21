@@ -102,8 +102,10 @@ def test_the_search_field_keeps_the_words_on_the_search_page_and_is_emptied_on_a
     walk = found["__walk"]
     assert walk["before"]["q"] == "barnehage*" and "treff på «barnehage*»" in walk["before"]["title"]
     assert walk["after"] == {"q": "", "title": "Bidra til Lovgraf Norge – Lovgraf Norge"} and walk["home"] == SITE
+    assert walk["anchor"] == {"q": "", "title": SITE}   # a place on the front page shows the front page
+    assert walk["form"]["q"] == "barnehage*" and "treff på «barnehage*»" in walk["form"]["h1"]   # the form lies under the search, which is still shown
 
 
 def test_the_waiting_line_is_a_status_and_a_failure_is_an_alert():
     assert 'show(el("p", { class: "soft", role: "status" }, "Henter …"));' in ROUTER
-    assert 'el("h1", { class: "small" }, "Det gikk ikke"), el("p", { class: "error", role: "alert" }' in (SRC / "core.js").read_text("utf-8")
+    assert 'el("h1", { class: "small" }, "Det gikk ikke"), el("p", { class: "error", role: "alert" }, error.message)' in (SRC / "core.js").read_text("utf-8")

@@ -32,7 +32,17 @@ async function one(hash) {
   frame.contentWindow.location.hash = "bidra"; await wait(800);
   const after = { q: doc.getElementById("q").value, title: doc.title };
   frame.contentWindow.location.hash = ""; await wait(800);
-  rows.push({ hash: "__walk", before, after, home: doc.title });
+  const home = doc.title;
+  // From a search to a place on the front page: the front page is shown, so the field is emptied there too.
+  frame.contentWindow.location.hash = "search/section/barnehage*"; await wait(800);
+  frame.contentWindow.location.hash = "om-dataene"; await wait(800);
+  const anchor = { q: doc.getElementById("q").value, title: doc.title };
+  // From a search to the form at the foot of the page: the search is still what the page shows, and keeps its words.
+  frame.contentWindow.location.hash = "search/section/barnehage*"; await wait(800);
+  frame.contentWindow.location.hash = "feedback"; await wait(500);
+  const form = { q: doc.getElementById("q").value, h1: doc.querySelector("#view h1").textContent };
+  const failed = await one("form/finnes-ikke-i-bygget");
+  rows.push({ hash: "__walk", before, after, home, anchor, form, failed });
   document.getElementById("found").textContent = JSON.stringify(rows);
 })();
 </script>

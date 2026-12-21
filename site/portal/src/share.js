@@ -194,8 +194,10 @@ function route() {
   if (name === "utforsk") { exploreView.open(); return; }  // the full-screen view lies over the page; every other address closes it
   exploreView.close();
   if (name === "feedback") { document.getElementById("feedback").scrollIntoView(); document.getElementById("feedback-message").focus({ preventScroll: true }); return; }
+  // The last search does not stand above another page. #utforsk and #feedback return above: they lie over or under the
+  // view that is shown and do not change it, so a search that is still on the page keeps its words in the field.
+  if (name !== "search") document.getElementById("q").value = "";
   if (ANCHORS.includes(name)) { home().then(() => { arrived(""); const target = document.getElementById(name); if (target) target.scrollIntoView(); }).catch(fail); return; }
-  if (name !== "search") document.getElementById("q").value = "";   // the last search does not stand above another page
   show(el("p", { class: "soft", role: "status" }, "Henter …"));
   let shown = name;
   const go = name === "search" ? search(args[0], args.slice(1).join("/")) : name === "section" ? section(args.join("/")) : name === "document" ? documentView(args.join("/"))
