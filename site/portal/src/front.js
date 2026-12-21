@@ -146,6 +146,7 @@ async function home() {
     el("li", {}, body ? "Lovdata endret sist lovene " + day(dates.laws) + " og forskriftene " + day(dates.regulations) + ". Portalen følger ikke med før et nytt bygg er lagt ut." : "Datoen for lovdataene kunne ikke hentes."),
     el("li", {}, "Skjemaene er fra Oppgaveregisteret hos Brønnøysundregistrene. Lisensen for de dataene er ikke bekreftet av utgiveren, og de vises med det forbeholdet."),
     el("li", {}, "Bare lover og sentrale forskrifter som gjelder nå, er med. Et dokument som ikke er her, er ikke dermed opphevet."),
+    body && (body.data.tables || []).some(t => t.table === "accuracy_figure") ? el("li", {}, link("accuracy", "Hvor godt treffer lovgrafen?"), " Tall fra et lite utvalg, med feilene som ble funnet.") : "",
     el("li", {}, "Dette er data lest av et program. Det er ikke juridisk rådgivning, og det er ikke en uttalelse om hva som er gjeldende rett."),
     el("li", {}, el("strong", {}, "Dette er en betaversjon. "), "Innholdet kan ha feil og mangler, og sidene endres uten varsel."),
     el("li", {}, "Lovgraf Norge er utviklet av en privatperson, Jan Eivind Raa Danielsen, som et personlig initiativ under navnet Open Governance Lab. Det er ikke en tjeneste fra en offentlig myndighet, og ingen myndighet står bak innholdet."),

@@ -3,9 +3,16 @@
     python core/ontology/lab/run_graph_accuracy.py draw LAWS_PACK REGULATIONS_PACK FORM_LINKS.json
     python core/ontology/lab/run_graph_accuracy.py sheet LAWS_PACK REGULATIONS_PACK FORM_LINKS.json --out DIR
 
+    python core/ontology/lab/run_graph_accuracy.py compare LAWS_PACK REGULATIONS_PACK FORM_LINKS.json --graph GRAPH.json --code COMMIT
+    python core/ontology/lab/run_graph_accuracy.py result --out graph_accuracy.json
+
 ``draw`` writes ``graph_accuracy_test/sample.json``. ``sheet`` writes the places to read into ``DIR``, which is
 outside the repository. Neither opens the law graph, and neither uses the graph's parser: the packs are read here, on
 their own, so that a fault in the parser is not also a fault in the count.
+
+``compare`` is the first command that opens the graph. It writes the graph's answer for the sample to
+``graph_answer.json``. ``result`` needs no pack and no graph: it puts the committed count beside the committed answer
+and writes the rows and the figures for the build (``ogl_ontology.accuracy``).
 
 The questions, the draw and the rules are in ``graph_accuracy_test/README.md``.
 """
@@ -25,6 +32,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from lxml import html
+
+from ogl_ontology.accuracy import measure
 
 HERE = Path(__file__).with_name("graph_accuracy_test")
 SALT = "graph-accuracy-1|"
@@ -287,14 +296,64 @@ def link_sheet(links: list[dict], chosen: list[str]) -> list[dict]:
              "title": by_id[i]["title_as_written"], "code": (by_id[i]["target_url"] or "").split("/§")[0].replace("https://lovdata.no/", "")} for i in chosen]
 
 
+def answer_of_the_graph(graph: dict, documents: list[Document], sample: dict, links: list[dict], count: list[dict], stated: list[dict]) -> dict:
+    """What the graph has for the sampled sections, by place, and where the sampled links landed."""
+    from ogl_ontology.lawgraph import HEADER_BASIS, LawGraph
+
+    law_graph = LawGraph(graph["nodes"], graph["edges"])
+    ours = {d.id: d for d in documents}
+    anchors = {d.id: {p.anchor for p in d.places if p.anchor} for d in documents}
+    wanted = {s["section"] for group in sample["sections"].values() for s in group}
+    found: dict[str, set[tuple[str, str]]] = {s: set() for s in sorted(wanted)}
+    for edge in graph["edges"]:
+        if edge["to"] not in wanted or edge["type"] not in ("HENVISER_TIL", "HJEMLER", "ENDRER", "OPPHEVER"):
+            continue
+        section, document = law_graph.section_of(edge["from"]), law_graph.document_of(edge["from"])
+        if section == edge["to"]:
+            continue  # the section naming itself
+        anchor = section.split(":", 2)[2] if section else None
+        # A document with no articles has sections the graph makes from its parts. In the packs that is text outside sections.
+        place = anchor if anchor in anchors[document] else "header" if edge.get("evidence") == HEADER_BASIS else "outside"
+        found[edge["to"]].add((document, place))
+    by_id, landed = {r["id"]: r for r in links}, {}
+    for row in stated:
+        link = by_id[row["link"]]
+        numbers = {p.number for p in ours[row["document"]].places} if row["document"] in ours else set()
+        same = [r for r in links if (r["form_id"], r["reference_as_written"], r["title_as_written"]) == (link["form_id"], link["reference_as_written"], link["title_as_written"])]
+        number_of = lambda r: law_graph.sections[r["to_id"]]["number"] if r["to_id"] in law_graph.sections else None  # noqa: E731
+        landed[link["id"]] = {
+            "form": link["form_title"], "reference": link["reference_as_written"], "title": link["title_as_written"],
+            "landed_document": law_graph.document_of(link["to_id"]) if link["to_id"] else None, "landed_number": number_of(link),
+            "document_in_packs": row["document"] in ours, "numbers_in_packs": [n for n in row["numbers"] if n in numbers],
+            "statement_lands_on": sorted({number_of(r) for r in same} - {None}) if row["numbers"] else []}
+    named = {s["law"] for group in sample["sections"].values() for s in group} | {d for places in found.values() for d, _ in places}
+    named |= {r["document"] for r in count if r["answer"] != "no"}
+    title = lambda d: re.split(r"\s+[–-]\s+", d.short)[0] or d.title  # noqa: E731
+    return {"documents": {d: title(ours[d]) for d in sorted(named)},
+            "sections": {s: [{"document": d, "place": p} for d, p in sorted(places)] for s, places in found.items()}, "links": landed}
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    parser.add_argument("command", choices=("draw", "sheet"))
-    parser.add_argument("laws", type=Path)
-    parser.add_argument("regulations", type=Path)
-    parser.add_argument("form_links", type=Path)
+    parser.add_argument("command", choices=("draw", "sheet", "compare", "result"))
+    parser.add_argument("laws", type=Path, nargs="?")
+    parser.add_argument("regulations", type=Path, nargs="?")
+    parser.add_argument("form_links", type=Path, nargs="?")
+    parser.add_argument("--graph", type=Path, help="compare: the law graph made from the same two packs")
+    parser.add_argument("--code", help="compare: the commit the graph was made with")
     parser.add_argument("--out", type=Path)
     args = parser.parse_args(argv)
+    kept = lambda name: json.loads((HERE / f"{name}.json").read_text("utf-8"))  # noqa: E731
+    if args.command == "result":
+        if args.out is None:
+            parser.error("result needs --out")
+        result = measure(kept("sample"), kept("count_sections"), kept("count_links"), kept("graph_answer"), kept("second_reading"))
+        args.out.parent.mkdir(parents=True, exist_ok=True)
+        args.out.write_text(json.dumps(result, ensure_ascii=False, indent=1, sort_keys=True) + "\n", "utf-8")
+        print(json.dumps(result["figures"], ensure_ascii=False, indent=1))
+        return 0
+    if args.form_links is None:
+        parser.error(f"{args.command} needs the two packs and the form links")
     links = json.loads(args.form_links.read_text("utf-8"))
     documents = read_packs(args.laws, args.regulations)
     if args.command == "draw":
@@ -303,6 +362,14 @@ def main(argv: list[str] | None = None) -> int:
                             (("laws_pack", args.laws), ("regulations_pack", args.regulations), ("form_links", args.form_links))}
         (HERE / "sample.json").write_text(json.dumps(sample, ensure_ascii=False, indent=1) + "\n", "utf-8")
         print(json.dumps({k: v for k, v in sample.items() if k != "links"}, ensure_ascii=False, indent=1))
+        return 0
+    if args.command == "compare":
+        if not (args.graph and args.code):
+            parser.error("compare needs --graph and --code")
+        graph = json.loads(args.graph.read_text("utf-8"))
+        answer = {"measured": {"code": args.code, "pack_dates": graph["meta"]["pack_dates"]},
+                  **answer_of_the_graph(graph, documents, kept("sample"), links, kept("count_sections")["rows"], kept("count_links")["rows"])}
+        (HERE / "graph_answer.json").write_text(json.dumps(answer, ensure_ascii=False, indent=1) + "\n", "utf-8")
         return 0
     if args.out is None:
         parser.error("sheet needs --out")

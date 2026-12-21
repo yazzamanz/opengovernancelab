@@ -200,3 +200,18 @@
   article.comment { margin: 0 0 18px; }
   article.comment > p { margin: 0 0 8px; overflow-wrap: anywhere; }
   @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
+
+  /* tellingen av hvor godt grafen treffer */
+  .counted { width: 100%; border-collapse: collapse; margin: 16px 0 24px; }
+  .counted caption { text-align: left; font-weight: 500; padding-bottom: 8px; }
+  .counted th, .counted td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: right; font-variant-numeric: tabular-nums; }
+  .counted thead th { font-size: .9rem; font-weight: 500; color: var(--soft); vertical-align: bottom; }
+  .counted th:first-child { text-align: left; font-weight: 400; padding-left: 0; }
+  @media (max-width: 40rem) {
+    .counted thead { position: absolute; left: -5000px; }
+    .counted tr { display: block; padding: 10px 0; border-bottom: 1px solid var(--line); }
+    .counted tbody th { display: block; padding: 0 0 4px; border: 0; }
+    .counted td { display: flex; justify-content: space-between; padding: 2px 0; border: 0; }
+    .counted td::before { content: attr(data-label); color: var(--soft); }
+  }
+  .fold summary { cursor: pointer; padding: 10px 0; }

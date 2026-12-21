@@ -1,0 +1,16 @@
+{
+ "read_by": "an AI session (builder)",
+ "read_on": "2026-12-21",
+ "review_status": "unreviewed",
+ "rows": [
+  {"section": "section:1999-03-26-14:kapittel-3-paragraf-2", "document": "forskrift:2017-12-12-2183", "place": "kapittel-3-paragraf-5", "verdict": "graph_wrong", "cause": "link_in_the_source", "note": "Lovdata's own link on the words § 3-2 goes to skatteloven. The words name the resolution's own § 3-2, where its tax rates stand."},
+  {"section": "section:1999-03-26-14:kapittel-3-paragraf-2", "document": "forskrift:2018-12-12-1992", "place": "kapittel-3-paragraf-5", "verdict": "graph_wrong", "cause": "link_in_the_source", "note": "Lovdata's own link on the words § 3-2 goes to skatteloven. The words name the resolution's own § 3-2, where its tax rates stand."},
+  {"section": "section:1999-03-26-14:kapittel-3-paragraf-2", "document": "forskrift:2019-12-13-1820", "place": "kapittel-3-paragraf-5", "verdict": "graph_wrong", "cause": "link_in_the_source", "note": "Lovdata's own link on the words § 3-2 goes to skatteloven. The words name the resolution's own § 3-2, where its tax rates stand."},
+  {"section": "section:1999-03-26-14:kapittel-3-paragraf-2", "document": "forskrift:2021-12-14-3571", "place": "kapittel-3-paragraf-5", "verdict": "graph_wrong", "cause": "link_in_the_source", "note": "Lovdata's own link on the words § 3-2 goes to skatteloven. The words name the resolution's own § 3-2, where its tax rates stand."},
+  {"section": "section:2011-11-25-44:kapittel-12-paragraf-1", "document": "law:2011-11-25-44", "place": "kapittel-11-paragraf-9", "verdict": "graph_missed", "cause": "link_in_the_source", "note": "Lovdata's own link on the words § 12-1 goes to verdipapirhandelloven. The list is of the law's own sections."},
+  {"section": "section:1999-07-02-62:kapittel-4-paragraf-2", "document": "forskrift:2001-12-21-1478", "place": "outside", "verdict": "graph_missed", "cause": "outside_sections", "note": "The words of adoption, before the text. The graph has the same legal basis from the regulation's header."},
+  {"section": "section:2001-06-15-93:kapittel-1-paragraf-6", "document": "forskrift:2005-08-29-941", "place": "outside", "verdict": "graph_missed", "cause": "outside_sections", "note": "The text stands outside the regulation's sections, which the graph does not read when a document has sections."},
+  {"section": "section:2014-06-20-43:kapittel-2-paragraf-1", "document": "forskrift:2003-04-25-486", "place": "outside", "verdict": "graph_missed", "cause": "outside_sections", "note": "The text stands outside the regulation's sections, which the graph does not read when a document has sections."},
+  {"section": "section:2014-06-20-43:kapittel-2-paragraf-1", "document": "forskrift:2007-12-21-1573", "place": "outside", "verdict": "graph_missed", "cause": "outside_sections", "note": "The text stands outside the regulation's sections, which the graph does not read when a document has sections."}
+ ]
+}

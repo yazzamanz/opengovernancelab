@@ -101,4 +101,38 @@ That a link lands on the stated section does not say that the section is the cor
 
 ## Changes after the first commit
 
-None so far.
+Before the count, after the draw:
+
+- `sheet` reads the 12 drawn sections from `sample.json`. It first made the whole draw again, which took four minutes and gave the same sections.
+
+After the count, when the graph had been opened:
+
+- **A place in a document without sections.** For a document with no articles the graph makes sections from its parts, such as a chapter. The count calls the same text "outside its sections". `compare` treats the two as one place. This turned two differences, both in references to helseforetaksloven § 5, into references found by both.
+- **A figure was added,** `uc5_whole_statement`: of the stated bases that name several sections, all in the packs, how many have a link to every one of them. The register's connector makes one link for each section, so a link that lands on one of several is not in itself incomplete. The figure takes the place of `lands_on_one_of_several`, which is not published.
+- No answer in the count was changed.
+
+## What was found
+
+| Figure | k of n | Share | 95 per cent interval |
+|---|---|---|---|
+| UC1 precision | 53 of 57 | 0.93 | 0.83 to 0.97 |
+| UC1 share found | 53 of 58 | 0.91 | 0.81 to 0.96 |
+| UC5 precision | 52 of 52 | 1.00 | 0.93 to 1.00 |
+| UC5 share found | 52 of 55 | 0.95 | 0.85 to 0.98 |
+| UC5 every section of a statement | 20 of 22 | 0.91 | 0.72 to 0.98 |
+
+The second reading changed none of them. Of the 58 references the count found, 34 are to one section, helseregisterloven § 6, and four of the twelve sections had none.
+
+- **Four references the graph has are wrong.** Four of Stortinget's yearly tax resolutions name their own § 3-2, and Lovdata's link on those words goes to skatteloven § 3-2. The graph follows the link.
+- **Five references are missing from the graph.** Four stand outside a regulation's sections, in the words of adoption or in the remarks, which the graph does not read. In the fifth, Lovdata's link on the words "§ 12-1" goes to another law.
+- **Three stated bases stop at the document.** Two forms write "§ 8-16, 1-ledd", which the connector reads as section 1. One writes "9-3" without a section sign.
+- **Two spans lose their middle.** Of "§ 7-10-34 til § 7-10-37" only the first and the last section have a link.
+
+## The files
+
+- `sample.json`: what was drawn, and the checksums of the packs and of the form links.
+- `count_sections.json`, `count_links.json`: the answers, one for each place and each link.
+- `graph_answer.json`: what the graph had, written by `compare`.
+- `second_reading.json`: the reason for every difference.
+
+`python core/ontology/lab/run_graph_accuracy.py result --out graph_accuracy.json` puts them together. The nightly build runs it, and the portal shows the result at `#accuracy`.
