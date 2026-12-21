@@ -2,7 +2,8 @@
 
     python core/ontology/lab/run_consultation_links.py --pages DIR/consultation_pages.jsonl --out DIR
 
-``--pages`` is the file ``python -m regjeringen consultation-pages`` wrote. A manifest next to it that says
+``--pages`` is the file ``python -m regjeringen consultation-pages`` wrote, or ``consultation_results.jsonl`` from the weekly
+``consultation-results``. A manifest next to it that says
 ``ok: false`` stops the run. With ``--graph corpus_graph.json`` each link to a law or regulation also says whether
 that document is in the law graph. Writes ``consultation_result_links.jsonl`` and ``consultation_result_links.summary.json``.
 """
@@ -24,7 +25,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--graph", type=Path, help="the law graph, to say whether a law or regulation target is in it")
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args(argv)
-    manifest = args.pages.with_name("consultation_pages.manifest.json")
+    own = args.pages.with_name(args.pages.stem + ".manifest.json")  # the weekly read names its manifest after its own file
+    manifest = own if own.exists() else args.pages.with_name("consultation_pages.manifest.json")
     if manifest.exists() and json.loads(manifest.read_text(encoding="utf-8")).get("ok") is False:
         print(f"error: {manifest} says the run failed its checks (ok: false). Its records are not used.", file=sys.stderr)
         return 1

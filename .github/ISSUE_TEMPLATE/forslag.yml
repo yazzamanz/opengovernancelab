@@ -1,0 +1,52 @@
+name: "Forslag til forbedring, med bilder"
+description: "Foreslå en forbedring av en side. Legg gjerne ved et bilde av hvordan det er i dag og ett av hvordan du ønsker det."
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: "Alt du skriver og legger ved her, er offentlig. Ikke ta med navn, kontaktopplysninger eller andre personopplysninger, heller ikke i bilder."
+  - type: dropdown
+    id: omrade
+    attributes:
+      label: Hvilket område gjelder det?
+      options:
+        - Paragrafer og hva som viser til dem
+        - Søk i lovteksten
+        - Paragrafens historikk og Stortingets vedtak
+        - Fra høring til vedtak
+        - EU-rettsakter
+        - Skjemaer og lovhjemler
+        - Kommunens oppgaver og plikter
+        - Brukere, kostnad og framskriving
+        - Lovlab (prøv en endring)
+        - Endringer og varsel
+        - Ta med videre og KI-assistent
+        - Roller («Vis som») og forsiden
+        - Dataene, kilder og lisens
+        - Annet
+    validations:
+      required: true
+  - type: input
+    id: side
+    attributes:
+      label: Adressen til siden
+      description: Kopier adressen fra nettleseren, med det som står etter tegnet «#».
+  - type: textarea
+    id: i-dag
+    attributes:
+      label: Slik er det i dag
+      description: Beskriv det, og dra inn et skjermbilde hvis du har. Sjekk at bildet ikke viser personopplysninger.
+    validations:
+      required: true
+  - type: textarea
+    id: onske
+    attributes:
+      label: Slik ønsker jeg det
+      description: Beskriv det, og dra inn et skjermbilde, en skisse eller et bilde fra et annet verktøy hvis du har.
+    validations:
+      required: true
+  - type: textarea
+    id: hvorfor
+    attributes:
+      label: Hva vil du bruke det til?
+      description: Hvilken oppgave eller beslutning hjelper det deg med, og hvilken rolle har du (for eksempel kommuneleder, utreder, høringsinstans)?

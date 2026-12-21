@@ -50,6 +50,13 @@ def allowed(address: str) -> str:
     raise NotAllowed(f"not an address this reader may request: {address}")
 
 
+def allowed_page(address: str) -> str:
+    """The address, when it is a consultation's own page. A list of responses is refused here."""
+    if _PAGE_RE.match(address):
+        return address
+    raise NotAllowed(f"not the page of a consultation: {address}")
+
+
 def list_address(page_address: str, page: int = 1) -> str:
     return allowed(page_address + "?showSvar=true" + (f"&page={page}" if page > 1 else ""))
 
