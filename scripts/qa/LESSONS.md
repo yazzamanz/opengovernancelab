@@ -8,3 +8,9 @@ Each entry: date, what happened, the check that now catches it.
   Check: serve_page.py answers HEAD; bidra.cjs asserts posted.build is non-empty.
 - 2026-12-21  Two QA sessions active: old QA merged PR 169 a minute after the new QA was named.
   Check: before any merge, read the PR's latest reviews and merged state; never merge if another QA posted on that head.
+- 2026-12-21  The merge guard refused every head because of the 2 pack-drift failures main shares; the merge was done by hand.
+  Check: merge_one.sh accepts only failures listed in $QA_LOGS/known_failures.txt (tests failing the same way on main with the
+  same packs) and stops on any other. Refresh the list from a run on main whenever the packs change.
+- 2026-12-21  PR 184 changed where 6,455 edges land; the builder's run skipped the pack tests.
+  Check: for a law-graph change, build the corpus graph from main and the head on the same packs, compare edge targets by type,
+  check every moved edge against its href, and run scripts/check_graph.py on the head's graph.
