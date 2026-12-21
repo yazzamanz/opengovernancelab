@@ -5,14 +5,14 @@ date: 2026-12-21
 status: proposed
 source: "the owner's request on 21 Dec 2026 ('optimize the user surfaces for the key personas; start with exploring the whole scope to make a total concept that makes sense'); a walk of every route of the live portal at 1920, 1440 and 375 px on 21 Dec 2026, and a read of the portal source, the persona research and the backlog, by a UI session (AI). No interviews and no user test."
 related:
-  issues: [159, 160, 161, 162, 163, 164, 181, 185, 201, 202, 226, 256, 257, 266, 267, 281, 296, 297, 298, 299, 300, 301, 302, 303, 304, 305, 306, 307, 308, 316]
+  issues: [159, 160, 161, 162, 163, 164, 181, 185, 201, 202, 226, 256, 257, 266, 267, 281, 296, 297, 298, 299, 300, 301, 302, 303, 304, 305, 306, 307, 308, 316, 318]
   prs: []
 depends_on: "issue #281 (the layout shell on office screens, with another builder); the persona research in docs/research/2026-12-21-personas-and-interaction-ideas.md"
 ---
 
 # One product for seven personas: a UI concept for Lovgraf Norge
 
-The portal answers each persona's question somewhere, and makes most of them hard to reach. This note proposes one frame that every page shares: navigation by the five things the data holds, a start page that opens with search and tasks, one page template for every law, section, service, kommune and form, and Utforsk and Lovlab as two tools that open from any of those pages. Nothing in it needs a new source, a new dependency or a run-time call. It ends in fifteen small steps, each its own issue and pull request.
+The portal answers each persona's question somewhere, and makes most of them hard to reach. This note proposes one frame that every page shares: navigation by the five things the data holds, a start page that opens with search and tasks, one page template for every law, section, service, kommune and form, and Utforsk and Lovlab as two tools that open from any of those pages. Nothing in it needs a new source, a new dependency or a run-time call. It ends in sixteen small steps, each its own issue and pull request.
 
 Everything under "What the live site shows" was measured or read on the live site (`forvaltningstvilling.netlify.app`, data read 19.12.2026) on 21 December 2026 with a scripted browser. The screenshots are in [`2026-12-21-ui-concept-personas/`](2026-12-21-ui-concept-personas/). The proposals are this session's judgement. No user has tested them, and the persona research they build on has no interviews either (issue #166).
 
@@ -128,7 +128,7 @@ Moving "Ta med videre" and the method text to the rail brings the answer up by 1
   - a small toggle at the bottom centre between "Graf" and "Liste". The list holds the same items and actions and is the keyboard and screen-reader path;
   - filters and the detail of a chosen point as panels that open over the canvas and close again.
 - **No translucent panels and no moving strip.** "Siste endringer" becomes a still list.
-- **A map of kommuner is not part of this.** It would need kommune boundaries, which is a new source and the owner's yes (rule 2).
+- **A map of kommuner is a later step of its own** (C3). It needs kommune boundaries from Kartverket, read at build time with the publisher, address and licence stated. The owner's standing yes to open external sources on issue #209 covers it.
 - **It opens on a thing:** `#utforsk/<id>` centres the graph on that law, section or service, and every page's rail links there. Its search field goes; the header's search serves both.
 - **Its table becomes the portal's table.** The same component shows forms, duty candidates, changes, counts and kommuner on their own pages.
 - **What is not in the data is said once, in place:** "Høringer er ikke i dataene ennå" as a line under Stortinget, with no button that opens an empty dialog.
@@ -282,9 +282,9 @@ Issue #257 then runs the battery per route (keyboard, axe-core in the test brows
 
 **Not built, by rule:** a suggestion of what to cut, a statutory minimum cost, a league table of kommuner, a score for burden or automation, an urgency label from a model, and pasting a draft for a model to judge.
 
-## 9. The plan: fifteen steps, one issue and one pull request each
+## 9. The plan: sixteen steps, one issue and one pull request each
 
-Each step ships alone, changes no data, adds no dependency, and has a test for the behaviour it changes and screenshots at 1920, 1440 and 375 px.
+Each step ships alone, adds no dependency, and has a test for the behaviour it changes and screenshots at 1920, 1440 and 375 px.
 
 **Phase A: the frame**
 
@@ -313,6 +313,7 @@ Each step ships alone, changes no data, adds no dependency, and has a test for t
 |---|---|---|
 | C1 | Utforsk in the shared frame and colours, opened on a thing, with a still change list | #305 |
 | C2 | Lovlab from the rail, and the lab for a whole law | #306 |
+| C3 | A map view of kommuner in Utforsk and on the Kommune page, from Kartverket's boundaries read at build time (after phase B) | #318 |
 
 **Phase D: AI text and accessibility**
 
@@ -320,6 +321,8 @@ Each step ships alone, changes no data, adds no dependency, and has a test for t
 |---|---|---|
 | D1 | The KI block with its fail-closed test, first on the service type's reasoning | #307 |
 | D2 | Reflow at 375 px on the catalogue and assistant pages; then the battery and statement | #308 and #257 |
+
+Only D1 (one field on the service type rows) and C3 (one new file from a new source) change data; the others do not.
 
 **Order.** T1 comes first, because every later step is styled from its tokens. B2 comes next (a working answer, see the end of this note): it turns a failing persona task into a passing one. Then A1 to A5, the rest of B, C and D. A1 touches no colours and can go in beside T1.
 
