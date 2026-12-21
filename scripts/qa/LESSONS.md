@@ -91,3 +91,9 @@ A connector that keeps a page's `<h1>` as a document's title is only right when 
 
 ## After every production deploy, run live_check.py
 `scripts/qa/live_check.py --base <live> --export <export of the merged main> --expect-flag <new flags>` compares live build.json's flags and tables with the export and requests a seeded sample of real paths. A flag that is missing live usually means the deploy hasn't landed yet, not that the code is wrong. Check what main's export.py writes before treating it as a bug. A stale export gives table differences that reflect its age, not the deploy.
+
+## Chains run in parallel; a batch is tested whole (PRs 251 and 252)
+`chain.sh` takes its worktree from `WT`, so two PRs can run side by side (`WT=$S/wtT1` and `WT=$S/wtU1`), each in about 12 minutes. Each PR alone passing is not enough when they touch the same files: before a joint merge, test main + A + B as one tree (as `merge_batch.sh` builds it), or merge one and retest the other.
+
+## When a source is blocked here, say so and check it live
+SSB is blocked in QA's environment, so service-area tables cannot be built from the real files. Test on the fixture build (`make_build` from tests/test_publish.py, exported with `--site site/portal`), write "real data not tested" in the review, and check the named sections on the live site after the deploy.
