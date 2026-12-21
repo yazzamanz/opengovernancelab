@@ -43,6 +43,6 @@ The law text the page quotes is not kept: it is Lovdata's, and the build already
 
 ## Licence and limits
 
-- **Licence.** Helsedirektoratet states that content fetched from helsedirektoratet.no is under the Norwegian licence for public data (NLOD), and that Helsedirektoratet is to be named as the source (helsedirektoratet.no/om-oss/apne-data-api/om-api-tjenesten, read 21 Dec 2026). The publisher states it, so the licence counts as verified.
+- **Licence.** Helsedirektoratet states that content fetched from helsedirektoratet.no is under the Norwegian licence for public data (NLOD), and that Helsedirektoratet is to be named as the source (helsedirektoratet.no/om-oss/apne-data-api/om-api-tjenesten, read 21 Dec 2026). That page is about the directorate's open data APIs; the rundskriv pages are ordinary web pages, not API content. So the licence is not marked as verified (rule 6): it is NLOD as the publisher states it for its open data, as for SSB and Felles datakatalog.
 - **Limits.** robots.txt allows `/rundskriv/`. The reader refuses any address but the sitemap and the shape `/rundskriv/<name>-med-kommentarer/<page>`.
 - **Approval.** The owner approved Helsedirektoratet as a source under the grant recorded on issue #191.

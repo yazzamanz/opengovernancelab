@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from ogl_publish.api import Api
+from ogl_publish.api import NORWEGIAN, Api
 from ogl_publish.export import export
 from ogl_publish.portal import page as portal_page
 from ogl_publish.steps import kostrafunctions
@@ -56,6 +56,7 @@ def test_the_route_lists_functions_by_net_spending_with_their_service_types_and_
     # what the answer says of itself: SSB's figures, the project's unreviewed draft beside them, and where each comes from
     assert body["statements"]["link_class"] == "asserted" and "unreviewed" in body["statements"]["meaning"]
     assert any("never added to the functions" in c for c in body["caveats"]) and any("not a score" in c for c in body["caveats"])
+    assert all(c in NORWEGIAN for c in body["caveats"]) and len(body["caveats_nb"]) == len(body["caveats"])   # every caveat has its Norwegian sentence
     assert any("aldri lagt sammen med funksjonene" in c for c in body["caveats_nb"]) and any("ikke en poengsum" in c for c in body["caveats_nb"])
     sources = {p["input"]: p for p in body["provenance"]}
     assert sources[kostrafunctions.INPUT]["source"] == "ssb-kostra" and sources[kostrafunctions.INPUT]["licence_verified"] is False

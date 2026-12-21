@@ -8,7 +8,8 @@ markup, not by a guess.
 
 **Licence.** Helsedirektoratet states that content fetched from helsedirektoratet.no is under the Norwegian licence for
 public data (NLOD) and that Helsedirektoratet is to be named as the source (helsedirektoratet.no/om-oss/apne-data-api/
-om-api-tjenesten, read 21 Dec 2026). The law text the page quotes is not kept: it is Lovdata's, and the build has it.
+om-api-tjenesten, read 21 Dec 2026). That page is about its open data APIs; these are ordinary web pages, so the build does
+not mark the licence as verified (rule 6). The law text the page quotes is not kept: it is Lovdata's, and the build has it.
 
 **What is asked for.** Only the addresses the sitemap lists under ``/rundskriv/<name>-med-kommentarer/``; robots.txt
 allows ``/rundskriv/``. One page at a time, with a pause.
@@ -24,7 +25,7 @@ from urllib.parse import urlparse
 
 SITE = "https://www.helsedirektoratet.no"
 SITEMAP = f"{SITE}/sitemap.xml"
-LICENCE = "NLOD (as Helsedirektoratet states for content from helsedirektoratet.no)"
+LICENCE = "NLOD (as Helsedirektoratet states it for its open data; not marked verified for these pages)"
 ATTRIBUTION = "Kilde: Helsedirektoratet"
 PAGE = re.compile(r"^https://www\.helsedirektoratet\.no/rundskriv/([a-z0-9-]+-med-kommentarer)/([A-Za-z0-9-]+)$")
 LOVDATA_URL = re.compile(r"^(NL|SF)/(lov|forskrift)/(\d{4}-\d{2}-\d{2}-\d+)/")
