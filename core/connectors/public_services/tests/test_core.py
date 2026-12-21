@@ -156,8 +156,8 @@ def test_parse_lovdata_url(url, doc, section, granularity, in_force, eli):
 
 def test_law_reference_is_the_pinned_lovdata_pack():
     ref = fdk.current_laws()
-    assert ref["pack_sha256"] == "433ebd31318b873773ffe37b80001b32929ba8b6a4378bb865e2b6057227ab4b"
-    assert ref["law_count"] == len(ref["laws"]) == 753
+    assert ref["pack_sha256"] == "6ac0e72438b88264f42a0fb04c6bd4be67a8b2806d4f16a031e23d7ee14064c3"
+    assert ref["law_count"] == len(ref["laws"]) == 766
     assert all(e is None or e.startswith("https://lovdata.no/eli/lov/") for e in ref["laws"].values())
 
 
