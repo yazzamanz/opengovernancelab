@@ -75,7 +75,11 @@ edge_types:
     from: [law, forskrift, chapter, section, paragraph]
     to: [chapter, section, paragraph, condition]
   HJEMLER:
-    description: Regulation or provision authorizes / is grounded in another provision.
+    description: A regulation is issued under another provision, as its own header states it (basedOn).
+    from: [section, paragraph, law, forskrift]
+    to: [section, law, forskrift, reference]
+  HJEMMEL_IN_TEXT:  # not a Vedlegg A type; split from HJEMLER in issue #174
+    description: The words "hjemmel i" in running text name another provision. Mostly a mention, not the provision's own basis; never read as issued under.
     from: [section, paragraph, law, forskrift]
     to: [section, law, forskrift, reference]
   HENVISER_TIL:

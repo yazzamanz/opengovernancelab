@@ -1,14 +1,43 @@
 "use strict";
 const view = document.getElementById("view");
-const TYPE = { HENVISER_TIL: "viser til", HJEMLER: "har hjemmel i", ENDRER: "endrer", OPPHEVER: "opphever" };
-const TYPE_IN = { HENVISER_TIL: "henvisninger", HJEMLER: "hjemler (fra forskriftens hode, eller fra ordene «hjemmel i» i teksten)", ENDRER: "endringer", OPPHEVER: "opphevelser" };
-// A HJEMLER edge is of two kinds (issue #174). A regulation's header names the provisions it is issued under ("metadata basedOn"):
-// that is "gitt med hjemmel her". The words "hjemmel i" in running text are read as a basis too, and are often a mention of
+const TYPE = { HENVISER_TIL: "viser til", HJEMLER: "har hjemmel i", HJEMMEL_IN_TEXT: "nevner som hjemmel i teksten", ENDRER: "endrer", OPPHEVER: "opphever" };
+const TYPE_IN = { HENVISER_TIL: "henvisninger", HJEMLER: "hjemler (fra forskriftens hode)", HJEMMEL_IN_TEXT: "steder der ordene «hjemmel i» står i teksten", ENDRER: "endringer", OPPHEVER: "opphevelser" };
+// A legal basis is of two types (issue #174). A regulation's header names the provisions it is issued under (HJEMLER):
+// that is "gitt med hjemmel her". The words "hjemmel i" in running text (HJEMMEL_IN_TEXT) are mostly a mention of
 // another provision, not the provision's own basis; those are shown under their own name and never counted as issued under.
-const HEADER_BASIS = "metadata basedOn";
-const issuedUnder = r => r.type === "HJEMLER" && r.evidence === HEADER_BASIS;
-const basisInText = r => r.type === "HJEMLER" && r.evidence !== HEADER_BASIS;
+const issuedUnder = r => r.type === "HJEMLER";
+const basisInText = r => r.type === "HJEMMEL_IN_TEXT";
 const KIND = { law: "Lov", forskrift: "Forskrift" };
+
+// ---- day and night (issue #316) ---------------------------------------------------------------------------
+// The page follows the system's setting until the reader chooses. The choice is data-theme on the root element, which the
+// colour tokens in styles.css read, and it is kept in the reader's own browser where the browser allows it; a kept choice
+// is set as the first thing the page's script does. Utforsk follows through color-scheme.
+const theme = {
+  dark: () => document.documentElement.dataset.theme ? document.documentElement.dataset.theme === "dark" : !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches),
+  // The button says what a press gives: "Natt" by day, "Dag" by night. aria-pressed says whether night is on.
+  paint(button) {
+    const dark = theme.dark(), [sign, word] = button.children;
+    button.setAttribute("aria-pressed", String(dark));
+    button.setAttribute("aria-label", dark ? "Bytt til dagvisning" : "Bytt til nattvisning");
+    sign.textContent = dark ? "☀" : "☾"; word.textContent = dark ? "Dag" : "Natt";
+  },
+  choose(button) {
+    const next = theme.dark() ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem("lovgraf.tema", next); } catch (error) { /* kept for this visit only */ }
+    theme.paint(button);
+  },
+};
+{
+  try { const kept = localStorage.getItem("lovgraf.tema"); if (kept === "dark" || kept === "light") document.documentElement.dataset.theme = kept; } catch (error) { /* no kept choice */ }
+  const button = document.getElementById("tema");
+  if (button && button.children && button.children.length === 2) {
+    theme.paint(button);
+    button.addEventListener("click", () => theme.choose(button));
+    if (window.matchMedia) window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => theme.paint(button));
+  }
+}
 
 function el(tag, attrs, ...children) {
   const node = document.createElement(tag);

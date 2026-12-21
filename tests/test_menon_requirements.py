@@ -13,6 +13,8 @@ from pathlib import Path
 
 import pytest
 
+from ogl_ontology.ids import resolve_legal_refs
+
 ROOT = Path(__file__).parents[1]
 LAB = ROOT / "core/ontology/lab"
 _spec = importlib.util.spec_from_file_location("run_menon_requirements", LAB / "run_menon_requirements.py")
@@ -83,6 +85,36 @@ def test_a_place_is_never_filled_in_for_the_report():
 def test_the_thirteen_candidates_are_the_same_measures():
     ours = {r["table_3_6"]["candidate"]: r["number"] for r in ROWS if "table_3_6" in r}
     assert ours == {c["id"]: c["measure_in_report"] for c in CANDIDATES}
+
+
+# --- the citation reader on the 21 bases that name a place (issue #319) -----------------------------------------------
+
+WITH_A_PLACE = [r for r in ROWS if any(c["what"] == "place" for c in r["cites"])]
+FVL = ["1967-02-10", "2025-06-20-81"]     # two current laws are named forvaltningsloven, so the reader gives both (#253, #255)
+UNREAD = {
+    3: ["tilsynshjemlene i særlovgivningen"],
+    10: ["samarbeidsmodellene"],
+    24: ["Nasjonale faglige retningslinjer og veiledere"],
+    28: ["Rundskriv R-35, kravet om enkeltvedtak"],
+    31: ["Rundskriv R-35, tremånedersgrensen og gruppeforbudet"],
+    32: ["Rundskriv R-35, forbudet mot vilkår"],
+}
+
+
+def test_twenty_one_bases_name_a_place():
+    assert [r["number"] for r in WITH_A_PLACE] == [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 16, 17, 19, 21, 24, 28, 31, 32, 33]
+
+
+@pytest.mark.parametrize("row", WITH_A_PLACE, ids=[r["id"] for r in WITH_A_PLACE])
+def test_the_reader_gives_each_place_of_the_basis_and_the_words_it_did_not_read(row):
+    wanted = [(c["document"], [runner.as_read(p) for p in c["places"]]) for c in row["cites"] if c["what"] == "place"]
+    read = resolve_legal_refs(row["as_written"])
+    got = [("law:1967-02-10-0" if r["candidates"] == FVL else r["law_graph_id"], [runner.as_read(p) for p in r["places"]]) for r in read["refs"]]
+    assert got == wanted
+    assert read["unread"] == UNREAD.get(row["number"], [])
+    assert [r["status"] for r in read["refs"]].count("ambiguous_name") == (row["number"] in (4, 5, 7))
+    alone = runner.reader_alone(row["as_written"], row["cites"], None, None)
+    assert alone["result"] == {4: "none", 5: "none", 7: "some"}.get(row["number"], "all") and alone["not_in_the_basis"] == []
 
 
 # --- the runner, on a hand-made graph ---------------------------------------------------------------------------
@@ -170,16 +202,18 @@ def test_record_counts_what_hangs_on_a_place_and_what_the_reader_reads_alone():
     names = runner_names()
     record = runner.check(NODES, EDGES, fixture(
         {"as_written": "Prøveloven §§ 1-1 og 1-2", "cites": [{**PLACE, "places": [{"section": "1-1"}, {"section": "1-2"}]}]},
-        {"as_written": "Prøveloven § 1-1 og kapittel 1", "cites": [{**PLACE, "places": [{"section": "1-1"}, {"chapter": "1"}]}]},
-        {"as_written": "Prøveloven kapittel 1", "cites": [{**PLACE, "places": [{"chapter": "1"}]}]},
+        {"as_written": "Prøveloven § 1-1 og prøvereglene kapittel 1", "cites": [{**PLACE, "places": [{"section": "1-1"}, {"chapter": "1"}]}]},
+        {"as_written": "Prøvereglene kapittel 1", "cites": [{**PLACE, "places": [{"chapter": "1"}]}]},
         {"as_written": "Rundskriv R-35", "cites": [OUTSIDE]},
     ), comments=[{"section_id": "section:2001-01-01-1:p1"}], services={"service_types": [{"id": "service_type:prove", "legal_basis": [{"ref": "LOV-2001-01-01-1 § 1-1"}]}]},
-        laws={"2001-01-01-1": None}, names=names)
+        laws={"2001-01-01-1": None}, names=names, regulations=[])
     first, part, chapter, circular = record["rows"]
     assert first["on_the_places_found"] == {"sections": 2, "other_laws_that_refer": 0, "other_regulations_that_refer": 1,
                                             "issued_under_them": 1, "health_directorate_comments": 1,
                                             "proposed_service_types": ["service_type:prove"]}
     assert [r["citation_reader_alone"] and r["citation_reader_alone"]["result"] for r in record["rows"]] == ["all", "some", "none", None]
+    assert part["citation_reader_alone"]["unread"] == ["prøvereglene kapittel 1"]   # not read, and said so
+    assert part["citation_reader_alone"]["missed"] == [f"{LAW} chapter 1"] and chapter["citation_reader_alone"]["status"] == ["unparsed"]
     assert circular["on_the_places_found"] is None
     summary = record["summary"]
     assert summary["by_outcome"] == {"found": 3, "found_in_part": 0, "document_only": 0, "not_found": 1}
@@ -204,6 +238,14 @@ def test_the_command_puts_each_of_the_forty_in_one_group(tmp_path):
     assert summary["by_outcome"]["not_found"] == 40      # the hand-made graph has none of the laws the report cites
     assert record["review_status"] == "unreviewed" and record["generated_by"]["model"] and record["address"]
     assert (tmp_path / "menon2026_requirements.md").read_text("utf-8").count("\n") == 42
+
+
+def test_a_place_with_the_wrong_ledd_or_letter_is_not_counted_as_read():
+    def result(text, place):
+        return runner.reader_alone(text, [{**PLACE, "places": [place]}], {"2001-01-01-1": None}, runner_names(), [])["result"]
+    assert result("Prøveloven § 1-1 andre ledd", {"section": "1-1", "ledd": [2]}) == "all"
+    assert result("Prøveloven § 1-1 første ledd", {"section": "1-1", "ledd": [2]}) == "none"
+    assert result("Prøveloven § 1-1", {"section": "1-1", "letter": "a"}) == "none"
 
 
 def test_the_check_does_not_change_the_fixture():
