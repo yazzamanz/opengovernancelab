@@ -177,9 +177,11 @@ function citationBlock(cite) {
   if (!cite || !cite.documents || !cite.documents.length) return null;
   const numbers = cite.numbers && cite.numbers.length ? cite.numbers : [cite.number];  // a list or range names more than one (issue #253)
   const head = cite.sections.length ? sectionHead(cite.sections[0].number) : numbers.length > 1 ? "§§ " + numbers.join(", ") : sectionHead(numbers[0]);
+  // Words the reading stopped at, such as a chapter or a second law, are shown and never dropped without a word (issue #319).
+  const unread = cite.unread && cite.unread.length ? el("p", {}, "Ikke lest som del av henvisningen: «" + cite.unread.join("», «") + "».") : null;
   if (!cite.sections.length) {
     return el("div", { class: "cite" }, el("p", {}, "Fant ", cite.documents.map((d, i) => [i ? ", " : "", link("document/" + enc(d.id), docName(d.title, d.short_title)), inForceTag(d.in_force_state, d.in_force_next, d.kind, d.in_force_decree) ? [" ", inForceTag(d.in_force_state, d.in_force_next, d.kind, d.in_force_decree)] : null]),
-      ", men datagrunnlaget har ingen ", head, " der. Treffene under er fra ordsøket."));
+      ", men datagrunnlaget har ingen ", head, " der. Treffene under er fra ordsøket."), unread);
   }
   const waits = d => d.in_force_state === "not_in_force" && (d.in_force_decree || {}).state !== "set";  // a decree may have set it in force (issue #283)
   // The note on a number that stands twice is for that, not for the sections of a list: "§§ 11-10 og 11-11" names two.
@@ -196,6 +198,7 @@ function citationBlock(cite) {
     cite.documents.some(waits) && !cite.documents.every(waits)
       ? el("p", {}, "Av dokumentene med dette navnet er ", cite.documents.filter(waits).map((d, i) => [i ? ", " : "", citeId(d.id)]),
           " vedtatt, men ikke i kraft ifølge Lovdatas data. Treffet i det som er i kraft, står først.") : null,
+    unread,
     several ? el("p", { class: "soft" }, "Nummeret står mer enn én gang, i en del eller et vedlegg som begynner på nytt eller i flere dokumenter med samme navn. Alle vises.") : null,
     el("p", { class: "soft" }, "Lest som en henvisning til " + (numbers.length > 1 ? "flere paragrafer" : "en paragraf") + ". Treffene under er fra ordsøket."));
 }
@@ -223,7 +226,7 @@ function referenceItem(row, incoming) {
   if (row.to_id) to = el("span", {}, link("document/" + enc(row.to_document_id), docName(row.to_document_title, row.to_document_short_title)),
     row.to_kind === "section" ? [" ", link("section/" + enc(row.to_id), sectionHead(row.to_section_number))] : null);
   else to = el("span", {}, row.citation || row.href || "ukjent mål", " ", el("span", { class: "tag" }, "ikke plassert på et dokument i datagrunnlaget"));
-  return el("li", {}, el("span", { class: "tag" }, basisInText(row) ? "nevner som hjemmel i teksten" : TYPE[row.type] || row.type), incoming ? from : to,
+  return el("li", {}, el("span", { class: "tag" }, TYPE[row.type] || row.type), incoming ? from : to,
     el("div", { class: "soft" }, "Lest fra: ", row.evidence || "ikke oppgitt"));
 }
 

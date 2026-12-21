@@ -27,7 +27,7 @@ from pathlib import Path
 from typing import Any, Iterable, Mapping
 
 from ogl_ontology.duties import METHOD_VERSION, candidates
-from ogl_ontology.ids import resolve_legal_ref
+from ogl_ontology.ids import resolve_legal_refs
 from ogl_ontology.lawgraph import LawGraph
 from ogl_ontology.services import load_draft
 
@@ -156,22 +156,39 @@ def two_tables(first: list[Mapping[str, Any]], second: list[Mapping[str, Any]]) 
     return "overlap" if a & b else "no_section_in_common"
 
 
+def as_read(place: Mapping[str, Any]) -> str:
+    """One place as words, ledd and letter included. The graph numbers a point "kap6.3.6"; the reader calls it a point."""
+    if "point" in place:
+        return f"point {place['point']}"
+    if "chapter" in place:
+        return f"chapter {place['chapter'].lower()}"
+    if place["section"].startswith("kap"):
+        return f"point {place['section'].removeprefix('kap')}"
+    return (f"§ {place['section'].lower()}" + (f" ledd {', '.join(map(str, place['ledd']))}" if place.get("ledd") else "")
+            + (f" letter {place['letter']}" if place.get("letter") else ""))
+
+
 def reader_alone(as_written: str, cites: Iterable[Mapping[str, Any]], laws: Mapping[str, str | None] | None,
-                 names: list | None) -> dict[str, Any] | None:
-    """What ``resolve_legal_ref`` reads from the whole basis, against the places in it. None when no place is stated."""
-    wanted = {(c["document"], p.get("section", "chapter " + str(p.get("chapter"))).lower())
-              for c in cites if c["what"] == "place" for p in c["places"]}
+                 names: list | None, regulations: list | None = None) -> dict[str, Any] | None:
+    """What ``resolve_legal_refs`` reads from the whole basis, against the places in it. None when no place is stated.
+
+    A place counts as read only with the right document, ledd and letter. ``not_in_the_basis`` is a place read that the
+    basis does not have, and ``unread`` the words the reader itself says it did not read."""
+    wanted = {(c["document"], as_read(p)) for c in cites if c["what"] == "place" for p in c["places"]}
     if not wanted:
         return None
-    read = resolve_legal_ref(as_written, laws, names)
-    got = {(read["law_graph_id"], s) for s in read["sections"]} if read["law_graph_id"] else set()
-    return {"status": read["status"], "read": sorted(s for _, s in got & wanted), "missed": sorted(f"{d} {s}" for d, s in wanted - got),
-            "result": "all" if wanted <= got else "some" if wanted & got else "none"}
+    read = resolve_legal_refs(as_written, laws, names, regulations)
+    got = {(r["law_graph_id"], as_read(p)) for r in read["refs"] if r["law_graph_id"] for p in r["places"]}
+    return {"status": [r["status"] for r in read["refs"]] or ["unparsed"], "read": sorted(f"{d} {s}" for d, s in got & wanted),
+            "missed": sorted(f"{d} {s}" for d, s in wanted - got), "not_in_the_basis": sorted(f"{d} {s}" for d, s in got - wanted),
+            "ambiguous": [{"candidates": r["candidates"], "places": [as_read(p) for p in r["places"]]} for r in read["refs"] if r["candidates"]],
+            "unread": read["unread"], "result": "all" if wanted <= got else "some" if wanted & got else "none"}
 
 
 def check(nodes: list[dict[str, Any]], edges: list[dict[str, Any]], fixture: Mapping[str, Any],
           comments: Iterable[Mapping[str, Any]] | None = None, services: Mapping[str, Any] | None = None,
-          laws: Mapping[str, str | None] | None = None, names: list | None = None) -> dict[str, Any]:
+          laws: Mapping[str, str | None] | None = None, names: list | None = None,
+          regulations: list | None = None) -> dict[str, Any]:
     places = Places(nodes, edges)
     duty = {r["section"] for r in candidates(nodes)["records"]}
     commented: Counter[str] | None = None if comments is None else Counter(c["section_id"] for c in comments)
@@ -193,7 +210,7 @@ def check(nodes: list[dict[str, Any]], edges: list[dict[str, Any]], fixture: Map
             outcome=outcome(cites),
             reasons=sorted({c["reason"] for c in cites if c["reason"]}),
             cites=cites,
-            citation_reader_alone=reader_alone(row["as_written"], row["cites"], laws, names),
+            citation_reader_alone=reader_alone(row["as_written"], row["cites"], laws, names, regulations),
             on_the_places_found=None if not sections else {
                 "sections": len(sections),
                 "other_laws_that_refer": sum(places.graph.documents[d]["type"] == "law" for d in hangs["refer"]),
@@ -240,7 +257,11 @@ def summarise(rows: list[dict[str, Any]], duty: set[str], places: Places) -> dic
         "places_stated": len(stated),
         "places_by_status": dict(sorted(Counter(p["status"] for p in stated).items())),
         "citation_reader_alone": {"requirements_with_a_place": len(alone), **count((a["result"] for a in alone), ("all", "some", "none")),
-                                  "status": dict(sorted(Counter(a["status"] for a in alone).items()))},
+                                  "status": dict(sorted(Counter(s for a in alone for s in a["status"]).items())),
+                                  "numbers": {k: [r["number"] for r in rows if (r["citation_reader_alone"] or {}).get("result") == k]
+                                              for k in ("all", "some", "none")},
+                                  "with_words_unread": [r["number"] for r in rows if (r["citation_reader_alone"] or {}).get("unread")],
+                                  "with_a_place_not_in_the_basis": [r["number"] for r in rows if (r["citation_reader_alone"] or {}).get("not_in_the_basis")]},
         "table_3_6_against_appendix_c": dict(sorted(Counter(t["against_appendix_c"] for t in twice).items())),
         "requirements_whose_places_have": {
             "a_referring_document": sum(bool(h["other_laws_that_refer"] + h["other_regulations_that_refer"]) for h in hanging),
