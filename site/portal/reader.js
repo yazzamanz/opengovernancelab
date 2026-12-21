@@ -263,6 +263,7 @@ async function staticApi(path, params) {
     return envelope(rows, "catalogue_services", { ...page, services: all.length, stating_a_legal_basis: all.filter(r => r.legal_bases_stated > 0).length,
                                                  bodies: new Set(all.map(r => r.authority_name).filter(Boolean)).size });
   }
+  if (parts[0] === "regelide-services") return envelope(await file("regelide_services.json"), "regelide_services");  // Regel-IDE's catalogue, a machine proposal
   if (parts[0] === "service-areas") {  // service areas the project has linked to sections, with users and cost
     const all = await file("service_areas.json");
     if (!parts[1]) return envelope(all.areas, "service_areas");
@@ -326,6 +327,7 @@ async function staticApi(path, params) {
     if (parts[2] === "forms") { const [rows, page] = paged((await formLinks()).filter(l => l.to_id === section.id), params); return envelope(rows, "forms", page); }
     if (parts[2] === "duties") return envelope((await duties()).filter(r => r.section_id === section.id), "document_duties");
     if (parts[2] === "service-types") return envelope((await file("service_types.json")).filter(t => t.legal_basis.some(b => b.section_id === section.id)), "service_type");
+    if (parts[2] === "regelide-services") return envelope((await file("regelide_services.json")).filter(t => t.legal_basis.some(b => b.section_id === section.id)), "regelide_section");
     if (parts[2] === "service-areas") return envelope((await file("service_areas.json")).areas.filter(a => a.links.some(l => l.section_id === section.id)), "service_area");
     if (parts[2] === "changes") {
       const kept = (doc.section_changes || {})[section.id] || { notes: [], rows: [] };  // each note is in the file once; put its words back on every row

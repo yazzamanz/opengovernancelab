@@ -12,12 +12,14 @@ function serviceTypeItem(t, section) {  // one service type in a list; on a sect
 }
 async function serviceTypesView() {
   const body = await api("/service-types");
+  const regelide = await api("/regelide-services").catch(() => null);   // null when the build has no Regel-IDE services
   visit("Kommunenes tjenester");
   const levels = ["kommune", "kommune og fylkeskommune", "fylkeskommune"];
   show(trailBar(), el("p", {}, el("span", { class: "tag draft" }, "Første utkast"), notReviewed()),
     el("p", { class: "overline" }, "Tjenester og lovhjemler"), el("h1", { class: "small" }, "Tjenester kommunene yter, og paragrafene de er lest ut av"),
     el("p", { class: "lead" }, number(body.data.length) + " tjenestetyper, hver med paragrafene den er lest ut av og rollen prosjektet har lest hver paragraf som. Listen er skrevet av en KI-økt ut fra lovteksten. Ingen som kjenner fagfeltet, har validert den, og den er ikke fullstendig."),
-    el("p", {}, link("catalogue", "Se også tjenestene offentlige organer selv har registrert i Felles datakatalog")),
+    el("p", {}, link("catalogue", "Se også tjenestene offentlige organer selv har registrert i Felles datakatalog"),
+      regelide ? [" · ", link("regelide", "Regel-IDEs katalog over tjenester for familier med alvorlig sykt barn (forslag fra KI)")] : null),
     caveats(body),
     levels.filter(l => body.data.some(t => t.level === l)).map(l => el("section", { class: "group" },
       el("h2", { class: "small" }, "Ytes av " + PROVIDER[l] + " (" + number(body.data.filter(t => t.level === l).length) + ")"),
@@ -268,5 +270,31 @@ async function serviceAreaKommuneView(id, code) {
     el("p", { class: "lead" }, "Hva tjenesten er, hva kommunen brukte på den og på hva, hvor mange i aldersgruppen SSB venter fram mot 2050, og hva tjenesten ville kostet om kommunen brukte like mye per innbygger i gruppen som i dag."),
     el("p", {}, "Regnskapstallene og kostnadselementene er SSBs, og det er også tallene for folk. Kronene i framskrivingen er prosjektets egen utregning: priser, lønn, hvor mange som bruker tjenesten, og kommunens egne valg er holdt uendret. Et lavere tall der betyr færre innbyggere ganget med samme beløp, ikke en innsparing noen har funnet."),
     serviceDescription(area.data), k.lines.map(l => forecastOfLine(l, k.region_name)), caveats(body));
+  foot(body);
+}
+// ---- Regel-IDE's open service catalogue (issue #209): another's machine proposal, checked by an AI and not by a person ----
+function regelideMark(body) {  // who made the text, said next to the text itself (AGENTS.md rule 4)
+  const p = (body.provenance || []).find(x => x.input === "regelide") || {};
+  return el("p", {}, el("span", { class: "tag draft" }, "Forslag fra KI"), notReviewed(), " ",
+    el("span", { class: "soft" }, "Maskinelt forslag fra Regel-IDE, kontrollert av en KI og ikke av et menneske" + (p.as_of ? ", datert " + day(p.as_of) : "") +
+      ". Katalogen oppgir ikke hvilken modell. Det er ikke et offentlig organs register. " + (p.attribution || "")));
+}
+function regelideItem(t, section) {  // one service; on a section's page the other sections it names are left out
+  return el("li", {}, el("strong", {}, t.title), " ", el("span", { class: "tag draft" }, "Forslag fra KI"),
+    t.authorities.length ? el("span", { class: "tag", style: "margin-left:8px" }, "gis av " + t.authorities.map(a => a.name).join(", ")) : null,
+    t.description ? el("div", { class: "soft" }, t.description) : null,
+    section ? null : el("ul", { class: "list" }, t.legal_basis.map(b => el("li", {},
+      b.in_build ? link("section/" + enc(b.section_id), docName(b.document_title, b.document_short_title) + " " + sectionName(b.section_number)) : (b.ref || b.eli),
+      b.in_build ? null : el("div", { class: "soft" }, "Adressen peker ikke på nøyaktig én paragraf i dataene. Det betyr ikke at paragrafen er opphevet.")))));
+}
+async function regelideView() {
+  const body = await api("/regelide-services");
+  visit("Regel-IDEs tjenestekatalog");
+  show(trailBar(), regelideMark(body),
+    el("p", { class: "overline" }, "Tjenester og lovhjemler"), el("h1", { class: "small" }, "Tjenester for familier med alvorlig sykt barn, fra Regel-IDE"),
+    el("p", { class: "lead" }, number(body.data.length) + " tjenester fra Regel-IDEs åpne tjenestekatalog, hver med paragrafene katalogen oppgir som hjemmel. Katalogen er laget av FinnurO, ikke av dette prosjektet og ikke av en offentlig myndighet."),
+    el("p", {}, link("service-types", "Se også prosjektets eget utkast: tjenester kommunene yter, med lovhjemler")),
+    caveats(body),
+    el("ul", { class: "list" }, body.data.map(t => regelideItem(t))));
   foot(body);
 }

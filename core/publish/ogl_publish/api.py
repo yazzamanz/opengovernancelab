@@ -739,6 +739,47 @@ def catalogue_services(request: Request) -> Answer:
                   page={"limit": request.limit, "next_after": str(start + request.limit) if more else None, **total})
 
 
+REGELIDE_IS = ("A Regel-IDE service is an entry in Regel-IDE's open service catalogue (FinnurO): public services for families with a seriously ill "
+               "child. The catalogue says it is a machine proposal, checked by an AI and not by a person, and it does not name the model. It is "
+               "neither a public body's register nor this project's list. Each legal basis is a Lovdata ELI address the catalogue states; it is set "
+               "on a section here only where the address names exactly one section of a document in the data, and build.notes.regelide counts "
+               "and lists the addresses that do not. A basis whose section is not in the data is not thereby repealed.")
+REGELIDE_TABLES = ("regelide_service", "regelide_service_basis")
+REGELIDE_STATEMENTS = {"link_class": "suggested", "review_status": "unreviewed", "method": "machine proposal by Regel-IDE, checked by an AI, as the catalogue states",
+                       "meaning": "what Regel-IDE's catalogue says; generated_by on each row says what made it; no person has reviewed it"}
+REGELIDE_BASIS_ROW = ('SELECT b.service_id, b.eli, b.ref, b.document_id, b.section_number, b.section_id, b.in_build, b.not_mapped, s.title AS section_title, '
+                      'd.title AS document_title, d.short_title AS document_short_title FROM "regelide_service_basis" AS b '
+                      'LEFT JOIN "section" AS s ON s.id = b.section_id LEFT JOIN "document" AS d ON d.id = b.document_id')
+
+
+def regelide_services_of(db: sqlite3.Connection, where: str = "", args: tuple[Any, ...] = ()) -> list[dict[str, Any]]:
+    """Regel-IDE's services whole, each with the section addresses it states, in the order of the addresses."""
+    bases: dict[str, list[dict[str, Any]]] = {}
+    for row in map(dict, db.execute(REGELIDE_BASIS_ROW + " ORDER BY b.service_id, b.eli")):
+        bases.setdefault(row.pop("service_id"), []).append(dict(row, in_build=bool(row["in_build"])))
+    return [dict(r, authorities=json.loads(r["authorities"]), life_events=json.loads(r["life_events"]), legal_basis=bases.get(r["id"], []))
+            for r in map(dict, db.execute(f'SELECT * FROM "regelide_service" {where} ORDER BY id', args))]
+
+
+def _has_regelide(db: sqlite3.Connection) -> None:
+    if not _has_table(db, "regelide_service"):
+        raise ApiError(404, "this build has no services from Regel-IDE")
+
+
+def regelide_services(request: Request) -> Answer:
+    """Regel-IDE's open service catalogue, each service with the sections it names (issue #209; a machine proposal)."""
+    _has_regelide(request.db)
+    return Answer(regelide_services_of(request.db), REGELIDE_TABLES, statements=REGELIDE_STATEMENTS, caveats=(REGELIDE_IS, CURRENT_LAW_ONLY))
+
+
+def section_regelide_services(request: Request) -> Answer:
+    """The services in Regel-IDE's catalogue that name this section as legal basis."""
+    _has_regelide(request.db)
+    request.one("section", request.path_args["id"])
+    found = regelide_services_of(request.db, 'WHERE id IN (SELECT service_id FROM "regelide_service_basis" WHERE section_id = ?)', (request.path_args["id"],))
+    return Answer(found, REGELIDE_TABLES, statements=REGELIDE_STATEMENTS, caveats=(REGELIDE_IS,))
+
+
 CURATED_TYPES = {"link_class": "curated", "review_status": "unreviewed", "method": "editor_reading_of_the_law, drafted by an AI session",
                  "meaning": "written by this project from the text of the law; a draft for a person to judge, never a statement of what a kommune must provide"}
 FORMS_ARE = ("A form is a reporting form in Brønnøysund's Oppgaveregisteret: a form a state body uses to collect information from businesses. "
@@ -1040,6 +1081,11 @@ NORWEGIAN: dict[str, str] = {
                    "rapporteringsskjemaer; hjemlene deres vises sammen med skjemaene fra Oppgaveregisteret. Katalogen er ikke en full liste over "
                    "offentlige tjenester: et organ som ikke har registrert noe, er ikke med, og de fleste oppføringene er digitale tjenester "
                    "registrert gjennom Altinn."),
+    REGELIDE_IS: ("En tjeneste fra Regel-IDE står i Regel-IDEs åpne tjenestekatalog (FinnurO): offentlige tjenester for familier med et alvorlig sykt "
+                  "barn. Katalogen sier selv at den er et maskinelt forslag, kontrollert av en KI og ikke av et menneske, og den oppgir ikke hvilken "
+                  "modell. Den er verken et offentlig organs register eller prosjektets egen liste. Hver hjemmel er en ELI-adresse hos Lovdata som "
+                  "katalogen oppgir. Den er satt på en paragraf her bare der adressen peker på nøyaktig én paragraf i et dokument i dataene, og "
+                  "build.notes.regelide teller og lister adressene som ikke gjør det. En hjemmel der paragrafen ikke er i dataene, er ikke dermed opphevet."),
     CHANGES_ARE: ("En endring er det Lovdatas filer sier om den: noten under en del av en lov, som nevner lovene som har endret den, og dokumenthodets "
                   "opplysning om hvilken lov eller forskrift som endret dokumentet sist. Notene i forskrifter er ikke lest. Hva en endring gikk ut på, "
                   "står ikke her: filene har loven slik den er nå, ikke slik den var. Ingenting etter datoen for filene er med."),
@@ -1107,6 +1153,9 @@ ROUTES: tuple[Route, ...] = (
     Route("/v1/sections/{id}/service-types", "The service types the project reads from a section", section_service_types, (), SERVICE_TYPE_TABLES),
     Route("/v1/catalogue-services", "The services public bodies have registered in Felles datakatalog; nearly none state a legal basis", catalogue_services,
           (Param("authority", "the responsible body, by its name as the catalogue writes it"), *PAGING), ("catalogue_service",)),
+    Route("/v1/regelide-services", "Regel-IDE's open service catalogue (FinnurO), each service with the sections it names: a machine proposal, unreviewed",
+          regelide_services, (), REGELIDE_TABLES),
+    Route("/v1/sections/{id}/regelide-services", "The services in Regel-IDE's catalogue that name a section as legal basis", section_regelide_services, (), REGELIDE_TABLES),
     Route("/v1/service-areas", "Service areas the project has linked to a section, with users and cost from SSB's KOSTRA: unreviewed links (value cases 1 and 6, a draft)",
           service_areas, (), SERVICE_TABLES),
     Route("/v1/service-areas/{id}", "One service area: the sections it is linked from and its lines of cost", service_area, (), SERVICE_TABLES),

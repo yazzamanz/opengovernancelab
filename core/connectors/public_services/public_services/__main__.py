@@ -3,6 +3,7 @@
     python -m public_services fdk --out data/derived/services
     python -m public_services ptv --limit 500 --out /tmp/ptv
     python -m public_services rdf FILE.ttl --key demo --jurisdiction NO --out /tmp/demo
+    python -m public_services regelide --commit SHA --out /tmp/regelide
 
 Exit codes: 0 all hard checks pass; 1 a hard check failed (files are still
 written, with ``ok: false``); 2 the source could not be read or is too large
@@ -21,7 +22,7 @@ from pathlib import Path
 
 from . import conformance, model
 from .http import HttpConfig, SourceError
-from .sources import fdk, ptv, rdf_file
+from .sources import fdk, ptv, rdf_file, regelide
 
 
 STAMP_FORMAT = "%Y-%m-%dT%H:%M:%SZ"
@@ -152,10 +153,53 @@ def run_rdf(
     return report
 
 
+def run_regelide(
+    commit: str,
+    out: Path,
+    file: Path | None = None,
+    retrieved_at: str | None = None,
+    max_triples: int = model.DEFAULT_MAX_TRIPLES,
+    check_shapes: bool = True,
+) -> dict:
+    """Regel-IDE's open service catalogue at one commit (issue #209).
+
+    Without ``file`` the one file is fetched at the commit. With it, that copy is read; the manifest then gives the
+    sha256 of the bytes read, which is what says whether the copy is the file at the commit.
+    """
+    path = file or regelide.fetch(commit, out / "regelide_catalog-full.jsonld")
+    digest = regelide.file_sha256(path)
+    terms = regelide.stated_terms(path)
+    rows = rdf_file.load_rows(path, "json-ld")
+    report = model.run(
+        rows,
+        regelide.profile_for(commit),
+        out,
+        "regelide",
+        retrieved_at or _now(),
+        digest,
+        expected_count=terms["services_in_file"],
+        extra={"commit": commit, "file": regelide.FILE, "file_sha256": digest, "repository": regelide.REPOSITORY, **terms},
+        extra_failures=terms["failures"],
+        max_triples=max_triples,
+    )
+    if check_shapes:
+        # The file goes through unchanged, so a break of a CPSV-AP-NO rule is the source's unless the gate says it is ours.
+        shapes = conformance.check_no(out / "regelide_services.ttl")
+        ours = conformance.gate(shapes)
+        report["shacl"] = {"results_by_cause": shapes["results_by_cause"], "connector_groups": [g["path"] for g in ours],
+                           "shapes_sha256": conformance.NO_SHAPES_SHA256}
+        if ours:
+            report["failures"] = sorted(set(report["failures"]) | {"shacl_connector"})
+            report["ok"] = False
+        manifest = out / "regelide_services.manifest.json"
+        manifest.write_text(json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    return report
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Ingest a public service catalogue into OGL records.")
     sub = parser.add_subparsers(dest="source", required=True)
-    for name in ("fdk", "ptv", "rdf"):
+    for name in ("fdk", "ptv", "rdf", "regelide"):
         p = sub.add_parser(name)
         p.add_argument("--out", type=Path, required=name != "fdk", default=Path("data/derived/services"))
         p.add_argument(
@@ -165,7 +209,7 @@ def main(argv: list[str] | None = None) -> int:
             help="Override the timestamp (UTC, as 2026-12-18T12:00:00Z).",
         )
         p.add_argument("--max-triples", type=int, default=model.DEFAULT_MAX_TRIPLES)
-        if name != "rdf":
+        if name in ("fdk", "ptv"):
             p.add_argument("--timeout", type=float, default=HttpConfig.timeout, help="Seconds per attempt.")
             p.add_argument("--retries", type=int, default=HttpConfig.retries, help="Extra attempts per call.")
         if name == "ptv":
@@ -174,6 +218,9 @@ def main(argv: list[str] | None = None) -> int:
             p.add_argument("file", type=Path)
             p.add_argument("--key", type=_source_key, required=True, help="Short name for the output files and ids.")
             p.add_argument("--jurisdiction", required=True)
+        if name == "regelide":
+            p.add_argument("--commit", required=True, help="The commit of FinnurO/regel-ide to read, in full (40 hex digits).")
+            p.add_argument("--file", type=Path, default=None, help="A copy of catalog-full.jsonld already fetched; read instead of fetching.")
     args = parser.parse_args(argv)
     try:
         if args.source == "fdk":
@@ -182,6 +229,8 @@ def main(argv: list[str] | None = None) -> int:
         elif args.source == "ptv":
             config = HttpConfig(timeout=args.timeout, retries=args.retries)
             report = run_ptv(args.out, args.limit, args.retrieved_at, ptv.http_json(config), args.max_triples)
+        elif args.source == "regelide":
+            report = run_regelide(args.commit, args.out, args.file, args.retrieved_at, args.max_triples)
         else:
             report = run_rdf(args.file, args.key, args.jurisdiction, args.out, args.retrieved_at, args.max_triples)
     except (SourceError, model.TooManyTriples) as error:
