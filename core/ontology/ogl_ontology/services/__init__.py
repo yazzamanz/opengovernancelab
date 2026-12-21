@@ -80,6 +80,27 @@ def check_draft(draft: Mapping[str, Any], reviews: Mapping[str, Any], areas: Ite
             raise ValueError(f"{name}: a decision is for a known entry, is 'accepted' or 'rejected', says who made it, and has a date")
 
 
+def check_area_sections(draft: Mapping[str, Any], areas: Iterable[Mapping[str, str]] | None = None) -> None:
+    """Raise ``ValueError`` when a service area's section in ``service_areas.csv`` and its service types disagree (issue #225).
+
+    The section a service area is linked from must be one that a service type in the area is read from, or the row must
+    say in ``outside_service_types`` why it is not. A reason on a section that is among them is stale and is refused too.
+    An area with no service type in the draft is not held to this: there is nothing to hold it against.
+    """
+    refs: dict[str, set[str]] = {}
+    for entry in draft["service_types"]:
+        if entry.get("service_area"):
+            refs.setdefault(entry["service_area"], set()).update(b["ref"] for b in entry["legal_basis"])
+    for area in areas if areas is not None else load_service_areas():
+        if area["id"] not in refs:
+            continue
+        among, reason = area["legal_basis"] in refs[area["id"]], (area.get("outside_service_types") or "").strip()
+        if not among and not reason:
+            raise ValueError(f"{area['id']}: {area['legal_basis']} is not a section its service types are read from, and no reason is given")
+        if among and reason:
+            raise ValueError(f"{area['id']}: {area['legal_basis']} is a section its service types are read from, so it needs no reason")
+
+
 def _marked_by(section: str, found: Mapping[str, Any], by_section: Mapping[str, Mapping[str, Any]]) -> list[str]:
     marks = []
     if section in found["duty_sections"]:
@@ -98,6 +119,7 @@ def service_types(nodes: Iterable[Mapping[str, Any]], draft: Mapping[str, Any] |
     draft = draft if draft is not None else load_draft()
     reviews = reviews if reviews is not None else load_reviews()
     check_draft(draft, reviews)
+    check_area_sections(draft)
     found = rights(nodes)
     by_section = {record["section"]: record for record in found["records"]}
     titles = {law_id: law.get("short_title") or law.get("title") for law_id, law in found["texts"]["laws"].items()}
