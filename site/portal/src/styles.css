@@ -135,7 +135,7 @@
     .top.open .tools .lens { display: inline-flex; } .top.open .tools #tema { display: inline-flex; }
     .about-row { flex-basis: 100%; } .status { font-size: .74rem; padding: 1px 8px; }
   }
-  input[type=search], select, textarea { font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--soft); border-radius: 4px; padding: 11px 12px; min-height: 48px; }
+  input[type=search], input[type=text], select, textarea { font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--soft); border-radius: 4px; padding: 11px 12px; min-height: 48px; }
   button { font: inherit; font-weight: 500; min-height: 48px; padding: 11px 18px; border-radius: 4px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
   button:hover { border-color: var(--soft); }
   button.primary, #search button, #feedback-form button { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
@@ -154,6 +154,11 @@
   .workspace p { margin: 4px 0; }
   .tabs { display:flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
   .tabs button { min-height: 44px; padding: 8px 14px; border-radius: 999px; }
+  /* the kommune page (issue #303): the choice of kommune, the field that finds a service, and the folded groups */
+  .kommunevalg { display:flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin: 16px 0; }
+  .kommunevalg label { font-weight: 500; } .kommunevalg input { flex: 0 1 18rem; min-width: 0; } .kommunevalg p { flex-basis: 100%; margin: 0; } .kommunevalg p:empty { display: none; }
+  .finn { display:grid; gap: 6px; max-width: 34rem; } .finn label { font-weight: 500; } .finn input { width: 100%; min-width: 0; }
+  .servicegroup { border-top: 1px solid var(--line); } .servicegroup summary { cursor: pointer; padding: 12px 0; min-height: 48px; font-weight: 500; }
   .stats { display:grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 14px; margin: 22px 0 8px; padding: 0; list-style: none; }
   .stat { border: 1px solid var(--line); border-radius: 8px; padding: 18px 20px; background: var(--bg); }
   .stat .label { font-size: .95rem; font-weight: 500; }

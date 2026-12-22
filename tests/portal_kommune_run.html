@@ -1,0 +1,33 @@
+<!doctype html><meta charset="utf-8"><pre id="out"></pre><script>
+// Uses the kommune page the way a reader does (issue #303) and writes what it shows. The exported page is loaded in a frame.
+const out = {}, frame = document.createElement("iframe"); frame.style.cssText = "width:1400px;height:900px";
+const wait = async (test, what) => { for (let i = 0; i < 400; i++) { if (test()) return; await new Promise(r => setTimeout(r, 25)); } throw new Error("waited for " + what); };
+const doc = () => frame.contentDocument, at = s => doc().querySelector(s), all = s => [...doc().querySelectorAll(s)], words = n => n ? n.textContent.replace(/\s+/g, " ").trim() : null;
+const open = async (hash, test) => { frame.contentWindow.location.hash = hash; await wait(test, hash); };
+const type = (field, value) => { field.value = value; field.dispatchEvent(new frame.contentWindow.Event("input", { bubbles: true })); };
+const groups = () => all("#k-tjenester details.servicegroup").filter(d => !d.hidden && words(d.querySelector("summary")) !== "Slik er listen laget")
+  .map(d => ({ head: words(d.querySelector("summary")), open: d.open, shown: [...d.querySelectorAll("li")].filter(l => !l.hidden).map(l => words(l.querySelector("strong"))) }));
+const submit = () => at(".kommunevalg button").click();
+async function run() {
+  await new Promise(r => { frame.onload = r; frame.src = "index.html#kommune"; document.body.append(frame); });
+  await wait(() => at("#kommune-velg") && at("#tjeneste-finn"), "the kommune page");
+  const before = (a, b) => !!(a.compareDocumentPosition(b) & 4);
+  out.start = { h1: words(at("h1")), names: all("#kommune-navn option").map(o => o.value), first: before(at("#kommune-velg"), at(".stats")), banner: !!at(".workspace"), groups: groups(), hash: frame.contentWindow.location.hash };
+  out.together = { heads: all("#k-regnskap thead th").map(words), rows: all("#k-regnskap tbody tr").map(words) };
+  type(at("#kommune-velg"), "finnes ikke"); submit(); out.unknown = words(at(".kommunevalg [role=status]"));
+  type(at("#kommune-velg"), "osl"); submit(); await wait(() => /^Oslo/.test(words(at("h1")) || ""), "Oslo");
+  out.oslo = { hash: frame.contentWindow.location.hash, heads: all("#k-regnskap thead th").map(words), rows: all("#k-regnskap tbody tr").map(tr => [...tr.children].map(words)), link: at("#k-regnskap tbody a").getAttribute("href") };
+  await open("service-types", () => /Tjenester kommunene/.test(words(at("h1")) || ""));
+  await open("kommune", () => /^Oslo/.test(words(at("h1")) || "")); out.remembered = frame.contentWindow.location.hash;
+  type(at("#tjeneste-finn"), "eldre"); out.byName = { groups: groups(), says: words(at("#k-tjenester [role=status]")) };
+  type(at("#tjeneste-finn"), "§ 2"); out.bySection = groups();
+  type(at("#tjeneste-finn"), "romferd"); out.none = { groups: groups(), says: words(at("#k-tjenester [role=status]")), link: at("#k-tjenester a[href^='#search/']").getAttribute("href") };
+  type(at("#tjeneste-finn"), ""); out.emptied = groups();
+  await open("kommune/alle", () => /^Hva må en kommune/.test(words(at("h1")) || "")); out.forgotten = frame.contentWindow.localStorage.getItem("lovgraf.kommune");
+  const role = at("#vis-som"); role.value = "kommuneleder"; role.dispatchEvent(new frame.contentWindow.Event("change")); await wait(() => at(".startsearch") || !at("#k-tjenester"), "the front page");
+  await open("kommune/0301", () => at("#k-tjenester")); out.banner = words(at(".workspace .overline"));
+  await open("service-area/service_area:proving", () => at("#kommune-filter"));
+  out.area = { heads: all("table.rows thead th").map(words), rows: all("table.rows tbody tr").map(tr => [...tr.children].map(words)), link: at("table.rows tbody a").getAttribute("href") };
+}
+run().catch(e => { out.error = String(e) + " " + words(at("#view")); }).finally(() => { document.getElementById("out").textContent = JSON.stringify(out); });
+</script>
