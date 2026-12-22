@@ -112,6 +112,45 @@ def test_a_letters_sentence_on_a_case_or_from_the_asker_is_not_quoted(text: str)
     assert quotable({"text": text}, letters=True) == [] and not may_be_quoted(text, letters=True)
 
 
+@pytest.mark.parametrize("text", [
+    "Etter Statsforvalterens vurdering er rusmiddeltesting av barn uttømmende regulert i rettighetsforskriften § 19.",
+    "Videre vurderer fylkesmannen at undersøkelsen er regulert i barnevernloven § 4-3 annet ledd.",
+    "Når legesjekken først lar seg gjennomføre, viser fylkesmannen til at det følger av rettighetsforskriften § 8.",
+    "Dersom ufrivillige turer kan hjemles i rettighetsforskriften § 22, ber Helsetilsynet om en presisering av dette.",
+    "Helsetilsynet ber direktoratet klargjøre hvilke tiltak som er lovlige etter rettighetsforskriften § 13.",
+    "Bufetat viser til at barnevernstjenesten har plikt til dette etter barnevernloven § 3-2 a.",
+    "Bufetat har videre henvist til at vedtak etter barnevernloven § 4-4 fjerde ledd har et annet formål.",
+    "Regionen viste til at det kun er barnevernloven § 4-25 annet ledd som hjemler dette.",
+    "Som regionen gjør rede for, er hovedregelen etter § 5 i forskrift om fosterhjem at hjemmet godkjennes først.",
+    "Barneverntjenesten vurderer at det ikke er andre hjemler enn barnevernloven § 4-6 annet ledd.",
+    "Vi hos Fylkesmannen undrer oss over hvordan dette kan forstås etter barnevernloven § 4-23.",
+    "I følge direktoratet fremholder Fylkesmannen at det ikke er nødvendig etter barnevernloven § 5-8.",
+    "Lagmannsretten anså vedtaket for å være iverksatt etter barnevernloven § 6-8 i den saken.",
+    "Bufdir viser til at ordlyden i barnevernsloven § 2-3 er klar på dette punktet.",             # in the ministry's letter
+    "De påpeikar at deltakarar må få dekka slike utgifter etter sosialtenestelova §§ 18 og 19.",
+    "Det bes også om en presisering av hva det betyr å åpne sak etter barnevernloven § 4-2 a.",
+    "Spørsmålene er knyttet til planer som brukes etter barnevernloven § 4-12 for enkelte ungdommer.",
+    "Begge sakene handlet om tilfeller hvor en ungdom samtykket til plassering etter barnevernloven § 4-26.",
+    "Brukeren har dermed fått varsel om at stønaden kan bli redusert etter forvaltningsloven § 35.",
+    "Det har hendt at ansatte har brukt tvang etter rettighetsforskriften § 14 for å hente barnet.",
+])
+def test_what_another_body_says_and_what_happened_is_not_quoted_from_a_letter(text: str):
+    """Found in the real letters, most of them by QA on the pull request, and shown there as the directorate's own view."""
+    assert quotable({"text": text}, letters=True) == []
+
+
+@pytest.mark.parametrize("text", [
+    "Ved tvist mellom kommunene er det fylkesmannens oppgave etter barnevernloven § 8-3 å avgjøre hvem som har ansvaret.",
+    "Den som mener at rettigheter etter loven er brutt kan klage til statsforvalteren, jf. pbrl § 7-2.",
+    "Etter rettighetsforskriften § 27 kan barn og foreldre klage dersom de mener det er begått brudd på forskriften.",
+    "Direktoratet legger til grunn at et vedtak om godkjenning er et enkeltvedtak, jf. forvaltningsloven § 2.",
+    "Etter vår vurdering kan institusjonen godkjennes etter barnevernloven § 4-12 på samme måte.",
+    "For å sikre en forsvarlig standard kan departementet gi forskrifter om krav til institusjonene, jf. barnevernloven § 5-10.",
+])
+def test_the_directorates_own_view_and_the_tasks_of_other_bodies_are_still_quoted(text: str):
+    assert quotable({"text": text}, letters=True) == [text]
+
+
 def test_a_letters_sentence_on_the_law_in_general_is_quoted_without_the_case_beside_it():
     general = "Nav-kontoret kan sette vilkår til stønad etter sosialtjenesteloven § 19."
     assert quotable({"text": "Hun søkte etter § 18. " + general + " Mor har klaget etter § 47."}, letters=True) == [general]
