@@ -20,7 +20,7 @@ A persona's page does five things:
 4. **It shows where every fact comes from,** with a link to the section, document or figure.
 5. **It keeps three things apart, in words, where they stand:** what is a fact from a source, what is AI's analysis, and what is AI's proposal.
 
-People validate and decide. Rule 4 in section 4 says how AI text is marked, traced and kept from deciding anything. Rule 1 still holds: AI interprets real data and never fills a gap with a guess, so where the data is missing, the summary says so. Rule 9 still holds: the text is written before the build and stored with it; the portal calls no model while someone reads.
+People validate and decide. Rule 4 in section 4 says how AI text is marked, traced and kept from deciding anything. Rule 1 still holds: AI interprets real data and never fills a gap with a guess, so where the data is missing, the summary says so. Rule 9 still holds: the text is written before the build and given to it as an input file (`--model-drafts`, see `docs/contract/CONTRACT.md`); the portal calls no model while someone reads. That file is a source for the build, not generated data in the sense of rule 7; what the build makes from it is not committed.
 
 What it asks of each role:
 
@@ -73,7 +73,7 @@ A pull request that breaks one of these is closed, however good the rest is.
 5. **Nothing is claimed that is not so.** No public body's name on the product, no certification, no "live" or "synchronised". A document that is not in the data is never called repealed. A lower figure is never called a saving.
 6. **`licence_verified` is true only when the publisher itself states the licence for the data.**
 7. **Generated data is not committed.** Builds are made from the sources.
-8. **Do not touch** `.github/workflows/`, `netlify.toml`, `netlify/functions/`, `scripts/netlify_build.sh`, `LICENSE`, or this file and `CONTRIBUTING.md`, unless the issue you took says so in words. Never read, print, add or ask for a token, key or password.
+8. **Do not touch** `.github/workflows/`, `netlify.toml`, `netlify/functions/`, `scripts/netlify_build.sh`, `LICENSE`, or this file, `CLAUDE.md` and `CONTRIBUTING.md`, unless the issue you took says so in words. Never read, print, add or ask for a token, key or password.
 9. **Do not add a dependency** unless the issue says so. Never add code that calls out to a service at run time on the portal.
 
 ## 5. Hand it back

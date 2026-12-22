@@ -287,7 +287,7 @@ Issue #257 then runs the battery per route (keyboard, axe-core in the test brows
 
 **Not built, by rule:** a statutory minimum cost, a league table of kommuner, a score for burden or automation, a bare urgency label from a model, and pasting a draft for a model to judge.
 
-**Changed 22 Dec 2026:** this list used to include "a suggestion of what to cut". Under the owner's principle a model may propose what to change, simplify or stop, as one of several alternatives in a KI block with its sources. A model may also point out what the reader should look at first when it says why and shows the source; a label such as "Haster" with no reason is still not built.
+**Changed 22 Dec 2026:** this list used to include "a suggestion of what to cut". Under the owner's principle a model may propose what to change, simplify or stop, as one of several alternatives in a KI block with its sources. A model may also point out what the reader should look at first, inside a KI block with its head line and "Ikke validert", when it says why and shows the source; a label such as "Haster" with no reason is still not built.
 
 ## 9. The plan: sixteen steps, one issue and one pull request each
 
