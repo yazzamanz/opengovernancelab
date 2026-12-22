@@ -1317,6 +1317,38 @@ def kostra_functions(request: Request) -> Answer:
     return Answer(kostra_functions_of(request.db), kostra_tables(request.db), statements=KOSTRA_STATEMENTS, caveats=(KOSTRA_FUNCTIONS_ARE, KOSTRA_TIES_ARE))
 
 
+KOSTRA_INDICATORS_ARE = ("Each figure is SSB's, from the KOSTRA table and for the year given beside it. The kommuner report the figures to SSB themselves. A figure "
+                         "answers its own label and nothing more: a count above zero does not say that a kommune meets the duty in the section, and zero does not "
+                         "say that it breaks it.")
+KOSTRA_INDICATOR_TIES_ARE = ("That a figure bears on the section is this project's draft, made by an AI session. No person has checked it. tie_basis says whether SSB's own "
+                             "label names the section or the project set the two side by side.")
+KOSTRA_INDICATOR_GAPS = ("A kommune without a figure is counted apart and is never read as zero. SSB's own marks stand in its place: '.' that no figure can be given, "
+                         "'..' that the data are missing or too uncertain to publish, ':' that the figure is withheld. The sum is this project's, over the "
+                         "kommuner that have a figure.")
+KOSTRA_INDICATOR_STATEMENTS = {"link_class": "curated", "review_status": "unreviewed",
+                               "meaning": "the figures are SSB's own; the tie from a figure to the section is this project's draft for a person to judge, never a "
+                                          "statement of whether a kommune does what the law requires"}
+KOSTRA_INDICATOR_TABLES = ("section_kostra_indicator", "section_kostra_indicator_kommune")
+
+
+def section_kostra_indicators_of(db: sqlite3.Connection, where: str = "", args: tuple[Any, ...] = ()) -> list[dict[str, Any]]:
+    """The indicators with the figure of every kommune, in the order of the kommune numbers."""
+    kommuner: dict[str, list[dict[str, Any]]] = {}
+    for row in map(dict, db.execute('SELECT * FROM "section_kostra_indicator_kommune" ORDER BY indicator_id, region_code')):
+        kommuner.setdefault(row.pop("indicator_id"), []).append(row)
+    return [dict(row, dimensions=json.loads(row["dimensions"]), ssb_marks=json.loads(row["ssb_marks"]), figures=kommuner.get(row["id"], []))
+            for row in map(dict, db.execute(f'SELECT * FROM "section_kostra_indicator" {where} ORDER BY section_id, tie_basis, id', args))]
+
+
+def section_kostra_indicators(request: Request) -> Answer:
+    """What KOSTRA counts for the duty in this section, whole and per kommune: none for nearly every section."""
+    if not _has_table(request.db, "section_kostra_indicator"):
+        raise ApiError(404, "this build has no KOSTRA indicators")
+    section = request.one("section", request.path_args["id"])["id"]
+    return Answer(section_kostra_indicators_of(request.db, "WHERE section_id = ?", (section,)), KOSTRA_INDICATOR_TABLES, statements=KOSTRA_INDICATOR_STATEMENTS,
+                  caveats=(KOSTRA_INDICATORS_ARE, KOSTRA_INDICATOR_TIES_ARE, KOSTRA_INDICATOR_GAPS))
+
+
 CURATED_TYPES = {"link_class": "curated", "review_status": "unreviewed", "method": "editor_reading_of_the_law, drafted by an AI session",
                  "meaning": "written by this project from the text of the law; a draft for a person to judge, never a statement of what a kommune must provide"}
 FORMS_ARE = ("A form is a reporting form in Brønnøysund's Oppgaveregisteret: a form a state body uses to collect information from businesses. "
@@ -1822,6 +1854,12 @@ NORWEGIAN: dict[str, str] = {
                            "ikke hva en tjeneste koster: en funksjon kan romme flere tjenester, og en tjeneste kan være fordelt på flere funksjoner. "
                            "SSBs egne grupper av funksjoner er SSBs summer og står for seg; de er aldri lagt sammen med funksjonene. Et tall SSB ikke "
                            "oppgir, står tomt med SSBs merke, aldri som null. Fylkeskommunenes funksjoner er ikke med."),
+    KOSTRA_INDICATORS_ARE: ("Hvert tall er SSBs, fra KOSTRA-tabellen og for året som står ved det. Kommunene rapporterer tallene til SSB selv. Et tall svarer bare på det "
+                            "teksten ved tallet sier: et tall over null sier ikke at en kommune oppfyller plikten i paragrafen, og null sier ikke at den bryter den."),
+    KOSTRA_INDICATOR_TIES_ARE: ("At et tall har med paragrafen å gjøre, er prosjektets utkast, laget av en KI-økt. Ikke validert: ingen person har kontrollert koblingen. Ved hvert "
+                                "tall står det om SSBs egen tekst nevner paragrafen, eller om prosjektet har satt de to ved siden av hverandre."),
+    KOSTRA_INDICATOR_GAPS: ("En kommune uten tall telles for seg og leses aldri som null. SSBs egne tegn står i stedet: «.» at det ikke er mulig å oppgi tall, «..» at "
+                            "tallgrunnlaget mangler eller er for usikkert til å publiseres, «:» at tallet er holdt tilbake. Summen er prosjektets egen, over kommunene som har et tall."),
     KOSTRA_TIES_ARE: ("Tjenestetypene ved en funksjon er prosjektets utkast: hver av dem nevner selv funksjonen, og ingen er validert. En funksjon som "
                       "ingen tjenestetype nevner, er bare ikke beskrevet ennå; noe mer sies ikke om den. Andelen av netto driftsutgifter på funksjoner "
                       "med en tjenestetype er en telling i kroner, ikke en poengsum."),
@@ -2078,6 +2116,8 @@ ROUTES: tuple[Route, ...] = (
     Route("/v1/sections/{id}/service-types", "The service types the project reads from a section", section_service_types, (), SERVICE_TYPE_TABLES),
     Route("/v1/kostra-functions", "What the kommuner in the whole country spent on each KOSTRA function in the latest year, as SSB sums it, with the draft "
           "service types that name each function; SSB's groups apart (issue #191)", kostra_functions, (), ("kostra_function", "service_type")),
+    Route("/v1/sections/{id}/kostra-indicators", "What SSB's KOSTRA counts for the duty in a section, with table number, year and the figure of each kommune; the tie to "
+          "the section is an unreviewed draft (issue #233)", section_kostra_indicators, (), KOSTRA_INDICATOR_TABLES),
     Route("/v1/explore", "The slice the full-screen Explore view draws: draft service types, their sections and laws, the regulations issued under "
           "those sections, the references between those laws, and the latest changes (issue #185)", explore, (), EXPLORE_TABLES),
     Route("/v1/catalogue-services", "The services public bodies have registered in Felles datakatalog; nearly none state a legal basis", catalogue_services,
