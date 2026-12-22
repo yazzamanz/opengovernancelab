@@ -1,6 +1,12 @@
 # How the supervision reader is judged
 
-The reader in `ogl_ontology.supervision` lists sections of law whose words give a state body supervision, or a sanction, that a kommune can meet (issue #234). This folder holds the test of it. The reader, this question and the draw were committed before any drawn section was judged.
+The reader in `ogl_ontology.supervision` lists sections of law whose words give a state body supervision, or a sanction, that a kommune can meet (issue #234). This folder holds the test of it.
+
+## In what order
+
+By the builder's own account, the reader, this question and the draw were made before the drawn sections were judged. The history cannot prove it: all three came in one commit (`b12f642`), the builder's answers to the 146 sections were committed 71 seconds after it (`ef4bfcb`), and nothing in the repository says when they were written.
+
+While writing the reader, the builder had seen most of the sections it marks as over a kommune, and the sections DFØ lists. For the builder, those are not a test on unseen sections.
 
 ## The draw
 
