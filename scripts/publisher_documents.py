@@ -26,6 +26,12 @@ the paragraphs of a committee's recommendation that name a section (issue #151).
 For these two a document that is in the copy from before is not asked for again, and one run asks for a bounded number, so the first copy is whole after a few runs. The rows are the same as from the
 connectors' own files; docs/lab/2026-12-22-stored-publisher-documents.md has the count.
 
+**Only what changed is asked for, where the publisher says what did** (issue #432). Udir's site has no ETag and no
+Last-Modified, but its sitemap has the time each page was last changed. A page with the same time as when it was read is not
+asked for again, and its record is taken from the copy before. Every page is read anew when the reader's code has changed, and
+at least every fourth week (``FULL_READ_DAYS``), in case a page changed without its time. The pages of Nav
+and Bufdir are read each time. The index says of every page when it was last fetched and when what it says was last seen to change.
+
 Exit codes of fetch: 0 every source was read anew; 1 a source was kept from before, or is missing. The file is written in
 both cases. Exit codes of read: 0 unpacked; 1 the copy is not there, could not be fetched or is not whole.
 With ``OGL_PUBLISHERS_OPTIONAL=1`` a copy that is not there gives 0 and an empty folder, for a site that has none yet.
@@ -37,6 +43,8 @@ import argparse
 import gzip
 import hashlib
 import http.client
+import importlib
+import importlib.metadata
 import io
 import json
 import os
@@ -62,6 +70,7 @@ INDEX = "index.json"
 ADDRESS = f"https://github.com/yazzamanz/opengovernancelab/releases/download/publisher-documents/{COPY}"
 FORMAT = 1
 LEAST_KEPT = 0.8  # of the copy from before: fewer than this and the list is taken to be short, not the publisher's work gone
+FULL_READ_DAYS = 27  # the fourth weekly run after a full one is a full one
 OLD_DAYS = 21  # three weekly runs have then not read the source
 MOST_BYTES = 50_000_000
 MOST_ROBOTS = 1_000_000  # bytes; those of 22 Dec 2026 are under a thousand
@@ -181,6 +190,8 @@ class Source:
     site: str
     read: Callable[..., Mapping[str, Any]]  # (out, cache, asked) -> the connector's manifest; with ``whole``, also the records from before
     whole: bool = False  # kept as the connector wrote it, and a document read before is not asked for again
+    # The modules that decide what the connector finds, when it can be told what is known already (``known=`` in read).
+    delta: tuple[str, ...] = ()
 
 
 class Refused(RuntimeError):
@@ -255,9 +266,9 @@ def _robots_txt(address: str, agent: str) -> tuple[int, str]:
 UDIR, NAV, BUFDIR = "https://www.udir.no", "https://www.nav.no", "https://www.bufdir.no"
 
 
-def _udir(out: Path, cache: Path, asked: Asked) -> Mapping[str, Any]:
+def _udir(out: Path, cache: Path, asked: Asked, known: Mapping[str, Any]) -> Mapping[str, Any]:
     from udir import __main__ as connector
-    return connector.run_guidance(out, cache, fetcher=asked.fetcher(connector, "opengovernancelab-udir", UDIR, cache, connector.http_page))
+    return connector.run_guidance(out, cache, fetcher=asked.fetcher(connector, "opengovernancelab-udir", UDIR, cache, connector.http_page), known=known)
 
 
 def _nav_guides(out: Path, cache: Path, asked: Asked) -> Mapping[str, Any]:
@@ -290,7 +301,7 @@ def _recommendations(out: Path, cache: Path, asked: Asked, before: list[dict[str
 
 
 DOMSTOL, STORTINGET = "https://www.domstol.no", "https://data.stortinget.no"
-SOURCES = (Source("udir_guidance", UDIR, _udir), Source("nav_guides", NAV, _nav_guides), Source("nav_statements", NAV, _nav_statements),
+SOURCES = (Source("udir_guidance", UDIR, _udir, delta=("udir", "udir.guidance", "udir.__main__")), Source("nav_guides", NAV, _nav_guides), Source("nav_statements", NAV, _nav_statements),
            Source("bufdir_documents", BUFDIR, _bufdir), Source("bufdir_statements", BUFDIR, _bufdir),
            Source(legalsources.RECOMMENDATIONS, STORTINGET, _recommendations, whole=True), Source(legalsources.RULINGS, DOMSTOL, _court_decisions, whole=True))
 PUBLISHERS = {p.input: p for p in rundskrivcomments.DOCUMENTS}
@@ -316,6 +327,44 @@ def too_short(name: str, now: Mapping[str, int], before: Mapping[str, int] | Non
         return f"{now['records']} records; the build needs at least {FEWEST[name]}"
     fell = [f"{now[k]} {k.replace('_', ' ')}, {before[k]} before" for k in now if now[k] < LEAST_KEPT * before[k]] if before else []
     return "far fewer than before: " + "; ".join(fell) if fell else None
+
+
+def rules_sha256(modules: tuple[str, ...]) -> str:
+    """A checksum of the code that makes a record of a page: the connector's, the cut above and the citation reader it follows."""
+    digest = hashlib.sha256(importlib.metadata.version("beautifulsoup4").encode("utf-8"))
+    for path in [Path(__file__), Path(citedin.__file__), Path(modeltext.__file__), *(Path(str(importlib.import_module(m).__file__)) for m in modules)]:
+        digest.update(path.name.encode("utf-8") + b"\0" + path.read_bytes() + b"\0")
+    return digest.hexdigest()
+
+
+def known_pages(entry: Mapping[str, Any] | None, body: bytes | None, rules: str, today: str) -> dict[str, dict[str, Any]]:
+    """What the copy from before knows of each page. Nothing when it was read by other rules, or every page is due to be read."""
+    if not entry or not body or entry.get("rules") != rules or "full_read_on" not in entry:
+        return {}
+    if (date.fromisoformat(today) - date.fromisoformat(entry["full_read_on"])).days >= FULL_READ_DAYS:
+        return {}
+    records = {r["page_url"]: r for r in map(json.loads, body.decode("utf-8").splitlines())}
+    return {address: {**page, "record": records[address]} for address, page in entry["pages"].items() if address in records}
+
+
+def page_days(records: list[Mapping[str, Any]], before: bytes | None, had: Mapping[str, Any] | None) -> dict[str, dict[str, Any]]:
+    """For each page, the day it was last fetched, and the day a fetch first gave what it says now. A page that was listed and
+    not read (``left_out``) has neither."""
+    def says(record: Mapping[str, Any]) -> dict[str, Any]:
+        return {k: v for k, v in record.items() if k != "provenance"}
+
+    old = {_page(r): says(r) for r in map(json.loads, (before or b"").decode("utf-8").splitlines())}
+    old_days = (had or {}).get("pages", {})
+    days = {}
+    for record in (r for r in records if not r.get("left_out")):
+        address, fetched = _page(record), record["provenance"]["retrieved_at"][:10]
+        same = address in old and old[address] == says(record)
+        days[address] = {"fetched_on": fetched, "changed_on": (old_days.get(address, {}).get("changed_on") or (had or {})["fetched_on"]) if same else fetched}
+    return days
+
+
+def _page(record: Mapping[str, Any]) -> str:
+    return record.get("page_url") or record["document_url"]
 
 
 def _lines(records: list[Mapping[str, Any]]) -> bytes:
@@ -377,14 +426,20 @@ def fetch(before: bytes | None, work: Path, today: str, sources: tuple[Source, .
         name, file, had = source.input, f"{source.input}.jsonl", old["sources"].get(source.input)
         try:
             earlier = ([json.loads(line) for line in old_files[file].decode("utf-8").splitlines()] if had else [],) if source.whole else ()
-            manifest = source.read(work / "full", work / "cache" / source.site.split("//")[1], asked, *earlier)
+            rules = rules_sha256(source.delta) if source.delta else None
+            known = known_pages(had, old_files.get(file), rules, today) if rules else {}
+            manifest = source.read(work / "full", work / "cache" / source.site.split("//")[1], asked, *earlier, **({"known": known} if rules else {}))
             if not manifest["ok"]:
                 raise Refused("a check of the connector failed: " + "; ".join(manifest["failures"]))
-            read = [json.loads(line) for line in (work / "full" / file).read_text("utf-8").splitlines()]
-            records = read if source.whole else [stored_record(record, PUBLISHERS[name].letters) for record in read]
+            full = [json.loads(line) for line in (work / "full" / file).read_text("utf-8").splitlines()]
+            unchanged = set(manifest.get("pages_unchanged", ()))  # these are records of the copy, cut already
+            records = [r if source.whole or _page(r) in unchanged else stored_record(r, PUBLISHERS[name].letters) for r in full]
             now = counts(records)
             if (why := too_short(name, now, None if accept == name else had and had["counts"])) is not None:
                 raise Refused(why)
+            pages = page_days(records, old_files.get(file), had)
+            if rules:
+                pages = {address: {**days, **manifest["page_facts"][address]} for address, days in pages.items()}
         except Exception as error:  # whatever went wrong, the copy from before stands, and the other sources are still read
             index["not_read"][name] = " ".join(f"{type(error).__name__}: {error}".split())[:300]
             if had:
@@ -393,6 +448,9 @@ def fetch(before: bytes | None, work: Path, today: str, sources: tuple[Source, .
         body = _lines(records)
         index["sources"][name] = {"bytes": len(body), "sha256": hashlib.sha256(body).hexdigest(), "counts": now, "fetched_on": manifest["retrieved_at"][:10],
                                   "connector": f"{manifest['connector']} {manifest['connector_version']}", "attribution": manifest["attribution"]}
+        if rules:
+            index["sources"][name] |= {"rules": rules, "full_read_on": had["full_read_on"] if had and unchanged else today}
+        index["sources"][name] |= {"pages": pages, "pages_not_asked_for": len(unchanged)}
         files[file] = body
     return (pack(index, files) if files else None), index["not_read"]
 
@@ -428,6 +486,7 @@ def report(index: Mapping[str, Any], today: str) -> list[str]:
             continue
         days = (date.fromisoformat(today) - date.fromisoformat(entry["fetched_on"])).days
         lines.append(f"{source.input}: {entry['counts']['records']} records, fetched {entry['fetched_on']}, {days} days ago"
+                     + (f"; {entry['pages_not_asked_for']} pages had not changed and were not asked for" if entry.get("pages_not_asked_for") else "")
                      + (f"; OLD: more than {OLD_DAYS} days" if days > OLD_DAYS else "") + (f"; the last run kept it from before ({why})" if why else ""))
     return lines
 

@@ -126,4 +126,5 @@ def test_the_search_field_keeps_the_words_on_the_search_page_and_is_emptied_on_a
 
 def test_the_waiting_line_is_a_status_and_a_failure_is_an_alert():
     assert 'show(el("p", { class: "soft", role: "status" }, "Henter …"));' in ROUTER
-    assert 'el("h1", { class: "small" }, "Det gikk ikke"), el("p", { class: "error", role: "alert" }, error.message)' in (SRC / "core.js").read_text("utf-8")
+    fail = (SRC / "core.js").read_text("utf-8").split("function fail(error) {")[1].split("\n}")[0]
+    assert '"Vi fikk ikke hentet siden" : "Det gikk ikke"' in fail and 'el("p", { class: "error", role: "alert" }' in fail and ": error.message)" in fail
