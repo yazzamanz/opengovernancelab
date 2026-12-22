@@ -206,6 +206,8 @@ def read_page(markup: str, address: str) -> dict[str, Any]:
     notice, changed = _notice(main)
     blocks = _own_words(main)
     passages = _passages(blocks, address)
+    if listed.startswith("tolkningsuttalelser"):  # a letter may be about a person's case: a heading inside it is its words too
+        passages = [{**p, "heading": None} for p in passages]
     return {"id": f"bufdir:{listed}:{name}", "publisher": PUBLISHER, "issuer": issuer, "list": listed, "document_title": title, "page_title": title,
             "document_url": address, "page_url": address, "kind": kind_of(title, listed), "published": day, "date_label": label, "last_changed": changed,
             "publisher_status": None, "publisher_notice": notice,

@@ -74,6 +74,13 @@ def test_the_build_script_passes_every_input_the_build_takes():
     assert not missing, f"the build script does not pass {missing}"
 
 
+def test_the_build_script_runs_the_nav_connector_before_the_build():
+    script = (ROOT / "scripts" / "netlify_build.sh").read_text("utf-8")
+    assert script.index("-m nav_no guides") < script.index("ogl_publish build") < script.index('--nav-guides "$NAVDIR/nav_guides.jsonl"')
+    assert script.index("-m nav_no statements") < script.index("ogl_publish build") < script.index('--nav-statements "$NAVDIR/nav_statements.jsonl"')
+    assert "OGL_NAV_DIR" in script
+
+
 def test_the_build_script_runs_the_helsedirektoratet_connector_before_the_build():
     script = SCRIPT.read_text("utf-8")
     connector = script.index("-m helsedirektoratet commentaries")
@@ -91,4 +98,4 @@ def test_the_build_script_starts_udir_early_and_waits_for_it_before_the_build():
 def test_the_build_script_starts_bufdir_early_and_waits_for_it_before_the_build():
     script = SCRIPT.read_text("utf-8")
     assert script.index("-m bufdir documents") < script.index('step "Lovdata\'s packs"') < script.index('wait "$bufdir_pid"') < script.index("-m ogl_publish build")
-    assert "OGL_BUFDIR_DIR" in script
+    assert "OGL_BUFDIR_DIR" in script and '--bufdir-statements "$BUFDIRDIR/bufdir_statements.jsonl"' in script

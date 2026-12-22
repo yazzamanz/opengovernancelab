@@ -69,12 +69,12 @@ fi
 
 # Bufdir's rundskriv, veiledere, retningslinjer and tolkningsuttalelser (issue #152): 233 pages on 22 Dec 2026, one at a time
 # with a pause of three seconds, about fifteen minutes. Set OGL_BUFDIR_DIR to a folder that already holds
-# bufdir_documents.jsonl to build without asking.
+# bufdir_documents.jsonl and bufdir_statements.jsonl to build without asking.
 step "Bufdir's documents (runs beside the rest)"
 BUFDIRDIR="${OGL_BUFDIR_DIR:-$WORK/bufdir}"
 mkdir -p "$BUFDIRDIR"
 bufdir_pid=""
-if [ ! -s "$BUFDIRDIR/bufdir_documents.jsonl" ]; then
+if [ ! -s "$BUFDIRDIR/bufdir_documents.jsonl" ] || [ ! -s "$BUFDIRDIR/bufdir_statements.jsonl" ]; then
   "$PYTHON" -m bufdir documents --out "$BUFDIRDIR" --cache "$WORK/bufdir-cache" > "$WORK/bufdir.log" 2>&1 &
   bufdir_pid=$!
 fi
@@ -192,6 +192,23 @@ if [ ! -s "$HDDIR/helsedirektoratet_commentaries.jsonl" ]; then
 fi
 wc -l "$HDDIR/helsedirektoratet_commentaries.jsonl"
 
+# Nav's veiledere to sosialtjenesteloven (issue #152): one list on nav.no and the three PDFs on it, one at a time with a
+# pause of three seconds. Nav states no licence for them, so none is claimed; the build keeps the title, dates, address and
+# the sections cited, not the text. If Nav cannot be read, or the list no longer has three, the script stops here. Set
+# OGL_NAV_DIR to a folder that already holds nav_guides.jsonl to build without asking.
+step "Nav's veiledere and the sections they name"
+NAVDIR="${OGL_NAV_DIR:-$WORK/nav_no}"
+mkdir -p "$NAVDIR"
+if [ ! -s "$NAVDIR/nav_guides.jsonl" ]; then
+  "$PYTHON" -m nav_no guides --out "$NAVDIR" --cache "$WORK/nav_no-cache" > "$WORK/nav_no.log"
+fi
+wc -l "$NAVDIR/nav_guides.jsonl"
+# Its tolkningsuttalelser about the same law, from the same page: title, date and the sentences that cite a section.
+if [ ! -s "$NAVDIR/nav_statements.jsonl" ]; then
+  "$PYTHON" -m nav_no statements --out "$NAVDIR" --cache "$WORK/nav_no-cache" > "$WORK/nav_no-statements.log"
+fi
+wc -l "$NAVDIR/nav_statements.jsonl"
+
 # The law cases asked for at the start. If Stortinget could not be read the script stops here and the live site stays
 # as it is.
 step "Stortinget's law cases (waiting for them)"
@@ -219,7 +236,7 @@ if [ -n "$bufdir_pid" ] && ! wait "$bufdir_pid"; then
   echo "Bufdir's documents could not be read" >&2
   exit 1
 fi
-wc -l "$BUFDIRDIR/bufdir_documents.jsonl"
+wc -l "$BUFDIRDIR/bufdir_documents.jsonl" "$BUFDIRDIR/bufdir_statements.jsonl"
 
 # No time of fetching goes into the build: the same packs and the same code then give the same build id and the same
 # files, byte for byte, so a night when Lovdata changed nothing publishes nothing new. When the law data is from is
@@ -235,7 +252,8 @@ rm -rf "$WORK/builds" "$WORK/served" dist
   --service-types "$WORK/service-types/service_types.jsonl" --catalogue-services "$FDKDIR/fdk_services.jsonl" \
   --kostra-functions "$SSBDIR/ssb_kostra_function_totals.jsonl" \
   --rundskriv-comments "$HDDIR/helsedirektoratet_commentaries.jsonl" --udir-guidance "$UDIRDIR/udir_guidance.jsonl" \
-  --bufdir-documents "$BUFDIRDIR/bufdir_documents.jsonl" \
+  --nav-guides "$NAVDIR/nav_guides.jsonl" --nav-statements "$NAVDIR/nav_statements.jsonl" \
+  --bufdir-documents "$BUFDIRDIR/bufdir_documents.jsonl" --bufdir-statements "$BUFDIRDIR/bufdir_statements.jsonl" \
   --out "$WORK/builds" --publish
 build=$("$PYTHON" -c "import json; print(json.load(open('$WORK/builds/current.json'))['build_id'])")
 

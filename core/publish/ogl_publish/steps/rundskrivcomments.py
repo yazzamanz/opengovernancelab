@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from collections import Counter
 from collections.abc import Mapping
 from dataclasses import dataclass, field, replace
@@ -58,22 +59,40 @@ class Publisher:
     fewest_pages: int
     fewest_rows: int
     licence_verified: bool = False
+    not_here: str = "the publisher's letters of interpretation and other pages; places where no law is named beside the number; whether a document is still followed"
+    letters: bool = False  # letters that may describe a person's case: no sentence of them is published (AGENTS.md rule 3)
     names: Mapping[str, str] = field(default_factory=dict)  # what the publisher means by a name that another document of the build carries
 
 
 UDIR = Publisher(
     input="udir_guidance", issuer="Utdanningsdirektoratet", address_start="https://www.udir.no/", source="udir",
     licence=None, attribution="Kilde: Utdanningsdirektoratet",
-    # On 22 Dec 2026 Udir's two lists gave 31 documents on 231 pages, and 551 rows.
+    # On 22 Dec 2026 Udir's two lists gave 31 documents on 231 pages, and 563 rows.
     fewest_pages=150, fewest_rows=300,
     # In Lovdata's pack a regulation on the training of railway staff carries "opplæringsforskriften" in its title. Udir means the regulation under opplæringslova.
     names={"opplæringsforskriften": "forskrift:2024-06-03-900"})
+NAV = Publisher(
+    input="nav_guides", issuer="Arbeids- og velferdsdirektoratet", address_start="https://www.nav.no/_/attachment/", source="nav_no",
+    licence=None, attribution="Kilde: Arbeids- og velferdsdirektoratet",
+    # On 22 Dec 2026 Nav listed three veiledere to sosialtjenesteloven, each one PDF, and they gave 60 rows.
+    fewest_pages=3, fewest_rows=30)
+NAV_STATEMENTS = Publisher(
+    input="nav_statements", issuer=NAV.issuer, address_start="https://www.nav.no/samarbeidspartner/tolkning-sosialtjenesteloven#", source="nav_no",
+    licence=None, attribution=NAV.attribution,
+    # On 22 Dec 2026 Nav listed 128 tolkningsuttalelser with a text of their own, and they gave 226 rows.
+    fewest_pages=100, fewest_rows=100, not_here="the words of the letters, and those that name no law beside the number", letters=True)
 BUFDIR = Publisher(
-    input="bufdir_documents", issuer="Bufdir", address_start="https://www.bufdir.no/fagstotte/", source="bufdir",
+    input="bufdir_documents", issuer="Bufdir", address_start="https://www.bufdir.no/fagstotte/produkter/", source="bufdir",
     licence=None, attribution="Kilde: Bufdir (Barne-, ungdoms- og familiedirektoratet)",
-    # On 22 Dec 2026 Bufdir's lists gave 233 documents, each on one page.
-    fewest_pages=150, fewest_rows=700)
-DOCUMENTS = (UDIR, BUFDIR)
+    # On 22 Dec 2026 Bufdir listed 69 veiledere, rundskriv and retningslinjer, each on one page, and they gave 1,146 rows.
+    fewest_pages=50, fewest_rows=500,
+    not_here="guides Bufdir lists that are PDF files or on other sites; places where no law is named beside the number; whether a document is still followed")
+BUFDIR_STATEMENTS = Publisher(
+    input="bufdir_statements", issuer=BUFDIR.issuer, address_start="https://www.bufdir.no/fagstotte/barnevern-oppvekst/lover-og-regelverk/tolkningsuttalelser", source="bufdir",
+    licence=None, attribution=BUFDIR.attribution,
+    # On 22 Dec 2026 Bufdir listed 161 tolkningsuttalelser and 3 letters from the ministry, and they gave 339 rows.
+    fewest_pages=120, fewest_rows=170, not_here="the words of the letters, and those that name no law beside the number", letters=True)
+DOCUMENTS = (UDIR, NAV, NAV_STATEMENTS, BUFDIR, BUFDIR_STATEMENTS)
 
 RUNDSKRIV_COMMENT = Table(
     name="rundskriv_comment", sources=(INPUT,),
@@ -92,7 +111,7 @@ RUNDSKRIV_COMMENT = Table(
         Column("heading", nullable=False, description="the section's heading as the directorate's page shows it; for a page that names the section, the heading it is first named under"),
         Column("comment", description="the directorate's comment, as text, in its own words; empty when the row is a page that names the section"),
         Column("comment_characters", "integer", nullable=False, description="the length of the comment in characters; 0 when there is none"),
-        Column("last_changed", description="the date the directorate gives for the last change of the page's content"),
+        Column("last_changed", description="the date the directorate gives for the last change of the page's content; a month (2026-11) when the publisher gives no day"),
         Column("page_url", nullable=False, description="the publisher's page the comment is on, or that names the section"),
         Column("section_url", nullable=False, description="the address of the section on the page, or of the heading it is first named under"),
         Column("link_basis", nullable=False, description="how the row is tied to the section: publisher_link (the publisher's own link to the section at Lovdata) or "
@@ -104,7 +123,7 @@ RUNDSKRIV_COMMENT = Table(
         Column("document_kind", description="what the publisher calls the document (\"Rundskriv\", \"Veiledning\"); it does not say whether the document is binding"),
         Column("published", description="the date the publisher gives for the page's publication"),
         Column("publisher_status", description="the publisher's own word on the document's status (\"Gyldig innhold\")"),
-        Column("publisher_notice", description="a notice about the document's own state that the publisher has set at the top of the page, word for word "
+        Column("publisher_notice", description="what a box the publisher has set at the top of the page says of the document being updated or revised, word for word "
                                                 "(\"Innholdet er ikke oppdatert i henhold til ny barnevernslov …\"); never this project's judgement"),
         Column("publisher_notice_read", description="the day the page with the notice was read"),
         Column("binding_words", description="the first sentence in which the document itself says whether it is binding, word for word; empty when no such sentence was found"),
@@ -172,7 +191,7 @@ def _pages(build: Build, publisher: Publisher, linker: citedin.Linker, options: 
     linker.refused.clear()
     said: dict[str, str | None] = {}  # by document: its own words on whether it is binding, from any of its pages
     for page in pages:
-        said[page["document_url"]] = said.get(page["document_url"]) or citedin.binding_words(page["passages"])
+        said[page["document_url"]] = None if publisher.letters else said.get(page["document_url"]) or citedin.binding_words(page["passages"])
     rows, tied_documents = [], set()
     for page in pages:
         names = {**ownnames.own_names(page.get("names", ()), linker.sources), **publisher.names}
@@ -182,14 +201,14 @@ def _pages(build: Build, publisher: Publisher, linker: citedin.Linker, options: 
             number, anchor = tie["section_id"].split(":", 2)[1:]
             rows.append({
                 "id": f"{page['id']}:{number}:{anchor}", "input": publisher.input, "issuer": page.get("issuer") or publisher.issuer,
-                "rundskriv": page["document_url"].rstrip("/").rsplit("/", 1)[-1], "rundskriv_title": page["document_title"],
+                "rundskriv": page["document_url"].partition("#")[0].rstrip("/").rsplit("/", 1)[-1], "rundskriv_title": page["document_title"],
                 "chapter_heading": page["page_title"] if page["page_url"] != page["document_url"] else None,
                 "document_id": tie["document_id"], "section_id": tie["section_id"], "heading": tie["heading"] or page["page_title"],
                 "comment": None, "comment_characters": 0, "last_changed": page["last_changed"], "page_url": page["page_url"],
                 "section_url": page["page_url"] + (f"#{tie['anchor']}" if tie["anchor"] else ""), "link_basis": tie["link_basis"], **_class(tie["link_basis"]),
                 "cited_as": tie["cited_as"], "document_url": page["document_url"], "document_kind": page["kind"], "published": page["published"],
                 "publisher_status": page["publisher_status"], "publisher_notice": notice,
-                "publisher_notice_read": page["provenance"]["retrieved_at"][:10] if notice else None, "binding_words": said[page["document_url"]], "section_changed_since": tie["section_changed_since"],
+                "publisher_notice_read": page.get("publisher_notice_read") if notice else None, "binding_words": said[page["document_url"]], "section_changed_since": tie["section_changed_since"],
             })
     what = f"documents from {publisher.issuer}"
     fewest_pages, fewest_rows = (int(options.get(f"fewest_{k}") or v) for k, v in (("guidance_pages", publisher.fewest_pages), ("guidance_rows", publisher.fewest_rows)))
@@ -205,9 +224,27 @@ def _pages(build: Build, publisher: Publisher, linker: citedin.Linker, options: 
         "documents_that_say_whether_they_bind": sorted(documents[url] for url, words in said.items() if words),
         "documents_with_a_notice_of_the_publishers_own": sorted({p["document_title"] for p in pages if p.get("publisher_notice")}),
         "places_not_tied": dict(sorted(linker.not_tied.items())),
-        "what_is_not_here": "the publisher's letters of interpretation and other pages; places where no law is named beside the number; whether a document is still followed",
+        "what_is_not_here": publisher.not_here,
     }
     return rows
+
+
+# A citation and nothing else: a document's name of a few words, the signs and numbers, and the words that join them.
+_CITATION_ONLY = 160
+
+
+def words_that_may_not_be_shown(rows: list[dict[str, Any]]) -> list[str]:
+    """The rows that would publish words of a letter: anything but its title, theme, date and the citation itself."""
+    letters = {p.input: p for p in DOCUMENTS if p.letters}
+    out = []
+    for row in rows:
+        if row["input"] not in letters:
+            continue
+        cited = row["cited_as"] or ""
+        before = cited.partition("§")[0]
+        if row["comment"] or row["binding_words"] or "§" not in cited or len(cited) > _CITATION_ONLY or re.search(r"[.!?,;:]\s+\w", before):
+            out.append(row["id"])
+    return out
 
 
 def run(build: Build, options: Mapping[str, Any]) -> None:
@@ -224,5 +261,6 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     build.check_none("rundskriv comments: the length is the comment's own", [r["id"] for r in rows if r["comment_characters"] != len(r["comment"] or "")])
     build.check_none("rundskriv comments: each comment's section is in its document",
                      [r["id"] for r in rows if not r["section_id"].startswith("section:" + r["document_id"].split(":", 1)[1] + ":")])
+    build.check_none("rundskriv comments: no words of a letter are shown but its title, theme, date and citation", words_that_may_not_be_shown(rows))
     build.check_none("rundskriv comments: a row that a program tied to its section says so, and is unreviewed",
                      [r["id"] for r in rows if (r["link_class"], r["review_status"]) != LINK_BASES[r["link_basis"]] or not (r["comment"] or r["cited_as"])])

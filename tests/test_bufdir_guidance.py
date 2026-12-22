@@ -31,17 +31,26 @@ SECTIONS = [{"id": f"section:{d.split(':')[1]}:paragraf-{n}", "document_id": d, 
             for i, (d, n) in enumerate([(NEW, "1-3"), (NEW, "1-8"), (NEW, "12-5"), (NEW, "2-1"), (KOMMUNE, "25-1"), (FOSTER, "5"), (RIGHTS, "2")])]
 
 
-@pytest.fixture()
-def built(tmp_path: Path) -> Build:
-    path = tmp_path / "bufdir_documents.jsonl"
-    records = [{**documents.read_page(markup, address), "provenance": {"retrieved_at": "2026-12-22T05:06:23Z"}}
-               for markup, address in ((GUIDE_PAGE, GUIDE), (CIRCULAR_PAGE, CIRCULAR), (LETTER_PAGE, LETTER))]
-    path.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in records), "utf-8")
-    publisher = step.BUFDIR
-    build = Build([Input(name=publisher.input, path=str(path), source=publisher.source, licence=publisher.licence, licence_verified=publisher.licence_verified,
-                         attribution=publisher.attribution)])
+BINDING = "<p>Rundskriv og veiledere er bindende for barnevernstjenesten, jf. barnevernsloven § 1-3.</p>"
+
+
+def build_of(tmp_path: Path, guides: list[tuple[str, str]], letters: list[tuple[str, str]]) -> Build:
+    inputs = []
+    for publisher, pages in ((step.BUFDIR, guides), (step.BUFDIR_STATEMENTS, letters)):
+        path = tmp_path / f"{publisher.input}.jsonl"
+        records = [documents.read_page(markup, address) for markup, address in pages]
+        path.write_text("".join(json.dumps({**r, "publisher_notice_read": "2026-12-22" if r["publisher_notice"] else None}, ensure_ascii=False) + "\n" for r in records), "utf-8")
+        inputs.append(Input(name=publisher.input, path=str(path), source=publisher.source, licence=publisher.licence, licence_verified=publisher.licence_verified,
+                            attribution=publisher.attribution))
+    build = Build(inputs)
     build._rows.update(document=ACTS, section=SECTIONS, section_change=[])
     step.run(build, {"fewest_guidance_pages": 1, "fewest_guidance_rows": 1})
+    return build
+
+
+@pytest.fixture()
+def built(tmp_path: Path) -> Build:
+    build = build_of(tmp_path, [(GUIDE_PAGE, GUIDE), (CIRCULAR_PAGE, CIRCULAR)], [(LETTER_PAGE, LETTER)])
     assert not [c for c in build.checks if not c["passed"]]
     return build
 
@@ -60,12 +69,29 @@ def test_a_document_is_tied_to_the_sections_it_names_with_its_own_facts(built):
 def test_the_guide_on_the_act_of_1992_is_not_tied_to_the_act_of_2021(built):
     names = {section for name, section in rows(built) if name.startswith("veileder_internkontroll")}
     assert names == {"2018-06-22-83:paragraf-25-1"}   # kommuneloven, and not barnevernsloven § 2-1
-    assert built.notes["guidance"]["bufdir_documents"]["places_not_tied"]["document_not_in_build"] == 3   # twice in the guide, once in the letter
+    assert built.notes["guidance"]["bufdir_documents"]["places_not_tied"]["document_not_in_build"] == 2
 
 
 def test_a_letter_is_read_as_it_was_on_its_own_date(built):
     row = rows(built)["51377-2-2023", "2021-06-18-97:paragraf-12-5"]
     assert (row["published"], row["last_changed"], row["document_kind"]) == ("2023-11-21", None, "tolkningsuttalelse")   # it gives no date of change, and none is made up
+
+
+def test_no_words_of_a_letter_are_published_but_its_title_and_citation(tmp_path):
+    guide, letter = (page.replace("</main>", BINDING + "</main>") for page in (CIRCULAR_PAGE, LETTER_PAGE))
+    build = build_of(tmp_path, [(guide, CIRCULAR)], [(letter, LETTER)])
+    said = {r["input"]: r["binding_words"] for r in build.rows("rundskriv_comment")}
+    assert said["bufdir_documents"].startswith("Rundskriv og veiledere er bindende") and said["bufdir_statements"] is None   # a letter may be about a person's case
+    for row in (r for r in build.rows("rundskriv_comment") if r["input"] == "bufdir_statements"):
+        assert row["heading"] == row["rundskriv_title"] and "Det rettslige grunnlaget" not in json.dumps(row, ensure_ascii=False)
+    assert not [c for c in build.checks if not c["passed"]]
+    assert step.words_that_may_not_be_shown([{**row, "binding_words": "En setning."}]) == [row["id"]]   # and a hard check holds it
+
+
+def test_the_notes_say_the_letters_are_here(built):
+    notes = built.notes["guidance"]
+    assert "letters of interpretation" not in notes["bufdir_documents"]["what_is_not_here"]
+    assert notes["bufdir_statements"]["documents"] == 1 and "the words of the letters" in notes["bufdir_statements"]["what_is_not_here"]
 
 
 def test_the_publishers_own_notice_is_kept_word_for_word_with_the_day_it_was_read(built):
@@ -92,8 +118,18 @@ def test_the_section_page_quotes_the_notice_and_names_no_kind_the_title_does_not
             "statements": {}}
     shown = render("guidanceBlock", body)
     words = text(shown)
-    assert "Bufdir skriver øverst på siden: " in words and "(lest 22.12.2026)" in words and "datert 2.3.2022" in words
+    assert "Bufdir skriver øverst på siden, om dokumentet er oppdatert: " in words and "(lest 22.12.2026)" in words and "datert 2.3.2022" in words
     assert [text(q) for q in find(shown, "q")] == row["publisher_notice"].split("\n")
     assert "utgiveren kaller det «veileder»" in words
     words = text(render("guidanceBlock", {**body, "data": [{**row, "document_kind": None, "publisher_notice": None}]}))
     assert "kaller det" not in words and "null" not in words and "skriver øverst" not in words
+
+
+@needs_node
+def test_the_letters_stand_in_the_block_for_tolkningsuttalelser(built):
+    row = rows(built)["51377-2-2023", "2021-06-18-97:paragraf-12-5"]
+    guide = rows(built)["saksbehandlingsrundskrivet", "2021-06-18-97:paragraf-1-3"]
+    source = {"attribution": step.BUFDIR.attribution, "licence": None, "licence_verified": False}
+    body = {"data": [guide, row], "caveats": [], "caveats_nb": [], "statements": {}, "provenance": [{"input": i, **source} for i in ("bufdir_documents", "bufdir_statements")]}
+    words = text(render("commentsBlock", body))
+    assert "Rundskriv og veiledere som nevner paragrafen (1)" in words and "Tolkningsuttalelser som nevner paragrafen (1)" in words and "21.11.2023" in words

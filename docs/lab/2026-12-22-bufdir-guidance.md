@@ -14,7 +14,7 @@ The connector `bufdir` read every document Bufdir's sitemap has on its lists of 
 
 ## What could be tied, and what could not
 
-`ogl_publish.citedin` tied 144 documents to 829 sections, in 1,485 rows (a row is one document and one section): 1,362 found by the program in the text, 123 by Bufdir's own links to Lovdata. 89 documents are tied to no section. Places not tied:
+`ogl_publish.citedin` tied 144 documents to 829 sections, in 1,485 rows (a row is one document and one section): 1,362 found by the program in the text, 123 by Bufdir's own links to Lovdata. The guides give 1,146 of the rows and the letters 339. 89 documents are tied to no section. Places not tied:
 
 | Why | Places |
 |---|---|
