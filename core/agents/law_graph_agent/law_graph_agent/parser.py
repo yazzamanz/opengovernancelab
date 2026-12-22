@@ -2273,6 +2273,72 @@ def _ingest_metadata_edges(builder: GraphBuilder, soup: BeautifulSoup, law_node_
             )
 
 
+_MONTHS = ("jan", "feb", "mar", "apr", "mai", "jun", "jul", "aug", "sep", "okt", "nov", "des")
+# Headings Lovdata puts over the text a ministry wrote to explain a regulation: "Merknader til de enkelte bestemmelsene".
+_REMARKS_RE = re.compile(r"merknad|kommentar|veiled|rettleiing|retningslinj", re.IGNORECASE)
+
+
+def _names_act_by_date(text: str, lov_id: str) -> bool:
+    """True when the text gives the act's date in words, as "lov 20. juni 2014 nr. 43" gives 2014-06-20-43."""
+    year, month, day = lov_id.split("-")[:3]
+    return bool(re.search(rf"(?<!\d){int(day)}\.?\s*{_MONTHS[int(month) - 1]}\w*\.?\s*{year}(?!\d)", text, re.IGNORECASE))
+
+
+def _ingest_links_outside_sections(builder: GraphBuilder, soup: BeautifulSoup, document_id: str) -> int:
+    """Lovdata's links in the text that stands outside the document's sections (issue #312).
+
+    That is the words before the first section, a delegation written as a list, annexes, and the remarks (merknader)
+    after the text. Each target gives one HENVISER_TIL edge from the document itself, with ``place``: ``remarks`` when
+    the text stands under a heading such as "Merknader", else ``outside_sections`` (which wins when it stands in both).
+
+    Remarks can be older than the act they seem to name: in a regulation of 2005, "helseregisterloven § 6" is the act of
+    2001, and Lovdata's link goes to the act of 2014. A link to an act made after the document is therefore read only
+    when the paragraph it stands in gives that act's date. Returns how many targets were left out by that rule alone.
+    """
+    main = soup.find("main", class_="documentBody")
+    if main is None:
+        return 0
+    has_articles = main.select_one("article.legalArticle") is not None
+    found: dict[tuple[str, str], tuple[Tag, str]] = {}
+    left_out: set[tuple[str, str]] = set()
+    for anchor in main.find_all("a", href=True):
+        parents = [p for p in anchor.parents if isinstance(p, Tag)]
+        parents = parents[:next(i for i, p in enumerate(parents) if p is main)]
+        if any(_is_skipped(p) or _has_class(p, "changesToParent") or _has_class(p, "legalArticle") for p in parents):
+            continue
+        headed = [p for p in parents if p.name == "section"]
+        if headed and not has_articles:
+            continue  # a document without articles: its parts are sections in the graph, and are read there
+        href = str(anchor["href"])
+        target_law = _href_law_id(href)
+        if not target_law:
+            continue
+        part = _section_from_href(href) or (f"kap{_chapter_from_href(href)}" if _chapter_from_href(href) else "")
+        key = (("f" if href.startswith("forskrift/") else "") + target_law, part.lower())
+        if builder.lov_id and target_law[:10] > builder.lov_id[:10]:
+            block = next((p for p in parents if p.name in ("article", "li", "td", "p")), anchor.parent)
+            if not _names_act_by_date(_text_of(block), target_law):
+                left_out.add(key)
+                continue
+        headings = [_text_of(h) for p in headed if (h := p.find(re.compile(r"^h[1-6]$")))]
+        place = "remarks" if any(_REMARKS_RE.search(h) for h in headings) else "outside_sections"
+        if key not in found or (found[key][1] == "remarks" and place != "remarks"):
+            found[key] = (anchor, place)
+    for anchor, place in found.values():
+        href = str(anchor["href"])
+        target_law, number, chapter = _href_law_id(href), _section_from_href(href), _chapter_from_href(href)
+        to_id = _resolve_internal_section(builder, number, target_law=target_law, citation=href)
+        if to_id is None and target_law == builder.lov_id:
+            continue  # the document naming itself as a whole, or a part of itself that is no section in the graph
+        if to_id is None:
+            # Named by its address, not its words: "§ 5" stands for many laws in one set of remarks (issue #345).
+            address = re.sub(r"/(?:ledd|setning|bokstav|nummer)/[^/\s]*", "", href, flags=re.IGNORECASE)
+            to_id = builder.get_or_create_reference(address, href=address, target_section=number, target_law=target_law, target_chapter=chapter)
+        if to_id and builder.add_edge("HENVISER_TIL", document_id, to_id, evidence=href):
+            builder.edges[-1]["place"] = place
+    return len(left_out - set(found))
+
+
 SECTION_RANGE_RE = re.compile(rf"§§\s*(\d+\s*[{LETTER}]?)\s*(?:til|[-–—])\s*(\d+\s*[{LETTER}]?)", re.IGNORECASE)
 
 
@@ -2708,6 +2774,7 @@ def parse_law_html(
         parsed = _parse_legacy(soup, builder=builder, law_node_id=law_node_id, lov_id=lov_id)
 
     _ingest_metadata_edges(builder, soup, law_node_id)
+    left_out = _ingest_links_outside_sections(builder, soup, law_node_id)
     builder.move_links_off_shared_numbers()
     builder.mark_own_numbers()
     builder.resolve_references()
@@ -2735,6 +2802,8 @@ def parse_law_html(
             "input_sha256": _stable_hash(html),
             "law_id": lov_id,
             "title": title,
+            # Targets named outside the sections only, by links to an act made after the document (issue #312).
+            "links_to_a_later_act_left_out": left_out,
         },
         "nodes": builder.nodes,
         "edges": builder.edges,

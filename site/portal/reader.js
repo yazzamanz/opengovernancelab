@@ -74,15 +74,15 @@ async function referenceRows(doc, rows, incoming) {
   const own = doc.document;
   return rows.map(r => {
     if (incoming) {
-      const [type, fromDoc, fromSection, fromNumber, toId, evidence, ownNumber] = r;
+      const [type, fromDoc, fromSection, fromNumber, toId, evidence, ownNumber, place] = r;
       const [t, st] = title(fromDoc);
-      return { type, evidence, own_section_number: ownNumber ?? null, from_document_id: fromDoc, from_document_title: t, from_document_short_title: st, from_section_id: fromSection,
+      return { type, evidence, own_section_number: ownNumber ?? null, place: place ?? null, from_document_id: fromDoc, from_document_title: t, from_document_short_title: st, from_section_id: fromSection,
                from_section_number: fromNumber, to_id: toId, to_kind: numberOf.has(toId) ? "section" : own.kind, to_document_id: own.id,
                to_document_title: own.title, to_document_short_title: own.short_title, to_section_number: numberOf.get(toId) ?? null };
     }
-    const [type, fromSection, toId, toKind, toDoc, toNumber, citation, href, evidence, ownNumber] = r;
+    const [type, fromSection, toId, toKind, toDoc, toNumber, citation, href, evidence, ownNumber, place] = r;
     const [t, st] = toDoc ? title(toDoc) : [null, null];
-    return { type, evidence, own_section_number: ownNumber ?? null, citation, href, from_document_id: own.id, from_document_title: own.title, from_document_short_title: own.short_title,
+    return { type, evidence, own_section_number: ownNumber ?? null, place: place ?? null, citation, href, from_document_id: own.id, from_document_title: own.title, from_document_short_title: own.short_title,
              from_section_id: fromSection, from_section_number: numberOf.get(fromSection) ?? null, to_id: toId, to_kind: toKind, to_document_id: toDoc,
              to_document_title: t, to_document_short_title: st, to_section_number: toNumber };
   });
