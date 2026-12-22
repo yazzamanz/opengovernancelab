@@ -322,6 +322,8 @@
   button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
   .impact .limits { font-size: .88rem; color: var(--soft); border-top: 1px solid var(--infoline); padding-top: 10px; margin: 14px 0 0; }
   details.lawtext { border: 1px solid var(--line); border-radius: 8px; margin: 0 0 8px; }
+  details.more > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; color: var(--accent); font-weight: 500; }
+  details.more > summary::before { content: "▸"; margin-right: 8px; } details.more[open] > summary::before { content: "▾"; }
   details.lawtext summary { padding: 14px 18px; font-weight: 500; cursor: pointer; min-height: 48px; }
   details.lawtext .text { border: 0; border-top: 1px solid var(--line); border-radius: 0 0 8px 8px; }
   section.group:focus { outline: none; }
