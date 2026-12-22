@@ -50,7 +50,7 @@ def test_a_document_file_says_what_the_api_says(exported):
     assert law["document"] == get(api, f"/v1/documents/{LAW}")["data"]
     sections = {s["id"]: s for s in law["sections"]}
     full = get(api, f"/v1/sections/{S1}")["data"]
-    assert {k: sections[S1][k] for k in ("number", "title", "status", "text", "referred_by")} == {k: full[k] for k in ("number", "title", "status", "text", "referred_by")}
+    assert {k: sections[S1][k] for k in ("number", "title", "status", "text", "referred_by", "lovdata_url", "lovdata_url_built_by")} == {k: full[k] for k in ("number", "title", "status", "text", "referred_by", "lovdata_url", "lovdata_url_built_by")}
     by_api = sorted((r["type"], r["from_document_id"], r["from_section_id"], r["to_id"]) for r in get(api, f"/v1/documents/{LAW}/referred-by")["data"])
     assert sorted((r[0], r[1], r[2], r[4]) for r in law["referred_by"]) == by_api and len(by_api) == 3
     assert [[r["act"], r["mentions"], r["carries_out"], r["names"]] for r in get(api, f"/v1/documents/{LAW}/eu-acts")["data"]] == law["eu_acts"]

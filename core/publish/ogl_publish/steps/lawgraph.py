@@ -69,6 +69,9 @@ SECTION = Table(
         Column("number", nullable=False, description="not unique in a document: a part or annex may start again at 1"),
         Column("number_first", description="set when the article stands for a run of sections"), Column("number_last"),
         Column("title"), Column("status"), Column("source_anchor"),
+        Column("lovdata_url", description="the section's address at Lovdata, for a reader to open; built from what the pack file states, never "
+                                          "checked against lovdata.no. Empty when sections of the document share it, or the file does not give it"),
+        Column("lovdata_url_built_by", description="connector when lovdata_url is set: the pack states its parts, not the whole address"),
         Column("text", description="the paragraphs of the section in order, one per line"),
         Column("ledd", "integer", nullable=False, description="how many ledd the section has: its paragraphs outside list points, and the parts of a section divided "
                                                        "\"(1)\", \"(2)\". 0 when that is not known: the pack marks none, or the section is divided \"1.\", \"2.\", "
@@ -111,6 +114,13 @@ NUMBERED_PART = re.compile(r"1\s*[.)](?!\d)|1\s+(?=[A-ZÆØÅ])")
 
 def reference_id(kind: str, source: str, target: str) -> str:
     return hashlib.sha256(f"{kind}\n{source}\n{target}".encode("utf-8")).hexdigest()[:20]
+
+
+def _address_start(document_id: str) -> str:
+    """How the address of a section of this document begins. A statute without a number has none there: ``law:1814-05-17-0`` is ``lov/1814-05-17``."""
+    kind, _, lov_id = document_id.partition(":")
+    number = lov_id[:10] if lov_id[10:] == "-0" else lov_id
+    return f"https://lovdata.no/{'lov' if kind == 'law' else kind}/{number}/"
 
 
 def run(build: Build, options: Mapping[str, Any]) -> None:
@@ -215,7 +225,8 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     build.add(SECTION, ({
         "id": n["id"], "document_id": n["law_id"], "ordinal": next_place(n["law_id"]), "chapter_id": n.get("chapter_id"), "number": str(n["number"]),
         "number_first": n.get("number_first"), "number_last": n.get("number_last"), "title": n.get("title"), "status": n.get("status"),
-        "source_anchor": n.get("source_anchor"), "text": "\n".join(text for _, text in sorted(texts.get(n["id"], []))) or None,
+        "source_anchor": n.get("source_anchor"), "lovdata_url": n.get("lovdata_url"), "lovdata_url_built_by": n.get("lovdata_url_built_by"),
+        "text": "\n".join(text for _, text in sorted(texts.get(n["id"], []))) or None,
         "ledd": ledd[n["id"]], "referred_by": lands_on[n["id"]],
     } for n in nodes.values() if n["type"] == "section"))
     build.add(REFERENCE, references)
@@ -232,6 +243,11 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
                 f"{len(references)} rows for {edges_in_graph} edges; {not_from_a_known_node} edges from or to a node that is not in the graph")
     build.check_none("lawgraph: every section stands in a document that is a row",
                      (r["id"] for r in build.rows("section") if r["document_id"] not in documents))
+    addressed = [r for r in build.rows("section") if r["lovdata_url"] is not None or r["lovdata_url_built_by"] is not None]
+    same_address = Counter(r["lovdata_url"] for r in addressed)
+    build.check_none("lawgraph: a section's address at Lovdata is in its own document, is its alone, and says it was built",
+                     (r["id"] for r in addressed if r["lovdata_url_built_by"] != "connector" or same_address[r["lovdata_url"]] > 1
+                      or not (r["lovdata_url"] or "").startswith(_address_start(r["document_id"]))))
     build.check_none("lawgraph: every chapter a section or chapter names is a row",
                      [r["id"] for r in build.rows("section") if r["chapter_id"] is not None and r["chapter_id"] not in chapters]
                      + [r["id"] for r in build.rows("chapter") if r["parent_chapter_id"] is not None and r["parent_chapter_id"] not in chapters])
