@@ -55,6 +55,18 @@ if ! ls "$CASES"/stortinget_law_cases_*.jsonl > /dev/null 2>&1; then
   cases_pid=$!
 fi
 
+# Udir's rundskriv and veiledere (issue #152): the documents on Udir's own two lists, page by page, one at a time with a
+# pause of three seconds. It is about 235 pages and takes about twelve minutes, so it runs beside the rest and is waited for
+# before the build is made. Set OGL_UDIR_DIR to a folder that already holds udir_guidance.jsonl to build without asking.
+step "Udir's rundskriv and veiledere (runs beside the rest)"
+UDIRDIR="${OGL_UDIR_DIR:-$WORK/udir}"
+mkdir -p "$UDIRDIR"
+udir_pid=""
+if [ ! -s "$UDIRDIR/udir_guidance.jsonl" ]; then
+  "$PYTHON" -m udir guidance --out "$UDIRDIR" --cache "$WORK/udir-cache" > "$WORK/udir.log" 2>&1 &
+  udir_pid=$!
+fi
+
 step "Lovdata's packs"
 for pack in gjeldende-lover gjeldende-sentrale-forskrifter; do
   if [ ! -s "$PACKS/$pack.tar.bz2" ]; then
@@ -194,6 +206,15 @@ fi
 cat "$CASES"/stortinget_law_cases_*.jsonl > "$WORK/storting_law_cases.jsonl"
 wc -l "$WORK/storting_law_cases.jsonl"
 
+# Udir's documents, asked for at the start. If Udir could not be read the script stops here and the live site stays as it is.
+step "Udir's rundskriv and veiledere (waiting for them)"
+if [ -n "$udir_pid" ] && ! wait "$udir_pid"; then
+  tail -n 20 "$WORK/udir.log"
+  echo "Udir's documents could not be read" >&2
+  exit 1
+fi
+wc -l "$UDIRDIR/udir_guidance.jsonl"
+
 # No time of fetching goes into the build: the same packs and the same code then give the same build id and the same
 # files, byte for byte, so a night when Lovdata changed nothing publishes nothing new. When the law data is from is
 # read from the packs themselves.
@@ -208,7 +229,7 @@ rm -rf "$WORK/builds" "$WORK/served" dist
   --service-area-links "$WORK/service-areas/group_links.jsonl" --kommune-costs "$WORK/service-areas/kommune_service_costs.jsonl" \
   --service-types "$WORK/service-types/service_types.jsonl" --catalogue-services "$FDKDIR/fdk_services.jsonl" \
   --kostra-functions "$SSBDIR/ssb_kostra_function_totals.jsonl" \
-  --rundskriv-comments "$HDDIR/helsedirektoratet_commentaries.jsonl" \
+  --rundskriv-comments "$HDDIR/helsedirektoratet_commentaries.jsonl" --udir-guidance "$UDIRDIR/udir_guidance.jsonl" \
   --out "$WORK/builds" --publish
 build=$("$PYTHON" -c "import json; print(json.load(open('$WORK/builds/current.json'))['build_id'])")
 
