@@ -236,7 +236,16 @@ async function kommuneView(asked) {
   const touched = changed ? changed.data.length : null;
   const changedItem = r => el("li", {}, link("section/" + enc(r.section_id), docName(r.title, r.short_title) + " " + sectionName(r.number)),
     el("span", { class: "tag", style: "margin-left:8px" }, r.in_force ? "siste endring i loven, fra " + day(r.in_force) : "siste endring i loven, uten dato i dataene"),
-    el("div", { class: "soft" }, number(r.service_types) + (r.service_types === 1 ? " tjeneste" : " tjenester") + " lest ut av paragrafen. ", el("span", { class: "not-in-note" }, link("lab/" + enc(r.section_id), "Se hva som er koblet til den"))));
+    el("div", { class: "soft" }, number(r.service_types) + (r.service_types === 1 ? " tjeneste" : " tjenester") + " lest ut av paragrafen. ", el("span", { class: "not-in-note" }, link("lab/" + enc(r.section_id), "Se hva som er koblet til den"))),
+    el("div", { class: "soft", "data-vedtak": r.section_id + " " + (r.act_id || "") }));
+  // Stortinget's decision behind each change (issue #409): the section's own history names the act and where it came from.
+  // It is asked for after the list is shown, for the rows in the window only, and a row whose history has no decision says nothing.
+  const decisions = new Map();
+  const decisionOf = r => { if (!decisions.has(r.section_id)) decisions.set(r.section_id, api("/sections/" + enc(r.section_id) + "/changes").then(b => b.data, () => []));
+    return decisions.get(r.section_id).then(rows => (rows.find(h => h.act_id === r.act_id && h.origin) || {}).origin || null); };
+  const showDecisions = rows => rows.slice(0, 30).forEach(async r => { const origin = await decisionOf(r);
+    const place = [...changedBody.querySelectorAll("[data-vedtak]")].find(n => n.getAttribute("data-vedtak") === r.section_id + " " + (r.act_id || ""));
+    if (origin && place && !place.childNodes.length) place.append("Endringen kom fra: ", originLine(origin)); });
   const drawChanged = () => {
     if (!changed) return;
     windowPick.value = back;
@@ -253,6 +262,7 @@ async function kommuneView(asked) {
         : [every ? el("p", {}, "Ingen av de " + number(every) + " endrede paragrafene er koblet til områdene du følger (" + names + "). ", el("button", { type: "button", onclick: () => { onlyMine.checked = false; drawChanged(); onlyMine.focus(); } }, "Vis alle " + number(every)))
         : el("p", { class: "soft" }, "Ingen paragraf en tjeneste er lest ut av, har en note som nevner lovens siste endring" + (from ? " når den endringen gjelder fra " + day(from) + " eller senere." : "."))]),
       outside.length ? el("details", {}, el("summary", {}, "Ikke med i tallet: eldre eller uten dato (" + number(outside.length) + ")"), el("ul", { class: "list" }, outside.map(changedItem))) : null].filter(part => part));
+    showDecisions(inside);
   };
   const areaTable = el("div", {}), drawAreas = () => { if (chosen && withFigures.length) areaTable.replaceChildren(areasOf(chosen.name, chosen.code, withFigures, own, changed ? a => { const at = areaSections(a); return inWindow().filter(r => at.has(r.section_id)).length; } : null)); };
   windowPick.addEventListener("change", () => { back = windowPick.value; keep.set("endringer-vindu", back); drawChanged(); drawAreas(); });
