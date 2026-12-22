@@ -34,7 +34,7 @@ With an empty list, `why_not` says why: `no_power` (the section gives no such po
 ## The files
 
 - `labels_builder.json`: the builder session's answers. The builder wrote the reader.
-- `labels.json`: a second reader's, a separate AI agent that got this question and the texts, and was not told which sections the reader marks. `labelled_counts.py` calls whoever reads second `qa`; this one is not the QA session.
+- `labels.json`: a second reader's, a separate AI agent that got this question and the texts, and was not told which sections the reader marks. It is not the QA session. `counts.json` files its answers under `second_reader`.
 - `dfo_2024_14_table_3.json`: the 23 laws DFØ lists, each with one section. The builder looked at these sections while writing the reader, so the number found is not a test on unseen sections.
 - `counts.json`: the figures, with checksums of the draw and the labels.
 

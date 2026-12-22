@@ -38,6 +38,7 @@ import { fileURLToPath } from "node:url";
 // to when that is not the route itself; the id in it is then used under the route's own address.
 export const ROUTES = [
   { name: "front", at: "" },
+  { name: "lover", at: "lover" },
   { name: "search", at: "search/section/barnehage*" },
   { name: "section", from: "search" },
   { name: "document", from: "section" },
