@@ -11,7 +11,7 @@ Sections are put in the order of `sha256("duty-regulation-test-1|" + section id)
 | `marked` | every section the reader marks | 80 |
 | `unmarked` | sections the reader does not mark, whose text has the letters `kommun` (not counting `kommunikasjon`) or names a body the reader knows | 80 |
 
-`sample.json` holds the ids. `python core/ontology/lab/run_duty_regulation_test.py draw GRAPH.json --out DIR` writes the texts, mixed so that the order does not say which group a section is in.
+`sample.json` holds the ids by group, so whoever opens it sees which sections the reader marks. `python core/ontology/lab/run_duty_regulation_test.py draw GRAPH.json --out DIR` writes the texts, mixed so that the order does not say which group a section is in. A blind reading rests on being given that file alone.
 
 ## The question
 
@@ -25,11 +25,19 @@ The questions are those of `duty_pattern_test/README.md`, in the definition of v
 
 **2. `kind`, only when `duty` is `yes`:** `service`, `authority`, `organisation` or `other`, the first that applies in that order, as described there.
 
-## The order of work
+Three things the question leaves open, and how both readers answered them. A later count should say the same or say that it differs:
 
-1. The reader was committed.
-2. The draw and this question were committed. No drawn section had been judged.
-3. Two readers judged the sections, each without the other's answers: the builder session, which wrote the reader (`labels_builder.json`), and a second AI session, which was given the question and the texts and not told which sections the reader marks (`labels.json`). The second reader was started by the builder and is not the project's QA session. `labelled_counts.py` files its answers under `qa`, its name for whoever reads second.
-4. The reader was not changed afterwards.
+- **The present tense for an assigned task** ("Kommunen gir tillatelse", "Kommunen behandler søknader", "Fylkeskommunen avgjør klage") is `yes`. A reader who calls it `no` finds fewer missed sections.
+- **"Har ansvaret for" and "er ansvarlig for"** are `yes`.
+- **A duty that holds only when the kommune has chosen something** ("Vedtar kommunen forskrift …, skal forskriften …") is `yes`. A requirement that is only a condition for an exemption was read differently by the two.
+
+## Who read, and in what order
+
+By the builder's own account, the reader was committed, then the draw and the question, and the drawn sections were judged after that. The history cannot show it: the builder's 160 answers were committed 73 seconds after the draw, and nothing in the repository says when they were written.
+
+Before the reader was committed, the builder had run it on the packs and seen the counts, the titles of the regulations with most marks and a few marked sentences. No word was added or taken out because of that: the words are those of version 2 for laws, and `reader_rules.json` holds them to that version.
+
+- `labels_builder.json`: the builder session, which set the reader up for regulations.
+- `labels.json`: a second AI session, which was given the question and the texts, and not the builder's answers or which sections are marked. The second reader was started by the builder and is not the project's QA session. `labelled_counts.py` files its answers under `qa`, its name for whoever reads second.
 
 No lawyer has judged a section.

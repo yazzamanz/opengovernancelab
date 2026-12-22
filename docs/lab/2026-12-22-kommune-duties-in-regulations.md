@@ -6,7 +6,7 @@ status: proposed
 source: "Lovdata's open packs gjeldende-lover and gjeldende-sentrale-forskrifter of 19 December 2026; outside counts as typed in core/ontology/lab/report_requirements/external_counts.json"
 related:
   issues: [122, 214, 254, 255, 114, 267]
-  prs: [140, 288]
+  prs: [140, 288, 353]
 ---
 
 # Kommune duties in central regulations
@@ -15,7 +15,7 @@ related:
 
 ## The count
 
-The words are those of the reader for laws, version 2. They were not tuned on regulations. The reader was committed, then the draw, then the builder's answers, and only then were the second reader's answers seen. The second reader is a separate AI session that the builder started; it got the question and the texts, not which sections were marked. It is not the project's QA session.
+The words are those of the reader for laws, version 2. They were not tuned on regulations, and `reader_rules.json` holds them to that version. By the builder's own account the sections were judged after the draw was committed, and before the second reader's answers were seen; the history cannot show it. The second reader is a separate AI session that the builder started; it got the question and the texts, and was not told which sections were marked. It is not the project's QA session.
 
 | | Builder | Second reader |
 | --- | --- | --- |
@@ -24,6 +24,8 @@ The words are those of the reader for laws, version 2. They were not tuned on re
 | Share of all such sections that the reader marks | 47 % (39 to 57 %) | 44 % (37 to 53 %) |
 
 They agree on duty in 156 of the 160 sections (kappa 0.95). For laws the last share was 73 and 66 per cent, so the reader is weaker on regulations.
+
+**A third reading.** QA's AI reader later judged the same 160 sections without seeing these answers (review of PR 353): 72 of 80 marked, 18 of 80 unmarked, and about 51 per cent found. It agrees with each of the two on 151 sections. By QA's account the lower unmarked count comes mostly from the present tense, which it did not count as a duty.
 
 **What it marks wrongly.** Three of the seven marks both readers reject are from one regulation, on which court district a kommune belongs to ("Følgjande kommunar skal sokne til …"). 19 of the 719 rows are from that regulation.
 
