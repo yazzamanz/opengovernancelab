@@ -14,6 +14,8 @@ MOVED = ("Endret ved lover 21 juni 2013 nr. 99 (ikr. 1 aug 2013 iflg. res. 21 ju
 ADDED = ("Tilføyd ved lov 8 aug 2008 nr. 73 (ikr. 1 jan 2009 iflg. res. 26 sep 2008 nr. 1048), endret ved lover 17 juni 2016 nr. 65 (ikr. 17 juni 2016 iflg. res. 17 juni 2016 nr. 679), "
          "19 juni 2020 nr. 91 (ikr. 1 jan 2021 iflg. res. 11 des 2020 nr. 2710, tidligere § 12a).")
 OTHER_CONTENT = "Endret ved lover 18 juni 2010 nr. 26 (ikr. 1 aug 2010 iflg. res. 18 juni 2010 nr. 827), 19 juni 2020 nr. 91 (ikr. 1 jan 2021 iflg. res. 11 des 2020 nr. 2710)."
+# § 31 is one of the ten and more sections that got new numbers that day; §§ 32 to 39 followed it from § 19 b on.
+NUMBERED_ON = "Endret ved lov 19 juni 2020 nr. 91 (ikr. 1 jan 2021 iflg. res. 11 des 2020 nr. 2710, tidligere § 19 {})."
 KEPT = "Endret ved lover 18 juni 2010 nr. 26 (ikr. 1 aug 2010 iflg. res. 18 juni 2010 nr. 827), 20 juni 2025 nr. 100 (i kraft 1 aug 2026 iflg. res. 20 juni 2025 nr. 1100)."
 BHL, OPPL, REG, RAIL = "law:2005-06-17-64", "law:2023-06-09-30", "forskrift:2024-06-03-900", "forskrift:2002-12-18-1679"
 
@@ -29,9 +31,11 @@ DOCUMENTS = [document(BHL, "Lov om barnehager (barnehageloven)", "Barnehageloven
              document(RAIL, "Forskrift om opplæring av personell med arbeidsoppgaver av betydning for trafikksikkerheten ved jernbane, herunder sporvei, tunnelbane og forstadsbane m.m. (opplæringsforskriften)", "Opplæringsforskriften, jernbanepersonell", "2003-07-01"),
              document("law:1967-02-10-0", "Lov om behandlingsmåten i forvaltningssaker (forvaltningsloven)", "Forvaltningsloven – fvl", "1970-01-01"),
              document("law:2025-06-20-81", "Lov om saksbehandlingen i offentlig forvaltning (forvaltningsloven)", "Forvaltningsloven", None, "not_in_force")]
-PLACES = [(BHL, "1"), (BHL, "10"), (BHL, "16"), (BHL, "30"), (OPPL, "4-1"), (OPPL, "12-4"), (REG, "9-16"), (RAIL, "9-16"), ("law:1967-02-10-0", "28"), ("law:2025-06-20-81", "28")]
+PLACES = [*((BHL, str(n)) for n in range(31, 40)), (BHL, "14"), (BHL, "14a"), (BHL, "1"), (BHL, "10"), (BHL, "16"), (BHL, "30"), (OPPL, "4-1"), (OPPL, "12-4"), (REG, "9-16"), (RAIL, "9-16"), ("law:1967-02-10-0", "28"), ("law:2025-06-20-81", "28")]
 SECTIONS = [{"id": f"section:{d.split(':')[1]}:paragraf-{n}", "document_id": d, "number": n, "ordinal": i} for i, (d, n) in enumerate(PLACES, start=1)]
-CHANGES = [{"section_id": f"section:2005-06-17-64:paragraf-{n}", "document_id": BHL, "note": note} for n, note in (("30", MOVED), ("16", ADDED), ("10", OTHER_CONTENT), ("1", KEPT))]
+CHANGES = [{"section_id": f"section:2005-06-17-64:paragraf-{n}", "document_id": BHL, "note": note} for n, note in (("30", MOVED), ("16", ADDED), ("10", OTHER_CONTENT), ("1", KEPT),
+                                                                                                                              ("14a", "Endret ved lov 20 juni 2025 nr. 100 (i kraft 1 aug 2026, tidligere § 14)."),
+                                                                                                                              *((str(31 + i), NUMBERED_ON.format(c)) for i, c in enumerate("abcdefghi")))]
 
 
 @pytest.fixture()
@@ -45,9 +49,9 @@ def tie(linker: Linker, text: str, day: str | None = "2026-10-01", links=(), nam
 
 
 def test_a_note_gives_the_days_of_change_and_the_days_the_number_is_from():
-    assert note_dates(MOVED) == (["2013-08-01", "2021-01-01", "2026-08-01"], ["2021-01-01"], ["2021-01-01"])
-    assert note_dates(ADDED) == (["2009-01-01", "2016-06-17", "2021-01-01"], ["2009-01-01", "2021-01-01"], ["2021-01-01"])
-    assert note_dates("Endret ved lov 21 des 2005 nr. 131. Endres ved lov 12 juni 2026 nr. 22 (i kraft 1 juli 2028).") == (["2005-12-21", "2028-07-01"], [], [])
+    assert note_dates(MOVED) == (["2013-08-01", "2021-01-01", "2026-08-01"], ["2021-01-01"], {"2021-01-01": {"19"}})
+    assert note_dates(ADDED) == (["2009-01-01", "2016-06-17", "2021-01-01"], ["2009-01-01", "2021-01-01"], {"2021-01-01": {"12a"}})
+    assert note_dates("Endret ved lov 21 des 2005 nr. 131. Endres ved lov 12 juni 2026 nr. 22 (i kraft 1 juli 2028).") == (["2005-12-21", "2028-07-01"], [], {})
 
 
 def test_a_citation_that_names_its_law_is_tied_in_both_written_standards(linker: Linker):
@@ -66,9 +70,11 @@ def test_a_section_joined_to_a_named_one_is_of_the_same_law(linker: Linker):
     assert tie(linker, "Se opplæringsloven § 4-1. Etter § 12-4 er det slik.") == [("30 4-1", "cited_in_text")]
 
 
-@pytest.mark.parametrize("number, day, tied", [("30", "2015-11-23", False), ("30", "2021-01-01", True), ("16", "2015-11-23", False), ("10", "2015-11-23", False), ("1", "2015-11-23", True)])
+@pytest.mark.parametrize("number, day, tied", [("30", "2015-11-23", False), ("30", "2021-01-01", True), ("16", "2015-11-23", False), ("10", "2015-11-23", False), ("1", "2015-11-23", True),
+                                               ("14", "2025-03-18", False), ("14", "2026-09-01", True), ("1", "2025-03-18", True)])
 def test_a_page_older_than_a_sections_number_is_not_tied_to_it(linker: Linker, number: str, day: str, tied: bool):
-    """ § 10 has no word of a move, but was changed by the act that renumbered the law: its content is another."""
+    """ § 10 has no word of a move, but was changed by the act that renumbered the law: its content is another. § 14 gave its number
+    up in 2026, as § 14 a says. § 1 was changed the same day in 2026 and kept its number and its rule."""
     assert bool(tie(linker, f"Se barnehageloven § {number}.", day)) is tied
     assert linker.not_tied == ({} if tied else {"section_moved_since": 1})
 
