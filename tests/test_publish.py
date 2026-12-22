@@ -11,7 +11,7 @@ from pathlib import Path
 import pytest
 
 from ogl_publish.api import FORMS_LICENCE, ROUTES, Api, openapi
-from ogl_publish.build import Build, BuildFailed, Input, publish
+from ogl_publish.build import NOT_PROTECTED, OPEN_DOCUMENTS, PUBLIC_STATEMENTS, Build, BuildFailed, Input, publish
 from ogl_publish.portal import page as portal_page
 from ogl_publish.steps import changedsections, changes, duties, euacts, forms, kor, lawcases, lawgraph, origin, reporting, rundskrivcomments, screening, servicecosts, services, supervision
 from ogl_publish.store import load, open_readonly
@@ -259,7 +259,7 @@ LAW_CASES = [
     # a case carried over is in two sessions' lists: one case, and the newer answer is the one kept
     law_case(900, "2020-2021", "Endringer i lov om prøving", [DECISION], [DECISION], [COUNTED, NOT_COUNTED], finished=True),
 ]
-HELSEDIR = dict(source="helsedirektoratet", licence="NLOD (as Helsedirektoratet states it for its open data; not marked verified for these pages)", licence_verified=False, attribution="Kilde: Helsedirektoratet")
+HELSEDIR = dict(source="helsedirektoratet", licence="NLOD (as Helsedirektoratet states it for its open data; not marked verified for these pages)", licence_verified=False, reuse_basis=PUBLIC_STATEMENTS, attribution="Kilde: Helsedirektoratet")
 RUNDSKRIV = "proveloven-med-kommentarer"
 
 
@@ -281,7 +281,7 @@ STORTINGET = dict(source="stortinget", licence="NLOD", licence_verified=True, at
 SECOND_ACT = "law:2020-06-26-99"
 ORIGINS.append(origin_record(SECOND_ACT, ORIGINS[0]["origin_text"], [(c["kind"], c["number"], c["letter"], c["session"], c["text"]) for c in ORIGINS[0]["citations"]],
                              [("lovvedtak", 132, "2019-2020", "vedtak-201920-132")], title="Lov om endringer i lov om annen prøving"))
-LOVTIDEND = dict(source="lovdata-lovtidend", licence="NLOD-2.0 (not stated for these files by the publisher)", licence_verified=False, attribution="Kilde: Lovdata, Norsk Lovtidend")
+LOVTIDEND = dict(source="lovdata-lovtidend", licence="NLOD-2.0 (not stated for these files by the publisher)", licence_verified=False, reuse_basis=NOT_PROTECTED, attribution="Kilde: Lovdata, Norsk Lovtidend")
 
 
 def make_build(tmp_path: Path, graph: dict | None = None, **stated) -> Build:
@@ -301,7 +301,7 @@ def make_build(tmp_path: Path, graph: dict | None = None, **stated) -> Build:
     (tmp_path / "catalogue.jsonl").write_text("".join(json.dumps(c) + "\n" for c in CATALOGUE), "utf-8")
     for name, rows in (("kor_duties", KOR_DUTIES), ("kor_links", KOR_LINKS)):
         (tmp_path / f"{name}.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows), "utf-8")
-    brreg = dict(source="brreg-oppgaveregisteret", licence="NLOD-2.0 (not confirmed by the publisher)", licence_verified=False, attribution="Brønnøysundregistrene")
+    brreg = dict(source="brreg-oppgaveregisteret", licence="NLOD-2.0 (not confirmed by the publisher)", licence_verified=False, reuse_basis=OPEN_DOCUMENTS, attribution="Brønnøysundregistrene")
     build = Build([Input(name="law_graph", path=str(path), **lovdata),
                    Input(name="laws_pack", path=str(pack(tmp_path / "laws.tar.bz2", {"nl/nl-20010101-001.xml": LAW_FILE})), **lovdata),
                    Input(name="regulations_pack", path=str(pack(tmp_path / "regs.tar.bz2", {"sf/sf-20020202-0002.xml": REG_FILE})), **lovdata),
