@@ -1,5 +1,5 @@
 {
- "about": "Proposed service types, drafted by the builder session (AI) on the owner's word of 19 December 2026: 'You draft/propose with rationale'. Every entry is a proposal until the owner accepts or rejects it in service_type_reviews.json. The ten entries that carry their own drafted date of 21 December 2026 were added for issues #9 and #191: KOSTRA functions without a service type, taken in order of the kommuner's net spending. That order is only the order of work.",
+ "about": "Proposed service types, drafted by the builder session (AI) on the owner's word of 19 December 2026: 'You draft/propose with rationale'. Every entry is a proposal until the owner accepts or rejects it in service_type_reviews.json. The ten entries that carry their own drafted date of 21 December 2026 were added for issues #9 and #191: KOSTRA functions without a service type, taken in order of the kommuner's net spending. That order is only the order of work. The entries dated 22 December 2026 were added for issue #191: services kommuner themselves have registered in Felles datakatalog, which the list did not have (see catalogue_links.json). A basis may there be a section of a central regulation (FOR-…), where that is where the kommune's task stands.",
  "drafted": "2026-12-19",
  "laws_gone_through": [
   "Opplæringslova",
@@ -29,7 +29,7 @@
   "Kulturlova",
   "Friluftsloven"
  ],
- "laws_not_gone_through_nb": "Kommuneloven, folkehelseloven, yrkestransportlova og de øvrige lovene i køen er ikke gjennomgått. Plan- og bygningsloven, matrikkellova, jordlova, konsesjonsloven, skogbrukslova og friluftsloven er bare lest for tjenestene i KOSTRA-funksjonene 301, 302, 303, 329 og 360.",
+ "laws_not_gone_through_nb": "Kommuneloven, yrkestransportlova og de øvrige lovene i køen er ikke gjennomgått. Plan- og bygningsloven, matrikkellova, jordlova, konsesjonsloven, skogbrukslova og friluftsloven er bare lest for tjenestene i KOSTRA-funksjonene 301, 302, 303, 329 og 360. For tjenestene kommuner selv har registrert i Felles datakatalog, er bare paragrafene som er oppgitt, lest: i serveringsloven, alkoholloven, tobakksskadeloven, motorferdselloven, folkehelseloven, forvaltningsloven, domstolloven, vegtrafikkloven, strålevernloven og helsepersonelloven, og i sentrale forskrifter.",
  "left_out_on_purpose": [
   "Grants from the kommune to private barnehager (barnehageloven §§ 19 to 19 c): money to firms, not a service a person receives.",
   "Duties about the kommune's own running: plans, internal control, staff.",
@@ -255,13 +255,17 @@
     {
      "ref": "LOV-2023-06-09-30 § 28-1",
      "role": "responsibility"
+    },
+    {
+     "ref": "LOV-2023-06-09-30 § 19-5",
+     "role": "right"
     }
    ],
    "kostra_functions": [
     "213"
    ],
    "service_area": null,
-   "rationale": "Section 18-2 gives the right; section 28-1 puts it on the kommune.",
+   "rationale": "Section 18-2 gives the right; section 28-1 puts it on the kommune. Section 19-5 gives those who take part the right to individual adaptation.",
    "open_point": null
   },
   {
@@ -1414,6 +1418,826 @@
    "rationale": "Section 22 of friluftsloven says the kommune must work to promote outdoor recreation within its area. Section 35 lets it mark routes and paths and build bridges to make passage easier.",
    "open_point": "KOSTRA 360 is naturforvaltning og friluftsliv; the nature-management part rests on other laws not read here.",
    "drafted": "2026-12-21"
+  },
+  {
+   "id": "service_type:serveringsbevilling",
+   "label_nb": "Serveringsbevilling",
+   "level": "kommune",
+   "recipients_nb": "De som vil drive et serveringssted",
+   "legal_basis": [
+    {
+     "ref": "LOV-1997-06-13-55 § 3",
+     "role": "right"
+    },
+    {
+     "ref": "LOV-1997-06-13-55 § 8",
+     "role": "procedure"
+    }
+   ],
+   "kostra_functions": [],
+   "service_area": null,
+   "rationale": "Section 3 of serveringsloven says whoever wants to run a place that serves food or drink must have a licence from the kommune, and that the licence shall be given when the law's requirements are met. Section 8 says what the application to the kommune must hold.",
+   "open_point": null,
+   "drafted": "2026-12-22"
+  },
+  {
+   "id": "service_type:salgsbevilling-for-alkohol",
+   "label_nb": "Bevilling til salg av alkohol",
+   "level": "kommune",
+   "recipients_nb": "Butikker og andre som vil selge alkoholholdig drikk",
+   "legal_basis": [
+    {
+     "ref": "LOV-1989-06-02-27 § 1-7",
+     "role": "responsibility"
+    },
+    {
+     "ref": "LOV-1989-06-02-27 § 3-1",
+     "role": "procedure"
+    },
+    {
+     "ref": "LOV-1989-06-02-27 § 7-1",
+     "role": "procedure"
+    }
+   ],
+   "kostra_functions": [],
+   "service_area": null,
+   "rationale": "Section 1-7 of alkoholloven says licences to sell and to serve alcohol are given by the kommune unless a state licence applies. Section 3-1 says what may be sold on a kommune's licence. Section 7-1 sets the yearly fee, worked out from the expected turnover.",
+   "open_point": "Section 7-1 speaks of expected turnover; the yearly statement of turnover that kommuner collect is in the regulation and is not cited here.",
+   "drafted": "2026-12-22"
+  },
+  {
+   "id": "service_type:skjenkebevilling",
+   "label_nb": "Bevilling til skjenking av alkohol",
+   "level": "kommune",
+   "recipients_nb": "Serveringssteder, og de som vil skjenke ved en enkelt anledning",
+   "legal_basis": [
+    {
+     "ref": "LOV-1989-06-02-27 § 1-7",
+     "role": "responsibility"
+    },
+    {
+     "ref": "LOV-1989-06-02-27 § 4-2",
+     "role": "may"
+    },
+    {
+     "ref": "LOV-1989-06-02-27 § 4-5",
+     "role": "may"
+    },
+    {
+     "ref": "LOV-1989-06-02-27 § 7-1",
+     "role": "procedure"
+    }
+   ],
+   "kostra_functions": [],
+   "service_area": null,
+   "rationale": "Section 1-7 of alkoholloven gives the kommune the licences to serve alcohol. Section 4-2 says what such a licence can cover. Section 4-5 lets the kommune give licences for a single occasion and a closed party. Section 7-1 sets the yearly fee.",
+   "open_point": null,
+   "drafted": "2026-12-22"
+  },
+  {
+   "id": "service_type:kontroll-med-salg-og-skjenking-av-alkohol",
+   "label_nb": "Kontroll med salg og skjenking av alkohol",
+   "level": "kommune",
+   "recipients_nb": "Steder med salgs- eller skjenkebevilling, og publikum",
+   "legal_basis": [
+    {
+     "ref": "LOV-1989-06-02-27 § 1-9",
+     "role": "responsibility"
+    },
+    {
+     "ref": "FOR-2005-06-08-538 § 9-1",
+     "role": "responsibility"
+    }
+   ],
+   "kostra_functions": [],
+   "service_area": null,
+   "rationale": "Section 1-9 of alkoholloven puts the control of the kommune's own licences on the kommune. Section 9-1 of alkoholforskriften says the same and adds the control of the licence holder's internal control.",
+   "open_point": null,
+   "drafted": "2026-12-22"
+  },
+  {
+   "id": "service_type:tilsyn-med-salg-av-tobakk",
+   "label_nb": "Tilsyn med salg av tobakk",
+   "level": "kommune",
+   "recipients_nb": "Utsalgssteder for tobakksvarer, og publikum",
+   "legal_basis": [
+    {
+     "ref": "LOV-1973-03-09-14 § 35",
+     "role": "duty"
+    },
+    {
+     "ref": "FOR-2017-09-21-1446 § 25",
+     "role": "responsibility"
+    }
+   ],
+   "kostra_functions": [],
+   "service_area": null,
+   "rationale": "Section 35 of tobakksskadeloven says the kommune supervises the registered places that sell tobacco to consumers. Section 25 of the regulation on registration gives it the responsibility.",
+   "open_point": null,
+   "drafted": "2026-12-22"
+  },
+  {
+   "id": "service_type:parkeringstillatelse-for-forflytningshemmede",
+   "label_nb": "Parkeringstillatelse for forflytningshemmede",
+   "level": "kommune",
+   "recipients_nb": "Personer som ikke kan gå eller har store vansker med å gå, som fører eller passasjer",
+   "legal_basis": [
+    {
+     "ref": "FOR-2016-03-18-264 § 3",
+     "role": "duty"
+    },
+    {
+     "ref": "FOR-2016-03-18-264 § 2",
+     "role": "right"
+    }
+   ],
+   "kostra_functions": [],
+   "service_area": null,
+   "rationale": "Section 3 of the regulation says the kommune where the person lives gives the permit on application, and to whom. Section 2 says what the permit gives the holder. The kommune's task stands in the regulation and not in vegtrafikkloven itself.",
+   "open_point": null,
+   "drafted": "2026-12-22"
+  },
+  {
+   "id": "service_type:klage-paa-parkeringsgebyr",
+   "label_nb": "Klage på parkeringsgebyr",
+   "level": "kommune",
+   "recipients_nb": "Den som har fått et parkeringsgebyr",
+   "legal_basis": [
+    {
+     "ref": "FOR-2016-03-18-261 § 7",
+     "role": "procedure"
+    },
+    {
+     "ref": "FOR-2016-03-18-261 § 3",
+     "role": "responsibility"
+    },
+    {
+     "ref": "LOV-1965-06-18-4 § 31a",
+     "role": "may"
+    }
+   ],
+   "kostra_functions": [],
+   "service_area": null,
+   "rationale": "Section 7 of the regulation says a complaint is sent to the kommune where the fee was given, and that the kommune handles it. Section 3 makes a kommune with this authority responsible for the complaints. Section 31 a of vegtrafikkloven lets the authority be given to a kommune.",
+   "open_point": "Only kommuner that have been given the authority do this; elsewhere it is the police.",
+   "drafted": "2026-12-22"
+  },
+  {
+   "id": "service_type:tillatelse-til-motorferdsel-i-utmark",
+   "label_nb": "Tillatelse til motorferdsel i utmark og vassdrag",
+   "level": "kommune",
+   "recipients_nb": "De som trenger å kjøre motorkjøretøy, båt eller luftfartøy i utmark",
+   "legal_basis": [
+    {
+     "ref": "LOV-1977-06-10-82 § 6",
+     "role": "may"
+    },
+    {
+     "ref": "FOR-1988-05-15-356 § 5",
+     "role": "may"
+    },
+    {
+     "ref": "FOR-1988-05-15-356 § 6",
+     "role": "may"
+    }
+   ],
+   "kostra_functions": [
+    "360"
+   ],
+   "service_area": null,
+   "rationale": "Section 6 of motorferdselloven lets the kommune give permission for motor boats and aircraft when there are special reasons. Sections 5 and 6 of the regulation let it give permission for snowmobiles and other driving on application.",
+   "open_point": "That the permits belong under KOSTRA 360 is a reading of the function's name.",
+   "drafted": "2026-12-22"
+  },
+  {
+   "id": "service_type:egenerklaering-om-konsesjonsfrihet",
+   "label_nb": "Egenerklæring om konsesjonsfrihet",
+   "level": "kommune",
+   "recipients_nb": "De som har fått en eiendom og mener det ikke krever konsesjon",
+   "legal_basis": [
+    {
+     "ref": "FOR-2003-12-08-1434 § 4",
+     "role": "duty"
+    },
+    {
+     "ref": "FOR-2003-12-08-1434 § 2",
+     "role": "procedure"
+    }
+   ],
+   "kostra_functions": [
+    "329"
+   ],
+   "service_area": null,
+   "rationale": "Section 2 of the regulation says the buyer shows freedom from konsesjon by a declaration. Section 4 says the declaration is sent to the kommune, which registers it in the matrikkel and tells the sender.",
+   "open_point": null,
+   "drafted": "2026-12-22"
+  },
+  {
+   "id": "service_type:fritak-fra-boplikt-og-driveplikt",
+   "label_nb": "Fritak fra boplikt eller driveplikt",
+   "level": "kommune",
+   "recipients_nb": "Eiere av landbrukseiendom",
+   "legal_basis": [
+    {
+     "ref": "LOV-2003-11-28-98 § 5",
+     "role": "procedure"
+    },
+    {
+     "ref": "LOV-1995-05-12-23 § 8a",
+     "role": "may"
+    },
+    {
+     "ref": "LOV-1995-05-12-23 § 3",
+     "role": "responsibility"
+    }
+   ],
+   "kostra_functions": [
+    "329"
+   ],
+   "service_area": null,
+   "rationale": "Section 5 of konsesjonsloven makes freedom from konsesjon depend on living on the property. Section 8 a of jordlova allows an exemption from the duty to farm, on application. Section 3 makes the kommune one of those responsible for land cases.",
+   "open_point": "Section 5 sets the duty to live there and gives no exemption itself; no section that does was found. Section 8 a names the ministry. That the decision lies with the kommune follows from a delegation that is not cited here.",
+   "drafted": "2026-12-22"
+  },
+  {
+   "id": "service_type:fritak-fra-norskopplaering",
+   "label_nb": "Fritak fra plikt til opplæring i norsk og samfunnskunnskap",
+   "level": "kommune",
+   "recipients_nb": "Innvandrere med plikt til opplæring som kan dokumentere kunnskaper eller har tungtveiende grunner",
+   "legal_basis": [
+    {
+     "ref": "LOV-2020-11-06-127 § 29",
+     "role": "may"
+    },
+    {
+     "ref": "LOV-2020-11-06-127 § 30",
+     "role": "responsibility"
+    },
+    {
+     "ref": "FOR-2020-12-15-2912 § 23",
+     "role": "procedure"
+    },
+    {
+     "ref": "FOR-2020-12-15-2912 § 25",
+     "role": "procedure"
+    }
+   ],
+   "kostra_functions": [
+    "213"
+   ],
+   "service_area": null,
+   "rationale": "Section 29 of integreringsloven says who can be exempted on application. Section 30 makes the kommune responsible for decisions on this training. Sections 23 and 25 of the regulation say what must be shown.",
+   "open_point": null,
+   "drafted": "2026-12-22"
+  },
+  {
+   "id": "service_type:permisjon-fra-grunnskolen",
+   "label_nb": "Permisjon fra grunnskolen",
+   "level": "kommune",
+   "recipients_nb": "Elever i grunnskolen og foreldrene deres",
+   "legal_basis": [
+    {
+     "ref": "LOV-2023-06-09-30 § 2-2",
+     "role": "may"
+    }
+   ],
+   "kostra_functions": [
+    "202"
+   ],
+   "service_area": null,
+   "rationale": "Section 2-2 of opplæringslova lets the kommune give a pupil leave when the pupil still gets sound training overall, and says the kommune makes a regulation on leave.",
+   "open_point": null,
+   "drafted": "2026-12-22"
+  },
+  {
+   "id": "service_type:utsatt-eller-tidlig-skolestart",
+   "label_nb": "Utsatt eller tidlig skolestart",
+   "level": "kommune",
+   "recipients_nb": "Barn som skal begynne på skolen, og foreldrene deres",
+   "legal_basis": [
+    {
+     "ref": "LOV-2023-06-09-30 § 2-4",
+     "role": "duty"
+    }
+   ],
+   "kostra_functions": [
+    "202"
+   ],
+   "service_area": null,
+   "rationale": "Section 2-4 of opplæringslova says when the kommune shall let a child start a year later, and when it can let a child start a year earlier, on the parents' application.",
+   "open_point": null,
+   "drafted": "2026-12-22"
+  },
+  {
+   "id": "service_type:skoleplass-og-skolebytte",
+   "label_nb": "Skoleplass og bytte av grunnskole",
+   "level": "kommune",
+   "recipients_nb": "Elever i grunnskolen og foreldrene deres",
+   "legal_basis": [
+    {
+     "ref": "LOV-2023-06-09-30 § 2-6",
+     "role": "right"
+    }
+   ],
+   "kostra_functions": [
+    "202"
+   ],
+   "service_area": null,
+   "rationale": "Section 2-6 of opplæringslova gives the pupil the right to a school in the local area and says a pupil can be taken in at another school on application.",
+   "open_point": null,
+   "drafted": "2026-12-22"
+  },
+  {
+   "id": "service_type:tilsyn-med-hjemmeundervisning",
+   "label_nb": "Melding om og tilsyn med grunnskoleopplæring i hjemmet",
+   "level": "kommune",
+   "recipients_nb": "Foreldre som vil gi barna grunnskoleopplæring hjemme, og barna",
+   "legal_basis": [
+    {
+     "ref": "LOV-2023-06-09-30 § 22-5",
+     "role": "duty"
+    }
+   ],
+   "kostra_functions": [
+    "202"
+   ],
+   "service_area": null,
+   "rationale": "Section 22-5 of opplæringslova says parents must tell the kommune when they give the training at home, and that the kommune shall supervise it.",
+   "open_point": null,
+   "drafted": "2026-12-22"
+  },
+  {
+   "id": "service_type:trygt-og-godt-skolemiljoe",
+   "label_nb": "Trygt og godt skolemiljø",
+   "level": "kommune og fylkeskommune",
+   "recipients_nb": "Elever i grunnskolen og i videregående skole",
+   "legal_basis": [
+    {
+     "ref": "LOV-2023-06-09-30 § 12-2",
+     "role": "right"
+    },
+    {
+     "ref": "LOV-2023-06-09-30 § 12-4",
+     "role": "duty"
+    },
+    {
+     "ref": "LOV-2023-06-09-30 § 12-5",
+     "role": "duty"
+    }
+   ],
+   "kostra_functions": [
+    "202"
+   ],
+   "service_area": null,
+   "rationale": "Section 12-2 of opplæringslova gives every pupil the right to a safe and good school environment. Sections 12-4 and 12-5 say what those who work at the school, the head and the school owner must do.",
+   "open_point": null,
+   "drafted": "2026-12-22"
+  },
+  {
+   "id": "service_type:klage-paa-karakter",
+   "label_nb": "Begrunnelse for og klage på karakter",
+   "level": "kommune og fylkeskommune",
+   "recipients_nb": "Elever som får karakter i grunnskolen eller videregående skole",
+   "legal_basis": [
+    {
+     "ref": "FOR-2024-06-03-900 § 10-3",
+     "role": "right"
+    },
+    {
+     "ref": "FOR-2024-06-03-900 § 10-4",
+     "role": "right"
+    }
+   ],
+   "kostra_functions": [
+    "202"
+   ],
+   "service_area": null,
+   "rationale": "Section 10-3 of opplæringsforskrifta gives the pupil the right to written reasons for a grade. Section 10-4 gives the right to complain on a final grade, and says what the school does before the complaint goes on.",
+   "open_point": "The complaint is decided by statsforvalteren; the school receives and prepares it.",
+   "drafted": "2026-12-22"
+  },
+  {
+   "id": "service_type:vitnemaal-og-foering-av-fravaer",
+   "label_nb": "Vitnemål fra grunnskolen og føring av fravær",
+   "level": "kommune",
+   "recipients_nb": "Elever på ungdomstrinnet",
+   "legal_basis": [
+    {
+     "ref": "FOR-2024-06-03-900 § 9-43",
+     "role": "duty"
+    },
+    {
+     "ref": "FOR-2024-06-03-900 § 9-44",
+     "role": "right"
+    }
+   ],
+   "kostra_functions": [
+    "202"
+   ],
+   "service_area": null,
+   "rationale": "Section 9-43 of opplæringsforskrifta says every pupil shall have a certificate after grunnskolen. Section 9-44 lets the pupil or the parents demand that up to ten days of absence are left out of it.",
+   "open_point": null,
+   "drafted": "2026-12-22"
+  },
+  {
+   "id": "service_type:saerskilt-tilrettelegging-av-eksamen",
+   "label_nb": "Særskilt tilrettelegging av eksamen",
+   "level": "kommune og fylkeskommune",
+   "recipients_nb": "Elever og privatister som trenger tilrettelegging for å vise kompetansen sin",
+   "legal_basis": [
+    {
+     "ref": "FOR-2024-06-03-900 § 9-34",
+     "role": "right"
+    }
+   ],
+   "kostra_functions": [
+    "202"
+   ],
+   "service_area": null,
+   "rationale": "Section 9-34 of opplæringsforskrifta gives the right, and says the application goes to the kommune or fylkeskommune, which decides on the measures.",
+   "open_point": null,
+   "drafted": "2026-12-22"
+  },
+  {
+   "id": "service_type:bytte-av-fag-paa-ungdomstrinnet",
+   "label_nb": "Bytte av fremmedspråk, fordypning eller arbeidslivsfag",
+   "level": "kommune",
+   "recipients_nb": "Elever på 8. til 10. trinn",
+   "legal_basis": [
+    {
+     "ref": "FOR-2024-06-03-900 § 1-9",
+     "role": "may"
+    }
+   ],
+   "kostra_functions": [
+    "202"
+   ],
+   "service_area": null,
+   "rationale": "Section 1-9 of opplæringsforskrifta lets the pupil change subject in the first half-year together with the school, and lets the kommune approve a later change when there are special reasons.",
+   "open_point": null,
+   "drafted": "2026-12-22"
+  },
+  {
+   "id": "service_type:redusert-foreldrebetaling-i-barnehage",
+   "label_nb": "Redusert foreldrebetaling og gratis kjernetid i barnehage",
+   "level": "kommune",
+   "recipients_nb": "Familier med lav inntekt og barn i barnehage",
+   "legal_basis": [
+    {
+     "ref": "FOR-2005-12-16-1478 § 3d",
+     "role": "right"
+    },
+    {
+     "ref": "FOR-2005-12-16-1478 § 3e",
+     "role": "procedure"
+    }
+   ],
+   "kostra_functions": [
+    "201"
+   ],
+   "service_area": null,
+   "rationale": "Section 3 d of the regulation on parents' payment lets a household apply to the kommune for a lower payment and free core hours. Section 3 e says how the kommune handles the application.",
+   "open_point": null,
+   "drafted": "2026-12-22"
+  },
+  {
+   "id": "service_type:redusert-foreldrebetaling-i-sfo",
+   "label_nb": "Redusert foreldrebetaling i skolefritidsordningen",
+   "level": "kommune",
+   "recipients_nb": "Familier med lav inntekt og barn i SFO på 1. til 4. trinn",
+   "legal_basis": [
+    {
+     "ref": "FOR-2024-06-03-900 § 2-4",
+     "role": "duty"
+    },
+    {
+     "ref": "FOR-2024-06-03-900 § 2-5",
+     "role": "procedure"
+    }
+   ],
+   "kostra_functions": [
+    "215"
+   ],
+   "service_area": null,
+   "rationale": "Section 2-4 of opplæringsforskrifta says the kommune shall lower the payment on application when it is more than six per cent of the household's income. Section 2-5 is on how the application is handled.",
+   "open_point": null,
+   "drafted": "2026-12-22"
+  },
+  {
+   "id": "service_type:dispensasjon-fra-bemanningskrav-i-barnehage",
+   "label_nb": "Dispensasjon fra krav til bemanning i barnehage",
+   "level": "kommune",
+   "recipients_nb": "Barnehageeiere",
+   "legal_basis": [
+    {
+     "ref": "LOV-2005-06-17-64 § 26",
+     "role": "may"
+    },
+    {
+     "ref": "FOR-2017-06-22-1049 § 2",
+     "role": "may"
+    },
+    {
+     "ref": "FOR-2017-06-22-1049 § 3",
+     "role": "may"
+    }
+   ],
+   "kostra_functions": [
+    "201"
+   ],
+   "service_area": null,
+   "rationale": "Section 26 of barnehageloven lets the kommune give a time-limited dispensation from the staffing rule. Sections 2 and 3 of the regulation do the same for the number of trained teachers, their education and their Norwegian.",
+   "open_point": null,
+   "drafted": "2026-12-22"
+  },
+  {
+   "id": "service_type:fysioterapi-og-ergoterapi",
+   "label_nb": "Fysioterapi og ergoterapi",
+   "level": "kommune",
+   "recipients_nb": "Alle som oppholder seg i kommunen og trenger det",
+   "legal_basis": [
+    {
+     "ref": "LOV-2011-06-24-30 § 3-2",
+     "role": "duty"
+    },
+    {
+     "ref": "LOV-1999-07-02-63 § 2-1",
+     "role": "right"
+    }
+   ],
+   "kostra_functions": [
+    "241"
+   ],
+   "service_area": null,
+   "rationale": "Section 3-2 of helse- og omsorgstjenesteloven says what the kommune shall offer, and that it shall have a physiotherapist and an occupational therapist tied to it. The right to necessary help is in pasient- og brukerrettighetsloven chapter 2.",
+   "open_point": null,
+   "drafted": "2026-12-22"
+  },
+  {
+   "id": "service_type:godkjenning-av-miljoe-i-barnehager-og-skoler",
+   "label_nb": "Godkjenning av helse og miljø i barnehager, skoler og SFO",
+   "level": "kommune",
+   "recipients_nb": "De som skal bygge, endre eller drive barnehage, skole eller skolefritidsordning",
+   "legal_basis": [
+    {
+     "ref": "FOR-2023-03-28-449 § 15",
+     "role": "duty"
+    },
+    {
+     "ref": "FOR-2023-03-28-449 § 19",
+     "role": "duty"
+    },
+    {
+     "ref": "LOV-2011-06-24-29 § 10",
+     "role": "procedure"
+    }
+   ],
+   "kostra_functions": [
+    "233"
+   ],
+   "service_area": null,
+   "rationale": "Section 15 of the regulation says the place must be approved by the kommune before it opens, on an application. Section 19 has the kommune supervise it. Section 10 of folkehelseloven is the basis for such approval.",
+   "open_point": null,
+   "drafted": "2026-12-22"
+  },
+  {
+   "id": "service_type:melding-om-frisoer-hudpleie-og-tatovering",
+   "label_nb": "Melding om og godkjenning av lokaler for frisør, hudpleie, tatovering og hulltaking",
+   "level": "kommune",
+   "recipients_nb": "De som skal drive slik virksomhet, og kundene",
+   "legal_basis": [
+    {
+     "ref": "FOR-1998-05-06-581 § 5",
+     "role": "procedure"
+    },
+    {
+     "ref": "FOR-1998-05-06-581 § 8",
+     "role": "duty"
+    }
+   ],
+   "kostra_functions": [
+    "233"
+   ],
+   "service_area": null,
+   "rationale": "Section 5 of the regulation says premises for hairdressing and skin care are reported to the kommune, and premises for tattooing and piercing are approved by it, before they are used. Section 8 has the kommune supervise them.",
+   "open_point": null,
+   "drafted": "2026-12-22"
+  },
+  {
+   "id": "service_type:melding-om-badeanlegg",
+   "label_nb": "Melding om og tilsyn med badeanlegg, bassengbad og badstuer",
+   "level": "kommune",
+   "recipients_nb": "Eiere av badeanlegg som er åpne for flere, og de som bader",
+   "legal_basis": [
+    {
+     "ref": "FOR-1996-06-13-592 § 6",
+     "role": "procedure"
+    },
+    {
+     "ref": "FOR-1996-06-13-592 § 19",
+     "role": "duty"
+    }
+   ],
+   "kostra_functions": [
+    "233"
+   ],
+   "service_area": null,
+   "rationale": "Section 6 of the regulation says the owner reports to the kommune before the place is used and when it changes. Section 19 has the kommune supervise it.",
+   "open_point": null,
+   "drafted": "2026-12-22"
+  },
+  {
+   "id": "service_type:tilsyn-med-solarier",
+   "label_nb": "Tilsyn med solarier",
+   "level": "kommune",
+   "recipients_nb": "Virksomheter som tilbyr solarium, og kundene",
+   "legal_basis": [
+    {
+     "ref": "FOR-2016-12-16-1659 § 60",
+     "role": "responsibility"
+    },
+    {
+     "ref": "LOV-2000-05-12-36 § 18",
+     "role": "may"
+    }
+   ],
+   "kostra_functions": [
+    "233"
+   ],
+   "service_area": null,
+   "rationale": "Section 60 of strålevernforskriften passes the supervision of solariums on to the kommuner. Section 18 of strålevernloven allows that.",
+   "open_point": null,
+   "drafted": "2026-12-22"
+  },
+  {
+   "id": "service_type:melding-om-kjoeletaarn",
+   "label_nb": "Melding om kjøletårn og luftskrubbere",
+   "level": "kommune",
+   "recipients_nb": "Virksomheter med kjøletårn eller luftskrubber, og de som oppholder seg i nærheten",
+   "legal_basis": [
+    {
+     "ref": "FOR-2003-04-25-486 § 11c",
+     "role": "procedure"
+    },
+    {
+     "ref": "FOR-2003-04-25-486 § 4",
+     "role": "duty"
+    }
+   ],
+   "kostra_functions": [
+    "233"
+   ],
+   "service_area": null,
+   "rationale": "Section 11 c of the regulation on environmental health says these are reported to the kommune, because they can spread legionella. Section 4 has the kommune supervise the regulation.",
+   "open_point": null,
+   "drafted": "2026-12-22"
+  },
+  {
+   "id": "service_type:miljoerettet-helsevern",
+   "label_nb": "Miljørettet helsevern",
+   "level": "kommune",
+   "recipients_nb": "Alle som er plaget av forhold i miljøet som kan skade helsen",
+   "legal_basis": [
+    {
+     "ref": "LOV-2011-06-24-29 § 7a",
+     "role": "duty"
+    },
+    {
+     "ref": "LOV-2011-06-24-29 § 14",
+     "role": "may"
+    },
+    {
+     "ref": "FOR-2003-04-25-486 § 4",
+     "role": "duty"
+    }
+   ],
+   "kostra_functions": [
+    "233"
+   ],
+   "service_area": null,
+   "rationale": "Section 7 a of folkehelseloven says the kommune shall supervise businesses and properties and make the decisions needed. Section 14 lets it order a matter put right. Section 4 of the regulation says the same for the regulation.",
+   "open_point": null,
+   "drafted": "2026-12-22"
+  },
+  {
+   "id": "service_type:melding-om-helsepersonell-i-privat-virksomhet",
+   "label_nb": "Melding om helsepersonell i privat virksomhet",
+   "level": "kommune",
+   "recipients_nb": "Helsepersonell med autorisasjon eller lisens i privat virksomhet",
+   "legal_basis": [
+    {
+     "ref": "LOV-1999-07-02-64 § 18",
+     "role": "procedure"
+    }
+   ],
+   "kostra_functions": [],
+   "service_area": null,
+   "rationale": "Section 18 of helsepersonelloven says health personnel in private practice shall tell the kommune or the regional health authority when they open, take over, join or close.",
+   "open_point": "The section puts the duty on the health personnel. It says only that the kommune receives the notice.",
+   "drafted": "2026-12-22"
+  },
+  {
+   "id": "service_type:valg-av-og-fritak-for-meddommere",
+   "label_nb": "Valg av meddommere og fritak fra vervet",
+   "level": "kommune",
+   "recipients_nb": "De som er valgt eller foreslått som meddommer",
+   "legal_basis": [
+    {
+     "ref": "LOV-1915-08-13-5 § 66",
+     "role": "duty"
+    },
+    {
+     "ref": "LOV-1915-08-13-5 § 74",
+     "role": "right"
+    },
+    {
+     "ref": "LOV-1915-08-13-5 § 68",
+     "role": "procedure"
+    }
+   ],
+   "kostra_functions": [],
+   "service_area": null,
+   "rationale": "Section 66 of domstolloven has the kommunestyre choose the lay judges every fourth year. Section 74 lets a person demand exemption and says the kommune decides. Section 68 is on how the choice is prepared.",
+   "open_point": null,
+   "drafted": "2026-12-22"
+  },
+  {
+   "id": "service_type:forhaandskonferanse-i-byggesak",
+   "label_nb": "Forhåndskonferanse før byggesøknad",
+   "level": "kommune",
+   "recipients_nb": "De som skal bygge eller endre noe som må søkes om",
+   "legal_basis": [
+    {
+     "ref": "LOV-2008-06-27-71 § 21-1",
+     "role": "right"
+    }
+   ],
+   "kostra_functions": [
+    "302"
+   ],
+   "service_area": null,
+   "rationale": "Section 21-1 of plan- og bygningsloven says a meeting ahead of the application can be demanded by the one who will build, to make the terms of the project clear.",
+   "open_point": null,
+   "drafted": "2026-12-22"
+  },
+  {
+   "id": "service_type:partsinnsyn",
+   "label_nb": "Innsyn i egen sak (partsinnsyn)",
+   "level": "kommune og fylkeskommune",
+   "recipients_nb": "Den som er part i en sak hos kommunen eller fylkeskommunen",
+   "legal_basis": [
+    {
+     "ref": "LOV-1967-02-10 § 18",
+     "role": "right"
+    },
+    {
+     "ref": "LOV-1967-02-10 § 20",
+     "role": "procedure"
+    }
+   ],
+   "kostra_functions": [],
+   "service_area": null,
+   "rationale": "Section 18 of forvaltningsloven gives a party the right to see the documents of the case. Section 20 says how they are made available.",
+   "open_point": "The law covers all public bodies, not only kommuner. A new forvaltningslov (LOV-2025-06-20-81) is passed and not in force.",
+   "drafted": "2026-12-22"
+  },
+  {
+   "id": "service_type:innsyn-i-egne-personopplysninger",
+   "label_nb": "Innsyn i egne personopplysninger",
+   "level": "kommune og fylkeskommune",
+   "recipients_nb": "Alle som kommunen eller fylkeskommunen har personopplysninger om",
+   "legal_basis": [
+    {
+     "ref": "LOV-2018-06-15-38 § gdpr-a15",
+     "role": "right"
+    }
+   ],
+   "kostra_functions": [],
+   "service_area": null,
+   "rationale": "Article 15 of the General Data Protection Regulation, which personopplysningsloven makes Norwegian law, gives a person the right to see what is held about them. Lovdata's file of the law has the article as a section of its own.",
+   "open_point": "The rule covers everyone who handles personal data, not only kommuner.",
+   "drafted": "2026-12-22"
+  },
+  {
+   "id": "service_type:klage-paa-vedtak",
+   "label_nb": "Klage på vedtak",
+   "level": "kommune og fylkeskommune",
+   "recipients_nb": "Den som er part i en sak, eller har rettslig interesse i den",
+   "legal_basis": [
+    {
+     "ref": "LOV-1967-02-10 § 28",
+     "role": "right"
+    },
+    {
+     "ref": "LOV-1967-02-10 § 33",
+     "role": "procedure"
+    }
+   ],
+   "kostra_functions": [],
+   "service_area": null,
+   "rationale": "Section 28 of forvaltningsloven gives the right to complain on a decision and says who decides complaints on a kommune's decisions. Section 33 says what the body that made the decision does with the complaint first.",
+   "open_point": "The law covers all public bodies, and many laws have rules of their own on who decides. A new forvaltningslov (LOV-2025-06-20-81) is passed and not in force.",
+   "drafted": "2026-12-22"
   }
  ],
  "coverage_note": "A law that is gone through is not covered in full. The editor picked the services the queue and the law's own lists make plain, and has not checked that every service of each law has an entry. Known to be missing from helse- og omsorgstjenesteloven section 3-2: svangerskaps- og barselomsorgstjenester, medisinsk nødmeldetjeneste, and utredning, diagnostisering og behandling other than the fastlege."

@@ -157,7 +157,9 @@ Routes: `/v1/service-types`, `/v1/service-types/{id}`, `/v1/sections/{id}/servic
 - **Contact points are not read**, so no e-mail address or name from the catalogue is in the build.
 - **Licence.** The catalogue's dataset page states CC0; the contract does not mark it verified, so `licence_verified: false`. The owner decided on 20 December 2026 that the source is used and named.
 
-What it is not: a full list of what kommuner must provide (seventeen laws were gone through, and not each in full); reviewed; a legal basis for the state's services; services in Finland or elsewhere, which the connector can also read.
+**Services kommuner have registered (issue #191).** Felles datakatalog states the organisation form of each body. On 22 December 2026 it held 134 services registered by 4 kommuner; two of them (Nordre Follo, and Brønnøy for Digitale Helgeland) have 131. The project has read each one and tied 85 to one or more of its service types, and by them to sections. The other 49 have a reason: 14 are for the kommune's own people or partners, 11 are tests, mailboxes or signing steps, and for 24 no section was found. 36 service types were added for registered services the list did not have, which makes 95, of them 89 for kommuner. The ties and the new types are drafts, `unreviewed`. It says nothing about how many kommuner offer a service.
+
+What it is not: a full list of what kommuner must provide (only some laws were gone through, and not each in full); reviewed; a legal basis for the state's services; services in Finland or elsewhere, which the connector can also read.
 
 ## Users and cost of a service area (issue #18, a draft)
 
