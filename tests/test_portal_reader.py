@@ -356,7 +356,7 @@ def test_a_view_can_be_taken_along_as_a_note_and_as_a_brief_for_the_readers_own_
     import re
 
     page = portal_page(ROOT / "site" / "portal")
-    assert 'if (name && name !== "search" && name !== "assistant" && name !== "bidra" && name !== "om-dataene") takeAway(name);' in page and 'name === "assistant" ? assistantView()' in page
+    assert 'if (name && name !== "search" && name !== "assistant" && name !== "bidra" && name !== "om-dataene" && name !== "lover") takeAway(name);' in page and 'name === "assistant" ? assistantView()' in page
     assert '"Kopier som notat"' in page and '"Til KI-assistenten din"' in page and '"Kopier utdrag og oppgave"' in page
     assert 'node.matches(".tag") ? " [" + inner.trim() + "] "' in page                    # "Ikke validert" goes along, in brackets
     assert 'const LEFT_OUT = "button, input, select, textarea, svg, label, script, .takeaway, .trail, .not-in-note, [hidden]"' in page
@@ -390,7 +390,8 @@ def test_the_role_is_a_lens_over_the_same_pages_and_hides_nothing():
     assert '<label class="lens" for="vis-som">Vis som <select id="vis-som"></select></label>' in page
     for name in ("Kommuneleder", "Utreder", "Høringsinstans", "Stortingsrådgiver", "Næringsrådgiver", "Kommunejurist", "Skjemaeier"):
         assert f'name: "{name}"' in page
-    assert "rest = NOW.filter(c => !mine.includes(c))" in page and "rest.map(taskCard)" in page and "mine.map(taskCard)" in page   # the two lists are all of NOW
+    # The role's tasks and the rest are all of NOW: the rest is every task the role's list does not hold, and both are shown (issue #299).
+    assert "rest = [...NOW.filter(c => !mine.includes(c)), REPORT]" in page and "taskGroups(rest, FIRST_THING[role])" in page and "mine.map(taskItem)" in page
     assert "Rollen setter oppgavene dine først. Alt annet står under, og ingenting er skjult. Valget ligger i din egen nettleser." in page
     assert 'localStorage.getItem("lovgraf." + key)' in page and "catch (error) { return kept[key] || null; }" in page     # a browser that keeps nothing holds the choice for the visit
     assert "tjenestene prosjektet har lest ut av lovene (utkast, ikke validert)" in page and "tjenestene loven krever" not in page   # QA on PR 168
@@ -481,3 +482,16 @@ def test_a_sections_history_says_it_is_complete_from_no_year_and_why():
     assert "Listen er ikke fullstendig fra noe bestemt år. Lover kunngjort fra " in page and "const MARKED_FROM = 2024;" in page
     assert '"Hva hver endring gikk ut på, står ikke i dataene. ", notComplete' in page                          # under a list of acts
     assert '"Paragrafen har ingen note om endringer i datagrunnlaget. Det betyr ikke at den aldri er endret. ", notComplete' in page  # and with none
+
+
+def test_a_folder_without_the_outside_counts_still_gives_the_duty_candidates(both, tmp_path):
+    """The page and the data can come from two days: a build made before the field was added has none (QA on PR 361)."""
+    folder = tmp_path / "dist"
+    shutil.copytree(both[0], folder)
+    build = json.loads((folder / "data" / "build.json").read_text("utf-8"))
+    del build["duty_outside_counts"]
+    (folder / "data" / "build.json").write_text(json.dumps(build), "utf-8")
+    (law, regulation), _ = run_reader(folder, [("/duties", {}), ("/duties", {"kind": "forskrift"})])
+    for answer in (law, regulation):
+        assert answer["ok"], answer
+        assert answer["body"]["data"] and answer["body"]["page"]["outside_counts"] == []
