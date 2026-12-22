@@ -20,7 +20,7 @@ A persona's page does five things:
 4. **It shows where every fact comes from,** with a link to the section, document or figure.
 5. **It keeps three things apart, in words, where they stand:** what is a fact from a source, what is AI's analysis, and what is AI's proposal.
 
-People validate and decide. Rule 4 in section 4 says how AI text is marked, traced and kept from deciding anything. Rule 1 still holds: AI interprets real data and never fills a gap with a guess, so where the data is missing, the summary says so. Rule 9 still holds: the text is written before the build and given to it as an input file (`--model-drafts`, see `docs/contract/CONTRACT.md`); the portal calls no model while someone reads. That file is a source for the build, not generated data in the sense of rule 7; what the build makes from it is not committed.
+People validate and decide. Rule 4 in section 4 says how AI text is marked, traced and kept from deciding anything. Rule 1 still holds: AI interprets real data and never fills a gap with a guess, so where the data is missing, the summary says so. Rule 9 still holds: the text is written before the build and given to it as an input file (for example `--model-drafts`, see `docs/contract/CONTRACT.md`), and the checks in rule 4 hold for every such file; the portal calls no model while someone reads. Such a file is a source for the build, not generated data in the sense of rule 7; what the build makes from it is not committed.
 
 What it asks of each role:
 
