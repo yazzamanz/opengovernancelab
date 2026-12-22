@@ -1,0 +1,32 @@
+{
+ "about": "Which cell of SSB's KOSTRA tables bears on which section of a law (issue #233). Each tie is a draft by an AI session, read from SSB's own labels and the section's words; no person has checked one. table_title is SSB's title of the table without the years. No figure is stored here. The step ogl_publish.steps.kostraindicators reads this file, and ssb_pxweb.indicators fetches the cells.",
+ "drafted": "2026-12-22",
+ "proposed_by": "builder session (AI)",
+ "review_status": "unreviewed",
+ "tie_basis": {
+  "label_names_the_section": "SSB's own label on the cell names the section",
+  "project_reading": "the project set the cell beside the section because both are about the same task"
+ },
+ "ties": [
+  {
+   "id": "kostra_indicator:byggetilsyn-omsokte-tiltak",
+   "document_id": "law:2008-06-27-71",
+   "section_number": "25-1",
+   "table": "13124",
+   "table_title": "Utøvelse av tilsyn i byggesaker",
+   "contents": "KOStilsynbyggsak0027",
+   "dimensions": {"KOKftilsyn0000": "aialt"},
+   "tie_basis": "label_names_the_section"
+  },
+  {
+   "id": "kostra_indicator:byggesaker-med-tilsyn",
+   "document_id": "law:2008-06-27-71",
+   "section_number": "25-1",
+   "table": "13124",
+   "table_title": "Utøvelse av tilsyn i byggesaker",
+   "contents": "KOStilsynbyggsak0028",
+   "dimensions": {"KOKftilsyn0000": "aialt"},
+   "tie_basis": "project_reading"
+  }
+ ]
+}
