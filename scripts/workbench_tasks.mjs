@@ -45,6 +45,7 @@ export function judge(plain) {
 
 // ---- the walks -------------------------------------------------------------------------------------------------------------------
 const BENCH = ".wb-preview";
+const PICKED_ONE = /Valgt er 1 av \d+ paragrafer.*|Den ene paragrafen .+, er valgt\./, PICKED_NONE = /Det betyr ikke at (ingen av dem gjelder|den ikke gjelder)\./;   // the text's own words for a law with many duties, and for one
 const clip = page => page.evaluate(async () => { const items = await navigator.clipboard.read(), of = async type => items[0].types.includes(type) ? (await items[0].getType(type)).text() : ""; return { plain: await of("text/plain"), rich: await of("text/html") }; });
 // The cases are walked side by side and the browser has one clipboard: from the copying to the reading of it, one case has it alone.
 let held = Promise.resolve();
@@ -73,7 +74,7 @@ async function lostAndBack(page) {   // the duties do not get through once: the 
   const fault = r => r.fulfill({ status: 502, body: "" }), which = /\/data\/duties\.json|\/duties(\?|$)/; await page.route(which, fault); await page.reload(); await ready(page);
   const lost = await page.locator(".wb .notfetched").count(), text = await page.locator(BENCH).innerText(); await page.unroute(which, fault);
   if (lost) await page.locator(".wb .notfetched button").click(); await page.locator(".wb-duty").first().waitFor({ timeout: 10000 }).catch(() => {});
-  return { said: lost === 1, text: /Vi fikk ikke hentet tallene og lovkravene/.test(text) && !/ikke i dette bygget/.test(text), back: await page.locator(".wb-duty input:checked").count() === 1 && /Valgt er 1 av /.test(await page.locator(BENCH).innerText()) };
+  return { said: lost === 1, text: /Vi fikk ikke hentet tallene og lovkravene/.test(text) && !/Vi har ikke lest etter/.test(text), back: await page.locator(".wb-duty input:checked").count() === 1 && PICKED_ONE.test(await page.locator(BENCH).innerText()) };
 }
 export const WALKS = {
   async "WB-K1"({ go, page, kommune }) {
@@ -91,7 +92,7 @@ export const WALKS = {
     const before = await page.locator(BENCH).innerText(), all = await page.locator(".wb-duty").count(); const word = (await page.locator(".wb-duty").last().locator(".soft").first().innerText()).match(/[a-zæøå]+/gi).sort((a, b) => b.length - a.length)[0]; await page.getByLabel("Finn en mulig plikt").fill(word); const hits = await page.locator(".wb-duty").count();
     const row = page.locator(".wb-duty").first(), name = flat(await row.locator("label").innerText()); await row.locator("input").check(); const text = await copied(page), j = judge(text.plain), duty = j.said.filter(x => x.label === "Mulig plikt, ikke validert");
     return [given("possible duties are listed and a word finds one", all > 0 && hits > 0, `${all} shown at first, ${hits} for «${word}»`), given("the one ticked stands in the text with its section, its sentence and «ikke validert»", duty.length === 1 && flat(duty[0].l).includes(name) && /«.+»/.test(duty[0].l), cut(duty[0] && duty[0].l)),
-      given("W-09 the text says how many were left out and that the list is not complete, also with none ticked", /Valgt er 1 av \d+ /.test(text.plain) && /Listen er ikke komplett/.test(text.plain) && /Det betyr ikke at ingen av dem gjelder/.test(before) && /Listen er ikke komplett/.test(before), cut((/Valgt er .*/.exec(text.plain) || [])[0])),
+      given("W-09 the text says how many were left out and that the list is not complete, also with none ticked", PICKED_ONE.test(text.plain) && /Listen er ikke komplett/.test(text.plain) && PICKED_NONE.test(before) && /Listen er ikke komplett/.test(before), cut((PICKED_ONE.exec(text.plain) || [])[0])),
       given("W-12 the text says that it does not show whether the law is followed", text.plain.includes("Teksten viser ikke om kommunen følger loven."), "said"), ...text.checks, ...j.checks];
   },
   async "WB-K3"({ go, page, kommune }) {

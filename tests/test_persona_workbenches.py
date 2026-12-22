@@ -164,3 +164,18 @@ def test_a_page_with_a_fault_fails_the_case_that_is_there_to_find_it(runs: dict,
     code, said, out = runs[name]
     failed = [c["name"] for r in out["results"] for c in r["checks"] if c["verdict"] == "FAIL"]
     assert code == 1 and any(f.startswith(FAULTS[name][3]) for f in failed), said
+
+
+@needs_node
+@pytest.mark.parametrize(("picked", "found", "says"), [
+    (0, 0, "Et program har ikke funnet mulige plikter i Prøveloven. Det betyr ikke at det ikke finnes noen."),
+    (0, 1, "Den ene mulige plikten et program har funnet i Prøveloven, er ikke valgt. Det betyr ikke at den ikke gjelder."),
+    (1, 1, "Den ene paragrafen et program har funnet i Prøveloven, er valgt."),
+    (0, 3, "Ingen av de 3 mulige pliktene et program har funnet i Prøveloven, er valgt. Det betyr ikke at ingen av dem gjelder."),
+    (1, 3, "Valgt er 1 av 3 paragrafer et program har funnet i Prøveloven."),
+])
+def test_the_text_counts_the_possible_duties_in_plain_words_also_when_there_is_one_or_none(picked: int, found: int, says: str):
+    """QA's second review of PR #475: "Ingen av de 1 mulige pliktene"."""
+    source = re.search(r"  function pickedOf\(.+?\n  }\n", (ROOT / "site/portal/src/workbench.js").read_text("utf-8"), re.S).group(0)
+    done = subprocess.run([NODE, "-e", f"const number = String; {source} process.stdout.write(pickedOf({picked}, {found}, 'Prøveloven'))"], capture_output=True, text=True, check=True)
+    assert done.stdout == says

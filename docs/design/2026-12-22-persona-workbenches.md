@@ -281,7 +281,7 @@ Sentences for what is missing:
 |---|---|
 | Deadline; area not chosen | `Frist: ikke fylt ut.` and `Tjenesteområde er ikke valgt, så kostnad og innbyggere er ikke med.` |
 | No figure | `SSB har ikke et samlet tall for {område} i {kommune}.` |
-| No duty ticked | `Ingen av de {m} mulige pliktene er valgt. Det betyr ikke at ingen av dem gjelder.` followed by the reservation |
+| No duty ticked | `Ingen av de {m} mulige pliktene er valgt. Det betyr ikke at ingen av dem gjelder.` followed by the reservation. Where there is one: `Den ene mulige plikten …, er ikke valgt. Det betyr ikke at den ikke gjelder.` |
 | For or against on "Fortsette som i dag" and the own one | `Vår tekst, for: ikke fylt ut.` |
 | No AI text | `Det er ikke skrevet alternativer fra KI for denne saken.` The line on AI at the top, and all AI labels, are left out |
 | Recommendation | `Innstillingen er ikke fylt ut. Den som legger fram saken, må skrive den.` |

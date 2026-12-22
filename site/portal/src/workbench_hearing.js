@@ -4,7 +4,7 @@
 const ANSWERS = [["alone", "Ja, vi svarer alene"], ["with", "Ja, sammen med andre"], ["no", "Nei, vi svarer ikke"]];
 const VIEWS = [["for", "Vi støtter forslaget."], ["changes", "Vi støtter forslaget med endringer."], ["against", "Vi støtter ikke forslaget."], ["open", "Vi tar ikke stilling, men har merknader."]];
 const hearingAnswer = (() => {
-  const NOT_DATED = "Hentet da nettsiden ble bygget. Vi vet ikke hvilken dag";
+  const NOT_DATED = "Hentet da nettsiden ble bygget. Vi vet ikke hvilken dag den ble hentet";
   const FACT = "Fakta", OWN = "Vår tekst";
   // The consultation in the same few fields, whether it is a committee's or a ministry's. `now` is the reader's own clock.
   function matterOf(h, now) {
@@ -37,7 +37,7 @@ const hearingAnswer = (() => {
     else { p("Tallene gjelder " + m.kommune + ".", "kostnad"); if (m.figures.cost) say(m.figures.cost, "kostnad"); else p(m.figures.none, "kostnad"); for (const g of m.figures.people) say(g, "kostnad"); if (m.figures.change) say(m.figures.change, "kostnad"); }
     p("Hva forslaget vil koste, har vi ikke tall for.", "kostnad");
     head("PLIKTER I LOVENE I DAG", "plikter");
-    duties(s, workbench.lawNames(m), s.area || m.laws.length ? "Mulige plikter i lovene er ikke i dette bygget." : "Tjenesteområde er ikke valgt, så mulige plikter i loven er ikke med.");
+    duties(s, workbench.lawNames(m), s.area || m.laws.length ? "Vi har ikke lest etter mulige plikter i lovene." : "Tjenesteområde er ikke valgt, så mulige plikter i loven er ikke med.");
     head("USIKKERHET");
     if (m.figures) p("Framskrivingen av innbyggere er usikker, mest for små kommuner.");
     p("Selve høringsnotatet er ikke lest av Lovgraf Norge. Kontroller mot det før svaret sendes.");
