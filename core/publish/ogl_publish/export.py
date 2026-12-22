@@ -198,7 +198,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
     for document in documents:
         key = document["id"]
         chapters = _rows(db, 'SELECT id, parent_chapter_id, number, title FROM "chapter" WHERE document_id = ? ORDER BY id', (key,))
-        sections = _rows(db, 'SELECT id, ordinal, chapter_id, number, number_first, number_last, title, status, source_anchor, text, referred_by '
+        sections = _rows(db, 'SELECT id, ordinal, chapter_id, number, number_first, number_last, title, status, source_anchor, lovdata_url, lovdata_url_built_by, text, referred_by '
                              'FROM "section" WHERE document_id = ? ORDER BY ordinal', (key,))  # the order of the source
         incoming = _rows(db, 'SELECT r.id, r.type, r.from_document_id, r.from_section_id, s.number AS from_section_number, r.to_id, r.evidence, r.own_section_number, r.place '
                              'FROM "reference" AS r LEFT JOIN "section" AS s ON s.id = r.from_section_id WHERE r.to_document_id = ? ORDER BY r.id', (key,))
