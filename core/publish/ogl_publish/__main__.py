@@ -17,13 +17,13 @@ STORTINGET = "Kilde: Stortinget, data.stortinget.no (NLOD)."
 SSB = "Kilde: Statistisk sentralbyrå, KOSTRA (tabell 12367, 12364, 14522, 11980, 12275, 12003) og befolkning."
 SSB_INDICATORS = "Kilde: Statistisk sentralbyrå, KOSTRA (tabell 13124)."
 FDK = "Kilde: Digitaliseringsdirektoratet, Felles datakatalog (data.norge.no)."
-DRAFTS = "Utkast skrevet av en språkmodell, med sitater fra Lovdatas data."
+DRAFTS = "Utkast skrevet av en språkmodell, fra Lovdatas data, tallene i bygget og navngitte offentlige kilder."
 LOVDATA = "Inneholder data under Norsk lisens for offentlige data (NLOD 2.0) tilgjengeliggjort av Stiftelsen Lovdata."
 
 
 def _build(args: argparse.Namespace) -> int:
     # The steps read the sources and need the parser; loading and serving a build do not, so they are imported here.
-    from .steps import changedsections, changes, duties, euacts, forms, inforcedecrees, kor, kostrafunctions, kostraindicators, lawcases, lawgraph, markings, modeltext, origin, reporting, rundskrivcomments, screening, servicecosts, services, supervision
+    from .steps import changedsections, changes, decisionsheet, duties, euacts, forms, inforcedecrees, kor, kostrafunctions, kostraindicators, lawcases, lawgraph, markings, modeltext, origin, reporting, rundskrivcomments, screening, servicecosts, services, supervision
 
     steps = [lawgraph.run, euacts.run, changes.run]
     if args.forms or args.form_links:
@@ -142,6 +142,7 @@ def _build(args: argparse.Namespace) -> int:
         inputs.append(Input(name=modeltext.INPUT, path=str(args.model_drafts), source="this project's drafts by a language model", licence="Apache-2.0",
                             licence_verified=False, attribution=DRAFTS))
         steps.append(modeltext.run)
+        steps.append(decisionsheet.run)  # after the steps with figures: a sheet takes its figures from their tables
     steps.append(changedsections.run)  # after forms, services and duties: it counts what rests on a changed section
     steps.append(screening.run)  # last: it counts what the steps before it made
     steps.append(modeltext.guard)  # reads the tables of every step: no model text goes past the gate
@@ -247,7 +248,7 @@ def main(argv: list[str] | None = None) -> int:
     build.add_argument("--nav-statements", type=Path, help="nav_statements.jsonl from python -m nav_no statements")
     build.add_argument("--bufdir-documents", type=Path, help="bufdir_documents.jsonl from python -m bufdir documents")
     build.add_argument("--bufdir-statements", type=Path, help="bufdir_statements.jsonl from the same run of python -m bufdir documents")
-    build.add_argument("--model-drafts", type=Path, help="a file of texts a language model wrote, one JSON object per line; each is checked by ogl_publish.modeltext")
+    build.add_argument("--model-drafts", type=Path, help="a file of texts a language model wrote, one JSON object per line; each is checked by ogl_publish.modeltext, and a decision sheet by ogl_publish.decisionsheet")
     build.add_argument("--retrieved-at", help="when the packs were fetched")
     build.add_argument("--out", type=Path, required=True, help="the folder that holds builds")
     build.add_argument("--publish", action="store_true", help="point current.json at the build when it passes")

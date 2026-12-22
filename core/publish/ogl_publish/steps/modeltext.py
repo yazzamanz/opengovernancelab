@@ -3,9 +3,10 @@
 The input is a file of drafts, one JSON object per line. No model is called: the drafts were written earlier. A draft
 that passes is one row of ``model_text``. A draft that fails one check is left out whole, and the build's notes give
 its id and the reasons, never its words. A draft that is not marked as rule 4 in AGENTS.md asks stops the build.
+The lines of a kind in ``OWN_GATE`` are left to the step that has a gate for them.
 
 ``guard`` runs last in every build, with or without drafts: a table that carries ``generated_by`` is text or a value a
-model made, and only ``model_text`` may, so a later step cannot take model text past the gate.
+model made, and only ``model_text`` and the tables in ``OWN_GATE`` may, so a later step cannot take model text past a gate.
 """
 
 from __future__ import annotations
@@ -21,6 +22,7 @@ from ..modeltext import OUTCOMES, REVIEW_STATUS, Sources, check_draft, mark, mar
 from ..tables import Column, Table
 
 INPUT = "model_drafts"
+OWN_GATE = {"decision_sheet": "ogl_publish.decisionsheet"}  # a kind of draft with a table of the same name -> the gate in front of it
 
 MODEL_TEXT = Table(
     name="model_text", sources=(INPUT, "law_graph"),
@@ -42,8 +44,15 @@ MODEL_TEXT = Table(
 TABLES = (MODEL_TEXT,)
 
 
+def drafts_of(build: Build, own: str | None = None) -> list[Any]:
+    """The lines of the file of drafts: those of the kind ``own``, or without it every line no other step takes. No line is in neither."""
+    lines = [json.loads(line) for line in Path(build.input(INPUT).path).read_text("utf-8").splitlines() if line.strip()]
+    kinds = [d.get("kind") if isinstance(d, dict) and isinstance(d.get("kind"), str) else None for d in lines]
+    return [d for d, kind in zip(lines, kinds, strict=True) if (kind == own if own else kind not in OWN_GATE)]
+
+
 def run(build: Build, options: Mapping[str, Any]) -> None:
-    drafts = [json.loads(line) for line in Path(build.input(INPUT).path).read_text("utf-8").splitlines() if line.strip()]
+    drafts = drafts_of(build)
     sources = Sources.of(build.rows("document"), build.rows("section"))
     rows, refused, badly_marked = [], [], []
     for number, draft in enumerate(drafts, start=1):
@@ -80,5 +89,5 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
 
 
 def guard(build: Build, options: Mapping[str, Any]) -> None:
-    build.check_none("model text: no table but model_text carries generated_by, so none goes past the gate",
-                     sorted(name for name, table in build.tables.items() if name != MODEL_TEXT.name and any(c.name == "generated_by" for c in table.columns)))
+    build.check_none(f"model text: no table but {' and '.join((MODEL_TEXT.name, *OWN_GATE))} carries generated_by, so none goes past a gate",
+                     sorted(name for name, table in build.tables.items() if name not in (MODEL_TEXT.name, *OWN_GATE) and any(c.name == "generated_by" for c in table.columns)))

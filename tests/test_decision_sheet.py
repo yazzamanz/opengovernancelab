@@ -1,0 +1,231 @@
+"""Decision sheets a model wrote (issue #464): the format, the gate, the route and the export file. The law and the figures are hand-made."""
+
+from __future__ import annotations
+
+import copy
+import json
+from pathlib import Path
+
+import pytest
+
+from ogl_publish import decisionsheet
+from ogl_publish.api import NORWEGIAN, Api
+from ogl_publish.build import Build, Input
+from ogl_publish.decisionsheet import POINTS, fingerprint, form_faults, loose_digits, written
+from ogl_publish.export import export
+from ogl_publish.steps import decisionsheet as step
+from ogl_publish.steps import modeltext, servicecosts
+from ogl_publish.store import load
+
+from test_model_text_gate import draft, law_build
+from test_portal_reader import NODE, run_reader
+from test_publish import get, make_build
+
+LINE = {"id": "cost:care", "users_table": "11642", "users_year": "2025", "year": "2025", "residents_year": "2026"}
+NET = {"table": "service_area_cost_kommune", "key": {"cost_id": "cost:care", "region_code": "4032"}, "column": "net"}
+
+
+def say(text: str, *facts: str, kind: str = "analyse") -> dict:
+    return {"kind": kind, "text": text, "facts": list(facts or ("duty",))}
+
+
+def option(title: str, field: str | None, **more) -> dict:
+    points = {p: say("Dette er vurdert.") for p in POINTS} | {"staff": None}
+    return {"title": title, "field": field, "what": say("Slik blir det.", kind="forslag" if field else "analyse"), "points": points,
+            "weakest_point": {"point": "staff", "why": None}, "against": say("Noen taper på det."), **more}
+
+
+def sheet(**more) -> dict:
+    return {
+        "id": "care-4032", "kind": "decision_sheet", "region_code": "4032", "service_area_id": None, "written_on": "2026-12-22",
+        "generated_by": {"model": "testmodell", "version": "1"}, "review_status": "unreviewed",
+        "question": "Hvordan skal kommunen prøve leker?", "headline": say("Prøvingen koster {net} i dag.", "net"),
+        "who_decides": say("Kommunen avgjør.", kind="fakta"), "decide_by": {"date": None, "statement": say("Før neste budsjett.", "plan", kind="fakta")},
+        "why_now": [say("Etter prøveloven § 1 skal kommunen sikre prøving.", kind="fakta"), say("Planen sier «vi går tom for folk».", "plan", kind="fakta")],
+        "as_today": option("Som i dag", None), "options": [option("Del med naboen", "Samarbeid"), option("Lær opp egne", "Arbeid")],
+        "unknowns": [{"unknown": "Hvor mange leker som kommer.", "would_change": "Om det haster."}],
+        "facts": {
+            "duty": {"from": "section", "statement": "Kommunen skal sikre prøving.",
+                     "citations": [{"citation": "prøveloven § 1", "quote": "Kommunen skal sikre prøving av leker.", "role": "must"}]},
+            "net": {"from": "build", "statement": "Netto driftsutgifter: {value}.", **NET},
+            "plan": {"from": "source", "statement": "Kommunen skriver at den mangler folk.", "publisher": "Testkommunen", "title": "Plan", "url": "https://example.org/plan", "read_on": "2026-12-22"},
+        },
+        "figures_sha256": fingerprint({"net": 12345}), **more}
+
+
+def build_with(tmp_path: Path, *sheets: dict, net: int = 12345) -> Build:
+    build = law_build(tmp_path)
+    lines = tmp_path / "drafts.jsonl"
+    lines.write_text("".join(json.dumps(s, ensure_ascii=False) + "\n" for s in sheets), "utf-8")
+    build.inputs.append(Input(name=modeltext.INPUT, path=str(lines), source="drafts", licence=None, licence_verified=False, attribution=""))
+    build.inputs.append(Input(name=servicecosts.COSTS, path=str(lines), source="ssb-kostra", licence=None, licence_verified=False, attribution=""))
+    build.input_sha256 |= {modeltext.INPUT: "0" * 64, servicecosts.COSTS: "0" * 64}
+    row = {c.name: None for c in servicecosts.SERVICE_AREA_COST_KOMMUNE.columns} | NET["key"] | {"service_area_id": "a", "region_name": "Test", "gross": 20000, "net": net}
+    build.tables |= {t.name: t for t in (servicecosts.SERVICE_AREA_COST, servicecosts.SERVICE_AREA_COST_KOMMUNE)}
+    build._rows |= {"service_area_cost": [LINE], "service_area_cost_kommune": [row]}
+    modeltext.run(build, {})
+    step.run(build, {})
+    modeltext.guard(build, {})
+    return build
+
+
+def failed(build: Build) -> list[str]:
+    return [c["check"] for c in build.checks if not c["passed"]]
+
+
+def changed(change) -> dict:
+    made = copy.deepcopy(sheet())
+    change(made)
+    return made
+
+
+# --- a sheet that holds -----------------------------------------------------------------------------------------------
+
+def test_a_sheet_is_a_row_with_its_figures_sections_and_mark(tmp_path: Path):
+    build = build_with(tmp_path, sheet(), draft())
+    assert failed(build) == []
+    (row,) = build.rows("decision_sheet")
+    assert len(build.rows("model_text")) == 1, "the other drafts still go to their own gate"
+    assert row["headline"]["text"] == "Prøvingen koster 12,3\u00a0millioner kroner i dag."
+    assert row["mark"] == "Forslag fra KI (testmodell 1, 2026-12-22). Ikke validert." and row["review_status"] == "unreviewed"
+    facts = {f["id"]: f for f in row["facts"]}
+    assert facts["net"]["figure"] == {**NET, "value": 12345, "unit": "1000 kr", "period": "2025"} and facts["net"]["url"].endswith("/12367")
+    assert [(s["number"], s["role"]) for s in facts["duty"]["sections"]] == [("1", "must")] and facts["duty"]["publisher"] == "Lovdata"
+    assert facts["plan"]["read_on"] == "2026-12-22"
+    assert [tuple(o["points"]) for o in (row["as_today"], *row["options"])] == [POINTS] * 3 and row["as_today"]["points"]["staff"] is None
+    assert build.notes["decision_sheet"]["shown"] == 1
+
+
+def test_who_decides_and_by_when_may_be_unknown(tmp_path: Path):
+    build = build_with(tmp_path, sheet(who_decides=None, decide_by=None))
+    assert failed(build) == [] and build.rows("decision_sheet")[0]["who_decides"] is None
+
+
+# --- a sheet that is wrong in itself stops the build --------------------------------------------------------------------
+
+def _lacks_a_point(s):
+    del s["options"][1]["points"]["risk"]
+
+
+@pytest.mark.parametrize("rule, change", [
+    ("points", _lacks_a_point),
+    ("points", lambda s: s["as_today"]["points"].update(joy=say("Mer."))),
+    ("cites_nothing", lambda s: s["options"][0]["points"]["cost"].update(facts=[])),
+    ("cites_nothing", lambda s: s["options"][0]["against"].update(facts=["nobody"])),
+    ("cites_nothing", lambda s: s["who_decides"].update(facts=[])),
+    ("cites_nothing", lambda s: s["facts"]["plan"].update(url="")),
+    ("cites_nothing", lambda s: s["facts"]["duty"].update(citations=[])),
+    ("no_section", lambda s: s["options"][0]["points"]["law"].update(facts=["plan"])),
+    ("weakest_point", lambda s: s["options"][0]["weakest_point"].update(point="best")),
+    ("weakest_point", lambda s: s["options"][0]["weakest_point"].update(point="cost", why=say("Dyrt."))),   # staff is not assessed
+    ("weakest_point", lambda s: (s["options"][0]["points"].update(staff=say("Nok folk.")), s["options"][0]["weakest_point"].update(point="cost"))),
+    ("options", lambda s: s["options"].pop()),
+    ("options", lambda s: s["options"][1].update(field="samarbeid")),
+    ("form", lambda s: s["options"][0].update(score=7)),
+    ("form", lambda s: s.update(best="Del med naboen")),
+    ("form", lambda s: s.pop("as_today")),
+    ("form", lambda s: s["options"][0]["what"].update(kind="fakta")),   # a course is a proposal, never a fact
+    ("form", lambda s: s["headline"].update(text="x" * 201)),
+    ("form", lambda s: s["facts"]["duty"]["citations"][0].pop("role")),
+    ("form", lambda s: s["facts"]["net"].update(column="region_name")),
+    ("form", lambda s: s["facts"]["net"].update(value=12345)),
+    ("form", lambda s: s["why_now"][0].update(text="Det koster {net}.")),   # the figure is not among its facts
+    ("form", lambda s: s["decide_by"].update(date="snart")),
+    ("form", lambda s: s.update(figures_sha256=None)),
+    ("figure_typed_in", lambda s: s["why_now"][0].update(text="Det koster 12 millioner.")),
+    ("figure_typed_in", lambda s: s["facts"]["plan"].update(statement="Kommunen mangler 40 prosent.")),
+    ("figure_typed_in", lambda s: s.update(question="Skal vi kutte 5 prosent?")),
+    ("marking", lambda s: s.pop("generated_by")),
+    ("marking", lambda s: s.update(review_status="reviewed")),
+])
+def test_a_sheet_that_breaks_the_format_fails_a_hard_check(tmp_path: Path, rule: str, change):
+    made = changed(change)
+    assert rule in {r for r, _ in form_faults(made)}
+    build = build_with(tmp_path, made)
+    assert f"decision sheet: {step.RULES[rule]}" in failed(build) and build.rows("decision_sheet") == []
+
+
+@pytest.mark.parametrize("change", [
+    lambda s: s.update(facts=[]), lambda s: s.update(options="x"), lambda s: s["options"].append(None), lambda s: s["facts"].update(net=None),
+    lambda s: s["facts"]["net"].update(table=["x"]), lambda s: s["facts"]["net"].update({"from": ["x"]}), lambda s: s["options"][0].update(points=[]),
+    lambda s: s["options"][0]["points"].update(law="x"), lambda s: s["options"][0].update(weakest_point={"point": ["law"], "why": None}),
+    lambda s: s.update(headline=None), lambda s: s.update(decide_by="snart"), lambda s: s["facts"]["duty"].update(citations=["§ 1"]), lambda s: s.update(why_now=[1, 2]),
+])
+def test_a_sheet_of_the_wrong_shape_is_a_fault_and_no_crash(change):
+    assert form_faults(changed(change))
+
+
+# --- a sheet that no longer fits tonight's data is left out, and the build goes on --------------------------------------
+
+@pytest.mark.parametrize("reason, change", [
+    ("section_not_in_build", lambda s: s["facts"]["duty"].update(citations=[{"citation": "prøveloven § 99", "role": None}])),
+    ("section_repealed", lambda s: s["facts"]["duty"].update(citations=[{"citation": "prøveloven § 3", "role": None}])),
+    ("quote_not_in_section", lambda s: s["facts"]["duty"]["citations"][0].update(quote="Kommunen kan prøve.")),
+    ("figure_not_in_build", lambda s: s["facts"]["net"]["key"].update(region_code="9999")),
+    ("not_the_key_of_the_table", lambda s: s["facts"]["net"].update(key={"region_code": "4032"})),
+    ("names_a_law_it_does_not_cite", lambda s: s["options"][0]["against"].update(text="Delingsloven stopper det.")),
+    ("names_a_section_it_does_not_cite", lambda s: s["options"][0].update(title="Etter prøveloven § 2")),
+    ("service_area_not_in_build", lambda s: s.update(service_area_id="service-area:x")),
+])
+def test_a_sheet_that_no_longer_fits_is_left_out_with_the_reason(tmp_path: Path, reason: str, change):
+    build = build_with(tmp_path, changed(change))
+    assert failed(build) == [] and build.rows("decision_sheet") == []
+    (left_out,) = build.notes["decision_sheet"]["refused"]
+    assert left_out["id"] == "care-4032" and any(r.startswith(reason) for r in left_out["reasons"]), left_out
+
+
+def test_a_sheet_goes_out_when_its_figure_has_changed(tmp_path: Path):
+    build = build_with(tmp_path, sheet(), net=12346)
+    assert failed(build) == [] and build.notes["decision_sheet"]["refused"][0]["reasons"] == [f"figures_changed: {fingerprint({'net': 12346})}"]
+
+
+def test_two_sheets_with_one_id_stop_the_build(tmp_path: Path):
+    assert failed(build_with(tmp_path, sheet(), sheet())) == ["decision sheet: no sheet is there twice"]
+
+
+def test_every_figure_a_sheet_may_name_is_a_column_of_its_table():
+    tables = {t.name: t for t in servicecosts.TABLES}
+    for name, kinds in decisionsheet.FIGURES.items():
+        assert all(tables[name].column(c).type in ("integer", "real") for kind in kinds for c in kind.columns)
+
+
+def test_digits_that_are_no_figure_may_stand():
+    assert not loose_digits("Fra 1. august 2027, etter § 3-2 a og LOV-2011-06-24-30 § 3-1, for dem over 80 år og dem på 80 år og eldre, sier NOU 2026: 12.")
+    assert loose_digits("2027 innbyggere") and loose_digits("§ 3-1 gir 40 plasser") == ["40"]
+    assert (written(1_234_567, "1000 kr"), written(-1500, "1000 kr"), written(1234, "kr"), written(1234, "innbyggere")) == \
+        ("1,2\u00a0milliarder kroner", "−1,5\u00a0millioner kroner", "1\u00a0234\u00a0kroner", "1\u00a0234")
+
+
+# --- the route, the file and the page's reader ------------------------------------------------------------------------
+
+@pytest.fixture()
+def served(tmp_path: Path) -> tuple[Path, Api]:
+    """The build of test_publish, with one sheet beside its other tables."""
+    row = build_with(tmp_path, sheet()).rows("decision_sheet")[0]
+    (tmp_path / "whole").mkdir()
+    build = make_build(tmp_path / "whole")
+    build.add(step.replace(step.DECISION_SHEET, sources=("law_graph",)), [row])
+    database = load(build.write(tmp_path / "builds"), tmp_path / "served")
+    export(database, tmp_path / "dist")
+    return tmp_path / "dist", Api(database)
+
+
+def test_the_route_and_the_file_give_the_same_sheets(served):
+    folder, api = served
+    body = get(api, "/v1/decision-sheets")
+    assert body["statements"]["review_status"] == "unreviewed" and all(c in NORWEGIAN for c in body["caveats"]) and body["provenance"]
+    assert [s["id"] for s in body["data"]] == ["care-4032"] and body["data"][0]["facts"][0]["figure"]["value"] == 12345
+    assert json.loads((folder / "data" / "decision_sheets.json").read_text("utf-8")) == body["data"]
+    about = json.loads((folder / "data" / "build.json").read_text("utf-8"))
+    assert about["has_decision_sheets"] is True and about["caveats_nb"]["decision_sheets"]
+    if NODE is not None:
+        (answer,), _ = run_reader(folder, [("/decision-sheets", {})])
+        assert answer["ok"] and all(answer["body"][k] == body[k] for k in ("data", "build", "caveats", "caveats_nb", "provenance", "statements"))
+
+
+def test_a_build_with_no_drafts_has_no_sheets_and_says_so(tmp_path: Path):
+    database = load(make_build(tmp_path).write(tmp_path / "builds"), tmp_path / "served")
+    status, body = Api(database).answer("GET", "/v1/decision-sheets", "")
+    assert status == 404 and "no decision sheets" in body["error"]["message"]
+    export(database, tmp_path / "dist")
+    assert not (tmp_path / "dist" / "data" / "decision_sheets.json").exists()
