@@ -67,7 +67,7 @@ def test_what_the_api_says_of_regulations_is_their_own_newest_count():
     from ogl_ontology.duties import regulations
     from ogl_publish import api
     from ogl_publish.steps import duties as step
-    newest = read(LAB / "duty_regulation_test/counts.json")["counts"][-1]
+    newest = counts.counts_in(LAB / "duty_regulation_test/counts.json")[-1]
     assert step.MEASURED["forskrift"] == (regulations.METHOD, newest["method_version"]) and newest["rests_on"] == {DUTY: duties.METHOD_VERSION}
     assert api.SUGGESTED_IN_REGULATIONS["method"] == f"{regulations.METHOD}, version {newest['method_version']}"
     marked, unmarked = ([newest["figures"][reader][group]["yes"] for reader in counts.READERS] for group in ("marked", "unmarked"))
@@ -88,17 +88,45 @@ def test_the_outside_counts_the_api_names_are_those_typed_from_the_reports():
 def test_what_the_api_says_was_measured_is_the_newest_count():
     from ogl_publish import api
     from ogl_publish.steps import duties as step
-    newest = read(LAB / "duty_pattern_test/counts.json")["counts"][-1]
-    builder, qa = newest["figures"]["builder"], newest["figures"]["qa"]
+    newest = counts.counts_in(LAB / "duty_pattern_test/counts.json")[-1]
+    builder, second = (newest["figures"][reader] for reader in counts.READERS)
     assert (step.MEASURED_METHOD, step.MEASURED_VERSION) == (DUTY, newest["method_version"])
     assert api.SUGGESTED["method"] == f"{DUTY}, version {newest['method_version']}"
     said = api.DUTIES_MEASURED
-    low, high = sorted(f["newly_marked"]["yes"] for f in (builder, qa))
+    low, high = sorted(f["newly_marked"]["yes"] for f in (builder, second))
     assert f"all the {newest['pool']['newly_marked']} that only the second version marks, where {low} and {high} do" in said
-    low, high = sorted(f["unmarked_2"]["yes"] for f in (builder, qa))
-    assert f"Of {qa['unmarked_2']['drawn']} drawn sections" in said and f"{low} and {high} put a duty on one all the same" in said
-    first = read(LAB / "duty_pattern_test/counts.json")["counts"][0]
-    assert f"{first['figures']['qa']['marked']['drawn']} sections drawn from the {first['pool']['marked']} the first version" in said
+    low, high = sorted(f["unmarked_2"]["yes"] for f in (builder, second))
+    assert f"Of {second['unmarked_2']['drawn']} drawn sections" in said and f"{low} and {high} put a duty on one all the same" in said
+    first = counts.counts_in(LAB / "duty_pattern_test/counts.json")[0]
+    assert f"{first['figures']['second_reader']['marked']['drawn']} sections drawn from the {first['pool']['marked']} the first version" in said
+
+
+# --- the name of whoever read second (issue #234) ------------------------------------------------------------
+
+def test_a_count_does_not_call_the_second_reader_qa(lab: Path):
+    folder = lab / "duty_pattern_test"
+    relabel(folder, 3, of=2)
+    assert counts.record(folder, DUTY, 3, {}, "2026-12-22") == []
+    for entry in read(folder / "counts.json")["counts"]:
+        assert set(entry["labels"]) == set(entry["figures"]) == {"builder", "second_reader"}
+    for name in ("supervision_test", "duty_regulation_test"):   # read by another AI session than QA
+        assert '"qa"' not in (LAB / name / "counts.json").read_text("utf-8")
+
+
+def test_an_older_file_that_says_qa_is_read_as_it_stands(lab: Path):
+    path = lab / "duty_pattern_test/counts.json"
+    data = read(path)
+    for entry in data["counts"]:
+        for part in ("labels", "figures"):
+            entry[part] = {"qa" if reader == "second_reader" else reader: value for reader, value in entry[part].items()}
+    write(path, data)
+    before = path.read_bytes()
+    assert counts.problems({DUTY: 2, RIGHT: 1}, lab) == [] and path.read_bytes() == before
+    assert [set(e["figures"]) for e in counts.counts_in(path)] == [{"builder", "second_reader"}] * 2
+    data["counts"][0]["figures"]["second_reader"] = data["counts"][0]["figures"]["qa"]
+    write(path, data)
+    with pytest.raises(ValueError, match="both its old and its new name"):
+        counts.counts_in(path)
 
 
 # --- that the check fails when it should ----------------------------------------------------------------------
