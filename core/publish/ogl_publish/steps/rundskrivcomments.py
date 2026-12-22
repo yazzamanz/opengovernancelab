@@ -58,6 +58,7 @@ class Publisher:
     fewest_pages: int
     fewest_rows: int
     licence_verified: bool = False
+    not_here: str = "the publisher's letters of interpretation and other pages; places where no law is named beside the number; whether a document is still followed"
     names: Mapping[str, str] = field(default_factory=dict)  # what the publisher means by a name that another document of the build carries
 
 
@@ -73,7 +74,12 @@ NAV = Publisher(
     licence=None, attribution="Kilde: Arbeids- og velferdsdirektoratet",
     # On 22 Dec 2026 Nav listed three veiledere to sosialtjenesteloven, each one PDF, and they gave 60 rows.
     fewest_pages=3, fewest_rows=30)
-DOCUMENTS = (UDIR, NAV)
+NAV_STATEMENTS = Publisher(
+    input="nav_statements", issuer=NAV.issuer, address_start="https://www.nav.no/samarbeidspartner/tolkning-sosialtjenesteloven#", source="nav_no",
+    licence=None, attribution=NAV.attribution,
+    # On 22 Dec 2026 Nav listed 128 tolkningsuttalelser with a text of their own, and they gave 226 rows.
+    fewest_pages=100, fewest_rows=100, not_here="the words of the letters, and those that name no law beside the number")
+DOCUMENTS = (UDIR, NAV, NAV_STATEMENTS)
 
 RUNDSKRIV_COMMENT = Table(
     name="rundskriv_comment", sources=(INPUT,),
@@ -197,7 +203,7 @@ def _pages(build: Build, publisher: Publisher, linker: citedin.Linker, options: 
         "documents_tied_to_no_section": sorted(title for url, title in documents.items() if url not in tied_documents),
         "documents_that_say_whether_they_bind": sorted(documents[url] for url, words in said.items() if words),
         "places_not_tied": dict(sorted(linker.not_tied.items())),
-        "what_is_not_here": "the publisher's letters of interpretation and other pages; places where no law is named beside the number; whether a document is still followed",
+        "what_is_not_here": publisher.not_here,
     }
     return rows
 

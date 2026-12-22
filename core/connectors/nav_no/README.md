@@ -1,12 +1,13 @@
 # Nav connector
 
-Package `nav_no` (issues #152 and #191). It reads the veiledere Arbeids- og velferdsdirektoratet publishes to sosialtjenesteloven, the law a kommune applies in the Nav office.
+Package `nav_no` (issues #152 and #191). It reads the veiledere and the tolkningsuttalelser Arbeids- og velferdsdirektoratet publishes to sosialtjenesteloven, the law a kommune applies in the Nav office.
 
 ```bash
 python -m nav_no guides --out data/derived/nav_no --cache .cache/nav_no
+python -m nav_no statements --out data/derived/nav_no --cache .cache/nav_no
 ```
 
-It reads one page, [Tolkning av sosialtjenesteloven](https://www.nav.no/samarbeidspartner/tolkning-sosialtjenesteloven), and each PDF listed there under "Veiledere til sosialtjenesteloven". It asks for one address at a time, with a pause of three seconds. It writes `nav_guides.jsonl` and `nav_guides.manifest.json`. Nothing is committed.
+It reads one page, [Tolkning av sosialtjenesteloven](https://www.nav.no/samarbeidspartner/tolkning-sosialtjenesteloven), and each PDF listed there under "Veiledere til sosialtjenesteloven". It asks for one address at a time, with a pause of three seconds. `guides` writes `nav_guides.jsonl` and `nav_guides.manifest.json`; `statements` asks for the page only and writes `nav_statements.jsonl` and `nav_statements.manifest.json`. Nothing is committed. What follows is about the veiledere, up to the heading "The tolkningsuttalelser".
 
 ## What a record holds
 
@@ -42,6 +43,17 @@ On 22 Dec 2026, with that day's packs from Lovdata, the three veiledere gave 60 
 ## Reading the PDFs
 
 `pdftext.py` reads PDFs made by Microsoft Word with the standard library, so the build needs no new dependency. A file of another kind stops the run with a reason; no letter is guessed. On 22 Dec 2026 its text was the same as `pdftotext`'s, letter for letter without spaces, on all 51 pages, apart from page headers and footers, which it keeps apart.
+
+## The tolkningsuttalelser
+
+They are the directorate's answers to questions about the law, listed on the page under "Uttalelser og presiseringer til rundskrivet". An answer is a letter, and a letter may describe a case, so `statements` keeps only:
+
+- the title, the theme and the date;
+- the sentences that hold a §, for reading citations. Where the letter has a heading for the directorate's own assessment, only sentences after it.
+
+The build publishes the title, theme, date, address and citations, and no sentence. All 134 titles were read on 22 Dec 2026: none names a private person. A new title that holds a national identity number, "med hilsen" or "herr"/"fru" and a name stops the run. No program can see every name, so new titles are worth a look.
+
+On 22 Dec 2026 there were 134 items. 6 only point to another one or to a file. Of the other 128, 95 gave 226 rows, 20 hold no §, and 3 have no date of their own and are tied to nothing. 479 of 3,073 sentences were kept. The same letter may stand under more than one title, as Nav lists it.
 
 ## Licence and limits
 
