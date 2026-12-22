@@ -31,4 +31,4 @@ How many members a body has (kommuneloven § 5-5) is the duty kind `organisation
 - On 22 Dec the workflow `consultation-links` was run once by hand ([run 51005712245](https://github.com/yazzamanz/opengovernancelab/actions/runs/51005712245)). It failed at once: the first request, `ExportAll` of the consultation index, got HTTP 403 after 3 attempts.
 - A builder session in a cloud session got 403 with a Cloudflare challenge on `/robots.txt` and `/sitemap.xml`, before any rundskriv page was asked for ([#152](https://github.com/yazzamanz/opengovernancelab/issues/152)).
 - The project does not try to get around bot protection. The owner's words about connecting to any site do not change that.
-- The next step is a request for access, drafted in [regjeringen-tilgang.md](../outreach/regjeringen-tilgang.md). The owner sends it.
+- The next step is a request for access, drafted in [regjeringen-tilgang.md](../outreach/regjeringen-tilgang.md). The owner sent it the same day.
