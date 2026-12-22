@@ -319,7 +319,7 @@ async function screeningDocument(id, by) {
 // folded, and the fold says how long it is. The page says where it stands that it is the directorate's reading.
 const LONG_COMMENT = 1500;
 const commentLicence = body => [...new Set(body.provenance.map(p => p.attribution + ". Lisens: " + (p.licence_verified ? (p.licence || "ikke oppgitt") + " (bekreftet)."
-  : (p.licence || "ikke oppgitt").replace(/\s*\(.*\)$/, "") + " (" + licenceNote(p.licence) + ").")))].join(" ");
+  : (p.licence || "ikke oppgitt").replace(/\s*\(.*\)$/, "") + " (" + licenceNote(p.licence) + ").") + (p.retrieved_at ? " Hentet fra utgiveren " + day(p.retrieved_at) + "." : "")))].join(" ");
 const issuersOf = rows => [...new Set(rows.map(r => r.issuer))].map(i => i + "s").join(" og ");
 // The answer with some of its rows, and only the sources those rows were read from.
 const someOf = (body, rows) => ({ ...body, data: rows, provenance: body.provenance.filter(p => rows.some(r => r.input === p.input)) });

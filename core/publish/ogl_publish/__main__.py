@@ -122,7 +122,8 @@ def _build(args: argparse.Namespace) -> int:
         if path:
             # Rundskriv and veiledere that name sections (issue #152). The owner gave these sources his yes on 21 December 2026 (issue #191).
             inputs.append(Input(name=publisher.input, path=str(path), source=publisher.source, licence=publisher.licence, licence_verified=publisher.licence_verified,
-                                attribution=publisher.attribution, content_sha256=rundskrivcomments.records_sha256(path), sha256_covers=rundskrivcomments.COVERS))
+                                attribution=publisher.attribution, retrieved_at=rundskrivcomments.fetched_on(path),
+                                content_sha256=rundskrivcomments.records_sha256(path), sha256_covers=rundskrivcomments.COVERS))
     if args.rundskriv_comments or args.udir_guidance or args.nav_guides or args.nav_statements:
         steps.append(rundskrivcomments.run)  # one table for all of them
     if args.model_drafts:

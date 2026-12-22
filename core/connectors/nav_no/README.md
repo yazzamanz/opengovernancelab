@@ -62,3 +62,7 @@ On 22 Dec 2026 there were 134 items. 6 only point to another one or to a file. O
 - **A citation over two pages** is not joined; none was on 22 Dec 2026.
 - **Not here.** Nav's rundskriv, hovednr. 35 to this law among them, are published at lovdata.no only, and are not read. So a section with no row here may still be explained in Nav's rundskriv.
 - **Approval.** The owner approved Arbeids- og velferdsdirektoratet as a source under the grant recorded on issue #191.
+
+## Where it runs
+
+The workflow `.github/workflows/publisher-documents.yml` runs `guides` and `statements` once a week and keeps the citations, without the pages' text, on the release `publisher-documents`. The portal's build reads that copy and never the site. [The note on the stored copy](../../../docs/lab/2026-12-22-stored-publisher-documents.md) says what it holds and how to run it by hand.
