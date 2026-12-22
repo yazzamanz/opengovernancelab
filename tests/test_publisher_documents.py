@@ -166,20 +166,30 @@ def test_robots_txt_is_asked_once_and_held_to(tmp_path):
     def get(address, agent):
         asked_for.append(address)
         return 200, "User-agent: *\nCrawl-delay: 10\nDisallow: /api/\n"
-    asked = pd.Asked(get)
+    waits = []
+    asked = pd.Asked(get, sleep=waits.append)
     for _ in range(2):
         fetcher = asked.fetcher(_Connector, "opengovernancelab-x", "https://www.udir.no", tmp_path, lambda address: "page")
     assert asked_for == ["https://www.udir.no/robots.txt"] and fetcher.pause == 10
+    assert waits == [10, 10]  # after robots.txt, and between two runs of connectors on one site
     assert fetcher.http("https://www.udir.no/regelverk/") == "page"
     with pytest.raises(pd.Refused, match="disallows"):
         fetcher.http("https://www.udir.no/api/x")
 
 
 def test_a_site_without_robots_txt_has_no_rule_and_one_that_refuses_it_is_not_read(tmp_path):
-    fetcher = pd.Asked(lambda address, agent: (404, "")).fetcher(_Connector, "a", "https://www.nav.no", tmp_path, lambda address: "page")
+    fetcher = pd.Asked(lambda address, agent: (404, ""), sleep=lambda seconds: None).fetcher(_Connector, "a", "https://www.nav.no", tmp_path, lambda address: "page")
     assert (fetcher.http("https://www.nav.no/x"), fetcher.pause) == ("page", 3.0)
     with pytest.raises(pd.Refused, match="403"):
         pd.Asked(lambda address, agent: (403, "")).fetcher(_Connector, "a", "https://www.nav.no", tmp_path, lambda address: "page")
+
+
+def test_robots_txt_is_not_followed_to_another_address(server, no_wait):
+    folder, address = server
+    (folder / "elsewhere").mkdir()   # the server answers 301 to the same address with a slash
+    assert pd._robots_txt(address.replace(pd.COPY, "elsewhere"), "a") == (301, "")
+    with pytest.raises(pd.Refused, match="301"):
+        pd.Asked(lambda address, agent: (301, "")).rules_of("https://www.nav.no", "a")
 
 
 # --- how the build reads it -------------------------------------------------------------------------------------------

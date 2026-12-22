@@ -60,6 +60,7 @@ FORMAT = 1
 LEAST_KEPT = 0.8  # of the copy from before: fewer than this and the list is taken to be short, not the publisher's work gone
 OLD_DAYS = 21  # three weekly runs have then not read the source
 MOST_BYTES = 50_000_000
+MOST_ROBOTS = 1_000_000  # bytes; those of 22 Dec 2026 are under a thousand
 
 # --- the words of a citation ----------------------------------------------------------------------------------------
 
@@ -174,8 +175,8 @@ class Refused(RuntimeError):
 class Asked:
     """robots.txt of each site, asked for once in a run, and a connector's own requests held to it."""
 
-    def __init__(self, get: Callable[[str, str], tuple[int, str]] | None = None):
-        self.get, self.rules = get or _robots_txt, {}
+    def __init__(self, get: Callable[[str, str], tuple[int, str]] | None = None, sleep: Callable[[float], None] = time.sleep):
+        self.get, self.sleep, self.rules = get or _robots_txt, sleep, {}
 
     def rules_of(self, site: str, agent: str) -> urllib.robotparser.RobotFileParser:
         if (site, agent) not in self.rules:
@@ -188,7 +189,9 @@ class Asked:
         return self.rules[site, agent]
 
     def fetcher(self, connector: Any, agent: str, site: str, cache: Path, http: Callable[[str], Any]) -> Any:
-        """The connector's own fetcher, with its own pause or the longer one robots.txt asks for."""
+        """The connector's own fetcher, with its own pause or the longer one robots.txt asks for.
+
+        It waits that pause first: the site has just been asked for robots.txt, or by the connector's run before this one."""
         rules = self.rules_of(site, agent)
 
         def allowed(address: str) -> Any:
@@ -196,13 +199,25 @@ class Asked:
                 raise Refused(f"robots.txt disallows {address}")
             return http(address)
 
-        return connector.Fetcher(cache, pause=max(connector.PAUSE_SECONDS, float(rules.crawl_delay(agent) or 0)), http=allowed)
+        pause = max(connector.PAUSE_SECONDS, float(rules.crawl_delay(agent) or 0))
+        self.sleep(pause)
+        return connector.Fetcher(cache, pause=pause, http=allowed)
+
+
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    """A redirect is an answer to read, never an address to ask for: it could lead to any site."""
+
+    def redirect_request(self, *args: Any, **kwargs: Any) -> None:
+        return None
 
 
 def _robots_txt(address: str, agent: str) -> tuple[int, str]:
     try:
-        with urllib.request.urlopen(urllib.request.Request(address, headers={"User-Agent": agent}), timeout=60) as response:
-            return response.status, response.read().decode("utf-8", "replace")
+        with urllib.request.build_opener(_NoRedirect).open(urllib.request.Request(address, headers={"User-Agent": agent}), timeout=60) as response:
+            body = response.read(MOST_ROBOTS + 1)
+            if len(body) > MOST_ROBOTS:
+                raise Refused(f"{address} is larger than {MOST_ROBOTS} bytes")
+            return response.status, body.decode("utf-8", "replace")
     except urllib.error.HTTPError as error:
         return error.code, ""
     except (urllib.error.URLError, TimeoutError, ConnectionError) as error:

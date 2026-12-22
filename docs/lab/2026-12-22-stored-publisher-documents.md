@@ -28,6 +28,7 @@ The connector for Nav's statements already drops every sentence without a sectio
 
 - One file, `publisher-documents.tar.gz`, on the release `publisher-documents` of this repository. It is public, so the build needs no token.
 - It is written on Sundays. The build's log says how old each source is, and `OLD` after 21 days. The portal shows the day beside the documents.
+- The checksums stand in the same file, so they show damage and not that someone replaced the file. Only those who can write to the repository can do that.
 - A copy that is not whole stops the build. With no copy, the build is made without these documents and says so.
 
 ## Why the text is cut
