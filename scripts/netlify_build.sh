@@ -32,7 +32,8 @@ fi
 unset OGL_KEPT_DIR
 [ -z "$STORE" ] || export OGL_KEPT_DIR="$STORE/files"
 # stored NAME --out PATH -- the step as it would stand after "python"
-stored() { "$PYTHON" scripts/step_store.py --store "$STORE" ${OGL_KEPT_DIR:+--ignore "$OGL_KEPT_DIR"} --name "$@"; }
+stored() { "$PYTHON" scripts/step_store.py --store "$STORE" --tally "$WORK/store-tally" ${OGL_KEPT_DIR:+--ignore "$OGL_KEPT_DIR"} --name "$@"; }
+rm -f "$WORK/store-tally"
 
 # When the build stops, the last lines of the log say in which step and with which exit code, and show the end of each
 # log the step wrote, so that a failed night's build can be read without running it again (issue #189).
@@ -236,6 +237,9 @@ step "services: the project's draft for kommuner, and Felles datakatalog"
 mkdir -p "$WORK/service-types"
 stored service-types --out "$WORK/service-types" -- -m ogl_ontology.services "$WORK/corpus_graph.json" --out "$WORK/service-types" > "$WORK/service-types.log" || [ $? -eq 1 ]
 wc -l "$WORK/service-types/service_types.jsonl" "$FDKDIR/fdk_services.jsonl"
+
+# The last step that can come from the store is done: how many did, in one line of the log.
+echo "[store] reused $(grep -c '^reused ' "$WORK/store-tally" || true) of $(wc -l < "$WORK/store-tally" | tr -d ' ') steps"
 
 step "Helsedirektoratet's comments to sections (waiting for them)"
 wait_for helsedirektoratet "Helsedirektoratet's comments"

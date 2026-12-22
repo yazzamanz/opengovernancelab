@@ -8,7 +8,7 @@ that turns one file into one answer need not read the others again.
         ...
 
 An answer is found again by a checksum of the file's name, its text and **the rules**: the source of this package, of the
-modules named in ``rules``, and the versions of Python and of the two HTML parsers. A changed file is read anew, and so
+modules named in ``rules``, and the versions of Python and of every installed package. A changed file is read anew, and so
 is every file when a line of the rules has changed. Nothing has to be counted up by hand.
 
 The store is one SQLite file per reader in the folder ``OGL_KEPT_DIR`` names. Without it nothing is kept and every file is
@@ -33,7 +33,6 @@ from typing import Any
 
 ENVIRONMENT = "OGL_KEPT_DIR"
 FORMAT = "1"
-PARSERS = ("beautifulsoup4", "lxml")
 
 Item = tuple[str, str]  # the name of a file in the pack, and its text
 
@@ -41,7 +40,8 @@ Item = tuple[str, str]  # the name of a file in the pack, and its text
 def rules_sha256(modules: Iterable[Path] = ()) -> str:
     """A checksum of everything but the file that decides what a reader finds in it."""
     package = Path(__file__).resolve().parent
-    digest = hashlib.sha256(json.dumps([FORMAT, sys.version, *(importlib.metadata.version(p) for p in PARSERS)]).encode("utf-8"))
+    packages = sorted({f"{d.metadata['Name']} {d.version}" for d in importlib.metadata.distributions()})
+    digest = hashlib.sha256(json.dumps([FORMAT, sys.version, packages]).encode("utf-8"))
     for path in [*sorted(p for p in package.rglob("*") if p.suffix in (".py", ".yaml")), *(Path(m).resolve() for m in modules)]:
         digest.update(path.name.encode("utf-8") + b"\0" + path.read_bytes() + b"\0")
     return digest.hexdigest()
@@ -56,6 +56,7 @@ class Kept:
 
     def __init__(self, folder: Path | None, reader: str, rules: Iterable[Path] = ()) -> None:
         self.rules = rules_sha256(rules) if folder else ""
+        self.reader = reader
         self.found = self.read = 0
         self.path = folder / f"{reader}.sqlite" if folder else None
         self.db: sqlite3.Connection | None = None
@@ -145,6 +146,7 @@ class Kept:
         while waiting:
             yield self._answer(waiting.popleft(), read)  # let go of each answer as it is given
         self._finish(asked if forget else None)
+        print(f"[store] {self.reader}: {self.found} of {self.found + self.read} files taken from the store", file=sys.stderr)
 
     def _answer(self, entry: tuple[str, str | Future[str] | None, Item | None], read: Callable[[Item], Any]) -> Any:
         key, text, item = entry

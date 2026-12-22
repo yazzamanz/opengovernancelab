@@ -136,7 +136,7 @@ def build_corpus_graph(laws_pack: Path, forskrift_pack: Path, workers: int = 1) 
         for label, pack in (("laws", laws_pack), ("regulations", forskrift_pack)):
             files[label] = 0
             # What the parser made of a file is kept for the next build where OGL_KEPT_DIR says so (law_graph_agent.kept).
-            parsed_files = Kept.from_environment(f"graph-{label}").each(_iter_xml(pack), parse_member if pool else _parse_here, pool)
+            parsed_files = Kept.from_environment(f"graph-{label}", [Path(__file__)]).each(_iter_xml(pack), parse_member if pool else _parse_here, pool)
             for name, language, graph, reason in parsed_files:
                 files[label] += 1
                 if graph is None:

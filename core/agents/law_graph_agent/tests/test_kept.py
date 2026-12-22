@@ -38,6 +38,14 @@ def test_an_unchanged_file_is_taken_from_the_store_and_a_changed_one_is_read(tmp
     assert answers(tmp_path, changed) == ([shout(f) for f in changed], 2, 1)
 
 
+def test_the_log_says_how_many_files_were_taken_from_the_store(tmp_path, capsys):
+    answers(None)
+    assert capsys.readouterr().err == ""
+    answers(tmp_path)
+    answers(tmp_path, [FILES[0], ("b.xml", "endret"), FILES[2]])
+    assert capsys.readouterr().err.splitlines() == ["[store] a-reader: 0 of 3 files taken from the store", "[store] a-reader: 2 of 3 files taken from the store"]
+
+
 def test_the_same_text_under_another_name_is_another_file(tmp_path):
     answers(tmp_path)
     assert answers(tmp_path, [("z.xml", "en")])[1:] == (0, 1)
@@ -57,7 +65,7 @@ def test_a_change_in_the_rules_reads_every_file_again(tmp_path):
 def test_the_rules_are_this_package_and_the_versions_of_what_it_reads_with(monkeypatch):
     now = kept.rules_sha256()
     assert now == kept.rules_sha256()
-    monkeypatch.setattr(kept.importlib.metadata, "version", lambda name: "0")
+    monkeypatch.setattr(kept.importlib.metadata, "distributions", lambda: [])  # another set of packages
     assert kept.rules_sha256() != now
 
 

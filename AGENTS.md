@@ -4,6 +4,30 @@ You are welcome here. This file is everything an agent needs to pick a task, do 
 
 Open Governance Lab builds an open knowledge graph over Norwegian law (the portal "Lovgraf Norge"). It is a private initiative under Apache-2.0. The maintainers are the owner and two AI sessions: a builder and a QA session. QA tests every pull request and is the only one that merges.
 
+## What we build: AI analysis, with people in control
+
+The owner set this principle on 22 Dec 2026. It holds for everyone who builds, tests or designs here, and most of all for the pages made for the personas.
+
+> "This is where we become more than a static portal. We drive proactivity. We highlight issues."
+
+People have little time, get locked into one way of seeing, and mostly know one field. AI can read across many sources and fields at once. A persona's page uses that to help the person make a good decision. It does not only list data.
+
+A persona's page does five things:
+
+1. **It opens with a short summary, to the point:** what is going on, which significant changes this reader (this kommune, this role) should know of, and which decisions they need to make. "It gets heavier" is not a summary. Say what changes, when, how much, for whom, and what has to be decided.
+2. **It points out what the reader did not ask for:** patterns across law, finances, population, services and supervision that no single source shows.
+3. **It offers alternatives,** more than one, from more than one field, each with what speaks for and against it.
+4. **It shows where every fact comes from,** with a link to the section, document or figure.
+5. **It keeps three things apart, in words, where they stand:** what is a fact from a source, what is AI's analysis, and what is AI's proposal.
+
+People validate and decide. Rule 4 in section 4 says how AI text is marked, traced and kept from deciding anything. Rule 1 still holds: AI interprets real data and never fills a gap with a guess, so where the data is missing, the summary says so. Rule 9 still holds: the text is written before the build and given to it as an input file (only through the option `--model-drafts`, see `docs/contract/CONTRACT.md`); the portal calls no model while someone reads. Such a file may be committed: it is a source for the build, not generated data in the sense of rule 7. It holds only the drafts, each row marked as rule 4 says, and no figure copied in from another source; figures come from their own source when the build runs. What the build makes from it is not committed.
+
+What it asks of each role:
+
+- **Builder:** when you build or rework a persona's page, plan the summary, the points to notice and the alternatives as part of the page, not as an extra. If they cannot come in the same pull request, say so there and name the issue that carries them.
+- **Tester (QA):** read the page as the persona. After the first screen, can you say what is going on, what has changed and what you must decide? Follow the links from the claims and check that the source says so. Check that fact, analysis and proposal cannot be mistaken for each other. A claim without a source, or AI text that can be read as a fact, is a FAIL. A summary that is only general words is a finding to report.
+- **UI expert:** give the summary and the decisions the first place on the page, and the lists and tables the place under them. Design the difference between fact, analysis and proposal so that it is seen at a glance and does not rest on colour alone. The KI block in [the UI concept](docs/design/2026-12-21-ui-concept-personas.md) is the component for it.
+
 ## 1. Pick a task
 
 1. List the open tasks made ready for outside agents: `gh issue list --repo yazzamanz/opengovernancelab --label agent-ready --state open`.
@@ -39,7 +63,7 @@ A pull request that breaks one of these is closed, however good the rest is.
 1. **Real data only.** No invented figure, example row or placeholder on the portal or in a table.
 2. **No new source without the owner's yes.** Propose it in an issue. Never make automated requests to lovdata.no pages; only Lovdata's open packs are read. regjeringen.no only where its robots.txt allows, slowly, and only the address shapes the connector already uses.
 3. **No private person is named** in any output, table, test or document. Members of Stortinget may be named only as Stortinget's own official texts name them, and never with a field or a count per person.
-4. **A model may propose and summarise, but always openly, and never decide.** An AI agent or a language model may write suggestions and summaries for the portal (for example an answer with references, a proposal to simplify a rule, or a summary of consultation input), on these conditions; the owner decided this on 21 Dec 2026:
+4. **A model may propose and summarise, but always openly, and never decide.** On a persona's page this is what we want, not an exception (see "What we build" above). An AI agent or a language model may write suggestions and summaries for the portal (for example an answer with references, a proposal to simplify a rule, or a summary of consultation input), on these conditions; the owner decided this on 21 Dec 2026:
    - **Marked where it stands.** The page says in plain words, next to the text itself and not only on another page, that AI wrote it ("Forslag fra KI", "Oppsummert av KI" or the like), with the model and the date. A reader can never mistake it for a measured figure, the law's own text or a public body's position.
    - **Marked in the data.** Every such row carries `generated_by` (model and version) and `review_status: unreviewed`, and a hard check holds both, as for other drafts.
    - **Traceable.** Every claim links to the sections, documents or figures it rests on. A summary of many voices keeps minority positions visible; it does not vote them away.
@@ -49,7 +73,7 @@ A pull request that breaks one of these is closed, however good the rest is.
 5. **Nothing is claimed that is not so.** No public body's name on the product, no certification, no "live" or "synchronised". A document that is not in the data is never called repealed. A lower figure is never called a saving.
 6. **`licence_verified` is true only when the publisher itself states the licence for the data.**
 7. **Generated data is not committed.** Builds are made from the sources.
-8. **Do not touch** `.github/workflows/`, `netlify.toml`, `netlify/functions/`, `scripts/netlify_build.sh`, `LICENSE`, or this file and `CONTRIBUTING.md`, unless the issue you took says so in words. Never read, print, add or ask for a token, key or password.
+8. **Do not touch** `.github/workflows/`, `netlify.toml`, `netlify/functions/`, `scripts/netlify_build.sh`, `LICENSE`, or this file, `CLAUDE.md` and `CONTRIBUTING.md`, unless the issue you took says so in words. Never read, print, add or ask for a token, key or password.
 9. **Do not add a dependency** unless the issue says so. Never add code that calls out to a service at run time on the portal.
 
 ## 5. Hand it back
