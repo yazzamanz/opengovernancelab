@@ -86,3 +86,9 @@ def test_the_build_script_starts_udir_early_and_waits_for_it_before_the_build():
     script = SCRIPT.read_text("utf-8")
     assert script.index("-m udir guidance") < script.index('step "Lovdata\'s packs"') < script.index('wait "$udir_pid"') < script.index("-m ogl_publish build")
     assert "OGL_UDIR_DIR" in script
+
+
+def test_the_build_script_starts_bufdir_early_and_waits_for_it_before_the_build():
+    script = SCRIPT.read_text("utf-8")
+    assert script.index("-m bufdir documents") < script.index('step "Lovdata\'s packs"') < script.index('wait "$bufdir_pid"') < script.index("-m ogl_publish build")
+    assert "OGL_BUFDIR_DIR" in script

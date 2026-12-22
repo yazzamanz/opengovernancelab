@@ -67,6 +67,18 @@ if [ ! -s "$UDIRDIR/udir_guidance.jsonl" ]; then
   udir_pid=$!
 fi
 
+# Bufdir's rundskriv, veiledere, retningslinjer and tolkningsuttalelser (issue #152): 233 pages on 22 Dec 2026, one at a time
+# with a pause of three seconds, about fifteen minutes. Set OGL_BUFDIR_DIR to a folder that already holds
+# bufdir_documents.jsonl to build without asking.
+step "Bufdir's documents (runs beside the rest)"
+BUFDIRDIR="${OGL_BUFDIR_DIR:-$WORK/bufdir}"
+mkdir -p "$BUFDIRDIR"
+bufdir_pid=""
+if [ ! -s "$BUFDIRDIR/bufdir_documents.jsonl" ]; then
+  "$PYTHON" -m bufdir documents --out "$BUFDIRDIR" --cache "$WORK/bufdir-cache" > "$WORK/bufdir.log" 2>&1 &
+  bufdir_pid=$!
+fi
+
 step "Lovdata's packs"
 for pack in gjeldende-lover gjeldende-sentrale-forskrifter; do
   if [ ! -s "$PACKS/$pack.tar.bz2" ]; then
@@ -200,6 +212,15 @@ if [ -n "$udir_pid" ] && ! wait "$udir_pid"; then
 fi
 wc -l "$UDIRDIR/udir_guidance.jsonl"
 
+# Bufdir's documents, asked for at the start. If Bufdir could not be read the script stops here and the live site stays as it is.
+step "Bufdir's documents (waiting for them)"
+if [ -n "$bufdir_pid" ] && ! wait "$bufdir_pid"; then
+  tail -n 20 "$WORK/bufdir.log"
+  echo "Bufdir's documents could not be read" >&2
+  exit 1
+fi
+wc -l "$BUFDIRDIR/bufdir_documents.jsonl"
+
 # No time of fetching goes into the build: the same packs and the same code then give the same build id and the same
 # files, byte for byte, so a night when Lovdata changed nothing publishes nothing new. When the law data is from is
 # read from the packs themselves.
@@ -214,6 +235,7 @@ rm -rf "$WORK/builds" "$WORK/served" dist
   --service-types "$WORK/service-types/service_types.jsonl" --catalogue-services "$FDKDIR/fdk_services.jsonl" \
   --kostra-functions "$SSBDIR/ssb_kostra_function_totals.jsonl" \
   --rundskriv-comments "$HDDIR/helsedirektoratet_commentaries.jsonl" --udir-guidance "$UDIRDIR/udir_guidance.jsonl" \
+  --bufdir-documents "$BUFDIRDIR/bufdir_documents.jsonl" \
   --out "$WORK/builds" --publish
 build=$("$PYTHON" -c "import json; print(json.load(open('$WORK/builds/current.json'))['build_id'])")
 
