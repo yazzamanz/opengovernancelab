@@ -20,6 +20,13 @@ function visit(label) {
 function forgetSeen() { trail = []; try { localStorage.removeItem(SEEN); } catch (error) { /* nothing was kept */ } }
 // The history no longer stands on the pages. The views still ask for it where it stood, and get nothing.
 function trailBar() { return null; }
+// The way out to the source (issue #405, persona task P-1): Lovdata's own address for the document, the ELI in its open data.
+// It leads to the whole law or regulation, and the words say so; the data has no address for a single section, and none is
+// made up here. A link for the reader: the page itself never asks lovdata.no for anything.
+function atLovdata(d) {
+  if (!d || !/^https:\/\/lovdata\.no\/eli\/(lov|forskrift)\/[\d/]+$/.test(d.eli || "")) return null;
+  return el("p", { class: "soft source" }, el("a", { href: d.eli, rel: "noopener" }, "Les hele " + itOf(d)[0] + " hos Lovdata"), " (lovdata.no). Det som står her, er lest fra Lovdatas åpne datasett.");
+}
 const sectionName = number => sectionHead(number, "art. ");
 // The name of a section on a page that holds its title: a part is named by its label, cut short, so no chapter its
 // title does not carry is made up (QA on PR 237).
@@ -177,6 +184,7 @@ async function section(id) {
       n.row && n.row.evidence ? el("div", { class: "soft" }, "Lest fra: ", n.row.evidence, placeWords(n.row)) : null, n.row ? ownNumberNote(n.row) : null))) : el("p", { class: "soft" }, empty));
   show(trailBar(),
     el("p", { class: "crumbs" }, link("document/" + enc(d.id), d.title), s.chapters.slice().reverse().map(c => [" › ", c.title || c.number])),
+    atLovdata(d),
     el("h1", { class: "small" }, title),
     s.status !== "in_force" ? el("p", {}, el("span", { class: "tag strong" }, "Paragrafen er merket som opphevet i kilden")) : null,
     ["not_in_force", "in_force_in_part"].includes(d.in_force_state) ? inForceNote(d) : null, d.will_be_repealed_by ? repealNotes(d) : null,
@@ -296,7 +304,7 @@ async function documentView(id) {
     el("p", {}, el("span", { class: "tag strong" }, KIND[d.kind] || d.kind), d.lov_id ? el("span", { class: "tag" }, d.lov_id) : null, inForceTag(d.in_force_state, d.in_force_next, d.kind)),
     el("h1", { class: "small" }, d.title), d.short_title ? el("p", { class: "soft" }, d.short_title) : null,
     inForceNote(d), repealNotes(d),
-    d.eli ? el("p", { class: "soft" }, "Kjennemerke (ELI): ", d.eli) : null,
+    d.eli ? el("p", { class: "soft" }, "Kjennemerke (ELI): ", d.eli) : null, atLovdata(d),
     d.sections ? el("p", {}, link("screening-doc/" + enc(id) + "/regulations_under", "Se tellinger per paragraf: hva som henger på hver av dem")) : null,
     formsOnDocument(d, forms),
     lastChange.length ? el("p", {}, el("span", { class: "tag draft" }, "Sist endret"), " ", lastChange[0].in_force ? "Siste endring gjelder fra " + day(lastChange[0].in_force) + ", ved " : "Ved ",
