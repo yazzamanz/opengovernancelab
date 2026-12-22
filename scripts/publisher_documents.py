@@ -17,18 +17,19 @@ shorter list through, for the run after a person has looked.
 **robots.txt is asked first**, each time, with the name the connector asks with. A page it disallows is not asked for. A site
 that has none (404) has no rule; one that will not say (any other answer) is not read.
 
-**The page's text is not in the copy.** The release is public, and no licence is stated for these pages. The connectors'
-files hold the text so that citations can be read in it. Here each passage is cut to its citations (``excerpt``): the name
-of the law and the section numbers, and no sentence around them. That also keeps what a letter says of a person's case out
-of the release (AGENTS.md rule 3). The one sentence in which a document says whether it is binding is kept as it is; the build publishes it.
+**Only passages that can be quoted under a section are in the copy, never a whole page** (issue #456). The release is public.
+Each passage is cut to its citations (``excerpt``): the name of the law and the section numbers. Beside them, ``quotes`` has the
+whole sentences that cite, as ``quoting.quotable`` lets them in: a public body's own words, never a third party's, and of a
+letter only sentences on the law in general, so that what it says of a person's case stays out (AGENTS.md rule 3). The one sentence in which a document says whether it is binding is kept as it is; the build publishes it.
 Two sources are kept whole, since what the build shows of them is their own words: the title and summary the court itself gives a decision (issue #153), and
 the paragraphs of a committee's recommendation that name a section (issue #151). Their connectors have already left out what is not to be shown.
-For these two a document that is in the copy from before is not asked for again, and one run asks for a bounded number, so the first copy is whole after a few runs. The rows are the same as from the
+For these two a document that is in the copy from before is not asked for again, and one run asks for a bounded number, so the first copy is whole after a few runs.
+The rows are the same as from the
 connectors' own files; docs/lab/2026-12-22-stored-publisher-documents.md has the count.
 
 **Only what changed is asked for, where the publisher says what did** (issue #432). Udir's site has no ETag and no
 Last-Modified, but its sitemap has the time each page was last changed. A page with the same time as when it was read is not
-asked for again, and its record is taken from the copy before. Every page is read anew when the reader's code has changed, and
+asked for again, and its record is taken from the copy before. Every page is read anew when the reader's code or the rules for what is quoted have changed, and
 at least every fourth week (``FULL_READ_DAYS``), in case a page changed without its time. The pages of Nav
 and Bufdir are read each time. The index says of every page when it was last fetched and when what it says was last seen to change.
 
@@ -62,7 +63,7 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from ogl_publish import citedin, modeltext
+from ogl_publish import citedin, modeltext, quoting
 from ogl_publish.steps import legalsources, rundskrivcomments
 
 COPY = "publisher-documents.tar.gz"
@@ -93,6 +94,7 @@ _NOT_TITLE = re.compile(r"\W*(?:at|skal|kan|må|bør|vil|er|var|har|hadde|blir|b
                         r"|stiller|gir|viser|regulerer|bestemmer|jfr?|jf\.)\b", re.IGNORECASE)
 _ENDS_JOINED = re.compile(r"(?:,|[–—-]|(?<!\w)(?:og|eller|samt|til|jfr?\.?))\s*$", re.IGNORECASE)
 _BRACKET = re.compile(r"\([^()§]*\s[^()§]*\)(?!\s*,?\s*§)")  # "(stønad til bedring av funksjonsevnen)", but not a name before a sign
+_PART_OF_SECTION = re.compile(modeltext._PART, re.IGNORECASE)
 CUT = " … "
 
 
@@ -160,19 +162,35 @@ def excerpt(text: str) -> str:
     return _BRACKET.sub("(…)", CUT.join(text[a:b].strip() for a, b in spans))
 
 
-def stored_record(record: Mapping[str, Any], letters: bool = False) -> dict[str, Any]:
-    """A connector's record as the copy holds it: what the document is, and its citations without the text around them.
+def _new_quotes(passage: Mapping[str, Any], quotes: list[str], seen: set[str]) -> list[str]:
+    """Those of a passage's quotes that the build could show: it shows one for each section a page names, the first. So a quote is
+    kept when it cites a law by name, or has the publisher's link, in words no quote before it on the page has."""
+    kept = []
+    for quote in quotes:
+        names = (c for c in excerpt(quote).split(CUT) if _NAME_WORD.search(c) or re.search(r"[a-zæøå]{3}", c.partition("§")[0], re.IGNORECASE))
+        cited = {" ".join(_PART_OF_SECTION.sub(" ", c).lower().split()) for c in names}  # "§ 4-1 første ledd" and "§ 4-1" are one section
+        cited |= {link["text"].lower() for link in passage.get("links", ()) if link["text"] and link["text"] in quote}
+        if cited - seen:
+            kept.append(quote)
+            seen |= cited
+    return kept
+
+
+def stored_record(record: Mapping[str, Any], letters: bool = False, from_pdf: bool = False, paragraphs: bool = True) -> dict[str, Any]:
+    """A connector's record as the copy holds it: what the document is, its citations, and the passages that can be quoted.
 
     A record of a page that was not read (``left_out``) has no text and is kept whole: the build says what is missing.
 
     A letter's own words on whether it binds are not kept, since the build does not publish them."""
     if record.get("left_out"):
         return dict(record)
-    passages = []
+    passages: list[dict[str, Any]] = []
+    seen: set[str] = set()
     for passage in record["passages"]:
         words = excerpt(passage["text"])
         if words or passage.get("links"):
-            passages.append({"heading": passage["heading"], "anchor": passage["anchor"], "text": words, **({"links": passage["links"]} if passage.get("links") else {})})
+            passages.append({"heading": passage["heading"], "anchor": passage["anchor"], "text": words, **({"links": passage["links"]} if passage.get("links") else {}),
+                             **({"quotes": quotes, **({"quotes_whole": True} if quoting.is_whole(passage, quotes, paragraphs) else {})} if (quotes := _new_quotes(passage, quoting.quotable(passage, letters, from_pdf), seen)) else {})})
     kept = {k: v for k, v in record.items() if k != "passages"}
     if "names" in kept:  # the words before "(rettighetsforskriften)": as many as a title and its date can have (ogl_publish.ownnames)
         kept["names"] = [{**n, "before": " ".join(n["before"].split(" ")[-LONGEST_NAME - 6:])} if "before" in n else n for n in kept["names"]]
@@ -330,10 +348,12 @@ def too_short(name: str, now: Mapping[str, int], before: Mapping[str, int] | Non
 
 
 def rules_sha256(modules: tuple[str, ...]) -> str:
-    """A checksum of the code that makes a record of a page: the connector's, the cut above and the citation reader it follows."""
+    """A checksum of the code that makes a record of a page: the connector's, the cut above, the citation reader it follows,
+    and what may be quoted (issue #456): those rules, and what each publisher's documents are to them."""
     digest = hashlib.sha256(importlib.metadata.version("beautifulsoup4").encode("utf-8"))
-    for path in [Path(__file__), Path(citedin.__file__), Path(modeltext.__file__), *(Path(str(importlib.import_module(m).__file__)) for m in modules)]:
+    for path in [Path(__file__), Path(citedin.__file__), Path(modeltext.__file__), Path(quoting.__file__), *(Path(str(importlib.import_module(m).__file__)) for m in modules)]:
         digest.update(path.name.encode("utf-8") + b"\0" + path.read_bytes() + b"\0")
+    digest.update(repr([(p.input, p.letters, p.from_pdf, p.paragraphs) for p in PUBLISHERS.values()]).encode("utf-8"))
     return digest.hexdigest()
 
 
@@ -433,7 +453,7 @@ def fetch(before: bytes | None, work: Path, today: str, sources: tuple[Source, .
                 raise Refused("a check of the connector failed: " + "; ".join(manifest["failures"]))
             full = [json.loads(line) for line in (work / "full" / file).read_text("utf-8").splitlines()]
             unchanged = set(manifest.get("pages_unchanged", ()))  # these are records of the copy, cut already
-            records = [r if source.whole or _page(r) in unchanged else stored_record(r, PUBLISHERS[name].letters) for r in full]
+            records = [r if source.whole or _page(r) in unchanged else stored_record(r, PUBLISHERS[name].letters, PUBLISHERS[name].from_pdf, PUBLISHERS[name].paragraphs) for r in full]
             now = counts(records)
             if (why := too_short(name, now, None if accept == name else had and had["counts"])) is not None:
                 raise Refused(why)
@@ -447,7 +467,8 @@ def fetch(before: bytes | None, work: Path, today: str, sources: tuple[Source, .
             continue
         body = _lines(records)
         index["sources"][name] = {"bytes": len(body), "sha256": hashlib.sha256(body).hexdigest(), "counts": now, "fetched_on": manifest["retrieved_at"][:10],
-                                  "connector": f"{manifest['connector']} {manifest['connector_version']}", "attribution": manifest["attribution"]}
+                                  "connector": f"{manifest['connector']} {manifest['connector_version']}", "attribution": manifest["attribution"],
+                                  "reuse_basis": PUBLISHERS[name].reuse_basis if name in PUBLISHERS else legalsources.REUSE_BASIS[name]}
         if rules:
             index["sources"][name] |= {"rules": rules, "full_read_on": had["full_read_on"] if had and unchanged else today}
         index["sources"][name] |= {"pages": pages, "pages_not_asked_for": len(unchanged)}

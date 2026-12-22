@@ -33,11 +33,12 @@ from pathlib import Path
 from typing import Any
 
 from .. import citedin
-from ..build import Build
+from ..build import NOT_PROTECTED, Build
 from ..tables import Column, Table
 from .rundskrivcomments import fetched_on, records_sha256
 
 RULINGS, RECOMMENDATIONS = "court_decisions", "storting_recommendations"
+REUSE_BASIS = {RULINGS: NOT_PROTECTED, RECOMMENDATIONS: None}  # the court states no licence; Stortinget states NLOD
 INPUTS = (RULINGS, RECOMMENDATIONS)
 COVERS = "the records, in the file's order, without the time of the fetch"
 RULING_START = "https://www.domstol.no/no/hoyesterett/avgjorelser/"

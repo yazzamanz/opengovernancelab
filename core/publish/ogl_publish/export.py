@@ -155,7 +155,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
 
     def provenance(*tables: str) -> list[dict[str, Any]]:
         names = sorted({name for table in tables for name in sources.get(table, ())})
-        return [{"input": n, **{k: inputs[n].get(k) for k in ("source", "licence", "licence_verified", "attribution", "as_of", "retrieved_at", "sha256")}}
+        return [{"input": n, **{k: inputs[n].get(k) for k in ("source", "licence", "licence_verified", "reuse_basis", "reuse_note", "attribution", "as_of", "retrieved_at", "sha256")}}
                 for n in names]
 
     # --- documents -----------------------------------------------------------------------------------------
@@ -273,7 +273,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         if has_comments:
             for row in db.execute('SELECT c.* FROM "rundskriv_comment" AS c JOIN "section" AS s ON s.id = c.section_id WHERE c.document_id = ? '
                                   'ORDER BY s.ordinal, c.issuer, c.rundskriv, c.id', (key,)):
-                comments[row["section_id"]].append(dict(row))
+                comments[row["section_id"]].append(api.comment_row(dict(row)))
         # Court decisions and preparatory works have a file of their own, which only a section's page fetches (issues #153 and #151).
         legal: dict[str, Any] = {}
         for name, query in legal_sources.items():

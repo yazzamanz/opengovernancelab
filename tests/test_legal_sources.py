@@ -46,7 +46,7 @@ def built_with(tmp_path: Path, rulings=RULINGS, recommendations=RECOMMENDATIONS)
     for name, records in ((legalsources.RULINGS, rulings), (legalsources.RECOMMENDATIONS, recommendations)):
         path = tmp_path / f"{name}.jsonl"
         path.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in records), "utf-8")
-        credit = STORTINGET if name == legalsources.RECOMMENDATIONS else dict(source="domstol", licence=None, licence_verified=False, attribution="Kilde: Høyesterett, domstol.no")
+        credit = STORTINGET if name == legalsources.RECOMMENDATIONS else dict(source="domstol", licence=None, licence_verified=False, reuse_basis=legalsources.REUSE_BASIS[name], attribution="Kilde: Høyesterett, domstol.no")
         build.input_sha256[name] = legalsources.records_sha256(path)
         build.inputs.append(Input(name=name, path=str(path), **credit, retrieved_at="2026-12-22", content_sha256=legalsources.records_sha256(path), sha256_covers=legalsources.COVERS))
     legalsources.run(build, {})
