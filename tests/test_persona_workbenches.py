@@ -167,6 +167,25 @@ def test_a_page_with_a_fault_fails_the_case_that_is_there_to_find_it(runs: dict,
 
 
 @needs_node
+@pytest.mark.parametrize(("change", "heading", "says"), [
+    ({"written": True, "start": None, "request_deadline": None}, "Frist", "Fristen for innspill er 8.1.2027 kl. 10.00."),
+    ({}, "Frist for skriftlig innspill", "Fristen for skriftlig innspill er 8.1.2027 kl. 10.00."),
+    ({"input_deadline": None}, "Høringen holdes", "Dagen for høringen er 12.1.2027."),
+    ({"input_deadline": None, "start": "2026-12-12T00:00:00+01:00"}, "Høringen ble holdt", "Dagen for høringen var 12.12.2026."),
+])
+def test_the_day_an_oral_hearing_is_held_is_never_called_a_deadline(change: dict, heading: str, says: str):
+    row = {"written": False, "cancelled": False, "input_deadline": "2027-01-08T10:00:00+01:00", "request_deadline": "2026-12-20T10:00:00+01:00", "start": "2027-01-12T00:00:00+01:00",
+           "committee": "Prøvekomiteen", "url": "https://example.no", "cases": [{"title": "Prøvesak"}], "laws": [], **change}
+    lines = (ROOT / "site/portal/src/workbench_hearing.js").read_text("utf-8"), (ROOT / "site/portal/src/hearings.js").read_text("utf-8")
+    script = """const day = w => { const [y, m, d] = w.slice(0, 10).split("-").map(Number); return d + "." + m + "." + y; };
+      const workbench = {};""" + lines[1] + lines[0] + f"\nconst m = hearingAnswer.matterOf({json.dumps(row)}, Date.parse('2026-12-22T12:00:00+01:00')); console.log(JSON.stringify([m.whenIs, m.end.text, m.facts.map(f => f.text)]));"
+    done = subprocess.run([NODE, "-e", script], capture_output=True, text=True)
+    assert done.returncode == 0, done.stderr[-800:]
+    assert json.loads(done.stdout)[:2] == [heading, says]
+    assert "Fristen for å be om å delta er" not in done.stdout   # it has passed
+
+
+@needs_node
 @pytest.mark.parametrize(("picked", "found", "says"), [
     (0, 0, "Et program har ikke funnet mulige plikter i Prøveloven. Det betyr ikke at det ikke finnes noen."),
     (0, 1, "Den ene mulige plikten et program har funnet i Prøveloven, er ikke valgt. Det betyr ikke at den ikke gjelder."),

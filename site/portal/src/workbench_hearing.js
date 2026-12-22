@@ -10,10 +10,12 @@ const hearingAnswer = (() => {
   function matterOf(h, now) {
     const storting = !!h.cases, title = storting ? h.cases[0].title : h.title, ref = { publisher: storting ? "Stortinget" : "regjeringen.no", title: storting ? "Høring i " + lowerFirst(h.committee || "komiteen") + ": " + title : title, url: h.url, date: (storting ? "" : "Lagt ut " + day(h.published) + ". ") + NOT_DATED };
     const facts = storting ? [h.cases.map((c, i) => (i ? "Høringen gjelder også: " : (h.committee || "En komité i Stortinget") + (h.written ? " ber om skriftlige innspill til: " : " holder muntlig høring om: ")) + "«" + c.title + "»" + (c.reference ? ", " + c.reference : "") + "."),
-      !h.written && h.start ? ["Høringen holdes " + day(h.start) + "." + (h.request_deadline ? " Frist for å be om å delta: " + dayAndHour(h.request_deadline) + "." : "")] : []].flat()
+      !h.written && h.start ? ["Høringen holdes " + day(h.start) + "." + (h.request_deadline ? (Date.parse(h.request_deadline) >= now ? " Fristen for å be om å delta er " : " Fristen for å be om å delta var ") + dayAndHour(h.request_deadline) + "." : "")] : []].flat()
       : [h.summary ? "Om høringen, med avsenderens egne ord: «" + h.summary + "»" : "Høringen «" + h.title + "» er lagt ut på regjeringen.no."];
     const end = storting ? hearingEnd(h) : null, late = !!end && Date.parse(end) < now;
-    return { title, facts: facts.map(text => ({ label: FACT, text, refs: [ref] })), end: end ? { label: FACT, text: (h.input_deadline ? "Fristen for innspill" : "Dagen for høringen") + (late ? " var " : " er ") + dayAndHour(end) + ".", refs: [ref] } : null, late, cancelled: !!h.cancelled, url: h.url, laws: (h.laws || []).filter(l => l.duty_sections), storting };
+    // The day an oral hearing is held is not a deadline, and is never called one.
+    const whenIs = !end || h.written ? "Frist" : h.input_deadline ? "Frist for skriftlig innspill" : late ? "Høringen ble holdt" : "Høringen holdes";
+    return { whenIs, title, facts: facts.map(text => ({ label: FACT, text, refs: [ref] })), end: end ? { label: FACT, text: (h.input_deadline ? (h.written ? "Fristen for innspill" : "Fristen for skriftlig innspill") : "Dagen for høringen") + (late ? " var " : " er ") + dayAndHour(end) + ".", refs: [ref] } : null, late, cancelled: !!h.cancelled, url: h.url, laws: (h.laws || []).filter(l => l.duty_sections), storting };
   }
   const empty = () => ({ v: 1, area: "", kommune: "", duties: [], from: "", when: "", answer: "", partners: "", why: "", view: "", gives: "", costs: "", changes: "" });
   const missingOf = (m, s) => [s.answer ? null : "Dere har ikke valgt om dere vil svare.", m.end || s.when.trim() ? null : "Fristen er ikke fylt ut.", s.from.trim() ? null : "Avsender er ikke fylt ut.", s.answer === "no" ? null : !s.view ? "Dere har ikke valgt hva dere mener." : null].filter(Boolean);
@@ -88,5 +90,5 @@ async function hearingBench(id) {
     nameOf: () => m.title, tidy: s => { if (!kommuner.some(k => k.code === s.kommune)) s.kommune = ""; if (!areas.some(a => a.id === s.area)) s.area = ""; if (!ANSWERS.some(a => a[0] === s.answer)) s.answer = ""; if (!VIEWS.some(v => v[0] === s.view)) s.view = ""; place(s); },
     filled: ui => { place(ui.s); for (const fill of questions) fill(); }, visited: "Svar: " + short(m.title, 24), bodies: [body, all],
     heads: () => [el("p", {}, link("horinger", "Alle høringer")), el("p", { class: "overline" }, "Arbeidsbenk · høringssvar"), el("h1", { class: "small" }, "Hva skal vi svare?"), el("p", { class: "lead" }, m.title),
-      el("p", { class: "wb-when" }, el("strong", {}, "Frist: "), m.end ? dayAndHour(hearingEnd(h)) + (m.late ? "" : ", " + daysLeft(hearingEnd(h), now)) : "ikke oppgitt av kilden"), m.cancelled ? el("p", { class: "note" }, "Høringen er avlyst.") : m.late ? el("p", { class: "note" }, "Fristen er ute.") : null] });
+      el("p", { class: "wb-when" }, el("strong", {}, m.whenIs + ": "), m.end ? dayAndHour(hearingEnd(h)) + (m.late ? "" : ", " + daysLeft(hearingEnd(h), now)) : "ikke oppgitt av kilden"), m.cancelled ? el("p", { class: "note" }, "Høringen er avlyst.") : m.late ? el("p", { class: "note" }, "Fristen er ute.") : null] });
 }
