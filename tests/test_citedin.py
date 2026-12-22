@@ -83,6 +83,13 @@ def test_a_page_older_than_the_law_means_the_act_before_it(linker: Linker):
     assert tie(linker, "Se opplæringsloven § 4-1.", "2018-05-01") == [] and linker.not_tied == {"document_newer_than_page": 1}
 
 
+def test_an_act_with_several_dates_counts_from_the_earliest():
+    """As the regulation on fosterhjem of 2023: valid_from is empty, and the words of 2017 mean the one before it."""
+    documents = [{**d, "valid_from": None, "date_in_force_raw": "2024-01-01, 2026-07-01"} if d["id"] == OPPL else d for d in DOCUMENTS]
+    for day, tied in (("2017-11-27", 0), ("2024-01-01", 1)):
+        assert len(tie(Linker(documents, SECTIONS, CHANGES), "Se opplæringsloven § 4-1.", day)) == tied, day
+
+
 def test_a_section_changed_later_is_tied_and_says_when(linker: Linker):
     [row] = linker.tie([{"text": "Se barnehageloven § 1.", "heading": None, "anchor": None}], "2025-03-18")
     assert row["section_changed_since"] == "2026-08-01" and row["cited_as"] == "barnehageloven § 1"
@@ -98,6 +105,11 @@ def test_a_regulation_under_an_act_is_not_the_act(linker: Linker):
 def test_a_repealed_section_in_a_range_is_not_tied():
     sections = [{**s, "status": "repealed" if s["number"] == "32" else "in_force"} for s in SECTIONS]
     assert tie(Linker(DOCUMENTS, sections, CHANGES), "Se barnehageloven §§ 31 til 33.") == [("64 31", "cited_in_text"), ("64 33", "cited_in_text")]
+
+
+def test_the_words_shown_have_the_sections_letter(linker: Linker):
+    [row] = linker.tie([{"text": "Se barnehageloven § 14 a tredje ledd.", "heading": None, "anchor": None}], "2026-10-01")
+    assert (row["section_id"].rsplit("-", 1)[1], row["cited_as"]) == ("14a", "barnehageloven § 14 a")
 
 
 def test_a_page_without_a_date_is_not_tied(linker: Linker):
