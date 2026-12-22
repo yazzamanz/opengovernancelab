@@ -16,6 +16,7 @@ LOVTIDEND = "Kilde: Lovdata, Norsk Lovtidend avd. I (Lovdatas åpne data)."
 LOVTIDEND_II = "Kilde: Lovdata, Norsk Lovtidend avd. II (Lovdatas åpne data)."
 STORTINGET = "Kilde: Stortinget, data.stortinget.no (NLOD)."
 SSB = "Kilde: Statistisk sentralbyrå, KOSTRA (tabell 12367, 12364, 14522, 11980, 12275, 12003) og befolkning."
+SSB_INDICATORS = "Kilde: Statistisk sentralbyrå, KOSTRA (tabell 13124)."
 FDK = "Kilde: Digitaliseringsdirektoratet, Felles datakatalog (data.norge.no)."
 DRAFTS = "Utkast skrevet av en språkmodell, med sitater fra Lovdatas data."
 LOVDATA = "Inneholder data under Norsk lisens for offentlige data (NLOD 2.0) tilgjengeliggjort av Stiftelsen Lovdata."
@@ -23,7 +24,7 @@ LOVDATA = "Inneholder data under Norsk lisens for offentlige data (NLOD 2.0) til
 
 def _build(args: argparse.Namespace) -> int:
     # The steps read the sources and need the parser; loading and serving a build do not, so they are imported here.
-    from .steps import changedsections, changes, duties, euacts, forms, inforcedecrees, kor, kostrafunctions, lawcases, lawgraph, localregulations, markings, modeltext, origin, reporting, rundskrivcomments, screening, servicecosts, services, supervision
+    from .steps import changedsections, changes, duties, euacts, forms, inforcedecrees, kor, kostrafunctions, kostraindicators, lawcases, lawgraph, localregulations, markings, modeltext, origin, reporting, rundskrivcomments, screening, servicecosts, services, supervision
 
     steps = [lawgraph.run, euacts.run, changes.run]
     if args.forms or args.form_links:
@@ -93,6 +94,14 @@ def _build(args: argparse.Namespace) -> int:
         inputs.append(Input(name=kostrafunctions.INPUT, path=str(args.kostra_functions), source="ssb-kostra", licence="CC-BY-4.0 (as SSB states it; not marked verified in the contract)",
                             licence_verified=False, attribution=SSB, content_sha256=kostrafunctions.records_sha256(args.kostra_functions), sha256_covers=kostrafunctions.COVERS))
         steps.append(kostrafunctions.run)  # after services: it names the service types of each function
+    if args.kostra_indicators:
+        # Figures of SSB's beside the section each bears on (issue #233). SSB states CC BY 4.0; the contract does not mark it verified. The ties
+        # are this project's own draft and travel with the code.
+        inputs.append(Input(name=kostraindicators.TIES, path=str(kostraindicators.TIES_FILE), source="this project's ties from KOSTRA cells to sections, unreviewed",
+                            licence="Apache-2.0", licence_verified=False, attribution="Koblingene er prosjektets utkast og er ikke validert."))
+        inputs.append(Input(name=kostraindicators.FIGURES, path=str(args.kostra_indicators), source="ssb-kostra", licence="CC-BY-4.0 (as SSB states it; not marked verified in the contract)",
+                            licence_verified=False, attribution=SSB_INDICATORS, content_sha256=kostraindicators.records_sha256(args.kostra_indicators), sha256_covers=kostraindicators.COVERS))
+        steps.append(kostraindicators.run)
     if args.duties:
         # This project's own reading of the laws in the graph: the words are Lovdata's, the marking is ours and is not reviewed.
         inputs.append(Input(name=duties.INPUT, path=str(args.duties), source="lovdata, read by ogl_ontology.duties", licence="NLOD-2.0",
@@ -238,6 +247,7 @@ def main(argv: list[str] | None = None) -> int:
     build.add_argument("--service-types", type=Path, help="service_types.jsonl from python -m ogl_ontology.services: the project's draft list of the services of kommuner")
     build.add_argument("--catalogue-services", type=Path, help="fdk_services.jsonl from python -m public_services fdk: the services in Felles datakatalog")
     build.add_argument("--kostra-functions", type=Path, help="ssb_kostra_function_totals.jsonl from python -m ssb_pxweb function-totals: the whole country's spending per KOSTRA function")
+    build.add_argument("--kostra-indicators", type=Path, help="ssb_duty_indicators.jsonl from python -m ssb_pxweb duty-indicators: KOSTRA figures per kommune, set beside the sections they bear on")
     build.add_argument("--duties", type=Path, help="kommune_duty_sections.jsonl from python -m ogl_ontology.duties, run on the same graph")
     build.add_argument("--rundskriv-comments", type=Path, help="helsedirektoratet_commentaries.jsonl from python -m helsedirektoratet commentaries")
     build.add_argument("--udir-guidance", type=Path, help="udir_guidance.jsonl from python -m udir guidance")

@@ -12,6 +12,7 @@ from pathlib import Path
 
 import pytest
 
+from ogl_publish.steps.kostraindicators import TIES_FILE
 from ssb_pxweb import indicators
 from ssb_pxweb.__main__ import INDICATORS_FILE, run_duty_indicators
 from test_ssb_service_users import FakeSsb
@@ -42,8 +43,10 @@ def test_the_draft_is_marked_and_says_who_chose_each_table():
         assert m["rule"] is None or m["rule"]["kind"] in runner.RULES
 
 
-def test_the_connector_fetches_the_cells_the_draft_uses_and_no_others():
+def test_the_connector_fetches_the_cells_the_two_drafts_use_and_no_others():
     used = {(m["table"], c, tuple(sorted(m["dimensions"].items()))) for m in MEASURES for c in m["contents"].values()}
+    ties = json.loads(TIES_FILE.read_text("utf-8"))["ties"]   # the build's own list (tests/test_kostra_indicators.py)
+    used |= {(t["table"], t["contents"], tuple(sorted(t["dimensions"].items()))) for t in ties}
     fetched = {(table, c, tuple(sorted(zip(spec["select"], codes)))) for table, spec in indicators.TABLES.items()
                for c in spec["contents"] for codes in product(*spec["select"].values())}
     assert used == fetched

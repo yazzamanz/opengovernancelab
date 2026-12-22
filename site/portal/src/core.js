@@ -253,13 +253,13 @@ const itOf = d => IT[d.kind] || ["dokumentet", "Dokumentet"];
 const kindOfId = id => String(id || "").startsWith("law:") ? "law" : "forskrift";
 // A decree in Norsk Lovtidend can have set the law in force while the field lags (issue #283): decree is {state, date, in_part}.
 // "set" replaces the words "ikke i kraft"; "ahead" gives the date the field lacks. Neither says that the whole law is meant.
-function inForceTag(state, next, kind, decree) {
-  if (state === "not_in_force" && decree && decree.state === "set") return el("span", { class: "tag warn" }, (decree.in_part ? "Delvis satt i kraft" : "Helt eller delvis satt i kraft") + " ved forskrift fra " + day(decree.date));
+function inForceWords(state, next, kind, decree) {
+  if (state === "not_in_force" && decree && decree.state === "set") return (decree.in_part ? "Delvis satt i kraft" : "Helt eller delvis satt i kraft") + " ved forskrift fra " + day(decree.date);
   const from = next || (decree && decree.state === "ahead" ? decree.date : null);
-  if (state === "not_in_force") return el("span", { class: "tag warn" }, (kind === "law" ? "Vedtatt, ikke i kraft" : "Ikke i kraft") + (from ? " før " + day(from) : ""));
-  if (state === "in_force_in_part") return el("span", { class: "tag warn" }, "Bare delvis i kraft");
-  return null;
+  if (state === "not_in_force") return (kind === "law" ? "Vedtatt, ikke i kraft" : "Ikke i kraft") + (from ? " før " + day(from) : "");
+  return state === "in_force_in_part" ? "Bare delvis i kraft" : null;
 }
+function inForceTag(...about) { const words = inForceWords(...about); return words ? el("span", { class: "tag warn" }, words) : null; }
 // The decrees themselves, as Lovtidend has them: title, id, the day announced and the field "I kraft fra" as written.
 function decreeList(d) {
   const found = d.in_force_decrees;
