@@ -79,3 +79,10 @@ def test_the_build_script_runs_the_helsedirektoratet_connector_before_the_build(
     connector = script.index("-m helsedirektoratet commentaries")
     assert connector < script.index("-m ogl_publish build")
     assert 'OGL_HELSEDIR_DIR' in script
+
+
+def test_the_build_script_starts_udir_early_and_waits_for_it_before_the_build():
+    """Twelve minutes of polite reading runs beside the rest; a failure must stop the build, not leave the documents out (#152)."""
+    script = SCRIPT.read_text("utf-8")
+    assert script.index("-m udir guidance") < script.index('step "Lovdata\'s packs"') < script.index('wait "$udir_pid"') < script.index("-m ogl_publish build")
+    assert "OGL_UDIR_DIR" in script

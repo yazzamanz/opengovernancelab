@@ -92,6 +92,46 @@
      }
     }
    }
+  },
+  {
+   "method_version": 3,
+   "rests_on": {},
+   "labelled_on": "2026-12-22",
+   "sample": "277e7d52d006995aba4db447e6e9b8455ecb0e314807ec03878919a48ba5f1ba",
+   "labels": {
+    "builder": "9e4c20224c16f0c94994dfeaf286001492c1f9f9f3e0fce8b63aaefdb132bcfb",
+    "second_reader": "b3062aeccd9cd259057f51b8816918fc241aba995f43b172a72e8782cc4480f3"
+   },
+   "pool": {
+    "tied": 563,
+    "newly_refused": 14
+   },
+   "figures": {
+    "builder": {
+     "tied": {
+      "yes": 38,
+      "labelled": 40,
+      "drawn": 40
+     },
+     "newly_refused": {
+      "yes": 0,
+      "labelled": 14,
+      "drawn": 14
+     }
+    },
+    "second_reader": {
+     "tied": {
+      "yes": 38,
+      "labelled": 40,
+      "drawn": 40
+     },
+     "newly_refused": {
+      "yes": 0,
+      "labelled": 14,
+      "drawn": 14
+     }
+    }
+   }
   }
  ]
 }

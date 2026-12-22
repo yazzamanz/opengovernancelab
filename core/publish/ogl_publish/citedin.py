@@ -38,6 +38,7 @@ from typing import Any
 
 from ogl_ontology.ids.citation import name_key
 
+from .inforce import read as read_in_force
 from .modeltext import Sources
 
 METHOD = "section_named_in_a_public_bodys_document"
@@ -103,6 +104,12 @@ def binding_words(passages: Iterable[Mapping[str, Any]]) -> str | None:
     return None
 
 
+def _with_letter(words: str, text: str, end: int, number: str) -> str:
+    """The citation with the letter of its last section, when the page writes it after a space: "§ 14 a"."""
+    letter = re.match(r"\s([a-zæøå])(?!\w)", text[end:], re.IGNORECASE)
+    return words + letter[0] if letter and number.endswith(letter[1].lower()) and not words.lower().endswith((letter[1].lower(), " " + letter[1].lower())) else words
+
+
 class Linker:
     """Ties pages to sections of one build. ``not_tied`` counts what was not, by reason; ``refused`` lists the places where
     the number was found in the build and the page is still not tied to it, as (reason, section, words, heading)."""
@@ -126,7 +133,8 @@ class Linker:
     def _moment(self, section: str, page_day: str) -> tuple[str | None, str | None]:
         """Why a page last changed on ``page_day`` cannot be tied to the section, or the day the section was last changed after it."""
         document = self.sources.documents[self.sources.sections[section]["document_id"]]
-        if (document.get("valid_from") or "") > page_day:
+        # valid_from is empty for an act with several dates ("2023-01-01, 2023-07-01, Kongen bestemmer"); the earliest counts.
+        if (document.get("valid_from") or "") > page_day or read_in_force(document.get("date_in_force_raw"), page_day)["state"] == "not_in_force":
             return "document_newer_than_page", None
         today = document.get("in_force_as_of") or "9999"
         number = re.sub(r"\s+", "", self.sources.sections[section]["number"]).lower()
@@ -170,7 +178,7 @@ class Linker:
                 continue
             if not mention.named and mention.readable and document and end <= mention.start and _JOINED.fullmatch(text, end, mention.start):
                 end = mention.end
-                yield basis, document, mention.numbers, text[start:end]
+                yield basis, document, mention.numbers, _with_letter(text[start:end], text, end, mention.numbers[-1])
                 continue
             start, end, document = mention.start, mention.end, None
             if not mention.named:
@@ -186,7 +194,7 @@ class Linker:
                 document = None
             else:
                 basis = "regulation_under_the_law" if document.startswith("law:") and _REGULATION_UNDER.search(text, 0, start) else "cited_in_text"
-                yield basis, document, mention.numbers, mention.text
+                yield basis, document, mention.numbers, _with_letter(mention.text, text, end, mention.numbers[-1])
 
     def tie(self, passages: Iterable[Mapping[str, Any]], page_day: str | None, names: Mapping[str, str] | None = None) -> list[dict[str, Any]]:
         """One row for each section the page names: the first place it does, and the publisher's own link before a citation.
