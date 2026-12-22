@@ -345,6 +345,16 @@ function commentsOnly(body) {
         ? el("details", { class: "lawtext" }, el("summary", {}, "Vis hele kommentaren (" + number(c.comment.length) + " tegn)"), el("div", { class: "text" }, c.comment))
         : el("div", { class: "text" }, c.comment))));
 }
+// Pages on a publisher's list that this build could not read (api.comments_not_read). Where rows are shown this stands among
+// the caveats. Where none are, one of those pages may be why, and nothing in the data says for which section: so it is said on all.
+const saysNotRead = line => line.includes("kunne ikke leses da dataene ble hentet");
+function notReadBlock(body, what) {
+  const lines = body ? (body.caveats_nb || []).filter(saysNotRead) : [];
+  return lines.length ? el("section", { class: "group", id: "liste-ikke-lest", tabindex: "-1", "aria-label": "Rundskriv og veiledere som ikke er lest" },
+    el("h3", {}, "Rundskriv og veiledere"),
+    el("p", { class: "soft" }, "Ingen av dokumentene som er lest, nevner " + what + ". Men ikke alle sidene kunne leses, og en av dem kan gjøre det:"),
+    el("div", { class: "note", role: "note" }, el("ul", {}, lines.map(line => el("li", {}, line))))) : null;
+}
 // The rundskriv and veiledere that name the section: one entry for each document, with the pages of it that do. The kind of
 // document, its date and its status are the publisher's words. Whether it is binding is said only in the document's own words.
 function documentsIn(rows) {

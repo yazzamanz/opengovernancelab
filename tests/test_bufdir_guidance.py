@@ -12,9 +12,11 @@ from ogl_publish import api, privacy
 from ogl_publish.build import Build, Input
 from ogl_publish.modeltext import Sources
 from ogl_publish.ownnames import own_names
+from ogl_publish.portal import page as portal_page
 from ogl_publish.steps import rundskrivcomments as step
 
 from test_bufdir import CIRCULAR, CIRCULAR_PAGE, GUIDE, GUIDE_PAGE, LETTER, LETTER_PAGE
+from test_portal_reader import ROOT
 from test_rundskriv_comments_portal import find, needs_node, render, text
 
 NEW, KOMMUNE, FOSTER, RIGHTS = "law:2021-06-18-97", "law:2018-06-22-83", "forskrift:2023-10-13-1632", "forskrift:2022-12-20-2358"
@@ -189,3 +191,19 @@ def test_the_caveat_stands_on_the_section_and_on_the_law(built):
             "provenance": [{"input": "bufdir_documents", "attribution": step.BUFDIR.attribution, "licence": None, "licence_verified": False}]}
     for view in ("commentsBlock", "commentedSections"):
         assert caveat in text(render(view, body)), view
+
+
+@needs_node
+def test_a_section_with_no_document_says_that_a_page_was_not_read(built):
+    notes = {"guidance": {"bufdir_documents": {"issuer": "Bufdir", "pages_not_read": [{"title": "Samværsveilederen", "document_url": "a", "reason": "moved"}]}}}
+    [(english, norwegian)] = api.comments_not_read(Database(notes)).items()
+    fixed = api.NORWEGIAN[api.COMMENTS_ARE]
+    empty = {"data": [], "caveats": [api.COMMENTS_ARE, english], "caveats_nb": [fixed, norwegian], "statements": {}, "provenance": []}
+    words = text(render("notReadBlock", {"__args": [empty, "paragrafen"]}))
+    assert norwegian in words and "Ingen av dokumentene som er lest, nevner paragrafen." in words and fixed not in words   # only what this block is about
+    page = portal_page(ROOT / "site" / "portal")
+    for view, what in (("commentsBlock", "paragrafen"), ("commentedSections", "en paragraf her")):
+        assert f'commented ? {view}(commented) : null, commented ? null : notReadBlock(comments, "{what}")' in page
+    # nothing when every page was read, and nothing in a build with no rundskriv at all
+    for body in ({**empty, "caveats_nb": [fixed]}, None):
+        assert render("notReadBlock", {"__args": [body, "paragrafen"]}) is None
