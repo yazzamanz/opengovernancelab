@@ -17,12 +17,13 @@ STORTINGET = "Kilde: Stortinget, data.stortinget.no (NLOD)."
 SSB = "Kilde: Statistisk sentralbyrå, KOSTRA (tabell 12367, 12364, 14522, 11980, 12275, 12003) og befolkning."
 FDK = "Kilde: Digitaliseringsdirektoratet, Felles datakatalog (data.norge.no)."
 DRAFTS = "Utkast skrevet av en språkmodell, med sitater fra Lovdatas data."
+LINK_CHECK = "Prosjektets egen kontroll av lenkene på portalen."
 LOVDATA = "Inneholder data under Norsk lisens for offentlige data (NLOD 2.0) tilgjengeliggjort av Stiftelsen Lovdata."
 
 
 def _build(args: argparse.Namespace) -> int:
     # The steps read the sources and need the parser; loading and serving a build do not, so they are imported here.
-    from .steps import changedsections, changes, duties, euacts, forms, inforcedecrees, kor, kostrafunctions, lawcases, lawgraph, modeltext, origin, reporting, rundskrivcomments, screening, servicecosts, services, supervision
+    from .steps import changedsections, changes, duties, euacts, forms, inforcedecrees, kor, kostrafunctions, lawcases, lawgraph, linkstatus, modeltext, origin, reporting, rundskrivcomments, screening, servicecosts, services, supervision
 
     steps = [lawgraph.run, euacts.run, changes.run]
     if args.forms or args.form_links:
@@ -119,6 +120,12 @@ def _build(args: argparse.Namespace) -> int:
                                 attribution=publisher.attribution, content_sha256=rundskrivcomments.records_sha256(path), sha256_covers=rundskrivcomments.COVERS))
     if args.rundskriv_comments or args.udir_guidance or args.nav_guides or args.nav_statements:
         steps.append(rundskrivcomments.run)  # one table for all of them
+    if args.link_status:
+        # What each outside link answered when scripts/link_status.py last asked (issue #424). It is this project's own check; no
+        # publisher states a licence for the titles of their pages in it, so it is not marked as verified (rule 6).
+        inputs.append(Input(name=linkstatus.INPUT, path=str(args.link_status), source="this project's link check", licence=None, licence_verified=False,
+                            attribution=LINK_CHECK, retrieved_at=linkstatus.checked_on(args.link_status)))
+        steps.append(linkstatus.run)
     if args.model_drafts:
         # Texts a language model wrote earlier, each let in only through the gate (issue #256). They are marked as AI and
         # unreviewed; no model is called here. No publisher states a licence for the file, so it is not marked as verified (rule 6).
@@ -226,6 +233,7 @@ def main(argv: list[str] | None = None) -> int:
     build.add_argument("--udir-guidance", type=Path, help="udir_guidance.jsonl from python -m udir guidance")
     build.add_argument("--nav-guides", type=Path, help="nav_guides.jsonl from python -m nav_no guides")
     build.add_argument("--nav-statements", type=Path, help="nav_statements.jsonl from python -m nav_no statements")
+    build.add_argument("--link-status", type=Path, help="link_status.jsonl from scripts/link_status.py: what each outside link answered when it was last asked")
     build.add_argument("--model-drafts", type=Path, help="a file of texts a language model wrote, one JSON object per line; each is checked by ogl_publish.modeltext")
     build.add_argument("--retrieved-at", help="when the packs were fetched")
     build.add_argument("--out", type=Path, required=True, help="the folder that holds builds")

@@ -64,8 +64,9 @@ def test_the_build_script_passes_every_input_the_build_takes():
 
     from ogl_publish import __main__ as cli
 
+    # --link-status is made by hand until the build script reads a stored copy of the check (issue #424).
     source = Path(cli.__file__).read_text("utf-8")
-    options = set(re.findall(r'build\.add_argument\("(--[a-z-]+)"', source)) - {"--out", "--publish", "--retrieved-at", "--model-drafts"}
+    options = set(re.findall(r'build\.add_argument\("(--[a-z-]+)"', source)) - {"--out", "--publish", "--retrieved-at", "--model-drafts", "--link-status"}
     assert "--rundskriv-comments" in options
     script = SCRIPT.read_text("utf-8")
     call = script[script.index("-m ogl_publish build"):]

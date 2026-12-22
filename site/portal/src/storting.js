@@ -29,7 +29,7 @@ async function lawDecisionView(id) {
   visit(words);
   const act = a => el("li", {}, a.in_build ? link("document/" + enc(a.act_id), a.title || actWords(a.act_id.replace(/^law:/, "lov/"))) : (a.title || actWords(a.act_id.replace(/^law:/, "lov/"))),
     el("span", { class: "tag", style: "margin-left:8px" }, actWords(a.act_id.replace(/^law:/, "lov/"))),
-    el("div", { class: "soft" }, a.named.flatMap((n, i) => [i ? " · " : "", n.url ? el("a", { href: n.url, rel: "noopener" }, n.text) : n.text]), a.proposed_by ? " · fremmet av " + a.proposed_by : "",
+    el("div", { class: "soft" }, a.named.flatMap((n, i) => [i ? " · " : "", outside(n.url, n.text)]), a.proposed_by ? " · fremmet av " + a.proposed_by : "",
       a.in_build ? "" : " · loven er ikke blant gjeldende lover i dataene (en endringslov står ikke der)"));
   const vote = v => el("li", {}, v.topic || "Votering uten oppgitt tema",
     el("span", { class: "tag" + (v.adopted ? " ok" : ""), style: "margin-left:8px" }, v.adopted === null ? "utfall ikke oppgitt" : v.adopted ? "vedtatt" : "ikke vedtatt"),
@@ -41,10 +41,10 @@ async function lawDecisionView(id) {
     // Stortinget gives it, unchanged, in the tooltip of the case type, and is not set in the line as if it were text.
     el("p", { class: "soft" }, [c.case_type ? el("span", { title: c.procedure ? "Saksgangen slik Stortinget navngir den: " + c.procedure : null }, c.case_type) : null,
       c.finished === true ? "ferdig behandlet" : c.finished === false ? "ikke ferdig behandlet" : null].filter(Boolean).flatMap((x, i) => i ? [" · ", x] : [x]), " · ",
-      el("a", { href: c.url, rel: "noopener" }, "saken hos Stortinget")),
+      outside(c.url, "saken hos Stortinget")),
     c.summary ? el("details", {}, el("summary", {}, "Stortingets korte omtale av vedtaket"), el("p", { class: "soft", style: "white-space:pre-line" }, c.summary)) : null,
     el("h3", {}, "Dokumentene i saken (" + number(c.documents.length) + ")"),
-    el("ul", { class: "list" }, c.documents.map(p => el("li", {}, p.url ? el("a", { href: p.url, rel: "noopener" }, p.text) : p.text, el("span", { class: "tag", style: "margin-left:8px" }, DOCUMENT_KIND[p.kind] || p.kind)))),
+    el("ul", { class: "list" }, c.documents.map(p => el("li", {}, outside(p.url, p.text), el("span", { class: "tag", style: "margin-left:8px" }, DOCUMENT_KIND[p.kind] || p.kind)))),
     el("h3", {}, "Behandlingen, dato for dato (" + number(c.events.length) + ")"),
     el("p", { class: "soft" }, "Trinnene heter det Stortinget kaller dem."),
     // Stortinget's code for each event (REFS, BEH1LOV, …) is not explained by Stortinget and is not shown as text (issue #224);
@@ -55,7 +55,7 @@ async function lawDecisionView(id) {
       : el("p", { class: "soft" }, "Stortinget oppgir ingen voteringer for saken."));
   show(trailBar(), el("p", {}, el("span", { class: "tag strong" }, "Lovvedtak"), el("span", { class: "tag" }, "sesjon " + sessionWords(d.session))),
     el("p", { class: "overline" }, "Fra forslag til vedtak"), el("h1", { class: "small" }, words),
-    el("p", {}, el("a", { href: d.law_decision_url, rel: "noopener" }, "Åpne lovvedtaket hos Stortinget"), " · ", link("law-decisions", "Alle lovvedtak i sesjonene som er lest")),
+    el("p", {}, outside(d.law_decision_url, "Åpne lovvedtaket hos Stortinget"), " · ", link("law-decisions", "Alle lovvedtak i sesjonene som er lest")),
     el("section", { class: "group" }, el("h2", { class: "small" }, d.acts.length > 1 ? "Lovene vedtaket ble til (" + number(d.acts.length) + ")" : "Loven vedtaket ble til"),
       d.acts.length ? [el("p", { class: "soft" }, "Slik Lovdata oppgir det i lovens hode i Norsk Lovtidend."), el("ul", { class: "list" }, d.acts.map(act))]
         : el("p", { class: "soft" }, "Ingen lov i Norsk Lovtidend oppgir dette vedtaket i dataene. Det sier ikke at vedtaket ikke ble til en lov: den kan være kunngjort etter at filene ble hentet.")),
