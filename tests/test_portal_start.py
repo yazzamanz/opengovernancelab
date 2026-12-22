@@ -43,7 +43,8 @@ def test_lover_has_a_start_of_its_own_and_the_list_of_changes_keeps_its_address(
 
 STAND_IN = """
 class Element { constructor(tag) { this.tag = tag; this.attrs = {}; this.children = []; this.nodeType = 1; this.className = ""; this.value = ""; }
-  setAttribute(k, v) { this.attrs[k] = String(v); } append(...n) { this.children.push(...n); } replaceChildren(...n) { this.children = n; } addEventListener() {} }
+  setAttribute(k, v) { this.attrs[k] = String(v); } append(...n) { this.children.push(...n); } replaceChildren(...n) { this.children = n; } get firstChild() { return this.children[0] || null; }
+  addEventListener(kind, run) { (this.on = this.on || {})[kind] = run; } click() { if (this.on && this.on.click) this.on.click({ preventDefault() {} }); } focus() { this.focused = true; } }
 const shown = [];
 const document = { createElement: t => new Element(t), createTextNode: t => ({ nodeType: 3, text: String(t) }), querySelector: () => null, querySelectorAll: () => [], documentElement: { dataset: {} }, addEventListener() {}, title: "",
   getElementById: id => id === "view" ? { replaceChildren: (...n) => { shown.length = 0; shown.push(...n); }, querySelector: () => null, setAttribute() {}, removeAttribute() {}, focus() {} } : new Element("div") };

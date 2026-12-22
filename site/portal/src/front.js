@@ -127,15 +127,18 @@ function startSearch(id, examples) {
 }
 const EXAMPLES = [["search/section/" + encodeURIComponent("matloven § 7"), "matloven § 7"], ["search/section/" + encodeURIComponent("rett til plass i barnehage"), "rett til plass i barnehage"],
   ["search/document/" + encodeURIComponent("barnehageloven"), "barnehageloven, i titler"]];
-// "Sist sett": the reader's last pages, newest first, from their own browser. Shown only when there are any, and the
+// "Sist sett": the pages the reader has looked at, newest first, from their own browser. Shown only when there are any, and the
 // reader can empty the list. It is the reader's history and nothing else: no count, and nothing from the data.
 function seenList() {
   const pages = seen();
   if (!pages.length) return null;
   const box = el("section", { class: "block seen", "aria-labelledby": "sist-tittel" }, el("h2", { id: "sist-tittel" }, "Sist sett"),
     el("ol", {}, pages.map(t => el("li", {}, el("a", { href: t.hash }, t.label)))),
-    el("p", { class: "soft" }, "Sidene du sist åpnet, nyeste først. Listen ligger bare i nettleseren din og sendes ingen steder. ",
-      el("button", { type: "button", onclick: () => { forgetSeen(); box.remove(); } }, "Tøm listen")));
+    el("p", { class: "soft" }, "Sider du har sett på, nyeste først. Listen ligger bare i nettleseren din og sendes ingen steder. ",
+      el("button", { type: "button", onclick: () => {
+        // The box stays and says what happened, and the keyboard stays in it: a box that vanished would drop the focus to the top of the page.
+        const done = el("p", { class: "soft", role: "status", tabindex: "-1" }, "Listen er tømt.");
+        forgetSeen(); box.replaceChildren(box.firstChild, done); done.focus(); } }, "Tøm listen")));
   return box;
 }
 async function home() {
@@ -150,13 +153,13 @@ async function home() {
       el("h1", {}, "Se hva en lovbestemmelse henger sammen med."),
       el("p", { class: "lead" }, "Lovgraf Norge kobler gjeldende lover og sentrale forskrifter sammen, paragraf for paragraf. Alt er lest fra åpne kilder, og hver side viser hvor opplysningene kommer fra.")),
     startSearch("start-q", EXAMPLES),
+    seenList(),   // straight after the search, where a reader who comes back sees it without scrolling
     as ? el("section", { class: "block", id: "bruk", "aria-labelledby": "mine-tittel" }, el("p", { class: "overline" }, "For " + as.name.toLowerCase()), el("h2", { id: "mine-tittel" }, "Oppgavene dine først"),
       el("ul", { class: "tasks" }, mine.map(taskItem))) : null,
     el("section", { class: "block", id: as ? "annet" : "bruk", "aria-labelledby": "bruk-tittel" },
       el("h2", { id: "bruk-tittel" }, as ? "Alt annet du kan gjøre" : "Dette kan du gjøre nå"),
       as ? null : el("p", { class: "soft" }, "Oppgavene står under det de gjelder. Med «Vis som» øverst kan du få oppgavene for din rolle først: kommuneleder, utreder, høringsinstans og flere."),
       taskGroups(rest, FIRST_THING[role])),
-    seenList(),
     el("p", { class: "soft" }, "Tallene fra datagrunnlaget, kildene og det vi arbeider med, står under ", link("om-dataene", "Om dataene"), "."));
   let body = null;
   try { body = await api("/build"); } catch (error) { body = null; }

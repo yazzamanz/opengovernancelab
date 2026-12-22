@@ -180,7 +180,7 @@ async function section(id) {
     s.number_first ? el("p", { class: "soft" }, "Denne posten står for paragrafene " + s.number_first + " til " + s.number_last + ".") : null,
     el("div", { class: "explorer" },
       el("div", { class: "not-in-note" }, el("p", { class: "overline" }, "Utforsker"), el("h2", { class: "small" }, "Paragrafen og det den henger sammen med"),
-        el("p", { class: "soft" }, "Velg en boks for å sette den i midten. Stien øverst viser veien du har gått."), focusGraph({ label: name, sub: law }, groups)),
+        el("p", { class: "soft" }, "Velg en boks for å sette den i midten."), focusGraph({ label: name, sub: law }, groups)),
       impact),
     el("details", { class: "lawtext", open: s.text && s.text.length < 1200 ? "" : null }, el("summary", {}, "Paragrafens tekst"),
       s.text ? el("div", { class: "text" }, s.text) : el("p", { class: "soft" }, "Ingen tekst i datagrunnlaget for denne paragrafen.")),

@@ -17,7 +17,7 @@ RUN = """
   const out = {};
   const page = async () => { await home(); const root = { nodeType: 1, tag: "root", children: shown.filter(Boolean) };
     const box = all(root, "section").find(s => s.className === "block seen");
-    return box ? { heading: all(box, "h2").map(text), links: all(box, "a").map(a => [a.attrs.href, text(a)]), words: all(box, "p").map(text).join(" "), buttons: all(box, "button").map(text) } : null; };
+    return box ? { before: shown.filter(Boolean).findIndex(n => n === box) < shown.filter(Boolean).findIndex(n => n.attrs && n.attrs.id === "bruk"), heading: all(box, "h2").map(text), links: all(box, "a").map(a => [a.attrs.href, text(a)]), words: all(box, "p").map(text).join(" "), buttons: all(box, "button").map(text) } : null; };
   out.none = await page();
   out.bar = trailBar();
   for (const [hash, label] of [["#section/a", "§ 1 Første lov"], ["#document/b", "Andre lov"], ["#section/a", "§ 1 Første lov"], ["#kommune/c", "Oppgaver: Tredje"]]) { location.hash = hash; visit(label); }
@@ -33,7 +33,9 @@ RUN = """
   out.broken = await page();
   store["lovgraf.sist"] = JSON.stringify({ hash: "#a", label: "ikke en liste" });
   out.notList = await page();
-  location.hash = "#document/b"; visit("Andre lov"); forgetSeen();
+  location.hash = "#document/b"; visit("Andre lov"); await home();
+  { const box = shown.filter(Boolean).find(n => n.className === "block seen"), button = all(box, "button")[0];
+    button.click(); out.pressed = { words: text(box), status: all(box, "p").map(p => [p.attrs.role, p.attrs.tabindex, p.focused === true]), links: all(box, "a").length, kept: "lovgraf.sist" in store }; }
   out.emptied = [await page(), "lovgraf.sist" in store];
   process.stdout.write(JSON.stringify(out));
 })();
@@ -66,6 +68,28 @@ def test_the_box_says_where_the_list_is_kept_and_lets_the_reader_empty_it(seen: 
     assert "bare i nettleseren din" in seen["some"]["words"] and "sendes ingen steder" in seen["some"]["words"]
     assert seen["some"]["buttons"] == ["Tøm listen"]
     assert seen["emptied"] == [None, False]
+
+
+def test_emptying_the_list_says_so_and_keeps_the_keyboard_in_the_box(seen: dict):
+    """The box does not vanish under the reader: it says the list is emptied, and that line has the focus."""
+    pressed = seen["pressed"]
+    assert pressed["words"] == "Sist settListen er tømt." and pressed["links"] == 0 and pressed["kept"] is False
+    assert pressed["status"] == [["status", "-1", True]]
+
+
+def test_the_list_stands_straight_after_the_search_and_before_the_tasks(seen: dict):
+    assert seen["some"]["before"] is True
+
+
+def test_the_words_say_pages_looked_at_and_not_every_page_opened(seen: dict):
+    """Only views that have a name of their own are kept, so the page does not say "the pages you last opened"."""
+    assert "Sider du har sett på, nyeste først." in seen["some"]["words"] and "sist åpnet" not in seen["some"]["words"]
+
+
+def test_no_page_text_points_to_a_trail_that_is_not_there():
+    for path in sorted(SRC.glob("*.js")) + [SRC / "page.html"]:
+        words = path.read_text("utf-8")
+        assert not re.search(r"\b[Ss]tien\b|Din sti|veien du har gått", words), path.name
 
 
 def test_the_list_is_short_and_the_front_page_and_a_page_without_a_name_are_not_in_it(seen: dict):

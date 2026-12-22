@@ -226,7 +226,7 @@
   /* "Sist sett" on the start page (issue #299): the reader's last pages in columns that fold to one */
   .seen ol { list-style: none; margin: 8px 0 10px; padding: 0; display:grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: 0 32px; }
   .seen li { padding: 8px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
-  .seen + p { margin-top: 20px; }
+  section.block.seen { margin-top: 28px; }
   .explorer { display:grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 20px; align-items: start; margin: 8px 0 20px; }
   @media (max-width: 58rem) { .explorer { grid-template-columns: minmax(0, 1fr); } }
   .charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin: 12px 0; }
