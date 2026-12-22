@@ -42,7 +42,8 @@ def with_guidance(tmp: Path, pages: list[dict] = PAGES, comments: bool = True, o
         build.inputs = [i for i in build.inputs if i.name != rc.INPUT]
     path = tmp / "udir.jsonl"
     path.write_text("".join(json.dumps(p) + "\n" for p in pages), "utf-8")
-    build.inputs.append(Input(name=rc.UDIR.input, path=str(path), source="udir", licence=None, licence_verified=False, attribution=rc.UDIR.attribution))
+    build.inputs.append(Input(name=rc.UDIR.input, path=str(path), source="udir", licence=None, licence_verified=False, attribution=rc.UDIR.attribution,
+                              retrieved_at=rc.fetched_on(path)))
     build.input_sha256[rc.UDIR.input] = rc.records_sha256(path)
     rc.run(build, options or {"fewest_rundskriv_comments": 1, "fewest_guidance_pages": 1, "fewest_guidance_rows": 1})
     return build
@@ -113,6 +114,7 @@ def test_the_section_lists_each_document_once_apart_from_the_comments(built):
     assert "Helsedirektoratets kommentar" in text(comments) and "Utdanningsdirektoratet" not in text(comments)
     assert "Rundskriv og veiledere som nevner paragrafen (1)" in words and "Ikke validert" in words and "Lisens ikke bekreftet" in words
     assert "Helsedirektoratet" not in words and "Kilde: Utdanningsdirektoratet. Lisens: ikke oppgitt (prosjektet har ikke funnet noen lisens fra utgiveren)" in words
+    assert "Hentet fra utgiveren 22.12.2026." in words and "Hentet fra utgiveren" not in text(comments)   # the day the stored copy was read
     assert "utgiveren kaller det «Rundskriv»" in words and "nevner «prøveloven § 1»" in words and "sist endret 17.4.2026" in words
     assert "Om det er bindende, sier dokumentet selv: Rundskrivet er ikke rettslig bindende." in words
     assert words.count("Paragrafen er endret etter det (1.1.2021)") == 1               # only the page from 2019

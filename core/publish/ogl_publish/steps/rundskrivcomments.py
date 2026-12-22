@@ -145,6 +145,11 @@ def records_sha256(path: str | Path) -> str:
     return digest.hexdigest()
 
 
+def fetched_on(path: str | Path) -> str | None:
+    """The day the records were read from the publisher, the earliest when there are more. A day and not a time: the portal shows it."""
+    return min((record["provenance"]["retrieved_at"][:10] for record in _lines(path)), default=None)
+
+
 def _comments(build: Build, options: Mapping[str, Any]) -> list[dict[str, Any]]:
     """Helsedirektoratet's comments, each set under its section by the directorate itself."""
     records = _lines(build.input(INPUT).path)
@@ -192,7 +197,9 @@ def _pages(build: Build, publisher: Publisher, linker: citedin.Linker, options: 
     linker.refused.clear()
     said: dict[str, str | None] = {}  # by document: its own words on whether it is binding, from any of its pages
     for page in pages:
-        said[page["document_url"]] = None if publisher.letters else said.get(page["document_url"]) or citedin.binding_words(page["passages"])
+        # The stored copy has the sentence set out, since it does not hold the text it stands in (scripts/publisher_documents.py).
+        own = page["binding_words"] if "binding_words" in page else citedin.binding_words(page["passages"])
+        said[page["document_url"]] = None if publisher.letters else said.get(page["document_url"]) or own
     rows, tied_documents = [], set()
     for page in pages:
         names = {**ownnames.own_names(page.get("names", ()), linker.sources), **publisher.names}
