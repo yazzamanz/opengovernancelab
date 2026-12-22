@@ -32,6 +32,10 @@ The passages are read by the build to find citations (`ogl_publish.citedin`). Th
 
 31 documents on 231 pages: 11 that Udir calls "Rundskriv", 8 "Veiledning", 11 "Regelverk" and 1 "Tema". Three more chapter addresses now lead to a heading on a page that was read; the manifest lists them under `pages_moved`. One listed document is Helsedirektoratet's.
 
+## What the build makes of it
+
+On the packs of the same week, 27 of the 31 documents are tied to 298 sections with 563 rows: 21 by Udir's own link, 542 by a citation. Among them are 100 sections of opplæringslova and 30 of barnehageloven. Not tied: 287 places with no law named beside the number, 53 on pages older than the law or the number, 27 citations of a law or section that is not in the build, 16 of a regulation under an act, and 4 others. No document was found to say itself whether it is binding.
+
 ## Licence and limits
 
 - **Licence.** Udir states NLOD for the data on data.udir.no ([vilkår for bruk](https://www.udir.no/om-udir/data/vilkar-for-bruk/), read 22 Dec 2026). No licence was found stated for the ordinary web pages. So the build says that no licence is stated, and `licence_verified` is false (rule 6). The build links to the pages and does not republish their text.

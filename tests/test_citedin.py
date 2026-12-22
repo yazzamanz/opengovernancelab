@@ -100,6 +100,11 @@ def test_a_repealed_section_in_a_range_is_not_tied():
     assert tie(Linker(DOCUMENTS, sections, CHANGES), "Se barnehageloven §§ 31 til 33.") == [("64 31", "cited_in_text"), ("64 33", "cited_in_text")]
 
 
+def test_the_words_shown_have_the_sections_letter(linker: Linker):
+    [row] = linker.tie([{"text": "Se barnehageloven § 14 a tredje ledd.", "heading": None, "anchor": None}], "2026-10-01")
+    assert (row["section_id"].rsplit("-", 1)[1], row["cited_as"]) == ("14a", "barnehageloven § 14 a")
+
+
 def test_a_page_without_a_date_is_not_tied(linker: Linker):
     assert tie(linker, "Se barnehageloven § 1.", None) == [] and linker.not_tied == {"page_without_a_date": 1}
 
