@@ -579,7 +579,7 @@ A section id in `to` is looked up in the law graph by law and section number. It
 - **`events`.** `step_number`, `step_code`, `step_name`, `step_not_relevant`, `code`, `date`, `order`, `reference`, in Stortinget's order. Stortinget does not document the event codes; they are kept as given and no meaning is added. No output of this project may call an event by a name the source does not give it. An event Stortinget dates to year 1 has `date` null.
 - **`votes`.** `id`, `time`, `topic`, `adopted`, `for`, `against`, `absent`, `alternative_to`. Who voted what is not stored, and no person is. Stortinget's vote data starts in session 2011-2012; nothing is claimed about votes before that.
 - **`storting_publication`.** `id`, `type`, `source_id`, `session`, `publication_type` (the list it came from: `lovvedtak` or `lovanmerkning`), `type_code`, `title`, `available`, `formats`, `provenance`.
-- **Calls.** Two per law case plus three, with a pause that keeps the run under Stortinget's limit of 100 a minute. The manifest records `calls`.
+- **Calls.** Two per law case plus three, each begun at least 0.7 seconds after the one before, which keeps the run under Stortinget's limit of 100 a minute. The manifest records `calls`.
 
 **Section notes (issue #72, first part).** What `python -m law_graph_agent.section_notes` emits from the current-laws pack: one `section_note` per note Lovdata writes under a part of a law, and one link per act a note names.
 
