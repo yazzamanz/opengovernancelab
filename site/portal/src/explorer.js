@@ -1,18 +1,25 @@
 // ---- the explorer: a section at the centre of what it is connected to ----------------------------------------
-// The reader's path through the graph, so that every step can be taken back. Kept in memory for the visit only.
-const trail = [];
+// The reader's last pages (issue #299): what the history trail above the pages became. They are listed on the start page under "Sist sett", newest
+// first, and no longer stand above every page: a page has one breadcrumb, and it says where the thing sits, not where the
+// reader has been. The list is kept in this browser only (localStorage), and where the browser keeps nothing, for the visit.
+const SEEN = "lovgraf.sist", SEEN_MOST = 8;
+let trail = [];
+function seen() {
+  let raw = null, kept = null;
+  try { raw = localStorage.getItem(SEEN); } catch (error) { return trail; }   // a browser that keeps nothing: the visit's own list
+  try { kept = JSON.parse(raw || "[]"); } catch (error) { return []; }        // something else wrote there
+  // Only what this page itself wrote is shown: an address inside the page, and a name that is words.
+  return Array.isArray(kept) ? kept.filter(t => t && typeof t.hash === "string" && t.hash.charAt(0) === "#" && typeof t.label === "string" && t.label).slice(0, SEEN_MOST) : [];
+}
 function visit(label) {
   const hash = location.hash;
-  const at = trail.findIndex(t => t.hash === hash);
-  if (at >= 0) trail.splice(at);
-  trail.push({ hash, label });
-  if (trail.length > 7) trail.shift();
+  if (!hash || !label) return;
+  trail = [{ hash, label }, ...seen().filter(t => t.hash !== hash)].slice(0, SEEN_MOST);
+  try { localStorage.setItem(SEEN, JSON.stringify(trail)); } catch (error) { /* kept for this visit only */ }
 }
-function trailBar() {
-  if (trail.length < 2) return null;
-  return el("nav", { class: "trail", "aria-label": "Din sti hit" }, el("span", { class: "soft" }, "Din sti: "),
-    el("ol", {}, trail.map((t, i) => el("li", {}, i === trail.length - 1 ? el("span", { "aria-current": "page" }, t.label) : el("a", { href: t.hash }, t.label)))));
-}
+function forgetSeen() { trail = []; try { localStorage.removeItem(SEEN); } catch (error) { /* nothing was kept */ } }
+// The history no longer stands on the pages. The views still ask for it where it stood, and get nothing.
+function trailBar() { return null; }
 const sectionName = number => sectionHead(number, "art. ");
 // The name of a section on a page that holds its title: a part is named by its label, cut short, so no chapter its
 // title does not carry is made up (QA on PR 237).
@@ -149,7 +156,7 @@ async function section(id) {
   const ownRefs = henviser.filter(n => n.doc === d.id).length;
   const layer3 = el("div", {}, el("p", { class: "soft" }, regs.length ? "Henter …" : "Ingen forskrifter er gitt med hjemmel her, så det er ikke noe neste ledd å telle."));
   const impact = el("section", { class: "impact", "aria-labelledby": "impact-title" },
-    el("p", { class: "overline" }, "Verdieksempel 1 · grunnlag for konsekvensanalyse"),
+    el("p", { class: "overline" }, "Grunnlag for konsekvensanalyse"),
     el("h3", { id: "impact-title" }, "Hva henger sammen med " + name),
     el("p", { class: "soft" }, "Tellingen følger lenkene utover fra paragrafen, ett ledd om gangen. Den sier hva som er knyttet til bestemmelsen, ikke hva en endring vil bety."),
     el("ol", { class: "layers" },

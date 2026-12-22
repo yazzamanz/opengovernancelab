@@ -67,10 +67,10 @@ const NOW = [
     limits: "Bare tellinger av lenker i dataene. Ingen poengsum og ingen forslag: om noe kan forenkles, må en som kjenner fagfeltet vurdere. Plikter og kostnader er ikke med." },
 ];
 const LATER = [
-  { title: "Tjenester og lovhjemler, videre", text: "Første utkast er lagt ut: tjenestetyper for kommunene. Det som gjenstår: validering av en som kjenner fagfeltet, flere lover, og lovhjemler for statlige tjenester, som katalogen nesten ikke oppgir.", issue: 23, over: "Verdieksempel 5", part: true },
-  { title: "Varsel når en lov endres", text: "Si fra til dem som eier et skjema eller en tjeneste når lovgrunnlaget endres. Lagt ut: listen over sist endrede dokumenter, som kan følges som feed, og paragrafene som Lovdatas noter knytter til siste endring. Det som gjenstår: forskrifter, paragrafer som er opphevet helt, og å sammenligne filene fra dag til dag.", issue: 120, over: "Verdieksempel 5", part: true },
+  { title: "Tjenester og lovhjemler, videre", text: "Første utkast er lagt ut: tjenestetyper for kommunene. Det som gjenstår: validering av en som kjenner fagfeltet, flere lover, og lovhjemler for statlige tjenester, som katalogen nesten ikke oppgir.", issue: 23, part: true },
+  { title: "Varsel når en lov endres", text: "Si fra til dem som eier et skjema eller en tjeneste når lovgrunnlaget endres. Lagt ut: listen over sist endrede dokumenter, som kan følges som feed, og paragrafene som Lovdatas noter knytter til siste endring. Det som gjenstår: forskrifter, paragrafer som er opphevet helt, og å sammenligne filene fra dag til dag.", issue: 120, part: true },
   { title: "Fra høring til vedtak", text: "Koble høringen til lovforslaget den førte til. Forslaget, saken, vedtaket og voteringene i Stortinget er lagt ut for de to nyeste sesjonene; høringen og eldre sesjoner gjenstår.", issue: 121, part: true },
-  { title: "Kostnad og brukere, videre", text: "Første utkast er lagt ut for sju tjenesteområder. Det som gjenstår: validering av koblingene, flere tjenesteområder, statens utgifter og fylkeskommunene.", issue: 18, over: "Verdieksempel 1", part: true },
+  { title: "Kostnad og brukere, videre", text: "Første utkast er lagt ut for sju tjenesteområder. Det som gjenstår: validering av koblingene, flere tjenesteområder, statens utgifter og fylkeskommunene.", issue: 18, part: true },
 ];
 // ---- the lens (issue #159): the reader's role puts its tasks first. Nothing is hidden from any role, and the way in is the task.
 // The choice is kept in the reader's own browser, where the browser allows it; the site has no accounts.
@@ -127,6 +127,17 @@ function startSearch(id, examples) {
 }
 const EXAMPLES = [["search/section/" + encodeURIComponent("matloven § 7"), "matloven § 7"], ["search/section/" + encodeURIComponent("rett til plass i barnehage"), "rett til plass i barnehage"],
   ["search/document/" + encodeURIComponent("barnehageloven"), "barnehageloven, i titler"]];
+// "Sist sett": the reader's last pages, newest first, from their own browser. Shown only when there are any, and the
+// reader can empty the list. It is the reader's history and nothing else: no count, and nothing from the data.
+function seenList() {
+  const pages = seen();
+  if (!pages.length) return null;
+  const box = el("section", { class: "block seen", "aria-labelledby": "sist-tittel" }, el("h2", { id: "sist-tittel" }, "Sist sett"),
+    el("ol", {}, pages.map(t => el("li", {}, el("a", { href: t.hash }, t.label)))),
+    el("p", { class: "soft" }, "Sidene du sist åpnet, nyeste først. Listen ligger bare i nettleseren din og sendes ingen steder. ",
+      el("button", { type: "button", onclick: () => { forgetSeen(); box.remove(); } }, "Tøm listen")));
+  return box;
+}
 async function home() {
   const role = lens(), as = ROLES[role], mine = as ? NOW.filter(c => (c.roles || []).includes(role)) : [], rest = [...NOW.filter(c => !mine.includes(c)), REPORT];
   show(
@@ -145,6 +156,7 @@ async function home() {
       el("h2", { id: "bruk-tittel" }, as ? "Alt annet du kan gjøre" : "Dette kan du gjøre nå"),
       as ? null : el("p", { class: "soft" }, "Oppgavene står under det de gjelder. Med «Vis som» øverst kan du få oppgavene for din rolle først: kommuneleder, utreder, høringsinstans og flere."),
       taskGroups(rest, FIRST_THING[role])),
+    seenList(),
     el("p", { class: "soft" }, "Tallene fra datagrunnlaget, kildene og det vi arbeider med, står under ", link("om-dataene", "Om dataene"), "."));
   let body = null;
   try { body = await api("/build"); } catch (error) { body = null; }
@@ -177,7 +189,7 @@ async function aboutView() {
       el("h2", { id: "senere-tittel" }, "Dette arbeider vi med"),
       el("p", { class: "soft" }, "Hvert kort sier hva som er lagt ut, og hva som gjenstår. Resten står i saken det lenkes til."),
       el("ul", { class: "cards" }, LATER.map(c => el("li", { class: "card later" },
-        c.part ? el("span", { class: "tag draft" }, "Delvis lagt ut") : el("span", { class: "tag" }, "Ikke bygget ennå"), c.over ? el("p", { class: "overline" }, c.over) : null, el("h3", {}, c.title), el("p", {}, c.text),
+        c.part ? el("span", { class: "tag draft" }, "Delvis lagt ut") : el("span", { class: "tag" }, "Ikke bygget ennå"), el("h3", {}, c.title), el("p", {}, c.text),
         el("p", { class: "limits" }, el("a", { href: ISSUES + c.issue, rel: "noopener" }, "Følg arbeidet i sak " + c.issue + " på GitHub")))))));
   let body = null;
   try { body = await api("/build"); } catch (error) { stats.replaceChildren(el("li", { class: "stat" }, el("div", { class: "label" }, "Nøkkeltall"), el("div", { class: "sub error" }, "Kunne ikke hentes: " + error.message))); }
