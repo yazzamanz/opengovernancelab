@@ -210,9 +210,28 @@ def test_the_checks_and_the_steps_that_ask_a_source_always_run():
 
 
 @pytest.mark.parametrize("tally, line", [("reused a\nrun b\nreused c\n", "reused 2 of 3 steps"), ("run a\nrun b\n", "reused 0 of 2 steps")])
+def test_the_published_count_says_whether_there_was_a_store_and_how_much_came_from_it(tmp_path, tally, line):
+    """Nobody without a login can read the host's log. ``data/store.json`` is public, and is the only file a store may change."""
+    script = _script()
+    found = script[script.index("store_found=false"):script.index("\nstored()")]
+    counts = script[script.index("reused=$(grep"):script.index('echo "[store] reused')]
+    writes = next(x for x in script.splitlines() if x.endswith("> dist/data/store.json"))
+    (tmp_path / "dist" / "data").mkdir(parents=True)
+    (tmp_path / "store-tally").write_text(tally, "utf-8")
+    (tmp_path / "there").mkdir()
+    for store, was_there in (("", False), (str(tmp_path / "gone"), False), (str(tmp_path / "there"), True)):
+        subprocess.run(["bash", "-euo", "pipefail", "-c", f'WORK="{tmp_path}"\nSTORE="{store}"\n{found}\n{counts}\n{writes}'], cwd=tmp_path, check=True)
+        said = json.loads((tmp_path / "dist" / "data" / "store.json").read_text("utf-8"))
+        assert said == {"found": was_there, "reused": int(line.split()[1]), "steps": int(line.split()[3])}
+    # asked before the first step could make the folder, written after the export and its check
+    assert script.index("store_found=false") < script.index("\nstored law-graph")
+    assert script.index("scripts/check_export.py") < script.index(writes)
+
+
+@pytest.mark.parametrize("tally, line", [("reused a\nrun b\nreused c\n", "reused 2 of 3 steps"), ("run a\nrun b\n", "reused 0 of 2 steps")])
 def test_the_script_says_in_one_line_how_many_steps_were_reused(tmp_path, tally, line):
     script = _script()
-    says = next(x for x in script.splitlines() if x.startswith('echo "[store] reused'))
+    says = script[script.index("reused=$(grep"):script.index('echo "[store] reused')] + next(x for x in script.splitlines() if x.startswith('echo "[store] reused'))
     (tmp_path / "store-tally").write_text(tally, "utf-8")
     done = subprocess.run(["bash", "-euo", "pipefail", "-c", f'WORK="{tmp_path}"\n{says}'], capture_output=True, text=True)
     assert done.stdout == f"[store] {line}\n", done.stderr

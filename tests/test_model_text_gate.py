@@ -401,7 +401,7 @@ def test_no_other_table_may_carry_model_text(tmp_path: Path):
     assert failed(build) == []
     build.add(Table(name="proposal", description="", key=("id",), columns=(Column("id"), Column("generated_by", "json"))), [])
     modeltext.guard(build, {})
-    assert failed(build) == ["model text: no table but model_text carries generated_by without a check of its own, so none goes past the gate"]
+    assert failed(build) == ["model text: no table but model_text and the accuracy count carries generated_by without a check of its own, so none goes past the gate"]
 
 
 @pytest.mark.parametrize("own_check, stopped", [(None, True), (False, True), (True, False)])

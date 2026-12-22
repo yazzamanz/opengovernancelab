@@ -542,6 +542,9 @@ async function staticApi(path, params) {
   if (parts[0] === "kostra-functions") {  // SSB's spending per KOSTRA function, with the service types that name each; SSB's groups apart
     return envelope(await file("kostra_functions.json").catch(missing("Dette bygget har ingen KOSTRA-funksjoner")), "kostra_functions");
   }
+  if (parts[0] === "accuracy") {  // how often the graph is right, counted on a drawn sample
+    return envelope(await file("accuracy.json").catch(() => { throw new Error("Dette bygget har ingen telling av hvor godt lovgrafen treffer"); }), "accuracy");
+  }
   if (parts[0] === "service-areas") {  // service areas the project has linked to sections, with users and cost
     const all = await file("service_areas.json");
     if (!parts[1]) return envelope(all.areas, "service_areas");

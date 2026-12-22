@@ -83,6 +83,8 @@ function basisActions(data) {
 }
 const coverageList = data => el("ul", { class: "coverage" }, data.parts.map(p => el("li", {}, el("span", {}, BASIS_PARTS[p.part]), el("span", { class: "tag " + (p.state === "have" ? "ok" : p.state === "missing" ? "warn" : "") }, partWords(p)))));
 
+// The short note (issue #463) takes the heading, who wrote it and the summary. The rest is long and belongs in the full copy.
+function shortBlock(node, keep) { for (const part of [...node.children].slice(keep)) part.setAttribute("data-in-full", ""); return node; }
 async function buildBasisBlock(id) {   // null when the build has none; the rest of the page then stands as before
   const body = await api("/service-types/" + enc(id) + "/build-basis").catch(error => error && error.failed ? { failed: true } : null);
   if (!body) return null;
@@ -91,10 +93,10 @@ async function buildBasisBlock(id) {   // null when the build has none; the rest
     return { node };
   }
   const data = body.data, b = data.basis;
-  if (!b) return { body, node: el("section", { class: "group" }, el("h2", {}, "Kan tjenesten bygges fra det vi har?"),
+  if (!b) return { body, node: shortBlock(el("section", { class: "group" }, el("h2", {}, "Kan tjenesten bygges fra det vi har?"),
     el("p", { class: "lead" }, "Ikke ennå. Lovteksten er her, men ingen har skrevet ned forretningsreglene, saksgangen, hvilke data tjenesten trenger, eller testtilfeller."), coverageList(data),
     el("p", {}, "En KI-agent kan lage første utkast. Oppdraget under gir den alt vi har, og ber om en kilde for hver regel. En fagperson må lese det før noe bygges. ", link("service-type/service_type:redusert-foreldrebetaling-i-barnehage", "Se en tjeneste som er tatt hele veien")),
-    basisActions(data), solutionsFold(data), costFold(data)) };
+    basisActions(data), solutionsFold(data), costFold(data)), 2) };
   const src = basisSources(b, data), by = b.generated_by;
   const people = b.rules.filter(r => r.decided_by === "person").length, official = b.tests.filter(t => t.origin === "official").length;
   const node = el("section", { class: "group" }, el("h2", {}, "Grunnlag for å bygge tjenesten"),
@@ -119,7 +121,7 @@ async function buildBasisBlock(id) {   // null when the build has none; the rest
     fold("Dette mangler (" + number(b.missing.length) + ")", el("ul", { class: "list" }, b.missing.map(m => el("li", {}, m)))),
     fold("Alle kildene (" + number(b.sources.length) + ")", el("ul", { class: "list" }, b.sources.map(s => el("li", {}, s.url ? el("a", { href: s.url, rel: "noopener" }, s.title) : s.title, SOURCE_STATES[s.state] ? el("span", { class: "tag", style: "margin-left:8px" }, SOURCE_STATES[s.state]) : null,
       el("div", { class: "soft" }, s.publisher + (s.dated ? ", " + (/^\d{4}-\d{2}-\d{2}$/.test(s.dated) ? day(s.dated) : s.dated) : "") + ". Lest " + day(s.read_on) + "." + (s.state_note ? " " + s.state_note : "")))))));
-  return { body, node };
+  return { body, node: shortBlock(node, 3) };
 }
 async function buildBasisView() {
   const body = await api("/build-basis"), d = body.data, whole = d.services.filter(s => s.has_basis);
