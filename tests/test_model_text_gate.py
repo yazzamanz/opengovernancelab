@@ -401,7 +401,25 @@ def test_no_other_table_may_carry_model_text(tmp_path: Path):
     assert failed(build) == []
     build.add(Table(name="proposal", description="", key=("id",), columns=(Column("id"), Column("generated_by", "json"))), [])
     modeltext.guard(build, {})
-    assert failed(build) == ["model text: no table but model_text, decision_sheet and the accuracy count carries generated_by, so none goes past a gate"]
+    assert failed(build) == ["model text: no table but model_text and those NOT_THROUGH_THE_GATE names carries generated_by, so none goes past the gate"]
+
+
+def test_the_gates_exceptions_are_one_list_with_a_reason_each_and_the_contract_has_it():
+    contract = (ROOT / "docs" / "contract" / "CONTRACT.md").read_text("utf-8")
+    for name, reason in modeltext.NOT_THROUGH_THE_GATE.items():
+        assert reason.strip() and f"`{name}` is named in `NOT_THROUGH_THE_GATE`" in contract, name
+    assert set(modeltext.OTHER_KINDS) <= set(modeltext.NOT_THROUGH_THE_GATE)
+
+
+def test_every_table_of_every_step_that_carries_generated_by_is_through_the_gate_or_in_the_list():
+    import importlib
+    import pkgutil
+
+    from ogl_publish import steps
+
+    tables = {t.name: t for m in pkgutil.iter_modules(steps.__path__) for t in getattr(importlib.import_module(f"ogl_publish.steps.{m.name}"), "TABLES", ())}
+    marked = {name for name, t in tables.items() if any(c.name == "generated_by" for c in t.columns)}
+    assert marked == {"model_text", *modeltext.NOT_THROUGH_THE_GATE}
 
 
 def test_the_command_runs_the_gate_and_the_guard(tmp_path: Path, monkeypatch, capsys):
