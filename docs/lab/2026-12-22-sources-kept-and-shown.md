@@ -26,7 +26,7 @@ The owner said on 22 December 2026 that too little of what the sources say is li
 | `altinn_resources resources` | 2,258 resources with the level of the owner | No | Most are access rights and not services. Useful as a "this can be done digitally" mark on a form, not as a page of its own |
 | `ssb_pxweb regions`, `tables` | Region codes over time; SSB's list of tables | No | None. They are for the other reads, not for a reader |
 
-`lovtidend changes` and `ssb_pxweb duty-indicators` are also unused on main, and have open pull requests (#279 and #422).
+`lovtidend changes` and `ssb_pxweb duty-indicators` are also unused on main, and had open pull requests when this was written (#279 and #422, since merged). Pull request #444 takes up the consultations and the hearings.
 
 ## Fields inside the sources that are built
 

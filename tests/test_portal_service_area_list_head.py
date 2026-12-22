@@ -23,7 +23,7 @@ TWO = {"id": "line:b", "label": "Skolefritid", "year": 2025, "group_id": None}
 def test_one_cost_line_gives_the_heading_and_the_words_and_nothing_else():
     parts = find(render(HEAD, {"__args": ["service_area:x", {"cost_lines": [ONE], "links": []}, ONE, 357]}), "li")
     assert [text(p) for p in parts] == ["Kommune for kommune",
-                                        "Barnehage, regnskap 2025. 357 kommuner, i alfabetisk rekkefølge. Velg en kommune for å se SSBs framskriving av aldersgruppen og kostnaden regnet framover."]
+                                        "Barnehage, regnskap 2025. 357 kommuner. Velg en kommune for å se SSBs framskriving av aldersgruppen og kostnaden regnet framover."]
 
 
 @needs_node
@@ -38,7 +38,7 @@ def test_two_cost_lines_give_the_choice_between_them():
 def test_the_page_puts_the_heading_in_through_the_function():
     services = (SRC / "services.js").read_text("utf-8")
     view = services[services.index("async function serviceAreaView("):services.index("// ---- one kommune:")]
-    assert "table.append(...kommuneListHead(id, a, chosen, rows.length), search, list);" in view
+    assert "table.append(...kommuneListHead(id, a, chosen, rows.length), list);" in view
 
 
 def test_no_part_that_may_be_missing_is_handed_straight_to_the_browsers_own_append():
