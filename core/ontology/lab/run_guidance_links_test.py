@@ -28,8 +28,9 @@ from run_duty_pattern_test import interval  # noqa: E402
 from ogl_publish.citedin import METHOD, METHOD_VERSION, Linker  # noqa: E402
 
 HERE = Path(__file__).with_name("guidance_links_test")
-SALT = "guidance-links-test-1|"
-SIZES = {"tied": 60, "too_old": 20}
+SALT = f"guidance-links-test-{METHOD_VERSION}|"
+SIZES = {1: {"tied": 60, "too_old": 20}, 2: {"tied": 40, "newly_tied": 20, "too_old": 20}, 3: {"tied": 40, "newly_refused": 20}}[METHOD_VERSION]
+NEW_REASONS = ("regulation_under_the_law", "section_repealed")  # why version 3 refuses places that version 2 tied
 
 
 def order(key: str) -> str:
@@ -40,9 +41,9 @@ def places(linker: Linker, pages: list[Mapping[str, Any]], names: Mapping[str, s
     """Every section a page is tied to, and every one it is not tied to for its age: ``{page id | section id: place}``."""
     found: dict[str, dict[str, Any]] = {}
     for page in pages:
-        linker.too_old.clear()
+        linker.refused.clear()
         rows = [(r["section_id"], r["cited_as"], r["heading"], "tied") for r in linker.tie(page["passages"], page["last_changed"], names)]
-        rows += [(section, words, heading, "too_old") for _, section, words, heading in linker.too_old]
+        rows += [(section, words, heading, "newly_refused" if reason in NEW_REASONS else "too_old") for reason, section, words, heading in linker.refused]
         for section, words, heading, group in rows:
             around = next(p["text"] for p in page["passages"] if words in p["text"] and p["heading"] == heading)
             found.setdefault(f"{page['id']}|{section}", {"group": group, "section": section, "words": words, "passage": around, "page": page["page_url"],
