@@ -190,6 +190,7 @@ const SOURCE_PAGES = [
   ["helsedirektoratet", "Helsedirektoratet", "https://www.helsedirektoratet.no/rundskriv"],
   ["udir", "Utdanningsdirektoratet", "https://www.udir.no/regelverk-og-tilsyn/"],
   ["nav_no", "Nav", "https://www.nav.no/samarbeidspartner/tolkning-sosialtjenesteloven"],
+  ["bufdir", "Bufdir", "https://www.bufdir.no/fagstotte/produkter/"],
 ];
 const sourcePage = source => SOURCE_PAGES.find(([key]) => String(source || "").includes(key)) || null;
 const outside = (href, words) => el("a", { href, rel: "noopener" }, words);
