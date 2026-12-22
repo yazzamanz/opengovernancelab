@@ -1,0 +1,237 @@
+"""The store of what each step of the build made (issue #432): taken only when nothing the step read has changed."""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+STORE = ROOT / "scripts" / "step_store.py"
+SCRIPT = ROOT / "scripts" / "netlify_build.sh"
+
+# A step with its rules in a module of its own, a data file beside it, and an input. It counts its runs in a file.
+STEP = """
+import sys
+from pathlib import Path
+from rules import read
+here = Path(__file__).parent
+source, out = Path(sys.argv[1]), Path(sys.argv[2])
+with open(here.parent / "runs", "a") as runs:
+    runs.write("x")
+out.mkdir(exist_ok=True)
+(out / "rows.jsonl").write_text(read(source.read_text("utf-8")) + (here / "words.txt").read_text("utf-8"), "utf-8")
+print("said by the step")
+"""
+
+
+@pytest.fixture
+def step(tmp_path):
+    code = tmp_path / "code"
+    code.mkdir()
+    (code / "step.py").write_text(STEP, "utf-8")
+    (code / "rules.py").write_text("def read(text):\n    return text.upper()\n", "utf-8")
+    (code / "words.txt").write_text("æøå\n", "utf-8")
+    (tmp_path / "input.jsonl").write_text('{"a": 1, "retrieved_at": "2026-12-22T10:00:00Z"}\n', "utf-8")
+    return tmp_path
+
+
+def run(folder: Path, store: str | None = "store", out: str = "out", command: tuple[str, ...] | None = None) -> subprocess.CompletedProcess:
+    command = command or (str(folder / "code" / "step.py"), str(folder / "input.jsonl"), str(folder / out))
+    return subprocess.run([sys.executable, str(STORE), "--store", str(folder / store) if store else "", "--name", "a-step", "--out", str(folder / out),
+                           "--", *command], cwd=folder, capture_output=True, text=True, timeout=60)
+
+
+def runs(folder: Path) -> int:
+    return len((folder / "runs").read_text())
+
+
+def made(folder: Path, out: str = "out") -> bytes:
+    return (folder / out / "rows.jsonl").read_bytes()
+
+
+def test_an_unchanged_step_is_taken_from_the_store_with_its_words_and_its_files(step):
+    first = run(step)
+    assert first.returncode == 0, first.stderr
+    before = made(step)
+    (step / "out" / "rows.jsonl").unlink()
+    second = run(step)
+    assert runs(step) == 1 and "taken from the store" in second.stderr
+    assert made(step) == before and second.stdout == first.stdout == "said by the step\n"
+
+
+@pytest.mark.parametrize("name, text", [
+    ("input.jsonl", '{"a": 2}\n'),                                            # the input
+    ("code/rules.py", "def read(text):\n    return text.lower()\n"),          # the rules it reads by, in another module
+    ("code/words.txt", "other words\n"),                                      # a data file beside the code
+    ("code/step.py", STEP.replace("said by", "now said by")),                 # the step itself
+])
+def test_a_change_in_anything_the_step_read_runs_it_again(step, name, text):
+    run(step)
+    (step / name).write_text(text, "utf-8")
+    again = run(step)
+    assert runs(step) == 2 and f"changed: {name}" in again.stderr
+    kept, said = made(step), again.stdout
+    assert run(step, store=None).stdout == said and made(step) == kept  # what a build with no store makes
+
+
+def test_a_new_file_in_a_folder_the_step_lists_runs_it_again(step):
+    lister = step / "code" / "lister.py"
+    lister.write_text("import sys, pathlib\n"
+                      "names = sorted(p.name for p in (pathlib.Path(__file__).parent / 'parts').rglob('*.txt'))\n"
+                      "pathlib.Path(sys.argv[1]).write_text(' '.join(names))\n", "utf-8")
+    (step / "code" / "parts").mkdir()
+    (step / "code" / "parts" / "a.txt").write_text("a", "utf-8")
+    command = (str(lister), str(step / "list"))
+    run(step, out="list", command=command)
+    assert "taken from the store" in run(step, out="list", command=command).stderr
+    (step / "code" / "parts" / "b.txt").write_text("b", "utf-8")
+    run(step, out="list", command=command)
+    assert (step / "list").read_text() == "a.txt b.txt"
+
+
+def test_what_a_forked_process_reads_counts_too(step):
+    forker = step / "code" / "forker.py"
+    forker.write_text("import sys, pathlib\nfrom concurrent.futures import ProcessPoolExecutor\n"
+                      "def read(path):\n    return pathlib.Path(path).read_text()\n"
+                      "if __name__ == '__main__':\n"
+                      "    with ProcessPoolExecutor(2) as pool:\n"
+                      "        pathlib.Path(sys.argv[2]).write_text(''.join(pool.map(read, [sys.argv[1]])))\n", "utf-8")
+    command = (str(forker), str(step / "input.jsonl"), str(step / "copy"))
+    run(step, out="copy", command=command)
+    assert "taken from the store" in run(step, out="copy", command=command).stderr
+    (step / "input.jsonl").write_text("changed", "utf-8")
+    run(step, out="copy", command=command)
+    assert (step / "copy").read_text() == "changed"
+
+
+def test_the_hour_a_source_was_asked_does_not_count_and_the_day_does(step):
+    run(step)
+    (step / "input.jsonl").write_text('{"a": 1, "retrieved_at": "2026-12-22T23:59:59Z"}\n', "utf-8")
+    assert "taken from the store" in run(step).stderr
+    (step / "input.jsonl").write_text('{"a": 1, "retrieved_at": "2026-12-23T00:00:01Z"}\n', "utf-8")
+    assert "taken from the store" not in run(step).stderr
+
+
+@pytest.mark.parametrize("damage", [
+    lambda entry: (entry / "0.gz").write_bytes(b"not gzip"),
+    lambda entry: (entry / "0.gz").write_bytes((entry / "0.gz").read_bytes()[:-9]),
+    lambda entry: (entry / "0.gz").unlink(),
+    lambda entry: (entry / "entry.json").write_text("{", "utf-8"),
+    lambda entry: (entry / "entry.json").write_text((entry / "entry.json").read_text("utf-8").replace("said by", "sad by"), "utf-8"),
+])
+def test_a_damaged_store_gives_what_a_missing_one_gives(step, damage):
+    run(step)
+    before = made(step)
+    damage(step / "store" / "a-step")
+    again = run(step)
+    assert again.returncode == 0 and runs(step) == 2 and again.stdout == "said by the step\n"
+    assert made(step) == before
+    assert sorted(p.name for p in (step / "out").iterdir()) == ["rows.jsonl"]  # nothing half unpacked is left
+    assert "taken from the store" in run(step).stderr  # and the store is whole again
+
+
+def test_a_store_that_cannot_be_written_does_not_stop_the_build(step):
+    (step / "store").write_text("a file where the folder should be", "utf-8")
+    done = run(step)
+    assert done.returncode == 0 and "not kept" in done.stderr and made(step)
+
+
+@pytest.mark.parametrize("line, why", [
+    ("import subprocess; subprocess.run(['true'])", "subprocess.Popen"),
+    ("import sqlite3; sqlite3.connect(':memory:')", "the database"),
+    ("import socket; s = socket.socket(); s.settimeout(1); s.connect_ex(('127.0.0.1', 9))", "socket.connect"),
+    ("import sys; sys.exit(3)", None),
+])
+def test_a_step_whose_grounds_are_not_known_or_that_fails_is_not_kept(step, line, why):
+    other = step / "code" / "other.py"
+    other.write_text(f"import sys, pathlib\npathlib.Path(sys.argv[1]).write_text('x')\n{line}\n", "utf-8")
+    done = run(step, out="x", command=(str(other), str(step / "x")))
+    assert done.returncode == (0 if why else 3)
+    if why:
+        assert f"not kept (the step used {why}" in done.stderr
+    assert not (step / "store" / "a-step").exists()
+
+
+@pytest.mark.parametrize("method", ["spawn", "forkserver"])
+def test_a_step_that_starts_a_new_python_is_not_kept_and_never_stale(step, method):
+    """A process started anew has no recorder, and Python raises no audit event for it: what it reads would go unseen."""
+    starter = step / "code" / "starter.py"
+    starter.write_text("import sys, pathlib, multiprocessing\nfrom concurrent.futures import ProcessPoolExecutor\n"
+                       "def read(path):\n    return pathlib.Path(path).read_text()\n"
+                       "if __name__ == '__main__':\n"
+                       "    with ProcessPoolExecutor(1, mp_context=multiprocessing.get_context(sys.argv[3])) as pool:\n"
+                       "        pathlib.Path(sys.argv[2]).write_text(pool.submit(read, sys.argv[1]).result())\n", "utf-8")
+    command = (str(starter), str(step / "input.jsonl"), str(step / "copy"), method)
+    first = run(step, out="copy", command=command)
+    assert first.returncode == 0 and "not kept (the step used a new program)" in first.stderr, first.stderr
+    (step / "input.jsonl").write_text("changed", "utf-8")
+    assert "taken from the store" not in run(step, out="copy", command=command).stderr
+    assert (step / "copy").read_text() == "changed"
+
+
+def test_each_step_says_in_the_tally_whether_it_was_reused(step):
+    def with_tally(store: str) -> None:
+        subprocess.run([sys.executable, str(STORE), "--store", store, "--tally", str(step / "tally"), "--name", "a-step", "--out", str(step / "out"),
+                        "--", str(step / "code" / "step.py"), str(step / "input.jsonl"), str(step / "out")], cwd=step, check=True, capture_output=True)
+    for store in ("", str(step / "store"), str(step / "store")):
+        with_tally(store)
+    assert (step / "tally").read_text().splitlines() == ["run a-step", "run a-step", "reused a-step"]
+
+
+def test_a_module_is_run_as_python_would_run_it(step):
+    done = run(step, out="t", command=("-m", "json.tool", str(step / "code" / "in.json"), str(step / "t")))
+    assert done.returncode != 0  # the file is not there, and the exit code comes through
+    (step / "code" / "in.json").write_text("[1]", "utf-8")
+    assert run(step, out="t", command=("-m", "json.tool", str(step / "code" / "in.json"), str(step / "t"))).returncode == 0
+    assert json.loads((step / "t").read_text()) == [1]
+
+
+# --- the build script ---------------------------------------------------------------------------------------------------
+
+
+def _script() -> str:
+    return "\n".join(line for line in SCRIPT.read_text("utf-8").splitlines() if not line.lstrip().startswith("#"))
+
+
+def test_the_checks_and_the_steps_that_ask_a_source_always_run():
+    script = _script()
+    stored = re.findall(r"^\s*stored ([a-z-]+) --out \S+ -- (?:-m )?(\S+)", script, re.MULTILINE)
+    assert len(stored) >= 6 and len({name for name, _ in stored}) == len(stored)
+    for never in ("scripts/check_graph.py", "scripts/check_against_live.py", "scripts/check_export.py", "-m ogl_publish build",
+                  "-m helsedirektoratet", "-m oppgaveregisteret", "-m kor", "-m ssb_pxweb", "-m public_services", "-m stortinget"):
+        lines = [line for line in script.splitlines() if never in line]
+        assert lines and all('"$PYTHON"' in line for line in lines), never
+
+
+@pytest.mark.parametrize("tally, line", [("reused a\nrun b\nreused c\n", "reused 2 of 3 steps"), ("run a\nrun b\n", "reused 0 of 2 steps")])
+def test_the_script_says_in_one_line_how_many_steps_were_reused(tmp_path, tally, line):
+    script = _script()
+    says = next(x for x in script.splitlines() if x.startswith('echo "[store] reused'))
+    (tmp_path / "store-tally").write_text(tally, "utf-8")
+    done = subprocess.run(["bash", "-euo", "pipefail", "-c", f'WORK="{tmp_path}"\n{says}'], capture_output=True, text=True)
+    assert done.stdout == f"[store] {line}\n", done.stderr
+    # after every stored step, and never counting those of an earlier build
+    assert script.rindex("\nstored ") < script.index(says) < script.index("-m ogl_publish build")
+    assert script.index('rm -f "$WORK/store-tally"') < script.index("\nstored law-graph")
+
+
+@pytest.mark.parametrize("env, store", [
+    ({}, ""),
+    ({"NETLIFY": "true"}, "/opt/build/cache/ogl-steps"),
+    ({"NETLIFY": "true", "NETLIFY_BUILD_BASE": "/somewhere"}, "/somewhere/cache/ogl-steps"),
+    ({"NETLIFY": "true", "OGL_STORE_DIR": ""}, ""),
+    ({"OGL_STORE_DIR": "/mine"}, "/mine"),
+])
+def test_where_the_store_is(env, store):
+    script = _script()
+    lines = script[script.index('if [ -n "${OGL_STORE_DIR+set}"'):]
+    lines = lines[:lines.index("\nfi\n") + 4]
+    clean = {k: v for k, v in os.environ.items() if k not in ("NETLIFY", "NETLIFY_BUILD_BASE", "OGL_STORE_DIR")}
+    done = subprocess.run(["bash", "-euc", lines + 'printf %s "$STORE"'], env={**clean, **env}, capture_output=True, text=True)
+    assert done.stdout == store, done.stderr
