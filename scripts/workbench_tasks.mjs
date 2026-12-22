@@ -21,7 +21,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const CATALOGUE = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), "../core/ontology/lab/persona_workbenches/workbenches.json"), "utf-8"));
-export const LABELS = ["Fakta", "Fakta, gjengitt av KI", "Regnestykke fra Lovgraf Norge", "Mulig plikt, ikke validert", "Analyse fra KI", "Forslag fra KI", "Vår tekst"];
+export const LABELS = ["Fakta", "Gjengitt av KI fra kilden", "Regnestykke fra Lovgraf Norge", "Mulig plikt, ikke validert", "Analyse fra KI", "Forslag fra KI", "Vår tekst"];
 const HEADS = { "SAKSFRAMLEGG (UTKAST)": ["SAKEN GJELDER", "LOVKRAV", "ALTERNATIVER", "ØKONOMI", "INNSTILLING", "USIKKERHET"],
   "HØRINGSSVAR (UTKAST)": ["OM HØRINGEN", "VÅRT SYN", "ENDRINGER VI BER OM", "FAKTA VI BYGGER PÅ", "PLIKTER I LOVENE I DAG", "USIKKERHET"], "NOTAT TIL SAKEN (UTKAST)": ["OM HØRINGEN", "VURDERING"] };
 const cut = (text, n = 150) => String(text || "").replace(/\s+/g, " ").trim().slice(0, n);
@@ -69,10 +69,11 @@ async function toCase(go, page, kommune) {   // the way a reader goes: from the 
 }
 export const WALKS = {
   async "WB-K1"({ go, page, kommune }) {
-    const acts = await toCase(go, page, kommune) + 1, first = await page.evaluate(() => { const box = document.querySelector(".wb-ki .ki-body p").getBoundingClientRect(); return { h1: document.querySelector("h1").textContent, when: (document.querySelector(".wb-when") || {}).textContent, seen: box.top < innerHeight }; });
+    const acts = await toCase(go, page, kommune) + 1, marks = await page.evaluate(() => { const told = [...document.querySelectorAll(".wb-work .ki-kind")].filter(k => /KI/.test(k.textContent)); return { told: told.length, bare: told.filter(k => { const head = k.closest(".ki") && k.closest(".ki").querySelector(".ki-head"); return !head || !/KI/.test(head.textContent) || !/\d{4}/.test(head.textContent) || !/Ikke validert/.test(head.textContent); }).length, fact: [...document.querySelectorAll(".wb-work .ki-kind, .wb-work h3")].filter(k => /Fakta.*KI/.test(k.textContent)).length }; }), first = await page.evaluate(() => { const box = document.querySelector(".wb-ki .ki-body p").getBoundingClientRect(); return { h1: document.querySelector("h1").textContent, when: (document.querySelector(".wb-when") || {}).textContent, seen: box.top < innerHeight }; });
     const text = await copied(page), j = judge(text.plain), options = j.said.filter(x => /^Forslag fra KI .*, for: /.test(x.l)).length, against = j.said.filter(x => /^Forslag fra KI .*, mot: /.test(x.l)).length;
     return [given("W-01 the decision, when and why stand on the first screen", first.when && first.seen, cut(first.h1 + " · " + first.when)), given("from the kommune's page to a copied case in at most six acts", acts <= 6, acts + " acts"),
       given("W-03 at least two proposals with for and against, and going on as today", options >= 2 && options === against && j.body.includes("Fortsette som i dag"), options + " proposals"), ...text.checks, ...j.checks,
+      given("W-02 everything from AI on the page stands in a frame with the model, the date and «Ikke validert», and none of it is called a fact", marks.told > 0 && !marks.bare && !marks.fact, `${marks.told} from AI, ${marks.bare} without`),
       given("W-02 AI's own statements are marked as AI, and the text says who wrote them and that nobody has validated them", j.said.some(x => x.label === "Analyse fra KI") && /er skrevet av .+\. Ingen fagperson har validert den\./.test(text.plain), cut((/Tekst merket.*/.exec(text.plain) || [])[0]))];
   },
   async "WB-K2"({ go, page, kommune }) {
@@ -104,7 +105,7 @@ export const WALKS = {
     const dated = rows.filter(r => /^Frist \d/.test(r)).length, sent = rows.filter(r => /^Lagt ut \d/.test(r)).length, { title, says } = await toAnswer(go, page), head = await page.evaluate(() => ({ lead: document.querySelector("#view .lead").textContent, when: document.querySelector(".wb-when").textContent, seen: document.querySelector(".wb-when").getBoundingClientRect().bottom < innerHeight }));
     const facts = await page.locator("#wb-saken .wb-facts").innerText();
     return [given("each consultation that can be answered has its deadline, or the day it was sent out", rows.length > 0 && dated + sent === rows.length, `${dated} with a deadline, ${sent} with the day it was sent out`), given("where the source gives no deadline, the list says so", !sent || /Kilden oppgir ikke fristen/.test(says) || /Kilden oppgir ikke fristen/.test(await (await go("horinger"), page.locator("#view").innerText())), "said"),
-      given("those that may concern kommuner can be shown alone", split > 0, "a choice on the list"), given("W-01 the consultation and its deadline stand on the first screen of the workbench", flat(head.lead) === title && head.seen && /Frist: (\d|ikke i dataene)/.test(head.when), cut(head.lead + " · " + head.when)),
+      given("those that may concern kommuner can be shown alone", split > 0, "a choice on the list"), given("W-01 the consultation and its deadline stand on the first screen of the workbench", flat(head.lead) === title && head.seen && /Frist: (\d|ikke oppgitt av kilden)/.test(head.when), cut(head.lead + " · " + head.when)),
       given("who asks is said, with a source", /ber om skriftlige innspill|holder muntlig høring|avsenderens egne ord|lagt ut på regjeringen/.test(facts) && /Kilde: /.test(facts), cut(facts))];
   },
   async "WB-H2"({ go, page, kommune }) {

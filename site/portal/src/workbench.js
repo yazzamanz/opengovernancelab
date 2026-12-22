@@ -4,8 +4,8 @@
 // one is the kommuneleder's. Nothing is written by a model here: AI's statements come from the kommune's brief, let into the build
 // through its gate (ogl_publish.kommunebrief). The page recommends nothing. What the reader writes stays in this browser.
 const workbench = (() => {
-  const LABEL = { fact: "Fakta", retold: "Fakta, gjengitt av KI", sum: "Regnestykke fra Lovgraf Norge", duty: "Mulig plikt, ikke validert", analysis: "Analyse fra KI", proposal: "Forslag fra KI", own: "Vår tekst" };
-  const LOOK = { fact: "ki-fakta", retold: "ki-fakta", sum: "wb-sum", duty: "ki-fakta", analysis: "ki-analyse", proposal: "ki-forslag", own: "wb-own" };
+  const LABEL = { fact: "Fakta", retold: "Gjengitt av KI fra kilden", sum: "Regnestykke fra Lovgraf Norge", duty: "Mulig plikt, ikke validert", analysis: "Analyse fra KI", proposal: "Forslag fra KI", own: "Vår tekst" };
+  const LOOK = { fact: "ki-fakta", retold: "wb-retold", sum: "wb-sum", duty: "wb-maybe", analysis: "ki-analyse", proposal: "ki-forslag", own: "wb-own" };
   const BY_AI = [LABEL.retold, LABEL.analysis, LABEL.proposal];
   const STEPS = ["Saken", "Analysen", "Alternativene", "Teksten"];
   const OLD_DAYS = 90, ROWS = 5, SAID = 3, STORE = "arbeidsbenk.";
@@ -15,11 +15,11 @@ const workbench = (() => {
   const lines = text => String(text || "").split("\n").map(l => l.trim()).filter(Boolean);
   const andList = words => words.length < 2 ? words.join("") : words.slice(0, -1).join(", ") + " og " + words[words.length - 1];
 
-  // ---- MODEL: plain functions from what is known and chosen to the text (tests/test_portal_workbench.py) -------------------------
-  const table = (number, title, year) => ({ publisher: "SSB", title: "Tabell " + number + ": " + title, url: "https://www.ssb.no/statbank/table/" + number, date: (year ? "Tall for " + year + ". " : "") + "Dato for lesing er ikke i dataene" });
+  // ---- MODEL: plain functions from what is known and chosen to the text (tests/test_persona_workbenches.py) -------------------------
+  const table = (number, title, year) => ({ publisher: "SSB", title: "Tabell " + number + ": " + title, url: "https://www.ssb.no/statbank/table/" + number, date: (year ? "Tall for " + year + ". " : "") + "Vi vet ikke hvilken dag tallet ble hentet" });
   // A fact of the brief as a statement: SSB's own figure, a sum this project made of SSB's figures, or an outside page as AI retold it.
   const factOf = f => ({ label: f.from !== "build" ? LABEL.retold : /^(pop|key|land):/.test(f.id) ? LABEL.fact : LABEL.sum, text: f.statement,
-    refs: [{ publisher: f.publisher, title: f.title, url: f.url, date: f.from === "build" ? "Hentet da nettsiden ble bygget. Dato for lesing er ikke i dataene" : "Lest " + day(f.read_on) }] });
+    refs: [{ publisher: f.publisher, title: f.title, url: f.url, date: f.from === "build" ? "Hentet da nettsiden ble bygget. Vi vet ikke hvilken dag tallet ble hentet" : "Lest " + day(f.read_on) }] });
   // What the area costs and whom it is for. Null for a figure SSB does not give: never a zero.
   function figuresOf(area, own, name) {
     const cost = costOf(own), out = { cost: null, people: [], change: null, none: null }, year = own.length ? own[0].year : null;
@@ -102,7 +102,7 @@ const workbench = (() => {
     head("ØKONOMI", "kostnad");
     if (!area) p("Tjenesteområde er ikke valgt, så kostnad og innbyggere er ikke med.", "kostnad");
     else { if (m.figures.cost) say(m.figures.cost, "kostnad"); else p(m.figures.none, "kostnad"); for (const g of m.figures.people) say(g, "kostnad"); }
-    p("Hva det koster å gjøre bare det loven krever, finnes det ikke tall for i dataene.", "kostnad");
+    p("Hva det koster å gjøre bare det loven krever, har vi ikke tall for.", "kostnad");
     head("INNSTILLING", "valg");
     const chosen = alts.find(a => a.id === s.choice && a.on);
     if (chosen) { blocks.push({ kind: "p", label: LABEL.own, text: "Vi anbefaler «" + chosen.title + "».", at: "valg" }); mine(", begrunnelse", s.why, "valg"); }
@@ -226,13 +226,13 @@ const workbench = (() => {
         Promise.all(laws.map(async id => { const rows = []; for (let after = null, one = true; one || after; one = false) { const part = await api("/documents/" + enc(id) + "/duties", { limit: 200, after }); rows.push(...part.data); after = part.page.next_after; } return rows; })).then(r => r.flat()).catch(() => null)]);
       if (turn !== asked) return;
       m.figures = figures && figuresOf(area, figures, m.kommune); m.duties = laws.length ? found : null;
-      docs.filter(Boolean).forEach(d => { const as = (d.build.law_data_as_of || {}).laws; if (d.data.eli) m.lawSource[d.data.id] = { publisher: "Lovdata", title: docName(d.data.title, d.data.short_title), url: d.data.eli, date: as ? "Slik loven sto i Lovdatas åpne data " + day(as.slice(0, 10)) : "Dato for lesing er ikke i dataene" }; });
+      docs.filter(Boolean).forEach(d => { const as = (d.build.law_data_as_of || {}).laws; if (d.data.eli) m.lawSource[d.data.id] = { publisher: "Lovdata", title: docName(d.data.title, d.data.short_title), url: d.data.eli, date: as ? "Slik loven sto i Lovdatas åpne data " + day(as.slice(0, 10)) : "Vi vet ikke hvilken dag loven ble hentet" }; });
       s.duties = s.duties.filter(id => (m.duties || []).some(d => d.section_id === id)); drawArea();
     }
     function drawArea() {
       const area = areas.find(a => a.id === s.area), f = m.figures;
       costBox.replaceChildren(...(!f ? [el("p", {}, o.pick)] : [el("ul", { class: "wb-facts" }, f.cost ? statement(f.cost) : el("li", {}, f.none), f.people.map(g => statement(g)), f.change ? statement(f.change) : null),
-        el("p", { class: "soft" }, "Tallene viser hva kommunen bruker. Hva det koster å gjøre bare det loven krever, finnes det ikke tall for i dataene. ", link("service-area-kommune/" + enc(area.id) + "/" + enc(m.code), "Se tallene år for år"))]));
+        el("p", { class: "soft" }, "Tallene viser hva kommunen bruker. Hva det koster å gjøre bare det loven krever, har vi ikke tall for. ", link("service-area-kommune/" + enc(area.id) + "/" + enc(m.code), "Se tallene år for år"))]));
       sameBox.replaceChildren(f && f.change ? statement(f.change, "p") : el("p", {}, "Vi har ikke tall for hva dette vil koste framover."));
       drawDuties();
     }
@@ -310,14 +310,17 @@ const workbench = (() => {
       const { field, tick, ownPart, areaPick, costBox, dutyBox, sameBox } = ui;
       none.addEventListener("click", () => { ui.s.choice = ""; ui.changed("valg"); drawChoice(ui); choiceSays.textContent = "Valget er fjernet."; const r = choiceBox.querySelector("input"); if (r) r.focus(); });
       const take = (id, title) => tick("Ta med i teksten", () => !ui.s.out.includes(id), on => { ui.s.out = on ? ui.s.out.filter(x => x !== id) : [...ui.s.out, id]; }, "alternativer", "Ta med i teksten: " + title);
-      const whyFacts = factsNamed(m, rests), firstFacts = whyFacts.slice(0, 5), moreFacts = whyFacts.slice(5);
+      const whyFacts = factsNamed(m, rests).map(factOf), retold = whyFacts.filter(f => f.label === LABEL.retold), figures = whyFacts.filter(f => f.label !== LABEL.retold);
       const saken = [
         m.why ? el("section", { class: "ki wb-ki", "aria-label": "Hvorfor saken er viktig, skrevet av KI, ikke validert" }, aiHead("Skrevet av KI", m.made), el("div", { class: "ki-body" }, statement({ label: LABEL.analysis, text: m.why.text, refs: factsNamed(m, m.why.facts).flatMap(f => factOf(f).refs).filter((r, i, l) => l.findIndex(x => x.url + x.title === r.url + r.title) === i) }, "p"),
           m.old ? el("p", { class: "note" }, "Oppsummeringen er mer enn tre måneder gammel. Sjekk om noe har skjedd siden.") : null, tick("Ta med analysen fra KI i teksten", () => ui.s.ai, on => { ui.s.ai = on; }, "saken")))
           : ownPart("hva saken gjelder", field("Hva skal avgjøres?", () => ui.s.title, v => { ui.s.title = v; }, "saken"), field("Når må det avgjøres?", () => ui.s.when, v => { ui.s.when = v; }, "saken")),
         m.decision ? el("p", { class: "wb-p" }, el("label", { for: "wb-area" }, "Hvilket tjenesteområde gjelder saken?"), areaPick) : null];
-      const analysen = [whyFacts.length ? [el("h3", {}, "Fakta"), el("p", { class: "soft" }, "Det KI har gjengitt fra andres sider, er ikke kontrollert mot siden. Åpne kilden før du bruker det."), el("ul", { class: "wb-facts" }, firstFacts.map(f => statement(factOf(f)))),
-          moreFacts.length ? el("details", { class: "more" }, el("summary", {}, "Vis " + number(moreFacts.length) + " fakta til"), el("ul", { class: "wb-facts" }, moreFacts.map(f => statement(factOf(f))))) : null] : null,
+      const several = (rows, what) => [el("ul", { class: "wb-facts" }, rows.slice(0, 5).map(f => statement(f))), rows.length > 5 ? el("details", { class: "more" }, el("summary", {}, "Vis " + number(rows.length - 5) + " " + what + " til"), el("ul", { class: "wb-facts" }, rows.slice(5).map(f => statement(f)))) : null];
+      // What AI has retold from other pages stands in AI's own frame, with the model, the date and "Ikke validert". "Fakta" is the sources' own figures.
+      const analysen = [figures.length ? [el("h3", {}, "Tall saken bygger på"), several(figures, "tall")] : null,
+        retold.length ? el("section", { class: "ki wb-ki", "aria-label": "Gjengitt av KI fra andres sider, ikke validert" }, aiHead("Gjengitt av KI fra kilden", m.made), el("div", { class: "ki-body" },
+          el("p", { class: "soft" }, "KI har lest sidene og fortalt med egne ord hva som står der. Ingen har kontrollert det. Åpne kilden før du bruker det."), several(retold, "gjengivelser"))) : null,
         el("h3", {}, "Kostnad og innbyggere"), costBox, dutyBox];
       const alt = (title, ...nodes) => el("article", { class: "wb-alt" }, el("h3", {}, title), nodes);
       const alternativene = [el("p", {}, "Alle er med i teksten til du tar dem ut. Rekkefølgen er ikke en rangering."),

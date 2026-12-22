@@ -184,3 +184,10 @@ def test_the_drafts_reach_a_build_only_through_the_option():
     """No code names the file: a build that is not given --model-drafts has no text of a model's (decided on PR #427)."""
     for path in (ROOT / "core" / "publish").rglob("*.py"):
         assert DRAFTS.name not in path.read_text("utf-8"), path
+
+
+def test_a_sum_names_the_kommuner_it_adds_together_so_that_a_reader_can_do_it_again(figures: Figures):
+    """QA's review of PR #475: "6 kommuner lagt sammen" did not say which six, and a proposal called them something they are not."""
+    both = figures.of("sum:80+:2040:0301,1820", "0301")
+    assert both.value == figures.of("pop:80+:2040", "0301").value + figures.of("pop:80+:2040", "1820").value
+    assert both.statement.startswith("Innbyggere 80 år og eldre i 2040, Oslo og Alstahaug lagt sammen: ")

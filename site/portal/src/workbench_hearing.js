@@ -4,7 +4,7 @@
 const ANSWERS = [["alone", "Ja, vi svarer alene"], ["with", "Ja, sammen med andre"], ["no", "Nei, vi svarer ikke"]];
 const VIEWS = [["for", "Vi støtter forslaget."], ["changes", "Vi støtter forslaget med endringer."], ["against", "Vi støtter ikke forslaget."], ["open", "Vi tar ikke stilling, men har merknader."]];
 const hearingAnswer = (() => {
-  const NOT_DATED = "Hentet da nettsiden ble bygget. Dato for lesing er ikke i dataene";
+  const NOT_DATED = "Hentet da nettsiden ble bygget. Vi vet ikke hvilken dag";
   const FACT = "Fakta", OWN = "Vår tekst";
   // The consultation in the same few fields, whether it is a committee's or a ministry's. `now` is the reader's own clock.
   function matterOf(h, now) {
@@ -23,7 +23,7 @@ const hearingAnswer = (() => {
     made(today);
     head("OM HØRINGEN", "saken");
     for (const f of m.facts) say(f, "saken");
-    if (m.end) say(m.end, "saken"); else if (s.when.trim()) mine(", frist", s.when, "saken"); else p("Fristen er ikke i dataene og er ikke fylt ut.", "saken");
+    if (m.end) say(m.end, "saken"); else if (s.when.trim()) mine(", frist", s.when, "saken"); else p("Kilden oppgir ikke fristen, og den er ikke fylt ut.", "saken");
     if (no) { head("VURDERING", "svar"); own("Vi svarer ikke på denne høringen."); mine(", begrunnelse", s.why, "svar"); return list(); }
     if (s.answer === "with") mine(", svarer sammen med", s.partners, "svar");
     head("VÅRT SYN", "syn");
@@ -34,7 +34,7 @@ const hearingAnswer = (() => {
     head("FAKTA VI BYGGER PÅ", "kostnad");
     if (!m.figures) p((!m.kommune && !s.area ? "Kommune og tjenesteområde" : m.kommune ? "Tjenesteområde" : "Kommune") + " er ikke valgt, så kostnad og innbyggere er ikke med.", "kostnad");
     else { p("Tallene gjelder " + m.kommune + ".", "kostnad"); if (m.figures.cost) say(m.figures.cost, "kostnad"); else p(m.figures.none, "kostnad"); for (const g of m.figures.people) say(g, "kostnad"); if (m.figures.change) say(m.figures.change, "kostnad"); }
-    p("Hva forslaget vil koste, finnes det ikke tall for i dataene.", "kostnad");
+    p("Hva forslaget vil koste, har vi ikke tall for.", "kostnad");
     head("PLIKTER I LOVENE I DAG", "plikter");
     duties(s, workbench.lawNames(m), s.area || m.laws.length ? "Mulige plikter i lovene er ikke i dette bygget." : "Tjenesteområde er ikke valgt, så mulige plikter i loven er ikke med.");
     head("USIKKERHET");
@@ -77,7 +77,7 @@ async function hearingBench(id) {
     const viewPart = el("div", {}, view.node, ownPart("hva dere mener", own("Hva taler for forslaget?", "gives", "syn", 3), own("Hva taler mot forslaget?", "costs", "syn", 3), own("Hvilke endringer ber dere om?", "changes", "endringer", 3)));
     questions = [answer.fill, view.fill, shown];
     return [
-      [el("ul", { class: "wb-facts" }, m.facts.map(f => statement(f)), m.end ? statement(m.end) : el("li", {}, "Fristen er ikke i dataene. ", outside(m.url, "Se den på høringens egen side"), ".")),
+      [el("ul", { class: "wb-facts" }, m.facts.map(f => statement(f)), m.end ? statement(m.end) : el("li", {}, "Kilden oppgir ikke fristen. ", outside(m.url, "Se den på høringens egen side"), ".")),
         ownPart("hvem som svarer", own("Hvem svarer?", "from", "saken"), m.end ? null : own("Når er fristen?", "when", "saken")),
         el("p", { class: "wb-p" }, el("label", { for: "wb-kommune" }, "Hvilken kommunes tall vil dere bruke?"), kommunePick), el("p", { class: "wb-p" }, el("label", { for: "wb-area" }, "Hvilket tjenesteområde gjelder saken?"), areaPick)],
       [el("h3", {}, "Kostnad og innbyggere"), costBox, dutyBox, m.laws.length ? el("p", { class: "soft" }, "Lover høringens tittel eller omtale nevner, er med i listen over mulige plikter.") : null],
@@ -87,5 +87,5 @@ async function hearingBench(id) {
     nameOf: () => m.title, tidy: s => { if (!kommuner.some(k => k.code === s.kommune)) s.kommune = ""; if (!areas.some(a => a.id === s.area)) s.area = ""; if (!ANSWERS.some(a => a[0] === s.answer)) s.answer = ""; if (!VIEWS.some(v => v[0] === s.view)) s.view = ""; place(s); },
     filled: ui => { place(ui.s); for (const fill of questions) fill(); }, visited: "Svar: " + short(m.title, 24), bodies: [body, all],
     heads: () => [el("p", {}, link("horinger", "Alle høringer")), el("p", { class: "overline" }, "Arbeidsbenk · høringssvar"), el("h1", { class: "small" }, "Hva skal vi svare?"), el("p", { class: "lead" }, m.title),
-      el("p", { class: "wb-when" }, el("strong", {}, "Frist: "), m.end ? dayAndHour(hearingEnd(h)) + (m.late ? "" : ", " + daysLeft(hearingEnd(h), now)) : "ikke i dataene"), m.cancelled ? el("p", { class: "note" }, "Høringen er avlyst.") : m.late ? el("p", { class: "note" }, "Fristen er ute.") : null] });
+      el("p", { class: "wb-when" }, el("strong", {}, "Frist: "), m.end ? dayAndHour(hearingEnd(h)) + (m.late ? "" : ", " + daysLeft(hearingEnd(h), now)) : "ikke oppgitt av kilden"), m.cancelled ? el("p", { class: "note" }, "Høringen er avlyst.") : m.late ? el("p", { class: "note" }, "Fristen er ute.") : null] });
 }
