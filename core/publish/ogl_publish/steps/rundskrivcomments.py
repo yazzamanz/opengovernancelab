@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from collections import Counter
 from collections.abc import Mapping
 from dataclasses import dataclass, field, replace
@@ -59,6 +60,7 @@ class Publisher:
     fewest_rows: int
     licence_verified: bool = False
     not_here: str = "the publisher's letters of interpretation and other pages; places where no law is named beside the number; whether a document is still followed"
+    letters: bool = False  # letters that may describe a person's case: no sentence of them is published (AGENTS.md rule 3)
     names: Mapping[str, str] = field(default_factory=dict)  # what the publisher means by a name that another document of the build carries
 
 
@@ -78,7 +80,7 @@ NAV_STATEMENTS = Publisher(
     input="nav_statements", issuer=NAV.issuer, address_start="https://www.nav.no/samarbeidspartner/tolkning-sosialtjenesteloven#", source="nav_no",
     licence=None, attribution=NAV.attribution,
     # On 22 Dec 2026 Nav listed 128 tolkningsuttalelser with a text of their own, and they gave 226 rows.
-    fewest_pages=100, fewest_rows=100, not_here="the words of the letters, and those that name no law beside the number")
+    fewest_pages=100, fewest_rows=100, not_here="the words of the letters, and those that name no law beside the number", letters=True)
 DOCUMENTS = (UDIR, NAV, NAV_STATEMENTS)
 
 RUNDSKRIV_COMMENT = Table(
@@ -174,7 +176,7 @@ def _pages(build: Build, publisher: Publisher, linker: citedin.Linker, options: 
     linker.refused.clear()
     said: dict[str, str | None] = {}  # by document: its own words on whether it is binding, from any of its pages
     for page in pages:
-        said[page["document_url"]] = said.get(page["document_url"]) or citedin.binding_words(page["passages"])
+        said[page["document_url"]] = None if publisher.letters else said.get(page["document_url"]) or citedin.binding_words(page["passages"])
     rows, tied_documents = [], set()
     for page in pages:
         for tie in linker.tie(page["passages"], page["last_changed"], publisher.names):
@@ -182,7 +184,7 @@ def _pages(build: Build, publisher: Publisher, linker: citedin.Linker, options: 
             number, anchor = tie["section_id"].split(":", 2)[1:]
             rows.append({
                 "id": f"{page['id']}:{number}:{anchor}", "input": publisher.input, "issuer": publisher.issuer,
-                "rundskriv": page["document_url"].rstrip("/").rsplit("/", 1)[-1], "rundskriv_title": page["document_title"],
+                "rundskriv": page["document_url"].partition("#")[0].rstrip("/").rsplit("/", 1)[-1], "rundskriv_title": page["document_title"],
                 "chapter_heading": page["page_title"] if page["page_url"] != page["document_url"] else None,
                 "document_id": tie["document_id"], "section_id": tie["section_id"], "heading": tie["heading"] or page["page_title"],
                 "comment": None, "comment_characters": 0, "last_changed": page["last_changed"], "page_url": page["page_url"],
@@ -208,6 +210,24 @@ def _pages(build: Build, publisher: Publisher, linker: citedin.Linker, options: 
     return rows
 
 
+# A citation and nothing else: a document's name of a few words, the signs and numbers, and the words that join them.
+_CITATION_ONLY = 160
+
+
+def words_that_may_not_be_shown(rows: list[dict[str, Any]]) -> list[str]:
+    """The rows that would publish words of a letter: anything but its title, theme, date and the citation itself."""
+    letters = {p.input: p for p in DOCUMENTS if p.letters}
+    out = []
+    for row in rows:
+        if row["input"] not in letters:
+            continue
+        cited = row["cited_as"] or ""
+        before = cited.partition("§")[0]
+        if row["comment"] or row["binding_words"] or "§" not in cited or len(cited) > _CITATION_ONLY or re.search(r"[.!?,;:]\s+\w", before):
+            out.append(row["id"])
+    return out
+
+
 def run(build: Build, options: Mapping[str, Any]) -> None:
     given = {i.name for i in build.inputs}
     rows = _comments(build, options) if INPUT in given else []
@@ -222,5 +242,6 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     build.check_none("rundskriv comments: the length is the comment's own", [r["id"] for r in rows if r["comment_characters"] != len(r["comment"] or "")])
     build.check_none("rundskriv comments: each comment's section is in its document",
                      [r["id"] for r in rows if not r["section_id"].startswith("section:" + r["document_id"].split(":", 1)[1] + ":")])
+    build.check_none("rundskriv comments: no words of a letter are shown but its title, theme, date and citation", words_that_may_not_be_shown(rows))
     build.check_none("rundskriv comments: a row that a program tied to its section says so, and is unreviewed",
                      [r["id"] for r in rows if (r["link_class"], r["review_status"]) != LINK_BASES[r["link_basis"]] or not (r["comment"] or r["cited_as"])])
