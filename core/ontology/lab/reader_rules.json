@@ -17,6 +17,17 @@
     }
    ]
   },
+  "subject_beside_duty_verb_in_regulations": {
+   "rules_start_at": [
+    "regulation_candidates"
+   ],
+   "versions": [
+    {
+     "method_version": 1,
+     "rules": "1115f14364edce1e638af47c17db0c612044f0dccbada8770d0614dc87ee4c15"
+    }
+   ]
+  },
   "words_of_a_right": {
    "rules_start_at": [
     "rights"

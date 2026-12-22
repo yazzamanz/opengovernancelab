@@ -63,6 +63,26 @@ def test_the_readers_are_found_in_the_code_and_the_first_counts_are_kept():
     assert first[RIGHT]["rests_on"] == {}   # it keeps version 1's rule of the duty reader (issue #254)
 
 
+def test_what_the_api_says_of_regulations_is_their_own_newest_count():
+    from ogl_ontology.duties import regulations
+    from ogl_publish import api
+    from ogl_publish.steps import duties as step
+    newest = read(LAB / "duty_regulation_test/counts.json")["counts"][-1]
+    assert step.MEASURED["forskrift"] == (regulations.METHOD, newest["method_version"]) and newest["rests_on"] == {DUTY: duties.METHOD_VERSION}
+    assert api.SUGGESTED_IN_REGULATIONS["method"] == f"{regulations.METHOD}, version {newest['method_version']}"
+    marked, unmarked = ([newest["figures"][reader][group]["yes"] for reader in counts.READERS] for group in ("marked", "unmarked"))
+    assert all(f["drawn"] == 80 for groups in newest["figures"].values() for f in groups.values())
+    for text, joined in ((api.DUTIES_MEASURED_IN_REGULATIONS, " and "), (api.NORWEGIAN[api.DUTIES_MEASURED_IN_REGULATIONS], " og ")):
+        assert joined.join(map(str, marked)) in text and joined.join(map(str, unmarked)) in text
+
+
+def test_the_outside_counts_the_api_names_are_those_typed_from_the_reports():
+    from ogl_publish import api
+    outside = {c["id"]: c["value"] for c in read(LAB / "report_requirements/external_counts.json")["counts"]}
+    assert (outside["C-01"], outside["C-02"], outside["C-03"], outside["C-04"]) == (420, 564, 450, 550)
+    assert all("420" in t and "564" in t and "450" in t and "550" in t for t in (api.DUTIES_COMPARED, api.NORWEGIAN[api.DUTIES_COMPARED]))
+
+
 def test_what_the_api_says_was_measured_is_the_newest_count():
     from ogl_publish import api
     from ogl_publish.steps import duties as step
