@@ -10,8 +10,12 @@ joined by a line break; a word divided over two lines keeps its hyphen.
 
 from __future__ import annotations
 
+import json
 import re
+import subprocess
+import sys
 import zlib
+from collections.abc import Callable
 from typing import Any
 
 _OBJECT = re.compile(rb"(?<!\d)(\d+)\s+(\d+)\s+obj\b")
@@ -27,6 +31,10 @@ _LINE_STEP = 6.0
 # times the words they are laid over. The largest of Nav's three veiledere, 25 pages, costs 2.5 million (22 Dec 2026).
 MOST_WORK = 20_000_000
 _PAGE_COST = 1_000
+# The budget holds only for costs someone thought of. So ``read_apart`` reads in a process of its own, which is stopped at these
+# limits whatever it is doing. The largest of the three veiledere takes under a second.
+MOST_SECONDS = 60
+MOST_MEMORY = 2_000_000_000
 _CODES = 65_536      # a code in a font of this kind has two bytes
 _LONGEST_LETTER = 16  # what one code may stand for: a ligature is two or three letters
 
@@ -119,6 +127,7 @@ class _File:
         self.streams: dict[int, bytes] = {}
         self.root: Any = None
         self.left = MOST_WORK
+        self.tables: dict[int, dict[int, str]] = {}   # by the table's object: a font is used on many pages
         at = 0
         packed = []
         while found := _OBJECT.search(data, at):
@@ -138,8 +147,10 @@ class _File:
                     packed.append(number)
                 if value.get("Type") == "XRef":
                     self._trailer(value)
-        for trailer in re.finditer(rb"\btrailer\b", data):
-            self._trailer(_values(data, trailer.end(), one=True)[0])
+        at = 0
+        while trailer := re.compile(rb"\btrailer\b").search(data, at):   # one inside the value of another is part of that value
+            value, at = _values(data, trailer.end(), one=True)
+            self._trailer(value)
         for number in packed:
             head, body = self.objects[number], self.stream(number)
             first = int(head["First"])
@@ -202,39 +213,50 @@ class _File:
         return out
 
 
-def _to_unicode(table: bytes) -> dict[int, str]:
+def _to_unicode(table: bytes, spend: Callable[[int], None]) -> dict[int, str]:
     out: dict[int, str] = {}
+
+    def code(of: bytes) -> int:
+        if (number := int.from_bytes(of, "big")) >= _CODES:
+            raise NotReadable("a code of more than two bytes")
+        return number
 
     def letter(to: bytes) -> str:
         if not 0 < len(to) <= 2 * _LONGEST_LETTER:
             raise NotReadable("a code that stands for no letter, or for a long text")
         return to.decode("utf-16-be")
 
-    at = 0
+    at = named = 0
     while begins := re.compile(rb"begin(bfchar|bfrange)").search(table, at):
         at = table.find(b"end" + begins[1], begins.end())
         if at < 0:
             raise NotReadable("a table of letters with no end")
         items = _values(table[begins.end():at])
         if begins[1] == b"bfchar":
-            out |= {int.from_bytes(code, "big"): letter(to) for code, to in zip(items[::2], items[1::2])}
+            out |= {code(of): letter(to) for of, to in zip(items[::2], items[1::2])}
         else:
             for low, high, to in zip(items[::3], items[1::3], items[2::3]):
-                first, last = int.from_bytes(low, "big"), int.from_bytes(high, "big")
-                if last >= _CODES:
-                    raise NotReadable("a code of more than two bytes")
-                for n in range(first, last + 1):
-                    out[n] = letter(to[n - first]) if isinstance(to, list) else letter(to)[:-1] + chr(ord(letter(to)[-1]) + n - first)
-        if max(out, default=0) >= _CODES:
-            raise NotReadable("a code of more than two bytes")
+                first, last = code(low), code(high)
+                named += max(0, last - first + 1)
+                if named > _CODES:
+                    raise NotReadable("ranges that name more codes than there are")
+                spend(max(0, last - first + 1))
+                if isinstance(to, list):
+                    out |= {n: letter(to[n - first]) for n in range(first, last + 1)}
+                else:
+                    start = letter(to)
+                    out |= {n: start[:-1] + chr(ord(start[-1]) + n - first) for n in range(first, last + 1)}
     return out
 
 
 def _letters(file: _File, font: dict[str, Any]):
     """How the codes in a string shown with this font become letters."""
     pointer, encoding = font.get("ToUnicode"), file.get(font.get("Encoding"))
-    table = _to_unicode(file.stream(int(pointer))) if isinstance(pointer, Ref) else None
-    file.spend(len(table or ()))
+    table = None
+    if isinstance(pointer, Ref):
+        if int(pointer) not in file.tables:
+            file.tables[int(pointer)] = _to_unicode(file.stream(int(pointer)), file.spend)
+        table = file.tables[int(pointer)]
     if font.get("Subtype") == "Type0":
         if table is None or encoding != "Identity-H":
             raise NotReadable("a font with no table of its letters")
@@ -360,3 +382,34 @@ def read_pdf(data: bytes) -> dict[str, list[Any]]:
         if isinstance(error, NotReadable):
             raise
         raise NotReadable(f"{type(error).__name__}: {error}") from error
+
+
+def read_apart(data: bytes) -> dict[str, list[Any]]:
+    """``read_pdf`` in a process of its own, stopped after ``MOST_SECONDS`` or at ``MOST_MEMORY`` bytes: the way to read a file from the net."""
+    try:
+        done = subprocess.run([sys.executable, "-I", __file__, str(MOST_MEMORY)], input=data, capture_output=True, timeout=MOST_SECONDS, check=False)
+    except subprocess.TimeoutExpired as error:
+        raise NotReadable(f"reading the file took more than {MOST_SECONDS} seconds") from error
+    if done.returncode:
+        raise NotReadable(done.stderr.decode("utf-8", "replace").strip()[-300:] or f"the reader was stopped ({done.returncode})")
+    return json.loads(done.stdout)
+
+
+def _main() -> int:
+    try:
+        import resource
+    except ImportError:  # not on Windows; the time limit holds there too
+        pass
+    else:
+        resource.setrlimit(resource.RLIMIT_AS, (int(sys.argv[1]),) * 2)
+    try:
+        read = read_pdf(sys.stdin.buffer.read())
+    except NotReadable as error:
+        print(error, file=sys.stderr)
+        return 1
+    sys.stdout.buffer.write(json.dumps(read).encode())
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(_main())

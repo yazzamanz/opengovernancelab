@@ -79,7 +79,7 @@ The batteries do not depend on each other. Give each to its own subagent with th
 
 **B-7 Everyone can use it** (F-15, F-16). Live portal, 375 px and desktop.
 - For each route (kommune page, section page, lab, forms, search): keyboard-only walk, visible focus, table headers with scope, text for icons, `lang="nb"`, contrast; run axe-core in the browser session and report the count per route.
-  `node scripts/accessibility_check.mjs ADDRESS --axe axe.min.js` does this for every route (#257); a person still has to look at what it lists as "to look at".
+  `node scripts/accessibility_check.mjs ADDRESS --axe axe.min.js` does this for every route (#257). Contrast that axe-core cannot decide is measured from the picture the browser draws (#390); a person still has to look at what it lists as "to look at".
 - Scan rendered text for ids (`law:`, `section:`, `kommune_duty:`), all-caps codes and underscores (#224, #226).
 
 **B-8 No person exposed** (F-17, F-18). Repository and live portal.

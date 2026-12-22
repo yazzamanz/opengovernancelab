@@ -50,3 +50,51 @@ def test_the_page_says_the_measured_share_for_regulations_in_one_way():
     for name, words in said.items():
         assert re.findall(r"(\w+) halvparten", words) == ["under"], name
     assert "44 til 47 prosent" in said["lists.js"] and "44 til 47 prosent" in said["api"]
+
+
+# ------------------------------------------------------------- a sentence with two marked places is listed once (issue #391)
+
+def section(number: str, *places: tuple[str, str, str, str]) -> dict:
+    """A row of ``duty_candidate`` as the live build of 22 December 2026 has it: sentence, words, kind and level of each marked place."""
+    return {"section_id": "section:x:" + number, "section_number": number, "section_title": "§ " + number, "levels": "kommune", "also_states_a_right": False,
+            "every_statement_followed_by_not": False,
+            "statements": [{"sentence": s, "words": w, "form": "kommune", "paragraph": 1, "followed_by_not": False, "kind": k, "chain_level": c} for s, w, k, c in places]}
+
+
+def lines(row: dict) -> list[tuple[str, list[str]]]:
+    """Each line under the section: the sentence, and the marks for kind and level."""
+    (listed,) = find(render("dutyItem", row), "ul")
+    return [(text(li).split("»")[0].lstrip("«"), [text(tag) for tag in find(li, "span")]) for li in find(listed, "li")]
+
+
+HOL_11_1 = "Kommunen skal sørge for bevilgninger som er nødvendige for å yte tjenester og sette i verk tiltak kommunen har ansvaret for etter loven her."
+KOML_13_2 = "Dersom kommunestyret eller fylkestinget vedtar at kommunen eller fylkeskommunen skal ha ombud, skal kommunestyret eller fylkestinget selv ansette ombudet."
+BVL_8_3 = ("Dersom hensynet til barnet ikke taler mot det, skal barnevernstjenesten legge til rette for at foreldrene kan få tilbake omsorgen for barnet, jf. § 5-7 . "
+           "Barnevernstjenesten skal systematisk og regelmessig vurdere om det er nødvendig å endre tiltaket, herunder om det er grunnlag for å fremme sak om oppheving "
+           "av vedtak om omsorgsovertakelse, eller andre tiltak for å gi barnet ro og stabilitet.")
+SHOULD_ASSESS = "Kommunene skal vurdere mulighetene for å sette av tilstrekkelig areal til alternative drivstoff og landstrøm til større fartøy."
+
+
+def test_a_sentence_with_two_duty_verbs_is_listed_once():
+    """Helse- og omsorgstjenesteloven § 11-1: both places are a task, and only one has a level."""
+    row = section("11-1", (HOL_11_1, "Kommunen skal", "task", "service"), (HOL_11_1, "kommunen har ansvaret", "task", "unknown"))
+    assert lines(row) == [(HOL_11_1, ["Slag: sørge for, nivå: tjeneste"])]
+
+
+def test_unknown_is_not_said_beside_a_known_kind():
+    """Kommuneloven § 13-2. The row's own kinds, and the counts, leave out unknown in the same way."""
+    row = section("13-2", (KOML_13_2, "kommunen eller fylkeskommunen skal", "unknown", "unknown"), (KOML_13_2, "skal kommunestyret eller fylkestinget", "organisation", "activity"))
+    assert lines(row) == [(KOML_13_2, ["Slag: organisering, nivå: aktivitet"])]
+    alone = section("13-2", (KOML_13_2, "kommunen eller fylkeskommunen skal", "unknown", "unknown"))
+    assert lines(alone) == [(KOML_13_2, ["Slag: ukjent"])]
+
+
+def test_two_known_kinds_of_one_sentence_are_both_shown():
+    """Barnevernsloven § 8-3. Lovdata's "§ 5-7 ." with a space keeps the reader from ending the sentence there, so it holds two duties."""
+    row = section("8-3", (BVL_8_3, "skal barnevernstjenesten", "task", "service"), (BVL_8_3, "Barnevernstjenesten skal", "process", "activity"))
+    assert lines(row) == [(BVL_8_3, ["Slag: sørge for, nivå: tjeneste", "Slag: prosess, nivå: aktivitet"])]
+
+
+def test_different_sentences_keep_their_order_and_their_own_lines():
+    row = section("4", (SHOULD_ASSESS, "Kommunene skal", "process", "activity"), (HOL_11_1, "Kommunen skal", "task", "service"), (SHOULD_ASSESS, "Kommunene skal", "process", "activity"))
+    assert [sentence for sentence, _ in lines(row)] == [SHOULD_ASSESS, HOL_11_1]
