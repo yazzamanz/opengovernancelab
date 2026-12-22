@@ -51,7 +51,12 @@ def files_of(version: int) -> Files:
 class Question(NamedTuple):
     """The question a test's headline figures answer, and the groups of the draws it is asked of. A version's draw may lack some."""
     groups: tuple[str, ...]
-    yes: Callable[[Mapping[str, Any]], bool]
+    yes: Callable[[Mapping[str, Any]], bool] | None = None
+    # For a reader that says one of several things: the group is what it said, and a label is right when it says the same.
+    right: Callable[[str, Mapping[str, Any]], bool] | None = None
+
+    def holds(self, group: str, label: Mapping[str, Any]) -> bool:
+        return self.right(group, label) if self.right else self.yes(label)
 
 
 QUESTIONS = {
@@ -62,6 +67,8 @@ QUESTIONS = {
     "state_body_beside_supervision_or_sanction": Question(("over_a_kommune", "law_supervision", "law_sanction", "unmarked_kommune", "unmarked_other"),
                                                           lambda label: bool(label["kinds"])),
     "section_named_in_a_public_bodys_document": Question(("tied", "newly_tied", "too_old", "newly_refused"), lambda label: label["same_section"] == "yes"),
+    "kind_of_duty_by_words": Question(("task", "right", "norm", "competence", "process", "documentation", "organisation", "plan", "supervision", "appeal", "unknown"),
+                                      right=lambda group, label: label["kind"] == group),
 }
 
 
@@ -139,7 +146,7 @@ def entry_for(folder: Path, method: str, version: int, rests_on: Mapping[str, in
     figures: dict[str, Any] = {}
     for reader, name in files.labels.items():
         labels = _load(folder / name)
-        figures[reader] = {group: {"yes": sum(question.yes(labels[s]) for s in sample[group] if s in labels),
+        figures[reader] = {group: {"yes": sum(question.holds(group, labels[s]) for s in sample[group] if s in labels),
                                    "labelled": sum(s in labels for s in sample[group]), "drawn": len(sample[group])}
                            for group in question.groups if group in sample}
     return {"method_version": version, "rests_on": dict(rests_on), "labelled_on": labelled_on, "sample": fingerprint(folder / files.sample),

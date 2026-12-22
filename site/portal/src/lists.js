@@ -98,11 +98,30 @@ const notReviewed = () => el("span", { class: "tag warn" }, "Ikke validert");
 const reviewIt = () => el("p", {}, "Kjenner du fagfeltet? ", el("a", { href: "#feedback", onclick: () => { const r = document.querySelector('#feedback-form input[value="vurdering"]'); if (r) r.checked = true; } }, "Si hva som stemmer og hva som ikke stemmer"),
   ". Det krever ingen konto. Skriv ikke navn; det du skriver, blir offentlig.");
 const LEVELS = { kommune: "kommune", fylkeskommune: "fylkeskommune", "fylkeskommune+kommune": "kommune og fylkeskommune" };
+// What kind of duty a sentence states, and where in the result chain it steers: a rule's draft (issue #271). The words are those of duty_kinds.json.
+const DUTY_KINDS = { task: "sørge for", right: "rettighet", norm: "norm", competence: "kompetanse", process: "prosess", documentation: "dokumentasjon", organisation: "organisering", plan: "plan", supervision: "tilsyn", appeal: "klage", unknown: "ukjent" };
+const CHAIN_LEVELS = { input: "innsats", activity: "aktivitet", service: "tjeneste", unknown: "ukjent" };
+const DUTY_KIND_MEANS = { task: "får en oppgave å sørge for, uten at det står hvordan", right: "skal gi noen det de har rett til", norm: "et antall eller en størrelse er satt", competence: "krav til dem som gjør arbeidet",
+  process: "hvordan en sak eller et arbeid skal gjøres", documentation: "skal skrive ned, registrere eller rapportere", organisation: "hvordan kommunen er satt sammen, og hvem den samarbeider med",
+  plan: "skal lage eller endre en plan eller et budsjett", supervision: "kommunen skal føre tilsyn med andre; ikke statens tilsyn med kommunen", appeal: "skal behandle eller sende videre en klage", unknown: "ingen regel leste setningen" };
+const CHAIN_LEVEL_MEANS = { input: "styrer det som går inn: folk, kompetanse, mengde", activity: "styrer hvordan arbeidet gjøres", service: "styrer det som kommer ut", unknown: "ordene sier det ikke" };
+const sentenceKind = st => !st.kind ? null : el("div", {}, el("span", { class: "tag" }, "Slag: " + DUTY_KINDS[st.kind] + (st.chain_level === "unknown" ? "" : ", nivå: " + CHAIN_LEVELS[st.chain_level])));
+// The total is not shown alone: beside it stand how many candidates there are of each kind and level.
+function dutyKinds(page) {
+  if (!(page.kinds || []).some(r => r.kind !== "unknown" && r.candidates)) return null;   // a build from before the kinds
+  const tested = r => !r.read_in_test ? "" : r.right_in_test[0] === r.right_in_test[1] ? r.right_in_test[0] + " av " + r.read_in_test : r.right_in_test[0] + " og " + r.right_in_test[1] + " av " + r.read_in_test;
+  const table = (head, rows, name, words, means, test) => el("div", { class: "figures-wrap" }, el("table", { class: "figures explained" },
+    el("thead", {}, el("tr", {}, el("th", { scope: "col" }, head), el("th", { scope: "col" }, "Paragrafer"), test ? el("th", { scope: "col" }, "Riktig i test") : null)),
+    el("tbody", {}, rows.map(r => el("tr", {}, el("th", { scope: "row" }, words[r[name]], " ", el("span", { class: "soft" }, means[r[name]])), el("td", {}, number(r.candidates)), test ? el("td", {}, tested(r)) : null)))));
+  return el("section", { class: "group" }, el("h2", { class: "small" }, "Hva slags plikter"), el("p", {}, notReviewed(), " Slag og nivå er satt av faste regler over ordene i setningen, ikke av en person."),
+    table("Slag", page.kinds, "kind", DUTY_KINDS, DUTY_KIND_MEANS, true), table("Nivå", page.chain_levels, "chain_level", CHAIN_LEVELS, CHAIN_LEVEL_MEANS),
+    el("p", { class: "soft" }, "Tallene er paragrafer av " + number(page.candidates) + " kandidater. En paragraf med setninger av flere slag er talt under hvert av dem, så radene kan ikke legges sammen. «Riktig i test» er hvor mange trukne setninger to KI-lesere ga samme slag som reglene; to tall betyr at de to var uenige. Nivået stemte i 119 og 126 av de 155 trukne setningene."));
+}
 function dutyItem(r) {
   return el("li", {}, link("section/" + enc(r.section_id), sectionLabel(r.section_number, r.section_title)),
     el("span", { class: "tag" }, "gjelder " + (LEVELS[r.levels] || r.levels)), r.also_states_a_right ? el("span", { class: "tag" }, "har også ord om en rettighet") : null,
     r.every_statement_followed_by_not ? el("span", { class: "tag warn" }, "«ikke» rett etter verbet") : null,
-    el("ul", {}, r.statements.map(st => el("li", { class: "soft" }, "«" + st.sentence + "»", st.followed_by_not ? " (med «ikke» rett etter verbet)" : ""))));
+    el("ul", {}, r.statements.map(st => el("li", { class: "soft" }, "«" + st.sentence + "»", st.followed_by_not ? " (med «ikke» rett etter verbet)" : "", sentenceKind(st)))));
 }
 // Laws and central regulations are two lists: how often the program is right was counted apart, and the two are never added.
 const DUTY_KIND = {
@@ -148,7 +167,7 @@ async function dutiesView(asked) {
     el("p", { class: "overline" }, words.over), el("h1", { class: "small" }, words.title),
     el("p", { class: "lead" }, number(body.page.candidates) + " paragrafer i " + number(body.page[words.total]) + " " + words.plural + " er funnet av et program som leter etter «kommunen skal», «kommunestyret skal», «barnevernstjenesten skal» og lignende. Ingen av dem er validert av en person. Listen er et utkast til gjennomgang, ikke en oversikt over pliktene." + (words.misses || "")),
     el("p", {}, "Vis: ", kind === "law" ? el("strong", {}, "lover") : link(DUTY_KIND.law.address, "lover"), " · ", kind === "forskrift" ? el("strong", {}, "sentrale forskrifter") : link(DUTY_KIND.forskrift.address, "sentrale forskrifter")),
-    el("p", {}, link("supervision", "Se paragrafer som kan gi staten tilsyn med kommunen")), reviewIt(), caveats(body), dutyCounts(kind, body.page), el("h2", { class: "small" }, kind === "law" ? "Lov for lov" : "Forskrift for forskrift"), wrap);
+    el("p", {}, link("supervision", "Se paragrafer som kan gi staten tilsyn med kommunen")), reviewIt(), caveats(body), dutyKinds(body.page), dutyCounts(kind, body.page), el("h2", { class: "small" }, kind === "law" ? "Lov for lov" : "Forskrift for forskrift"), wrap);
   foot(body);
 }
 async function dutiesDocument(id) {
