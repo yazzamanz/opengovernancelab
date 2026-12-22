@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "core/connectors/nav_no"))
 
 from nav_no import __main__ as cli  # noqa: E402
-from nav_no import guides, pdftext  # noqa: E402
+from nav_no import guides, pdftext, statements  # noqa: E402
 
 from ogl_publish.citedin import Linker  # noqa: E402
 from ogl_publish.steps import rundskrivcomments  # noqa: E402
@@ -276,11 +276,11 @@ SECTIONS = [{"id": f"section:{law.split(':')[1]}:paragraf-{n}", "document_id": l
 class _Build:
     """What the step asks of a build."""
 
-    def __init__(self, path: Path) -> None:
-        self.path, self.notes, self.failed = path, {}, []
+    def __init__(self, path: Path, name: str = "nav_guides") -> None:
+        self.path, self.name, self.notes, self.failed = path, name, {}, []
 
     def input(self, name: str):
-        assert name == "nav_guides"
+        assert name == self.name
         return self
 
     def check(self, name: str, ok: bool, detail: str = "") -> None:
@@ -357,3 +357,95 @@ def test_a_veileder_without_a_date_or_a_short_list_fails_the_run(tmp_path):
 def test_a_refusal_stops_the_run(tmp_path):
     with pytest.raises(cli.SourceError, match="403"):
         cli.run_guides(tmp_path / "out", tmp_path / "cache", cli.Fetcher(tmp_path / "cache", http=lambda a: (403, b""), sleep=lambda s: None))
+
+
+# --- the tolkningsuttalelser -------------------------------------------------------------------------------------
+
+def item(title: str, body: str) -> str:
+    return (f'<div data-expanded="false" class="aksel-accordion__item T"><h4 class="x"><button type="button" class="aksel-accordion__header"><span><svg><title>Vis</title></svg></span>'
+            f'<span class="aksel-heading">{title}</span></button></h4><div class="aksel-accordion__content">{body}</div></div>')
+
+
+# The form of nav.no on 22 Dec 2026. The first letter's words are cut from it; [NAVN] stands where a letter could name someone.
+STATEMENTS = LIST + '<h3 id="lovens-virkeomrade"><a href="#l">Lovens virkeområde</a></h3>' + item(
+    "Om omvendt voldsalarm", "<p>Dato: 21.10.2026</p><p>Direktoratet viser til brev datert 06.10.2026, hvor dere spør om sosialtjenesteloven § 12.</p>"
+    "<h4>Arbeids- og velferdsdirektoratets vurdering</h4><p>Kommunen skal foreta en vurdering, jf. sosialtjenesteloven § 18. Det er alt.</p>") + item(
+    "Om slankemedisin – på hvit resept", "<p>9.januar 2025</p><p>Saken gjelder [NAVN]. Stønad gis etter sotjl. § 19. " + "Mer tekst. " * 10 + "</p>") + item(
+    "Om presisering", "<p>Vi viser til henvendelse datert 02.05.25 om sotjl. § 43. " + "Mer tekst. " * 10 + "</p>") + item(
+    "Se også", "<p>Se svar om depositum</p>") + '<h2 id="kontakt">Kontakt</h2>' + item("Ikke med", "<p>01.01.2020 sotjl. § 19" + " tekst" * 30 + "</p>")
+
+
+def test_a_statement_keeps_its_title_date_and_the_directorates_sentences_that_cite():
+    read = statements.read_statements(STATEMENTS)
+    first, second, third = read["records"]
+    assert (first["document_title"], first["published"], first["last_changed"], first["kind"]) == ("Om omvendt voldsalarm", "2026-10-21", "2026-10-21", "Tolkningsuttalelse")
+    assert first["passages"] == [{"heading": "Lovens virkeområde", "anchor": None, "text": "Kommunen skal foreta en vurdering, jf. sosialtjenesteloven § 18."}]   # not the asker's § 12
+    assert second["published"] == "2025-01-09" and [p["text"] for p in second["passages"]] == ["Stønad gis etter sotjl. § 19."]
+    assert "[NAVN]" not in json.dumps(read, ensure_ascii=False)
+    assert third["published"] is None                                                       # the date is the question's, not the letter's
+    assert read["pointers"] == 1 and read["from_the_assessment_only"] == 1 and read["sentences"] == read["sentences_kept"] + read["sentences_dropped"]
+    assert second["document_url"] == guides.LIST_PAGE + "#lovens-virkeomrade:~:text=Om%20slankemedisin%20%E2%80%93%20p%C3%A5%20hvit%20resept"
+
+
+@pytest.mark.parametrize("title", ["Klage fra 010190 12345", "Svar til fru Prøve", "Med vennlig hilsen"])
+def test_a_title_that_may_name_a_person_stops_the_run(title):
+    with pytest.raises(guides.LayoutChanged, match="person"):
+        statements.read_statements(STATEMENTS.replace("Om omvendt voldsalarm", title))
+
+
+def test_a_page_of_another_form_stops_the_run_and_a_short_list_fails_it(tmp_path):
+    with pytest.raises(guides.LayoutChanged):
+        statements.read_statements(STATEMENTS.replace('id="uttalelser-og', 'id="andre-og'))
+    manifest = cli.run_statements(tmp_path, tmp_path / "c", cli.Fetcher(tmp_path / "c", http=lambda a: (200, STATEMENTS.encode()), sleep=lambda s: None))
+    assert manifest["failures"] == ["too_few_statements_on_the_page"] and manifest["without_a_date"] == ["Om presisering"] and manifest["requests"] == 1
+
+
+def _built_statements(tmp_path: Path) -> tuple[list[dict], _Build]:
+    letter = STATEMENTS.replace("Det er alt.", "Rundskrivet er ikke bindende for den som har søkt etter sosialtjenesteloven § 18.")
+    cli.run_statements(tmp_path, tmp_path / "c", cli.Fetcher(tmp_path / "c", http=lambda a: (200, letter.encode()), sleep=lambda s: None))
+    build = _Build(tmp_path / cli.STATEMENTS_FILE, "nav_statements")
+    rows = rundskrivcomments._pages(build, rundskrivcomments.NAV_STATEMENTS, Linker(LAWS, SECTIONS, []), {"fewest_guidance_rows": 1, "fewest_guidance_pages": 1})
+    return rows, build
+
+
+def test_no_sentence_of_a_letter_is_in_the_table_also_when_it_says_what_binds(tmp_path):
+    rows, build = _built_statements(tmp_path)
+    kept = [p["text"] for line in build.path.read_text("utf-8").splitlines() for p in json.loads(line)["passages"]]
+    assert any("ikke bindende" in sentence for sentence in kept)                              # the sentence is read ...
+    assert rows and all(r["binding_words"] is None for r in rows)                             # ... and not published
+    assert not any(sentence in json.dumps([rows, build.notes], ensure_ascii=False) for sentence in kept)
+    assert build.notes["guidance"]["nav_statements"]["documents_that_say_whether_they_bind"] == [] and build.failed == []
+    assert {r["rundskriv"] for r in rows} == {"tolkning-sosialtjenesteloven"}
+
+
+@pytest.mark.parametrize("field, words", [("binding_words", "Rundskrivet er ikke bindende."), ("comment", "En setning."), ("cited_as", "Saken gjelder [NAVN], som har søkt om stønad."),
+                                          ("cited_as", "Saken gjelder [NAVN], som har søkt om stønad etter sosialtjenesteloven § 18")])
+def test_a_hard_check_stops_a_build_that_would_publish_a_letters_words(tmp_path, field, words):
+    rows, _ = _built_statements(tmp_path)
+    assert rundskrivcomments.words_that_may_not_be_shown(rows) == []
+    assert rundskrivcomments.words_that_may_not_be_shown([{**rows[0], field: words}]) == [rows[0]["id"]]
+    assert rundskrivcomments.words_that_may_not_be_shown([{**rows[0], "input": "nav_guides", field: words}]) == []
+
+
+def _statement_rows(count: int) -> dict:
+    row = {"input": "nav_statements", "issuer": "Arbeids- og velferdsdirektoratet", "document_kind": "Tolkningsuttalelse", "comment_characters": 0, "comment": None, "link_basis": "cited_in_text",
+           "cited_as": "sotjl. § 18", "section_id": "s", "section_number": "18", "section_title": "Stønad", "section_changed_since": None}
+    rows = [{**row, "id": str(n), "rundskriv_title": f"Om sak {n}", "document_url": f"https://www.nav.no/x#{n}", "published": f"20{10 + n}-01-02"} for n in range(count)]
+    rows[0]["section_changed_since"] = "2021-01-01"
+    return {"data": rows, "caveats": [], "caveats_nb": [], "provenance": [{"input": "nav_statements", "attribution": "Kilde: Arbeids- og velferdsdirektoratet", "licence": None, "licence_verified": False}]}
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="node is needed to run the page's code")
+def test_the_section_lists_the_newest_statements_and_folds_the_older():
+    from test_rundskriv_comments_portal import find, render, text
+
+    shown = render("commentsBlock", _statement_rows(7))
+    [block] = find(shown, "section")
+    assert "Tolkningsuttalelser som nevner paragrafen (7)" in text(block) and "Ikke validert" in text(block) and "Lisens ikke bekreftet" in text(block)
+    assert [text(a) for a in find(block, "a")] == [f"Om sak {n}" for n in range(6, -1, -1)]
+    [older] = find(block, "details")
+    assert "Vis 2 eldre uttalelser" in text(older) and "Paragrafen er endret etter det (1.1.2021)" in text(older) and "Om sak 1 · 2.1.2011 · nevner «sotjl. § 18»" in text(older)
+    assert not find(render("commentsBlock", _statement_rows(5)), "details")
+    assert "Paragrafer som er nevnt i tolkningsuttalelser (1)" in text(render("commentedSections", _statement_rows(2)))
+    words = text(render("typeNotIncluded", {"__args": [[{"document_id": SOTJL, "document_title": "x", "document_short_title": None}], False, _statement_rows(2)]}))
+    assert words.endswith("Tolkningsuttalelser fra Arbeids- og velferdsdirektoratet står på siden til paragrafer de nevner. Andre rundskriv og veiledere er ikke lest inn.")

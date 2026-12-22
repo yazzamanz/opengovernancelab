@@ -206,6 +206,11 @@ if [ ! -s "$NAVDIR/nav_guides.jsonl" ]; then
   "$PYTHON" -m nav_no guides --out "$NAVDIR" --cache "$WORK/nav_no-cache" > "$WORK/nav_no.log"
 fi
 wc -l "$NAVDIR/nav_guides.jsonl"
+# Its tolkningsuttalelser about the same law, from the same page: title, date and the sentences that cite a section.
+if [ ! -s "$NAVDIR/nav_statements.jsonl" ]; then
+  "$PYTHON" -m nav_no statements --out "$NAVDIR" --cache "$WORK/nav_no-cache" > "$WORK/nav_no-statements.log"
+fi
+wc -l "$NAVDIR/nav_statements.jsonl"
 
 # The law cases asked for at the start. If Stortinget could not be read the script stops here and the live site stays
 # as it is.
@@ -242,7 +247,7 @@ rm -rf "$WORK/builds" "$WORK/served" dist
   --service-types "$WORK/service-types/service_types.jsonl" --catalogue-services "$FDKDIR/fdk_services.jsonl" \
   --kostra-functions "$SSBDIR/ssb_kostra_function_totals.jsonl" \
   --rundskriv-comments "$HDDIR/helsedirektoratet_commentaries.jsonl" --udir-guidance "$UDIRDIR/udir_guidance.jsonl" \
-  --nav-guides "$NAVDIR/nav_guides.jsonl" \
+  --nav-guides "$NAVDIR/nav_guides.jsonl" --nav-statements "$NAVDIR/nav_statements.jsonl" \
   --out "$WORK/builds" --publish
 build=$("$PYTHON" -c "import json; print(json.load(open('$WORK/builds/current.json'))['build_id'])")
 

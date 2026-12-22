@@ -302,10 +302,13 @@ const commentLicence = body => [...new Set(body.provenance.map(p => p.attributio
 const issuersOf = rows => [...new Set(rows.map(r => r.issuer))].map(i => i + "s").join(" og ");
 // The answer with some of its rows, and only the sources those rows were read from.
 const someOf = (body, rows) => ({ ...body, data: rows, provenance: body.provenance.filter(p => rows.some(r => r.input === p.input)) });
+const STATEMENT_INPUTS = ["nav_statements"];
+const isStatement = r => STATEMENT_INPUTS.includes(r.input);   // a public body's answer to a question about the law: short, and many to a section
 const isComment = r => r.comment_characters > 0;   // the other rows are documents that name the section (issue #152)
 function commentsBlock(body) {
-  const comments = body.data.filter(isComment), guidance = body.data.filter(r => !isComment(r));
-  return el("div", {}, comments.length ? commentsOnly(someOf(body, comments)) : null, guidance.length ? guidanceBlock(someOf(body, guidance)) : null, caveats(body));
+  const comments = body.data.filter(isComment), statements = body.data.filter(isStatement), documents = body.data.filter(r => !isComment(r) && !isStatement(r));
+  return el("div", {}, comments.length ? commentsOnly(someOf(body, comments)) : null, documents.length ? guidanceBlock(someOf(body, documents)) : null,
+    statements.length ? statementsBlock(someOf(body, statements)) : null, caveats(body));
 }
 function commentsOnly(body) {
   const rows = body.data;
@@ -345,6 +348,23 @@ function guidanceBlock(body) {
           : "Vi fant ingen setning der dokumentet selv sier om det er bindende."));
     }));
 }
+// The letters of interpretation that name the section, newest first: title, day and citation. A section may have thirty, so the older are folded.
+const STATEMENTS_SHOWN = 5;
+function statementsBlock(body) {
+  const rows = [...body.data].sort((a, b) => (b.published || "").localeCompare(a.published || "")), found = rows.some(r => r.link_basis === "cited_in_text");
+  const line = r => el("li", {}, el("a", { href: r.document_url, rel: "noopener" }, r.rundskriv_title), " · " + (r.published ? day(r.published) : "uten dato"),
+    " · " + (r.link_basis === "publisher_link" ? "utgiveren lenker til paragrafen" : "nevner «" + r.cited_as + "»"),
+    r.section_changed_since ? el("div", { class: "soft" }, "Paragrafen er endret etter det (" + day(r.section_changed_since) + "). Uttalelsen kan gjelde den gamle ordlyden.") : null);
+  const older = rows.slice(STATEMENTS_SHOWN);
+  return el("section", { class: "group", id: "liste-uttalelse", tabindex: "-1", "aria-label": "Tolkningsuttalelser som nevner paragrafen" },
+    el("h3", {}, "Tolkningsuttalelser som nevner paragrafen (" + number(rows.length) + ") ", found ? notReviewed() : null, licenceNotConfirmed()),
+    el("p", { class: "soft" }, "Uttalelsene er svar fra " + [...new Set(rows.map(r => r.issuer))].join(" og ") + " på spørsmål om loven. Hvert svar gjelder det som ble spurt om, slik reglene var den dagen, og teksten står bare hos utgiveren. ",
+      found ? "Et program har funnet henvisningene i teksten; ingen har kontrollert dem. " : "", "En uttalelse kan handle om paragrafen uten å stå her. ", commentLicence(body)),
+    el("ul", { class: "list" }, rows.slice(0, STATEMENTS_SHOWN).map(line)),
+    older.length ? el("details", {}, el("summary", {}, "Vis " + number(older.length) + (older.length === 1 ? " eldre uttalelse" : " eldre uttalelser")), el("ul", { class: "list" }, older.map(line))) : null);
+}
+// What the documents in some rows are called together.
+const documentWords = rows => rows.every(isStatement) ? "tolkningsuttalelser" : rows.some(isStatement) ? "rundskriv, veiledere og tolkningsuttalelser" : "rundskriv og veiledere";
 // On a law's page: how many of its sections have a comment or are named in a rundskriv or veileder, and a link to each.
 function commentedSections(body) {
   const comments = body.data.filter(isComment), guidance = body.data.filter(r => !isComment(r));
@@ -354,8 +374,8 @@ function guidedSections(body) {
   const bySection = new Map();
   for (const r of body.data) { if (!bySection.has(r.section_id)) bySection.set(r.section_id, []); bySection.get(r.section_id).push(r); }
   const documents = documentsIn(body.data).length;
-  return el("section", { class: "group", id: "liste-veiledning", tabindex: "-1", "aria-label": "Paragrafer som er nevnt i rundskriv og veiledere" },
-    el("h3", {}, "Paragrafer som er nevnt i rundskriv og veiledere (" + number(bySection.size) + ") ", notReviewed(), licenceNotConfirmed()),
+  return el("section", { class: "group", id: "liste-veiledning", tabindex: "-1", "aria-label": "Paragrafer som er nevnt i " + documentWords(body.data) },
+    el("h3", {}, "Paragrafer som er nevnt i " + documentWords(body.data) + " (" + number(bySection.size) + ") ", notReviewed(), licenceNotConfirmed()),
     el("p", { class: "soft" }, number(documents) + (documents === 1 ? " dokument" : " dokumenter") + " fra " + [...new Set(body.data.map(r => r.issuer))].join(" og ") +
       " nevner paragrafer her. Et program har funnet henvisningene; ingen har kontrollert dem. En paragraf som ikke står i listen, kan likevel være omtalt. ", commentLicence(body)),
     el("ul", { class: "list" }, [...bySection].map(([id, rows]) => { const n = documentsIn(rows).length, own = sectionOwnTitle(rows[0].section_number, rows[0].section_title);
