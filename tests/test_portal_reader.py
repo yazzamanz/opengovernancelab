@@ -200,7 +200,7 @@ def test_the_static_search_says_what_the_api_says_of_language_and_names_no_answe
     assert any("is not searched for" in c for c in answers[0]["body"]["caveats"])          # the word index's own limit, for sections
     assert not any("is not searched for" in c for c in answers[1]["body"]["caveats"])      # titles are not read from the word index
     page = portal_page(ROOT / "site" / "portal")
-    assert "Ingen treff. Søket finner ord slik de er skrevet i teksten, på bokmål eller nynorsk, og gjetter ikke på andre former." in page
+    assert "Ingen treff. Søket i lovteksten finner ord slik de er skrevet der, på bokmål eller nynorsk, og gjetter ikke på andre former." in page
     assert "Søket finner ord slik de er skrevet, på bokmål eller nynorsk som i teksten." in page
 
 

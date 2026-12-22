@@ -36,7 +36,11 @@ def places(q: str) -> list[str]:
     ("barnehageloven", "Plass i barnehage"),
     ("sykehjem", "Plass i sykehjem"),
     ("sjukeheim", "Plass i sykehjem"),
-    ("eldreomsorg", "Plass i sykehjem"),
+    ("skule", "Grunnskoleopplæring"),
+    ("rus", "Tjenester til personer med rusmiddelproblemer"),
+    ("kvalifiseringsprogrammet", "Kvalifiseringsprogram"),
+    ("habilitering barn", "Sosial, psykososial og medisinsk habilitering"),
+    ("NAV", "Midlertidig botilbud"),
     ("byggeløyve", "Behandling av byggesøknader"),
     ("BPA", "Brukerstyrt personlig assistanse"),
 ])
@@ -45,7 +49,7 @@ def test_everyday_words_find_the_service(q, first):
 
 
 @needs_node
-@pytest.mark.parametrize("q", ["tid", "kommune", "rett til", "jernbane", "xyzzy"])
+@pytest.mark.parametrize("q", ["tid", "kommune", "rett til", "jernbane", "xyzzy", "psykisk helse", "omsorgsbolig", "eiendomsskatt"])
 def test_words_that_name_no_service_find_none(q):
     assert services(q) == []
 
@@ -62,6 +66,38 @@ def test_a_word_is_not_found_inside_another_word_that_means_something_else():
 ])
 def test_a_kommune_is_found_by_its_name(q, found):
     assert places(q) == found
+
+
+@needs_node
+def test_the_lists_add_to_what_the_letters_find_and_never_hide_it():
+    assert {"Bevilling til skjenking av alkohol", "Kontroll med salg og skjenking av alkohol"} <= set(services("skjenking"))
+    assert {"Skolefritidsordning (SFO)", "Skoleskyss", "Grunnskoleopplæring", "Trygt og godt skolemiljø"} <= set(services("skole"))
+    assert set(services("skule")) == set(services("skole")) and "Plass i barnehage" not in services("skole")
+    assert len(services("eldreomsorg")) == 3
+
+
+@needs_node
+def test_a_word_many_services_share_finds_nothing_beside_a_word_that_says_more():
+    assert not [s for s in services("byggesak dispensasjon") if "barnehage" in s] and services("byggesak dispensasjon")
+    assert services("psykisk helse") == []   # met by "psykisk utviklingshemmede" alone it would be the dentist
+    assert len(services("helse")) > 3   # alone it is what the reader asked for
+
+
+@needs_node
+def test_a_service_is_found_by_the_name_of_its_area():
+    types = [{"id": "a", "label": "Prøving", "recipients": None, "area_label": "Helse- og omsorgstjenester"}, {"id": "b", "label": "Annet", "recipients": None, "area_label": ""}]
+    assert text(render(SERVICES, {"__args": [types, "omsorg"]})) == "Prøving|"
+    assert "Tjenesteområde: Helse- og omsorgstjenester" in text(render("besideBlock", {"__args": [{"types": types, "kommuner": []}, "omsorg"]}))
+
+
+@needs_node
+def test_the_lists_are_marked_as_an_unreviewed_draft_and_the_page_says_when_one_was_used():
+    marks = json.loads(text(render('(() => el("p", {}, JSON.stringify(WORD_LISTS)))', {"__args": []})))
+    assert marks["review_status"] == "unreviewed" and marks["generated_by"] and marks["written_on"] and marks["source"]
+    block = lambda q: text(render("besideBlock", {"__args": [{"types": TYPES, "kommuner": []}, q]}))
+    assert "Vi har selv koblet «sjukeheim» til tjenester som heter noe annet. Koblingen er et utkast fra KI. Ikke validert" in block("sjukeheim")
+    assert "Vi har selv koblet" not in block("sykehjem") and "Vi har selv koblet" not in block("barnehage")
+    assert "De med flest av ordene dine i navnet står først" in block("barnehage")
 
 
 @needs_node

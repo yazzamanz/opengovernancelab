@@ -347,6 +347,7 @@ async function search(where, q) {
   const count = body.data.length + (body.data.length === 50 ? " første treff" : " treff");
   show(cited, el("h1", { class: "small" }, near ? "Søk på «" + q + "»" : count + " på «" + q + "»"), near,
     near ? el("h2", {}, count + (where === "section" ? " i lovteksten" : " blant navnene på lover og forskrifter")) : null,
+    !near && found && body.data.length && found.types.length ? nothingBeside() : null,
     near ? openableSources(body.provenance) : null,   // Lovdata is the source of the word hits, not of the services above them
     body.data.length ? el("ul", { class: "list" }, items) : noHits(where, q, (found && found.areas) || [], near), caveats(body));
   foot(body);
