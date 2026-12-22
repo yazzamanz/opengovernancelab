@@ -158,6 +158,32 @@ def test_a_step_whose_grounds_are_not_known_or_that_fails_is_not_kept(step, line
     assert not (step / "store" / "a-step").exists()
 
 
+@pytest.mark.parametrize("method", ["spawn", "forkserver"])
+def test_a_step_that_starts_a_new_python_is_not_kept_and_never_stale(step, method):
+    """A process started anew has no recorder, and Python raises no audit event for it: what it reads would go unseen."""
+    starter = step / "code" / "starter.py"
+    starter.write_text("import sys, pathlib, multiprocessing\nfrom concurrent.futures import ProcessPoolExecutor\n"
+                       "def read(path):\n    return pathlib.Path(path).read_text()\n"
+                       "if __name__ == '__main__':\n"
+                       "    with ProcessPoolExecutor(1, mp_context=multiprocessing.get_context(sys.argv[3])) as pool:\n"
+                       "        pathlib.Path(sys.argv[2]).write_text(pool.submit(read, sys.argv[1]).result())\n", "utf-8")
+    command = (str(starter), str(step / "input.jsonl"), str(step / "copy"), method)
+    first = run(step, out="copy", command=command)
+    assert first.returncode == 0 and "not kept (the step used a new program)" in first.stderr, first.stderr
+    (step / "input.jsonl").write_text("changed", "utf-8")
+    assert "taken from the store" not in run(step, out="copy", command=command).stderr
+    assert (step / "copy").read_text() == "changed"
+
+
+def test_each_step_says_in_the_tally_whether_it_was_reused(step):
+    def with_tally(store: str) -> None:
+        subprocess.run([sys.executable, str(STORE), "--store", store, "--tally", str(step / "tally"), "--name", "a-step", "--out", str(step / "out"),
+                        "--", str(step / "code" / "step.py"), str(step / "input.jsonl"), str(step / "out")], cwd=step, check=True, capture_output=True)
+    for store in ("", str(step / "store"), str(step / "store")):
+        with_tally(store)
+    assert (step / "tally").read_text().splitlines() == ["run a-step", "run a-step", "reused a-step"]
+
+
 def test_a_module_is_run_as_python_would_run_it(step):
     done = run(step, out="t", command=("-m", "json.tool", str(step / "code" / "in.json"), str(step / "t")))
     assert done.returncode != 0  # the file is not there, and the exit code comes through
@@ -181,6 +207,18 @@ def test_the_checks_and_the_steps_that_ask_a_source_always_run():
                   "-m helsedirektoratet", "-m oppgaveregisteret", "-m kor", "-m ssb_pxweb", "-m public_services", "-m stortinget"):
         lines = [line for line in script.splitlines() if never in line]
         assert lines and all('"$PYTHON"' in line for line in lines), never
+
+
+@pytest.mark.parametrize("tally, line", [("reused a\nrun b\nreused c\n", "reused 2 of 3 steps"), ("run a\nrun b\n", "reused 0 of 2 steps")])
+def test_the_script_says_in_one_line_how_many_steps_were_reused(tmp_path, tally, line):
+    script = _script()
+    says = next(x for x in script.splitlines() if x.startswith('echo "[store] reused'))
+    (tmp_path / "store-tally").write_text(tally, "utf-8")
+    done = subprocess.run(["bash", "-euo", "pipefail", "-c", f'WORK="{tmp_path}"\n{says}'], capture_output=True, text=True)
+    assert done.stdout == f"[store] {line}\n", done.stderr
+    # after every stored step, and never counting those of an earlier build
+    assert script.rindex("\nstored ") < script.index(says) < script.index("-m ogl_publish build")
+    assert script.index('rm -f "$WORK/store-tally"') < script.index("\nstored law-graph")
 
 
 @pytest.mark.parametrize("env, store", [

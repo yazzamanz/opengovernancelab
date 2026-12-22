@@ -13,8 +13,9 @@ package have the same version. Anything else runs the step.
 **A store can be missing or damaged, and the build is still right.** Every kept file has its checksum. If one does not fit,
 if the store has another format, or if the store cannot be read or written, the step runs as if there were no store. A
 step that fails is never kept. A step that starts another program, opens a database or uses the network is not kept either:
-what it rests on would not be known. Two things are not seen, and no stored step may rest on them: an environment variable,
-and whether a file that is never opened exists.
+what it rests on would not be known. That holds for a process of multiprocessing that is started anew (``spawn``,
+``forkserver``) as for any other program. Three things are not seen, and no stored step may rest on them: an environment
+variable, whether a file that is never opened exists, and a file that a library in C opens by its name.
 
 **The time a source was asked** (``retrieved_at`` in a .jsonl or .json file) counts with its day and not its hour. The same
 answer fetched twice in a day is then the same input. A kept output can so carry an earlier hour than a new run would
@@ -47,7 +48,7 @@ FORMAT = 1
 # Folders that hold what a build makes or what an installer put there. A name in this list is not part of a folder's listing.
 NOT_LISTED = {"__pycache__", ".git", ".venv", "venv", ".netlify", ".netlify-work", "dist", "build", ".pytest_cache", "node_modules"}
 SYSTEM = ("/proc/", "/sys/", "/dev/", "/etc/", "/usr/", "/lib/", "/lib64/")
-NOT_FOLLOWED = {"subprocess.Popen", "os.system", "os.exec", "os.posix_spawn", "os.spawn", "socket.connect", "socket.getaddrinfo", "urllib.Request"}
+NOT_FOLLOWED = {"a new program", "subprocess.Popen", "os.system", "os.exec", "os.posix_spawn", "os.spawn", "socket.connect", "socket.getaddrinfo", "urllib.Request"}
 _TIME = re.compile(rb'("retrieved_at": ?"\d{4}-\d{2}-\d{2})T[0-9:.]+(?:Z|\+00:00)"')
 
 
@@ -116,6 +117,22 @@ class Recorder:
         if kind != "unknown":
             text = os.path.abspath(text)
         os.write(self.file, (json.dumps([kind, text]) + "\n").encode("utf-8"))
+
+
+def watch_new_programs(recorder: Recorder) -> None:
+    """Write down every program that is started, also where Python raises no audit event for it.
+
+    ``multiprocessing`` starts a new Python (``spawn`` and ``forkserver``) straight through this one function, as ``subprocess``
+    does after its own event. A new Python has no recorder, so what it reads would go unseen."""
+    import _posixsubprocess
+
+    start = _posixsubprocess.fork_exec
+
+    def fork_exec(*args: Any) -> int:
+        recorder("a new program", ())
+        return start(*args)
+
+    _posixsubprocess.fork_exec = fork_exec
 
 
 def recorded(log: Path, made: list[Path], ignored: list[Path]) -> list[list[str]]:
@@ -231,6 +248,13 @@ class _Tee:
         return getattr(self.to, name)
 
 
+def tally(file: Path | None, name: str, reused: bool) -> None:
+    """One line per step, for the build script to count: "reused 7 of 10 steps"."""
+    if file:
+        with file.open("a", encoding="utf-8") as handle:
+            handle.write(f"{'reused' if reused else 'run'} {name}\n")
+
+
 def execute(command: list[str]) -> int:
     """Run the step in this process, as ``python script.py args`` or ``python -m module args`` would."""
     module = command[0] == "-m"
@@ -253,12 +277,14 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--name", required=True, help="the step's own name in the store")
     parser.add_argument("--out", type=Path, action="append", required=True, help="a file or folder the step makes")
     parser.add_argument("--ignore", type=Path, action="append", default=[], help="a file or folder that can only make the step faster, never change its output")
+    parser.add_argument("--tally", type=Path, help="a file to add a line to: whether the step was reused or run")
     at = argv.index("--") if "--" in argv else len(argv)
     args = parser.parse_args(argv[:at])
     command = argv[at + 1:]
     if not command or not re.fullmatch(r"[a-z0-9-]+", args.name):
         parser.error("a name in small letters and a command after -- are needed")
     if not args.store:
+        tally(args.tally, args.name, False)
         return execute(command)
 
     entry = Path(args.store).absolute() / args.name
@@ -267,16 +293,22 @@ def main(argv: list[str] | None = None) -> int:
         said = take(entry, key, args.out)
         sys.stdout.write(said)
         print(f"[store] {args.name}: taken from the store", file=sys.stderr)
+        tally(args.tally, args.name, True)
         return 0
     except NotKept as reason:
         print(f"[store] {args.name}: run, {reason}", file=sys.stderr)
     except Exception as error:  # a store that cannot be read is no store
         print(f"[store] {args.name}: run, the store could not be read ({type(error).__name__}: {error})", file=sys.stderr)
 
+    tally(args.tally, args.name, False)
     with tempfile.TemporaryDirectory(prefix="step-store-") as scratch:
         log = Path(scratch) / "read"
         recorder = Recorder(log)
         multiprocessing.set_start_method("fork", force=True)  # a forked process is recorded too; one started anew is not
+        try:
+            watch_new_programs(recorder)
+        except (ImportError, AttributeError):
+            recorder("a new program", ())  # it could start one unseen, so nothing it makes is kept
         sys.addaudithook(recorder)
         out = _Tee(sys.stdout)
         with contextlib.redirect_stdout(out):

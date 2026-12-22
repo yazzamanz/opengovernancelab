@@ -102,7 +102,7 @@ ASKED = ("stortinget law-cases", "oppgaveregisteret forms", "kor duties", "publi
 # named by FAILS ends with exit code 2 at once. The build itself ends the script, so nothing after it is run.
 RECORDING_PYTHON = """#!/usr/bin/env bash
 if [ "$1" = "-c" ]; then echo "2025-2026 2026-2027"; exit 0; fi
-if [ "$1" = "scripts/step_store.py" ]; then while [ "$1" != "--" ]; do shift; done; shift; fi  # the step it is asked to run
+if [ "$1" = "scripts/step_store.py" ]; then echo "run x" >> "$WORK/store-tally"; while [ "$1" != "--" ]; do shift; done; shift; fi  # the step it is asked to run
 if [ "$1" = "-m" ]; then what="$2 $3"; else what="$(basename "$1")"; fi
 echo "start $what" >> "$CALLS"
 case "$2" in
