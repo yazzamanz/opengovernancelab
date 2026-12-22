@@ -17,7 +17,7 @@ function kommuneSigns(h) {
     l.duty_sections ? [" (", link("duties-doc/" + enc(l.document_id), number(l.duty_sections) + (l.duty_sections === 1 ? " mulig kommuneplikt" : " mulige kommuneplikter")), ")"] : null]);
   const list = laws.length ? el("div", { class: "soft" }, "Lover teksten nevner: ", laws.map((l, i) => [i ? ", " : "", l]), ".") : null;
   if (!h.may_concern_kommuner) return list;
-  return [el("div", { class: "soft" }, el("strong", {}, "Kan angå kommuner"), " ", el("span", { class: "tag draft" }, "Ikke validert"), " ",
+  return [el("div", { class: "soft" }, el("strong", {}, "Kan angå kommuner"), " ", notReviewed(), " ",
     parts.length ? [parts.map((p, i) => [i ? "; " : "", p]), "."] : "teksten nevner en lov med mange mulige kommuneplikter."), list];
 }
 const outside = (href, text) => el("a", { href, rel: "noopener" }, text);
