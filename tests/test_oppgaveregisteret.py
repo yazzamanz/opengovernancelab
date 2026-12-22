@@ -62,6 +62,15 @@ def item(guid="2BD", laws=None, **extra):
     ("§§ 4-1 til 4-3", ["4-1", "4-2", "4-3"]), ("§§ 8-2-1 til 8-2-3", ["8-2-1", "8-2-2", "8-2-3"]), ("§§ 3 - 6", ["3", "4", "5", "6"]),
     ("§§ 22-1 - 22-3", ["22-1", "22-2", "22-3"]), ("§ 12 til og med 14", ["12", "13", "14"]), ("§14-11 - §14-13", ["14-11", "14-12", "14-13"]),
     ("§§ 4-1 til 4-3, 5-1 og 6", ["4-1", "4-2", "4-3", "5-1", "6"]),
+    # a letter after a space stays with its number, and what follows it is read (issue #341); the packs say what it is
+    ("§ 6 b. Meldeplikt", ["6 b"]), ("§ 27 a. Plikt til å betale LUA-avgift", ["27 a"]), ("§ 2-1 b", ["2-1 b"]), ("§ 11 k", ["11 k"]),
+    ("§ 3-8, § 8-2 a, § 8-7", ["3-8", "8-2 a", "8-7"]), ("§§ 45 j, 71, 75", ["45 j", "71", "75"]), ("§ 6-1 a, b, c", ["6-1 a"]),
+    ("§ 14 a,c", ["14 a"]), ("§§ 3 a til 3 c", ["3 a", "3 c"]),
+    # but not a letter that is a point by its bracket, or a word
+    ("§ 16 h)", ["16"]), ("§ 4 i loven", ["4"]), ("§ 4 å melde", ["4"]), ("19 a", []),
+    # "$" for "§", and the sign written in words (issue #341)
+    ("$10", ["10"]), ("$ 10", ["10"]), ("$4-3 og $10-6", ["4-3", "10-6"]), ("§ 10 og $20", ["10", "20"]), ("paragraf 18", ["18"]),
+    ("paragraf 21 1. ledd, 1. punktum", ["21"]), ("Meldeplikt-paragrafene", []), ("$", []),
     # a span that cannot be counted gives its two ends
     ("§§ 3a til 3c", ["3a", "3c"]), ("§§ 4-1 til 5-3", ["4-1", "5-3"]),
 ])
@@ -113,6 +122,53 @@ def test_a_section_written_without_a_sign_gets_its_link_and_the_mark():
 def test_a_number_that_can_be_one_section_or_a_span_stays_on_the_document():
     _, links = forms.build_form(item(laws=[{"tittel": "Eksempelloven", "henvisning": "1-3", "dato": "LOV-2022-05-12-28", "forskrifter": []}]), "t", "x")
     assert [(l["target_url"], l["reference_may_be_a_span"]) for l in links] == [("https://lovdata.no/lov/2022-05-12-28", True)]
+
+
+class Pack:
+    """The sections of three documents in the packs of 19 December 2026 that begin with the number the form states."""
+    HAS = {"1976-06-11-79": {"6": ["section:1976-06-11-79:paragraf-12"], "6a": ["section:1976-06-11-79:paragraf-13"],
+                             "6b": ["section:1976-06-11-79:paragraf-14"]},
+           "2014-06-20-43": {"11": ["section:2014-06-20-43:kapittel-2-paragraf-6"]},
+           "1993-12-21-1219": {"27": ["section:1993-12-21-1219:kapittel-6-paragraf-2"], "27a": ["section:1993-12-21-1219:kapittel-6-paragraf-3"]}}
+
+    def sections(self, lov_id):
+        return self.HAS.get(lov_id)
+
+    def folder(self, lov_id):
+        return "sf" if lov_id in self.HAS else None
+
+    def title(self, lov_id):
+        return None
+
+
+@pytest.mark.parametrize("code, reference, address, lands_on, note", [
+    # the pack has § 6 b and § 27 a: the link goes there, and not to § 6 and § 27
+    ("LOV-1976-06-11-79", "§ 6 b. Meldeplikt", "lov/1976-06-11-79/§6b", "section:1976-06-11-79:paragraf-14", "read_as_a_part_of_the_number"),
+    ("FOR-1993-12-21-1219", "§ 27 a. Plikt til å betale LUA-avgift", "forskrift/1993-12-21-1219/§27a",
+     "section:1993-12-21-1219:kapittel-6-paragraf-3", "read_as_a_part_of_the_number"),
+    # helseregisterloven has no § 11 k: it is point k in § 11
+    ("LOV-2014-06-20-43", "§ 11 k", "lov/2014-06-20-43/§11", "section:2014-06-20-43:kapittel-2-paragraf-6", "is_no_section_in_the_pack"),
+    # merkevareloven of 1956 and a regulation that are not in the packs: not known, so nothing is moved
+    ("LOV-1956-12-07-1", "§ 4 c", "lov/1956-12-07-1/§4", "law:1956-12-07-1", "not_looked_up"),
+    ("FOR-2016-09-05-1035", "§ 4 c", "forskrift/2016-09-05-1035/§4", "forskrift:2016-09-05-1035", "not_looked_up"),
+])
+def test_a_letter_after_a_space_is_looked_up_before_the_link_moves(code, reference, address, lands_on, note):
+    """Statements as the register's forms write them (issue #341)."""
+    stated = {"tittel": None, "henvisning": reference, "dato": code}
+    _, links = forms.build_form(item(laws=[{**stated, "forskrifter": []}]), "t", "x")
+    plain = address.rstrip("abk")
+    assert [l["target_url"] for l in links] == [f"https://lovdata.no/{plain}"] and links[0]["section_with_the_letter_after_a_space"]
+    got = resolve_asserted_links(links, Pack(), {"1976-06-11-79": None, "2014-06-20-43": None}, Pack())[0]
+    assert (got["target_url"], got["to"]) == (f"https://lovdata.no/{address}", lands_on)
+    assert got["section_number"] == address.split("§")[1] and got["reference_as_written"] == reference
+    assert [n for n in got["resolution_notes"] if n.startswith("letter_after_a_space")] == [f"letter_after_a_space_{note}"]
+
+
+def test_two_letters_on_one_number_are_two_links():
+    _, links = forms.build_form(item(laws=[{"tittel": None, "henvisning": "§ 6, § 6 a og § 6 b", "dato": "LOV-1976-06-11-79", "forskrifter": []}]), "t", "x")
+    assert [l["section_with_the_letter_after_a_space"] for l in links] == [None, "6a", "6b"] and len({l["id"] for l in links}) == 3
+    got = resolve_asserted_links(links, Pack(), {"1976-06-11-79": None})
+    assert [r["section_number"] for r in got] == ["6", "6a", "6b"]
 
 
 def test_an_address_the_source_wrote_out_is_used_as_it_is():
