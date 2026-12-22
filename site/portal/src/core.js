@@ -196,7 +196,8 @@ function dataTable(caption, columns, rows, options) {
   return node;
 }
 function show(...nodes) { view.replaceChildren(...nodes.flat(4).filter(n => n !== null && n !== undefined && n !== false)); }
-function fail(error) { show(el("p", { class: "error", role: "alert" }, "Det gikk ikke: " + error.message)); foot(null); }
+// A view that could not be made is a view too: it has a heading, so the tab and a screen reader say that it failed.
+function fail(error) { show(el("h1", { class: "small" }, "Det gikk ikke"), el("p", { class: "error", role: "alert" }, error.message)); foot(null); }
 
 // Whether a law or regulation was in force on the day of Lovdata's pack (issue #255). The build reads Lovdata's own field
 // "I kraft fra" against that day (ogl_publish.inforce); the page says what the field says, with the day, and adds nothing.
