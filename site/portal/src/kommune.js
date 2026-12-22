@@ -18,11 +18,12 @@ function economyOf(whole, name) {
   const rows = Object.keys(ECONOMY).map(key => ({ key, years: whole.key_figures.filter(r => r.figure === key).sort((x, y) => x.year.localeCompare(y.year)) })).filter(r => r.years.length);
   if (!rows.length) return null;
   const all = [...new Set(rows.flatMap(r => r.years.map(y => y.year)))].sort(), empty = all.filter(y => rows.every(r => !r.years.some(v => v.year === y && v.value !== null))), years = all.filter(y => !empty.includes(y));
-  return el("section", { class: "group", id: "k-okonomi", tabindex: "-1" }, el("h2", { class: "small" }, "Økonomien i kommunen"),
-    el("ul", { class: "stats economy" }, rows.map(r => { const last = r.years.filter(y => y.value !== null).pop();
-      return el("li", { class: "stat" }, el("div", { class: "label" }, ECONOMY[r.key][0]), el("div", { class: "figure" }, last ? pct(last.value) : "Ikke tall fra SSB"),
-        last ? el("div", { class: "sub" }, last.year + " · Landet: " + pct(last.country)) : null, el("div", { class: "sub what" }, ECONOMY[r.key][1])); })),
-    el("p", { class: "soft" }, "Alle tall i prosent av brutto driftsinntekter (SSB, tabell 12143)."),
+  return el("section", { class: "o-sec", id: "k-okonomi", tabindex: "-1" }, el("h2", {}, "Hvor godt rustet er dere i dag?"),
+    el("p", {}, "Regnskapet til og med siste år, i prosent av brutto driftsinntekter (SSB, tabell 12143). Budsjettene framover er ikke i dataene, så dette er startpunktet, ikke en prognose."),
+    el("ul", { class: "o-eco" }, rows.map(r => { const last = r.years.filter(y => y.value !== null).pop();
+      return el("li", {}, outlook.economyChart(r.key, ECONOMY[r.key][0], r.years, name),
+        el("p", { class: "soft" }, el("strong", {}, ECONOMY[r.key][0] + (last ? " " + pct(last.value) : "")), last ? " (" + last.year + "). Landet: " + pct(last.country) + ". " : ". ", ECONOMY[r.key][1])); })),
+    el("p", { class: "o-key" }, outlook.countryKey(), empty.length ? el("span", {}, "– betyr at SSB mangler tall for " + name + " i " + empty.join(", ")) : null),
     el("details", {}, el("summary", { class: "not-in-note" }, "Se årene bak"),
       el("div", { class: "figures-wrap", tabindex: "0", role: "region", "aria-label": "Økonomien år for år" }, el("table", { class: "figures" },
         el("thead", {}, el("tr", {}, el("th", { scope: "col" }, "Prosent av brutto driftsinntekter"), years.map(y => el("th", { scope: "col" }, y)))),

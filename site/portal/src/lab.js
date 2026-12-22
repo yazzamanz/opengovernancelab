@@ -282,13 +282,14 @@ async function kommuneView(asked) {
       el("p", { class: "soft" }, "Alt samlet for ett tjenesteområde får du ved å velge et av lovtallene i tabellen over.")) : null;
     const ahead = aheadOf(whole ? whole.data : null, chosen.name, withFigures, own), economy = whole ? economyOf(whole.data, chosen.name) : null;
     const folded = el("details", { class: "servicegroup not-in-note", id: "k-alle-tjenester" }, el("summary", {}, "Alle tjenestene og paragrafene bak (" + number(mine.length) + ")"), services);
+    const jumps = el("p", { class: "tabs row" }, whole ? jump("k-varsel", "Vær oppmerksom på") : null, economy ? jump("k-okonomi", "Økonomi") : null, jump("k-omrader", "Tjenesteområder"), touchedTab, overview ? jump("k-krav", "Krav") : null, jump("ta-med", "Kopier som notat"));
+    const picture = whole ? el("div", { class: "outlook" }) : null;   // drawn when it stands on the page, since the pictures take their size from it
     show(trailBar(), el("div", { class: "kommunehode" }, el("div", {}, lens() === "kommuneleder" ? el("p", { class: "overline" }, "Kommuneleder" + (home && !other ? " · din kommune" : "")) : null,
-        el("h1", { class: "small" }, chosen.name)), panel),
+        el("h1", { class: "small" }, chosen.name)), panel, el("span", { class: "tag draft" }, "Første utkast")),
       other ? el("p", { class: "note not-in-note" }, "Du ser på " + chosen.name + ". Din kommune er " + home.name + ". ", link("kommune/" + enc(home.code), "Gå til " + home.name), " ", mineNow) : !home ? el("p", { class: "not-in-note" }, mineNow) : null,
       foundHere || saved ? el("p", { role: "status", class: "not-in-note" }, foundHere ? "Du ser ut til å være i " + chosen.name + ". Feil kommune? Velg «Bytt kommune». " : null, saved ? chosen.name + " er lagret som din kommune i denne nettleseren." : null) : null,
-      el("p", {}, "Økonomi, befolkning og lovkrav på ett sted. Oppslag til budsjett, økonomiplan og saksframlegg. ", el("span", { class: "tag draft" }, "Første utkast")),
-      el("p", { class: "tabs row" }, economy ? jump("k-okonomi", "Økonomi") : null, jump("k-omrader", "Tjenesteområder"), touchedTab, ahead ? jump("k-framover", "Årene framover") : null, overview ? jump("k-krav", "Krav") : null, jump("ta-med", "Kopier som notat")),
-      economy, areaTable, changes, ahead, overview, folded, notKnown(chosen.name), caveats(types));
+      picture || jumps, areaTable, changes, ahead ? el("details", { class: "servicegroup" }, el("summary", {}, "Alle tall for årene framover"), ahead) : null, overview, folded, notKnown(chosen.name), caveats(types));
+    if (picture) outlook.draw(picture, { whole: whole.data, lines: withFigures.flatMap(a => own[a.id] || []), name: chosen.name, code: chosen.code, economy, jumps });
     foot(...[types, areas, duties, whole].filter(Boolean));
     return;
   }

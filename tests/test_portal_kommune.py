@@ -72,7 +72,7 @@ def test_the_accounts_are_one_table_with_a_row_for_each_line_and_a_dash_for_what
 @needs_chrome
 def test_a_kommunes_own_page_sets_cost_people_and_the_laws_marks_side_by_side(used: dict):
     oslo = used["oslo"]
-    assert oslo["sections"][:3] == ["Økonomien i kommunen", "Tjenesteområdene", "Endringer i paragrafer en tjeneste er lest ut av"] and oslo["sections"][-1] == "Dette vet siden ikke"
+    assert oslo["sections"][:4] == ["Vær oppmerksom på", "Hvor godt rustet er dere i dag?", "Tjenesteområdene", "Endringer i paragrafer en tjeneste er lest ut av"] and oslo["sections"][-1] == "Dette vet siden ikke"
     assert oslo["heads"] == ["Tjenesteområde", "Netto utgift", "Aldersgruppen", "Mulige plikter", "Rapportering", "Tilsyn og sanksjon", "Endret"]
     (row,) = oslo["rows"]   # the area's two lines of cost are one figure, and the link leads to the parts
     assert row[1] == "0,9 mill. kr29,4 % av kommunens netto" and row[2] == "1–5 år: 45 nå, 54 i 2030, 45 i 2040"
@@ -82,8 +82,9 @@ def test_a_kommunes_own_page_sets_cost_people_and_the_laws_marks_side_by_side(us
 
 @needs_chrome
 def test_the_economy_stands_beside_the_countrys_and_a_missing_year_is_said(used: dict):
-    assert used["oslo"]["economy"][0].startswith("Netto driftsresultat−0,4 %2025 · Landet: 2,3 %")
-    assert used["other"]["economy"][1].startswith("Disposisjonsfond6,1 %")
+    assert used["oslo"]["economy"][0].startswith("Går driften i pluss?Nei, minus i 2025") and "Netto driftsresultat −0,4 % (2025). Landet: 2,3 %." in used["oslo"]["economy"][0]
+    assert "Disposisjonsfond 6,1 %" in used["other"]["economy"][1]
+    assert used["oslo"]["noWay"] == "SSB mangler tall for å tegne veien videre for Oslo." and "Driften gikk i minus" in used["oslo"]["warned"][0]   # this small build has no such services, and the accounts still warn
     assert "SSB har ikke tall for Alstahaug i 2024" in used["other"]["gap"] and "0,0 %" not in used["other"]["gap"]
 
 
