@@ -34,10 +34,10 @@ from dataclasses import dataclass, field
 from datetime import date
 from typing import Any
 
-from ogl_ontology.ids.citation import citation_names, match_names, name_key, read_places, section_numbers
+from ogl_ontology.ids.citation import citation_names, match_names, name_key, other_spellings, read_places, section_numbers
 from ogl_ontology.ids.legal import law_graph_id, parse_document_ref, section_at, section_number
 
-from . import inforce
+from .inforce import read as read_in_force
 
 MARKS = {"answer": "Svar fra KI", "proposal": "Forslag fra KI", "summary": "Oppsummert av KI"}
 OUTCOMES = ("answered", "premise_corrected", "declined")
@@ -190,7 +190,7 @@ class Sources:
 
     def named(self, name: str) -> tuple[str, ...]:
         """The documents a name gives, by ``citation.match_names``. The index only picks which documents to ask it about."""
-        near = {d for asked in {name, name.removesuffix("s")} for d in self.by_name.get(asked, ())}
+        near = {d for asked in {name, name.removesuffix("s")} for spelling in (asked, *other_spellings(asked)) for d in self.by_name.get(spelling, ())}
         return tuple(sorted(match_names(name, [(d, self.names[d]) for d in near])))
 
     def state(self, document: str, day: str) -> str | None:
@@ -198,7 +198,7 @@ class Sources:
         row = self.documents[document]
         if row.get("in_force_state") in (None, "not_in_force"):
             return row.get("in_force_state")
-        return inforce.read(row.get("date_in_force_raw"), day)["state"]
+        return read_in_force(row.get("date_in_force_raw"), day)["state"]
 
     def titles(self, documents: tuple[str, ...], with_id: bool = False) -> str:
         """The short titles without the abbreviation after the dash; with the id when a name is shared."""
