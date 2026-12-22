@@ -1,0 +1,6318 @@
+{
+ "generated_by": "claude-sonnet-5-6",
+ "review_status": "unreviewed",
+ "counts_as_legal_review": false,
+ "accepted_on_first_try": 0.9988,
+ "refused_on_first_try": [
+  {
+   "id": "R029",
+   "why": "the quote does not hold the section number"
+  }
+ ],
+ "answers": [
+  {
+   "id": "D001",
+   "answer": "no",
+   "quote": "skal forslaget sendes til alle statlige, regionale og kommunale myndigheter",
+   "reason": "names_nobody",
+   "note": "Plikten er formulert passivt uten å peke ut hvem."
+  },
+  {
+   "id": "D002",
+   "answer": "yes",
+   "quote": "Kommunen skal fastsette andelen i prosent",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D003",
+   "answer": "yes",
+   "quote": "Kommunen er ansvarlig for drift og vedlikehold av avløpsanlegg",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D004",
+   "answer": "no",
+   "quote": null,
+   "reason": "no_kommune",
+   "note": null
+  },
+  {
+   "id": "D005",
+   "answer": "no",
+   "quote": "Dette omfatter statlige organer, kommuner og fylkeskommuner",
+   "reason": "only_named",
+   "note": null
+  },
+  {
+   "id": "D006",
+   "answer": "yes",
+   "quote": "Kommunestyret skal ha minst 11 medlemmer",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D007",
+   "answer": "no",
+   "quote": "ethvert organ for stat og kommune",
+   "reason": "only_named",
+   "note": null
+  },
+  {
+   "id": "D008",
+   "answer": "yes",
+   "quote": "Kommunestyret og fylkestinget skal selv velge et eldreråd",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D009",
+   "answer": "no",
+   "quote": "Departementet fastsetter hvert år en samlet ramme",
+   "reason": "duty_on_someone_else",
+   "note": null
+  },
+  {
+   "id": "D010",
+   "answer": "yes",
+   "quote": "Kommuner og fylkeskommuner skal aktivt informere om egen virksomhet",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D011",
+   "answer": "no",
+   "quote": null,
+   "reason": "no_kommune",
+   "note": null
+  },
+  {
+   "id": "D012",
+   "answer": "yes",
+   "quote": "Kommunen fører tilsyn med at registrerte salgssteder",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D013",
+   "answer": "no",
+   "quote": null,
+   "reason": "no_kommune",
+   "note": null
+  },
+  {
+   "id": "D014",
+   "answer": "no",
+   "quote": "Kommunen skal ha fått mulighet til å uttale seg før departementet treffer vedtak.",
+   "reason": "duty_on_someone_else",
+   "note": "Pliktene ligger på departementet."
+  },
+  {
+   "id": "D015",
+   "answer": "yes",
+   "quote": "Kontrollutvalget skal rapportere resultatene av sitt arbeid",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D016",
+   "answer": "yes",
+   "quote": "Kommunar og fylkeskommunar skal melde frå til Språkrådet",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D017",
+   "answer": "yes",
+   "quote": "Kommunen skal fastsette sine mål for å styrke samisk språk",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D018",
+   "answer": "no",
+   "quote": "kan gis til staten, kommuner, fylkeskommuner",
+   "reason": "only_named",
+   "note": null
+  },
+  {
+   "id": "D019",
+   "answer": "no",
+   "quote": "der fylkeskommunane kan gjere vedtak",
+   "reason": "power_only",
+   "note": null
+  },
+  {
+   "id": "D020",
+   "answer": "no",
+   "quote": "Departementet kan i det enkelte tilfellet eller i forskrift gi pålegg",
+   "reason": "other",
+   "note": "Plikten oppstår bare om departementet gir pålegg."
+  },
+  {
+   "id": "D021",
+   "answer": "yes",
+   "quote": "skal kommunestyret eller fylkestinget selv endre finansreglementet",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D022",
+   "answer": "no",
+   "quote": "Kommunen kan gi tillatelse til motorferdsel",
+   "reason": "power_only",
+   "note": null
+  },
+  {
+   "id": "D023",
+   "answer": "unsure",
+   "quote": "Dette skal følges opp i planleggingen etter denne lov",
+   "reason": null,
+   "note": "Kommunen nevnes ikke i pliktsetningen, men kommunal planlegging er med i sammenhengen."
+  },
+  {
+   "id": "D024",
+   "answer": "yes",
+   "quote": "Barnevernstjenesten skal uttale seg om behovet for tiltak",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D025",
+   "answer": "yes",
+   "quote": "har den kommunen der den rusmiddelavhengige oppholder seg",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D026",
+   "answer": "no",
+   "quote": "statlige, fylkeskommunale eller kommunale midler",
+   "reason": "only_named",
+   "note": null
+  },
+  {
+   "id": "D027",
+   "answer": "yes",
+   "quote": "skal kommunen sende dokumentasjonen som er nødvendig",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D028",
+   "answer": "yes",
+   "quote": "skal hvert kjønn være representert i organet med minst 40 prosent",
+   "reason": null,
+   "note": "Avtalevalg er frivillig, men reglene binder kommunestyret når det brukes."
+  },
+  {
+   "id": "D029",
+   "answer": "no",
+   "quote": "Vedtak om oppsigelse eller avskjed som treffes av et kommunalt eller fylkeskommunalt organ",
+   "reason": "only_named",
+   "note": null
+  },
+  {
+   "id": "D030",
+   "answer": "no",
+   "quote": null,
+   "reason": "no_kommune",
+   "note": null
+  },
+  {
+   "id": "D031",
+   "answer": "no",
+   "quote": null,
+   "reason": "no_kommune",
+   "note": null
+  },
+  {
+   "id": "D032",
+   "answer": "yes",
+   "quote": "skal kommunen før avgjørelse av byggesøknad for nye utbyggingsområder etter planen, påse",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D033",
+   "answer": "no",
+   "quote": null,
+   "reason": "no_kommune",
+   "note": null
+  },
+  {
+   "id": "D034",
+   "answer": "no",
+   "quote": "Klaga skal førebuast og avgjerast utan ugrunna opphald.",
+   "reason": "names_nobody",
+   "note": null
+  },
+  {
+   "id": "D035",
+   "answer": "yes",
+   "quote": "Barnevernstjenesten skal så vidt mulig avgi en skriftlig uttalelse",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D036",
+   "answer": "no",
+   "quote": "avgjørelsen er tatt av kommunestyreorgan",
+   "reason": "only_named",
+   "note": null
+  },
+  {
+   "id": "D037",
+   "answer": "yes",
+   "quote": "Ved vurderingen skal kommunen legge vekt på",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D038",
+   "answer": "no",
+   "quote": null,
+   "reason": "no_kommune",
+   "note": null
+  },
+  {
+   "id": "D039",
+   "answer": "yes",
+   "quote": "Kommunestyret og fylkestinget ansetter selv en kommunedirektør",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D040",
+   "answer": "unsure",
+   "quote": "kan fylkeskommunen fastsette at vedkomande kommune skal syte for eigedomsinngrep",
+   "reason": null,
+   "note": "Kommunen får plikt bare om fylkeskommunen fastsetter det."
+  },
+  {
+   "id": "D041",
+   "answer": "yes",
+   "quote": "Kommunen skal samarbeide med andre tjenesteytere",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D042",
+   "answer": "no",
+   "quote": null,
+   "reason": "no_kommune",
+   "note": null
+  },
+  {
+   "id": "D043",
+   "answer": "no",
+   "quote": null,
+   "reason": "no_kommune",
+   "note": null
+  },
+  {
+   "id": "D044",
+   "answer": "no",
+   "quote": "manntall for kommunale valg i domssognet",
+   "reason": "only_named",
+   "note": null
+  },
+  {
+   "id": "D045",
+   "answer": "no",
+   "quote": null,
+   "reason": "no_kommune",
+   "note": null
+  },
+  {
+   "id": "D046",
+   "answer": "no",
+   "quote": "etablert av foretak eller kommune som deltar i pensjonskassen",
+   "reason": "only_named",
+   "note": null
+  },
+  {
+   "id": "D047",
+   "answer": "unsure",
+   "quote": "Vedtak etter første ledd skal gjøres av kommunelegen",
+   "reason": null,
+   "note": "Setningen kan leses som oppgavetildeling eller bare kompetanse til et vedtak som kan treffes."
+  },
+  {
+   "id": "D048",
+   "answer": "yes",
+   "quote": "Barnevernstjenesten skal sørge for at barnet",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D049",
+   "answer": "yes",
+   "quote": "Kommunen skal utarbeide en alkoholpolitisk handlingsplan.",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D050",
+   "answer": "yes",
+   "quote": "skal planmyndigheten påse at risiko- og sårbarhetsanalyse gjennomføres",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D051",
+   "answer": "no",
+   "quote": "stiftelser der staten, en fylkeskommune eller kommune skal oppnevne",
+   "reason": "only_named",
+   "note": null
+  },
+  {
+   "id": "D052",
+   "answer": "yes",
+   "quote": "Statlige og kommunale instanser plikter",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D053",
+   "answer": "yes",
+   "quote": "Fraflyttingskommunen betaler vederlaget for husvære",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D054",
+   "answer": "yes",
+   "quote": "Kommuner og fylkeskommuner skal sørge for at kontrollutvalget blir varslet",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D055",
+   "answer": "no",
+   "quote": null,
+   "reason": "no_kommune",
+   "note": null
+  },
+  {
+   "id": "D056",
+   "answer": "no",
+   "quote": null,
+   "reason": "no_kommune",
+   "note": null
+  },
+  {
+   "id": "D057",
+   "answer": "no",
+   "quote": "kan skatten setjast ned eller ettergjevast av formannskapet",
+   "reason": "power_only",
+   "note": null
+  },
+  {
+   "id": "D058",
+   "answer": "yes",
+   "quote": "Kommunen kan ikkje gjere vedtak om tvangsmulkt for forhold",
+   "reason": null,
+   "note": "Forbudet teller som plikt."
+  },
+  {
+   "id": "D059",
+   "answer": "unsure",
+   "quote": "Offentlege organ skal kommunisere på eit klart og korrekt språk",
+   "reason": null,
+   "note": "Kommunen nevnes ikke, men er vanligvis et offentlig organ."
+  },
+  {
+   "id": "D060",
+   "answer": "yes",
+   "quote": "Kommunestyret skal sørge for at det blir utarbeidet reguleringsplan",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D061",
+   "answer": "yes",
+   "quote": "Kommunen skal ha tilbud om nødvendige helse- og omsorgstjenester",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D062",
+   "answer": "yes",
+   "quote": "skal kommunen betale erstatning etter skjønn",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D063",
+   "answer": "yes",
+   "quote": "Barnevernstjenesten skal, uten hinder av taushetsplikt, gi Arbeids- og velferdsetaten",
+   "reason": null,
+   "note": "Plikten står i endringsteksten som paragrafen gjengir."
+  },
+  {
+   "id": "D064",
+   "answer": "no",
+   "quote": "Søkeren skal i rimelig utstrekning erstatte utgifter",
+   "reason": "duty_on_someone_else",
+   "note": null
+  },
+  {
+   "id": "D065",
+   "answer": "yes",
+   "quote": "Forliksrådsmedlemmer med varamedlemmer velges av kommunestyret selv.",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D066",
+   "answer": "no",
+   "quote": "Barnehagen og kommunen som barnehagemyndighet kan kreve politiattest",
+   "reason": "power_only",
+   "note": null
+  },
+  {
+   "id": "D067",
+   "answer": "yes",
+   "quote": "skal bygningsmyndighetene ikke ta stilling til privatrettslige forhold",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D068",
+   "answer": "no",
+   "quote": "fra staten, en kommune eller et selskap med offentlig støtte",
+   "reason": "only_named",
+   "note": null
+  },
+  {
+   "id": "D069",
+   "answer": "no",
+   "quote": "kan klage til det organ fylkeskommunen bestemmer",
+   "reason": "only_named",
+   "note": null
+  },
+  {
+   "id": "D070",
+   "answer": "no",
+   "quote": "skal tilsynsmyndigheten vurdere virkningene",
+   "reason": "duty_on_someone_else",
+   "note": null
+  },
+  {
+   "id": "D071",
+   "answer": "no",
+   "quote": "Eigedomsskatten skal ytast i terminar så som kommunestyret fastset.",
+   "reason": "duty_on_someone_else",
+   "note": null
+  },
+  {
+   "id": "D072",
+   "answer": "yes",
+   "quote": "Barnevernstenesta skal ta avgjerd om kor barnet skal bu",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D073",
+   "answer": "yes",
+   "quote": "Kommunen skal ikke kreve betaling for tilbudet.",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D074",
+   "answer": "no",
+   "quote": "skal institusjonen prøve å bringe barnet frivillig tilbake",
+   "reason": "duty_on_someone_else",
+   "note": null
+  },
+  {
+   "id": "D075",
+   "answer": "no",
+   "quote": "kan departementet sette en frist for alle eller enkelte kommuner",
+   "reason": "other",
+   "note": null
+  },
+  {
+   "id": "D076",
+   "answer": "no",
+   "quote": null,
+   "reason": "no_kommune",
+   "note": null
+  },
+  {
+   "id": "D077",
+   "answer": "yes",
+   "quote": "Kommunen skal ha tilbod om gratis leksehjelp",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D078",
+   "answer": "no",
+   "quote": "kommunalt ansatte eller folkevalgte som kommunestyret selv gir slik myndighet",
+   "reason": "only_named",
+   "note": null
+  },
+  {
+   "id": "D079",
+   "answer": "no",
+   "quote": "Barnehagen plikter å gi barnets bostedskommune de opplysningene",
+   "reason": "duty_on_someone_else",
+   "note": null
+  },
+  {
+   "id": "D080",
+   "answer": "no",
+   "quote": "Lova gjeld forstaten, fylkeskommunane og kommunane",
+   "reason": "only_named",
+   "note": null
+  },
+  {
+   "id": "D081",
+   "answer": "no",
+   "quote": "Loven gjelder forstaten, fylkeskommunene og kommunene",
+   "reason": "only_named",
+   "note": null
+  },
+  {
+   "id": "D082",
+   "answer": "yes",
+   "quote": "skal kommunen sørgje for at elevar",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D083",
+   "answer": "yes",
+   "quote": "Kommunen gir forskrift om permisjon frå skolen.",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D084",
+   "answer": "no",
+   "quote": "om at den enkelte kommune får myndighet til å ilegge overtredelsesgebyr",
+   "reason": "only_named",
+   "note": null
+  },
+  {
+   "id": "D085",
+   "answer": "yes",
+   "quote": "skal barnevernstjenesten følge med på hvordan barnet utvikler seg",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D086",
+   "answer": "unsure",
+   "quote": "Sakkyndigrapporter skal være vurdert av kommisjonen også før de legges til grunn",
+   "reason": null,
+   "note": "Kravet binder barnevernstjenestens bruk av rapporten, men er formulert uten pliktsubjekt."
+  },
+  {
+   "id": "D087",
+   "answer": "yes",
+   "quote": "skal organet ha tre til fem medlemmer",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D088",
+   "answer": "no",
+   "quote": "Følgende kapitler i kommuneloven gjelder tilsvarende for Longyearbyen lokalstyre",
+   "reason": "only_named",
+   "note": null
+  },
+  {
+   "id": "D089",
+   "answer": "no",
+   "quote": "skal innen åtte dager etter ankomsten personlig melde dette",
+   "reason": "duty_on_someone_else",
+   "note": null
+  },
+  {
+   "id": "D090",
+   "answer": "yes",
+   "quote": "Barnevernstjenesten skal gjennomgå innkomne bekymringsmeldinger snarest",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D091",
+   "answer": "no",
+   "quote": "kan statsforvaltaren og klageinstansen fastsetje tvangsmulkt for kommunar",
+   "reason": "duty_on_someone_else",
+   "note": null
+  },
+  {
+   "id": "D092",
+   "answer": "yes",
+   "quote": "Kommunen skal sørge for nødvendige tjenester.",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D093",
+   "answer": "no",
+   "quote": "kan bare fattes etter at grunneier og kommune er hørt",
+   "reason": "duty_on_someone_else",
+   "note": null
+  },
+  {
+   "id": "D094",
+   "answer": "yes",
+   "quote": "skal barnevernstjenesten straks vedta og sette i verk",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D095",
+   "answer": "no",
+   "quote": "skal bare velges personer som anses særlig egnet til oppgaven",
+   "reason": "names_nobody",
+   "note": null
+  },
+  {
+   "id": "D096",
+   "answer": "no",
+   "quote": null,
+   "reason": "no_kommune",
+   "note": null
+  },
+  {
+   "id": "D097",
+   "answer": "no",
+   "quote": "Kommunen kan pålegge eigaren av ein eigedom",
+   "reason": "power_only",
+   "note": null
+  },
+  {
+   "id": "D098",
+   "answer": "yes",
+   "quote": "Kommunen og staten skal samarbeide om tilbudet.",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D099",
+   "answer": "yes",
+   "quote": "Barnevernstjenesten skal undersøke saken.",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D100",
+   "answer": "no",
+   "quote": "bestemmelser om fylkeskommunenes oppgaver knyttet til registreringsordningen",
+   "reason": "only_named",
+   "note": null
+  },
+  {
+   "id": "D101",
+   "answer": "yes",
+   "quote": "Fylkeskommunen ber desse utgiftene for fylkesvegar og kommunen for kommunale vegar.",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D102",
+   "answer": "yes",
+   "quote": "Kommunene skal bistå sentralmyndigheten med å samle inn opplysninger",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D103",
+   "answer": "no",
+   "quote": "skal politiet straks underrette barnevernstjenesten",
+   "reason": "duty_on_someone_else",
+   "note": null
+  },
+  {
+   "id": "D104",
+   "answer": "no",
+   "quote": "kan også gi bestemmelser om at fylkeskommunen skal foreta oppnevning",
+   "reason": "other",
+   "note": "Plikten oppstår bare om departementet bestemmer det."
+  },
+  {
+   "id": "D105",
+   "answer": "yes",
+   "quote": "skal kommunen fatte vedtak innen syv virkedager",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D106",
+   "answer": "no",
+   "quote": "anten dei er statlege, fylkeskommunale eller kommunale",
+   "reason": "only_named",
+   "note": null
+  },
+  {
+   "id": "D107",
+   "answer": "yes",
+   "quote": "skal selvkost beregnes i samsvar med andre til fjerde ledd",
+   "reason": null,
+   "note": "Gjelder kommunale gebyrer, så kommunen må gjøre beregningen."
+  },
+  {
+   "id": "D108",
+   "answer": "no",
+   "quote": "kommunen eller fylkeskommunen ikkje har følgt reglane om psykososialt skolemiljø",
+   "reason": "other",
+   "note": "Bevisregel, ikke en handlingsplikt."
+  },
+  {
+   "id": "D109",
+   "answer": "no",
+   "quote": "skal undervise i samsvar med den evangelisk-lutherske lære",
+   "reason": "duty_on_someone_else",
+   "note": null
+  },
+  {
+   "id": "D110",
+   "answer": "no",
+   "quote": "Kommunen kan avslå en søknad om riving",
+   "reason": "power_only",
+   "note": null
+  },
+  {
+   "id": "D111",
+   "answer": "yes",
+   "quote": "Pålegg etter denne bestemmelsen skal være saklig begrunnet",
+   "reason": null,
+   "note": "Begrunnelseskravet binder kommunen når den gir pålegg."
+  },
+  {
+   "id": "D112",
+   "answer": "no",
+   "quote": "Statsforvalteren skal føre tilsyn med lovligheten",
+   "reason": "duty_on_someone_else",
+   "note": null
+  },
+  {
+   "id": "D113",
+   "answer": "unsure",
+   "quote": "Kommunestyret eller fylkestinget delegerer selv myndighet til å treffe vedtak",
+   "reason": null,
+   "note": "Kan leses som påbudt fremgangsmåte ved frivillig samarbeid eller bare som kompetanseregel."
+  },
+  {
+   "id": "D114",
+   "answer": "no",
+   "quote": null,
+   "reason": "no_kommune",
+   "note": null
+  },
+  {
+   "id": "D115",
+   "answer": "yes",
+   "quote": "skal kommunen setje i verk dei førebyggjande tiltak som er nødvendige",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D116",
+   "answer": "yes",
+   "quote": "Fylkeskommunen skal sørge for karriereveiledningen.",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D117",
+   "answer": "yes",
+   "quote": "Kommunen fører tilsyn med at utbyggingen skjer i samsvar med konsesjonen",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D118",
+   "answer": "no",
+   "quote": "Kommunen kan la kravet om underholdsbidrag inndrive",
+   "reason": "power_only",
+   "note": null
+  },
+  {
+   "id": "D119",
+   "answer": "yes",
+   "quote": "Barnevernstjenesten skal søke Utlendingsdirektoratet om oppholdstillatelse",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D120",
+   "answer": "yes",
+   "quote": "Den kommunale barnevernstenesta oppnemner dei personane som skal føre tilsyn",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D121",
+   "answer": "yes",
+   "quote": "Kommunen skal ha et tilbud om vigsel",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D122",
+   "answer": "no",
+   "quote": null,
+   "reason": "no_kommune",
+   "note": null
+  },
+  {
+   "id": "D123",
+   "answer": "no",
+   "quote": null,
+   "reason": "no_kommune",
+   "note": null
+  },
+  {
+   "id": "D124",
+   "answer": "unsure",
+   "quote": "Kontoret skal samarbeide med andre offentlige organer og tjenesteytere",
+   "reason": null,
+   "note": "Paragrafen sier ikke om kontoret er et organ for kommunen."
+  },
+  {
+   "id": "D125",
+   "answer": "no",
+   "quote": null,
+   "reason": "no_kommune",
+   "note": null
+  },
+  {
+   "id": "D126",
+   "answer": "yes",
+   "quote": "I hver kommune skal det være en barnevernstjeneste",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D127",
+   "answer": "yes",
+   "quote": "kommuner mv. som er kompensasjonsberettigete, skal oppgi all merverdiavgift",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D128",
+   "answer": "yes",
+   "quote": "må barnevernstjenesten vurdere om det med én gang skal reises sak",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D129",
+   "answer": "yes",
+   "quote": "Kommunen skal setje ein frist for slike tiltak.",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D130",
+   "answer": "no",
+   "quote": null,
+   "reason": "no_kommune",
+   "note": null
+  },
+  {
+   "id": "D131",
+   "answer": "yes",
+   "quote": "Kommunen og fylkeskommunen skal sørgje for at dei som blir tilsett",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D132",
+   "answer": "yes",
+   "quote": "Kommunen rapporterer om forekomster av utvalgte naturtyper",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D133",
+   "answer": "yes",
+   "quote": "Kontrollutvalget skal uttale seg til kommunestyret eller fylkestinget",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D134",
+   "answer": "yes",
+   "quote": "skal kommuner og fylkeskommuner bistå med planlegging",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D135",
+   "answer": "yes",
+   "quote": "Barnevernstjenesten skal i løpet av denne perioden legge forholdene til rette",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D136",
+   "answer": "yes",
+   "quote": "Kommunane dekkjer sine eigne utgifter til administrasjon.",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D137",
+   "answer": "no",
+   "quote": null,
+   "reason": "no_kommune",
+   "note": null
+  },
+  {
+   "id": "D138",
+   "answer": "no",
+   "quote": "Når kommunen gjer framlegg om det",
+   "reason": "only_named",
+   "note": null
+  },
+  {
+   "id": "D139",
+   "answer": "no",
+   "quote": "kan sammen opprette et kommunalt oppgavefellesskap",
+   "reason": "power_only",
+   "note": null
+  },
+  {
+   "id": "D140",
+   "answer": "yes",
+   "quote": "Slik beslutning må tas så tidlig som mulig i oppstartsfasen",
+   "reason": null,
+   "note": "Fristen binder kommunen når den stopper et initiativ."
+  },
+  {
+   "id": "D141",
+   "answer": "no",
+   "quote": null,
+   "reason": "no_kommune",
+   "note": null
+  },
+  {
+   "id": "D142",
+   "answer": "no",
+   "quote": "etter størrelsen av inntekten i hver kommune",
+   "reason": "only_named",
+   "note": null
+  },
+  {
+   "id": "D143",
+   "answer": "no",
+   "quote": "overføring til nytt innkvarteringssted, kommunebosetting eller bortfall av botilbud",
+   "reason": "only_named",
+   "note": null
+  },
+  {
+   "id": "D144",
+   "answer": "no",
+   "quote": null,
+   "reason": "no_kommune",
+   "note": null
+  },
+  {
+   "id": "D145",
+   "answer": "yes",
+   "quote": "Hvert kommunestyre eller fylkesting velger selv sine medlemmer",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D146",
+   "answer": "no",
+   "quote": null,
+   "reason": "no_kommune",
+   "note": null
+  },
+  {
+   "id": "D147",
+   "answer": "no",
+   "quote": null,
+   "reason": "no_kommune",
+   "note": null
+  },
+  {
+   "id": "D148",
+   "answer": "yes",
+   "quote": "Kommunedirektøren skal rapportere til kommunestyret og fylkestinget",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D149",
+   "answer": "yes",
+   "quote": "Kommunen skal vurdere tiltaket etter reglene i § 53",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D150",
+   "answer": "yes",
+   "quote": "I Oslo kommune skal etatens oppgaver og myndighet ivaretas av kommunen.",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D151",
+   "answer": "no",
+   "quote": null,
+   "reason": "no_kommune",
+   "note": null
+  },
+  {
+   "id": "D152",
+   "answer": "yes",
+   "quote": "Kontrollutvalget skal minst én gang i valgperioden",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D153",
+   "answer": "no",
+   "quote": "En kommune har namsmyndighet",
+   "reason": "power_only",
+   "note": null
+  },
+  {
+   "id": "D154",
+   "answer": "no",
+   "quote": "Departementet kan pålegge en kommune å stille tjenestebolig til rådighet",
+   "reason": "other",
+   "note": "Plikten oppstår bare om departementet gir pålegg."
+  },
+  {
+   "id": "D155",
+   "answer": "no",
+   "quote": "De personer som bor i Tana eller Karasjok kommuner har rett",
+   "reason": "only_named",
+   "note": null
+  },
+  {
+   "id": "D156",
+   "answer": "no",
+   "quote": "dei tilskot kommunane og andre gjev",
+   "reason": "only_named",
+   "note": null
+  },
+  {
+   "id": "D157",
+   "answer": "yes",
+   "quote": "Barnevernstjenesten har ansvar for omsorgen for barnet",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D158",
+   "answer": "no",
+   "quote": "kan den treffe vedtak om forbud mot salg",
+   "reason": "power_only",
+   "note": null
+  },
+  {
+   "id": "D159",
+   "answer": "no",
+   "quote": null,
+   "reason": "no_kommune",
+   "note": null
+  },
+  {
+   "id": "D160",
+   "answer": "no",
+   "quote": "kan organet pålegge følgende organer å utlevere",
+   "reason": "only_named",
+   "note": null
+  },
+  {
+   "id": "D161",
+   "answer": "yes",
+   "quote": "Kommunen skal sørge for at personer som oppholder seg i kommunen",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D162",
+   "answer": "yes",
+   "quote": "Fylkeskommuner og kommuner har plikt til å konsultere",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D163",
+   "answer": "no",
+   "quote": "om kommunenes og fylkeskommunenes rapportering til staten",
+   "reason": "only_named",
+   "note": null
+  },
+  {
+   "id": "D164",
+   "answer": "yes",
+   "quote": "skal kommunestyret eller fylkestinget selv vedta avtalen",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D165",
+   "answer": "yes",
+   "quote": "Kommunane skal ha ein plan for arbeidet.",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D166",
+   "answer": "no",
+   "quote": null,
+   "reason": "no_kommune",
+   "note": null
+  },
+  {
+   "id": "D167",
+   "answer": "yes",
+   "quote": "skal planmyndigheten sende forslag til program for planarbeidet",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D168",
+   "answer": "no",
+   "quote": "gjelder første til femte ledd tilsvarende for barnevernstjenesten",
+   "reason": "only_named",
+   "note": null
+  },
+  {
+   "id": "D169",
+   "answer": "yes",
+   "quote": "Kommunestyret eller fylkestinget skal endre årsbudsjettet",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D170",
+   "answer": "no",
+   "quote": "Kommunen kan i særlige tilfeller gi betalingsutsettelse.",
+   "reason": "power_only",
+   "note": null
+  },
+  {
+   "id": "D171",
+   "answer": "no",
+   "quote": null,
+   "reason": "no_kommune",
+   "note": null
+  },
+  {
+   "id": "D172",
+   "answer": "no",
+   "quote": "Kommunen og fylkeskommunen kan etter søknad gje permisjon",
+   "reason": "power_only",
+   "note": null
+  },
+  {
+   "id": "D173",
+   "answer": "yes",
+   "quote": "Ordføreren skal gi valgstyret melding",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D174",
+   "answer": "yes",
+   "quote": "Kommunen fører tilsyn med at barnehagene drives i samsvar",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D175",
+   "answer": "no",
+   "quote": "Skatten tilfaller den kommune",
+   "reason": "only_named",
+   "note": null
+  },
+  {
+   "id": "D176",
+   "answer": "no",
+   "quote": "Kommunen og statsforvalteren kan behandle personopplysninger",
+   "reason": "power_only",
+   "note": null
+  },
+  {
+   "id": "D177",
+   "answer": "no",
+   "quote": "kan organet pålegge følgende organer å utlevere personopplysninger",
+   "reason": "only_named",
+   "note": null
+  },
+  {
+   "id": "D178",
+   "answer": "no",
+   "quote": "Helseforetaket skal ha en koordinerende enhet",
+   "reason": "duty_on_someone_else",
+   "note": null
+  },
+  {
+   "id": "D179",
+   "answer": "no",
+   "quote": "kan kommunen forby eller stille særskilte krav",
+   "reason": "power_only",
+   "note": null
+  },
+  {
+   "id": "D180",
+   "answer": "no",
+   "quote": "personer som er fast bosatt i den kommune, bygd eller grend",
+   "reason": "only_named",
+   "note": null
+  },
+  {
+   "id": "D181",
+   "answer": "no",
+   "quote": null,
+   "reason": "no_kommune",
+   "note": null
+  },
+  {
+   "id": "D182",
+   "answer": "yes",
+   "quote": "Kontrollutvalget skal påse at",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D183",
+   "answer": "yes",
+   "quote": "Fylkeskommunen skal tilby ein del av opplæringa",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D184",
+   "answer": "yes",
+   "quote": "Kommunestyret eller fylkestinget skal selv gi forskrift",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D185",
+   "answer": "no",
+   "quote": "Det same gjeld for kommunane, som kan gje opplysningane",
+   "reason": "power_only",
+   "note": null
+  },
+  {
+   "id": "D186",
+   "answer": "no",
+   "quote": "kan det holdes forhåndskonferanse",
+   "reason": "power_only",
+   "note": null
+  },
+  {
+   "id": "D187",
+   "answer": "no",
+   "quote": "Kommunen kan gi foretak som er registrert i Enhetsregisteret",
+   "reason": "power_only",
+   "note": null
+  },
+  {
+   "id": "D188",
+   "answer": "no",
+   "quote": "Det regionale helseforetaket skal sørge for",
+   "reason": "duty_on_someone_else",
+   "note": null
+  },
+  {
+   "id": "D189",
+   "answer": "no",
+   "quote": null,
+   "reason": "no_kommune",
+   "note": null
+  },
+  {
+   "id": "D190",
+   "answer": "yes",
+   "quote": "Kommunen skal treffe vedtak om og sørge for opplæring",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D191",
+   "answer": "no",
+   "quote": "Skattyter som i en kommune enten ikke har skog",
+   "reason": "only_named",
+   "note": null
+  },
+  {
+   "id": "D192",
+   "answer": "yes",
+   "quote": "skal barnevernstjenesten tilby barn og foreldre oppfølging",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D193",
+   "answer": "no",
+   "quote": "Kommunen kan nytte forkjøpsretten på vegne av leierne",
+   "reason": "power_only",
+   "note": null
+  },
+  {
+   "id": "D194",
+   "answer": "yes",
+   "quote": "skal kommunen og fylkeskommunen sørgje for at dei får nødvendig rettleiing",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D195",
+   "answer": "yes",
+   "quote": "Kommunen ber utgiftene til underskjønn etter denne paragrafen.",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D196",
+   "answer": "no",
+   "quote": null,
+   "reason": "no_kommune",
+   "note": null
+  },
+  {
+   "id": "D197",
+   "answer": "yes",
+   "quote": "skal barnevernstjenesten snarest følge opp akuttvedtaket",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D198",
+   "answer": "no",
+   "quote": "Kommunen kan forby lagring eller annen bruk",
+   "reason": "power_only",
+   "note": null
+  },
+  {
+   "id": "D199",
+   "answer": "cannot_judge",
+   "quote": null,
+   "reason": null,
+   "note": "Paragrafen har ingen tekst."
+  },
+  {
+   "id": "D200",
+   "answer": "yes",
+   "quote": "Kommunen skal tilrettelegge tjenestene slik at",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D201",
+   "answer": "yes",
+   "quote": "Kommunen skal sørge for at det gis slik informasjon",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D202",
+   "answer": "no",
+   "quote": "Forskriften kan pålegge foretak, tiltakshaver eller kommunen å gi opplysninger",
+   "reason": "other",
+   "note": "Plikten må i så fall fastsettes i forskrift."
+  },
+  {
+   "id": "D203",
+   "answer": "no",
+   "quote": "Dersom staten eller ein kommune har tatt over",
+   "reason": "only_named",
+   "note": null
+  },
+  {
+   "id": "D204",
+   "answer": "no",
+   "quote": "Regnskapsrevisor skal avgi en revisjonsberetning",
+   "reason": "duty_on_someone_else",
+   "note": null
+  },
+  {
+   "id": "D205",
+   "answer": "no",
+   "quote": "skal trekkes fra den kommune hvor rettsmøtet skal holdes",
+   "reason": "only_named",
+   "note": null
+  },
+  {
+   "id": "D206",
+   "answer": "unsure",
+   "quote": "skal ein berre nytte lokal reduksjonsfaktor når denne er høgare",
+   "reason": null,
+   "note": "Begrensningen gjelder kommunens skatt, men pliktsubjektet er ikke nevnt."
+  },
+  {
+   "id": "D207",
+   "answer": "no",
+   "quote": "Kommunikasjonen skal skje elektronisk.",
+   "reason": "names_nobody",
+   "note": null
+  },
+  {
+   "id": "D208",
+   "answer": "yes",
+   "quote": "skal barnevernstjenesten ut fra en konkret vurdering av barnets behov utarbeide",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D209",
+   "answer": "unsure",
+   "quote": "Den offentlige parten skal normalt være representert av en advokat.",
+   "reason": null,
+   "note": "Paragrafen sier ikke uttrykkelig at den offentlige parten er kommunen."
+  },
+  {
+   "id": "D210",
+   "answer": "yes",
+   "quote": "Kommunen skal ved utferdigelse av pålegget fastsette en frist",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D211",
+   "answer": "yes",
+   "quote": "Antall medlemmer bestemmes av kommunestyret.",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D212",
+   "answer": "yes",
+   "quote": "Kommunedirektøren skal sørge for at administrasjonen",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D213",
+   "answer": "yes",
+   "quote": "Sosialtjenesten plikter å gi opplysninger og bistand",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D214",
+   "answer": "no",
+   "quote": null,
+   "reason": "no_kommune",
+   "note": null
+  },
+  {
+   "id": "D215",
+   "answer": "yes",
+   "quote": "Kommunen skal gi grunntilskudd til private barnehager",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D216",
+   "answer": "no",
+   "quote": null,
+   "reason": "no_kommune",
+   "note": null
+  },
+  {
+   "id": "D217",
+   "answer": "no",
+   "quote": "kan barneverns- og helsenemnda vedta at barnet med bistand fra barnevernstjenesten",
+   "reason": "other",
+   "note": "Bistanden følger bare av nemndas vedtak."
+  },
+  {
+   "id": "D218",
+   "answer": "yes",
+   "quote": "Statlige og kommunale myndigheter som fører tilsyn med offentlige organer, skal også føre tilsyn",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D219",
+   "answer": "yes",
+   "quote": "kommunen for kommunale vegar",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D220",
+   "answer": "yes",
+   "quote": "Opplysninger skal så langt som mulig innhentes i samarbeid med tjenestemottaker",
+   "reason": null,
+   "note": "Etter paragrafen er det kommunen som innhenter opplysningene."
+  },
+  {
+   "id": "D221",
+   "answer": "no",
+   "quote": "bør kommuner og fylkeskommuner ha frie inntekter",
+   "reason": "other",
+   "note": "Bør er ikke en plikt."
+  },
+  {
+   "id": "D222",
+   "answer": "no",
+   "quote": "når staten, Opplysningsvesenets fond eller en kommune skal skattlegges",
+   "reason": "only_named",
+   "note": null
+  },
+  {
+   "id": "D223",
+   "answer": "yes",
+   "quote": "Kommunen skal føre tilsyn med at føresegnene i lova blir haldne",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D224",
+   "answer": "yes",
+   "quote": "Kommunale, fylkeskommunale og statlege forvaltningsorgan skal gi nødvendige opplysningar",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D225",
+   "answer": "yes",
+   "quote": "Kommunestyret og fylkestinget deler selv alle kommunestyrets og fylkestingets medlemmer inn i kommunestyrekomiteer og fylkestingskomiteer",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D226",
+   "answer": "no",
+   "quote": "Revisor kan kreve at kommunen eller fylkeskommunen legger fram alle opplysninger",
+   "reason": "duty_on_someone_else",
+   "note": "The duty stated is on the auditor; the demand is only a power."
+  },
+  {
+   "id": "D227",
+   "answer": "no",
+   "quote": "Eigedomsskatten skal svarast til den kommunen der skatten er utskriven.",
+   "reason": "duty_on_someone_else",
+   "note": null
+  },
+  {
+   "id": "D228",
+   "answer": "no",
+   "quote": "En kommune eller en fylkeskommune kan reise søksmål mot staten",
+   "reason": "power_only",
+   "note": "The later requirements are conditions on an optional lawsuit."
+  },
+  {
+   "id": "D229",
+   "answer": "no",
+   "quote": "Kommunen kan gi forskrift om gebyr.",
+   "reason": "power_only",
+   "note": null
+  },
+  {
+   "id": "D230",
+   "answer": "yes",
+   "quote": "Husbanken og kommunane skal opplysa søkjarar og andre personar",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D231",
+   "answer": "yes",
+   "quote": "skal kommunedirektøren i kommunen slette vedkommende fra utvalget",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D232",
+   "answer": "yes",
+   "quote": "skal kommunen legge særlig vekt på uttalelser fra direkte berørte statlige eller regionale myndigheter",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D233",
+   "answer": "no",
+   "quote": "Tiltak som nevnt i andre ledd kan pålegges av kommunen",
+   "reason": "power_only",
+   "note": null
+  },
+  {
+   "id": "D234",
+   "answer": "no",
+   "quote": null,
+   "reason": "no_kommune",
+   "note": null
+  },
+  {
+   "id": "D235",
+   "answer": "no",
+   "quote": "kan vedkommende myndighet få grunnbokshjemmel til som eier",
+   "reason": "power_only",
+   "note": null
+  },
+  {
+   "id": "D236",
+   "answer": "yes",
+   "quote": "Kommunen må på tidspunktet for innsending av søknad dokumentere at vilkårene",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D237",
+   "answer": "no",
+   "quote": "Kommunestyret eller fylkestinget kan selv når som helst ved nyvalg skifte ut styremedlemmer",
+   "reason": "power_only",
+   "note": null
+  },
+  {
+   "id": "D238",
+   "answer": "yes",
+   "quote": "skal barnevernstjenesten snarest følge opp akuttvedtaket med en begjæring om utreiseforbud",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D239",
+   "answer": "no",
+   "quote": "andre mindre tiltak som etter kommunens skjønn kan forestås av tiltakshaver",
+   "reason": "only_named",
+   "note": null
+  },
+  {
+   "id": "D240",
+   "answer": "no",
+   "quote": null,
+   "reason": "no_kommune",
+   "note": null
+  },
+  {
+   "id": "D241",
+   "answer": "yes",
+   "quote": "En kommune som mottar bistand fra en annen kommunes brannvesen skal yte kompensasjon",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D242",
+   "answer": "unsure",
+   "quote": "Gebyret skal ikke overskride selvkost.",
+   "reason": null,
+   "note": "The fee power is optional, but the cost ceiling can be read as a ban on the kommune."
+  },
+  {
+   "id": "D243",
+   "answer": "no",
+   "quote": "den kommunale helse- og omsorgstjenesten, opp til behandling",
+   "reason": "only_named",
+   "note": null
+  },
+  {
+   "id": "D244",
+   "answer": "yes",
+   "quote": "Kommunestyret selv skal inngå samarbeidsavtale med det regionale helseforetaket",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D245",
+   "answer": "no",
+   "quote": "på grunn av pålegg eller anbefaling fra statlige eller kommunale myndigheter",
+   "reason": "only_named",
+   "note": null
+  },
+  {
+   "id": "D246",
+   "answer": "yes",
+   "quote": "Barnevernstjenesten skal følge opp barnet etter at vedtak om omsorgsovertakelse er iverksatt.",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D247",
+   "answer": "yes",
+   "quote": "Kommunestyret selv vedtar kommuneplanen.",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D248",
+   "answer": "yes",
+   "quote": "velger utvalget selv en leder og en nestleder",
+   "reason": null,
+   "note": "A conditional task is given to a kommune body in the present tense."
+  },
+  {
+   "id": "D249",
+   "answer": "no",
+   "quote": "skal den eller de kommunene som er berørt, få uttale seg",
+   "reason": "duty_on_someone_else",
+   "note": null
+  },
+  {
+   "id": "D250",
+   "answer": "no",
+   "quote": null,
+   "reason": "no_kommune",
+   "note": null
+  },
+  {
+   "id": "D251",
+   "answer": "no",
+   "quote": "melde frå til foreldra og heimkommunen til elevar",
+   "reason": "duty_on_someone_else",
+   "note": null
+  },
+  {
+   "id": "D252",
+   "answer": "yes",
+   "quote": "Kommunen har plikt til å ta imot sanitært avløpsvatn",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D253",
+   "answer": "no",
+   "quote": "Kommunen kan fatte enkeltvedtak eller gi forskrift av hensyn til sikker ferdsel",
+   "reason": "power_only",
+   "note": null
+  },
+  {
+   "id": "D254",
+   "answer": "yes",
+   "quote": "Kommunen skal påse at veglovas bestemmelser om byggegrense og frisikt blir fulgt.",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D255",
+   "answer": "yes",
+   "quote": "Barnevernstjenesten skal på eget initiativ gi opplysninger til helse- og omsorgstjenesten",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D256",
+   "answer": "no",
+   "quote": "i språkutviklingskommuner og i språkvitaliseringskommuner, har rett til å bli betjent på samisk",
+   "reason": "only_named",
+   "note": "Kommuner are named only as places."
+  },
+  {
+   "id": "D257",
+   "answer": "yes",
+   "quote": "Kommunen må rette søksmål mot leiaren av klagenemnda.",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D258",
+   "answer": "yes",
+   "quote": "Kommunen skal dokumentere at plikten etter § 9 første, annet og tredje ledd er oppfylt.",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D259",
+   "answer": "yes",
+   "quote": "Barnevernstjenesten skal underrette påtalemyndigheten om hvorvidt den treffer vedtak",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D260",
+   "answer": "no",
+   "quote": "Skattemyndighetene skal varsle kommunen",
+   "reason": "duty_on_someone_else",
+   "note": null
+  },
+  {
+   "id": "D261",
+   "answer": "no",
+   "quote": null,
+   "reason": "no_kommune",
+   "note": null
+  },
+  {
+   "id": "D262",
+   "answer": "no",
+   "quote": null,
+   "reason": "no_kommune",
+   "note": null
+  },
+  {
+   "id": "D263",
+   "answer": "cannot_judge",
+   "quote": null,
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D264",
+   "answer": "no",
+   "quote": "Vedtak om omsorgsovertakelse skal settes i verk så snart som mulig.",
+   "reason": "names_nobody",
+   "note": null
+  },
+  {
+   "id": "D265",
+   "answer": "yes",
+   "quote": "Barnevernstjenesten skal redegjøre for sitt syn på valg av tiltak",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D266",
+   "answer": "yes",
+   "quote": "Kommunen finansierer de folkevalgte gruppene i kommunestyret.",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D267",
+   "answer": "no",
+   "quote": "sikre fortsatt samisk reindrift i kommunene",
+   "reason": "only_named",
+   "note": null
+  },
+  {
+   "id": "D268",
+   "answer": "yes",
+   "quote": "Barnevernstjenesten skal fortløpende vurdere behovet for det midlertidige vedtaket.",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D269",
+   "answer": "no",
+   "quote": "revisorer som er ansvarlig for revisjon av regnskap for kommune, fylkeskommune",
+   "reason": "only_named",
+   "note": null
+  },
+  {
+   "id": "D270",
+   "answer": "no",
+   "quote": "Vertskommunen eller vertsfylket skal få høve til å gi fråsegn",
+   "reason": "duty_on_someone_else",
+   "note": null
+  },
+  {
+   "id": "D271",
+   "answer": "yes",
+   "quote": "Kommunen skal også utføre de oppgaver innen smittevernet som pålegges i loven her",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D272",
+   "answer": "no",
+   "quote": null,
+   "reason": "no_kommune",
+   "note": null
+  },
+  {
+   "id": "D273",
+   "answer": "yes",
+   "quote": "Kommunestyret skal fastsette vedtekter for det enkelte forsøk.",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D274",
+   "answer": "yes",
+   "quote": "Kommunen gir tilskudd til kirkens virksomhet lokalt",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D275",
+   "answer": "yes",
+   "quote": "Pasienten har rett til nødvendig hjelp fra kommunen.",
+   "reason": null,
+   "note": "A right to help from the kommune is a duty on the kommune."
+  },
+  {
+   "id": "D276",
+   "answer": "no",
+   "quote": null,
+   "reason": "no_kommune",
+   "note": null
+  },
+  {
+   "id": "D277",
+   "answer": "yes",
+   "quote": "Kommunestyret eller fylkestinget plikter selv å ta stilling til forslaget",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D278",
+   "answer": "yes",
+   "quote": "Kommunen skal legge vekt på behovet for nye barnehageplasser",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D279",
+   "answer": "no",
+   "quote": null,
+   "reason": "no_kommune",
+   "note": null
+  },
+  {
+   "id": "D280",
+   "answer": "no",
+   "quote": "Distriktene skal omfatte en eller flere hele kommuner.",
+   "reason": "only_named",
+   "note": null
+  },
+  {
+   "id": "D281",
+   "answer": "no",
+   "quote": "organ for stat, fylkeskommune eller kommune",
+   "reason": "only_named",
+   "note": null
+  },
+  {
+   "id": "D282",
+   "answer": "unsure",
+   "quote": "kan ikke tas under konkursbehandling eller begjære åpning av gjeldsforhandling",
+   "reason": null,
+   "note": "Can be read as a ban on the kommune or as a statement of its legal status."
+  },
+  {
+   "id": "D283",
+   "answer": "no",
+   "quote": "Forurensningsmyndigheten kan i forskrift eller i det enkelte tilfelle pålegge en kommune samle inn spesialavfall",
+   "reason": "power_only",
+   "note": null
+  },
+  {
+   "id": "D284",
+   "answer": "yes",
+   "quote": "skal kommunestyret utpeke en av dem til å utføre disse oppgavene",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D285",
+   "answer": "no",
+   "quote": null,
+   "reason": "no_kommune",
+   "note": null
+  },
+  {
+   "id": "D286",
+   "answer": "yes",
+   "quote": "Planmyndigheten skal behandle forslaget.",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D287",
+   "answer": "yes",
+   "quote": "Barnevernstjenesten skal følge opp tiltaket",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D288",
+   "answer": "no",
+   "quote": null,
+   "reason": "no_kommune",
+   "note": null
+  },
+  {
+   "id": "D289",
+   "answer": "yes",
+   "quote": "Kommunen skal sørgje for at alle som utfører tenester eller arbeid etter denne lova",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D290",
+   "answer": "yes",
+   "quote": "Kommunen skal sørge for at innholdet i introduksjonsprogrammet er helhetlig og samordnet.",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D291",
+   "answer": "no",
+   "quote": null,
+   "reason": "no_kommune",
+   "note": null
+  },
+  {
+   "id": "D292",
+   "answer": "yes",
+   "quote": "Kommunen tildeler matrikkelnummer ved innføring av matrikkeleining i matrikkelen.",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D293",
+   "answer": "yes",
+   "quote": "Kommunestyret skal syte for at jakt-, fiske- og friluftsinteressene vert representerte i fjellstyret",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D294",
+   "answer": "yes",
+   "quote": "Barnevernstjenesten skal gi barnet forsvarlig omsorg",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D295",
+   "answer": "yes",
+   "quote": "Kommunen skal stille til rådvelde for sentral matrikkelstyresmakt dei opplysningane",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D296",
+   "answer": "yes",
+   "quote": "skal de dokumentere overfor avtaleparten",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D297",
+   "answer": "yes",
+   "quote": "skal barnevernstjenesten ta kontakt med ungdommen",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D298",
+   "answer": "no",
+   "quote": "lovpålagte oppgaver som selskapet utfører på vegne av kommuner",
+   "reason": "duty_on_someone_else",
+   "note": null
+  },
+  {
+   "id": "D299",
+   "answer": "no",
+   "quote": "tilskudd fra staten, fylkeskommunene og andre offentlige aktører",
+   "reason": "only_named",
+   "note": null
+  },
+  {
+   "id": "D300",
+   "answer": "no",
+   "quote": "En kommune kan overlate utførelsen av lovpålagte oppgaver",
+   "reason": "power_only",
+   "note": null
+  },
+  {
+   "id": "D301",
+   "answer": "yes",
+   "quote": "Kommunen skal sikre at barn med nedsatt funksjonsevne får et egnet individuelt tilrettelagt barnehagetilbud.",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D302",
+   "answer": "unsure",
+   "quote": "Følgende enheter skal registreres i Enhetsregisteret hvis de registreres i et tilknyttet register",
+   "reason": null,
+   "note": "Kommuner are listed among units to be registered, but no actor is told to act."
+  },
+  {
+   "id": "D303",
+   "answer": "no",
+   "quote": null,
+   "reason": "no_kommune",
+   "note": null
+  },
+  {
+   "id": "D304",
+   "answer": "yes",
+   "quote": "Etter søknad skal kommunen gi tilbud.",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D305",
+   "answer": "no",
+   "quote": null,
+   "reason": "no_kommune",
+   "note": null
+  },
+  {
+   "id": "D306",
+   "answer": "yes",
+   "quote": "skal barnevernstjenesten utarbeide en plan for videre undersøkelser",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D307",
+   "answer": "yes",
+   "quote": "Barnevernstjenesten skal, uten hinder av taushetsplikt, gi bidragsfogden de opplysninger",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D308",
+   "answer": "yes",
+   "quote": "Kommunen dekker sine egne omkostninger i saken.",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D309",
+   "answer": "yes",
+   "quote": "Kommunen sørger for at alle tilbys nødvendige tjenester.",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D310",
+   "answer": "yes",
+   "quote": "skal kommunen ta hensyn til krav eller kontroller",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D311",
+   "answer": "no",
+   "quote": "når den juridiske personen er stat, kommune eller fylkeskommune",
+   "reason": "only_named",
+   "note": null
+  },
+  {
+   "id": "D312",
+   "answer": "no",
+   "quote": "kan kommunen ilegge den avgiftspliktige en daglig, løpende tvangsmulkt",
+   "reason": "power_only",
+   "note": null
+  },
+  {
+   "id": "D313",
+   "answer": "no",
+   "quote": "en kommune, fylkeskommune eller annen offentlig innretning, skal tvangsmulkten vanligvis pålegges virksomheten",
+   "reason": "duty_on_someone_else",
+   "note": null
+  },
+  {
+   "id": "D314",
+   "answer": "yes",
+   "quote": "Distriktsprogramrådet skal ha fem medlemmer med personlige varamedlemmer oppnevnt av fylkestinget",
+   "reason": null,
+   "note": "The county council is given the task of appointing the members."
+  },
+  {
+   "id": "D315",
+   "answer": "no",
+   "quote": null,
+   "reason": "no_kommune",
+   "note": null
+  },
+  {
+   "id": "D316",
+   "answer": "yes",
+   "quote": "Kommunen skal sette et sluttmål for den enkeltes deltagelse",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D317",
+   "answer": "no",
+   "quote": "skal tingretten melde fra til landbruksmyndighetene i den kommunen",
+   "reason": "duty_on_someone_else",
+   "note": null
+  },
+  {
+   "id": "D318",
+   "answer": "no",
+   "quote": null,
+   "reason": "no_kommune",
+   "note": null
+  },
+  {
+   "id": "D319",
+   "answer": "no",
+   "quote": null,
+   "reason": "no_kommune",
+   "note": null
+  },
+  {
+   "id": "D320",
+   "answer": "no",
+   "quote": "fylkeskommuner og kommuner, med de unntak som følger av § 2-5",
+   "reason": "other",
+   "note": null
+  },
+  {
+   "id": "D321",
+   "answer": "no",
+   "quote": "Kommunen kan ta hensyn til hjelpestønaden",
+   "reason": "power_only",
+   "note": null
+  },
+  {
+   "id": "D322",
+   "answer": "no",
+   "quote": "Kongen kan gi forskrift om hvilke gjøremål kommunen skal utføre",
+   "reason": "power_only",
+   "note": null
+  },
+  {
+   "id": "D323",
+   "answer": "yes",
+   "quote": "Kommunen skal sørge for introduksjonsprogram etter dette kapittelet.",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D324",
+   "answer": "yes",
+   "quote": "Kommunen skal føre tilsyn med hvert enkelt barn i fosterhjemmet",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D325",
+   "answer": "no",
+   "quote": "Rådets medlemmer har møteplikt og talerett",
+   "reason": "duty_on_someone_else",
+   "note": "The duty to attend is on individual council members, not the kommune."
+  },
+  {
+   "id": "D326",
+   "answer": "yes",
+   "quote": "Kommunestyret og fylkestinget velger selv en leder, en nestleder og øvrige medlemmer",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D327",
+   "answer": "no",
+   "quote": "frå den eller dei kommunane som berre har rett til allmenningsbruk",
+   "reason": "only_named",
+   "note": null
+  },
+  {
+   "id": "D328",
+   "answer": "unsure",
+   "quote": "skal det foreligge uttalelser fra politiet, sosialtjenesten og kommunestyret",
+   "reason": null,
+   "note": "Can be read as requiring the municipal council to give a statement or only as a condition for the licence."
+  },
+  {
+   "id": "D329",
+   "answer": "yes",
+   "quote": "Kommunen dekkjer kostnadene ved taksering, og kommunestyret utnemner dei personane",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D330",
+   "answer": "yes",
+   "quote": "skal barnevernstjenesten undersøke forholdet",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D331",
+   "answer": "no",
+   "quote": null,
+   "reason": "no_kommune",
+   "note": null
+  },
+  {
+   "id": "D332",
+   "answer": "yes",
+   "quote": "Fylkeskommunen fører nødvendig tilsyn med at føresegnene om internkontroll",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D333",
+   "answer": "yes",
+   "quote": "skal barnevernstjenesten snarest følge opp akuttvedtaket med en begjæring",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D334",
+   "answer": "yes",
+   "quote": "Kommunestyret skal selv vedta planen.",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D335",
+   "answer": "yes",
+   "quote": "Kommunen skal fra og med dag én dekke utgifter for pasienter som er utskrivningsklare",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D336",
+   "answer": "no",
+   "quote": "Staten skal sørge for at det er et pasient- og brukerombud i hvert fylke.",
+   "reason": "duty_on_someone_else",
+   "note": null
+  },
+  {
+   "id": "D337",
+   "answer": "no",
+   "quote": "Har skattyter formue i flere kommuner",
+   "reason": "only_named",
+   "note": null
+  },
+  {
+   "id": "D338",
+   "answer": "no",
+   "quote": "Personlig skattyter svarer skatt til bostedskommunen",
+   "reason": "duty_on_someone_else",
+   "note": null
+  },
+  {
+   "id": "D339",
+   "answer": "no",
+   "quote": "Kongen kan bestemme at regionale helseforetak og kommunale og fylkeskommunale myndigheter",
+   "reason": "power_only",
+   "note": null
+  },
+  {
+   "id": "D340",
+   "answer": "yes",
+   "quote": "Barnevernstjenesten skal vurdere om noen i barnets familie eller nære nettverk kan velges som fosterhjem.",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D341",
+   "answer": "no",
+   "quote": null,
+   "reason": "no_kommune",
+   "note": null
+  },
+  {
+   "id": "D342",
+   "answer": "no",
+   "quote": "Departementet kan gi forskrift om meldeplikt for kommuner",
+   "reason": "power_only",
+   "note": null
+  },
+  {
+   "id": "D343",
+   "answer": "no",
+   "quote": "rapporter som er avgitt til barnevernstjenesten",
+   "reason": "only_named",
+   "note": null
+  },
+  {
+   "id": "D344",
+   "answer": "yes",
+   "quote": "skal barnevernstjenesten snarest informere statsforvalteren",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D345",
+   "answer": "yes",
+   "quote": "Kommunen og fylkeskommunen skal utnytte retten til fiske",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D346",
+   "answer": "no",
+   "quote": "Kommunestyret og fylkestinget kan opprette eller slutte seg til en pensjonsordning",
+   "reason": "power_only",
+   "note": null
+  },
+  {
+   "id": "D347",
+   "answer": "no",
+   "quote": "den enkelte kommunes ansvarsområde",
+   "reason": "only_named",
+   "note": null
+  },
+  {
+   "id": "D348",
+   "answer": "yes",
+   "quote": "Kommunen sørger for at vedtak etter §§ 2 annet ledd",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D349",
+   "answer": "no",
+   "quote": "Departementet kan også gi kommunestyret fullmakt til å meddele dispensasjoner.",
+   "reason": "power_only",
+   "note": null
+  },
+  {
+   "id": "D350",
+   "answer": "no",
+   "quote": "Den faglig ansvarlige skal gjøre vurderingen i samråd med kommunale helse- og omsorgstjenester.",
+   "reason": "duty_on_someone_else",
+   "note": null
+  },
+  {
+   "id": "D351",
+   "answer": "yes",
+   "quote": "Før det treffes slikt vedtak, skal saken forelegges berørte myndigheter",
+   "reason": null,
+   "note": "The deciding body is the municipal council or its delegate."
+  },
+  {
+   "id": "D352",
+   "answer": "no",
+   "quote": "Staten skal dekke utgiftene kommunen har hatt.",
+   "reason": "duty_on_someone_else",
+   "note": null
+  },
+  {
+   "id": "D353",
+   "answer": "no",
+   "quote": "Verv som medlem av kommunestyre, fylkesting eller Stortinget kan bare fratas for valgperioden.",
+   "reason": "only_named",
+   "note": null
+  },
+  {
+   "id": "D354",
+   "answer": "no",
+   "quote": "Andre kommunale organer skal opprettes etter bestemmelsene i denne loven.",
+   "reason": "names_nobody",
+   "note": null
+  },
+  {
+   "id": "D355",
+   "answer": "no",
+   "quote": null,
+   "reason": "no_kommune",
+   "note": null
+  },
+  {
+   "id": "D356",
+   "answer": "no",
+   "quote": "for fast bosatte i kommunen",
+   "reason": "only_named",
+   "note": null
+  },
+  {
+   "id": "D357",
+   "answer": "yes",
+   "quote": "Kommunen eller fylkeskommunen fatter vedtak om spesialpedagogisk hjelp.",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D358",
+   "answer": "no",
+   "quote": null,
+   "reason": "no_kommune",
+   "note": null
+  },
+  {
+   "id": "D359",
+   "answer": "yes",
+   "quote": "Innbetalte forskudd skal disponeres av kommunen i samsvar med § 12 A-8.",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D360",
+   "answer": "yes",
+   "quote": "skal gi godtgjøring og utgiftsdekning til fosterforeldrene",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D361",
+   "answer": "yes",
+   "quote": "Kommunen skal gjøre seg kjent med innbyggernes levekår",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D362",
+   "answer": "yes",
+   "quote": "Kommunen beslutter hvordan og til hvilke tidspunkter utbetaling skal skje.",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D363",
+   "answer": "no",
+   "quote": "plikter uten hinder av taushetsplikt å gi de opplysninger som kommunen anser nødvendige",
+   "reason": "duty_on_someone_else",
+   "note": null
+  },
+  {
+   "id": "D364",
+   "answer": "no",
+   "quote": "Helseinstitusjon som omfattes av denne loven skal vurdere henvisning fra den kommunale helse- og omsorgstjenesten",
+   "reason": "duty_on_someone_else",
+   "note": null
+  },
+  {
+   "id": "D365",
+   "answer": "yes",
+   "quote": "skal denne besørges av kommunen hvor avdøde hadde bopel ved dødsfallet",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D366",
+   "answer": "yes",
+   "quote": "Hver kommune skal ha et valgstyre med minst tre medlemmer.",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D367",
+   "answer": "no",
+   "quote": "tjeneste eller arbeid for stat eller kommune",
+   "reason": "only_named",
+   "note": null
+  },
+  {
+   "id": "D368",
+   "answer": "no",
+   "quote": "Departementet skal føre tilsyn med at plikten til regional planlegging",
+   "reason": "duty_on_someone_else",
+   "note": null
+  },
+  {
+   "id": "D369",
+   "answer": "yes",
+   "quote": "Når barnevernstjenesten har mottatt en bekymringsmelding, skal den innen tre uker bekrefte",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D370",
+   "answer": "no",
+   "quote": "Hvis fylkestinget eller kommunestyret kjenner et valg ugyldig, bestemmer riksvalgstyret",
+   "reason": "names_nobody",
+   "note": null
+  },
+  {
+   "id": "D371",
+   "answer": "yes",
+   "quote": "Kommunen og fylkeskommunen skal arbeide for å halde ved lag og heve kvaliteten",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D372",
+   "answer": "yes",
+   "quote": "Kommunestyret og fylkestinget skal selv vedta",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D373",
+   "answer": "no",
+   "quote": "fødselsnummer, adresse, bostedskommune og sivilstand",
+   "reason": "only_named",
+   "note": null
+  },
+  {
+   "id": "D374",
+   "answer": "yes",
+   "quote": "Barnevernstjenesten skal samarbeide med offentlige instanser og andre tjenesteytere",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D375",
+   "answer": "yes",
+   "quote": "Kommunen skaffer midlertidig husrom til den som blir uten bolig",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D376",
+   "answer": "no",
+   "quote": "Kommunestyret kan gjøre unntak fra dette.",
+   "reason": "power_only",
+   "note": null
+  },
+  {
+   "id": "D377",
+   "answer": "no",
+   "quote": null,
+   "reason": "no_kommune",
+   "note": null
+  },
+  {
+   "id": "D378",
+   "answer": "yes",
+   "quote": "Eigar skal varslast om registreringa",
+   "reason": null,
+   "note": "The kommune makes the registration, so the notice duty falls on it."
+  },
+  {
+   "id": "D379",
+   "answer": "yes",
+   "quote": "skal barnevernstjenesten snarest følge opp akuttvedtaket med en begjæring",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D380",
+   "answer": "no",
+   "quote": null,
+   "reason": "no_kommune",
+   "note": null
+  },
+  {
+   "id": "D381",
+   "answer": "yes",
+   "quote": "Barnevernstjenesten skal informere foreldre med foreldreansvar om alle vedtak som treffes.",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D382",
+   "answer": "yes",
+   "quote": "Kommunen kan ikke pålegge gjenfylling dersom brønn eller dam er påkrevd",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D383",
+   "answer": "yes",
+   "quote": "Kommunen, fylkeskommunen og statsforvalteren skal arbeide for å fremme friluftsformål",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D384",
+   "answer": "yes",
+   "quote": "Barnevernstjenesten skal vurdere vedtaket på nytt",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D385",
+   "answer": "yes",
+   "quote": "Kommunestyret og fylkestinget skal sørge for at kontrollutvalget får sekretariatsbistand",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D386",
+   "answer": "yes",
+   "quote": "Kommunen gjennomfører valget innen tre måneder",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D387",
+   "answer": "yes",
+   "quote": "Vedkommende kommune plikter å gi departementet nødvendig bistand i arbeidet.",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D388",
+   "answer": "cannot_judge",
+   "quote": null,
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D389",
+   "answer": "yes",
+   "quote": "Barnevernstenesta skal plassere og følgje opp barnet etter reglane i barnevernsloven.",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D390",
+   "answer": "yes",
+   "quote": "Kommunen skal ha ansvaret for å administrere finansieringsordningen",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D391",
+   "answer": "no",
+   "quote": "Ved lovlighetskontroll skal departementet ta stilling til",
+   "reason": "duty_on_someone_else",
+   "note": null
+  },
+  {
+   "id": "D392",
+   "answer": "no",
+   "quote": null,
+   "reason": "no_kommune",
+   "note": null
+  },
+  {
+   "id": "D393",
+   "answer": "no",
+   "quote": "kan barneverns- og helsenemnda vedta at barnet med bistand fra barnevernstjenesten skal behandles",
+   "reason": "power_only",
+   "note": null
+  },
+  {
+   "id": "D394",
+   "answer": "no",
+   "quote": "pålegg om å opprette næringsfond til den enkelte kommune",
+   "reason": "only_named",
+   "note": null
+  },
+  {
+   "id": "D395",
+   "answer": "no",
+   "quote": "som kommunen eller fylkeskommunen er pålagt å utføre ved lov",
+   "reason": "other",
+   "note": null
+  },
+  {
+   "id": "D396",
+   "answer": "no",
+   "quote": "Bevillingshaveren plikter uten ugrunnet opphold å sende melding til kommunen",
+   "reason": "duty_on_someone_else",
+   "note": null
+  },
+  {
+   "id": "D397",
+   "answer": "no",
+   "quote": "Kommunen kan sette et slikt forbud til side",
+   "reason": "power_only",
+   "note": null
+  },
+  {
+   "id": "D398",
+   "answer": "yes",
+   "quote": "Kommunen skal, samtidig som det treffes vedtak etter § 12, utarbeide en integreringsplan.",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D399",
+   "answer": "yes",
+   "quote": "Barnevernstjenesten skal møte til hvert fengslingsmøte",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D400",
+   "answer": "no",
+   "quote": "Det som er fastsatt for fylkeskommuner i denne loven gjelder også for bykommunen Oslo.",
+   "reason": "other",
+   "note": null
+  },
+  {
+   "id": "D401",
+   "answer": "no",
+   "quote": null,
+   "reason": "no_kommune",
+   "note": null
+  },
+  {
+   "id": "D402",
+   "answer": "yes",
+   "quote": "kommunen som plan- og bygningsmyndighet skal foreta en effektiv og samordnet behandling av søknader",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D403",
+   "answer": "no",
+   "quote": "kan krevjast av:nokon som har grunnboksheimel",
+   "reason": "power_only",
+   "note": null
+  },
+  {
+   "id": "D404",
+   "answer": "yes",
+   "quote": "skal kommunestyret i den nye kommunen eller kommunane gjere vedtak om kva skattesatsar",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D405",
+   "answer": "yes",
+   "quote": "Barnevernstjenesten skal utarbeide en plan for tiltakene",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D406",
+   "answer": "no",
+   "quote": "pålegge produsenten å levere næringsavfall til kommunalt avfallsanlegg",
+   "reason": "only_named",
+   "note": null
+  },
+  {
+   "id": "D407",
+   "answer": "unsure",
+   "quote": "fremmes av den kommunale forurensningsmyndighet",
+   "reason": null,
+   "note": "The present tense may assign a task or only say who has standing to claim."
+  },
+  {
+   "id": "D408",
+   "answer": "no",
+   "quote": "det skal velges medlemmer til kommunestyret",
+   "reason": "only_named",
+   "note": null
+  },
+  {
+   "id": "D409",
+   "answer": "yes",
+   "quote": "Kommunen gir forskrift om kva skriftspråk som skal vere hovudmålet",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D410",
+   "answer": "yes",
+   "quote": "Kommunen skal sørge for bevilgninger som er nødvendige",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D411",
+   "answer": "no",
+   "quote": null,
+   "reason": "no_kommune",
+   "note": null
+  },
+  {
+   "id": "D412",
+   "answer": "no",
+   "quote": "skal det holdes omvalg i disse kommunene",
+   "reason": "names_nobody",
+   "note": null
+  },
+  {
+   "id": "D413",
+   "answer": "no",
+   "quote": null,
+   "reason": "no_kommune",
+   "note": null
+  },
+  {
+   "id": "D414",
+   "answer": "no",
+   "quote": "Kommunestyret og fylkestinget har rett til innsyn",
+   "reason": "power_only",
+   "note": null
+  },
+  {
+   "id": "D415",
+   "answer": "no",
+   "quote": "Kommunen kan sette som vilkår for tillatelse",
+   "reason": "power_only",
+   "note": null
+  },
+  {
+   "id": "D416",
+   "answer": "yes",
+   "quote": "Kommunestyret skal vedta kommunal planstrategi, kommuneplan og reguleringsplan.",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D417",
+   "answer": "yes",
+   "quote": "Fortegnelse over de valgte meddommere føres av kommunen.",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D418",
+   "answer": "no",
+   "quote": "kommunen hvor foretaket skal ha sitt forretningskontor",
+   "reason": "only_named",
+   "note": null
+  },
+  {
+   "id": "D419",
+   "answer": "no",
+   "quote": "kan kommunestyret vedta forholdsregler i forbindelse med gravferd",
+   "reason": "power_only",
+   "note": null
+  },
+  {
+   "id": "D420",
+   "answer": "no",
+   "quote": "Longyearbyen lokalstyre skal aktivt informere om sin egen virksomhet",
+   "reason": "duty_on_someone_else",
+   "note": null
+  },
+  {
+   "id": "D421",
+   "answer": "no",
+   "quote": "For håndheving av sanksjoner overfor kommuner og fylkeskommuner gjelder bestemmelsene i kommuneloven kapittel 30.",
+   "reason": "other",
+   "note": null
+  },
+  {
+   "id": "D422",
+   "answer": "yes",
+   "quote": "skal barnevernstjenesten følge med på hvordan det går med barnet og foreldrene",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D423",
+   "answer": "yes",
+   "quote": "Kommunen gjev likevel løyve innanfor kommunegrensa",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D424",
+   "answer": "yes",
+   "quote": "Kommunen fastsetter refusjonsbeløpet for hver enkelt eiendom",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D425",
+   "answer": "no",
+   "quote": "Departementet kan gi bestemmelser om samarbeid mellom to eller flere kommuner",
+   "reason": "power_only",
+   "note": null
+  },
+  {
+   "id": "D426",
+   "answer": "no",
+   "quote": null,
+   "reason": "no_kommune",
+   "note": null
+  },
+  {
+   "id": "D427",
+   "answer": "no",
+   "quote": "skal arbeidsgiveren foreta forskuddstrekk etter skattekortet for den kommunen",
+   "reason": "duty_on_someone_else",
+   "note": null
+  },
+  {
+   "id": "D428",
+   "answer": "yes",
+   "quote": "skal dei hente inn ei sakkunnig vurdering",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D429",
+   "answer": "no",
+   "quote": "for å understøtte kommunenes arbeid med risiko- og sårbarhetsanalyser",
+   "reason": "only_named",
+   "note": null
+  },
+  {
+   "id": "D430",
+   "answer": "no",
+   "quote": null,
+   "reason": "no_kommune",
+   "note": null
+  },
+  {
+   "id": "D431",
+   "answer": "cannot_judge",
+   "quote": null,
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D432",
+   "answer": "no",
+   "quote": "Statsforvalterens stengingsvedtak skal sendes kommunen til orientering.",
+   "reason": "duty_on_someone_else",
+   "note": null
+  },
+  {
+   "id": "D433",
+   "answer": "no",
+   "quote": "kan kommunen kreve de opplysninger som er nødvendige",
+   "reason": "power_only",
+   "note": null
+  },
+  {
+   "id": "D434",
+   "answer": "no",
+   "quote": null,
+   "reason": "no_kommune",
+   "note": null
+  },
+  {
+   "id": "D435",
+   "answer": "yes",
+   "quote": "Kommuner skal sørge for nødvendig beredskap mot mindre tilfeller av akutt forurensning",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D436",
+   "answer": "yes",
+   "quote": "Kommunene har plikt til å svare skatt",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D437",
+   "answer": "no",
+   "quote": "kraftanlegg som har betydning for utskrivingen av eiendomsskatt, ble sendt kommunen",
+   "reason": "only_named",
+   "note": null
+  },
+  {
+   "id": "D438",
+   "answer": "yes",
+   "quote": "har rett til egnet individuell tilrettelegging av kommunale barnehagetilbud",
+   "reason": null,
+   "note": "A right to adapted municipal services is a duty on the kommune."
+  },
+  {
+   "id": "D439",
+   "answer": "yes",
+   "quote": "Kommunestyrer og fylkesting skal i forbindelse med budsjettet vedta satser",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D440",
+   "answer": "no",
+   "quote": "Statsforvalteren avgjør klage over kommunalt eller interkommunalt vedtak",
+   "reason": "duty_on_someone_else",
+   "note": null
+  },
+  {
+   "id": "D441",
+   "answer": "yes",
+   "quote": "En folkevalgt som er suspendert, har krav på erstatning for tapt arbeidsfortjeneste",
+   "reason": null,
+   "note": "The suspended member's claim is a duty on the kommune to pay."
+  },
+  {
+   "id": "D442",
+   "answer": "no",
+   "quote": "om helsetjenesten i kommunene",
+   "reason": "only_named",
+   "note": null
+  },
+  {
+   "id": "D443",
+   "answer": "no",
+   "quote": null,
+   "reason": "no_kommune",
+   "note": null
+  },
+  {
+   "id": "D444",
+   "answer": "yes",
+   "quote": "Kommunen er ansvarlig for tidlig kvalifisering etter kapittel 3",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D445",
+   "answer": "unsure",
+   "quote": "Kommunestyret for så vidt avgjørelsen er truffet av brannvesenets eller feiervesenets tjenestemenn.",
+   "reason": null,
+   "note": "Naming the council as appeal body may assign it a task or only state jurisdiction."
+  },
+  {
+   "id": "D446",
+   "answer": "yes",
+   "quote": "fylkeskommunen for fylkesvegar og kommunen for kommunale vegar",
+   "reason": null,
+   "note": "The present tense assigns the decision to the kommune."
+  },
+  {
+   "id": "D447",
+   "answer": "no",
+   "quote": "foretak som er eid av stat eller kommune",
+   "reason": "only_named",
+   "note": null
+  },
+  {
+   "id": "D448",
+   "answer": "no",
+   "quote": null,
+   "reason": "no_kommune",
+   "note": null
+  },
+  {
+   "id": "D449",
+   "answer": "yes",
+   "quote": "Kommunen og fylkeskommunen skal sørgje for at elevar med fråvær frå opplæringa blir følgde opp.",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D450",
+   "answer": "no",
+   "quote": "Hvis en velger som forhåndsstemmer, ikke er innført i manntallet i kommunen, skal velgeren bruke stemmeseddelkonvolutt.",
+   "reason": "duty_on_someone_else",
+   "note": null
+  },
+  {
+   "id": "D451",
+   "answer": "yes",
+   "quote": "Kommunen plikter å treffe forholdsregler mot naturskader",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D452",
+   "answer": "yes",
+   "quote": "fastsetter fylkeskommunen eller kommunen transportvilkår",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D453",
+   "answer": "unsure",
+   "quote": "Kontrakten skal godkjennast av fylkeskommunen",
+   "reason": null,
+   "note": "Can be read as a task for the county or only as a validity requirement."
+  },
+  {
+   "id": "D454",
+   "answer": "no",
+   "quote": "Kommunestyret selv kan fastsette lokal forskrift om gebyr",
+   "reason": "power_only",
+   "note": null
+  },
+  {
+   "id": "D455",
+   "answer": "no",
+   "quote": null,
+   "reason": "no_kommune",
+   "note": null
+  },
+  {
+   "id": "D456",
+   "answer": "cannot_judge",
+   "quote": null,
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D457",
+   "answer": "no",
+   "quote": null,
+   "reason": "no_kommune",
+   "note": null
+  },
+  {
+   "id": "D458",
+   "answer": "no",
+   "quote": null,
+   "reason": "no_kommune",
+   "note": null
+  },
+  {
+   "id": "D459",
+   "answer": "no",
+   "quote": "Sentral matrikkelstyresmakt eller kommunen kan påleggje",
+   "reason": "power_only",
+   "note": null
+  },
+  {
+   "id": "D460",
+   "answer": "yes",
+   "quote": "Kommunen plikter å gi opplysninger.",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D461",
+   "answer": "no",
+   "quote": "skattlegges i den kommunen hvor eiendommen eller anlegget ligger",
+   "reason": "only_named",
+   "note": null
+  },
+  {
+   "id": "D462",
+   "answer": "no",
+   "quote": "Kommunen kan kreve avstått fast eiendom",
+   "reason": "power_only",
+   "note": null
+  },
+  {
+   "id": "D463",
+   "answer": "no",
+   "quote": "Nasjonalarkivet fører tilsyn med at fylkeskommunane og kommunane rettar seg",
+   "reason": "duty_on_someone_else",
+   "note": null
+  },
+  {
+   "id": "D464",
+   "answer": "yes",
+   "quote": "Kommunen har ansvar for at det finnes nok plasser.",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D465",
+   "answer": "no",
+   "quote": "et selskap hvor alle deltakerne er kommuner, fylkeskommuner eller interkommunale selskaper",
+   "reason": "other",
+   "note": null
+  },
+  {
+   "id": "D466",
+   "answer": "no",
+   "quote": null,
+   "reason": "no_kommune",
+   "note": null
+  },
+  {
+   "id": "D467",
+   "answer": "yes",
+   "quote": "Valgstyret skal senest 31. mai i valgåret orientere Valgdirektoratet",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D468",
+   "answer": "yes",
+   "quote": "Fylkeskommunen skal motta og registrere meldinger om helsepersonell",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D469",
+   "answer": "yes",
+   "quote": "Kommunestyret eller fylkestinget skal selv treffe vedtak om opprettelse",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D470",
+   "answer": "yes",
+   "quote": "skal det nyvalte kommunestyret eller fylkestinget kallast saman til konstituerande møte",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D471",
+   "answer": "yes",
+   "quote": "Kommunen skal sørgje for at barna får ein trygg og god overgang",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D472",
+   "answer": "unsure",
+   "quote": "Fastsetting av skuddpremieordninger skal godkjennes av kommunen.",
+   "reason": null,
+   "note": "Can be read as a task for the kommune or only as a validity requirement."
+  },
+  {
+   "id": "D473",
+   "answer": "no",
+   "quote": "Kongen kan ikke godkjenne forsøk med avvik fra",
+   "reason": "duty_on_someone_else",
+   "note": null
+  },
+  {
+   "id": "D474",
+   "answer": "no",
+   "quote": null,
+   "reason": "no_kommune",
+   "note": null
+  },
+  {
+   "id": "D475",
+   "answer": "yes",
+   "quote": "Kommunen skal samordne tjenestetilbudet etter andre ledd.",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D476",
+   "answer": "yes",
+   "quote": "Kommunen skal om mogeleg varsle eigaren på førehand.",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D477",
+   "answer": "no",
+   "quote": null,
+   "reason": "no_kommune",
+   "note": null
+  },
+  {
+   "id": "D478",
+   "answer": "yes",
+   "quote": "Planen skal vedtas av kommunestyret og fylkestinget selv.",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D479",
+   "answer": "no",
+   "quote": "Vedkjem ho kommunal bate skal herads- eller bystyret høyrast.",
+   "reason": "duty_on_someone_else",
+   "note": null
+  },
+  {
+   "id": "D480",
+   "answer": "yes",
+   "quote": "skal det blant annet legges vekt på overtredelsens art",
+   "reason": null,
+   "note": "The kommune makes the assessment, so the duty on how to weigh it is the kommune's."
+  },
+  {
+   "id": "D481",
+   "answer": "yes",
+   "quote": "Kommunen plikter å kartlegge hvilke uønskede hendelser som kan inntreffe i kommunen",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D482",
+   "answer": "yes",
+   "quote": "Kommunen og fylkeskommunen skal sørgje for at det blir fastsett",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D483",
+   "answer": "yes",
+   "quote": "Kommunen og fylkeskommunen skal sørgje for ulykkesforsikring",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D484",
+   "answer": "no",
+   "quote": "medlemmer av kommunestyret eller fylkestinget",
+   "reason": "names_nobody",
+   "note": null
+  },
+  {
+   "id": "D485",
+   "answer": "yes",
+   "quote": "Fylkeskommunen skal rettleie lærebedriftene",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D486",
+   "answer": "no",
+   "quote": "Planlegging etter loven skal bidra til å samordne statlige, regionale og kommunale oppgaver",
+   "reason": "names_nobody",
+   "note": null
+  },
+  {
+   "id": "D487",
+   "answer": "yes",
+   "quote": "Ved fylkestingsvalg skal fylkesvalgstyret telle opp alle stemmesedlene",
+   "reason": null,
+   "note": "The county electoral board is read as a body of the fylkeskommune."
+  },
+  {
+   "id": "D488",
+   "answer": "yes",
+   "quote": "Kommunedirektøren skal sørge for internkontroll.",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D489",
+   "answer": "no",
+   "quote": "den kommune der helseforetaket har sitt hovedkontor",
+   "reason": "only_named",
+   "note": null
+  },
+  {
+   "id": "D490",
+   "answer": "no",
+   "quote": null,
+   "reason": "no_kommune",
+   "note": null
+  },
+  {
+   "id": "D491",
+   "answer": "yes",
+   "quote": "skal kommunen utarbeide en beredskapsplan",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D492",
+   "answer": "no",
+   "quote": "Statsforvalteren er klageinstans for vedtak fattet av kommunen eller fylkeskommunen",
+   "reason": "duty_on_someone_else",
+   "note": null
+  },
+  {
+   "id": "D493",
+   "answer": "yes",
+   "quote": "Barnevernstjenesten skal tilby og iverksette hjelpetiltak",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D494",
+   "answer": "no",
+   "quote": "Statsforvalteren er klageinstans for enkeltvedtak truffet av kommunen",
+   "reason": "duty_on_someone_else",
+   "note": null
+  },
+  {
+   "id": "D495",
+   "answer": "no",
+   "quote": "Vedtaket skal meddeles grunneiere, rettighetshavere og kommuner i verneområdet",
+   "reason": "only_named",
+   "note": null
+  },
+  {
+   "id": "D496",
+   "answer": "no",
+   "quote": "For hele planområdet skal det angis arealformål.",
+   "reason": "names_nobody",
+   "note": null
+  },
+  {
+   "id": "D497",
+   "answer": "cannot_judge",
+   "quote": null,
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D498",
+   "answer": "no",
+   "quote": "Fjerning av grensemerke kan berre skje etter avtale med kommunen.",
+   "reason": "power_only",
+   "note": null
+  },
+  {
+   "id": "D499",
+   "answer": "yes",
+   "quote": "Kommunen og fylkeskommunen skal sørgje for at dei som er tilsett i lærarstilling",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "D500",
+   "answer": "no",
+   "quote": "Kommunestyret og fylkestinget kan selv vedta å opprette",
+   "reason": "power_only",
+   "note": null
+  },
+  {
+   "id": "R001",
+   "answer": "yes",
+   "quote": "vilkårene i helseregisterloven § 6.",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "R002",
+   "answer": "unsure",
+   "quote": "behandlingsrettede helseregistre (jf. helseregisterloven § 6).",
+   "reason": null,
+   "note": "Teksten nevner helseregisterloven § 6, men forskriften er fra 2009 og loven på arket fra 2014, så henvisningen kan gjelde en tidligere lov med samme navn."
+  },
+  {
+   "id": "R003",
+   "answer": "no",
+   "quote": "jf. svalbardskattelova § 3-1 og § 3-2",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R004",
+   "answer": "no",
+   "quote": "jf. svalbardskattelova § 3-2, er fastsett",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R005",
+   "answer": "no",
+   "quote": "jf. straffeprosessloven §§ 69 og 70",
+   "reason": "not_there",
+   "note": null
+  },
+  {
+   "id": "R006",
+   "answer": "no",
+   "quote": "lovene som det er vist til i §§ 9 til 12",
+   "reason": "own_section",
+   "note": null
+  },
+  {
+   "id": "R007",
+   "answer": "no",
+   "quote": "pasientjournalloven § 6 andre ledd",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R008",
+   "answer": "no",
+   "quote": "Opplæringslova § 2-2 tredje ledd",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R009",
+   "answer": "no",
+   "quote": "straffeprosessloven § 60 til § 61",
+   "reason": "not_there",
+   "note": null
+  },
+  {
+   "id": "R010",
+   "answer": "no",
+   "quote": "§ 12-1 skal lyde: § 12-1. Tillatelse(1) Sammenslåing og deling av finansforetak",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R011",
+   "answer": "no",
+   "quote": "lov om straffegjennomføring § 58 annet ledd",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R012",
+   "answer": "no",
+   "quote": "tjenestemannsloven § 13 nr. 6",
+   "reason": "not_there",
+   "note": null
+  },
+  {
+   "id": "R013",
+   "answer": "yes",
+   "quote": "lov/2014-06-20-43/§6; lov/2014-06-20-43/§8; lov/2014-06-20-43/§9;",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "R014",
+   "answer": "no",
+   "quote": "suppleringsskatteloven § 3-2 første ledd",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R015",
+   "answer": "yes",
+   "quote": "vilkårene i helseregisterloven § 6 og reglene",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "R016",
+   "answer": "yes",
+   "quote": "lov 15. juni 2001 nr. 93 om helseforetak m.m. § 5 tredje ledd",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "R017",
+   "answer": "no",
+   "quote": "i dette vedtaket § 3-2 annet ledd",
+   "reason": "own_section",
+   "note": null
+  },
+  {
+   "id": "R018",
+   "answer": "no",
+   "quote": "velje privat skole etter opplæringslova § 2-2",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R019",
+   "answer": "no",
+   "quote": "§ 3-30, 2., 3. og 6. ledd",
+   "reason": "not_there",
+   "note": null
+  },
+  {
+   "id": "R020",
+   "answer": "yes",
+   "quote": "jf. helseregisterloven § 6 og § 17",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "R021",
+   "answer": "no",
+   "quote": "helseregisterloven § 19 til § 19h",
+   "reason": "not_there",
+   "note": null
+  },
+  {
+   "id": "R022",
+   "answer": "no",
+   "quote": "straffeprosessloven §§ 69 og 70",
+   "reason": "not_there",
+   "note": null
+  },
+  {
+   "id": "R023",
+   "answer": "no",
+   "quote": "om pensjonstrygd for fiskere § 6 nr. 1",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R024",
+   "answer": "cannot_judge",
+   "quote": null,
+   "reason": null,
+   "note": "Arket har ingen tekst for stedet."
+  },
+  {
+   "id": "R025",
+   "answer": "no",
+   "quote": "jf. svalbardskattelova § 3-1 og § 3-2",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R026",
+   "answer": "yes",
+   "quote": "vilkårene i helseregisterloven § 6 og reglene",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "R027",
+   "answer": "no",
+   "quote": "lov 22. mai 1902 nr. 10 Almindelig borgerlig Straffelov §§ 162",
+   "reason": "not_there",
+   "note": null
+  },
+  {
+   "id": "R028",
+   "answer": "no",
+   "quote": "svalbardskatt etter Svalbardskatteloven § 3-2",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R029",
+   "answer": "yes",
+   "quote": "den ankeinstans som går frem av §§ 6-8.",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "R030",
+   "answer": "no",
+   "quote": "jf. svalbardskattelova § 3-2, er fastsett",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R031",
+   "answer": "no",
+   "quote": "anerkjennelse som flyktning etter lovens § 31",
+   "reason": "not_there",
+   "note": null
+  },
+  {
+   "id": "R032",
+   "answer": "yes",
+   "quote": "vilkårene i helseregisterloven § 6 og reglene",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "R033",
+   "answer": "no",
+   "quote": "foretak som er omfattet av helseforetaksloven",
+   "reason": "whole_law",
+   "note": null
+  },
+  {
+   "id": "R034",
+   "answer": "no",
+   "quote": "i dette vedtaket § 3-2 annet ledd",
+   "reason": "own_section",
+   "note": null
+  },
+  {
+   "id": "R035",
+   "answer": "no",
+   "quote": "Styret for det Industrielle Retsvern § 11 annet ledd",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R036",
+   "answer": "no",
+   "quote": "Lov av 15. juni 2001 nr. 93 om helseforetak",
+   "reason": "whole_law",
+   "note": null
+  },
+  {
+   "id": "R037",
+   "answer": "no",
+   "quote": "tilleggsverksemd, jf. § 2-2 og § 7-1.",
+   "reason": "own_section",
+   "note": null
+  },
+  {
+   "id": "R038",
+   "answer": "no",
+   "quote": "i dette vedtaket § 3-2 annet ledd",
+   "reason": "own_section",
+   "note": null
+  },
+  {
+   "id": "R039",
+   "answer": "yes",
+   "quote": "vilkårene i helseregisterloven § 6 og reglene",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "R040",
+   "answer": "yes",
+   "quote": "lov/1999-07-02-61/§5-5; lov/2001-06-15-93/§5; lov/2001-06-15-93/§53",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "R041",
+   "answer": "yes",
+   "quote": "vilkårene i helseregisterloven § 6 og reglene",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "R042",
+   "answer": "cannot_judge",
+   "quote": null,
+   "reason": null,
+   "note": "Arket har ingen tekst for stedet."
+  },
+  {
+   "id": "R043",
+   "answer": "no",
+   "quote": "straffeprosessloven § 59 a første ledd nr. 6",
+   "reason": "not_there",
+   "note": null
+  },
+  {
+   "id": "R044",
+   "answer": "no",
+   "quote": "utsendte arbeidstakere, jf. § 6-13",
+   "reason": "not_there",
+   "note": null
+  },
+  {
+   "id": "R045",
+   "answer": "no",
+   "quote": "tillatelse etter forurensningsloven § 11",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R046",
+   "answer": "yes",
+   "quote": "lov/1999-07-02-62/§4-1; lov/1999-07-02-62/§4-2; lov/1999-07-02-62/§4-3;",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "R047",
+   "answer": "yes",
+   "quote": "§ 2-2 om krav til verksemda til skolen",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "R048",
+   "answer": "no",
+   "quote": "svalbardskatt etter Svalbardskatteloven § 3-2",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R049",
+   "answer": "yes",
+   "quote": "lov/2014-06-20-43/§4; lov/2014-06-20-43/§6; lov/2014-06-20-43/§8;",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "R050",
+   "answer": "yes",
+   "quote": "jf. helseforetaksloven § 5 første ledd",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "R051",
+   "answer": "no",
+   "quote": "jf. straffeprosessloven § 312.",
+   "reason": "not_there",
+   "note": null
+  },
+  {
+   "id": "R052",
+   "answer": "no",
+   "quote": "jf. svalbardskattelova § 3-2, er fastsett",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R053",
+   "answer": "no",
+   "quote": "spesialisthelsetjenesten m.m. § 2-1",
+   "reason": "not_there",
+   "note": null
+  },
+  {
+   "id": "R054",
+   "answer": "no",
+   "quote": "arkivlova § 6 bokstav b, § 13 første ledd og § 20",
+   "reason": "not_there",
+   "note": null
+  },
+  {
+   "id": "R055",
+   "answer": "no",
+   "quote": "inntekt som nevnt i § 3-2 fjerde ledd bokstav b",
+   "reason": "own_section",
+   "note": null
+  },
+  {
+   "id": "R056",
+   "answer": "no",
+   "quote": "reglene i konkursloven §§ 1 a til 59.",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R057",
+   "answer": "yes",
+   "quote": "lov/2014-06-20-43/§4; lov/2014-06-20-43/§6; lov/2014-06-20-43/§8;",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "R058",
+   "answer": "no",
+   "quote": "krav etter lønnsgarantiloven §§ 6 og 8",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R059",
+   "answer": "no",
+   "quote": "svalbardskatt etter Svalbardskatteloven § 3-2",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R060",
+   "answer": "yes",
+   "quote": "forskrift/1992-11-27-864; lov/1992-05-15-47/§11; forskrift/2021-03-15-798;",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "R061",
+   "answer": "no",
+   "quote": "medføre fengsel i mer enn 6 år",
+   "reason": "not_there",
+   "note": null
+  },
+  {
+   "id": "R062",
+   "answer": "yes",
+   "quote": "etter privatskolelova § 2-2 andre ledd",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "R063",
+   "answer": "yes",
+   "quote": "vilkårene i helseregisterloven § 6 og reglene",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "R064",
+   "answer": "yes",
+   "quote": "vilkårene i helseregisterloven § 6 og reglene",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "R065",
+   "answer": "no",
+   "quote": "tjenestemannsloven § 13 nr. 6",
+   "reason": "not_there",
+   "note": null
+  },
+  {
+   "id": "R066",
+   "answer": "no",
+   "quote": "lov 22. mai 1902 nr. 10 Almindelig borgerlig Straffelov) § 276a",
+   "reason": "not_there",
+   "note": null
+  },
+  {
+   "id": "R067",
+   "answer": "no",
+   "quote": "§ 11 andre ledd nr. 6 og 7",
+   "reason": "not_there",
+   "note": null
+  },
+  {
+   "id": "R068",
+   "answer": "no",
+   "quote": "i saker om studenter mv., jf. § 6-19",
+   "reason": "not_there",
+   "note": null
+  },
+  {
+   "id": "R069",
+   "answer": "no",
+   "quote": "statens tjenestemenn m.m. § 13 nr. 6",
+   "reason": "not_there",
+   "note": null
+  },
+  {
+   "id": "R070",
+   "answer": "no",
+   "quote": "i dette vedtaket § 3-2 annet ledd",
+   "reason": "own_section",
+   "note": null
+  },
+  {
+   "id": "R071",
+   "answer": "no",
+   "quote": "§ 26 nr. 4, nr. 5, nr. 6",
+   "reason": "not_there",
+   "note": null
+  },
+  {
+   "id": "R072",
+   "answer": "no",
+   "quote": "jf. svalbardskattelova § 3-2, er fastsett",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R073",
+   "answer": "yes",
+   "quote": "jf. § 58 bokstav a.",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "R074",
+   "answer": "no",
+   "quote": "pensjonskapitalen i samsvar med § 3-2 annet ledd",
+   "reason": "own_section",
+   "note": null
+  },
+  {
+   "id": "R075",
+   "answer": "no",
+   "quote": "strider mot målet i § 5 første ledd",
+   "reason": "own_section",
+   "note": null
+  },
+  {
+   "id": "R076",
+   "answer": "no",
+   "quote": "telegraflinjer og lignende anlegg av 29. april 1899 § 6",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R077",
+   "answer": "yes",
+   "quote": "§ 10 første og tredje ledd, § 11, § 19 første",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "R078",
+   "answer": "no",
+   "quote": "anerkjennelse som flyktning etter lovens § 31",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R079",
+   "answer": "no",
+   "quote": "(inndelingslova) §§ 4 og 5.",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R080",
+   "answer": "no",
+   "quote": "kreves det tillatelse, jf. § 11 og vedlegg V.",
+   "reason": "own_section",
+   "note": "§ 11 her er forskriftens egen (eller naturmangfoldlovens); lakse- og innlandsfiskloven nevnes bare med §§ 8, 9 og 10."
+  },
+  {
+   "id": "R081",
+   "answer": "no",
+   "quote": "nr. 81 om elektronisk signatur § 5",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R082",
+   "answer": "no",
+   "quote": "familieinnvandring etter lovens kapittel 6",
+   "reason": "not_there",
+   "note": null
+  },
+  {
+   "id": "R083",
+   "answer": "no",
+   "quote": "arkivlova § 6 bokstav b",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R084",
+   "answer": "no",
+   "quote": "§ 12-1 første ledd skal lyde: (1) Forordning (EU) nr. 537/2014",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R085",
+   "answer": "no",
+   "quote": "faste innretninger etter lovens § 6",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R086",
+   "answer": "no",
+   "quote": null,
+   "reason": "not_there",
+   "note": null
+  },
+  {
+   "id": "R087",
+   "answer": "no",
+   "quote": "medhold av §§ 4 til 7 d, 20 til 21 a",
+   "reason": "own_section",
+   "note": null
+  },
+  {
+   "id": "R088",
+   "answer": "no",
+   "quote": "i dette vedtaket § 3-2 annet ledd",
+   "reason": "own_section",
+   "note": null
+  },
+  {
+   "id": "R089",
+   "answer": "no",
+   "quote": "lønnstrekk etter svalbardskattelova § 3-2",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R090",
+   "answer": "no",
+   "quote": "aktuelle perioder, jf. § 3-1 til § 3-3",
+   "reason": "own_section",
+   "note": null
+  },
+  {
+   "id": "R091",
+   "answer": "no",
+   "quote": "jf. lovens § 31 og kapittel 14",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R092",
+   "answer": "cannot_judge",
+   "quote": null,
+   "reason": null,
+   "note": "Arket har ingen tekst for stedet."
+  },
+  {
+   "id": "R093",
+   "answer": "no",
+   "quote": "lov om skadeserstatning § 3-2",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R094",
+   "answer": "no",
+   "quote": "lov 15. juni 2001 nr. 59 om stiftelser",
+   "reason": "not_there",
+   "note": null
+  },
+  {
+   "id": "R095",
+   "answer": "yes",
+   "quote": "vilkårene i helseregisterloven § 6 og reglene",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "R096",
+   "answer": "no",
+   "quote": "suppleringsskatteloven § 3-2 første ledd",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R097",
+   "answer": "no",
+   "quote": "§ 222 a sjette ledd fjerde og femte punktum",
+   "reason": "not_there",
+   "note": null
+  },
+  {
+   "id": "R098",
+   "answer": "no",
+   "quote": "ved utløpet av 31. desember 2020",
+   "reason": "not_there",
+   "note": null
+  },
+  {
+   "id": "R099",
+   "answer": "no",
+   "quote": "§ 2. Begjæring om åpning av rekonstruksjonsforhandling.",
+   "reason": "own_section",
+   "note": "§ 2 i teksten er endringslovens egen paragraf, og ELA-lova nevnes ikke."
+  },
+  {
+   "id": "R100",
+   "answer": "no",
+   "quote": "straffeprosessloven § 69 og § 70",
+   "reason": "not_there",
+   "note": null
+  },
+  {
+   "id": "R101",
+   "answer": "yes",
+   "quote": "lov/1999-07-02-62/§4-1; lov/1999-07-02-62/§4-2; lov/1999-07-02-62/§4-3;",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "R102",
+   "answer": "no",
+   "quote": "oppfylt varslingsplikt jf. § 6",
+   "reason": "own_section",
+   "note": null
+  },
+  {
+   "id": "R103",
+   "answer": "no",
+   "quote": "jf. svalbardskattelova § 3-2, er fastsett",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R104",
+   "answer": "no",
+   "quote": "ubetinget frihetsstraff i mer enn 6 måneder",
+   "reason": "not_there",
+   "note": null
+  },
+  {
+   "id": "R105",
+   "answer": "no",
+   "quote": "reglene i §§ 1 a til 59 i loven her",
+   "reason": "own_section",
+   "note": null
+  },
+  {
+   "id": "R106",
+   "answer": "no",
+   "quote": "om familievernkontorer §§ 6, 7, 9 og 10",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R107",
+   "answer": "no",
+   "quote": "om jord (jordlova) § 11 første ledd",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R108",
+   "answer": "no",
+   "quote": "jf. lovens § 31 og § 37",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R109",
+   "answer": "no",
+   "quote": "reglene i forskriften del 6",
+   "reason": "not_there",
+   "note": null
+  },
+  {
+   "id": "R110",
+   "answer": "no",
+   "quote": "beregnet etter integreringsloven kapittel 5",
+   "reason": "not_there",
+   "note": null
+  },
+  {
+   "id": "R111",
+   "answer": "no",
+   "quote": "nevnt i svalbardskatteloven § 3-2",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R112",
+   "answer": "no",
+   "quote": "utsettelse ved fullbyrding av straff § 6",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R113",
+   "answer": "no",
+   "quote": "etter opplæringslova § 2-2 første og andre ledd",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R114",
+   "answer": "yes",
+   "quote": "lov/2003-07-04-84/§8-1; lov/2003-07-04-84/§2-1; lov/2003-07-04-84/§2-2",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "R115",
+   "answer": "yes",
+   "quote": "vilkårene i helseregisterloven § 6 og reglene",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "R116",
+   "answer": "yes",
+   "quote": "forskrift/1992-11-27-864; lov/1992-05-15-47/§11; forskrift/2021-03-15-798;",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "R117",
+   "answer": "no",
+   "quote": "gjelder for inntil 6 måneder",
+   "reason": "not_there",
+   "note": null
+  },
+  {
+   "id": "R118",
+   "answer": "no",
+   "quote": "familieinnvandring etter lovens kapittel 6",
+   "reason": "not_there",
+   "note": null
+  },
+  {
+   "id": "R119",
+   "answer": "no",
+   "quote": "straffeprosessloven § 69 og § 70",
+   "reason": "not_there",
+   "note": null
+  },
+  {
+   "id": "R120",
+   "answer": "yes",
+   "quote": "Hjemmel: lov/2001-06-15-93/§5; lov/2005-06-17-90/§2-5",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "R121",
+   "answer": "no",
+   "quote": "lov som omfattes av §§ 9 til 12",
+   "reason": "own_section",
+   "note": null
+  },
+  {
+   "id": "R122",
+   "answer": "no",
+   "quote": "jf. svalbardskattelova § 3-1 og § 3-2",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R123",
+   "answer": "no",
+   "quote": "etter bestemmelsene i §§ 4 til 6",
+   "reason": "own_section",
+   "note": null
+  },
+  {
+   "id": "R124",
+   "answer": "no",
+   "quote": "statens tjenestemenn m.m. § 13 nr. 6",
+   "reason": "not_there",
+   "note": null
+  },
+  {
+   "id": "R125",
+   "answer": "no",
+   "quote": "anerkjennelse som flyktning etter lovens § 31",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R126",
+   "answer": "no",
+   "quote": "jf. svalbardskattelova §§ 3-1 og 3-2",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R127",
+   "answer": "yes",
+   "quote": "jf. helseregisterloven § 6 og § 17",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "R128",
+   "answer": "no",
+   "quote": "utsettelse etter forskriften § 6 annet og tredje ledd",
+   "reason": "own_section",
+   "note": null
+  },
+  {
+   "id": "R129",
+   "answer": "no",
+   "quote": "den personlige Frihed § 222 til § 224",
+   "reason": "not_there",
+   "note": null
+  },
+  {
+   "id": "R130",
+   "answer": "yes",
+   "quote": "og helseforetaksloven § 5.",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "R131",
+   "answer": "no",
+   "quote": "ekteskapsloven § 77, jf § 58",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R132",
+   "answer": "no",
+   "quote": "i barnevernsloven § 4-2 første og annet ledd",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R133",
+   "answer": "no",
+   "quote": "§ 30 første og fjerde ledd, § 33 første og annet ledd",
+   "reason": "not_there",
+   "note": null
+  },
+  {
+   "id": "R134",
+   "answer": "no",
+   "quote": "§ 33 nr. 1 og 2, jf. nr. 6",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R135",
+   "answer": "no",
+   "quote": "(straffeprosessloven)§ 118: Myndighet til å gi fritak",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R136",
+   "answer": "no",
+   "quote": "internkontrollforskriften § 4 og § 5",
+   "reason": "other_law",
+   "note": "§ 5 tilhører andre forskrifter; helseforetaksloven nevnes ikke."
+  },
+  {
+   "id": "R137",
+   "answer": "no",
+   "quote": "Helseregisterloven § 6 tredje ledd stiller krav om",
+   "reason": "not_there",
+   "note": "Loven nevnes, men verken § 31 eller § 32."
+  },
+  {
+   "id": "R138",
+   "answer": "no",
+   "quote": "§ 3-2 første ledd nr. 6 bokstav c",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R139",
+   "answer": "yes",
+   "quote": "vilkårene i helseregisterloven § 6 og reglene",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "R140",
+   "answer": "yes",
+   "quote": "jf. helseregisterloven § 6 og § 17",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "R141",
+   "answer": "yes",
+   "quote": "helseforetaksloven (lov 15. juni 2001 nr. 93 om helseforetak m.m.) § 5 tredje ledd",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "R142",
+   "answer": "no",
+   "quote": "i dette vedtaket § 3-2 annet ledd",
+   "reason": "own_section",
+   "note": null
+  },
+  {
+   "id": "R143",
+   "answer": "yes",
+   "quote": "lov/2014-06-20-43/§6; lov/2014-06-20-43/§8; lov/2014-06-20-43/§9;",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "R144",
+   "answer": "no",
+   "quote": "foretak som er omfattet av helseforetaksloven",
+   "reason": "whole_law",
+   "note": null
+  },
+  {
+   "id": "R145",
+   "answer": "no",
+   "quote": "under suppleringsskatteloven § 3-2 annet ledd",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R146",
+   "answer": "yes",
+   "quote": "medhold av § 11, § 33, § 37 annet",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "R147",
+   "answer": "yes",
+   "quote": "lov/2003-07-04-84/§8-1; lov/2003-07-04-84/§2-1; lov/2003-07-04-84/§2-2",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "R148",
+   "answer": "no",
+   "quote": "jf. svalbardskattelova § 3-2, er fastsett",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R149",
+   "answer": "no",
+   "quote": "jf. politiregisterloven § 6 fjerde ledd",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R150",
+   "answer": "cannot_judge",
+   "quote": null,
+   "reason": null,
+   "note": "Arket har ingen tekst for stedet."
+  },
+  {
+   "id": "R151",
+   "answer": "no",
+   "quote": "kapittel 15, 18, 22, 24 til 28 og 31",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R152",
+   "answer": "yes",
+   "quote": "vilkårene i helseregisterloven § 6 og reglene",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "R153",
+   "answer": "yes",
+   "quote": "jf. helseregisterloven § 6 og § 17",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "R154",
+   "answer": "no",
+   "quote": "meldinger som er tinglyst eller registrert etter § 6 annet ledd",
+   "reason": "own_section",
+   "note": "§ 6 viser til rekonstruksjonslovens egen paragraf."
+  },
+  {
+   "id": "R155",
+   "answer": "no",
+   "quote": "familiemedlemmer etter lovens kapittel 6",
+   "reason": "not_there",
+   "note": null
+  },
+  {
+   "id": "R156",
+   "answer": "yes",
+   "quote": "vilkårene i helseregisterloven § 6 og reglene",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "R157",
+   "answer": "no",
+   "quote": "om sjøfarten §§ 11 flg.",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R158",
+   "answer": "no",
+   "quote": "Tvist om rapporteringsplikt etter § 31",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R159",
+   "answer": "no",
+   "quote": "jf. svalbardskattelova § 3-1 og § 3-2",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R160",
+   "answer": "no",
+   "quote": "nr. 16 om behandling av opplysninger i politiet og påtalemyndigheten skal § 40 nr. 6 lyde",
+   "reason": "not_there",
+   "note": "Section 6 of the criminal procedure act does not appear in the excerpts."
+  },
+  {
+   "id": "R161",
+   "answer": "no",
+   "quote": "er avsagt i henhold til § 58, eller før",
+   "reason": "own_section",
+   "note": null
+  },
+  {
+   "id": "R162",
+   "answer": "no",
+   "quote": "nr. 68 om skatt til Svalbard § 3-2 fjerde ledd b.",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R163",
+   "answer": "no",
+   "quote": "På tilsvarende måte skal tvisteloven § 4-2 gjelde",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R164",
+   "answer": "no",
+   "quote": null,
+   "reason": "not_there",
+   "note": null
+  },
+  {
+   "id": "R165",
+   "answer": "yes",
+   "quote": "de alminnelige vilkårene i helseregisterloven § 6",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "R166",
+   "answer": "no",
+   "quote": "dette vedtaket § 3-2 annet ledd annet strekpunkt",
+   "reason": "own_section",
+   "note": null
+  },
+  {
+   "id": "R167",
+   "answer": "yes",
+   "quote": "de alminnelige vilkårene i helseregisterloven § 6",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "R168",
+   "answer": "no",
+   "quote": "§§ 1 første og andre leden, 2, 3 og 6 gjeld tilsvarande",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R169",
+   "answer": "no",
+   "quote": null,
+   "reason": "not_there",
+   "note": null
+  },
+  {
+   "id": "R170",
+   "answer": "yes",
+   "quote": "de alminnelige vilkårene i helseregisterloven § 6",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "R171",
+   "answer": "no",
+   "quote": "jf. svalbardskattelova § 3-1 og § 3-2",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R172",
+   "answer": "no",
+   "quote": "Lovbestemt panterett etter lovens § 31, jf. panteloven § 6-1",
+   "reason": "own_section",
+   "note": null
+  },
+  {
+   "id": "R173",
+   "answer": "no",
+   "quote": "lov 15. juni 2001 nr. 93 om helseforetak m.m. (helseforetaksloven)",
+   "reason": "whole_law",
+   "note": null
+  },
+  {
+   "id": "R174",
+   "answer": "yes",
+   "quote": "de alminnelige vilkårene i helseregisterloven § 6",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "R175",
+   "answer": "yes",
+   "quote": "bestemmelser om taushetsplikt, jf. helseregisterloven § 6 og § 17",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "R176",
+   "answer": "no",
+   "quote": "§ 58. Enklere regler for små foretak.",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R177",
+   "answer": "yes",
+   "quote": "bestemmelser om taushetsplikten, jf. helseregisterloven § 6 og § 17",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "R178",
+   "answer": "no",
+   "quote": "jf. svalbardskattelova § 3-1 og § 3-2",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R179",
+   "answer": "yes",
+   "quote": "lov/1999-07-02-61/§5-5; lov/2001-06-15-93/§5; lov/2001-06-15-93/§53",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "R180",
+   "answer": "no",
+   "quote": "nr. 15 om Enhetsregisteret § 5 og § 6 annet ledd",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R181",
+   "answer": "no",
+   "quote": "ikke faller inn under virkeområdet til helseregisterloven",
+   "reason": "whole_law",
+   "note": "The health register act is only named; the § 6 references belong to other acts."
+  },
+  {
+   "id": "R182",
+   "answer": "no",
+   "quote": "lov om statlig tilsyn med helse- og omsorgstjenesten § 5",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R183",
+   "answer": "yes",
+   "quote": "de alminnelige vilkårene i helseregisterloven § 6",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "R184",
+   "answer": "no",
+   "quote": null,
+   "reason": "not_there",
+   "note": null
+  },
+  {
+   "id": "R185",
+   "answer": "no",
+   "quote": null,
+   "reason": "not_there",
+   "note": null
+  },
+  {
+   "id": "R186",
+   "answer": "no",
+   "quote": null,
+   "reason": "not_there",
+   "note": null
+  },
+  {
+   "id": "R187",
+   "answer": "no",
+   "quote": "jf. kapittel 5 og 6, herunder at opplysninger",
+   "reason": "not_there",
+   "note": null
+  },
+  {
+   "id": "R188",
+   "answer": "no",
+   "quote": "Forskriftsmyndighet etter loven § 5, kapittel 3",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R189",
+   "answer": "no",
+   "quote": "som er nevnt i § 6 i loven",
+   "reason": "other_law",
+   "note": "'Loven' here is not the 1981 criminal procedure act."
+  },
+  {
+   "id": "R190",
+   "answer": "yes",
+   "quote": "§ 10 første ledd og tredje ledd, § 11, § 14 første ledd",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "R191",
+   "answer": "yes",
+   "quote": "(psykisk helsevernloven) § 1-3, § 1-4, § 3-5, § 3-13 første ledd, § 4-1, § 4-2",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "R192",
+   "answer": "no",
+   "quote": "Forskriftsmyndighet etter loven § 5, kapittel 3",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R193",
+   "answer": "yes",
+   "quote": "Innskuddskapitalen etter privatskolelova § 2-2 andre ledd",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "R194",
+   "answer": "no",
+   "quote": "lov om universiteter og høyskoler § 4-2",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R195",
+   "answer": "no",
+   "quote": "straffelovens § 52, nr. 7, annet ledd [se nå § 53 nr. 6]",
+   "reason": "not_there",
+   "note": null
+  },
+  {
+   "id": "R196",
+   "answer": "cannot_judge",
+   "quote": null,
+   "reason": null,
+   "note": "The sheet has no text for the place."
+  },
+  {
+   "id": "R197",
+   "answer": "no",
+   "quote": "svalbardskatt etter Svalbardskatteloven § 3-2",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R198",
+   "answer": "no",
+   "quote": "§ 52 numrene 1, 2, 4, 5, 6, 7, 9, 10 og 11",
+   "reason": "not_there",
+   "note": null
+  },
+  {
+   "id": "R199",
+   "answer": "no",
+   "quote": "lov 15. juni 2001 nr. 93 om helseføretak m.m. § 2",
+   "reason": "not_there",
+   "note": null
+  },
+  {
+   "id": "R200",
+   "answer": "yes",
+   "quote": "Helseregisterloven § 6 tredje ledd stiller krav om",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "R201",
+   "answer": "no",
+   "quote": "om kredittvurderingsbyråer skal § 6 første ledd lyde",
+   "reason": "other_law",
+   "note": "§ 6 tilhører andre lover; helseregisterloven nevnes ikke."
+  },
+  {
+   "id": "R202",
+   "answer": "no",
+   "quote": "etter kulturminneloven § 1 nr. 5 og § 12 nr. 3",
+   "reason": "not_there",
+   "note": null
+  },
+  {
+   "id": "R203",
+   "answer": "no",
+   "quote": null,
+   "reason": "not_there",
+   "note": null
+  },
+  {
+   "id": "R204",
+   "answer": "no",
+   "quote": "Lovens § 6. Lovens stedlige virkeområde",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R205",
+   "answer": "no",
+   "quote": "lov 19. juni 1997 nr. 82 om pass oppheves § 6 a.",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R206",
+   "answer": "no",
+   "quote": null,
+   "reason": "not_there",
+   "note": null
+  },
+  {
+   "id": "R207",
+   "answer": "yes",
+   "quote": "bestemmelser om taushetsplikt, jf. helseregisterloven § 6 og § 17",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "R208",
+   "answer": "no",
+   "quote": "(Forurensningsloven) § 5 første ledd.",
+   "reason": "other_law",
+   "note": "§ 5 tilhører forurensningsloven."
+  },
+  {
+   "id": "R209",
+   "answer": "no",
+   "quote": "lov som er nevnt i §§ 9, 10, 11 eller 12",
+   "reason": "own_section",
+   "note": null
+  },
+  {
+   "id": "R210",
+   "answer": "no",
+   "quote": null,
+   "reason": "not_there",
+   "note": null
+  },
+  {
+   "id": "R211",
+   "answer": "no",
+   "quote": null,
+   "reason": "not_there",
+   "note": null
+  },
+  {
+   "id": "R212",
+   "answer": "no",
+   "quote": null,
+   "reason": "not_there",
+   "note": null
+  },
+  {
+   "id": "R213",
+   "answer": "no",
+   "quote": "lønnstrekk etter svalbardskattelova § 3-2",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R214",
+   "answer": "no",
+   "quote": "jf. helsetilsynsloven § 6 og lov om Statens undersøkelseskommisjon",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R215",
+   "answer": "yes",
+   "quote": "gjeld § 2-2 fjerde ledd andre punktum",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "R216",
+   "answer": "no",
+   "quote": null,
+   "reason": "not_there",
+   "note": null
+  },
+  {
+   "id": "R217",
+   "answer": "no",
+   "quote": "for aktuelle perioder jf. § 3-1 til § 3-3",
+   "reason": "own_section",
+   "note": "The range is in the regulation itself, not the tax act."
+  },
+  {
+   "id": "R218",
+   "answer": "no",
+   "quote": "Lov 15. juni 2001 nr. 93 om helseforetak",
+   "reason": "whole_law",
+   "note": null
+  },
+  {
+   "id": "R219",
+   "answer": "no",
+   "quote": "jf. svalbardskattelova § 3-2, er fastsett til",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R220",
+   "answer": "yes",
+   "quote": "§ 11-4 første, annet eller fjerde ledd, § 12-1 eller § 12-2",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "R221",
+   "answer": "no",
+   "quote": null,
+   "reason": "not_there",
+   "note": null
+  },
+  {
+   "id": "R222",
+   "answer": "no",
+   "quote": null,
+   "reason": "not_there",
+   "note": null
+  },
+  {
+   "id": "R223",
+   "answer": "no",
+   "quote": "overtredelse av § 5, § 6, § 7, § 17a",
+   "reason": "own_section",
+   "note": null
+  },
+  {
+   "id": "R224",
+   "answer": "no",
+   "quote": "når utelukkelse etter § 31 kan bli utfallet",
+   "reason": "other_law",
+   "note": "§ 31 here is in the immigration act."
+  },
+  {
+   "id": "R225",
+   "answer": "no",
+   "quote": "jf. svalbardskattelova § 3-1 og § 3-2",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R226",
+   "answer": "no",
+   "quote": "art. 10, jf. § 6 i loven",
+   "reason": "own_section",
+   "note": null
+  },
+  {
+   "id": "R227",
+   "answer": "no",
+   "quote": "ikkje oppfyller vilkåra i § 6 andre ledd",
+   "reason": "own_section",
+   "note": null
+  },
+  {
+   "id": "R228",
+   "answer": "yes",
+   "quote": "de alminnelige vilkårene i helseregisterloven § 6",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "R229",
+   "answer": "no",
+   "quote": "Lov om laksefisk og innlandsfisk m.v. av 15. mai 1992 nr. 47, § 7.",
+   "reason": "not_there",
+   "note": null
+  },
+  {
+   "id": "R230",
+   "answer": "yes",
+   "quote": "de alminnelige vilkårene i helseregisterloven § 6",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "R231",
+   "answer": "yes",
+   "quote": "som klageinstans etter helseforetaksloven § 5",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "R232",
+   "answer": "no",
+   "quote": null,
+   "reason": "not_there",
+   "note": null
+  },
+  {
+   "id": "R233",
+   "answer": "no",
+   "quote": "opplæringsplikt etter opplæringslova § 2-2 tredje ledd",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R234",
+   "answer": "no",
+   "quote": null,
+   "reason": "not_there",
+   "note": null
+  },
+  {
+   "id": "R235",
+   "answer": "no",
+   "quote": "lov 29. april 1988 nr. 21 om ferie § 5",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R236",
+   "answer": "yes",
+   "quote": "jf. helseforetaksloven § 5 første ledd og fagskoleloven § 1b.",
+   "reason": null,
+   "note": "The act is named with § 5, although this may be a drafting error."
+  },
+  {
+   "id": "R237",
+   "answer": "no",
+   "quote": null,
+   "reason": "not_there",
+   "note": null
+  },
+  {
+   "id": "R238",
+   "answer": "no",
+   "quote": "Reglene i lov om forsvunne personar § 6",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R239",
+   "answer": "no",
+   "quote": "dette vedtaket § 3-2 annet ledd annet strekpunkt",
+   "reason": "own_section",
+   "note": null
+  },
+  {
+   "id": "R240",
+   "answer": "no",
+   "quote": "skyldnerens bo behandles i samsvar med arveloven.",
+   "reason": "whole_law",
+   "note": null
+  },
+  {
+   "id": "R241",
+   "answer": "no",
+   "quote": null,
+   "reason": "not_there",
+   "note": null
+  },
+  {
+   "id": "R242",
+   "answer": "no",
+   "quote": "lovens § 28 eller § 38, jf. kapittel 6.",
+   "reason": "not_there",
+   "note": null
+  },
+  {
+   "id": "R243",
+   "answer": "yes",
+   "quote": "fastsatt i medhold av lakse- og innlandsfiskloven § 11 og § 33.",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "R244",
+   "answer": "no",
+   "quote": "Endringene i tvistemålsloven §§ 6, 26, 356",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R245",
+   "answer": "no",
+   "quote": "før gjeldsforhandlingen anses for avsluttet, jf § 58",
+   "reason": "own_section",
+   "note": null
+  },
+  {
+   "id": "R246",
+   "answer": "no",
+   "quote": "samt §§ 6, 7 og 9 i loven her",
+   "reason": "own_section",
+   "note": null
+  },
+  {
+   "id": "R247",
+   "answer": "no",
+   "quote": "§ 4-5 første ledd nr. 5.",
+   "reason": "not_there",
+   "note": null
+  },
+  {
+   "id": "R248",
+   "answer": "yes",
+   "quote": "bestemmelser om taushetsplikt, jf. helseregisterloven § 6 og § 17",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "R249",
+   "answer": "no",
+   "quote": "medføre fengsel i mer enn 6 år",
+   "reason": "not_there",
+   "note": null
+  },
+  {
+   "id": "R250",
+   "answer": "no",
+   "quote": "Forvaltningsloven §§ 28 til 36 gjelder tilsvarende.",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R251",
+   "answer": "no",
+   "quote": "lov om innskuddspensjon i arbeidsforhold § 3-2 annet ledd",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R252",
+   "answer": "no",
+   "quote": "§ 6 for så vidt gjelder arter som ikke er høstbare",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R253",
+   "answer": "unsure",
+   "quote": "å anse som behandlingsrettede helseregistre, jf. helseregisterloven § 6.",
+   "reason": null,
+   "note": "A 2005 regulation's commentary may mean an earlier health register act of the same name."
+  },
+  {
+   "id": "R254",
+   "answer": "no",
+   "quote": "I suppleringsskatteloven § 3-2 første ledd menes med",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R255",
+   "answer": "no",
+   "quote": null,
+   "reason": "not_there",
+   "note": null
+  },
+  {
+   "id": "R256",
+   "answer": "no",
+   "quote": null,
+   "reason": "not_there",
+   "note": null
+  },
+  {
+   "id": "R257",
+   "answer": "yes",
+   "quote": "behandles i samsvar med helseregisterloven § 6",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "R258",
+   "answer": "no",
+   "quote": null,
+   "reason": "not_there",
+   "note": null
+  },
+  {
+   "id": "R259",
+   "answer": "no",
+   "quote": "straffeprosessloven § 59a første ledd første punktum nr. 6",
+   "reason": "not_there",
+   "note": null
+  },
+  {
+   "id": "R260",
+   "answer": "no",
+   "quote": "regulert i forskrift etter helseregisterloven § 6 til § 8, herunder denne forskriften",
+   "reason": "other_law",
+   "note": "A 2007 regulation made under § 6 to § 8 refers to an earlier act than the 2014 one."
+  },
+  {
+   "id": "R261",
+   "answer": "no",
+   "quote": "jf. svalbardskattelova § 3-1 og § 3-2",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R262",
+   "answer": "no",
+   "quote": "jf. suppleringsskatteloven § 3-2 første ledd bokstav b",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R263",
+   "answer": "no",
+   "quote": "brakt inn for retten etter §§ 6 eller 7",
+   "reason": "own_section",
+   "note": null
+  },
+  {
+   "id": "R264",
+   "answer": "yes",
+   "quote": "når vilkårene i denne bestemmelsen og § 6 er oppfylt.",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "R265",
+   "answer": "no",
+   "quote": "dette vedtaket § 3-2 annet ledd annet strekpunkt",
+   "reason": "own_section",
+   "note": null
+  },
+  {
+   "id": "R266",
+   "answer": "no",
+   "quote": "jf. svalbardskattelova §§ 3-1 og 3-2",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R267",
+   "answer": "no",
+   "quote": "dette vedtaket § 3-2 annet ledd annet strekpunkt",
+   "reason": "own_section",
+   "note": null
+  },
+  {
+   "id": "R268",
+   "answer": "no",
+   "quote": "kapittel 5 og 6 i politiregisterloven om taushetsplikt",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R269",
+   "answer": "no",
+   "quote": "jf. svalbardskattelova § 3-2, er fastsett til",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R270",
+   "answer": "yes",
+   "quote": "gjelder arveloven § 58 bokstav e tilsvarende.",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "R271",
+   "answer": "no",
+   "quote": "om fastsetjing og endring av kommune- og fylkesgrenser §§ 4 og 5.",
+   "reason": "other_law",
+   "note": null
+  },
+  {
+   "id": "R272",
+   "answer": "no",
+   "quote": null,
+   "reason": "not_there",
+   "note": null
+  },
+  {
+   "id": "R273",
+   "answer": "yes",
+   "quote": "Det følger av helseregisterloven § 6 at det bare kan behandles",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "R274",
+   "answer": "yes",
+   "quote": "Hjemmel: lov/2001-06-15-93/§5; lov/2005-06-17-90/§2-5",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "S001",
+   "answer": "sections",
+   "quote": "9-3",
+   "reason": null,
+   "note": null,
+   "numbers": [
+    "9-3"
+   ],
+   "same_law": "yes"
+  },
+  {
+   "id": "S002",
+   "answer": "sections",
+   "quote": "§ 24",
+   "reason": null,
+   "note": null,
+   "numbers": [
+    "24"
+   ],
+   "same_law": "yes"
+  },
+  {
+   "id": "S003",
+   "answer": "sections",
+   "quote": "§ 4, pkt. 4",
+   "reason": null,
+   "note": null,
+   "numbers": [
+    "4"
+   ],
+   "same_law": null
+  },
+  {
+   "id": "S004",
+   "answer": "sections",
+   "quote": "§2-2 og § 3-2",
+   "reason": null,
+   "note": null,
+   "numbers": [
+    "2-2",
+    "3-2"
+   ],
+   "same_law": null
+  },
+  {
+   "id": "S005",
+   "answer": "sections",
+   "quote": "§ 12",
+   "reason": null,
+   "note": "The two titles are worded differently.",
+   "numbers": [
+    "12"
+   ],
+   "same_law": "no"
+  },
+  {
+   "id": "S006",
+   "answer": "sections",
+   "quote": "§ 8-16, 1-ledd",
+   "reason": null,
+   "note": null,
+   "numbers": [
+    "8-16"
+   ],
+   "same_law": "yes"
+  },
+  {
+   "id": "S007",
+   "answer": "sections",
+   "quote": "§ 24",
+   "reason": null,
+   "note": null,
+   "numbers": [
+    "24"
+   ],
+   "same_law": "yes"
+  },
+  {
+   "id": "S008",
+   "answer": "sections",
+   "quote": "§ 5.Etterlevelsesplikt og systematiske kontrolltiltak",
+   "reason": null,
+   "note": null,
+   "numbers": [
+    "5"
+   ],
+   "same_law": "yes"
+  },
+  {
+   "id": "S009",
+   "answer": "sections",
+   "quote": "§ 42",
+   "reason": null,
+   "note": null,
+   "numbers": [
+    "42"
+   ],
+   "same_law": "yes"
+  },
+  {
+   "id": "S010",
+   "answer": "sections",
+   "quote": "§ 10 og § 20",
+   "reason": null,
+   "note": null,
+   "numbers": [
+    "10",
+    "20"
+   ],
+   "same_law": "yes"
+  },
+  {
+   "id": "S011",
+   "answer": "sections",
+   "quote": "§§ 3-1 (4), 3-5, 8-9, 8-14",
+   "reason": null,
+   "note": null,
+   "numbers": [
+    "3-1",
+    "3-5",
+    "8-9",
+    "8-14"
+   ],
+   "same_law": "yes"
+  },
+  {
+   "id": "S012",
+   "answer": "sections",
+   "quote": "§ 3-8, § 8-2a, § 8-7, § 8-9, § 8-10, § 9-3, § 10-20, § 12-2 + kapittel 13",
+   "reason": null,
+   "note": null,
+   "numbers": [
+    "3-8",
+    "8-2a",
+    "8-7",
+    "8-9",
+    "8-10",
+    "9-3",
+    "10-20",
+    "12-2"
+   ],
+   "same_law": "yes"
+  },
+  {
+   "id": "S013",
+   "answer": "cannot_judge",
+   "quote": null,
+   "reason": null,
+   "note": "The reference field is empty.",
+   "numbers": [],
+   "same_law": null
+  },
+  {
+   "id": "S014",
+   "answer": "sections",
+   "quote": "§ 32",
+   "reason": null,
+   "note": null,
+   "numbers": [
+    "32"
+   ],
+   "same_law": "yes"
+  },
+  {
+   "id": "S015",
+   "answer": "sections",
+   "quote": "§ 5-6",
+   "reason": null,
+   "note": null,
+   "numbers": [
+    "5-6"
+   ],
+   "same_law": "yes"
+  },
+  {
+   "id": "S016",
+   "answer": "sections",
+   "quote": "§ 8-20, § 8-21 jfr. § 23-6 bokstav a, § 8-36 jfr. § 23-6 bokstav b",
+   "reason": null,
+   "note": null,
+   "numbers": [
+    "8-20",
+    "8-21",
+    "23-6",
+    "8-36"
+   ],
+   "same_law": "yes"
+  },
+  {
+   "id": "S017",
+   "answer": "sections",
+   "quote": "§ 6",
+   "reason": null,
+   "note": null,
+   "numbers": [
+    "6"
+   ],
+   "same_law": "yes"
+  },
+  {
+   "id": "S018",
+   "answer": "sections",
+   "quote": "§ 33",
+   "reason": null,
+   "note": null,
+   "numbers": [
+    "33"
+   ],
+   "same_law": "yes"
+  },
+  {
+   "id": "S019",
+   "answer": "document",
+   "quote": "https://lovdata.no/dokument/NL/lov/1956-12-07-1",
+   "reason": null,
+   "note": null,
+   "numbers": [],
+   "same_law": null
+  },
+  {
+   "id": "S020",
+   "answer": "sections",
+   "quote": "§§ 18 og 45 (særskilt avgjørelse om konsesjonsplikt)",
+   "reason": null,
+   "note": null,
+   "numbers": [
+    "18",
+    "45"
+   ],
+   "same_law": "yes"
+  },
+  {
+   "id": "S021",
+   "answer": "document",
+   "quote": "https://lovdata.no/dokument/SF/forskrift/2014-12-22-1893",
+   "reason": null,
+   "note": null,
+   "numbers": [],
+   "same_law": "yes"
+  },
+  {
+   "id": "S022",
+   "answer": "sections",
+   "quote": "§ 1, 1. ledd nr. 3",
+   "reason": null,
+   "note": null,
+   "numbers": [
+    "1"
+   ],
+   "same_law": "yes"
+  },
+  {
+   "id": "S023",
+   "answer": "sections",
+   "quote": "§ 5",
+   "reason": null,
+   "note": null,
+   "numbers": [
+    "5"
+   ],
+   "same_law": "yes"
+  },
+  {
+   "id": "S024",
+   "answer": "sections",
+   "quote": "§ 10-1 første og tredje ledd og § 10-3 første ledd",
+   "reason": null,
+   "note": null,
+   "numbers": [
+    "10-1",
+    "10-3"
+   ],
+   "same_law": "yes"
+  },
+  {
+   "id": "S025",
+   "answer": "sections",
+   "quote": "§ 1-5 andre ledd bokstav h",
+   "reason": null,
+   "note": null,
+   "numbers": [
+    "1-5"
+   ],
+   "same_law": null
+  },
+  {
+   "id": "S026",
+   "answer": "document",
+   "quote": "Lov om forvaltning av viltlevande marine ressursar",
+   "reason": null,
+   "note": null,
+   "numbers": [],
+   "same_law": "yes"
+  },
+  {
+   "id": "S027",
+   "answer": "sections",
+   "quote": "§ 4-1",
+   "reason": null,
+   "note": null,
+   "numbers": [
+    "4-1"
+   ],
+   "same_law": "yes"
+  },
+  {
+   "id": "S028",
+   "answer": "sections",
+   "quote": "§ 5, § 7, § 14 og § 29",
+   "reason": null,
+   "note": null,
+   "numbers": [
+    "5",
+    "7",
+    "14",
+    "29"
+   ],
+   "same_law": "yes"
+  },
+  {
+   "id": "S029",
+   "answer": "sections",
+   "quote": "§ 4 og § 5",
+   "reason": null,
+   "note": null,
+   "numbers": [
+    "4",
+    "5"
+   ],
+   "same_law": "yes"
+  },
+  {
+   "id": "S030",
+   "answer": "sections",
+   "quote": "§ 10 og § 20",
+   "reason": null,
+   "note": null,
+   "numbers": [
+    "10",
+    "20"
+   ],
+   "same_law": "yes"
+  },
+  {
+   "id": "S031",
+   "answer": "document",
+   "quote": "Kapittel 6",
+   "reason": null,
+   "note": null,
+   "numbers": [],
+   "same_law": "yes"
+  },
+  {
+   "id": "S032",
+   "answer": "sections",
+   "quote": "§ 13-14",
+   "reason": null,
+   "note": null,
+   "numbers": [
+    "13-14"
+   ],
+   "same_law": "yes"
+  },
+  {
+   "id": "S033",
+   "answer": "cannot_judge",
+   "quote": null,
+   "reason": null,
+   "note": "The reference field is empty.",
+   "numbers": [],
+   "same_law": "yes"
+  },
+  {
+   "id": "S034",
+   "answer": "document",
+   "quote": "https://lovdata.no/dokument/NL/lov/2015-04-10-17",
+   "reason": null,
+   "note": null,
+   "numbers": [],
+   "same_law": "yes"
+  },
+  {
+   "id": "S035",
+   "answer": "cannot_judge",
+   "quote": null,
+   "reason": null,
+   "note": "The reference field is empty.",
+   "numbers": [],
+   "same_law": "yes"
+  },
+  {
+   "id": "S036",
+   "answer": "sections",
+   "quote": "§ 79",
+   "reason": null,
+   "note": null,
+   "numbers": [
+    "79"
+   ],
+   "same_law": "yes"
+  },
+  {
+   "id": "S037",
+   "answer": "sections",
+   "quote": "§ 2-1",
+   "reason": null,
+   "note": null,
+   "numbers": [
+    "2-1"
+   ],
+   "same_law": "yes"
+  },
+  {
+   "id": "S038",
+   "answer": "sections",
+   "quote": "§ 7-11",
+   "reason": null,
+   "note": null,
+   "numbers": [
+    "7-11"
+   ],
+   "same_law": "yes"
+  },
+  {
+   "id": "S039",
+   "answer": "sections",
+   "quote": "§ 7-10 bokstav G",
+   "reason": null,
+   "note": null,
+   "numbers": [
+    "7-10"
+   ],
+   "same_law": "yes"
+  },
+  {
+   "id": "S040",
+   "answer": "sections",
+   "quote": "§§ 5-1, 5-2 og 5-3",
+   "reason": null,
+   "note": null,
+   "numbers": [
+    "5-1",
+    "5-2",
+    "5-3"
+   ],
+   "same_law": "yes"
+  },
+  {
+   "id": "S041",
+   "answer": "cannot_judge",
+   "quote": null,
+   "reason": null,
+   "note": "The reference field is empty.",
+   "numbers": [],
+   "same_law": null
+  },
+  {
+   "id": "S042",
+   "answer": "sections",
+   "quote": "§13",
+   "reason": null,
+   "note": null,
+   "numbers": [
+    "13"
+   ],
+   "same_law": "yes"
+  },
+  {
+   "id": "S043",
+   "answer": "sections",
+   "quote": "§ 7-10-34 til § 7-10-37",
+   "reason": null,
+   "note": null,
+   "numbers": [
+    "7-10-34",
+    "7-10-37"
+   ],
+   "same_law": "yes"
+  },
+  {
+   "id": "S044",
+   "answer": "sections",
+   "quote": "paragraf 21 1. ledd, 1. punktum",
+   "reason": null,
+   "note": null,
+   "numbers": [
+    "21"
+   ],
+   "same_law": null
+  },
+  {
+   "id": "S045",
+   "answer": "cannot_judge",
+   "quote": null,
+   "reason": null,
+   "note": "The reference field is empty.",
+   "numbers": [],
+   "same_law": "yes"
+  },
+  {
+   "id": "S046",
+   "answer": "sections",
+   "quote": "§ 4-3. Prosedyren transittering",
+   "reason": null,
+   "note": null,
+   "numbers": [
+    "4-3"
+   ],
+   "same_law": "yes"
+  },
+  {
+   "id": "S047",
+   "answer": "document",
+   "quote": "Kap. 5 Legemiddelstatistikk basert på grossisters omsetning av legemidler.",
+   "reason": null,
+   "note": null,
+   "numbers": [],
+   "same_law": "yes"
+  },
+  {
+   "id": "S048",
+   "answer": "cannot_judge",
+   "quote": null,
+   "reason": null,
+   "note": "The reference field is empty.",
+   "numbers": [],
+   "same_law": "yes"
+  },
+  {
+   "id": "S049",
+   "answer": "cannot_judge",
+   "quote": null,
+   "reason": null,
+   "note": "The reference field is empty.",
+   "numbers": [],
+   "same_law": "yes"
+  },
+  {
+   "id": "S050",
+   "answer": "sections",
+   "quote": "§ 8-16, 1-ledd",
+   "reason": null,
+   "note": null,
+   "numbers": [
+    "8-16"
+   ],
+   "same_law": "yes"
+  },
+  {
+   "id": "S051",
+   "answer": "sections",
+   "quote": "§ 10, vedtak om opplysningsplikt og § 20, vedtak om tvangsmulkt",
+   "reason": null,
+   "note": null,
+   "numbers": [
+    "10",
+    "20"
+   ],
+   "same_law": "yes"
+  },
+  {
+   "id": "S052",
+   "answer": "sections",
+   "quote": "§ 8",
+   "reason": null,
+   "note": null,
+   "numbers": [
+    "8"
+   ],
+   "same_law": "yes"
+  },
+  {
+   "id": "S053",
+   "answer": "sections",
+   "quote": "https://lovdata.no/dokument/NL/lov/2019-06-21-32/KAPITTEL_3#%C2%A710",
+   "reason": null,
+   "note": null,
+   "numbers": [
+    "10"
+   ],
+   "same_law": "yes"
+  },
+  {
+   "id": "S054",
+   "answer": "cannot_judge",
+   "quote": null,
+   "reason": null,
+   "note": "The reference field is empty.",
+   "numbers": [],
+   "same_law": "yes"
+  },
+  {
+   "id": "S055",
+   "answer": "sections",
+   "quote": "§ 7-3",
+   "reason": null,
+   "note": null,
+   "numbers": [
+    "7-3"
+   ],
+   "same_law": "yes"
+  },
+  {
+   "id": "S056",
+   "answer": "sections",
+   "quote": "§ 7",
+   "reason": null,
+   "note": null,
+   "numbers": [
+    "7"
+   ],
+   "same_law": "yes"
+  },
+  {
+   "id": "S057",
+   "answer": "cannot_judge",
+   "quote": null,
+   "reason": null,
+   "note": "The reference field is empty.",
+   "numbers": [],
+   "same_law": "yes"
+  },
+  {
+   "id": "S058",
+   "answer": "sections",
+   "quote": "§ 11-2",
+   "reason": null,
+   "note": null,
+   "numbers": [
+    "11-2"
+   ],
+   "same_law": "yes"
+  },
+  {
+   "id": "S059",
+   "answer": "sections",
+   "quote": "§ 4",
+   "reason": null,
+   "note": null,
+   "numbers": [
+    "4"
+   ],
+   "same_law": "yes"
+  },
+  {
+   "id": "S060",
+   "answer": "sections",
+   "quote": "§ 10 og § 20",
+   "reason": null,
+   "note": null,
+   "numbers": [
+    "10",
+    "20"
+   ],
+   "same_law": "yes"
+  },
+  {
+   "id": "S061",
+   "answer": "sections",
+   "quote": "§ 5",
+   "reason": null,
+   "note": null,
+   "numbers": [
+    "5"
+   ],
+   "same_law": null
+  },
+  {
+   "id": "S062",
+   "answer": "sections",
+   "quote": "§ 2, § 36, § 65",
+   "reason": null,
+   "note": null,
+   "numbers": [
+    "2",
+    "36",
+    "65"
+   ],
+   "same_law": "yes"
+  },
+  {
+   "id": "S063",
+   "answer": "sections",
+   "quote": "§ 19",
+   "reason": null,
+   "note": null,
+   "numbers": [
+    "19"
+   ],
+   "same_law": "yes"
+  },
+  {
+   "id": "S064",
+   "answer": "sections",
+   "quote": "§ 7-5-10 til § 7-5-12",
+   "reason": null,
+   "note": null,
+   "numbers": [
+    "7-5-10",
+    "7-5-12"
+   ],
+   "same_law": "yes"
+  },
+  {
+   "id": "S065",
+   "answer": "sections",
+   "quote": "§§ 12 og 13",
+   "reason": null,
+   "note": null,
+   "numbers": [
+    "12",
+    "13"
+   ],
+   "same_law": "yes"
+  },
+  {
+   "id": "S066",
+   "answer": "sections",
+   "quote": "§§ 10-1 og 10-4",
+   "reason": null,
+   "note": null,
+   "numbers": [
+    "10-1",
+    "10-4"
+   ],
+   "same_law": "yes"
+  },
+  {
+   "id": "S067",
+   "answer": "sections",
+   "quote": "§§ 6,7,8,9,10,11,12 og 13",
+   "reason": null,
+   "note": null,
+   "numbers": [
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13"
+   ],
+   "same_law": "yes"
+  },
+  {
+   "id": "S068",
+   "answer": "sections",
+   "quote": "§24-2,25-1 annet ledd og 25-10 jf, § 21-4",
+   "reason": null,
+   "note": null,
+   "numbers": [
+    "24-2",
+    "25-1",
+    "25-10",
+    "21-4"
+   ],
+   "same_law": "yes"
+  },
+  {
+   "id": "S069",
+   "answer": "sections",
+   "quote": "§ 41",
+   "reason": null,
+   "note": null,
+   "numbers": [
+    "41"
+   ],
+   "same_law": "yes"
+  },
+  {
+   "id": "S070",
+   "answer": "cannot_judge",
+   "quote": null,
+   "reason": null,
+   "note": "The reference field is empty.",
+   "numbers": [],
+   "same_law": "yes"
+  },
+  {
+   "id": "S071",
+   "answer": "sections",
+   "quote": "§ 1, § 3",
+   "reason": null,
+   "note": null,
+   "numbers": [
+    "1",
+    "3"
+   ],
+   "same_law": "yes"
+  },
+  {
+   "id": "S072",
+   "answer": "sections",
+   "quote": "§ 5-22",
+   "reason": null,
+   "note": null,
+   "numbers": [
+    "5-22"
+   ],
+   "same_law": "yes"
+  },
+  {
+   "id": "S073",
+   "answer": "sections",
+   "quote": "§ 5.Etterlevelsesplikt og systematiske kontrolltiltak",
+   "reason": null,
+   "note": null,
+   "numbers": [
+    "5"
+   ],
+   "same_law": "yes"
+  },
+  {
+   "id": "S074",
+   "answer": "cannot_judge",
+   "quote": null,
+   "reason": null,
+   "note": "The reference field is empty.",
+   "numbers": [],
+   "same_law": "yes"
+  },
+  {
+   "id": "S075",
+   "answer": "sections",
+   "quote": "§§ 4 første ledd og 6 første ledd",
+   "reason": null,
+   "note": null,
+   "numbers": [
+    "4",
+    "6"
+   ],
+   "same_law": "yes"
+  },
+  {
+   "id": "S076",
+   "answer": "sections",
+   "quote": "Kapittel § 3-2",
+   "reason": null,
+   "note": "'Kapittel' is written before the section sign, but 3-2 is given as a section.",
+   "numbers": [
+    "3-2"
+   ],
+   "same_law": "yes"
+  },
+  {
+   "id": "S077",
+   "answer": "sections",
+   "quote": "§ 7 jf. § 4 og 5",
+   "reason": null,
+   "note": null,
+   "numbers": [
+    "7",
+    "4",
+    "5"
+   ],
+   "same_law": "yes"
+  },
+  {
+   "id": "S078",
+   "answer": "document",
+   "quote": "https://lovdata.no/forskrift/2012-05-08-408",
+   "reason": null,
+   "note": null,
+   "numbers": [],
+   "same_law": "yes"
+  },
+  {
+   "id": "S079",
+   "answer": "cannot_judge",
+   "quote": null,
+   "reason": null,
+   "note": "The reference field is empty.",
+   "numbers": [],
+   "same_law": "yes"
+  },
+  {
+   "id": "S080",
+   "answer": "cannot_judge",
+   "quote": null,
+   "reason": null,
+   "note": "The reference field is empty.",
+   "numbers": [],
+   "same_law": null
+  }
+ ]
+}

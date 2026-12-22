@@ -1,0 +1,326 @@
+{
+ "generated_by": {
+  "a": "claude-opus-5-6",
+  "b": "claude-sonnet-5-6",
+  "arbiter": "claude-opus-5-6"
+ },
+ "review_status": "unreviewed",
+ "counts_as_legal_review": false,
+ "note": "Kontroll gjort av KI. Teller ikke som kontroll av en jurist.",
+ "sources": {
+  "packs_sha256": {
+   "gjeldende-lover.tar.bz2": "6ac0e72438b88264f42a0fb04c6bd4be67a8b2806d4f16a031e23d7ee14064c3",
+   "gjeldende-sentrale-forskrifter.tar.bz2": "5d554d7cb12cc8e5cf105c1410a7c1fb640a4c7910d6951de26a944fbfa7471a"
+  },
+  "commits": {
+   "graph_accuracy_test": "e9d91f54ac0de6740638f35144095ca5d3ebb521",
+   "duty_pattern_test": "57c362f673b067a98dacd5244ed2e699177ed08c"
+  }
+ },
+ "requirements": [
+  {
+   "id": "R1",
+   "passes": true,
+   "first_try": {
+    "a": 0.9988,
+    "b": 0.9988
+   },
+   "without_an_accepted_answer": []
+  },
+  {
+   "id": "R2",
+   "passes": true,
+   "controls_right": {
+    "a": [
+     45,
+     46
+    ],
+    "b": [
+     45,
+     46
+    ]
+   }
+  },
+  {
+   "id": "R3",
+   "passes": true,
+   "no_text_controls": 11
+  },
+  {
+   "id": "R4",
+   "passes": true,
+   "agreement": {
+    "refers": {
+     "items": 250,
+     "same": 247,
+     "kappa": 0.967
+    },
+    "duty": {
+     "items": 478,
+     "same": 460,
+     "kappa": 0.928
+    },
+    "states": {
+     "items": 80,
+     "same": 80,
+     "kappa": 1.0
+    }
+   }
+  },
+  {
+   "id": "R6",
+   "passes": true,
+   "judged": 793,
+   "items": 795,
+   "not_judged": {
+    "the register wrote no reference": [
+     "S013",
+     "S033",
+     "S035",
+     "S041",
+     "S045",
+     "S048",
+     "S049",
+     "S054",
+     "S057",
+     "S070",
+     "S074",
+     "S079",
+     "S080"
+    ]
+   },
+   "open": [
+    "R253",
+    "D438"
+   ]
+  }
+ ],
+ "run_is_sound": true,
+ "figures": [
+  {
+   "id": "references_found",
+   "criterion": 1,
+   "earlier": {
+    "hits": 53,
+    "of": 58,
+    "share": 0.914
+   },
+   "check": {
+    "hits": 53,
+    "of": 58,
+    "share": 0.914,
+    "interval": [
+     0.814,
+     0.963
+    ],
+    "not_settled": 1
+   },
+   "verdict": "holds",
+   "without_the_largest_section": {
+    "section": "section:2014-06-20-43:kapittel-2-paragraf-1",
+    "its_references": 34,
+    "hits": 21,
+    "of": 24,
+    "interval": [
+     0.69,
+     0.957
+    ]
+   }
+  },
+  {
+   "id": "references_right",
+   "criterion": 1,
+   "earlier": {
+    "hits": 53,
+    "of": 57,
+    "share": 0.93
+   },
+   "check": {
+    "hits": 53,
+    "of": 57,
+    "share": 0.93,
+    "interval": [
+     0.833,
+     0.972
+    ],
+    "not_settled": 1
+   },
+   "verdict": "holds"
+  },
+  {
+   "id": "stated_bases_found",
+   "criterion": 3,
+   "earlier": {
+    "hits": 52,
+    "of": 55,
+    "share": 0.945
+   },
+   "check": {
+    "hits": 51,
+    "of": 55,
+    "share": 0.927,
+    "interval": [
+     0.827,
+     0.971
+    ],
+    "not_settled": 1
+   },
+   "verdict": "holds"
+  },
+  {
+   "id": "duty_marks_right",
+   "criterion": 2,
+   "earlier": {
+    "share": 0.906
+   },
+   "check": {
+    "share": 0.927,
+    "interval": [
+     0.86,
+     0.963
+    ],
+    "counts": {
+     "marked_1": [
+      73,
+      80
+     ],
+     "newly_marked": [
+      97,
+      98
+     ]
+    }
+   },
+   "verdict": "holds"
+  },
+  {
+   "id": "duty_sections_found_60",
+   "criterion": 2,
+   "earlier": {
+    "share": 0.7
+   },
+   "check": {
+    "share": 0.586,
+    "interval": [
+     0.439,
+     0.725
+    ],
+    "counts": {
+     "unmarked_2": [
+      10,
+      60
+     ]
+    },
+    "marked_with_a_duty": 477,
+    "unmarked_with_a_duty": 336,
+    "unmarked_range": [
+     188,
+     565
+    ]
+   },
+   "verdict": "too_uncertain"
+  },
+  {
+   "id": "duty_sections_found_300",
+   "criterion": 2,
+   "earlier": {
+    "share": 0.7
+   },
+   "check": {
+    "share": 0.589,
+    "interval": [
+     0.508,
+     0.659
+    ],
+    "counts": {
+     "unmarked_all": [
+      48,
+      291
+     ]
+    },
+    "marked_with_a_duty": 477,
+    "unmarked_with_a_duty": 333,
+    "unmarked_range": [
+     256,
+     428
+    ]
+   },
+   "verdict": "differs",
+   "without_borderline_duties": {
+    "unmarked_with_a_duty": [
+     20,
+     291
+    ],
+    "share": 0.775,
+    "interval": [
+     0.678,
+     0.845
+    ]
+   }
+  }
+ ],
+ "for_a_lawyer": {
+  "refers": 7,
+  "states": 2,
+  "duty": 29
+ },
+ "duty_sections_not_marked": [
+  "section:1915-08-13-5:kapittel-4-paragraf-16",
+  "section:1915-08-13-5:kapittel-5-paragraf-7",
+  "section:1949-07-28-26:kapittel-10-paragraf-11",
+  "section:1963-06-21-23:kapittel-7-paragraf-16",
+  "section:1963-06-21-23:kapittel-7-paragraf-21",
+  "section:1974-04-05-14:paragraf-2",
+  "section:1975-06-06-29:kapittel-6-paragraf-5",
+  "section:1981-03-13-6:kapittel-8-paragraf-6",
+  "section:1981-04-08-7:kapittel-7-paragraf-4",
+  "section:1992-12-04-127:kapittel-8-paragraf-3",
+  "section:1993-06-11-100:kapittel-3-paragraf-10",
+  "section:1994-03-25-7:paragraf-24",
+  "section:1994-08-05-55:kapittel-4-paragraf-2",
+  "section:1997-06-13-55:kapittel-4-paragraf-3",
+  "section:2001-06-15-70:kapittel-6-paragraf-3",
+  "section:2002-06-14-20:kapittel-7-paragraf-3",
+  "section:2002-06-21-45:kapittel-3-paragraf-2",
+  "section:2005-06-17-101:kapittel-3-paragraf-16",
+  "section:2005-06-17-101:kapittel-5-paragraf-2",
+  "section:2005-06-17-64:kapittel-7-paragraf-5",
+  "section:2008-06-27-71:kapittel-2-kapittel-2-kapittel-1-paragraf-4",
+  "section:2008-06-27-71:kapittel-2-kapittel-4-kapittel-2-paragraf-16",
+  "section:2008-06-27-71:kapittel-2-kapittel-4-kapittel-3-paragraf-14",
+  "section:2008-06-27-71:kapittel-2-kapittel-4-kapittel-3-paragraf-8",
+  "section:2008-06-27-71:kapittel-4-kapittel-2-paragraf-6",
+  "section:2008-06-27-71:kapittel-4-kapittel-9-paragraf-6",
+  "section:2009-12-18-131:kapittel-4-paragraf-24",
+  "section:2009-12-18-131:kapittel-5-paragraf-7",
+  "section:2010-06-25-45:kapittel-7-paragraf-3",
+  "section:2011-06-24-30:kapittel-10-paragraf-8",
+  "section:2011-06-24-30:kapittel-5-paragraf-9",
+  "section:2016-05-27-14:kapittel-8-paragraf-3",
+  "section:2018-06-22-83:kapittel-2-kapittel-1-paragraf-7",
+  "section:2018-06-22-83:kapittel-2-kapittel-1-paragraf-8",
+  "section:2018-06-22-83:kapittel-2-kapittel-1-paragraf-9",
+  "section:2018-06-22-83:kapittel-2-kapittel-3-paragraf-8",
+  "section:2018-06-22-83:kapittel-5-kapittel-1-paragraf-14",
+  "section:2018-06-22-83:kapittel-5-kapittel-2-paragraf-1",
+  "section:2018-06-22-83:kapittel-6-kapittel-3-paragraf-3",
+  "section:2019-06-21-70:kapittel-2-paragraf-10",
+  "section:2019-06-21-70:kapittel-4-paragraf-1",
+  "section:2020-11-06-127:kapittel-2-paragraf-1",
+  "section:2021-06-11-79:kapittel-2-paragraf-7",
+  "section:2021-06-18-97:kapittel-15-paragraf-7",
+  "section:2023-06-09-30:kapittel-4-kapittel-2-paragraf-7",
+  "section:2023-06-16-62:kapittel-10-paragraf-14",
+  "section:2023-06-16-62:kapittel-4-paragraf-5",
+  "section:2025-06-06-26:paragraf-16"
+ ],
+ "marked_without_a_duty": [
+  "section:1981-03-13-6:kapittel-11-paragraf-2",
+  "section:1981-05-22-25:kapittel-5-kapittel-1-paragraf-11",
+  "section:1983-06-03-54:kapittel-8-paragraf-1",
+  "section:2005-06-17-90:kapittel-1-kapittel-1-paragraf-5",
+  "section:2008-06-27-71:kapittel-2-kapittel-4-kapittel-2-paragraf-17",
+  "section:2018-06-22-83:kapittel-1-kapittel-3-paragraf-1",
+  "section:2023-06-09-30:kapittel-4-kapittel-8-paragraf-9",
+  "section:2025-06-20-96:kapittel-4-paragraf-1"
+ ]
+}

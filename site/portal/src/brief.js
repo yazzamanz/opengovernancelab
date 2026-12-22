@@ -16,7 +16,11 @@ const brief = (() => {
     const option = o => el("li", {}, el("p", {}, kindTag("forslag"), " ", el("span", { class: "ki-field" }, o.field + ": "), el("strong", {}, o.title), refs(o.facts)),
       el("p", {}, el("strong", {}, "For: "), o.gives), el("p", {}, el("strong", {}, "Mot: "), o.costs));
     const made = b.generated_by.model + " " + b.generated_by.version + ", " + day(b.written_on), old = (Date.parse(now) - Date.parse(b.written_on)) / 864e5 > OLD_DAYS;
-    return el("section", { class: "ki", id: "k-ki", tabindex: "-1", "aria-label": "Oppsummert av KI for " + name },
+    // The short note cannot carry the links, so each line names who it rests on, with the mark and the kind of statement in words.
+    const from = ids => " (Kilde: " + [...new Set(ids.map(id => b.facts[at[id] - 1].publisher))].join(", ") + ")", line = s => "[" + KIND[s.kind] + "] " + s.text + from(s.facts);
+    const inShort = ["Oppsummert av KI, " + made + ". [Ikke validert] Fakta er det kilden sier. Analyser og forslag er KI-ens egne." + (old ? " Oppsummeringen er mer enn tre måneder gammel." : ""), line(b.headline), ...b.summary.map(line),
+      ...b.decisions.map(d => "[" + KIND.forslag + "] Dette må dere ta stilling til: " + d.title + " (" + d.when + ")"), "Alternativene, endringene og lenker til kildene står på siden."].join("\n");
+    return el("section", { class: "ki", "data-short": inShort, id: "k-ki", tabindex: "-1", "aria-label": "Oppsummert av KI for " + name },
       el("p", { class: "ki-head" }, el("strong", {}, "Oppsummert av KI"), " ", el("span", {}, made), " ", notReviewed()),
       el("div", { class: "ki-body" },
         el("h2", {}, b.headline.text), el("p", { class: "ki-under" }, kindTag(b.headline.kind), refs(b.headline.facts)),

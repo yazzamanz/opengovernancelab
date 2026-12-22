@@ -6,7 +6,8 @@ its id and the reasons, never its words. The lines of kind ``kommune_brief`` are
 
 ``guard`` runs last in every build, with or without drafts: a table that carries ``generated_by`` is text or a value a
 model made, and only the tables in ``GATED`` may, each of which has a gate of its own, so a later step cannot take model
-text past a gate.
+text past a gate. The one exception is ``COUNTS_BY_A_MODEL``: the tables of the accuracy count (issue #198), which hold
+answers from fixed lists and no sentence. Their own step checks that.
 """
 
 from __future__ import annotations
@@ -21,6 +22,7 @@ from ..build import Build
 from ..kommunebrief import KIND
 from ..modeltext import OUTCOMES, REVIEW_STATUS, Sources, check_draft, mark, marking_faults
 from ..tables import Column, Table
+from . import accuracy
 
 INPUT = "model_drafts"
 
@@ -42,6 +44,7 @@ MODEL_TEXT = Table(
         Column("mark", nullable=False, description="the words that stand beside the text wherever it is shown: AI wrote it, model, date, not validated"),
     ))
 TABLES = (MODEL_TEXT,)
+COUNTS_BY_A_MODEL = tuple(t.name for t in accuracy.TABLES if any(c.name == "generated_by" for c in t.columns))
 
 
 def drafts_of(build: Build, *, brief: bool) -> list[Any]:
@@ -91,5 +94,5 @@ GATED = {MODEL_TEXT.name: "ogl_publish.modeltext", "kommune_brief": "ogl_publish
 
 
 def guard(build: Build, options: Mapping[str, Any]) -> None:
-    build.check_none("model text: no table but model_text and kommune_brief carries generated_by, so none goes past a gate",
-                     sorted(name for name, table in build.tables.items() if name not in GATED and any(c.name == "generated_by" for c in table.columns)))
+    build.check_none("model text: no table but model_text, kommune_brief and the accuracy count carries generated_by, so none goes past a gate",
+                     sorted(name for name, table in build.tables.items() if name not in (*GATED, *COUNTS_BY_A_MODEL) and any(c.name == "generated_by" for c in table.columns)))
