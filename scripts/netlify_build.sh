@@ -106,7 +106,7 @@ beside registers ask_registers
 # SSB's open API gives the residents by age, the users KOSTRA counts, the kommuner's accounts for the latest year, and the
 # whole country's spending on every KOSTRA function (issues #18 and #191). SSB states CC BY 4.0; the contract does not mark
 # it verified, and the owner decided on 20 Dec 2026 that the source is used and named. Set OGL_SSB_DIR to a folder that
-# already holds the four ssb_*.jsonl files to build without asking SSB.
+# already holds the ssb_*.jsonl files to build without asking SSB.
 ask_ssb() {
   if [ ! -s "$SSBDIR/ssb_kommune_accounts.jsonl" ]; then
     "$PYTHON" -m ssb_pxweb population --out "$SSBDIR" || return 1
@@ -114,6 +114,9 @@ ask_ssb() {
     "$PYTHON" -m ssb_pxweb accounts --out "$SSBDIR" || return 1
   fi
   if [ ! -s "$SSBDIR/ssb_kostra_function_totals.jsonl" ]; then "$PYTHON" -m ssb_pxweb function-totals --out "$SSBDIR" || return 1; fi
+  # What KOSTRA counts for a duty, per kommune (issue #233): five small queries. The build sets the figures beside the section
+  # each bears on; the ties are unreviewed and the build holds them there.
+  if [ ! -s "$SSBDIR/ssb_duty_indicators.jsonl" ]; then "$PYTHON" -m ssb_pxweb duty-indicators --out "$SSBDIR" || return 1; fi
 }
 beside ssb ask_ssb
 
@@ -258,7 +261,7 @@ rm -rf "$WORK/builds" "$WORK/served" dist
   --in-force-decrees "$WORK/in-force/in_force_decrees.jsonl" \
   --service-area-links "$WORK/service-areas/group_links.jsonl" --kommune-costs "$WORK/service-areas/kommune_service_costs.jsonl" \
   --service-types "$WORK/service-types/service_types.jsonl" --catalogue-services "$FDKDIR/fdk_services.jsonl" \
-  --kostra-functions "$SSBDIR/ssb_kostra_function_totals.jsonl" \
+  --kostra-functions "$SSBDIR/ssb_kostra_function_totals.jsonl" --kostra-indicators "$SSBDIR/ssb_duty_indicators.jsonl" \
   --rundskriv-comments "$HDDIR/helsedirektoratet_commentaries.jsonl" \
   ${publishers[@]+"${publishers[@]}"} \
   --out "$WORK/builds" --publish

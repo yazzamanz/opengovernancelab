@@ -96,7 +96,7 @@ def test_the_build_script_reads_lovtidends_in_force_decrees_from_the_packs_it_ha
 # --- the sources are asked beside the rest (issue #432) -------------------------------------------------------------------
 
 ASKED = ("stortinget law-cases", "oppgaveregisteret forms", "kor duties", "public_services fdk", "ssb_pxweb population",
-         "ssb_pxweb service-users", "ssb_pxweb accounts", "ssb_pxweb function-totals", "helsedirektoratet commentaries")
+         "ssb_pxweb service-users", "ssb_pxweb accounts", "ssb_pxweb function-totals", "ssb_pxweb duty-indicators", "helsedirektoratet commentaries")
 
 # Stands in for Python and curl: writes down when each command starts and ends. A connector takes a fifth of a second. The one
 # named by FAILS ends with exit code 2 at once. The build itself ends the script, so nothing after it is run.
@@ -164,7 +164,7 @@ def test_the_sources_are_asked_while_the_law_graph_is_made_and_all_are_there_bef
         assert f"end {what}" in calls[:build], what
     # Each input is there before the step that reads it.
     assert calls.index("end kor duties") < calls.index("start run_asserted.py")
-    assert calls.index("end ssb_pxweb function-totals") < calls.index("start run_kommune_groups.py")
+    assert calls.index("end ssb_pxweb duty-indicators") < calls.index("start run_kommune_groups.py")
 
 
 @needs_bash

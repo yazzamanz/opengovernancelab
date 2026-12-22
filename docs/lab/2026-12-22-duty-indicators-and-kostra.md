@@ -20,7 +20,7 @@ sources:
 
 **The report names a section for 37 of its 40 indicators. For 23 of them every section is in today's law graph. For 9 of the 23, an open KOSTRA table answers a yes or no question about each kommune.**
 
-This is the first slice of issue #233. Every link is a draft made by an AI session, and no person has checked one (`review_status: unreviewed`). Nothing here is on the portal: the issue asks that a person checks a figure before it is shown.
+This is the first slice of issue #233. Every link is a draft made by an AI session, and no person has checked one (`review_status: unreviewed`). No count in this record is on the portal.
 
 ## The counts, for 2025
 
@@ -43,7 +43,7 @@ Each row adds up to the 357 kommuner. The kommuner report the figures to SSB the
 
 A count answers its own question. It is not Menon's measure, and it does not say how many kommuner meet the duty.
 
-- **Supervision (§ 25-1) is the weakest row.** 117 kommuner have SSB's mark `.` in each of the three supervision cells we looked at (`KOStilsynbyggsak0024`, `0027` and `0028`; the connector fetches `0027` only), so nobody can say from this table whether they did any. The 26 with "no" all report supervision of another kind. The section asks for supervision on a scale that can reveal breaches; one supervision is not that.
+- **Supervision (§ 25-1) is the weakest row.** 117 kommuner have SSB's mark `.` in each of the three supervision cells we looked at (`KOStilsynbyggsak0024`, `0027` and `0028`; the connector fetches the last two), so nobody can say from this table whether they did any. The 26 with "no" all report supervision of another kind. The section asks for supervision on a scale that can reveal breaches; one supervision is not that.
 - **Case times (§ 21-7) are averages.** An average within three weeks can hide late cases. The count of kommuner is not a count of late cases.
 - **Ergoterapeut** is counted at the host kommune. One that shares with its neighbours can show zero.
 - **The economic plan** can be part of the action part by § 11-1; the section does not say that it must. The 124 are not breaches.
@@ -51,10 +51,31 @@ A count answers its own question. It is not Menon's measure, and it does not say
 
 ## Table numbers that do not fit
 
-- **07420**, which our row gives for building supervision, is at SSB a closed table of construction enterprises (2007–2017). It has no supervision in it.
-- **13124**, which our rows give for the two case times, has supervision in building cases and no case times. The case times are in 13026.
+*Settled as far as SSB can settle it, later on 22 December 2026.* Read from SSB's own table metadata and figures at `data.ssb.no/api/pxwebapi/v2`.
 
-Either the report has these numbers wrong or our typing of it has. The report was not at hand in this session, so this is not settled. The rows are left as they were typed, and the record gives both numbers.
+| Number in our rows | For | SSB's title | Does it fit? |
+| --- | --- | --- | --- |
+| 07420 | building supervision, § 25-1 (M22-24) | "Bygge- og anleggsvirksomhet. Hovedtall, etter næringshovedgruppe (SN2007). Foretak. Foreløpige tall (avslutta serie) 2007-2017" | No. It counts construction enterprises, has no kommune in it, and ended in 2017 |
+| 13124 | the two case times, § 21-7 (M22-25 and M22-26) | "Utøvelse av tilsyn i byggesaker, etter eksisterende/nye tiltak (K) 2015-2025" | No. All six figures in it are about supervision; none is a time |
+| 13124 | building supervision, § 25-1 | the same | **Yes, and the report's own shares come out of it** |
+| 13026 | the two case times | "Omfang og saksbehandlingstid for igangsettingstillatelser, midlertidige brukstillatelser og ferdigattester, etter søknadstype (K) 2015-2025" | Yes, by its title. No share from the report was at hand to test it with |
+
+**The supervision figure is from 13124, or from a table with the same figures.** Issue #215 quotes the report: 36.7 % of kommuner in 2020, against 1.5–2.6 % in 2015–2018. In 13124, the kommuner with 0 in "Byggesaker med tilsyn i alt (antall)", as a share of those with a figure, are:
+
+| 2015 | 2016 | 2017 | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1.6 % | 1.5 % | 2.5 % | 2.6 % | 35.0 % | 36.7 % | 1.9 % | 0.4 % | 0.4 % | 1.7 % | 7.9 % |
+
+Table 12676 has the same counts under the name "Byggesaker med tilsyn (antall)", so the two cannot be told apart from the shares.
+
+Two things follow:
+
+- **It is a count of building cases with supervision, not man-years.** Our notes say "no man-years on supervision". No SSB table found in a search of its list has man-years for building supervision.
+- **The jump in 2019 and 2020 may be a matter of recording.** In 2018, 273 kommuner had a figure and 7 of them had 0. In 2019 it was 389 and 136, and in 2021 it was 211 and 4. When the zeros go away, about as many kommuner have SSB's mark `.` instead. SSB's metadata does not explain it, so 36.7 % should not be read as a fall in supervision.
+
+**Still open:** whether the report printed the wrong numbers or our typing of it did. That needs the report. The rows in `menon2022_indicators.json` are left as they were typed.
+
+The build now has 13124 beside § 25-1, for 2025: 240 of 357 kommuner have a figure for building cases with supervision, 19 of them 0, and 117 have none. The sums over the kommuner, 4,899 cases and 4,199 supervisions "etter pbl § 25-1", equal SSB's own figures for the whole country. The table and its route are in the contract.
 
 For the 9 indicators the report names the table used here in 2 (M22-31 and M22-33). This project chose the other tables. For three more (M22-19, M22-20 and M22-22) the report names a table whose figure does not answer yes or no, and no count is made.
 
@@ -81,7 +102,7 @@ The rules for yes and no were written from SSB's metadata and pushed in commit `
 - The report itself was not read again; the sections are as typed on 21 December 2026.
 - The figures of Udir, Bufdir, DSB and Arkivverket (17 indicators with a section) are not read.
 - KOSTRA tables for M22-03, M22-04, M22-05, M22-06 and M22-23 are not chosen.
-- No figure per kommune is given, and nothing is shown on a section's page.
+- This record gives no figure per kommune. The build has them for § 25-1 only, and the section's page does not show them yet.
 
 ## Run it again
 
