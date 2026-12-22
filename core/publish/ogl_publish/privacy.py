@@ -101,6 +101,8 @@ ADDRESSES: dict[str, str] = {
     "table section_change": _LAW,
     "data/doc/*.json": _LAW + ", and a directorate's comments to it",
     "data/explore.json": _LAW,
+    "data/build_basis/*.json": _LAW,
+    "data/build_basis/*.md": _LAW,
     "table duty_candidate": _LAW,
     "data/duties.json": _LAW,
     "table kor_duty": "the purpose of a reporting duty, as Kommunalt rapporteringsregister writes it",
@@ -242,6 +244,8 @@ def place_of(relative: str) -> str:
     for folder, prefix in (("data/doc/", ""), ("data/search/", "w-"), ("data/search/", "s-")):
         if relative.startswith(folder + prefix) and relative.endswith(".json"):
             return f"{folder}{prefix}*.json"
+    if relative.startswith("data/build_basis/"):
+        return "data/build_basis/*" + Path(relative).suffix
     return relative
 
 

@@ -22,7 +22,7 @@ LOVDATA = "Inneholder data under Norsk lisens for offentlige data (NLOD 2.0) til
 
 def _build(args: argparse.Namespace) -> int:
     # The steps read the sources and need the parser; loading and serving a build do not, so they are imported here.
-    from .steps import changedsections, changes, duties, euacts, forms, inforcedecrees, kor, kostrafunctions, lawcases, lawgraph, modeltext, origin, reporting, rundskrivcomments, screening, servicecosts, services, supervision
+    from .steps import buildbasis, changedsections, changes, duties, euacts, forms, inforcedecrees, kor, kostrafunctions, lawcases, lawgraph, modeltext, origin, reporting, rundskrivcomments, screening, servicecosts, services, supervision
 
     steps = [lawgraph.run, euacts.run, changes.run]
     if args.forms or args.form_links:
@@ -125,6 +125,8 @@ def _build(args: argparse.Namespace) -> int:
         inputs.append(Input(name=modeltext.INPUT, path=str(args.model_drafts), source="this project's drafts by a language model", licence="Apache-2.0",
                             licence_verified=False, attribution=DRAFTS))
         steps.append(modeltext.run)
+    if args.service_types:
+        steps.append(buildbasis.run)  # after services, KOSTRA functions and rundskriv: it counts what each service has
     steps.append(changedsections.run)  # after forms, services and duties: it counts what rests on a changed section
     steps.append(screening.run)  # last: it counts what the steps before it made
     steps.append(modeltext.guard)  # reads the tables of every step: no model text goes past the gate

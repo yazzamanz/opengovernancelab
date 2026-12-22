@@ -11,6 +11,8 @@ API answers from is also written as a folder of JSON files, shaped by what the p
     data/eu_acts.json          every EU act linked, with the documents that link it
     data/changed_sections.json  the sections of laws whose note names the act that changed the law last, with what rests on each
     data/service_area_forecasts.json  SSB's projection of each line's age group per kommune, with the cost carried forward
+    data/build_basis.json      what the build has and misses for building each service, and known systems (an unreviewed AI draft)
+    data/build_basis/{service}.json and .md   everything for building one service, and the same as a Markdown brief
     data/service_types.json    the project's draft list of the services of kommuner, each with its legal basis (unreviewed)
     data/explore.json          the slice the Explore view draws: service types, their sections and laws, regulations, references, latest changes
     data/catalogue_services.json  the services registered in Felles datakatalog
@@ -39,7 +41,7 @@ from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
-from . import api, privacy
+from . import api, buildbasis, privacy
 from .store import manifest_of, open_readonly
 
 MAX_FILE_BYTES = 20 * 1024 * 1024
@@ -87,7 +89,10 @@ class _Writer:
         self.root, self.files, self.bytes = root, 0, 0
 
     def write(self, relative: str, value: Any) -> int:
-        data = json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
+        return self.write_text(relative, json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":")))
+
+    def write_text(self, relative: str, text: str) -> int:
+        data = text.encode("utf-8")
         if len(data) > MAX_FILE_BYTES:
             raise ExportError(f"{relative} would be {len(data)} bytes; the limit is {MAX_FILE_BYTES}")
         path = self.root / relative
@@ -296,6 +301,16 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         # The slice the Explore view draws (issue #185): the same function the API's /v1/explore answers with.
         writer.write("data/explore.json", {"build": manifest["build_id"], **api.explore_graph(db)})
 
+    # --- what the build has for building each service, and the brief for a team or an AI agent (only when the build has them) ---
+    has_build_basis = api._has_table(db, "service_build_basis")
+    if has_build_basis:
+        found = buildbasis.overview(db)
+        writer.write("data/build_basis.json", found)
+        for service in found["services"]:
+            whole = buildbasis.whole(db, service["id"])
+            writer.write(f"data/build_basis/{buildbasis.slug(service['id'])}.json", whole)
+            writer.write_text(f"data/build_basis/{buildbasis.slug(service['id'])}.md", whole["brief"])
+
     # --- SSB's spending per KOSTRA function, with the service types that name each (only when the build has it) ------------
     has_kostra = api._has_table(db, "kostra_function")
     if has_kostra:
@@ -360,7 +375,8 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "changed_sections": ([*api._changed_caveats(db), api.CURRENT_LAW_ONLY] if has_changed else []),
         "document_changed_sections": (list(api._changed_caveats(db)) if has_changed else []),
         "law_decisions": [api.LAW_CASES_ARE, api.ORIGIN_IS], "law_decision": [api.LAW_CASES_ARE, api.ORIGIN_IS],
-        "service_types": [api.SERVICE_TYPES_ARE, api.CURRENT_LAW_ONLY], "service_type": [api.SERVICE_TYPES_ARE], "catalogue_services": [api.CATALOGUE_IS],
+        "service_types": [api.SERVICE_TYPES_ARE, api.CURRENT_LAW_ONLY], "service_type": [api.SERVICE_TYPES_ARE],
+        "build_basis": [api.BUILD_BASIS_IS, api.SOLUTIONS_ARE, api.SERVICE_TYPES_ARE], "service_build_basis": [api.BUILD_BASIS_IS, api.SOLUTIONS_ARE, api.NOT_LEGAL_ADVICE], "catalogue_services": [api.CATALOGUE_IS],
         "kostra_functions": ([api.KOSTRA_FUNCTIONS_ARE, api.KOSTRA_TIES_ARE] if has_kostra else []),
         "service_areas": list(api._area_caveats(db, api.CURRENT_LAW_ONLY)), "service_area": list(api._area_caveats(db)),
         "service_area_kommuner": [api.SERVICE_FIGURES], "service_area_kommune": [api.FORECAST_IS, api.COST_ELEMENTS, api.SERVICE_FIGURES],
@@ -389,6 +405,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
                        **({"changed_sections": provenance(*api.CHANGED_TABLES), "document_changed_sections": provenance(*api.CHANGED_TABLES)} if has_changed else {}),
                        "service_types": provenance(*api.SERVICE_TYPE_TABLES), "service_type": provenance(*api.SERVICE_TYPE_TABLES),
                        "catalogue_services": provenance(*api.CATALOGUE_TABLES),
+                       **({name: provenance(*buildbasis.tables(db)) for name in ("build_basis", "service_build_basis")} if has_build_basis else {}),
                        **({"kostra_functions": provenance(*api.kostra_tables(db))} if has_kostra else {}),
                        "service_areas": provenance(*api.area_tables(db)), "service_area": provenance(*api.area_tables(db)),
                        "service_area_kommuner": provenance("service_area_cost_kommune"),
@@ -417,6 +434,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "has_law_cases": has_cases,
         "has_service_areas": has_service_areas,
         "has_services": has_services,
+        "has_build_basis": has_build_basis,
         "has_kostra_functions": has_kostra,
         "has_changed_sections": has_changed,
         "has_rundskriv_comments": has_comments,
@@ -425,6 +443,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "caveats_nb": {kind: [api.NORWEGIAN.get(c) or local.get(c) or c for c in lines] for kind, lines in caveats.items()},
         "statements": {"references": api.ASSERTED, "eu_acts": api.EU_STATEMENTS, "changes": api.ASSERTED, "section_changes": api.ASSERTED,
                        "document_changes": api.ASSERTED, "document_origin": api.ASSERTED, "law_decisions": api.ASSERTED, "law_decision": api.ASSERTED, "service_areas": api.CURATED, "service_area": api.CURATED, "service_types": api.CURATED_TYPES, "service_type": api.CURATED_TYPES,
+                       "build_basis": api.BUILD_BASIS_STATEMENTS, "service_build_basis": api.BUILD_BASIS_STATEMENTS,
                        "catalogue_services": api.CATALOGUE_STATEMENTS, "kostra_functions": api.KOSTRA_STATEMENTS, "changed_sections": api.CHANGED_STATEMENTS, "document_changed_sections": api.CHANGED_STATEMENTS,
                        "service_area_kommuner": api.COUNTED_FROM_SSB, "service_area_kommune": api.FORECAST_STATEMENTS, "screening": api.COUNTED, "document_screening": api.COUNTED, "forms": api.FORMS_STATEMENTS, "forms_list": api.FORMS_STATEMENTS, "form": api.FORMS_STATEMENTS,
                        "forms_outside": api.FORMS_STATEMENTS, "form_links": api.FORMS_STATEMENTS, "explore": api.EXPLORE_STATEMENTS,

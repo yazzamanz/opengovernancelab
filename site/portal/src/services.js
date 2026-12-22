@@ -33,6 +33,7 @@ async function serviceTypesView() {
   show(trailBar(), el("p", {}, el("span", { class: "tag draft" }, "Første utkast"), notReviewed()),
     el("p", { class: "overline" }, "Tjenester og lovhjemler"), el("h1", { class: "small" }, "Tjenester kommunene yter, og paragrafene de er lest ut av"),
     el("p", { class: "lead" }, number(body.data.length) + " tjenestetyper, hver med paragrafene den er lest ut av og rollen prosjektet har lest hver paragraf som. Listen er skrevet av en KI-økt ut fra teksten i lover og noen sentrale forskrifter. Ingen som kjenner fagfeltet, har validert den, og den er ikke fullstendig."),
+    el("p", {}, link("build-basis", "Se hvilke tjenester som kan bygges fra det vi har, og hva som mangler for resten")),
     el("p", {}, link("catalogue", "Se også tjenestene offentlige organer selv har registrert i Felles datakatalog")),
     el("p", {}, link("kostra-functions", "Se hva kommunene bruker på hver KOSTRA-funksjon, og hvilke funksjoner ingen tjenestetype nevner ennå")),
     caveats(body),
@@ -89,12 +90,14 @@ async function serviceTypeView(id) {
     const mentions = under.filter(basisInText);
     return { basis: b, section: section && section.data, documents, mentions, comments, refers: incoming ? incoming.data.filter(r => r.type === "HENVISER_TIL").length : 0 };
   }));
+  const build = await buildBasisBlock(t.id);   // null when the build has none
   visit(short(t.label, 30));
   show(trailBar(), el("p", {}, el("span", { class: "tag draft" }, "Første utkast"), notReviewed(), el("span", { class: "tag" }, "ytes av " + (PROVIDER[t.level] || t.level))),
     el("p", { class: "overline" }, "Tjenester og lovhjemler"), el("h1", { class: "small" }, t.label),
     t.recipients ? el("p", {}, "For: " + t.recipients) : null,
     reviewIt(),
-    el("p", {}, link("service-types", "Alle tjenestetypene"), t.service_area_id ? [" · ", link("service-area/" + enc(t.service_area_id), "Brukere og kostnad for tjenesteområdet")] : null),
+    el("p", {}, link("service-types", "Alle tjenestetypene"), t.service_area_id ? [" · ", link("service-area/" + enc(t.service_area_id), "Brukere og kostnad for tjenesteområdet")] : null, build ? [" · ", link("build-basis", "Hva vi har for hver tjeneste")] : null),
+    build && build.node,
     el("section", { class: "group" }, el("h2", { class: "small" }, "Paragrafene tjenesten er lest ut av (" + number(t.legal_basis.length) + ")"),
       el("p", { class: "soft" }, "Rollen ved hver paragraf er prosjektets lesning, ikke en opplysning fra loven eller fra en myndighet."),
       el("ul", { class: "list" }, t.legal_basis.map(typeBasisItem))),
@@ -120,7 +123,7 @@ async function serviceTypeView(id) {
       t.open_point ? [el("h3", {}, "Det prosjektet selv er usikker på"), el("p", { lang: "en" }, t.open_point)] : null) : null,
     t.kostra_functions.length ? el("p", { class: "soft" }, "KOSTRA-funksjon " + t.kostra_functions.join(", ") + " (prosjektets lesning av funksjonsnavnene, ikke kontrollert mot KOSTRA-veilederen).") : null,
     caveats(body));
-  foot(body);
+  foot(body, build && build.body);
 }
 async function catalogueView() {
   const rows = [];

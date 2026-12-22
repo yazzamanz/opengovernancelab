@@ -41,7 +41,8 @@ def test_the_folder_holds_the_page_the_headers_and_the_build(exported):
     assert any("has not been measured" in c for c in build["caveats"]["eu_acts"])
     assert {k: len(v) for k, v in build["caveats_nb"].items()} == {k: len(v) for k, v in build["caveats"].items()}
     assert all(nb != en for kind in build["caveats"] for nb, en in zip(build["caveats_nb"][kind], build["caveats"][kind]))
-    assert report["files"] == sum(1 for p in (folder / "data").rglob("*.json"))
+    written = [p for p in (folder / "data").rglob("*") if p.suffix in (".json", ".md")]   # .md: the brief of a service, for an AI agent (issue #191)
+    assert report["files"] == len(written)
 
 
 def test_a_document_file_says_what_the_api_says(exported):
