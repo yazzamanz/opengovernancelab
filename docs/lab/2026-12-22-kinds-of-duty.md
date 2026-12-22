@@ -32,7 +32,7 @@ The rules are in `ogl_ontology.duties.kinds`, the SKOS list in `duties/data/duty
 
 Weighed by how many sentences each kind has, 0.72 (builder) and 0.69 (second reader) of the sentences given a kind got the right one. The two readers agree on the kind of 141 of the 155 sentences. With 15 sentences a kind, each share is uncertain by some 20 to 25 percentage points either way.
 
-The level: `activity` was right in 76 of 80 by both readers, `service` in 14 of 19, `input` in 19 and 27 of 30. Where the rules said `unknown`, the readers found a level in 16 and 17 of 26.
+The level was right in 119 (builder) and 126 (second reader) of the 155, and in 124 by QA's reading. `activity` was right in 76 of 80 by both readers, `service` in 14 of 19, `input` in 19 and 27 of 30. Where the rules said `unknown`, the readers found a level in 16 and 17 of 26.
 
 **A third reading.** The project's QA session later judged the same 155 sentences without seeing these answers (review of PR 369): 0.66 of the sentences given a kind got the right one, weighed the same way. It gives the same kind as the builder on 137 and as the second reader on 147. It finds 12 of the 15 norms right.
 

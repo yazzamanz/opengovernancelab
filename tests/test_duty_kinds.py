@@ -114,5 +114,5 @@ def test_each_sentence_says_its_kind_and_a_row_without_one_says_nothing():
     from test_rundskriv_comments_portal import render, text
     row = {"section_id": "section:2001-01-01-1:p1", "section_number": "1", "section_title": "§ 1", "levels": "kommune", "also_states_a_right": False, "every_statement_followed_by_not": False}
     said = {"sentence": "Kommunen skal lage en plan.", "followed_by_not": False}
-    assert "Slag: plan, på nivået aktivitet." in text(render("dutyItem", {**row, "statements": [{**said, "kind": "plan", "chain_level": "activity"}]}))
+    assert "Slag: plan, nivå: aktivitet" in text(render("dutyItem", {**row, "statements": [{**said, "kind": "plan", "chain_level": "activity"}]}))
     assert "Slag" not in text(render("dutyItem", {**row, "statements": [said]}))

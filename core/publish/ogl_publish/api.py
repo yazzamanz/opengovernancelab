@@ -1283,7 +1283,7 @@ DUTY_KINDS_ARE = (
     "To say what kind a duty is, is a legal judgement, and no lawyer has reviewed one. Measured on 22 December 2026 by two AI sessions that read apart, one of them the session that wrote "
     "the rules, on 155 sentences, laws and regulations together, from candidates that session had not read when it wrote the rules, but for a list of the most common words in all of them: about 7 in 10 of the sentences that were given a kind were given the right one. "
     "A third AI session, the project's QA, later read the same sentences without seeing the answers and found 66 per cent. It differs by kind: a plan was right in 15 of 15 and a task to see to in 8 of 15, where the others were mostly rules of procedure. On norm the two readers differ (5 and 13 of 15): one of "
-    "them called the smallest size of a kommunestyre a rule of organisation. Of 15 sentences called unknown, 7 state a duty of a known kind. Supervision and appeal are the kommune's own duties to supervise others and "
+    "them called the smallest size of a kommunestyre a rule of organisation. Of 15 sentences called unknown, 7 state a duty of a known kind. The level was right in 119 and 126 of the 155. Supervision and appeal are the kommune's own duties to supervise others and "
     "to deal with an appeal; the state's supervision of kommuner is another list.")
 # The same outside counts as rows, by the kind of document, for a table beside the draft. ``source`` is shown on the portal.
 DUTY_OUTSIDE_COUNTS = {kind: [
@@ -1599,7 +1599,7 @@ NORWEGIAN: dict[str, str] = {
         "Hva slags plikt noe er, er en juridisk vurdering, og ingen jurist har sett på en eneste. Målt 22. desember 2026 av to KI-økter som leste hver for seg, den ene økten som skrev reglene, på 155 "
         "setninger, lover og forskrifter sammen, fra kandidater den økten ikke hadde lest da den skrev reglene, bortsett fra en liste over de vanligste ordene i alle: Omtrent 7 av 10 setninger som fikk et slag, fikk det riktige. En tredje KI-økt, prosjektets QA, leste siden de samme setningene uten å se svarene og fant 66 prosent. Det varierer: «plan» stemte i 15 av 15 og "
         "«sørge for» i 8 av 15, der de andre for det meste var regler om saksgang. Om «norm» er de to uenige (5 og 13 av 15): Den ene kalte minstestørrelsen på et kommunestyre en regel om organisering. "
-        "Av 15 setninger med slag «ukjent» sier 7 en plikt av et kjent slag. «Tilsyn» og «klage» er kommunens egne plikter til å føre tilsyn med andre og behandle klager; statens tilsyn med kommunene er en annen liste."),
+        "Av 15 setninger med slag «ukjent» sier 7 en plikt av et kjent slag. Nivået stemte i 119 og 126 av de 155. «Tilsyn» og «klage» er kommunens egne plikter til å føre tilsyn med andre og behandle klager; statens tilsyn med kommunene er en annen liste."),
     DUTIES_COMPARED: (
         "Tellinger andre har gjort, satt ved siden av denne listen og ikke lik den: Studenter på oppdrag for departementet (KDD) fant minst 420 oppgaver i lov og 564 i forskrift (Menon 46/2022 s. 18), "
         "uten plikter etter kommuneloven og plikter alle arbeidsgivere eller offentlige organer har. NOU 2023: 9 fant minst 450 i lov og 550 i forskrift (gjengitt i NOU 2026: 1 s. 27), "

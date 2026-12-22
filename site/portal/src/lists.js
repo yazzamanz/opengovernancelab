@@ -105,7 +105,7 @@ const DUTY_KIND_MEANS = { task: "får en oppgave å sørge for, uten at det stå
   process: "hvordan en sak eller et arbeid skal gjøres", documentation: "skal skrive ned, registrere eller rapportere", organisation: "hvordan kommunen er satt sammen, og hvem den samarbeider med",
   plan: "skal lage eller endre en plan eller et budsjett", supervision: "kommunen skal føre tilsyn med andre; ikke statens tilsyn med kommunen", appeal: "skal behandle eller sende videre en klage", unknown: "ingen regel leste setningen" };
 const CHAIN_LEVEL_MEANS = { input: "styrer det som går inn: folk, kompetanse, mengde", activity: "styrer hvordan arbeidet gjøres", service: "styrer det som kommer ut", unknown: "ordene sier det ikke" };
-const sentenceKind = st => !st.kind ? "" : st.kind === "unknown" ? " Slag: ukjent." : " Slag: " + DUTY_KINDS[st.kind] + (st.chain_level === "unknown" ? "." : ", på nivået " + CHAIN_LEVELS[st.chain_level] + ".");
+const sentenceKind = st => !st.kind ? null : el("div", {}, el("span", { class: "tag" }, "Slag: " + DUTY_KINDS[st.kind] + (st.chain_level === "unknown" ? "" : ", nivå: " + CHAIN_LEVELS[st.chain_level])));
 // The total is not shown alone: beside it stand how many candidates there are of each kind and level.
 function dutyKinds(page) {
   if (!(page.kinds || []).some(r => r.kind !== "unknown" && r.candidates)) return null;   // a build from before the kinds
@@ -115,7 +115,7 @@ function dutyKinds(page) {
     el("tbody", {}, rows.map(r => el("tr", {}, el("th", { scope: "row" }, words[r[name]], " ", el("span", { class: "soft" }, means[r[name]])), el("td", {}, number(r.candidates)), test ? el("td", {}, tested(r)) : null)))));
   return el("section", { class: "group" }, el("h2", { class: "small" }, "Hva slags plikter"), el("p", {}, notReviewed(), " Slag og nivå er satt av faste regler over ordene i setningen, ikke av en person."),
     table("Slag", page.kinds, "kind", DUTY_KINDS, DUTY_KIND_MEANS, true), table("Nivå", page.chain_levels, "chain_level", CHAIN_LEVELS, CHAIN_LEVEL_MEANS),
-    el("p", { class: "soft" }, "Tallene er paragrafer av " + number(page.candidates) + " kandidater. En paragraf med setninger av flere slag er talt under hvert av dem, så radene kan ikke legges sammen. «Riktig i test» er hvor mange trukne setninger to KI-lesere ga samme slag som reglene; to tall betyr at de to var uenige."));
+    el("p", { class: "soft" }, "Tallene er paragrafer av " + number(page.candidates) + " kandidater. En paragraf med setninger av flere slag er talt under hvert av dem, så radene kan ikke legges sammen. «Riktig i test» er hvor mange trukne setninger to KI-lesere ga samme slag som reglene; to tall betyr at de to var uenige. Nivået stemte i 119 og 126 av de 155 trukne setningene."));
 }
 function dutyItem(r) {
   return el("li", {}, link("section/" + enc(r.section_id), sectionLabel(r.section_number, r.section_title)),
@@ -167,7 +167,7 @@ async function dutiesView(asked) {
     el("p", { class: "overline" }, words.over), el("h1", { class: "small" }, words.title),
     el("p", { class: "lead" }, number(body.page.candidates) + " paragrafer i " + number(body.page[words.total]) + " " + words.plural + " er funnet av et program som leter etter «kommunen skal», «kommunestyret skal», «barnevernstjenesten skal» og lignende. Ingen av dem er validert av en person. Listen er et utkast til gjennomgang, ikke en oversikt over pliktene." + (words.misses || "")),
     el("p", {}, "Vis: ", kind === "law" ? el("strong", {}, "lover") : link(DUTY_KIND.law.address, "lover"), " · ", kind === "forskrift" ? el("strong", {}, "sentrale forskrifter") : link(DUTY_KIND.forskrift.address, "sentrale forskrifter")),
-    reviewIt(), dutyKinds(body.page), caveats(body), dutyCounts(kind, body.page), el("h2", { class: "small" }, kind === "law" ? "Lov for lov" : "Forskrift for forskrift"), wrap);
+    reviewIt(), caveats(body), dutyKinds(body.page), dutyCounts(kind, body.page), el("h2", { class: "small" }, kind === "law" ? "Lov for lov" : "Forskrift for forskrift"), wrap);
   foot(body);
 }
 async function dutiesDocument(id) {
