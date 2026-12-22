@@ -6,12 +6,14 @@ The pages in ``fixtures/udir`` are cut from udir.no on 22 Dec 2026: fewer list i
 from __future__ import annotations
 
 import json
+import threading
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 import pytest
 
 from udir import guidance
-from udir.__main__ import MANIFEST_FILE, RECORDS_FILE, Fetcher, SourceError, run_guidance
+from udir.__main__ import MANIFEST_FILE, RECORDS_FILE, Fetcher, SourceError, http_page, run_guidance
 
 PAGES = Path(__file__).resolve().parent / "fixtures" / "udir"
 SCHOOL = "https://www.udir.no/regelverk-og-tilsyn/skole-og-opplaring/"
@@ -102,7 +104,7 @@ def test_a_chapter_linked_only_from_another_chapter_is_read_too(tmp_path: Path):
 
 def test_a_page_that_has_moved_is_named_and_not_read_as_the_old_one(tmp_path: Path):
     moved = "https://www.udir.no/regelverk-og-tilsyn/annet/"
-    manifest = run_guidance(tmp_path / "out", tmp_path / "cache", fetcher(tmp_path, {CHAPTER: (200, moved, page("skyss-korte-trekk.html"))}))
+    manifest = run_guidance(tmp_path / "out", tmp_path / "cache", fetcher(tmp_path, {CHAPTER: (301, moved, "")}))
     assert manifest["pages_moved"] == {CHAPTER: moved} and CHAPTER not in manifest["pages_gone"]
 
 
@@ -110,3 +112,46 @@ def test_a_refusal_stops_the_run_and_nothing_is_written(tmp_path: Path):
     with pytest.raises(SourceError):
         run_guidance(tmp_path / "out", tmp_path / "cache", fetcher(tmp_path, {CHAPTER: (403, CHAPTER, "")}))
     assert not (tmp_path / "out").exists()
+
+
+def test_a_redirect_is_written_down_and_never_followed():
+    """The other site would be asked if it were followed: here it is a second server that counts what it is asked."""
+    asked: list[str] = []
+
+    class Site(BaseHTTPRequestHandler):
+        def do_GET(self):
+            asked.append(self.path)
+            self.send_response(302 if self.path == "/from/" else 200)
+            if self.path == "/from/":
+                self.send_header("Location", f"http://127.0.0.1:{self.server.server_port}/elsewhere/")
+            self.end_headers()
+
+        def log_message(self, *args):
+            pass
+
+    server = ThreadingHTTPServer(("127.0.0.1", 0), Site)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    try:
+        site = f"http://127.0.0.1:{server.server_port}"
+        assert http_page(site + "/from/") == (302, site + "/elsewhere/", "") and asked == ["/from/"]
+    finally:
+        server.shutdown()
+        server.server_close()
+
+
+def test_a_page_is_asked_for_again_when_the_site_fails_and_not_when_it_refuses(tmp_path: Path):
+    def made(name: str, *answers) -> Fetcher:
+        left = list(answers)
+
+        def http(address: str):
+            answer = left.pop(0)
+            if isinstance(answer, Exception):
+                raise answer
+            return answer
+        return Fetcher(tmp_path / name, http=http, sleep=lambda seconds: None)
+
+    ok, busy, refused = (200, SKYSS, "x"), (503, SKYSS, ""), (403, SKYSS, "")
+    assert made("a", busy, SourceError("no answer"), ok).get(SKYSS) == "x"
+    for name, answers in (("b", (busy, busy, busy)), ("c", (SourceError("no answer"),) * 3), ("d", (refused, ok))):
+        with pytest.raises(SourceError):
+            made(name, *answers).get(SKYSS)
