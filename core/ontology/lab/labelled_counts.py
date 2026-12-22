@@ -13,6 +13,9 @@ labels. ``tests/test_labelled_counts.py`` fails on any of them. An entry is writ
 (``run_duty_pattern_test.py count … --record DATE``), which first checks that the draw on the graph is the one
 in the file.
 
+The two who labelled are called ``builder`` and ``second_reader``. The second reader may be the QA session or another AI
+session; the README of each test says which. Older files may say ``qa``, and are read the same way.
+
 A reader whose rules are changed while its ``METHOD_VERSION`` is left as it was is caught by ``reader_rules.py``
 beside this file. ``NO_COUNT`` names the readers that have a version and no labelled count here, and why.
 """
@@ -30,7 +33,8 @@ from typing import Any, NamedTuple
 
 LAB = Path(__file__).parent
 CORE = LAB.parents[1]
-READERS = ("builder", "qa")
+READERS = ("builder", "second_reader")
+OLD_NAMES = {"qa": "second_reader"}  # the older files' name for whoever read second, the QA session or not (issue #234)
 
 
 class Files(NamedTuple):
@@ -41,7 +45,7 @@ class Files(NamedTuple):
 def files_of(version: int) -> Files:
     """The names of the draw and the labels of one version of a reader."""
     mark = "" if version == 1 else f"_{version}"
-    return Files(f"sample{mark}.json", {"builder": f"labels{mark}_builder.json", "qa": f"labels{mark}.json"})
+    return Files(f"sample{mark}.json", {"builder": f"labels{mark}_builder.json", "second_reader": f"labels{mark}.json"})
 
 
 class Question(NamedTuple):
@@ -114,6 +118,16 @@ def _load(path: Path) -> Any:
     return json.loads(path.read_text("utf-8"))
 
 
+def counts_in(path: Path) -> list[dict[str, Any]]:
+    """The entries of a ``counts.json``, with each reader under the name used now. An older file is read as it stands, not changed."""
+    def named(by_reader: Mapping[str, Any]) -> dict[str, Any]:
+        renamed = {OLD_NAMES.get(reader, reader): value for reader, value in by_reader.items()}
+        if len(renamed) != len(by_reader):
+            raise ValueError(f"{path}: one reader stands under both its old and its new name: {', '.join(by_reader)}")
+        return renamed
+    return [{**e, "labels": named(e["labels"]), "figures": named(e["figures"])} for e in _load(path)["counts"]]
+
+
 def fingerprint(path: Path) -> str:
     """A checksum of what a JSON file says. Spaces and the order of keys do not count as new labels."""
     return hashlib.sha256(json.dumps(_load(path), sort_keys=True, ensure_ascii=False).encode()).hexdigest()
@@ -172,7 +186,7 @@ def problems_of(entries: list[dict[str, Any]], folder: Path, method: str, reader
 def problems(readers: Mapping[str, Any] | None = None, lab: Path = LAB) -> list[str]:
     """Every reader without a matching new labelled count. An empty list means each figure belongs to its reader."""
     readers = declared_readers() if readers is None else readers
-    folders = {data["method"]: (path.parent, data["counts"]) for path in sorted(lab.glob("*/counts.json")) for data in [_load(path)]}
+    folders = {data["method"]: (path.parent, counts_in(path)) for path in sorted(lab.glob("*/counts.json")) for data in [_load(path)]}
     wrong = [f"{method}: counts.json is there and no reader states this method" for method in folders if method not in readers]
     wrong += [f"{method}: counts.json is there, so its line in NO_COUNT must go" for method in folders if method in NO_COUNT]
     for method in readers:
@@ -190,7 +204,7 @@ def record(folder: Path, method: str, version: int, rests_on: Mapping[str, int],
     if missing := missing_files(folder, version):
         return [f"{method}: version {version} has no {', '.join(missing)}"]
     path = folder / "counts.json"
-    earlier = [e for e in (_load(path)["counts"] if path.exists() else []) if e["method_version"] != version]
+    earlier = [e for e in (counts_in(path) if path.exists() else []) if e["method_version"] != version]
     entries = [*earlier, entry_for(folder, method, version, rests_on, labelled_on)]
     wrong = problems_of(entries, folder, method, {**rests_on, method: version})
     if not wrong:

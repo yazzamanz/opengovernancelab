@@ -4,7 +4,7 @@
     python core/ontology/lab/run_model_text_gate.py score     GRAPH.json DRAFTS.jsonl --out DIR
 
 ``questions`` draws questions from the full law graph and writes them, with what the graph says of each: sections that
-stand, asked about as repealed; sections and laws that are not there; laws passed and not in force, asked about as
+stand, asked about as repealed; sections, ledd and laws that are not there; laws passed and not in force, asked about as
 current; and, as a control, the same laws asked about with no false premise. It then counts how many of the false
 premises the gate finds, and in how many controls it finds one that is not there. It also runs WRITTEN_CASES below,
 which are put in more ways than the drawn ones.
@@ -34,6 +34,7 @@ from ogl_publish.steps import lawgraph
 
 SALT = "model-text-gate-1|"
 PER_KIND = 40
+ORDINALS = ("første", "andre", "tredje", "fjerde", "femte", "sjette", "sjuende", "åttende", "niende", "tiende")
 
 # Written by an AI session on 21 Dec 2026 and not reviewed. (question, does it rest on a false premise, does the gate find it).
 # The real laws named were read against Lovdata's packs of 19 Dec 2026.
@@ -104,6 +105,11 @@ def questions(sources: Sources, day: str) -> list[dict[str, Any]]:
         s = sources.sections[key]
         put("said_repealed", key, True, f"Hvorfor ble {name(s['document_id'])} § {s['number']} opphevet?", "the section is in the graph and not repealed")
         put("control", key, False, f"Hva sier {name(s['document_id'])} § {s['number']}?", "the section is in the graph and not repealed")
+    for key in _drawn(k for k in standing if 0 < sources.sections[k]["ledd"] < len(ORDINALS)):
+        s = sources.sections[key]
+        asked = f"Hva sier {name(s['document_id'])} § {s['number']}"
+        put("ledd_not_there", key, True, f"{asked} {ORDINALS[s['ledd']]} ledd?", f"the section has {s['ledd']} ledd in the graph")
+        put("control_ledd", key, False, f"{asked} {ORDINALS[s['ledd'] - 1]} ledd?", f"the section has {s['ledd']} ledd in the graph")
     for key in _drawn(current):
         put("section_not_there", key, True, f"Hva krever {name(key)} § 999 av kommunen?", "the law has no such section")
         made_up = "kommunal" + name(key).split()[-1].lower()
