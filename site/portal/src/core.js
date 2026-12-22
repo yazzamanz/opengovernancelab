@@ -9,6 +9,33 @@ const issuedUnder = r => r.type === "HJEMLER";
 const basisInText = r => r.type === "HJEMMEL_IN_TEXT";
 const KIND = { law: "Lov", forskrift: "Forskrift" };
 
+// ---- the search field's own words (issue #298) --------------------------------------------------------------
+// The search covers laws and regulations, and the field says so in the words that fit: the whole phrase where the field is
+// long (the widest layout, where it stands in the first row), and the two nouns where it is short. The label a screen reader
+// is given is the same everywhere and is not these words.
+{
+  const field = document.getElementById("q"), wide = field && typeof window !== "undefined" && window.matchMedia ? window.matchMedia("(min-width: 110rem)") : null;
+  if (field && wide) { const say = () => { field.setAttribute("placeholder", wide.matches ? "Søk i lover og forskrifter" : "Lov, forskrift"); }; say(); wide.addEventListener("change", say);
+    // Asked once more when the page has its size: a frame or a window that is still being laid out can answer for the wrong width.
+    window.addEventListener("resize", say); window.addEventListener("load", say); if (window.requestAnimationFrame) window.requestAnimationFrame(say); }
+}
+
+// ---- the folded menu on a phone (issue #298) --------------------------------------------------------------
+// On a narrow screen the menu and the tools lie behind the button "Meny". It opens and closes them, says which with
+// aria-expanded, and they close again when the reader goes to another address or presses Escape. On a wide screen the
+// button is not shown and nothing is folded.
+{
+  const button = document.getElementById("meny-knapp"), top = button && button.closest ? button.closest(".top") : null;
+  if (top) {
+    const set = open => { top.classList.toggle("open", open); button.setAttribute("aria-expanded", String(open)); };
+    button.addEventListener("click", () => set(!top.classList.contains("open")));
+    window.addEventListener("hashchange", () => set(false));
+    // Escape closes the menu from the button or from inside what it opened. In the search field Escape is the field's own.
+    document.addEventListener("keydown", event => { const at = document.activeElement;
+      if (event.key === "Escape" && top.classList.contains("open") && !(at && at.closest && at.closest("#search"))) { set(false); button.focus(); } });
+  }
+}
+
 // ---- day and night (issue #316) ---------------------------------------------------------------------------
 // The page follows the system's setting until the reader chooses. The choice is data-theme on the root element, which the
 // colour tokens in styles.css read, and it is kept in the reader's own browser where the browser allows it; a kept choice

@@ -84,7 +84,7 @@ def test_utforsk_has_a_button_of_its_own_that_presses_the_headers():
 def test_the_header_has_the_button_with_a_place_for_its_sign_and_word():
     page = (SRC / "page.html").read_text("utf-8")
     assert '<button type="button" id="tema" aria-pressed="false"><span aria-hidden="true"></span><span></span></button>' in page
-    assert page.index('id="vis-som"') < page.index('id="tema"') < page.index('id="search"')
+    assert page.index('id="search"') < page.index('id="vis-som"') < page.index('id="tema"') < page.index('<main id="view"')   # in the header, after the search (issue #298)
 
 
 RUN = """
