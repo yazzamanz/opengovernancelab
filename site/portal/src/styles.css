@@ -115,8 +115,11 @@
      open under them when the button is pressed. */
   @media (max-width: 40rem) {
     .top .wrap { gap: 8px 12px; padding-top: 8px; padding-bottom: 8px; }
-    .brand { flex: 1 1 0; min-width: 0; gap: 10px; } .brand span span { font-size: .74rem; line-height: 1.25; }
-    #meny-knapp { display: inline-flex; align-items: center; }
+    /* The name and its mark stay on one line whatever font the reader's machine has: with a wider font the mark fell to a
+       second line and the header grew by a row. The button and the sign are a little smaller to leave the name room. */
+    .brand { flex: 1 1 0; min-width: 0; gap: 8px; } .brand .mark { width: 32px; height: 32px; } .brand strong { white-space: nowrap; }
+    .brand span span { font-size: .74rem; line-height: 1.25; } .brand .beta { margin-left: 4px; padding: 1px 6px; }
+    #meny-knapp { display: inline-flex; align-items: center; padding: 8px 12px; }
     .fold { display: none; flex-basis: 100%; } .top.open .fold { display: block; } .top.open .tools { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
     #search { flex: 1 1 100%; } .top.open nav.fold { order: 6; } .top.open .tools { order: 7; }
     .top.open #meny { flex-direction: column; gap: 0; } .top.open #meny a { display: block; padding: 12px 2px; }
