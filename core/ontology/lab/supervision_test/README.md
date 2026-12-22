@@ -1,6 +1,12 @@
 # How the supervision reader is judged
 
-The reader in `ogl_ontology.supervision` lists sections of law whose words give a state body supervision, or a sanction, that a kommune can meet (issue #234). This folder holds the test of it. The reader, this question and the draw were committed before any drawn section was judged.
+The reader in `ogl_ontology.supervision` lists sections of law whose words give a state body supervision, or a sanction, that a kommune can meet (issue #234). This folder holds the test of it.
+
+## In what order
+
+By the builder's own account, the reader, this question and the draw were made before the drawn sections were judged. The history cannot prove it: all three came in one commit (`b12f642`), the builder's answers to the 146 sections were committed 71 seconds after it (`ef4bfcb`), and nothing in the repository says when they were written.
+
+While writing the reader, the builder had seen most of the sections it marks as over a kommune, and the sections DFØ lists. For the builder, those are not a test on unseen sections.
 
 ## The draw
 
@@ -34,7 +40,7 @@ With an empty list, `why_not` says why: `no_power` (the section gives no such po
 ## The files
 
 - `labels_builder.json`: the builder session's answers. The builder wrote the reader.
-- `labels.json`: a second reader's, a separate AI agent that got this question and the texts, and was not told which sections the reader marks. `labelled_counts.py` calls whoever reads second `qa`; this one is not the QA session.
+- `labels.json`: a second reader's, a separate AI agent that got this question and the texts, and was not told which sections the reader marks. It is not the QA session. `counts.json` files its answers under `second_reader`.
 - `dfo_2024_14_table_3.json`: the 23 laws DFØ lists, each with one section. The builder looked at these sections while writing the reader, so the number found is not a test on unseen sections.
 - `counts.json`: the figures, with checksums of the draw and the labels.
 

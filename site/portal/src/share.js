@@ -78,7 +78,7 @@ async function toClipboard(text, html) {   // rich text where the browser allows
   try { await navigator.clipboard.writeText(text); return true; } catch (error) { return false; }
 }
 function takeAway(name) {
-  if (!view.querySelector("h1") || view.querySelector(".takeaway")) return;
+  if (name === "tilgjengelighet" || !view.querySelector("h1") || view.querySelector(".takeaway")) return;
   const said = el("p", { class: "soft", role: "status", "aria-live": "polite" });
   const byHand = el("textarea", { rows: "8", readonly: "", "aria-label": "Teksten som skulle kopieres", hidden: "" });
   const done = (ok, text, words) => {   // where the browser will not copy, the text is put in a box the reader can copy from
@@ -190,12 +190,12 @@ function arrived(name) {
 const ANCHORS = ["bruk"];   // a place on the front page that old links point to
 // The menu names the five things the data holds and the two tools (issue #297). Every address the page knows belongs to
 // one item, and that item is marked as the current one, so a reader sees where they stand. The front page belongs to none.
-const MENU_OF = { search: "lover", section: "lover", document: "lover", "eu-act": "lover", changes: "lover", "changed-sections": "lover", "changed-doc": "lover",
+const MENU_OF = { lover: "lover", search: "lover", section: "lover", document: "lover", "eu-act": "lover", changes: "lover", "changed-sections": "lover", "changed-doc": "lover",
   screening: "lover", "screening-law": "lover", "screening-forskrift": "lover", "screening-doc": "lover",
   "service-types": "tjenester", "service-type": "tjenester", catalogue: "tjenester", "kostra-functions": "tjenester", "service-areas": "tjenester", "service-area": "tjenester",
-  kommune: "kommune", "service-area-kommune": "kommune", duties: "kommune", "duties-doc": "kommune",
+  kommune: "kommune", "service-area-kommune": "kommune", duties: "kommune", "duties-doc": "kommune", supervision: "kommune",
   "law-decisions": "stortinget", "law-decision": "stortinget", forms: "skjemaer", "forms-outside": "skjemaer", form: "skjemaer",
-  utforsk: "utforsk", lab: "lovlab", "om-dataene": "om", assistant: "om", bidra: "bidra" };
+  utforsk: "utforsk", lab: "lovlab", "om-dataene": "om", tilgjengelighet: "om", assistant: "om", bidra: "bidra" };
 function markMenu(name) {
   for (const a of document.querySelectorAll("[data-menu]")) { if (a.getAttribute("data-menu") === MENU_OF[name]) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); }
 }
@@ -205,7 +205,15 @@ function route() {
   if (name !== "feedback") markMenu(name);   // the form lies under the view that is shown, which keeps its mark
   if (name === "utforsk") { exploreView.open(); return; }  // the full-screen view lies over the page; every other address closes it
   exploreView.close();
-  if (name === "feedback") { document.getElementById("feedback").scrollIntoView(); document.getElementById("feedback-message").focus({ preventScroll: true }); return; }
+  if (name === "feedback") {
+    const there = () => { document.getElementById("feedback").scrollIntoView(); document.getElementById("feedback-message").focus({ preventScroll: true }); };
+    if (view.firstChild) { there(); return; }
+    // Opened directly, the form lies under the front page, also when that could not be made. While the page loads, the browser
+    // goes to the address's place by itself and takes the focus away again, so the form waits until that is done.
+    const loaded = document.readyState === "complete" ? null : new Promise(done => window.addEventListener("load", () => setTimeout(done, 0), { once: true }));
+    home().catch(fail).then(() => { arrived(""); return loaded; }).then(there);
+    return;
+  }
   // The last search does not stand above another page. #utforsk and #feedback return above: they lie over or under the
   // view that is shown and do not change it, so a search that is still on the page keeps its words in the field.
   if (name !== "search") document.getElementById("q").value = "";
@@ -213,9 +221,9 @@ function route() {
   show(el("p", { class: "soft", role: "status" }, "Henter …"));
   let shown = name;
   const go = name === "search" ? search(args[0], args.slice(1).join("/")) : name === "section" ? section(args.join("/")) : name === "document" ? documentView(args.join("/"))
-    : name === "eu-act" ? euAct(args.join("/")) : name === "assistant" ? assistantView() : name === "bidra" ? contributeView() : name === "om-dataene" ? aboutView() : name === "lab" ? (args.length ? labView(args.join("/")) : labHome()) : name === "kommune" ? kommuneView(args[0]) : name === "changes" ? changesView() : name === "changed-sections" ? changedSectionsView(args[0]) : name === "changed-doc" ? changedDocumentView(args[0]) : name === "service-types" ? serviceTypesView() : name === "service-type" ? serviceTypeView(args[0]) : name === "catalogue" ? catalogueView() : name === "kostra-functions" ? kostraFunctionsView(args[0]) : name === "service-areas" ? serviceAreasView() : name === "service-area-kommune" ? serviceAreaKommuneView(args[0], args[1]) : name === "service-area" ? serviceAreaView(args[0], args[1]) : name === "law-decisions" ? lawDecisionsView() : name === "law-decision" ? lawDecisionView(args[0]) : name === "duties" ? dutiesView(args[0]) : name === "duties-doc" ? dutiesDocument(args[0]) : name === "screening" ? screeningView(args[0], null) : name === "screening-law" ? screeningView(args[0], "law") : name === "screening-forskrift" ? screeningView(args[0], "forskrift")
-    : name === "screening-doc" ? screeningDocument(args[0], args[1]) : name === "form" ? formView(args.join("/")) : name === "forms" ? formsView(false, args.join("/")) : name === "forms-outside" ? formsView(true, args.join("/")) : (shown = "", home());   // an address the page does not know shows the front page, and is named as it
-  go.then(() => { if (name && name !== "search" && name !== "assistant" && name !== "bidra" && name !== "om-dataene") takeAway(name); arrived(shown); if (name) view.focus({ preventScroll: true }); })
+    : name === "eu-act" ? euAct(args.join("/")) : name === "assistant" ? assistantView() : name === "bidra" ? contributeView() : name === "om-dataene" ? aboutView() : name === "lover" ? lawsView() : name === "lab" ? (args.length ? labView(args.join("/")) : labHome()) : name === "kommune" ? kommuneView(args[0]) : name === "changes" ? changesView() : name === "changed-sections" ? changedSectionsView(args[0]) : name === "changed-doc" ? changedDocumentView(args[0]) : name === "service-types" ? serviceTypesView() : name === "service-type" ? serviceTypeView(args[0]) : name === "catalogue" ? catalogueView() : name === "kostra-functions" ? kostraFunctionsView(args[0]) : name === "service-areas" ? serviceAreasView() : name === "service-area-kommune" ? serviceAreaKommuneView(args[0], args[1]) : name === "service-area" ? serviceAreaView(args[0], args[1]) : name === "law-decisions" ? lawDecisionsView() : name === "law-decision" ? lawDecisionView(args[0]) : name === "duties" ? dutiesView(args[0]) : name === "duties-doc" ? dutiesDocument(args[0]) : name === "screening" ? screeningView(args[0], null) : name === "screening-law" ? screeningView(args[0], "law") : name === "screening-forskrift" ? screeningView(args[0], "forskrift")
+    : name === "supervision" ? supervisionView() : name === "screening-doc" ? screeningDocument(args[0], args[1]) : name === "form" ? formView(args.join("/")) : name === "forms" ? formsView(false, args.join("/")) : name === "forms-outside" ? formsView(true, args.join("/")) : name === "tilgjengelighet" ? accessibilityView() : (shown = "", home());   // an address the page does not know shows the front page, and is named as it
+  go.then(() => { if (name && name !== "search" && name !== "assistant" && name !== "bidra" && name !== "om-dataene" && name !== "lover") takeAway(name); arrived(shown); if (name) view.focus({ preventScroll: true }); })
     .catch(error => { fail(error); arrived(shown); if (name) view.focus({ preventScroll: true }); });  // after a change of view, the keyboard and a screen reader start at its top
   window.scrollTo(0, 0);
 }
@@ -225,7 +233,7 @@ document.getElementById("search").addEventListener("submit", event => {
 });
 // The suggestion form's area follows the view the reader stands on, until the reader has chosen one.
 const AREA_OF = { section: "paragraf", document: "paragraf", search: "sok", "law-decisions": "historikk", "law-decision": "historikk", "eu-act": "eu", forms: "skjema", "forms-outside": "skjema", form: "skjema",
-  kommune: "kommune", duties: "kommune", "duties-doc": "kommune", "service-types": "kommune", "service-type": "kommune", "service-areas": "kostnad", "service-area": "kostnad", "service-area-kommune": "kostnad", "kostra-functions": "kostnad",
+  kommune: "kommune", duties: "kommune", "duties-doc": "kommune", supervision: "kommune", "service-types": "kommune", "service-type": "kommune", "service-areas": "kostnad", "service-area": "kostnad", "service-area-kommune": "kostnad", "kostra-functions": "kostnad",
   lab: "lab", changes: "endringer", "changed-sections": "endringer", "changed-doc": "endringer", assistant: "assistent", screening: "paragraf", catalogue: "skjema" };
 {
   const area = document.getElementById("feedback-area");

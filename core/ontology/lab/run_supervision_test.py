@@ -116,7 +116,7 @@ def main(argv: list[str] | None = None) -> int:
     print(json.dumps({"counts": found["counts"], "pool": sample["_pool"], "figures": {reader: figures(sample, labels[reader]) for reader in READERS},
                       "scaled_up": {reader: {"marked_by_general_words": scaled_up(sample, labels[reader], GENERAL), "not_marked": scaled_up(sample, labels[reader], UNMARKED)}
                                     for reader in READERS},
-                      "readers_differ_on": [s for s in both if sorted(labels["builder"][s]["kinds"]) != sorted(labels["qa"][s]["kinds"])],
+                      "readers_differ_on": [s for s in both if sorted(labels["builder"][s]["kinds"]) != sorted(labels["second_reader"][s]["kinds"])],
                       "dfo_2024_14_table_3": against_dfo(found)}, ensure_ascii=False, indent=1))
     if args.record:
         if wrong := record(HERE, METHOD, METHOD_VERSION, {}, args.record):

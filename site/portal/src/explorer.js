@@ -1,18 +1,25 @@
 // ---- the explorer: a section at the centre of what it is connected to ----------------------------------------
-// The reader's path through the graph, so that every step can be taken back. Kept in memory for the visit only.
-const trail = [];
+// The reader's last pages (issue #299): what the history trail above the pages became. They are listed on the start page under "Sist sett", newest
+// first, and no longer stand above every page: a page has one breadcrumb, and it says where the thing sits, not where the
+// reader has been. The list is kept in this browser only (localStorage), and where the browser keeps nothing, for the visit.
+const SEEN = "lovgraf.sist", SEEN_MOST = 8;
+let trail = [];
+function seen() {
+  let raw = null, kept = null;
+  try { raw = localStorage.getItem(SEEN); } catch (error) { return trail; }   // a browser that keeps nothing: the visit's own list
+  try { kept = JSON.parse(raw || "[]"); } catch (error) { return []; }        // something else wrote there
+  // Only what this page itself wrote is shown: an address inside the page, and a name that is words.
+  return Array.isArray(kept) ? kept.filter(t => t && typeof t.hash === "string" && t.hash.charAt(0) === "#" && typeof t.label === "string" && t.label).slice(0, SEEN_MOST) : [];
+}
 function visit(label) {
   const hash = location.hash;
-  const at = trail.findIndex(t => t.hash === hash);
-  if (at >= 0) trail.splice(at);
-  trail.push({ hash, label });
-  if (trail.length > 7) trail.shift();
+  if (!hash || !label) return;
+  trail = [{ hash, label }, ...seen().filter(t => t.hash !== hash)].slice(0, SEEN_MOST);
+  try { localStorage.setItem(SEEN, JSON.stringify(trail)); } catch (error) { /* kept for this visit only */ }
 }
-function trailBar() {
-  if (trail.length < 2) return null;
-  return el("nav", { class: "trail", "aria-label": "Din sti hit" }, el("span", { class: "soft" }, "Din sti: "),
-    el("ol", {}, trail.map((t, i) => el("li", {}, i === trail.length - 1 ? el("span", { "aria-current": "page" }, t.label) : el("a", { href: t.hash }, t.label)))));
-}
+function forgetSeen() { trail = []; try { localStorage.removeItem(SEEN); } catch (error) { /* nothing was kept */ } }
+// The history no longer stands on the pages. The views still ask for it where it stood, and get nothing.
+function trailBar() { return null; }
 const sectionName = number => sectionHead(number, "art. ");
 // The name of a section on a page that holds its title: a part is named by its label, cut short, so no chapter its
 // title does not carry is made up (QA on PR 237).
@@ -76,11 +83,14 @@ function focusGraph(centre, groups) {
   const lines = svg("g", {}), nodes = svg("g", {});
   let slot = 0;
   const place = () => at[slot++];
-  const box = (x, y, w, h, cls, first, second, hash, title, onClick) => {
-    first = fitted(first, w - 16, "600 13px");   // the sizes of .n1 and .n2 in styles.css
-    second = second && fitted(second, w - 16, "400 11.5px");
+  const box = (x, y, w, h, cls, whole, under, hash, kind, onClick) => {
+    const first = fitted(whole, w - 16, "600 13px"), second = under && fitted(under, w - 16, "400 11.5px");   // the sizes of .n1 and .n2 in styles.css
+    // The name of a box holds the words it shows, as they are shown, so that a reader who speaks to the machine can say what
+    // they see (WCAG 2.5.3). Where the box has cut them, the whole follows.
+    const shownAs = first + (second ? " " + second : ""), all = whole + (under ? ", " + under : "");
+    const title = kind + (first === whole && (second || "") === (under || "") ? shownAs : shownAs + " (" + all + ")");
     const inner = [svg("rect", { x: x - w / 2, y: y - h / 2, width: w, height: h, rx: 8, class: "node " + cls }),
-      svg("text", { x, y: second ? y - 3 : y + 5, "text-anchor": "middle", class: "n1" }, first), second ? svg("text", { x, y: y + 14, "text-anchor": "middle", class: "n2" }, second) : null];
+      svg("text", { x, y: second ? y - 3 : y + 5, "text-anchor": "middle", class: "n1" }, first), " ", second ? svg("text", { x, y: y + 14, "text-anchor": "middle", class: "n2" }, second) : null];
     if (!hash && !onClick) return svg("g", {}, svg("title", {}, title), inner);
     const a = svg("a", { href: hash ? "#" + hash : "#", "aria-label": title }, svg("title", {}, title), inner);
     if (onClick) a.addEventListener("click", event => { event.preventDefault(); onClick(); });
@@ -91,16 +101,16 @@ function focusGraph(centre, groups) {
     for (const n of g.picked) {
       const { x, y, end } = place();
       lines.append(svg("line", { x1: cx, y1: cy, x2: end[0], y2: end[1], class: "edge " + kind.cls + " " + kind.line }));
-      nodes.append(box(x, y, 168, 46, kind.cls, n.label, n.sub, n.hash, kind.label + ": " + n.label + (n.sub ? ", " + n.sub : "")));
+      nodes.append(box(x, y, 168, 46, kind.cls, n.label, n.sub, n.hash, kind.label + ": "));
     }
     if (g.nodes.length > g.picked.length) {
       const { x, y, end } = place();
       lines.append(svg("line", { x1: cx, y1: cy, x2: end[0], y2: end[1], class: "edge " + kind.cls + " " + kind.line }));
       nodes.append(box(x, y, 168, 46, kind.cls + " more", "+ " + number(g.nodes.length - g.picked.length) + " til", "se listen under", null,
-        kind.label + ": " + (g.nodes.length - g.picked.length) + " til, se listen under", () => { const t = document.getElementById("liste-" + g.key) || document.getElementById("liste-alle"); if (t) { t.scrollIntoView(); t.focus({ preventScroll: true }); } }));
+        kind.label + ": ", () => { const t = document.getElementById("liste-" + g.key) || document.getElementById("liste-alle"); if (t) { t.scrollIntoView(); t.focus({ preventScroll: true }); } }));
     }
   }
-  nodes.append(box(cx, cy, 210, 58, "centre", centre.label, centre.sub, null, centre.label));
+  nodes.append(box(cx, cy, 210, 58, "centre", centre.label, centre.sub, null, ""));
   root.append(lines, nodes);
   const legend = el("ul", { class: "legend", "aria-label": "Tegnforklaring" }, shown.map(g => el("li", {}, el("span", { class: "swatch " + KINDS_OF_LINK[g.key].cls + " " + KINDS_OF_LINK[g.key].line, "aria-hidden": "true" }), KINDS_OF_LINK[g.key].label + " (" + number(g.nodes.length) + ")")));
   return el("figure", { class: "graphbox" }, root, legend);
@@ -154,7 +164,7 @@ async function section(id) {
   const ownRefs = henviser.filter(n => n.doc === d.id).length;
   const layer3 = el("div", {}, el("p", { class: "soft" }, regs.length ? "Henter …" : "Ingen forskrifter er gitt med hjemmel her, så det er ikke noe neste ledd å telle."));
   const impact = el("section", { class: "impact", "aria-labelledby": "impact-title" },
-    el("p", { class: "overline" }, "Verdieksempel 1 · grunnlag for konsekvensanalyse"),
+    el("p", { class: "overline" }, "Grunnlag for konsekvensanalyse"),
     el("h3", { id: "impact-title" }, "Hva henger sammen med " + name),
     el("p", { class: "soft" }, "Tellingen følger lenkene utover fra paragrafen, ett ledd om gangen. Den sier hva som er knyttet til bestemmelsen, ikke hva en endring vil bety."),
     el("ol", { class: "layers" },
@@ -178,7 +188,7 @@ async function section(id) {
     s.number_first ? el("p", { class: "soft" }, "Denne posten står for paragrafene " + s.number_first + " til " + s.number_last + ".") : null,
     el("div", { class: "explorer" },
       el("div", { class: "not-in-note" }, el("p", { class: "overline" }, "Utforsker"), el("h2", { class: "small" }, "Paragrafen og det den henger sammen med"),
-        el("p", { class: "soft" }, "Velg en boks for å sette den i midten. Stien øverst viser veien du har gått."), focusGraph({ label: name, sub: law }, groups)),
+        el("p", { class: "soft" }, "Velg en boks for å sette den i midten."), focusGraph({ label: name, sub: law }, groups)),
       impact),
     el("details", { class: "lawtext", open: s.text && s.text.length < 1200 ? "" : null }, el("summary", {}, "Paragrafens tekst"),
       s.text ? el("div", { class: "text" }, s.text) : el("p", { class: "soft" }, "Ingen tekst i datagrunnlaget for denne paragrafen.")),
