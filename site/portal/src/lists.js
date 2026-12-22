@@ -278,13 +278,13 @@ async function dutiesView(asked) {
   foot(body);
 }
 async function dutiesDocument(id) {
-  const [doc, body] = await Promise.all([api("/documents/" + enc(id), { brief: 1 }), all("/documents/" + enc(id) + "/duties")]);
+  const [doc, body] = await Promise.all([api("/documents/" + enc(id)), all("/documents/" + enc(id) + "/duties")]);
   const d = doc.data;
   visit(short(docName(d.title, d.short_title), 24) + " · pliktkandidater");
   show(trailBar(), el("p", {}, el("span", { class: "tag draft merke-utkast" }, "Første utkast"), notReviewed(), " ", inForceTag(d.in_force_state, d.in_force_next, d.kind, d.in_force_decree || d.in_force_decrees)),
     el("p", { class: "overline" }, "Paragrafer som kan legge en plikt på kommunen"), el("h1", { class: "small" }, docName(d.title, d.short_title)),
     el("p", { class: "lead" }, number(body.data.length) + " av " + number(d.sections) + " paragrafer er kandidater. Setningen programmet reagerte på, står i hver rad. Ingen er validert av en person."),
-    el("p", {}, link("document/" + enc(id), d.kind === "law" ? "Åpne loven" : "Åpne forskriften"), " · ", link(DUTY_KIND[kindOfId(id)].address, DUTY_KIND[kindOfId(id)].back)),
+    el("p", {}, link("document/" + enc(id), d.kind === "law" ? "Åpne loven" : "Åpne forskriften"), " · ", link(DUTY_KIND[kindOfId(id)].address, DUTY_KIND[kindOfId(id)].back)), atLovdata(d),
     dutyNote(id),
     caveats(body),
     el("p", { class: "soft" }, "Rekkefølgen er din egen: tabellen sorterer på det du velger, og vurderer ingenting. Slaget er satt av faste regler over ordene i setningen, ikke av en person."),
@@ -449,14 +449,14 @@ async function screeningView(by, kind) {
 }
 async function screeningDocument(id, by) {
   by = COUNTS[by] ? by : "regulations_under";
-  const [doc, body] = await Promise.all([api("/documents/" + enc(id), { brief: 1 }), all("/documents/" + enc(id) + "/screening", { by })]);
+  const [doc, body] = await Promise.all([api("/documents/" + enc(id)), all("/documents/" + enc(id) + "/screening", { by })]);
   const d = doc.data, withForms = body.data.some(r => r.forms !== null && r.forms !== undefined);
   visit(short(docName(d.title, d.short_title), 26) + " · tellinger");
   show(trailBar(), el("p", {}, el("span", { class: "tag draft merke-utkast" }, "Første utkast"), withForms ? licenceNotConfirmed() : null),
     el("p", { class: "overline" }, "Tellinger per paragraf"), el("h1", { class: "small" }, docName(d.title, d.short_title)),
     el("p", { class: "lead" }, number(body.data.length) + " av " + number(d.sections) + " paragrafer har minst én telling. Paragrafer uten noen telling står ikke i listen."),
     el("p", { class: "soft" }, "En forskrift med hjemmel i en paragraf er også et dokument som viser til den. Det første tallet er derfor en del av det andre; de to kan ikke legges sammen."),
-    el("p", {}, link("document/" + enc(id), "Åpne dokumentet"), " · ", link("screening/" + by, "Tilbake til alle dokumenter")),
+    el("p", {}, link("document/" + enc(id), "Åpne dokumentet"), " · ", link("screening/" + by, "Tilbake til alle dokumenter")), atLovdata(d),
     countChoice("screening-doc/" + enc(id), by, withForms, body.provenance.some(p => p.input === "kommune_duties")),
     caveats(body),
     el("ol", { class: "list" }, body.data.map(r => el("li", {}, link("section/" + enc(r.section_id), sectionLabel(r.number, r.title)), el("div", {}, countLine(r))))),
@@ -474,7 +474,7 @@ const commentLicence = body => [...new Set(body.provenance.map(p => p.attributio
 const issuersOf = rows => [...new Set(rows.map(r => r.issuer))].map(i => i + "s").join(" og ");
 // The answer with some of its rows, and only the sources those rows were read from.
 const someOf = (body, rows) => ({ ...body, data: rows, provenance: body.provenance.filter(p => rows.some(r => r.input === p.input)) });
-const STATEMENT_INPUTS = ["nav_statements"];
+const STATEMENT_INPUTS = ["nav_statements", "bufdir_statements"];
 const isStatement = r => STATEMENT_INPUTS.includes(r.input);   // a public body's answer to a question about the law: short, and many to a section
 const isComment = r => r.comment_characters > 0;   // the other rows are documents that name the section (issue #152)
 function commentsBlock(body) {
@@ -496,6 +496,16 @@ function commentsOnly(body) {
         ? el("details", { class: "lawtext" }, el("summary", {}, "Vis hele kommentaren (" + number(c.comment.length) + " tegn)"), el("div", { class: "text" }, c.comment))
         : el("div", { class: "text" }, c.comment))));
 }
+// Pages on a publisher's list that this build could not read (api.comments_not_read). Where rows are shown this stands among
+// the caveats. Where none are, one of those pages may be why, and nothing in the data says for which section: so it is said on all.
+const saysNotRead = line => line.includes("kunne ikke leses da dataene ble hentet");
+function notReadBlock(body, what) {
+  const lines = body ? (body.caveats_nb || []).filter(saysNotRead) : [];
+  return lines.length ? el("section", { class: "group", id: "liste-ikke-lest", tabindex: "-1", "aria-label": "Rundskriv og veiledere som ikke er lest" },
+    el("h3", {}, "Rundskriv og veiledere"),
+    el("p", { class: "soft" }, "Vi har ikke funnet noen henvisning til " + what + " i dokumentene som er lest. Ikke alle sidene kunne leses:"),
+    el("div", { class: "note", role: "note" }, el("ul", {}, lines.map(line => el("li", {}, line))))) : null;
+}
 // The rundskriv and veiledere that name the section: one entry for each document, with the pages of it that do. The kind of
 // document, its date and its status are the publisher's words. Whether it is binding is said only in the document's own words.
 function documentsIn(rows) {
@@ -512,9 +522,10 @@ function guidanceBlock(body) {
     documents.map(pages => {
       const first = pages[0];
       return el("article", { class: "comment" },
-        el("p", {}, el("a", { href: first.document_url, rel: "noopener" }, first.rundskriv_title), " · " + first.issuer + " · utgiveren kaller det «" + first.document_kind + "»" + (first.publisher_status ? " og oppgir status «" + first.publisher_status + "»" : "")),
+        el("p", {}, el("a", { href: first.document_url, rel: "noopener" }, first.rundskriv_title), " · " + first.issuer + (first.document_kind ? " · utgiveren kaller det «" + first.document_kind + "»" : "") + (first.publisher_status ? " · utgiveren oppgir status «" + first.publisher_status + "»" : "")),
+        first.publisher_notice ? el("p", {}, first.issuer + " skriver øverst på siden, om dokumentet er oppdatert: ", first.publisher_notice.split("\n").map((line, i) => [i ? " " : "", el("q", {}, line)]), " (lest " + day(first.publisher_notice_read) + ")") : null,
         el("ul", { class: "list" }, pages.map(r => el("li", {}, el("a", { href: r.section_url, rel: "noopener" }, r.chapter_heading || r.heading),
-          " · " + (r.link_basis === "publisher_link" ? "utgiveren lenker til paragrafen" : "nevner «" + r.cited_as + "»"), r.last_changed ? " · sist endret " + day(r.last_changed) : " · uten dato",
+          " · " + (r.link_basis === "publisher_link" ? "utgiveren lenker til paragrafen" : "nevner «" + r.cited_as + "»"), r.last_changed ? " · sist endret " + day(r.last_changed) : r.published ? " · datert " + day(r.published) : " · uten dato",
           r.section_changed_since ? el("div", { class: "soft" }, "Paragrafen er endret etter det (" + day(r.section_changed_since) + "). Siden kan gjelde den gamle ordlyden.") : null))),
         el("p", { class: "soft" }, first.binding_words ? ["Om det er bindende, sier dokumentet selv: ", el("q", {}, first.binding_words)]
           : "Vi fant ingen setning der dokumentet selv sier om det er bindende."));
@@ -540,7 +551,7 @@ const documentWords = rows => rows.every(isStatement) ? "tolkningsuttalelser" : 
 // On a law's page: how many of its sections have a comment or are named in a rundskriv or veileder, and a link to each.
 function commentedSections(body) {
   const comments = body.data.filter(isComment), guidance = body.data.filter(r => !isComment(r));
-  return el("div", {}, comments.length ? commentedOnly(someOf(body, comments)) : null, guidance.length ? guidedSections(someOf(body, guidance)) : null);
+  return el("div", {}, comments.length ? commentedOnly(someOf(body, comments)) : null, guidance.length ? guidedSections(someOf(body, guidance)) : null, caveats(body));
 }
 function guidedSections(body) {
   const bySection = new Map();

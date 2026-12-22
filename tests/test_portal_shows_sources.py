@@ -20,7 +20,6 @@ SRC = Path(__file__).resolve().parents[1] / "site" / "portal" / "src"
 NOT_SHOWN = {
     "/v1/forms-not-in-packs": "the forms page makes the same list from /v1/form-links, with the box for bases that are not in the data",
     "/v1/documents/{id}/eu-act-mentions": "each single mention, for machines; the document's page shows them per act from /v1/documents/{id}/eu-acts",
-    "/v1/sections/{id}/kostra-indicators": "new in PR #422, which leaves the section page's part to the session that builds the page (persona task P-2)",
     "/v1/lookup": "for machines that have an address or a citation; the page's search answers a reader",
 }
 
@@ -28,7 +27,6 @@ NOT_SHOWN = {
 _ID = "an id or a file name that ties rows together, for machines"
 _VERSION = "which version of this project's reader made the row; the build is stopped when it is not the version that was measured"
 _ANOTHER = "the page shows the same fact from another column or from the answer that joins it"
-_PAGE_TO_COME = "the answer has no page yet (see its route in NOT_SHOWN)"
 _NOT_LIVE = "no text a language model wrote is in the live build, so there is nothing to show yet"
 NOT_NAMED = {
     ("form", "owner_organisation_number"): _ID, ("form", "source_uri"): _ID, ("kor_duty", "owner_organisation_number"): _ID,
@@ -57,10 +55,9 @@ NOT_NAMED = {
     ("document_indicator", "sections_with_a_note"): "a count for machines; the document's own list of changes shows the notes",
     ("document", "valid_from"): "sent to the page under a shorter name, for the lab",
     ("storting_vote", "alternative_to"): "Stortinget gives an id only; the page says that alternatives stand as two rows",
-    **{("section_kostra_indicator", name): _PAGE_TO_COME for name in (
-        "table_number", "table_title", "table_page", "contents_code", "contents_label", "dimensions", "kommuner_above_zero", "kommuner_zero",
-        "kommuner_without_figure", "sum_over_kommuner", "tie_basis")},
-    **{("section_kostra_indicator_kommune", name): _PAGE_TO_COME for name in ("indicator_id", "ssb_mark")},
+    ("section_kostra_indicator", "contents_code"): _ID, ("section_kostra_indicator_kommune", "indicator_id"): _ID,
+    ("section_kostra_indicator", "dimensions"): "the exact cell asked for in SSB's table, for machines; the page names the figure and the table",
+    ("section_kostra_indicator", "sum_over_kommuner"): "for the build's checks; the page shows each kommune's figure",
     **{("model_text", name): _NOT_LIVE for name in ("written_on", "generated_by", "outcome", "premise_findings", "claims")},
 }
 
