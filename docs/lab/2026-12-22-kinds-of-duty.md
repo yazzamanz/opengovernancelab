@@ -34,6 +34,8 @@ Weighed by how many sentences each kind has, 0.72 (builder) and 0.69 (second rea
 
 The level: `activity` was right in 76 of 80 by both readers, `service` in 14 of 19, `input` in 19 and 27 of 30. Where the rules said `unknown`, the readers found a level in 16 and 17 of 26.
 
+**A third reading.** The project's QA session later judged the same 155 sentences without seeing these answers (review of PR 369): 0.66 of the sentences given a kind got the right one, weighed the same way. It gives the same kind as the builder on 137 and as the second reader on 147. It finds 12 of the 15 norms right.
+
 ## The overview
 
 Candidates (sections) of each kind. A section with sentences of two kinds is counted under both, and laws and regulations are not added.
@@ -59,6 +61,14 @@ Candidates (sections) of each kind. A section with sentences of two kinds is cou
 - **Norm depends on one question.** Eight of the 15 are the smallest size of a kommunestyre or fylkesting (kommuneloven § 5-5). The builder calls that organisation, the second reader a norm. A person should decide; the test's README proposes a rule for the next count.
 - **Checking papers is not supervision.** "Kontrollere" is read as supervision unless a few words say otherwise, and 3 of the 4 wrong are checks in the kommune's own case.
 - **Unknown hides duties.** 7 of 15 state one, with a verb the rules do not know ("rangere", "tildele").
+
+**For version 2**, faults all three readings agree on:
+
+- "Sørge for at X samarbeider" is organisation, not a task.
+- "Kontrollere at" and "kontrollere om" in the kommune's own case are process, not supervision.
+- "Gi informasjon om retten" is process, not a right.
+- "Ha fagutdannet biblioteksjef" is competence, not organisation.
+- "Opprette og føre register" is documentation, not organisation.
 
 The rules were not changed after the labels were read. A change needs a new version and a new draw.
 

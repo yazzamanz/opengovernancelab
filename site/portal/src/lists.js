@@ -115,7 +115,7 @@ function dutyKinds(page) {
     el("tbody", {}, rows.map(r => el("tr", {}, el("th", { scope: "row" }, words[r[name]], " ", el("span", { class: "soft" }, means[r[name]])), el("td", {}, number(r.candidates)), test ? el("td", {}, tested(r)) : null)))));
   return el("section", { class: "group" }, el("h2", { class: "small" }, "Hva slags plikter"), el("p", {}, notReviewed(), " Slag og nivå er satt av faste regler over ordene i setningen, ikke av en person."),
     table("Slag", page.kinds, "kind", DUTY_KINDS, DUTY_KIND_MEANS, true), table("Nivå", page.chain_levels, "chain_level", CHAIN_LEVELS, CHAIN_LEVEL_MEANS),
-    el("p", { class: "soft" }, "Tallene er paragrafer av " + number(page.candidates) + " kandidater. En paragraf med setninger av flere slag er talt under hvert av dem, så radene kan ikke legges sammen. Innsats styrer kommunen mest, tjeneste minst. «Riktig i test» er hvor mange trukne setninger to KI-lesere ga samme slag som reglene; to tall betyr at de to var uenige."));
+    el("p", { class: "soft" }, "Tallene er paragrafer av " + number(page.candidates) + " kandidater. En paragraf med setninger av flere slag er talt under hvert av dem, så radene kan ikke legges sammen. «Riktig i test» er hvor mange trukne setninger to KI-lesere ga samme slag som reglene; to tall betyr at de to var uenige."));
 }
 function dutyItem(r) {
   return el("li", {}, link("section/" + enc(r.section_id), sectionLabel(r.section_number, r.section_title)),

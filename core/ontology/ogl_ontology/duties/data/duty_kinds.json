@@ -236,8 +236,8 @@
     "en": "input"
    },
    "skos:definition": {
-    "nb": "Det som går inn: folk, kompetanse, mengde. Styrer mest.",
-    "en": "What goes in: people, competence, amounts. Steers the most."
+    "nb": "Det som går inn: folk, kompetanse, mengde.",
+    "en": "What goes in: people, competence, amounts."
    },
    "skos:inScheme": {
     "@id": "https://opengovernancelab.no/law-graph/duty-chain-level"
