@@ -122,7 +122,7 @@ function formsAnalysis(rows) {
   const group = keys => { const by = new Map(); for (const r of rows) for (const k of keys(r)) by.set(k, [...(by.get(k) || []), r]);
     return [...by].map(([name, list]) => ({ name, forms: list.length, bodies: new Set(list.map(r => r.owner_name)).size, hours: hours(list) })).sort((a, b) => b.hours - a.hours || a.name.localeCompare(b.name, "nb")); };
   const share = h => total ? number(Math.round(1000 * h / total) / 10) + " %" : "–";
-  const table = (caption, head, list, middle, value) => el("div", { class: "figures-wrap" }, el("table", { class: "figures" }, el("caption", {}, caption),
+  const table = (caption, head, list, middle, value) => el("div", { class: "figures-wrap", tabindex: "0", role: "region", "aria-label": caption }, el("table", { class: "figures" }, el("caption", {}, caption),
     el("thead", {}, el("tr", {}, [head, "Timer i året", "Skjemaer", middle].map(h => el("th", { scope: "col" }, h)))),
     el("tbody", {}, list.map(r => el("tr", {}, el("th", { scope: "row" }, r.name), el("td", {}, number(Math.round(r.hours))), el("td", {}, number(r.forms)), el("td", {}, value(r)))))));
   const bodies = group(r => [r.owner_name || "ukjent"]), kinds = group(r => r.asks_for), dead = rows.filter(r => r.web_link_not_found_on), reusing = rows.filter(r => r.reuses.length);
