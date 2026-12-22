@@ -33,7 +33,7 @@ Not looked into further, though robots.txt let their pages be read on the same d
 
 ## What could be tied
 
-The first full reading was not finished when this was written: 417 of the 1,378 decisions the sitemap lists from 2021 on, those of the full bench from 2026 back to 2023, and 1,067 of the 2,509 recommendations, the newest first (back to 2016-2017).
+The first full reading was not finished when this was written: 417 of the 1,378 decisions the sitemap lists from 2021 on, all from 2023 to 2026, and 1,067 of the 2,509 recommendations, the newest first (back to 2016-2017).
 
 | | Decisions | Recommendations |
 |---|---|---|
