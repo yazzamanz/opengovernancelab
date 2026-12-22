@@ -9,7 +9,8 @@ mostly from statsforvaltere, under "Uttalelser og presiseringer til rundskrivet"
 - the sentences that hold a §, for reading citations in the build (``ogl_publish.citedin``). Where the letter has a heading for the
   directorate's own assessment, only the sentences after it: what the asker wrote before it is not the directorate's.
 
-The rest is dropped and counted. The build publishes the title, theme, date, address and citations, and no sentence.
+The rest is dropped and counted. The build publishes the title, theme, date, address and citations, and a sentence only when it
+speaks of the law in general (``ogl_publish.quoting``, issue #456).
 ``PERSON`` stops the run at a title that holds a national identity number or says who signed: the 134 titles were read on
 22 Dec 2026 and none names a private person, and a new one of that kind is for a person to look at.
 

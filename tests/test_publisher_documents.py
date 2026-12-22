@@ -5,6 +5,7 @@ No network but a server on this machine.
 
 from __future__ import annotations
 
+import dataclasses
 import http.server
 import importlib.util
 import json
@@ -247,6 +248,22 @@ def test_the_rules_are_the_connectors_and_the_cut_that_follows_it(tmp_path, monk
     other.write_text("another reader", "utf-8")
     monkeypatch.setattr(pd.citedin, "__file__", str(other))
     assert pd.rules_sha256(("udir.guidance",)) != now
+
+
+def test_the_rules_are_also_what_may_be_quoted_so_that_a_change_there_reads_every_page_anew(tmp_path, monkeypatch):
+    """A page kept from before has the quotes of the day it was read; without this a changed rule would not reach it for weeks (issue #456)."""
+    now = pd.rules_sha256(("udir.guidance",))
+    with monkeypatch.context() as patch:
+        other = tmp_path / "quoting.py"
+        other.write_text("other rules", "utf-8")
+        patch.setattr(pd.quoting, "__file__", str(other))
+        assert pd.rules_sha256(("udir.guidance",)) != now
+    assert pd.rules_sha256(("udir.guidance",)) == now
+    for flag in ("letters", "from_pdf", "paragraphs"):
+        with monkeypatch.context() as patch:
+            udir = pd.PUBLISHERS["udir_guidance"]
+            patch.setitem(pd.PUBLISHERS, "udir_guidance", dataclasses.replace(udir, **{flag: not getattr(udir, flag)}))
+            assert pd.rules_sha256(("udir.guidance",)) != now, flag
 
 
 class _Connector:
