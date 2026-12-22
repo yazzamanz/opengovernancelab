@@ -62,6 +62,7 @@ export const ROUTES = [
   { name: "kommune", at: "kommune" },
   { name: "kommune-chosen", at: "kommune/0301" },
   { name: "krav", from: "kommune-chosen" },
+  { name: "decision", from: "kommune-chosen" },
   { name: "duties", at: "duties" },
   { name: "duties-forskrift", at: "duties/forskrift" },
   { name: "duties-doc", from: "duties" },

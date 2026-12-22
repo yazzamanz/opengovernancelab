@@ -22,7 +22,7 @@ function shortGroups(root) {
     if (node.nodeType !== 1 || node.matches(LEFT_OUT) || node.matches(SHORT_OUT)) return;
     if (node.matches(".note")) { if (node.parentNode !== root) for (const text of boxWords(node)) add({ kind: "p", text }); return; }
     if (node.matches("table")) {
-      for (const tr of node.querySelectorAll("tr")) { if (tr.closest("[hidden]")) continue;
+      for (const tr of node.querySelectorAll("tr")) { if (tr.closest("[hidden]") || (tr.closest("thead") && tr.nextElementSibling)) continue;   // of two rows of heads, the last has the names
         const cells = [...tr.children].slice(0, SHORT_COLUMNS).map(oneLine); if (cells.some(Boolean)) add({ kind: "row", head: Boolean(tr.closest("thead")), item: true, cells, text: cells.join(" | ") }); }
       return; }
     if (node.matches("li.stat")) { const part = c => { const n = node.querySelector("." + c); return n ? oneLine(n) : ""; };
@@ -37,7 +37,7 @@ function shortGroups(root) {
     for (const child of node.children) walk(child);
   };
   const h1 = root.querySelector("h1");   // what stands before the heading is the page's marks and the way to it
-  for (const child of root.children) if (!(h1 && h1.compareDocumentPosition(child) & 2)) walk(child);
+  for (const child of root.children) if (!(h1 && h1.compareDocumentPosition(child) & 2) && !child.matches(".kommunehode")) walk(child);
   // Small print that ends the page, outside its sections, is said of the whole page.
   const last = groups[groups.length - 1].lines, ending = [];
   while (groups.length > 1 && last.length && last[last.length - 1].loose) ending.unshift(last.pop().text);
@@ -49,9 +49,11 @@ function shortSource() {
   return (from ? oneLine(from) + ". " : "") + "Hentet via Lovgraf Norge, et privat initiativ: " + hereIs() + " (" + new Date().toLocaleDateString("nb-NO") + (pill && !pill.hidden ? "; " + pill.textContent.replace(" · ", ", ") : "") +
     "). «Ikke validert» betyr at ingen fagperson har gått gjennom det. Notatet er ikke en juridisk vurdering.";
 }
+// The page's head, where it is a box of its own round the heading (the kommune page): its marks are the page's.
+const headOf = h1 => { let node = h1; while (node.parentNode && node.parentNode !== view) node = node.parentNode; return node.matches("header, .kommunehode") ? node : h1; };
 // The note's lines: the heading, the page's own marks, what fits, what is said of the whole page, and the source.
 function shortLines() {
-  const h1 = view.querySelector("h1"), marks = [...view.querySelectorAll(".tag")].filter(t => (h1.contains(t) || (h1.compareDocumentPosition(t) & 2)) && !t.closest(LEFT_OUT)).map(t => "[" + t.textContent.trim() + "]");
+  const h1 = view.querySelector("h1"), marks = [...view.querySelectorAll(".tag")].filter(t => (h1.contains(t) || (h1.compareDocumentPosition(t) & 2) || headOf(h1).contains(t)) && !t.closest(LEFT_OUT)).map(t => "[" + t.textContent.trim() + "]");
   const { always, groups, whole } = shortGroups(view), size = lines => lines.reduce((n, l) => n + l.text.length + 4, 0);
   const head = [{ kind: "h1", text: headingText(h1) }, ...(marks.length ? [{ kind: "p", text: marks.join(" ") }] : [])];
   const ends = [...[...view.querySelectorAll("[data-short-end]")].map(n => n.getAttribute("data-short-end")), ...(always.length ? ["Les dette først: " + always.join(" ")] : []), shortSource()].map(text => ({ kind: "p", text }));

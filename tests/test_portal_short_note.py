@@ -77,7 +77,7 @@ def test_the_care_note_begins_with_the_figures_and_keeps_what_they_do_not_say(no
 
 
 # What a list, a table or a count needs said about it. The list may be cut; these words may not (QA on PR 480).
-LIMITS = {"kommune": ["Tallene gjelder hele tjenesteområdet, ikke en enkelt paragraf."],
+LIMITS = {"kommune": ["Lovtallene er like for alle kommuner og sier ikke noe om hvordan"],
           "type": ["Det er prosjektet som har vurdert hva hver paragraf handler om. Det er ikke noe loven eller en myndighet har sagt."],
           "kinds": ["«Riktig i test» er", "KI-lesere"], "decisions": ["Sesjonene som er lest fra Stortinget:"], "form": ["Det betyr ikke at loven eller forskriften er opphevet."]}
 
@@ -111,8 +111,8 @@ def test_a_chart_goes_into_the_whole_note_with_its_values(notes):
 
 @needs_chrome
 def test_a_table_keeps_its_column_names_and_a_cut_is_told(notes):
-    assert "Tjenesteområde | Netto | Andel av netto driftsutgifter" in notes["kommune"]["short"]
-    assert "<th>Netto</th>" in notes["kommune"]["shortHtml"].replace(' xmlns="http://www.w3.org/1999/xhtml"', "")
+    assert "Tjenesteområde | Netto utgift | Aldersgruppen" in notes["kommune"]["short"] and "Følg |" not in notes["kommune"]["short"]
+    assert "<th>Netto utgift</th>" in notes["kommune"]["shortHtml"].replace(' xmlns="http://www.w3.org/1999/xhtml"', "")
     assert "Skjema | Etat" in notes["forms"]["all"]   # the heads that sort are buttons, and still names
     for page in PAGES:
         if "\nOg " in notes[page]["short"]:

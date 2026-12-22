@@ -1,0 +1,79 @@
+// ---- the decision sheet (issue #464): one decision, with "as today" and the other courses against the same points ----
+// A language model wrote it before the build, and the gate ogl_publish.decisionsheet let it in; nothing is written here. The
+// page has no score and no best course. It shows what nobody has assessed, and it says of every statement whether it is a
+// fact from a source, an analysis or a proposal. A number in brackets leads to the source. People decide.
+// [the point, its name in the table, the words for it in "Ingen har vurdert …"]
+const POINTS = [["law", "Hva loven sier", "hva loven sier"], ["cost", "Hva det koster", "hva det koster"], ["staff", "Hva det betyr for ansatte", "hva det betyr for ansatte"], ["who_gains_who_loses", "Hvem vinner, og hvem taper", "hvem som vinner og taper"],
+  ["risk", "Hva kan gå galt", "hva som kan gå galt"], ["can_be_undone", "Kan det gjøres om?", "om det kan gjøres om"]];
+const POINT_NAME = Object.fromEntries(POINTS.map(([key, name]) => [key, name])), NOT_ASSESSED = "Ikke vurdert";
+// The model's reading of a section (issue #465): what it demands, what it leaves open, how it must be done.
+const LEGAL_ROOM = [["must", "Må", "Dette krever loven"], ["may", "Kan", "Her kan kommunen velge"], ["how", "Hvordan", "Slik skal det gjøres"], [null, "Les også", "Ingen har lest hva slags krav dette er"]];
+const DECISION_OLD_DAYS = 90;
+const coursesOf = sheet => [sheet.as_today, ...sheet.options];
+const nobodyAssessed = sheet => POINTS.filter(([key]) => coursesOf(sheet).every(o => !o.points[key])).map(([, , words]) => words);
+function decisionSheet(sheet, today) {
+  if (!kiMarked(sheet)) return null;   // the box draws nothing either; asked first, since the rest reads the row
+  const at = Object.fromEntries(sheet.facts.map((f, i) => [f.id, i + 1])), fact = id => sheet.facts[at[id] - 1];
+  const named = f => f.publisher + ", " + f.title;
+  // A section opens on its own page here, where the whole text stands; anything else opens at the publisher.
+  const toFact = (f, words, more) => f.sections.length ? el("a", { href: "#section/" + enc(f.sections[0].section_id), ...more }, words) : f.url ? el("a", { href: f.url, rel: "noopener", ...more }, words) : el("span", more, words);
+  const refs = ids => el("span", { class: "ki-refs" }, ids.map(id => [" ", toFact(fact(id), "[" + at[id] + "]", { title: fact(id).statement, "aria-label": "Kilde " + at[id] + ": " + named(fact(id)) })]));
+  const say = (s, tag = "p") => el(tag, {}, kiTag(s.kind), " ", s.text, refs(s.facts));
+  const courses = coursesOf(sheet), blank = () => el("span", { class: "notassessed" }, NOT_ASSESSED);
+  // Where every cell of a row is of one kind, the kind stands once, by the row's name; else in each cell.
+  const row = (name, cells) => { const kinds = [...new Set(cells.filter(Boolean).map(s => s.kind))], one = kinds.length === 1;
+    return el("tr", {}, el("th", { scope: "row" }, name, one ? el("div", {}, kiTag(kinds[0])) : null),
+      cells.map((s, i) => el("td", {}, el("div", { class: "course", "aria-hidden": "true" }, courses[i].title), s ? el("div", {}, one ? null : [kiTag(s.kind), " "], s.text, refs(s.facts)) : blank()))); };
+  const weakest = o => el("div", {}, el("strong", {}, POINT_NAME[o.weakest_point.point]), o.weakest_point.why ? [": ", kiTag(o.weakest_point.why.kind), " ", o.weakest_point.why.text, refs(o.weakest_point.why.facts)] : ": " + NOT_ASSESSED.toLowerCase());
+  const table = el("div", { class: "decide-wrap", tabindex: "0", role: "region", "aria-label": "Valgene side om side" }, el("table", { class: "decide" },
+    el("thead", {}, el("tr", {}, el("th", { scope: "col" }, "Punkt"), courses.map((o, i) => el("th", { scope: "col" }, i ? el("div", {}, kiTag("forslag"), " ", el("span", { class: "soft" }, o.field)) : el("div", { class: "soft" }, "Ingen endring"), o.title)))),
+    el("tbody", {}, row("Hva det går ut på", courses.map(o => o.what)), POINTS.map(([key, name]) => row(name, courses.map(o => o.points[key]))), row("Hva taler mot dette?", courses.map(o => o.against)),
+      el("tr", {}, el("th", { scope: "row" }, "Det svakeste grunnlaget"), courses.map(o => el("td", {}, el("div", { class: "course", "aria-hidden": "true" }, o.title), weakest(o)))))));
+  const missing = nobodyAssessed(sheet), old = (Date.parse(today || new Date().toLocaleDateString("sv-SE")) - Date.parse(sheet.written_on)) / 864e5 > DECISION_OLD_DAYS;
+  const sections = sheet.facts.flatMap(f => f.sections.map(s => ({ ...s, fact: f })));
+  const room = LEGAL_ROOM.map(([role, name, under]) => ({ name, under, rows: sections.filter(s => (s.role || null) === role) })).filter(g => g.rows.length);
+  const when = sheet.decide_by;
+  return kiBlock("proposal", sheet, { id: "beslutning", about: "om " + sheet.question },
+    old ? el("p", { class: "note" }, "Forslaget er mer enn tre måneder gammelt. Sjekk om noe har skjedd siden.") : null,
+    el("p", { class: "lead ki-lead" }, sheet.headline.text, refs(sheet.headline.facts)), el("p", { class: "ki-under" }, kiTag(sheet.headline.kind)),
+    el("dl", { class: "decide-who" }, el("div", {}, el("dt", {}, "Hvem avgjør"), el("dd", {}, sheet.who_decides ? [kiTag(sheet.who_decides.kind), " ", sheet.who_decides.text, refs(sheet.who_decides.facts)] : "Vi vet ikke hvem som avgjør.")),
+      el("div", {}, el("dt", {}, "Når"), el("dd", {}, when ? [when.date ? el("strong", {}, "Innen " + day(when.date) + ". ") : null, kiTag(when.statement.kind), " ", when.statement.text, refs(when.statement.facts)] : "Ingen av kildene oppgir en frist."))),
+    el("h2", {}, "Hvorfor nå"), el("ul", { class: "ki-points" }, sheet.why_now.map(s => say(s, "li"))),
+    el("h2", {}, "Valgene side om side"),
+    missing.length ? el("p", { class: "decide-missing" }, el("strong", {}, "Ingen har vurdert " + missing.join(", eller ") + ", for noen av valgene."), " Finn ut av det før dere velger.") : null, table,
+    room.length ? [el("h2", {}, "Hva loven krever, og hva dere kan velge"), el("p", { class: "soft" }, "KI har lest hva slags krav hver paragraf er. ", notReviewed(), " Siden sier ikke at et valg er lovlig eller ulovlig. Den viser hvilke paragrafer dere må lese."),
+      el("div", { class: "legalroom" }, room.map(g => el("section", {}, el("h3", {}, g.name), el("p", { class: "soft" }, g.under), el("ul", { class: "list" }, g.rows.map(s => el("li", {}, link("section/" + enc(s.section_id), s.fact.title),
+        el("div", {}, s.fact.statement), s.in_force_note ? el("div", { class: "soft" }, s.in_force_note) : null, s.quote ? el("blockquote", { class: "quote soft" }, "Fra loven: «" + s.quote + "»") : null))))))] : null,
+    el("h2", {}, "Det vi ikke vet"), el("ul", { class: "list" }, sheet.unknowns.map(u => el("li", {}, u.unknown, el("div", { class: "soft" }, "Kan endre: " + u.would_change)))),
+    el("details", { class: "more" }, el("summary", {}, "Fakta og kilder (" + number(sheet.facts.length) + ")"), el("ol", { class: "ki-facts" }, sheet.facts.map(f => el("li", {}, f.statement, " ", toFact(f, named(f)), f.read_on ? " (lest " + day(f.read_on) + ")" : "")))),
+    el("p", { class: "soft" }, "Fakta er det kilden sier. Analyser og forslag er KI-ens egne. Tallene i hakeparentes er lenker til kilden. Dere vurderer og bestemmer."), reviewIt());
+}
+// The note, in the order KS advises for a case paper: background, courses, consequences, what is not known, sources, and the
+// proposed decision, which stays empty for the person who writes it. Every line says whether it is a fact or KI's.
+function decisionNote(sheet) {
+  const at = Object.fromEntries(sheet.facts.map((f, i) => [f.id, i + 1])), courses = coursesOf(sheet);
+  const say = s => s ? "[" + KI_STATEMENTS[s.kind] + "] " + s.text + s.facts.map(id => " [" + at[id] + "]").join("") : NOT_ASSESSED + ".";
+  return ["## Bakgrunn", say(sheet.headline), ...sheet.why_now.map(say), "Hvem avgjør: " + (sheet.who_decides ? say(sheet.who_decides) : "Vi vet ikke."), "Når: " + (sheet.decide_by ? (sheet.decide_by.date ? "innen " + day(sheet.decide_by.date) + ". " : "") + say(sheet.decide_by.statement) : "Ingen av kildene oppgir en frist."),
+    "## Alternativer", ...courses.map((o, i) => (i ? i + ". " : "") + o.title + ": " + say(o.what)),
+    ...[...POINTS.map(([key, name]) => [name, o => o.points[key]]), ["Hva taler mot dette?", o => o.against]].flatMap(([name, of]) => ["## Konsekvenser: " + name, ...courses.map(o => o.title + ": " + say(of(o)))]),
+    "## Det vi ikke vet", ...sheet.unknowns.map(u => u.unknown + " Kan endre: " + u.would_change),
+    "## Kilder", ...sheet.facts.map((f, i) => "[" + (i + 1) + "] " + f.statement + " " + f.publisher + ", " + f.title + (f.url ? ". " + f.url : "")),
+    "## Forslag til vedtak", "(Skrives av den som har saken.)"].join("\n");
+}
+async function decisionView(id) {
+  const body = await api("/decision-sheets"), sheet = body.data.find(s => s.id === id);
+  if (!sheet) throw new Error("Dette bygget har ingen beslutning med id " + id);
+  const drawn = decisionSheet(sheet);
+  if (!drawn) throw new Error("Beslutningen mangler merkingen den skal ha, og vises derfor ikke");
+  visit(short(sheet.question, 30));
+  show(trailBar(), el("p", {}, el("span", { class: "tag" }, KI_KINDS.proposal), notReviewed()), el("p", { class: "overline" }, "En beslutning å ta"), el("h1", { class: "small" }, sheet.question),
+    sheet.region_code ? el("p", {}, link("kommune/" + enc(sheet.region_code), "Tilbake til kommunen"), sheet.service_area_id ? [" · ", link("service-area-kommune/" + enc(sheet.service_area_id) + "/" + enc(sheet.region_code), "Tallene bak, år for år")] : null) : null,
+    el("div", { "data-short": decisionNote(sheet), "data-short-end": sheet.mark }, drawn), caveats(body));
+  foot(body);
+}
+// On a kommune's page: the decisions there are sheets for, each with what is going on and the way to the courses.
+function decisionsFor(body, code) {
+  const mine = body ? body.data.filter(s => s.region_code === code && kiMarked(s)) : [];
+  return mine.map(s => kiBlock("proposal", s, { about: "om " + s.question }, el("h2", {}, link("decision/" + enc(s.id), s.question)), el("p", {}, kiTag(s.headline.kind), " ", s.headline.text),
+    el("p", {}, number(coursesOf(s).length) + " valg side om side, også «Som i dag». ", link("decision/" + enc(s.id), "Se valgene"))));
+}
