@@ -167,6 +167,24 @@
   .card .limits { font-size: .88rem; border-top: 1px solid var(--line); padding-top: 10px; margin-top: auto; }
   .card .go { font-weight: 500; }
   .card.later { background: var(--panel); }
+  /* the start page (issue #299): the search, then the tasks under the thing each is about */
+  .startsearch { display:flex; flex-wrap: wrap; gap: 8px; align-items: end; max-width: 52rem; margin: 18px 0 8px; }
+  .startsearch label { flex-basis: 100%; font-weight: 500; } .startsearch input[type=search] { flex: 1 1 16rem; min-height: 56px; font-size: 1.15rem; }
+  .startsearch button { min-height: 56px; padding-left: 26px; padding-right: 26px; background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .startsearch button:hover { background: var(--accent-strong); border-color: var(--accent-strong); }
+  .examples { margin: 0 0 8px; }
+  .groups { display:grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: 16px; margin: 16px 0 0; align-items: start; }
+  @media (min-width: 110rem) and (max-width: 150rem) { .groups { grid-template-columns: repeat(3, 1fr); } }   /* six groups: three and three, not five and one; wider than this the lines would grow too long */
+  /* Only the start page's groups: "section.group" is also the name of the lists on a section page, in the KOSTRA view and in Lovlab. */
+  .groups .group { border: 1px solid var(--line); border-radius: 8px; padding: 16px 20px 6px; background: var(--bg); }
+  .groups .group.first { border-color: var(--accent); background: var(--tint); }
+  .groups .group h3 { margin: 0 0 4px; font-size: 1.25rem; } .groups .group h3 a { color: var(--ink); }
+  .groups + p { margin-top: 20px; }
+  .groups .group ul, ul.tasks { list-style: none; margin: 0; padding: 0; }
+  ul.tasks { display:grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: 0 32px; margin-top: 8px; }
+  .task { padding: 12px 0; border-top: 1px solid var(--line); } .groups .group .task:first-child { border-top: 0; }
+  .task h4 { margin: 0 0 4px; font-size: 1.02rem; font-weight: 500; } .task h4 .tag { margin: 0 0 0 4px; vertical-align: 1px; }
+  .task p { margin: 0; max-width: none; } .task .go { font-weight: 500; } .task .limits { font-size: .86rem; color: var(--soft); margin-top: 4px; }
   .tag { display:inline-block; font-size:.8rem; font-weight: 500; padding: 2px 9px; border:1px solid var(--line); border-radius: 4px; color: var(--wait); background: var(--waitbg); margin-right: 6px; white-space: nowrap; align-self: flex-start; }
   a:not(.tag) + .tag { margin-left: 8px; }
   .tag.ok { color: var(--ok); background: var(--okbg); border-color: var(--okline); }
