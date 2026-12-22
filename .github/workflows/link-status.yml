@@ -1,0 +1,78 @@
+name: link-status
+
+# The weekly check of the outside links on the portal (issue #424, the owner's order of 22 December 2026). It fetches the
+# list of links from the site that is live, asks for each address once, politely, and keeps the answers. The builds of the
+# portal read what is kept here and ask no one.
+#
+# What is asked, and how, is in scripts/link_status.py: one request at a time per host with a pause, robots.txt first.
+# lovdata.no and regjeringen.no are never asked. It takes about an hour.
+#
+# The result is one file on the release "link-status" of this repository, not in the repository itself:
+#   link_status.jsonl.gz   one record per address: what answered, the day, and which pages carry it
+#
+# Dead links do not fail the job. It fails, and the file from before stands, when the list cannot be fetched or when most
+# addresses give no answer, which says more of the network here than of the sites.
+
+on:
+  schedule:
+    - cron: "23 4 * * 6"  # Saturdays 04:23 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: link-status
+  cancel-in-progress: false
+
+jobs:
+  # Two jobs: the one that opens pages of other sites holds no token that can write.
+  check:
+    if: github.ref_name == github.event.repository.default_branch  # what every build reads is made by reviewed code only
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      SITE: https://forvaltningstvilling.netlify.app
+    steps:
+      # Pinned to a commit, as consultation-links.yml does.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+      - name: Install the package
+        run: pip install .
+      - name: Fetch the list of links from the live site
+        run: curl -fsSL --retry 3 -o outside_links.json "$SITE/data/outside_links.json"
+      - name: Ask for each link
+        run: |
+          python scripts/link_status.py check outside_links.json --out out
+          gzip -9n out/link_status.jsonl
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: link-status
+          path: out/link_status.jsonl.gz
+          if-no-files-found: error
+          retention-days: 30
+  keep:
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write  # to keep the file on the release
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: link-status
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: link-status
+          path: out
+      - name: Keep the file on the release
+        run: |
+          gh release view "$TAG" > /dev/null 2>&1 || gh release create "$TAG" --latest=false \
+            --title "What the portal's outside links answered (data)" \
+            --notes "Data, not a version of the code. Written weekly by the workflow link-status: what each outside link on the portal answered, the day, and which pages carry it. A dead link does not say that a page or a form is withdrawn. See scripts/link_status.py."
+          gh release upload "$TAG" out/link_status.jsonl.gz --clobber

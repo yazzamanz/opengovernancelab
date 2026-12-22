@@ -64,13 +64,14 @@ def test_the_build_script_passes_every_input_the_build_takes():
 
     from ogl_publish import __main__ as cli
 
-    # --link-status is made by hand until the build script reads a stored copy of the check (issue #424).
     source = Path(cli.__file__).read_text("utf-8")
-    options = set(re.findall(r'build\.add_argument\("(--[a-z-]+)"', source)) - {"--out", "--publish", "--retrieved-at", "--model-drafts", "--link-status"}
+    options = set(re.findall(r'build\.add_argument\("(--[a-z-]+)"', source)) - {"--out", "--publish", "--retrieved-at", "--model-drafts"}
     assert "--rundskriv-comments" in options
     script = SCRIPT.read_text("utf-8")
     call = script[script.index("-m ogl_publish build"):]
     call = call[:call.index("--publish")]
+    assert '${links[@]+"${links[@]}"}' in call
+    call += next(line for line in script.splitlines() if "links+=(" in line)   # passed only when there is a stored check (issue #424)
     missing = sorted(option for option in options if option not in call)
     assert not missing, f"the build script does not pass {missing}"
 

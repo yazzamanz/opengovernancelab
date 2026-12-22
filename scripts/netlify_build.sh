@@ -215,6 +215,19 @@ if [ ! -s "$NAVDIR/nav_statements.jsonl" ]; then
 fi
 wc -l "$NAVDIR/nav_statements.jsonl"
 
+# What the outside links answered when they were last asked (issue #424). The build asks none of them: a weekly workflow
+# (.github/workflows/link-status.yml) does, and keeps one file on a release of this repository, which this step fetches.
+# With no file yet, the build says nothing of its links and its log says so. A file that cannot be fetched or is not whole
+# stops the script, since dead links would then be offered as working. However many links are dead, the build goes on.
+# Set OGL_LINKS_DIR to a folder that already holds link_status.jsonl to build without fetching it.
+step "what the outside links answered (the stored check)"
+LINKS="${OGL_LINKS_DIR:-$WORK/links}"
+if [ -z "${OGL_LINKS_DIR:-}" ]; then
+  "$PYTHON" scripts/link_status.py read --out "$LINKS"
+fi
+links=()
+[ ! -s "$LINKS/link_status.jsonl" ] || links+=(--link-status "$LINKS/link_status.jsonl")
+
 # The law cases asked for at the start. If Stortinget could not be read the script stops here and the live site stays
 # as it is.
 step "Stortinget's law cases (waiting for them)"
@@ -252,6 +265,7 @@ rm -rf "$WORK/builds" "$WORK/served" dist
   --kostra-functions "$SSBDIR/ssb_kostra_function_totals.jsonl" \
   --rundskriv-comments "$HDDIR/helsedirektoratet_commentaries.jsonl" --udir-guidance "$UDIRDIR/udir_guidance.jsonl" \
   --nav-guides "$NAVDIR/nav_guides.jsonl" --nav-statements "$NAVDIR/nav_statements.jsonl" \
+  ${links[@]+"${links[@]}"} \
   --out "$WORK/builds" --publish
 build=$("$PYTHON" -c "import json; print(json.load(open('$WORK/builds/current.json'))['build_id'])")
 

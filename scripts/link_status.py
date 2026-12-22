@@ -2,6 +2,10 @@
 """Does every outside link on the portal open what it points to? (issue #424)
 
     python scripts/link_status.py check LINKS --out FOLDER [--only TEXT]
+    python scripts/link_status.py read --out FOLDER [--address URL]
+
+**check** is run by the workflow ``link-status``, once a week. **read** is run by ``scripts/netlify_build.sh``: it fetches the
+file the workflow keeps, checks that it is whole, and asks no site for anything.
 
 LINKS is ``data/outside_links.json`` from a folder ``ogl_publish export`` wrote, or from the site that is live: every outside
 address with the places that carry it. Each address is asked once, and two files are written in FOLDER:
@@ -35,11 +39,13 @@ A verdict says what one request saw on one day. It does not say that a page or a
 
 Exit codes: 0 the check was made, however many links are dead. 1 the checker itself failed: no links in the list, or
 more than half of the addresses gave no answer, which says more of the network here than of the sites. Nothing is written then.
+Exit codes of read: 0 the file is there, or there is none yet (it says so); 1 it could not be fetched or is not whole.
 """
 
 from __future__ import annotations
 
 import argparse
+import gzip
 import hashlib
 import html
 import http.client
@@ -54,11 +60,12 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+import zlib
 from collections import defaultdict
 from collections.abc import Callable, Mapping
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -429,6 +436,67 @@ def check_all(links: Mapping[str, Link], asker: Asker, today: str, say: Callable
     return [{**found[url], "checked_on": today, "carried_by": links[url].carried_by, "places": links[url].places} for url in sorted(found)]
 
 
+# --- the stored copy, for the build ----------------------------------------------------------------------------------------
+
+STORED = "https://github.com/yazzamanz/opengovernancelab/releases/download/link-status/link_status.jsonl.gz"
+OLD_DAYS = 21  # three weekly runs have then not given a new file
+MOST_BYTES = 100_000_000
+
+
+def download(address: str, tries: int = 3, wait: float = 20.0, sleep: Callable[[float], None] = time.sleep) -> bytes | None:
+    """The stored file, or None when there is none. It is away for a moment while it is replaced, so a 404 is asked again."""
+    for left in range(tries - 1, -1, -1):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(address, headers={"User-Agent": "opengovernancelab-build"}), timeout=60) as answer:
+                return answer.read(MOST_BYTES)
+        except urllib.error.HTTPError as error:
+            if not left:
+                if error.code == 404:
+                    return None
+                raise
+        except (OSError, http.client.HTTPException):
+            if not left:
+                raise
+        sleep(wait)
+    return None
+
+
+def unpack(packed: bytes) -> list[dict[str, Any]]:
+    """The records. gzip's own checksum says whether the file is whole; ValueError when it is not, or is something else."""
+    try:
+        records = [json.loads(line) for line in gzip.decompress(packed).decode("utf-8").splitlines()]
+        for r in records:
+            date.fromisoformat(r["checked_on"])
+            if r["verdict"] not in VERDICTS or not r["url"]:
+                raise ValueError("a record without a verdict or an address")
+    except (OSError, EOFError, zlib.error, KeyError, TypeError, ValueError) as error:
+        raise ValueError(f"{type(error).__name__}: {error}") from error
+    if not records:
+        raise ValueError("it holds no records")
+    return records
+
+
+def read_stored(address: str, out: Path, today: str) -> int:
+    out.mkdir(parents=True, exist_ok=True)
+    file = out / "link_status.jsonl"
+    file.unlink(missing_ok=True)  # nothing from an earlier build is taken for this one
+    try:
+        packed = download(address)
+        if packed is None:
+            print(f"NO STORED CHECK YET at {address}: the build says nothing of its links. The workflow link-status writes it.")
+            return 0
+        records = unpack(packed)
+    except (OSError, ValueError, http.client.HTTPException) as error:
+        print(f"error: the stored link check could not be read: {error}", file=sys.stderr)
+        return 1
+    file.write_text("".join(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n" for r in records), "utf-8")
+    on = min(r["checked_on"] for r in records)
+    days = (date.fromisoformat(today) - date.fromisoformat(on)).days
+    counts = ", ".join(f"{sum(r['verdict'] == v for r in records)} {v}" for v in VERDICTS)
+    print(f"link check of {on}, {days} days ago" + (f"; OLD: more than {OLD_DAYS} days" if days > OLD_DAYS else "") + f": {len(records)} addresses ({counts})")
+    return 0
+
+
 # --- the command ---------------------------------------------------------------------------------------------------------
 
 
@@ -455,7 +523,12 @@ def main(argv: list[str] | None = None) -> int:
     checker.add_argument("links", type=Path, help="data/outside_links.json from an exported folder")
     checker.add_argument("--out", type=Path, required=True, help="the folder to write link_status.jsonl and link_status.json in")
     checker.add_argument("--only", default="", help="only addresses that hold this text, for a look at one site")
+    reader = commands.add_parser("read", help="fetch the stored result for a build")
+    reader.add_argument("--out", type=Path, required=True)
+    reader.add_argument("--address", default=STORED)
     args = parser.parse_args(argv)
+    if args.command == "read":
+        return read_stored(args.address, args.out, datetime.now(timezone.utc).date().isoformat())
     try:
         links = {url: link for url, link in read(args.links).items() if args.only in url}
     except (OSError, ValueError, KeyError, TypeError) as error:

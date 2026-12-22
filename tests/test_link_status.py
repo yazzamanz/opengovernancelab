@@ -2,15 +2,18 @@
 
 from __future__ import annotations
 
+import gzip
 import http.cookiejar
 import importlib.util
 import json
+import re
 import sys
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 import pytest
+import yaml
 
 from ogl_publish import outsidelinks
 
@@ -352,3 +355,44 @@ def test_the_check_fails_only_when_the_checker_does(dist, tmp_path, monkeypatch,
     (tmp_path / "empty.json").write_text("[]", "utf-8")
     assert link_status.main(["check", str(tmp_path / "empty.json"), "--out", str(tmp_path / "out")]) == 1
     assert link_status.main(["check", str(tmp_path / "nowhere"), "--out", str(tmp_path / "out")]) == 1
+
+
+# --- the stored copy and the workflow --------------------------------------------------------------------------------------
+
+STORED = {"url": A, "verdict": "dead", "http_status": 404, "checked_on": "2026-12-01"}
+
+
+def packed(*records: dict) -> bytes:
+    return gzip.compress("".join(json.dumps(r) + "\n" for r in records).encode())
+
+
+def test_the_build_reads_the_stored_check_and_says_how_old_it_is(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(link_status, "download", lambda address: packed(STORED))
+    assert link_status.read_stored("x", tmp_path, "2026-12-08") == 0
+    assert json.loads((tmp_path / "link_status.jsonl").read_text("utf-8")) == STORED
+    assert "7 days ago:" in (said := capsys.readouterr().out) and "1 dead" in said
+    link_status.read_stored("x", tmp_path, "2026-12-29")
+    assert "OLD" in capsys.readouterr().out
+
+
+def test_with_no_stored_check_the_build_goes_on_and_a_broken_one_stops_it(tmp_path, monkeypatch, capsys):
+    (tmp_path / "link_status.jsonl").write_text("from an earlier build", "utf-8")
+    monkeypatch.setattr(link_status, "download", lambda address: None)
+    assert link_status.read_stored("x", tmp_path, "2026-12-08") == 0
+    assert not (tmp_path / "link_status.jsonl").exists() and "NO STORED CHECK YET" in capsys.readouterr().out
+    for broken in (packed(STORED)[:-9], b"<html>", packed(), packed({"url": A}), packed({**STORED, "verdict": "borte"})):
+        monkeypatch.setattr(link_status, "download", lambda address, broken=broken: broken)
+        assert link_status.read_stored("x", tmp_path, "2026-12-08") == 1 and not (tmp_path / "link_status.jsonl").exists()
+
+
+def test_the_workflow_holds_a_writing_token_only_where_it_stores_and_the_build_asks_no_site():
+    text = (ROOT / ".github" / "workflows" / "link-status.yml").read_text("utf-8")
+    flow = yaml.safe_load(text)
+    assert set(flow[True]) == {"schedule", "workflow_dispatch"} and flow["permissions"] == {"contents": "read"}   # yaml reads "on" as True
+    assert "permissions" not in flow["jobs"]["check"] and flow["jobs"]["keep"]["permissions"] == {"contents": "write"}
+    assert "GH_TOKEN" not in json.dumps(flow["jobs"]["check"]) and "default_branch" in flow["jobs"]["check"]["if"]
+    used = [step["uses"] for job in flow["jobs"].values() for step in job["steps"] if "uses" in step]
+    assert used and all(re.fullmatch(r"[\w/-]+@[0-9a-f]{40}", u) for u in used) and "secrets." not in text
+    script = (ROOT / "scripts" / "netlify_build.sh").read_text("utf-8")
+    assert "link_status.py read" in script and "link_status.py check" not in script
+    assert script.index("link_status.py read") < script.index("-m ogl_publish build")
