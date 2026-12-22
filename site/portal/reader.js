@@ -537,7 +537,8 @@ async function staticApi(path, params) {
                                                  of_them_with_a_service_type: all.filter(r => r.project_reading === "service_type").length });
   }
   if (parts[0] === "decision-sheets") {  // decisions a language model has set out, unreviewed: as today and other courses on the same points
-    return envelope(await file("decision_sheets.json").catch(missing("Dette bygget har ingen beslutningsark")), "decision_sheets");
+    const { sheets, left_out } = await file("decision_sheets.json").catch(missing("Dette bygget har ingen beslutningsark"));
+    return envelope(sheets, "decision_sheets", { left_out });
   }
   if (parts[0] === "kostra-functions") {  // SSB's spending per KOSTRA function, with the service types that name each; SSB's groups apart
     return envelope(await file("kostra_functions.json").catch(missing("Dette bygget har ingen KOSTRA-funksjoner")), "kostra_functions");

@@ -43,7 +43,7 @@ function decisionSheet(sheet, today) {
     missing.length ? el("p", { class: "decide-missing" }, el("strong", {}, "Ingen har vurdert " + missing.join(", eller ") + ", for noen av valgene."), " Finn ut av det før dere velger.") : null, table,
     room.length ? [el("h2", {}, "Hva loven krever, og hva dere kan velge"), el("p", { class: "soft" }, "KI har lest hva slags krav hver paragraf er. ", notReviewed(), " Siden sier ikke at et valg er lovlig eller ulovlig. Den viser hvilke paragrafer dere må lese."),
       el("div", { class: "legalroom" }, room.map(g => el("section", {}, el("h3", {}, g.name), el("p", { class: "soft" }, g.under), el("ul", { class: "list" }, g.rows.map(s => el("li", {}, link("section/" + enc(s.section_id), s.fact.title),
-        el("div", {}, s.fact.statement), s.in_force_note ? el("div", { class: "soft" }, s.in_force_note) : null, s.quote ? el("blockquote", { class: "quote soft" }, "Fra loven: «" + s.quote + "»") : null))))))] : null,
+        el("div", {}, s.fact.statement), s.in_force_note ? el("div", { class: "soft" }, s.in_force_note) : null, s.quote ? el("blockquote", { class: "quote soft" }, "Fra loven: «" + (/^\p{Lu}/u.test(s.quote) ? "" : "… ") + s.quote + (/[.!?]$/.test(s.quote) ? "" : " …") + "»") : null))))))] : null,
     el("h2", {}, "Det vi ikke vet"), el("ul", { class: "list" }, sheet.unknowns.map(u => el("li", {}, u.unknown, el("div", { class: "soft" }, "Kan endre: " + u.would_change)))),
     el("details", { class: "more" }, el("summary", {}, "Fakta og kilder (" + number(sheet.facts.length) + ")"), el("ol", { class: "ki-facts" }, sheet.facts.map(f => el("li", {}, f.statement, " ", toFact(f, named(f)), f.read_on ? " (lest " + day(f.read_on) + ")" : "")))),
     el("p", { class: "soft" }, "Fakta er det kilden sier. Analyser og forslag er KI-ens egne. Tallene i hakeparentes er lenker til kilden. Dere vurderer og bestemmer."), reviewIt());
@@ -60,8 +60,20 @@ function decisionNote(sheet) {
     "## Kilder", ...sheet.facts.map((f, i) => "[" + (i + 1) + "] " + f.statement + " " + f.publisher + ", " + f.title + (f.url ? ". " + f.url : "")),
     "## Forslag til vedtak", "(Skrives av den som har saken.)"].join("\n");
 }
+// A sheet the gate took out (reasons are its codes): the reader is told why it is gone, and is not left with an old answer.
+function takenOut(gone) {
+  const has = begins => gone.reasons.some(x => begins.test(x));
+  const why = [has(/^section/) ? "en paragraf det bygger på" : null, has(/^figure/) ? "et tall det bygger på" : null].filter(Boolean);
+  return why.length ? why.join(" og ") + ", er endret eller mangler i dataene nå" : "det ikke lenger stemmer med dataene";
+}
+const leftOutOf = body => (body && body.page && body.page.left_out) || [];
 async function decisionView(id) {
   const body = await api("/decision-sheets"), sheet = body.data.find(s => s.id === id);
+  const gone = sheet ? null : leftOutOf(body).find(x => x.id === id);
+  if (gone) { visit("Forslag tatt bort");
+    show(trailBar(), el("h1", { class: "small" }, "Dette forslaget er tatt bort"), el("p", {}, "KI skrev et forslag her. Vi har tatt det bort fordi " + takenOut(gone) + ". Det må skrives på nytt før det kan brukes."),
+      gone.region_code ? el("p", {}, link("kommune/" + enc(gone.region_code), "Gå til kommunen")) : null);
+    foot(body); return; }
   if (!sheet) throw new Error("Dette bygget har ingen beslutning med id " + id);
   const drawn = decisionSheet(sheet);
   if (!drawn) throw new Error("Beslutningen mangler merkingen den skal ha, og vises derfor ikke");
@@ -74,6 +86,7 @@ async function decisionView(id) {
 // On a kommune's page: the decisions there are sheets for, each with what is going on and the way to the courses.
 function decisionsFor(body, code) {
   const mine = body ? body.data.filter(s => s.region_code === code && kiMarked(s)) : [];
-  return mine.map(s => kiBlock("proposal", s, { about: "om " + s.question }, el("h2", {}, link("decision/" + enc(s.id), s.question)), el("p", {}, kiTag(s.headline.kind), " ", s.headline.text),
-    el("p", {}, number(coursesOf(s).length) + " valg side om side, også «Som i dag». ", link("decision/" + enc(s.id), "Se valgene"))));
+  const gone = leftOutOf(body).filter(x => x.region_code === code).map(x => el("p", { class: "soft" }, "Et forslag fra KI til en beslutning her er tatt bort, fordi " + takenOut(x) + "."));
+  return [...mine.map(s => kiBlock("proposal", s, { about: "om " + s.question }, el("h2", {}, link("decision/" + enc(s.id), s.question)), el("p", {}, kiTag(s.headline.kind), " ", s.headline.text),
+    el("p", {}, number(coursesOf(s).length) + " valg side om side, også «Som i dag». ", link("decision/" + enc(s.id), "Se valgene")))), ...gone];
 }

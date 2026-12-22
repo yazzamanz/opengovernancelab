@@ -80,7 +80,7 @@ def test_no_course_is_called_the_best():
 def test_the_law_is_grouped_by_what_it_demands_and_the_page_does_not_say_what_is_lawful():
     block = drawn(sheet())
     assert "Må" in [text(h) for h in find(block, "h3")] and "Kan" not in [text(h) for h in find(block, "h3")]
-    assert "Siden sier ikke at et valg er lovlig eller ulovlig." in text(block) and "«skal prøve»" in text(block)
+    assert "Siden sier ikke at et valg er lovlig eller ulovlig." in text(block) and "«… skal prøve …»" in text(block)
     links = [a["attrs"].get("href") for a in find(block, "a")]
     assert f"#section/{S.replace(':', '%3A')}" in links and "https://www.ssb.no/statbank/table/1" in links and "https://lovdata.no/x" not in links
 
@@ -114,6 +114,15 @@ def test_a_kommunes_page_leads_to_its_own_decisions_and_no_others():
     show = lambda code: render('((b, code) => el("div", {}, decisionsFor(b, code)))', {"__args": [{"data": [sheet()]}, code]})
     assert SHEET["question"] in text(show("0301")) and "#decision/prove-0301" in json.dumps(show("0301")) and "Ikke validert" in text(show("0301"))
     assert text(show("4032")) == ""
+
+
+@needs_node
+def test_a_sheet_that_was_taken_out_is_told_with_the_reason():
+    body = {"data": [], "page": {"left_out": [{"id": "x", "region_code": "0301", "service_area_id": None, "reasons": ["figures_changed: abc"]}]}}
+    show = lambda b, code: text(render('((b, code) => el("div", {}, decisionsFor(b, code)))', {"__args": [b, code]}))
+    assert show(body, "0301") == "Et forslag fra KI til en beslutning her er tatt bort, fordi et tall det bygger på, er endret eller mangler i dataene nå." and show(body, "4032") == ""
+    body["page"]["left_out"][0]["reasons"] = ["sections_changed: § 1", "figures_changed: abc"]
+    assert "en paragraf det bygger på og et tall det bygger på, er endret eller mangler" in show(body, "0301")
 
 
 def test_the_view_has_an_address_a_place_in_the_menu_and_a_task_for_the_assistant():
