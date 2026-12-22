@@ -98,7 +98,7 @@ export const TASKS = [
       const section = cited(hits, "forvaltningsloven", "28");   // the first is the law in force
       if (!section) return [unjudged("forvaltningsloven § 28 is found", "the search did not answer with a way to § 28")];
       const page = await go(section.href.slice(1));
-      const refers = page.text.match(/(\d[\d\s\u00a0]*)\s+dokumenter viser til paragrafen/), area = first(page, l => inside("service-area")(l));
+      const refers = page.text.match(/(\d[\d\s\u00a0]*)\s+dokumenter viser til paragrafen/), area = first(page, l => inside("service-area/")(l) || inside("service-area-kommune/")(l));   // one area, not the list of them all
       // The pass mark as changed on 22 Dec 2026: the way to the cost tables, or the plain words that the data ties the section to no service area.
       const none = page.text.match(/[^.\n]*ikke koblet til noe tjenesteområde i dataene[^.\n]*\./);
       return [ok("forvaltningsloven § 28 is found", "«" + cut(section.text, 60) + "»"),

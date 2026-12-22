@@ -117,6 +117,10 @@ def test_a_section_tied_to_no_service_area_passes_when_the_page_says_so_in_plain
     done, out = _run(tmp_path / "none", views, "--only", "P-4")
     assert done.returncode == 0 and out["P-4"]["verdict"] == "ok"
     assert out["P-4"]["checks"][-1]["saw"].startswith("«Paragrafen er ikke koblet til noe tjenesteområde i dataene")
+    # a link to the list of all service areas is no way to this section's cost: without the words it is a miss
+    listed = {**PASSING, "section/d28": '<h1>§ 28</h1><p>Steder i 135 dokumenter viser til paragrafen.</p><a href="#service-areas">Se tjenesteområdene som har tall</a>'}
+    done, out = _run(tmp_path / "listed", listed, "--only", "P-4")
+    assert done.returncode == 1 and out["P-4"]["verdict"] == "FAIL"
 
 
 @needs_browser
