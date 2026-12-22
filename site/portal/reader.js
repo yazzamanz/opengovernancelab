@@ -213,7 +213,7 @@ async function searchTitles(q, limit) {
 // A citation such as "matloven § 7", "pbl. §§ 11-9 til 11-11" or "kommuneloven kapittel 20" read as the sections and chapters
 // it names (issues #223, #253, #323). The same rule as the API's cite and resolve_legal_ref (ogl_ontology/ids/citation.py:
 // read_citations, read_places for sections and chapters, chapter_number, unread_words, citation_names, match_names). Words that are not read are given in unread (issue #319).
-const CITE_NUMBER = String.raw`\d+(?:-\d+)*(?:[a-zæøå](?![\p{L}\p{N}_])|\s(?![iå]\s+\p{L})[a-zæøå](?![\p{L}\p{N}_]))?`;
+const CITE_NUMBER = String.raw`\d+(?:-\d+)*(?:[a-zæøå](?![\p{L}\p{N}_])|\s(?![iå]\s+\p{L})[a-zæøå](?![\p{L}\p{N}_]|\.\d))?`;
 const CITE_MARKED = new RegExp(String.raw`(§§?)\s*(${CITE_NUMBER})`, "iuy"), CITE_BARE = new RegExp(CITE_NUMBER, "iuy");
 const CITE_CHAPTER_MARK = String.raw`(?<![\p{L}\p{N}_])(?:kapit(?:tel(?:et)?|let|lene|ler|la)|kap)(?![\p{L}\p{N}_])\.?\s*`;
 const CITE_CHAPTER_AT = new RegExp(CITE_CHAPTER_MARK, "iuy"), CITE_CHAPTERS = new RegExp(CITE_CHAPTER_MARK, "iug");
@@ -229,7 +229,14 @@ const CITE_NO_SIGN = String.raw`(?<=\s)(\d{1,3}(?:-\d+)+(?:[a-zæøå]|\s(?![iå
   + String.raw`(?=\s*(?:$|[,;:)]|\.(?!\d)|(?:${CITE_ORDINAL}(?:(?:\s*,\s*|\s+og\s+|\s+til\s+)${CITE_ORDINAL})*\s+(?:ledd|punktum)|siste\s+ledd|bokstav|litra|nr|jfr?|og|samt|eller|til)(?![\p{L}\p{N}_])))`;
 const CITE_BARE_AT = new RegExp(CITE_NO_SIGN, "iuy"), CITE_BARE_FIRST = new RegExp(CITE_NO_SIGN, "iu");
 const CITE_LEDD = new RegExp(String.raw`\s*(?:,\s*|og\s+)?${CITE_ORDINAL}(?:(?:\s*,\s*|\s+og\s+|\s+til\s+)${CITE_ORDINAL})*\s+ledd(?:et)?(?![\p{L}\p{N}_])`, "iuy");
-const CITE_LETTER = new RegExp(String.raw`\s*,?\s*(?:bokstav|litra)\s+[a-zæøå](?![\p{L}\p{N}_])\)?`, "iuy");
+const CITE_LETTER = new RegExp(String.raw`\s*,?\s*(?:(?:bokstav|litra)\s+[a-zæøå](?![\p{L}\p{N}_])\)?|(?<=[\s,])[a-zæøå]\))`, "iuy");
+function citeSectionEnd(text, start, end) {  // section_end in Python: "§ 5-4 a)" is point a in § 5-4, but the bracket of "(jf. § 18 c)" closes an earlier one (issue #350)
+  const letter = /\s+[a-zæøå]$/iu.exec(text.slice(start, end));
+  if (!letter || text[end] !== ")") return end;
+  let open = 0;
+  for (const sign of text.slice(0, start).match(/[()]/g) || []) open = sign === "(" ? open + 1 : Math.max(0, open - 1);
+  return open ? end : start + letter.index;
+}
 const citeName = text => String(text || "").toLowerCase().replace(/\s+/g, " ").trim().replace(/\.+$/, "").trim();
 const citeCompact = n => n.replace(/\s+/g, "").toLowerCase();
 function citeRange(first, last) {  // every plain number from one end to the other in one chapter, or null
@@ -279,7 +286,7 @@ function citePlaces(text, at) {  // the sections and chapters from the mark at `
     const to = joint && ["til", "–", "—", "-"].includes(joint[1].toLowerCase());
     if (!read || (to && now !== kind)) break;
     if (signed || heading) listed = now === "chapter" || read[1] === "§§" || (listed && kind === "section");
-    const end = start + read[0].length;
+    const end = now === "chapter" || slip ? start + read[0].length : citeSectionEnd(text, start, start + read[0].length);
     if (now === "chapter") {
       const number = read[0].replace(/\s+/g, "");
       if (to) {
@@ -289,7 +296,7 @@ function citePlaces(text, at) {  // the sections and chapters from the mark at `
         chapters = chapters.concat((counted || [last, number]).slice(1));
       } else chapters.push(number);
     } else {
-      const number = citeCompact(slip ? (slip[1] || slip[2]).replace(".", "-") : bare ? bare[1] : signed ? read[2] : read[0]), last = numbers[numbers.length - 1];
+      const number = citeCompact(slip ? (slip[1] || slip[2]).replace(".", "-") : text.slice(start + (signed ? read[0].length - read[2].length : 0), end)), last = numbers[numbers.length - 1];
       if (to) {
         range.push([last, number]);
         numbers = numbers.concat((citeRange(last, number) || [last, number]).slice(1));
@@ -430,6 +437,8 @@ async function staticApi(path, params) {
   const BY = ["regulations_under", "referring_documents", "references_from_others", "acts_in_notes", "forms", "duty_candidates"];
   // Duty candidates: one file holds every row, in the order of each law.
   const duties = () => file("duties.json").catch(() => { throw new Error("Dette bygget har ingen pliktkandidater"); });
+  // Laws and central regulations were measured apart (issue #122): each has its own words about itself in build.json.
+  const dutyMark = kind => kind === "forskrift" ? "_in_regulations" : "";
   // Supervision and sanctions a kommune can meet: one file holds every row, in the API's order.
   const powers = () => file("supervision_powers.json").catch(() => { throw new Error("Dette bygget har ingen tilsynshjemler"); });
   if (parts[0] === "supervision-powers") {
@@ -440,7 +449,9 @@ async function staticApi(path, params) {
     return envelope(shown, "supervision_powers", { ...page, rows: rows.length, laws: new Set(rows.map(r => r.document_id)).size });
   }
   if (parts[0] === "duties") {
-    const rows = await duties(), laws = new Map();
+    const kind = params.kind || "law";
+    if (!["law", "forskrift"].includes(kind)) throw new Error("kind må være law eller forskrift");
+    const rows = (await duties()).filter(r => r.document_id.startsWith(kind + ":")), laws = new Map();
     for (const r of rows) {
       const law = laws.get(r.document_id) || { document_id: r.document_id, title: r.document_title, short_title: r.document_short_title,
         sections: (docs.rows[docs.byId.get(r.document_id)] || [])[5], candidates: 0, naming_a_kommune: 0, naming_a_fylkeskommune: 0 };
@@ -448,7 +459,8 @@ async function staticApi(path, params) {
       laws.set(r.document_id, law);
     }
     const [page, cursor] = paged([...laws.values()].sort((x, y) => y.candidates - x.candidates || (x.document_id < y.document_id ? -1 : 1)), params);
-    return envelope(page, "duties", { ...cursor, candidates: rows.length, laws: laws.size });
+    return envelope(page, "duties" + dutyMark(kind), { ...cursor, candidates: rows.length, [kind === "law" ? "laws" : "regulations"]: laws.size,
+      candidates_outside_kommuneloven: rows.filter(r => !r.under_kommuneloven).length });
   }
   const byOf = () => { const by = params.by || "regulations_under"; if (!BY.includes(by)) throw new Error("by må være en av " + BY.join(", ")); return by; };
   if (parts[0] === "screening") {
@@ -542,7 +554,7 @@ async function staticApi(path, params) {
   if (parts[0] === "sections") {
     const [doc, section] = await documentOfSection(parts[1]);
     if (parts[2] === "forms") { const [rows, page] = paged((await formLinks()).filter(l => l.to_id === section.id), params); return envelope(rows, "forms", page); }
-    if (parts[2] === "duties") return envelope((await duties()).filter(r => r.section_id === section.id), "document_duties");
+    if (parts[2] === "duties") return envelope((await duties()).filter(r => r.section_id === section.id), "document_duties" + dutyMark(doc.document.kind));
     if (parts[2] === "supervision-powers") return envelope((await powers()).filter(r => r.section_id === section.id), "supervision_powers");
     if (parts[2] === "service-types") return envelope((await file("service_types.json")).filter(t => t.legal_basis.some(b => b.section_id === section.id)), "service_type");
     if (parts[2] === "service-areas") return envelope((await file("service_areas.json")).areas.filter(a => a.sections.some(s => s.section_id === section.id)), "service_area");
@@ -587,7 +599,7 @@ async function staticApi(path, params) {
       if (!doc.origins) throw new Error("Dette bygget har ingen opplysninger om hvor lovene kom fra");
       return envelope({ document_id: doc.document.id, kind: doc.document.kind, origin: doc.origins[doc.document.id] || null, known_from: (await file("build.json")).origin_known_from }, "document_origin");
     }
-    if (parts[2] === "duties") { const [rows, page] = paged((await duties()).filter(r => r.document_id === doc.document.id), params); return envelope(rows, "document_duties", page); }
+    if (parts[2] === "duties") { const [rows, page] = paged((await duties()).filter(r => r.document_id === doc.document.id), params); return envelope(rows, "document_duties" + dutyMark(doc.document.kind), page); }
     if (parts[2] === "screening") {
       const by = byOf();
       if (!doc.section_indicators) throw new Error("Dette bygget har ingen tellinger");

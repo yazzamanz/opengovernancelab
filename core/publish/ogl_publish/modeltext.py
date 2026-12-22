@@ -31,7 +31,7 @@ from datetime import date
 from typing import Any
 
 from ogl_ontology.ids.citation import citation_names, match_names, name_key, read_places, section_numbers
-from ogl_ontology.ids.legal import law_graph_id, parse_document_ref, section_number
+from ogl_ontology.ids.legal import law_graph_id, parse_document_ref, section_at, section_number
 
 from . import inforce
 
@@ -237,14 +237,15 @@ class Sources:
                 continue
             stop = next((s.start() for s in _SIGN.finditer(text, sign.end())), len(text)) if sign.group() == "§" else len(text)
             piece = text[sign.start():stop]
-            number, _ = section_number(piece)
-            listed = read_places(piece, kinds=("section",)) if sign.group() == "§§" else None
+            # Read in the whole text: a bracket opened before the § says whether the one after "§ 8 a)" closes it (issue #350).
+            number = (section_at(text, sign.start()) or section_number(piece))[0]
+            listed = read_places(text, sign.start(), ("section",)) if sign.group() == "§§" else None
             numbers = [_compact(number)] if number else []
             if number and listed:
                 numbers += [n for n in section_numbers(listed["places"])[1:] if n not in numbers]
             end = sign.end() + (len(re.match(r"\s*[\w-]*", text[sign.end():]).group()))  # type: ignore[union-attr]
             if listed:
-                end = max(end, sign.start() + listed["end"])
+                end = max(end, listed["end"])
             whole = sign.group() == "§" or (len(numbers) > 1 and not _LIST_GOES_ON.match(text[end:])  # "§§ 2-1 til" names more than was read
                                                  and not _LIST_GOES_ON_AFTER_PARTS.match(text[end:]))
             before = text[:sign.start()].rstrip(" ,\u00a0(")
