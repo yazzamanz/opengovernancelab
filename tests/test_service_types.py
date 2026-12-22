@@ -5,7 +5,7 @@ import copy
 import pytest
 
 from ogl_ontology.groups import load_service_areas
-from ogl_ontology.services import (check_area_sections, check_catalogue_links, check_draft, load_catalogue_links, load_draft, load_reviews,
+from ogl_ontology.services import (check_area_sections, check_catalogue_links, check_descriptions, check_draft, load_catalogue_links, load_descriptions, load_draft, load_reviews,
                                    review_sheet, service_types)
 
 
@@ -187,3 +187,33 @@ def test_the_command_the_build_runs_stops_on_a_broken_link_file(tmp_path, monkey
     with pytest.raises(ValueError, match="service:altinn:x"):
         command.main([str(tmp_path / "graph.json"), "--out", str(tmp_path / "out")])
     assert not (tmp_path / "out").exists()
+
+
+# --- what each service type is (issue #450) ----------------------------------------------------------------------
+
+def test_every_service_type_has_a_description_with_its_source():
+    entries = load_descriptions()["descriptions"]
+    check_descriptions(load_descriptions(), load_draft())
+    assert len(entries) == 95 and sum(e["source_type"] == "law" for e in entries.values()) == 84
+    records = service_types(GRAPH)["records"]          # the committed draft takes its descriptions along to the build
+    assert all(r["description"] == entries[r["id"]] for r in records)
+
+
+@pytest.mark.parametrize("change", [
+    lambda e: e.pop("service_type:vigsel"),
+    lambda e: e.update({"service_type:finnes-ikke": e["service_type:vigsel"]}),
+    lambda e: e["service_type:vigsel"].update(source_type="ssb"),
+    lambda e: e["service_type:vigsel"].update(passages=[]),
+    lambda e: e["service_type:vigsel"]["passages"][0].pop("ref"),
+    lambda e: e["service_type:vigsel"]["passages"][0].update(quotes=[]),
+    lambda e: e["service_type:stoettekontakt"].pop("generated_by"),
+    lambda e: e["service_type:stoettekontakt"].update(generated_by={"model": "x"}),
+    lambda e: e["service_type:stoettekontakt"].update(review_status="accepted"),
+    lambda e: e["service_type:stoettekontakt"].pop("written_on"),
+    lambda e: e["service_type:stoettekontakt"]["claims"][0].update(citations=[]),
+])
+def test_a_description_without_a_source_or_a_model_text_without_its_marks_is_refused(change):
+    descriptions = copy.deepcopy(load_descriptions())
+    change(descriptions["descriptions"])
+    with pytest.raises(ValueError):
+        check_descriptions(descriptions, load_draft())
