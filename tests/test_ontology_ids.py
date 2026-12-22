@@ -264,6 +264,12 @@ def test_unparsed_reference_keeps_every_field_empty():
         "https://lovdata.no/eli/lov/1884/06/14/03",
         "https://lovdata.no/dokument/SF/forskrift/2011-12-16-1256",
         "https://lovdata.no/dokument/NL/lov/1900-01-01-99",
+        # Laws Lovdata writes without a number (issue #36), in its three kinds of address; the ELI has the number 0.
+        "https://lovdata.no/dokument/NL/lov/1814-05-17/§100",
+        "https://lovdata.no/lov/1967-02-10/§28",
+        "https://lovdata.no/eli/lov/1967/02/10/0",
+        "https://lovdata.no/dokument/NL/lov/1884-06-14-03",
+        "https://lovdata.no/lov/1967-02-31",
     ],
 )
 def test_agrees_with_the_public_service_connector(url):
@@ -276,6 +282,17 @@ def test_agrees_with_the_public_service_connector(url):
         assert mine["eli"] == theirs["target_eli"]
     if theirs["law_graph_id"]:
         assert mine["law_graph_id"] == theirs["law_graph_id"]
+
+
+def test_the_connector_gives_every_current_law_the_law_graphs_id_from_each_kind_of_address():
+    """Issue #36: 25 current laws have no number, and the connector gave them an id that is no node in the graph."""
+    laws = current_laws()
+    without_number = [lov_id for lov_id in laws if lov_id.count("-") == 2]
+    assert len(without_number) == 25 and all(laws[lov_id].endswith("/0") for lov_id in without_number)
+    for lov_id, eli in laws.items():
+        for url in (f"https://lovdata.no/dokument/NL/lov/{lov_id}", f"https://lovdata.no/lov/{lov_id}", eli):
+            got = fdk.parse_lovdata_url(url)
+            assert (got["lov_id"], got["law_graph_id"], got["in_current_laws"], got["target_eli"]) == (lov_id, law_graph_id(lov_id), True, eli), url
 
 
 def test_cli_prints_one_json_line_per_reference(capsys):

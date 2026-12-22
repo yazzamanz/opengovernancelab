@@ -1658,7 +1658,9 @@ def test_a_duty_candidate_is_shown_as_an_unreviewed_candidate_with_what_was_meas
         assert "en mulig plikt" in body["caveats_nb"][0] and "21. desember 2026" in body["caveats_nb"][1]   # QA on PR 140
     (row,) = get(api, f"/v1/sections/{S2}/duties")["data"]
     assert row["review_status"] == "unreviewed" and row["levels"] == "fylkeskommune+kommune" and row["also_states_a_right"] is True
-    assert row["statements"] == [{"sentence": "Kommunen og fylkeskommunen skal sørge for prøving.", "words": "Kommunen og fylkeskommunen skal", "form": "kommune", "paragraph": 1, "followed_by_not": False}]
+    assert row["statements"] == [{"sentence": "Kommunen og fylkeskommunen skal sørge for prøving.", "words": "Kommunen og fylkeskommunen skal", "form": "kommune", "paragraph": 1, "followed_by_not": False,
+                                  "kind": "task", "chain_level": "unknown"}]
+    assert (row["kinds"], row["chain_levels"], row["kinds_version"]) == (["task"], ["unknown"], 1)
     assert get(api, f"/v1/sections/{S1}/duties")["data"] == []
     # An answer about a law says nothing of regulations but that they were measured apart, and the outside counts stand beside the list only.
     assert laws["page"]["candidates_outside_kommuneloven"] == 1 and "regulations" not in laws["page"] and DUTIES_COMPARED in laws["caveats"]
@@ -1675,6 +1677,22 @@ def test_a_duty_candidate_in_a_regulation_carries_the_figures_for_regulations_an
         assert DUTIES_MEASURED_IN_REGULATIONS in body["caveats"] and DUTIES_MEASURED not in body["caveats"]
         assert "bare på sentrale forskrifter" in body["caveats_nb"][1]
     assert api.answer("GET", "/v1/duties", "kind=rundskriv")[0] == 400
+
+
+def test_the_duty_candidates_are_counted_by_kind_and_level_and_the_answer_says_how_often_a_kind_is_right(api: Api):
+    from ogl_publish.api import DUTY_KINDS_ARE
+    for kind, of_kind, of_level in (("law", "task", "unknown"), ("forskrift", "documentation", "activity")):
+        body = get(api, "/v1/duties", f"kind={kind}")
+        assert {r["kind"]: r["candidates"] for r in body["page"]["kinds"] if r["candidates"]} == {of_kind: 1} and len(body["page"]["kinds"]) == 11
+        assert {r["chain_level"]: r["candidates"] for r in body["page"]["chain_levels"] if r["candidates"]} == {of_level: 1} and len(body["page"]["chain_levels"]) == 4
+        assert DUTY_KINDS_ARE in body["caveats"] and any("ingen jurist har sett" in c and "7 av 10" in c for c in body["caveats_nb"])
+    assert DUTY_KINDS_ARE in get(api, f"/v1/documents/{LAW}/duties")["caveats"] and DUTY_KINDS_ARE in get(api, f"/v1/sections/{S2}/duties")["caveats"]
+
+
+def test_kinds_from_rules_that_were_not_measured_stop_the_build(tmp_path: Path, monkeypatch):
+    monkeypatch.setattr(duties, "KINDS_VERSION", 2)
+    build = make_build(tmp_path)
+    assert [c["check"] for c in build.checks if not c["passed"]] == ["duties: the kinds are from the version of the rules that was measured"]
 
 
 @pytest.mark.parametrize("basis, under", [(duties.KOMMUNELOVEN, True), ("law:1999-01-01-1", False)])

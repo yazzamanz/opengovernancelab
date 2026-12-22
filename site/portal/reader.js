@@ -469,8 +469,13 @@ async function staticApi(path, params) {
       law.candidates += 1; if (r.levels !== "fylkeskommune") law.naming_a_kommune += 1; if (r.levels !== "kommune") law.naming_a_fylkeskommune += 1;
       laws.set(r.document_id, law);
     }
+    // Candidates per kind of duty and per level in the result chain (issue #271); one with sentences of two kinds is counted under both.
+    const per = (field, name, known) => [...known, "unknown"].map(value => ({ [name]: value, candidates: rows.filter(r => (r[field] || []).includes(value)).length }));
+    const tested = (await file("build.json")).duty_kinds_tested || {};
+    const steers = { kinds: per("kinds", "kind", ["task", "right", "norm", "competence", "process", "documentation", "organisation", "plan", "supervision", "appeal"]).map(r => ({ ...r, ...tested[r.kind] })),
+      chain_levels: per("chain_levels", "chain_level", ["input", "activity", "service"]) };
     const [page, cursor] = paged([...laws.values()].sort((x, y) => y.candidates - x.candidates || (x.document_id < y.document_id ? -1 : 1)), params);
-    return envelope(page, "duties" + dutyMark(kind), { ...cursor, candidates: rows.length, [kind === "law" ? "laws" : "regulations"]: laws.size,
+    return envelope(page, "duties" + dutyMark(kind), { ...cursor, ...steers, candidates: rows.length, [kind === "law" ? "laws" : "regulations"]: laws.size,
       candidates_outside_kommuneloven: rows.filter(r => !r.under_kommuneloven).length, outside_counts: ((await file("build.json")).duty_outside_counts || {})[kind] || [] });   // a build from before the field has none
   }
   const byOf = () => { const by = params.by || "regulations_under"; if (!BY.includes(by)) throw new Error("by må være en av " + BY.join(", ")); return by; };

@@ -4,6 +4,7 @@
     python -m ssb_pxweb service-users --out data/derived/ssb
     python -m ssb_pxweb accounts --out data/derived/ssb
     python -m ssb_pxweb function-totals --out data/derived/ssb
+    python -m ssb_pxweb duty-indicators --out data/derived/ssb
     python -m ssb_pxweb regions --out data/derived/regions
     python -m ssb_pxweb tables --out data/derived/ssb [--variables 14746,11642]
 
@@ -12,6 +13,8 @@
 ``accounts`` writes ``ssb_kommune_accounts.jsonl`` and ``ssb_kommune_accounts.manifest.json``.
 ``function-totals`` writes ``ssb_kostra_function_totals.jsonl`` and ``ssb_kostra_function_totals.manifest.json``: the whole
 country's net and gross expenditure on every KOSTRA function, latest year (issue #191).
+``duty-indicators`` writes ``ssb_duty_indicators.jsonl`` and ``ssb_duty_indicators.manifest.json``: the KOSTRA cells that
+speak to a duty of the kommuner, latest year (issue #233).
 ``regions`` writes ``regions.jsonl``, ``region_changes.jsonl`` and ``ssb_regions.manifest.json``.
 ``tables`` writes ``tables.jsonl``, ``variables.jsonl`` and ``ssb_tables.manifest.json``.
 
@@ -30,7 +33,7 @@ from pathlib import Path
 
 from public_services.http import SourceError, get_json
 
-from . import __version__, accounts, catalogue, klass, population, regions, users
+from . import __version__, accounts, catalogue, indicators, klass, population, regions, users
 
 STAMP_FORMAT = "%Y-%m-%dT%H:%M:%SZ"
 RECORDS_FILE = "ssb_population_by_age.jsonl"
@@ -39,6 +42,8 @@ USERS_FILE = "ssb_service_users.jsonl"
 USERS_MANIFEST = "ssb_service_users.manifest.json"
 ACCOUNTS_FILE = "ssb_kommune_accounts.jsonl"
 ACCOUNTS_MANIFEST = "ssb_kommune_accounts.manifest.json"
+INDICATORS_FILE = "ssb_duty_indicators.jsonl"
+INDICATORS_MANIFEST = "ssb_duty_indicators.manifest.json"
 TOTALS_FILE = "ssb_kostra_function_totals.jsonl"
 TOTALS_MANIFEST = "ssb_kostra_function_totals.manifest.json"
 # KOSTRA has had about a hundred kommune functions; far fewer means the table was not read whole.
@@ -103,6 +108,10 @@ def run_service_users(out: Path, on: str, retrieved_at: str | None = None, get=g
 
 def run_accounts(out: Path, on: str, retrieved_at: str | None = None, get=get_json) -> dict:
     return _run_tables(out, on, accounts.TABLES, ACCOUNTS_FILE, ACCOUNTS_MANIFEST, retrieved_at, get)
+
+
+def run_duty_indicators(out: Path, on: str, retrieved_at: str | None = None, get=get_json) -> dict:
+    return _run_tables(out, on, indicators.TABLES, INDICATORS_FILE, INDICATORS_MANIFEST, retrieved_at, get)
 
 
 def _run_tables(out: Path, on: str, tables, records_file: str, manifest_file: str, retrieved_at, get) -> dict:
@@ -264,6 +273,10 @@ def main(argv: list[str] | None = None) -> int:
     acc.add_argument("--out", type=Path, required=True)
     acc.add_argument("--date", type=_day, default=f"{date.today().year}-01-01", help="kommune set (default: 1 January this year)")
     acc.add_argument("--retrieved-at", type=_stamp)
+    ind = commands.add_parser("duty-indicators", help="KOSTRA cells that speak to a duty of the kommuner, latest year")
+    ind.add_argument("--out", type=Path, required=True)
+    ind.add_argument("--date", type=_day, default=f"{date.today().year}-01-01", help="kommune set (default: 1 January this year)")
+    ind.add_argument("--retrieved-at", type=_stamp)
     tot = commands.add_parser("function-totals", help="the whole country's spending on every KOSTRA function, latest year")
     tot.add_argument("--out", type=Path, required=True)
     tot.add_argument("--retrieved-at", type=_stamp)
@@ -283,6 +296,8 @@ def main(argv: list[str] | None = None) -> int:
             manifest = run_tables(args.out, [t for t in args.variables.split(",") if t], args.retrieved_at)
         elif args.command == "service-users":
             manifest = run_service_users(args.out, args.date, args.retrieved_at)
+        elif args.command == "duty-indicators":
+            manifest = run_duty_indicators(args.out, args.date, args.retrieved_at)
         elif args.command == "function-totals":
             manifest = run_function_totals(args.out, args.retrieved_at)
         elif args.command == "accounts":
