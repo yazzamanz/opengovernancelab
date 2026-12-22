@@ -37,7 +37,7 @@ Test on your own copy: the code and the data build are open. On the published po
 Openness is the default: the code and the way the data is built are public. The exceptions:
 
 - **Personal data.** A person is named only in an official role in an open source (rule 7 in [the contract](docs/contract/CONTRACT.md)). A private person who answers a consultation or writes to Stortinget as themselves is not named.
-- **Small cells.** A count over few people can point to one of them. Any count of readers' use or reports is to have a smallest cell size before it is published. That limit is not set or built yet ([#258](https://github.com/yazzamanz/opengovernancelab/issues/258)).
+- **Small cells.** A count over few people can point to one of them. The smallest count of readers' use or reports that is published is 10. A smaller one, zero too, is written `under 10`. Hard checks on every build and every export stop a publication that breaks this ([`privacy.py`](core/publish/ogl_publish/privacy.py), `SMALLEST_CELL`; [the contract](docs/contract/CONTRACT.md#fields-that-could-be-about-a-person)). They know a count of readers by the words in the name of its table, input, file or field.
 - **Data that is sensitive when combined.** Figures that are harmless one by one can identify or expose someone when joined. Such a join is not published.
 
 ## No paid bounty
