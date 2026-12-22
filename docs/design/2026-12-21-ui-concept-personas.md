@@ -324,7 +324,7 @@ Each step ships alone, adds no dependency, and has a test for the behaviour it c
 
 Only D1 (one field on the service type rows) and C3 (one new file from a new source) change data; the others do not.
 
-**Order.** T1 comes first, because every later step is styled from its tokens. B2 comes next (a working answer, see the end of this note): it turns a failing persona task into a passing one. Then A1 to A5, the rest of B, C and D. A1 touches no colours and can go in beside T1.
+**Order.** T1 comes first, because every later step is styled from its tokens. B2 comes next (confirmed by the owner, see the end of this note): it turns a failing persona task into a passing one. Then A1 to A5, the rest of B, C and D. A1 touches no colours and can go in beside T1.
 
 Two things came up while the prototype was built on the build's own files, and are written into the steps they concern:
 
@@ -342,11 +342,11 @@ Two things came up while the prototype was built on the build's own files, and a
 
 A clickable prototype of the frame exists as a private page with the owner: the menu, the start page, the page template with its rail, the shared table, "Vis som" on every page, the KI block, day and night, and Utforsk as a force graph with its list. It is marked as a prototype on every page and holds only data from the build of 19.12.2026. It has no full-text search, Lovlab, law decision page, section history or report form.
 
-## Questions for the owner, with working answers
+## Questions for the owner, with the answers
 
-The answers below are **working answers from the operator session, pending the owner** (21 Dec 2026). They are not the owner's decisions; the owner can overrule each.
+The answers below began as working answers from the operator session (21 Dec 2026). **The owner confirmed all five on 22 Dec 2026**, to the session that wrote this note: "the working answers stand, keep going".
 
-| Question | Working answer |
+| Question | Answer |
 |---|---|
 | Are the five menu names right: Lover, Tjenester, Kommune, Stortinget, Skjemaer? | Yes. |
 | May the count tiles leave the top of the start page for "Om dataene"? | Yes. The real counts of what is in view also stand in Utforsk's slim top bar. |
