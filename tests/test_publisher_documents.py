@@ -69,6 +69,8 @@ def test_the_words_of_a_citation_are_tied_as_the_whole_text_is(citation: str):
     ("Hun viser til taushetsplikten i forvaltningsloven (§ 13), som gjelder.", "forvaltningsloven (§ 13"),
     ("Dette følger av Lov om barnehager (barnehageloven) § 16 for barnet.", "Lov om barnehager (barnehageloven) § 16"),
     ("Kravene i § 19 i barnehageloven og flere av dem gjelder barnet.", "§ 19 i barnehageloven"),
+    ("Det følger av § 5 i forskrift om fosterhjem at jenta skal bo hos tanten.", "§ 5 i forskrift om fosterhjem"),
+    ("Etter § 5 i forskrift om rettigheter i institusjon (rettighetsforskriften) for gutten på 14.", "§ 5 i forskrift om rettigheter i institusjon (rettighetsforskriften)"),
     ("Rutinene i barnehageloven § 10 a-e er fulgt.", "barnehageloven § 10 a-e"),
     ("Kommunen avslo etter § 4 i forskriften fordi mannen ikke bodde der.", "§ 4 i forskriften"),
 ])
@@ -85,6 +87,23 @@ def test_a_passage_that_cites_nothing_is_not_in_the_copy_and_the_binding_sentenc
     assert kept["passages"] == [{"heading": "C", "anchor": "c", "text": "", "links": record["passages"][2]["links"]}]
     assert "muligheter" not in json.dumps(kept)
     assert pd.stored_record(record, letters=True)["binding_words"] is None   # the build publishes none from a letter
+
+
+def test_a_page_that_was_not_read_is_kept_whole_and_not_counted():
+    line = {"id": "bufdir:x:y", "document_url": "u", "document_title": None, "left_out": "no_answer"}
+    assert pd.stored_record(line) == line and pd.counts([line]) == {"records": 0, "documents": 0, "section_signs": 0}
+
+
+def test_a_connector_that_writes_two_sources_is_run_once_also_when_it_fails():
+    asked, runs = pd.Asked(), []
+
+    def refuse():
+        runs.append(1)
+        raise pd.Refused("403")
+    for _ in range(2):
+        with pytest.raises(pd.Refused):
+            asked.once("bufdir", refuse)
+    assert runs == [1]
 
 
 # --- when the copy from before is kept --------------------------------------------------------------------------------
@@ -204,6 +223,21 @@ def test_a_copy_from_before_this_was_kept_page_by_page_is_read_and_every_page_is
     told: list = []
     copy, not_read = pd.fetch(before, tmp_path / "now", "2026-12-27", (delta_source(pages("2026-12-27"), told=told),), object())
     assert told == [{}] and not_read == {} and copy is not None
+
+
+def test_a_page_that_was_listed_and_not_read_has_no_day_and_does_not_stop_the_run(tmp_path):
+    """Bufdir's connector writes such a record, with ``left_out`` and no word on when it was fetched: it was not."""
+    not_read = {"id": "bufdir:x", "list": "veileder", "document_url": "https://www.bufdir.no/x/", "document_title": None, "left_out": "no_answer"}
+    copy, why, now = run(tmp_path, None, source("bufdir_documents", [*records(230), not_read]), source("nav_statements", records(233)))
+    assert why == {} and set(now) == {"bufdir_documents", "nav_statements"}
+    assert len(now["bufdir_documents"]["pages"]) == 230 and not_read["document_url"] not in now["bufdir_documents"]["pages"]
+    assert json.loads(pd.unpack(copy)[1]["bufdir_documents.jsonl"].splitlines()[-1]) == not_read
+
+
+def test_a_source_whose_pages_cannot_be_dated_is_kept_from_before_and_the_others_are_read(tmp_path, before):
+    undated = [{k: v for k, v in r.items() if k != "provenance"} for r in records(230, 30)]
+    _, why, now = run(tmp_path / "now", before, source("udir_guidance", undated), source("nav_statements", records(233)))
+    assert "KeyError" in why["udir_guidance"] and now["udir_guidance"]["fetched_on"] == "2026-12-20" and now["nav_statements"]["fetched_on"] == "2026-12-27"
 
 
 def test_the_rules_are_the_connectors_and_the_cut_that_follows_it(tmp_path, monkeypatch):
@@ -334,7 +368,7 @@ def test_the_step_of_the_build_script_passes_on_what_is_in_the_copy_and_nothing_
     if stored:
         (folder / pd.COPY).write_bytes(before)
     script = SCRIPT.read_text("utf-8")
-    step = script[script.index('step "the documents of Udir and Nav (the stored copy)"'):script.index("# The law cases asked for at the start.")]
+    step = script[script.index('step "the documents of Udir, Nav and Bufdir (the stored copy)"'):script.index("# The law cases asked for at the start.")]
     # A 404 is asked again after a wait; the test does not wait.
     step = step.replace("scripts/publisher_documents.py read", "-c 'import sys, time; time.sleep = lambda s: None; sys.path.insert(0, \"scripts\"); import publisher_documents as p; "
                         "p.download.__defaults__ = (2, 0.0, lambda s: None); raise SystemExit(p.main(sys.argv[1:]))' read")
@@ -349,7 +383,7 @@ def test_the_step_of_the_build_script_passes_on_what_is_in_the_copy_and_nothing_
     assert done.returncode == 0, done.stderr
     given = re.findall(r"^ARG (--\S+)", done.stdout, re.MULTILINE)
     assert given == (["--udir-guidance", "--nav-statements"] if stored else [])
-    assert ("2 of 3 sources go into the build" if stored else "0 of 3 sources go into the build") in done.stdout
+    assert ("2 of 5 sources go into the build" if stored else "0 of 5 sources go into the build") in done.stdout
 
 
 def test_the_build_script_never_asks_a_publisher():

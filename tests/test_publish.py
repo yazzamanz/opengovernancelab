@@ -1073,6 +1073,8 @@ def test_the_explore_slice_holds_the_service_types_their_sections_and_what_the_b
     # the draft's links, with the role the draft gives each section; a basis not in the build gives no edge and no node
     assert edges[(TYPE, S2, "GRUNNLAG")]["role"] == "right" and edges[(TYPE, S1, "GRUNNLAG")]["role"] == "duty"
     assert not [e for e in edges if e[0] == TYPE_GONE]
+    # a law and a regulation carry the address the build holds for them, so that the view can lead to the source
+    assert {k: nodes[k]["eli"] for k in (LAW, REG)} == {k: get(api, f"/v1/documents/{k}")["data"]["eli"] for k in (LAW, REG)} and nodes[LAW]["eli"]
     assert (S1, LAW, "DEL_AV") in edges and nodes[S1]["doc"] == LAW and nodes[S1]["name"].startswith("§ 1")
     # a regulation comes in only where its header names one of the sections as basis
     assert [e for e in edges if e[2] == "HJEMLER"] == [(REG, S2, "HJEMLER")] and nodes[REG]["t"] == "forskrift"

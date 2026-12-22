@@ -4,7 +4,7 @@
     python scripts/publisher_documents.py fetch --before FOLDER --out FOLDER --work FOLDER
     python scripts/publisher_documents.py read --out FOLDER [--address URL]
 
-**fetch** is run by the workflow ``publisher-documents``. It runs the connectors for Udir and Nav, one after the
+**fetch** is run by the workflow ``publisher-documents``. It runs the connectors for Udir, Nav and Bufdir, one after the
 other and each at its own pace, and writes one file, ``publisher-documents.tar.gz``, for the release of the same name.
 **read** is run by ``scripts/netlify_build.sh``. It fetches that file, checks it and unpacks it. It asks no publisher for
 anything.
@@ -26,8 +26,8 @@ connectors' own files; docs/lab/2026-12-22-stored-publisher-documents.md has the
 **Only what changed is asked for, where the publisher says what did** (issue #432). Udir's site has no ETag and no
 Last-Modified, but its sitemap has the time each page was last changed. A page with the same time as when it was read is not
 asked for again, and its record is taken from the copy before. Every page is read anew when the reader's code has changed, and
-at least every fourth week (``FULL_READ_DAYS``), in case a page changed without its time. Nav gives four pages in all, and they are
-read each time. The index says of every page when it was last fetched and when what it says was last seen to change.
+at least every fourth week (``FULL_READ_DAYS``), in case a page changed without its time. The pages of Nav
+and Bufdir are read each time. The index says of every page when it was last fetched and when what it says was last seen to change.
 
 Exit codes of fetch: 0 every source was read anew; 1 a source was kept from before, or is missing. The file is written in
 both cases. Exit codes of read: 0 unpacked; 1 the copy is not there, could not be fetched or is not whole.
@@ -85,6 +85,9 @@ _NUMBERS = re.compile(rf"(?:[\s,]*(?:§§?\s*)?(?:{modeltext._PART}|{citedin._JO
                       re.IGNORECASE)
 _GLUED = re.compile(r"[^\s().,;:]*")  # what is written on to the number: "§ 10 a-e", "§ 7om"
 _LAW_AFTER = re.compile(r"\s*(?:i|av)\s+", re.IGNORECASE)
+# Words that go on with the sentence and not with a title: "§ 5 i forskrift om fosterhjem at alle ...".
+_NOT_TITLE = re.compile(r"\W*(?:at|skal|kan|må|bør|vil|er|var|har|hadde|blir|ble|som|når|dersom|hvis|fordi|slik|ikke|gjelder|sier|står|fremgår|framgår|følger|fremkommer"
+                        r"|stiller|gir|viser|regulerer|bestemmer|jfr?|jf\.)\b", re.IGNORECASE)
 _ENDS_JOINED = re.compile(r"(?:,|[–—-]|(?<!\w)(?:og|eller|samt|til|jfr?\.?))\s*$", re.IGNORECASE)
 _BRACKET = re.compile(r"\([^()§]*\s[^()§]*\)(?!\s*,?\s*§)")  # "(stønad til bedring av funksjonsevnen)", but not a name before a sign
 CUT = " … "
@@ -131,7 +134,8 @@ def _span(text: str, sign: re.Match[str]) -> tuple[int, int]:
         while n + 1 < len(words) and not _NAME_WORD.search(text[slice(*words[n])]) and _joined(text, words, n + 1):
             n += 1
         if words and _TITLE.match(text, words[0][0]):
-            end = words[-1][1]
+            words = words[:next((n for n, (at, _) in enumerate(words) if _NOT_TITLE.match(text, at)), len(words))]
+            end = next((to for at, to in words if text[at] == "(" and text[slice(at, to)].rstrip(".,;:").endswith(")")), words[-1][1])  # "(rettighetsforskriften)" ends it
         elif words and _NAME_WORD.search(text[slice(*words[n])]):
             end = words[n][1]
     elif _ENDS_JOINED.search(text, sign.end(), end) and (words := _words(text, end, len(text))):
@@ -156,13 +160,19 @@ def excerpt(text: str) -> str:
 def stored_record(record: Mapping[str, Any], letters: bool = False) -> dict[str, Any]:
     """A connector's record as the copy holds it: what the document is, and its citations without the text around them.
 
+    A record of a page that was not read (``left_out``) has no text and is kept whole: the build says what is missing.
+
     A letter's own words on whether it binds are not kept, since the build does not publish them."""
+    if record.get("left_out"):
+        return dict(record)
     passages = []
     for passage in record["passages"]:
         words = excerpt(passage["text"])
         if words or passage.get("links"):
             passages.append({"heading": passage["heading"], "anchor": passage["anchor"], "text": words, **({"links": passage["links"]} if passage.get("links") else {})})
     kept = {k: v for k, v in record.items() if k != "passages"}
+    if "names" in kept:  # the words before "(rettighetsforskriften)": as many as a title and its date can have (ogl_publish.ownnames)
+        kept["names"] = [{**n, "before": " ".join(n["before"].split(" ")[-LONGEST_NAME - 6:])} if "before" in n else n for n in kept["names"]]
     return {**kept, "passages": passages, "binding_words": None if letters else citedin.binding_words(record["passages"])}
 
 
@@ -189,6 +199,19 @@ class Asked:
 
     def __init__(self, get: Callable[[str, str], tuple[int, str]] | None = None, sleep: Callable[[float], None] = time.sleep):
         self.get, self.sleep, self.rules = get or _robots_txt, sleep, {}
+        self.runs: dict[str, Mapping[str, Any] | Exception] = {}
+
+    def once(self, name: str, run: Callable[[], Mapping[str, Any]]) -> Mapping[str, Any]:
+        """One run of a connector that writes two sources: the second is not asked for again, and fails when the first did."""
+        if name not in self.runs:
+            try:
+                self.runs[name] = run()
+            except Exception as error:
+                self.runs[name] = error
+        found = self.runs[name]
+        if isinstance(found, Exception):
+            raise found
+        return found
 
     def rules_of(self, site: str, agent: str) -> urllib.robotparser.RobotFileParser:
         if (site, agent) not in self.rules:
@@ -236,7 +259,7 @@ def _robots_txt(address: str, agent: str) -> tuple[int, str]:
         raise Refused(f"{address} could not be fetched: {type(error).__name__}: {error}") from error
 
 
-UDIR, NAV = "https://www.udir.no", "https://www.nav.no"
+UDIR, NAV, BUFDIR = "https://www.udir.no", "https://www.nav.no", "https://www.bufdir.no"
 
 
 def _udir(out: Path, cache: Path, asked: Asked, known: Mapping[str, Any]) -> Mapping[str, Any]:
@@ -254,7 +277,14 @@ def _nav_statements(out: Path, cache: Path, asked: Asked) -> Mapping[str, Any]:
     return connector.run_statements(out, cache, fetcher=asked.fetcher(connector, "opengovernancelab-nav", NAV, cache, connector.http_get))
 
 
-SOURCES = (Source("udir_guidance", UDIR, _udir, delta=("udir", "udir.guidance", "udir.__main__")), Source("nav_guides", NAV, _nav_guides), Source("nav_statements", NAV, _nav_statements))
+def _bufdir(out: Path, cache: Path, asked: Asked) -> Mapping[str, Any]:
+    from bufdir import __main__ as connector
+    return asked.once("bufdir", lambda: connector.run_documents(
+        out, cache, fetcher=asked.fetcher(connector, "opengovernancelab-bufdir", BUFDIR, cache, connector.http_page)))
+
+
+SOURCES = (Source("udir_guidance", UDIR, _udir, delta=("udir", "udir.guidance", "udir.__main__")), Source("nav_guides", NAV, _nav_guides), Source("nav_statements", NAV, _nav_statements),
+           Source("bufdir_documents", BUFDIR, _bufdir), Source("bufdir_statements", BUFDIR, _bufdir))
 PUBLISHERS = {p.input: p for p in rundskrivcomments.DOCUMENTS}
 FEWEST = {name: p.fewest_pages for name, p in PUBLISHERS.items()}  # the build stops at fewer, so the copy never holds fewer
 
@@ -266,7 +296,8 @@ class NotWhole(ValueError):
     """A file that is not a copy this script wrote, or not all of it."""
 
 
-def counts(records: list[Mapping[str, Any]]) -> dict[str, int]:
+def counts(lines: list[Mapping[str, Any]]) -> dict[str, int]:
+    records = [r for r in lines if not r.get("left_out")]  # a page that was not read does not count as one that was
     return {"records": len(records), "documents": len({r["document_url"] for r in records}),
             "section_signs": sum(p["text"].count("§") for r in records for p in r["passages"])}
 
@@ -298,17 +329,18 @@ def known_pages(entry: Mapping[str, Any] | None, body: bytes | None, rules: str,
 
 
 def page_days(records: list[Mapping[str, Any]], before: bytes | None, had: Mapping[str, Any] | None) -> dict[str, dict[str, Any]]:
-    """For each page, the day it was last fetched, and the day a fetch first gave what it says now."""
+    """For each page, the day it was last fetched, and the day a fetch first gave what it says now. A page that was listed and
+    not read (``left_out``) has neither."""
     def says(record: Mapping[str, Any]) -> dict[str, Any]:
         return {k: v for k, v in record.items() if k != "provenance"}
 
     old = {_page(r): says(r) for r in map(json.loads, (before or b"").decode("utf-8").splitlines())}
     old_days = (had or {}).get("pages", {})
     days = {}
-    for record in records:
+    for record in (r for r in records if not r.get("left_out")):
         address, fetched = _page(record), record["provenance"]["retrieved_at"][:10]
         same = address in old and old[address] == says(record)
-        days[address] = {"fetched_on": fetched, "changed_on": old_days.get(address, {}).get("changed_on") or (had or {})["fetched_on"] if same else fetched}
+        days[address] = {"fetched_on": fetched, "changed_on": (old_days.get(address, {}).get("changed_on") or (had or {})["fetched_on"]) if same else fetched}
     return days
 
 
@@ -385,6 +417,9 @@ def fetch(before: bytes | None, work: Path, today: str, sources: tuple[Source, .
             now = counts(records)
             if (why := too_short(name, now, None if accept == name else had and had["counts"])) is not None:
                 raise Refused(why)
+            pages = page_days(records, old_files.get(file), had)
+            if rules:
+                pages = {address: {**days, **manifest["page_facts"][address]} for address, days in pages.items()}
         except Exception as error:  # whatever went wrong, the copy from before stands, and the other sources are still read
             index["not_read"][name] = " ".join(f"{type(error).__name__}: {error}".split())[:300]
             if had:
@@ -393,9 +428,7 @@ def fetch(before: bytes | None, work: Path, today: str, sources: tuple[Source, .
         body = _lines(records)
         index["sources"][name] = {"bytes": len(body), "sha256": hashlib.sha256(body).hexdigest(), "counts": now, "fetched_on": manifest["retrieved_at"][:10],
                                   "connector": f"{manifest['connector']} {manifest['connector_version']}", "attribution": manifest["attribution"]}
-        pages = page_days(records, old_files.get(file), had)
         if rules:
-            pages = {address: {**days, **manifest["page_facts"][address]} for address, days in pages.items()}
             index["sources"][name] |= {"rules": rules, "full_read_on": had["full_read_on"] if had and unchanged else today}
         index["sources"][name] |= {"pages": pages, "pages_not_asked_for": len(unchanged)}
         files[file] = body
