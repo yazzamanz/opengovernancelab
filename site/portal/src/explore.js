@@ -195,11 +195,11 @@ const exploreView = (() => {
       const n = N[id], k = level(id), r = radius(n) * (k >= 3 ? 0.8 : k === 2 ? 0.9 : 1);
       const named = on ? (k <= 1 || (k === 2 && n.t !== "section" && n.links > 6)) : n.t !== "section";
       return svg("g", { class: `nd d${k}` + (n.links > 8 || id === sel ? " hub" : ""), "data-id": id, transform: `translate(${n.x.toFixed(1)},${n.y.toFixed(1)})` },
-        id === sel ? svg("circle", { class: "halo", r: (r + 3).toFixed(1) }) : null,
+        svg("g", { class: "mark" }, id === sel ? svg("circle", { class: "halo", r: (r + 3).toFixed(1) }) : null,   // what fades with the distance; the name beside it does not
         svg("ellipse", { class: "sh", cx: (r * 0.25).toFixed(1), cy: (r * 0.9).toFixed(1), rx: (r * 0.95).toFixed(1), ry: (r * 0.38).toFixed(1) }),
         svg("circle", { r: r.toFixed(1), fill: `url(#xpg-${n.t})` }), svg("circle", { r: r.toFixed(1), fill: "url(#xpg-dk)" }),
         svg("circle", { class: "rim", r: (r - 0.75).toFixed(1), style: "opacity:" + (id === sel ? 1 : 0.45) }),
-        n.recent ? svg("circle", { class: "chgmark", cx: (r * 0.75).toFixed(1), cy: (-r * 0.75).toFixed(1), r: "3.5" }) : null,
+        n.recent ? svg("circle", { class: "chgmark", cx: (r * 0.75).toFixed(1), cy: (-r * 0.75).toFixed(1), r: "3.5" }) : null),
         named ? svg("text", { class: id === sel ? "big" : "", x: (r + 5).toFixed(1), y: "4" }, label(n, on), n.unreviewed ? svg("tspan", { class: "draft" }, " · ikke validert") : null) : null);
     }));
     ring();
