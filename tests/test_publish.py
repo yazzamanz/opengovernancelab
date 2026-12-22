@@ -399,6 +399,15 @@ def test_a_build_that_fails_a_check_is_written_and_not_published(tmp_path: Path)
         load(failed[0], tmp_path / "served")
 
 
+def test_a_list_point_is_a_line_with_its_number_first(tmp_path: Path):
+    """Issue #471: "1. … a. …" is what a reader cites by."""
+    graph = small_graph()
+    for ordinal, kind, text in ((3, "punkt:1.", "Tjenester, herunder:"), (4, "punkt:a.", "legevakt, og"), (5, "punkt", "Uten nummer")):
+        graph["nodes"].append({"id": f"paragraph:{S1}:{ordinal}", "type": "paragraph", "section_id": S1, "ordinal": ordinal, "kind": kind, "text": text})
+    sections = {r["id"]: r for r in make_build(tmp_path, graph).rows("section")}
+    assert sections[S1]["text"].split("\n")[2:] == ["1. Tjenester, herunder:", "a. legevakt, og", "Uten nummer"]
+
+
 def test_the_law_graph_step_keeps_every_reference(tmp_path: Path):
     build = make_build(tmp_path)
     references = {r["evidence"]: r for r in build.rows("reference")}
