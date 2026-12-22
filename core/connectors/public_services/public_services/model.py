@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import sys
 import urllib.parse
 from collections import Counter, defaultdict
@@ -192,8 +193,6 @@ def build_records(
     ``pages`` maps a service URI to the page about it in the source's catalogue. ``uri`` is the identifier the
     source published and need not open in a browser; ``catalogue_page`` is the link for a reader, or null.
     """
-    import re
-
     index = _Index(rows)
     authority_re = re.compile(profile.authority_id_pattern) if profile.authority_id_pattern else None
     service_types = set(profile.service_types)
@@ -224,6 +223,7 @@ def build_records(
                         "id": match.group(1) if match else None,
                         "id_scheme": profile.authority_id_scheme if match else None,
                         "name": index.label(ref),
+                        "organisation_form": _organisation_form(index, ref),
                     }
                 )
         contacts = [
@@ -278,6 +278,15 @@ def build_records(
             }
         )
     return services, links
+
+
+def _organisation_form(index: _Index, authority: str) -> str | None:
+    """The code of the organisation form the source states for a body (``KOMM`` for a kommune), or null.
+
+    Null too when the source states more than one: nothing is chosen for it, and nothing is read from the body's name.
+    """
+    codes = {re.split(r"[#/]", o.value)[-1] for o in index.objects(authority, v.ROV_ORG_TYPE) if o.value}
+    return codes.pop() if len(codes) == 1 else None
 
 
 def _legal_links(

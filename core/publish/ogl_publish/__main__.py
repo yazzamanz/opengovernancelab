@@ -21,8 +21,7 @@ LOVDATA = "Inneholder data under Norsk lisens for offentlige data (NLOD 2.0) til
 
 def _build(args: argparse.Namespace) -> int:
     # The steps read the sources and need the parser; loading and serving a build do not, so they are imported here.
-    from .steps import changedsections, changes, duties, euacts, forms, kostrafunctions, lawcases, lawgraph, modeltext, origin, rundskrivcomments, screening, servicecosts, services, supervision
-    from .steps import accuracy
+    from .steps import changedsections, changes, duties, euacts, forms, kostrafunctions, lawcases, lawgraph, modeltext, origin, reporting, rundskrivcomments, screening, servicecosts, services, supervision
 
     steps = [lawgraph.run, euacts.run, changes.run]
     if args.forms or args.form_links:
@@ -86,6 +85,7 @@ def _build(args: argparse.Namespace) -> int:
         inputs.append(Input(name=duties.INPUT, path=str(args.duties), source="lovdata, read by ogl_ontology.duties", licence="NLOD-2.0",
                             licence_verified=True, attribution=LOVDATA))
         steps.append(duties.run)
+        steps.append(reporting.run)  # reads the marked sentences of the duty candidates
         steps.append(supervision.run)  # reads the law graph itself, and is set beside the duty candidates
     if args.rundskriv_comments:
         # Helsedirektoratet's comments to the sections of the laws it publishes "med kommentarer". The directorate states NLOD for
@@ -97,6 +97,8 @@ def _build(args: argparse.Namespace) -> int:
                             content_sha256=rundskrivcomments.records_sha256(args.rundskriv_comments), sha256_covers=rundskrivcomments.COVERS))
         steps.append(rundskrivcomments.run)
     if args.graph_accuracy:
+        from .steps import accuracy
+
         # A count this project made once on a drawn sample. The words quoted in it are Lovdata's and the register's; the judgements are an AI
         # session's and unreviewed. The register's licence is not confirmed, so the input is not marked as verified.
         inputs.append(Input(name=accuracy.INPUT, path=str(args.graph_accuracy), source="ogl_ontology.accuracy, on lovdata and brreg-oppgaveregisteret",
