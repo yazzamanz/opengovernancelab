@@ -237,7 +237,7 @@ const exploreView = (() => {
       el("tbody", {}, ns.map(n => el("tr", {}, el("td", {}, el("button", { type: "button", class: "lnk", "data-go": n.id }, n.name), draft(n)), el("td", {}, TYPES[n.t].one), el("td", { class: "num" }, n.links))))));
   }
   function changeList(n) {
-    return [el("ul", {}, n.changes.map(c => el("li", {}, `I kraft ${fmt(c.in_force)}, endret ved ${actName(c)}` + (c.sections ? ` · ${c.sections} paragrafer nevner endringen` : "")))),
+    return [el("ul", {}, n.changes.map(c => el("li", {}, `I kraft ${fmt(c.in_force)}, endret ved `, actLink(c), (c.sections ? ` · ${c.sections} paragrafer nevner endringen` : "")))),
       el("p", { class: "xnote" }, "Datoene er fra dokumentets hode i " + asOf + ".")];
   }
   function blocks(n) {
@@ -273,6 +273,14 @@ const exploreView = (() => {
     }
     return B;
   }
+  // The way to the source, first in every window and in the details (the owner's order, 22 Dec 2026): the law or the regulation itself
+  // at Lovdata, by the address the build holds, and its page here. A section leads to the document it stands in.
+  function sourceOf(n) {
+    const d = n.t === "section" ? N[n.doc] : n, out = d && d.t !== "service" ? atLovdata({ kind: d.t, eli: d.eli }) : null;
+    return el("div", { class: "xsrc" }, out ? out.children[0] : null, portalLink(n));
+  }
+  const hrefOf = a => String(a.act || "").replace(/^law:/, "lov/").replace(/^forskrift:/, "forskrift/");
+  const actLink = a => announced(hrefOf(a), actName(a));
   function portalLink(n) {
     const [route, words] = n.t === "section" ? ["section", "paragrafen"] : n.t === "service" ? ["service-type", "tjenestetypen"] : ["document", "dokumentet"];
     return el("a", { href: "#" + route + "/" + enc(n.id) }, "Åpne " + words + " i Lovgraf");
@@ -284,10 +292,10 @@ const exploreView = (() => {
       el("nav", { class: "xtrail", "aria-label": "Sist valgte" }, el("button", { type: "button", class: "btn xsmall", id: "xp-back", disabled: hist.length < 2 }, "← Tilbake"),
         before.map((id, i) => [i ? el("span", { class: "sep", "aria-hidden": "true" }, "›") : null, el("button", { type: "button", class: "lnk", "data-go": id, title: titleOf(N[id]) }, N[id].name)])),
       el("span", { class: "kind" }, dot(n.t), " " + TYPES[n.t].one), draft(n),
-      el("h3", {}, titleOf(n)),
+      el("h3", {}, titleOf(n)), sourceOf(n),
       n.unreviewed ? el("p", { class: "xnote" }, "Utkast til tjenestetype laget av en AI-sesjon. Ingen jurist har vurdert det.") : null,
       blocksNow.map((b, i) => el("div", { class: "xblock" }, el("div", { class: "hd" }, el("h2", {}, b.h), b.full ? el("button", { type: "button", class: "btn xsmall", "data-open": i }, "Åpne") : null), b.body)),
-      el("p", { class: "xnote" }, portalLink(n), " · Id: " + n.id)].flat(4).filter(Boolean));
+      el("p", { class: "xnote" }, "Id: " + n.id)].flat(4).filter(Boolean));
   }
   const aboutOf = v => [v.about, v.link ? [" ", el("a", { href: v.link[0] }, v.link[1]), "."] : null];
   function aboutView(aspect) {
@@ -306,9 +314,9 @@ const exploreView = (() => {
   function closeModal() { if (!$("modal").classList.contains("open")) return; $("modal").classList.remove("open"); if (opener && opener.isConnected) opener.focus(); }
   function openNews(x) {
     const n = N[x.doc], basis = link(n, "HJEMLER", "out");
-    modal(x.name, [el("p", { class: "kind" }, TYPES[n.t].one + " · " + (n.full || "")),
+    modal(x.name, [el("p", { class: "kind" }, TYPES[n.t].one + " · " + (n.full || "")), sourceOf(n),
       figs([[fmt(x.in_force), "endringen gjelder fra"], [fmt(x.date), "dato for " + (x.kind === "law" ? "endringsloven" : "endringsforskriften")], [x.sections ?? 0, "paragrafer nevner endringen"]]),
-      el("p", {}, "Endret ved ", N[x.act] ? el("button", { type: "button", class: "lnk", "data-go": x.act }, actName(x)) : actName(x), "."),
+      el("p", {}, "Endret ved ", N[x.act] ? el("button", { type: "button", class: "lnk", "data-go": x.act }, actName(x)) : actLink(x), !N[x.act] && announcedAt(hrefOf(x)) ? " (slik den ble kunngjort i Norsk Lovtidend)." : "."),
       basis.length ? [el("h2", {}, "Gitt med hjemmel i"), list(basis)] : null,
       el("p", { class: "xnote" }, "Datoene er fra dokumentets hode i " + asOf + ", ikke fra når filene ble lest.")], x.doc);
   }
@@ -494,7 +502,7 @@ const exploreView = (() => {
       const t = e.target.closest("button"); if (!t || !root.contains(t)) return;
       if (t.id === "xp-back") { if (hist.length > 1) { hist.pop(); select(hist[hist.length - 1], true, true); } return; }
       if (t.dataset.go) { closeModal(); select(t.dataset.go); return; }
-      if (t.dataset.open) { const b = blocksNow[+t.dataset.open]; modal(titleOf(N[sel]) + " — " + b.h, b.full(), sel); return; }
+      if (t.dataset.open) { const b = blocksNow[+t.dataset.open]; modal(titleOf(N[sel]) + " — " + b.h, [sourceOf(N[sel]), b.full()], sel); return; }
       if (t.dataset.sort) { const c = t.dataset.sort; state.sort = [c, state.sort[0] === c ? -state.sort[1] : (COLS.find(x => x.key === c).num ? -1 : 1)]; renderTable(); save(); return; }
       if (t.dataset.news) { openNews(news[+t.dataset.news]); return; }
       if (t.dataset.view) { const v = (store.get().views || {})[t.dataset.view]; if (v) { restore(v); sizes(); apply(false); if (state.sel && N[state.sel]) select(state.sel); else fit(); } return; }
