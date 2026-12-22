@@ -13,7 +13,7 @@ from .store import load
 BRREG = "Kilde: Brønnøysundregistrene, Oppgaveregisteret. Lisensen for dette datasettet er ikke bekreftet av utgiveren."
 LOVTIDEND = "Kilde: Lovdata, Norsk Lovtidend avd. I (Lovdatas åpne data)."
 STORTINGET = "Kilde: Stortinget, data.stortinget.no (NLOD)."
-SSB = "Kilde: Statistisk sentralbyrå, KOSTRA (tabell 12367, 12364, 14522, 11980, 12275, 12003) og befolkning."
+SSB = "Kilde: Statistisk sentralbyrå, KOSTRA (tabell 12367, 12364, 12143, 14522, 11980, 12275, 12003) og befolkning."
 FDK = "Kilde: Digitaliseringsdirektoratet, Felles datakatalog (data.norge.no)."
 DRAFTS = "Utkast skrevet av en språkmodell, med sitater fra Lovdatas data."
 LOVDATA = "Inneholder data under Norsk lisens for offentlige data (NLOD 2.0) tilgjengeliggjort av Stiftelsen Lovdata."

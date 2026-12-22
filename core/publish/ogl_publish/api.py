@@ -695,6 +695,25 @@ def _area_sections(db: sqlite3.Connection) -> dict[str, list[dict[str, Any]]]:
             for area, sections in found.items()}
 
 
+def _laws_of_areas(db: sqlite3.Connection, sections: dict[str, list[dict[str, Any]]]) -> dict[str, list[dict[str, Any]]]:
+    """The laws a service area's sections stand in, each with how many of the law's sections the project's readers have marked.
+
+    The counts are of the whole law, the same for every kommune: a law can hold more than the area. ``None`` when the build
+    has no such candidates, which is not the same as none found. All are unreviewed.
+    """
+    marked: dict[str, dict[str, int] | None] = {}
+    for name, table, where in (("duties", "duty_candidate", "WHERE levels <> 'fylkeskommune'"), ("reporting", "reporting_duty", ""), ("supervision", "supervision_power", "")):
+        marked[name] = {r[0]: r[1] for r in db.execute(f'SELECT document_id, COUNT(DISTINCT section_id) FROM "{table}" {where} GROUP BY document_id')} if _has_table(db, table) else None
+    found: dict[str, list[dict[str, Any]]] = {}
+    for area, entries in sections.items():
+        for entry in entries:
+            rows = found.setdefault(area, [])
+            if not any(r["document_id"] == entry["document_id"] for r in rows):
+                rows.append({"document_id": entry["document_id"], "title": entry["document_title"], "short_title": entry["document_short_title"],
+                             **{name: None if counts is None else counts.get(entry["document_id"], 0) for name, counts in marked.items()}})
+    return found
+
+
 def service_areas_of(db: sqlite3.Connection, area_id: str | None = None, section_id: str | None = None) -> list[dict[str, Any]]:
     """Service areas whole: the sections each rests on, its links and age groups, and its lines of cost summed over the kommuner.
 
@@ -716,6 +735,9 @@ def service_areas_of(db: sqlite3.Connection, area_id: str | None = None, section
                                                    "document_short_title", "age_rule_section_id", "age_rule_ref", "evidence", "outside_service_types", "no_cost_line_reason", "link_class", "review_status")})
     for key, area in areas.items():
         area["cost_lines"] = [dict(r, functions=json.loads(r["functions"])) for r in map(dict, db.execute('SELECT * FROM "service_area_cost" WHERE service_area_id = ? ORDER BY id', (key,)))]
+    laws = _laws_of_areas(db, sections)
+    for key, area in areas.items():
+        area["laws"] = laws.get(key, [])
     if _has_table(db, "service_type"):
         # The project's own draft description of the services in the area: what a service is and who receives it. Unreviewed.
         for row in map(dict, db.execute('SELECT id, label, level, recipients, legal_bases, service_area_id FROM "service_type" WHERE service_area_id IS NOT NULL ORDER BY id')):
@@ -817,6 +839,36 @@ def service_area_kommune(request: Request) -> Answer:
     lines = [dict({k: v for k, v in r.items() if k not in ("region_code", "region_name")}, forecast=forecasts.get((r["cost_id"], code), [])) for r in rows]
     return Answer({"service_area_id": area, "region_code": code, "region_name": rows[0]["region_name"], "lines": lines}, FORECAST_TABLES,
                   statements=FORECAST_STATEMENTS, caveats=(FORECAST_IS, COST_ELEMENTS, SERVICE_FIGURES))
+
+
+KOMMUNE_IS = ("The key figures are SSB's own (KOSTRA table 12143, the kommune with its enterprises), in per cent of gross operating income, for up to five "
+              "years, each beside SSB's figure for the kommuner of the whole country. A year without a figure is one SSB gives none for: a kommune that "
+              "got a new number has none for the years before. The residents are SSB's: registered today, and projected in three alternatives. The "
+              "projection of a small kommune is uncertain. Nothing here says whether the kommune's economy is good or bad, or whether it meets the law.")
+KOMMUNE_TABLES = ("kommune_key_figure", "kommune_population")
+KOMMUNE_STATEMENTS = {"link_class": "asserted", "review_status": None, "meaning": "figures as SSB gives them; ages are added together to groups by this project"}
+
+
+def kommuner_of(db: sqlite3.Connection, code: str | None = None) -> dict[str, dict[str, Any]]:
+    """Each kommune as a whole: SSB's key figures of its economy and its residents, today and projected."""
+    where, args = ("WHERE region_code = ?", (code,)) if code is not None else ("", ())
+    found: dict[str, dict[str, Any]] = {}
+    for table, name, fields in (("kommune_key_figure", "key_figures", ("figure", "year", "value", "country")), ("kommune_population", "population", ("group_id", "series", "year", "residents"))):
+        if not _has_table(db, table):
+            continue
+        for row in db.execute(f'SELECT * FROM "{table}" {where} ORDER BY region_code, {", ".join(fields[:-1])}', args):
+            kommune = found.setdefault(row["region_code"], {"region_code": row["region_code"], "region_name": row["region_name"], "key_figures": [], "population": []})
+            kommune[name].append({f: row[f] for f in fields})
+    return found
+
+
+def kommune(request: Request) -> Answer:
+    """One kommune as a whole: key figures of its economy and its residents."""
+    code = request.path_args["code"]
+    found = kommuner_of(request.db, code)
+    if code not in found:
+        raise ApiError(404, f"no kommune {code!r} has figures of its own in this build")
+    return Answer(found[code], KOMMUNE_TABLES, statements=KOMMUNE_STATEMENTS, caveats=(KOMMUNE_IS,))
 
 
 COUNTED_FROM_SSB = {"link_class": "asserted", "review_status": None, "meaning": "figures from SSB's KOSTRA tables, put on the lines of cost the project has defined from KOSTRA functions"}
@@ -1735,6 +1787,10 @@ NORWEGIAN: dict[str, str] = {
                         "kjenner fagfeltet, har gått gjennom koblingene; hver av dem er et utkast en person må vurdere. Et tjenesteområde hviler på "
                         "mange bestemmelser. Koblet er paragrafen aldersgruppen er satt mot, og paragrafene prosjektets utkast til tjenestetyper i "
                         "området er lest ut av, hver med sin rolle; tallene gjelder området og står derfor ved hver av dem."),
+    KOMMUNE_IS: ("Nøkkeltallene er SSBs egne (KOSTRA, tabell 12143, kommunen med foretakene sine), i prosent av brutto driftsinntekter, for inntil fem år, "
+                 "ved siden av SSBs tall for kommunene i hele landet. Et år uten tall er et år SSB ikke oppgir: en kommune som har fått nytt nummer, har "
+                 "ingen tall for årene før. Innbyggertallene er SSBs: registrert i dag, og framskrevet i tre alternativer. Framskrivingen for en liten "
+                 "kommune er usikker. Ingenting her sier om økonomien er god eller dårlig, eller om kommunen oppfyller loven."),
     FORECAST_IS: ("Framskrevne innbyggere er SSBs befolkningsframskriving for aldersgruppen i kommunen, i tre alternativer: hovedalternativet (MMMM), lav "
                   "nasjonal vekst (LLML) og høy nasjonal vekst (HHMH). Den framskrevne kostnaden er prosjektets egen utregning, ikke SSBs og ikke en "
                   "prognose for noe budsjett: linjens netto driftsutgifter i regnskapsåret ganget med framskrevne innbyggere delt på innbyggere i dag, i "
@@ -1878,6 +1934,8 @@ ROUTES: tuple[Route, ...] = (
           (Param("line", "the line of cost, for example cost:barnehage; the first when not given"), *PAGING), ("service_area_cost_kommune",)),
     Route("/v1/service-areas/{id}/kommuner/{code}", "One kommune's lines of cost in a service area, with SSB's projection of the age group and the cost carried forward at "
           "unchanged net expenditure per resident (an arithmetic, not a forecast of a budget)", service_area_kommune, (), FORECAST_TABLES),
+    Route("/v1/kommuner/{code}", "One kommune as a whole: SSB's key figures of its economy beside the country's, and its residents today and projected",
+          kommune, (), KOMMUNE_TABLES),
     Route("/v1/sections/{id}/service-areas", "The service areas the project has linked from a section", section_service_areas, (), SERVICE_TABLES),
     Route("/v1/law-decisions", "The law decisions named by the cases of the sessions read from Stortinget, newest first (value case 8)", law_decisions, PAGING,
           ("storting_case_decision", "storting_case")),

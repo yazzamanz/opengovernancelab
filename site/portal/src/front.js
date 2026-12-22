@@ -78,8 +78,8 @@ const kept = {};   // what a browser that keeps nothing holds until the page is 
 const keep = { get(key) { try { return localStorage.getItem("lovgraf." + key); } catch (error) { return kept[key] || null; } },
                set(key, value) { kept[key] = value; try { value ? localStorage.setItem("lovgraf." + key, value) : localStorage.removeItem("lovgraf." + key); } catch (error) { /* kept for this visit only */ } } };
 const ROLES = {
-  kommuneleder: { letter: "K", name: "Kommuneleder", title: "Hva må kommunen levere, og hva koster det?", start: () => ["kommune" + (keep.get("kommune") ? "/" + enc(keep.get("kommune")) : ""), "Åpne kommunens oppgaver"],
-    text: "For den som legger budsjett og økonomiplan eller leder et tjenesteområde: tjenestene prosjektet har lest ut av lovene (utkast, ikke validert), paragrafene bak, regnskapet ved siden av, og SSBs framskriving for din kommune." },
+  kommuneleder: { letter: "K", name: "Kommuneleder", title: "Hva må kommunen levere, og hva koster det?", start: () => ["kommune" + (keep.get("kommune") ? "/" + enc(keep.get("kommune")) : ""), "Finn kommunen din"],
+    text: "For den som legger budsjett og økonomiplan eller leder et tjenesteområde: økonomien, befolkningen og lovkravene for din egen kommune på én side. Lovkravene er et utkast, ikke validert." },
   utreder: { letter: "U", name: "Utreder", title: "Hva berøres av en endring i regelverket?", start: () => ["lab", "Åpne lovlaben"],
     text: "For den som skriver forskrift eller lov og må beskrive konsekvensene: hva som er gitt med hjemmel i en paragraf, hva som viser til den, skjemaer og tjenester som hviler på den, og brukere og kostnad i kommunene." },
   horingsinstans: { letter: "H", name: "Høringsinstans", title: "Hva hviler forslaget på, og hva ble det til?", start: () => ["law-decisions", "Se lovvedtakene, nyeste først"],
@@ -155,7 +155,7 @@ async function home() {
   show(
     as ? el("section", { class: "workspace", "aria-label": "Arbeidsflate for " + as.name }, el("span", { class: "mark not-in-note", "aria-hidden": "true" }, as.letter),
       el("div", {}, el("p", { class: "overline" }, as.name + " · arbeidsflate"), el("h1", { class: "small" }, as.title), el("p", {}, as.text),
-        el("p", {}, link(as.start()[0], as.start()[1])),
+        role === "kommuneleder" && mineKommune() && mineKommune().name ? el("p", {}, el("a", { class: "open", href: "#kommune/" + enc(mineKommune().code) }, "Åpne " + mineKommune().name)) : el("p", {}, link(as.start()[0], as.start()[1])),
         el("p", { class: "soft" }, "Rollen setter oppgavene dine først. Alt annet står under, og ingenting er skjult. Valget ligger i din egen nettleser."))) : null,
     as ? null : el("div", { class: "hero" },
       el("p", { class: "overline" }, "Åpen kunnskapsgraf over norsk regelverk · beta"),

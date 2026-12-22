@@ -193,6 +193,12 @@ Hard checks: SSB's projection has no alternative the step does not know; a proje
 
 Route: `/v1/service-areas/{id}/kommuner/{code}` gives the kommune's lines in the area, each with today's figures and `forecast`. Its statements say `link_class: derived`. The export writes `data/service_area_forecasts.json`. The page has a view per kommune, reached from the list of kommuner: per line a sentence on the last year, two line charts (residents, and net expenditure at an unchanged amount per resident; the main alternative as a line, low to high as a band, each scale from zero) and the same figures as a table. On 20 December 2026: 16,065 rows, five lines, 357 kommuner.
 
+### One kommune's own page (issue #160)
+
+`/v1/kommuner/{code}` and `data/kommune/<code>.json` give the kommune as a whole: three key figures of its economy (SSB's KOSTRA table 12143) and its residents per age group, today and projected. The page `#kommune/<code>` sets them beside the accounts of each service area and the marks in the laws behind it (`laws` on a service area), and `#krav/<area id>` lists what those laws ask for. The page scores and ranks nothing, and says itself what it does not know: whether the kommune complies, what supervision has found, and its own budget.
+
+The kommune the reader chooses, and the areas they follow, are kept in the reader's browser only. A link to another kommune never replaces the choice. The button that finds the kommune from the reader's place is shown only when `data/kommunegrenser.json` is beside the page; the place is compared in the browser and is not sent or kept.
+
 ## A feed of last changes (issue #120)
 
 `python -m ogl_publish export … --site-url https://…` also writes `feed/changes.xml` and, when the build has forms, `feed/changes-with-forms.xml` (only documents some form states as legal basis): Atom 1.0, the 200 documents changed last, each with the act its header names, the day the change took effect, what refers to it, and how many forms rest on it. The build script passes Netlify's `URL` (or `OGL_SITE_URL`). The page links the feeds from "Sist endrede lover og forskrifter" when `data/build.json` lists them.

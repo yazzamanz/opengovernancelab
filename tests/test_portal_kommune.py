@@ -67,17 +67,50 @@ def test_a_kommune_is_found_by_the_start_of_its_name_and_an_unknown_name_is_said
 @needs_chrome
 def test_the_accounts_are_one_table_with_a_row_for_each_line_and_a_dash_for_what_is_not_given(used: dict):
     assert used["together"]["heads"] == ["Tjenesteområde", "Netto", "Brukere", "Se mer"] and len(used["together"]["rows"]) == 2
-    oslo = used["oslo"]
-    assert oslo["heads"] == ["Tjenesteområde", "Netto", "Andel av netto driftsutgifter", "Brukere", "Av brutto driftsutgifter", "Se mer"]
-    assert [r[0] for r in oslo["rows"]] == ["PrøvingPrøving, med lokaler", "PrøvingAnnen prøving"]
-    assert [r[2] for r in oslo["rows"]] == ["14,7 %", "14,7 %"] and [r[3] for r in oslo["rows"]] == ["30", "–"]
-    assert oslo["link"] == "#service-area-kommune/service_area%3Aproving/0301"
 
 
 @needs_chrome
-def test_the_kommune_is_remembered_until_the_reader_asks_for_all(used: dict):
+def test_a_kommunes_own_page_sets_cost_people_and_the_laws_marks_side_by_side(used: dict):
+    oslo = used["oslo"]
+    assert oslo["sections"][:3] == ["Økonomien i kommunen", "Tjenesteområdene", "Endringer i paragrafer en tjeneste er lest ut av"] and oslo["sections"][-1] == "Dette vet siden ikke"
+    assert oslo["heads"] == ["Tjenesteområde", "Netto utgift", "Aldersgruppen", "Mulige plikter", "Rapportering", "Statlig tilsyn", "Endret"]
+    (row,) = oslo["rows"]   # the area's two lines of cost are one figure, and the link leads to the parts
+    assert row[1] == "0,9 mill. kr29,4 % av kommunens netto" and row[2] == "1–5 år: 45 nå, 54 i 2030, 45 i 2040"
+    assert oslo["links"][0] == "#service-area-kommune/service_area%3Aproving/0301" and set(oslo["links"][1:]) == {"#krav/service_area%3Aproving"}
+    assert oslo["folded"]
+
+
+@needs_chrome
+def test_the_economy_stands_beside_the_countrys_and_a_missing_year_is_said(used: dict):
+    assert used["oslo"]["economy"][0].startswith("Netto driftsresultat−0,4 %2025 · Landet: 2,3 %")
+    assert used["other"]["economy"][1].startswith("Disposisjonsfond6,1 %")
+    assert "SSB har ikke tall for Alstahaug i 2024" in used["other"]["gap"] and "0,0 %" not in used["other"]["gap"]
+
+
+@needs_chrome
+def test_the_years_ahead_give_people_with_the_range_and_the_projects_own_sum(used: dict):
+    people, money = used["oslo"]["tables"]
+    assert people[0] == ["Alle", "900", "901899–903", "902898–904"] and [r[0] for r in people] == ["Alle", "1–5 år", "80 år og eldre"]
+    assert money == [["Prøving, med lokaler", "0,9", "+0,2", "0,0"]]   # one line has an age group, so there is no sum row
+
+
+@needs_chrome
+def test_the_kommune_the_reader_chose_is_kept_and_a_link_to_another_does_not_replace_it(used: dict):
     assert used["remembered"] == "#kommune/0301"   # opened from the menu, with no kommune in the address
-    assert not used["forgotten"]
+    assert used["other"]["kept"] == "0301" and used["stillMine"] == "0301"
+    assert used["other"]["note"].startswith("Du ser på Alstahaug. Din kommune er Oslo.") and used["open"] == "Åpne Oslo"
+    assert used["forgotten"] == [None, None, None]
+
+
+@needs_chrome
+def test_an_area_can_be_followed_and_the_page_says_that_no_notice_is_sent(used: dict):
+    assert used["follow"]["pressed"] == "true" and json.loads(used["follow"]["kept"]) == ["service_area:proving"] and "du får ikke varsel" in used["follow"]["says"]
+    assert used["other"]["followed"]   # the areas followed are the reader's, whichever kommune is shown
+
+
+@needs_chrome
+def test_what_the_laws_behind_an_area_ask_for_is_one_page(used: dict):
+    assert used["demands"]["h2"] and set(used["demands"]["h3"]) == {"Rapportering og dokumentasjon", "Hva staten kan gjøre"} and used["demands"]["duties"]
 
 
 @needs_chrome
@@ -90,7 +123,7 @@ def test_the_field_opens_the_groups_with_a_hit_and_says_when_there_is_none(used:
 
 @needs_chrome
 def test_the_banner_is_the_kommuneleders_own(used: dict):
-    assert used["banner"] == "Kommuneleder · arbeidsflate"
+    assert used["banner"] == "Kommuneleder · din kommune"
 
 
 @needs_chrome
@@ -132,8 +165,30 @@ def test_words_find_a_service_by_its_name_or_by_one_section_it_is_read_from(tmp_
     assert dict(zip(asked, found)) == asked and dict(zip(named, codes)) == named
 
 
+@needs_node
+def test_a_place_gives_its_kommune_and_the_neighbours_when_it_is_near_a_boundary(tmp_path: Path):
+    source = (LAB.parent / "kommune.js").read_text("utf-8")
+    helper = source[source.index("function kommunerAt"):source.index("const BORDER_MARGIN")]
+    # two squares side by side at 60 degrees north, meeting at 10 degrees east; the second has a hole that is the third
+    borders = {"0001": [[90000, 600000, 100000, 600000, 100000, 610000, 90000, 610000]], "0002": [[100000, 600000, 110000, 600000, 110000, 610000, 100000, 610000], [104000, 604000, 106000, 604000, 106000, 606000, 104000, 606000]],
+               "0003": [[104000, 604000, 106000, 604000, 106000, 606000, 104000, 606000]]}
+    asked = [([60.5, 9.5], ["0001"]), ([60.5, 10.2], ["0002"]), ([60.5, 10.5], ["0003"]), ([60.5, 10.002], ["0002", "0001"]), ([60.5, 9.998], ["0001", "0002"]), ([55.0, 10.0], [])]
+    script = f"{helper}\nconst b = {json.dumps(borders)};\nprocess.stdout.write(JSON.stringify({json.dumps([p for p, _ in asked])}.map(p => kommunerAt(b, p[0], p[1], 300))));"
+    (tmp_path / "run.js").write_text(script, "utf-8")
+    done = subprocess.run([shutil.which("node"), str(tmp_path / "run.js")], capture_output=True, text=True, timeout=60)
+    assert done.returncode == 0, done.stderr[-2000:]
+    assert json.loads(done.stdout) == [codes for _, codes in asked]
+
+
+def test_the_place_is_never_sent_kept_or_asked_for_when_the_page_opens():
+    source = (LAB.parent / "kommune.js").read_text("utf-8")
+    assert source.count("getCurrentPosition") == 1 and "watchPosition" not in source
+    assert "http" not in source.replace("https://github.com", "")   # no address outside the site
+    assert not re.search(r"keep\.set\([^)]*(coords|latitude|longitude)", source)
+
+
 def test_a_lower_figure_is_never_called_a_saving_and_nothing_is_ranked():
     view = LAB.read_text("utf-8")
-    view = view[view.index("async function kommuneView"):].lower()
+    view = view[view.index("async function kommuneView"):].lower() + (LAB.parent / "kommune.js").read_text("utf-8").lower().replace("ikke en innsparing noen har funnet", "")
     for word in ("innspar", "besparelse", "billigst", "dyrest", "rangert"):
         assert word not in view
