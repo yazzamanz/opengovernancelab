@@ -182,11 +182,11 @@ async function kommuneView(code) {
     touchedFigure.textContent = number(inside.length);
     touchedSub.textContent = (from ? "lovens siste endring gjelder fra " + day(from) + " eller senere." : "alle datoer, også uten dato.") + " Bare den siste endringen i hver lov telles, ikke de før den.";
     touchedTab.textContent = "Endringer (" + number(inside.length) + ")";
-    changedBody.replaceChildren(
+    changedBody.replaceChildren(...[   // a part that is not there is left out; replaceChildren would write a null as a word
       el("p", {}, "Bare den siste endringen i hver lov er med. En paragraf som ble endret av en tidligere endringslov, er ikke med, selv om endringen er ny. Hva endringen gikk ut på, står ikke i dataene."),
       inside.length ? el("ul", { class: "list" }, inside.map(changedItem))
         : el("p", { class: "soft" }, "Ingen paragraf en tjeneste er lest ut av, har en note som nevner lovens siste endring" + (from ? " når den endringen gjelder fra " + day(from) + " eller senere." : ".")),
-      outside.length ? el("details", {}, el("summary", {}, "Ikke med i tallet: eldre eller uten dato (" + number(outside.length) + ")"), el("ul", { class: "list" }, outside.map(changedItem))) : null);
+      outside.length ? el("details", {}, el("summary", {}, "Ikke med i tallet: eldre eller uten dato (" + number(outside.length) + ")"), el("ul", { class: "list" }, outside.map(changedItem))) : null].filter(part => part));
   };
   windowPick.addEventListener("change", () => { back = windowPick.value; keep.set("endringer-vindu", back); drawChanged(); });
   drawChanged();
