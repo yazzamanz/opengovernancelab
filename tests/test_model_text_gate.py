@@ -257,6 +257,37 @@ def test_a_section_with_no_ledd_marked_is_not_said_to_lack_one(sources: Sources)
     assert check_draft(draft(claim("X.", "prøveloven § 1 første ledd")), blind) == (None, ["ledd_not_in_section"])
 
 
+# Folketrygdloven § 17-12 as Lovdata's pack of 19 Dec 2026 has it: two ledd, with three points in the first. It had a third
+# before, which the same law still names ("se § 17-12 tredje ledd slik bestemmelsen ..."), so a model may well cite it.
+FOLKETRYGDLOVEN = """<html lang="nb"><head><title>Lov om folketrygd (folketrygdloven)</title></head><body><header class="documentHeader">
+<dl class="data-document-key-info"><dd class="dokid">NL/lov/1997-02-28-19</dd><dd class="legacyID">LOV-1997-02-28-19</dd><dd class="title">Lov om folketrygd (folketrygdloven)</dd>
+<dd class="titleShort">Folketrygdloven – ftrl</dd><dd class="dateInForce">1997-05-01</dd></dl></header><main class="documentBody" id="dokument">
+<article class="legalArticle" data-name="§17-12" id="kapittel-5-kapittel-4-paragraf-14"><h4 class="legalArticleHeader"><span class="legalArticleValue">§ 17-12</span>.
+<span class="legalArticleTitle">Stønad etter dødsfall som skyldes yrkesskade</span></h4><article class="legalP" id="kapittel-5-kapittel-4-paragraf-14-ledd-1">Ved dødsfall som skyldes en
+skade eller sykdom som går inn under <a href="lov/1997-02-28-19/kap13">kapittel 13</a>, ytes det omstillingsstønad til gjenlevende ektefelle etter følgende særbestemmelser:<ol
+class="defaultList" type="a"><li data-name="a." value="1"><article class="listArticle"><article class="legalP">Vilkåret i <a href="lov/1997-02-28-19/§17-2">§ 17-2</a> om forutgående
+medlemskap gjelder ikke.</article></article></li><li data-name="b." value="2"><article class="listArticle"><article class="legalP">Vilkåret i <a href="lov/1997-02-28-19/§17-3">§ 17-3</a>
+om fortsatt medlemskap gjelder ikke.</article></article></li><li data-name="c." value="3"><article class="listArticle"><article class="legalP">Vilkåret i
+<a href="lov/1997-02-28-19/§17-4">§ 17-4</a> om ekteskapets varighet gjelder ikke.</article></article></li></ol></article><article class="legalP"
+id="kapittel-5-kapittel-4-paragraf-14-ledd-2">Omstillingsstønaden avkortes ikke på grunn av redusert trygdetid.</article></article></main></body></html>"""
+
+
+def test_a_ledd_folketrygdloven_no_longer_has_is_refused(tmp_path: Path):
+    from law_graph_agent.parser import parse_law_html
+
+    path = tmp_path / "graph.json"
+    path.write_text(json.dumps({**parse_law_html(FOLKETRYGDLOVEN, source="nl-19970228-019.xml"), "meta": graph()["meta"]}), "utf-8")
+    build = Build([Input(name=lawgraph.INPUT, path=str(path), source="lovdata", licence="NLOD-2.0", licence_verified=True, attribution="")])
+    lawgraph.run(build, {})
+    real = Sources.of(build.rows("document"), build.rows("section"))
+    said = "Omstillingsstønaden avkortes ikke på grunn av redusert trygdetid."
+    asked = {"question": "Avkortes omstillingsstønaden ved yrkesskade?"}
+    assert check_draft(draft(claim(said, "LOV-1997-02-28-19 § 17-12 andre ledd"), **asked), real)[1] == []
+    assert check_draft(draft(claim(said, "LOV-1997-02-28-19 § 17-12 tredje ledd"), **asked), real) == (None, ["ledd_not_in_section"])
+    finding, = premise_findings("Hva sier LOV-1997-02-28-19 § 17-12 tredje ledd?", real, DAY)
+    assert finding["finding"] == "ledd_not_in_section" and "har 2 ledd" in finding["text"]
+
+
 def test_a_law_that_is_not_in_the_data_is_never_called_repealed(sources: Sources):
     text = premise_findings("Hva krever barnevernloven § 4-5?", sources, DAY)[0]["text"]
     assert "«barnevernloven»" in text and "opphev" not in text
