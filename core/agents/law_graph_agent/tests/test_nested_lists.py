@@ -9,7 +9,7 @@ from pathlib import Path
 from bs4 import BeautifulSoup, Tag
 
 from law_graph_agent.parser import _act_blocks, _direct_legal_paragraphs, _is_ledd, _is_skipped, _outermost, parse_law_html
-from test_corpus_regression import NLOD_EXCERPT, nlod_pack  # noqa: F401 - the fixture
+from test_corpus_regression import NLOD_EXCERPT, _load_member, nlod_pack  # noqa: F401 - the fixture
 
 HOL_3_2 = "section:2011-06-24-30:kapittel-3-paragraf-2"
 
@@ -125,6 +125,28 @@ def out_of_step(raw: str) -> tuple[int, list[str | None]]:
         if _read(blocks) != _source(outer):
             wrong.append(section.get("id"))
     return seen, wrong
+
+
+def kinds_and_openings(pack: Path, member: str, section: str) -> list[tuple[str, str]]:
+    graph = parse_law_html(_load_member(pack, member), source=member)
+    return [(n["kind"], " ".join(n["text"].split()[:5])) for n in graph["nodes"] if n["type"] == "paragraph" and n["section_id"] == section]
+
+
+def test_words_after_the_list_in_law_1948_12_03_7_chapter_3_section_1(nlod_pack: Path):  # noqa: F811
+    found = kinds_and_openings(nlod_pack, "nl/nl-19481203-007.xml", "section:1948-12-03-7:kapittel-3-paragraf-1")
+    assert found[:6] == [
+        ("ledd", "1. Rett til alderspensjon har"), ("punkt:a.", "opptjente premieuker etter lov 28."), ("punkt:b.", "opptjeningstid i andre pensjonsordninger, dersom"),
+        ("punkt:c.", "vernepliktstjeneste avsluttet før 1981 dersom"), ("fortsettelse", "Tid som nevnt i annet"), ("ledd", "2. Pensjonsalderen er 60 år"),
+    ]
+
+
+def test_words_after_a_nested_list_in_law_1972_05_12_28_section_17(nlod_pack: Path):  # noqa: F811
+    """Number 3 goes on after its points a and b, before number 4."""
+    found = kinds_and_openings(nlod_pack, "nl/nl-19720512-028.xml", "section:1972-05-12-28:kapittel-3-paragraf-17")
+    assert found[4:] == [
+        ("punkt:3.", "Er det etter konvensjon domsmyndighet"), ("punkt:a.", "det foretas rettslig skritt til"), ("punkt:b.", "det settes fram rettidig begjæring"),
+        ("punkt", "Blir domsmyndigheten lagt til Norge"), ("punkt:4.", "Paragrafen her gjelder ikke statens"),
+    ]
 
 
 def test_every_list_in_the_laws_pack_is_read_as_it_stands(nlod_pack: Path):  # noqa: F811
