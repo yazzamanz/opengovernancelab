@@ -245,13 +245,13 @@ step "Helsedirektoratet's comments to sections (waiting for them)"
 wait_for helsedirektoratet "Helsedirektoratet's comments"
 wc -l "$HDDIR/helsedirektoratet_commentaries.jsonl"
 
-# The documents of Udir and Nav that name sections (issue #152). The build asks none of these sites for anything: a
+# The documents of Udir, Nav and Bufdir that name sections (issue #152). The build asks none of these sites for anything: a
 # weekly workflow (.github/workflows/publisher-documents.yml) reads them and keeps the result on a release of this
 # repository, and this step fetches that one file, checks its size and checksums, and says how old each source is. A
 # source that is not in it is left out of the build, and the log says so. A copy that is not there, cannot be fetched or
 # is not whole stops the script, and the live site stays as it is; OGL_PUBLISHERS_OPTIONAL=1 lets one build go on with none. Set OGL_PUBLISHERS_DIR to a folder that
 # already holds the .jsonl files to build without fetching the copy.
-step "the documents of Udir and Nav (the stored copy)"
+step "the documents of Udir, Nav and Bufdir (the stored copy)"
 PUBLISHERS="${OGL_PUBLISHERS_DIR:-$WORK/publishers}"
 if [ -z "${OGL_PUBLISHERS_DIR:-}" ]; then
   "$PYTHON" scripts/publisher_documents.py read --out "$PUBLISHERS" ${OGL_PUBLISHERS_ADDRESS:+--address "$OGL_PUBLISHERS_ADDRESS"}
@@ -260,7 +260,9 @@ publishers=()
 [ ! -s "$PUBLISHERS/udir_guidance.jsonl" ] || publishers+=(--udir-guidance "$PUBLISHERS/udir_guidance.jsonl")
 [ ! -s "$PUBLISHERS/nav_guides.jsonl" ] || publishers+=(--nav-guides "$PUBLISHERS/nav_guides.jsonl")
 [ ! -s "$PUBLISHERS/nav_statements.jsonl" ] || publishers+=(--nav-statements "$PUBLISHERS/nav_statements.jsonl")
-echo "$((${#publishers[@]} / 2)) of 3 sources go into the build"
+[ ! -s "$PUBLISHERS/bufdir_documents.jsonl" ] || publishers+=(--bufdir-documents "$PUBLISHERS/bufdir_documents.jsonl")
+[ ! -s "$PUBLISHERS/bufdir_statements.jsonl" ] || publishers+=(--bufdir-statements "$PUBLISHERS/bufdir_statements.jsonl")
+echo "$((${#publishers[@]} / 2)) of 5 sources go into the build"
 
 # The law cases asked for at the start.
 step "Stortinget's law cases (waiting for them)"

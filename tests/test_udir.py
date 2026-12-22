@@ -155,3 +155,55 @@ def test_a_page_is_asked_for_again_when_the_site_fails_and_not_when_it_refuses(t
     for name, answers in (("b", (busy, busy, busy)), ("c", (SourceError("no answer"),) * 3), ("d", (refused, ok))):
         with pytest.raises(SourceError):
             made(name, *answers).get(SKYSS)
+
+
+# --- only what changed is asked for (issue #432) ------------------------------------------------------------------------------
+
+
+def sitemap(**changed: str) -> tuple[int, str, str]:
+    pages = {SKYSS: "2026-12-01T10:00:00+01:00", CHAPTER: "2026-12-02T10:00:00+01:00", **{k.replace("_", "/"): v for k, v in changed.items()}}
+    return 200, guidance.SITEMAP, "<urlset>" + "".join(f"<url><loc>{a}</loc><lastmod>{t}</lastmod></url>" for a, t in pages.items() if t) + "</urlset>"
+
+
+def known_from(folder: Path, manifest: dict) -> dict:
+    records = {r["page_url"]: r for r in map(json.loads, (folder / RECORDS_FILE).read_text("utf-8").splitlines())}
+    return {address: {**facts, "record": records[address]} for address, facts in manifest["page_facts"].items()}
+
+
+def two_runs(tmp_path: Path, second_sitemap: tuple[int, str, str], answers: dict | None = None) -> tuple[Fetcher, dict, dict, list[str], list[str]]:
+    first = run_guidance(tmp_path / "one", tmp_path / "c1", fetcher(tmp_path / "1", {guidance.SITEMAP: sitemap()}), "2026-12-20T00:00:00Z", known={})
+    again = fetcher(tmp_path / "2", {**(answers or {}), guidance.SITEMAP: second_sitemap})
+    second = run_guidance(tmp_path / "two", tmp_path / "c2", again, "2026-12-27T00:00:00Z", known=known_from(tmp_path / "one", first))
+    lines = [(tmp_path / name / RECORDS_FILE).read_text("utf-8").splitlines() for name in ("one", "two")]
+    return again, first, second, *lines
+
+
+def test_a_page_with_the_same_time_in_the_sitemap_is_not_asked_for_and_its_record_stands(tmp_path: Path):
+    again, _, manifest, before, now = two_runs(tmp_path, sitemap())
+    assert SKYSS not in again.requested and CHAPTER not in again.requested and guidance.SITEMAP in again.requested
+    assert now == before and manifest["pages_unchanged"] == [SKYSS, CHAPTER]
+    assert set(guidance.LISTS) <= set(again.requested)  # the lists are asked for anew each run
+
+
+def test_a_page_with_another_time_is_read_again_and_the_others_are_not(tmp_path: Path):
+    changed = page("skyss-korte-trekk.html").replace("</main>", "<p>Ny setning.</p></main>")
+    again, _, manifest, before, now = two_runs(tmp_path, sitemap(**{CHAPTER: "2026-12-24T10:00:00+01:00"}), {CHAPTER: (200, CHAPTER, changed)})
+    assert CHAPTER in again.requested and SKYSS not in again.requested
+    assert now[0] == before[0] and "Ny setning." in now[1] and "Ny setning." not in before[1]
+    assert manifest["page_facts"][CHAPTER]["listed_change"] == "2026-12-24T10:00:00+01:00"
+
+
+@pytest.mark.parametrize("second", [
+    sitemap(**{SKYSS + "nytt-kapittel/": "2026-12-23T10:00:00+01:00"}),  # a new page under the document
+    sitemap(**{CHAPTER: ""}),                                            # a page without a time any more
+    (404, guidance.SITEMAP, ""),                                         # no sitemap
+])
+def test_when_the_sitemap_does_not_say_enough_the_document_is_read_whole(tmp_path: Path, second):
+    again, _, manifest, _, _ = two_runs(tmp_path, second)
+    assert {SKYSS, CHAPTER} <= set(again.requested) and manifest["pages_unchanged"] == []
+
+
+def test_without_a_run_before_the_sitemap_is_not_asked_for(tmp_path: Path):
+    run = fetcher(tmp_path)
+    manifest = run_guidance(tmp_path / "out", tmp_path / "cache", run)
+    assert guidance.SITEMAP not in run.requested and manifest["pages_unchanged"] == []
