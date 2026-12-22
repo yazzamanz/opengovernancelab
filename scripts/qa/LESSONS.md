@@ -132,3 +132,12 @@ To compare main's code with a PR's in one venv, inserting the worktree into `sys
 
 A sticky header (z-index 20) covered the skip link (z-index 10) from 1152 px up: Tab focused it, Enter worked, and nothing could be seen. Checks that test only the focused element's rectangle pass this.
 **Check:** on every header or layering change, Tab once at 1920 and 2560 and assert `document.elementFromPoint(centre of the focused element)` is that element or inside it. This was also asked of #358's battery.
+
+## 2026-12-22 — a new view's CSS class was already used by three others (PR 357)
+
+#357 added a global `.group { border; padding; background }` for its start page. `section.group` was already in explorer.js, kostra.js and lab.js, and those views got boxes. Tests on the new view all passed.
+**Check:** for every new or changed top-level CSS selector in styles.css, `git grep -n 'class.*\bNAME\b\|"NAME"' site/portal/src` on main. If other views use it, screenshot one of them at 1920 before and after.
+
+## 2026-12-22 — wait on label and sha, not on a count of DONE lines
+
+A wait that counted `DONE P3…` lines stopped before all of them were written, and label N1 had old lines from 21 Dec. Always wait for `DONE <LABEL> <sha7>` of the branch you built.
