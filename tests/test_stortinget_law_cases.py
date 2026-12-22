@@ -262,3 +262,27 @@ def test_the_history_of_a_section_lists_the_acts_its_note_names_with_the_origin_
     assert coverage["amendment_links"] == 3 and coverage["parts"] == 2 and coverage["amending_acts"] == 2
     assert coverage["amending_acts_with_an_origin"] == 1 and coverage["amendment_links_whose_act_has_an_origin"] == 2
     assert coverage["amending_acts_before_2001"] == 1 and coverage["amending_acts_from_2001_on_without_an_origin"] == []
+
+
+def test_calls_are_begun_a_pause_apart_and_the_time_of_an_answer_is_part_of_it():
+    """The service allows 100 calls a minute. Sleeping after each answer made the calls much rarer than that (issue #432)."""
+    from stortinget.__main__ import PAUSE_SECONDS, Paced
+
+    now, began, slept = [100.0], [], []
+    takes = iter([0.5, 0.1, 2.0, 0.0, 0.0])
+
+    def get(address):
+        began.append(now[0])
+        now[0] += next(takes)
+        return b""
+
+    def sleep(seconds):
+        slept.append(seconds)
+        now[0] += seconds
+
+    paced = Paced(get, PAUSE_SECONDS, clock=lambda: now[0], sleep=sleep)
+    for _ in range(5):
+        paced("https://data.stortinget.no/eksport/sak")
+    gaps = [b - a for a, b in zip(began, began[1:])]
+    assert gaps == pytest.approx([0.7, 0.7, 2.0, 0.7]) and slept == pytest.approx([0.2, 0.6, 0.7])
+    assert paced.calls == 5 and 60 / PAUSE_SECONDS < 100
