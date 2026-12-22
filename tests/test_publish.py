@@ -13,7 +13,7 @@ import pytest
 from ogl_publish.api import FORMS_LICENCE, ROUTES, Api, openapi
 from ogl_publish.build import Build, BuildFailed, Input, publish
 from ogl_publish.portal import page as portal_page
-from ogl_publish.steps import changedsections, changes, duties, euacts, forms, lawcases, lawgraph, origin, rundskrivcomments, screening, servicecosts, services
+from ogl_publish.steps import changedsections, changes, duties, euacts, forms, lawcases, lawgraph, origin, rundskrivcomments, screening, servicecosts, services, supervision
 from ogl_publish.store import load, open_readonly
 from ogl_publish.tables import Column, Table, TableError, write_table
 
@@ -116,6 +116,7 @@ FORM_LINKS = [
 ]
 
 
+supervision.FEWEST_OVER_A_KOMMUNE = 0   # likewise; tests/test_supervision.py has a law with such sections
 duties.FEWEST_CANDIDATES = 1   # the bound is for the laws whole; the tests' law has two sections
 DUTY = {"id": "kommune_duty:2001-01-01-1:paragraf-2", "section": S2, "law": LAW, "chapter_title": "Kapittel 1. Prøving", "levels": ["kommune", "fylkeskommune"],
         "statements": [{"sentence": "Kommunen og fylkeskommunen skal sørge for prøving.", "words": "Kommunen og fylkeskommunen skal", "form": "kommune", "paragraph": 1,
@@ -302,6 +303,7 @@ def make_build(tmp_path: Path, graph: dict | None = None, **stated) -> Build:
     servicecosts.run(build, {})
     services.run(build, {})
     duties.run(build, {})
+    supervision.run(build, {})
     rundskrivcomments.run(build, {"fewest_rundskriv_comments": 1})
     changedsections.run(build, {})
     screening.run(build, {})

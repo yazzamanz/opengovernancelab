@@ -1,0 +1,79 @@
+{
+ "type": "labelled_counts",
+ "method": "state_body_beside_supervision_or_sanction",
+ "counts": [
+  {
+   "method_version": 1,
+   "rests_on": {},
+   "labelled_on": "2026-12-22",
+   "sample": "f3ee079d17728d7e6cc1db0ffe0c1a58d43bce6e458fd06b58079263c1a37c48",
+   "labels": {
+    "builder": "aad113615cd63ec86e19890dccc450c4f37aee775a148f5195a75b735b0f9ba1",
+    "qa": "663de3d4d840f9a7f3b20e455045e5a3a0f4b6529fdaf1aecad2e29065eceb9e"
+   },
+   "pool": {
+    "over_a_kommune": 26,
+    "law_supervision": 53,
+    "law_sanction": 123,
+    "unmarked_kommune": 235,
+    "unmarked_other": 2281
+   },
+   "figures": {
+    "builder": {
+     "over_a_kommune": {
+      "yes": 26,
+      "labelled": 26,
+      "drawn": 26
+     },
+     "law_supervision": {
+      "yes": 9,
+      "labelled": 25,
+      "drawn": 25
+     },
+     "law_sanction": {
+      "yes": 13,
+      "labelled": 25,
+      "drawn": 25
+     },
+     "unmarked_kommune": {
+      "yes": 3,
+      "labelled": 40,
+      "drawn": 40
+     },
+     "unmarked_other": {
+      "yes": 4,
+      "labelled": 30,
+      "drawn": 30
+     }
+    },
+    "qa": {
+     "over_a_kommune": {
+      "yes": 26,
+      "labelled": 26,
+      "drawn": 26
+     },
+     "law_supervision": {
+      "yes": 11,
+      "labelled": 25,
+      "drawn": 25
+     },
+     "law_sanction": {
+      "yes": 15,
+      "labelled": 25,
+      "drawn": 25
+     },
+     "unmarked_kommune": {
+      "yes": 3,
+      "labelled": 40,
+      "drawn": 40
+     },
+     "unmarked_other": {
+      "yes": 4,
+      "labelled": 30,
+      "drawn": 30
+     }
+    }
+   }
+  }
+ ]
+}
