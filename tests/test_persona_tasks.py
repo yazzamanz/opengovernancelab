@@ -35,11 +35,12 @@ PASSING = {
     "kommune": '<h1>Kommune</h1><a href="#kommune/0000">Prøvekommune</a>',
     "kommune/0000": '<h1>Prøvekommune</h1><a href="#duties">Se pliktkandidatene</a>',
     "duties": '<h1>Plikter</h1><a href="#duties-doc/a">Helse- og omsorgstjenesteloven</a>',
-    "duties-doc/a": '<h1>Loven</h1><p>Funnet av et program. Ingen er validert av en person.</p><a href="#section/a32">§ 3-2 Ansvar</a> <a href="https://lovdata.no/lov/0000-00-00-0/§3-2">Les hos Lovdata</a>',
-    "section/a32": "<h1>§ 3-2</h1>",
+    "duties-doc/a": '<h1>Loven</h1><p>Funnet av et program. Ingen er validert av en person.</p><table><tbody><tr><th><a href="#section/a32">§ 3-2 Ansvar</a></th><td><a href="https://lovdata.no/lov/0000-00-00-0/§3-2">Les hos Lovdata</a></td></tr></tbody></table>',
+    "section/a32": '<h1>§ 3-2</h1><a href="#service-area/x">Prøveområde</a>',
+    "search/section/helse- og omsorgstjenesteloven § 3-2": '<a href="#section/a32">Gå til Helse- og omsorgstjenesteloven § 3-2</a>',
     "search/section/plan- og bygningsloven § 25-1": '<a href="#section/b251">Gå til Plan- og bygningsloven § 25-1</a> Tilsynsplikt',
     "section/b251": "<h1>§ 25-1</h1><p>KOSTRA-tabell 13124, tall for 2024.</p>",
-    "search/section/barnevernloven § 4-5": '<p>Barnevernloven fra 1992 er avløst av en ny lov.</p><a href="#document/c">Barnevernsloven</a>',
+    "search/section/barnevernloven § 4-5": '<div class="cite"><p>Barnevernloven fra 1992 er avløst av en ny lov.</p><a href="#document/c">Barnevernsloven</a></div>',
     "search/section/forvaltningsloven § 28": '<a href="#section/d28">Gå til Forvaltningsloven § 28</a> (LOV-0000) <a href="#section/e28">Gå til Forvaltningsloven § 28</a> (ny)',
     "section/d28": '<h1>§ 28</h1><p>Steder i 135 dokumenter viser til paragrafen.</p><a href="#service-area/x">Prøveområde</a>',
     "service-types": '<h1>Tjenester</h1><a href="#service-type/t">Prøving</a>',
@@ -48,7 +49,8 @@ PASSING = {
 # Each miss is the one the live portal had when the battery was written.
 FAILING = {**PASSING,
     "kommune/0000": "<h1>Prøvekommune</h1><p>Ingen vei videre.</p>",
-    "duties-doc/a": '<h1>Loven</h1><p>Funnet av et program. Ingen er validert av en person.</p><a href="#section/a32">§ 3-2 Ansvar</a>',
+    "duties-doc/a": '<h1>Loven</h1><p>Funnet av et program. Ingen er validert av en person.</p><table><tbody><tr><th><a href="#section/a32">§ 3-2 Ansvar</a></th></tr></tbody></table>',
+    "section/a32": "<h1>§ 3-2</h1>",
     "section/b251": "<h1>§ 25-1</h1><p>Tilsynsplikt.</p>",
     # a hit that holds the word "opphevet", and a document whose name only ends in the new law's name: not the portal's answer
     "search/section/barnevernloven § 4-5": '<p>24 treff</p><p>Forskriften er opphevet.</p><a href="#document/f">Forskrift om politiattest etter barnevernsloven</a>',
@@ -99,13 +101,14 @@ def test_each_miss_the_live_portal_had_is_found_and_said_in_words(tmp_path: Path
     assert done.returncode == 1
     said = {task: [(c["verdict"], c["name"], c["saw"]) for c in r["checks"]] for task, r in out.items()}
     assert {task: r["verdict"] for task, r in out.items()} == {"P-1": "FAIL", "P-2": "FAIL", "P-3": "FAIL", "P-4": "FAIL", "P-5": "not judged"}
-    assert ("FAIL", "from one kommune's page there is a way to the duties", "no link to the duty candidates on #kommune/0000") in said["P-1"]
-    assert ("FAIL", "the section numbers link to Lovdata", "no link to lovdata.no on the list or on the section's page") in said["P-1"]
+    assert ("FAIL", "one kommune's page links to the duty candidates (the list for the law is then opened from #duties, not through that link)", "no link to the duty candidates on #kommune/0000") in said["P-1"]
+    assert ("FAIL", "the section numbers on the list link to Lovdata", "no link to lovdata.no on the list or on the section's page") in said["P-1"]
     assert ("ok", "§ 3-2 is on the list", "«§ 3-2 Ansvar»") in said["P-1"], "what holds is still said"
     assert ("FAIL", "the KOSTRA table number is on the section's page", "KOSTRA is not named on the page") in said["P-2"]
-    assert said["P-3"][0][0] == "FAIL" and said["P-3"][0][2].startswith("neither; the page opens with: 24 treff")
-    assert ("ok", "the laws and regulations that refer to it are counted on its page", "135 dokumenter viser til paragrafen") in said["P-4"]
-    assert ("FAIL", "its page leads to the service areas it is tied to, or says that the data ties it to none", "no link to a service area, and no words that there is none") in said["P-4"]
+    assert said["P-3"][0][0] == "FAIL" and said["P-3"][0][2].startswith("neither in the search's answer to the citation; the page opens with: 24 treff")
+    assert ("FAIL", "a section in a sector leads to its service area, where the kommune cost tables are", "helse- og omsorgstjenesteloven § 3-2: no link to a service area") in said["P-4"]
+    assert ("ok", "the laws and regulations that refer to forvaltningsloven § 28 are counted on its page", "135 dokumenter viser til paragrafen") in said["P-4"]
+    assert ("FAIL", "a section the data ties to no service area says so, or leads to the areas it is tied to", "forvaltningsloven § 28: no link to a service area, and no words that there is none") in said["P-4"]
     assert said["P-5"][0][0] == "not judged" and "cannot tell whether a model wrote" in said["P-5"][0][2]
     assert "0 of 5 tasks pass, 4 fail, 1 not judged" in done.stdout
 
@@ -121,6 +124,31 @@ def test_a_section_tied_to_no_service_area_passes_when_the_page_says_so_in_plain
     listed = {**PASSING, "section/d28": '<h1>§ 28</h1><p>Steder i 135 dokumenter viser til paragrafen.</p><a href="#service-areas">Se tjenesteområdene som har tall</a>'}
     done, out = _run(tmp_path / "listed", listed, "--only", "P-4")
     assert done.returncode == 1 and out["P-4"]["verdict"] == "FAIL"
+
+
+@needs_browser
+def test_a_link_to_the_whole_law_is_seen_and_not_judged_never_a_pass(tmp_path: Path):
+    """QA on PR 406: the pass mark asks for section numbers on the list that link to Lovdata. A link to the whole law, on
+    the list or on the section's page, was counted as a pass."""
+    on_section = {**FAILING, "kommune/0000": PASSING["kommune/0000"], "section/a32": '<h1>§ 3-2</h1><a href="https://lovdata.no/eli/lov/0000/00/00/0">Les hele loven hos Lovdata</a>'}
+    done, out = _run(tmp_path / "whole", on_section, "--only", "P-1")
+    assert done.returncode == 1 and out["P-1"]["verdict"] == "not judged"
+    assert out["P-1"]["checks"][-1]["saw"] == "a link to the whole law (https://lovdata.no/eli/lov/0000/00/00/0), none beside a section number on the list"
+    on_list = {**PASSING, "duties-doc/a": '<h1>Loven</h1><p>Funnet av et program. Ingen er validert av en person.</p><a href="https://lovdata.no/eli/lov/0000/00/00/0">Les hele loven</a><ul class="list"><li><a href="#section/a32">§ 3-2 Ansvar</a></li></ul>'}
+    done, out = _run(tmp_path / "whole-on-list", on_list, "--only", "P-1")
+    assert out["P-1"]["verdict"] == "not judged", "a link above the list is not a link beside a section number"
+
+
+@needs_browser
+def test_a_number_that_is_no_table_and_words_in_a_search_hit_do_not_pass(tmp_path: Path):
+    """QA on PR 406: any five digits near "KOSTRA" passed P-2, and the words of P-3 anywhere in the view."""
+    views = {**PASSING, "section/b251": "<h1>§ 25-1</h1><p>KOSTRA: 35700 innbyggere i 2024.</p>",
+             "search/section/barnevernloven § 4-5": '<ul class="list"><li>En forskrift der det står at noe er ikke i datagrunnlaget.</li></ul>'}
+    done, out = _run(tmp_path / "soft", views, "--only", "P-2,P-3")
+    assert {task: r["verdict"] for task, r in out.items()} == {"P-2": "FAIL", "P-3": "FAIL"}
+    named = {**PASSING, "section/b251": "<h1>§ 25-1</h1><p>Tilsyn: SSB tabell 14522, tall for 2025.</p>"}
+    done, out = _run(tmp_path / "successor", named, "--only", "P-2")
+    assert out["P-2"]["verdict"] == "ok", "a successor is a number the page itself gives as a table"
 
 
 @needs_browser
