@@ -200,7 +200,7 @@ def test_a_section_with_no_document_says_that_a_page_was_not_read(built):
     fixed = api.NORWEGIAN[api.COMMENTS_ARE]
     empty = {"data": [], "caveats": [api.COMMENTS_ARE, english], "caveats_nb": [fixed, norwegian], "statements": {}, "provenance": []}
     words = text(render("notReadBlock", {"__args": [empty, "paragrafen"]}))
-    assert norwegian in words and "Ingen av dokumentene som er lest, nevner paragrafen." in words and fixed not in words   # only what this block is about
+    assert norwegian in words and "Vi har ikke funnet noen henvisning til paragrafen i dokumentene som er lest." in words and fixed not in words   # only what this block is about
     page = portal_page(ROOT / "site" / "portal")
     for view, what in (("commentsBlock", "paragrafen"), ("commentedSections", "en paragraf her")):
         assert f'commented ? {view}(commented) : null, commented ? null : notReadBlock(comments, "{what}")' in page
