@@ -220,12 +220,31 @@ function costElements(l) {
       l.operating_income === null || l.operating_income === undefined ? null : el("tr", {}, el("th", { scope: "row" }, "Driftsinntekter i alt"), el("td", {}, kroner(l.operating_income))),
       el("tr", {}, el("th", { scope: "row" }, "Netto driftsutgifter (SSBs tall)"), el("td", {}, el("strong", {}, kroner(l.net)))))));
 }
+// The kommuner of one cost line as the shared table (issue #303): a row per kommune and a column per figure, so that a reader
+// can put kommuner beside each other. The order is the reader's own choice; the table opens by name and ranks nothing.
+// A figure SSB does not give is shown as "–" and never as 0.
+function kommuneTable(id, chosen, rows) {
+  const have = field => rows.some(r => r[field] !== null && r[field] !== undefined);
+  const amount = field => ({ value: r => r[field] === undefined ? null : r[field], number: true, cell: r => r[field] === null || r[field] === undefined ? "–" : kroner(r[field]) });
+  const count = field => ({ value: r => r[field] === undefined ? null : r[field], number: true });
+  const columns = [{ head: "Kommune", value: r => r.region_name, cell: r => link("service-area-kommune/" + enc(id) + "/" + enc(r.region_code), r.region_name) },
+    { head: "Netto", ...amount("net") },
+    have("net_share_of_kommune_net_pct") ? { head: "Andel av kommunens netto (%)", ...count("net_share_of_kommune_net_pct") } : null,
+    chosen.users_label && have("users") ? { head: "Brukere", ...count("users") } : null,
+    chosen.users_label && have("net_kroner_per_user") ? { head: "Kr per bruker", ...count("net_kroner_per_user") } : null,
+    have("residents") ? { head: "Innbyggere i gruppen", ...count("residents") } : null,
+    have("net_kroner_per_resident") ? { head: "Kr per innbygger i gruppen", ...count("net_kroner_per_resident") } : null].filter(c => c);
+  return el("div", {},
+    dataTable(chosen.label + ", regnskap " + chosen.year + ", kommune for kommune. Velg en overskrift for å sortere. Rekkefølgen er din egen; tabellen vurderer ingenting.",
+      columns, rows, { id: "kommuner", label: "Finn en kommune", sort: 0 }),
+    el("p", { class: "soft" }, "Netto er netto driftsutgifter. Andelen er av kommunens samlede netto driftsutgifter. Kronene per bruker og per innbygger i aldersgruppen er netto. En strek (–) betyr at SSB ikke oppgir tallet for kommunen. Det er ikke det samme som null."));
+}
 // What stands over the list of kommuner on a service area's page. A part that is not there is left out: handed to the
 // browser's own append, a null is written as the word "null".
-function kommuneListHead(id, a, chosen, count) {
+function kommuneListHead(id, a, chosen) {
   return [el("h2", { class: "small" }, "Kommune for kommune"),
     a.cost_lines.length > 1 ? el("p", {}, "Linje: ", a.cost_lines.flatMap((l, i) => [i ? " · " : "", l.id === chosen.id ? el("strong", {}, l.label) : link("service-area/" + enc(id) + "/" + enc(l.id), l.label)])) : null,
-    el("p", { class: "soft" }, chosen.label + ", regnskap " + chosen.year + ". " + number(count) + " kommuner, i alfabetisk rekkefølge. Velg en kommune for å se SSBs framskriving av aldersgruppen og kostnaden regnet framover."),
+    el("p", { class: "soft" }, (chosen.group_id ? "Velg en kommune for å se hva pengene gikk til, og SSBs framskriving av aldersgruppen." : "Velg en kommune for å se hva pengene gikk til.")),
     chosen.group_id && planningGroup(a.links, chosen.group_id) ? planningNote(chosen.group_id) : null].filter(part => part);
 }
 async function serviceAreaView(id, line) {
@@ -241,17 +260,7 @@ async function serviceAreaView(id, line) {
       const part = await api("/service-areas/" + enc(id) + "/kommuner", { line: chosen.id, limit: 200, after });
       kommuner = kommuner || part; rows.push(...part.data); after = part.page.next_after;
     }
-    const list = el("ol", { class: "list" });
-    const draw = text => list.replaceChildren(...rows.filter(r => !text || r.region_name.toLowerCase().includes(text.toLowerCase()))
-      .sort((x, y) => x.region_name.localeCompare(y.region_name, "nb")).map(r => el("li", {}, el("strong", {}, link("service-area-kommune/" + enc(id) + "/" + enc(r.region_code), r.region_name)), el("span", { class: "tag", style: "margin-left:8px" }, r.region_code),
-        el("div", {}, "Netto " + kroner(r.net) + (r.net_share_of_kommune_net_pct === null ? "" : " · " + number(r.net_share_of_kommune_net_pct) + " % av kommunens netto driftsutgifter")),
-        chosen.users_label ? el("div", { class: "soft" }, r.users === null ? "SSB oppgir ikke brukertall for kommunen." : number(r.users) + " brukere · " + number(r.net_kroner_per_user) + " kr netto per bruker") : null,
-        r.residents ? el("div", { class: "soft" }, number(r.residents) + " innbyggere i aldersgruppen · " + number(r.net_kroner_per_resident) + " kr netto per innbygger i gruppen") : null,
-        el("div", {}, link("service-area-kommune/" + enc(id) + "/" + enc(r.region_code), chosen.group_id ? "Se kostnadselementer og framskriving for " + r.region_name : "Se kostnadselementer for " + r.region_name)))));
-    const search = el("input", { type: "search", id: "kommune-filter", "aria-label": "Finn en kommune", placeholder: "Finn en kommune" });
-    search.addEventListener("input", () => draw(search.value.trim()));
-    draw("");
-    table.append(...kommuneListHead(id, a, chosen, rows.length), search, list);
+    table.append(...kommuneListHead(id, a, chosen), kommuneTable(id, chosen, rows));
   }
   show(trailBar(), el("p", {}, el("span", { class: "tag draft" }, "Første utkast"), notReviewed(), el("span", { class: "tag" }, "ytes av " + (LEVEL[a.level] || a.level))),
     el("p", { class: "overline" }, "Brukere og kostnad"), el("h1", { class: "small" }, a.label),

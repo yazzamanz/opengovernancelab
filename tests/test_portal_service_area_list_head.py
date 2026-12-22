@@ -21,14 +21,14 @@ TWO = {"id": "line:b", "label": "Skolefritid", "year": 2025, "group_id": None}
 
 @needs_node
 def test_one_cost_line_gives_the_heading_and_the_words_and_nothing_else():
-    parts = find(render(HEAD, {"__args": ["service_area:x", {"cost_lines": [ONE], "links": []}, ONE, 357]}), "li")
+    parts = find(render(HEAD, {"__args": ["service_area:x", {"cost_lines": [ONE], "links": []}, ONE]}), "li")
     assert [text(p) for p in parts] == ["Kommune for kommune",
-                                        "Barnehage, regnskap 2025. 357 kommuner, i alfabetisk rekkefølge. Velg en kommune for å se SSBs framskriving av aldersgruppen og kostnaden regnet framover."]
+                                        "Velg en kommune for å se hva pengene gikk til."]
 
 
 @needs_node
 def test_two_cost_lines_give_the_choice_between_them():
-    head = render(HEAD, {"__args": ["service_area:x", {"cost_lines": [ONE, TWO], "links": []}, ONE, 12]})
+    head = render(HEAD, {"__args": ["service_area:x", {"cost_lines": [ONE, TWO], "links": []}, ONE]})
     parts = [text(p) for p in find(head, "li")]
     assert "null" not in parts and len(parts) == 3
     assert parts[1] == "Linje: Barnehage · Skolefritid"
@@ -38,7 +38,7 @@ def test_two_cost_lines_give_the_choice_between_them():
 def test_the_page_puts_the_heading_in_through_the_function():
     services = (SRC / "services.js").read_text("utf-8")
     view = services[services.index("async function serviceAreaView("):services.index("// ---- one kommune:")]
-    assert "table.append(...kommuneListHead(id, a, chosen, rows.length), search, list);" in view
+    assert "table.append(...kommuneListHead(id, a, chosen), kommuneTable(id, chosen, rows));" in view
 
 
 def test_no_part_that_may_be_missing_is_handed_straight_to_the_browsers_own_append():
