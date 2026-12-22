@@ -80,6 +80,8 @@ def test_the_outside_counts_the_api_names_are_those_typed_from_the_reports():
     from ogl_publish import api
     outside = {c["id"]: c["value"] for c in read(LAB / "report_requirements/external_counts.json")["counts"]}
     assert (outside["C-01"], outside["C-02"], outside["C-03"], outside["C-04"]) == (420, 564, 450, 550)
+    named = [c for rows in api.DUTY_OUTSIDE_COUNTS.values() for c in rows]
+    assert {c["id"]: c["value"] for c in named} == {k: outside[k] for k in ("C-01", "C-02", "C-03", "C-04")} and all(c["unit"] == "tasks" for c in named)
     assert all("420" in t and "564" in t and "450" in t and "550" in t for t in (api.DUTIES_COMPARED, api.NORWEGIAN[api.DUTIES_COMPARED]))
 
 
