@@ -29,21 +29,24 @@ function noServiceArea(areas) {
     "Prosjektet har bare koblet paragrafer til noen få tjenesteområder, og koblingene er et utkast. ", link("service-areas", "Se tjenesteområdene som har tall"), ".");
 }
 // KOSTRA figures tied to a section (issue #233, persona task P-2: the byggesaksleder at plan- og bygningsloven § 25-1).
-// The figures are SSB's. That they bear on the section is the project's draft, so "Ikke validert" stands by the tie. A
+// The figures are SSB's and carry no mark. That they bear on the section is the project's draft, so "Ikke validert" stands on the tie line. A
 // kommune without a figure has no figure: it is never shown as 0. A figure does not say whether a kommune meets the duty,
 // and the block says so. The reader's own kommune, when one is chosen on the kommune page, is shown first.
 function kostraIndicators(body, code) {
   if (!body || !body.data || !body.data.length) return null;
   const said = v => v === null || v === undefined ? null : number(v);
   return el("section", { class: "group", id: "liste-kostra", tabindex: "-1", "aria-label": "KOSTRA-tall knyttet til paragrafen" },
-    el("h3", {}, "Tall fra KOSTRA som kan høre til paragrafen ", notReviewed()),
-    el("p", { class: "soft" }, "Tallene er SSBs. At de hører til denne paragrafen, er prosjektets utkast og er ikke validert. Et tall sier ikke om en kommune oppfyller plikten."),
+    el("h3", {}, "Tall fra SSB (KOSTRA)"),
+    el("p", { class: "soft" }, "Tallene er SSBs egne, slik SSB har lagt dem ut. Det usikre er koblingen: om tallet hører til denne paragrafen. Et tall sier ikke om en kommune oppfyller plikten."),
     body.data.map(r => { const own = code ? (r.figures || []).find(f => f.region_code === code) : null;
       return el("div", { class: "indicator" },
-        el("h4", {}, r.contents_label + " · " + r.year + " ", notReviewed()),   // the words are SSB's own for what is counted; the mark stands by every figure
+        el("h4", {}, r.contents_label + " · " + r.year),   // SSB's own words for what is counted: source data, so no mark here
         el("p", { class: "soft" }, "SSB, KOSTRA-tabell " + r.table_number + (r.table_title ? ": " + r.table_title : "") + ", tall for " + r.year + ". Overskriften er SSBs egne ord for det som er talt. ",
-          /^https:\/\/www\.ssb\.no\//.test(r.table_page || "") ? [el("a", { href: r.table_page, rel: "noopener" }, "Se tabellen hos SSB"), ". "] : null,
-          r.tie_basis === "label_names_the_section" ? "SSBs egen tekst for tallet nevner paragrafen." : "At tallet står ved denne paragrafen, er prosjektets lesning."),
+          /^https:\/\/www\.ssb\.no\//.test(r.table_page || "") ? [el("a", { href: r.table_page, rel: "noopener" }, "Se tabellen hos SSB"), "."] : null),
+        // The mark is on the tie and not on the figures (the owner, 22 Dec 2026): the figures are SSB's, the tie is the project's draft.
+        el("p", { class: "soft tie" }, notReviewed(), " ", r.tie_basis === "label_names_the_section"
+          ? "Koblingen mellom dette KOSTRA-tallet og paragrafen: SSBs egen tekst for tallet nevner paragrafen. Ingen person har kontrollert koblingen."
+          : "Koblingen mellom dette KOSTRA-tallet og paragrafen er prosjektets egen lesning, ikke kontrollert av en person."),
         own ? el("p", {}, el("strong", {}, own.region_name + ": "), own.figure === null || own.figure === undefined ? "SSB har ikke noe tall for kommunen i " + r.year + (own.ssb_mark ? " (SSBs merke: «" + own.ssb_mark + "»)" : "") + ". Det er ikke det samme som null." : said(own.figure))
           : el("p", { class: "soft" }, code ? "Kommunen du har valgt, står ikke i tabellen." : ["Velg en kommune på ", link("kommune", "kommunesiden"), " for å se dens eget tall her."]),
         el("p", {}, number(r.kommuner_above_zero) + " kommuner har et tall over null, " + number(r.kommuner_zero) + " har null, og " + number(r.kommuner_without_figure) + " har ikke noe tall hos SSB. Å mangle tall er ikke det samme som null.")); }),

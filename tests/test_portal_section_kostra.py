@@ -31,7 +31,7 @@ def test_the_table_its_number_and_the_year_stand_together_with_the_way_to_ssb():
 
 def test_the_tie_is_marked_not_validated_and_the_figure_is_not_called_compliance():
     said = text(show())
-    assert "Ikke validert" in said and "Tallene er SSBs." in said and "er prosjektets utkast" in said
+    assert "Ikke validert" in said and "Tallene er SSBs egne" in said and "Det usikre er koblingen" in said
     assert "Et tall sier ikke om en kommune oppfyller plikten." in said
     for claim in ("årsverk", "oppfyller ikke", "bryter", "mangler tilsyn"):
         assert claim not in said, claim
@@ -61,16 +61,20 @@ def test_a_section_without_rows_and_a_build_without_the_table_show_nothing():
     assert show(body={"data": []})["tag"] == "nothing" and show(body=None)["tag"] == "nothing"
 
 
-def test_the_mark_stands_by_every_figure_and_the_block_says_on_what_the_tie_rests():
-    """The project manager's conditions on #233, 22 Dec 2026: the mark next to the figures, SSB, the table and the year named with a link, no ranking."""
+def test_the_mark_stands_on_the_tie_and_not_on_ssbs_figures():
+    """The owner, 22 Dec 2026: the figures are real source data from SSB, so they carry no mark; the uncertainty is the tie.
+    The tie is a draft in the data (review_status unreviewed), so "Ikke validert" stays on the page, on the tie line (AGENTS.md rule 4)."""
     two = {**BODY, "data": [ROW, {**ROW, "contents_label": "Omsøkte tiltak med tilsyn", "tie_basis": "label_names_the_section"}]}
     block = show(None, two)
-    heads = find(block, "h4")
-    assert len(heads) == 2 and all("Ikke validert" in text(h) for h in heads)
-    said = text(block)
-    assert "At tallet står ved denne paragrafen, er prosjektets lesning." in said and "SSBs egen tekst for tallet nevner paragrafen." in said
+    assert text(find(block, "h3")[0]) == "Tall fra SSB (KOSTRA)"
+    assert all("Ikke validert" not in text(h) for h in find(block, "h3") + find(block, "h4"))
+    ties = [p for p in find(block, "p") if "tie" in (p["attrs"].get("class") or "")]
+    assert [text(p) for p in ties] == [
+        "Ikke validert Koblingen mellom dette KOSTRA-tallet og paragrafen er prosjektets egen lesning, ikke kontrollert av en person.",
+        "Ikke validert Koblingen mellom dette KOSTRA-tallet og paragrafen: SSBs egen tekst for tallet nevner paragrafen. Ingen person har kontrollert koblingen."]
+    assert all(find(p, "span")[0]["attrs"]["class"] == "tag warn merke-ikke-validert" for p in ties)
     for word in ("best", "dårligst", "rangering", "topp", "bunn", "flest", "færrest"):
-        assert word not in said.lower(), word
+        assert word not in text(block).lower(), word
 
 
 def test_only_an_address_at_ssb_is_linked():
