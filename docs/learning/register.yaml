@@ -1,0 +1,313 @@
+# The learning register (issue #212). One entry is one thing the project has learned, and whether a check holds it.
+# The first entries were written by an AI session from the files and pull requests they name; no person has reviewed them.
+# scripts/learning_check.py checks this file and prints the counts; tests/test_learning_check.py runs it in CI.
+#
+# id         a short name, used once
+# rule       the learning, in one sentence
+# origin     where it was learned: an issue or pull request ("#174"), a file in the repository, or a list of them
+# quote      words copied from one of the origin files; required when an origin is a file
+# mechanism  "prose", or what enforces it: "<test file>::<test function>", or a script that a workflow or the build runs
+# status     prose (nothing checks it), running (the mechanism checks it) or retired (no longer held; `note` says why)
+# measure    the count that shows whether it holds
+# note       optional: what the mechanism does not cover
+#
+# "running" means that the test or script exists and is run. It does not mean that it covers the whole rule: read `note`.
+
+learnings:
+
+# ---- QA's warnings to a successor (handover note, section 7)
+
+- id: look-do-not-only-string-test
+  rule: A test that reads strings does not stand in for looking at the page.
+  origin: docs/notes/2026-12-21-handover-to-a-new-account.md
+  quote: Do not let a string test stand in for looking.
+  mechanism: prose
+  status: prose
+  measure: QA findings in the browser on a pull request whose suites passed.
+
+- id: no-sideways-scroll
+  rule: No view of the portal is wider than the window, on a phone or on an office screen.
+  origin: ["#281", docs/notes/2026-12-21-handover-to-a-new-account.md]
+  quote: a page 901 px wide on a phone
+  mechanism: tests/test_portal_layout.py::test_no_view_scrolls_sideways_at_any_width
+  status: running
+  measure: Measured views that scroll sideways at 375, 1440, 1920 or 2560 px (0).
+  note: Only the views listed in the test, on a small invented build. Skipped on a machine without Chrome; in CI it must run.
+
+- id: test-the-page-the-builder-did-not
+  rule: Test the page or the case the builder did not look at.
+  origin: docs/notes/2026-12-21-handover-to-a-new-account.md
+  quote: Test the page the builder did not test.
+  mechanism: prose
+  status: prose
+  measure: QA findings on a page the pull request did not name as looked at.
+
+- id: wording-says-no-more-than-the-data
+  rule: A heading, banner or link text says no more than the data does.
+  origin: docs/notes/2026-12-21-handover-to-a-new-account.md
+  quote: Press hardest on wording that says more than the data
+  mechanism: prose
+  status: prose
+  measure: QA findings on wording per month.
+  note: A few single phrases are held by tests, such as the one from PR 145 in tests/test_publish.py; no check reads new wording.
+
+- id: unreviewed-mark-where-the-claim-stands
+  rule: '"Ikke validert" stands where the claim stands, not only on the page it leads to.'
+  origin: docs/notes/2026-12-21-handover-to-a-new-account.md
+  quote: '"Ikke validert" must stand where the claim stands, not only on the page it leads to.'
+  mechanism: prose
+  status: prose
+  measure: Draft claims on the portal with no mark beside them.
+  note: Tests of single views look for the mark; none finds a new place where a draft is shown.
+
+- id: hjemmel-i-is-not-a-legal-basis
+  rule: '"hjemmel i" read from running text is never counted as the legal basis a provision is issued under.'
+  origin: ["#174", docs/notes/2026-12-21-handover-to-a-new-account.md]
+  quote: The law graph reads "hjemmel i" in running text as a legal basis
+  mechanism: tests/test_publish.py::test_a_basis_read_from_running_text_under_the_type_of_a_stated_basis_stops_the_build
+  status: running
+  measure: Edges of the stated-basis type whose evidence is running text (the build stops on one).
+  note: Holds the edge type. A new view that reads the running-text edges as a basis would not be caught.
+
+- id: label-before-reading-the-output
+  rule: Hold-out samples stay outside the repository, and a sample is labelled before the builder's output is read.
+  origin: docs/notes/2026-12-21-handover-to-a-new-account.md
+  quote: label a sample before reading the builder's output
+  mechanism: prose
+  status: prose
+  measure: Counts whose second reader saw the output first.
+
+- id: lovdata-only-the-open-packs
+  rule: Lovdata is read only from its open packs; no automated request goes to a lovdata.no page.
+  origin: [docs/notes/2026-12-21-handover-to-a-new-account.md, AGENTS.md]
+  quote: never automated requests to lovdata.no pages
+  mechanism: prose
+  status: prose
+  measure: Requests in the code to a lovdata.no address other than the packs (0).
+  note: No test scans the connectors for such a request.
+
+- id: regjeringen-only-allowed-addresses
+  rule: The reader of consultation pages asks only for address shapes that regjeringen.no's robots.txt allows.
+  origin: docs/notes/2026-12-21-handover-to-a-new-account.md
+  quote: "regjeringen.no: only addresses its robots.txt allows, slowly."
+  mechanism: tests/test_regjeringen_pages.py::test_only_the_page_and_its_list_of_responses_may_be_requested
+  status: running
+  measure: Refused address shapes that the reader of consultation pages lets through (0).
+  note: The shapes are the project's reading of robots.txt, which the test does not fetch. It does not time the pause between requests.
+
+- id: pgrep-matches-its-own-shell
+  rule: pgrep -f and pkill -f match the shell that runs them when the pattern is on the same command line.
+  origin: docs/notes/2026-12-21-handover-to-a-new-account.md
+  quote: match the shell that runs them
+  mechanism: prose
+  status: prose
+  measure: Sessions that lost a shell or hung this way.
+
+- id: one-suite-run-at-a-time
+  rule: Two test runs in the same worktree give wrong results without saying so.
+  origin: docs/notes/2026-12-21-handover-to-a-new-account.md
+  quote: One suite run at a time
+  mechanism: prose
+  status: prose
+  measure: Runs thrown away for this reason.
+
+# ---- How a test with labels is kept honest
+
+- id: order-of-work-shown-or-own-account
+  rule: Commit and push the rules and the draw before labelling, or give the order as your own account and say that the history cannot show it.
+  origin: ["#353", "#369", "#386", core/ontology/lab/duty_kind_test/README.md]
+  quote: "**The history cannot show it:**"
+  mechanism: prose
+  status: prose
+  measure: Pull requests QA failed for presenting an order that the history does not show.
+  note: No check reads the order of commits. QA holds it by reading the history of each such pull request.
+
+- id: new-reader-version-new-count
+  rule: A change of a reader's METHOD_VERSION comes with a count on new labels.
+  origin: "#259"
+  mechanism: tests/test_labelled_counts.py::test_every_reader_has_a_labelled_count_made_for_its_version
+  status: running
+  measure: Readers whose version has no count of its own (0).
+  note: It does not show when the labels were made, or that METHOD_VERSION was raised when the rules changed.
+
+- id: second-reader-is-not-qa
+  rule: A count does not call its second reader QA when another AI session read it.
+  origin: docs/lab/2026-12-22-kinds-of-duty.md
+  quote: It is not the project's QA session.
+  mechanism: tests/test_labelled_counts.py::test_a_count_does_not_call_the_second_reader_qa
+  status: running
+  measure: Count files that name a QA reader where QA did not read (0).
+
+- id: count-named-before-the-change
+  rule: A change names the count it should move before it is made.
+  origin: docs/notes/2026-12-21-observer-first-session.md
+  quote: No change so far named its count before it was made.
+  mechanism: prose
+  status: prose
+  measure: Merged pull requests that named their count first.
+
+# ---- The rules that are not up for discussion (AGENTS.md, section 4)
+
+- id: real-data-only
+  rule: No invented figure, example row or placeholder is on the portal or in a table.
+  origin: AGENTS.md
+  quote: "**Real data only.**"
+  mechanism: prose
+  status: prose
+  measure: Invented rows found in a build or on the portal (0).
+
+- id: no-new-source-without-the-owner
+  rule: A source not used before is read only after the owner's yes.
+  origin: AGENTS.md
+  quote: "**No new source without the owner's yes.**"
+  mechanism: prose
+  status: prose
+  measure: Sources added with no recorded yes (0).
+
+- id: no-field-about-a-person
+  rule: No table has a field about a person, but those the contract names.
+  origin: ["#258", AGENTS.md]
+  quote: "**No private person is named**"
+  mechanism: tests/test_privacy.py::test_a_table_with_a_field_about_a_person_stops_the_build
+  status: running
+  measure: Builds stopped, or published, with such a field (0 published).
+  note: Reads field names; a private person's name inside free text is not found by it.
+
+- id: no-sender-of-a-response-kept
+  rule: No name of a sender and no text of a consultation response is in the output of the reader.
+  origin: docs/notes/2026-12-21-handover-to-a-new-account.md
+  quote: No response texts and no lists of responses from consultations.
+  mechanism: tests/test_regjeringen_pages.py::test_no_name_of_a_sender_and_no_text_of_a_response_is_anywhere_in_the_output
+  status: running
+  measure: Sender names or response texts in the reader's output (0).
+
+- id: sender-shown-only-if-an-organisation
+  rule: The sender of an input to Stortinget is shown only on a positive sign that it is an organisation.
+  origin: docs/notes/2026-12-21-handover-to-a-new-account.md
+  quote: A free-text sender field is shown only on a positive sign that it is an organisation.
+  mechanism: tests/test_stortinget_hearings.py::test_the_sender_of_an_input_is_shown_only_on_a_positive_sign_that_it_is_an_organisation
+  status: running
+  measure: Personal names shown as a sender (0).
+  note: Tried on invented senders; a new form of a name could pass the rule.
+
+- id: model-text-is-marked
+  rule: Text a model wrote carries the model and review_status unreviewed, or the build stops.
+  origin: ["#256", AGENTS.md]
+  quote: "**Marked in the data.**"
+  mechanism: tests/test_model_text_gate.py::test_a_draft_that_is_not_marked_stops_the_build
+  status: running
+  measure: Published rows of model text without the mark (0).
+
+- id: duty-candidate-is-marked-unreviewed
+  rule: A duty candidate is an unreviewed candidate from a measured reader, or the build stops.
+  origin: AGENTS.md
+  quote: 'Drafts made by a program or an AI session are marked `review_status: unreviewed`'
+  mechanism: tests/test_publish.py::test_a_duty_row_that_is_not_an_unreviewed_candidate_from_the_measured_reader_stops_the_build
+  status: running
+  measure: Published duty rows without the mark (0).
+  note: Duty rows only. Other drafts have checks of their own, not listed here.
+
+- id: absent-is-not-repealed
+  rule: A section that is not in the data is never called repealed.
+  origin: AGENTS.md
+  quote: A document that is not in the data is never called repealed.
+  mechanism: tests/test_publish.py::test_a_basis_whose_section_is_not_in_the_build_is_kept_and_not_called_repealed
+  status: running
+  measure: Places that call an absent document or section repealed (0).
+  note: The test reads one route. Citation search and the model-text gate have tests of their own; a new view is not covered.
+
+- id: lower-figure-is-not-a-saving
+  rule: A lower figure is never called a saving.
+  origin: AGENTS.md
+  quote: A lower figure is never called a saving.
+  mechanism: tests/test_portal_reader.py::test_the_lab_and_the_page_for_a_kommune_say_what_they_are_and_work_nothing_out_for_the_reader
+  status: running
+  measure: Places that call a lower figure a saving (0).
+  note: The lab and the kommune page. A new view is not covered.
+
+- id: no-certification-claimed
+  rule: The accessibility statement claims no certification.
+  origin: ["#257", AGENTS.md]
+  quote: "**Nothing is claimed that is not so.**"
+  mechanism: tests/test_accessibility_check.py::test_the_statement_claims_no_certification_and_says_what_nobody_has_tested
+  status: running
+  measure: Claims of certification or conformity in the statement (0).
+  note: The statement only, not the rest of the portal.
+
+- id: no-influence-words-on-consultations
+  rule: Nothing says a consultation was dropped or ignored, or that anyone had influence.
+  origin: docs/notes/2026-12-21-handover-to-a-new-account.md
+  quote: are not used about what came of a consultation.
+  mechanism: tests/test_consultation_result_links.py::test_nothing_says_a_consultation_was_dropped_or_that_anyone_had_influence
+  status: running
+  measure: Those words in the result links (0).
+  note: The data of the result links, not the portal's text, and not the word "breach".
+
+- id: licence-verified-only-from-the-publisher
+  rule: licence_verified is true only when the publisher itself states the licence for the data.
+  origin: AGENTS.md
+  quote: "**`licence_verified` is true only when the publisher itself states the licence for the data.**"
+  mechanism: tests/test_publish.py::test_the_licence_mark_cannot_be_lifted_by_the_build
+  status: running
+  measure: Sources marked verified with no statement from the publisher (0).
+  note: Holds the register of forms only.
+
+- id: generated-data-is-not-committed
+  rule: Builds are made from the sources, and generated data is not committed.
+  origin: AGENTS.md
+  quote: "**Generated data is not committed.**"
+  mechanism: prose
+  status: prose
+  measure: Generated files in the tree (0).
+  note: .gitignore covers known paths; a test holds that the joined portal page is among them, and no check reads a pull request's files.
+
+- id: no-stray-files-in-a-pull-request
+  rule: A pull request holds no file made by a script by mistake, such as a screenshot under a folder named undefined.
+  origin: "#369"
+  mechanism: prose
+  status: prose
+  measure: Pull requests QA failed for stray files.
+
+- id: protected-paths-need-words-in-the-issue
+  rule: A pull request touches the workflows and the other protected paths only when its issue says so in words.
+  origin: AGENTS.md
+  quote: "**Do not touch** `.github/workflows/`"
+  mechanism: prose
+  status: prose
+  measure: Merged pull requests that touched such a path without it (0).
+
+- id: no-new-dependency
+  rule: A dependency is added only when the issue says so.
+  origin: AGENTS.md
+  quote: "**Do not add a dependency**"
+  mechanism: prose
+  status: prose
+  measure: Dependencies added without an issue that says so (0).
+
+- id: portal-calls-only-its-own-address
+  rule: The portal calls no outside service when a reader uses it.
+  origin: AGENTS.md
+  quote: Never add code that calls out to a service at run time on the portal.
+  mechanism: prose
+  status: prose
+  measure: Outside addresses the page fetches from (0).
+  note: A test in tests/test_publish.py holds that the API address is a path on the portal itself; none scans the page for outside addresses.
+
+# ---- What the observer found (docs/notes/2026-12-21-observer-first-session.md)
+
+- id: qa-tools-travel-with-the-repository
+  rule: The tools a session needs for its work are in the repository, not only on one machine.
+  origin: ["#176", docs/notes/2026-12-21-observer-first-session.md]
+  quote: A session that starts from main starts with none of them running.
+  mechanism: prose
+  status: prose
+  measure: The four scripts of issue 176 that are on main.
+
+- id: asks-to-the-owner-in-one-queue
+  rule: What waits on the owner carries the label owner-decision and says what it blocks.
+  origin: ["#213", docs/notes/2026-12-21-observer-first-session.md]
+  quote: The owner is the queue
+  mechanism: prose
+  status: prose
+  measure: Questions to the owner that are not in the queue (0).
+  note: scripts/owner_queue.py ranks what is labelled, and is run by hand; nothing finds a question that was not labelled.
