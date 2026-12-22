@@ -44,13 +44,16 @@ def test_the_reader_is_given_a_search_among_the_names_and_nothing_is_chosen_for_
     assert find(render(BLOCK, cite("lov om barneverntjenester")), "a")[0]["attrs"]["href"] == "#search/document/barneverntjenester*"
 
 
-@pytest.mark.parametrize("name", ["barnevernloven", "opplæringslova", "lov om barneverntjenester", "byggesaksforskriften", "forskrift om byggesak", "LOV-1992-07-17-100"])
+@pytest.mark.parametrize("name", ["barnevernloven", "opplæringslova", "lov om barneverntjenester", "byggesaksforskriften", "forskrift om byggesak", "LOV-1992-07-17-100",
+                                  "plan- og bygningsloven", "helse- og omsorgstjenesteloven", "arbeids- og velferdsforvaltningsloven", "lov om sosiale tjenester"])
 def test_a_name_that_reads_as_a_laws_or_a_regulations_gets_the_words(name):
     assert "er ikke i datagrunnlaget" in text(render(BLOCK, cite(name)))
 
 
 @pytest.mark.parametrize("name", ["barnehage", "en setning med", "kommunen skal etter", "", None,
-                                  "loven", "forskriften", "etter denne lov", "samme lov", "lova", "i forskrift", "lov om"])   # the bare words: QA on PR 408
+                                  "loven", "forskriften", "etter denne lov", "samme lov", "lova", "i forskrift", "lov om",   # the bare words: QA on PR 408
+                                  # words in front of a name, also of a law that is in the data and in force: QA on PR 408, round 2
+                                  "i barnevernsloven", "kommunen skal etter barnevernsloven", "etter barnevernloven", "se også barnehageloven", "og barnevernloven"])
 def test_words_before_a_sign_that_are_no_laws_name_get_nothing(name):
     """/cite reads whatever stands before § as a name. Only a name that reads as a law's is answered; the rest is a word search."""
     assert render(BLOCK, cite(name))["tag"] == "nothing"
