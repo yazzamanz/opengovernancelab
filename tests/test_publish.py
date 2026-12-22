@@ -436,6 +436,20 @@ def test_what_refers_to_a_section(api: Api):
     assert whole_law["page"]["total_by_type"] == {"HENVISER_TIL": 2, "HJEMLER": 1}
 
 
+def test_a_link_that_can_mean_an_own_section_is_marked_and_not_moved(tmp_path):
+    """Issue #313: the mark is on the row, and a mark that does not hold stops the build."""
+    graph = small_graph()
+    link = next(e for e in graph["edges"] if e["id"] == "edge:HENVISER_TIL:2")
+    link["own_section_number"] = "1"
+    build = make_build(tmp_path, graph)
+    rows = {r["from_section_id"]: r for r in build.rows("reference") if r["type"] == "HENVISER_TIL" and r["to_id"]}
+    assert (rows[R1]["to_id"], rows[R1]["own_section_number"]) == (S1, "1") and rows[S2]["own_section_number"] is None
+    assert not [c for c in build.checks if not c["passed"]]
+    link["own_section_number"] = "77"   # the regulation has no § 77
+    assert [c["check"] for c in make_build(tmp_path, graph).checks if not c["passed"]] == [
+        "lawgraph: a link marked with an own section number goes to another document, and its own has that number"]
+
+
 def test_pages_follow_each_other_and_miss_nothing(api: Api):
     seen, after = [], ""
     while True:
@@ -1425,7 +1439,7 @@ def test_the_forms_that_rest_on_a_section_and_on_a_document(api: Api):
 
 
 def test_every_answer_about_forms_says_the_licence_is_not_confirmed(api: Api):
-    for path in (f"/v1/sections/{S1}/forms", f"/v1/documents/{LAW}/forms", "/v1/forms", f"/v1/forms/{FORM}", "/v1/forms-not-in-packs"):
+    for path in (f"/v1/sections/{S1}/forms", f"/v1/documents/{LAW}/forms", "/v1/forms", f"/v1/forms/{FORM}", "/v1/forms-not-in-packs", "/v1/form-links"):
         body = get(api, path)
         assert any("licence for the register's data is not confirmed" in c for c in body["caveats"]), path
         assert any("Lisensen for registerets data er ikke bekreftet" in c for c in body["caveats_nb"]), path

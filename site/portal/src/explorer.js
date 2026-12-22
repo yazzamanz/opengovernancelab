@@ -33,24 +33,36 @@ const KINDS_OF_LINK = {
   skjema: { label: "Skjemaer som oppgir dette som hjemmel", line: "solid", cls: "g-skjema" },
   skjemahjemmel: { label: "Lovhjemler skjemaet oppgir", line: "solid", cls: "g-skjema" },
 };
-// Where the boxes of a picture stand: the centre, and one place for each box around it. Up to nine boxes stand on a ring.
-// From ten the ring puts boxes on top of each other, so they stand in four columns instead, two on each side of the
-// centre, and the picture grows downwards to hold them. The columns are filled from the left, each from the top.
-function graphPlaces(W, slots) {
-  const cx = W / 2;
+// Where the boxes of a picture stand: the centre, and for each box around it its place and where its line ends. `sizes`
+// is the number of boxes of each kind of link, in the order they are drawn. Up to nine boxes stand on a ring. From ten
+// the ring puts boxes on top of each other, so they stand in two columns, one on each side of the centre, and the picture
+// grows downwards to hold them. A line ends at the side of its box that faces the centre, so it stays between the two
+// columns and never runs behind another box, which would read as a chain. The columns are split between two kinds where
+// that keeps them about even.
+function graphPlaces(W, sizes) {
+  const cx = W / 2, slots = sizes.reduce((n, size) => n + size, 0);
   if (slots <= 9) {
     const H = 470, cy = H / 2, rx = 285, ry = 175;
-    return { H, cx, cy, at: Array.from({ length: slots }, (_, i) => { const angle = -Math.PI / 2 + (2 * Math.PI * i) / slots; return [cx + rx * Math.cos(angle), cy + ry * Math.sin(angle)]; }) };
+    return { H, cx, cy, at: Array.from({ length: slots }, (_, i) => { const angle = -Math.PI / 2 + (2 * Math.PI * i) / slots, x = cx + rx * Math.cos(angle), y = cy + ry * Math.sin(angle); return { x, y, end: [x, y] }; }) };
   }
-  const columns = [92, 282, 478, 668], step = 60;
-  const rows = Math.ceil((slots + 2) / 4), middle = Math.floor(rows / 2), H = rows * step + 20;
-  const y = row => H / 2 + (row - (rows - 1) / 2) * step, cy = y(middle);
-  const cells = [];
-  columns.forEach((x, column) => { for (let row = 0; row < rows; row++) if (row !== middle || column === 0 || column === 3) cells.push([x, y(row)]); });   // the centre takes the middle two
-  // The places farthest from the centre are the ones left empty.
-  const far = ([x, py]) => Math.hypot((x - cx) / (W / 2), (py - cy) / (H / 2));
-  const kept = new Set([...cells].sort((a, b) => far(a) - far(b)).slice(0, slots));
-  return { H, cx, cy, at: cells.filter(c => kept.has(c)) };
+  let before = 0;
+  const ends = sizes.map(size => before += size);
+  const even = ends.reduce((best, n) => Math.abs(n - slots / 2) < Math.abs(best - slots / 2) ? n : best, 0);
+  const left = Math.abs(even - slots / 2) <= 3 ? even : Math.ceil(slots / 2);
+  const step = 56, H = Math.max(left, slots - left) * step + 20, cy = H / 2;
+  const column = (count, x, side) => Array.from({ length: count }, (_, row) => { const y = cy + (row - (count - 1) / 2) * step; return { x, y, end: [x + side * 84, y] }; });
+  return { H, cx, cy, at: [...column(left, 92, 1), ...column(slots - left, W - 92, -1)] };
+}
+// A label cut to the width it has in the picture, measured in the page's own font: letters differ too much in width for
+// a number of characters to say what fits.
+let pen;   // made at the first picture: the tests run this file without a page
+function fitted(text, width, font) {
+  let t = String(text || "");
+  pen ||= document.createElement("canvas").getContext("2d");
+  pen.font = font + " " + getComputedStyle(document.body).fontFamily;
+  if (pen.measureText(t).width <= width) return t;
+  while (t && pen.measureText(t.trimEnd() + "…").width > width) t = t.slice(0, -1);
+  return t.trimEnd() + "…";
 }
 // One picture of a node and what is nearest to it. Every node is a link; the same content stands as lists below it,
 // so nothing is only in the picture.
@@ -59,13 +71,14 @@ function focusGraph(centre, groups) {
   const svg = (tag, attrs, ...children) => { const n = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs || {})) if (v !== null && v !== undefined) n.setAttribute(k, v); n.append(...children.flat().filter(c => c !== null && c !== undefined)); return n; };
   const W = 760;
   const shown = groups.filter(g => g.nodes.length).map(g => ({ ...g, picked: g.nodes.slice(0, g.max || 4) }));
-  const slots = shown.reduce((n, g) => n + g.picked.length + (g.nodes.length > g.picked.length ? 1 : 0), 0);
-  const { H, cx, cy, at } = graphPlaces(W, slots);
+  const { H, cx, cy, at } = graphPlaces(W, shown.map(g => g.picked.length + (g.nodes.length > g.picked.length ? 1 : 0)));
   const root = svg("svg", { viewBox: `0 0 ${W} ${H}`, class: "graph", role: "group", "aria-label": "Bilde av " + centre.label + " og det som er nærmest knyttet til den. Det samme står som lister under." });
   const lines = svg("g", {}), nodes = svg("g", {});
   let slot = 0;
   const place = () => at[slot++];
   const box = (x, y, w, h, cls, first, second, hash, title, onClick) => {
+    first = fitted(first, w - 16, "600 13px");   // the sizes of .n1 and .n2 in styles.css
+    second = second && fitted(second, w - 16, "400 11.5px");
     const inner = [svg("rect", { x: x - w / 2, y: y - h / 2, width: w, height: h, rx: 8, class: "node " + cls }),
       svg("text", { x, y: second ? y - 3 : y + 5, "text-anchor": "middle", class: "n1" }, first), second ? svg("text", { x, y: y + 14, "text-anchor": "middle", class: "n2" }, second) : null];
     if (!hash && !onClick) return svg("g", {}, svg("title", {}, title), inner);
@@ -76,18 +89,18 @@ function focusGraph(centre, groups) {
   for (const g of shown) {
     const kind = KINDS_OF_LINK[g.key];
     for (const n of g.picked) {
-      const [x, y] = place();
-      lines.append(svg("line", { x1: cx, y1: cy, x2: x, y2: y, class: "edge " + kind.cls + " " + kind.line }));
-      nodes.append(box(x, y, 168, 46, kind.cls, short(n.label, 24), n.sub ? short(n.sub, 28) : null, n.hash, kind.label + ": " + n.label + (n.sub ? ", " + n.sub : "")));
+      const { x, y, end } = place();
+      lines.append(svg("line", { x1: cx, y1: cy, x2: end[0], y2: end[1], class: "edge " + kind.cls + " " + kind.line }));
+      nodes.append(box(x, y, 168, 46, kind.cls, n.label, n.sub, n.hash, kind.label + ": " + n.label + (n.sub ? ", " + n.sub : "")));
     }
     if (g.nodes.length > g.picked.length) {
-      const [x, y] = place();
-      lines.append(svg("line", { x1: cx, y1: cy, x2: x, y2: y, class: "edge " + kind.cls + " " + kind.line }));
+      const { x, y, end } = place();
+      lines.append(svg("line", { x1: cx, y1: cy, x2: end[0], y2: end[1], class: "edge " + kind.cls + " " + kind.line }));
       nodes.append(box(x, y, 168, 46, kind.cls + " more", "+ " + number(g.nodes.length - g.picked.length) + " til", "se listen under", null,
         kind.label + ": " + (g.nodes.length - g.picked.length) + " til, se listen under", () => { const t = document.getElementById("liste-" + g.key) || document.getElementById("liste-alle"); if (t) { t.scrollIntoView(); t.focus({ preventScroll: true }); } }));
     }
   }
-  nodes.append(box(cx, cy, 210, 58, "centre", short(centre.label, 26), centre.sub ? short(centre.sub, 32) : null, null, centre.label));
+  nodes.append(box(cx, cy, 210, 58, "centre", centre.label, centre.sub, null, centre.label));
   root.append(lines, nodes);
   const legend = el("ul", { class: "legend", "aria-label": "Tegnforklaring" }, shown.map(g => el("li", {}, el("span", { class: "swatch " + KINDS_OF_LINK[g.key].cls + " " + KINDS_OF_LINK[g.key].line, "aria-hidden": "true" }), KINDS_OF_LINK[g.key].label + " (" + number(g.nodes.length) + ")")));
   return el("figure", { class: "graphbox" }, root, legend);
@@ -151,7 +164,7 @@ async function section(id) {
   const list = (key, nodes, empty) => el("section", { class: "group", id: "liste-" + key, tabindex: "-1", "aria-label": KINDS_OF_LINK[key].label },
     el("h3", {}, KINDS_OF_LINK[key].label + " (" + number(nodes.length) + ")"),
     nodes.length ? el("ul", { class: "list" }, nodes.map(n => el("li", {}, n.hash ? link(n.hash, n.label + (n.sub && n.sub.length > 12 ? " " + n.sub : "")) : n.label, n.sub && n.sub.length <= 12 ? el("span", { class: "tag", style: "margin-left:8px" }, n.sub) : null,
-      n.row && n.row.evidence ? el("div", { class: "soft" }, "Lest fra: ", n.row.evidence) : null))) : el("p", { class: "soft" }, empty));
+      n.row && n.row.evidence ? el("div", { class: "soft" }, "Lest fra: ", n.row.evidence) : null, n.row ? ownNumberNote(n.row) : null))) : el("p", { class: "soft" }, empty));
   show(trailBar(),
     el("p", { class: "crumbs" }, link("document/" + enc(d.id), d.title), s.chapters.slice().reverse().map(c => [" › ", c.title || c.number])),
     el("h1", { class: "small" }, title),
@@ -211,9 +224,18 @@ async function section(id) {
   }
 }
 
+// How many reporting forms state the document, or a section of it, as legal basis (issue #302), with the way to the same forms.
+function formsOnDocument(d, forms) {
+  const n = forms && forms.page ? forms.page.forms : null;
+  if (n === null || n === undefined) return null;
+  const name = docName(d.title, d.short_title);
+  return el("p", {}, el("span", { class: "tag" }, "Skjemaer"), " ", n ? [number(n) + (n === 1 ? " rapporteringsskjema oppgir" : " rapporteringsskjemaer oppgir") + " dokumentet eller en paragraf i det som lovhjemmel. ",
+    link("forms/" + enc(d.id), "Se skjemaene som oppgir " + name), ". "] : "Ingen rapporteringsskjemaer i Oppgaveregisteret oppgir dokumentet som lovhjemmel i dataene. ", licenceNotConfirmed());
+}
 async function documentView(id) {
-  const [body, sections, incoming, acts] = await Promise.all([api("/documents/" + enc(id)), api("/documents/" + enc(id) + "/sections", { limit: 200 }),
-    api("/documents/" + enc(id) + "/referred-by", { limit: 1 }), api("/documents/" + enc(id) + "/eu-acts", { limit: 200 })]);
+  const [body, sections, incoming, acts, forms] = await Promise.all([api("/documents/" + enc(id)), api("/documents/" + enc(id) + "/sections", { limit: 200 }),
+    api("/documents/" + enc(id) + "/referred-by", { limit: 1 }), api("/documents/" + enc(id) + "/eu-acts", { limit: 200 }),
+    api("/documents/" + enc(id) + "/forms", { limit: 1 }).catch(() => null)]);   // a build without forms says nothing about them
   for (let next = acts.page.next_after; next; ) {  // every act the document links, however many
     const more = await api("/documents/" + enc(id) + "/eu-acts", { limit: 200, after: next });
     acts.data.push(...more.data);
@@ -252,7 +274,7 @@ async function documentView(id) {
   const onDocument = await formsOn("/documents/" + enc(id) + "/forms");
   const seenForms = new Set();
   const skjema = onDocument ? onDocument.data.map(formNode).filter(n => !seenForms.has(n.hash) && seenForms.add(n.hash)) : [];
-  const picture = focusGraph({ label: short(docName(d.title, d.short_title), 26), sub: KIND[d.kind] || d.kind }, [
+  const picture = focusGraph({ label: docName(d.title, d.short_title), sub: KIND[d.kind] || d.kind }, [
     { key: "paragraf", nodes: most, max: 4 }, { key: "hjemmel", nodes: byDocument(issuedUnder), max: 3 }, { key: "hjemmeltekst", nodes: byDocument(basisInText), max: 2 }, { key: "henviser", nodes: byDocument(r => r.type === "HENVISER_TIL"), max: 3 },
     { key: "eu", nodes: euNodes, max: 3 }, { key: "sistendret", nodes: lastChange.map(c => ({ label: actWords(c.act_href), sub: c.in_force ? "i kraft " + day(c.in_force) : null, hash: null })), max: 1 },
     { key: "skjema", nodes: skjema, max: 3 },
@@ -266,6 +288,7 @@ async function documentView(id) {
     inForceNote(d), repealNotes(d),
     d.eli ? el("p", { class: "soft" }, "Kjennemerke (ELI): ", d.eli) : null,
     d.sections ? el("p", {}, link("screening-doc/" + enc(id) + "/regulations_under", "Se tellinger per paragraf: hva som henger på hver av dem")) : null,
+    formsOnDocument(d, forms),
     lastChange.length ? el("p", {}, el("span", { class: "tag draft" }, "Sist endret"), " ", lastChange[0].in_force ? "Siste endring gjelder fra " + day(lastChange[0].in_force) + ", ved " : "Ved ",
       lastChange.map((c, i) => [i ? ", " : "", changeWords(d.kind, c.act_href)]), ". ", lastChange[0].sections_naming_the_act ? [link("changed-doc/" + enc(id), "Se paragrafene der noten nevner endringen"), "."] : "",
       lastChange.filter(c => c.origin).map(c => originLine(c.origin))) : null,

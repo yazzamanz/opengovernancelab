@@ -64,7 +64,9 @@ A change to what the reader marks is a new `METHOD_VERSION`, and it comes in the
 4. Run `count GRAPH.json --out DIR --record YYYY-MM-DD`, with the day the labels were read. It adds an entry to `counts.json`. The entries of earlier versions stay, so that old labels cannot stand in for new ones.
 5. Change the figures the API and the documents state, and `MEASURED_VERSION` in `core/publish/ogl_publish/steps/duties.py`.
 
-The rights reader does not follow this one's version. It was counted with the rule of version 1 and keeps it (`kommune_beside_duty_verb`). A change to that rule is a new version of both readers, and the test cannot see it. Nor can it see any reader whose words are changed while `METHOD_VERSION` is left as it was.
+The rights reader does not follow this one's version. It was counted with the rule of version 1 and keeps it (`kommune_beside_duty_verb`). A change to that rule is a new version of both readers.
+
+A reader whose rules are changed while `METHOD_VERSION` is left as it was fails in `tests/test_reader_rules.py`, that shared rule included. After step 1, run `python core/ontology/lab/reader_rules.py record subject_beside_duty_verb` (issue #289).
 
 ## What is counted
 

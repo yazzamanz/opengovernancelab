@@ -100,6 +100,11 @@ class _Writer:
         return len(data)
 
 
+def _own_number(row: Any) -> list[str]:
+    """The last place of a reference row in a document's file: there only when the link is marked (issue #313)."""
+    return [row["own_section_number"]] if row["own_section_number"] is not None else []
+
+
 def _rows(db: sqlite3.Connection, sql: str, args: tuple[Any, ...] = ()) -> list[sqlite3.Row]:
     return db.execute(sql, args).fetchall()
 
@@ -194,10 +199,10 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         chapters = _rows(db, 'SELECT id, parent_chapter_id, number, title FROM "chapter" WHERE document_id = ? ORDER BY id', (key,))
         sections = _rows(db, 'SELECT id, ordinal, chapter_id, number, number_first, number_last, title, status, source_anchor, text, referred_by '
                              'FROM "section" WHERE document_id = ? ORDER BY ordinal', (key,))  # the order of the source
-        incoming = _rows(db, 'SELECT r.id, r.type, r.from_document_id, r.from_section_id, s.number AS from_section_number, r.to_id, r.evidence '
+        incoming = _rows(db, 'SELECT r.id, r.type, r.from_document_id, r.from_section_id, s.number AS from_section_number, r.to_id, r.evidence, r.own_section_number '
                              'FROM "reference" AS r LEFT JOIN "section" AS s ON s.id = r.from_section_id WHERE r.to_document_id = ? ORDER BY r.id', (key,))
         outgoing = _rows(db, 'SELECT r.id, r.type, r.from_section_id, r.to_id, r.to_kind, r.to_document_id, s.number AS to_section_number, '
-                             "r.citation, r.href, r.evidence FROM \"reference\" AS r LEFT JOIN \"section\" AS s ON s.id = r.to_id AND r.to_kind = 'section' "
+                             "r.citation, r.href, r.evidence, r.own_section_number FROM \"reference\" AS r LEFT JOIN \"section\" AS s ON s.id = r.to_id AND r.to_kind = 'section' "
                              'WHERE r.from_document_id = ? ORDER BY r.id', (key,))
         acts = _rows(db, 'SELECT act, mentions, carries_out, names FROM "eu_act_document" WHERE document_id = ? ORDER BY act', (key,))
         in_sections: dict[str, list[list[Any]]] = defaultdict(list)
@@ -233,9 +238,9 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
             "document": api.document_with_decrees(dict(document), decrees),
             "chapters": [list(c) for c in chapters],
             "sections": [dict(s) for s in sections],
-            "referred_by": [[r["type"], r["from_document_id"], r["from_section_id"], r["from_section_number"], r["to_id"], r["evidence"]] for r in incoming],
+            "referred_by": [[r["type"], r["from_document_id"], r["from_section_id"], r["from_section_number"], r["to_id"], r["evidence"], *_own_number(r)] for r in incoming],
             "refers_to": [[r["type"], r["from_section_id"], r["to_id"], r["to_kind"], r["to_document_id"], r["to_section_number"], r["citation"],
-                           r["href"], r["evidence"]] for r in outgoing],
+                           r["href"], r["evidence"], *_own_number(r)] for r in outgoing],
             "eu_acts": [list(a) for a in acts],
             "section_eu_acts": in_sections,  # section id -> the EU acts linked from inside it
             "section_changes": history,       # section id -> {notes: the notes' words, rows: the acts named, newest first, each with the place of its note}
@@ -348,6 +353,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "forms_list": [api.FORMS_ARE, api.FORMS_LICENCE],
         "form": [api.FORMS_ARE, api.FORMS_NOT_IN_PACK, api.FORMS_LICENCE],
         "forms_outside": [api.FORMS_NOT_IN_PACK, api.FORMS_ARE, api.FORMS_LICENCE],
+        "form_links": [api.FORMS_ARE, api.FORMS_NOT_IN_PACK, api.FORMS_LICENCE],
         "explore": [api.EXPLORE_IS, api.SERVICE_TYPES_ARE, api.CURRENT_LAW_ONLY],
         "section_comments": ([api.COMMENTS_ARE] if has_comments else []),
         "in_force_decrees": [api.DECREES_ARE],  # said beside an answer that holds a decree
@@ -368,7 +374,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
                        "law_decisions": provenance("storting_case_decision", "storting_case"), "law_decision": provenance("storting_case_decision", "storting_case", "storting_vote"),
                        "duties": provenance("duty_candidate", "document"), "document_duties": provenance("duty_candidate", "section"),
                        "screening": provenance("document_indicator", "document"), "document_screening": provenance("section_indicator", "section"), "forms_list": provenance("form"),
-                       "forms": provenance("form_link", "form"), "form": provenance("form", "form_link"), "forms_outside": provenance("form_link", "form"),
+                       "forms": provenance("form_link", "form"), "form": provenance("form", "form_link"), "forms_outside": provenance("form_link", "form"), "form_links": provenance("form_link", "form"),
                        "explore": provenance(*api.EXPLORE_TABLES),
                        **({"section_comments": provenance("rundskriv_comment")} if has_comments else {}),
                        **({"in_force_decrees": provenance("in_force_decree")} if api._has_table(db, "in_force_decree") else {})},
@@ -390,7 +396,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
                        "document_changes": api.ASSERTED, "document_origin": api.ASSERTED, "law_decisions": api.ASSERTED, "law_decision": api.ASSERTED, "service_areas": api.CURATED, "service_area": api.CURATED, "service_types": api.CURATED_TYPES, "service_type": api.CURATED_TYPES,
                        "catalogue_services": api.ASSERTED, "kostra_functions": api.KOSTRA_STATEMENTS, "changed_sections": api.CHANGED_STATEMENTS, "document_changed_sections": api.CHANGED_STATEMENTS,
                        "service_area_kommuner": api.COUNTED_FROM_SSB, "service_area_kommune": api.FORECAST_STATEMENTS, "screening": api.COUNTED, "document_screening": api.COUNTED, "duties": api.SUGGESTED, "document_duties": api.SUGGESTED, "forms": api.FORMS_STATEMENTS, "forms_list": api.FORMS_STATEMENTS, "form": api.FORMS_STATEMENTS,
-                       "forms_outside": api.FORMS_STATEMENTS, "explore": api.EXPLORE_STATEMENTS,
+                       "forms_outside": api.FORMS_STATEMENTS, "form_links": api.FORMS_STATEMENTS, "explore": api.EXPLORE_STATEMENTS,
                        "section_comments": api.ASSERTED},
         "notes": manifest["notes"],
         "tables": [{k: t[k] for k in ("table", "rows", "sha256")} for t in manifest["tables"]],

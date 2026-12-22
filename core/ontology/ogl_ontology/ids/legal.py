@@ -8,8 +8,8 @@ of the same Lovdata key, but one is not a plain rewrite of the other:
 * a law with no number (``1814-05-17``) has the ELI number ``0``.
 
 That rule was checked against the ELI Lovdata states in the header of every
-document in the "gjeldende lover" pack dated 2026-12-16: it reproduces all 752
-stated ELIs (the 753rd law, ``2023-12-20-110``, has no ELI in its header).
+document in the "gjeldende lover" pack dated 2026-12-19: it reproduces all 766
+stated ELIs.
 No pack of regulations is on main, so for ``forskrift`` the same rule is applied
 but is not yet checked against Lovdata's own headers.
 """

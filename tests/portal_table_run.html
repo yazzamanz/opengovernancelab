@@ -1,0 +1,26 @@
+<!doctype html><meta charset="utf-8"><pre id="out"></pre><script>
+// Presses the shared table (issue #302) in a browser and writes what it shows. The page's own script is loaded in a frame.
+const frame = document.createElement("iframe"); frame.style.cssText = "width:1400px;height:800px"; frame.src = "index.html"; document.body.append(frame);
+frame.addEventListener("load", () => setTimeout(() => {
+  const w = frame.contentWindow, d = frame.contentDocument, out = {};
+  const rows = []; for (let i = 1; i <= 120; i++) rows.push({ name: "Rad " + String(i).padStart(3, "0"), owner: i % 3 ? "A" : "B", n: i === 7 ? null : i });
+  const keepB = { on: false };
+  const table = w.eval("dataTable")("Prøvetabell", [{ head: "Navn", value: r => r.name }, { head: "Eier", value: r => r.owner }, { head: "Tall", number: true, value: r => r.n }], rows,
+    { id: "t", keep: r => !keepB.on || r.owner === "B", empty: "Ingen rader her." });
+  d.body.append(table);
+  const read = () => ({ count: table.querySelector(".count").textContent, shown: table.querySelectorAll("tbody tr").length, first: table.querySelector("tbody tr").textContent,
+    sorts: [...table.querySelectorAll("thead th")].map(h => h.getAttribute("aria-sort")), pager: table.querySelector(".pager").textContent.trim() });
+  out.start = read();
+  out.shape = { caption: table.querySelector("caption").textContent, scopes: [...table.querySelectorAll("thead th")].map(h => h.getAttribute("scope")), rowHead: table.querySelector("tbody tr th").getAttribute("scope"),
+    label: table.querySelector("label").getAttribute("for") === table.querySelector("input").id, status: table.querySelector(".count").getAttribute("role") };
+  table.querySelectorAll("thead button")[2].click(); out.byNumber = read();
+  table.querySelectorAll("thead button")[2].click(); out.byNumberUp = read();
+  const last = () => { let guard = 0; while (!table.querySelector(".pager button:last-child").disabled && guard++ < 9) table.querySelector(".pager button:last-child").click(); return read(); };
+  out.lastPage = last(); out.lastRow = [...table.querySelectorAll("tbody tr")].pop().textContent;
+  const field = table.querySelector("input"); field.value = "rad 01"; field.dispatchEvent(new w.Event("input")); out.narrowed = read();
+  field.value = "finnes ikke"; field.dispatchEvent(new w.Event("input")); out.none = read();
+  field.value = ""; field.dispatchEvent(new w.Event("input")); keepB.on = true; table.redraw(); out.kept = read();
+  const part = w.eval("dataTable")("Del", [{ head: "Navn", value: r => r.name }], [], { id: "d", of: 120 }); out.part = part.querySelector(".count").textContent;
+  document.getElementById("out").textContent = JSON.stringify(out);
+}, 300));
+</script>
