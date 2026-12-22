@@ -169,10 +169,25 @@ def _export(args: argparse.Namespace) -> int:
     from .export import ExportError, export
 
     try:
-        print(json.dumps(export(args.database, args.out, args.site, args.site_url), indent=2))
+        print(json.dumps(export(args.database, args.out, args.site, args.site_url, args.section_history), indent=2))
     except ExportError as error:
         print(str(error), file=sys.stderr)
         return 1
+    return 0
+
+
+def _history(args: argparse.Namespace) -> int:
+    from .api import open_readonly
+    from .sectionhistory import Unreadable, advance, fetcher, pack_checksums, reader_checksum, summary
+
+    live = args.live.strip()
+    try:
+        history = advance(open_readonly(args.database), pack_checksums([args.laws, args.forskrifter]), reader_checksum(Path.cwd()), fetcher(live) if live else None, new_site=args.first)
+    except Unreadable as error:
+        print(f"[history] stopped, so that no earlier wording is lost: {error}", file=sys.stderr)
+        return 1
+    args.out.write_text(json.dumps(history, ensure_ascii=False, sort_keys=True, separators=(",", ":")), "utf-8")
+    print(summary(history, began=not history["days"] and not history["versions"]))
     return 0
 
 
@@ -261,7 +276,16 @@ def main(argv: list[str] | None = None) -> int:
     exporter.add_argument("--out", type=Path, required=True, help="a new, empty folder")
     exporter.add_argument("--site", type=Path, help="the portal's files to put at the top of the folder, for example site/portal")
     exporter.add_argument("--site-url", help="the address the folder is served at; with it the feeds of last changes are written")
+    exporter.add_argument("--section-history", type=Path, help="the file python -m ogl_publish history wrote: the earlier wordings of sections")
     exporter.set_defaults(run=_export)
+    keeper = commands.add_parser("history", help="carry over what sections said before they changed, from the site that is live (issue #466); run from the repository")
+    keeper.add_argument("database", type=Path, help="the new build, loaded")
+    keeper.add_argument("--laws", type=Path, required=True)
+    keeper.add_argument("--forskrifter", type=Path, required=True)
+    keeper.add_argument("--live", default="", help="the address of the site that is live; without it the history begins empty")
+    keeper.add_argument("--first", action="store_true", help="this is the first build to a new site: go on when the address has no build yet")
+    keeper.add_argument("--out", type=Path, required=True, help="the file to write")
+    keeper.set_defaults(run=_history)
     joiner = commands.add_parser("page", help="write the portal page joined from its parts in site/portal/src (issue #179)")
     joiner.add_argument("--site", type=Path, default=Path("site/portal"), help="the portal's folder, with its parts in src/")
     joiner.add_argument("--out", type=Path, help="the file to write; without it the page goes to standard output")

@@ -303,10 +303,20 @@ if [ -n "$LIVE" ]; then
 fi
 "$PYTHON" scripts/check_against_live.py "$WORK/served/$build.sqlite" "$WORK/live" "$LIVE"
 
+# What a section said before it changed (issue #466). Lovdata's packs hold only the law as it stands, so the wording that is
+# about to go is read from the site that is live and carried over into the new folder. The first time it begins empty, and
+# says so. When the live site has a history and it cannot be read after some tries, the script stops here with the reason in
+# one line, and the live site stays as it is with what it has kept.
+step "the earlier wordings of sections (stops here if the live site's cannot be read)"
+first=()
+if [ "${OGL_FIRST_BUILD:-}" = "1" ]; then first=(--first); fi
+"$PYTHON" -m ogl_publish history "$WORK/served/$build.sqlite" --laws "$PACKS/gjeldende-lover.tar.bz2" --forskrifter "$PACKS/gjeldende-sentrale-forskrifter.tar.bz2" \
+  --live "$LIVE" ${first[@]+"${first[@]}"} --out "$WORK/section_history.json"
+
 # The feeds of last changes need the address the folder is served at. On Netlify that is URL, the main site's address;
 # OGL_SITE_URL says it elsewhere. With neither there is no feed, and the page shows no link to one.
 SITE_URL="${OGL_SITE_URL:-${URL:-}}"
-"$PYTHON" -m ogl_publish export "$WORK/served/$build.sqlite" --out dist --site site/portal ${SITE_URL:+--site-url "$SITE_URL"}
+"$PYTHON" -m ogl_publish export "$WORK/served/$build.sqlite" --out dist --site site/portal --section-history "$WORK/section_history.json" ${SITE_URL:+--site-url "$SITE_URL"}
 
 step "the page's own reader, run over the folder, against the database (stops here if they differ)"
 "$PYTHON" scripts/check_export.py "$WORK/served/$build.sqlite" dist
