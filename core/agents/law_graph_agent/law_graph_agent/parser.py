@@ -164,7 +164,7 @@ _JUNK_OM_TAILS = frozenset(
 # The reader of "hjemmel i" in running text: the patterns below and the last part of _extract_structure_refs. A change to what
 # it reads is a new version (core/ontology/lab/reader_rules.py, issue #289). It has no labelled count yet.
 HJEMMEL_METHOD = "hjemmel_i_in_text"
-HJEMMEL_METHOD_VERSION = 1
+HJEMMEL_METHOD_VERSION = 2  # 2: a link goes to the law its own address names, also when the same words went to another law before it (#345)
 # Start of an authorization phrase; body runs to the clause end (see _hjemmel_clause_body).
 # Exclude "uten hjemmel" and compound "registerhjemmel".
 HJEMMEL_START_RE = re.compile(
@@ -703,6 +703,26 @@ def _is_skipped(tag: Tag) -> bool:
     return False
 
 
+def _is_regulation_href(href: str | None) -> bool:
+    return bool(re.search(r"(?:^|/)forskrift/", href or "", re.IGNORECASE))
+
+
+def _goes_to(node: dict[str, Any], href: str | None, law: str | None, section: str | None, chapter: str | None) -> bool:
+    """True when a reference node goes to this place. A law and a regulation can have the same date and number."""
+    if node.get("target_law") != law or str(node.get("target_section") or "").lower() != str(section or "").lower():
+        return False
+    if (node.get("target_chapter") or None) != (chapter or None):
+        return False
+    return not href or not node.get("href") or _is_regulation_href(node["href"]) == _is_regulation_href(href)
+
+
+def _is_open(node: dict[str, Any], section: str | None, chapter: str | None) -> bool:
+    """True when a reference node says no law, and nothing else that this place contradicts."""
+    if node.get("target_law") or node.get("href") or node.get("target_chapter") or chapter:
+        return False
+    return not node.get("target_section") or str(node["target_section"]).lower() == str(section or "").lower()
+
+
 class GraphBuilder:
     """Accumulate nodes/edges with globally unique IDs."""
 
@@ -713,7 +733,7 @@ class GraphBuilder:
         self._node_ids: set[str] = set()
         self._edge_keys: set[tuple[str, str, str]] = set()
         self._edge_ordinal = 0
-        self._ref_keys: dict[str, str] = {}
+        self._references: dict[str, list[dict[str, Any]]] = {}  # by the words of the citation, first made first
         self.section_ids_by_number: dict[str, list[str]] = {}
         # Edges made from links that go to a section of another document and whose own words are a section number alone,
         # each with every such link it was read from (issue #313). See mark_own_numbers.
@@ -768,26 +788,32 @@ class GraphBuilder:
         target_law: str | None = None,
         target_chapter: str | None = None,
     ) -> str | None:
+        """The node for a citation: found by its words and by the law, section and chapter they go to (issue #345)."""
         citation_norm = _norm_space(citation)
         if not citation_norm:
             return None
-        key = citation_norm.lower()
-        if key in self._ref_keys:
-            ref_id = self._ref_keys[key]
-            for node in self.nodes:
-                if node["id"] == ref_id:
-                    if href and not node.get("href"):
-                        node["href"] = href
-                    if target_section and not node.get("target_section"):
-                        node["target_section"] = target_section
-                    if target_law and not node.get("target_law"):
-                        node["target_law"] = target_law
-                    break
-            return ref_id
+        same_words = self._references.setdefault(citation_norm.lower(), [])
+        known = target_law is not None and not str(target_law).startswith("other:")
+        node = next((n for n in same_words if _goes_to(n, href, target_law, target_section, target_chapter)), None) if known else None
+        if node is None:
+            # A citation that does not say its law takes the first node with its words, and a node that does not say its
+            # law takes the law of the first link with its words.
+            node = next((n for n in same_words[:1] if not known or _is_open(n, target_section, target_chapter)), None)
+        if node is not None:
+            if href and not node.get("href"):
+                node["href"] = href
+            if target_section and not node.get("target_section"):
+                node["target_section"] = target_section
+            if target_law and not node.get("target_law"):
+                node["target_law"] = target_law
+            return str(node["id"])
         ref_id = f"reference:{_slug(citation_norm)}"
+        if same_words:
+            # The same words, another place: "§ 7" of arvelova beside "§ 7" of another law (issue #345).
+            place = "-".join(str(part) for part in (target_law, target_section, target_chapter and f"kap{target_chapter}") if part)
+            ref_id = f"{ref_id}--{'forskrift-' if _is_regulation_href(href) else ''}{_slug(place)}"
         if ref_id in self._node_ids:
-            ref_id = f"{ref_id}-{len(self._ref_keys) + 1}"
-        self._ref_keys[key] = ref_id
+            ref_id = f"{ref_id}-{len(self._references)}"
         resolved = self._is_own_law_resolvable(
             target_section, target_law, citation=citation_norm
         )
@@ -803,6 +829,7 @@ class GraphBuilder:
                 "resolved": resolved,
             }
         )
+        same_words.append(self.nodes[-1])
         return ref_id
 
     def _is_own_law_resolvable(
@@ -2226,7 +2253,7 @@ def _ingest_metadata_edges(builder: GraphBuilder, soup: BeautifulSoup, law_node_
         for anchor in changes.find_all("a", href=True):
             href = anchor.get("href")
             label = _text_of(anchor) or href
-            ref_id = builder.get_or_create_reference(label, href=href, target_law=_href_law_id(href))
+            ref_id = builder.get_or_create_reference(label, href=href, target_section=_section_from_href(href), target_law=_href_law_id(href))
             if ref_id:
                 builder.add_edge("ENDRER", law_node_id, ref_id, evidence="metadata changesToDocuments")
 
