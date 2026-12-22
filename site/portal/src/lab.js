@@ -182,6 +182,10 @@ async function kommuneView(asked) {
     el("button", { type: "submit" }, "Vis"), chosen ? link("kommune/alle", "Alle kommuner samlet") : null, forget, pickSays);
   const place = locator(kommuner, pick, k => { keep.set("fant", k.code); go(k, true); });
   picker.prepend(place.box);
+  if (!chosen && code !== "alle" && kommuner.length) {   // a mistyped or outdated number is said, and no figures stand under it (issue #461)
+    show(trailBar(), el("h1", { class: "small" }, "Vi fant ingen kommune med nummer " + code), el("p", {}, "Numrene endres når kommuner slås sammen eller deles. Velg kommunen din her."), picker);
+    foot(areas); return;
+  }
   if (!home && !asked) placeAllowed().then(yes => { if (yes && picker.isConnected) borders().then(place.look).catch(() => {}); });
   picker.addEventListener("submit", event => { event.preventDefault(); const k = kommuneNamed(kommuner, pick.value);
     const several = k ? [] : kommunerNamed(kommuner, pick.value);

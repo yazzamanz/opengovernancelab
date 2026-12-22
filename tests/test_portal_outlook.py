@@ -76,7 +76,7 @@ def test_the_head_says_which_way_and_never_how_bad(tmp_path: Path):
 @needs_node
 @pytest.mark.parametrize(("case", "titles"), [
     (kommune(), []),
-    (kommune(figures={"net_operating_result": (-.1, 2), "free_reserve": (4.9, 10), "net_loan_debt": (113, 90)}), ["Driften gikk i minus", "Mindre på sparekontoen enn landet", "Mer lån enn landet"]),
+    (kommune(figures={"net_operating_result": (-.1, 2), "free_reserve": (4.9, 10), "net_loan_debt": (113, 90)}), ["Driften gikk i minus", "Disposisjonsfond: 4,9 prosent her, 10,0 i landet", "Netto lånegjeld: 113,0 prosent her, 90,0 i landet"]),
     (kommune(figures={"net_operating_result": (0, 2), "free_reserve": (5, 10), "net_loan_debt": (112, 90)}), []),
     (kommune(figures={"net_operating_result": (None, 2), "free_reserve": (None, 10), "net_loan_debt": (200, None)}), []),
     (kommune(people={"80+": {2030: .2}}), ["Mange flere over 80 år"]),
