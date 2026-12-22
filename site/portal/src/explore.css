@@ -1,12 +1,12 @@
   /* Utforsk (issue #185): the full-screen explore view. Everything here is scoped under #xp so that it touches nothing else on the page. */
   #xp[hidden]{display:none}
-  #xp{color-scheme:light dark;
-   --ink:light-dark(#1e2b3c,#e8ebef);--soft:light-dark(#4f5562,#aab2be);--line:light-dark(#d9dde2,#323b47);
-   --bg:light-dark(#f3f6fa,#0e131a);--bg2:light-dark(#ffffff,#151c25);--panel:light-dark(#ffffffe8,#1a212be8);--solid:light-dark(#fff,#1a212b);
-   --tint:light-dark(#e9f1fa,#17293d);--accent:light-dark(#0062ba,#6fb1f2);--accent2:light-dark(#004e95,#93c5f7);--on:light-dark(#fff,#0b1622);
-   --warn:light-dark(#5c3d00,#f2d58a);--warnbg:light-dark(#fff6e0,#2c2410);--focus:light-dark(#1e2b3c,#fff);
-   --law:light-dark(#0062ba,#5aa6f0);--reg:light-dark(#6a4bb0,#b39cf0);--sec:light-dark(#66758a,#9aa6b6);--svc:light-dark(#d4520f,#ff9a62);--chg:light-dark(#b3251e,#ff8a80);
-   --edge:light-dark(#8fa0b5,#4a5666);--shadow:light-dark(#1e2b3c,#000);
+  /* Colours (issue #316): the view takes ink, soft, tint, accent, warn and focus from the page's tokens, and follows the page's
+     day or night through color-scheme on the root element; light-dark() picks the value. Night is a dark navy ground. */
+  #xp{--line:light-dark(#d9dde2,#2c3e5a);
+   --bg:light-dark(#f3f6fa,#050d1c);--bg2:light-dark(#ffffff,#0b1a30);--panel:light-dark(#ffffffe8,#101f36e8);--solid:light-dark(#fff,#101f36);
+   --accent2:var(--accent-strong);--on:var(--on-accent);
+   --law:light-dark(#0062ba,#56c8ff);--reg:light-dark(#6a4bb0,#b39cf0);--sec:light-dark(#66758a,#9fb2cc);--svc:light-dark(#d4520f,#ff9a62);--chg:light-dark(#b3251e,#ff8a80);
+   --edge:light-dark(#8fa0b5,#3f6f95);--shadow:light-dark(#1e2b3c,#000);
    --lw:300px;--rw:360px;--th:32vh}
   #xp *{box-sizing:border-box;min-width:0}
   /* The page's own element rules stop at the view's edge. */
@@ -20,7 +20,8 @@
   #xp .news .close:hover{background:#ffffff26}
   #xp svg tspan.draft{fill:var(--warn);font-weight:400}
   #xp .saverow{display:flex;gap:6px;margin-top:8px}
-  #xp .saverow input{height:36px}
+  #xp .saverow input{height:36px;flex:1 1 0}   /* the field gives way: it took the whole row and pushed "Lagre" out of the panel (issue #390) */
+  #xp .saverow .btn{flex:none}
   #xp .saved .one{display:inline-flex}
   #xp .xfail{max-width:40rem;margin:12vh auto;padding:24px}
   #xp{position:fixed;inset:0;z-index:100;margin:0;color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;
@@ -155,11 +156,14 @@
   #xp .e.HENVISER_TIL{stroke-dasharray:4 4}
   #xp .e.ENDRER{stroke:var(--chg);stroke-width:1.6}
   #xp .e.hot{stroke:var(--accent);stroke-width:2.4;opacity:1}
-  #xp .nd{cursor:pointer;transition:opacity .3s}
+  #xp .nd{cursor:pointer}
+  #xp .nd .mark{transition:opacity .3s}
   #xp .nd .sh{fill:var(--shadow);opacity:.16}
   #xp .nd .rim{fill:none;stroke:#fff;stroke-width:1.5}
-  #xp .nd.d2{opacity:.6}
-  #xp .nd.d3{opacity:.32}
+  /* A node farther from the chosen one fades, but its name does not: faded, it had contrast 3.9:1 by day (issue #390). */
+  #xp .nd.d2 .mark{opacity:.6}
+  #xp .nd.d3 .mark{opacity:.32}
+  #xp .nd.d2 text,#xp .nd.d3 text{fill:var(--soft)}
   #xp .e.d3{opacity:.12}
   #xp .e.d2{opacity:.3}
   #xp .halo{fill:none;stroke:var(--accent);stroke-width:2;opacity:.6;animation:xp-halo 2.2s ease-out infinite;transform-box:fill-box;transform-origin:center}

@@ -26,14 +26,15 @@ from typing import Any
 from pathlib import Path
 from urllib.parse import parse_qs, unquote
 
-from ogl_ontology.ids.citation import citation_names, match_names, read_citation
+from ogl_ontology.duties.kinds import CHAIN_LEVELS, KINDS, UNKNOWN
+from ogl_ontology.ids.citation import chapter_key, chapter_number, cite_names, match_names, read_citations
 
-from . import VERSION
+from . import VERSION, citedin
 from .store import manifest_of, open_readonly
 
 MAX_LIMIT = 200
 DEFAULT_LIMIT = 50
-REFERENCE_TYPES = ("HENVISER_TIL", "HJEMLER", "ENDRER", "OPPHEVER")
+REFERENCE_TYPES = ("HENVISER_TIL", "HJEMLER", "HJEMMEL_IN_TEXT", "ENDRER", "OPPHEVER")
 NOT_LEGAL_ADVICE = "This is data read from open sources by a program. It is not legal advice, and it is not a statement of what the law is."
 CURRENT_LAW_ONLY = ("Only Lovdata's packs of current laws and central regulations are covered, as they were on the date in build.law_data_as_of. "
                     "The packs also hold laws that are passed and not yet in force; a document's in_force_state says which (issue #255). "
@@ -41,6 +42,7 @@ CURRENT_LAW_ONLY = ("Only Lovdata's packs of current laws and central regulation
 REFERENCES_COVER = ("References are those the documents themselves state: links and header fields in the source, and citations read from its text. "
                     "Circulars, court decisions and preparatory works are not covered.")
 SHARED_NUMBER = "A section number is not unique within a document: a part or annex may start again at § 1."
+SHARED_CHAPTER = "A chapter number is not unique within a document: a part or annex may have a chapter 1 of its own."
 SEARCH_WORDS = ("Word search: a word is found as written, or by its beginning with * at the end. It does not know that two words mean the same. "
                 "A hit is a record with words from the source, never a written answer.")
 SEARCH_LANGUAGE = ("Bokmål and nynorsk: every law and regulation in the build is searched alike, whether Lovdata marks its file bokmål, nynorsk "
@@ -50,11 +52,14 @@ SEARCH_LANGUAGE = ("Bokmål and nynorsk: every law and regulation in the build i
                    "the bokmål file.")
 SEARCH_SIGN = ("The sign § is not searched for, and a number is found wherever it stands in the text. "
                "To find a section by its number use /v1/lookup with the document and the number.")
-CITE_READS = ("A citation is read as a document's name, the sign § and a section number. The name is the document's title, the title without the name in "
+CITE_READS = ("A citation is read as a document's name and the sign § with a section number, or \"kapittel\" with a chapter number. The name is the document's title, the title without the name in "
               "brackets at its end, that name in brackets, its short title or the abbreviation after the dash in it, or its id with LOV- or FOR- before the date and "
-              "number. A name read from the title or a bracket is used only when no document has it as its short title or id. Capital letters, a full stop at the end and a genitive s are not told apart; nothing else is guessed, and a name that is "
+              "number. A short code in a regulation's own short title is its name too, with or without a space (\"SAK10\"). A name read from the title or a bracket is used only when no document has it as its short title or id. Capital letters, a full stop at the end and a genitive s are not told apart, and a name no document has as written is tried with -loven for -lova or the reverse, and with the hyphen of \"plan- og\" added; nothing else is guessed, and a name that is "
               "no document's in the build gives no answer. After §§ the citation may list numbers with commas and \"og\" and give a range with \"til\" "
-              "or a dash; a range is every section from one end to the other in the document's order. After a single § only the first number is read. "
+              "or a dash; a range is every section from one end to the other in the document's order. After a single § a further number is read only when it has its own §. "
+              "A number with a hyphen right after the name is read as a section without the sign (\"pbl. 18-1\"), and a dot after a single § as a hyphen (\"§ 28.10\"). "
+              "Chapters are listed and given as a range the same way (\"kapittel 17 til 20\"); a Roman number is read in capitals, and a range of them gives its two ends only. Only a heading the document itself calls a chapter is one. "
+              "Words the reading stops at, such as a second law, are given in unread. "
               "A section that stands for a run of sections is not found by one number in the run.")
 
 
@@ -143,7 +148,7 @@ PAGING = (Param("limit", f"rows per page, 1 to {MAX_LIMIT}; {DEFAULT_LIMIT} when
           Param("after", "the page.next_after of the answer before, to get the next page"))
 ASSERTED = {"link_class": "asserted", "review_status": None,
             "meaning": "stated by the source itself; evidence on each row says what in the source it was read from"}
-SECTION_FIELDS = 'id, document_id, ordinal, chapter_id, number, number_first, number_last, title, status, source_anchor, referred_by'
+SECTION_FIELDS = 'id, document_id, ordinal, chapter_id, number, number_first, number_last, title, status, source_anchor, lovdata_url, lovdata_url_built_by, referred_by'
 
 
 def _reference_type(request: Request) -> str | None:
@@ -169,6 +174,43 @@ def document_row(row: dict[str, Any]) -> dict[str, Any]:
     return {**row, **{k: json.loads(row[k]) for k in DOCUMENT_JSON if isinstance(row.get(k), str)}}
 
 
+DECREES_ARE = ("in_force_decrees is what decrees in Norsk Lovtidend say about when the law takes effect. They are found by their titles, and set beside "
+               "Lovdata's field in the pack of current laws, which can lag behind them; in_force_state is the field's word and is not changed. "
+               "Which sections a decree sets in force stands in its text and is not read. A law with no decree here is not thereby not in force.")
+DECREE_BRIEF = ("state", "date", "in_part")
+
+
+def decrees_in_force(db: sqlite3.Connection) -> dict[str, dict[str, Any]]:
+    """Law id -> what Lovtidend's decrees say of it (issue #283); empty for a build without them."""
+    if not _has_table(db, "in_force_decree"):
+        return {}
+    return {r["document_id"]: {**{k: r[k] for k in DECREE_BRIEF}, "in_part": bool(r["in_part"]), "decrees": json.loads(r["decrees"])}
+            for r in db.execute('SELECT * FROM "in_force_decree"')}
+
+
+def brief_decree(found: Mapping[str, dict[str, Any]], document_id: str) -> dict[str, Any] | None:
+    """The same without the decrees themselves, for a row in a list; None when no date is to be shown."""
+    entry = found.get(document_id)
+    return {k: entry[k] for k in DECREE_BRIEF} if entry and entry["state"] else None
+
+
+def document_with_decrees(row: dict[str, Any], found: Mapping[str, dict[str, Any]]) -> dict[str, Any]:
+    """``document_row`` with the decrees on the law itself, and on each law that will repeal it."""
+    out = document_row(row)
+    if out.get("will_be_repealed_by"):
+        out["will_be_repealed_by"] = [{**r, **({"in_force_decree": brief} if (brief := brief_decree(found, r["id"])) else {})} for r in out["will_be_repealed_by"]]
+    return {**out, "in_force_decrees": found.get(out["id"])}
+
+
+def has_decrees(row: Mapping[str, Any]) -> bool:
+    return bool(row["in_force_decrees"] or any(r.get("in_force_decree") for r in row.get("will_be_repealed_by") or ()))
+
+
+def _decrees_said(any_here: bool) -> tuple[tuple[str, ...], tuple[str, ...]]:
+    """The table and the caveat an answer names when it holds a decree."""
+    return (("in_force_decree",), (DECREES_ARE,)) if any_here else ((), ())
+
+
 def documents(request: Request) -> Answer:
     sql, args = 'SELECT * FROM "document" WHERE 1 = 1', []
     if kind := request.get("kind"):
@@ -178,11 +220,16 @@ def documents(request: Request) -> Answer:
     if lov_id := request.get("lov_id"):
         sql, args = sql + " AND lov_id = ?", [*args, lov_id]
     rows, page = request.page(sql, args)
-    return Answer([document_row(r) for r in rows], ("document",), caveats=(CURRENT_LAW_ONLY,), page=page)
+    found = decrees_in_force(request.db)
+    data = [document_with_decrees(r, found) for r in rows]
+    tables, caveats = _decrees_said(any(map(has_decrees, data)))
+    return Answer(data, ("document", *tables), caveats=(*caveats, CURRENT_LAW_ONLY), page=page)
 
 
 def document(request: Request) -> Answer:
-    return Answer(document_row(request.one("document", request.path_args["id"])), ("document",), caveats=(CURRENT_LAW_ONLY,))
+    data = document_with_decrees(request.one("document", request.path_args["id"]), decrees_in_force(request.db))
+    tables, caveats = _decrees_said(has_decrees(data))
+    return Answer(data, ("document", *tables), caveats=(*caveats, CURRENT_LAW_ONLY))
 
 
 def document_sections(request: Request) -> Answer:
@@ -201,7 +248,7 @@ def document_sections(request: Request) -> Answer:
 
 def section(request: Request) -> Answer:
     row = request.one("section", request.path_args["id"])
-    row["document"] = document_row(request.one("document", row["document_id"]))
+    row["document"] = document_with_decrees(request.one("document", row["document_id"]), decrees_in_force(request.db))
     chain, chapter_id = [], row["chapter_id"]
     while chapter_id and len(chain) < 12:
         chapter = request.rows('SELECT * FROM "chapter" WHERE id = ?', (chapter_id,))
@@ -210,7 +257,8 @@ def section(request: Request) -> Answer:
         chain.append(chapter[0])
         chapter_id = chapter[0]["parent_chapter_id"]
     row["chapters"] = chain
-    return Answer(row, ("section", "document", "chapter"), caveats=(NOT_LEGAL_ADVICE, CURRENT_LAW_ONLY))
+    tables, caveats = _decrees_said(has_decrees(row["document"]))
+    return Answer(row, ("section", "document", "chapter", *tables), caveats=(*caveats, NOT_LEGAL_ADVICE, CURRENT_LAW_ONLY))
 
 
 def lookup(request: Request) -> Answer:
@@ -264,31 +312,69 @@ def _in_range(rows: list[dict], first: str, last: str) -> list[dict]:
     return rows[start:numbers.index(last, start) + 1]
 
 
+def _chapters_cited(headings: list[dict], sections: list[dict], numbers: list[str], ranges: list[list[str]]) -> list[dict]:
+    """The chapters with one of the numbers or in a range, in the document's order, each with its number as a citation gives
+    it, how many sections stand in it or under a heading in it, and the first of them: the place a reader is sent to."""
+    parent = {h["id"]: h["parent_chapter_id"] for h in headings}
+    inside: dict[str, list[tuple[int, dict]]] = {}
+    for place, section in enumerate(sections):
+        above, seen = section["chapter_id"], set()
+        while above in parent and above not in seen:
+            inside.setdefault(above, []).append((place, section))
+            seen.add(above)
+            above = parent[above]
+    wanted, ends = {n.lower() for n in numbers}, [(chapter_key(first), chapter_key(last)) for first, last in ranges]
+    found = []
+    for heading in headings:
+        number = chapter_number(heading["number"], heading["title"])
+        if number is None:
+            continue
+        key = chapter_key(number)
+        if number.lower() in wanted or (key and any(first <= key <= last for first, last in ends)):
+            held = inside.get(heading["id"], [])
+            place, first_section = held[0] if held else (len(sections), {"id": None, "number": None})
+            found.append((place, heading["id"], {"id": heading["id"], "number": number, "title": heading["title"], "sections": len(held),
+                                                 "first_section_id": first_section["id"], "first_section_number": first_section["number"]}))
+    return [row for _, _, row in sorted(found, key=lambda f: f[:2])]
+
+
 def cite(request: Request) -> Answer:
     query = request.get("q") or ""
-    read = read_citation(query)
-    if read is None:
-        return Answer({"name": None, "number": None, "numbers": [], "range": [], "documents": [], "sections": []}, ("document", "section"),
-                      caveats=(CITE_READS, CURRENT_LAW_ONLY))
-    name, numbers = read["name"], read["numbers"]
-    documents = [(d, citation_names(d["kind"], d["lov_id"], d["title"], d["short_title"]))
+    readings = read_citations(query)
+    tables = ("document", "section", "chapter")
+    if not readings:
+        return Answer({"name": None, "number": None, "numbers": [], "range": [], "chapter_numbers": [], "chapter_range": [], "unread": [],
+                       "documents": [], "sections": [], "chapters": []}, tables, caveats=(CITE_READS, CURRENT_LAW_ONLY))
+    documents = [(d, cite_names(d["kind"], d["lov_id"], d["title"], d["short_title"]))
                  for d in request.rows('SELECT id, kind, lov_id, title, short_title, in_force_state, in_force_next FROM "document"', ())]
     # Laws first, and of two with one name the one in force first: "forvaltningsloven § 28" is the act of 1967 until the
-    # one of 2025 is in force (issue #255).
-    matched = sorted(match_names(name, documents), key=lambda d: (d["kind"] != "law", d["in_force_state"] == "not_in_force", d["id"]))
-    sections, shared = [], False
+    # one of 2025 is in force (issue #255). A law a decree has set in force is not put last for a field that lags (issue #283).
+    read, named = next(((r, found) for r in readings if (found := match_names(r["name"], documents))), (readings[0], []))
+    numbers = read["numbers"]
+    decrees = decrees_in_force(request.db)
+    matched = [{**d, "in_force_decree": brief_decree(decrees, d["id"])} for d in named]
+    matched.sort(key=lambda d: (d["kind"] != "law", d["in_force_state"] == "not_in_force" and (d["in_force_decree"] or {}).get("state") != "set", d["id"]))
+    sections, chapters, shared, shared_chapter = [], [], False, False
     for document in matched:
-        rows = request.rows('SELECT id, document_id, number, title, status FROM "section" WHERE document_id = ? ORDER BY ordinal, id', (document["id"],))
+        rows = request.rows('SELECT id, document_id, chapter_id, number, title, status FROM "section" WHERE document_id = ? ORDER BY ordinal, id', (document["id"],))
         own = [r for r in rows if re.sub(r"\s+", "", r["number"] or "").lower() in numbers]
         shared = shared or len(own) > len({r["number"] for r in own})
         # A range is every section from one end to the other in the document's own order, so 11-9a is there too.
         ids = {r["id"] for r in own} | {r["id"] for first, last in read["range"] for r in _in_range(rows, first, last)}
-        sections += [{**r, "document_title": document["title"], "document_short_title": document["short_title"],
-                      "document_in_force_state": document["in_force_state"], "document_in_force_next": document["in_force_next"]}
-                     for r in rows if r["id"] in ids]
-    data = {"name": name, "number": numbers[0], "numbers": numbers, "range": read["range"],
-            "documents": [{k: d[k] for k in ("id", "kind", "title", "short_title", "in_force_state", "in_force_next")} for d in matched], "sections": sections}
-    return Answer(data, ("document", "section"), caveats=(*((SHARED_NUMBER,) if shared else ()), CITE_READS, CURRENT_LAW_ONLY))
+        about = {"document_title": document["title"], "document_short_title": document["short_title"],
+                 "document_in_force_state": document["in_force_state"], "document_in_force_next": document["in_force_next"],
+                 "document_in_force_decree": document["in_force_decree"]}
+        sections += [{**{k: v for k, v in r.items() if k != "chapter_id"}, **about} for r in rows if r["id"] in ids]
+        if read["chapter_numbers"]:
+            headings = request.rows('SELECT id, parent_chapter_id, number, title FROM "chapter" WHERE document_id = ? ORDER BY id', (document["id"],))
+            cited = _chapters_cited(headings, rows, read["chapter_numbers"], read["chapter_range"])
+            shared_chapter = shared_chapter or len(cited) > len({c["number"].lower() for c in cited})
+            chapters += [{"id": c["id"], "document_id": document["id"], **{k: v for k, v in c.items() if k != "id"}, **about} for c in cited]
+    data = {"name": read["name"], "number": numbers[0] if numbers else None, "numbers": numbers, "range": read["range"],
+            "chapter_numbers": read["chapter_numbers"], "chapter_range": read["chapter_range"], "unread": read["unread"],
+            "documents": [{k: d[k] for k in ("id", "kind", "title", "short_title", "in_force_state", "in_force_next", "in_force_decree")} for d in matched], "sections": sections, "chapters": chapters}
+    decree_table, said = _decrees_said(any(d["in_force_decree"] for d in matched))
+    return Answer(data, (*tables, *decree_table), caveats=(*said, *((SHARED_NUMBER,) if shared else ()), *((SHARED_CHAPTER,) if shared_chapter else ()), CITE_READS, CURRENT_LAW_ONLY))
 
 
 def search(request: Request) -> Answer:
@@ -312,7 +398,11 @@ def search(request: Request) -> Answer:
         f"snippet({table}_fts, {column}, '[', ']', ' … ', 24) AS snippet FROM {table}_fts "
         f'JOIN "{table}" AS t ON t.rowid = {table}_fts.rowid{join} WHERE {table}_fts MATCH ? ORDER BY bm25({table}_fts), t.id LIMIT ?',
         (match, request.limit))
-    return Answer(rows, (table,), caveats=(SEARCH_WORDS, SEARCH_LANGUAGE, *notes, CURRENT_LAW_ONLY))
+    decrees = decrees_in_force(request.db)
+    prefix, key = ("document_", "document_id") if table == "section" else ("", "id")
+    rows = [{**r, prefix + "in_force_decree": brief_decree(decrees, r[key])} for r in rows]
+    tables, said = _decrees_said(any(r[prefix + "in_force_decree"] for r in rows))
+    return Answer(rows, (table, *tables), caveats=(*said, SEARCH_WORDS, SEARCH_LANGUAGE, *notes, CURRENT_LAW_ONLY))
 
 
 EU_MENTION = ("A mention is a link to an EU act in the document, as Lovdata's pack has it. The act's number is taken from the link, as written; "
@@ -322,10 +412,10 @@ EU_RELATION = ("carries_out is the document's own statement, in its header's EEA
                "the document has nothing to do with the act. Some laws write their EEA reference in a footnote and not in the header; a footnote is "
                "not read as a statement, so those are names. Which article of the act a section carries out is not mapped.")
 EU_MEASURED = ("How often the rule is right: QA labelled mentions by hand without seeing the program's answer, and scored the version of the rule "
-               "in commit b9df1a6. Of 100 mentions of all kinds, 100 agreed. Of 60 links that stand before the clause words in an incorporation "
+               "in commit b9df1a6 (version 1). Of 100 mentions of all kinds, 100 agreed. Of 60 links that stand before the clause words in an incorporation "
                "clause, 59 agreed; the one that did not is a label QA had marked as unsure. Four forms that this version read as names were mended "
                "afterwards (entries written without a space, entry numbers with dots, acts listed in brackets after a description, and "
-               "\"samt tilhørende\"); that change has not been measured.")
+               "\"samt tilhørende\"); that is version 2, the one used here, and it has not been measured.")
 EU_STATEMENTS = {"link_class": "asserted", "review_status": None,
                  "meaning": "the link is the source's own; carries_out or names is read from where the link stands by the rule in basis"}
 
@@ -506,16 +596,82 @@ def law_decision(request: Request) -> Answer:
     return Answer({**found, "sessions_read": sessions}, ("storting_case_decision", "storting_case", "storting_vote"), statements=ASSERTED, caveats=(LAW_CASES_ARE, ORIGIN_IS))
 
 
+MARKING_ROW = ('SELECT m.section_id, m.act_id, m.change, m.paths, m.in_note, d.title AS act_title, d.short_title AS act_short_title '
+               'FROM "section_change_marking" AS m LEFT JOIN "document" AS d ON d.id = m.act_id')
+MARKING_ORDER = " ORDER BY m.section_id, m.act_id, m.change"
+
+
+def has_markings(db: sqlite3.Connection) -> bool:
+    return _has_table(db, "section_change_marking")
+
+
+def every_act_marked_from(db: sqlite3.Connection) -> str | None:
+    """The year from which every act that lists the laws it changes also marks the parts, as the build read it from the connector's manifest."""
+    return (manifest_of(db)["notes"].get("markings") or {}).get("every_act_marked_from")
+
+
+def history_with_markings(section_id: str, note_rows: list[dict[str, Any]], marking_rows: Iterable[Mapping[str, Any]]) -> list[dict[str, Any]]:
+    """A section's history: the acts its note names, and the acts that mark it as one they change and that the note leaves out (issue #206).
+
+    Every row says where it comes from (``source``: ``note`` or ``act_marking``), whether the act marks the section, and the kinds of change
+    and the paths it marks. An act the note leaves out has no words of a note, and its row has none. Newest first, as the note's rows are.
+    """
+    marks: dict[str, dict[str, Any]] = {}
+    for mark in marking_rows:
+        entry = marks.setdefault(mark["act_id"], {"changes": [], "paths": [], "in_note": bool(mark["in_note"]),
+                                                  "act_title": mark["act_title"], "act_short_title": mark["act_short_title"]})
+        if mark["change"] not in entry["changes"]:
+            entry["changes"].append(mark["change"])
+        paths = json.loads(mark["paths"]) if isinstance(mark["paths"], str) else mark["paths"]
+        entry["paths"] += [p for p in paths if p not in entry["paths"]]
+    rows = [dict(r, source="note", marked_by_act=r["act_id"] in marks, changes=(marks.get(r["act_id"]) or {}).get("changes", []),
+                 paths=(marks.get(r["act_id"]) or {}).get("paths", [])) for r in note_rows]
+    for act, mark in sorted(marks.items()):
+        if not mark["in_note"]:
+            rows.append({"id": f"{section_id}#marked:{act}", "act_id": act, "act_href": None, "act_date": act.split(":", 1)[1][:10], "role": None, "note": None,
+                         "act_title": mark["act_title"], "act_short_title": mark["act_short_title"], "source": "act_marking", "marked_by_act": True,
+                         "changes": mark["changes"], "paths": mark["paths"]})
+    rows.sort(key=lambda r: r["id"])
+    rows.sort(key=lambda r: r["act_date"] or "", reverse=True)
+    return rows
+
+
+def marking_caveat(year: str | None) -> tuple[str, str]:
+    """What a section's history is when the build has the acts' markings, in English and Norwegian. The year is read from the build, never written here."""
+    added = ("A section's history is the acts the note under it names, and the acts that mark the section, in their own text in Norsk Lovtidend, "
+             "as one they change while the note does not name them; those have source act_marking and no words of a note. ")
+    added_nb = ("Historikken til en paragraf er lovene noten under den nevner, og lovene som i sin egen tekst i Norsk Lovtidend merker paragrafen "
+                "som en de endrer uten at noten nevner dem; de har kilde act_marking og ingen ord fra en note. ")
+    limits = ("Not checked this way: a section whose number an act has moved since, a section that is not in today's law, and a change marked on "
+              "a chapter or a whole law. A section with no note and no marking is not thereby unchanged.")
+    limits_nb = ("Ikke kontrollert slik: en paragraf som en lov har flyttet nummeret til siden, en paragraf som ikke står i loven i dag, og en "
+                 "endring som er merket på et kapittel eller en hel lov. En paragraf uten note og uten merking er ikke dermed uendret.")
+    if year is None:
+        return (added + "Not every act marks its changes, so the history is not checked from any year. " + limits,
+                added_nb + "Ikke alle lover merker endringene sine, så historikken er ikke kontrollert fra noe bestemt år. " + limits_nb)
+    return (added + f"Every act announced from {year} on that lists the laws it changes also marks the parts it changes, so from {year} the "
+            f"history is checked against the acts themselves; it is not thereby complete. Before {year} only some acts mark their changes. " + limits,
+            added_nb + f"Alle lover kunngjort fra {year} som oppgir hvilke lover de endrer, merker også hvilke deler de endrer, så fra {year} er "
+            f"historikken kontrollert mot lovene selv; den er ikke dermed fullstendig. Før {year} merker bare noen lover endringene sine. " + limits_nb)
+
+
 def section_changes(request: Request) -> Answer:
-    """The acts named in the notes under one section, newest first (value case 4)."""
+    """The acts named in the notes under one section, and the acts that mark it and the note leaves out, newest first (value case 4)."""
     request.one("section", request.path_args["id"])
     rows = request.rows(
         'SELECT c.id, c.act_id, c.act_href, c.act_date, c.role, c.note, d.title AS act_title, d.short_title AS act_short_title '
         'FROM "section_change" AS c LEFT JOIN "document" AS d ON d.id = c.act_id WHERE c.section_id = ? '
         "ORDER BY COALESCE(c.act_date, '') DESC, c.id", (request.path_args["id"],))
+    marked = has_markings(request.db)
+    history, norwegian, page = NOTE_NOT_COMPLETE, None, None
+    if marked:
+        rows = history_with_markings(request.path_args["id"], rows, request.rows(MARKING_ROW + " WHERE m.section_id = ?" + MARKING_ORDER, (request.path_args["id"],)))
+        year = every_act_marked_from(request.db)
+        history, nb = marking_caveat(year)
+        norwegian, page = {history: nb}, {"every_act_marked_from": year}
     has = _with_origin(request, rows)
-    return Answer(rows, ("section_change",) + (_origin_tables(request) if has else ()), statements=ASSERTED,
-                  caveats=(CHANGES_ARE, NOTE_NOT_COMPLETE) + ((ORIGIN_IS,) if has else ()) + (CURRENT_LAW_ONLY,))
+    return Answer(rows, ("section_change",) + (("section_change_marking",) if marked else ()) + (_origin_tables(request) if has else ()), statements=ASSERTED,
+                  caveats=(CHANGES_ARE, history) + ((ORIGIN_IS,) if has else ()) + (CURRENT_LAW_ONLY,), norwegian=norwegian, page=page)
 
 
 def changes(request: Request) -> Answer:
@@ -784,13 +940,17 @@ COUNTED_FROM_SSB = {"link_class": "asserted", "review_status": None, "meaning": 
 SERVICE_TYPES_ARE = ("A service type is a kind of service a kommune or fylkeskommune provides, written down by this project from the text of the law: "
                      "who receives it, and the sections it is read from, each with a role (the right, the duty, who is responsible). The list was "
                      "drafted by an AI session. No person who knows the field has gone through it, and no lawyer has judged an entry: it is a draft "
-                     "for a person to go through, not an overview of what kommuner must provide. It is not complete: seventeen laws were gone "
-                     "through, and not every service of those laws has an entry. A basis whose section is not in the data is not thereby repealed.")
+                     "for a person to go through, not an overview of what kommuner must provide. It is not complete: only some laws were gone "
+                     "through, and not every service of those laws has an entry. Some entries rest on a central regulation. The registered services "
+                     "beside an entry are those a kommune has put in Felles datakatalog; that they belong to the entry is this project's reading, "
+                     "not reviewed and not stated by the kommune. A basis whose section is not in the data is not thereby repealed.")
 CATALOGUE_IS = ("A catalogue service is what a public body itself has registered in Felles datakatalog (data.norge.no): the name of the service and "
                 "the body responsible. Nearly none of them state a legal basis, and none is made up here. The few that do are reporting forms; "
                 "their bases are shown with the forms from Oppgaveregisteret. The catalogue is not a full list of public services: a body that "
-                "has registered nothing is not in it, and most entries are digital services registered through Altinn.")
-SERVICE_TYPE_TABLES = ("service_type", "service_type_basis", "section", "chapter", "document")
+                "has registered nothing is not in it, and most entries are digital services registered through Altinn. For the services kommuner "
+                "have registered, this project has written down which of its draft service types each belongs to, or why it has none: that is the "
+                "project's reading, not reviewed and not in the catalogue. Few kommuner have registered any.")
+SERVICE_TYPE_TABLES = ("service_type", "service_type_basis", "service_type_catalogue_service", "catalogue_service", "section", "chapter", "document")
 BASIS_ROW = ('SELECT b.service_type_id, b.ordinal, b.role, b.ref, b.section_id, b.document_id, b.in_build, s.number AS section_number, s.title AS section_title, s.chapter_id, '
              'd.title AS document_title, d.short_title AS document_short_title FROM "service_type_basis" AS b '
              'LEFT JOIN "section" AS s ON s.id = b.section_id LEFT JOIN "document" AS d ON d.id = b.document_id')
@@ -843,7 +1003,11 @@ def service_types_of(db: sqlite3.Connection, where: str = "", args: tuple[Any, .
         chapters.update((r["id"], r) for r in map(dict, db.execute(f'SELECT id, document_id, number, title FROM "chapter" WHERE id IN ({marks})', part)))
         for r in map(dict, db.execute(f'SELECT id, chapter_id, number, title FROM "section" WHERE chapter_id IN ({marks}) ORDER BY document_id, ordinal', part)):
             sections.setdefault(r.pop("chapter_id"), []).append(r)
-    return [dict(r, kostra_functions=json.loads(r["kostra_functions"]), legal_basis=bases.get(r["id"], []),
+    registered: dict[str, list[dict[str, Any]]] = {}
+    for row in map(dict, db.execute('SELECT t.service_type_id, c.id, c.title, c.authority_name, c.catalogue_page FROM "service_type_catalogue_service" AS t '
+                                    'JOIN "catalogue_service" AS c ON c.id = t.catalogue_service_id ORDER BY t.service_type_id, c.authority_name, c.title, c.id')):
+        registered.setdefault(row.pop("service_type_id"), []).append(row)
+    return [dict(r, kostra_functions=json.loads(r["kostra_functions"]), legal_basis=bases.get(r["id"], []), registered_services=registered.get(r["id"], []),
                  chapters=_chapters_of(bases.get(r["id"], []), sections, chapters))
             for r in map(dict, db.execute(f'SELECT * FROM "service_type" {where} ORDER BY id', args))]
 
@@ -1034,7 +1198,7 @@ def explore_graph(db: sqlite3.Connection) -> dict[str, Any]:
         edge(key, row["document_id"], "DEL_AV")
     # Regulations whose header names one of these sections as the basis they are issued under.
     marks = ",".join("?" * len(basis))
-    for r in db.execute('SELECT DISTINCT from_document_id, to_id FROM "reference" WHERE type = \'HJEMLER\' AND evidence = \'metadata basedOn\' '
+    for r in db.execute('SELECT DISTINCT from_document_id, to_id FROM "reference" WHERE type = \'HJEMLER\' '
                         f"AND to_kind = 'section' AND to_id IN ({marks}) ORDER BY from_document_id, to_id", basis):
         if document(r[0]):
             edge(r[0], r[1], "HJEMLER")
@@ -1055,7 +1219,7 @@ def explore_graph(db: sqlite3.Connection) -> dict[str, Any]:
             continue
         news.append({"doc": r["document_id"], "act": r["act_id"], "in_force": r["in_force"], "sections": r["sections_naming_the_act"]})
         if doc["t"] == "forskrift":
-            for t in db.execute('SELECT DISTINCT to_document_id FROM "reference" WHERE type = \'HJEMLER\' AND evidence = \'metadata basedOn\' '
+            for t in db.execute('SELECT DISTINCT to_document_id FROM "reference" WHERE type = \'HJEMLER\' '
                                 'AND from_document_id = ? AND to_document_id IS NOT NULL ORDER BY to_document_id', (r["document_id"],)):
                 if document(t[0]):
                     edge(r["document_id"], t[0], "HJEMLER")
@@ -1074,17 +1238,33 @@ def explore(request: Request) -> Answer:
     return Answer(explore_graph(request.db), EXPLORE_TABLES, statements=EXPLORE_STATEMENTS, caveats=(EXPLORE_IS, SERVICE_TYPES_ARE, CURRENT_LAW_ONLY))
 
 
+CATALOGUE_TABLES = ("catalogue_service", "service_type_catalogue_service", "service_type")
+CATALOGUE_STATEMENTS = {"link_class": "asserted", "review_status": None,
+                        "meaning": "the service, the body and its organisation form are stated by the catalogue; project_reading, left_out_reason and "
+                                   "service_types are this project's draft, with a class and a review status of their own on each service type"}
+
+
+def catalogue_services_of(db: sqlite3.Connection, where: str = "", args: tuple[Any, ...] = (), tail: str = "") -> list[dict[str, Any]]:
+    """The catalogue's services in the order of their ids, each with the draft service types the project ties it to (issue #191)."""
+    ties: dict[str, list[dict[str, Any]]] = {}
+    for row in map(dict, db.execute('SELECT c.catalogue_service_id, t.id, t.label, c.link_class, c.review_status FROM "service_type_catalogue_service" AS c '
+                                    'JOIN "service_type" AS t ON t.id = c.service_type_id ORDER BY c.catalogue_service_id, t.id')):
+        ties.setdefault(row.pop("catalogue_service_id"), []).append(row)
+    return [dict(r, service_types=ties.get(r["id"], [])) for r in map(dict, db.execute(f'SELECT * FROM "catalogue_service" {where} ORDER BY id {tail}', args))]
+
+
 def catalogue_services(request: Request) -> Answer:
     """The services public bodies have registered in Felles datakatalog, in the order of their ids."""
     _has_services(request.db)
-    sql, args = 'SELECT * FROM "catalogue_service" WHERE 1 = 1', []
+    where, args = "", []
     if authority := request.get("authority"):
-        sql, args = sql + " AND authority_name = ?", [authority]
+        where, args = "WHERE authority_name = ?", [authority]
     start = _offset(request)
-    rows = request.rows(sql + " ORDER BY id LIMIT ? OFFSET ?", [*args, request.limit + 1, start])
+    rows = catalogue_services_of(request.db, where, (*args, request.limit + 1, start), "LIMIT ? OFFSET ?")
     more = len(rows) > request.limit
-    total = request.rows('SELECT COUNT(*) AS services, SUM(legal_bases_stated > 0) AS stating_a_legal_basis, COUNT(DISTINCT authority_name) AS bodies FROM "catalogue_service"')[0]
-    return Answer(rows[: request.limit], ("catalogue_service",), statements=ASSERTED, caveats=(CATALOGUE_IS,),
+    total = request.rows('SELECT COUNT(*) AS services, SUM(legal_bases_stated > 0) AS stating_a_legal_basis, COUNT(DISTINCT authority_name) AS bodies, '
+                         "SUM(project_reading IS NOT NULL) AS registered_by_kommuner, SUM(COALESCE(project_reading, '') = 'service_type') AS of_them_with_a_service_type FROM \"catalogue_service\"")[0]
+    return Answer(rows[: request.limit], CATALOGUE_TABLES, statements=CATALOGUE_STATEMENTS, caveats=(CATALOGUE_IS,),
                   page={"limit": request.limit, "next_after": str(start + request.limit) if more else None, **total})
 
 
@@ -1185,6 +1365,13 @@ def document_forms(request: Request) -> Answer:
     return Answer(rows, ("form_link", "form"), statements=FORMS_STATEMENTS, caveats=(FORMS_ARE, FORMS_LICENCE), page=page)
 
 
+def form_links(request: Request) -> Answer:
+    """Every legal basis a form states, in or out of the packs (issue #302): what a reader filters the forms on."""
+    _has_forms(request)
+    rows, page = request.page(f"{FORM_LINK_ROW} WHERE 1 = 1", [], alias="l")
+    return Answer(rows, ("form_link", "form"), statements=FORMS_STATEMENTS, caveats=(FORMS_ARE, FORMS_NOT_IN_PACK, FORMS_LICENCE), page=page)
+
+
 def forms_not_in_packs(request: Request) -> Answer:
     """Stated legal bases whose document is not in Lovdata's packs (value case 2, the second list)."""
     _has_forms(request)
@@ -1208,17 +1395,48 @@ COUNTED = {"link_class": "asserted", "review_status": None,
 SCREENING_BY = ("regulations_under", "referring_documents", "references_from_others", "acts_in_notes", "forms", "duty_candidates")
 
 
-DUTIES_ARE = ("A candidate is a section of a law where a program found a kommune or fylkeskommune as the subject right beside a verb of duty "
-              "(\"Kommunen skal …\"). The program reads the words and nothing else. It does not know what a possible duty is about, or whether the "
+DUTIES_ARE = ("A candidate is a section of a law or a central regulation where a program found words that may put a duty on a kommune or fylkeskommune (\"Kommunen skal …\"), "
+              "on a body or service of one (\"Kommunestyret skal …\", \"Barnevernstjenesten skal …\"), or in a passive that names it. "
+              "The program reads the words and nothing else. It does not know what a possible duty is about, or whether the "
               "sentence is an exception or a condition. No row is reviewed, and no lawyer has judged a section: this is a draft for a person "
               "to go through, not an overview of the duties of the kommuner.")
-DUTIES_MEASURED = ("Measured once, on 19 December 2026, on a drawn sample read by two AI sessions: of 80 marked sections, 70 and 71 put a duty on a kommune (between "
-                   "about 8 and 9 in 10; the range of the estimate is 78 to 94 per cent). Of 60 drawn sections that name a kommune and are not "
-                   "marked, 5 and 6 put a duty on one all the same, so the list lacks sections: a law may say \"the owner of the school\" or "
-                   "\"the child welfare service\", and the program does not know that this is a kommune. A section that only gives a person "
-                   "a right is not found. Regulations are not read.")
-SUGGESTED = {"link_class": "suggested", "review_status": "unreviewed", "method": "subject_beside_duty_verb, version 1",
+DUTIES_MEASURED = ("Measured on 21 December 2026, for version 2 of the program, by two AI sessions that read apart, one of them the session that wrote it: about 9 in 10 marked "
+                   "sections put a duty on a kommune (the range of the estimate is 83 to 95 per cent). That rests on 80 sections drawn from the 416 the first version "
+                   "also marks, and on all the 98 that only the second version marks, where 96 and 97 do. The writer had seen most of those 98 before, so that part is "
+                   "not a test on unseen sections. Of 60 drawn sections that name a kommune or a body of one and are not marked, 5 and 7 put a duty on one all the "
+                   "same, so the list lacks sections: a law may say \"a plan shall be made\" and not by whom, and the program does not know every body of a kommune, "
+                   "such as the election board. A section that only gives a person a right is not found. These figures are for laws and say nothing about regulations.")
+DUTIES_MEASURED_IN_REGULATIONS = (
+    "Measured on 22 December 2026, on central regulations alone, by two AI sessions that read apart, one of them the session that set the program up for regulations: of 80 drawn "
+    "marked sections, 72 and 73 put a duty on a kommune (the range of the estimate is 81 to 96 per cent). Of 80 drawn sections that name a kommune and are not marked, 21 and 24 "
+    "do so all the same. Multiplied up, the program finds fewer than half of the sections with such a duty, about 44 to 47 per cent (range 37 to 57). So this list lacks about as "
+    "many sections as it has. Delegations, instructions and regulations that only change other rules are not read, and neither are local regulations.")
+DUTIES_COMPARED = (
+    "Outside counts, set beside this list and not equal to it: students working for the ministry (KDD) found at least 420 tasks in laws and 564 in regulations (Menon 46/2022 p. 18), "
+    "leaving out duties under kommuneloven and duties every employer or public body has. NOU 2023: 9 found at least 450 in laws and 550 in regulations (cited in NOU 2026: 1 p. 27), "
+    "where what it leaves out is not stated. They count tasks and this list counts sections: one section can hold several tasks, and one task can rest on several sections. "
+    "A number close to theirs does not show that the list is complete, and none of them is a target.")
+# How many of the drawn sentences each of the two readers gave the same kind as the rules, and how many were drawn. Held to counts.json by a test.
+DUTY_KINDS_TESTED = {"task": (8, 8, 15), "right": (12, 12, 15), "norm": (5, 13, 15), "competence": (14, 14, 15), "process": (12, 11, 15), "documentation": (13, 13, 15),
+                     "organisation": (12, 11, 15), "plan": (15, 15, 15), "supervision": (11, 11, 15), "appeal": (5, 5, 5), "unknown": (8, 8, 15)}
+DUTY_KINDS_ARE = (
+    "Each marked sentence has a kind of duty and a level in the result chain, given by written rules over its words (kind_of_duty_by_words, version 1), not by a person and not by a model. "
+    "To say what kind a duty is, is a legal judgement, and no lawyer has reviewed one. Measured on 22 December 2026 by two AI sessions that read apart, one of them the session that wrote "
+    "the rules, on 155 sentences, laws and regulations together, from candidates that session had not read when it wrote the rules, but for a list of the most common words in all of them: about 7 in 10 of the sentences that were given a kind were given the right one. "
+    "A third AI session, the project's QA, later read the same sentences without seeing the answers and found 66 per cent. It differs by kind: a plan was right in 15 of 15 and a task to see to in 8 of 15, where the others were mostly rules of procedure. On norm the two readers differ (5 and 13 of 15): one of "
+    "them called the smallest size of a kommunestyre a rule of organisation. Of 15 sentences called unknown, 7 state a duty of a known kind. The level was right in 119 and 126 of the 155. Supervision and appeal are the kommune's own duties to supervise others and "
+    "to deal with an appeal; the state's supervision of kommuner is another list.")
+# The same outside counts as rows, by the kind of document, for a table beside the draft. ``source`` is shown on the portal.
+DUTY_OUTSIDE_COUNTS = {kind: [
+    {"id": first, "value": students, "qualifier": "at least", "unit": "tasks", "source": "Studenter for departementet (Menon 46/2022 s. 18)"},
+    {"id": second, "value": committee, "qualifier": "at least", "unit": "tasks", "source": "NOU 2023: 9 (gjengitt i NOU 2026: 1 s. 27)"},
+] for kind, first, students, second, committee in (("law", "C-01", 420, "C-03", 450), ("forskrift", "C-02", 564, "C-04", 550))}
+SUGGESTED = {"link_class": "suggested", "review_status": "unreviewed", "method": "subject_beside_duty_verb, version 2",
              "meaning": "found by this project's program from the words of the law; a candidate for a person to judge, never a statement of what the law requires"}
+SUGGESTED_IN_REGULATIONS = {**SUGGESTED, "method": "subject_beside_duty_verb_in_regulations, version 1",
+                            "meaning": "found by this project's program from the words of the regulation; a candidate for a person to judge, never a statement of what the regulation requires"}
+# What an answer about candidates says of itself, by the kind of document they stand in: the two were measured apart.
+DUTIES_BY_KIND = {"law": (SUGGESTED, DUTIES_MEASURED), "forskrift": (SUGGESTED_IN_REGULATIONS, DUTIES_MEASURED_IN_REGULATIONS)}
 DUTY_ROW = ('SELECT c.*, s.number AS section_number, s.title AS section_title, s.ordinal, d.title AS document_title, d.short_title AS document_short_title '
             'FROM "duty_candidate" AS c JOIN "section" AS s ON s.id = c.section_id JOIN "document" AS d ON d.id = c.document_id')
 
@@ -1228,19 +1446,37 @@ COMMENTS_ARE = ("A comment is a directorate's own reading of a section, in its o
                "with no comment here may still be commented on elsewhere: in a veileder, a letter or another directorate's rundskriv.")
 
 
+# A build whose rows are not all tied by the publisher itself (issue #152).
+GUIDANCE_IS = ("A row with no comment is a page of a public body's rundskriv or veileder, or one of its letters of interpretation, that names the section. link_basis says how that is known: "
+               "publisher_link is the publisher's own link to the section, cited_in_text is a citation in the page's text that a program found and no "
+               "person has reviewed. Only citations that name their law are read, so a document may deal with the section and not be here. A page last "
+               "changed before the law took effect, or before the section got its number, is not tied to it; notes under regulations are not read, so "
+               "for a regulation a changed number is not seen. In a drawn sample of Udir's documents two AI readers found 38 of 40 ties right. What kind of document it is does not say whether it is binding.")
+COMMENTS_AND_GUIDANCE = {"link_class": "mixed", "review_status": "unreviewed", "method": f"{citedin.METHOD}, version {citedin.METHOD_VERSION}",
+                         "meaning": "the documents and comments are the publishers' own; link_class on each row says whether the publisher (asserted) or this project's program "
+                                    "(suggested, unreviewed) tied it to the section"}
+
+
+def comments_say(db: Any) -> tuple[dict[str, Any], tuple[str, ...]]:
+    """The class of statement and the caveats for the table ``rundskriv_comment``, by whether a program tied any of its rows."""
+    has_guidance = db.execute("SELECT 1 FROM \"rundskriv_comment\" WHERE link_class = 'suggested' LIMIT 1").fetchone()
+    return (COMMENTS_AND_GUIDANCE, (COMMENTS_ARE, GUIDANCE_IS)) if has_guidance else (ASSERTED, (COMMENTS_ARE,))
+
+
 def section_comments(request: Request) -> Answer:
-    """The directorates' comments to one section, in their own words."""
+    """The directorates' comments to one section, in their own words, and the documents that name it."""
     if not request.rows("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'rundskriv_comment'"):
         raise ApiError(404, "this build has no comments from rundskriv")
     request.one("section", request.path_args["id"])
-    rows = request.rows('SELECT * FROM "rundskriv_comment" WHERE section_id = ? ORDER BY issuer, rundskriv', (request.path_args["id"],))
-    return Answer(rows, ("rundskriv_comment",), statements=ASSERTED, caveats=(COMMENTS_ARE,))
+    rows = request.rows('SELECT * FROM "rundskriv_comment" WHERE section_id = ? ORDER BY issuer, rundskriv, id', (request.path_args["id"],))
+    statements, caveats = comments_say(request.db)
+    return Answer(rows, ("rundskriv_comment",), statements=statements, caveats=caveats)
 
 
 # The sections of one document that have a comment, in the order of the document: where each comment is, not its words.
-DOCUMENT_COMMENT_ROW = ('SELECT c.id, c.issuer, c.rundskriv, c.section_id, s.number AS section_number, s.title AS section_title, c.heading, '
+DOCUMENT_COMMENT_ROW = ('SELECT c.id, c.input, c.issuer, c.rundskriv, c.rundskriv_title, c.document_url, c.link_basis, c.section_id, s.number AS section_number, s.title AS section_title, c.heading, '
                         'c.comment_characters, c.last_changed, c.page_url, c.section_url FROM "rundskriv_comment" AS c JOIN "section" AS s ON s.id = c.section_id '
-                        'WHERE c.document_id = ? ORDER BY s.ordinal, c.issuer, c.rundskriv')
+                        'WHERE c.document_id = ? ORDER BY s.ordinal, c.issuer, c.rundskriv, c.id')
 
 
 def document_comments(request: Request) -> Answer:
@@ -1249,7 +1485,8 @@ def document_comments(request: Request) -> Answer:
         raise ApiError(404, "this build has no comments from rundskriv")
     request.one("document", request.path_args["id"])
     rows = request.rows(DOCUMENT_COMMENT_ROW, (request.path_args["id"],))
-    return Answer(rows, ("rundskriv_comment",), statements=ASSERTED, caveats=(COMMENTS_ARE,),
+    statements, caveats = comments_say(request.db)
+    return Answer(rows, ("rundskriv_comment",), statements=statements, caveats=caveats,
                   page={"comments": len(rows), "sections": len({r["section_id"] for r in rows})})
 
 
@@ -1260,40 +1497,61 @@ def _has_duties(request: Request) -> None:
 
 def _duty(row: dict[str, Any]) -> dict[str, Any]:
     return dict(row, statements=json.loads(row["statements"]) if isinstance(row["statements"], str) else row["statements"],
-                also_states_a_right=bool(row["also_states_a_right"]), every_statement_followed_by_not=bool(row["every_statement_followed_by_not"]))
+                kinds=json.loads(row["kinds"]), chain_levels=json.loads(row["chain_levels"]),
+                also_states_a_right=bool(row["also_states_a_right"]), every_statement_followed_by_not=bool(row["every_statement_followed_by_not"]),
+                under_kommuneloven=bool(row["under_kommuneloven"]))
+
+
+def duty_kind_counts(db_rows: Callable[..., list[Any]], kind: str) -> dict[str, list[dict[str, Any]]]:
+    """Candidates per kind of duty and per level in the result chain. A section with sentences of two kinds is counted under both."""
+    out = {}
+    for field, name, known in (("kinds", "kind", KINDS), ("chain_levels", "chain_level", CHAIN_LEVELS)):
+        found = {r["value"]: r["n"] for r in db_rows(f'SELECT j.value, COUNT(*) AS n FROM "duty_candidate" AS c JOIN "document" AS d ON d.id = c.document_id, json_each(c.{field}) AS j '
+                                                     "WHERE d.kind = ? GROUP BY j.value", (kind,))}
+        out[field] = [{name: value, "candidates": found.get(value, 0)} for value in (*known, UNKNOWN)]
+    for row in out["kinds"]:
+        row["right_in_test"], row["read_in_test"] = sorted(DUTY_KINDS_TESTED[row["kind"]][:2]), DUTY_KINDS_TESTED[row["kind"]][2]
+    return out
 
 
 def duties(request: Request) -> Answer:
-    """The laws that have a candidate, most candidates first (value case 9, a draft)."""
+    """The laws, or the central regulations, that have a candidate, most candidates first (value case 9, a draft)."""
     _has_duties(request)
+    kind = request.get("kind") or "law"
+    if kind not in DUTIES_BY_KIND:
+        raise ApiError(400, "kind must be law or forskrift")
+    statements, measured = DUTIES_BY_KIND[kind]
     start = _offset(request)
-    rows = request.rows('SELECT c.document_id, d.title, d.short_title, d.sections, COUNT(*) AS candidates, '
+    rows = request.rows('SELECT c.document_id, d.title, d.short_title, d.sections, d.in_force_state, d.in_force_next, COUNT(*) AS candidates, '
                         "SUM(c.levels != 'fylkeskommune') AS naming_a_kommune, SUM(c.levels != 'kommune') AS naming_a_fylkeskommune "
-                        'FROM "duty_candidate" AS c JOIN "document" AS d ON d.id = c.document_id GROUP BY c.document_id '
-                        "ORDER BY candidates DESC, c.document_id LIMIT ? OFFSET ?", (request.limit + 1, start))
+                        'FROM "duty_candidate" AS c JOIN "document" AS d ON d.id = c.document_id WHERE d.kind = ? GROUP BY c.document_id '
+                        "ORDER BY candidates DESC, c.document_id LIMIT ? OFFSET ?", (kind, request.limit + 1, start))
     more = len(rows) > request.limit
-    total = request.rows('SELECT COUNT(*) AS candidates, COUNT(DISTINCT document_id) AS laws FROM "duty_candidate"')[0]
-    return Answer(rows[: request.limit], ("duty_candidate", "document"), statements=SUGGESTED, caveats=(DUTIES_ARE, DUTIES_MEASURED, CURRENT_LAW_ONLY),
-                  page={"limit": request.limit, "next_after": str(start + request.limit) if more else None, **total})
+    total = request.rows(f'SELECT COUNT(*) AS candidates, COUNT(DISTINCT c.document_id) AS {"laws" if kind == "law" else "regulations"}, '
+                         'COALESCE(SUM(NOT c.under_kommuneloven), 0) AS candidates_outside_kommuneloven '
+                         'FROM "duty_candidate" AS c JOIN "document" AS d ON d.id = c.document_id WHERE d.kind = ?', (kind,))[0]
+    return Answer(rows[: request.limit], ("duty_candidate", "document"), statements=statements, caveats=(DUTIES_ARE, measured, DUTY_KINDS_ARE, DUTIES_COMPARED, CURRENT_LAW_ONLY),
+                  page={"limit": request.limit, "next_after": str(start + request.limit) if more else None, **total, **duty_kind_counts(request.rows, kind), "outside_counts": DUTY_OUTSIDE_COUNTS[kind]})
 
 
 def document_duties(request: Request) -> Answer:
-    """The candidates of one law, in the order of the law."""
+    """The candidates of one law or regulation, in the order of its text."""
     _has_duties(request)
-    request.one("document", request.path_args["id"])
+    statements, measured = DUTIES_BY_KIND[request.one("document", request.path_args["id"])["kind"]]
     start = _offset(request)
     rows = request.rows(DUTY_ROW + " WHERE c.document_id = ? ORDER BY s.ordinal LIMIT ? OFFSET ?", (request.path_args["id"], request.limit + 1, start))
     more = len(rows) > request.limit
-    return Answer([_duty(r) for r in rows[: request.limit]], ("duty_candidate", "section"), statements=SUGGESTED, caveats=(DUTIES_ARE, DUTIES_MEASURED),
+    return Answer([_duty(r) for r in rows[: request.limit]], ("duty_candidate", "section"), statements=statements, caveats=(DUTIES_ARE, measured, DUTY_KINDS_ARE),
                   page={"limit": request.limit, "next_after": str(start + request.limit) if more else None})
 
 
 def section_duties(request: Request) -> Answer:
     """Whether a section is a candidate: one row or none."""
     _has_duties(request)
-    request.one("section", request.path_args["id"])
+    section = request.one("section", request.path_args["id"])
+    statements, measured = DUTIES_BY_KIND[request.one("document", section["document_id"])["kind"]]
     rows = request.rows(DUTY_ROW + " WHERE c.section_id = ?", (request.path_args["id"],))
-    return Answer([_duty(r) for r in rows], ("duty_candidate", "section"), statements=SUGGESTED, caveats=(DUTIES_ARE, DUTIES_MEASURED))
+    return Answer([_duty(r) for r in rows], ("duty_candidate", "section"), statements=statements, caveats=(DUTIES_ARE, measured, DUTY_KINDS_ARE))
 
 
 def _screening(request: Request) -> tuple[str, bool, bool]:
@@ -1306,6 +1564,169 @@ def _screening(request: Request) -> tuple[str, bool, bool]:
     if by not in known:
         raise ApiError(400, "by must be one of " + ", ".join(known))
     return by, with_forms, with_duties
+
+
+SUPERVISION_IS = ("A row is a section of a law where a program found words that may give a state body supervision, or a sanction (an order to put something right, a "
+                  "fine or an administrative penalty), that a kommune can meet. The program reads the words and nothing else. When they name a kommune, or say that "
+                  "chapter 30 of kommuneloven holds, the row is marked kommuneplikt: a duty only kommuner have. When they only say that the law shall be followed, it is "
+                  "marked aktorplikt: a duty a kommune may have like others, if the law holds for it. Many of those laws concern no kommune. Appeals, regulations and "
+                  "criminal punishment are not read. No row is reviewed, and no lawyer has judged a section.")
+SUPERVISION_MEASURED = ("Measured on 22 December 2026, for version 1 of the program, by two AI sessions that read apart, one of them the session that wrote it. Rows that name a "
+                        "kommune: all 26 sections were read, and both found the power and the kind of duty right in all 26. The writer had seen most of them before; for the writer this "
+                        "is not a test on unseen sections. Rows with general words: of 25 drawn sections with supervision, 9 and 11 give a power a kommune can meet, and of 25 "
+                        "with a sanction only, 13 and 15; the rest mostly concern others. One law, matsvinnloven, is on the list and says that its supervision and coercive "
+                        "fine do not hold for kommuner. Folkehelseloven § 32 is marked aktorplikt, and both readers call it a kommuneplikt. The list lacks more than it has: of "
+                        "70 drawn sections that have a word of supervision, fine or order and are not marked, both found 7 that give a power a kommune can meet as an actor. "
+                        "Scaled up, some 300 such sections are not on the list (the range is about 130 to 720), and the rows with general words hold about 90. The two readers "
+                        "found none among the 70 over duties only kommuner have; that does not show that there are none. Of the 23 laws DFØ lists in report 2024:14, the "
+                        "program finds the section DFØ names in 21, another section in one, and nothing in helseberedskapsloven.")
+SUPERVISION_SUGGESTED = {"link_class": "suggested", "review_status": "unreviewed", "method": "state_body_beside_supervision_or_sanction, version 1",
+                         "meaning": "found by this project's program from the words of the law; a candidate for a person to judge, never a statement of what the law allows"}
+SUPERVISION_ROW = ('SELECT p.*, s.number AS section_number, s.title AS section_title, s.ordinal, d.title AS document_title, d.short_title AS document_short_title, '
+                   'd.in_force_state, d.in_force_next FROM "supervision_power" AS p JOIN "section" AS s ON s.id = p.section_id JOIN "document" AS d ON d.id = p.document_id')
+SUPERVISION_ORDER = " ORDER BY p.over, p.document_id, s.ordinal, p.id"  # those over a kommune first
+
+
+def _has_supervision(request: Request) -> None:
+    if not _has_table(request.db, "supervision_power"):
+        raise ApiError(404, "this build has no supervision powers")
+
+
+def _supervision(row: dict[str, Any]) -> dict[str, Any]:
+    return dict(row, statements=json.loads(row["statements"]), chapter_30_applies=bool(row["chapter_30_applies"]),
+                duty_sections_referred_to=json.loads(row["duty_sections_referred_to"]) if row["duty_sections_referred_to"] else None)
+
+
+def supervision_powers(request: Request) -> Answer:
+    """Every section that may give a state body supervision or a sanction a kommune can meet, those over a kommune first."""
+    _has_supervision(request)
+    start, where, values = _offset(request), [], []
+    for name, known in (("over", ("kommune", "law")), ("power", ("supervision", "sanction"))):
+        if value := request.get(name):
+            if value not in known:
+                raise ApiError(400, f"{name} must be {' or '.join(known)}")
+            where.append(f"p.{name} = ?")
+            values.append(value)
+    only = " WHERE " + " AND ".join(where) if where else ""
+    rows = request.rows(SUPERVISION_ROW + only + SUPERVISION_ORDER + " LIMIT ? OFFSET ?", (*values, request.limit + 1, start))
+    total = request.rows('SELECT COUNT(*) AS rows, COUNT(DISTINCT p.document_id) AS laws FROM "supervision_power" AS p' + only, tuple(values))[0]
+    return Answer([_supervision(r) for r in rows[: request.limit]], ("supervision_power", "section"), statements=SUPERVISION_SUGGESTED,
+                  caveats=(SUPERVISION_IS, SUPERVISION_MEASURED, CURRENT_LAW_ONLY),
+                  page={"limit": request.limit, "next_after": str(start + request.limit) if len(rows) > request.limit else None, **total})
+
+
+def section_supervision_powers(request: Request) -> Answer:
+    """The rows of one section: none, or one per power and per whom it falls on."""
+    _has_supervision(request)
+    request.one("section", request.path_args["id"])
+    rows = request.rows(SUPERVISION_ROW + " WHERE p.section_id = ?" + SUPERVISION_ORDER, (request.path_args["id"],))
+    return Answer([_supervision(r) for r in rows], ("supervision_power", "section"), statements=SUPERVISION_SUGGESTED,
+                  caveats=(SUPERVISION_IS, SUPERVISION_MEASURED, CURRENT_LAW_ONLY))
+
+
+REPORTING_IS = ("A row is a section of a law or a central regulation where a program found words that may make a kommune or fylkeskommune report (give a report, or give a state "
+                "body data or a notice), document what is done, or keep a register. The program reads only the sentences this project's duty reader has marked, and only the words. "
+                "recipients says who the words name as the one who gets it, not who uses it. Whether a state body already has the data is not known here. Accounts, budgets, "
+                "plans and sending on an application or a complaint are not read. No row is reviewed, and no lawyer has judged a section.")
+REPORTING_MEASURED = ("Measured on 22 December 2026, for version 1 of the program, by two AI sessions that read apart, one of them the session that wrote it. The test is on half of all "
+                      "sections; the writer says that the rules were written from the other half only, and nothing but its word shows that. All 52 marked sections in the test half were "
+                      "read: 51 and 52 ask a kommune for one of the three. The list lacks much: of 40 drawn sections that the duty reader marks and this list does not have, and that "
+                      "have a word of reporting, documents, notices or registers, 13 and 17 ask for one of the three. Scaled up, about 56 or 73 sections in that half are not on the "
+                      "list (the range is about 35 to 196), against the 52 that are: about as many as it has, or more. Of 40 drawn sections with such a word that the duty reader does "
+                      "not mark, neither found any; that does not show that there are none.")
+REPORTING_SUGGESTED = {"link_class": "suggested", "review_status": "unreviewed", "method": "reporting_words_in_a_kommune_duty, version 1",
+                       "meaning": "found by this project's program from the words of the law; a candidate for a person to judge, never a statement of what the law requires"}
+REPORTING_ROW = ('SELECT p.*, s.number AS section_number, s.title AS section_title, s.ordinal, d.title AS document_title, d.short_title AS document_short_title, d.kind AS document_kind '
+                 'FROM "reporting_duty" AS p JOIN "section" AS s ON s.id = p.section_id JOIN "document" AS d ON d.id = p.document_id')
+REPORTING_ORDER = " ORDER BY d.kind DESC, p.document_id, s.ordinal, p.id"  # those of laws first
+
+
+def _has_reporting(request: Request) -> None:
+    if not _has_table(request.db, "reporting_duty"):
+        raise ApiError(404, "this build has no reporting duties")
+
+
+def _reporting(row: dict[str, Any]) -> dict[str, Any]:
+    return dict(row, **{name: json.loads(row[name]) for name in ("asks_for", "recipients", "statements")})
+
+
+def reporting_duties(request: Request) -> Answer:
+    """Every section that may make a kommune report, document or keep a register, those of laws first."""
+    _has_reporting(request)
+    start, where, values = _offset(request), [], []
+    for name, column, known in (("asks_for", "p.asks_for", ("report", "document", "register")), ("recipient", "p.recipients", ("state", "own_council")),
+                                ("kind", "d.kind", ("law", "forskrift"))):
+        if value := request.get(name):
+            if value not in known:
+                raise ApiError(400, f"{name} must be {' or '.join(known)}")
+            where.append(f"{column} = ?" if name == "kind" else f"EXISTS (SELECT 1 FROM json_each({column}) WHERE value = ?)")
+            values.append(value)
+    only = " WHERE " + " AND ".join(where) if where else ""
+    rows = request.rows(REPORTING_ROW + only + REPORTING_ORDER + " LIMIT ? OFFSET ?", (*values, request.limit + 1, start))
+    total = request.rows('SELECT COUNT(*) AS rows, COUNT(DISTINCT p.document_id) AS documents FROM "reporting_duty" AS p JOIN "document" AS d ON d.id = p.document_id' + only,
+                         tuple(values))[0]
+    return Answer([_reporting(r) for r in rows[: request.limit]], ("reporting_duty", "section"), statements=REPORTING_SUGGESTED,
+                  caveats=(REPORTING_IS, REPORTING_MEASURED, CURRENT_LAW_ONLY),
+                  page={"limit": request.limit, "next_after": str(start + request.limit) if len(rows) > request.limit else None, **total})
+
+
+def section_reporting_duties(request: Request) -> Answer:
+    """The row of one section, or none."""
+    _has_reporting(request)
+    request.one("section", request.path_args["id"])
+    rows = request.rows(REPORTING_ROW + " WHERE p.section_id = ?" + REPORTING_ORDER, (request.path_args["id"],))
+    return Answer([_reporting(r) for r in rows], ("reporting_duty", "section"), statements=REPORTING_SUGGESTED,
+                  caveats=(REPORTING_IS, REPORTING_MEASURED, CURRENT_LAW_ONLY))
+
+
+KOR_IS = ("A row is a reporting duty the state has put on kommuner or fylkeskommuner, as Kommunalt rapporteringsregister (KOR) states it. Brønnøysundregistrene keeps the register, "
+          "and the state bodies report to it. A row is a form or a data delivery, not a section of law. Its legal basis is what the register states, looked up in Lovdata's packs; "
+          "nothing is inferred from a name or a purpose. Many rows state only a general duty to give data to Statistisk sentralbyrå, or a law with no section. Whether the register "
+          "has every duty is not known here. on_the_duty_list and on_the_reporting_list say whether this project's unreviewed drafts have the section too.")
+KOR_FIGURES = ("The minutes are the register's estimate of the time one submission takes. submissions_per_year is as each body wrote it: some give the sum for the country, some what "
+               "one kommune sends. The two must not be multiplied, or summed over rows, into the time kommuner use on reporting.")
+KOR_STATEMENTS = {"link_class": "asserted", "review_status": None,
+                  "meaning": "stated by the register itself; target_status says whether the document named is in Lovdata's packs"}
+_KOR_JSON = ("areas", "how_it_comes", "organisation_forms", "other_basis")
+
+
+def kor_duties_of(db: sqlite3.Connection) -> list[dict[str, Any]]:
+    """Every duty in KOR with the legal bases it states, by name."""
+    bases: dict[str, list[dict[str, Any]]] = {}
+    for row in db.execute('SELECT l.*, s.title AS to_section_title, d.title AS to_document_title, d.short_title AS to_document_short_title, d.kind AS to_document_kind FROM "kor_link" AS l '
+                          'LEFT JOIN "section" AS s ON s.id = l.to_id LEFT JOIN "document" AS d ON d.id = l.to_document_id ORDER BY l.duty_id, l.id'):
+        link = dict(row)
+        for name in ("title_names_another_document", "on_the_duty_list", "on_the_reporting_list"):
+            link[name] = None if link[name] is None else bool(link[name])
+        bases.setdefault(link.pop("duty_id"), []).append(link)
+    return [dict(row, **{name: json.loads(row[name]) for name in _KOR_JSON}, legal_basis=bases.get(row["id"], [])) for row in map(dict, db.execute('SELECT * FROM "kor_duty" ORDER BY title, id'))]
+
+
+def _kor(request: Request, on: Callable[[dict[str, Any]], bool] | None = None) -> Answer:
+    if not _has_table(request.db, "kor_duty"):
+        raise ApiError(404, "this build has no duties from Kommunalt rapporteringsregister")
+    start, rows = _offset(request), kor_duties_of(request.db)
+    if on:
+        rows = [r for r in rows if any(on(basis) for basis in r["legal_basis"])]
+    return Answer(rows[start: start + request.limit], ("kor_duty", "kor_link"), statements=KOR_STATEMENTS, caveats=(KOR_IS, KOR_FIGURES, FORMS_NOT_IN_PACK),
+                  page={"limit": request.limit, "next_after": str(start + request.limit) if len(rows) > start + request.limit else None, "rows": len(rows)})
+
+
+def kor_duties(request: Request) -> Answer:
+    """The register whole, by name."""
+    return _kor(request)
+
+
+def section_kor_duties(request: Request) -> Answer:
+    """The duties in KOR that state this section as a legal basis."""
+    section = request.one("section", request.path_args["id"])["id"]
+    return _kor(request, lambda basis: basis["to_id"] == section)
+
+
+def document_kor_duties(request: Request) -> Answer:
+    """The duties in KOR that state this document, or a section of it, as a legal basis."""
+    document = request.one("document", request.path_args["id"])["id"]
+    return _kor(request, lambda basis: basis["to_document_id"] == document)
 
 
 def _offset(request: Request) -> int:
@@ -1386,6 +1807,9 @@ RELATION = Param("relation", "carries_out or names")
 # The same sentences in Norwegian, for a page in Norwegian. The English ones stay the API's own words; an answer carries
 # both, in the same order. A sentence made for one answer brings its Norwegian with it in ``Answer.norwegian``.
 NORWEGIAN: dict[str, str] = {
+    DECREES_ARE: ("Forskriftene om ikraftsetting er lest fra Norsk Lovtidend. De er funnet på tittelen og satt ved siden av Lovdatas felt i pakken med "
+                  "gjeldende lover, som kan ligge etter; feltet er ikke endret. Hvilke paragrafer en forskrift setter i kraft, står i teksten i den og er "
+                  "ikke lest. En lov uten en slik forskrift her er ikke dermed uten ikraftsetting."),
     KOSTRA_FUNCTIONS_ARE: ("Tallene er SSBs sum for hele landet av hva kommunene brukte på hver KOSTRA-funksjon i ett år (tabell 12367, kommunen med "
                            "sine egne foretak): netto og brutto driftsutgifter i 1000 kroner, slik SSB oppgir dem. De er regnskap, ikke budsjett, og "
                            "ikke hva en tjeneste koster: en funksjon kan romme flere tjenester, og en tjeneste kan være fordelt på flere funksjoner. "
@@ -1397,6 +1821,11 @@ NORWEGIAN: dict[str, str] = {
     COMMENTS_ARE: ("En kommentar er et direktorats egen lesning av en paragraf, med direktoratets egne ord, fra et rundskriv «med kommentarer». "
                    "Den er knyttet til paragrafen med Lovdata-lenken direktoratet selv oppgir. Den er ikke loven og ikke dette prosjektets lesning. "
                    "En paragraf uten kommentar her kan likevel være kommentert andre steder: i en veileder, et brev eller et annet direktorats rundskriv."),
+    GUIDANCE_IS: ("En rad uten kommentar er en side i et rundskriv eller en veileder, eller en tolkningsuttalelse, som nevner paragrafen. link_basis sier hvordan vi vet det: publisher_link er "
+                  "utgiverens egen lenke til paragrafen, cited_in_text er en henvisning i teksten som et program har funnet og ingen har kontrollert. Bare "
+                  "henvisninger som nevner loven ved navn, er lest, så et dokument kan handle om paragrafen uten å stå her. En side som sist ble endret før loven "
+                  "trådte i kraft, eller før paragrafen fikk nummeret sitt, er ikke koblet til den. Noter under forskrifter er ikke lest, så for en forskrift er et "
+                  "endret nummer ikke fanget opp. I en trukket prøve fra Udirs dokumenter fant to KI-lesere 38 av 40 koblinger riktige. Hva slags dokument det er, sier ikke om det er bindende."),
     EXPLORE_IS: ("Utforsk viser et utsnitt av bygget som ett bilde: prosjektets utkast til tjenestetyper, paragrafene hver av dem bygger på, lovene "
                  "paragrafene står i, forskriftene som i hodet sitt oppgir en av disse paragrafene som hjemmel, henvisningene fra én av disse lovene til en "
                  "annen, og dokumentene med de siste endringene, med det hver forskrift blant dem er gitt med hjemmel i. Hver kobling er en som bygget har; "
@@ -1408,6 +1837,7 @@ NORWEGIAN: dict[str, str] = {
     REFERENCES_COVER: ("Henvisningene er de dokumentene selv oppgir: lenker og felt i dokumenthodet i kilden, og henvisninger lest fra teksten. "
                        "Rundskriv, rettsavgjørelser og forarbeider er ikke med."),
     SHARED_NUMBER: "Et paragrafnummer er ikke entydig i et dokument: en del eller et vedlegg kan begynne på § 1 igjen.",
+    SHARED_CHAPTER: "Et kapittelnummer er ikke entydig i et dokument: en del eller et vedlegg kan ha sitt eget kapittel 1.",
     EU_MENTION: ("En omtale er en lenke til en EU-rettsakt i dokumentet, slik den står i Lovdatas fil. Nummeret er hentet fra lenken, slik det er skrevet; "
                  "et nummer som slutter med *, er ikke slått sammen med det samme nummeret uten."),
     EU_RELATION: ("«Sier selv at det gjennomfører» er dokumentets egen opplysning, i EØS-henvisningen i dokumenthodet eller i en bestemmelse som sier at "
@@ -1415,20 +1845,70 @@ NORWEGIAN: dict[str, str] = {
                   "endringsrettsakter; det betyr ikke at dokumentet ikke har noe med rettsakten å gjøre. Noen lover har EØS-henvisningen i en fotnote og "
                   "ikke i hodet; en fotnote leses ikke som en slik opplysning, så de står som «nevner». Hvilken artikkel i rettsakten en paragraf "
                   "gjennomfører, er ikke kartlagt."),
-    EU_MEASURED: ("Hvor ofte regelen treffer: QA merket omtaler for hånd uten å se programmets svar, og målte regelen slik den var i commit b9df1a6. "
+    EU_MEASURED: ("Hvor ofte regelen treffer: QA merket omtaler for hånd uten å se programmets svar, og målte regelen slik den var i commit b9df1a6 (versjon 1). "
                   "Av 100 omtaler av alle slag stemte 100. Av 60 lenker som står før ordene «gjelder som …» i en inkorporasjonsbestemmelse, stemte 59; "
                   "den ene er en merking QA selv var usikker på. Fire skrivemåter som den versjonen leste som «nevner», er rettet etterpå (oppføringer "
                   "skrevet uten mellomrom, oppføringsnummer med punktum, rettsakter listet i parentes etter en beskrivelse, og «samt tilhørende»); "
-                  "den endringen er ikke målt."),
-    DUTIES_ARE: ("En kandidat er en paragraf i en lov der et program har funnet en kommune eller fylkeskommune som subjekt rett ved et pliktverb "
-                 "(«Kommunen skal …»). Programmet leser ordene og ikke noe annet. Det vet ikke hva en mulig plikt gjelder, eller om setningen er et unntak "
+                  "det er versjon 2, som brukes her, og den er ikke målt."),
+    DUTIES_ARE: ("En kandidat er en paragraf i en lov eller sentral forskrift der et program har funnet ord som kan legge en plikt på en kommune eller fylkeskommune («Kommunen skal …»), "
+                 "på et organ eller en tjeneste i den («Kommunestyret skal …», «Barnevernstjenesten skal …»), eller i en passiv setning som nevner den. "
+                 "Programmet leser ordene og ikke noe annet. Det vet ikke hva en mulig plikt gjelder, eller om setningen er et unntak "
                  "eller et vilkår. Ingen rad er validert, og ingen jurist har sett på en eneste paragraf: dette er et utkast en person må gå gjennom, "
                  "ikke en oversikt over kommunenes plikter."),
-    DUTIES_MEASURED: ("Målt én gang, 19. desember 2026, på et trukket utvalg lest av to KI-økter: av 80 merkede paragrafer la 70 og 71 en plikt på en kommune (mellom "
-                      "omtrent 8 og 9 av 10; usikkerheten i anslaget er 78 til 94 prosent). Av 60 trukne paragrafer som nevner en kommune og ikke "
-                      "er merket, la 5 og 6 likevel en plikt på en, så listen mangler paragrafer: en lov kan si «skoleeieren» eller "
-                      "«barneverntjenesten», og programmet vet ikke at det er en kommune. En paragraf som bare gir en person en rettighet, blir "
-                      "ikke funnet. Forskrifter er ikke lest."),
+    DUTIES_MEASURED: ("Målt 21. desember 2026, for versjon 2 av programmet, av to KI-økter som leste hver for seg, den ene økten som skrev programmet: omtrent 9 av 10 merkede "
+                      "paragrafer legger en plikt på en kommune (usikkerheten i anslaget er 83 til 95 prosent). Det bygger på 80 paragrafer trukket blant de 416 som også "
+                      "den første versjonen merker, og på alle de 98 som bare den andre versjonen merker, der 96 og 97 gjør det. Økten som skrev programmet, hadde sett de fleste av "
+                      "de 98 på forhånd, så den delen er ikke en prøve på ukjente paragrafer. Av 60 trukne paragrafer som nevner en kommune eller et organ i den og ikke "
+                      "er merket, la 5 og 7 likevel en plikt på en, så listen mangler paragrafer: en lov kan si «det skal utarbeides en plan» uten å si av hvem, og "
+                      "programmet kjenner ikke alle organer i en kommune, for eksempel valgstyret. En paragraf som bare gir en person en rettighet, blir "
+                      "ikke funnet. Tallene gjelder lover og sier ingenting om forskrifter."),
+    DUTIES_MEASURED_IN_REGULATIONS: (
+        "Målt 22. desember 2026, bare på sentrale forskrifter, av to KI-økter som leste hver for seg, den ene økten som satte programmet opp for forskrifter: av 80 trukne merkede "
+        "paragrafer la 72 og 73 en plikt på en kommune (usikkerheten i anslaget er 81 til 96 prosent). Av 80 trukne paragrafer som nevner en kommune og ikke er merket, gjorde 21 og 24 "
+        "det likevel. Regnet opp finner programmet under halvparten av paragrafene med en slik plikt, omtrent 44 til 47 prosent (usikkerhet 37 til 57). Listen mangler altså omtrent like "
+        "mange paragrafer som den har. Delegeringer, instrukser og forskrifter som bare endrer andre regler, er ikke lest, og heller ikke lokale forskrifter."),
+    DUTY_KINDS_ARE: (
+        "Hver merket setning har fått et slag plikt og et nivå i resultatkjeden av faste regler over ordene (kind_of_duty_by_words, versjon 1), ikke av en person og ikke av en språkmodell. "
+        "Hva slags plikt noe er, er en juridisk vurdering, og ingen jurist har sett på en eneste. Målt 22. desember 2026 av to KI-økter som leste hver for seg, den ene økten som skrev reglene, på 155 "
+        "setninger, lover og forskrifter sammen, fra kandidater den økten ikke hadde lest da den skrev reglene, bortsett fra en liste over de vanligste ordene i alle: Omtrent 7 av 10 setninger som fikk et slag, fikk det riktige. En tredje KI-økt, prosjektets QA, leste siden de samme setningene uten å se svarene og fant 66 prosent. Det varierer: «plan» stemte i 15 av 15 og "
+        "«sørge for» i 8 av 15, der de andre for det meste var regler om saksgang. Om «norm» er de to uenige (5 og 13 av 15): Den ene kalte minstestørrelsen på et kommunestyre en regel om organisering. "
+        "Av 15 setninger med slag «ukjent» sier 7 en plikt av et kjent slag. Nivået stemte i 119 og 126 av de 155. «Tilsyn» og «klage» er kommunens egne plikter til å føre tilsyn med andre og behandle klager; statens tilsyn med kommunene er en annen liste."),
+    DUTIES_COMPARED: (
+        "Tellinger andre har gjort, satt ved siden av denne listen og ikke lik den: Studenter på oppdrag for departementet (KDD) fant minst 420 oppgaver i lov og 564 i forskrift (Menon 46/2022 s. 18), "
+        "uten plikter etter kommuneloven og plikter alle arbeidsgivere eller offentlige organer har. NOU 2023: 9 fant minst 450 i lov og 550 i forskrift (gjengitt i NOU 2026: 1 s. 27), "
+        "der det ikke står hva som er utelatt. De teller oppgaver, og denne listen teller paragrafer: Én paragraf kan ha flere oppgaver, og én oppgave kan bygge på flere paragrafer. "
+        "At tallene ligner, viser ikke at listen er fullstendig, og ingen av dem er et mål."),
+    KOR_IS: ("En rad er en rapporteringsplikt staten har lagt på kommuner eller fylkeskommuner, slik Kommunalt rapporteringsregister (KOR) oppgir den. Brønnøysundregistrene fører "
+             "registeret, og de statlige organene melder inn til det. En rad er et skjema eller en dataleveranse, ikke en paragraf. Hjemmelen er den registeret oppgir, slått opp i filene fra "
+             "Lovdata; ingenting er utledet av navn eller formål. Mange rader oppgir bare en generell plikt til å gi Statistisk sentralbyrå opplysninger, eller en lov uten paragraf. Om "
+             "registeret har alle pliktene, er ikke kjent her. For hver paragraf står det om den også er på prosjektets egne lister, som er utkast og ikke validert."),
+    KOR_FIGURES: ("Minuttene er registerets anslag for hvor lang tid én innsending tar. Antall innsendinger per år står slik hvert organ har skrevet det: noen oppgir summen for landet, noen "
+                  "det én kommune sender. De to må ikke ganges med hverandre, eller summeres over radene, til et tall for tiden kommunene bruker på rapportering."),
+    REPORTING_IS: ("En rad er en paragraf i en lov eller en sentral forskrift der et program har funnet ord som kan pålegge en kommune eller fylkeskommune å rapportere (gi en "
+                   "rapport, eller gi et statlig organ data eller en melding), å dokumentere det som gjøres, eller å føre et register. Programmet leser bare setningene som "
+                   "prosjektets pliktleser har merket, og bare ordene. Mottakeren er den ordene nevner, ikke den som bruker opplysningene. Om et statlig organ alt har dataene, er ikke "
+                   "kjent her. Regnskap, budsjett, planer og videresending av en søknad eller klage er ikke lest. Ingen rad er validert, og ingen jurist har vurdert en eneste paragraf."),
+    REPORTING_MEASURED: ("Målt 22. desember 2026, for versjon 1 av programmet, av to KI-økter som leste hver for seg, den ene økten som skrev programmet. Prøven gjelder halvparten av alle "
+                         "paragrafene; økten som skrev programmet, sier at reglene bare ble skrevet ut fra den andre halvparten, og ingenting annet enn dens eget ord viser det. Alle de 52 "
+                         "merkede paragrafene i prøvehalvparten er lest: 51 og 52 ber en kommune om én av de tre. Listen mangler mye: av 40 trukne paragrafer som pliktleseren merker og "
+                         "denne listen ikke har, og som har et ord om rapportering, dokumenter, meldinger eller registre, ber 13 og 17 om én av de tre. Regnet opp er det omtrent 56 eller "
+                         "73 paragrafer i den halvparten som ikke står på listen (spennet er omtrent 35 til 196), mot de 52 som gjør det: omtrent like mange som den har, eller flere. Av "
+                         "40 trukne paragrafer med et slikt ord som pliktleseren ikke merker, fant ingen av dem noen; det viser ikke at det ikke finnes noen."),
+    SUPERVISION_IS: ("En rad er en paragraf i en lov der et program har funnet ord som kan gi et statlig organ tilsyn eller en sanksjon (pålegg om retting, mulkt eller "
+                     "overtredelsesgebyr) som en kommune kan møte. Programmet leser ordene og ikke noe annet. Når de nevner en kommune, eller sier at kapittel 30 i "
+                     "kommuneloven gjelder, er raden merket som kommuneplikt: en plikt bare kommuner har. Når de bare sier at loven skal følges, er den merket som "
+                     "aktørplikt: en plikt en kommune kan ha på linje med andre, om loven gjelder for den. Mange av disse lovene angår ingen kommune. Klage, forskrifter og straff "
+                     "er ikke lest. Ingen rad er validert, og ingen jurist har vurdert en eneste paragraf."),
+    SUPERVISION_MEASURED: ("Målt 22. desember 2026, for versjon 1 av programmet, av to KI-økter som leste hver for seg, den ene økten som skrev programmet. Rader som nevner en "
+                           "kommune: alle 26 paragrafene er lest, og begge fant at både myndigheten og typen plikt stemte i alle 26. Økten som skrev programmet, hadde sett de "
+                           "fleste på forhånd; for den er dette ikke en prøve på ukjente paragrafer. Rader med generelle ord: av 25 trukne paragrafer med tilsyn gir 9 og 11 en "
+                           "myndighet en kommune kan møte, og av 25 med bare en sanksjon 13 og 15; resten gjelder for det meste andre. Én lov, matsvinnloven, står på listen "
+                           "og sier selv at tilsynet og tvangsmulkten ikke gjelder for kommuner. Folkehelseloven § 32 er merket som aktørplikt, og begge leserne kaller den en "
+                           "kommuneplikt. Listen mangler flere paragrafer enn den har: av 70 trukne paragrafer som har et ord om tilsyn, mulkt eller pålegg og ikke er merket, "
+                           "fant begge 7 som gir en myndighet en kommune kan møte som aktør. Regnet opp er det omtrent 300 slike paragrafer som ikke står på listen "
+                           "(usikkerhet omtrent 130 til 720), mens radene med generelle ord har omtrent 90. De to leserne fant ingen blant de 70 om plikter bare kommuner har; "
+                           "det viser ikke at det ikke finnes noen. Av de 23 lovene DFØ lister opp i rapport 2024:14, finner programmet paragrafen DFØ nevner i 21, en annen "
+                           "paragraf i én og ingenting i helseberedskapsloven."),
     SCREENING_IS: ("Dette er tellinger av lenker som allerede er i dataene: hva som viser til en bestemmelse fra andre dokumenter, forskriftene som "
                    "oppgir den som hjemmel, lovene noten under den nevner som endringer, og rapporteringsskjemaene som oppgir den. Det finnes "
                    "ingen poengsum og ingen rangering ut over tallet du har valgt, og ingenting her er et forslag. Et høyt tall sier at mye henger "
@@ -1475,14 +1955,18 @@ NORWEGIAN: dict[str, str] = {
     SERVICE_TYPES_ARE: ("En tjenestetype er en type tjeneste en kommune eller fylkeskommune yter, skrevet ned av dette prosjektet ut fra lovteksten: "
                         "hvem som får den, og paragrafene den er lest ut av, hver med en rolle (rettigheten, plikten, hvem som har ansvaret). Listen "
                         "er skrevet av en KI-økt. Ingen som kjenner fagfeltet, har gått gjennom den, og ingen jurist har vurdert en oppføring: den "
-                        "er et utkast en person må gå gjennom, ikke en oversikt over hva kommunene må tilby. Den er ikke fullstendig: sytten lover "
-                        "er gjennomgått, og ikke alle tjenester i de lovene har en oppføring. En hjemmel der paragrafen ikke er i dataene, er ikke "
+                        "er et utkast en person må gå gjennom, ikke en oversikt over hva kommunene må tilby. Den er ikke fullstendig: bare noen "
+                        "lover er gjennomgått, og ikke alle tjenester i de lovene har en oppføring. Noen oppføringer hviler på en sentral "
+                        "forskrift. De registrerte tjenestene ved en oppføring har en kommune lagt inn i Felles datakatalog; at de hører til "
+                        "oppføringen, er prosjektets lesning, ikke validert og ikke oppgitt av kommunen. En hjemmel der paragrafen ikke er i dataene, er ikke "
                         "dermed opphevet."),
     CATALOGUE_IS: ("En tjeneste i katalogen er det et offentlig organ selv har registrert i Felles datakatalog (data.norge.no): navnet på tjenesten og "
                    "organet som har ansvaret. Nesten ingen av dem oppgir lovhjemmel, og ingen er lagt til her. De få som gjør det, er "
                    "rapporteringsskjemaer; hjemlene deres vises sammen med skjemaene fra Oppgaveregisteret. Katalogen er ikke en full liste over "
                    "offentlige tjenester: et organ som ikke har registrert noe, er ikke med, og de fleste oppføringene er digitale tjenester "
-                   "registrert gjennom Altinn."),
+                   "registrert gjennom Altinn. For tjenestene kommuner har registrert, har prosjektet skrevet ned hvilke av sine "
+                   "tjenestetyper hver hører til, eller hvorfor den ikke har noen: det er prosjektets lesning, ikke validert, og står ikke "
+                   "i katalogen. Få kommuner har registrert noe."),
     CHANGES_ARE: ("En endring er det Lovdatas filer sier om den: noten under en del av en lov, som nevner lovene som har endret den, og dokumenthodets "
                   "opplysning om hvilken lov eller forskrift som endret dokumentet sist. Notene i forskrifter er ikke lest. Hva en endring gikk ut på, "
                   "står ikke her: filene har loven slik den er nå, ikke slik den var. Ingenting etter datoen for filene er med."),
@@ -1517,38 +2001,56 @@ NORWEGIAN: dict[str, str] = {
                       "på bokmål: filene har den på bokmål og nynorsk under samme id, og bygget beholder bokmålsfilen."),
     SEARCH_SIGN: ("Tegnet § søkes det ikke etter, og et tall finnes hvor som helst i teksten. "
                   "For å finne en paragraf etter nummer, slå opp på dokument og nummer."),
-    CITE_READS: ("En henvisning leses som et dokuments navn, tegnet § og et paragrafnummer. Navnet er dokumentets tittel, tittelen uten navnet i parentes til "
-                 "slutt, navnet i parentesen, korttittelen eller forkortelsen etter tankestreken i den, eller id-en med LOV- eller FOR- foran dato og nummer. "
-                 "Et navn fra tittelen eller en parentes brukes bare når ingen dokumenter har det som korttittel eller id. Store og små bokstaver, punktum til slutt og en genitivs-s skilles ikke; ellers gjettes det ikke, og et navn som ikke er et "
+    CITE_READS: ("En henvisning leses som et dokuments navn og tegnet § med et paragrafnummer, eller «kapittel» med et kapittelnummer. Navnet er dokumentets tittel, tittelen uten navnet i parentes til "
+                 "slutt, navnet i parentesen, korttittelen eller forkortelsen etter tankestreken i den, eller id-en med LOV- eller FOR- foran dato og nummer. En kort kode i en forskrifts egen korttittel er også navnet, med eller uten mellomrom («SAK10»). "
+                 "Et navn fra tittelen eller en parentes brukes bare når ingen dokumenter har det som korttittel eller id. Store og små bokstaver, punktum til slutt og en genitivs-s skilles ikke, og et navn ingen dokumenter har slik det er skrevet, prøves med -lova for -loven eller omvendt, og med bindestreken i «plan- og»; ellers gjettes det ikke, og et navn som ikke er et "
                  "dokuments i bygget, gir ikke noe svar. Etter §§ kan henvisningen liste numre med komma og «og» og gi et spenn med «til» eller tankestrek; "
-                 "et spenn er alle paragrafer fra den ene enden til den andre i dokumentets rekkefølge. Etter én § leses bare det første nummeret. "
+                 "et spenn er alle paragrafer fra den ene enden til den andre i dokumentets rekkefølge. Etter én § leses et nummer til bare når det har sin egen §. "
+                 "Et nummer med bindestrek rett etter navnet leses som en paragraf uten tegnet («pbl. 18-1»), og et punktum etter én § som en bindestrek («§ 28.10»). "
+                 "Kapitler listes og gis som spenn på samme måte («kapittel 17 til 20»); romertall leses med store bokstaver, og et spenn av dem gir bare de to endene. Bare en overskrift dokumentet selv kaller et kapittel, regnes som et. "
+                 "Ord som lesingen stopper ved, som en lov til, står i unread. "
                  "En paragraf som står for en rekke paragrafer, finnes ikke på ett nummer i rekken."),
 }
 
 ROUTES: tuple[Route, ...] = (
     Route("/v1/build", "The build this server answers from: inputs, checks and tables", build_info),
     Route("/v1/documents", "Laws and regulations", documents,
-          (Param("kind", "law or forskrift"), Param("lov_id", "date and number, YYYY-MM-DD-N"), *PAGING), ("document",)),
+          (Param("kind", "law or forskrift"), Param("lov_id", "date and number, YYYY-MM-DD-N"), *PAGING), ("document", "in_force_decree")),
     Route("/v1/documents/{id}", "One law or regulation", document,
-          (Param("brief", "a reader of plain files may answer from its list of documents; the API answers the same either way"),), ("document",)),
+          (Param("brief", "a reader of plain files may answer from its list of documents; the API answers the same either way"),), ("document", "in_force_decree")),
     Route("/v1/documents/{id}/sections", "The sections of a document", document_sections, PAGING, ("section",)),
     Route("/v1/documents/{id}/referred-by", "References that land on a document or on any of its sections", document_referred_by,
           (Param("type", "one of " + ", ".join(REFERENCE_TYPES)), *PAGING), ("reference",)),
-    Route("/v1/sections/{id}", "One section with its text, its document and the headings above it", section, (), ("section",)),
+    Route("/v1/sections/{id}", "One section with its text, its document and the headings above it", section, (), ("section", "in_force_decree")),
     Route("/v1/sections/{id}/referred-by", "What refers to a section (value case 1)", section_referred_by,
           (Param("type", "one of " + ", ".join(REFERENCE_TYPES)), *PAGING), ("reference",)),
     Route("/v1/forms", "Reporting forms in Brønnøysund's Oppgaveregisteret (value case 5, the narrow form)", forms, PAGING, ("form",)),
+    Route("/v1/form-links", "Every legal basis a form states, whether or not its document is in Lovdata's packs", form_links, PAGING, ("form_link", "form")),
     Route("/v1/forms-not-in-packs", "Stated legal bases whose document is not in Lovdata's packs", forms_not_in_packs, PAGING, ("form_link", "form")),
     Route("/v1/forms/{id}", "One form with the legal bases it states", form, (), ("form", "form_link")),
     Route("/v1/documents/{id}/forms", "The forms that state a document, or a section of it, as legal basis", document_forms, PAGING, ("form_link", "form")),
     Route("/v1/sections/{id}/forms", "The forms that state a section as legal basis", section_forms, PAGING, ("form_link", "form")),
-    Route("/v1/duties", "Laws with sections that may put a duty on a kommune: unreviewed candidates (value case 9, a draft)", duties, PAGING,
+    Route("/v1/duties", "Laws, or central regulations, with sections that may put a duty on a kommune: unreviewed candidates (value case 9, a draft)", duties,
+          (Param("kind", "law or forskrift; law when not given. The two were measured apart and are not added"), *PAGING),
           ("duty_candidate",)),
-    Route("/v1/documents/{id}/duties", "The duty candidates of one law, in the order of the law", document_duties, PAGING, ("duty_candidate",)),
-    Route("/v1/sections/{id}/comments", "A directorate's own comments to a section, from its rundskriv 'med kommentarer' (issue #191)",
+    Route("/v1/documents/{id}/duties", "The duty candidates of one law or regulation, in the order of its text", document_duties, PAGING, ("duty_candidate",)),
+    Route("/v1/sections/{id}/comments", "A directorate's own comments to a section, and the rundskriv, veiledere and letters of interpretation that name it (issues #191 and #152)",
           section_comments, (), ("rundskriv_comment",)),
     Route("/v1/documents/{id}/comments", "The sections of a document with a directorate's own comment, in the order of the document (issue #243)",
           document_comments, (), ("rundskriv_comment",)),
+    Route("/v1/reporting-duties", "Sections that may make a kommune report, document or keep a register: unreviewed candidates (issue #235)",
+          reporting_duties, (Param("asks_for", "report, document or register; all when not given"), Param("recipient", "state or own_council: who the words name as the one who gets it"),
+                             Param("kind", "law or forskrift; both when not given"), *PAGING), ("reporting_duty",)),
+    Route("/v1/sections/{id}/reporting-duties", "Whether a section may make a kommune report, document or keep a register: one row or none",
+          section_reporting_duties, (), ("reporting_duty",)),
+    Route("/v1/kor-duties", "The reporting duties on kommuner in Kommunalt rapporteringsregister (KOR), each with the legal bases it states (issue #235)", kor_duties, PAGING, ("kor_duty", "kor_link")),
+    Route("/v1/sections/{id}/kor-duties", "The reporting duties in KOR that state a section as legal basis", section_kor_duties, PAGING, ("kor_duty", "kor_link")),
+    Route("/v1/documents/{id}/kor-duties", "The reporting duties in KOR that state a document, or a section of it, as legal basis", document_kor_duties, PAGING, ("kor_duty", "kor_link")),
+    Route("/v1/supervision-powers", "Sections that may give a state body supervision, or a sanction, a kommune can meet: unreviewed candidates (issue #234)",
+          supervision_powers, (Param("over", "kommune (the words name one) or law (general words); both when not given"),
+                               Param("power", "supervision or sanction; both when not given"), *PAGING), ("supervision_power",)),
+    Route("/v1/sections/{id}/supervision-powers", "The supervision and sanctions a section may give over a kommune: one row per power, or none",
+          section_supervision_powers, (), ("supervision_power",)),
     Route("/v1/sections/{id}/duties", "Whether a section is a duty candidate: one row or none", section_duties, (), ("duty_candidate",)),
     Route("/v1/screening", "Documents by a count of what hangs on them, for a person to screen (value case 11)", screening,
           (Param("by", "the count to order by: " + ", ".join(SCREENING_BY) + "; regulations_under when not given"), Param("kind", "law or forskrift"), *PAGING),
@@ -1561,7 +2063,8 @@ ROUTES: tuple[Route, ...] = (
           changed_sections, (Param("on", "only sections with at least one of these resting on them: " + ", ".join(CHANGED_ON)), *PAGING), CHANGED_TABLES),
     Route("/v1/documents/{id}/changed-sections", "The sections of a law whose note names the act that changed the law last", document_changed_sections, (), CHANGED_TABLES),
     Route("/v1/documents/{id}/changes", "The act a document's header names as the one that changed it last", document_changes, (), ("document_change",)),
-    Route("/v1/sections/{id}/changes", "The acts named in the notes under a section, newest first, each with the Storting decision behind it where Lovtidend has it (value case 4)", section_changes, (), ("section_change", "act_origin")),
+    Route("/v1/sections/{id}/changes", "The acts named in the notes under a section, and the acts that mark it as one they change while the note leaves them out, newest first, "
+          "each with the Storting decision behind it where Lovtidend has it (value case 4)", section_changes, (), ("section_change", "section_change_marking", "act_origin")),
     Route("/v1/service-types", "The project's draft list of the services of kommuner and fylkeskommuner, each with its legal basis: unreviewed (value case 5, a draft)",
           service_types, (), SERVICE_TYPE_TABLES),
     Route("/v1/service-types/{id}", "One service type with the sections it is read from", service_type, (), SERVICE_TYPE_TABLES),
@@ -1571,7 +2074,7 @@ ROUTES: tuple[Route, ...] = (
     Route("/v1/explore", "The slice the full-screen Explore view draws: draft service types, their sections and laws, the regulations issued under "
           "those sections, the references between those laws, and the latest changes (issue #185)", explore, (), EXPLORE_TABLES),
     Route("/v1/catalogue-services", "The services public bodies have registered in Felles datakatalog; nearly none state a legal basis", catalogue_services,
-          (Param("authority", "the responsible body, by its name as the catalogue writes it"), *PAGING), ("catalogue_service",)),
+          (Param("authority", "the responsible body, by its name as the catalogue writes it"), *PAGING), CATALOGUE_TABLES),
     Route("/v1/service-areas", "Service areas the project has linked to a section, with users and cost from SSB's KOSTRA: unreviewed links (value cases 1 and 6, a draft)",
           service_areas, (), SERVICE_TABLES),
     Route("/v1/service-areas/{id}", "One service area: the sections it is linked from and its lines of cost", service_area, (), SERVICE_TABLES),
@@ -1596,10 +2099,10 @@ ROUTES: tuple[Route, ...] = (
     Route("/v1/eu-acts/{act}", "The documents that link one EU act", eu_act, (RELATION, *PAGING), ("eu_act_document",)),
     Route("/v1/lookup", "Sections of a document by number; may be more than one", lookup,
           (Param("document", "document id", True), Param("number", "section number as in the field number", True)), ("section",)),
-    Route("/v1/cite", "A citation such as \"matloven § 7\" read as the sections it names; none when it is not read as one (issue #223)", cite,
-          (Param("q", "a document's name or id, the sign § and a section number", True),), ("document", "section")),
+    Route("/v1/cite", "A citation such as \"matloven § 7\" read as the sections and chapters it names; none when it is not read as one (issues #223, #323)", cite,
+          (Param("q", "a document's name or id, and the sign § with a section number or \"kapittel\" with a chapter number", True),), ("document", "section", "chapter", "in_force_decree")),
     Route("/v1/search", "Word search in section text or document titles (value case 12, first step)", search,
-          (Param("q", "words to find", True), Param("in", "section (default) or document"), Param("limit", f"1 to {MAX_LIMIT}")), ("section", "document")),
+          (Param("q", "words to find", True), Param("in", "section (default) or document"), Param("limit", f"1 to {MAX_LIMIT}")), ("section", "document", "in_force_decree")),
 )
 
 

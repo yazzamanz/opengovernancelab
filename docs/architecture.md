@@ -56,7 +56,7 @@ Lag 4 and Lag 5 remain future work beyond the pilot in the proposal.
 ## Shared law graph (Phase 1 / Lag 1)
 
 - **Legal nodes:** law, chapter, section (`paragraf`), paragraph (`ledd` / `avsnitt`), condition, reference.
-- **Vedlegg A edges** (proposal appendix): `HJEMLER`, `HENVISER_TIL`, `TOLKER`, `FORARBEIDER_TIL`, `IMPLEMENTERER`, `ENDRER`, `OPPHEVER`.
+- **Vedlegg A edges** (proposal appendix): `HJEMLER`, `HENVISER_TIL`, `TOLKER`, `FORARBEIDER_TIL`, `IMPLEMENTERER`, `ENDRER`, `OPPHEVER`. `HJEMMEL_IN_TEXT` is the project's own addition: "hjemmel i" in running text, mostly a mention and never read as a basis (issue #174).
 - **ELI:** required on every law node as canonical `https://lovdata.no/eli/…` (from Lovdata `dd.eli`).
 - **Temporal fields:** `valid_from` / `valid_to` (proposal §3.4: *gyldig_fra* / *gyldig_til*) on the **law** node only when unambiguous; `date_in_force_raw` keeps the verbatim header. Other nodes stay `null` unless a section-level amendment date is parsed. Never invent dates.
 - **Phase 1 scope:** structure, conditions, and references only. **No** policy interpretation. **No** optimization.

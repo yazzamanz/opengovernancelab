@@ -58,6 +58,8 @@ FEATURES = {"feature", "features"}  # where a model or a method lists what it re
 
 # (table or file, field) -> what it names. The contract has the same rows, under "Fields that could be about a person".
 _BODY = "the public body that owns the form or is responsible for the service"
+_MANAGES = "the public body that manages a reporting duty"
+_REPORTS_AT = "the web address where a reporting duty is met"
 _KOMMUNE = "a kommune, by SSB's name for it"
 _WEB = "the web address of the form"
 _COMMENT = "a directorate's own comment to a section, from its published rundskriv"
@@ -65,11 +67,16 @@ _PROJECT = "the project itself, as the feed's author"
 NAMED: dict[tuple[str, str], str] = {
     ("table catalogue_service", "authority_name"): _BODY,
     ("data/catalogue_services.json", "authority_name"): _BODY,
+    ("data/service_types.json", "authority_name"): _BODY,
     ("table form", "owner_name"): _BODY,
     ("data/forms.json", "owner_name"): _BODY,
     ("data/form_links.json", "owner_name"): _BODY,
     ("table form", "web_address"): _WEB,
     ("data/forms.json", "web_address"): _WEB,
+    ("table kor_duty", "owner_name"): _MANAGES,
+    ("data/kor_duties.json", "owner_name"): _MANAGES,
+    ("table kor_duty", "web_address"): _REPORTS_AT,
+    ("data/kor_duties.json", "web_address"): _REPORTS_AT,
     ("table service_area_cost_kommune", "region_name"): _KOMMUNE,
     ("data/service_areas.json", "region_name"): _KOMMUNE,
     ("table local_regulation", "kommune_name"): "a kommune, by the name Norsk Lovtidend's header gives it in \"Gjelder for\"",
@@ -84,7 +91,7 @@ NAMED: dict[tuple[str, str], str] = {
 }
 # (file, field) whose value is a map from a value of the data to a count, so that its keys are not names of fields: a
 # rundskriv's slug may say "helse". The map's own name is still judged, and so is what stands under each key.
-KEYED_BY_DATA = {("data/build.json", field) for field in ("by_basis", "by_issuer_level", "by_level", "by_relation", "by_role", "by_rundskriv", "by_status")}
+KEYED_BY_DATA = {("data/build.json", field) for field in ("by_basis", "by_chain_level", "by_issuer_level", "by_kind_of_duty", "by_level", "by_relation", "by_role", "by_rundskriv", "by_status")}
 # Where an e-mail address may stand: the words of an official text, kept as its publisher writes them. Regulations give the
 # mailboxes a report is to be sent to.
 _FORM = "the purpose of a form, as Oppgaveregisteret writes it"
@@ -97,6 +104,12 @@ ADDRESSES: dict[str, str] = {
     "data/explore.json": _LAW,
     "table duty_candidate": _LAW,
     "data/duties.json": _LAW,
+    "table kor_duty": "the purpose of a reporting duty, as Kommunalt rapporteringsregister writes it",
+    "data/kor_duties.json": "the purpose of a reporting duty, as Kommunalt rapporteringsregister writes it",
+    "table reporting_duty": _LAW,
+    "data/reporting_duties.json": _LAW,
+    "table supervision_power": _LAW,
+    "data/supervision_powers.json": _LAW,
     "table rundskriv_comment": "a directorate's published comments to a law",
     "table form": _FORM,
     "data/forms.json": _FORM,

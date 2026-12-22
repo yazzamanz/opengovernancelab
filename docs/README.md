@@ -65,6 +65,14 @@ Only Jan Eivind Danielsen marks a document `accepted`. Moving a document to `sup
 
 Use a document for knowledge that should stay findable: a decision, a design, a research note, a lab report, a contract, or reference material and a project knowledge base under `notes/`. Use an issue for work someone owns, with acceptance criteria. The document's `related.issues` list points at that work. The issue does not have to be opened by the same change that files the document, and opening one still needs Jan's OK.
 
+## What waits on the owner
+
+An issue or pull request that waits on the owner's decision carries the label `owner-decision`, and a line in its body that says what it blocks, such as `Blocks: #12, #34`. `python scripts/owner_queue.py` reads them from GitHub and prints one ranked queue, with the date each was asked and how many were asked and answered per week. Take the label off when the owner has answered; the script then counts it answered. The page is not committed.
+
+## Learnings
+
+What the project has learned stands in [`learning/register.yaml`](learning/register.yaml), one entry each, with where it was learned and whether anything checks it: `running` names a test or a script that is run, `prose` means nothing checks it. `python scripts/learning_check.py` checks the register and prints the counts; the test suite runs it. A pull request that adds a check for a learning moves its entry to `running` in the same change.
+
 ## Citations
 
 Every factual claim cites a `sources` entry. Each source is labelled with `kind`:

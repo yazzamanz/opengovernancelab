@@ -80,6 +80,22 @@ It writes `local_regulations.jsonl` (37 MB) and `local_regulations.manifest.json
 
 **A regulation missing from the pack of this year is not thereby repealed.** The packs hold regulations as they were announced; whether one is still in force is not in them. Licence as for avd. I.
 
+## Which decrees set a law in force (issue #283)
+
+```bash
+python -m lovtidend in-force --pack lovtidend-avd1-2001-2025.tar.bz2 --pack lovtidend-avd1-2026.tar.bz2 \
+    --out data/derived/lovtidend
+```
+
+It writes `in_force_decrees.jsonl` (2 MB) and `in_force_decrees.manifest.json`: the regulations titled "Ikraftsetting av lov …", "Delt ikraftsetting av lov …" and the like, each with the laws it is about and the dates of its own field "I kraft fra". The pack of current laws can lag behind them.
+
+- **Found by title.** A decree on an earlier decree ("Endring av delt ikraftsetting …", "Utsatt ikrafttredelse …") has `kind: change`; its date is often the day of that decision and not of entry into force. Delegations, transitional rules and changes to other regulations are not read.
+- **The law must stand in both the title and the field "Hjemmel".** They disagree in six files, by a mistake in one of them. Ten titles name the law without date and number, and four files say they are withdrawn. These twenty are left out and listed in the manifest with the reason.
+- **Only what begins with a date is a date.** Anything else in the field is kept in `conditions`.
+- **Which sections a decree sets in force is not read.** A title without "Delt" is not a statement that the whole law is meant.
+
+On the packs of 19 December 2026: 2,136 decrees (36 of them changes) on 1,866 laws; 11 have no date.
+
 ## When the run fails
 
 `ok: false` and exit code 1 when there is no law, an id occurs twice (the same law in two packs), a law has no origin line, a law's line names no law decision, or a law decision has years that are not one session. For `local`: no regulation, or one id twice (the same regulation in two packs). Exit code 2 means a pack could not be read, or a file has no id of the form `FOR-…-N`, and nothing was written.

@@ -1,0 +1,171 @@
+{
+ "source": "DFØ-rapport 2024:14, Statlig tilsyn med kommunene, table 3 (PDF pp. 19-20)",
+ "publisher": "Direktoratet for forvaltning og økonomistyring (DFØ)",
+ "address": "https://www.regjeringen.no/contentassets/2f9081d769f64a899f8904a266805482/rapport-statlig-tilsyn-med-kommunene121224siste.pdf",
+ "licence": null,
+ "licence_verified": false,
+ "how": "Copied from the comment of 21 December 2026 on issue #234, where an AI session listed the table. Not read again against the PDF here. section_today is set by hand where the act in the pack is a newer one than DFØ's (opplæringslova, arkivlova) or DFØ names a chapter (arbeidsmiljøloven).",
+ "laws": [
+  {
+   "name": "Integreringsloven",
+   "law": "law:2020-11-06-127",
+   "section_in_table": "48",
+   "section_today": "48",
+   "supervised_by_in_table": "Statsforvalteren"
+  },
+  {
+   "name": "Sosialtjenesteloven",
+   "law": "law:2009-12-18-131",
+   "section_in_table": "9",
+   "section_today": "9",
+   "supervised_by_in_table": "Statsforvalteren"
+  },
+  {
+   "name": "Barnevernsloven",
+   "law": "law:2021-06-18-97",
+   "section_in_table": "17-3",
+   "section_today": "17-3",
+   "supervised_by_in_table": "Statsforvalteren"
+  },
+  {
+   "name": "Krisesenterlova",
+   "law": "law:2009-06-19-44",
+   "section_in_table": "9",
+   "section_today": "9",
+   "supervised_by_in_table": "Statsforvalteren"
+  },
+  {
+   "name": "Folkehelseloven",
+   "law": "law:2011-06-24-29",
+   "section_in_table": "31",
+   "section_today": "31",
+   "supervised_by_in_table": "Statsforvalteren"
+  },
+  {
+   "name": "Helseberedskapsloven",
+   "law": "law:2000-06-23-56",
+   "section_in_table": "2-1",
+   "section_today": "2-1",
+   "supervised_by_in_table": "Statsforvalteren"
+  },
+  {
+   "name": "Helse- og omsorgstjenesteloven",
+   "law": "law:2011-06-24-30",
+   "section_in_table": "12-3",
+   "section_today": "12-3",
+   "supervised_by_in_table": "Statsforvalteren"
+  },
+  {
+   "name": "Sivilbeskyttelsesloven",
+   "law": "law:2010-06-25-45",
+   "section_in_table": "29",
+   "section_today": "29",
+   "supervised_by_in_table": "Statsforvalteren"
+  },
+  {
+   "name": "Barnehageloven",
+   "law": "law:2005-06-17-64",
+   "section_in_table": "54",
+   "section_today": "54",
+   "supervised_by_in_table": "Statsforvalteren"
+  },
+  {
+   "name": "Opplæringslova",
+   "law": "law:2023-06-09-30",
+   "section_in_table": "14-1",
+   "section_today": "29-2",
+   "supervised_by_in_table": "Statsforvalteren"
+  },
+  {
+   "name": "Forurensningsloven",
+   "law": "law:1981-03-13-6",
+   "section_in_table": "48a",
+   "section_today": "48a",
+   "supervised_by_in_table": "Statsforvalteren"
+  },
+  {
+   "name": "Arbeidsmiljøloven",
+   "law": "law:2005-06-17-62",
+   "section_in_table": "18",
+   "section_today": "18-1",
+   "supervised_by_in_table": "Arbeidstilsynet"
+  },
+  {
+   "name": "Smittevernloven",
+   "law": "law:1994-08-05-55",
+   "section_in_table": "7-10 a",
+   "section_today": "7-10a",
+   "supervised_by_in_table": "Statens helsetilsyn"
+  },
+  {
+   "name": "Personopplysningsloven",
+   "law": "law:2018-06-15-38",
+   "section_in_table": "20",
+   "section_today": "20",
+   "supervised_by_in_table": "Datatilsynet"
+  },
+  {
+   "name": "Brann- og eksplosjonsvernloven",
+   "law": "law:2002-06-14-20",
+   "section_in_table": "31a",
+   "section_today": "31a",
+   "supervised_by_in_table": "DSB"
+  },
+  {
+   "name": "El-tilsynsloven",
+   "law": "law:1929-05-24-4",
+   "section_in_table": "5",
+   "section_today": "5",
+   "supervised_by_in_table": "DSB"
+  },
+  {
+   "name": "Produktkontrolloven",
+   "law": "law:1976-06-11-79",
+   "section_in_table": "8",
+   "section_today": "8",
+   "supervised_by_in_table": "DSB"
+  },
+  {
+   "name": "Matrikkellova",
+   "law": "law:2005-06-17-101",
+   "section_in_table": "28",
+   "section_today": "28",
+   "supervised_by_in_table": "Kartverket"
+  },
+  {
+   "name": "Arkivlova",
+   "law": "law:2025-06-20-96",
+   "section_in_table": "7",
+   "section_today": "21",
+   "supervised_by_in_table": "Arkivverket"
+  },
+  {
+   "name": "Likestillings- og diskrimineringsloven",
+   "law": "law:2017-06-16-51",
+   "section_in_table": "36",
+   "section_today": "36",
+   "supervised_by_in_table": "Digitaliseringsdirektoratet"
+  },
+  {
+   "name": "Matloven",
+   "law": "law:2003-12-19-124",
+   "section_in_table": "23",
+   "section_today": "23",
+   "supervised_by_in_table": "Mattilsynet"
+  },
+  {
+   "name": "Havne- og farvannsloven",
+   "law": "law:2019-06-21-70",
+   "section_in_table": "37",
+   "section_today": "37",
+   "supervised_by_in_table": "Kystverket"
+  },
+  {
+   "name": "Måleenhetsloven",
+   "law": "law:2007-01-26-4",
+   "section_in_table": "20",
+   "section_today": "20",
+   "supervised_by_in_table": "Justervesenet"
+  }
+ ]
+}

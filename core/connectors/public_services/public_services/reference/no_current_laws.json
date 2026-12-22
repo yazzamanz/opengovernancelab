@@ -1,5 +1,5 @@
 {
-"law_count": 766,
+"law_count": 781,
 "laws": {
 "1687-04-15": "https://lovdata.no/eli/lov/1687/04/15/0",
 "1741-02-17": "https://lovdata.no/eli/lov/1741/02/17/0",
@@ -659,7 +659,7 @@
 "2023-12-20-104": "https://lovdata.no/eli/lov/2023/12/20/104",
 "2023-12-20-107": "https://lovdata.no/eli/lov/2023/12/20/107",
 "2023-12-20-108": "https://lovdata.no/eli/lov/2023/12/20/108",
-"2023-12-20-110": null,
+"2023-12-20-110": "https://lovdata.no/eli/lov/2023/12/20/110",
 "2023-12-20-96": "https://lovdata.no/eli/lov/2023/12/20/96",
 "2024-01-12-1": "https://lovdata.no/eli/lov/2024/01/12/01",
 "2024-01-12-2": "https://lovdata.no/eli/lov/2024/01/12/02",
@@ -766,10 +766,25 @@
 "2026-12-18-88": "https://lovdata.no/eli/lov/2026/12/18/88",
 "2026-12-18-89": "https://lovdata.no/eli/lov/2026/12/18/89",
 "2026-12-18-90": "https://lovdata.no/eli/lov/2026/12/18/90",
-"2026-12-18-91": "https://lovdata.no/eli/lov/2026/12/18/91"
+"2026-12-18-91": "https://lovdata.no/eli/lov/2026/12/18/91",
+"2026-12-21-100": "https://lovdata.no/eli/lov/2026/12/21/100",
+"2026-12-21-101": "https://lovdata.no/eli/lov/2026/12/21/101",
+"2026-12-21-102": "https://lovdata.no/eli/lov/2026/12/21/102",
+"2026-12-21-104": "https://lovdata.no/eli/lov/2026/12/21/104",
+"2026-12-21-105": "https://lovdata.no/eli/lov/2026/12/21/105",
+"2026-12-21-106": "https://lovdata.no/eli/lov/2026/12/21/106",
+"2026-12-21-107": "https://lovdata.no/eli/lov/2026/12/21/107",
+"2026-12-21-108": "https://lovdata.no/eli/lov/2026/12/21/108",
+"2026-12-21-92": "https://lovdata.no/eli/lov/2026/12/21/92",
+"2026-12-21-93": "https://lovdata.no/eli/lov/2026/12/21/93",
+"2026-12-21-94": "https://lovdata.no/eli/lov/2026/12/21/94",
+"2026-12-21-95": "https://lovdata.no/eli/lov/2026/12/21/95",
+"2026-12-21-96": "https://lovdata.no/eli/lov/2026/12/21/96",
+"2026-12-21-98": "https://lovdata.no/eli/lov/2026/12/21/98",
+"2026-12-21-99": "https://lovdata.no/eli/lov/2026/12/21/99"
 },
 "licence": "NLOD-2.0",
-"member_count": 767,
+"member_count": 782,
 "names": {
 "1687-04-15": {
 "short_title": "Norske Lov – NL",
@@ -3404,8 +3419,8 @@
 "title": "Lov om digital sikkerhet (digitalsikkerhetsloven)"
 },
 "2023-12-20-110": {
-"short_title": null,
-"title": null
+"short_title": "Endringslov til konfliktrådsloven, straffeloven mv",
+"title": "Lov om endringer i konfliktrådsloven, straffeloven og straffeprosessloven mv. (strafferettslige reaksjoner for ungdom og varetekt med elektronisk kontroll)"
 },
 "2023-12-20-96": {
 "short_title": "Endringslov til lov om avgift på utslipp av CO2",
@@ -3834,9 +3849,69 @@
 "2026-12-18-91": {
 "short_title": "Endringslov til åndsverkloven mv.",
 "title": "Lov om endringer i åndsverkloven mv. (gjennomføring av nett- og videresendingsdirektivet og digitalmarkedsdirektivet)"
+},
+"2026-12-21-100": {
+"short_title": "Endringslov til skatteforvaltningsloven",
+"title": "Lov om endringer i skatteforvaltningsloven"
+},
+"2026-12-21-101": {
+"short_title": "Endringslov til lov om oppheving av lov om avgift på utslipp av CO2",
+"title": "Lov om endringer i lov om oppheving av lov om avgift på utslipp av CO2 i petroleumsvirksomhet på kontinentalsokkelen"
+},
+"2026-12-21-102": {
+"short_title": "Endringslov til suppleringsskatteloven",
+"title": "Lov om endringer i suppleringsskatteloven"
+},
+"2026-12-21-104": {
+"short_title": "Endringslov til særavgiftsloven",
+"title": "Lov om endringer i særavgiftsloven"
+},
+"2026-12-21-105": {
+"short_title": "Forsvarsforsyningsloven",
+"title": "Lov om rettidig tilgjengelighet og forsyning av forsvarsprodukter (forsvarsforsyningsloven)"
+},
+"2026-12-21-106": {
+"short_title": "Endringslov til lov om medisinsk utstyr",
+"title": "Lov om endringar i lov om medisinsk utstyr (gjennomføring av forordning (EU) 2024/568 om gebyrer og avgifter som skal betales til Det europeiske legemiddelbyrå (EMA))"
+},
+"2026-12-21-107": {
+"short_title": "Endringslov til rettsgebyrloven",
+"title": "Lov om endringer i rettsgebyrloven (nedjustering av gebyret for behandling av begjæringer om tvangssalg etter tvangsfullbyrdelsesloven)"
+},
+"2026-12-21-108": {
+"short_title": "Endringslov til lov om god handelsskikk i dagligvarekjeden mv.",
+"title": "Lov om endringer i lov om god handelsskikk i dagligvarekjeden mv. (presiseringer i god handelsskikk-standarden mv.)"
+},
+"2026-12-21-92": {
+"short_title": "Lov om lønnsnemndbehandling, Fagforbundet/LO og NHO Geneo / NHO",
+"title": "Lov om lønnsnemndbehandling av arbeidstvisten mellom Fagforbundet/LO og NHO Geneo / NHO i forbindelse med tariffrevisjonen 2026 av Overenskomst 453 – Blindeforbundet, barnevern, asylmottak, kino, m.fl."
+},
+"2026-12-21-93": {
+"short_title": "Endringslov til folketrygdloven og enkelte andre lover",
+"title": "Lov om endringar i folketrygdloven og enkelte andre lover (oppfølging av tiltak i forslaget til statsbudsjett for 2027 m.m.)"
+},
+"2026-12-21-94": {
+"short_title": "Endringslov til trossamfunnsloven mv",
+"title": "Lov om endringer i trossamfunnsloven mv. (taushetsplikt)"
+},
+"2026-12-21-95": {
+"short_title": "Endringslov til skatteloven",
+"title": "Lov om endringer i skatteloven"
+},
+"2026-12-21-96": {
+"short_title": "Endringslov til merverdiavgiftskompensasjonsloven",
+"title": "Lov om endringer i merverdiavgiftskompensasjonsloven"
+},
+"2026-12-21-98": {
+"short_title": "Endringslov til skattebetalingsloven",
+"title": "Lov om endringer i skattebetalingsloven"
+},
+"2026-12-21-99": {
+"short_title": "Endringslov til merverdiavgiftsloven",
+"title": "Lov om endringer i merverdiavgiftsloven"
 }
 },
-"pack_last_modified": "2026-12-19T02:31:00Z",
-"pack_sha256": "6ac0e72438b88264f42a0fb04c6bd4be67a8b2806d4f16a031e23d7ee14064c3",
+"pack_last_modified": "2026-12-22T02:31:00Z",
+"pack_sha256": "2668bc57052d0b3a3799a8fa4e3a928b565f2772de777224056882670d5e147c",
 "source": "https://api.lovdata.no/v1/publicData/get/gjeldende-lover.tar.bz2"
 }

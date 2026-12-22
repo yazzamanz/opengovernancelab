@@ -1,0 +1,217 @@
+{
+ "source": "Table numbers in the rows of menon2022_indicators.json (Menon Economics, rapport 46/2022), and the tables' own metadata at SSB",
+ "publisher": "Statistisk sentralbyrå (SSB)",
+ "address": "https://data.ssb.no/api/pxwebapi/v2/tables/{table}",
+ "licence": {
+  "claimed": "CC BY 4.0",
+  "verified": false,
+  "note": "As SSB states it; not marked verified in the contract."
+ },
+ "what_this_is": "For an indicator of Menon 2022: the KOSTRA table that has its figure today, and the rule that turns a kommune's figure into yes or no. table_from is report when our row of the report names the table, project when this project chose it. Written from the tables' metadata, before any figure was fetched.",
+ "what_this_is_not": "Not Menon's own measure and not a statement that a kommune meets a duty or breaks one. No figure is stored here.",
+ "generated_by": {
+  "agent": "Claude Code",
+  "model": "claude-opus-5-6",
+  "date": "2026-12-22",
+  "how": "read from SSB's metadata and the rows typed from the report; the report itself was not at hand"
+ },
+ "review_status": "unreviewed",
+ "reviewed_by": null,
+ "measures": [
+  {
+   "indicator": "M22-01",
+   "table": "13533",
+   "table_from": "project",
+   "table_in_report": null,
+   "contents": {
+    "figure": "KOSergoaarsverk0000"
+   },
+   "dimensions": {},
+   "rule": {
+    "kind": "above_zero"
+   },
+   "question": "Does the kommune have any man-years of ergoterapeut?",
+   "note": "One of the five occupations of the indicator. SSB counts man-years at the host kommune only, so a kommune that shares an ergoterapeut with others can show zero and still have one attached."
+  },
+  {
+   "indicator": "M22-01",
+   "table": "13533",
+   "table_from": "project",
+   "table_in_report": null,
+   "contents": {
+    "figure": "KOSjordmortilbud0000"
+   },
+   "dimensions": {},
+   "rule": {
+    "kind": "yes_no"
+   },
+   "question": "Does the kommune have a jordmor, employed, shared or bought?",
+   "note": "One of the five occupations of the indicator. SSB's own yes or no."
+  },
+  {
+   "indicator": "M22-02",
+   "table": "13533",
+   "table_from": "project",
+   "table_in_report": null,
+   "contents": {
+    "figure": "KOShfutilbudtxt0000"
+   },
+   "dimensions": {},
+   "rule": {
+    "kind": "yes_no"
+   },
+   "question": "Does the kommune have a health station for young people?",
+   "note": "SSB's own yes or no."
+  },
+  {
+   "indicator": "M22-18",
+   "table": "13533",
+   "table_from": "project",
+   "table_in_report": null,
+   "contents": {
+    "figure": "KOSpsykologtilbu0000"
+   },
+   "dimensions": {},
+   "rule": {
+    "kind": "yes_no"
+   },
+   "question": "Does the kommune have psychologist competence, employed, shared or bought?",
+   "note": "SSB's own yes or no."
+  },
+  {
+   "indicator": "M22-19",
+   "table": "12058",
+   "table_from": "report",
+   "table_in_report": "12058",
+   "contents": {},
+   "dimensions": {},
+   "rule": null,
+   "question": null,
+   "note": "The table gives man-years for prevention per 1000 residents. What is enough stands in the regulation and is not a yes or no in the table; no count is made."
+  },
+  {
+   "indicator": "M22-20",
+   "table": "12058",
+   "table_from": "report",
+   "table_in_report": "12058",
+   "contents": {},
+   "dimensions": {},
+   "rule": null,
+   "question": null,
+   "note": "The table gives man-years for readiness per 1000 residents. It says nothing of response times; no count is made."
+  },
+  {
+   "indicator": "M22-21",
+   "table": "11787",
+   "table_from": "project",
+   "table_in_report": null,
+   "contents": {
+    "figure": "KOSVREGSikkerhet0001",
+    "whole": "KOSVREGVannverk0000"
+   },
+   "dimensions": {},
+   "rule": {
+    "kind": "all_of"
+   },
+   "question": "Do all the kommune's own waterworks have a readiness plan?",
+   "note": "The report names table 11787 for the indicator beside this one (M22-22). A kommune with no waterworks of its own is left out."
+  },
+  {
+   "indicator": "M22-22",
+   "table": "11787",
+   "table_from": "report",
+   "table_in_report": "11787",
+   "contents": {},
+   "dimensions": {},
+   "rule": null,
+   "question": null,
+   "note": "The table gives hours without water that were not planned. The section sets no number of hours; no count is made."
+  },
+  {
+   "indicator": "M22-24",
+   "table": "13124",
+   "table_from": "project",
+   "table_in_report": "07420",
+   "contents": {
+    "figure": "KOStilsynbyggsak0027"
+   },
+   "dimensions": {
+    "KOKftilsyn0000": "aialt"
+   },
+   "rule": {
+    "kind": "above_zero"
+   },
+   "question": "Did the kommune report at least one supervision after plan- og bygningsloven § 25-1 in the year?",
+   "note": "Our row gives table 07420 for the report's figure. At SSB, 07420 is a closed table of construction enterprises and has no supervision in it. SSB's own label on the cell used here names § 25-1. The section asks for supervision on a scale that can reveal breaches; one supervision is not that, and none is not proof of a breach. For 2025, 117 kommuner have SSB's mark '.' in every supervision cell read, so whether they did any is not known, and the kommuner with 0 here all report supervision of another kind."
+  },
+  {
+   "indicator": "M22-25",
+   "table": "13026",
+   "table_from": "project",
+   "table_in_report": "13124",
+   "contents": {
+    "figure": "KOSgjennomsnitts0000",
+    "cases": "KOSbehandletsokn0000"
+   },
+   "dimensions": {
+    "KOKctype0000": "5"
+   },
+   "rule": {
+    "kind": "at_most",
+    "limit": 21
+   },
+   "question": "Was the kommune's average time for an application for start of work 21 calendar days or less?",
+   "note": "Our row gives table 13124, which has supervision and no case times. The section gives three weeks for each case; an average within three weeks can hide late cases, and it does not show when an application was complete."
+  },
+  {
+   "indicator": "M22-26",
+   "table": "13026",
+   "table_from": "project",
+   "table_in_report": "13124",
+   "contents": {
+    "figure": "KOSgjennomsnitts0000",
+    "cases": "KOSbehandletsokn0000"
+   },
+   "dimensions": {
+    "KOKctype0000": "7"
+   },
+   "rule": {
+    "kind": "at_most",
+    "limit": 21
+   },
+   "question": "Was the kommune's average time for a completion certificate 21 calendar days or less?",
+   "note": "Our row gives table 13124, which has supervision and no case times. The section gives three weeks for each case; an average within three weeks can hide late cases, and it does not show when the documents were complete."
+  },
+  {
+   "indicator": "M22-31",
+   "table": "12594",
+   "table_from": "report",
+   "table_in_report": "12594, 13118",
+   "contents": {
+    "figure": "KOSomfplanbehand0026"
+   },
+   "dimensions": {},
+   "rule": {
+    "kind": "year_after",
+    "year": 2023
+   },
+   "question": "Was the planning strategy in force adopted after the election year 2023?",
+   "note": "The section asks for one in each election period, within a year of the council's constitution. The table gives a year and no date, so 2023 can be before or after the election and is counted as cannot tell. Must be changed after the election of 2027."
+  },
+  {
+   "indicator": "M22-33",
+   "table": "12594",
+   "table_from": "report",
+   "table_in_report": "12594",
+   "contents": {
+    "figure": "KOSomfplanbehand0017"
+   },
+   "dimensions": {},
+   "rule": {
+    "kind": "yes_no"
+   },
+   "question": "Is the economic plan part of the action part of the municipal plan?",
+   "note": "SSB's own yes or no. The section says that the economic plan can be part of the action part; it does not say that it must."
+  }
+ ]
+}

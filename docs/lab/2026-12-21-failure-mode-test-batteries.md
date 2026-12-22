@@ -62,13 +62,13 @@ The batteries do not depend on each other. Give each to its own subagent with th
 - Type five of the failing citations into the portal's search. Report where each lands (#223).
 
 **B-4 Duty reader against outside gold** (F-08, F-09). Repository and full graph.
-- `python core/ontology/lab/run_failure_batteries.py constructions --out /tmp/b4`. Today 10 of 17 right, no false marks.
+- `python core/ontology/lab/run_failure_batteries.py constructions --out /tmp/b4`. With version 2 of the reader (#254) 16 of 17 right, no false marks; the passive that names nobody is not read. Version 1 had 10 of 17.
 - `python core/ontology/lab/run_failure_batteries.py duty-misses GRAPH.json --out /tmp/b4`. Report `unmarked_by_form` and `laws_with_most_unmarked_forms`. Read the 15 sampled sections for `kommune_body_as_subject` and `passive_duty` and say how many put a duty on the kommune. That count is the evidence #254 needs.
 - With PR 239 merged: `run_report_requirements.py` and compare `law_sections_not_marked` with the forms found here.
 
 **B-5 Model answers** (F-10, F-11). Repository and full graph.
 - `pytest -q tests/test_model_text_gate.py`. The gate (`ogl_publish.modeltext`, #256) lets a stored draft into a build only when its citations, its quotes and the premise of its question hold.
-- `python core/ontology/lab/run_model_text_gate.py questions GRAPH.json --out /tmp/b5`. Report `drawn`, `drawn_wrong` and `written`. On the packs of 19 Dec 2026 the gate finds all 126 drawn false premises and none in 40 controls, and 18 of 21 written ones with none found in 6 true ones. The drawn questions have one form per kind, so they test names and graph, not how people write.
+- `python core/ontology/lab/run_model_text_gate.py questions GRAPH.json --out /tmp/b5`. Report `drawn`, `drawn_wrong` and `written`. On the packs of 19 Dec 2026 the gate finds all 166 drawn false premises (40 of them a ledd the section does not have) and none in 80 controls, and 18 of 21 written ones with none found in 6 true ones. The drawn questions have one form per kind, so they test names and graph, not how people write.
 - `python core/ontology/lab/run_model_text_gate.py score GRAPH.json DRAFTS.jsonl --out /tmp/b5` gives the share a model corrected or declined. BLOCKED until #201 has a model's drafts; no model has been scored.
 - Check that no page shows model text without the AI mark (rule 4).
 
@@ -79,6 +79,7 @@ The batteries do not depend on each other. Give each to its own subagent with th
 
 **B-7 Everyone can use it** (F-15, F-16). Live portal, 375 px and desktop.
 - For each route (kommune page, section page, lab, forms, search): keyboard-only walk, visible focus, table headers with scope, text for icons, `lang="nb"`, contrast; run axe-core in the browser session and report the count per route.
+  `node scripts/accessibility_check.mjs ADDRESS --axe axe.min.js` does this for every route (#257). Contrast that axe-core cannot decide is measured from the picture the browser draws (#390); a person still has to look at what it lists as "to look at".
 - Scan rendered text for ids (`law:`, `section:`, `kommune_duty:`), all-caps codes and underscores (#224, #226).
 
 **B-8 No person exposed** (F-17, F-18). Repository and live portal.

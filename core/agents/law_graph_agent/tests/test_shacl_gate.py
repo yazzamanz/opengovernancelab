@@ -179,3 +179,16 @@ def test_all_three_injected_defects_are_caught(valid_graph: dict):
         "D3": bool(validate_graph_shacl(d3)),
     }
     assert caught == {"D1": True, "D2": True, "D3": True}, caught
+
+
+def test_hjemmel_in_text_has_the_endpoints_of_a_basis(valid_graph: dict):
+    """Issue #174: "hjemmel i" in running text is a type of its own, held by the same endpoint rules as HJEMLER."""
+    section = next(node["id"] for node in valid_graph["nodes"] if node["type"] == "section")
+    chapter = next(node["id"] for node in valid_graph["nodes"] if node["type"] == "chapter")
+    law = _law(valid_graph)["id"]
+    for source, target, passes in ((section, law, True), (_reference_id(valid_graph), law, False), (section, chapter, False)):
+        graph = _clone(valid_graph)
+        graph["edges"].append({"id": "edge:HJEMMEL_IN_TEXT:x:y:96", "type": "HJEMMEL_IN_TEXT", "from": source, "to": target})
+        errors = validate_graph_shacl(graph)
+        assert (errors == []) is passes, (source, target, errors)
+        assert passes or any("HJEMMEL_IN_TEXT" in e for e in errors), errors

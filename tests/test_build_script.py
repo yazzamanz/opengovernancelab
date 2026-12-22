@@ -70,6 +70,9 @@ def test_the_build_script_passes_every_input_the_build_takes():
     script = SCRIPT.read_text("utf-8")
     call = script[script.index("-m ogl_publish build"):]
     call = call[:call.index("--publish")]
+    # The publishers' documents are passed by a list the script fills with the files that are in the stored copy.
+    assert '"${publishers[@]}"' in call
+    call += " ".join(re.findall(r"publishers\+=\((--[a-z-]+) ", script))
     missing = sorted(option for option in options if option not in call)
     assert not missing, f"the build script does not pass {missing}"
 
@@ -89,6 +92,9 @@ case "$*" in
   *run_asserted.py*) mkdir -p "$4" && : > "$4/service_law_links_asserted.jsonl" ;;
   *"-m ogl_ontology.duties"*) out="${@: -1}"; mkdir -p "$out" && : > "$out/kommune_duty_sections.jsonl" ;;
   *"-m lovtidend origin"*) out="${@: -1}"; mkdir -p "$out" && : > "$out/law_origin.jsonl" ;;
+  *"-m kor duties"*) out="${@: -1}"; mkdir -p "$out" && : > "$out/kor_duties.jsonl" ;;
+  *"-m lovtidend in-force"*) out="${@: -1}"; mkdir -p "$out" && : > "$out/in_force_decrees.jsonl" ;;
+  *"-m lovtidend changes"*) out="${@: -1}"; mkdir -p "$out" && : > "$out/law_changes.jsonl" ;;
   *"-m lovtidend local"*) echo "$*" > "$CALLS"; exit 3 ;;
 esac
 exit 0
@@ -127,3 +133,12 @@ def test_the_build_script_passes_the_local_regulations_the_connector_wrote():
     script = SCRIPT.read_text("utf-8")
     assert script.index("-m lovtidend local") < script.index("-m ogl_publish build")
     assert '--local-regulations "$WORK/local-regulations/local_regulations.jsonl"' in script
+
+
+def test_the_build_script_reads_lovtidends_in_force_decrees_from_the_packs_it_has():
+    """Issue #283: the same packs as for where each act came from, read before the build, and the file handed to it."""
+    script = SCRIPT.read_text("utf-8")
+    line = next(x for x in script.splitlines() if "-m lovtidend in-force" in x)
+    assert '"${lovtidend_packs[@]}"' in line and '--out "$WORK/in-force"' in line
+    assert script.index("lovtidend_packs+=") < script.index(line) < script.index("-m ogl_publish build")
+    assert '--in-force-decrees "$WORK/in-force/in_force_decrees.jsonl"' in script

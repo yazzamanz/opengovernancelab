@@ -43,8 +43,68 @@ async function measure(width, hash) {
   frame.remove();
   return out;
 }
+// The picture on a page of a document, a section, a form or an EU act, built by the page's own focusGraph with a given
+// number of boxes around the centre: the pairs of boxes that lie on top of each other in it (issue #309), the lines that
+// run behind a box they do not end at (issue #335), and the kinds of link whose boxes stand on both sides of the centre.
+function picture(win, doc, groups) {
+  const figure = win.focusGraph({ label: "midten", sub: "" }, groups);
+  doc.getElementById("view").append(figure);
+  const svg = figure.querySelector("svg"), view = svg.viewBox.baseVal;
+  const boxes = [...svg.querySelectorAll("rect")].map(r => r.getBBox());
+  let overlaps = 0, outside = 0;
+  for (const [i, a] of boxes.entries()) {
+    if (a.x < 0 || a.y < 0 || a.x + a.width > view.width || a.y + a.height > view.height) outside++;
+    for (const b of boxes.slice(i + 1)) if (a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height) overlaps++;
+  }
+  // The boxes and the lines are drawn in the same order, and the centre's box last. A line may touch its own box and the centre's.
+  let behind = 0;
+  for (const [i, line] of [...svg.querySelectorAll("line")].entries()) {
+    const [x1, y1, x2, y2] = ["x1", "y1", "x2", "y2"].map(n => +line.getAttribute(n));
+    boxes.forEach((b, j) => {
+      if (j === i || j === boxes.length - 1) return;
+      for (let t = 0; t <= 1; t += 1 / 1000) {
+        const x = x1 + (x2 - x1) * t, y = y1 + (y2 - y1) * t;
+        if (x > b.x && x < b.x + b.width && y > b.y && y < b.y + b.height) { behind++; return; }
+      }
+    });
+  }
+  const sides = {};
+  [...svg.querySelectorAll("a")].forEach((a, i) => { if (i < boxes.length - 1) (sides[a.getAttribute("aria-label").split(":")[0]] ||= new Set()).add(Math.sign(boxes[i].x + boxes[i].width / 2 - view.width / 2)); });
+  const split = Object.values(sides).filter(s => s.has(-1) && s.has(1)).length;
+  figure.remove();
+  return { boxes: boxes.length, overlaps, outside, behind, split };
+}
+// The lines of text in a picture's boxes that come closer than 4 units to the side of their box, or pass it (issue #333).
+function labels(win, doc) {
+  const long = "Helse- og omsorgstjenesteloven med tilhørende forskrifter", wide = "M".repeat(60), narrow = "i".repeat(30);
+  const figure = win.focusGraph({ label: long, sub: wide }, [{ key: "henviser", nodes: [{ label: long, sub: long, hash: "bidra" }, { label: wide, sub: wide, hash: "bidra" }, { label: narrow, sub: "kort", hash: "bidra" }] }]);
+  doc.getElementById("view").append(figure);
+  const texts = [...figure.querySelectorAll("svg text")];
+  const out = { texts: texts.length, past: texts.filter(t => {
+    const box = t.parentNode.querySelector("rect").getBBox(), line = t.getBBox();
+    return line.x < box.x + 4 || line.x + line.width > box.x + box.width - 4;
+  }).map(t => t.textContent), whole: texts.map(t => t.textContent).filter(t => !t.endsWith("…")) };
+  figure.remove();
+  return out;
+}
+async function pictures() {
+  const frame = document.createElement("iframe");
+  frame.src = "index.html";
+  document.body.append(frame);
+  await new Promise(r => frame.addEventListener("load", r));
+  const win = frame.contentWindow, doc = frame.contentDocument;
+  const nodes = n => Array.from({ length: n }, (_, i) => ({ label: "boks " + i, sub: "under", hash: "bidra" }));
+  const view = (...sizes) => sizes.map(([key, max, more]) => ({ key, max, nodes: nodes(max + (more ? 1 : 0)) }));
+  const out = { width: 0, hash: "pictures", labels: labels(win, doc),
+    counts: Array.from({ length: 40 }, (_, i) => picture(win, doc, view(["henviser", i + 1, false]))),
+    // every group of the view full, and each group that can be cut short also with its "til" box
+    section: picture(win, doc, view(["over", 1], ["hjemmel", 4, true], ["hjemmeltekst", 2, true], ["henviser", 4, true], ["endrer", 2, true], ["ut", 3, true], ["eu", 3, true], ["skjema", 3, true])),
+    document: picture(win, doc, view(["paragraf", 4, true], ["hjemmel", 3, true], ["hjemmeltekst", 2, true], ["henviser", 3, true], ["eu", 3, true], ["sistendret", 1, true], ["skjema", 3, true])) };
+  frame.remove();
+  return out;
+}
 (async () => {
-  const all = [];
+  const all = [await pictures()];
   for (const hash of VIEWS) for (const width of WIDTHS) all.push(await measure(width, hash));
   document.getElementById("measured").textContent = JSON.stringify(all);
 })().catch(error => { document.getElementById("measured").textContent = JSON.stringify({ error: String(error.stack || error) }); });

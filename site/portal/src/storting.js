@@ -97,7 +97,7 @@ async function changesView() {
   try { feeds = (await api("/build")).data.feeds || []; } catch (error) { feeds = []; }
   const feedWords = { "feed/changes.xml": "alle endrede lover og forskrifter", "feed/changes-with-forms.xml": "bare dem som skjemaer hviler på" };
   visit("Sist endret");
-  show(trailBar(), el("p", { class: "overline" }, "Verdieksempel 5 · første steg mot varsling"), el("h1", { class: "small" }, "Sist endrede lover og forskrifter"),
+  show(trailBar(), el("p", { class: "overline" }, "Første steg mot varsling"), el("h1", { class: "small" }, "Sist endrede lover og forskrifter"),
     el("p", { class: "lead" }, "Dokumentene er ordnet etter dagen siste endring gjelder fra, nyeste først, med det som henger på hvert av dem. Listen bygger på det Lovdatas filer selv sier om endringer."),
     el("p", { class: "soft" }, "For lover står det hvor mange paragrafer som nevner endringen i sin note. For forskrifter står det ikke: notene under forskrifter er ikke lest. ",
       link("changed-sections", "Se paragrafene samlet, med skjemaene som hviler på dem"), "."),
@@ -111,8 +111,8 @@ async function changesView() {
 function restsOn(r) {
   const parts = [];
   if (r.forms) parts.push(el("strong", {}, number(r.forms) + (r.forms === 1 ? " skjema oppgir" : " skjemaer oppgir") + " paragrafen som lovhjemmel"));
-  if (r.service_types) parts.push([number(r.service_types) + (r.service_types === 1 ? " tjenestetype er" : " tjenestetyper er") + " lest ut av den ", el("span", { class: "tag draft" }, "Ikke validert")]);
-  if (r.duty_candidates) parts.push(["mulig kommuneplikt ", el("span", { class: "tag draft" }, "Ikke validert")]);
+  if (r.service_types) parts.push([number(r.service_types) + (r.service_types === 1 ? " tjenestetype er" : " tjenestetyper er") + " lest ut av den ", el("span", { class: "tag draft merke-ikke-validert" }, "Ikke validert")]);
+  if (r.duty_candidates) parts.push(["mulig kommuneplikt ", el("span", { class: "tag draft merke-ikke-validert" }, "Ikke validert")]);
   return parts.length ? parts.map((x, i) => [i ? " · " : "", x]) : null;
 }
 const sectionWords = r => /^art\.?\s/i.test(r.section_title || "") ? sectionName(r.number) : sectionLabel(r.number, r.section_title, "art. ");
@@ -133,7 +133,7 @@ async function changedSectionsView(on) {
   const counts = { forms: t.with_forms, "service-types": t.with_service_types, duties: t.with_duty_candidates };
   const choice = (key, words, n) => (key || null) === (on || null) ? el("strong", {}, words + " (" + number(n) + ")") : link("changed-sections" + (key ? "/" + key : ""), words + " (" + number(n) + ")");
   visit("Endrede paragrafer");
-  show(trailBar(), el("p", { class: "overline" }, "Verdieksempel 5 · varsel når en lov endres"), el("h1", { class: "small" }, "Paragrafer der noten nevner lovens siste endring"),
+  show(trailBar(), el("p", { class: "overline" }, "Varsel når en lov endres"), el("h1", { class: "small" }, "Paragrafer der noten nevner lovens siste endring"),
     el("p", { class: "lead" }, "Lovens hode sier hvilken lov som endret den sist, og noten under en paragraf sier hvilke lover som har endret paragrafen. Her står paragrafene der de to nevner samme lov: "
       + number(t.sections) + " paragrafer i " + number(t.laws) + " lover, nyeste endring først."),
     el("p", {}, "Eier du et skjema eller en tjeneste som hviler på en av dem, er det endringen du bør lese. Tallene sier bare at noe er knyttet til paragrafen, ikke at endringen betyr noe for det."),

@@ -100,6 +100,14 @@ class _Writer:
         return len(data)
 
 
+def _marks(row: Any) -> list[Any]:
+    """The last places of a reference row in a document's file: the own section number of a marked link (issue #313), and
+    where a link outside the sections stands (issue #312). Most rows have neither, and end before them."""
+    if row["place"] is not None:
+        return [row["own_section_number"], row["place"]]
+    return [row["own_section_number"]] if row["own_section_number"] is not None else []
+
+
 def _rows(db: sqlite3.Connection, sql: str, args: tuple[Any, ...] = ()) -> list[sqlite3.Row]:
     return db.execute(sql, args).fetchall()
 
@@ -129,8 +137,10 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
     # --- documents -----------------------------------------------------------------------------------------
     documents = _rows(db, 'SELECT * FROM "document" ORDER BY id')
     titles = {d["id"]: (d["title"], d["short_title"]) for d in documents}
+    decrees = api.decrees_in_force(db)  # what Lovtidend's decrees say of a law the field does not call wholly in force (issue #283)
     writer.write("data/documents.json", [[d["id"], d["kind"], d["lov_id"], d["title"], d["short_title"], d["sections"], d["referred_by"],
-                                           d["referred_by_all"], d["referred_by_others"], d["in_force_state"], d["in_force_next"]] for d in documents])
+                                           d["referred_by_all"], d["referred_by_others"], d["in_force_state"], d["in_force_next"],
+                                           api.brief_decree(decrees, d["id"])] for d in documents])
 
     # --- sections by number, for search results --------------------------------------------------------------
     order: dict[str, int] = {}
@@ -180,6 +190,8 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
 
     has_screening = bool(_rows(db, "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'document_indicator'"))
     has_origin = bool(_rows(db, "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'act_origin'"))
+    has_markings = api.has_markings(db)
+    marked_from = api.every_act_marked_from(db) if has_markings else None
     # Where an act came from, by act: a document's file carries those of the acts it names and its own.
     origins = {r["act_id"]: api._origin(dict(r)) for r in db.execute(api.origin_select(db))} if has_origin else {}
     has_cases = api._has_table(db, "storting_case")
@@ -190,12 +202,12 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
     for document in documents:
         key = document["id"]
         chapters = _rows(db, 'SELECT id, parent_chapter_id, number, title FROM "chapter" WHERE document_id = ? ORDER BY id', (key,))
-        sections = _rows(db, 'SELECT id, ordinal, chapter_id, number, number_first, number_last, title, status, source_anchor, text, referred_by '
+        sections = _rows(db, 'SELECT id, ordinal, chapter_id, number, number_first, number_last, title, status, source_anchor, lovdata_url, lovdata_url_built_by, text, referred_by '
                              'FROM "section" WHERE document_id = ? ORDER BY ordinal', (key,))  # the order of the source
-        incoming = _rows(db, 'SELECT r.id, r.type, r.from_document_id, r.from_section_id, s.number AS from_section_number, r.to_id, r.evidence '
+        incoming = _rows(db, 'SELECT r.id, r.type, r.from_document_id, r.from_section_id, s.number AS from_section_number, r.to_id, r.evidence, r.own_section_number, r.place '
                              'FROM "reference" AS r LEFT JOIN "section" AS s ON s.id = r.from_section_id WHERE r.to_document_id = ? ORDER BY r.id', (key,))
         outgoing = _rows(db, 'SELECT r.id, r.type, r.from_section_id, r.to_id, r.to_kind, r.to_document_id, s.number AS to_section_number, '
-                             "r.citation, r.href, r.evidence FROM \"reference\" AS r LEFT JOIN \"section\" AS s ON s.id = r.to_id AND r.to_kind = 'section' "
+                             "r.citation, r.href, r.evidence, r.own_section_number, r.place FROM \"reference\" AS r LEFT JOIN \"section\" AS s ON s.id = r.to_id AND r.to_kind = 'section' "
                              'WHERE r.from_document_id = ? ORDER BY r.id', (key,))
         acts = _rows(db, 'SELECT act, mentions, carries_out, names FROM "eu_act_document" WHERE document_id = ? ORDER BY act', (key,))
         in_sections: dict[str, list[list[Any]]] = defaultdict(list)
@@ -205,16 +217,27 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
             in_sections[row["section_id"]].append([row["act"], row["mentions"], row["carries_out"], row["names"]])
         # A section's history: the acts its note names, newest first. The note's own words are long and the same for every
         # act it names, so each note is written once per section and the rows point at it by place.
-        history: dict[str, dict[str, list[Any]]] = {}
+        # With the acts' own markings in the build, each section's rows are those of the API: the note's acts, and the acts that mark the
+        # section while the note leaves them out (issue #206). A row of the second kind has no note, and its place is null.
+        noted: dict[str, list[dict[str, Any]]] = defaultdict(list)
         for row in db.execute('SELECT c.section_id, c.id, c.act_id, c.act_href, c.act_date, c.role, c.note, d.title AS act_title, d.short_title AS act_short_title '
                               'FROM "section_change" AS c LEFT JOIN "document" AS d ON d.id = c.act_id WHERE c.document_id = ? AND c.section_id IS NOT NULL '
                               "ORDER BY c.section_id, COALESCE(c.act_date, '') DESC, c.id", (key,)):
             entry = dict(row)
-            of_section = history.setdefault(entry.pop("section_id"), {"notes": [], "rows": []})
-            note = entry.pop("note")
-            if note not in of_section["notes"]:
-                of_section["notes"].append(note)
-            of_section["rows"].append({**entry, "note": of_section["notes"].index(note)})
+            noted[entry.pop("section_id")].append(entry)
+        marks: dict[str, list[dict[str, Any]]] = defaultdict(list)
+        if has_markings:
+            for row in db.execute(api.MARKING_ROW + " WHERE m.document_id = ?" + api.MARKING_ORDER, (key,)):
+                marks[row["section_id"]].append(dict(row))
+        history: dict[str, dict[str, list[Any]]] = {}
+        for section_id in sorted(set(noted) | set(marks)):
+            rows = api.history_with_markings(section_id, noted[section_id], marks[section_id]) if has_markings else noted[section_id]
+            of_section = history.setdefault(section_id, {"notes": [], "rows": []})
+            for entry in rows:
+                note = entry["note"]
+                if note is not None and note not in of_section["notes"]:
+                    of_section["notes"].append(note)
+                of_section["rows"].append({**entry, "note": None if note is None else of_section["notes"].index(note)})
         indicators = [dict(r) for r in db.execute('SELECT i.*, s.number, s.title FROM "section_indicator" AS i JOIN "section" AS s ON s.id = i.section_id '
                                                   'WHERE i.document_id = ? ORDER BY s.ordinal', (key,))] if has_screening else None
         last_change = [dict(r) for r in _rows(db, 'SELECT document_id, ordinal, act_id, act_href, from_date, in_force, sections_naming_the_act '
@@ -223,17 +246,17 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         comments: dict[str, list[dict[str, Any]]] = defaultdict(list)
         if has_comments:
             for row in db.execute('SELECT c.* FROM "rundskriv_comment" AS c JOIN "section" AS s ON s.id = c.section_id WHERE c.document_id = ? '
-                                  'ORDER BY s.ordinal, c.issuer, c.rundskriv', (key,)):
+                                  'ORDER BY s.ordinal, c.issuer, c.rundskriv, c.id', (key,)):
                 comments[row["section_id"]].append(dict(row))
         named_here = {key, *(r["act_id"] for r in last_change), *(r["act_id"] for of_section in history.values() for r in of_section["rows"])}
         size = writer.write(f"data/doc/{file_name(key)}.json", {
             "build": manifest["build_id"],  # every document file names its build, so one kept by a cache from an older build is seen
-            "document": api.document_row(dict(document)),
+            "document": api.document_with_decrees(dict(document), decrees),
             "chapters": [list(c) for c in chapters],
             "sections": [dict(s) for s in sections],
-            "referred_by": [[r["type"], r["from_document_id"], r["from_section_id"], r["from_section_number"], r["to_id"], r["evidence"]] for r in incoming],
+            "referred_by": [[r["type"], r["from_document_id"], r["from_section_id"], r["from_section_number"], r["to_id"], r["evidence"], *_marks(r)] for r in incoming],
             "refers_to": [[r["type"], r["from_section_id"], r["to_id"], r["to_kind"], r["to_document_id"], r["to_section_number"], r["citation"],
-                           r["href"], r["evidence"]] for r in outgoing],
+                           r["href"], r["evidence"], *_marks(r)] for r in outgoing],
             "eu_acts": [list(a) for a in acts],
             "section_eu_acts": in_sections,  # section id -> the EU acts linked from inside it
             "section_changes": history,       # section id -> {notes: the notes' words, rows: the acts named, newest first, each with the place of its note}
@@ -282,7 +305,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
     has_services = api._has_table(db, "service_type")
     if has_services:
         writer.write("data/service_types.json", api.service_types_of(db))
-        writer.write("data/catalogue_services.json", [dict(r) for r in db.execute('SELECT * FROM "catalogue_service" ORDER BY id')])
+        writer.write("data/catalogue_services.json", api.catalogue_services_of(db))
         # The slice the Explore view draws (issue #185): the same function the API's /v1/explore answers with.
         writer.write("data/explore.json", {"build": manifest["build_id"], **api.explore_graph(db)})
 
@@ -295,6 +318,21 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
     has_duties = bool(_rows(db, "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'duty_candidate'"))
     if has_duties:
         writer.write("data/duties.json", [api._duty(dict(r)) for r in db.execute(api.DUTY_ROW + " ORDER BY c.document_id, s.ordinal")])
+
+    # --- sections that ask a kommune to report, document or keep a register: every row, those of laws first (only when the build has them) ---
+    has_reporting = api._has_table(db, "reporting_duty")
+    if has_reporting:
+        writer.write("data/reporting_duties.json", [api._reporting(dict(r)) for r in db.execute(api.REPORTING_ROW + api.REPORTING_ORDER)])
+
+    # --- the reporting duties KOR states, each with its legal bases (only when the build has them) ---
+    has_kor = api._has_table(db, "kor_duty")
+    if has_kor:
+        writer.write("data/kor_duties.json", api.kor_duties_of(db))
+
+    # --- supervision and sanctions a kommune can meet: every row, those over a kommune first (only when the build has them) ---
+    has_supervision = api._has_table(db, "supervision_power")
+    if has_supervision:
+        writer.write("data/supervision_powers.json", [api._supervision(dict(r)) for r in db.execute(api.SUPERVISION_ROW + api.SUPERVISION_ORDER)])
 
     # --- counts for screening: one row per document that has at least one count (only when the build has them) ------
     if has_screening:
@@ -320,6 +358,10 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         f": {', '.join(too_common)}. In a search with other words, the other words decide." if too_common else "; no word in this build does.")
     local = {too_common_en: f"Et ord som står i mer enn {TOO_COMMON} paragrafer, søkes det ikke etter" + (
         f": {', '.join(too_common)}. I et søk med andre ord er det de andre ordene som avgjør." if too_common else "; ingen ord i dette bygget gjør det.")}
+    history_is = api.marking_caveat(marked_from)[0] if has_markings else api.NOTE_NOT_COMPLETE
+    if has_markings:
+        local[history_is] = api.marking_caveat(marked_from)[1]
+    duty_marks = (("law", ""), ("forskrift", "_in_regulations"))  # reader.js names what it asks for with these
     caveats = {
         "section": [api.NOT_LEGAL_ADVICE, api.CURRENT_LAW_ONLY],
         "references": [api.REFERENCES_COVER, api.CURRENT_LAW_ONLY],
@@ -328,7 +370,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "search_titles": [api.SEARCH_WORDS, api.SEARCH_LANGUAGE, api.CURRENT_LAW_ONLY],  # titles are read from documents.json, not the word index
         "cite": [api.CITE_READS, api.CURRENT_LAW_ONLY],  # a citation read against documents.json and the document's own file (issue #223)
         "changes": [api.CHANGES_ARE, api.CHANGES_REACH, api.CURRENT_LAW_ONLY] + ([api.FORMS_LICENCE] if has_forms else []),
-        "section_changes": [api.CHANGES_ARE, api.NOTE_NOT_COMPLETE] + ([api.ORIGIN_IS] if has_origin else []) + [api.CURRENT_LAW_ONLY],
+        "section_changes": [api.CHANGES_ARE, history_is] + ([api.ORIGIN_IS] if has_origin else []) + [api.CURRENT_LAW_ONLY],
         "document_changes": [api.CHANGES_ARE] + ([api.ORIGIN_IS] if has_origin else []),
         "document_origin": [api.ORIGIN_IS],
         "changed_sections": ([*api._changed_caveats(db), api.CURRENT_LAW_ONLY] if has_changed else []),
@@ -340,38 +382,53 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "service_area_kommuner": [api.SERVICE_FIGURES], "service_area_kommune": [api.FORECAST_IS, api.COST_ELEMENTS, api.SERVICE_FIGURES],
         "screening": [api.SCREENING_IS, api.SCREENING_OVERLAP, api.SCREENING_LIMITS, api.CURRENT_LAW_ONLY] + ([api.FORMS_LICENCE] if has_forms else []) + ([api.DUTIES_ARE] if has_duties else []),
         "document_screening": [api.SCREENING_IS, api.SCREENING_OVERLAP, api.SCREENING_LIMITS] + ([api.FORMS_LICENCE] if has_forms else []) + ([api.DUTIES_ARE] if has_duties else []),
-        "duties": [api.DUTIES_ARE, api.DUTIES_MEASURED, api.CURRENT_LAW_ONLY],
-        "document_duties": [api.DUTIES_ARE, api.DUTIES_MEASURED],
+        **{"duties" + mark: [api.DUTIES_ARE, api.DUTIES_BY_KIND[kind][1], api.DUTY_KINDS_ARE, api.DUTIES_COMPARED, api.CURRENT_LAW_ONLY] for kind, mark in duty_marks},
+        **{"document_duties" + mark: [api.DUTIES_ARE, api.DUTIES_BY_KIND[kind][1], api.DUTY_KINDS_ARE] for kind, mark in duty_marks},
+        "reporting_duties": ([api.REPORTING_IS, api.REPORTING_MEASURED, api.CURRENT_LAW_ONLY] if has_reporting else []),
+        "kor_duties": ([api.KOR_IS, api.KOR_FIGURES, api.FORMS_NOT_IN_PACK] if has_kor else []),
+        "supervision_powers": ([api.SUPERVISION_IS, api.SUPERVISION_MEASURED, api.CURRENT_LAW_ONLY] if has_supervision else []),
         "forms": [api.FORMS_ARE, api.FORMS_LICENCE],
         "forms_list": [api.FORMS_ARE, api.FORMS_LICENCE],
         "form": [api.FORMS_ARE, api.FORMS_NOT_IN_PACK, api.FORMS_LICENCE],
         "forms_outside": [api.FORMS_NOT_IN_PACK, api.FORMS_ARE, api.FORMS_LICENCE],
+        "form_links": [api.FORMS_ARE, api.FORMS_NOT_IN_PACK, api.FORMS_LICENCE],
         "explore": [api.EXPLORE_IS, api.SERVICE_TYPES_ARE, api.CURRENT_LAW_ONLY],
-        "section_comments": ([api.COMMENTS_ARE] if has_comments else []),
+        "section_comments": (list(api.comments_say(db)[1]) if has_comments else []),
+        "in_force_decrees": [api.DECREES_ARE],  # said beside an answer that holds a decree
     }
     writer.write("data/build.json", {
         "build": {"id": manifest["build_id"], "law_data_as_of": (manifest["notes"].get("law_graph") or {}).get("pack_dates")},
         "provenance": {"law_graph": provenance("document", "section", "reference"), "eu_acts": provenance("eu_act_mention"),
-                       "changes": provenance("document_change", "document", *(("form_link",) if has_forms else ())), "section_changes": provenance("section_change", *(origin_tables if has_origin else ())),
+                       "changes": provenance("document_change", "document", *(("form_link",) if has_forms else ())), "section_changes": provenance("section_change", *(("section_change_marking",) if has_markings else ()), *(origin_tables if has_origin else ())),
                        "document_changes": provenance("document_change", *(origin_tables if has_origin else ())),
                        "document_origin": provenance(*origin_tables, "document"),
                        **({"changed_sections": provenance(*api.CHANGED_TABLES), "document_changed_sections": provenance(*api.CHANGED_TABLES)} if has_changed else {}),
                        "service_types": provenance(*api.SERVICE_TYPE_TABLES), "service_type": provenance(*api.SERVICE_TYPE_TABLES),
-                       "catalogue_services": provenance("catalogue_service"),
+                       "catalogue_services": provenance(*api.CATALOGUE_TABLES),
                        **({"kostra_functions": provenance(*api.kostra_tables(db))} if has_kostra else {}),
                        "service_areas": provenance(*api.area_tables(db)), "service_area": provenance(*api.area_tables(db)),
                        "service_area_kommuner": provenance("service_area_cost_kommune"),
                        **({"service_area_kommune": provenance(*api.FORECAST_TABLES)} if has_service_areas and api._has_table(db, "service_area_forecast_kommune") else {}),
                        "law_decisions": provenance("storting_case_decision", "storting_case"), "law_decision": provenance("storting_case_decision", "storting_case", "storting_vote"),
-                       "duties": provenance("duty_candidate", "document"), "document_duties": provenance("duty_candidate", "section"),
+                       **{"duties" + mark: provenance("duty_candidate", "document") for _, mark in duty_marks},
+                       **{"document_duties" + mark: provenance("duty_candidate", "section") for _, mark in duty_marks},
+                       **({"reporting_duties": provenance("reporting_duty", "section")} if has_reporting else {}),
+                       **({"kor_duties": provenance("kor_duty", "kor_link")} if has_kor else {}),
+                       **({"supervision_powers": provenance("supervision_power", "section")} if has_supervision else {}),
                        "screening": provenance("document_indicator", "document"), "document_screening": provenance("section_indicator", "section"), "forms_list": provenance("form"),
-                       "forms": provenance("form_link", "form"), "form": provenance("form", "form_link"), "forms_outside": provenance("form_link", "form"),
+                       "forms": provenance("form_link", "form"), "form": provenance("form", "form_link"), "forms_outside": provenance("form_link", "form"), "form_links": provenance("form_link", "form"),
                        "explore": provenance(*api.EXPLORE_TABLES),
-                       **({"section_comments": provenance("rundskriv_comment")} if has_comments else {})},
+                       **({"section_comments": provenance("rundskriv_comment")} if has_comments else {}),
+                       **({"in_force_decrees": provenance("in_force_decree")} if api._has_table(db, "in_force_decree") else {})},
         "has_forms": has_forms,
         "feeds": (["feed/changes.xml"] + (["feed/changes-with-forms.xml"] if has_forms else [])) if site_url else [],
         "has_screening": has_screening,
         "has_duties": has_duties,
+        "duty_kinds_tested": {k: {"right_in_test": sorted(v[:2]), "read_in_test": v[2]} for k, v in api.DUTY_KINDS_TESTED.items()} if has_duties else None,
+        "duty_outside_counts": api.DUTY_OUTSIDE_COUNTS if has_duties else None,
+        "has_reporting_duties": has_reporting,
+        "has_kor_duties": has_kor,
+        "has_supervision_powers": has_supervision,
         "has_origin": has_origin,
         "has_law_cases": has_cases,
         "has_service_areas": has_service_areas,
@@ -380,14 +437,17 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "has_changed_sections": has_changed,
         "has_rundskriv_comments": has_comments,
         "origin_known_from": api.ORIGIN_FIRST_YEAR if has_origin else None,
+        "has_markings": has_markings,
+        "every_act_marked_from": marked_from,  # read by the build from the connector's manifest; null without markings
         "caveats": caveats,
         "caveats_nb": {kind: [api.NORWEGIAN.get(c) or local.get(c) or c for c in lines] for kind, lines in caveats.items()},
         "statements": {"references": api.ASSERTED, "eu_acts": api.EU_STATEMENTS, "changes": api.ASSERTED, "section_changes": api.ASSERTED,
                        "document_changes": api.ASSERTED, "document_origin": api.ASSERTED, "law_decisions": api.ASSERTED, "law_decision": api.ASSERTED, "service_areas": api.CURATED, "service_area": api.CURATED, "service_types": api.CURATED_TYPES, "service_type": api.CURATED_TYPES,
-                       "catalogue_services": api.ASSERTED, "kostra_functions": api.KOSTRA_STATEMENTS, "changed_sections": api.CHANGED_STATEMENTS, "document_changed_sections": api.CHANGED_STATEMENTS,
-                       "service_area_kommuner": api.COUNTED_FROM_SSB, "service_area_kommune": api.FORECAST_STATEMENTS, "screening": api.COUNTED, "document_screening": api.COUNTED, "duties": api.SUGGESTED, "document_duties": api.SUGGESTED, "forms": api.FORMS_STATEMENTS, "forms_list": api.FORMS_STATEMENTS, "form": api.FORMS_STATEMENTS,
-                       "forms_outside": api.FORMS_STATEMENTS, "explore": api.EXPLORE_STATEMENTS,
-                       "section_comments": api.ASSERTED},
+                       "catalogue_services": api.CATALOGUE_STATEMENTS, "kostra_functions": api.KOSTRA_STATEMENTS, "changed_sections": api.CHANGED_STATEMENTS, "document_changed_sections": api.CHANGED_STATEMENTS,
+                       "service_area_kommuner": api.COUNTED_FROM_SSB, "service_area_kommune": api.FORECAST_STATEMENTS, "screening": api.COUNTED, "document_screening": api.COUNTED, "forms": api.FORMS_STATEMENTS, "forms_list": api.FORMS_STATEMENTS, "form": api.FORMS_STATEMENTS,
+                       "forms_outside": api.FORMS_STATEMENTS, "form_links": api.FORMS_STATEMENTS, "explore": api.EXPLORE_STATEMENTS,
+                       "section_comments": api.comments_say(db)[0] if has_comments else api.ASSERTED, "supervision_powers": api.SUPERVISION_SUGGESTED, "reporting_duties": api.REPORTING_SUGGESTED, "kor_duties": api.KOR_STATEMENTS,
+                       **{name + mark: api.DUTIES_BY_KIND[kind][0] for name in ("duties", "document_duties") for kind, mark in duty_marks}},
         "notes": manifest["notes"],
         "tables": [{k: t[k] for k in ("table", "rows", "sha256")} for t in manifest["tables"]],
     })
