@@ -173,6 +173,7 @@ def test_the_section_page_asks_for_both_and_sets_them_after_the_guidance():
     page = portal_page(ROOT / "site" / "portal")
     assert page.index("commented ? commentsBlock(commented)") < page.index("rulingsBlock(rulings)") < page.index("remarksBlock(remarks)")
     assert '["domstol", "Høyesterett"' in page and '["regjeringen", "Departementene"' in page
+    assert '"preparatory-works"].map(of => api("/sections/" + enc(id) + "/" + of).catch(notThere)' in page   # a request that failed is never "not there" (issue #449)
 
 
 # --- the ministries' circulars ----------------------------------------------------------------------------------
