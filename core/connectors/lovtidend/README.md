@@ -76,9 +76,9 @@ It writes `local_regulations.jsonl` (37 MB) and `local_regulations.manifest.json
 - **`kommune_name`** and **`kommune_county`**: the kommune and county the header's "Gjelder for" names, when it names exactly one kommune ("Lillesand kommune, Agder") and the level is `kommune`. The name is the pack's, as it was then; the pack gives no kommune number and none is made.
 - **`applies_to`**, **`title`**, **`date`**, **`published`**, **`date_in_force_raw`**, **`changes_documents`**: as the header writes them.
 
-**What the packs gave on 21 December 2026:** 22,713 regulations (21,153 and 1,560). 20,187 have an issuer read; 13,947 are made by a kommune body and 614 by a fylkeskommune body; 13,545 name one kommune. Their headers list 60,494 links of legal basis; 25 are of another shape. On the law graph of that night, 39,193 links land on exactly one section, 7,013 name a whole document, 256 name a section number the document no longer has, and 14,007 name a document that is not in the packs of current law (a repealed law, or a delegation). No link named two sections.
+**What the packs gave on 21 December 2026:** 22,713 regulations (21,153 and 1,560). 20,187 have an issuer read; 13,947 are made by a kommune body and 614 by a fylkeskommune body; 13,545 name one kommune. Their headers list 60,494 links of legal basis; 25 are of another shape. On the law graph of that night, 39,349 links land on exactly one section, 7,013 name a whole document, 100 name a section number that no section of the document has in that graph, and 14,007 name a document that is not in the packs of current law (9,553 a law, 4,454 a regulation). Not being in the packs does not make a document or a section repealed; the packs do not say why it is not there. No link named two sections.
 
-**A regulation missing from the pack of this year is not repealed.** The packs hold regulations as they were announced; whether one is still in force is not in them. Licence as for avd. I.
+**A regulation missing from the pack of this year is not thereby repealed.** The packs hold regulations as they were announced; whether one is still in force is not in them. Licence as for avd. I.
 
 ## When the run fails
 

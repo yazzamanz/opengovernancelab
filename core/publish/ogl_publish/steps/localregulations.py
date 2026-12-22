@@ -84,7 +84,7 @@ LOCAL_REGULATION_BASIS = Table(
         Column("document_id", description="law:… or forskrift:… the link names; empty when the link is of another shape"),
         Column("section_number", description="the number after § in the link, as written; empty when it names a whole document"),
         Column("section_id", description="the section of this build with that number in that document; empty unless placed is section"),
-        Column("placed", nullable=False, description="section: one section of the document in this build has the number; document: "
+        Column("placed", nullable=False, description="section: one section of the document in this build has the number, upper and lower case read alike; document: "
                                                      "the link names the whole document, which is a row; no_such_section: the document "
                                                      "is a row and none of its sections has the number (not thereby repealed); "
                                                      "several_sections: more than one has it, and none is chosen; not_in_build: the "
@@ -114,7 +114,8 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     section_document = {r["id"]: r["document_id"] for r in build.rows("section")}
     numbered: dict[tuple[str, str], list[str]] = {}
     for row in build.rows("section"):
-        numbered.setdefault((row["document_id"], str(row["number"])), []).append(row["id"])
+        # Lovdata writes the letter in a number both ways: § 15a-4 in a link, § 15A-4 in the document.
+        numbered.setdefault((row["document_id"], str(row["number"]).lower()), []).append(row["id"])
     regulations: list[dict[str, Any]] = []
     bases: list[dict[str, Any]] = []
     for record in records:
@@ -123,7 +124,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
         links = record.get("legal_basis") or []
         for ordinal, link in enumerate(links, start=1):
             document, number, section = link.get("document"), link.get("section_number"), None
-            found = numbered.get((document, number), []) if number else []
+            found = numbered.get((document, number.lower()), []) if number else []
             if not link.get("read") or not document:
                 placed = "not_read"
             elif document not in documents:

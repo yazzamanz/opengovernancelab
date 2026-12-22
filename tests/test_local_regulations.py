@@ -200,6 +200,16 @@ def test_a_link_with_two_sections_of_the_same_number_names_neither(tmp_path):
     assert placed["lov/1992-06-26-87/§5"] == ("several_sections", None) and failed(build) == []
 
 
+def test_a_letter_in_a_section_number_is_read_alike_in_upper_and_lower_case(tmp_path):
+    g = graph()
+    next(n for n in g["nodes"] if n["id"] == "section:1963-06-21-23:kapittel-1-paragraf-1")["number"] = "27A"
+    link = local.basis("lov/1963-06-21-23/§27a")   # as a header writes it
+    others = [dict(base_record(), id=f"forskrift:2026-02-11-{n}") for n in (1, 2)]
+    build = make(tmp_path, [base_record(legal_basis=[link]), *others], law_graph=g)
+    row = next(b for b in build.rows("local_regulation_basis") if b["href"] == link["href"])
+    assert (row["placed"], row["section_id"], row["section_number"]) == ("section", "section:1963-06-21-23:kapittel-1-paragraf-1", "27a")
+
+
 def base_record(**more) -> dict:
     r = record("ltii/2026/lf-20260211-0216.xml")
     r["provenance"] = {"file": "ltii/2026/lf-20260211-0216.xml", "pack": "lovtidend-avd2-2026.tar.bz2"}
