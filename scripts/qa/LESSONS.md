@@ -209,3 +209,9 @@ Also checked on this deploy: two acts with the same Lovvedtak (law:2025-04-25-13
 **What happened.** #491 removed every repeated list text (2,540 sections down to 0), and every count check passed. But in 58 sections it moved the words that stand after a list to before it. One section then read as a different rule (law:1948-12-03-7 kap. 3 § 1). The repeat check and the letter test count, but do not look at order.
 
 **Check from now on.** For any change to the pack parser, compare each ledd's text, with whitespace removed, against the source XML's text and require it to stand there as one run. Compare main with the branch, and list the sections that were in order on main and are not on the branch. Do this beside the counts, not instead of them.
+
+## 2026-12-22: a green PR head says nothing about the next main (#428, #475)
+
+**What happened.** #458 made every input name a licence or a ground, and added two columns. #428 and #475 were green on their own heads, but merged with the new main, #428's column test failed and #475's build stopped (`ministry_consultations` from #444 had no ground). GitHub's pytest on the PR head runs without the latest main.
+
+**Check from now on.** After any merge that adds a check across the whole build (a rule for every input, every column or every route), test every open PR that passed before against the new main with `git merge-tree`, then a chain. Do not merge a PR on an old PASS when main gained a check like that since.
