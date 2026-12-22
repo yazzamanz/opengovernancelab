@@ -117,11 +117,23 @@ function dutyKinds(page) {
     table("Slag", page.kinds, "kind", DUTY_KINDS, DUTY_KIND_MEANS, true), table("Nivå", page.chain_levels, "chain_level", CHAIN_LEVELS, CHAIN_LEVEL_MEANS),
     el("p", { class: "soft" }, "Tallene er paragrafer av " + number(page.candidates) + " kandidater. En paragraf med setninger av flere slag er talt under hvert av dem, så radene kan ikke legges sammen. «Riktig i test» er hvor mange trukne setninger to KI-lesere ga samme slag som reglene; to tall betyr at de to var uenige. Nivået stemte i 119 og 126 av de 155 trukne setningene."));
 }
-function dutyItem(r) {
-  return el("li", {}, link("section/" + enc(r.section_id), sectionLabel(r.section_number, r.section_title)),
-    el("span", { class: "tag" }, "gjelder " + (LEVELS[r.levels] || r.levels)), r.also_states_a_right ? el("span", { class: "tag" }, "har også ord om en rettighet") : null,
-    r.every_statement_followed_by_not ? el("span", { class: "tag warn" }, "«ikke» rett etter verbet") : null,
-    el("ul", {}, r.statements.map(st => el("li", { class: "soft" }, "«" + st.sentence + "»", st.followed_by_not ? " (med «ikke» rett etter verbet)" : "", sentenceKind(st)))));
+// The candidates of one document as the shared table (issue #302): a row per section, the sentences the program reacted to
+// in a column of their own, and "Ikke validert" on every row. What a column says in words is also what it is sorted and
+// narrowed on. The rows come in the document's own order, and that is the order until the reader chooses another.
+const dutyKindWords = r => [...new Set(r.statements.filter(st => st.kind).map(st => DUTY_KINDS[st.kind] + (st.chain_level === "unknown" ? "" : " (nivå: " + CHAIN_LEVELS[st.chain_level] + ")")))].join("; ");
+const dutyRemarks = r => [r.also_states_a_right ? "har også ord om en rettighet" : null, r.every_statement_followed_by_not ? "«ikke» rett etter verbet i hver setning" : null].filter(Boolean).join("; ");
+function dutyTable(rows, name) {
+  const kinds = rows.some(r => r.statements.some(st => st.kind));   // a build from before the kinds has no such column
+  return dataTable("Paragrafer i " + name + " der et program har funnet ord som kan legge en plikt på kommunen. Ingen rad er validert av en person. Velg en overskrift for å sortere.", [
+    { head: "Paragraf", value: r => sectionLabel(r.section_number, r.section_title), cell: r => link("section/" + enc(r.section_id), sectionLabel(r.section_number, r.section_title)) },
+    { head: "Kapittel", value: r => r.chapter_title },
+    { head: "Gjelder", value: r => LEVELS[r.levels] || r.levels },
+    { head: "Setningen programmet reagerte på", value: r => r.statements.map(st => st.sentence).join(" "),
+      cell: r => r.statements.map(st => el("div", {}, "«" + st.sentence + "»", st.followed_by_not ? el("span", { class: "soft" }, " (med «ikke» rett etter verbet)") : null)) },
+    kinds ? { head: "Slag", value: dutyKindWords } : null,
+    { head: "Merk", value: dutyRemarks },
+    { head: "Status", value: () => "Ikke validert", cell: notReviewed },
+  ].filter(Boolean), rows, { id: "plikt", label: "Avgrens på ord i paragrafen, setningen eller slaget", hint: "f.eks. et ord i setningen", empty: "Ingen kandidater passer med det du har skrevet." });
 }
 // Laws and central regulations are two lists: how often the program is right was counted apart, and the two are never added.
 const DUTY_KIND = {
@@ -172,16 +184,16 @@ async function dutiesView(asked) {
 }
 async function dutiesDocument(id) {
   const [doc, body] = await Promise.all([api("/documents/" + enc(id), { brief: 1 }), all("/documents/" + enc(id) + "/duties")]);
-  const d = doc.data, groups = new Map();
-  for (const r of body.data) { const key = r.chapter_title || "Uten kapitteloverskrift"; if (!groups.has(key)) groups.set(key, []); groups.get(key).push(r); }
+  const d = doc.data;
   visit(short(docName(d.title, d.short_title), 24) + " · pliktkandidater");
   show(trailBar(), el("p", {}, el("span", { class: "tag draft" }, "Første utkast"), notReviewed(), " ", inForceTag(d.in_force_state, d.in_force_next, d.kind)),
     el("p", { class: "overline" }, "Paragrafer som kan legge en plikt på kommunen"), el("h1", { class: "small" }, docName(d.title, d.short_title)),
-    el("p", { class: "lead" }, number(body.data.length) + " av " + number(d.sections) + " paragrafer er kandidater. Setningen programmet reagerte på, står under hver. Ingen er validert av en person."),
+    el("p", { class: "lead" }, number(body.data.length) + " av " + number(d.sections) + " paragrafer er kandidater. Setningen programmet reagerte på, står i hver rad. Ingen er validert av en person."),
     el("p", {}, link("document/" + enc(id), d.kind === "law" ? "Åpne loven" : "Åpne forskriften"), " · ", link(DUTY_KIND[kindOfId(id)].address, DUTY_KIND[kindOfId(id)].back)),
     dutyNote(id),
     caveats(body),
-    [...groups].map(([chapter, rows]) => el("section", { class: "group" }, el("h3", {}, chapter), el("ul", { class: "list" }, rows.map(dutyItem)))));
+    el("p", { class: "soft" }, "Rekkefølgen er din egen: tabellen sorterer på det du velger, og vurderer ingenting. Slaget er satt av faste regler over ordene i setningen, ikke av en person."),
+    dutyTable(body.data, docName(d.title, d.short_title)));
   foot(body);
 }
 
