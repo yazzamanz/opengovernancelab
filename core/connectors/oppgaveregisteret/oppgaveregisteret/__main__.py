@@ -111,6 +111,7 @@ def run(out: Path, get: Callable[[str], dict] = http_json, retrieved_at: str | N
         "links_whose_reference_may_be_a_span": sum(l["reference_may_be_a_span"] for l in links),
         "links_whose_reference_has_a_span": sum(bool(l["spans_as_written"]) for l in links),
         "links_to_a_section_between_the_ends_of_a_span": sum(l["section_between_the_ends_of_a_span"] for l in links),
+        "links_with_a_letter_after_a_space": sum(l["section_with_the_letter_after_a_space"] is not None for l in links),
         "links_whose_reference_has_no_section_sign": sum(l["reference_without_a_section_sign"] for l in links),
         "links_without_a_readable_target": sum(l["target_url"] is None for l in links),
         "what_a_link_is": "What the form states in the register. The Lovdata address is built from the register's date "
