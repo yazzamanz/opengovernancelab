@@ -38,12 +38,12 @@ def test_canonical_eli_and_back(lov_id, eli):
 
 def test_every_law_in_the_pack_round_trips():
     laws = current_laws()
-    assert len(laws) == 766
+    assert len(laws) == 781
     assert all(laws.values())  # every law's header states its ELI
     for lov_id, eli in laws.items():
         assert ids.canonical_eli(lov_id) == eli
         assert ids.lov_id_from_eli(eli) == ("lov", lov_id)
-    assert len({ids.canonical_eli(lov_id) for lov_id in laws}) == 766  # no two laws share an ELI
+    assert len({ids.canonical_eli(lov_id) for lov_id in laws}) == 781  # no two laws share an ELI
 
 
 def test_forskrift_eli_matches_the_contract_example():
@@ -623,7 +623,7 @@ def test_the_pinned_regulations_are_the_pack_the_note_names():
     from importlib import resources
     pinned = json.loads(resources.files("public_services").joinpath("reference/no_current_regulations.json").read_text("utf-8"))
     assert pinned["source"].endswith("/gjeldende-sentrale-forskrifter.tar.bz2") and pinned["licence"] == "NLOD-2.0"
-    assert pinned["pack_sha256"].startswith("5d554d7c") and pinned["regulation_count"] == len(pinned["names"]) == 5307
+    assert pinned["pack_sha256"].startswith("621e94d7") and pinned["regulation_count"] == len(pinned["names"]) == 5325
     assert all(title for title, _ in pinned["names"].values())
 
 
