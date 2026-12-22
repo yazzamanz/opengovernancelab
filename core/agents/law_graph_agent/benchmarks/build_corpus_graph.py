@@ -218,7 +218,7 @@ def build_corpus_graph(laws_pack: Path, forskrift_pack: Path, workers: int = 1) 
     chapter_edges = 0
     shared_chapter_edges = 0
     rewritten: list[dict[str, Any]] = []
-    seen_rewritten: set[tuple[str, str, str]] = set()
+    seen_rewritten: dict[tuple[str, str, str], dict[str, Any]] = {}
     for edge in edges:
         item = dict(edge)
         target = nodes_by_id.get(str(item["to"]))
@@ -258,8 +258,10 @@ def build_corpus_graph(laws_pack: Path, forskrift_pack: Path, workers: int = 1) 
                 resolved_edges += 1
         key = (str(item["type"]), str(item["from"]), str(item["to"]))
         if key in seen_rewritten:
+            if not item.get("own_section_number"):  # the same reference, with the other document named (issue #313)
+                seen_rewritten[key].pop("own_section_number", None)
             continue
-        seen_rewritten.add(key)
+        seen_rewritten[key] = item
         item["id"] = f"edge:{item['type']}:{item['from']}:{item['to']}:{len(rewritten) + 1}"
         rewritten.append(item)
 
@@ -277,6 +279,9 @@ def build_corpus_graph(laws_pack: Path, forskrift_pack: Path, workers: int = 1) 
             # the chapter number is carried by more than one chapter of it (issue #127).
             "reference_edges_to_a_chapter": chapter_edges,
             "chapter_links_to_a_shared_chapter_number": shared_chapter_edges,
+            # Links to a section of another document whose words name no document, where the document they stand in has a
+            # section with that number (issue #313). Marked, not corrected.
+            "links_whose_words_fit_an_own_section": sum(1 for e in rewritten if e.get("own_section_number")),
             # When Lovdata last changed each pack: the time of the newest file in it.
             "pack_dates": {"laws": pack_date(laws_pack), "regulations": pack_date(forskrift_pack)},
             "files": files,
@@ -314,7 +319,7 @@ def main(argv: list[str] | None = None) -> int:
                 "nodes": len(graph["nodes"]),
                 "edges": len(graph["edges"]),
                 **{key: value for key, value in graph["meta"].items()
-                   if key in ("resolved_reference_edges", "reference_edges_to_a_shared_section_number", "pack_dates", "files", "documents", "documents_without_sections",
+                   if key in ("resolved_reference_edges", "reference_edges_to_a_shared_section_number", "links_whose_words_fit_an_own_section", "pack_dates", "files", "documents", "documents_without_sections",
                               "sections_sharing_a_number_within_a_document", "files_left_out", "same_document_id")},
             },
             indent=2,

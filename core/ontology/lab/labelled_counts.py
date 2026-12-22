@@ -13,7 +13,8 @@ labels. ``tests/test_labelled_counts.py`` fails on any of them. An entry is writ
 (``run_duty_pattern_test.py count … --record DATE``), which first checks that the draw on the graph is the one
 in the file.
 
-What this cannot see: a reader whose words are changed while its ``METHOD_VERSION`` is left as it was.
+A reader whose rules are changed while its ``METHOD_VERSION`` is left as it was is caught by ``reader_rules.py``
+beside this file. ``NO_COUNT`` names the readers that have a version and no labelled count here, and why.
 """
 
 from __future__ import annotations
@@ -21,6 +22,7 @@ from __future__ import annotations
 import ast
 import hashlib
 import json
+import re
 import sys
 from collections.abc import Callable, Mapping
 from pathlib import Path
@@ -55,9 +57,24 @@ QUESTIONS = {
 }
 
 
-def declared_readers(root: Path = CORE) -> dict[str, Any]:
-    """The method and version of every module under ``root`` that states a METHOD_VERSION, read without importing it."""
-    found: dict[str, Any] = {}
+# Readers with a version and no counts.json (issue #289). A line goes when the reader's labelled count comes.
+NO_COUNT = {
+    "hjemmel_i_in_text": "no labelled sample has been drawn",
+    "eu_act_by_place_of_link": "QA's labels of version 1 are not in the repository; the API says that version 2 is not measured",
+    "consultation_by_date": "a method under test that makes no link; its labels and its count are in run_consultation_date_test.py",
+}
+
+_CONSTANT = re.compile(r"((?:[A-Z]+_)*?)METHOD(_VERSION)?")
+
+
+def reader_constant(name: str) -> bool:
+    """Whether a name states a reader's method or version. A module with more than one reader puts a word before: HJEMMEL_METHOD."""
+    return bool(_CONSTANT.fullmatch(name))
+
+
+def stated_readers(root: Path = CORE) -> dict[str, tuple[Any, Path]]:
+    """The version and the file of every reader under ``root``: a module that states a METHOD_VERSION, read without importing it."""
+    found: dict[str, tuple[Any, Path]] = {}
     for path in sorted(root.rglob("*.py")):
         source = path.read_text("utf-8")
         if "METHOD_VERSION" not in source:
@@ -66,14 +83,21 @@ def declared_readers(root: Path = CORE) -> dict[str, Any]:
         for node in ast.parse(source).body:
             targets = node.targets if isinstance(node, ast.Assign) else [node.target] if isinstance(node, ast.AnnAssign) else []
             for target in targets:
-                if isinstance(target, ast.Name) and target.id in ("METHOD", "METHOD_VERSION"):
+                if isinstance(target, ast.Name) and reader_constant(target.id):
                     stated[target.id] = node.value.value if isinstance(node.value, ast.Constant) else None
-        if "METHOD_VERSION" in stated:
-            method = stated.get("METHOD") or f"(no METHOD in {path.relative_to(root)})"
+        for name in stated:
+            if not name.endswith("_VERSION"):
+                continue
+            method = stated.get(name.removesuffix("_VERSION")) or f"(no METHOD in {path.relative_to(root)})"
             if method in found:
                 raise ValueError(f"two modules state the method {method}")
-            found[method] = stated["METHOD_VERSION"]
+            found[method] = (stated[name], path)
     return found
+
+
+def declared_readers(root: Path = CORE) -> dict[str, Any]:
+    """The method and version of every reader under ``root``."""
+    return {method: version for method, (version, _) in stated_readers(root).items()}
 
 
 def _load(path: Path) -> Any:
@@ -140,7 +164,10 @@ def problems(readers: Mapping[str, Any] | None = None, lab: Path = LAB) -> list[
     readers = declared_readers() if readers is None else readers
     folders = {data["method"]: (path.parent, data["counts"]) for path in sorted(lab.glob("*/counts.json")) for data in [_load(path)]}
     wrong = [f"{method}: counts.json is there and no reader states this method" for method in folders if method not in readers]
+    wrong += [f"{method}: counts.json is there, so its line in NO_COUNT must go" for method in folders if method in NO_COUNT]
     for method in readers:
+        if method not in folders and method in NO_COUNT:
+            continue
         if method not in folders:
             wrong.append(f"{method}: the reader states a METHOD_VERSION and has no counts.json")
         else:
@@ -163,5 +190,5 @@ def record(folder: Path, method: str, version: int, rests_on: Mapping[str, int],
 
 if __name__ == "__main__":
     found = problems()
-    print("\n".join(found) or "ok: every reader has a labelled count for its version")
+    print("\n".join(found) or "ok: every reader has a labelled count for its version, or a stated reason for having none")
     raise SystemExit(1 if found else 0)
