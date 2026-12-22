@@ -11,7 +11,7 @@ import json
 import os
 import re
 from collections.abc import Callable, Iterable, Mapping
-from dataclasses import asdict, dataclass, replace
+from dataclasses import asdict, dataclass, field, replace
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -26,9 +26,14 @@ class BuildFailed(RuntimeError):
 
 # The ground on which a public body's text is quoted when it states no licence for it (the owner's rule of 22 Dec 2026, issue
 # #456). It is this project's reading of the law and no statement of the publisher's, so it never makes ``licence_verified`` true.
+# The main ground first (the operator's decision on issue #456, 22 Dec 2026): § 14 first paragraph leaves statements and the like on the
+# exercise of public authority, given by a public authority, without copyright; offentleglova § 7 is the rule on access and reuse
+# beside it; § 29, the right to quote with the source named, is the fallback. § 7 alone does not lift a copyright.
+PUBLIC_STATEMENTS = "åndsverkloven § 14 første ledd; offentleglova § 7; åndsverkloven § 29"
 OPEN_DOCUMENTS = "offentleglova/vidarebruk"  # § 7: what the public may see may be reused, unless another law or a third party's right stands in the way
 NOT_PROTECTED = "åndsverkloven § 14"  # laws, regulations, decisions, and statements and the like on the exercise of public authority have no copyright
-REUSE_BASES = (OPEN_DOCUMENTS, NOT_PROTECTED)
+REUSE_BASES = (PUBLIC_STATEMENTS, OPEN_DOCUMENTS, NOT_PROTECTED)
+REUSE_NOTE = "The ground is this project's reading of the law. It is not a lawyer's opinion, and the publisher has not stated it."
 _NOT_FOR_THESE = re.compile(r"\(.*\b(?:not stated|not confirmed|not marked verified for these pages)\b.*\)")
 
 
@@ -60,6 +65,10 @@ class Input:
     content_sha256: str | None = None
     sha256_covers: str | None = None
     reuse_basis: str | None = None
+    reuse_note: str | None = field(init=False, default=None)  # stands wherever a ground does
+
+    def __post_init__(self) -> None:
+        object.__setattr__(self, "reuse_note", REUSE_NOTE if self.reuse_basis else None)
 
 
 def code_sha256() -> str:

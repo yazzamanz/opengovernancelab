@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from ogl_publish.build import NOT_PROTECTED, OPEN_DOCUMENTS, REUSE_BASES, Build, BuildFailed, Input, licence_stated
+from ogl_publish.build import NOT_PROTECTED, OPEN_DOCUMENTS, PUBLIC_STATEMENTS, REUSE_BASES, REUSE_NOTE, Build, BuildFailed, Input, licence_stated
 from ogl_publish.quoting import LONGEST_PARAGRAPH, LONGEST_SENTENCE, may_be_quoted, quotable, quote_with
 from ogl_publish import __main__ as command
 from ogl_publish.steps import rundskrivcomments as rc
@@ -34,7 +34,7 @@ def built(tmp_path: Path, **terms) -> list[dict]:
     except BuildFailed:
         manifest = next((tmp_path / "builds").glob("b*/build.json"))
     said = json.loads(manifest.read_text("utf-8"))
-    assert said["inputs"][0]["reuse_basis"] == terms.get("reuse_basis") and said["passed"] == all(c["passed"] for c in said["checks"])
+    assert said["inputs"][0]["reuse_basis"] == terms.get("reuse_basis") and (said["inputs"][0]["reuse_note"] == REUSE_NOTE) == bool(terms.get("reuse_basis")) and said["passed"] == all(c["passed"] for c in said["checks"])
     return [c["check"] for c in said["checks"] if not c["passed"]]
 
 
@@ -63,7 +63,8 @@ def test_every_source_the_command_line_reads_names_its_licence_or_its_ground():
 
 
 def test_no_publisher_of_documents_is_marked_as_licensed_by_the_ground():
-    assert all(p.licence is None and p.licence_verified is False and p.reuse_basis == OPEN_DOCUMENTS for p in rc.DOCUMENTS)
+    assert all(p.licence is None and p.licence_verified is False and p.reuse_basis == PUBLIC_STATEMENTS for p in rc.DOCUMENTS)
+    assert PUBLIC_STATEMENTS.split("; ") == ["åndsverkloven § 14 første ledd", "offentleglova § 7", "åndsverkloven § 29"]   # the main ground first
 
 
 # --- what can be quoted ---------------------------------------------------------------------------------------------------
@@ -100,6 +101,18 @@ def test_what_a_page_sets_out_as_a_quotation_is_not_quoted_as_its_own():
 
 
 @pytest.mark.parametrize("text", [
+    "En barnehageeier jobbet som daglig leder i barnehagen, og lønnen var et brudd på barnehageloven § 14 a.",
+    "Barnehagen var belastet kostnader uten dokumentasjon. Dette var brudd på barnehageloven § 14 a første ledd.",
+    "KD var også enig med Udir i at kostnadene ikke kan belastes etter barnehageloven § 14 a.",
+    "Retten mente at barnehagen pålegges å sikre bevis etter barnehageloven § 14 a.",
+    "Vedtaket om tilbakebetaling til kommunen ble opprettholdt etter barnehageloven § 56.",
+])
+def test_a_case_that_a_guide_retells_is_not_quoted(text: str):
+    """From Udir's guide on private barnehager, where such cases stand among the rules."""
+    assert quotable({"text": text}) == []
+
+
+@pytest.mark.parametrize("text", [
     "Hun har rett til stønad etter sosialtjenesteloven § 18 fra den dagen.", "Dere spør om sosialtjenesteloven § 18 gjelder for studenter.",
     "I denne saken er vilkårene i sosialtjenesteloven § 18 oppfylt.", "Vi viser til brev av 14.03.2018 om sosialtjenesteloven § 20.",
     "Statsforvalteren vurderer at flyttingen kan skje etter straffeloven § 17.", "Uten betydning er hvordan region nord oppfatter barnevernloven § 4-26.",
@@ -127,6 +140,9 @@ def test_a_letters_sentence_on_a_case_or_from_the_asker_is_not_quoted(text: str)
     "Vi hos Fylkesmannen undrer oss over hvordan dette kan forstås etter barnevernloven § 4-23.",
     "I følge direktoratet fremholder Fylkesmannen at det ikke er nødvendig etter barnevernloven § 5-8.",
     "Lagmannsretten anså vedtaket for å være iverksatt etter barnevernloven § 6-8 i den saken.",
+    "Lovavdelingen i Justis- og beredskapsdepartement (Lovavdelingen) viser til at hovedregelen følger av tvisteloven § 36-9.",
+    "Kunnskapsdepartementet uttaler at dette følger av barnehageloven § 30 første ledd.",
+    "«Tar vedkommende opphold» i sosialtjenesteloven § 3 tredje ledd, eller om adgangen til refusjon er begrenset.",
     "Bufdir viser til at ordlyden i barnevernsloven § 2-3 er klar på dette punktet.",             # in the ministry's letter
     "De påpeikar at deltakarar må få dekka slike utgifter etter sosialtenestelova §§ 18 og 19.",
     "Det bes også om en presisering av hva det betyr å åpne sak etter barnevernloven § 4-2 a.",
@@ -246,7 +262,8 @@ def test_the_copy_keeps_a_letters_general_sentence_and_nothing_of_the_case(tmp_p
 
 # --- the page ---------------------------------------------------------------------------------------------------------------
 
-GROUND = "Teksten er gjengitt fordi dokumenter fra offentlige organer er åpne (offentleglova § 7)."
+GROUND = ("Teksten er gjengitt fordi uttalelser fra offentlige organer om hvordan loven brukes, er uten opphavsrett (åndsverkloven § 14), og dokumentene er åpne (offentleglova § 7). "
+          "Dette er vår lesning av loven, ikke en juridisk vurdering.")
 
 
 def shown(function: str, quotes: list[tuple[str | None, bool | None]], input: str = "udir_guidance") -> dict:
@@ -256,7 +273,7 @@ def shown(function: str, quotes: list[tuple[str | None, bool | None]], input: st
            "binding_words": None, "publisher_notice": None, "heading": "Hvem", "chapter_heading": None, "rundskriv_title": "Om prøving", "document_url": SITE, "section_url": SITE}
     rows = [{**row, "id": str(n), "quote": q, "quote_cut": cut, "quote_url": SITE + "#melding" if q else None} for n, (q, cut) in enumerate(quotes)]
     return render(function, {"data": rows, "caveats": [], "caveats_nb": [], "provenance": [{"input": input, "attribution": "Kilde: Udir", "licence": None, "licence_verified": False,
-                                                                                             "reuse_basis": OPEN_DOCUMENTS, "retrieved_at": "2026-12-22"}]})
+                                                                                             "reuse_basis": PUBLIC_STATEMENTS, "retrieved_at": "2026-12-22"}]})
 
 
 @needs_node

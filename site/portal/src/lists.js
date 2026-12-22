@@ -325,7 +325,7 @@ function commentLicence(body) {
   const noLicence = p => grounds.length && !p.licence && REUSE_GROUNDS[p.reuse_basis];
   const sources = [...new Set(body.provenance.map(p => p.attribution + "." + (noLicence(p) ? "" : " Lisens: " + (p.licence_verified ? (p.licence || "ikke oppgitt") + " (bekreftet)."
     : (p.licence || "ikke oppgitt").replace(/\s*\(.*\)$/, "") + " (" + licenceNote(p.licence) + ").")) + fetchedOn(p)))];
-  return [...sources, body.provenance.some(noLicence) ? "Lisens er ikke oppgitt." : null, ...grounds.map(g => "Teksten er gjengitt fordi " + g + ".")].filter(Boolean).join(" ");
+  return [...sources, body.provenance.some(noLicence) ? "Lisens er ikke oppgitt." : null, ...grounds.map(g => "Teksten er gjengitt fordi " + g + "."), grounds.length ? OUR_READING : null].filter(Boolean).join(" ");
 }
 // The passage that names the section, in the body's own words, with the body's name, the date and the way to it (issue #456). It is
 // set as text and never changed. A part of a longer text has "…" at both ends and is called an extract, so it is not read as the whole.
