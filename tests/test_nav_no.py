@@ -153,16 +153,51 @@ def test_a_broken_or_hostile_pdf_is_refused_and_never_hangs(name):
     assert done.stdout.strip() == b"refused", done.stderr.decode()[-500:]
 
 
-def test_what_a_pdf_unpacks_to_has_a_limit(monkeypatch):
-    monkeypatch.setattr(pdftext, "MOST_UNPACKED", 100_000)
-    assert pdftext.read_pdf(pdf([["kort tekst"]]))["pages"]
-    with pytest.raises(pdftext.NotReadable, match="unpacks to more than"):
-        pdftext.read_pdf(pdf([["a" * 50] * 60 for _ in range(8)]))   # many streams, each of them under the limit
-    bomb = zlib.compress(b" " * 5_000_000)
-    file = _raw(b"1 0 obj <</Pages 2 0 R>> endobj", b"2 0 obj <</Type/Page/Contents 3 0 R/Resources<<>>>> endobj",
-                b"3 0 obj <</Filter/FlateDecode/Length %d>> stream\n" % len(bomb) + bomb + b"\nendstream endobj")
-    with pytest.raises(pdftext.NotReadable, match="unpacks to more than"):
-        pdftext.read_pdf(file)
+def _stream(number: int, body: bytes, extra: bytes = b"", packed: bool = True) -> bytes:
+    data = zlib.compress(body) if packed else body
+    return b"%d 0 obj <<%s%s/Length %d>> stream\n" % (number, b"/Filter/FlateDecode" if packed else b"", extra, len(data)) + data + b"\nendstream endobj"
+
+
+def _page(contents: bytes, *more: bytes, page: bytes = b"", kids: int = 1) -> bytes:
+    return _raw(b"1 0 obj <</Pages 2 0 R>> endobj", b"2 0 obj <</Type/Pages/Kids[" + b" ".join(b"%d 0 R" % (100 + n) for n in range(kids)) + b"]>> endobj",
+                *(b"%d 0 obj <</Type/Page/Contents 4 0 R/Resources<</Font<</F 5 0 R>>>>%s>> endobj" % (100 + n, page) for n in range(kids)),
+                contents, b"5 0 obj <</Subtype/Type0/Encoding/Identity-H/ToUnicode 6 0 R>> endobj", *more)
+
+
+def _tree(levels: int, wide: int) -> bytes:
+    """A page tree of few objects and very many paths: each level holds the next one many times."""
+    return _raw(b"1 0 obj <</Pages 10 0 R>> endobj", *(b"%d 0 obj <</Type/Pages/Kids[%s]>> endobj" % (10 + n, b" ".join([b"%d 0 R" % (11 + n)] * wide)) for n in range(levels)),
+                b"%d 0 obj <</Type/Page>> endobj" % (10 + levels))
+
+
+SHOW = _stream(4, b"BT /F 9 Tf <0003> Tj ET")
+# Small files whose cost grows far faster than their size: the first two from QA on #387, the rest from reading the reader for more of the same.
+COSTLY = {
+    "a page tree with very many paths": lambda: _tree(5, 40),
+    "ranges of very many letters": lambda: _page(SHOW, _stream(6, b"40 beginbfrange " + b"".join(b"<%02X000000> <%02X10FFFF> <0000> " % (n, n) for n in range(40)) + b"endbfrange")),
+    "one letter that is a very long text": lambda: _page(SHOW, _stream(6, b"1 beginbfrange <0000> <FFFF> <" + b"0041" * 500_000 + b"> endbfrange")),
+    "a table that begins and never ends": lambda: _page(SHOW, _stream(6, b"beginbfchar " * 700_000)),
+    "a stream that unpacks without end": lambda: _page(_stream(4, b" " * 300_000_000)),
+    "one unpacked stream on very many pages": lambda: _page(_stream(4, b"0 " * 400_000, packed=False), kids=1500),
+    "very many pages": lambda: _page(_stream(4, b""), kids=60_000),
+    "an index that names one large value very often": lambda: _raw(b"1 0 obj <</Pages 2 0 R>> endobj", _stream(
+        7, (index := b"".join(b"%d 0 " % (1000 + n) for n in range(60_000))) + b"[" + b"0 " * 200_000 + b"]", b"/Type/ObjStm/N 60000/First %d" % len(index))),
+    "very many pictures that begin and never end": lambda: _page(_stream(4, b"BI " * 2_000_000)),
+    "very many marks inside each other": lambda: _page(_stream(4, b"BT /F 9 Tf " + b"/P BMC " * 200_000 + b"<0003> Tj " * 200_000), _stream(6, b"1 beginbfchar <0003> <0041> endbfchar")),
+    "very many links over very many words": lambda: _page(_stream(4, b"BT /F 9 Tf " + b"<0003> Tj " * 150_000), _stream(6, b"1 beginbfchar <0003> <0041> endbfchar"),
+                                                         b"8 0 obj <</Rect[0 0 9 9]/A<</URI(x)>>>> endobj", page=b"/Annots[" + b"8 0 R " * 100_000 + b"]"),
+}
+
+
+@pytest.mark.parametrize("name", COSTLY)
+def test_a_file_that_costs_far_more_than_its_size_is_refused_in_little_time_and_memory(name, tmp_path):
+    """With a fifth of the real limit, to be quick; at the real one each took under 14 s and 1 GB on 22 Dec 2026."""
+    path = tmp_path / "costly.pdf"
+    path.write_bytes(COSTLY[name]())
+    code = ("import resource, sys; resource.setrlimit(resource.RLIMIT_AS, (1_000_000_000,) * 2)\nfrom nav_no import pdftext\npdftext.MOST_WORK = 4_000_000\n"
+            "try: pdftext.read_pdf(open(sys.argv[1], 'rb').read()); print('read')\nexcept pdftext.NotReadable as error: print('memory' if 'MemoryError' in str(error) else 'refused')")
+    done = subprocess.run([sys.executable, "-c", code, str(path)], capture_output=True, timeout=30, env={"PYTHONPATH": str(ROOT / "core/connectors/nav_no")})
+    assert done.stdout.strip() == b"refused", done.stderr.decode()[-500:]
 
 
 class _Table:
@@ -176,6 +211,9 @@ class _Table:
 
     def stream(self, number):
         return self.body.encode()
+
+    def spend(self, cost):
+        pass
 
 
 def test_the_dates_are_the_front_pages_own_and_no_day_is_made_up():
