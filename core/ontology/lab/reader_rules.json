@@ -102,6 +102,17 @@
      "rules": "15e4ed53bedc8b2b8878362dbc0723ad1da853ca8602c1d2f58188ab1fa92dae"
     }
    ]
+  },
+  "reporting_words_in_a_kommune_duty": {
+   "rules_start_at": [
+    "of_duty"
+   ],
+   "versions": [
+    {
+     "method_version": 1,
+     "rules": "281c7ba99256529fd2f844fc2f7e85fa26135d5830caf5b4e4008342167df90f"
+    }
+   ]
   }
  }
 }
