@@ -102,7 +102,7 @@ function aheadOf(whole, name, areas, own) {
     el("p", {}, "SSBs framskriving av innbyggere, ikke kommunens egen. Den er usikker, og mest for små kommuner. Tallene sier hvor mange innbyggerne kan bli. De sier ikke hva budsjettet blir."), people,
     people ? el("p", { class: "soft" }, "Barn under ett år er bare med i «Alle».") : null, money);
 }
-const notKnown = (name, said) => el("section", { class: "group take-away-here", id: "k-vet-ikke" }, el("h2", { class: "small" }, "Dette vet siden ikke"),
+const notKnown = (name, said) => el("section", { class: "group", id: "k-vet-ikke" }, el("h2", { class: "small" }, "Dette vet siden ikke"),
   el("ul", {}, ["Om " + name + " oppfyller kravene i lovene.", "Hva statlige tilsyn har funnet i " + name + ".", said ? "Kommunens budsjett og økonomiplan som tall år for år. Det oppsummeringen fra KI sier om dem, er lest i kommunens egne dokumenter." : "Kommunens budsjett og økonomiplan. Oppsummeringen fra KI, som leser slike dokumenter, er foreløpig bare skrevet for noen få kommuner.", "Hvordan " + name + " ligger an mot sin KOSTRA-gruppe.", "Hva det koster å gjøre det loven krever som et minimum."].map(t => el("li", {}, t))),
   el("p", {}, "Siden kan ikke brukes som bevis på at kommunen følger loven."));
 
@@ -164,7 +164,7 @@ async function demandsView(id, part, code) {
     [...new Set(same.flatMap(tags))].map(t => el("span", { class: "tag" }, t)), [...new Map(same.flatMap(r => said(r)).map(n => [n.textContent, n])).values()]))) : el("p", { class: "soft" }, "Programmet fant ingen i denne loven. Det finner ikke alt.");
   const counted = n => n === null || n === undefined ? "" : " (" + number(n) + ")";
   const ASKS = { report: "rapportere", document: "dokumentere", register: "føre register" }, POWER = { supervision: "tilsyn", sanction: "pålegg eller sanksjon" };
-  show(trailBar(), el("p", {}, el("span", { class: "tag draft" }, "Første utkast"), notReviewed()),
+  show(trailBar(), el("p", {}, el("span", { class: "tag draft merke-utkast" }, "Første utkast"), notReviewed()),
     el("p", { class: "overline" }, "Krav i lovene bak tjenesteområdet"), el("h1", { class: "small" }, a.label + ": hva ber loven kommunen om?"),
     whole ? el("p", { class: "not-in-note" }, link("kommune/" + enc(at), "Tilbake til " + whole.data.region_name), " · ", link("service-area-kommune/" + enc(id) + "/" + enc(at), "Se kostnad og innbyggere for " + a.label + " i " + whole.data.region_name)) : null,
     el("p", { class: "lead" }, "Mulige plikter, rapportering, tilsyn og sanksjoner i " + laws.map(short).join(" og ") + ". Kravene er like for alle kommuner."),
@@ -173,7 +173,7 @@ async function demandsView(id, part, code) {
       l.duties === null || l.duties === undefined ? null : el("p", { id: i ? null : "krav-plikter" }, link("duties-doc/" + enc(l.document_id), "Se de " + number(l.duties) + " paragrafene som kan legge en plikt på kommunen")),
       reporting ? [el("h3", { class: "small", id: i ? null : "krav-rapportering", tabindex: "-1" }, "Rapportering og dokumentasjon" + counted(l.reporting)), list(reporting.data.filter(r => r.document_id === l.document_id), r => r.asks_for.map(x => ASKS[x] || x))] : null,
       powers ? [el("h3", { class: "small", id: i ? null : "krav-tilsyn", tabindex: "-1" }, "Tilsyn, pålegg og sanksjon" + counted(l.supervision)), list(powers.data.filter(r => r.document_id === l.document_id), r => [POWER[r.power] || r.power])] : null)),
-    el("div", { class: "take-away-here" }), reviewIt(), powers ? caveats(powers) : null, reporting ? caveats(reporting) : null);
+    reviewIt(), powers ? caveats(powers) : null, reporting ? caveats(reporting) : null);
   foot(body, reporting, powers);
   const place = part && part !== "plikter" ? document.getElementById("krav-" + part) : null;   // the count the reader pressed leads to its own list
   if (place) requestAnimationFrame(() => requestAnimationFrame(() => place.scrollIntoView()));

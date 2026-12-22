@@ -101,9 +101,9 @@ function takeAway(name) {
     el("p", {}, el("label", { for: "assistent-oppgave" }, "Hva vil du ha hjelp til?"), task), el("p", {}, el("label", { for: "assistent-egen" }, "Egne ord"), own), el("p", {}, brief),
     el("p", { class: "soft" }, "Lovgraf Norge sender ingenting til noen assistent, og skriver ingen svar. Det assistenten svarer, må du selv holde opp mot kilden: den kan ta feil. ", link("assistant", "Slik bruker du det")));
   const box = el("section", { class: "takeaway", id: "ta-med", tabindex: "-1", "aria-label": "Ta med videre" }, el("p", { class: "overline" }, "Ta med videre"), el("p", {}, note), panel, said, byHand);
-  const heading = view.querySelector("h1");
-  // On a kommune's own page and the page of demands the content comes first and the copying last; elsewhere it stands under the heading.
-  if (view.querySelector(".take-away-here")) view.querySelector(".take-away-here").before(box); else (view.querySelector(":scope > .kommunevalg") || heading.closest(".workspace") || heading).after(box);   // under the choice of kommune, or the banner the heading stands in
+  // Last on the page (the owner, 22 Dec 2026: what the reader needs to decide comes first). It stood right under the
+  // heading on every page, before the page's own content.
+  view.append(box);
 }
 async function assistantView() {
   const body = await api("/build").catch(() => null);
