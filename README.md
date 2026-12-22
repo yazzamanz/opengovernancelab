@@ -16,6 +16,8 @@ This makes integration a permanent capability, not a one-time project.
 
 Humans provide intent, constraints, and values. Agents execute, integrate, simulate, and explain.
 
+Agents also do what people have little time for: they read across sources and fields, point out what is changing, and propose alternatives. Every fact links to its source, AI's analysis and proposals are marked as such, and people validate and decide. The principle is in [`AGENTS.md`](AGENTS.md#what-we-build-ai-analysis-with-people-in-control).
+
 ## Start here
 
 - Architecture (5-layer Norwegian stack + roadmap): [`docs/architecture.md`](docs/architecture.md)
