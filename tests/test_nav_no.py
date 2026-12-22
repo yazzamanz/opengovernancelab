@@ -157,7 +157,7 @@ def test_what_a_pdf_unpacks_to_has_a_limit(monkeypatch):
     monkeypatch.setattr(pdftext, "MOST_UNPACKED", 100_000)
     assert pdftext.read_pdf(pdf([["kort tekst"]]))["pages"]
     with pytest.raises(pdftext.NotReadable, match="unpacks to more than"):
-        pdftext.read_pdf(pdf([["a" * 100] for _ in range(300)]))              # many streams, each of them small
+        pdftext.read_pdf(pdf([["a" * 50] * 60 for _ in range(8)]))   # many streams, each of them under the limit
     bomb = zlib.compress(b" " * 5_000_000)
     file = _raw(b"1 0 obj <</Pages 2 0 R>> endobj", b"2 0 obj <</Type/Page/Contents 3 0 R/Resources<<>>>> endobj",
                 b"3 0 obj <</Filter/FlateDecode/Length %d>> stream\n" % len(bomb) + bomb + b"\nendstream endobj")
