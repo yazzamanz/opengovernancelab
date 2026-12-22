@@ -88,17 +88,13 @@ def test_the_build_script_runs_the_helsedirektoratet_connector_before_the_build(
     assert 'OGL_HELSEDIR_DIR' in script
 
 
-def test_a_night_without_the_kommune_boundaries_still_publishes(tmp_path):
-    """Kartverket's boundaries are a map beside the build (issue #160): with them the export gets the file, and without them it goes on."""
-    script = (Path(__file__).parents[1] / "scripts" / "netlify_build.sh").read_text("utf-8")
-    part = script[script.index('step "kommune boundaries'):script.index('step "plain files"')]
-    run = 'set -euo pipefail\nstep() { :; }\n' + part + 'echo "ARGS" ${borders[@]+"${borders[@]}"}\n'
-    env = {"PATH": os.environ["PATH"], "WORK": str(tmp_path), "PYTHON": "false"}
-    without = subprocess.run(["bash", "-c", run], env=env, capture_output=True, text=True, timeout=30)
-    assert without.returncode == 0 and without.stdout.splitlines()[-1] == "ARGS" and "could not be read" in without.stderr
-    (tmp_path / "kartverket" / "kommunegrenser.json").write_text("{}", "utf-8")
-    given = subprocess.run(["bash", "-c", run], env=env, capture_output=True, text=True, timeout=30)
-    assert given.returncode == 0 and given.stdout.splitlines()[-1] == f"ARGS --kommune-borders {tmp_path}/kartverket/kommunegrenser.json"
+def test_the_build_script_reads_lovtidends_in_force_decrees_from_the_packs_it_has():
+    """Issue #283: the same packs as for where each act came from, read before the build, and the file handed to it."""
+    script = SCRIPT.read_text("utf-8")
+    line = next(x for x in script.splitlines() if "-m lovtidend in-force" in x)
+    assert '"${lovtidend_packs[@]}"' in line and '--out "$WORK/in-force"' in line
+    assert script.index("lovtidend_packs+=") < script.index(line) < script.index("-m ogl_publish build")
+    assert '--in-force-decrees "$WORK/in-force/in_force_decrees.jsonl"' in script
 
 
 def test_the_build_script_starts_udir_early_and_waits_for_it_before_the_build():

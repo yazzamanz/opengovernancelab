@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import json
 import math
+import os
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -57,3 +59,16 @@ def test_a_wrong_or_empty_answer_is_a_failure_and_a_source_that_fails_writes_not
     with pytest.raises(SourceError):
         run(tmp_path / "b", source({"0001": {"kommunenummer": "0001", "omrade": {"type": "Point", "coordinates": [10, 60]}}}))
     assert not (tmp_path / "b").exists()
+
+
+def test_a_night_without_the_kommune_boundaries_still_publishes(tmp_path):
+    """Kartverket's boundaries are a map beside the build (issue #160): with them the export gets the file, and without them it goes on."""
+    script = (Path(__file__).parents[1] / "scripts" / "netlify_build.sh").read_text("utf-8")
+    part = script[script.index('step "kommune boundaries'):script.index('step "plain files"')]
+    run = 'set -euo pipefail\nstep() { :; }\n' + part + 'echo "ARGS" ${borders[@]+"${borders[@]}"}\n'
+    env = {"PATH": os.environ["PATH"], "WORK": str(tmp_path), "PYTHON": "false"}
+    without = subprocess.run(["bash", "-c", run], env=env, capture_output=True, text=True, timeout=30)
+    assert without.returncode == 0 and without.stdout.splitlines()[-1] == "ARGS" and "could not be read" in without.stderr
+    (tmp_path / "kartverket" / "kommunegrenser.json").write_text("{}", "utf-8")
+    given = subprocess.run(["bash", "-c", run], env=env, capture_output=True, text=True, timeout=30)
+    assert given.returncode == 0 and given.stdout.splitlines()[-1] == f"ARGS --kommune-borders {tmp_path}/kartverket/kommunegrenser.json"

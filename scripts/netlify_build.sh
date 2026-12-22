@@ -141,6 +141,9 @@ lovtidend_packs=()
 for pack in "$LTI"/lovtidend-avd1-*.tar.bz2; do lovtidend_packs+=(--pack "$pack"); done
 "$PYTHON" -m lovtidend origin "${lovtidend_packs[@]}" --out "$WORK/origin" > "$WORK/origin.log"
 wc -l "$WORK/origin/law_origin.jsonl"
+# The regulations in the same packs that set a law in force (issue #283): Lovdata's field in the pack of current laws can
+# lag behind them.
+"$PYTHON" -m lovtidend in-force "${lovtidend_packs[@]}" --out "$WORK/in-force" > "$WORK/in-force.log"
 
 # Users and cost of service areas (issue #18). SSB's open API gives the residents by age, the users KOSTRA counts and the
 # kommuner's accounts for the latest year (about a minute and a half). This project's own links from a section to a service
@@ -243,6 +246,7 @@ rm -rf "$WORK/builds" "$WORK/served" dist
   --duties "$WORK/duties/kommune_duty_sections.jsonl" \
   --kor-duties "$KORDIR/kor_duties.jsonl" --kor-links "$WORK/kor-links/service_law_links_asserted.jsonl" \
   --law-origin "$WORK/origin/law_origin.jsonl" --law-cases "$WORK/storting_law_cases.jsonl" \
+  --in-force-decrees "$WORK/in-force/in_force_decrees.jsonl" \
   --service-area-links "$WORK/service-areas/group_links.jsonl" --kommune-costs "$WORK/service-areas/kommune_service_costs.jsonl" \
   --service-types "$WORK/service-types/service_types.jsonl" --catalogue-services "$FDKDIR/fdk_services.jsonl" \
   --kostra-functions "$SSBDIR/ssb_kostra_function_totals.jsonl" \
