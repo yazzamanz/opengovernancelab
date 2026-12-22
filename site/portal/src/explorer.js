@@ -20,6 +20,14 @@ function visit(label) {
 function forgetSeen() { trail = []; try { localStorage.removeItem(SEEN); } catch (error) { /* nothing was kept */ } }
 // The history no longer stands on the pages. The views still ask for it where it stood, and get nothing.
 function trailBar() { return null; }
+// A section the data ties to no service area has no users and no cost on its page (issue #405, persona task P-4). The page
+// says that in plain words, so that nothing missing is read as "costs nothing". It says what the data holds and no more: it
+// does not call the section a general rule. A build without service areas says nothing.
+function noServiceArea(areas) {
+  if (!areas || areas.data.length) return null;
+  return el("p", { class: "soft", id: "liste-tjeneste" }, "Paragrafen er ikke koblet til noe tjenesteområde i dataene, så det står ingen brukere og ingen kostnadstall her. ",
+    "Prosjektet har bare koblet paragrafer til noen få tjenesteområder, og koblingene er et utkast. ", link("service-areas", "Se tjenesteområdene som har tall"), ".");
+}
 // The way out to the source (issue #405, persona task P-1): Lovdata's address for the document, the ELI the build holds for it
 // (from Lovdata's open data, or for a file without one, made from the document's id in Lovdata's own form).
 // It leads to the whole law or regulation, and the words say so; the data has no address for a single section, and none is
@@ -146,9 +154,15 @@ async function section(id) {
   const henviser = unique(incoming.data.filter(r => r.type === "HENVISER_TIL").map(fromNode));
   // What has changed the section: the acts Lovdata's note under it names, newest first. An act that is itself in the
   // data is a link; most amending acts are not, since the packs hold the laws in force and not the acts that changed them.
-  const actName = r => r.act_title ? docName(r.act_title, r.act_short_title) : actWords(r.act_href);
-  const endrer = unique(history.data.filter(r => r.role !== "commencement").map(r => ({ label: actName(r), sub: r.act_title && r.act_date ? day(r.act_date) : null,
-    hash: r.act_title ? "document/" + enc(r.act_id) : "act:" + r.act_href, real: Boolean(r.act_title), origin: r.origin, act: r.act_id, date: r.act_date }))).map(n => n.real ? n : { ...n, hash: null });
+  // An act that marks the section as one it changes while the note leaves it out has no link of a note; its name is read from its id (issue #206).
+  const actName = r => r.act_title ? docName(r.act_title, r.act_short_title) : actWords(r.act_href || "lov/" + String(r.act_id || "").slice(4));
+  // An act the note names only as setting when a change applies is left out, unless it marks the section itself as one it changes.
+  const endrer = unique(history.data.filter(r => r.role !== "commencement" || r.marked_by_act).map(r => ({ label: actName(r), sub: r.act_title && r.act_date ? day(r.act_date) : null,
+    hash: r.act_title ? "document/" + enc(r.act_id) : "act:" + (r.act_href || r.act_id), real: Boolean(r.act_title), origin: r.origin, act: r.act_id, date: r.act_date,
+    marked: r.source === "act_marking" }))).map(n => n.real ? n : { ...n, hash: null });
+  const markedFrom = history.page && history.page.every_act_marked_from !== undefined ? history.page.every_act_marked_from : undefined;   // undefined: the build has no markings
+  const historyLimits = markedFrom === undefined ? notComplete : checkedAgainstActs(markedFrom);
+  const noteWords = (history.data.find(r => r.note) || {}).note;
   const withOrigin = history.data.some(r => r.origin !== undefined);   // the build knows where acts came from
   const ut = unique(outgoing.data.map(r => r.to_id
     ? { label: r.to_kind === "section" ? sectionName(r.to_section_number) : docName(r.to_document_title, r.to_document_short_title),
@@ -202,13 +216,15 @@ async function section(id) {
     list("henviser", henviser, "Ingen i datagrunnlaget."),
     el("section", { class: "group", id: "liste-endrer", tabindex: "-1", "aria-label": "Paragrafens historikk" },
       el("h3", {}, "Paragrafens historikk (" + number(endrer.length) + ")"),
-      endrer.length ? [el("p", { class: "soft" }, "Lover og forskrifter som noten under paragrafen nevner, nyeste først. ",
+      endrer.length ? [el("p", { class: "soft" }, markedFrom === undefined ? "Lover og forskrifter som noten under paragrafen nevner, nyeste først. "
+            : "Lover og forskrifter som noten under paragrafen nevner, og lover som selv sier at de endrer paragrafen, nyeste først. ",
           withOrigin ? "For lover kunngjort fra " + ORIGIN_FROM + " står forslaget, innstillingen og Stortingets lovvedtak under, slik Lovdata oppgir dem i Norsk Lovtidend. " : "",
-          "Hva hver endring gikk ut på, står ikke i dataene. ", notComplete),
+          "Hva hver endring gikk ut på, står ikke i dataene. ", historyLimits),
         el("ul", { class: "list" }, endrer.map(n => el("li", {}, n.hash ? link(n.hash, n.label) : n.label, n.sub ? el("span", { class: "tag", style: "margin-left:8px" }, n.sub) : null,
+          n.marked ? el("div", { class: "soft" }, el("span", { class: "tag" }, "Ikke i noten"), " Står ikke i noten; endringsloven sier selv at den endrer paragrafen.") : null,
           n.origin ? originLine(n.origin) : withOrigin && beforeOrigin(n.act) ? el("div", { class: "soft" }, "Kunngjort før " + ORIGIN_FROM + ": Stortingets vedtak er ikke i dataene.") : null))),
-        el("details", {}, el("summary", {}, "Noten slik Lovdata skriver den"), el("p", { class: "soft" }, history.data[0].note))]
-        : el("p", { class: "soft" }, d.kind === "law" ? ["Paragrafen har ingen note om endringer i datagrunnlaget. Det betyr ikke at den aldri er endret. ", notComplete] : "Notene i forskrifter er ikke lest, så historikken til paragrafer i forskrifter er ikke med.")),
+        noteWords ? el("details", {}, el("summary", {}, "Noten slik Lovdata skriver den"), el("p", { class: "soft" }, noteWords)) : null]
+        : el("p", { class: "soft" }, d.kind === "law" ? ["Paragrafen har ingen note om endringer i datagrunnlaget" + (markedFrom === undefined ? "" : ", og ingen lov sier selv at den endrer den") + ". Det betyr ikke at den aldri er endret. ", historyLimits] : "Notene i forskrifter er ikke lest, så historikken til paragrafer i forskrifter er ikke med.")),
     list("ut", ut, "Ingen som er plassert på et dokument i datagrunnlaget."),
     notPlaced.length ? el("p", { class: "soft" }, number(notPlaced.length) + " henvisninger fra paragrafen er ikke plassert på et dokument i datagrunnlaget, for eksempel til avtaler og dokumenter utenfor de to datasettene.") : null,
     eu.length ? list("eu", eu, "") : null,
@@ -224,7 +240,7 @@ async function section(id) {
     areas && areas.data.length ? el("section", { class: "group", id: "liste-tjeneste", "aria-label": "Tjenesteområde, brukere og kostnad" },
       el("h3", {}, "Tjenesteområde prosjektet har koblet paragrafen til ", notReviewed()),
       el("p", { class: "soft" }, "Prosjektet har koblet paragrafen til et tjenesteområde. Koblingen er ikke validert. Tallene under er for hele tjenesteområdet i kommunenes regnskap, ikke for denne paragrafen."),
-      areas.data.map(serviceAreaBlock), caveats(areas)) : null,
+      areas.data.map(serviceAreaBlock), caveats(areas)) : noServiceArea(areas),
     incoming.cut || outgoing.cut ? el("p", { class: "soft" }, "Listene er kuttet ved 1000 rader.") : null,
     caveats(incoming));
   foot(body, onSection, withOrigin ? history : null, areas && areas.data.length ? areas : null, commented && someOf(commented, commented.data));
@@ -302,7 +318,7 @@ async function documentView(id) {
   const actItem = a => el("li", {}, link("eu-act/" + enc(a.act), a.act.toUpperCase()), " ", el("span", { class: "soft" }, a.mentions + (a.mentions === 1 ? " lenke" : " lenker")));
   const inBlock = referenceBlock("Hva viser til dokumentet eller en av paragrafene", "/documents/" + enc(id) + "/referred-by", true, incoming.page.total_by_type);
   show(trailBar(),
-    el("p", {}, el("span", { class: "tag strong" }, KIND[d.kind] || d.kind), d.lov_id ? el("span", { class: "tag" }, d.lov_id) : null, inForceTag(d.in_force_state, d.in_force_next, d.kind)),
+    el("p", {}, el("span", { class: "tag strong" }, KIND[d.kind] || d.kind), d.lov_id ? el("span", { class: "tag" }, d.lov_id) : null, inForceTag(d.in_force_state, d.in_force_next, d.kind, d.in_force_decrees)),
     el("h1", { class: "small" }, d.title), d.short_title ? el("p", { class: "soft" }, d.short_title) : null,
     inForceNote(d), repealNotes(d),
     d.eli ? el("p", { class: "soft" }, "Kjennemerke (ELI): ", d.eli) : null, atLovdata(d),
@@ -363,6 +379,11 @@ const ORIGIN_FROM = 2001;
 // sections they change, and set against those markings the notes leave some changes out (ogl_ontology.lawchain.notes_against_markings).
 const MARKED_FROM = 2024;
 const notComplete = "Listen er ikke fullstendig fra noe bestemt år. Lover kunngjort fra " + MARKED_FROM + " sier selv hvilke paragrafer de endrer, og holdt mot dem mangler noen av endringene i notene. Før " + MARKED_FROM + " gjør bare noen lover det, så for de årene kan listen ikke kontrolleres slik.";
+// With the acts' own markings in the build (issue #206), the year is the build's: the first from which every act that lists the laws it
+// changes also marks the paragraphs it changes. It is read from the answer, never written here.
+const checkedAgainstActs = year => year
+  ? "Fra " + year + " er listen kontrollert mot lovene selv: alle lover kunngjort fra " + year + " som oppgir hvilke lover de endrer, merker også hvilke paragrafer de endrer, og en lov som merker paragrafen uten å stå i noten, er lagt til. Listen er likevel ikke fullstendig: en paragraf som har fått nytt nummer siden, eller som ikke står i loven i dag, kan ikke kontrolleres slik. Før " + year + " merker bare noen lover endringene sine."
+  : "En lov som selv sier at den endrer paragrafen uten å stå i noten, er lagt til. Ikke alle lover merker endringene sine, så listen er ikke kontrollert fra noe bestemt år.";
 const beforeOrigin = act => /^law:\d{4}-/.test(act || "") && Number(act.slice(4, 8)) < ORIGIN_FROM;
 function originLine(o) {
   return el("div", { class: "soft" }, o.named.flatMap((n, i) => [i ? " · " : "", n.url ? el("a", { href: n.url, rel: "noopener" }, n.text) : n.text]),
