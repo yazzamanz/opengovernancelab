@@ -22,6 +22,10 @@ is no longer in the data. So a page is not tied to a section when, after the pag
 Notes under regulations are not read by the build, so for a regulation only the first is known. A section that was
 changed later but kept its number is tied, and the row carries the date of the latest change (``section_changed_since``).
 
+**Two more places are not tied.** "Økonomiforskriften til barnehageloven § 7" is § 7 of the regulation, not of the act, and
+"forskrift til opplæringsloven § 3-2" can be either (``regulation_under_the_law``). A repealed section inside a range
+("§§ 7-35 til 7-46") has no rule to explain (``section_repealed``).
+
 Whatever is not tied is counted by reason. Nothing is guessed.
 """
 
@@ -37,7 +41,7 @@ from ogl_ontology.ids.citation import name_key
 from .modeltext import Sources
 
 METHOD = "section_named_in_a_public_bodys_document"
-METHOD_VERSION = 2  # the count of how often it is right is in core/ontology/lab/guidance_links_test
+METHOD_VERSION = 3  # the count of how often it is right is in core/ontology/lab/guidance_links_test
 
 MONTHS = {m: n for n, months in enumerate(("jan januar", "feb februar", "mars mar", "apr april", "mai", "juni", "juli", "aug august", "sep sept september",
                                            "okt oktober", "nov november", "des desember"), start=1) for m in months.split()}
@@ -54,6 +58,7 @@ _LINKED_SECTION = re.compile(r"^(?:/[^#§%]*#|/)(?:§|%C2%A7)\s*(?P<number>\d+(?
 # What may stand between a section and the next one of the same law: joining words, and the part of the section before them.
 _JOINED = re.compile(r"(?:\s|,|(?:og|eller|samt|til|jfr?)(?!\w)\.?|(?:første|fyrste|andre|annet|tredje|fjerde|femte|sjette|sjuende|siste|\d+\.)\s+(?:ledd|punktum)(?!\w)"
                      r"|(?:bokstav|litra)\s+[a-zæøå](?!\w)|nr\.?\s*\d+)*", re.IGNORECASE)
+_REGULATION_UNDER = re.compile(r"\w*forskrift\w*\s+(?:til|etter|under)\s+$", re.IGNORECASE)  # before the name of an act
 _SENTENCE = re.compile(r"(?<=[.!?])\s+(?=[A-ZÆØÅ«])")
 _BINDING = re.compile(r"\b(?:bindende|bindande)\b", re.IGNORECASE)
 _DOCUMENT_ITSELF = re.compile(r"\b(?:rundskriv|veileder|veiledning|rettleiar|rettleiing|retningslinj)\w*", re.IGNORECASE)
@@ -99,8 +104,8 @@ def binding_words(passages: Iterable[Mapping[str, Any]]) -> str | None:
 
 
 class Linker:
-    """Ties pages to sections of one build. ``not_tied`` counts what was not, by reason; ``too_old`` lists the places where
-    the number was found and the page is older than it, as (page's day, section, words, heading)."""
+    """Ties pages to sections of one build. ``not_tied`` counts what was not, by reason; ``refused`` lists the places where
+    the number was found in the build and the page is still not tied to it, as (reason, section, words, heading)."""
 
     def __init__(self, documents: Iterable[Mapping[str, Any]], sections: Iterable[Mapping[str, Any]], changes: Iterable[Mapping[str, Any]]):
         self.sources = Sources.of(documents, sections)
@@ -116,7 +121,7 @@ class Linker:
                         for number in numbers:
                             self.former[change["document_id"], number].add(day)
         self.not_tied: Counter[str] = Counter()
-        self.too_old: list[tuple[str, str, str, str | None]] = []
+        self.refused: list[tuple[str, str, str, str | None]] = []
 
     def _moment(self, section: str, page_day: str) -> tuple[str | None, str | None]:
         """Why a page last changed on ``page_day`` cannot be tied to the section, or the day the section was last changed after it."""
@@ -159,13 +164,13 @@ class Linker:
                 else:
                     self.not_tied["document_not_in_build"] += 1
             other_law.append((link["text"], document))
-        text, start, end, document = passage["text"], 0, -1, None  # of the last citation, and what it was tied to
+        text, start, end, document, basis = passage["text"], 0, -1, None, ""  # of the last citation, and what it was tied to
         for mention in self.sources.mentions(text):
             if not mention.numbers:
                 continue
             if not mention.named and mention.readable and document and end <= mention.start and _JOINED.fullmatch(text, end, mention.start):
                 end = mention.end
-                yield "cited_in_text", document, mention.numbers, text[start:end]
+                yield basis, document, mention.numbers, text[start:end]
                 continue
             start, end, document = mention.start, mention.end, None
             if not mention.named:
@@ -180,7 +185,8 @@ class Linker:
                 self.not_tied["its_link_goes_to_another_law"] += 1
                 document = None
             else:
-                yield "cited_in_text", document, mention.numbers, mention.text
+                basis = "regulation_under_the_law" if document.startswith("law:") and _REGULATION_UNDER.search(text, 0, start) else "cited_in_text"
+                yield basis, document, mention.numbers, mention.text
 
     def tie(self, passages: Iterable[Mapping[str, Any]], page_day: str | None, names: Mapping[str, str] | None = None) -> list[dict[str, Any]]:
         """One row for each section the page names: the first place it does, and the publisher's own link before a citation.
@@ -199,9 +205,13 @@ class Linker:
                         self.not_tied["page_without_a_date"] += 1
                         continue
                     reason, changed = self._moment(at[0], page_day)
+                    if basis == "regulation_under_the_law":
+                        reason = basis
+                    elif self.sources.sections[at[0]].get("status") == "repealed":
+                        reason = reason or "section_repealed"
                     if reason:
                         self.not_tied[reason] += 1
-                        self.too_old.append((page_day, at[0], words, passage["heading"]))
+                        self.refused.append((reason, at[0], words, passage["heading"]))
                         continue
                     if at[0] not in found or (basis == "publisher_link" and found[at[0]]["link_basis"] != basis):
                         found[at[0]] = {"section_id": at[0], "document_id": document, "link_basis": basis, "cited_as": words, "section_changed_since": changed,

@@ -169,7 +169,7 @@ def _pages(build: Build, publisher: Publisher, linker: citedin.Linker, options: 
     """One row for each section each page of a publisher's documents names."""
     pages = _lines(build.input(publisher.input).path)
     linker.not_tied.clear()
-    linker.too_old.clear()
+    linker.refused.clear()
     said: dict[str, str | None] = {}  # by document: its own words on whether it is binding, from any of its pages
     for page in pages:
         said[page["document_url"]] = said.get(page["document_url"]) or citedin.binding_words(page["passages"])
