@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Does every outside link on the portal open what it points to? (issue #424)
 
-    python scripts/link_status.py check DIST --out FOLDER [--only TEXT]
+    python scripts/link_status.py check LINKS --out FOLDER [--only TEXT]
 
-DIST is a folder ``ogl_publish export`` wrote. Every outside address in its files is collected with the places that
-carry it, each address is asked once, and two files are written in FOLDER:
+LINKS is ``data/outside_links.json`` from a folder ``ogl_publish export`` wrote, or from the site that is live: every outside
+address with the places that carry it. Each address is asked once, and two files are written in FOLDER:
 
     link_status.jsonl   one record per address: what answered, when it was asked, and which pages carry it
     link_status.json    the day, the counts, and the checksum of the first file
@@ -33,7 +33,7 @@ asked either: rule 2 leaves it to the connector.
 
 A verdict says what one request saw on one day. It does not say that a page or a form is withdrawn.
 
-Exit codes: 0 the check was made, however many links are dead. 1 the checker itself failed: no links in the folder, or
+Exit codes: 0 the check was made, however many links are dead. 1 the checker itself failed: no links in the list, or
 more than half of the addresses gave no answer, which says more of the network here than of the sites. Nothing is written then.
 """
 
@@ -54,13 +54,17 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from collections import Counter, defaultdict
-from collections.abc import Callable, Iterator, Mapping
+from collections import defaultdict
+from collections.abc import Callable, Mapping
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "core" / "publish"))
+
+from ogl_publish.outsidelinks import Link, host_of, is_under, read  # noqa: E402
 
 AGENT = "opengovernancelab-linkcheck"
 USER_AGENT = f"{AGENT}/1.0 (+https://github.com/yazzamanz/opengovernancelab)"
@@ -70,88 +74,7 @@ TIMEOUT_SECONDS = 25.0
 HOSTS_AT_ONCE = 16
 MOST_READ = 300_000
 MOST_REDIRECTS = 10
-PLACES_KEPT = 5
 VERDICTS = ("ok", "dead", "moved_home", "error", "refused", "skipped")
-
-# --- which links the export carries -----------------------------------------------------------------------------------
-
-_ADDRESS = re.compile(r"https?://\S+", re.IGNORECASE)
-_IN_PAGE = re.compile(r"""["'`(](https?://[^\s"'`()<>\\]+)["'`)]""")
-_NAMES_ONLY = ("http://www.w3.org/",)  # the names of XML namespaces, which are not links
-# The page of the portal that shows a row, by the file the row stands in.
-_PAGES = {"data/forms.json": "#form/", "data/service_types.json": "#service-type/", "data/law_decisions.json": "#law-decision/"}
-
-
-def _values(value: Any, name: str, owner: Mapping[str, Any] | None) -> Iterator[tuple[str, str, Mapping[str, Any] | None]]:
-    """Every string in a JSON value that is an address, with the field it stands in and the nearest row with an id."""
-    if isinstance(value, str):
-        # What a register gives as a web address is a link on the portal's page whatever is written there ("Altinn.no").
-        if _ADDRESS.fullmatch(value.strip()) or (name == "web_address" and value.strip()):
-            yield value.strip(), name, owner
-    elif isinstance(value, dict):
-        owner = value if isinstance(value.get("id"), str) else owner
-        for key, inner in value.items():
-            yield from _values(inner, key, owner)
-    elif isinstance(value, list):
-        for inner in value:
-            yield from _values(inner, name, owner)
-
-
-@dataclass
-class Link:
-    url: str
-    places: list[dict[str, Any]] = field(default_factory=list)  # the first PLACES_KEPT
-    carried: int = 0
-    forms: list[tuple[str | None, str | None]] = field(default_factory=list)  # number and title of the forms whose page it is
-    in_data: bool | None = None  # for an address at Lovdata that names a law or regulation: whether the export has that document
-
-
-_LAW_IN_ADDRESS = re.compile(r"/(lov|forskrift)/(\d{4})[/-](\d\d)[/-](\d\d)(?:[/-](\d+))?")
-
-
-def law_named(url: str) -> tuple[str, str, int] | None:
-    """The document an address at Lovdata names: kind, date and number. Lovdata writes the number with and without a zero before it."""
-    found = _LAW_IN_ADDRESS.search(url)
-    return ("law" if found[1] == "lov" else "forskrift", f"{found[2]}-{found[3]}-{found[4]}", int(found[5] or 0)) if found else None
-
-
-def collect(dist: Path) -> dict[str, Link]:
-    """Every outside address in the export's files, with where it stands. Addresses inside the law's own text are text, not links."""
-    links: dict[str, Link] = {}
-
-    def add(url: str, file: str, name: str | None, row: str | None, page: str | None) -> Link:
-        link = links.setdefault(url, Link(url))
-        link.carried += 1
-        place = {"file": file, "field": name, "id": row, "page": page}
-        if len(link.places) < PLACES_KEPT and place not in link.places:
-            link.places.append(place)
-        return link
-
-    for path in sorted((dist / "data").rglob("*.json")):
-        file = path.relative_to(dist).as_posix()
-        # The search index holds no links, and the file of an earlier check would keep addresses that nothing carries any more.
-        if file.startswith("data/search/") or file == "data/link_status.json":
-            continue
-        content = json.loads(path.read_text("utf-8"))
-        document = content["document"]["id"] if file.startswith("data/doc/") else None
-        for url, name, owner in _values(content, "", None):
-            row = (owner or {}).get("id") or document
-            page = "#document/" + document if document else _PAGES[file] + row if file in _PAGES and row else None
-            link = add(url, file, name or None, row, page)
-            if file == "data/forms.json" and name == "web_address" and owner:
-                link.forms.append((owner.get("number"), owner.get("title")))
-    for path in sorted(p for p in dist.iterdir() if p.suffix in (".html", ".js", ".txt")):
-        for url in _IN_PAGE.findall(path.read_text("utf-8")):
-            if "${" not in url and not url.startswith(_NAMES_ONLY):
-                add(html.unescape(url), path.name, None, None, None)
-    listed = dist / "data" / "documents.json"
-    if listed.is_file():
-        documents = {law_named("/" + row[0].replace("law:", "lov:").replace(":", "/")) for row in json.loads(listed.read_text("utf-8"))}
-        for link in links.values():
-            if never_asked_lovdata(link.url) and (named := law_named(link.url)):
-                link.in_data = named in documents
-    return links
-
 
 # --- which addresses may be asked ----------------------------------------------------------------------------------------
 
@@ -166,21 +89,6 @@ def whole(address: str) -> str:
     return "https://" + address if _BARE.fullmatch(address) else address
 
 
-def host_of(url: str) -> str:
-    return (urllib.parse.urlsplit(url).hostname or "").lower().rstrip(".")
-
-
-def _is(host: str, domain: str) -> bool:
-    return host == domain or host.endswith("." + domain)
-
-
-def never_asked_lovdata(url: str) -> bool:
-    try:
-        return _is(host_of(url), "lovdata.no")
-    except ValueError:
-        return False
-
-
 def why_never(url: str) -> str | None:
     """Why this address is not to be asked for, or None. Held for each address before it is asked, redirects too."""
     try:
@@ -191,9 +99,9 @@ def why_never(url: str) -> str | None:
         return "not a web address"
     if parts.scheme.lower() not in ("http", "https") or not host:
         return "not a web address"
-    if _is(host, "lovdata.no"):
+    if is_under(host, "lovdata.no"):
         return "lovdata.no is not asked by a program; the address " + ("has a form Lovdata uses" if _LOVDATA.fullmatch(url) else "does not have a form Lovdata uses")
-    if _is(host, "regjeringen.no"):
+    if is_under(host, "regjeringen.no"):
         return "regjeringen.no is not asked by this program"
     try:
         inside = not ipaddress.ip_address(host).is_global
@@ -518,7 +426,7 @@ def check_all(links: Mapping[str, Link], asker: Asker, today: str, say: Callable
     again = [links[url] for url, record in found.items() if record["verdict"] == "error"]
     say(f"{len(found)} addresses asked for; {len(again)} without an answer are tried once more")
     round_of(again)
-    return [{**found[url], "checked_on": today, "carried_by": links[url].places, "places": links[url].carried} for url in sorted(found)]
+    return [{**found[url], "checked_on": today, "carried_by": links[url].carried_by, "places": links[url].places} for url in sorted(found)]
 
 
 # --- the command ---------------------------------------------------------------------------------------------------------
@@ -543,14 +451,18 @@ def write(records: list[Mapping[str, Any]], out: Path, today: str) -> dict[str, 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=(__doc__ or "").split("\n")[0])
     commands = parser.add_subparsers(dest="command", required=True)
-    checker = commands.add_parser("check", help="ask for every outside link in an exported folder")
-    checker.add_argument("dist", type=Path, help="the folder ogl_publish export wrote")
+    checker = commands.add_parser("check", help="ask for every outside link the portal carries")
+    checker.add_argument("links", type=Path, help="data/outside_links.json from an exported folder")
     checker.add_argument("--out", type=Path, required=True, help="the folder to write link_status.jsonl and link_status.json in")
     checker.add_argument("--only", default="", help="only addresses that hold this text, for a look at one site")
     args = parser.parse_args(argv)
-    links = {url: link for url, link in collect(args.dist).items() if args.only in url} if (args.dist / "data").is_dir() else {}
+    try:
+        links = {url: link for url, link in read(args.links).items() if args.only in url}
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        print(f"link_status: the list of links could not be read: {type(error).__name__}: {error}", file=sys.stderr)
+        return 1
     if not links:
-        print(f"link_status: {args.dist} carries no outside links; is it a folder ogl_publish export wrote?", file=sys.stderr)
+        print("link_status: the list holds no links", file=sys.stderr)
         return 1
     today = datetime.now(timezone.utc).date().isoformat()
     records = check_all(links, Asker(), today, lambda line: print(line, file=sys.stderr))

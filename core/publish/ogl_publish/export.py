@@ -17,6 +17,7 @@ API answers from is also written as a folder of JSON files, shaped by what the p
     data/kostra_functions.json  SSB's whole-country spending per KOSTRA function, each with the draft service types that name it; SSB's groups apart
     data/service_areas.json    service areas linked to sections (unreviewed), with users and cost per area and per kommune
     data/law_decisions.json    the law decisions of the sessions read from Stortinget, each with its acts, cases, events and votes
+    data/outside_links.json    every outside address in the files, with where it stands: what the link check asks for
     data/search/index.json     which file holds the words that begin with a given two or three letters
     data/search/w-*.json       word -> the sections it stands in
     data/search/s-*.json       the sections by number: id, document, number, title
@@ -39,7 +40,7 @@ from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
-from . import api, privacy
+from . import api, outsidelinks, privacy
 from .store import manifest_of, open_readonly
 
 MAX_FILE_BYTES = 20 * 1024 * 1024
@@ -449,9 +450,11 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
                 shutil.copy2(path, out / path.name)
         (out / "index.html").write_text(page(site), "utf-8")  # joined from site/src when the parts are there (issue #179)
     db.close()
+    links = outsidelinks.rows(outsidelinks.collect(out))  # after the site's own files, whose links count too
+    writer.write(outsidelinks.FILE, links)
     found = privacy.folder_faults(out)  # every file of the folder, the site's own too (issue #258)
     if found:
         raise ExportError(f"{len(found)} privacy fault(s) in the folder, which is not to be published: " + "; ".join(found[:20]))
     return {"build": manifest["build_id"], "folder": str(out), "files": writer.files, "bytes": writer.bytes, "documents": len(documents),
-            "sections": len(catalogue), "feeds": feeds, "words": len(postings), "words_too_common": len(too_common), "word_files": sum(1 for v in word_files.values() if v),
+            "sections": len(catalogue), "feeds": feeds, "outside_links": len(links), "words": len(postings), "words_too_common": len(too_common), "word_files": sum(1 for v in word_files.values() if v),
             "largest_document_file": {"document": largest[0], "bytes": largest[1]}}

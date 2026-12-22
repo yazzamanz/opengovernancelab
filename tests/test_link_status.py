@@ -12,6 +12,8 @@ from pathlib import Path
 
 import pytest
 
+from ogl_publish import outsidelinks
+
 ROOT = Path(__file__).resolve().parents[1]
 _spec = importlib.util.spec_from_file_location("link_status", ROOT / "scripts" / "link_status.py")
 link_status = importlib.util.module_from_spec(_spec)
@@ -127,7 +129,7 @@ def test_an_address_at_lovdata_is_held_against_the_documents_of_the_export(dist)
              "https://lovdata.no/lov/1956-12-07-1/§4", "https://lovdata.no/"]
     (dist / "data" / "documents.json").write_text(json.dumps(documents), "utf-8")
     (dist / "data" / "form_links.json").write_text(json.dumps([{"id": str(n), "target_url": u} for n, u in enumerate(links)]), "utf-8")
-    found = link_status.collect(dist)
+    found = outsidelinks.collect(dist)
     assert [found[u].in_data for u in links] == [True, True, True, False, None] and found[A].in_data is None
     record = link_status.check(found[links[3]], link_status.Asker(Web({}), pause=0))
     assert record["verdict"] == "skipped" and "is not in the data, which does not say that the address is wrong" in record["why"]
@@ -302,15 +304,15 @@ def dist(tmp_path) -> Path:
 
 
 def test_every_outside_link_of_the_export_is_collected_with_the_page_that_carries_it(dist):
-    links = link_status.collect(dist)
+    links = outsidelinks.collect(dist)
     assert set(links) == {A, "https://register.example.no/1", "https://register.example.no/2", "https://lovdata.no/eli/lov/2001/01/01/1", "https://ut.example.no/side",
                           "https://prosjekt.example.no/a?x=1&y=2", "https://prosjekt.example.no/b"}
-    assert links[A].carried == 2 and links[A].forms == [("LDIR-910", "Skogfond"), (None, "Annet")]
+    assert links[A].places == 2 and links[A].forms == [("LDIR-910", "Skogfond"), (None, "Annet")]
     file = dist / "data" / "forms.json"
     file.write_text(json.dumps([{"id": "form:3", "number": "X", "title": "Y", "web_address": "Altinn.no"}]), "utf-8")
-    assert "Altinn.no" in link_status.collect(dist)                       # not an address at all, and the portal has it as a form's page
-    assert links[A].places[0] == {"file": "data/forms.json", "field": "web_address", "id": "form:1", "page": "#form/form:1"}
-    assert links["https://ut.example.no/side"].places == [{"file": "data/doc/law-2001-01-01-1.json", "field": "refers_to", "id": "law:2001-01-01-1", "page": "#document/law:2001-01-01-1"}]
+    assert "Altinn.no" in outsidelinks.collect(dist)                       # not an address at all, and the portal has it as a form's page
+    assert links[A].carried_by[0] == {"file": "data/forms.json", "field": "web_address", "id": "form:1", "page": "#form/form:1"}
+    assert links["https://ut.example.no/side"].carried_by == [{"file": "data/doc/law-2001-01-01-1.json", "field": "refers_to", "id": "law:2001-01-01-1", "page": "#document/law:2001-01-01-1"}]
     assert links["https://register.example.no/1"].forms == []
 
 
@@ -326,11 +328,14 @@ def run(dist: Path, out: Path, monkeypatch, answers: dict) -> tuple[int, Web]:
     web = Web(answers)
     asker = link_status.Asker
     monkeypatch.setattr(link_status, "Asker", lambda: asker(web, pause=0))
-    return link_status.main(["check", str(dist), "--out", str(out)]), web
+    listed = dist / outsidelinks.FILE
+    listed.write_text(json.dumps(outsidelinks.rows(outsidelinks.collect(dist))), "utf-8")
+    assert outsidelinks.read(listed) == outsidelinks.collect(dist)          # what is written is what is read, and the list itself is left out
+    return link_status.main(["check", str(listed), "--out", str(out)]), web
 
 
 def test_dead_links_do_not_fail_the_check_and_the_record_says_when_and_where(dist, tmp_path, monkeypatch, capsys):
-    answers = {url: page("Borte", 404) for url in link_status.collect(dist)}
+    answers = {url: page("Borte", 404) for url in outsidelinks.collect(dist)}
     code, web = run(dist, tmp_path / "out", monkeypatch, answers)
     assert code == 0 and not any("lovdata" in url for _, url in web.asked)
     lines = [json.loads(line) for line in (tmp_path / "out" / "link_status.jsonl").read_text("utf-8").splitlines()]
@@ -344,6 +349,6 @@ def test_dead_links_do_not_fail_the_check_and_the_record_says_when_and_where(dis
 def test_the_check_fails_only_when_the_checker_does(dist, tmp_path, monkeypatch, capsys):
     code, _ = run(dist, tmp_path / "out", monkeypatch, {})                            # nothing answers: the network, not the sites
     assert code == 1 and not (tmp_path / "out").exists() and "not to be trusted" in capsys.readouterr().err
-    (tmp_path / "empty" / "data").mkdir(parents=True)
-    assert link_status.main(["check", str(tmp_path / "empty"), "--out", str(tmp_path / "out")]) == 1
+    (tmp_path / "empty.json").write_text("[]", "utf-8")
+    assert link_status.main(["check", str(tmp_path / "empty.json"), "--out", str(tmp_path / "out")]) == 1
     assert link_status.main(["check", str(tmp_path / "nowhere"), "--out", str(tmp_path / "out")]) == 1
