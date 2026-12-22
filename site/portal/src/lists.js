@@ -24,14 +24,14 @@ function basisItem(l) {
     el("div", { class: "soft" }, "Registeret skriver: ", [l.title_as_written, l.reference_as_written].filter(Boolean).join(", ") || "ingenting", l.may_be_a_span ? " · kan være et spenn av paragrafer, som ikke er regnet ut" : "",
       !l.to_id && l.target_url ? [" · ", outside(l.target_url, "åpne adressen hos Lovdata")] : null));
 }
-// The form's page at the body that owns it. Where the link did not work, the register's own name for the form stands beside it,
+// The form's page at the body that owns it. Where the link gave no page we could be sure of, the register's own name for the form stands beside it,
 // so that a reader can search for it, and a link to the form's own record in the register (issue #424).
 function formPage(f) {
   if (!f.web_address) return null;
   // The register's page for a person has the address of its record with "oppslag" for "api".
   const page = (f.source_uri || "").replace("/oppgaveregisteret/api/skjema/", "/oppgaveregisteret/oppslag/skjema/");
   return [el("p", {}, outside(f.web_address, "Skjemaets side hos etaten")),
-    linkFault(f.web_address) ? el("p", {}, "Registeret kaller skjemaet «" + f.title + "»" + (f.number ? ", nummer " + f.number : "") + ". Søk etter navnet eller nummeret hos " + (f.owner_name || "etaten") + ". ",
+    linkNote(f.web_address) ? el("p", {}, "Registeret kaller skjemaet «" + f.title + "»" + (f.number ? ", nummer " + f.number : "") + ". Søk etter navnet eller nummeret hos " + (f.owner_name || "etaten") + ". ",
       page ? [outside(page, "Se skjemaet i Oppgaveregisteret"), "."] : null) : null];
 }
 async function formView(id) {

@@ -16,7 +16,7 @@ API answers from is also written as a folder of JSON files, shaped by what the p
     data/catalogue_services.json  the services registered in Felles datakatalog
     data/kostra_functions.json  SSB's whole-country spending per KOSTRA function, each with the draft service types that name it; SSB's groups apart
     data/link_status.json      what each outside link answered when it was last asked, with the day and where the portal carries it
-    data/links_not_working.json  those of them the portal does not offer as links; the page reads this one
+    data/links_noted.json      those of them the portal says something of, dead or without a clear answer; the page reads this one
     data/section_kostra_indicators.json  figures from SSB's KOSTRA beside the section each bears on (unreviewed ties), whole and per kommune
     data/service_areas.json    service areas linked to sections (unreviewed), with users and cost per area and per kommune
     data/law_decisions.json    the law decisions of the sessions read from Stortinget, each with its acts, cases, events and votes
@@ -322,7 +322,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
     has_links = api._has_table(db, "link_status")
     if has_links:
         writer.write("data/link_status.json", api.link_status_of(db))
-        writer.write("data/links_not_working.json", api.link_status_of(db, "not_working"))
+        writer.write("data/links_noted.json", api.link_status_of(db, "noted"))
     # --- what KOSTRA counts for the duty in a section, with the figure of each kommune (only when the build has it) -----------
     has_indicators = api._has_table(db, "section_kostra_indicator")
     if has_indicators:

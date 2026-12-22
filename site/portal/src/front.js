@@ -4,29 +4,33 @@ const number = n => Number(n).toLocaleString("nb-NO");
 const MONTH_NAMES = ["januar", "februar", "mars", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "desember"];
 // "2026-11" is a source that gives the month and no day: "november 2026".
 // ---- links that lead out (issue #424) ------------------------------------------------------------------------
-// Every link to another site is made here. One that did not work when the project last asked is not offered as a link: the
-// words stand as text, with what was seen, the day, and the address as the source gives it. Nothing more is said: a dead link
-// does not say that a page or a form is withdrawn. A build without the check, or an address it has not seen, gives a plain link.
-const notWorking = new Map();
+// Every link to another site is made here. One that answered 404 or 410 when the project last asked is not offered as a link:
+// the words stand as text, with the answer, the day, and the address as the source gives it. One that gave no clear answer is
+// still a link, with a note of what was seen: a reader may well get through. Nothing more is said: a dead link does not say
+// that a page or a form is withdrawn. A build without the check, or an address it has not seen, gives a plain link.
+const linksNoted = new Map();
 async function readLinkStatus() {
-  try { for (const row of (await everyRow("/link-status", { verdict: "not_working" })).data) notWorking.set(row.url, row); } catch (error) { /* no check in this build */ }
+  try { for (const row of (await everyRow("/link-status", { verdict: "noted" })).data) linksNoted.set(row.url, row); } catch (error) { /* no check in this build */ }
 }
 const isWebAddress = address => /^https?:\/\/[^\s/]+\S*$/i.test(address || "");
 // A source may leave out https:// ("www.altinn.no"); a browser would then read the address as a page of this site.
 const whole = address => /^([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}([/?#]\S*)?$/i.test(address || "") ? "https://" + address : address;
-function linkFault(address) {
-  if (!isWebAddress(whole(address))) return "Kilden oppgir ikke en hel nettadresse, så dette er ikke en lenke.";
-  const row = notWorking.get(address);
+// What is to be said of an address: the words, and whether it is still a link. Null when there is nothing to say.
+function linkNote(address) {
+  if (!isWebAddress(whole(address))) return { link: false, words: "Kilden oppgir ikke en hel nettadresse, så dette er ikke en lenke." };
+  const row = linksNoted.get(address);
   if (!row) return null;
-  const on = day(row.checked_on);
-  if (row.verdict === "moved_home") return "Lenken førte bare til forsiden av nettstedet da vi sjekket den " + on + ".";
-  if (row.verdict === "dead" && row.http_status < 300) return "Siden sa at den ikke finnes da vi sjekket lenken " + on + ".";
-  return "Lenken svarte ikke da vi sjekket den " + on + (row.http_status >= 400 ? " (" + row.http_status + ")" : "") + ".";
+  const on = " da vi sjekket den " + day(row.checked_on) + ".", status = row.http_status;
+  if (row.verdict === "dead") return { link: false, words: "Lenken svarte " + status + on };
+  if (row.verdict === "moved_home") return { link: true, words: "Lenken førte til forsiden av et nettsted" + on };
+  if (row.verdict === "unclear") return { link: true, words: status >= 400 ? "Lenken svarte " + status + on : "Det var uklart om lenken førte til riktig side" + on };
+  return { link: true, words: status >= 500 ? "Nettstedet svarte med feil " + status + on.replace("den", "lenken") : "Vi kom ikke fram til siden" + on.replace("den", "lenken") };
 }
 function outside(address, words) {
   if (!address) return words;
-  const fault = linkFault(address);
-  return fault ? el("span", {}, words, ". ", el("span", { class: "soft deadlink" }, fault + " Adressen er ", el("code", {}, address))) : el("a", { href: whole(address), rel: "noopener" }, words);
+  const note = linkNote(address);
+  const shown = note && !note.link ? words : el("a", { href: whole(address), rel: "noopener" }, words);
+  return note ? el("span", {}, shown, ". ", el("span", { class: "soft linknote" }, note.words, note.link ? null : [" Adressen er ", el("code", {}, address)])) : shown;
 }
 const day = text => { const m = /^(\d{4})-(\d{2})(?:-(\d{2})|$)/.exec(text || ""); return !m ? "ukjent dato" : m[3] ? Number(m[3]) + "." + Number(m[2]) + "." + m[1] : MONTH_NAMES[Number(m[2]) - 1] + " " + m[1]; };
 const REPO = "https://github.com/yazzamanz/opengovernancelab";
@@ -264,7 +268,7 @@ async function aboutView() {
   }
   const links = body && (body.data.notes || {}).link_status;
   if (links) about.append(el("li", {}, "Lenkene ut av portalen ble sist kontrollert " + (links.oldest_checked_on === links.checked_on ? "" : "mellom " + day(links.oldest_checked_on) + " og ") + day(links.checked_on) + ". " + number(links.not_offered_as_links) + " av " + number(links.addresses - links.verdicts.skipped) +
-    " adresser virket ikke da, og vises som tekst med dato. Lenkene til Lovdata er ikke prøvd av et program. ", el("a", { href: "data/link_status.json" }, "Se hele kontrollen (rådata)"), "."));
+    " adresser svarte 404 eller 410 (ikke funnet), og vises som tekst med dato. " + number(links.links_with_a_note) + " ga ikke noe klart svar, og er fortsatt lenker, med et notat om hva vi så. Lenkene til Lovdata er ikke prøvd av et program. ", el("a", { href: "data/link_status.json" }, "Se hele kontrollen (rådata)"), "."));
   // The page shows a figure from the register, so its footer names the register and its licence too.
   let register = null;
   if (body && body.data.tables.some(t => t.table === "form")) { try { register = await api("/forms", { limit: 1 }); } catch (error) { register = null; } }
