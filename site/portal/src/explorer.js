@@ -161,10 +161,10 @@ async function section(id) {
                                                               api("/sections/" + enc(id) + "/eu-acts"), api("/sections/" + enc(id) + "/changes")]);
   const onSection = await formsOn("/sections/" + enc(id) + "/forms");
   const duty = await formsOn("/sections/" + enc(id) + "/duties");   // null when the build has no duty candidates
-  const services = await api("/sections/" + enc(id) + "/services").catch(() => null);   // null when the build has no service types; an empty list for many sections
-  const indicators = await api("/sections/" + enc(id) + "/kostra-indicators").catch(() => null);   // null when the build has no such table; an empty list for nearly every section
-  const areas = await api("/sections/" + enc(id) + "/service-areas").catch(() => null);   // null when the build has no service areas; an empty list for nearly every section
-  const comments = await api("/sections/" + enc(id) + "/comments").catch(() => null);   // null when the build has no comments from rundskriv; an empty list for most sections
+  const services = await api("/sections/" + enc(id) + "/services").catch(notThere);   // null when the build has no service types; an empty list for many sections
+  const indicators = await api("/sections/" + enc(id) + "/kostra-indicators").catch(notThere);   // null when the build has no such table; an empty list for nearly every section
+  const areas = await api("/sections/" + enc(id) + "/service-areas").catch(notThere);   // null when the build has no service areas; an empty list for nearly every section
+  const comments = await api("/sections/" + enc(id) + "/comments").catch(notThere);   // null when the build has no comments from rundskriv; an empty list for most sections
   const commented = comments && comments.data.length ? comments : null;
   const s = body.data, d = s.document;
   // Many forms state a whole law or regulation as their legal basis and no section: they are counted for the document, and said to be so.
@@ -240,7 +240,7 @@ async function section(id) {
       return el("li", { class: a.figure && a.figure.length > 6 ? "wide" : null }, el("span", { class: "figure" }, a.figure || number(a.n)), el("span", {}, a.hash ? link(a.hash, words) : jumpTo(a.target, words), a.mark ? [" ", a.mark()] : null)); })) : null,
     notFound.length ? el("p", { class: "soft" }, "Vi fant ikke " + listed(notFound) + " knyttet til paragrafen i dataene. Det kan likevel finnes.") : null,
     el("p", { class: "soft" }, tied.length && !areaLines.length && !figures.users.length ? "Antall brukere, rettsavgjørelser og forarbeider er ikke lest inn ennå." : "Rettsavgjørelser og forarbeider er ikke lest inn ennå."),
-    layer3 ? [el("h4", {}, "Neste ledd: det som viser til forskriftene under paragrafen"), layer3] : null,
+    layer3 ? [el("h4", {}, "Neste steg: det som viser til disse forskriftene"), layer3] : null,
     el("p", {}, link("lab/" + enc(s.id), "Prøv en endring i lovlaben")));
   // A long list shows its first rows and folds the rest (the owner, 22 Dec 2026: what the reader needs comes first). Every
   // row is still on the page, one press away, and the heading over the list says how many there are.
@@ -303,7 +303,10 @@ async function section(id) {
   // Layer 2, fetched after the view is shown: how much refers in turn to each regulation issued under the section.
   if (layer3) {
     const BOUND = 40;
-    const briefs = await Promise.all(regs.slice(0, BOUND).map(doc => api("/documents/" + enc(doc), { brief: 1 }).then(b => b.data).catch(() => null)));
+    // The page is already shown, so a failure is told here and not over the whole page. A sum without one of them would be too low.
+    const layer2 = async () => {
+    const briefs = await Promise.all(regs.slice(0, BOUND).map(doc => api("/documents/" + enc(doc), { brief: 1 }).then(b => b.data).catch(notThere))).catch(() => null);
+    if (!briefs) { layer3.replaceChildren(notFetched("tallet", layer2)); return; }
     // What lands on each of those documents or on a section of it, from another document. A regulation's references to
     // itself are left out: they say nothing about how far a change reaches.
     const known = briefs.filter(Boolean).sort((x, y) => y.referred_by_others - x.referred_by_others);
@@ -312,6 +315,8 @@ async function section(id) {
       el("p", {}, el("span", { class: "figure inline" }, number(total)), " henvisninger og hjemler fra andre dokumenter lander i sin tur på " + (regs.length > BOUND ? "de " + BOUND + " første av " : "") + (regs.length === 1 ? "forskriften eller på paragrafer i den." : "disse " + number(regs.length) + " dokumentene eller på paragrafer i dem.")),
       known.filter(b => b.referred_by_others).length ? el("ul", { class: "list" }, known.filter(b => b.referred_by_others).slice(0, 5).map(b => el("li", {}, link("document/" + enc(b.id), docName(b.title, b.short_title)), el("span", { class: "tag", style: "margin-left:8px" }, number(b.referred_by_others) + " fra andre dokumenter")))) : null,
       el("p", { class: "soft" }, "Tallet teller alt som viser til dokumentet eller en paragraf i det fra et annet dokument, ikke bare det som har med denne paragrafen å gjøre. Dokumentets henvisninger til seg selv er ikke med.")].filter(Boolean));
+    };
+    await layer2();
   }
 }
 
@@ -326,7 +331,7 @@ function formsOnDocument(d, forms) {
 async function documentView(id) {
   const [body, sections, incoming, acts, forms] = await Promise.all([api("/documents/" + enc(id)), api("/documents/" + enc(id) + "/sections", { limit: 200 }),
     api("/documents/" + enc(id) + "/referred-by", { limit: 1 }), api("/documents/" + enc(id) + "/eu-acts", { limit: 200 }),
-    api("/documents/" + enc(id) + "/forms", { limit: 1 }).catch(() => null)]);   // a build without forms says nothing about them
+    api("/documents/" + enc(id) + "/forms", { limit: 1 }).catch(notThere)]);   // a build without forms says nothing about them
   for (let next = acts.page.next_after; next; ) {  // every act the document links, however many
     const more = await api("/documents/" + enc(id) + "/eu-acts", { limit: 200, after: next });
     acts.data.push(...more.data);
@@ -334,9 +339,9 @@ async function documentView(id) {
   }
   acts.page.next_after = null;
   const d = body.data;
-  const lastChange = (await api("/documents/" + enc(id) + "/changes").catch(() => ({ data: [] }))).data;
-  const origin = await api("/documents/" + enc(id) + "/origin").catch(() => null);   // null when the build does not know where acts came from
-  const comments = await api("/documents/" + enc(id) + "/comments").catch(() => null);   // null when the build has no comments from rundskriv
+  const lastChange = (await api("/documents/" + enc(id) + "/changes").catch(error => notThere(error) || { data: [] })).data;
+  const origin = await api("/documents/" + enc(id) + "/origin").catch(notThere);   // null when the build does not know where acts came from
+  const comments = await api("/documents/" + enc(id) + "/comments").catch(notThere);   // null when the build has no comments from rundskriv
   const commented = comments && comments.data.length ? comments : null;
   visit(short(docName(d.title, d.short_title), 30));
   const sectionList = el("ul", { class: "list" });
@@ -390,7 +395,7 @@ async function documentView(id) {
       into.cut ? el("p", { class: "soft" }, "Bildet bygger på de første 1000 henvisningene til dokumentet.") : null] : null,
     el("h3", { id: "liste-paragraf", tabindex: "-1" }, "Paragrafer (" + d.sections + ")"), d.sections ? sectionHolder : el("p", { class: "soft" }, "Dokumentet har ingen paragrafer i datagrunnlaget."),
     acts.data.length ? [el("h3", { id: "liste-eu", tabindex: "-1" }, "EU-rettsakter dokumentet lenker til (" + acts.data.length + (acts.page.next_after ? "+" : "") + ")"),
-      carried.length ? [el("p", {}, el("span", { class: "tag strong" }, "Dokumentet sier selv at det gjennomfører"), " (EØS-henvisning i hodet, eller «gjelder som forskrift/lov»)"), el("ul", {}, carried.map(actItem))] : null,
+      carried.length ? [el("p", {}, el("span", { class: "tag strong" }, "Dokumentet sier selv at det gjennomfører"), " (EØS-henvisning øverst i dokumentet, eller «gjelder som forskrift/lov»)"), el("ul", {}, carried.map(actItem))] : null,
       named.length ? [el("p", {}, el("span", { class: "tag" }, "Nevnt"), " (også endringsrettsakter)"), el("ul", {}, named.map(actItem))] : null, caveats(acts)] : null,
     skjema.length ? formsList("liste-skjema", "Skjemaer som oppgir dokumentet eller en paragraf i det som hjemmel", onDocument.data, onDocument) : null,
     commented ? commentedSections(commented) : null, commented ? null : notReadBlock(comments, "en paragraf her"),
