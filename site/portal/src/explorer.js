@@ -83,11 +83,14 @@ function focusGraph(centre, groups) {
   const lines = svg("g", {}), nodes = svg("g", {});
   let slot = 0;
   const place = () => at[slot++];
-  const box = (x, y, w, h, cls, first, second, hash, title, onClick) => {
-    first = fitted(first, w - 16, "600 13px");   // the sizes of .n1 and .n2 in styles.css
-    second = second && fitted(second, w - 16, "400 11.5px");
+  const box = (x, y, w, h, cls, whole, under, hash, kind, onClick) => {
+    const first = fitted(whole, w - 16, "600 13px"), second = under && fitted(under, w - 16, "400 11.5px");   // the sizes of .n1 and .n2 in styles.css
+    // The name of a box holds the words it shows, as they are shown, so that a reader who speaks to the machine can say what
+    // they see (WCAG 2.5.3). Where the box has cut them, the whole follows.
+    const shownAs = first + (second ? " " + second : ""), all = whole + (under ? ", " + under : "");
+    const title = kind + (first === whole && (second || "") === (under || "") ? shownAs : shownAs + " (" + all + ")");
     const inner = [svg("rect", { x: x - w / 2, y: y - h / 2, width: w, height: h, rx: 8, class: "node " + cls }),
-      svg("text", { x, y: second ? y - 3 : y + 5, "text-anchor": "middle", class: "n1" }, first), second ? svg("text", { x, y: y + 14, "text-anchor": "middle", class: "n2" }, second) : null];
+      svg("text", { x, y: second ? y - 3 : y + 5, "text-anchor": "middle", class: "n1" }, first), " ", second ? svg("text", { x, y: y + 14, "text-anchor": "middle", class: "n2" }, second) : null];
     if (!hash && !onClick) return svg("g", {}, svg("title", {}, title), inner);
     const a = svg("a", { href: hash ? "#" + hash : "#", "aria-label": title }, svg("title", {}, title), inner);
     if (onClick) a.addEventListener("click", event => { event.preventDefault(); onClick(); });
@@ -98,16 +101,16 @@ function focusGraph(centre, groups) {
     for (const n of g.picked) {
       const { x, y, end } = place();
       lines.append(svg("line", { x1: cx, y1: cy, x2: end[0], y2: end[1], class: "edge " + kind.cls + " " + kind.line }));
-      nodes.append(box(x, y, 168, 46, kind.cls, n.label, n.sub, n.hash, kind.label + ": " + n.label + (n.sub ? ", " + n.sub : "")));
+      nodes.append(box(x, y, 168, 46, kind.cls, n.label, n.sub, n.hash, kind.label + ": "));
     }
     if (g.nodes.length > g.picked.length) {
       const { x, y, end } = place();
       lines.append(svg("line", { x1: cx, y1: cy, x2: end[0], y2: end[1], class: "edge " + kind.cls + " " + kind.line }));
       nodes.append(box(x, y, 168, 46, kind.cls + " more", "+ " + number(g.nodes.length - g.picked.length) + " til", "se listen under", null,
-        kind.label + ": " + (g.nodes.length - g.picked.length) + " til, se listen under", () => { const t = document.getElementById("liste-" + g.key) || document.getElementById("liste-alle"); if (t) { t.scrollIntoView(); t.focus({ preventScroll: true }); } }));
+        kind.label + ": ", () => { const t = document.getElementById("liste-" + g.key) || document.getElementById("liste-alle"); if (t) { t.scrollIntoView(); t.focus({ preventScroll: true }); } }));
     }
   }
-  nodes.append(box(cx, cy, 210, 58, "centre", centre.label, centre.sub, null, centre.label));
+  nodes.append(box(cx, cy, 210, 58, "centre", centre.label, centre.sub, null, ""));
   root.append(lines, nodes);
   const legend = el("ul", { class: "legend", "aria-label": "Tegnforklaring" }, shown.map(g => el("li", {}, el("span", { class: "swatch " + KINDS_OF_LINK[g.key].cls + " " + KINDS_OF_LINK[g.key].line, "aria-hidden": "true" }), KINDS_OF_LINK[g.key].label + " (" + number(g.nodes.length) + ")")));
   return el("figure", { class: "graphbox" }, root, legend);
