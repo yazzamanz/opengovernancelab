@@ -38,6 +38,7 @@ from typing import Any
 
 from ogl_ontology.ids.citation import name_key
 
+from .inforce import read as read_in_force
 from .modeltext import Sources
 
 METHOD = "section_named_in_a_public_bodys_document"
@@ -132,7 +133,8 @@ class Linker:
     def _moment(self, section: str, page_day: str) -> tuple[str | None, str | None]:
         """Why a page last changed on ``page_day`` cannot be tied to the section, or the day the section was last changed after it."""
         document = self.sources.documents[self.sources.sections[section]["document_id"]]
-        if (document.get("valid_from") or "") > page_day:
+        # valid_from is empty for an act with several dates ("2023-01-01, 2023-07-01, Kongen bestemmer"); the earliest counts.
+        if (document.get("valid_from") or "") > page_day or read_in_force(document.get("date_in_force_raw"), page_day)["state"] == "not_in_force":
             return "document_newer_than_page", None
         today = document.get("in_force_as_of") or "9999"
         number = re.sub(r"\s+", "", self.sources.sections[section]["number"]).lower()

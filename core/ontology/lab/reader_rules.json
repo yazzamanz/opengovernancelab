@@ -123,6 +123,10 @@
       {
        "rules": "49c9ccd50ea2c5615f07b67b35d0927bb0054bf5fb2ed4db8248d3e22bb763e5",
        "checked": "Only the quoted words changed (the letter in '§ 14 a'): the 563 rows from Udir's 231 pages of 22 December 2026 have the same ids, in the same order, before and after."
+      },
+      {
+       "rules": "c650aaab4dee08fe8506788c3dcb5695ab11c07405f78c23d85ba21af55a8dd7",
+       "checked": "The fix refuses pages older than an act whose valid_from is empty for its several dates; Udir's documents have none: the 563 rows from the 231 pages of 22 December 2026 are equal in every column before and after."
       }
      ]
     }
