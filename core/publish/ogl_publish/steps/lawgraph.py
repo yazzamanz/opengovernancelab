@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from collections import Counter, defaultdict
 from collections.abc import Mapping
 from pathlib import Path
@@ -69,6 +70,9 @@ SECTION = Table(
         Column("number_first", description="set when the article stands for a run of sections"), Column("number_last"),
         Column("title"), Column("status"), Column("source_anchor"),
         Column("text", description="the paragraphs of the section in order, one per line"),
+        Column("ledd", "integer", nullable=False, description="how many ledd the section has: its paragraphs outside list points, and the parts of a section divided "
+                                                       "\"(1)\", \"(2)\". 0 when that is not known: the pack marks none, or the section is divided \"1.\", \"2.\", "
+                                                       "where the ledd stand inside the parts"),
         Column("referred_by", "integer", nullable=False, description="references that land on this section"),
     ))
 
@@ -100,6 +104,11 @@ REFERENCE = Table(
 TABLES = (DOCUMENT, CHAPTER, SECTION, REFERENCE)
 
 
+# The first of a section's numbered parts: "1. Til person som ...". Its ledd stand inside it ("§ 6 nr. 4 sjette ledd"), and the graph has
+# one paragraph for the whole part. A part written "(1)" is a ledd itself.
+NUMBERED_PART = re.compile(r"1\s*[.)](?!\d)|1\s+(?=[A-ZÆØÅ])")
+
+
 def reference_id(kind: str, source: str, target: str) -> str:
     return hashlib.sha256(f"{kind}\n{source}\n{target}".encode("utf-8")).hexdigest()[:20]
 
@@ -128,6 +137,10 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
                 section_of[node_id] = section_of[node["parent_id"]]
 
     texts: dict[str, list[tuple[int, str]]] = defaultdict(list)
+    ledd: Counter[str] = Counter(n["section_id"] for n in nodes.values() if n["type"] == "paragraph" and n.get("kind") == "ledd")
+    for node in nodes.values():
+        if node["type"] == "paragraph" and node.get("kind") == "ledd" and NUMBERED_PART.match(node.get("text") or ""):
+            ledd[node["section_id"]] = 0
     for node in nodes.values():
         if node["type"] == "paragraph" and node.get("text"):
             texts[node["section_id"]].append((int(node.get("ordinal") or 0), node["text"]))
@@ -203,7 +216,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
         "id": n["id"], "document_id": n["law_id"], "ordinal": next_place(n["law_id"]), "chapter_id": n.get("chapter_id"), "number": str(n["number"]),
         "number_first": n.get("number_first"), "number_last": n.get("number_last"), "title": n.get("title"), "status": n.get("status"),
         "source_anchor": n.get("source_anchor"), "text": "\n".join(text for _, text in sorted(texts.get(n["id"], []))) or None,
-        "referred_by": lands_on[n["id"]],
+        "ledd": ledd[n["id"]], "referred_by": lands_on[n["id"]],
     } for n in nodes.values() if n["type"] == "section"))
     build.add(REFERENCE, references)
 
