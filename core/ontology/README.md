@@ -295,6 +295,10 @@ Limits:
 - **Before October 2009 the join gives no case.** QA's baseline found that for 2001–2009 Stortinget's case reference never names the Besl. O., so those laws reach a law decision and no case this way. Those sessions were not read here.
 - **A law decision can be named by more than one case** (`more_than_one_case`), and a law can have more than one decision. Neither is resolved.
 
+## `supervision/` (issue #234)
+
+`ogl_ontology.supervision.supervision_powers(nodes)` lists the sections of laws whose words may give a state body supervision, or a sanction, that a kommune can meet. The build runs it on the law graph and writes the table `supervision_power`. How often it is right is in [lab/supervision_test](lab/supervision_test/README.md).
+
 ## `duties/` (issue #90)
 
 The value cases that end in "who is affected" need a list of the services a kommune gives people, each tied to the section of law that creates it. No open Norwegian list exists. This is the first step towards one: a reader that marks the sections of current law whose words put a duty on a kommune or fylkeskommune.

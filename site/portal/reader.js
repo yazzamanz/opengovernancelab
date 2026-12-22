@@ -430,6 +430,15 @@ async function staticApi(path, params) {
   const BY = ["regulations_under", "referring_documents", "references_from_others", "acts_in_notes", "forms", "duty_candidates"];
   // Duty candidates: one file holds every row, in the order of each law.
   const duties = () => file("duties.json").catch(() => { throw new Error("Dette bygget har ingen pliktkandidater"); });
+  // Supervision and sanctions a kommune can meet: one file holds every row, in the API's order.
+  const powers = () => file("supervision_powers.json").catch(() => { throw new Error("Dette bygget har ingen tilsynshjemler"); });
+  if (parts[0] === "supervision-powers") {
+    for (const [name, known] of [["over", ["kommune", "law"]], ["power", ["supervision", "sanction"]]])
+      if (params[name] && !known.includes(params[name])) throw new Error(name + " må være " + known.join(" eller "));
+    const rows = (await powers()).filter(r => (!params.over || r.over === params.over) && (!params.power || r.power === params.power));
+    const [shown, page] = paged(rows, params);
+    return envelope(shown, "supervision_powers", { ...page, rows: rows.length, laws: new Set(rows.map(r => r.document_id)).size });
+  }
   if (parts[0] === "duties") {
     const rows = await duties(), laws = new Map();
     for (const r of rows) {
@@ -534,6 +543,7 @@ async function staticApi(path, params) {
     const [doc, section] = await documentOfSection(parts[1]);
     if (parts[2] === "forms") { const [rows, page] = paged((await formLinks()).filter(l => l.to_id === section.id), params); return envelope(rows, "forms", page); }
     if (parts[2] === "duties") return envelope((await duties()).filter(r => r.section_id === section.id), "document_duties");
+    if (parts[2] === "supervision-powers") return envelope((await powers()).filter(r => r.section_id === section.id), "supervision_powers");
     if (parts[2] === "service-types") return envelope((await file("service_types.json")).filter(t => t.legal_basis.some(b => b.section_id === section.id)), "service_type");
     if (parts[2] === "service-areas") return envelope((await file("service_areas.json")).areas.filter(a => a.sections.some(s => s.section_id === section.id)), "service_area");
     if (parts[2] === "changes") {

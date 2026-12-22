@@ -304,6 +304,11 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
     if has_duties:
         writer.write("data/duties.json", [api._duty(dict(r)) for r in db.execute(api.DUTY_ROW + " ORDER BY c.document_id, s.ordinal")])
 
+    # --- supervision and sanctions a kommune can meet: every row, those over a kommune first (only when the build has them) ---
+    has_supervision = api._has_table(db, "supervision_power")
+    if has_supervision:
+        writer.write("data/supervision_powers.json", [api._supervision(dict(r)) for r in db.execute(api.SUPERVISION_ROW + api.SUPERVISION_ORDER)])
+
     # --- counts for screening: one row per document that has at least one count (only when the build has them) ------
     if has_screening:
         writer.write("data/screening.json", [dict(r) for r in db.execute(
@@ -350,6 +355,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "document_screening": [api.SCREENING_IS, api.SCREENING_OVERLAP, api.SCREENING_LIMITS] + ([api.FORMS_LICENCE] if has_forms else []) + ([api.DUTIES_ARE] if has_duties else []),
         "duties": [api.DUTIES_ARE, api.DUTIES_MEASURED, api.CURRENT_LAW_ONLY],
         "document_duties": [api.DUTIES_ARE, api.DUTIES_MEASURED],
+        "supervision_powers": ([api.SUPERVISION_IS, api.SUPERVISION_MEASURED, api.CURRENT_LAW_ONLY] if has_supervision else []),
         "forms": [api.FORMS_ARE, api.FORMS_LICENCE],
         "forms_list": [api.FORMS_ARE, api.FORMS_LICENCE],
         "form": [api.FORMS_ARE, api.FORMS_NOT_IN_PACK, api.FORMS_LICENCE],
@@ -373,6 +379,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
                        **({"service_area_kommune": provenance(*api.FORECAST_TABLES)} if has_service_areas and api._has_table(db, "service_area_forecast_kommune") else {}),
                        "law_decisions": provenance("storting_case_decision", "storting_case"), "law_decision": provenance("storting_case_decision", "storting_case", "storting_vote"),
                        "duties": provenance("duty_candidate", "document"), "document_duties": provenance("duty_candidate", "section"),
+                       **({"supervision_powers": provenance("supervision_power", "section")} if has_supervision else {}),
                        "screening": provenance("document_indicator", "document"), "document_screening": provenance("section_indicator", "section"), "forms_list": provenance("form"),
                        "forms": provenance("form_link", "form"), "form": provenance("form", "form_link"), "forms_outside": provenance("form_link", "form"), "form_links": provenance("form_link", "form"),
                        "explore": provenance(*api.EXPLORE_TABLES),
@@ -381,6 +388,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "feeds": (["feed/changes.xml"] + (["feed/changes-with-forms.xml"] if has_forms else [])) if site_url else [],
         "has_screening": has_screening,
         "has_duties": has_duties,
+        "has_supervision_powers": has_supervision,
         "has_origin": has_origin,
         "has_law_cases": has_cases,
         "has_service_areas": has_service_areas,
@@ -396,7 +404,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
                        "catalogue_services": api.ASSERTED, "kostra_functions": api.KOSTRA_STATEMENTS, "changed_sections": api.CHANGED_STATEMENTS, "document_changed_sections": api.CHANGED_STATEMENTS,
                        "service_area_kommuner": api.COUNTED_FROM_SSB, "service_area_kommune": api.FORECAST_STATEMENTS, "screening": api.COUNTED, "document_screening": api.COUNTED, "duties": api.SUGGESTED, "document_duties": api.SUGGESTED, "forms": api.FORMS_STATEMENTS, "forms_list": api.FORMS_STATEMENTS, "form": api.FORMS_STATEMENTS,
                        "forms_outside": api.FORMS_STATEMENTS, "form_links": api.FORMS_STATEMENTS, "explore": api.EXPLORE_STATEMENTS,
-                       "section_comments": api.ASSERTED},
+                       "section_comments": api.ASSERTED, "supervision_powers": api.SUPERVISION_SUGGESTED},
         "notes": manifest["notes"],
         "tables": [{k: t[k] for k in ("table", "rows", "sha256")} for t in manifest["tables"]],
     })

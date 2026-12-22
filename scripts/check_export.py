@@ -92,6 +92,13 @@ def main(argv: list[str]) -> int:
             whole += [("/changed-sections", {"on": on, "limit": 200}) for on, table in (("forms", "form_link"), ("service-types", "service_type"), ("duties", "duty_candidate"))
                       if db.execute("SELECT 1 FROM sqlite_master WHERE name = ?", (table,)).fetchone()]
         requests += whole
+    if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'supervision_power'").fetchone():
+        most = db.execute('SELECT section_id FROM "supervision_power" GROUP BY section_id ORDER BY COUNT(*) DESC, section_id LIMIT 1').fetchone()
+        power_section = most[0] if most else section   # a build may have the table and no row; the answers must still be the same
+        supervision = [("/supervision-powers", {"limit": 200}), ("/supervision-powers", {"over": "kommune", "limit": 200}),
+                       ("/supervision-powers", {"power": "sanction", "limit": 50, "after": "50"}), (f"/sections/{power_section}/supervision-powers", {})]
+        whole += supervision
+        requests += supervision
     with tempfile.TemporaryDirectory() as scratch:
         wanted = Path(scratch) / "requests.json"
         wanted.write_text(json.dumps(requests), "utf-8")
@@ -118,7 +125,7 @@ def main(argv: list[str]) -> int:
         elif (route, params) in whole:
             if any(mine.get(k) != theirs.get(k) for k in ("data", "caveats", "caveats_nb", "provenance", "statements")):
                 wrong.append(f"{route}: the answer differs")
-            if route in ("/catalogue-services", "/changed-sections") and mine["page"] != theirs["page"]:
+            if route in ("/catalogue-services", "/changed-sections", "/supervision-powers") and mine["page"] != theirs["page"]:
                 wrong.append(f"{route} {params}: the page differs")
             if route == "/law-decisions" and any(mine["page"].get(k) != theirs["page"].get(k) for k in ("sessions_read", "law_decisions", "next_after")):
                 wrong.append(f"{route}: the sessions read, the number of law decisions or the next page differ")
