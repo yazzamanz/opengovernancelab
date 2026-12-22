@@ -40,9 +40,10 @@ function kostraIndicators(body, code) {
     el("p", { class: "soft" }, "Tallene er SSBs. At de hører til denne paragrafen, er prosjektets utkast og er ikke validert. Et tall sier ikke om en kommune oppfyller plikten."),
     body.data.map(r => { const own = code ? (r.figures || []).find(f => f.region_code === code) : null;
       return el("div", { class: "indicator" },
-        el("h4", {}, r.contents_label + " · " + r.year),
-        el("p", { class: "soft" }, "KOSTRA tabell " + r.table_number + (r.table_title ? ": " + r.table_title : "") + ", tall for " + r.year + ". ",
-          r.table_page ? el("a", { href: r.table_page, rel: "noopener" }, "Se tabellen hos SSB") : null),
+        el("h4", {}, r.contents_label + " · " + r.year + " ", notReviewed()),   // the words are SSB's own for what is counted; the mark stands by every figure
+        el("p", { class: "soft" }, "SSB, KOSTRA-tabell " + r.table_number + (r.table_title ? ": " + r.table_title : "") + ", tall for " + r.year + ". Overskriften er SSBs egne ord for det som er talt. ",
+          /^https:\/\/www\.ssb\.no\//.test(r.table_page || "") ? [el("a", { href: r.table_page, rel: "noopener" }, "Se tabellen hos SSB"), ". "] : null,
+          r.tie_basis === "label_names_the_section" ? "SSBs egen tekst for tallet nevner paragrafen." : "At tallet står ved denne paragrafen, er prosjektets lesning."),
         own ? el("p", {}, el("strong", {}, own.region_name + ": "), own.figure === null || own.figure === undefined ? "SSB har ikke noe tall for kommunen i " + r.year + (own.ssb_mark ? " (SSBs merke: «" + own.ssb_mark + "»)" : "") + ". Det er ikke det samme som null." : said(own.figure))
           : el("p", { class: "soft" }, code ? "Kommunen du har valgt, står ikke i tabellen." : ["Velg en kommune på ", link("kommune", "kommunesiden"), " for å se dens eget tall her."]),
         el("p", {}, number(r.kommuner_above_zero) + " kommuner har et tall over null, " + number(r.kommuner_zero) + " har null, og " + number(r.kommuner_without_figure) + " har ikke noe tall hos SSB. Å mangle tall er ikke det samme som null.")); }),

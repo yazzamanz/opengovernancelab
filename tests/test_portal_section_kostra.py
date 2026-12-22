@@ -25,7 +25,7 @@ def show(code=None, body=BODY):
 
 def test_the_table_its_number_and_the_year_stand_together_with_the_way_to_ssb():
     said = text(show())
-    assert "KOSTRA tabell 13124: Prøvetabell, tall for 2025." in said and "Saker med tilsyn · 2025" in said
+    assert "SSB, KOSTRA-tabell 13124: Prøvetabell, tall for 2025. Overskriften er SSBs egne ord for det som er talt." in said and "Saker med tilsyn · 2025" in said
     assert [a["attrs"]["href"] for a in find(show(), "a") if a["attrs"]["href"].startswith("https://")] == ["https://www.ssb.no/statbank/table/13124"]
 
 
@@ -59,3 +59,21 @@ def test_without_a_chosen_kommune_the_block_says_where_to_choose_one_and_an_unkn
 
 def test_a_section_without_rows_and_a_build_without_the_table_show_nothing():
     assert show(body={"data": []})["tag"] == "nothing" and show(body=None)["tag"] == "nothing"
+
+
+def test_the_mark_stands_by_every_figure_and_the_block_says_on_what_the_tie_rests():
+    """The project manager's conditions on #233, 22 Dec 2026: the mark next to the figures, SSB, the table and the year named with a link, no ranking."""
+    two = {**BODY, "data": [ROW, {**ROW, "contents_label": "Omsøkte tiltak med tilsyn", "tie_basis": "label_names_the_section"}]}
+    block = show(None, two)
+    heads = find(block, "h4")
+    assert len(heads) == 2 and all("Ikke validert" in text(h) for h in heads)
+    said = text(block)
+    assert "At tallet står ved denne paragrafen, er prosjektets lesning." in said and "SSBs egen tekst for tallet nevner paragrafen." in said
+    for word in ("best", "dårligst", "rangering", "topp", "bunn", "flest", "færrest"):
+        assert word not in said.lower(), word
+
+
+def test_only_an_address_at_ssb_is_linked():
+    for page in ("javascript:alert(1)", "https://evil.example/ssb.no", "http://www.ssb.no/statbank/table/13124", None):
+        block = show(None, {**BODY, "data": [{**ROW, "table_page": page}]})
+        assert [a["attrs"]["href"] for a in find(block, "a") if not a["attrs"]["href"].startswith("#")] == [], page
