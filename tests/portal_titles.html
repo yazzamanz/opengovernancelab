@@ -18,7 +18,7 @@ async function one(hash) {
   await wait(100);
   const named = view.getAttribute("aria-labelledby"), h1 = [...view.querySelectorAll("h1")];
   const out = { hash, title: doc.title, h1: h1.map(h => h.textContent), named: named ? doc.getElementById(named).textContent : null, live: view.getAttribute("aria-live"),
-    focus: doc.activeElement === view ? "view" : doc.activeElement.tagName.toLowerCase(), q: doc.getElementById("q").value };
+    focus: doc.activeElement === view ? "view" : doc.activeElement.tagName.toLowerCase(), q: doc.getElementById("q").value, caveat: (doc.getElementById("ikke-minstenivaa") || {}).textContent || null, decisions: doc.querySelectorAll("[data-vedtak]").length };
   frame.remove();
   return out;
 }
