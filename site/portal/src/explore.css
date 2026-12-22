@@ -105,6 +105,8 @@
   #xp label.chk input{width:18px;height:18px;accent-color:var(--accent)}
   #xp .xdot{width:12px;height:12px;border-radius:50%;flex:none;display:inline-block;box-shadow:inset -2px -2px 3px #0003,inset 1px 1px 2px #fff8}
   #xp .n{margin-left:auto;color:var(--soft);font-variant-numeric:tabular-nums;font-size:13px}
+  #xp .xsrc{display:flex;flex-wrap:wrap;gap:6px 18px;margin:8px 0 12px}
+  #xp .xsrc a:first-child{font-weight:600}
   #xp .xnote{font-size:13px;color:var(--soft);margin:6px 0}
   #xp .warnbox{font-size:13px;background:var(--warnbg);color:var(--warn);border-radius:8px;padding:8px 10px;margin:8px 0}
   #xp .badge{display:inline-block;font-size:12px;font-weight:600;border-radius:4px;padding:1px 6px;background:var(--warnbg);color:var(--warn)}
@@ -145,6 +147,7 @@
   @media(prefers-reduced-motion:reduce){#xp .dlg{animation:none}}
   #xp .dlg header{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line)}
   #xp .dlg header h3{flex:1;margin:0;font-size:20px}
+  @media(max-width:600px){#xp .dlg header h3{flex:1 0 100%}#xp .dlg .figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
   #xp #xp-mbody{overflow:auto;padding:16px 20px 24px}
   #xp #xp-mbody p.txt{white-space:pre-wrap;max-width:70ch;font-size:16px}
   #xp #xp-mbody table{font-size:15px;table-layout:auto;width:100%}
