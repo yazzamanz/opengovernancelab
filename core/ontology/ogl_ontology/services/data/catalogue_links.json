@@ -11,7 +11,7 @@
   "service:altinn:app_dihe_bytte-av-grunnskole": {"title_as_read": "Melding om bytte av grunnskole i egen eller ny kommune", "service_types": ["service_type:skoleplass-og-skolebytte"]},
   "service:altinn:app_dihe_dh-test-app": {"title_as_read": "Test applikasjon fra Digitale Helgeland", "left_out": "technical"},
   "service:altinn:app_dihe_egenerklaering-erverv-eiendom": {"title_as_read": "Egenerklæring om konsesjonsfrihet ved erverv av fast eiendom", "service_types": ["service_type:egenerklaering-om-konsesjonsfrihet"]},
-  "service:altinn:app_dihe_endring-av-betaling-bhg-sfo": {"title_as_read": "Endring av betaling - kommunal barnehage/SFO", "service_types": ["service_type:barnehageplass", "service_type:skolefritidsordning"]},
+  "service:altinn:app_dihe_endring-av-betaling-bhg-sfo": {"title_as_read": "Endring av betaling - kommunal barnehage/SFO", "left_out": "no_section_found"},
   "service:altinn:app_dihe_etablering-av-virksomhet": {"title_as_read": "Etablering av frisør-, hudpleie-, tatoverings- og hulltakingsvirksomhet", "service_types": ["service_type:melding-om-frisoer-hudpleie-og-tatovering"]},
   "service:altinn:app_dihe_foresporsel-forhandskonferanse": {"title_as_read": "Forespørsel om forhåndskonferanse", "service_types": ["service_type:forhaandskonferanse-i-byggesak"]},
   "service:altinn:app_dihe_fritak-boplikt-driveplikt": {"title_as_read": "Fritak fra boplikt eller driveplikt", "service_types": ["service_type:fritak-fra-boplikt-og-driveplikt"]},
@@ -74,10 +74,10 @@
   "service:altinn:app_nfk_helse-omsorg": {"title_as_read": "Søknad om helse- og omsorgstjenester", "service_types": ["service_type:helse-og-omsorgstjenester-i-hjemmet", "service_type:plass-i-sykehjem"]},
   "service:altinn:app_nfk_henvisning-ped-psyk-barnehage": {"title_as_read": "Henvisning til Pedagogisk-psykologisk tjeneste – systemsak barnehage", "service_types": ["service_type:pedagogisk-psykologisk-tjeneste"]},
   "service:altinn:app_nfk_henvisning-pedagogisk-skole": {"title_as_read": "Henvisning til Pedagogisk-psykologisk tjeneste - systemsak skole", "service_types": ["service_type:pedagogisk-psykologisk-tjeneste"]},
-  "service:altinn:app_nfk_hoering": {"title_as_read": "Høringsskjema", "left_out": "technical"},
+  "service:altinn:app_nfk_hoering": {"title_as_read": "Høringsskjema", "left_out": "no_section_found"},
   "service:altinn:app_nfk_info-om-12-2-i-opplaeringslov": {"title_as_read": "Informasjon om §§ 12-2 til og med 12-5 i opplæringsloven", "service_types": ["service_type:trygt-og-godt-skolemiljoe"]},
   "service:altinn:app_nfk_innspill-trafikksikkerhet": {"title_as_read": "Innspill til behov for trafikksikkerhetstiltak", "left_out": "no_section_found"},
-  "service:altinn:app_nfk_innsynsbegjaering-person": {"title_as_read": "Innsynsbegjæring - Egne personopplysninger", "left_out": "no_section_found"},
+  "service:altinn:app_nfk_innsynsbegjaering-person": {"title_as_read": "Innsynsbegjæring - Egne personopplysninger", "service_types": ["service_type:innsyn-i-egne-personopplysninger"]},
   "service:altinn:app_nfk_klage-enkeltvedtak-oppvekst": {"title_as_read": "Klage på enkeltvedtak - barnehage", "service_types": ["service_type:barnehageplass", "service_type:klage-paa-vedtak"]},
   "service:altinn:app_nfk_klage-miljorettet-helsevern": {"title_as_read": "Klage til Miljø og helse", "service_types": ["service_type:miljoerettet-helsevern"]},
   "service:altinn:app_nfk_kommunal-vielse-dokumentasjon": {"title_as_read": "Kommunal vielse - ettersending av dokumentasjon", "service_types": ["service_type:vigsel"]},
@@ -139,8 +139,8 @@
   "service:altinn:dihe-helseomsorg-correspondence": {"title_as_read": "Meldingsressurs for helseomsorg", "left_out": "technical"},
   "service:altinn:dihe-migratedcorrespondence-5913-1": {"title_as_read": "Søknad om helse- og omsorgstjeneste - varsel - migrert fra Altinn 2", "left_out": "technical"},
   "service:altinn:dihe-permisjon-utskriving-fra-skole-correspondence": {"title_as_read": "Signeringsforespørsel - Utskriving fra grunnskolen", "left_out": "technical"},
-  "service:altinn:k5001-trondheim-kommune-min-side-entreprenoerrapport": {"title_as_read": "Trondheim kommune - Min side - Entreprenoerrapport", "left_out": "technical"},
+  "service:altinn:k5001-trondheim-kommune-min-side-entreprenoerrapport": {"title_as_read": "Trondheim kommune - Min side - Entreprenoerrapport", "left_out": "internal"},
   "service:altinn:nfk-melding": {"title_as_read": "Melding fra Nordre Follo kommune", "left_out": "technical"},
-  "service:altinn:nfk-parkeringstillatelse-vedtak": {"title_as_read": "Parkeringstillatelse for forflytningshemmede", "service_types": ["service_type:parkeringstillatelse-for-forflytningshemmede"]}
+  "service:altinn:nfk-parkeringstillatelse-vedtak": {"title_as_read": "Parkeringstillatelse for forflytningshemmede", "left_out": "technical"}
  }
 }

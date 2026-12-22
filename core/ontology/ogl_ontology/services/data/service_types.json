@@ -255,13 +255,17 @@
     {
      "ref": "LOV-2023-06-09-30 § 28-1",
      "role": "responsibility"
+    },
+    {
+     "ref": "LOV-2023-06-09-30 § 19-5",
+     "role": "right"
     }
    ],
    "kostra_functions": [
     "213"
    ],
    "service_area": null,
-   "rationale": "Section 18-2 gives the right; section 28-1 puts it on the kommune.",
+   "rationale": "Section 18-2 gives the right; section 28-1 puts it on the kommune. Section 19-5 gives those who take part the right to individual adaptation.",
    "open_point": null
   },
   {
@@ -1630,7 +1634,7 @@
   },
   {
    "id": "service_type:fritak-fra-boplikt-og-driveplikt",
-   "label_nb": "Søknad om fritak fra boplikt eller driveplikt",
+   "label_nb": "Fritak fra boplikt eller driveplikt",
    "level": "kommune",
    "recipients_nb": "Eiere av landbrukseiendom",
    "legal_basis": [
@@ -1652,7 +1656,7 @@
    ],
    "service_area": null,
    "rationale": "Section 5 of konsesjonsloven makes freedom from konsesjon depend on living on the property. Section 8 a of jordlova allows an exemption from the duty to farm, on application. Section 3 makes the kommune one of those responsible for land cases.",
-   "open_point": "Section 8 a names the ministry. That the decision lies with the kommune follows from a delegation that is not cited here.",
+   "open_point": "Section 5 sets the duty to live there and gives no exemption itself; no section that does was found. Section 8 a names the ministry. That the decision lies with the kommune follows from a delegation that is not cited here.",
    "drafted": "2026-12-22"
   },
   {
@@ -2195,6 +2199,23 @@
    "service_area": null,
    "rationale": "Section 18 of forvaltningsloven gives a party the right to see the documents of the case. Section 20 says how they are made available.",
    "open_point": "The law covers all public bodies, not only kommuner. A new forvaltningslov (LOV-2025-06-20-81) is passed and not in force.",
+   "drafted": "2026-12-22"
+  },
+  {
+   "id": "service_type:innsyn-i-egne-personopplysninger",
+   "label_nb": "Innsyn i egne personopplysninger",
+   "level": "kommune og fylkeskommune",
+   "recipients_nb": "Alle som kommunen eller fylkeskommunen har personopplysninger om",
+   "legal_basis": [
+    {
+     "ref": "LOV-2018-06-15-38 § gdpr-a15",
+     "role": "right"
+    }
+   ],
+   "kostra_functions": [],
+   "service_area": null,
+   "rationale": "Article 15 of the General Data Protection Regulation, which personopplysningsloven makes Norwegian law, gives a person the right to see what is held about them. Lovdata's file of the law has the article as a section of its own.",
+   "open_point": "The rule covers everyone who handles personal data, not only kommuner.",
    "drafted": "2026-12-22"
   },
   {

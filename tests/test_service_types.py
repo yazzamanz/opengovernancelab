@@ -105,7 +105,7 @@ def test_review_sheet_says_what_is_not_found():
 def test_the_committed_draft_keeps_the_rules_and_holds_no_decision_yet():
     draft, reviews = load_draft(), load_reviews()
     check_draft(draft, reviews)
-    assert len(draft["service_types"]) == 94 and reviews["decisions"] == {}
+    assert len(draft["service_types"]) == 95 and reviews["decisions"] == {}
     assert "not covered in full" in draft["coverage_note"]
     assert all(entry["rationale"][0].isupper() for entry in draft["service_types"])
     # The entries of 21 December 2026 (issues #9 and #191) carry their date, a function each, and the laws they cite are listed as read.
@@ -163,12 +163,12 @@ def test_the_committed_links_cover_what_was_read_and_every_new_type_has_a_regist
     draft, links = load_draft(), load_catalogue_links()
     check_catalogue_links(links, draft)
     entries = links["services"].values()
-    assert len(entries) == 134 and sum("service_types" in e for e in entries) == 86
+    assert len(entries) == 134 and sum("service_types" in e for e in entries) == 85
     assert set(links["reasons"]) == {e["left_out"] for e in entries if "left_out" in e}
     # An entry of 22 December is there because a kommune registered the service, not because the session thought of it.
     tied = {t for e in entries for t in e.get("service_types", [])}
     added = {e["id"] for e in draft["service_types"] if e.get("drafted") == "2026-12-22"}
-    assert len(added) == 35 and added <= tied
+    assert len(added) == 36 and added <= tied
 
 
 @pytest.mark.parametrize("entry", [
@@ -178,3 +178,12 @@ def test_the_committed_links_cover_what_was_read_and_every_new_type_has_a_regist
 def test_a_link_that_says_nothing_or_two_things_is_refused(entry: dict):
     with pytest.raises(ValueError, match="service:altinn:x"):
         check_catalogue_links({"services": {"service:altinn:x": entry}}, load_draft())
+
+
+def test_the_command_the_build_runs_stops_on_a_broken_link_file(tmp_path, monkeypatch):
+    from ogl_ontology.services import __main__ as command
+    monkeypatch.setattr(command, "load_catalogue_links", lambda: {"services": {"service:altinn:x": {"service_types": ["service_type:finnes-ikke"]}}})
+    (tmp_path / "graph.json").write_text('{"nodes": []}', "utf-8")
+    with pytest.raises(ValueError, match="service:altinn:x"):
+        command.main([str(tmp_path / "graph.json"), "--out", str(tmp_path / "out")])
+    assert not (tmp_path / "out").exists()
