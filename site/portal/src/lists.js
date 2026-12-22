@@ -103,7 +103,7 @@ const DUTY_KINDS = { task: "sørge for", right: "rettighet", norm: "norm", compe
 const CHAIN_LEVELS = { input: "innsats", activity: "aktivitet", service: "tjeneste", unknown: "ukjent" };
 const DUTY_KIND_MEANS = { task: "får en oppgave å sørge for, uten at det står hvordan", right: "skal gi noen det de har rett til", norm: "et antall eller en størrelse er satt", competence: "krav til dem som gjør arbeidet",
   process: "hvordan en sak eller et arbeid skal gjøres", documentation: "skal skrive ned, registrere eller rapportere", organisation: "hvordan kommunen er satt sammen, og hvem den samarbeider med",
-  plan: "skal lage eller endre en plan eller et budsjett", supervision: "skal føre tilsyn med andre", appeal: "skal behandle eller sende videre en klage", unknown: "ingen regel leste setningen" };
+  plan: "skal lage eller endre en plan eller et budsjett", supervision: "kommunen skal føre tilsyn med andre; ikke statens tilsyn med kommunen", appeal: "skal behandle eller sende videre en klage", unknown: "ingen regel leste setningen" };
 const CHAIN_LEVEL_MEANS = { input: "styrer det som går inn: folk, kompetanse, mengde", activity: "styrer hvordan arbeidet gjøres", service: "styrer det som kommer ut", unknown: "ordene sier det ikke" };
 const sentenceKind = st => !st.kind ? "" : st.kind === "unknown" ? " Slag: ukjent." : " Slag: " + DUTY_KINDS[st.kind] + (st.chain_level === "unknown" ? "." : ", på nivået " + CHAIN_LEVELS[st.chain_level] + ".");
 // The total is not shown alone: beside it stand how many candidates there are of each kind and level.

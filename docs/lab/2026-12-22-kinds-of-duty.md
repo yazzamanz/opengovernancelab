@@ -10,7 +10,7 @@ related:
 
 # Kinds of duty
 
-**Each of the 2,048 sentences the duty reader marks now has a kind and a level in the result chain, or `unknown`. In a test on sentences the rules were not written from, about 7 in 10 of those given a kind got the right one.** The kinds are drafts. No lawyer has judged a sentence.
+**Each of the 2,048 sentences the duty reader marks now has a kind and a level in the result chain, or `unknown`. In a test on 155 sentences, drawn from candidates the builder had not read when writing the rules, about 7 in 10 of those given a kind got the right one.** The kinds are drafts. No lawyer has judged a sentence.
 
 The rules are in `ogl_ontology.duties.kinds`, the SKOS list in `duties/data/duty_kinds.json`, and the test in `core/ontology/lab/duty_kind_test/`. The kinds are rules over words; no model gives them.
 
@@ -56,7 +56,7 @@ Candidates (sections) of each kind. A section with sentences of two kinds is cou
 ## What goes wrong
 
 - **Task is the weak kind.** "Sørge for" stands before almost anything. Of the 7 wrong by both readers, 4 are procedure ("sørgje for at eigarar blir gjort kjent med vedtaket"), 2 organisation and 1 cut off.
-- **Norm depends on one question.** Eight of the 15 are the smallest size of a kommunestyre or fylkesting (kommuneloven § 5-5). The builder calls that organisation, the second reader a norm. A person should decide.
+- **Norm depends on one question.** Eight of the 15 are the smallest size of a kommunestyre or fylkesting (kommuneloven § 5-5). The builder calls that organisation, the second reader a norm. A person should decide; the test's README proposes a rule for the next count.
 - **Checking papers is not supervision.** "Kontrollere" is read as supervision unless a few words say otherwise, and 3 of the 4 wrong are checks in the kommune's own case.
 - **Unknown hides duties.** 7 of 15 state one, with a verb the rules do not know ("rangere", "tildele").
 
@@ -64,7 +64,9 @@ The rules were not changed after the labels were read. A change needs a new vers
 
 ## How the test was kept apart
 
-The candidates were split by checksum. The rules were written from about 5 in 16 of them, and the test was drawn from the rest. The rules, the question and the draw were committed before the labels. The builder wrote the rules and so was not blind to them; the second reader is a separate AI agent, started by the builder, that got the question and the sentences only. It is not the project's QA session.
+The candidates were split by checksum. The rules were written from about 5 in 16 of them, and the test was drawn from the rest. By the builder's own account the drawn sentences were judged after the rules and the draw were finished. The history cannot show it: the builder's 155 answers were committed 27 seconds after the draw.
+
+**The test is not wholly apart from the rules.** Before writing them, the builder had seen a list of the words that most often stand after the marked words, counted over all candidates, the test's too. The builder also knew the rules when judging. The second reader is a separate AI agent, started by the builder, that got the question and the sentences only. It is not the project's QA session. `core/ontology/lab/duty_kind_test/README.md` lists what the builder had seen.
 
 ## Choices to review
 

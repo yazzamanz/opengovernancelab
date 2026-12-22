@@ -12,7 +12,7 @@
    "sample": "34196daf19fbcf5dfa4bbd63c136c6ac5d1412b6908b29ff0b1b55ae9434c9f1",
    "labels": {
     "builder": "c06439e654298ca5235d575d63eb9453e4b79142a5d602f828d76489ff799704",
-    "qa": "39bd97db94df7cf4359e4a2e7749a4d02fb480c385b9dd2b605b7ae0f2d12c7f"
+    "second_reader": "39bd97db94df7cf4359e4a2e7749a4d02fb480c385b9dd2b605b7ae0f2d12c7f"
    },
    "pool": {
     "task": 377,
@@ -85,7 +85,7 @@
       "drawn": 15
      }
     },
-    "qa": {
+    "second_reader": {
      "task": {
       "yes": 8,
       "labelled": 15,

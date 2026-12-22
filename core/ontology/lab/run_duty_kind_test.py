@@ -41,7 +41,7 @@ def order(id_: str, salt: str) -> str:
 
 
 def for_writing_rules(candidate_id: str) -> bool:
-    """The part of the candidates the rules were written from, about 5 in 16. The test is drawn from the rest."""
+    """The part of the candidates the rules were written from, about 5 in 16. The test is drawn from the rest. The README says what was seen of it."""
     return order(candidate_id, PART)[0] in "01234"
 
 
@@ -114,8 +114,8 @@ def main(argv: list[str] | None = None) -> int:
     labels = {reader: json.loads((HERE / files.labels[reader]).read_text("utf-8")) for reader in READERS}
     print(json.dumps({"sentences": len(found), "by_kind": dict(Counter(s["kind"] for s in found.values())), "by_level": dict(Counter(s["chain_level"] for s in found.values())),
                       "pool": sample["_pool"], "figures": {reader: figures(sample, labels[reader], found) for reader in READERS},
-                      "readers_agree_on_kind": sum(labels["builder"][i]["kind"] == labels["qa"][i]["kind"] for i in drawn),
-                      "readers_agree_on_level": sum(labels["builder"][i]["level"] == labels["qa"][i]["level"] for i in drawn), "read": len(drawn)}, ensure_ascii=False, indent=1))
+                      "readers_agree_on_kind": sum(labels["builder"][i]["kind"] == labels["second_reader"][i]["kind"] for i in drawn),
+                      "readers_agree_on_level": sum(labels["builder"][i]["level"] == labels["second_reader"][i]["level"] for i in drawn), "read": len(drawn)}, ensure_ascii=False, indent=1))
     if args.record and (wrong := record(HERE, METHOD, METHOD_VERSION, RESTS_ON, args.record)):
         print("\n".join(wrong), file=sys.stderr)
         return 1
