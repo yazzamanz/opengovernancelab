@@ -156,6 +156,15 @@ def test_a_letter_after_the_number_is_part_of_it_and_a_word_is_not(both):
     assert ids(cite(api, "ftrl. § 8-1 annet ledd")) == [S81]
 
 
+def test_a_list_point_gives_the_section_it_stands_in(both):
+    """"§ 8-1 a)" is point a in § 8-1, also where the law has a § 8-1a (issue #350)."""
+    api = both[1]
+    for q in ("ftrl. § 8-1 a)", "ftrl. 8-1 a)", "ftrl. § 8.1 a)", "ftrl. § 8-1, a)", "ftrl. § 8-1 første ledd a)", "ftrl. § 8-1 bokstav a)"):
+        assert only(api, q) == ([FTRL], ["8-1"], []) and ids(cite(api, q)) == [S81], q
+    assert only(api, "ftrl. § 8-1 L.2") == ([FTRL], ["8-1"], ["L.2"])
+    assert only(api, "ftrl. §§ 8-1 a) og 8-2") == ([FTRL], ["8-1", "8-2"], [])
+
+
 def test_a_statute_without_a_number_is_found_by_the_id_lovdata_writes(both):
     api = both[1]
     assert ids(cite(api, "LOV-1967-02-10 § 28")) == [F28]
@@ -290,7 +299,10 @@ def test_the_static_reader_reads_a_citation_as_the_api_does(both):
                "ftrl. 8-1 tredje ledd andre punktum", "ftrl. 8-1 første og andre ledd", "ftrl. 8-1 a", "ftrl. 8-1 i loven", "ftrl. 8-1,bokstav a", "ftrl. 8-1 2. ledd", "ftrl. 8-1 og 8-2", "ftrl. 8-1 og § 8-2",
                "ftrl. 8-1.", "ftrl. 8-1.5", "ftrl 2-3 ganger", "ftrl. 2018-2019", "ftrl. 8-1 siste ledd", "trygd 8-1", "ftrl. 8", "ftrl.8-1", "ftrl. 8-1a", "ftrl. 8-1-2", "ftrl. 8-1 til 8-2",
                "ftrl. § 8.1", "ftrl. § 8.1a", "ftrl. § 8.1.2", "ftrl. § 8.1 ledd", "ftrl. § 8.1. ledd", "ftrl. § 8.1 første ledd", "ftrl. § 8-1femte ledd andre punktum bokstav b", "ftrl. § 8-1femten",
-               "ftrl. §§ 8.1 og 8-2", *DIBK_WORDINGS]
+               "ftrl. §§ 8.1 og 8-2", *DIBK_WORDINGS,
+               "ftrl. § 8-1 a)", "ftrl. 8-1 a)", "ftrl. § 8.1 a)", "ftrl. § 8-1, a)", "ftrl. § 8-1 første ledd a)", "ftrl. § 8-1 L.2", "ftrl. 8-1 L.2", "ftrl. § 8-1 A)", "ftrl. § 8-1  a)",
+               "ftrl. §§ 8-1 a) og 8-2", "ftrl. §§ 8-1 a), 8-1 a og 8-2 b)", "ftrl. §§ 8-1 a) til 8-2", "ftrl. § 8-1 a) og b)", "ftrl. § 8-1 i)", "ftrl. § 8-1a)", "ftrl. § 8-1 a))",
+               "(ftrl. § 8-1 a)", "Lov om folketrygd (folketrygdloven) § 8-1 a)", "Lov om folketrygd (folketrygdloven § 8-1 a)", "SAK10 § 5-4 a)", "SAK10 § 8-1 L.2"]
     answers, outside = run_reader(folder, [("/cite", {"q": q}) for q in queries])
     assert outside == []
     for q, answer in zip(queries, answers):

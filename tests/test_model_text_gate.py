@@ -160,6 +160,14 @@ def test_one_claim_that_does_not_hold_keeps_the_whole_answer_out(sources: Source
     assert row is None and reason in reasons
 
 
+def test_a_list_point_is_not_a_part_of_the_section_number(sources: Sources):
+    """"§ 1 a)" is point a in § 1. In brackets the last sign closes the bracket, and § 1 a is meant (issue #350)."""
+    assert [m.numbers for m in sources.mentions("Etter prøveloven § 1 a) skal kommunen sikre prøving.")] == [("1",)]
+    assert [m.numbers for m in sources.mentions("Kommunen skal sikre prøving (prøveloven § 1 a).")] == [("1a",)]
+    assert [m.numbers for m in sources.mentions("Etter prøveloven §§ 1 a), 2 og 4 b) skal kommunen sikre prøving.")] == [("1", "2", "4")]
+    assert [m.numbers for m in sources.mentions("Kommunen skal sikre prøving (prøveloven §§ 1 og 2 a).")] == [("1", "2a")]
+
+
 def test_a_long_run_of_parts_is_read_in_a_moment():
     # Two ways to read one space made the reading of this double for each part (issue #326).
     assert not _LIST_GOES_ON_AFTER_PARTS.match(" nr. 3 (a)" * 500 + " x")
