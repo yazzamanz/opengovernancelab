@@ -70,6 +70,6 @@ def test_no_caveats_gives_no_box():
 
 
 def test_a_note_copied_from_the_page_keeps_what_is_folded():
-    """ "Kopier som notat" walks the page's nodes, folds included; details is one of the blocks it holds."""
+    """ "Kopier alt på siden" walks the page's nodes, folds included; details is one of the blocks it holds."""
     share = (SRC / "share.js").read_text("utf-8")
     assert "details" in share[share.index("const HOLDS_BLOCKS"):share.index("\\n", share.index("const HOLDS_BLOCKS"))]

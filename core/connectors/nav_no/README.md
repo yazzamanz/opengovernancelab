@@ -24,7 +24,7 @@ One record for each veileder, in the shape the build reads for all publishers wh
 | `passages` | the text of each page of the PDF, with Nav's own links to Lovdata on it (an address in Lovdata Pro is written in the open form, for the same place); a table of contents comes last |
 | `provenance` | the PDF, when it was read, and its checksum |
 
-The passages are for reading citations. The build does not publish them. The names of authors in the files' properties are not read.
+The passages are for reading citations. The build quotes the sentence that names a section, with its date and link (issue #456), and nothing else of the text. The names of authors in the files' properties are not read.
 
 ## How a section is tied to a veileder
 
@@ -51,13 +51,13 @@ They are the directorate's answers to questions about the law, listed on the pag
 - the title, the theme and the date;
 - the sentences that hold a §, for reading citations. Where the letter has a heading for the directorate's own assessment, only sentences after it.
 
-The build publishes the title, theme, date, address and citations, and no sentence. All 134 titles were read on 22 Dec 2026: none names a private person. A new title that holds a national identity number, "med hilsen" or "herr"/"fru" and a name stops the run. No program can see every name, so new titles are worth a look.
+The build publishes the title, theme, date, address and citations, and a sentence only when it speaks of the law in general (`ogl_publish.quoting.quotable`, issue #456). All 134 titles were read on 22 Dec 2026: none names a private person. A new title that holds a national identity number, "med hilsen" or "herr"/"fru" and a name stops the run. No program can see every name, so new titles are worth a look.
 
 On 22 Dec 2026 there were 134 items. 6 only point to another one or to a file. Of the other 128, 95 gave 226 rows, 20 hold no §, and 3 have no date of their own and are tied to nothing. 479 of 3,073 sentences were kept. The same letter may stand under more than one title, as Nav lists it.
 
 ## Licence and limits
 
-- **Licence.** No licence for these documents was found on nav.no, so none is claimed and `licence_verified` is false.
+- **Licence.** No licence for these documents was found on nav.no, so none is claimed and `licence_verified` is false. The ground for quoting them is `reuse_basis` åndsverkloven § 14 first paragraph, with offentleglova § 7 beside it.
 - **Limits.** nav.no has no robots.txt (404). The reader refuses any address but the one page and PDFs under `/_/attachment/inline/`, and does not follow a redirect.
 - **A citation over two pages** is not joined; none was on 22 Dec 2026.
 - **Not here.** Nav's rundskriv, hovednr. 35 to this law among them, are published at lovdata.no only, and are not read. So a section with no row here may still be explained in Nav's rundskriv.
@@ -65,4 +65,4 @@ On 22 Dec 2026 there were 134 items. 6 only point to another one or to a file. O
 
 ## Where it runs
 
-The workflow `.github/workflows/publisher-documents.yml` runs `guides` and `statements` once a week and keeps the citations, without the pages' text, on the release `publisher-documents`. The portal's build reads that copy and never the site. [The note on the stored copy](../../../docs/lab/2026-12-22-stored-publisher-documents.md) says what it holds and how to run it by hand.
+The workflow `.github/workflows/publisher-documents.yml` runs `guides` and `statements` once a week and keeps the citations and the passages that can be quoted, not the whole pages, on the release `publisher-documents`. The portal's build reads that copy and never the site. [The note on the stored copy](../../../docs/lab/2026-12-22-stored-publisher-documents.md) says what it holds and how to run it by hand.

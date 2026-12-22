@@ -1,0 +1,1427 @@
+{
+ "measured": {
+  "code": "547e200",
+  "pack_dates": {
+   "laws": "2026-12-19T02:31:33Z",
+   "regulations": "2026-12-19T02:31:47Z"
+  }
+ },
+ "documents": {
+  "forskrift:2000-12-20-1554": "Forskrift om internatpasienters betaling",
+  "forskrift:2001-12-21-1476": "Dødsårsaksregisterforskriften",
+  "forskrift:2001-12-21-1477": "Kreftregisterforskriften",
+  "forskrift:2001-12-21-1478": "Deleg. av myndighet til HOD",
+  "forskrift:2001-12-21-1483": "Medisinsk fødselsregisterforskriften",
+  "forskrift:2003-04-25-486": "Forskrift om miljørettet helsevern",
+  "forskrift:2003-06-20-739": "SYSVAK-registerforskriften",
+  "forskrift:2003-06-20-740": "MSIS-forskriften",
+  "forskrift:2003-07-04-896": "Ikrafts. og overg.regler til friskolelova",
+  "forskrift:2003-10-17-1246": "Reseptregisteret",
+  "forskrift:2003-11-14-1353": "Resistensregisterforskriften",
+  "forskrift:2005-06-17-611": "NOIS-registerforskriften",
+  "forskrift:2005-08-29-941": "Forskrift om begrensninger i helsepersonells adgang til å motta gave, provisjon, tjeneste eller annen ytelse",
+  "forskrift:2005-09-02-1010": "Forskrift om Forsvarets helseregister",
+  "forskrift:2006-02-17-204": "Forskrift om IPLOS-registeret",
+  "forskrift:2007-12-07-1389": "Norsk pasientregisterforskriften, NPR",
+  "forskrift:2007-12-14-1418": "Abortregisterforskriften",
+  "forskrift:2007-12-21-1573": "IHR-forskriften",
+  "forskrift:2011-12-16-1250": "Hjerte- og karregisterforskriften",
+  "forskrift:2015-12-18-1741": "Deleg. av myndighet til Nasjonalt klageorgan for helsetjenesten",
+  "forskrift:2016-03-18-268": "Helsearkivforskriften",
+  "forskrift:2017-05-22-661": "Forskrift om opptak mv. ved Fagskolen Aldring og helse",
+  "forskrift:2017-08-25-1292": "Forskrift om kommunalt pasient- og brukerregister (KPR)",
+  "forskrift:2017-12-12-2183": "Stortingets skattevedtak 2018",
+  "forskrift:2018-04-27-645": "Forskrift om befolkningsbaserte helseundersøkelser",
+  "forskrift:2018-09-01-1295": "Økonomiforskrift til privatskolelova",
+  "forskrift:2018-12-12-1992": "Stortingets skattevedtak 2019",
+  "forskrift:2019-02-15-115": "Bivirkningsregisterforskriften",
+  "forskrift:2019-06-21-789": "Forskrift om medisinske kvalitetsregistre",
+  "forskrift:2019-12-13-1820": "Stortingets skattevedtak 2020",
+  "forskrift:2020-11-23-2476": "Forskrift til privatskolelova kapittel 6A",
+  "forskrift:2021-03-26-969": "LMR-forskriften",
+  "forskrift:2021-06-01-1741": "Forskrift om overtredelsesgebyr etter lakse- og innlandsfiskloven",
+  "forskrift:2021-12-14-3571": "Stortingets skattevedtak 2022",
+  "forskrift:2022-04-08-2655": "Forskrift om opptak, studier og eksamen ved KBT fagskole",
+  "forskrift:2023-10-27-1713": "Forskrift om Brukerplan",
+  "forskrift:2026-07-09-1544": "Forskrift om ekstraordinære tiltak i fisket etter anadrome laksefisk i vassdrag og sjøområder i 2026",
+  "law:1902-05-22-13": "Militær Straffelov",
+  "law:1981-05-22-25": "Straffeprosessloven",
+  "law:1989-06-16-69": "Forsikringsavtaleloven",
+  "law:1992-05-15-47": "Lakse- og innlandsfiskloven",
+  "law:1992-06-26-86": "Tvangsfullbyrdelsesloven",
+  "law:1999-03-26-14": "Skatteloven",
+  "law:1999-07-02-62": "Psykisk helsevernloven",
+  "law:2000-06-23-56": "Helseberedskapsloven",
+  "law:2001-06-15-93": "Helseforetaksloven",
+  "law:2003-07-04-84": "Privatskolelova",
+  "law:2011-11-25-44": "Verdipapirfondloven",
+  "law:2014-06-20-43": "Helseregisterloven",
+  "law:2017-06-16-51": "Likestillings- og diskrimineringsloven",
+  "law:2019-06-14-21": "Arveloven",
+  "law:2025-04-10-8": "ELA-lova",
+  "law:2026-06-19-48": "Endringslov til konkursloven mv."
+ },
+ "sections": {
+  "section:1902-05-22-13:kapittel-1-kapittel-3-paragraf-11": [],
+  "section:1981-05-22-25:kapittel-1-kapittel-2-paragraf-2": [
+   {
+    "document": "law:1981-05-22-25",
+    "place": "kapittel-6-kapittel-1-paragraf-1"
+   }
+  ],
+  "section:1992-05-15-47:kapittel-3-paragraf-6": [
+   {
+    "document": "forskrift:2021-06-01-1741",
+    "place": "paragraf-2"
+   },
+   {
+    "document": "forskrift:2026-07-09-1544",
+    "place": "header"
+   },
+   {
+    "document": "law:1992-05-15-47",
+    "place": "kapittel-11-paragraf-4"
+   },
+   {
+    "document": "law:1992-05-15-47",
+    "place": "kapittel-11-paragraf-5"
+   },
+   {
+    "document": "law:1992-05-15-47",
+    "place": "kapittel-9-paragraf-2"
+   }
+  ],
+  "section:1999-03-26-14:kapittel-3-paragraf-2": [
+   {
+    "document": "forskrift:2017-12-12-2183",
+    "place": "kapittel-3-paragraf-5"
+   },
+   {
+    "document": "forskrift:2018-12-12-1992",
+    "place": "kapittel-3-paragraf-5"
+   },
+   {
+    "document": "forskrift:2019-12-13-1820",
+    "place": "kapittel-3-paragraf-5"
+   },
+   {
+    "document": "forskrift:2021-12-14-3571",
+    "place": "kapittel-3-paragraf-5"
+   }
+  ],
+  "section:1999-07-02-62:kapittel-4-paragraf-2": [
+   {
+    "document": "forskrift:2001-12-21-1478",
+    "place": "header"
+   }
+  ],
+  "section:2001-06-15-93:kapittel-1-paragraf-6": [
+   {
+    "document": "forskrift:2000-12-20-1554",
+    "place": "header"
+   },
+   {
+    "document": "forskrift:2015-12-18-1741",
+    "place": "header"
+   },
+   {
+    "document": "forskrift:2015-12-18-1741",
+    "place": "outside"
+   },
+   {
+    "document": "forskrift:2017-05-22-661",
+    "place": "kapittel-1-paragraf-3"
+   },
+   {
+    "document": "forskrift:2022-04-08-2655",
+    "place": "kapittel-1-paragraf-4"
+   },
+   {
+    "document": "law:1992-06-26-86",
+    "place": "kapittel-1-kapittel-1-paragraf-2"
+   },
+   {
+    "document": "law:2026-06-19-48",
+    "place": "outside"
+   }
+  ],
+  "section:2003-07-04-84:kapittel-2-paragraf-2": [
+   {
+    "document": "forskrift:2003-07-04-896",
+    "place": "header"
+   },
+   {
+    "document": "forskrift:2018-09-01-1295",
+    "place": "kapittel-2-kapittel-2-paragraf-1"
+   },
+   {
+    "document": "forskrift:2020-11-23-2476",
+    "place": "kapittel-3-paragraf-1"
+   },
+   {
+    "document": "law:2003-07-04-84",
+    "place": "kapittel-10-paragraf-1"
+   },
+   {
+    "document": "law:2003-07-04-84",
+    "place": "kapittel-8-paragraf-7"
+   }
+  ],
+  "section:2011-11-25-44:kapittel-12-paragraf-1": [],
+  "section:2014-06-20-43:kapittel-2-paragraf-1": [
+   {
+    "document": "forskrift:2001-12-21-1476",
+    "place": "kapittel-3-paragraf-1"
+   },
+   {
+    "document": "forskrift:2001-12-21-1476",
+    "place": "kapittel-4-paragraf-4"
+   },
+   {
+    "document": "forskrift:2001-12-21-1477",
+    "place": "kapittel-3-paragraf-1"
+   },
+   {
+    "document": "forskrift:2001-12-21-1477",
+    "place": "kapittel-4-paragraf-4"
+   },
+   {
+    "document": "forskrift:2001-12-21-1483",
+    "place": "kapittel-3-paragraf-1"
+   },
+   {
+    "document": "forskrift:2001-12-21-1483",
+    "place": "kapittel-4-paragraf-4"
+   },
+   {
+    "document": "forskrift:2003-06-20-739",
+    "place": "kapittel-3-paragraf-1"
+   },
+   {
+    "document": "forskrift:2003-06-20-739",
+    "place": "kapittel-4-paragraf-4"
+   },
+   {
+    "document": "forskrift:2003-06-20-740",
+    "place": "kapittel-4-paragraf-1"
+   },
+   {
+    "document": "forskrift:2003-06-20-740",
+    "place": "kapittel-5-paragraf-4"
+   },
+   {
+    "document": "forskrift:2003-10-17-1246",
+    "place": "kapittel-5-paragraf-1"
+   },
+   {
+    "document": "forskrift:2003-11-14-1353",
+    "place": "kapittel-3-paragraf-1"
+   },
+   {
+    "document": "forskrift:2005-06-17-611",
+    "place": "kapittel-3-paragraf-1"
+   },
+   {
+    "document": "forskrift:2005-06-17-611",
+    "place": "kapittel-4-paragraf-3"
+   },
+   {
+    "document": "forskrift:2005-09-02-1010",
+    "place": "kapittel-3-paragraf-1"
+   },
+   {
+    "document": "forskrift:2006-02-17-204",
+    "place": "kapittel-5-paragraf-1"
+   },
+   {
+    "document": "forskrift:2007-12-07-1389",
+    "place": "kapittel-3-paragraf-1"
+   },
+   {
+    "document": "forskrift:2007-12-07-1389",
+    "place": "kapittel-4-paragraf-5"
+   },
+   {
+    "document": "forskrift:2007-12-14-1418",
+    "place": "kapittel-3-paragraf-1"
+   },
+   {
+    "document": "forskrift:2011-12-16-1250",
+    "place": "kapittel-3-paragraf-1"
+   },
+   {
+    "document": "forskrift:2011-12-16-1250",
+    "place": "kapittel-4-paragraf-4"
+   },
+   {
+    "document": "forskrift:2016-03-18-268",
+    "place": "kapittel-6-paragraf-1"
+   },
+   {
+    "document": "forskrift:2017-08-25-1292",
+    "place": "kapittel-4-paragraf-1"
+   },
+   {
+    "document": "forskrift:2018-04-27-645",
+    "place": "kapittel-4-paragraf-1"
+   },
+   {
+    "document": "forskrift:2019-02-15-115",
+    "place": "header"
+   },
+   {
+    "document": "forskrift:2019-02-15-115",
+    "place": "kapittel-4-paragraf-1"
+   },
+   {
+    "document": "forskrift:2019-06-21-789",
+    "place": "header"
+   },
+   {
+    "document": "forskrift:2019-06-21-789",
+    "place": "kapittel-4-paragraf-1"
+   },
+   {
+    "document": "forskrift:2021-03-26-969",
+    "place": "kapittel-4-paragraf-2"
+   },
+   {
+    "document": "forskrift:2023-10-27-1713",
+    "place": "paragraf-7"
+   },
+   {
+    "document": "law:2000-06-23-56",
+    "place": "kapittel-2-paragraf-4"
+   },
+   {
+    "document": "law:2014-06-20-43",
+    "place": "kapittel-2-paragraf-3"
+   }
+  ],
+  "section:2017-06-16-51:kapittel-5-paragraf-3": [],
+  "section:2019-06-14-21:kapittel-2-kapittel-6-kapittel-4-paragraf-2": [
+   {
+    "document": "law:1989-06-16-69",
+    "place": "kapittel-4-kapittel-6-paragraf-4"
+   },
+   {
+    "document": "law:2019-06-14-21",
+    "place": "kapittel-3-kapittel-5-paragraf-9"
+   }
+  ],
+  "section:2025-04-10-8:paragraf-2": []
+ },
+ "links": {
+  "link:8167e728de8c8c421b07": {
+   "form": "Husholdningsavfall",
+   "reference": "§2-2 og § 3-2",
+   "title": "Lov om offisiell statistikk og Statistisk sentralbyrå",
+   "landed_document": null,
+   "landed_number": null,
+   "document_in_packs": false,
+   "numbers_in_packs": [],
+   "statement_lands_on": []
+  },
+  "link:83ec3f44db0cf5aab635": {
+   "form": "Egnethetsvurdering for finansforetak, finanskonsern og virksomhetstjenestetilbydere",
+   "reference": "§§ 3-1 (4), 3-5, 8-9, 8-14",
+   "title": "finansforetaksloven",
+   "landed_document": "law:2015-04-10-17",
+   "landed_number": "3-1",
+   "document_in_packs": true,
+   "numbers_in_packs": [
+    "3-1",
+    "3-5",
+    "8-9",
+    "8-14"
+   ],
+   "statement_lands_on": [
+    "3-1",
+    "3-5",
+    "8-14",
+    "8-9"
+   ]
+  },
+  "link:3115b06300cbdc4337c8": {
+   "form": "Søknadsskjema flytende akvakulturanlegg",
+   "reference": null,
+   "title": "Lov om friluftslivet",
+   "landed_document": "law:1957-06-28-16",
+   "landed_number": null,
+   "document_in_packs": true,
+   "numbers_in_packs": [],
+   "statement_lands_on": []
+  },
+  "link:22950eb2d97245949ba3": {
+   "form": "Kjøp fra primærnæring - slakt",
+   "reference": "§ 7-5-10 til § 7-5-12",
+   "title": "Forskrift til skatteforvaltningsloven (skatteforvaltningsforskrften)",
+   "landed_document": "forskrift:2016-11-23-1360",
+   "landed_number": "7-5-10",
+   "document_in_packs": true,
+   "numbers_in_packs": [
+    "7-5-10",
+    "7-5-11",
+    "7-5-12"
+   ],
+   "statement_lands_on": [
+    "7-5-10",
+    "7-5-12"
+   ]
+  },
+  "link:e3f3762d63336f74a687": {
+   "form": "Skjema for forespørsel om vurdering av konsesjonsplikt",
+   "reference": "§§ 18 og 45 (særskilt avgjørelse om konsesjonsplikt)",
+   "title": "Lov om vassdrag og grunnvann",
+   "landed_document": "law:2000-11-24-82",
+   "landed_number": "18",
+   "document_in_packs": true,
+   "numbers_in_packs": [
+    "18",
+    "45"
+   ],
+   "statement_lands_on": [
+    "18",
+    "45"
+   ]
+  },
+  "link:e9df8241216de337b55a": {
+   "form": "Kostnadsindeks for vare- og lastebiltransport, Påbygg",
+   "reference": null,
+   "title": "Forskrift om statistikkloven",
+   "landed_document": null,
+   "landed_number": null,
+   "document_in_packs": false,
+   "numbers_in_packs": [],
+   "statement_lands_on": []
+  },
+  "link:2f7e648137a62159f0b5": {
+   "form": "Søknadsskjema flytende akvakulturanlegg",
+   "reference": "§ 1, § 3",
+   "title": "Forskrift om drift av akvakulturanlegg (akvakulturdriftsforskriften)",
+   "landed_document": "forskrift:2008-06-17-822",
+   "landed_number": "1",
+   "document_in_packs": true,
+   "numbers_in_packs": [
+    "1",
+    "3"
+   ],
+   "statement_lands_on": [
+    "1",
+    "3"
+   ]
+  },
+  "link:d119d547431228f8dda1": {
+   "form": "Søknad om tilskudd til feltbarnehage",
+   "reference": "Kapittel 6",
+   "title": "Forskrift for Reindriftens utviklingsfond",
+   "landed_document": "forskrift:2019-06-20-864",
+   "landed_number": null,
+   "document_in_packs": true,
+   "numbers_in_packs": [],
+   "statement_lands_on": []
+  },
+  "link:ad345cf02b3046ef2bb5": {
+   "form": "Melding om endring til NIS, NOR, BYGG",
+   "reference": null,
+   "title": "Forskrift om skips navn, kjenningssignal og hjemsted mv.",
+   "landed_document": "forskrift:2002-06-27-754",
+   "landed_number": null,
+   "document_in_packs": true,
+   "numbers_in_packs": [],
+   "statement_lands_on": []
+  },
+  "link:07075bfd4c9c2961bee0": {
+   "form": "Melding om slettelse til NIS, NOR, BYGG",
+   "reference": "§§ 12 og 13",
+   "title": "Lov om sjøfarten (sjøloven)",
+   "landed_document": "law:1994-06-24-39",
+   "landed_number": "12",
+   "document_in_packs": true,
+   "numbers_in_packs": [
+    "12",
+    "13"
+   ],
+   "statement_lands_on": [
+    "12",
+    "13"
+   ]
+  },
+  "link:798afef6a85bb213dd42": {
+   "form": "Søknad om markedsføringstillatelse for parallellimportert legemiddel",
+   "reference": null,
+   "title": "Legemiddelloven",
+   "landed_document": "law:1992-12-04-132",
+   "landed_number": null,
+   "document_in_packs": true,
+   "numbers_in_packs": [],
+   "statement_lands_on": []
+  },
+  "link:633cd7f45d34d9ce6462": {
+   "form": "Utenrikshandel. Eksport av tørrgass",
+   "reference": null,
+   "title": "Lov om offisiell statistikk og Statistisk sentralbyrå",
+   "landed_document": null,
+   "landed_number": null,
+   "document_in_packs": false,
+   "numbers_in_packs": [],
+   "statement_lands_on": []
+  },
+  "link:ea504309706d5d76fb0b": {
+   "form": "Rapportering av slakt, ull og skinn",
+   "reference": "§ 8",
+   "title": "Forskrift om forskningsavgift på landbruksprodukter",
+   "landed_document": "forskrift:2012-12-20-1417",
+   "landed_number": "8",
+   "document_in_packs": true,
+   "numbers_in_packs": [
+    "8"
+   ],
+   "statement_lands_on": [
+    "8"
+   ]
+  },
+  "link:853d3315757dd023f49c": {
+   "form": "CRD IV Uvektet kjernekapitalandel - ikke-konsolidert",
+   "reference": "https://lovdata.no/dokument/NL/lov/2015-04-10-17",
+   "title": "Lov om finansforetak og finanskonsern (finansforetaksloven)",
+   "landed_document": "law:2015-04-10-17",
+   "landed_number": null,
+   "document_in_packs": true,
+   "numbers_in_packs": [],
+   "statement_lands_on": []
+  },
+  "link:b2a1444f84aee07cf874": {
+   "form": "Undersøkelse om ledige stillinger",
+   "reference": null,
+   "title": "Lov om offisiell statistikk og Statistisk sentralbyrå",
+   "landed_document": "law:2019-06-21-32",
+   "landed_number": null,
+   "document_in_packs": true,
+   "numbers_in_packs": [],
+   "statement_lands_on": []
+  },
+  "link:2283e63880cc41c88650": {
+   "form": "Forenklet a-melding for veldedig eller allmennyttig organisasjon",
+   "reference": "§24-2,25-1 annet ledd og 25-10 jf, § 21-4",
+   "title": "Folketrygdloven",
+   "landed_document": "law:1997-02-28-19",
+   "landed_number": "24-2",
+   "document_in_packs": true,
+   "numbers_in_packs": [
+    "24-2",
+    "25-1",
+    "25-10",
+    "21-4"
+   ],
+   "statement_lands_on": [
+    "21-4",
+    "24-2",
+    "25-1",
+    "25-10"
+   ]
+  },
+  "link:75c4b5b621b16fadfeeb": {
+   "form": "Legemiddelgrossisters omsetning",
+   "reference": "Kap. 5 Legemiddelstatistikk basert på grossisters omsetning av legemidler.",
+   "title": "Forskrift om grossistvirksomhet med legemidler",
+   "landed_document": "forskrift:1993-12-21-1219",
+   "landed_number": null,
+   "document_in_packs": true,
+   "numbers_in_packs": [],
+   "statement_lands_on": []
+  },
+  "link:39ff3c85953b36e5b8d7": {
+   "form": "Aktivitetsrapport. Bemannede undervannsoperasjoner i petroleumsvirksomhet",
+   "reference": "§§ 10-1 og 10-4",
+   "title": "Lov om petroleumsvirksomhet",
+   "landed_document": "law:1996-11-29-72",
+   "landed_number": "10-1",
+   "document_in_packs": true,
+   "numbers_in_packs": [
+    "10-1",
+    "10-4"
+   ],
+   "statement_lands_on": [
+    "10-1",
+    "10-4"
+   ]
+  },
+  "link:b64da5f27168b664ab38": {
+   "form": "Tredjepartsopplysninger om godtgjøring til opphaver til åndsverk",
+   "reference": "§ 7-10 bokstav G",
+   "title": "Lov om skatteforvaltning (skatteforvaltningsloven)",
+   "landed_document": "law:2016-05-27-14",
+   "landed_number": "7-10",
+   "document_in_packs": true,
+   "numbers_in_packs": [
+    "7-10"
+   ],
+   "statement_lands_on": [
+    "7-10"
+   ]
+  },
+  "link:bfd7f10ddf980ce46af7": {
+   "form": "Søknad om tilskudd til kvinnerettede tiltak (reindrift)",
+   "reference": "§ 1-5 andre ledd bokstav h",
+   "title": "Forskrift for Reindriftens Utviklingsfond",
+   "landed_document": null,
+   "landed_number": null,
+   "document_in_packs": false,
+   "numbers_in_packs": [],
+   "statement_lands_on": []
+  },
+  "link:8068d847d93b4cc5c07b": {
+   "form": "Ny gjødselvarevirksomhet",
+   "reference": "§ 5.Etterlevelsesplikt og systematiske kontrolltiltak",
+   "title": "Lov om matproduksjon og mattrygghet mv. (matloven)",
+   "landed_document": "law:2003-12-19-124",
+   "landed_number": "5",
+   "document_in_packs": true,
+   "numbers_in_packs": [
+    "5"
+   ],
+   "statement_lands_on": [
+    "5"
+   ]
+  },
+  "link:1fadf6cbed5046ec1db9": {
+   "form": "Egenerklæring om konsesjonsfrihet i kommuner med nedsatt konsesjonsgr.",
+   "reference": "§ 7 jf. § 4 og 5",
+   "title": "Konsesjonsloven",
+   "landed_document": "law:2003-11-28-98",
+   "landed_number": "5",
+   "document_in_packs": true,
+   "numbers_in_packs": [
+    "7",
+    "4",
+    "5"
+   ],
+   "statement_lands_on": [
+    "4",
+    "5",
+    "7"
+   ]
+  },
+  "link:86f05cc18bacae863b02": {
+   "form": "Fjernvarmestatistikk (år)",
+   "reference": "§ 10-1 første og tredje ledd og § 10-3 første ledd",
+   "title": "Energiloven",
+   "landed_document": "law:1990-06-29-50",
+   "landed_number": "10-1",
+   "document_in_packs": true,
+   "numbers_in_packs": [
+    "10-1",
+    "10-3"
+   ],
+   "statement_lands_on": [
+    "10-1",
+    "10-3"
+   ]
+  },
+  "link:ce6a434f8d76212299fd": {
+   "form": "Årsrapport fra godkjente kontrollforetak",
+   "reference": "§ 41",
+   "title": "Lov om skipssikkerhet (skipssikkerhetsloven)",
+   "landed_document": "law:2007-02-16-9",
+   "landed_number": "41",
+   "document_in_packs": true,
+   "numbers_in_packs": [
+    "41"
+   ],
+   "statement_lands_on": [
+    "41"
+   ]
+  },
+  "link:a3eac8eee117ee0c14ce": {
+   "form": "Skjema for melding om ulykke eller uønsket hendelse",
+   "reference": "§ 2, § 36, § 65",
+   "title": "Lov om vassdrag og grunnvann (vannressursloven)",
+   "landed_document": "law:2000-11-24-82",
+   "landed_number": "36",
+   "document_in_packs": true,
+   "numbers_in_packs": [
+    "2",
+    "36",
+    "65"
+   ],
+   "statement_lands_on": [
+    "2",
+    "36",
+    "65"
+   ]
+  },
+  "link:b2f619f414e540a1a99d": {
+   "form": "Installasjonsbevis",
+   "reference": "https://lovdata.no/dokument/SF/forskrift/2014-12-22-1893",
+   "title": "Forskrift om tilsyn og sertifikat for norske skip og flyttbare innretninger",
+   "landed_document": "forskrift:2014-12-22-1893",
+   "landed_number": null,
+   "document_in_packs": true,
+   "numbers_in_packs": [],
+   "statement_lands_on": []
+  },
+  "link:ec9c3097e3c310b6c694": {
+   "form": "Søknad om foretaksbevilling for eiendomsmegling, fremmedinkasso eller oppkjøpsinkasso",
+   "reference": "§ 4 og § 5",
+   "title": "Lov om inkassovirksomhet og annen inndriving av forfalte pengekrav (inkassoloven)",
+   "landed_document": "law:1988-05-13-26",
+   "landed_number": "5",
+   "document_in_packs": true,
+   "numbers_in_packs": [
+    "4",
+    "5"
+   ],
+   "statement_lands_on": [
+    "4",
+    "5"
+   ]
+  },
+  "link:82fcb383303369bb9188": {
+   "form": "Erstatning for tamrein drept av fredet rovvilt",
+   "reference": "§ 19",
+   "title": "Lov om forvaltning av naturens mangfold",
+   "landed_document": "law:2009-06-19-100",
+   "landed_number": "19",
+   "document_in_packs": true,
+   "numbers_in_packs": [
+    "19"
+   ],
+   "statement_lands_on": [
+    "19"
+   ]
+  },
+  "link:2cbbf0d4ada27611f9d7": {
+   "form": "FORT - Rapport 21 - Kvartalsresultat Liv",
+   "reference": "https://lovdata.no/dokument/NL/lov/1956-12-07-1",
+   "title": "Lov om tilsynet med finansforetak mv. (finanstilsynsloven)",
+   "landed_document": null,
+   "landed_number": null,
+   "document_in_packs": false,
+   "numbers_in_packs": [],
+   "statement_lands_on": []
+  },
+  "link:7fd278b3845ef99237ef": {
+   "form": "Søknad om godkjenning av renholdsvirksomhet",
+   "reference": "https://lovdata.no/forskrift/2012-05-08-408",
+   "title": "Forskrift om offentlig godkjenning av renholdsvirksomheter og om kjøp av renholdstjenester",
+   "landed_document": "forskrift:2012-05-08-408",
+   "landed_number": null,
+   "document_in_packs": true,
+   "numbers_in_packs": [],
+   "statement_lands_on": []
+  },
+  "link:7259712cc075a0ab907b": {
+   "form": "Havnestatistikk, små havner",
+   "reference": "https://lovdata.no/dokument/NL/lov/2019-06-21-32/KAPITTEL_3#%C2%A710",
+   "title": "Lov om offisiell statistikk og Statistisk sentralbyrå",
+   "landed_document": "law:2019-06-21-32",
+   "landed_number": "10",
+   "document_in_packs": true,
+   "numbers_in_packs": [
+    "10"
+   ],
+   "statement_lands_on": [
+    "10"
+   ]
+  },
+  "link:79db171ebe8ffd1e78f2": {
+   "form": "Registrering av plantevernmiddelvirksomhet",
+   "reference": "§ 5.Etterlevelsesplikt og systematiske kontrolltiltak",
+   "title": "Lov om matproduksjon og mattrygghet mv. (matloven)",
+   "landed_document": "law:2003-12-19-124",
+   "landed_number": "5",
+   "document_in_packs": true,
+   "numbers_in_packs": [
+    "5"
+   ],
+   "statement_lands_on": [
+    "5"
+   ]
+  },
+  "link:edd5aa93507e058930fd": {
+   "form": "Mellombalanse",
+   "reference": "§ 3-8, § 8-2a, § 8-7, § 8-9, § 8-10, § 9-3, § 10-20, § 12-2 + kapittel 13",
+   "title": "Lov om allmennaksjeselskaper",
+   "landed_document": "law:1997-06-13-45",
+   "landed_number": "8-7",
+   "document_in_packs": true,
+   "numbers_in_packs": [
+    "3-8",
+    "8-2a",
+    "8-7",
+    "8-9",
+    "8-10",
+    "9-3",
+    "10-20",
+    "12-2"
+   ],
+   "statement_lands_on": [
+    "10-20",
+    "12-2",
+    "3-8",
+    "8-10",
+    "8-2a",
+    "8-7",
+    "8-9",
+    "9-3"
+   ]
+  },
+  "link:a8e9ce934b2b2758b552": {
+   "form": "Nøkkeltallskjema for skadeforsikringsselskaper",
+   "reference": "§ 4, pkt. 4",
+   "title": "Lov om tilsynet med finansinstitusjoner mv. (Finanstilsynsloven)",
+   "landed_document": null,
+   "landed_number": null,
+   "document_in_packs": false,
+   "numbers_in_packs": [],
+   "statement_lands_on": []
+  },
+  "link:f4d8b68312248de847ef": {
+   "form": "Melding om uhell i virksomheter som håndterer farlig stoff",
+   "reference": "§ 33",
+   "title": "Lov om vern mot brann, eksplosjon og ulykker med farlig stoff og om brannvesenets redningsoppgaver (brann- og eksplosjonsvernloven)",
+   "landed_document": "law:2002-06-14-20",
+   "landed_number": "33",
+   "document_in_packs": true,
+   "numbers_in_packs": [
+    "33"
+   ],
+   "statement_lands_on": [
+    "33"
+   ]
+  },
+  "link:428657cd2cafc4dd9285": {
+   "form": "Skjema for beregning av miljøfaktor - Fiske og fangstfartøy",
+   "reference": "§ 8-16, 1-ledd",
+   "title": "Lov om skatt av formue og inntekt (Skatteloven)",
+   "landed_document": "law:1999-03-26-14",
+   "landed_number": null,
+   "document_in_packs": true,
+   "numbers_in_packs": [
+    "8-16"
+   ],
+   "statement_lands_on": [
+    "8-16"
+   ]
+  },
+  "link:b1a1c35b6da851e521ae": {
+   "form": "Søknad om ervervstillatelse, konsesjoner og deltakeradganger for fiskefartøy",
+   "reference": null,
+   "title": "Forskrift om adgang til å delta i kystfartøygruppens fiske og enkelte andre fiskerier for 2019 (deltakerforskriften)",
+   "landed_document": null,
+   "landed_number": null,
+   "document_in_packs": false,
+   "numbers_in_packs": [],
+   "statement_lands_on": []
+  },
+  "link:a310c8382d7dec784c49": {
+   "form": "Skjema for melding om ulykke eller uønsket hendelse",
+   "reference": "§ 7-11",
+   "title": "Forskrift om sikkerhet ved vassdragsanlegg (damsikkerhetsforskriften)",
+   "landed_document": "forskrift:2009-12-18-1600",
+   "landed_number": "7-11",
+   "document_in_packs": true,
+   "numbers_in_packs": [
+    "7-11"
+   ],
+   "statement_lands_on": [
+    "7-11"
+   ]
+  },
+  "link:7816057c93f315834356": {
+   "form": "Behandlingsbekreftelse ved infertilitetsbehandling i Norge",
+   "reference": "§ 5-22",
+   "title": "Lov om folketrygd",
+   "landed_document": "law:1997-02-28-19",
+   "landed_number": "5-22",
+   "document_in_packs": true,
+   "numbers_in_packs": [
+    "5-22"
+   ],
+   "statement_lands_on": [
+    "5-22"
+   ]
+  },
+  "link:ff5888b382746a9da614": {
+   "form": "Særskilt skjema for søknad om tillatelse til havbeite",
+   "reference": null,
+   "title": "Lov om matproduksjon og mattrygghet mv. (matloven).",
+   "landed_document": "law:2003-12-19-124",
+   "landed_number": null,
+   "document_in_packs": true,
+   "numbers_in_packs": [],
+   "statement_lands_on": []
+  },
+  "link:b76d8c2d19f226f7a67e": {
+   "form": "Søknad om tidligpensjon til jordbrukere",
+   "reference": "§ 12",
+   "title": "Forskrift om tidligpensjon til jordbrukere",
+   "landed_document": "forskrift:1999-02-03-190",
+   "landed_number": "12",
+   "document_in_packs": true,
+   "numbers_in_packs": [
+    "12"
+   ],
+   "statement_lands_on": [
+    "12"
+   ]
+  },
+  "link:822554c04e8473082992": {
+   "form": "Registering av kringkasting",
+   "reference": "§ 2-1",
+   "title": "Lov om kringkasting og audiovisuelle bestillingstjenester",
+   "landed_document": "law:1992-12-04-127",
+   "landed_number": "2-1",
+   "document_in_packs": true,
+   "numbers_in_packs": [
+    "2-1"
+   ],
+   "statement_lands_on": [
+    "2-1"
+   ]
+  },
+  "link:79a89f654bf8408133ec": {
+   "form": "Internasjonale betalings- og kredittkort, månedlig inngående trafikk",
+   "reference": "§§ 6,7,8,9,10,11,12 og 13",
+   "title": "Valutaregisterforskriften",
+   "landed_document": "forskrift:2004-12-06-1573",
+   "landed_number": "11",
+   "document_in_packs": true,
+   "numbers_in_packs": [
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13"
+   ],
+   "statement_lands_on": [
+    "10",
+    "11",
+    "12",
+    "13",
+    "6",
+    "7",
+    "8",
+    "9"
+   ]
+  },
+  "link:c2079814f0f550b166b1": {
+   "form": "Tilskudd til rapporteringsutstyr for fiskeflåten under 15 meter.",
+   "reference": "Lov om forvaltning av viltlevande marine ressursar",
+   "title": "Havressurslova",
+   "landed_document": "law:2008-06-06-37",
+   "landed_number": null,
+   "document_in_packs": true,
+   "numbers_in_packs": [],
+   "statement_lands_on": []
+  },
+  "link:e2a6820de672dabbfbb6": {
+   "form": "Månedlig undersøkelse for hoteller",
+   "reference": "§ 10 og § 20",
+   "title": "Lov om offisiell statistikk og Statistisk sentralbyrå (statistikkloven)",
+   "landed_document": "law:2019-06-21-32",
+   "landed_number": "20",
+   "document_in_packs": true,
+   "numbers_in_packs": [
+    "10",
+    "20"
+   ],
+   "statement_lands_on": [
+    "10",
+    "20"
+   ]
+  },
+  "link:dbeab9c60edfc4939d1d": {
+   "form": "Dyrehold - registrere eller godkjenne",
+   "reference": "§ 5, § 7, § 14 og § 29",
+   "title": "Matloven",
+   "landed_document": "law:2003-12-19-124",
+   "landed_number": "14",
+   "document_in_packs": true,
+   "numbers_in_packs": [
+    "5",
+    "7",
+    "14",
+    "29"
+   ],
+   "statement_lands_on": [
+    "14",
+    "29",
+    "5",
+    "7"
+   ]
+  },
+  "link:7a956e0f95c064bb696a": {
+   "form": "Rapporteringsskjema for pristilskudd, omsetnings- og forskningsavgift for ku- og geitemelk omsatt etter lokal foredling",
+   "reference": "§ 5",
+   "title": "Lov om forskningsavgift på landbruksprodukter",
+   "landed_document": "law:1970-06-26-74",
+   "landed_number": "5",
+   "document_in_packs": true,
+   "numbers_in_packs": [
+    "5"
+   ],
+   "statement_lands_on": [
+    "5"
+   ]
+  },
+  "link:060e004646c36fdf7464": {
+   "form": "Lastedeklarasjon",
+   "reference": "Kapittel § 3-2",
+   "title": "Lov om inn- og utførsel av varer (vareførselsloven)",
+   "landed_document": "law:2022-03-11-9",
+   "landed_number": "3-2",
+   "document_in_packs": true,
+   "numbers_in_packs": [
+    "3-2"
+   ],
+   "statement_lands_on": [
+    "3-2"
+   ]
+  },
+  "link:c4598c2de5dc113ce7bf": {
+   "form": "Forsikring mot ansvar for sykepenger i arbeidsgiverperioden for små bedrifter- krav om refusjon",
+   "reference": "§ 8-20, § 8-21 jfr. § 23-6 bokstav a, § 8-36 jfr. § 23-6 bokstav b",
+   "title": "Lov om folketrygd",
+   "landed_document": "law:1997-02-28-19",
+   "landed_number": "8-20",
+   "document_in_packs": true,
+   "numbers_in_packs": [
+    "8-20",
+    "8-21",
+    "23-6",
+    "8-36"
+   ],
+   "statement_lands_on": [
+    "23-6",
+    "8-20",
+    "8-21",
+    "8-36"
+   ]
+  },
+  "link:2e4199b28cebb447aec4": {
+   "form": "Erklæring om nasjonalitet, enkeltperson",
+   "reference": "§ 1, 1. ledd nr. 3",
+   "title": "Lov om norsk internasjonalt skipsregister",
+   "landed_document": "law:1987-06-12-48",
+   "landed_number": "1",
+   "document_in_packs": true,
+   "numbers_in_packs": [
+    "1"
+   ],
+   "statement_lands_on": [
+    "1"
+   ]
+  },
+  "link:9acf89561c93278bb767": {
+   "form": "Månedlig undersøkelse for campingplasser",
+   "reference": "§ 10 og § 20",
+   "title": "Lov om offisiell statistikk og Statistisk sentralbyrå (statistikkloven)",
+   "landed_document": "law:2019-06-21-32",
+   "landed_number": "20",
+   "document_in_packs": true,
+   "numbers_in_packs": [
+    "10",
+    "20"
+   ],
+   "statement_lands_on": [
+    "10",
+    "20"
+   ]
+  },
+  "link:04c26a73c482f30569ad": {
+   "form": "Kvartalsoppgave for verdipapirfond",
+   "reference": "§ 11-2",
+   "title": "Verdipapirfondforskriften",
+   "landed_document": "forskrift:2011-12-21-1467",
+   "landed_number": "11-2",
+   "document_in_packs": true,
+   "numbers_in_packs": [
+    "11-2"
+   ],
+   "statement_lands_on": [
+    "11-2"
+   ]
+  },
+  "link:d7d54ae75fa7469c5418": {
+   "form": "Søknadsskjema landbaserte akvakulturanlegg",
+   "reference": "§ 4",
+   "title": "Forskrift om tillatelse til akvakultur av andre arter enn laks, ørret",
+   "landed_document": "forskrift:2004-12-22-1799",
+   "landed_number": "4",
+   "document_in_packs": true,
+   "numbers_in_packs": [
+    "4"
+   ],
+   "statement_lands_on": [
+    "4"
+   ]
+  },
+  "link:18667b7856386bf6bb5f": {
+   "form": "Opsjoner i oppstartselskap",
+   "reference": "§ 7-10-34 til § 7-10-37",
+   "title": "Skatteforvaltningsforskriften",
+   "landed_document": "forskrift:2016-11-23-1360",
+   "landed_number": "7-10-34",
+   "document_in_packs": true,
+   "numbers_in_packs": [
+    "7-10-34",
+    "7-10-35",
+    "7-10-36",
+    "7-10-37"
+   ],
+   "statement_lands_on": [
+    "7-10-34",
+    "7-10-37"
+   ]
+  },
+  "link:cdd8b0b3466fb5c23f8d": {
+   "form": "Skadeforsikring",
+   "reference": "§ 7-3",
+   "title": "Lov om skatteforvaltning (skatteforvaltningsloven)",
+   "landed_document": "law:2016-05-27-14",
+   "landed_number": "7-3",
+   "document_in_packs": true,
+   "numbers_in_packs": [
+    "7-3"
+   ],
+   "statement_lands_on": [
+    "7-3"
+   ]
+  },
+  "link:bb75a8d2f0459b4a6656": {
+   "form": "Rapportering av korn, fôrerter og oljefrø levert fra produsent til kornkjøper",
+   "reference": "§ 5",
+   "title": "Lov om forskningsavgift på landbruksprodukter",
+   "landed_document": "law:2015-06-19-65",
+   "landed_number": "5",
+   "document_in_packs": false,
+   "numbers_in_packs": [],
+   "statement_lands_on": []
+  },
+  "link:0a549811b1aa48cc2472": {
+   "form": "Arbeidstimer utført på innretninger på den norske kontinentalsokkel",
+   "reference": "§§ 5-1, 5-2 og 5-3",
+   "title": "Lov om arbeidsmiljø, arbeidstid og stillingsvern (Arbeidsmiljøloven)",
+   "landed_document": "law:2005-06-17-62",
+   "landed_number": "5-3",
+   "document_in_packs": true,
+   "numbers_in_packs": [
+    "5-1",
+    "5-2",
+    "5-3"
+   ],
+   "statement_lands_on": [
+    "5-1",
+    "5-2",
+    "5-3"
+   ]
+  },
+  "link:e9aa40d922e9328495a0": {
+   "form": "Tobakkssalgsregisteret",
+   "reference": "§§ 4 første ledd og 6 første ledd",
+   "title": "Tobakksskadeloven",
+   "landed_document": "law:1973-03-09-14",
+   "landed_number": "6",
+   "document_in_packs": true,
+   "numbers_in_packs": [
+    "4",
+    "6"
+   ],
+   "statement_lands_on": [
+    "4",
+    "6"
+   ]
+  },
+  "link:ee1c9096e4745dd044ba": {
+   "form": "Undersøkelser om pris på juridisk tjenesteyting",
+   "reference": "§ 10, vedtak om opplysningsplikt og § 20, vedtak om tvangsmulkt",
+   "title": "Lov om offisiell statistikk og Statistisk sentralbyrå",
+   "landed_document": "law:2019-06-21-32",
+   "landed_number": "10",
+   "document_in_packs": true,
+   "numbers_in_packs": [
+    "10",
+    "20"
+   ],
+   "statement_lands_on": [
+    "10",
+    "20"
+   ]
+  },
+  "link:087ec00b53d00a6ab30d": {
+   "form": "Egenerklæringsskjema",
+   "reference": "§ 42",
+   "title": "Lov om pakkereiser og reisegaranti",
+   "landed_document": "law:2018-06-15-32",
+   "landed_number": "42",
+   "document_in_packs": true,
+   "numbers_in_packs": [
+    "42"
+   ],
+   "statement_lands_on": [
+    "42"
+   ]
+  },
+  "link:2e0ff48bedb6fdc7dd99": {
+   "form": "Vannforsyningssystem - plangodkjenning eller registrering",
+   "reference": "§ 7",
+   "title": "Lov om matproduksjon og mattrygghet mv. (matloven)",
+   "landed_document": "law:2003-12-19-124",
+   "landed_number": "7",
+   "document_in_packs": true,
+   "numbers_in_packs": [
+    "7"
+   ],
+   "statement_lands_on": [
+    "7"
+   ]
+  },
+  "link:498349c00c2b54e12653": {
+   "form": "Statistikk for akvakultur, Atlantisk laks, regnbueørret og ørret, Settefisktillatelser",
+   "reference": "§ 24",
+   "title": "Lov om akvakultur (akvakulturloven)",
+   "landed_document": "law:2005-06-17-79",
+   "landed_number": "24",
+   "document_in_packs": true,
+   "numbers_in_packs": [
+    "24"
+   ],
+   "statement_lands_on": [
+    "24"
+   ]
+  },
+  "link:5c140a5d7ddef7ff90c8": {
+   "form": "Registrering av nytt skip og ny arbeidsgiver",
+   "reference": "paragraf 21 1. ledd, 1. punktum",
+   "title": "Lov om pensjonstrygd for sjømenn [sjømannspensjonsloven]",
+   "landed_document": null,
+   "landed_number": null,
+   "document_in_packs": false,
+   "numbers_in_packs": [],
+   "statement_lands_on": []
+  },
+  "link:cd926198d53d9e9885d6": {
+   "form": "Søknad om konsesjon for omsetning av elektrisk energi for perioden 2025-2028 (NVE-0060)",
+   "reference": "§ 4-1",
+   "title": "Energiloven",
+   "landed_document": "law:1990-06-29-50",
+   "landed_number": "4-1",
+   "document_in_packs": true,
+   "numbers_in_packs": [
+    "4-1"
+   ],
+   "statement_lands_on": [
+    "4-1"
+   ]
+  },
+  "link:ce794e1ab81d2479f4f9": {
+   "form": "Søknad om tilskudd til siidaandeler og reinlag",
+   "reference": null,
+   "title": "Lov om reindrift (reindriftsloven)",
+   "landed_document": "law:2007-06-15-40",
+   "landed_number": null,
+   "document_in_packs": true,
+   "numbers_in_packs": [],
+   "statement_lands_on": []
+  },
+  "link:15b41c8eb369aabe6966": {
+   "form": "Månedlig undersøkelse for hoteller",
+   "reference": "§ 10 og § 20",
+   "title": "Lov om offisiell statistikk og Statistisk sentralbyrå (statistikkloven)",
+   "landed_document": "law:2019-06-21-32",
+   "landed_number": "10",
+   "document_in_packs": true,
+   "numbers_in_packs": [
+    "10",
+    "20"
+   ],
+   "statement_lands_on": [
+    "10",
+    "20"
+   ]
+  },
+  "link:fe16676910fcf1281b83": {
+   "form": "Melding om skifte av løyvehaver for bruk av taksameter",
+   "reference": "§ 32",
+   "title": "Forskrift om krav til taksametre",
+   "landed_document": "forskrift:2009-10-01-1226",
+   "landed_number": "32",
+   "document_in_packs": true,
+   "numbers_in_packs": [
+    "32"
+   ],
+   "statement_lands_on": [
+    "32"
+   ]
+  },
+  "link:0f1aaa57db9122b27a16": {
+   "form": "Utdrag resultatregnskap for private institusjoner innen spes helse tj",
+   "reference": "§ 5-6",
+   "title": "Spesialisthelsetjenesteloven",
+   "landed_document": "law:1999-07-02-61",
+   "landed_number": "5-6",
+   "document_in_packs": true,
+   "numbers_in_packs": [
+    "5-6"
+   ],
+   "statement_lands_on": [
+    "5-6"
+   ]
+  },
+  "link:5d65862f8e6715346923": {
+   "form": "Melding om yrkesskade eller yrkessykdom",
+   "reference": "§ 13-14",
+   "title": "Lov om folketrygd",
+   "landed_document": "law:1997-02-28-19",
+   "landed_number": "13-14",
+   "document_in_packs": true,
+   "numbers_in_packs": [
+    "13-14"
+   ],
+   "statement_lands_on": [
+    "13-14"
+   ]
+  },
+  "link:c01ecb8185ee1bb5c420": {
+   "form": "Forenklet registermelding Del 1-blankett for sletting",
+   "reference": "§ 79",
+   "title": "Lov om gjeldsforhandling og konkurs (konkursloven)",
+   "landed_document": "law:1984-06-08-58",
+   "landed_number": "79",
+   "document_in_packs": true,
+   "numbers_in_packs": [
+    "79"
+   ],
+   "statement_lands_on": [
+    "79"
+   ]
+  },
+  "link:811648db7e733ec63fe8": {
+   "form": "Application for AeMC Organisation approval",
+   "reference": null,
+   "title": "Lov om luftfart (luftfartsloven)",
+   "landed_document": "law:1993-06-11-101",
+   "landed_number": null,
+   "document_in_packs": true,
+   "numbers_in_packs": [],
+   "statement_lands_on": []
+  },
+  "link:6cfc6c49834c638c6f61": {
+   "form": "Beregning av nitrogenoksid utslipp",
+   "reference": "§ 8-16, 1-ledd",
+   "title": "Lov om skatt av formue og inntekt (Skatteloven)",
+   "landed_document": "law:1999-03-26-14",
+   "landed_number": null,
+   "document_in_packs": true,
+   "numbers_in_packs": [
+    "8-16"
+   ],
+   "statement_lands_on": [
+    "8-16"
+   ]
+  },
+  "link:edc3f20e85304880f680": {
+   "form": "Garantierklæring universal garanti",
+   "reference": "§ 4-3. Prosedyren transittering",
+   "title": "Forskrift om inn- og utførsel av varer (vareførselsforskriften)",
+   "landed_document": "forskrift:2022-10-27-1901",
+   "landed_number": "4-3",
+   "document_in_packs": true,
+   "numbers_in_packs": [
+    "4-3"
+   ],
+   "statement_lands_on": [
+    "4-3"
+   ]
+  },
+  "link:9377915bc71ea64f9317": {
+   "form": "Rapportering av slakt, ull og skinn",
+   "reference": "§ 6",
+   "title": "Forskrift om innkreving av omsetningsavgift og overproduksjonsavgift",
+   "landed_document": "forskrift:1996-12-20-1343",
+   "landed_number": "6",
+   "document_in_packs": true,
+   "numbers_in_packs": [
+    "6"
+   ],
+   "statement_lands_on": [
+    "6"
+   ]
+  },
+  "link:8ea7a3f5acf29f9772de": {
+   "form": "Søknad om tillatelse til fortrykk og elektronisk merking",
+   "reference": null,
+   "title": "Forskrift om film- og videogram",
+   "landed_document": "forskrift:1999-12-20-1515",
+   "landed_number": null,
+   "document_in_packs": true,
+   "numbers_in_packs": [],
+   "statement_lands_on": []
+  },
+  "link:af60bbfb22090b93c17f": {
+   "form": "Lønnsomhetsundersøkelse for matfiskproduksjon",
+   "reference": "§ 24",
+   "title": "Lov om akvakultur (akvakulturloven)",
+   "landed_document": "law:2005-06-17-79",
+   "landed_number": "24",
+   "document_in_packs": true,
+   "numbers_in_packs": [
+    "24"
+   ],
+   "statement_lands_on": [
+    "24"
+   ]
+  },
+  "link:d310bbadb56455936a79": {
+   "form": "Utbetaling fra skogfond til diverse formål",
+   "reference": null,
+   "title": "Forskrift om skogfond o.a.",
+   "landed_document": "forskrift:2006-07-03-881",
+   "landed_number": null,
+   "document_in_packs": true,
+   "numbers_in_packs": [],
+   "statement_lands_on": []
+  },
+  "link:f14a28ea05bc71774c1a": {
+   "form": "Midlertidig fartøyinstruks for fiskefartøy",
+   "reference": "§13",
+   "title": "LOV OM SKIPSSIKKERHET",
+   "landed_document": "law:2007-02-16-9",
+   "landed_number": "13",
+   "document_in_packs": true,
+   "numbers_in_packs": [
+    "13"
+   ],
+   "statement_lands_on": [
+    "13"
+   ]
+  },
+  "link:937177c5d4ec5d4c28c1": {
+   "form": "Kvartalsvise investeringer for detaljhandel",
+   "reference": null,
+   "title": "Forskrift om statistikkloven",
+   "landed_document": "forskrift:2020-12-11-2731",
+   "landed_number": null,
+   "document_in_packs": true,
+   "numbers_in_packs": [],
+   "statement_lands_on": []
+  },
+  "link:bd0e4b209380448d10fd": {
+   "form": "Teknisk anleggsregister for anlegg i regionalt distribusjonsnett",
+   "reference": "9-3",
+   "title": "Forskrift om produksjon, omforming, overføring, omsetning, fordeling og bruk av energi m.m. (energilovforskriften)",
+   "landed_document": "forskrift:1990-12-07-959",
+   "landed_number": null,
+   "document_in_packs": true,
+   "numbers_in_packs": [
+    "9-3"
+   ],
+   "statement_lands_on": []
+  }
+ }
+}
