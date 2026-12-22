@@ -11,7 +11,7 @@
    "sample": "e2cfcfdcea7fb4ac5d6473b8c2556c3efd26ce1428dbd9529ee726e89be47e61",
    "labels": {
     "builder": "9ab6a11066655c06f318270ad45fc22149dd332e1e1d4fa5b947b8a3e43076cf",
-    "qa": "1f8d5c74cebfbc439447ed72dc6ad3035617a5a242aa324e8ee817b7725a1a0f"
+    "second_reader": "1f8d5c74cebfbc439447ed72dc6ad3035617a5a242aa324e8ee817b7725a1a0f"
    },
    "pool": {
     "marked": 719,
@@ -30,7 +30,7 @@
       "drawn": 80
      }
     },
-    "qa": {
+    "second_reader": {
      "marked": {
       "yes": 73,
       "labelled": 80,

@@ -38,6 +38,6 @@ By the builder's own account, the reader was committed, then the draw and the qu
 Before the reader was committed, the builder had run it on the packs and seen the counts, the titles of the regulations with most marks and a few marked sentences. No word was added or taken out because of that: the words are those of version 2 for laws, and `reader_rules.json` holds them to that version. Which regulations are left out for only changing other rules was set after seeing their titles.
 
 - `labels_builder.json`: the builder session, which set the reader up for regulations.
-- `labels.json`: a second AI session, which was given the question and the texts, and not the builder's answers or which sections are marked. The second reader was started by the builder and is not the project's QA session. `labelled_counts.py` files its answers under `qa`, its name for whoever reads second.
+- `labels.json`: a second AI session, which was given the question and the texts, and not the builder's answers or which sections are marked. The second reader was started by the builder and is not the project's QA session. `counts.json` files its answers under `second_reader`.
 
 No lawyer has judged a section.
