@@ -10,6 +10,7 @@ function plain(node) {   // the text of a node; a mark such as "Ikke validert" i
   if (node.nodeType === 1 && node.matches("th button")) return node.textContent;   // a heading that sorts is still the column's name
   if (node.nodeType !== 1 || node.matches(LEFT_OUT)) return "";
   const inner = [...node.childNodes].map(plain).join("");
+  if (node.matches("del, ins")) return node.closest("p") && !node.closest(".difftext") ? inner : (node.matches("del") ? " [tatt ut: " : " [satt inn: ") + inner.trim() + "] ";   // lines through and under words are lost in a note
   return node.matches(".tag") ? " [" + inner.trim() + "] " : node.matches("div, p, br") ? "\n" + inner : node.matches("span") ? inner + " " : inner;
 }
 function asText(root) {

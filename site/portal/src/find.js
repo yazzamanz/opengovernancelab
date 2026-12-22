@@ -7,7 +7,7 @@
 // Nobody who knows the field has checked them. The page says so where a line is used. The nynorsk words were looked up in
 // Nynorskordboka (ordbokene.no) the same day. Which service an everyday word belongs to is the session's own reading of
 // the names in our list of services, and has no other source. A line never hides what the word's own letters find.
-const WORD_LISTS = { generated_by: "UI session (AI)", written_on: "2026-12-22", review_status: "unreviewed", source: "Nynorskordboka for the nynorsk words; the rest is the session's own reading" };
+const WORD_LISTS = { generated_by: "AI session (UI); the model stands in the trailer of commit b7fe79677b38d8a48a96ae79712f501da469854b", written_on: "2026-12-22", review_status: "unreviewed", source: "Nynorskordboka for the nynorsk words; the rest is the session's own reading" };
 // The same word in nynorsk and in the bokmål our services and most laws are written in.
 const ALSO_WRITTEN = { sjukeheim: "sykehjem", sjukeheimen: "sykehjem", sjukeheimar: "sykehjem", heimesjukepleie: "hjemmesykepleie", heimehjelp: "hjemmehjelp", heimeteneste: "hjemmetjeneste", heimetenesta: "hjemmetjenesten",
   skule: "skole", skulen: "skolen", skular: "skoler", byggeløyve: "byggetillatelse", skjenkeløyve: "skjenkebevilling", drikkevatn: "drikkevann", vatn: "vann", avlaup: "avløp", veg: "vei", vegen: "veien", vegar: "veier",
