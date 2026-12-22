@@ -359,14 +359,18 @@ const SERVICE_BECAUSE = {
 const SERVICES_SHOWN = 5, REGISTERED_SHOWN = 5;
 const foldedFrom = (items, shown, words) => items.length <= shown + 1 ? el("ul", { class: "list" }, items)
   : [el("ul", { class: "list" }, items.slice(0, shown)), el("details", { class: "more" }, el("summary", {}, words(items.length - shown)), el("ul", { class: "list" }, items.slice(shown)))];
+// Who proposed the ties, and when, as each row says it (rule 4). "Claude Opus 5.6 (claude-opus-5-6)" is shown by its name.
+const proposedBy = rows => [...new Set(rows.filter(r => r.generated_by).map(r => r.generated_by.replace(/\s*\([^)]*\)$/, "") + ", " + day(r.drafted)))].join("; ");
 const registeredItem = r => el("li", {}, r.catalogue_page ? el("a", { href: r.catalogue_page, rel: "noopener" }, r.title) : r.title, el("span", { class: "soft" }, " " + (r.authority_name || "organet er ikke oppgitt")));
 // Each registered service once, also where two of the section's services share it.
 const registeredOf = ties => [...new Map(ties.flatMap(t => t.service.registered_services).map(r => [r.id, r])).values()];
 function sectionServicesBlock(found, d) {
   const ties = found.data, registered = registeredOf(ties);
+  const by = proposedBy(ties), direct = ties.some(t => t.via === "section");
   return el("section", { class: "group", id: "liste-tjenestetype", tabindex: "-1", "aria-label": "Tjenester paragrafen gjelder" },
     el("h3", {}, "Tjenester paragrafen kan gjelde (" + number(ties.length) + ") ", notReviewed()),
-    el("p", { class: "soft" }, "Koblingen er laget av KI og er ikke validert av noen som kjenner fagfeltet. ", link("service-types", "Se alle tjenestene")),
+    el("p", { class: "soft" }, by ? "Koblinger som følger av kapitlet, overskriften eller hele dokumentet, er foreslått av KI (" + by + ") ut fra overskriftene. " : "",
+      direct ? "Koblinger lest ut av paragrafen selv er skrevet av en KI-økt ut fra lovteksten. " : "", "Ingen som kjenner fagfeltet, har validert dem. ", link("service-types", "Se alle tjenestene")),
     foldedFrom(ties.map(t => el("li", {}, link("service-type/" + enc(t.service_type_id), t.service.label), el("span", { class: "tag", style: "margin-left:8px" }, "ytes av " + (PROVIDER[t.service.level] || t.service.level)),
       t.service.recipients ? el("div", {}, "For: " + t.service.recipients) : null,
       el("div", { class: "soft" }, SERVICE_BECAUSE[t.via](t, d) + (t.roles.length ? ", som " + t.roles.map(r => ROLE[r] || r).join(" og ") : "") + "."))), SERVICES_SHOWN, n => "Vis de " + number(n) + " andre tjenestene"),

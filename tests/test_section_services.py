@@ -63,7 +63,7 @@ def test_the_route_gives_the_sections_own_services_first_and_says_why_each_is_th
     _, api = built
     regulation = get(api, f"/v1/sections/{R1}/services")
     (row,) = [r for r in regulation["data"] if r["service_type_id"] == TYPE]
-    assert (row["via"], row["roles"], row["generated_by"]) == ("document", [], "a model (a-model-1)")
+    assert (row["via"], row["roles"], row["generated_by"], row["drafted"]) == ("document", [], "a model (a-model-1)", "2026-12-22")
     assert row["service"]["review_status"] == "unreviewed" and row["service"]["registered_services"]
     own = get(api, f"/v1/sections/{S1}/services")["data"] + get(api, f"/v1/sections/{S2}/services")["data"]
     assert own and all(r["via"] == "section" and r["roles"] and r["generated_by"] is None for r in own)
@@ -73,7 +73,7 @@ def test_the_route_gives_the_sections_own_services_first_and_says_why_each_is_th
 
 SERVICE = {"label": "Læreplass", "level": "fylkeskommune", "recipients": "Ungdom", "registered_services": [{"id": "service:altinn:x", "title": "Søk læreplass", "authority_name": "Prøve kommune", "catalogue_page": "https://data.norge.no/nb/services/x"}],
            "spending": [{"code": "570", "label": "Fagopplæring i arbeidslivet", "year": "2025", "net": 5067321, "gross": 6217023, "level": "fylkeskommune", "ssb_table": "12368"}], "users": []}
-TIE = {"service_type_id": "service_type:laereplass", "via": "chapter", "roles": [], "chapter_title": "Fag- og yrkesopplæring", "service": SERVICE}
+TIE = {"service_type_id": "service_type:laereplass", "via": "chapter", "roles": [], "chapter_title": "Fag- og yrkesopplæring", "generated_by": "Claude Opus 5.6 (claude-opus-5-6)", "drafted": "2026-12-22", "service": SERVICE}
 FOUND = {"data": [TIE], "caveats": []}
 
 
@@ -81,7 +81,7 @@ FOUND = {"data": [TIE], "caveats": []}
 def test_the_page_marks_the_tie_and_gives_the_chapter_as_the_reason():
     block = render('(a => sectionServicesBlock(a, { kind: "regulation" }))', FOUND)
     said = text(block)
-    assert "Ikke validert" in said and "Koblingen er laget av KI" in said
+    assert "Ikke validert" in said and "er foreslått av KI (Claude Opus 5.6, 22.12.2026) ut fra overskriftene." in said and "KI-økt" not in said
     assert "Fordi kapitlet «Fag- og yrkesopplæring» er lest som regler om tjenesten." in said and "Lest ut av paragrafen selv" not in said
     assert {"#service-type/service_type%3Alaereplass", "https://data.norge.no/nb/services/x"} <= {a["attrs"]["href"].replace(":laere", "%3Alaere") for a in find(block, "a")}
 
@@ -105,3 +105,9 @@ def test_the_page_names_what_it_did_not_find_in_one_line_and_shows_no_row_of_zer
     assert "around.filter(a => a.n).map(" in SECTION and '"Vi fant ikke " + listed(notFound)' in SECTION and "Det kan likevel finnes." in SECTION
     for empty in ('list("hjemmel", hjemmel, "")', 'list("henviser", henviser, "")', 'list("ut", ut, "")'):
         assert ".length ? " + empty in SECTION
+
+
+def test_the_overview_says_beside_the_amount_that_it_is_not_the_sections_and_names_no_kind_whose_answer_failed():
+    assert '", for hele landet og ikke for paragrafen"' in SECTION
+    assert "none: onSection && onDocument && !wholeForms ?" in SECTION      # both answers on forms are needed before none is said to be found
+    assert "gitt med hjemmel i paragrafen" in SECTION

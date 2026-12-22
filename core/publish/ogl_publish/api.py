@@ -1071,9 +1071,9 @@ def section_services_of(db: sqlite3.Connection, section_id: str | None = None) -
             roles.append(r["role"])
     ties: dict[str, list[dict[str, Any]]] = {}
     for (section, kind), roles in direct.items():
-        ties.setdefault(section, []).append({"service_type_id": kind, "via": "section", "roles": roles, "chapter_id": None, "chapter_title": None, "generated_by": None})
+        ties.setdefault(section, []).append({"service_type_id": kind, "via": "section", "roles": roles, "chapter_id": None, "chapter_title": None, "generated_by": None, "drafted": None})
     if _has_table(db, "section_service_tie"):
-        for r in map(dict, db.execute(f'SELECT section_id, service_type_id, via, chapter_id, chapter_title, generated_by FROM "section_service_tie" WHERE 1 = 1{where} ORDER BY section_id, service_type_id', args)):
+        for r in map(dict, db.execute(f'SELECT section_id, service_type_id, via, chapter_id, chapter_title, generated_by, drafted FROM "section_service_tie" WHERE 1 = 1{where} ORDER BY section_id, service_type_id', args)):
             ties.setdefault(r.pop("section_id"), []).append(dict(r, roles=[]))
     for rows in ties.values():
         rows.sort(key=lambda t: (SERVICE_VIA.index(t["via"]), t["service_type_id"]))
