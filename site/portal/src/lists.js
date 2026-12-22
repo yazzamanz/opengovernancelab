@@ -130,7 +130,7 @@ async function dutiesDocument(id) {
   show(trailBar(), el("p", {}, el("span", { class: "tag draft" }, "Første utkast"), notReviewed()),
     el("p", { class: "overline" }, "Paragrafer som kan legge en plikt på kommunen"), el("h1", { class: "small" }, docName(d.title, d.short_title)),
     el("p", { class: "lead" }, number(body.data.length) + " av " + number(d.sections) + " paragrafer er kandidater. Setningen programmet reagerte på, står under hver. Ingen er validert av en person."),
-    el("p", {}, link("document/" + enc(id), "Åpne loven"), " · ", link("duties", "Tilbake til alle lover")),
+    el("p", {}, link("document/" + enc(id), d.kind === "law" ? "Åpne loven" : "Åpne forskriften"), " · ", link("duties", "Tilbake til alle lover")),
     caveats(body),
     [...groups].map(([chapter, rows]) => el("section", { class: "group" }, el("h3", {}, chapter), el("ul", { class: "list" }, rows.map(dutyItem)))));
   foot(body);

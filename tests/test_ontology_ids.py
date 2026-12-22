@@ -151,6 +151,11 @@ def test_unknown_forms_give_no_id(ref):
         (" § 12 a-c", "12", "12 a-c"),
         (" § 3-2 a, b og c", "3-2a", "3-2 a, b og c"),
         (" § 3 a.", "3a", "3 a."),
+        # A list point is not a part of the number (issue #350), unless the bracket closes one opened before the §.
+        (" § 5-4 a)", "5-4", "5-4 a)"),
+        (" § 8-1 L.2", "8-1", "8-1 L.2"),
+        ("uføretrygd (§ 20-7 a)", "20-7a", "20-7 a)"),
+        ("1) jf. § 18 c)", "18", "18 c)"),
         (" § 5-6lov", None, "5-6lov"),
         ("/§3-3-1", "3-3-1", "3-3-1"),  # three levels, as in forskrift/2016-11-23-1360
         ("/§3-3-1-4", None, "3-3-1-4"),  # never cut a longer number short
@@ -511,6 +516,15 @@ def test_after_one_section_sign_only_the_first_number_is_read():
     ("pbl. kap. 12 A", [{"chapter": "12A"}], []),
     ("fvl. kapittel VI", [{"chapter": "VI"}], []),
     ("LOV-2018-06-22-83 kapittel 5 og § 7-1", [{"chapter": "5"}, {"section": "7-1"}], []),
+    # A list point as the law writes it is a letter in the section, not a part of its number (issue #350).
+    ("SAK10 § 5-4 a)", [{"section": "5-4", "letter": "a"}], []),
+    ("SAK10 § 5-4 tredje ledd b)", [{"section": "5-4", "ledd": [3], "letter": "b"}], []),
+    ("SAK10 § 8-1 L.2", [{"section": "8-1"}], ["L.2"]),
+    ("pbl. 5-4 a)", [{"section": "5-4", "letter": "a"}], []),
+    ("akvakulturloven § 6 d) med unntak", [{"section": "6", "letter": "d"}], ["unntak"]),
+    ("pbl. §§ 5-4 a), 8-1 b) og 8-2", [{"section": "5-4", "letter": "a"}, {"section": "8-1", "letter": "b"}, {"section": "8-2"}], []),
+    ("pbl. § 5-4 a) og b)", [{"section": "5-4", "letter": "a"}], ["b)"]),
+    ("pbl. § 5-4 a", [{"section": "5-4a"}], []),                                              # by design: "§ 7 a" is § 7a
     # What is not read is said, word for word.
     ("pbl. § 12-1 og 12-3", [{"section": "12-1"}], ["12-3"]),
     ("lov 24. juni 2011 nr. 30 § 4 og 5", [{"section": "4"}], ["5"]),
@@ -551,6 +565,13 @@ def test_a_law_comes_before_a_regulation_that_carries_its_name_in_brackets():
 def read(text):
     got = ids.resolve_legal_refs(text)
     return [(r["lov_id"], r["places"]) for r in got["refs"]], got["unread"]
+
+
+def test_a_bracket_that_closes_an_earlier_one_says_nothing_of_the_letter():
+    """"… (skiftelovens § 12 a)", as a regulation in the pack writes it, is § 12a and not point a (issue #350)."""
+    assert read("Fradrag (folketrygdloven § 20-7 a)")[0] == [("1997-02-28-19", [{"section": "20-7a"}])]
+    assert read("Fradrag etter folketrygdloven § 20-7 a)")[0] == [("1997-02-28-19", [{"section": "20-7", "letter": "a"}])]
+    assert read("a) Fradrag (f.eks.) etter folketrygdloven § 20-7 a)")[0] == [("1997-02-28-19", [{"section": "20-7", "letter": "a"}])]
 
 
 def test_a_text_gives_every_document_it_names_and_the_words_left():
