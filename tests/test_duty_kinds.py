@@ -114,5 +114,7 @@ def test_each_sentence_says_its_kind_and_a_row_without_one_says_nothing():
     from test_rundskriv_comments_portal import render, text
     row = {"section_id": "section:2001-01-01-1:p1", "section_number": "1", "section_title": "§ 1", "levels": "kommune", "also_states_a_right": False, "every_statement_followed_by_not": False}
     said = {"sentence": "Kommunen skal lage en plan.", "followed_by_not": False}
-    assert "Slag: plan, nivå: aktivitet" in text(render("dutyItem", {**row, "statements": [{**said, "kind": "plan", "chain_level": "activity"}]}))
-    assert "Slag" not in text(render("dutyItem", {**row, "statements": [said]}))
+    # the candidates stand in the shared table (issue #302): the kind is a column of its own, and is left out when no row has one
+    with_kind = text(render("dutyTable", {"__args": [[{**row, "statements": [{**said, "kind": "plan", "chain_level": "activity"}]}], "en lov"]}))
+    assert "Slag" in with_kind and "plan (nivå: aktivitet)" in with_kind
+    assert "Slag" not in text(render("dutyTable", {"__args": [[{**row, "statements": [said]}], "en lov"]}))

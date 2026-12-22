@@ -618,7 +618,7 @@ async function staticApi(path, params) {
     if (parts[2] === "comments") {  // where the comments are, in the order of the document; their words are on each section
       const byId = commentsOf(doc), rows = [];
       for (const s of doc.sections) for (const c of byId[s.id] || []) {
-        rows.push({ id: c.id, issuer: c.issuer, rundskriv: c.rundskriv, section_id: c.section_id, section_number: s.number, section_title: s.title, heading: c.heading,
+        rows.push({ id: c.id, input: c.input, issuer: c.issuer, rundskriv: c.rundskriv, rundskriv_title: c.rundskriv_title, document_url: c.document_url, link_basis: c.link_basis, section_id: c.section_id, section_number: s.number, section_title: s.title, heading: c.heading,
                     comment_characters: c.comment_characters, last_changed: c.last_changed, page_url: c.page_url, section_url: c.section_url });
       }
       return envelope(rows, "section_comments", { comments: rows.length, sections: new Set(rows.map(r => r.section_id)).size });
