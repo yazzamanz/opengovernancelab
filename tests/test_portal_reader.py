@@ -485,8 +485,10 @@ def test_a_sections_history_says_it_is_complete_from_no_year_and_why():
     """Issue #119: the page says from which year the list of amending acts is complete, and the answer is none."""
     page = portal_page(ROOT / "site" / "portal")
     assert "Listen er ikke fullstendig fra noe bestemt år. Lover kunngjort fra " in page and "const MARKED_FROM = 2024;" in page
-    assert '"Hva hver endring gikk ut på, står ikke i dataene. ", notComplete' in page                          # under a list of acts
-    assert '"Paragrafen har ingen note om endringer i datagrunnlaget. Det betyr ikke at den aldri er endret. ", notComplete' in page  # and with none
+    # a build without the acts' markings keeps that sentence; with them the year is read from the answer (issue #206)
+    assert "const historyLimits = markedFrom === undefined ? notComplete : checkedAgainstActs(markedFrom);" in page
+    assert '"Hva hver endring gikk ut på, står ikke i dataene. ", historyLimits' in page                          # under a list of acts
+    assert '". Det betyr ikke at den aldri er endret. ", historyLimits' in page  # and with none
 
 
 def test_a_folder_without_the_outside_counts_still_gives_the_duty_candidates(both, tmp_path):
