@@ -185,3 +185,11 @@ What happened: the owner opened a form page (Ldir-910) and its "Skjemaets side h
 Check: run `scripts/qa/link_check.py` over every outside URL of a build after each deploy, and on any PR that adds links. Look at what it calls dead before reporting: the first version matched error wording inside sites' script bundles and called 22 live SSB pages dead. It now reads only what a reader sees. lovdata.no is not fetched (rule 2); check those links against the pack ids. Issue #424 asks for the same check in the product.
 
 Also: never rewrite a results file while a checker is still appending to it.
+
+## 22 Dec 2026: a production deploy can be 40 minutes late without failing
+
+The deploy of main 2d7ca86 (merged 13:49 UTC) went live as build b7419254094e5669e only after 14:25. Netlify's previews of the same pull requests had each built in about 11 minutes. The likeliest cause is Netlify's queue: deploy previews of new heads were building at the same time, and the site builds one at a time. QA's poll gave up at 30 minutes and raised a deploy failure that was not one. Netlify posts nothing to GitHub for main, and no session can read its log.
+
+Check: poll for the new build id for 60 minutes, not 30. Before calling a deploy failed, look at whether previews were building in the same window (commit statuses `netlify/*/deploy-preview` on open heads). Only then ask the owner for the Netlify log.
+
+Also checked on this deploy: two acts with the same Lovvedtak (law:2025-04-25-13 and law:2025-06-20-67, both "Lovvedtak 41 (2024–2025)") are not a fault. Lovdata's own files give both acts the same title and decision. In the build of 22 Dec, 3 decisions are shared by two acts in this way.
