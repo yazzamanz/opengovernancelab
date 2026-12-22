@@ -6,12 +6,11 @@ const typeBasisItem = b => el("li", {}, b.in_build ? link("section/" + enc(b.sec
   b.in_build ? null : el("div", { class: "soft" }, "Paragrafen er ikke funnet under dette nummeret i dataene. Det betyr ikke at den er opphevet."));
 // What the service is (issue #450): the law's own sentences, each with a link to its section, or a text AI wrote, with the mark beside it.
 const describedBy = s => link("section/" + enc(s.section_id), docName(s.document_title, s.document_short_title) + " " + sectionName(s.section_number));
-const typeDescription = d => !d ? null : el("section", { class: "group", "aria-label": "Hva tjenesten er" },
-  !d.passages.length ? el("p", { class: "soft" }, "Vi har ingen beskrivelse av tjenesten akkurat nå.")
-    : d.source_type === "model" ? [el("p", {}, d.passages.map(p => p.text).join(" ")), el("p", {}, el("span", { class: "tag warn" }, d.mark)),
+const typeDescription = d => !d || !d.passages.length ? null : el("section", { class: "group", "aria-label": "Hva tjenesten er" },
+  d.source_type === "model" ? [el("p", {}, d.passages.map(p => p.text).join(" ")), el("p", {}, el("span", { class: "tag warn", style: "white-space:normal" }, d.mark)),
       el("p", { class: "soft" }, "Bygger på ", [...new Map(d.passages.flatMap(p => p.sections).map(s => [s.section_id, s])).values()].flatMap((s, i) => [i ? ", " : "", describedBy(s)]), ".")]
     : [d.passages.map(p => el("div", { class: "lawquote" }, el("p", { style: "white-space:pre-line;margin:0 0 4px" }, p.text), el("p", { class: "soft", style: "margin:0" }, "Fra ", describedBy(p.sections[0])))),
-      el("p", { class: "soft" }, "Ordene er lovens egne. Vi har valgt ut setningene, og ingen fagperson har kontrollert valget.")]);
+      el("p", { class: "soft" }, "Teksten er sitert ord for ord. Vi har valgt ut setningene, og ingen fagperson har kontrollert valget.")]);
 // A service a kommune has registered in Felles datakatalog, and the project's draft service types it is read as (issue #191).
 const NO_TYPE_BECAUSE = { internal: "den er for kommunens egne ansatte, folkevalgte eller samarbeidspartnere", technical: "den er en test, en mal, en meldingsboks eller et signeringssteg",
   no_section_found: "prosjektet har ikke funnet en paragraf som legger tjenesten til kommunen" };
