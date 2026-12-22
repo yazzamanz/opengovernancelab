@@ -20,7 +20,6 @@ function kommuneSigns(h) {
   return [el("div", { class: "soft" }, el("strong", {}, "Kan angå kommuner"), " ", notReviewed(), " ",
     parts.length ? [parts.map((p, i) => [i ? "; " : "", p]), "."] : "teksten nevner en lov med mange mulige kommuneplikter."), list];
 }
-const outside = (href, text) => el("a", { href, rel: "noopener" }, text);
 function stortingItem(h, now) {
   const open = hearingOpen(h, now), first = h.cases[0];
   return el("li", {}, el("span", { class: "tag" + (open ? " strong" : "") }, h.cancelled ? "avlyst" : hearingEnd(h) ? (open ? "Frist " : "Fristen var ") + dayAndHour(hearingEnd(h)) : "ingen frist oppgitt"),
