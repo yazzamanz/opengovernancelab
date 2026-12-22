@@ -595,7 +595,10 @@ async function staticApi(path, params) {
     if (parts[2] === "service-areas") return envelope((await file("service_areas.json")).areas.filter(a => a.sections.some(s => s.section_id === section.id)), "service_area");
     if (parts[2] === "changes") {
       const kept = (doc.section_changes || {})[section.id] || { notes: [], rows: [] };  // each note is in the file once; put its words back on every row
-      return envelope(kept.rows.map(r => ({ ...r, note: kept.notes[r.note], ...(doc.origins ? { origin: doc.origins[r.act_id] || null } : {}) })), "section_changes");
+      // a row of an act that marks the section while the note leaves it out has no note (issue #206)
+      const build = await file("build.json");
+      return envelope(kept.rows.map(r => ({ ...r, note: r.note === null ? null : kept.notes[r.note], ...(doc.origins ? { origin: doc.origins[r.act_id] || null } : {}) })),
+                      "section_changes", build.has_markings ? { every_act_marked_from: build.every_act_marked_from } : undefined);
     }
     if (parts[2] === "comments") return envelope(commentsOf(doc)[section.id] || [], "section_comments");
     if (parts[2] === "eu-acts") return envelope(((doc.section_eu_acts || {})[section.id] || []).map(a => ({ act: a[0], mentions: a[1], carries_out: a[2], names: a[3] })), "eu_acts");
