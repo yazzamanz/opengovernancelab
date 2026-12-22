@@ -22,6 +22,7 @@ licence was found stated for the ordinary web pages, so none is marked as verifi
 from __future__ import annotations
 
 import re
+from html import unescape
 from typing import Any
 from urllib.parse import unquote, urljoin, urlsplit
 
@@ -29,6 +30,7 @@ from bs4 import BeautifulSoup, Tag
 
 SITE = "https://www.udir.no"
 LISTS = (f"{SITE}/regelverk-og-tilsyn/barnehage/rundskriv-og-veiledere/", f"{SITE}/regelverk-og-tilsyn/skole-og-opplaring/rundskriv-veiledere/")
+SITEMAP = f"{SITE}/sitemap.xml"
 LICENCE = "not stated by Udir for these web pages"
 ATTRIBUTION = "Kilde: Utdanningsdirektoratet"
 PAGE = re.compile(r"https://www\.udir\.no/(?:regelverk-og-tilsyn|regelverkstolkninger)/[^?#\s]+/")
@@ -47,9 +49,15 @@ class NotRead(ValueError):
 
 
 def allowed(address: str) -> str:
-    if not PAGE.fullmatch(address) or ".." in unquote(address):
+    if address != SITEMAP and (not PAGE.fullmatch(address) or ".." in unquote(address)):
         raise NotAllowed(f"{address} is not a page under /regelverk-og-tilsyn/ or /regelverkstolkninger/ on udir.no")
     return address
+
+
+def changes_in_sitemap(xml: str) -> dict[str, str]:
+    """Page -> when Udir says it was last changed, as written, for the pages this reader may ask for that have such a time."""
+    found = {unescape(address).strip(): changed.strip() for address, changed in re.findall(r"<loc>([^<]+)</loc>\s*<lastmod>([^<]+)</lastmod>", xml)}
+    return {address: changed for address, changed in found.items() if PAGE.fullmatch(address)}
 
 
 def _words(text: str) -> str:

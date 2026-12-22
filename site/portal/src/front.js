@@ -325,10 +325,14 @@ function citationBlock(cite) {
 
 async function search(where, q) {
   document.getElementById("q").value = q; document.getElementById("in").value = where;
-  // A citation is looked up beside the word search; an answer without one, or an error from it, leaves the word hits alone.
-  const citing = CITES.test(q) ? api("/cite", { q }).catch(() => null) : null;
+  // A citation is looked up beside the word search; an answer without one leaves the word hits alone. A lookup that did not
+  // get through says so in its own place, with a button that asks again (issue #449), and the word hits still stand.
+  const lookUp = () => api("/cite", { q }).catch(error => error && error.failed ? { failed: true } : null);
+  const block = answer => { if (!answer || !answer.failed) return citationBlock((answer || {}).data);
+    const node = notFetched("paragrafen du søkte etter", async () => { const now = block(await lookUp()); now ? node.replaceWith(now) : node.remove(); }); return node; };
+  const citing = CITES.test(q) ? lookUp() : null;
   const body = await api("/search", { q, in: where, limit: 50 });
-  const cited = citing ? citationBlock((await citing || {}).data) : null;
+  const cited = citing ? block(await citing) : null;
   const items = body.data.map(row => where === "section"
     ? el("li", {}, link("section/" + enc(row.id), sectionLabel(row.number, row.title)),
          row.status && row.status !== "in_force" ? el("span", { class: "tag" }, "opphevet paragraf") : null, inForceTag(row.document_in_force_state, null, kindOfId(row.document_id), row.document_in_force_decree),

@@ -1,7 +1,7 @@
 // ---- reporting forms (Brønnøysund's Oppgaveregisteret) ---------------------------------------------------------
 // A build may be without forms; then these give nothing and the views leave the forms out.
 const licenceNotConfirmed = () => el("span", { class: "tag warn" }, "Lisens ikke bekreftet");
-async function formsOn(path) { try { return await all(path); } catch (error) { return null; } }
+const formsOn = path => all(path).catch(notThere);
 const formNode = l => ({ label: l.form_number || short(l.form_title, 22), sub: short(l.form_title, 28), hash: "form/" + enc(l.form_id), link: l });
 const formsWords = links => { const forms = new Set(links.map(l => l.form_id)), bodies = new Set(links.map(l => l.owner_name));
   return number(forms.size) + (forms.size === 1 ? " skjema fra " : " skjemaer fra ") + number(bodies.size) + (bodies.size === 1 ? " etat" : " etater"); };
@@ -66,7 +66,7 @@ function formRows(forms, links) {
 // law's page counts), and any other text is put in the field.
 async function formsView(outside, narrowed) {
   const onDocument = /^(law|forskrift):/.test(narrowed || "") ? narrowed : null;
-  const [body, links, named] = await Promise.all([everyRow("/forms"), everyRow("/form-links"), onDocument ? api("/documents/" + enc(onDocument)).catch(() => null) : null]);
+  const [body, links, named] = await Promise.all([everyRow("/forms"), everyRow("/form-links"), onDocument ? api("/documents/" + enc(onDocument)).catch(notThere) : null]);
   const all = formRows(body.data, links.data), rows = onDocument ? all.filter(r => r.documents.has(onDocument)) : all;
   const documentName = named ? docName(named.data.title, named.data.short_title) : onDocument;
   const owners = [...new Set(rows.map(r => r.owner_name).filter(Boolean))].sort((a, b) => a.localeCompare(b, "nb"));
@@ -240,7 +240,7 @@ async function dutiesView(asked) {
     const next = more(body, load); if (next) wrap.append(next);
     return body;
   };
-  const body = await load(null, null), others = await api("/more-duties", { limit: 1, kind }).catch(() => null);   // null when the build has none
+  const body = await load(null, null), others = await api("/more-duties", { limit: 1, kind }).catch(notThere);   // null when the build has none
   visit(kind === "law" ? "Pliktkandidater (utkast)" : "Pliktkandidater i forskrift (utkast)");
   show(trailBar(), el("p", {}, el("span", { class: "tag draft merke-utkast" }, "Første utkast"), notReviewed()),
     el("p", { class: "overline" }, words.over), el("h1", { class: "small" }, words.title),
@@ -252,7 +252,7 @@ async function dutiesView(asked) {
   foot(body);
 }
 async function dutiesDocument(id) {
-  const [doc, body, others] = await Promise.all([api("/documents/" + enc(id)), all("/documents/" + enc(id) + "/duties"), all("/documents/" + enc(id) + "/more-duties").catch(() => null)]);
+  const [doc, body, others] = await Promise.all([api("/documents/" + enc(id)), all("/documents/" + enc(id) + "/duties"), all("/documents/" + enc(id) + "/more-duties").catch(notThere)]);
   const d = doc.data, further = others && others.data.length ? others : null;
   visit(short(docName(d.title, d.short_title), 24) + " · pliktkandidater");
   show(trailBar(), el("p", {}, el("span", { class: "tag draft merke-utkast" }, "Første utkast"), notReviewed(), " ", inForceTag(d.in_force_state, d.in_force_next, d.kind, d.in_force_decree || d.in_force_decrees)),
