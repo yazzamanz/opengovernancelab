@@ -33,3 +33,11 @@ Judge from the paragraph, the document's title and its date. The linked section'
 - `counts.json`: the figures, with checksums of the draw and the labels.
 
 Both readers are AI sessions. No lawyer has judged a citation. When the reader changes, raise `METHOD_VERSION` and follow the steps in `../duty_pattern_test/README.md`.
+
+## What version 1 gave, 22 December 2026
+
+Links from running text: both readers found 138 of 140 right, and the same two wrong. In one, a bare "§ 5" was given to the act named last, and belonged to the one named first. In the other, the act (barnehageloven) has been renumbered since the document was written, so § 22 is about something else now. The reader cannot see that: it knows the numbers of today's act only.
+
+Citations not linked: the builder found 16 of 60 that could have been linked, the second reader 21. Most have the act's name after the §, in the document's title, or earlier with a bracket between. So the list of documents under a section is not complete.
+
+**Not fully blind.** The id of a citation that was not linked ends in the program's reason, and `linked_to` shows whether a link was made, so both readers knew the program's answer while judging. The builder's labels were committed before the second reader's were seen.
