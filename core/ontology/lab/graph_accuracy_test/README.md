@@ -17,9 +17,13 @@ The reader is not given the graph's answer. `draw` and `sheet` do not open the g
 
 ### The order of work
 
-That the rules came first, then the draw, then the answers, and then the graph, is the counting session's own account. The commits were made in that order as the work went, within a quarter of an hour. They cannot show what the session had seen when it wrote an answer.
+**This is the counting session's own account, and the history of this repository cannot prove it.** The session says that it wrote the rules first, then drew the sample, then wrote down the answers, and only then looked up the graph's answer for the sample. The commits were made in that order as the work went, within a quarter of an hour. They show the order of the commits. They do not show that no answer was made before the draw was committed, or what the session had seen when it wrote an answer.
 
-By the same account, the session had built the graph before the rules were written, and had looked at its number of nodes and edges by type and at a few example edges, none of them to a section in the sample. It had also fetched the portal's file of form links, which holds where each link lands, and had not looked at that field.
+What the session had seen before it wrote the rules, by the same account:
+
+- **The graph:** it had built it, and had looked at the number of nodes and edges by type and at a few example edges, none of them to a section in the sample.
+- **The form links:** it had fetched the portal's file, which holds where each link lands. It had seen totals from it: how many of the 2,202 links have a section read, how many land on a document in the packs, and how many may be a span. It had seen one row without the field for where it lands. That row is not in the sample, but it has the same reference as one that is, "§ 7-5-10 til § 7-5-12", and showed that the link had been read as § 7-5-12.
+- **The word search:** in the same step as the rules were written, and before they were committed, it was tried on two sections of helse- og omsorgstjenesteloven, § 3-3 a and § 8-1. Neither is in the sample.
 
 An independent second reading by another AI session (QA, 21 December 2026) came to the same answer for all 250 places. By its own account it had seen a few of the answers first.
 
