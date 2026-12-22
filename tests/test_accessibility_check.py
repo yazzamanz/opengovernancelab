@@ -44,9 +44,12 @@ def test_the_battery_opens_every_address_the_page_knows():
 
 
 def test_the_statement_gives_the_size_of_the_battery_it_reports():
-    run = re.search(r"const ACCESSIBILITY_RUN = \{(.*?)\};", STATEMENT).group(1)
+    run = re.search(r"const ACCESSIBILITY_RUN = \{(.*?)\};", STATEMENT, re.S).group(1)
     assert int(re.search(r"routes: (\d+)", run).group(1)) == len(ROUTES) == len(set(ROUTES))
     assert re.search(r"widths: \[([\d, ]+)\]", run).group(1) == re.search(r"MODES = \[([\d, ]+)\]", CODE).group(1)
+    of = {k: int(v) for k, v in re.findall(r"(\w+): (\d+)[,\s]", run + ",")}
+    assert of["openLeft"] + of["openLow"] <= of["openInUtforsk"] <= of["open"]
+    assert "Ingen person har gått gjennom stedene" in STATEMENT
     assert re.search(r'day: "\d{4}-\d{2}-\d{2}"', run) and re.search(r'axe: "\d+\.\d+\.\d+"', run)
 
 
@@ -108,7 +111,7 @@ def test_a_page_with_nothing_wrong_passes_in_both_widths_and_both_themes(tmp_pat
     assert [(r["width"], r["theme"], r["stops"], r["faults"]) for r in out["results"]] == [(w, t, 5, []) for w in (1920, 2560, 375) for t in ("light", "dark")]
     assert "axe not run" in done.stdout and "axe was not run" in done.stdout   # never silent about what was left out
     counts = json.loads((tmp_path / "clean" / "log.jsonl").read_text("utf-8"))["counts"]
-    assert counts["front/375/light"] == {"own": 0, "axe": None, "to_look_at": None}
+    assert counts["front/375/light"] == {"own": 0, "axe": None, "left_open_by_axe": None, "to_look_at": None}
 
 
 @needs_browser
@@ -183,3 +186,78 @@ def test_the_faults_the_first_run_found_stay_away():
     assert explore.count('role: "separator"') == explore.count('"aria-valuemin"') == 3 and '"aria-valuenow"' in explore
     assert '<a class="brand" href="#">' in (SRC / "page.html").read_text("utf-8")
     assert '.tick").addEventListener("focusin", e => e.target.scrollIntoView(' in explore   # a change with focus is not left behind the buttons
+
+
+# What the texts axe leaves open stand on is read from the picture (issue #390). Each planted text has a contrast that can be worked out by hand.
+PICTURE = """<!doctype html><html><body style="margin:0;background:#fff;font:20px sans-serif"><style>#g{background:linear-gradient(#000,#111)}</style>
+<svg width="600" height="200"><rect width="600" height="100" fill="#000"/><text id="good" x="10" y="50" fill="#fff">Hvitt på svart</text>
+<g opacity=".5"><text id="faded" x="10" y="150" fill="#000">Halvt borte</text></g><text id="outlined" x="300" y="50" fill="#000" stroke="#fff" stroke-width="8" style="paint-order:stroke">Kantet</text></svg>
+<p id="g" style="color:#000">Svart på nesten svart <b id="inner" style="color:#fff">men dette er hvitt</b></p>
+<div style="height:60px;overflow:auto"><div style="height:900px"></div><p id="below" style="color:#767676">Må rulles fram</p></div>
+<p id="pale" style="background:linear-gradient(90deg,#000,#000 50%,#fff 50%);width:200px;color:#f4f4f4;margin:0">Lys tekst over svart og hvitt</p>
+<div style="position:relative"><p id="hidden">Dekket</p><div style="position:absolute;inset:0;background:#fff"></div></div></body></html>"""
+
+
+@needs_browser
+def test_the_contrast_is_read_from_the_picture_where_axe_cannot_say(tmp_path: Path):
+    (tmp_path / "p.html").write_text(PICTURE, "utf-8")
+    names = ["good", "faded", "outlined", "g", "inner", "below", "pale", "hidden"]
+    (tmp_path / "run.mjs").write_text(f"""import {{ createRequire }} from "node:module"; import {{ contrast }} from {json.dumps(SCRIPT.as_uri())};
+const {{ chromium }} = createRequire({json.dumps(str(SCRIPT))})("playwright"), browser = await chromium.launch(), page = await (await browser.newContext()).newPage();
+await page.goto({json.dumps((tmp_path / "p.html").as_uri())}); const before = await page.content();
+const answers = await contrast(page, {json.dumps(["#" + n for n in names])});
+console.log(JSON.stringify({{ answers, before, after: await page.content() }})); await browser.close();""", "utf-8")
+    done = subprocess.run([NODE, str(tmp_path / "run.mjs")], capture_output=True, text=True, timeout=60)
+    assert done.returncode == 0, done.stderr
+    out = json.loads(done.stdout)
+    of = {n: a["ratio"] for n, a in zip(names, out["answers"], strict=True)}
+    assert of["good"] > 20 and of["outlined"] > 20 and of["inner"] > 17   # an outline is what the letters stand on; an inner element keeps its own colour
+    assert 3.8 < of["faded"] < 4.1 and of["g"] < 1.2 and 4.4 < of["below"] < 4.6   # half black on white is 3.95 to 1, #767676 is 4.54 to 1
+    assert 1 < of["pale"] < 1.2   # half of it cannot be read, and the half that can does not hide that
+    assert of["hidden"] is None   # what cannot be seen is left for a person, not passed
+    assert out["before"] == out["after"]   # the page is put back as it was
+
+
+# Utforsk itself, drawn from a small answer: a law four links away in a chain, so that every distance from the chosen node is there.
+EXPLORE = """
+<!doctype html><meta charset="utf-8"><pre id="out"></pre><script>
+const frame = document.createElement("iframe"); frame.style.cssText = "width:1600px;height:900px"; frame.src = "index.html#utforsk"; document.body.append(frame);
+frame.addEventListener("load", () => setTimeout(() => {
+  const d = frame.contentDocument, w = frame.contentWindow, out = {};
+  const c = d.createElement("canvas").getContext("2d", { willReadFrequently: true });
+  const rgb = colour => { c.clearRect(0, 0, 1, 1); c.fillStyle = colour; c.fillRect(0, 0, 1, 1); return [...c.getImageData(0, 0, 1, 1).data].slice(0, 3); };
+  const light = v => v.map(x => (x /= 255) <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4).reduce((s, x, i) => s + x * [.2126, .7152, .0722][i], 0);
+  for (const theme of ["light", "dark"]) {
+    d.documentElement.dataset.theme = theme;
+    out[theme] = [...d.querySelectorAll("#xp-graph .nd text")].map(t => {
+      let seen = 1; for (let e = t; e.id !== "xp"; e = e.parentElement) seen *= w.getComputedStyle(e).opacity;
+      const under = rgb(w.getComputedStyle(t).stroke), ink = rgb(w.getComputedStyle(t).fill).map((x, i) => x * seen + under[i] * (1 - seen));
+      const [a, b] = [light(ink), light(under)];
+      return [t.parentElement.getAttribute("class").split(" ")[1], (Math.max(a, b) + .05) / (Math.min(a, b) + .05)];
+    });
+  }
+  const save = d.getElementById("xp-save"), panel = d.getElementById("xp-left").getBoundingClientRect(), box = save.getBoundingClientRect();
+  out.save = { fits: save.scrollWidth <= save.clientWidth, inside: box.right <= panel.right, name: d.getElementById("xp-vname").getBoundingClientRect().width };
+  document.getElementById("out").textContent = JSON.stringify(out);
+}, 1500));
+</script>
+"""
+
+
+@pytest.mark.skipif(CHROME is None and not os.environ.get("CI"), reason="Chrome or Chromium is needed to open the page")
+def test_the_names_in_utforsk_do_not_fade_with_the_distance_and_the_save_button_stays_in_its_panel(tmp_path: Path):
+    laws = [{"id": f"law:{n}", "t": "law", "name": f"Prøvelov {n}"} for n in range(12)]
+    edges = [{"k": "HENVISER_TIL", "s": "law:0", "o": "law:1"}, {"k": "HENVISER_TIL", "s": "law:1", "o": "law:2"}] + [{"k": "HENVISER_TIL", "s": "law:2", "o": f"law:{n}"} for n in range(3, 12)]
+    answer = json.dumps({"build": {"id": "x", "law_data_as_of": {}}, "data": {"nodes": laws, "edges": edges, "news": []}})
+    stub = f"<script>const api = async () => ({answer});</script>"   # reader.js answers from the data files; here is no build
+    (tmp_path / "index.html").write_text(join(SRC).replace('<script src="reader.js"></script>', stub), "utf-8")
+    (tmp_path / "run.html").write_text(EXPLORE, "utf-8")
+    done = subprocess.run([CHROME, "--headless", "--no-sandbox", "--disable-gpu", "--no-proxy-server", "--allow-file-access-from-files", f"--user-data-dir={tmp_path / 'profile'}",
+                           "--virtual-time-budget=20000", "--dump-dom", (tmp_path / "run.html").as_uri()], capture_output=True, text=True, timeout=120)
+    found = re.search(r'<pre id="out">(.+?)</pre>', done.stdout, re.S)
+    assert found, done.stderr[-2000:]
+    out = json.loads(found.group(1).replace("&quot;", '"').replace("&amp;", "&"))
+    for theme in ("light", "dark"):
+        assert {far for far, _ in out[theme]} >= {"d0", "d1", "d2"}, out   # the chosen one, its neighbour and one farther away have names
+        assert [x for x in out[theme] if x[1] < 4.5] == [], theme
+    assert out["save"]["fits"] and out["save"]["inside"] and out["save"]["name"] > 100, out["save"]

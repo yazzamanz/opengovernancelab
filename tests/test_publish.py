@@ -13,7 +13,7 @@ import pytest
 from ogl_publish.api import FORMS_LICENCE, ROUTES, Api, openapi
 from ogl_publish.build import Build, BuildFailed, Input, publish
 from ogl_publish.portal import page as portal_page
-from ogl_publish.steps import changedsections, changes, duties, euacts, forms, lawcases, lawgraph, origin, reporting, rundskrivcomments, screening, servicecosts, services, supervision
+from ogl_publish.steps import changedsections, changes, duties, euacts, forms, kor, lawcases, lawgraph, origin, reporting, rundskrivcomments, screening, servicecosts, services, supervision
 from ogl_publish.store import load, open_readonly
 from ogl_publish.tables import Column, Table, TableError, write_table
 
@@ -116,6 +116,15 @@ FORM_LINKS = [
 ]
 
 
+kor.FEWEST_DUTIES = 2   # the bound is for the register whole
+KOR_DUTIES = [{
+    "type": "kor_duty", "id": f"kor:{n}", "name": name, "number": None, "owner": {"id": "999999999", "id_scheme": "no-orgnr", "name": "EKSEMPELTILSYNET"}, "purpose": "Statistikk om prøving.",
+    "areas": ["Vann og avløp"], "how_it_comes": ["periodic"], "times_per_year": 1.0, "organisation_forms": {"KOMM": 357}, "minutes_electronic": 10, "minutes_paper": 0,
+    "submissions_per_year": 357, "other_basis": [], "web_addresses": [], "approved_on": "2026-01-07", "uri": f"https://data.brreg.no/kommunalt-rapporteringsregister/api/rapporteringsplikter/{n}",
+    "provenance": {"licence": "NLOD-2.0", "licence_verified": True, "retrieved_at": "2026-12-22T04:45:18Z"}} for n, name in ((1, "Oppgave over prøving"), (2, "Årlig melding"))]
+KOR_LINKS = [{"id": f"link:kor-{n}", "from": "kor:1", "to": to, "to_document": document, "target_status": status, "section_number": number, "reference_as_written": number and f"§ {number}",
+              "title_as_written": "Lov om prøving", "title_as_written_names_another_document": None, "target_url": None}
+             for n, to, document, status, number in ((1, S2, LAW, "current", "2"), (2, LAW, LAW, "current", None), (3, "law:1992-12-04-126", "law:1992-12-04-126", "not_in_current_pack", "8"))]
 supervision.FEWEST_OVER_A_KOMMUNE = 0   # likewise; tests/test_supervision.py has a law with such sections
 reporting.FEWEST_ROWS = 0   # likewise; tests/test_reporting.py has sections that ask for a report
 duties.FEWEST_CANDIDATES = 1   # the bound is for the laws whole; the tests' law has two sections
@@ -301,12 +310,16 @@ def make_build(tmp_path: Path, graph: dict | None = None, **stated) -> Build:
     (tmp_path / "service_types.jsonl").write_text("".join(json.dumps(c) + "\n" for c in SERVICE_TYPES), "utf-8")
     (tmp_path / "comments.jsonl").write_text("".join(json.dumps(c) + "\n" for c in COMMENTS), "utf-8")
     (tmp_path / "catalogue.jsonl").write_text("".join(json.dumps(c) + "\n" for c in CATALOGUE), "utf-8")
+    for name, rows in (("kor_duties", KOR_DUTIES), ("kor_links", KOR_LINKS)):
+        (tmp_path / f"{name}.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows), "utf-8")
     brreg = dict(source="brreg-oppgaveregisteret", licence="NLOD-2.0 (not confirmed by the publisher)", licence_verified=False, attribution="Brønnøysundregistrene")
     build = Build([Input(name="law_graph", path=str(path), **lovdata),
                    Input(name="laws_pack", path=str(pack(tmp_path / "laws.tar.bz2", {"nl/nl-20010101-001.xml": LAW_FILE})), **lovdata),
                    Input(name="regulations_pack", path=str(pack(tmp_path / "regs.tar.bz2", {"sf/sf-20020202-0002.xml": REG_FILE})), **lovdata),
                    Input(name="forms", path=str(tmp_path / "forms.jsonl"), **brreg), Input(name="form_links", path=str(tmp_path / "form_links.jsonl"), **brreg),
                    Input(name="kommune_duties", path=str(tmp_path / "duties.jsonl"), **lovdata),
+                   *(Input(name=name, path=str(tmp_path / f"{name}.jsonl"), source="brreg-kor", licence="NLOD-2.0", licence_verified=True, attribution="Brønnøysundregistrene",
+                           content_sha256=kor.records_sha256(tmp_path / f"{name}.jsonl"), sha256_covers=kor.COVERS) for name in kor.INPUTS),
                    Input(name="law_origin", path=str(tmp_path / "law_origin.jsonl"), **LOVTIDEND, content_sha256=origin.records_sha256(tmp_path / "law_origin.jsonl"),
                          sha256_covers=origin.COVERS),
                    Input(name="storting_law_cases", path=str(tmp_path / "law_cases.jsonl"), **STORTINGET, content_sha256=lawcases.records_sha256(tmp_path / "law_cases.jsonl"),
@@ -330,6 +343,7 @@ def make_build(tmp_path: Path, graph: dict | None = None, **stated) -> Build:
     duties.run(build, {})
     reporting.run(build, {})
     supervision.run(build, {})
+    kor.run(build, {})
     rundskrivcomments.run(build, {"fewest_rundskriv_comments": 1})
     changedsections.run(build, {})
     screening.run(build, {})
@@ -438,6 +452,8 @@ def test_every_route_answers_with_the_envelope(api: Api):
             for entry in body["provenance"]:
                 if entry["input"] in ("forms", "form_links"):   # the register: its licence is not confirmed, and every answer says so
                     assert entry["source"] == "brreg-oppgaveregisteret" and entry["licence_verified"] is False and "not confirmed" in entry["licence"]
+                elif entry["input"] in ("kor_duties", "kor_links"):   # the publisher states NLOD 2.0 in its own catalogue entry; tests/test_kor.py
+                    assert entry["source"] == "brreg-kor" and entry["licence"] == "NLOD-2.0" and entry["licence_verified"] is True
                 elif entry["input"] == "catalogue_services":   # Felles datakatalog: the contract does not mark its licence as verified
                     assert entry["source"] == "fdk" and entry["licence_verified"] is False and "CC0" in entry["licence"]
                 elif entry["input"] == "kommune_service_costs":   # SSB: the contract does not mark its licence as verified, and every answer built on it says so
@@ -593,7 +609,7 @@ def test_the_build_id_covers_what_the_build_says_about_its_inputs(tmp_path: Path
     not_verified = make_build(tmp_path / "b", licence_verified=False).write(root)
     other_date = make_build(tmp_path / "c", retrieved_at="2026-12-19").write(root)
     assert len({verified, not_verified, other_date}) == 3
-    assert all(i["licence_verified"] is False for i in json.loads((not_verified / "build.json").read_text())["inputs"] if i["source"] not in ("stortinget", "ssb-kostra", "fdk"))   # the tests state Stortinget's licence apart
+    assert all(i["licence_verified"] is False for i in json.loads((not_verified / "build.json").read_text())["inputs"] if i["source"] not in ("stortinget", "ssb-kostra", "fdk", "brreg-kor"))   # the tests state Stortinget's and KOR's licences apart
     assert json.loads((other_date / "build.json").read_text())["inputs"][0]["retrieved_at"] == "2026-12-19"
 
 
