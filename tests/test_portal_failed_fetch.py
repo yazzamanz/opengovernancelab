@@ -92,6 +92,13 @@ def test_a_page_that_could_not_be_fetched_says_so_and_a_new_try_shows_it(used, p
 
 
 @needs_chrome
+def test_a_citation_that_could_not_be_looked_up_says_so_beside_the_word_hits_and_a_new_try_finds_it(used):
+    assert "Vi fikk ikke hentet paragrafen du søkte etter akkurat nå." in used["cite"]["view"] and used["cite"]["heading"].endswith("«prøveloven § 1»")
+    assert "ikke i datagrunnlaget" not in used["cite"]["view"]
+    assert used["citeAgain"].startswith("Gå til Prøveloven § 1")
+
+
+@needs_chrome
 def test_what_is_truly_not_there_is_still_said_plainly_and_without_a_new_try(used):
     assert used["gone"].startswith("Det gikk ikke") and "Prøv igjen" not in used["gone"] and "fikk ikke hentet" not in used["gone"]
 
@@ -99,7 +106,7 @@ def test_what_is_truly_not_there_is_still_said_plainly_and_without_a_new_try(use
 def test_no_view_turns_a_failed_request_into_nothing_there():
     """Only pages that say nothing about the data, or a block that is then left out, may let a failure pass in silence."""
     silent = {(p.name, line.strip()[:60]) for p in SRC.glob("*.js") for line in p.read_text("utf-8").splitlines() if re.search(r"catch\(\(\) => (null|\[\]|\{\}|\(\{)", line)}
-    assert {name for name, _ in silent} == {"share.js", "accessibility.js", "front.js", "explorer.js"}, silent
+    assert {name for name, _ in silent} == {"share.js", "accessibility.js", "explorer.js"}, silent
 
 
 def test_a_regulations_legal_basis_is_told_in_everyday_words():

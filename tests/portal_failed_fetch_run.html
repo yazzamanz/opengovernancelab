@@ -15,6 +15,9 @@ async function run() {
   await failing("none"); again().click(); await wait(() => at("#impact-title"), "the section after a new try"); out.sectionAgain = words(at("h1"));
   await failing("build.json"); await open(section); await wait(() => again(), "the build's failure"); out.build = words(at("#view"));
   await failing("none"); again().click(); await wait(() => at("#impact-title"), "the section after the build"); out.buildAgain = words(at("h1"));
+  await failing("/doc/"); await open("search/section/" + encodeURIComponent("prøveloven § 1")); await wait(() => again(), "the citation's failure");
+  out.cite = { heading: words(at("#view h1")), view: words(at("#view")) };
+  await failing("none"); again().click(); await wait(() => at(".cite"), "the citation after a new try"); out.citeAgain = words(at(".cite"));
   await open("section/section:finnes-ikke:p1"); await wait(() => at("#view [role=alert]"), "no such section"); out.gone = words(at("#view"));
 }
 run().catch(e => { out.error = String(e) + " " + words(at("#view")); }).finally(() => { document.getElementById("out").textContent = JSON.stringify(out); });
