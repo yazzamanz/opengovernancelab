@@ -526,7 +526,8 @@ def too_few_answers(records: list[Mapping[str, Any]]) -> str | None:
 
 
 def write(records: list[Mapping[str, Any]], out: Path, today: str) -> dict[str, Any]:
-    body = "".join(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n" for r in records).encode("utf-8")
+    # Only ASCII: a few letters outside it would end a line for a program that reads the file line by line.
+    body = "".join(json.dumps(r, sort_keys=True) + "\n" for r in records).encode("utf-8")
     summary = {"checked_on": today, "checker": USER_AGENT, "addresses": len(records), "asked_today": sum(1 for r in records if r["checked_on"] == today), "bytes": len(body), "sha256": hashlib.sha256(body).hexdigest(),
                "verdicts": {v: sum(1 for r in records if r["verdict"] == v) for v in VERDICTS}}
     out.mkdir(parents=True, exist_ok=True)
