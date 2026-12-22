@@ -64,7 +64,7 @@ def _build(args: argparse.Namespace) -> int:
     if args.law_cases:
         # Stortinget's data service: the law cases of the sessions that were read, with their events and vote counts.
         inputs.append(Input(name=lawcases.INPUT, path=str(args.law_cases), source="stortinget", licence="NLOD", licence_verified=True,
-                            attribution=STORTINGET, content_sha256=lawcases.records_sha256(args.law_cases), sha256_covers=lawcases.COVERS))
+                            attribution=STORTINGET, retrieved_at=lawcases.read_on(args.law_cases), content_sha256=lawcases.records_sha256(args.law_cases), sha256_covers=lawcases.COVERS))
         steps.append(lawcases.run)  # after origin: it sets each case next to the act Lovtidend names for its law decision
     if args.service_area_links or args.kommune_costs:
         if not (args.service_area_links and args.kommune_costs):
