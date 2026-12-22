@@ -110,15 +110,21 @@ const DUTY_KIND = {
     under: "Dette utkastet, uten kommuneloven" },
   forskrift: { address: "duties/forskrift", over: "Mulige kommuneplikter i forskrift", title: "Paragrafer i sentrale forskrifter som kan legge en plikt på kommunen", plural: "sentrale forskrifter",
     total: "regulations", back: "Tilbake til alle forskrifter", under: "Dette utkastet, uten forskrifter etter kommuneloven",
-    misses: " I en test fant det omtrent halvparten av paragrafene som legger en plikt på en kommune, så mange mangler her." },
+    misses: " I en test fant det under halvparten av paragrafene som legger en plikt på en kommune (44 til 47 prosent), så mange mangler her." },
 };
+// A document where the same words mean something else every time. The rows stay in the list; the reader is told what they are.
+const DUTY_NOTE = {
+  "forskrift:2020-12-11-2714": "Merk: Alle setningene her sier hvilken jordskifterett kommunene hører til («Følgjande kommunar skal sokne til …»). De ser ikke ut til å legge en plikt på kommunene, og er trolig feiltreff.",
+};
+const dutyNote = id => DUTY_NOTE[id] ? el("p", { class: "soft" }, DUTY_NOTE[id]) : null;
 function dutyRow(r) {
   return el("li", {}, link("duties-doc/" + enc(r.document_id), docName(r.title, r.short_title)), " ", inForceTag(r.in_force_state, r.in_force_next, kindOfId(r.document_id)),
-    el("div", { class: "soft" }, number(r.candidates) + (r.candidates === 1 ? " kandidat" : " kandidater") + " blant " + number(r.sections) + " paragrafer · " + number(r.naming_a_kommune) + " gjelder kommunen, " + number(r.naming_a_fylkeskommune) + " fylkeskommunen"));
+    el("div", { class: "soft" }, number(r.candidates) + (r.candidates === 1 ? " kandidat" : " kandidater") + " blant " + number(r.sections) + " paragrafer · " + number(r.naming_a_kommune) + " gjelder kommunen, " + number(r.naming_a_fylkeskommune) + " fylkeskommunen"), dutyNote(r.document_id));
 }
 // The draft beside the counts others have made. The unit stands in every row: they count tasks, the draft counts sections.
 function dutyCounts(kind, page) {
   const row = (name, count, unit) => el("tr", {}, el("th", { scope: "row" }, name), el("td", {}, count), el("td", {}, unit));
+  if (!page.outside_counts.length) return el("p", { class: "soft" }, "Tellingene andre har gjort, er ikke med i dette bygget.");
   return el("section", { class: "group" }, el("h2", { class: "small" }, "Ved siden av andres tellinger"),
     el("div", { class: "figures-wrap" }, el("table", { class: "figures" },
       el("thead", {}, el("tr", {}, el("th", { scope: "col" }, "Hvem har talt"), el("th", { scope: "col" }, "Antall"), el("th", { scope: "col" }, "Enhet"))),
@@ -154,6 +160,7 @@ async function dutiesDocument(id) {
     el("p", { class: "overline" }, "Paragrafer som kan legge en plikt på kommunen"), el("h1", { class: "small" }, docName(d.title, d.short_title)),
     el("p", { class: "lead" }, number(body.data.length) + " av " + number(d.sections) + " paragrafer er kandidater. Setningen programmet reagerte på, står under hver. Ingen er validert av en person."),
     el("p", {}, link("document/" + enc(id), d.kind === "law" ? "Åpne loven" : "Åpne forskriften"), " · ", link(DUTY_KIND[kindOfId(id)].address, DUTY_KIND[kindOfId(id)].back)),
+    dutyNote(id),
     caveats(body),
     [...groups].map(([chapter, rows]) => el("section", { class: "group" }, el("h3", {}, chapter), el("ul", { class: "list" }, rows.map(dutyItem)))));
   foot(body);
