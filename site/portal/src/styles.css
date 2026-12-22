@@ -123,7 +123,11 @@
     .top.open #meny { flex-direction: column; gap: 0; } .top.open #meny a { display: block; padding: 12px 2px; }
     nav li.tool.first { border-left: 0; padding-left: 0; margin-left: 0; border-top: 1px solid var(--line); }
     /* The field, the choice and the button show their words whole: nothing is cut to make them fit. */
-    #search { gap: 4px; flex: 1 1 100%; } #search input[type=search] { min-width: 0; padding-left: 8px; padding-right: 6px; } #search select { padding-left: 6px; padding-right: 0; } #search button { padding-left: 10px; padding-right: 10px; }
+    #search { gap: 4px; flex: 1 1 100%; } #search input[type=search] { min-width: 0; padding-left: 8px; padding-right: 6px; }
+    #search select { padding-left: 6px; padding-right: 0; font-size: 1rem; } #search button { padding-left: 10px; padding-right: 10px; font-size: 1rem; }
+    /* The field's own words are set a little smaller, so they show whole beside the choice also with a wider font than Inter.
+       What the reader types keeps the full size. */
+    #search input[type=search]::placeholder { font-size: .88rem; }
     .tools { display: flex; flex-wrap: wrap; flex-basis: 100%; gap: 6px 16px; align-items: center; }
     .tools .lens, .tools #tema, .about-row nav { display: none; } .top.open .tools .lens, .top.open .tools #tema, .top.open .about-row nav { display: revert; }
     .top.open .tools .lens { display: inline-flex; } .top.open .tools #tema { display: inline-flex; }

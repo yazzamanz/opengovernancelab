@@ -51,10 +51,10 @@ async function at(width, steps) {
   }
   // Words of the search controls that do not fit in them: the field's own words, and the longest choice.
   function cut() {
-    const wide = (words, like) => { const c = d.createElement("canvas").getContext("2d"), s = w.getComputedStyle(like); c.font = s.fontWeight + " " + s.fontSize + " " + s.fontFamily; return c.measureText(words).width; };
+    const wide = (words, like, part) => { const c = d.createElement("canvas").getContext("2d"), s = w.getComputedStyle(like), size = part ? w.getComputedStyle(like, part).fontSize : s.fontSize; c.font = s.fontWeight + " " + size + " " + s.fontFamily; return c.measureText(words).width; };
     const room = (node, extra) => { const s = w.getComputedStyle(node); return node.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight) - extra; };
     const q = d.getElementById("q"), pick = d.getElementById("in"), longest = [...pick.options].map(o => o.textContent).sort((a, b) => b.length - a.length)[0];
-    return [wide(q.placeholder, q) > room(q, 0) ? "field" : null, wide(longest, pick) > room(pick, 16) ? "choice" : null].filter(Boolean);
+    return [wide(q.placeholder, q, "::placeholder") > room(q, 0) ? "field" : null, wide(longest, pick) > room(pick, 16) ? "choice" : null].filter(Boolean);
   }
   const out = { start: read() };
   if (steps) {
