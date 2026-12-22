@@ -65,6 +65,7 @@ _PROJECT = "the project itself, as the feed's author"
 NAMED: dict[tuple[str, str], str] = {
     ("table catalogue_service", "authority_name"): _BODY,
     ("data/catalogue_services.json", "authority_name"): _BODY,
+    ("data/service_types.json", "authority_name"): _BODY,
     ("table form", "owner_name"): _BODY,
     ("data/forms.json", "owner_name"): _BODY,
     ("data/form_links.json", "owner_name"): _BODY,
@@ -96,6 +97,8 @@ ADDRESSES: dict[str, str] = {
     "data/explore.json": _LAW,
     "table duty_candidate": _LAW,
     "data/duties.json": _LAW,
+    "table reporting_duty": _LAW,
+    "data/reporting_duties.json": _LAW,
     "table supervision_power": _LAW,
     "data/supervision_powers.json": _LAW,
     "table rundskriv_comment": "a directorate's published comments to a law",
