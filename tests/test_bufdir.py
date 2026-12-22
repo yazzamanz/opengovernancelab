@@ -66,6 +66,11 @@ def test_a_guide_gives_its_own_title_kind_date_and_notice():
                               "Innholdet er ikke oppdatert i henhold til ny barnevernslov som trådte i kraft 1. januar 2023.")
 
 
+def test_a_box_about_something_else_is_no_notice():
+    box = '<p>Er du på rett sted?</p><p>Under revisjon</p><p>Det er utarbeidet nye maler.</p>'
+    assert documents.read_page(guide("CRPD", "2021-06-23T00:00:00Z", box, ""), GUIDE)["notice"] == "Under revisjon"
+
+
 def test_the_paragraphs_with_a_section_sign_are_kept_once_under_their_heading():
     page = documents.read_page(GUIDE_PAGE, GUIDE)
     assert [(p["heading"], p["anchor"], p["text"], p["in_heading"]) for p in page["passages"]] == [

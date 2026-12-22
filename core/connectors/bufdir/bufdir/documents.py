@@ -44,6 +44,7 @@ KINDS = (("rundskriv", r"\w*rundskriv\w*"), ("retningslinje", r"retningslinje\w*
 MONTHS = {m: n for n, m in enumerate(("januar", "februar", "mars", "april", "mai", "juni", "juli", "august", "september",
                                       "oktober", "november", "desember"), start=1)}
 _LAST_CHANGED = re.compile(r"Sist faglig oppdatert\s*:?\s*(.*)$", re.IGNORECASE)
+_ABOUT_ITS_OWN_STATE = re.compile(r"utdatert|oppdater|revider|revisjon", re.IGNORECASE)
 _HEADINGS = ("h1", "h2", "h3", "h4", "h5", "h6")
 _SHORT_NAME = re.compile(r"[\w-]+(?:loven|lova|forskriften|forskrifta)", re.IGNORECASE)
 _IN_BRACKETS = re.compile(r"\(\s*(?:heretter\s+(?:kalt\s+)?)?(?P<name>[\w-]+(?:forskriften|forskrifta))\s*\)", re.IGNORECASE)
@@ -125,7 +126,8 @@ def _letter_date(main: Tag, crumb: str) -> tuple[str | None, str | None]:
 def _notice(main: Tag) -> tuple[str | None, str | None]:
     """The box Bufdir has set between the title and the text of some documents: its words, and "Sist faglig oppdatert" as a date.
 
-    The words are Bufdir's own, whole paragraphs. A paragraph that is only a link ("Les mer om …") is left out.
+    The words are Bufdir's own, whole paragraphs. Only a paragraph that speaks of the document being updated or revised is kept:
+    the box is also used for other messages, and one that is only a link ("Les mer om …") says nothing.
     """
     holder = main.find(attrs={"data-epi-edit": "OnConsultation"})
     lines, changed, waits = [], None, False
@@ -137,7 +139,8 @@ def _notice(main: Tag) -> tuple[str | None, str | None]:
         elif waits and _date(text):
             changed, waits = _date(text), False
         elif text and not (p.find("a") and text == _spaces("".join(a.get_text() for a in p.find_all("a")))):
-            lines.append(text)
+            if _ABOUT_ITS_OWN_STATE.search(text):
+                lines.append(text)
     return "\n".join(lines) or None, changed
 
 
