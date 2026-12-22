@@ -180,7 +180,7 @@ async function kommuneView(asked) {
   const cells = (heads, values) => values.map((v, i) => i ? el("td", { class: heads[i][1] ? "num" : null, "data-head": heads[i][0] }, v) : el("th", { scope: "row" }, v));
   const heads = chosen ? [["Tjenesteområde"], ["Netto", true], ["Andel av kommunens netto driftsutgifter", true], ["Brukere", true], ["Av brutto driftsutgifter"], ["Se mer"]] : [["Tjenesteområde"], ["Netto", true], ["Brukere", true], ["Se mer"]];
   const accounts = !withFigures.length ? null : el("section", { class: "group", id: "k-regnskap", tabindex: "-1" }, el("h2", { class: "small" }, chosen ? "Hva " + chosen.name + " brukte" : "Hva kommunene brukte"),
-    el("div", { class: "datatable" }, el("table", { class: "rows" },
+    el("div", { class: "datatable" }, el("table", { class: "rows plain" },
       el("caption", {}, "Netto driftsutgifter i områdene med regnskap" + (accountYears ? ", regnskap " + accountYears : "") + " (SSB KOSTRA)" + (chosen ? "." : ", alle kommuner med tall lagt sammen.")),
       el("thead", {}, el("tr", {}, heads.map(h => el("th", { scope: "col", class: h[1] ? "num" : null }, h[0])))),
       el("tbody", {}, accountRows.map(({ a, l }) => { const more = chosen ? link("service-area-kommune/" + enc(a.id) + "/" + enc(chosen.code), "Kostnad og framskriving") : link("service-area/" + enc(a.id), "Kommune for kommune");
