@@ -19,8 +19,9 @@ of a law (``LOV-…``) or, where the kommune's task stands there, of a central r
 datakatalog: the service types it belongs to, or the reason it has none. It is a draft in the same way.
 
 ``data/service_type_descriptions.json`` (issue #450) says what each service type is: sentences quoted from the law or a central
-regulation, or, only where the law no more than names the service, a text a language model wrote. The build looks every quote
-and citation up in its own law text (``ogl_publish.steps.services``); here only the file's own rules are held.
+regulation, or, only where the law no more than names the service, the id of a text a language model wrote. Those texts
+stand in ``data/service_type_model_drafts.jsonl``, which nothing here reads: they reach the build only through ``--model-drafts`` and
+its gate. The build looks every quote up in its own law text (``ogl_publish.steps.services``); here only the file's own rules are held.
 """
 
 from __future__ import annotations
@@ -83,12 +84,12 @@ def check_catalogue_links(links: Mapping[str, Any], draft: Mapping[str, Any]) ->
 
 
 def load_descriptions() -> dict[str, Any]:
-    """What each service type is, quoted from the law, or written by a model and marked so (issue #450)."""
+    """What each service type is, quoted from the law, or the name of the draft a model wrote (issue #450)."""
     return _data("service_type_descriptions.json")
 
 
 def check_descriptions(descriptions: Mapping[str, Any], draft: Mapping[str, Any]) -> None:
-    """Raise ``ValueError`` unless every service type has one description with its source, and a model's text carries its marks."""
+    """Raise ``ValueError`` unless every service type has one description with its source: sections quoted, or the draft a model wrote."""
     entries, known = descriptions["descriptions"], {entry["id"] for entry in draft["service_types"]}
     if set(entries) != known:
         raise ValueError(f"service types and descriptions differ: {sorted(set(entries) ^ known)}")
@@ -101,11 +102,8 @@ def check_descriptions(descriptions: Mapping[str, Any], draft: Mapping[str, Any]
                 if not _REF_RE.match(passage.get("ref") or "") or not passage.get("quotes") or not all(q.strip() for q in passage["quotes"]):
                     raise ValueError(f"{name}: a passage names its section and quotes it")
         elif source == "model":
-            made = entry.get("generated_by") or {}
-            if not made.get("model") or not made.get("version") or entry.get("review_status") != "unreviewed" or not re.match(r"^\d{4}-\d{2}-\d{2}$", str(entry.get("written_on"))):
-                raise ValueError(f"{name}: a text a model wrote says which model and version, the day, and review_status unreviewed")
-            if not entry.get("claims") or not all(c.get("text") and c.get("citations") for c in entry["claims"]):
-                raise ValueError(f"{name}: every claim of a model cites a section")
+            if entry != {"source_type": "model", "draft": "description-" + name.removeprefix("service_type:")}:
+                raise ValueError(f"{name}: a text a model wrote is named here and stands in service_type_model_drafts.jsonl, which only --model-drafts reads")
         else:
             raise ValueError(f"{name}: unknown source_type {source}")
 

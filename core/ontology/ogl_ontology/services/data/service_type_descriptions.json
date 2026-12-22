@@ -1,5 +1,5 @@
 {
- "about": "What each service type is, in two or three sentences (issue #450). First choice was SSB's description of the KOSTRA function, but SSB publishes none: Klass 277 (all versions), 842 and 851 and the metadata of StatBank table 12367, read 22 December 2026, hold the names of the functions and notes only on groups of functions. So source_type is 'law' where a section of a law or a central regulation says in its own words what the service gives or does: the quotes are copied from Lovdata's packs, and the build looks each one up in tonight's text and leaves out one that no longer stands there. It is 'model' only where the law just names the service or hands over the authority: a language model wrote the text, every claim cites the sections it rests on, and it is shown as written by AI and not validated. Which sentences were picked is the builder session's (AI) choice, not reviewed.",
+ "about": "What each service type is, in two or three sentences (issue #450). First choice was SSB's description of the KOSTRA function, but SSB publishes none: Klass 277 (all versions), 842 and 851 and the metadata of StatBank table 12367, read 22 December 2026, hold the names of the functions and notes only on groups of functions. So source_type is 'law' where a section of a law or a central regulation says in its own words what the service gives or does: the quotes are copied from Lovdata's packs, and the build looks each one up in tonight's text and leaves out one that no longer stands there. It is 'model' only where the law just names the service or hands over the authority: the entry then names a draft in service_type_model_drafts.jsonl, which the build reads through --model-drafts and its gate. Which sentences were picked is the builder session's (AI) choice, not reviewed.",
  "drafted": "2026-12-22",
  "descriptions": {
   "service_type:grunnskoleopplaering": {
@@ -253,6 +253,7 @@
     {
      "ref": "LOV-2005-06-17-64 § 16",
      "quotes": [
+      "Barn som fyller ett år senest innen utgangen av august det året det søkes om barnehageplass, har etter søknad rett til å få plass i barnehage fra august i samsvar med denne loven med forskrifter.",
       "Barnet har rett til plass i barnehage i den kommunen der det er bosatt."
      ]
     }
@@ -349,41 +350,7 @@
   },
   "service_type:helse-og-omsorgstjenester-i-hjemmet": {
    "source_type": "model",
-   "generated_by": {
-    "model": "Claude Opus",
-    "version": "5.6"
-   },
-   "written_on": "2026-12-22",
-   "review_status": "unreviewed",
-   "claims": [
-    {
-     "text": "Er du syk eller trenger hjelp til å klare hverdagen, kan kommunen gi deg hjelp hjemme der du bor.",
-     "citations": [
-      {
-       "citation": "LOV-2011-06-24-30 § 3-1"
-      },
-      {
-       "citation": "LOV-2011-06-24-30 § 3-2"
-      }
-     ]
-    },
-    {
-     "text": "Det kan være helsehjelp, for eksempel fra en sykepleier, eller praktisk hjelp i hverdagen.",
-     "citations": [
-      {
-       "citation": "LOV-2011-06-24-30 § 3-2"
-      }
-     ]
-    },
-    {
-     "text": "Du har rett til den hjelpen som er nødvendig for deg.",
-     "citations": [
-      {
-       "citation": "LOV-1999-07-02-63 § 2-1"
-      }
-     ]
-    }
-   ]
+   "draft": "description-helse-og-omsorgstjenester-i-hjemmet"
   },
   "service_type:plass-i-sykehjem": {
    "source_type": "law",
@@ -398,30 +365,7 @@
   },
   "service_type:brukerstyrt-personlig-assistanse": {
    "source_type": "model",
-   "generated_by": {
-    "model": "Claude Opus",
-    "version": "5.6"
-   },
-   "written_on": "2026-12-22",
-   "review_status": "unreviewed",
-   "claims": [
-    {
-     "text": "Du får personlige assistenter som hjelper deg med det du trenger i hverdagen, og du er selv med på å styre hvordan hjelpen brukes.",
-     "citations": [
-      {
-       "citation": "LOV-2011-06-24-30 § 3-8"
-      }
-     ]
-    },
-    {
-     "text": "Er du under 67 år og trenger mye hjelp i mer enn to år, kan du ha rett til å få hjelpen på denne måten.",
-     "citations": [
-      {
-       "citation": "LOV-1999-07-02-63 § 2-1d"
-      }
-     ]
-    }
-   ]
+   "draft": "description-brukerstyrt-personlig-assistanse"
   },
   "service_type:stoette-til-paaroerende": {
    "source_type": "law",
@@ -451,76 +395,15 @@
   },
   "service_type:stoettekontakt": {
    "source_type": "model",
-   "generated_by": {
-    "model": "Claude Opus",
-    "version": "5.6"
-   },
-   "written_on": "2026-12-22",
-   "review_status": "unreviewed",
-   "claims": [
-    {
-     "text": "En støttekontakt er en person som er sammen med deg i fritiden, for eksempel på tur, på kino eller på trening.",
-     "citations": [
-      {
-       "citation": "LOV-2011-06-24-30 § 3-2"
-      }
-     ]
-    },
-    {
-     "text": "Målet er at du skal få en aktiv hverdag sammen med andre.",
-     "citations": [
-      {
-       "citation": "LOV-2011-06-24-30 § 1-1"
-      }
-     ]
-    }
-   ]
+   "draft": "description-stoettekontakt"
   },
   "service_type:dagaktivitetstilbud-demens": {
    "source_type": "model",
-   "generated_by": {
-    "model": "Claude Opus",
-    "version": "5.6"
-   },
-   "written_on": "2026-12-22",
-   "review_status": "unreviewed",
-   "claims": [
-    {
-     "text": "Personer med demens som bor hjemme, får et sted å være på dagtid, med aktiviteter og samvær med andre.",
-     "citations": [
-      {
-       "citation": "LOV-2011-06-24-30 § 3-2"
-      }
-     ]
-    }
-   ]
+   "draft": "description-dagaktivitetstilbud-demens"
   },
   "service_type:psykososial-beredskap-og-oppfoelging": {
    "source_type": "model",
-   "generated_by": {
-    "model": "Claude Opus",
-    "version": "5.6"
-   },
-   "written_on": "2026-12-22",
-   "review_status": "unreviewed",
-   "claims": [
-    {
-     "text": "Når det skjer en ulykke eller noe annet akutt, skal kommunen ha hjelp klar for dem som er rammet.",
-     "citations": [
-      {
-       "citation": "LOV-2011-06-24-30 § 3-2"
-      }
-     ]
-    },
-    {
-     "text": "De som er rammet, kan få noen å snakke med og hjelp videre i tiden etterpå.",
-     "citations": [
-      {
-       "citation": "LOV-2011-06-24-30 § 3-2"
-      }
-     ]
-    }
-   ]
+   "draft": "description-psykososial-beredskap-og-oppfoelging"
   },
   "service_type:individuell-plan-og-koordinator": {
    "source_type": "law",
@@ -833,38 +716,7 @@
   },
   "service_type:tjenester-til-personer-med-rusmiddelproblemer": {
    "source_type": "model",
-   "generated_by": {
-    "model": "Claude Opus",
-    "version": "5.6"
-   },
-   "written_on": "2026-12-22",
-   "review_status": "unreviewed",
-   "claims": [
-    {
-     "text": "Har du problemer med alkohol, narkotika eller andre rusmidler, skal kommunen tilby deg den helse- og omsorgshjelpen du trenger.",
-     "citations": [
-      {
-       "citation": "LOV-2011-06-24-30 § 3-1"
-      }
-     ]
-    },
-    {
-     "text": "Det kan for eksempel være helsehjelp hjemme, hjelp til praktiske ting i hverdagen eller en støttekontakt.",
-     "citations": [
-      {
-       "citation": "LOV-2011-06-24-30 § 3-2"
-      }
-     ]
-    },
-    {
-     "text": "Er du pårørende og melder fra om omfattende rusmisbruk, skal kommunen undersøke saken og gi deg beskjed når den er ferdig utredet.",
-     "citations": [
-      {
-       "citation": "LOV-2011-06-24-30 § 10-1"
-      }
-     ]
-    }
-   ]
+   "draft": "description-tjenester-til-personer-med-rusmiddelproblemer"
   },
   "service_type:kommunal-planlegging": {
    "source_type": "law",
@@ -954,38 +806,7 @@
   },
   "service_type:landbruksforvaltning": {
    "source_type": "model",
-   "generated_by": {
-    "model": "Claude Opus",
-    "version": "5.6"
-   },
-   "written_on": "2026-12-22",
-   "review_status": "unreviewed",
-   "claims": [
-    {
-     "text": "Kommunen behandler saker om gårder, jord og skog.",
-     "citations": [
-      {
-       "citation": "LOV-1995-05-12-23 § 3"
-      }
-     ]
-    },
-    {
-     "text": "Må du ha tillatelse (konsesjon) for å overta en eiendom, sender du søknaden til kommunen der eiendommen ligger.",
-     "citations": [
-      {
-       "citation": "LOV-2003-11-28-98 § 12"
-      }
-     ]
-    },
-    {
-     "text": "Kommunen følger også med på at reglene for skogen blir fulgt.",
-     "citations": [
-      {
-       "citation": "LOV-2005-05-27-31 § 20"
-      }
-     ]
-    }
-   ]
+   "draft": "description-landbruksforvaltning"
   },
   "service_type:tilrettelegging-for-kulturliv": {
    "source_type": "law",
@@ -1158,88 +979,11 @@
   },
   "service_type:egenerklaering-om-konsesjonsfrihet": {
    "source_type": "model",
-   "generated_by": {
-    "model": "Claude Opus",
-    "version": "5.6"
-   },
-   "written_on": "2026-12-22",
-   "review_status": "unreviewed",
-   "claims": [
-    {
-     "text": "Når du overtar en eiendom, må du noen ganger ha tillatelse. Det kalles konsesjon.",
-     "citations": [
-      {
-       "citation": "LOV-2003-11-28-98 § 2"
-      }
-     ]
-    },
-    {
-     "text": "Slipper du å søke om det, bekrefter du det selv på et skjema, en egenerklæring, som du sender til kommunen.",
-     "citations": [
-      {
-       "citation": "FOR-2003-12-08-1434 § 2"
-      },
-      {
-       "citation": "FOR-2003-12-08-1434 § 4"
-      }
-     ]
-    },
-    {
-     "text": "Kommunen fører opplysningene inn i matrikkelen, det offisielle registeret over eiendommer i Norge, og gir deg beskjed når det er gjort.",
-     "citations": [
-      {
-       "citation": "FOR-2003-12-08-1434 § 4"
-      },
-      {
-       "citation": "LOV-2005-06-17-101 § 3"
-      }
-     ]
-    }
-   ]
+   "draft": "description-egenerklaering-om-konsesjonsfrihet"
   },
   "service_type:fritak-fra-boplikt-og-driveplikt": {
    "source_type": "model",
-   "generated_by": {
-    "model": "Claude Opus",
-    "version": "5.6"
-   },
-   "written_on": "2026-12-22",
-   "review_status": "unreviewed",
-   "claims": [
-    {
-     "text": "Noen som overtar en gård, må bo der. Det kalles boplikt. Skal du ikke bo der, må du søke kommunen om tillatelse (konsesjon).",
-     "citations": [
-      {
-       "citation": "LOV-2003-11-28-98 § 5"
-      },
-      {
-       "citation": "LOV-2003-11-28-98 § 6"
-      },
-      {
-       "citation": "LOV-2003-11-28-98 § 12"
-      }
-     ]
-    },
-    {
-     "text": "Den som eier jordbruksjord, må sørge for at jorda blir brukt. Det kalles driveplikt.",
-     "citations": [
-      {
-       "citation": "LOV-1995-05-12-23 § 8"
-      }
-     ]
-    },
-    {
-     "text": "Du kan søke kommunen om å slippe driveplikten, helt eller for en tid.",
-     "citations": [
-      {
-       "citation": "LOV-1995-05-12-23 § 8a"
-      },
-      {
-       "citation": "FOR-2003-12-08-1479 § 1"
-      }
-     ]
-    }
-   ]
+   "draft": "description-fritak-fra-boplikt-og-driveplikt"
   },
   "service_type:fritak-fra-norskopplaering": {
    "source_type": "law",
@@ -1386,7 +1130,8 @@
      "ref": "FOR-2005-12-16-1478 § 3b",
      "quotes": [
       "Kommunen skal gi reduksjon i foreldrebetalingen slik at den per barn utgjør maksimalt seks prosent av husholdningens samlede inntekter, dersom:",
-      "maksimalgrensen for foreldrebetaling for ett barnehageår utgjør mer enn seks prosent av husholdningens inntekter det siste året eller,"
+      "maksimalgrensen for foreldrebetaling for ett barnehageår utgjør mer enn seks prosent av husholdningens inntekter det siste året eller,",
+      "det er en varig nedgang i husholdningens inntekt inneværende år som gjør at foreldrebetalingen for ett barnehageår utgjør mer enn seks prosent av husholdningens inntekter."
      ]
     }
    ]
@@ -1398,7 +1143,8 @@
      "ref": "FOR-2024-06-03-900 § 2-4",
      "quotes": [
       "Kommunen skal etter søknad redusere foreldrebetalinga for skolefritidsordninga på 1. til 4. trinn slik at ho per elev utgjer maksimalt seks prosent av inntektene til hushaldet, dersom eitt av desse vilkåra er oppfylt:",
-      "Foreldrebetalinga per elev for eitt skoleår utgjer meir enn seks prosent av inntektene til hushaldet det siste året."
+      "Foreldrebetalinga per elev for eitt skoleår utgjer meir enn seks prosent av inntektene til hushaldet det siste året.",
+      "Ein varig nedgang i inntektene til hushaldet inneverande år gjer at foreldrebetalinga per elev for eitt skoleår utgjer meir enn seks prosent av inntektene til hushaldet."
      ]
     }
    ]
@@ -1417,38 +1163,7 @@
   },
   "service_type:fysioterapi-og-ergoterapi": {
    "source_type": "model",
-   "generated_by": {
-    "model": "Claude Opus",
-    "version": "5.6"
-   },
-   "written_on": "2026-12-22",
-   "review_status": "unreviewed",
-   "claims": [
-    {
-     "text": "Fysioterapeuten undersøker og behandler deg, hjelper deg med å trene deg opp igjen og gir råd som kan forebygge plager.",
-     "citations": [
-      {
-       "citation": "FOR-2017-09-01-1334 § 9"
-      }
-     ]
-    },
-    {
-     "text": "Ergoterapeuten hjelper deg med å klare det du trenger å gjøre i hverdagen, for eksempel ved å tilpasse omgivelsene rundt deg.",
-     "citations": [
-      {
-       "citation": "FOR-2025-07-04-1484 § 2"
-      }
-     ]
-    },
-    {
-     "text": "Kommunen skal ha både fysioterapeut og ergoterapeut knyttet til seg.",
-     "citations": [
-      {
-       "citation": "LOV-2011-06-24-30 § 3-2"
-      }
-     ]
-    }
-   ]
+   "draft": "description-fysioterapi-og-ergoterapi"
   },
   "service_type:godkjenning-av-miljoe-i-barnehager-og-skoler": {
    "source_type": "law",
@@ -1498,33 +1213,7 @@
   },
   "service_type:tilsyn-med-solarier": {
    "source_type": "model",
-   "generated_by": {
-    "model": "Claude Opus",
-    "version": "5.6"
-   },
-   "written_on": "2026-12-22",
-   "review_status": "unreviewed",
-   "claims": [
-    {
-     "text": "Kommunen kontrollerer at steder som tilbyr solarium, følger reglene.",
-     "citations": [
-      {
-       "citation": "FOR-2016-12-16-1659 § 60"
-      }
-     ]
-    },
-    {
-     "text": "Ingen under 18 år skal få bruke solariet, og kundene skal få vite om farene ved å sole seg der.",
-     "citations": [
-      {
-       "citation": "FOR-2016-12-16-1659 § 37"
-      },
-      {
-       "citation": "FOR-2016-12-16-1659 § 38"
-      }
-     ]
-    }
-   ]
+   "draft": "description-tilsyn-med-solarier"
   },
   "service_type:melding-om-kjoeletaarn": {
    "source_type": "law",

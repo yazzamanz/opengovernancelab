@@ -263,6 +263,7 @@ rm -rf "$WORK/builds" "$WORK/served" dist
   --service-types "$WORK/service-types/service_types.jsonl" --catalogue-services "$FDKDIR/fdk_services.jsonl" \
   --kostra-functions "$SSBDIR/ssb_kostra_function_totals.jsonl" --kostra-indicators "$SSBDIR/ssb_duty_indicators.jsonl" \
   --rundskriv-comments "$HDDIR/helsedirektoratet_commentaries.jsonl" \
+  --model-drafts core/ontology/ogl_ontology/services/data/service_type_model_drafts.jsonl \
   ${publishers[@]+"${publishers[@]}"} \
   --out "$WORK/builds" --publish
 build=$("$PYTHON" -c "import json; print(json.load(open('$WORK/builds/current.json'))['build_id'])")

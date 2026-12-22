@@ -958,6 +958,10 @@ BASIS_ROW = ('SELECT b.service_type_id, b.ordinal, b.role, b.ref, b.section_id, 
              'LEFT JOIN "section" AS s ON s.id = b.section_id LEFT JOIN "document" AS d ON d.id = b.document_id')
 
 
+def service_type_tables(db: sqlite3.Connection) -> tuple[str, ...]:
+    return SERVICE_TYPE_TABLES + (("model_text",) if _has_table(db, "model_text") else ())
+
+
 def _has_services(db: sqlite3.Connection) -> None:
     if not _has_table(db, "service_type"):
         raise ApiError(404, "this build has no service types")
@@ -994,7 +998,14 @@ def _descriptions_of(db: sqlite3.Connection) -> dict[str, dict[str, Any]]:
     """What each service type is, each passage with the sections it is quoted from or rests on (issue #450)."""
     if not _has_table(db, "service_type_description"):
         return {}
-    rows = [dict(r, **{k: json.loads(r[k]) if r[k] else None for k in ("passages", "generated_by", "left_out")}) for r in map(dict, db.execute('SELECT * FROM "service_type_description"'))]
+    rows = [dict(r, passages=json.loads(r["passages"]), left_out=json.loads(r["left_out"]), generated_by=None, written_on=None, mark=None)
+            for r in map(dict, db.execute('SELECT * FROM "service_type_description"'))]
+    # What a model wrote stands in model_text alone, where it has passed the gate; with no such row there is nothing to show.
+    written = {r["id"]: r for r in map(dict, db.execute('SELECT * FROM "model_text" WHERE kind = \'description\''))} if _has_table(db, "model_text") else {}
+    for r in rows:
+        if text := written.get(r["model_text_id"]):
+            r |= {"passages": [{"text": c["text"], "section_ids": list(dict.fromkeys(x["section_id"] for x in c["citations"]))} for c in json.loads(text["claims"])],
+                  "generated_by": json.loads(text["generated_by"]), "written_on": text["written_on"], "mark": text["mark"]}
     ids = sorted({s for r in rows for p in r["passages"] for s in p["section_ids"]})
     named: dict[str, dict[str, Any]] = {}
     for start in range(0, len(ids), 500):
@@ -1033,7 +1044,7 @@ def service_types_of(db: sqlite3.Connection, where: str = "", args: tuple[Any, .
 def service_types(request: Request) -> Answer:
     """The project's draft list of the services of kommuner and fylkeskommuner, each with its legal basis (value case 5, a draft)."""
     _has_services(request.db)
-    return Answer(service_types_of(request.db), SERVICE_TYPE_TABLES, statements=CURATED_TYPES, caveats=(SERVICE_TYPES_ARE, CURRENT_LAW_ONLY))
+    return Answer(service_types_of(request.db), service_type_tables(request.db), statements=CURATED_TYPES, caveats=(SERVICE_TYPES_ARE, CURRENT_LAW_ONLY))
 
 
 def service_type(request: Request) -> Answer:
@@ -1041,7 +1052,7 @@ def service_type(request: Request) -> Answer:
     found = service_types_of(request.db, "WHERE id = ?", (request.path_args["id"],))
     if not found:
         raise ApiError(404, f"no service type has the id {request.path_args['id']!r} in this build")
-    return Answer(found[0], SERVICE_TYPE_TABLES, statements=CURATED_TYPES, caveats=(SERVICE_TYPES_ARE,))
+    return Answer(found[0], service_type_tables(request.db), statements=CURATED_TYPES, caveats=(SERVICE_TYPES_ARE,))
 
 
 def section_service_types(request: Request) -> Answer:
@@ -1049,7 +1060,7 @@ def section_service_types(request: Request) -> Answer:
     _has_services(request.db)
     request.one("section", request.path_args["id"])
     found = service_types_of(request.db, 'WHERE id IN (SELECT service_type_id FROM "service_type_basis" WHERE section_id = ?)', (request.path_args["id"],))
-    return Answer(found, SERVICE_TYPE_TABLES, statements=CURATED_TYPES, caveats=(SERVICE_TYPES_ARE,))
+    return Answer(found, service_type_tables(request.db), statements=CURATED_TYPES, caveats=(SERVICE_TYPES_ARE,))
 
 
 EXPLORE_IS = ("The explore graph is a slice of the build drawn as one picture: the project's draft service types, the sections each is read from, "

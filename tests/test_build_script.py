@@ -57,15 +57,14 @@ def test_a_build_that_stops_at_its_first_step_names_that_step(tmp_path):
 
 def test_the_build_script_passes_every_input_the_build_takes():
     """An input the build can read but the nightly build never passes is a table that never reaches the portal (#238).
-    --retrieved-at is not a file of data. --model-drafts has no file yet: the first drafts come with issue #201, which
-    adds the line to the script and takes the option out of the exceptions here (issue #256)."""
+    --retrieved-at is not a file of data. The drafts a model wrote are a file of this repository (issue #450), and it must be there."""
     import argparse
     import re
 
     from ogl_publish import __main__ as cli
 
     source = Path(cli.__file__).read_text("utf-8")
-    options = set(re.findall(r'build\.add_argument\("(--[a-z-]+)"', source)) - {"--out", "--publish", "--retrieved-at", "--model-drafts"}
+    options = set(re.findall(r'build\.add_argument\("(--[a-z-]+)"', source)) - {"--out", "--publish", "--retrieved-at"}
     assert "--rundskriv-comments" in options
     script = SCRIPT.read_text("utf-8")
     call = script[script.index("-m ogl_publish build"):]
@@ -73,6 +72,8 @@ def test_the_build_script_passes_every_input_the_build_takes():
     # The publishers' documents are passed by a list the script fills with the files that are in the stored copy.
     assert '"${publishers[@]}"' in call
     call += " ".join(re.findall(r"publishers\+=\((--[a-z-]+) ", script))
+    drafts = re.search(r"--model-drafts (\S+)", call)
+    assert drafts and (SCRIPT.parents[1] / drafts.group(1)).is_file()
     missing = sorted(option for option in options if option not in call)
     assert not missing, f"the build script does not pass {missing}"
 

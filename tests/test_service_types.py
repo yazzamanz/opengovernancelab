@@ -206,13 +206,11 @@ def test_every_service_type_has_a_description_with_its_source():
     lambda e: e["service_type:vigsel"].update(passages=[]),
     lambda e: e["service_type:vigsel"]["passages"][0].pop("ref"),
     lambda e: e["service_type:vigsel"]["passages"][0].update(quotes=[]),
-    lambda e: e["service_type:stoettekontakt"].pop("generated_by"),
-    lambda e: e["service_type:stoettekontakt"].update(generated_by={"model": "x"}),
-    lambda e: e["service_type:stoettekontakt"].update(review_status="accepted"),
-    lambda e: e["service_type:stoettekontakt"].pop("written_on"),
-    lambda e: e["service_type:stoettekontakt"]["claims"][0].update(citations=[]),
+    lambda e: e["service_type:stoettekontakt"].pop("draft"),
+    lambda e: e["service_type:stoettekontakt"].update(draft="description-vigsel"),
+    lambda e: e["service_type:stoettekontakt"].update(claims=[{"text": "Ord utenom porten.", "citations": [{"citation": "LOV-2011-06-24-30 § 3-2"}]}]),
 ])
-def test_a_description_without_a_source_or_a_model_text_without_its_marks_is_refused(change):
+def test_a_description_without_a_source_or_with_a_models_words_outside_the_gate_is_refused(change):
     descriptions = copy.deepcopy(load_descriptions())
     change(descriptions["descriptions"])
     with pytest.raises(ValueError):
