@@ -445,13 +445,14 @@ async function staticApi(path, params) {
     const rows = (await duties()).filter(r => r.document_id.startsWith(kind + ":")), laws = new Map();
     for (const r of rows) {
       const law = laws.get(r.document_id) || { document_id: r.document_id, title: r.document_title, short_title: r.document_short_title,
-        sections: (docs.rows[docs.byId.get(r.document_id)] || [])[5], candidates: 0, naming_a_kommune: 0, naming_a_fylkeskommune: 0 };
+        sections: (docs.rows[docs.byId.get(r.document_id)] || [])[5], in_force_state: (docs.rows[docs.byId.get(r.document_id)] || [])[9] ?? null,
+        in_force_next: (docs.rows[docs.byId.get(r.document_id)] || [])[10] ?? null, candidates: 0, naming_a_kommune: 0, naming_a_fylkeskommune: 0 };
       law.candidates += 1; if (r.levels !== "fylkeskommune") law.naming_a_kommune += 1; if (r.levels !== "kommune") law.naming_a_fylkeskommune += 1;
       laws.set(r.document_id, law);
     }
     const [page, cursor] = paged([...laws.values()].sort((x, y) => y.candidates - x.candidates || (x.document_id < y.document_id ? -1 : 1)), params);
     return envelope(page, "duties" + dutyMark(kind), { ...cursor, candidates: rows.length, [kind === "law" ? "laws" : "regulations"]: laws.size,
-      candidates_outside_kommuneloven: rows.filter(r => !r.under_kommuneloven).length });
+      candidates_outside_kommuneloven: rows.filter(r => !r.under_kommuneloven).length, outside_counts: (await file("build.json")).duty_outside_counts[kind] });
   }
   const byOf = () => { const by = params.by || "regulations_under"; if (!BY.includes(by)) throw new Error("by må være en av " + BY.join(", ")); return by; };
   if (parts[0] === "screening") {
