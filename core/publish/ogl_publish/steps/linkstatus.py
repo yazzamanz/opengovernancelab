@@ -32,7 +32,7 @@ VERDICTS = {
     "moved_home": "it led to the front page of a site: the page itself was not there",
     "error": "no answer, or 5xx",
     "refused": "the site does not let a program look: 401, 403, 429, robots.txt, or a certificate the checker could not verify",
-    "skipped": "never asked: lovdata.no, addresses at regjeringen.no of other kinds than the connector's, and what is no web address",
+    "skipped": "never asked: lovdata.no, regjeringen.no, and what is no web address",
 }
 NOT_WORKING = ("dead", "moved_home", "error")  # the portal does not offer these as links
 

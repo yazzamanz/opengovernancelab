@@ -130,7 +130,7 @@ A_FORM = {"title": "Skogfond", "number": "LDIR-910", "owner_name": "Landbruksdir
 @needs_node
 def test_a_dead_form_link_is_text_with_the_day_and_the_registers_name_and_record():
     page = shown("formPage", A_FORM)
-    assert [a["attrs"]["href"] for a in find(page, "a")] == [A_FORM["source_uri"]]           # the dead address is no link; the register's record is
+    assert [a["attrs"]["href"] for a in find(page, "a")] == ["https://data.brreg.no/oppgaveregisteret/oppslag/skjema/101"]   # the dead address is no link; the register's page is
     words = text(page)
     assert "Lenken svarte ikke da vi sjekket den 22.12.2026 (404)." in words and FORM_PAGE in words
     assert "Registeret kaller skjemaet «Skogfond», nummer LDIR-910. Søk etter navnet eller nummeret hos Landbruksdirektoratet." in words
@@ -140,7 +140,7 @@ def test_a_dead_form_link_is_text_with_the_day_and_the_registers_name_and_record
 @needs_node
 @pytest.mark.parametrize("address, words", [
     ("https://etat.example.no/b", "Lenken førte bare til forsiden av nettstedet da vi sjekket den 22.12.2026."), ("https://etat.example.no/c", "Lenken svarte ikke da vi sjekket den 22.12.2026."),
-    ("Altinn.no", "Kilden oppgir ikke en hel nettadresse"), ("javascript:alert(1)", "Kilden oppgir ikke en hel nettadresse")])
+    ("se brevet", "Kilden oppgir ikke en hel nettadresse"), ("javascript:alert(1)", "Kilden oppgir ikke en hel nettadresse")])
 def test_every_other_link_that_did_not_work_is_text_too(address, words):
     page = shown("(x => outside(x.a, 'Siden'))", {"a": address})
     assert not find(page, "a") and words in text(page) and text(page).startswith("Siden. ") and address in text(page)
@@ -158,9 +158,15 @@ def test_a_link_that_worked_or_was_refused_or_not_checked_is_a_plain_link(addres
     assert [a["attrs"] for a in find(page, "a")] == [{"href": address, "rel": "noopener"}] and text(page) == "Skjemaets side hos etaten"
 
 
+@needs_node
+def test_an_address_without_https_is_a_link_to_that_site_and_not_to_ours():
+    assert find(shown("formPage", {**A_FORM, "web_address": "www.altinn.no"}), "a")[0]["attrs"]["href"] == "https://www.altinn.no"
+    assert not find(shown("formPage", {**A_FORM, "web_address": "www.altinn.no", "source_uri": None}, [record("www.altinn.no", "dead", 404)]), "a")
+
+
 def test_no_part_of_the_page_makes_a_link_to_an_address_in_the_data_by_itself():
     past = [f"{part.name}: {m}" for part in sorted(SRC.glob("*.js")) for m in re.findall(r'el\("a", \{ href: ([A-Za-z_.]+), rel', part.read_text("utf-8"))]
-    assert past == ["front.js: address", "share.js: body.url"]   # the one function, and the reader's own report on GitHub
+    assert past == ["share.js: body.url"]   # all else goes through the one function; this is the reader's own report on GitHub
     route = (SRC / "share.js").read_text("utf-8")
     assert re.search(r"readLinkStatus\(\)\.then\(\(\) => \{[^\n]*route\(\); \}\);", route) and not re.search(r"^route\(\);", route, re.MULTILINE)
 

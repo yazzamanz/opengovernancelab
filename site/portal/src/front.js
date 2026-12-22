@@ -12,8 +12,10 @@ async function readLinkStatus() {
   try { for (const row of (await everyRow("/link-status", { verdict: "not_working" })).data) notWorking.set(row.url, row); } catch (error) { /* no check in this build */ }
 }
 const isWebAddress = address => /^https?:\/\/[^\s/]+\S*$/i.test(address || "");
+// A source may leave out https:// ("www.altinn.no"); a browser would then read the address as a page of this site.
+const whole = address => /^([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}([/?#]\S*)?$/i.test(address || "") ? "https://" + address : address;
 function linkFault(address) {
-  if (!isWebAddress(address)) return "Kilden oppgir ikke en hel nettadresse, så dette er ikke en lenke.";
+  if (!isWebAddress(whole(address))) return "Kilden oppgir ikke en hel nettadresse, så dette er ikke en lenke.";
   const row = notWorking.get(address);
   if (!row) return null;
   const on = day(row.checked_on);
@@ -24,7 +26,7 @@ function linkFault(address) {
 function outside(address, words) {
   if (!address) return words;
   const fault = linkFault(address);
-  return fault ? el("span", {}, words, ". ", el("span", { class: "soft deadlink" }, fault + " Adressen er ", el("code", {}, address))) : el("a", { href: address, rel: "noopener" }, words);
+  return fault ? el("span", {}, words, ". ", el("span", { class: "soft deadlink" }, fault + " Adressen er ", el("code", {}, address))) : el("a", { href: whole(address), rel: "noopener" }, words);
 }
 const day = text => { const m = /^(\d{4})-(\d{2})(?:-(\d{2})|$)/.exec(text || ""); return !m ? "ukjent dato" : m[3] ? Number(m[3]) + "." + Number(m[2]) + "." + m[1] : MONTH_NAMES[Number(m[2]) - 1] + " " + m[1]; };
 const REPO = "https://github.com/yazzamanz/opengovernancelab";

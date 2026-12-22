@@ -28,9 +28,11 @@ function basisItem(l) {
 // so that a reader can search for it, and a link to the form's own record in the register (issue #424).
 function formPage(f) {
   if (!f.web_address) return null;
+  // The register's page for a person has the address of its record with "oppslag" for "api".
+  const page = (f.source_uri || "").replace("/oppgaveregisteret/api/skjema/", "/oppgaveregisteret/oppslag/skjema/");
   return [el("p", {}, outside(f.web_address, "Skjemaets side hos etaten")),
     linkFault(f.web_address) ? el("p", {}, "Registeret kaller skjemaet «" + f.title + "»" + (f.number ? ", nummer " + f.number : "") + ". Søk etter navnet eller nummeret hos " + (f.owner_name || "etaten") + ". ",
-      f.source_uri ? [outside(f.source_uri, "Se skjemaets oppføring i Oppgaveregisteret"), " (rådata)."] : null) : null];
+      page ? [outside(page, "Se skjemaet i Oppgaveregisteret"), "."] : null) : null];
 }
 async function formView(id) {
   const body = await api("/forms/" + enc(id));
