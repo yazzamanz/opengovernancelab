@@ -127,3 +127,8 @@ To compare main's code with a PR's in one venv, inserting the worktree into `sys
 
 - **What happened.** PR 284 was merged with a deploy at 20:43 UTC. By midnight, 14 more PRs were merged with "[skip netlify]". The live site stayed on the 19:11 build. Netlify's team build queue held the production build behind deploy previews of about 17 open PRs ("Waiting for other deploys from your team to complete"), and the queue was later cleared by hand. While a deploy is not live, every later merge with DEPLOY=0 stays off the live site too.
 - **The check now.** After a deploying merge, poll `data/build.json` and a field the merge adds (for 284: an 11th column in `documents.json`). If it is not live within 30 minutes, ask the owner to look at Netlify's Deploys page, and do not take a "[skip netlify]" merge as shipped. Only a later deploying merge brings the backlog live. A merge loop must check that GitHub's pytest is *completed* and *success*, not just that it is not failing (310's merge was refused at HTTP 405 while pytest was still running).
+
+## 2026-12-22 — a focusable thing can be inside the window and still hidden (PR 356)
+
+A sticky header (z-index 20) covered the skip link (z-index 10) from 1152 px up: Tab focused it, Enter worked, and nothing could be seen. Checks that test only the focused element's rectangle pass this.
+**Check:** on every header or layering change, Tab once at 1920 and 2560 and assert `document.elementFromPoint(centre of the focused element)` is that element or inside it. This was also asked of #358's battery.
