@@ -6,7 +6,8 @@
 
 **What a step rests on is recorded, not listed by hand.** While the step runs, every file it opens for reading and every
 folder it lists is written down (Python's audit events, also in the processes it forks). That covers its inputs, its own
-source files and the data files beside them. The step's output is kept with a checksum of each of those. Next time it is
+source files and the data files beside them. Each is written down with a checksum of what it held when it was read, and must
+hold the same when the step has ended. The step's output is kept with those checksums. Next time it is
 taken from the store only when all of them have the same checksum, the command is the same, and Python and every installed
 package have the same version. Anything else runs the step.
 
@@ -41,6 +42,7 @@ import runpy
 import shutil
 import sys
 import tempfile
+import threading
 from pathlib import Path
 from typing import Any
 
@@ -88,35 +90,75 @@ def state_of(kind: str, path: str) -> str | None:
         return None
 
 
-class Recorder:
-    """Writes down what this process, and the processes it forks, open and list."""
+class Places:
+    """The places that are no grounds of a step, or are covered by something else. Taken before the step, which can change Python's path."""
 
-    def __init__(self, log: Path) -> None:
+    def __init__(self, log: Path, ignored: list[Path]) -> None:
+        # Covered by the versions of Python and of the packages.
+        self.installed = tuple(str(Path(p)) + os.sep for p in {sys.prefix, sys.base_prefix, *(p for p in sys.path if "site-packages" in p)})
+        self.ignored = [str(log), *(str(p.absolute()) for p in ignored)]
+
+    def only_faster(self, path: str) -> bool:
+        """What can make the step faster and never changes what it makes. Its own output is not among it: a step that reads what
+        an earlier run left there rests on that."""
+        return any(path == o or path.startswith(o + os.sep) for o in self.ignored)
+
+    def skip(self, path: str) -> bool:
+        return path.startswith(self.installed + SYSTEM) or path + os.sep in self.installed or self.only_faster(path)
+
+
+class Recorder:
+    """Writes down what this process, and the processes it forks, read and list, **with what it held at that moment**.
+
+    What a file held when it was first read is what the step rests on. When the step has ended it must still hold the same;
+    if not, the step is not kept, whatever way it was changed: written, replaced, moved or removed, by the step or by another."""
+
+    def __init__(self, log: Path, places: Places) -> None:
         self.file = os.open(log, os.O_WRONLY | os.O_CREAT | os.O_APPEND)
+        self.places = places
         self.on = True
+        self.seen: set[tuple[str, str]] = set()
+        self.here = threading.local()  # set while the recorder itself reads: that is not the step
 
     def __call__(self, event: str, args: tuple[Any, ...]) -> None:
-        if not self.on:
+        if not self.on or getattr(self.here, "busy", False):
             return
+        self.here.busy = True
+        try:
+            self._note(event, args)
+        finally:
+            self.here.busy = False
+
+    def _note(self, event: str, args: tuple[Any, ...]) -> None:
         if event == "open":
-            path, mode, flags = args
+            path, _mode, flags = args
             if isinstance(path, int) or path is None:
                 return
-            written = isinstance(flags, int) and flags & (os.O_WRONLY | os.O_RDWR) != 0
-            self._write("written" if written else "read", path)
+            flags = flags if isinstance(flags, int) else 0
+            path = os.path.abspath(os.fsdecode(path))
+            if flags & (os.O_WRONLY | os.O_RDWR) and (flags & os.O_TRUNC or not os.path.exists(path)):
+                self._write("written", path)  # begun from nothing: what it held before can never be read
+            else:
+                self._ground("read", path)
         elif event in ("os.listdir", "os.scandir"):
             if not isinstance(args[0], int):
-                self._write("folder", args[0] if args[0] is not None else ".")
+                self._ground("folder", os.path.abspath(os.fsdecode(args[0] if args[0] is not None else ".")))
         elif event == "sqlite3.connect":  # SQLite opens its files itself, so what it reads is not seen
-            self._write("database", args[0])
+            self._write("database", os.path.abspath(os.fsdecode(args[0])))
         elif event in NOT_FOLLOWED:
             self._write("unknown", event)
 
-    def _write(self, kind: str, what: Any) -> None:
-        text = os.fsdecode(what)
-        if kind != "unknown":
-            text = os.path.abspath(text)
-        os.write(self.file, (json.dumps([kind, text]) + "\n").encode("utf-8"))
+    def _ground(self, kind: str, path: str) -> None:
+        if path.endswith(".pyc"):  # a module read from its compiled file: the source is what counts
+            with contextlib.suppress(ValueError):
+                source = importlib.util.source_from_cache(path)
+                path = source if os.path.exists(source) else path
+        if (kind, path) not in self.seen and not self.places.skip(path):
+            self.seen.add((kind, path))
+            self._write(kind, path, state_of(kind, path))
+
+    def _write(self, kind: str, what: str, state: str | None = None) -> None:
+        os.write(self.file, (json.dumps([kind, what, state]) + "\n").encode("utf-8"))
 
 
 def watch_new_programs(recorder: Recorder) -> None:
@@ -135,53 +177,29 @@ def watch_new_programs(recorder: Recorder) -> None:
     _posixsubprocess.fork_exec = fork_exec
 
 
-class Places:
-    """What Python's path held before the step ran. A step can add to the path itself, and what it adds is a ground like any other."""
-
-    def __init__(self) -> None:
-        # Covered by the versions of Python and of the packages.
-        self.installed = tuple(str(Path(p)) + os.sep for p in {sys.prefix, sys.base_prefix, *(p for p in sys.path if "site-packages" in p)})
-        # Entries that are not there, as the placeholder of an editable install. Python looks in them for modules and packages.
-        self.not_there = {os.path.abspath(p) for p in sys.path if not os.path.exists(p)}
-
-
-def recorded(log: Path, made: list[Path], ignored: list[Path], places: Places) -> list[list[str | None]]:
-    """[kind, path, checksum] of everything the step read. The checksum is None for a place that was not there: it must still not be
-    there for the output to be taken. Raises NotKept when something the step rests on cannot be told."""
-    installed = places.installed
-    own = {str(log)}
-    left_out = [str(p.absolute()) for p in made + ignored]
+def recorded(log: Path, places: Places) -> list[list[str | None]]:
+    """[kind, path, state] of everything the step read or listed. The state is None for a place that was not there: it must still
+    not be there for the output to be taken. Raises NotKept when something the step rests on cannot be told."""
     wrote: set[str] = set()
-    rests_on: dict[tuple[str, str], None] = {}
-    for line in dict.fromkeys(log.read_text("utf-8").splitlines()):
-        kind, path = json.loads(line)
+    rests_on: dict[tuple[str, str], str | None] = {}
+    for line in log.read_text("utf-8").splitlines():
+        kind, path, state = json.loads(line)
         if kind == "unknown":
             raise NotKept(f"the step used {path}")
         if kind == "database":
-            if not any(path == o or path.startswith(o + os.sep) for o in left_out):
+            if not places.only_faster(path):
                 raise NotKept(f"the step used the database {os.path.basename(path)}")
-            continue
-        if kind == "written":
-            if ("read", path) in rests_on:
-                raise NotKept(f"{path} was read and then written")  # what it held when it was read is gone
+        elif kind == "written":
             wrote.add(path)
-            continue
-        if path.endswith(".pyc"):  # a module read from its compiled file: the source is what counts
-            with contextlib.suppress(ValueError):
-                path = importlib.util.source_from_cache(path)
-        if path in own or path in wrote or path.startswith(installed + SYSTEM) or path + os.sep in installed:
-            continue
-        if any(path == o or path.startswith(o + os.sep) for o in left_out):
-            continue
-        rests_on[kind, path] = None
-    found: list[list[str | None]] = []
-    for kind, path in rests_on:
-        state = state_of(kind, path)
-        # Python looks in every folder of its path, also one that is not there.
-        if state is None and not (path in places.not_there or kind == "folder" and not os.path.exists(path)):
-            raise NotKept(f"{path} was read and is not there any more")
-        found.append([kind, path, state])
-    return found
+        elif (kind, path) in rests_on:
+            if rests_on[kind, path] != state:  # two processes saw it differently
+                raise NotKept(f"{path} changed while the step ran")
+        elif kind == "folder" or path not in wrote:  # a file the step made itself, from nothing, is no ground
+            rests_on[kind, path] = state
+    for (kind, path), state in rests_on.items():
+        if state_of(kind, path) != state:
+            raise NotKept(f"{path} changed while the step ran")
+    return [[kind, path, state] for (kind, path), state in rests_on.items()]
 
 
 def files_under(path: Path) -> list[Path]:
@@ -315,8 +333,8 @@ def main(argv: list[str] | None = None) -> int:
     tally(args.tally, args.name, False)
     with tempfile.TemporaryDirectory(prefix="step-store-") as scratch:
         log = Path(scratch) / "read"
-        places = Places()
-        recorder = Recorder(log)
+        places = Places(log, args.ignore)
+        recorder = Recorder(log, places)
         multiprocessing.set_start_method("fork", force=True)  # a forked process is recorded too; one started anew is not
         try:
             watch_new_programs(recorder)
@@ -330,7 +348,7 @@ def main(argv: list[str] | None = None) -> int:
         sys.stdout.flush()
         if code == 0:
             try:
-                keep(entry, key, recorded(log, args.out, args.ignore, places), args.out, "".join(out.parts))
+                keep(entry, key, recorded(log, places), args.out, "".join(out.parts))
             except Exception as error:  # what the step made is there; only the store goes without
                 shutil.rmtree(entry, ignore_errors=True)
                 print(f"[store] {args.name}: not kept ({error})", file=sys.stderr)

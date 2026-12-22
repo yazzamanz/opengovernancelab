@@ -185,9 +185,6 @@ def test_a_place_on_pythons_path_that_is_no_file_does_not_leave_the_step_out(ste
     first = run(step, out="x", command=command)
     assert first.returncode == 0 and "not kept" not in first.stderr, first.stderr
     assert "taken from the store" in run(step, out="x", command=command).stderr
-    # any other file that is asked for and is not there still leaves the step out
-    asks.write_text("import sys, pathlib\npathlib.Path(sys.argv[1]).write_text('x')\ntry:\n    open('gone')\nexcept OSError:\n    pass\n", "utf-8")
-    assert "not kept" in run(step, out="x", command=command).stderr
 
 
 OPTIONAL = """
@@ -203,8 +200,8 @@ pathlib.Path(out).write_text(value)
 """
 
 
-@pytest.mark.parametrize("adds, kept", [("itself", False), ("PYTHONPATH", True)])
-def test_a_place_on_the_path_that_appears_later_runs_the_step_again(step, monkeypatch, adds, kept):
+@pytest.mark.parametrize("adds", ["itself", "PYTHONPATH", "nowhere"])
+def test_a_file_that_was_not_there_and_appears_runs_the_step_again(step, monkeypatch, adds):
     """A missing place is a ground too: it must still be missing for the output to be taken."""
     optional = step / "code" / "optional.py"
     optional.write_text(OPTIONAL, "utf-8")
@@ -212,7 +209,7 @@ def test_a_place_on_the_path_that_appears_later_runs_the_step_again(step, monkey
         monkeypatch.setenv("PYTHONPATH", str(step / "extra.zip"))
     command = (str(optional), str(step / "x"), str(step / "extra.zip"), adds)
     run(step, out="x", command=command)
-    assert ("taken from the store" in run(step, out="x", command=command).stderr) is kept
+    assert "taken from the store" in run(step, out="x", command=command).stderr
     (step / "extra.zip").write_text("overridden", "utf-8")
     run(step, out="x", command=command)
     assert (step / "x").read_text() == "overridden"
@@ -231,15 +228,53 @@ def test_a_folder_that_was_not_there_and_appears_runs_the_step_again(step):
     assert (step / "x").read_text() == "a"
 
 
-def test_a_file_that_is_read_and_then_written_leaves_the_step_out(step):
-    counter = step / "code" / "counter.py"
-    counter.write_text("import sys, pathlib\nstate = pathlib.Path(sys.argv[2])\nn = int(state.read_text())\nstate.write_text(str(n + 1))\n"
-                       "pathlib.Path(sys.argv[1]).write_text(str(n))\n", "utf-8")
-    (step / "state").write_text("1", "utf-8")
-    command = (str(counter), str(step / "x"), str(step / "state"))
-    assert "read and then written" in run(step, out="x", command=command).stderr
+# Each step rests on a place and changes it. The second run must give what a run with no store gives: it saw the change.
+CHANGES_WHAT_IT_READ = {
+    "written": "n = int(state.read_text()); state.write_text(str(n + 1)); say(n)",
+    "opened to read and write": "f = open(state, 'r+'); n = int(f.read()); f.seek(0); f.write(str(n + 1)); f.close(); say(n)",
+    "replaced": "n = int(state.read_text()); new = here / 'new'; new.write_text(str(n + 1)); os.replace(new, state); say(n)",
+    "written through a link": "link = here / 'link'; link.exists() or link.symlink_to(state); n = int(link.read_text()); state.write_text(str(n + 1)); say(n)",
+    "appended to and then read": "state.open('a').write('1'); n = len(state.read_text()) - 1; say(n)",
+    "removed": "n = int(state.read_text()) if state.exists() else 2; state.unlink(missing_ok=True); say(n)",
+    "a folder listed and written into": "names = sorted(os.listdir(here / 'seen')); (here / 'seen' / f'{len(names)}').write_text(''); say(len(names) + 1)",
+    "its own old output": "try:\n    n = int(out.read_text())\nexcept OSError:\n    n = 0\nsay(n + 1)",
+}
+
+
+@pytest.mark.parametrize("how", CHANGES_WHAT_IT_READ)
+def test_a_step_that_changes_what_it_read_is_never_stale(step, how):
+    changer = step / "code" / "changer.py"
+    changer.write_text("import sys, os, pathlib\nout, state = map(pathlib.Path, sys.argv[1:3])\nhere = state.parent\n"
+                       "say = lambda n: out.write_text(str(n))\n" + CHANGES_WHAT_IT_READ[how] + "\n", "utf-8")
+    (step / "work").mkdir()
+    (step / "work" / "seen").mkdir()
+    (step / "work" / "state").write_text("1", "utf-8")
+    command = (str(changer), str(step / "x"), str(step / "work" / "state"))
+    first = run(step, out="x", command=command)
+    assert first.returncode == 0 and (step / "x").read_text() == "1", first.stderr
     run(step, out="x", command=command)
     assert (step / "x").read_text() == "2"
+
+
+def test_an_input_opened_to_read_and_write_and_only_read_is_a_ground(step):
+    reader = step / "code" / "reader.py"
+    reader.write_text("import sys, pathlib\nwith open(sys.argv[2], 'r+') as f:\n    v = f.read()\npathlib.Path(sys.argv[1]).write_text(v)\n", "utf-8")
+    command = (str(reader), str(step / "x"), str(step / "in.txt"))
+    (step / "in.txt").write_text("one", "utf-8")
+    run(step, out="x", command=command)
+    assert "taken from the store" in run(step, out="x", command=command).stderr
+    (step / "in.txt").write_text("two", "utf-8")
+    run(step, out="x", command=command)
+    assert (step / "x").read_text() == "two"
+
+
+def test_a_file_the_step_makes_for_itself_is_no_ground(step):
+    maker = step / "code" / "maker.py"
+    maker.write_text("import sys, pathlib, tempfile\nwith tempfile.TemporaryDirectory() as d:\n    t = pathlib.Path(d) / 't'\n    t.write_text('made')\n"
+                     "    pathlib.Path(sys.argv[1]).write_text(t.read_text())\n", "utf-8")
+    command = (str(maker), str(step / "x"))
+    assert "not kept" not in run(step, out="x", command=command).stderr
+    assert "taken from the store" in run(step, out="x", command=command).stderr
 
 
 def test_each_step_says_in_the_tally_whether_it_was_reused(step):
