@@ -305,6 +305,8 @@ python -m ogl_ontology.duties GRAPH.json --out /tmp/duty
 
 It writes `kommune_duty_sections.jsonl` and a report. With version 2 of the reader it marks 514 sections in 92 laws of the December 2026 packs. Opplæringslova has most (69), then plan- og bygningsloven (56), barnevernsloven (49) and kommuneloven (41).
 
+**Central regulations** are read with the same words, as a method of its own (`duties/regulations.py`, issue #122): 719 sections in 208 regulations. The figures below are for laws. For regulations, two AI sessions read 160 drawn sections: 72 and 73 of 80 marked sections put a duty on a kommune, and so do 21 and 24 of 80 that are not marked, so it finds fewer than half (`lab/duty_regulation_test/`).
+
 **A marked section is a candidate for an editor.** It is not a service and not a link. The reader looks for a kommune, or a body or service of one, in five forms of words and knows nothing more.
 
 **How good it is, measured before anyone builds on it.** The reader was committed first, then the draw and the two questions. Then two readers judged 189 sections each: the builder session, which wrote the method, and the QA session, which did not see the builder's answers. The citations from the KOSTRA guide, and a mark for sections that give a right without a duty in words, were added together with the builder's answers and not before.

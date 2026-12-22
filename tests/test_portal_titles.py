@@ -38,7 +38,7 @@ NAMES = sorted(set(re.findall(r'name === "([a-z-]+)"', ROUTER)) - {"utforsk", "f
 ARGS = {"search": "section/barnehage*", "section": S1, "document": LAW, "eu-act": "32016r0679", "lab": S1, "kommune": "0301", "changed-doc": LAW, "duties-doc": LAW,
         "service-type": "service_type:proving", "service-area": "service_area:proving", "service-area-kommune": "service_area:proving/0301", "law-decision": "vedtak-202627-001",
         "screening-doc": f"{LAW}/regulations_under", "form": "service:brreg:1", "screening": "forms"}
-VIEWS = [name + ("/" + ARGS[name] if name in ARGS else "") for name in NAMES] + ["", "finnes-ikke"]
+VIEWS = [name + ("/" + ARGS[name] if name in ARGS else "") for name in NAMES] + ["", "finnes-ikke", "duties/forskrift"]
 
 
 @pytest.fixture(scope="module")
@@ -81,6 +81,11 @@ def test_the_tab_says_the_views_heading_and_the_front_page_keeps_the_sites_title
     # Some views share a heading today: a law's page, its duty candidates and its changed sections are all headed by the law's
     # name, and the screening lists by one question. The tab cannot tell those apart yet; most views it can.
     assert len(set(titles)) >= 20
+
+
+def test_the_duty_candidates_of_laws_and_of_regulations_are_two_views_with_names_of_their_own(found):
+    assert found["duties"]["h1"] == ["Paragrafer i lov som kan legge en plikt på kommunen"]
+    assert found["duties/forskrift"]["h1"] == ["Paragrafer i sentrale forskrifter som kan legge en plikt på kommunen"]
 
 
 def test_a_mark_beside_the_heading_is_not_part_of_the_tabs_title(found):
