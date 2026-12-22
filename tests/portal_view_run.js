@@ -25,7 +25,7 @@ const plain = node => typeof node === "string" ? node : node.nodeType === 3 ? no
   : { tag: node.tag, attrs: { ...node.attrs, ...(node.className ? { class: node.className } : {}) }, children: node.children.map(plain) };
 
 const context = vm.createContext({ document, console, location: { hash: "" } });
-const code = ["core.js", "front.js", "find.js", "lists.js", "ki.js", "explorer.js", "services.js", "brief.js"].map(part => fs.readFileSync(path.join(src, part), "utf8")).join("
+const code = ["core.js", "front.js", "find.js", "lists.js", "ki.js", "explorer.js", "services.js", "brief.js", "decision.js"].map(part => fs.readFileSync(path.join(src, part), "utf8")).join("
 ;
 ");
 const argument = JSON.parse(fs.readFileSync(argumentFile, "utf8"));

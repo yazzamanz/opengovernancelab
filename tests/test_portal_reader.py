@@ -362,7 +362,7 @@ def test_a_view_can_be_taken_along_as_a_note_and_as_a_brief_for_the_readers_own_
 
     page = portal_page(ROOT / "site" / "portal")
     assert 'if (name && name !== "search" && name !== "assistant" && name !== "bidra" && name !== "om-dataene" && name !== "lover") takeAway(name);' in page and 'name === "assistant" ? assistantView()' in page
-    assert '"Kopier som notat"' in page and '"Til KI-assistenten din"' in page and '"Kopier utdrag og oppgave"' in page
+    assert '"Kopier kort notat"' in page and '"Kopier alt på siden"' in page and '"Til KI-assistenten din"' in page and '"Kopier utdrag og oppgave"' in page
     assert 'node.matches(".tag") ? " [" + inner.trim() + "] "' in page                    # "Ikke validert" goes along, in brackets
     assert 'const LEFT_OUT = "button, input, select, textarea, svg, label, script, .takeaway, .trail, .not-in-note, [hidden]"' in page
     assert "Behold merkingen [Ikke validert] når du gjengir noe som har den." in page and "Kall ikke et lavere tall en innsparing." in page

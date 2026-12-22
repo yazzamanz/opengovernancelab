@@ -110,7 +110,7 @@ async function labView(id) {
     el("h1", { class: "small" }, "Lovlab: hva berøres hvis " + name + " i " + law + " endres?"),
     s.status !== "in_force" ? el("p", {}, el("span", { class: "tag strong" }, "Paragrafen er merket som opphevet i kilden")) : null,
     el("p", { class: "lead" }, "Lag for lag: det som er koblet til paragrafen i dataene. Laben sier hva noen må se på, ikke hva en endring vil bety."),
-    el("details", { class: "lawtext" }, el("summary", {}, "Paragrafens tekst"), s.text ? el("div", { class: "text" }, s.text) : el("p", { class: "soft" }, "Ingen tekst i datagrunnlaget for denne paragrafen.")),
+    el("details", { class: "lawtext", "data-in-full": "" }, el("summary", {}, "Paragrafens tekst"), s.text ? el("div", { class: "text" }, s.text) : el("p", { class: "soft" }, "Ingen tekst i datagrunnlaget for denne paragrafen.")),
     el("section", { class: "group" }, el("h2", { class: "small" }, "Hva tester du?"), el("p", { role: "group", "aria-label": "Hva som skjer med paragrafen" }, choose.change, " ", choose.repeal), list,
       el("p", {}, link("section/" + enc(s.id), "Se hver liste på paragrafens side"), " · ", link("document/" + enc(d.id), "Se hele " + law))),
     lines.length ? labAssumption(lines) : el("p", { class: "soft" }, (areas && areas.data.length ? "Tjenesteområdet paragrafen er koblet til, har ingen regnskapstall her" : "Paragrafen er ikke koblet til et tjenesteområde med regnskapstall") + ", så det er ikke noe å regne på. ", link("lab", "Se paragrafene som har tall")),
@@ -157,8 +157,8 @@ function kommuneNamed(kommuner, typed) {
 // choice the reader makes is kept: a kommune opened from someone's link does not take the place of their own.
 async function kommuneView(asked) {
   const code = asked || keep.get("kommune") || "alle";
-  const [whole, types, areas, duties, changed] = await Promise.all([/^\d{4}$/.test(code) ? api("/kommuner/" + enc(code)).catch(notThere) : null, api("/service-types"), api("/service-areas").catch(notThere), api("/duties", { limit: 1 }).catch(notThere),
-    changedAll().catch(notThere)]);
+  const [whole, types, areas, duties, changed, sheets] = await Promise.all([/^\d{4}$/.test(code) ? api("/kommuner/" + enc(code)).catch(notThere) : null, api("/service-types"), api("/service-areas").catch(notThere), api("/duties", { limit: 1 }).catch(notThere),
+    changedAll().catch(notThere), api("/decision-sheets").catch(notThere)]);
   const withFigures = areas ? areas.data.filter(a => a.cost_lines.length) : [];
   const kommuner = [];
   if (withFigures.length) for (let after = null, first = true; first || after; first = false) {
@@ -305,7 +305,7 @@ async function kommuneView(asked) {
         el("h1", { class: "small" }, chosen.name)), panel, el("span", { class: "tag draft merke-utkast" }, "Første utkast")),
       other ? el("p", { class: "note not-in-note" }, "Du ser på " + chosen.name + ". Din kommune er " + home.name + ". ", link("kommune/" + enc(home.code), "Gå til " + home.name), " ", mineNow) : !home ? el("p", { class: "not-in-note" }, mineNow) : null,
       foundHere || saved ? el("p", { role: "status", class: "not-in-note" }, foundHere ? "Du ser ut til å være i " + chosen.name + ". Feil kommune? Velg «Bytt kommune». " : null, saved ? chosen.name + " er lagret som din kommune i denne nettleseren." : null) : null,
-      said, picture || jumps, areaTable, changes, ahead ? el("details", { class: "servicegroup" }, el("summary", {}, "Alle tall for årene framover"), ahead) : null, overview, folded, notKnown(chosen.name, !!said), caveats(types));
+      said, decisionsFor(sheets, chosen.code), picture || jumps, areaTable, changes, ahead ? el("details", { class: "servicegroup" }, el("summary", {}, "Alle tall for årene framover"), ahead) : null, overview, folded, notKnown(chosen.name, !!said), caveats(types));
     if (picture) outlook.draw(picture, { whole: whole.data, lines: withFigures.flatMap(a => own[a.id] || []), name: chosen.name, code: chosen.code, economy, jumps });
     foot(...[types, areas, duties, whole].filter(Boolean));
     return;

@@ -82,7 +82,9 @@ def test_the_page_says_next_to_the_projection_that_80_and_over_is_the_projects_c
     _, api = built
     area = get(api, f"/v1/service-areas/{AREA}")["data"]
     lines = {l["cost_id"]: l for l in get(api, f"/v1/service-areas/{AREA}/kommuner/0301")["data"]["lines"]}
-    care = text(render("forecastOfLine", {"__args": [lines["cost:proving-annet"], "Oslo", area["links"]]}))
+    node = render("forecastOfLine", {"__args": [lines["cost:proving-annet"], "Oslo", area["links"]]})
+    care = text(node)
+    assert "prosjektets eget valg av planleggingsgruppe" in node["attrs"]["data-short"]   # the short note says it too (QA on PR 480)
     assert "I 2040 venter SSB 12 innbyggere 80 år og eldre i Oslo" in care and "hovedalternativet" in care
     assert "Loven setter ingen aldersgrense for disse tjenestene. 80 år og eldre er prosjektets eget valg av planleggingsgruppe" in care
     assert "også yngre mottar tjenestene" in care and "innsparing" not in care

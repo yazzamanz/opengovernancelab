@@ -353,6 +353,7 @@
   .figure.inline { font-size: 1.35rem; }
   .labresult { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; margin: 10px 0; }
   .takeaway { border: 1px solid var(--line); background: var(--panel); border-radius: 8px; padding: 10px 14px; margin: 36px 0 18px; }   /* stands last on the page */
+  .takeaway p > button { margin: 4px 0; }
   .takeaway p { margin: 6px 0; }
   .takeaway [hidden] { display: none; }
   .takeaway summary { cursor: pointer; padding: 10px 0; font-weight: 500; }
