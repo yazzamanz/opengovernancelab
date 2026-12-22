@@ -13,7 +13,7 @@ import pytest
 from ogl_publish.api import FORMS_LICENCE, ROUTES, Api, openapi
 from ogl_publish.build import Build, BuildFailed, Input, publish
 from ogl_publish.portal import page as portal_page
-from ogl_publish.steps import changedsections, changes, duties, euacts, forms, lawcases, lawgraph, origin, rundskrivcomments, screening, servicecosts, services
+from ogl_publish.steps import changedsections, changes, duties, euacts, forms, lawcases, lawgraph, origin, rundskrivcomments, screening, servicecosts, services, supervision
 from ogl_publish.store import load, open_readonly
 from ogl_publish.tables import Column, Table, TableError, write_table
 
@@ -116,6 +116,7 @@ FORM_LINKS = [
 ]
 
 
+supervision.FEWEST_OVER_A_KOMMUNE = 0   # likewise; tests/test_supervision.py has a law with such sections
 duties.FEWEST_CANDIDATES = 1   # the bound is for the laws whole; the tests' law has two sections
 DUTY = {"id": "kommune_duty:2001-01-01-1:paragraf-2", "section": S2, "law": LAW, "chapter_title": "Kapittel 1. Prøving", "levels": ["kommune", "fylkeskommune"],
         "statements": [{"sentence": "Kommunen og fylkeskommunen skal sørge for prøving.", "words": "Kommunen og fylkeskommunen skal", "form": "kommune", "paragraph": 1,
@@ -302,6 +303,7 @@ def make_build(tmp_path: Path, graph: dict | None = None, **stated) -> Build:
     servicecosts.run(build, {})
     services.run(build, {})
     duties.run(build, {})
+    supervision.run(build, {})
     rundskrivcomments.run(build, {"fewest_rundskriv_comments": 1})
     changedsections.run(build, {})
     screening.run(build, {})
@@ -1644,6 +1646,7 @@ def test_a_duty_candidate_is_shown_as_an_unreviewed_candidate_with_what_was_meas
     from ogl_publish.api import DUTIES_ARE, DUTIES_COMPARED, DUTIES_MEASURED
     laws = get(api, "/v1/duties")
     assert laws["data"] == [{"document_id": LAW, "title": laws["data"][0]["title"], "short_title": laws["data"][0]["short_title"], "sections": 2,
+                             "in_force_state": laws["data"][0]["in_force_state"], "in_force_next": laws["data"][0]["in_force_next"],
                              "candidates": 1, "naming_a_kommune": 1, "naming_a_fylkeskommune": 1}]
     assert laws["page"]["candidates"] == 1 and laws["page"]["laws"] == 1
     for body in (laws, get(api, f"/v1/documents/{LAW}/duties"), get(api, f"/v1/sections/{S2}/duties")):

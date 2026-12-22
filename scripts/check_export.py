@@ -99,6 +99,12 @@ def main(argv: list[str]) -> int:
             found = db.execute('SELECT section_id FROM "section_change_marking" WHERE in_note = ? ORDER BY section_id LIMIT 1', (in_note,)).fetchone()
             if found:
                 whole.append((f"/sections/{found[0]}/changes", {}))
+    if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'supervision_power'").fetchone():
+        most = db.execute('SELECT section_id FROM "supervision_power" GROUP BY section_id ORDER BY COUNT(*) DESC, section_id LIMIT 1').fetchone()
+        power_section = most[0] if most else section   # a build may have the table and no row; the answers must still be the same
+        supervision = [("/supervision-powers", {"limit": 200}), ("/supervision-powers", {"over": "kommune", "limit": 200}),
+                       ("/supervision-powers", {"power": "sanction", "limit": 50, "after": "50"}), (f"/sections/{power_section}/supervision-powers", {})]
+        whole += supervision
     requests += whole
     with tempfile.TemporaryDirectory() as scratch:
         wanted = Path(scratch) / "requests.json"
@@ -128,7 +134,7 @@ def main(argv: list[str]) -> int:
                 wrong.append(f"{route}: the answer differs")
             if route.startswith("/sections/") and route.endswith("/changes") and mine.get("page") != theirs.get("page"):
                 wrong.append(f"{route}: the year from which every act marks its changes differs")
-            if route in ("/catalogue-services", "/changed-sections") and mine["page"] != theirs["page"]:
+            if route in ("/catalogue-services", "/changed-sections", "/supervision-powers") and mine["page"] != theirs["page"]:
                 wrong.append(f"{route} {params}: the page differs")
             if route == "/law-decisions" and any(mine["page"].get(k) != theirs["page"].get(k) for k in ("sessions_read", "law_decisions", "next_after")):
                 wrong.append(f"{route}: the sessions read, the number of law decisions or the next page differ")
@@ -147,7 +153,7 @@ def main(argv: list[str]) -> int:
             if "referred-by" in route:
                 if mine["page"]["total_by_type"] != theirs["page"]["total_by_type"]:
                     wrong.append(f"{route}: totals per type differ")
-            elif route == "/duties" and any(mine["page"].get(k) != theirs["page"].get(k) for k in ("candidates", "candidates_outside_kommuneloven", "laws", "regulations")):
+            elif route == "/duties" and any(mine["page"].get(k) != theirs["page"].get(k) for k in ("candidates", "candidates_outside_kommuneloven", "laws", "regulations", "outside_counts")):
                 wrong.append(f"{route} {params}: the totals differ")
             elif "forms" in route or route == "/changes" or "screening" in route or route.endswith("duties"):
                 # the folder's reader pages by position and the API by key, so the cursors are not compared
