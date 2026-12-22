@@ -1,7 +1,7 @@
 // ---- reporting forms (Brønnøysund's Oppgaveregisteret) ---------------------------------------------------------
 // A build may be without forms; then these give nothing and the views leave the forms out.
 const licenceNotConfirmed = () => el("span", { class: "tag warn" }, "Lisens ikke bekreftet");
-async function formsOn(path) { try { return await all(path); } catch (error) { return null; } }
+const formsOn = path => all(path).catch(notThere);
 const formNode = l => ({ label: l.form_number || short(l.form_title, 22), sub: short(l.form_title, 28), hash: "form/" + enc(l.form_id), link: l });
 const formsWords = links => { const forms = new Set(links.map(l => l.form_id)), bodies = new Set(links.map(l => l.owner_name));
   return number(forms.size) + (forms.size === 1 ? " skjema fra " : " skjemaer fra ") + number(bodies.size) + (bodies.size === 1 ? " etat" : " etater"); };
@@ -137,7 +137,7 @@ function formsAnalysis(rows) {
 // law's page counts), and any other text is put in the field.
 async function formsView(outside, narrowed) {
   const onDocument = /^(law|forskrift):/.test(narrowed || "") ? narrowed : null;
-  const [body, links, named] = await Promise.all([everyRow("/forms"), everyRow("/form-links"), onDocument ? api("/documents/" + enc(onDocument)).catch(() => null) : null]);
+  const [body, links, named] = await Promise.all([everyRow("/forms"), everyRow("/form-links"), onDocument ? api("/documents/" + enc(onDocument)).catch(notThere) : null]);
   const all = formRows(body.data, links.data), rows = onDocument ? all.filter(r => r.documents.has(onDocument)) : all;
   const documentName = named ? docName(named.data.title, named.data.short_title) : onDocument;
   const owners = [...new Set(rows.map(r => r.owner_name).filter(Boolean))].sort((a, b) => a.localeCompare(b, "nb"));
@@ -360,7 +360,7 @@ function reportingOnSection(body) {
     body.data.map(r => [el("p", {}, "Ber om: " + asksWords(r) + (recipientWords(r) ? ". Mottaker etter ordene: " + recipientWords(r) : "") + "."), reportingSentences(r)]), el("p", {}, link("reporting", "Se alle paragrafene")), caveats(body));
 }
 async function reportingView() {
-  const none = () => null, [kor, drafts] = await Promise.all([everyRow("/kor-duties").catch(none), everyRow("/reporting-duties").catch(none)]);
+  const [kor, drafts] = await Promise.all([everyRow("/kor-duties").catch(notThere), everyRow("/reporting-duties").catch(notThere)]);
   if (!kor && !drafts) throw new Error("Dette bygget har ingen rapporteringsplikter");
   visit("Rapportering fra kommunen");
   const choice = (id, label, values, words) => { const s = el("select", { id }, el("option", { value: "" }, "Alle"), values.map(v => el("option", { value: v }, words ? words[v] : v))); return [s, el("label", { for: id }, label, s)]; };
