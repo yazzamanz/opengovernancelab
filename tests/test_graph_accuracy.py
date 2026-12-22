@@ -285,5 +285,6 @@ def test_the_page_marks_the_count_as_an_unvalidated_ai_draft_and_shows_no_share_
     assert 'name === "accuracy" ? accuracyView()' in page
     verdicts = {(r["verdict"], r["cause"]) for r in result()["references"] if r["verdict"]}
     assert all(f'"{v}/{c}"' in part for v, c in verdicts)   # every reason in the count has its sentence in Norwegian
+    assert part.count("Endret siden målingen: ") == 2 and "ikke regnet om" in part   # what was fixed after the count does not change the figures
     assert "about.generated_by.model" in part and "about.generated_by.agent" in part and "Ifølge KI-økten som telte" in part
     assert not re.search(r"nøyaktighet på \d|\d+ prosent", part)   # no figure is written into the page

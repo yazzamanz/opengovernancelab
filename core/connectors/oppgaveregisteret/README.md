@@ -21,8 +21,8 @@ The register gives each legal basis as a law title, Lovdata's date code (`LOV-20
 - **One link per law, per section and per regulation.** The link has the shape the public-service connector writes (`type: service_legal_link`), so the same resolver reads it.
 - **The Lovdata address is built from the date code, in the short form the register itself writes** (`https://lovdata.no/lov/2001-06-15-75/§17`, `https://lovdata.no/forskrift/2016-09-05-1035/§11`). It names the document by kind, date and number; no folder of Lovdata's site is guessed. The section numbers are read from the free text and added to it. `target_url_built_by: connector` marks a built address.
 - **An address the source wrote out itself is used as it is,** one link per address when the reference holds several.
-- **A section is read only after a `§` sign.** `18-9`, `kap. 6` and `§7.10` give no section; the link then points to the law. Numbers after "nr.", "ledd", "bokstav" and in brackets are not sections.
-- **A span of sections is not expanded.** `§§ 4-1 til 4-3` and `§§ 3 - 6` say from one section to another; which sections lie between is not in the reference. The span is kept as written (`spans_as_written`), the link points to the law, and `reference_may_be_a_span` is set and carried to the resolved link.
+- **A section is read after a `§` sign, or when the whole reference is numbers with a hyphen** (`9-3`, `6-7, 10-1, 10-2, 11-4`; issue #314). `reference_without_a_section_sign` still marks the link. `19`, `kap. 6` and `§7.10` give no section, since a number alone can be a chapter; the link then points to the law. `1-3` alone can be one section or three, so it is not read either and is marked `reference_may_be_a_span`. Numbers after "nr.", "ledd" (also `1-ledd`), "bokstav" and in brackets are not sections.
+- **A span of sections gives one link per section** (issue #314): `§§ 4-1 til 4-3`, `§ 7-5-10 til § 7-5-12` and `§§ 3 - 6` are counted out by the citation reader's rule (`expand_range`). The span is kept as written (`spans_as_written`), and a link to a section whose number the reference does not write has `section_between_the_ends_of_a_span`. A section with a letter between the ends (4-2a) is not known here and gets no link. A span that cannot be counted (`§§ 3a til 3c`, `§§ 4-1 til 5-3`) gives its two ends, with `reference_may_be_a_span` set and carried to the resolved link.
 - **`§§ 32-41` can be one section or a span.** It is kept as written, marked `reference_may_be_a_span`, and looked up as one section. If the law has no such section, the link stays at the law.
 - **A section of another document is not read.** In `§ 10 jf. forskrift 12. juni 2010 nr. 815 § 3` only `10` belongs to this law. A bare year (`2024`) is not a section.
 - **What the source wrote is kept beside what was read:** `title_as_written`, `date_code_as_written`, `reference_as_written`.
@@ -64,6 +64,17 @@ The table above is from the run without the regulations pack. With it (issue #89
 With both packs, 1,261 of the 2,202 links land on a section and 1,879 on a document in a pack. Seven law links that wrote a number alone after a double section sign are no longer looked up either; none of them had landed on a section, so the law figures above stand.
 
 The first run of this check gave 401 regulation sections. The law graph's parser then cut three-part section numbers to two ("§ 7-5-10" became 7-5; issue #100), so 45 links were not found and 8 came out ambiguous. With the parser mended, those 45 are found and nothing is ambiguous.
+
+The tables above are from before issue #314. The same 2,202 links, read again with the rules above against the packs of 19 December 2026:
+
+| | Before | After |
+|---|---|---|
+| Links | 2,202 | 2,280 |
+| Links that land on a section | 1,261 | 1,350 |
+| Links to a section 1 that skatteloven does not have, read from "1-ledd" | 7 | 0 |
+| Links whose reference is or may be a span that is not counted out | 34 | 19 |
+
+The register was not asked again: its statements were put together from the portal's `data/form_links.json`, which gives the same 2,202 links with the rules from before.
 
 ## Limits
 

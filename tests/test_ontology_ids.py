@@ -39,9 +39,8 @@ def test_canonical_eli_and_back(lov_id, eli):
 def test_every_law_in_the_pack_round_trips():
     laws = current_laws()
     assert len(laws) == 766
-    stated = {lov_id: eli for lov_id, eli in laws.items() if eli}
-    assert len(stated) == 765
-    for lov_id, eli in stated.items():
+    assert all(laws.values())  # every law's header states its ELI
+    for lov_id, eli in laws.items():
         assert ids.canonical_eli(lov_id) == eli
         assert ids.lov_id_from_eli(eli) == ("lov", lov_id)
     assert len({ids.canonical_eli(lov_id) for lov_id in laws}) == 766  # no two laws share an ELI
@@ -217,8 +216,7 @@ def test_law_outside_the_pack_is_reported_not_resolved():
 
 
 def test_law_whose_header_has_no_eli_gets_the_rule_eli():
-    assert current_laws()["2023-12-20-110"] is None
-    got = resolve_legal_ref("LOV-2023-12-20-110")
+    got = resolve_legal_ref("LOV-2023-12-20-110", laws={"2023-12-20-110": None})
     assert (got["status"], got["eli_source"]) == ("resolved", "rule")
     assert got["eli"] == "https://lovdata.no/eli/lov/2023/12/20/110"
 
@@ -539,6 +537,13 @@ def test_the_pinned_titles_come_from_the_same_pack_as_the_ids():
     assert set(pinned["names"]) == set(pinned["laws"])
     assert pinned["names"]["2008-06-27-71"] == {"title": "Lov om planlegging og byggesaksbehandling (plan- og bygningsloven)",
                                                 "short_title": "Plan- og bygningsloven – pbl"}
+    assert [lov_id for lov_id, n in pinned["names"].items() if not n["title"]] == []
+
+
+def test_the_law_with_the_longest_header_is_cited_by_name():
+    # Its short title starts 8 300 bytes into the file; the builder read 8 000, and missed its ELI too (issue #322).
+    got = resolve_legal_ref("Endringslov til konfliktrådsloven, straffeloven mv kapittel I")
+    assert (got["lov_id"], got["form"], got["eli_source"]) == ("2023-12-20-110", "name", "pack")
 
 
 def test_the_reference_builder_keeps_the_title_and_short_title_from_each_header(tmp_path):
@@ -560,6 +565,23 @@ def test_the_reference_builder_keeps_the_title_and_short_title_from_each_header(
     assert built["names"] == {"2005-06-17-64": {"title": "Lov om barnehager (barnehageloven) & mer", "short_title": "Barnehageloven – bhl"}}
 
 
+def test_the_law_builder_reads_a_title_far_into_a_long_header(tmp_path):
+    import importlib.util
+    import io
+    script = Path(__file__).resolve().parents[1] / "core/connectors/public_services/lab/build_law_reference.py"
+    spec = importlib.util.spec_from_file_location("build_law_reference", script)
+    builder = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(builder)
+    body = ('<header><dd class="dokid">NL/lov/2005-06-17-64</dd><dd class="eli">/eli/lov/2005/06/17/64</dd>' + "<li>LOV-2005-06-17-62</li>" * 1000
+            + '<dd class="title">Lov om barnehager</dd></header><dd class="titleShort">not the header</dd>').encode()
+    pack = tmp_path / "pack.tar.bz2"
+    with tarfile.open(pack, "w:bz2") as archive:
+        member = tarfile.TarInfo("nl/nl-20050617-064.xml")
+        member.size = len(body)
+        archive.addfile(member, io.BytesIO(body))
+    assert builder.build(pack, "2026-12-19T02:31:00Z")["names"] == {"2005-06-17-64": {"title": "Lov om barnehager", "short_title": None}}
+
+
 def test_the_regulation_builder_reads_a_title_far_into_a_long_header(tmp_path):
     import importlib.util
     import io
@@ -578,3 +600,10 @@ def test_the_regulation_builder_reads_a_title_far_into_a_long_header(tmp_path):
     assert record["names"] == {"2004-06-01-931": ["Forskrift om prøver", None]}
     builder.write_regulations(record, tmp_path / "out.json")
     assert json.loads((tmp_path / "out.json").read_text("utf-8")) == record
+
+
+def test_a_chapter_keeps_its_letter_written_with_a_space_or_after_a_roman_number():
+    # Issue #323: "kapittel 5 a" is not chapter 5. Laws write such chapters "Kapittel 5 a." and "Kap. II A.".
+    assert resolve_legal_ref("folketrygdloven kapittel 11 a")["places"] == [{"chapter": "11a"}]
+    assert resolve_legal_ref("veglova kapittel II A")["places"] == [{"chapter": "IIA"}]
+    assert resolve_legal_ref("folketrygdloven kapittel 11 o.l.")["places"] == [{"chapter": "11"}]

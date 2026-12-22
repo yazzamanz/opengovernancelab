@@ -659,7 +659,7 @@
 "2023-12-20-104": "https://lovdata.no/eli/lov/2023/12/20/104",
 "2023-12-20-107": "https://lovdata.no/eli/lov/2023/12/20/107",
 "2023-12-20-108": "https://lovdata.no/eli/lov/2023/12/20/108",
-"2023-12-20-110": null,
+"2023-12-20-110": "https://lovdata.no/eli/lov/2023/12/20/110",
 "2023-12-20-96": "https://lovdata.no/eli/lov/2023/12/20/96",
 "2024-01-12-1": "https://lovdata.no/eli/lov/2024/01/12/01",
 "2024-01-12-2": "https://lovdata.no/eli/lov/2024/01/12/02",
@@ -3404,8 +3404,8 @@
 "title": "Lov om digital sikkerhet (digitalsikkerhetsloven)"
 },
 "2023-12-20-110": {
-"short_title": null,
-"title": null
+"short_title": "Endringslov til konfliktrådsloven, straffeloven mv",
+"title": "Lov om endringer i konfliktrådsloven, straffeloven og straffeprosessloven mv. (strafferettslige reaksjoner for ungdom og varetekt med elektronisk kontroll)"
 },
 "2023-12-20-96": {
 "short_title": "Endringslov til lov om avgift på utslipp av CO2",

@@ -196,7 +196,8 @@ function dataTable(caption, columns, rows, options) {
   return node;
 }
 function show(...nodes) { view.replaceChildren(...nodes.flat(4).filter(n => n !== null && n !== undefined && n !== false)); }
-function fail(error) { show(el("p", { class: "error", role: "alert" }, "Det gikk ikke: " + error.message)); foot(null); }
+// A view that could not be made is a view too: it has a heading, so the tab and a screen reader say that it failed.
+function fail(error) { show(el("h1", { class: "small" }, "Det gikk ikke"), el("p", { class: "error", role: "alert" }, error.message)); foot(null); }
 
 // Whether a law or regulation was in force on the day of Lovdata's pack (issue #255). The build reads Lovdata's own field
 // "I kraft fra" against that day (ogl_publish.inforce); the page says what the field says, with the day, and adds nothing.
@@ -247,4 +248,11 @@ function repealNotes(d) {
       d.will_repeal.map((x, i) => [i ? ", " : "", named(x)]), ". Til da står " + (d.will_repeal.length === 1 ? "den" : "de") + " i Lovdatas data over gjeldende regler."));
   }
   return out.length ? el("div", {}, out) : null;
+}
+// Lovdata's link goes to another document, but the words beside it name none, and the document it stands in has a
+// section with the same number (issue #313). A mark: the link is shown as Lovdata has it.
+function ownNumberNote(row) {
+  return row.own_section_number == null ? null : el("div", { class: "soft" }, el("span", { class: "tag warn" }, "Usikker lenke"),
+    "Henvisningen følger Lovdatas lenke. Ordene ved siden av nevner ikke et annet dokument, og ", docName(row.from_document_title, row.from_document_short_title),
+    " har selv en " + sectionHead(row.own_section_number) + ". Lenken kan gå til feil dokument. Den er merket, ikke rettet.");
 }

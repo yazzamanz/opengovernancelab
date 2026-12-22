@@ -174,39 +174,57 @@ async function home() {
 // A citation such as "matloven § 7" (issue #223): the section it names, put above the word hits. The route /cite reads
 // the name against the titles, short titles and ids in the build; nothing is guessed, so no match gives no block.
 const citeId = id => (id.startsWith("law:") ? "LOV-" : "FOR-") + id.slice(id.indexOf(":") + 1).replace(/-0$/, "");
+// The query names a chapter: "kapittel 20", "kap. 3" (issue #323). /cite decides whether it is a citation.
+const CITES = /§|(?<![\p{L}\p{N}_])kap(?:it(?:tel(?:et)?|let|lene|ler|la))?(?![\p{L}\p{N}_])\.?\s*[\dIVXLC]/iu;
+// A chapter's title without its own number, which the link says: "Kapittel 28 A. Rett til innsyn" is "Rett til innsyn", and "2det kapitel. Om fuldmagt." is "Om fuldmagt.".
+const chapterTitle = c => String(c.title || "").replace(new RegExp("^(?:kap\\p{L}*\\.?\\s*)?" + c.number.replace(/(.)(\p{L})$/u, "$1\\s*$2") + "(?:[a-zæøå]{0,4}\\.?\\s*kapit(?!al)\\p{L}*|(?![\\p{L}\\p{N}]))[\\s.:–-]*", "iu"), "");
 function citationBlock(cite) {
   if (!cite || !cite.documents || !cite.documents.length) return null;
-  const numbers = cite.numbers && cite.numbers.length ? cite.numbers : [cite.number];  // a list or range names more than one (issue #253)
-  const head = cite.sections.length ? sectionHead(cite.sections[0].number) : numbers.length > 1 ? "§§ " + numbers.join(", ") : sectionHead(numbers[0]);
-  // Words the reading stopped at, such as a chapter or a second law, are shown and never dropped without a word (issue #319).
+  const numbers = cite.numbers && cite.numbers.length ? cite.numbers : cite.number ? [cite.number] : [];  // a list or range names more than one (issue #253)
+  const asked = cite.chapter_numbers || [], chapters = cite.chapters || [];
+  // What the document does not have is said, number by number for chapters; a long range is cut short.
+  const held = new Set(chapters.map(c => c.number.toLowerCase())), lacking = asked.filter(n => !held.has(n.toLowerCase()));
+  const lacks = [!cite.sections.length && numbers.length ? "ingen " + (numbers.length > 1 ? "§§ " + numbers.join(", ") : sectionHead(numbers[0])) : null,
+    lacking.length ? "ikke noe kapittel " + lacking.slice(0, 5).join(", ") + (lacking.length > 5 ? " og " + number(lacking.length - 5) + " til" : "") : null].filter(Boolean).join(" og ");
+  // Words the reading stopped at, such as a second law, are shown and never dropped without a word (issue #319).
   const unread = cite.unread && cite.unread.length ? el("p", {}, "Ikke lest som del av henvisningen: «" + cite.unread.join("», «") + "».") : null;
-  if (!cite.sections.length) {
+  if (!cite.sections.length && !chapters.length) {
     return el("div", { class: "cite" }, el("p", {}, "Fant ", cite.documents.map((d, i) => [i ? ", " : "", link("document/" + enc(d.id), docName(d.title, d.short_title)), inForceTag(d.in_force_state, d.in_force_next, d.kind) ? [" ", inForceTag(d.in_force_state, d.in_force_next, d.kind)] : null]),
-      ", men datagrunnlaget har ingen ", head, " der. Treffene under er fra ordsøket."), unread);
+      ", men datagrunnlaget har ", lacks, " der. Treffene under er fra ordsøket."), unread);
   }
   // The note on a number that stands twice is for that, not for the sections of a list: "§§ 11-10 og 11-11" names two.
   const several = new Set(cite.sections.map(s => s.number)).size < cite.sections.length;
+  const severalChapters = held.size < chapters.length;
+  // Two documents can share a name (the forvaltningsloven of 1967 and of 2025); the id as Lovdata writes it tells them apart.
+  const which = row => [cite.documents.length > 1 ? [" ", el("span", { class: "soft id" }, "(" + citeId(row.document_id) + ")")] : null];
+  const inForce = row => { const tag = inForceTag(row.document_in_force_state, row.document_in_force_next, kindOfId(row.document_id)); return tag ? [" ", tag] : null; };
+  const readAs = [numbers.length ? (numbers.length > 1 ? "flere paragrafer" : "en paragraf") : null, asked.length ? (asked.length > 1 ? "flere kapitler" : "et kapittel") : null].filter(Boolean).join(" og ");
   return el("div", { class: "cite" },
     el("ul", { class: "list" }, cite.sections.map(s => el("li", {},
-      link("section/" + enc(s.id), "Gå til " + docName(s.document_title, s.document_short_title) + " " + sectionHead(s.number)),
-      // Two documents can share a name (the forvaltningsloven of 1967 and of 2025); the id as Lovdata writes it tells them apart.
-      cite.documents.length > 1 ? [" ", el("span", { class: "soft id" }, "(" + citeId(s.document_id) + ")")] : null,
+      link("section/" + enc(s.id), "Gå til " + docName(s.document_title, s.document_short_title) + " " + sectionHead(s.number)), which(s),
       sectionOwnTitle(s.number, s.title) ? el("span", { class: "soft" }, " " + sectionOwnTitle(s.number, s.title)) : null,
-      s.status && s.status !== "in_force" ? el("span", { class: "tag" }, "opphevet paragraf") : null,
-      inForceTag(s.document_in_force_state, s.document_in_force_next, kindOfId(s.document_id)) ? [" ", inForceTag(s.document_in_force_state, s.document_in_force_next, kindOfId(s.document_id))] : null))),
+      s.status && s.status !== "in_force" ? el("span", { class: "tag" }, "opphevet paragraf") : null, inForce(s))),
+    // A chapter has no page of its own: the link opens its first section, and the line says so.
+    chapters.map(c => el("li", {},
+      link(c.first_section_id ? "section/" + enc(c.first_section_id) : "document/" + enc(c.document_id), "Gå til " + docName(c.document_title, c.document_short_title) + " kapittel " + c.number), which(c),
+      chapterTitle(c) ? el("span", { class: "soft" }, " " + chapterTitle(c)) : null, inForce(c),
+      el("div", { class: "soft" }, c.first_section_id ? "Lenken åpner " + (c.sections > 1 ? "den første av " + number(c.sections) + " paragrafer" : "den ene paragrafen") + " i kapitlet, " + sectionHead(c.first_section_number) + "."
+        : "Kapitlet har ingen paragrafer i datagrunnlaget. Lenken åpner dokumentet.")))),
+    lacks ? el("p", {}, "Datagrunnlaget har " + lacks + " der.") : null,
     // Two laws of one name where one is not in force (the forvaltningslov of 1967 and of 2025): say which is in force (issue #255).
     cite.documents.some(d => d.in_force_state === "not_in_force") && cite.documents.some(d => d.in_force_state !== "not_in_force")
       ? el("p", {}, "Av dokumentene med dette navnet er ", cite.documents.filter(d => d.in_force_state === "not_in_force").map((d, i) => [i ? ", " : "", citeId(d.id)]),
           " vedtatt, men ikke i kraft ifølge Lovdatas data. Treffet i det som er i kraft, står først.") : null,
     unread,
     several ? el("p", { class: "soft" }, "Nummeret står mer enn én gang, i en del eller et vedlegg som begynner på nytt eller i flere dokumenter med samme navn. Alle vises.") : null,
-    el("p", { class: "soft" }, "Lest som en henvisning til " + (numbers.length > 1 ? "flere paragrafer" : "en paragraf") + ". Treffene under er fra ordsøket."));
+    severalChapters ? el("p", { class: "soft" }, "Kapittelnummeret står mer enn én gang, i en del eller et vedlegg med egne kapitler eller i flere dokumenter med samme navn. Alle vises.") : null,
+    el("p", { class: "soft" }, "Lest som en henvisning til " + readAs + ". Treffene under er fra ordsøket."));
 }
 
 async function search(where, q) {
   document.getElementById("q").value = q; document.getElementById("in").value = where;
   // A citation is looked up beside the word search; an answer without one, or an error from it, leaves the word hits alone.
-  const citing = q.includes("§") ? api("/cite", { q }).catch(() => null) : null;
+  const citing = CITES.test(q) ? api("/cite", { q }).catch(() => null) : null;
   const body = await api("/search", { q, in: where, limit: 50 });
   const cited = citing ? citationBlock((await citing || {}).data) : null;
   const items = body.data.map(row => where === "section"
@@ -214,7 +232,7 @@ async function search(where, q) {
          row.status && row.status !== "in_force" ? el("span", { class: "tag" }, "opphevet paragraf") : null, inForceTag(row.document_in_force_state, null, kindOfId(row.document_id)),
          el("div", { class: "soft" }, marked(row.snippet)), el("div", { class: "crumbs" }, link("document/" + enc(row.document_id), docName(row.document_title, row.document_short_title))))
     : el("li", {}, el("span", { class: "tag" }, KIND[row.kind] || row.kind), link("document/" + enc(row.id), row.title), " ", inForceTag(row.in_force_state, null, row.kind)));
-  show(cited, el("h2", {}, body.data.length + (body.data.length === 50 ? " første treff" : " treff") + " på «" + q + "»"),
+  show(cited, el("h1", { class: "small" }, body.data.length + (body.data.length === 50 ? " første treff" : " treff") + " på «" + q + "»"),
     body.data.length ? el("ul", { class: "list" }, items) : el("p", {}, "Ingen treff. Søket finner ord slik de er skrevet i teksten, på bokmål eller nynorsk, og gjetter ikke på andre former. En stjerne til slutt finner ord som begynner slik."), caveats(body));
   foot(body);
 }
@@ -227,7 +245,7 @@ function referenceItem(row, incoming) {
     row.to_kind === "section" ? [" ", link("section/" + enc(row.to_id), sectionHead(row.to_section_number))] : null);
   else to = el("span", {}, row.citation || row.href || "ukjent mål", " ", el("span", { class: "tag" }, "ikke plassert på et dokument i datagrunnlaget"));
   return el("li", {}, el("span", { class: "tag" }, TYPE[row.type] || row.type), incoming ? from : to,
-    el("div", { class: "soft" }, "Lest fra: ", row.evidence || "ikke oppgitt"));
+    el("div", { class: "soft" }, "Lest fra: ", row.evidence || "ikke oppgitt"), ownNumberNote(row));
 }
 
 async function references(container, path, incoming, type) {

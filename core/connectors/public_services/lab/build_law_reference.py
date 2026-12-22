@@ -40,12 +40,13 @@ def _text(match: re.Match[str] | None) -> str | None:
     return re.sub(r"\s+", " ", text).strip() or None
 
 
-def _heads(pack: Path, size: int = 8000) -> Iterator[str]:
-    """The first ``size`` bytes of each file in the pack, where the header is."""
+def _heads(pack: Path) -> Iterator[str]:
+    """The whole header of each file in the pack, up to ``</header>``. A document issued under many sections, or one that
+    changes many acts, can have its title 13 000 bytes in (issues #319, #322). A file without the tag is given whole."""
     with tarfile.open(pack) as archive:
         for member in archive:
             if member.isfile():
-                yield archive.extractfile(member).read(size).decode("utf-8", "replace")
+                yield archive.extractfile(member).read().partition(b"</header>")[0].decode("utf-8", "replace")
 
 
 def _pack(pack: Path, url: str, last_modified: str, members: int) -> dict:
@@ -76,9 +77,8 @@ def build_regulations(pack: Path, last_modified: str) -> dict:
     """``names`` is ``lov_id -> [title, short_title]``, one regulation to a line in the file."""
     names: dict[str, list[str | None]] = {}
     members = 0
-    for start in _heads(pack, 200_000):  # a regulation issued under many sections can have its title 13 000 bytes in
+    for head in _heads(pack):
         members += 1
-        head = start.partition("</header>")[0]
         if dokid := REGULATION_DOKID.search(head):
             names[dokid.group(1)] = [_text(TITLE.search(head)), _text(SHORT_TITLE.search(head))]
     return {**_pack(pack, REGULATIONS_URL, last_modified, members), "regulation_count": len(names), "names": dict(sorted(names.items()))}

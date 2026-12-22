@@ -139,6 +139,16 @@ The second reading changed none of them. Of the 58 references the count found, 3
 - **Three stated bases stop at the document.** Two forms write "§ 8-16, 1-ledd", which the connector reads as section 1. One writes "9-3" without a section sign.
 - **Two spans lose their middle.** "§ 7-5-10 til § 7-5-12" and "§ 7-10-34 til § 7-10-37" have a link to the first and the last section, and none to those between.
 
+## What has changed since
+
+The faults became issues #312, #313 and #314. The published figures are from before any of them was fixed.
+
+- **#313 is closed.** A link whose words can as well mean the document's own section now carries `own_section_number`. The graph still follows it. `compare` on a graph made after that change gives the same answer for the whole sample, and the four wrong references carry the mark.
+- **#314 is closed.** The reader of forms now reads "§ 8-16, 1-ledd" as section 8-16, reads "9-3", and gives every section of a span a link. All five faults in part 2 were of these kinds.
+- **#312 is open.**
+
+The figures for part 2 are not counted again on this sample. The reader was corrected with these very cases in hand, so a better figure here would not show that it is better elsewhere. A new figure needs a new draw, with another salt.
+
 ## The files
 
 - `sample.json`: what was drawn, and the checksums of the packs and of the form links.
