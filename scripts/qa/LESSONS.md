@@ -141,3 +141,15 @@ A sticky header (z-index 20) covered the skip link (z-index 10) from 1152 px up:
 ## 2026-12-22 — wait on label and sha, not on a count of DONE lines
 
 A wait that counted `DONE P3…` lines stopped before all of them were written, and label N1 had old lines from 21 Dec. Always wait for `DONE <LABEL> <sha7>` of the branch you built.
+
+## 2026-12-22: a batch run started before its reviews were back (X1, X2)
+
+What happened: QA started one test run over eight PRs while four review subagents were still reading them. Two PRs then failed review (#383 on a count, #373 on a sentence left behind), and each failure made the tested tree useless for merging: merge_batch.sh merges only a tree that was tested whole. Two runs of about 20 minutes each were thrown away.
+
+Check: with more than three PRs in a batch, wait for the diff reads and the reviewers' blocking points before starting the full chain. Start it at once only for PRs that have already passed a read.
+
+## 2026-12-22: a label used again, a day later
+
+What happened: an old line "DONE X2 d46a9b4" from 21 Dec was in chain.log when a new run X2 started. A wait on the label alone would have taken it for the new run.
+
+Check: before starting a chain, `grep -c "DONE <LABEL> " $QA_HOME/logs/chain.log` must give 0. Always wait on the label and the sha together.
