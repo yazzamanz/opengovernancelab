@@ -325,6 +325,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         f": {', '.join(too_common)}. In a search with other words, the other words decide." if too_common else "; no word in this build does.")
     local = {too_common_en: f"Et ord som står i mer enn {TOO_COMMON} paragrafer, søkes det ikke etter" + (
         f": {', '.join(too_common)}. I et søk med andre ord er det de andre ordene som avgjør." if too_common else "; ingen ord i dette bygget gjør det.")}
+    duty_marks = (("law", ""), ("forskrift", "_in_regulations"))  # reader.js names what it asks for with these
     caveats = {
         "section": [api.NOT_LEGAL_ADVICE, api.CURRENT_LAW_ONLY],
         "references": [api.REFERENCES_COVER, api.CURRENT_LAW_ONLY],
@@ -345,8 +346,8 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "service_area_kommuner": [api.SERVICE_FIGURES], "service_area_kommune": [api.FORECAST_IS, api.COST_ELEMENTS, api.SERVICE_FIGURES],
         "screening": [api.SCREENING_IS, api.SCREENING_OVERLAP, api.SCREENING_LIMITS, api.CURRENT_LAW_ONLY] + ([api.FORMS_LICENCE] if has_forms else []) + ([api.DUTIES_ARE] if has_duties else []),
         "document_screening": [api.SCREENING_IS, api.SCREENING_OVERLAP, api.SCREENING_LIMITS] + ([api.FORMS_LICENCE] if has_forms else []) + ([api.DUTIES_ARE] if has_duties else []),
-        "duties": [api.DUTIES_ARE, api.DUTIES_MEASURED, api.CURRENT_LAW_ONLY],
-        "document_duties": [api.DUTIES_ARE, api.DUTIES_MEASURED],
+        **{"duties" + mark: [api.DUTIES_ARE, api.DUTIES_BY_KIND[kind][1], api.DUTIES_COMPARED, api.CURRENT_LAW_ONLY] for kind, mark in duty_marks},
+        **{"document_duties" + mark: [api.DUTIES_ARE, api.DUTIES_BY_KIND[kind][1]] for kind, mark in duty_marks},
         "forms": [api.FORMS_ARE, api.FORMS_LICENCE],
         "forms_list": [api.FORMS_ARE, api.FORMS_LICENCE],
         "form": [api.FORMS_ARE, api.FORMS_NOT_IN_PACK, api.FORMS_LICENCE],
@@ -369,7 +370,8 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
                        "service_area_kommuner": provenance("service_area_cost_kommune"),
                        **({"service_area_kommune": provenance(*api.FORECAST_TABLES)} if has_service_areas and api._has_table(db, "service_area_forecast_kommune") else {}),
                        "law_decisions": provenance("storting_case_decision", "storting_case"), "law_decision": provenance("storting_case_decision", "storting_case", "storting_vote"),
-                       "duties": provenance("duty_candidate", "document"), "document_duties": provenance("duty_candidate", "section"),
+                       **{"duties" + mark: provenance("duty_candidate", "document") for _, mark in duty_marks},
+                       **{"document_duties" + mark: provenance("duty_candidate", "section") for _, mark in duty_marks},
                        "screening": provenance("document_indicator", "document"), "document_screening": provenance("section_indicator", "section"), "forms_list": provenance("form"),
                        "forms": provenance("form_link", "form"), "form": provenance("form", "form_link"), "forms_outside": provenance("form_link", "form"), "form_links": provenance("form_link", "form"),
                        "explore": provenance(*api.EXPLORE_TABLES),
@@ -391,9 +393,10 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "statements": {"references": api.ASSERTED, "eu_acts": api.EU_STATEMENTS, "changes": api.ASSERTED, "section_changes": api.ASSERTED,
                        "document_changes": api.ASSERTED, "document_origin": api.ASSERTED, "law_decisions": api.ASSERTED, "law_decision": api.ASSERTED, "service_areas": api.CURATED, "service_area": api.CURATED, "service_types": api.CURATED_TYPES, "service_type": api.CURATED_TYPES,
                        "catalogue_services": api.ASSERTED, "kostra_functions": api.KOSTRA_STATEMENTS, "changed_sections": api.CHANGED_STATEMENTS, "document_changed_sections": api.CHANGED_STATEMENTS,
-                       "service_area_kommuner": api.COUNTED_FROM_SSB, "service_area_kommune": api.FORECAST_STATEMENTS, "screening": api.COUNTED, "document_screening": api.COUNTED, "duties": api.SUGGESTED, "document_duties": api.SUGGESTED, "forms": api.FORMS_STATEMENTS, "forms_list": api.FORMS_STATEMENTS, "form": api.FORMS_STATEMENTS,
+                       "service_area_kommuner": api.COUNTED_FROM_SSB, "service_area_kommune": api.FORECAST_STATEMENTS, "screening": api.COUNTED, "document_screening": api.COUNTED, "forms": api.FORMS_STATEMENTS, "forms_list": api.FORMS_STATEMENTS, "form": api.FORMS_STATEMENTS,
                        "forms_outside": api.FORMS_STATEMENTS, "form_links": api.FORMS_STATEMENTS, "explore": api.EXPLORE_STATEMENTS,
-                       "section_comments": api.ASSERTED},
+                       "section_comments": api.ASSERTED,
+                       **{name + mark: api.DUTIES_BY_KIND[kind][0] for name in ("duties", "document_duties") for kind, mark in duty_marks}},
         "notes": manifest["notes"],
         "tables": [{k: t[k] for k in ("table", "rows", "sha256")} for t in manifest["tables"]],
     })

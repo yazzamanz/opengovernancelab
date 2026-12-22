@@ -1252,7 +1252,7 @@ COUNTED = {"link_class": "asserted", "review_status": None,
 SCREENING_BY = ("regulations_under", "referring_documents", "references_from_others", "acts_in_notes", "forms", "duty_candidates")
 
 
-DUTIES_ARE = ("A candidate is a section of a law where a program found words that may put a duty on a kommune or fylkeskommune (\"Kommunen skal …\"), "
+DUTIES_ARE = ("A candidate is a section of a law or a central regulation where a program found words that may put a duty on a kommune or fylkeskommune (\"Kommunen skal …\"), "
               "on a body or service of one (\"Kommunestyret skal …\", \"Barnevernstjenesten skal …\"), or in a passive that names it. "
               "The program reads the words and nothing else. It does not know what a possible duty is about, or whether the "
               "sentence is an exception or a condition. No row is reviewed, and no lawyer has judged a section: this is a draft for a person "
@@ -1262,9 +1262,23 @@ DUTIES_MEASURED = ("Measured on 21 December 2026, for version 2 of the program, 
                    "also marks, and on all the 98 that only the second version marks, where 96 and 97 do. The writer had seen most of those 98 before, so that part is "
                    "not a test on unseen sections. Of 60 drawn sections that name a kommune or a body of one and are not marked, 5 and 7 put a duty on one all the "
                    "same, so the list lacks sections: a law may say \"a plan shall be made\" and not by whom, and the program does not know every body of a kommune, "
-                   "such as the election board. A section that only gives a person a right is not found. Regulations are not read.")
+                   "such as the election board. A section that only gives a person a right is not found. These figures are for laws and say nothing about regulations.")
+DUTIES_MEASURED_IN_REGULATIONS = (
+    "Measured on 22 December 2026, on central regulations alone, by two AI sessions that read apart, one of them the session that set the program up for regulations: of 80 drawn "
+    "marked sections, 72 and 73 put a duty on a kommune (the range of the estimate is 81 to 96 per cent). Of 80 drawn sections that name a kommune and are not marked, 21 and 24 "
+    "do so all the same. Multiplied up, the program finds fewer than half of the sections with such a duty, about 44 to 47 per cent (range 37 to 57). So this list lacks about as "
+    "many sections as it has. Delegations, instructions and regulations that only change other rules are not read, and neither are local regulations.")
+DUTIES_COMPARED = (
+    "Outside counts, set beside this list and not equal to it: students working for the ministry (KDD) found at least 420 tasks in laws and 564 in regulations (Menon 46/2022 p. 18), "
+    "leaving out duties under kommuneloven and duties every employer or public body has. NOU 2023: 9 found at least 450 in laws and 550 in regulations (cited in NOU 2026: 1 p. 27), "
+    "where what it leaves out is not stated. They count tasks and this list counts sections: one section can hold several tasks, and one task can rest on several sections. "
+    "A number close to theirs does not show that the list is complete, and none of them is a target.")
 SUGGESTED = {"link_class": "suggested", "review_status": "unreviewed", "method": "subject_beside_duty_verb, version 2",
              "meaning": "found by this project's program from the words of the law; a candidate for a person to judge, never a statement of what the law requires"}
+SUGGESTED_IN_REGULATIONS = {**SUGGESTED, "method": "subject_beside_duty_verb_in_regulations, version 1",
+                            "meaning": "found by this project's program from the words of the regulation; a candidate for a person to judge, never a statement of what the regulation requires"}
+# What an answer about candidates says of itself, by the kind of document they stand in: the two were measured apart.
+DUTIES_BY_KIND = {"law": (SUGGESTED, DUTIES_MEASURED), "forskrift": (SUGGESTED_IN_REGULATIONS, DUTIES_MEASURED_IN_REGULATIONS)}
 DUTY_ROW = ('SELECT c.*, s.number AS section_number, s.title AS section_title, s.ordinal, d.title AS document_title, d.short_title AS document_short_title '
             'FROM "duty_candidate" AS c JOIN "section" AS s ON s.id = c.section_id JOIN "document" AS d ON d.id = c.document_id')
 
@@ -1306,40 +1320,48 @@ def _has_duties(request: Request) -> None:
 
 def _duty(row: dict[str, Any]) -> dict[str, Any]:
     return dict(row, statements=json.loads(row["statements"]) if isinstance(row["statements"], str) else row["statements"],
-                also_states_a_right=bool(row["also_states_a_right"]), every_statement_followed_by_not=bool(row["every_statement_followed_by_not"]))
+                also_states_a_right=bool(row["also_states_a_right"]), every_statement_followed_by_not=bool(row["every_statement_followed_by_not"]),
+                under_kommuneloven=bool(row["under_kommuneloven"]))
 
 
 def duties(request: Request) -> Answer:
-    """The laws that have a candidate, most candidates first (value case 9, a draft)."""
+    """The laws, or the central regulations, that have a candidate, most candidates first (value case 9, a draft)."""
     _has_duties(request)
+    kind = request.get("kind") or "law"
+    if kind not in DUTIES_BY_KIND:
+        raise ApiError(400, "kind must be law or forskrift")
+    statements, measured = DUTIES_BY_KIND[kind]
     start = _offset(request)
     rows = request.rows('SELECT c.document_id, d.title, d.short_title, d.sections, COUNT(*) AS candidates, '
                         "SUM(c.levels != 'fylkeskommune') AS naming_a_kommune, SUM(c.levels != 'kommune') AS naming_a_fylkeskommune "
-                        'FROM "duty_candidate" AS c JOIN "document" AS d ON d.id = c.document_id GROUP BY c.document_id '
-                        "ORDER BY candidates DESC, c.document_id LIMIT ? OFFSET ?", (request.limit + 1, start))
+                        'FROM "duty_candidate" AS c JOIN "document" AS d ON d.id = c.document_id WHERE d.kind = ? GROUP BY c.document_id '
+                        "ORDER BY candidates DESC, c.document_id LIMIT ? OFFSET ?", (kind, request.limit + 1, start))
     more = len(rows) > request.limit
-    total = request.rows('SELECT COUNT(*) AS candidates, COUNT(DISTINCT document_id) AS laws FROM "duty_candidate"')[0]
-    return Answer(rows[: request.limit], ("duty_candidate", "document"), statements=SUGGESTED, caveats=(DUTIES_ARE, DUTIES_MEASURED, CURRENT_LAW_ONLY),
+    total = request.rows(f'SELECT COUNT(*) AS candidates, COUNT(DISTINCT c.document_id) AS {"laws" if kind == "law" else "regulations"}, '
+                         'COALESCE(SUM(NOT c.under_kommuneloven), 0) AS candidates_outside_kommuneloven '
+                         'FROM "duty_candidate" AS c JOIN "document" AS d ON d.id = c.document_id WHERE d.kind = ?', (kind,))[0]
+    return Answer(rows[: request.limit], ("duty_candidate", "document"), statements=statements, caveats=(DUTIES_ARE, measured, DUTIES_COMPARED, CURRENT_LAW_ONLY),
                   page={"limit": request.limit, "next_after": str(start + request.limit) if more else None, **total})
 
 
 def document_duties(request: Request) -> Answer:
-    """The candidates of one law, in the order of the law."""
+    """The candidates of one law or regulation, in the order of its text."""
     _has_duties(request)
-    request.one("document", request.path_args["id"])
+    statements, measured = DUTIES_BY_KIND[request.one("document", request.path_args["id"])["kind"]]
     start = _offset(request)
     rows = request.rows(DUTY_ROW + " WHERE c.document_id = ? ORDER BY s.ordinal LIMIT ? OFFSET ?", (request.path_args["id"], request.limit + 1, start))
     more = len(rows) > request.limit
-    return Answer([_duty(r) for r in rows[: request.limit]], ("duty_candidate", "section"), statements=SUGGESTED, caveats=(DUTIES_ARE, DUTIES_MEASURED),
+    return Answer([_duty(r) for r in rows[: request.limit]], ("duty_candidate", "section"), statements=statements, caveats=(DUTIES_ARE, measured),
                   page={"limit": request.limit, "next_after": str(start + request.limit) if more else None})
 
 
 def section_duties(request: Request) -> Answer:
     """Whether a section is a candidate: one row or none."""
     _has_duties(request)
-    request.one("section", request.path_args["id"])
+    section = request.one("section", request.path_args["id"])
+    statements, measured = DUTIES_BY_KIND[request.one("document", section["document_id"])["kind"]]
     rows = request.rows(DUTY_ROW + " WHERE c.section_id = ?", (request.path_args["id"],))
-    return Answer([_duty(r) for r in rows], ("duty_candidate", "section"), statements=SUGGESTED, caveats=(DUTIES_ARE, DUTIES_MEASURED))
+    return Answer([_duty(r) for r in rows], ("duty_candidate", "section"), statements=statements, caveats=(DUTIES_ARE, measured))
 
 
 def _screening(request: Request) -> tuple[str, bool, bool]:
@@ -1467,7 +1489,7 @@ NORWEGIAN: dict[str, str] = {
                   "den ene er en merking QA selv var usikker på. Fire skrivemåter som den versjonen leste som «nevner», er rettet etterpå (oppføringer "
                   "skrevet uten mellomrom, oppføringsnummer med punktum, rettsakter listet i parentes etter en beskrivelse, og «samt tilhørende»); "
                   "det er versjon 2, som brukes her, og den er ikke målt."),
-    DUTIES_ARE: ("En kandidat er en paragraf i en lov der et program har funnet ord som kan legge en plikt på en kommune eller fylkeskommune («Kommunen skal …»), "
+    DUTIES_ARE: ("En kandidat er en paragraf i en lov eller sentral forskrift der et program har funnet ord som kan legge en plikt på en kommune eller fylkeskommune («Kommunen skal …»), "
                  "på et organ eller en tjeneste i den («Kommunestyret skal …», «Barnevernstjenesten skal …»), eller i en passiv setning som nevner den. "
                  "Programmet leser ordene og ikke noe annet. Det vet ikke hva en mulig plikt gjelder, eller om setningen er et unntak "
                  "eller et vilkår. Ingen rad er validert, og ingen jurist har sett på en eneste paragraf: dette er et utkast en person må gå gjennom, "
@@ -1478,7 +1500,17 @@ NORWEGIAN: dict[str, str] = {
                       "de 98 på forhånd, så den delen er ikke en prøve på ukjente paragrafer. Av 60 trukne paragrafer som nevner en kommune eller et organ i den og ikke "
                       "er merket, la 5 og 7 likevel en plikt på en, så listen mangler paragrafer: en lov kan si «det skal utarbeides en plan» uten å si av hvem, og "
                       "programmet kjenner ikke alle organer i en kommune, for eksempel valgstyret. En paragraf som bare gir en person en rettighet, blir "
-                      "ikke funnet. Forskrifter er ikke lest."),
+                      "ikke funnet. Tallene gjelder lover og sier ingenting om forskrifter."),
+    DUTIES_MEASURED_IN_REGULATIONS: (
+        "Målt 22. desember 2026, bare på sentrale forskrifter, av to KI-økter som leste hver for seg, den ene økten som satte programmet opp for forskrifter: av 80 trukne merkede "
+        "paragrafer la 72 og 73 en plikt på en kommune (usikkerheten i anslaget er 81 til 96 prosent). Av 80 trukne paragrafer som nevner en kommune og ikke er merket, gjorde 21 og 24 "
+        "det likevel. Regnet opp finner programmet under halvparten av paragrafene med en slik plikt, omtrent 44 til 47 prosent (usikkerhet 37 til 57). Listen mangler altså omtrent like "
+        "mange paragrafer som den har. Delegeringer, instrukser og forskrifter som bare endrer andre regler, er ikke lest, og heller ikke lokale forskrifter."),
+    DUTIES_COMPARED: (
+        "Tellinger andre har gjort, satt ved siden av denne listen og ikke lik den: Studenter på oppdrag for departementet (KDD) fant minst 420 oppgaver i lov og 564 i forskrift (Menon 46/2022 s. 18), "
+        "uten plikter etter kommuneloven og plikter alle arbeidsgivere eller offentlige organer har. NOU 2023: 9 fant minst 450 i lov og 550 i forskrift (gjengitt i NOU 2026: 1 s. 27), "
+        "der det ikke står hva som er utelatt. De teller oppgaver, og denne listen teller paragrafer: Én paragraf kan ha flere oppgaver, og én oppgave kan bygge på flere paragrafer. "
+        "At tallene ligner, viser ikke at listen er fullstendig, og ingen av dem er et mål."),
     SCREENING_IS: ("Dette er tellinger av lenker som allerede er i dataene: hva som viser til en bestemmelse fra andre dokumenter, forskriftene som "
                    "oppgir den som hjemmel, lovene noten under den nevner som endringer, og rapporteringsskjemaene som oppgir den. Det finnes "
                    "ingen poengsum og ingen rangering ut over tallet du har valgt, og ingenting her er et forslag. Et høyt tall sier at mye henger "
@@ -1595,9 +1627,10 @@ ROUTES: tuple[Route, ...] = (
     Route("/v1/forms/{id}", "One form with the legal bases it states", form, (), ("form", "form_link")),
     Route("/v1/documents/{id}/forms", "The forms that state a document, or a section of it, as legal basis", document_forms, PAGING, ("form_link", "form")),
     Route("/v1/sections/{id}/forms", "The forms that state a section as legal basis", section_forms, PAGING, ("form_link", "form")),
-    Route("/v1/duties", "Laws with sections that may put a duty on a kommune: unreviewed candidates (value case 9, a draft)", duties, PAGING,
+    Route("/v1/duties", "Laws, or central regulations, with sections that may put a duty on a kommune: unreviewed candidates (value case 9, a draft)", duties,
+          (Param("kind", "law or forskrift; law when not given. The two were measured apart and are not added"), *PAGING),
           ("duty_candidate",)),
-    Route("/v1/documents/{id}/duties", "The duty candidates of one law, in the order of the law", document_duties, PAGING, ("duty_candidate",)),
+    Route("/v1/documents/{id}/duties", "The duty candidates of one law or regulation, in the order of its text", document_duties, PAGING, ("duty_candidate",)),
     Route("/v1/sections/{id}/comments", "A directorate's own comments to a section, from its rundskriv 'med kommentarer' (issue #191)",
           section_comments, (), ("rundskriv_comment",)),
     Route("/v1/documents/{id}/comments", "The sections of a document with a directorate's own comment, in the order of the document (issue #243)",

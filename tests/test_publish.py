@@ -122,6 +122,9 @@ DUTY = {"id": "kommune_duty:2001-01-01-1:paragraf-2", "section": S2, "law": LAW,
                         "followed_by_not": False, "order": "subject_first"}],
         "also_states_a_right": True, "every_statement_followed_by_not": False, "method": "subject_beside_duty_verb", "method_version": 2,
         "review_status": "unreviewed", "type": "kommune_duty_section"}
+REG_DUTY = {**DUTY, "id": "kommune_duty:2002-02-02-2:paragraf-1", "section": R1, "law": REG, "levels": ["kommune"], "also_states_a_right": False,
+            "statements": [{**DUTY["statements"][0], "sentence": "Kommunen skal føre register.", "words": "Kommunen skal"}],
+            "method": "subject_beside_duty_verb_in_regulations", "method_version": 1}
 
 
 origin.FEWEST_ACTS = 1   # the bound is for Lovtidend's packs whole
@@ -263,7 +266,7 @@ def make_build(tmp_path: Path, graph: dict | None = None, **stated) -> Build:
     path.write_text(json.dumps(graph or small_graph()), "utf-8")
     lovdata = {**dict(source="lovdata", licence="NLOD-2.0", licence_verified=True, attribution="Lovdata, NLOD 2.0"), **stated}
     (tmp_path / "forms.jsonl").write_text("".join(json.dumps(f) + "\n" for f in FORMS), "utf-8")
-    (tmp_path / "duties.jsonl").write_text(json.dumps(DUTY) + "\n", "utf-8")
+    (tmp_path / "duties.jsonl").write_text(json.dumps(DUTY) + "\n" + json.dumps(REG_DUTY) + "\n", "utf-8")
     (tmp_path / "law_origin.jsonl").write_text("".join(json.dumps(o) + "\n" for o in ORIGINS), "utf-8")
     (tmp_path / "form_links.jsonl").write_text("".join(json.dumps(link) + "\n" for link in FORM_LINKS), "utf-8")
     (tmp_path / "law_cases.jsonl").write_text("".join(json.dumps(c) + "\n" for c in LAW_CASES), "utf-8")
@@ -1624,7 +1627,7 @@ def test_the_feed_of_last_changes_is_made_from_the_build_alone(tmp_path: Path):
 
 
 def test_a_duty_candidate_is_shown_as_an_unreviewed_candidate_with_what_was_measured(api: Api):
-    from ogl_publish.api import DUTIES_ARE, DUTIES_MEASURED
+    from ogl_publish.api import DUTIES_ARE, DUTIES_COMPARED, DUTIES_MEASURED
     laws = get(api, "/v1/duties")
     assert laws["data"] == [{"document_id": LAW, "title": laws["data"][0]["title"], "short_title": laws["data"][0]["short_title"], "sections": 2,
                              "candidates": 1, "naming_a_kommune": 1, "naming_a_fylkeskommune": 1}]
@@ -1638,6 +1641,45 @@ def test_a_duty_candidate_is_shown_as_an_unreviewed_candidate_with_what_was_meas
     assert row["review_status"] == "unreviewed" and row["levels"] == "fylkeskommune+kommune" and row["also_states_a_right"] is True
     assert row["statements"] == [{"sentence": "Kommunen og fylkeskommunen skal sørge for prøving.", "words": "Kommunen og fylkeskommunen skal", "form": "kommune", "paragraph": 1, "followed_by_not": False}]
     assert get(api, f"/v1/sections/{S1}/duties")["data"] == []
+    # An answer about a law says nothing of regulations but that they were measured apart, and the outside counts stand beside the list only.
+    assert laws["page"]["candidates_outside_kommuneloven"] == 1 and "regulations" not in laws["page"] and DUTIES_COMPARED in laws["caveats"]
+    assert get(api, "/v1/duties", "kind=law")["data"] == laws["data"] and row["under_kommuneloven"] is False
+
+
+def test_a_duty_candidate_in_a_regulation_carries_the_figures_for_regulations_and_not_those_for_laws(api: Api):
+    from ogl_publish.api import DUTIES_MEASURED, DUTIES_MEASURED_IN_REGULATIONS
+    listed = get(api, "/v1/duties", "kind=forskrift")
+    assert [(r["document_id"], r["candidates"]) for r in listed["data"]] == [(REG, 1)]
+    assert listed["page"]["candidates"] == 1 and listed["page"]["regulations"] == 1 and "laws" not in listed["page"]
+    for body in (listed, get(api, f"/v1/documents/{REG}/duties"), get(api, f"/v1/sections/{R1}/duties")):
+        assert body["statements"]["method"] == "subject_beside_duty_verb_in_regulations, version 1" and body["statements"]["review_status"] == "unreviewed"
+        assert DUTIES_MEASURED_IN_REGULATIONS in body["caveats"] and DUTIES_MEASURED not in body["caveats"]
+        assert "bare på sentrale forskrifter" in body["caveats_nb"][1]
+    assert api.answer("GET", "/v1/duties", "kind=rundskriv")[0] == 400
+
+
+@pytest.mark.parametrize("basis, under", [(duties.KOMMUNELOVEN, True), ("law:1999-01-01-1", False)])
+def test_a_regulation_is_under_kommuneloven_when_its_header_says_so(basis: str, under: bool):
+    class Stub:
+        notes, checks = {}, []
+        def rows(self, name): return {"section": [{"id": R1, "document_id": REG}], "document": [{"id": REG, "kind": "forskrift"}],
+                                      "reference": [{"type": "HJEMLER", "from_document_id": REG, "to_document_id": basis},
+                                                    {"type": "HENVISER_TIL", "from_document_id": REG, "to_document_id": duties.KOMMUNELOVEN}]}[name]
+        def input(self, name): return self
+        def add(self, table, rows): self.added = rows
+        def check(self, *a): pass
+        check_none = check
+    import tempfile
+    with tempfile.TemporaryDirectory() as folder:
+        stub = Stub()
+        stub.path = str(Path(folder) / "duties.jsonl")
+        Path(stub.path).write_text(json.dumps(REG_DUTY) + "\n", "utf-8")
+        duties.run(stub, {})
+    assert stub.added[0]["under_kommuneloven"] is under and stub.notes["duties"]["regulations"]["outside_kommuneloven"] == int(not under)
+
+
+def test_a_screening_count_is_the_rows_of_the_table(api: Api):
+    from ogl_publish.api import DUTIES_ARE
     counts = {r["section_id"]: r["duty_candidates"] for r in get(api, f"/v1/documents/{LAW}/screening", "by=duty_candidates")["data"]}
     assert counts[S2] == 1 and DUTIES_ARE in get(api, "/v1/screening", "by=duty_candidates")["caveats"]
 
@@ -1645,6 +1687,7 @@ def test_a_duty_candidate_is_shown_as_an_unreviewed_candidate_with_what_was_meas
 @pytest.mark.parametrize("change, check", [
     ({"review_status": "approved"}, "every candidate is unreviewed"),
     ({"method_version": 1}, "the version of the reader that was measured"),
+    ({"method": "subject_beside_duty_verb_in_regulations", "method_version": 1}, "from the method that was measured on its kind of document"),
     ({"section": "section:2001-01-01-1:paragraf-99"}, "every candidate is a section of this build"),
     ({"law": REG}, "every candidate is a section of this build"),
     ({"statements": [{**DUTY["statements"][0], "form": "guess"}]}, "says in which form"),
