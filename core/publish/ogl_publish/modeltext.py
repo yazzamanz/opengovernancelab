@@ -31,7 +31,7 @@ from datetime import date
 from typing import Any
 
 from ogl_ontology.ids.citation import citation_names, match_names, name_key, read_places, section_numbers
-from ogl_ontology.ids.legal import law_graph_id, parse_document_ref, section_number
+from ogl_ontology.ids.legal import law_graph_id, parse_document_ref, section_at, section_number
 
 from . import inforce
 
@@ -58,6 +58,14 @@ _ID = re.compile(r"\b(?:LOV|FOR)-\d{4}-\d{2}-\d{2}(?:-\d+)?(?![\d-])", re.IGNORE
 _DATED = re.compile(r"\b(?:lov|forskrift)\s+(?:av\s+)?\d{1,2}\.?\s+[a-zæøå]+\s+\d{4}(?:\s+nr\.?\s*\d+)?", re.IGNORECASE)
 _SIGN = re.compile(r"§§?")
 _LIST_GOES_ON = re.compile(r"\s*(?:,|og\b|til\b|[–—-])\s*(?:§\s*)?(?:\d|[.?!]?\s*$)", re.IGNORECASE)  # a list with a part that was not read
+# The same with words between that name a part of the section before them, which the reader stops at: "§§ 1, 2 nr. 3 og 99",
+# "§§ 1, 2 siste ledd og 99" (issue #326). A number that is an ordinal ("nr. 3, 2. punktum") is no section.
+_ORDINAL = r"(?:(?:nest\s+)?siste|første|fyrste|andre|annet|annen|anna|tredje|fjerde|femte|sjette|sjuende|syvende|åttende|niende|tiende|\d+\.)"
+_PART = (rf"(?:{_ORDINAL}(?:(?:\s*,\s*|\s+(?:og|til|eller)\s+){_ORDINAL})*\s+(?:ledd(?:et)?|punktum|setning(?:en)?|strekpunkt|punkt|alternativ|del)(?!\w)"
+         r"|(?:nr|nummer|pkt|punkt(?:et)?|bokstav(?:en|ene|ane)?|litra|alternativ|strekpunkt|ledd)(?!\w)\.?\s*(?:\d+(?:\.\d+)*(?!\w)|[a-zæøå](?!\w))\)?|\([^()]*\))")
+_NEXT_NUMBER = r"\s*(?:,\s*)?(?:(?:og|samt|eller|til|jfr?\.?)(?!\w)|(?<=\s)[–—-](?=\s)|[–—]|(?<=,))\s*\d+(?!\d)(?!\.(?-i:\s*[a-zæøå]))"
+_LIST_GOES_ON_AFTER_PARTS = re.compile(rf"(?:\s*(?:(?:,|(?:og|samt|eller|til)(?!\w)|[–—-])\s*)?{_PART})++{_NEXT_NUMBER}", re.IGNORECASE)
+_NUMBER_LATER = re.compile(_NEXT_NUMBER, re.IGNORECASE)  # asked of a citation alone, where every word is part of it
 _AFTER = re.compile(r"\s+(?:i|av)\s+(?=\S)", re.IGNORECASE)
 # Words that may stand right before a § without being a name.
 _BEFORE_SIGN = {"", "og", "eller", "samt", "til", "i", "av", "etter", "jf", "jf.", "jfr", "jfr.", "se", "ved", "med", "fra", "under", "at", "som", "enn", "hvis", "når",
@@ -229,15 +237,17 @@ class Sources:
                 continue
             stop = next((s.start() for s in _SIGN.finditer(text, sign.end())), len(text)) if sign.group() == "§" else len(text)
             piece = text[sign.start():stop]
-            number, _ = section_number(piece)
-            listed = read_places(piece, kinds=("section",)) if sign.group() == "§§" else None
+            # Read in the whole text: a bracket opened before the § says whether the one after "§ 8 a)" closes it (issue #350).
+            number = (section_at(text, sign.start()) or section_number(piece))[0]
+            listed = read_places(text, sign.start(), ("section",)) if sign.group() == "§§" else None
             numbers = [_compact(number)] if number else []
             if number and listed:
                 numbers += [n for n in section_numbers(listed["places"])[1:] if n not in numbers]
             end = sign.end() + (len(re.match(r"\s*[\w-]*", text[sign.end():]).group()))  # type: ignore[union-attr]
             if listed:
-                end = max(end, sign.start() + listed["end"])
-            whole = sign.group() == "§" or (len(numbers) > 1 and not _LIST_GOES_ON.match(text[end:]))  # "§§ 2-1 til" names more than was read
+                end = max(end, listed["end"])
+            whole = sign.group() == "§" or (len(numbers) > 1 and not _LIST_GOES_ON.match(text[end:])  # "§§ 2-1 til" names more than was read
+                                                 and not _LIST_GOES_ON_AFTER_PARTS.match(text[end:]))
             before = text[:sign.start()].rstrip(" ,\u00a0(")
             law = next(((a, b, d) for a, b, d in laws if b == len(before)), None) or self._ending_at(text, len(before))
             if law is None and (after := _AFTER.match(text, end)):
@@ -271,9 +281,13 @@ class Sources:
             return [], "section_not_in_build"
         if written is None:
             return ([section], None) if section else ([], "citation_not_read")
-        found = [m for m in self.mentions(_with_signs(written)) if m.numbers]
+        signed = _with_signs(written)
+        found = [m for m in self.mentions(signed) if m.numbers]
         if len(found) != 1 or not found[0].named or not found[0].readable:
             return [], "citation_not_read"
+        at = signed.find("§§")
+        if at >= 0 and (listed := read_places(signed, at, ("section",))) and _NUMBER_LATER.search(" " + _spaces(signed[listed["end"]:])):
+            return [], "citation_not_read"  # "§§ 1, 2 om opptak og 99": words the reader stops at, and a number after them
         mention = found[0]
         if not mention.documents:
             return [], "document_not_in_build"

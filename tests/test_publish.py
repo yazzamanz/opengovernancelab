@@ -13,7 +13,7 @@ import pytest
 from ogl_publish.api import FORMS_LICENCE, ROUTES, Api, openapi
 from ogl_publish.build import Build, BuildFailed, Input, publish
 from ogl_publish.portal import page as portal_page
-from ogl_publish.steps import changedsections, changes, duties, euacts, forms, lawcases, lawgraph, origin, rundskrivcomments, screening, servicecosts, services
+from ogl_publish.steps import changedsections, changes, duties, euacts, forms, lawcases, lawgraph, origin, rundskrivcomments, screening, servicecosts, services, supervision
 from ogl_publish.store import load, open_readonly
 from ogl_publish.tables import Column, Table, TableError, write_table
 
@@ -116,12 +116,16 @@ FORM_LINKS = [
 ]
 
 
+supervision.FEWEST_OVER_A_KOMMUNE = 0   # likewise; tests/test_supervision.py has a law with such sections
 duties.FEWEST_CANDIDATES = 1   # the bound is for the laws whole; the tests' law has two sections
 DUTY = {"id": "kommune_duty:2001-01-01-1:paragraf-2", "section": S2, "law": LAW, "chapter_title": "Kapittel 1. Prøving", "levels": ["kommune", "fylkeskommune"],
         "statements": [{"sentence": "Kommunen og fylkeskommunen skal sørge for prøving.", "words": "Kommunen og fylkeskommunen skal", "form": "kommune", "paragraph": 1,
                         "followed_by_not": False, "order": "subject_first"}],
         "also_states_a_right": True, "every_statement_followed_by_not": False, "method": "subject_beside_duty_verb", "method_version": 2,
         "review_status": "unreviewed", "type": "kommune_duty_section"}
+REG_DUTY = {**DUTY, "id": "kommune_duty:2002-02-02-2:paragraf-1", "section": R1, "law": REG, "levels": ["kommune"], "also_states_a_right": False,
+            "statements": [{**DUTY["statements"][0], "sentence": "Kommunen skal føre register.", "words": "Kommunen skal"}],
+            "method": "subject_beside_duty_verb_in_regulations", "method_version": 1}
 
 
 origin.FEWEST_ACTS = 1   # the bound is for Lovtidend's packs whole
@@ -263,7 +267,7 @@ def make_build(tmp_path: Path, graph: dict | None = None, **stated) -> Build:
     path.write_text(json.dumps(graph or small_graph()), "utf-8")
     lovdata = {**dict(source="lovdata", licence="NLOD-2.0", licence_verified=True, attribution="Lovdata, NLOD 2.0"), **stated}
     (tmp_path / "forms.jsonl").write_text("".join(json.dumps(f) + "\n" for f in FORMS), "utf-8")
-    (tmp_path / "duties.jsonl").write_text(json.dumps(DUTY) + "\n", "utf-8")
+    (tmp_path / "duties.jsonl").write_text(json.dumps(DUTY) + "\n" + json.dumps(REG_DUTY) + "\n", "utf-8")
     (tmp_path / "law_origin.jsonl").write_text("".join(json.dumps(o) + "\n" for o in ORIGINS), "utf-8")
     (tmp_path / "form_links.jsonl").write_text("".join(json.dumps(link) + "\n" for link in FORM_LINKS), "utf-8")
     (tmp_path / "law_cases.jsonl").write_text("".join(json.dumps(c) + "\n" for c in LAW_CASES), "utf-8")
@@ -299,6 +303,7 @@ def make_build(tmp_path: Path, graph: dict | None = None, **stated) -> Build:
     servicecosts.run(build, {})
     services.run(build, {})
     duties.run(build, {})
+    supervision.run(build, {})
     rundskrivcomments.run(build, {"fewest_rundskriv_comments": 1})
     changedsections.run(build, {})
     screening.run(build, {})
@@ -434,6 +439,34 @@ def test_what_refers_to_a_section(api: Api):
     assert get(api, f"/v1/sections/{S2}/referred-by", "type=HJEMLER")["data"][0]["from_id"] == REG
     whole_law = get(api, f"/v1/documents/{LAW}/referred-by")
     assert whole_law["page"]["total_by_type"] == {"HENVISER_TIL": 2, "HJEMLER": 1}
+
+
+def test_a_link_that_can_mean_an_own_section_is_marked_and_not_moved(tmp_path):
+    """Issue #313: the mark is on the row, and a mark that does not hold stops the build."""
+    graph = small_graph()
+    link = next(e for e in graph["edges"] if e["id"] == "edge:HENVISER_TIL:2")
+    link["own_section_number"] = "1"
+    build = make_build(tmp_path, graph)
+    rows = {r["from_section_id"]: r for r in build.rows("reference") if r["type"] == "HENVISER_TIL" and r["to_id"]}
+    assert (rows[R1]["to_id"], rows[R1]["own_section_number"]) == (S1, "1") and rows[S2]["own_section_number"] is None
+    assert not [c for c in build.checks if not c["passed"]]
+    link["own_section_number"] = "77"   # the regulation has no § 77
+    assert [c["check"] for c in make_build(tmp_path, graph).checks if not c["passed"]] == [
+        "lawgraph: a link marked with an own section number goes to another document, and its own has that number"]
+
+
+def test_a_link_outside_the_sections_says_where_it_stands(tmp_path):
+    """Issue #312: remarks explain a regulation, so a reference from them is told apart; a wrong place stops the build."""
+    graph = small_graph()
+    link = next(e for e in graph["edges"] if e["id"] == "edge:HENVISER_TIL:4")
+    link.update({"from": REG, "to": S1, "place": "remarks"})
+    build = make_build(tmp_path, graph)
+    row = next(r for r in build.rows("reference") if r["place"])
+    assert (row["from_id"], row["from_section_id"], row["to_id"], row["place"]) == (REG, None, S1, "remarks")
+    assert not [c for c in build.checks if not c["passed"]]
+    link["place"] = "somewhere"
+    assert [c["check"] for c in make_build(tmp_path, graph).checks if not c["passed"]] == [
+        "lawgraph: a reference that stands outside the sections comes from the document itself, and its place is one of two"]
 
 
 def test_pages_follow_each_other_and_miss_nothing(api: Api):
@@ -1425,7 +1458,7 @@ def test_the_forms_that_rest_on_a_section_and_on_a_document(api: Api):
 
 
 def test_every_answer_about_forms_says_the_licence_is_not_confirmed(api: Api):
-    for path in (f"/v1/sections/{S1}/forms", f"/v1/documents/{LAW}/forms", "/v1/forms", f"/v1/forms/{FORM}", "/v1/forms-not-in-packs"):
+    for path in (f"/v1/sections/{S1}/forms", f"/v1/documents/{LAW}/forms", "/v1/forms", f"/v1/forms/{FORM}", "/v1/forms-not-in-packs", "/v1/form-links"):
         body = get(api, path)
         assert any("licence for the register's data is not confirmed" in c for c in body["caveats"]), path
         assert any("Lisensen for registerets data er ikke bekreftet" in c for c in body["caveats_nb"]), path
@@ -1610,9 +1643,10 @@ def test_the_feed_of_last_changes_is_made_from_the_build_alone(tmp_path: Path):
 
 
 def test_a_duty_candidate_is_shown_as_an_unreviewed_candidate_with_what_was_measured(api: Api):
-    from ogl_publish.api import DUTIES_ARE, DUTIES_MEASURED
+    from ogl_publish.api import DUTIES_ARE, DUTIES_COMPARED, DUTIES_MEASURED
     laws = get(api, "/v1/duties")
     assert laws["data"] == [{"document_id": LAW, "title": laws["data"][0]["title"], "short_title": laws["data"][0]["short_title"], "sections": 2,
+                             "in_force_state": laws["data"][0]["in_force_state"], "in_force_next": laws["data"][0]["in_force_next"],
                              "candidates": 1, "naming_a_kommune": 1, "naming_a_fylkeskommune": 1}]
     assert laws["page"]["candidates"] == 1 and laws["page"]["laws"] == 1
     for body in (laws, get(api, f"/v1/documents/{LAW}/duties"), get(api, f"/v1/sections/{S2}/duties")):
@@ -1624,6 +1658,45 @@ def test_a_duty_candidate_is_shown_as_an_unreviewed_candidate_with_what_was_meas
     assert row["review_status"] == "unreviewed" and row["levels"] == "fylkeskommune+kommune" and row["also_states_a_right"] is True
     assert row["statements"] == [{"sentence": "Kommunen og fylkeskommunen skal sørge for prøving.", "words": "Kommunen og fylkeskommunen skal", "form": "kommune", "paragraph": 1, "followed_by_not": False}]
     assert get(api, f"/v1/sections/{S1}/duties")["data"] == []
+    # An answer about a law says nothing of regulations but that they were measured apart, and the outside counts stand beside the list only.
+    assert laws["page"]["candidates_outside_kommuneloven"] == 1 and "regulations" not in laws["page"] and DUTIES_COMPARED in laws["caveats"]
+    assert get(api, "/v1/duties", "kind=law")["data"] == laws["data"] and row["under_kommuneloven"] is False
+
+
+def test_a_duty_candidate_in_a_regulation_carries_the_figures_for_regulations_and_not_those_for_laws(api: Api):
+    from ogl_publish.api import DUTIES_MEASURED, DUTIES_MEASURED_IN_REGULATIONS
+    listed = get(api, "/v1/duties", "kind=forskrift")
+    assert [(r["document_id"], r["candidates"]) for r in listed["data"]] == [(REG, 1)]
+    assert listed["page"]["candidates"] == 1 and listed["page"]["regulations"] == 1 and "laws" not in listed["page"]
+    for body in (listed, get(api, f"/v1/documents/{REG}/duties"), get(api, f"/v1/sections/{R1}/duties")):
+        assert body["statements"]["method"] == "subject_beside_duty_verb_in_regulations, version 1" and body["statements"]["review_status"] == "unreviewed"
+        assert DUTIES_MEASURED_IN_REGULATIONS in body["caveats"] and DUTIES_MEASURED not in body["caveats"]
+        assert "bare på sentrale forskrifter" in body["caveats_nb"][1]
+    assert api.answer("GET", "/v1/duties", "kind=rundskriv")[0] == 400
+
+
+@pytest.mark.parametrize("basis, under", [(duties.KOMMUNELOVEN, True), ("law:1999-01-01-1", False)])
+def test_a_regulation_is_under_kommuneloven_when_its_header_says_so(basis: str, under: bool):
+    class Stub:
+        notes, checks = {}, []
+        def rows(self, name): return {"section": [{"id": R1, "document_id": REG}], "document": [{"id": REG, "kind": "forskrift"}],
+                                      "reference": [{"type": "HJEMLER", "from_document_id": REG, "to_document_id": basis},
+                                                    {"type": "HENVISER_TIL", "from_document_id": REG, "to_document_id": duties.KOMMUNELOVEN}]}[name]
+        def input(self, name): return self
+        def add(self, table, rows): self.added = rows
+        def check(self, *a): pass
+        check_none = check
+    import tempfile
+    with tempfile.TemporaryDirectory() as folder:
+        stub = Stub()
+        stub.path = str(Path(folder) / "duties.jsonl")
+        Path(stub.path).write_text(json.dumps(REG_DUTY) + "\n", "utf-8")
+        duties.run(stub, {})
+    assert stub.added[0]["under_kommuneloven"] is under and stub.notes["duties"]["regulations"]["outside_kommuneloven"] == int(not under)
+
+
+def test_a_screening_count_is_the_rows_of_the_table(api: Api):
+    from ogl_publish.api import DUTIES_ARE
     counts = {r["section_id"]: r["duty_candidates"] for r in get(api, f"/v1/documents/{LAW}/screening", "by=duty_candidates")["data"]}
     assert counts[S2] == 1 and DUTIES_ARE in get(api, "/v1/screening", "by=duty_candidates")["caveats"]
 
@@ -1631,6 +1704,7 @@ def test_a_duty_candidate_is_shown_as_an_unreviewed_candidate_with_what_was_meas
 @pytest.mark.parametrize("change, check", [
     ({"review_status": "approved"}, "every candidate is unreviewed"),
     ({"method_version": 1}, "the version of the reader that was measured"),
+    ({"method": "subject_beside_duty_verb_in_regulations", "method_version": 1}, "from the method that was measured on its kind of document"),
     ({"section": "section:2001-01-01-1:paragraf-99"}, "every candidate is a section of this build"),
     ({"law": REG}, "every candidate is a section of this build"),
     ({"statements": [{**DUTY["statements"][0], "form": "guess"}]}, "says in which form"),

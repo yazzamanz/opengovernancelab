@@ -14,7 +14,7 @@ import pytest
 
 from ogl_publish.__main__ import main
 from ogl_publish.build import Build, BuildFailed, Input
-from ogl_publish.modeltext import Sources, check_draft, premise_findings
+from ogl_publish.modeltext import _LIST_GOES_ON_AFTER_PARTS, Sources, check_draft, premise_findings
 from ogl_publish.steps import lawgraph, modeltext
 from ogl_publish.tables import Column, Table
 
@@ -90,6 +90,13 @@ def sources(tmp_path: Path) -> Sources:
     claim("Prøve- og lekeloven § 1 sier at «Prøving er gratis».", {"citation": "prl § 1", "quote": "Kommunen skal sikre prøving av leker."}),
     claim("Kommunen skal sikre prøving.", {"section_id": S1}),
     claim("Kravene gjelder alle.", "prøveloven §§ 1 og 2"),
+    # A part of the last section, and no number after it (issue #326).
+    *(claim("Kravene gjelder alle.", f"prøveloven §§ 1 og 2 {part}") for part in ("nr. 3", "siste ledd", "nr. 3 bokstav b", "nr. 3, 2. punktum", "nr. 3 og siste ledd", "første ledd nr. 3 og bokstav b")),
+    claim("Kravene gjelder alle.", "§§ 1 og 2 i LOV-2001-01-01-1"),
+    claim("Kravene gjelder alle.", "§§ 1 og 2 i lov 1. januar 2001 nr. 1"),
+    claim("Etter prøveloven §§ 1 og 2 nr. 3 skal 4 barn og 20 voksne prøve.", "prøveloven §§ 1 og 2"),
+    claim("Prøveloven §§ 1 og 2 gjelder for barn mellom 3 og 5 år.", "prøveloven §§ 1 og 2"),
+    claim("Etter prøveloven §§ 1, 2 nr. 3 og § 1 skal kommunen prøve.", "prøveloven §§ 1 og 2"),
     claim("Vedlegget er kort.", {"citation": "prøveloven § 4", "section_id": "section:2001-01-01-1:vedlegg-paragraf-4"}),
     claim("Alle skal dele.", "LOV-2025-05-05-5 § 1"),
     claim("Bestemmelsen er ikke opphevet."),
@@ -106,6 +113,11 @@ def test_a_claim_that_rests_on_the_build_passes(sources: Sources, good: dict):
     (claim("X.", "prøveloven § 99"), "section_not_in_build"),
     (claim("X.", "prøveloven §§ 1 og 99"), "section_not_in_build"),
     (claim("X.", "prøveloven §§ 1, 2 første ledd og 99"), "section_not_in_build"),   # the list goes on after a ledd (issue #319)
+    *((claim("X.", f"prøveloven §§ 1, 2 {words} 99"), "citation_not_read") for words in (   # the list goes on after words the reader stops at (issue #326)
+        "nr. 3 og", "nr. 3,", "nr. 3 samt", "nr 3 eller", "nr. 3 til", "nr. 3 –", "nr. 3 bokstav b og", "nr. 3 og 4 og", "første ledd nr. 3 og", "siste ledd og", "første punktum og",
+        "punkt 3.1 og", "bokstav a og b og", "(leker) og", "om leker og", "nr. 3 jf.")),
+    *((claim(f"Etter prøveloven §§ 1, 2 {words} 99 skal kommunen prøve.", "prøveloven §§ 1 og 2"), "section_in_text_not_read")
+      for words in ("nr. 3 og", "siste ledd og", "nr. 3 bokstav b,", "(leker) og")),
     (claim("X.", {"section_id": "section:2001-01-01-1:paragraf-99"}), "section_not_in_build"),
     (claim("X.", {"section_id": S1, "citation": "prøveloven § 2"}), "section_id_is_another_section"),
     (claim("X.", "trivselsloven § 1"), "document_not_in_build"),
@@ -146,6 +158,19 @@ def test_a_claim_that_rests_on_the_build_passes(sources: Sources, good: dict):
 def test_one_claim_that_does_not_hold_keeps_the_whole_answer_out(sources: Sources, bad: dict, reason: str):
     row, reasons = check_draft(draft(claim(), bad), sources)
     assert row is None and reason in reasons
+
+
+def test_a_list_point_is_not_a_part_of_the_section_number(sources: Sources):
+    """"§ 1 a)" is point a in § 1. In brackets the last sign closes the bracket, and § 1 a is meant (issue #350)."""
+    assert [m.numbers for m in sources.mentions("Etter prøveloven § 1 a) skal kommunen sikre prøving.")] == [("1",)]
+    assert [m.numbers for m in sources.mentions("Kommunen skal sikre prøving (prøveloven § 1 a).")] == [("1a",)]
+    assert [m.numbers for m in sources.mentions("Etter prøveloven §§ 1 a), 2 og 4 b) skal kommunen sikre prøving.")] == [("1", "2", "4")]
+    assert [m.numbers for m in sources.mentions("Kommunen skal sikre prøving (prøveloven §§ 1 og 2 a).")] == [("1", "2a")]
+
+
+def test_a_long_run_of_parts_is_read_in_a_moment():
+    # Two ways to read one space made the reading of this double for each part (issue #326).
+    assert not _LIST_GOES_ON_AFTER_PARTS.match(" nr. 3 (a)" * 500 + " x")
 
 
 def test_a_law_the_data_leaves_open_may_be_cited_and_the_row_says_so(sources: Sources):

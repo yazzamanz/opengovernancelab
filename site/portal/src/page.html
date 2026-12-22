@@ -19,21 +19,30 @@
       <span><strong>Lovgraf Norge <span class="beta">Beta</span></strong><span>Privat initiativ · ikke en offentlig tjeneste</span></span>
     </a>
     <nav aria-label="Hovedmeny">
+      <ul id="meny">
+        <li><a href="#changes" data-menu="lover">Lover</a></li>
+        <li><a href="#service-types" data-menu="tjenester">Tjenester</a></li>
+        <li><a href="#kommune" data-menu="kommune">Kommune</a></li>
+        <li><a href="#law-decisions" data-menu="stortinget">Stortinget</a></li>
+        <li><a href="#forms" data-menu="skjemaer">Skjemaer</a></li>
+        <li class="tool first"><a href="#utforsk" data-menu="utforsk">Utforsk</a></li>
+        <li class="tool"><a href="#lab" data-menu="lovlab">Lovlab</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Om prosjektet" class="second">
       <ul>
-        <li><a href="#utforsk">Utforsk</a></li>
-        <li><a href="#bruk">Bruksområder</a></li>
-        <li><a href="#om-dataene">Om dataene</a></li>
+        <li><a href="#om-dataene" data-menu="om">Om dataene</a></li>
         <li><a href="#feedback">Si fra</a></li>
-        <li><a href="#bidra">Bidra</a></li>
+        <li><a href="#bidra" data-menu="bidra">Bidra</a></li>
       </ul>
     </nav>
     <label class="lens" for="vis-som">Vis som <select id="vis-som"></select></label>
     <button type="button" id="tema" aria-pressed="false"><span aria-hidden="true"></span><span></span></button>
-    <span class="status" id="status" hidden></span>
   </div>
 </header>
 <div class="searchband">
   <div class="wrap">
+    <span class="status" id="status" hidden></span>
     <form id="search" role="search" aria-label="Søk i lover og forskrifter">
       <label for="q">Søk i gjeldende lover og sentrale forskrifter</label>
       <input id="q" type="search" name="q" autocomplete="off" required aria-describedby="q-hint">
@@ -46,7 +55,7 @@
     </form>
   </div>
 </div>
-<main id="view" class="wrap" tabindex="-1" aria-live="polite"></main>
+<main id="view" class="wrap" tabindex="-1"></main>
 
 <section id="feedback" aria-labelledby="feedback-title"><div class="wrap">
   <p class="overline">Tilbakemelding</p>

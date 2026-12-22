@@ -8,8 +8,8 @@ of the same Lovdata key, but one is not a plain rewrite of the other:
 * a law with no number (``1814-05-17``) has the ELI number ``0``.
 
 That rule was checked against the ELI Lovdata states in the header of every
-document in the "gjeldende lover" pack dated 2026-12-16: it reproduces all 752
-stated ELIs (the 753rd law, ``2023-12-20-110``, has no ELI in its header).
+document in the "gjeldende lover" pack dated 2026-12-19: it reproduces all 766
+stated ELIs.
 No pack of regulations is on main, so for ``forskrift`` the same rule is applied
 but is not yet checked against Lovdata's own headers.
 """
@@ -19,6 +19,8 @@ from __future__ import annotations
 import datetime
 import re
 import urllib.parse
+
+from .citation import section_end
 
 ELI_BASE = "https://lovdata.no/eli"
 KINDS = ("lov", "forskrift")
@@ -193,8 +195,9 @@ _ATTACHED = rf"(?:[{_LETTER}]{{1,2}}(?![{_LETTER}]))?"
 # A single letter after a space counts only when it stands alone: "§ 3-2 a".
 # "§ 4 og 5", "§ 3-1 om helse" and "§ 1 jf. § 2" keep the bare number, and so
 # do "i" and "å", which are words ("§ 4 i loven"). A letter before a hyphen
-# ("§ 12 a-c", "§ 4 e-post") is not taken either.
-_SPACED = rf"(?:\s+(?![iIåÅ])[{_LETTER}](?![{_LETTER}\d-]))?"
+# ("§ 12 a-c", "§ 4 e-post") is not taken either, and neither is a point in the
+# section: "§ 8-1 L.2", and "§ 5-4 a)" by citation.section_end.
+_SPACED = rf"(?:\s+(?![iIåÅ])[{_LETTER}](?![{_LETTER}\d-]|\.\d))?"
 _SECTION_RE = re.compile(
     r"§+\s*(?P<body>(?:"
     rf"\d+\s?[{_LETTER}]-\d+{_ATTACHED}"  # 2 A-1, 4A-2: letter in the chapter position
@@ -213,18 +216,23 @@ def section_number(text: str) -> tuple[str | None, str | None]:
 
     A word after the number is never read as a letter suffix: ``§ 4 og 5`` is
     ``4``. Where the text is ambiguous the shorter number is returned, so
-    ``§ 12 a-c`` gives ``12`` and ``§ 216 i`` gives ``216``.
+    ``§ 12 a-c`` gives ``12`` and ``§ 216 i`` gives ``216``. ``§ 5-4 a)`` is point a
+    in ``5-4``.
     """
     decoded = urllib.parse.unquote(text)
     if "§" not in decoded:
         return None, None
     raw = decoded.split("§", 1)[1].lstrip("§").strip()
     match = _SECTION_RE.search(decoded)
-    number = re.sub(r"\s+", "", match["body"]) if match else None
-    return number, raw
+    return _number(decoded, match)[0] if match else None, raw
 
 
 def section_at(text: str, at: int) -> tuple[str, int] | None:
     """The section number after the ``§`` that stands at ``at``, by the rule ``section_number`` uses, and where it ends."""
     match = _SECTION_RE.match(text, at)
-    return (re.sub(r"\s+", "", match["body"]), match.end()) if match else None
+    return _number(text, match) if match else None
+
+
+def _number(text: str, match: re.Match[str]) -> tuple[str, int]:
+    end = section_end(text, match.start("body"), match.end())
+    return re.sub(r"\s+", "", text[match.start("body"):end]), end

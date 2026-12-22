@@ -105,7 +105,27 @@ def test_a_mark_never_stands_flush_against_the_link_before_it(measured):
 def test_no_two_boxes_in_a_picture_lie_on_top_of_each_other(measured):
     """A document's page put the boxes on one ring however many there were, so they covered each other (issue #309)."""
     pictures = measured["pictures", 0]
+    placed = lambda picture: {key: picture[key] for key in ("boxes", "overlaps", "outside")}
     # the most a view can ask for, the centre included: a section's page and a document's page
-    assert pictures["section"] == {"boxes": 30, "overlaps": 0, "outside": 0}
-    assert pictures["document"] == {"boxes": 27, "overlaps": 0, "outside": 0}
-    assert pictures["counts"] == [{"boxes": n + 1, "overlaps": 0, "outside": 0} for n in range(1, 41)]
+    assert placed(pictures["section"]) == {"boxes": 30, "overlaps": 0, "outside": 0}
+    assert placed(pictures["document"]) == {"boxes": 27, "overlaps": 0, "outside": 0}
+    assert [placed(p) for p in pictures["counts"]] == [{"boxes": n + 1, "overlaps": 0, "outside": 0} for n in range(1, 41)]
+
+
+def test_no_line_in_a_picture_runs_behind_another_box(measured):
+    """A line to an outer box ran behind an inner one, so the outer box seemed to hang off it (issue #335)."""
+    pictures = measured["pictures", 0]
+    assert {n + 1: p["behind"] for n, p in enumerate(pictures["counts"]) if p["behind"]} == {}
+    assert (pictures["section"]["behind"], pictures["document"]["behind"]) == (0, 0)
+
+
+def test_one_kind_of_link_stands_together_on_one_side_of_a_full_picture(measured):
+    pictures = measured["pictures", 0]
+    assert (pictures["section"]["split"], pictures["document"]["split"]) == (0, 0)
+
+
+def test_a_long_label_stays_inside_its_box(measured):
+    """A label was cut by number of characters, so a bold one of wide letters reached past its box (issue #333)."""
+    labels = measured["pictures", 0]["labels"]
+    assert labels["texts"] == 8 and labels["past"] == []
+    assert labels["whole"] == ["i" * 30, "kort"], "a label that fits its box is not cut"

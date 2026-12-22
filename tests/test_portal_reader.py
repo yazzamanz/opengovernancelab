@@ -62,6 +62,8 @@ def both(tmp_path_factory) -> tuple[Path, Api]:
                            "short_title": "Forvaltningsloven – fvl", "eli": "https://lovdata.no/eli/lov/1967/02/10/0", "lov_id": "1967-02-10-0"})
     graph["nodes"].append({"id": "law:1999-01-01-9", "type": "law", "title": "Lov om forvaltningslovens anvendelse på Svalbard",
                            "eli": "https://lovdata.no/eli/lov/1999/01/01/9", "lov_id": "1999-01-01-9"})
+    next(e for e in graph["edges"] if e["id"] == "edge:HENVISER_TIL:2")["own_section_number"] = "1"   # a marked link (issue #313)
+    next(e for e in graph["edges"] if e["id"] == "edge:HENVISER_TIL:4").update({"from": REG, "to": S2, "place": "remarks"})   # issue #312
     database = load(make_build(tmp, graph).write(tmp / "builds"), tmp / "served")
     export(database, tmp / "dist")
     return tmp / "dist", Api(database)
@@ -79,8 +81,9 @@ REQUESTS: list[tuple[str, dict]] = [
     (f"/documents/{LAW}/forms", {"limit": 200}),
     ("/forms", {"limit": 200}),
     (f"/forms/{FORM}", {}),
-    ("/forms-not-in-packs", {"limit": 200}),
+    ("/forms-not-in-packs", {"limit": 200}), ("/form-links", {"limit": 200}),
     ("/duties", {"limit": 200}), (f"/documents/{LAW}/duties", {"limit": 200}), (f"/sections/{S2}/duties", {}),
+    ("/duties", {"limit": 200, "kind": "forskrift"}), (f"/documents/{REG}/duties", {"limit": 200}), (f"/sections/{R1}/duties", {}),
     ("/screening", {"by": "duty_candidates", "limit": 200}),
     ("/screening", {"limit": 200}), ("/screening", {"by": "forms", "limit": 200}), ("/screening", {"by": "references_from_others", "kind": "law", "limit": 200}),
     (f"/documents/{LAW}/screening", {"by": "forms", "limit": 200}), (f"/documents/{LAW}/screening", {"limit": 200}),
@@ -119,7 +122,8 @@ def test_the_reader_gives_what_the_api_gives(both):
             assert mine["data"] == theirs["data"] and mine["data"], route
             assert (mine["caveats"], mine["caveats_nb"], mine["provenance"], mine["statements"]) == (theirs["caveats"], theirs["caveats_nb"], theirs["provenance"], theirs["statements"]), route
             if route == "/duties":
-                assert (mine["page"]["candidates"], mine["page"]["laws"]) == (theirs["page"]["candidates"], theirs["page"]["laws"])
+                totals = {"outside_counts", "candidates", "candidates_outside_kommuneloven", "regulations" if params.get("kind") == "forskrift" else "laws"}
+                assert {k: mine["page"][k] for k in totals} == {k: theirs["page"][k] for k in totals}
             continue
         if "screening" in route:   # counts: the rows in the same order, what the answer says of itself, and its sources
             assert mine["data"] == theirs["data"] and mine["data"], (route, params)
@@ -155,7 +159,7 @@ def test_the_reader_gives_what_the_api_gives(both):
             assert mine["caveats"] == theirs["caveats"] and mine["provenance"] == theirs["provenance"] and mine["statements"] == theirs["statements"], route
         elif route.endswith(("referred-by", "refers-to")):
             keys = ("type", "from_document_id", "from_section_id", "from_section_number", "to_id", "to_kind", "to_document_id", "to_section_number",
-                    "from_document_title", "to_document_title", "evidence")
+                    "from_document_title", "to_document_title", "evidence", "own_section_number", "place")
             row = lambda r: tuple(r.get(k) for k in keys)  # noqa: E731
             assert sorted(map(row, mine["data"]), key=str) == sorted(map(row, theirs["data"]), key=str), route
             assert mine["page"]["total_by_type"] == theirs["page"]["total_by_type"], route
@@ -309,7 +313,7 @@ def test_a_brief_document_answer_has_the_same_counts_as_the_whole_one(both):
     assert brief["ok"] and all(brief["body"]["data"][k] == whole[k] for k in ("id", "kind", "title", "short_title", "sections", "referred_by",
                                                                                "referred_by_all", "referred_by_others"))
     # QA on PR 133: what lands on the document or a section of it; and of that, what comes from another document
-    assert (whole["referred_by"], whole["referred_by_all"], whole["referred_by_others"]) == (0, 3, 2)
+    assert (whole["referred_by"], whole["referred_by_all"], whole["referred_by_others"]) == (0, 4, 3)   # with the link from the remarks (issue #312)
     assert whole["referred_by_all"] == sum(from_api(api, f"/documents/{LAW}/referred-by", {"limit": 1})["page"]["total_by_type"].values())
 
 
@@ -352,7 +356,7 @@ def test_a_view_can_be_taken_along_as_a_note_and_as_a_brief_for_the_readers_own_
     import re
 
     page = portal_page(ROOT / "site" / "portal")
-    assert 'if (name && name !== "search" && name !== "assistant" && name !== "bidra") takeAway(name);' in page and 'name === "assistant" ? assistantView()' in page
+    assert 'if (name && name !== "search" && name !== "assistant" && name !== "bidra" && name !== "om-dataene") takeAway(name);' in page and 'name === "assistant" ? assistantView()' in page
     assert '"Kopier som notat"' in page and '"Til KI-assistenten din"' in page and '"Kopier utdrag og oppgave"' in page
     assert 'node.matches(".tag") ? " [" + inner.trim() + "] "' in page                    # "Ikke validert" goes along, in brackets
     assert 'const LEFT_OUT = "button, input, select, textarea, svg, label, script, .takeaway, .trail, .not-in-note, [hidden]"' in page

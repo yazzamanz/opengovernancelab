@@ -12,7 +12,7 @@ One place that builds and normalises the ids in section 2 of the contract, impor
 
 | Function | Result | Status |
 | --- | --- | --- |
-| `canonical_eli(lov_id, kind="lov")` | `https://lovdata.no/eli/lov/2011/06/24/30` | Checked against the 752 ELIs Lovdata states in the current-laws pack. Not checked for `forskrift`: no regulation pack is on main. |
+| `canonical_eli(lov_id, kind="lov")` | `https://lovdata.no/eli/lov/2011/06/24/30` | Checked against the 766 ELIs Lovdata states in the current-laws pack. Not checked for `forskrift`: no regulation pack is on main. |
 | `lov_id_from_any(ref)`, `lov_id_from_eli(eli)` | `2011-06-24-30` | Reads Lovdata URLs, ELIs, `LOV-…`/`FOR-…` document ids, `law:`/`forskrift:` node ids and written citations. |
 | `law_graph_id(lov_id, kind="lov")` | `law:2011-06-24-30`, `forskrift:2011-12-16-1256`, `law:1814-05-17-0` | A law Lovdata writes without a number gets `-0`, because that is the node id the law graph emits. Checked against every law in the pack. `law:` is what main emits. `forskrift:` is what PR #26 emits; the contract on main still says `law:` for both until that PR merges. |
 | `resolve_legal_ref(ref)` | `{eli, lov_id, section_number, granularity, status, …}` | Reads the reference only. It does not look the section up in the law graph. `places` has the sections, chapters and points, `unread` the words it could not read. |
@@ -295,6 +295,10 @@ Limits:
 - **Before October 2009 the join gives no case.** QA's baseline found that for 2001–2009 Stortinget's case reference never names the Besl. O., so those laws reach a law decision and no case this way. Those sessions were not read here.
 - **A law decision can be named by more than one case** (`more_than_one_case`), and a law can have more than one decision. Neither is resolved.
 
+## `supervision/` (issue #234)
+
+`ogl_ontology.supervision.supervision_powers(nodes)` lists the sections of laws whose words may give a state body supervision, or a sanction, that a kommune can meet. The build runs it on the law graph and writes the table `supervision_power`. How often it is right is in [lab/supervision_test](lab/supervision_test/README.md).
+
 ## `duties/` (issue #90)
 
 The value cases that end in "who is affected" need a list of the services a kommune gives people, each tied to the section of law that creates it. No open Norwegian list exists. This is the first step towards one: a reader that marks the sections of current law whose words put a duty on a kommune or fylkeskommune.
@@ -304,6 +308,8 @@ python -m ogl_ontology.duties GRAPH.json --out /tmp/duty
 ```
 
 It writes `kommune_duty_sections.jsonl` and a report. With version 2 of the reader it marks 514 sections in 92 laws of the December 2026 packs. Opplæringslova has most (69), then plan- og bygningsloven (56), barnevernsloven (49) and kommuneloven (41).
+
+**Central regulations** are read with the same words, as a method of its own (`duties/regulations.py`, issue #122): 719 sections in 208 regulations. The figures below are for laws. For regulations, two AI sessions read 160 drawn sections: 72 and 73 of 80 marked sections put a duty on a kommune, and so do 21 and 24 of 80 that are not marked, so it finds fewer than half (`lab/duty_regulation_test/`).
 
 **A marked section is a candidate for an editor.** It is not a service and not a link. The reader looks for a kommune, or a body or service of one, in five forms of words and knows nothing more.
 

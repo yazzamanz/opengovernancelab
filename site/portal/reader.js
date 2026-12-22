@@ -74,15 +74,15 @@ async function referenceRows(doc, rows, incoming) {
   const own = doc.document;
   return rows.map(r => {
     if (incoming) {
-      const [type, fromDoc, fromSection, fromNumber, toId, evidence] = r;
+      const [type, fromDoc, fromSection, fromNumber, toId, evidence, ownNumber, place] = r;
       const [t, st] = title(fromDoc);
-      return { type, evidence, from_document_id: fromDoc, from_document_title: t, from_document_short_title: st, from_section_id: fromSection,
+      return { type, evidence, own_section_number: ownNumber ?? null, place: place ?? null, from_document_id: fromDoc, from_document_title: t, from_document_short_title: st, from_section_id: fromSection,
                from_section_number: fromNumber, to_id: toId, to_kind: numberOf.has(toId) ? "section" : own.kind, to_document_id: own.id,
                to_document_title: own.title, to_document_short_title: own.short_title, to_section_number: numberOf.get(toId) ?? null };
     }
-    const [type, fromSection, toId, toKind, toDoc, toNumber, citation, href, evidence] = r;
+    const [type, fromSection, toId, toKind, toDoc, toNumber, citation, href, evidence, ownNumber, place] = r;
     const [t, st] = toDoc ? title(toDoc) : [null, null];
-    return { type, evidence, citation, href, from_document_id: own.id, from_document_title: own.title, from_document_short_title: own.short_title,
+    return { type, evidence, own_section_number: ownNumber ?? null, place: place ?? null, citation, href, from_document_id: own.id, from_document_title: own.title, from_document_short_title: own.short_title,
              from_section_id: fromSection, from_section_number: numberOf.get(fromSection) ?? null, to_id: toId, to_kind: toKind, to_document_id: toDoc,
              to_document_title: t, to_document_short_title: st, to_section_number: toNumber };
   });
@@ -210,16 +210,33 @@ async function searchTitles(q, limit) {
   body.total = found.length;
   return body;
 }
-// A citation such as "matloven § 7" or "pbl. §§ 11-9 til 11-11" read as the sections it names (issues #223, #253). The same rule as
-// the API's cite and resolve_legal_ref (ogl_ontology/ids/citation.py: CITATION, read_places for sections, unread_words,
-// citation_names, match_names). Words that are not read are given in unread (issue #319).
-const CITE_NUMBER = String.raw`\d+(?:-\d+)*(?:[a-zæøå](?![\p{L}\p{N}_])|\s(?![iå]\s+\p{L})[a-zæøå](?![\p{L}\p{N}_]))?`;
-const CITATION = new RegExp(String.raw`^\s*([^§]+?)[\s,]*(§§?)\s*(${CITE_NUMBER})(?:[\s,.;][\s\S]*)?$`, "iu");
+// A citation such as "matloven § 7", "pbl. §§ 11-9 til 11-11" or "kommuneloven kapittel 20" read as the sections and chapters
+// it names (issues #223, #253, #323). The same rule as the API's cite and resolve_legal_ref (ogl_ontology/ids/citation.py:
+// read_citations, read_places for sections and chapters, chapter_number, unread_words, citation_names, match_names). Words that are not read are given in unread (issue #319).
+const CITE_NUMBER = String.raw`\d+(?:-\d+)*(?:[a-zæøå](?![\p{L}\p{N}_])|\s(?![iå]\s+\p{L})[a-zæøå](?![\p{L}\p{N}_]|\.\d))?`;
 const CITE_MARKED = new RegExp(String.raw`(§§?)\s*(${CITE_NUMBER})`, "iuy"), CITE_BARE = new RegExp(CITE_NUMBER, "iuy");
+const CITE_CHAPTER_MARK = String.raw`(?<![\p{L}\p{N}_])(?:kapit(?:tel(?:et)?|let|lene|ler|la)|kap)(?![\p{L}\p{N}_])\.?\s*`;
+const CITE_CHAPTER_AT = new RegExp(CITE_CHAPTER_MARK, "iuy"), CITE_CHAPTERS = new RegExp(CITE_CHAPTER_MARK, "iug");
+const CITE_CHAPTER = /(?:\d+(?:-\d+)*|[IVXLC]+)(?:[A-Za-zÆØÅæøå]|\s[A-HJ-Za-hj-zÆØæø](?!\.[\p{L}\p{N}_]))?(?![\p{L}\p{N}_])(?!\.\d)/uy;  // "12 A", "II A"; a Roman number in capitals
 const CITE_JOINT = new RegExp(String.raw`\s*(,\s*(?:og|samt|eller)(?![\p{L}\p{N}_])|,|(?:og|samt|eller|til)(?![\p{L}\p{N}_])|[–—]|-(?=\s))\s*`, "iuy");
-const CITE_ORDINAL = String.raw`(?:første|fyrste|andre|annet|annen|anna|tredje|fjerde|femte|sjette|sjuende|syvende|åttende|niende|tiende|\d+\.)`;
+const CITE_ORDINAL_WORD = "første|fyrste|andre|annet|annen|anna|tredje|fjerde|femte|sjette|sjuende|syvende|åttende|niende|tiende";
+const CITE_ORDINAL = String.raw`(?:${CITE_ORDINAL_WORD}|\d+\.)`, CITE_LEDD_NEXT = String.raw`(?:${CITE_ORDINAL_WORD})\s+ledd`;
+const CITATION = new RegExp(String.raw`^\s*([^§]+?)[\s,]*(§§?)\s*(${CITE_NUMBER})(?:(?:[\s,.;]|(?=${CITE_LEDD_NEXT}))[\s\S]*)?$`, "iu");
+// Two slips after a single §: a dot for the hyphen ("§ 28.10"), and no space before the ledd ("§ 21-4femte ledd").
+const CITE_SLIP = new RegExp(String.raw`§\s*(?:(\d+\.\d+(?:[a-zæøå](?![\p{L}\p{N}_]))?)(?![\p{L}\p{N}_-])(?!\.\d|\.?\s*ledd)|(\d+(?:-\d+)*)(?=${CITE_LEDD_NEXT}))`, "iuy");
+// A section with no § before it, right after a name ("pbl. 18-1 tredje ledd"): a hyphen in it, and what may follow a section after it (BARE in Python).
+const CITE_NO_SIGN = String.raw`(?<=\s)(\d{1,3}(?:-\d+)+(?:[a-zæøå]|\s(?![iå]\s)[a-zæøå](?![\p{L}\p{N}_]))?)(?![\p{L}\p{N}_-])`
+  + String.raw`(?=\s*(?:$|[,;:)]|\.(?!\d)|(?:${CITE_ORDINAL}(?:(?:\s*,\s*|\s+og\s+|\s+til\s+)${CITE_ORDINAL})*\s+(?:ledd|punktum)|siste\s+ledd|bokstav|litra|nr|jfr?|og|samt|eller|til)(?![\p{L}\p{N}_])))`;
+const CITE_BARE_AT = new RegExp(CITE_NO_SIGN, "iuy"), CITE_BARE_FIRST = new RegExp(CITE_NO_SIGN, "iu");
 const CITE_LEDD = new RegExp(String.raw`\s*(?:,\s*|og\s+)?${CITE_ORDINAL}(?:(?:\s*,\s*|\s+og\s+|\s+til\s+)${CITE_ORDINAL})*\s+ledd(?:et)?(?![\p{L}\p{N}_])`, "iuy");
-const CITE_LETTER = new RegExp(String.raw`\s*,?\s*(?:bokstav|litra)\s+[a-zæøå](?![\p{L}\p{N}_])\)?`, "iuy");
+const CITE_LETTER = new RegExp(String.raw`\s*,?\s*(?:(?:bokstav|litra)\s+[a-zæøå](?![\p{L}\p{N}_])\)?|(?<=[\s,])[a-zæøå]\))`, "iuy");
+function citeSectionEnd(text, start, end) {  // section_end in Python: "§ 5-4 a)" is point a in § 5-4, but the bracket of "(jf. § 18 c)" closes an earlier one (issue #350)
+  const letter = /\s+[a-zæøå]$/iu.exec(text.slice(start, end));
+  if (!letter || text[end] !== ")") return end;
+  let open = 0;
+  for (const sign of text.slice(0, start).match(/[()]/g) || []) open = sign === "(" ? open + 1 : Math.max(0, open - 1);
+  return open ? end : start + letter.index;
+}
 const citeName = text => String(text || "").toLowerCase().replace(/\s+/g, " ").trim().replace(/\.+$/, "").trim();
 const citeCompact = n => n.replace(/\s+/g, "").toLowerCase();
 function citeRange(first, last) {  // every plain number from one end to the other in one chapter, or null
@@ -230,42 +247,91 @@ function citeRange(first, last) {  // every plain number from one end to the oth
   return out;
 }
 const citeAt = (pattern, text, at) => { pattern.lastIndex = at; return pattern.exec(text); };
+const CITE_LEADING = /^(?:og|samt|eller|med|etter|jfr?)(?![\p{L}\p{N}_])\.?\s*/u;
 function citeUnread(text) {  // [what is left when signs and joining words at the ends are cut], or []
   const trim = t => t.replace(/^[ \t\r\n,.;:]+|[ \t\r\n,.;:]+$/g, "");
   let left = trim(text), before;
   do {
     before = left;
-    left = trim(left.replace(/^(?:og|samt|eller|med|etter|jfr?)(?![\p{L}\p{N}_])\.?\s*/u, "").replace(/(\S)\s+(?:og|samt|eller|med|etter|jfr?|i)$/u, "$1"));
+    left = trim(left.replace(CITE_LEADING, "").replace(/(\S)\s+(?:og|samt|eller|med|etter|jfr?|i)$/u, "$1"));
   } while (left !== before);
   return /[\p{L}\p{N}_§]/u.test(left) ? [left] : [];
 }
-function citePlaces(text, at) {  // {numbers, range, unread} from the § at `at`, or null; a ledd or a letter is read and not given
-  let numbers = [], listed = false;
-  const range = [];
+const citeChapterKey = n => { const m = /^(\d+)([a-zæøå]?)$/.exec(citeCompact(n)); return m ? [+m[1], m[2]] : null; };  // null for a Roman number
+const citeBefore = (a, b) => a[0] - b[0] || (a[1] < b[1] ? -1 : a[1] > b[1] ? 1 : 0);
+// The number a citation may give a heading by, or null when the document does not call it a chapter. The heading says so itself
+// ("Kapittel V. Om vedtaket", "4. kapitlet."), or it has a figure and a title with no number of its own, since the parser cuts
+// "Kapittel 20." from the title. "II. Tilleggspensjon", "II" and "3. Betinget dømte." are no chapters (chapter_number in Python).
+function citeChapterNumber(number, title) {
+  const found = /^(?:kap)?(\d+(?:-\d+)*|[IVXLC]+)([A-Za-zÆØÅæøå]?)$/.exec(String(number || "").replace(/\s+/g, ""));
+  if (!found || found[1] + found[2] === "0") return null;
+  const own = found[1] + found[2], t = String(title || "").trim(), written = found[2] ? found[1] + "\\s*" + found[2] : own;  // "28A" is "Kapittel 28 A" in the title
+  if (new RegExp(String.raw`^(?:(?:kap|chap)[\p{L}\p{N}_]*\.?\s*${written}|${written}[a-zæøå]{0,4}\.?\s*kap(?:it(?!al)|(?![\p{L}\p{N}_])))`, "iu").test(t)) return own;
+  return /^\d/.test(own) && !new RegExp(String.raw`^(?:\d|\p{L}+\.?\s+${written}(?![\p{L}\p{N}_]))`, "u").test(t) ? own : null;
+}
+function citePlaces(text, at) {  // the sections and chapters from the mark at `at`, or null; a ledd or a letter is read and not given
+  let numbers = [], chapters = [], kind = "", listed = false, lastStart = at;
+  const range = [], chapterRange = [], uncounted = [];
   for (;;) {
-    const joint = numbers.length ? citeAt(CITE_JOINT, text, at) : null;
-    if (numbers.length && !joint) break;
-    const start = joint ? at + joint[0].length : at, marked = text[start] === "§";
-    if (!marked && !listed) break;
-    const read = citeAt(marked ? CITE_MARKED : CITE_BARE, text, start);
-    if (!read) break;
-    listed = listed || (marked && read[1] === "§§");
-    const number = citeCompact(marked ? read[2] : read[0]), last = numbers[numbers.length - 1];
-    if (joint && ["til", "–", "—", "-"].includes(joint[1].toLowerCase())) {
-      range.push([last, number]);
-      numbers = numbers.concat((citeRange(last, number) || [last, number]).slice(1));
-    } else numbers.push(number);
-    at = start + read[0].length;
-    for (let more; (more = citeAt(CITE_LEDD, text, at)); ) at += more[0].length;
-    const letter = citeAt(CITE_LETTER, text, at);
-    if (letter) at += letter[0].length;
+    const joint = kind ? citeAt(CITE_JOINT, text, at) : null;
+    if (kind && !joint) break;
+    let start = joint ? at + joint[0].length : at;
+    const signed = text[start] === "§", heading = signed ? null : citeAt(CITE_CHAPTER_AT, text, start);
+    const bare = !kind && !signed && !heading ? citeAt(CITE_BARE_AT, text, start) : null;
+    if (!signed && !heading && !listed && !bare) break;
+    const now = signed || bare ? "section" : heading ? "chapter" : kind;
+    if (heading) start += heading[0].length;
+    const slip = signed ? citeAt(CITE_SLIP, text, start) : null;
+    const read = bare || slip || citeAt(signed ? CITE_MARKED : now === "chapter" ? CITE_CHAPTER : CITE_BARE, text, start);
+    const to = joint && ["til", "–", "—", "-"].includes(joint[1].toLowerCase());
+    if (!read || (to && now !== kind)) break;
+    if (signed || heading) listed = now === "chapter" || read[1] === "§§" || (listed && kind === "section");
+    const end = now === "chapter" || slip ? start + read[0].length : citeSectionEnd(text, start, start + read[0].length);
+    if (now === "chapter") {
+      const number = read[0].replace(/\s+/g, "");
+      if (to) {
+        const last = chapters[chapters.length - 1], counted = citeRange(last, number), a = citeChapterKey(last), b = citeChapterKey(number);
+        if (a && b && citeBefore(a, b) < 0) chapterRange.push([last, number]);  // read among the document's chapters, so 12A is there too
+        else if (!counted) uncounted.push(text.slice(lastStart, end).trim());
+        chapters = chapters.concat((counted || [last, number]).slice(1));
+      } else chapters.push(number);
+    } else {
+      const number = citeCompact(slip ? (slip[1] || slip[2]).replace(".", "-") : text.slice(start + (signed ? read[0].length - read[2].length : 0), end)), last = numbers[numbers.length - 1];
+      if (to) {
+        range.push([last, number]);
+        numbers = numbers.concat((citeRange(last, number) || [last, number]).slice(1));
+      } else numbers.push(number);
+    }
+    kind = now; lastStart = start; at = end;
+    if (now === "section") {
+      for (let more; (more = citeAt(CITE_LEDD, text, at)); ) at += more[0].length;
+      const letter = citeAt(CITE_LETTER, text, at);
+      if (letter) at += letter[0].length;
+    }
   }
-  return numbers.length ? { numbers: [...new Set(numbers)], range, unread: citeUnread(text.slice(at)) } : null;
+  return kind ? { numbers: [...new Set(numbers)], range, chapters: [...new Set(chapters)], chapterRange, unread: [...uncounted, ...citeUnread(text.slice(at))] } : null;
+}
+// How a query may be read: by its §, with everything before it as the name, or by the first chapter it names. A title may
+// itself hold "kapittel 3", so the longest name comes first, and the first name a document has is used.
+function citeReadings(q) {
+  const readings = [], add = (name, at) => { const read = citeName(name) ? citePlaces(q, at) : null; if (read) readings.push({ name: citeName(name), ...read }); return read; };
+  const found = CITATION.exec(q), sign = q.indexOf("§");
+  if (found) add(found[1], sign);  // a name holds no §, so the first § is the citation's
+  for (const mark of (sign < 0 ? q : q.slice(0, sign)).matchAll(CITE_CHAPTERS)) if (add(q.slice(0, mark.index).replace(/[ \t\r\n,]+$/, ""), mark.index)) break;
+  const bare = CITE_BARE_FIRST.exec(sign < 0 ? q : q.slice(0, sign));  // a section right after the name needs no §
+  if (bare) add(q.slice(0, bare.index), bare.index);
+  // A joining word before the name is cut ("jf. SAK10 § 6-2") in a reading of its own, after the others.
+  return readings.concat(readings.map(r => ({ ...r, name: citeName(r.name.replace(CITE_LEADING, "")) })).filter((r, i) => r.name && r.name !== readings[i].name));
 }
 const unbracket = text => String(text || "").replace(/\s*\([^()]*\)\s*$/, "");
 function citeNames(kind, lovId, title, shortTitle) {  // [the document's own names, names read from longer text]
   const own = new Set(), read = new Set([citeName(title), citeName(unbracket(title))]);
   if (shortTitle) for (const part of [shortTitle, ...shortTitle.split(/\s[–-]\s/)]) { own.add(citeName(part)); own.add(citeName(unbracket(part))); }
+  if (shortTitle) {
+    own.add(citeName(shortTitle.replace(/\s[–-]\s/g, "-")));  // "Naturmangfoldloven-nml"
+    const code = /\(([A-ZÆØÅ]{2,})\s?(\d+)\)\s*$/.exec(shortTitle);  // "(SAK 10)", "(TEK17)", but not from an act about another one
+    if (code && !/^(?:endr|ikrafttr|delegering|opphev)/i.test(shortTitle)) for (const space of ["", " "]) own.add(citeName(code[1] + space + code[2]));
+  }
   if (lovId) {
     const prefix = kind === "law" ? "lov-" : "for-";
     own.add(prefix + lovId.toLowerCase());
@@ -275,37 +341,74 @@ function citeNames(kind, lovId, title, shortTitle) {  // [the document's own nam
   own.delete(""); read.delete("");
   return [own, read];
 }
+function citeSpellings(name) {  // the other written standard ("vegloven", "veglova"), and the hyphen left out ("plan og bygningsloven")
+  const names = [name];
+  for (const [ending, other] of [["loven", "lova"], ["lova", "loven"], ["forskriften", "forskrifta"], ["forskrifta", "forskriften"]])
+    if (name.endsWith(ending) && name !== ending) { names.push(name.slice(0, -ending.length) + other); break; }
+  return [...names.slice(1), ...names.filter(n => /[\p{L}\p{N}_] og /u.test(n)).map(n => n.replace(/(?<=[\p{L}\p{N}_]) og /u, "- og "))];
+}
 function citeInRange(rows, first, last) {  // the sections from one end to the other in the document's order; none unless both are there
   const numbers = rows.map(s => citeCompact(String(s.number || "")));
   const start = numbers.indexOf(first), end = start < 0 ? -1 : numbers.indexOf(last, start);
   return end < 0 ? [] : rows.slice(start, end + 1);
 }
+// The chapters with one of the numbers or in a range, in the document's order, with how many sections stand in each or under a
+// heading in it, and the first of them. The API's _chapters_cited is the same.
+function citeChapters(doc, rows, read) {
+  const parent = new Map(doc.chapters.map(c => [c[0], c[1]])), inside = new Map();
+  rows.forEach((s, place) => {
+    const seen = new Set();
+    for (let above = s.chapter_id; parent.has(above) && !seen.has(above); above = parent.get(above)) {
+      seen.add(above);
+      if (!inside.has(above)) inside.set(above, { place, first: s, sections: 0 });
+      inside.get(above).sections += 1;
+    }
+  });
+  const wanted = new Set(read.chapters.map(n => n.toLowerCase())), ends = read.chapterRange.map(r => r.map(citeChapterKey)), found = [];
+  for (const [id, , written, title] of doc.chapters) {
+    const number = citeChapterNumber(written, title), key = number === null ? null : citeChapterKey(number);
+    if (number === null || !(wanted.has(number.toLowerCase()) || (key && ends.some(([a, b]) => citeBefore(a, key) <= 0 && citeBefore(key, b) <= 0)))) continue;
+    const held = inside.get(id) || { place: rows.length, first: { id: null, number: null }, sections: 0 };
+    found.push([held.place, { id, document_id: doc.document.id, number, title, sections: held.sections, first_section_id: held.first.id, first_section_number: held.first.number }]);
+  }
+  return found.sort((x, y) => x[0] - y[0] || (x[1].id < y[1].id ? -1 : 1)).map(f => f[1]);
+}
 async function staticCite(q) {
-  const found = CITATION.exec(q), name = found ? citeName(found[1]) : "";
-  const read = name ? citePlaces(q, q.indexOf("§")) : null;  // a name holds no §, so the first § is the citation's
-  if (!read) return envelope({ name: null, number: null, numbers: [], range: [], unread: [], documents: [], sections: [] }, "cite");
+  const readings = citeReadings(q);
+  if (!readings.length) return envelope({ name: null, number: null, numbers: [], range: [], chapter_numbers: [], chapter_range: [], unread: [], documents: [], sections: [], chapters: [] }, "cite");
   const docs = await documents();
   const names = docs.rows.map(r => citeNames(r[1], r[2], r[3], r[4]));
-  let matched = [];
-  for (const asked of name.endsWith("s") ? [name, name.slice(0, -1)] : [name])  // "matlovens § 7" is read as "matloven" when no name has the s
-    for (const rank of [0, 1]) if (!matched.length) matched = docs.rows.filter((r, i) => names[i][rank].has(asked));
+  let matched = [], read = readings[0];
+  for (const reading of readings) {
+    const written = reading.name.endsWith("s") ? [reading.name, reading.name.slice(0, -1)] : [reading.name];  // "matlovens § 7" is read as "matloven" when no name has the s
+    for (const asked of [...written, ...written.flatMap(citeSpellings)])
+      for (const rank of [0, 1]) if (!matched.length) matched = docs.rows.filter((r, i) => names[i][rank].has(asked));
+    if (matched.length) { read = reading; break; }
+  }
   // Laws first, and of two with one name the one in force first (issue #255): the same order as the API's.
   matched.sort((x, y) => ((x[1] !== "law") - (y[1] !== "law")) || ((x[9] === "not_in_force") - (y[9] === "not_in_force")) || (x[0] < y[0] ? -1 : x[0] > y[0] ? 1 : 0));
-  const sections = [];
-  let shared = false;
+  const sections = [], chapters = [];
+  let shared = false, sharedChapter = false;
   for (const r of matched) {
     const doc = await documentFileByName(r[0]);
     const rows = doc.sections.slice().sort((x, y) => (x.ordinal - y.ordinal) || (x.id < y.id ? -1 : x.id > y.id ? 1 : 0));
+    const about = { document_title: r[3], document_short_title: r[4], document_in_force_state: r[9] ?? null, document_in_force_next: r[10] ?? null };
     const own = rows.filter(s => read.numbers.includes(citeCompact(String(s.number || ""))));
     if (own.length > new Set(own.map(s => s.number)).size) shared = true;
     const ids = new Set(own.map(s => s.id));
     for (const [first, last] of read.range) for (const s of citeInRange(rows, first, last)) ids.add(s.id);
-    sections.push(...rows.filter(s => ids.has(s.id)).map(s => ({ id: s.id, document_id: r[0], number: s.number, title: s.title, status: s.status, document_title: r[3], document_short_title: r[4],
-                                                                      document_in_force_state: r[9] ?? null, document_in_force_next: r[10] ?? null })));
+    sections.push(...rows.filter(s => ids.has(s.id)).map(s => ({ id: s.id, document_id: r[0], number: s.number, title: s.title, status: s.status, ...about })));
+    const cited = read.chapters.length ? citeChapters(doc, rows, read) : [];
+    if (cited.length > new Set(cited.map(c => c.number.toLowerCase())).size) sharedChapter = true;
+    chapters.push(...cited.map(c => ({ ...c, ...about })));
   }
-  const data = { name, number: read.numbers[0], numbers: read.numbers, range: read.range, unread: read.unread, documents: matched.map(r => ({ id: r[0], kind: r[1], title: r[3], short_title: r[4], in_force_state: r[9] ?? null, in_force_next: r[10] ?? null })), sections };
-  return envelope(data, "cite", null, shared ? [["A section number is not unique within a document: a part or annex may start again at § 1.",
-    "Et paragrafnummer er ikke entydig i et dokument: en del eller et vedlegg kan begynne på § 1 igjen."]] : []);
+  const data = { name: read.name, number: read.numbers[0] ?? null, numbers: read.numbers, range: read.range, chapter_numbers: read.chapters, chapter_range: read.chapterRange, unread: read.unread,
+    documents: matched.map(r => ({ id: r[0], kind: r[1], title: r[3], short_title: r[4], in_force_state: r[9] ?? null, in_force_next: r[10] ?? null })), sections, chapters };
+  return envelope(data, "cite", null, [
+    ...(shared ? [["A section number is not unique within a document: a part or annex may start again at § 1.",
+      "Et paragrafnummer er ikke entydig i et dokument: en del eller et vedlegg kan begynne på § 1 igjen."]] : []),
+    ...(sharedChapter ? [["A chapter number is not unique within a document: a part or annex may have a chapter 1 of its own.",
+      "Et kapittelnummer er ikke entydig i et dokument: en del eller et vedlegg kan ha sitt eget kapittel 1."]] : [])]);
 }
 // A directorate's comments to sections (issue #243): in the document's file, by section, only when the build has them.
 function commentsOf(doc) {
@@ -323,6 +426,7 @@ async function staticApi(path, params) {
   // Reporting forms and the legal basis each states. Two files hold all of it: the forms, and every stated basis.
   const formLinks = () => file("form_links.json").catch(() => { throw new Error("Dette bygget har ingen skjemaer"); });
   if (parts[0] === "forms" && !parts[1]) { const [rows, page] = paged(await file("forms.json").catch(() => { throw new Error("Dette bygget har ingen skjemaer"); }), params); return envelope(rows, "forms_list", page); }
+  if (parts[0] === "form-links") { const [rows, page] = paged(await formLinks(), params); return envelope(rows, "form_links", page); }
   if (parts[0] === "forms-not-in-packs") { const [rows, page] = paged((await formLinks()).filter(l => l.target_status === "not_in_current_pack"), params); return envelope(rows, "forms_outside", page); }
   if (parts[0] === "forms" && parts[1]) {
     const form = (await file("forms.json")).find(f => f.id === parts[1]);
@@ -333,16 +437,31 @@ async function staticApi(path, params) {
   const BY = ["regulations_under", "referring_documents", "references_from_others", "acts_in_notes", "forms", "duty_candidates"];
   // Duty candidates: one file holds every row, in the order of each law.
   const duties = () => file("duties.json").catch(() => { throw new Error("Dette bygget har ingen pliktkandidater"); });
+  // Laws and central regulations were measured apart (issue #122): each has its own words about itself in build.json.
+  const dutyMark = kind => kind === "forskrift" ? "_in_regulations" : "";
+  // Supervision and sanctions a kommune can meet: one file holds every row, in the API's order.
+  const powers = () => file("supervision_powers.json").catch(() => { throw new Error("Dette bygget har ingen tilsynshjemler"); });
+  if (parts[0] === "supervision-powers") {
+    for (const [name, known] of [["over", ["kommune", "law"]], ["power", ["supervision", "sanction"]]])
+      if (params[name] && !known.includes(params[name])) throw new Error(name + " må være " + known.join(" eller "));
+    const rows = (await powers()).filter(r => (!params.over || r.over === params.over) && (!params.power || r.power === params.power));
+    const [shown, page] = paged(rows, params);
+    return envelope(shown, "supervision_powers", { ...page, rows: rows.length, laws: new Set(rows.map(r => r.document_id)).size });
+  }
   if (parts[0] === "duties") {
-    const rows = await duties(), laws = new Map();
+    const kind = params.kind || "law";
+    if (!["law", "forskrift"].includes(kind)) throw new Error("kind må være law eller forskrift");
+    const rows = (await duties()).filter(r => r.document_id.startsWith(kind + ":")), laws = new Map();
     for (const r of rows) {
       const law = laws.get(r.document_id) || { document_id: r.document_id, title: r.document_title, short_title: r.document_short_title,
-        sections: (docs.rows[docs.byId.get(r.document_id)] || [])[5], candidates: 0, naming_a_kommune: 0, naming_a_fylkeskommune: 0 };
+        sections: (docs.rows[docs.byId.get(r.document_id)] || [])[5], in_force_state: (docs.rows[docs.byId.get(r.document_id)] || [])[9] ?? null,
+        in_force_next: (docs.rows[docs.byId.get(r.document_id)] || [])[10] ?? null, candidates: 0, naming_a_kommune: 0, naming_a_fylkeskommune: 0 };
       law.candidates += 1; if (r.levels !== "fylkeskommune") law.naming_a_kommune += 1; if (r.levels !== "kommune") law.naming_a_fylkeskommune += 1;
       laws.set(r.document_id, law);
     }
     const [page, cursor] = paged([...laws.values()].sort((x, y) => y.candidates - x.candidates || (x.document_id < y.document_id ? -1 : 1)), params);
-    return envelope(page, "duties", { ...cursor, candidates: rows.length, laws: laws.size });
+    return envelope(page, "duties" + dutyMark(kind), { ...cursor, candidates: rows.length, [kind === "law" ? "laws" : "regulations"]: laws.size,
+      candidates_outside_kommuneloven: rows.filter(r => !r.under_kommuneloven).length, outside_counts: (await file("build.json")).duty_outside_counts[kind] });
   }
   const byOf = () => { const by = params.by || "regulations_under"; if (!BY.includes(by)) throw new Error("by må være en av " + BY.join(", ")); return by; };
   if (parts[0] === "screening") {
@@ -436,7 +555,8 @@ async function staticApi(path, params) {
   if (parts[0] === "sections") {
     const [doc, section] = await documentOfSection(parts[1]);
     if (parts[2] === "forms") { const [rows, page] = paged((await formLinks()).filter(l => l.to_id === section.id), params); return envelope(rows, "forms", page); }
-    if (parts[2] === "duties") return envelope((await duties()).filter(r => r.section_id === section.id), "document_duties");
+    if (parts[2] === "duties") return envelope((await duties()).filter(r => r.section_id === section.id), "document_duties" + dutyMark(doc.document.kind));
+    if (parts[2] === "supervision-powers") return envelope((await powers()).filter(r => r.section_id === section.id), "supervision_powers");
     if (parts[2] === "service-types") return envelope((await file("service_types.json")).filter(t => t.legal_basis.some(b => b.section_id === section.id)), "service_type");
     if (parts[2] === "service-areas") return envelope((await file("service_areas.json")).areas.filter(a => a.sections.some(s => s.section_id === section.id)), "service_area");
     if (parts[2] === "changes") {
@@ -480,7 +600,7 @@ async function staticApi(path, params) {
       if (!doc.origins) throw new Error("Dette bygget har ingen opplysninger om hvor lovene kom fra");
       return envelope({ document_id: doc.document.id, kind: doc.document.kind, origin: doc.origins[doc.document.id] || null, known_from: (await file("build.json")).origin_known_from }, "document_origin");
     }
-    if (parts[2] === "duties") { const [rows, page] = paged((await duties()).filter(r => r.document_id === doc.document.id), params); return envelope(rows, "document_duties", page); }
+    if (parts[2] === "duties") { const [rows, page] = paged((await duties()).filter(r => r.document_id === doc.document.id), params); return envelope(rows, "document_duties" + dutyMark(doc.document.kind), page); }
     if (parts[2] === "screening") {
       const by = byOf();
       if (!doc.section_indicators) throw new Error("Dette bygget har ingen tellinger");

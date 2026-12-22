@@ -15,6 +15,9 @@ This step resolves and nothing else:
   given (issue #89). A regulation that is not there is marked
   ``not_in_current_pack`` and never called repealed: local regulations and
   many others were never in that pack;
+* a letter after a space ("§ 6 b") can be a part of the number or a point in
+  section 6. The link goes to section 6b when the pack has it, and else to
+  section 6, as the connector wrote it (issue #341);
 * a code the source writes is never corrected. Where a code that says "law"
   carries a number a regulation in the pack has, the link is marked, and still
   points where the source's code points;
@@ -201,6 +204,18 @@ def resolve_asserted_link(
     """
     target_url = source_link.get("target_url")
     ref = resolve_legal_ref(target_url or "", laws)
+    lettered, letter_note = source_link.get("section_with_the_letter_after_a_space"), None
+    if lettered:
+        pack = regulations if ref["kind"] == "forskrift" else index if ref["in_current_laws"] else None
+        in_pack = pack.sections(ref["lov_id"]) if pack is not None else None
+        if in_pack is None:
+            letter_note = "letter_after_a_space_not_looked_up"
+        elif lettered in in_pack:
+            letter_note = "letter_after_a_space_read_as_a_part_of_the_number"
+            target_url = f"{target_url.rpartition('/§')[0]}/§{lettered}"
+            ref = resolve_legal_ref(target_url, laws)
+        else:
+            letter_note = "letter_after_a_space_is_no_section_in_the_pack"
     record: dict[str, Any] = {
         "id": link_id(source_link["id"]),
         "type": LINK_TYPE,
@@ -219,7 +234,7 @@ def resolve_asserted_link(
         "target_status": "unresolved",
         "section_number": ref["section_number"],
         "section_raw": ref["section_raw"],
-        "resolution_notes": [],
+        "resolution_notes": [letter_note] if letter_note else [],
         "source_link_id": source_link["id"],
         "source_pattern": source_link.get("pattern"),
         "source_predicate": source_link.get("predicate"),

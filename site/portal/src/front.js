@@ -57,10 +57,10 @@ const NOW = [
     text: "Se hvilke rapporteringsskjemaer fra statlige etater som oppgir en paragraf eller en lov som hjemmel, og hvilke som oppgir en hjemmel som ikke er i datagrunnlaget.",
     go: ["forms", "Se skjemaene og lovhjemlene de oppgir"],
     limits: "Gjelder skjemaer til næringslivet i Oppgaveregisteret. Lisensen for registerets data er ikke bekreftet av Brønnøysundregistrene." },
-  { over: "Mulige kommuneplikter i lov", title: "Hvilke paragrafer kan legge en plikt på kommunen?", roles: ["jurist", "kommuneleder"], draft: true,
-    text: "Et utkast: paragrafer i lovene der et program har funnet «kommunen skal», «kommunestyret skal» og lignende, lov for lov, med setningen det reagerte på.",
+  { over: "Mulige kommuneplikter i lov og forskrift", title: "Hvilke paragrafer kan legge en plikt på kommunen?", roles: ["jurist", "kommuneleder"], draft: true,
+    text: "Et utkast: paragrafer i lover og sentrale forskrifter der et program har funnet «kommunen skal», «kommunestyret skal» og lignende, dokument for dokument, med setningen det reagerte på.",
     go: ["duties", "Se utkastet, lov for lov"],
-    limits: "Ingen paragraf er validert av en person. Programmet treffer i omtrent 9 av 10 merkede paragrafer i en test, og det mangler paragrafer. Forskrifter er ikke lest." },
+    limits: "Ingen paragraf er validert av en person. Programmet treffer i omtrent 9 av 10 merkede paragrafer i en test, og det mangler paragrafer: i forskrifter omtrent halvparten." },
   { over: "Verdieksempel 4 · første steg", title: "Hva henger det mest på?", roles: ["utreder", "storting"], draft: true,
     text: "Se hvilke lover og paragrafer som har flest forskrifter under seg, flest dokumenter som viser til dem, flest endringslover nevnt i notene og flest skjemaer. En liste til faglig vurdering.",
     go: ["screening", "Se tellingene per lov"],
@@ -105,8 +105,6 @@ const taskCard = c => el("li", { class: "card" },
   el("p", { class: "go" }, link(c.go[0], c.go[1])), el("p", { class: "limits" }, c.limits));
 async function home() {
   const role = lens(), as = ROLES[role], mine = as ? NOW.filter(c => (c.roles || []).includes(role)) : [], rest = NOW.filter(c => !mine.includes(c));
-  const stats = el("ul", { class: "stats", "aria-label": "Nøkkeltall fra datagrunnlaget" });
-  const about = el("ul", {});
   show(
     as ? el("section", { class: "workspace", "aria-label": "Arbeidsflate for " + as.name }, el("span", { class: "mark not-in-note", "aria-hidden": "true" }, as.letter),
       el("div", {}, el("p", { class: "overline" }, as.name + " · arbeidsflate"), el("h1", { class: "small" }, as.title), el("p", {}, as.text),
@@ -118,7 +116,6 @@ async function home() {
       el("p", { class: "overline" }, "Åpen kunnskapsgraf over norsk regelverk · beta"),
       el("h1", {}, "Se hva en lovbestemmelse henger sammen med."),
       el("p", { class: "lead" }, "Lovgraf Norge kobler gjeldende lover og sentrale forskrifter sammen, paragraf for paragraf. Du kan se hva som viser til en bestemmelse, hvilke EU-rettsakter regelverket lenker til, og søke i lovteksten. Alt er lest fra åpne kilder, og hver side viser hvor opplysningene kommer fra.")),
-    stats,
     el("section", { class: "block", id: as ? "annet" : "bruk", "aria-labelledby": "bruk-tittel" },
       el("p", { class: "overline" }, "Bruksområder"),
       el("h2", { id: "bruk-tittel" }, as ? "Alt annet du kan gjøre" : "Dette kan du gjøre nå"),
@@ -127,17 +124,26 @@ async function home() {
         el("li", { class: "card" }, el("span", { class: "tag draft" }, "Første utkast"), el("p", { class: "overline" }, "Tilbakemelding"),
           el("h3", {}, "Si fra om feil, og kom med ideer"), el("p", {}, "Meld en feil, foreslå en forbedring, eller kom med en idé til ny bruk av dataene. Det tar et minutt og krever ingen konto."),
           el("p", { class: "go" }, el("a", { href: "#feedback" }, "Gå til skjemaet")), el("p", { class: "limits" }, "Det du skriver, blir en offentlig sak på GitHub. Ikke skriv personopplysninger.")))),
-    el("section", { class: "block", "aria-labelledby": "senere-tittel" },
+    el("p", { class: "soft" }, "Tallene fra datagrunnlaget, kildene og det vi arbeider med, står under ", link("om-dataene", "Om dataene"), "."));
+  let body = null;
+  try { body = await api("/build"); } catch (error) { body = null; }
+  foot(body);
+  return body;
+}
+
+// ---- about the data (issue #297): the counts, the sources and what is on its way, on an address of their own ----
+async function aboutView() {
+  const stats = el("ul", { class: "stats", "aria-label": "Nøkkeltall fra datagrunnlaget" });
+  const about = el("ul", {});
+  show(el("p", { class: "overline" }, "Om dataene"), el("h1", { class: "small" }, "Hvor opplysningene kommer fra"),
+    stats, el("div", { class: "about" }, about),
+    el("section", { class: "block", id: "pa-vei", "aria-labelledby": "senere-tittel" },
       el("p", { class: "overline" }, "På vei"),
       el("h2", { id: "senere-tittel" }, "Dette arbeider vi med"),
       el("p", { class: "soft" }, "Hvert kort sier hva som er lagt ut, og hva som gjenstår. Resten står i saken det lenkes til."),
       el("ul", { class: "cards" }, LATER.map(c => el("li", { class: "card later" },
         c.part ? el("span", { class: "tag draft" }, "Delvis lagt ut") : el("span", { class: "tag" }, "Ikke bygget ennå"), c.over ? el("p", { class: "overline" }, c.over) : null, el("h3", {}, c.title), el("p", {}, c.text),
-        el("p", { class: "limits" }, el("a", { href: ISSUES + c.issue, rel: "noopener" }, "Følg arbeidet i sak " + c.issue + " på GitHub")))))),
-    el("section", { class: "block", id: "om-dataene", "aria-labelledby": "om-tittel" },
-      el("p", { class: "overline" }, "Om dataene"),
-      el("h2", { id: "om-tittel" }, "Hvor opplysningene kommer fra"),
-      el("div", { class: "about" }, about)));
+        el("p", { class: "limits" }, el("a", { href: ISSUES + c.issue, rel: "noopener" }, "Følg arbeidet i sak " + c.issue + " på GitHub")))))));
   let body = null;
   try { body = await api("/build"); } catch (error) { stats.replaceChildren(el("li", { class: "stat" }, el("div", { class: "label" }, "Nøkkeltall"), el("div", { class: "sub error" }, "Kunne ikke hentes: " + error.message))); }
   const dates = body ? body.build.law_data_as_of || {} : {};
@@ -163,49 +169,67 @@ async function home() {
       stat("Lenker til EU-rettsakter", rows.eu_act_mention, "i lover og forskrifter"),
       rows.form ? stat("Skjemaer", rows.form, number(rows.form_link) + " oppgitte lovhjemler · lisens ikke bekreftet") : null].filter(Boolean));
   }
-  // The front page shows a figure from the register, so its footer names the register and its licence too.
+  // The page shows a figure from the register, so its footer names the register and its licence too.
   let register = null;
   if (body && body.data.tables.some(t => t.table === "form")) { try { register = await api("/forms", { limit: 1 }); } catch (error) { register = null; } }
   foot(body, register);
-  return body;
 }
 
 // A citation such as "matloven § 7" (issue #223): the section it names, put above the word hits. The route /cite reads
 // the name against the titles, short titles and ids in the build; nothing is guessed, so no match gives no block.
 const citeId = id => (id.startsWith("law:") ? "LOV-" : "FOR-") + id.slice(id.indexOf(":") + 1).replace(/-0$/, "");
+// The query names a chapter: "kapittel 20", "kap. 3" (issue #323). /cite decides whether it is a citation.
+// A section may stand with no § after the name: "pbl. 18-1" (issue #339).
+const CITES = /§|[\p{L}\p{N}]\.?\s+\d{1,3}-\d|(?<![\p{L}\p{N}_])kap(?:it(?:tel(?:et)?|let|lene|ler|la))?(?![\p{L}\p{N}_])\.?\s*[\dIVXLC]/iu;
+// A chapter's title without its own number, which the link says: "Kapittel 28 A. Rett til innsyn" is "Rett til innsyn", and "2det kapitel. Om fuldmagt." is "Om fuldmagt.".
+const chapterTitle = c => String(c.title || "").replace(new RegExp("^(?:kap\\p{L}*\\.?\\s*)?" + c.number.replace(/(.)(\p{L})$/u, "$1\\s*$2") + "(?:[a-zæøå]{0,4}\\.?\\s*kapit(?!al)\\p{L}*|(?![\\p{L}\\p{N}]))[\\s.:–-]*", "iu"), "");
 function citationBlock(cite) {
   if (!cite || !cite.documents || !cite.documents.length) return null;
-  const numbers = cite.numbers && cite.numbers.length ? cite.numbers : [cite.number];  // a list or range names more than one (issue #253)
-  const head = cite.sections.length ? sectionHead(cite.sections[0].number) : numbers.length > 1 ? "§§ " + numbers.join(", ") : sectionHead(numbers[0]);
-  // Words the reading stopped at, such as a chapter or a second law, are shown and never dropped without a word (issue #319).
+  const numbers = cite.numbers && cite.numbers.length ? cite.numbers : cite.number ? [cite.number] : [];  // a list or range names more than one (issue #253)
+  const asked = cite.chapter_numbers || [], chapters = cite.chapters || [];
+  // What the document does not have is said, number by number for chapters; a long range is cut short.
+  const held = new Set(chapters.map(c => c.number.toLowerCase())), lacking = asked.filter(n => !held.has(n.toLowerCase()));
+  const lacks = [!cite.sections.length && numbers.length ? "ingen " + (numbers.length > 1 ? "§§ " + numbers.join(", ") : sectionHead(numbers[0])) : null,
+    lacking.length ? "ikke noe kapittel " + lacking.slice(0, 5).join(", ") + (lacking.length > 5 ? " og " + number(lacking.length - 5) + " til" : "") : null].filter(Boolean).join(" og ");
+  // Words the reading stopped at, such as a second law, are shown and never dropped without a word (issue #319).
   const unread = cite.unread && cite.unread.length ? el("p", {}, "Ikke lest som del av henvisningen: «" + cite.unread.join("», «") + "».") : null;
-  if (!cite.sections.length) {
+  if (!cite.sections.length && !chapters.length) {
     return el("div", { class: "cite" }, el("p", {}, "Fant ", cite.documents.map((d, i) => [i ? ", " : "", link("document/" + enc(d.id), docName(d.title, d.short_title)), inForceTag(d.in_force_state, d.in_force_next, d.kind) ? [" ", inForceTag(d.in_force_state, d.in_force_next, d.kind)] : null]),
-      ", men datagrunnlaget har ingen ", head, " der. Treffene under er fra ordsøket."), unread);
+      ", men datagrunnlaget har ", lacks, " der. Treffene under er fra ordsøket."), unread);
   }
   // The note on a number that stands twice is for that, not for the sections of a list: "§§ 11-10 og 11-11" names two.
   const several = new Set(cite.sections.map(s => s.number)).size < cite.sections.length;
+  const severalChapters = held.size < chapters.length;
+  // Two documents can share a name (the forvaltningsloven of 1967 and of 2025); the id as Lovdata writes it tells them apart.
+  const which = row => [cite.documents.length > 1 ? [" ", el("span", { class: "soft id" }, "(" + citeId(row.document_id) + ")")] : null];
+  const inForce = row => { const tag = inForceTag(row.document_in_force_state, row.document_in_force_next, kindOfId(row.document_id)); return tag ? [" ", tag] : null; };
+  const readAs = [numbers.length ? (numbers.length > 1 ? "flere paragrafer" : "en paragraf") : null, asked.length ? (asked.length > 1 ? "flere kapitler" : "et kapittel") : null].filter(Boolean).join(" og ");
   return el("div", { class: "cite" },
     el("ul", { class: "list" }, cite.sections.map(s => el("li", {},
-      link("section/" + enc(s.id), "Gå til " + docName(s.document_title, s.document_short_title) + " " + sectionHead(s.number)),
-      // Two documents can share a name (the forvaltningsloven of 1967 and of 2025); the id as Lovdata writes it tells them apart.
-      cite.documents.length > 1 ? [" ", el("span", { class: "soft id" }, "(" + citeId(s.document_id) + ")")] : null,
+      link("section/" + enc(s.id), "Gå til " + docName(s.document_title, s.document_short_title) + " " + sectionHead(s.number)), which(s),
       sectionOwnTitle(s.number, s.title) ? el("span", { class: "soft" }, " " + sectionOwnTitle(s.number, s.title)) : null,
-      s.status && s.status !== "in_force" ? el("span", { class: "tag" }, "opphevet paragraf") : null,
-      inForceTag(s.document_in_force_state, s.document_in_force_next, kindOfId(s.document_id)) ? [" ", inForceTag(s.document_in_force_state, s.document_in_force_next, kindOfId(s.document_id))] : null))),
+      s.status && s.status !== "in_force" ? el("span", { class: "tag" }, "opphevet paragraf") : null, inForce(s))),
+    // A chapter has no page of its own: the link opens its first section, and the line says so.
+    chapters.map(c => el("li", {},
+      link(c.first_section_id ? "section/" + enc(c.first_section_id) : "document/" + enc(c.document_id), "Gå til " + docName(c.document_title, c.document_short_title) + " kapittel " + c.number), which(c),
+      chapterTitle(c) ? el("span", { class: "soft" }, " " + chapterTitle(c)) : null, inForce(c),
+      el("div", { class: "soft" }, c.first_section_id ? "Lenken åpner " + (c.sections > 1 ? "den første av " + number(c.sections) + " paragrafer" : "den ene paragrafen") + " i kapitlet, " + sectionHead(c.first_section_number) + "."
+        : "Kapitlet har ingen paragrafer i datagrunnlaget. Lenken åpner dokumentet.")))),
+    lacks ? el("p", {}, "Datagrunnlaget har " + lacks + " der.") : null,
     // Two laws of one name where one is not in force (the forvaltningslov of 1967 and of 2025): say which is in force (issue #255).
     cite.documents.some(d => d.in_force_state === "not_in_force") && cite.documents.some(d => d.in_force_state !== "not_in_force")
       ? el("p", {}, "Av dokumentene med dette navnet er ", cite.documents.filter(d => d.in_force_state === "not_in_force").map((d, i) => [i ? ", " : "", citeId(d.id)]),
           " vedtatt, men ikke i kraft ifølge Lovdatas data. Treffet i det som er i kraft, står først.") : null,
     unread,
     several ? el("p", { class: "soft" }, "Nummeret står mer enn én gang, i en del eller et vedlegg som begynner på nytt eller i flere dokumenter med samme navn. Alle vises.") : null,
-    el("p", { class: "soft" }, "Lest som en henvisning til " + (numbers.length > 1 ? "flere paragrafer" : "en paragraf") + ". Treffene under er fra ordsøket."));
+    severalChapters ? el("p", { class: "soft" }, "Kapittelnummeret står mer enn én gang, i en del eller et vedlegg med egne kapitler eller i flere dokumenter med samme navn. Alle vises.") : null,
+    el("p", { class: "soft" }, "Lest som en henvisning til " + readAs + ". Treffene under er fra ordsøket."));
 }
 
 async function search(where, q) {
   document.getElementById("q").value = q; document.getElementById("in").value = where;
   // A citation is looked up beside the word search; an answer without one, or an error from it, leaves the word hits alone.
-  const citing = q.includes("§") ? api("/cite", { q }).catch(() => null) : null;
+  const citing = CITES.test(q) ? api("/cite", { q }).catch(() => null) : null;
   const body = await api("/search", { q, in: where, limit: 50 });
   const cited = citing ? citationBlock((await citing || {}).data) : null;
   const items = body.data.map(row => where === "section"
@@ -213,7 +237,7 @@ async function search(where, q) {
          row.status && row.status !== "in_force" ? el("span", { class: "tag" }, "opphevet paragraf") : null, inForceTag(row.document_in_force_state, null, kindOfId(row.document_id)),
          el("div", { class: "soft" }, marked(row.snippet)), el("div", { class: "crumbs" }, link("document/" + enc(row.document_id), docName(row.document_title, row.document_short_title))))
     : el("li", {}, el("span", { class: "tag" }, KIND[row.kind] || row.kind), link("document/" + enc(row.id), row.title), " ", inForceTag(row.in_force_state, null, row.kind)));
-  show(cited, el("h2", {}, body.data.length + (body.data.length === 50 ? " første treff" : " treff") + " på «" + q + "»"),
+  show(cited, el("h1", { class: "small" }, body.data.length + (body.data.length === 50 ? " første treff" : " treff") + " på «" + q + "»"),
     body.data.length ? el("ul", { class: "list" }, items) : el("p", {}, "Ingen treff. Søket finner ord slik de er skrevet i teksten, på bokmål eller nynorsk, og gjetter ikke på andre former. En stjerne til slutt finner ord som begynner slik."), caveats(body));
   foot(body);
 }
@@ -226,7 +250,7 @@ function referenceItem(row, incoming) {
     row.to_kind === "section" ? [" ", link("section/" + enc(row.to_id), sectionHead(row.to_section_number))] : null);
   else to = el("span", {}, row.citation || row.href || "ukjent mål", " ", el("span", { class: "tag" }, "ikke plassert på et dokument i datagrunnlaget"));
   return el("li", {}, el("span", { class: "tag" }, TYPE[row.type] || row.type), incoming ? from : to,
-    el("div", { class: "soft" }, "Lest fra: ", row.evidence || "ikke oppgitt"));
+    el("div", { class: "soft" }, "Lest fra: ", row.evidence || "ikke oppgitt", placeWords(row)), ownNumberNote(row));
 }
 
 async function references(container, path, incoming, type) {

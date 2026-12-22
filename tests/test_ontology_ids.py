@@ -11,7 +11,7 @@ import pytest
 
 from ogl_ontology import ids
 from ogl_ontology.ids.legal import law_graph_id, parse_document_ref
-from ogl_ontology.ids.resolve_legal_ref import current_laws, main, resolve_legal_ref
+from ogl_ontology.ids.resolve_legal_ref import current_laws, main, resolve_legal_ref, resolve_legal_refs
 from public_services.model import service_id as connector_service_id
 from public_services.sources import fdk
 
@@ -39,9 +39,8 @@ def test_canonical_eli_and_back(lov_id, eli):
 def test_every_law_in_the_pack_round_trips():
     laws = current_laws()
     assert len(laws) == 766
-    stated = {lov_id: eli for lov_id, eli in laws.items() if eli}
-    assert len(stated) == 765
-    for lov_id, eli in stated.items():
+    assert all(laws.values())  # every law's header states its ELI
+    for lov_id, eli in laws.items():
         assert ids.canonical_eli(lov_id) == eli
         assert ids.lov_id_from_eli(eli) == ("lov", lov_id)
     assert len({ids.canonical_eli(lov_id) for lov_id in laws}) == 766  # no two laws share an ELI
@@ -152,6 +151,11 @@ def test_unknown_forms_give_no_id(ref):
         (" § 12 a-c", "12", "12 a-c"),
         (" § 3-2 a, b og c", "3-2a", "3-2 a, b og c"),
         (" § 3 a.", "3a", "3 a."),
+        # A list point is not a part of the number (issue #350), unless the bracket closes one opened before the §.
+        (" § 5-4 a)", "5-4", "5-4 a)"),
+        (" § 8-1 L.2", "8-1", "8-1 L.2"),
+        ("uføretrygd (§ 20-7 a)", "20-7a", "20-7 a)"),
+        ("1) jf. § 18 c)", "18", "18 c)"),
         (" § 5-6lov", None, "5-6lov"),
         ("/§3-3-1", "3-3-1", "3-3-1"),  # three levels, as in forskrift/2016-11-23-1360
         ("/§3-3-1-4", None, "3-3-1-4"),  # never cut a longer number short
@@ -217,8 +221,7 @@ def test_law_outside_the_pack_is_reported_not_resolved():
 
 
 def test_law_whose_header_has_no_eli_gets_the_rule_eli():
-    assert current_laws()["2023-12-20-110"] is None
-    got = resolve_legal_ref("LOV-2023-12-20-110")
+    got = resolve_legal_ref("LOV-2023-12-20-110", laws={"2023-12-20-110": None})
     assert (got["status"], got["eli_source"]) == ("resolved", "rule")
     assert got["eli"] == "https://lovdata.no/eli/lov/2023/12/20/110"
 
@@ -407,8 +410,66 @@ def test_a_name_two_current_laws_share_is_not_resolved_to_either():
     assert resolve_legal_ref("fvl. § 28")["lov_id"] == "1967-02-10"   # the abbreviation is the act of 1967's alone
 
 
+# Wordings of a legal basis on DiBK's checklists for building permits (issue #339), and the section each names. An AI
+# session read the sections, and no lawyer has checked them (review_status: unreviewed; PR #330 has the whole key).
+DIBK_WORDINGS = {
+    "SAK 10 § 5-4 bokstav d": ("forskrift:2010-03-26-488", "5-4"),
+    "Sak 10 § 5-4": ("forskrift:2010-03-26-488", "5-4"),
+    "SAK10 § 11-4 sjette ledd": ("forskrift:2010-03-26-488", "11-4"),
+    "SAK10 § 3-1, A": ("forskrift:2010-03-26-488", "3-1"),
+    "SAK10 § 5-4 tredje ledd bokstav b, c, d, i og m": ("forskrift:2010-03-26-488", "5-4"),
+    "SAK10 § 5-4, tredje ledd, bokstav j": ("forskrift:2010-03-26-488", "5-4"),
+    "jf. SAK10 § 6-2": ("forskrift:2010-03-26-488", "6-2"),
+    "TEK 17 §9-9": ("forskrift:2017-06-19-840", "9-9"),
+    "TEK17 § 15-8 første ledd": ("forskrift:2017-06-19-840", "15-8"),
+    "TEK17 § 8-9.": ("forskrift:2017-06-19-840", "8-9"),
+    "TEK17 § 9-3 andre punktum": ("forskrift:2017-06-19-840", "9-3"),
+    "jf. TEK17 § 9-4": ("forskrift:2017-06-19-840", "9-4"),
+    "og TEK17 § 6-4 første ledd bokstav a, b og d.": ("forskrift:2017-06-19-840", "6-4"),
+    "og TEK17 § 8-3": ("forskrift:2017-06-19-840", "8-3"),
+    "pbl. 18-1 tredje ledd andre punktum": ("law:2008-06-27-71", "18-1"),
+    "pbl. 18-1 tredje ledd andre punktum.": ("law:2008-06-27-71", "18-1"),
+    "pbl. § 28.10": ("law:2008-06-27-71", "28-10"),
+    "pbl. § 21-4femte ledd andre punktum bokstav b": ("law:2008-06-27-71", "21-4"),
+    "Vegloven § 29": ("law:1963-06-21-23", "29"),
+    "Plan og bygningsloven § 12-14": ("law:2008-06-27-71", "12-14"),
+    "jf. Naturmangfoldloven-nml § 52": ("law:2009-06-19-100", "52"),
+    "og Naturmangfoldloven-nml § 53": ("law:2009-06-19-100", "53"),
+    "Forurensningsforskriften § 2-8 første ledd": ("forskrift:2004-06-01-931", "2-8"),
+}
+
+
+@pytest.mark.parametrize("ref", DIBK_WORDINGS)
+def test_the_wordings_of_the_building_permit_checklists_are_read(ref):
+    document, section = DIBK_WORDINGS[ref]
+    got = resolve_legal_ref(ref)
+    assert (got["status"], got["law_graph_id"], got["sections"]) == ("resolved", document, [section])
+
+
+def test_a_short_code_is_the_regulations_own_and_not_the_amending_acts():
+    from ogl_ontology.ids.citation import citation_names
+    own, _ = citation_names("forskrift", "2010-03-26-488", "Forskrift om byggesak (byggesaksforskriften)", "Byggesaksforskriften (SAK 10)")
+    assert {"sak10", "sak 10"} <= own
+    own, read = citation_names("forskrift", "2026-12-15-2879", "Forskrift om endring i forskrift om byggesak (byggesaksforskriften)", "Endr. i byggesaksforskriften (SAK 10)")
+    assert not {"sak10", "sak 10"} & own and "sak 10" in read
+
+
+def test_a_section_without_a_sign_is_read_in_a_text_only_right_after_a_name():
+    got = resolve_legal_refs("Søknad etter pbl. 18-1 tredje ledd og SAK10 § 5-4")
+    assert [(r["law_graph_id"], r["sections"], r["input"]) for r in got["refs"]] == [
+        ("law:2008-06-27-71", ["18-1"], "pbl. 18-1 tredje ledd"), ("forskrift:2010-03-26-488", ["5-4"], "SAK10 § 5-4")]
+    for text in ("barnehageloven 2-3 ganger i året", "KPA 2-1", "pbl. gjelder 2-3, og mer", "kommuneloven 2018-2019"):
+        assert resolve_legal_refs(text) == {"input": text, "refs": [], "unread": [text]}, text
+
+
+def test_what_the_checklists_leave_open_stays_open():
+    for ref in ("§ 21-3", "KPA § 2-1.2.1", "Kommuneplanens arealdel § 8", "Veiledning til SAK10 § 8-1"):
+        assert resolve_legal_ref(ref)["status"] == "unparsed", ref
+    assert resolve_legal_ref("Forvaltningsloven § 35")["status"] == "ambiguous_name"
+
+
 def test_a_name_no_current_law_has_stays_unparsed():
-    for ref in ("plan og bygningslov § 1", "loven § 3-2", "pbl 12-1", "plan- og bygningsloven", "§ 3-2"):
+    for ref in ("plan og bygningslov § 1", "loven § 3-2", "pbl 12", "plan- og bygningsloven", "§ 3-2"):
         got = resolve_legal_ref(ref)
         assert (got["status"], got["lov_id"], got["candidates"]) == ("unparsed", None, []), ref
 
@@ -455,6 +516,15 @@ def test_after_one_section_sign_only_the_first_number_is_read():
     ("pbl. kap. 12 A", [{"chapter": "12A"}], []),
     ("fvl. kapittel VI", [{"chapter": "VI"}], []),
     ("LOV-2018-06-22-83 kapittel 5 og § 7-1", [{"chapter": "5"}, {"section": "7-1"}], []),
+    # A list point as the law writes it is a letter in the section, not a part of its number (issue #350).
+    ("SAK10 § 5-4 a)", [{"section": "5-4", "letter": "a"}], []),
+    ("SAK10 § 5-4 tredje ledd b)", [{"section": "5-4", "ledd": [3], "letter": "b"}], []),
+    ("SAK10 § 8-1 L.2", [{"section": "8-1"}], ["L.2"]),
+    ("pbl. 5-4 a)", [{"section": "5-4", "letter": "a"}], []),
+    ("akvakulturloven § 6 d) med unntak", [{"section": "6", "letter": "d"}], ["unntak"]),
+    ("pbl. §§ 5-4 a), 8-1 b) og 8-2", [{"section": "5-4", "letter": "a"}, {"section": "8-1", "letter": "b"}, {"section": "8-2"}], []),
+    ("pbl. § 5-4 a) og b)", [{"section": "5-4", "letter": "a"}], ["b)"]),
+    ("pbl. § 5-4 a", [{"section": "5-4a"}], []),                                              # by design: "§ 7 a" is § 7a
     # What is not read is said, word for word.
     ("pbl. § 12-1 og 12-3", [{"section": "12-1"}], ["12-3"]),
     ("lov 24. juni 2011 nr. 30 § 4 og 5", [{"section": "4"}], ["5"]),
@@ -495,6 +565,13 @@ def test_a_law_comes_before_a_regulation_that_carries_its_name_in_brackets():
 def read(text):
     got = ids.resolve_legal_refs(text)
     return [(r["lov_id"], r["places"]) for r in got["refs"]], got["unread"]
+
+
+def test_a_bracket_that_closes_an_earlier_one_says_nothing_of_the_letter():
+    """"… (skiftelovens § 12 a)", as a regulation in the pack writes it, is § 12a and not point a (issue #350)."""
+    assert read("Fradrag (folketrygdloven § 20-7 a)")[0] == [("1997-02-28-19", [{"section": "20-7a"}])]
+    assert read("Fradrag etter folketrygdloven § 20-7 a)")[0] == [("1997-02-28-19", [{"section": "20-7", "letter": "a"}])]
+    assert read("a) Fradrag (f.eks.) etter folketrygdloven § 20-7 a)")[0] == [("1997-02-28-19", [{"section": "20-7", "letter": "a"}])]
 
 
 def test_a_text_gives_every_document_it_names_and_the_words_left():
@@ -539,6 +616,13 @@ def test_the_pinned_titles_come_from_the_same_pack_as_the_ids():
     assert set(pinned["names"]) == set(pinned["laws"])
     assert pinned["names"]["2008-06-27-71"] == {"title": "Lov om planlegging og byggesaksbehandling (plan- og bygningsloven)",
                                                 "short_title": "Plan- og bygningsloven – pbl"}
+    assert [lov_id for lov_id, n in pinned["names"].items() if not n["title"]] == []
+
+
+def test_the_law_with_the_longest_header_is_cited_by_name():
+    # Its short title starts 8 300 bytes into the file; the builder read 8 000, and missed its ELI too (issue #322).
+    got = resolve_legal_ref("Endringslov til konfliktrådsloven, straffeloven mv kapittel I")
+    assert (got["lov_id"], got["form"], got["eli_source"]) == ("2023-12-20-110", "name", "pack")
 
 
 def test_the_reference_builder_keeps_the_title_and_short_title_from_each_header(tmp_path):
@@ -560,6 +644,23 @@ def test_the_reference_builder_keeps_the_title_and_short_title_from_each_header(
     assert built["names"] == {"2005-06-17-64": {"title": "Lov om barnehager (barnehageloven) & mer", "short_title": "Barnehageloven – bhl"}}
 
 
+def test_the_law_builder_reads_a_title_far_into_a_long_header(tmp_path):
+    import importlib.util
+    import io
+    script = Path(__file__).resolve().parents[1] / "core/connectors/public_services/lab/build_law_reference.py"
+    spec = importlib.util.spec_from_file_location("build_law_reference", script)
+    builder = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(builder)
+    body = ('<header><dd class="dokid">NL/lov/2005-06-17-64</dd><dd class="eli">/eli/lov/2005/06/17/64</dd>' + "<li>LOV-2005-06-17-62</li>" * 1000
+            + '<dd class="title">Lov om barnehager</dd></header><dd class="titleShort">not the header</dd>').encode()
+    pack = tmp_path / "pack.tar.bz2"
+    with tarfile.open(pack, "w:bz2") as archive:
+        member = tarfile.TarInfo("nl/nl-20050617-064.xml")
+        member.size = len(body)
+        archive.addfile(member, io.BytesIO(body))
+    assert builder.build(pack, "2026-12-19T02:31:00Z")["names"] == {"2005-06-17-64": {"title": "Lov om barnehager", "short_title": None}}
+
+
 def test_the_regulation_builder_reads_a_title_far_into_a_long_header(tmp_path):
     import importlib.util
     import io
@@ -578,3 +679,10 @@ def test_the_regulation_builder_reads_a_title_far_into_a_long_header(tmp_path):
     assert record["names"] == {"2004-06-01-931": ["Forskrift om prøver", None]}
     builder.write_regulations(record, tmp_path / "out.json")
     assert json.loads((tmp_path / "out.json").read_text("utf-8")) == record
+
+
+def test_a_chapter_keeps_its_letter_written_with_a_space_or_after_a_roman_number():
+    # Issue #323: "kapittel 5 a" is not chapter 5. Laws write such chapters "Kapittel 5 a." and "Kap. II A.".
+    assert resolve_legal_ref("folketrygdloven kapittel 11 a")["places"] == [{"chapter": "11a"}]
+    assert resolve_legal_ref("veglova kapittel II A")["places"] == [{"chapter": "IIA"}]
+    assert resolve_legal_ref("folketrygdloven kapittel 11 o.l.")["places"] == [{"chapter": "11"}]

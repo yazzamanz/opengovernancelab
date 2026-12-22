@@ -5,8 +5,8 @@ date: 2026-12-21
 status: proposed
 source: "Direktoratet for byggkvalitet, Nasjonale sjekklister for byggesak, read 21 Dec 2026; Lovdata's packs of current laws and central regulations of 19 Dec 2026"
 related:
-  issues: [116, 122, 198, 215, 253, 254, 319]
-  prs: [288, 315, 324, 328]
+  issues: [116, 122, 198, 215, 253, 254, 319, 339]
+  prs: [288, 315, 324, 328, 351]
 sources:
   - id: dibk-checklists
     url: https://sjekkliste-bygg-api.ft.dibk.no/api/sjekkliste/ES
@@ -18,7 +18,7 @@ sources:
 
 # DiBK's building-permit checklists as an outside answer key
 
-**The graph has 101 of the 102 sections the checklists cite. Our citation reader reads 1 of the 95 wordings that cite only a regulation. The duty reader marks 13 of the 19 cited law sections that both control readers say put a duty on a kommune.**
+**The graph has 101 of the 102 sections the checklists cite. Our citation reader read none of the 95 wordings that cite only a regulation at first, and reads 89 after PRs #324 and #351. The duty reader marks 13 of the 19 cited law sections that both control readers say put a duty on a kommune.**
 
 People at DiBK, two kommuner and KOSTRA set the legal basis on each point. An AI session copied the points and read the bases, and two AI readers controlled a part of it. **No lawyer has checked anything here** (`review_status: unreviewed`).
 
@@ -46,14 +46,14 @@ The ten points from Nesodden are their local additions to the national list. The
 | Question | k of n | 95 % interval |
 | --- | --- | --- |
 | Cited sections the graph has, in force | 101 of 102 | 95 to 100 % |
-| Law wordings the citation reader reads in full | 116 of 139 (109 before PR #324) | – |
-| Regulation wordings it reads in full | 1 of 95 (0 before PR #324) | – |
+| Law wordings the citation reader reads in full | 127 of 139 (109 on 21 Dec, before PRs #324 and #351) | – |
+| Regulation wordings it reads in full | 89 of 95 (0 on 21 Dec, before PRs #324 and #351) | – |
 | Cited sections outside pbl whose document has a link to or from pbl | 47 of 49 | 86 to 99 % |
 | Cited sections outside pbl with a link of their own to or from pbl | 17 of 49 | 23 to 49 % |
 | Cited law sections with a duty on a kommune (both control readers) that the duty reader marks | 13 of 19 | 46 to 85 % |
 
 - **The one section not found** is "TEK17 § 7-2-1", an unusual way to write a place in § 7-2.
-- **Regulations.** TEK17 and SAK10 are most of what the lists cite outside plan- og bygningsloven. PR #324 taught the reader regulations by title, and it reads "Forurensningsforskriften § 2-8", but it does not know the short names SAK10 and TEK17. These 94 wordings are test cases for that.
+- **Regulations.** TEK17 and SAK10 are most of what the lists cite outside plan- og bygningsloven. On 21 December the reader knew neither. The gap went to #319 and #339, and PRs #324 and #351 closed most of it. The reader has since been changed with these wordings in view, so 89 of 95 says the gap is closed here and is **not** a figure for wordings it has not met.
 - **The duty reader** gives the same answer in version 1 and version 2 (PR #288). It misses pbl §§ 6-4 ("plikter å gi"), 12-14, 19-2, 21-6 ("skal bygningsmyndighetene ikke"), 28-7 and 32-8. It marks one section both control readers say has no duty on a kommune: § 21-2.
 - 13 of 19 (68 %) is a small sample from one field of law, and the interval is wide. It cannot settle whether the share found is the 66 to 73 % of PR #288 or the 59 to 78 % of the separate legal check in PR #328.
 
@@ -86,7 +86,7 @@ Section 21-4 was last amended with effect from 1 July 2025. We have not checked 
 - The key covers points someone chose to give a legal basis. 189 of 441 have none.
 - "In the graph" does not mean that the basis is right.
 - A checklist mostly checks what the applicant must do. It cannot measure how many of a kommune's duties we find, only what we make of the sections it cites.
-- The figures were made again on main after PRs #288, #317 and #324 were merged, with the graph built anew. Only the citation reader's figures changed.
+- The figures were made again on main on 22 December, up to PR #359, with the graph built anew from the same packs. Only the citation reader's figures changed.
 - The lists change: the newest point was updated on 16 December 2026. The figures are for the files read on 21 December, with their checksums in `points.json`.
 
 ## Run it again

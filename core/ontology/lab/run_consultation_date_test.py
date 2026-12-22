@@ -19,7 +19,7 @@ import math
 import sys
 from pathlib import Path
 
-from ogl_ontology.lawchain.consultation_dates import match_proposition
+from ogl_ontology.lawchain.consultation_dates import METHOD, METHOD_VERSION, match_proposition
 
 LIMIT_SAME_SAMPLE = ("The method was written by a reader who had already read the sampled propositions. The count is on that same sample and"
                      " is not an estimate for propositions the method has not seen. A decision to publish suggested links needs a count on a fresh sample, drawn and labelled before the method is touched again.")
@@ -103,6 +103,7 @@ def main(argv: list[str] | None = None) -> int:
             rule["right" if match["page_id"] in row["right"] else "wrong"] += 1
     report = {
         "what": "A count of the date method against labels. No link is made or published from this.",
+        "method": METHOD, "method_version": METHOD_VERSION,
         "labels": {"file": args.labels.name, "propositions": len(labels), "not_read": not_read},
         "by_group": groups,
         "two_readers_and_one_reader_together": count(main_rows),
