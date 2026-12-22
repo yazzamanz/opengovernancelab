@@ -10,6 +10,7 @@ from pathlib import Path
 from .build import Build, BuildFailed, Input, publish
 from .store import load
 
+KOR = "Kilde: Brønnøysundregistrene, Kommunalt rapporteringsregister"
 BRREG = "Kilde: Brønnøysundregistrene, Oppgaveregisteret. Lisensen for dette datasettet er ikke bekreftet av utgiveren."
 LOVTIDEND = "Kilde: Lovdata, Norsk Lovtidend avd. I (Lovdatas åpne data)."
 STORTINGET = "Kilde: Stortinget, data.stortinget.no (NLOD)."
@@ -21,7 +22,7 @@ LOVDATA = "Inneholder data under Norsk lisens for offentlige data (NLOD 2.0) til
 
 def _build(args: argparse.Namespace) -> int:
     # The steps read the sources and need the parser; loading and serving a build do not, so they are imported here.
-    from .steps import changedsections, changes, duties, euacts, forms, inforcedecrees, kostrafunctions, lawcases, lawgraph, modeltext, origin, reporting, rundskrivcomments, screening, servicecosts, services, supervision
+    from .steps import changedsections, changes, duties, euacts, forms, inforcedecrees, kor, kostrafunctions, lawcases, lawgraph, modeltext, origin, reporting, rundskrivcomments, screening, servicecosts, services, supervision
 
     steps = [lawgraph.run, euacts.run, changes.run]
     if args.forms or args.form_links:
@@ -92,6 +93,16 @@ def _build(args: argparse.Namespace) -> int:
         steps.append(duties.run)
         steps.append(reporting.run)  # reads the marked sentences of the duty candidates
         steps.append(supervision.run)  # reads the law graph itself, and is set beside the duty candidates
+    if args.kor_duties or args.kor_links:
+        if not (args.kor_duties and args.kor_links and args.duties):
+            print("--kor-duties and --kor-links go together, and with --duties: each basis is set beside the duty candidates", file=sys.stderr)
+            return 2
+        # The licence flag is the connector's: true only when it read Brønnøysundregistrene's own statement of NLOD 2.0 for this register in the same run.
+        licence, verified = kor.licence_of(args.kor_duties)
+        for name, path in ((kor.DUTIES, args.kor_duties), (kor.LINKS, args.kor_links)):
+            inputs.append(Input(name=name, path=str(path), source="brreg-kor", licence=licence, licence_verified=verified,
+                                attribution=KOR, content_sha256=kor.records_sha256(path), sha256_covers=kor.COVERS))
+        steps.append(kor.run)
     if args.rundskriv_comments:
         # Helsedirektoratet's comments to the sections of the laws it publishes "med kommentarer". The directorate states NLOD for
         # the content of its open data APIs; these are ordinary web pages, so the licence is not marked as verified (rule 6). The
@@ -193,6 +204,8 @@ def main(argv: list[str] | None = None) -> int:
     build.add_argument("--forskrifter", type=Path, required=True, help="Lovdata's pack of current central regulations")
     build.add_argument("--forms", type=Path, help="oppgaveregisteret_forms.jsonl from the connector oppgaveregisteret")
     build.add_argument("--form-links", type=Path, help="service_law_links_asserted.jsonl: the forms' stated legal bases, looked up in the packs")
+    build.add_argument("--kor-duties", type=Path, help="kor_duties.jsonl from python -m kor duties")
+    build.add_argument("--kor-links", type=Path, help="service_law_links_asserted.jsonl: the legal bases KOR states, looked up in the packs")
     build.add_argument("--law-origin", type=Path, help="law_origin.jsonl from python -m lovtidend origin, run on Lovdata's packs of Norsk Lovtidend avd. I")
     build.add_argument("--in-force-decrees", type=Path, help="in_force_decrees.jsonl from python -m lovtidend in-force, run on the same packs")
     build.add_argument("--law-cases", type=Path, help="the stortinget_law_cases_{session}.jsonl files of python -m stortinget law-cases, put together in one file")
