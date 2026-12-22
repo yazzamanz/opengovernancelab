@@ -28,6 +28,14 @@ function noServiceArea(areas) {
   return el("p", { class: "soft", id: "liste-tjeneste" }, "Paragrafen er ikke koblet til noe tjenesteområde i dataene, så det står ingen brukere og ingen kostnadstall her. ",
     "Prosjektet har bare koblet paragrafer til noen få tjenesteområder, og koblingene er et utkast. ", link("service-areas", "Se tjenesteområdene som har tall"), ".");
 }
+// The way out to the source (issue #405, persona task P-1): Lovdata's address for the document, the ELI the build holds for it
+// (from Lovdata's open data, or for a file without one, made from the document's id in Lovdata's own form).
+// It leads to the whole law or regulation, and the words say so; the data has no address for a single section, and none is
+// made up here. A link for the reader: the page itself never asks lovdata.no for anything.
+function atLovdata(d) {
+  if (!d || !/^https:\/\/lovdata\.no\/eli\/(lov|forskrift)\/[\d/]+$/.test(d.eli || "")) return null;
+  return el("p", { class: "soft source" }, el("a", { href: d.eli, rel: "noopener" }, "Les hele " + itOf(d)[0] + " hos Lovdata"), " (lovdata.no). Lovteksten og paragrafene her er lest fra Lovdatas åpne datasett.");
+}
 const sectionName = number => sectionHead(number, "art. ");
 // The name of a section on a page that holds its title: a part is named by its label, cut short, so no chapter its
 // title does not carry is made up (QA on PR 237).
@@ -185,6 +193,7 @@ async function section(id) {
       n.row && n.row.evidence ? el("div", { class: "soft" }, "Lest fra: ", n.row.evidence, placeWords(n.row)) : null, n.row ? ownNumberNote(n.row) : null))) : el("p", { class: "soft" }, empty));
   show(trailBar(),
     el("p", { class: "crumbs" }, link("document/" + enc(d.id), d.title), s.chapters.slice().reverse().map(c => [" › ", c.title || c.number])),
+    atLovdata(d),
     el("h1", { class: "small" }, title),
     s.status !== "in_force" ? el("p", {}, el("span", { class: "tag strong" }, "Paragrafen er merket som opphevet i kilden")) : null,
     ["not_in_force", "in_force_in_part"].includes(d.in_force_state) ? inForceNote(d) : null, d.will_be_repealed_by ? repealNotes(d) : null,
@@ -226,7 +235,7 @@ async function section(id) {
       areas.data.map(serviceAreaBlock), caveats(areas)) : noServiceArea(areas),
     incoming.cut || outgoing.cut ? el("p", { class: "soft" }, "Listene er kuttet ved 1000 rader.") : null,
     caveats(incoming));
-  foot(body, onSection, withOrigin ? history : null, areas && areas.data.length ? areas : null, commented);
+  foot(body, onSection, withOrigin ? history : null, areas && areas.data.length ? areas : null, commented && someOf(commented, commented.data));
   // Layer 2, fetched after the view is shown: how much refers in turn to each regulation issued under the section.
   if (regs.length) {
     const BOUND = 40;
@@ -304,7 +313,7 @@ async function documentView(id) {
     el("p", {}, el("span", { class: "tag strong" }, KIND[d.kind] || d.kind), d.lov_id ? el("span", { class: "tag" }, d.lov_id) : null, inForceTag(d.in_force_state, d.in_force_next, d.kind)),
     el("h1", { class: "small" }, d.title), d.short_title ? el("p", { class: "soft" }, d.short_title) : null,
     inForceNote(d), repealNotes(d),
-    d.eli ? el("p", { class: "soft" }, "Kjennemerke (ELI): ", d.eli) : null,
+    d.eli ? el("p", { class: "soft" }, "Kjennemerke (ELI): ", d.eli) : null, atLovdata(d),
     d.sections ? el("p", {}, link("screening-doc/" + enc(id) + "/regulations_under", "Se tellinger per paragraf: hva som henger på hver av dem")) : null,
     formsOnDocument(d, forms),
     lastChange.length ? el("p", {}, el("span", { class: "tag draft" }, "Sist endret"), " ", lastChange[0].in_force ? "Siste endring gjelder fra " + day(lastChange[0].in_force) + ", ved " : "Ved ",
@@ -322,7 +331,7 @@ async function documentView(id) {
     skjema.length ? formsList("liste-skjema", "Skjemaer som oppgir dokumentet eller en paragraf i det som hjemmel", onDocument.data, onDocument) : null,
     commented ? commentedSections(commented) : null,
     ...inBlock, caveats(incoming));
-  foot(body, onDocument, origin, commented);
+  foot(body, onDocument, origin, commented && someOf(commented, commented.data));
 }
 
 async function euAct(act) {

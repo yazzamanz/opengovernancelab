@@ -55,6 +55,18 @@ if ! ls "$CASES"/stortinget_law_cases_*.jsonl > /dev/null 2>&1; then
   cases_pid=$!
 fi
 
+# Udir's rundskriv and veiledere (issue #152): the documents on Udir's own two lists, page by page, one at a time with a
+# pause of three seconds. It is about 235 pages and takes about twelve minutes, so it runs beside the rest and is waited for
+# before the build is made. Set OGL_UDIR_DIR to a folder that already holds udir_guidance.jsonl to build without asking.
+step "Udir's rundskriv and veiledere (runs beside the rest)"
+UDIRDIR="${OGL_UDIR_DIR:-$WORK/udir}"
+mkdir -p "$UDIRDIR"
+udir_pid=""
+if [ ! -s "$UDIRDIR/udir_guidance.jsonl" ]; then
+  "$PYTHON" -m udir guidance --out "$UDIRDIR" --cache "$WORK/udir-cache" > "$WORK/udir.log" 2>&1 &
+  udir_pid=$!
+fi
+
 step "Lovdata's packs"
 for pack in gjeldende-lover gjeldende-sentrale-forskrifter; do
   if [ ! -s "$PACKS/$pack.tar.bz2" ]; then
@@ -88,6 +100,21 @@ fi
 "$PYTHON" core/ontology/lab/run_asserted.py "$FORMS/oppgaveregisteret_legal_links.jsonl" \
   "$PACKS/gjeldende-lover.tar.bz2" "$WORK/form-links" "$PACKS/gjeldende-sentrale-forskrifter.tar.bz2" > "$WORK/form-links.log"
 wc -l "$FORMS/oppgaveregisteret_forms.jsonl" "$WORK/form-links/service_law_links_asserted.jsonl"
+
+# The reporting duties the state has put on kommuner, from Kommunalt rapporteringsregister (KOR), which Brønnøysundregistrene keeps:
+# one request to its open API, one per body for its name, and one query for the licence. The connector marks the licence as
+# verified only when Brønnøysundregistrene's own entry in Felles datakatalog states it in the same run. If the register cannot be
+# read the script stops here and the live site stays as it is. Set OGL_KOR_DIR to a folder that already holds kor_duties.jsonl
+# and kor_legal_links.jsonl to build without asking.
+step "reporting duties on kommuner (KOR)"
+KORDIR="${OGL_KOR_DIR:-$WORK/kor}"
+mkdir -p "$KORDIR" "$WORK/kor-links"
+if [ ! -s "$KORDIR/kor_duties.jsonl" ]; then
+  "$PYTHON" -m kor duties --out "$KORDIR" > "$WORK/kor.log"
+fi
+"$PYTHON" core/ontology/lab/run_asserted.py "$KORDIR/kor_legal_links.jsonl" \
+  "$PACKS/gjeldende-lover.tar.bz2" "$WORK/kor-links" "$PACKS/gjeldende-sentrale-forskrifter.tar.bz2" > "$WORK/kor-links.log"
+wc -l "$KORDIR/kor_duties.jsonl" "$WORK/kor-links/service_law_links_asserted.jsonl"
 
 # Candidate sections that may put a duty on a kommune: this project's own reader, run on the graph just made. Every row
 # is unreviewed and the build holds it there.
@@ -168,6 +195,23 @@ if [ ! -s "$HDDIR/helsedirektoratet_commentaries.jsonl" ]; then
 fi
 wc -l "$HDDIR/helsedirektoratet_commentaries.jsonl"
 
+# Nav's veiledere to sosialtjenesteloven (issue #152): one list on nav.no and the three PDFs on it, one at a time with a
+# pause of three seconds. Nav states no licence for them, so none is claimed; the build keeps the title, dates, address and
+# the sections cited, not the text. If Nav cannot be read, or the list no longer has three, the script stops here. Set
+# OGL_NAV_DIR to a folder that already holds nav_guides.jsonl to build without asking.
+step "Nav's veiledere and the sections they name"
+NAVDIR="${OGL_NAV_DIR:-$WORK/nav_no}"
+mkdir -p "$NAVDIR"
+if [ ! -s "$NAVDIR/nav_guides.jsonl" ]; then
+  "$PYTHON" -m nav_no guides --out "$NAVDIR" --cache "$WORK/nav_no-cache" > "$WORK/nav_no.log"
+fi
+wc -l "$NAVDIR/nav_guides.jsonl"
+# Its tolkningsuttalelser about the same law, from the same page: title, date and the sentences that cite a section.
+if [ ! -s "$NAVDIR/nav_statements.jsonl" ]; then
+  "$PYTHON" -m nav_no statements --out "$NAVDIR" --cache "$WORK/nav_no-cache" > "$WORK/nav_no-statements.log"
+fi
+wc -l "$NAVDIR/nav_statements.jsonl"
+
 # The law cases asked for at the start. If Stortinget could not be read the script stops here and the live site stays
 # as it is.
 step "Stortinget's law cases (waiting for them)"
@@ -179,6 +223,15 @@ fi
 cat "$CASES"/stortinget_law_cases_*.jsonl > "$WORK/storting_law_cases.jsonl"
 wc -l "$WORK/storting_law_cases.jsonl"
 
+# Udir's documents, asked for at the start. If Udir could not be read the script stops here and the live site stays as it is.
+step "Udir's rundskriv and veiledere (waiting for them)"
+if [ -n "$udir_pid" ] && ! wait "$udir_pid"; then
+  tail -n 20 "$WORK/udir.log"
+  echo "Udir's documents could not be read" >&2
+  exit 1
+fi
+wc -l "$UDIRDIR/udir_guidance.jsonl"
+
 # No time of fetching goes into the build: the same packs and the same code then give the same build id and the same
 # files, byte for byte, so a night when Lovdata changed nothing publishes nothing new. When the law data is from is
 # read from the packs themselves.
@@ -188,11 +241,13 @@ rm -rf "$WORK/builds" "$WORK/served" dist
   --laws "$PACKS/gjeldende-lover.tar.bz2" --forskrifter "$PACKS/gjeldende-sentrale-forskrifter.tar.bz2" \
   --forms "$FORMS/oppgaveregisteret_forms.jsonl" --form-links "$WORK/form-links/service_law_links_asserted.jsonl" \
   --duties "$WORK/duties/kommune_duty_sections.jsonl" \
+  --kor-duties "$KORDIR/kor_duties.jsonl" --kor-links "$WORK/kor-links/service_law_links_asserted.jsonl" \
   --law-origin "$WORK/origin/law_origin.jsonl" --law-cases "$WORK/storting_law_cases.jsonl" \
   --service-area-links "$WORK/service-areas/group_links.jsonl" --kommune-costs "$WORK/service-areas/kommune_service_costs.jsonl" \
   --service-types "$WORK/service-types/service_types.jsonl" --catalogue-services "$FDKDIR/fdk_services.jsonl" \
   --kostra-functions "$SSBDIR/ssb_kostra_function_totals.jsonl" \
-  --rundskriv-comments "$HDDIR/helsedirektoratet_commentaries.jsonl" \
+  --rundskriv-comments "$HDDIR/helsedirektoratet_commentaries.jsonl" --udir-guidance "$UDIRDIR/udir_guidance.jsonl" \
+  --nav-guides "$NAVDIR/nav_guides.jsonl" --nav-statements "$NAVDIR/nav_statements.jsonl" \
   --out "$WORK/builds" --publish
 build=$("$PYTHON" -c "import json; print(json.load(open('$WORK/builds/current.json'))['build_id'])")
 
