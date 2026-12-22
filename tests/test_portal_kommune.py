@@ -65,6 +65,13 @@ def test_a_kommune_is_found_by_the_start_of_its_name_and_an_unknown_name_is_said
 
 
 @needs_chrome
+def test_an_unknown_number_says_so_and_shows_no_figures(used: dict):
+    found = used["notFound"]
+    assert found["h1"] == "Vi fant ingen kommune med nummer 9999" and found["choose"] and found["tables"] == 0
+    assert "tjenester prosjektet har" not in found["text"]
+
+
+@needs_chrome
 def test_the_accounts_are_one_table_with_a_row_for_each_line_and_a_dash_for_what_is_not_given(used: dict):
     assert used["together"]["heads"] == ["Tjenesteområde", "Netto", "Brukere", "Se mer"] and len(used["together"]["rows"]) == 2
 

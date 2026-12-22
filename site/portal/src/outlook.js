@@ -60,6 +60,7 @@ function causesOf(m, st) {   // the service that adds or takes most, then those 
 // The steepest stretch of the way: the period with the largest yearly rise, when that is at least one point a year.
 const steepest = (ys, years) => { const p = [0, 1, 2].map(i => ({ i, rate: (ys[i + 1] - ys[i]) / (years[i + 1] - years[i]) })).sort((a, b) => b.rate - a.rate)[0]; return p.rate >= .01 ? p : null; };
 
+const KEY_TABLE = ["https://www.ssb.no/statbank/table/12143", "SSB, tabell 12143"];
 // What to be aware of. Always SSB's main alternative and today's level: the controls do not change it. A rule each; nearest in time first.
 function watchOf(m) {
   const out = [], alt = "MMMM", at = (g, y) => m.residents(g, alt, y), add = (order, weight, o) => out.push({ order, weight, ...o });
@@ -70,9 +71,9 @@ function watchOf(m) {
   const result = last("net_operating_result"), r = result.at(-1);
   if (r && r.value < 0) add(m.now, 3 - r.value, { title: "Driften gikk i minus", text: `I ${r.year} var utgiftene større enn inntektene, når renter og avdrag er med.${result.filter(x => x.value < 0).length > 1 ? " Det er ikke første gang på tre år." : ""}`, mini: { a: r.country, b: r.value, la: "landet", lb: "her" }, to: ["k-okonomi", "Se økonomien"] });
   const f = last("free_reserve").at(-1);
-  if (f && f.country !== null && f.value < f.country / 2) add(m.now, 2, { title: "Mindre på sparekontoen enn landet", text: `Kommunen har under halvparten så mye fritt fond som landet samlet i ${f.year}.`, mini: { a: f.country, b: f.value, la: "landet", lb: "her" }, to: ["k-okonomi", "Se økonomien"] });
+  if (f && f.country !== null && f.value < f.country / 2) add(m.now, 2, { title: `Disposisjonsfond: ${nf(f.value, 1)} prosent her, ${nf(f.country, 1)} i landet`, text: `Av brutto driftsinntekter i ${f.year}. Fondet er penger kommunen kan bruke fritt.`, source: KEY_TABLE, mini: { a: f.country, b: f.value, la: "landet", lb: "her" }, to: ["k-okonomi", "Se økonomien"] });
   const d = last("net_loan_debt").at(-1);
-  if (d && d.country !== null && d.value > d.country * 1.25) add(m.now, 1, { title: "Mer lån enn landet", text: "Lånegjelden er minst en firedel høyere enn i landet samlet, målt mot inntektene.", mini: { a: d.country, b: d.value, la: "landet", lb: "her" }, to: ["k-okonomi", "Se økonomien"] });
+  if (d && d.country !== null && d.value > d.country * 1.25) add(m.now, 1, { title: `Netto lånegjeld: ${nf(d.value, 1)} prosent her, ${nf(d.country, 1)} i landet`, text: `Av brutto driftsinntekter i ${d.year}.`, source: KEY_TABLE, mini: { a: d.country, b: d.value, la: "landet", lb: "her" }, to: ["k-okonomi", "Se økonomien"] });
   if (!m.ok) return out.sort((x, y) => y.weight - x.weight);
   const old = first("80+", [[2030, .2], [2040, .5]]);
   if (old) add(old.y, old.w, { title: "Mange flere over 80 år", text: fromTo("80+", old.y), mini: people("80+", old.y), to: ["service_area:omsorgstjenester", "Se eldreomsorgen"] });
@@ -204,12 +205,12 @@ const jumpTo = id => { const to = document.getElementById(id); if (to) { to.scro
 const lead = (code, [to, words]) => to.startsWith("service_area:") ? link("service-area-kommune/" + enc(to) + "/" + enc(code), words) : el("button", { type: "button", class: "o-link", onclick: () => jumpTo(to) }, words);
 function watchPart(m, items, code) {
   return el("section", { class: "o-sec", id: "k-varsel", tabindex: "-1" }, el("h2", {}, "Vær oppmerksom på"), el("p", {}, items.length ? "Det som ligger nærmest i tid, står først." + (m.ok ? " Gjelder SSBs hovedalternativ og dagens tjenester." : "") : "Ingen av grensene siden ser etter, er passert her. Det betyr ikke at alt er avklart: siden ser bare på innbyggere og tre økonomitall."),
-    el("ul", { class: "o-watch" }, items.map(w => el("li", {}, miniOf(w.mini), el("div", {}, el("span", { class: "when" }, w.order === m.now ? "Nå" : "Innen " + w.order), el("h3", {}, w.title), el("p", {}, w.text), lead(code, w.to))))));
+    el("ul", { class: "o-watch" }, items.map(w => el("li", {}, miniOf(w.mini), el("div", {}, el("span", { class: "when" }, w.order === m.now ? "Nå" : "Innen " + w.order), el("h3", {}, w.title), el("p", {}, w.text, w.source ? [" ", el("a", { href: w.source[0], rel: "noopener" }, w.source[1])] : null), lead(code, w.to))))));
 }
 
 const word = (r, more, less, same) => r.country === null ? "SSB har ikke landets tall" : Math.abs(r.value - r.country) <= Math.abs(r.country) * .1 ? same + " landet" : (r.value > r.country ? more : less) + " enn landet";
 const ECO = { net_operating_result: ["Går driften i pluss?", r => r.value < 0 ? "Nei, minus" : r.value > 0 ? "Ja, pluss" : "Akkurat i null"], free_reserve: ["Har dere noe å gå på?", r => word(r, "Mer", "Mindre", "Omtrent som")],
-  net_loan_debt: ["Hvor tungt er lånet?", r => word(r, "Mer", "Mindre", "Omtrent som")] };
+  net_loan_debt: ["Hvor mye lån har dere?", r => word(r, "Mer", "Mindre", "Omtrent som")] };
 // One figure through the years, the kommune as columns and the country as a line across. `rows` are in the order of the years.
 function economyChart(figure, label, rows, name) {
   const last = rows.filter(r => r.value !== null).at(-1), vals = rows.flatMap(r => [r.value ?? 0, r.country ?? 0]), top = Math.max(...vals, 0), bottom = Math.min(...vals, 0), W = 300, k = 110 / (top - bottom || 1), zero = 6 + top * k, cw = W / Math.max(1, rows.length);
