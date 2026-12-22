@@ -44,8 +44,8 @@ ogl-lovtidend = "lovtidend.__main__:main"
 ogl-publish = "ogl_publish.__main__:main"
 
 [tool.setuptools.packages.find]
-where = ["core/agents/law_graph_agent", "core/connectors/public_services", "core/connectors/ssb_pxweb", "core/connectors/dfo_statsregnskap", "core/connectors/stortinget", "core/connectors/regjeringen", "core/connectors/lovtidend", "core/connectors/oppgaveregisteret", "core/connectors/helsedirektoratet", "core/connectors/altinn_resources", "core/ontology", "core/publish"]
-include = ["law_graph_agent*", "public_services*", "ssb_pxweb*", "dfo_statsregnskap*", "stortinget*", "regjeringen*", "lovtidend*", "oppgaveregisteret*", "helsedirektoratet*", "altinn_resources*", "ogl_ontology*", "ogl_publish*"]
+where = ["core/agents/law_graph_agent", "core/connectors/public_services", "core/connectors/ssb_pxweb", "core/connectors/dfo_statsregnskap", "core/connectors/stortinget", "core/connectors/regjeringen", "core/connectors/lovtidend", "core/connectors/oppgaveregisteret", "core/connectors/helsedirektoratet", "core/connectors/nav_no", "core/connectors/altinn_resources", "core/ontology", "core/publish"]
+include = ["law_graph_agent*", "public_services*", "ssb_pxweb*", "dfo_statsregnskap*", "stortinget*", "regjeringen*", "lovtidend*", "oppgaveregisteret*", "helsedirektoratet*", "nav_no*", "altinn_resources*", "ogl_ontology*", "ogl_publish*"]
 
 [tool.setuptools.package-data]
 law_graph_agent = ["schema.yaml", "shapes/*.ttl"]
@@ -54,7 +54,7 @@ ogl_ontology = ["groups/data/*.csv", "budget/data/*.csv", "storting/data/*.json"
 
 [tool.pytest.ini_options]
 testpaths = ["core/agents/law_graph_agent/tests", "tests"]
-pythonpath = ["core/agents/law_graph_agent", "core/connectors/public_services", "core/connectors/ssb_pxweb", "core/connectors/dfo_statsregnskap", "core/connectors/stortinget", "core/connectors/regjeringen", "core/connectors/lovtidend", "core/connectors/oppgaveregisteret", "core/connectors/helsedirektoratet", "core/connectors/altinn_resources", "core/ontology", "core/publish"]
+pythonpath = ["core/agents/law_graph_agent", "core/connectors/public_services", "core/connectors/ssb_pxweb", "core/connectors/dfo_statsregnskap", "core/connectors/stortinget", "core/connectors/regjeringen", "core/connectors/lovtidend", "core/connectors/oppgaveregisteret", "core/connectors/helsedirektoratet", "core/connectors/nav_no", "core/connectors/altinn_resources", "core/ontology", "core/publish"]
 markers = [
   "pack_smoke: full NLOD pack smoke (--pack-report); requires NLOD pack",
 ]
