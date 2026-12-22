@@ -12,7 +12,7 @@ async function labHome() {
   const field = el("input", { type: "search", id: "lab-q", placeholder: "for eksempel rett til plass i barnehage" });
   const form = el("form", { role: "search", "aria-label": "Finn en paragraf til laben" }, el("label", { for: "lab-q" }, "Finn en paragraf i lovteksten"), el("p", {}, field, " ", el("button", { type: "submit" }, "Søk")));
   form.addEventListener("submit", event => { event.preventDefault(); if (field.value.trim()) location.hash = "search/section/" + enc(field.value.trim()); });
-  show(trailBar(), el("p", {}, el("span", { class: "tag draft" }, "Første utkast")),
+  show(trailBar(), el("p", {}, el("span", { class: "tag draft merke-utkast" }, "Første utkast")),
     el("p", { class: "overline" }, "Lovlab · prøv en endring"), el("h1", { class: "small" }, "Hva berøres hvis en paragraf endres eller oppheves?"),
     el("p", { class: "lead" }, "Velg en paragraf. Laben viser lag for lag hva som er koblet til den i dataene: forskrifter, henvisninger, skjemaer, kommunenes tjenester, brukere og kostnad. Der det finnes regnskapstall, kan du sette inn din egen forutsetning og se hva den utgjør i kroner, for landet og for én kommune."),
     el("p", {}, "Laben regner ikke ut hva en lovendring vil bety, og den foreslår ingen endring. Den viser hva noen må se på."),
@@ -104,7 +104,7 @@ async function labView(id) {
   };
   for (const [key, button] of Object.entries(choose)) button.addEventListener("click", () => { mode = key; draw(); });
   draw();
-  show(trailBar(), el("p", {}, el("span", { class: "tag draft" }, "Første utkast")),
+  show(trailBar(), el("p", {}, el("span", { class: "tag draft merke-utkast" }, "Første utkast")),
     el("p", { class: "crumbs" }, link("lab", "Lovlab"), " › ", link("section/" + enc(s.id), law + " " + name)),
     el("h1", { class: "small" }, "Lovlab: hva berøres hvis " + name + " i " + law + " endres?"),
     s.status !== "in_force" ? el("p", {}, el("span", { class: "tag strong" }, "Paragrafen er merket som opphevet i kilden")) : null,
@@ -191,7 +191,7 @@ async function kommuneView(code) {
   };
   windowPick.addEventListener("change", () => { back = windowPick.value; keep.set("endringer-vindu", back); drawChanged(); });
   drawChanged();
-  show(trailBar(), el("p", {}, el("span", { class: "tag draft" }, "Første utkast"), notReviewed()),
+  show(trailBar(), el("p", {}, el("span", { class: "tag draft merke-utkast" }, "Første utkast"), notReviewed()),
     el("section", { class: "workspace", "aria-label": "Arbeidsflate for kommuneleder" }, el("span", { class: "mark not-in-note", "aria-hidden": "true" }, "K"),
       el("div", {}, el("p", { class: "overline" }, "Kommuneleder · arbeidsflate"), el("h1", { class: "small" }, chosen ? chosen.name + ": hva må kommunen levere, hvordan og hvorfor?" : "Hva må en kommune levere, hvordan og hvorfor?"),
         el("p", {}, "Et oppslag til budsjett, økonomiplan og saksframlegg. Det erstatter ikke kommunens egne systemer eller en juridisk vurdering."))),
