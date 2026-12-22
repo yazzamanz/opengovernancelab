@@ -20,26 +20,6 @@ function visit(label) {
 function forgetSeen() { trail = []; try { localStorage.removeItem(SEEN); } catch (error) { /* nothing was kept */ } }
 // The history no longer stands on the pages. The views still ask for it where it stood, and get nothing.
 function trailBar() { return null; }
-// KOSTRA figures tied to a section (issue #233, persona task P-2: the byggesaksleder at plan- og bygningsloven § 25-1).
-// The figures are SSB's. That they bear on the section is the project's draft, so "Ikke validert" stands by the tie. A
-// kommune without a figure has no figure: it is never shown as 0. A figure does not say whether a kommune meets the duty,
-// and the block says so. The reader's own kommune, when one is chosen on the kommune page, is shown first.
-function kostraIndicators(body, code) {
-  if (!body || !body.data || !body.data.length) return null;
-  const said = v => v === null || v === undefined ? null : number(v);
-  return el("section", { class: "group", id: "liste-kostra", tabindex: "-1", "aria-label": "KOSTRA-tall knyttet til paragrafen" },
-    el("h3", {}, "Tall fra KOSTRA som kan høre til paragrafen ", notReviewed()),
-    el("p", { class: "soft" }, "Tallene er SSBs. At de hører til denne paragrafen, er prosjektets utkast og er ikke validert. Et tall sier ikke om en kommune oppfyller plikten."),
-    body.data.map(r => { const own = code ? (r.figures || []).find(f => f.region_code === code) : null;
-      return el("div", { class: "indicator" },
-        el("h4", {}, r.contents_label + " · " + r.year),
-        el("p", { class: "soft" }, "KOSTRA tabell " + r.table_number + (r.table_title ? ": " + r.table_title : "") + ", tall for " + r.year + ". ",
-          r.table_page ? el("a", { href: r.table_page, rel: "noopener" }, "Se tabellen hos SSB") : null),
-        own ? el("p", {}, el("strong", {}, own.region_name + ": "), own.figure === null || own.figure === undefined ? "SSB har ikke noe tall for kommunen i " + r.year + (own.ssb_mark ? " (SSBs merke: «" + own.ssb_mark + "»)" : "") + ". Det er ikke det samme som null." : said(own.figure))
-          : el("p", { class: "soft" }, code ? "Kommunen du har valgt, står ikke i tabellen." : ["Velg en kommune på ", link("kommune", "kommunesiden"), " for å se dens eget tall her."]),
-        el("p", {}, number(r.kommuner_above_zero) + " kommuner har et tall over null, " + number(r.kommuner_zero) + " har null, og " + number(r.kommuner_without_figure) + " har ikke noe tall hos SSB. Å mangle tall er ikke det samme som null.")); }),
-    caveats(body));
-}
 // The way out to the source (issue #405, persona task P-1). For the document: Lovdata's address for it, the ELI the build
 // holds (from Lovdata's open data, or for a file without one, made from the document's id in Lovdata's own form). For a
 // section: its address at Lovdata where the data has one (issue #411, field lovdata_url). That address is put together by
@@ -158,7 +138,6 @@ async function section(id) {
   const onSection = await formsOn("/sections/" + enc(id) + "/forms");
   const duty = await formsOn("/sections/" + enc(id) + "/duties");   // null when the build has no duty candidates
   const types = await api("/sections/" + enc(id) + "/service-types").catch(() => null);   // null when the build has no service types; an empty list for most sections
-  const indicators = await api("/sections/" + enc(id) + "/kostra-indicators").catch(() => null);   // null when the build has no such table; an empty list for nearly every section
   const areas = await api("/sections/" + enc(id) + "/service-areas").catch(() => null);   // null when the build has no service areas; an empty list for nearly every section
   const comments = await api("/sections/" + enc(id) + "/comments").catch(() => null);   // null when the build has no comments from rundskriv; an empty list for most sections
   const commented = comments && comments.data.length ? comments : null;
@@ -241,7 +220,6 @@ async function section(id) {
       el("h3", {}, "Tjenesteområde prosjektet har koblet paragrafen til ", notReviewed()),
       el("p", { class: "soft" }, "Prosjektet har koblet paragrafen til et tjenesteområde. Koblingen er ikke validert. Tallene under er for hele tjenesteområdet i kommunenes regnskap, ikke for denne paragrafen."),
       areas.data.map(serviceAreaBlock), caveats(areas)) : null,
-    kostraIndicators(indicators, keep.get("kommune")),
     impact,
     list("hjemmel", hjemmel, "Ingen forskrift i datagrunnlaget oppgir paragrafen som hjemmel i hodet sitt."),
     hjemmeltekst.length ? [list("hjemmeltekst", hjemmeltekst, ""), el("p", { class: "soft" }, "Ordene «hjemmel i» står ved paragrafen i teksten til disse bestemmelsene. Det kan være bestemmelsens egen hjemmel, eller en omtale av noe som er gitt med hjemmel i paragrafen. Programmet skiller ikke de to.")] : null,
