@@ -188,7 +188,7 @@ def test_the_build_command_takes_the_markings_and_reads_the_manifest_beside_them
 
 def test_the_build_script_reads_the_markings_from_the_same_packs_and_gives_them_to_the_build():
     script = (ROOT / "scripts" / "netlify_build.sh").read_text("utf-8")
-    run = '"$PYTHON" -m lovtidend changes "${lovtidend_packs[@]}" --out "$WORK/law-changes"'
+    run = 'stored law-changes --out "$WORK/law-changes" -- -m lovtidend changes "${lovtidend_packs[@]}" --out "$WORK/law-changes"'
     assert run in script
     assert script.index('lovtidend_packs+=(--pack "$pack")') < script.index(run) < script.index("-m ogl_publish build")
     build = script[script.index("-m ogl_publish build"):script.index("--publish")]

@@ -21,6 +21,7 @@ from nav_no import __main__ as cli  # noqa: E402
 from nav_no import guides, pdftext, statements  # noqa: E402
 
 from ogl_publish.citedin import Linker  # noqa: E402
+from ogl_publish.quoting import quotable  # noqa: E402
 from ogl_publish.steps import rundskrivcomments  # noqa: E402
 
 P17 = "/_/attachment/inline/cb7cf144-4462-4df6-82cb-2fbff6919597:9ae20cf3725f9bf44c57ef48cbe428682f9bae02/veileder-sosialtjenesteloven-17-om-opplysning-rad-og-veiledning-oppdatert%20november%202026.pdf"
@@ -447,17 +448,20 @@ def _built_statements(tmp_path: Path) -> tuple[list[dict], _Build]:
     return rows, build
 
 
-def test_no_sentence_of_a_letter_is_in_the_table_also_when_it_says_what_binds(tmp_path):
+def test_a_letters_sentence_is_in_the_table_only_as_a_quote_on_the_law_in_general(tmp_path):
     rows, build = _built_statements(tmp_path)
     kept = [p["text"] for line in build.path.read_text("utf-8").splitlines() for p in json.loads(line)["passages"]]
     assert any("ikke bindende" in sentence for sentence in kept)                              # the sentence is read ...
     assert rows and all(r["binding_words"] is None for r in rows)                             # ... and not published
-    assert not any(sentence in json.dumps([rows, build.notes], ensure_ascii=False) for sentence in kept)
+    quotes = {r["quote"] for r in rows if r["quote"]}
+    assert quotes and quotes <= set(kept) and all(quotable({"text": q}, letters=True) == [q] for q in quotes)
+    without = json.dumps([[{**r, "quote": None} for r in rows], build.notes], ensure_ascii=False)
+    assert not any(sentence in without for sentence in kept)
     assert build.notes["guidance"]["nav_statements"]["documents_that_say_whether_they_bind"] == [] and build.failed == []
     assert {r["rundskriv"] for r in rows} == {"tolkning-sosialtjenesteloven"}
 
 
-@pytest.mark.parametrize("field, words", [("binding_words", "Rundskrivet er ikke bindende."), ("comment", "En setning."), ("cited_as", "Saken gjelder [NAVN], som har søkt om stønad."),
+@pytest.mark.parametrize("field, words", [("binding_words", "Rundskrivet er ikke bindende."), ("comment", "En setning."), ("quote", "Hun har søkt om stønad etter sosialtjenesteloven § 18 for seg og barna."), ("cited_as", "Saken gjelder [NAVN], som har søkt om stønad."),
                                           ("cited_as", "Saken gjelder [NAVN], som har søkt om stønad etter sosialtjenesteloven § 18")])
 def test_a_hard_check_stops_a_build_that_would_publish_a_letters_words(tmp_path, field, words):
     rows, _ = _built_statements(tmp_path)

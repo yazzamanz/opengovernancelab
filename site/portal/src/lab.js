@@ -4,7 +4,7 @@ const fromWhere = rows => new Set(rows.map(r => r.from_section_id || r.from_docu
 const documentsOf = rows => { const n = new Set(rows.map(r => r.from_document_id)).size; return number(n) + (n === 1 ? " dokument" : " dokumenter"); };
 const lineName = l => l.label.toLowerCase().startsWith(l.area.label.toLowerCase()) ? l.label : l.area.label + ": " + l.label;
 async function labHome() {
-  const areas = await api("/service-areas").catch(() => null);
+  const areas = await api("/service-areas").catch(notThere);
   visit("Lovlab");
   // Every section a service area with figures rests on (issue #225): the same list the area's page and the kommune page draw from.
   const linked = areas ? areas.data.filter(a => a.cost_lines.length).flatMap(a => a.sections.map(s => ({ ...s, area: a.label + " · " + areaRoles(s) }))) : [];
@@ -46,6 +46,7 @@ function labAssumption(lines) {
   };
   const load = async () => {
     const l = lines[Number(line.value)];
+    let lost = false;
     rows = [];
     kommune.replaceChildren(el("option", { value: "" }, "Henter kommunene …"));
     try {
@@ -53,8 +54,8 @@ function labAssumption(lines) {
         const part = await api("/service-areas/" + enc(l.area.id) + "/kommuner", { line: l.id, limit: 200, after });
         rows.push(...part.data); after = part.page.next_after;
       }
-    } catch (error) { rows = []; }
-    kommune.replaceChildren(el("option", { value: "" }, "Hele landet"), ...rows.slice().sort((x, y) => x.region_name.localeCompare(y.region_name, "nb")).map(r => el("option", { value: r.region_code }, r.region_name)));
+    } catch (error) { rows = []; lost = Boolean(error && error.failed); }   // only a request that did not get through is told as that (QA on PR 451)
+    kommune.replaceChildren(el("option", { value: "" }, lost ? "Hele landet (vi fikk ikke hentet kommunene)" : "Hele landet"), ...rows.slice().sort((x, y) => x.region_name.localeCompare(y.region_name, "nb")).map(r => el("option", { value: r.region_code }, r.region_name)));
     draw();
   };
   percent.addEventListener("input", draw); kommune.addEventListener("change", draw); line.addEventListener("change", load);
@@ -70,7 +71,7 @@ function labAssumption(lines) {
 async function labView(id) {
   const path = "/sections/" + enc(id);
   const [body, incoming, acts, history, forms, duty, types, areas] = await Promise.all([api(path), all(path + "/referred-by"), api(path + "/eu-acts"), api(path + "/changes"),
-    formsOn(path + "/forms"), formsOn(path + "/duties"), api(path + "/service-types").catch(() => null), api(path + "/service-areas").catch(() => null)]);
+    formsOn(path + "/forms"), formsOn(path + "/duties"), api(path + "/service-types").catch(notThere), api(path + "/service-areas").catch(notThere)]);
   const s = body.data, d = s.document, name = sectionNameWithTitle(s.number, s.title), law = docName(d.title, d.short_title);
   visit("Lab: " + name + " " + short(law, 20));
   const basis = incoming.data.filter(issuedUnder), inText = incoming.data.filter(basisInText), refs = incoming.data.filter(r => r.type === "HENVISER_TIL");
@@ -80,7 +81,7 @@ async function labView(id) {
   const roles = types ? [...new Set(types.data.flatMap(t => t.legal_basis.filter(b => b.section_id === s.id).map(b => ROLE[b.role] || b.role)))] : [];
   // One layer: the count, what it is, and what can be said of it when the section is changed or repealed. `draft` marks the project's own unreviewed content.
   const layers = [
-    { n: new Set(basis.map(r => r.from_document_id)).size, title: "Gitt med hjemmel her", is: basis.length ? "Forskrifter som i hodet sitt oppgir paragrafen som hjemmel." : "Ingen forskrift i dataene oppgir paragrafen som hjemmel i hodet sitt.",
+    { n: new Set(basis.map(r => r.from_document_id)).size, title: "Gitt med hjemmel her", is: basis.length ? "Forskrifter som er gitt med hjemmel i denne paragrafen." : "Ingen forskrift i dataene sier at den er gitt med hjemmel i denne paragrafen.",
       change: "De er gitt med hjemmel i ordlyden slik den er i dag.", repeal: "Hjemmelen de oppgir, peker da på en bestemmelse som ikke lenger gjelder." },
     inText.length ? { n: fromWhere(inText), title: "Nevner paragrafen som hjemmel i teksten", is: "Bestemmelser i " + documentsOf(inText) + " der ordene «hjemmel i» står ved paragrafen. Det kan være bestemmelsens egen hjemmel eller en omtale av paragrafen; programmet skiller ikke de to.",
       change: "Les hver av dem for å se om den hviler på ordlyden.", repeal: "Der det er bestemmelsens egen hjemmel, peker den da på en bestemmelse som ikke lenger gjelder." } : null,
@@ -109,7 +110,7 @@ async function labView(id) {
     el("h1", { class: "small" }, "Lovlab: hva berøres hvis " + name + " i " + law + " endres?"),
     s.status !== "in_force" ? el("p", {}, el("span", { class: "tag strong" }, "Paragrafen er merket som opphevet i kilden")) : null,
     el("p", { class: "lead" }, "Lag for lag: det som er koblet til paragrafen i dataene. Laben sier hva noen må se på, ikke hva en endring vil bety."),
-    el("details", { class: "lawtext" }, el("summary", {}, "Paragrafens tekst"), s.text ? el("div", { class: "text" }, s.text) : el("p", { class: "soft" }, "Ingen tekst i datagrunnlaget for denne paragrafen.")),
+    el("details", { class: "lawtext", "data-in-full": "" }, el("summary", {}, "Paragrafens tekst"), s.text ? el("div", { class: "text" }, s.text) : el("p", { class: "soft" }, "Ingen tekst i datagrunnlaget for denne paragrafen.")),
     el("section", { class: "group" }, el("h2", { class: "small" }, "Hva tester du?"), el("p", { role: "group", "aria-label": "Hva som skjer med paragrafen" }, choose.change, " ", choose.repeal), list,
       el("p", {}, link("section/" + enc(s.id), "Se hver liste på paragrafens side"), " · ", link("document/" + enc(d.id), "Se hele " + law))),
     lines.length ? labAssumption(lines) : el("p", { class: "soft" }, (areas && areas.data.length ? "Tjenesteområdet paragrafen er koblet til, har ingen regnskapstall her" : "Paragrafen er ikke koblet til et tjenesteområde med regnskapstall") + ", så det er ikke noe å regne på. ", link("lab", "Se paragrafene som har tall")),
@@ -149,8 +150,8 @@ function kommuneNamed(kommuner, typed) {
 // Without a code the page opens on the kommune chosen last, which is kept in the reader's own browser; "alle" is every kommune together.
 async function kommuneView(asked) {
   const code = asked || keep.get("kommune") || "alle";
-  const [types, areas, duties, changed] = await Promise.all([api("/service-types"), api("/service-areas").catch(() => null), api("/duties", { limit: 1 }).catch(() => null),
-    changedAll().catch(() => null)]);
+  const [types, areas, duties, changed] = await Promise.all([api("/service-types"), api("/service-areas").catch(notThere), api("/duties", { limit: 1 }).catch(notThere),
+    changedAll().catch(notThere)]);
   const withFigures = areas ? areas.data.filter(a => a.cost_lines.length) : [];
   const kommuner = [];
   if (withFigures.length) for (let after = null, first = true; first || after; first = false) {
@@ -159,7 +160,7 @@ async function kommuneView(asked) {
   }
   const chosen = kommuner.find(k => k.code === code) || null;
   const own = {};   // the chosen kommune's own lines of cost, per service area
-  if (chosen) await Promise.all(withFigures.map(a => api("/service-areas/" + enc(a.id) + "/kommuner/" + enc(chosen.code)).then(b => { own[a.id] = b.data.lines; }).catch(() => {})));
+  if (chosen) await Promise.all(withFigures.map(a => api("/service-areas/" + enc(a.id) + "/kommuner/" + enc(chosen.code)).then(b => { own[a.id] = b.data.lines; }).catch(notThere)));
   if (chosen && !asked) history.replaceState(null, "", "#kommune/" + enc(chosen.code));   // the address says which kommune is shown, also when it is copied
   visit(chosen ? "Oppgaver: " + short(chosen.name, 20) : "Kommunens oppgaver");
   keep.set("kommune", chosen ? chosen.code : "");
@@ -222,7 +223,16 @@ async function kommuneView(asked) {
   const touched = changed ? changed.data.length : null;
   const changedItem = r => el("li", {}, link("section/" + enc(r.section_id), docName(r.title, r.short_title) + " " + sectionName(r.number)),
     el("span", { class: "tag", style: "margin-left:8px" }, r.in_force ? "siste endring i loven, fra " + day(r.in_force) : "siste endring i loven, uten dato i dataene"),
-    el("div", { class: "soft" }, number(r.service_types) + (r.service_types === 1 ? " tjeneste" : " tjenester") + " lest ut av paragrafen. ", link("lab/" + enc(r.section_id), "Se hva som er koblet til den")));
+    el("div", { class: "soft" }, number(r.service_types) + (r.service_types === 1 ? " tjeneste" : " tjenester") + " lest ut av paragrafen. ", link("lab/" + enc(r.section_id), "Se hva som er koblet til den")),
+    el("div", { class: "soft", "data-vedtak": r.section_id + " " + (r.act_id || "") }));
+  // Stortinget's decision behind each change (issue #409): the section's own history names the act and where it came from.
+  // It is asked for after the list is shown, for the rows in the window only, and a row whose history has no decision says nothing.
+  const decisions = new Map();
+  const decisionOf = r => { if (!decisions.has(r.section_id)) decisions.set(r.section_id, api("/sections/" + enc(r.section_id) + "/changes").then(b => b.data, () => []));
+    return decisions.get(r.section_id).then(rows => (rows.find(h => h.act_id === r.act_id && h.origin) || {}).origin || null); };
+  const showDecisions = rows => rows.slice(0, 30).forEach(async r => { const origin = await decisionOf(r);
+    const place = [...changedBody.querySelectorAll("[data-vedtak]")].find(n => n.getAttribute("data-vedtak") === r.section_id + " " + (r.act_id || ""));
+    if (origin && place && !place.childNodes.length) place.append("Endringen kom fra: ", originLine(origin)); });
   const drawChanged = () => {
     if (!changed) return;
     windowPick.value = back;
@@ -235,6 +245,7 @@ async function kommuneView(asked) {
       inside.length ? el("ul", { class: "list" }, inside.map(changedItem))
         : el("p", { class: "soft" }, "Ingen paragraf en tjeneste er lest ut av, har en note som nevner lovens siste endring" + (from ? " når den endringen gjelder fra " + day(from) + " eller senere." : ".")),
       outside.length ? el("details", {}, el("summary", {}, "Ikke med i tallet: eldre eller uten dato (" + number(outside.length) + ")"), el("ul", { class: "list" }, outside.map(changedItem))) : null].filter(part => part));
+    showDecisions(inside);
   };
   windowPick.addEventListener("change", () => { back = windowPick.value; keep.set("endringer-vindu", back); drawChanged(); });
   drawChanged();

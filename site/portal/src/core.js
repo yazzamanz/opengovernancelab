@@ -191,6 +191,7 @@ const SOURCE_PAGES = [
   ["helsedirektoratet", "Helsedirektoratet", "https://www.helsedirektoratet.no/rundskriv"],
   ["udir", "Utdanningsdirektoratet", "https://www.udir.no/regelverk-og-tilsyn/"],
   ["nav_no", "Nav", "https://www.nav.no/samarbeidspartner/tolkning-sosialtjenesteloven"],
+  ["bufdir", "Bufdir", "https://www.bufdir.no/fagstotte/produkter/"],
 ];
 const sourcePage = source => SOURCE_PAGES.find(([key]) => String(source || "").includes(key)) || null;
 const outside = (href, words) => el("a", { href, rel: "noopener" }, words);
@@ -278,7 +279,18 @@ function dataTable(caption, columns, rows, options) {
 }
 function show(...nodes) { view.replaceChildren(...nodes.flat(4).filter(n => n !== null && n !== undefined && n !== false)); }
 // A view that could not be made is a view too: it has a heading, so the tab and a screen reader say that it failed.
-function fail(error) { show(el("h1", { class: "small" }, "Det gikk ikke"), el("p", { class: "error", role: "alert" }, error.message)); foot(null); }
+// A part of a view that a build may lack is asked for with .catch(notThere): null when it is not there. A request that did
+// not get through is passed on, so the view fails as a whole and says so (issue #449); it is never shown as "not in the data".
+function notThere(error) { if (error && error.failed) throw error; return null; }
+// The same for one part of a view: plain words and a button that asks for that part again.
+const notFetched = (what, again) => el("div", { class: "notfetched" }, el("p", { class: "error", role: "alert" }, "Vi fikk ikke hentet " + what + " akkurat nå. Det betyr ikke at noe mangler."),
+  el("p", {}, el("button", { type: "button", onclick: again }, "Prøv igjen")));
+function fail(error) {
+  const again = error && error.failed ? el("p", {}, el("button", { type: "button", onclick: () => route() }, "Prøv igjen")) : null;
+  show(el("h1", { class: "small" }, error && error.failed ? "Vi fikk ikke hentet siden" : "Det gikk ikke"),
+    el("p", { class: "error", role: "alert" }, error && error.failed ? "Vi fikk ikke hentet dataene akkurat nå. Det kan være en feil hos oss eller i nettforbindelsen din. Det betyr ikke at opplysningene mangler. Prøv igjen om litt." : error.message), again);
+  foot(null);
+}
 
 // Whether a law or regulation was in force on the day of Lovdata's pack (issue #255). The build reads Lovdata's own field
 // "I kraft fra" against that day (ogl_publish.inforce); the page says what the field says, with the day, and adds nothing.

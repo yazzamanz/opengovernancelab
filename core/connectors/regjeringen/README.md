@@ -146,5 +146,5 @@ One request to the feed regjeringen.no offers for consultations. It writes `cons
 
 - **100 newest only, and no deadline.** The deadline is on the consultation's page, which refuses programs. It is not read, and no way around the refusal is tried.
 - **The address of the feed is close to what robots.txt asks programs to leave alone.** The feed's parameter is `documentType`; robots.txt names `documenttype`. The owner decided on 22 December 2026 that the feed is used, with an honest User-Agent and one request per build.
-- **Licence.** The feed states none, so `licence_verified` is false.
+- **Licence.** The feed states none, so `licence_verified` is false. The build names the ground on which the short texts are quoted (`reuse_basis`, issue #456).
 - **An answer that is not the feed stops the command** (`FeedError`). It is never read as "no consultations".

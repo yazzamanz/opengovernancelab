@@ -15,17 +15,23 @@ function kommuneSigns(h) {
   for (const s of h.service_words) parts.push(["«" + s.word + "» kan høre til tjenesten ", link("service-type/" + enc(s.service_type_id), s.label)]);
   const laws = h.laws.map(l => [link("document/" + enc(l.document_id), l.as_written),
     l.duty_sections ? [" (", link("duties-doc/" + enc(l.document_id), number(l.duty_sections) + (l.duty_sections === 1 ? " mulig kommuneplikt" : " mulige kommuneplikter")), ")"] : null]);
-  const list = laws.length ? el("div", { class: "soft" }, "Lover teksten nevner: ", laws.map((l, i) => [i ? ", " : "", l]), ".") : null;
+  const list = laws.length ? el("div", { class: "soft" }, "Lover teksten nevner: ", laws.map((l, i) => [i ? ", " : "", l]), ".", h.may_concern_kommuner ? null : [" ", notReviewed()]) : null;
   if (!h.may_concern_kommuner) return list;
   return [el("div", { class: "soft" }, el("strong", {}, "Kan angå kommuner"), " ", notReviewed(), " ",
     parts.length ? [parts.map((p, i) => [i ? "; " : "", p]), "."] : "teksten nevner en lov med mange mulige kommuneplikter."), list];
 }
+// What the date in the first mark is. An oral hearing has two deadlines, and Stortinget's own page shows the one for asking to take part.
+function hearingDate(h, open) {
+  if (!hearingEnd(h)) return "ingen frist oppgitt";
+  const what = h.written ? ["Frist ", "Fristen var "] : h.input_deadline ? ["Frist for skriftlig innspill ", "Fristen for skriftlig innspill var "] : ["Holdes ", "Holdt "];
+  return what[open ? 0 : 1] + dayAndHour(hearingEnd(h));
+}
 function stortingItem(h, now) {
   const open = hearingOpen(h, now), first = h.cases[0];
-  return el("li", {}, el("span", { class: "tag" + (open ? " strong" : "") }, h.cancelled ? "avlyst" : hearingEnd(h) ? (open ? "Frist " : "Fristen var ") + dayAndHour(hearingEnd(h)) : "ingen frist oppgitt"),
+  return el("li", {}, el("span", { class: "tag" + (open ? " strong" : "") }, h.cancelled ? "avlyst" : hearingDate(h, open)),
     open ? el("span", { class: "tag" }, daysLeft(hearingEnd(h), now)) : null, " ", outside(h.url, first.title),
     h.cases.slice(1).map(c => el("div", {}, "og: ", c.title)),
-    el("div", { class: "soft" }, h.committee, " · ", h.written ? "skriftlig innspill" : ["muntlig høring", h.start ? " " + day(h.start) : "", open && h.request_deadline ? ", be om å delta innen " + dayAndHour(h.request_deadline) : ""],
+    el("div", { class: "soft" }, h.committee, " · ", h.written ? "skriftlig innspill" : ["muntlig høring", h.start ? " " + day(h.start) : "", open && h.request_deadline ? (Date.parse(h.request_deadline) >= now ? ", be om å delta innen " : ", fristen for å be om å delta var ") + dayAndHour(h.request_deadline) : ""],
       h.cases.filter(c => c.url && c.reference).map(c => [" · ", outside(c.url, c.reference)])),
     kommuneSigns(h));
 }
@@ -45,7 +51,7 @@ async function hearingsView(only) {
     el("p", { class: "lead" }, allOpen.length ? hearingCount(allOpen.length) + " i Stortinget har åpen frist. " + (within.length ? number(within.length) + " av dem går ut innen to uker, den første " + dayAndHour(hearingEnd(within[0])) + ". " : "")
       + number(marked(allOpen)) + " kan angå kommuner." : "Ingen høringer i Stortinget har åpen frist nå.",
       sent ? " Under står også de " + number(sent.length) + " nyeste høringene fra departementene; " + number(marked(sent)) + " av dem kan angå kommuner." : ""),
-    el("p", {}, el("strong", {}, "Vis: "), choice("horinger", "alle", total, !kommune), " · ", choice("horinger/kommune", "kan angå kommuner", forKommuner, kommune)),
+    el("p", {}, el("strong", {}, "Vis: "), choice("horinger", "åpne i Stortinget og nyeste fra departementene", total, !kommune), " · ", choice("horinger/kommune", "kan angå kommuner", forKommuner, kommune)),
     el("p", { class: "soft" }, "Titler, frister og omtaler er kildenes egne. «Kan angå kommuner» er prosjektets egen leting etter ord, ikke en vurdering. En høring uten merket kan også angå kommuner."),
     el("section", { class: "group" }, el("h2", { class: "small" }, "Stortinget: åpen frist, den nærmeste først (" + number(open.length) + ")"),
       open.length ? el("ul", { class: "list" }, open.map(h => stortingItem(h, now))) : el("p", { class: "soft" }, "Ingen med åpen frist i dette utvalget.")),

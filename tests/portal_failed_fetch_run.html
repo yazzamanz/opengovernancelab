@@ -1,0 +1,27 @@
+<!doctype html><meta charset="utf-8"><pre id="out"></pre><script>
+// Makes requests fail while the page is used (issue #449) and writes what the page says, then and after "Prøv igjen".
+const out = {}, frame = document.createElement("iframe"); frame.style.cssText = "width:1400px;height:900px";
+const wait = async (test, what) => { for (let i = 0; i < 400; i++) { if (test()) return; await new Promise(r => setTimeout(r, 25)); } throw new Error("waited for " + what); };
+const at = s => frame.contentDocument && frame.contentDocument.querySelector(s), words = n => n ? n.textContent.replace(/\s+/g, " ").trim() : null;
+const failing = part => fetch("/__fail/" + part);
+const open = async hash => { frame.remove(); await new Promise(r => { frame.onload = r; frame.src = "index.html?" + Math.random() + "#" + hash; document.body.append(frame); }); };
+const again = () => [...frame.contentDocument.querySelectorAll("#view button")].find(b => b.textContent === "Prøv igjen");
+async function run() {
+  const type = "service-type/service_type:proving", section = "section/section:2001-01-01-1:paragraf-1";
+  await failing("/doc/"); await open(type); await wait(() => at(".lawquote"), "the service type");
+  out.type = { h1: words(at("h1")), quote: words(at(".lawquote")), alert: !!at(".lawquote [role=alert]") };
+  await failing("none"); again().click(); await wait(() => at(".lawquote") && !at(".notfetched"), "the text after a new try"); out.typeAgain = [...frame.contentDocument.querySelectorAll(".lawquote")].map(words).join(" ");
+  await failing("/doc/"); await open(section); await wait(() => again(), "the section's failure"); out.section = words(at("#view"));
+  await failing("none"); again().click(); await wait(() => at("#impact-title"), "the section after a new try"); out.sectionAgain = words(at("h1"));
+  await failing("build.json"); await open(section); await wait(() => again(), "the build's failure"); out.build = words(at("#view"));
+  await failing("none"); again().click(); await wait(() => at("#impact-title"), "the section after the build"); out.buildAgain = words(at("h1"));
+  await failing("/doc/"); await open("search/section/" + encodeURIComponent("prøveloven § 1")); await wait(() => again(), "the citation's failure");
+  out.cite = { heading: words(at("#view h1")), view: words(at("#view")) };
+  await failing("none"); again().click(); await wait(() => at(".cite"), "the citation after a new try"); out.citeAgain = words(at(".cite"));
+  out.cited = !!at(".beside");
+  await failing("service_types"); await open("search/section/" + encodeURIComponent("prøving")); await wait(() => again(), "the services' failure"); out.beside = words(at("#view"));
+  await failing("none"); again().click(); await wait(() => at(".beside"), "the services after a new try"); out.besideAgain = words(at(".beside"));
+  await open("section/section:finnes-ikke:p1"); await wait(() => at("#view [role=alert]"), "no such section"); out.gone = words(at("#view"));
+}
+run().catch(e => { out.error = String(e) + " " + words(at("#view")); }).finally(() => { document.getElementById("out").textContent = JSON.stringify(out); });
+</script>
