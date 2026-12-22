@@ -348,6 +348,11 @@ def test_the_lab_and_the_page_for_a_kommune_say_what_they_are_and_work_nothing_o
     lab = page[page.index("async function labHome()"):page.index("// ---- for a kommune")]
     for word in ("innsparing du", "sparer", "besparelse", "anbefal", "forslag til"):
         assert word not in lab.lower()
+    start = page.index("// ---- for a kommune")
+    kommune = page[start:page.index("\n// ----", start + 10)]
+    assert "async function kommuneView(" in kommune
+    for word in ("innsparing du", "sparer", "besparelse"):
+        assert word not in kommune.lower()
 
 
 def test_a_view_can_be_taken_along_as_a_note_and_as_a_brief_for_the_readers_own_assistant():
@@ -480,8 +485,10 @@ def test_a_sections_history_says_it_is_complete_from_no_year_and_why():
     """Issue #119: the page says from which year the list of amending acts is complete, and the answer is none."""
     page = portal_page(ROOT / "site" / "portal")
     assert "Listen er ikke fullstendig fra noe bestemt år. Lover kunngjort fra " in page and "const MARKED_FROM = 2024;" in page
-    assert '"Hva hver endring gikk ut på, står ikke i dataene. ", notComplete' in page                          # under a list of acts
-    assert '"Paragrafen har ingen note om endringer i datagrunnlaget. Det betyr ikke at den aldri er endret. ", notComplete' in page  # and with none
+    # a build without the acts' markings keeps that sentence; with them the year is read from the answer (issue #206)
+    assert "const historyLimits = markedFrom === undefined ? notComplete : checkedAgainstActs(markedFrom);" in page
+    assert '"Hva hver endring gikk ut på, står ikke i dataene. ", historyLimits' in page                          # under a list of acts
+    assert '". Det betyr ikke at den aldri er endret. ", historyLimits' in page  # and with none
 
 
 def test_a_folder_without_the_outside_counts_still_gives_the_duty_candidates(both, tmp_path):

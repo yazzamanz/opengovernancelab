@@ -13,7 +13,7 @@ import pytest
 from ogl_publish.api import FORMS_LICENCE, ROUTES, Api, openapi
 from ogl_publish.build import Build, BuildFailed, Input, publish
 from ogl_publish.portal import page as portal_page
-from ogl_publish.steps import changedsections, changes, duties, euacts, forms, lawcases, lawgraph, origin, reporting, rundskrivcomments, screening, servicecosts, services, supervision
+from ogl_publish.steps import changedsections, changes, duties, euacts, forms, kor, lawcases, lawgraph, origin, reporting, rundskrivcomments, screening, servicecosts, services, supervision
 from ogl_publish.store import load, open_readonly
 from ogl_publish.tables import Column, Table, TableError, write_table
 
@@ -116,6 +116,15 @@ FORM_LINKS = [
 ]
 
 
+kor.FEWEST_DUTIES = 2   # the bound is for the register whole
+KOR_DUTIES = [{
+    "type": "kor_duty", "id": f"kor:{n}", "name": name, "number": None, "owner": {"id": "999999999", "id_scheme": "no-orgnr", "name": "EKSEMPELTILSYNET"}, "purpose": "Statistikk om prøving.",
+    "areas": ["Vann og avløp"], "how_it_comes": ["periodic"], "times_per_year": 1.0, "organisation_forms": {"KOMM": 357}, "minutes_electronic": 10, "minutes_paper": 0,
+    "submissions_per_year": 357, "other_basis": [], "web_addresses": [], "approved_on": "2026-01-07", "uri": f"https://data.brreg.no/kommunalt-rapporteringsregister/api/rapporteringsplikter/{n}",
+    "provenance": {"licence": "NLOD-2.0", "licence_verified": True, "retrieved_at": "2026-12-22T04:45:18Z"}} for n, name in ((1, "Oppgave over prøving"), (2, "Årlig melding"))]
+KOR_LINKS = [{"id": f"link:kor-{n}", "from": "kor:1", "to": to, "to_document": document, "target_status": status, "section_number": number, "reference_as_written": number and f"§ {number}",
+              "title_as_written": "Lov om prøving", "title_as_written_names_another_document": None, "target_url": None}
+             for n, to, document, status, number in ((1, S2, LAW, "current", "2"), (2, LAW, LAW, "current", None), (3, "law:1992-12-04-126", "law:1992-12-04-126", "not_in_current_pack", "8"))]
 supervision.FEWEST_OVER_A_KOMMUNE = 0   # likewise; tests/test_supervision.py has a law with such sections
 reporting.FEWEST_ROWS = 0   # likewise; tests/test_reporting.py has sections that ask for a report
 duties.FEWEST_CANDIDATES = 1   # the bound is for the laws whole; the tests' law has two sections
@@ -290,12 +299,16 @@ def make_build(tmp_path: Path, graph: dict | None = None, **stated) -> Build:
     (tmp_path / "service_types.jsonl").write_text("".join(json.dumps(c) + "\n" for c in SERVICE_TYPES), "utf-8")
     (tmp_path / "comments.jsonl").write_text("".join(json.dumps(c) + "\n" for c in COMMENTS), "utf-8")
     (tmp_path / "catalogue.jsonl").write_text("".join(json.dumps(c) + "\n" for c in CATALOGUE), "utf-8")
+    for name, rows in (("kor_duties", KOR_DUTIES), ("kor_links", KOR_LINKS)):
+        (tmp_path / f"{name}.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows), "utf-8")
     brreg = dict(source="brreg-oppgaveregisteret", licence="NLOD-2.0 (not confirmed by the publisher)", licence_verified=False, attribution="Brønnøysundregistrene")
     build = Build([Input(name="law_graph", path=str(path), **lovdata),
                    Input(name="laws_pack", path=str(pack(tmp_path / "laws.tar.bz2", {"nl/nl-20010101-001.xml": LAW_FILE})), **lovdata),
                    Input(name="regulations_pack", path=str(pack(tmp_path / "regs.tar.bz2", {"sf/sf-20020202-0002.xml": REG_FILE})), **lovdata),
                    Input(name="forms", path=str(tmp_path / "forms.jsonl"), **brreg), Input(name="form_links", path=str(tmp_path / "form_links.jsonl"), **brreg),
                    Input(name="kommune_duties", path=str(tmp_path / "duties.jsonl"), **lovdata),
+                   *(Input(name=name, path=str(tmp_path / f"{name}.jsonl"), source="brreg-kor", licence="NLOD-2.0", licence_verified=True, attribution="Brønnøysundregistrene",
+                           content_sha256=kor.records_sha256(tmp_path / f"{name}.jsonl"), sha256_covers=kor.COVERS) for name in kor.INPUTS),
                    Input(name="law_origin", path=str(tmp_path / "law_origin.jsonl"), **LOVTIDEND, content_sha256=origin.records_sha256(tmp_path / "law_origin.jsonl"),
                          sha256_covers=origin.COVERS),
                    Input(name="storting_law_cases", path=str(tmp_path / "law_cases.jsonl"), **STORTINGET, content_sha256=lawcases.records_sha256(tmp_path / "law_cases.jsonl"),
@@ -319,6 +332,7 @@ def make_build(tmp_path: Path, graph: dict | None = None, **stated) -> Build:
     duties.run(build, {})
     reporting.run(build, {})
     supervision.run(build, {})
+    kor.run(build, {})
     rundskrivcomments.run(build, {"fewest_rundskriv_comments": 1})
     changedsections.run(build, {})
     screening.run(build, {})
@@ -415,7 +429,7 @@ def test_the_database_file_is_named_by_the_build_and_cannot_be_written(tmp_path:
 def test_every_route_answers_with_the_envelope(api: Api):
     queries = {"/v1/lookup": f"document={LAW}&number=1", "/v1/search": "q=prøving", "/v1/cite": "q=Prøveloven § 1"}
     for route in ROUTES:
-        if route.path == "/v1/kostra-functions":   # this build has no such table; tests/test_kostra_portal.py checks the envelope on one that has
+        if route.path in ("/v1/kostra-functions", "/v1/sections/{id}/kostra-indicators"):   # this build has no such table; tests/test_kostra_portal.py and test_kostra_indicators.py check the envelope
             continue
         path = route.path.replace("{id}", S1 if "/sections/" in route.path else FORM if route.path == "/v1/forms/{id}" else DECISION if "law-decisions" in route.path else AREA if "service-areas" in route.path else TYPE if "service-types" in route.path else LAW).replace("{act}", "32009l0103").replace("{code}", "0301")
         body = get(api, path, queries.get(route.path, ""))
@@ -427,6 +441,8 @@ def test_every_route_answers_with_the_envelope(api: Api):
             for entry in body["provenance"]:
                 if entry["input"] in ("forms", "form_links"):   # the register: its licence is not confirmed, and every answer says so
                     assert entry["source"] == "brreg-oppgaveregisteret" and entry["licence_verified"] is False and "not confirmed" in entry["licence"]
+                elif entry["input"] in ("kor_duties", "kor_links"):   # the publisher states NLOD 2.0 in its own catalogue entry; tests/test_kor.py
+                    assert entry["source"] == "brreg-kor" and entry["licence"] == "NLOD-2.0" and entry["licence_verified"] is True
                 elif entry["input"] == "catalogue_services":   # Felles datakatalog: the contract does not mark its licence as verified
                     assert entry["source"] == "fdk" and entry["licence_verified"] is False and "CC0" in entry["licence"]
                 elif entry["input"] == "kommune_service_costs":   # SSB: the contract does not mark its licence as verified, and every answer built on it says so
@@ -499,6 +515,32 @@ def test_a_section_comes_with_its_text_document_and_headings(api: Api):
     data = get(api, f"/v1/sections/{S1}")["data"]
     assert data["text"].startswith("Loven skal sikre") and data["document"]["short_title"] == "Prøveloven"
     assert [c["title"] for c in data["chapters"]] == ["Innledning"]
+
+
+def addressed(graph: dict, **addresses: str) -> dict:
+    for node in graph["nodes"]:
+        if (address := addresses.get({S1: "s1", S2: "s2", R1: "r1"}.get(node["id"], ""))) is not None:
+            node |= {"lovdata_url": address, "lovdata_url_built_by": "connector"}
+    return graph
+
+
+def test_a_section_comes_with_its_address_at_lovdata_and_who_built_it(tmp_path: Path):
+    """Issue #411. S2 has none, as when sections share an address: the field is there and empty."""
+    first, regulation = "https://lovdata.no/lov/2001-01-01-1/§1", "https://lovdata.no/forskrift/2002-02-02-2/§1"
+    api = Api(load(make_build(tmp_path, addressed(small_graph(), s1=first, r1=regulation)).write(tmp_path / "builds"), tmp_path / "served"))
+    fields = ("lovdata_url", "lovdata_url_built_by")
+    assert [tuple(get(api, f"/v1/sections/{key}")["data"][f] for f in fields) for key in (S1, S2, R1)] == [
+        (first, "connector"), (None, None), (regulation, "connector")]
+    assert [r["lovdata_url"] for r in get(api, f"/v1/documents/{LAW}/sections")["data"]] == [first, None]
+    assert get(api, "/v1/lookup", f"document={LAW}&number=1")["data"][0]["lovdata_url"] == first
+
+
+@pytest.mark.parametrize("addresses", [
+    {"s1": "https://lovdata.no/lov/2001-01-01-1/§1", "s2": "https://lovdata.no/lov/2001-01-01-1/§1"},  # shared
+    {"s1": "https://lovdata.no/lov/1999-01-01-1/§1"}, {"r1": "https://lovdata.no/lov/2002-02-02-2/§1"}, {"s1": "https://example.org/§1"}])
+def test_an_address_that_is_not_the_sections_own_fails_the_build(tmp_path: Path, addresses):
+    failed = [c for c in make_build(tmp_path, addressed(small_graph(), **addresses)).checks if not c["passed"]]
+    assert [c["check"] for c in failed] == ["lawgraph: a section's address at Lovdata is in its own document, is its alone, and says it was built"]
 
 
 def test_lookup_by_number_gives_a_list(api: Api):
@@ -582,7 +624,7 @@ def test_the_build_id_covers_what_the_build_says_about_its_inputs(tmp_path: Path
     not_verified = make_build(tmp_path / "b", licence_verified=False).write(root)
     other_date = make_build(tmp_path / "c", retrieved_at="2026-12-19").write(root)
     assert len({verified, not_verified, other_date}) == 3
-    assert all(i["licence_verified"] is False for i in json.loads((not_verified / "build.json").read_text())["inputs"] if i["source"] not in ("stortinget", "ssb-kostra", "fdk"))   # the tests state Stortinget's licence apart
+    assert all(i["licence_verified"] is False for i in json.loads((not_verified / "build.json").read_text())["inputs"] if i["source"] not in ("stortinget", "ssb-kostra", "fdk", "brreg-kor"))   # the tests state Stortinget's and KOR's licences apart
     assert json.loads((other_date / "build.json").read_text())["inputs"][0]["retrieved_at"] == "2026-12-19"
 
 
@@ -1698,7 +1740,7 @@ def test_a_duty_candidate_is_shown_as_an_unreviewed_candidate_with_what_was_meas
     laws = get(api, "/v1/duties")
     assert laws["data"] == [{"document_id": LAW, "title": laws["data"][0]["title"], "short_title": laws["data"][0]["short_title"], "sections": 2,
                              "in_force_state": laws["data"][0]["in_force_state"], "in_force_next": laws["data"][0]["in_force_next"],
-                             "candidates": 1, "naming_a_kommune": 1, "naming_a_fylkeskommune": 1}]
+                             "candidates": 1, "naming_a_kommune": 1, "naming_a_fylkeskommune": 1, "in_force_decree": None}]
     assert laws["page"]["candidates"] == 1 and laws["page"]["laws"] == 1
     for body in (laws, get(api, f"/v1/documents/{LAW}/duties"), get(api, f"/v1/sections/{S2}/duties")):
         assert body["statements"]["link_class"] == "suggested" and body["statements"]["review_status"] == "unreviewed"
@@ -1861,7 +1903,7 @@ def test_every_caveat_a_route_gives_has_its_norwegian_sentence(api: Api):
     queries = {"/v1/lookup": f"document={LAW}&number=1", "/v1/search": "q=prøving", "/v1/cite": "q=Prøveloven § 1"}
     missing = {}
     for route in ROUTES:
-        if route.path == "/v1/kostra-functions":   # this build has no such table; tests/test_kostra_portal.py checks its caveats on one that has
+        if route.path in ("/v1/kostra-functions", "/v1/sections/{id}/kostra-indicators"):   # this build has no such table; tests/test_kostra_portal.py and test_kostra_indicators.py check the caveats
             continue
         path = route.path.replace("{id}", S1 if "/sections/" in route.path else FORM if route.path == "/v1/forms/{id}" else DECISION if "law-decisions" in route.path else AREA if "service-areas" in route.path else TYPE if "service-types" in route.path else LAW).replace("{act}", "32009l0103").replace("{code}", "0301")
         body = get(api, path, queries.get(route.path, ""))

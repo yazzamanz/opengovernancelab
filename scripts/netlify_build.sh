@@ -4,7 +4,7 @@
 #   bash scripts/netlify_build.sh
 #
 # What it does, in order: installs this repository, fetches Lovdata's two packs of current law (NLOD 2.0), builds the
-# law graph, reads Brønnøysund's register of reporting forms, Lovdata's packs of Norsk Lovtidend, Stortinget's law cases, SSB's figures for service areas and the services in Felles datakatalog, makes the build (hard checks; a failed check stops here and nothing is published), loads it, and writes
+# law graph, reads Brønnøysund's register of reporting forms, Lovdata's packs of Norsk Lovtidend (where each act came from, and the sections it marks as changed), Stortinget's law cases, SSB's figures for service areas and the services in Felles datakatalog, makes the build (hard checks; a failed check stops here and nothing is published), loads it, and writes
 # it out as plain files with the portal page (docs/adr/0003). Netlify then publishes dist/.
 #
 # Set OGL_PACKS_DIR to a folder that already holds the two packs to build without fetching them.
@@ -89,6 +89,21 @@ fi
   "$PACKS/gjeldende-lover.tar.bz2" "$WORK/form-links" "$PACKS/gjeldende-sentrale-forskrifter.tar.bz2" > "$WORK/form-links.log"
 wc -l "$FORMS/oppgaveregisteret_forms.jsonl" "$WORK/form-links/service_law_links_asserted.jsonl"
 
+# The reporting duties the state has put on kommuner, from Kommunalt rapporteringsregister (KOR), which Brønnøysundregistrene keeps:
+# one request to its open API, one per body for its name, and one query for the licence. The connector marks the licence as
+# verified only when Brønnøysundregistrene's own entry in Felles datakatalog states it in the same run. If the register cannot be
+# read the script stops here and the live site stays as it is. Set OGL_KOR_DIR to a folder that already holds kor_duties.jsonl
+# and kor_legal_links.jsonl to build without asking.
+step "reporting duties on kommuner (KOR)"
+KORDIR="${OGL_KOR_DIR:-$WORK/kor}"
+mkdir -p "$KORDIR" "$WORK/kor-links"
+if [ ! -s "$KORDIR/kor_duties.jsonl" ]; then
+  "$PYTHON" -m kor duties --out "$KORDIR" > "$WORK/kor.log"
+fi
+"$PYTHON" core/ontology/lab/run_asserted.py "$KORDIR/kor_legal_links.jsonl" \
+  "$PACKS/gjeldende-lover.tar.bz2" "$WORK/kor-links" "$PACKS/gjeldende-sentrale-forskrifter.tar.bz2" > "$WORK/kor-links.log"
+wc -l "$KORDIR/kor_duties.jsonl" "$WORK/kor-links/service_law_links_asserted.jsonl"
+
 # Candidate sections that may put a duty on a kommune: this project's own reader, run on the graph just made. Every row
 # is unreviewed and the build holds it there.
 step "duty candidates (this project's reader, on the graph)"
@@ -114,13 +129,24 @@ lovtidend_packs=()
 for pack in "$LTI"/lovtidend-avd1-*.tar.bz2; do lovtidend_packs+=(--pack "$pack"); done
 "$PYTHON" -m lovtidend origin "${lovtidend_packs[@]}" --out "$WORK/origin" > "$WORK/origin.log"
 wc -l "$WORK/origin/law_origin.jsonl"
+# The regulations in the same packs that set a law in force (issue #283): Lovdata's field in the pack of current laws can
+# lag behind them.
+"$PYTHON" -m lovtidend in-force "${lovtidend_packs[@]}" --out "$WORK/in-force" > "$WORK/in-force.log"
+
+# The sections each act marks, in its own text, as ones it changes (issue #206): the same packs, read again, nothing fetched. The
+# build looks each marked section up in tonight's law, adds to a section's history an act the note under it leaves out, and reads
+# from this manifest the year from which every act marks its changes. If a check of the connector fails the script stops here.
+step "Norsk Lovtidend: the sections each act marks as changed"
+mkdir -p "$WORK/law-changes"
+"$PYTHON" -m lovtidend changes "${lovtidend_packs[@]}" --out "$WORK/law-changes" > "$WORK/law-changes.log"
+wc -l "$WORK/law-changes/law_changes.jsonl"
 
 # Users and cost of service areas (issue #18). SSB's open API gives the residents by age, the users KOSTRA counts and the
 # kommuner's accounts for the latest year (about a minute and a half). This project's own links from a section to a service
 # area are then looked up in tonight's pack of laws, and the accounts are put on the lines of cost. The links are
 # unreviewed and the build holds them there. SSB states CC BY 4.0; the contract does not mark it verified, and the owner
 # decided on 20 Dec 2026 that the source is used and named. If SSB cannot be read the script stops here.
-# Set OGL_SSB_DIR to a folder that already holds the three ssb_*.jsonl files to build without asking SSB.
+# Set OGL_SSB_DIR to a folder that already holds the ssb_*.jsonl files to build without asking SSB.
 step "users and cost of service areas (SSB)"
 SSBDIR="${OGL_SSB_DIR:-$WORK/ssb}"
 mkdir -p "$SSBDIR" "$WORK/service-areas"
@@ -132,6 +158,11 @@ fi
 # The whole country's spending on every KOSTRA function (issue #191): one small query.
 if [ ! -s "$SSBDIR/ssb_kostra_function_totals.jsonl" ]; then
   "$PYTHON" -m ssb_pxweb function-totals --out "$SSBDIR" >> "$WORK/ssb.log"
+fi
+# What KOSTRA counts for a duty, per kommune (issue #233): five small queries. The build sets the figures beside the section each
+# bears on; the ties are unreviewed and the build holds them there.
+if [ ! -s "$SSBDIR/ssb_duty_indicators.jsonl" ]; then
+  "$PYTHON" -m ssb_pxweb duty-indicators --out "$SSBDIR" >> "$WORK/ssb.log"
 fi
 "$PYTHON" core/ontology/lab/run_kommune_groups.py --population "$SSBDIR/ssb_population_by_age.jsonl" --users "$SSBDIR/ssb_service_users.jsonl" \
   --laws-pack "$PACKS/gjeldende-lover.tar.bz2" --out "$WORK/service-areas" > "$WORK/service-area-links.log"
@@ -168,6 +199,23 @@ if [ ! -s "$HDDIR/helsedirektoratet_commentaries.jsonl" ]; then
 fi
 wc -l "$HDDIR/helsedirektoratet_commentaries.jsonl"
 
+# The documents of Udir and Nav that name sections (issue #152). The build asks none of these sites for anything: a
+# weekly workflow (.github/workflows/publisher-documents.yml) reads them and keeps the result on a release of this
+# repository, and this step fetches that one file, checks its size and checksums, and says how old each source is. With no
+# copy yet, or a source that is not in it, the build is made without those documents and says so here. A copy that cannot
+# be fetched or is not whole stops the script, and the live site stays as it is. Set OGL_PUBLISHERS_DIR to a folder that
+# already holds the .jsonl files to build without fetching the copy.
+step "the documents of Udir and Nav (the stored copy)"
+PUBLISHERS="${OGL_PUBLISHERS_DIR:-$WORK/publishers}"
+if [ -z "${OGL_PUBLISHERS_DIR:-}" ]; then
+  "$PYTHON" scripts/publisher_documents.py read --out "$PUBLISHERS" ${OGL_PUBLISHERS_ADDRESS:+--address "$OGL_PUBLISHERS_ADDRESS"}
+fi
+publishers=()
+[ ! -s "$PUBLISHERS/udir_guidance.jsonl" ] || publishers+=(--udir-guidance "$PUBLISHERS/udir_guidance.jsonl")
+[ ! -s "$PUBLISHERS/nav_guides.jsonl" ] || publishers+=(--nav-guides "$PUBLISHERS/nav_guides.jsonl")
+[ ! -s "$PUBLISHERS/nav_statements.jsonl" ] || publishers+=(--nav-statements "$PUBLISHERS/nav_statements.jsonl")
+echo "$((${#publishers[@]} / 2)) of 3 sources go into the build"
+
 # The law cases asked for at the start. If Stortinget could not be read the script stops here and the live site stays
 # as it is.
 step "Stortinget's law cases (waiting for them)"
@@ -179,8 +227,9 @@ fi
 cat "$CASES"/stortinget_law_cases_*.jsonl > "$WORK/storting_law_cases.jsonl"
 wc -l "$WORK/storting_law_cases.jsonl"
 
-# No time of fetching goes into the build: the same packs and the same code then give the same build id and the same
-# files, byte for byte, so a night when Lovdata changed nothing publishes nothing new. When the law data is from is
+# No time of tonight's fetching goes into the build: the same packs and the same code then give the same build id and the
+# same files, byte for byte, so a night when Lovdata changed nothing publishes nothing new. The day the stored copy was
+# read from the publishers does go in, since the portal shows it; it changes once a week. When the law data is from is
 # read from the packs themselves.
 step "build (stops here if a hard check fails)"
 rm -rf "$WORK/builds" "$WORK/served" dist
@@ -188,11 +237,14 @@ rm -rf "$WORK/builds" "$WORK/served" dist
   --laws "$PACKS/gjeldende-lover.tar.bz2" --forskrifter "$PACKS/gjeldende-sentrale-forskrifter.tar.bz2" \
   --forms "$FORMS/oppgaveregisteret_forms.jsonl" --form-links "$WORK/form-links/service_law_links_asserted.jsonl" \
   --duties "$WORK/duties/kommune_duty_sections.jsonl" \
-  --law-origin "$WORK/origin/law_origin.jsonl" --law-cases "$WORK/storting_law_cases.jsonl" \
+  --kor-duties "$KORDIR/kor_duties.jsonl" --kor-links "$WORK/kor-links/service_law_links_asserted.jsonl" \
+  --law-origin "$WORK/origin/law_origin.jsonl" --law-changes "$WORK/law-changes/law_changes.jsonl" --law-cases "$WORK/storting_law_cases.jsonl" \
+  --in-force-decrees "$WORK/in-force/in_force_decrees.jsonl" \
   --service-area-links "$WORK/service-areas/group_links.jsonl" --kommune-costs "$WORK/service-areas/kommune_service_costs.jsonl" \
   --service-types "$WORK/service-types/service_types.jsonl" --catalogue-services "$FDKDIR/fdk_services.jsonl" \
-  --kostra-functions "$SSBDIR/ssb_kostra_function_totals.jsonl" \
+  --kostra-functions "$SSBDIR/ssb_kostra_function_totals.jsonl" --kostra-indicators "$SSBDIR/ssb_duty_indicators.jsonl" \
   --rundskriv-comments "$HDDIR/helsedirektoratet_commentaries.jsonl" \
+  ${publishers[@]+"${publishers[@]}"} \
   --out "$WORK/builds" --publish
 build=$("$PYTHON" -c "import json; print(json.load(open('$WORK/builds/current.json'))['build_id'])")
 

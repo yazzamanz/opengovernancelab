@@ -1,7 +1,9 @@
 // ---- views ----------------------------------------------------------------------------------------------
 // ---- the front page: what the portal can be used for today, and what is on its way -----------------------
 const number = n => Number(n).toLocaleString("nb-NO");
-const day = text => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(text || ""); return m ? Number(m[3]) + "." + Number(m[2]) + "." + m[1] : "ukjent dato"; };
+const MONTH_NAMES = ["januar", "februar", "mars", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "desember"];
+// "2026-11" is a source that gives the month and no day: "november 2026".
+const day = text => { const m = /^(\d{4})-(\d{2})(?:-(\d{2})|$)/.exec(text || ""); return !m ? "ukjent dato" : m[3] ? Number(m[3]) + "." + Number(m[2]) + "." + m[1] : MONTH_NAMES[Number(m[2]) - 1] + " " + m[1]; };
 const REPO = "https://github.com/yazzamanz/opengovernancelab";
 const ISSUES = REPO + "/issues/";
 const NOW = [
@@ -100,9 +102,18 @@ const lens = () => (ROLES[keep.get("rolle")] ? keep.get("rolle") : "");
   pick.value = lens();
   pick.addEventListener("change", () => { keep.set("rolle", pick.value); if (location.hash.replace(/^#/, "") === "") route(); else location.hash = ""; });
 }
+// The roles as buttons on the start page. On a phone "Vis som" lies behind "Meny", and a reader who did not open the menu never
+// saw that there are roles (the owner, 22 Dec 2026). The buttons and "Vis som" are one choice; the keyboard stays on the button pressed.
+function roleChoice() {
+  const now = lens(), choose = key => { keep.set("rolle", key); document.getElementById("vis-som").value = key; route(); const b = document.getElementById("rolle-" + (key || "alle")); if (b) b.focus({ preventScroll: true }); };
+  return el("section", { class: "roles", "aria-labelledby": "roller-tittel" }, el("h2", { class: "small", id: "roller-tittel" }, "Hvem er du?"),
+    el("p", { class: "soft" }, "Velg en rolle, så står oppgavene dine først. Ingenting blir skjult."),
+    el("div", { role: "group", "aria-labelledby": "roller-tittel" }, [["", "Alle"], ...Object.entries(ROLES).map(([key, r]) => [key, r.name])].map(([key, name]) =>
+      el("button", { type: "button", id: "rolle-" + (key || "alle"), "aria-pressed": String(key === now), onclick: () => choose(key) }, name))));
+}
 // A task as the start page shows it (issue #299): what the reader wants to do, whether it can be used or is a first draft,
 // the way in, and what it does not cover. The limits stand with the task, so nothing is promised that the page behind does not hold.
-const taskItem = c => el("li", { class: "task" }, el("h4", {}, c.title, " ", c.draft ? el("span", { class: "tag draft" }, "Første utkast") : el("span", { class: "tag ok" }, "Kan brukes")),
+const taskItem = c => el("li", { class: "task" }, el("h4", {}, c.title, " ", c.draft ? el("span", { class: "tag draft merke-utkast" }, "Første utkast") : el("span", { class: "tag ok merke-ok" }, "Kan brukes")),
   el("p", { class: "go" }, link(c.go[0], c.go[1])), el("p", { class: "limits" }, c.limits));
 // The five things the data holds, as the menu names them, and the tools. Each group's heading leads to that thing's own start.
 const THINGS = [["lover", "Lover", "lover"], ["tjenester", "Tjenester", "service-types"], ["kommune", "Kommune", "kommune"], ["stortinget", "Stortinget", "law-decisions"],
@@ -152,13 +163,14 @@ async function home() {
       el("p", { class: "overline" }, "Åpen kunnskapsgraf over norsk regelverk · beta"),
       el("h1", {}, "Se hva en lovbestemmelse henger sammen med."),
       el("p", { class: "lead" }, "Lovgraf Norge kobler gjeldende lover og sentrale forskrifter sammen, paragraf for paragraf. Alt er lest fra åpne kilder, og hver side viser hvor opplysningene kommer fra.")),
+    roleChoice(),   // before the search, so that a phone shows it on the first screen; the header has a search field above it
     startSearch("start-q", EXAMPLES),
     seenList(),   // straight after the search, where a reader who comes back sees it without scrolling
     as ? el("section", { class: "block", id: "bruk", "aria-labelledby": "mine-tittel" }, el("p", { class: "overline" }, "For " + as.name.toLowerCase()), el("h2", { id: "mine-tittel" }, "Oppgavene dine først"),
       el("ul", { class: "tasks" }, mine.map(taskItem))) : null,
     el("section", { class: "block", id: as ? "annet" : "bruk", "aria-labelledby": "bruk-tittel" },
       el("h2", { id: "bruk-tittel" }, as ? "Alt annet du kan gjøre" : "Dette kan du gjøre nå"),
-      as ? null : el("p", { class: "soft" }, "Oppgavene står under det de gjelder. Med «Vis som» øverst kan du få oppgavene for din rolle først: kommuneleder, utreder, høringsinstans og flere."),
+      as ? null : el("p", { class: "soft" }, "Oppgavene står under det de gjelder. Velger du en rolle over, står oppgavene for den først."),
       taskGroups(rest, FIRST_THING[role])),
     el("p", { class: "soft" }, "Tallene fra datagrunnlaget, kildene og det vi arbeider med, står under ", link("om-dataene", "Om dataene"), "."));
   let body = null;
@@ -187,6 +199,12 @@ async function aboutView() {
   const about = el("ul", {});
   show(el("p", { class: "overline" }, "Om dataene"), el("h1", { class: "small" }, "Hvor opplysningene kommer fra"),
     stats, el("div", { class: "about" }, about),
+    el("section", { class: "block", "aria-labelledby": "merker-tittel" }, el("h2", { id: "merker-tittel" }, "Slik leser du merkene"),
+      el("p", { class: "soft" }, "Det som ikke har noe merke, er lest fra kilden eller talt opp fra den: lovtekst, regnskap, registre og antall lenker. Det et program eller en KI-økt har laget ut over det, har et merke med ord, tegn og farge. Kilden står nederst på hver side."),
+      el("ul", { class: "legend" },
+        el("li", {}, el("span", { class: "tag ok merke-ok" }, "Kan brukes"), "Bygger på kilden og på tellinger av den. Kan brukes som oppslag."),
+        el("li", {}, el("span", { class: "tag draft merke-utkast" }, "Første utkast"), "En første versjon. Innholdet kan mangle noe og kan endres."),
+        el("li", {}, el("span", { class: "tag warn merke-ikke-validert" }, "Ikke validert"), "Laget av et program eller en KI-økt. Ingen som kjenner fagfeltet, har gått gjennom det."))),
     el("section", { class: "block", id: "pa-vei", "aria-labelledby": "senere-tittel" },
       el("p", { class: "overline" }, "På vei"),
       el("h2", { id: "senere-tittel" }, "Dette arbeider vi med"),
@@ -226,15 +244,43 @@ async function aboutView() {
 }
 
 // A citation such as "matloven § 7" (issue #223): the section it names, put above the word hits. The route /cite reads
-// the name against the titles, short titles and ids in the build; nothing is guessed, so no match gives no block.
+// the name against the titles, short titles and ids in the build; nothing is guessed. No match gives no block, unless the
+// name reads as a law's: then the page says that the law is not in the build (notInBuild).
 const citeId = id => (id.startsWith("law:") ? "LOV-" : "FOR-") + id.slice(id.indexOf(":") + 1).replace(/-0$/, "");
 // The query names a chapter: "kapittel 20", "kap. 3" (issue #323). /cite decides whether it is a citation.
 // A section may stand with no § after the name: "pbl. 18-1" (issue #339).
 const CITES = /§|[\p{L}\p{N}]\.?\s+\d{1,3}-\d|(?<![\p{L}\p{N}_])kap(?:it(?:tel(?:et)?|let|lene|ler|la))?(?![\p{L}\p{N}_])\.?\s*[\dIVXLC]/iu;
 // A chapter's title without its own number, which the link says: "Kapittel 28 A. Rett til innsyn" is "Rett til innsyn", and "2det kapitel. Om fuldmagt." is "Om fuldmagt.".
 const chapterTitle = c => String(c.title || "").replace(new RegExp("^(?:kap\\p{L}*\\.?\\s*)?" + c.number.replace(/(.)(\p{L})$/u, "$1\\s*$2") + "(?:[a-zæøå]{0,4}\\.?\\s*kapit(?!al)\\p{L}*|(?![\\p{L}\\p{N}]))[\\s.:–-]*", "iu"), "");
+// A citation to a law the build does not have (issue #405, persona task P-3: "barnevernloven § 4-5", the act of 1992).
+// The build holds Lovdata's collection of current law, so the page cannot know why a name is not there. It says that
+// plainly, and never calls the law repealed or names a successor: nothing in the data says either. Only a name that reads
+// as a law's or a regulation's gets these words; "barnehage § 3" is a word search and nothing more.
+// A name and nothing in front of it: one word ("barnevernloven", "opplæringslova", "byggesaksforskriften"), two joined by
+// a hyphen and "og" ("plan- og bygningsloven"; not "kommunen og barnevernsloven", which is two things), "lov om …" / "forskrift om …", or an id. /cite reads whatever stands before § as the
+// name, so "i barnevernsloven § 4-5" and "kommunen skal etter barnevernsloven § 4-5" are words in a sentence: they get
+// nothing, and so do "loven § 3", "forskriften § 3" and "etter denne lov § 5". A wrong answer here would say of a law
+// that is in the data and in force that it may be repealed.
+const LAW_NAMED = /^(?:\p{L}+-\s+og\s+)?[\p{L}-]*\p{L}{3}(?:lov(?:en|a)?|forskrift(?:en|a)?)$|^(?:lov|forskrift)\s+(?:om|av|for|til)\s+\S/iu;
+const LAW_ID = /^(?:lov|for)-\d{4}-\d\d-\d\d(?:-\d+)?$/i;
+function notInBuild(cite) {
+  const name = cite && cite.name ? cite.name.trim() : "";
+  if (!name || !(LAW_NAMED.test(name) || LAW_ID.test(name)) || !((cite.numbers || []).length || (cite.chapter_numbers || []).length)) return null;
+  const samling = " Her er bare lover og sentrale forskrifter fra Lovdatas samling av gjeldende regelverk, med navnene Lovdata gir dem.";
+  const hits = el("p", { class: "soft" }, "Treffene under er fra ordsøket: steder i lovene og forskriftene der ordene står.");
+  if (LAW_ID.test(name)) return el("div", { class: "cite" },
+    el("p", {}, el("strong", {}, "«" + name.toUpperCase() + "» er ikke i datagrunnlaget."), samling),
+    el("p", {}, "Ingen lov eller forskrift med denne id-en er i samlingen. Den kan være opphevet eller avløst av en ny. Dataene sier ikke hvilket, så siden kan ikke si hvor bestemmelsen står nå."), hits);
+  const it = /forskrift(?:en|a)?$|^forskrift\s/i.test(name) ? "Forskriften" : "Loven";
+  const stem = name.replace(/(loven|lova|lov|forskriften|forskrifta|forskrift)$/i, "").replace(/^(lov|forskrift)\s+(om|av|for|til)\s+/i, "").trim();
+  return el("div", { class: "cite" },
+    el("p", {}, el("strong", {}, "«" + name + "» er ikke i datagrunnlaget."), samling),
+    el("p", {}, it + " kan hete noe annet enn det du skrev, eller den kan være opphevet eller avløst av en ny. Dataene sier ikke hvilket, så siden kan ikke si hvor bestemmelsen står nå. ",
+      stem.length >= 3 ? [link("search/document/" + encodeURIComponent(stem + "*"), "Søk etter lignende navn blant lovene og forskriftene"), "."] : null),
+    hits);
+}
 function citationBlock(cite) {
-  if (!cite || !cite.documents || !cite.documents.length) return null;
+  if (!cite || !cite.documents || !cite.documents.length) return notInBuild(cite);
   const numbers = cite.numbers && cite.numbers.length ? cite.numbers : cite.number ? [cite.number] : [];  // a list or range names more than one (issue #253)
   const asked = cite.chapter_numbers || [], chapters = cite.chapters || [];
   // What the document does not have is said, number by number for chapters; a long range is cut short.
@@ -244,15 +290,16 @@ function citationBlock(cite) {
   // Words the reading stopped at, such as a second law, are shown and never dropped without a word (issue #319).
   const unread = cite.unread && cite.unread.length ? el("p", {}, "Ikke lest som del av henvisningen: «" + cite.unread.join("», «") + "».") : null;
   if (!cite.sections.length && !chapters.length) {
-    return el("div", { class: "cite" }, el("p", {}, "Fant ", cite.documents.map((d, i) => [i ? ", " : "", link("document/" + enc(d.id), docName(d.title, d.short_title)), inForceTag(d.in_force_state, d.in_force_next, d.kind) ? [" ", inForceTag(d.in_force_state, d.in_force_next, d.kind)] : null]),
+    return el("div", { class: "cite" }, el("p", {}, "Fant ", cite.documents.map((d, i) => [i ? ", " : "", link("document/" + enc(d.id), docName(d.title, d.short_title)), inForceTag(d.in_force_state, d.in_force_next, d.kind, d.in_force_decree) ? [" ", inForceTag(d.in_force_state, d.in_force_next, d.kind, d.in_force_decree)] : null]),
       ", men datagrunnlaget har ", lacks, " der. Treffene under er fra ordsøket."), unread);
   }
+  const waits = d => d.in_force_state === "not_in_force" && (d.in_force_decree || {}).state !== "set";  // a decree may have set it in force (issue #283)
   // The note on a number that stands twice is for that, not for the sections of a list: "§§ 11-10 og 11-11" names two.
   const several = new Set(cite.sections.map(s => s.number)).size < cite.sections.length;
   const severalChapters = held.size < chapters.length;
   // Two documents can share a name (the forvaltningsloven of 1967 and of 2025); the id as Lovdata writes it tells them apart.
   const which = row => [cite.documents.length > 1 ? [" ", el("span", { class: "soft id" }, "(" + citeId(row.document_id) + ")")] : null];
-  const inForce = row => { const tag = inForceTag(row.document_in_force_state, row.document_in_force_next, kindOfId(row.document_id)); return tag ? [" ", tag] : null; };
+  const inForce = row => { const tag = inForceTag(row.document_in_force_state, row.document_in_force_next, kindOfId(row.document_id), row.document_in_force_decree); return tag ? [" ", tag] : null; };
   const readAs = [numbers.length ? (numbers.length > 1 ? "flere paragrafer" : "en paragraf") : null, asked.length ? (asked.length > 1 ? "flere kapitler" : "et kapittel") : null].filter(Boolean).join(" og ");
   return el("div", { class: "cite" },
     el("ul", { class: "list" }, cite.sections.map(s => el("li", {},
@@ -267,8 +314,8 @@ function citationBlock(cite) {
         : "Kapitlet har ingen paragrafer i datagrunnlaget. Lenken åpner dokumentet.")))),
     lacks ? el("p", {}, "Datagrunnlaget har " + lacks + " der.") : null,
     // Two laws of one name where one is not in force (the forvaltningslov of 1967 and of 2025): say which is in force (issue #255).
-    cite.documents.some(d => d.in_force_state === "not_in_force") && cite.documents.some(d => d.in_force_state !== "not_in_force")
-      ? el("p", {}, "Av dokumentene med dette navnet er ", cite.documents.filter(d => d.in_force_state === "not_in_force").map((d, i) => [i ? ", " : "", citeId(d.id)]),
+    cite.documents.some(waits) && !cite.documents.every(waits)
+      ? el("p", {}, "Av dokumentene med dette navnet er ", cite.documents.filter(waits).map((d, i) => [i ? ", " : "", citeId(d.id)]),
           " vedtatt, men ikke i kraft ifølge Lovdatas data. Treffet i det som er i kraft, står først.") : null,
     unread,
     several ? el("p", { class: "soft" }, "Nummeret står mer enn én gang, i en del eller et vedlegg som begynner på nytt eller i flere dokumenter med samme navn. Alle vises.") : null,
@@ -284,9 +331,9 @@ async function search(where, q) {
   const cited = citing ? citationBlock((await citing || {}).data) : null;
   const items = body.data.map(row => where === "section"
     ? el("li", {}, link("section/" + enc(row.id), sectionLabel(row.number, row.title)),
-         row.status && row.status !== "in_force" ? el("span", { class: "tag" }, "opphevet paragraf") : null, inForceTag(row.document_in_force_state, null, kindOfId(row.document_id)),
+         row.status && row.status !== "in_force" ? el("span", { class: "tag" }, "opphevet paragraf") : null, inForceTag(row.document_in_force_state, null, kindOfId(row.document_id), row.document_in_force_decree),
          el("div", { class: "soft" }, marked(row.snippet)), el("div", { class: "crumbs" }, link("document/" + enc(row.document_id), docName(row.document_title, row.document_short_title))))
-    : el("li", {}, el("span", { class: "tag" }, KIND[row.kind] || row.kind), link("document/" + enc(row.id), row.title), " ", inForceTag(row.in_force_state, null, row.kind)));
+    : el("li", {}, el("span", { class: "tag" }, KIND[row.kind] || row.kind), link("document/" + enc(row.id), row.title), " ", inForceTag(row.in_force_state, null, row.kind, row.in_force_decree)));
   show(cited, el("h1", { class: "small" }, body.data.length + (body.data.length === 50 ? " første treff" : " treff") + " på «" + q + "»"),
     body.data.length ? el("ul", { class: "list" }, items) : el("p", {}, "Ingen treff. Søket finner ord slik de er skrevet i teksten, på bokmål eller nynorsk, og gjetter ikke på andre former. En stjerne til slutt finner ord som begynner slik."), caveats(body));
   foot(body);

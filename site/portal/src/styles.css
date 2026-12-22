@@ -135,7 +135,7 @@
     .top.open .tools .lens { display: inline-flex; } .top.open .tools #tema { display: inline-flex; }
     .about-row { flex-basis: 100%; } .status { font-size: .74rem; padding: 1px 8px; }
   }
-  input[type=search], select, textarea { font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--soft); border-radius: 4px; padding: 11px 12px; min-height: 48px; }
+  input[type=text], input[type=search], select, textarea { font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--soft); border-radius: 4px; padding: 11px 12px; min-height: 48px; }
   select { max-width: 100%; }
   button { font: inherit; font-weight: 500; min-height: 48px; padding: 11px 18px; border-radius: 4px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
   button:hover { border-color: var(--soft); }
@@ -155,6 +155,11 @@
   .workspace p { margin: 4px 0; }
   .tabs { display:flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
   .tabs button { min-height: 44px; padding: 8px 14px; border-radius: 999px; }
+  /* the kommune page (issue #303): the choice of kommune, the field that finds a service, and the folded groups */
+  .kommunevalg { display:flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin: 16px 0; }
+  .kommunevalg label { font-weight: 500; } .kommunevalg input { flex: 0 1 18rem; min-width: 0; } .kommunevalg p { flex-basis: 100%; margin: 0; } .kommunevalg p:empty { display: none; }
+  .finn { display:grid; gap: 6px; max-width: 34rem; } .finn label { font-weight: 500; } .finn input { width: 100%; min-width: 0; }
+  .servicegroup { border-top: 1px solid var(--line); } .servicegroup summary { cursor: pointer; padding: 12px 0; min-height: 48px; font-weight: 500; }
   .stats { display:grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 14px; margin: 22px 0 8px; padding: 0; list-style: none; }
   .stat { border: 1px solid var(--line); border-radius: 8px; padding: 18px 20px; background: var(--bg); }
   .stat .label { font-size: .95rem; font-weight: 500; }
@@ -169,6 +174,9 @@
   .card .go { font-weight: 500; }
   .card.later { background: var(--panel); }
   /* the start page (issue #299): the search, then the tasks under the thing each is about */
+  .roles { margin: 22px 0 8px; } .roles h2 { margin: 0 0 2px; } .roles p { margin: 0 0 10px; }
+  .roles div { display:flex; flex-wrap: wrap; gap: 8px; } .roles button { min-height: 44px; padding: 8px 14px; border-radius: 999px; }
+  .roles button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
   .startsearch { display:flex; flex-wrap: wrap; gap: 8px; align-items: end; max-width: 52rem; margin: 18px 0 8px; }
   .startsearch label { flex-basis: 100%; font-weight: 500; } .startsearch input[type=search] { flex: 1 1 16rem; min-height: 56px; font-size: 1.15rem; }
   .startsearch button { min-height: 56px; padding-left: 26px; padding-right: 26px; background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
@@ -200,6 +208,8 @@
   mark { background: var(--mark); color: var(--ink); padding: 0 2px; }   /* the ink also inside soft text: soft on the mark is too weak by night */
   .text { white-space: pre-wrap; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; overflow-wrap: anywhere; }
   .note { background: var(--warnbg); color: var(--warn); border: 1px solid var(--warnline); border-radius: 8px; padding: 14px 18px; margin: 20px 0; font-size: .95rem; }
+  .note > p { margin: 4px 0 0; } .note details { margin-top: 6px; } .note summary { cursor: pointer; font-weight: 500; min-height: 44px; display: flex; align-items: center; }
+  .note summary::before { content: "▸"; margin-right: 8px; } .note details[open] summary::before { content: "▾"; }
   .note ul { margin: 6px 0 0; padding-left: 1.2rem; }
   .cite { background: var(--tint); border: 1px solid var(--line); border-radius: 8px; padding: 12px 18px; margin: 20px 0; }
   .cite .list { margin: 0; } .cite a { font-weight: 600; } .cite p { margin: 8px 0 0; } .cite .id { white-space: nowrap; }
@@ -272,6 +282,9 @@
     table.rows thead tr { display: flex; flex-wrap: wrap; gap: 4px 14px; } table.rows thead th { border: 0; padding: 4px 8px; white-space: normal; }
     table.rows tbody tr { border-bottom: 1px solid var(--line); padding: 10px 0; }
     table.rows tbody th, table.rows td { border: 0; padding: 2px 0; text-align: left; white-space: normal; }
+    table.rows caption { display: block; }
+    table.rows .num { text-align: left; white-space: normal; }   /* a figure stands beside its head, not at the far edge */
+    table.rows.plain thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }   /* nothing to press in it, and each value names its head */
     table.rows td[data-head]::before { content: attr(data-head) ": "; color: var(--soft); }
   }
   .pager { margin: 10px 0 0; } .pager button { min-height: 40px; padding: 6px 14px; }
@@ -298,6 +311,14 @@
   .swatch.dashed { border-top-style: dashed; } .swatch.dotted { border-top-style: dotted; }
   .swatch.g-hjemmel { border-color: var(--accent); } .swatch.g-henviser { border-color: var(--g-henviser); } .swatch.g-endrer { border-color: var(--g-endrer); } .swatch.g-ut { border-color: var(--g-ut); } .swatch.g-eu { border-color: var(--g-eu); } .swatch.g-over { border-color: var(--ink); } .swatch.g-skjema { border-color: var(--g-skjema); }
   .tag.warn { color: var(--warn); background: var(--warnbg); border-color: var(--warnline); }
+  /* What a thing is, told by a small sign and a colour beside the words (the owner, 22 Dec 2026). The words always stand:
+     the sign is drawn by the page, has no text and is not read out. Full circle: can be used. Half circle: not validated
+     by a person. Ring: a first draft. Drawn, not a letter, so it looks the same in every font. The legend is on "Om dataene". */
+  .tag[class*="merke-"]::before { content: ""; display: inline-block; width: .62em; height: .62em; border-radius: 50%; margin-right: 6px; border: 1.5px solid currentColor; box-sizing: border-box; vertical-align: -.02em; }
+  .merke-ok::before { background: currentColor; }
+  .merke-ikke-validert::before { background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
+  .merke-utkast::before { background: transparent; }
+  ul.legend { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 8px; } ul.legend .tag { margin-right: 10px; }
   .impact { border: 1px solid var(--infoline); background: var(--infobg); border-radius: 8px; padding: 18px 20px; }
   .impact h3 { margin: 4px 0 8px; font-size: 1.25rem; }
   .layers { list-style: none; margin: 12px 0 0; padding: 0; display:grid; gap: 10px; }
@@ -305,7 +326,7 @@
   .figure { font-size: 1.7rem; line-height: 1.1; color: var(--accent); font-weight: 500; font-variant-numeric: tabular-nums; }
   .figure.inline { font-size: 1.35rem; }
   .labresult { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; margin: 10px 0; }
-  .takeaway { border: 1px solid var(--line); background: var(--panel); border-radius: 8px; padding: 10px 14px; margin: 12px 0 18px; }
+  .takeaway { border: 1px solid var(--line); background: var(--panel); border-radius: 8px; padding: 10px 14px; margin: 36px 0 18px; }   /* stands last on the page */
   .takeaway p { margin: 6px 0; }
   .takeaway [hidden] { display: none; }
   .takeaway summary { cursor: pointer; padding: 10px 0; font-weight: 500; }
