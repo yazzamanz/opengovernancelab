@@ -222,6 +222,7 @@
   .note summary::before { content: "▸"; margin-right: 8px; } .note details[open] summary::before { content: "▾"; }
   .note ul { margin: 6px 0 0; padding-left: 1.2rem; }
   .cite { background: var(--tint); border: 1px solid var(--line); border-radius: 8px; padding: 12px 18px; margin: 20px 0; }
+  .beside { margin-bottom: 32px; } .beside section + section { margin-top: 24px; }
   .cite .list { margin: 0; } .cite a { font-weight: 600; } .cite p { margin: 8px 0 0; } .cite .id { white-space: nowrap; }
   .counts { display:flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 12px; }
   .crumbs { font-size: .95rem; color: var(--soft); overflow-wrap: anywhere; }
@@ -337,6 +338,7 @@
   .figure.inline { font-size: 1.35rem; }
   .labresult { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; margin: 10px 0; }
   .takeaway { border: 1px solid var(--line); background: var(--panel); border-radius: 8px; padding: 10px 14px; margin: 36px 0 18px; }   /* stands last on the page */
+  .takeaway p > button { margin: 4px 0; }
   .takeaway p { margin: 6px 0; }
   .takeaway [hidden] { display: none; }
   .takeaway summary { cursor: pointer; padding: 10px 0; font-weight: 500; }
@@ -362,6 +364,21 @@
   article.comment > p { margin: 0 0 8px; overflow-wrap: anywhere; }
   @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
 
+  /* tellingen av hvor godt grafen treffer */
+  .counted { width: 100%; border-collapse: collapse; margin: 16px 0 24px; }
+  .counted caption { text-align: left; font-weight: 500; padding-bottom: 8px; }
+  .counted th, .counted td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: right; font-variant-numeric: tabular-nums; }
+  .counted thead th { font-size: .9rem; font-weight: 500; color: var(--soft); vertical-align: bottom; }
+  .counted th:first-child { text-align: left; font-weight: 400; padding-left: 0; }
+  @media (max-width: 40rem) {
+    .counted thead { position: absolute; left: -5000px; }
+    .counted tr { display: block; padding: 10px 0; border-bottom: 1px solid var(--line); }
+    .counted tbody th { display: block; padding: 0 0 4px; border: 0; }
+    .counted td { display: flex; justify-content: space-between; padding: 2px 0; border: 0; }
+    .counted td::before { content: attr(data-label); color: var(--soft); }
+  }
+  .fold summary { cursor: pointer; padding: 10px 0; }
+
   /* Office screens (issue #281). The page follows the screen's width; running text does not: a line stays under about 100
      characters, and lists, notes and quoted sections stand side by side instead. Below 80rem nothing here applies. */
   @media (min-width: 80rem) {
@@ -376,7 +393,7 @@
     .lawquote > .text { float: left; width: 48%; }
     .lawquote > .text ~ * { margin-left: 50%; }
     .layers { grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr)); }
-    .graphbox, .charts, .figures { max-width: 68rem; }   /* a picture's text grows with it, and a table's figures drift from their names */
+    .graphbox, .charts, .figures, .counted { max-width: 68rem; }   /* a picture's text grows with it, and a table's figures drift from their names */
     .takeaway { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 20px; }
     .takeaway details { flex: 0 1 auto; }
     .takeaway details[open], .takeaway > .soft, .takeaway > textarea { flex-basis: 100%; }
