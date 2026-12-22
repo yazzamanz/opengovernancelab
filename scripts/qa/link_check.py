@@ -23,9 +23,8 @@ TITLE = re.compile(r"<title[^>]*>(.*?)</title>", re.I | re.S)
 UA = "OpenGovernanceLab-linkcheck/1.0 (+https://github.com/yazzamanz/opengovernancelab)"
 
 
-def fetch(url, timeout):
-    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/html,application/xhtml+xml,application/json,*/*;q=0.5",
-                                               "Accept-Language": "nb,no;q=0.9,en;q=0.5"})
+def fetch(url, timeout, accept="text/html,application/xhtml+xml,application/json,*/*;q=0.5"):
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": accept, "Accept-Language": "nb,no;q=0.9,en;q=0.5"})
     t0 = time.time()
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r:
@@ -78,6 +77,8 @@ def run_host(host, urls, pause, timeout, out, lock):
             rec = {"url": u, "verdict": "skipped", "why": "AGENTS.md rule 2"}
         else:
             status, final, ctype, body, secs, err = fetch(u, timeout)
+            if status in (405, 406):  # some servers refuse the Accept list (data.norge.no); a browser's plain */* gets the page
+                status, final, ctype, body, secs, err = fetch(u, timeout, accept="*/*")
             v, title, why = verdict(u, status, final, ctype, body, err)
             rec = {"url": u, "status": status, "final": final if final != u else None, "verdict": v, "title": title,
                    "why": why, "secs": round(secs, 2)}
