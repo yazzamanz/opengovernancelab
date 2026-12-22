@@ -118,7 +118,7 @@ def run_documents(out: Path, cache: Path, only: list[str] | None = None, fetcher
         "pages_listed": len(listed), "pages_read": len(chosen) - len(gone), "pages_gone": gone, "pages_in_a_layout_not_known": unknown,
         "requests": len(fetcher.requested), "from_cache": fetcher.from_cache, "records": len(records),
         "by_list": dict(Counter(r["list"] for r in records)), "by_kind": dict(Counter(r["kind"] or "not said in the title" for r in records)),
-        "without_a_date": [r["id"] for r in records if not r["document_date"]], "with_a_notice": [r["id"] for r in records if r["notice"]],
+        "without_a_date": [r["id"] for r in records if not r["published"]], "with_a_notice": [r["id"] for r in records if r["publisher_notice"]],
         "with_a_section_sign": sum(1 for r in records if r["passages"]), "passages": sum(len(r["passages"]) for r in records),
         "signs_outside_passages": {r["id"]: r["signs_outside_passages"] for r in records if r["signs_outside_passages"]},
         "outputs": {RECORDS_FILE: {"sha256": hashlib.sha256(body).hexdigest(), "bytes": len(body)}},

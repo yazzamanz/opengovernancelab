@@ -103,15 +103,14 @@
     }
    ]
   },
-  "section_cited_in_guidance": {
+  "section_named_in_a_public_bodys_document": {
    "rules_start_at": [
-    "Names",
-    "read"
+    "Linker"
    ],
    "versions": [
     {
      "method_version": 1,
-     "rules": "2cecef11dc48d1c22127a95814a85a6779738c5aaa14b5a9a958d2dd3d2998a1"
+     "rules": "c4c41f6198c7a55ec630ef31c4a92cca69e819a85987c1abfcd587ba77e949a3"
     }
    ]
   }

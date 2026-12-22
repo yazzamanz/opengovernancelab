@@ -58,17 +58,17 @@ LETTER_PAGE = f"""<html><body><main id="main">{crumbs("2023-11-20. 51377-2/2023.
 
 def test_a_guide_gives_its_own_title_kind_date_and_notice():
     page = documents.read_page(GUIDE_PAGE, GUIDE)
-    assert page["title"] == "Internkontroll for kommunens barnevernstjeneste - en veileder" and page["kind"] == "veileder"
-    assert (page["document_date"], page["date_label"], page["last_changed"]) == ("2022-03-02", "Publisert", None)
+    assert page["document_title"] == "Internkontroll for kommunens barnevernstjeneste - en veileder" and page["kind"] == "veileder"
+    assert (page["published"], page["date_label"], page["last_changed"]) == ("2022-03-02", "Publisert", None)
     assert page["issuer"] == "Bufdir" and page["id"] == "bufdir:veiledere-og-retningslinjer:veileder_internkontroll_for_kommunens_barnevernstjeneste"
     # word for word, and without the paragraph that is only a link
-    assert page["notice"] == ("Innholdet på denne siden kan være utdatert\n"
+    assert page["publisher_notice"] == ("Innholdet på denne siden kan være utdatert\n"
                               "Innholdet er ikke oppdatert i henhold til ny barnevernslov som trådte i kraft 1. januar 2023.")
 
 
 def test_a_box_about_something_else_is_no_notice():
     box = '<p>Er du på rett sted?</p><p>Under revisjon</p><p>Det er utarbeidet nye maler.</p>'
-    assert documents.read_page(guide("CRPD", "2021-06-23T00:00:00Z", box, ""), GUIDE)["notice"] == "Under revisjon"
+    assert documents.read_page(guide("CRPD", "2021-06-23T00:00:00Z", box, ""), GUIDE)["publisher_notice"] == "Under revisjon"
 
 
 def test_the_paragraphs_with_a_section_sign_are_kept_once_under_their_heading():
@@ -85,7 +85,7 @@ def test_the_paragraphs_with_a_section_sign_are_kept_once_under_their_heading():
 
 def test_the_date_of_the_last_change_is_read_as_a_date_and_is_no_notice():
     page = documents.read_page(CIRCULAR_PAGE, CIRCULAR)
-    assert (page["document_date"], page["last_changed"], page["notice"], page["kind"]) == ("2023-03-30", "2026-04-16", None, "rundskriv")
+    assert (page["published"], page["last_changed"], page["publisher_notice"], page["kind"]) == ("2023-03-30", "2026-04-16", None, "rundskriv")
 
 
 def test_links_to_lovdata_and_the_short_names_a_document_explains_are_kept():
@@ -100,17 +100,17 @@ def test_links_to_lovdata_and_the_short_names_a_document_explains_are_kept():
 
 def test_a_letter_gives_the_date_on_it_and_never_who_it_is_to():
     page = documents.read_page(LETTER_PAGE, LETTER)
-    assert (page["kind"], page["document_date"], page["date_label"]) == ("tolkningsuttalelse", "2023-11-21", "Dato")
-    assert page["title"] == LETTER_TITLE and [p["in_heading"] for p in page["passages"]] == [True, False]
+    assert (page["kind"], page["published"], page["date_label"]) == ("tolkningsuttalelse", "2023-11-21", "Dato")
+    assert page["document_title"] == LETTER_TITLE and [p["in_heading"] for p in page["passages"]] == [True, False]
     assert "Prøvemottaker" not in json.dumps(page, ensure_ascii=False) and "Prøveveien" not in json.dumps(page, ensure_ascii=False)
 
 
 def test_a_letter_with_no_date_line_gives_the_date_of_its_entry_in_the_list():
     markup = LETTER_PAGE.replace("<li><strong>Dato:</strong> 21.11.2023</li>", "")
     page = documents.read_page(markup, OLD_LETTER)
-    assert (page["document_date"], page["date_label"]) == ("2023-11-20", "Dato i listen")
+    assert (page["published"], page["date_label"]) == ("2023-11-20", "Dato i listen")
     page = documents.read_page(markup.replace("2023-11-20. ", ""), OLD_LETTER)
-    assert (page["document_date"], page["date_label"]) == (None, None)   # none is made up
+    assert (page["published"], page["date_label"]) == (None, None)   # none is made up
 
 
 @pytest.mark.parametrize("title, kind", [

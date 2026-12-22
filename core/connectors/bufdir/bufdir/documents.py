@@ -206,7 +206,8 @@ def read_page(markup: str, address: str) -> dict[str, Any]:
     notice, changed = _notice(main)
     blocks = _own_words(main)
     passages = _passages(blocks, address)
-    return {"id": f"bufdir:{listed}:{name}", "publisher": PUBLISHER, "issuer": issuer, "list": listed, "name": name, "title": title,
-            "kind": kind_of(title, listed), "document_date": day, "date_label": label, "last_changed": changed, "notice": notice, "page_url": address,
+    return {"id": f"bufdir:{listed}:{name}", "publisher": PUBLISHER, "issuer": issuer, "list": listed, "document_title": title, "page_title": title,
+            "document_url": address, "page_url": address, "kind": kind_of(title, listed), "published": day, "date_label": label, "last_changed": changed,
+            "publisher_status": None, "publisher_notice": notice,
             "names": _names(blocks), "passages": passages,
             "signs_outside_passages": main.get_text().count("§") - sum(p["text"].count("§") for p in passages)}
