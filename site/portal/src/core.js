@@ -1,5 +1,7 @@
 "use strict";
 const view = document.getElementById("view");
+// What a tool that runs no script reads instead of the page (ogl_publish.plainpages): taken away before the first view is drawn.
+{ const front = document.getElementById("plain-front"); if (front && front.remove) front.remove(); }
 const TYPE = { HENVISER_TIL: "viser til", HJEMLER: "har hjemmel i", HJEMMEL_IN_TEXT: "nevner som hjemmel i teksten", ENDRER: "endrer", OPPHEVER: "opphever" };
 const TYPE_IN = { HENVISER_TIL: "henvisninger", HJEMLER: "hjemler (fra forskriftens hode)", HJEMMEL_IN_TEXT: "steder der ordene «hjemmel i» står i teksten", ENDRER: "endringer", OPPHEVER: "opphevelser" };
 // A legal basis is of two types (issue #174). A regulation's header names the provisions it is issued under (HJEMLER):

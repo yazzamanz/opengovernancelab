@@ -1,0 +1,122 @@
+"""The portal as ordinary pages (ogl_publish.plainpages): what a reader that runs no script gets. No network."""
+
+from __future__ import annotations
+
+import html
+import json
+import re
+from pathlib import Path
+from urllib.parse import unquote, urljoin, urldefrag
+
+import pytest
+
+from ogl_publish import plainpages
+from ogl_publish.export import export
+from ogl_publish.portal import page
+from ogl_publish.store import load
+
+from test_publish import make_build
+
+ROOT = Path(__file__).resolve().parents[1]
+SITE = ROOT / "site" / "portal"
+
+
+@pytest.fixture(scope="module")
+def folder(tmp_path_factory) -> Path:
+    tmp = tmp_path_factory.mktemp("plain")
+    export(load(make_build(tmp).write(tmp / "builds"), tmp / "served"), tmp / "dist", SITE, site_url="https://example.org/")
+    return tmp / "dist"
+
+
+def seen(text: str) -> str:
+    """What is left for a tool that drops scripts and styles."""
+    return re.sub(r"(?s)<(script|style)\b.*?</\1>", "", text)
+
+
+def data(folder: Path, name: str):
+    return json.loads((folder / "data" / name).read_text("utf-8"))
+
+
+def test_every_page_is_reached_from_the_front_page_by_links_alone(folder):
+    """An assistant may follow only addresses it has been shown. It starts at the front page and never guesses."""
+    found, waiting = set(), ["index.html"]
+    while waiting:
+        here = waiting.pop()
+        if here in found:
+            continue
+        found.add(here)
+        text = seen((folder / here).read_text("utf-8"))
+        for href in re.findall(r'<a [^>]*?href="([^"]+)"', text):
+            there, anchor = urldefrag(unquote(urljoin(here, html.unescape(href))))
+            if re.match(r"https?:|mailto:", there) or not there.endswith(".html"):
+                continue
+            assert (folder / there).is_file(), f"{here} -> {href}"
+            if there.startswith("les/") and anchor:
+                assert f'id="{anchor}"' in (folder / there).read_text("utf-8"), f"{here} -> {href}"
+            waiting.append(there)
+    assert {p.relative_to(folder).as_posix() for p in (folder / "les").rglob("*.html")} <= found
+    listed = re.findall(r"<loc>https://example\.org/(.*?)</loc>", (folder / "sitemap.xml").read_text("utf-8"))
+    assert set(listed) == {f for f in found if f.startswith("les/")} | {""}
+    assert (folder / "robots.txt").read_text("utf-8") == "User-agent: *\nAllow: /\n\nSitemap: https://example.org/sitemap.xml\n"
+
+
+def test_a_kommunes_page_has_the_figures_of_the_data_files(folder):
+    services, forecasts = data(folder, "service_areas.json"), data(folder, "service_area_forecasts.json")
+    for line, rows in services["kommuner"].items():
+        for row in rows:
+            text = (folder / "les" / "kommune" / f"{row['region_code']}.html").read_text("utf-8")
+            part = text[text.index(f'<h2 id="{plainpages.slug(line)}">'):].split("<h2", 2)[1]
+            assert f"<td>Netto driftsutgifter, 1000 kr</td><td>{plainpages.number(row['net'])}</td>" in part
+            for alternative, year, residents, net, _ in forecasts.get(line, {}).get(row["region_code"], []):
+                if alternative == "MMMM" and row["residents"]:
+                    assert re.search(rf"<td>{year}</td><td>{plainpages.number(residents)}</td>.*?<td>{plainpages.number(net)}</td>", part)
+    assert "ikke en budsjettprognose" in text and "Tallene sier ikke hva loven krever." in text and "Et lavere tall er ikke en innsparing" in text
+
+
+def test_drafts_keep_their_mark_and_the_laws_own_text_is_whole(folder):
+    for t in data(folder, "service_types.json"):
+        text = (folder / "les" / "tjeneste" / f"{plainpages.slug(t['id'])}.html").read_text("utf-8")
+        assert "Utkast skrevet av en KI-økt" in text and "[Ikke validert]" in text
+    for file in (folder / "data" / "doc").glob("*.json"):
+        whole = json.loads(file.read_text("utf-8"))
+        text = "".join(p.read_text("utf-8") for p in (folder / "les" / "dokument").glob(f"{file.stem}*.html"))
+        for section in whole["sections"]:
+            for line in filter(str.strip, (section["text"] or "").splitlines()):
+                assert f"<p>{html.escape(line)}</p>" in text
+    duties = data(folder, "duties.json")
+    assert duties and "Kandidat til plikt for kommunen, funnet av et program [Ikke validert]" in text + "".join(p.read_text("utf-8") for p in (folder / "les" / "dokument").iterdir())
+
+
+def test_every_page_with_data_names_an_openable_source_and_the_day(folder):
+    for path in (folder / "les").rglob("*.html"):
+        text = path.read_text("utf-8")
+        assert "Lover per " in text and text.count("<h1>") == 1 and "undefined" not in text and ">None<" not in text
+        if path.name != "index.html":
+            assert "Åpne kilden: " in text, path
+    core = (SITE / "src" / "core.js").read_text("utf-8")
+    listed = re.findall(r'^  \["([^"]+)", "([^"]+)", "([^"]+)"\],$', core[core.index("const SOURCE_PAGES"):core.index("const sourcePage")], re.M)
+    assert listed == plainpages.SOURCE_PAGES
+
+
+def test_a_long_law_goes_on_over_several_pages_with_every_section_once():
+    sections = [{"id": n, "text": "x" * 25_000} for n in range(7)]
+    parts = plainpages._in_parts(sections)
+    assert [s["id"] for part in parts for s in part] == list(range(7)) and len(parts) == 4
+    assert plainpages._in_parts([]) == [[]]
+
+
+def test_a_link_that_leads_nowhere_stops_the_export(folder, monkeypatch):
+    pages = plainpages._Pages(folder)
+    pages.anchors = {"a.html": {"here"}}
+    pages.to("a.html", "a.html#here", "x")
+    pages.check()
+    pages.to("a.html", "a.html#gone", "x")
+    with pytest.raises(plainpages.PlainPageError, match="a.html#gone"):
+        pages.check()
+
+
+def test_the_page_served_beside_the_api_has_an_empty_main_area_and_offers_no_plain_pages():
+    joined = page(SITE)
+    assert plainpages.HEAD_MARK in joined and plainpages.MAIN_MARK in joined and 'id="plain-pages"' not in joined
+    front = plainpages.front(joined)
+    assert 'id="plain-pages"' in front and '<main id="view" class="wrap" tabindex="-1"><div id="plain-front">' in front

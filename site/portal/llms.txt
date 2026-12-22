@@ -13,7 +13,17 @@
 
 ## How to read the site
 
-The pages are one HTML file with addresses after `#` (for example `#lab/…`, `#kommune/0301`), which a fetching tool cannot open. Fetch the data files instead; they are plain JSON, served with open CORS. A person can copy any page as text with the button "Kopier som notat" or "Til KI-assistenten din".
+The portal is one HTML file with addresses after `#` (for example `#lab/…`, `#kommune/0301`), which a fetching tool cannot open. The main content is also written as ordinary HTML pages that need no script, each linked from the one before, so that no address has to be guessed:
+
+- [les/index.html](les/index.html): where to begin, and where an address with `#` is found.
+- [les/kommuner.html](les/kommuner.html): every kommune, each with a page of spending, users and SSB's projection.
+- [les/tjenester.html](les/tjenester.html): the draft service types, each with the law's own text. Unreviewed.
+- [les/tjenesteomrader.html](les/tjenesteomrader.html): cost and users per service area, for the country and kommune by kommune.
+- [les/lovlab.html](les/lovlab.html): what Lovlab shows for a section, and the sum it does.
+- [les/lover.html](les/lover.html) and [les/forskrifter.html](les/forskrifter.html): laws and regulations with their text; a long one goes on over several pages.
+- [les/stortinget.html](les/stortinget.html), [les/skjemaer.html](les/skjemaer.html), [les/rapportering.html](les/rapportering.html), [les/plikter.html](les/plikter.html), [les/endringer.html](les/endringer.html), [les/om-dataene.html](les/om-dataene.html).
+
+For whole tables, fetch the data files below; they are plain JSON, served with open CORS. A person can copy any page as text with the button "Kopier alt på siden" or "Til KI-assistenten din".
 
 ## Data files
 

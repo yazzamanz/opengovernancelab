@@ -22,6 +22,8 @@ API answers from is also written as a folder of JSON files, shaped by what the p
     data/search/index.json     which file holds the words that begin with a given two or three letters
     data/search/w-*.json       word -> the sections it stands in
     data/search/s-*.json       the sections by number: id, document, number, title
+    les/                       the main content as ordinary pages, for a reader that runs no script (plainpages.py)
+    robots.txt, sitemap.xml    where those pages are; the map needs ``site_url``
 
 Nothing in the files is computed differently from the API: each is read from the build's database file, and
 the folder carries the build's id. The folder is made anew for each build; nothing in it is changed by hand.
@@ -41,7 +43,7 @@ from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
-from . import api, privacy
+from . import api, plainpages, privacy
 from .store import manifest_of, open_readonly
 
 MAX_FILE_BYTES = 20 * 1024 * 1024
@@ -480,17 +482,21 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         for name, only in (("changes.xml", False), *((("changes-with-forms.xml", True),) if has_forms else ())):
             (out / "feed" / name).write_text(feed.atom(db, site_url, only_with_forms=only), "utf-8")
             feeds.append(f"feed/{name}")
+    # The main content as ordinary pages, for a reader that runs no script. They are made from the files above.
+    plain = plainpages.write(out, site_url)
+    if writer.files + plain > MAX_FILES:
+        raise ExportError(f"the folder would hold more than {MAX_FILES} files")
     (out / "_headers").write_text(HEADERS, "utf-8")
     if site is not None:
         from .portal import page
         for path in sorted(site.iterdir()):
             if path.is_file():
                 shutil.copy2(path, out / path.name)
-        (out / "index.html").write_text(page(site), "utf-8")  # joined from site/src when the parts are there (issue #179)
+        (out / "index.html").write_text(plainpages.front(page(site)), "utf-8")  # joined from site/src when the parts are there (issue #179)
     db.close()
     found = privacy.folder_faults(out)  # every file of the folder, the site's own too (issue #258)
     if found:
         raise ExportError(f"{len(found)} privacy fault(s) in the folder, which is not to be published: " + "; ".join(found[:20]))
     return {"build": manifest["build_id"], "folder": str(out), "files": writer.files, "bytes": writer.bytes, "documents": len(documents),
-            "sections": len(catalogue), "feeds": feeds, "words": len(postings), "words_too_common": len(too_common), "word_files": sum(1 for v in word_files.values() if v),
+            "sections": len(catalogue), "feeds": feeds, "plain_pages": plain, "words": len(postings), "words_too_common": len(too_common), "word_files": sum(1 for v in word_files.values() if v),
             "largest_document_file": {"document": largest[0], "bytes": largest[1]}}
