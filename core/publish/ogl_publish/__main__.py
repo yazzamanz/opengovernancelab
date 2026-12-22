@@ -138,9 +138,9 @@ def _build(args: argparse.Namespace) -> int:
     if args.rundskriv_comments or args.udir_guidance or args.nav_guides or args.nav_statements or args.bufdir_documents or args.bufdir_statements:
         steps.append(rundskrivcomments.run)  # one table for all of them
     if args.link_status:
-        # What each outside link answered when scripts/link_status.py last asked (issue #424). It is this project's own check; no
-        # publisher states a licence for the titles of their pages in it, so it is not marked as verified (rule 6).
-        inputs.append(Input(name=linkstatus.INPUT, path=str(args.link_status), source="this project's link check", licence=None, licence_verified=False,
+        # What each outside link answered when scripts/link_status.py last asked (issue #424). It is this project's own work
+        # and comes under its own licence; the step takes no words from the pages. No publisher states that, so it is not marked as verified (rule 6).
+        inputs.append(Input(name=linkstatus.INPUT, path=str(args.link_status), source="this project's link check", licence="Apache-2.0", licence_verified=False,
                             attribution=LINK_CHECK, retrieved_at=linkstatus.checked_on(args.link_status)))
         steps.append(linkstatus.run)
     if args.model_drafts:

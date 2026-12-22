@@ -5,7 +5,7 @@
 
 Runs ``site/portal/reader.js`` in Node over the exported folder and compares with the API on the same database
 file: a document, its sections, the references to a much-referred section, the documents of an EU act, the list of last changes, the forms
-when the build has them, what the outside links answered (issue #424: none that did not work may be offered as a link), and
+when the build has them, what the outside links answered (issue #424: no dead one may be offered as a link), and
 word and title searches with and without a star. Exits 1 with the differences if any is found. The hard
 checks in the build look at the tables; this looks at what a reader of the published site would get.
 """
@@ -29,14 +29,14 @@ from ogl_publish.api import Api  # noqa: E402
 
 
 def dead_links_offered(dist: Path, db: sqlite3.Connection) -> list[str]:
-    """The links that did not work when last asked and that the page would still offer as links (issue #424).
+    """The links that were dead when last asked and that the page would still offer as links (issue #424).
 
-    The page offers every outside link but those in ``data/links_not_working.json``, and it makes each of them with one
-    function. So that file must have every one the build's check found, and the page must make no such link past the function."""
-    listed = {row["url"] for row in json.loads((dist / "data" / "links_not_working.json").read_text("utf-8"))}
-    dead = {row[0] for row in db.execute("SELECT url FROM link_status WHERE verdict IN ('dead', 'moved_home', 'error')")}
-    wrong = [f"a link that did not work is not in links_not_working.json: {url}" for url in sorted(dead - listed)[:20]]
-    wrong += [f"links_not_working.json has a link the check did not find dead: {url}" for url in sorted(listed - dead)[:20]]
+    The page reads ``data/links_noted.json`` and makes each outside link with one function, which offers no dead one. So that
+    file must have every dead link the build's check found, and no other as dead, and the page must make no link past the function."""
+    listed = {row["url"] for row in json.loads((dist / "data" / "links_noted.json").read_text("utf-8")) if row["verdict"] == "dead"}
+    dead = {row[0] for row in db.execute("SELECT url FROM link_status WHERE verdict = 'dead'")}
+    wrong = [f"a dead link is not in links_noted.json: {url}" for url in sorted(dead - listed)[:20]]
+    wrong += [f"links_noted.json calls a link dead that the check did not: {url}" for url in sorted(listed - dead)[:20]]
     page = dist / "index.html"
     if page.is_file():
         past = re.findall(r'el\("a", \{ href: ([a-z]\w*\.(?:\w*url|web_address|eli|catalogue_page))\b', page.read_text("utf-8"))
@@ -140,7 +140,7 @@ def main(argv: list[str]) -> int:
         whole += registered
     with_links = bool(db.execute("SELECT 1 FROM sqlite_master WHERE name = 'link_status'").fetchone())
     if with_links:
-        requests += [("/link-status", {"limit": 200}), ("/link-status", {"verdict": "not_working", "limit": 200}), ("/link-status", {"verdict": "refused", "limit": 200})]
+        requests += [("/link-status", {"limit": 200}), ("/link-status", {"verdict": "noted", "limit": 200}), ("/link-status", {"verdict": "refused", "limit": 200})]
     if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'section_kostra_indicator'").fetchone():
         tied = db.execute('SELECT section_id FROM "section_kostra_indicator" ORDER BY section_id LIMIT 1').fetchone()
         indicators = [(f"/sections/{on}/kostra-indicators", {}) for on in ([tied[0]] if tied else []) + [section]]

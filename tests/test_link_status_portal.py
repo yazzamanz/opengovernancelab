@@ -10,7 +10,7 @@ from pathlib import Path
 
 import pytest
 
-from ogl_publish.api import NORWEGIAN, Api
+from ogl_publish.api import LINKS_NOTED, NORWEGIAN, Api
 from ogl_publish.build import Input
 from ogl_publish.export import export
 from ogl_publish.steps import linkstatus
@@ -32,14 +32,14 @@ def record(url: str, verdict: str, status: int | None = None, **more) -> dict:
 
 RECORDS = [record(FORM_PAGE, "dead", 404, page_title="Side ikke funnet"), record("https://etat.example.no/a", "ok", 200, names_the_form=False, checked_on="2026-12-19"),
            record("https://etat.example.no/b", "moved_home", 200, final_url="https://etat.example.no/"), record("https://etat.example.no/c", "error", why="no answer: timed out"),
-           record("https://etat.example.no/d", "refused", 403), record("https://lovdata.no/eli/lov/2001/01/01/1", "skipped")]
+           record("https://etat.example.no/d", "refused", 403), record("https://etat.example.no/e", "unclear", 400), record("https://lovdata.no/eli/lov/2001/01/01/1", "skipped")]
 
 
 def with_check(folder: Path, records: list[dict] = RECORDS):
     build = make_build(folder)
     path = folder / "link_status.jsonl"
     path.write_text("".join(json.dumps(r) + "\n" for r in records), "utf-8")
-    checked = Input(name=linkstatus.INPUT, path=str(path), source="this project's link check", licence=None, licence_verified=False, attribution="Kontroll", retrieved_at="2026-12-22")
+    checked = Input(name=linkstatus.INPUT, path=str(path), source="this project's link check", licence="Apache-2.0", licence_verified=False, attribution="Kontroll", retrieved_at="2026-12-22")
     build.inputs.append(checked)
     build.input_sha256[linkstatus.INPUT] = "0" * 64
     linkstatus.run(build, {})
@@ -64,33 +64,34 @@ def test_a_build_with_dead_links_passes_and_its_notes_count_them(tmp_path):
     build = with_check(tmp_path)
     assert not failed(build)
     notes = build.notes["link_status"]
-    assert notes["verdicts"] == {"ok": 1, "dead": 1, "moved_home": 1, "error": 1, "refused": 1, "skipped": 1}
-    assert (notes["not_offered_as_links"], notes["form_pages_that_do_not_name_the_form"], notes["checked_on"], notes["oldest_checked_on"]) == (3, 1, "2026-12-22", "2026-12-19")  # one address was not reached this time
+    assert notes["verdicts"] == {"ok": 1, "dead": 1, "moved_home": 1, "unclear": 1, "error": 1, "refused": 1, "skipped": 1}
+    assert (notes["not_offered_as_links"], notes["links_with_a_note"], notes["form_pages_that_do_not_name_the_form"], notes["checked_on"], notes["oldest_checked_on"]) == (1, 3, 1, "2026-12-22", "2026-12-19")  # one address was not reached this time
     assert not failed(with_check(tmp_path / "all", [record(f"https://etat.example.no/{n}", "dead", 404) for n in range(5)]))   # even when every one is dead
 
 
 @pytest.mark.parametrize("records, check", [
     ([], "the check has records"), ([RECORDS[0]] * 2, "no address is there twice"), ([record("https://a.example.no", "gone")], "every verdict"),
-    ([record("https://a.example.no", "ok", 200, checked_on="i går")], "every record has the day"), ([record("https://lovdata.no/x", "ok", 200)], "lovdata.no was not asked")])
+    ([record("https://a.example.no", "ok", 200, checked_on="i går")], "every record has the day"), ([record("https://a.example.no", "dead", 400)], "only an answer of 404 or 410"), ([record("https://lovdata.no/x", "ok", 200)], "lovdata.no was not asked")])
 def test_a_check_that_was_not_made_right_stops_the_build(tmp_path, records, check):
     assert any(check in name for name in failed(with_check(tmp_path, records)))
 
 
-def test_words_of_an_outside_page_that_would_break_the_privacy_check_are_left_out(tmp_path):
-    build = with_check(tmp_path, [record("https://a.example.no", "ok", 200, page_title="Skriv til post@etat.example.no")])
-    assert build.rows("link_status")[0]["page_title"] is None
+def test_no_words_of_an_outside_page_are_taken_in_and_an_address_with_an_e_mail_is_left_out(tmp_path):
+    build = with_check(tmp_path, [record("https://a.example.no", "ok", 200, page_title="Etatens egne ord", final_url="https://a.example.no/post@etat.example.no")])
+    row, = build.rows("link_status")
+    assert "page_title" not in row and row["final_url"] is None
     assert build.write(tmp_path / "builds")
 
 
 # --- the route and the export ----------------------------------------------------------------------------------------
 
-def test_the_route_gives_every_link_and_can_give_only_those_that_did_not_work(built):
+def test_the_route_gives_every_link_and_can_give_only_those_the_page_says_something_of(built):
     _, api, _ = built
     body = get(api, "/v1/link-status")
     assert [r["url"] for r in body["data"]] == sorted(r["url"] for r in RECORDS)
     row = next(r for r in body["data"] if r["url"] == FORM_PAGE)
     assert (row["verdict"], row["http_status"], row["checked_on"], row["carried_by"][0]["page"]) == ("dead", 404, "2026-12-22", "#form/" + FORM)
-    assert {r["verdict"] for r in get(api, "/v1/link-status", "verdict=not_working")["data"]} == {"dead", "moved_home", "error"}
+    assert {r["verdict"] for r in get(api, "/v1/link-status", "verdict=noted")["data"]} == {"dead", "moved_home", "unclear", "error"}
     assert [r["verdict"] for r in get(api, "/v1/link-status", "verdict=refused")["data"]] == ["refused"]
     first = get(api, "/v1/link-status", "limit=4")
     assert [r["url"] for r in first["data"] + get(api, "/v1/link-status", "limit=4&after=" + first["page"]["next_after"])["data"]] == [r["url"] for r in body["data"]]
@@ -109,7 +110,7 @@ def test_a_build_without_the_check_says_so_and_writes_no_file(tmp_path):
 @needs_node
 def test_the_pages_reader_gives_what_the_api_gives(built):
     folder, api, _ = built
-    wanted = [("/link-status", {"limit": 200}), ("/link-status", {"verdict": "not_working", "limit": 200}), ("/link-status", {"verdict": "ok"})]
+    wanted = [("/link-status", {"limit": 200}), ("/link-status", {"verdict": "noted", "limit": 200}), ("/link-status", {"verdict": "ok"})]
     answers, _ = run_reader(folder, wanted)
     for (route, params), answer in zip(wanted, answers):
         theirs = get(api, "/v1" + route, "&".join(f"{k}={v}" for k, v in params.items()))
@@ -119,9 +120,9 @@ def test_the_pages_reader_gives_what_the_api_gives(built):
 # --- the page --------------------------------------------------------------------------------------------------------
 
 def shown(function: str, argument: dict, rows: list[dict] = RECORDS) -> dict:
-    """What the page builds when these links did not work."""
-    marks = [r for r in rows if r["verdict"] in linkstatus.NOT_WORKING]
-    return render(f"((x) => {{ for (const r of {json.dumps(marks)}) notWorking.set(r.url, r); return el('div', {{}}, {function}(x)); }})", argument)
+    """What the page builds when the links answered so."""
+    marks = [r for r in rows if r["verdict"] in LINKS_NOTED]
+    return render(f"((x) => {{ for (const r of {json.dumps(marks)}) linksNoted.set(r.url, r); return el('div', {{}}, {function}(x)); }})", argument)
 
 
 A_FORM = {"title": "Skogfond", "number": "LDIR-910", "owner_name": "Landbruksdirektoratet", "web_address": FORM_PAGE, "source_uri": "https://data.brreg.no/oppgaveregisteret/api/skjema/101"}
@@ -132,23 +133,28 @@ def test_a_dead_form_link_is_text_with_the_day_and_the_registers_name_and_record
     page = shown("formPage", A_FORM)
     assert [a["attrs"]["href"] for a in find(page, "a")] == ["https://data.brreg.no/oppgaveregisteret/oppslag/skjema/101"]   # the dead address is no link; the register's page is
     words = text(page)
-    assert "Lenken svarte ikke da vi sjekket den 22.12.2026 (404)." in words and FORM_PAGE in words
+    assert "Lenken svarte 404 da vi sjekket den 22.12.2026." in words and FORM_PAGE in words
     assert "Registeret kaller skjemaet «Skogfond», nummer LDIR-910. Søk etter navnet eller nummeret hos Landbruksdirektoratet." in words
     assert not re.search(r"trukket|fjernet|nedlagt|lagt ned|avviklet|stengt|opphevet", words)
 
 
 @needs_node
-@pytest.mark.parametrize("address, words", [
-    ("https://etat.example.no/b", "Lenken førte bare til forsiden av nettstedet da vi sjekket den 22.12.2026."), ("https://etat.example.no/c", "Lenken svarte ikke da vi sjekket den 22.12.2026."),
-    ("se brevet", "Kilden oppgir ikke en hel nettadresse"), ("javascript:alert(1)", "Kilden oppgir ikke en hel nettadresse")])
-def test_every_other_link_that_did_not_work_is_text_too(address, words):
+@pytest.mark.parametrize("address", ["se brevet", "javascript:alert(1)"])
+def test_what_is_no_web_address_is_text(address):
     page = shown("(x => outside(x.a, 'Siden'))", {"a": address})
-    assert not find(page, "a") and words in text(page) and text(page).startswith("Siden. ") and address in text(page)
+    assert not find(page, "a") and text(page).startswith("Siden. Kilden oppgir ikke en hel nettadresse") and address in text(page)
 
 
 @needs_node
-def test_a_soft_404_is_said_as_what_it_is():
-    assert "Siden sa at den ikke finnes da vi sjekket lenken 22.12.2026." in text(shown("formPage", A_FORM, [record(FORM_PAGE, "dead", 200)]))
+@pytest.mark.parametrize("answer, words", [
+    (("error", None), "Vi kom ikke fram til siden da vi sjekket lenken 22.12.2026."), (("error", 502), "Nettstedet svarte med feil 502 da vi sjekket lenken 22.12.2026."),
+    (("moved_home", 200), "Lenken førte til forsiden av et nettsted da vi sjekket den 22.12.2026."), (("unclear", 400), "Lenken svarte 400 da vi sjekket den 22.12.2026."),
+    (("unclear", 200), "Det var uklart om lenken førte til riktig side da vi sjekket den 22.12.2026.")])
+def test_a_link_without_a_clear_answer_is_still_a_link_with_a_note(answer, words):
+    """A timeout, a fault at the site or an odd answer does not say that the page is gone; a reader may well get through."""
+    page = shown("formPage", A_FORM, [record(FORM_PAGE, *answer)])
+    assert find(page, "a")[0]["attrs"]["href"] == FORM_PAGE and "Skjemaets side hos etaten. " + words in text(page)
+    assert "finnes ikke" not in text(page) and "Registeret kaller skjemaet" in text(page)
 
 
 @needs_node
@@ -182,13 +188,13 @@ def test_check_export_stops_a_folder_that_would_offer_a_dead_link(built, tmp_pat
         sys.path.pop(0)
     folder, api, database = built
     assert check_export.dead_links_offered(folder, api.db) == []
-    file = folder / "data" / "links_not_working.json"
+    file = folder / "data" / "links_noted.json"
     whole = file.read_text("utf-8")
     page = folder / "index.html"
     before = page.read_text("utf-8")
     try:
         file.write_text(json.dumps([r for r in json.loads(whole) if r["url"] != FORM_PAGE]), "utf-8")
-        assert check_export.dead_links_offered(folder, api.db) == [f"a link that did not work is not in links_not_working.json: {FORM_PAGE}"]
+        assert check_export.dead_links_offered(folder, api.db) == [f"a dead link is not in links_noted.json: {FORM_PAGE}"]
         file.write_text(whole, "utf-8")
         page.write_text(before + 'el("a", { href: f.web_address, rel: "noopener" }, "Skjemaet")', "utf-8")
         assert check_export.dead_links_offered(folder, api.db) == ["the page links to f.web_address without looking at the check"]

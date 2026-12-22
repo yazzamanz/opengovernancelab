@@ -244,7 +244,7 @@ const AREA_OF = { section: "paragraf", document: "paragraf", search: "sok", "law
   window.addEventListener("hashchange", follow); follow();
   document.getElementById("feedback-pictures").append(el("a", { href: REPO + "/issues/new?template=forslag.yml", rel: "noopener" }, "Bruk skjemaet på GitHub (krever konto)"), ".");
 }
-// The links that did not work are read before the first view is drawn, so that none is offered as working (issue #424).
+// What the links answered is read before the first view is drawn, so that no dead one is offered as a link (issue #424).
 readLinkStatus().then(() => { window.addEventListener("hashchange", route); route(); });
 
 // ---- a reader's report (issue #131) ---------------------------------------------------------------------
