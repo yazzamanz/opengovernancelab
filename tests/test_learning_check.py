@@ -78,6 +78,24 @@ def test_a_file_as_origin_needs_words_that_are_in_it(repo: Path):
     assert faults(repo, {**entry, "quote": "a test nobody wrote"}) == ["a: quote is in none of the origin files"]
 
 
+@pytest.mark.parametrize("source", [
+    "import pytest\npytestmark = pytest.mark.skip\ndef test_x():\n    pass\n",
+    "import pytest\npytestmark = [pytest.mark.xfail(reason='x')]\ndef test_x():\n    pass\n",
+    "from pytest import mark\n@mark.skip\ndef test_x():\n    pass\n",
+    "import pytest\ndef test_x():\n    pass\n@pytest.mark.skip\ndef test_x():\n    pass\n",
+])
+def test_a_skip_on_the_module_or_written_in_another_way_fails(repo: Path, source: str):
+    (repo / "tests" / "test_x.py").write_text(source, "utf-8")
+    (error,) = faults(repo, RUNNING)
+    assert "is marked skip or xfail" in error
+
+
+def test_a_module_skipped_only_on_a_condition_still_runs(repo: Path):
+    source = "import pytest\npytestmark = pytest.mark.skipif(False, reason='x')\ndef test_x():\n    pass\n"
+    (repo / "tests" / "test_x.py").write_text(source, "utf-8")
+    assert faults(repo, RUNNING) == []
+
+
 def test_two_entries_with_one_id_fail(repo: Path):
     assert faults(repo, PROSE, PROSE) == ["a: id is used twice"]
 

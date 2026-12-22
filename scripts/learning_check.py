@@ -9,7 +9,8 @@ entries is honest and passes. No network: an origin such as ``#174`` is checked 
 An entry with ``status: running`` names a mechanism that is run:
 
 - ``<test file>::<test function>``: the file is one pytest collects (``testpaths`` in pyproject.toml) or one that a
-  workflow names, the function is in it, and it is not marked skip or xfail.
+  workflow names, and the function is in it. Neither the function nor the module (``pytestmark``) is marked skip or
+  xfail. Other ways not to run a test (``skipif``, ``pytest.skip()`` in the body) are not seen.
 - a script that a workflow or ``scripts/netlify_build.sh`` names.
 
 The check shows that the mechanism exists and is run, not that it covers the whole rule. It reads no git history.
@@ -31,6 +32,7 @@ REQUIRED = ("id", "rule", "origin", "mechanism", "status", "measure")
 OPTIONAL = ("quote", "note")
 _ID = re.compile(r"[a-z0-9][a-z0-9-]*")
 _NUMBER = re.compile(r"#[1-9][0-9]*")
+_OFF = re.compile(r"\b(?:pytest\.)?mark\.(?:skip|xfail)\b")
 
 
 def _file(root: Path, path: str) -> Path | None:
@@ -81,9 +83,10 @@ def _mechanism_fault(root: Path, mechanism: str) -> str | None:
         defined = [n for n in tree.body if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) and n.name == function]
         if not function.startswith("test_") or not defined:
             return f"mechanism {path!r} has no test function {function!r}"
-        for mark in defined[0].decorator_list:
-            if re.match(r"pytest\.mark\.(skip|xfail)\b(?!if)", ast.unparse(mark)):
-                return f"mechanism {mechanism!r} is marked skip or xfail"
+        marks = list(defined[-1].decorator_list)   # of two definitions with one name, the last is the one that is run
+        marks += [n.value for n in tree.body if isinstance(n, ast.Assign) and any(ast.unparse(t) == "pytestmark" for t in n.targets)]
+        if any(_OFF.search(ast.unparse(mark)) for mark in marks):
+            return f"mechanism {mechanism!r} is marked skip or xfail"
         return None
     if function:
         return f"mechanism {mechanism!r}: only a test file takes a function"

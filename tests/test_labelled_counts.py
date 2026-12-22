@@ -128,8 +128,9 @@ def test_a_count_does_not_call_the_second_reader_qa(lab: Path):
     assert counts.record(folder, DUTY, 3, {}, "2026-12-22") == []
     for entry in read(folder / "counts.json")["counts"]:
         assert set(entry["labels"]) == set(entry["figures"]) == {"builder", "second_reader"}
-    for name in ("supervision_test", "duty_regulation_test"):   # read by another AI session than QA
-        assert '"qa"' not in (LAB / name / "counts.json").read_text("utf-8")
+    # Every count file of the lab: only the two that QA read may say so. The others were read by another AI session.
+    named = {path.parent.name for path in LAB.glob("*/counts.json") if '"qa"' in path.read_text("utf-8")}
+    assert named == {"duty_pattern_test", "right_pattern_test"}
 
 
 def test_an_older_file_that_says_qa_is_read_as_it_stands(lab: Path):

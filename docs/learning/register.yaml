@@ -137,6 +137,7 @@ learnings:
   mechanism: tests/test_labelled_counts.py::test_a_count_does_not_call_the_second_reader_qa
   status: running
   measure: Count files that name a QA reader where QA did not read (0).
+  note: The test lists the two count files that QA read; a third needs a change to the test.
 
 - id: count-named-before-the-change
   rule: A change names the count it should move before it is made.
@@ -223,7 +224,7 @@ learnings:
   mechanism: tests/test_portal_reader.py::test_the_lab_and_the_page_for_a_kommune_say_what_they_are_and_work_nothing_out_for_the_reader
   status: running
   measure: Places that call a lower figure a saving (0).
-  note: The lab and the kommune page. A new view is not covered.
+  note: The source text of the lab and the kommune page, for a few fixed words. A new view or another wording is not covered.
 
 - id: no-certification-claimed
   rule: The accessibility statement claims no certification.
@@ -249,8 +250,8 @@ learnings:
   quote: "**`licence_verified` is true only when the publisher itself states the licence for the data.**"
   mechanism: tests/test_publish.py::test_the_licence_mark_cannot_be_lifted_by_the_build
   status: running
-  measure: Sources marked verified with no statement from the publisher (0).
-  note: Holds the register of forms only.
+  measure: Builds that pass with the register of forms marked verified (0).
+  note: Holds the register of forms only. No check reads a publisher's statement for any source.
 
 - id: generated-data-is-not-committed
   rule: Builds are made from the sources, and generated data is not committed.
