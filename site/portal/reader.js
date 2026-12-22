@@ -584,6 +584,10 @@ async function staticApi(path, params) {
     if (parts[2] === "supervision-powers") return envelope((await powers()).filter(r => r.section_id === section.id), "supervision_powers");
     if (parts[2] === "service-types") return envelope((await file("service_types.json")).filter(t => t.legal_basis.some(b => b.section_id === section.id)), "service_type");
     if (parts[2] === "service-areas") return envelope((await file("service_areas.json")).areas.filter(a => a.sections.some(s => s.section_id === section.id)), "service_area");
+    if (parts[2] === "kostra-indicators") {
+      const all = await file("section_kostra_indicators.json").catch(() => { throw new Error("Dette bygget har ingen KOSTRA-tall for paragrafer"); });
+      return envelope(all.filter(r => r.section_id === section.id), "section_kostra_indicators");
+    }
     if (parts[2] === "changes") {
       const kept = (doc.section_changes || {})[section.id] || { notes: [], rows: [] };  // each note is in the file once; put its words back on every row
       return envelope(kept.rows.map(r => ({ ...r, note: kept.notes[r.note], ...(doc.origins ? { origin: doc.origins[r.act_id] || null } : {}) })), "section_changes");
