@@ -34,6 +34,6 @@ async function accessibilityView() {
         "Nettsider vi lenker til, er ikke med.")),
     part("Fant du noe som stenger deg ute?",
       el("p", {}, el("a", { href: "#feedback" }, "Si fra i skjemaet her på siden"), ". Det krever ingen konto. Meldingen blir offentlig, så ikke skriv helseopplysninger eller andre personopplysninger."),
-      el("p", { class: "soft" }, "Programmet som måler, ligger åpent ", el("a", { href: REPO + "/blob/main/scripts/accessibility_check.mjs", rel: "noopener" }, "i prosjektet på GitHub"), ". Målt på bygget ", el("code", {}, r.build), r.live ? ", som var ute da målingen ble gjort." : ", et fullt bygg laget av den samme koden og de samme kildene som nettstedet, men ikke det som var ute på nettstedet.", " Nettstedet kan ha fått nyere data siden; hvilket bygg du ser nå, står nederst på siden.")));
+      el("p", { class: "soft" }, "Programmet som måler, ligger åpent ", el("a", { href: REPO + "/blob/main/scripts/accessibility_check.mjs", rel: "noopener" }, "i prosjektet på GitHub"), ". Målt på bygget ", el("code", {}, r.build), r.live ? ", som var ute da målingen ble gjort." : ", et fullt bygg som ble laget til målingen samme dag, og ikke det som var ute på nettstedet.", " Nettstedet kan ha fått nyere data siden; hvilket bygg du ser nå, står nederst på siden.")));
   foot(body);
 }
