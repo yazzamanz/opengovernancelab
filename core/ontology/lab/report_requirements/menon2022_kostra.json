@@ -142,7 +142,7 @@
     "kind": "above_zero"
    },
    "question": "Did the kommune report at least one supervision after plan- og bygningsloven § 25-1 in the year?",
-   "note": "Our row gives table 07420 for the report's figure. At SSB, 07420 is a closed table of construction enterprises and has no supervision in it. SSB's own label on the cell used here names § 25-1. The section asks for supervision on a scale that can reveal breaches; one supervision is not that, and none is not proof of a breach."
+   "note": "Our row gives table 07420 for the report's figure. At SSB, 07420 is a closed table of construction enterprises and has no supervision in it. SSB's own label on the cell used here names § 25-1. The section asks for supervision on a scale that can reveal breaches; one supervision is not that, and none is not proof of a breach. For 2025, 117 kommuner have SSB's mark '.' in every supervision cell read, so whether they did any is not known, and the kommuner with 0 here all report supervision of another kind."
   },
   {
    "indicator": "M22-25",
