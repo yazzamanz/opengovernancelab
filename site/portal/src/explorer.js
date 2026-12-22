@@ -34,7 +34,7 @@ function noServiceArea(areas) {
 // made up here. A link for the reader: the page itself never asks lovdata.no for anything.
 function atLovdata(d) {
   if (!d || !/^https:\/\/lovdata\.no\/eli\/(lov|forskrift)\/[\d/]+$/.test(d.eli || "")) return null;
-  return el("p", { class: "soft source" }, el("a", { href: d.eli, rel: "noopener" }, "Les hele " + itOf(d)[0] + " hos Lovdata"), " (lovdata.no). Lovteksten og paragrafene her er lest fra Lovdatas åpne datasett.");
+  return el("p", { class: "soft source" }, outside(d.eli, "Les hele " + itOf(d)[0] + " hos Lovdata"), " (lovdata.no). Lovteksten og paragrafene her er lest fra Lovdatas åpne datasett.");
 }
 const sectionName = number => sectionHead(number, "art. ");
 // The name of a section on a page that holds its title: a part is named by its label, cut short, so no chapter its
@@ -373,7 +373,7 @@ const MARKED_FROM = 2024;
 const notComplete = "Listen er ikke fullstendig fra noe bestemt år. Lover kunngjort fra " + MARKED_FROM + " sier selv hvilke paragrafer de endrer, og holdt mot dem mangler noen av endringene i notene. Før " + MARKED_FROM + " gjør bare noen lover det, så for de årene kan listen ikke kontrolleres slik.";
 const beforeOrigin = act => /^law:\d{4}-/.test(act || "") && Number(act.slice(4, 8)) < ORIGIN_FROM;
 function originLine(o) {
-  return el("div", { class: "soft" }, o.named.flatMap((n, i) => [i ? " · " : "", n.url ? el("a", { href: n.url, rel: "noopener" }, n.text) : n.text]),
+  return el("div", { class: "soft" }, o.named.flatMap((n, i) => [i ? " · " : "", outside(n.url, n.text)]),
     o.proposed_by ? " · fremmet av " + o.proposed_by : "",
     o.has_case ? [" · ", link("law-decision/" + enc(o.law_decision_id), "Følg saken i Stortinget")] : "");
 }

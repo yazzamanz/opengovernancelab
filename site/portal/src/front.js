@@ -3,6 +3,29 @@
 const number = n => Number(n).toLocaleString("nb-NO");
 const MONTH_NAMES = ["januar", "februar", "mars", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "desember"];
 // "2026-11" is a source that gives the month and no day: "november 2026".
+// ---- links that lead out (issue #424) ------------------------------------------------------------------------
+// Every link to another site is made here. One that did not work when the project last asked is not offered as a link: the
+// words stand as text, with what was seen, the day, and the address as the source gives it. Nothing more is said: a dead link
+// does not say that a page or a form is withdrawn. A build without the check, or an address it has not seen, gives a plain link.
+const notWorking = new Map();
+async function readLinkStatus() {
+  try { for (const row of (await everyRow("/link-status", { verdict: "not_working" })).data) notWorking.set(row.url, row); } catch (error) { /* no check in this build */ }
+}
+const isWebAddress = address => /^https?:\/\/[^\s/]+\S*$/i.test(address || "");
+function linkFault(address) {
+  if (!isWebAddress(address)) return "Kilden oppgir ikke en hel nettadresse, så dette er ikke en lenke.";
+  const row = notWorking.get(address);
+  if (!row) return null;
+  const on = day(row.checked_on);
+  if (row.verdict === "moved_home") return "Lenken førte bare til forsiden av nettstedet da vi sjekket den " + on + ".";
+  if (row.verdict === "dead" && row.http_status < 300) return "Siden sa at den ikke finnes da vi sjekket lenken " + on + ".";
+  return "Lenken svarte ikke da vi sjekket den " + on + (row.http_status >= 400 ? " (" + row.http_status + ")" : "") + ".";
+}
+function outside(address, words) {
+  if (!address) return words;
+  const fault = linkFault(address);
+  return fault ? el("span", {}, words, ". ", el("span", { class: "soft deadlink" }, fault + " Adressen er ", el("code", {}, address))) : el("a", { href: address, rel: "noopener" }, words);
+}
 const day = text => { const m = /^(\d{4})-(\d{2})(?:-(\d{2})|$)/.exec(text || ""); return !m ? "ukjent dato" : m[3] ? Number(m[3]) + "." + Number(m[2]) + "." + m[1] : MONTH_NAMES[Number(m[2]) - 1] + " " + m[1]; };
 const REPO = "https://github.com/yazzamanz/opengovernancelab";
 const ISSUES = REPO + "/issues/";
@@ -221,6 +244,9 @@ async function aboutView() {
       stat("Lenker til EU-rettsakter", rows.eu_act_mention, "i lover og forskrifter"),
       rows.form ? stat("Skjemaer", rows.form, number(rows.form_link) + " oppgitte lovhjemler · lisens ikke bekreftet") : null].filter(Boolean));
   }
+  const links = body && (body.data.notes || {}).link_status;
+  if (links) about.append(el("li", {}, "Lenkene ut av portalen ble sist kontrollert " + day(links.checked_on) + ". " + number(links.not_offered_as_links) + " av " + number(links.addresses - links.verdicts.skipped) +
+    " adresser virket ikke da, og vises som tekst med dato. Lenkene til Lovdata er ikke prøvd av et program. ", el("a", { href: "data/link_status.json" }, "Se hele kontrollen (rådata)"), "."));
   // The page shows a figure from the register, so its footer names the register and its licence too.
   let register = null;
   if (body && body.data.tables.some(t => t.table === "form")) { try { register = await api("/forms", { limit: 1 }); } catch (error) { register = null; } }

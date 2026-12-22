@@ -5,7 +5,7 @@
 
 Runs ``site/portal/reader.js`` in Node over the exported folder and compares with the API on the same database
 file: a document, its sections, the references to a much-referred section, the documents of an EU act, the list of last changes, the forms
-when the build has them, and
+when the build has them, what the outside links answered (issue #424: none that did not work may be offered as a link), and
 word and title searches with and without a star. Exits 1 with the differences if any is found. The hard
 checks in the build look at the tables; this looks at what a reader of the published site would get.
 """
@@ -13,7 +13,9 @@ checks in the build look at the tables; this looks at what a reader of the publi
 from __future__ import annotations
 
 import json
+import re
 import shutil
+import sqlite3
 import subprocess
 import sys
 import tempfile
@@ -24,6 +26,22 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "core" / "publish"))
 
 from ogl_publish.api import Api  # noqa: E402
+
+
+def dead_links_offered(dist: Path, db: sqlite3.Connection) -> list[str]:
+    """The links that did not work when last asked and that the page would still offer as links (issue #424).
+
+    The page offers every outside link but those in ``data/links_not_working.json``, and it makes each of them with one
+    function. So that file must have every one the build's check found, and the page must make no such link past the function."""
+    listed = {row["url"] for row in json.loads((dist / "data" / "links_not_working.json").read_text("utf-8"))}
+    dead = {row[0] for row in db.execute("SELECT url FROM link_status WHERE verdict IN ('dead', 'moved_home', 'error')")}
+    wrong = [f"a link that did not work is not in links_not_working.json: {url}" for url in sorted(dead - listed)[:20]]
+    wrong += [f"links_not_working.json has a link the check did not find dead: {url}" for url in sorted(listed - dead)[:20]]
+    page = dist / "index.html"
+    if page.is_file():
+        past = re.findall(r'el\("a", \{ href: ([a-z]\w*\.(?:\w*url|web_address|eli|catalogue_page))\b', page.read_text("utf-8"))
+        wrong += [f"the page links to {name} without looking at the check" for name in sorted(set(past) - {"body.url"})]  # body.url: the reader's own report on GitHub
+    return wrong
 
 
 def main(argv: list[str]) -> int:
@@ -114,6 +132,9 @@ def main(argv: list[str]) -> int:
         registered = [("/kor-duties", {"limit": 200}), ("/kor-duties", {"limit": 20, "after": "20"})]
         registered += [(f"/sections/{named[0]}/kor-duties", {"limit": 200}), (f"/documents/{named[1]}/kor-duties", {"limit": 5})] if named else []
         whole += registered
+    with_links = bool(db.execute("SELECT 1 FROM sqlite_master WHERE name = 'link_status'").fetchone())
+    if with_links:
+        requests += [("/link-status", {"limit": 200}), ("/link-status", {"verdict": "not_working", "limit": 200}), ("/link-status", {"verdict": "refused", "limit": 200})]
     requests += whole
     with tempfile.TemporaryDirectory() as scratch:
         wanted = Path(scratch) / "requests.json"
@@ -125,7 +146,7 @@ def main(argv: list[str]) -> int:
         return 1
     lines = [json.loads(line) for line in done.stdout.splitlines()]
     answers, outside = lines[:-1], lines[-1]["fetched_outside_the_folder"]
-    wrong: list[str] = []
+    wrong: list[str] = dead_links_offered(dist, db) if with_links else []
     if outside:
         wrong.append(f"the reader asked outside the folder: {outside}")
     for (route, params), answer in zip(requests, answers):
@@ -162,7 +183,7 @@ def main(argv: list[str]) -> int:
                     wrong.append(f"{route}: totals per type differ")
             elif route == "/duties" and any(mine["page"].get(k) != theirs["page"].get(k) for k in ("candidates", "candidates_outside_kommuneloven", "laws", "regulations", "outside_counts", "kinds", "chain_levels")):
                 wrong.append(f"{route} {params}: the totals differ")
-            elif "forms" in route or route == "/changes" or "screening" in route or route.endswith("duties"):
+            elif "forms" in route or route in ("/changes", "/link-status") or "screening" in route or route.endswith("duties"):
                 # the folder's reader pages by position and the API by key, so the cursors are not compared
                 if mine["data"] != theirs["data"] or mine.get("caveats_nb") != theirs.get("caveats_nb") or mine.get("provenance") != theirs.get("provenance"):
                     wrong.append(f"{route}: the rows, the caveats or the provenance differ")
