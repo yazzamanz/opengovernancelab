@@ -42,7 +42,14 @@ async function at(width, steps) {
   const read = () => ({ header: Math.round(d.querySelector("header.top").getBoundingClientRect().height), button: shown(d.getElementById("meny-knapp")), expanded: d.getElementById("meny-knapp").getAttribute("aria-expanded"),
     menu: shown(d.getElementById("meny")), tools: shown(d.getElementById("vis-som")), search: shown(d.getElementById("q")), sideways: d.documentElement.scrollWidth - d.documentElement.clientWidth,
     searchRow: Math.round(box("q").top - d.querySelector(".brand").getBoundingClientRect().top), sticky: w.getComputedStyle(d.querySelector("header.top")).position, label: Math.round(d.querySelector("#search label").getBoundingClientRect().width),
-    hint: shown(d.getElementById("q-hint")), order: outOfOrder(), cut: cut() });
+    hint: shown(d.getElementById("q-hint")), order: outOfOrder(), cut: cut(), words: d.getElementById("q").placeholder, skip: skipShows() });
+  // The skip link when the keyboard reaches it: what stands at its middle on the screen is the link itself, not the header over it.
+  function skipShows() {
+    const link = d.querySelector("a.skip"), before = d.activeElement; link.focus();
+    const b = link.getBoundingClientRect(), top = d.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2), seen = top === link && b.left >= 0 && b.top >= 0;
+    if (before && before.focus) before.focus(); else link.blur();
+    return seen;
+  }
   // The stops of the keyboard in the header, in the order of the page, and those that stand before the stop ahead of them on
   // the screen: higher up, or further left on the same row.
   function outOfOrder() {
@@ -109,8 +116,17 @@ def test_the_keyboard_goes_the_way_the_eye_does_at_every_width_also_with_the_men
     assert not re.search(r"(?<![a-z-])order\s*:", re.sub(r"/\*.*?\*/", "", header, flags=re.S)) and "grid-area" not in header
 
 
-def test_the_search_controls_show_their_words_whole_on_a_phone(seen: dict):
-    assert seen["phone"]["start"]["cut"] == [] and seen["phone"]["open"]["cut"] == [] and seen["mid"]["start"]["cut"] == []
+def test_the_search_controls_show_their_words_whole_at_every_width(seen: dict):
+    assert seen["phone"]["start"]["cut"] == [] and seen["phone"]["open"]["cut"] == [] and seen["mid"]["start"]["cut"] == [] and seen["wide"]["start"]["cut"] == []
+
+
+def test_the_field_names_laws_and_regulations_in_the_words_that_fit(seen: dict):
+    assert seen["wide"]["start"]["words"] == "Søk i lover og forskrifter" and seen["mid"]["start"]["words"] == seen["phone"]["start"]["words"] == "Lov, forskrift"
+
+
+def test_the_skip_link_shows_when_the_keyboard_reaches_it_also_over_the_header_that_stays_at_the_top(seen: dict):
+    """QA on PR 356, round 2: the sticky header lay over the focused link from 1152 px up (WCAG 2.4.7)."""
+    assert seen["phone"]["start"]["skip"] and seen["mid"]["start"]["skip"] and seen["wide"]["start"]["skip"]
 
 
 def test_escape_in_the_search_field_is_the_fields_own_and_leaves_the_menu_open(seen: dict):
