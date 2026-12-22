@@ -36,7 +36,8 @@ KOR_DUTY = Table(
     columns=(
         Column("id", nullable=False, description="kor:{the register's id for the duty}"), Column("title", nullable=False, description="the duty's own name in the register"),
         Column("number", description="the owner's own number, where it has one"),
-        Column("owner_name", nullable=False, description="the body that manages the duty, by its name in Enhetsregisteret"), Column("owner_organisation_number"),
+        Column("owner_name", description="the body that manages the duty, by its name in Enhetsregisteret; empty when that register has no body with the number"),
+        Column("owner_organisation_number"),
         Column("purpose", description="the purpose as the register states it"),
         Column("areas", "json", nullable=False, description="the register's areas"),
         Column("how_it_comes", "json", nullable=False, description="periodic, event or application"),
@@ -118,5 +119,6 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
         "duties": len(duties), "owners": len({d["owner"]["id"] for d in duties}), "stated_bases": len(rows),
         "by_status": dict(Counter(r["target_status"] for r in rows)), "sections_named": len(named), "duties_that_name_a_section": len({r["duty_id"] for r in rows if r["to_kind"] == "section"}),
         "sections_on_the_duty_list": len(named & lists["on_the_duty_list"]), "sections_on_the_reporting_list": len(named & lists["on_the_reporting_list"]),
+        "owners_not_in_enhetsregisteret": sorted({d["owner"]["id"] for d in duties if not d["owner"]["name"]}),
         "approved_first": min(approved, default=None), "approved_last": max(approved, default=None),
     }
