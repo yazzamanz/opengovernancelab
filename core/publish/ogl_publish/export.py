@@ -319,7 +319,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
     # --- decision sheets a language model wrote, whole (only when the build was given drafts) --------------------------------
     has_sheets = api._has_table(db, "decision_sheet")
     if has_sheets:
-        writer.write("data/decision_sheets.json", api.decision_sheets_of(db))
+        writer.write("data/decision_sheets.json", {"sheets": api.decision_sheets_of(db), "left_out": api.decision_sheets_left_out(db)})
 
     # --- what KOSTRA counts for the duty in a section, with the figure of each kommune (only when the build has it) -----------
     has_indicators = api._has_table(db, "section_kostra_indicator")

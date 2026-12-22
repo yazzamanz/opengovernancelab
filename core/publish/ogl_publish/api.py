@@ -1333,11 +1333,18 @@ def decision_sheets_of(db: sqlite3.Connection) -> list[dict[str, Any]]:
             for r in db.execute('SELECT * FROM "decision_sheet" ORDER BY id')]
 
 
+def decision_sheets_left_out(db: sqlite3.Connection) -> list[dict[str, Any]]:
+    """The sheets that no longer fit the law or the figures of this build: which decision, and why, by code. Never their words."""
+    refused = (manifest_of(db)["notes"].get("decision_sheet") or {}).get("refused") or []
+    return [{**{k: r[k] for k in ("id", "region_code", "service_area_id")}, "reasons": list(dict.fromkeys(why.split(":")[0] for why in r["reasons"]))} for r in refused]
+
+
 def decision_sheets(request: Request) -> Answer:
     """The decision sheets of the build: one decision each, as today and other courses set against the same points (issue #464)."""
     if not _has_table(request.db, "decision_sheet"):
         raise ApiError(404, "this build has no decision sheets")
-    return Answer(decision_sheets_of(request.db), DECISION_SHEET_TABLES, statements=DECISION_SHEETS_SAY, caveats=(DECISION_SHEETS_ARE,))
+    return Answer(decision_sheets_of(request.db), DECISION_SHEET_TABLES, statements=DECISION_SHEETS_SAY, caveats=(DECISION_SHEETS_ARE,),
+                  page={"left_out": decision_sheets_left_out(request.db)})
 
 
 KOSTRA_INDICATORS_ARE = ("Each figure is SSB's, from the KOSTRA table and for the year given beside it. The kommuner report the figures to SSB themselves. A figure "

@@ -35,7 +35,7 @@ KINDS = ("fakta", "analyse", "forslag")
 POINTS = ("law", "cost", "staff", "who_gains_who_loses", "risk", "can_be_undone")
 FEWEST_OPTIONS = 2  # besides "as today"
 FIELDS = {"id", "kind", "region_code", "service_area_id", "written_on", "generated_by", "review_status", "question", "headline", "who_decides", "decide_by", "why_now",
-          "as_today", "options", "unknowns", "facts", "figures_sha256"}
+          "as_today", "options", "unknowns", "facts", "sections_sha256", "figures_sha256"}
 STATEMENT, OPTION = {"kind", "text", "facts"}, {"title", "field", "what", "points", "weakest_point", "against"}
 FACTS = {
     "section": {"from", "statement", "citations"},
@@ -50,11 +50,16 @@ _PLACE = re.compile(r"\{([^{}]*)\}")
 _VALUE = "value"  # a figure's own statement has its value at {value}
 _QUOTED = re.compile(r"«[^«»]*»")
 _MONTH = "januar|februar|mars|april|mai|juni|juli|august|september|oktober|november|desember"
-_UNIT = "kr|kroner|tusen|millioner|milliarder|prosent|promille|innbyggere|personer|ansatte|årsverk|barn|elever|plasser"
-# The only digits a text may hold: a date, the number of an NOU, an age, a place in a law and a year.
-_ALLOWED = re.compile(rf"\b\d{{1,2}}\. (?:{_MONTH})\b|\bNOU (?:19|20)\d\d: \d+\b|\b(?:over|under) \d{{1,2}} år\b|\b\d{{1,2}} (?:til|og) \d{{1,2}} år\b|\b\d{{1,2}} år og (?:eldre|yngre)\b"
-                      rf"|\b(?:LOV|FOR)-\d{{4}}-\d\d-\d\d(?:-\d+)?\b|§\s*\d+(?:-\d+)*(?:\s?[a-z]\b)?|\bnr\. \d+\b|\b\d{{1,2}}\. ledd\b"
-                      rf"|(?<![\d,.{NBSP}])(?:19|20)\d\d(?![\d%{NBSP}]|,\d| ?%| (?:{_UNIT})\b)")
+_YEAR = r"(?:19|20)\d\d"
+# A year is one only where it reads as one: after a word of time, alone or in a span, and with no thing to count after it.
+_YEARS = rf"\b(?i:i|fra|innen|til|mot|for|før|etter|siden|per|mellom|år|{_MONTH}) {_YEAR}(?:(?:\s?[–-]\s?|, ){_YEAR})*(?: (?:og|til) {_YEAR})?"
+_AFTER_YEAR = r"(?=\s*(?:$|[.,;:!?)»–-](?!\d)|(?:og|eller|men|til|fra|i|på|for|mot|med|av|ved|om|etter|før|enn|som|når|hvis|da|er|var|ble|blir|skal|vil|kan|må|har|hadde|ventes|koster|kostet)\b))"
+_PEOPLE = r"\b(?i:innbyggere|personer|pasienter|brukere|barn|unge|voksne|eldre|alle|dem|de)(?: (?:som er|på|over|under|mellom|fra))*"
+# The only digits a text may hold: a date, the number of an NOU, someone's age, a place in a law and a year.
+_ALLOWED = re.compile(rf"\b\d{{1,2}}\. (?:{_MONTH})\b(?: {_YEAR}\b)?|\bNOU {_YEAR}: \d+\b|{_PEOPLE} \d{{1,2}}(?: (?:til|og) \d{{1,2}})? år\b|\b\d{{1,2}} år og (?:eldre|yngre)\b"
+                      rf"|\b(?:LOV|FOR)-\d{{4}}-\d\d-\d\d(?:-\d+)?\b|§\s*\d+(?:-\d+)*(?:\s?[a-z]\b)?(?: nr\. \d+\b)?|\b\d{{1,2}}\. ledd\b|{_YEARS}\b{_AFTER_YEAR}")
+# Words that set one option above the others. A fact may say what a source recommends; the sheet itself recommends nothing.
+_RANKS = re.compile(r"\banbefal\w*|\b(?:det|den) beste\b|\bbeste (?:valg|alternativ|løsning|tiltak)\w*|\b(?:valg|alternativ)\w* er best\b", re.IGNORECASE)
 
 
 @dataclass(frozen=True)
@@ -66,6 +71,7 @@ class Figures:
     period: Callable[[Mapping[str, Any], Mapping[str, Any]], str | None]  # (row, the row of service_area_cost for its line) -> year
     ssb: Callable[[Mapping[str, Any]], str | None]                        # the row of service_area_cost -> the number of SSB's table
     title: str
+    computed: bool = False  # worked out by this project from SSB's figures: a statement that rests on it is an analysis, not a fact
 
 
 _ACCOUNTS, _PROJECTION = "KOSTRA-regnskapet for kommunen", "SSBs framskriving av befolkningen"
@@ -73,13 +79,13 @@ _ACCOUNTS, _PROJECTION = "KOSTRA-regnskapet for kommunen", "SSBs framskriving av
 FIGURES: dict[str, tuple[Figures, ...]] = {
     "service_area_cost_kommune": (
         Figures("1000 kr", ("gross", "net", "own_production", "purchased_production", "transfers", "user_fees", "operating_income"), lambda r, line: line.get("year"), lambda line: "12367", _ACCOUNTS),
-        Figures("kr", ("net_kroner_per_resident", "net_kroner_per_user"), lambda r, line: line.get("year"), lambda line: "12367", _ACCOUNTS + ", delt på innbyggere eller brukere av prosjektet"),
+        Figures("kr", ("net_kroner_per_resident", "net_kroner_per_user"), lambda r, line: line.get("year"), lambda line: "12367", _ACCOUNTS + ", delt på innbyggere eller brukere av prosjektet", computed=True),
         Figures("brukere", ("users",), lambda r, line: line.get("users_year"), lambda line: line.get("users_table"), "Brukere av tjenesten"),
         Figures("innbyggere", ("residents",), lambda r, line: line.get("residents_year"), lambda line: "07459", "Registrerte innbyggere"),
     ),
     "service_area_forecast_kommune": (
         Figures("innbyggere", ("residents",), lambda r, line: r["year"], lambda line: "14746", _PROJECTION),
-        Figures("1000 kr", ("net_at_unchanged_cost_per_resident", "net_change"), lambda r, line: r["year"], lambda line: "12367", _ACCOUNTS + ", ganget med SSBs framskriving (tabell 14746) av prosjektet; ikke en prognose"),
+        Figures("1000 kr", ("net_at_unchanged_cost_per_resident", "net_change"), lambda r, line: r["year"], lambda line: "12367", _ACCOUNTS + ", ganget med SSBs framskriving (tabell 14746) av prosjektet; ikke en prognose", computed=True),
     ),
 }
 
@@ -149,6 +155,10 @@ def _statement_faults(where: str, s: Any, facts: Mapping[str, Any], kinds: tuple
     figures = {n for n in s["facts"] if isinstance(facts.get(n), Mapping) and facts[n].get("from") == "build"}
     if strange := [n for n in _PLACE.findall(s["text"]) if n not in figures]:
         yield "form", f"{where}: the figure {strange[0]!r} is not among the statement's facts"
+    if s["kind"] == "fakta" and any(isinstance(facts[n]["table"], str) and (f := _figures_of(facts[n])) and f.computed for n in figures if set(facts[n]) == FACTS["build"]):
+        yield "form", f"{where}: a figure this project has worked out is an analysis, not a fact"
+    if s["kind"] != "fakta" and _RANKS.search(s["text"]):
+        yield "form", f"{where}: sets one option above the others"
     if loose_digits(s["text"]):
         yield "figure_typed_in", where
 
@@ -252,6 +262,9 @@ def form_faults(sheet: Any) -> list[tuple[str, str]]:
     if out:
         return out
     out += [("figure_typed_in", where) for where, text in _loose_texts(sheet) if loose_digits(text) or _PLACE.search(text)]
+    out += [("form", f"{where}: sets one option above the others") for where, text in _loose_texts(sheet) if _RANKS.search(text)]
+    if not _text(sheet["sections_sha256"]):
+        out.append(("form", "sections_sha256: the checksum of the cited sections' text"))
     if not any(facts[f]["from"] == "section" for f in _used(sheet)):
         out.append(("no_section", "no claim rests on a section of a law"))
     if bool(sheet["figures_sha256"]) != any(facts[f]["from"] == "build" for f in _used(sheet)):
@@ -279,6 +292,11 @@ def written(value: float, unit: str) -> str:
 def fingerprint(values: Mapping[str, float]) -> str:
     """One hash of the figures the model read, so that the file can say which they were without holding any of them."""
     return hashlib.sha256("\n".join(f"{name}={values[name]!r}" for name in sorted(values)).encode()).hexdigest()
+
+
+def sections_fingerprint(sections: Mapping[str, Mapping[str, Any]]) -> str:
+    """One hash of the words of every section the sheet cites. A quote covers only itself; this covers the whole section."""
+    return hashlib.sha256("\n".join(f"{k}={' '.join((sections[k]['text'] or '').split())}" for k in sorted(sections)).encode()).hexdigest()
 
 
 def _figures_of(fact: Mapping[str, Any]) -> Figures | None:
@@ -341,10 +359,12 @@ def check(sheet: Mapping[str, Any], sources: Sources, tables: Mapping[str, Any],
         facts[name] = made
     if not any(sheet["facts"][n]["from"] == "build" and n not in values for n in _used(sheet)) and values and (now := fingerprint(values)) != sheet["figures_sha256"]:
         reasons.append(f"figures_changed: {now}")
+    everything = {k: s for of_fact in cited.values() for k, s in of_fact.items()}
+    if all(n in cited for n in _used(sheet) if sheet["facts"][n]["from"] == "section") and (words := sections_fingerprint(everything)) != sheet["sections_sha256"]:
+        reasons.append(f"sections_changed: {words}")
     if sheet["service_area_id"] is not None and sheet["service_area_id"] not in service_areas:
         reasons.append("service_area_not_in_build")
     if not reasons:  # what the words say of the law is held against the sections named beside them
-        everything = {k: s for of_fact in cited.values() for k, s in of_fact.items()}
         for where, s in statements(sheet):
             own = {k: x for f in s["facts"] for k, x in cited.get(f, {}).items()}
             reasons += [f"{w}: {where}" for w in _law_faults(s["text"], own, sources, any(facts[f]["from"] == "source" for f in s["facts"]))]

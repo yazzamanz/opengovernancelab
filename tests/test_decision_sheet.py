@@ -11,13 +11,14 @@ import pytest
 from ogl_publish import decisionsheet
 from ogl_publish.api import NORWEGIAN, Api
 from ogl_publish.build import Build, Input
-from ogl_publish.decisionsheet import POINTS, fingerprint, form_faults, loose_digits, written
+from ogl_publish.decisionsheet import POINTS, fingerprint, form_faults, loose_digits, sections_fingerprint, written
 from ogl_publish.export import export
 from ogl_publish.steps import decisionsheet as step
 from ogl_publish.steps import modeltext, servicecosts
 from ogl_publish.store import load
 
-from test_model_text_gate import draft, law_build
+import test_model_text_gate as gate
+from test_model_text_gate import S1, draft, law_build
 from test_portal_reader import NODE, run_reader
 from test_publish import get, make_build
 
@@ -50,7 +51,7 @@ def sheet(**more) -> dict:
             "net": {"from": "build", "statement": "Netto driftsutgifter: {value}.", **NET},
             "plan": {"from": "source", "statement": "Kommunen skriver at den mangler folk.", "publisher": "Testkommunen", "title": "Plan", "url": "https://example.org/plan", "read_on": "2026-12-22"},
         },
-        "figures_sha256": fingerprint({"net": 12345}), **more}
+        "sections_sha256": sections_fingerprint({S1: {"text": "Kommunen skal sikre prøving av leker. Prøving er gratis."}}), "figures_sha256": fingerprint({"net": 12345}), **more}
 
 
 def build_with(tmp_path: Path, *sheets: dict, net: int = 12345) -> Build:
@@ -132,6 +133,10 @@ def _lacks_a_point(s):
     ("form", lambda s: s["why_now"][0].update(text="Det koster {net}.")),   # the figure is not among its facts
     ("form", lambda s: s["decide_by"].update(date="snart")),
     ("form", lambda s: s.update(figures_sha256=None)),
+    ("form", lambda s: s.update(sections_sha256=None)),
+    ("form", lambda s: s["options"][0]["what"].update(text="Dette er det beste valget.")),
+    ("form", lambda s: s["options"][0].update(title="Anbefalt: del med naboen")),
+    ("form", lambda s: (s["facts"]["net"].update(column="net_kroner_per_resident"), s["why_now"][0].update(facts=["net"]))),   # worked out, so no fact
     ("figure_typed_in", lambda s: s["why_now"][0].update(text="Det koster 12 millioner.")),
     ("figure_typed_in", lambda s: s["facts"]["plan"].update(statement="Kommunen mangler 40 prosent.")),
     ("figure_typed_in", lambda s: s.update(question="Skal vi kutte 5 prosent?")),
@@ -179,6 +184,22 @@ def test_a_sheet_goes_out_when_its_figure_has_changed(tmp_path: Path):
     assert failed(build) == [] and build.notes["decision_sheet"]["refused"][0]["reasons"] == [f"figures_changed: {fingerprint({'net': 12346})}"]
 
 
+@pytest.mark.parametrize("quoted", [True, False])
+def test_a_sheet_goes_out_when_a_cited_section_is_worded_in_another_way(tmp_path: Path, monkeypatch, quoted: bool):
+    made = sheet()
+    if not quoted:
+        del made["facts"]["duty"]["citations"][0]["quote"]
+    assert failed(build_with(tmp_path, made)) == []
+    law = gate.graph()
+    for node in law["nodes"]:   # a word outside the quote changes
+        if node.get("text") == "Prøving er gratis.":
+            node["text"] = "Prøving koster penger."
+    monkeypatch.setattr(gate, "graph", lambda: law)
+    build = build_with(tmp_path, made)
+    assert failed(build) == [] and build.rows("decision_sheet") == []
+    assert build.notes["decision_sheet"]["refused"][0]["reasons"][0].startswith("sections_changed: ")
+
+
 def test_two_sheets_with_one_id_stop_the_build(tmp_path: Path):
     assert failed(build_with(tmp_path, sheet(), sheet())) == ["decision sheet: no sheet is there twice"]
 
@@ -190,6 +211,10 @@ def test_every_figure_a_sheet_may_name_is_a_column_of_its_table():
 
 
 def test_digits_that_are_no_figure_may_stand():
+    for year in ("Slik er det i 2040.", "Tallene for 2025 og 2026 er like", "Planen gjelder fra 2026–2030.", "Mer i 2040 enn i dag", "Fram til 2030 og 2040, da", "I 2030 vil flere trenge plass", "Innbyggere over 80 år", "1. januar 2027"):
+        assert not loose_digits(year), year
+    for count in ("2000 brukere", "I 2030 vil 2000 brukere trenge plass", "Det krever 2040 timer i uka", "2040 timer", "2010 sykehjemsplasser", "for 2000 brukere", "fra 2000 plasser", "Behovet er 2040.", "nr. 40", "under 10 år", "3 til 5 år", "i 2040 prosent"):
+        assert loose_digits(count), count
     assert not loose_digits("Fra 1. august 2027, etter § 3-2 a og LOV-2011-06-24-30 § 3-1, for dem over 80 år og dem på 80 år og eldre, sier NOU 2026: 12.")
     assert loose_digits("2027 innbyggere") and loose_digits("§ 3-1 gir 40 plasser") == ["40"]
     assert (written(1_234_567, "1000 kr"), written(-1500, "1000 kr"), written(1234, "kr"), written(1234, "innbyggere")) == \
@@ -205,6 +230,7 @@ def served(tmp_path: Path) -> tuple[Path, Api]:
     (tmp_path / "whole").mkdir()
     build = make_build(tmp_path / "whole")
     build.add(step.replace(step.DECISION_SHEET, sources=("law_graph",)), [row])
+    build.notes["decision_sheet"] = {"refused": [{"id": "old", "region_code": "4032", "service_area_id": None, "reasons": ["figures_changed: abc"]}]}
     database = load(build.write(tmp_path / "builds"), tmp_path / "served")
     export(database, tmp_path / "dist")
     return tmp_path / "dist", Api(database)
@@ -215,12 +241,13 @@ def test_the_route_and_the_file_give_the_same_sheets(served):
     body = get(api, "/v1/decision-sheets")
     assert body["statements"]["review_status"] == "unreviewed" and all(c in NORWEGIAN for c in body["caveats"]) and body["provenance"]
     assert [s["id"] for s in body["data"]] == ["care-4032"] and body["data"][0]["facts"][0]["figure"]["value"] == 12345
-    assert json.loads((folder / "data" / "decision_sheets.json").read_text("utf-8")) == body["data"]
+    assert json.loads((folder / "data" / "decision_sheets.json").read_text("utf-8")) == {"sheets": body["data"], "left_out": body["page"]["left_out"]}
+    assert body["page"]["left_out"] == [{"id": "old", "region_code": "4032", "service_area_id": None, "reasons": ["figures_changed"]}]
     about = json.loads((folder / "data" / "build.json").read_text("utf-8"))
     assert about["has_decision_sheets"] is True and about["caveats_nb"]["decision_sheets"]
     if NODE is not None:
         (answer,), _ = run_reader(folder, [("/decision-sheets", {})])
-        assert answer["ok"] and all(answer["body"][k] == body[k] for k in ("data", "build", "caveats", "caveats_nb", "provenance", "statements"))
+        assert answer["ok"] and all(answer["body"][k] == body[k] for k in ("data", "page", "build", "caveats", "caveats_nb", "provenance", "statements"))
 
 
 def test_a_build_with_no_drafts_has_no_sheets_and_says_so(tmp_path: Path):

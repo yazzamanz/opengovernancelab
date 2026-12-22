@@ -71,7 +71,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
             continue
         row, reasons = check(sheet, sources, tables, areas)
         if row is None:
-            refused.append({"id": sheet["id"], "reasons": reasons})
+            refused.append({"id": sheet["id"], "region_code": sheet["region_code"], "service_area_id": sheet["service_area_id"], "reasons": reasons})
         else:
             rows.append(row)
     for rule, words in RULES.items():
