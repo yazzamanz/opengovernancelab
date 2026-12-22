@@ -607,7 +607,7 @@ async function staticApi(path, params) {
     if (parts[2] === "supervision-powers") return envelope((await powers()).filter(r => r.section_id === section.id), "supervision_powers");
     if (parts[2] === "service-types") return envelope((await file("service_types.json")).filter(t => t.legal_basis.some(b => b.section_id === section.id)), "service_type");
     if (parts[2] === "services") {
-      const all = await file("section_services.json").catch(() => { throw new Error("Dette bygget har ingen tjenester ved paragrafene"); });
+      const all = await file("section_services.json").catch(missing("Dette bygget har ingen tjenester ved paragrafene"));
       return envelope((all.sections[section.id] || []).map(n => ({ ...all.ties[n], service: all.services[all.ties[n].service_type_id] })), "section_services");
     }
     if (parts[2] === "service-areas") return envelope((await file("service_areas.json")).areas.filter(a => a.sections.some(s => s.section_id === section.id)), "service_area");

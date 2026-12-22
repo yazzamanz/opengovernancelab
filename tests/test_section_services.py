@@ -111,3 +111,9 @@ def test_the_overview_says_beside_the_amount_that_it_is_not_the_sections_and_nam
     assert '", for hele landet og ikke for paragrafen"' in SECTION
     assert "none: onSection && onDocument && !wholeForms ?" in SECTION      # both answers on forms are needed before none is said to be found
     assert "gitt med hjemmel i paragrafen" in SECTION
+
+
+def test_the_static_reader_never_tells_a_lost_file_as_a_build_without_services():
+    """Issue #449: only a 404 says that the build has no services beside a section. `missing` lets a failed request through."""
+    reader = (Path(__file__).resolve().parents[1] / "site" / "portal" / "reader.js").read_text("utf-8")
+    assert 'file("section_services.json").catch(missing("' in reader
