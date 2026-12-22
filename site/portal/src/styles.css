@@ -160,6 +160,17 @@
   .stat .label { font-size: .95rem; font-weight: 500; }
   .stat .figure { font-size: 2.3rem; line-height: 1.15; color: var(--accent); font-weight: 500; font-variant-numeric: tabular-nums; margin: 4px 0; }
   .stat .sub { font-size: .86rem; color: var(--soft); }
+  .stats .figure { overflow-wrap: anywhere; }
+  .facts { display: grid; grid-template-columns: minmax(9rem, 15rem) minmax(0, 1fr); gap: 0 20px; margin: 12px 0 20px; max-width: 68rem; }
+  .facts dt { font-weight: 500; padding: 10px 0; border-top: 1px solid var(--line); }
+  .facts dd { margin: 0; padding: 10px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+  .facts ul { margin: 0; padding: 0; list-style: none; }
+  .facts li + li { margin-top: 6px; }
+  .aswritten { white-space: pre-line; overflow-wrap: anywhere; }
+  .address { overflow-wrap: anywhere; }
+  @media (max-width: 40rem) { .facts { grid-template-columns: minmax(0, 1fr); } .facts dd { border-top: 0; padding-top: 0; } }
+  .figures caption { text-align: left; font-weight: 500; padding: 14px 0 6px; }
+  #skjema-analyse tbody th { overflow-wrap: anywhere; min-width: 7.5rem; }
   section.block { margin: 44px 0 0; }
   .cards { display:grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 16px; margin: 16px 0 0; padding: 0; list-style: none; }
   .card { border: 1px solid var(--line); border-radius: 8px; padding: 20px; background: var(--bg); display:flex; flex-direction: column; gap: 8px; }

@@ -6,6 +6,11 @@ Reads every published form in Brønnøysund's Oppgaveregisteret from its open AP
 ``oppgaveregisteret_forms.jsonl``, ``oppgaveregisteret_legal_links.jsonl`` and
 ``oppgaveregisteret.manifest.json``. The links file has the shape ``core/ontology/lab/run_asserted.py`` reads.
 
+    python -m oppgaveregisteret check-links data/derived/services/oppgaveregisteret_forms.jsonl
+
+Asks every web address in the forms file once and writes those that are not found to ``data/not_found.json`` in this
+package. It takes some minutes and is run by hand; a build reads the kept file (see ``links_check``).
+
 Exit codes: 0 all hard checks pass; 1 a hard check failed (files are still written, with ``ok: false``);
 2 the source could not be read (nothing is written).
 """
@@ -23,7 +28,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Callable
 
-from . import __version__, forms
+from . import __version__, forms, links_check
 
 PAGE = 500
 LICENCE = {
@@ -108,6 +113,8 @@ def run(out: Path, get: Callable[[str], dict] = http_json, retrieved_at: str | N
         "legal_links_by_pattern": dict(sorted(Counter(l["pattern"] for l in links).items())),
         "law_links_with_a_section": sum("/§" in (l["target_url"] or "") for l in laws),
         "law_links_without_a_section": sum("/§" not in (l["target_url"] or "") for l in laws),
+        "forms_with_hours": sum(r["content"]["hours_per_year"] is not None for r in records),
+        "hours_per_year": round(sum(r["content"]["hours_per_year"] or 0 for r in records)),
         "links_whose_reference_may_be_a_span": sum(l["reference_may_be_a_span"] for l in links),
         "links_whose_reference_has_a_span": sum(bool(l["spans_as_written"]) for l in links),
         "links_to_a_section_between_the_ends_of_a_span": sum(l["section_between_the_ends_of_a_span"] for l in links),
@@ -132,7 +139,16 @@ def main(argv: list[str] | None = None) -> int:
     one = commands.add_parser("forms", help="every published form and its stated legal basis")
     one.add_argument("--out", type=Path, required=True)
     one.add_argument("--retrieved-at")
+    links = commands.add_parser("check-links", help="ask every web address in a forms file once, and keep those that are not found")
+    links.add_argument("forms", type=Path)
+    links.add_argument("--out", type=Path, default=links_check.KEPT)
     args = parser.parse_args(argv)
+    if args.command == "check-links":
+        rows = [json.loads(line) for line in args.forms.read_text("utf-8").splitlines() if line.strip()]
+        found = links_check.check((a for r in rows for a in r["web_addresses"]), datetime.now(timezone.utc).strftime("%Y-%m-%d"))
+        args.out.write_text(json.dumps(found, ensure_ascii=False, indent=1) + "\n", "utf-8")
+        print(f"{len(found['not_found'])} of {found['addresses_asked']} addresses are not found")
+        return 0
     try:
         manifest = run(args.out, retrieved_at=args.retrieved_at)
     except (SourceError, OSError) as error:

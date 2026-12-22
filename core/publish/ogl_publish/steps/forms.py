@@ -14,6 +14,10 @@ The owner decided on 20 December 2026 that it is published so marked.
 A local regulation was never in them, and a law may have been replaced; the register may also be out of date.
 ``target_status`` says ``not_in_current_pack`` and nothing more.
 
+**What the form asks for and how long it takes** (the register's own words and numbers) are lifted into columns, so that
+forms can be counted and compared on them. ``hours_per_year`` is worked out: minutes per submission times submissions per
+year. Both numbers are the owning body's own estimates in the register; nobody has measured them.
+
 The register names bodies and forms. No field that could name a person is read.
 """
 
@@ -45,7 +49,27 @@ FORM = Table(
         Column("owner_organisation_number", description="that body's organisation number"),
         Column("purpose", description="the purpose as the register states it"),
         Column("units_stated", "integer", description="how many units the register says the form applies to"),
-        Column("web_address", description="the first web address the register gives for the form"),
+        Column("web_address", description="the first web address the register gives for the form that is not known to be dead; when all are, the first"),
+        Column("web_link_not_found_on", description="the day that address was tried and answered 404 or 410; empty when it did not"),
+        Column("register_page", description="the form's page in the register, for a person to read"),
+        Column("approved_on", description="the day the register last approved the form"),
+        Column("purposes", "json", nullable=False, description="the register's kinds of purpose: control, statistics, tax, other"),
+        Column("asks_for", "json", nullable=False, description="the register's kinds of information the form asks for"),
+        Column("asks_for_as_written", description="other information the form asks for, in the register's free text"),
+        Column("attachments", "json", nullable=False, description="the register's kinds of attachment the form requires"),
+        Column("attachments_as_written", description="the attachments in the register's free text"),
+        Column("reuses", "json", nullable=False, description="the registers the form takes information from, as the register states them"),
+        Column("occasions", "json", nullable=False, description="when the form is sent in: kind, times_per_year, deadlines (month-day), event, application, gives, leads_to and note"),
+        Column("minutes_electronic", "integer", description="the register's estimate of the minutes one electronic submission takes"),
+        Column("minutes_paper", "integer", description="the same on paper"),
+        Column("submissions_per_year", "integer", description="the register's number of submissions a year, for the whole country"),
+        Column("paper_share_pct", "integer", description="the share of submissions the register says comes on paper"),
+        Column("hours_per_year", "real", description="worked out here: submissions times minutes, weighed by the share on paper when both times are given. An estimate built on the owning body's estimates"),
+        Column("medium", description="electronic, on paper or both, in the register's words"),
+        Column("languages", "json", nullable=False), Column("eea", description="whether the form follows from EEA rules, in the register's words"),
+        Column("industries", "json", nullable=False, description="the industries it applies to: code and title"),
+        Column("organisation_forms", "json", nullable=False), Column("only_with_employees", "boolean", nullable=False),
+        Column("audience_note", description="more on whom the form applies to, in the register's free text"),
         Column("source_uri", nullable=False, description="the form's address in the register's API"),
         Column("legal_bases", "integer", nullable=False, description="the legal bases the form states"),
         Column("legal_bases_in_the_packs", "integer", nullable=False, description="of those, the ones that land on a document or section in this build"),
@@ -92,14 +116,29 @@ def records_sha256(path: str | Path) -> str:
     return digest.hexdigest()
 
 
+def _as_day(written: Any) -> str | None:
+    found = re.match(r"(\d{2})\.(\d{2})\.(\d{4})\b", str(written or ""))
+    return f"{found.group(3)}-{found.group(2)}-{found.group(1)}" if found else None
+
+
+# The fields the connector puts under ``content``, by what stands when an older file of forms does not have them.
+_LISTS = ("purposes", "asks_for", "attachments", "reuses", "occasions", "languages", "industries", "organisation_forms")
+_VALUES = ("asks_for_as_written", "attachments_as_written", "minutes_electronic", "minutes_paper", "submissions_per_year", "paper_share_pct",
+           "hours_per_year", "medium", "eea", "audience_note")
+
+
+def _content(form: dict[str, Any]) -> dict[str, Any]:
+    content = form.get("content") or {}
+    addresses, dead = form.get("web_addresses") or [], set(form.get("web_addresses_not_found") or [])
+    web = next((a for a in addresses if a not in dead), addresses[0] if addresses else None)
+    return {**{k: content.get(k) or [] for k in _LISTS}, **{k: content.get(k) for k in _VALUES}, "only_with_employees": bool(content.get("only_with_employees")),
+            "web_address": web, "web_link_not_found_on": form.get("web_addresses_checked_on") if web in dead else None,
+            "register_page": form.get("register_page"), "approved_on": _as_day(form.get("approved_as_written"))}
+
+
 def _newest_approval(forms: list[dict[str, Any]]) -> str | None:
     """The newest time a form was approved, as the register writes it (``23.01.2025 09:22:19``), as a date."""
-    days = []
-    for form in forms:
-        found = re.match(r"(\d{2})\.(\d{2})\.(\d{4})\b", str(form.get("approved_as_written") or ""))
-        if found:
-            days.append(f"{found.group(3)}-{found.group(2)}-{found.group(1)}")
-    return max(days) if days else None
+    return max((day for form in forms if (day := _as_day(form.get("approved_as_written")))), default=None)
 
 
 def run(build: Build, options: Mapping[str, Any]) -> None:
@@ -128,7 +167,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     build.add(FORM, ({
         "id": f["id"], "number": f.get("form_number"), "title": f["title"], "owner_name": (f.get("owner") or {}).get("name"),
         "owner_organisation_number": (f.get("owner") or {}).get("id"), "purpose": f.get("purpose"),
-        "units_stated": (f.get("target_group") or {}).get("units_stated"), "web_address": (f.get("web_addresses") or [None])[0],
+        "units_stated": (f.get("target_group") or {}).get("units_stated"), **_content(f),
         "source_uri": f["uri"], "legal_bases": stated[f["id"]], "legal_bases_in_the_packs": landing[f["id"]],
     } for f in forms))
     build.add(FORM_LINK, rows)
@@ -146,6 +185,8 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     build.notes["forms"] = {
         "forms": len(forms), "bodies": len({(f.get("owner") or {}).get("name") for f in forms}), "stated_bases": len(rows),
         "by_status": dict(Counter(r["target_status"] for r in rows)), "landing_on_a_section": sum(1 for r in rows if r["to_kind"] == "section" and r["to_id"]),
+        "hours_per_year": round(sum(r["hours_per_year"] or 0 for r in build.rows("form"))), "forms_with_hours": sum(1 for r in build.rows("form") if r["hours_per_year"] is not None),
+        "forms_whose_web_page_is_not_found": sum(1 for r in build.rows("form") if r["web_link_not_found_on"]),
         "landing_on_a_document": sum(1 for r in rows if r["to_id"] and r["to_kind"] != "section"),
         "sections_with_a_form": len({r["to_id"] for r in rows if r["to_kind"] == "section" and r["to_id"]}),
         "documents_with_a_form": len({r["to_document_id"] for r in rows if r["in_build"]}),

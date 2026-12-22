@@ -96,10 +96,14 @@ FORM, FORM2 = "service:brreg:101", "service:brreg:102"
 WHEN = {"provenance": {"retrieved_at": "2026-12-19T17:50:07Z"}}
 FORMS = [
     {"id": FORM, "form_number": "BR-1080", "title": "Melding om prøving", "owner": {"id": "974760673", "name": "REGISTERENHETEN I BRØNNØYSUND"},
-     "purpose": "Holde oversikt over prøving.", "target_group": {"units_stated": 11923}, "web_addresses": ["https://www.brreg.no/skjema"],
+     "purpose": "Holde oversikt over prøving.", "target_group": {"units_stated": 11923}, "web_addresses": ["https://www.brreg.no/gammel", "https://www.brreg.no/skjema"],
+     "web_addresses_not_found": ["https://www.brreg.no/gammel"], "web_addresses_checked_on": "2026-12-22", "approved_as_written": "23.12.2025 08:42:37",
+     "content": {"asks_for": ["Kontaktinformasjon"], "occasions": [{"kind": "Søknad / registrering", "times_per_year": None, "deadlines": []}],
+                 "minutes_electronic": 5, "minutes_paper": 10, "submissions_per_year": 882, "paper_share_pct": 34, "hours_per_year": 98.5},
      "uri": "https://data.brreg.no/oppgaveregisteret/api/skjema/101", **WHEN},
     {"id": FORM2, "form_number": "RF-1", "title": "Oppgave over barnehager", "owner": {"id": "974761076", "name": "SKATTEETATEN"}, "purpose": None,
-     "target_group": {}, "web_addresses": [], "uri": "https://data.brreg.no/oppgaveregisteret/api/skjema/102", **WHEN},
+     "target_group": {}, "web_addresses": ["https://www.example.org/borte"], "web_addresses_not_found": ["https://www.example.org/borte"],
+     "web_addresses_checked_on": "2026-12-22", "content": {"hours_per_year": 1.5}, "uri": "https://data.brreg.no/oppgaveregisteret/api/skjema/102", **WHEN},
 ]
 
 
@@ -180,10 +184,10 @@ SERVICE_TYPES = [
     type_record(TYPE_GONE, "Eldre prøving", [("duty", "LOV-2001-01-01-1 § 9", "section:2001-01-01-1:paragraf-9")], service_area=None),
 ]
 CATALOGUE = [
-    {"id": FORM, "type": "public_service", "title": {"nb": "Melding om prøving", "en": "Notice of testing"}, "legal_link_count": 3, "catalogue_page": "https://data.norge.no/nb/services/1",
+    {"id": FORM, "type": "public_service", "title": {"nb": "Melding om prøving", "en": "Notice of testing"}, "description": {"en": "Say that you test.", "nb": "Meld fra om at du prøver."}, "legal_link_count": 3, "catalogue_page": "https://data.norge.no/nb/services/1",
      "competent_authority": [{"id": "974760673", "id_scheme": "no-orgnr", "name": {"nb": "Registerenheten i Brønnøysund"}}],
      "contact_points": [{"email": ["en.person@etat.example"]}], "provenance": {"retrieved_at": "2026-12-20T19:00:00Z", "query_sha256": "e" * 64}},
-    {"id": "service:altinn:prove", "type": "public_service", "title": {"nn": "Søknad om prøving"}, "legal_link_count": 0, "catalogue_page": "https://data.norge.no/nb/services/2",
+    {"id": "service:altinn:prove", "type": "public_service", "title": {"nn": "Søknad om prøving"}, "description": {"nn": "Søknad om prøving"}, "legal_link_count": 0, "catalogue_page": "https://data.norge.no/nb/services/2",
      "competent_authority": [{"id": "971526920", "id_scheme": "no-orgnr", "name": {"nb": "Prøvingsetaten"}}], "contact_points": [], "provenance": {"retrieved_at": "2026-12-20T19:00:00Z"}},
 ]
 def kommune_service(key: str, title: str, form: str | None = "KOMM") -> dict:
@@ -1543,6 +1547,31 @@ def test_a_form_with_what_it_states_and_a_basis_not_in_the_packs_is_not_called_r
     assert "repealed" not in json.dumps(outside["data"]) and "opphevet" not in json.dumps(outside["data"])
     unresolved = [r for r in get(api, f"/v1/forms/{FORM2}")["data"]["legal_basis"] if r["target_status"] == "unresolved"]
     assert len(unresolved) == 1 and unresolved[0]["to_id"] is None
+
+
+def test_a_service_says_what_it_is_unless_the_words_only_repeat_its_name(api: Api):
+    said = {r["id"]: r["description"] for r in get(api, "/v1/catalogue-services")["data"]}
+    assert said[FORM] == "Meld fra om at du prøver." and said["service:altinn:prove"] is None
+
+
+def test_what_a_form_asks_for_is_answered_as_lists_and_its_hours_are_counted_once_per_document(api: Api):
+    data = get(api, f"/v1/forms/{FORM}")["data"]
+    assert data["asks_for"] == ["Kontaktinformasjon"] and data["occasions"][0]["kind"] == "Søknad / registrering" and data["only_with_employees"] is False
+    assert (data["hours_per_year"], data["submissions_per_year"], data["approved_on"]) == (98.5, 882, "2025-12-23")
+    on_law = get(api, f"/v1/documents/{LAW}/forms")   # the first form states the law twice and is counted once
+    assert on_law["page"]["hours_per_year"] == 100.0 and {r["form_id"]: r["hours_per_year"] for r in on_law["data"]} == {FORM: 98.5, FORM2: 1.5}
+    assert any("not measurements" in c for c in on_law["caveats"]) and any("ikke målinger" in c for c in on_law["caveats_nb"])
+
+
+def test_the_note_gives_a_list_of_facts_one_line_each():
+    share = (Path(__file__).resolve().parents[1] / "site/portal/src/share.js").read_text("utf-8")
+    assert 0 < share.index('node.matches("dl")') < share.index("if (node.matches(BLOCK)")   # before the rule that takes a node without blocks as one line
+
+
+def test_a_live_address_goes_before_a_dead_one_and_a_dead_one_says_so(api: Api):
+    one, two = (get(api, f"/v1/forms/{f}")["data"] for f in (FORM, FORM2))
+    assert (one["web_address"], one["web_link_not_found_on"]) == ("https://www.brreg.no/skjema", None)
+    assert (two["web_address"], two["web_link_not_found_on"]) == ("https://www.example.org/borte", "2026-12-22")
 
 
 def test_the_list_of_last_changes_says_how_many_forms_rest_on_the_document(api: Api):

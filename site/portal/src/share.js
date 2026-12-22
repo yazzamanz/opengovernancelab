@@ -3,7 +3,7 @@
 // assistant makes of it is the reader's. Controls, the trail and charts are left out; a chart's figures stand in its table.
 const LEFT_OUT = "button, input, select, textarea, svg, label, script, .takeaway, .trail, .not-in-note, [hidden]";
 const BLOCK = "p, li, h1, h2, h3, h4, tr, summary, figcaption, caption";
-const HOLDS_BLOCKS = BLOCK + ", div, section, ul, ol, table, tbody, thead, details, figure";
+const HOLDS_BLOCKS = BLOCK + ", div, section, ul, ol, table, tbody, thead, details, figure, dl";
 function plain(node) {   // the text of a node; a mark such as "Ikke validert" is kept in brackets, a block inside starts a new line
   if (node.nodeType === 3) return node.nodeValue;
   if (node.nodeType !== 1 || node.matches(LEFT_OUT)) return "";
@@ -16,6 +16,11 @@ function asText(root) {
   const walk = node => {
     if (node.nodeType !== 1 || node.matches(LEFT_OUT)) return;
     if (node.matches("tr")) { out.push([...node.children].map(c => tidy(plain(c)).join(" ")).join(" | ")); return; }
+    if (node.matches("dl")) {   // a list of facts: one line for each, "name: what it says"
+      const rows = [...node.children], text = cell => tidy(plain(cell)).join("; ");
+      rows.forEach((row, i) => { if (row.matches("dt") && rows[i + 1]) out.push("- " + text(row) + ": " + text(rows[i + 1])); });
+      return;
+    }
     if (node.matches(BLOCK) || ![...node.children].some(c => c.matches(HOLDS_BLOCKS))) {
       const rows = tidy(plain(node));
       if (!rows.length) return;

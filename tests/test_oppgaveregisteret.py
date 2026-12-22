@@ -7,7 +7,7 @@ import re
 
 import pytest
 
-from oppgaveregisteret import forms
+from oppgaveregisteret import forms, links_check
 from oppgaveregisteret.__main__ import SourceError, fetch, run
 from ogl_ontology.links.asserted import resolve_asserted_links
 
@@ -304,3 +304,53 @@ def test_links_from_a_source_without_titles_are_not_compared():
     link = {"id": "link:1", "service_id": "service:x:1", "service_uri": "u", "target_url": "https://lovdata.no/lov/2022-05-12-28/§42"}
     got = resolve_asserted_links([link], Sections(), LAWS)[0]
     assert got["title_as_written_names_another_document"] is None and got["title_of_target"] is None
+
+
+# --- what the form asks for, how long it takes, and its web address ----------------------------------------------
+
+RICH = dict(
+    tidsbruk={"elektronisk": 5, "papir": 10, "antallPrAar": 882, "prosentandelPapir": 34},
+    skjemainnhold=[{"kode": "KONTAKTINFO", "verdi": "Kontaktinformasjon"}, {"kode": "REGNSKAP", "verdi": "Regnskapsopplysninger"}],
+    skjemainnholdAndreOpplysninger="- Areal\r\n-  Kart", vedleggskrav={"fritekst": "Faktura.", "kategorier": [{"kode": "ANNET", "verdi": "Annet krav til vedlegg"}]},
+    datakilder=[{"navn": "Enhetsregisteret", "eier": {"etatsnavn": "X"}}], medium={"kode": "BEGGEDELER", "verdi": "Både elektronisk og på papir"},
+    bruksomraader=[{"navn": "Periodisk rapportering", "antallPerioderPrAar": 1.0, "tidsfrister": [{"date": "01", "month": "02"}], "soknadstype": {"kode": "", "verdi": ""}}])
+
+
+def test_what_the_register_says_of_a_form_is_lifted_out_in_its_own_words():
+    content = forms.build_form(item(**RICH), "t", "x")[0]["content"]
+    assert content["asks_for"] == ["Kontaktinformasjon", "Regnskapsopplysninger"] and content["asks_for_as_written"] == "- Areal\n- Kart"
+    assert content["attachments_as_written"] == "Faktura." and content["reuses"] == ["Enhetsregisteret"] and content["purposes"] == ["Kontroll og tilsyn"]
+    (occasion,) = content["occasions"]
+    assert (occasion["kind"], occasion["times_per_year"], occasion["deadlines"], occasion["application"]) == ("Periodisk rapportering", 1.0, ["02-01"], None)
+    assert content["industries"] == [{"code": "69.1", "title": "Juridisk tjenesteyting"}]
+
+
+@pytest.mark.parametrize("electronic, paper, submissions, share, hours", [
+    (5, 10, 882, 34, 98.5), (60, None, 10, 0, 10.0), (None, 30, 10, 100, 5.0), (60, 0, 10, 50, 10.0), (None, None, 10, 0, None), (0, None, 10, 0, None), (5, None, None, 0, None)])
+def test_the_hours_are_the_registers_minutes_times_its_submissions(electronic, paper, submissions, share, hours):
+    assert forms.hours_per_year(electronic, paper, submissions, share) == hours
+
+
+def test_a_form_without_the_new_fields_says_nothing_of_them():
+    content = forms.build_form(item(), "t", "x")[0]["content"]
+    assert content["hours_per_year"] is None and content["asks_for"] == content["occasions"] == content["reuses"] == []
+
+
+def test_an_address_gets_its_scheme_and_a_dead_one_is_named_with_the_day():
+    checked = {"checked_on": "2026-12-22", "not_found": ["https://example.org/borte"]}
+    form, _ = forms.build_form(item(nettadresser=["https://example.org/borte", "www.altinn.no", " "]), "t", "x", checked)
+    assert form["web_addresses"] == ["https://example.org/borte", "https://www.altinn.no"]
+    assert form["web_addresses_not_found"] == ["https://example.org/borte"] and form["web_addresses_checked_on"] == "2026-12-22"
+
+
+def test_only_not_found_and_gone_count_as_dead_and_lovdata_is_never_asked():
+    answers = {"https://a.no/1": 404, "https://a.no/2": 200, "https://b.no/": 403, "https://c.no/": None, "https://d.no/": 410}
+    asked = []
+    found = links_check.check([*answers, "https://a.no/1", "https://lovdata.no/lov/1", "https://www.lovdata.no/x"], "2026-12-22", lambda a: asked.append(a) or answers[a], pause=0)
+    assert found == {"checked_on": "2026-12-22", "addresses_asked": 5, "not_found": ["https://a.no/1", "https://d.no/"]} and sorted(asked) == sorted(answers)
+
+
+def test_the_kept_list_of_dead_addresses_can_be_read():
+    kept = links_check.kept()
+    assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", kept["checked_on"]) and 0 < len(kept["not_found"]) < kept["addresses_asked"]
+    assert all("://" in a for a in kept["not_found"]) and kept["not_found"] == sorted(set(kept["not_found"]))

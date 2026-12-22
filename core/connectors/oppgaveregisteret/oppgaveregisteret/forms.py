@@ -22,8 +22,11 @@ from typing import Any
 
 from ogl_ontology.ids.citation import expand_range
 
+from .links_check import kept, whole
+
 API = "https://data.brreg.no/oppgaveregisteret/api/skjema"
 FORM_PAGE = API + "/{guid}"
+REGISTER_PAGE = "https://data.brreg.no/oppgaveregisteret/oppslag/skjema/{guid}"  # the register's own page for a person to read
 PREDICATE = "https://data.brreg.no/oppgaveregisteret#lovhjemmel"  # this connector's name for the source's field
 _CODE_RE = re.compile(r"^(LOV|FOR)-(\d{4})-(\d{2})-(\d{2})(?:-(\d{1,5}))?$")
 _URL_IN_REFERENCE_RE = re.compile(r"https?://(?:www\.)?lovdata\.no/\S+", re.IGNORECASE)
@@ -192,8 +195,75 @@ def legal_links(item: dict[str, Any], owner_id: str, page: str, provenance: dict
     return links
 
 
-def build_form(item: dict[str, Any], retrieved_at: str, licence: str) -> tuple[dict[str, Any], list[dict[str, Any]]]:
-    """One form record and its stated legal links."""
+def _written(value: Any) -> str | None:
+    """A text as it is written, with its lines: the register's lists are lines that start with a dash."""
+    if not isinstance(value, str):
+        return None
+    lines = [re.sub(r"[^\S\n]+", " ", line).strip() for line in value.replace("\r", "\n").split("\n")]
+    return "\n".join(line for line in lines if line) or None
+
+
+def _said(items: Any, field: str = "verdi") -> list[str]:
+    """The register's own words for each item of a list, each once and in its order."""
+    return list(dict.fromkeys(t for i in items or [] if isinstance(i, dict) and (t := _text(i.get(field)))))
+
+
+def _whole_number(value: Any) -> int | None:
+    return value if isinstance(value, int) and not isinstance(value, bool) and value >= 0 else None
+
+
+def hours_per_year(minutes_electronic: int | None, minutes_paper: int | None, submissions: int | None, paper_share: int | None) -> float | None:
+    """Hours all submissions of a form take in a year: the register's minutes times its submissions.
+
+    When the register gives a time for both ways, they are weighed by the share it says comes on paper. A time of 0 is
+    a time that is not stated. None when there is nothing to count from.
+    """
+    electronic, paper = minutes_electronic or None, minutes_paper or None
+    if not submissions or not (electronic or paper):
+        return None
+    if electronic and paper:
+        share = min(max(paper_share or 0, 0), 100) / 100
+        minutes = share * paper + (1 - share) * electronic
+    else:
+        minutes = electronic or paper
+    return round(submissions * minutes / 60, 1)
+
+
+def _occasion(use: dict[str, Any]) -> dict[str, Any]:
+    """When a form is sent in: how often, the deadlines, what sets it off, and what it is for, as the register writes it."""
+    deadlines = [f"{int(d['month']):02d}-{int(d['date']):02d}" for d in use.get("tidsfrister") or []
+                 if isinstance(d, dict) and str(d.get("month") or "").isdigit() and str(d.get("date") or "").isdigit()]
+    times = use.get("antallPerioderPrAar")
+    return {"kind": _text(use.get("navn")), "times_per_year": times if isinstance(times, (int, float)) and times > 0 else None,
+            "deadlines": sorted(set(deadlines)), "event": _text((use.get("hendelseskategori") or {}).get("navn")),
+            "application": _text((use.get("soknadstype") or {}).get("verdi")), "gives": _written(use.get("rettighet")),
+            "leads_to": _written(use.get("rapporteringsplikt")), "note": _written(use.get("kommentar"))}
+
+
+def content(item: dict[str, Any]) -> dict[str, Any]:
+    """What the register says the form asks for, of whom, how often and how long it takes. Its words and numbers; the hours are worked out from them."""
+    time, group, attached = item.get("tidsbruk") or {}, item.get("maalgruppe") or {}, item.get("vedleggskrav") or {}
+    electronic, paper = _whole_number(time.get("elektronisk")), _whole_number(time.get("papir"))
+    submissions, share = _whole_number(time.get("antallPrAar")), _whole_number(time.get("prosentandelPapir"))
+    industries = {_text(c.get("verdi")): _text(c.get("navn")) for g in group.get("naeringsgrupper") or [] for c in g.get("naeringskoder") or [] if _text(c.get("verdi"))}
+    return {
+        "asks_for": _said(item.get("skjemainnhold")), "asks_for_as_written": _written(item.get("skjemainnholdAndreOpplysninger")),
+        "attachments": _said(attached.get("kategorier")), "attachments_as_written": _written(attached.get("fritekst")),
+        "reuses": _said(item.get("datakilder"), "navn"), "occasions": [_occasion(u) for u in item.get("bruksomraader") or [] if isinstance(u, dict)],
+        "minutes_electronic": electronic, "minutes_paper": paper, "submissions_per_year": submissions, "paper_share_pct": share,
+        "hours_per_year": hours_per_year(electronic, paper, submissions, share),
+        "purposes": _said((item.get("formaal") or {}).get("kategorier")), "medium": _text((item.get("medium") or {}).get("verdi")),
+        "languages": _said(item.get("spraakMaalformer")), "eea": _text((item.get("eoesTilpasset") or {}).get("verdi")),
+        "industries": [{"code": code, "title": industries[code]} for code in sorted(industries)],
+        "organisation_forms": sorted({t for g in group.get("naeringsgrupper") or [] for t in _said(g.get("organisasjonsformer"), "navn")}),
+        "only_with_employees": group.get("gjelderKunVedAnsatte") is True, "audience_note": _written(group.get("tilleggsopplysninger")),
+    }
+
+
+def build_form(item: dict[str, Any], retrieved_at: str, licence: str, checked: dict[str, Any] | None = None) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    """One form record and its stated legal links. ``checked`` is the last look at the register's web addresses (``links_check``)."""
+    checked = kept() if checked is None else checked
+    addresses = [whole(a) for a in item.get("nettadresser") or [] if isinstance(a, str) and a.strip()]
     guid = item["guid"]
     form_id = f"service:brreg:{guid}"  # the id Felles datakatalog's eight Brønnøysund forms already have
     page = FORM_PAGE.format(guid=guid)
@@ -217,7 +287,9 @@ def build_form(item: dict[str, Any], retrieved_at: str, licence: str) -> tuple[d
             "organisation_forms": sorted({o.get("kode") or o.get("verdi") for g in group.get("naeringsgrupper") or []
                                           for o in g.get("organisasjonsformer") or [] if isinstance(o, dict) and (o.get("kode") or o.get("verdi"))}),
             "only_with_employees": group.get("gjelderKunVedAnsatte")},
-        "web_addresses": [a for a in item.get("nettadresser") or [] if isinstance(a, str)],
+        "web_addresses": addresses, "web_addresses_not_found": [a for a in addresses if a in checked["not_found"]],
+        "web_addresses_checked_on": checked["checked_on"],
+        "register_page": REGISTER_PAGE.format(guid=guid), "content": content(item),
         "legal_link_count": len(links), "provenance": provenance,
     }
     return form, links

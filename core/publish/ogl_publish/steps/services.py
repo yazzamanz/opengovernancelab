@@ -86,6 +86,7 @@ CATALOGUE_SERVICE = Table(
     key=("id",), indexes=(("authority_name", "id"),),
     columns=(
         Column("id", nullable=False), Column("title", nullable=False, description="the name in bokmål, or the first name given"),
+        Column("description", description="what the service is, in the responsible body's own words: in bokmål, or the first language given; empty when it only repeats the name"),
         Column("authority_name", description="the body the catalogue names as responsible"), Column("authority_organisation_number"),
         Column("catalogue_page", description="the service's page at data.norge.no"),
         Column("legal_bases_stated", "integer", nullable=False, description="how many legal bases the catalogue states for the service; 0 for nearly all"),
@@ -159,8 +160,9 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
         # The links are for services of kommuner. A service that has since passed to another body is not a kommune's any more.
         entry = read.get(record["id"], {}) if form == KOMMUNE_FORM else {}
         tie_rows += [{"service_type_id": t, "catalogue_service_id": record["id"], "link_class": "curated", "review_status": "unreviewed"} for t in entry.get("service_types", [])]
+        title, described = _text(record.get("title")) or record["id"], _text(record.get("description"))
         service_rows.append({
-            "id": record["id"], "title": _text(record.get("title")) or record["id"], "authority_name": _text(authority.get("name")),
+            "id": record["id"], "title": title, "description": described if described and described.strip().lower() != title.strip().lower() else None, "authority_name": _text(authority.get("name")),
             "authority_organisation_number": authority.get("id") if authority.get("id_scheme") == "no-orgnr" else None,
             "catalogue_page": record.get("catalogue_page"), "legal_bases_stated": record.get("legal_link_count") or 0,
             "form_id": record["id"] if record["id"] in forms else None, "authority_form": form,
