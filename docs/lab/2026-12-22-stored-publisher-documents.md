@@ -29,7 +29,7 @@ The connector for Nav's statements already drops every sentence without a sectio
 - One file, `publisher-documents.tar.gz`, on the release `publisher-documents` of this repository. It is public, so the build needs no token.
 - It is written on Sundays. The build's log says how old each source is, and `OLD` after 21 days. The portal shows the day beside the documents.
 - The checksums stand in the same file, so they show damage and not that someone replaced the file. Only those who can write to the repository can do that.
-- A copy that is not whole stops the build. With no copy, the build is made without these documents and says so.
+- A copy that is not there or not whole stops the build, and the site stays as it is. `OGL_PUBLISHERS_OPTIONAL=1` lets one build go on when there is no copy.
 
 ## Why the text is cut
 
@@ -50,7 +50,7 @@ A person looks. If the publisher did take documents down, run the workflow by ha
 
 ## The first run
 
-A scheduled workflow exists only once it is on `main`. Until the first run there is no copy, and a build made then has none of these documents. So start the workflow by hand, at once after the merge, before the next build.
+A scheduled workflow exists only once it is on `main`. Until the first run there is no copy, and a build stops. So in a new repository, start the workflow by hand before the first build, or build with `OGL_PUBLISHERS_OPTIONAL=1`. When a new source is added, the copy has none of it until the next run.
 
 ## Not known
 
