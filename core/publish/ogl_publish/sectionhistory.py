@@ -16,8 +16,9 @@ the store: there is no key, no other service and nothing in the repository.
 **The days are those of Lovdata's packs in which our copy changed.** They are not the day a change took effect or was
 passed; the section's own note says that.
 
-**History is never lost in silence.** The live ``data/build.json`` says whether the site has a history. When it does and
-the file cannot be read, or a document that differs cannot, ``Unreadable`` is raised and the build stops.
+**History is never lost in silence.** The live ``data/build.json`` says whether the site has a history, and the checksum of
+its file. When it has one and the file cannot be read, is not that very file (an old copy from a cache, or a deploy half
+way), or a document that differs cannot be read, ``Unreadable`` is raised and the build stops.
 
 **A change in our own reader is not a change in the law.** A document whose file in Lovdata's pack is the same, byte for
 byte, has not changed, whatever we now make of it. When the file and the reader both changed the same night, the two
@@ -40,6 +41,7 @@ from typing import Any
 
 FORMAT = 1
 FLAG = "has_section_history"  # in data/build.json
+CHECKSUM = "section_history_sha256"  # there too: of the very file FILE is in that build
 FILE = "data/section_history.json"
 PACK_OF = {"law": "laws", "forskrift": "regulations"}
 AT_ONCE = 6
@@ -64,11 +66,16 @@ def fetcher(address: str, waits: Iterable[float] = WAITS, opener: Callable[..., 
             try:
                 request = urllib.request.Request(f"{address.rstrip('/')}/{relative}", headers={"User-Agent": "opengovernancelab-build", "Cache-Control": "no-cache"})
                 with opener(request, timeout=60) as answer:
-                    return answer.read()
+                    data = answer.read()
+                if relative.endswith(".json"):
+                    json.loads(data)  # a page that says "try again later" with 200 is a failure too
+                return data
             except urllib.error.HTTPError as error:
                 if error.code == 404:
                     raise NotThere(relative) from None
                 why = f"HTTP {error.code}"
+            except ValueError:
+                why = "what came is not JSON"
             except (OSError, EOFError) as error:  # a timeout, a reset, a name that is not found
                 why = str(error) or type(error).__name__
             except Exception as error:  # http.client's own faults, such as an answer cut short
@@ -136,9 +143,14 @@ def live_history(fetch: Fetch, new_site: bool = False) -> tuple[dict[str, Any] |
     """The history the live site has kept and the id of its build. None only when the live build itself says it has none, or
     when the caller says that the site is new and the site answers that there is no build."""
     if new_site:
-        try:
-            fetch("data/build.json")
-        except NotThere:
+        # The switch is for an address with nothing at all. One wrong 404 for a site that is there does not make it new.
+        there = []
+        for relative in ("data/build.json", "index.html"):
+            try:
+                there.append(fetch(relative))
+            except NotThere:
+                continue
+        if not there:
             return None, ""
     about = _read(fetch, "data/build.json")
     build = (about.get("build") or {}).get("id") if isinstance(about, dict) else None
@@ -146,7 +158,13 @@ def live_history(fetch: Fetch, new_site: bool = False) -> tuple[dict[str, Any] |
         raise Unreadable("data/build.json on the live site is not a build")
     if about.get(FLAG) is not True:
         return None, build
-    history = _read(fetch, FILE)
+    try:
+        data = fetch(FILE)
+    except NotThere:
+        raise Unreadable(f"{FILE} is not on the live site, and its data/build.json says that it is") from None
+    if hashlib.sha256(data).hexdigest() != about.get(CHECKSUM):
+        raise Unreadable(f"{FILE} on the live site is not the one its data/build.json names: an old copy, or a deploy half way")
+    history = json.loads(data)
     whole = isinstance(history, dict) and history.get("format") == FORMAT and all(isinstance(history.get(k), t) for k, t in
                                                                                   (("since", str), ("reader", str), ("documents", dict), ("days", list), ("versions", dict)))
     if not whole:
@@ -154,8 +172,8 @@ def live_history(fetch: Fetch, new_site: bool = False) -> tuple[dict[str, Any] |
     return history, build
 
 
-def advance(db: sqlite3.Connection, raw: Mapping[str, str], reader: str, fetch: Fetch | None, new_site: bool = False) -> dict[str, Any]:
-    """Tonight's history: the live site's, and the wordings tonight's build is about to replace.
+def advance(db: sqlite3.Connection, raw: Mapping[str, str], reader: str, fetch: Fetch | None, new_site: bool = False) -> tuple[dict[str, Any], bool]:
+    """Tonight's history: the live site's, and the wordings tonight's build is about to replace; and whether it begins tonight.
 
     ``raw`` is ``pack_checksums`` and ``fetch`` reads the live site; None when there is no live site to read.
     """
@@ -167,7 +185,7 @@ def advance(db: sqlite3.Connection, raw: Mapping[str, str], reader: str, fetch: 
     before, live = live_history(fetch, new_site) if fetch else (None, "")
     newest = max(d["in_force_as_of"] for d in documents.values())
     if before is None:
-        return {"format": FORMAT, "since": newest, "reader": reader, "documents": now, "days": [], "versions": {}}
+        return {"format": FORMAT, "since": newest, "reader": reader, "documents": now, "days": [], "versions": {}}, True
 
     was: dict[str, list[str]] = before["documents"]
     # The same file in the pack, or the same words: nothing changed. Only what differs in both is read from the live site.
@@ -207,7 +225,7 @@ def advance(db: sqlite3.Connection, raw: Mapping[str, str], reader: str, fetch: 
         on(now[document][2])["new_documents"].append(document)
     for document in sorted(was.keys() - now.keys()):
         on(newest)["gone_documents"].append(document)
-    return {"format": FORMAT, "since": before["since"], "reader": reader, "documents": now, "days": _with(before["days"], tonight.values()), "versions": versions}
+    return {"format": FORMAT, "since": before["since"], "reader": reader, "documents": now, "days": _with(before["days"], tonight.values()), "versions": versions}, False
 
 
 def _first_seen(before: Mapping[str, Any], document: str, section: str, kept: list[Mapping[str, Any]]) -> str:

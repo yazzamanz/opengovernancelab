@@ -34,6 +34,7 @@ would hold more than ``MAX_FILES`` files.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import shutil
@@ -366,6 +367,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
     if section_history is not None:
         for name, value in sectionhistory.files(json.loads(section_history.read_text("utf-8"))).items():
             writer.write(name, value)
+    history_sha256 = hashlib.sha256((out / sectionhistory.FILE).read_bytes()).hexdigest() if section_history is not None else None
 
     # --- the build, its sources, and what every view must say ------------------------------------------------
     # The words left out are named, so a reader knows before searching which words the files cannot find. A search
@@ -443,6 +445,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "has_forms": has_forms,
         "feeds": (["feed/changes.xml"] + (["feed/changes-with-forms.xml"] if has_forms else [])) if site_url else [],
         sectionhistory.FLAG: section_history is not None,
+        sectionhistory.CHECKSUM: history_sha256,
         "has_screening": has_screening,
         "has_duties": has_duties,
         "duty_kinds_tested": {k: {"right_in_test": sorted(v[:2]), "read_in_test": v[2]} for k, v in api.DUTY_KINDS_TESTED.items()} if has_duties else None,

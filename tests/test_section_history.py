@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import io
 import json
 import sqlite3
@@ -14,7 +15,7 @@ import pytest
 from ogl_publish import sectionhistory
 from ogl_publish.__main__ import main
 from ogl_publish.export import export
-from ogl_publish.sectionhistory import FILE, FLAG, NotThere, Unreadable, advance, fetcher, files
+from ogl_publish.sectionhistory import CHECKSUM, FILE, FLAG, NotThere, Unreadable, advance, fetcher, files
 from ogl_publish.store import load
 
 from test_publish import LAW, S1, make_build
@@ -38,13 +39,16 @@ class Night:
             self.db.executemany('INSERT INTO "section" VALUES (?, ?, ?, ?, ?)', [(k, d, n, "Tittel", t) for n, (k, t) in enumerate(of.items())])
 
     def history(self, live: "Live | None", reader: str = "r1", **more) -> dict:
-        return advance(self.db, self.raw, reader, live, **more)
+        return advance(self.db, self.raw, reader, live, **more)[0]
 
     def publish(self, history: dict | None) -> "Live":
         site = {"data/build.json": {"build": {"id": "b" + self.day}, FLAG: history is not None}}
         site |= {f"data/doc/{d.replace(':', '-')}.json": {"build": "b" + self.day, "sections": [{"id": k, "title": "Tittel", "text": t} for k, t in of.items()]}
                  for d, of in self.sections.items()}
-        return Live(site | (files(history) if history else {}))
+        site |= files(history) if history else {}
+        if history:
+            site["data/build.json"][CHECKSUM] = hashlib.sha256(json.dumps(history).encode()).hexdigest()
+        return Live(site)
 
 
 class Live:
@@ -70,9 +74,24 @@ def one(day: str, text: str = "Kommunen skal prøve leker.", **more: str) -> Nig
 
 def test_the_first_night_begins_empty_and_asks_for_no_law_text():
     live = one("2026-12-22").publish(None)   # the site as it is before this change: a build, and no history
-    history = one("2026-12-23", "Kommunen kan prøve leker.").history(live)
+    night = one("2026-12-23", "Kommunen kan prøve leker.")
+    history, began = advance(night.db, night.raw, "r1", live)
+    assert began is True
     assert (history["since"], history["days"], history["versions"]) == ("2026-12-23", [], {}) and live.asked == ["data/build.json"]
-    assert "begins empty" in sectionhistory.summary(history, began=True)
+    assert "begins empty" in sectionhistory.summary(history, began)
+    quiet = one("2026-12-24", "Kommunen kan prøve leker.")   # the next night nothing has changed: it does not begin again
+    history, began = advance(quiet.db, quiet.raw, "r1", night.publish(history))
+    assert began is False and "0 earlier wordings kept" in sectionhistory.summary(history, began)
+
+
+def test_an_old_copy_of_the_history_stops_the_build():
+    first = one("2026-12-22")
+    old = first.publish(first.history(None))
+    second = one("2026-12-23", "Kommunen kan prøve leker.")
+    live = second.publish(second.history(old))
+    live.site[FILE] = old.site[FILE]   # a cache still gives last night's file
+    with pytest.raises(Unreadable, match="an old copy"):
+        one("2026-12-24", "Kommunen kan prøve leker.").history(live)
 
 
 def test_an_earlier_text_survives_two_builds_in_a_row():
@@ -150,7 +169,12 @@ def test_a_new_site_begins_empty_and_the_same_switch_does_not_wipe_a_site_that_h
     first = one("2026-12-22")
     assert first.history(Live({}), new_site=True)["versions"] == {}
     second = one("2026-12-23", "Kommunen kan prøve leker.")
-    assert second.history(first.publish(first.history(None)), new_site=True)["versions"][DOC][S]
+    live = first.publish(first.history(None))
+    assert second.history(live, new_site=True)["versions"][DOC][S]
+    live.site["index.html"] = b"<html>"
+    del live.site["data/build.json"]   # one wrong 404
+    with pytest.raises(Unreadable):
+        second.history(live, new_site=True)
 
 
 def test_the_fetcher_tries_again_and_says_why_it_gave_up():
@@ -170,6 +194,7 @@ def test_the_fetcher_tries_again_and_says_why_it_gave_up():
 
     assert fetcher("https://x/", (0, 0), opener([TimeoutError("timed out"), http(503), b"{}"]))("data/a.json") == b"{}"
     assert calls == ["https://x/data/a.json"] * 3
+    assert fetcher("https://x", (0, 0), opener([b"<html>try later</html>", b"{}"]))("data/a.json") == b"{}"
     with pytest.raises(Unreadable, match="data/a.json could not be read from the live site after 3 tries: HTTP 502"):
         fetcher("https://x", (0, 0), opener([http(500), http(502), http(502)]))("data/a.json")
     with pytest.raises(NotThere):
@@ -212,6 +237,7 @@ def test_the_command_and_the_export_carry_a_wording_over_two_builds(tmp_path: Pa
         db.execute("UPDATE section SET text = 'Nå står det noe annet.' WHERE id = ?", (S1,))
     night(2)
     last = night(3)
+    assert "1 earlier wordings kept" in capsys.readouterr().out
     page = json.loads((last / "data" / "section_versions" / f"{LAW.replace(':', '-')}.json").read_text("utf-8"))
     assert [v["text"] for v in page["sections"][S1]] == [old]
     assert json.loads((last / "data" / "section_versions.json").read_text("utf-8"))["days"][0]["changed"] == {LAW: [S1]}

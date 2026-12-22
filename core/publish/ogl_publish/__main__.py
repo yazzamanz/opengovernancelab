@@ -182,12 +182,12 @@ def _history(args: argparse.Namespace) -> int:
 
     live = args.live.strip()
     try:
-        history = advance(open_readonly(args.database), pack_checksums([args.laws, args.forskrifter]), reader_checksum(Path.cwd()), fetcher(live) if live else None, new_site=args.first)
+        history, began = advance(open_readonly(args.database), pack_checksums([args.laws, args.forskrifter]), reader_checksum(Path.cwd()), fetcher(live) if live else None, new_site=args.first)
     except Unreadable as error:
         print(f"[history] stopped, so that no earlier wording is lost: {error}", file=sys.stderr)
         return 1
     args.out.write_text(json.dumps(history, ensure_ascii=False, sort_keys=True, separators=(",", ":")), "utf-8")
-    print(summary(history, began=not history["days"] and not history["versions"]))
+    print(summary(history, began))
     return 0
 
 
