@@ -15,6 +15,7 @@ BRREG = "Kilde: Brønnøysundregistrene, Oppgaveregisteret. Lisensen for dette d
 LOVTIDEND = "Kilde: Lovdata, Norsk Lovtidend avd. I (Lovdatas åpne data)."
 STORTINGET = "Kilde: Stortinget, data.stortinget.no (NLOD)."
 SSB = "Kilde: Statistisk sentralbyrå, KOSTRA (tabell 12367, 12364, 14522, 11980, 12275, 12003) og befolkning."
+REGJERINGEN = "Kilde: regjeringen.no"
 FDK = "Kilde: Digitaliseringsdirektoratet, Felles datakatalog (data.norge.no)."
 DRAFTS = "Utkast skrevet av en språkmodell, med sitater fra Lovdatas data."
 LOVDATA = "Inneholder data under Norsk lisens for offentlige data (NLOD 2.0) tilgjengeliggjort av Stiftelsen Lovdata."
@@ -22,7 +23,7 @@ LOVDATA = "Inneholder data under Norsk lisens for offentlige data (NLOD 2.0) til
 
 def _build(args: argparse.Namespace) -> int:
     # The steps read the sources and need the parser; loading and serving a build do not, so they are imported here.
-    from .steps import changedsections, changes, duties, euacts, forms, inforcedecrees, kor, kostrafunctions, lawcases, lawgraph, modeltext, origin, reporting, rundskrivcomments, screening, servicecosts, services, supervision
+    from .steps import changedsections, changes, duties, euacts, forms, hearings, inforcedecrees, kor, kostrafunctions, lawcases, lawgraph, modeltext, origin, reporting, rundskrivcomments, screening, servicecosts, services, supervision
 
     steps = [lawgraph.run, euacts.run, changes.run]
     if args.forms or args.form_links:
@@ -51,6 +52,9 @@ def _build(args: argparse.Namespace) -> int:
         inputs.append(Input(name=inforcedecrees.INPUT, path=str(args.in_force_decrees), source="lovdata-lovtidend", licence="NLOD-2.0 (not stated for these files by the publisher)",
                             licence_verified=False, attribution=LOVTIDEND, content_sha256=inforcedecrees.records_sha256(args.in_force_decrees), sha256_covers=inforcedecrees.COVERS))
         steps.append(inforcedecrees.run)
+    if args.ministry_consultations and not args.storting_hearings:
+        print("--ministry-consultations needs --storting-hearings: one step reads both", file=sys.stderr)
+        return 2
     if args.law_cases and not args.law_origin:
         print("--law-cases needs --law-origin: a case is set next to the act Lovtidend names for its law decision", file=sys.stderr)
         return 2
@@ -119,6 +123,16 @@ def _build(args: argparse.Namespace) -> int:
                                 attribution=publisher.attribution, content_sha256=rundskrivcomments.records_sha256(path), sha256_covers=rundskrivcomments.COVERS))
     if args.rundskriv_comments or args.udir_guidance or args.nav_guides or args.nav_statements:
         steps.append(rundskrivcomments.run)  # one table for all of them
+    for name, path, terms in (
+            (hearings.HEARINGS, args.storting_hearings, dict(source="stortinget", licence="NLOD", licence_verified=True, attribution=STORTINGET)),
+            # regjeringen.no states no licence for text, so none is marked as verified (rule 6). The owner said yes to this feed on 22 December 2026.
+            # An empty file is a night the feed did not answer: the build then has no such table, and the page says so.
+            (hearings.CONSULTATIONS, args.ministry_consultations if args.ministry_consultations and args.ministry_consultations.stat().st_size else None,
+             dict(source="regjeringen.no", licence=None, licence_verified=False, attribution=REGJERINGEN))):
+        if path:
+            inputs.append(Input(name=name, path=str(path), content_sha256=hearings.records_sha256(path), sha256_covers=hearings.COVERS, **terms))
+    if args.storting_hearings:
+        steps.append(hearings.run)  # after services and duties: it reads the words against both
     if args.model_drafts:
         # Texts a language model wrote earlier, each let in only through the gate (issue #256). They are marked as AI and
         # unreviewed; no model is called here. No publisher states a licence for the file, so it is not marked as verified (rule 6).
@@ -216,6 +230,8 @@ def main(argv: list[str] | None = None) -> int:
     build.add_argument("--law-origin", type=Path, help="law_origin.jsonl from python -m lovtidend origin, run on Lovdata's packs of Norsk Lovtidend avd. I")
     build.add_argument("--in-force-decrees", type=Path, help="in_force_decrees.jsonl from python -m lovtidend in-force, run on the same packs")
     build.add_argument("--law-cases", type=Path, help="the stortinget_law_cases_{session}.jsonl files of python -m stortinget law-cases, put together in one file")
+    build.add_argument("--storting-hearings", type=Path, help="the stortinget_hearing_list_{session}.jsonl files of python -m stortinget hearings --list-only, put together in one file")
+    build.add_argument("--ministry-consultations", type=Path, help="consultation_feed.jsonl from python -m regjeringen consultation-feed; needs --storting-hearings. An empty file means the feed was not read")
     build.add_argument("--service-area-links", type=Path, help="group_links.jsonl from core/ontology/lab/run_kommune_groups.py: sections set next to service areas, unreviewed")
     build.add_argument("--kommune-costs", type=Path, help="kommune_service_costs.jsonl from core/ontology/lab/run_kommune_costs.py: KOSTRA accounts and users per service area")
     build.add_argument("--service-types", type=Path, help="service_types.jsonl from python -m ogl_ontology.services: the project's draft list of the services of kommuner")

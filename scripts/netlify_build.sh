@@ -145,6 +145,27 @@ wc -l "$WORK/origin/law_origin.jsonl"
 # lag behind them.
 "$PYTHON" -m lovtidend in-force "${lovtidend_packs[@]}" --out "$WORK/in-force" > "$WORK/in-force.log"
 
+# What is open for input (issues #121 and #162). Stortinget's lists of committee hearings for the same two sessions, one request
+# each. The ministries' 100 newest consultations, from the RSS feed regjeringen.no offers, in one request. The owner said yes to
+# these lines and to the feed on 22 Dec 2026. The site refuses programs its other pages, so if the feed does not answer one night
+# the site is published without those consultations and the page says so. Set OGL_HEARINGS_DIR to a folder that already holds
+# stortinget_hearing_list_{session}.jsonl and consultation_feed.jsonl to build without asking.
+step "hearings and consultations (Stortinget, regjeringen.no)"
+HEARDIR="${OGL_HEARINGS_DIR:-$WORK/hearings}"
+mkdir -p "$HEARDIR"
+if ! ls "$HEARDIR"/stortinget_hearing_list_*.jsonl > /dev/null 2>&1; then
+  for session in $("$PYTHON" -c "import datetime; d = datetime.date.today(); y = d.year if d.month >= 10 else d.year - 1; print(f'{y - 1}-{y} {y}-{y + 1}')"); do
+    "$PYTHON" -m stortinget hearings "$session" --list-only --out "$HEARDIR" >> "$WORK/hearings.log"
+  done
+fi
+cat "$HEARDIR"/stortinget_hearing_list_*.jsonl > "$WORK/storting_hearings.jsonl"
+if [ ! -s "$HEARDIR/consultation_feed.jsonl" ] && ! "$PYTHON" -m regjeringen consultation-feed --out "$HEARDIR" > "$WORK/consultation-feed.log" 2>&1; then
+  tail -n 5 "$WORK/consultation-feed.log"
+  echo "The feed of regjeringen.no could not be read: the page goes out without the ministries' consultations" >&2
+  : > "$HEARDIR/consultation_feed.jsonl"
+fi
+wc -l "$WORK/storting_hearings.jsonl" "$HEARDIR/consultation_feed.jsonl"
+
 # Users and cost of service areas (issue #18). SSB's open API gives the residents by age, the users KOSTRA counts and the
 # kommuner's accounts for the latest year (about a minute and a half). This project's own links from a section to a service
 # area are then looked up in tonight's pack of laws, and the accounts are put on the lines of cost. The links are
@@ -246,6 +267,7 @@ rm -rf "$WORK/builds" "$WORK/served" dist
   --duties "$WORK/duties/kommune_duty_sections.jsonl" \
   --kor-duties "$KORDIR/kor_duties.jsonl" --kor-links "$WORK/kor-links/service_law_links_asserted.jsonl" \
   --law-origin "$WORK/origin/law_origin.jsonl" --law-cases "$WORK/storting_law_cases.jsonl" \
+  --storting-hearings "$WORK/storting_hearings.jsonl" --ministry-consultations "$HEARDIR/consultation_feed.jsonl" \
   --in-force-decrees "$WORK/in-force/in_force_decrees.jsonl" \
   --service-area-links "$WORK/service-areas/group_links.jsonl" --kommune-costs "$WORK/service-areas/kommune_service_costs.jsonl" \
   --service-types "$WORK/service-types/service_types.jsonl" --catalogue-services "$FDKDIR/fdk_services.jsonl" \

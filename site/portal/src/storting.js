@@ -19,7 +19,7 @@ async function lawDecisionsView() {
   visit("Fra forslag til vedtak");
   show(trailBar(), el("p", { class: "overline" }, "Fra forslag til vedtak"), el("h1", { class: "small" }, "Lovvedtak og saken bak dem i Stortinget"),
     el("p", { class: "lead" }, number(body.page.law_decisions) + " lovvedtak, nyeste først. For hvert vedtak: forslaget, komiteens innstilling, behandlingen i Stortinget og voteringene, slik Stortinget selv oppgir dem."),
-    el("p", { class: "soft" }, sessionsRead(body.page.sessions_read), " Høringen før forslaget er ikke koblet på ennå."),
+    el("p", { class: "soft" }, sessionsRead(body.page.sessions_read), " Departementets høring før forslaget er ikke koblet på ennå. ", link("horinger", "Se høringene som er åpne nå"), "."),
     caveats(body), wrap);
   foot(body);
 }
@@ -45,6 +45,7 @@ async function lawDecisionView(id) {
     c.summary ? el("details", {}, el("summary", {}, "Stortingets korte omtale av vedtaket"), el("p", { class: "soft", style: "white-space:pre-line" }, c.summary)) : null,
     el("h3", {}, "Dokumentene i saken (" + number(c.documents.length) + ")"),
     el("ul", { class: "list" }, c.documents.map(p => el("li", {}, p.url ? el("a", { href: p.url, rel: "noopener" }, p.text) : p.text, el("span", { class: "tag", style: "margin-left:8px" }, DOCUMENT_KIND[p.kind] || p.kind)))),
+    caseHearings(c.hearings),
     el("h3", {}, "Behandlingen, dato for dato (" + number(c.events.length) + ")"),
     el("p", { class: "soft" }, "Trinnene heter det Stortinget kaller dem."),
     // Stortinget's code for each event (REFS, BEH1LOV, …) is not explained by Stortinget and is not shown as text (issue #224);
@@ -61,7 +62,7 @@ async function lawDecisionView(id) {
         : el("p", { class: "soft" }, "Ingen lov i Norsk Lovtidend oppgir dette vedtaket i dataene. Det sier ikke at vedtaket ikke ble til en lov: den kan være kunngjort etter at filene ble hentet.")),
     d.cases.length > 1 ? el("p", { class: "soft" }, "Stortinget nevner vedtaket i " + number(d.cases.length) + " saker. Alle står under.") : null,
     d.cases.map(oneCase),
-    el("p", { class: "soft" }, "Høringen før forslaget er ikke koblet på ennå. ", sessionsRead(d.sessions_read)),
+    el("p", { class: "soft" }, "Departementets høring før forslaget er ikke koblet på ennå. ", sessionsRead(d.sessions_read)),
     caveats(body));
   foot(body);
 }

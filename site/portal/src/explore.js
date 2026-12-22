@@ -549,8 +549,7 @@ const exploreView = (() => {
     }
     // A change in the strip that has focus is brought wholly into the strip: the browser leaves one that shows a sliver at the edge.
     root.querySelector(".tick").addEventListener("focusin", e => e.target.scrollIntoView({ block: "nearest", inline: "nearest" }));
-    $("hear").addEventListener("click", () => modal("Høringer", [el("p", {}, "Høringer er ikke med i bygget ennå. Prosjektet har lesere for regjeringen.no (departementenes høringer) og for Stortingets datatjeneste (komitéhøringer), men bygget som denne siden leser, har dem ikke."),
-      el("p", {}, "Når høringene er med i bygget, kommer de i båndet med sin egen dato fra kilden: høringsfristen eller datoen for komitéhøringen.")]));
+    $("hear").addEventListener("click", () => { location.hash = "horinger"; });
     root.addEventListener("keydown", e => { if (e.key === "Escape" && $("modal").classList.contains("open")) { e.stopPropagation(); closeModal(); } });
     $("zin").addEventListener("click", () => zoom(1.3));
     $("zout").addEventListener("click", () => zoom(1 / 1.3));

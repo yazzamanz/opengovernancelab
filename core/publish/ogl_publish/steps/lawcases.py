@@ -25,7 +25,8 @@ index or count is made per person.
 documented, so such a count is empty here and the page says that Stortinget gives no count. It is never read as
 "nobody" and never as "everybody".
 
-**The consultation is not here.** The government's consultation pages are not read in a build yet.
+**The consultation is not here.** No source says which of the ministries' consultations led to which proposal. The
+committees' own hearings are in ``steps/hearings.py``.
 """
 
 from __future__ import annotations

@@ -207,6 +207,39 @@ def run_law_cases(out: Path, session: str, get: api.Get = api.http_get, retrieve
     return manifest
 
 
+def run_hearing_list(out: Path, session: str, get: api.Get = api.http_get, retrieved_at: str | None = None) -> dict:
+    """The session's list of hearings and nothing more, in one request: no programme and no input, so no one who took part."""
+    api.check_session(session)
+    retrieved_at = retrieved_at or datetime.now(timezone.utc).strftime(STAMP_FORMAT)
+    address = api.url("horinger", sesjonid=session)
+    provenance = {"source": "stortinget", "source_url": address, "licence": LICENCE["claimed"], "attribution": LICENCE["attribution"], "retrieved_at": retrieved_at}
+    listed = []
+    for row in sorted(api.read(get(address), "horinger_liste"), key=lambda r: r["id"]):
+        try:
+            hearing = hearings.build_hearing(row, [], [], session, provenance, set())
+        except (KeyError, ValueError, TypeError) as error:
+            raise api.SourceError(f"hearing {row.get('id')} could not be read: {type(error).__name__}: {error}") from error
+        # Not asked for, so left out: an empty list would say that nobody took part.
+        listed.append({k: v for k, v in hearing.items() if k not in ("programme", "organisations_on_the_programme", "inputs")})
+    failures = []
+    if len({h["id"] for h in listed}) != len(listed):
+        failures.append("duplicate_ids")
+    if any(h["status"] is None or h["hearing_type"] is None for h in listed):
+        failures.append("unknown_hearing_code")
+    body = "".join(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n" for r in listed).encode()
+    name = f"stortinget_hearing_list_{session}.jsonl"
+    out.mkdir(parents=True, exist_ok=True)
+    (out / name).write_bytes(body)
+    manifest = {
+        "connector": "stortinget", "connector_version": __version__, "retrieved_at": retrieved_at, "session": session, "calls": 1,
+        "hearings": len(listed), "written": sum(h["written"] for h in listed), "by_state_as_written": dict(sorted(Counter(str(h["state_as_written"]) for h in listed).items())),
+        "not_asked_for": "the programmes and the inputs", "licence": LICENCE, "outputs": {name: {"sha256": hashlib.sha256(body).hexdigest(), "bytes": len(body)}},
+        "failures": failures, "ok": not failures,
+    }
+    (out / f"stortinget_hearing_list_{session}.manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2, sort_keys=True) + "\n")
+    return manifest
+
+
 def run_hearings(out: Path, session: str, get: api.Get = api.http_get, retrieved_at: str | None = None,
                  pause: float = PAUSE_SECONDS) -> dict:
     api.check_session(session)
@@ -309,11 +342,12 @@ def main(argv: list[str] | None = None) -> int:
     heard = commands.add_parser("hearings", help="the committee hearings of one session and who took part")
     heard.add_argument("session", help="for example 2025-2026")
     heard.add_argument("--out", type=Path, required=True)
+    heard.add_argument("--list-only", action="store_true", help="one request: the hearings, their cases and dates, without who took part")
     heard.add_argument("--retrieved-at")
     args = parser.parse_args(argv)
     try:
         if args.command == "hearings":
-            manifest = run_hearings(args.out, args.session, retrieved_at=args.retrieved_at)
+            manifest = (run_hearing_list if args.list_only else run_hearings)(args.out, args.session, retrieved_at=args.retrieved_at)
         elif args.command == "law-cases":
             manifest = run_law_cases(args.out, args.session, retrieved_at=args.retrieved_at)
         else:
