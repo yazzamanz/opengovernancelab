@@ -3,7 +3,7 @@ title: "One product for seven personas: a UI concept for Lovgraf Norge on office
 type: design
 date: 2026-12-21
 status: proposed
-source: "the owner's request on 21 Dec 2026 ('optimize the user surfaces for the key personas; start with exploring the whole scope to make a total concept that makes sense'); a walk of every route of the live portal at 1920, 1440 and 375 px on 21 Dec 2026, and a read of the portal source, the persona research and the backlog, by a UI session (AI). No interviews and no user test."
+source: "the owner's request on 21 Dec 2026 ('optimize the user surfaces for the key personas; start with exploring the whole scope to make a total concept that makes sense'); a walk of every route of the live portal at 1920, 1440 and 375 px on 21 Dec 2026, and a read of the portal source, the persona research and the backlog, by a UI session (AI). No interviews and no user test.; the owner's word on the five working answers on 22 Dec 2026, as recorded by the UI session (PR #404); the owner's principle of 22 Dec 2026 on AI analysis with people in control, written in by a project session (AI)"
 related:
   issues: [159, 160, 161, 162, 163, 164, 181, 185, 201, 202, 226, 256, 257, 266, 267, 281, 296, 297, 298, 299, 300, 301, 302, 303, 304, 305, 306, 307, 308, 316, 318]
   prs: []
@@ -15,6 +15,8 @@ depends_on: "issue #281 (the layout shell on office screens, with another builde
 The portal answers each persona's question somewhere, and makes most of them hard to reach. This note proposes one frame that every page shares: navigation by the five things the data holds, a start page that opens with search and tasks, one page template for every law, section, service, kommune and form, and Utforsk and Lovlab as two tools that open from any of those pages. Nothing in it needs a new source, a new dependency or a run-time call. It ends in sixteen small steps, each its own issue and pull request.
 
 Everything under "What the live site shows" was measured or read on the live site (`forvaltningstvilling.netlify.app`, data read 19.12.2026) on 21 December 2026 with a scripted browser. The screenshots are in [`2026-12-21-ui-concept-personas/`](2026-12-21-ui-concept-personas/). Those named "-1920" were taken at 1920×1080 and scaled to 1440 px wide to keep the folder small. The figures are the portal's as of that day, before pull request #311 widened the layout on office screens; several of the widths and heights below have changed since. The proposals are this session's judgement. No user has tested them, and the persona research they build on has no interviews either (issue #166).
+
+**Added 22 Dec 2026: AI analysis comes first on a persona's page.** The owner set the principle that the portal is more than a static one: it summarises what is going on, points out significant changes and the decisions they call for, and proposes alternatives across fields, with people in control. It stands in [AGENTS.md](../../AGENTS.md#what-we-build-ai-analysis-with-people-in-control). Sections 2, 6 and 8 below are changed to match it. How the summary looks in detail is not designed here.
 
 A note on order. Issue #267 puts portal and UX work at priority 3, after measuring what the graph gets right. The owner asked for this concept the same day. The steps below are sized so they can be taken between the priority 1 items, and none of them changes data.
 
@@ -110,8 +112,9 @@ A law, a section, a service type, a service area, a kommune, a law decision and 
 
 1. **Head:** one breadcrumb (where the thing sits, never the reader's history), the kind of thing, its name in plain words, the status tags, and "Data lest {dato}".
 2. **Key facts:** three to five counts for this thing, each a link to its list further down. These are real counts from the build, as today's tiles and lab layers are.
-3. **Main column:** the content. Prose and law text at a reading width; lists as tables.
-4. **Side rail** (on wide screens; below the content on narrow ones):
+3. **"Det viktigste nå"** (working title; on the pages made for a persona, first of all the kommune page): a KI block (section 6) that says in a few sentences what is going on, which significant changes this reader should know of, and which decisions they call for, then the alternatives with what speaks for and against each. It stands above the lists, on the first screen, and the key facts it builds on stand beside it or right above it.
+4. **Main column:** the content. Prose and law text at a reading width; lists as tables.
+5. **Side rail** (on wide screens; below the content on narrow ones):
    - "Ta med videre" (copy as note, and to the reader's own assistant);
    - "Åpne i Utforsk" and "Prøv i Lovlab", with this thing chosen;
    - "Slik er dette laget": today's "Les dette først" text, folded, with the sources;
@@ -208,12 +211,14 @@ The portal has three kinds of content, and a reader must be able to tell them ap
 |---|---|---|
 | Source text and measured figures | law text, SSB's accounts, Stortinget's votes | plain, with a source line |
 | Drafts a program or an AI session made as data | service types, duty candidates, the links to service areas | the row or page carries "Ikke validert"; as today |
-| Text a model wrote | today: "Prosjektets begrunnelse" and "Det prosjektet selv er usikker på" on a service type; later: answers (issue #201), simplification proposals (#202), summaries of reports (#266) | the **KI block**, below |
+| Text a model wrote | today: "Prosjektets begrunnelse" and "Det prosjektet selv er usikker på" on a service type; later: answers (issue #201), simplification proposals (#202), summaries of reports (#266), and the summary, points to notice and alternatives on a persona's page | the **KI block**, below |
 
 The KI block:
 
 - **Is a box of its own**, with a dashed border and a tinted head row that no other component uses. It is never laid out as a key fact, a law quote or a table of counts.
 - **Says in its head, in words:** the kind ("Forslag fra KI", "Svar fra KI", "Oppsummert av KI"), the model and version, the date, and "Ikke validert". The same line is repeated at the foot of a long block.
+- **Keeps analysis and proposal apart.** What AI reads out of the facts stands under "Analyse fra KI", what it suggests under "Forslag fra KI". A fact quoted in the block keeps its source link and its exact figure.
+- **Offers more than one way.** A proposal shows at least two alternatives, from different fields where the matter allows, with what speaks for and against each. The reader chooses.
 - **Links every claim to its ground.** Each sentence or point ends in numbered links to the sections, documents or figures it rests on, listed under the text.
 - **Keeps minority positions.** A summary of many voices has a part "Syn som skiller seg ut", listed apart and never folded away by default.
 - **Decides nothing.** It has no button that changes data. Its only actions are "Si hva som stemmer og ikke stemmer" (the report form, kind "Faglig vurdering") and copy.
@@ -280,7 +285,9 @@ Issue #257 then runs the battery per route (keyboard, axe-core in the test brows
 - the search field's memory of the last query on other pages;
 - the report form at the foot of every page (a link in the rail opens it; the form stays on its own route).
 
-**Not built, by rule:** a suggestion of what to cut, a statutory minimum cost, a league table of kommuner, a score for burden or automation, an urgency label from a model, and pasting a draft for a model to judge.
+**Not built, by rule:** a statutory minimum cost, a league table of kommuner, a score for burden or automation, a bare urgency label from a model, and pasting a draft for a model to judge.
+
+**Changed 22 Dec 2026:** this list used to include "a suggestion of what to cut". Under the owner's principle a model may propose what to change, simplify or stop, as one of several alternatives in a KI block with its sources. A model may also point out what the reader should look at first, inside a KI block with its head line and "Ikke validert", when it says why and shows the source; a label such as "Haster" with no reason is still not built.
 
 ## 9. The plan: sixteen steps, one issue and one pull request each
 
@@ -324,7 +331,7 @@ Each step ships alone, adds no dependency, and has a test for the behaviour it c
 
 Only D1 (one field on the service type rows) and C3 (one new file from a new source) change data; the others do not.
 
-**Order.** T1 comes first, because every later step is styled from its tokens. B2 comes next (a working answer, see the end of this note): it turns a failing persona task into a passing one. Then A1 to A5, the rest of B, C and D. A1 touches no colours and can go in beside T1.
+**Order.** T1 comes first, because every later step is styled from its tokens. B2 comes next (confirmed by the owner, see the end of this note): it turns a failing persona task into a passing one. Then A1 to A5, the rest of B, C and D. A1 touches no colours and can go in beside T1.
 
 Two things came up while the prototype was built on the build's own files, and are written into the steps they concern:
 
@@ -342,11 +349,11 @@ Two things came up while the prototype was built on the build's own files, and a
 
 A clickable prototype of the frame exists as a private page with the owner: the menu, the start page, the page template with its rail, the shared table, "Vis som" on every page, the KI block, day and night, and Utforsk as a force graph with its list. It is marked as a prototype on every page and holds only data from the build of 19.12.2026. It has no full-text search, Lovlab, law decision page, section history or report form.
 
-## Questions for the owner, with working answers
+## Questions for the owner, with the answers
 
-The answers below are **working answers from the operator session, pending the owner** (21 Dec 2026). They are not the owner's decisions; the owner can overrule each.
+The answers below began as working answers from the operator session (21 Dec 2026). On 22 Dec 2026 the owner told the UI session that made this change (PR #404; the same session that wrote this note on 21 Dec): "the working answers stand, keep going". This is that session's record of the owner's words, not the owner's own text.
 
-| Question | Working answer |
+| Question | Answer |
 |---|---|
 | Are the five menu names right: Lover, Tjenester, Kommune, Stortinget, Skjemaer? | Yes. |
 | May the count tiles leave the top of the start page for "Om dataene"? | Yes. The real counts of what is in view also stand in Utforsk's slim top bar. |

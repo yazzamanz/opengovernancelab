@@ -63,13 +63,18 @@ def main(argv: list[str]) -> int:
             requests += [("/duties", {"kind": kind, "limit": 200}), (f"/documents/{most[0]}/duties", {"limit": 200}), (f"/sections/{most[1]}/duties", {})]
         requests += [("/duties", {"limit": 200}), ("/screening", {"by": "duty_candidates", "limit": 200})]
     whole = []  # routes whose whole answer must be the same from the folder and from the database
+    if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'in_force_decree'").fetchone():
+        for lov_id, number, on in db.execute('SELECT d.lov_id, s.number, s.id FROM "in_force_decree" AS i JOIN "document" AS d ON d.id = i.document_id '
+                                                    'JOIN "section" AS s ON s.document_id = d.id ORDER BY i.state IS NULL, s.id LIMIT 1'):
+            requests += [(f"/documents/law:{lov_id}", {}), (f"/sections/{on}", {})]
+            whole.append(("/cite", {"q": f"LOV-{lov_id} § {number}"}))
     if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'act_origin'").fetchone():
         noted = db.execute('SELECT c.section_id, c.document_id FROM "section_change" AS c JOIN "act_origin" AS o ON o.act_id = c.act_id WHERE c.section_id IS NOT NULL '
                            'GROUP BY c.section_id ORDER BY COUNT(*) DESC, c.section_id LIMIT 1').fetchone()
         a_law = db.execute('SELECT act_id FROM "act_origin" WHERE in_build = 1 ORDER BY act_id DESC LIMIT 1').fetchone()[0]
         old = db.execute("SELECT id FROM document WHERE kind = 'law' AND id < 'law:2001' ORDER BY id LIMIT 1").fetchone()[0]
         last = db.execute('SELECT c.document_id FROM "document_change" AS c JOIN "act_origin" AS o ON o.act_id = c.act_id ORDER BY c.document_id LIMIT 1').fetchone()[0]
-        whole = [(f"/sections/{noted[0]}/changes", {}), (f"/documents/{a_law}/origin", {}), (f"/documents/{old}/origin", {}), (f"/documents/{last}/changes", {})]
+        whole += [(f"/sections/{noted[0]}/changes", {}), (f"/documents/{a_law}/origin", {}), (f"/documents/{old}/origin", {}), (f"/documents/{last}/changes", {})]
         if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'storting_case_decision'").fetchone():
             most_votes = db.execute('SELECT n.law_decision_id FROM "storting_case_decision" AS n JOIN "storting_case" AS c ON c.id = n.case_id ORDER BY c.votes DESC, n.law_decision_id LIMIT 1').fetchone()[0]
             two_cases = db.execute('SELECT law_decision_id FROM "storting_case_decision" GROUP BY law_decision_id ORDER BY COUNT(*) DESC, law_decision_id LIMIT 1').fetchone()[0]
@@ -93,26 +98,33 @@ def main(argv: list[str]) -> int:
                       (f"/documents/{old}/changed-sections", {})]
             whole += [("/changed-sections", {"on": on, "limit": 200}) for on, table in (("forms", "form_link"), ("service-types", "service_type"), ("duties", "duty_candidate"))
                       if db.execute("SELECT 1 FROM sqlite_master WHERE name = ?", (table,)).fetchone()]
-        requests += whole
+    if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'section_change_marking'").fetchone():
+        # a section with an act that marks it while its note leaves the act out (issue #206), and one whose note names every act that marks it
+        for in_note in (0, 1):
+            found = db.execute('SELECT section_id FROM "section_change_marking" WHERE in_note = ? ORDER BY section_id LIMIT 1', (in_note,)).fetchone()
+            if found:
+                whole.append((f"/sections/{found[0]}/changes", {}))
     if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'supervision_power'").fetchone():
         most = db.execute('SELECT section_id FROM "supervision_power" GROUP BY section_id ORDER BY COUNT(*) DESC, section_id LIMIT 1').fetchone()
         power_section = most[0] if most else section   # a build may have the table and no row; the answers must still be the same
         supervision = [("/supervision-powers", {"limit": 200}), ("/supervision-powers", {"over": "kommune", "limit": 200}),
                        ("/supervision-powers", {"power": "sanction", "limit": 50, "after": "50"}), (f"/sections/{power_section}/supervision-powers", {})]
         whole += supervision
-        requests += supervision
     if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'reporting_duty'").fetchone():
         first = db.execute('SELECT section_id FROM "reporting_duty" ORDER BY id LIMIT 1').fetchone()
         reporting = [("/reporting-duties", {"limit": 200}), ("/reporting-duties", {"asks_for": "report", "recipient": "state", "limit": 200}),
                      ("/reporting-duties", {"kind": "forskrift", "limit": 50, "after": "50"}), (f"/sections/{first[0] if first else section}/reporting-duties", {})]
         whole += reporting
-        requests += reporting
     if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'kor_link'").fetchone():
         named = db.execute('SELECT to_id, to_document_id FROM "kor_link" WHERE to_kind = \'section\' GROUP BY to_id ORDER BY COUNT(*) DESC, to_id LIMIT 1').fetchone()
         registered = [("/kor-duties", {"limit": 200}), ("/kor-duties", {"limit": 20, "after": "20"})]
         registered += [(f"/sections/{named[0]}/kor-duties", {"limit": 200}), (f"/documents/{named[1]}/kor-duties", {"limit": 5})] if named else []
         whole += registered
-        requests += registered
+    if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'section_kostra_indicator'").fetchone():
+        tied = db.execute('SELECT section_id FROM "section_kostra_indicator" ORDER BY section_id LIMIT 1').fetchone()
+        indicators = [(f"/sections/{on}/kostra-indicators", {}) for on in ([tied[0]] if tied else []) + [section]]
+        whole += indicators
+    requests += whole
     with tempfile.TemporaryDirectory() as scratch:
         wanted = Path(scratch) / "requests.json"
         wanted.write_text(json.dumps(requests), "utf-8")
@@ -139,12 +151,14 @@ def main(argv: list[str]) -> int:
         elif (route, params) in whole:
             if any(mine.get(k) != theirs.get(k) for k in ("data", "caveats", "caveats_nb", "provenance", "statements")):
                 wrong.append(f"{route}: the answer differs")
+            if route.startswith("/sections/") and route.endswith("/changes") and mine.get("page") != theirs.get("page"):
+                wrong.append(f"{route}: the year from which every act marks its changes differs")
             if route in ("/catalogue-services", "/changed-sections", "/supervision-powers", "/reporting-duties", "/kor-duties") and mine["page"] != theirs["page"]:
                 wrong.append(f"{route} {params}: the page differs")
             if route == "/law-decisions" and any(mine["page"].get(k) != theirs["page"].get(k) for k in ("sessions_read", "law_decisions", "next_after")):
                 wrong.append(f"{route}: the sessions read, the number of law decisions or the next page differ")
         elif isinstance(theirs["data"], dict):
-            for key in ("id", "title", "number", "text", "sections", "referred_by", "legal_basis", "legal_bases"):
+            for key in ("id", "title", "number", "text", "sections", "referred_by", "legal_basis", "legal_bases", "document", "in_force_decrees"):
                 if key in theirs["data"] and mine["data"].get(key) != theirs["data"][key]:
                     wrong.append(f"{route}: {key} differs")
         elif route == "/search":

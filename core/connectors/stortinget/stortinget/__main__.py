@@ -8,7 +8,7 @@ and ``stortinget_{session}.manifest.json``.
 
 ``law-cases`` asks for every law case of the session one by one, with its votes (and for every case of
 another type whose reference names a law decision), and for the session's
-lists of law decisions and law remarks. Two calls per case, with a pause between calls. It writes
+lists of law decisions and law remarks. Two calls per case, at most 86 a minute. It writes
 ``stortinget_law_cases_{session}.jsonl``, ``stortinget_publications_{session}.jsonl`` and
 ``stortinget_law_cases_{session}.manifest.json``.
 
@@ -30,6 +30,7 @@ import json
 import sys
 import time
 from collections import Counter
+from collections.abc import Callable
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -104,7 +105,26 @@ def run(out: Path, session: str, get: api.Get = api.http_get, retrieved_at: str 
 
 LAW_CASE_TYPE = 3  # the number the JSON answer gives a law case (lovsak)
 PUBLICATION_LISTS = ("lovvedtak", "lovanmerkning")
-PAUSE_SECONDS = 0.7  # the service allows 100 calls a minute
+PAUSE_SECONDS = 0.7  # the service allows 100 calls a minute; this is at most 86
+
+
+class Paced:
+    """One call at a time, each begun at least ``pause`` seconds after the one before was begun.
+
+    The service counts calls, not the quiet between them, so the time an answer takes is part of the pause. An answer that
+    takes longer than the pause is followed by the next call at once: there is never more than one call open."""
+
+    def __init__(self, get: api.Get, pause: float, clock: Callable[[], float] = time.monotonic, sleep: Callable[[float], None] = time.sleep):
+        self.get, self.pause, self.clock, self.sleep = get, pause, clock, sleep
+        self.calls = 0
+        self.began = 0.0
+
+    def __call__(self, address: str) -> bytes:
+        if self.calls and (left := self.began + self.pause - self.clock()) > 0:
+            self.sleep(left)
+        self.calls += 1
+        self.began = self.clock()
+        return self.get(address)
 
 
 def _one(body: bytes, what: str) -> dict:
@@ -118,14 +138,7 @@ def run_law_cases(out: Path, session: str, get: api.Get = api.http_get, retrieve
                   pause: float = PAUSE_SECONDS) -> dict:
     api.check_session(session)
     retrieved_at = retrieved_at or datetime.now(timezone.utc).strftime(STAMP_FORMAT)
-    calls = 0
-
-    def fetch(address: str) -> bytes:
-        nonlocal calls
-        if calls and pause:
-            time.sleep(pause)
-        calls += 1
-        return get(address)
+    fetch = Paced(get, pause)
 
     def provenance(address: str, body: bytes, **more: str) -> dict:
         return {"source": "stortinget", "source_url": address, "source_sha256": hashlib.sha256(body).hexdigest(),
@@ -173,7 +186,7 @@ def run_law_cases(out: Path, session: str, get: api.Get = api.http_get, retrieve
         outputs[f"stortinget_{label}_{session}.jsonl"] = {"sha256": hashlib.sha256(body).hexdigest(), "bytes": len(body)}
     manifest = {
         "connector": "stortinget", "connector_version": __version__, "retrieved_at": retrieved_at, "session": session,
-        "calls": calls, "cases_in_the_sessions_list": len(listed), "cases_read": len(cases),
+        "calls": fetch.calls, "cases_in_the_sessions_list": len(listed), "cases_read": len(cases),
         "law_cases": sum(c["case_type_code"] == LAW_CASE_TYPE for c in cases),
         "cases_of_another_type_that_name_a_law_decision": [
             {"case": c["id"], "case_type": f"{c['case_type_code']} {c['case_type']}", "reference": c["reference"]}
@@ -211,14 +224,7 @@ def run_hearings(out: Path, session: str, get: api.Get = api.http_get, retrieved
                  pause: float = PAUSE_SECONDS) -> dict:
     api.check_session(session)
     retrieved_at = retrieved_at or datetime.now(timezone.utc).strftime(STAMP_FORMAT)
-    calls = 0
-
-    def fetch(address: str) -> bytes:
-        nonlocal calls
-        if calls and pause:
-            time.sleep(pause)
-        calls += 1
-        return get(address)  # an HTTP error raises SourceError: a failed call is never read as an empty list
+    fetch = Paced(get, pause)  # an HTTP error raises SourceError: a failed call is never read as an empty list
 
     listed_address = api.url("horinger", sesjonid=session)
     listed = api.read(fetch(listed_address), "horinger_liste")
@@ -263,7 +269,7 @@ def run_hearings(out: Path, session: str, get: api.Get = api.http_get, retrieved
     oral = [h for h in built if not h["written"]]
     manifest = {
         "connector": "stortinget", "connector_version": __version__, "retrieved_at": retrieved_at, "session": session,
-        "calls": calls, "hearings": len(built), "oral": len(oral), "written": len(built) - len(oral),
+        "calls": fetch.calls, "hearings": len(built), "oral": len(oral), "written": len(built) - len(oral),
         "by_state_as_written": dict(sorted(Counter(str(h["state_as_written"]) for h in built).items())),
         "by_status": dict(sorted(Counter(f"{h['status_code']} {h['status']}" for h in built).items())),
         "by_hearing_type": dict(sorted(Counter(f"{h['hearing_type_code']} {h['hearing_type']}" for h in built).items())),

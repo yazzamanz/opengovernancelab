@@ -40,6 +40,14 @@ async function envelope(data, kind, page, extraCaveats) {
            caveats: [...(extraCaveats || []).map(c => c[0]), ...(build.caveats[kind] || [])],
            caveats_nb: [...(extraCaveats || []).map(c => c[1]), ...(build.caveats_nb[kind] || [])], ...(page ? { page } : {}) };
 }
+// An answer that holds a decree from Lovtidend on entry into force names that source and its caveat too (issue #283).
+const documentHasDecrees = d => !!(d.in_force_decrees || (d.will_be_repealed_by || []).some(r => r.in_force_decree));
+async function withDecrees(body, any) {
+  if (!any) return body;
+  const build = await file("build.json"), more = build.provenance.in_force_decrees || [];
+  return { ...body, provenance: [...body.provenance, ...more].sort((x, y) => (x.input < y.input ? -1 : 1)),
+           caveats: [...(build.caveats.in_force_decrees || []), ...body.caveats], caveats_nb: [...(build.caveats_nb.in_force_decrees || []), ...body.caveats_nb] };
+}
 function paged(rows, params) {
   const limit = Number(params.limit || 50), start = Number(params.after || 0);
   return [rows.slice(start, start + limit), { limit, next_after: start + limit < rows.length ? String(start + limit) : null }];
@@ -153,7 +161,7 @@ async function searchSections(q, limit) {
     const part = await file("search/s-" + Math.floor(n / index.sections_per_file) + ".json");
     const [id, docIndex, number, title] = part[n % index.sections_per_file];
     const d = docs.rows[docIndex];
-    return { id, document_id: d[0], document_title: d[3], document_short_title: d[4], document_in_force_state: d[9] ?? null, number, title, status: null, snippet: null };
+    return { id, document_id: d[0], document_title: d[3], document_short_title: d[4], document_in_force_state: d[9] ?? null, document_in_force_decree: d[11] ?? null, number, title, status: null, snippet: null };
   }));
   const plain = asked.map(w => w.replace(/\*$/, "").toLowerCase());
   const inTitle = r => { const t = wordsOf(r.title); return plain.filter(w => t.some(x => x === w || (asked.includes(w + "*") && x.startsWith(w)))).length; };
@@ -203,12 +211,12 @@ async function searchTitles(q, limit) {
     found.push([(inShort ? 0 : 1) * 1e6 + (r[1] === "law" ? 0 : 1) * 1e5 + words.length, r]);  // short title first, then laws, then the shortest title
   }
   found.sort((x, y) => x[0] - y[0] || (x[1][0] < y[1][0] ? -1 : 1));
-  const rows = found.slice(0, limit).map(([, r]) => ({ id: r[0], kind: r[1], lov_id: r[2], title: r[3], short_title: r[4], in_force_state: r[9] ?? null }));
+  const rows = found.slice(0, limit).map(([, r]) => ({ id: r[0], kind: r[1], lov_id: r[2], title: r[3], short_title: r[4], in_force_state: r[9] ?? null, in_force_decree: r[11] ?? null }));
   const notes = found.length > rows.length ? [[found.length + " titles hold all the words; the first " + rows.length + " are shown.", found.length + " titler har alle ordene; de første " + rows.length + " vises."]] : [];
   const build = await file("build.json");  // titles are not read from the word index, so its caveat on too common words is not theirs
   const body = await envelope(rows, build.caveats.search_titles ? "search_titles" : "search", null, notes);
   body.total = found.length;
-  return body;
+  return withDecrees(body, rows.some(r => r.in_force_decree));
 }
 // A citation such as "matloven § 7", "pbl. §§ 11-9 til 11-11" or "kommuneloven kapittel 20" read as the sections and chapters
 // it names (issues #223, #253, #323). The same rule as the API's cite and resolve_legal_ref (ogl_ontology/ids/citation.py:
@@ -325,7 +333,7 @@ function citeReadings(q) {
 }
 const unbracket = text => String(text || "").replace(/\s*\([^()]*\)\s*$/, "");
 function citeNames(kind, lovId, title, shortTitle) {  // [the document's own names, names read from longer text]
-  const own = new Set(), read = new Set([citeName(title), citeName(unbracket(title))]);
+  const own = new Set(), read = new Set([citeName(title), citeName(unbracket(title)), citeName(unbracket(String(title || "").replace(/\s*\[[^\]]*\]\s*$/, "")))]);
   if (shortTitle) for (const part of [shortTitle, ...shortTitle.split(/\s[–-]\s/)]) { own.add(citeName(part)); own.add(citeName(unbracket(part))); }
   if (shortTitle) {
     own.add(citeName(shortTitle.replace(/\s[–-]\s/g, "-")));  // "Naturmangfoldloven-nml"
@@ -337,7 +345,8 @@ function citeNames(kind, lovId, title, shortTitle) {  // [the document's own nam
     own.add(prefix + lovId.toLowerCase());
     if (lovId.endsWith("-0")) own.add(prefix + lovId.slice(0, -2).toLowerCase());  // a statute Lovdata writes without a number
   }
-  for (const text of [title, shortTitle]) { const bracket = /\(([^()]+)\)\s*$/.exec(text || ""); if (bracket) read.add(citeName(bracket[1])); }
+  // A second short name in square brackets may follow the name in brackets: "(arbeids- og velferdsforvaltningsloven) [Nav-loven]".
+  for (const text of [title, shortTitle]) { const bracket = /\(([^()]+)\)\s*$/.exec(String(text || "").replace(/\s*\[[^\]]*\]\s*$/, "")); if (bracket) read.add(citeName(bracket[1])); }
   own.delete(""); read.delete("");
   return [own, read];
 }
@@ -385,14 +394,15 @@ async function staticCite(q) {
       for (const rank of [0, 1]) if (!matched.length) matched = docs.rows.filter((r, i) => names[i][rank].has(asked));
     if (matched.length) { read = reading; break; }
   }
-  // Laws first, and of two with one name the one in force first (issue #255): the same order as the API's.
-  matched.sort((x, y) => ((x[1] !== "law") - (y[1] !== "law")) || ((x[9] === "not_in_force") - (y[9] === "not_in_force")) || (x[0] < y[0] ? -1 : x[0] > y[0] ? 1 : 0));
+  // Laws first, and of two with one name the one in force first (issues #255 and #283): the same order as the API's.
+  const last = r => r[9] === "not_in_force" && (r[11] || {}).state !== "set";
+  matched.sort((x, y) => ((x[1] !== "law") - (y[1] !== "law")) || (last(x) - last(y)) || (x[0] < y[0] ? -1 : x[0] > y[0] ? 1 : 0));
   const sections = [], chapters = [];
   let shared = false, sharedChapter = false;
   for (const r of matched) {
     const doc = await documentFileByName(r[0]);
     const rows = doc.sections.slice().sort((x, y) => (x.ordinal - y.ordinal) || (x.id < y.id ? -1 : x.id > y.id ? 1 : 0));
-    const about = { document_title: r[3], document_short_title: r[4], document_in_force_state: r[9] ?? null, document_in_force_next: r[10] ?? null };
+    const about = { document_title: r[3], document_short_title: r[4], document_in_force_state: r[9] ?? null, document_in_force_next: r[10] ?? null, document_in_force_decree: r[11] ?? null };
     const own = rows.filter(s => read.numbers.includes(citeCompact(String(s.number || ""))));
     if (own.length > new Set(own.map(s => s.number)).size) shared = true;
     const ids = new Set(own.map(s => s.id));
@@ -403,12 +413,12 @@ async function staticCite(q) {
     chapters.push(...cited.map(c => ({ ...c, ...about })));
   }
   const data = { name: read.name, number: read.numbers[0] ?? null, numbers: read.numbers, range: read.range, chapter_numbers: read.chapters, chapter_range: read.chapterRange, unread: read.unread,
-    documents: matched.map(r => ({ id: r[0], kind: r[1], title: r[3], short_title: r[4], in_force_state: r[9] ?? null, in_force_next: r[10] ?? null })), sections, chapters };
-  return envelope(data, "cite", null, [
+    documents: matched.map(r => ({ id: r[0], kind: r[1], title: r[3], short_title: r[4], in_force_state: r[9] ?? null, in_force_next: r[10] ?? null, in_force_decree: r[11] ?? null })), sections, chapters };
+  return withDecrees(await envelope(data, "cite", null, [
     ...(shared ? [["A section number is not unique within a document: a part or annex may start again at § 1.",
       "Et paragrafnummer er ikke entydig i et dokument: en del eller et vedlegg kan begynne på § 1 igjen."]] : []),
     ...(sharedChapter ? [["A chapter number is not unique within a document: a part or annex may have a chapter 1 of its own.",
-      "Et kapittelnummer er ikke entydig i et dokument: en del eller et vedlegg kan ha sitt eget kapittel 1."]] : [])]);
+      "Et kapittelnummer er ikke entydig i et dokument: en del eller et vedlegg kan ha sitt eget kapittel 1."]] : [])]), data.documents.some(d => d.in_force_decree));
 }
 // A directorate's comments to sections (issue #243): in the document's file, by section, only when the build has them.
 function commentsOf(doc) {
@@ -472,7 +482,7 @@ async function staticApi(path, params) {
     for (const r of rows) {
       const law = laws.get(r.document_id) || { document_id: r.document_id, title: r.document_title, short_title: r.document_short_title,
         sections: (docs.rows[docs.byId.get(r.document_id)] || [])[5], in_force_state: (docs.rows[docs.byId.get(r.document_id)] || [])[9] ?? null,
-        in_force_next: (docs.rows[docs.byId.get(r.document_id)] || [])[10] ?? null, candidates: 0, naming_a_kommune: 0, naming_a_fylkeskommune: 0 };
+        in_force_next: (docs.rows[docs.byId.get(r.document_id)] || [])[10] ?? null, in_force_decree: (docs.rows[docs.byId.get(r.document_id)] || [])[11] ?? null, candidates: 0, naming_a_kommune: 0, naming_a_fylkeskommune: 0 };
       law.candidates += 1; if (r.levels !== "fylkeskommune") law.naming_a_kommune += 1; if (r.levels !== "kommune") law.naming_a_fylkeskommune += 1;
       laws.set(r.document_id, law);
     }
@@ -482,8 +492,8 @@ async function staticApi(path, params) {
     const steers = { kinds: per("kinds", "kind", ["task", "right", "norm", "competence", "process", "documentation", "organisation", "plan", "supervision", "appeal"]).map(r => ({ ...r, ...tested[r.kind] })),
       chain_levels: per("chain_levels", "chain_level", ["input", "activity", "service"]) };
     const [page, cursor] = paged([...laws.values()].sort((x, y) => y.candidates - x.candidates || (x.document_id < y.document_id ? -1 : 1)), params);
-    return envelope(page, "duties" + dutyMark(kind), { ...cursor, ...steers, candidates: rows.length, [kind === "law" ? "laws" : "regulations"]: laws.size,
-      candidates_outside_kommuneloven: rows.filter(r => !r.under_kommuneloven).length, outside_counts: ((await file("build.json")).duty_outside_counts || {})[kind] || [] });   // a build from before the field has none
+    return withDecrees(await envelope(page, "duties" + dutyMark(kind), { ...cursor, ...steers, candidates: rows.length, [kind === "law" ? "laws" : "regulations"]: laws.size,
+      candidates_outside_kommuneloven: rows.filter(r => !r.under_kommuneloven).length, outside_counts: ((await file("build.json")).duty_outside_counts || {})[kind] || [] }), page.some(r => r.in_force_decree));   // a build from before the field has none
   }
   const byOf = () => { const by = params.by || "regulations_under"; if (!BY.includes(by)) throw new Error("by må være en av " + BY.join(", ")); return by; };
   if (parts[0] === "screening") {
@@ -497,7 +507,7 @@ async function staticApi(path, params) {
   if (parts[0] === "explore") {  // the slice the Explore view draws; written only when the build has service types
     const graph = await sameBuild(await file("explore.json").catch(() => { throw new Error("Dette bygget har ingen tjenestetyper"); }), "explore.json");
     const { build, ...data } = graph;
-    return envelope(data, "explore");
+    return withDecrees(await envelope(data, "explore"), data.nodes.some(n => n.in_force_decree));
   }
   if (parts[0] === "service-types") {  // the project's draft list of the services of kommuner, each with its legal basis
     const all = await file("service_types.json");
@@ -586,9 +596,16 @@ async function staticApi(path, params) {
     if (parts[2] === "service-types") return envelope((await file("service_types.json")).filter(t => t.legal_basis.some(b => b.section_id === section.id)), "service_type");
     if (parts[2] === "regelide-services") return envelope((await file("regelide_services.json")).filter(t => t.legal_basis.some(b => b.section_id === section.id)), "regelide_section");
     if (parts[2] === "service-areas") return envelope((await file("service_areas.json")).areas.filter(a => a.sections.some(s => s.section_id === section.id)), "service_area");
+    if (parts[2] === "kostra-indicators") {
+      const all = await file("section_kostra_indicators.json").catch(() => { throw new Error("Dette bygget har ingen KOSTRA-tall for paragrafer"); });
+      return envelope(all.filter(r => r.section_id === section.id), "section_kostra_indicators");
+    }
     if (parts[2] === "changes") {
       const kept = (doc.section_changes || {})[section.id] || { notes: [], rows: [] };  // each note is in the file once; put its words back on every row
-      return envelope(kept.rows.map(r => ({ ...r, note: kept.notes[r.note], ...(doc.origins ? { origin: doc.origins[r.act_id] || null } : {}) })), "section_changes");
+      // a row of an act that marks the section while the note leaves it out has no note (issue #206)
+      const build = await file("build.json");
+      return envelope(kept.rows.map(r => ({ ...r, note: r.note === null ? null : kept.notes[r.note], ...(doc.origins ? { origin: doc.origins[r.act_id] || null } : {}) })),
+                      "section_changes", build.has_markings ? { every_act_marked_from: build.every_act_marked_from } : undefined);
     }
     if (parts[2] === "comments") return envelope(commentsOf(doc)[section.id] || [], "section_comments");
     if (parts[2] === "eu-acts") return envelope(((doc.section_eu_acts || {})[section.id] || []).map(a => ({ act: a[0], mentions: a[1], carries_out: a[2], names: a[3] })), "eu_acts");
@@ -597,17 +614,17 @@ async function staticApi(path, params) {
     const byId = new Map(doc.chapters.map(c => [c[0], c]));
     const chain = [];
     for (let c = byId.get(section.chapter_id); c && chain.length < 12; c = byId.get(c[1])) chain.push({ id: c[0], parent_chapter_id: c[1], number: c[2], title: c[3] });
-    return envelope({ ...section, document_id: doc.document.id, document: doc.document, chapters: chain }, "section");
+    return withDecrees(await envelope({ ...section, document_id: doc.document.id, document: doc.document, chapters: chain }, "section"), documentHasDecrees(doc.document));
   }
   if (parts[0] === "documents") {
     if (!parts[2] && params.brief) {  // title and counts alone, from the list of documents, without fetching the document's own file
       const row = docs.rows[docs.byId.get(parts[1])];
       if (!row) throw new Error("Ingen lov eller forskrift har id " + parts[1] + " i dette bygget");
       return envelope({ id: row[0], kind: row[1], lov_id: row[2], title: row[3], short_title: row[4], sections: row[5], referred_by: row[6], referred_by_all: row[7], referred_by_others: row[8],
-                        in_force_state: row[9] ?? null, in_force_next: row[10] ?? null }, "section");
+                        in_force_state: row[9] ?? null, in_force_next: row[10] ?? null, in_force_decree: row[11] ?? null }, "section");
     }
     const doc = await documentFile(parts[1]);
-    if (!parts[2]) return envelope(doc.document, "section");
+    if (!parts[2]) return withDecrees(await envelope(doc.document, "section"), documentHasDecrees(doc.document));
     if (parts[2] === "kor-duties") return korDuties(r => r.legal_basis.some(b => b.to_document_id === doc.document.id));
     if (parts[2] === "forms") {
       const on = (await formLinks()).filter(l => l.to_document_id === doc.document.id);
@@ -617,7 +634,7 @@ async function staticApi(path, params) {
     if (parts[2] === "comments") {  // where the comments are, in the order of the document; their words are on each section
       const byId = commentsOf(doc), rows = [];
       for (const s of doc.sections) for (const c of byId[s.id] || []) {
-        rows.push({ id: c.id, issuer: c.issuer, rundskriv: c.rundskriv, section_id: c.section_id, section_number: s.number, section_title: s.title, heading: c.heading,
+        rows.push({ id: c.id, input: c.input, issuer: c.issuer, rundskriv: c.rundskriv, rundskriv_title: c.rundskriv_title, document_url: c.document_url, link_basis: c.link_basis, section_id: c.section_id, section_number: s.number, section_title: s.title, heading: c.heading,
                     comment_characters: c.comment_characters, last_changed: c.last_changed, page_url: c.page_url, section_url: c.section_url });
       }
       return envelope(rows, "section_comments", { comments: rows.length, sections: new Set(rows.map(r => r.section_id)).size });
