@@ -86,7 +86,7 @@ NAMED: dict[tuple[str, str], str] = {
 }
 # (file, field) whose value is a map from a value of the data to a count, so that its keys are not names of fields: a
 # rundskriv's slug may say "helse". The map's own name is still judged, and so is what stands under each key.
-KEYED_BY_DATA = {("data/build.json", field) for field in ("by_basis", "by_level", "by_relation", "by_role", "by_rundskriv", "by_status")}
+KEYED_BY_DATA = {("data/build.json", field) for field in ("by_basis", "by_chain_level", "by_kind_of_duty", "by_level", "by_relation", "by_role", "by_rundskriv", "by_status")}
 # Where an e-mail address may stand: the words of an official text, kept as its publisher writes them. Regulations give the
 # mailboxes a report is to be sent to.
 _FORM = "the purpose of a form, as Oppgaveregisteret writes it"

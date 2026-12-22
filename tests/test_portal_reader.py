@@ -123,7 +123,7 @@ def test_the_reader_gives_what_the_api_gives(both):
             assert mine["data"] == theirs["data"] and mine["data"], route
             assert (mine["caveats"], mine["caveats_nb"], mine["provenance"], mine["statements"]) == (theirs["caveats"], theirs["caveats_nb"], theirs["provenance"], theirs["statements"]), route
             if route == "/duties":
-                totals = {"outside_counts", "candidates", "candidates_outside_kommuneloven", "regulations" if params.get("kind") == "forskrift" else "laws"}
+                totals = {"kinds", "chain_levels", "outside_counts", "candidates", "candidates_outside_kommuneloven", "regulations" if params.get("kind") == "forskrift" else "laws"}
                 assert {k: mine["page"][k] for k in totals} == {k: theirs["page"][k] for k in totals}
             continue
         if "screening" in route:   # counts: the rows in the same order, what the answer says of itself, and its sources

@@ -295,7 +295,8 @@ function forecastOfLine(l, name, links) {
       forecastChart("Innbyggere " + groupWords(l.group_id), people, number, "Innbyggere " + groupWords(l.group_id) + " i " + name + ": " + people.map(p => p.year + " " + number(p.main)).join(", ")),
       forecastChart("Netto driftsutgifter ved uendret beløp per innbygger", money, kroner, "Netto driftsutgifter i " + name + " ved uendret beløp per innbygger: " + money.map(p => p.year + " " + kroner(p.main)).join(", "))),
     el("p", { class: "soft" }, "De to linjene har samme form: kostnaden er regnet som innbyggertallet ganget med dagens beløp per innbygger, i " + l.year + "-kroner. Det er en utregning, ikke en prognose for budsjettet."),
-    el("div", { class: "figures-wrap" }, el("table", { class: "figures" },
+    // On a phone the table scrolls sideways and holds nothing the keyboard can reach, so the box itself takes focus.
+    el("div", { class: "figures-wrap", tabindex: "0", role: "region", "aria-label": "Framskriving år for år" }, el("table", { class: "figures" },
       el("thead", {}, el("tr", {}, ["År", "Innbyggere i gruppen", "Lav–høy", "Netto ved uendret beløp", "Lav–høy", "Endring mot " + l.year].map(h => el("th", { scope: "col" }, h)))),
       el("tbody", {}, el("tr", {}, el("td", {}, "I dag (innbyggere " + l.residents_year + ", regnskap " + l.year + ")"), el("td", {}, number(l.residents)), el("td", {}, ""), el("td", {}, kroner(l.net)), el("td", {}, ""), el("td", {}, "")),
         years.map((yr, i) => el("tr", {}, el("td", {}, yr), el("td", {}, number(people[i + 1].main)), el("td", {}, number(people[i + 1].low) + "–" + number(people[i + 1].high)),

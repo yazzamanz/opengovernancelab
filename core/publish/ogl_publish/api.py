@@ -26,6 +26,7 @@ from typing import Any
 from pathlib import Path
 from urllib.parse import parse_qs, unquote
 
+from ogl_ontology.duties.kinds import CHAIN_LEVELS, KINDS, UNKNOWN
 from ogl_ontology.ids.citation import chapter_key, chapter_number, citation_names, match_names, read_citations
 
 from . import VERSION
@@ -1315,6 +1316,16 @@ DUTIES_COMPARED = (
     "leaving out duties under kommuneloven and duties every employer or public body has. NOU 2023: 9 found at least 450 in laws and 550 in regulations (cited in NOU 2026: 1 p. 27), "
     "where what it leaves out is not stated. They count tasks and this list counts sections: one section can hold several tasks, and one task can rest on several sections. "
     "A number close to theirs does not show that the list is complete, and none of them is a target.")
+# How many of the drawn sentences each of the two readers gave the same kind as the rules, and how many were drawn. Held to counts.json by a test.
+DUTY_KINDS_TESTED = {"task": (8, 8, 15), "right": (12, 12, 15), "norm": (5, 13, 15), "competence": (14, 14, 15), "process": (12, 11, 15), "documentation": (13, 13, 15),
+                     "organisation": (12, 11, 15), "plan": (15, 15, 15), "supervision": (11, 11, 15), "appeal": (5, 5, 5), "unknown": (8, 8, 15)}
+DUTY_KINDS_ARE = (
+    "Each marked sentence has a kind of duty and a level in the result chain, given by written rules over its words (kind_of_duty_by_words, version 1), not by a person and not by a model. "
+    "To say what kind a duty is, is a legal judgement, and no lawyer has reviewed one. Measured on 22 December 2026 by two AI sessions that read apart, one of them the session that wrote "
+    "the rules, on 155 sentences, laws and regulations together, from candidates that session had not read when it wrote the rules, but for a list of the most common words in all of them: about 7 in 10 of the sentences that were given a kind were given the right one. "
+    "A third AI session, the project's QA, later read the same sentences without seeing the answers and found 66 per cent. It differs by kind: a plan was right in 15 of 15 and a task to see to in 8 of 15, where the others were mostly rules of procedure. On norm the two readers differ (5 and 13 of 15): one of "
+    "them called the smallest size of a kommunestyre a rule of organisation. Of 15 sentences called unknown, 7 state a duty of a known kind. The level was right in 119 and 126 of the 155. Supervision and appeal are the kommune's own duties to supervise others and "
+    "to deal with an appeal; the state's supervision of kommuner is another list.")
 # The same outside counts as rows, by the kind of document, for a table beside the draft. ``source`` is shown on the portal.
 DUTY_OUTSIDE_COUNTS = {kind: [
     {"id": first, "value": students, "qualifier": "at least", "unit": "tasks", "source": "Studenter for departementet (Menon 46/2022 s. 18)"},
@@ -1367,8 +1378,21 @@ def _has_duties(request: Request) -> None:
 
 def _duty(row: dict[str, Any]) -> dict[str, Any]:
     return dict(row, statements=json.loads(row["statements"]) if isinstance(row["statements"], str) else row["statements"],
+                kinds=json.loads(row["kinds"]), chain_levels=json.loads(row["chain_levels"]),
                 also_states_a_right=bool(row["also_states_a_right"]), every_statement_followed_by_not=bool(row["every_statement_followed_by_not"]),
                 under_kommuneloven=bool(row["under_kommuneloven"]))
+
+
+def duty_kind_counts(db_rows: Callable[..., list[Any]], kind: str) -> dict[str, list[dict[str, Any]]]:
+    """Candidates per kind of duty and per level in the result chain. A section with sentences of two kinds is counted under both."""
+    out = {}
+    for field, name, known in (("kinds", "kind", KINDS), ("chain_levels", "chain_level", CHAIN_LEVELS)):
+        found = {r["value"]: r["n"] for r in db_rows(f'SELECT j.value, COUNT(*) AS n FROM "duty_candidate" AS c JOIN "document" AS d ON d.id = c.document_id, json_each(c.{field}) AS j '
+                                                     "WHERE d.kind = ? GROUP BY j.value", (kind,))}
+        out[field] = [{name: value, "candidates": found.get(value, 0)} for value in (*known, UNKNOWN)]
+    for row in out["kinds"]:
+        row["right_in_test"], row["read_in_test"] = sorted(DUTY_KINDS_TESTED[row["kind"]][:2]), DUTY_KINDS_TESTED[row["kind"]][2]
+    return out
 
 
 def duties(request: Request) -> Answer:
@@ -1387,8 +1411,8 @@ def duties(request: Request) -> Answer:
     total = request.rows(f'SELECT COUNT(*) AS candidates, COUNT(DISTINCT c.document_id) AS {"laws" if kind == "law" else "regulations"}, '
                          'COALESCE(SUM(NOT c.under_kommuneloven), 0) AS candidates_outside_kommuneloven '
                          'FROM "duty_candidate" AS c JOIN "document" AS d ON d.id = c.document_id WHERE d.kind = ?', (kind,))[0]
-    return Answer(rows[: request.limit], ("duty_candidate", "document"), statements=statements, caveats=(DUTIES_ARE, measured, DUTIES_COMPARED, CURRENT_LAW_ONLY),
-                  page={"limit": request.limit, "next_after": str(start + request.limit) if more else None, **total, "outside_counts": DUTY_OUTSIDE_COUNTS[kind]})
+    return Answer(rows[: request.limit], ("duty_candidate", "document"), statements=statements, caveats=(DUTIES_ARE, measured, DUTY_KINDS_ARE, DUTIES_COMPARED, CURRENT_LAW_ONLY),
+                  page={"limit": request.limit, "next_after": str(start + request.limit) if more else None, **total, **duty_kind_counts(request.rows, kind), "outside_counts": DUTY_OUTSIDE_COUNTS[kind]})
 
 
 def document_duties(request: Request) -> Answer:
@@ -1398,7 +1422,7 @@ def document_duties(request: Request) -> Answer:
     start = _offset(request)
     rows = request.rows(DUTY_ROW + " WHERE c.document_id = ? ORDER BY s.ordinal LIMIT ? OFFSET ?", (request.path_args["id"], request.limit + 1, start))
     more = len(rows) > request.limit
-    return Answer([_duty(r) for r in rows[: request.limit]], ("duty_candidate", "section"), statements=statements, caveats=(DUTIES_ARE, measured),
+    return Answer([_duty(r) for r in rows[: request.limit]], ("duty_candidate", "section"), statements=statements, caveats=(DUTIES_ARE, measured, DUTY_KINDS_ARE),
                   page={"limit": request.limit, "next_after": str(start + request.limit) if more else None})
 
 
@@ -1408,7 +1432,7 @@ def section_duties(request: Request) -> Answer:
     section = request.one("section", request.path_args["id"])
     statements, measured = DUTIES_BY_KIND[request.one("document", section["document_id"])["kind"]]
     rows = request.rows(DUTY_ROW + " WHERE c.section_id = ?", (request.path_args["id"],))
-    return Answer([_duty(r) for r in rows], ("duty_candidate", "section"), statements=statements, caveats=(DUTIES_ARE, measured))
+    return Answer([_duty(r) for r in rows], ("duty_candidate", "section"), statements=statements, caveats=(DUTIES_ARE, measured, DUTY_KINDS_ARE))
 
 
 def _screening(request: Request) -> tuple[str, bool, bool]:
@@ -1611,6 +1635,12 @@ NORWEGIAN: dict[str, str] = {
         "paragrafer la 72 og 73 en plikt på en kommune (usikkerheten i anslaget er 81 til 96 prosent). Av 80 trukne paragrafer som nevner en kommune og ikke er merket, gjorde 21 og 24 "
         "det likevel. Regnet opp finner programmet under halvparten av paragrafene med en slik plikt, omtrent 44 til 47 prosent (usikkerhet 37 til 57). Listen mangler altså omtrent like "
         "mange paragrafer som den har. Delegeringer, instrukser og forskrifter som bare endrer andre regler, er ikke lest, og heller ikke lokale forskrifter."),
+    DUTY_KINDS_ARE: (
+        "Hver merket setning har fått et slag plikt og et nivå i resultatkjeden av faste regler over ordene (kind_of_duty_by_words, versjon 1), ikke av en person og ikke av en språkmodell. "
+        "Hva slags plikt noe er, er en juridisk vurdering, og ingen jurist har sett på en eneste. Målt 22. desember 2026 av to KI-økter som leste hver for seg, den ene økten som skrev reglene, på 155 "
+        "setninger, lover og forskrifter sammen, fra kandidater den økten ikke hadde lest da den skrev reglene, bortsett fra en liste over de vanligste ordene i alle: Omtrent 7 av 10 setninger som fikk et slag, fikk det riktige. En tredje KI-økt, prosjektets QA, leste siden de samme setningene uten å se svarene og fant 66 prosent. Det varierer: «plan» stemte i 15 av 15 og "
+        "«sørge for» i 8 av 15, der de andre for det meste var regler om saksgang. Om «norm» er de to uenige (5 og 13 av 15): Den ene kalte minstestørrelsen på et kommunestyre en regel om organisering. "
+        "Av 15 setninger med slag «ukjent» sier 7 en plikt av et kjent slag. Nivået stemte i 119 og 126 av de 155. «Tilsyn» og «klage» er kommunens egne plikter til å føre tilsyn med andre og behandle klager; statens tilsyn med kommunene er en annen liste."),
     DUTIES_COMPARED: (
         "Tellinger andre har gjort, satt ved siden av denne listen og ikke lik den: Studenter på oppdrag for departementet (KDD) fant minst 420 oppgaver i lov og 564 i forskrift (Menon 46/2022 s. 18), "
         "uten plikter etter kommuneloven og plikter alle arbeidsgivere eller offentlige organer har. NOU 2023: 9 fant minst 450 i lov og 550 i forskrift (gjengitt i NOU 2026: 1 s. 27), "
