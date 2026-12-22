@@ -21,6 +21,8 @@ async function run() {
   out.cited = !!at(".beside");
   await failing("service_types"); await open("search/section/" + encodeURIComponent("prøving")); await wait(() => again(), "the services' failure"); out.beside = words(at("#view"));
   await failing("none"); again().click(); await wait(() => at(".beside"), "the services after a new try"); out.besideAgain = words(at(".beside"));
+  await failing("hearings.json"); await open("horinger"); await wait(() => again(), "the hearings' failure"); out.hearings = words(at("#view"));
+  await failing("none"); again().click(); await wait(() => at("#view h1") && !again(), "the hearings after a new try"); out.hearingsAgain = words(at("#view"));
   await open("section/section:finnes-ikke:p1"); await wait(() => at("#view [role=alert]"), "no such section"); out.gone = words(at("#view"));
 }
 run().catch(e => { out.error = String(e) + " " + words(at("#view")); }).finally(() => { document.getElementById("out").textContent = JSON.stringify(out); });

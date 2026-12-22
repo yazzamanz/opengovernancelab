@@ -587,7 +587,7 @@ async function staticApi(path, params) {
     const [shown, page] = paged(rows, params);
     return envelope(shown, "law_decisions", { ...page, sessions_read: all.sessions_read, law_decisions: all.decisions.length });
   }
-  if (parts[0] === "hearings") return envelope(await file("hearings.json").catch(() => { throw new Error("Dette bygget har ingen høringer"); }), "hearings");
+  if (parts[0] === "hearings") return envelope(await file("hearings.json").catch(missing("Dette bygget har ingen høringer")), "hearings");
   if (parts[0] === "changed-sections") {  // sections whose note names the act that changed the law last, with what rests on each
     const all = await file("changed_sections.json"), column = { forms: "forms", "service-types": "service_types", duties: "duty_candidates" }[params.on];
     if (params.on && !column) throw new Error("on må være forms, service-types eller duties");
