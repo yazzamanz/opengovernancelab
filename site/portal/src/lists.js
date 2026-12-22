@@ -170,7 +170,7 @@ const DUTY_NOTE = {
 };
 const dutyNote = id => DUTY_NOTE[id] ? el("p", { class: "soft" }, DUTY_NOTE[id]) : null;
 function dutyRow(r) {
-  return el("li", {}, link("duties-doc/" + enc(r.document_id), docName(r.title, r.short_title)), " ", inForceTag(r.in_force_state, r.in_force_next, kindOfId(r.document_id)),
+  return el("li", {}, link("duties-doc/" + enc(r.document_id), docName(r.title, r.short_title)), " ", inForceTag(r.in_force_state, r.in_force_next, kindOfId(r.document_id), r.in_force_decree),
     el("div", { class: "soft" }, number(r.candidates) + (r.candidates === 1 ? " kandidat" : " kandidater") + " blant " + number(r.sections) + " paragrafer · " + number(r.naming_a_kommune) + " gjelder kommunen, " + number(r.naming_a_fylkeskommune) + " fylkeskommunen"), dutyNote(r.document_id));
 }
 // The draft beside the counts others have made. The unit stands in every row: they count tasks, the draft counts sections.
@@ -204,13 +204,13 @@ async function dutiesView(asked) {
   foot(body);
 }
 async function dutiesDocument(id) {
-  const [doc, body] = await Promise.all([api("/documents/" + enc(id), { brief: 1 }), all("/documents/" + enc(id) + "/duties")]);
+  const [doc, body] = await Promise.all([api("/documents/" + enc(id)), all("/documents/" + enc(id) + "/duties")]);
   const d = doc.data;
   visit(short(docName(d.title, d.short_title), 24) + " · pliktkandidater");
-  show(trailBar(), el("p", {}, el("span", { class: "tag draft merke-utkast" }, "Første utkast"), notReviewed(), " ", inForceTag(d.in_force_state, d.in_force_next, d.kind)),
+  show(trailBar(), el("p", {}, el("span", { class: "tag draft merke-utkast" }, "Første utkast"), notReviewed(), " ", inForceTag(d.in_force_state, d.in_force_next, d.kind, d.in_force_decree || d.in_force_decrees)),
     el("p", { class: "overline" }, "Paragrafer som kan legge en plikt på kommunen"), el("h1", { class: "small" }, docName(d.title, d.short_title)),
     el("p", { class: "lead" }, number(body.data.length) + " av " + number(d.sections) + " paragrafer er kandidater. Setningen programmet reagerte på, står i hver rad. Ingen er validert av en person."),
-    el("p", {}, link("document/" + enc(id), d.kind === "law" ? "Åpne loven" : "Åpne forskriften"), " · ", link(DUTY_KIND[kindOfId(id)].address, DUTY_KIND[kindOfId(id)].back)),
+    el("p", {}, link("document/" + enc(id), d.kind === "law" ? "Åpne loven" : "Åpne forskriften"), " · ", link(DUTY_KIND[kindOfId(id)].address, DUTY_KIND[kindOfId(id)].back)), atLovdata(d),
     dutyNote(id),
     caveats(body),
     el("p", { class: "soft" }, "Rekkefølgen er din egen: tabellen sorterer på det du velger, og vurderer ingenting. Slaget er satt av faste regler over ordene i setningen, ikke av en person."),
@@ -298,14 +298,14 @@ async function screeningView(by, kind) {
 }
 async function screeningDocument(id, by) {
   by = COUNTS[by] ? by : "regulations_under";
-  const [doc, body] = await Promise.all([api("/documents/" + enc(id), { brief: 1 }), all("/documents/" + enc(id) + "/screening", { by })]);
+  const [doc, body] = await Promise.all([api("/documents/" + enc(id)), all("/documents/" + enc(id) + "/screening", { by })]);
   const d = doc.data, withForms = body.data.some(r => r.forms !== null && r.forms !== undefined);
   visit(short(docName(d.title, d.short_title), 26) + " · tellinger");
   show(trailBar(), el("p", {}, el("span", { class: "tag draft merke-utkast" }, "Første utkast"), withForms ? licenceNotConfirmed() : null),
     el("p", { class: "overline" }, "Tellinger per paragraf"), el("h1", { class: "small" }, docName(d.title, d.short_title)),
     el("p", { class: "lead" }, number(body.data.length) + " av " + number(d.sections) + " paragrafer har minst én telling. Paragrafer uten noen telling står ikke i listen."),
     el("p", { class: "soft" }, "En forskrift med hjemmel i en paragraf er også et dokument som viser til den. Det første tallet er derfor en del av det andre; de to kan ikke legges sammen."),
-    el("p", {}, link("document/" + enc(id), "Åpne dokumentet"), " · ", link("screening/" + by, "Tilbake til alle dokumenter")),
+    el("p", {}, link("document/" + enc(id), "Åpne dokumentet"), " · ", link("screening/" + by, "Tilbake til alle dokumenter")), atLovdata(d),
     countChoice("screening-doc/" + enc(id), by, withForms, body.provenance.some(p => p.input === "kommune_duties")),
     caveats(body),
     el("ol", { class: "list" }, body.data.map(r => el("li", {}, link("section/" + enc(r.section_id), sectionLabel(r.number, r.title)), el("div", {}, countLine(r))))),

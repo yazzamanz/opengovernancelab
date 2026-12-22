@@ -429,7 +429,7 @@ def test_the_database_file_is_named_by_the_build_and_cannot_be_written(tmp_path:
 def test_every_route_answers_with_the_envelope(api: Api):
     queries = {"/v1/lookup": f"document={LAW}&number=1", "/v1/search": "q=prøving", "/v1/cite": "q=Prøveloven § 1"}
     for route in ROUTES:
-        if route.path == "/v1/kostra-functions":   # this build has no such table; tests/test_kostra_portal.py checks the envelope on one that has
+        if route.path in ("/v1/kostra-functions", "/v1/sections/{id}/kostra-indicators"):   # this build has no such table; tests/test_kostra_portal.py and test_kostra_indicators.py check the envelope
             continue
         path = route.path.replace("{id}", S1 if "/sections/" in route.path else FORM if route.path == "/v1/forms/{id}" else DECISION if "law-decisions" in route.path else AREA if "service-areas" in route.path else TYPE if "service-types" in route.path else LAW).replace("{act}", "32009l0103").replace("{code}", "0301")
         body = get(api, path, queries.get(route.path, ""))
@@ -1074,6 +1074,8 @@ def test_the_explore_slice_holds_the_service_types_their_sections_and_what_the_b
     # the draft's links, with the role the draft gives each section; a basis not in the build gives no edge and no node
     assert edges[(TYPE, S2, "GRUNNLAG")]["role"] == "right" and edges[(TYPE, S1, "GRUNNLAG")]["role"] == "duty"
     assert not [e for e in edges if e[0] == TYPE_GONE]
+    # a law and a regulation carry the address the build holds for them, so that the view can lead to the source
+    assert {k: nodes[k]["eli"] for k in (LAW, REG)} == {k: get(api, f"/v1/documents/{k}")["data"]["eli"] for k in (LAW, REG)} and nodes[LAW]["eli"]
     assert (S1, LAW, "DEL_AV") in edges and nodes[S1]["doc"] == LAW and nodes[S1]["name"].startswith("§ 1")
     # a regulation comes in only where its header names one of the sections as basis
     assert [e for e in edges if e[2] == "HJEMLER"] == [(REG, S2, "HJEMLER")] and nodes[REG]["t"] == "forskrift"
@@ -1741,7 +1743,7 @@ def test_a_duty_candidate_is_shown_as_an_unreviewed_candidate_with_what_was_meas
     laws = get(api, "/v1/duties")
     assert laws["data"] == [{"document_id": LAW, "title": laws["data"][0]["title"], "short_title": laws["data"][0]["short_title"], "sections": 2,
                              "in_force_state": laws["data"][0]["in_force_state"], "in_force_next": laws["data"][0]["in_force_next"],
-                             "candidates": 1, "naming_a_kommune": 1, "naming_a_fylkeskommune": 1}]
+                             "candidates": 1, "naming_a_kommune": 1, "naming_a_fylkeskommune": 1, "in_force_decree": None}]
     assert laws["page"]["candidates"] == 1 and laws["page"]["laws"] == 1
     for body in (laws, get(api, f"/v1/documents/{LAW}/duties"), get(api, f"/v1/sections/{S2}/duties")):
         assert body["statements"]["link_class"] == "suggested" and body["statements"]["review_status"] == "unreviewed"
@@ -1904,7 +1906,7 @@ def test_every_caveat_a_route_gives_has_its_norwegian_sentence(api: Api):
     queries = {"/v1/lookup": f"document={LAW}&number=1", "/v1/search": "q=prøving", "/v1/cite": "q=Prøveloven § 1"}
     missing, too_long = {}, {}
     for route in ROUTES:
-        if route.path == "/v1/kostra-functions":   # this build has no such table; tests/test_kostra_portal.py checks its caveats on one that has
+        if route.path in ("/v1/kostra-functions", "/v1/sections/{id}/kostra-indicators"):   # this build has no such table; tests/test_kostra_portal.py and test_kostra_indicators.py check the caveats
             continue
         path = route.path.replace("{id}", S1 if "/sections/" in route.path else FORM if route.path == "/v1/forms/{id}" else DECISION if "law-decisions" in route.path else AREA if "service-areas" in route.path else TYPE if "service-types" in route.path else LAW).replace("{act}", "32009l0103").replace("{code}", "0301")
         body = get(api, path, queries.get(route.path, ""))

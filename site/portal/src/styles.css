@@ -135,7 +135,7 @@
     .top.open .tools .lens { display: inline-flex; } .top.open .tools #tema { display: inline-flex; }
     .about-row { flex-basis: 100%; } .status { font-size: .74rem; padding: 1px 8px; }
   }
-  input[type=search], select, textarea { font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--soft); border-radius: 4px; padding: 11px 12px; min-height: 48px; }
+  input[type=text], input[type=search], select, textarea { font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--soft); border-radius: 4px; padding: 11px 12px; min-height: 48px; }
   select { max-width: 100%; }
   button { font: inherit; font-weight: 500; min-height: 48px; padding: 11px 18px; border-radius: 4px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
   button:hover { border-color: var(--soft); }
@@ -155,6 +155,11 @@
   .workspace p { margin: 4px 0; }
   .tabs { display:flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
   .tabs button { min-height: 44px; padding: 8px 14px; border-radius: 999px; }
+  /* the kommune page (issue #303): the choice of kommune, the field that finds a service, and the folded groups */
+  .kommunevalg { display:flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin: 16px 0; }
+  .kommunevalg label { font-weight: 500; } .kommunevalg input { flex: 0 1 18rem; min-width: 0; } .kommunevalg p { flex-basis: 100%; margin: 0; } .kommunevalg p:empty { display: none; }
+  .finn { display:grid; gap: 6px; max-width: 34rem; } .finn label { font-weight: 500; } .finn input { width: 100%; min-width: 0; }
+  .servicegroup { border-top: 1px solid var(--line); } .servicegroup summary { cursor: pointer; padding: 12px 0; min-height: 48px; font-weight: 500; }
   .stats { display:grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 14px; margin: 22px 0 8px; padding: 0; list-style: none; }
   .stat { border: 1px solid var(--line); border-radius: 8px; padding: 18px 20px; background: var(--bg); }
   .stat .label { font-size: .95rem; font-weight: 500; }
@@ -169,6 +174,9 @@
   .card .go { font-weight: 500; }
   .card.later { background: var(--panel); }
   /* the start page (issue #299): the search, then the tasks under the thing each is about */
+  .roles { margin: 22px 0 8px; } .roles h2 { margin: 0 0 2px; } .roles p { margin: 0 0 10px; }
+  .roles div { display:flex; flex-wrap: wrap; gap: 8px; } .roles button { min-height: 44px; padding: 8px 14px; border-radius: 999px; }
+  .roles button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
   .startsearch { display:flex; flex-wrap: wrap; gap: 8px; align-items: end; max-width: 52rem; margin: 18px 0 8px; }
   .startsearch label { flex-basis: 100%; font-weight: 500; } .startsearch input[type=search] { flex: 1 1 16rem; min-height: 56px; font-size: 1.15rem; }
   .startsearch button { min-height: 56px; padding-left: 26px; padding-right: 26px; background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
@@ -274,6 +282,9 @@
     table.rows thead tr { display: flex; flex-wrap: wrap; gap: 4px 14px; } table.rows thead th { border: 0; padding: 4px 8px; white-space: normal; }
     table.rows tbody tr { border-bottom: 1px solid var(--line); padding: 10px 0; }
     table.rows tbody th, table.rows td { border: 0; padding: 2px 0; text-align: left; white-space: normal; }
+    table.rows caption { display: block; }
+    table.rows .num { text-align: left; white-space: normal; }   /* a figure stands beside its head, not at the far edge */
+    table.rows.plain thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }   /* nothing to press in it, and each value names its head */
     table.rows td[data-head]::before { content: attr(data-head) ": "; color: var(--soft); }
   }
   .pager { margin: 10px 0 0; } .pager button { min-height: 40px; padding: 6px 14px; }
@@ -332,6 +343,8 @@
   button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
   .impact .limits { font-size: .88rem; color: var(--soft); border-top: 1px solid var(--infoline); padding-top: 10px; margin: 14px 0 0; }
   details.lawtext { border: 1px solid var(--line); border-radius: 8px; margin: 0 0 8px; }
+  details.more > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; color: var(--accent); font-weight: 500; }
+  details.more > summary::before { content: "▸"; margin-right: 8px; } details.more[open] > summary::before { content: "▾"; }
   details.lawtext summary { padding: 14px 18px; font-weight: 500; cursor: pointer; min-height: 48px; }
   details.lawtext .text { border: 0; border-top: 1px solid var(--line); border-radius: 0 0 8px 8px; }
   section.group:focus { outline: none; }

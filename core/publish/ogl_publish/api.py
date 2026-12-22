@@ -1164,6 +1164,7 @@ def explore_graph(db: sqlite3.Connection) -> dict[str, Any]:
     def edge(s: str, o: str, k: str, **more: Any) -> None:
         edges.setdefault((s, o, k), {"s": s, "o": o, "k": k, **more})
 
+    decrees = decrees_in_force(db)
     changes: dict[str, list[dict[str, Any]]] = {}
     for r in map(dict, db.execute('SELECT document_id, act_id, from_date, in_force, sections_naming_the_act FROM "document_change" ORDER BY document_id, ordinal')):
         changes.setdefault(r.pop("document_id"), []).append(r)
@@ -1171,12 +1172,13 @@ def explore_graph(db: sqlite3.Connection) -> dict[str, Any]:
     def document(key: str) -> dict[str, Any] | None:
         if key in nodes:
             return nodes[key]
-        row = db.execute('SELECT id, kind, title, short_title, valid_from, sections FROM "document" WHERE id = ?', (key,)).fetchone()
+        row = db.execute('SELECT id, kind, title, short_title, valid_from, sections, in_force_state, in_force_next, eli FROM "document" WHERE id = ?', (key,)).fetchone()
         if row is None:
             return None
         counts = indicator.get(key, (None, None))
         nodes[key] = {"id": key, "t": row["kind"], "name": docName(row["title"], row["short_title"]), "full": row["title"], "sections": row["sections"],
-                      "referring": counts[0], "regs": counts[1], "from": row["valid_from"], "changes": changes.get(key, [])}
+                      "referring": counts[0], "regs": counts[1], "from": row["valid_from"], "eli": row["eli"], "changes": changes.get(key, []),
+                      "in_force_state": row["in_force_state"], "in_force_next": row["in_force_next"], "in_force_decree": brief_decree(decrees, key)}  # issue #295
         return nodes[key]
 
     # Service types and the sections each is read from.
@@ -1238,7 +1240,9 @@ def docName(title: str | None, short: str | None) -> str:
 
 def explore(request: Request) -> Answer:
     """The slice the full-screen Explore view draws (issue #185)."""
-    return Answer(explore_graph(request.db), EXPLORE_TABLES, statements=EXPLORE_STATEMENTS, caveats=(EXPLORE_IS, SERVICE_TYPES_ARE, CURRENT_LAW_ONLY))
+    graph = explore_graph(request.db)
+    tables, said = _decrees_said(any(n.get("in_force_decree") for n in graph["nodes"]))
+    return Answer(graph, (*EXPLORE_TABLES, *tables), statements=EXPLORE_STATEMENTS, caveats=(*said, EXPLORE_IS, SERVICE_TYPES_ARE, CURRENT_LAW_ONLY))
 
 
 CATALOGUE_TABLES = ("catalogue_service", "service_type_catalogue_service", "service_type")
@@ -1314,6 +1318,38 @@ def kostra_functions(request: Request) -> Answer:
     """What the kommuner in the whole country spent on each KOSTRA function, and the draft service types that name it (issue #191)."""
     _has_kostra_functions(request.db)
     return Answer(kostra_functions_of(request.db), kostra_tables(request.db), statements=KOSTRA_STATEMENTS, caveats=(KOSTRA_FUNCTIONS_ARE, KOSTRA_TIES_ARE))
+
+
+KOSTRA_INDICATORS_ARE = ("Each figure is SSB's, from the KOSTRA table and for the year given beside it. The kommuner report the figures to SSB themselves. A figure "
+                         "answers its own label and nothing more: a count above zero does not say that a kommune meets the duty in the section, and zero does not "
+                         "say that it breaks it.")
+KOSTRA_INDICATOR_TIES_ARE = ("That a figure bears on the section is this project's draft, made by an AI session. No person has checked it. tie_basis says whether SSB's own "
+                             "label names the section or the project set the two side by side.")
+KOSTRA_INDICATOR_GAPS = ("A kommune without a figure is counted apart and is never read as zero. SSB's own marks stand in its place: '.' that no figure can be given, "
+                         "'..' that the data are missing or too uncertain to publish, ':' that the figure is withheld. The sum is this project's, over the "
+                         "kommuner that have a figure.")
+KOSTRA_INDICATOR_STATEMENTS = {"link_class": "curated", "review_status": "unreviewed",
+                               "meaning": "the figures are SSB's own; the tie from a figure to the section is this project's draft for a person to judge, never a "
+                                          "statement of whether a kommune does what the law requires"}
+KOSTRA_INDICATOR_TABLES = ("section_kostra_indicator", "section_kostra_indicator_kommune")
+
+
+def section_kostra_indicators_of(db: sqlite3.Connection, where: str = "", args: tuple[Any, ...] = ()) -> list[dict[str, Any]]:
+    """The indicators with the figure of every kommune, in the order of the kommune numbers."""
+    kommuner: dict[str, list[dict[str, Any]]] = {}
+    for row in map(dict, db.execute('SELECT * FROM "section_kostra_indicator_kommune" ORDER BY indicator_id, region_code')):
+        kommuner.setdefault(row.pop("indicator_id"), []).append(row)
+    return [dict(row, dimensions=json.loads(row["dimensions"]), ssb_marks=json.loads(row["ssb_marks"]), figures=kommuner.get(row["id"], []))
+            for row in map(dict, db.execute(f'SELECT * FROM "section_kostra_indicator" {where} ORDER BY section_id, tie_basis, id', args))]
+
+
+def section_kostra_indicators(request: Request) -> Answer:
+    """What KOSTRA counts for the duty in this section, whole and per kommune: none for nearly every section."""
+    if not _has_table(request.db, "section_kostra_indicator"):
+        raise ApiError(404, "this build has no KOSTRA indicators")
+    section = request.one("section", request.path_args["id"])["id"]
+    return Answer(section_kostra_indicators_of(request.db, "WHERE section_id = ?", (section,)), KOSTRA_INDICATOR_TABLES, statements=KOSTRA_INDICATOR_STATEMENTS,
+                  caveats=(KOSTRA_INDICATORS_ARE, KOSTRA_INDICATOR_TIES_ARE, KOSTRA_INDICATOR_GAPS))
 
 
 CURATED_TYPES = {"link_class": "curated", "review_status": "unreviewed", "method": "editor_reading_of_the_law, drafted by an AI session",
@@ -1533,7 +1569,10 @@ def duties(request: Request) -> Answer:
     total = request.rows(f'SELECT COUNT(*) AS candidates, COUNT(DISTINCT c.document_id) AS {"laws" if kind == "law" else "regulations"}, '
                          'COALESCE(SUM(NOT c.under_kommuneloven), 0) AS candidates_outside_kommuneloven '
                          'FROM "duty_candidate" AS c JOIN "document" AS d ON d.id = c.document_id WHERE d.kind = ?', (kind,))[0]
-    return Answer(rows[: request.limit], ("duty_candidate", "document"), statements=statements, caveats=(DUTIES_ARE, measured, DUTY_KINDS_ARE, DUTIES_COMPARED, CURRENT_LAW_ONLY),
+    decrees = decrees_in_force(request.db)
+    data = [{**r, "in_force_decree": brief_decree(decrees, r["document_id"])} for r in rows[: request.limit]]
+    tables, said = _decrees_said(any(r["in_force_decree"] for r in data))
+    return Answer(data, ("duty_candidate", "document", *tables), statements=statements, caveats=(*said, DUTIES_ARE, measured, DUTY_KINDS_ARE, DUTIES_COMPARED, CURRENT_LAW_ONLY),
                   page={"limit": request.limit, "next_after": str(start + request.limit) if more else None, **total, **duty_kind_counts(request.rows, kind), "outside_counts": DUTY_OUTSIDE_COUNTS[kind]})
 
 
@@ -1820,6 +1859,12 @@ NORWEGIAN: dict[str, str] = {
                            "ikke hva en tjeneste koster: en funksjon kan romme flere tjenester, og en tjeneste kan være fordelt på flere funksjoner. "
                            "SSBs egne grupper av funksjoner er SSBs summer og står for seg; de er aldri lagt sammen med funksjonene. Et tall SSB ikke "
                            "oppgir, står tomt med SSBs merke, aldri som null. Fylkeskommunenes funksjoner er ikke med."),
+    KOSTRA_INDICATORS_ARE: ("Hvert tall er SSBs, fra KOSTRA-tabellen og for året som står ved det. Kommunene rapporterer tallene til SSB selv. Et tall svarer bare på det "
+                            "teksten ved tallet sier: et tall over null sier ikke at en kommune oppfyller plikten i paragrafen, og null sier ikke at den bryter den."),
+    KOSTRA_INDICATOR_TIES_ARE: ("At et tall har med paragrafen å gjøre, er prosjektets utkast, laget av en KI-økt. Ikke validert: ingen person har kontrollert koblingen. Ved hvert "
+                                "tall står det om SSBs egen tekst nevner paragrafen, eller om prosjektet har satt de to ved siden av hverandre."),
+    KOSTRA_INDICATOR_GAPS: ("En kommune uten tall telles for seg og leses aldri som null. SSBs egne tegn står i stedet: «.» at det ikke er mulig å oppgi tall, «..» at "
+                            "tallgrunnlaget mangler eller er for usikkert til å publiseres, «:» at tallet er holdt tilbake. Summen er prosjektets egen, over kommunene som har et tall."),
     KOSTRA_TIES_ARE: ("Tjenestetypene ved en funksjon er prosjektets utkast: hver av dem nevner selv funksjonen, og ingen er validert. En funksjon som "
                       "ingen tjenestetype nevner, er bare ikke beskrevet ennå; noe mer sies ikke om den. Andelen av netto driftsutgifter på funksjoner "
                       "med en tjenestetype er en telling i kroner, ikke en poengsum."),
@@ -1832,7 +1877,7 @@ NORWEGIAN: dict[str, str] = {
                   "trådte i kraft, eller før paragrafen fikk nummeret sitt, er ikke koblet til den. Noter under forskrifter er ikke lest, så for en forskrift er et "
                   "endret nummer ikke fanget opp. I en trukket prøve fra Udirs dokumenter fant to KI-lesere 38 av 40 koblinger riktige. Hva slags dokument det er, sier ikke om det er bindende."),
     EXPLORE_IS: ("Utforsk viser et utsnitt av bygget som ett bilde: prosjektets utkast til tjenestetyper, paragrafene hver av dem bygger på, lovene "
-                 "paragrafene står i, forskriftene som i hodet sitt oppgir en av disse paragrafene som hjemmel, henvisningene fra én av disse lovene til en "
+                 "paragrafene står i, forskriftene som sier at de er gitt med hjemmel i en av disse paragrafene, henvisningene fra én av disse lovene til en "
                  "annen, og dokumentene med de siste endringene, med det hver forskrift blant dem er gitt med hjemmel i. Hver kobling er en som bygget har; "
                  "tallene er byggets egne tellinger. Ingenting er vurdert eller rangert. Tjenestetypene er utkast som ingen har validert."),
     NOT_LEGAL_ADVICE: "Dette er data lest av et program fra åpne kilder. Det er ikke juridisk rådgivning, og det er ikke en uttalelse om hva som er gjeldende rett.",
@@ -1848,7 +1893,7 @@ NORWEGIAN: dict[str, str] = {
     EU_RELATION: ("«Sier selv at det gjennomfører» er dokumentets egen opplysning, i EØS-henvisningen i dokumenthodet eller i en bestemmelse som sier at "
                   "rettsakten «gjelder som forskrift» eller «gjelder som lov». Det er ikke kontrollert mot EØS-avtalen. «Nevner» er alle andre omtaler, også "
                   "endringsrettsakter; det betyr ikke at dokumentet ikke har noe med rettsakten å gjøre. Noen lover har EØS-henvisningen i en fotnote og "
-                  "ikke i hodet; en fotnote leses ikke som en slik opplysning, så de står som «nevner». Hvilken artikkel i rettsakten en paragraf "
+                  "ikke øverst i dokumentet; en fotnote leses ikke som en slik opplysning, så de står som «nevner». Hvilken artikkel i rettsakten en paragraf "
                   "gjennomfører, er ikke kartlagt."),
     EU_MEASURED: ("Hvor ofte regelen treffer: QA merket omtaler for hånd uten å se programmets svar, og målte regelen slik den var i commit b9df1a6 (versjon 1). "
                   "Av 100 omtaler av alle slag stemte 100. Av 60 lenker som står før ordene «gjelder som …» i en inkorporasjonsbestemmelse, stemte 59; "
@@ -2020,24 +2065,24 @@ NORWEGIAN: dict[str, str] = {
 # The point of each caveat in one sentence, for the box that says "read this first" (issue #415): what is left out, or what the figure cannot be
 # used for. It says nothing the long form does not say, and the long form is always shown beside it. At most 20 words.
 NORWEGIAN_SHORT: dict[str, str] = {
-    DECREES_ARE: "Ikraftsettingen er funnet på forskriftenes tittel; hvilke paragrafer en forskrift gjelder, er ikke lest.",
+    DECREES_ARE: "Forskriftene er funnet på tittelen, uten å lese paragrafene; en lov uten treff kan likevel være satt i kraft.",
     KOSTRA_FUNCTIONS_ARE: "Tallene er regnskap for hele landet per KOSTRA-funksjon, ikke hva en tjeneste koster.",
     KOSTRA_TIES_ARE: "Tjenestetypene ved en funksjon er prosjektets utkast, og ingen er validert.",
-    COMMENTS_ARE: "En kommentar er direktoratets egen lesning av paragrafen, ikke loven eller prosjektets lesning.",
-    GUIDANCE_IS: "Noen koblinger er funnet av et program og ikke kontrollert. Dokumentslaget sier ikke om noe binder.",
+    COMMENTS_ARE: "En kommentar er direktoratets egen lesning, ikke loven eller prosjektets; paragrafen kan være kommentert andre steder.",
+    GUIDANCE_IS: "Noen koblinger er ukontrollerte, og bare henvisninger med lovens navn er lest, så dokumenter kan mangle.",
     EXPLORE_IS: "Dette er et utsnitt av bygget; ingenting er vurdert eller rangert, og tjenestetypene er uvaliderte utkast.",
     NOT_LEGAL_ADVICE: "Dette er lest av et program, og er ikke juridisk rådgivning eller en uttalelse om gjeldende rett.",
-    CURRENT_LAW_ONLY: "Bare Lovdatas filer med gjeldende lover og sentrale forskrifter er med; et manglende dokument er ikke opphevet.",
+    CURRENT_LAW_ONLY: "Bare gjeldende lover, noen ikke i kraft ennå, og sentrale forskrifter er med; mangler noe, er det ikke dermed opphevet.",
     REFERENCES_COVER: "Bare henvisningene dokumentene selv oppgir er med, ikke rundskriv, rettsavgjørelser eller forarbeider.",
     SHARED_NUMBER: "Et paragrafnummer er ikke entydig: en del eller et vedlegg kan begynne på § 1 igjen.",
     SHARED_CHAPTER: "Et kapittelnummer er ikke entydig: en del eller et vedlegg kan ha eget kapittel 1.",
     EU_MENTION: "En omtale er en lenke til en EU-rettsakt, slik den står i Lovdatas fil.",
-    EU_RELATION: "«Gjennomfører» er dokumentets egen opplysning, ikke kontrollert mot EØS-avtalen. «Nevner» utelukker ingen tilknytning.",
+    EU_RELATION: "«Sier selv at det gjennomfører» er dokumentets opplysning, ikke kontrollert mot EØS-avtalen; «nevner» utelukker ingen tilknytning.",
     EU_MEASURED: "Treffsikkerheten er målt for versjon 1 av regelen; versjon 2, som brukes her, er ikke målt.",
-    DUTIES_ARE: "Et program har funnet ordene. Ingen rad er validert; dette er et utkast, ikke en pliktoversikt.",
+    DUTIES_ARE: "Uvalidert utkast: et program har funnet ord som kan gi kommuner plikter; det er ingen pliktoversikt.",
     DUTIES_MEASURED: "KI-måling: omtrent 9 av 10 merkede lovparagrafer legger en plikt på en kommune, men paragrafer mangler.",
     DUTIES_MEASURED_IN_REGULATIONS: "KI-måling: programmet finner under halvparten av forskriftsparagrafene som legger en plikt på en kommune.",
-    DUTY_KINDS_ARE: "Slaget plikt er satt av faste regler, ikke jurister; omtrent 7 av 10 stemte i KI-prøven.",
+    DUTY_KINDS_ARE: "Slaget plikt er satt av faste regler og ikke validert; i KI-prøvene var omtrent to av tre riktige.",
     DUTIES_COMPARED: "Andre har talt oppgaver, denne listen teller paragrafer; like tall viser ikke at den er fullstendig.",
     KOR_IS: "Radene er rapporteringsplikter slik registeret KOR oppgir dem; om alle er med, er ukjent.",
     KOR_FIGURES: "Minuttene og antall innsendinger må ikke ganges eller summeres til tidsbruk på rapportering.",
@@ -2054,13 +2099,13 @@ NORWEGIAN_SHORT: dict[str, str] = {
     FORECAST_IS: "Framskrevet kostnad er prosjektets utregning, ikke en prognose; et lavere tall er ingen innsparing.",
     COST_ELEMENTS: "Delene summerer seg ikke alltid til SSBs bruttotall; resten vises som ikke fordelt.",
     SERVICE_FIGURES: "Tallene er regnskapstall for hele tjenesteområdet og sier ikke hva én bestemmelse koster.",
-    SERVICE_TYPES_ARE: "Tjenestetypene er et uvalidert utkast skrevet av KI, ikke en oversikt over hva kommunene må tilby.",
-    CATALOGUE_IS: "Katalogen har bare det organene selv har registrert, og er ikke en full liste over tjenester.",
+    SERVICE_TYPES_ARE: "Tjenestetypene er et ufullstendig, uvalidert utkast skrevet av KI, ikke en oversikt over hva kommunene må tilby.",
+    CATALOGUE_IS: "Katalogen har bare det organene selv har registrert; koblingen til tjenestetyper er prosjektets uvaliderte lesning.",
     CHANGES_ARE: "En endring er det Lovdatas filer sier; hva den gikk ut på, står ikke her.",
     NOTE_NOT_COMPLETE: "Historikken er ikke fullstendig; en paragraf uten note er ikke dermed uendret.",
     CHANGES_REACH: "Tallet sier hva som er knyttet til dokumentet, ikke hva endringen betydde for det.",
     CHANGED_SECTIONS_ARE: "Bare lover er med, og en lov uten paragrafer i listen er ikke dermed uendret.",
-    CHANGED_SECTIONS_REST: "Et tall sier at noe er knyttet til paragrafen, ikke at endringen betyr noe for det.",
+    CHANGED_SECTIONS_REST: "Et tall sier at noe er knyttet til paragrafen, ikke at endringen betyr noe; utkast er uvaliderte.",
     FORMS_ARE: "Bare skjemaer til næringslivet i Oppgaveregisteret er med, ikke innbyggernes eller kommunenes.",
     FORMS_NOT_IN_PACK: "En hjemmel som ikke er i filene, er ikke dermed opphevet.",
     FORMS_LICENCE: "Lisensen for registerets data er ikke bekreftet.",
@@ -2068,6 +2113,9 @@ NORWEGIAN_SHORT: dict[str, str] = {
     SEARCH_LANGUAGE: "Et nynorskord finner ikke bokmålsformen eller omvendt, og Grunnloven søkes bare på bokmål.",
     SEARCH_SIGN: "Tegnet § søkes det ikke etter; slå opp paragrafen på dokument og nummer.",
     CITE_READS: "Henvisningen leses med faste regler; et ukjent dokumentnavn gir ikke noe svar.",
+    KOSTRA_INDICATORS_ARE: "Tallene har kommunene selv rapportert til SSB; et tall viser ikke om en plikt er oppfylt eller brutt.",
+    KOSTRA_INDICATOR_TIES_ARE: "Koblingen mellom tall og paragraf er prosjektets KI-utkast, som ingen person har kontrollert.",
+    KOSTRA_INDICATOR_GAPS: "En kommune uten tall leses aldri som null, og summen dekker bare kommuner med tall.",
 }
 
 ROUTES: tuple[Route, ...] = (
@@ -2129,6 +2177,8 @@ ROUTES: tuple[Route, ...] = (
     Route("/v1/sections/{id}/service-types", "The service types the project reads from a section", section_service_types, (), SERVICE_TYPE_TABLES),
     Route("/v1/kostra-functions", "What the kommuner in the whole country spent on each KOSTRA function in the latest year, as SSB sums it, with the draft "
           "service types that name each function; SSB's groups apart (issue #191)", kostra_functions, (), ("kostra_function", "service_type")),
+    Route("/v1/sections/{id}/kostra-indicators", "What SSB's KOSTRA counts for the duty in a section, with table number, year and the figure of each kommune; the tie to "
+          "the section is an unreviewed draft (issue #233)", section_kostra_indicators, (), KOSTRA_INDICATOR_TABLES),
     Route("/v1/explore", "The slice the full-screen Explore view draws: draft service types, their sections and laws, the regulations issued under "
           "those sections, the references between those laws, and the latest changes (issue #185)", explore, (), EXPLORE_TABLES),
     Route("/v1/catalogue-services", "The services public bodies have registered in Felles datakatalog; nearly none state a legal basis", catalogue_services,
