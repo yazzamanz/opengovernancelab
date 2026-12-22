@@ -142,6 +142,15 @@ def _build(args: argparse.Namespace) -> int:
         inputs.append(Input(name=modeltext.INPUT, path=str(args.model_drafts), source="this project's drafts by a language model", licence="Apache-2.0",
                             licence_verified=False, attribution=DRAFTS))
         steps.append(modeltext.run)
+    if args.graph_accuracy:
+        from .steps import accuracy
+
+        # A count this project made once on a drawn sample. The words quoted in it are Lovdata's and the register's; the judgements are an AI
+        # session's and unreviewed. It repeats what forms in the register state, so it has the register's terms, as the input ``forms`` has.
+        inputs.append(Input(name=accuracy.INPUT, path=str(args.graph_accuracy), source="ogl_ontology.accuracy, on lovdata and brreg-oppgaveregisteret",
+                            licence="NLOD-2.0 (not confirmed by the publisher)", licence_verified=False, reuse_basis=OPEN_DOCUMENTS,
+                            attribution="Tellingen er prosjektets utkast og er ikke validert. " + LOVDATA + " " + BRREG))
+        steps.append(accuracy.run)
     steps.append(changedsections.run)  # after forms, services and duties: it counts what rests on a changed section
     steps.append(screening.run)  # last: it counts what the steps before it made
     steps.append(modeltext.guard)  # reads the tables of every step: no model text goes past the gate
@@ -248,6 +257,7 @@ def main(argv: list[str] | None = None) -> int:
     build.add_argument("--bufdir-documents", type=Path, help="bufdir_documents.jsonl from python -m bufdir documents")
     build.add_argument("--bufdir-statements", type=Path, help="bufdir_statements.jsonl from the same run of python -m bufdir documents")
     build.add_argument("--model-drafts", type=Path, help="a file of texts a language model wrote, one JSON object per line; each is checked by ogl_publish.modeltext")
+    build.add_argument("--graph-accuracy", type=Path, help="graph_accuracy.json from core/ontology/lab/run_graph_accuracy.py result: how often the graph is right on a drawn sample")
     build.add_argument("--retrieved-at", help="when the packs were fetched")
     build.add_argument("--out", type=Path, required=True, help="the folder that holds builds")
     build.add_argument("--publish", action="store_true", help="point current.json at the build when it passes")
