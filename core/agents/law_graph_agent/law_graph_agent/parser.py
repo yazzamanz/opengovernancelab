@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import re
 import tarfile
+from collections import Counter
 from html import unescape
 from pathlib import Path
 from typing import Any, Iterable
@@ -1283,6 +1284,30 @@ def _article_section_id(article: Tag, lov_id: str) -> str:
     raise InputError("legalArticle missing id/data-name for stable section id")
 
 
+def _section_addresses(soup: BeautifulSoup, articles: Iterable[Tag]) -> dict[int, str]:
+    """The address of each article at Lovdata, by ``id()`` of its element (issue #411).
+
+    Built from three things the file itself states: its ``<base href>``, its RefID (``lov/2011-06-24-30``) and the
+    article's own path (``data-lovdata-URL``, ``NL/lov/2011-06-24-30/§3-2a``: the DokumentID and the article's place in
+    the document). Put together they are the form the packs' own links to a section have, ``lov/2011-06-24-30/§3-2a``
+    under the same base. If one of them is missing, or they do not agree, there is no address. An address that several
+    articles of the document share names none of them, so none of them gets it. Nothing is asked of lovdata.no.
+    """
+    base = soup.find("base", href=True)
+    ref = soup.select_one("dd.refid")
+    refid, dokid = _text_of(ref) if ref else "", _detect_dokid(soup) or ""
+    if base is None or base["href"] != f"{ELI_HOST}/" or not refid or dokid.partition("/")[2] != refid:
+        return {}
+    places: dict[int, str] = {}
+    for article in articles:
+        path = article.get("data-lovdata-url") or article.get("data-lovdata-URL") or ""
+        place = path.removeprefix(f"{dokid}/")
+        if place and place != path:
+            places[id(article)] = place
+    shared = Counter(places.values())
+    return {key: f"{base['href']}{refid}/{place}" for key, place in places.items() if shared[place] == 1}
+
+
 def _ledd_own_text(legal_p: Tag) -> str:
     """Text of a ledd excluding nested list items (space-join avoids glued continuations)."""
     parts: list[str] = []
@@ -2459,6 +2484,7 @@ def _parse_nlod(
 
     chapters_seen: set[str] = set()
     article_section_ids: list[str] = []
+    addresses = _section_addresses(soup, articles)
 
     for article in articles:
         if not isinstance(article, Tag):
@@ -2508,6 +2534,9 @@ def _parse_nlod(
                 "source_anchor": article.get("id"),
             }
         )
+        if id(article) in addresses:
+            builder.nodes[-1]["lovdata_url"] = addresses[id(article)]
+            builder.nodes[-1]["lovdata_url_built_by"] = "connector"
         span = _section_range(article.get("data-name") or "")
         if span:
             builder.nodes[-1]["number_first"], builder.nodes[-1]["number_last"] = span

@@ -55,9 +55,13 @@ const exploreView = (() => {
   const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
   const dot = t => el("span", { class: "xdot", style: "background:var(" + TYPES[t].colour + ")" });
   const draft = n => n.unreviewed ? [" ", el("span", { class: "badge" }, "Ikke validert")] : null;
+  // A law that is passed and not in force says so wherever it or a section of it is named, on the screen and in what is copied out (issue #295).
+  const waits = n => { const d = n.t === "section" ? N[n.doc] : n; return d ? inForceWords(d.in_force_state, d.in_force_next, d.t, d.in_force_decree) : null; };
+  const marks = n => [draft(n), waits(n) ? [" ", el("span", { class: "badge" }, waits(n))] : null];
   const note = n => n.unreviewed ? "Ikke validert: utkast laget av en AI-sesjon" : "";
+  const remarks = n => [note(n), waits(n)].filter(Boolean).join("; ");
   const titleOf = n => n.t === "section" ? ((N[n.doc] || {}).name || "") + " " + n.name : n.full || n.name;
-  const go = (n, extra) => el("li", {}, el("button", { type: "button", class: "lnk", "data-go": n.id }, n.name), extra || null);
+  const go = (n, extra) => el("li", {}, el("button", { type: "button", class: "lnk", "data-go": n.id }, n.name), n.unreviewed ? null : marks(n), extra || null);
 
   // ---- the data: the answer read into nodes and links ----------------------------------------------------------------
   // A section is kept in a service view when a service at a shown level builds on it; a law when one of its kept sections is in it.
@@ -200,7 +204,7 @@ const exploreView = (() => {
         svg("circle", { r: r.toFixed(1), fill: `url(#xpg-${n.t})` }), svg("circle", { r: r.toFixed(1), fill: "url(#xpg-dk)" }),
         svg("circle", { class: "rim", r: (r - 0.75).toFixed(1), style: "opacity:" + (id === sel ? 1 : 0.45) }),
         n.recent ? svg("circle", { class: "chgmark", cx: (r * 0.75).toFixed(1), cy: (-r * 0.75).toFixed(1), r: "3.5" }) : null),
-        named ? svg("text", { class: id === sel ? "big" : "", x: (r + 5).toFixed(1), y: "4" }, label(n, on), n.unreviewed ? svg("tspan", { class: "draft" }, " · ikke validert") : null) : null);
+        named ? svg("text", { class: id === sel ? "big" : "", x: (r + 5).toFixed(1), y: "4" }, label(n, on), n.unreviewed ? svg("tspan", { class: "draft" }, " · ikke validert") : null, n.t !== "section" && waits(n) ? svg("tspan", { class: "draft" }, " · " + waits(n).toLowerCase()) : null) : null);
     }));
     ring();
   }
@@ -214,7 +218,7 @@ const exploreView = (() => {
   function hint() {
     const n = N[kcur]; if (!n) return;
     const k = neighbours(n).length;
-    $("khint").replaceChildren(el("b", {}, titleOf(n)), TYPES[n.t].one + (n.unreviewed ? " · Ikke validert" : "") + ` · ${k} ${k === 1 ? "nabo" : "naboer"} i grafen` + (kcur === sel ? " · valgt" : " · Enter velger"),
+    $("khint").replaceChildren(el("b", {}, titleOf(n)), TYPES[n.t].one + (n.unreviewed ? " · Ikke validert" : "") + (waits(n) ? " · " + waits(n) : "") + ` · ${k} ${k === 1 ? "nabo" : "naboer"} i grafen` + (kcur === sel ? " · valgt" : " · Enter velger"),
       el("br"), el("span", { class: "xnote" }, "Piltaster: nabo i den retningen · Esc: tilbake til valgt"));
   }
   function step(dx, dy) {
@@ -234,7 +238,7 @@ const exploreView = (() => {
   const kind = text => el("span", { class: "kind" }, text);
   function tableOf(ns) {
     return el("div", { class: "tw" }, el("table", {}, el("thead", {}, el("tr", {}, el("th", { scope: "col" }, "Navn"), el("th", { scope: "col" }, "Type"), el("th", { scope: "col", class: "num" }, "Koblinger"))),
-      el("tbody", {}, ns.map(n => el("tr", {}, el("td", {}, el("button", { type: "button", class: "lnk", "data-go": n.id }, n.name), draft(n)), el("td", {}, TYPES[n.t].one), el("td", { class: "num" }, n.links))))));
+      el("tbody", {}, ns.map(n => el("tr", {}, el("td", {}, el("button", { type: "button", class: "lnk", "data-go": n.id }, n.name), marks(n)), el("td", {}, TYPES[n.t].one), el("td", { class: "num" }, n.links))))));
   }
   function changeList(n) {
     return [el("ul", {}, n.changes.map(c => el("li", {}, `I kraft ${fmt(c.in_force)}, endret ved `, actLink(c), (c.sections ? ` · ${c.sections} paragrafer nevner endringen` : "")))),
@@ -291,7 +295,7 @@ const exploreView = (() => {
     $("det").replaceChildren(...[
       el("nav", { class: "xtrail", "aria-label": "Sist valgte" }, el("button", { type: "button", class: "btn xsmall", id: "xp-back", disabled: hist.length < 2 }, "← Tilbake"),
         before.map((id, i) => [i ? el("span", { class: "sep", "aria-hidden": "true" }, "›") : null, el("button", { type: "button", class: "lnk", "data-go": id, title: titleOf(N[id]) }, N[id].name)])),
-      el("span", { class: "kind" }, dot(n.t), " " + TYPES[n.t].one), draft(n),
+      el("span", { class: "kind" }, dot(n.t), " " + TYPES[n.t].one), marks(n),
       el("h3", {}, titleOf(n)), sourceOf(n),
       n.unreviewed ? el("p", { class: "xnote" }, "Utkast til tjenestetype laget av en AI-sesjon. Ingen jurist har vurdert det.") : null,
       blocksNow.map((b, i) => el("div", { class: "xblock" }, el("div", { class: "hd" }, el("h2", {}, b.h), b.full ? el("button", { type: "button", class: "btn xsmall", "data-open": i }, "Åpne") : null), b.body)),
@@ -342,7 +346,7 @@ const exploreView = (() => {
       el("tr", {}, el("td", {}), C.map(c => el("td", {}, el("input", { "data-tf": c.key, value: state.tf[c.key] || "", "aria-label": "Filtrer " + c.label, placeholder: "Filtrer" })))));
     $("table").tBodies[0].replaceChildren(...rows.map(n => el("tr", { "data-row": n.id, class: n.id === sel ? "sel" : null },
       el("td", {}, el("input", { type: "checkbox", "data-ck": n.id, "aria-label": "Velg " + n.name, checked: checked.has(n.id) })),
-      C.map(c => el("td", { class: c.num ? "num" : null }, c.key === "name" ? [el("button", { type: "button", class: "lnk", "data-go": n.id }, n.name), draft(n)] : shown(n, c.key) ?? "")))));
+      C.map(c => el("td", { class: c.num ? "num" : null }, c.key === "name" ? [el("button", { type: "button", class: "lnk", "data-go": n.id }, n.name), marks(n)] : shown(n, c.key) ?? "")))));
     $("tcount").textContent = `${rows.length} av ${nodes.length} i utsnittet`;
     $("colmenu").replaceChildren(...COLS.map(c => el("label", { class: "chk" }, el("input", { type: "checkbox", "data-col": c.key, checked: state.cols.includes(c.key) }), c.label)));
     $("only").textContent = state.only ? "Vis alle igjen" : "Vis bare valgte i grafen";
@@ -352,13 +356,13 @@ const exploreView = (() => {
   function picked() { const rs = tableRows.filter(n => checked.has(n.id)); if (!rs.length) $("tmsg").textContent = "Velg rader først."; return rs; }
   async function copy() {
     const C = colsNow(), rs = picked(); if (!rs.length) return;
-    const text = [[...C.map(c => c.label), "Merknad"].join("\t"), ...rs.map(n => [...C.map(c => shown(n, c.key) ?? ""), note(n)].join("\t"))].join("\n");
+    const text = [[...C.map(c => c.label), "Merknad"].join("\t"), ...rs.map(n => [...C.map(c => shown(n, c.key) ?? ""), remarks(n)].join("\t"))].join("\n");
     try { await navigator.clipboard.writeText(text); $("tmsg").textContent = `${rs.length} rader kopiert`; } catch (e) { $("tmsg").textContent = "Kopiering ble ikke tillatt her."; }
   }
   function download() {  // made in the browser from the rows on screen; nothing is sent
     const C = colsNow(), rs = picked(); if (!rs.length) return;
     const q = v => { v = String(v ?? ""); return /[";\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
-    const text = "\ufeff" + [[...C.map(c => c.label), "Merknad", "Kilde"], ...rs.map(n => [...C.map(c => shown(n, c.key)), note(n), asOf])].map(r => r.map(q).join(";")).join("\r\n");
+    const text = "\ufeff" + [[...C.map(c => c.label), "Merknad", "Kilde"], ...rs.map(n => [...C.map(c => shown(n, c.key)), remarks(n), asOf])].map(r => r.map(q).join(";")).join("\r\n");
     const a = el("a", { href: URL.createObjectURL(new Blob([text], { type: "text/csv;charset=utf-8" })), download: "lovgraf-utvalg.csv" });
     document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     $("tmsg").textContent = `${rs.length} rader lastet ned`;
@@ -528,7 +532,7 @@ const exploreView = (() => {
       const q = $("q").value.trim().toLowerCase();
       if (q.length < 2) { $("sug").replaceChildren(); return; }
       const hits = nodes.filter(n => (n.name + " " + (n.full || "") + " " + (n.law || "")).toLowerCase().includes(q)).slice(0, 12);
-      $("sug").replaceChildren(...(hits.length ? hits.map(n => el("li", {}, el("button", { type: "button", "data-go": n.id }, dot(n.t), n.t === "section" ? n.law + " " + n.name : n.name)))
+      $("sug").replaceChildren(...(hits.length ? hits.map(n => el("li", {}, el("button", { type: "button", "data-go": n.id }, dot(n.t), n.t === "section" ? n.law + " " + n.name : n.name, waits(n) ? " · " + waits(n) : null)))
         : [el("li", { class: "xnote" }, "Ingen treff i utsnittet.")]));
     });
     $("save").addEventListener("click", () => {

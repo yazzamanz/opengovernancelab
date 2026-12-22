@@ -34,7 +34,7 @@ def test_every_source_the_build_can_name_has_a_page_a_reader_can_open():
     publish = ROOT / "core" / "publish" / "ogl_publish"
     named = {s for part in (publish / "__main__.py", *(publish / "steps").glob("*.py")) for s in re.findall(r'\bsource="([^"]+)"', part.read_text("utf-8"))}
     assert {"lovdata", "brreg-kor", "ssb-kostra", "stortinget", "udir"} <= named
-    for source in named - {"this project's drafts by a language model"}:   # the project's own text has no outside source
+    for source in {s for s in named if not s.startswith("this project's ")}:   # the project's own work has no outside source
         line = render("openableSources", [{"source": source}])
         assert find(line, "a") and all(a["attrs"]["href"].startswith("https://") for a in find(line, "a")), source
 
@@ -68,7 +68,7 @@ def test_the_battery_looks_at_every_route_and_asks_no_other_host():
 
 VIEW = '<h1>Side</h1><p class="sources">Kilde: <a href="https://api.lovdata.no/">Lovdata</a></p>'
 LAW_LINK = f'<a href="{REG}">Les hele forskriften</a>'
-PAGE = """<!doctype html><html lang="nb"><body><main id="view"></main><div id="xp"></div><script>
+PAGE = """<!doctype html><html lang="nb"><body><main id="view"></main><footer id="foot"><a href="https://example.org/bunn">Åpne kilden</a></footer><div id="xp"></div><script>
 const VIEWS = %s, WINDOW = %s, DETAILS = %s;
 const show = () => { const at = decodeURIComponent(location.hash.slice(1)); if (at !== "utforsk") { view.innerHTML = VIEWS[at] || '<h1>Feil</h1><p class="error" role="alert">Ingen visning</p>'; return; }
   document.getElementById("xp").innerHTML = '<div id="xp-app"><button data-news="0">Endring</button><table id="xp-table"><tbody><tr data-row="forskrift:2002-02-02-2"><td><button data-go="forskrift:2002-02-02-2">F</button></td></tr></tbody></table><div id="xp-det"></div><div id="xp-modal"><div class="dlg"></div><button id="xp-mclose"></button></div></div>';
@@ -102,7 +102,14 @@ def test_a_portal_where_every_source_can_be_opened_passes_and_its_links_are_hand
     code, out, said = _run(tmp_path / "good", GOOD, LAW_LINK + HERE, LAW_LINK + HERE, "--links", str(tmp_path / "links.json"))
     assert code == 0 and all(r["faults"] == [] for r in out.values()), said
     assert "none was opened" in said   # it never says that an outside page answered when nobody asked it
-    assert json.loads((tmp_path / "links.json").read_text("utf-8"))[REG] and len(out) == 5
+    assert json.loads((tmp_path / "links.json").read_text("utf-8")).keys() >= {REG, "https://example.org/bunn"} and len(out) == 5   # the footer's links too
+
+
+@needs_browser
+def test_a_dead_link_in_the_footer_is_a_fault(tmp_path: Path):
+    (tmp_path / "status").write_text(json.dumps({"url": "https://example.org/bunn", "verdict": "dead"}) + "\n", "utf-8")
+    code, out, said = _run(tmp_path / "foot", GOOD, LAW_LINK + HERE, LAW_LINK + HERE, "--status", str(tmp_path / "status"))
+    assert code == 1 and all(r["faults"] == ["dead: https://example.org/bunn is shown as a link, and was dead when it was last checked"] for r in out.values()), said
 
 
 @needs_browser

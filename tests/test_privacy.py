@@ -11,10 +11,12 @@ import pytest
 from ogl_publish import privacy
 from ogl_publish.build import BuildFailed
 from ogl_publish.export import ExportError, export
+from ogl_publish.steps import kostraindicators
 from ogl_publish.store import load
 from ogl_publish.tables import Column, Table
 
-from test_publish import make_build
+from test_kostra_indicators import number_of, records, tie, with_indicators
+from test_publish import S1, make_build
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -142,7 +144,12 @@ def test_a_split_with_a_hidden_cell_gives_no_total_to_work_it_out_from():
 @pytest.fixture(scope="module")
 def database(tmp_path_factory) -> Path:
     folder = tmp_path_factory.mktemp("privacy")
-    return load(make_build(folder).write(folder / "builds"), folder / "served")
+    fewest, kostraindicators.FEWEST_KOMMUNER = kostraindicators.FEWEST_KOMMUNER, 1   # the bound is for the country whole
+    try:
+        build = with_indicators(folder, [tie("kostra_indicator:a", number_of(S1, folder), "X")], records())
+    finally:
+        kostraindicators.FEWEST_KOMMUNER = fewest
+    return load(build.write(folder / "builds"), folder / "served")
 
 
 def test_the_export_reads_the_whole_folder_and_stops_on_a_fault_in_any_file_of_it(database: Path, tmp_path: Path):

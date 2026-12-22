@@ -42,8 +42,8 @@ export const NO_SOURCE = {
 
 export const documentOf = href => { const m = /^https:\/\/lovdata\.no\/eli\/(lov|forskrift)\/(\d{4})\/(\d{2})\/(\d{2})\/(\d+)$/.exec(href); return m ? `${m[1] === "lov" ? "law" : "forskrift"}-${m[2]}-${m[3]}-${m[4]}-${Number(m[5])}` : null; };
 
-// Run in the page: the links of a part of it, with whether each is drawn. The box "Ta med videre" and the footer are no part of the view.
-const linksIn = root => [...(document.querySelector(root) || document.body).querySelectorAll("a[href]")].filter(a => !a.closest(".takeaway")).map(a => ({
+// Run in the page: the links of a part of it, with whether each is drawn. The box "Ta med videre" is no part of the view.
+const linksIn = root => [...((document.querySelector(root) || document.createElement("i")).querySelectorAll("a[href]"))].filter(a => !a.closest(".takeaway")).map(a => ({
   href: a.getAttribute("href"), words: a.textContent.replace(/\s+/g, " ").trim(), named: !!a.closest(".sources"),
   drawn: a.checkVisibility({ visibilityProperty: true, contentVisibilityAuto: true }) && a.getClientRects().length > 0 }));
 
@@ -102,6 +102,8 @@ async function look(context, address, route, at, eli) {
       else if (itself && !own.some(l => l.drawn)) faults.push("visible: the link to the thing itself is folded away");
       for (const l of new Map(links.map(l => [l.href, l])).values()) await correct(l);
     }
+    // The footer names the sources again, with links of its own. They are handed on and judged by --status, and are no part of the view.
+    links.push(...(await page.evaluate(linksIn, "#foot")).filter(isOutside));
   } finally { await page.close(); }
   return { faults, links };
 }
