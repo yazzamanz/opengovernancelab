@@ -517,6 +517,32 @@ def test_a_section_comes_with_its_text_document_and_headings(api: Api):
     assert [c["title"] for c in data["chapters"]] == ["Innledning"]
 
 
+def addressed(graph: dict, **addresses: str) -> dict:
+    for node in graph["nodes"]:
+        if (address := addresses.get({S1: "s1", S2: "s2", R1: "r1"}.get(node["id"], ""))) is not None:
+            node |= {"lovdata_url": address, "lovdata_url_built_by": "connector"}
+    return graph
+
+
+def test_a_section_comes_with_its_address_at_lovdata_and_who_built_it(tmp_path: Path):
+    """Issue #411. S2 has none, as when sections share an address: the field is there and empty."""
+    first, regulation = "https://lovdata.no/lov/2001-01-01-1/§1", "https://lovdata.no/forskrift/2002-02-02-2/§1"
+    api = Api(load(make_build(tmp_path, addressed(small_graph(), s1=first, r1=regulation)).write(tmp_path / "builds"), tmp_path / "served"))
+    fields = ("lovdata_url", "lovdata_url_built_by")
+    assert [tuple(get(api, f"/v1/sections/{key}")["data"][f] for f in fields) for key in (S1, S2, R1)] == [
+        (first, "connector"), (None, None), (regulation, "connector")]
+    assert [r["lovdata_url"] for r in get(api, f"/v1/documents/{LAW}/sections")["data"]] == [first, None]
+    assert get(api, "/v1/lookup", f"document={LAW}&number=1")["data"][0]["lovdata_url"] == first
+
+
+@pytest.mark.parametrize("addresses", [
+    {"s1": "https://lovdata.no/lov/2001-01-01-1/§1", "s2": "https://lovdata.no/lov/2001-01-01-1/§1"},  # shared
+    {"s1": "https://lovdata.no/lov/1999-01-01-1/§1"}, {"r1": "https://lovdata.no/lov/2002-02-02-2/§1"}, {"s1": "https://example.org/§1"}])
+def test_an_address_that_is_not_the_sections_own_fails_the_build(tmp_path: Path, addresses):
+    failed = [c for c in make_build(tmp_path, addressed(small_graph(), **addresses)).checks if not c["passed"]]
+    assert [c["check"] for c in failed] == ["lawgraph: a section's address at Lovdata is in its own document, is its alone, and says it was built"]
+
+
 def test_lookup_by_number_gives_a_list(api: Api):
     assert [r["id"] for r in get(api, "/v1/lookup", f"document={LAW}&number=2")["data"]] == [S2]
     assert get(api, "/v1/lookup", f"document={LAW}&number=99")["data"] == []
