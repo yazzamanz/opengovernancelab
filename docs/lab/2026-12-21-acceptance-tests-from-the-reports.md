@@ -74,6 +74,31 @@ Pick forvaltningsloven § 28. Pass: in under ten minutes the adviser finds the l
 **P-5 Any user: "Was this written by a model?"** (R-12)
 Open any summary or proposal text. Pass: it says it was made by AI and has not been checked by a person, where that is so.
 
+## The persona tasks as a script
+
+`scripts/persona_tasks.mjs` walks P-1 to P-5 in a browser and judges each against its pass mark (issue #405):
+
+```
+node scripts/persona_tasks.mjs https://forvaltningstvilling.netlify.app            # the live site
+node scripts/persona_tasks.mjs https://forvaltningstvilling.netlify.app --page site/portal   # this checkout's page over the live data
+```
+
+Each task is a few checks. A check is `ok`, `FAIL` or `not judged` (the program could not get far enough to look), and says what it saw. A task passes only when every check is ok; "not judged" is never a pass. The script only reads: it sends no form, and a request to any other host is stopped, so the link to Lovdata is read and never followed. It needs Playwright where it is run.
+
+A program reads words on a page. A pass means the pass mark's own words are met; it does not say that a kommunedirektør finds the page useful. A person still does the tasks (#226).
+
+**First run, 22 Dec 2026**, main at `d33b5eb` over the live site's data: 1 of 5 tasks pass.
+
+| Task | Verdict | What fails |
+| --- | --- | --- |
+| P-1 | FAIL | Three of four checks hold: a kommune's page leads to the duty candidates, § 3-2 is on the list for helse- og omsorgstjenesteloven, and the page says no row is validated. No section links to Lovdata. |
+| P-2 | FAIL | Plan- og bygningsloven § 25-1 is found. Its page names no KOSTRA table and no year. |
+| P-3 | FAIL | The search for barnevernloven § 4-5 gives 24 hits from the word search. The page does not say the 1992 law is replaced, and does not say that it cannot. |
+| P-4 | FAIL | Forvaltningsloven § 28 is found and 135 documents that refer to it are counted. No kommune cost table is reached from its page. |
+| P-5 | ok | A service type's page says its reasoning was written by a KI session, and "Ikke validert". |
+
+The figures are the script's reading on that day and are not kept up to date here; run it to see today's.
+
 ## Limits
 
 - The fixtures were typed from the reports by an AI session. Each row says where in the report it stands, so a person can check it; none has been checked by a person yet.
