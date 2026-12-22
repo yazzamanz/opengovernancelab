@@ -55,9 +55,13 @@ const exploreView = (() => {
   const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
   const dot = t => el("span", { class: "xdot", style: "background:var(" + TYPES[t].colour + ")" });
   const draft = n => n.unreviewed ? [" ", el("span", { class: "badge" }, "Ikke validert")] : null;
+  // A law that is passed and not in force says so wherever it or a section of it is named, on the screen and in what is copied out (issue #295).
+  const waits = n => { const d = n.t === "section" ? N[n.doc] : n; return d ? inForceWords(d.in_force_state, d.in_force_next, d.t, d.in_force_decree) : null; };
+  const marks = n => [draft(n), waits(n) ? [" ", el("span", { class: "badge" }, waits(n))] : null];
   const note = n => n.unreviewed ? "Ikke validert: utkast laget av en AI-sesjon" : "";
+  const remarks = n => [note(n), waits(n)].filter(Boolean).join("; ");
   const titleOf = n => n.t === "section" ? ((N[n.doc] || {}).name || "") + " " + n.name : n.full || n.name;
-  const go = (n, extra) => el("li", {}, el("button", { type: "button", class: "lnk", "data-go": n.id }, n.name), extra || null);
+  const go = (n, extra) => el("li", {}, el("button", { type: "button", class: "lnk", "data-go": n.id }, n.name), n.unreviewed ? null : marks(n), extra || null);
 
   // ---- the data: the answer read into nodes and links ----------------------------------------------------------------
   // A section is kept in a service view when a service at a shown level builds on it; a law when one of its kept sections is in it.
@@ -195,12 +199,12 @@ const exploreView = (() => {
       const n = N[id], k = level(id), r = radius(n) * (k >= 3 ? 0.8 : k === 2 ? 0.9 : 1);
       const named = on ? (k <= 1 || (k === 2 && n.t !== "section" && n.links > 6)) : n.t !== "section";
       return svg("g", { class: `nd d${k}` + (n.links > 8 || id === sel ? " hub" : ""), "data-id": id, transform: `translate(${n.x.toFixed(1)},${n.y.toFixed(1)})` },
-        id === sel ? svg("circle", { class: "halo", r: (r + 3).toFixed(1) }) : null,
+        svg("g", { class: "mark" }, id === sel ? svg("circle", { class: "halo", r: (r + 3).toFixed(1) }) : null,   // what fades with the distance; the name beside it does not
         svg("ellipse", { class: "sh", cx: (r * 0.25).toFixed(1), cy: (r * 0.9).toFixed(1), rx: (r * 0.95).toFixed(1), ry: (r * 0.38).toFixed(1) }),
         svg("circle", { r: r.toFixed(1), fill: `url(#xpg-${n.t})` }), svg("circle", { r: r.toFixed(1), fill: "url(#xpg-dk)" }),
         svg("circle", { class: "rim", r: (r - 0.75).toFixed(1), style: "opacity:" + (id === sel ? 1 : 0.45) }),
-        n.recent ? svg("circle", { class: "chgmark", cx: (r * 0.75).toFixed(1), cy: (-r * 0.75).toFixed(1), r: "3.5" }) : null,
-        named ? svg("text", { class: id === sel ? "big" : "", x: (r + 5).toFixed(1), y: "4" }, label(n, on), n.unreviewed ? svg("tspan", { class: "draft" }, " · ikke validert") : null) : null);
+        n.recent ? svg("circle", { class: "chgmark", cx: (r * 0.75).toFixed(1), cy: (-r * 0.75).toFixed(1), r: "3.5" }) : null),
+        named ? svg("text", { class: id === sel ? "big" : "", x: (r + 5).toFixed(1), y: "4" }, label(n, on), n.unreviewed ? svg("tspan", { class: "draft" }, " · ikke validert") : null, n.t !== "section" && waits(n) ? svg("tspan", { class: "draft" }, " · " + waits(n).toLowerCase()) : null) : null);
     }));
     ring();
   }
@@ -214,7 +218,7 @@ const exploreView = (() => {
   function hint() {
     const n = N[kcur]; if (!n) return;
     const k = neighbours(n).length;
-    $("khint").replaceChildren(el("b", {}, titleOf(n)), TYPES[n.t].one + (n.unreviewed ? " · Ikke validert" : "") + ` · ${k} ${k === 1 ? "nabo" : "naboer"} i grafen` + (kcur === sel ? " · valgt" : " · Enter velger"),
+    $("khint").replaceChildren(el("b", {}, titleOf(n)), TYPES[n.t].one + (n.unreviewed ? " · Ikke validert" : "") + (waits(n) ? " · " + waits(n) : "") + ` · ${k} ${k === 1 ? "nabo" : "naboer"} i grafen` + (kcur === sel ? " · valgt" : " · Enter velger"),
       el("br"), el("span", { class: "xnote" }, "Piltaster: nabo i den retningen · Esc: tilbake til valgt"));
   }
   function step(dx, dy) {
@@ -233,11 +237,11 @@ const exploreView = (() => {
   const figs = pairs => el("div", { class: "figs" }, pairs.map(([v, words]) => el("div", {}, el("b", {}, v ?? "–"), el("span", {}, words))));
   const kind = text => el("span", { class: "kind" }, text);
   function tableOf(ns) {
-    return el("div", { class: "tw" }, el("table", {}, el("thead", {}, el("tr", {}, el("th", {}, "Navn"), el("th", {}, "Type"), el("th", { class: "num" }, "Koblinger"))),
-      el("tbody", {}, ns.map(n => el("tr", {}, el("td", {}, el("button", { type: "button", class: "lnk", "data-go": n.id }, n.name), draft(n)), el("td", {}, TYPES[n.t].one), el("td", { class: "num" }, n.links))))));
+    return el("div", { class: "tw" }, el("table", {}, el("thead", {}, el("tr", {}, el("th", { scope: "col" }, "Navn"), el("th", { scope: "col" }, "Type"), el("th", { scope: "col", class: "num" }, "Koblinger"))),
+      el("tbody", {}, ns.map(n => el("tr", {}, el("td", {}, el("button", { type: "button", class: "lnk", "data-go": n.id }, n.name), marks(n)), el("td", {}, TYPES[n.t].one), el("td", { class: "num" }, n.links))))));
   }
   function changeList(n) {
-    return [el("ul", {}, n.changes.map(c => el("li", {}, `I kraft ${fmt(c.in_force)}, endret ved ${actName(c)}` + (c.sections ? ` · ${c.sections} paragrafer nevner endringen` : "")))),
+    return [el("ul", {}, n.changes.map(c => el("li", {}, `I kraft ${fmt(c.in_force)}, endret ved `, actLink(c), (c.sections ? ` · ${c.sections} paragrafer nevner endringen` : "")))),
       el("p", { class: "xnote" }, "Datoene er fra dokumentets hode i " + asOf + ".")];
   }
   function blocks(n) {
@@ -273,6 +277,14 @@ const exploreView = (() => {
     }
     return B;
   }
+  // The way to the source, first in every window and in the details (the owner's order, 22 Dec 2026): the law or the regulation itself
+  // at Lovdata, by the address the build holds, and its page here. A section leads to the document it stands in.
+  function sourceOf(n) {
+    const d = n.t === "section" ? N[n.doc] : n, out = d && d.t !== "service" ? atLovdata({ kind: d.t, eli: d.eli }) : null;
+    return el("div", { class: "xsrc" }, out ? out.children[0] : null, portalLink(n));
+  }
+  const hrefOf = a => String(a.act || "").replace(/^law:/, "lov/").replace(/^forskrift:/, "forskrift/");
+  const actLink = a => announced(hrefOf(a), actName(a));
   function portalLink(n) {
     const [route, words] = n.t === "section" ? ["section", "paragrafen"] : n.t === "service" ? ["service-type", "tjenestetypen"] : ["document", "dokumentet"];
     return el("a", { href: "#" + route + "/" + enc(n.id) }, "Åpne " + words + " i Lovgraf");
@@ -283,11 +295,11 @@ const exploreView = (() => {
     $("det").replaceChildren(...[
       el("nav", { class: "xtrail", "aria-label": "Sist valgte" }, el("button", { type: "button", class: "btn xsmall", id: "xp-back", disabled: hist.length < 2 }, "← Tilbake"),
         before.map((id, i) => [i ? el("span", { class: "sep", "aria-hidden": "true" }, "›") : null, el("button", { type: "button", class: "lnk", "data-go": id, title: titleOf(N[id]) }, N[id].name)])),
-      el("span", { class: "kind" }, dot(n.t), " " + TYPES[n.t].one), draft(n),
-      el("h3", {}, titleOf(n)),
+      el("span", { class: "kind" }, dot(n.t), " " + TYPES[n.t].one), marks(n),
+      el("h3", {}, titleOf(n)), sourceOf(n),
       n.unreviewed ? el("p", { class: "xnote" }, "Utkast til tjenestetype laget av en AI-sesjon. Ingen jurist har vurdert det.") : null,
       blocksNow.map((b, i) => el("div", { class: "xblock" }, el("div", { class: "hd" }, el("h2", {}, b.h), b.full ? el("button", { type: "button", class: "btn xsmall", "data-open": i }, "Åpne") : null), b.body)),
-      el("p", { class: "xnote" }, portalLink(n), " · Id: " + n.id)].flat(4).filter(Boolean));
+      el("p", { class: "xnote" }, "Id: " + n.id)].flat(4).filter(Boolean));
   }
   const aboutOf = v => [v.about, v.link ? [" ", el("a", { href: v.link[0] }, v.link[1]), "."] : null];
   function aboutView(aspect) {
@@ -306,9 +318,9 @@ const exploreView = (() => {
   function closeModal() { if (!$("modal").classList.contains("open")) return; $("modal").classList.remove("open"); if (opener && opener.isConnected) opener.focus(); }
   function openNews(x) {
     const n = N[x.doc], basis = link(n, "HJEMLER", "out");
-    modal(x.name, [el("p", { class: "kind" }, TYPES[n.t].one + " · " + (n.full || "")),
+    modal(x.name, [el("p", { class: "kind" }, TYPES[n.t].one + " · " + (n.full || "")), sourceOf(n),
       figs([[fmt(x.in_force), "endringen gjelder fra"], [fmt(x.date), "dato for " + (x.kind === "law" ? "endringsloven" : "endringsforskriften")], [x.sections ?? 0, "paragrafer nevner endringen"]]),
-      el("p", {}, "Endret ved ", N[x.act] ? el("button", { type: "button", class: "lnk", "data-go": x.act }, actName(x)) : actName(x), "."),
+      el("p", {}, "Endret ved ", N[x.act] ? el("button", { type: "button", class: "lnk", "data-go": x.act }, actName(x)) : actLink(x), !N[x.act] && announcedAt(hrefOf(x)) ? " (slik den ble kunngjort i Norsk Lovtidend)." : "."),
       basis.length ? [el("h2", {}, "Gitt med hjemmel i"), list(basis)] : null,
       el("p", { class: "xnote" }, "Datoene er fra dokumentets hode i " + asOf + ", ikke fra når filene ble lest.")], x.doc);
   }
@@ -329,12 +341,12 @@ const exploreView = (() => {
     $("cg").replaceChildren(el("col", { style: "width:52px" }), ...C.map(c => el("col", { style: `width:${width(c)}px` })));
     $("table").style.width = 52 + C.reduce((s, c) => s + width(c), 0) + "px";
     $("table").tHead.replaceChildren(
-      el("tr", {}, el("th", {}, el("span", { class: "xnote" }, "Velg")), C.map(c => el("th", { class: c.num ? "num" : null, "aria-sort": sc === c.key ? (sd > 0 ? "ascending" : "descending") : null },
+      el("tr", {}, el("th", { scope: "col" }, el("span", { class: "xnote" }, "Velg")), C.map(c => el("th", { scope: "col", class: c.num ? "num" : null, "aria-sort": sc === c.key ? (sd > 0 ? "ascending" : "descending") : null },
         el("button", { type: "button", "data-sort": c.key, title: c.label }, c.label + (sc === c.key ? (sd > 0 ? " ▲" : " ▼") : "")), el("span", { class: "cr", "data-cr": c.key, "aria-hidden": "true" })))),
-      el("tr", {}, el("th", {}), C.map(c => el("th", {}, el("input", { "data-tf": c.key, value: state.tf[c.key] || "", "aria-label": "Filtrer " + c.label, placeholder: "Filtrer" })))));
+      el("tr", {}, el("td", {}), C.map(c => el("td", {}, el("input", { "data-tf": c.key, value: state.tf[c.key] || "", "aria-label": "Filtrer " + c.label, placeholder: "Filtrer" })))));
     $("table").tBodies[0].replaceChildren(...rows.map(n => el("tr", { "data-row": n.id, class: n.id === sel ? "sel" : null },
       el("td", {}, el("input", { type: "checkbox", "data-ck": n.id, "aria-label": "Velg " + n.name, checked: checked.has(n.id) })),
-      C.map(c => el("td", { class: c.num ? "num" : null }, c.key === "name" ? [el("button", { type: "button", class: "lnk", "data-go": n.id }, n.name), draft(n)] : shown(n, c.key) ?? "")))));
+      C.map(c => el("td", { class: c.num ? "num" : null }, c.key === "name" ? [el("button", { type: "button", class: "lnk", "data-go": n.id }, n.name), marks(n)] : shown(n, c.key) ?? "")))));
     $("tcount").textContent = `${rows.length} av ${nodes.length} i utsnittet`;
     $("colmenu").replaceChildren(...COLS.map(c => el("label", { class: "chk" }, el("input", { type: "checkbox", "data-col": c.key, checked: state.cols.includes(c.key) }), c.label)));
     $("only").textContent = state.only ? "Vis alle igjen" : "Vis bare valgte i grafen";
@@ -344,13 +356,13 @@ const exploreView = (() => {
   function picked() { const rs = tableRows.filter(n => checked.has(n.id)); if (!rs.length) $("tmsg").textContent = "Velg rader først."; return rs; }
   async function copy() {
     const C = colsNow(), rs = picked(); if (!rs.length) return;
-    const text = [[...C.map(c => c.label), "Merknad"].join("\t"), ...rs.map(n => [...C.map(c => shown(n, c.key) ?? ""), note(n)].join("\t"))].join("\n");
+    const text = [[...C.map(c => c.label), "Merknad"].join("\t"), ...rs.map(n => [...C.map(c => shown(n, c.key) ?? ""), remarks(n)].join("\t"))].join("\n");
     try { await navigator.clipboard.writeText(text); $("tmsg").textContent = `${rs.length} rader kopiert`; } catch (e) { $("tmsg").textContent = "Kopiering ble ikke tillatt her."; }
   }
   function download() {  // made in the browser from the rows on screen; nothing is sent
     const C = colsNow(), rs = picked(); if (!rs.length) return;
     const q = v => { v = String(v ?? ""); return /[";\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
-    const text = "\ufeff" + [[...C.map(c => c.label), "Merknad", "Kilde"], ...rs.map(n => [...C.map(c => shown(n, c.key)), note(n), asOf])].map(r => r.map(q).join(";")).join("\r\n");
+    const text = "\ufeff" + [[...C.map(c => c.label), "Merknad", "Kilde"], ...rs.map(n => [...C.map(c => shown(n, c.key)), remarks(n), asOf])].map(r => r.map(q).join(";")).join("\r\n");
     const a = el("a", { href: URL.createObjectURL(new Blob([text], { type: "text/csv;charset=utf-8" })), download: "lovgraf-utvalg.csv" });
     document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     $("tmsg").textContent = `${rs.length} rader lastet ned`;
@@ -402,7 +414,8 @@ const exploreView = (() => {
   }
 
   // ---- sizes and saved views, kept in this browser only --------------------------------------------------------------------
-  function sizes() { const s = root.style; s.setProperty("--lw", state.lw + "px"); s.setProperty("--rw", state.rw + "px"); s.setProperty("--th", state.th + "vh"); }
+  function sizes() { const s = root.style; s.setProperty("--lw", state.lw + "px"); s.setProperty("--rw", state.rw + "px"); s.setProperty("--th", state.th + "vh");
+    for (const [id, key] of [["rzl", "lw"], ["rzr", "rw"], ["rzt", "th"]]) if ($(id)) $(id).setAttribute("aria-valuenow", Math.round(state[key])); }
   function save() { const s = store.get(); s.cur = state; store.set(s); }
   function renderSaved() {
     const views = store.get().views || {}, names = Object.keys(views);
@@ -450,7 +463,7 @@ const exploreView = (() => {
         el("div", { class: "news", role: "region", "aria-label": "Siste endringer" },
           el("b", {}, "Siste endringer ", el("small", {}, "fra " + asOf)),
           el("div", { class: "tick", id: "xp-tick" }, el("div", {}, ticks, ticks.map(t => { const c = t.cloneNode(true); c.setAttribute("aria-hidden", "true"); c.tabIndex = -1; return c; }))),
-          button("hear", "Høringer", "hear"), el("a", { class: "close", href: "#" }, "Lukk Utforsk")),
+          button("hear", "Høringer", "hear"), button("tema", "", "hear"), el("a", { class: "close", href: "#" }, "Lukk Utforsk")),
         el("aside", { id: "xp-left", class: "xcard", "aria-label": "Søk og filter" },
           el("h1", { id: "xp-title", tabindex: "-1" }, "Utforsk lovgrafen"),
           el("label", { for: "xp-q", class: "xnote" }, "Søk i tjenester, lover, forskrifter og paragrafer"),
@@ -479,9 +492,9 @@ const exploreView = (() => {
             button("csv", "Last ned valgte som CSV"), el("div", { class: "cols", id: "xp-cols" }, el("button", { type: "button", class: "btn xsmall", id: "xp-colbtn", "aria-expanded": "false" }, "Kolonner"), el("div", { class: "menu", id: "xp-colmenu" })),
             el("span", { class: "xnote", id: "xp-tmsg", role: "status" })),
           el("div", { class: "tw" }, el("table", { id: "xp-table" }, el("colgroup", { id: "xp-cg" }), el("thead"), el("tbody"))))),
-      el("div", { class: "rz", id: "xp-rzl", role: "separator", "aria-label": "Endre bredden på søkepanelet", "aria-orientation": "vertical", tabindex: "0" }),
-      el("div", { class: "rz", id: "xp-rzr", role: "separator", "aria-label": "Endre bredden på detaljpanelet", "aria-orientation": "vertical", tabindex: "0" }),
-      el("div", { class: "rz", id: "xp-rzt", role: "separator", "aria-label": "Endre høyden på tabellen", "aria-orientation": "horizontal", tabindex: "0" }),
+      el("div", { class: "rz", id: "xp-rzl", role: "separator", "aria-label": "Endre bredden på søkepanelet", "aria-valuemin": "220", "aria-valuemax": "560", "aria-orientation": "vertical", tabindex: "0" }),
+      el("div", { class: "rz", id: "xp-rzr", role: "separator", "aria-label": "Endre bredden på detaljpanelet", "aria-valuemin": "260", "aria-valuemax": "700", "aria-orientation": "vertical", tabindex: "0" }),
+      el("div", { class: "rz", id: "xp-rzt", role: "separator", "aria-label": "Endre høyden på tabellen", "aria-valuemin": "10", "aria-valuemax": "75", "aria-orientation": "horizontal", tabindex: "0" }),
       el("div", { id: "xp-modal" }, el("div", { class: "dlg", role: "dialog", "aria-modal": "true", "aria-labelledby": "xp-mtitle" },
         el("header", {}, el("h3", { id: "xp-mtitle" }), button("mcentre", "Sentrer grafen her", "btn pri"), button("mclose", "Lukk", "btn")), el("div", { id: "xp-mbody" }))));
   }
@@ -493,7 +506,7 @@ const exploreView = (() => {
       const t = e.target.closest("button"); if (!t || !root.contains(t)) return;
       if (t.id === "xp-back") { if (hist.length > 1) { hist.pop(); select(hist[hist.length - 1], true, true); } return; }
       if (t.dataset.go) { closeModal(); select(t.dataset.go); return; }
-      if (t.dataset.open) { const b = blocksNow[+t.dataset.open]; modal(titleOf(N[sel]) + " — " + b.h, b.full(), sel); return; }
+      if (t.dataset.open) { const b = blocksNow[+t.dataset.open]; modal(titleOf(N[sel]) + " — " + b.h, [sourceOf(N[sel]), b.full()], sel); return; }
       if (t.dataset.sort) { const c = t.dataset.sort; state.sort = [c, state.sort[0] === c ? -state.sort[1] : (COLS.find(x => x.key === c).num ? -1 : 1)]; renderTable(); save(); return; }
       if (t.dataset.news) { openNews(news[+t.dataset.news]); return; }
       if (t.dataset.view) { const v = (store.get().views || {})[t.dataset.view]; if (v) { restore(v); sizes(); apply(false); if (state.sel && N[state.sel]) select(state.sel); else fit(); } return; }
@@ -519,7 +532,7 @@ const exploreView = (() => {
       const q = $("q").value.trim().toLowerCase();
       if (q.length < 2) { $("sug").replaceChildren(); return; }
       const hits = nodes.filter(n => (n.name + " " + (n.full || "") + " " + (n.law || "")).toLowerCase().includes(q)).slice(0, 12);
-      $("sug").replaceChildren(...(hits.length ? hits.map(n => el("li", {}, el("button", { type: "button", "data-go": n.id }, dot(n.t), n.t === "section" ? n.law + " " + n.name : n.name)))
+      $("sug").replaceChildren(...(hits.length ? hits.map(n => el("li", {}, el("button", { type: "button", "data-go": n.id }, dot(n.t), n.t === "section" ? n.law + " " + n.name : n.name, waits(n) ? " · " + waits(n) : null)))
         : [el("li", { class: "xnote" }, "Ingen treff i utsnittet.")]));
     });
     $("save").addEventListener("click", () => {
@@ -538,6 +551,16 @@ const exploreView = (() => {
     $("mcentre").addEventListener("click", () => { const id = modalFor; closeModal(); if (id) select(id); });
     $("modal").addEventListener("click", e => { if (e.target === $("modal")) closeModal(); });
     $("about").addEventListener("click", about);
+    // Day and night (issue #316): the header's button lies under this view, so the strip has one of its own. It presses the
+    // header's, so there is one choice and one place that keeps it.
+    {
+      const own = $("tema"), main = document.getElementById("tema");
+      const say = () => { const dark = theme.dark(); own.textContent = dark ? "☀ Dag" : "☾ Natt"; own.setAttribute("aria-pressed", String(dark)); own.setAttribute("aria-label", dark ? "Dag: bytt til dagvisning" : "Natt: bytt til nattvisning"); };
+      own.addEventListener("click", () => { theme.choose(main); say(); });
+      say();
+    }
+    // A change in the strip that has focus is brought wholly into the strip: the browser leaves one that shows a sliver at the edge.
+    root.querySelector(".tick").addEventListener("focusin", e => e.target.scrollIntoView({ block: "nearest", inline: "nearest" }));
     $("hear").addEventListener("click", () => modal("Høringer", [el("p", {}, "Høringer er ikke med i bygget ennå. Prosjektet har lesere for regjeringen.no (departementenes høringer) og for Stortingets datatjeneste (komitéhøringer), men bygget som denne siden leser, har dem ikke."),
       el("p", {}, "Når høringene er med i bygget, kommer de i båndet med sin egen dato fra kilden: høringsfristen eller datoen for komitéhøringen.")]));
     root.addEventListener("keydown", e => { if (e.key === "Escape" && $("modal").classList.contains("open")) { e.stopPropagation(); closeModal(); } });

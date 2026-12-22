@@ -5,8 +5,8 @@ date: 2026-12-21
 status: proposed
 source: "Menon Economics, rapport 143/2026, Godt begrunnet, hver for seg, for KS; Lovdata's packs of current laws and central regulations of 19 Dec 2026"
 related:
-  issues: [116, 122, 152, 198, 214, 216, 232, 253, 254, 255]
-  prs: [239, 282]
+  issues: [116, 122, 152, 198, 214, 216, 232, 253, 254, 255, 319]
+  prs: [239, 282, 285]
 sources:
   - id: menon-143-2026
     url: https://www.ks.no/contentassets/72f2d3a7ca674a9bb507f6951b67369a/Menon-rapport-143-2026-Godt-begrunnet-hver-for-seg.pdf
@@ -66,21 +66,25 @@ One requirement can have more than one reason.
 
 ## What our own citation reader makes of the same words
 
-The count above looks up sections that were read from the text by an AI session. The project's citation reader (`resolve_legal_ref`), given the same words with no help, does worse. Of the 21 requirements that cite a section or chapter it reads **6 in full, 3 in part and 12 not at all**:
+The count above looks up places that were read from the text by an AI session. The project's citation reader (`resolve_legal_refs`) is given the same words with no help. Of the 21 requirements that cite a section or chapter it now reads **18 in full, 1 in part and 2 not at all** (issue #319). A place counts only with the right document, ledd and letter. It reads no place that is not in the basis.
 
-| What it does not read | Requirements |
-| --- | --- |
-| "forvaltningsloven", since two current laws share the name (right by design, #253 and #255) | 4, 5, 7 |
-| A chapter | 3, 8, 10, 11, 16 |
-| A regulation by its name | 19, 21, 33 |
-| A second law or regulation in the same text | 7, 19 |
-| A law named after other words ("Rundskriv R-35, … etter sosialtjenesteloven § 17") | 24, 28, 31, 32 |
-| A section after "andre ledd og": "§§ 19-1 andre ledd og 19-4" gives only 19-1, and nothing says that 19-4 was dropped | 8 |
+| Run on the same 21 bases | In full | In part | Not at all |
+| --- | --- | --- | --- |
+| Before (#253), sections only, ledd and letter not compared | 6 | 3 | 12 |
+| After (#319) | 18 | 1 | 2 |
+
+- **The three it does not read in full are 4, 5 and 7.** Each cites "forvaltningsloven", and two current laws share that name. The reader gives both as candidates and picks neither (right by design, #253 and #255). In 7 it reads the second law.
+- **What it now reads:** a list after "andre ledd og" (8), chapters (3, 8, 10, 11, 16), regulations by their title (19, 21, 33), a second document in the same text (7, 19), and a law named after other words (24, 28, 31, 32).
+- **What it cannot read, it says.** In six bases words are left, and the reader gives them as `unread`: for example "tilsynshjemlene i særlovgivningen" (3) and "Rundskriv R-35, kravet om enkeltvedtak" (28). None of them is a section or chapter.
+
+The rules were written with these 21 bases in view, and each is now a test case. 18 of 21 is therefore not a measure of how the reader does on other texts.
 
 ## Slips in the source
 
 - **21, tettbebyggelse.** Appendix C cites forurensningsforskriften § 11-3 letter k, and table 3-6 says chapter 14. They have no section in common. The definition is in § 11-3 letter k.
-- **33, the amount limit.** The report cites point 6.3.6 of Bestemmelser om økonomistyring i staten. The point exists, but in the current text it holds no amount. The limit for reporting on earmarked grants is in point 6.4.1, and is now 1 000 000 kroner. This is an AI session's reading, for a person to check.
+- **19, the content of the introduction programme.** The measure is to remove the detailed content requirements. Integreringsloven § 8 says who the programme is for, and integreringsforskriften § 3 is about parental guidance only, so neither sets the programme's overall content. In the current text the minimum content is in § 14 a, which the report does not cite; § 14 is about participants without upper secondary education.
+- **33, the amount limit.** The report cites point 6.3.6 of Bestemmelser om økonomistyring i staten. The point exists, but in the current text it holds no amount. The limit for reporting on earmarked grants is in point 6.4.1, and is now 1 000 000 kroner. The report's appendix D (p. 64) quotes a rise from 100 000 to 500 000 kroner, from NOU 2026: 1 point 7.6.4, so the current limit is already above the one it quotes.
+- The readings of 19 and 33 are an AI session's, for a person to check.
 - **4, 5, 7, forvaltningsloven.** The sections are those of the 1967 act. The act of 2025 is passed and not in force.
 
 Of the 13 candidates, both tables give a place for five: two agree, in two one place lies inside the other, and one is the slip in 21. The other eight cannot be compared.
@@ -94,7 +98,7 @@ Of the 21 requirements with a place in the graph:
 - 1 has a comment from Helsedirektoratet (7, pasient- og brukerrettighetsloven § 7-7).
 - 4 rest on a section that one of our proposed service types also rests on (16, 19, 28, 31).
 
-The duty reader marks 3 of the 24 law sections cited by number. Several of these sections set powers, definitions or procedure, so 24 is not the number it should mark (#254).
+Version 2 of the duty reader marks 4 of the 24 law sections cited by number; version 1 marked 3, without plan- og bygningsloven § 12-1. Several of these sections set powers, definitions or procedure, so 24 is not the number it should mark (#254).
 
 ## All 40
 

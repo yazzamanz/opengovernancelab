@@ -12,7 +12,11 @@ decision stands in ``data/service_type_reviews.json`` with who decided. A role i
 public, and a reviewer's name is written only when that person has agreed. No AI session adds a decision. Nothing here is a link a source states, and no entry may be shown as a fact before it is accepted.
 
 What this module adds to the hand-written file is a check against the law graph, worked out and never typed:
-does each section exist and is it in force, and does the duty reader or the rights reader mark it.
+does each section exist and is it in force, and does the duty reader or the rights reader mark it. A basis is a section
+of a law (``LOV-…``) or, where the kommune's task stands there, of a central regulation (``FOR-…``).
+
+``data/catalogue_links.json`` (issue #191) says what the project makes of each service a kommune has registered in Felles
+datakatalog: the service types it belongs to, or the reason it has none. It is a draft in the same way.
 """
 
 from __future__ import annotations
@@ -24,15 +28,21 @@ from collections.abc import Iterable, Mapping
 from importlib import resources
 from typing import Any
 
+from ..duties.regulations import regulation_texts
+from ..duties import candidate
 from ..duties.rights import rights
 from ..groups import load_service_areas
+from ..ids.legal import law_graph_id
 
 RECORD_TYPE = "service_type"
 LEVELS = ("kommune", "fylkeskommune", "kommune og fylkeskommune")
 # What a cited section does for the service.
 ROLES = ("right", "duty", "responsibility", "procedure", "may", "purpose")
 DECISIONS = ("accepted", "rejected")
-_REF_RE = re.compile(r"^LOV-(\d{4}-\d{2}-\d{2}-\d+) § (.+)$")
+# As Lovdata writes it: a law without a number is LOV-1967-02-10. The node id is made by ``law_graph_id``, never here.
+_REF_RE = re.compile(r"^(LOV|FOR)-(\d{4}-\d{2}-\d{2}(?:-\d+)?) § (.+)$")
+_KIND = {"LOV": "lov", "FOR": "forskrift"}
+LEFT_OUT_REASONS = ("internal", "technical", "no_section_found")
 _ID_RE = re.compile(r"^service_type:[a-z0-9]+(?:-[a-z0-9]+)*$")
 _FUNCTION_RE = re.compile(r"^\d{3}$")
 
@@ -48,6 +58,30 @@ def load_draft() -> dict[str, Any]:
 
 def load_reviews() -> dict[str, Any]:
     return _data("service_type_reviews.json")
+
+
+def load_catalogue_links() -> dict[str, Any]:
+    """What the project makes of each service a kommune has registered in Felles datakatalog (issue #191). A draft."""
+    return _data("catalogue_links.json")
+
+
+def check_catalogue_links(links: Mapping[str, Any], draft: Mapping[str, Any]) -> None:
+    """Raise ``ValueError`` unless every service is tied to known service types, once each, or left out for a known reason, never both."""
+    known = {entry["id"] for entry in draft["service_types"]}
+    for name, entry in links["services"].items():
+        types, reason = entry.get("service_types"), entry.get("left_out")
+        if (types is None) == (reason is None):
+            raise ValueError(f"{name}: a service has either service types or a reason it is left out")
+        if types is not None and (not types or len(set(types)) != len(types) or not set(types) <= known):
+            raise ValueError(f"{name}: {types} are not known service types, each once")
+        if reason is not None and reason not in LEFT_OUT_REASONS:
+            raise ValueError(f"{name}: unknown reason {reason}")
+
+
+def _basis_document(ref: str) -> tuple[str, str]:
+    """The node id of the document a basis names, and the section's number as written."""
+    kind, number, section = _REF_RE.match(ref).groups()
+    return law_graph_id(number, _KIND[kind]), section
 
 
 def check_draft(draft: Mapping[str, Any], reviews: Mapping[str, Any], areas: Iterable[str] | None = None) -> None:
@@ -67,7 +101,7 @@ def check_draft(draft: Mapping[str, Any], reviews: Mapping[str, Any], areas: Ite
             raise ValueError(f"{name}: no section of law is given")
         for basis in entry["legal_basis"]:
             if not _REF_RE.match(basis["ref"]) or basis["role"] not in ROLES:
-                raise ValueError(f"{name}: {basis} is not 'LOV-… § …' with a known role")
+                raise ValueError(f"{name}: {basis} is not 'LOV-… § …' or 'FOR-… § …' with a known role")
         if any(not _FUNCTION_RE.match(code) for code in entry["kostra_functions"]) or len(set(entry["kostra_functions"])) != len(entry["kostra_functions"]):
             raise ValueError(f"{name}: KOSTRA functions are three digits each, once")
         if entry["service_area"] is not None and entry["service_area"] not in known_areas:
@@ -120,22 +154,34 @@ def service_types(nodes: Iterable[Mapping[str, Any]], draft: Mapping[str, Any] |
     reviews = reviews if reviews is not None else load_reviews()
     check_draft(draft, reviews)
     check_area_sections(draft)
+    nodes = list(nodes)
     found = rights(nodes)
     by_section = {record["section"]: record for record in found["records"]}
     titles = {law_id: law.get("short_title") or law.get("title") for law_id, law in found["texts"]["laws"].items()}
     in_force: dict[tuple[str, str], list[str]] = {}
     for section_id, entry in found["texts"]["sections"].items():
         in_force.setdefault((entry["law"]["id"], str(entry["section"].get("number")).lower()), []).append(section_id)
+    # The two readers above read laws only. Of the regulations, those the draft names are read here, by the duty reader's own rule.
+    named = {document for entry in draft["service_types"] for basis in entry["legal_basis"]
+             if (document := _basis_document(basis["ref"])[0]).startswith("forskrift:")}
+    if named:
+        own = {n["id"] for n in nodes if n["type"] == "section" and n.get("law_id") in named}
+        regulations = regulation_texts(n for n in nodes if n["id"] in named or n["id"] in own or n.get("section_id") in own)
+        titles |= {id_: r.get("short_title") or r.get("title") for id_, r in regulations["regulations"].items()}
+        for section_id, entry in regulations["sections"].items():
+            in_force.setdefault((entry["law"]["id"], str(entry["section"].get("number")).replace(" ", "").lower()), []).append(section_id)
+            if candidate(section_id, entry):
+                found["duty_sections"].add(section_id)
     records = []
     for entry in draft["service_types"]:
         basis_out = []
         for basis in entry["legal_basis"]:
-            lov_id, number = _REF_RE.match(basis["ref"]).groups()
+            document, number = _basis_document(basis["ref"])
             looked_up = number.replace(" ", "").lower()
-            sections = in_force.get((f"law:{lov_id}", looked_up), [])
+            sections = in_force.get((document, looked_up), [])
             section = sections[0] if len(sections) == 1 else None
             basis_out.append({
-                "ref": basis["ref"], "role": basis["role"], "law": f"law:{lov_id}", "law_title": titles.get(f"law:{lov_id}"),
+                "ref": basis["ref"], "role": basis["role"], "law": document, "law_title": titles.get(document),
                 "section_number": number, "section": section,
                 "status": "in_force" if section else ("more_than_one_section_with_this_number" if sections else "not_found_in_force_in_the_law_graph"),
                 "marked_by": _marked_by(section, found, by_section) if section else [],

@@ -84,7 +84,8 @@
    "name": "Everyone can use the portal",
    "failure_modes": [
     "F-15",
-    "F-16"
+    "F-16",
+    "F-20"
    ],
    "parallel": true,
    "needs": "deployed portal in a browser"
@@ -189,11 +190,13 @@
    ],
    "existing_tests": [
     "tests/test_duties.py::test_the_committed_sample_and_labels_fit_together",
-    "tests/test_labelled_counts.py::test_every_reader_has_a_labelled_count_made_for_its_version"
+    "tests/test_labelled_counts.py::test_every_reader_has_a_labelled_count_made_for_its_version",
+    "tests/test_reader_rules.py::test_no_reader_has_other_rules_than_those_recorded_for_its_version"
    ],
-   "new_work": "done in #259: counts.json beside each labelled sample, held to the version in the code",
+   "new_work": "done in #259: counts.json beside each labelled sample, held to the version in the code; in #289: reader_rules.json, a checksum of the rules of each version",
    "issues": [
-    259
+    259,
+    289
    ]
   },
   {
@@ -328,7 +331,8 @@
     "lab"
    ],
    "existing_tests": [
-    "core/ontology/lab/run_duty_pattern_test.py"
+    "core/ontology/lab/run_duty_pattern_test.py",
+    "tests/test_duties.py::test_bodies_services_passives_and_the_present_tense_are_read"
    ],
    "new_work": "run_failure_batteries.py duty-misses (this PR); issue to widen the reader or the definition",
    "issues": [
@@ -582,9 +586,10 @@
     "manual"
    ],
    "existing_tests": [
-    "tests/test_feedback_function.py"
+    "tests/test_feedback_function.py",
+    "tests/test_privacy.py"
    ],
-   "new_work": "issue: minimum cell size and a person-field check in the export contract, before any telemetry",
+   "new_work": "done in #258: hard checks over every table and exported file; a new source is still read by a person",
    "issues": [
     258
    ]
@@ -642,6 +647,34 @@
    ],
    "new_work": "B-2: count EEA-referring sections in a full graph and look at three of their pages",
    "issues": []
+  },
+  {
+   "id": "F-20",
+   "name": "A source is named and cannot be opened, or its link leads nowhere",
+   "case": "Our own portal, 22 December 2026",
+   "what_happened": "The owner opened a recent change in Utforsk and found its legal basis, but no way to the regulation itself. The same day another link he followed, to a form's page, answered 404; QA then found 220 of 611 form addresses dead.",
+   "sources": [
+    {
+     "title": "Issue #424: dead links on the portal",
+     "url": "https://github.com/yazzamanz/opengovernancelab/issues/424",
+     "kind": "owner"
+    }
+   ],
+   "where_it_could_hit_us": "Every page and every window that shows something from a source.",
+   "test": "On every route the sources of the view stand under its heading as links; a page or a window about one thing links to that very thing, in the open and by the address the build holds; and no link is shown as working when it was dead at the last check.",
+   "oracle": "The build's own address for each document; the stored result of the link check (#424) for every other host. lovdata.no is never asked by a program.",
+   "how_checked": [
+    "pytest",
+    "browser"
+   ],
+   "existing_tests": [
+    "tests/test_portal_source_links.py"
+   ],
+   "new_work": "Run scripts/source_links.mjs on every pull request that touches the page and after every deploy, with --status when #424 has a result",
+   "issues": [
+    424,
+    435
+   ]
   }
  ]
 }

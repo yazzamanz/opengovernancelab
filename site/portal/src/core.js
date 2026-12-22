@@ -1,14 +1,70 @@
 "use strict";
 const view = document.getElementById("view");
-const TYPE = { HENVISER_TIL: "viser til", HJEMLER: "har hjemmel i", ENDRER: "endrer", OPPHEVER: "opphever" };
-const TYPE_IN = { HENVISER_TIL: "henvisninger", HJEMLER: "hjemler (fra forskriftens hode, eller fra ordene «hjemmel i» i teksten)", ENDRER: "endringer", OPPHEVER: "opphevelser" };
-// A HJEMLER edge is of two kinds (issue #174). A regulation's header names the provisions it is issued under ("metadata basedOn"):
-// that is "gitt med hjemmel her". The words "hjemmel i" in running text are read as a basis too, and are often a mention of
+const TYPE = { HENVISER_TIL: "viser til", HJEMLER: "har hjemmel i", HJEMMEL_IN_TEXT: "nevner som hjemmel i teksten", ENDRER: "endrer", OPPHEVER: "opphever" };
+const TYPE_IN = { HENVISER_TIL: "henvisninger", HJEMLER: "hjemler (fra forskriftens hode)", HJEMMEL_IN_TEXT: "steder der ordene «hjemmel i» står i teksten", ENDRER: "endringer", OPPHEVER: "opphevelser" };
+// A legal basis is of two types (issue #174). A regulation's header names the provisions it is issued under (HJEMLER):
+// that is "gitt med hjemmel her". The words "hjemmel i" in running text (HJEMMEL_IN_TEXT) are mostly a mention of
 // another provision, not the provision's own basis; those are shown under their own name and never counted as issued under.
-const HEADER_BASIS = "metadata basedOn";
-const issuedUnder = r => r.type === "HJEMLER" && r.evidence === HEADER_BASIS;
-const basisInText = r => r.type === "HJEMLER" && r.evidence !== HEADER_BASIS;
+const issuedUnder = r => r.type === "HJEMLER";
+const basisInText = r => r.type === "HJEMMEL_IN_TEXT";
 const KIND = { law: "Lov", forskrift: "Forskrift" };
+
+// ---- the search field's own words (issue #298) --------------------------------------------------------------
+// The search covers laws and regulations, and the field says so in the words that fit: the whole phrase where the field is
+// long (the widest layout, where it stands in the first row), and the two nouns where it is short. The label a screen reader
+// is given is the same everywhere and is not these words.
+{
+  const field = document.getElementById("q"), wide = field && typeof window !== "undefined" && window.matchMedia ? window.matchMedia("(min-width: 110rem)") : null;
+  if (field && wide) { const say = () => { field.setAttribute("placeholder", wide.matches ? "Søk i lover og forskrifter" : "Lov, forskrift"); }; say(); wide.addEventListener("change", say);
+    // Asked once more when the page has its size: a frame or a window that is still being laid out can answer for the wrong width.
+    window.addEventListener("resize", say); window.addEventListener("load", say); if (window.requestAnimationFrame) window.requestAnimationFrame(say); }
+}
+
+// ---- the folded menu on a phone (issue #298) --------------------------------------------------------------
+// On a narrow screen the menu and the tools lie behind the button "Meny". It opens and closes them, says which with
+// aria-expanded, and they close again when the reader goes to another address or presses Escape. On a wide screen the
+// button is not shown and nothing is folded.
+{
+  const button = document.getElementById("meny-knapp"), top = button && button.closest ? button.closest(".top") : null;
+  if (top) {
+    const set = open => { top.classList.toggle("open", open); button.setAttribute("aria-expanded", String(open)); };
+    button.addEventListener("click", () => set(!top.classList.contains("open")));
+    window.addEventListener("hashchange", () => set(false));
+    // Escape closes the menu from the button or from inside what it opened. In the search field Escape is the field's own.
+    document.addEventListener("keydown", event => { const at = document.activeElement;
+      if (event.key === "Escape" && top.classList.contains("open") && !(at && at.closest && at.closest("#search"))) { set(false); button.focus(); } });
+  }
+}
+
+// ---- day and night (issue #316) ---------------------------------------------------------------------------
+// The page follows the system's setting until the reader chooses. The choice is data-theme on the root element, which the
+// colour tokens in styles.css read, and it is kept in the reader's own browser where the browser allows it; a kept choice
+// is set as the first thing the page's script does. Utforsk follows through color-scheme.
+const theme = {
+  dark: () => document.documentElement.dataset.theme ? document.documentElement.dataset.theme === "dark" : !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches),
+  // The button says what a press gives: "Natt" by day, "Dag" by night. aria-pressed says whether night is on.
+  paint(button) {
+    const dark = theme.dark(), [sign, word] = button.children;
+    button.setAttribute("aria-pressed", String(dark));
+    button.setAttribute("aria-label", dark ? "Dag: bytt til dagvisning" : "Natt: bytt til nattvisning");   // the word that is shown comes first (WCAG 2.5.3)
+    sign.textContent = dark ? "☀" : "☾"; word.textContent = dark ? "Dag" : "Natt";
+  },
+  choose(button) {
+    const next = theme.dark() ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem("lovgraf.tema", next); } catch (error) { /* kept for this visit only */ }
+    theme.paint(button);
+  },
+};
+{
+  try { const kept = localStorage.getItem("lovgraf.tema"); if (kept === "dark" || kept === "light") document.documentElement.dataset.theme = kept; } catch (error) { /* no kept choice */ }
+  const button = document.getElementById("tema");
+  if (button && button.children && button.children.length === 2) {
+    theme.paint(button);
+    button.addEventListener("click", () => theme.choose(button));
+    if (window.matchMedia) window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => theme.paint(button));
+  }
+}
 
 function el(tag, attrs, ...children) {
   const node = document.createElement(tag);
@@ -85,11 +141,30 @@ function marked(snippet) {  // "[word]" from the API becomes <mark>word</mark>; 
   for (const part of String(snippet || "").split(/(\[[^\]]*\])/)) out.push(part.startsWith("[") && part.endsWith("]") ? el("mark", {}, part.slice(1, -1)) : part);
   return out;
 }
+// "Les dette først" is short (the owner, 22 Dec 2026: "way too big; make the point with just a couple of sentences"). The box
+// shows the first sentence of each of the first two caveats when those are short. Many caveats open with a sentence of
+// sixty words, and cutting one in the middle could change what it says; then the box says in two short sentences that
+// there are caveats and what they are about. Every caveat stands whole in the fold right under, and a note copied from
+// the page has them all. Short forms written with each caveat are a task for the data (see the pull request).
+const CAVEATS_SHOWN = 2, CAVEAT_SHORT = 160;
+function firstSentence(words) {
+  // A full stop, question mark or exclamation mark that a new sentence follows: a space and a capital letter or an opening quote.
+  // "f.eks. en", "nr. 3" and "§ 3. ledd" do not end a sentence that way.
+  const end = /[.!?](?=\s+[A-ZÆØÅ«"(])/u.exec(words);
+  return end ? words.slice(0, end.index + 1) : words;
+}
 function caveats(body) {
-  const lines = body.caveats_nb && body.caveats_nb.length ? body.caveats_nb : body.caveats;
+  const norwegian = body.caveats_nb && body.caveats_nb.length, lines = norwegian ? body.caveats_nb : body.caveats;
   if (!lines || !lines.length) return null;
-  return el("div", { class: "note", role: "note" }, el("strong", {}, "Les dette først"),
-    el("ul", {}, lines.map(c => el("li", body.caveats_nb && body.caveats_nb.length ? {} : { lang: "en" }, c))));
+  const lang = norwegian ? {} : { lang: "en" };
+  const firsts = lines.slice(0, CAVEATS_SHOWN).map(firstSentence), short = firsts.every(words => words.length <= CAVEAT_SHORT);
+  const all = short && firsts.length === lines.length && firsts.every((words, i) => words === lines[i]);   // nothing was cut: no fold
+  const point = short ? el("p", lang, firsts.join(" "))
+    : el("p", {}, lines.length === 1 ? "Det er et forbehold om hvordan dette er laget og hva som ikke er med. Les det før du bruker opplysningene."
+      : "Det er " + number(lines.length) + " forbehold om hvordan dette er laget og hva som ikke er med. Les dem før du bruker opplysningene.");
+  return el("div", { class: "note", role: "note" }, el("strong", {}, "Les dette først"), point,
+    all ? null : el("details", {}, el("summary", {}, lines.length === 1 ? "Les hele forbeholdet" : "Les alle forbeholdene (" + number(lines.length) + ")"),
+      el("ul", {}, lines.map(c => el("li", lang, c)))));
 }
 // The sources of everything on the view: the main answer's, and those of any other answer shown with it (forms).
 // What is the case for a licence that is not marked as verified. The words follow the input's own text, source by source:
@@ -102,7 +177,40 @@ const LICENCE_NOTES = {
   "as the dataset's page states it; not marked verified in the contract": "slik datasettets side oppgir den; prosjektet har ikke kontrollert vilkårene",
   "as Helsedirektoratet states it for its open data; not marked verified for these pages": "slik Helsedirektoratet oppgir den for sine åpne data; ikke bekreftet for akkurat disse sidene",
 };
-const licenceNote = licence => { const m = /\((.*)\)\s*$/.exec(licence || ""); return (m && LICENCE_NOTES[m[1]]) || "ikke kontrollert av prosjektet"; };
+// Where a reader can open each source (the owner's order, 22 Dec 2026: every source is in the view and can be opened). The key
+// is what the build names the input's source by; the most telling part comes first. An address here is a page for readers, and was
+// opened when it was written in. tests/test_portal_source_links.py holds the list to the sources the build knows.
+const SOURCE_PAGES = [
+  ["lovdata", "Lovdata", "https://api.lovdata.no/"],
+  ["brreg-oppgaveregisteret", "Oppgaveregisteret", "https://data.brreg.no/oppgaveregisteret/oppslag/"],
+  ["brreg-kor", "Kommunalt rapporteringsregister", "https://data.brreg.no/kommunalt-rapporteringsregister/oppslag/rapporteringsplikter"],
+  ["ssb-kostra", "SSB, KOSTRA", "https://www.ssb.no/offentlig-sektor/kostra"],
+  ["stortinget", "Stortinget", "https://data.stortinget.no/"],
+  ["fdk", "Felles datakatalog", "https://data.norge.no/nb/services"],
+  ["helsedirektoratet", "Helsedirektoratet", "https://www.helsedirektoratet.no/rundskriv"],
+  ["udir", "Utdanningsdirektoratet", "https://www.udir.no/regelverk-og-tilsyn/"],
+  ["nav_no", "Nav", "https://www.nav.no/samarbeidspartner/tolkning-sosialtjenesteloven"],
+  ["bufdir", "Bufdir", "https://www.bufdir.no/fagstotte/produkter/"],
+];
+const sourcePage = source => SOURCE_PAGES.find(([key]) => String(source || "").includes(key)) || null;
+const outside = (href, words) => el("a", { href, rel: "noopener" }, words);
+// "tabell 12367, 12364" in SSB's own line: each number opens its table in Statistikkbanken.
+const withTables = text => /^Kilde: Statistisk sentralbyrå/.test(text) ? text.split(/\b(\d{5})\b/).map((part, i) => i % 2 ? outside("https://www.ssb.no/statbank/table/" + part, part) : part) : [text];
+// The sources of the view, under its heading, each with the way to it. The footer has them again with their licences.
+function openableSources(provenance) {
+  const pages = [...new Set(provenance.map(p => sourcePage(p.source)).filter(Boolean))];
+  return pages.length ? el("p", { class: "soft sources" }, pages.length === 1 ? "Kilde: " : "Kilder: ", pages.map(([, name, href], i) => [i ? " · " : "", outside(href, name)])) : null;
+}
+// The act as it was announced in Norsk Lovtidend, at Lovdata. Lovdata's own id for it is "LTI/" and the link's words
+// ("LTI/forskrift/2026-12-11-2762"), and its page is /dokument/ and that id. Lovtidend is there from 2001. On 22 Dec 2026 all but
+// two of the acts since 2001 that Lovdata names as a last change (2,939 rows) were in its open Lovtidend files; those two get no link.
+const NOT_IN_LOVTIDEND_FILES = ["forskrift/2020-06-22-2122", "forskrift/2013-10-15-1214"];
+function announcedAt(href) {
+  const m = /^(?:lov|forskrift)\/(\d{4})-\d{2}-\d{2}-\d+$/.exec(href || "");
+  return m && Number(m[1]) >= 2001 && !NOT_IN_LOVTIDEND_FILES.includes(href) ? "https://lovdata.no/dokument/LTI/" + href : null;
+}
+const announced = (href, words) => { const at = announcedAt(href); return at ? outside(at, words) : words; };
+const licenceNote = licence => { if (!licence) return "prosjektet har ikke funnet noen lisens fra utgiveren"; const m = /\((.*)\)\s*$/.exec(licence || ""); return (m && LICENCE_NOTES[m[1]]) || "ikke kontrollert av prosjektet"; };
 function foot(body, ...others) {
   const footer = document.getElementById("foot");
   footer.replaceChildren();
@@ -112,12 +220,14 @@ function foot(body, ...others) {
   const asOf = body.build.law_data_as_of || {};
   if (newest) { pill.hidden = false; pill.replaceChildren("Lover per " + day(asOf.laws) + " · forskrifter per " + day(asOf.regulations)); }
   const dates = body.build.law_data_as_of || {};
+  const heading = view.querySelector("h1"), sources = openableSources([body, ...others.filter(Boolean)].flatMap(b => b.provenance));
+  if (heading && sources && !view.querySelector(".sources")) heading.after(sources);
   footer.append(
     el("p", {}, el("strong", {}, "Betaversjon. Lovgraf Norge er et privat initiativ og et åpent kildekodeprosjekt, ikke en tjeneste fra en offentlig myndighet.")),
     el("p", {}, "Lovdata endret sist lovene ", (dates.laws || "ukjent").slice(0, 10), " og forskriftene ", (dates.regulations || "ukjent").slice(0, 10),
        ". Lovdata endrer filene hver natt; denne siden følger ikke med før et nytt bygg er lagt ut. Bygg ", el("code", {}, body.build.id), "."),
-    ...[...new Set([body, ...others.filter(Boolean)].flatMap(b => b.provenance).map(p => JSON.stringify([p.attribution, p.licence_verified ? (p.licence || "ikke oppgitt") + " (bekreftet)." : (p.licence || "ikke oppgitt").replace(/\s*\(.*\)$/, "") + " (" + licenceNote(p.licence) + ")."])))]
-      .map(line => JSON.parse(line)).map(([attribution, licence]) => el("p", {}, attribution, " Lisens: ", licence)));
+    ...[...new Set([body, ...others.filter(Boolean)].flatMap(b => b.provenance).map(p => JSON.stringify([p.attribution, sourcePage(p.source), p.licence_verified ? (p.licence || "ikke oppgitt") + " (bekreftet)." : (p.licence || "ikke oppgitt").replace(/\s*\(.*\)$/, "") + " (" + licenceNote(p.licence) + ")."])))]
+      .map(line => JSON.parse(line)).map(([attribution, page, licence]) => el("p", {}, withTables(attribution), " Lisens: ", licence, page ? [" ", outside(page[2], "Åpne kilden: " + page[1]), "."] : null)));
 }
 function more(body, load) {
   if (!body.page || !body.page.next_after) return null;
@@ -125,8 +235,50 @@ function more(body, load) {
   button.addEventListener("click", async () => { button.disabled = true; await load(body.page.next_after, button); });
   return button;
 }
+// ---- the shared table (issue #302) -------------------------------------------------------------------------
+// One table for lists of rows a reader sorts and narrows: a caption, a header cell per column that sorts on a press, a text
+// field that narrows on what the columns say, and 50 rows at a time. A column is { head, value, number, cell }: value(row)
+// is what is sorted and searched, cell(row) what is shown when that is more than the value. Sorting is the reader's own
+// choice of order; nothing here scores or ranks. On a narrow screen each row is set as a small block, with the column's
+// head before each value (data-head), and the order is chosen in the head row as before. options: { id, label, hint, text, keep(row), extra, empty, sort, down, of }.
+const TABLE_ROWS = 50;
+function dataTable(caption, columns, rows, options) {
+  const o = options || {}, id = o.id || "tabell";
+  let sort = o.sort === undefined ? null : o.sort, down = !!o.down, page = 0, text = o.text || "";
+  const body = el("tbody"), count = el("p", { class: "soft count", role: "status" }), pager = el("p", { class: "pager" });
+  const field = el("input", { type: "search", id: id + "-filter", value: text, placeholder: o.hint || null, autocomplete: "off" });
+  const heads = columns.map((c, i) => el("th", { scope: "col", class: c.number ? "num" : null },
+    el("button", { type: "button", onclick: () => { if (sort === i) down = !down; else { sort = i; down = !!c.number; } page = 0; draw(); } }, c.head)));
+  const said = v => v === null || v === undefined || v === "" ? "–" : v;
+  function draw() {
+    const needle = text.trim().toLowerCase();
+    let seen = o.keep ? rows.filter(o.keep) : rows;
+    if (needle) seen = seen.filter(r => columns.some(c => String(c.value(r) === null || c.value(r) === undefined ? "" : c.value(r)).toLowerCase().includes(needle)));
+    if (sort !== null) {
+      const c = columns[sort];
+      seen = [...seen].sort((a, b) => { const x = c.value(a), y = c.value(b);   // a row without the value comes last, whichever way the column is ordered
+        if (x === null || x === undefined || x === "") return 1; if (y === null || y === undefined || y === "") return -1;
+        return (down ? -1 : 1) * (c.number ? x - y : String(x).localeCompare(String(y), "nb", { numeric: true })); });   // numbers inside words by their size: § 2 before § 10
+    }
+    heads.forEach((h, i) => h.setAttribute("aria-sort", sort === i ? (down ? "descending" : "ascending") : "none"));
+    const pages = Math.max(1, Math.ceil(seen.length / TABLE_ROWS)); if (page >= pages) page = 0;
+    body.replaceChildren(...seen.slice(page * TABLE_ROWS, (page + 1) * TABLE_ROWS).map(r => el("tr", {}, columns.map((c, i) =>
+      el(i ? "td" : "th", { scope: i ? null : "row", class: c.number ? "num" : null, "data-head": i ? c.head : null }, c.cell ? c.cell(r) : c.number ? said(c.value(r) === null || c.value(r) === undefined ? null : number(c.value(r))) : said(c.value(r)))))));
+    if (!seen.length) body.append(el("tr", {}, el("td", { colspan: columns.length }, o.empty || "Ingen rader passer.")));
+    count.replaceChildren(number(seen.length) + " av " + number(o.of === undefined ? rows.length : o.of) + " rader");   // "of" is the whole list when the rows given are already a part of it
+    pager.replaceChildren(...(pages > 1 ? [el("button", { type: "button", disabled: page === 0 ? "" : null, onclick: () => { page--; draw(); } }, "Forrige"),
+      " Side " + (page + 1) + " av " + pages + " ", el("button", { type: "button", disabled: page >= pages - 1 ? "" : null, onclick: () => { page++; draw(); } }, "Neste")] : []));
+  }
+  field.addEventListener("input", () => { text = field.value; page = 0; draw(); });
+  const node = el("div", { class: "datatable" }, el("div", { class: "tablebar" }, el("label", { for: id + "-filter" }, o.label || "Avgrens", field), o.extra || null, count),
+    el("div", { class: "figures-wrap" }, el("table", { class: "rows" }, el("caption", {}, caption), el("thead", {}, el("tr", {}, heads)), body)), pager);
+  node.redraw = () => { page = 0; draw(); };
+  draw();
+  return node;
+}
 function show(...nodes) { view.replaceChildren(...nodes.flat(4).filter(n => n !== null && n !== undefined && n !== false)); }
-function fail(error) { show(el("p", { class: "error", role: "alert" }, "Det gikk ikke: " + error.message)); foot(null); }
+// A view that could not be made is a view too: it has a heading, so the tab and a screen reader say that it failed.
+function fail(error) { show(el("h1", { class: "small" }, "Det gikk ikke"), el("p", { class: "error", role: "alert" }, error.message)); foot(null); }
 
 // Whether a law or regulation was in force on the day of Lovdata's pack (issue #255). The build reads Lovdata's own field
 // "I kraft fra" against that day (ogl_publish.inforce); the page says what the field says, with the day, and adds nothing.
@@ -134,24 +286,46 @@ function fail(error) { show(el("p", { class: "error", role: "alert" }, "Det gikk
 const IT = { law: ["loven", "Loven"], forskrift: ["forskriften", "Forskriften"] };
 const itOf = d => IT[d.kind] || ["dokumentet", "Dokumentet"];
 const kindOfId = id => String(id || "").startsWith("law:") ? "law" : "forskrift";
-function inForceTag(state, next, kind) {
-  if (state === "not_in_force") return el("span", { class: "tag warn" }, (kind === "law" ? "Vedtatt, ikke i kraft" : "Ikke i kraft") + (next ? " før " + day(next) : ""));
-  if (state === "in_force_in_part") return el("span", { class: "tag warn" }, "Bare delvis i kraft");
-  return null;
+// A decree in Norsk Lovtidend can have set the law in force while the field lags (issue #283): decree is {state, date, in_part}.
+// "set" replaces the words "ikke i kraft"; "ahead" gives the date the field lacks. Neither says that the whole law is meant.
+function inForceWords(state, next, kind, decree) {
+  if (state === "not_in_force" && decree && decree.state === "set") return (decree.in_part ? "Delvis satt i kraft" : "Helt eller delvis satt i kraft") + " ved forskrift fra " + day(decree.date);
+  const from = next || (decree && decree.state === "ahead" ? decree.date : null);
+  if (state === "not_in_force") return (kind === "law" ? "Vedtatt, ikke i kraft" : "Ikke i kraft") + (from ? " før " + day(from) : "");
+  return state === "in_force_in_part" ? "Bare delvis i kraft" : null;
+}
+function inForceTag(...about) { const words = inForceWords(...about); return words ? el("span", { class: "tag warn" }, words) : null; }
+// The decrees themselves, as Lovtidend has them: title, id, the day announced and the field "I kraft fra" as written.
+function decreeList(d) {
+  const found = d.in_force_decrees;
+  if (!found) return null;
+  const one = found.decrees.length === 1;
+  return el("div", { id: "ikraftsetting" },
+    el("p", {}, "Norsk Lovtidend har " + (one ? "en forskrift" : number(found.decrees.length) + " forskrifter") + " om ikraftsetting av " + itOf(d)[0] + ":"),
+    el("ul", {}, found.decrees.map(x => el("li", {}, x.title.replace(/\.$/, "") + " (" + x.legacy_id + ")", x.published ? ", kunngjort " + day(x.published.slice(0, 10)) : "",
+      x.date_in_force_raw ? [", «I kraft fra: ", x.date_in_force_raw, "»."] : "."))),
+    el("p", { class: "soft" }, (one ? "Teksten i forskriften sier hvilke deler av " : "Teksten i forskriftene sier hvilke deler av ") + itOf(d)[0] + " som er satt i kraft. Det er ikke lest inn i dataene."));
 }
 function inForceNote(d) {
   const [it, It] = itOf(d);
   const field = d.date_in_force_raw ? ["Lovdata oppgir «I kraft fra: ", d.date_in_force_raw, "»."] : ["Lovdata oppgir ingen dato for ikrafttredelse."];
   const asOf = d.in_force_as_of ? " per " + day(d.in_force_as_of) : "";
+  const decree = d.in_force_decrees || {};
+  if (d.in_force_state === "not_in_force" && decree.state === "set") {
+    return el("div", { class: "note", role: "note", id: "ikraft" },
+      el("strong", {}, (decree.in_part ? "Deler av " + it + " er satt i kraft" : It + ", eller deler av den, er satt i kraft") + " ved forskrift fra " + day(decree.date) + ". "),
+      "Lovdatas felt har ikke fått med dette" + asOf + ". ", field, decreeList(d));
+  }
   if (d.in_force_state === "not_in_force") {
     return el("div", { class: "note", role: "note", id: "ikraft" },
       el("strong", {}, (d.kind === "forskrift" ? "Forskriften er fastsatt, men var ikke i kraft" : "Loven er vedtatt, men var ikke i kraft") + asOf + ". "),
-      d.in_force_next ? It + " trer i kraft " + day(d.in_force_next) + ". " : "Dataene har ingen dato for når " + it + " trer i kraft. ", field,
-      " Teksten var derfor ikke gjeldende rett da dataene ble hentet.");
+      d.in_force_next ? It + " trer i kraft " + day(d.in_force_next) + ". "
+        : decree.state === "ahead" ? (decree.in_part ? "Deler av " + it + " trer" : It + ", eller deler av den, trer") + " i kraft " + day(decree.date) + " ved forskrift. " : "Dataene har ingen dato for når " + it + " trer i kraft. ", field,
+      " Teksten var derfor ikke gjeldende rett da dataene ble hentet.", decreeList(d));
   }
   if (d.in_force_state === "in_force_in_part") {
     return el("div", { class: "note", role: "note", id: "ikraft" }, el("strong", {}, "Bare deler av " + it + " var i kraft" + asOf + ". "),
-      "Neste del trer i kraft " + day(d.in_force_next) + ". ", field, " Dataene sier ikke hvilke paragrafer som er i kraft.");
+      "Neste del trer i kraft " + day(d.in_force_next) + ". ", field, " Dataene sier ikke hvilke paragrafer som er i kraft.", decreeList(d));
   }
   if (d.in_force_state === "in_force_open") {
     return el("p", { class: "soft", id: "ikraft" }, field, " Feltet sier også at noen skal bestemme når deler av " + it + " trer i kraft, og dataene sier ikke om alle deler er satt i kraft.");
@@ -164,17 +338,38 @@ function repealNotes(d) {
   const [it] = itOf(d);
   const named = x => link("document/" + enc(x.id), docName(x.title, x.short_title) + " (" + citeId(x.id) + ")");
   const out = [];
-  if (d.will_be_repealed_by) {
-    const by = d.will_be_repealed_by;
+  // A new law a decree has set in force, though Lovdata's field does not say so yet (issue #283): not "ikke i kraft".
+  const isSet = x => (x.in_force_decree || {}).state === "set";
+  const set = (d.will_be_repealed_by || []).filter(isSet), by = (d.will_be_repealed_by || []).filter(x => !isSet(x));
+  if (set.length) {
+    out.push(el("div", { class: "note", role: "note", id: "ny-lov-satt-i-kraft" },
+      el("strong", {}, "Nye regler som etter sin egen tekst opphever denne, er helt eller delvis satt i kraft: "),
+      set.map((x, i) => [i ? ", " : "", named(x), " (ved forskrift fra " + day(x.in_force_decree.date) + ")"]), ". Denne " + it + " står fortsatt i Lovdatas data over gjeldende regler" + (d.in_force_as_of ? " per " + day(d.in_force_as_of) : "") + "."));
+  }
+  if (by.length) {
     out.push(el("div", { class: "note", role: "note", id: "ny-lov" },
       el("strong", {}, (by.length === 1 ? "En ny " + (kindOfId(by[0].id) === "law" ? "lov" : "forskrift") + " som etter sin egen tekst opphever denne, er vedtatt, men ikke i kraft: "
         : "Nye regler som etter sin egen tekst opphever denne, er vedtatt, men ikke i kraft: ")),
-      by.map((x, i) => [i ? ", " : "", named(x), x.in_force_next ? " (trer i kraft " + day(x.in_force_next) + ")" : " (dataene har ingen dato for når den trer i kraft)"]), ". ",
-      d.in_force_state === "in_force" ? "Til da er det denne " + it + " som er i kraft, ifølge Lovdatas data" + (d.in_force_as_of ? " per " + day(d.in_force_as_of) : "") + "." : ""));
+      by.map((x, i) => [i ? ", " : "", named(x), x.in_force_next ? " (trer i kraft " + day(x.in_force_next) + ")"
+        : x.in_force_decree ? " (" + (x.in_force_decree.in_part ? "deler av den " : "hele eller deler av den ") + "trer i kraft " + day(x.in_force_decree.date) + " ved forskrift)" : " (dataene har ingen dato for når den trer i kraft)"]), ". ",
+      d.in_force_state === "in_force" && !set.length ? "Til da er det denne " + it + " som er i kraft, ifølge Lovdatas data" + (d.in_force_as_of ? " per " + day(d.in_force_as_of) : "") + "." : ""));
   }
   if (d.will_repeal) {
-    out.push(el("p", { id: "opphever" }, el("span", { class: "tag draft" }, "Opphever"), " Når " + it + " trer i kraft, opphever den etter sin egen tekst ",
-      d.will_repeal.map((x, i) => [i ? ", " : "", named(x)]), ". Til da står " + (d.will_repeal.length === 1 ? "den" : "de") + " i Lovdatas data over gjeldende regler."));
+    const what = d.will_repeal.map((x, i) => [i ? ", " : "", named(x)]), them = d.will_repeal.length === 1 ? "den" : "de";
+    // With a decree some part is in force; whether that part is the one that repeals is not read, and the page says so.
+    out.push(el("p", { id: "opphever" }, el("span", { class: "tag draft" }, "Opphever"), isSet({ in_force_decree: d.in_force_decrees })
+      ? [" " + itOf(d)[1] + " sier i sin egen tekst at den opphever ", what, ". Dataene sier ikke om den bestemmelsen er satt i kraft, og " + them + " står fortsatt i Lovdatas data over gjeldende regler."]
+      : [" Når " + it + " trer i kraft, opphever den etter sin egen tekst ", what, ". Til da står " + them + " i Lovdatas data over gjeldende regler."]));
   }
   return out.length ? el("div", {}, out) : null;
 }
+// Lovdata's link goes to another document, but the words beside it name none, and the document it stands in has a
+// section with the same number (issue #313). A mark: the link is shown as Lovdata has it.
+function ownNumberNote(row) {
+  return row.own_section_number == null ? null : el("div", { class: "soft" }, el("span", { class: "tag warn" }, "Merket lenke"),
+    "Henvisningen følger Lovdatas lenke. Ordene rett ved lenken nevner ingen annen lov eller forskrift, og ", docName(row.from_document_title, row.from_document_short_title),
+    " har selv en " + sectionHead(row.own_section_number) + ". Lenken kan gå til feil dokument. Den er merket, ikke rettet.");
+}
+// Where Lovdata's link stands when it is outside the document's sections (issue #312). Remarks explain a regulation and do not bind.
+const placeWords = row => row.place === "remarks" ? " · står i merknadene til dokumentet, som forklarer det og ikke er en del av reglene"
+  : row.place ? " · står utenfor paragrafene, for eksempel i innledningen, en delegering eller et vedlegg" : "";

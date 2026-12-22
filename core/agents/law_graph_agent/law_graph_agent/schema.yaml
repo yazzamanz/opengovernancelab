@@ -54,7 +54,9 @@ node_types:
     parent_fields: [law_id, parent_chapter_id]
   section:
     required: [id, type, law_id, chapter_id, number, title]
-    optional: [status, source_anchor, number_first, number_last, valid_from, valid_to]
+    # lovdata_url: the section's address at Lovdata, built from what the pack file states (issue #411). Absent when
+    # sections share it. lovdata_url_built_by is then "connector".
+    optional: [status, source_anchor, lovdata_url, lovdata_url_built_by, number_first, number_last, valid_from, valid_to]
     parent_fields: [law_id, chapter_id]
   paragraph:
     required: [id, type, section_id, ordinal, text]
@@ -75,7 +77,11 @@ edge_types:
     from: [law, forskrift, chapter, section, paragraph]
     to: [chapter, section, paragraph, condition]
   HJEMLER:
-    description: Regulation or provision authorizes / is grounded in another provision.
+    description: A regulation is issued under another provision, as its own header states it (basedOn).
+    from: [section, paragraph, law, forskrift]
+    to: [section, law, forskrift, reference]
+  HJEMMEL_IN_TEXT:  # not a Vedlegg A type; split from HJEMLER in issue #174
+    description: The words "hjemmel i" in running text name another provision. Mostly a mention, not the provision's own basis; never read as issued under.
     from: [section, paragraph, law, forskrift]
     to: [section, law, forskrift, reference]
   HENVISER_TIL:
@@ -112,7 +118,11 @@ graph_document:
     required: [id, type]
   edge:
     required: [id, type, from, to]
-    optional: [evidence, valid_from, valid_to]
+    # place (HENVISER_TIL from a document only): the link stands outside the document's sections, in the remarks to it
+    # (remarks) or elsewhere, as in the words before the first section, a delegation or an annex (outside_sections) (issue #312).
+    # own_section_number (HENVISER_TIL only): the link goes to another document, its words name none, and the document it
+    # stands in has a section with this number (issue #313). A mark; the edge goes where the source's link goes.
+    optional: [evidence, valid_from, valid_to, own_section_number, place]
 
 id_conventions:
   law: "law:{lov_id}"

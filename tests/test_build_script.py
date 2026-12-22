@@ -70,6 +70,9 @@ def test_the_build_script_passes_every_input_the_build_takes():
     script = SCRIPT.read_text("utf-8")
     call = script[script.index("-m ogl_publish build"):]
     call = call[:call.index("--publish")]
+    # The publishers' documents are passed by a list the script fills with the files that are in the stored copy.
+    assert '"${publishers[@]}"' in call
+    call += " ".join(re.findall(r"publishers\+=\((--[a-z-]+) ", script))
     missing = sorted(option for option in options if option not in call)
     assert not missing, f"the build script does not pass {missing}"
 
@@ -79,3 +82,108 @@ def test_the_build_script_runs_the_helsedirektoratet_connector_before_the_build(
     connector = script.index("-m helsedirektoratet commentaries")
     assert connector < script.index("-m ogl_publish build")
     assert 'OGL_HELSEDIR_DIR' in script
+
+
+def test_the_build_script_reads_lovtidends_in_force_decrees_from_the_packs_it_has():
+    """Issue #283: the same packs as for where each act came from, read before the build, and the file handed to it."""
+    script = SCRIPT.read_text("utf-8")
+    line = next(x for x in script.splitlines() if "-m lovtidend in-force" in x)
+    assert '"${lovtidend_packs[@]}"' in line and '--out "$WORK/in-force"' in line
+    assert script.index("lovtidend_packs+=") < script.index(line) < script.index("-m ogl_publish build")
+    assert '--in-force-decrees "$WORK/in-force/in_force_decrees.jsonl"' in script
+
+
+# --- the sources are asked beside the rest (issue #432) -------------------------------------------------------------------
+
+ASKED = ("stortinget law-cases", "oppgaveregisteret forms", "kor duties", "public_services fdk", "ssb_pxweb population",
+         "ssb_pxweb service-users", "ssb_pxweb accounts", "ssb_pxweb function-totals", "ssb_pxweb duty-indicators", "helsedirektoratet commentaries")
+
+# Stands in for Python and curl: writes down when each command starts and ends. A connector takes a fifth of a second. The one
+# named by FAILS ends with exit code 2 at once. The build itself ends the script, so nothing after it is run.
+RECORDING_PYTHON = """#!/usr/bin/env bash
+if [ "$1" = "-c" ]; then echo "2025-2026 2026-2027"; exit 0; fi
+if [ "$1" = "-m" ]; then what="$2 $3"; else what="$(basename "$1")"; fi
+echo "start $what" >> "$CALLS"
+case "$2" in
+  stortinget|oppgaveregisteret|kor|public_services|ssb_pxweb|helsedirektoratet)
+    if [ "$what" = "$FAILS" ]; then echo "a stand-in failure of $what"; exit 2; fi
+    sleep 0.2 ;;
+  ogl_publish) exit 7 ;;
+esac
+while [ $# -gt 0 ]; do if [ "$1" = "--out" ]; then out="$2"; fi; shift; done
+case "$what" in
+  "stortinget law-cases") echo "{}" > "$out/stortinget_law_cases_2026-2027.jsonl" ;;
+  "oppgaveregisteret forms") echo "{}" > "$out/oppgaveregisteret_forms.jsonl" ;;
+  "kor duties") echo "{}" > "$out/kor_duties.jsonl" ;;
+  "public_services fdk") echo "{}" > "$out/fdk_services.jsonl" ;;
+  "ogl_ontology.duties "*) mkdir -p "$out"; echo "{}" > "$out/kommune_duty_sections.jsonl" ;;
+  "helsedirektoratet commentaries") echo "{}" > "$out/helsedirektoratet_commentaries.jsonl" ;;
+  "lovtidend origin") echo "{}" > "$out/law_origin.jsonl" ;;
+  "lovtidend changes") echo "{}" > "$out/law_changes.jsonl" ;;
+  "ogl_ontology.services "*) echo "{}" > "$out/service_types.jsonl" ;;
+  "run_asserted.py") echo "{}" | tee "$WORK/form-links/service_law_links_asserted.jsonl" > "$WORK/kor-links/service_law_links_asserted.jsonl" ;;
+  "run_kommune_costs.py") echo "{}" | tee "$out/group_links.jsonl" > "$out/kommune_service_costs.jsonl" ;;
+esac
+echo "end $what" >> "$CALLS"
+"""
+
+
+def _recorded(tmp_path, fails: str = "") -> tuple[subprocess.CompletedProcess, list[str]]:
+    python, calls = tmp_path / "python", tmp_path / "calls"
+    python.write_text(RECORDING_PYTHON, "utf-8")
+    python.chmod(0o755)
+    folders = {name: tmp_path / name for name in ("packs", "lovtidend", "publishers")}
+    for folder in folders.values():
+        folder.mkdir()
+    for pack in ("gjeldende-lover", "gjeldende-sentrale-forskrifter"):
+        (folders["packs"] / f"{pack}.tar.bz2").write_bytes(b"not a pack")
+    (folders["lovtidend"] / "lovtidend-avd1-2026.tar.bz2").write_bytes(b"not a pack")
+    clean = {k: v for k, v in os.environ.items() if not k.startswith("OGL_")}
+    env = {**clean, "PYTHON": str(python), "WORK": str(tmp_path / "work"), "OGL_WORK_DIR": str(tmp_path / "work"), "CALLS": str(calls), "FAILS": fails,
+           **{f"OGL_{name.upper()}_DIR": str(folder) for name, folder in folders.items()}}
+    # No dist/ of this checkout is touched: the script is run from a folder of its own.
+    place = tmp_path / "checkout" / "scripts"
+    place.mkdir(parents=True)
+    shutil.copy(SCRIPT, place)
+    run = subprocess.run(["bash", str(place / SCRIPT.name)], env=env, capture_output=True, text=True, timeout=60)
+    return run, calls.read_text("utf-8").splitlines()
+
+
+needs_bash = pytest.mark.skipif(shutil.which("bash") is None or shutil.which("sha256sum") is None, reason="needs bash and sha256sum")
+
+
+@needs_bash
+def test_the_sources_are_asked_while_the_law_graph_is_made_and_all_are_there_before_the_build(tmp_path):
+    run, calls = _recorded(tmp_path)
+    assert run.returncode == 7, run.stderr  # it came as far as the build
+    graph = calls.index("start build_corpus_graph.py")
+    for first in ("stortinget law-cases", "oppgaveregisteret forms", "ssb_pxweb population", "helsedirektoratet commentaries"):
+        assert calls.index(f"start {first}") < calls.index(f"end {first}") and calls.index(f"end {first}") > graph, first
+    build = calls.index("start ogl_publish build")
+    for what in ASKED:
+        assert f"end {what}" in calls[:build], what
+    # Each input is there before the step that reads it.
+    assert calls.index("end kor duties") < calls.index("start run_asserted.py")
+    assert calls.index("end ssb_pxweb duty-indicators") < calls.index("start run_kommune_groups.py")
+
+
+@needs_bash
+def test_no_publisher_is_asked_for_two_things_at_once(tmp_path):
+    _, calls = _recorded(tmp_path)
+    # KOR reads its licence in Felles datakatalog, and Oppgaveregisteret and KOR are both Brønnøysundregistrene's.
+    for group in (("oppgaveregisteret", "kor", "public_services"), ("ssb_pxweb",), ("stortinget",), ("helsedirektoratet",)):
+        open_now = 0
+        for call in calls:
+            when, what = call.split(" ", 1)
+            if what.split()[0] in group:
+                open_now += 1 if when == "start" else -1
+                assert open_now in (0, 1), call
+
+
+@needs_bash
+@pytest.mark.parametrize("what", ASKED)
+def test_a_source_that_cannot_be_read_stops_the_script_before_the_build(tmp_path, what):
+    run, calls = _recorded(tmp_path, fails=what)
+    assert run.returncode == 1
+    assert "could not be read" in run.stderr and f"a stand-in failure of {what}" in run.stderr
+    assert "start ogl_publish build" not in calls

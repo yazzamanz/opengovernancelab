@@ -33,4 +33,15 @@ Path, type, status, date, and related issues and pull requests. The convention i
 | [docs/lab/2026-12-21-failure-mode-test-batteries.md](lab/2026-12-21-failure-mode-test-batteries.md) | lab | proposed | 2026-12-21 | issues #122, #198, #201, #202, #214, #223, #224, #226, #232, #233, #253, #254, #255, #256, #257, #258, #259; PRs #239 |
 | [docs/lab/2026-12-21-legal-check-agent.md](lab/2026-12-21-legal-check-agent.md) | lab | proposed | 2026-12-21 | issues #96, #116, #122, #198, #215, #254, #256, #327; PRs #260, #288, #315 |
 | [docs/lab/2026-12-21-acceptance-tests-from-the-reports.md](lab/2026-12-21-acceptance-tests-from-the-reports.md) | lab | proposed | 2026-12-21 | issues #122, #198, #214, #215, #216, #217, #219, #220, #226, #232, #233, #234, #235 |
-| [docs/lab/2026-12-21-ks-menon-40-requirements.md](lab/2026-12-21-ks-menon-40-requirements.md) | lab | proposed | 2026-12-21 | issues #116, #122, #152, #198, #214, #216, #232, #253, #254, #255; PRs #239, #282 |
+| [docs/lab/2026-12-21-passive-duties-hand-reading.md](lab/2026-12-21-passive-duties-hand-reading.md) | lab | proposed | 2026-12-21 | issues #254, #122, #214; PRs #239, #260 |
+| [docs/lab/2026-12-22-kommune-duties-in-regulations.md](lab/2026-12-22-kommune-duties-in-regulations.md) | lab | proposed | 2026-12-22 | issues #122, #214, #254, #255, #114, #267; PRs #140, #288, #353 |
+| [docs/lab/2026-12-21-ks-menon-40-requirements.md](lab/2026-12-21-ks-menon-40-requirements.md) | lab | proposed | 2026-12-21 | issues #116, #122, #152, #198, #214, #216, #232, #253, #254, #255, #319; PRs #239, #282, #285 |
+| [docs/lab/2026-12-22-bufdir-guidance.md](lab/2026-12-22-bufdir-guidance.md) | lab | proposed | 2026-12-22 | issues #152, #191 |
+| [docs/lab/2026-12-22-stored-publisher-documents.md](lab/2026-12-22-stored-publisher-documents.md) | lab | proposed | 2026-12-22 | issue #152 |
+| [docs/lab/2026-12-22-guidance-links.md](lab/2026-12-22-guidance-links.md) | lab | proposed | 2026-12-22 | issues #152, #191 |
+| [docs/lab/2026-12-22-kor-register.md](lab/2026-12-22-kor-register.md) | lab | proposed | 2026-12-22 | issues #122, #235; PRs #371, #400 |
+| [docs/lab/2026-12-22-reporting-duties.md](lab/2026-12-22-reporting-duties.md) | lab | proposed | 2026-12-22 | issues #122, #235, #254; PR #371 |
+| [docs/lab/2026-12-22-kinds-of-duty.md](lab/2026-12-22-kinds-of-duty.md) | lab | proposed | 2026-12-22 | issues #122, #198, #217, #234, #271 |
+| [docs/lab/2026-12-22-supervision-powers.md](lab/2026-12-22-supervision-powers.md) | lab | proposed | 2026-12-22 | issues #122, #234; PR #359 |
+| [docs/lab/2026-12-22-duty-indicators-and-kostra.md](lab/2026-12-22-duty-indicators-and-kostra.md) | lab | proposed | 2026-12-22 | issues #122, #232, #233 |
+| [docs/notes/2026-12-22-decisions.md](notes/2026-12-22-decisions.md) | notes | draft | 2026-12-22 | issues #121, #152, #258, #271 |

@@ -11,7 +11,7 @@ related:
 
 # Failure-mode test batteries
 
-PR 239 turned what the supervisory reports ask for into acceptance tests (R-01 to R-13, persona tasks P-1 to P-5). This note does the other half. It looks at how systems like ours have failed: rules as code, legal knowledge graphs, legal AI, statistics joins and public web services. Each documented failure becomes a test battery the QA session can run. The catalogue is `core/ontology/lab/failure_batteries/catalogue.json` (F-01 to F-19, in batteries B-1 to B-8). An AI session wrote it, and it is marked `unreviewed`.
+PR 239 turned what the supervisory reports ask for into acceptance tests (R-01 to R-13, persona tasks P-1 to P-5). This note does the other half. It looks at how systems like ours have failed: rules as code, legal knowledge graphs, legal AI, statistics joins and public web services. Each documented failure becomes a test battery the QA session can run. The catalogue is `core/ontology/lab/failure_batteries/catalogue.json` (F-01 to F-20, in batteries B-1 to B-8). An AI session wrote it, and it is marked `unreviewed`.
 
 ## What the cases teach, in one line each
 
@@ -36,6 +36,7 @@ PR 239 turned what the supervisory reports ask for into acceptance tests (R-01 t
 | F-17 | Profiling with opaque models and protected traits | SyRI (2020); Dutch tax authority fined EUR 2.75 m for using nationality | Privacy checks before telemetry (#258) |
 | F-18 | Third-party calls leak what is read | AGENTS.md rule 9 | Network list per route |
 | F-19 | EEA law in a blind spot | NAV's EEA case: NOU 2020:9 Blindsonen; Innst. 278 S (2020-2021) | A section governed by EEA law says so |
+| F-20 | A source is named and cannot be opened | Our own portal, 22 Dec 2026: a change with no link to its regulation; 220 of 611 form addresses dead (#424) | Every source is in the view, and its link works |
 
 Three findings came from probing the code, not from the literature:
 
@@ -62,13 +63,13 @@ The batteries do not depend on each other. Give each to its own subagent with th
 - Type five of the failing citations into the portal's search. Report where each lands (#223).
 
 **B-4 Duty reader against outside gold** (F-08, F-09). Repository and full graph.
-- `python core/ontology/lab/run_failure_batteries.py constructions --out /tmp/b4`. Today 10 of 17 right, no false marks.
+- `python core/ontology/lab/run_failure_batteries.py constructions --out /tmp/b4`. With version 2 of the reader (#254) 16 of 17 right, no false marks; the passive that names nobody is not read. Version 1 had 10 of 17.
 - `python core/ontology/lab/run_failure_batteries.py duty-misses GRAPH.json --out /tmp/b4`. Report `unmarked_by_form` and `laws_with_most_unmarked_forms`. Read the 15 sampled sections for `kommune_body_as_subject` and `passive_duty` and say how many put a duty on the kommune. That count is the evidence #254 needs.
 - With PR 239 merged: `run_report_requirements.py` and compare `law_sections_not_marked` with the forms found here.
 
 **B-5 Model answers** (F-10, F-11). Repository and full graph.
 - `pytest -q tests/test_model_text_gate.py`. The gate (`ogl_publish.modeltext`, #256) lets a stored draft into a build only when its citations, its quotes and the premise of its question hold.
-- `python core/ontology/lab/run_model_text_gate.py questions GRAPH.json --out /tmp/b5`. Report `drawn`, `drawn_wrong` and `written`. On the packs of 19 Dec 2026 the gate finds all 126 drawn false premises and none in 40 controls, and 18 of 21 written ones with none found in 6 true ones. The drawn questions have one form per kind, so they test names and graph, not how people write.
+- `python core/ontology/lab/run_model_text_gate.py questions GRAPH.json --out /tmp/b5`. Report `drawn`, `drawn_wrong` and `written`. On the packs of 19 Dec 2026 the gate finds all 166 drawn false premises (40 of them a ledd the section does not have) and none in 80 controls, and 18 of 21 written ones with none found in 6 true ones. The drawn questions have one form per kind, so they test names and graph, not how people write.
 - `python core/ontology/lab/run_model_text_gate.py score GRAPH.json DRAFTS.jsonl --out /tmp/b5` gives the share a model corrected or declined. BLOCKED until #201 has a model's drafts; no model has been scored.
 - Check that no page shows model text without the AI mark (rule 4).
 
@@ -77,8 +78,11 @@ The batteries do not depend on each other. Give each to its own subagent with th
 - `grep -rn "or 0\|, 0)" core/connectors/ssb_pxweb` and read each hit: may an SSB status symbol become 0 there?
 - On the portal, open Bærum (3201), Ålesund (1508) and Haram (1580). Pass: series with no false zero before 2024, no year counted twice, and each figure names table, year and when it was fetched.
 
-**B-7 Everyone can use it** (F-15, F-16). Live portal, 375 px and desktop.
+**B-7 Everyone can use it** (F-15, F-16, F-20). Live portal, 375 px and desktop.
 - For each route (kommune page, section page, lab, forms, search): keyboard-only walk, visible focus, table headers with scope, text for icons, `lang="nb"`, contrast; run axe-core in the browser session and report the count per route.
+  `node scripts/accessibility_check.mjs ADDRESS --axe axe.min.js` does this for every route (#257). Contrast that axe-core cannot decide is measured from the picture the browser draws (#390); a person still has to look at what it lists as "to look at".
+- Every source can be opened (the owner's standing order, 22 Dec 2026): run on **every** pull request that touches the page, and after every deploy.
+  `node scripts/source_links.mjs ADDRESS --links links.json` looks at every route and opens the windows in Utforsk. `links.json` is the input of the link checker; give its result back with `--status FILE`, and a dead link shown as working is a fault. Links to lovdata.no are compared with the build's own addresses and never fetched.
 - Scan rendered text for ids (`law:`, `section:`, `kommune_duty:`), all-caps codes and underscores (#224, #226).
 
 **B-8 No person exposed** (F-17, F-18). Repository and live portal.

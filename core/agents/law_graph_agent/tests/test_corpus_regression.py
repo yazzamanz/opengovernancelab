@@ -234,7 +234,7 @@ def test_edge_noise_bounds_on_hol(nlod_pack: Path):
     graph = parse_law_html(html, source="hol", validate=True)
     edges = graph["edges"]
     nodes = {n["id"]: n for n in graph["nodes"]}
-    hjemler = [e for e in edges if e["type"] == "HJEMLER"]
+    hjemler = [e for e in edges if e["type"] == "HJEMMEL_IN_TEXT"]
     opphever = [e for e in edges if e["type"] == "OPPHEVER"]
     keys = [(e["type"], e["from"], e["to"]) for e in edges]
     assert len(keys) == len(set(keys)), "duplicate (type,from,to) edges"
@@ -251,10 +251,10 @@ def test_edge_noise_bounds_on_hol(nlod_pack: Path):
 
 
 def test_hjemler_precision_negatives(nlod_pack: Path):
-    """HJEMLER must not fire on 'uten hjemmel' and must not invent §28i from '§ 28 i lov'."""
+    """HJEMMEL_IN_TEXT must not fire on 'uten hjemmel' and must not invent §28i from '§ 28 i lov'."""
     from law_graph_agent.parser import _href_law_id
 
-    # uten hjemmel i denne lov … § 15 (must NOT HJEMLER to §15)
+    # uten hjemmel i denne lov … § 15 (must NOT HJEMMEL_IN_TEXT to §15)
     html = _load_member(nlod_pack, "nl/nl-19720609-031.xml")
     graph = parse_law_html(html, source="rein", validate=True)
     nodes = {n["id"]: n for n in graph["nodes"]}
@@ -262,10 +262,10 @@ def test_hjemler_precision_negatives(nlod_pack: Path):
     bad = [
         e
         for e in graph["edges"]
-        if e["type"] == "HJEMLER" and e["from"] == section_18["id"]
+        if e["type"] == "HJEMMEL_IN_TEXT" and e["from"] == section_18["id"]
     ]
     assert bad == [], (
-        f"unexpected HJEMLER from §18: "
+        f"unexpected HJEMMEL_IN_TEXT from §18: "
         f"{[(nodes[e['to']].get('number') or nodes[e['to']].get('citation'), e.get('evidence')) for e in bad]}"
     )
 
@@ -275,7 +275,7 @@ def test_hjemler_precision_negatives(nlod_pack: Path):
     section_25 = next(n for n in graph["nodes"] if n["type"] == "section" and n["number"] == "25")
     nodes = {n["id"]: n for n in graph["nodes"]}
     for edge in graph["edges"]:
-        if edge["type"] != "HJEMLER" or edge["from"] != section_25["id"]:
+        if edge["type"] != "HJEMMEL_IN_TEXT" or edge["from"] != section_25["id"]:
             continue
         dst = nodes[edge["to"]]
         assert (dst.get("number") or dst.get("target_section")) != "28i"
@@ -371,7 +371,7 @@ def test_named_law_without_href_not_resolved(nlod_pack: Path):
 
 
 def test_hjemler_recall_floor_and_cases(nlod_pack: Path):
-    """HJEMLER recall floor plus concrete clause/list/dated-lov cases.
+    """HJEMMEL_IN_TEXT recall floor plus concrete clause/list/dated-lov cases.
 
     Structure-only: 'overtrer forskrift/enkeltvedtak gitt med hjemmel i §…'
     is a real structural reference and must stay in the recall set.
@@ -404,9 +404,9 @@ def test_hjemler_recall_floor_and_cases(nlod_pack: Path):
         hits = [
             e
             for e in graph["edges"]
-            if e["type"] == "HJEMLER" and e["from"] == section["id"]
+            if e["type"] == "HJEMMEL_IN_TEXT" and e["from"] == section["id"]
         ]
-        assert hits, f"{member} §{sec} expected HJEMLER"
+        assert hits, f"{member} §{sec} expected HJEMMEL_IN_TEXT"
         citations = {
             (nodes[e["to"]].get("citation") or nodes[e["to"]].get("label") or "").lower()
             for e in hits
@@ -436,11 +436,11 @@ def test_hjemler_recall_floor_and_cases(nlod_pack: Path):
         graph = parse_law_html(
             _load_member(nlod_pack, member), source=member, validate=True
         )
-        n = sum(1 for e in graph["edges"] if e["type"] == "HJEMLER")
+        n = sum(1 for e in graph["edges"] if e["type"] == "HJEMMEL_IN_TEXT")
         total += n
         if n:
             laws_with += 1
-    assert total >= 40, f"HJEMLER recall floor in basket too low: {total}"
+    assert total >= 40, f"HJEMMEL_IN_TEXT recall floor in basket too low: {total}"
     assert laws_with >= 8
 
 
@@ -479,7 +479,7 @@ def test_hjemler_precision_fp_patterns(nlod_pack: Path):
             continue
         nodes = {n["id"]: n for n in graph["nodes"]}
         for edge in graph["edges"]:
-            if edge["type"] != "HJEMLER" or edge["from"] != section["id"]:
+            if edge["type"] != "HJEMMEL_IN_TEXT" or edge["from"] != section["id"]:
                 continue
             dst = nodes[edge["to"]]
             blob = " ".join(
@@ -492,7 +492,7 @@ def test_hjemler_precision_fp_patterns(nlod_pack: Path):
                 if x
             ).lower()
             assert forbidden.lower() not in blob, (
-                f"{member} §{sec} unexpected HJEMLER to {blob!r}"
+                f"{member} §{sec} unexpected HJEMMEL_IN_TEXT to {blob!r}"
             )
 
 
@@ -507,7 +507,7 @@ def test_hjemler_mutant_m3_dette_kapittelet(nlod_pack: Path, monkeypatch):
     live = [
         (nodes[e["to"]].get("citation") or nodes[e["to"]].get("label") or "").lower()
         for e in graph["edges"]
-        if e["type"] == "HJEMLER" and e["from"] == section["id"]
+        if e["type"] == "HJEMMEL_IN_TEXT" and e["from"] == section["id"]
     ]
     assert not any("personopplysningsloven" in c for c in live), live
     assert "dette" in parser_mod._GENERIC_HJEMMEL_OBJECT_RE.pattern
@@ -527,7 +527,7 @@ def test_hjemler_mutant_m3_dette_kapittelet(nlod_pack: Path, monkeypatch):
     mutant_hits = [
         (mutant_nodes[e["to"]].get("citation") or mutant_nodes[e["to"]].get("label") or "").lower()
         for e in mutant_graph["edges"]
-        if e["type"] == "HJEMLER" and e["from"] == mutant_section["id"]
+        if e["type"] == "HJEMMEL_IN_TEXT" and e["from"] == mutant_section["id"]
     ]
     assert any("personopplysningsloven" in c for c in mutant_hits), mutant_hits
 
@@ -541,7 +541,7 @@ def test_hjemler_en_dash_range_and_dated_lov(nlod_pack: Path):
     nums = {
         nodes[e["to"]].get("number") or nodes[e["to"]].get("target_section")
         for e in graph["edges"]
-        if e["type"] == "HJEMLER" and e["from"] == section["id"]
+        if e["type"] == "HJEMMEL_IN_TEXT" and e["from"] == section["id"]
     }
     for expected in ("17-1", "17-7", "17-13"):
         assert expected in nums, f"§17-15 missing range member {expected}: {nums}"
@@ -553,19 +553,19 @@ def test_hjemler_en_dash_range_and_dated_lov(nlod_pack: Path):
     citations = [
         (nodes[e["to"]].get("citation") or nodes[e["to"]].get("label") or "").lower()
         for e in graph["edges"]
-        if e["type"] == "HJEMLER" and e["from"] == section["id"]
+        if e["type"] == "HJEMMEL_IN_TEXT" and e["from"] == section["id"]
     ]
     assert any("1871" in c for c in citations), citations
 
 
 def test_hjemler_dedupe_same_href(nlod_pack: Path):
-    """No duplicate HJEMLER edges sharing the same (from, href) target."""
+    """No duplicate HJEMMEL_IN_TEXT edges sharing the same (from, href) target."""
     html = _load_member(nlod_pack, "nl/nl-20120622-043.xml")
     graph = parse_law_html(html, source="opplysning", validate=True)
     nodes = {n["id"]: n for n in graph["nodes"]}
     keys: list[tuple[str, str]] = []
     for edge in graph["edges"]:
-        if edge["type"] != "HJEMLER":
+        if edge["type"] != "HJEMMEL_IN_TEXT":
             continue
         dst = nodes[edge["to"]]
         href = dst.get("href") or edge.get("evidence") or dst.get("citation") or ""
@@ -628,9 +628,12 @@ def test_pack_smoke_counts(nlod_pack: Path):
     assert result.stdout.strip(), result.stderr[-2000:]
     summary = json.loads(result.stdout)
     assert summary["validation_fail"] == 0
-    assert summary["ok"] == 767
-    assert summary["total"] == 767
-    assert summary["sections_extracted"] == 29100
+    # The packs of 22 Dec 2026 against those of 19 Dec (issue #392): 15 new acts, all of 21 Dec 2026, and none gone, so
+    # 767 files became 782. The 58 new sections are the 43 in those acts and 15 that they put into older laws:
+    # 8 in LOV-2024-01-12-1 (chapter 8), 4 in LOV-2026-06-19-41, 2 in LOV-2020-04-17-29 and 1 in LOV-2020-04-24-31.
+    assert summary["ok"] == 782
+    assert summary["total"] == 782
+    assert summary["sections_extracted"] == 29158
     assert summary["zero_or_input_fail"] == 0
     assert summary["other_fail"] == 0
 

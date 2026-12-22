@@ -1,0 +1,217 @@
+"""No person in a build or an exported file, no small count of readers, no protected trait (issue #258, failure mode F-17)."""
+
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+
+import pytest
+
+from ogl_publish import privacy
+from ogl_publish.build import BuildFailed
+from ogl_publish.export import ExportError, export
+from ogl_publish.steps import kostraindicators
+from ogl_publish.store import load
+from ogl_publish.tables import Column, Table
+
+from test_kostra_indicators import number_of, records, tie, with_indicators
+from test_publish import S1, make_build
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def synthetic_id() -> str:
+    """Eleven digits with valid check digits and 80 added to the month, as in numbers made for testing: no person has it."""
+    return next(n for n in (f"018190{i:05d}" for i in range(100_000)) if privacy.is_national_id(n))
+
+
+def built_with(tmp_path: Path, name: str, columns: tuple[Column, ...], row: dict) -> Path:
+    build = make_build(tmp_path)
+    build.add(Table(name=name, description="made for the test", key=("id",), columns=(Column("id", nullable=False), *columns)), [{"id": "a", **row}])
+    return build.write(tmp_path / "builds")
+
+
+# --- the tables of a build ---------------------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize("field", ["name", "last_name", "birth_date", "nationalId", "postal_address", "email", "phone", "message", "free_text", "submitted_by", "fødselsdato", "user_agent"])
+def test_a_table_with_a_field_about_a_person_stops_the_build(tmp_path: Path, field: str):
+    with pytest.raises(BuildFailed, match=f"'{field}' can be about a person"):
+        built_with(tmp_path, "wish", (Column(field),), {field: "x"})
+
+
+def test_a_field_about_a_person_inside_a_json_column_stops_the_build(tmp_path: Path):
+    with pytest.raises(BuildFailed, match="'surname' can be about a person"):
+        built_with(tmp_path, "wish", (Column("details", "json"),), {"details": [{"who": {"surname": "x"}}]})
+
+
+def test_a_named_field_is_allowed_only_in_the_table_the_contract_names(tmp_path: Path):
+    with pytest.raises(BuildFailed, match="table wish: the field 'owner_name'"):  # table form has it, and passes
+        built_with(tmp_path, "wish", (Column("owner_name"),), {"owner_name": "x"})
+
+
+def test_a_national_id_and_an_address_in_a_value_stop_the_build_and_are_not_repeated_in_the_log(tmp_path: Path):
+    number = synthetic_id()
+    with pytest.raises(BuildFailed) as failed:
+        built_with(tmp_path, "wish", (Column("topic"),), {"topic": f"nr. {number[:6]} {number[6:]}, a.b@example.org"})
+    assert "check digits of a national id" in str(failed.value) and "e-mail address" in str(failed.value)
+    assert number[6:] not in str(failed.value) and "example.org" not in str(failed.value)
+
+
+@pytest.mark.parametrize("field", ["nationality", "ethnicity", "health", "religion", "country_of_birth"])
+def test_a_protected_trait_as_a_field_stops_the_build(tmp_path: Path, field: str):
+    with pytest.raises(BuildFailed, match=f"'{field}' is a protected trait"):
+        built_with(tmp_path, "score", (Column(field, "integer"),), {field: 40})
+
+
+def test_a_protected_trait_among_a_models_features_stops_the_build(tmp_path: Path):
+    with pytest.raises(BuildFailed, match="'applicant_nationality' is a protected trait and is listed under 'features'"):
+        built_with(tmp_path, "score", (Column("features", "json"),), {"features": ["income", "applicant_nationality"]})
+
+
+@pytest.mark.parametrize("table, field", [("telemetry_route", "opened"), ("route", "readers"), ("route", "views"), ("route", "visninger"), ("route", "sidevisninger"),
+                                          ("route", "besøk"), ("route", "lesninger"), ("route", "sessions"), ("route", "hits"), ("usage", "n"), ("tilbakemelding", "n")])
+def test_a_small_count_of_readers_stops_the_build_and_the_same_count_as_a_cell_does_not(tmp_path: Path, table: str, field: str):
+    with pytest.raises(BuildFailed, match="a count from readers below 10"):
+        built_with(tmp_path / "small", table, (Column(field, "integer"),), {field: 9})
+    with pytest.raises(BuildFailed, match="a count from readers below 10"):  # nor as text
+        built_with(tmp_path / "text", table, (Column(field),), {field: "9"})
+    assert built_with(tmp_path / "cell", table, (Column(field),), {field: privacy.cell(9)}).is_dir()
+    assert built_with(tmp_path / "large", table, (Column(field, "integer"),), {field: 10}).is_dir()
+
+
+def test_a_table_made_from_readers_reports_is_known_by_its_input_and_cannot_hold_their_words(tmp_path: Path):
+    table = Table(name="wish", description="made for the test", key=("id",), columns=(Column("id"), Column("topic")))
+    faults = list(privacy.table_faults(table, [{"id": "a", "topic": "Jeg ønsker en ny oversikt"}], ["portal feedback"]))
+    assert faults == ["table wish, topic: text from readers, not a count or a code"]
+    assert list(privacy.table_faults(table, [{"id": "a", "topic": "Jeg ønsker en ny oversikt"}], ["lovdata"])) == []
+
+
+def test_a_slug_that_is_a_key_in_the_notes_is_not_the_name_of_a_field(tmp_path: Path):
+    """Helsedirektoratet's slugs are read every night; one with "helse" as a word of its own is no protected trait."""
+    build = make_build(tmp_path)
+    build.notes["rundskriv_comments"]["by_rundskriv"] = {"helse-og-omsorgstjenesteloven-med-kommentarer": 12}
+    database = load(build.write(tmp_path / "builds"), tmp_path / "served")
+    export(database, tmp_path / "dist")
+    fault = "data/build.json: the field 'helse' is a protected trait"
+    assert list(privacy.value_faults("data/build.json", {"notes": {"helse": 12}})) == [fault]  # a name of a field still is
+    assert fault in list(privacy.value_faults("data/build.json", {"by_rundskriv": {"a-slug": {"helse": 1}}}))  # and so is one under a slug
+
+
+def test_a_fault_in_the_notes_stops_the_build_and_not_only_the_export(tmp_path: Path):
+    build = make_build(tmp_path)
+    build.notes["wishes"] = {"by_religion": 40}
+    with pytest.raises(BuildFailed, match="'by_religion' is a protected trait"):
+        build.write(tmp_path / "builds")
+
+
+def test_every_map_by_a_value_in_the_notes_is_listed_as_keyed_by_data(tmp_path: Path):
+    def maps(value):
+        for key, inner in value.items() if isinstance(value, dict) else ():
+            if key.startswith("by_") and isinstance(inner, dict):
+                yield ("data/build.json", key)
+            yield from maps(inner)
+    found = set(maps(make_build(tmp_path).notes))
+    assert len(found) >= 5 and found == privacy.KEYED_BY_DATA
+
+
+def test_a_duty_sentence_may_hold_a_mailbox_and_the_european_union_is_no_trait():
+    assert list(privacy._text_faults("table duty_candidate", "sendes til post@example.org")) == list(privacy._text_faults("data/duties.json", "post@example.org")) == []
+    assert list(privacy.value_faults("data/new.json", {"european_union": 1})) == []
+    assert list(privacy.value_faults("data/new.json", {"union_membership": 1, "sex": 1})) == [
+        "data/new.json: the field 'union_membership' is a protected trait", "data/new.json: the field 'sex' can be about a person and the contract does not name it"]
+
+
+# --- counts of readers -------------------------------------------------------------------------------------------
+
+
+def test_a_cell_is_the_count_or_under_the_smallest_size():
+    assert [privacy.cell(n) for n in (0, 1, 9, 10, 250)] == ["under 10", "under 10", "under 10", 10, 250]
+    for wrong in (-1, True, 3.5):
+        with pytest.raises(ValueError):
+            privacy.cell(wrong)
+
+
+def test_a_split_with_a_hidden_cell_gives_no_total_to_work_it_out_from():
+    assert privacy.cells({"feil": 40, "ide": 12}) == {"cells": {"feil": 40, "ide": 12}, "total": 52}
+    assert privacy.cells({"feil": 40, "ide": 3}) == {"cells": {"feil": 40, "ide": "under 10"}, "total": None}
+
+
+# --- every file of the exported folder ---------------------------------------------------------------------------
+
+
+@pytest.fixture(scope="module")
+def database(tmp_path_factory) -> Path:
+    folder = tmp_path_factory.mktemp("privacy")
+    fewest, kostraindicators.FEWEST_KOMMUNER = kostraindicators.FEWEST_KOMMUNER, 1   # the bound is for the country whole
+    try:
+        build = with_indicators(folder, [tie("kostra_indicator:a", number_of(S1, folder), "X")], records())
+    finally:
+        kostraindicators.FEWEST_KOMMUNER = fewest
+    return load(build.write(folder / "builds"), folder / "served")
+
+
+def test_the_export_reads_the_whole_folder_and_stops_on_a_fault_in_any_file_of_it(database: Path, tmp_path: Path):
+    site = tmp_path / "site"
+    site.mkdir()
+    (site / "index.html").write_text("<!doctype html><title>portal</title>", "utf-8")
+    assert export(database, tmp_path / "good", site, "https://portal.example")["feeds"]
+    (site / "llms.txt").write_text(f"A note about {synthetic_id()}", "utf-8")
+    with pytest.raises(ExportError, match="llms.txt: holds a number with the check digits of a national id"):
+        export(database, tmp_path / "bad", site)
+
+
+@pytest.mark.parametrize("file, text, fault", [
+    ("data/new.json", '[{"rows": [{"phone": 1}]}]', "data/new.json: the field 'phone' can be about a person"),
+    ("data/doc/law-1.json", '{"document": {"email": "x"}}', "data/doc/*.json: the field 'email' can be about a person"),
+    ("data/new.json", '{"by_religion": {"religion": 40}}', "'religion' is a protected trait"),
+    ("data/new.json", '{"readers": {"front": 40, "lab": 2}}', "a count from readers below 10"),
+    ("data/new.json", '{"readers": {"Kari ba om dette": 40}}', "text from readers as the name of a field"),
+    ("data/telemetry.json", '[["front", 2]]', "a count from readers below 10"),
+    ("data/documents.json", '[["law:1", "a.b@example.org"]]', "holds an e-mail address"),
+    ("data/search/w-ab.json", '{"abc": "a word file holds only numbers", "navn": "x"}', "'navn' can be about a person"),
+    ("feed/new.xml", "<feed><entry><email>x</email></entry></feed>", "the field 'email' can be about a person"),
+    ("picture.png", None, "is not text, so it cannot be checked"),
+])
+def test_each_kind_of_file_is_read(tmp_path: Path, file: str, text: str | None, fault: str):
+    path = tmp_path / file
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(b"\x89PNG\xff" if text is None else text.encode("utf-8"))
+    assert any(fault in f for f in privacy.folder_faults(tmp_path)), privacy.folder_faults(tmp_path)
+
+
+def test_the_words_of_the_law_in_the_word_index_are_not_names_of_fields(tmp_path: Path):
+    (tmp_path / "data/search").mkdir(parents=True)
+    (tmp_path / "data/search/w-na.json").write_text('{"navn": [1, 4], "nasjonalitet": [2]}', "utf-8")
+    index = tmp_path / "data/search/index.json"
+    index.write_text('{"files": {"ip": "w-ip.json", "sex": "w-sex.json", "tr": null}}', "utf-8")
+    assert privacy.folder_faults(tmp_path) == []
+    index.write_text('{"files": {"ip": "10.0.0.1"}}', "utf-8")
+    assert "data/search/index.json: the field 'ip'" in privacy.folder_faults(tmp_path)[0]
+
+
+# --- the contract ------------------------------------------------------------------------------------------------
+
+
+def test_the_contract_names_the_same_fields_places_and_size_as_the_code():
+    contract = (ROOT / "docs/contract/CONTRACT.md").read_text("utf-8")
+    part = contract[contract.index("### Fields that could be about a person"):contract.index("## 2. Identifiers")]
+    fields = {(place, field): what for place, field, what in re.findall(r"^\| `([^`]+)` \| `([^`]+)` \| (.+) \|$", part, re.M)}
+    places = {place: what for place, what in re.findall(r"^\| `([^`]+)` \| ([^`|]+) \|$", part, re.M)}
+    assert fields == privacy.NAMED and places == privacy.ADDRESSES
+    assert f"is published is {privacy.SMALLEST_CELL}." in part and f"`{privacy.SMALL}`" in part
+    assert "No protected trait is a feature of any model the portal uses" in part
+
+
+def test_every_exception_is_used_by_a_table_or_a_file(database: Path, tmp_path: Path):
+    """An exception nothing needs is a door left open."""
+    folder = tmp_path / "dist"
+    export(database, folder, None, "https://portal.example")
+    manifest = json.loads(next((database.parent.parent / "builds").glob("b*/build.json")).read_text("utf-8"))
+    there = {(f"table {t['table']}", c["name"]) for t in manifest["tables"] for c in t["columns"]}
+    for path in folder.rglob("*"):
+        if path.is_file():
+            place, text = privacy.place_of(path.relative_to(folder).as_posix()), path.read_text("utf-8")
+            there |= {(place, field) for (where, field) in privacy.NAMED if where == place and re.search(f'"{field}":|<{field}>', text)}
+    assert set(privacy.NAMED) <= there

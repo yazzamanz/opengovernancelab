@@ -18,10 +18,8 @@ from typing import Any
 from ..build import Build
 from ..tables import Column, Table
 
-# A regulation's header names the provisions it is issued under. A HJEMLER edge read from the words "hjemmel i" in running
-# text is often a mention of another provision and not the regulation's own basis (issue #174), so it is not counted here.
-HEADER_BASIS = "metadata basedOn"
-
+# Regulations under a provision are counted from HJEMLER alone: the step ``lawgraph`` holds that each is a basis a regulation's
+# header states. The words "hjemmel i" in running text are HJEMMEL_IN_TEXT, mostly a mention, and count only as a reference (issue #174).
 COUNTS = ("referring_documents", "regulations_under", "acts_in_notes", "forms", "duty_candidates")
 
 SECTION_INDICATOR = Table(
@@ -73,7 +71,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
         for key in ({target, to_document} if target in section_document else {to_document}):
             references[key] += 1
             referring[key].add(from_document)
-            if reference["type"] == "HJEMLER" and reference["evidence"] == HEADER_BASIS and reference["from_kind"] == "forskrift":
+            if reference["type"] == "HJEMLER":
                 regulations[key].add(from_document)
 
     acts: dict[str, set[str]] = defaultdict(set)
@@ -133,7 +131,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
                      [r["document_id"] for r in document_rows if r["references_from_others"] != by_id[r["document_id"]]["referred_by_others"]])
     build.check_none("screening: no regulation has a count of acts in notes (the notes of regulations are not read)",
                      [r["document_id"] for r in document_rows if r["kind"] != "law" and r["acts_in_notes"]])
-    header = {r["from_document_id"] for r in placed if r["type"] == "HJEMLER" and r["evidence"] == HEADER_BASIS and r["from_kind"] == "forskrift"}
+    header = {r["from_document_id"] for r in placed if r["type"] == "HJEMLER"}
     build.check_none("screening: a regulation counted as issued under a document names it in its header, not only in its text",
                      [r["document_id"] for r in document_rows if r["regulations_under"] and not regulations[r["document_id"]] <= header])
     build.check_none("screening: every row of a section is a section of its document", [r["section_id"] for r in section_rows if r["section_id"] not in section_document])

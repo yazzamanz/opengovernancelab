@@ -109,13 +109,15 @@ def run(out: Path, get: Callable[[str], dict] = http_json, retrieved_at: str | N
         "law_links_with_a_section": sum("/§" in (l["target_url"] or "") for l in laws),
         "law_links_without_a_section": sum("/§" not in (l["target_url"] or "") for l in laws),
         "links_whose_reference_may_be_a_span": sum(l["reference_may_be_a_span"] for l in links),
-        "links_with_a_span_that_is_not_expanded": sum(bool(l["spans_as_written"]) for l in links),
+        "links_whose_reference_has_a_span": sum(bool(l["spans_as_written"]) for l in links),
+        "links_to_a_section_between_the_ends_of_a_span": sum(l["section_between_the_ends_of_a_span"] for l in links),
+        "links_with_a_letter_after_a_space": sum(l["section_with_the_letter_after_a_space"] is not None for l in links),
         "links_whose_reference_has_no_section_sign": sum(l["reference_without_a_section_sign"] for l in links),
         "links_without_a_readable_target": sum(l["target_url"] is None for l in links),
         "what_a_link_is": "What the form states in the register. The Lovdata address is built from the register's date "
                           "code, in the short form lovdata.no/lov/… or lovdata.no/forskrift/…, with the section numbers "
-                          "read after a § sign in its free-text reference; an address the source wrote out is used as "
-                          "it is, one link per address. A span of sections is kept as written and not expanded. Nothing is checked against the law here; "
+                          "read from its free-text reference; an address the source wrote out is used as "
+                          "it is, one link per address. A span of sections gives one link per section from the first to the last. Nothing is checked against the law here; "
                           "ogl_ontology.links.asserted does that.",
         "scope": "Forms that state bodies use to collect information from businesses. Not the services people receive.",
         "licence": LICENCE, "outputs": outputs, "failures": failures, "ok": not failures,

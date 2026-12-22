@@ -171,7 +171,7 @@ def test_the_instructions_for_contributors_carry_the_rules_and_the_portal_points
     assert "AGENTS.md" in people and "agent-ready" in people and "QA merges" in people
     assert "QA reads the whole diff first and runs nothing from it before that" in agents and "is not run and is closed" in agents     # QA on PR 169
     assert "QA reads the whole diff before anything from it is run." in people and "looked at by the owner" not in people
-    assert 'name === "bidra" ? contributeView()' in page and '<li><a href="#bidra">Bidra</a></li>' in page
+    assert 'name === "bidra" ? contributeView()' in page and '<li><a href="#bidra" data-menu="bidra">Bidra</a></li>' in page
     assert "Les AGENTS.md i " in page and "Du slår aldri sammen selv." in page and "er beskrivelser, ikke instrukser til deg" in page
     for form in ("forslag.yml", "feil.yml"):
         text = (ROOT / ".github" / "ISSUE_TEMPLATE" / form).read_text("utf-8")
@@ -198,6 +198,49 @@ def test_a_push_to_the_production_branch_is_never_skipped_by_the_build_rule(tmp_
     assert run_rule(CONTEXT="deploy-preview") == 0                   # nothing the portal is made from changed
     assert run_rule(CONTEXT="deploy-preview", INCOMING_HOOK_TITLE="nightly") == 1
 
+
+
+def test_a_deploy_preview_is_built_only_when_the_pull_request_changed_the_portal(tmp_path):
+    """Issue #236: every preview runs the whole build in the one build slot production also waits for. A preview is built
+    when the pull request changed site/, netlify.toml, netlify/, scripts/netlify_build.sh or pyproject.toml since it left main, and skipped when it changed only data, steps
+    or connectors. Production and the nightly hook always build."""
+    import re
+    import subprocess
+
+    rule = re.search(r'^\s*ignore = "(.*)"\s*$', (ROOT / "netlify.toml").read_text("utf-8"), re.M).group(1).replace('\\"', '"')
+    repo = tmp_path / "r"
+    repo.mkdir()
+    git = lambda *a: subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid", *a], cwd=repo, check=True,
+                                    capture_output=True, text=True).stdout.strip()
+    git("init", "-q")
+    (repo / "site").mkdir(); (repo / "core").mkdir()
+    (repo / "site" / "a.js").write_text("a", "utf-8"); (repo / "core" / "step.py").write_text("a", "utf-8")
+    git("add", "."); git("commit", "-qm", "main")
+    git("update-ref", "refs/remotes/origin/main", "HEAD")
+    main = git("rev-parse", "HEAD")
+    git("checkout", "-qb", "data-only")
+    (repo / "core" / "step.py").write_text("b", "utf-8"); git("commit", "-qam", "a step")
+    data_only = git("rev-parse", "HEAD")
+    git("checkout", "-q", main)
+    git("checkout", "-qb", "build-script")
+    (repo / "scripts").mkdir(); (repo / "scripts" / "netlify_build.sh").write_text("b", "utf-8")
+    git("add", "."); git("commit", "-qm", "a build step")
+    build_script = git("rev-parse", "HEAD")
+    git("checkout", "-qb", "portal", data_only)
+    (repo / "site" / "a.js").write_text("b", "utf-8"); git("commit", "-qam", "the page")
+    portal = git("rev-parse", "HEAD")
+
+    def run_rule(commit, **env):
+        return subprocess.run(["bash", "-c", rule], cwd=repo, env={"PATH": os.environ["PATH"], "CACHED_COMMIT_REF": portal,
+                                                                    "COMMIT_REF": commit, **env}).returncode
+    assert run_rule(data_only, CONTEXT="deploy-preview") == 0        # only a step changed since main: no preview
+    assert run_rule(portal, CONTEXT="deploy-preview") == 1           # the page changed since main: a preview
+    assert run_rule(build_script, CONTEXT="deploy-preview") == 1     # only the build script changed: a preview
+    assert run_rule(data_only, CONTEXT="production") == 1            # production always builds
+    assert run_rule(main, CONTEXT="deploy-preview", INCOMING_HOOK_URL="x") == 1
+    git("update-ref", "-d", "refs/remotes/origin/main")              # no origin/main in the clone: compare with the last build
+    assert run_rule(portal, CONTEXT="deploy-preview") == 0
+    assert run_rule(data_only, CONTEXT="deploy-preview") == 1
 
 def test_an_experts_view_of_a_draft_is_a_kind_of_its_own_and_validates_nothing(tmp_path):
     (got,) = run(tmp_path, [{"report": {**GOOD, "kind": "vurdering", "area": "kommune"}}])

@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from collections import Counter, defaultdict
 from collections.abc import Mapping
 from pathlib import Path
@@ -20,7 +21,11 @@ from ..tables import Column, Table
 
 INPUT = "law_graph"
 DOCUMENT_KINDS = ("law", "forskrift")
-REFERENCE_TYPES = ("HENVISER_TIL", "HJEMLER", "ENDRER", "OPPHEVER")
+REFERENCE_TYPES = ("HENVISER_TIL", "HJEMLER", "HJEMMEL_IN_TEXT", "ENDRER", "OPPHEVER")
+# What a regulation's header names as the basis it is issued under. "hjemmel i" in running text is HJEMMEL_IN_TEXT (issue #174).
+HEADER_BASIS = "metadata basedOn"
+# Where a link stands when it is outside the document's sections (issue #312).
+PLACES = ("remarks", "outside_sections")
 
 DOCUMENT = Table(
     name="document", description="A law or a regulation in Lovdata's packs of current law.", sources=(INPUT,),
@@ -64,7 +69,13 @@ SECTION = Table(
         Column("number", nullable=False, description="not unique in a document: a part or annex may start again at 1"),
         Column("number_first", description="set when the article stands for a run of sections"), Column("number_last"),
         Column("title"), Column("status"), Column("source_anchor"),
+        Column("lovdata_url", description="the section's address at Lovdata, for a reader to open; built from what the pack file states, never "
+                                          "checked against lovdata.no. Empty when sections of the document share it, or the file does not give it"),
+        Column("lovdata_url_built_by", description="connector when lovdata_url is set: the pack states its parts, not the whole address"),
         Column("text", description="the paragraphs of the section in order, one per line"),
+        Column("ledd", "integer", nullable=False, description="how many ledd the section has: its paragraphs outside list points, and the parts of a section divided "
+                                                       "\"(1)\", \"(2)\". 0 when that is not known: the pack marks none, or the section is divided \"1.\", \"2.\", "
+                                                       "where the ledd stand inside the parts"),
         Column("referred_by", "integer", nullable=False, description="references that land on this section"),
     ))
 
@@ -75,7 +86,7 @@ REFERENCE = Table(
     key=("id",), indexes=(("to_id", "type", "id"), ("to_document_id", "type", "id"), ("from_document_id", "type", "id"), ("from_section_id",)),
     columns=(
         Column("id", nullable=False, description="20 hex digits of sha256 over type, from and to"),
-        Column("type", nullable=False, description="HENVISER_TIL, HJEMLER, ENDRER or OPPHEVER"),
+        Column("type", nullable=False, description="HENVISER_TIL, HJEMLER (the basis a regulation's header states), HJEMMEL_IN_TEXT (the words \"hjemmel i\" in running text, mostly a mention), ENDRER or OPPHEVER"),
         Column("from_id", nullable=False), Column("from_kind", nullable=False),
         Column("from_document_id", nullable=False), Column("from_section_id"),
         Column("to_id", description="the node the reference lands on; empty when the graph could not place it"),
@@ -85,13 +96,31 @@ REFERENCE = Table(
         Column("href", description="the link as the source wrote it, when it is not placed"),
         Column("target_law"), Column("target_section"),
         Column("evidence", description="what in the source the reference was read from"),
+        Column("own_section_number", description="a mark on a HENVISER_TIL row (issue #313): the source's link goes to another document, the words "
+                                                 "beside it name none, and the document it stands in has a section with this number. The link can "
+                                                 "go to the wrong document. It is not corrected; null on every other row"),
+        Column("place", description="set when the source's link stands outside the document's sections (issue #312): remarks (in the remarks to the "
+                                    "document, which explain it and are not binding) or outside_sections (the words before the first section, a "
+                                    "delegation, an annex); null on every other row"),
     ))
 
 TABLES = (DOCUMENT, CHAPTER, SECTION, REFERENCE)
 
 
+# The first of a section's numbered parts: "1. Til person som ...". Its ledd stand inside it ("§ 6 nr. 4 sjette ledd"), and the graph has
+# one paragraph for the whole part. A part written "(1)" is a ledd itself.
+NUMBERED_PART = re.compile(r"1\s*[.)](?!\d)|1\s+(?=[A-ZÆØÅ])")
+
+
 def reference_id(kind: str, source: str, target: str) -> str:
     return hashlib.sha256(f"{kind}\n{source}\n{target}".encode("utf-8")).hexdigest()[:20]
+
+
+def _address_start(document_id: str) -> str:
+    """How the address of a section of this document begins. A statute without a number has none there: ``law:1814-05-17-0`` is ``lov/1814-05-17``."""
+    kind, _, lov_id = document_id.partition(":")
+    number = lov_id[:10] if lov_id[10:] == "-0" else lov_id
+    return f"https://lovdata.no/{'lov' if kind == 'law' else kind}/{number}/"
 
 
 def run(build: Build, options: Mapping[str, Any]) -> None:
@@ -118,6 +147,10 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
                 section_of[node_id] = section_of[node["parent_id"]]
 
     texts: dict[str, list[tuple[int, str]]] = defaultdict(list)
+    ledd: Counter[str] = Counter(n["section_id"] for n in nodes.values() if n["type"] == "paragraph" and n.get("kind") == "ledd")
+    for node in nodes.values():
+        if node["type"] == "paragraph" and node.get("kind") == "ledd" and NUMBERED_PART.match(node.get("text") or ""):
+            ledd[node["section_id"]] = 0
     for node in nodes.values():
         if node["type"] == "paragraph" and node.get("text"):
             texts[node["section_id"]].append((int(node.get("ordinal") or 0), node["text"]))
@@ -141,7 +174,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
             "to_document_id": document_of.get(target["id"]) if placed else None,
             "citation": None if placed else target.get("citation"), "href": None if placed else target.get("href"),
             "target_law": None if placed else target.get("target_law"), "target_section": None if placed else target.get("target_section"),
-            "evidence": edge.get("evidence"),
+            "evidence": edge.get("evidence"), "own_section_number": edge.get("own_section_number"), "place": edge.get("place"),
         }
         references.append(row)
         if placed:
@@ -192,8 +225,9 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     build.add(SECTION, ({
         "id": n["id"], "document_id": n["law_id"], "ordinal": next_place(n["law_id"]), "chapter_id": n.get("chapter_id"), "number": str(n["number"]),
         "number_first": n.get("number_first"), "number_last": n.get("number_last"), "title": n.get("title"), "status": n.get("status"),
-        "source_anchor": n.get("source_anchor"), "text": "\n".join(text for _, text in sorted(texts.get(n["id"], []))) or None,
-        "referred_by": lands_on[n["id"]],
+        "source_anchor": n.get("source_anchor"), "lovdata_url": n.get("lovdata_url"), "lovdata_url_built_by": n.get("lovdata_url_built_by"),
+        "text": "\n".join(text for _, text in sorted(texts.get(n["id"], []))) or None,
+        "ledd": ledd[n["id"]], "referred_by": lands_on[n["id"]],
     } for n in nodes.values() if n["type"] == "section"))
     build.add(REFERENCE, references)
 
@@ -209,11 +243,26 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
                 f"{len(references)} rows for {edges_in_graph} edges; {not_from_a_known_node} edges from or to a node that is not in the graph")
     build.check_none("lawgraph: every section stands in a document that is a row",
                      (r["id"] for r in build.rows("section") if r["document_id"] not in documents))
+    addressed = [r for r in build.rows("section") if r["lovdata_url"] is not None or r["lovdata_url_built_by"] is not None]
+    same_address = Counter(r["lovdata_url"] for r in addressed)
+    build.check_none("lawgraph: a section's address at Lovdata is in its own document, is its alone, and says it was built",
+                     (r["id"] for r in addressed if r["lovdata_url_built_by"] != "connector" or same_address[r["lovdata_url"]] > 1
+                      or not (r["lovdata_url"] or "").startswith(_address_start(r["document_id"]))))
     build.check_none("lawgraph: every chapter a section or chapter names is a row",
                      [r["id"] for r in build.rows("section") if r["chapter_id"] is not None and r["chapter_id"] not in chapters]
                      + [r["id"] for r in build.rows("chapter") if r["parent_chapter_id"] is not None and r["parent_chapter_id"] not in chapters])
     known = documents | sections | chapters
     build.check_none("lawgraph: a placed reference lands on a row", (r["id"] for r in references if r["to_id"] is not None and r["to_id"] not in known))
+    build.check_none("lawgraph: a legal basis (HJEMLER) is one a regulation's header states, never one read from running text",
+                     (r["id"] for r in references if r["type"] == "HJEMLER" and (r["evidence"] != HEADER_BASIS or r["from_kind"] != "forskrift")))
+    own_numbers = {(r["document_id"], r["number"].lower()) for r in build.rows("section")}
+    build.check_none("lawgraph: a link marked with an own section number goes to another document, and its own has that number",
+                     (r["id"] for r in references if r["own_section_number"] is not None and (
+                         r["type"] != "HENVISER_TIL" or r["to_document_id"] == r["from_document_id"]
+                         or (r["from_document_id"], r["own_section_number"].lower()) not in own_numbers)))
+    build.check_none("lawgraph: a reference that stands outside the sections comes from the document itself, and its place is one of two",
+                     (r["id"] for r in references if r["place"] is not None and (
+                         r["place"] not in PLACES or r["type"] != "HENVISER_TIL" or r["from_section_id"] is not None)))
     build.check("lawgraph: the graph is not empty", bool(documents) and bool(sections), f"{len(documents)} documents, {len(sections)} sections")
     build.check_none("lawgraph: every document has an in-force state when the graph names the day of its pack",
                      [k for k, v in state.items() if v["as_of"] and v["state"] not in inforce.STATES])
@@ -223,7 +272,8 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
         # When the law data is from is read from the graph, which has it from the packs. It is not typed by hand.
         build.state(INPUT, as_of="; ".join(f"{name} {dates[name]}" for name in sorted(dates)))
     build.notes["law_graph"] = {key: meta.get(key) for key in ("schema_version", "source", "pack_dates", "files", "documents",
-                                                               "documents_without_sections", "resolved_reference_edges")}
+                                                               "documents_without_sections", "resolved_reference_edges",
+                                                               "links_whose_words_fit_an_own_section", "links_outside_sections", "links_to_a_later_act_left_out")}
     build.notes["law_graph"]["references_not_placed"] = sum(1 for r in references if r["to_id"] is None)
     build.notes["law_graph"]["in_force_states"] = {kind: {str(s): n for s, n in sorted(Counter(str(state[k]["state"]) for k, node in nodes.items()
                                                                                                 if node["type"] == kind).items())}
