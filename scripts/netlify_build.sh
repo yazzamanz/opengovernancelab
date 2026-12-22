@@ -295,6 +295,7 @@ rm -rf "$WORK/builds" "$WORK/served" dist
   --rundskriv-comments "$HDDIR/helsedirektoratet_commentaries.jsonl" \
   ${publishers[@]+"${publishers[@]}"} \
   --graph-accuracy "$WORK/graph_accuracy.json" \
+  --model-drafts core/publish/drafts/duty_finds.jsonl \
   --out "$WORK/builds" --publish
 build=$("$PYTHON" -c "import json; print(json.load(open('$WORK/builds/current.json'))['build_id'])")
 

@@ -57,15 +57,14 @@ def test_a_build_that_stops_at_its_first_step_names_that_step(tmp_path):
 
 def test_the_build_script_passes_every_input_the_build_takes():
     """An input the build can read but the nightly build never passes is a table that never reaches the portal (#238).
-    --retrieved-at is not a file of data. --model-drafts has no file yet: the first drafts come with issue #201, which
-    adds the line to the script and takes the option out of the exceptions here (issue #256)."""
+    --retrieved-at is not a file of data."""
     import argparse
     import re
 
     from ogl_publish import __main__ as cli
 
     source = Path(cli.__file__).read_text("utf-8")
-    options = set(re.findall(r'build\.add_argument\("(--[a-z-]+)"', source)) - {"--out", "--publish", "--retrieved-at", "--model-drafts"}
+    options = set(re.findall(r'build\.add_argument\("(--[a-z-]+)"', source)) - {"--out", "--publish", "--retrieved-at"}
     assert "--rundskriv-comments" in options
     script = SCRIPT.read_text("utf-8")
     call = script[script.index("-m ogl_publish build"):]
@@ -75,6 +74,9 @@ def test_the_build_script_passes_every_input_the_build_takes():
     call += " ".join(re.findall(r"publishers\+=\((--[a-z-]+) ", script))
     missing = sorted(option for option in options if option not in call)
     assert not missing, f"the build script does not pass {missing}"
+    # Every file of drafts the script passes is in the repository. The sections AI found go live by the owner's yes of 23 December 2026 (PR #481).
+    drafts = re.findall(r"--model-drafts (\S+)", call)
+    assert "core/publish/drafts/duty_finds.jsonl" in drafts and all((SCRIPT.parents[1] / d).is_file() for d in drafts)
 
 
 def test_the_build_script_runs_the_helsedirektoratet_connector_before_the_build():
