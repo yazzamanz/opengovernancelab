@@ -92,11 +92,11 @@ Only links the source already states are recorded. Each has:
   - `target_in_current_law` – whether the law is in Lovdata's current-laws pack.
     `false` means the law is not in force according to that pack.
   - `target_eli` – the ELI Lovdata itself publishes for the law, looked up in the
-    pack. It is not computed from the date: 141 of the 752 ELIs in the pack use a
+    pack. It is not computed from the date: 141 of the 766 ELIs in the pack use a
     zero-padded number (`.../1884/06/14/03`), so a computed ELI would be wrong
     for those. A law that is not in the pack gets `null`.
 
-The law reference (`reference/no_current_laws.json`, 753 laws, ids and ELIs only)
+The law reference (`reference/no_current_laws.json`, 766 laws: ids, ELIs and titles, no law text)
 is built from the pack that `tests.yml` pins by checksum. Rebuild it with
 `lab/build_law_reference.py`.
 

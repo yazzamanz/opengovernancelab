@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 
 import pytest
 
@@ -44,18 +45,27 @@ def item(guid="2BD", laws=None, **extra):
     ("§ 7-5 åttende og niende ledd", ["7-5"]), ("§ 10. Opplysningsplikt og § 20. Tvangsmulkt", ["10", "20"]),
     ("§ 5 første ledd nr. 2 og 3", ["5"]), ("§ 10 nr.1, § 12", ["10", "12"]), ("Kapittel 3, § 10.Opplysningsplikt", ["10"]),
     ("§ 2 A-1", ["2 A-1"]), ("§§ 32-41", ["32-41"]),
+    # a reference that is numbers with a hyphen and nothing else (issue #314); "1-3" can be one section or three
+    ("9-3", ["9-3"]), ("18-9", ["18-9"]), ("2-2 og 2-3", ["2-2", "2-3"]), ("6-7, 10-1, 10-2, 11-4", ["6-7", "10-1", "10-2", "11-4"]),
+    ("1-3", []), ("2019-06-21", []), ("kap. 9-3", []), ("22, 23, 24", []),
+    # "1-ledd" is the first ledd and not section 1 (issue #314)
+    ("§ 8-16, 1-ledd", ["8-16"]), ("§ 8-16, 1. ledd", ["8-16"]), ("§ 5 ledd 2", ["5"]),
     # nothing is read where no § sign stands before the number, or where the number is not a section number
-    ("18-9", []), ("19", []), ("kap. 6", []), ("§7.10", []), ("", []), (None, []),
+    ("19", []), ("kap. 6", []), ("§7.10", []), ("", []), (None, []),
     # a section of another document named later in the reference is not this document's section
     ("§ 10 jf. forskrift 12. juni 2010 nr. 815 § 3", ["10"]), ("§ 10 jf. merverdiavgiftsloven § 3", ["10"]),
     ("§ 4, jf. lov av 17. juni 2005 nr. 62 § 5", ["4"]), ("statistikkloven § 10", ["10"]),
     # a year is not a section
     ("§ 8-2, 2024", ["8-2"]), ("§ 3 og 1999", ["3"]),
-    # a span gives no section: what lies between is not in the reference
-    ("§§ 4-1 til 4-3", []), ("§§ 8-2-1 til 8-2-3", []), ("§§ 3 - 6", []), ("§§ 22-1 - 22-5", []), ("§ 12 til og med 14", []),
-    ("§§ 4-1 til 4-3, 5-1 og 6", ["5-1", "6"]),
+    # a span gives every section from the first to the last, however the signs are written (issue #314)
+    ("§ 7-10-34 til § 7-10-37", ["7-10-34", "7-10-35", "7-10-36", "7-10-37"]), ("§ 7-5-10 til § 7-5-12", ["7-5-10", "7-5-11", "7-5-12"]),
+    ("§§ 4-1 til 4-3", ["4-1", "4-2", "4-3"]), ("§§ 8-2-1 til 8-2-3", ["8-2-1", "8-2-2", "8-2-3"]), ("§§ 3 - 6", ["3", "4", "5", "6"]),
+    ("§§ 22-1 - 22-3", ["22-1", "22-2", "22-3"]), ("§ 12 til og med 14", ["12", "13", "14"]), ("§14-11 - §14-13", ["14-11", "14-12", "14-13"]),
+    ("§§ 4-1 til 4-3, 5-1 og 6", ["4-1", "4-2", "4-3", "5-1", "6"]),
+    # a span that cannot be counted gives its two ends
+    ("§§ 3a til 3c", ["3a", "3c"]), ("§§ 4-1 til 5-3", ["4-1", "5-3"]),
 ])
-def test_sections_are_read_only_after_a_section_sign(reference, numbers):
+def test_the_sections_a_reference_states(reference, numbers):
     assert forms.sections_in(reference) == numbers
 
 
@@ -87,9 +97,22 @@ def test_one_link_per_law_section_and_regulation_with_what_the_source_wrote():
 
 
 def test_a_reference_without_a_section_sign_gives_a_link_to_the_law_only():
-    _, links = forms.build_form(item(laws=[{"tittel": "Eksempelloven", "henvisning": "18-9", "dato": "LOV-2022-05-12-28", "forskrifter": []}]), "t", "x")
+    _, links = forms.build_form(item(laws=[{"tittel": "Eksempelloven", "henvisning": "19", "dato": "LOV-2022-05-12-28", "forskrifter": []}]), "t", "x")
     assert [l["target_url"] for l in links] == ["https://lovdata.no/lov/2022-05-12-28"]
     assert links[0]["reference_without_a_section_sign"] is True and links[0]["sections_read_from_reference"] == []
+
+
+def test_a_section_written_without_a_sign_gets_its_link_and_the_mark():
+    """Energilovforskriften, as a form in the register states it (issue #314)."""
+    _, links = forms.build_form(item(laws=[{"tittel": "Energiloven", "henvisning": None, "dato": "LOV-1990-06-29-50", "forskrifter": [
+        {"tittel": "Energilovforskriften", "henvisning": "9-3", "dato": "FOR-1990-12-07-959"}]}]), "t", "x")
+    assert links[1]["target_url"] == "https://lovdata.no/forskrift/1990-12-07-959/§9-3"
+    assert links[1]["reference_without_a_section_sign"] is True and links[1]["reference_may_be_a_span"] is False
+
+
+def test_a_number_that_can_be_one_section_or_a_span_stays_on_the_document():
+    _, links = forms.build_form(item(laws=[{"tittel": "Eksempelloven", "henvisning": "1-3", "dato": "LOV-2022-05-12-28", "forskrifter": []}]), "t", "x")
+    assert [(l["target_url"], l["reference_may_be_a_span"]) for l in links] == [("https://lovdata.no/lov/2022-05-12-28", True)]
 
 
 def test_an_address_the_source_wrote_out_is_used_as_it_is():
@@ -104,16 +127,20 @@ def test_a_date_code_that_cannot_be_read_gives_a_link_without_a_target():
 
 
 @pytest.mark.parametrize("reference, spans", [
+    ("§ 7-10-34 til § 7-10-37", ["7-10-34 til § 7-10-37"]), ("§§ 3a til 3c", ["3a til 3c"]),
     ("§§ 4-1 til 4-3", ["4-1 til 4-3"]), ("§§ 7-10-9 til 7-10-12", ["7-10-9 til 7-10-12"]), ("§§ 11-2 til 11-5", ["11-2 til 11-5"]),
     ("§§ 3 - 6", ["3 - 6"]), ("§§ 8 - 9", ["8 - 9"]), ("§§ 22-1 - 22-5", ["22-1 - 22-5"]), ("§§ 7-3-3 til 7-3-5", ["7-3-3 til 7-3-5"]),
     ("§§ 4-1 til 4-3, 5-1 og 6", ["4-1 til 4-3"]), ("§ 4 og 5", []), ("§§ 32-41", []),
 ])
-def test_spans_are_kept_as_written_and_not_expanded(reference, spans):
+def test_spans_are_kept_as_written_and_each_section_gets_a_link(reference, spans):
     assert forms.read_reference(reference)["spans"] == spans
     _, links = forms.build_form(item(laws=[{"tittel": "Eksempelloven", "henvisning": reference, "dato": "LOV-2022-05-12-28", "forskrifter": []}]), "t", "x")
     if spans:
-        assert all(l["reference_may_be_a_span"] and l["spans_as_written"] == spans for l in links)
-        assert not any(l["target_url"].endswith(("§4-1", "§3", "§8", "§22-1", "§11-2", "§7-10-9", "§7-3-3")) for l in links)
+        assert all(l["spans_as_written"] == spans and "/§" in l["target_url"] for l in links)
+        assert all(l["reference_may_be_a_span"] == (reference == "§§ 3a til 3c") for l in links)  # only what is not counted out
+        # a link says when the reference does not write its section's number
+        for l in links:
+            assert l["section_between_the_ends_of_a_span"] == (l["target_url"].split("/§")[1] not in re.findall(r"[\w-]+", reference))
     resolved = resolve_asserted_links(links, Sections(), LAWS)
     assert [r["reference_may_be_a_span"] for r in resolved] == [l["reference_may_be_a_span"] for l in links]
     assert all(r["reference_as_written"] == reference for r in resolved)
