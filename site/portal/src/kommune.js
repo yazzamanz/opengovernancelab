@@ -19,7 +19,7 @@ function economyOf(whole, name) {
   if (!rows.length) return null;
   const all = [...new Set(rows.flatMap(r => r.years.map(y => y.year)))].sort(), empty = all.filter(y => rows.every(r => !r.years.some(v => v.year === y && v.value !== null))), years = all.filter(y => !empty.includes(y));
   return el("section", { class: "o-sec", id: "k-okonomi", tabindex: "-1" }, el("h2", {}, "Hvor godt rustet er dere i dag?"),
-    el("p", {}, "Regnskapet til og med siste år, i prosent av brutto driftsinntekter (SSB, tabell 12143). Budsjettene framover er ikke i dataene, så dette er startpunktet, ikke en prognose."),
+    el("p", {}, "Regnskapet til og med siste år, i prosent av brutto driftsinntekter (SSB, tabell 12143). Vi har ikke kommunens budsjetter for årene framover, så dette er startpunktet, ikke en prognose."),
     el("ul", { class: "o-eco" }, rows.map(r => { const last = r.years.filter(y => y.value !== null).pop();
       return el("li", {}, outlook.economyChart(r.key, ECONOMY[r.key][0], r.years, name),
         el("p", { class: "soft" }, el("strong", {}, ECONOMY[r.key][0] + (last ? " " + pct(last.value) : "")), last ? " (" + last.year + "). Landet: " + pct(last.country) + ". " : ". ", ECONOMY[r.key][1])); })),
