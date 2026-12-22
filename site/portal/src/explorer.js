@@ -20,6 +20,14 @@ function visit(label) {
 function forgetSeen() { trail = []; try { localStorage.removeItem(SEEN); } catch (error) { /* nothing was kept */ } }
 // The history no longer stands on the pages. The views still ask for it where it stood, and get nothing.
 function trailBar() { return null; }
+// A section the data ties to no service area has no users and no cost on its page (issue #405, persona task P-4). The page
+// says that in plain words, so that nothing missing is read as "costs nothing". It says what the data holds and no more: it
+// does not call the section a general rule. A build without service areas says nothing.
+function noServiceArea(areas) {
+  if (!areas || areas.data.length) return null;
+  return el("p", { class: "soft", id: "liste-tjeneste" }, "Paragrafen er ikke koblet til noe tjenesteområde i dataene, så det står ingen brukere og ingen kostnadstall her. ",
+    "Prosjektet har bare koblet paragrafer til noen få tjenesteområder, og koblingene er et utkast. ", link("service-areas", "Se tjenesteområdene som har tall"), ".");
+}
 // The way out to the source (issue #405, persona task P-1): Lovdata's address for the document, the ELI the build holds for it
 // (from Lovdata's open data, or for a file without one, made from the document's id in Lovdata's own form).
 // It leads to the whole law or regulation, and the words say so; the data has no address for a single section, and none is
@@ -224,7 +232,7 @@ async function section(id) {
     areas && areas.data.length ? el("section", { class: "group", id: "liste-tjeneste", "aria-label": "Tjenesteområde, brukere og kostnad" },
       el("h3", {}, "Tjenesteområde prosjektet har koblet paragrafen til ", notReviewed()),
       el("p", { class: "soft" }, "Prosjektet har koblet paragrafen til et tjenesteområde. Koblingen er ikke validert. Tallene under er for hele tjenesteområdet i kommunenes regnskap, ikke for denne paragrafen."),
-      areas.data.map(serviceAreaBlock), caveats(areas)) : null,
+      areas.data.map(serviceAreaBlock), caveats(areas)) : noServiceArea(areas),
     incoming.cut || outgoing.cut ? el("p", { class: "soft" }, "Listene er kuttet ved 1000 rader.") : null,
     caveats(incoming));
   foot(body, onSection, withOrigin ? history : null, areas && areas.data.length ? areas : null, commented && someOf(commented, commented.data));
@@ -302,7 +310,7 @@ async function documentView(id) {
   const actItem = a => el("li", {}, link("eu-act/" + enc(a.act), a.act.toUpperCase()), " ", el("span", { class: "soft" }, a.mentions + (a.mentions === 1 ? " lenke" : " lenker")));
   const inBlock = referenceBlock("Hva viser til dokumentet eller en av paragrafene", "/documents/" + enc(id) + "/referred-by", true, incoming.page.total_by_type);
   show(trailBar(),
-    el("p", {}, el("span", { class: "tag strong" }, KIND[d.kind] || d.kind), d.lov_id ? el("span", { class: "tag" }, d.lov_id) : null, inForceTag(d.in_force_state, d.in_force_next, d.kind)),
+    el("p", {}, el("span", { class: "tag strong" }, KIND[d.kind] || d.kind), d.lov_id ? el("span", { class: "tag" }, d.lov_id) : null, inForceTag(d.in_force_state, d.in_force_next, d.kind, d.in_force_decrees)),
     el("h1", { class: "small" }, d.title), d.short_title ? el("p", { class: "soft" }, d.short_title) : null,
     inForceNote(d), repealNotes(d),
     d.eli ? el("p", { class: "soft" }, "Kjennemerke (ELI): ", d.eli) : null, atLovdata(d),

@@ -137,8 +137,10 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
     # --- documents -----------------------------------------------------------------------------------------
     documents = _rows(db, 'SELECT * FROM "document" ORDER BY id')
     titles = {d["id"]: (d["title"], d["short_title"]) for d in documents}
+    decrees = api.decrees_in_force(db)  # what Lovtidend's decrees say of a law the field does not call wholly in force (issue #283)
     writer.write("data/documents.json", [[d["id"], d["kind"], d["lov_id"], d["title"], d["short_title"], d["sections"], d["referred_by"],
-                                           d["referred_by_all"], d["referred_by_others"], d["in_force_state"], d["in_force_next"]] for d in documents])
+                                           d["referred_by_all"], d["referred_by_others"], d["in_force_state"], d["in_force_next"],
+                                           api.brief_decree(decrees, d["id"])] for d in documents])
 
     # --- sections by number, for search results --------------------------------------------------------------
     order: dict[str, int] = {}
@@ -236,7 +238,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         named_here = {key, *(r["act_id"] for r in last_change), *(r["act_id"] for of_section in history.values() for r in of_section["rows"])}
         size = writer.write(f"data/doc/{file_name(key)}.json", {
             "build": manifest["build_id"],  # every document file names its build, so one kept by a cache from an older build is seen
-            "document": api.document_row(dict(document)),
+            "document": api.document_with_decrees(dict(document), decrees),
             "chapters": [list(c) for c in chapters],
             "sections": [dict(s) for s in sections],
             "referred_by": [[r["type"], r["from_document_id"], r["from_section_id"], r["from_section_number"], r["to_id"], r["evidence"], *_marks(r)] for r in incoming],
@@ -378,6 +380,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "form_links": [api.FORMS_ARE, api.FORMS_NOT_IN_PACK, api.FORMS_LICENCE],
         "explore": [api.EXPLORE_IS, api.SERVICE_TYPES_ARE, api.CURRENT_LAW_ONLY],
         "section_comments": ([*api.comments_say(db)[1], *comments_not_read] if has_comments else []),
+        "in_force_decrees": [api.DECREES_ARE],  # said beside an answer that holds a decree
     }
     writer.write("data/build.json", {
         "build": {"id": manifest["build_id"], "law_data_as_of": (manifest["notes"].get("law_graph") or {}).get("pack_dates")},
@@ -401,7 +404,8 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
                        "screening": provenance("document_indicator", "document"), "document_screening": provenance("section_indicator", "section"), "forms_list": provenance("form"),
                        "forms": provenance("form_link", "form"), "form": provenance("form", "form_link"), "forms_outside": provenance("form_link", "form"), "form_links": provenance("form_link", "form"),
                        "explore": provenance(*api.EXPLORE_TABLES),
-                       **({"section_comments": provenance("rundskriv_comment")} if has_comments else {})},
+                       **({"section_comments": provenance("rundskriv_comment")} if has_comments else {}),
+                       **({"in_force_decrees": provenance("in_force_decree")} if api._has_table(db, "in_force_decree") else {})},
         "has_forms": has_forms,
         "feeds": (["feed/changes.xml"] + (["feed/changes-with-forms.xml"] if has_forms else [])) if site_url else [],
         "has_screening": has_screening,
