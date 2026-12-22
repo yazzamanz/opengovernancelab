@@ -42,7 +42,7 @@ def with_guidance(tmp: Path, pages: list[dict] = PAGES, comments: bool = True, o
         build.inputs = [i for i in build.inputs if i.name != rc.INPUT]
     path = tmp / "udir.jsonl"
     path.write_text("".join(json.dumps(p) + "\n" for p in pages), "utf-8")
-    build.inputs.append(Input(name=rc.UDIR.input, path=str(path), source="udir", licence=None, licence_verified=False, attribution=rc.UDIR.attribution,
+    build.inputs.append(Input(name=rc.UDIR.input, path=str(path), source="udir", licence=None, licence_verified=False, reuse_basis=rc.UDIR.reuse_basis, attribution=rc.UDIR.attribution,
                               retrieved_at=rc.fetched_on(path)))
     build.input_sha256[rc.UDIR.input] = rc.records_sha256(path)
     rc.run(build, options or {"fewest_rundskriv_comments": 1, "fewest_guidance_pages": 1, "fewest_guidance_rows": 1})
@@ -89,8 +89,9 @@ def test_the_routes_say_that_a_program_tied_some_of_the_rows(built):
     _, api = built
     body = get(api, f"/v1/sections/{S1}/comments")
     assert [r["input"] for r in body["data"]] == [rc.INPUT, rc.UDIR.input, rc.UDIR.input]
+    assert all(r["quote_cut"] is None or isinstance(r["quote_cut"], bool) for r in body["data"])   # true and false, not 1 and 0
     assert (body["statements"]["link_class"], body["statements"]["review_status"]) == ("mixed", "unreviewed") and "no person has reviewed" in body["caveats"][1]
-    assert {p["input"]: (p["licence"], p["licence_verified"]) for p in body["provenance"]}[rc.UDIR.input] == (None, False)
+    assert {p["input"]: (p["licence"], p["licence_verified"], p["reuse_basis"]) for p in body["provenance"]}[rc.UDIR.input] == (None, False, rc.UDIR.reuse_basis) and rc.UDIR.reuse_basis.startswith("åndsverkloven § 14 første ledd")
     rows = get(api, f"/v1/documents/{LAW}/comments")["data"]
     assert [r["link_basis"] for r in rows] == ["publisher_link", "cited_in_text", "cited_in_text", "cited_in_text"] and all("comment" not in r for r in rows)
 
