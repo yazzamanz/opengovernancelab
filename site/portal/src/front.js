@@ -239,11 +239,11 @@ const chapterTitle = c => String(c.title || "").replace(new RegExp("^(?:kap\\p{L
 // plainly, and never calls the law repealed or names a successor: nothing in the data says either. Only a name that reads
 // as a law's or a regulation's gets these words; "barnehage § 3" is a word search and nothing more.
 // A name and nothing in front of it: one word ("barnevernloven", "opplæringslova", "byggesaksforskriften"), two joined by
-// "og" ("plan- og bygningsloven"), "lov om …" / "forskrift om …", or an id. /cite reads whatever stands before § as the
+// a hyphen and "og" ("plan- og bygningsloven"; not "kommunen og barnevernsloven", which is two things), "lov om …" / "forskrift om …", or an id. /cite reads whatever stands before § as the
 // name, so "i barnevernsloven § 4-5" and "kommunen skal etter barnevernsloven § 4-5" are words in a sentence: they get
 // nothing, and so do "loven § 3", "forskriften § 3" and "etter denne lov § 5". A wrong answer here would say of a law
 // that is in the data and in force that it may be repealed.
-const LAW_NAMED = /^(?:[\p{L}-]+\s+og\s+)?[\p{L}-]*\p{L}{3}(?:lov(?:en|a)?|forskrift(?:en|a)?)$|^(?:lov|forskrift)\s+(?:om|av|for|til)\s+\S/iu;
+const LAW_NAMED = /^(?:\p{L}+-\s+og\s+)?[\p{L}-]*\p{L}{3}(?:lov(?:en|a)?|forskrift(?:en|a)?)$|^(?:lov|forskrift)\s+(?:om|av|for|til)\s+\S/iu;
 const LAW_ID = /^(?:lov|for)-\d{4}-\d\d-\d\d(?:-\d+)?$/i;
 function notInBuild(cite) {
   const name = cite && cite.name ? cite.name.trim() : "";

@@ -53,7 +53,9 @@ def test_a_name_that_reads_as_a_laws_or_a_regulations_gets_the_words(name):
 @pytest.mark.parametrize("name", ["barnehage", "en setning med", "kommunen skal etter", "", None,
                                   "loven", "forskriften", "etter denne lov", "samme lov", "lova", "i forskrift", "lov om",   # the bare words: QA on PR 408
                                   # words in front of a name, also of a law that is in the data and in force: QA on PR 408, round 2
-                                  "i barnevernsloven", "kommunen skal etter barnevernsloven", "etter barnevernloven", "se også barnehageloven", "og barnevernloven"])
+                                  "i barnevernsloven", "kommunen skal etter barnevernsloven", "etter barnevernloven", "se også barnehageloven", "og barnevernloven",
+                                  # a word, "og" and a name are two things; only a hyphen before "og" makes one name: QA on PR 408, round 3
+                                  "kommunen og barnevernsloven", "barn og barnevernloven", "plan og bygningsloven"])
 def test_words_before_a_sign_that_are_no_laws_name_get_nothing(name):
     """/cite reads whatever stands before § as a name. Only a name that reads as a law's is answered; the rest is a word search."""
     assert render(BLOCK, cite(name))["tag"] == "nothing"
