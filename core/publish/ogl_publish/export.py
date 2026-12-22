@@ -373,6 +373,8 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         f": {', '.join(too_common)}. In a search with other words, the other words decide." if too_common else "; no word in this build does.")
     local = {too_common_en: f"Et ord som står i mer enn {TOO_COMMON} paragrafer, søkes det ikke etter" + (
         f": {', '.join(too_common)}. I et søk med andre ord er det de andre ordene som avgjør." if too_common else "; ingen ord i dette bygget gjør det.")}
+    comments_not_read = api.comments_not_read(db)  # pages on a publisher's lists that this build could not read (issue #152)
+    local.update(comments_not_read)
     history_is = api.marking_caveat(marked_from)[0] if has_markings else api.NOTE_NOT_COMPLETE
     if has_markings:
         local[history_is] = api.marking_caveat(marked_from)[1]
@@ -410,7 +412,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "forms_outside": [api.FORMS_NOT_IN_PACK, api.FORMS_ARE, api.FORMS_LICENCE],
         "form_links": [api.FORMS_ARE, api.FORMS_NOT_IN_PACK, api.FORMS_LICENCE],
         "explore": [api.EXPLORE_IS, api.SERVICE_TYPES_ARE, api.CURRENT_LAW_ONLY],
-        "section_comments": (list(api.comments_say(db)[1]) if has_comments else []),
+        "section_comments": ([*api.comments_say(db)[1], *comments_not_read] if has_comments else []),
         "in_force_decrees": [api.DECREES_ARE],  # said beside an answer that holds a decree
     }
     writer.write("data/build.json", {

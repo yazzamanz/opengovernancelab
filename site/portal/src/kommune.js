@@ -19,7 +19,7 @@ function economyOf(whole, name) {
   if (!rows.length) return null;
   const all = [...new Set(rows.flatMap(r => r.years.map(y => y.year)))].sort(), empty = all.filter(y => rows.every(r => !r.years.some(v => v.year === y && v.value !== null))), years = all.filter(y => !empty.includes(y));
   return el("section", { class: "o-sec", id: "k-okonomi", tabindex: "-1" }, el("h2", {}, "Hvor godt rustet er dere i dag?"),
-    el("p", {}, "Regnskapet til og med siste år, i prosent av brutto driftsinntekter (SSB, tabell 12143). Budsjettene framover er ikke i dataene, så dette er startpunktet, ikke en prognose."),
+    el("p", {}, "Regnskapet til og med siste år, i prosent av brutto driftsinntekter (SSB, tabell 12143). Vi har ikke kommunens budsjetter for årene framover, så dette er startpunktet, ikke en prognose."),
     el("ul", { class: "o-eco" }, rows.map(r => { const last = r.years.filter(y => y.value !== null).pop();
       return el("li", {}, outlook.economyChart(r.key, ECONOMY[r.key][0], r.years, name),
         el("p", { class: "soft" }, el("strong", {}, ECONOMY[r.key][0] + (last ? " " + pct(last.value) : "")), last ? " (" + last.year + "). Landet: " + pct(last.country) + ". " : ". ", ECONOMY[r.key][1])); })),
@@ -155,7 +155,7 @@ const placeAllowed = () => navigator.permissions && navigator.permissions.query 
 // ---- what the laws behind one service area ask of a kommune: duties, reporting, and what the state can do. One page to prepare from. ----
 async function demandsView(id, part, code) {
   const at = code || (mineKommune() || {}).code;
-  const [body, whole, reporting, powers] = await Promise.all([api("/service-areas/" + enc(id)), at ? api("/kommuner/" + enc(at)).catch(() => null) : null, all("/reporting-duties").catch(() => null), all("/supervision-powers").catch(() => null)]);
+  const [body, whole, reporting, powers] = await Promise.all([api("/service-areas/" + enc(id)), at ? api("/kommuner/" + enc(at)).catch(notThere) : null, all("/reporting-duties").catch(notThere), all("/supervision-powers").catch(notThere)]);
   const a = body.data, laws = a.laws || [], short = l => docName(l.title, l.short_title);
   visit("Krav: " + a.label.slice(0, 24));
   const said = r => [...new Set((r.statements || []).map(s => s.sentence).filter(Boolean))].map(s => el("div", { class: "soft" }, "«" + s + "»"));

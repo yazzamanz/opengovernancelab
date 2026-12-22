@@ -65,6 +65,13 @@ def test_a_kommune_is_found_by_the_start_of_its_name_and_an_unknown_name_is_said
 
 
 @needs_chrome
+def test_an_unknown_number_says_so_and_shows_no_figures(used: dict):
+    found = used["notFound"]
+    assert found["h1"] == "Vi fant ingen kommune med nummer 9999" and found["choose"] and found["tables"] == 0
+    assert "tjenester prosjektet har" not in found["text"]
+
+
+@needs_chrome
 def test_the_accounts_are_one_table_with_a_row_for_each_line_and_a_dash_for_what_is_not_given(used: dict):
     assert used["together"]["heads"] == ["Tjenesteområde", "Netto", "Brukere", "Se mer"] and len(used["together"]["rows"]) == 2
 
@@ -72,7 +79,7 @@ def test_the_accounts_are_one_table_with_a_row_for_each_line_and_a_dash_for_what
 @needs_chrome
 def test_a_kommunes_own_page_sets_cost_people_and_the_laws_marks_side_by_side(used: dict):
     oslo = used["oslo"]
-    assert oslo["sections"][1:5] == ["Vær oppmerksom på", "Hvor godt rustet er dere i dag?", "Tjenesteområdene", "Endringer i paragrafer en tjeneste er lest ut av"] and oslo["sections"][-1] == "Dette vet siden ikke"
+    assert oslo["sections"][1:5] == ["Vær oppmerksom på", "Hvor godt rustet er dere i dag?", "Tjenesteområdene", "Endringer i paragrafer som tjenestene bygger på"] and oslo["sections"][-1] == "Dette vet siden ikke"
     assert oslo["heads"] == ["Tjenesteområde", "Netto utgift", "Aldersgruppen", "Mulige plikter", "Rapportering", "Tilsyn og sanksjon", "Endret"]
     (row,) = oslo["rows"]   # the area's two lines of cost are one figure, and the link leads to the parts
     assert row[1] == "0,9 mill. kr29,4 % av kommunens netto" and row[2] == "1–5 år: 45 nå, 54 i 2030, 45 i 2040"

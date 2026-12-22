@@ -60,28 +60,30 @@ function causesOf(m, st) {   // the service that adds or takes most, then those 
 // The steepest stretch of the way: the period with the largest yearly rise, when that is at least one point a year.
 const steepest = (ys, years) => { const p = [0, 1, 2].map(i => ({ i, rate: (ys[i + 1] - ys[i]) / (years[i + 1] - years[i]) })).sort((a, b) => b.rate - a.rate)[0]; return p.rate >= .01 ? p : null; };
 
+const KEY_TABLE = ["https://www.ssb.no/statbank/table/12143", "SSB, tabell 12143"];
 // What to be aware of. Always SSB's main alternative and today's level: the controls do not change it. A rule each; nearest in time first.
 function watchOf(m) {
   const out = [], alt = "MMMM", at = (g, y) => m.residents(g, alt, y), add = (order, weight, o) => out.push({ order, weight, ...o });
   const first = (g, limits, least = 0) => { for (const [y, limit] of limits) { const c = m.change(g, alt, y); if (c === null) continue; if (c / limit >= 1 - 1e-9 && Math.abs(at(g, y) - at(g, m.now)) >= least) return { y, c, w: c / limit }; } return null; };
   const last = f => m.figures.filter(r => r.figure === f && r.value !== null).sort((a, b) => a.year.localeCompare(b.year)).slice(-3);
   const people = g => ({ bars: [[at(g, m.now), "nå"], [at(g, 2030), "2030"], [at(g, 2040), "2040"]] });
+  const fromTo = (g, y) => `SSB venter ${nf(at(g, y), 0)} i ${y}. I dag er det ${nf(at(g, m.now), 0)}.`;
   const result = last("net_operating_result"), r = result.at(-1);
   if (r && r.value < 0) add(m.now, 3 - r.value, { title: "Driften gikk i minus", text: `I ${r.year} var utgiftene større enn inntektene, når renter og avdrag er med.${result.filter(x => x.value < 0).length > 1 ? " Det er ikke første gang på tre år." : ""}`, mini: { a: r.country, b: r.value, la: "landet", lb: "her" }, to: ["k-okonomi", "Se økonomien"] });
   const f = last("free_reserve").at(-1);
-  if (f && f.country !== null && f.value < f.country / 2) add(m.now, 2, { title: "Lite på sparekontoen", text: `Kommunen har under halvparten så mye fritt fond som landet samlet i ${f.year}. Det gir mindre å gå på når noe uventet skjer.`, mini: { a: f.country, b: f.value, la: "landet", lb: "her" }, to: ["k-okonomi", "Se økonomien"] });
+  if (f && f.country !== null && f.value < f.country / 2) add(m.now, 2, { title: `Disposisjonsfond: ${nf(f.value, 1)} prosent her, ${nf(f.country, 1)} i landet`, text: `Av brutto driftsinntekter i ${f.year}. Fondet er penger kommunen kan bruke fritt.`, source: KEY_TABLE, mini: { a: f.country, b: f.value, la: "landet", lb: "her" }, to: ["k-okonomi", "Se økonomien"] });
   const d = last("net_loan_debt").at(-1);
-  if (d && d.country !== null && d.value > d.country * 1.25) add(m.now, 1, { title: "Mye lån å betjene", text: "Lånegjelden er minst en firedel høyere enn i landet samlet, målt mot inntektene. Høyere rente merkes da mer.", mini: { a: d.country, b: d.value, la: "landet", lb: "her" }, to: ["k-okonomi", "Se økonomien"] });
+  if (d && d.country !== null && d.value > d.country * 1.25) add(m.now, 1, { title: `Netto lånegjeld: ${nf(d.value, 1)} prosent her, ${nf(d.country, 1)} i landet`, text: `Av brutto driftsinntekter i ${d.year}.`, source: KEY_TABLE, mini: { a: d.country, b: d.value, la: "landet", lb: "her" }, to: ["k-okonomi", "Se økonomien"] });
   if (!m.ok) return out.sort((x, y) => y.weight - x.weight);
   const old = first("80+", [[2030, .2], [2040, .5]]);
-  if (old) add(old.y, old.w, { title: "Mange flere over 80 år", text: "Det er de som oftest trenger hjemmetjenester og sykehjem.", mini: people("80+", old.y), to: ["service_area:omsorgstjenester", "Se eldreomsorgen"] });
+  if (old) add(old.y, old.w, { title: "Mange flere over 80 år", text: fromTo("80+", old.y), mini: people("80+", old.y), to: ["service_area:omsorgstjenester", "Se eldreomsorgen"] });
   const fewer = first("19-66", [[2030, -.03], [2040, -.05]]);
   if (fewer) add(fewer.y, fewer.w, { title: "Færre i arbeidsfør alder", text: "Tallet på innbyggere fra 19 til 66 år går ned. Det er dem bakken deler på.", mini: people("19-66", fewer.y), to: ["k-folk", "Se innbyggerne"] });
   const more = first("19-66", [[2030, .03], [2040, .05]]);
   if (more) add(more.y, more.w, { title: "Flere i arbeidsfør alder", text: "Tallet på innbyggere fra 19 til 66 år går opp. Det er dem bakken deler på.", mini: people("19-66", more.y), to: ["k-folk", "Se innbyggerne"] });
   for (const [g, up, down, id, link] of [["6-15", "Flere skolebarn", "Færre skolebarn", "grunnskole", "Se grunnskolen"], ["1-5", "Flere barnehagebarn", "Færre barnehagebarn", "barnehage", "Se barnehagene"]]) {
     const p = first(g, [[2030, .1], [2040, .15]], 10), n = first(g, [[2030, -.1], [2040, -.15]], 10), one = p && n ? (p.y <= n.y ? p : n) : p || n; if (!one) continue;
-    add(one.y, one.w, { title: one.c > 0 ? up : down, text: one.c > 0 ? "Sjekk om det er plass i byggene dere har, og om det er folk nok." : "Bildet lar utgiften følge antall barn ned. Det er en forenkling i regnestykket.", mini: people(g, one.y), to: ["service_area:" + id, link] }); }
+    add(one.y, one.w, { title: one.c > 0 ? up : down, text: one.c > 0 ? fromTo(g, one.y) : "Bildet lar utgiften følge antall barn ned. Det er en forenkling i regnestykket.", mini: people(g, one.y), to: ["service_area:" + id, link] }); }
   const ys = m.years.map(y => m.press(alt, y)), easy = [1, 2].find(i => ys[i] <= 0 && ys.slice(i + 1).some(v => v >= .1));
   if (easy) { const j = ys.findIndex((v, i) => i > easy && v >= .1); add(m.years[easy], 9, { title: (ys[easy] < -.005 ? "Mindre" : "Like mye") + " å bære først, mer siden", text: `Rundt ${m.years[easy]} er det ikke mer å bære enn i dag. Mot ${m.years[j]} snur det.`, mini: { bars: [[1, "nå"], [1 + ys[easy], String(m.years[easy])], [1 + ys[j], String(m.years[j])]] }, to: ["k-veien", "Se veien"] }); }
   const steep = steepest(ys, m.years);
@@ -203,12 +205,12 @@ const jumpTo = id => { const to = document.getElementById(id); if (to) { to.scro
 const lead = (code, [to, words]) => to.startsWith("service_area:") ? link("service-area-kommune/" + enc(to) + "/" + enc(code), words) : el("button", { type: "button", class: "o-link", onclick: () => jumpTo(to) }, words);
 function watchPart(m, items, code) {
   return el("section", { class: "o-sec", id: "k-varsel", tabindex: "-1" }, el("h2", {}, "Vær oppmerksom på"), el("p", {}, items.length ? "Det som ligger nærmest i tid, står først." + (m.ok ? " Gjelder SSBs hovedalternativ og dagens tjenester." : "") : "Ingen av grensene siden ser etter, er passert her. Det betyr ikke at alt er avklart: siden ser bare på innbyggere og tre økonomitall."),
-    el("ul", { class: "o-watch" }, items.map(w => el("li", {}, miniOf(w.mini), el("div", {}, el("span", { class: "when" }, w.order === m.now ? "Nå" : "Innen " + w.order), el("h3", {}, w.title), el("p", {}, w.text), lead(code, w.to))))));
+    el("ul", { class: "o-watch" }, items.map(w => el("li", {}, miniOf(w.mini), el("div", {}, el("span", { class: "when" }, w.order === m.now ? "Nå" : "Innen " + w.order), el("h3", {}, w.title), el("p", {}, w.text, w.source ? [" ", el("a", { href: w.source[0], rel: "noopener" }, w.source[1])] : null), lead(code, w.to))))));
 }
 
 const word = (r, more, less, same) => r.country === null ? "SSB har ikke landets tall" : Math.abs(r.value - r.country) <= Math.abs(r.country) * .1 ? same + " landet" : (r.value > r.country ? more : less) + " enn landet";
 const ECO = { net_operating_result: ["Går driften i pluss?", r => r.value < 0 ? "Nei, minus" : r.value > 0 ? "Ja, pluss" : "Akkurat i null"], free_reserve: ["Har dere noe å gå på?", r => word(r, "Mer", "Mindre", "Omtrent som")],
-  net_loan_debt: ["Hvor tungt er lånet?", r => word(r, "Mer", "Mindre", "Omtrent som")] };
+  net_loan_debt: ["Hvor mye lån har dere?", r => word(r, "Mer", "Mindre", "Omtrent som")] };
 // One figure through the years, the kommune as columns and the country as a line across. `rows` are in the order of the years.
 function economyChart(figure, label, rows, name) {
   const last = rows.filter(r => r.value !== null).at(-1), vals = rows.flatMap(r => [r.value ?? 0, r.country ?? 0]), top = Math.max(...vals, 0), bottom = Math.min(...vals, 0), W = 300, k = 110 / (top - bottom || 1), zero = 6 + top * k, cw = W / Math.max(1, rows.length);

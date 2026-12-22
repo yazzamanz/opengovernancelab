@@ -2,7 +2,7 @@
 const ROLE = { right: "rettigheten", duty: "plikten", responsibility: "hvem som har ansvaret", procedure: "saksbehandlingen", may: "noe kommunen kan gjøre", purpose: "formålet" };
 const PROVIDER = { kommune: "kommunen", fylkeskommune: "fylkeskommunen", "kommune og fylkeskommune": "kommunen og fylkeskommunen" };
 const typeBasisItem = b => el("li", {}, b.in_build ? link("section/" + enc(b.section_id), docName(b.document_title, b.document_short_title) + " " + sectionName(b.section_number)) : b.ref,
-  el("span", { class: "tag", style: "margin-left:8px" }, "lest som " + (ROLE[b.role] || b.role)),
+  el("span", { class: "tag", style: "margin-left:8px" }, "handler om " + (ROLE[b.role] || b.role)),
   b.in_build ? null : el("div", { class: "soft" }, "Paragrafen er ikke funnet under dette nummeret i dataene. Det betyr ikke at den er opphevet."));
 // A service a kommune has registered in Felles datakatalog, and the project's draft service types it is read as (issue #191).
 const NO_TYPE_BECAUSE = { internal: "den er for kommunens egne ansatte, folkevalgte eller samarbeidspartnere", technical: "den er en test, en mal, en meldingsboks eller et signeringssteg",
@@ -54,7 +54,7 @@ function chapterBlock(t) {
       + number(others) + " av dem er ikke blant paragrafene tjenesten er lest ut av. Kapitlene kan si mer om tjenesten, for eksempel om søknad, vedtak, frister og klage. De andre har ingen rolle fra prosjektet; les teksten selv."),
     chapters.map(c => el("div", {}, el("h3", {}, (docOf.get(c.document_id) ? docOf.get(c.document_id) + ", " : "") + (c.outside_chapters ? "paragrafene som ikke står i et kapittel" : c.title || "Kapittel " + c.number)),
       el("ul", { class: "list" }, c.sections.map(s => el("li", {}, link("section/" + enc(s.id), sectionName(s.number)), sectionOwnTitle(s.number, s.title) ? " " + sectionOwnTitle(s.number, s.title) : "",
-        s.basis_roles.length ? el("span", { class: "tag", style: "margin-left:8px" }, "lest som " + s.basis_roles.map(r => ROLE[r] || r).join(" og ")) : null))))));
+        s.basis_roles.length ? el("span", { class: "tag", style: "margin-left:8px" }, "handler om " + s.basis_roles.map(r => ROLE[r] || r).join(" og ")) : null))))));
 }
 // What a service type's page leaves out. Which rundskriv are read in follows the build (issue #278): `commented` is the answer
 // about one section's comments, and is missing when the build has none.
@@ -74,44 +74,57 @@ function typeNotIncluded(bases, hasChapters, commented) {
     commented ? readIn(commented) + "Andre rundskriv og veiledere er ikke lest inn."
       : "Rundskriv og veiledere er ikke lest inn.");
 }
+// One section a service rests on: its text word for word and the regulations issued under it. A section that could not be
+// fetched says that, and never that its text or its regulations are not there.
+function lawQuote(r, again) {
+  const name = docName(r.basis.document_title, r.basis.document_short_title) + " " + sectionName(r.basis.section_number);
+  if (r.failed) return el("div", { class: "lawquote" }, el("h3", {}, link("section/" + enc(r.basis.section_id), name)), notFetched("lovteksten", again));
+  return el("div", { class: "lawquote" }, el("h3", {}, link("section/" + enc(r.basis.section_id), name), r.section && sectionOwnTitle(r.basis.section_number, r.section.title) ? " " + sectionOwnTitle(r.basis.section_number, r.section.title) : "", " ",
+      el("span", { class: "tag" }, "handler om " + (ROLE[r.basis.role] || r.basis.role))),
+    r.section && r.section.text ? el("div", { class: "text" }, r.section.text) : el("p", { class: "soft" }, "Vi har ikke teksten til denne paragrafen i dataene."),
+    r.documents.length ? [el("p", {}, el("strong", {}, "Forskrifter som er gitt med hjemmel i denne paragrafen (" + number(r.documents.length) + "):")),
+      el("ul", { class: "list" }, r.documents.slice(0, 12).map(d => el("li", {}, link("document/" + enc(d.from_document_id), docName(d.from_document_title, d.from_document_short_title))))),
+      r.documents.length > 12 ? el("p", { class: "soft" }, "Viser de 12 første. ", link("section/" + enc(r.basis.section_id), "Se alle på paragrafens side")) : null]
+      : el("p", { class: "soft" }, "Ingen forskrift i dataene sier at den er gitt med hjemmel i denne paragrafen."),
+    r.mentions.length ? [el("p", { class: "soft" }, "Bestemmelser der ordene «hjemmel i» står ved paragrafen i teksten (" + number(r.mentions.length) + "). Det kan være en omtale av paragrafen og ikke bestemmelsens egen hjemmel:"),
+      el("ul", { class: "list" }, r.mentions.slice(0, 12).map(m => el("li", {}, m.from_section_id ? link("section/" + enc(m.from_section_id), docName(m.from_document_title, m.from_document_short_title) + " " + sectionName(m.from_section_number))
+        : link("document/" + enc(m.from_document_id), docName(m.from_document_title, m.from_document_short_title)))))] : null,
+    el("p", { class: "soft" }, r.refers ? number(r.refers) + (r.refers === 1 ? " bestemmelse viser" : " bestemmelser viser") + " til paragrafen. " : "", link("section/" + enc(r.basis.section_id), "Se mer om " + sectionName(r.basis.section_number)), " · ", link("lab/" + enc(r.basis.section_id), "Prøv en endring i lovlaben")));
+}
 async function serviceTypeView(id) {
   const body = await api("/service-types/" + enc(id));
   const t = body.data;
   // What the service is and the rules for it, in the law's own words: the text of each section the service is read from, and
   // the regulations issued with that section as legal basis. Nothing is rewritten or summed up here.
-  const read = await Promise.all(t.legal_basis.filter(b => b.in_build).map(async b => {
-    const [section, incoming, comments] = await Promise.all([api("/sections/" + enc(b.section_id)).catch(() => null), all("/sections/" + enc(b.section_id) + "/referred-by").catch(() => null),
-      api("/sections/" + enc(b.section_id) + "/comments").catch(() => null)]);   // null when the build has no comments from rundskriv
+  // A section that could not be fetched says so in its own place, with a button that asks again (issue #449).
+  const readBasis = async b => {
+    const [section, incoming, comments] = await Promise.all([api("/sections/" + enc(b.section_id)).catch(notThere), all("/sections/" + enc(b.section_id) + "/referred-by").catch(notThere),
+      api("/sections/" + enc(b.section_id) + "/comments").catch(notThere)]);   // null when the build has no comments from rundskriv
     // A regulation's header names its legal basis (HJEMLER). The words "hjemmel i" in running text (HJEMMEL_IN_TEXT)
     // can be a mention of the section and not the regulation's own basis; those are shown apart.
     const under = incoming ? incoming.data : [];
     const documents = [...new Map(under.filter(issuedUnder).map(r => [r.from_document_id, r])).values()];
     const mentions = under.filter(basisInText);
     return { basis: b, section: section && section.data, documents, mentions, comments, refers: incoming ? incoming.data.filter(r => r.type === "HENVISER_TIL").length : 0 };
-  }));
+  };
+  const readOrFailed = b => readBasis(b).catch(error => { if (error && error.failed) return { basis: b, failed: true }; throw error; });
+  const read = await Promise.all(t.legal_basis.filter(b => b.in_build).map(readOrFailed));
+  // One press asks for every section that failed: they often stand in the same law and failed together.
+  const waiting = new Map();
+  const quote = r => { const node = lawQuote(r, askAgain); if (r.failed) waiting.set(node, r.basis); return node; };
+  const askAgain = () => { const now = [...waiting]; waiting.clear(); return Promise.all(now.map(async ([node, b]) => node.replaceWith(quote(await readOrFailed(b))))); };
   visit(short(t.label, 30));
   show(trailBar(), el("p", {}, el("span", { class: "tag draft merke-utkast" }, "Første utkast"), notReviewed(), el("span", { class: "tag" }, "ytes av " + (PROVIDER[t.level] || t.level))),
     el("p", { class: "overline" }, "Tjenester og lovhjemler"), el("h1", { class: "small" }, t.label),
     t.recipients ? el("p", {}, "For: " + t.recipients) : null,
     reviewIt(),
     el("p", {}, link("service-types", "Alle tjenestetypene"), t.service_area_id ? [" · ", link("service-area/" + enc(t.service_area_id), "Brukere og kostnad for tjenesteområdet")] : null),
-    el("section", { class: "group" }, el("h2", { class: "small" }, "Paragrafene tjenesten er lest ut av (" + number(t.legal_basis.length) + ")"),
-      el("p", { class: "soft" }, "Rollen ved hver paragraf er prosjektets lesning, ikke en opplysning fra loven eller fra en myndighet."),
+    el("section", { class: "group" }, el("h2", { class: "small" }, "Paragrafer prosjektet har funnet for tjenesten (" + number(t.legal_basis.length) + ")"),
+      el("p", { class: "soft" }, "Det er prosjektet som har vurdert hva hver paragraf handler om. Det er ikke noe loven eller en myndighet har sagt."),
       el("ul", { class: "list" }, t.legal_basis.map(typeBasisItem))),
-    read.length ? el("section", { class: "group" }, el("h2", { class: "small" }, "Lovteksten i paragrafene tjenesten er lest ut av"),
-      el("p", { class: "soft" }, "Teksten slik den står i Lovdatas åpne filer, og forskriftene som i hodet sitt oppgir paragrafen som hjemmel. Dette er paragrafene prosjektet har lest tjenesten ut av. Krav til tjenesten kan også stå i andre paragrafer og i forskrifter som ikke vises her. Prosjektet har ikke skrevet om eller oppsummert noe."),
-      read.map(r => { const name = docName(r.basis.document_title, r.basis.document_short_title) + " " + sectionName(r.basis.section_number);
-        return el("div", { class: "lawquote" }, el("h3", {}, link("section/" + enc(r.basis.section_id), name), r.section && sectionOwnTitle(r.basis.section_number, r.section.title) ? " " + sectionOwnTitle(r.basis.section_number, r.section.title) : "", " ",
-            el("span", { class: "tag" }, "lest som " + (ROLE[r.basis.role] || r.basis.role))),
-          r.section && r.section.text ? el("div", { class: "text" }, r.section.text) : el("p", { class: "soft" }, "Teksten til paragrafen er ikke i datagrunnlaget."),
-          r.documents.length ? [el("p", {}, el("strong", {}, "Forskrifter som oppgir paragrafen som hjemmel (" + number(r.documents.length) + "):")),
-            el("ul", { class: "list" }, r.documents.slice(0, 12).map(d => el("li", {}, link("document/" + enc(d.from_document_id), docName(d.from_document_title, d.from_document_short_title))))),
-            r.documents.length > 12 ? el("p", { class: "soft" }, "Viser de 12 første. ", link("section/" + enc(r.basis.section_id), "Se alle på paragrafens side")) : null]
-            : el("p", { class: "soft" }, "Ingen forskrift i dataene oppgir denne paragrafen som hjemmel i hodet sitt."),
-          r.mentions.length ? [el("p", { class: "soft" }, "Bestemmelser der ordene «hjemmel i» står ved paragrafen i teksten (" + number(r.mentions.length) + "). Det kan være en omtale av paragrafen og ikke bestemmelsens egen hjemmel:"),
-            el("ul", { class: "list" }, r.mentions.slice(0, 12).map(m => el("li", {}, m.from_section_id ? link("section/" + enc(m.from_section_id), docName(m.from_document_title, m.from_document_short_title) + " " + sectionName(m.from_section_number))
-              : link("document/" + enc(m.from_document_id), docName(m.from_document_title, m.from_document_short_title)))))] : null,
-          el("p", { class: "soft" }, r.refers ? number(r.refers) + (r.refers === 1 ? " bestemmelse viser" : " bestemmelser viser") + " til paragrafen. " : "", link("section/" + enc(r.basis.section_id), "Se alt som henger sammen med " + sectionName(r.basis.section_number)), " · ", link("lab/" + enc(r.basis.section_id), "Prøv en endring i lovlaben"))); }),
+    read.length ? el("section", { class: "group" }, el("h2", { class: "small" }, "Lovteksten i disse paragrafene"),
+      el("p", { class: "soft" }, "Her er lovteksten ord for ord, fra Lovdatas åpne filer. Vi har ikke skrevet om eller kortet ned noe. Under står forskriftene som er gitt med hjemmel i paragrafen. Det kan stå krav til tjenesten i andre paragrafer og forskrifter også. De vises ikke her."),
+      read.map(quote),
       typeNotIncluded(read.map(r => r.basis), (t.chapters || []).length, read.map(r => r.comments).find(Boolean))) : null,
     registeredBlock(t),
     chapterBlock(t),
@@ -342,6 +355,8 @@ async function serviceAreaKommuneView(id, code) {
     (area.data.laws || []).length ? el("p", {}, link("krav/" + enc(id) + "/plikter/" + enc(code), "Se hva loven ber kommunen om: " + area.data.label), " ", notReviewed()) : null,
     el("p", { class: "lead" }, "Hva tjenesten er, hva kommunen brukte på den og på hva, hvor mange i aldersgruppen SSB venter fram mot 2050, og hva tjenesten ville kostet om kommunen brukte like mye per innbygger i gruppen som i dag."),
     el("p", {}, "Regnskapstallene og kostnadselementene er SSBs, og det er også tallene for folk. Kronene i framskrivingen er prosjektets egen utregning: priser, lønn, hvor mange som bruker tjenesten, og kommunens egne valg er holdt uendret. Et lavere tall der betyr færre innbyggere ganget med samme beløp, ikke en innsparing noen har funnet."),
+    // A reader who weighs a cut must not take the cost for the price of the duty (issue #409): the accounts say what was spent.
+    el("p", { class: "cite", id: "ikke-minstenivaa" }, el("strong", {}, "Tallene sier ikke hva loven krever. "), "Regnskapet viser hva kommunen brukte, ikke hva som er det laveste nivået loven tillater. Det står ikke i dataene, og det kan ikke leses ut av kostnaden: det må vurderes mot paragrafene tjenesten er lest ut av."),
     serviceDescription(area.data), k.lines.map(l => forecastOfLine(l, k.region_name, area.data.links)), caveats(body));
   foot(body);
 }

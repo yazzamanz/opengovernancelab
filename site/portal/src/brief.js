@@ -19,11 +19,11 @@ const brief = (() => {
         el("h2", {}, b.headline.text), el("p", { class: "ki-under" }, kiTag(b.headline.kind), refs(b.headline.facts)),
         old ? el("p", { class: "note" }, "Oppsummeringen er mer enn tre måneder gammel. Sjekk om noe har skjedd siden.") : null,
         el("div", { class: "ki-top" }, el("div", {}, el("ul", { class: "ki-points" }, b.summary.map(s => say(s, "li"))),
-          el("p", { class: "soft" }, "Fakta er det kilden sier. Analyser og forslag er KI-ens egne. Tallene i klammer går til kilden. Andre tall enn SSBs er fortalt med ord her og står hos kilden. Dere vurderer og bestemmer.")),
+          el("p", { class: "soft" }, "Fakta er det kilden sier. Analyser og forslag er KI-ens egne. Tallene i hakeparentes er lenker til kilden. Andre tall enn SSBs er fortalt med ord her og står hos kilden. Dere vurderer og bestemmer.")),
           part("Dette må dere ta stilling til", b.decisions.map(d => fold(d.title, d.when, say(d.why), el("p", {}, el("strong", {}, "Alternativer fra ulike fag")), el("ul", { class: "ki-options" }, d.options.map(option)))))),
         el("div", { class: "ki-parts" },
           part("Dette endrer seg", b.changes.map(c => fold(c.title, c.when + " · " + (c.until && c.until < now ? "datoen er passert" : c.status), say(c.fact), say(c.here)))),
-          part("Mønstre på tvers av kildene", b.patterns.map(p => fold(p.title, null, say(p)))),
+          part("Dette henger sammen", b.patterns.map(p => fold(p.title, null, say(p)))),
           part("Sjekk selv", fold("Dette er KI usikker på", null, el("ul", {}, b.unsure.map(t => el("li", {}, t)))),
             fold("Fakta og kilder (" + number(b.facts.length) + ")", null, el("ol", { class: "ki-facts" }, b.facts.map(f => el("li", {}, f.statement, " ", el("a", { href: f.url, rel: "noopener" }, f.publisher + ": " + f.title),
               f.from === "build" ? " (tall i dette bygget)" : " (lest " + day(f.read_on) + ")")))), reviewIt())));
