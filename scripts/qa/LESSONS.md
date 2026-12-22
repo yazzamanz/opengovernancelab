@@ -153,3 +153,21 @@ Check: with more than three PRs in a batch, wait for the diff reads and the revi
 What happened: an old line "DONE X2 d46a9b4" from 21 Dec was in chain.log when a new run X2 started. A wait on the label alone would have taken it for the new run.
 
 Check: before starting a chain, `grep -c "DONE <LABEL> " $QA_HOME/logs/chain.log` must give 0. Always wait on the label and the sha together.
+
+## 2026-12-22: the same mistake again: a batch run over PRs whose fixes were not yet re-read (T1a)
+
+What happened: under pressure to merge, QA started T1a over seven PRs, three of them (#387, #388, #389) on fix rounds that no reviewer had read yet. #387 and #388 failed their re-reads, and the run was stopped and thrown away. The parallel run T2a, over PRs already passed, was the one that could merge.
+
+Check: the rule above holds for fix rounds too: a new head is an unread PR. When the queue is long, run two batches side by side, one of PRs already passed, which may merge, and one with heads still under review, which is only a smoke test.
+
+## 2026-12-22: a reader for untrusted files needs a wall-clock limit, not just counted limits (PR 387)
+
+What happened: three review rounds of a PDF reader each found new inputs of under 4 KB that hung it or filled memory. Each fix added a counter for the loop that had been found, and the next round found a loop that was not counted.
+
+Check: for any parser of files fetched from outside (PDF, XML, HTML, zip), ask for a wall-clock limit per file as well as size and work budgets. Keep QA's hostile files and run them on every new head: /tmp scratch is lost, so the set belongs in a test of the PR itself.
+
+## 2026-12-22: a full local build needs every host the build script reads
+
+What happened: the 40-route accessibility run for #228 needs a full build, and data.stortinget.no was blocked in QA's environment, so it could not be made. The owner has since allowed any webpage (22 Dec), and the environment is unrestricted.
+
+Check: before a full-build task, list the hosts in scripts/netlify_build.sh (`grep -o 'https://[^/"]*'`) and try each once. AGENTS.md rule 2 still holds: no automated requests to lovdata.no pages.
