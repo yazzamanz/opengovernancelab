@@ -79,3 +79,16 @@ def test_the_build_script_runs_the_helsedirektoratet_connector_before_the_build(
     connector = script.index("-m helsedirektoratet commentaries")
     assert connector < script.index("-m ogl_publish build")
     assert 'OGL_HELSEDIR_DIR' in script
+
+
+def test_a_night_without_the_kommune_boundaries_still_publishes(tmp_path):
+    """Kartverket's boundaries are a map beside the build (issue #160): with them the export gets the file, and without them it goes on."""
+    script = (Path(__file__).parents[1] / "scripts" / "netlify_build.sh").read_text("utf-8")
+    part = script[script.index('step "kommune boundaries'):script.index('step "plain files"')]
+    run = 'set -euo pipefail\nstep() { :; }\n' + part + 'echo "ARGS" ${borders[@]+"${borders[@]}"}\n'
+    env = {"PATH": os.environ["PATH"], "WORK": str(tmp_path), "PYTHON": "false"}
+    without = subprocess.run(["bash", "-c", run], env=env, capture_output=True, text=True, timeout=30)
+    assert without.returncode == 0 and without.stdout.splitlines()[-1] == "ARGS" and "could not be read" in without.stderr
+    (tmp_path / "kartverket" / "kommunegrenser.json").write_text("{}", "utf-8")
+    given = subprocess.run(["bash", "-c", run], env=env, capture_output=True, text=True, timeout=30)
+    assert given.returncode == 0 and given.stdout.splitlines()[-1] == f"ARGS --kommune-borders {tmp_path}/kartverket/kommunegrenser.json"
