@@ -10,7 +10,9 @@ address with the places that carry it. Each address is asked once, and two files
     link_status.json    the day, the counts, and the checksum of the first file
 
 **What is asked.** HEAD first. A file that answers (a PDF, a spreadsheet) is settled by that. A page is then read with GET,
-since many sites answer 200 with a page that says it does not exist; a site that refuses HEAD gets GET too. Once a host has
+since many sites answer 200 with a page that says it does not exist, and so is an address where HEAD got another answer than yes.
+A site that answers 401, 403 or 429 is not asked again for that address, and after a 429 it gets the longest pause. A 405 or 406
+to GET is asked once more with ``Accept: */*``. Once a host has
 needed GET, its other addresses are asked with GET at once, but for those that end as a file does: one request and not two. At most
 ``MOST_READ`` bytes are read, and nothing of the page is kept but its title.
 
@@ -30,8 +32,9 @@ asked either: rule 2 leaves it to the connector.
 **The verdicts** (the same words as QA's checker):
 
     ok          it answered, and the page does not say that it is missing
-    dead        404, 410 or another 4xx, or a page that says it does not exist
+    dead        404 or 410, and nothing else: the only verdict that takes a link away from the reader
     moved_home  it leads to the front page of a site: the page itself is not there
+    unclear     another 4xx, or an answer of 200 from a page that seems to say it is missing or not available: a person must look
     error       no answer, or 5xx
     refused     401, 403 or 429, robots.txt, or a certificate this program cannot verify: a person must look
     skipped     never asked, see above
@@ -81,7 +84,7 @@ MINUTES = 180.0
 SECOND_ROUND_MINUTES = 20.0  # on top, for those that did not answer
 MOST_READ = 300_000
 MOST_REDIRECTS = 10
-VERDICTS = ("ok", "dead", "moved_home", "error", "refused", "skipped")
+VERDICTS = ("ok", "dead", "moved_home", "unclear", "error", "refused", "skipped")
 
 # --- which addresses may be asked ----------------------------------------------------------------------------------------
 
@@ -193,15 +196,17 @@ def _sendable(url: str) -> str:
 
 
 _FILE = re.compile(r"\.(?:pdf|docx?|xlsx?|xlsm|pptx?|odt|ods|rtf|zip|csv|xml|json)$", re.IGNORECASE)
-Send = Callable[[str, str, http.cookiejar.CookieJar], Reply]
+ACCEPT = "text/html,application/xhtml+xml,*/*;q=0.5"
+REFUSED = (401, 403, 429)
+Send = Callable[..., Reply]  # as ``send``
 
 
-def send(method: str, url: str, cookies: http.cookiejar.CookieJar) -> Reply:
+def send(method: str, url: str, cookies: http.cookiejar.CookieJar, accept: str = ACCEPT) -> Reply:
     """One request. Cookies are kept for one link only: some sites send a client that has none round in a ring."""
     opener = urllib.request.build_opener(_NoRedirect, urllib.request.HTTPCookieProcessor(cookies))
     try:
         request = urllib.request.Request(_sendable(url), method=method, headers={
-            "User-Agent": USER_AGENT, "Accept": "text/html,application/xhtml+xml,*/*;q=0.5", "Accept-Language": "nb,no;q=0.9,en;q=0.5"})
+            "User-Agent": USER_AGENT, "Accept": accept, "Accept-Language": "nb,no;q=0.9,en;q=0.5"})
         try:
             answer = opener.open(request, timeout=TIMEOUT_SECONDS)
         except urllib.error.HTTPError as error:
@@ -232,7 +237,7 @@ class Asker:
         self.guard = threading.Lock()
         self.needs_get: set[str] = set()  # the hosts where HEAD has not settled an address
 
-    def ask(self, method: str, url: str, cookies: http.cookiejar.CookieJar) -> Reply:
+    def ask(self, method: str, url: str, cookies: http.cookiejar.CookieJar, **more: str) -> Reply:
         name = host_of(url)
         with self.guard:
             host = self.hosts[name]
@@ -240,7 +245,10 @@ class Asker:
             if (wait := host.free_at - self.clock()) > 0:
                 self.sleep(wait)
             try:
-                return self.sender(method, url, cookies)
+                reply = self.sender(method, url, cookies, **more)
+                if reply.status == 429:
+                    host.delay = LONGEST_DELAY  # it asks us to slow down
+                return reply
             finally:
                 host.free_at = self.clock() + max(self.pause, host.delay)
 
@@ -263,7 +271,7 @@ class Asker:
                 if target is None:
                     found = Rules(reply.body.decode("utf-8", "replace") if reply.status == 200 else "") if reply.status < 500 else f"robots.txt answered {reply.status}"
                     break
-                if why_never(target) and host_of(target) != host_of(site):
+                if why_never(target):
                     break
                 address = target
         except NotVerified:
@@ -387,26 +395,31 @@ def check(link: Link, asker: Asker) -> dict[str, Any]:
                     return found("skipped", "redirects to an address that is not asked for: " + never, reply.status)
                 continue
             is_page = "html" in reply.headers.get("content-type", "text/html").lower()
-            if method == "HEAD" and (is_page or not 200 <= reply.status < 300):
+            if method == "HEAD" and reply.status not in REFUSED and (is_page or not 200 <= reply.status < 300):
                 method = "GET"  # a page is to be read, and an answer that is not yes may be about HEAD
                 asker.needs_get.add(host_of(url))
                 continue
+            if method == "GET" and reply.status in (405, 406):  # some sites answer so to a list of what we would like
+                reply = asker.ask(method, url, cookies, accept="*/*")
+                if _target(url, reply) is not None:
+                    return found("unclear", "redirects only when asked in another way", reply.status)
+                is_page = "html" in reply.headers.get("content-type", "text/html").lower()
             break
     except NotVerified as error:
         return found("refused", f"the certificate could not be verified: {error}")
     except NoAnswer as error:
         return found("error", f"no answer: {error}")
     title, text = read_page(reply) if is_page and reply.body else ("", None)
-    if reply.status in (401, 403, 429):
+    if reply.status in REFUSED:
         return found("refused", "the site does not let this program in", reply.status, title)
     if reply.status >= 500:
         return found("error", None, reply.status, title)
     if not 200 <= reply.status < 300:
-        return found("dead", None, reply.status, title)
+        return found("dead" if reply.status in (404, 410) else "unclear", None, reply.status, title)
     if text is not None and _MISSING.search(f"{title} {text}"):
-        return found("dead", "the page says that it does not exist", reply.status, title)
+        return found("unclear", "the page has words that say something does not exist", reply.status, title)
     if url != asked and _MISSING_PLACE.search(urllib.parse.urlsplit(url).path):
-        return found("dead", "leads to the site's page for addresses that do not exist", reply.status, title)
+        return found("unclear", "leads to a page the site has for addresses it cannot show", reply.status, title)
     if _is_front(url) and not _is_front(asked):
         return found("moved_home", "leads to the front page of a site", reply.status, title)
     return found("ok", None, reply.status, title, text)
