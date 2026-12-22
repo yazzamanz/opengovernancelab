@@ -707,11 +707,30 @@ def _is_regulation_href(href: str | None) -> bool:
     return bool(re.search(r"(?:^|/)forskrift/", href or "", re.IGNORECASE))
 
 
+def _outside_address(href: str | None) -> str | None:
+    """The address of a link to anything but a law or a regulation: an EU act, a treaty, a protocol, a file (issue #360)."""
+    if not href or href.startswith("#") or LOV_HREF_RE.search(href) or LOV_ID_RE.search(href):
+        return None
+    return href
+
+
+def _same_outside_address(one: str | None, other: str | None) -> bool:
+    """True for two equal addresses. Lovdata writes some acts with a "*" ("eu/32014l0065*", "eu/32001*2157"); it counts as the same act."""
+    if not one or not other or one == other:
+        return one == other
+    if "*" not in one + other:
+        return False
+    one, other = one.rstrip("*").lower(), other.rstrip("*").lower()
+    return len(one) == len(other) and all(a == b or "*" in (a, b) for a, b in zip(one, other))
+
+
 def _goes_to(node: dict[str, Any], href: str | None, law: str | None, section: str | None, chapter: str | None) -> bool:
     """True when a reference node goes to this place. A law and a regulation can have the same date and number."""
     if node.get("target_law") != law or str(node.get("target_section") or "").lower() != str(section or "").lower():
         return False
     if (node.get("target_chapter") or None) != (chapter or None):
+        return False
+    if not _same_outside_address(_outside_address(node.get("href")), _outside_address(href)):
         return False
     return not href or not node.get("href") or _is_regulation_href(node["href"]) == _is_regulation_href(href)
 
@@ -788,12 +807,17 @@ class GraphBuilder:
         target_law: str | None = None,
         target_chapter: str | None = None,
     ) -> str | None:
-        """The node for a citation: found by its words and by the law, section and chapter they go to (issue #345)."""
+        """The node for a citation: found by its words and by the place they go to.
+
+        The place is the law, section and chapter (issue #345), or the whole address when the link goes to something that is
+        not a law: an EU act has no law id (issue #360).
+        """
         citation_norm = _norm_space(citation)
         if not citation_norm:
             return None
         same_words = self._references.setdefault(citation_norm.lower(), [])
-        known = target_law is not None and not str(target_law).startswith("other:")
+        outside = _outside_address(href)
+        known = bool(outside) or (target_law is not None and not str(target_law).startswith("other:"))
         node = next((n for n in same_words if _goes_to(n, href, target_law, target_section, target_chapter)), None) if known else None
         if node is None:
             # A citation that does not say its law takes the first node with its words, and a node that does not say its
@@ -810,7 +834,7 @@ class GraphBuilder:
         ref_id = f"reference:{_slug(citation_norm)}"
         if same_words:
             # The same words, another place: "§ 7" of arvelova beside "§ 7" of another law (issue #345).
-            place = "-".join(str(part) for part in (target_law, target_section, target_chapter and f"kap{target_chapter}") if part)
+            place = "-".join(str(part) for part in (target_law, outside, target_section, target_chapter and f"kap{target_chapter}") if part)
             ref_id = f"{ref_id}--{'forskrift-' if _is_regulation_href(href) else ''}{_slug(place)}"
         if ref_id in self._node_ids:
             ref_id = f"{ref_id}-{len(self._references)}"
@@ -1736,14 +1760,15 @@ def _extract_structure_refs(
         section = _parse_section_number(label, href) if label and "§" in label and not chapter else None
         if not section:
             section = _section_from_href(href)
-        if not section and not chapter and label and re.fullmatch(
-            rf"\d+[{LETTER}]?(?:-\d+[{LETTER}]?)?", label
-        ):
+        bare_number = bool(re.fullmatch(rf"\d+[{LETTER}]?(?:-\d+[{LETTER}]?)?", label or ""))
+        # "23" that links to article 23 of an EU act is not § 23, and "12 til 14a" there is not § 14a (issue #360).
+        outside_article = bare_number and bool(_outside_address(href))
+        if not section and not chapter and bare_number and not outside_article:
             section = _section_from_href(href) or _normalize_section_body(label)
         target_law = _href_law_id(href)
         # A chapter link is keyed by its href, so "30" for a chapter never merges with "30" for a section.
         citation = href if chapter else (label or href)
-        following = _anchor_following_text(anchor)
+        following = "" if outside_article else _anchor_following_text(anchor)
 
         if section:
             link_ref(
