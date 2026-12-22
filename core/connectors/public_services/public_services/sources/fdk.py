@@ -13,6 +13,8 @@ from functools import lru_cache
 from importlib import resources
 from typing import Any, Callable
 
+from ogl_ontology.ids.legal import InvalidLegalId, law_graph_id, normalise_lov_id
+
 from .. import vocab as v
 from ..http import HttpConfig, SourceError, get_json
 from ..model import Row, SourceProfile, Term, sha256_of
@@ -57,6 +59,12 @@ def parse_lovdata_url(url: str) -> dict[str, Any]:
       up in the pack. It is **not** computed from the date: Lovdata's ELIs are not
       a fixed rewrite of the law id (141 of 752 use a zero-padded number), so a
       computed ELI would be wrong for those. Unknown stays ``None``.
+    * ``law_graph_id`` is the law graph's node id, made by ``ogl_ontology.ids``.
+
+    A law without a number has two spellings: Lovdata's document id leaves the
+    number out (``1814-05-17``) and its ELI writes ``0``. ``lov_id`` is always
+    the first, ``law_graph_id`` always the second (``law:1814-05-17-0``). An
+    address whose date is no date names no document and is left unparsed.
     """
     decoded = urllib.parse.unquote(url)
     empty = {
@@ -76,9 +84,12 @@ def parse_lovdata_url(url: str) -> dict[str, Any]:
         match = _ELI_RE.match(decoded)
         if not match:
             return empty
-        kind, num = match["kind"], str(int(match["num"]))
+        kind, num = match["kind"], match["num"]
         date, base = f"{match['y']}-{match['m']}-{match['d']}", _BASES[kind]
-    doc_id = f"{date}-{num}" if num else date
+    try:
+        doc_id = normalise_lov_id(f"{date}-{num}" if num else date)
+    except InvalidLegalId:
+        return empty
     rest = match["rest"]
     section = rest.split("§", 1)[1].strip() if "§" in rest else ""
     result = dict(empty, lovdata_doc=f"{base}/{kind}/{doc_id}", section_raw=section or None)
@@ -88,7 +99,7 @@ def parse_lovdata_url(url: str) -> dict[str, Any]:
         result["lov_id"] = doc_id
         result["in_current_laws"] = doc_id in laws
         result["target_eli"] = laws.get(doc_id)
-        result["law_graph_id"] = f"law:{doc_id}"  # id form used by law_graph_agent
+        result["law_graph_id"] = law_graph_id(doc_id)
     return result
 
 
