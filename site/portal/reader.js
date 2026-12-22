@@ -439,6 +439,16 @@ async function staticApi(path, params) {
   const duties = () => file("duties.json").catch(() => { throw new Error("Dette bygget har ingen pliktkandidater"); });
   // Laws and central regulations were measured apart (issue #122): each has its own words about itself in build.json.
   const dutyMark = kind => kind === "forskrift" ? "_in_regulations" : "";
+  // Sections that ask a kommune to report, document or keep a register: one file holds every row, in the API's order.
+  const reporting = () => file("reporting_duties.json").catch(() => { throw new Error("Dette bygget har ingen rapporteringsplikter"); });
+  if (parts[0] === "reporting-duties") {
+    for (const [name, known] of [["asks_for", ["report", "document", "register"]], ["recipient", ["state", "own_council"]], ["kind", ["law", "forskrift"]]])
+      if (params[name] && !known.includes(params[name])) throw new Error(name + " må være " + known.join(" eller "));
+    const rows = (await reporting()).filter(r => (!params.asks_for || r.asks_for.includes(params.asks_for)) && (!params.recipient || r.recipients.includes(params.recipient))
+      && (!params.kind || r.document_kind === params.kind));
+    const [shown, page] = paged(rows, params);
+    return envelope(shown, "reporting_duties", { ...page, rows: rows.length, documents: new Set(rows.map(r => r.document_id)).size });
+  }
   // Supervision and sanctions a kommune can meet: one file holds every row, in the API's order.
   const powers = () => file("supervision_powers.json").catch(() => { throw new Error("Dette bygget har ingen tilsynshjemler"); });
   if (parts[0] === "supervision-powers") {
@@ -459,8 +469,13 @@ async function staticApi(path, params) {
       law.candidates += 1; if (r.levels !== "fylkeskommune") law.naming_a_kommune += 1; if (r.levels !== "kommune") law.naming_a_fylkeskommune += 1;
       laws.set(r.document_id, law);
     }
+    // Candidates per kind of duty and per level in the result chain (issue #271); one with sentences of two kinds is counted under both.
+    const per = (field, name, known) => [...known, "unknown"].map(value => ({ [name]: value, candidates: rows.filter(r => (r[field] || []).includes(value)).length }));
+    const tested = (await file("build.json")).duty_kinds_tested || {};
+    const steers = { kinds: per("kinds", "kind", ["task", "right", "norm", "competence", "process", "documentation", "organisation", "plan", "supervision", "appeal"]).map(r => ({ ...r, ...tested[r.kind] })),
+      chain_levels: per("chain_levels", "chain_level", ["input", "activity", "service"]) };
     const [page, cursor] = paged([...laws.values()].sort((x, y) => y.candidates - x.candidates || (x.document_id < y.document_id ? -1 : 1)), params);
-    return envelope(page, "duties" + dutyMark(kind), { ...cursor, candidates: rows.length, [kind === "law" ? "laws" : "regulations"]: laws.size,
+    return envelope(page, "duties" + dutyMark(kind), { ...cursor, ...steers, candidates: rows.length, [kind === "law" ? "laws" : "regulations"]: laws.size,
       candidates_outside_kommuneloven: rows.filter(r => !r.under_kommuneloven).length, outside_counts: ((await file("build.json")).duty_outside_counts || {})[kind] || [] });   // a build from before the field has none
   }
   const byOf = () => { const by = params.by || "regulations_under"; if (!BY.includes(by)) throw new Error("by må være en av " + BY.join(", ")); return by; };
@@ -488,7 +503,8 @@ async function staticApi(path, params) {
     const all = await file("catalogue_services.json");
     const [rows, page] = paged(params.authority ? all.filter(r => r.authority_name === params.authority) : all, params);
     return envelope(rows, "catalogue_services", { ...page, services: all.length, stating_a_legal_basis: all.filter(r => r.legal_bases_stated > 0).length,
-                                                 bodies: new Set(all.map(r => r.authority_name).filter(Boolean)).size });
+                                                 bodies: new Set(all.map(r => r.authority_name).filter(Boolean)).size, registered_by_kommuner: all.filter(r => r.project_reading).length,
+                                                 of_them_with_a_service_type: all.filter(r => r.project_reading === "service_type").length });
   }
   if (parts[0] === "kostra-functions") {  // SSB's spending per KOSTRA function, with the service types that name each; SSB's groups apart
     return envelope(await file("kostra_functions.json").catch(() => { throw new Error("Dette bygget har ingen KOSTRA-funksjoner"); }), "kostra_functions");
@@ -556,6 +572,7 @@ async function staticApi(path, params) {
     const [doc, section] = await documentOfSection(parts[1]);
     if (parts[2] === "forms") { const [rows, page] = paged((await formLinks()).filter(l => l.to_id === section.id), params); return envelope(rows, "forms", page); }
     if (parts[2] === "duties") return envelope((await duties()).filter(r => r.section_id === section.id), "document_duties" + dutyMark(doc.document.kind));
+    if (parts[2] === "reporting-duties") return envelope((await reporting()).filter(r => r.section_id === section.id), "reporting_duties");
     if (parts[2] === "supervision-powers") return envelope((await powers()).filter(r => r.section_id === section.id), "supervision_powers");
     if (parts[2] === "service-types") return envelope((await file("service_types.json")).filter(t => t.legal_basis.some(b => b.section_id === section.id)), "service_type");
     if (parts[2] === "service-areas") return envelope((await file("service_areas.json")).areas.filter(a => a.sections.some(s => s.section_id === section.id)), "service_area");

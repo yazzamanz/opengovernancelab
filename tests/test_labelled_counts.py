@@ -76,6 +76,25 @@ def test_what_the_api_says_of_regulations_is_their_own_newest_count():
         assert joined.join(map(str, marked)) in text and joined.join(map(str, unmarked)) in text
 
 
+def test_what_the_api_says_of_the_kinds_of_duty_is_their_newest_count():
+    from ogl_ontology.duties import kinds, regulations
+    from ogl_publish import api
+    from ogl_publish.steps import duties as step
+    newest = read(LAB / "duty_kind_test/counts.json")["counts"][-1]
+    assert step.KINDS_MEASURED_VERSION == kinds.METHOD_VERSION == newest["method_version"]
+    assert newest["rests_on"] == {DUTY: duties.METHOD_VERSION, regulations.METHOD: regulations.METHOD_VERSION}
+    builder, second = (newest["figures"][reader] for reader in counts.READERS)
+    assert api.DUTY_KINDS_TESTED == {k: (builder[k]["yes"], second[k]["yes"], builder[k]["drawn"]) for k in (*kinds.KINDS, kinds.UNKNOWN)}
+    pool = {k: newest["pool"][k] for k in kinds.KINDS}
+    for figures in (builder, second):   # each kind weighs as many sentences as the rules gave it
+        assert 0.65 < sum(pool[k] * figures[k]["yes"] / figures[k]["drawn"] for k in pool) / sum(pool.values()) < 0.75
+
+
+def test_a_label_of_another_kind_than_the_rules_gave_is_not_counted_as_right():
+    question = counts.QUESTIONS["kind_of_duty_by_words"]
+    assert question.holds("plan", {"kind": "plan"}) and not question.holds("plan", {"kind": "task"})
+
+
 def test_the_outside_counts_the_api_names_are_those_typed_from_the_reports():
     from ogl_publish import api
     outside = {c["id"]: c["value"] for c in read(LAB / "report_requirements/external_counts.json")["counts"]}
@@ -109,7 +128,7 @@ def test_a_count_does_not_call_the_second_reader_qa(lab: Path):
     assert counts.record(folder, DUTY, 3, {}, "2026-12-22") == []
     for entry in read(folder / "counts.json")["counts"]:
         assert set(entry["labels"]) == set(entry["figures"]) == {"builder", "second_reader"}
-    for name in ("supervision_test", "duty_regulation_test"):   # read by another AI session than QA
+    for name in ("supervision_test", "duty_regulation_test", "reporting_test"):   # read by another AI session than QA
         assert '"qa"' not in (LAB / name / "counts.json").read_text("utf-8")
 
 
