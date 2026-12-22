@@ -146,7 +146,7 @@ wc -l "$WORK/law-changes/law_changes.jsonl"
 # area are then looked up in tonight's pack of laws, and the accounts are put on the lines of cost. The links are
 # unreviewed and the build holds them there. SSB states CC BY 4.0; the contract does not mark it verified, and the owner
 # decided on 20 Dec 2026 that the source is used and named. If SSB cannot be read the script stops here.
-# Set OGL_SSB_DIR to a folder that already holds the three ssb_*.jsonl files to build without asking SSB.
+# Set OGL_SSB_DIR to a folder that already holds the ssb_*.jsonl files to build without asking SSB.
 step "users and cost of service areas (SSB)"
 SSBDIR="${OGL_SSB_DIR:-$WORK/ssb}"
 mkdir -p "$SSBDIR" "$WORK/service-areas"
@@ -158,6 +158,11 @@ fi
 # The whole country's spending on every KOSTRA function (issue #191): one small query.
 if [ ! -s "$SSBDIR/ssb_kostra_function_totals.jsonl" ]; then
   "$PYTHON" -m ssb_pxweb function-totals --out "$SSBDIR" >> "$WORK/ssb.log"
+fi
+# What KOSTRA counts for a duty, per kommune (issue #233): five small queries. The build sets the figures beside the section each
+# bears on; the ties are unreviewed and the build holds them there.
+if [ ! -s "$SSBDIR/ssb_duty_indicators.jsonl" ]; then
+  "$PYTHON" -m ssb_pxweb duty-indicators --out "$SSBDIR" >> "$WORK/ssb.log"
 fi
 "$PYTHON" core/ontology/lab/run_kommune_groups.py --population "$SSBDIR/ssb_population_by_age.jsonl" --users "$SSBDIR/ssb_service_users.jsonl" \
   --laws-pack "$PACKS/gjeldende-lover.tar.bz2" --out "$WORK/service-areas" > "$WORK/service-area-links.log"
@@ -196,9 +201,9 @@ wc -l "$HDDIR/helsedirektoratet_commentaries.jsonl"
 
 # The documents of Udir, Nav and Bufdir that name sections (issue #152). The build asks none of these sites for anything: a
 # weekly workflow (.github/workflows/publisher-documents.yml) reads them and keeps the result on a release of this
-# repository, and this step fetches that one file, checks its size and checksums, and says how old each source is. With no
-# copy yet, or a source that is not in it, the build is made without those documents and says so here. A copy that cannot
-# be fetched or is not whole stops the script, and the live site stays as it is. Set OGL_PUBLISHERS_DIR to a folder that
+# repository, and this step fetches that one file, checks its size and checksums, and says how old each source is. A
+# source that is not in it is left out of the build, and the log says so. A copy that is not there, cannot be fetched or
+# is not whole stops the script, and the live site stays as it is; OGL_PUBLISHERS_OPTIONAL=1 lets one build go on with none. Set OGL_PUBLISHERS_DIR to a folder that
 # already holds the .jsonl files to build without fetching the copy.
 step "the documents of Udir, Nav and Bufdir (the stored copy)"
 PUBLISHERS="${OGL_PUBLISHERS_DIR:-$WORK/publishers}"
@@ -239,7 +244,7 @@ rm -rf "$WORK/builds" "$WORK/served" dist
   --in-force-decrees "$WORK/in-force/in_force_decrees.jsonl" \
   --service-area-links "$WORK/service-areas/group_links.jsonl" --kommune-costs "$WORK/service-areas/kommune_service_costs.jsonl" \
   --service-types "$WORK/service-types/service_types.jsonl" --catalogue-services "$FDKDIR/fdk_services.jsonl" \
-  --kostra-functions "$SSBDIR/ssb_kostra_function_totals.jsonl" \
+  --kostra-functions "$SSBDIR/ssb_kostra_function_totals.jsonl" --kostra-indicators "$SSBDIR/ssb_duty_indicators.jsonl" \
   --rundskriv-comments "$HDDIR/helsedirektoratet_commentaries.jsonl" \
   ${publishers[@]+"${publishers[@]}"} \
   --out "$WORK/builds" --publish

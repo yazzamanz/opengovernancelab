@@ -43,7 +43,7 @@ async function look(page) {
       // each row of a table or a list with the links in it, to see what stands beside what; and the search's own answer to a citation
       rows: [...view.querySelectorAll("tbody tr, ul.list > li, ol.list > li")].map(r => [...r.querySelectorAll("a[href]")].map(a => ({ href: a.getAttribute("href"), text: a.textContent.replace(/\s+/g, " ").trim() }))),
       cite: [...view.querySelectorAll(".cite")].map(c => c.innerText).join("\n"),
-      options: [...view.querySelectorAll("select option")].map(o => ({ value: o.value, text: o.textContent.trim() })) };
+      options: [...view.querySelectorAll("select option, datalist option")].map(o => ({ value: o.dataset.code || o.value, text: o.textContent.trim() || o.value })) };
   });
 }
 
@@ -71,13 +71,17 @@ export const TASKS = [
       checks.push(given("the page says how the list was made and that a person has not checked every row", /program/i.test(page.text) && /validert av en person|Ikke validert/.test(page.text), cut(page.text.match(/[^.\n]*validert av en person[^.\n]*\./)?.[0] || "no such words")));
       // The pass mark as changed on 22 Dec 2026: the section leads on to the law at Lovdata, from the list or from the
       // section's own page. The data has Lovdata's address for a law and none for a single section. What was seen is said:
-      // a link beside the section on the list, a link to the whole law on the list, or one on the section's page.
+      // a link beside the section on the list, a link to the whole law on the list, the section's own address on its page
+      // (where the data has one, issue #411), or the whole law on the section's page.
       const atLovdata = l => /^https:\/\/lovdata\.no\//.test(l.href);
+      const whole = l => /^https:\/\/lovdata\.no\/eli\//.test(l.href);   // the document's ELI; any other address at Lovdata is a place in it
       const row = page.rows.find(r => r.some(l => inside("section/")(l) && /^§ /.test(l.text)) && r.some(atLovdata));
       const onList = first(page, atLovdata);
-      const onSection = !row && !onList && section ? first(await go(section.href.slice(1)), atLovdata) : null;
+      const sectionPage = !row && !onList && section ? await go(section.href.slice(1)) : null;
+      const own = sectionPage ? first(sectionPage, l => atLovdata(l) && !whole(l)) : null, onSection = sectionPage ? first(sectionPage, whole) : null;
       checks.push(row ? ok("the sections lead on to the law at Lovdata", "beside the section on the list: " + row.find(atLovdata).href)
         : onList ? ok("the sections lead on to the law at Lovdata", "the whole law, linked on the list: " + onList.href)
+        : own ? ok("the sections lead on to the law at Lovdata", "the section itself, linked on the section's page: " + own.href)
         : onSection ? ok("the sections lead on to the law at Lovdata", "the whole law, linked on the section's page: " + onSection.href)
         : fail("the sections lead on to the law at Lovdata", "no link to lovdata.no on the list or on the section's page"));
       return checks;

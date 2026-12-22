@@ -53,3 +53,26 @@ def test_the_legend_says_what_each_mark_means_and_what_no_mark_means():
     for mark, words in MARKS.items():
         assert 'class: "tag ' in about and mark + '" }, "' + words + '"' in about, mark
     assert "lest fra kilden eller talt opp fra den" in about and "Kilden står nederst på hver side" in about
+
+
+# --- QA's notes on PR 416 and PR 421 ---------------------------------------------------------------------------------
+
+def test_not_validated_has_one_colour_wherever_it_stands():
+    """The half disc stood in the blue of a draft on the list of changed sections; the legend shows it in amber."""
+    for name, part in PARTS.items():
+        assert "tag draft merke-ikke-validert" not in part, name
+        for classes in re.findall(r'class: "([^"]*merke-ikke-validert[^"]*)"', part):
+            assert classes == "tag warn merke-ikke-validert", (name, classes)
+
+
+def test_the_legend_claims_a_sign_only_where_there_is_one():
+    """Explore's badges and a column head on the screening page say "ikke validert" in words and colour, without the sign."""
+    about = PARTS["front.js"]
+    assert "har et merke med ord og farge, og de fleste steder et tegn." in about and "ord, tegn og farge" not in about
+
+
+def test_the_list_of_changes_marks_the_unconfirmed_licence_outside_the_fold():
+    view = PARTS["storting.js"][PARTS["storting.js"].index("async function changesView()"):]
+    view = view[:view.index("foot(body);")]
+    assert "show(trailBar(), licence ? el(\"p\", {}, licenceNotConfirmed()) : null," in view
+    assert re.search(r"const licence = \(body\.caveats_nb \|\| \[\]\)\.some\(", view)
