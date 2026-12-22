@@ -1313,6 +1313,11 @@ DUTIES_COMPARED = (
     "leaving out duties under kommuneloven and duties every employer or public body has. NOU 2023: 9 found at least 450 in laws and 550 in regulations (cited in NOU 2026: 1 p. 27), "
     "where what it leaves out is not stated. They count tasks and this list counts sections: one section can hold several tasks, and one task can rest on several sections. "
     "A number close to theirs does not show that the list is complete, and none of them is a target.")
+# The same outside counts as rows, by the kind of document, for a table beside the draft. ``source`` is shown on the portal.
+DUTY_OUTSIDE_COUNTS = {kind: [
+    {"id": first, "value": students, "qualifier": "at least", "unit": "tasks", "source": "Studenter for departementet (Menon 46/2022 s. 18)"},
+    {"id": second, "value": committee, "qualifier": "at least", "unit": "tasks", "source": "NOU 2023: 9 (gjengitt i NOU 2026: 1 s. 27)"},
+] for kind, first, students, second, committee in (("law", "C-01", 420, "C-03", 450), ("forskrift", "C-02", 564, "C-04", 550))}
 SUGGESTED = {"link_class": "suggested", "review_status": "unreviewed", "method": "subject_beside_duty_verb, version 2",
              "meaning": "found by this project's program from the words of the law; a candidate for a person to judge, never a statement of what the law requires"}
 SUGGESTED_IN_REGULATIONS = {**SUGGESTED, "method": "subject_beside_duty_verb_in_regulations, version 1",
@@ -1372,7 +1377,7 @@ def duties(request: Request) -> Answer:
         raise ApiError(400, "kind must be law or forskrift")
     statements, measured = DUTIES_BY_KIND[kind]
     start = _offset(request)
-    rows = request.rows('SELECT c.document_id, d.title, d.short_title, d.sections, COUNT(*) AS candidates, '
+    rows = request.rows('SELECT c.document_id, d.title, d.short_title, d.sections, d.in_force_state, d.in_force_next, COUNT(*) AS candidates, '
                         "SUM(c.levels != 'fylkeskommune') AS naming_a_kommune, SUM(c.levels != 'kommune') AS naming_a_fylkeskommune "
                         'FROM "duty_candidate" AS c JOIN "document" AS d ON d.id = c.document_id WHERE d.kind = ? GROUP BY c.document_id '
                         "ORDER BY candidates DESC, c.document_id LIMIT ? OFFSET ?", (kind, request.limit + 1, start))
@@ -1381,7 +1386,7 @@ def duties(request: Request) -> Answer:
                          'COALESCE(SUM(NOT c.under_kommuneloven), 0) AS candidates_outside_kommuneloven '
                          'FROM "duty_candidate" AS c JOIN "document" AS d ON d.id = c.document_id WHERE d.kind = ?', (kind,))[0]
     return Answer(rows[: request.limit], ("duty_candidate", "document"), statements=statements, caveats=(DUTIES_ARE, measured, DUTIES_COMPARED, CURRENT_LAW_ONLY),
-                  page={"limit": request.limit, "next_after": str(start + request.limit) if more else None, **total})
+                  page={"limit": request.limit, "next_after": str(start + request.limit) if more else None, **total, "outside_counts": DUTY_OUTSIDE_COUNTS[kind]})
 
 
 def document_duties(request: Request) -> Answer:
