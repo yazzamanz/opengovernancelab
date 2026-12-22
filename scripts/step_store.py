@@ -7,7 +7,8 @@
 **What a step rests on is recorded, not listed by hand.** While the step runs, every file it opens for reading and every
 folder it lists is written down (Python's audit events, also in the processes it forks). That covers its inputs, its own
 source files and the data files beside them. Each is written down with a checksum of what it held when it was read, and must
-hold the same when the step has ended. The step's output is kept with those checksums. Next time it is
+hold the same when the step has ended. A file the step makes from nothing is no ground; one it adds to and then reads, or adds to
+as its output, keeps the step out of the store. The step's output is kept with those checksums. Next time it is
 taken from the store only when all of them have the same checksum, the command is the same, and Python and every installed
 package have the same version. Anything else runs the step.
 
@@ -138,11 +139,22 @@ class Recorder:
             path = os.path.abspath(os.fsdecode(path))
             if flags & (os.O_WRONLY | os.O_RDWR) and (flags & os.O_TRUNC or not os.path.exists(path)):
                 self._write("written", path)  # begun from nothing: what it held before can never be read
+            elif flags & os.O_WRONLY:
+                self._write("added to", path, os.path.realpath(path))  # cannot be read through this opening, but still holds the old
             else:
                 self._ground("read", path)
         elif event in ("os.listdir", "os.scandir"):
             if not isinstance(args[0], int):
                 self._ground("folder", os.path.abspath(os.fsdecode(args[0] if args[0] is not None else ".")))
+        elif event in ("os.rename", "os.link", "os.symlink"):  # what stands at the new place is what stood at the old one
+            old, new = (os.path.abspath(os.fsdecode(a)) for a in args[:2])
+            if event == "os.symlink":
+                old = os.path.abspath(os.path.join(os.path.dirname(new), os.fsdecode(args[0])))
+            if os.path.isdir(old):
+                self._write("unknown", f"a moved or linked folder, {os.path.basename(old)}")  # its files are not looked through
+            else:
+                self._ground("read", old)
+                self._write("put", new, old)
         elif event == "sqlite3.connect":  # SQLite opens its files itself, so what it reads is not seen
             self._write("database", os.path.abspath(os.fsdecode(args[0])))
         elif event in NOT_FOLLOWED:
@@ -177,10 +189,11 @@ def watch_new_programs(recorder: Recorder) -> None:
     _posixsubprocess.fork_exec = fork_exec
 
 
-def recorded(log: Path, places: Places) -> list[list[str | None]]:
+def recorded(log: Path, places: Places, outs: list[Path]) -> list[list[str | None]]:
     """[kind, path, state] of everything the step read or listed. The state is None for a place that was not there: it must still
     not be there for the output to be taken. Raises NotKept when something the step rests on cannot be told."""
     wrote: set[str] = set()
+    added_to: set[str] = set()
     rests_on: dict[tuple[str, str], str | None] = {}
     for line in log.read_text("utf-8").splitlines():
         kind, path, state = json.loads(line)
@@ -191,13 +204,21 @@ def recorded(log: Path, places: Places) -> list[list[str | None]]:
                 raise NotKept(f"the step used the database {os.path.basename(path)}")
         elif kind == "written":
             wrote.add(path)
+        elif kind == "added to":
+            if path not in wrote:
+                added_to.add(state)
+        elif kind == "put":
+            (wrote.add if state in wrote else wrote.discard)(path)
         elif (kind, path) in rests_on:
             if rests_on[kind, path] != state:  # two processes saw it differently
                 raise NotKept(f"{path} changed while the step ran")
         elif kind == "folder" or path not in wrote:  # a file the step made itself, from nothing, is no ground
             rests_on[kind, path] = state
+    for out in map(os.path.realpath, outs):
+        if any(path == out or path.startswith(out + os.sep) for path in added_to):
+            raise NotKept(f"the step added to what {out} held before")
     for (kind, path), state in rests_on.items():
-        if state_of(kind, path) != state:
+        if state_of(kind, path) != state or kind == "read" and os.path.realpath(path) in added_to:
             raise NotKept(f"{path} changed while the step ran")
     return [[kind, path, state] for (kind, path), state in rests_on.items()]
 
@@ -348,7 +369,7 @@ def main(argv: list[str] | None = None) -> int:
         sys.stdout.flush()
         if code == 0:
             try:
-                keep(entry, key, recorded(log, places), args.out, "".join(out.parts))
+                keep(entry, key, recorded(log, places, args.out), args.out, "".join(out.parts))
             except Exception as error:  # what the step made is there; only the store goes without
                 shutil.rmtree(entry, ignore_errors=True)
                 print(f"[store] {args.name}: not kept ({error})", file=sys.stderr)

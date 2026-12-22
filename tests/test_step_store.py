@@ -235,6 +235,8 @@ CHANGES_WHAT_IT_READ = {
     "replaced": "n = int(state.read_text()); new = here / 'new'; new.write_text(str(n + 1)); os.replace(new, state); say(n)",
     "written through a link": "link = here / 'link'; link.exists() or link.symlink_to(state); n = int(link.read_text()); state.write_text(str(n + 1)); say(n)",
     "appended to and then read": "state.open('a').write('1'); n = len(state.read_text()) - 1; say(n)",
+    "appended to and then read through a link": "link = here / 'link'; link.exists() or link.symlink_to(state); state.open('a').write('1'); n = len(link.read_text()) - 1; say(n)",
+    "moved over a file it made": "t = here / 't'; t.write_text(''); os.replace(state, t); n = int(t.read_text()); state.write_text(str(n + 1)); say(n)",
     "removed": "n = int(state.read_text()) if state.exists() else 2; state.unlink(missing_ok=True); say(n)",
     "a folder listed and written into": "names = sorted(os.listdir(here / 'seen')); (here / 'seen' / f'{len(names)}').write_text(''); say(len(names) + 1)",
     "its own old output": "try:\n    n = int(out.read_text())\nexcept OSError:\n    n = 0\nsay(n + 1)",
@@ -274,6 +276,24 @@ def test_a_file_the_step_makes_for_itself_is_no_ground(step):
                      "    pathlib.Path(sys.argv[1]).write_text(t.read_text())\n", "utf-8")
     command = (str(maker), str(step / "x"))
     assert "not kept" not in run(step, out="x", command=command).stderr
+    assert "taken from the store" in run(step, out="x", command=command).stderr
+
+
+def test_a_step_that_adds_to_its_own_old_output_is_not_kept(step):
+    adder = step / "code" / "adder.py"
+    adder.write_text("import sys\nwith open(sys.argv[1], 'a') as f:\n    f.write('1')\n", "utf-8")
+    (step / "x").write_text("old", "utf-8")
+    assert "not kept" in run(step, out="x", command=(str(adder), str(step / "x"))).stderr
+    run(step, out="x", command=(str(adder), str(step / "x")))
+    assert (step / "x").read_text() == "old11"
+
+
+def test_a_file_written_beside_and_moved_in_place_is_no_ground(step):
+    mover = step / "code" / "mover.py"
+    mover.write_text("import sys, os, pathlib\nout = pathlib.Path(sys.argv[1])\nnew = out.with_name('new')\nnew.write_text('made')\nos.replace(new, out)\nout.read_text()\n", "utf-8")
+    command = (str(mover), str(step / "x"))
+    assert "not kept" not in run(step, out="x", command=command).stderr
+    (step / "x").unlink()
     assert "taken from the store" in run(step, out="x", command=command).stderr
 
 
