@@ -357,6 +357,27 @@ def other_spellings(name: str) -> list[str]:
     return [*names[1:], *(re.sub(r"(?<=\w) og ", "- og ", n, count=1) for n in names if re.search(r"\w og ", n))]
 
 
+def cite_names(kind: str, lov_id: str | None, title: str | None, short_title: str | None) -> tuple[set[str], set[str]]:
+    """``citation_names`` for the lookup a reader types (``/v1/cite``), which also sees past a second short name in square
+    brackets at the end of a title: "Lov om arbeids- og velferdsforvaltningen (arbeids- og velferdsforvaltningsloven)
+    [Nav-loven]" is read by the name in brackets and by the title without either bracket (QA on PR 408).
+
+    It stands beside ``citation_names`` and not in it, because the readers that tie text to sections rest on that
+    function, and their rules are held to a version (``core/ontology/lab/reader_rules.py``).
+    """
+    own, read = citation_names(kind, lov_id, title, short_title)
+    for text in (title, short_title):
+        bare = re.sub(r"\s*\[[^\]]*\]\s*$", "", text or "")
+        if bare != (text or ""):
+            bracket = re.search(r"\(([^()]+)\)\s*$", bare)
+            if bracket:
+                read.add(name_key(bracket.group(1)))
+            if text is title:
+                read.add(name_key(re.sub(r"\s*\([^()]*\)\s*$", "", bare)))
+    read.discard("")
+    return own, read
+
+
 def match_names(name: str, documents: Iterable[tuple[Any, tuple[set[str], set[str]]]]) -> list[Any]:
     """The documents a name gives, by ``citation_names``: the first rank before the second, and a genitive s dropped
     ("matlovens") only when nothing has the name with it. Last, when still nothing has it, the same name in the other

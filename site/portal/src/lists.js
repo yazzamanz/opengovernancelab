@@ -103,7 +103,7 @@ async function formsView(outside, narrowed) {
 }
 
 // ---- duty candidates (value case 9): sections whose words may put a duty on a kommune. A draft; no row is reviewed ----
-const notReviewed = () => el("span", { class: "tag warn" }, "Ikke validert");
+const notReviewed = () => el("span", { class: "tag warn merke-ikke-validert" }, "Ikke validert");
 // From a draft to the form, with the kind set: a person who knows the field says what is right and what is not. No account is needed.
 const reviewIt = () => el("p", {}, "Kjenner du fagfeltet? ", el("a", { href: "#feedback", onclick: () => { const r = document.querySelector('#feedback-form input[value="vurdering"]'); if (r) r.checked = true; } }, "Si hva som stemmer og hva som ikke stemmer"),
   ". Det krever ingen konto. Skriv ikke navn; det du skriver, blir offentlig.");
@@ -180,7 +180,7 @@ const DUTY_NOTE = {
 };
 const dutyNote = id => DUTY_NOTE[id] ? el("p", { class: "soft" }, DUTY_NOTE[id]) : null;
 function dutyRow(r) {
-  return el("li", {}, link("duties-doc/" + enc(r.document_id), docName(r.title, r.short_title)), " ", inForceTag(r.in_force_state, r.in_force_next, kindOfId(r.document_id)),
+  return el("li", {}, link("duties-doc/" + enc(r.document_id), docName(r.title, r.short_title)), " ", inForceTag(r.in_force_state, r.in_force_next, kindOfId(r.document_id), r.in_force_decree),
     el("div", { class: "soft" }, number(r.candidates) + (r.candidates === 1 ? " kandidat" : " kandidater") + " blant " + number(r.sections) + " paragrafer · " + number(r.naming_a_kommune) + " gjelder kommunen, " + number(r.naming_a_fylkeskommune) + " fylkeskommunen"), dutyNote(r.document_id));
 }
 // The draft beside the counts others have made. The unit stands in every row: they count tasks, the draft counts sections.
@@ -206,7 +206,7 @@ async function dutiesView(asked) {
   };
   const body = await load(null, null);
   visit(kind === "law" ? "Pliktkandidater (utkast)" : "Pliktkandidater i forskrift (utkast)");
-  show(trailBar(), el("p", {}, el("span", { class: "tag draft" }, "Første utkast"), notReviewed()),
+  show(trailBar(), el("p", {}, el("span", { class: "tag draft merke-utkast" }, "Første utkast"), notReviewed()),
     el("p", { class: "overline" }, words.over), el("h1", { class: "small" }, words.title),
     el("p", { class: "lead" }, number(body.page.candidates) + " paragrafer i " + number(body.page[words.total]) + " " + words.plural + " er funnet av et program som leter etter «kommunen skal», «kommunestyret skal», «barnevernstjenesten skal» og lignende. Ingen av dem er validert av en person. Listen er et utkast til gjennomgang, ikke en oversikt over pliktene." + (words.misses || "")),
     el("p", {}, "Vis: ", kind === "law" ? el("strong", {}, "lover") : link(DUTY_KIND.law.address, "lover"), " · ", kind === "forskrift" ? el("strong", {}, "sentrale forskrifter") : link(DUTY_KIND.forskrift.address, "sentrale forskrifter")),
@@ -217,7 +217,7 @@ async function dutiesDocument(id) {
   const [doc, body] = await Promise.all([api("/documents/" + enc(id), { brief: 1 }), all("/documents/" + enc(id) + "/duties")]);
   const d = doc.data;
   visit(short(docName(d.title, d.short_title), 24) + " · pliktkandidater");
-  show(trailBar(), el("p", {}, el("span", { class: "tag draft" }, "Første utkast"), notReviewed(), " ", inForceTag(d.in_force_state, d.in_force_next, d.kind)),
+  show(trailBar(), el("p", {}, el("span", { class: "tag draft merke-utkast" }, "Første utkast"), notReviewed(), " ", inForceTag(d.in_force_state, d.in_force_next, d.kind, d.in_force_decree || d.in_force_decrees)),
     el("p", { class: "overline" }, "Paragrafer som kan legge en plikt på kommunen"), el("h1", { class: "small" }, docName(d.title, d.short_title)),
     el("p", { class: "lead" }, number(body.data.length) + " av " + number(d.sections) + " paragrafer er kandidater. Setningen programmet reagerte på, står i hver rad. Ingen er validert av en person."),
     el("p", {}, link("document/" + enc(id), d.kind === "law" ? "Åpne loven" : "Åpne forskriften"), " · ", link(DUTY_KIND[kindOfId(id)].address, DUTY_KIND[kindOfId(id)].back)),
@@ -265,7 +265,7 @@ async function supervisionView() {
   const [body, general] = await Promise.all([api("/supervision-powers", { over: "kommune", limit: 200 }), api("/supervision-powers", { over: "law", limit: 1 })]);
   const sections = new Set(body.data.map(r => r.section_id)).size;
   visit("Statlig tilsyn (utkast)");
-  show(trailBar(), el("p", {}, el("span", { class: "tag draft" }, "Første utkast"), notReviewed()),
+  show(trailBar(), el("p", {}, el("span", { class: "tag draft merke-utkast" }, "Første utkast"), notReviewed()),
     el("p", { class: "overline" }, "Mulig statlig tilsyn med kommuner"), el("h1", { class: "small" }, "Paragrafer som kan gi staten tilsyn med kommunen, eller en sanksjon mot den"),
     el("p", { class: "lead" }, number(sections) + " paragrafer i " + number(body.page.laws) + " lover er funnet av et program som leter etter ord om tilsyn, pålegg, mulkt og gebyr der en kommune eller fylkeskommune er nevnt. Ingen av dem er validert av en person."),
     supervisionMisses(general.page.rows), reviewIt(), supervisionLists(body.data), supervisionCaveats(body),
@@ -296,7 +296,7 @@ async function screeningView(by, kind) {
   const body = await load(null, null);
   const withForms = body.data.some(r => r.forms !== null && r.forms !== undefined) || body.provenance.some(p => p.input === "forms");
   visit("Hva henger det mest på");
-  show(trailBar(), el("p", {}, el("span", { class: "tag draft" }, "Første utkast"), withForms ? licenceNotConfirmed() : null),
+  show(trailBar(), el("p", {}, el("span", { class: "tag draft merke-utkast" }, "Første utkast"), withForms ? licenceNotConfirmed() : null),
     el("p", { class: "overline" }, "Første steg mot forenkling"), el("h1", { class: "small" }, "Hva henger det mest på?"),
     el("p", { class: "lead" }, "Lover og forskrifter ordnet etter én telling om gangen, størst først. Tallene sier hvor mye som er knyttet til et dokument, ikke at det bør endres."),
     el("p", { class: "soft" }, "En forskrift med hjemmel i et dokument er også et dokument som viser til det. Det første tallet er derfor en del av det andre; de to kan ikke legges sammen."),
@@ -311,7 +311,7 @@ async function screeningDocument(id, by) {
   const [doc, body] = await Promise.all([api("/documents/" + enc(id), { brief: 1 }), all("/documents/" + enc(id) + "/screening", { by })]);
   const d = doc.data, withForms = body.data.some(r => r.forms !== null && r.forms !== undefined);
   visit(short(docName(d.title, d.short_title), 26) + " · tellinger");
-  show(trailBar(), el("p", {}, el("span", { class: "tag draft" }, "Første utkast"), withForms ? licenceNotConfirmed() : null),
+  show(trailBar(), el("p", {}, el("span", { class: "tag draft merke-utkast" }, "Første utkast"), withForms ? licenceNotConfirmed() : null),
     el("p", { class: "overline" }, "Tellinger per paragraf"), el("h1", { class: "small" }, docName(d.title, d.short_title)),
     el("p", { class: "lead" }, number(body.data.length) + " av " + number(d.sections) + " paragrafer har minst én telling. Paragrafer uten noen telling står ikke i listen."),
     el("p", { class: "soft" }, "En forskrift med hjemmel i en paragraf er også et dokument som viser til den. Det første tallet er derfor en del av det andre; de to kan ikke legges sammen."),
@@ -329,7 +329,7 @@ async function screeningDocument(id, by) {
 // folded, and the fold says how long it is. The page says where it stands that it is the directorate's reading.
 const LONG_COMMENT = 1500;
 const commentLicence = body => [...new Set(body.provenance.map(p => p.attribution + ". Lisens: " + (p.licence_verified ? (p.licence || "ikke oppgitt") + " (bekreftet)."
-  : (p.licence || "ikke oppgitt").replace(/\s*\(.*\)$/, "") + " (" + licenceNote(p.licence) + ").")))].join(" ");
+  : (p.licence || "ikke oppgitt").replace(/\s*\(.*\)$/, "") + " (" + licenceNote(p.licence) + ").") + (p.retrieved_at ? " Hentet fra utgiveren " + day(p.retrieved_at) + "." : "")))].join(" ");
 const issuersOf = rows => [...new Set(rows.map(r => r.issuer))].map(i => i + "s").join(" og ");
 // The answer with some of its rows, and only the sources those rows were read from.
 const someOf = (body, rows) => ({ ...body, data: rows, provenance: body.provenance.filter(p => rows.some(r => r.input === p.input)) });

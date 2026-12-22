@@ -111,8 +111,8 @@ async function changesView() {
 function restsOn(r) {
   const parts = [];
   if (r.forms) parts.push(el("strong", {}, number(r.forms) + (r.forms === 1 ? " skjema oppgir" : " skjemaer oppgir") + " paragrafen som lovhjemmel"));
-  if (r.service_types) parts.push([number(r.service_types) + (r.service_types === 1 ? " tjenestetype er" : " tjenestetyper er") + " lest ut av den ", el("span", { class: "tag draft" }, "Ikke validert")]);
-  if (r.duty_candidates) parts.push(["mulig kommuneplikt ", el("span", { class: "tag draft" }, "Ikke validert")]);
+  if (r.service_types) parts.push([number(r.service_types) + (r.service_types === 1 ? " tjenestetype er" : " tjenestetyper er") + " lest ut av den ", el("span", { class: "tag draft merke-ikke-validert" }, "Ikke validert")]);
+  if (r.duty_candidates) parts.push(["mulig kommuneplikt ", el("span", { class: "tag draft merke-ikke-validert" }, "Ikke validert")]);
   return parts.length ? parts.map((x, i) => [i ? " · " : "", x]) : null;
 }
 const sectionWords = r => /^art\.?\s/i.test(r.section_title || "") ? sectionName(r.number) : sectionLabel(r.number, r.section_title, "art. ");
