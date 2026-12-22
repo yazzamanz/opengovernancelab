@@ -18,7 +18,7 @@ pytestmark = pytest.mark.skipif(shutil.which("node") is None, reason="node is ne
 def test_a_law_and_a_regulation_get_a_link_that_says_it_leads_to_the_whole_document():
     law = render("atLovdata", {"kind": "law", "eli": "https://lovdata.no/eli/lov/2001/01/01/1"})
     assert find(law, "a")[0]["attrs"] == {"href": "https://lovdata.no/eli/lov/2001/01/01/1", "rel": "noopener"}
-    assert text(law) == "Les hele loven hos Lovdata (lovdata.no). Det som står her, er lest fra Lovdatas åpne datasett."
+    assert text(law) == "Les hele loven hos Lovdata (lovdata.no). Lovteksten og paragrafene her er lest fra Lovdatas åpne datasett."
     assert text(render("atLovdata", {"kind": "forskrift", "eli": "https://lovdata.no/eli/forskrift/2002/02/02/2"})).startswith("Les hele forskriften hos Lovdata")
 
 

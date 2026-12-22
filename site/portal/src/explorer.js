@@ -20,12 +20,13 @@ function visit(label) {
 function forgetSeen() { trail = []; try { localStorage.removeItem(SEEN); } catch (error) { /* nothing was kept */ } }
 // The history no longer stands on the pages. The views still ask for it where it stood, and get nothing.
 function trailBar() { return null; }
-// The way out to the source (issue #405, persona task P-1): Lovdata's own address for the document, the ELI in its open data.
+// The way out to the source (issue #405, persona task P-1): Lovdata's address for the document, the ELI the build holds for it
+// (from Lovdata's open data, or for a file without one, made from the document's id in Lovdata's own form).
 // It leads to the whole law or regulation, and the words say so; the data has no address for a single section, and none is
 // made up here. A link for the reader: the page itself never asks lovdata.no for anything.
 function atLovdata(d) {
   if (!d || !/^https:\/\/lovdata\.no\/eli\/(lov|forskrift)\/[\d/]+$/.test(d.eli || "")) return null;
-  return el("p", { class: "soft source" }, el("a", { href: d.eli, rel: "noopener" }, "Les hele " + itOf(d)[0] + " hos Lovdata"), " (lovdata.no). Det som står her, er lest fra Lovdatas åpne datasett.");
+  return el("p", { class: "soft source" }, el("a", { href: d.eli, rel: "noopener" }, "Les hele " + itOf(d)[0] + " hos Lovdata"), " (lovdata.no). Lovteksten og paragrafene her er lest fra Lovdatas åpne datasett.");
 }
 const sectionName = number => sectionHead(number, "art. ");
 // The name of a section on a page that holds its title: a part is named by its label, cut short, so no chapter its
