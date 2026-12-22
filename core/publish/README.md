@@ -15,6 +15,7 @@ python -m ogl_publish serve served/<build id>.sqlite --site site/portal     # th
 | --- | --- |
 | `tables.py` | What a table is. One description checks rows, creates the database table and feeds the API document |
 | `build.py` | Inputs with licence flags, hard checks, the manifest `build.json`, the build id (a checksum of input bytes, what is stated about each input, tables, checks and this package's source), and `publish` |
+| `privacy.py` | No person, no small count of readers and no protected trait: hard checks over every table (`Build.write`) and every exported file (`export`). `cell` and `cells` write a count of readers |
 | `steps/` | One module per layer or value case. `lawgraph.py` writes `document`, `chapter`, `section`, `reference`. `euacts.py` writes `eu_act_mention`, `eu_act_document` |
 | `store.py` | Loads a build into `<build id>.sqlite`, read-only, with indexes and word search |
 | `api.py` | The WSGI application. `ROUTES` is the list of everything it answers |
@@ -132,13 +133,13 @@ What it is not: services and forms for citizens, or the kommuner's (the register
 
 ## Duty candidates for kommuner (issue #122, a draft)
 
-With `--duties` the build has `duty_candidate`: the sections of laws that this project's reader (`ogl_ontology.duties`) marks because a kommune or fylkeskommune stands as the subject right beside a verb of duty. The build script runs the reader on the graph it has just made. On the pinned packs: 416 candidates in 81 laws.
+With `--duties` the build has `duty_candidate`: the sections of laws that this project's reader (`ogl_ontology.duties`) marks because their words put a duty on a kommune or fylkeskommune, or on a body or service of one. The build script runs the reader on the graph it has just made. On the pinned packs: 514 candidates in 92 laws (416 in 81 before version 2 of the reader), and 719 in 208 central regulations, read by a method of its own.
 
-Routes: `/v1/duties` (laws by number of candidates), `/v1/documents/{id}/duties` (a law's candidates in the order of the law, each with the sentences that were marked) and `/v1/sections/{id}/duties` (one row or none). The page has the list by law, a law's candidates by chapter, and a block on a section that is a candidate. The screening counts get `duty_candidates`.
+Routes: `/v1/duties` (laws by number of candidates, or central regulations with `kind=forskrift`), `/v1/documents/{id}/duties` (a document's candidates in the order of its text, each with the sentences that were marked) and `/v1/sections/{id}/duties` (one row or none). The page has the list by law, a law's candidates by chapter, and a block on a section that is a candidate. The screening counts get `duty_candidates`.
 
 **Every row is a candidate nobody has reviewed.** `review_status` is `unreviewed` and a hard check holds it there; the class of statement is `suggested`; the page shows "Ikke validert" (the owner's term, 20 December 2026) beside every list. The figures in the caveat (`DUTIES_MEASURED`) were counted once for version 1 of the reader on a drawn sample read by two AI sessions (`core/ontology/lab/duty_pattern_test`): of 80 marked sections 70 and 71 put a duty on a kommune; of 60 unmarked sections that name a kommune, 5 and 6 did so all the same. No lawyer has judged a section. A build given rows from another version of the reader is stopped, since the figures would not be about them.
 
-What it is not: an overview of the duties of the kommuner; regulations (not read; the issue asks for a count of hits and misses on regulations before they are shown); a reading of what a duty is about; a list of services. Review through the screen of issue #96 is not built.
+What it is not: an overview of the duties of the kommuner; a list of all duties in regulations (`DUTIES_MEASURED_IN_REGULATIONS`: fewer than half are found); a reading of what a duty is about; a list of services. Review through the screen of issue #96 is not built.
 
 ## Services of kommuner and their legal basis; the catalogue's services (issue #23, a draft)
 

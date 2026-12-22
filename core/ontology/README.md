@@ -12,10 +12,11 @@ One place that builds and normalises the ids in section 2 of the contract, impor
 
 | Function | Result | Status |
 | --- | --- | --- |
-| `canonical_eli(lov_id, kind="lov")` | `https://lovdata.no/eli/lov/2011/06/24/30` | Checked against the 752 ELIs Lovdata states in the current-laws pack. Not checked for `forskrift`: no regulation pack is on main. |
+| `canonical_eli(lov_id, kind="lov")` | `https://lovdata.no/eli/lov/2011/06/24/30` | Checked against the 766 ELIs Lovdata states in the current-laws pack. Not checked for `forskrift`: no regulation pack is on main. |
 | `lov_id_from_any(ref)`, `lov_id_from_eli(eli)` | `2011-06-24-30` | Reads Lovdata URLs, ELIs, `LOV-…`/`FOR-…` document ids, `law:`/`forskrift:` node ids and written citations. |
 | `law_graph_id(lov_id, kind="lov")` | `law:2011-06-24-30`, `forskrift:2011-12-16-1256`, `law:1814-05-17-0` | A law Lovdata writes without a number gets `-0`, because that is the node id the law graph emits. Checked against every law in the pack. `law:` is what main emits. `forskrift:` is what PR #26 emits; the contract on main still says `law:` for both until that PR merges. |
-| `resolve_legal_ref(ref)` | `{eli, lov_id, section_number, granularity, status, …}` | Reads the reference only. It does not look the section up in the law graph. |
+| `resolve_legal_ref(ref)` | `{eli, lov_id, section_number, granularity, status, …}` | Reads the reference only. It does not look the section up in the law graph. `places` has the sections, chapters and points, `unread` the words it could not read. |
+| `resolve_legal_refs(text)` | `{refs, unread}` | Every document a text names with a place, such as the legal basis in a report, and the words left. |
 | `service_id(uri, identifier, source=…, host_sources=…)` | `service:altinn:ssb-vedtak` | Same result as the public-service connector; a test holds the two together. |
 | `region_id(klass, code, valid_from)` | `region:131:0301@2026-01-01` | Proposed in issue #5. Written on kommune profiles (`groups/`). |
 | `budget_id(year, kapittel, post)` | `budget:state:2025:0571:60` | Proposed here. No emitter. |
@@ -302,9 +303,11 @@ The value cases that end in "who is affected" need a list of the services a komm
 python -m ogl_ontology.duties GRAPH.json --out /tmp/duty
 ```
 
-It writes `kommune_duty_sections.jsonl` and a report. On the packs of December 2026 it marks 416 sections in 81 laws. Opplæringslova has most (66), then plan- og bygningsloven (50) and helse- og omsorgstjenesteloven (33).
+It writes `kommune_duty_sections.jsonl` and a report. With version 2 of the reader it marks 514 sections in 92 laws of the December 2026 packs. Opplæringslova has most (69), then plan- og bygningsloven (56), barnevernsloven (49) and kommuneloven (41).
 
-**A marked section is a candidate for an editor.** It is not a service and not a link. The reader looks for a kommune right beside a verb of duty and knows nothing more.
+**Central regulations** are read with the same words, as a method of its own (`duties/regulations.py`, issue #122): 719 sections in 208 regulations. The figures below are for laws. For regulations, two AI sessions read 160 drawn sections: 72 and 73 of 80 marked sections put a duty on a kommune, and so do 21 and 24 of 80 that are not marked, so it finds fewer than half (`lab/duty_regulation_test/`).
+
+**A marked section is a candidate for an editor.** It is not a service and not a link. The reader looks for a kommune, or a body or service of one, in five forms of words and knows nothing more.
 
 **How good it is, measured before anyone builds on it.** The reader was committed first, then the draw and the two questions. Then two readers judged 189 sections each: the builder session, which wrote the method, and the QA session, which did not see the builder's answers. The citations from the KOSTRA guide, and a mark for sections that give a right without a duty in words, were added together with the builder's answers and not before.
 
@@ -323,6 +326,17 @@ python core/ontology/lab/run_duty_pattern_test.py count GRAPH.json --out /tmp/du
 | Sections the KOSTRA guide cites that put a duty on a kommune, and how many are marked | 3 of 5 | 3 of 6 |
 
 The two readers agree on duty in 168 of the 170 drawn sections (kappa 0.98), and on duty and kind in 157. On the 19 guide sections they agree in 18. The range on how much the reader marks moves only with the unmarked sample of 60.
+
+The table is for version 1. **Version 2 (issue #254)** also reads bodies and services of the kommune (kommunestyret, barnevernstjenesten), a passive that names the kommune, a kommune first in a list of subjects, and the present tense of giving, paying and carrying out. It keeps all 416 and adds 98. The builder session and a QA reader, which did not see the builder's answers, each judged all 98 and a new draw of 60 unmarked sections. The builder had seen most of the 98 while writing the reader, so they are not a test on unseen sections. The two agree on duty in 155 of 158 (kappa 0.96).
+
+| Question (21 December 2026, the wider definition; builder / QA) | Version 1 | Version 2 |
+|---|---|---|
+| Marked sections | 416 in 81 laws | 514 in 92 laws |
+| Of the 98 new, how many put a duty on a kommune? | | 96 / 97 |
+| Of all marked, how many put a duty on a kommune? | 71 / 71 of 80 drawn (0.89) | about 465 / 466 of 514 (0.90 / 0.91, range 0.83 to 0.95) |
+| Of unmarked sections that name a kommune or a body of one, how many put a duty on one all the same? | | 5 / 7 of 60 |
+| Of the duty sections that name a kommune or a body of one, how much does the reader mark? | 0.58 / 0.53 | 0.73 (range 0.56 to 0.87) / 0.66 (range 0.51 to 0.80) |
+| Sections the KOSTRA guide cites that put a duty on a kommune, and how many are marked | 3 of 5 / 3 of 6 | 5 of 5 / 5 of 6 |
 
 **What this means for the list of services.** Two things, and both say the reader is a start and not enough.
 

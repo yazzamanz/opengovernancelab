@@ -1,0 +1,48 @@
+{
+ "type": "labelled_counts",
+ "method": "subject_beside_duty_verb_in_regulations",
+ "counts": [
+  {
+   "method_version": 1,
+   "rests_on": {
+    "subject_beside_duty_verb": 2
+   },
+   "labelled_on": "2026-12-22",
+   "sample": "e2cfcfdcea7fb4ac5d6473b8c2556c3efd26ce1428dbd9529ee726e89be47e61",
+   "labels": {
+    "builder": "9ab6a11066655c06f318270ad45fc22149dd332e1e1d4fa5b947b8a3e43076cf",
+    "qa": "1f8d5c74cebfbc439447ed72dc6ad3035617a5a242aa324e8ee817b7725a1a0f"
+   },
+   "pool": {
+    "marked": 719,
+    "unmarked_naming_a_kommune_or_its_body": 2760
+   },
+   "figures": {
+    "builder": {
+     "marked": {
+      "yes": 72,
+      "labelled": 80,
+      "drawn": 80
+     },
+     "unmarked": {
+      "yes": 21,
+      "labelled": 80,
+      "drawn": 80
+     }
+    },
+    "qa": {
+     "marked": {
+      "yes": 73,
+      "labelled": 80,
+      "drawn": 80
+     },
+     "unmarked": {
+      "yes": 24,
+      "labelled": 80,
+      "drawn": 80
+     }
+    }
+   }
+  }
+ ]
+}

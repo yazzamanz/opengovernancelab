@@ -21,7 +21,7 @@ CSS = (SRC / "explore.css").read_text("utf-8")
 def test_the_view_is_in_the_page_and_opens_at_its_own_address():
     joined = page(ROOT / "site" / "portal")
     assert "const exploreView" in joined and "#xp{" in joined.replace(" ", "")
-    assert '<a href="#utforsk">Utforsk</a>' in joined
+    assert '<a href="#utforsk" data-menu="utforsk">Utforsk</a>' in joined
     assert 'if (name === "utforsk") { exploreView.open(); return; }' in joined and "exploreView.close();" in joined
     # the part is defined before the router that calls it runs
     assert joined.index("const exploreView") < joined.index("function route()")

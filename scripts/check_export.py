@@ -57,9 +57,11 @@ def main(argv: list[str]) -> int:
         requests += [("/screening", {"limit": 200}), ("/screening", {"by": "acts_in_notes", "kind": "law", "limit": 200}),
                      ("/screening", {"by": "referring_documents", "limit": 200, "after": "200"}), (f"/documents/{most}/screening", {"by": "referring_documents", "limit": 200})]
     if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'duty_candidate'").fetchone():
-        law, a_section = db.execute('SELECT document_id, MIN(section_id) FROM "duty_candidate" GROUP BY document_id ORDER BY COUNT(*) DESC, document_id LIMIT 1').fetchone()
-        requests += [("/duties", {"limit": 200}), (f"/documents/{law}/duties", {"limit": 200}), (f"/sections/{a_section}/duties", {}),
-                     ("/screening", {"by": "duty_candidates", "limit": 200})]
+        for kind in ("law", "forskrift"):
+            most = db.execute('SELECT c.document_id, MIN(c.section_id) FROM "duty_candidate" AS c JOIN "document" AS d ON d.id = c.document_id WHERE d.kind = ? '
+                              'GROUP BY c.document_id ORDER BY COUNT(*) DESC, c.document_id LIMIT 1', (kind,)).fetchone()
+            requests += [("/duties", {"kind": kind, "limit": 200}), (f"/documents/{most[0]}/duties", {"limit": 200}), (f"/sections/{most[1]}/duties", {})]
+        requests += [("/duties", {"limit": 200}), ("/screening", {"by": "duty_candidates", "limit": 200})]
     whole = []  # routes whose whole answer must be the same from the folder and from the database
     if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'act_origin'").fetchone():
         noted = db.execute('SELECT c.section_id, c.document_id FROM "section_change" AS c JOIN "act_origin" AS o ON o.act_id = c.act_id WHERE c.section_id IS NOT NULL '
@@ -145,6 +147,8 @@ def main(argv: list[str]) -> int:
             if "referred-by" in route:
                 if mine["page"]["total_by_type"] != theirs["page"]["total_by_type"]:
                     wrong.append(f"{route}: totals per type differ")
+            elif route == "/duties" and any(mine["page"].get(k) != theirs["page"].get(k) for k in ("candidates", "candidates_outside_kommuneloven", "laws", "regulations")):
+                wrong.append(f"{route} {params}: the totals differ")
             elif "forms" in route or route == "/changes" or "screening" in route or route.endswith("duties"):
                 # the folder's reader pages by position and the API by key, so the cursors are not compared
                 if mine["data"] != theirs["data"] or mine.get("caveats_nb") != theirs.get("caveats_nb") or mine.get("provenance") != theirs.get("provenance"):

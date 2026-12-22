@@ -75,7 +75,11 @@ edge_types:
     from: [law, forskrift, chapter, section, paragraph]
     to: [chapter, section, paragraph, condition]
   HJEMLER:
-    description: Regulation or provision authorizes / is grounded in another provision.
+    description: A regulation is issued under another provision, as its own header states it (basedOn).
+    from: [section, paragraph, law, forskrift]
+    to: [section, law, forskrift, reference]
+  HJEMMEL_IN_TEXT:  # not a Vedlegg A type; split from HJEMLER in issue #174
+    description: The words "hjemmel i" in running text name another provision. Mostly a mention, not the provision's own basis; never read as issued under.
     from: [section, paragraph, law, forskrift]
     to: [section, law, forskrift, reference]
   HENVISER_TIL:
@@ -112,7 +116,11 @@ graph_document:
     required: [id, type]
   edge:
     required: [id, type, from, to]
-    optional: [evidence, valid_from, valid_to]
+    # place (HENVISER_TIL from a document only): the link stands outside the document's sections, in the remarks to it
+    # (remarks) or elsewhere, as in the words before the first section, a delegation or an annex (outside_sections) (issue #312).
+    # own_section_number (HENVISER_TIL only): the link goes to another document, its words name none, and the document it
+    # stands in has a section with this number (issue #313). A mark; the edge goes where the source's link goes.
+    optional: [evidence, valid_from, valid_to, own_section_number, place]
 
 id_conventions:
   law: "law:{lov_id}"

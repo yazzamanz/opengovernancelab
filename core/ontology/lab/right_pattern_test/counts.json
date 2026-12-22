@@ -4,9 +4,7 @@
  "counts": [
   {
    "method_version": 1,
-   "rests_on": {
-    "subject_beside_duty_verb": 1
-   },
+   "rests_on": {},
    "labelled_on": "2026-12-19",
    "sample": "582c4ea67e8b1f06b527ff43ff3c169b79303d7db98775225da0166371d32ed4",
    "labels": {
