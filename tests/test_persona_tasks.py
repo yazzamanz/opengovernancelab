@@ -105,9 +105,18 @@ def test_each_miss_the_live_portal_had_is_found_and_said_in_words(tmp_path: Path
     assert ("FAIL", "the KOSTRA table number is on the section's page", "KOSTRA is not named on the page") in said["P-2"]
     assert said["P-3"][0][0] == "FAIL" and said["P-3"][0][2].startswith("neither; the page opens with: 24 treff")
     assert ("ok", "the laws and regulations that refer to it are counted on its page", "135 dokumenter viser til paragrafen") in said["P-4"]
-    assert ("FAIL", "the kommune cost tables that bear on the area are reached from its page", "no link to a service area or a KOSTRA table") in said["P-4"]
+    assert ("FAIL", "its page leads to the service areas it is tied to, or says that the data ties it to none", "no link to a service area, and no words that there is none") in said["P-4"]
     assert said["P-5"][0][0] == "not judged" and "cannot tell whether a model wrote" in said["P-5"][0][2]
     assert "0 of 5 tasks pass, 4 fail, 1 not judged" in done.stdout
+
+
+@needs_browser
+def test_a_section_tied_to_no_service_area_passes_when_the_page_says_so_in_plain_words(tmp_path: Path):
+    """The pass mark of P-4 as changed on 22 Dec 2026: no cost table is asked of a section the data ties to no service area."""
+    views = {**PASSING, "section/d28": "<h1>§ 28</h1><p>Steder i 135 dokumenter viser til paragrafen.</p><p>Paragrafen er ikke koblet til noe tjenesteområde i dataene, så det står ingen kostnadstall her.</p>"}
+    done, out = _run(tmp_path / "none", views, "--only", "P-4")
+    assert done.returncode == 0 and out["P-4"]["verdict"] == "ok"
+    assert out["P-4"]["checks"][-1]["saw"].startswith("«Paragrafen er ikke koblet til noe tjenesteområde i dataene")
 
 
 @needs_browser

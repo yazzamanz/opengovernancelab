@@ -98,10 +98,12 @@ export const TASKS = [
       const section = cited(hits, "forvaltningsloven", "28");   // the first is the law in force
       if (!section) return [unjudged("forvaltningsloven § 28 is found", "the search did not answer with a way to § 28")];
       const page = await go(section.href.slice(1));
-      const refers = page.text.match(/(\d[\d\s\u00a0]*)\s+dokumenter viser til paragrafen/), cost = first(page, l => inside("service-area")(l) || inside("kostra")(l));
+      const refers = page.text.match(/(\d[\d\s\u00a0]*)\s+dokumenter viser til paragrafen/), area = first(page, l => inside("service-area")(l));
+      // The pass mark as changed on 22 Dec 2026: the way to the cost tables, or the plain words that the data ties the section to no service area.
+      const none = page.text.match(/[^.\n]*ikke koblet til noe tjenesteområde i dataene[^.\n]*\./);
       return [ok("forvaltningsloven § 28 is found", "«" + cut(section.text, 60) + "»"),
         given("the laws and regulations that refer to it are counted on its page", !!refers && Number(refers[1].replace(/\D/g, "")) > 0, refers ? cut(refers[0], 80) : "no count of documents that refer to it"),
-        given("the kommune cost tables that bear on the area are reached from its page", !!cost, cost ? "link «" + cut(cost.text, 60) + "»" : "no link to a service area or a KOSTRA table")];
+        given("its page leads to the service areas it is tied to, or says that the data ties it to none", !!area || !!none, area ? "link «" + cut(area.text, 60) + "»" : none ? "«" + cut(none[0], 110) + "»" : "no link to a service area, and no words that there is none")];
     } },
   { id: "P-5", who: "Any user", asks: "Was this written by a model?", need: "R-12",
     async walk(go) {

@@ -69,7 +69,9 @@ Find plan- og bygningsloven § 25-1 and the KOSTRA figure for byggtilsyn for one
 Search for barnevernloven § 4-5 (1992). Pass: the portal says the law is replaced and points to barnevernsloven (2021), or says plainly that it cannot.
 
 **P-4 Utreder in a ministry: "Who is hit if we change this section?"** (R-09, R-10)
-Pick forvaltningsloven § 28. Pass: in under ten minutes the adviser finds the laws and regulations that refer to it, and the kommune cost tables that bear on the area, without leaving the portal.
+Pick forvaltningsloven § 28. Pass: in under ten minutes the adviser finds the laws and regulations that refer to it without leaving the portal. For cost, the page either leads to the service areas the section is tied to in the data, with their kommune cost tables, or says plainly that the section is tied to no service area in the data and so has no cost figures.
+
+*Changed 22 Dec 2026.* The pass mark first asked for "the kommune cost tables that bear on the area". Forvaltningsloven § 28 is tied to no service area, so that could not be met for the note's own example, and a cost table set beside it would be a measured figure saying something it does not (AGENTS.md rule 5). Decided by the operator session on 22 Dec 2026; the owner had told the UI session to take open questions to the team. The page says only what the data holds: it does not call the section a general rule, which is a legal reading.
 
 **P-5 Any user: "Was this written by a model?"** (R-12)
 Open any summary or proposal text. Pass: it says it was made by AI and has not been checked by a person, where that is so.
@@ -94,7 +96,7 @@ A program reads words on a page. A pass means the pass mark's own words are met;
 | P-1 | FAIL | Three of four checks hold: a kommune's page leads to the duty candidates, § 3-2 is on the list for helse- og omsorgstjenesteloven, and the page says no row is validated. No section links to Lovdata. |
 | P-2 | FAIL | Plan- og bygningsloven § 25-1 is found. Its page names no KOSTRA table and no year. |
 | P-3 | FAIL | The search for barnevernloven § 4-5 gives 24 hits from the word search. The page does not say the 1992 law is replaced, and does not say that it cannot. |
-| P-4 | FAIL | Forvaltningsloven § 28 is found and 135 documents that refer to it are counted. No kommune cost table is reached from its page. |
+| P-4 | FAIL | Forvaltningsloven § 28 is found and 135 documents that refer to it are counted. Its page leads to no service area and does not say that it is tied to none. (Judged by the pass mark as changed on 22 Dec; by the first wording it failed too.) |
 | P-5 | ok | A service type's page says its reasoning was written by a KI session, and "Ikke validert". |
 
 The figures are the script's reading on that day and are not kept up to date here; run it to see today's.
