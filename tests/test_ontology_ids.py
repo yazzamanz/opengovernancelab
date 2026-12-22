@@ -600,3 +600,10 @@ def test_the_regulation_builder_reads_a_title_far_into_a_long_header(tmp_path):
     assert record["names"] == {"2004-06-01-931": ["Forskrift om prøver", None]}
     builder.write_regulations(record, tmp_path / "out.json")
     assert json.loads((tmp_path / "out.json").read_text("utf-8")) == record
+
+
+def test_a_chapter_keeps_its_letter_written_with_a_space_or_after_a_roman_number():
+    # Issue #323: "kapittel 5 a" is not chapter 5. Laws write such chapters "Kapittel 5 a." and "Kap. II A.".
+    assert resolve_legal_ref("folketrygdloven kapittel 11 a")["places"] == [{"chapter": "11a"}]
+    assert resolve_legal_ref("veglova kapittel II A")["places"] == [{"chapter": "IIA"}]
+    assert resolve_legal_ref("folketrygdloven kapittel 11 o.l.")["places"] == [{"chapter": "11"}]
