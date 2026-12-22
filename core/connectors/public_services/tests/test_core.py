@@ -40,8 +40,20 @@ def test_authority_id_and_name_come_from_the_linked_record(records):
             "id": "974760673",
             "id_scheme": "no-orgnr",
             "name": {"und": "REGISTERENHETEN I BRØNNØYSUND"},
+            "organisation_form": None,
         }
     ]
+
+
+# As Felles datakatalog states it for Brønnøy kommune, read on 22 December 2026.
+ORG_TYPE = "https://raw.githubusercontent.com/Informasjonsforvaltning/organization-catalog/main/src/main/resources/ontology/org-type.ttl#"
+
+
+@pytest.mark.parametrize(("stated", "form"), [(["KOMM"], "KOMM"), (["KOMM", "ORGL"], None), ([], None)])
+def test_the_organisation_form_is_the_one_the_source_states_and_never_chosen(stated, form):
+    """Issue #191: a kommune is told by the catalogue's own statement, not by the body's name."""
+    rows = fdk_rows() + [(ORG + "974760673", v.ROV_ORG_TYPE, uri(ORG_TYPE + code)) for code in stated]
+    assert build(rows)[0][0]["competent_authority"][0]["organisation_form"] == form
 
 
 def test_contact_point_details(records):

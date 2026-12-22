@@ -291,7 +291,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
     has_services = api._has_table(db, "service_type")
     if has_services:
         writer.write("data/service_types.json", api.service_types_of(db))
-        writer.write("data/catalogue_services.json", [dict(r) for r in db.execute('SELECT * FROM "catalogue_service" ORDER BY id')])
+        writer.write("data/catalogue_services.json", api.catalogue_services_of(db))
         # The slice the Explore view draws (issue #185): the same function the API's /v1/explore answers with.
         writer.write("data/explore.json", {"build": manifest["build_id"], **api.explore_graph(db)})
 
@@ -309,6 +309,11 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
     has_duties = bool(_rows(db, "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'duty_candidate'"))
     if has_duties:
         writer.write("data/duties.json", [api._duty(dict(r)) for r in db.execute(api.DUTY_ROW + " ORDER BY c.document_id, s.ordinal")])
+
+    # --- sections that ask a kommune to report, document or keep a register: every row, those of laws first (only when the build has them) ---
+    has_reporting = api._has_table(db, "reporting_duty")
+    if has_reporting:
+        writer.write("data/reporting_duties.json", [api._reporting(dict(r)) for r in db.execute(api.REPORTING_ROW + api.REPORTING_ORDER)])
 
     # --- supervision and sanctions a kommune can meet: every row, those over a kommune first (only when the build has them) ---
     has_supervision = api._has_table(db, "supervision_power")
@@ -363,6 +368,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "document_screening": [api.SCREENING_IS, api.SCREENING_OVERLAP, api.SCREENING_LIMITS] + ([api.FORMS_LICENCE] if has_forms else []) + ([api.DUTIES_ARE] if has_duties else []),
         **{"duties" + mark: [api.DUTIES_ARE, api.DUTIES_BY_KIND[kind][1], api.DUTY_KINDS_ARE, api.DUTIES_COMPARED, api.CURRENT_LAW_ONLY] for kind, mark in duty_marks},
         **{"document_duties" + mark: [api.DUTIES_ARE, api.DUTIES_BY_KIND[kind][1], api.DUTY_KINDS_ARE] for kind, mark in duty_marks},
+        "reporting_duties": ([api.REPORTING_IS, api.REPORTING_MEASURED, api.CURRENT_LAW_ONLY] if has_reporting else []),
         "supervision_powers": ([api.SUPERVISION_IS, api.SUPERVISION_MEASURED, api.CURRENT_LAW_ONLY] if has_supervision else []),
         "forms": [api.FORMS_ARE, api.FORMS_LICENCE],
         "forms_list": [api.FORMS_ARE, api.FORMS_LICENCE],
@@ -380,7 +386,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
                        "document_origin": provenance(*origin_tables, "document"),
                        **({"changed_sections": provenance(*api.CHANGED_TABLES), "document_changed_sections": provenance(*api.CHANGED_TABLES)} if has_changed else {}),
                        "service_types": provenance(*api.SERVICE_TYPE_TABLES), "service_type": provenance(*api.SERVICE_TYPE_TABLES),
-                       "catalogue_services": provenance("catalogue_service"),
+                       "catalogue_services": provenance(*api.CATALOGUE_TABLES),
                        **({"regelide_services": provenance(*api.REGELIDE_TABLES), "regelide_section": provenance(*api.REGELIDE_TABLES)} if has_regelide else {}),
                        **({"kostra_functions": provenance(*api.kostra_tables(db))} if has_kostra else {}),
                        "service_areas": provenance(*api.area_tables(db)), "service_area": provenance(*api.area_tables(db)),
@@ -389,6 +395,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
                        "law_decisions": provenance("storting_case_decision", "storting_case"), "law_decision": provenance("storting_case_decision", "storting_case", "storting_vote"),
                        **{"duties" + mark: provenance("duty_candidate", "document") for _, mark in duty_marks},
                        **{"document_duties" + mark: provenance("duty_candidate", "section") for _, mark in duty_marks},
+                       **({"reporting_duties": provenance("reporting_duty", "section")} if has_reporting else {}),
                        **({"supervision_powers": provenance("supervision_power", "section")} if has_supervision else {}),
                        "screening": provenance("document_indicator", "document"), "document_screening": provenance("section_indicator", "section"), "forms_list": provenance("form"),
                        "forms": provenance("form_link", "form"), "form": provenance("form", "form_link"), "forms_outside": provenance("form_link", "form"), "form_links": provenance("form_link", "form"),
@@ -400,6 +407,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "has_duties": has_duties,
         "duty_kinds_tested": {k: {"right_in_test": sorted(v[:2]), "read_in_test": v[2]} for k, v in api.DUTY_KINDS_TESTED.items()} if has_duties else None,
         "duty_outside_counts": api.DUTY_OUTSIDE_COUNTS if has_duties else None,
+        "has_reporting_duties": has_reporting,
         "has_supervision_powers": has_supervision,
         "has_origin": has_origin,
         "has_law_cases": has_cases,
@@ -414,10 +422,10 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "caveats_nb": {kind: [api.NORWEGIAN.get(c) or local.get(c) or c for c in lines] for kind, lines in caveats.items()},
         "statements": {"references": api.ASSERTED, "eu_acts": api.EU_STATEMENTS, "changes": api.ASSERTED, "section_changes": api.ASSERTED,
                        "document_changes": api.ASSERTED, "document_origin": api.ASSERTED, "law_decisions": api.ASSERTED, "law_decision": api.ASSERTED, "service_areas": api.CURATED, "service_area": api.CURATED, "service_types": api.CURATED_TYPES, "service_type": api.CURATED_TYPES,
-                       "catalogue_services": api.ASSERTED, "regelide_services": api.REGELIDE_STATEMENTS, "regelide_section": api.REGELIDE_STATEMENTS, "kostra_functions": api.KOSTRA_STATEMENTS, "changed_sections": api.CHANGED_STATEMENTS, "document_changed_sections": api.CHANGED_STATEMENTS,
+                       "catalogue_services": api.CATALOGUE_STATEMENTS, "regelide_services": api.REGELIDE_STATEMENTS, "regelide_section": api.REGELIDE_STATEMENTS, "kostra_functions": api.KOSTRA_STATEMENTS, "changed_sections": api.CHANGED_STATEMENTS, "document_changed_sections": api.CHANGED_STATEMENTS,
                        "service_area_kommuner": api.COUNTED_FROM_SSB, "service_area_kommune": api.FORECAST_STATEMENTS, "screening": api.COUNTED, "document_screening": api.COUNTED, "forms": api.FORMS_STATEMENTS, "forms_list": api.FORMS_STATEMENTS, "form": api.FORMS_STATEMENTS,
                        "forms_outside": api.FORMS_STATEMENTS, "form_links": api.FORMS_STATEMENTS, "explore": api.EXPLORE_STATEMENTS,
-                       "section_comments": api.ASSERTED, "supervision_powers": api.SUPERVISION_SUGGESTED,
+                       "section_comments": api.ASSERTED, "supervision_powers": api.SUPERVISION_SUGGESTED, "reporting_duties": api.REPORTING_SUGGESTED,
                        **{name + mark: api.DUTIES_BY_KIND[kind][0] for name in ("duties", "document_duties") for kind, mark in duty_marks}},
         "notes": manifest["notes"],
         "tables": [{k: t[k] for k in ("table", "rows", "sha256")} for t in manifest["tables"]],

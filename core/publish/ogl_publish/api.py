@@ -823,13 +823,17 @@ COUNTED_FROM_SSB = {"link_class": "asserted", "review_status": None, "meaning": 
 SERVICE_TYPES_ARE = ("A service type is a kind of service a kommune or fylkeskommune provides, written down by this project from the text of the law: "
                      "who receives it, and the sections it is read from, each with a role (the right, the duty, who is responsible). The list was "
                      "drafted by an AI session. No person who knows the field has gone through it, and no lawyer has judged an entry: it is a draft "
-                     "for a person to go through, not an overview of what kommuner must provide. It is not complete: seventeen laws were gone "
-                     "through, and not every service of those laws has an entry. A basis whose section is not in the data is not thereby repealed.")
+                     "for a person to go through, not an overview of what kommuner must provide. It is not complete: only some laws were gone "
+                     "through, and not every service of those laws has an entry. Some entries rest on a central regulation. The registered services "
+                     "beside an entry are those a kommune has put in Felles datakatalog; that they belong to the entry is this project's reading, "
+                     "not reviewed and not stated by the kommune. A basis whose section is not in the data is not thereby repealed.")
 CATALOGUE_IS = ("A catalogue service is what a public body itself has registered in Felles datakatalog (data.norge.no): the name of the service and "
                 "the body responsible. Nearly none of them state a legal basis, and none is made up here. The few that do are reporting forms; "
                 "their bases are shown with the forms from Oppgaveregisteret. The catalogue is not a full list of public services: a body that "
-                "has registered nothing is not in it, and most entries are digital services registered through Altinn.")
-SERVICE_TYPE_TABLES = ("service_type", "service_type_basis", "section", "chapter", "document")
+                "has registered nothing is not in it, and most entries are digital services registered through Altinn. For the services kommuner "
+                "have registered, this project has written down which of its draft service types each belongs to, or why it has none: that is the "
+                "project's reading, not reviewed and not in the catalogue. Few kommuner have registered any.")
+SERVICE_TYPE_TABLES = ("service_type", "service_type_basis", "service_type_catalogue_service", "catalogue_service", "section", "chapter", "document")
 BASIS_ROW = ('SELECT b.service_type_id, b.ordinal, b.role, b.ref, b.section_id, b.document_id, b.in_build, s.number AS section_number, s.title AS section_title, s.chapter_id, '
              'd.title AS document_title, d.short_title AS document_short_title FROM "service_type_basis" AS b '
              'LEFT JOIN "section" AS s ON s.id = b.section_id LEFT JOIN "document" AS d ON d.id = b.document_id')
@@ -882,7 +886,11 @@ def service_types_of(db: sqlite3.Connection, where: str = "", args: tuple[Any, .
         chapters.update((r["id"], r) for r in map(dict, db.execute(f'SELECT id, document_id, number, title FROM "chapter" WHERE id IN ({marks})', part)))
         for r in map(dict, db.execute(f'SELECT id, chapter_id, number, title FROM "section" WHERE chapter_id IN ({marks}) ORDER BY document_id, ordinal', part)):
             sections.setdefault(r.pop("chapter_id"), []).append(r)
-    return [dict(r, kostra_functions=json.loads(r["kostra_functions"]), legal_basis=bases.get(r["id"], []),
+    registered: dict[str, list[dict[str, Any]]] = {}
+    for row in map(dict, db.execute('SELECT t.service_type_id, c.id, c.title, c.authority_name, c.catalogue_page FROM "service_type_catalogue_service" AS t '
+                                    'JOIN "catalogue_service" AS c ON c.id = t.catalogue_service_id ORDER BY t.service_type_id, c.authority_name, c.title, c.id')):
+        registered.setdefault(row.pop("service_type_id"), []).append(row)
+    return [dict(r, kostra_functions=json.loads(r["kostra_functions"]), legal_basis=bases.get(r["id"], []), registered_services=registered.get(r["id"], []),
                  chapters=_chapters_of(bases.get(r["id"], []), sections, chapters))
             for r in map(dict, db.execute(f'SELECT * FROM "service_type" {where} ORDER BY id', args))]
 
@@ -1113,17 +1121,33 @@ def explore(request: Request) -> Answer:
     return Answer(explore_graph(request.db), EXPLORE_TABLES, statements=EXPLORE_STATEMENTS, caveats=(EXPLORE_IS, SERVICE_TYPES_ARE, CURRENT_LAW_ONLY))
 
 
+CATALOGUE_TABLES = ("catalogue_service", "service_type_catalogue_service", "service_type")
+CATALOGUE_STATEMENTS = {"link_class": "asserted", "review_status": None,
+                        "meaning": "the service, the body and its organisation form are stated by the catalogue; project_reading, left_out_reason and "
+                                   "service_types are this project's draft, with a class and a review status of their own on each service type"}
+
+
+def catalogue_services_of(db: sqlite3.Connection, where: str = "", args: tuple[Any, ...] = (), tail: str = "") -> list[dict[str, Any]]:
+    """The catalogue's services in the order of their ids, each with the draft service types the project ties it to (issue #191)."""
+    ties: dict[str, list[dict[str, Any]]] = {}
+    for row in map(dict, db.execute('SELECT c.catalogue_service_id, t.id, t.label, c.link_class, c.review_status FROM "service_type_catalogue_service" AS c '
+                                    'JOIN "service_type" AS t ON t.id = c.service_type_id ORDER BY c.catalogue_service_id, t.id')):
+        ties.setdefault(row.pop("catalogue_service_id"), []).append(row)
+    return [dict(r, service_types=ties.get(r["id"], [])) for r in map(dict, db.execute(f'SELECT * FROM "catalogue_service" {where} ORDER BY id {tail}', args))]
+
+
 def catalogue_services(request: Request) -> Answer:
     """The services public bodies have registered in Felles datakatalog, in the order of their ids."""
     _has_services(request.db)
-    sql, args = 'SELECT * FROM "catalogue_service" WHERE 1 = 1', []
+    where, args = "", []
     if authority := request.get("authority"):
-        sql, args = sql + " AND authority_name = ?", [authority]
+        where, args = "WHERE authority_name = ?", [authority]
     start = _offset(request)
-    rows = request.rows(sql + " ORDER BY id LIMIT ? OFFSET ?", [*args, request.limit + 1, start])
+    rows = catalogue_services_of(request.db, where, (*args, request.limit + 1, start), "LIMIT ? OFFSET ?")
     more = len(rows) > request.limit
-    total = request.rows('SELECT COUNT(*) AS services, SUM(legal_bases_stated > 0) AS stating_a_legal_basis, COUNT(DISTINCT authority_name) AS bodies FROM "catalogue_service"')[0]
-    return Answer(rows[: request.limit], ("catalogue_service",), statements=ASSERTED, caveats=(CATALOGUE_IS,),
+    total = request.rows('SELECT COUNT(*) AS services, SUM(legal_bases_stated > 0) AS stating_a_legal_basis, COUNT(DISTINCT authority_name) AS bodies, '
+                         "SUM(project_reading IS NOT NULL) AS registered_by_kommuner, SUM(COALESCE(project_reading, '') = 'service_type') AS of_them_with_a_service_type FROM \"catalogue_service\"")[0]
+    return Answer(rows[: request.limit], CATALOGUE_TABLES, statements=CATALOGUE_STATEMENTS, caveats=(CATALOGUE_IS,),
                   page={"limit": request.limit, "next_after": str(start + request.limit) if more else None, **total})
 
 
@@ -1505,6 +1529,61 @@ def section_supervision_powers(request: Request) -> Answer:
                   caveats=(SUPERVISION_IS, SUPERVISION_MEASURED, CURRENT_LAW_ONLY))
 
 
+REPORTING_IS = ("A row is a section of a law or a central regulation where a program found words that may make a kommune or fylkeskommune report (give a report, or give a state "
+                "body data or a notice), document what is done, or keep a register. The program reads only the sentences this project's duty reader has marked, and only the words. "
+                "recipients says who the words name as the one who gets it, not who uses it. Whether a state body already has the data is not known here. Accounts, budgets, "
+                "plans and sending on an application or a complaint are not read. No row is reviewed, and no lawyer has judged a section.")
+REPORTING_MEASURED = ("Measured on 22 December 2026, for version 1 of the program, by two AI sessions that read apart, one of them the session that wrote it. The test is on half of all "
+                      "sections; the writer says that the rules were written from the other half only, and nothing but its word shows that. All 52 marked sections in the test half were "
+                      "read: 51 and 52 ask a kommune for one of the three. The list lacks much: of 40 drawn sections that the duty reader marks and this list does not have, and that "
+                      "have a word of reporting, documents, notices or registers, 13 and 17 ask for one of the three. Scaled up, about 56 or 73 sections in that half are not on the "
+                      "list (the range is about 35 to 196), against the 52 that are: about as many as it has, or more. Of 40 drawn sections with such a word that the duty reader does "
+                      "not mark, neither found any; that does not show that there are none.")
+REPORTING_SUGGESTED = {"link_class": "suggested", "review_status": "unreviewed", "method": "reporting_words_in_a_kommune_duty, version 1",
+                       "meaning": "found by this project's program from the words of the law; a candidate for a person to judge, never a statement of what the law requires"}
+REPORTING_ROW = ('SELECT p.*, s.number AS section_number, s.title AS section_title, s.ordinal, d.title AS document_title, d.short_title AS document_short_title, d.kind AS document_kind '
+                 'FROM "reporting_duty" AS p JOIN "section" AS s ON s.id = p.section_id JOIN "document" AS d ON d.id = p.document_id')
+REPORTING_ORDER = " ORDER BY d.kind DESC, p.document_id, s.ordinal, p.id"  # those of laws first
+
+
+def _has_reporting(request: Request) -> None:
+    if not _has_table(request.db, "reporting_duty"):
+        raise ApiError(404, "this build has no reporting duties")
+
+
+def _reporting(row: dict[str, Any]) -> dict[str, Any]:
+    return dict(row, **{name: json.loads(row[name]) for name in ("asks_for", "recipients", "statements")})
+
+
+def reporting_duties(request: Request) -> Answer:
+    """Every section that may make a kommune report, document or keep a register, those of laws first."""
+    _has_reporting(request)
+    start, where, values = _offset(request), [], []
+    for name, column, known in (("asks_for", "p.asks_for", ("report", "document", "register")), ("recipient", "p.recipients", ("state", "own_council")),
+                                ("kind", "d.kind", ("law", "forskrift"))):
+        if value := request.get(name):
+            if value not in known:
+                raise ApiError(400, f"{name} must be {' or '.join(known)}")
+            where.append(f"{column} = ?" if name == "kind" else f"EXISTS (SELECT 1 FROM json_each({column}) WHERE value = ?)")
+            values.append(value)
+    only = " WHERE " + " AND ".join(where) if where else ""
+    rows = request.rows(REPORTING_ROW + only + REPORTING_ORDER + " LIMIT ? OFFSET ?", (*values, request.limit + 1, start))
+    total = request.rows('SELECT COUNT(*) AS rows, COUNT(DISTINCT p.document_id) AS documents FROM "reporting_duty" AS p JOIN "document" AS d ON d.id = p.document_id' + only,
+                         tuple(values))[0]
+    return Answer([_reporting(r) for r in rows[: request.limit]], ("reporting_duty", "section"), statements=REPORTING_SUGGESTED,
+                  caveats=(REPORTING_IS, REPORTING_MEASURED, CURRENT_LAW_ONLY),
+                  page={"limit": request.limit, "next_after": str(start + request.limit) if len(rows) > request.limit else None, **total})
+
+
+def section_reporting_duties(request: Request) -> Answer:
+    """The row of one section, or none."""
+    _has_reporting(request)
+    request.one("section", request.path_args["id"])
+    rows = request.rows(REPORTING_ROW + " WHERE p.section_id = ?" + REPORTING_ORDER, (request.path_args["id"],))
+    return Answer([_reporting(r) for r in rows], ("reporting_duty", "section"), statements=REPORTING_SUGGESTED,
+                  caveats=(REPORTING_IS, REPORTING_MEASURED, CURRENT_LAW_ONLY))
+
+
 def _offset(request: Request) -> int:
     after = request.get("after")
     if after is not None and not after.isdigit():
@@ -1646,6 +1725,16 @@ NORWEGIAN: dict[str, str] = {
         "uten plikter etter kommuneloven og plikter alle arbeidsgivere eller offentlige organer har. NOU 2023: 9 fant minst 450 i lov og 550 i forskrift (gjengitt i NOU 2026: 1 s. 27), "
         "der det ikke står hva som er utelatt. De teller oppgaver, og denne listen teller paragrafer: Én paragraf kan ha flere oppgaver, og én oppgave kan bygge på flere paragrafer. "
         "At tallene ligner, viser ikke at listen er fullstendig, og ingen av dem er et mål."),
+    REPORTING_IS: ("En rad er en paragraf i en lov eller en sentral forskrift der et program har funnet ord som kan pålegge en kommune eller fylkeskommune å rapportere (gi en "
+                   "rapport, eller gi et statlig organ data eller en melding), å dokumentere det som gjøres, eller å føre et register. Programmet leser bare setningene som "
+                   "prosjektets pliktleser har merket, og bare ordene. Mottakeren er den ordene nevner, ikke den som bruker opplysningene. Om et statlig organ alt har dataene, er ikke "
+                   "kjent her. Regnskap, budsjett, planer og videresending av en søknad eller klage er ikke lest. Ingen rad er validert, og ingen jurist har vurdert en eneste paragraf."),
+    REPORTING_MEASURED: ("Målt 22. desember 2026, for versjon 1 av programmet, av to KI-økter som leste hver for seg, den ene økten som skrev programmet. Prøven gjelder halvparten av alle "
+                         "paragrafene; økten som skrev programmet, sier at reglene bare ble skrevet ut fra den andre halvparten, og ingenting annet enn dens eget ord viser det. Alle de 52 "
+                         "merkede paragrafene i prøvehalvparten er lest: 51 og 52 ber en kommune om én av de tre. Listen mangler mye: av 40 trukne paragrafer som pliktleseren merker og "
+                         "denne listen ikke har, og som har et ord om rapportering, dokumenter, meldinger eller registre, ber 13 og 17 om én av de tre. Regnet opp er det omtrent 56 eller "
+                         "73 paragrafer i den halvparten som ikke står på listen (spennet er omtrent 35 til 196), mot de 52 som gjør det: omtrent like mange som den har, eller flere. Av "
+                         "40 trukne paragrafer med et slikt ord som pliktleseren ikke merker, fant ingen av dem noen; det viser ikke at det ikke finnes noen."),
     SUPERVISION_IS: ("En rad er en paragraf i en lov der et program har funnet ord som kan gi et statlig organ tilsyn eller en sanksjon (pålegg om retting, mulkt eller "
                      "overtredelsesgebyr) som en kommune kan møte. Programmet leser ordene og ikke noe annet. Når de nevner en kommune, eller sier at kapittel 30 i "
                      "kommuneloven gjelder, er raden merket som kommuneplikt: en plikt bare kommuner har. Når de bare sier at loven skal følges, er den merket som "
@@ -1707,14 +1796,18 @@ NORWEGIAN: dict[str, str] = {
     SERVICE_TYPES_ARE: ("En tjenestetype er en type tjeneste en kommune eller fylkeskommune yter, skrevet ned av dette prosjektet ut fra lovteksten: "
                         "hvem som får den, og paragrafene den er lest ut av, hver med en rolle (rettigheten, plikten, hvem som har ansvaret). Listen "
                         "er skrevet av en KI-økt. Ingen som kjenner fagfeltet, har gått gjennom den, og ingen jurist har vurdert en oppføring: den "
-                        "er et utkast en person må gå gjennom, ikke en oversikt over hva kommunene må tilby. Den er ikke fullstendig: sytten lover "
-                        "er gjennomgått, og ikke alle tjenester i de lovene har en oppføring. En hjemmel der paragrafen ikke er i dataene, er ikke "
+                        "er et utkast en person må gå gjennom, ikke en oversikt over hva kommunene må tilby. Den er ikke fullstendig: bare noen "
+                        "lover er gjennomgått, og ikke alle tjenester i de lovene har en oppføring. Noen oppføringer hviler på en sentral "
+                        "forskrift. De registrerte tjenestene ved en oppføring har en kommune lagt inn i Felles datakatalog; at de hører til "
+                        "oppføringen, er prosjektets lesning, ikke validert og ikke oppgitt av kommunen. En hjemmel der paragrafen ikke er i dataene, er ikke "
                         "dermed opphevet."),
     CATALOGUE_IS: ("En tjeneste i katalogen er det et offentlig organ selv har registrert i Felles datakatalog (data.norge.no): navnet på tjenesten og "
                    "organet som har ansvaret. Nesten ingen av dem oppgir lovhjemmel, og ingen er lagt til her. De få som gjør det, er "
                    "rapporteringsskjemaer; hjemlene deres vises sammen med skjemaene fra Oppgaveregisteret. Katalogen er ikke en full liste over "
                    "offentlige tjenester: et organ som ikke har registrert noe, er ikke med, og de fleste oppføringene er digitale tjenester "
-                   "registrert gjennom Altinn."),
+                   "registrert gjennom Altinn. For tjenestene kommuner har registrert, har prosjektet skrevet ned hvilke av sine "
+                   "tjenestetyper hver hører til, eller hvorfor den ikke har noen: det er prosjektets lesning, ikke validert, og står ikke "
+                   "i katalogen. Få kommuner har registrert noe."),
     REGELIDE_IS: ("En tjeneste fra Regel-IDE står i Regel-IDEs åpne tjenestekatalog: offentlige tjenester for familier med et alvorlig sykt "
                   "barn. Katalogen sier selv at den er et maskinelt forslag, kontrollert av en KI og ikke av et menneske, og den oppgir ikke hvilken "
                   "modell. Den er verken et offentlig organs register eller prosjektets egen liste. Hver hjemmel er en ELI-adresse hos Lovdata som "
@@ -1791,6 +1884,11 @@ ROUTES: tuple[Route, ...] = (
           section_comments, (), ("rundskriv_comment",)),
     Route("/v1/documents/{id}/comments", "The sections of a document with a directorate's own comment, in the order of the document (issue #243)",
           document_comments, (), ("rundskriv_comment",)),
+    Route("/v1/reporting-duties", "Sections that may make a kommune report, document or keep a register: unreviewed candidates (issue #235)",
+          reporting_duties, (Param("asks_for", "report, document or register; all when not given"), Param("recipient", "state or own_council: who the words name as the one who gets it"),
+                             Param("kind", "law or forskrift; both when not given"), *PAGING), ("reporting_duty",)),
+    Route("/v1/sections/{id}/reporting-duties", "Whether a section may make a kommune report, document or keep a register: one row or none",
+          section_reporting_duties, (), ("reporting_duty",)),
     Route("/v1/supervision-powers", "Sections that may give a state body supervision, or a sanction, a kommune can meet: unreviewed candidates (issue #234)",
           supervision_powers, (Param("over", "kommune (the words name one) or law (general words); both when not given"),
                                Param("power", "supervision or sanction; both when not given"), *PAGING), ("supervision_power",)),
@@ -1818,7 +1916,7 @@ ROUTES: tuple[Route, ...] = (
     Route("/v1/explore", "The slice the full-screen Explore view draws: draft service types, their sections and laws, the regulations issued under "
           "those sections, the references between those laws, and the latest changes (issue #185)", explore, (), EXPLORE_TABLES),
     Route("/v1/catalogue-services", "The services public bodies have registered in Felles datakatalog; nearly none state a legal basis", catalogue_services,
-          (Param("authority", "the responsible body, by its name as the catalogue writes it"), *PAGING), ("catalogue_service",)),
+          (Param("authority", "the responsible body, by its name as the catalogue writes it"), *PAGING), CATALOGUE_TABLES),
     Route("/v1/regelide-services", "Regel-IDE's open service catalogue, each service with the sections it names: a machine proposal, unreviewed",
           regelide_services, (), REGELIDE_TABLES),
     Route("/v1/sections/{id}/regelide-services", "The services in Regel-IDE's catalogue that name a section as legal basis", section_regelide_services, (), REGELIDE_TABLES),

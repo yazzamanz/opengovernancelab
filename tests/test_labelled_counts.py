@@ -128,7 +128,7 @@ def test_a_count_does_not_call_the_second_reader_qa(lab: Path):
     assert counts.record(folder, DUTY, 3, {}, "2026-12-22") == []
     for entry in read(folder / "counts.json")["counts"]:
         assert set(entry["labels"]) == set(entry["figures"]) == {"builder", "second_reader"}
-    for name in ("supervision_test", "duty_regulation_test"):   # read by another AI session than QA
+    for name in ("supervision_test", "duty_regulation_test", "reporting_test"):   # read by another AI session than QA
         assert '"qa"' not in (LAB / name / "counts.json").read_text("utf-8")
 
 
