@@ -30,7 +30,7 @@ async function serviceTypesView() {
   const body = await api("/service-types");
   visit("Kommunenes tjenester");
   const levels = ["kommune", "kommune og fylkeskommune", "fylkeskommune"];
-  show(trailBar(), el("p", {}, el("span", { class: "tag draft" }, "Første utkast"), notReviewed()),
+  show(trailBar(), el("p", {}, el("span", { class: "tag draft merke-utkast" }, "Første utkast"), notReviewed()),
     el("p", { class: "overline" }, "Tjenester og lovhjemler"), el("h1", { class: "small" }, "Tjenester kommunene yter, og paragrafene de er lest ut av"),
     el("p", { class: "lead" }, number(body.data.length) + " tjenestetyper, hver med paragrafene den er lest ut av og rollen prosjektet har lest hver paragraf som. Listen er skrevet av en KI-økt ut fra teksten i lover og noen sentrale forskrifter. Ingen som kjenner fagfeltet, har validert den, og den er ikke fullstendig."),
     el("p", {}, link("catalogue", "Se også tjenestene offentlige organer selv har registrert i Felles datakatalog")),
@@ -90,7 +90,7 @@ async function serviceTypeView(id) {
     return { basis: b, section: section && section.data, documents, mentions, comments, refers: incoming ? incoming.data.filter(r => r.type === "HENVISER_TIL").length : 0 };
   }));
   visit(short(t.label, 30));
-  show(trailBar(), el("p", {}, el("span", { class: "tag draft" }, "Første utkast"), notReviewed(), el("span", { class: "tag" }, "ytes av " + (PROVIDER[t.level] || t.level))),
+  show(trailBar(), el("p", {}, el("span", { class: "tag draft merke-utkast" }, "Første utkast"), notReviewed(), el("span", { class: "tag" }, "ytes av " + (PROVIDER[t.level] || t.level))),
     el("p", { class: "overline" }, "Tjenester og lovhjemler"), el("h1", { class: "small" }, t.label),
     t.recipients ? el("p", {}, "For: " + t.recipients) : null,
     reviewIt(),
@@ -188,7 +188,7 @@ const serviceLink = l => el("li", {}, link("section/" + enc(l.section_id), docNa
 async function serviceAreasView() {
   const body = await api("/service-areas");
   visit("Brukere og kostnad");
-  show(trailBar(), el("p", {}, el("span", { class: "tag draft" }, "Første utkast"), notReviewed()),
+  show(trailBar(), el("p", {}, el("span", { class: "tag draft merke-utkast" }, "Første utkast"), notReviewed()),
     el("p", { class: "overline" }, "Brukere og kostnad"), el("h1", { class: "small" }, "Tjenesteområder, brukerne og hva kommunene bruker"),
     el("p", { class: "lead" }, number(body.data.length) + " tjenesteområder er koblet til en paragraf prosjektet mener setter opp tjenesten. Koblingene er prosjektets egne og er ikke validert. Tallene er kommunenes regnskap og brukertall fra SSB, og gjelder hele tjenesteområdet, ikke paragrafen."),
     caveats(body),
@@ -220,6 +220,14 @@ function costElements(l) {
       l.operating_income === null || l.operating_income === undefined ? null : el("tr", {}, el("th", { scope: "row" }, "Driftsinntekter i alt"), el("td", {}, kroner(l.operating_income))),
       el("tr", {}, el("th", { scope: "row" }, "Netto driftsutgifter (SSBs tall)"), el("td", {}, el("strong", {}, kroner(l.net)))))));
 }
+// What stands over the list of kommuner on a service area's page. A part that is not there is left out: handed to the
+// browser's own append, a null is written as the word "null".
+function kommuneListHead(id, a, chosen, count) {
+  return [el("h2", { class: "small" }, "Kommune for kommune"),
+    a.cost_lines.length > 1 ? el("p", {}, "Linje: ", a.cost_lines.flatMap((l, i) => [i ? " · " : "", l.id === chosen.id ? el("strong", {}, l.label) : link("service-area/" + enc(id) + "/" + enc(l.id), l.label)])) : null,
+    el("p", { class: "soft" }, chosen.label + ", regnskap " + chosen.year + ". " + number(count) + " kommuner. Velg en kommune for å se SSBs framskriving av aldersgruppen og kostnaden regnet framover."),
+    chosen.group_id && planningGroup(a.links, chosen.group_id) ? planningNote(chosen.group_id) : null].filter(part => part);
+}
 async function serviceAreaView(id, line) {
   const body = await api("/service-areas/" + enc(id));
   const a = body.data;
@@ -233,22 +241,19 @@ async function serviceAreaView(id, line) {
       const part = await api("/service-areas/" + enc(id) + "/kommuner", { line: chosen.id, limit: 200, after });
       kommuner = kommuner || part; rows.push(...part.data); after = part.page.next_after;
     }
-    const list = el("ol", { class: "list" });
-    const draw = text => list.replaceChildren(...rows.filter(r => !text || r.region_name.toLowerCase().includes(text.toLowerCase()))
-      .sort((x, y) => x.region_name.localeCompare(y.region_name, "nb")).map(r => el("li", {}, el("strong", {}, link("service-area-kommune/" + enc(id) + "/" + enc(r.region_code), r.region_name)), el("span", { class: "tag", style: "margin-left:8px" }, r.region_code),
-        el("div", {}, "Netto " + kroner(r.net) + (r.net_share_of_kommune_net_pct === null ? "" : " · " + number(r.net_share_of_kommune_net_pct) + " % av kommunens netto driftsutgifter")),
-        chosen.users_label ? el("div", { class: "soft" }, r.users === null ? "SSB oppgir ikke brukertall for kommunen." : number(r.users) + " brukere · " + number(r.net_kroner_per_user) + " kr netto per bruker") : null,
-        r.residents ? el("div", { class: "soft" }, number(r.residents) + " innbyggere i aldersgruppen · " + number(r.net_kroner_per_resident) + " kr netto per innbygger i gruppen") : null,
-        el("div", {}, link("service-area-kommune/" + enc(id) + "/" + enc(r.region_code), chosen.group_id ? "Se kostnadselementer og framskriving for " + r.region_name : "Se kostnadselementer for " + r.region_name)))));
-    const search = el("input", { type: "search", id: "kommune-filter", "aria-label": "Finn en kommune", placeholder: "Finn en kommune" });
-    search.addEventListener("input", () => draw(search.value.trim()));
-    draw("");
-    table.append(el("h2", { class: "small" }, "Kommune for kommune"),
-      a.cost_lines.length > 1 ? el("p", {}, "Linje: ", a.cost_lines.flatMap((l, i) => [i ? " · " : "", l.id === chosen.id ? el("strong", {}, l.label) : link("service-area/" + enc(id) + "/" + enc(l.id), l.label)])) : null,
-      el("p", { class: "soft" }, chosen.label + ", regnskap " + chosen.year + ". " + number(rows.length) + " kommuner, i alfabetisk rekkefølge. Velg en kommune for å se SSBs framskriving av aldersgruppen og kostnaden regnet framover."),
-      chosen.group_id && planningGroup(a.links, chosen.group_id) ? planningNote(chosen.group_id) : null, search, list);
+    const kr = (head, field) => ({ head, number: true, value: r => r[field], cell: r => r[field] === null || r[field] === undefined ? "–" : number(r[field]) + " kr" });
+    const some = field => rows.some(r => r[field] !== null && r[field] !== undefined);
+    const list = dataTable(chosen.label + ", regnskap " + chosen.year + ". Velg en overskrift for å sortere.", [
+      { head: "Kommune", value: r => r.region_name, cell: r => link("service-area-kommune/" + enc(id) + "/" + enc(r.region_code), r.region_name) },
+      { head: "Netto", number: true, value: r => r.net, cell: r => kroner(r.net) },
+      { head: "Andel av netto driftsutgifter", number: true, value: r => r.net_share_of_kommune_net_pct, cell: r => r.net_share_of_kommune_net_pct === null ? "–" : number(r.net_share_of_kommune_net_pct) + " %" },
+      ...(chosen.users_label ? [{ head: "Brukere", number: true, value: r => r.users }, kr("Netto per bruker", "net_kroner_per_user")] : []),
+      ...(some("residents") ? [{ head: "Innbyggere i aldersgruppen", number: true, value: r => r.residents }, kr("Netto per innbygger i gruppen", "net_kroner_per_resident")] : []),
+    ], rows, { id: "kommune", label: "Finn en kommune", hint: "Skriv navnet", sort: 0, empty: "Ingen kommune med tall passer." });
+    table.append(...kommuneListHead(id, a, chosen, rows.length), list);
+    table.append(el("p", { class: "soft" }, "Rekkefølgen er din egen; tabellen vurderer ingenting. En strek betyr at SSB ikke oppgir tallet for kommunen. Det er ikke det samme som null."));
   }
-  show(trailBar(), el("p", {}, el("span", { class: "tag draft" }, "Første utkast"), notReviewed(), el("span", { class: "tag" }, "ytes av " + (LEVEL[a.level] || a.level))),
+  show(trailBar(), el("p", {}, el("span", { class: "tag draft merke-utkast" }, "Første utkast"), notReviewed(), el("span", { class: "tag" }, "ytes av " + (LEVEL[a.level] || a.level))),
     el("p", { class: "overline" }, "Brukere og kostnad"), el("h1", { class: "small" }, a.label),
     el("p", {}, link("service-areas", "Alle tjenesteområdene")),
     serviceDescription(a),
@@ -331,7 +336,7 @@ async function serviceAreaKommuneView(id, code) {
   const [area, body] = await Promise.all([api("/service-areas/" + enc(id)), api("/service-areas/" + enc(id) + "/kommuner/" + enc(code))]);
   const k = body.data;
   visit(short(k.region_name, 24) + " · " + short(area.data.label, 20));
-  show(trailBar(), el("p", {}, el("span", { class: "tag draft" }, "Første utkast"), el("span", { class: "tag" }, "Utregning, ikke budsjettprognose")),
+  show(trailBar(), el("p", {}, el("span", { class: "tag draft merke-utkast" }, "Første utkast"), el("span", { class: "tag" }, "Utregning, ikke budsjettprognose")),
     el("p", { class: "overline" }, "Brukere og kostnad · kostnadselementer og framskriving"), el("h1", { class: "small" }, k.region_name + ": " + area.data.label),
     el("p", {}, link("service-area/" + enc(id), "Alle kommuner i " + area.data.label)),
     el("p", { class: "lead" }, "Hva tjenesten er, hva kommunen brukte på den og på hva, hvor mange i aldersgruppen SSB venter fram mot 2050, og hva tjenesten ville kostet om kommunen brukte like mye per innbygger i gruppen som i dag."),

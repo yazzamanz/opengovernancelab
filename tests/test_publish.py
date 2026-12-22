@@ -429,7 +429,7 @@ def test_the_database_file_is_named_by_the_build_and_cannot_be_written(tmp_path:
 def test_every_route_answers_with_the_envelope(api: Api):
     queries = {"/v1/lookup": f"document={LAW}&number=1", "/v1/search": "q=prøving", "/v1/cite": "q=Prøveloven § 1"}
     for route in ROUTES:
-        if route.path == "/v1/kostra-functions":   # this build has no such table; tests/test_kostra_portal.py checks the envelope on one that has
+        if route.path in ("/v1/kostra-functions", "/v1/sections/{id}/kostra-indicators"):   # this build has no such table; tests/test_kostra_portal.py and test_kostra_indicators.py check the envelope
             continue
         path = route.path.replace("{id}", S1 if "/sections/" in route.path else FORM if route.path == "/v1/forms/{id}" else DECISION if "law-decisions" in route.path else AREA if "service-areas" in route.path else TYPE if "service-types" in route.path else LAW).replace("{act}", "32009l0103").replace("{code}", "0301")
         body = get(api, path, queries.get(route.path, ""))
@@ -515,6 +515,32 @@ def test_a_section_comes_with_its_text_document_and_headings(api: Api):
     data = get(api, f"/v1/sections/{S1}")["data"]
     assert data["text"].startswith("Loven skal sikre") and data["document"]["short_title"] == "Prøveloven"
     assert [c["title"] for c in data["chapters"]] == ["Innledning"]
+
+
+def addressed(graph: dict, **addresses: str) -> dict:
+    for node in graph["nodes"]:
+        if (address := addresses.get({S1: "s1", S2: "s2", R1: "r1"}.get(node["id"], ""))) is not None:
+            node |= {"lovdata_url": address, "lovdata_url_built_by": "connector"}
+    return graph
+
+
+def test_a_section_comes_with_its_address_at_lovdata_and_who_built_it(tmp_path: Path):
+    """Issue #411. S2 has none, as when sections share an address: the field is there and empty."""
+    first, regulation = "https://lovdata.no/lov/2001-01-01-1/§1", "https://lovdata.no/forskrift/2002-02-02-2/§1"
+    api = Api(load(make_build(tmp_path, addressed(small_graph(), s1=first, r1=regulation)).write(tmp_path / "builds"), tmp_path / "served"))
+    fields = ("lovdata_url", "lovdata_url_built_by")
+    assert [tuple(get(api, f"/v1/sections/{key}")["data"][f] for f in fields) for key in (S1, S2, R1)] == [
+        (first, "connector"), (None, None), (regulation, "connector")]
+    assert [r["lovdata_url"] for r in get(api, f"/v1/documents/{LAW}/sections")["data"]] == [first, None]
+    assert get(api, "/v1/lookup", f"document={LAW}&number=1")["data"][0]["lovdata_url"] == first
+
+
+@pytest.mark.parametrize("addresses", [
+    {"s1": "https://lovdata.no/lov/2001-01-01-1/§1", "s2": "https://lovdata.no/lov/2001-01-01-1/§1"},  # shared
+    {"s1": "https://lovdata.no/lov/1999-01-01-1/§1"}, {"r1": "https://lovdata.no/lov/2002-02-02-2/§1"}, {"s1": "https://example.org/§1"}])
+def test_an_address_that_is_not_the_sections_own_fails_the_build(tmp_path: Path, addresses):
+    failed = [c for c in make_build(tmp_path, addressed(small_graph(), **addresses)).checks if not c["passed"]]
+    assert [c["check"] for c in failed] == ["lawgraph: a section's address at Lovdata is in its own document, is its alone, and says it was built"]
 
 
 def test_lookup_by_number_gives_a_list(api: Api):
@@ -1714,7 +1740,7 @@ def test_a_duty_candidate_is_shown_as_an_unreviewed_candidate_with_what_was_meas
     laws = get(api, "/v1/duties")
     assert laws["data"] == [{"document_id": LAW, "title": laws["data"][0]["title"], "short_title": laws["data"][0]["short_title"], "sections": 2,
                              "in_force_state": laws["data"][0]["in_force_state"], "in_force_next": laws["data"][0]["in_force_next"],
-                             "candidates": 1, "naming_a_kommune": 1, "naming_a_fylkeskommune": 1}]
+                             "candidates": 1, "naming_a_kommune": 1, "naming_a_fylkeskommune": 1, "in_force_decree": None}]
     assert laws["page"]["candidates"] == 1 and laws["page"]["laws"] == 1
     for body in (laws, get(api, f"/v1/documents/{LAW}/duties"), get(api, f"/v1/sections/{S2}/duties")):
         assert body["statements"]["link_class"] == "suggested" and body["statements"]["review_status"] == "unreviewed"
@@ -1877,7 +1903,7 @@ def test_every_caveat_a_route_gives_has_its_norwegian_sentence(api: Api):
     queries = {"/v1/lookup": f"document={LAW}&number=1", "/v1/search": "q=prøving", "/v1/cite": "q=Prøveloven § 1"}
     missing = {}
     for route in ROUTES:
-        if route.path == "/v1/kostra-functions":   # this build has no such table; tests/test_kostra_portal.py checks its caveats on one that has
+        if route.path in ("/v1/kostra-functions", "/v1/sections/{id}/kostra-indicators"):   # this build has no such table; tests/test_kostra_portal.py and test_kostra_indicators.py check the caveats
             continue
         path = route.path.replace("{id}", S1 if "/sections/" in route.path else FORM if route.path == "/v1/forms/{id}" else DECISION if "law-decisions" in route.path else AREA if "service-areas" in route.path else TYPE if "service-types" in route.path else LAW).replace("{act}", "32009l0103").replace("{code}", "0301")
         body = get(api, path, queries.get(route.path, ""))

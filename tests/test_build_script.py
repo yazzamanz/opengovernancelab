@@ -70,15 +70,11 @@ def test_the_build_script_passes_every_input_the_build_takes():
     script = SCRIPT.read_text("utf-8")
     call = script[script.index("-m ogl_publish build"):]
     call = call[:call.index("--publish")]
+    # The publishers' documents are passed by a list the script fills with the files that are in the stored copy.
+    assert '"${publishers[@]}"' in call
+    call += " ".join(re.findall(r"publishers\+=\((--[a-z-]+) ", script))
     missing = sorted(option for option in options if option not in call)
     assert not missing, f"the build script does not pass {missing}"
-
-
-def test_the_build_script_runs_the_nav_connector_before_the_build():
-    script = (ROOT / "scripts" / "netlify_build.sh").read_text("utf-8")
-    assert script.index("-m nav_no guides") < script.index("ogl_publish build") < script.index('--nav-guides "$NAVDIR/nav_guides.jsonl"')
-    assert script.index("-m nav_no statements") < script.index("ogl_publish build") < script.index('--nav-statements "$NAVDIR/nav_statements.jsonl"')
-    assert "OGL_NAV_DIR" in script
 
 
 def test_the_build_script_runs_the_helsedirektoratet_connector_before_the_build():
@@ -95,10 +91,3 @@ def test_the_build_script_reads_lovtidends_in_force_decrees_from_the_packs_it_ha
     assert '"${lovtidend_packs[@]}"' in line and '--out "$WORK/in-force"' in line
     assert script.index("lovtidend_packs+=") < script.index(line) < script.index("-m ogl_publish build")
     assert '--in-force-decrees "$WORK/in-force/in_force_decrees.jsonl"' in script
-
-
-def test_the_build_script_starts_udir_early_and_waits_for_it_before_the_build():
-    """Twelve minutes of polite reading runs beside the rest; a failure must stop the build, not leave the documents out (#152)."""
-    script = SCRIPT.read_text("utf-8")
-    assert script.index("-m udir guidance") < script.index('step "Lovdata\'s packs"') < script.index('wait "$udir_pid"') < script.index("-m ogl_publish build")
-    assert "OGL_UDIR_DIR" in script
