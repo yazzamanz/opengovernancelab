@@ -178,7 +178,7 @@ async function kommuneView(asked) {
   const forget = chosen && home ? el("button", { type: "button" }, "Glem kommunen og det jeg følger") : null;
   if (forget) forget.addEventListener("click", () => { forgetKommune(); pickSays.textContent = "Glemt. Ingenting er lagret om kommunen din."; forget.remove(); });
   const picker = el("form", { class: "kommunevalg" }, el("label", { for: "kommune-velg" }, chosen ? "Bytt kommune" : "Velg kommune"), pick,
-    el("datalist", { id: "kommune-navn" }, kommuner.slice().sort((x, y) => x.name.localeCompare(y.name, "nb")).map(k => el("option", { value: k.name }))),
+    el("datalist", { id: "kommune-navn" }, kommuner.slice().sort((x, y) => x.name.localeCompare(y.name, "nb")).map(k => el("option", { value: k.name, "data-code": k.code }))),
     el("button", { type: "submit" }, "Vis"), chosen ? link("kommune/alle", "Alle kommuner samlet") : null, forget, pickSays);
   const place = locator(kommuner, pick, k => { keep.set("fant", k.code); go(k, true); });
   picker.prepend(place.box);

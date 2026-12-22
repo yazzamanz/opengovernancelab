@@ -23,7 +23,7 @@ TWO = {"id": "line:b", "label": "Skolefritid", "year": 2025, "group_id": None}
 def test_one_cost_line_gives_the_heading_and_the_words_and_nothing_else():
     parts = find(render(HEAD, {"__args": ["service_area:x", {"cost_lines": [ONE], "links": []}, ONE, 357]}), "li")
     assert [text(p) for p in parts] == ["Kommune for kommune",
-                                        "Barnehage, regnskap 2025. 357 kommuner. Rekkefølgen er din egen: tabellen sorterer på det du velger, og vurderer ingenting. En strek betyr at SSB ikke oppgir tallet. Velg en kommune for å se SSBs framskriving av aldersgruppen og kostnaden regnet framover."]
+                                        "Barnehage, regnskap 2025. 357 kommuner. Velg en kommune for å se SSBs framskriving av aldersgruppen og kostnaden regnet framover."]
 
 
 @needs_node

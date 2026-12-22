@@ -122,6 +122,10 @@ def main(argv: list[str]) -> int:
         registered = [("/kor-duties", {"limit": 200}), ("/kor-duties", {"limit": 20, "after": "20"})]
         registered += [(f"/sections/{named[0]}/kor-duties", {"limit": 200}), (f"/documents/{named[1]}/kor-duties", {"limit": 5})] if named else []
         whole += registered
+    if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'section_kostra_indicator'").fetchone():
+        tied = db.execute('SELECT section_id FROM "section_kostra_indicator" ORDER BY section_id LIMIT 1').fetchone()
+        indicators = [(f"/sections/{on}/kostra-indicators", {}) for on in ([tied[0]] if tied else []) + [section]]
+        whole += indicators
     requests += whole
     with tempfile.TemporaryDirectory() as scratch:
         wanted = Path(scratch) / "requests.json"
