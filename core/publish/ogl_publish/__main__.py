@@ -23,7 +23,7 @@ LOVDATA = "Inneholder data under Norsk lisens for offentlige data (NLOD 2.0) til
 
 def _build(args: argparse.Namespace) -> int:
     # The steps read the sources and need the parser; loading and serving a build do not, so they are imported here.
-    from .steps import changedsections, changes, duties, euacts, forms, hearings, inforcedecrees, kor, kostrafunctions, lawcases, lawgraph, modeltext, origin, reporting, rundskrivcomments, screening, servicecosts, services, supervision
+    from .steps import changedsections, changes, duties, euacts, forms, hearings, inforcedecrees, kor, kostrafunctions, lawcases, lawgraph, markings, modeltext, origin, reporting, rundskrivcomments, screening, servicecosts, services, supervision
 
     steps = [lawgraph.run, euacts.run, changes.run]
     if args.forms or args.form_links:
@@ -47,6 +47,12 @@ def _build(args: argparse.Namespace) -> int:
         inputs.append(Input(name=origin.INPUT, path=str(args.law_origin), source="lovdata-lovtidend", licence="NLOD-2.0 (not stated for these files by the publisher)",
                             licence_verified=False, attribution=LOVTIDEND, content_sha256=origin.records_sha256(args.law_origin), sha256_covers=origin.COVERS))
         steps.append(origin.run)
+    if args.law_changes:
+        # The same open packs of Norsk Lovtidend: the sections each amending act marks as ones it changes (issue #206). The connector's
+        # manifest beside the file says whether its run passed its checks and from which year every act marks its changes.
+        inputs.append(Input(name=markings.INPUT, path=str(args.law_changes), source="lovdata-lovtidend", licence="NLOD-2.0 (not stated for these files by the publisher)",
+                            licence_verified=False, attribution=LOVTIDEND, content_sha256=markings.records_sha256(args.law_changes), sha256_covers=markings.COVERS))
+        steps.append(markings.run)
     if args.in_force_decrees:
         # The same open packs of Norsk Lovtidend: the regulations that set a law in force (issue #283).
         inputs.append(Input(name=inforcedecrees.INPUT, path=str(args.in_force_decrees), source="lovdata-lovtidend", licence="NLOD-2.0 (not stated for these files by the publisher)",
@@ -120,7 +126,8 @@ def _build(args: argparse.Namespace) -> int:
         if path:
             # Rundskriv and veiledere that name sections (issue #152). The owner gave these sources his yes on 21 December 2026 (issue #191).
             inputs.append(Input(name=publisher.input, path=str(path), source=publisher.source, licence=publisher.licence, licence_verified=publisher.licence_verified,
-                                attribution=publisher.attribution, content_sha256=rundskrivcomments.records_sha256(path), sha256_covers=rundskrivcomments.COVERS))
+                                attribution=publisher.attribution, retrieved_at=rundskrivcomments.fetched_on(path),
+                                content_sha256=rundskrivcomments.records_sha256(path), sha256_covers=rundskrivcomments.COVERS))
     if args.rundskriv_comments or args.udir_guidance or args.nav_guides or args.nav_statements:
         steps.append(rundskrivcomments.run)  # one table for all of them
     for name, path, terms in (
@@ -228,6 +235,7 @@ def main(argv: list[str] | None = None) -> int:
     build.add_argument("--kor-duties", type=Path, help="kor_duties.jsonl from python -m kor duties")
     build.add_argument("--kor-links", type=Path, help="service_law_links_asserted.jsonl: the legal bases KOR states, looked up in the packs")
     build.add_argument("--law-origin", type=Path, help="law_origin.jsonl from python -m lovtidend origin, run on Lovdata's packs of Norsk Lovtidend avd. I")
+    build.add_argument("--law-changes", type=Path, help="law_changes.jsonl from python -m lovtidend changes, run on the same packs; its manifest is read from beside it")
     build.add_argument("--in-force-decrees", type=Path, help="in_force_decrees.jsonl from python -m lovtidend in-force, run on the same packs")
     build.add_argument("--law-cases", type=Path, help="the stortinget_law_cases_{session}.jsonl files of python -m stortinget law-cases, put together in one file")
     build.add_argument("--storting-hearings", type=Path, help="the stortinget_hearing_list_{session}.jsonl files of python -m stortinget hearings --list-only, put together in one file")

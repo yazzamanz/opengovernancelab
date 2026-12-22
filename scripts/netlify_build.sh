@@ -4,7 +4,7 @@
 #   bash scripts/netlify_build.sh
 #
 # What it does, in order: installs this repository, fetches Lovdata's two packs of current law (NLOD 2.0), builds the
-# law graph, reads Brønnøysund's register of reporting forms, Lovdata's packs of Norsk Lovtidend, Stortinget's law cases, SSB's figures for service areas and the services in Felles datakatalog, makes the build (hard checks; a failed check stops here and nothing is published), loads it, and writes
+# law graph, reads Brønnøysund's register of reporting forms, Lovdata's packs of Norsk Lovtidend (where each act came from, and the sections it marks as changed), Stortinget's law cases, SSB's figures for service areas and the services in Felles datakatalog, makes the build (hard checks; a failed check stops here and nothing is published), loads it, and writes
 # it out as plain files with the portal page (docs/adr/0003). Netlify then publishes dist/.
 #
 # Set OGL_PACKS_DIR to a folder that already holds the two packs to build without fetching them.
@@ -53,18 +53,6 @@ if ! ls "$CASES"/stortinget_law_cases_*.jsonl > /dev/null 2>&1; then
   sessions=$("$PYTHON" -c "import datetime; d = datetime.date.today(); y = d.year if d.month >= 10 else d.year - 1; print(f'{y - 1}-{y} {y}-{y + 1}')")
   ( for session in $sessions; do "$PYTHON" -m stortinget law-cases "$session" --out "$CASES" || exit 1; done ) > "$WORK/stortinget.log" 2>&1 &
   cases_pid=$!
-fi
-
-# Udir's rundskriv and veiledere (issue #152): the documents on Udir's own two lists, page by page, one at a time with a
-# pause of three seconds. It is about 235 pages and takes about twelve minutes, so it runs beside the rest and is waited for
-# before the build is made. Set OGL_UDIR_DIR to a folder that already holds udir_guidance.jsonl to build without asking.
-step "Udir's rundskriv and veiledere (runs beside the rest)"
-UDIRDIR="${OGL_UDIR_DIR:-$WORK/udir}"
-mkdir -p "$UDIRDIR"
-udir_pid=""
-if [ ! -s "$UDIRDIR/udir_guidance.jsonl" ]; then
-  "$PYTHON" -m udir guidance --out "$UDIRDIR" --cache "$WORK/udir-cache" > "$WORK/udir.log" 2>&1 &
-  udir_pid=$!
 fi
 
 step "Lovdata's packs"
@@ -145,6 +133,14 @@ wc -l "$WORK/origin/law_origin.jsonl"
 # lag behind them.
 "$PYTHON" -m lovtidend in-force "${lovtidend_packs[@]}" --out "$WORK/in-force" > "$WORK/in-force.log"
 
+# The sections each act marks, in its own text, as ones it changes (issue #206): the same packs, read again, nothing fetched. The
+# build looks each marked section up in tonight's law, adds to a section's history an act the note under it leaves out, and reads
+# from this manifest the year from which every act marks its changes. If a check of the connector fails the script stops here.
+step "Norsk Lovtidend: the sections each act marks as changed"
+mkdir -p "$WORK/law-changes"
+"$PYTHON" -m lovtidend changes "${lovtidend_packs[@]}" --out "$WORK/law-changes" > "$WORK/law-changes.log"
+wc -l "$WORK/law-changes/law_changes.jsonl"
+
 # What is open for input (issues #121 and #162). Stortinget's lists of committee hearings for the same two sessions, one request
 # each. The ministries' 100 newest consultations, from the RSS feed regjeringen.no offers, in one request. The owner said yes to
 # these lines and to the feed on 22 Dec 2026. The site refuses programs its other pages, so if the feed does not answer one night
@@ -219,22 +215,22 @@ if [ ! -s "$HDDIR/helsedirektoratet_commentaries.jsonl" ]; then
 fi
 wc -l "$HDDIR/helsedirektoratet_commentaries.jsonl"
 
-# Nav's veiledere to sosialtjenesteloven (issue #152): one list on nav.no and the three PDFs on it, one at a time with a
-# pause of three seconds. Nav states no licence for them, so none is claimed; the build keeps the title, dates, address and
-# the sections cited, not the text. If Nav cannot be read, or the list no longer has three, the script stops here. Set
-# OGL_NAV_DIR to a folder that already holds nav_guides.jsonl to build without asking.
-step "Nav's veiledere and the sections they name"
-NAVDIR="${OGL_NAV_DIR:-$WORK/nav_no}"
-mkdir -p "$NAVDIR"
-if [ ! -s "$NAVDIR/nav_guides.jsonl" ]; then
-  "$PYTHON" -m nav_no guides --out "$NAVDIR" --cache "$WORK/nav_no-cache" > "$WORK/nav_no.log"
+# The documents of Udir and Nav that name sections (issue #152). The build asks none of these sites for anything: a
+# weekly workflow (.github/workflows/publisher-documents.yml) reads them and keeps the result on a release of this
+# repository, and this step fetches that one file, checks its size and checksums, and says how old each source is. With no
+# copy yet, or a source that is not in it, the build is made without those documents and says so here. A copy that cannot
+# be fetched or is not whole stops the script, and the live site stays as it is. Set OGL_PUBLISHERS_DIR to a folder that
+# already holds the .jsonl files to build without fetching the copy.
+step "the documents of Udir and Nav (the stored copy)"
+PUBLISHERS="${OGL_PUBLISHERS_DIR:-$WORK/publishers}"
+if [ -z "${OGL_PUBLISHERS_DIR:-}" ]; then
+  "$PYTHON" scripts/publisher_documents.py read --out "$PUBLISHERS" ${OGL_PUBLISHERS_ADDRESS:+--address "$OGL_PUBLISHERS_ADDRESS"}
 fi
-wc -l "$NAVDIR/nav_guides.jsonl"
-# Its tolkningsuttalelser about the same law, from the same page: title, date and the sentences that cite a section.
-if [ ! -s "$NAVDIR/nav_statements.jsonl" ]; then
-  "$PYTHON" -m nav_no statements --out "$NAVDIR" --cache "$WORK/nav_no-cache" > "$WORK/nav_no-statements.log"
-fi
-wc -l "$NAVDIR/nav_statements.jsonl"
+publishers=()
+[ ! -s "$PUBLISHERS/udir_guidance.jsonl" ] || publishers+=(--udir-guidance "$PUBLISHERS/udir_guidance.jsonl")
+[ ! -s "$PUBLISHERS/nav_guides.jsonl" ] || publishers+=(--nav-guides "$PUBLISHERS/nav_guides.jsonl")
+[ ! -s "$PUBLISHERS/nav_statements.jsonl" ] || publishers+=(--nav-statements "$PUBLISHERS/nav_statements.jsonl")
+echo "$((${#publishers[@]} / 2)) of 3 sources go into the build"
 
 # The law cases asked for at the start. If Stortinget could not be read the script stops here and the live site stays
 # as it is.
@@ -247,17 +243,9 @@ fi
 cat "$CASES"/stortinget_law_cases_*.jsonl > "$WORK/storting_law_cases.jsonl"
 wc -l "$WORK/storting_law_cases.jsonl"
 
-# Udir's documents, asked for at the start. If Udir could not be read the script stops here and the live site stays as it is.
-step "Udir's rundskriv and veiledere (waiting for them)"
-if [ -n "$udir_pid" ] && ! wait "$udir_pid"; then
-  tail -n 20 "$WORK/udir.log"
-  echo "Udir's documents could not be read" >&2
-  exit 1
-fi
-wc -l "$UDIRDIR/udir_guidance.jsonl"
-
-# No time of fetching goes into the build: the same packs and the same code then give the same build id and the same
-# files, byte for byte, so a night when Lovdata changed nothing publishes nothing new. When the law data is from is
+# No time of tonight's fetching goes into the build: the same packs and the same code then give the same build id and the
+# same files, byte for byte, so a night when Lovdata changed nothing publishes nothing new. The day the stored copy was
+# read from the publishers does go in, since the portal shows it; it changes once a week. When the law data is from is
 # read from the packs themselves.
 step "build (stops here if a hard check fails)"
 rm -rf "$WORK/builds" "$WORK/served" dist
@@ -266,14 +254,14 @@ rm -rf "$WORK/builds" "$WORK/served" dist
   --forms "$FORMS/oppgaveregisteret_forms.jsonl" --form-links "$WORK/form-links/service_law_links_asserted.jsonl" \
   --duties "$WORK/duties/kommune_duty_sections.jsonl" \
   --kor-duties "$KORDIR/kor_duties.jsonl" --kor-links "$WORK/kor-links/service_law_links_asserted.jsonl" \
-  --law-origin "$WORK/origin/law_origin.jsonl" --law-cases "$WORK/storting_law_cases.jsonl" \
+  --law-origin "$WORK/origin/law_origin.jsonl" --law-changes "$WORK/law-changes/law_changes.jsonl" --law-cases "$WORK/storting_law_cases.jsonl" \
   --storting-hearings "$WORK/storting_hearings.jsonl" --ministry-consultations "$HEARDIR/consultation_feed.jsonl" \
   --in-force-decrees "$WORK/in-force/in_force_decrees.jsonl" \
   --service-area-links "$WORK/service-areas/group_links.jsonl" --kommune-costs "$WORK/service-areas/kommune_service_costs.jsonl" \
   --service-types "$WORK/service-types/service_types.jsonl" --catalogue-services "$FDKDIR/fdk_services.jsonl" \
   --kostra-functions "$SSBDIR/ssb_kostra_function_totals.jsonl" \
-  --rundskriv-comments "$HDDIR/helsedirektoratet_commentaries.jsonl" --udir-guidance "$UDIRDIR/udir_guidance.jsonl" \
-  --nav-guides "$NAVDIR/nav_guides.jsonl" --nav-statements "$NAVDIR/nav_statements.jsonl" \
+  --rundskriv-comments "$HDDIR/helsedirektoratet_commentaries.jsonl" \
+  ${publishers[@]+"${publishers[@]}"} \
   --out "$WORK/builds" --publish
 build=$("$PYTHON" -c "import json; print(json.load(open('$WORK/builds/current.json'))['build_id'])")
 
