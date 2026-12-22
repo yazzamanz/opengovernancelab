@@ -59,9 +59,21 @@ def test_the_words_of_a_citation_are_tied_as_the_whole_text_is(citation: str):
     assert len(cut) < len(whole) / 2 and "gode muligheter" not in cut
 
 
-def test_a_name_is_not_cut_at_a_hyphen_or_at_og_and_the_words_before_it_are_left_out():
-    for name in ("helse- og omsorgstjenesteloven § 3-1", "helse og omsorgstjenesteloven § 3-1", "arbeids-, helse- og omsorgstjenesteloven § 3-1"):
-        assert pd.excerpt(LONG + "Dette følger av " + name + ". " + LONG).startswith(("av " + name, name))
+@pytest.mark.parametrize(("sentence", "kept"), [
+    ("Dette følger av helse- og omsorgstjenesteloven § 3-1.", "helse- og omsorgstjenesteloven § 3-1"),
+    ("Dette følger av helse og omsorgstjenesteloven § 3-1.", "helse og omsorgstjenesteloven § 3-1"),
+    ("Søkeren har rett til hjelp fra loven til alle som bor her, jf. sosialtjenesteloven § 3 første ledd.", "sosialtjenesteloven § 3 første ledd"),
+    ("Hun er syk og har søkt, se § 32.", "§ 32"),
+    ("Vilkårene i folketrygdloven § 10-5 (stønad til bedring av evnen) er oppfylt.", "folketrygdloven § 10-5 (…)"),
+    ("Kravet i folketrygdloven § 10-5 b) er oppfylt for kvinnen.", "folketrygdloven § 10-5 b)"),
+    ("Hun viser til taushetsplikten i forvaltningsloven (§ 13), som gjelder.", "forvaltningsloven (§ 13"),
+    ("Dette følger av Lov om barnehager (barnehageloven) § 16 for barnet.", "Lov om barnehager (barnehageloven) § 16"),
+    ("Kravene i § 19 i barnehageloven og flere av dem gjelder barnet.", "§ 19 i barnehageloven"),
+    ("Rutinene i barnehageloven § 10 a-e er fulgt.", "barnehageloven § 10 a-e"),
+    ("Kommunen avslo etter § 4 i forskriften fordi mannen ikke bodde der.", "§ 4 i forskriften"),
+])
+def test_a_letters_sentence_about_a_case_is_not_kept(sentence: str, kept: str):
+    assert pd.excerpt(sentence) == kept
 
 
 def test_a_passage_that_cites_nothing_is_not_in_the_copy_and_the_binding_sentence_is():

@@ -18,9 +18,9 @@ The rows are the same, field for field, from the copy as from the connectors' ow
 
 | File | Records | Rows from the connector's file | Rows from the copy, the same | Characters of page text kept |
 | --- | --- | --- | --- | --- |
-| `udir_guidance` | 231 | 563 | 563 | 42,341 of 1,045,917 (4 %) |
-| `nav_guides` | 3 | 60 | 60 | 7,077 of 127,713 (6 %) |
-| `nav_statements` | 128 | 226 | 226 | 22,131 of 79,960 (28 %) |
+| `udir_guidance` | 231 | 563 | 563 | 26,850 of 1,045,917 (3 %) |
+| `nav_guides` | 3 | 60 | 60 | 3,666 of 127,713 (3 %) |
+| `nav_statements` | 128 | 226 | 226 | 12,994 of 79,960 (16 %) |
 
 The connector for Nav's statements already drops every sentence without a section sign, so its share is of a smaller text.
 
@@ -32,7 +32,7 @@ The connector for Nav's statements already drops every sentence without a sectio
 
 ## Why the text is cut
 
-The connectors' files hold the pages' text, since a citation is read where it stands. The publishers state no licence for the pages, and the contract says that the text is not republished. A file on a public release is published. So each passage is cut to its citations: from the name of the law to the last section number, and a few words on each side. Most of what a letter to Nav says of a case goes with the rest of the text.
+The connectors' files hold the pages' text, since a citation is read where it stands. The publishers state no licence for the pages, and the contract says that the text is not republished. A file on a public release is published. So each passage is cut to its citations: the name of the law and the section numbers, with no sentence around them. A letter may describe a person's case, and no sentence of a letter may be published (AGENTS.md rule 3).
 
 The cut follows the reader in `ogl_publish.citedin` and `ogl_publish.modeltext`. When that reader learns to look further from the section sign, the cut must follow, and `tests/test_publisher_documents.py` holds examples of both.
 

@@ -18,9 +18,9 @@ shorter list through, for the run after a person has looked.
 that has none (404) has no rule; one that will not say (any other answer) is not read.
 
 **The page's text is not in the copy.** The release is public, and no licence is stated for these pages. The connectors'
-files hold the text so that citations can be read in it. Here each passage is cut to the words of its citations
-(``excerpt``): from the name of the law to the last section number, and a few words on each side. The one sentence in
-which a document says whether it is binding is kept as it is; the build publishes it. The rows are the same as from the
+files hold the text so that citations can be read in it. Here each passage is cut to its citations (``excerpt``): the name
+of the law and the section numbers, and no sentence around them. That also keeps what a letter says of a person's case out
+of the release (AGENTS.md rule 3). The one sentence in which a document says whether it is binding is kept as it is; the build publishes it. The rows are the same as from the
 connectors' own files; docs/lab/2026-12-22-stored-publisher-documents.md has the count.
 
 Exit codes of fetch: 0 every source was read anew; 1 a source was kept from before, or is missing. The file is written in
@@ -65,38 +65,73 @@ MOST_BYTES = 50_000_000
 
 LONGEST_NAME = 16  # words; the citation reader looks no further for a law's name (ogl_publish.modeltext)
 _SIGNS = re.compile(r"§§?")
-_NAME_WORD = re.compile(r"lov|forskrift|reglement|regler|reglane|konvensjon|traktat|instruks|vedtekt", re.IGNORECASE)
+_NAME_WORD = re.compile(r"lov|forskrift|føresegn|reglement|regler|reglane|konvensjon|traktat|instruks|vedtekt", re.IGNORECASE)
+# Where a title starts: "lov om barnehager", "forskrift 21. desember 2011 nr. 1471 om ...", "forskrift til ...".
+_TITLE = re.compile(r"\W*(?:lov|\w*forskrift)(?:en|a)?\s+(?:(?:om|til|for|av|nr)\b|\d)", re.IGNORECASE)
 _SENTENCE = re.compile(r"[.!?:;]\s+(?=[A-ZÆØÅ«])")
 # The numbers after a sign, with the parts of a section between them: "§§ 4-6 første og annet ledd, 4-25 og 4-29".
 _NUMBERS = re.compile(rf"(?:[\s,]*(?:§§?\s*)?(?:{modeltext._PART}|{citedin._JOINED.pattern.removesuffix('*')}|\d+(?:-\d+)*(?:[a-zæøå]|\s(?![iå]\s)[a-zæøå])?(?!\w)|[–—-](?=\s|\d)))*",
                       re.IGNORECASE)
-_LAW_AFTER = re.compile(r"[\s,]*(?:i|av)\s", re.IGNORECASE)
+_GLUED = re.compile(r"[^\s().,;:]*")  # what is written on to the number: "§ 10 a-e", "§ 7om"
+_LAW_AFTER = re.compile(r"\s*(?:i|av)\s+", re.IGNORECASE)
+_ENDS_JOINED = re.compile(r"(?:,|[–—-]|(?<!\w)(?:og|eller|samt|til|jfr?\.?))\s*$", re.IGNORECASE)
+_BRACKET = re.compile(r"\([^()§]*\s[^()§]*\)(?!\s*,?\s*§)")  # "(stønad til bedring av funksjonsevnen)", but not a name before a sign
 CUT = " … "
 
 
+def _words(text: str, start: int, end: int) -> list[tuple[int, int]]:
+    return [(m.start(), m.end()) for m in re.compile(r"\S+").finditer(text, start, end)]
+
+
+def _joined(text: str, words: list[tuple[int, int]], n: int) -> bool:
+    """Whether word n goes on from the one before it as one name: "helse- og omsorgstjenesteloven", also written "helse og ..."."""
+    word, before = text[slice(*words[n])], text[slice(*words[n - 1])]
+    return before.rstrip(",").endswith("-") or before == "og" or word == "og"
+
+
 def _span(text: str, sign: re.Match[str]) -> tuple[int, int]:
-    """Where the words of the citation at one section sign start and end."""
+    """Where the words of the citation at one section sign start and end.
+
+    The reader takes a law's name only where it stands right before the sign, or right after the number and "i" or "av".
+    So the words before the sign are the last one, with what belongs to the same name, or a title that runs up to the sign.
+    """
     sentence = max((m.end() for m in _SENTENCE.finditer(text, 0, sign.start())), default=0)
-    before = list(re.finditer(r"\S+", text[sentence:sign.start()]))[-LONGEST_NAME:]
-    first = min([n for n, w in enumerate(before) if _NAME_WORD.search(w.group())] + [max(len(before) - 2, 0)])
-    # "helse- og omsorgstjenesteloven", also written "helse og ...": a name is not cut at a hyphen or at "og".
-    while first and (before[first].group() == "og" or before[first - 1].group() == "og" or before[first - 1].group().rstrip(",").endswith("-")):
-        first -= 1
-    start = sentence + before[first].start() if before else sign.start()
+    before = _words(text, sentence, max(sentence, len(text[:sign.start()].rstrip(" ,\u00a0("))))[-LONGEST_NAME:]  # "forvaltningsloven (§ 2"
+    start = sign.start()
+    if before and text[slice(*before[-1])].strip(".,;:()").lower() not in modeltext._BEFORE_SIGN:
+        first, last = len(before) - 1, text[slice(*before[-1])]
+        titles = [n for n, (at, _) in enumerate(before) if _TITLE.match(text, at)]
+        under = len(before) > 2 and text[slice(*before[-2])] in ("til", "etter", "under") and _NAME_WORD.search(text[slice(*before[-3])])
+        if under:
+            first = len(before) - 3  # "økonomiforskriften til barnehageloven § 7" is a section of the regulation
+        elif _NAME_WORD.search(last):
+            while first and _joined(text, before, first):
+                first -= 1
+        if titles and (not _NAME_WORD.search(last) or last.startswith("(")):
+            first = min(first, titles[-1])  # "lov om barnehager (barnehageloven) § 16"
+        start = before[first][0]
     end = _NUMBERS.match(text, sign.end()).end()  # type: ignore[union-attr]
-    after = list(re.finditer(r"\S+", text[end:]))
-    reach = 2
-    if _LAW_AFTER.match(text, end):
-        # "§ 4 i forskrift om sosiale tjenester for ...": the name runs on after its first word, to the end of the sentence at most.
+    if not text[end - 1].isspace() or not re.search(r"\d", text[sign.end():end]):
+        end = _GLUED.match(text, end).end()  # type: ignore[union-attr]
+    if after := _LAW_AFTER.match(text, end):
         stop = _SENTENCE.search(text, end)
-        within = [w for w in after[:LONGEST_NAME + 1] if not stop or end + w.start() < stop.end()]
-        if any(_NAME_WORD.search(w.group()) for w in within):
-            reach = max(reach, len(within))
-    return start, end + after[min(reach, len(after)) - 1].end() if after else len(text)
+        words = _words(text, after.end(), stop.start() + 1 if stop else len(text))[:LONGEST_NAME]
+        n = 0
+        while n + 1 < len(words) and not _NAME_WORD.search(text[slice(*words[n])]) and _joined(text, words, n + 1):
+            n += 1
+        if words and _TITLE.match(text, words[0][0]):
+            end = words[-1][1]
+        elif words and _NAME_WORD.search(text[slice(*words[n])]):
+            end = words[n][1]
+    elif _ENDS_JOINED.search(text, sign.end(), end) and (words := _words(text, end, len(text))):
+        end = words[0][1]  # "§§ 2 og 3 og kapittel 4": the reader looks at what the list goes on with
+    # "§ 10-5 b)": the bracket says that b is a point in a list and not a letter of the number. "(jf. § 14 a)" says no such thing.
+    opened = text.count("(", 0, end) > text.count(")", 0, end) or text.startswith("(", start)
+    return start, end + (text.startswith(")", end) and not opened)
 
 
 def excerpt(text: str) -> str:
-    """The words of each citation in a passage, in order, with "…" where words were left out. Empty when it cites nothing."""
+    """The citations in a passage, in order, with "…" where words were left out. Empty when it cites nothing."""
     spans: list[list[int]] = []
     for sign in _SIGNS.finditer(text):
         start, end = _span(text, sign)
@@ -104,7 +139,7 @@ def excerpt(text: str) -> str:
             spans[-1][1] = max(spans[-1][1], end)
         else:
             spans.append([start, end])
-    return CUT.join(text[a:b] for a, b in spans)
+    return _BRACKET.sub("(…)", CUT.join(text[a:b].strip() for a, b in spans))
 
 
 def stored_record(record: Mapping[str, Any], letters: bool = False) -> dict[str, Any]:
