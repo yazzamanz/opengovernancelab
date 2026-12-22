@@ -103,6 +103,18 @@
     }
    ]
   },
+  "kind_of_duty_by_words": {
+   "rules_start_at": [
+    "with_kinds",
+    "of_section"
+   ],
+   "versions": [
+    {
+     "method_version": 1,
+     "rules": "70d0b056a6640678f7a09bdb461faf221a6a17fb47757e9818dc5251b0803288"
+    }
+   ]
+  },
   "section_named_in_a_public_bodys_document": {
    "rules_start_at": [
     "Linker"
@@ -129,18 +141,6 @@
        "checked": "The fix refuses pages older than an act whose valid_from is empty for its several dates; Udir's documents have none: the 563 rows from the 231 pages of 22 December 2026 are equal in every column before and after."
       }
      ]
-    }
-   ]
-  },
-  "kind_of_duty_by_words": {
-   "rules_start_at": [
-    "with_kinds",
-    "of_section"
-   ],
-   "versions": [
-    {
-     "method_version": 1,
-     "rules": "70d0b056a6640678f7a09bdb461faf221a6a17fb47757e9818dc5251b0803288"
     }
    ]
   }
