@@ -73,6 +73,7 @@ CLEAN = HEAD.format(lang="nb") + HEADER + """<main id="view"><h1>Prøve</h1><a h
 <svg aria-hidden="true" width="9" height="9"></svg><svg role="img" aria-label="Figur" width="9" height="9"></svg><button tabindex="-1" aria-hidden="true">felle</button></main></body></html>"""
 FAULTY = HEAD.format(lang="en") + """<main id="view"><h1>En</h1><h1>To</h1><div style="width:3000px">bred</div>
 <a href="#a" class="bare">Uten fokus</a><a href="#b" style="position:absolute;left:-900px">Utenfor</a><button tabindex="-1">Tatt ut</button>
+<a href="#d" style="position:fixed;left:0;top:400px">Dekket</a><div id="over" style="position:fixed;left:0;top:380px;width:300px;height:80px;background:#fff">Over</div>
 <table><caption>Uten hode</caption><tr><td>1</td></tr></table><table><caption>Uten scope</caption><tr><th>År</th></tr></table>
 <svg width="9" height="9"></svg><img src="data:," width="9" height="9"><img src="http://other.invalid/x.png" alt="annet sted">
 <button id="trap">Felle</button><a href="#c">Etter fellen</a></main>
@@ -117,7 +118,7 @@ def test_every_planted_fault_is_found(tmp_path: Path):
     for r in out["results"]:
         said = [f["check"] + ": " + f["text"] for f in r["faults"]]
         for words in ("lang: lang is «en»", "h1: 2 headings", "width: the page is", "keyboard: no visible focus on a «Uten fokus»", "keyboard: outside the window when it has focus: a «Utenfor»",
-                      "keyboard: taken out of the keyboard's order: button «Tatt ut»", "keyboard: the keyboard is caught at button#trap", "keyboard: 1 controls not reached with Tab: a «Etter fellen»",
+                      "keyboard: covered when it has focus: a «Dekket», by div#over", "keyboard: taken out of the keyboard's order: button «Tatt ut»", "keyboard: the keyboard is caught at button#trap", "keyboard: 1 controls not reached with Tab: a «Etter fellen»",
                       "keyboard: the search field is not reached", "keyboard: «Vis som» is not reached", "table: table «Uten hode» has no header cell", "table: table «Uten scope»: 1 of 1 header cells have no scope",
                       "requests: the page asks another host: http://other.invalid", "picture: svg", "picture: img"):
             assert any(s.startswith(words) for s in said), (words, said)
@@ -130,6 +131,12 @@ def test_a_view_that_could_not_be_made_and_a_route_that_was_not_found_are_never_
     of = {r["route"]: r for r in out["results"]}
     assert [f["check"] for f in of["front"]["faults"]] == ["view"]
     assert of["form"]["not_measured"].startswith("no link to one was found") and "NOT MEASURED" in done.stdout
+
+
+@needs_browser
+def test_an_address_that_does_not_answer_is_said_in_one_line_and_is_no_pass():
+    done = subprocess.run([NODE, str(SCRIPT), "http://127.0.0.1:1", "--only", "front"], capture_output=True, text=True, timeout=60)
+    assert done.returncode == 1 and done.stderr.startswith("NOT MEASURED: ") and done.stderr.count("\n") == 1
 
 
 @needs_browser
@@ -175,3 +182,4 @@ def test_the_faults_the_first_run_found_stay_away():
     assert 'el("th", {}' not in explore and 'el("th", {}' not in services   # every header cell has scope
     assert explore.count('role: "separator"') == explore.count('"aria-valuemin"') == 3 and '"aria-valuenow"' in explore
     assert '<a class="brand" href="#">' in (SRC / "page.html").read_text("utf-8")
+    assert '.tick").addEventListener("focusin", e => e.target.scrollIntoView(' in explore   # a change with focus is not left behind the buttons

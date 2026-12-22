@@ -14,12 +14,14 @@
 //
 // Each route is opened at 1920, 2560 and 375 px, by day and by night. On each one:
 //   keyboard  Tab from the top of the page to its end: every visible control is reached, the search and "Vis som" among
-//             them, each shows that it has focus and is inside the window then, and the keyboard is never caught.
+//             them, each shows that it has focus, is inside the window then and is not covered by something else (a header
+//             that stays at the top), and the keyboard is never caught.
 //   tables    every table has header cells, and every header cell has scope.
 //   pictures  every image and every drawing has a text or is hidden from a screen reader.
 //   page      lang is nb, one h1, and nothing makes the page wider than the window.
 //   requests  the page asks no other host than ADDRESS for anything; such a request is stopped and is a fault.
 //   axe       axe-core's rules for WCAG 2.1 A and AA, contrast among them, with what is folded together opened first.
+// The browser asks for less motion, so that nothing moves while it is measured.
 // What axe cannot decide by itself is counted apart ("to look at") and is no fault: a person has to look.
 //
 // Exits 1 when there is a fault or a route could not be measured, 2 when it is called wrongly. Playwright is needed where
@@ -57,6 +59,7 @@ export const ROUTES = [
   { name: "kommune", at: "kommune" },
   { name: "kommune-chosen", at: "kommune/0301" },
   { name: "duties", at: "duties" },
+  { name: "duties-forskrift", at: "duties/forskrift" },
   { name: "duties-doc", from: "duties" },
   { name: "law-decisions", at: "law-decisions" },
   { name: "law-decision", from: "law-decisions" },
@@ -82,6 +85,15 @@ function inPage() {
   const name = e => (e.tagName.toLowerCase() + (e.id ? "#" + e.id : "") + " «" + (e.getAttribute("aria-label") || e.textContent || e.getAttribute("name") || "").replace(/\s+/g, " ").trim().slice(0, 60) + "»");
   const seen = e => e.checkVisibility({ visibilityProperty: true, contentVisibilityAuto: true });
   const drawn = e => { const s = getComputedStyle(e); return { outline: s.outlineStyle !== "none" && parseFloat(s.outlineWidth) >= 1 && !/^rgba\(.*, 0\)$|^transparent$/.test(s.outlineColor), shadow: s.boxShadow }; };
+  // Whether something else lies over the whole of an element: of five points in each of its boxes, none in the window reaches it.
+  // What lies around it or in it, or its own label, does not cover it.
+  const covered = e => {
+    if (getComputedStyle(e).pointerEvents === "none") return false;
+    const points = [...e.getClientRects()].flatMap(r => [[.5, .5], [.1, .2], [.9, .2], [.1, .8], [.9, .8]].map(([x, y]) => [r.left + r.width * x, r.top + r.height * y]))
+      .filter(([x, y]) => x >= 0 && y >= 0 && x < innerWidth && y < innerHeight);
+    const over = points.map(([x, y]) => document.elementFromPoint(x, y));
+    return over.length > 0 && over.every(o => o && !o.contains(e) && !e.contains(o) && !(e.labels && [...e.labels].some(l => l.contains(o)))) && name(over[0]);
+  };
   let controls = [], before = [];
   window.battery = {
     // The controls Tab should reach. Of a group of radio buttons it is the chosen one, or the first.
@@ -102,7 +114,7 @@ function inPage() {
       const e = document.activeElement;
       if (!e || e === document.body || e === document.documentElement) return null;
       const n = controls.indexOf(e), r = e.getBoundingClientRect(), d = drawn(e);
-      return { n, name: name(e), shown: d.outline || (d.shadow !== "none" && d.shadow !== before[n]),
+      return { n, name: name(e), covered: covered(e), shown: d.outline || (d.shadow !== "none" && d.shadow !== before[n]),
         inside: r.width > 0 && r.height > 0 && r.right > 0 && r.bottom > 0 && r.left < innerWidth && r.top < innerHeight };
     },
     name: n => name(controls[n]),
@@ -148,6 +160,7 @@ async function walk(page, route) {
     if (at.n >= 0) reached.add(at.n);
     if (!at.shown) say("no visible focus on " + at.name);
     if (!at.inside) say("outside the window when it has focus: " + at.name);
+    else if (at.covered) say("covered when it has focus: " + at.name + ", by " + at.covered);
     last = at;
   }
   if (stops >= MOST_STOPS) say("not walked to the end: more than " + MOST_STOPS + " stops");
@@ -283,4 +296,7 @@ async function main(argv) {
   return bad.length ? 1 : 0;
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) process.exitCode = await main(process.argv.slice(2));
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  // An address that cannot be opened, or a file that is not there, is said in one line. It is never a pass.
+  process.exitCode = await main(process.argv.slice(2)).catch(error => { console.error("NOT MEASURED: " + String(error.message).split("\n")[0]); return 1; });
+}

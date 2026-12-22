@@ -2,10 +2,10 @@
 // Says what was measured, when and with what, what the measuring cannot see, and what nobody has tested. The figures are
 // those of one run of scripts/accessibility_check.mjs and are changed only together with a new run. It is the project's own
 // account and never a certification (AGENTS.md rule 5).
-const ACCESSIBILITY_RUN = { day: "2026-12-22", routes: 36, widths: [1920, 2560, 375], axe: "4.14.1", build: "b6a77380f37a57450", faults: 0 };
+const ACCESSIBILITY_RUN = { day: "2026-12-22", routes: 37, widths: [1920, 2560, 375], axe: "4.14.1", build: "b9f72c5b804e652e5", dutyBuild: "b596e5891fc4c4ae1", faults: 0 };
 async function accessibilityView() {
   const r = ACCESSIBILITY_RUN, body = await api("/build").catch(() => null);
-  const items = (...lines) => el("ul", { class: "list" }, lines.map(l => el("li", {}, l)));
+  const items = (...lines) => el("ul", {}, lines.map(l => el("li", {}, l)));
   const part = (title, ...nodes) => el("section", { class: "group", style: "margin-top:28px" }, el("h2", { class: "small" }, title), nodes);
   show(el("p", { class: "overline" }, "Om nettstedet"), el("h1", { class: "small" }, "Tilgjengelighetserklæring"),
     el("p", { class: "lead" }, "Her står det hva vi har målt av tilgjengeligheten på Lovgraf Norge, hva målingen fant, og hva vi ikke har kontrollert."),
@@ -25,11 +25,12 @@ async function accessibilityView() {
       items("Ingen har prøvd nettstedet med skjermleser, talestyring eller forstørring som del av denne målingen.",
         "Vi har ingen test med brukere med funksjonsnedsettelse å vise til.",
         "Målingen åpnet ett eksempel på hver type side. Andre lover, kommuner og skjemaer kan ha innhold som gir feil vi ikke har sett.",
+        "Målingen ble gjort med nettleserens innstilling for mindre bevegelse. Båndet med siste endringer i Utforsk sto da stille.",
         "Det som vises først når du trykker på noe, for eksempel vinduer i Utforsk og svar fra skjemaet, er ikke målt.",
         "Lovtekstene er gjengitt slik Lovdata har dem. Vi har ikke vurdert om språket i dem er lett å forstå.",
         "Nettsider vi lenker til, er ikke med.")),
     part("Fant du noe som stenger deg ute?",
       el("p", {}, el("a", { href: "#feedback" }, "Si fra i skjemaet her på siden"), ". Det krever ingen konto. Meldingen blir offentlig, så ikke skriv helseopplysninger eller andre personopplysninger."),
-      el("p", { class: "soft" }, "Programmet som måler, ligger åpent ", el("a", { href: REPO + "/blob/main/scripts/accessibility_check.mjs", rel: "noopener" }, "i prosjektet på GitHub"), ". Målingen brukte dataene i bygg ", el("code", {}, r.build), ".")));
+      el("p", { class: "soft" }, "Programmet som måler, ligger åpent ", el("a", { href: REPO + "/blob/main/scripts/accessibility_check.mjs", rel: "noopener" }, "i prosjektet på GitHub"), ". Målt på bygget ", el("code", {}, r.build), ", som var ute da målingen ble gjort. De tre sidene om mulige kommuneplikter var nye og ble målt på et eget prøvebygg, ", el("code", {}, r.dutyBuild), ", laget av Lovdatas filer alene. Nettstedet kan ha fått nyere data siden; hvilket bygg du ser nå, står nederst på siden.")));
   foot(body);
 }
