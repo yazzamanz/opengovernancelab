@@ -143,11 +143,13 @@ The second reading changed none of them. Of the 58 references the count found, 3
 
 The faults became issues #312, #313 and #314. The published figures are from before any of them was fixed.
 
-- **#313 is closed.** A link whose words can as well mean the document's own section now carries `own_section_number`. The graph still follows it. `compare` on a graph made after that change gives the same answer for the whole sample, and the four wrong references carry the mark.
-- **#314 is closed.** The reader of forms now reads "§ 8-16, 1-ledd" as section 8-16, reads "9-3", and gives every section of a span a link. All five faults in part 2 were of these kinds.
-- **#312 is open.**
+- **#313.** A link whose words can as well mean the document's own section now carries `own_section_number`. The graph still follows it, and the four wrong references carry the mark.
+- **#314.** The reader of forms now reads "§ 8-16, 1-ledd" as section 8-16, reads "9-3", and gives every section of a span a link. All five faults in part 2 were of these kinds.
+- **#312 is mended in part.** The graph now reads Lovdata's links in the text outside a document's sections. Of the four references missed there it now has two: `forskrift:2001-12-21-1478` and `forskrift:2005-08-29-941`. The two that name helseregisterloven § 6 are still missing.
 
-The figures for part 2 are not counted again on this sample. The reader was corrected with these very cases in hand, so a better figure here would not show that it is better elsewhere. A new figure needs a new draw, with another salt.
+`compare` on a graph made with main at 6ef74be gives those two references in addition, and is otherwise the same for the whole sample.
+
+The figures are not counted again on this sample. The code was corrected with these very cases in hand, so a better figure here would not show that it is better elsewhere. A new figure needs a new draw, with another salt.
 
 ## The files
 

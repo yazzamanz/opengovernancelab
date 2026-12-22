@@ -8,12 +8,15 @@ function accuracyStat(label, f, sub) {
 }
 // Why only one side has a reference, by the verdict of the second reading and its cause.
 const ACCURACY_WHY = {
-  "graph_wrong/link_in_the_source": "Grafen tar feil. Lovdatas egen lenke går til denne paragrafen, men teksten viser til en annen.",
-  "graph_missed/link_in_the_source": "Grafen mangler henvisningen. Lovdatas egen lenke går til en annen lov enn den teksten viser til.",
-  "graph_missed/outside_sections": "Grafen mangler henvisningen. Den står utenfor paragrafene, i innledningen eller i merknadene, og den teksten leser ikke grafen.",
-  graph_wrong: "Grafen tar feil: teksten viser ikke hit.", graph_missed: "Grafen mangler henvisningen.",
+  "graph_wrong/link_in_the_source": "Grafen tok feil. Lovdatas egen lenke går til denne paragrafen, men teksten viser til en annen.",
+  "graph_missed/link_in_the_source": "Grafen manglet henvisningen. Lovdatas egen lenke går til en annen lov enn den teksten viser til.",
+  "graph_missed/outside_sections": "Grafen manglet henvisningen. Den står utenfor paragrafene, i innledningen eller i merknadene.",
+  graph_wrong: "Grafen tok feil: teksten viser ikke hit.", graph_missed: "Grafen manglet henvisningen.",
   reader_missed: "Tellingen overså henvisningen.", reader_wrong: "Tellingen tok feil: teksten viser ikke hit.", outside: "Henvisningen er av et slag tellingen ikke tar med.",
 };
+// The count stands as it was made. What has been mended since is told by the issues, so that this page does not grow untrue.
+const accuracySince = issues => el("p", {}, el("strong", {}, "Slik var det da vi målte. "), "Feil vi fant, rettes etter hvert, og tallene regnes ikke om av den grunn: et nytt tall krever et nytt utvalg, siden rettingen bygger på feilene i dette. Følg rettingen i ",
+  issues.flatMap((n, i) => [i ? " og " : "", el("a", { href: ISSUES + n, rel: "noopener" }, "sak " + n)]), " på GitHub.");
 const accuracyWhy = r => ACCURACY_WHY[r.verdict + "/" + r.cause] || ACCURACY_WHY[r.verdict] || "";
 const accuracyPlace = r => [r.document_in_build ? link("document/" + enc(r.document_id), r.document_title) : r.document_title,
   r.from_section_id ? [", ", link("section/" + enc(r.from_section_id), sectionName(r.from_section_number))] : r.place === "header" ? ", hjemmelen i hodet" : r.place === "outside" ? ", utenfor paragrafene" : ""];
@@ -49,7 +52,7 @@ async function accuracyView() {
         el("tbody", {}, sections.map(s => el("tr", {}, el("th", { scope: "row" }, accuracySection(s)), cell(s.places_read, "Steder lest"), cell(s.both, "Funnet av begge"), cell(s.only_count, "Bare av tellingen"), cell(s.only_graph, "Bare av grafen"))))),
       el("h3", {}, "Der tellingen og grafen er uenige (" + number(differ.length) + ")"),
       el("ul", { class: "list" }, differ.map(r => el("li", {}, accuracyPlace(r), r.found_by === "graph" ? " står i grafen som henvisning til " : " viser til ", accuracySection(r.target), el("div", { class: "soft" }, r.found_by === "unsure" ? "Kan ikke avgjøres. Holdt utenfor tallene." : accuracyWhy(r))))),
-      el("p", {}, el("strong", {}, "Endret siden målingen: "), "Lenker som kan gå til feil lov, er nå merket i grafen, men de er ikke fjernet. Tallene over er de samme."),
+      accuracySince([312, 313]),
       el("details", { class: "fold" }, el("summary", {}, "Vis henvisningene begge fant (" + number(all.length - differ.length) + ")"),
         el("ul", { class: "list" }, all.filter(r => r.found_by === "both").map(r => el("li", {}, accuracyPlace(r), " viser til ", accuracySection(r.target)))))),
     el("section", { class: "group" }, el("h2", { class: "small" }, "Lander skjemaenes lovhjemler riktig?"),
@@ -59,7 +62,7 @@ async function accuracyView() {
         accuracyStat("Lenker som når paragrafen", f.uc5_found, "av hjemlene som oppgir en paragraf vi har"),
         accuracyStat("Alle paragrafene med", f.uc5_whole_statement, "av hjemlene som oppgir flere paragrafer")),
       el("p", {}, "Et skjema som oppgir flere paragrafer, har én lenke for hver. Oppga skjemaet «§ 7-5-10 til § 7-5-12», fikk bare den første og den siste en lenke da vi målte."),
-      el("p", {}, el("strong", {}, "Endret siden målingen: "), "Koden som leser skjemaene, er rettet for feilene under. Tallene over er fra før rettingen og er ikke regnet om. Et nytt tall krever et nytt utvalg, siden rettingen bygger på feilene i dette."),
+      accuracySince([314]),
       Object.keys(ACCURACY_OUTCOME).filter(key => outcome(key).length).map(key => el("details", key === "missed" || key === "wrong" ? { class: "fold", open: "" } : { class: "fold" },
         el("summary", {}, ACCURACY_OUTCOME[key] + " (" + number(outcome(key).length) + ")"), el("ul", { class: "list" }, outcome(key).map(accuracyLink))))),
     caveats(body),

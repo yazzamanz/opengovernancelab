@@ -103,6 +103,7 @@ def test_the_search_field_keeps_the_words_on_the_search_page_and_is_emptied_on_a
     assert walk["before"]["q"] == "barnehage*" and "treff på «barnehage*»" in walk["before"]["title"]
     assert walk["after"] == {"q": "", "title": "Bidra til Lovgraf Norge – Lovgraf Norge"} and walk["home"] == SITE
     assert walk["anchor"] == {"q": "", "title": SITE}   # a place on the front page shows the front page
+    assert walk["about"] == {"q": "", "title": "Hvor opplysningene kommer fra – Lovgraf Norge"}
     assert walk["form"]["q"] == "barnehage*" and "treff på «barnehage*»" in walk["form"]["h1"]   # the form lies under the search, which is still shown
 
 

@@ -28,6 +28,7 @@ import json
 import re
 import sys
 import tarfile
+from collections import Counter
 from pathlib import Path
 from typing import Any
 
@@ -282,6 +283,10 @@ def build_corpus_graph(laws_pack: Path, forskrift_pack: Path, workers: int = 1) 
             # Links to a section of another document whose words name no document, where the document they stand in has a
             # section with that number (issue #313). Marked, not corrected.
             "links_whose_words_fit_an_own_section": sum(1 for e in rewritten if e.get("own_section_number")),
+            # Links that stand outside the sections of their document, by place, and the targets left out because the act
+            # was made after the document and the text does not give its date (issue #312).
+            "links_outside_sections": dict(sorted(Counter(e["place"] for e in rewritten if e.get("place")).items())),
+            "links_to_a_later_act_left_out": sum(g["meta"].get("links_to_a_later_act_left_out", 0) for _, g in parsed),
             # When Lovdata last changed each pack: the time of the newest file in it.
             "pack_dates": {"laws": pack_date(laws_pack), "regulations": pack_date(forskrift_pack)},
             "files": files,
@@ -319,7 +324,8 @@ def main(argv: list[str] | None = None) -> int:
                 "nodes": len(graph["nodes"]),
                 "edges": len(graph["edges"]),
                 **{key: value for key, value in graph["meta"].items()
-                   if key in ("resolved_reference_edges", "reference_edges_to_a_shared_section_number", "links_whose_words_fit_an_own_section", "pack_dates", "files", "documents", "documents_without_sections",
+                   if key in ("resolved_reference_edges", "reference_edges_to_a_shared_section_number", "links_whose_words_fit_an_own_section",
+                   "links_outside_sections", "links_to_a_later_act_left_out", "pack_dates", "files", "documents", "documents_without_sections",
                               "sections_sharing_a_number_within_a_document", "files_left_out", "same_document_id")},
             },
             indent=2,

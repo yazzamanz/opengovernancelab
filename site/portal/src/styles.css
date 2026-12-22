@@ -65,12 +65,23 @@
                  color: var(--warn); background: var(--warnbg); border: 1px solid var(--warnline); vertical-align: 2px; }
   nav ul { list-style:none; display:flex; gap: 4px 18px; flex-wrap: wrap; margin:0; padding:0; }
   nav a { display:inline-block; padding: 10px 2px; color: var(--ink); text-decoration: none; border-bottom: 2px solid transparent; }
-  nav a:hover { border-bottom-color: var(--accent); }
+  nav a:hover { border-bottom-color: var(--line); }
+  nav a[aria-current="page"] { border-bottom-color: var(--accent); font-weight: 600; }
+  nav li.tool a { color: var(--link); } nav li.tool.first { border-left: 1px solid var(--line); padding-left: 14px; margin-left: 2px; }
+  nav.second a { font-size: .92rem; color: var(--soft); }
+  /* Between a phone and a wide office screen the menu is drawn tighter, so that it keeps one row at 1440 px (issue #297). */
+  @media (min-width: 64rem) and (max-width: 110rem) {
+    .top .wrap { gap: 12px 10px; } nav ul { gap: 4px 6px; } nav a { font-size: .95rem; padding-left: 3px; padding-right: 3px; }
+    nav li.tool.first { padding-left: 8px; } nav.second a { font-size: .86rem; } .lens select { max-width: 9.5rem; }
+  }
   .status { display:inline-flex; align-items:center; gap:6px; font-size:.82rem; padding: 4px 10px; border-radius: 4px; border: 1px solid var(--okline); background: var(--okbg); color: var(--ok); }
 
   /* søk */
   .searchband { background: var(--panel); border-bottom: 1px solid var(--line); }
   .searchband .wrap { padding-top: 16px; padding-bottom: 16px; }
+  /* The day of the data stands by the search it describes, at the right of the field's label, so the menu keeps one row. */
+  .searchband .wrap { position: relative; } .searchband .status { position: absolute; right: 20px; top: 12px; }
+  @media (max-width: 46rem) { .searchband .status { position: static; display: inline-flex; margin: 0 0 8px; } }
   #search { display:flex; gap:8px; flex-wrap:wrap; margin: 0; align-items: end; }
   #search label { flex-basis: 100%; font-weight: 500; }
   #search .hint { flex-basis: 100%; margin: 0; }

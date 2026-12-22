@@ -18,11 +18,9 @@ from typing import Any
 # A name, the sign § (or §§ before a list), and what follows. The number is digits with hyphens and at most one letter
 # after it ("7 a", "1-1a"); "i" or "å" before a word is that word ("§ 4 i loven"), and words after the number are left alone.
 NUMBER = r"\d+(?:-\d+)*(?:[a-zæøå](?!\w)|\s(?![iå]\s+[^\W\d])[a-zæøå](?!\w))?"
-CITATION = re.compile(rf"^\s*(?P<name>[^§]+?)[\s,]*(?P<signs>§§?)\s*(?P<number>{NUMBER})(?P<rest>(?:[\s,.;].*)?)$",
-                      re.IGNORECASE | re.DOTALL)
 
 # What a place starts with: § or §§, "kapittel" ("kapitlene", "kap."), or "punkt" ("pkt.").
-MARK = re.compile(r"(?P<sign>§§?)|(?<!\w)(?:(?P<chapter>kapit(?:tel(?:et)?|let|lene|ler|la)(?!\w)|kap(?!\w)\.?)"
+MARK = re.compile(r"(?P<sign>§§?)|(?<!\w)(?:(?P<chapter>(?:kapit(?:tel(?:et)?|let|lene|ler|la)|kap)(?!\w)\.?)"
                   r"|(?P<point>punkt(?:et|ene)?(?!\w)|pkt(?!\w)\.?))", re.IGNORECASE)
 _NUMBERS = {
     "section": re.compile(NUMBER, re.IGNORECASE),
@@ -35,6 +33,16 @@ _TO = ("til", "–", "—", "-")
 _ORDINALS = {"første": 1, "fyrste": 1, "andre": 2, "annet": 2, "annen": 2, "anna": 2, "tredje": 3, "fjerde": 4, "femte": 5,
              "sjette": 6, "sjuende": 7, "syvende": 7, "åttende": 8, "niende": 9, "tiende": 10}
 _ORDINAL = rf"(?:{'|'.join(_ORDINALS)}|\d+\.)"
+_LEDD_NEXT = rf"(?:{'|'.join(_ORDINALS)})\s+ledd"
+CITATION = re.compile(rf"^\s*(?P<name>[^§]+?)[\s,]*(?P<signs>§§?)\s*(?P<number>{NUMBER})(?P<rest>(?:(?:[\s,.;]|(?={_LEDD_NEXT})).*)?)$",
+                      re.IGNORECASE | re.DOTALL)
+# Two slips after a single §: a dot for the hyphen ("§ 28.10"), and no space before the ledd ("§ 21-4femte ledd").
+_SLIP = re.compile(rf"§\s*(?:(?P<dotted>\d+\.\d+(?:[a-zæøå](?!\w))?)(?![\w-])(?!\.\d|\.?\s*ledd)|(?P<glued>\d+(?:-\d+)*)(?={_LEDD_NEXT}))", re.IGNORECASE)
+# A section with no § before it ("pbl. 18-1 tredje ledd"). It is read only right after a document's name, with a hyphen in
+# it, and when what follows can follow a section, so "2-3 ganger" is no section.
+BARE = re.compile(rf"(?<=\s)(?P<number>\d{{1,3}}(?:-\d+)+(?:[a-zæøå]|\s(?![iå]\s)[a-zæøå](?!\w))?)(?![\w-])"
+                  rf"(?=\s*(?:$|[,;:)]|\.(?!\d)|(?:{_ORDINAL}(?:(?:\s*,\s*|\s+og\s+|\s+til\s+){_ORDINAL})*\s+(?:ledd|punktum)|siste\s+ledd"
+                  rf"|bokstav|litra|nr|jfr?|og|samt|eller|til)(?!\w)))", re.IGNORECASE)
 # "andre ledd", "første og andre ledd", "første til tredje ledd"; then "bokstav k".
 _LEDD = re.compile(rf"\s*(?:,\s*|og\s+)?(?P<first>{_ORDINAL})(?P<more>(?:(?:\s*,\s*|\s+og\s+|\s+til\s+){_ORDINAL})*)\s+ledd(?:et)?(?!\w)", re.IGNORECASE)
 _LEDD_MORE = re.compile(rf"(?P<joint>,|og|til)\s*(?P<n>{_ORDINAL})", re.IGNORECASE)
@@ -51,6 +59,12 @@ def name_key(text: str | None) -> str:
     return re.sub(r"\s+", " ", (text or "").lower()).strip().rstrip(".").strip()
 
 
+# A short code in brackets after a regulation's own short title: "Byggesaksforskriften (SAK 10)", "Byggteknisk forskrift (TEK17)".
+_CODE = re.compile(r"\((?P<letters>[A-ZÆØÅ]{2,})\s?(?P<digits>\d+)\)\s*$")
+# A short title that starts so is of an act about another one, whose code it carries: "Endr. i Byggteknisk forskrift (TEK17)".
+_ABOUT_ANOTHER = re.compile(r"(?:endr|ikrafttr|delegering|opphev)", re.IGNORECASE)
+
+
 def _compact(number: str) -> str:
     return re.sub(r"\s+", "", number).lower()
 
@@ -59,7 +73,8 @@ def citation_names(kind: str, lov_id: str | None, title: str | None, short_title
     """The names a citation may give one document by, in two ranks.
 
     The first is the document's own short name: its short title, each side of the dash in it, each of those without a
-    bracket at the end ("Grunnloven (bokmål) – Grl."), and its id with LOV- or FOR-. The second is read from longer
+    bracket at the end ("Grunnloven (bokmål) – Grl."), the two sides written as one ("Naturmangfoldloven-nml"), the code in
+    that bracket with and without a space ("SAK 10", "SAK10"), and its id with LOV- or FOR-. The second is read from longer
     text: the title, the title without the name in brackets at its end ("Lov om barnehager"), and that name in
     brackets ("(barnehageloven)", "(TEK17)"). An amending act often carries the same bracket, so the second rank is
     asked only when no document has the name in the first. ``kind`` is ``law`` for a law.
@@ -69,6 +84,9 @@ def citation_names(kind: str, lov_id: str | None, title: str | None, short_title
         for part in [short_title, *re.split(r"\s[–-]\s", short_title)]:
             own.add(name_key(part))
             own.add(name_key(re.sub(r"\s*\([^()]*\)\s*$", "", part)))
+        own.add(name_key(re.sub(r"\s[–-]\s", "-", short_title)))
+        if (code := _CODE.search(short_title)) and not _ABOUT_ANOTHER.match(short_title):
+            own |= {name_key(code["letters"] + space + code["digits"]) for space in ("", " ")}
     if lov_id:
         prefix = "lov-" if kind == "law" else "for-"
         own.add(prefix + lov_id.lower())
@@ -131,7 +149,8 @@ def read_places(text: str, at: int = 0, kinds: tuple[str, ...] = ("section", "ch
     The list goes on over commas, "og", "samt", "eller", "til" and a dash, also after a ledd or a letter: "§§ 19-1 andre
     ledd og 19-4 og kapittel 20" is three places. After a single § a further number needs its own mark ("§ 12-1 og
     § 12-3"), since "§ 4 og 5" may name a ledd. ``kinds`` limits what is read, and ``first_section`` may read the number
-    right after a § by another rule (``legal.section_at``).
+    right after a § by another rule (``legal.section_at``). ``at`` may also be where a section stands without a § (``BARE``);
+    it is read as after a single §.
     """
     places: list[dict[str, Any]] = []
     ranges: list[list[str]] = []
@@ -149,11 +168,17 @@ def read_places(text: str, at: int = 0, kinds: tuple[str, ...] = ("section", "ch
             start = re.compile(r"\s*").match(text, mark.end()).end()
         elif listed:
             new = kind
+        elif not places and BARE.match(text, at):
+            new = "section"
         else:
             break
         if new not in kinds:
             break
-        if mark and mark["sign"] and first_section:
+        if not places and not mark:
+            read = (found := BARE.match(text, at))["number"], found.end()
+        elif mark and mark["sign"] and (slip := _SLIP.match(text, mark.start())):
+            read = (slip["dotted"] or slip["glued"]).replace(".", "-"), slip.end()
+        elif mark and mark["sign"] and first_section:
             read = first_section(text, mark.start())
         else:
             read = (found[0], found.end()) if (found := _NUMBERS[new].match(text, start)) else None
@@ -243,7 +268,8 @@ def read_citations(query: str) -> list[dict[str, Any]]:
     the numbers are read; a ledd or a letter is read and not given, since the answer is the whole section. ``unread``
     holds the words after the last place read, such as a second law.
 
-    There are two readings of "forskrift om x etter y-loven kapittel 3 § 2": the title may hold the words "kapittel 3", as
+    A section right after the name needs no § ("pbl. 18-1"; ``BARE``), and a joining word before the name is cut ("jf. SAK10
+    § 6-2") in a reading of its own after the others. There are two readings of "forskrift om x etter y-loven kapittel 3 § 2": the title may hold the words "kapittel 3", as
     some do, or be cited by its chapter. The first is the one with the longest name; the caller takes the first whose name a
     document has.
     """
@@ -254,7 +280,10 @@ def read_citations(query: str) -> list[dict[str, Any]]:
         if mark["chapter"] and (read := _reading(query, query[:mark.start()].rstrip(" \t\r\n,"), mark.start())):
             readings.append(read)
             break
-    return [r for r in readings if r]
+    if bare := BARE.search(query.partition("§")[0]):
+        readings.append(_reading(query, query[:bare.start()], bare.start()))
+    found = [r for r in readings if r]
+    return found + [{**r, "name": name} for r in found if (name := name_key(_LEADING.sub("", r["name"]))) and name != r["name"]]
 
 
 # A name inside running text is read only where it stands by itself: first, after a sign, or after a joining word that is
@@ -295,11 +324,24 @@ def name_before(lead: str, lookup: Callable[[str], list[tuple[str, str]]]) -> tu
     return last(aside["head"]) if aside and not _DOCUMENT_WORD.search(aside["about"]) else None
 
 
+def _other_spellings(name: str) -> list[str]:
+    """A name in the other written standard ("vegloven" is "veglova"), and with the hyphen left out of it
+    ("plan og bygningsloven" is "plan- og bygningsloven")."""
+    names = [name]
+    for ending, other in (("loven", "lova"), ("lova", "loven"), ("forskriften", "forskrifta"), ("forskrifta", "forskriften")):
+        if name.endswith(ending) and name != ending:
+            names.append(name.removesuffix(ending) + other)
+            break
+    return [*names[1:], *(re.sub(r"(?<=\w) og ", "- og ", n, count=1) for n in names if re.search(r"\w og ", n))]
+
+
 def match_names(name: str, documents: Iterable[tuple[Any, tuple[set[str], set[str]]]]) -> list[Any]:
     """The documents a name gives, by ``citation_names``: the first rank before the second, and a genitive s dropped
-    ("matlovens") only when nothing has the name with it. ``documents`` is ``(document, names)`` pairs."""
+    ("matlovens") only when nothing has the name with it. Last, when still nothing has it, the same name in the other
+    written standard or without its hyphen (``_other_spellings``). ``documents`` is ``(document, names)`` pairs."""
     pairs = list(documents)
-    for asked in (name, name[:-1]) if name.endswith("s") else (name,):
+    written = (name, name[:-1]) if name.endswith("s") else (name,)
+    for asked in dict.fromkeys([*written, *(other for n in written for other in _other_spellings(n))]):
         for rank in (0, 1):
             matched = [d for d, names in pairs if asked in names[rank]]
             if matched:
