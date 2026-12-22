@@ -32,7 +32,8 @@ const hearingAnswer = (() => {
     mine(", for forslaget", s.gives, "syn"); mine(", mot forslaget", s.costs, "syn");
     head("ENDRINGER VI BER OM", "endringer"); mine("", s.changes, "endringer");
     head("FAKTA VI BYGGER PÅ", "kostnad");
-    if (!m.figures) p((!m.kommune && !s.area ? "Kommune og tjenesteområde" : m.kommune ? "Tjenesteområde" : "Kommune") + " er ikke valgt, så kostnad og innbyggere er ikke med.", "kostnad");
+    if (m.lost) p(workbench.LOST, "kostnad");
+    else if (!m.figures) p((!m.kommune && !s.area ? "Kommune og tjenesteområde" : m.kommune ? "Tjenesteområde" : "Kommune") + " er ikke valgt, så kostnad og innbyggere er ikke med.", "kostnad");
     else { p("Tallene gjelder " + m.kommune + ".", "kostnad"); if (m.figures.cost) say(m.figures.cost, "kostnad"); else p(m.figures.none, "kostnad"); for (const g of m.figures.people) say(g, "kostnad"); if (m.figures.change) say(m.figures.change, "kostnad"); }
     p("Hva forslaget vil koste, har vi ikke tall for.", "kostnad");
     head("PLIKTER I LOVENE I DAG", "plikter");

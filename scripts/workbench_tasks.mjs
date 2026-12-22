@@ -67,6 +67,14 @@ async function toCase(go, page, kommune) {   // the way a reader goes: from the 
   await fold.locator("summary").first().click(); await fold.locator("a[href^='#arbeidsbenk/']").click(); await ready(page);
   return 2;
 }
+async function lostAndBack(page) {   // the duties do not get through once: the page says that, and the reader's choice is there after "Prøv igjen"
+  const area = page.locator("#wb-area"); if (!await area.inputValue()) await area.selectOption({ index: 1 });
+  await page.locator(".wb-duty input").first().check(); await page.waitForTimeout(500);
+  const fault = r => r.fulfill({ status: 502, body: "" }), which = /\/data\/duties\.json|\/duties(\?|$)/; await page.route(which, fault); await page.reload(); await ready(page);
+  const lost = await page.locator(".wb .notfetched").count(), text = await page.locator(BENCH).innerText(); await page.unroute(which, fault);
+  if (lost) await page.locator(".wb .notfetched button").click(); await page.locator(".wb-duty").first().waitFor({ timeout: 10000 }).catch(() => {});
+  return { said: lost === 1, text: /Vi fikk ikke hentet tallene og lovkravene/.test(text) && !/ikke i dette bygget/.test(text), back: await page.locator(".wb-duty input:checked").count() === 1 && /Valgt er 1 av /.test(await page.locator(BENCH).innerText()) };
+}
 export const WALKS = {
   async "WB-K1"({ go, page, kommune }) {
     const acts = await toCase(go, page, kommune) + 1, marks = await page.evaluate(() => { const told = [...document.querySelectorAll(".wb-work .ki-kind")].filter(k => /KI/.test(k.textContent)); return { told: told.length, bare: told.filter(k => { const head = k.closest(".ki") && k.closest(".ki").querySelector(".ki-head"); return !head || !/KI/.test(head.textContent) || !/\d{4}/.test(head.textContent) || !/Ikke validert/.test(head.textContent); }).length, fact: [...document.querySelectorAll(".wb-work .ki-kind, .wb-work h3")].filter(k => /Fakta.*KI/.test(k.textContent)).length }; }), first = await page.evaluate(() => { const box = document.querySelector(".wb-ki .ki-body p").getBoundingClientRect(); return { h1: document.querySelector("h1").textContent, when: (document.querySelector(".wb-when") || {}).textContent, seen: box.top < innerHeight }; });
@@ -123,13 +131,14 @@ export const WALKS = {
   async "WB-K5"({ go, page, kommune, outside }) {
     await toCase(go, page, kommune); await page.getByLabel("Hvorfor?").fill("Prøvebegrunnelse som skal være her"); await page.waitForTimeout(500); await page.reload(); await ready(page);
     const back = await page.getByLabel("Hvorfor?").inputValue(), stored = () => page.evaluate(() => Object.keys(localStorage).filter(k => k.startsWith("lovgraf.arbeidsbenk.")).length); const had = await stored();
+    const lost = await lostAndBack(page);
     await page.getByRole("button", { name: "Slett utkastet" }).click(); const left = await stored(), gone = await page.getByLabel("Hvorfor?").inputValue(); await page.getByRole("button", { name: "Angre" }).click(); const again = await page.getByLabel("Hvorfor?").inputValue();
     await page.getByRole("button", { name: "Slett utkastet" }).click(); await page.setViewportSize({ width: 375, height: 812 }); await page.waitForTimeout(200);
     const phone = await page.evaluate(() => ({ over: document.documentElement.scrollWidth - innerWidth, bare: [...document.querySelectorAll(".wb input, .wb select, .wb textarea:not([hidden])")].filter(e => !e.labels.length && !e.getAttribute("aria-label")).length, says: document.querySelector(".wb-says").getAttribute("role"), why: (scrollTo(0, 0), [...document.querySelectorAll(".wb-when, .wb-ki .ki-body p")].slice(0, 2).every(e => e.getBoundingClientRect().top < innerHeight)) }));
     await page.evaluate(() => { Object.defineProperty(navigator, "clipboard", { value: { write: () => Promise.reject(new Error("no")), writeText: () => Promise.reject(new Error("no")) }, configurable: true }); }); await page.getByRole("button", { name: "Kopier teksten" }).click(); await page.waitForTimeout(200);
     const hand = await page.evaluate(() => { const t = document.activeElement; return t.tagName === "TEXTAREA" && t.selectionEnd - t.selectionStart === t.value.length && t.value.startsWith("SAKSFRAMLEGG"); });
     const keys = await keyboard(page);
-    return [given("W-10 the reader's words are there after a reload", back === "Prøvebegrunnelse som skal være her" && had === 1, "kept"), given("W-10 one button deletes them, and it can be undone", left === 0 && gone === "" && again === back, "deleted, brought back, deleted"), given("W-10 nothing was asked of any other address", outside.length === 0, outside.length ? cut(outside[0]) : "no request"),
+    return [given("W-10 the reader's words are there after a reload", back === "Prøvebegrunnelse som skal være her" && had === 1, "kept"), given("W-10 a law that could not be fetched is told as that, the text says so, and what was ticked is there after a new try", lost.said && lost.text && lost.back, JSON.stringify(lost)), given("W-10 one button deletes them, and it can be undone", left === 0 && gone === "" && again === back, "deleted, brought back, deleted"), given("W-10 nothing was asked of any other address", outside.length === 0, outside.length ? cut(outside[0]) : "no request"),
       given("W-11 no sideways scroll at 375 px, every control has a name, and the result is a status", phone.over <= 0 && !phone.bare && phone.says === "status", `${phone.over} px, ${phone.bare} without a name`), given("W-01 when and why begin on the first screen of a phone", phone.why, "375 by 812 px"), given("where the browser will not copy, the text is marked in a box", hand, hand ? "marked" : "not marked"), given("W-11 the keyboard reaches every part", keys, "tabbed from the first part to the text")];
   },
 };

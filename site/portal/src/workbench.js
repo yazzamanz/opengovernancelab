@@ -50,6 +50,8 @@ const workbench = (() => {
   }
   const factsNamed = (m, ids) => [...new Set(ids)].map(id => m.facts.find(f => f.id === id)).filter(Boolean);
   const factsOf = (m, s) => factsNamed(m, [...(m.why ? m.why.facts : []), ...alternativesOf(m, s).filter(a => a.on && a.option).flatMap(a => a.option.facts)]);
+  // A request that did not get through is told as that, on the page and in the text, and never as something the build does not have.
+  const LOST = "Vi fikk ikke hentet tallene og lovkravene da teksten ble laget. De er derfor ikke med.";
   function missingOf(m, s) {
     return [s.choice ? null : "Innstillingen er ikke fylt ut.", m.when || s.when.trim() ? null : "Frist er ikke fylt ut.", s.area ? null : "Tjenesteområde er ikke valgt.", s.area && m.duties && !s.duties.length ? "Ingen mulige plikter er valgt." : null].filter(Boolean);
   }
@@ -63,7 +65,7 @@ const workbench = (() => {
     const made = today => p(m.name + ". Laget " + day(today) + " med Lovgraf Norge, et privat initiativ og ikke en offentlig tjeneste.");
     // The possible duties the reader has ticked, how many were left out, and what the list is not. `none` is what is said without laws.
     function duties(s, laws, none) {
-      if (!m.duties) { p(none, "plikter"); return; }
+      if (!m.duties) { p(m.lost ? LOST : none, "plikter"); return; }
       const ticked = m.duties.filter(d => s.duties.includes(d.section_id));
       for (const d of ticked) say(dutyOf(d, m.lawSource[d.document_id]), "plikter");
       p(ticked.length ? "Valgt er " + number(ticked.length) + " av " + number(m.duties.length) + " paragrafer et program har funnet i " + laws + "." : "Ingen av de " + number(m.duties.length) + " mulige pliktene et program har funnet i " + (laws || "lovene") + ", er valgt. Det betyr ikke at ingen av dem gjelder.", "plikter");
@@ -94,13 +96,14 @@ const workbench = (() => {
     for (const a of alts.filter(x => x.on)) {
       const at = "alt-" + a.id;
       sub(a.id === "own" ? "Vårt eget alternativ: " + a.title : a.title, at);
-      if (a.sum && m.figures && m.figures.change) say(m.figures.change, at); else if (a.sum) p("Vi har ikke tall for hva dette vil koste framover.", at);
+      if (a.sum && m.figures && m.figures.change) say(m.figures.change, at); else if (a.sum) p(m.lost ? LOST : "Vi har ikke tall for hva dette vil koste framover.", at);
       if (a.option) { const more = " (" + lower(a.option.field) + ")"; say({ label: LABEL.proposal, more: more + ", for", text: a.option.gives, refs: of(a.option.facts) }, at); say({ label: LABEL.proposal, more: more + ", mot", text: a.option.costs, refs: of(a.option.facts) }, at); }
       else { mine(", for", a.own.gives, at); mine(", mot", a.own.costs, at); }
     }
     if (!m.options.length) p("Det er ikke skrevet alternativer fra KI for denne saken.", "alternativer");
     head("ØKONOMI", "kostnad");
     if (!area) p("Tjenesteområde er ikke valgt, så kostnad og innbyggere er ikke med.", "kostnad");
+    else if (m.lost) p(LOST, "kostnad");
     else { if (m.figures.cost) say(m.figures.cost, "kostnad"); else p(m.figures.none, "kostnad"); for (const g of m.figures.people) say(g, "kostnad"); }
     p("Hva det koster å gjøre bare det loven krever, har vi ikke tall for.", "kostnad");
     head("INNSTILLING", "valg");
@@ -191,7 +194,7 @@ const workbench = (() => {
     let blocks = [];
     function draw(at) {
       blocks = textOf(m, s, now); preview.replaceChildren(...drawn(blocks, true));
-      const lacks = missingOf(m, s); missing.replaceChildren(...lacks.map(t => el("li", {}, t))); missing.hidden = !lacks.length; byHand.hidden = true;
+      const lacks = [...missingOf(m, s), m.lost ? "Vi fikk ikke hentet tallene og lovkravene. Prøv igjen under «Analysen»." : null].filter(Boolean); missing.replaceChildren(...lacks.map(t => el("li", {}, t))); missing.hidden = !lacks.length; byHand.hidden = true;
       if (copied && copied !== plainOf(blocks)) { copied = null; says.textContent = "Teksten er endret etter at du kopierte. Kopier på nytt."; }
       const to = at && preview.scrollHeight > preview.clientHeight + 4 && !preview.contains(document.activeElement) ? preview.querySelector('[data-at="' + CSS.escape(at) + '"]') : null;
       if (to) preview.scrollTop += to.getBoundingClientRect().top - preview.getBoundingClientRect().top - 12;
@@ -219,18 +222,25 @@ const workbench = (() => {
     controls.push(() => { areaPick.value = s.area; });
     const lawsOf = area => [...new Set([...(m.laws || []), ...(area && area.laws ? area.laws : [])].map(l => l.document_id))];   // those of the area, and those the matter itself names
     async function loadArea() {
-      const area = areas.find(a => a.id === s.area), turn = ++asked, laws = lawsOf(area); search = ""; showAll = false;
+      const area = areas.find(a => a.id === s.area), turn = ++asked, laws = lawsOf(area); search = ""; showAll = false; m.lost = false;
       if (!area && !laws.length) { m.figures = null; m.duties = null; drawArea(); return; }
       costBox.replaceChildren(el("p", { role: "status" }, "Henter tall og lovkrav …")); dutyBox.replaceChildren();
-      const [figures, docs, found] = await Promise.all([area && m.code ? api("/service-areas/" + enc(area.id) + "/kommuner/" + enc(m.code)).then(r => r.data.lines).catch(() => []) : null, Promise.all(laws.map(id => api("/documents/" + enc(id)).catch(() => null))),
-        Promise.all(laws.map(async id => { const rows = []; for (let after = null, one = true; one || after; one = false) { const part = await api("/documents/" + enc(id) + "/duties", { limit: 200, after }); rows.push(...part.data); after = part.page.next_after; } return rows; })).then(r => r.flat()).catch(() => null)]);
+      const read = Promise.all([area && m.code ? api("/service-areas/" + enc(area.id) + "/kommuner/" + enc(m.code)).then(r => r.data.lines).catch(error => notThere(error) || []) : null, Promise.all(laws.map(id => api("/documents/" + enc(id)).catch(notThere))),
+        Promise.all(laws.map(async id => { const rows = []; for (let after = null, one = true; one || after; one = false) { const part = await api("/documents/" + enc(id) + "/duties", { limit: 200, after }); rows.push(...part.data); after = part.page.next_after; } return rows; })).then(r => r.flat()).catch(notThere)]);
+      let got; try { got = await read; } catch (error) { if (!error || !error.failed) throw error; }
       if (turn !== asked) return;
+      if (!got) { Object.assign(m, { figures: null, duties: null, lost: true }); drawArea(); return; }   // what the reader has ticked is kept for the next try
+      const [figures, docs, found] = got;
       m.figures = figures && figuresOf(area, figures, m.kommune); m.duties = laws.length ? found : null;
       docs.filter(Boolean).forEach(d => { const as = (d.build.law_data_as_of || {}).laws; if (d.data.eli) m.lawSource[d.data.id] = { publisher: "Lovdata", title: docName(d.data.title, d.data.short_title), url: d.data.eli, date: as ? "Slik loven sto i Lovdatas åpne data " + day(as.slice(0, 10)) : "Vi vet ikke hvilken dag loven ble hentet" }; });
       s.duties = s.duties.filter(id => (m.duties || []).some(d => d.section_id === id)); drawArea();
     }
     function drawArea() {
       const area = areas.find(a => a.id === s.area), f = m.figures;
+      if (m.lost) {
+        costBox.replaceChildren(notFetched("tallene og lovkravene", () => loadArea().then(() => { changed("kostnad"); areaPick.focus({ preventScroll: true }); })));
+        sameBox.replaceChildren(el("p", {}, "Vi fikk ikke hentet tallet for hva dette vil koste framover.")); dutyBox.replaceChildren(); return;
+      }
       costBox.replaceChildren(...(!f ? [el("p", {}, o.pick)] : [el("ul", { class: "wb-facts" }, f.cost ? statement(f.cost) : el("li", {}, f.none), f.people.map(g => statement(g)), f.change ? statement(f.change) : null),
         el("p", { class: "soft" }, "Tallene viser hva kommunen bruker. Hva det koster å gjøre bare det loven krever, har vi ikke tall for. ", link("service-area-kommune/" + enc(area.id) + "/" + enc(m.code), "Se tallene år for år"))]));
       sameBox.replaceChildren(f && f.change ? statement(f.change, "p") : el("p", {}, "Vi har ikke tall for hva dette vil koste framover."));
@@ -332,5 +342,5 @@ const workbench = (() => {
       return [saken, analysen, alternativene];
     }
   }
-  return { open, way, address, bench, writer, lawNames, areaKey, LABEL, textOf, plainOf, figuresOf, factOf, slug };
+  return { LOST, open, way, address, bench, writer, lawNames, areaKey, LABEL, textOf, plainOf, figuresOf, factOf, slug };
 })();
