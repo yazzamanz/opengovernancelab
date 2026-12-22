@@ -178,7 +178,7 @@ async function kommuneView(asked) {
   const accountRows = withFigures.flatMap(a => { const of = chosen ? own[a.id] || [] : a.cost_lines; return of.length ? of.map(l => ({ a, l })) : [{ a, l: null }]; });
   const accountYears = [...new Set(accountRows.filter(r => r.l).map(r => r.l.year))].sort().join(" og ");
   const cells = (heads, values) => values.map((v, i) => i ? el("td", { class: heads[i][1] ? "num" : null, "data-head": heads[i][0] }, v) : el("th", { scope: "row" }, v));
-  const heads = chosen ? [["Tjenesteområde"], ["Netto", true], ["Andel av kommunens netto driftsutgifter", true], ["Brukere", true], ["Av brutto driftsutgifter"], ["Se mer"]] : [["Tjenesteområde"], ["Netto", true], ["Brukere", true], ["Se mer"]];
+  const heads = chosen ? [["Tjenesteområde"], ["Netto", true], ["Andel av netto driftsutgifter", true], ["Brukere", true], ["Av brutto driftsutgifter"], ["Se mer"]] : [["Tjenesteområde"], ["Netto", true], ["Brukere", true], ["Se mer"]];
   const accounts = !withFigures.length ? null : el("section", { class: "group", id: "k-regnskap", tabindex: "-1" }, el("h2", { class: "small" }, chosen ? "Hva " + chosen.name + " brukte" : "Hva kommunene brukte"),
     el("div", { class: "datatable" }, el("table", { class: "rows plain" },
       el("caption", {}, "Netto driftsutgifter i områdene med regnskap" + (accountYears ? ", regnskap " + accountYears : "") + " (SSB KOSTRA)" + (chosen ? "." : ", alle kommuner med tall lagt sammen.")),

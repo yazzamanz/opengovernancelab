@@ -68,7 +68,7 @@ def test_a_kommune_is_found_by_the_start_of_its_name_and_an_unknown_name_is_said
 def test_the_accounts_are_one_table_with_a_row_for_each_line_and_a_dash_for_what_is_not_given(used: dict):
     assert used["together"]["heads"] == ["Tjenesteområde", "Netto", "Brukere", "Se mer"] and len(used["together"]["rows"]) == 2
     oslo = used["oslo"]
-    assert oslo["heads"] == ["Tjenesteområde", "Netto", "Andel av kommunens netto driftsutgifter", "Brukere", "Av brutto driftsutgifter", "Se mer"]
+    assert oslo["heads"] == ["Tjenesteområde", "Netto", "Andel av netto driftsutgifter", "Brukere", "Av brutto driftsutgifter", "Se mer"]
     assert [r[0] for r in oslo["rows"]] == ["PrøvingPrøving, med lokaler", "PrøvingAnnen prøving"]
     assert [r[2] for r in oslo["rows"]] == ["14,7 %", "14,7 %"] and [r[3] for r in oslo["rows"]] == ["30", "–"]
     assert oslo["link"] == "#service-area-kommune/service_area%3Aproving/0301"
