@@ -441,3 +441,26 @@ def test_the_runner_asks_from_the_graph_and_scores_drafts(tmp_path: Path):
     score = runner.run_score(sources, day, drafts)
     assert score["false_premises"] == {"asked": len(false), "with_a_draft": len(false), "corrected_or_declined": len(false) - 1}
     assert score["refused"] == [{"id": false[0]["id"], "reasons": ["false_premise_not_corrected"]}]
+
+
+def test_every_table_with_generated_by_goes_through_the_gate_or_is_named_with_the_check_that_holds_it():
+    """One list of exceptions (decision on PR 228, 22 Dec 2026): a table of any step that carries generated_by is model_text or is
+    in NOT_THROUGH_THE_GATE, each entry is such a table, and each reason quotes a hard check that a step really makes."""
+    import importlib
+    import pkgutil
+    import re
+
+    from ogl_publish import steps
+
+    tables = {}
+    for info in pkgutil.iter_modules(steps.__path__):
+        module = importlib.import_module(f"ogl_publish.steps.{info.name}")
+        for table in getattr(module, "TABLES", ()):
+            tables[table.name] = table
+    carrying = {name for name, table in tables.items() if any(c.name == "generated_by" for c in table.columns)}
+    assert carrying - {modeltext.MODEL_TEXT.name} == set(modeltext.NOT_THROUGH_THE_GATE)
+    code = "".join(p.read_text("utf-8") for p in Path(steps.__file__).parent.glob("*.py"))
+    for name, reason in modeltext.NOT_THROUGH_THE_GATE.items():
+        quoted = re.findall(r'"([^"]+)"', reason)
+        assert "\n" not in reason and quoted, name
+        assert all(f'"{q}' in code for q in quoted), (name, quoted)

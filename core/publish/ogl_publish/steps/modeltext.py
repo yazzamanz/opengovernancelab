@@ -6,8 +6,8 @@ its id and the reasons, never its words. A draft that is not marked as rule 4 in
 
 ``guard`` runs last in every build, with or without drafts: a table that carries ``generated_by`` is text or a value a
 model made, and only ``model_text`` may, so a later step cannot take model text past the gate. The exceptions are named
-one by one in ``NOT_THROUGH_THE_GATE``, each with why, and the contract lists the same tables: the tables of the accuracy
-count (``COUNTS_BY_A_MODEL``, issue #198) and Regel-IDE's catalogue (issue #209).
+one by one in ``NOT_THROUGH_THE_GATE``, each with the other check that holds its marks, and the contract lists the same
+tables: those of the accuracy count (issue #198) and Regel-IDE's catalogue (issue #209).
 """
 
 from __future__ import annotations
@@ -43,16 +43,15 @@ MODEL_TEXT = Table(
         Column("mark", nullable=False, description="the words that stand beside the text wherever it is shown: AI wrote it, model, date, not validated"),
     ))
 TABLES = (MODEL_TEXT,)
-COUNTS_BY_A_MODEL = tuple(t.name for t in accuracy.TABLES if any(c.name == "generated_by" for c in t.columns))
-
-# Tables that carry generated_by (AGENTS.md rule 4) and cannot go through the gate, each with the reason. A test holds the
-# same list in the contract. Each keeps its own hard check that every row is unreviewed and says what made it.
+# The one list of tables that carry generated_by (AGENTS.md rule 4) and do not go through the gate: table name -> a one-line
+# reason that names the other hard check holding the table's generated_by and review_status marks. The contract lists the
+# same tables, and a test fails if a table of any step carries generated_by and is neither model_text nor named here.
 NOT_THROUGH_THE_GATE: dict[str, str] = {
-    **{name: "the accuracy count (issue #198): answers from fixed lists and no sentence, which its own step checks; it is a count an AI "
-                "session made by reading, not text a model wrote" for name in COUNTS_BY_A_MODEL},
-    "regelide_service": "Regel-IDE's catalogue, a machine proposal checked by an AI by its own statement (issue #209). It is another's "
-                        "published data, not text this project's model wrote, and it does not name the model, so the gate's model and "
-                        "version cannot be given. steps/regelide.py holds every row suggested and unreviewed with generated_by.",
+    **{t.name: "a count of the graph read by an AI session (issue #198), not text: held by \"accuracy: every row is unreviewed and says "
+               "who counted\" and \"accuracy: every answer is one of the fixed lists\""
+       for t in accuracy.TABLES if any(c.name == "generated_by" for c in t.columns)},
+    "regelide_service": "another's published machine proposal that names no model (issue #209): held by \"regelide: every service is "
+                        "suggested, unreviewed and says what made it\"",
 }
 
 
