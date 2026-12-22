@@ -55,18 +55,6 @@ if ! ls "$CASES"/stortinget_law_cases_*.jsonl > /dev/null 2>&1; then
   cases_pid=$!
 fi
 
-# Udir's rundskriv and veiledere (issue #152): the documents on Udir's own two lists, page by page, one at a time with a
-# pause of three seconds. It is about 235 pages and takes about twelve minutes, so it runs beside the rest and is waited for
-# before the build is made. Set OGL_UDIR_DIR to a folder that already holds udir_guidance.jsonl to build without asking.
-step "Udir's rundskriv and veiledere (runs beside the rest)"
-UDIRDIR="${OGL_UDIR_DIR:-$WORK/udir}"
-mkdir -p "$UDIRDIR"
-udir_pid=""
-if [ ! -s "$UDIRDIR/udir_guidance.jsonl" ]; then
-  "$PYTHON" -m udir guidance --out "$UDIRDIR" --cache "$WORK/udir-cache" > "$WORK/udir.log" 2>&1 &
-  udir_pid=$!
-fi
-
 step "Lovdata's packs"
 for pack in gjeldende-lover gjeldende-sentrale-forskrifter; do
   if [ ! -s "$PACKS/$pack.tar.bz2" ]; then
@@ -195,22 +183,22 @@ if [ ! -s "$HDDIR/helsedirektoratet_commentaries.jsonl" ]; then
 fi
 wc -l "$HDDIR/helsedirektoratet_commentaries.jsonl"
 
-# Nav's veiledere to sosialtjenesteloven (issue #152): one list on nav.no and the three PDFs on it, one at a time with a
-# pause of three seconds. Nav states no licence for them, so none is claimed; the build keeps the title, dates, address and
-# the sections cited, not the text. If Nav cannot be read, or the list no longer has three, the script stops here. Set
-# OGL_NAV_DIR to a folder that already holds nav_guides.jsonl to build without asking.
-step "Nav's veiledere and the sections they name"
-NAVDIR="${OGL_NAV_DIR:-$WORK/nav_no}"
-mkdir -p "$NAVDIR"
-if [ ! -s "$NAVDIR/nav_guides.jsonl" ]; then
-  "$PYTHON" -m nav_no guides --out "$NAVDIR" --cache "$WORK/nav_no-cache" > "$WORK/nav_no.log"
+# The documents of Udir and Nav that name sections (issue #152). The build asks none of these sites for anything: a
+# weekly workflow (.github/workflows/publisher-documents.yml) reads them and keeps the result on a release of this
+# repository, and this step fetches that one file, checks its size and checksums, and says how old each source is. With no
+# copy yet, or a source that is not in it, the build is made without those documents and says so here. A copy that cannot
+# be fetched or is not whole stops the script, and the live site stays as it is. Set OGL_PUBLISHERS_DIR to a folder that
+# already holds the .jsonl files to build without fetching the copy.
+step "the documents of Udir and Nav (the stored copy)"
+PUBLISHERS="${OGL_PUBLISHERS_DIR:-$WORK/publishers}"
+if [ -z "${OGL_PUBLISHERS_DIR:-}" ]; then
+  "$PYTHON" scripts/publisher_documents.py read --out "$PUBLISHERS" ${OGL_PUBLISHERS_ADDRESS:+--address "$OGL_PUBLISHERS_ADDRESS"}
 fi
-wc -l "$NAVDIR/nav_guides.jsonl"
-# Its tolkningsuttalelser about the same law, from the same page: title, date and the sentences that cite a section.
-if [ ! -s "$NAVDIR/nav_statements.jsonl" ]; then
-  "$PYTHON" -m nav_no statements --out "$NAVDIR" --cache "$WORK/nav_no-cache" > "$WORK/nav_no-statements.log"
-fi
-wc -l "$NAVDIR/nav_statements.jsonl"
+publishers=()
+[ ! -s "$PUBLISHERS/udir_guidance.jsonl" ] || publishers+=(--udir-guidance "$PUBLISHERS/udir_guidance.jsonl")
+[ ! -s "$PUBLISHERS/nav_guides.jsonl" ] || publishers+=(--nav-guides "$PUBLISHERS/nav_guides.jsonl")
+[ ! -s "$PUBLISHERS/nav_statements.jsonl" ] || publishers+=(--nav-statements "$PUBLISHERS/nav_statements.jsonl")
+echo "$((${#publishers[@]} / 2)) of 3 sources go into the build"
 
 # The law cases asked for at the start. If Stortinget could not be read the script stops here and the live site stays
 # as it is.
@@ -223,17 +211,9 @@ fi
 cat "$CASES"/stortinget_law_cases_*.jsonl > "$WORK/storting_law_cases.jsonl"
 wc -l "$WORK/storting_law_cases.jsonl"
 
-# Udir's documents, asked for at the start. If Udir could not be read the script stops here and the live site stays as it is.
-step "Udir's rundskriv and veiledere (waiting for them)"
-if [ -n "$udir_pid" ] && ! wait "$udir_pid"; then
-  tail -n 20 "$WORK/udir.log"
-  echo "Udir's documents could not be read" >&2
-  exit 1
-fi
-wc -l "$UDIRDIR/udir_guidance.jsonl"
-
-# No time of fetching goes into the build: the same packs and the same code then give the same build id and the same
-# files, byte for byte, so a night when Lovdata changed nothing publishes nothing new. When the law data is from is
+# No time of tonight's fetching goes into the build: the same packs and the same code then give the same build id and the
+# same files, byte for byte, so a night when Lovdata changed nothing publishes nothing new. The day the stored copy was
+# read from the publishers does go in, since the portal shows it; it changes once a week. When the law data is from is
 # read from the packs themselves.
 step "build (stops here if a hard check fails)"
 rm -rf "$WORK/builds" "$WORK/served" dist
@@ -246,8 +226,8 @@ rm -rf "$WORK/builds" "$WORK/served" dist
   --service-area-links "$WORK/service-areas/group_links.jsonl" --kommune-costs "$WORK/service-areas/kommune_service_costs.jsonl" \
   --service-types "$WORK/service-types/service_types.jsonl" --catalogue-services "$FDKDIR/fdk_services.jsonl" \
   --kostra-functions "$SSBDIR/ssb_kostra_function_totals.jsonl" \
-  --rundskriv-comments "$HDDIR/helsedirektoratet_commentaries.jsonl" --udir-guidance "$UDIRDIR/udir_guidance.jsonl" \
-  --nav-guides "$NAVDIR/nav_guides.jsonl" --nav-statements "$NAVDIR/nav_statements.jsonl" \
+  --rundskriv-comments "$HDDIR/helsedirektoratet_commentaries.jsonl" \
+  ${publishers[@]+"${publishers[@]}"} \
   --out "$WORK/builds" --publish
 build=$("$PYTHON" -c "import json; print(json.load(open('$WORK/builds/current.json'))['build_id'])")
 

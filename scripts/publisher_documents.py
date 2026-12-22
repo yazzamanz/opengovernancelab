@@ -1,0 +1,377 @@
+#!/usr/bin/env python3
+"""The stored copy of the publishers' documents that name sections: written once a week, read by every build (issue #152).
+
+    python scripts/publisher_documents.py fetch --before FOLDER --out FOLDER --work FOLDER
+    python scripts/publisher_documents.py read --out FOLDER [--address URL]
+
+**fetch** is run by the workflow ``publisher-documents``. It runs the connectors for Udir and Nav, one after the
+other and each at its own pace, and writes one file, ``publisher-documents.tar.gz``, for the release of the same name.
+**read** is run by ``scripts/netlify_build.sh``. It fetches that file, checks it and unpacks it. It asks no publisher for
+anything.
+
+**The last good copy is kept.** Each source stands alone. When its site refuses, when a check of its connector fails, or
+when it has far fewer records, documents or places with a section sign than the copy from before, the records from before
+are kept, with the day they were fetched, and the run ends with exit code 1 so that it is seen. ``--accept NAME`` lets a
+shorter list through, for the run after a person has looked.
+
+**robots.txt is asked first**, each time, with the name the connector asks with. A page it disallows is not asked for. A site
+that has none (404) has no rule; one that will not say (any other answer) is not read.
+
+**The page's text is not in the copy.** The release is public, and no licence is stated for these pages. The connectors'
+files hold the text so that citations can be read in it. Here each passage is cut to the words of its citations
+(``excerpt``): from the name of the law to the last section number, and a few words on each side. The one sentence in
+which a document says whether it is binding is kept as it is; the build publishes it. The rows are the same as from the
+connectors' own files; docs/lab/2026-12-22-stored-publisher-documents.md has the count.
+
+Exit codes of fetch: 0 every source was read anew; 1 a source was kept from before, or is missing. The file is written in
+both cases. Exit codes of read: 0 unpacked, or there is no copy yet (it says so, and the folder is empty); 1 the copy could
+not be fetched or is not whole.
+"""
+
+from __future__ import annotations
+
+import argparse
+import gzip
+import hashlib
+import http.client
+import io
+import json
+import re
+import sys
+import tarfile
+import time
+import urllib.error
+import urllib.request
+import urllib.robotparser
+import zlib
+from collections.abc import Callable, Mapping
+from dataclasses import dataclass
+from datetime import date, datetime, timezone
+from pathlib import Path
+from typing import Any
+
+from ogl_publish import citedin, modeltext
+from ogl_publish.steps import rundskrivcomments
+
+COPY = "publisher-documents.tar.gz"
+INDEX = "index.json"
+ADDRESS = f"https://github.com/yazzamanz/opengovernancelab/releases/download/publisher-documents/{COPY}"
+FORMAT = 1
+LEAST_KEPT = 0.8  # of the copy from before: fewer than this and the list is taken to be short, not the publisher's work gone
+OLD_DAYS = 21  # three weekly runs have then not read the source
+MOST_BYTES = 50_000_000
+
+# --- the words of a citation ----------------------------------------------------------------------------------------
+
+LONGEST_NAME = 16  # words; the citation reader looks no further for a law's name (ogl_publish.modeltext)
+_SIGNS = re.compile(r"§§?")
+_NAME_WORD = re.compile(r"lov|forskrift|reglement|regler|reglane|konvensjon|traktat|instruks|vedtekt", re.IGNORECASE)
+_SENTENCE = re.compile(r"[.!?:;]\s+(?=[A-ZÆØÅ«])")
+# The numbers after a sign, with the parts of a section between them: "§§ 4-6 første og annet ledd, 4-25 og 4-29".
+_NUMBERS = re.compile(rf"(?:[\s,]*(?:§§?\s*)?(?:{modeltext._PART}|{citedin._JOINED.pattern.removesuffix('*')}|\d+(?:-\d+)*(?:[a-zæøå]|\s(?![iå]\s)[a-zæøå])?(?!\w)|[–—-](?=\s|\d)))*",
+                      re.IGNORECASE)
+_LAW_AFTER = re.compile(r"[\s,]*(?:i|av)\s", re.IGNORECASE)
+CUT = " … "
+
+
+def _span(text: str, sign: re.Match[str]) -> tuple[int, int]:
+    """Where the words of the citation at one section sign start and end."""
+    sentence = max((m.end() for m in _SENTENCE.finditer(text, 0, sign.start())), default=0)
+    before = list(re.finditer(r"\S+", text[sentence:sign.start()]))[-LONGEST_NAME:]
+    first = min([n for n, w in enumerate(before) if _NAME_WORD.search(w.group())] + [max(len(before) - 2, 0)])
+    # "helse- og omsorgstjenesteloven", also written "helse og ...": a name is not cut at a hyphen or at "og".
+    while first and (before[first].group() == "og" or before[first - 1].group() == "og" or before[first - 1].group().rstrip(",").endswith("-")):
+        first -= 1
+    start = sentence + before[first].start() if before else sign.start()
+    end = _NUMBERS.match(text, sign.end()).end()  # type: ignore[union-attr]
+    after = list(re.finditer(r"\S+", text[end:]))
+    reach = 2
+    if _LAW_AFTER.match(text, end):
+        # "§ 4 i forskrift om sosiale tjenester for ...": the name runs on after its first word, to the end of the sentence at most.
+        stop = _SENTENCE.search(text, end)
+        within = [w for w in after[:LONGEST_NAME + 1] if not stop or end + w.start() < stop.end()]
+        if any(_NAME_WORD.search(w.group()) for w in within):
+            reach = max(reach, len(within))
+    return start, end + after[min(reach, len(after)) - 1].end() if after else len(text)
+
+
+def excerpt(text: str) -> str:
+    """The words of each citation in a passage, in order, with "…" where words were left out. Empty when it cites nothing."""
+    spans: list[list[int]] = []
+    for sign in _SIGNS.finditer(text):
+        start, end = _span(text, sign)
+        if spans and start <= spans[-1][1] + 1:
+            spans[-1][1] = max(spans[-1][1], end)
+        else:
+            spans.append([start, end])
+    return CUT.join(text[a:b] for a, b in spans)
+
+
+def stored_record(record: Mapping[str, Any], letters: bool = False) -> dict[str, Any]:
+    """A connector's record as the copy holds it: what the document is, and its citations without the text around them.
+
+    A letter's own words on whether it binds are not kept, since the build does not publish them."""
+    passages = []
+    for passage in record["passages"]:
+        words = excerpt(passage["text"])
+        if words or passage.get("links"):
+            passages.append({"heading": passage["heading"], "anchor": passage["anchor"], "text": words, **({"links": passage["links"]} if passage.get("links") else {})})
+    kept = {k: v for k, v in record.items() if k != "passages"}
+    return {**kept, "passages": passages, "binding_words": None if letters else citedin.binding_words(record["passages"])}
+
+
+# --- the sources ------------------------------------------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class Source:
+    """One file of the copy: the build's input of the same name, and the connector that reads it."""
+
+    input: str
+    site: str
+    read: Callable[[Path, Path, Asked], Mapping[str, Any]]  # (out, cache, asked) -> the connector's manifest
+
+
+class Refused(RuntimeError):
+    """The site says no: by robots.txt, or by not giving it."""
+
+
+class Asked:
+    """robots.txt of each site, asked for once in a run, and a connector's own requests held to it."""
+
+    def __init__(self, get: Callable[[str, str], tuple[int, str]] | None = None):
+        self.get, self.rules = get or _robots_txt, {}
+
+    def rules_of(self, site: str, agent: str) -> urllib.robotparser.RobotFileParser:
+        if (site, agent) not in self.rules:
+            status, text = self.get(f"{site}/robots.txt", agent)
+            if status not in (200, 404, 410):
+                raise Refused(f"{site}/robots.txt answered {status}")
+            rules = urllib.robotparser.RobotFileParser()
+            rules.parse(text.splitlines() if status == 200 else [])
+            self.rules[site, agent] = rules
+        return self.rules[site, agent]
+
+    def fetcher(self, connector: Any, agent: str, site: str, cache: Path, http: Callable[[str], Any]) -> Any:
+        """The connector's own fetcher, with its own pause or the longer one robots.txt asks for."""
+        rules = self.rules_of(site, agent)
+
+        def allowed(address: str) -> Any:
+            if not rules.can_fetch(agent, address):
+                raise Refused(f"robots.txt disallows {address}")
+            return http(address)
+
+        return connector.Fetcher(cache, pause=max(connector.PAUSE_SECONDS, float(rules.crawl_delay(agent) or 0)), http=allowed)
+
+
+def _robots_txt(address: str, agent: str) -> tuple[int, str]:
+    try:
+        with urllib.request.urlopen(urllib.request.Request(address, headers={"User-Agent": agent}), timeout=60) as response:
+            return response.status, response.read().decode("utf-8", "replace")
+    except urllib.error.HTTPError as error:
+        return error.code, ""
+    except (urllib.error.URLError, TimeoutError, ConnectionError) as error:
+        raise Refused(f"{address} could not be fetched: {type(error).__name__}: {error}") from error
+
+
+UDIR, NAV = "https://www.udir.no", "https://www.nav.no"
+
+
+def _udir(out: Path, cache: Path, asked: Asked) -> Mapping[str, Any]:
+    from udir import __main__ as connector
+    return connector.run_guidance(out, cache, fetcher=asked.fetcher(connector, "opengovernancelab-udir", UDIR, cache, connector.http_page))
+
+
+def _nav_guides(out: Path, cache: Path, asked: Asked) -> Mapping[str, Any]:
+    from nav_no import __main__ as connector
+    return connector.run_guides(out, cache, fetcher=asked.fetcher(connector, "opengovernancelab-nav", NAV, cache, connector.http_get))
+
+
+def _nav_statements(out: Path, cache: Path, asked: Asked) -> Mapping[str, Any]:
+    from nav_no import __main__ as connector
+    return connector.run_statements(out, cache, fetcher=asked.fetcher(connector, "opengovernancelab-nav", NAV, cache, connector.http_get))
+
+
+SOURCES = (Source("udir_guidance", UDIR, _udir), Source("nav_guides", NAV, _nav_guides), Source("nav_statements", NAV, _nav_statements))
+PUBLISHERS = {p.input: p for p in rundskrivcomments.DOCUMENTS}
+FEWEST = {name: p.fewest_pages for name, p in PUBLISHERS.items()}  # the build stops at fewer, so the copy never holds fewer
+
+
+# --- the copy ---------------------------------------------------------------------------------------------------------
+
+
+class NotWhole(ValueError):
+    """A file that is not a copy this script wrote, or not all of it."""
+
+
+def counts(records: list[Mapping[str, Any]]) -> dict[str, int]:
+    return {"records": len(records), "documents": len({r["document_url"] for r in records}),
+            "section_signs": sum(p["text"].count("§") for r in records for p in r["passages"])}
+
+
+def too_short(name: str, now: Mapping[str, int], before: Mapping[str, int] | None) -> str | None:
+    """Why a list is taken to be short, or None. Fewer than four fifths of what the copy from before holds is short."""
+    if now["records"] < FEWEST[name]:
+        return f"{now['records']} records; the build needs at least {FEWEST[name]}"
+    fell = [f"{now[k]} {k.replace('_', ' ')}, {before[k]} before" for k in now if now[k] < LEAST_KEPT * before[k]] if before else []
+    return "far fewer than before: " + "; ".join(fell) if fell else None
+
+
+def _lines(records: list[Mapping[str, Any]]) -> bytes:
+    return "".join(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n" for r in records).encode("utf-8")
+
+
+def pack(index: Mapping[str, Any], files: Mapping[str, bytes]) -> bytes:
+    """One file with the index first. The same content gives the same bytes."""
+    inner = io.BytesIO()
+    with tarfile.open(fileobj=inner, mode="w", format=tarfile.USTAR_FORMAT) as tar:
+        for name, body in {INDEX: (json.dumps(index, ensure_ascii=False, indent=2, sort_keys=True) + "\n").encode("utf-8"), **files}.items():
+            entry = tarfile.TarInfo(name)
+            entry.size = len(body)
+            tar.addfile(entry, io.BytesIO(body))
+    return gzip.compress(inner.getvalue(), mtime=0)
+
+
+def unpack(packed: bytes) -> tuple[dict[str, Any], dict[str, bytes]]:
+    """The index and the files it names, each with the size and the checksum the index gives. Nothing else in the file is read."""
+    try:
+        with gzip.GzipFile(fileobj=io.BytesIO(packed)) as whole:
+            inner = whole.read(MOST_BYTES + 1)
+        if len(inner) > MOST_BYTES:
+            raise NotWhole(f"the copy unpacks to more than {MOST_BYTES} bytes")
+        with tarfile.open(fileobj=io.BytesIO(inner), mode="r:") as tar:
+            def body(name: str) -> bytes:
+                found = tar.extractfile(name)
+                if found is None:
+                    raise NotWhole(f"{name} is not a file")
+                return found.read()
+
+            index = json.loads(body(INDEX))
+            if index["format"] != FORMAT:
+                raise NotWhole(f"the copy has format {index['format']}, and this script reads {FORMAT}")
+            files = {}
+            for source in SOURCES:
+                if entry := index["sources"].get(source.input):
+                    found = body(f"{source.input}.jsonl")
+                    if (len(found), hashlib.sha256(found).hexdigest()) != (entry["bytes"], entry["sha256"]):
+                        raise NotWhole(f"{source.input}.jsonl does not have the size and checksum the index gives")
+                    date.fromisoformat(entry["fetched_on"])
+                    files[f"{source.input}.jsonl"] = found
+            return index, files
+    except (OSError, EOFError, zlib.error, tarfile.TarError, KeyError, TypeError, ValueError) as error:
+        raise error if isinstance(error, NotWhole) else NotWhole(f"{type(error).__name__}: {error}") from error
+
+
+# --- fetch ------------------------------------------------------------------------------------------------------------
+
+
+def fetch(before: bytes | None, work: Path, today: str, sources: tuple[Source, ...] = SOURCES, asked: Asked | None = None,
+          accept: str = "") -> tuple[bytes | None, dict[str, str]]:
+    """The new copy, and why each source that was not read anew was not. None when there is nothing to keep at all."""
+    old, old_files = unpack(before) if before is not None else ({"sources": {}}, {})
+    asked = asked or Asked()
+    index: dict[str, Any] = {"format": FORMAT, "written_on": today, "sources": {}, "not_read": {}}
+    files: dict[str, bytes] = {}
+    for source in sources:
+        name, file, had = source.input, f"{source.input}.jsonl", old["sources"].get(source.input)
+        try:
+            manifest = source.read(work / "full", work / "cache" / source.site.split("//")[1], asked)
+            if not manifest["ok"]:
+                raise Refused("a check of the connector failed: " + "; ".join(manifest["failures"]))
+            records = [stored_record(json.loads(line), PUBLISHERS[name].letters) for line in (work / "full" / file).read_text("utf-8").splitlines()]
+            now = counts(records)
+            if (why := too_short(name, now, None if accept == name else had and had["counts"])) is not None:
+                raise Refused(why)
+        except Exception as error:  # whatever went wrong, the copy from before stands, and the other sources are still read
+            index["not_read"][name] = " ".join(f"{type(error).__name__}: {error}".split())[:300]
+            if had:
+                index["sources"][name], files[file] = had, old_files[file]
+            continue
+        body = _lines(records)
+        index["sources"][name] = {"bytes": len(body), "sha256": hashlib.sha256(body).hexdigest(), "counts": now, "fetched_on": manifest["retrieved_at"][:10],
+                                  "connector": f"{manifest['connector']} {manifest['connector_version']}", "attribution": manifest["attribution"]}
+        files[file] = body
+    return (pack(index, files) if files else None), index["not_read"]
+
+
+# --- read -------------------------------------------------------------------------------------------------------------
+
+
+def download(address: str, tries: int = 3, wait: float = 20.0, sleep: Callable[[float], None] = time.sleep) -> bytes | None:
+    """The copy, or None when there is none. A release file is away for a moment while it is replaced, so a 404 is asked again."""
+    for left in range(tries - 1, -1, -1):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(address, headers={"User-Agent": "opengovernancelab-build"}), timeout=60) as response:
+                return response.read(MOST_BYTES)
+        except urllib.error.HTTPError as error:
+            if not left:
+                if error.code == 404:
+                    return None
+                raise
+        except (urllib.error.URLError, TimeoutError, ConnectionError, http.client.HTTPException):
+            if not left:
+                raise
+        sleep(wait)
+    return None
+
+
+def report(index: Mapping[str, Any], today: str) -> list[str]:
+    """What the build's log says of the copy: each source, how much, and how old."""
+    lines = []
+    for source in SOURCES:
+        entry, why = index["sources"].get(source.input), index["not_read"].get(source.input)
+        if not entry:
+            lines.append(f"{source.input}: NOT IN THE COPY; the build is made without it" + (f" ({why})" if why else ""))
+            continue
+        days = (date.fromisoformat(today) - date.fromisoformat(entry["fetched_on"])).days
+        lines.append(f"{source.input}: {entry['counts']['records']} records, fetched {entry['fetched_on']}, {days} days ago"
+                     + (f"; OLD: more than {OLD_DAYS} days" if days > OLD_DAYS else "") + (f"; the last run kept it from before ({why})" if why else ""))
+    return lines
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="publisher_documents", description=(__doc__ or "").split("\n\n")[0])
+    commands = parser.add_subparsers(dest="command", required=True)
+    com = commands.add_parser("fetch", help="run the connectors and write the copy (the weekly workflow)")
+    com.add_argument("--before", type=Path, required=True, help=f"a folder with the {COPY} from before; empty on the first run")
+    com.add_argument("--out", type=Path, required=True)
+    com.add_argument("--work", type=Path, required=True, help="where the connectors write their own files and keep pages")
+    com.add_argument("--accept", default="", choices=["", *(s.input for s in SOURCES)], help="let a shorter list of this source through")
+    com = commands.add_parser("read", help="fetch the copy, check it and unpack it (the build)")
+    com.add_argument("--out", type=Path, required=True)
+    com.add_argument("--address", default=ADDRESS)
+    args = parser.parse_args(argv)
+    today = datetime.now(timezone.utc).date().isoformat()
+    args.out.mkdir(parents=True, exist_ok=True)
+
+    if args.command == "fetch":
+        had = args.before / COPY
+        copy, not_read = fetch(had.read_bytes() if had.exists() else None, args.work, today, accept=args.accept)
+        if copy is None:
+            print(json.dumps(not_read, ensure_ascii=False, indent=2))
+            print("error: no source could be read and there is no copy from before; nothing is written", file=sys.stderr)
+            return 1
+        (args.out / COPY).write_bytes(copy)
+        print("\n".join(report(unpack(copy)[0], today)))
+        return 1 if not_read else 0
+
+    for source in SOURCES:
+        (args.out / f"{source.input}.jsonl").unlink(missing_ok=True)  # nothing from an earlier build is taken for this one
+    try:
+        packed = download(args.address)
+        if packed is None:
+            print(f"NO STORED COPY YET at {args.address}: the build is made without the documents of Udir and Nav. "
+                  "The workflow publisher-documents writes it.")
+            return 0
+        index, files = unpack(packed)
+    except (NotWhole, OSError, http.client.HTTPException) as error:
+        print(f"error: the stored copy could not be read: {error}", file=sys.stderr)
+        return 1
+    for name, body in files.items():
+        (args.out / name).write_bytes(body)
+    print("\n".join(report(index, today)))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
