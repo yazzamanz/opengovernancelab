@@ -21,7 +21,7 @@ LOVDATA = "Inneholder data under Norsk lisens for offentlige data (NLOD 2.0) til
 
 def _build(args: argparse.Namespace) -> int:
     # The steps read the sources and need the parser; loading and serving a build do not, so they are imported here.
-    from .steps import changedsections, changes, duties, euacts, forms, kostrafunctions, lawcases, lawgraph, modeltext, origin, regelide, rundskrivcomments, screening, servicecosts, services
+    from .steps import changedsections, changes, duties, euacts, forms, kostrafunctions, lawcases, lawgraph, modeltext, origin, regelide, rundskrivcomments, screening, servicecosts, services, supervision
 
     steps = [lawgraph.run, euacts.run, changes.run]
     if args.forms or args.form_links:
@@ -91,6 +91,7 @@ def _build(args: argparse.Namespace) -> int:
         inputs.append(Input(name=duties.INPUT, path=str(args.duties), source="lovdata, read by ogl_ontology.duties", licence="NLOD-2.0",
                             licence_verified=True, attribution=LOVDATA))
         steps.append(duties.run)
+        steps.append(supervision.run)  # reads the law graph itself, and is set beside the duty candidates
     if args.rundskriv_comments:
         # Helsedirektoratet's comments to the sections of the laws it publishes "med kommentarer". The directorate states NLOD for
         # the content of its open data APIs; these are ordinary web pages, so the licence is not marked as verified (rule 6). The

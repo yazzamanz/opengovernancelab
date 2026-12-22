@@ -91,6 +91,17 @@
      "rules": "6672906f269a2ba9b2c61a5a0620b0bac66b9d485f3164a2605a6f29932e4cff"
     }
    ]
+  },
+  "state_body_beside_supervision_or_sanction": {
+   "rules_start_at": [
+    "supervision_powers"
+   ],
+   "versions": [
+    {
+     "method_version": 1,
+     "rules": "15e4ed53bedc8b2b8878362dbc0723ad1da853ca8602c1d2f58188ab1fa92dae"
+    }
+   ]
   }
  }
 }
