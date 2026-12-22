@@ -53,6 +53,27 @@ def test_what_looks_like_a_person(text: str, person: bool):
     assert rulings.looks_like_a_person(text) is person
 
 
+DISSENT = ("To dommere tok dissens når det gjaldt spørsmålet om Jehovas vitner utsetter sine medlemmer for et utilbørlig press mot å melde seg ut, "
+           "og dermed krenker medlemmenes rett til fri utmelding.")   # HR-2026-1009-A, the court's own words
+
+
+@pytest.mark.parametrize("line", [DISSENT, "Dette er i strid med Grunnloven § 97, som verner borgerne mot å gi lover tilbakevirkende kraft.", "Anken forkastes.",
+                                  "I og med at frifinnelsen bygde på en uriktig lovanvendelse, blir dommen opphevet.", "Utsorteringen er i tråd med Riksadvokatens direktiv fra 9. juni 2021.",
+                                  "A og B er gårdbrukere. De la om til økologisk drift."])
+def test_a_sentence_of_the_summary_is_kept_also_when_it_has_the_words_of_a_party_line(line):
+    record = rulings.read_page(FULL, page(more=f"<p>{line}</p>"))
+    assert line in record["summary"] and record["paragraphs_dropped"] == 1, "the one that is left out is the one with a full name"
+
+
+@pytest.mark.parametrize("line, counted", [
+    ("A mot Prøvestad kommune (advokat Per Testesen)", 0), ("Påtalemyndigheten mot A (advokat Per Testesen)", 0), ("A, B og C mot staten v/Prøvedepartementet", 0),
+    ("II.", 0), ("Les avgjørelsen fra Høyesterett (HR-2026-9001-A) i sin helhet", 0), ("Nøkkelavsnitt 23 og 29", 0),
+    ("Bakgrunn for Prøvesaken", 1), ("Advokat Per Testesen uttalte at vedtaket var i strid med loven.", 1)])
+def test_a_line_that_is_left_out_is_counted_unless_it_is_the_parties_the_judges_or_a_link(line, counted):
+    record = rulings.read_page(FULL, page(more=f"<p>{line}</p>"))
+    assert len(record["summary"]) == 1 and record["paragraphs_dropped"] == 1 + counted
+
+
 def test_a_page_in_another_layout_is_not_guessed_at():
     for markup in ("<p>Ingen main</p>", "<main><h1>Tittel</h1><p>Uten nummer og dato</p></main>"):
         with pytest.raises(rulings.LayoutChanged):

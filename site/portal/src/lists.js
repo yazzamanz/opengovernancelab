@@ -319,7 +319,7 @@ async function screeningDocument(id, by) {
 // folded, and the fold says how long it is. The page says where it stands that it is the directorate's reading.
 const LONG_COMMENT = 1500;
 const commentLicence = body => [...new Set(body.provenance.map(p => p.attribution.replace(/\.$/, "") + ". Lisens: " + (p.licence_verified ? (p.licence || "ikke oppgitt") + " (bekreftet)."
-  : (p.licence || "ikke oppgitt").replace(/\s*\(.*\)$/, "") + " (" + licenceNote(p.licence) + ").") + (p.retrieved_at ? (p.input === "ministry_circulars" ? " Lest i lagrede kopier " : " Hentet fra utgiveren ") + day(p.retrieved_at) + "." : "")))].join(" ");
+  : (p.licence || "ikke oppgitt").replace(/\s*\(.*\)$/, "") + " (" + licenceNote(p.licence) + ").") + (p.retrieved_at ? " Hentet fra utgiveren " + day(p.retrieved_at) + "." : "")))].join(" ");
 const issuersOf = rows => [...new Set(rows.map(r => r.issuer))].map(i => i + "s").join(" og ");
 // The answer with some of its rows, and only the sources those rows were read from.
 const someOf = (body, rows) => ({ ...body, data: rows, provenance: body.provenance.filter(p => rows.some(r => r.input === p.input)) });
@@ -362,28 +362,21 @@ function documentsIn(rows) {
   for (const r of rows) { if (!byDocument.has(r.document_url)) byDocument.set(r.document_url, []); byDocument.get(r.document_url).push(r); }
   return [...byDocument.values()];
 }
-// The ministries' circulars, looked up one by one (issue #152): regjeringen.no does not let programs read them. The number on the
-// ministries' own list is from the newest copy of it read that day; api.CIRCULARS_ARE says the same.
-const isCircular = r => r.input === "ministry_circulars";
-const CIRCULARS_LIST = "https://www.regjeringen.no/no/dokument/lover_regler/rundskriv/id1762/";
 function guidanceBlock(body) {
-  const documents = documentsIn(body.data), found = body.data.some(r => r.link_basis === "cited_in_text" && !isCircular(r)), circulars = body.data.some(isCircular);
+  const documents = documentsIn(body.data), found = body.data.some(r => r.link_basis === "cited_in_text");
   return el("section", { class: "group", id: "liste-veiledning", tabindex: "-1", "aria-label": "Rundskriv og veiledere som nevner paragrafen" },
-    el("h3", {}, "Rundskriv og veiledere som nevner paragrafen (" + number(documents.length) + ") ", found || circulars ? notReviewed() : null, licenceNotConfirmed()),
+    el("h3", {}, "Rundskriv og veiledere som nevner paragrafen (" + number(documents.length) + ") ", found ? notReviewed() : null, licenceNotConfirmed()),
     el("p", { class: "soft" }, "Dokumentene er utgiverens egne, og teksten står bare hos utgiveren. ",
       found ? "Et program har funnet henvisningene i teksten; ingen har kontrollert dem. " : "", "Et dokument kan handle om paragrafen uten å stå her. ", commentLicence(body)),
-    circulars ? el("p", { class: "soft" }, "Fra departementene er bare 9 av om lag 1 770 rundskriv med, fordi regjeringen.no ikke lar programmer lese dem. ", outside(CIRCULARS_LIST, "Se departementenes egen liste")) : null,
     documents.map(pages => {
       const first = pages[0];
       return el("article", { class: "comment" },
         el("p", {}, el("a", { href: first.document_url, rel: "noopener" }, first.rundskriv_title), " · " + first.issuer + (first.document_kind ? " · utgiveren kaller det «" + first.document_kind + "»" : "")),
         first.publisher_notice ? el("p", {}, first.issuer + " skriver øverst på siden, om dokumentet er oppdatert: ", first.publisher_notice.split("\n").map((line, i) => [i ? " " : "", el("q", {}, line)]), " (lest " + day(first.publisher_notice_read) + ")") : null,
         el("ul", { class: "list" }, pages.map(r => el("li", {}, el("a", { href: r.section_url, rel: "noopener" }, r.chapter_heading || r.heading),
-          " · " + (r.link_basis === "publisher_link" ? "utgiveren lenker til paragrafen" : r.generated_by ? "KI har notert " + r.cited_as : "nevner «" + r.cited_as + "»"), r.last_changed ? " · sist endret " + day(r.last_changed) : r.published ? " · datert " + day(r.published) : " · uten dato",
+          " · " + (r.link_basis === "publisher_link" ? "utgiveren lenker til paragrafen" : "nevner «" + r.cited_as + "»"), r.last_changed ? " · sist endret " + day(r.last_changed) : r.published ? " · datert " + day(r.published) : " · uten dato",
           r.section_changed_since ? el("div", { class: "soft" }, "Paragrafen er endret etter det (" + day(r.section_changed_since) + "). Siden kan gjelde den gamle ordlyden.") : null))),
-        first.generated_by ? el("p", { class: "soft" }, el("span", { class: "tag draft" }, "Lest av KI"), " " + first.generated_by.model + " " + first.generated_by.version +
-          " leste en lagret kopi av dokumentet 22.12.2026 og noterte hvilke paragrafer det nevner. Ingen har kontrollert det. Åpne dokumentet for å se hva det sier.")
-          : el("p", { class: "soft" }, first.binding_words ? ["Om det er bindende, sier dokumentet selv: ", el("q", {}, first.binding_words)]
+        el("p", { class: "soft" }, first.binding_words ? ["Om det er bindende, sier dokumentet selv: ", el("q", {}, first.binding_words)]
           : "Vi fant ingen setning der dokumentet selv sier om det er bindende."));
     }));
 }
@@ -395,7 +388,8 @@ function rulingsBlock(body) {
     el("p", {}, outside(r.url, r.title), " · " + (r.kind || "Avgjørelse") + " " + r.number + " · " + day(r.decided)),
     el("p", { class: "soft" }, (r.link_basis === "court_lists_it" ? "Høyesterett fører opp " : "Tittelen eller sammendraget nevner ") + "«" + r.cited_as + "»" + (r.key_paragraphs ? ". Nøkkelavsnitt, sier domstolen: " + r.key_paragraphs : "") + ".",
       r.section_changed_since ? " Paragrafen er endret etter avgjørelsen (" + day(r.section_changed_since) + "), så den kan gjelde den gamle ordlyden." : ""),
-    r.summary ? el("details", { class: "lawtext" }, el("summary", {}, "Høyesteretts sammendrag"), el("div", { class: "text" }, r.summary)) : null);
+    r.summary ? el("details", { class: "lawtext" }, el("summary", {}, "Høyesteretts sammendrag" + (r.paragraphs_left_out ? " (ikke helt)" : "")), el("div", { class: "text" }, r.summary)) : null,
+    r.paragraphs_left_out ? el("p", { class: "soft" }, (r.paragraphs_left_out === 1 ? "Ett avsnitt er utelatt" : number(r.paragraphs_left_out) + " avsnitt er utelatt") + ", fordi det kan nevne en person eller ikke lot seg lese. ", outside(r.url, "Les hele sammendraget hos Høyesterett")) : null);
   return el("section", { class: "group", id: "liste-dommer", tabindex: "-1", "aria-label": "Avgjørelser fra Høyesterett som nevner paragrafen" },
     el("h3", {}, "Avgjørelser fra Høyesterett som nevner paragrafen (" + number(rows.length) + ") ", notReviewed()),
     el("p", { class: "soft" }, "Tittel og sammendrag er Høyesteretts egne ord. Et program har koblet dem til paragrafen; ingen har kontrollert koblingen. Bare avgjørelser fra 1. november 2021 er med, og ingen fra lavere domstoler. ", commentLicence(body)),

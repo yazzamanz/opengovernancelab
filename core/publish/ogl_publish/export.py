@@ -273,7 +273,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         if has_comments:
             for row in db.execute('SELECT c.* FROM "rundskriv_comment" AS c JOIN "section" AS s ON s.id = c.section_id WHERE c.document_id = ? '
                                   'ORDER BY s.ordinal, c.issuer, c.rundskriv, c.id', (key,)):
-                comments[row["section_id"]].append(api.comment_row(dict(row)))
+                comments[row["section_id"]].append(dict(row))
         # Court decisions and preparatory works have a file of their own, which only a section's page fetches (issues #153 and #151).
         legal: dict[str, Any] = {}
         for name, query in legal_sources.items():

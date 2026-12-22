@@ -192,7 +192,6 @@ const SOURCE_PAGES = [
   ["nav_no", "Nav", "https://www.nav.no/samarbeidspartner/tolkning-sosialtjenesteloven"],
   ["bufdir", "Bufdir", "https://www.bufdir.no/fagstotte/produkter/"],
   ["domstol", "Høyesterett", "https://www.domstol.no/no/hoyesterett/avgjorelser/"],
-  ["regjeringen", "Departementene", "https://www.regjeringen.no/no/dokument/lover_regler/rundskriv/id1762/"],
 ];
 const sourcePage = source => SOURCE_PAGES.find(([key]) => String(source || "").includes(key)) || null;
 const outside = (href, words) => el("a", { href, rel: "noopener" }, words);

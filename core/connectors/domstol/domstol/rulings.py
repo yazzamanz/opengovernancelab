@@ -6,7 +6,8 @@ the key paragraphs, and one with the judges.
 
 **No person is read.** Kept are the title, the kind, the date, the number, the summary, "Rettsområde" and
 "Nøkkelavsnitt". The lines with the parties, their counsel and the judges are dropped here and are in no record or count.
-A paragraph of the summary that holds what looks like a person's full name is dropped too, and counted (``looks_like_a_person``).
+Anything else under the heading that is left out is counted in ``paragraphs_dropped``, and the page says so.
+That is a paragraph that holds what looks like a person's full name (``looks_like_a_person``), and a line the reader does not know.
 
 **From 1 November 2021 only.** From that day the court removes the names of private persons from every decision before
 it is published. Older civil cases can hold them, so older decisions are not read.
@@ -32,12 +33,16 @@ _DATE = re.compile(rf"\b(\d{{1,2}})\.?\s+({'|'.join(_MONTHS)})\s+(\d{{4}})", re.
 _KIND = re.compile(r"\b(dom|kjennelse|orskurd|beslutning|avgjerd)\b", re.IGNORECASE)
 _BLOCK = re.compile(r"</?(?:p|h[1-6]|div|li|br|ul|ol|table|tr|td)\b[^>]*>", re.IGNORECASE)
 _AREA = re.compile(r"^(?:rettsområde|rettsområder|nøkkelord)\s*:\s*", re.IGNORECASE)
-_KEY = re.compile(r"^nøkkelavsnitt\s*:\s*", re.IGNORECASE)
-_JUDGES = re.compile(r"^domm[ae]r[ae]?r?\s*:", re.IGNORECASE)
-_READ_ON = re.compile(r"^les (?:avgjørelsen|avgjerda|avgjersla|dommen|kjennelsen|hele)", re.IGNORECASE)
-_COUNSEL = re.compile(r"\((?:[^()]*\s)?(?:advokat|stats?advokat|førstestatsadvokat|regjeringsadvokat|riksadvokat|assisterende|partshjelp\w*|prosessfullmektig|konstituert|kst)\b|"
-                      r"\((?:regjeringsadvokaten|kommuneadvokaten)|\w(?:advokat|fullmektig)\w*:?\s+[A-ZÆØÅ]", re.IGNORECASE)
-_PARTIES = re.compile(r"^(?:(?:[IVX]+\.?\s*)?(?:[A-ZÆØÅ]\b[,\s]*)+(?:mot|og)\s|[IVX]+\.?$|sak(?:en)?\s+nr\b|påtalemyndigheten\s+mot\b|.{1,200}\smot\s+(?:[A-ZÆØÅ]\b|påtalemyndigh))", re.IGNORECASE)
+_KEY = re.compile(r"^(?:nøkkelavsnitt+|kjerneavsnitt)\s*(?::\s*|(?=\d))", re.IGNORECASE)
+_JUDGES = re.compile(r"^(?i:domm[ae]r[ae]?r?)\s*:|^Domm[ae]rne\s+[A-ZÆØÅ]\w+,")
+_LAYOUT = re.compile(r"^(?:les\s(?!.*\.$)|summary of |(?:hele |heile )?avgj\w+(?:$| fr[aå] h\w+ \()|(?:se |sjå )?video\w*\b(?!.*\.$)|saksområde\s*:|møter i (?:medhold|saken)\b.{0,60}(?::|av)$|tvisteloven § 30-13:$|"
+                     r"(?:sivil sak, |straffesak, )?(?:anke )?over\s.{0,60}[.:]$|(?:og )?\(?sak(?:en)?\s+nr\b|[IVX]+[.:]?$|[A-ZÆØÅ]$|mot$|påtalemyndigheten$)", re.IGNORECASE)
+# The line that names the parties. Upper and lower case count: "mot A" names a party, and "press mot å melde seg ut" does not.
+_COUNSEL = re.compile(r"(?i:\((?:[^()]*\s)?(?:advokat|stats?advokat|førstestatsadvokat|setteriksadvokat|regjeringsadvokat|riksadvokat|assisterende|partshjelp\w*|prosessfullmektig|konstituert|kst)\b|"
+                      r"\((?:regjeringsadvokaten|kommuneadvokaten))|(?i:advokat|fullmektig)\w*:?\s+[A-ZÆØÅ]")
+_IN_BRACKETS = re.compile(r"\([^()]*(?i:advokat\w*):?\s+[A-ZÆØÅ]")
+_PARTIES = re.compile(r"^(?:[Pp]åtalemyndigh\w+\s+mot\b|(?:.{1,200}\s)?mot\s+(?:[A-ZÆØÅ]\b|[Pp]åtalemyndigh|[Ss]taten\b))|\smot\s")
+_NOT_A_SENTENCE = {"mot", "og", "v", "for", "i", "av", "med", "til", "m", "fl", "partshjelper", "partshjelpar", "advokat", "rettslig", "medhjelper"}
 # Two or three words with a capital in the middle of a sentence. Bodies, places and laws have them too, so words that say so are let through.
 _NAMES = re.compile(r"(?<![.!?:–\"«] )(?<!^)\b([A-ZÆØÅ][a-zæøåéü]+(?:[ -][A-ZÆØÅ][a-zæøåéü]+){1,3})\b")
 _JUDGE = re.compile(r"\b(?:[Hh]øyesteretts|[Hh]øgsteretts|[Ll]ag|[Tt]ingretts)?(?:[Dd]omm[ae]r(?:ne|en|ane)?|[Jj]ustitiarius)\s+[A-ZÆØÅ][a-zæøå]+")
@@ -80,6 +85,13 @@ def looks_like_a_person(text: str) -> bool:
     return bool(_JUDGE.search(text)) or any(not any(_BODY.fullmatch(w) for w in re.split(r"[ -]", found[1])) for found in _NAMES.finditer(text))
 
 
+def is_prose(line: str) -> bool:
+    """Whether a line is a sentence and not a heading, a link or the names of the parties: enough words in small letters outside brackets."""
+    small = [w for w in re.findall(r"[^\W\d_]+", re.sub(r"\([^()]*\)", " ", line)) if w[0].islower() and w not in _NOT_A_SENTENCE]
+    first_only = line.endswith(".") and bool(small) and not re.search(r"\s[A-ZÆØÅ]", line)  # "Anken forkastes."
+    return first_only or len(small) >= (3 if line.endswith((".", "»", "?", ")", ":")) else 5)
+
+
 def read_page(address: str, page: str) -> dict[str, Any] | None:
     """The record of one decision; None when it is older than ``FIRST_DAY``. The lines about people are not in it."""
     lines = _lines(page)
@@ -97,10 +109,14 @@ def read_page(address: str, page: str) -> dict[str, Any] | None:
             area = area or _AREA.sub("", line)
         elif _KEY.match(line):
             key = key or _KEY.sub("", line).rstrip(".")
-        elif _JUDGES.match(line) or _READ_ON.match(line) or _COUNSEL.search(line) or _PARTIES.match(line):
+        elif _JUDGES.match(line) or _LAYOUT.match(line):
             continue
-        elif len(line) < 40 or not line.endswith((".", "»", "?", ")", ":")):
-            continue  # a part number, a link, a party without counsel
+        elif _IN_BRACKETS.search(line) and not line.endswith("."):
+            continue  # the parties with their counsel
+        elif not is_prose(line):
+            dropped += not (_COUNSEL.search(line) or _PARTIES.search(line))  # the line with the parties is no part of the summary; anything else left out is counted
+        elif _COUNSEL.search(line):
+            dropped += 1
         elif looks_like_a_person(line):
             dropped += 1
         else:

@@ -30,7 +30,6 @@ from ogl_ontology.duties.kinds import CHAIN_LEVELS, KINDS, UNKNOWN
 from ogl_ontology.ids.citation import chapter_key, chapter_number, cite_names, match_names, read_citations
 
 from . import VERSION, citedin
-from .steps import rundskrivcomments
 from .store import manifest_of, open_readonly
 
 MAX_LIMIT = 200
@@ -1494,17 +1493,10 @@ COMMENTS_AND_GUIDANCE = {"link_class": "mixed", "review_status": "unreviewed", "
                                     "(suggested, unreviewed) tied it to the section"}
 
 
-# When the build has the ministries' circulars that were looked up one by one (issue #152).
-CIRCULARS_ARE = (f"The ministries' circulars are on regjeringen.no, which does not let programs read them. Only {rundskrivcomments.MINISTRIES.fewest_pages} of the {rundskrivcomments.CIRCULARS_LISTED:,} on the "
-                 "ministries' own list are here. An AI model (Claude Opus 5.6) read those in stored copies of the pages on 22 December 2026 and wrote down which sections they name; no person has "
-                 "reviewed it. cited_as is the model's note of the citation and not a quotation.")
-
-
 def comments_say(db: Any) -> tuple[dict[str, Any], tuple[str, ...]]:
     """The class of statement and the caveats for the table ``rundskriv_comment``, by whether a program tied any of its rows."""
     has_guidance = db.execute("SELECT 1 FROM \"rundskriv_comment\" WHERE link_class = 'suggested' LIMIT 1").fetchone()
-    circulars = db.execute("SELECT 1 FROM \"rundskriv_comment\" WHERE input = ? LIMIT 1", (rundskrivcomments.MINISTRIES.input,)).fetchone()
-    return (COMMENTS_AND_GUIDANCE, (COMMENTS_ARE, GUIDANCE_IS, *((CIRCULARS_ARE,) if circulars else ()))) if has_guidance else (ASSERTED, (COMMENTS_ARE,))
+    return (COMMENTS_AND_GUIDANCE, (COMMENTS_ARE, GUIDANCE_IS)) if has_guidance else (ASSERTED, (COMMENTS_ARE,))
 
 
 NOT_READ_NAMED = 10  # titles in the caveat; the build's notes have them all
@@ -1530,17 +1522,12 @@ def comments_not_read(db: Any) -> dict[str, str]:
     return said
 
 
-def comment_row(row: Mapping[str, Any]) -> dict[str, Any]:
-    """A row of ``rundskriv_comment`` with the model that noted it, where one did, as an object and not as the text SQLite keeps."""
-    return dict(row, generated_by=json.loads(row["generated_by"]) if isinstance(row["generated_by"], str) else row["generated_by"])
-
-
 def section_comments(request: Request) -> Answer:
     """The directorates' comments to one section, in their own words, and the documents that name it."""
     if not request.rows("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'rundskriv_comment'"):
         raise ApiError(404, "this build has no comments from rundskriv")
     request.one("section", request.path_args["id"])
-    rows = [comment_row(r) for r in request.rows('SELECT * FROM "rundskriv_comment" WHERE section_id = ? ORDER BY issuer, rundskriv, id', (request.path_args["id"],))]
+    rows = request.rows('SELECT * FROM "rundskriv_comment" WHERE section_id = ? ORDER BY issuer, rundskriv, id', (request.path_args["id"],))
     statements, caveats = comments_say(request.db)
     not_read = comments_not_read(request.db)
     return Answer(rows, ("rundskriv_comment",), statements=statements, caveats=(*caveats, *not_read), norwegian=not_read)
@@ -1934,9 +1921,6 @@ NORWEGIAN: dict[str, str] = {
     KOSTRA_TIES_ARE: ("Tjenestetypene ved en funksjon er prosjektets utkast: hver av dem nevner selv funksjonen, og ingen er validert. En funksjon som "
                       "ingen tjenestetype nevner, er bare ikke beskrevet ennå; noe mer sies ikke om den. Andelen av netto driftsutgifter på funksjoner "
                       "med en tjenestetype er en telling i kroner, ikke en poengsum."),
-    CIRCULARS_ARE: (f"Departementenes rundskriv ligger på regjeringen.no, som ikke lar programmer lese dem. Bare {rundskrivcomments.MINISTRIES.fewest_pages} av de {f'{rundskrivcomments.CIRCULARS_LISTED:,}'.replace(',', ' ')} på "
-                    "departementenes egen liste er med her. En KI-modell (Claude Opus 5.6) leste dem i lagrede kopier av sidene 22. desember 2026 og skrev ned hvilke paragrafer de nevner; ingen har "
-                    "kontrollert det. Henvisningen er modellens notat og ikke et sitat."),
     RULINGS_ARE: ("En rad er en avgjørelse fra Høyesterett fra 1. november 2021 eller senere som nevner paragrafen. Tittelen og sammendraget er domstolens egne ord. Raden sier om domstolen selv "
                   "fører opp paragrafen som det saken gjaldt, eller om tittelen eller sammendraget nevner den. Et program har lest henvisningen, og ingen har kontrollert den. Avgjørelser fra før den "
                   "dagen, lagmannsrettene, tingrettene, Trygderetten og nemndene er ikke med, og heller ikke avgjørelsens fulle tekst. At ingen rad står her, betyr derfor ikke at ingen domstol "

@@ -134,12 +134,6 @@ def _build(args: argparse.Namespace) -> int:
             inputs.append(Input(name=publisher.input, path=str(path), source=publisher.source, licence=publisher.licence, licence_verified=publisher.licence_verified,
                                 attribution=publisher.attribution, retrieved_at=rundskrivcomments.fetched_on(path),
                                 content_sha256=rundskrivcomments.records_sha256(path), sha256_covers=rundskrivcomments.COVERS))
-    if args.ministry_circulars:
-        # Circulars of the ministries that an AI session looked up one by one (issue #152); the file travels with the code.
-        ministries = rundskrivcomments.MINISTRIES
-        inputs.append(Input(name=ministries.input, path=str(rundskrivcomments.CIRCULARS_FILE), source=ministries.source, licence=ministries.licence,
-                            licence_verified=False, attribution=ministries.attribution, retrieved_at=rundskrivcomments.fetched_on(rundskrivcomments.CIRCULARS_FILE),
-                            content_sha256=rundskrivcomments.records_sha256(rundskrivcomments.CIRCULARS_FILE), sha256_covers=rundskrivcomments.COVERS))
     if args.court_decisions or args.recommendations:
         if args.recommendations and not args.law_origin:
             print("--recommendations needs --law-origin: Lovtidend says which act a recommendation led to", file=sys.stderr)
@@ -152,7 +146,7 @@ def _build(args: argparse.Namespace) -> int:
                 inputs.append(Input(name=name, path=str(path), source=source, licence=licence, licence_verified=verified, attribution=credit, retrieved_at=legalsources.fetched_on(path),
                                     content_sha256=legalsources.records_sha256(path), sha256_covers=legalsources.COVERS))
         steps.append(legalsources.run)  # after changes and origin: which act changed a section, and which recommendation it came from
-    if args.rundskriv_comments or args.udir_guidance or args.nav_guides or args.nav_statements or args.bufdir_documents or args.bufdir_statements or args.ministry_circulars:
+    if args.rundskriv_comments or args.udir_guidance or args.nav_guides or args.nav_statements or args.bufdir_documents or args.bufdir_statements:
         steps.append(rundskrivcomments.run)  # one table for all of them
     if args.model_drafts:
         # Texts a language model wrote earlier, each let in only through the gate (issue #256). They are marked as AI and
@@ -265,7 +259,6 @@ def main(argv: list[str] | None = None) -> int:
     build.add_argument("--nav-statements", type=Path, help="nav_statements.jsonl from python -m nav_no statements")
     build.add_argument("--bufdir-documents", type=Path, help="bufdir_documents.jsonl from python -m bufdir documents")
     build.add_argument("--bufdir-statements", type=Path, help="bufdir_statements.jsonl from the same run of python -m bufdir documents")
-    build.add_argument("--ministry-circulars", action="store_true", help="add the ministries' circulars that were looked up one by one (issue #152); the file travels with the code")
     build.add_argument("--court-decisions", type=Path, help="court_decisions.jsonl from python -m domstol decisions")
     build.add_argument("--recommendations", type=Path, help="storting_recommendations.jsonl from python -m stortinget recommendations")
     build.add_argument("--model-drafts", type=Path, help="a file of texts a language model wrote, one JSON object per line; each is checked by ogl_publish.modeltext")

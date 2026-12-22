@@ -1,5 +1,5 @@
 """Decisions of Høyesterett and committees' recommendations under the sections they are about: the step, the routes, the
-export and the page (issues #153 and #151), and the ministries' circulars (issue #152). No network; what is in the records is made up."""
+export and the page (issues #153 and #151). No network; what is in the records is made up."""
 
 from __future__ import annotations
 
@@ -8,12 +8,11 @@ from pathlib import Path
 
 import pytest
 
-from ogl_publish import api as api_module
 from ogl_publish.api import Api
 from ogl_publish.build import Input
 from ogl_publish.export import export
 from ogl_publish.portal import page as portal_page
-from ogl_publish.steps import legalsources, modeltext, rundskrivcomments
+from ogl_publish.steps import legalsources
 from ogl_publish.store import load
 
 from test_portal_reader import ROOT, run_reader
@@ -157,7 +156,16 @@ def test_the_page_shows_the_courts_words_with_a_link_and_the_mark(site):
     words = text(said)
     assert "Avgjørelser fra Høyesterett som nevner paragrafen (2)" in words and "Ikke validert" in words and "ingen fra lavere domstoler" in words
     assert "Høyesterett fører opp «Prøveloven § 1»" in words and "Dom HR-2026-1-A · 1.3.2026" in words and "Nøkkelavsnitt, sier domstolen: 41–42" in words
-    assert [a["attrs"]["href"] for a in find(said, "a")][0] == PAGE + "hr-2026-1-a/"
+    assert [a["attrs"]["href"] for a in find(said, "a")][0] == PAGE + "hr-2026-1-a/" and "utelatt" not in words
+
+
+@needs_node
+def test_the_page_says_how_many_paragraphs_of_the_summary_are_left_out(site):
+    body = get(site[1], f"/v1/sections/{S1}/court-decisions")
+    for left_out, said in ((1, "Ett avsnitt er utelatt"), (3, "3 avsnitt er utelatt")):
+        shown = render("rulingsBlock", {**body, "data": [{**body["data"][0], "paragraphs_left_out": left_out}]})
+        assert said in text(shown) and "Høyesteretts sammendrag (ikke helt)" in text(shown)
+        assert [a["attrs"]["href"] for a in find(shown, "a")] == [PAGE + "hr-2026-1-a/"] * 2, "and links to the whole of it"
 
 
 @needs_node
@@ -172,43 +180,5 @@ def test_the_page_shows_the_committees_paragraphs_under_their_act(site):
 def test_the_section_page_asks_for_both_and_sets_them_after_the_guidance():
     page = portal_page(ROOT / "site" / "portal")
     assert page.index("commented ? commentsBlock(commented)") < page.index("rulingsBlock(rulings)") < page.index("remarksBlock(remarks)")
-    assert '["domstol", "Høyesterett"' in page and '["regjeringen", "Departementene"' in page
+    assert '["domstol", "Høyesterett"' in page
     assert '"preparatory-works"].map(of => api("/sections/" + enc(id) + "/" + of).catch(notThere)' in page   # a request that failed is never "not there" (issue #449)
-
-
-# --- the ministries' circulars ----------------------------------------------------------------------------------
-
-CIRCULARS = [json.loads(line) for line in rundskrivcomments.CIRCULARS_FILE.read_text("utf-8").splitlines()]
-
-
-def test_each_circular_says_who_read_it_and_holds_no_sentence_of_it():
-    assert len(CIRCULARS) == rundskrivcomments.MINISTRIES.fewest_pages == len({c["id"] for c in CIRCULARS})
-    for c in CIRCULARS:
-        assert c["generated_by"] == {"model": "Claude", "version": "Opus 5.6"} and c["review_status"] == "unreviewed" and c["issuer"].endswith("departementet"), c["id"]
-        assert c["document_url"].startswith("https://www.regjeringen.no/") and c["published"] and c["provenance"]["retrieved_at"] == "2026-12-22", c["id"]
-        assert all(len(p["text"]) < 1500 and "§" in p["text"] for p in c["passages"]), c["id"]
-
-
-def circular_row(**more) -> dict:
-    return {**dict.fromkeys(c.name for c in rundskrivcomments.RUNDSKRIV_COMMENT.columns), "id": "c", "input": "ministry_circulars", "issuer": "Prøvedepartementet", "rundskriv": "x",
-            "rundskriv_title": "Rundskriv P-1/2026", "section_id": S1, "document_id": LAW, "heading": "2 Betaling", "comment_characters": 0, "page_url": "https://www.regjeringen.no/x",
-            "section_url": "https://www.regjeringen.no/x", "document_url": "https://www.regjeringen.no/x", "link_basis": "cited_in_text", "link_class": "suggested", "review_status": "unreviewed",
-            "cited_as": "prøveloven § 1", "published": "2026-01-01", "generated_by": {"model": "Claude", "version": "Opus 5.6"}, **more}
-
-
-@needs_node
-def test_the_page_says_that_ai_read_the_circular_and_how_few_there_are():
-    provenance = [{"input": "ministry_circulars", "source": "regjeringen", "licence": None, "licence_verified": False, "attribution": rundskrivcomments.MINISTRIES.attribution, "retrieved_at": "2026-12-22"}]
-    words = text(render("guidanceBlock", {"data": [circular_row()], "provenance": provenance}))
-    assert "Lest av KI Claude Opus 5.6 leste en lagret kopi" in words and "KI har notert prøveloven § 1" in words and "Ikke validert" in words
-    assert f"bare {len(CIRCULARS)} av om lag 1 770 rundskriv" in words, "the page and the file say the same number"
-    assert "Vi fant ingen setning" not in words and "nevner «" not in words and "Hentet fra utgiveren" not in words and "Lest i lagrede kopier 22.12.2026" in words
-    assert f"{rundskrivcomments.CIRCULARS_LISTED:,}" in api_module.CIRCULARS_ARE and f"Only {len(CIRCULARS)} of" in api_module.CIRCULARS_ARE
-
-
-@pytest.mark.parametrize("more, stopped", [({}, False), ({"comment": "Modellens egne ord."}, True), ({"review_status": None}, True)])
-def test_a_row_a_model_noted_has_no_text_and_is_unreviewed(tmp_path, more, stopped):
-    build = make_build(tmp_path)
-    build._rows["rundskriv_comment"] = [circular_row(**more)]
-    modeltext.guard(build, {})
-    assert any("a model noted a citation" in c for c in failed(build)) is stopped

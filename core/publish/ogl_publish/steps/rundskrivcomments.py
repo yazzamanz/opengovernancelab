@@ -92,17 +92,7 @@ BUFDIR_STATEMENTS = Publisher(
     licence=None, attribution=BUFDIR.attribution,
     # On 22 Dec 2026 Bufdir listed 161 tolkningsuttalelser and 3 letters from the ministry, and they gave 339 rows.
     fewest_pages=120, fewest_rows=170, not_here="the words of the letters, and those that name no law beside the number", letters=True)
-# The ministries' circulars are on regjeringen.no, which refuses programs, and the project does not get around that. These few were looked up one by
-# one by an AI session on 22 Dec 2026 with its web reading tool, which gave stored copies of the pages. It wrote down which sections each names, under
-# which heading. The passages are therefore the session's list of citations ("helse- og omsorgstjenesteloven § 3-8") and not the circular's sentences;
-# each record says which model read it (``generated_by``), and from a copy of which day where the tool said so. Nobody has checked them.
-CIRCULARS_FILE = Path(__file__).parent / "data" / "ministry_circulars.jsonl"
-CIRCULARS_LISTED = 1769  # on regjeringen.no's own list, in the newest copy read on 22 Dec 2026
-MINISTRIES = Publisher(
-    input="ministry_circulars", issuer="departementene", address_start="https://www.regjeringen.no/", source="regjeringen",
-    licence=None, attribution="Kilde: departementene, regjeringen.no",
-    fewest_pages=9, fewest_rows=80, not_here=f"all but these few of the {CIRCULARS_LISTED} circulars on the ministries' list; places where a circular names a section in passing; the circulars' own words")
-DOCUMENTS = (UDIR, NAV, NAV_STATEMENTS, BUFDIR, BUFDIR_STATEMENTS, MINISTRIES)
+DOCUMENTS = (UDIR, NAV, NAV_STATEMENTS, BUFDIR, BUFDIR_STATEMENTS)
 
 RUNDSKRIV_COMMENT = Table(
     name="rundskriv_comment", sources=(INPUT,),
@@ -137,8 +127,6 @@ RUNDSKRIV_COMMENT = Table(
                                                 "(\"Innholdet er ikke oppdatert i henhold til ny barnevernslov …\"); never this project's judgement"),
         Column("publisher_notice_read", description="the day the page with the notice was read"),
         Column("binding_words", description="the first sentence in which the document itself says whether it is binding, word for word; empty when no such sentence was found"),
-        Column("generated_by", "json", description="model and version, on a row where an AI model and not a program noted that the document names the section (the ministries' circulars); "
-                                                   "cited_as is then the model's note. Empty on every other row"),
         Column("section_changed_since", description="the latest day the section was changed after the page was, from Lovdata's note under it; empty when the note names none, "
                                                     "and always empty for a regulation, whose notes are not read"),
     ))
@@ -182,7 +170,7 @@ def _comments(build: Build, options: Mapping[str, Any]) -> list[dict[str, Any]]:
             "comment_characters": len(record["comment"]), "last_changed": record.get("last_changed"),
             "page_url": record["page_url"], "section_url": record["section_url"], "link_basis": "publisher_link", **_class("publisher_link"),
             **dict.fromkeys(("cited_as", "document_url", "document_kind", "published", "publisher_status", "publisher_notice", "publisher_notice_read",
-                             "binding_words", "generated_by", "section_changed_since")),
+                             "binding_words", "section_changed_since")),
         })
     fewest = int(options.get("fewest_rundskriv_comments") or FEWEST_ROWS)
     build.check("rundskriv comments: the directorate's pages were read whole", len(rows) >= fewest, f"{len(rows)} comments; at least {fewest}")
@@ -228,8 +216,7 @@ def _pages(build: Build, publisher: Publisher, linker: citedin.Linker, options: 
                 "section_url": page["page_url"] + (f"#{tie['anchor']}" if tie["anchor"] else ""), "link_basis": tie["link_basis"], **_class(tie["link_basis"]),
                 "cited_as": tie["cited_as"], "document_url": page["document_url"], "document_kind": page["kind"], "published": page["published"],
                 "publisher_status": page["publisher_status"], "publisher_notice": notice,
-                "publisher_notice_read": page.get("publisher_notice_read") if notice else None, "binding_words": said[page["document_url"]],
-                "generated_by": page.get("generated_by"), "section_changed_since": tie["section_changed_since"],
+                "publisher_notice_read": page.get("publisher_notice_read") if notice else None, "binding_words": said[page["document_url"]], "section_changed_since": tie["section_changed_since"],
             })
     what = f"documents from {publisher.issuer}"
     fewest_pages, fewest_rows = (int(options.get(f"fewest_{k}") or v) for k, v in (("guidance_pages", publisher.fewest_pages), ("guidance_rows", publisher.fewest_rows)))

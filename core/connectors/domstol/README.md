@@ -16,7 +16,7 @@ It reads the site's sitemap and then the page of each decision from 1 November 2
 | `document_title`, `summary` | the court's own title and summary, word for word |
 | `area` | the line "Rettsområde", which most often ends in the sections the case was about |
 | `key_paragraphs` | the line "Nøkkelavsnitt" |
-| `paragraphs_dropped` | how many paragraphs of the summary were left out because they seem to name a person |
+| `paragraphs_dropped` | how many paragraphs or lines were left out, because they seem to name a person or the reader does not know them. The line with the parties, the judges and the links are no part of the summary and are not counted |
 | `passages` | the title, the area and the paragraphs with a "§", for the build's citation reader |
 
 ## What it does not do
