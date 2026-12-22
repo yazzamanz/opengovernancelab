@@ -1494,6 +1494,56 @@ def section_reporting_duties(request: Request) -> Answer:
                   caveats=(REPORTING_IS, REPORTING_MEASURED, CURRENT_LAW_ONLY))
 
 
+KOR_IS = ("A row is a reporting duty the state has put on kommuner or fylkeskommuner, as Kommunalt rapporteringsregister (KOR) states it. Brønnøysundregistrene keeps the register, "
+          "and the state bodies report to it. A row is a form or a data delivery, not a section of law. Its legal basis is what the register states, looked up in Lovdata's packs; "
+          "nothing is inferred from a name or a purpose. Many rows state only a general duty to give data to Statistisk sentralbyrå, or a law with no section. Whether the register "
+          "has every duty is not known here. on_the_duty_list and on_the_reporting_list say whether this project's unreviewed drafts have the section too.")
+KOR_FIGURES = ("The minutes are the register's estimate of the time one submission takes. submissions_per_year is as each body wrote it: some give the sum for the country, some what "
+               "one kommune sends. The two must not be multiplied, or summed over rows, into the time kommuner use on reporting.")
+KOR_STATEMENTS = {"link_class": "asserted", "review_status": None,
+                  "meaning": "stated by the register itself; target_status says whether the document named is in Lovdata's packs"}
+_KOR_JSON = ("areas", "how_it_comes", "organisation_forms", "other_basis")
+
+
+def kor_duties_of(db: sqlite3.Connection) -> list[dict[str, Any]]:
+    """Every duty in KOR with the legal bases it states, by name."""
+    bases: dict[str, list[dict[str, Any]]] = {}
+    for row in db.execute('SELECT l.*, s.title AS to_section_title, d.title AS to_document_title, d.short_title AS to_document_short_title, d.kind AS to_document_kind FROM "kor_link" AS l '
+                          'LEFT JOIN "section" AS s ON s.id = l.to_id LEFT JOIN "document" AS d ON d.id = l.to_document_id ORDER BY l.duty_id, l.id'):
+        link = dict(row)
+        for name in ("title_names_another_document", "on_the_duty_list", "on_the_reporting_list"):
+            link[name] = None if link[name] is None else bool(link[name])
+        bases.setdefault(link.pop("duty_id"), []).append(link)
+    return [dict(row, **{name: json.loads(row[name]) for name in _KOR_JSON}, legal_basis=bases.get(row["id"], [])) for row in map(dict, db.execute('SELECT * FROM "kor_duty" ORDER BY title, id'))]
+
+
+def _kor(request: Request, on: Callable[[dict[str, Any]], bool] | None = None) -> Answer:
+    if not _has_table(request.db, "kor_duty"):
+        raise ApiError(404, "this build has no duties from Kommunalt rapporteringsregister")
+    start, rows = _offset(request), kor_duties_of(request.db)
+    if on:
+        rows = [r for r in rows if any(on(basis) for basis in r["legal_basis"])]
+    return Answer(rows[start: start + request.limit], ("kor_duty", "kor_link"), statements=KOR_STATEMENTS, caveats=(KOR_IS, KOR_FIGURES, FORMS_NOT_IN_PACK),
+                  page={"limit": request.limit, "next_after": str(start + request.limit) if len(rows) > start + request.limit else None, "rows": len(rows)})
+
+
+def kor_duties(request: Request) -> Answer:
+    """The register whole, by name."""
+    return _kor(request)
+
+
+def section_kor_duties(request: Request) -> Answer:
+    """The duties in KOR that state this section as a legal basis."""
+    section = request.one("section", request.path_args["id"])["id"]
+    return _kor(request, lambda basis: basis["to_id"] == section)
+
+
+def document_kor_duties(request: Request) -> Answer:
+    """The duties in KOR that state this document, or a section of it, as a legal basis."""
+    document = request.one("document", request.path_args["id"])["id"]
+    return _kor(request, lambda basis: basis["to_document_id"] == document)
+
+
 def _offset(request: Request) -> int:
     after = request.get("after")
     if after is not None and not after.isdigit():
@@ -1629,6 +1679,12 @@ NORWEGIAN: dict[str, str] = {
         "uten plikter etter kommuneloven og plikter alle arbeidsgivere eller offentlige organer har. NOU 2023: 9 fant minst 450 i lov og 550 i forskrift (gjengitt i NOU 2026: 1 s. 27), "
         "der det ikke står hva som er utelatt. De teller oppgaver, og denne listen teller paragrafer: Én paragraf kan ha flere oppgaver, og én oppgave kan bygge på flere paragrafer. "
         "At tallene ligner, viser ikke at listen er fullstendig, og ingen av dem er et mål."),
+    KOR_IS: ("En rad er en rapporteringsplikt staten har lagt på kommuner eller fylkeskommuner, slik Kommunalt rapporteringsregister (KOR) oppgir den. Brønnøysundregistrene fører "
+             "registeret, og de statlige organene melder inn til det. En rad er et skjema eller en dataleveranse, ikke en paragraf. Hjemmelen er den registeret oppgir, slått opp i filene fra "
+             "Lovdata; ingenting er utledet av navn eller formål. Mange rader oppgir bare en generell plikt til å gi Statistisk sentralbyrå opplysninger, eller en lov uten paragraf. Om "
+             "registeret har alle pliktene, er ikke kjent her. For hver paragraf står det om den også er på prosjektets egne lister, som er utkast og ikke validert."),
+    KOR_FIGURES: ("Minuttene er registerets anslag for hvor lang tid én innsending tar. Antall innsendinger per år står slik hvert organ har skrevet det: noen oppgir summen for landet, noen "
+                  "det én kommune sender. De to må ikke ganges med hverandre, eller summeres over radene, til et tall for tiden kommunene bruker på rapportering."),
     REPORTING_IS: ("En rad er en paragraf i en lov eller en sentral forskrift der et program har funnet ord som kan pålegge en kommune eller fylkeskommune å rapportere (gi en "
                    "rapport, eller gi et statlig organ data eller en melding), å dokumentere det som gjøres, eller å føre et register. Programmet leser bare setningene som "
                    "prosjektets pliktleser har merket, og bare ordene. Mottakeren er den ordene nevner, ikke den som bruker opplysningene. Om et statlig organ alt har dataene, er ikke "
@@ -1783,6 +1839,9 @@ ROUTES: tuple[Route, ...] = (
                              Param("kind", "law or forskrift; both when not given"), *PAGING), ("reporting_duty",)),
     Route("/v1/sections/{id}/reporting-duties", "Whether a section may make a kommune report, document or keep a register: one row or none",
           section_reporting_duties, (), ("reporting_duty",)),
+    Route("/v1/kor-duties", "The reporting duties on kommuner in Kommunalt rapporteringsregister (KOR), each with the legal bases it states (issue #235)", kor_duties, PAGING, ("kor_duty", "kor_link")),
+    Route("/v1/sections/{id}/kor-duties", "The reporting duties in KOR that state a section as legal basis", section_kor_duties, PAGING, ("kor_duty", "kor_link")),
+    Route("/v1/documents/{id}/kor-duties", "The reporting duties in KOR that state a document, or a section of it, as legal basis", document_kor_duties, PAGING, ("kor_duty", "kor_link")),
     Route("/v1/supervision-powers", "Sections that may give a state body supervision, or a sanction, a kommune can meet: unreviewed candidates (issue #234)",
           supervision_powers, (Param("over", "kommune (the words name one) or law (general words); both when not given"),
                                Param("power", "supervision or sanction; both when not given"), *PAGING), ("supervision_power",)),

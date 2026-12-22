@@ -59,7 +59,7 @@ Kommunalt rapporteringsregister is a register, by law, of the reporting duties t
 
 The entry in Felles datakatalog is `https://registrering.fellesdatakatalog.digdir.no/catalogs/974760673/datasets/9922b7df-4fb8-4e1e-8da9-85736e37195f`, read through its open SPARQL address.
 
-**The register itself has not been read.** The build environment did not allow `data.brreg.no`. So it is not known how many duties it holds, how fresh they are, or how the legal basis is written. Nothing here says that KOR agrees with the list above.
+**The register itself was not read for this note.** It has been since: `docs/lab/2026-12-22-kor-register.md`. The build environment did not allow `data.brreg.no`. So it is not known how many duties it holds, how fresh they are, or how the legal basis is written. Nothing here says that KOR agrees with the list above.
 
 If the legal basis is written as a law and a section, KOR can give links stated by a public source, as Oppgaveregisteret does for businesses, and a measure of what this reader misses that does not rest on AI labels.
 

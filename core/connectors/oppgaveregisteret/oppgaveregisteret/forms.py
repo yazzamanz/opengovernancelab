@@ -149,16 +149,8 @@ def _codes(items: Any) -> list[str]:
     return [i["kode"] for i in items or [] if isinstance(i, dict) and i.get("kode")]
 
 
-def build_form(item: dict[str, Any], retrieved_at: str, licence: str) -> tuple[dict[str, Any], list[dict[str, Any]]]:
-    """One form record and its stated legal links."""
-    guid = item["guid"]
-    form_id = f"service:brreg:{guid}"  # the id Felles datakatalog's eight Brønnøysund forms already have
-    page = FORM_PAGE.format(guid=guid)
-    owner = item.get("eier") or {}
-    group = item.get("maalgruppe") or {}
-    purpose = item.get("formaal") or {}
-    provenance = {"source": "oppgaveregisteret", "source_url": API, "source_uri": page, "licence": licence,
-                  "attribution": "Brønnøysundregistrene, Oppgaveregisteret", "retrieved_at": retrieved_at}
+def legal_links(item: dict[str, Any], owner_id: str, page: str, provenance: dict[str, Any], predicate: str) -> list[dict[str, Any]]:
+    """The links one record states in ``lovhjemler``. Kommunalt rapporteringsregister writes the field the same way, and its connector uses this too."""
     links: list[dict[str, Any]] = []
 
     def add(kind: str, stated: dict[str, Any], parent: str | None) -> None:
@@ -175,13 +167,13 @@ def build_form(item: dict[str, Any], retrieved_at: str, licence: str) -> tuple[d
             plain, _, letter = number.rpartition(" ") if re.search(r"\d [^\W\d]$", number) else (number, "", "")
             targets.append((f"{base}/§{plain}", f"{plain}{letter}".lower() if letter else None))
         for target, lettered in targets:
-            identity = link_id(form_id, target, f"{kind}|{code}|{reference}" + (f"|{lettered}" if lettered else ""))
+            identity = link_id(owner_id, target, f"{kind}|{code}|{reference}" + (f"|{lettered}" if lettered else ""))
             if any(l["id"] == identity for l in links):
                 continue
             links.append({
-                "type": "service_legal_link", "id": identity, "service_id": form_id, "service_uri": page,
+                "type": "service_legal_link", "id": identity, "service_id": owner_id, "service_uri": page,
                 "target_url": target, "target_url_built_by": None if written_out else "connector" if base else None,
-                "target_kind_as_stated": kind, "asserted_by": "source", "predicate": PREDICATE,
+                "target_kind_as_stated": kind, "asserted_by": "source", "predicate": predicate,
                 "pattern": "address_in_reference" if written_out else "date_code_and_reference" if base else "no_readable_target",
                 "title_as_written": _text(stated.get("tittel")), "date_code_as_written": code,
                 "reference_as_written": reference, "under_law_date_code": parent,
@@ -197,6 +189,20 @@ def build_form(item: dict[str, Any], retrieved_at: str, licence: str) -> tuple[d
         add("law", law, None)
         for regulation in law.get("forskrifter") or []:
             add("regulation", regulation, _text(law.get("dato")))
+    return links
+
+
+def build_form(item: dict[str, Any], retrieved_at: str, licence: str) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    """One form record and its stated legal links."""
+    guid = item["guid"]
+    form_id = f"service:brreg:{guid}"  # the id Felles datakatalog's eight Brønnøysund forms already have
+    page = FORM_PAGE.format(guid=guid)
+    owner = item.get("eier") or {}
+    group = item.get("maalgruppe") or {}
+    purpose = item.get("formaal") or {}
+    provenance = {"source": "oppgaveregisteret", "source_url": API, "source_uri": page, "licence": licence,
+                  "attribution": "Brønnøysundregistrene, Oppgaveregisteret", "retrieved_at": retrieved_at}
+    links = legal_links(item, form_id, page, provenance, PREDICATE)
     form = {
         "type": "reporting_form", "id": form_id, "identifier": guid, "uri": page,
         "title": _text(item.get("navn")), "form_number": _text(item.get("nummer")),
