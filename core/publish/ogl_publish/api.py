@@ -1380,15 +1380,17 @@ def _screening(request: Request) -> tuple[str, bool, bool]:
 SUPERVISION_IS = ("A row is a section of a law where a program found words that may give a state body supervision, or a sanction (an order to put something right, a "
                   "fine or an administrative penalty), that a kommune can meet. The program reads the words and nothing else. When they name a kommune, or say that "
                   "chapter 30 of kommuneloven holds, the row is marked kommuneplikt: a duty only kommuner have. When they only say that the law shall be followed, it is "
-                  "marked aktorplikt: a duty a kommune has like anyone else who does the same. Many of those laws concern no kommune. Appeals, regulations and "
+                  "marked aktorplikt: a duty a kommune may have like others, if the law holds for it. Many of those laws concern no kommune. Appeals, regulations and "
                   "criminal punishment are not read. No row is reviewed, and no lawyer has judged a section.")
 SUPERVISION_MEASURED = ("Measured on 22 December 2026, for version 1 of the program, by two AI sessions that read apart, one of them the session that wrote it. Rows that name a "
-                        "kommune: all 26 sections were read, and both found the power and the kind of duty right in all 26. The writer had seen most of them before, so this is "
-                        "not a test on unseen sections. Rows with general words: of 25 drawn sections with supervision, 9 and 11 give a power a kommune can meet, and of 25 "
+                        "kommune: all 26 sections were read, and both found the power and the kind of duty right in all 26. The writer had seen most of them before; for the writer this "
+                        "is not a test on unseen sections. Rows with general words: of 25 drawn sections with supervision, 9 and 11 give a power a kommune can meet, and of 25 "
                         "with a sanction only, 13 and 15; the rest mostly concern others. One law, matsvinnloven, is on the list and says that its supervision and coercive "
-                        "fine do not hold for kommuner. The list lacks sections: of 70 drawn sections that have a word of supervision, fine or order and are not marked, both found 7 that give a power a kommune can meet as "
-                        "an actor, and none over duties only kommuner have. Of the 23 laws DFØ lists in report 2024:14, the program finds the section DFØ names in 21, another "
-                        "section in one, and nothing in helseberedskapsloven.")
+                        "fine do not hold for kommuner. Folkehelseloven § 32 is marked aktorplikt, and both readers call it a kommuneplikt. The list lacks more than it has: of "
+                        "70 drawn sections that have a word of supervision, fine or order and are not marked, both found 7 that give a power a kommune can meet as an actor. "
+                        "Scaled up, some 300 such sections are not on the list (the range is about 130 to 720), and the rows with general words hold about 90. The two readers "
+                        "found none among the 70 over duties only kommuner have; that does not show that there are none. Of the 23 laws DFØ lists in report 2024:14, the "
+                        "program finds the section DFØ names in 21, another section in one, and nothing in helseberedskapsloven.")
 SUPERVISION_SUGGESTED = {"link_class": "suggested", "review_status": "unreviewed", "method": "state_body_beside_supervision_or_sanction, version 1",
                          "meaning": "found by this project's program from the words of the law; a candidate for a person to judge, never a statement of what the law allows"}
 SUPERVISION_ROW = ('SELECT p.*, s.number AS section_number, s.title AS section_title, s.ordinal, d.title AS document_title, d.short_title AS document_short_title '
@@ -1571,15 +1573,18 @@ NORWEGIAN: dict[str, str] = {
     SUPERVISION_IS: ("En rad er en paragraf i en lov der et program har funnet ord som kan gi et statlig organ tilsyn eller en sanksjon (pålegg om retting, mulkt eller "
                      "overtredelsesgebyr) som en kommune kan møte. Programmet leser ordene og ikke noe annet. Når de nevner en kommune, eller sier at kapittel 30 i "
                      "kommuneloven gjelder, er raden merket som kommuneplikt: en plikt bare kommuner har. Når de bare sier at loven skal følges, er den merket som "
-                     "aktørplikt: en plikt en kommune har på linje med andre som gjør det samme. Mange av disse lovene angår ingen kommune. Klage, forskrifter og straff "
+                     "aktørplikt: en plikt en kommune kan ha på linje med andre, om loven gjelder for den. Mange av disse lovene angår ingen kommune. Klage, forskrifter og straff "
                      "er ikke lest. Ingen rad er validert, og ingen jurist har vurdert en eneste paragraf."),
     SUPERVISION_MEASURED: ("Målt 22. desember 2026, for versjon 1 av programmet, av to KI-økter som leste hver for seg, den ene økten som skrev programmet. Rader som nevner en "
                            "kommune: alle 26 paragrafene er lest, og begge fant at både myndigheten og typen plikt stemte i alle 26. Økten som skrev programmet, hadde sett de "
-                           "fleste på forhånd, så dette er ikke en prøve på ukjente paragrafer. Rader med generelle ord: av 25 trukne paragrafer med tilsyn gir 9 og 11 en "
+                           "fleste på forhånd; for den er dette ikke en prøve på ukjente paragrafer. Rader med generelle ord: av 25 trukne paragrafer med tilsyn gir 9 og 11 en "
                            "myndighet en kommune kan møte, og av 25 med bare en sanksjon 13 og 15; resten gjelder for det meste andre. Én lov, matsvinnloven, står på listen "
-                           "og sier selv at tilsynet og tvangsmulkten ikke gjelder for kommuner. Listen mangler paragrafer: av 70 trukne paragrafer som har et ord om tilsyn, mulkt eller pålegg og ikke er merket, fant "
-                           "begge 7 som gir en myndighet en kommune kan møte som aktør, og ingen om plikter bare kommuner har. Av de 23 lovene DFØ lister opp i rapport "
-                           "2024:14, finner programmet paragrafen DFØ nevner i 21, en annen paragraf i én og ingenting i helseberedskapsloven."),
+                           "og sier selv at tilsynet og tvangsmulkten ikke gjelder for kommuner. Folkehelseloven § 32 er merket som aktørplikt, og begge leserne kaller den en "
+                           "kommuneplikt. Listen mangler flere paragrafer enn den har: av 70 trukne paragrafer som har et ord om tilsyn, mulkt eller pålegg og ikke er merket, "
+                           "fant begge 7 som gir en myndighet en kommune kan møte som aktør. Regnet opp er det omtrent 300 slike paragrafer som ikke står på listen "
+                           "(usikkerhet omtrent 130 til 720), mens radene med generelle ord har omtrent 90. De to leserne fant ingen blant de 70 om plikter bare kommuner har; "
+                           "det viser ikke at det ikke finnes noen. Av de 23 lovene DFØ lister opp i rapport 2024:14, finner programmet paragrafen DFØ nevner i 21, en annen "
+                           "paragraf i én og ingenting i helseberedskapsloven."),
     SCREENING_IS: ("Dette er tellinger av lenker som allerede er i dataene: hva som viser til en bestemmelse fra andre dokumenter, forskriftene som "
                    "oppgir den som hjemmel, lovene noten under den nevner som endringer, og rapporteringsskjemaene som oppgir den. Det finnes "
                    "ingen poengsum og ingen rangering ut over tallet du har valgt, og ingenting her er et forslag. Et høyt tall sier at mye henger "

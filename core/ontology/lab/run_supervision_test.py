@@ -23,12 +23,15 @@ from typing import Any
 sys.path.insert(0, str(Path(__file__).parent))
 from labelled_counts import READERS, files_of, record  # noqa: E402
 
+from run_duty_pattern_test import interval  # noqa: E402
+
 from ogl_ontology.duties import text_of  # noqa: E402
 from ogl_ontology.supervision import METHOD, METHOD_VERSION, supervision_powers  # noqa: E402
 
 HERE = Path(__file__).with_name("supervision_test")
 SALT = "supervision-test-1|"
 SIZES = {"law_supervision": 25, "law_sanction": 25, "unmarked_kommune": 40, "unmarked_other": 30}
+GENERAL, UNMARKED = ("law_supervision", "law_sanction"), ("unmarked_kommune", "unmarked_other")
 _WORDS = re.compile(r"\btilsyn|mulkt|\bpålegg|(?:overtredelses|brots|lovbrudds)gebyr", re.IGNORECASE)
 _KOMMUNE = re.compile(r"\b(?:fylkes)?kommun(?!ik)\w*", re.IGNORECASE)
 
@@ -59,6 +62,15 @@ def figures(sample: Mapping[str, Any], labels: Mapping[str, Any]) -> dict[str, d
                     "aktorplikt": sum("aktorplikt" in labels[s]["kinds"] for s in ids), "neither": sum(not labels[s]["kinds"] for s in ids),
                     "a_power_no_kommune_can_meet": sum(labels[s].get("why_not") == "not_a_kommune" for s in ids)}
             for group, ids in sample.items() if not group.startswith("_")}
+
+
+def scaled_up(sample: Mapping[str, Any], labels: Mapping[str, Any], groups: tuple[str, ...]) -> tuple[float, float, float]:
+    """How many sections in the pools of these groups give a power a kommune can meet: the estimate, and the sum of the groups' Wilson ranges."""
+    parts = []
+    for group in groups:
+        yes, read, pool = sum(bool(labels[s]["kinds"]) for s in sample[group]), len(sample[group]), sample["_pool"][group]
+        parts.append([share * pool for share in (yes / read, *interval(yes, read))])
+    return tuple(sum(column) for column in zip(*parts))
 
 
 def against_dfo(found: Mapping[str, Any]) -> dict[str, Any]:
@@ -102,6 +114,8 @@ def main(argv: list[str] | None = None) -> int:
     labels = {reader: json.loads((HERE / files.labels[reader]).read_text("utf-8")) for reader in READERS}
     both = [s for group, ids in sample.items() if not group.startswith("_") for s in ids]
     print(json.dumps({"counts": found["counts"], "pool": sample["_pool"], "figures": {reader: figures(sample, labels[reader]) for reader in READERS},
+                      "scaled_up": {reader: {"marked_by_general_words": scaled_up(sample, labels[reader], GENERAL), "not_marked": scaled_up(sample, labels[reader], UNMARKED)}
+                                    for reader in READERS},
                       "readers_differ_on": [s for s in both if sorted(labels["builder"][s]["kinds"]) != sorted(labels["qa"][s]["kinds"])],
                       "dfo_2024_14_table_3": against_dfo(found)}, ensure_ascii=False, indent=1))
     if args.record:

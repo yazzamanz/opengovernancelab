@@ -24,7 +24,7 @@ from ogl_publish.store import load
 
 ROOT = Path(__file__).parents[1]
 sys.path.insert(0, str(ROOT / "core/ontology/lab"))
-from run_supervision_test import figures  # noqa: E402
+from run_supervision_test import GENERAL, UNMARKED, figures, scaled_up  # noqa: E402
 
 LAW = "law:2001-01-01-1"
 S1, S2, S3, S4 = (f"section:2001-01-01-1:paragraf-{n}" for n in (1, 2, 3, 4))
@@ -139,7 +139,12 @@ def test_what_the_api_says_was_measured_is_what_the_labels_say():
     can = lambda f, *groups: sum(f[g]["read"] - f[g]["neither"] for g in groups)  # noqa: E731
     assert a["over_a_kommune"]["kommuneplikt"] == b["over_a_kommune"]["kommuneplikt"] == a["over_a_kommune"]["read"] == 26 and "all 26 sections" in said
     assert f"{can(a, 'law_supervision')} and {can(b, 'law_supervision')} give a power" in said and f"{can(a, 'law_sanction')} and {can(b, 'law_sanction')}; the rest" in said
-    missed = ("unmarked_kommune", "unmarked_other")
-    assert can(a, *missed) == can(b, *missed) == 7 and "both found 7 that" in said and sum(f[g]["kommuneplikt"] for f in (a, b) for g in missed) == 0
+    assert can(a, *UNMARKED) == can(b, *UNMARKED) == 7 and "both found 7 that" in said and sum(f[g]["kommuneplikt"] for f in (a, b) for g in UNMARKED) == 0
+    assert "a duty a kommune may have" in api_module.SUPERVISION_IS and "en plikt en kommune kan ha" in api_module.NORWEGIAN[api_module.SUPERVISION_IS]
+    for labels in (one, two):                                                                            # the order of size, scaled up by the pools
+        missing, low, high = scaled_up(sample, labels, UNMARKED)
+        held, _, _ = scaled_up(sample, labels, GENERAL)
+        assert (round(missing, -2), round(low, -1), round(high, -1)) == (300, 130, 720) and 80 < held < 100 < missing
+    assert "some 300 such sections" in said and "about 130 to 720" in said and "hold about 90" in said
     counts = json.loads((folder / "counts.json").read_text("utf-8"))["counts"][-1]
     assert counts["method_version"] == supervision.MEASURED_VERSION and f"version {supervision.MEASURED_VERSION}" in api_module.SUPERVISION_SUGGESTED["method"]
