@@ -38,6 +38,7 @@ STAMP_FORMAT = "%Y-%m-%dT%H:%M:%SZ"
 RECORDS_FILE = "nav_guides.jsonl"
 MANIFEST_FILE = "nav_guides.manifest.json"
 PAUSE_SECONDS = 3.0
+MOST_BYTES = 20_000_000  # of one answer; the largest on 22 Dec 2026 was the page, 1.4 MB
 # Nav listed three veiledere on 22 Dec 2026; fewer means the page was not read whole, or that Nav took one down: a person looks.
 FEWEST_GUIDES = 3
 STATEMENTS_FILE = "nav_statements.jsonl"
@@ -59,7 +60,10 @@ def http_get(address: str, timeout: float = 60.0) -> tuple[int, bytes]:
     request = urllib.request.Request(address, headers={"User-Agent": f"opengovernancelab-nav/{__version__}"})
     try:
         with urllib.request.build_opener(_NoRedirect).open(request, timeout=timeout) as response:
-            return response.status, response.read()
+            body = response.read(MOST_BYTES + 1)
+            if len(body) > MOST_BYTES:
+                raise SourceError(f"{address} answered with more than {MOST_BYTES} bytes")
+            return response.status, body
     except urllib.error.HTTPError as error:
         return error.code, b""
     except (urllib.error.URLError, TimeoutError, ConnectionError) as error:
