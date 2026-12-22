@@ -1,0 +1,307 @@
+// ---- the workbench (the owner, 22 Dec 2026): one matter taken from the issue to a text the reader pastes into their own system -------
+// Four steps on one page: the matter, the analysis, the alternatives and the text. The requirements are in
+// core/ontology/lab/persona_workbenches/workbenches.json and the design in docs/design/2026-12-22-persona-workbenches.md. The first
+// one is the kommuneleder's. Nothing is written by a model here: AI's statements come from the kommune's brief, let into the build
+// through its gate (ogl_publish.kommunebrief). The page recommends nothing. What the reader writes stays in this browser.
+const workbench = (() => {
+  const LABEL = { fact: "Fakta", retold: "Fakta, gjengitt av KI", sum: "Regnestykke fra Lovgraf Norge", duty: "Mulig plikt, ikke validert", analysis: "Analyse fra KI", proposal: "Forslag fra KI", own: "Vår tekst" };
+  const LOOK = { fact: "ki-fakta", retold: "ki-fakta", sum: "wb-sum", duty: "ki-fakta", analysis: "ki-analyse", proposal: "ki-forslag", own: "wb-own" };
+  const BY_AI = [LABEL.retold, LABEL.analysis, LABEL.proposal];
+  const OLD_DAYS = 90, ROWS = 5, SAID = 3, STORE = "arbeidsbenk.";
+  const slug = text => String(text).toLowerCase().replace(/æ/g, "ae").replace(/ø/g, "o").replace(/å/g, "a").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const areaKey = a => "omrade-" + slug(a.id.split(":").pop());
+  const lower = text => text.charAt(0).toLowerCase() + text.slice(1);
+  const lines = text => String(text || "").split("\n").map(l => l.trim()).filter(Boolean);
+  const andList = words => words.length < 2 ? words.join("") : words.slice(0, -1).join(", ") + " og " + words[words.length - 1];
+
+  // ---- MODEL: plain functions from what is known and chosen to the text (tests/test_portal_workbench.py) -------------------------
+  const table = (number, title, year) => ({ publisher: "SSB", title: "Tabell " + number + ": " + title, url: "https://www.ssb.no/statbank/table/" + number, date: (year ? "Tall for " + year + ". " : "") + "Dato for lesing er ikke i dataene" });
+  // A fact of the brief as a statement: SSB's own figure, a sum this project made of SSB's figures, or an outside page as AI retold it.
+  const factOf = f => ({ label: f.from !== "build" ? LABEL.retold : /^(pop|key|land):/.test(f.id) ? LABEL.fact : LABEL.sum, text: f.statement,
+    refs: [{ publisher: f.publisher, title: f.title, url: f.url, date: f.from === "build" ? "Hentet da nettsiden ble bygget. Dato for lesing er ikke i dataene" : "Lest " + day(f.read_on) }] });
+  // What the area costs and whom it is for. Null for a figure SSB does not give: never a zero.
+  function figuresOf(area, own, name) {
+    const cost = costOf(own), out = { cost: null, people: [], change: null, none: null }, year = own.length ? own[0].year : null;
+    if (!cost) out.none = "SSB har ikke et samlet tall for " + lower(area.label) + " i " + name + ".";
+    else out.cost = { label: LABEL.fact, text: "Netto utgift til " + lower(area.label) + " i " + cost.year + ": " + kroner(cost.net) + (cost.share === null ? "" : ", " + number(cost.share) + " prosent av kommunens netto driftsutgifter") + ".", refs: [table("12367", "KOSTRA-regnskapet", cost.year)] };
+    const at = (l, alternative) => l.forecast.find(f => f.alternative === alternative && f.year === "2040"), seen = new Set();
+    for (const l of own) {
+      if (!l.group_id || l.residents === null || l.residents === undefined || seen.has(l.group_id)) continue;
+      seen.add(l.group_id);
+      const main = at(l, "MMMM"), low = at(l, "LLML"), high = at(l, "HHMH");
+      out.people.push({ label: LABEL.fact, text: "Innbyggere " + groupWords(l.group_id) + ": " + number(l.residents) + " i " + l.residents_year + (main ? " og " + number(main.residents) + " i 2040 i SSBs hovedalternativ" + (low && high ? " (" + number(low.residents) + " med lav vekst, " + number(high.residents) + " med høy)" : "") : "") + ".",
+        refs: [table("14746", "SSBs framskriving, hovedalternativet, og registrerte innbyggere")] });
+    }
+    if (cost && own.every(l => at(l, "MMMM") && at(l, "MMMM").net_change !== null)) {
+      const change = own.reduce((n, l) => n + at(l, "MMMM").net_change, 0), size = kroner(Math.abs(change));
+      out.change = { label: LABEL.sum, text: "Med samme beløp per innbygger i aldersgruppen som i " + year + (Math.abs(change) < 50 ? " er utgiften om lag den samme i 2040." : " er utgiften " + size + (change > 0 ? " høyere i 2040." : " lavere i 2040. Det kommer av at det blir færre innbyggere, og er ikke en innsparing noen har funnet.")) +
+        " Dette er ikke en budsjettprognose. Priser, lønn og kommunens egne valg er holdt uendret.", refs: [table("12367", "KOSTRA-regnskapet", year), table("14746", "SSBs framskriving, hovedalternativet, og registrerte innbyggere")] };
+    }
+    return out;
+  }
+  const dutyName = d => docName(d.document_title, d.document_short_title) + " " + sectionLabel(d.section_number, sectionOwnTitle(d.section_number, d.section_title));
+  const saidIn = d => [...new Set(d.statements.map(s => s.sentence).filter(Boolean))];
+  const dutyOf = (d, law) => { const said = saidIn(d); return { label: LABEL.duty, text: dutyName(d) + ". " + andList(said.slice(0, SAID).map(s => "«" + s + "»")) + (said.length > SAID ? " Paragrafen har " + number(said.length - SAID) + " setninger til av samme slag." : ""), refs: law ? [law] : [] }; };
+  // The alternatives in the order they stand on the page. `on` is whether each goes into the text.
+  function alternativesOf(m, s) {
+    return [{ id: "same", title: "Fortsette som i dag", own: s.same, sum: true, on: !s.out.includes("same") }, { id: "own", title: s.own.title.trim(), own: s.own, on: !!s.own.title.trim() },
+      ...m.options.map(o => ({ id: slug(o.title), title: o.title, option: o, on: !s.out.includes(slug(o.title)) }))];
+  }
+  const factsNamed = (m, ids) => [...new Set(ids)].map(id => m.facts.find(f => f.id === id)).filter(Boolean);
+  const factsOf = (m, s) => factsNamed(m, [...(m.why ? m.why.facts : []), ...alternativesOf(m, s).filter(a => a.on && a.option).flatMap(a => a.option.facts)]);
+  function missingOf(m, s) {
+    return [s.choice ? null : "Innstillingen er ikke fylt ut.", m.when || s.when.trim() ? null : "Frist er ikke fylt ut.", s.area ? null : "Tjenesteområde er ikke valgt.", s.area && m.duties && !s.duties.length ? "Ingen mulige plikter er valgt." : null].filter(Boolean);
+  }
+  // The whole text as a list of blocks, from which the preview, the plain text and the rich text are all drawn, so they cannot differ.
+  function textOf(m, s, today) {
+    const blocks = [], keys = [], sources = [];
+    const refs = list => [...new Set((list || []).map(r => { const key = r.url + "|" + r.title; let i = keys.indexOf(key); if (i < 0) { i = keys.push(key) - 1; sources.push(r); } return i + 1; }))].sort((a, b) => a - b);
+    const head = (text, at) => blocks.push({ kind: "part", text, at }), sub = (text, at) => blocks.push({ kind: "sub", text, at }), p = (text, at) => blocks.push({ kind: "p", text, at });
+    const say = (st, at) => blocks.push({ kind: "p", label: st.label + (st.more || ""), text: st.text, refs: refs(st.refs), at });
+    const mine = (more, text, at) => { const all = lines(text); if (!all.length) blocks.push({ kind: "p", label: LABEL.own + more, text: "ikke fylt ut.", at }); for (const l of all) blocks.push({ kind: "p", label: LABEL.own + more, text: l, at }); };
+    const area = m.areas.find(a => a.id === s.area) || null, alts = alternativesOf(m, s), why = m.why && s.ai ? m.why : null, of = ids => factsNamed(m, ids).flatMap(f => factOf(f).refs);
+    blocks.push({ kind: "kind", text: "SAKSFRAMLEGG (UTKAST)" }, { kind: "title", text: m.decision ? m.title : s.title.trim() || m.title, at: "saken" });
+    p(m.name + ". Laget " + day(today) + " med Lovgraf Norge, et privat initiativ og ikke en offentlig tjeneste.");
+    const ai = blocks.length;
+    head("SAKEN GJELDER", "saken");
+    p("Frist: " + (m.when || s.when.trim() || "ikke fylt ut") + ".", "saken");
+    if (why) say({ label: LABEL.analysis, text: why.text, refs: of(why.facts) }, "saken");
+    if (why && m.old) p("Analysen er mer enn tre måneder gammel. Sjekk om noe har skjedd siden.", "saken");
+    const facts = factsOf(m, s);
+    if (facts.length) { head("BAKGRUNN", "fakta"); for (const f of facts) say(factOf(f), "fakta"); }
+    head("LOVKRAV", "plikter");
+    if (!area) p("Tjenesteområde er ikke valgt, så mulige plikter i loven er ikke med.", "plikter");
+    else if (!m.duties) p("Mulige plikter i lovene bak " + lower(area.label) + " er ikke i dette bygget.", "plikter");
+    else {
+      const ticked = m.duties.filter(d => s.duties.includes(d.section_id)), laws = andList([...new Set(m.duties.map(d => docName(d.document_title, d.document_short_title)))]);
+      for (const d of ticked) say(dutyOf(d, m.lawSource[d.document_id]), "plikter");
+      p(ticked.length ? "Valgt er " + number(ticked.length) + " av " + number(m.duties.length) + " paragrafer et program har funnet i " + laws + "." : "Ingen av de " + number(m.duties.length) + " mulige pliktene et program har funnet i " + (laws || "lovene") + ", er valgt. Det betyr ikke at ingen av dem gjelder.", "plikter");
+      p("Listen er ikke komplett. Programmet finner ikke alle plikter, og forskrifter er ikke med. Teksten viser ikke om kommunen følger loven.", "plikter");
+    }
+    head("ALTERNATIVER", "alternativer");
+    p("Rekkefølgen er ikke en rangering.", "alternativer");
+    for (const a of alts.filter(x => x.on)) {
+      const at = "alt-" + a.id;
+      sub(a.id === "own" ? "Vårt eget alternativ: " + a.title : a.title, at);
+      if (a.sum && m.figures && m.figures.change) say(m.figures.change, at); else if (a.sum) p("Vi har ikke tall for hva dette vil koste framover.", at);
+      if (a.option) { const more = " (" + lower(a.option.field) + ")"; say({ label: LABEL.proposal, more: more + ", for", text: a.option.gives, refs: of(a.option.facts) }, at); say({ label: LABEL.proposal, more: more + ", mot", text: a.option.costs, refs: of(a.option.facts) }, at); }
+      else { mine(", for", a.own.gives, at); mine(", mot", a.own.costs, at); }
+    }
+    if (!m.options.length) p("Det er ikke skrevet alternativer fra KI for denne saken.", "alternativer");
+    head("ØKONOMI", "kostnad");
+    if (!area) p("Tjenesteområde er ikke valgt, så kostnad og innbyggere er ikke med.", "kostnad");
+    else { if (m.figures.cost) say(m.figures.cost, "kostnad"); else p(m.figures.none, "kostnad"); for (const g of m.figures.people) say(g, "kostnad"); }
+    p("Hva det koster å gjøre bare det loven krever, finnes det ikke tall for i dataene.", "kostnad");
+    head("INNSTILLING", "valg");
+    const chosen = alts.find(a => a.id === s.choice && a.on);
+    if (chosen) { blocks.push({ kind: "p", label: LABEL.own, text: "Vi anbefaler «" + chosen.title + "».", at: "valg" }); mine(", begrunnelse", s.why, "valg"); }
+    else { p("Innstillingen er ikke fylt ut. Den som legger fram saken, må skrive den.", "valg"); if (lines(s.why).length) mine(", begrunnelse", s.why, "valg"); }
+    head("USIKKERHET");
+    const usesAi = blocks.some(b => b.label && BY_AI.some(l => b.label.startsWith(l)));
+    if (usesAi) p("Det som er merket «fra KI» eller «av KI», er ikke validert av en fagperson.");
+    if (area) p("Framskrivingen av innbyggere er usikker, mest for små kommuner.");
+    p("Opplysninger kan mangle eller være endret. Kontroller kildene før saken sendes videre.");
+    if (usesAi) blocks.splice(ai, 0, { kind: "p", text: "Tekst merket «fra KI» eller «av KI» er skrevet av " + m.made + ". Ingen fagperson har validert den." });
+    if (sources.length) { head("KILDER"); sources.forEach((r, i) => blocks.push({ kind: "source", n: i + 1, text: r.publisher + ": " + r.title.replace(/\.$/, "") + ".", url: r.url, date: r.date + "." })); }
+    return blocks;
+  }
+  const marks = b => b.refs && b.refs.length ? " " + b.refs.map(n => "[" + n + "]").join(" ") : "";
+  const words = b => b.kind === "source" ? "[" + b.n + "] " + b.text + " " + b.url + " . " + b.date : (b.label ? b.label + ": " : "") + b.text + marks(b);   // a space before the full stop, so that it is not read into the address
+  const plainOf = blocks => blocks.map((b, i) => (i && ["part", "sub"].includes(b.kind) ? "\n" : "") + words(b)).join("\n");
+  const TAG = { kind: "p", title: "h2", part: "h3", sub: "h4", p: "p", source: "p" };
+  // The same words as elements. `on` is the preview on the page; without it, what goes to the clipboard: no class, no style.
+  const drawn = (blocks, on) => blocks.map(b => el(on ? { ...TAG, title: "h3", part: "h4", sub: "h5" }[b.kind] : TAG[b.kind], on ? { "data-at": b.at || null, class: b.kind === "kind" ? "wb-kind" : null } : {},
+    b.kind === "source" ? ["[" + b.n + "] " + b.text + " ", el("a", { href: b.url, rel: on ? "noopener" : null }, b.url), " . " + b.date] : [b.label ? el("strong", {}, b.label + ":") : null, (b.label ? " " : "") + b.text + marks(b)]));
+  const richOf = blocks => { const writer = new XMLSerializer(); return drawn(blocks, false).map(n => writer.serializeToString(n)).join(""); };
+
+  // ---- the draft in the browser ------------------------------------------------------------------------------------------------
+  const empty = () => ({ v: 1, title: "", when: "", area: "", ai: true, out: [], duties: [], same: { gives: "", costs: "" }, own: { title: "", gives: "", costs: "" }, choice: "", why: "" });
+  const text = v => typeof v === "string" ? v : "", ids = v => Array.isArray(v) ? v.filter(x => typeof x === "string") : [];
+  function read(key) {   // what the browser holds is taken a field at a time: an older or a broken draft must not stop the page
+    let d = null; try { d = JSON.parse(keep.get(STORE + key) || "null"); } catch (error) { /* no draft that can be read */ }
+    if (!d || typeof d !== "object" || d.v !== 1) return null;
+    const same = d.same || {}, own = d.own || {};
+    return { ...empty(), title: text(d.title), when: text(d.when), area: text(d.area), ai: d.ai !== false, out: ids(d.out), duties: ids(d.duties), same: { gives: text(same.gives), costs: text(same.costs) }, own: { title: text(own.title), gives: text(own.gives), costs: text(own.costs) },
+      choice: text(d.choice), why: text(d.why), name: text(d.name), saved: text(d.saved), written_on: text(d.written_on) };
+  }
+  function drafts(code) {
+    const found = [], start = "lovgraf." + STORE + code + ".";
+    try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith(start)) { const d = read(k.slice(("lovgraf." + STORE).length)); if (d) found.push({ matter: k.slice(start.length), ...d }); } } } catch (error) { /* the browser keeps nothing */ }
+    return found.sort((a, b) => b.saved.localeCompare(a.saved));
+  }
+  const ownWords = d => [d.title, d.when, d.same.gives, d.same.costs, d.own.title, d.own.gives, d.own.costs, d.why].filter(t => t.trim()).join("\n\n");
+
+  // ---- PAGE -------------------------------------------------------------------------------------------------------------------
+  const address = (code, matter) => "arbeidsbenk/" + enc(code) + (matter ? "/" + enc(matter) : "");
+  const way = (code, d) => el("p", { class: "not-in-note" }, el("a", { class: "open", href: "#" + address(code, slug(d.title)) }, "Lag en sak av dette"));   // stands under a decision in the kommune's brief
+  const tag = label => el("span", { class: "tag ki-kind " + LOOK[Object.keys(LABEL).find(k => LABEL[k] === label)] }, label);
+  const sourcesOf = refs => refs.length ? el("span", { class: "wb-source" }, refs.length > 1 ? " Kilder: " : " Kilde: ", refs.map((r, i) => [i ? " · " : "", outside(r.url, r.publisher + ", " + lower(r.title))])) : null;
+  const statement = (st, as = "li") => el(as, {}, tag(st.label), " ", st.text, sourcesOf(st.refs));
+  const aiHead = (what, made) => el("p", { class: "ki-head" }, el("strong", {}, what), " ", el("span", {}, made), " ", notReviewed());
+  const own = whole => whole.data.brief || null;
+  const madeBy = b => b.generated_by.model + " " + b.generated_by.version + ", " + day(b.written_on);
+
+  async function listView(code) {
+    const [whole, areas] = await Promise.all([api("/kommuner/" + enc(code)), api("/service-areas")]);
+    const name = whole.data.region_name, b = own(whole), saved = drafts(code), named = areas.data.filter(a => a.cost_lines.length);
+    visit("Arbeidsbenk: " + short(name, 20));
+    show(el("p", {}, link("kommune/" + enc(code), "Tilbake til " + name)), el("p", { class: "overline" }, "Arbeidsbenk · " + name), el("h1", { class: "small" }, "Hva vil du lage en sak om?"),
+      el("p", { class: "lead" }, "Velg én sak. Du får fakta, alternativer og en tekst du kan lime inn i saksbehandlingssystemet."),
+      saved.length ? el("section", { class: "group" }, el("h2", { class: "small" }, "Utkast i denne nettleseren"), el("ul", { class: "list" }, saved.map(d => el("li", {}, link(address(code, d.matter), d.name || d.title || d.matter), el("div", { class: "soft" }, "Sist endret " + day(d.saved)))))) : null,
+      b ? el("section", { class: "ki wb-ki", "aria-label": "Saker foreslått av KI, ikke validert" }, aiHead("Foreslått av KI", madeBy(b)), el("div", { class: "ki-body" }, el("h2", { class: "small" }, "Dette må dere ta stilling til"),
+        el("ul", { class: "wb-list" }, b.decisions.map(d => el("li", {}, link(address(code, slug(d.title)), d.title), el("div", { class: "soft" }, d.when)))))) : el("p", { class: "note" }, "KI har ikke skrevet noe om " + name + ". Du kan lage en sak med tallene for et tjenesteområde."),
+      el("section", { class: "group" }, el("h2", { class: "small" }, "Lag en sak om et tjenesteområde"), el("ul", { class: "list" }, named.map(a => el("li", {}, link(address(code, areaKey(a)), a.label))))));
+    foot(whole, areas);
+  }
+  function lostView(code, matter) {
+    const d = read(code + "." + matter), kept = d ? ownWords(d) : "";
+    visit("Arbeidsbenk");
+    show(el("h1", { class: "small" }, "Fant ikke saken"), el("p", {}, "Saken finnes ikke i oppsummeringen lenger, eller adressen er feil. ", link(address(code), "Se sakene du kan velge")),
+      kept ? [el("p", {}, el("label", { for: "wb-kept" }, "Dette skrev du her før:")), el("textarea", { id: "wb-kept", class: "wb-field", rows: "10", readonly: "" }, kept)] : null);
+    foot(null);
+  }
+
+  async function open(code, matter) {
+    if (!code) { const mine = mineKommune(); if (!mine) { location.replace("#kommune"); return; } history.replaceState(null, "", "#" + address(mine.code)); return listView(mine.code); }
+    if (!matter) return listView(code);
+    const [whole, all] = await Promise.all([api("/kommuner/" + enc(code)), api("/service-areas")]);
+    const name = whole.data.region_name, b = own(whole), areas = all.data.filter(a => a.cost_lines.length), decision = b ? b.decisions.find(d => slug(d.title) === matter) : null, about = decision ? null : areas.find(a => areaKey(a) === matter);
+    if (!decision && !about) { lostView(code, matter); return; }
+    // The matter, as the text needs it. A decision of the brief does not say which area it is about; where the figures it rests on are of one area, that one is filled in and can be changed.
+    const now = new Date().toLocaleDateString("sv-SE"), rests = decision ? [...decision.why.facts, ...decision.options.flatMap(o => o.facts)] : [];
+    const m = { code, name, decision: !!decision, title: decision ? decision.title : "Hva skal " + name + " gjøre med " + lower(about.label) + "?", when: decision ? decision.when : "", why: decision ? decision.why : null, options: decision ? decision.options : [], facts: decision ? b.facts : [],
+      made: b ? madeBy(b) : "", old: !!b && (Date.parse(now) - Date.parse(b.written_on)) / 864e5 > OLD_DAYS, areas, figures: null, duties: null, lawSource: {} };
+    const guess = [["omsorg:", "service_area:omsorgstjenester"], ["skole:", "service_area:grunnskole"]].filter(([start]) => rests.some(f => f.startsWith(start))).map(g => g[1]).filter(id => areas.some(a => a.id === id));
+    const key = code + "." + matter, first = () => ({ ...empty(), area: about ? about.id : guess.length === 1 ? guess[0] : "" }), stored = read(key);
+    let s = stored || first(), copied = null, timer = null, storing = true, undo = null, search = "", showAll = false, asked = 0;
+    const rewritten = stored && decision && stored.written_on && stored.written_on !== b.written_on;
+    if (about) s.area = about.id;
+    const known = ["same", ...m.options.map(o => slug(o.title))]; s.out = s.out.filter(x => known.includes(x)); if (s.choice && !alternativesOf(m, s).some(a => a.id === s.choice && a.on)) s.choice = "";
+
+    // --- keeping what the reader writes
+    const storeSays = el("p", { class: "note", role: "status", hidden: "" }, "Nettleseren lagrer ikke utkastet. Kopier teksten før du lukker siden.");
+    const save = () => { clearTimeout(timer); timer = null; if (!page.isConnected) return; const value = JSON.stringify({ ...s, name: decision ? m.title : s.title.trim() || m.title, saved: new Date().toISOString(), written_on: b ? b.written_on : "" });
+      keep.set(STORE + key, value); let there = false; try { there = localStorage.getItem("lovgraf." + STORE + key) === value; } catch (error) { /* kept for this visit only */ } if (there !== storing) { storing = there; storeSays.hidden = there; } };
+    const later = () => { clearTimeout(timer); timer = setTimeout(save, 300); };
+    const left = () => { if (timer) save(); if (!page.isConnected) { document.removeEventListener("visibilitychange", left); window.removeEventListener("pagehide", left); } };
+    document.addEventListener("visibilitychange", left); window.addEventListener("pagehide", left);
+
+    // --- the text
+    const missing = el("ul", { class: "wb-missing", "aria-label": "Dette mangler i teksten" }), says = el("p", { role: "status", class: "wb-says" }), byHand = el("textarea", { rows: "8", readonly: "", hidden: "", class: "wb-field", "aria-label": "Teksten som skulle kopieres" });
+    const preview = el("div", { class: "wb-preview", role: "region", "aria-label": "Teksten slik den blir kopiert", tabindex: "0" });
+    let blocks = [];
+    function draw(at) {
+      blocks = textOf(m, s, now); preview.replaceChildren(...drawn(blocks, true));
+      const lacks = missingOf(m, s); missing.replaceChildren(...lacks.map(t => el("li", {}, t))); missing.hidden = !lacks.length; byHand.hidden = true;
+      if (copied && copied !== plainOf(blocks)) { copied = null; says.textContent = "Teksten er endret etter at du kopierte. Kopier på nytt."; }
+      const to = at && preview.scrollHeight > preview.clientHeight + 4 && !preview.contains(document.activeElement) ? preview.querySelector('[data-at="' + CSS.escape(at) + '"]') : null;
+      if (to) preview.scrollTop += to.getBoundingClientRect().top - preview.getBoundingClientRect().top - 12;
+    }
+    const changed = at => { if (undo) { undo = null; again.hidden = true; } remove.removeAttribute("aria-disabled"); draw(at); later(); };
+    const copy = el("button", { type: "button", class: "primary" }, "Kopier teksten");
+    copy.addEventListener("click", async () => { const plain = plainOf(blocks), done = await toClipboard(plain, richOf(blocks)); byHand.hidden = done;
+      if (done) { copied = plain; says.textContent = "Kopiert, " + number(plain.length) + " tegn. Lim inn i saksbehandlingssystemet. Merking og kilder er med."; }
+      else { says.textContent = "Nettleseren ville ikke kopiere. Teksten står i boksen under: merk den og kopier selv."; byHand.value = plain; byHand.focus(); byHand.select(); } });
+    const remove = el("button", { type: "button" }, "Slett utkastet"), again = el("button", { type: "button", hidden: "" }, "Angre");
+    remove.addEventListener("click", () => { if (remove.getAttribute("aria-disabled")) return; undo = s; s = first(); clearTimeout(timer); timer = null; keep.set(STORE + key, ""); copied = null; fill(); draw(); says.textContent = "Utkastet er slettet."; again.hidden = false; remove.setAttribute("aria-disabled", "true"); });
+    again.addEventListener("click", () => { s = undo; undo = null; again.hidden = true; remove.removeAttribute("aria-disabled"); fill(); draw(); save(); says.textContent = "Utkastet er tilbake."; remove.focus(); });
+
+    // --- the reader's fields. `fill` sets every control from the draft, after it is read, deleted or brought back.
+    const controls = [];
+    const field = (label, get, set, at, rows) => { const id = "wb-" + controls.length + "-" + slug(label), node = el(rows ? "textarea" : "input", { id, class: "wb-field", type: rows ? null : "text", rows: rows || null, autocomplete: "off" });
+      node.addEventListener("input", () => { set(node.value); changed(at); if (at === "alt-own") drawChoice(); }); controls.push(() => { node.value = get(); }); return el("p", { class: "wb-p" }, el("label", { for: id }, label), node); };
+    const tick = (label, get, set, at, long) => { const node = el("input", { type: "checkbox", "aria-label": long || null }); node.addEventListener("change", () => { set(node.checked); changed(at); drawChoice(); }); controls.push(() => { node.checked = get(); }); return el("label", { class: "wb-tick" }, node, label); };
+    const take = (id, title) => tick("Ta med i teksten", () => !s.out.includes(id), on => { s.out = on ? s.out.filter(x => x !== id) : [...s.out, id]; }, "alternativer", "Ta med i teksten: " + title);
+    const ownPart = (id, ...fields) => el("div", { class: "wb-ownpart", role: "group", "aria-label": LABEL.own + ": " + id }, tag(LABEL.own), fields);
+
+    // --- the area: figures and possible duties
+    const costBox = el("div", {}), dutyBox = el("div", {}), sameBox = el("div", {});
+    const areaPick = el("select", { id: "wb-area" }, el("option", { value: "" }, "Velg område"), areas.map(a => el("option", { value: a.id }, a.label)));
+    areaPick.addEventListener("change", () => { s.area = areaPick.value; s.duties = []; loadArea().then(() => changed("kostnad")); });
+    controls.push(() => { areaPick.value = s.area; });
+    async function loadArea() {
+      const area = areas.find(a => a.id === s.area), turn = ++asked; search = ""; showAll = false;
+      if (!area) { m.figures = null; m.duties = null; drawArea(); return; }
+      costBox.replaceChildren(el("p", { role: "status" }, "Henter tall og lovkrav …")); dutyBox.replaceChildren();
+      const laws = (area.laws || []).map(l => l.document_id);
+      const [figures, docs, found] = await Promise.all([api("/service-areas/" + enc(area.id) + "/kommuner/" + enc(code)).then(r => r.data.lines).catch(() => []), Promise.all(laws.map(id => api("/documents/" + enc(id)).catch(() => null))),
+        Promise.all(laws.map(async id => { const rows = []; for (let after = null, one = true; one || after; one = false) { const part = await api("/documents/" + enc(id) + "/duties", { limit: 200, after }); rows.push(...part.data); after = part.page.next_after; } return rows; })).then(r => r.flat()).catch(() => null)]);
+      if (turn !== asked) return;
+      m.figures = figuresOf(area, figures, name); m.duties = laws.length ? found : null;
+      docs.filter(Boolean).forEach(d => { const as = (d.build.law_data_as_of || {}).laws; if (d.data.eli) m.lawSource[d.data.id] = { publisher: "Lovdata", title: docName(d.data.title, d.data.short_title), url: d.data.eli, date: as ? "Slik loven sto i Lovdatas åpne data " + day(as.slice(0, 10)) : "Dato for lesing er ikke i dataene" }; });
+      s.duties = s.duties.filter(id => (m.duties || []).some(d => d.section_id === id)); drawArea();
+    }
+    function drawArea() {
+      const area = areas.find(a => a.id === s.area), f = m.figures;
+      costBox.replaceChildren(...(!area ? [el("p", {}, "Velg et tjenesteområde under «Saken» for å se kostnad, innbyggere og mulige plikter.")] : [el("ul", { class: "wb-facts" }, f.cost ? statement(f.cost) : el("li", {}, f.none), f.people.map(g => statement(g)), f.change ? statement(f.change) : null),
+        el("p", { class: "soft" }, "Tallene viser hva kommunen bruker. Hva det koster å gjøre bare det loven krever, finnes det ikke tall for i dataene. ", link("service-area-kommune/" + enc(area.id) + "/" + enc(code), "Se tallene år for år"))]));
+      sameBox.replaceChildren(f && f.change ? statement(f.change, "p") : el("p", {}, "Vi har ikke tall for hva dette vil koste framover."));
+      drawDuties();
+    }
+    function drawDuties() {
+      const area = areas.find(a => a.id === s.area);
+      if (!area) { dutyBox.replaceChildren(); return; }
+      const heading = el("h3", {}, "Mulige plikter ", notReviewed());
+      if (!m.duties) { dutyBox.replaceChildren(heading, el("p", {}, "Mulige plikter i lovene bak " + lower(area.label) + " er ikke i dette bygget.")); return; }
+      const laws = andList([...new Set(m.duties.map(d => docName(d.document_title, d.document_short_title)))]), total = m.duties.length;
+      const box = el("fieldset", { class: "wb-duties" }), count = el("p", { role: "status", class: "soft" }), input = el("input", { type: "search", id: "wb-duty", class: "wb-field", autocomplete: "off", value: search });
+      const matches = d => { const w = search.trim().toLowerCase(); return !w || (dutyName(d) + " " + saidIn(d).join(" ")).toLowerCase().includes(w); };
+      const say = () => { count.textContent = number(m.duties.filter(matches).length) + " treff. Du har valgt " + number(s.duties.length) + " av " + number(total) + "."; };
+      const row = (d, i) => { const id = "wb-d" + i, node = el("input", { type: "checkbox", id, "aria-describedby": id + "s", checked: s.duties.includes(d.section_id) ? "" : null }), law = m.lawSource[d.document_id];
+        node.addEventListener("change", () => { s.duties = node.checked ? [...s.duties, d.section_id] : s.duties.filter(x => x !== d.section_id); say(); changed("plikter"); });
+        return el("div", { class: "wb-duty" }, el("label", { class: "wb-tick", for: id }, node, el("span", {}, dutyName(d))), el("div", { id: id + "s", class: "soft" }, "«" + (saidIn(d)[0] || "") + "»", saidIn(d).length > 1 ? " Og " + number(saidIn(d).length - 1) + " til." : null),
+          el("div", { class: "soft wb-duty-links" }, link("section/" + enc(d.section_id), "Les paragrafen"), law ? [" · ", outside(law.url, "Loven hos Lovdata")] : null)); };
+      const list = () => { const chosen = m.duties.filter(d => s.duties.includes(d.section_id)), rest = m.duties.filter(d => !s.duties.includes(d.section_id) && matches(d)), shown = showAll || search.trim() ? rest : rest.slice(0, ROWS), number_ = d => m.duties.indexOf(d);
+        const more = rest.length > shown.length ? el("button", { type: "button" }, "Vis alle " + number(rest.length)) : null;
+        if (more) more.addEventListener("click", () => { showAll = true; list(); const next = box.querySelectorAll(".wb-duty input")[chosen.length + ROWS]; if (next) next.focus({ preventScroll: true }); });
+        box.replaceChildren(...[el("legend", {}, "Mulige plikter i lovene bak " + lower(area.label)), chosen.length ? el("p", { class: "wb-group" }, "Valgt") : null, ...chosen.map(d => row(d, number_(d))), chosen.length && shown.length ? el("p", { class: "wb-group" }, "Ikke valgt") : null, ...shown.map(d => row(d, number_(d))),
+          !rest.length && search.trim() ? el("p", {}, "Ingen " + (chosen.length ? "flere " : "") + "treff på «" + search.trim() + "». Det betyr ikke at det ikke finnes en plikt.") : null, more].filter(Boolean)); say(); };
+      input.addEventListener("input", () => { search = input.value; list(); });
+      list();
+      dutyBox.replaceChildren(heading, el("p", {}, "Et program har funnet " + number(total) + " paragrafer i " + laws + " som kan legge en plikt på kommunen. Det tar feil, og det finner ikke alle. Forskrifter er ikke med. Kryss av for dem som betyr noe for saken."),
+        el("p", { class: "wb-p" }, el("label", { for: "wb-duty" }, "Finn en mulig plikt"), input, el("span", { class: "soft" }, "Søk etter et ord, for eksempel «plan» eller «samarbeid».")), count, box);
+    }
+
+    // --- the recommendation: one of the alternatives in the text, or none
+    const choiceBox = el("div", { class: "wb-options" }), few = el("p", { class: "note", hidden: "" }, "Teksten har bare ett alternativ. De som skal avgjøre saken, bør ha noe å velge mellom."), choiceSays = el("p", { role: "status", class: "soft" });
+    const none = el("button", { type: "button", hidden: "" }, "Fjern valget"); none.addEventListener("click", () => { s.choice = ""; changed("valg"); drawChoice(); choiceSays.textContent = "Valget er fjernet."; const r = choiceBox.querySelector("input"); if (r) r.focus(); });
+    function drawChoice() {
+      const alts = alternativesOf(m, s).filter(a => a.on);
+      if (s.choice && !alts.some(a => a.id === s.choice)) { s.choice = ""; choiceSays.textContent = "Anbefalingen er fjernet fordi alternativet ikke er med lenger."; draw("valg"); later(); }
+      few.hidden = alts.length > 1; none.hidden = !s.choice;
+      choiceBox.replaceChildren(...alts.map(a => { const r = el("input", { type: "radio", name: "wb-choice", value: a.id }); r.checked = s.choice === a.id; r.addEventListener("change", () => { s.choice = a.id; none.hidden = false; choiceSays.textContent = ""; changed("valg"); }); return el("label", { class: "wb-tick" }, r, el("span", {}, a.title)); }));
+    }
+    const fill = () => { for (const c of controls) c(); choiceSays.textContent = ""; drawChoice(); const had = s.area; loadArea().then(() => { if (had === s.area) draw(); }); };
+
+    // --- the page
+    const step = (id, words) => { const go = el("button", { type: "button" }, words); go.addEventListener("click", () => { const h = document.querySelector("#" + id + " h2"); h.scrollIntoView(); h.focus({ preventScroll: true }); }); return go; };
+    const part = (id, words, ...nodes) => el("section", { id, class: id === "wb-teksten" ? "wb-text" : null }, el("h2", { tabindex: "-1" }, words), nodes);
+    const whyFacts = factsNamed(m, rests), firstFacts = whyFacts.slice(0, 5), moreFacts = whyFacts.slice(5);
+    const saken = part("wb-saken", "1. Saken",
+      m.why ? el("section", { class: "ki wb-ki", "aria-label": "Hvorfor saken er viktig, skrevet av KI, ikke validert" }, aiHead("Skrevet av KI", m.made), el("div", { class: "ki-body" }, statement({ label: LABEL.analysis, text: m.why.text, refs: factsNamed(m, m.why.facts).flatMap(f => factOf(f).refs).filter((r, i, l) => l.findIndex(x => x.url + x.title === r.url + r.title) === i) }, "p"),
+        m.old ? el("p", { class: "note" }, "Oppsummeringen er mer enn tre måneder gammel. Sjekk om noe har skjedd siden.") : null, tick("Ta med analysen fra KI i teksten", () => s.ai, on => { s.ai = on; }, "saken")))
+        : ownPart("hva saken gjelder", field("Hva skal avgjøres?", () => s.title, v => { s.title = v; }, "saken"), field("Når må det avgjøres?", () => s.when, v => { s.when = v; }, "saken")),
+      m.decision ? el("p", { class: "wb-p" }, el("label", { for: "wb-area" }, "Hvilket tjenesteområde gjelder saken?"), areaPick) : null);
+    const analysen = part("wb-analysen", "2. Analysen", whyFacts.length ? [el("h3", {}, "Fakta"), el("p", { class: "soft" }, "Det KI har gjengitt fra andres sider, er ikke kontrollert mot siden. Åpne kilden før du bruker det."), el("ul", { class: "wb-facts" }, firstFacts.map(f => statement(factOf(f)))),
+        moreFacts.length ? el("details", { class: "more" }, el("summary", {}, "Vis " + number(moreFacts.length) + " fakta til"), el("ul", { class: "wb-facts" }, moreFacts.map(f => statement(factOf(f))))) : null] : null,
+      el("h3", {}, "Kostnad og innbyggere"), costBox, dutyBox);
+    const alt = (title, ...nodes) => el("article", { class: "wb-alt" }, el("h3", {}, title), nodes);
+    const alternativene = part("wb-alternativene", "3. Alternativene", el("p", {}, "Alle er med i teksten til du tar dem ut. Rekkefølgen er ikke en rangering."),
+      alt("Fortsette som i dag", sameBox, ownPart("fortsette som i dag", field("Hva taler for?", () => s.same.gives, v => { s.same.gives = v; }, "alt-same", 2), field("Hva taler mot?", () => s.same.costs, v => { s.same.costs = v; }, "alt-same", 2)), take("same", "Fortsette som i dag")),
+      alt("Vårt eget alternativ", ownPart("eget alternativ", field("Hva vil dere gjøre?", () => s.own.title, v => { s.own.title = v; }, "alt-own"), field("Hva taler for?", () => s.own.gives, v => { s.own.gives = v; }, "alt-own", 2), field("Hva taler mot?", () => s.own.costs, v => { s.own.costs = v; }, "alt-own", 2)), el("p", { class: "soft" }, "Kommer med i teksten når du har skrevet hva dere vil gjøre.")),
+      m.options.length ? el("section", { class: "ki wb-ki", "aria-label": "Forslag fra KI, ikke validert" }, aiHead("Forslag fra KI", m.made), el("div", { class: "ki-body" }, m.options.map(o => alt(o.title, el("p", {}, tag(LABEL.proposal), " Fag: " + lower(o.field)), el("p", {}, el("strong", {}, "For: "), o.gives), el("p", {}, el("strong", {}, "Mot: "), o.costs),
+        el("p", { class: "soft" }, sourcesOf(factsNamed(m, o.facts).flatMap(f => factOf(f).refs).filter((r, i, l) => l.findIndex(x => x.url + x.title === r.url + r.title) === i))), take(slug(o.title), o.title))))) : el("p", { class: "note" }, "KI har ikke skrevet alternativer for denne saken. Beskriv gjerne minst ett eget."),
+      few, el("fieldset", { class: "wb-choice" }, el("legend", {}, "Hva anbefaler dere?"), choiceBox, none, choiceSays, field("Hvorfor?", () => s.why, v => { s.why = v; }, "valg", 3)));
+    const teksten = part("wb-teksten", "4. Teksten", missing, el("p", { class: "wb-copy" }, copy), says, byHand, storeSays, preview,
+      el("p", { class: "soft" }, "Det du skriver, lagres bare i denne nettleseren. Andre som bruker samme nettleser, kan se det. Skriv ikke navn på privatpersoner eller noe som er taushetsbelagt."), el("p", { class: "wb-copy" }, remove, " ", again));
+    const page = el("div", { class: "wb" }, el("div", { class: "wb-work" }, saken, analysen, alternativene), teksten);
+    fill();
+    await loadArea();
+    visit("Sak: " + short(m.title, 24));
+    show(el("p", {}, link("kommune/" + enc(code), "Tilbake til " + name), " · ", link(address(code), "Alle saker")), el("p", { class: "overline" }, "Arbeidsbenk · " + name), el("h1", { class: "small" }, m.title),
+      m.when ? el("p", { class: "wb-when" }, el("strong", {}, "Når: "), m.when) : null, rewritten ? el("p", { class: "note" }, "KI-oppsummeringen er skrevet på nytt siden sist. Det du skrev, er beholdt. Se over valgene dine.") : null,
+      el("div", { class: "tabs wb-steps", role: "group", "aria-label": "Gå til en del av saken" }, step("wb-saken", "1. Saken"), step("wb-analysen", "2. Analysen"), step("wb-alternativene", "3. Alternativene"), step("wb-teksten", "4. Teksten")), page);
+    draw(); foot(whole, all);
+  }
+  return { open, way, address, textOf, plainOf, figuresOf, factOf, slug };
+})();

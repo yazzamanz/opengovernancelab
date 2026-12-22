@@ -109,3 +109,15 @@ The figures are the script's reading on that day and are not kept up to date her
 - Forty indicators are those Menon could measure with public data. They are not a random sample of kommune duties and cannot give a recall figure for the reader as a whole.
 - The duty reader reads laws only. Regulation sections can be found in the graph but are never marked.
 - The page numbers are the report's printed numbers where we checked them, and PDF pages where marked "(PDF)".
+
+## The workbenches as a script
+
+The cases for each persona's workbench, from the issue to a text copied into another system, are in `core/ontology/lab/persona_workbenches/workbenches.json` and are walked by `scripts/workbench_tasks.mjs`:
+
+```
+node scripts/workbench_tasks.mjs http://127.0.0.1:8000 --kommune 4032 --without 5601
+```
+
+Unlike the battery above, it clicks, types and reads the clipboard. It sends nothing. A workbench that is not built gives "not built", never a pass; for those it says which steps today's pages hold data for.
+
+**First run, 22 Dec 2026**, this page over the data of the preview of PR #413 (build `b4a1f6fe616947f09`): the kommuneleder's 5 cases pass, and the 12 cases of the other six personas are not built. The page was then broken in five ways, one at a time, on a small build, and the case meant to find each fault failed each time (`tests/test_persona_workbenches.py`).

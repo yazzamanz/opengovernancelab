@@ -1,0 +1,160 @@
+#!/usr/bin/env node
+// The personas' workbenches, tested against their requirements in a real browser.
+//
+//   node scripts/workbench_tasks.mjs ADDRESS [--page DIR] [--only WB-K1,WB-K4] [--kommune 4032] [--without 5601] [--json FILE]
+//
+// ADDRESS is where the portal is served. --page is a folder with index.html and reader.js to use over the data at ADDRESS.
+// --kommune is one that has an AI summary, --without one that has none.
+//
+// The requirements (W-..) and the cases (WB-..) are in core/ontology/lab/persona_workbenches/workbenches.json. A workbench that is
+// built has its cases walked: the reader's clicks and keys, and the text as it lies on the clipboard. For one that is not built
+// the program only looks whether today's pages hold what each step needs ("ground"). That is never a pass: the case stays "not built".
+//
+// A pass means that the task can be done and that the text keeps its marks. It does not mean that it helps a real reader: only
+// people who do the task at work can show that (issue #166).
+//
+// Exits 1 when a case of a built workbench fails or could not be walked, 2 when it is called wrongly. A request to another host is
+// stopped and counted. Nothing is sent. Playwright is needed where it is run.
+import { createRequire } from "node:module";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const CATALOGUE = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), "../core/ontology/lab/persona_workbenches/workbenches.json"), "utf-8"));
+export const LABELS = ["Fakta", "Fakta, gjengitt av KI", "Regnestykke fra Lovgraf Norge", "Mulig plikt, ikke validert", "Analyse fra KI", "Forslag fra KI", "Vår tekst"];
+const HEADS = ["SAKEN GJELDER", "LOVKRAV", "ALTERNATIVER", "ØKONOMI", "INNSTILLING", "USIKKERHET"];
+const cut = (text, n = 150) => String(text || "").replace(/\s+/g, " ").trim().slice(0, n);
+const given = (name, yes, saw) => ({ name, verdict: yes ? "ok" : "FAIL", saw });
+const flat = text => text.replace(/\s+/g, " ").trim();
+
+// ---- the judging of a copied text: a plain function, tested without a browser ----------------------------------------------------
+const labelOf = line => { const m = /^([^:«»]{3,70}): /.exec(line); return m ? LABELS.filter(l => m[1] === l || m[1].startsWith(l + " (") || m[1].startsWith(l + ", ")).sort((a, b) => b.length - a.length)[0] || null : null; };
+export function judge(plain) {
+  const lines = plain.split("\n").map(l => l.trim()).filter(Boolean), at = lines.indexOf("KILDER"), body = at < 0 ? lines : lines.slice(0, at), list = at < 0 ? [] : lines.slice(at + 1);
+  const rows = list.map(l => /^\[(\d+)\] (.+?): (.+?) (https:\/\/\S+) \. (.+)$/.exec(l)), said = body.map(l => ({ l, label: labelOf(l) })).filter(x => x.label), grounded = said.filter(x => x.label !== "Vår tekst");
+  const refs = l => [...(/(?: \[\d+\])+$/.exec(l) || [""])[0].matchAll(/\[(\d+)\]/g)].map(m => Number(m[1])), used = [...new Set(grounded.flatMap(x => refs(x.l)))], numbers = rows.filter(Boolean).map(r => Number(r[1]));
+  const without = grounded.filter(x => !refs(x.l).length), forbidden = body.filter(l => /\b(besparelse|innsparing|bryter loven|oppfyller (ikke )?loven|ulovlig|beste alternativ|rangert)\b/i.test(l) && !/\b(ikke|ingen)\b/i.test(l));
+  return { lines, body, said, rows, checks: [
+    given("W-05 the text has every part of a case", HEADS.every(h => body.includes(h)), HEADS.filter(h => !body.includes(h)).join(", ") || HEADS.length + " parts"),
+    given("W-06 every statement that is not the reader's own has a source number", grounded.length > 0 && !without.length, without.length ? cut(without[0].l) : grounded.length + " statements"),
+    given("W-06 every number is in the list, every row is used, and each has an address and a date", rows.length > 0 && rows.every(Boolean) && numbers.every((n, i) => n === i + 1) && used.every(n => numbers.includes(n)) && numbers.every(n => used.includes(n)), `${numbers.length} sources, ${used.length} used`),
+    given("W-12 no saving, no ranking and no verdict on the law", !forbidden.length, forbidden.length ? cut(forbidden[0]) : "none of the words") ] };
+}
+
+// ---- the walks -------------------------------------------------------------------------------------------------------------------
+const BENCH = ".wb-preview";
+const clip = page => page.evaluate(async () => { const items = await navigator.clipboard.read(), of = async type => items[0].types.includes(type) ? (await items[0].getType(type)).text() : ""; return { plain: await of("text/plain"), rich: await of("text/html") }; });
+async function copied(page) {
+  await page.getByRole("button", { name: "Kopier teksten", exact: true }).click();
+  await page.waitForFunction(() => /^Kopiert/.test(document.querySelector(".wb-says").textContent), null, { timeout: 5000 });
+  const shown = flat(await page.locator(BENCH).evaluate(e => [...e.children].map(c => c.textContent).join("\n"))), got = await clip(page);
+  const bare = await page.evaluate(html => { const d = new DOMParser().parseFromString(html, "text/html"); return { words: [...d.body.children].map(c => c.textContent).join("\n"), styled: d.querySelectorAll("[class],[style],script,img").length }; }, got.rich);
+  return { ...got, checks: [given("W-05 what is copied is what the page showed", flat(got.plain) === shown, got.plain.length + " characters"),
+    given("W-07 the rich text has the same words, and needs no style to be read", flat(bare.words) === shown && !bare.styled, bare.styled ? bare.styled + " elements with a class or a style" : "same words")] };
+}
+const ready = page => page.waitForFunction(() => document.querySelector(".wb-preview p") && !/Henter tall/.test(document.querySelector(".wb").textContent), null, { timeout: 60000 });
+const nothingChosen = page => page.locator(".wb input[type=radio]:checked, .wb-duty input:checked").count();
+async function toCase(go, page, kommune) {   // the way a reader goes: from the kommune's page, through its first decision, to the workbench
+  await go("kommune/" + kommune);
+  const fold = page.locator(".ki details", { has: page.locator("a[href^='#arbeidsbenk/']") }).first();
+  await fold.locator("summary").first().click(); await fold.locator("a[href^='#arbeidsbenk/']").click(); await ready(page);
+  return 2;
+}
+export const WALKS = {
+  async "WB-K1"({ go, page, kommune }) {
+    const acts = await toCase(go, page, kommune) + 1, first = await page.evaluate(() => { const box = document.querySelector(".wb-ki .ki-body p").getBoundingClientRect(); return { h1: document.querySelector("h1").textContent, when: (document.querySelector(".wb-when") || {}).textContent, seen: box.top < innerHeight }; });
+    const text = await copied(page), j = judge(text.plain), options = j.said.filter(x => /^Forslag fra KI .*, for: /.test(x.l)).length, against = j.said.filter(x => /^Forslag fra KI .*, mot: /.test(x.l)).length;
+    return [given("W-01 the decision, when and why stand on the first screen", first.when && first.seen, cut(first.h1 + " · " + first.when)), given("from the kommune's page to a copied case in at most six acts", acts <= 6, acts + " acts"),
+      given("W-03 at least two proposals with for and against, and going on as today", options >= 2 && options === against && j.body.includes("Fortsette som i dag"), options + " proposals"), ...text.checks, ...j.checks,
+      given("W-02 AI's own statements are marked as AI, and the text says who wrote them and that nobody has validated them", j.said.some(x => x.label === "Analyse fra KI") && /er skrevet av .+\. Ingen fagperson har validert den\./.test(text.plain), cut((/Tekst merket.*/.exec(text.plain) || [])[0]))];
+  },
+  async "WB-K2"({ go, page, kommune }) {
+    await toCase(go, page, kommune);
+    const area = page.locator("#wb-area"); if (!await area.inputValue()) await area.selectOption({ index: 1 });   // where the page cannot tell the area, the reader picks it
+    await page.locator(".wb-duty").first().waitFor();
+    const before = await page.locator(BENCH).innerText(), all = await page.locator(".wb-duty").count(); const word = (await page.locator(".wb-duty").last().locator(".soft").first().innerText()).match(/[a-zæøå]+/gi).sort((a, b) => b.length - a.length)[0]; await page.getByLabel("Finn en mulig plikt").fill(word); const hits = await page.locator(".wb-duty").count();
+    const row = page.locator(".wb-duty").first(), name = flat(await row.locator("label").innerText()); await row.locator("input").check(); const text = await copied(page), j = judge(text.plain), duty = j.said.filter(x => x.label === "Mulig plikt, ikke validert");
+    return [given("possible duties are listed and a word finds one", all > 0 && hits > 0, `${all} shown at first, ${hits} for «${word}»`), given("the one ticked stands in the text with its section, its sentence and «ikke validert»", duty.length === 1 && flat(duty[0].l).includes(name) && /«.+»/.test(duty[0].l), cut(duty[0] && duty[0].l)),
+      given("W-09 the text says how many were left out and that the list is not complete, also with none ticked", /Valgt er 1 av \d+ /.test(text.plain) && /Listen er ikke komplett/.test(text.plain) && /Det betyr ikke at ingen av dem gjelder/.test(before) && /Listen er ikke komplett/.test(before), cut((/Valgt er .*/.exec(text.plain) || [])[0])),
+      given("W-12 the text says that it does not show whether the law is followed", text.plain.includes("Teksten viser ikke om kommunen følger loven."), "said"), ...text.checks, ...j.checks];
+  },
+  async "WB-K3"({ go, page, kommune }) {
+    await toCase(go, page, kommune); const none = await nothingChosen(page), open = await page.locator(BENCH).innerText();
+    await page.getByLabel("Hva vil dere gjøre?").fill("Prøvetiltak <b>A</b>"); await page.locator("#wb-alternativene .wb-alt").nth(1).getByLabel("Hva taler for?").fill("Prøvegrunn for"); await page.locator("#wb-alternativene .wb-alt").nth(1).getByLabel("Hva taler mot?").fill("Prøvegrunn mot");
+    await page.locator(".wb-choice").getByLabel("Prøvetiltak <b>A</b>").check(); await page.getByLabel("Hvorfor?").fill("Prøvebegrunnelse");
+    await page.locator("#wb-alternativene .ki .wb-alt").first().getByRole("checkbox").uncheck(); const title = await page.locator("#wb-alternativene .ki h3").first().innerText(), text = await copied(page), j = judge(text.plain), own = l => j.said.some(x => x.label === "Vår tekst" && x.l.includes(l));
+    return [given("W-04 nothing is recommended beforehand, and the text says so", none === 0 && /Innstillingen er ikke fylt ut/.test(open), none + " chosen at first"), given("W-08 the reader's words stand under the reader's own label", ["Prøvegrunn for", "Prøvegrunn mot", "Prøvebegrunnelse", "Vi anbefaler «Prøvetiltak <b>A</b>»."].every(own), "all four"),
+      given("a proposal taken out is gone from the text", !text.plain.split("\n").includes(title), cut(title)), ...text.checks, ...j.checks];
+  },
+  async "WB-K4"({ go, page, without }) {
+    await go("arbeidsbenk/" + without); const says = await page.locator("#view .note").first().innerText(); await page.locator("a[href*='/omrade-']").first().click(); await ready(page);
+    const text = await copied(page), j = judge(text.plain);
+    return [given("W-13 the page says that AI has written nothing here", /KI har ikke skrevet/.test(says), cut(says)), given("the text has no AI label, and says that no AI alternatives are written", !j.said.some(x => /KI/.test(x.label)) && text.plain.includes("Det er ikke skrevet alternativer fra KI for denne saken."), "said"),
+      given("the text has the area's figures", j.said.some(x => x.label === "Fakta" && /^Fakta: Netto utgift/.test(x.l)), cut((/Fakta: Netto.*/.exec(text.plain) || [])[0])), given("W-09 what is missing is said", /Frist: ikke fylt ut/.test(text.plain) && /Innstillingen er ikke fylt ut/.test(text.plain), "deadline and recommendation"), ...text.checks, ...j.checks];
+  },
+  async "WB-K5"({ go, page, kommune, outside }) {
+    await toCase(go, page, kommune); await page.getByLabel("Hvorfor?").fill("Prøvebegrunnelse som skal være her"); await page.waitForTimeout(500); await page.reload(); await ready(page);
+    const back = await page.getByLabel("Hvorfor?").inputValue(), stored = () => page.evaluate(() => Object.keys(localStorage).filter(k => k.startsWith("lovgraf.arbeidsbenk.")).length); const had = await stored();
+    await page.getByRole("button", { name: "Slett utkastet" }).click(); const left = await stored(), gone = await page.getByLabel("Hvorfor?").inputValue(); await page.getByRole("button", { name: "Angre" }).click(); const again = await page.getByLabel("Hvorfor?").inputValue();
+    await page.getByRole("button", { name: "Slett utkastet" }).click(); await page.setViewportSize({ width: 375, height: 812 }); await page.waitForTimeout(200);
+    const phone = await page.evaluate(() => ({ over: document.documentElement.scrollWidth - innerWidth, bare: [...document.querySelectorAll(".wb input, .wb select, .wb textarea:not([hidden])")].filter(e => !e.labels.length && !e.getAttribute("aria-label")).length, says: document.querySelector(".wb-says").getAttribute("role"), why: (scrollTo(0, 0), [...document.querySelectorAll(".wb-when, .wb-ki .ki-body p")].slice(0, 2).every(e => e.getBoundingClientRect().top < innerHeight)) }));
+    await page.evaluate(() => { Object.defineProperty(navigator, "clipboard", { value: { write: () => Promise.reject(new Error("no")), writeText: () => Promise.reject(new Error("no")) }, configurable: true }); }); await page.getByRole("button", { name: "Kopier teksten" }).click(); await page.waitForTimeout(200);
+    const hand = await page.evaluate(() => { const t = document.activeElement; return t.tagName === "TEXTAREA" && t.selectionEnd - t.selectionStart === t.value.length && t.value.startsWith("SAKSFRAMLEGG"); });
+    const keys = await keyboard(page);
+    return [given("W-10 the reader's words are there after a reload", back === "Prøvebegrunnelse som skal være her" && had === 1, "kept"), given("W-10 one button deletes them, and it can be undone", left === 0 && gone === "" && again === back, "deleted, brought back, deleted"), given("W-10 nothing was asked of any other address", outside.length === 0, outside.length ? cut(outside[0]) : "no request"),
+      given("W-11 no sideways scroll at 375 px, every control has a name, and the result is a status", phone.over <= 0 && !phone.bare && phone.says === "status", `${phone.over} px, ${phone.bare} without a name`), given("W-01 when and why begin on the first screen of a phone", phone.why, "375 by 812 px"), given("where the browser will not copy, the text is marked in a box", hand, hand ? "marked" : "not marked"), given("W-11 the keyboard reaches every part", keys, "tabbed from the first part to the text")];
+  },
+};
+async function keyboard(page) {   // from the first button of the steps, Tab alone comes to the copy button
+  await page.locator(".wb-steps button").first().focus();
+  for (let i = 0; i < 200; i++) { if (await page.evaluate(() => document.activeElement.textContent === "Kopier teksten")) return true; await page.keyboard.press("Tab"); }
+  return false;
+}
+
+// ---- a workbench that is not built: whether today's pages hold what a step needs ---------------------------------------------------
+async function ground(go, page, g) {
+  if (!g.route) return { ...g, verdict: "missing" };
+  try {
+    let at = g.route;
+    if (at.startsWith("@section:")) { await go("search/section/" + at.slice(9)); at = (await page.locator("#view a[href^='#section/']").first().getAttribute("href", { timeout: 5000 })).slice(1); }
+    if (at.startsWith("@link:")) { const [, from, prefix, words] = at.split(":"); await go(from); at = (await page.locator(`#view a[href^='#${prefix}']`, { hasText: words }).first().getAttribute("href", { timeout: 5000 })).slice(1); }
+    await go(at); const text = await page.locator("#view").evaluate(e => e.textContent), known = await page.evaluate(() => !!document.querySelector("#view h1") && !document.querySelector("#view .roles"));
+    return { ...g, verdict: known && new RegExp(g.needs).test(text) ? "there" : "missing" };
+  } catch (error) { return { ...g, verdict: "not judged", saw: cut(error.message.split("\n")[0]) }; }
+}
+
+async function main(argv) {
+  const options = {}, rest = [], cases = CATALOGUE.personas.flatMap(p => p.cases.map(c => ({ ...c, persona: p })));
+  for (let i = 0; i < argv.length; i++) if (argv[i].startsWith("--")) options[argv[i].slice(2)] = argv[++i]; else rest.push(argv[i]);
+  const names = options.only ? options.only.split(",") : cases.map(c => c.id), strange = names.filter(n => !cases.some(c => c.id === n)), unknown = Object.keys(options).filter(k => !["page", "only", "json", "kommune", "without"].includes(k) || !options[k]);
+  if (rest.length !== 1 || strange.length || unknown.length) { console.error("node scripts/workbench_tasks.mjs ADDRESS [--page DIR] [--only WB-K1] [--kommune 4032] [--without 5601] [--json FILE]" + (strange.length ? "\nno such case: " + strange.join(", ") : "") + (unknown.length ? "\nnot known, or without a value: " + unknown.join(", ") : "")); return 2; }
+  const address = rest[0].replace(/\/+$/, ""), { chromium } = createRequire(import.meta.url)("playwright"), proxy = process.env.HTTPS_PROXY && !/^https?:\/\/(localhost|127\.)/.test(address) ? { server: process.env.HTTPS_PROXY } : undefined;
+  const browser = await chromium.launch({ proxy, ...(process.env.CHROME ? { executablePath: process.env.CHROME } : {}) }), origin = new URL(address).origin;
+  const fresh = async () => {   // a browser of its own for each case: no draft of one is seen by another
+    const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce", locale: "nb-NO" }), outside = [];
+    await context.grantPermissions(["clipboard-read", "clipboard-write"], { origin });
+    await context.route(url => /^https?:$/.test(url.protocol) && url.origin !== origin, r => { outside.push(r.request().url()); return r.abort(); });
+    if (options.page) for (const [url, file] of [["/", "index.html"], ["/reader.js", "reader.js"]]) if (existsSync(join(options.page, file))) await context.route(address + url, r => r.fulfill({ path: join(options.page, file) }));
+    const page = await context.newPage(); page.setDefaultTimeout(20000);
+    const go = async at => { await page.goto("about:blank"); await page.goto(address + "/#" + at, { timeout: 60000 });
+      await page.waitForFunction(() => { const v = document.getElementById("view"); return v && v.querySelector("h1") && ![...v.querySelectorAll("[role=status]")].some(e => e.textContent.startsWith("Henter …")); }, null, { timeout: 60000 });
+      const failed = await page.locator("#view > .error[role=alert]").count(); if (failed) throw new Error("the view #" + at + " could not be made"); };
+    return { context, page, go, outside, kommune: options.kommune || "4032", without: options.without || "5601" };
+  };
+  const results = [], grounds = [];
+  try {
+    const walk = async c => { const s = await fresh(); let checks; try { checks = await WALKS[c.id](s); } catch (error) { checks = [{ name: "the case could be walked", verdict: "not judged", saw: cut(error.message.split("\n")[0]) }]; } await s.context.close();
+      return { id: c.id, who: c.persona.name, asks: c.task, verdict: checks.some(x => x.verdict === "FAIL") ? "FAIL" : checks.every(x => x.verdict === "ok") ? "ok" : "not judged", checks }; };
+    const asked = cases.filter(c => names.includes(c.id)), jobs = asked.map((c, i) => [c, i]).filter(([c]) => c.persona.state === "built"), others = [...new Set(asked.filter(c => c.persona.state !== "built").map(c => c.persona))];
+    asked.forEach((c, i) => { results[i] = { id: c.id, who: c.persona.name, asks: c.task, verdict: "not built", checks: [] }; });
+    await Promise.all(Array.from({ length: 3 }, async () => { for (let job = jobs.shift(); job; job = jobs.shift()) results[job[1]] = await walk(job[0]);
+      for (let p = others.shift(); p; p = others.shift()) { const s = await fresh(); for (const g of p.ground) grounds.push({ persona: p.name, ...await ground(s.go, s.page, g) }); await s.context.close(); } }));
+  } catch (error) { console.error("NOT WALKED: " + cut(error.message.split("\n")[0], 200)); return 1; } finally { await browser.close(); }
+  for (const r of results) { console.log(`${r.id} ${r.verdict}: ${r.who}, «${r.asks}»`); for (const c of r.checks) console.log(`     ${c.verdict.padEnd(10)} ${c.name}: ${c.saw}`); }
+  for (const g of grounds) console.log(`ground ${g.persona}, ${g.step}: ${g.verdict} (${g.says}${g.state === "in the build" ? "" : "; " + g.state})`);
+  const n = v => results.filter(r => r.verdict === v).length;
+  console.log(`${n("ok")} of ${results.length} cases pass, ${n("FAIL")} fail, ${n("not judged")} not judged, ${n("not built")} not built. A pass means that the task can be done, not that it helps a real reader.`);
+  if (options.json) writeFileSync(options.json, JSON.stringify({ address, at: new Date().toISOString(), results, grounds }, null, 1));
+  return results.some(r => ["FAIL", "not judged"].includes(r.verdict)) ? 1 : 0;
+}
+if (process.argv[1] === fileURLToPath(import.meta.url)) process.exit(await main(process.argv.slice(2)));

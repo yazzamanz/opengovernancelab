@@ -1,0 +1,161 @@
+"""The personas' workbenches: the list of requirements and the battery that walks them (`scripts/workbench_tasks.mjs`).
+
+The list is held together, the judging of a copied text is run in node on texts made here, and the whole battery is run on a
+small exported build with made-up figures: once on the page as it is, and on copies of it broken in one way each, so that it is
+known that the battery finds the fault. Without node and Playwright the browser tests are skipped.
+"""
+
+from __future__ import annotations
+
+import functools
+import json
+import os
+import re
+import shutil
+import subprocess
+import threading
+from concurrent.futures import ThreadPoolExecutor
+from http.server import ThreadingHTTPServer
+from pathlib import Path
+
+import pytest
+
+from ogl_publish.export import export
+from ogl_publish.store import load
+
+from test_accessibility_check import NODE, Quiet, needs_browser
+from test_kommune_brief import held, with_briefs
+from test_rundskriv_comments_portal import needs_node
+
+ROOT = Path(__file__).resolve().parents[1]
+SCRIPT = ROOT / "scripts" / "workbench_tasks.mjs"
+CODE = SCRIPT.read_text("utf-8")
+PAGE = (ROOT / "site" / "portal" / "src" / "workbench.js").read_text("utf-8")
+LIST = json.loads((ROOT / "core" / "ontology" / "lab" / "persona_workbenches" / "workbenches.json").read_text("utf-8"))
+PERSONAS = LIST["personas"]
+STEPS = {"issue", "analysis", "alternatives", "text"}
+
+
+def test_every_persona_has_an_issue_a_decision_an_outcome_the_four_steps_and_its_cases():
+    assert [p["issue_number"] for p in PERSONAS] == [160, 161, 162, 163, 163, 163, 163]
+    needs = [r["id"] for r in LIST["requirements"]]
+    assert needs == [f"W-{n:02}" for n in range(1, len(needs) + 1)] and {r["step"] for r in LIST["requirements"]} >= STEPS
+    for p in PERSONAS:
+        assert p["key_issue"] and p["decision"] and p["outcome"] and p["paste_into"] and p["evidence"], p["id"]
+        assert set(p["steps"]) == STEPS and len(p["cases"]) >= 2, p["id"]
+        assert all(set(c["proves"]) <= set(needs) and c["passes"] for c in p["cases"]), p["id"]
+    ids = [c["id"] for p in PERSONAS for c in p["cases"]]
+    assert len(ids) == len(set(ids))
+
+
+def test_the_list_is_marked_as_an_unreviewed_draft_and_says_that_the_outcomes_are_assumed():
+    assert LIST["review_status"] == "unreviewed" and LIST["reviewed_by"] is None and LIST["generated_by"]["model"]
+    assert "No persona has been interviewed" in LIST["assumed"]
+
+
+def test_a_workbench_is_called_built_only_when_every_case_of_it_is_walked_and_together_they_prove_every_requirement():
+    walked = set(re.findall(r'async "(WB-[A-Z]\d)"', CODE))
+    built = [p for p in PERSONAS if p["state"] == "built"]
+    assert walked == {c["id"] for p in built for c in p["cases"]} and [p["id"] for p in built] == ["kommuneleder"]
+    assert {w for c in built[0]["cases"] for w in c["proves"]} == {r["id"] for r in LIST["requirements"]}
+    for p in PERSONAS:
+        assert p["state"] == "built" or (p["state"] == "not built" and {g["step"] for g in p["ground"]} >= {"issue", "analysis", "alternatives"}), p["id"]
+
+
+def test_the_battery_knows_the_labels_the_page_writes():
+    on_page = re.search(r"const LABEL = \{(.+?)\};", PAGE).group(1)
+    assert set(re.findall(r'"([^"]+)"', on_page)) == set(re.findall(r'"([^"]+)"', re.search(r"LABELS = \[(.+?)\]", CODE).group(1)))
+
+
+GOOD = """SAKSFRAMLEGG (UTKAST)
+SAKEN GJELDER
+Analyse fra KI: Prøveanalyse. [1]
+LOVKRAV
+ALTERNATIVER
+Forslag fra KI (prøve), for: Prøvegrunn. [2]
+Vår tekst, mot: ikke fylt ut.
+ØKONOMI
+Fakta: Prøvetall. [1] [2]
+INNSTILLING
+USIKKERHET
+KILDER
+[1] Prøve: Tabell. https://example.no/a . Lest 22.12.2026.
+[2] Prøve: Plan. https://example.no/b . Lest 22.12.2026."""
+
+
+@needs_node
+@pytest.mark.parametrize(("old", "new", "fault"), [
+    ("", "", None),
+    ("Prøveanalyse. [1]", "Prøveanalyse.", "W-06 every statement"),
+    ("[2] Prøve: Plan. https://example.no/b . Lest 22.12.2026.", "", "W-06 every number"),
+    ("[2] Prøve: Plan. https://example.no/b . Lest 22.12.2026.", "[2] Prøve: Plan. Lest 22.12.2026.", "W-06 every number"),
+    ("ØKONOMI\n", "", "W-05"),
+    ("Prøvegrunn.", "Det gir en besparelse.", "W-12"),
+    ("Prøvetall.", "Kommunen bryter loven.", "W-12"),
+])
+def test_a_copied_text_is_judged_by_its_labels_sources_and_words(old: str, new: str, fault: str | None):
+    text = GOOD.replace(old, new) if old else GOOD
+    done = subprocess.run([NODE, "--input-type=module", "-e", f"import {{ judge }} from {json.dumps(SCRIPT.as_uri())}; console.log(JSON.stringify(judge({json.dumps(text)}).checks))"], capture_output=True, text=True, timeout=30)
+    assert done.returncode == 0, done.stderr
+    failed = [c["name"] for c in json.loads(done.stdout) if c["verdict"] == "FAIL"]
+    assert (not failed) if fault is None else failed and all(f.startswith(fault) for f in failed)
+
+
+# One fault each, put into a copy of the page: what is changed, and the case and the check that must find it.
+FAULTS = {
+    "a label lost on the way to the clipboard": ('(b.label ? b.label + ": " : "")', '""', "WB-K1", "W-05"),
+    "a proposal chosen beforehand": ('r.checked = s.choice === a.id', 'r.checked = true', "WB-K3", "W-04"),
+    "the reader's words under AI's label": ('own: "Vår tekst" }', 'own: "Forslag fra KI" }', "WB-K3", "W-08"),
+    "a kommune without AI text that says nothing of it": ('"Det er ikke skrevet alternativer fra KI for denne saken."', '"Ingen flere."', "WB-K4", "the text has no AI label"),
+    "a draft that is not kept": ('keep.set(STORE + key, value);', '', "WB-K5", "W-10"),
+}
+
+
+@pytest.fixture(scope="module")
+def runs(tmp_path_factory) -> dict:
+    tmp = tmp_path_factory.mktemp("workbench")
+    export(load(with_briefs(tmp, held()).write(tmp / "builds"), tmp / "served"), tmp / "dist", ROOT / "site" / "portal")
+    page = (tmp / "dist" / "index.html").read_text("utf-8")
+    server = ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=str(tmp / "dist")))
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+
+    def run(name: str) -> tuple[int, str, dict]:
+        folder = tmp / re.sub(r"\W+", "-", name)
+        folder.mkdir()
+        shutil.copy(tmp / "dist" / "reader.js", folder)
+        old, new, only, _ = FAULTS.get(name, ("", "", None, None))
+        assert not old or page.count(old) == 1, name
+        (folder / "index.html").write_text(page.replace(old, new) if old else page, "utf-8")
+        done = subprocess.run([NODE, str(SCRIPT), f"http://127.0.0.1:{server.server_port}", "--page", str(folder), "--kommune", "0301", "--without", "1820", "--json", str(folder / "out.json"),
+                               *(["--only", only] if only else [])], capture_output=True, text=True, timeout=240, env=os.environ)
+        assert (folder / "out.json").exists(), done.stdout[-1500:] + done.stderr[-1500:]
+        return done.returncode, done.stdout, json.loads((folder / "out.json").read_text("utf-8"))
+
+    try:
+        with ThreadPoolExecutor(2) as pool:
+            return dict(zip(["as it is", *FAULTS], pool.map(run, ["as it is", *FAULTS])))
+    finally:
+        server.shutdown()
+        server.server_close()
+
+
+@needs_browser
+def test_the_kommuneleders_cases_pass_on_the_page_as_it_is(runs: dict):
+    code, said, out = runs["as it is"]
+    assert code == 0, said
+    assert {r["id"]: r["verdict"] for r in out["results"] if r["id"].startswith("WB-K")} == {f"WB-K{n}": "ok" for n in range(1, 6)}
+
+
+@needs_browser
+def test_a_workbench_that_is_not_built_is_never_a_pass(runs: dict):
+    _, said, out = runs["as it is"]
+    assert {r["verdict"] for r in out["results"] if not r["id"].startswith("WB-K")} == {"not built"}
+    assert "5 of 17 cases pass, 0 fail, 0 not judged, 12 not built. A pass means that the task can be done, not that it helps a real reader." in said
+
+
+@needs_browser
+@pytest.mark.parametrize("name", list(FAULTS))
+def test_a_page_with_a_fault_fails_the_case_that_is_there_to_find_it(runs: dict, name: str):
+    code, said, out = runs[name]
+    failed = [c["name"] for r in out["results"] for c in r["checks"] if c["verdict"] == "FAIL"]
+    assert code == 1 and any(f.startswith(FAULTS[name][3]) for f in failed), said
