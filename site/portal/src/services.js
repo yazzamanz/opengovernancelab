@@ -220,6 +220,14 @@ function costElements(l) {
       l.operating_income === null || l.operating_income === undefined ? null : el("tr", {}, el("th", { scope: "row" }, "Driftsinntekter i alt"), el("td", {}, kroner(l.operating_income))),
       el("tr", {}, el("th", { scope: "row" }, "Netto driftsutgifter (SSBs tall)"), el("td", {}, el("strong", {}, kroner(l.net)))))));
 }
+// What stands over the list of kommuner on a service area's page. A part that is not there is left out: handed to the
+// browser's own append, a null is written as the word "null".
+function kommuneListHead(id, a, chosen, count) {
+  return [el("h2", { class: "small" }, "Kommune for kommune"),
+    a.cost_lines.length > 1 ? el("p", {}, "Linje: ", a.cost_lines.flatMap((l, i) => [i ? " · " : "", l.id === chosen.id ? el("strong", {}, l.label) : link("service-area/" + enc(id) + "/" + enc(l.id), l.label)])) : null,
+    el("p", { class: "soft" }, chosen.label + ", regnskap " + chosen.year + ". " + number(count) + " kommuner. Velg en kommune for å se SSBs framskriving av aldersgruppen og kostnaden regnet framover."),
+    chosen.group_id && planningGroup(a.links, chosen.group_id) ? planningNote(chosen.group_id) : null].filter(part => part);
+}
 async function serviceAreaView(id, line) {
   const body = await api("/service-areas/" + enc(id));
   const a = body.data;
@@ -242,10 +250,8 @@ async function serviceAreaView(id, line) {
       ...(chosen.users_label ? [{ head: "Brukere", number: true, value: r => r.users }, kr("Netto per bruker", "net_kroner_per_user")] : []),
       ...(some("residents") ? [{ head: "Innbyggere i aldersgruppen", number: true, value: r => r.residents }, kr("Netto per innbygger i gruppen", "net_kroner_per_resident")] : []),
     ], rows, { id: "kommune", label: "Finn en kommune", hint: "Skriv navnet", sort: 0, empty: "Ingen kommune med tall passer." });
-    table.append(el("h2", { class: "small" }, "Kommune for kommune"),
-      a.cost_lines.length > 1 ? el("p", {}, "Linje: ", a.cost_lines.flatMap((l, i) => [i ? " · " : "", l.id === chosen.id ? el("strong", {}, l.label) : link("service-area/" + enc(id) + "/" + enc(l.id), l.label)])) : null,
-      el("p", { class: "soft" }, chosen.label + ", regnskap " + chosen.year + ". " + number(rows.length) + " kommuner. Rekkefølgen er din egen: tabellen sorterer på det du velger, og vurderer ingenting. En strek betyr at SSB ikke oppgir tallet. Velg en kommune for å se SSBs framskriving av aldersgruppen og kostnaden regnet framover."),
-      chosen.group_id && planningGroup(a.links, chosen.group_id) ? planningNote(chosen.group_id) : null, list);
+    table.append(...kommuneListHead(id, a, chosen, rows.length), list);
+    table.append(el("p", { class: "soft" }, "Rekkefølgen er din egen; tabellen vurderer ingenting. En strek betyr at SSB ikke oppgir tallet for kommunen. Det er ikke det samme som null."));
   }
   show(trailBar(), el("p", {}, el("span", { class: "tag draft" }, "Første utkast"), notReviewed(), el("span", { class: "tag" }, "ytes av " + (LEVEL[a.level] || a.level))),
     el("p", { class: "overline" }, "Brukere og kostnad"), el("h1", { class: "small" }, a.label),
