@@ -3,7 +3,7 @@ title: "One product for seven personas: a UI concept for Lovgraf Norge on office
 type: design
 date: 2026-12-21
 status: proposed
-source: "the owner's request on 21 Dec 2026 ('optimize the user surfaces for the key personas; start with exploring the whole scope to make a total concept that makes sense'); a walk of every route of the live portal at 1920, 1440 and 375 px on 21 Dec 2026, and a read of the portal source, the persona research and the backlog, by a UI session (AI). No interviews and no user test."
+source: "the owner's request on 21 Dec 2026 ('optimize the user surfaces for the key personas; start with exploring the whole scope to make a total concept that makes sense'); a walk of every route of the live portal at 1920, 1440 and 375 px on 21 Dec 2026, and a read of the portal source, the persona research and the backlog, by a UI session (AI). No interviews and no user test.; the owner's word on the five working answers on 22 Dec 2026, as recorded by the UI session (PR #404)"
 related:
   issues: [159, 160, 161, 162, 163, 164, 181, 185, 201, 202, 226, 256, 257, 266, 267, 281, 296, 297, 298, 299, 300, 301, 302, 303, 304, 305, 306, 307, 308, 316, 318]
   prs: []
@@ -344,7 +344,7 @@ A clickable prototype of the frame exists as a private page with the owner: the 
 
 ## Questions for the owner, with the answers
 
-The answers below began as working answers from the operator session (21 Dec 2026). **The owner confirmed all five on 22 Dec 2026**, to the session that wrote this note: "the working answers stand, keep going".
+The answers below began as working answers from the operator session (21 Dec 2026). On 22 Dec 2026 the owner told the UI session that made this change (PR #404; the same session that wrote this note on 21 Dec): "the working answers stand, keep going". This is that session's record of the owner's words, not the owner's own text.
 
 | Question | Answer |
 |---|---|
