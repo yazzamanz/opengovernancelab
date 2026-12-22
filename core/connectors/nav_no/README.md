@@ -42,7 +42,7 @@ On 22 Dec 2026, with that day's packs from Lovdata, the three veiledere gave 60 
 
 ## Reading the PDFs
 
-`pdftext.py` reads PDFs made by Microsoft Word with the standard library, so the build needs no new dependency. A file of another kind stops the run with a reason; no letter is guessed. So does a broken or hostile file: a length that is not in the file, pointers in a ring, pages that are not a tree, or more work than `MOST_WORK`, one sum for everything that can grow faster than the file. Whatever that sum misses is stopped too: the connector reads each PDF in a process of its own, with a limit of 60 seconds and 2 GB. On 22 Dec 2026 its text was the same as `pdftotext`'s, letter for letter without spaces, on all 51 pages, apart from page headers and footers, which it keeps apart.
+`pdftext.py` reads PDFs made by Microsoft Word with the standard library, so the build needs no new dependency. A file of another kind stops the run with a reason; no letter is guessed. So does a broken or hostile file: a length that is not in the file, pointers in a ring, pages that are not a tree, or more work than `MOST_WORK`, one sum for everything that can grow faster than the file. Whatever that sum misses is stopped too: the connector reads each PDF in a process of its own, with a limit of 60 seconds and 2 GB, and takes in no more than 10 MB of its answer (`MOST_ANSWER`). On 22 Dec 2026 its text was the same as `pdftotext`'s, letter for letter without spaces, on all 51 pages, apart from page headers and footers, which it keeps apart.
 
 ## The tolkningsuttalelser
 
