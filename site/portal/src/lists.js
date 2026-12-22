@@ -104,22 +104,45 @@ function dutyItem(r) {
     r.every_statement_followed_by_not ? el("span", { class: "tag warn" }, "«ikke» rett etter verbet") : null,
     el("ul", {}, r.statements.map(st => el("li", { class: "soft" }, "«" + st.sentence + "»", st.followed_by_not ? " (med «ikke» rett etter verbet)" : ""))));
 }
-async function dutiesView() {
+// Laws and central regulations are two lists: how often the program is right was counted apart, and the two are never added.
+const DUTY_KIND = {
+  law: { address: "duties", over: "Mulige kommuneplikter i lov", title: "Paragrafer i lov som kan legge en plikt på kommunen", plural: "lover", total: "laws", back: "Tilbake til alle lover",
+    under: "Dette utkastet, uten kommuneloven" },
+  forskrift: { address: "duties/forskrift", over: "Mulige kommuneplikter i forskrift", title: "Paragrafer i sentrale forskrifter som kan legge en plikt på kommunen", plural: "sentrale forskrifter",
+    total: "regulations", back: "Tilbake til alle forskrifter", under: "Dette utkastet, uten forskrifter etter kommuneloven",
+    misses: " I en test fant det omtrent halvparten av paragrafene som legger en plikt på en kommune, så mange mangler her." },
+};
+function dutyRow(r) {
+  return el("li", {}, link("duties-doc/" + enc(r.document_id), docName(r.title, r.short_title)), " ", inForceTag(r.in_force_state, r.in_force_next, kindOfId(r.document_id)),
+    el("div", { class: "soft" }, number(r.candidates) + (r.candidates === 1 ? " kandidat" : " kandidater") + " blant " + number(r.sections) + " paragrafer · " + number(r.naming_a_kommune) + " gjelder kommunen, " + number(r.naming_a_fylkeskommune) + " fylkeskommunen"));
+}
+// The draft beside the counts others have made. The unit stands in every row: they count tasks, the draft counts sections.
+function dutyCounts(kind, page) {
+  const row = (name, count, unit) => el("tr", {}, el("th", { scope: "row" }, name), el("td", {}, count), el("td", {}, unit));
+  return el("section", { class: "group" }, el("h2", { class: "small" }, "Ved siden av andres tellinger"),
+    el("div", { class: "figures-wrap" }, el("table", { class: "figures" },
+      el("thead", {}, el("tr", {}, el("th", { scope: "col" }, "Hvem har talt"), el("th", { scope: "col" }, "Antall"), el("th", { scope: "col" }, "Enhet"))),
+      el("tbody", {}, row("Dette utkastet (ikke validert)", number(page.candidates), "paragrafer"), row(DUTY_KIND[kind].under, number(page.candidates_outside_kommuneloven), "paragrafer"),
+        page.outside_counts.map(c => row(c.source, "minst " + number(c.value), "oppgaver"))))),
+    el("p", { class: "soft" }, "Tallene måler ikke det samme: Én paragraf kan ha flere oppgaver, og én oppgave kan bygge på flere paragrafer. Studentene telte ikke plikter etter kommuneloven, og heller ikke plikter alle arbeidsgivere eller offentlige organer har. De siste er fortsatt med i utkastet. At tallene ligner, viser ikke at listen er fullstendig."));
+}
+async function dutiesView(asked) {
+  const kind = asked === "forskrift" ? "forskrift" : "law", words = DUTY_KIND[kind];
   const list = el("ol", { class: "list" }), wrap = el("div", {}, list);
   const load = async (after, button) => {
-    const body = await api("/duties", { limit: 100, after });
-    list.append(...body.data.map(r => el("li", {}, link("duties-doc/" + enc(r.document_id), docName(r.title, r.short_title)),
-      el("div", { class: "soft" }, number(r.candidates) + (r.candidates === 1 ? " kandidat" : " kandidater") + " blant " + number(r.sections) + " paragrafer · " + number(r.naming_a_kommune) + " gjelder kommunen, " + number(r.naming_a_fylkeskommune) + " fylkeskommunen"))));
+    const body = await api("/duties", { limit: 100, after, kind });
+    list.append(...body.data.map(dutyRow));
     if (button) button.remove();
     const next = more(body, load); if (next) wrap.append(next);
     return body;
   };
   const body = await load(null, null);
-  visit("Pliktkandidater (utkast)");
+  visit(kind === "law" ? "Pliktkandidater (utkast)" : "Pliktkandidater i forskrift (utkast)");
   show(trailBar(), el("p", {}, el("span", { class: "tag draft" }, "Første utkast"), notReviewed()),
-    el("p", { class: "overline" }, "Mulige kommuneplikter i lov"), el("h1", { class: "small" }, "Paragrafer som kan legge en plikt på kommunen"),
-    el("p", { class: "lead" }, number(body.page.candidates) + " paragrafer i " + number(body.page.laws) + " lover er funnet av et program som leter etter «kommunen skal», «kommunestyret skal», «barnevernstjenesten skal» og lignende. Ingen av dem er validert av en person. Listen er et utkast til gjennomgang, ikke en oversikt over pliktene."),
-    caveats(body), wrap);
+    el("p", { class: "overline" }, words.over), el("h1", { class: "small" }, words.title),
+    el("p", { class: "lead" }, number(body.page.candidates) + " paragrafer i " + number(body.page[words.total]) + " " + words.plural + " er funnet av et program som leter etter «kommunen skal», «kommunestyret skal», «barnevernstjenesten skal» og lignende. Ingen av dem er validert av en person. Listen er et utkast til gjennomgang, ikke en oversikt over pliktene." + (words.misses || "")),
+    el("p", {}, "Vis: ", kind === "law" ? el("strong", {}, "lover") : link(DUTY_KIND.law.address, "lover"), " · ", kind === "forskrift" ? el("strong", {}, "sentrale forskrifter") : link(DUTY_KIND.forskrift.address, "sentrale forskrifter")),
+    reviewIt(), caveats(body), dutyCounts(kind, body.page), el("h2", { class: "small" }, kind === "law" ? "Lov for lov" : "Forskrift for forskrift"), wrap);
   foot(body);
 }
 async function dutiesDocument(id) {
@@ -127,10 +150,10 @@ async function dutiesDocument(id) {
   const d = doc.data, groups = new Map();
   for (const r of body.data) { const key = r.chapter_title || "Uten kapitteloverskrift"; if (!groups.has(key)) groups.set(key, []); groups.get(key).push(r); }
   visit(short(docName(d.title, d.short_title), 24) + " · pliktkandidater");
-  show(trailBar(), el("p", {}, el("span", { class: "tag draft" }, "Første utkast"), notReviewed()),
+  show(trailBar(), el("p", {}, el("span", { class: "tag draft" }, "Første utkast"), notReviewed(), " ", inForceTag(d.in_force_state, d.in_force_next, d.kind)),
     el("p", { class: "overline" }, "Paragrafer som kan legge en plikt på kommunen"), el("h1", { class: "small" }, docName(d.title, d.short_title)),
     el("p", { class: "lead" }, number(body.data.length) + " av " + number(d.sections) + " paragrafer er kandidater. Setningen programmet reagerte på, står under hver. Ingen er validert av en person."),
-    el("p", {}, link("document/" + enc(id), "Åpne loven"), " · ", link("duties", "Tilbake til alle lover")),
+    el("p", {}, link("document/" + enc(id), d.kind === "law" ? "Åpne loven" : "Åpne forskriften"), " · ", link(DUTY_KIND[kindOfId(id)].address, DUTY_KIND[kindOfId(id)].back)),
     caveats(body),
     [...groups].map(([chapter, rows]) => el("section", { class: "group" }, el("h3", {}, chapter), el("ul", { class: "list" }, rows.map(dutyItem)))));
   foot(body);

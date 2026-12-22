@@ -83,6 +83,7 @@ REQUESTS: list[tuple[str, dict]] = [
     (f"/forms/{FORM}", {}),
     ("/forms-not-in-packs", {"limit": 200}), ("/form-links", {"limit": 200}),
     ("/duties", {"limit": 200}), (f"/documents/{LAW}/duties", {"limit": 200}), (f"/sections/{S2}/duties", {}),
+    ("/duties", {"limit": 200, "kind": "forskrift"}), (f"/documents/{REG}/duties", {"limit": 200}), (f"/sections/{R1}/duties", {}),
     ("/screening", {"by": "duty_candidates", "limit": 200}),
     ("/screening", {"limit": 200}), ("/screening", {"by": "forms", "limit": 200}), ("/screening", {"by": "references_from_others", "kind": "law", "limit": 200}),
     (f"/documents/{LAW}/screening", {"by": "forms", "limit": 200}), (f"/documents/{LAW}/screening", {"limit": 200}),
@@ -121,7 +122,8 @@ def test_the_reader_gives_what_the_api_gives(both):
             assert mine["data"] == theirs["data"] and mine["data"], route
             assert (mine["caveats"], mine["caveats_nb"], mine["provenance"], mine["statements"]) == (theirs["caveats"], theirs["caveats_nb"], theirs["provenance"], theirs["statements"]), route
             if route == "/duties":
-                assert (mine["page"]["candidates"], mine["page"]["laws"]) == (theirs["page"]["candidates"], theirs["page"]["laws"])
+                totals = {"outside_counts", "candidates", "candidates_outside_kommuneloven", "regulations" if params.get("kind") == "forskrift" else "laws"}
+                assert {k: mine["page"][k] for k in totals} == {k: theirs["page"][k] for k in totals}
             continue
         if "screening" in route:   # counts: the rows in the same order, what the answer says of itself, and its sources
             assert mine["data"] == theirs["data"] and mine["data"], (route, params)
