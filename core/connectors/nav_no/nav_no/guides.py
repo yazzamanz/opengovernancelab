@@ -6,7 +6,7 @@ so the files are found through that page and never by a fixed address.
 
 **The words** are kept as passages, one for each page of the PDF, with Nav's own links to Lovdata on it. They are for reading
 citations in the build (``ogl_publish.citedin``), which ties the document to the sections it names. The build publishes the
-title, the dates, the address and the citations, not the text. The names of authors in the files' properties are not read.
+title, the dates, the address and the sentence that names a section (issue #456), not the rest of the text. The names of authors in the files' properties are not read.
 
 **Licence.** No licence for these documents was found on nav.no (22 Dec 2026), so none is claimed.
 
