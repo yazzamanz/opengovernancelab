@@ -19,7 +19,9 @@ const KIND = { law: "Lov", forskrift: "Forskrift" };
     const set = open => { top.classList.toggle("open", open); button.setAttribute("aria-expanded", String(open)); };
     button.addEventListener("click", () => set(!top.classList.contains("open")));
     window.addEventListener("hashchange", () => set(false));
-    document.addEventListener("keydown", event => { if (event.key === "Escape" && top.classList.contains("open")) { set(false); button.focus(); } });
+    // Escape closes the menu from the button or from inside what it opened. In the search field Escape is the field's own.
+    document.addEventListener("keydown", event => { const at = document.activeElement;
+      if (event.key === "Escape" && top.classList.contains("open") && !(at && at.closest && at.closest("#search"))) { set(false); button.focus(); } });
   }
 }
 

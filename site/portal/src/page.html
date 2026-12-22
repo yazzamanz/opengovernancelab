@@ -18,8 +18,8 @@
       <span class="mark" aria-hidden="true">L</span>
       <span><strong>Lovgraf Norge <span class="beta">Beta</span></strong><span>Privat initiativ · ikke en offentlig tjeneste</span></span>
     </a>
-    <button type="button" id="meny-knapp" aria-expanded="false" aria-controls="meny meny-mer">Meny</button>
-    <nav aria-label="Hovedmeny" class="fold">
+    <button type="button" id="meny-knapp" aria-expanded="false" aria-controls="meny-nav meny-mer">Meny</button>
+    <nav aria-label="Hovedmeny" class="fold" id="meny-nav">
       <ul id="meny">
         <li><a href="#changes" data-menu="lover">Lover</a></li>
         <li><a href="#service-types" data-menu="tjenester">Tjenester</a></li>
@@ -32,7 +32,7 @@
     </nav>
     <form id="search" role="search" aria-label="Søk i lover og forskrifter">
       <label for="q">Søk i gjeldende lover og sentrale forskrifter</label>
-      <input id="q" type="search" name="q" autocomplete="off" required aria-describedby="q-hint" placeholder="Søk i lover og forskrifter">
+      <input id="q" type="search" name="q" autocomplete="off" required aria-describedby="q-hint" placeholder="Søk i lovene">
       <select id="in" aria-label="Hvor det søkes">
         <option value="section">i paragrafer</option>
         <option value="document">i titler</option>

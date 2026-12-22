@@ -42,12 +42,26 @@ async function at(width, steps) {
   const read = () => ({ header: Math.round(d.querySelector("header.top").getBoundingClientRect().height), button: shown(d.getElementById("meny-knapp")), expanded: d.getElementById("meny-knapp").getAttribute("aria-expanded"),
     menu: shown(d.getElementById("meny")), tools: shown(d.getElementById("vis-som")), search: shown(d.getElementById("q")), sideways: d.documentElement.scrollWidth - d.documentElement.clientWidth,
     searchRow: Math.round(box("q").top - d.querySelector(".brand").getBoundingClientRect().top), sticky: w.getComputedStyle(d.querySelector("header.top")).position, label: Math.round(d.querySelector("#search label").getBoundingClientRect().width),
-    hint: shown(d.getElementById("q-hint")) });
+    hint: shown(d.getElementById("q-hint")), order: outOfOrder(), cut: cut() });
+  // The stops of the keyboard in the header, in the order of the page, and those that stand before the stop ahead of them on
+  // the screen: higher up, or further left on the same row.
+  function outOfOrder() {
+    const stops = [...d.querySelectorAll("header.top a, header.top button, header.top input, header.top select")].filter(shown).map(n => { const b = n.getBoundingClientRect(); return { name: n.id || n.textContent.trim().slice(0, 12), top: b.top + b.height / 2, left: b.left }; });
+    return stops.filter((s, i) => i && (s.top < stops[i - 1].top - 14 || (Math.abs(s.top - stops[i - 1].top) <= 14 && s.left < stops[i - 1].left))).map(s => s.name);
+  }
+  // Words of the search controls that do not fit in them: the field's own words, and the longest choice.
+  function cut() {
+    const wide = (words, like) => { const c = d.createElement("canvas").getContext("2d"), s = w.getComputedStyle(like); c.font = s.fontWeight + " " + s.fontSize + " " + s.fontFamily; return c.measureText(words).width; };
+    const room = (node, extra) => { const s = w.getComputedStyle(node); return node.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight) - extra; };
+    const q = d.getElementById("q"), pick = d.getElementById("in"), longest = [...pick.options].map(o => o.textContent).sort((a, b) => b.length - a.length)[0];
+    return [wide(q.placeholder, q) > room(q, 0) ? "field" : null, wide(longest, pick) > room(pick, 16) ? "choice" : null].filter(Boolean);
+  }
   const out = { start: read() };
   if (steps) {
     d.getElementById("meny-knapp").click(); out.open = read();
     w.location.hash = "bidra"; await wait(300); out.afterGoing = read();
-    d.getElementById("meny-knapp").click(); d.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Escape" })); out.afterEscape = read(); out.focus = d.activeElement.id;
+    d.getElementById("meny-knapp").click(); d.getElementById("q").focus(); d.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Escape" })); out.escapeInField = read();
+    d.getElementById("meny-knapp").focus(); d.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Escape" })); out.afterEscape = read(); out.focus = d.activeElement.id;
     d.getElementById("q").focus(); out.hintInField = shown(d.getElementById("q-hint"));
   }
   frame.remove(); return out;
@@ -75,7 +89,7 @@ def seen(tmp_path_factory) -> dict:
 
 def test_on_a_phone_the_header_is_the_brand_the_button_and_the_search(seen: dict):
     start = seen["phone"]["start"]
-    assert start["header"] <= 125 and start["button"] and start["expanded"] == "false" and start["search"]
+    assert start["header"] <= 150 and start["button"] and start["expanded"] == "false" and start["search"]   # with the row for the day of the data
     assert not start["menu"] and not start["tools"] and start["sideways"] <= 0 and start["sticky"] != "sticky"
 
 
@@ -84,6 +98,23 @@ def test_the_button_opens_the_menu_and_the_tools_and_they_close_on_another_addre
     assert phone["open"]["expanded"] == "true" and phone["open"]["menu"] and phone["open"]["tools"] and phone["open"]["sideways"] <= 0
     assert phone["afterGoing"]["expanded"] == "false" and not phone["afterGoing"]["menu"]
     assert phone["afterEscape"]["expanded"] == "false" and not phone["afterEscape"]["menu"] and phone["focus"] == "meny-knapp"
+
+
+def test_the_keyboard_goes_the_way_the_eye_does_at_every_width_also_with_the_menu_open(seen: dict):
+    """QA on PR 356: the open menu was drawn under the search and stood before it in the page (WCAG 2.4.3)."""
+    assert seen["phone"]["start"]["order"] == [] and seen["phone"]["open"]["order"] == []
+    assert seen["mid"]["start"]["order"] == [] and seen["wide"]["start"]["order"] == []
+    styles = (SRC / "styles.css").read_text("utf-8")
+    header = styles[styles.index("/* topp (issue #298)"):styles.index("input[type=search], select, textarea {")]
+    assert not re.search(r"(?<![a-z-])order\s*:", re.sub(r"/\*.*?\*/", "", header, flags=re.S)) and "grid-area" not in header
+
+
+def test_the_search_controls_show_their_words_whole_on_a_phone(seen: dict):
+    assert seen["phone"]["start"]["cut"] == [] and seen["phone"]["open"]["cut"] == [] and seen["mid"]["start"]["cut"] == []
+
+
+def test_escape_in_the_search_field_is_the_fields_own_and_leaves_the_menu_open(seen: dict):
+    assert seen["phone"]["escapeInField"]["expanded"] == "true"
 
 
 def test_the_hint_shows_only_while_the_reader_is_in_the_field_and_the_label_is_for_a_screen_reader(seen: dict):
