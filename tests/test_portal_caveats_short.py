@@ -73,3 +73,43 @@ def test_a_note_copied_from_the_page_keeps_what_is_folded():
     """ "Kopier som notat" walks the page's nodes, folds included; details is one of the blocks it holds."""
     share = (SRC / "share.js").read_text("utf-8")
     assert "details" in share[share.index("const HOLDS_BLOCKS"):share.index("\\n", share.index("const HOLDS_BLOCKS"))]
+
+
+# --- short forms written with the caveats in the data (issue #415) ---------------------------------------------------
+
+LONG_FIRST = ("En kandidat er en paragraf i en lov eller sentral forskrift der et program har funnet ord som kan legge en plikt på en kommune eller fylkeskommune, "
+              "på et organ eller en tjeneste i den, og som ingen person har gått gjennom eller vurdert. Mer.")
+SHORT = ["Kandidatene er funnet av et program og er ikke validert.", "Tallene sier ikke hva loven krever.", "Fylkeskommunene mangler.", "Forskrifter mangler."]
+
+
+def with_short(lines, short):
+    return render("caveats", {"caveats_nb": lines, "caveats_nb_short": short, "caveats": ["x"]})
+
+
+def test_the_box_shows_the_short_forms_of_the_first_two_caveats_and_keeps_every_caveat_whole_in_the_fold():
+    lines = [LONG_FIRST, *LONG[1:]]
+    note = with_short(lines, SHORT)
+    assert text(find(note, "p")[0]) == "Kandidatene er funnet av et program og er ikke validert. Tallene sier ikke hva loven krever."
+    assert [text(li) for li in find(note, "li")] == lines and text(find(note, "summary")[0]) == "Les alle forbeholdene (4)"
+    assert "Det er 4 forbehold" not in text(note)
+
+
+def test_a_short_form_that_is_missing_or_does_not_fit_the_caveats_is_not_used():
+    lines = [LONG_FIRST, *LONG[1:]]
+    general = "Det er 4 forbehold om hvordan dette er laget og hva som ikke er med. Les dem før du bruker opplysningene."
+    for short in ([None, *SHORT[1:]], ["", *SHORT[1:]], SHORT[:3], "Kort.", None, [SHORT[0], 7, *SHORT[2:]]):
+        assert text(find(with_short(lines, short), "p")[0]) == general, short
+    # only the two that are shown need a short form
+    assert text(find(with_short(lines, [*SHORT[:2], None, None]), "p")[0]).startswith("Kandidatene er funnet")
+
+
+def test_one_caveat_with_a_short_form_shows_it_and_folds_the_whole_one():
+    note = with_short([LONG_FIRST], ["Kandidatene er funnet av et program og er ikke validert."])
+    assert text(find(note, "p")[0]) == "Kandidatene er funnet av et program og er ikke validert."
+    assert text(find(note, "summary")[0]) == "Les hele forbeholdet" and [text(li) for li in find(note, "li")] == [LONG_FIRST]
+
+
+def test_the_supervision_pages_own_caveats_pass_no_short_form_for_themselves():
+    lists = (SRC / "lists.js").read_text("utf-8")
+    own = lists[lists.index("function supervisionCaveats(body)"):lists.index("async function supervisionView()")]
+    assert "[null, null, null, ...body.caveats_nb_short.slice(-1)]" in own
