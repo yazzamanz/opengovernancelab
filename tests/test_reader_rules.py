@@ -23,6 +23,7 @@ DATES = "ontology/ogl_ontology/lawchain/consultation_dates.py"
 IN_REGULATIONS = "subject_beside_duty_verb_in_regulations"
 DUTY, RIGHT, HJEMMEL, EU_RULE, DATE_METHOD = (
     "subject_beside_duty_verb", "words_of_a_right", "hjemmel_i_in_text", "eu_act_by_place_of_link", "consultation_by_date")
+SUPERVISION = "state_body_beside_supervision_or_sanction"
 
 
 @pytest.fixture
@@ -81,13 +82,14 @@ def test_what_the_api_says_of_the_eu_rule_names_the_version_measured_and_the_one
     (DUTIES, "har\\s+(?:ansvar|ansvaret|plikt)", "har\\s+(?:ansvar|plikt)", {DUTY, RIGHT, IN_REGULATIONS}),   # the other two use the duty reader
     (REGULATIONS, '!= "sf"', '== "stv"', {IN_REGULATIONS}),
     (RIGHTS, "MIN_DUTY_SECTIONS_IN_LAW = 3", "MIN_DUTY_SECTIONS_IN_LAW = 2", {RIGHT}),
-    ("ontology/ogl_ontology/lawgraph/__init__.py", 'def collection_of(', 'def collection_of(extra=None, *, ', {DUTY, RIGHT, IN_REGULATIONS}),  # a rule in another module
+    ("ontology/ogl_ontology/lawgraph/__init__.py", 'def collection_of(', 'def collection_of(extra=None, *, ', {DUTY, RIGHT, IN_REGULATIONS, SUPERVISION}),  # a rule in another module
     (PARSER, 'r"|overføring\\s+av\\s+"', 'r"|flytting\\s+av\\s+"', {HJEMMEL}),                          # a pattern
     (PARSER, "a_label[:48] in body", "a_label[:12] in body", {HJEMMEL}),                                 # inside the long function
     (PARSER, "if require_concrete and not concrete:", "if not concrete:", {HJEMMEL}),                   # a local function it uses
     (EU, r"\bmed\s+endring(?:er|ar)?\b", r"\bmed\s+endringer\b", {EU_RULE}),
     (EU, 'begin = layout.text.rfind("EØS-avtal"', 'begin = layout.text.find("EØS-avtal"', {EU_RULE}),
     (DATES, "SENT_SLACK_WITH_DEADLINE = 10", "SENT_SLACK_WITH_DEADLINE = 12", {DATE_METHOD}),
+    ("ontology/ogl_ontology/supervision/__init__.py", "(?:finans|forbruker|forbrukar)tilsynet", "(?:finans|forbruker)tilsynet", {SUPERVISION}),
 ])
 def test_changed_rules_under_the_same_version_fail(core: Path, file: str, old: str, new: str, readers: set[str]):
     assert problems(core) == []
