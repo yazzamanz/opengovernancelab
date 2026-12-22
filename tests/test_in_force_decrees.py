@@ -179,6 +179,8 @@ def test_a_citation_does_not_put_a_law_set_in_force_by_decree_last(in_force_now,
     now, later = (get(api, "/cite", q="forvaltningsloven § 28")["data"] for _, api in (in_force_now, ahead))
     assert [d["in_force_decree"] and d["in_force_decree"]["state"] for d in now["documents"]] == [None, "set"]
     assert [s["id"] for s in now["sections"]] == [OLD28, NEW28] == [s["id"] for s in later["sections"]]
+    (chapter,) = get(in_force_now[1], "/cite", q="forvaltningsloven kapittel 4")["data"]["chapters"]  # a chapter carries its law's decree as a section does
+    assert chapter["document_in_force_decree"] == {"state": "set", "date": "2026-12-01", "in_part": False}
     assert later["sections"][1]["document_in_force_decree"] == {"state": "ahead", "date": "2027-01-01", "in_part": True}
 
 
@@ -186,7 +188,7 @@ def test_a_citation_does_not_put_a_law_set_in_force_by_decree_last(in_force_now,
 @pytest.mark.parametrize("which", ["in_force_now", "ahead"])
 def test_the_static_reader_answers_as_the_api_does(which, request):
     folder, api = request.getfixturevalue(which)
-    requests = [("/cite", {"q": "forvaltningsloven § 28"}), (f"/documents/{NEW}", {}), (f"/documents/{OLD}", {}), (f"/sections/{NEW28}", {}), ("/documents/law:2001-01-01-1", {})]
+    requests = [("/cite", {"q": "forvaltningsloven § 28"}), ("/cite", {"q": "forvaltningsloven kapittel 4"}), (f"/documents/{NEW}", {}), (f"/documents/{OLD}", {}), (f"/sections/{NEW28}", {}), ("/documents/law:2001-01-01-1", {})]
     answers, outside = run_reader(folder, requests)
     assert outside == [] and all(a["ok"] for a in answers), answers
     for (route, params), answer in zip(requests, answers):
