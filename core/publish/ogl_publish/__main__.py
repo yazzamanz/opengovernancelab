@@ -127,14 +127,21 @@ def _build(args: argparse.Namespace) -> int:
                             licence_verified=False, attribution="Kilde: Helsedirektoratet",
                             content_sha256=rundskrivcomments.records_sha256(args.rundskriv_comments), sha256_covers=rundskrivcomments.COVERS))
     for publisher, path in ((rundskrivcomments.UDIR, args.udir_guidance), (rundskrivcomments.NAV, args.nav_guides),
-                            (rundskrivcomments.NAV_STATEMENTS, args.nav_statements)):
+                            (rundskrivcomments.NAV_STATEMENTS, args.nav_statements), (rundskrivcomments.BUFDIR, args.bufdir_documents),
+                            (rundskrivcomments.BUFDIR_STATEMENTS, args.bufdir_statements)):
         if path:
             # Rundskriv and veiledere that name sections (issue #152). The owner gave these sources his yes on 21 December 2026 (issue #191).
             inputs.append(Input(name=publisher.input, path=str(path), source=publisher.source, licence=publisher.licence, licence_verified=publisher.licence_verified,
                                 attribution=publisher.attribution, retrieved_at=rundskrivcomments.fetched_on(path),
                                 content_sha256=rundskrivcomments.records_sha256(path), sha256_covers=rundskrivcomments.COVERS))
-    if args.rundskriv_comments or args.udir_guidance or args.nav_guides or args.nav_statements:
+    if args.rundskriv_comments or args.udir_guidance or args.nav_guides or args.nav_statements or args.bufdir_documents or args.bufdir_statements:
         steps.append(rundskrivcomments.run)  # one table for all of them
+    if args.model_drafts:
+        # Texts a language model wrote earlier, each let in only through the gate (issue #256). They are marked as AI and
+        # unreviewed; no model is called here. No publisher states a licence for the file, so it is not marked as verified (rule 6).
+        inputs.append(Input(name=modeltext.INPUT, path=str(args.model_drafts), source="this project's drafts by a language model", licence="Apache-2.0",
+                            licence_verified=False, attribution=DRAFTS))
+        steps.append(modeltext.run)
     if args.graph_accuracy:
         from .steps import accuracy
 
@@ -143,12 +150,6 @@ def _build(args: argparse.Namespace) -> int:
         inputs.append(Input(name=accuracy.INPUT, path=str(args.graph_accuracy), source="ogl_ontology.accuracy, on lovdata and brreg-oppgaveregisteret",
                             licence="NLOD-2.0 (not confirmed by the publisher)", licence_verified=False, attribution=LOVDATA + " " + BRREG))
         steps.append(accuracy.run)
-    if args.model_drafts:
-        # Texts a language model wrote earlier, each let in only through the gate (issue #256). They are marked as AI and
-        # unreviewed; no model is called here. No publisher states a licence for the file, so it is not marked as verified (rule 6).
-        inputs.append(Input(name=modeltext.INPUT, path=str(args.model_drafts), source="this project's drafts by a language model", licence="Apache-2.0",
-                            licence_verified=False, attribution=DRAFTS))
-        steps.append(modeltext.run)
     steps.append(changedsections.run)  # after forms, services and duties: it counts what rests on a changed section
     steps.append(screening.run)  # last: it counts what the steps before it made
     steps.append(modeltext.guard)  # reads the tables of every step: no model text goes past the gate
@@ -252,8 +253,10 @@ def main(argv: list[str] | None = None) -> int:
     build.add_argument("--udir-guidance", type=Path, help="udir_guidance.jsonl from python -m udir guidance")
     build.add_argument("--nav-guides", type=Path, help="nav_guides.jsonl from python -m nav_no guides")
     build.add_argument("--nav-statements", type=Path, help="nav_statements.jsonl from python -m nav_no statements")
-    build.add_argument("--graph-accuracy", type=Path, help="graph_accuracy.json from core/ontology/lab/run_graph_accuracy.py result: how often the graph is right on a drawn sample")
+    build.add_argument("--bufdir-documents", type=Path, help="bufdir_documents.jsonl from python -m bufdir documents")
+    build.add_argument("--bufdir-statements", type=Path, help="bufdir_statements.jsonl from the same run of python -m bufdir documents")
     build.add_argument("--model-drafts", type=Path, help="a file of texts a language model wrote, one JSON object per line; each is checked by ogl_publish.modeltext")
+    build.add_argument("--graph-accuracy", type=Path, help="graph_accuracy.json from core/ontology/lab/run_graph_accuracy.py result: how often the graph is right on a drawn sample")
     build.add_argument("--retrieved-at", help="when the packs were fetched")
     build.add_argument("--out", type=Path, required=True, help="the folder that holds builds")
     build.add_argument("--publish", action="store_true", help="point current.json at the build when it passes")

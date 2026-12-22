@@ -1,7 +1,7 @@
 name: publisher-documents
 
-# The weekly read of Udir and Nav for issue #152: the rundskriv, veiledere and tolkningsuttalelser that name
-# sections of the law. The connectors ask for one page at a time with three seconds between, about a quarter of an hour in all, and
+# The weekly read of Udir, Nav and Bufdir for issue #152: the rundskriv, veiledere and tolkningsuttalelser that name
+# sections of the law. The connectors ask for one page at a time with three seconds between, about half an hour in all, and
 # robots.txt is asked first. The builds of the portal read what is kept here and never ask the publishers.
 #
 # The result is one file on the release "publisher-documents" of this repository, not in the repository itself:
@@ -21,7 +21,7 @@ on:
         description: "Let a shorter list of this one source through"
         type: choice
         default: none
-        options: [none, udir_guidance, nav_guides, nav_statements]
+        options: [none, udir_guidance, nav_guides, nav_statements, bufdir_documents, bufdir_statements]
 
 permissions:
   contents: write  # to keep the file on the release
@@ -82,8 +82,8 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           gh release view "$TAG" > /dev/null 2>&1 || gh release create "$TAG" --latest=false \
-            --title "Documents of Udir and Nav (data)" \
-            --notes "Data, not a version of the code. Written weekly by the workflow publisher-documents: which rundskriv, veiledere and tolkningsuttalelser there are, and the words of their citations. Kilde: Utdanningsdirektoratet, Arbeids- og velferdsdirektoratet. No licence is stated by the publishers for these pages, and their text is not here. See scripts/publisher_documents.py."
+            --title "Documents of Udir, Nav and Bufdir (data)" \
+            --notes "Data, not a version of the code. Written weekly by the workflow publisher-documents: which rundskriv, veiledere and tolkningsuttalelser there are, and the words of their citations. Kilde: Utdanningsdirektoratet, Arbeids- og velferdsdirektoratet, Bufdir. No licence is stated by the publishers for these pages, and their text is not here. See scripts/publisher_documents.py."
           gh release upload "$TAG" "out/$FILE" --clobber
       - name: Fail when a source was not read
         run: '[ "${{ steps.read.outputs.code }}" -eq 0 ]'

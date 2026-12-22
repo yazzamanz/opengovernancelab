@@ -29,4 +29,4 @@ const code = ["core.js", "front.js", "lists.js", "explorer.js", "services.js"].m
 const argument = JSON.parse(fs.readFileSync(argumentFile, "utf8"));
 context.__argument = argument;
 const node = vm.runInContext(code + "\n;\n" + name + "(...(__argument && Array.isArray(__argument.__args) ? __argument.__args : [__argument]));", context, { filename: name });
-process.stdout.write(JSON.stringify(plain(node)) + "\n");
+process.stdout.write(JSON.stringify(node === null ? null : plain(node)) + "\n");   // null: the view shows nothing
