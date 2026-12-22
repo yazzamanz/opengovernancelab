@@ -204,7 +204,7 @@ async function section(id) {
       impact),
     el("details", { class: "lawtext", open: s.text && s.text.length < 1200 ? "" : null }, el("summary", {}, "Paragrafens tekst"),
       s.text ? el("div", { class: "text" }, s.text) : el("p", { class: "soft" }, "Ingen tekst i datagrunnlaget for denne paragrafen.")),
-    commented ? commentsBlock(commented) : null,
+    commented ? commentsBlock(commented) : null, commented ? null : notReadBlock(comments, "paragrafen"),
     list("hjemmel", hjemmel, "Ingen forskrift i datagrunnlaget oppgir paragrafen som hjemmel i hodet sitt."),
     hjemmeltekst.length ? [list("hjemmeltekst", hjemmeltekst, ""), el("p", { class: "soft" }, "Ordene «hjemmel i» står ved paragrafen i teksten til disse bestemmelsene. Det kan være bestemmelsens egen hjemmel, eller en omtale av noe som er gitt med hjemmel i paragrafen. Programmet skiller ikke de to.")] : null,
     list("henviser", henviser, "Ingen i datagrunnlaget."),
@@ -329,7 +329,7 @@ async function documentView(id) {
       carried.length ? [el("p", {}, el("span", { class: "tag strong" }, "Dokumentet sier selv at det gjennomfører"), " (EØS-henvisning i hodet, eller «gjelder som forskrift/lov»)"), el("ul", {}, carried.map(actItem))] : null,
       named.length ? [el("p", {}, el("span", { class: "tag" }, "Nevnt"), " (også endringsrettsakter)"), el("ul", {}, named.map(actItem))] : null, caveats(acts)] : null,
     skjema.length ? formsList("liste-skjema", "Skjemaer som oppgir dokumentet eller en paragraf i det som hjemmel", onDocument.data, onDocument) : null,
-    commented ? commentedSections(commented) : null,
+    commented ? commentedSections(commented) : null, commented ? null : notReadBlock(comments, "en paragraf her"),
     ...inBlock, caveats(incoming));
   foot(body, onDocument, origin, commented && someOf(commented, commented.data));
 }
