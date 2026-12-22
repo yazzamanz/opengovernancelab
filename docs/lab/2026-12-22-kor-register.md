@@ -6,7 +6,7 @@ status: proposed
 source: "Brønnøysundregistrene, Kommunalt rapporteringsregister, read 22 December 2026 (NLOD 2.0, by the publisher's own entry in Felles datakatalog); Lovdata's open packs of 19 December 2026 (sha256 6ac0e724…, 5d554d7c…)"
 related:
   issues: [235, 122]
-  prs: [371]
+  prs: [371, 400]
 ---
 
 # KOR as a source
