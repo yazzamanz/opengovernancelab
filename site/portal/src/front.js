@@ -102,7 +102,7 @@ const lens = () => (ROLES[keep.get("rolle")] ? keep.get("rolle") : "");
 }
 // A task as the start page shows it (issue #299): what the reader wants to do, whether it can be used or is a first draft,
 // the way in, and what it does not cover. The limits stand with the task, so nothing is promised that the page behind does not hold.
-const taskItem = c => el("li", { class: "task" }, el("h4", {}, c.title, " ", c.draft ? el("span", { class: "tag draft" }, "Første utkast") : el("span", { class: "tag ok" }, "Kan brukes")),
+const taskItem = c => el("li", { class: "task" }, el("h4", {}, c.title, " ", c.draft ? el("span", { class: "tag draft merke-utkast" }, "Første utkast") : el("span", { class: "tag ok merke-ok" }, "Kan brukes")),
   el("p", { class: "go" }, link(c.go[0], c.go[1])), el("p", { class: "limits" }, c.limits));
 // The five things the data holds, as the menu names them, and the tools. Each group's heading leads to that thing's own start.
 const THINGS = [["lover", "Lover", "lover"], ["tjenester", "Tjenester", "service-types"], ["kommune", "Kommune", "kommune"], ["stortinget", "Stortinget", "law-decisions"],
@@ -187,6 +187,12 @@ async function aboutView() {
   const about = el("ul", {});
   show(el("p", { class: "overline" }, "Om dataene"), el("h1", { class: "small" }, "Hvor opplysningene kommer fra"),
     stats, el("div", { class: "about" }, about),
+    el("section", { class: "block", "aria-labelledby": "merker-tittel" }, el("h2", { id: "merker-tittel" }, "Slik leser du merkene"),
+      el("p", { class: "soft" }, "Det som ikke har noe merke, er lest fra kilden eller talt opp fra den: lovtekst, regnskap, registre og antall lenker. Det et program eller en KI-økt har laget ut over det, har et merke med ord, tegn og farge. Kilden står nederst på hver side."),
+      el("ul", { class: "legend" },
+        el("li", {}, el("span", { class: "tag ok merke-ok" }, "Kan brukes"), "Bygger på kilden og på tellinger av den. Kan brukes som oppslag."),
+        el("li", {}, el("span", { class: "tag draft merke-utkast" }, "Første utkast"), "En første versjon. Innholdet kan mangle noe og kan endres."),
+        el("li", {}, el("span", { class: "tag warn merke-ikke-validert" }, "Ikke validert"), "Laget av et program eller en KI-økt. Ingen som kjenner fagfeltet, har gått gjennom det."))),
     el("section", { class: "block", id: "pa-vei", "aria-labelledby": "senere-tittel" },
       el("p", { class: "overline" }, "På vei"),
       el("h2", { id: "senere-tittel" }, "Dette arbeider vi med"),
