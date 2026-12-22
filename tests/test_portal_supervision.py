@@ -50,7 +50,23 @@ def test_every_list_is_marked_and_a_row_has_its_sentences_and_its_duties(rows):
     node = shown([*rows, {**rows[0], "power": "sanction"}])
     assert len(find(node, "h2")) == 2 and all("Ikke validert" in text(h) for h in find(node, "h2"))
     assert "«Statsforvalteren skal føre tilsyn med at kommunen oppfyller plikter etter § 2 .»" in text(node)
-    assert "nevner kapittel 30 i kommuneloven" in text(node) and "viser til minst 1 av 1 pliktkandidater i loven (ikke validert)" in text(node)
+    assert "nevner kapittel 30 i kommuneloven" in text(node) and "viser til den ene pliktkandidaten i loven (ikke validert)" in text(node)
+
+
+def test_the_number_of_duties_says_at_least_only_when_some_are_left_out(rows):
+    def said(referred: int, held: int) -> str:
+        return text(shown([{**rows[0], "duty_sections_referred_to": [f"s{n}" for n in range(referred)], "duty_candidates_in_law": held}]))
+    assert "viser til minst 1 av 7 pliktkandidater i loven" in said(1, 7) and "viser til alle 9 pliktkandidatene i loven" in said(9, 9)
+    assert "Paragrafen viser til" not in said(0, 4)
+
+
+def test_the_pages_caveats_are_about_the_rows_it_shows_and_name_no_law_that_is_not_there():
+    everything = [api.NORWEGIAN[c] for c in (api.SUPERVISION_IS, api.SUPERVISION_MEASURED, api.CURRENT_LAW_ONLY)]
+    said = text(render("supervisionCaveats", {"caveats_nb": everything}))
+    assert "Les dette først" in said and "Ingen rad er validert" in said and "stemte i alle 26" in said and "begge fant" in everything[1]
+    assert everything[2] in said   # what current law the data holds
+    for words in ("matsvinnloven", "olkehelseloven", "aktørplikt", "generelle ord"):   # said of the rows with general words, which are not on the page
+        assert words not in said, words
 
 
 def test_a_law_that_is_passed_and_not_in_force_is_marked(rows):
@@ -71,5 +87,5 @@ def test_the_view_says_what_is_missing_with_the_figures_the_api_gives():
 def test_the_view_asks_for_the_rows_over_a_kommune_and_marks_the_page():
     source = (ROOT / "site/portal/src/lists.js").read_text("utf-8")
     view = source[source.index("async function supervisionView()"):source.index("// ---- counts for screening")]
-    assert '{ over: "kommune", limit: 200 }' in view and "notReviewed()" in view and "caveats(body)" in view
+    assert '{ over: "kommune", limit: 200 }' in view and "notReviewed()" in view and "supervisionCaveats(body)" in view
     assert view.index("supervisionMisses(") < view.index("supervisionLists(")   # what is missing is said before the list
