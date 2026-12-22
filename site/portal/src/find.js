@@ -28,7 +28,7 @@ const SAME_SERVICE = [
   [["søppel", "avfall", "renovasjon"], ["innsamling av husholdningsavfall"]],
   [["skjenkebevilling"], ["bevilling til skjenking"]],
   [["rus", "rusomsorg"], ["tjenester til personer med rusmiddelproblemer"]],
-  [["nav", "sosialkontor"], ["økonomisk stønad", "kvalifiseringsprogram", "midlertidig botilbud"]],
+  [["nav", "sosialkontor"], ["økonomisk stønad", "kvalifiseringsprogram", "midlertidig botilbud", "opplysning, råd og veiledning"]],
   [["flyktning", "flyktninger", "integrering"], ["introduksjonsprogram", "opplæring i norsk"]],
   [["biblioteket"], ["folkebibliotek"]],
 ];
