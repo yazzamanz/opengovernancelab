@@ -1,8 +1,10 @@
-"""The Nav connector (issue #152): which veiledere are listed, what a PDF says, and which sections it cites. No network."""
+"""The Nav connector (issue #152): which veiledere are listed, what a PDF says, and what the build makes of it. No network."""
 
 from __future__ import annotations
 
 import json
+import shutil
+import subprocess
 import sys
 import urllib.error
 import urllib.request
@@ -12,11 +14,13 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-for part in ("core/connectors/nav_no", "core/ontology", "core/connectors/public_services"):
-    sys.path.insert(0, str(ROOT / part))
+sys.path.insert(0, str(ROOT / "core/connectors/nav_no"))
 
 from nav_no import __main__ as cli  # noqa: E402
 from nav_no import guides, pdftext  # noqa: E402
+
+from ogl_publish.citedin import Linker  # noqa: E402
+from ogl_publish.steps import rundskrivcomments  # noqa: E402
 
 P17 = "/_/attachment/inline/cb7cf144-4462-4df6-82cb-2fbff6919597:9ae20cf3725f9bf44c57ef48cbe428682f9bae02/veileder-sosialtjenesteloven-17-om-opplysning-rad-og-veiledning-oppdatert%20november%202026.pdf"
 EOS = "/_/attachment/inline/80563c44-286a-42e1-8ec9-91db6d550fd5:dc395905a17d7b2151de9d960756d8e24f5d6d91/veileder-navkontoret-lovlig-opphold-eos.pdf"
@@ -47,7 +51,7 @@ def pdf(pages: list[list[str]], footer: str = "", links: list[str] = (), filter_
         packed[10 + n] = f"<</Type/Page/Parent 2 0 R/Contents {20 + n} 0 R/Resources<</Font<</F1 3 0 R/F2 4 0 R>>>>" + ("/Annots[" + " ".join(
             f"{40 + i} 0 R" for i in range(len(links))) + "]" if links and n == 0 else "") + ">>"
     for i, link in enumerate(links):
-        packed[40 + i] = f"<</Subtype/Link/A<</S/URI/URI({link})>>>>"
+        packed[40 + i] = f"<</Subtype/Link/Rect[69 {757 - 14 * i} 300 {770 - 14 * i}]/A<</S/URI/URI({link})>>>>"   # round line i of page 1
     packed[2] = f"<</Type/Pages/Kids[{' '.join(f'{10 + n} 0 R' for n in range(len(pages)))}]/Count {len(pages)}>>"
     packed[3] = "<</Type/Font/Subtype/TrueType/Encoding/WinAnsiEncoding>>"
     packed[4] = "<</Type/Font/Subtype/Type0/Encoding/Identity-H/ToUnicode 5 0 R>>"
@@ -61,13 +65,6 @@ def pdf(pages: list[list[str]], footer: str = "", links: list[str] = (), filter_
         data = zlib.compress(body)
         out += f"{number} 0 obj\n<</Filter/{filter_name}{extra}/Length {len(data)}>>\nstream\r\n".encode() + data + b"\r\nendstream\nendobj\n"
     return out + f"trailer\n<</Root 1 0 R{trailer}>>\n%%EOF".encode()
-
-
-def linked(result) -> dict[tuple[str, str], dict]:
-    return {(r["document_id"], r["section_number"]): r for r in result["sections"]}
-
-
-SOTJL, FVL = "law:2009-12-18-131", "law:1967-02-10-0"
 
 
 def test_only_the_veiledere_under_their_own_heading_are_listed_with_navs_titles():
@@ -104,7 +101,7 @@ def test_a_redirect_is_not_followed(monkeypatch):
 def test_a_pdf_is_read_whole_with_its_footer_kept_apart_and_its_links():
     read = pdftext.read_pdf(pdf([["Økt råd – «her", "og nå»"], ["Side to"]], footer="Sist oppdatert november 2026", links=[r"https://lovdata.no/x\(1\)"]))
     assert [p.split() for p in read["pages"]] == [["Økt", "råd", "–", "«her", "og", "nå»"], ["Side", "to"]]
-    assert "Sist oppdatert november 2026" in read["artifacts"][0] and read["links"] == [["https://lovdata.no/x(1)"], []]
+    assert "Sist oppdatert november 2026" in read["artifacts"][0] and read["links"] == [[{"href": "https://lovdata.no/x(1)", "text": "Økt råd – «her"}], []]
 
 
 def test_a_pdf_of_another_kind_is_refused_and_no_letter_is_guessed():
@@ -136,72 +133,111 @@ def test_the_dates_are_the_front_pages_own_and_no_day_is_made_up():
     assert guides.dates("Veileder") == {"published": None, "last_changed": None}
 
 
-def test_a_citation_that_names_its_law_is_tied_to_the_section():
-    # Sentences from the veiledere, with the line breaks of the PDFs.
-    result = guides.citations(["skal ikke denne utgiften innvilges brukeren som økonomisk stønad etter sotjl. §§ 18 eller 19, men\n"
-                               "Innhenting av opplysninger står omtalt i merknadene til sotjl. § 43 og samtykke i punkt 5.41.2.5 i\n"
-                               "Se avsnitt 1.3 om skillet mellom sotjl. § 17 og fvl. §\n", "11.\nrollen etter Nav-\nloven § 13. Det er kommunen\n"
-                               "• Utlendingsforskriften § 19-7\n"], [[], []])
-    assert set(linked(result)) == {(SOTJL, "18"), (SOTJL, "19"), (SOTJL, "43"), (SOTJL, "17"), (FVL, "11"), ("law:2006-06-16-20", "13"),
-                                   ("forskrift:2009-10-15-1286", "19-7")}
-    assert linked(result)[(SOTJL, "18")]["cited_as"] == "sotjl. §§ 18 eller 19" and linked(result)[("law:2006-06-16-20", "13")]["cited_as"] == "Nav-loven § 13"
-    assert linked(result)[(FVL, "11")]["page"] == 1                 # where the citation starts
-    assert {r["link_basis"] for r in result["sections"]} == {"cited_in_text"} and result["not_linked"] == [] and result["citations_linked"] == 6
+def test_each_page_is_a_passage_with_navs_links_and_the_contents_come_last():
+    link = {"href": "https://lovdata.no/pro/#document/NL/lov/2009-12-18-131/%C2%A712", "text": "Sosialtjenesteloven § 12"}
+    found = guides.passages(["Forside", "Innhold \n3.2 Utmåling etter sosialtjenesteloven § 18 .... 8", "følger av Nav-\nloven § 13. \n• Sosialtjenesteloven § 12 \n", " "],
+                            [[], [], [link, {"href": "https://www.nav.no/x", "text": "x"}], []])
+    assert [p["anchor"] for p in found] == ["page=1", "page=3", "page=2"] and found[1]["heading"] == "Side 3 i PDF-en"
+    assert found[1]["text"] == "følger av Nav-loven § 13. ; Sosialtjenesteloven § 12" and found[1]["links"] == [{**link, "href": "https://lovdata.no/dokument/NL/lov/2009-12-18-131/%C2%A712"}] and "links" not in found[0]
 
 
-@pytest.mark.parametrize("text, reason", [
-    ("vurdere å gi stønad etter § 19 dersom", "word_before_is_no_current_law_or_regulation"),
-    ("Utl. § 108. En eventuell bot", "word_before_is_no_current_law_or_regulation"),
-    ("Veiledningsplikten i forvaltningsloven § 11", "name_shared_by_two_laws"),
-    ("Kapittel 2 §§ 2 til 7 i forskrift til fvl. (lovdata)", "no_law_named_right_before"),
-    ("i forskrift til sosialtjenesteloven § 4 om", "no_law_named_right_before"),
-    ("§ 17. Opplysning, råd og veiledning", "no_law_named_right_before"),
-])
-def test_a_citation_that_does_not_say_which_law_is_tied_to_nothing_and_listed(text, reason):
-    result = guides.citations([text], [[]])
-    assert result["sections"] == [] and [c["reason"] for c in result["not_linked"]] == [reason]
+# --- in the build ----------------------------------------------------------------------------------------------
+
+SOTJL, FVL, NEW_FVL, NAVL = "law:2009-12-18-131", "law:1967-02-10-0", "law:2025-06-20-81", "law:2006-06-16-20"
 
 
-def test_the_publishers_own_link_ties_a_section_and_the_contents_page_is_not_where_it_is_cited():
+def _law(key: str, title: str, short: str, valid_from: str | None) -> dict:
+    return {"id": key, "kind": "law", "lov_id": key.split(":")[1], "title": title, "short_title": short, "valid_from": valid_from,
+            "in_force_state": "in_force" if valid_from else "not_in_force", "in_force_as_of": "2026-12-21", "date_in_force_raw": valid_from}
+
+
+LAWS = [_law(SOTJL, "Lov om sosiale tjenester i arbeids- og velferdsforvaltningen (sosialtjenesteloven)", "Sosialtjenesteloven – sotjl", "2010-01-01"),
+        _law(FVL, "Lov om behandlingsmåten i forvaltningssaker (forvaltningsloven)", "Forvaltningsloven – fvl", "1970-01-01"),
+        _law(NEW_FVL, "Lov om saksbehandlingen i offentlig forvaltning (forvaltningsloven)", "Forvaltningsloven", None),
+        _law(NAVL, "Lov om arbeids- og velferdsforvaltningen (arbeids- og velferdsforvaltningsloven)", "NAV-loven", "2006-07-01")]
+SECTIONS = [{"id": f"section:{law.split(':')[1]}:paragraf-{n}", "document_id": law, "number": n, "ordinal": i}
+            for i, (law, n) in enumerate([(SOTJL, "12"), (SOTJL, "18"), (SOTJL, "19"), (SOTJL, "43"), (FVL, "11"), (FVL, "17"), (NEW_FVL, "11"), (NAVL, "13")])]
+
+
+class _Build:
+    """What the step asks of a build."""
+
+    def __init__(self, path: Path) -> None:
+        self.path, self.notes, self.failed = path, {}, []
+
+    def input(self, name: str):
+        assert name == "nav_guides"
+        return self
+
+    def check(self, name: str, ok: bool, detail: str = "") -> None:
+        self.failed += [] if ok else [name]
+
+    def check_none(self, name: str, found: list) -> None:
+        self.check(name, not found)
+
+
+def _rows(tmp_path: Path, pages: list[list[str]], links: list[str] = ()) -> tuple[list[dict], _Build]:
+    site = _site(pdf(pages, footer="Sist oppdatert Januar 2026", links=links))
+    site[guides.LIST_PAGE] = (200, LIST.encode())
+    cli.run_guides(tmp_path, tmp_path / "cache", cli.Fetcher(tmp_path / "cache", http=site.__getitem__, sleep=lambda s: None))
+    build = _Build(tmp_path / cli.RECORDS_FILE)
+    rows = rundskrivcomments._pages(build, rundskrivcomments.NAV, Linker(LAWS, SECTIONS, []), {"fewest_guidance_rows": 1})
+    return [r for r in rows if r["rundskriv_title"].startswith("Veileder om økonomisk")], build
+
+
+def test_navs_own_link_to_a_section_ties_it_and_the_row_opens_the_pdf_at_the_page(tmp_path):
     law = "https://lovdata.no/pro/#document/NL/lov/"
-    result = guides.citations(["Innhold \n3.2 Utmåling av stønad etter sosialtjenesteloven § 18 ..... 8", "3.2 Utmåling etter sosialtjenesteloven § 18", "Nyttige kilder"],
-                              [[], [], [law + "2009-12-18-131/%C2%A718", law + "1967-02-10/%C2%A717", law + "2009-12-18-131", "https://lovdata.no/pro/#document/NAV/rundskriv/r35-00/*"]])
-    rows = linked(result)
-    assert set(rows) == {(SOTJL, "18"), (FVL, "17")}
-    assert rows[(SOTJL, "18")] == {"document_id": SOTJL, "section_number": "18", "link_basis": "publisher_link", "cited_as": "sosialtjenesteloven § 18", "page": 2}
-    assert rows[(FVL, "17")]["cited_as"] is None and rows[(FVL, "17")]["page"] == 3
+    rows, build = _rows(tmp_path, [["Sosialtjenesteloven § 12", "Forvaltningsloven § 17"], ["annet"]], [law + "2009-12-18-131/%C2%A712", law + "1967-02-10/%C2%A717"])
+    assert [(r["document_id"], r["link_basis"], r["cited_as"]) for r in rows] == [(SOTJL, "publisher_link", "Sosialtjenesteloven § 12"), (FVL, "publisher_link", "Forvaltningsloven § 17")]
+    row = rows[0]
+    assert row["id"] == "nav:veileder-om-okonomisk-stonad-etter-sosialtjenesteloven:2009-12-18-131:paragraf-12"
+    assert row["section_url"] == "https://www.nav.no" + OKON + "#page=1" and row["heading"] == "Side 1 i PDF-en" and row["chapter_heading"] is None
+    assert row["document_kind"] == "Veileder" and row["last_changed"] == "2026-01" and row["comment"] is None and row["issuer"] == "Arbeids- og velferdsdirektoratet"
+    assert build.failed == [] and rundskrivcomments.NAV.licence is None and rundskrivcomments.NAV.licence_verified is False
+
+
+def test_a_written_citation_that_names_its_law_ties_the_section_and_is_unreviewed(tmp_path):
+    rows, build = _rows(tmp_path, [["økonomisk stønad etter sotjl. §§ 18 eller 19, men", "omtalt i merknadene til sotjl. § 43 og samtykke", "rollen etter Nav-", "loven § 13. Det er",
+                                    "forvaltningsloven § 11 gjelder", "gi stønad etter § 12 dersom"]])
+    assert [(r["document_id"], r["section_id"].rsplit("-", 1)[1]) for r in rows] == [(SOTJL, "18"), (SOTJL, "19"), (SOTJL, "43"), (NAVL, "13"), (FVL, "11")]
+    assert {(r["link_basis"], r["link_class"], r["review_status"]) for r in rows} == {("cited_in_text", "suggested", "unreviewed")}
+    assert build.notes["guidance"]["nav_guides"]["places_not_tied"]["no_law_named_beside_it"] == 1   # "etter § 12" names no law
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="node is needed to run the page's code")
+def test_the_page_shows_a_month_as_a_month_and_makes_up_no_day():
+    source = (ROOT / "site/portal/src/front.js").read_text("utf-8")
+    code = source[source.index("const MONTH_NAMES"):source.index("const REPO")] + 'console.log(["2026-11", "2026-01-05", "2026-11-3", null].map(day).join("|"))'
+    assert subprocess.run(["node", "-e", code], capture_output=True, text=True, check=True).stdout.strip() == "november 2026|5.1.2026|ukjent dato|ukjent dato"
 
 
 def _site(third: bytes) -> dict[str, tuple[int, bytes]]:
     one = pdf([["Veileder"], ["vedtak etter sotjl. § 17"]], footer="Sist oppdatert november 2026")
-    return {guides.LIST_PAGE: (200, LIST.encode()), "https://www.nav.no" + P17: (200, one), "https://www.nav.no" + EOS: (200, pdf([["Utlendingsloven § 117."]])),
+    return {guides.LIST_PAGE: (200, LIST.encode()), "https://www.nav.no" + P17: (200, one), "https://www.nav.no" + EOS: (200, pdf([["Utlendingsloven § 117."]], footer="Sist revidert: november 2026")),
             "https://www.nav.no" + OKON: (200, third)}
 
 
-def test_a_run_writes_one_record_per_veileder_and_section_and_asks_slowly(tmp_path):
-    site, waits = _site(pdf([["Forvaltningsloven § 17 og sotjl. § 41"]])), []
-    fetcher = cli.Fetcher(tmp_path / "cache", http=site.__getitem__, sleep=waits.append)
-    manifest = cli.run_guides(tmp_path / "out", tmp_path / "cache", fetcher, "2026-12-22T00:00:00Z")
+def test_a_run_writes_one_record_per_veileder_and_asks_slowly(tmp_path):
+    site, waits = _site(pdf([["Oslo 16.12.2022"], ["sotjl. § 41"]], footer="Sist oppdatert Januar 2026")), []
+    manifest = cli.run_guides(tmp_path / "out", tmp_path / "cache", cli.Fetcher(tmp_path / "cache", http=site.__getitem__, sleep=waits.append), "2026-12-22T00:00:00Z")
     assert manifest["ok"] and manifest["licence_verified"] is False and waits == [3.0, 3.0, 3.0]
     rows = [json.loads(line) for line in (tmp_path / "out" / cli.RECORDS_FILE).read_text("utf-8").splitlines()]
-    assert [(r["document_id"], r["section_number"]) for r in rows] == [(SOTJL, "17"), ("law:2008-05-15-35", "117"), (SOTJL, "41")]
-    first = rows[0]
-    assert first["id"] == "nav:veileder-sosialtjenesteloven-17-om-opplysning-rad-og-veiledning:law:2009-12-18-131:17"
-    assert first["document_kind"] == "Veileder" and first["comment"] is None and first["last_changed"] == "2026-11"
-    assert first["section_url"] == "https://www.nav.no" + P17 + "#page=2"
-    assert manifest["citations_linked"] == 3 and manifest["not_linked_by_reason"] == {"name_shared_by_two_laws": 1}
+    assert len(rows) == 3 and rows[0]["id"] == "nav:veileder-sosialtjenesteloven-17-om-opplysning-rad-og-veiledning"
+    assert (rows[2]["published"], rows[2]["last_changed"], rows[2]["kind"], rows[2]["publisher_status"]) == ("2022-12-16", "2026-01", "Veileder", None)
+    assert rows[2]["document_url"] == rows[2]["page_url"] == "https://www.nav.no" + OKON
     again = cli.Fetcher(tmp_path / "cache", http=site.__getitem__, sleep=waits.append)
     cli.run_guides(tmp_path / "out", tmp_path / "cache", again)
     assert again.requested == [guides.LIST_PAGE] and again.from_cache == 3
 
 
-def test_a_veileder_with_no_section_or_a_short_list_fails_the_run(tmp_path):
-    site = _site(pdf([["Ingen paragrafer"]]))
-    manifest = cli.run_guides(tmp_path / "a", tmp_path / "ca", cli.Fetcher(tmp_path / "ca", http=site.__getitem__, sleep=lambda s: None))
-    assert not manifest["ok"] and manifest["failures"][0].startswith("a_veileder_with_no_section")
+def test_a_veileder_without_a_date_or_a_short_list_fails_the_run(tmp_path):
+    def run(name: str, site: dict) -> list[str]:
+        return cli.run_guides(tmp_path / name, tmp_path / name / "c", cli.Fetcher(tmp_path / name / "c", http=site.__getitem__, sleep=lambda s: None))["failures"]
+
+    assert run("a", _site(pdf([["Ingen dato"]]))) == ["a_veileder_with_no_date_of_change: nav:veileder-om-okonomisk-stonad-etter-sosialtjenesteloven"]
+    site = _site(pdf([["x"]]))
     site[guides.LIST_PAGE] = (200, LIST.replace(OKON, "https://www.regjeringen.no/x.pdf").encode())
-    manifest = cli.run_guides(tmp_path / "b", tmp_path / "cb", cli.Fetcher(tmp_path / "cb", http=site.__getitem__, sleep=lambda s: None))
-    assert manifest["failures"] == ["too_few_veiledere_on_the_list"]
+    assert run("b", site) == ["too_few_veiledere_on_the_list"]
 
 
 def test_a_refusal_stops_the_run(tmp_path):

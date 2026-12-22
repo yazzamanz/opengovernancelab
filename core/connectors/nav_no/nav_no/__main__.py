@@ -3,8 +3,8 @@
     python -m nav_no guides --out data/derived/nav_no --cache CACHE_DIR
 
 Reads Nav's list of veiledere to sosialtjenesteloven and each PDF on it, one at a time with a pause of three seconds, and
-writes ``nav_guides.jsonl`` (one record per veileder and section it cites) and ``nav_guides.manifest.json`` (each
-veileder, and every citation that could not be tied to a section, with the reason). A PDF is kept in ``CACHE_DIR``: its
+writes ``nav_guides.jsonl`` (one record per veileder: what it is, and its text page by page for reading citations) and
+``nav_guides.manifest.json``. A PDF is kept in ``CACHE_DIR``: its
 address holds a checksum of the file, so a revised one is fetched anew.
 
 A redirect is not followed: an old address on nav.no may lead to lovdata.no, whose pages are never asked for.
@@ -88,34 +88,28 @@ def run_guides(out: Path, cache: Path, fetcher: Fetcher | None = None, retrieved
     retrieved_at = retrieved_at or datetime.now(timezone.utc).strftime(STAMP_FORMAT)
     fetcher = fetcher or Fetcher(cache)
     listed = guides.listed_guides(fetcher.get(guides.LIST_PAGE, keep=False).decode("utf-8", "replace"))  # the list is asked for anew each run
-    records, documents = [], []
+    records = []
     for guide in listed:
         body = fetcher.get(guide["address"])
         pdf = pdftext.read_pdf(body)
-        name, stated = guides.slug(guide["title"]), guides.dates(pdf["artifacts"][0])
-        cited = guides.citations(pdf["pages"], pdf["links"])
-        document = {"rundskriv": name, "rundskriv_title": guide["title"], "document_kind": "Veileder", "issuer": guides.ISSUER, **stated, "page_url": guide["address"]}
-        checksum = hashlib.sha256(body).hexdigest()
-        documents.append({**document, "pages": len(pdf["pages"]), "sha256": checksum, "sections": len(cited["sections"]),
-                          "citations_linked": cited["citations_linked"], "citations_not_linked": cited["not_linked"]})
-        for section in cited["sections"]:
-            records.append({"id": f"nav:{name}:{section['document_id']}:{section['section_number']}", **document,
-                            **{k: v for k, v in section.items() if k != "page"}, "section_url": f"{guide['address']}#page={section['page']}", "comment": None,
-                            "provenance": {"page_url": guide["address"], "retrieved_at": retrieved_at, "page_sha256": checksum}})
+        records.append({
+            "id": f"nav:{guides.slug(guide['title'])}", "document_url": guide["address"], "document_title": guide["title"], "page_url": guide["address"],
+            "page_title": guide["title"], "kind": guides.KIND, **guides.dates(pdf["artifacts"][0]), "publisher_status": None,
+            "passages": guides.passages(pdf["pages"], pdf["links"]),
+            "provenance": {"page_url": guide["address"], "retrieved_at": retrieved_at, "page_sha256": hashlib.sha256(body).hexdigest()}})
     failures = []
     if len(listed) < FEWEST_GUIDES:
         failures.append("too_few_veiledere_on_the_list")
     if [k for k, n in Counter(r["id"] for r in records).items() if n > 1]:
         failures.append("duplicate_ids")
-    if empty := [d["rundskriv"] for d in documents if not d["sections"]]:
-        failures.append("a_veileder_with_no_section: " + ", ".join(empty))
+    if undated := [r["id"] for r in records if not r["last_changed"]]:
+        failures.append("a_veileder_with_no_date_of_change: " + ", ".join(undated))   # the build ties no page without one
     body = "".join(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n" for r in records).encode()
     manifest = {
         "connector": "nav_no", "connector_version": __version__, "retrieved_at": retrieved_at, "licence": guides.LICENCE, "licence_verified": False,
         "attribution": guides.ATTRIBUTION, "list_page": guides.LIST_PAGE, "requests": len(fetcher.requested), "from_cache": fetcher.from_cache,
-        "documents": documents, "records": len(records), "by_link_basis": dict(Counter(r["link_basis"] for r in records)),
-        "citations_linked": sum(d["citations_linked"] for d in documents), "citations_not_linked": sum(len(d["citations_not_linked"]) for d in documents),
-        "not_linked_by_reason": dict(Counter(c["reason"] for d in documents for c in d["citations_not_linked"])),
+        "records": len(records), "documents": [{**{k: r[k] for k in ("id", "document_title", "document_url", "published", "last_changed")},
+                                                "pages": len(r["passages"]), "links_to_lovdata": sum(len(p.get("links", ())) for p in r["passages"])} for r in records],
         "outputs": {RECORDS_FILE: {"sha256": hashlib.sha256(body).hexdigest(), "bytes": len(body)}}, "failures": failures, "ok": not failures,
     }
     out.mkdir(parents=True, exist_ok=True)
@@ -127,7 +121,7 @@ def run_guides(out: Path, cache: Path, fetcher: Fetcher | None = None, retrieved
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="nav_no", description=__doc__.split("\n\n")[0])
     commands = parser.add_subparsers(dest="command", required=True)
-    com = commands.add_parser("guides", help="Nav's veiledere to sosialtjenesteloven and the sections they cite")
+    com = commands.add_parser("guides", help="Nav's veiledere to sosialtjenesteloven")
     com.add_argument("--out", type=Path, required=True)
     com.add_argument("--cache", type=Path, required=True)
     com.add_argument("--retrieved-at")
@@ -137,7 +131,7 @@ def main(argv: list[str] | None = None) -> int:
     except (SourceError, guides.NotAllowed, guides.LayoutChanged, pdftext.NotReadable) as error:
         print(f"error: {error}", file=sys.stderr)
         return 2
-    print(json.dumps({k: v for k, v in manifest.items() if k != "documents"}, ensure_ascii=False, indent=2))
+    print(json.dumps({k: v for k, v in manifest.items()}, ensure_ascii=False, indent=2))
     return 0 if manifest["ok"] else 1
 
 

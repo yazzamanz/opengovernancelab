@@ -211,7 +211,8 @@ def _multiply(a: list[float], b: list[float]) -> list[float]:
             a[4] * b[0] + a[5] * b[2] + b[4], a[4] * b[1] + a[5] * b[3] + b[5]]
 
 
-def _page_text(file: _File, page: dict[str, Any], artifacts: bool = False) -> str:
+def _page_runs(file: _File, page: dict[str, Any], artifacts: bool = False) -> list[tuple[float, float, str]]:
+    """What the page shows, in the file's order: where each piece of text begins (x, y), and the piece."""
     contents = page.get("Contents")
     if not isinstance(contents, list):
         listed = file.get(contents)
@@ -219,25 +220,19 @@ def _page_text(file: _File, page: dict[str, Any], artifacts: bool = False) -> st
     data = b"\n".join(file.stream(int(c)) for c in contents if c is not None)
     named = file.get((file.get(page["Resources"]) or {}).get("Font")) or {}
     fonts: dict[str, Any] = {}
-    out: list[str] = []
+    out: list[tuple[float, float, str]] = []
     marks: list[bool] = []           # per open marked part: is it an artifact
     operands: list[Any] = []
     matrix, saved = [1.0, 0.0, 0.0, 1.0, 0.0, 0.0], []
     line = [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
-    leading, letters, last = 0.0, None, None
+    leading, letters = 0.0, None
 
     def show(codes: bytes) -> None:
-        nonlocal last
         if any(marks) and not artifacts:
             return
         if letters is None:
             raise NotReadable("text with no font")
-        height = _multiply(line, matrix)[5]
-        if last is not None and abs(height - last) > _LINE_STEP:
-            out.append("\n")
-        if last is None or abs(height - last) > _LINE_STEP:
-            last = height
-        out.append(letters(codes))
+        out.append((*_multiply(line, matrix)[4:], letters(codes)))
 
     # An image in the page itself ("BI … EI") would be read as operators; Word does not write them.
     if re.search(rb"(?<!\S)BI\s.*?\sID\s", data, re.DOTALL):
@@ -278,21 +273,40 @@ def _page_text(file: _File, page: dict[str, Any], artifacts: bool = False) -> st
         elif item in ("'", '"'):
             raise NotReadable(f"the operator {item}")
         operands = []
+    return out
+
+
+def _joined(runs: list[tuple[float, float, str]]) -> str:
+    out, last = [], None
+    for _, height, text in runs:
+        if last is None or abs(height - last) > _LINE_STEP:
+            out.append("" if last is None else "\n")
+            last = height
+        out.append(text)
     return "".join(out)
 
 
-def _page_links(file: _File, page: dict[str, Any]) -> list[str]:
-    actions = [file.get(file.get(note).get("A")) for note in file.get(page.get("Annots")) or []]
-    return [a["URI"].decode("utf-8", "strict") for a in actions if a and isinstance(a.get("URI"), bytes)]
+def _page_links(file: _File, page: dict[str, Any], runs: list[tuple[float, float, str]]) -> list[dict[str, str]]:
+    """The links on the page: the address, and the words that begin inside the link's own frame."""
+    out = []
+    for note in map(file.get, file.get(page.get("Annots")) or []):
+        action = file.get(note.get("A")) or {}
+        if not isinstance(action.get("URI"), bytes):
+            continue
+        left, low, right, high = file.get(note["Rect"])
+        words = "".join(text for x, y, text in runs if left - 1 <= x < right and low <= y < high)
+        out.append({"href": action["URI"].decode("utf-8", "strict"), "text": " ".join(words.split())})
+    return out
 
 
 def read_pdf(data: bytes) -> dict[str, list[Any]]:
-    """Per page, in order: ``pages`` its text, ``artifacts`` its text with headers and footers, ``links`` the addresses it links to."""
+    """Per page, in order: ``pages`` its text, ``artifacts`` its text with headers and footers, ``links`` its links (address and words)."""
     try:
         file = _File(data)
         pages = file.pages()
-        return {"pages": [_page_text(file, p) for p in pages], "artifacts": [_page_text(file, p, artifacts=True) for p in pages],
-                "links": [_page_links(file, p) for p in pages]}
+        runs = [_page_runs(file, p) for p in pages]
+        return {"pages": [_joined(r) for r in runs], "artifacts": [_joined(_page_runs(file, p, artifacts=True)) for p in pages],
+                "links": [_page_links(file, p, r) for p, r in zip(pages, runs, strict=True)]}
     except (zlib.error, ValueError, KeyError, IndexError, TypeError, AttributeError, RecursionError) as error:
         if isinstance(error, NotReadable):
             raise
