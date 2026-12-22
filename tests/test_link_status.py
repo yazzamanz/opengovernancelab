@@ -1,0 +1,331 @@
+"""The link checker (issue #424): what it asks, what it never asks, and what it says of an answer. No outside network."""
+
+from __future__ import annotations
+
+import http.cookiejar
+import importlib.util
+import json
+import sys
+import threading
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+_spec = importlib.util.spec_from_file_location("link_status", ROOT / "scripts" / "link_status.py")
+link_status = importlib.util.module_from_spec(_spec)
+sys.modules["link_status"] = link_status  # dataclasses look the module up by name
+_spec.loader.exec_module(link_status)
+Reply, Link = link_status.Reply, link_status.Link
+
+HTML = {"content-type": "text/html; charset=utf-8"}
+
+
+def page(words: str, status: int = 200) -> Reply:
+    return Reply(status, HTML, f"<html><head><title>{words}</title></head><body><p>{words}</p></body></html>".encode())
+
+
+def to(address: str) -> Reply:
+    return Reply(302, {"location": address})
+
+
+class Web:
+    """A stand-in for the web: address -> the answer. Everything asked is written down; robots.txt is 404 where none is given."""
+
+    def __init__(self, answers: dict):
+        self.answers, self.asked = answers, []
+
+    def __call__(self, method, url, cookies) -> Reply:
+        self.asked.append((method, url))
+        answer = self.answers.get(url)
+        if callable(answer):
+            answer = answer(method)
+        if answer is None:
+            if url.endswith("/robots.txt"):
+                return Reply(404, {})
+            raise link_status.NoAnswer("no such host")
+        return answer
+
+
+def ask(url: str, answers: dict, forms: list | None = None) -> tuple[dict, Web]:
+    web = Web(answers)
+    return link_status.check(Link(url, forms=forms or []), link_status.Asker(web, pause=0)), web
+
+
+A = "https://etat.example.no/skjema"
+
+
+@pytest.mark.parametrize("answer, verdict, status", [
+    (page("Skjema"), "ok", 200), (page("Borte", 404), "dead", 404), (page("Borte", 410), "dead", 410), (page("Feil", 400), "dead", 400),
+    (page("Nei", 401), "refused", 401), (page("Nei", 403), "refused", 403), (page("For mange", 429), "refused", 429), (page("Feil", 503), "error", 503),
+    (page("Beklager, siden finnes ikke"), "dead", 200), (page("Side ikke funnet - Etaten"), "dead", 200), (page("Denne siden fant vi ikke"), "dead", 200)])
+def test_a_dead_link_is_marked_and_so_is_every_other_answer(answer, verdict, status):
+    record, _ = ask(A, {A: answer})
+    assert (record["verdict"], record["http_status"]) == (verdict, status)
+
+
+def test_a_page_that_only_has_the_words_of_an_error_page_in_a_script_is_not_dead():
+    record, _ = ask(A, {A: Reply(200, HTML, b"<title>Skjema</title><script>const t = 'Page not found'</script><p>Velkommen</p>")})
+    assert record["verdict"] == "ok" and record["page_title"] == "Skjema"
+
+
+def test_no_answer_is_an_error_with_its_reason_and_no_status():
+    record, web = ask(A, {})
+    assert record["verdict"] == "error" and record["http_status"] is None and "no such host" in record["why"]
+    assert [m for m, u in web.asked if u == A] == ["HEAD", "GET"]
+
+
+def test_a_redirect_is_followed_and_recorded():
+    end = "https://ny.example.no/skjema/12"
+    record, web = ask(A, {A: to("/skjema/"), A + "/": to(end + "?visit=8f3a"), end + "?visit=8f3a": page("Skjemaet")})
+    assert record["verdict"] == "ok" and record["page_title"] == "Skjemaet"
+    assert record["final_url"] == end                                         # the key the site made for this visit is not kept
+    assert ("GET", "https://ny.example.no/robots.txt") in web.asked           # a new site's rules are asked for before its page
+    assert ask(A, {A: page("Her")})[0]["final_url"] is None
+
+
+def test_a_link_that_ends_at_the_front_page_is_not_ok():
+    record, _ = ask(A, {A: to("https://etat.example.no/"), "https://etat.example.no/": page("Forsiden")})
+    assert record["verdict"] == "moved_home" and record["final_url"] == "https://etat.example.no/"
+    front = "https://etat.example.no"
+    assert ask(front, {front: to(front + "/"), front + "/": page("Forsiden")})[0]["verdict"] == "ok"   # it pointed there itself
+
+
+def test_a_link_that_ends_at_the_sites_page_for_wrong_addresses_is_dead():
+    end = "https://etat.example.no:443/ugyldigskjema.aspx"
+    record, _ = ask(A, {A: to(end), end: page("Etaten")})
+    assert (record["verdict"], record["http_status"], record["final_url"]) == ("dead", 200, "https://etat.example.no/ugyldigskjema.aspx")
+
+
+def test_redirects_in_a_ring_end():
+    record, web = ask(A, {A: to(A)})
+    assert record["verdict"] == "error" and "redirects" in record["why"] and len(web.asked) < 15
+
+
+@pytest.mark.parametrize("url", ["https://lovdata.no/eli/lov/2001/01/01/1", "http://lovdata.no/dokument/NL/lov/2001-01-01-1", "https://www.lovdata.no/x",
+                                 "https://api.lovdata.no/v1/publicData/list", "https://LOVDATA.no./eli/lov/2001/01/01/1"])
+def test_lovdata_is_never_asked(url):
+    record, web = ask(url, {})
+    assert web.asked == [] and record["verdict"] == "skipped" and "lovdata.no" in record["why"]
+
+
+def test_lovdata_is_not_asked_when_another_address_leads_there():
+    record, web = ask(A, {A: to("https://lovdata.no/dokument/NL/lov/2001-01-01-1")})
+    assert record["verdict"] == "skipped" and record["final_url"].startswith("https://lovdata.no/")
+    assert not any("lovdata.no" in url for _, url in web.asked)
+
+
+def test_an_address_at_lovdata_is_held_against_the_shapes_lovdata_uses():
+    good, bad = link_status.why_never("https://lovdata.no/eli/lov/2001/01/01/1"), link_status.why_never("https://lovdata.no/finnes ikke")
+    assert "has a form Lovdata uses" in good and "has a form" in link_status.why_never("https://lovdata.no/dokument/NL/lov/1996-11-29-72?q=petroleumsloven") and "does not have a form" in bad
+
+
+def test_a_name_that_only_looks_like_lovdata_is_another_site():
+    assert link_status.why_never("https://lovdata.no.example.org/x") is None and link_status.why_never("https://minlovdata.no/x") is None
+
+
+@pytest.mark.parametrize("url, asked", [
+    ("https://www.regjeringen.no/no/dokumenter/en-horing/id3048094/", True), ("https://www.regjeringen.no/id/PRP202120220079000DDDEPIS", True),
+    ("https://www.regjeringen.no/no/dokumenter/prop/id1/?ch=3", True), ("https://www.regjeringen.no/no/dokumenter/en-horing/id3048094/?uid=1", False),
+    ("https://www.regjeringen.no/no/dep/", False)])
+def test_regjeringen_is_asked_only_for_the_connectors_kinds_of_address(url, asked):
+    assert (link_status.why_never(url) is None) is asked
+
+
+@pytest.mark.parametrize("url", ["http://127.0.0.1/x", "http://169.254.169.254/latest", "http://localhost/x", "http://intranett/x", "ftp://etat.example.no/x",
+                                 "Altinn.no", "http://[::1", "https://etat.example.no:port/x"])
+def test_what_is_not_on_the_open_web_is_not_asked(url):
+    record, web = ask(url, {}) if not url.startswith("http://[") else ({"verdict": "skipped" if link_status.why_never(url) else "ok"}, Web({}))
+    assert record["verdict"] == "skipped" and web.asked == []
+
+
+# --- how it asks --------------------------------------------------------------------------------------------------------
+
+
+def test_head_first_then_get_for_a_page_or_when_head_is_refused():
+    pdf = "https://etat.example.no/skjema.pdf"
+    record, web = ask(pdf, {pdf: Reply(200, {"content-type": "application/pdf"})})
+    assert record["verdict"] == "ok" and [m for m, u in web.asked if u == pdf] == ["HEAD"]          # the file is not fetched
+    record, web = ask(pdf, {pdf: lambda method: Reply(405 if method == "HEAD" else 200, {"content-type": "application/pdf"})})
+    assert record["verdict"] == "ok" and [m for m, u in web.asked if u == pdf] == ["HEAD", "GET"]
+    record, web = ask(A, {A: lambda method: page("", 404) if method == "HEAD" else page("Skjema")})
+    assert record["verdict"] == "ok"                                                               # a 404 to HEAD alone is not dead
+
+
+def test_a_host_that_has_needed_get_is_asked_once_for_its_next_pages_and_a_file_still_by_head():
+    first, second, pdf = A + "/1", A + "/2", A + "/3.PDF"
+    web = Web({first: page("En"), second: page("To"), pdf: Reply(200, {"content-type": "application/pdf"})})
+    asker = link_status.Asker(web, pause=0)
+    assert [link_status.check(Link(u), asker)["verdict"] for u in (first, second, pdf)] == ["ok"] * 3
+    assert [(m, u) for m, u in web.asked if "robots" not in u] == [("HEAD", first), ("GET", first), ("GET", second), ("HEAD", pdf)]
+
+
+ROBOTS = """User-agent: *
+Disallow: /intern
+Disallow: /*?uid=
+Allow: /intern/apent
+Disallow: /slutt$
+Crawl-delay: 7
+
+User-agent: en-annen
+Disallow: /
+"""
+
+
+@pytest.mark.parametrize("path, allowed", [("/", True), ("/intern/x", False), ("/intern/apent/x", True), ("/side?uid=3", False), ("/side?id=3", True),
+                                           ("/slutt", False), ("/slutt/mer", True)])
+def test_robots_txt_is_read_with_its_stars_and_the_longest_rule_decides(path, allowed):
+    rules = link_status.Rules(ROBOTS)
+    assert rules.allows("https://etat.example.no" + path) is allowed and rules.delay == 7
+
+
+def test_robots_txt_can_name_this_program_and_more_than_one_at_a_time():
+    assert not link_status.Rules(f"User-agent: x\nUser-agent: {link_status.AGENT}\nDisallow: /\n\nUser-agent: *\nAllow: /").allows(A)
+    assert link_status.Rules("").allows(A) and link_status.Rules("User-agent: *\nDisallow:").allows(A)
+
+
+def test_what_robots_txt_closes_is_not_asked_and_a_site_that_cannot_say_is_not_either():
+    robots = "https://etat.example.no/robots.txt"
+    record, web = ask(A, {robots: Reply(200, {}, b"User-agent: *\nDisallow: /skjema"), A: page("Skjema")})
+    assert record["verdict"] == "refused" and web.asked == [("GET", robots)]
+    record, web = ask(A, {robots: Reply(503, {}), A: page("Skjema")})
+    assert record["verdict"] == "error" and web.asked == [("GET", robots)]
+
+
+def test_one_host_is_asked_one_at_a_time_with_a_pause_also_across_links_that_redirect_to_it():
+    now, slept, running, most = [0.0], [], [0], [0]
+    count = threading.Lock()
+
+    def sender(method, url, cookies):
+        if "b.example.no" in url:
+            with count:
+                running[0] += 1
+                most[0] = max(most[0], running[0])
+            threading.Event().wait(0.01)
+            with count:
+                running[0] -= 1
+        if url.endswith("/robots.txt"):
+            return Reply(404, {})
+        return page("Side") if "b.example.no" in url else to("https://b.example.no/side")
+
+    asker = link_status.Asker(sender, pause=2.0, sleep=slept.append, clock=lambda: now[0])
+    links = {u: Link(u) for u in [f"https://a{n}.example.no/x" for n in range(6)] + ["https://b.example.no/y"]}
+    records = link_status.check_all(links, asker, "2026-12-22")
+    assert {r["verdict"] for r in records} == {"ok"} and most[0] == 1
+    assert slept and all(s == 2.0 for s in slept)
+
+
+def test_an_address_that_did_not_answer_is_tried_once_more_at_the_end():
+    calls = []
+
+    def sender(method, url, cookies):
+        if url.endswith("/robots.txt"):
+            return Reply(404, {})
+        calls.append(method)
+        if len(calls) <= 2:
+            raise link_status.NoAnswer("timed out")
+        return page("Skjema")
+
+    (record,) = link_status.check_all({A: Link(A)}, link_status.Asker(sender, pause=0), "2026-12-22")
+    assert record["verdict"] == "ok" and record["checked_on"] == "2026-12-22"
+
+
+def test_a_real_request_says_who_asks_sends_cookies_back_and_does_not_follow_by_itself():
+    seen = []
+
+    class Site(BaseHTTPRequestHandler):
+        def do_GET(self):
+            seen.append((self.command, self.path, self.headers["User-Agent"], self.headers["Cookie"]))
+            self.send_response(302 if self.path == "/a" else 404)
+            self.send_header("Set-Cookie", "besok=1")
+            self.send_header("Location", "/b")
+            self.send_header("Content-Type", "text/html")
+            self.end_headers()
+            if self.command == "GET":
+                self.wfile.write(b"x" * (link_status.MOST_READ + 5000))
+
+        do_HEAD = do_GET
+
+        def log_message(self, *args):
+            pass
+
+    server = ThreadingHTTPServer(("127.0.0.1", 0), Site)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    base, cookies = f"http://127.0.0.1:{server.server_port}", http.cookiejar.CookieJar()
+    try:
+        first, second = link_status.send("HEAD", base + "/a", cookies), link_status.send("GET", base + "/å b", cookies)
+    finally:
+        server.shutdown()
+        server.server_close()
+    assert first.status == 302 and first.headers["location"] == "/b" and second.status == 404 and len(second.body) == link_status.MOST_READ
+    assert seen == [("HEAD", "/a", link_status.USER_AGENT, None), ("GET", "/%C3%A5%20b", link_status.USER_AGENT, "besok=1")]
+
+
+# --- which links, and what is written -----------------------------------------------------------------------------------
+
+
+@pytest.fixture
+def dist(tmp_path) -> Path:
+    folder = tmp_path / "dist"
+    files = {
+        "data/forms.json": [{"id": "form:1", "number": "LDIR-910", "title": "Skogfond", "web_address": A, "source_uri": "https://register.example.no/1"},
+                            {"id": "form:2", "number": None, "title": "Annet", "web_address": A, "source_uri": "https://register.example.no/2"}],
+        "data/doc/law-2001-01-01-1.json": {"document": {"id": "law:2001-01-01-1", "eli": "https://lovdata.no/eli/lov/2001/01/01/1"},
+                                           "sections": [{"id": "section:1", "text": "Se https://tekst.example.no/i-loven for mer."}],
+                                           "refers_to": [["HENVISER_TIL", "section:1", None, None, None, None, "Se", "https://ut.example.no/side", "ev"]]},
+        "data/search/s-0.json": ["https://sok.example.no/"], "data/link_status.json": [{"url": "https://gammel.example.no/"}]}
+    for name, value in files.items():
+        (folder / name).parent.mkdir(parents=True, exist_ok=True)
+        (folder / name).write_text(json.dumps(value), "utf-8")
+    (folder / "index.html").write_text('<a href="https://prosjekt.example.no/a?x=1&amp;y=2">x</a><script>const R = "https://prosjekt.example.no/b"; '
+                                       'const N = "http://www.w3.org/2000/svg"; const T = `https://prosjekt.example.no/${x}`;</script>', "utf-8")
+    return folder
+
+
+def test_every_outside_link_of_the_export_is_collected_with_the_page_that_carries_it(dist):
+    links = link_status.collect(dist)
+    assert set(links) == {A, "https://register.example.no/1", "https://register.example.no/2", "https://lovdata.no/eli/lov/2001/01/01/1", "https://ut.example.no/side",
+                          "https://prosjekt.example.no/a?x=1&y=2", "https://prosjekt.example.no/b"}
+    assert links[A].carried == 2 and links[A].forms == [("LDIR-910", "Skogfond"), (None, "Annet")]
+    file = dist / "data" / "forms.json"
+    file.write_text(json.dumps([{"id": "form:3", "number": "X", "title": "Y", "web_address": "Altinn.no"}]), "utf-8")
+    assert "Altinn.no" in link_status.collect(dist)                       # not an address at all, and the portal has it as a form's page
+    assert links[A].places[0] == {"file": "data/forms.json", "field": "web_address", "id": "form:1", "page": "#form/form:1"}
+    assert links["https://ut.example.no/side"].places == [{"file": "data/doc/law-2001-01-01-1.json", "field": "refers_to", "id": "law:2001-01-01-1", "page": "#document/law:2001-01-01-1"}]
+    assert links["https://register.example.no/1"].forms == []
+
+
+@pytest.mark.parametrize("words, named", [("Skjema LDIR-910 for skogeiere", True), ("Søk om SKOGFOND her", True), ("Om skogbruk", False), ("LDIR-9101", False)])
+def test_a_page_that_does_not_name_the_form_is_marked_and_still_ok(words, named):
+    record, _ = ask(A, {A: page(words)}, [("LDIR-910", "Skogfond")])
+    assert record["verdict"] == "ok" and record["names_the_form"] is named
+    assert ask(A, {A: page(words)})[0]["names_the_form"] is None                      # not the address of a form
+    assert ask(A, {A: page(words, 404)}, [("LDIR-910", "Skogfond")])[0]["names_the_form"] is None
+
+
+def run(dist: Path, out: Path, monkeypatch, answers: dict) -> tuple[int, Web]:
+    web = Web(answers)
+    asker = link_status.Asker
+    monkeypatch.setattr(link_status, "Asker", lambda: asker(web, pause=0))
+    return link_status.main(["check", str(dist), "--out", str(out)]), web
+
+
+def test_dead_links_do_not_fail_the_check_and_the_record_says_when_and_where(dist, tmp_path, monkeypatch, capsys):
+    answers = {url: page("Borte", 404) for url in link_status.collect(dist)}
+    code, web = run(dist, tmp_path / "out", monkeypatch, answers)
+    assert code == 0 and not any("lovdata" in url for _, url in web.asked)
+    lines = [json.loads(line) for line in (tmp_path / "out" / "link_status.jsonl").read_text("utf-8").splitlines()]
+    summary = json.loads((tmp_path / "out" / "link_status.json").read_text("utf-8"))
+    assert summary["verdicts"] == {"ok": 0, "dead": 6, "moved_home": 0, "error": 0, "refused": 0, "skipped": 1} and summary["addresses"] == len(lines) == 7
+    record = next(r for r in lines if r["url"] == A)
+    assert set(record) == {"url", "verdict", "http_status", "final_url", "page_title", "names_the_form", "why", "checked_on", "carried_by", "places"}
+    assert record["places"] == 2 and record["carried_by"][1]["page"] == "#form/form:2" and record["checked_on"] == summary["checked_on"]
+
+
+def test_the_check_fails_only_when_the_checker_does(dist, tmp_path, monkeypatch, capsys):
+    code, _ = run(dist, tmp_path / "out", monkeypatch, {})                            # nothing answers: the network, not the sites
+    assert code == 1 and not (tmp_path / "out").exists() and "not to be trusted" in capsys.readouterr().err
+    (tmp_path / "empty" / "data").mkdir(parents=True)
+    assert link_status.main(["check", str(tmp_path / "empty"), "--out", str(tmp_path / "out")]) == 1
+    assert link_status.main(["check", str(tmp_path / "nowhere"), "--out", str(tmp_path / "out")]) == 1
