@@ -27,7 +27,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, unquote
 
 from ogl_ontology.duties.kinds import CHAIN_LEVELS, KINDS, UNKNOWN
-from ogl_ontology.ids.citation import chapter_key, chapter_number, citation_names, match_names, read_citations
+from ogl_ontology.ids.citation import chapter_key, chapter_number, cite_names, match_names, read_citations
 
 from . import VERSION, citedin
 from .store import manifest_of, open_readonly
@@ -148,7 +148,7 @@ PAGING = (Param("limit", f"rows per page, 1 to {MAX_LIMIT}; {DEFAULT_LIMIT} when
           Param("after", "the page.next_after of the answer before, to get the next page"))
 ASSERTED = {"link_class": "asserted", "review_status": None,
             "meaning": "stated by the source itself; evidence on each row says what in the source it was read from"}
-SECTION_FIELDS = 'id, document_id, ordinal, chapter_id, number, number_first, number_last, title, status, source_anchor, referred_by'
+SECTION_FIELDS = 'id, document_id, ordinal, chapter_id, number, number_first, number_last, title, status, source_anchor, lovdata_url, lovdata_url_built_by, referred_by'
 
 
 def _reference_type(request: Request) -> str | None:
@@ -345,7 +345,7 @@ def cite(request: Request) -> Answer:
     if not readings:
         return Answer({"name": None, "number": None, "numbers": [], "range": [], "chapter_numbers": [], "chapter_range": [], "unread": [],
                        "documents": [], "sections": [], "chapters": []}, tables, caveats=(CITE_READS, CURRENT_LAW_ONLY))
-    documents = [(d, citation_names(d["kind"], d["lov_id"], d["title"], d["short_title"]))
+    documents = [(d, cite_names(d["kind"], d["lov_id"], d["title"], d["short_title"]))
                  for d in request.rows('SELECT id, kind, lov_id, title, short_title, in_force_state, in_force_next FROM "document"', ())]
     # Laws first, and of two with one name the one in force first: "forvaltningsloven § 28" is the act of 1967 until the
     # one of 2025 is in force (issue #255). A law a decree has set in force is not put last for a field that lags (issue #283).
@@ -596,16 +596,82 @@ def law_decision(request: Request) -> Answer:
     return Answer({**found, "sessions_read": sessions}, ("storting_case_decision", "storting_case", "storting_vote"), statements=ASSERTED, caveats=(LAW_CASES_ARE, ORIGIN_IS))
 
 
+MARKING_ROW = ('SELECT m.section_id, m.act_id, m.change, m.paths, m.in_note, d.title AS act_title, d.short_title AS act_short_title '
+               'FROM "section_change_marking" AS m LEFT JOIN "document" AS d ON d.id = m.act_id')
+MARKING_ORDER = " ORDER BY m.section_id, m.act_id, m.change"
+
+
+def has_markings(db: sqlite3.Connection) -> bool:
+    return _has_table(db, "section_change_marking")
+
+
+def every_act_marked_from(db: sqlite3.Connection) -> str | None:
+    """The year from which every act that lists the laws it changes also marks the parts, as the build read it from the connector's manifest."""
+    return (manifest_of(db)["notes"].get("markings") or {}).get("every_act_marked_from")
+
+
+def history_with_markings(section_id: str, note_rows: list[dict[str, Any]], marking_rows: Iterable[Mapping[str, Any]]) -> list[dict[str, Any]]:
+    """A section's history: the acts its note names, and the acts that mark it as one they change and that the note leaves out (issue #206).
+
+    Every row says where it comes from (``source``: ``note`` or ``act_marking``), whether the act marks the section, and the kinds of change
+    and the paths it marks. An act the note leaves out has no words of a note, and its row has none. Newest first, as the note's rows are.
+    """
+    marks: dict[str, dict[str, Any]] = {}
+    for mark in marking_rows:
+        entry = marks.setdefault(mark["act_id"], {"changes": [], "paths": [], "in_note": bool(mark["in_note"]),
+                                                  "act_title": mark["act_title"], "act_short_title": mark["act_short_title"]})
+        if mark["change"] not in entry["changes"]:
+            entry["changes"].append(mark["change"])
+        paths = json.loads(mark["paths"]) if isinstance(mark["paths"], str) else mark["paths"]
+        entry["paths"] += [p for p in paths if p not in entry["paths"]]
+    rows = [dict(r, source="note", marked_by_act=r["act_id"] in marks, changes=(marks.get(r["act_id"]) or {}).get("changes", []),
+                 paths=(marks.get(r["act_id"]) or {}).get("paths", [])) for r in note_rows]
+    for act, mark in sorted(marks.items()):
+        if not mark["in_note"]:
+            rows.append({"id": f"{section_id}#marked:{act}", "act_id": act, "act_href": None, "act_date": act.split(":", 1)[1][:10], "role": None, "note": None,
+                         "act_title": mark["act_title"], "act_short_title": mark["act_short_title"], "source": "act_marking", "marked_by_act": True,
+                         "changes": mark["changes"], "paths": mark["paths"]})
+    rows.sort(key=lambda r: r["id"])
+    rows.sort(key=lambda r: r["act_date"] or "", reverse=True)
+    return rows
+
+
+def marking_caveat(year: str | None) -> tuple[str, str]:
+    """What a section's history is when the build has the acts' markings, in English and Norwegian. The year is read from the build, never written here."""
+    added = ("A section's history is the acts the note under it names, and the acts that mark the section, in their own text in Norsk Lovtidend, "
+             "as one they change while the note does not name them; those have source act_marking and no words of a note. ")
+    added_nb = ("Historikken til en paragraf er lovene noten under den nevner, og lovene som i sin egen tekst i Norsk Lovtidend merker paragrafen "
+                "som en de endrer uten at noten nevner dem; de har kilde act_marking og ingen ord fra en note. ")
+    limits = ("Not checked this way: a section whose number an act has moved since, a section that is not in today's law, and a change marked on "
+              "a chapter or a whole law. A section with no note and no marking is not thereby unchanged.")
+    limits_nb = ("Ikke kontrollert slik: en paragraf som en lov har flyttet nummeret til siden, en paragraf som ikke står i loven i dag, og en "
+                 "endring som er merket på et kapittel eller en hel lov. En paragraf uten note og uten merking er ikke dermed uendret.")
+    if year is None:
+        return (added + "Not every act marks its changes, so the history is not checked from any year. " + limits,
+                added_nb + "Ikke alle lover merker endringene sine, så historikken er ikke kontrollert fra noe bestemt år. " + limits_nb)
+    return (added + f"Every act announced from {year} on that lists the laws it changes also marks the parts it changes, so from {year} the "
+            f"history is checked against the acts themselves; it is not thereby complete. Before {year} only some acts mark their changes. " + limits,
+            added_nb + f"Alle lover kunngjort fra {year} som oppgir hvilke lover de endrer, merker også hvilke deler de endrer, så fra {year} er "
+            f"historikken kontrollert mot lovene selv; den er ikke dermed fullstendig. Før {year} merker bare noen lover endringene sine. " + limits_nb)
+
+
 def section_changes(request: Request) -> Answer:
-    """The acts named in the notes under one section, newest first (value case 4)."""
+    """The acts named in the notes under one section, and the acts that mark it and the note leaves out, newest first (value case 4)."""
     request.one("section", request.path_args["id"])
     rows = request.rows(
         'SELECT c.id, c.act_id, c.act_href, c.act_date, c.role, c.note, d.title AS act_title, d.short_title AS act_short_title '
         'FROM "section_change" AS c LEFT JOIN "document" AS d ON d.id = c.act_id WHERE c.section_id = ? '
         "ORDER BY COALESCE(c.act_date, '') DESC, c.id", (request.path_args["id"],))
+    marked = has_markings(request.db)
+    history, norwegian, page = NOTE_NOT_COMPLETE, None, None
+    if marked:
+        rows = history_with_markings(request.path_args["id"], rows, request.rows(MARKING_ROW + " WHERE m.section_id = ?" + MARKING_ORDER, (request.path_args["id"],)))
+        year = every_act_marked_from(request.db)
+        history, nb = marking_caveat(year)
+        norwegian, page = {history: nb}, {"every_act_marked_from": year}
     has = _with_origin(request, rows)
-    return Answer(rows, ("section_change",) + (_origin_tables(request) if has else ()), statements=ASSERTED,
-                  caveats=(CHANGES_ARE, NOTE_NOT_COMPLETE) + ((ORIGIN_IS,) if has else ()) + (CURRENT_LAW_ONLY,))
+    return Answer(rows, ("section_change",) + (("section_change_marking",) if marked else ()) + (_origin_tables(request) if has else ()), statements=ASSERTED,
+                  caveats=(CHANGES_ARE, history) + ((ORIGIN_IS,) if has else ()) + (CURRENT_LAW_ONLY,), norwegian=norwegian, page=page)
 
 
 def changes(request: Request) -> Answer:
@@ -2020,7 +2086,8 @@ ROUTES: tuple[Route, ...] = (
           changed_sections, (Param("on", "only sections with at least one of these resting on them: " + ", ".join(CHANGED_ON)), *PAGING), CHANGED_TABLES),
     Route("/v1/documents/{id}/changed-sections", "The sections of a law whose note names the act that changed the law last", document_changed_sections, (), CHANGED_TABLES),
     Route("/v1/documents/{id}/changes", "The act a document's header names as the one that changed it last", document_changes, (), ("document_change",)),
-    Route("/v1/sections/{id}/changes", "The acts named in the notes under a section, newest first, each with the Storting decision behind it where Lovtidend has it (value case 4)", section_changes, (), ("section_change", "act_origin")),
+    Route("/v1/sections/{id}/changes", "The acts named in the notes under a section, and the acts that mark it as one they change while the note leaves them out, newest first, "
+          "each with the Storting decision behind it where Lovtidend has it (value case 4)", section_changes, (), ("section_change", "section_change_marking", "act_origin")),
     Route("/v1/service-types", "The project's draft list of the services of kommuner and fylkeskommuner, each with its legal basis: unreviewed (value case 5, a draft)",
           service_types, (), SERVICE_TYPE_TABLES),
     Route("/v1/service-types/{id}", "One service type with the sections it is read from", service_type, (), SERVICE_TYPE_TABLES),

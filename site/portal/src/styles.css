@@ -210,6 +210,8 @@
   mark { background: var(--mark); color: var(--ink); padding: 0 2px; }   /* the ink also inside soft text: soft on the mark is too weak by night */
   .text { white-space: pre-wrap; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; overflow-wrap: anywhere; }
   .note { background: var(--warnbg); color: var(--warn); border: 1px solid var(--warnline); border-radius: 8px; padding: 14px 18px; margin: 20px 0; font-size: .95rem; }
+  .note > p { margin: 4px 0 0; } .note details { margin-top: 6px; } .note summary { cursor: pointer; font-weight: 500; min-height: 44px; display: flex; align-items: center; }
+  .note summary::before { content: "▸"; margin-right: 8px; } .note details[open] summary::before { content: "▾"; }
   .note ul { margin: 6px 0 0; padding-left: 1.2rem; }
   .cite { background: var(--tint); border: 1px solid var(--line); border-radius: 8px; padding: 12px 18px; margin: 20px 0; }
   .cite .list { margin: 0; } .cite a { font-weight: 600; } .cite p { margin: 8px 0 0; } .cite .id { white-space: nowrap; }
@@ -308,6 +310,14 @@
   .swatch.dashed { border-top-style: dashed; } .swatch.dotted { border-top-style: dotted; }
   .swatch.g-hjemmel { border-color: var(--accent); } .swatch.g-henviser { border-color: var(--g-henviser); } .swatch.g-endrer { border-color: var(--g-endrer); } .swatch.g-ut { border-color: var(--g-ut); } .swatch.g-eu { border-color: var(--g-eu); } .swatch.g-over { border-color: var(--ink); } .swatch.g-skjema { border-color: var(--g-skjema); }
   .tag.warn { color: var(--warn); background: var(--warnbg); border-color: var(--warnline); }
+  /* What a thing is, told by a small sign and a colour beside the words (the owner, 22 Dec 2026). The words always stand:
+     the sign is drawn by the page, has no text and is not read out. Full circle: can be used. Half circle: not validated
+     by a person. Ring: a first draft. Drawn, not a letter, so it looks the same in every font. The legend is on "Om dataene". */
+  .tag[class*="merke-"]::before { content: ""; display: inline-block; width: .62em; height: .62em; border-radius: 50%; margin-right: 6px; border: 1.5px solid currentColor; box-sizing: border-box; vertical-align: -.02em; }
+  .merke-ok::before { background: currentColor; }
+  .merke-ikke-validert::before { background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
+  .merke-utkast::before { background: transparent; }
+  ul.legend { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 8px; } ul.legend .tag { margin-right: 10px; }
   .impact { border: 1px solid var(--infoline); background: var(--infobg); border-radius: 8px; padding: 18px 20px; }
   .impact h3 { margin: 4px 0 8px; font-size: 1.25rem; }
   .layers { list-style: none; margin: 12px 0 0; padding: 0; display:grid; gap: 10px; }
@@ -315,7 +325,7 @@
   .figure { font-size: 1.7rem; line-height: 1.1; color: var(--accent); font-weight: 500; font-variant-numeric: tabular-nums; }
   .figure.inline { font-size: 1.35rem; }
   .labresult { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; margin: 10px 0; }
-  .takeaway { border: 1px solid var(--line); background: var(--panel); border-radius: 8px; padding: 10px 14px; margin: 12px 0 18px; }
+  .takeaway { border: 1px solid var(--line); background: var(--panel); border-radius: 8px; padding: 10px 14px; margin: 36px 0 18px; }   /* stands last on the page */
   .takeaway p { margin: 6px 0; }
   .takeaway [hidden] { display: none; }
   .takeaway summary { cursor: pointer; padding: 10px 0; font-weight: 500; }

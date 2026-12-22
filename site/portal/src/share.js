@@ -107,8 +107,9 @@ function takeAway(name) {
     el("p", {}, el("label", { for: "assistent-oppgave" }, "Hva vil du ha hjelp til?"), task), el("p", {}, el("label", { for: "assistent-egen" }, "Egne ord"), own), el("p", {}, brief),
     el("p", { class: "soft" }, "Lovgraf Norge sender ingenting til noen assistent, og skriver ingen svar. Det assistenten svarer, må du selv holde opp mot kilden: den kan ta feil. ", link("assistant", "Slik bruker du det")));
   const box = el("section", { class: "takeaway", "aria-label": "Ta med videre" }, el("p", { class: "overline" }, "Ta med videre"), el("p", {}, note), panel, said, byHand);
-  const heading = view.querySelector("h1");
-  (heading.closest(".workspace") || heading).after(box);   // under the banner when the heading stands in one
+  // Last on the page (the owner, 22 Dec 2026: what the reader needs to decide comes first). It stood right under the
+  // heading on every page, before the page's own content.
+  view.append(box);
 }
 async function assistantView() {
   const body = await api("/build").catch(() => null);
