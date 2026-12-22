@@ -77,8 +77,10 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     build.check("markings: the connector's run passed its own checks", manifest.get("ok") is True,
                 f"{manifest_path.name}: " + ("missing" if not manifest else f"ok is {manifest.get('ok')!r}"))
     written = ((manifest.get("outputs") or {}).get(path.name) or {}).get("sha256")
-    build.check("markings: the manifest is the one written with the records", written == hashlib.sha256(path.read_bytes()).hexdigest(),
-                f"the manifest names {written}")
+    same = written == hashlib.sha256(path.read_bytes()).hexdigest()
+    # The file says when it was read, so its checksum is another one each time and is named only when the check fails (#432).
+    build.check("markings: the manifest is the one written with the records", same,
+                "the manifest names the checksum of the records" if same else f"the manifest names {written}")
 
     sections = build.rows("section")
     by_number: dict[tuple[str, str], list[str]] = defaultdict(list)

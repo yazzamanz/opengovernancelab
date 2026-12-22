@@ -74,6 +74,8 @@ def test_an_id_is_answered_as_an_id_with_no_search_for_a_name():
     said = text(block)
     assert said.startswith("«LOV-1992-07-17-100» er ikke i datagrunnlaget.") and "Ingen lov eller forskrift med denne id-en er i samlingen." in said
     assert "kan hete noe annet" not in said and find(block, "a") == []
+    # An id that is not there may be mistyped or a local regulation; the page does not lean towards "repealed" (QA on PR 408).
+    assert "Den kan være skrevet feil, være en lokal forskrift, eller være opphevet eller avløst." in said
 
 
 def test_the_search_among_names_is_never_a_search_for_everything():
