@@ -1444,11 +1444,12 @@ REPORTING_IS = ("A row is a section of a law or a central regulation where a pro
                 "body data or a notice), document what is done, or keep a register. The program reads only the sentences this project's duty reader has marked, and only the words. "
                 "recipients says who the words name as the one who gets it, not who uses it. Whether a state body already has the data is not known here. Accounts, budgets, "
                 "plans and sending on an application or a complaint are not read. No row is reviewed, and no lawyer has judged a section.")
-REPORTING_MEASURED = ("Measured on 22 December 2026, for version 1 of the program, by two AI sessions that read apart, one of them the session that wrote it, on sections kept out "
-                      "while the rules were written. All 52 marked sections there were read: 51 and 52 ask a kommune for one of the three. The list lacks much: of 40 drawn "
-                      "sections that the duty reader marks and this list does not have, and that have a word of reporting, documents, notices or registers, 13 and 17 ask for one of "
-                      "the three. Scaled up, the list lacks at least about as many sections as it has. Of 40 drawn sections with such a word that the duty reader does not "
-                      "mark, neither found any; that does not show that there are none.")
+REPORTING_MEASURED = ("Measured on 22 December 2026, for version 1 of the program, by two AI sessions that read apart, one of them the session that wrote it. The test is on half of all "
+                      "sections; the writer says that the rules were written from the other half only, and nothing but its word shows that. All 52 marked sections in the test half were "
+                      "read: 51 and 52 ask a kommune for one of the three. The list lacks much: of 40 drawn sections that the duty reader marks and this list does not have, and that "
+                      "have a word of reporting, documents, notices or registers, 13 and 17 ask for one of the three. Scaled up, about 56 or 73 sections in that half are not on the "
+                      "list (the range is about 35 to 196), against the 52 that are: about as many as it has, or more. Of 40 drawn sections with such a word that the duty reader does "
+                      "not mark, neither found any; that does not show that there are none.")
 REPORTING_SUGGESTED = {"link_class": "suggested", "review_status": "unreviewed", "method": "reporting_words_in_a_kommune_duty, version 1",
                        "meaning": "found by this project's program from the words of the law; a candidate for a person to judge, never a statement of what the law requires"}
 REPORTING_ROW = ('SELECT p.*, s.number AS section_number, s.title AS section_title, s.ordinal, d.title AS document_title, d.short_title AS document_short_title, d.kind AS document_kind '
@@ -1633,11 +1634,12 @@ NORWEGIAN: dict[str, str] = {
                    "rapport, eller gi et statlig organ data eller en melding), å dokumentere det som gjøres, eller å føre et register. Programmet leser bare setningene som "
                    "prosjektets pliktleser har merket, og bare ordene. Mottakeren er den ordene nevner, ikke den som bruker opplysningene. Om et statlig organ alt har dataene, er ikke "
                    "kjent her. Regnskap, budsjett, planer og videresending av en søknad eller klage er ikke lest. Ingen rad er validert, og ingen jurist har vurdert en eneste paragraf."),
-    REPORTING_MEASURED: ("Målt 22. desember 2026, for versjon 1 av programmet, av to KI-økter som leste hver for seg, den ene økten som skrev programmet, på paragrafer som var holdt "
-                         "utenfor mens reglene ble skrevet. Alle de 52 merkede paragrafene der er lest: 51 og 52 ber en kommune om én av de tre. Listen mangler mye: av 40 trukne "
-                         "paragrafer som pliktleseren merker og denne listen ikke har, og som har et ord om rapportering, dokumenter, meldinger eller registre, ber 13 og 17 om én av de "
-                         "tre. Regnet opp mangler listen minst omtrent like mange paragrafer som den har. Av 40 trukne paragrafer med et slikt ord som pliktleseren ikke merker, "
-                         "fant ingen av dem noen; det viser ikke at det ikke finnes noen."),
+    REPORTING_MEASURED: ("Målt 22. desember 2026, for versjon 1 av programmet, av to KI-økter som leste hver for seg, den ene økten som skrev programmet. Prøven gjelder halvparten av alle "
+                         "paragrafene; økten som skrev programmet, sier at reglene bare ble skrevet ut fra den andre halvparten, og ingenting annet enn dens eget ord viser det. Alle de 52 "
+                         "merkede paragrafene i prøvehalvparten er lest: 51 og 52 ber en kommune om én av de tre. Listen mangler mye: av 40 trukne paragrafer som pliktleseren merker og "
+                         "denne listen ikke har, og som har et ord om rapportering, dokumenter, meldinger eller registre, ber 13 og 17 om én av de tre. Regnet opp er det omtrent 56 eller "
+                         "73 paragrafer i den halvparten som ikke står på listen (spennet er omtrent 35 til 196), mot de 52 som gjør det: omtrent like mange som den har, eller flere. Av "
+                         "40 trukne paragrafer med et slikt ord som pliktleseren ikke merker, fant ingen av dem noen; det viser ikke at det ikke finnes noen."),
     SUPERVISION_IS: ("En rad er en paragraf i en lov der et program har funnet ord som kan gi et statlig organ tilsyn eller en sanksjon (pålegg om retting, mulkt eller "
                      "overtredelsesgebyr) som en kommune kan møte. Programmet leser ordene og ikke noe annet. Når de nevner en kommune, eller sier at kapittel 30 i "
                      "kommuneloven gjelder, er raden merket som kommuneplikt: en plikt bare kommuner har. Når de bare sier at loven skal følges, er den merket som "

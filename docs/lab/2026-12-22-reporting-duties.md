@@ -29,6 +29,8 @@ A section can ask for more than one. In 60 the words name a state body or a stat
 2. **The list is far from whole.** Of 40 drawn sections that the duty reader marks, that have a word of reporting, documents, notices or registers, and that are not on the list, 13 and 17 ask for one of the three all the same. Scaled up, that half lacks about 56 or 73 sections (range about 35 to 196), against the 52 it has. So 113 is not a count of the reporting duties on kommuner.
 3. **Sections the duty reader does not mark:** 40 were drawn and neither reader found any. That pool is large (1,096) and noisy: its rule for "names a kommune" also takes words such as "kommunikasjon". The range above holds what 0 of 40 allows.
 
+**QA's own reading.** An AI reader of the QA session read all 132 sections before it opened anyone's answers (review of PR #371). It found the duty in 52 of the 52 marked, 16 of the 40 the duty reader marks and this list lacks, and none of the other 40. These answers are not in `counts.json`.
+
 The two readers agree on what is asked for in 123 of 132 sections. Both are AI sessions. No lawyer has judged a section.
 
 **The order of work.** The rules, the question and the draw were pushed in commit 9649c13, and the first labels in a later commit. That the rules were written from the other half of the sections only is the builder's own account; the history cannot show it.
