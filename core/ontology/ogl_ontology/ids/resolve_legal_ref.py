@@ -35,7 +35,7 @@ from functools import lru_cache
 from importlib import resources
 from typing import Any
 
-from .citation import MARK, law_names, match_names, name_before, name_key, read_places, regulation_names, section_numbers, unread_words
+from .citation import BARE, MARK, law_names, match_names, name_before, name_key, read_places, regulation_names, section_numbers, unread_words
 from .legal import canonical_eli, law_graph_id, parse_document_ref, section_at, section_number
 
 STATUSES = ("resolved", "ambiguous_name", "not_in_current_laws", "regulation_unverified", "unparsed")
@@ -237,20 +237,29 @@ def _by_id(lead: str, lookup) -> tuple[int, int, dict[str, Any]] | None:
     return start, end, parsed
 
 
+def _next_place(text: str, at: int) -> re.Match[str] | None:
+    """The next mark (§, "kapittel", "punkt") or section without a §, whichever stands first."""
+    return min((m for m in (MARK.search(text, at), BARE.search(text, at)) if m), key=lambda m: m.start(), default=None)
+
+
 def _read_text(text: str, laws: Mapping[str, str | None], lookup) -> tuple[list[dict[str, Any]], list[str]]:
     """Every document in ``text`` that is followed by a place, with where it ``start``s, where its places are ``at`` and
     ``end``, and the words in none of them."""
     found: list[dict[str, Any]] = []
     unread: list[str] = []
     done = scan = left = 0       # read up to ``done``; ``left`` is where the words not read begin
-    while mark := MARK.search(text, scan):
+    while mark := _next_place(text, scan):
+        bare = mark.re is BARE
         read = read_places(text, mark.start(), first_section=section_at)
         if read is None:
             scan = mark.end()
             continue
         lead = text[done:mark.start()]
-        by_id = _by_id(lead, lookup)
+        by_id = None if bare else _by_id(lead, lookup)
         named = None if by_id else name_before(lead, lookup)
+        if bare and (not named or lead[named[1]:].strip()):
+            scan = mark.end()    # a number with no § is a section only right after a document's name
+            continue
         scan, before = read["end"], done
         done = read["end"]
         if not by_id and not named:
