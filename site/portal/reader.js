@@ -40,6 +40,14 @@ async function envelope(data, kind, page, extraCaveats) {
            caveats: [...(extraCaveats || []).map(c => c[0]), ...(build.caveats[kind] || [])],
            caveats_nb: [...(extraCaveats || []).map(c => c[1]), ...(build.caveats_nb[kind] || [])], ...(page ? { page } : {}) };
 }
+// An answer that holds a decree from Lovtidend on entry into force names that source and its caveat too (issue #283).
+const documentHasDecrees = d => !!(d.in_force_decrees || (d.will_be_repealed_by || []).some(r => r.in_force_decree));
+async function withDecrees(body, any) {
+  if (!any) return body;
+  const build = await file("build.json"), more = build.provenance.in_force_decrees || [];
+  return { ...body, provenance: [...body.provenance, ...more].sort((x, y) => (x.input < y.input ? -1 : 1)),
+           caveats: [...(build.caveats.in_force_decrees || []), ...body.caveats], caveats_nb: [...(build.caveats_nb.in_force_decrees || []), ...body.caveats_nb] };
+}
 function paged(rows, params) {
   const limit = Number(params.limit || 50), start = Number(params.after || 0);
   return [rows.slice(start, start + limit), { limit, next_after: start + limit < rows.length ? String(start + limit) : null }];
@@ -153,7 +161,7 @@ async function searchSections(q, limit) {
     const part = await file("search/s-" + Math.floor(n / index.sections_per_file) + ".json");
     const [id, docIndex, number, title] = part[n % index.sections_per_file];
     const d = docs.rows[docIndex];
-    return { id, document_id: d[0], document_title: d[3], document_short_title: d[4], document_in_force_state: d[9] ?? null, number, title, status: null, snippet: null };
+    return { id, document_id: d[0], document_title: d[3], document_short_title: d[4], document_in_force_state: d[9] ?? null, document_in_force_decree: d[11] ?? null, number, title, status: null, snippet: null };
   }));
   const plain = asked.map(w => w.replace(/\*$/, "").toLowerCase());
   const inTitle = r => { const t = wordsOf(r.title); return plain.filter(w => t.some(x => x === w || (asked.includes(w + "*") && x.startsWith(w)))).length; };
@@ -203,12 +211,12 @@ async function searchTitles(q, limit) {
     found.push([(inShort ? 0 : 1) * 1e6 + (r[1] === "law" ? 0 : 1) * 1e5 + words.length, r]);  // short title first, then laws, then the shortest title
   }
   found.sort((x, y) => x[0] - y[0] || (x[1][0] < y[1][0] ? -1 : 1));
-  const rows = found.slice(0, limit).map(([, r]) => ({ id: r[0], kind: r[1], lov_id: r[2], title: r[3], short_title: r[4], in_force_state: r[9] ?? null }));
+  const rows = found.slice(0, limit).map(([, r]) => ({ id: r[0], kind: r[1], lov_id: r[2], title: r[3], short_title: r[4], in_force_state: r[9] ?? null, in_force_decree: r[11] ?? null }));
   const notes = found.length > rows.length ? [[found.length + " titles hold all the words; the first " + rows.length + " are shown.", found.length + " titler har alle ordene; de første " + rows.length + " vises."]] : [];
   const build = await file("build.json");  // titles are not read from the word index, so its caveat on too common words is not theirs
   const body = await envelope(rows, build.caveats.search_titles ? "search_titles" : "search", null, notes);
   body.total = found.length;
-  return body;
+  return withDecrees(body, rows.some(r => r.in_force_decree));
 }
 // A citation such as "matloven § 7", "pbl. §§ 11-9 til 11-11" or "kommuneloven kapittel 20" read as the sections and chapters
 // it names (issues #223, #253, #323). The same rule as the API's cite and resolve_legal_ref (ogl_ontology/ids/citation.py:
@@ -385,14 +393,15 @@ async function staticCite(q) {
       for (const rank of [0, 1]) if (!matched.length) matched = docs.rows.filter((r, i) => names[i][rank].has(asked));
     if (matched.length) { read = reading; break; }
   }
-  // Laws first, and of two with one name the one in force first (issue #255): the same order as the API's.
-  matched.sort((x, y) => ((x[1] !== "law") - (y[1] !== "law")) || ((x[9] === "not_in_force") - (y[9] === "not_in_force")) || (x[0] < y[0] ? -1 : x[0] > y[0] ? 1 : 0));
+  // Laws first, and of two with one name the one in force first (issues #255 and #283): the same order as the API's.
+  const last = r => r[9] === "not_in_force" && (r[11] || {}).state !== "set";
+  matched.sort((x, y) => ((x[1] !== "law") - (y[1] !== "law")) || (last(x) - last(y)) || (x[0] < y[0] ? -1 : x[0] > y[0] ? 1 : 0));
   const sections = [], chapters = [];
   let shared = false, sharedChapter = false;
   for (const r of matched) {
     const doc = await documentFileByName(r[0]);
     const rows = doc.sections.slice().sort((x, y) => (x.ordinal - y.ordinal) || (x.id < y.id ? -1 : x.id > y.id ? 1 : 0));
-    const about = { document_title: r[3], document_short_title: r[4], document_in_force_state: r[9] ?? null, document_in_force_next: r[10] ?? null };
+    const about = { document_title: r[3], document_short_title: r[4], document_in_force_state: r[9] ?? null, document_in_force_next: r[10] ?? null, document_in_force_decree: r[11] ?? null };
     const own = rows.filter(s => read.numbers.includes(citeCompact(String(s.number || ""))));
     if (own.length > new Set(own.map(s => s.number)).size) shared = true;
     const ids = new Set(own.map(s => s.id));
@@ -403,12 +412,12 @@ async function staticCite(q) {
     chapters.push(...cited.map(c => ({ ...c, ...about })));
   }
   const data = { name: read.name, number: read.numbers[0] ?? null, numbers: read.numbers, range: read.range, chapter_numbers: read.chapters, chapter_range: read.chapterRange, unread: read.unread,
-    documents: matched.map(r => ({ id: r[0], kind: r[1], title: r[3], short_title: r[4], in_force_state: r[9] ?? null, in_force_next: r[10] ?? null })), sections, chapters };
-  return envelope(data, "cite", null, [
+    documents: matched.map(r => ({ id: r[0], kind: r[1], title: r[3], short_title: r[4], in_force_state: r[9] ?? null, in_force_next: r[10] ?? null, in_force_decree: r[11] ?? null })), sections, chapters };
+  return withDecrees(await envelope(data, "cite", null, [
     ...(shared ? [["A section number is not unique within a document: a part or annex may start again at § 1.",
       "Et paragrafnummer er ikke entydig i et dokument: en del eller et vedlegg kan begynne på § 1 igjen."]] : []),
     ...(sharedChapter ? [["A chapter number is not unique within a document: a part or annex may have a chapter 1 of its own.",
-      "Et kapittelnummer er ikke entydig i et dokument: en del eller et vedlegg kan ha sitt eget kapittel 1."]] : [])]);
+      "Et kapittelnummer er ikke entydig i et dokument: en del eller et vedlegg kan ha sitt eget kapittel 1."]] : [])]), data.documents.some(d => d.in_force_decree));
 }
 // A directorate's comments to sections (issue #243): in the document's file, by section, only when the build has them.
 function commentsOf(doc) {
@@ -599,17 +608,17 @@ async function staticApi(path, params) {
     const byId = new Map(doc.chapters.map(c => [c[0], c]));
     const chain = [];
     for (let c = byId.get(section.chapter_id); c && chain.length < 12; c = byId.get(c[1])) chain.push({ id: c[0], parent_chapter_id: c[1], number: c[2], title: c[3] });
-    return envelope({ ...section, document_id: doc.document.id, document: doc.document, chapters: chain }, "section");
+    return withDecrees(await envelope({ ...section, document_id: doc.document.id, document: doc.document, chapters: chain }, "section"), documentHasDecrees(doc.document));
   }
   if (parts[0] === "documents") {
     if (!parts[2] && params.brief) {  // title and counts alone, from the list of documents, without fetching the document's own file
       const row = docs.rows[docs.byId.get(parts[1])];
       if (!row) throw new Error("Ingen lov eller forskrift har id " + parts[1] + " i dette bygget");
       return envelope({ id: row[0], kind: row[1], lov_id: row[2], title: row[3], short_title: row[4], sections: row[5], referred_by: row[6], referred_by_all: row[7], referred_by_others: row[8],
-                        in_force_state: row[9] ?? null, in_force_next: row[10] ?? null }, "section");
+                        in_force_state: row[9] ?? null, in_force_next: row[10] ?? null, in_force_decree: row[11] ?? null }, "section");
     }
     const doc = await documentFile(parts[1]);
-    if (!parts[2]) return envelope(doc.document, "section");
+    if (!parts[2]) return withDecrees(await envelope(doc.document, "section"), documentHasDecrees(doc.document));
     if (parts[2] === "kor-duties") return korDuties(r => r.legal_basis.some(b => b.to_document_id === doc.document.id));
     if (parts[2] === "forms") {
       const on = (await formLinks()).filter(l => l.to_document_id === doc.document.id);
