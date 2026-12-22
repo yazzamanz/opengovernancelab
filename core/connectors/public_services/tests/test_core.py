@@ -40,8 +40,20 @@ def test_authority_id_and_name_come_from_the_linked_record(records):
             "id": "974760673",
             "id_scheme": "no-orgnr",
             "name": {"und": "REGISTERENHETEN I BRØNNØYSUND"},
+            "organisation_form": None,
         }
     ]
+
+
+# As Felles datakatalog states it for Brønnøy kommune, read on 22 December 2026.
+ORG_TYPE = "https://raw.githubusercontent.com/Informasjonsforvaltning/organization-catalog/main/src/main/resources/ontology/org-type.ttl#"
+
+
+@pytest.mark.parametrize(("stated", "form"), [(["KOMM"], "KOMM"), (["KOMM", "ORGL"], None), ([], None)])
+def test_the_organisation_form_is_the_one_the_source_states_and_never_chosen(stated, form):
+    """Issue #191: a kommune is told by the catalogue's own statement, not by the body's name."""
+    rows = fdk_rows() + [(ORG + "974760673", v.ROV_ORG_TYPE, uri(ORG_TYPE + code)) for code in stated]
+    assert build(rows)[0][0]["competent_authority"][0]["organisation_form"] == form
 
 
 def test_contact_point_details(records):
@@ -156,8 +168,8 @@ def test_parse_lovdata_url(url, doc, section, granularity, in_force, eli):
 
 def test_law_reference_is_the_pinned_lovdata_pack():
     ref = fdk.current_laws()
-    assert ref["pack_sha256"] == "6ac0e72438b88264f42a0fb04c6bd4be67a8b2806d4f16a031e23d7ee14064c3"
-    assert ref["law_count"] == len(ref["laws"]) == 766
+    assert ref["pack_sha256"] == "2668bc57052d0b3a3799a8fa4e3a928b565f2772de777224056882670d5e147c"
+    assert ref["law_count"] == len(ref["laws"]) == 781
     assert all(e is None or e.startswith("https://lovdata.no/eli/lov/") for e in ref["laws"].values())
 
 

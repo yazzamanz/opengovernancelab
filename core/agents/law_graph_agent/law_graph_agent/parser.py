@@ -164,7 +164,7 @@ _JUNK_OM_TAILS = frozenset(
 # The reader of "hjemmel i" in running text: the patterns below and the last part of _extract_structure_refs. A change to what
 # it reads is a new version (core/ontology/lab/reader_rules.py, issue #289). It has no labelled count yet.
 HJEMMEL_METHOD = "hjemmel_i_in_text"
-HJEMMEL_METHOD_VERSION = 1
+HJEMMEL_METHOD_VERSION = 2  # 2: a link goes to the law its own address names, also when the same words went to another law before it (#345)
 # Start of an authorization phrase; body runs to the clause end (see _hjemmel_clause_body).
 # Exclude "uten hjemmel" and compound "registerhjemmel".
 HJEMMEL_START_RE = re.compile(
@@ -703,6 +703,45 @@ def _is_skipped(tag: Tag) -> bool:
     return False
 
 
+def _is_regulation_href(href: str | None) -> bool:
+    return bool(re.search(r"(?:^|/)forskrift/", href or "", re.IGNORECASE))
+
+
+def _outside_address(href: str | None) -> str | None:
+    """The address of a link to anything but a law or a regulation: an EU act, a treaty, a protocol, a file (issue #360)."""
+    if not href or href.startswith("#") or LOV_HREF_RE.search(href) or LOV_ID_RE.search(href):
+        return None
+    return href
+
+
+def _same_outside_address(one: str | None, other: str | None) -> bool:
+    """True for two equal addresses. Lovdata writes some acts with a "*" ("eu/32014l0065*", "eu/32001*2157"); it counts as the same act."""
+    if not one or not other or one == other:
+        return one == other
+    if "*" not in one + other:
+        return False
+    one, other = one.rstrip("*").lower(), other.rstrip("*").lower()
+    return len(one) == len(other) and all(a == b or "*" in (a, b) for a, b in zip(one, other))
+
+
+def _goes_to(node: dict[str, Any], href: str | None, law: str | None, section: str | None, chapter: str | None) -> bool:
+    """True when a reference node goes to this place. A law and a regulation can have the same date and number."""
+    if node.get("target_law") != law or str(node.get("target_section") or "").lower() != str(section or "").lower():
+        return False
+    if (node.get("target_chapter") or None) != (chapter or None):
+        return False
+    if not _same_outside_address(_outside_address(node.get("href")), _outside_address(href)):
+        return False
+    return not href or not node.get("href") or _is_regulation_href(node["href"]) == _is_regulation_href(href)
+
+
+def _is_open(node: dict[str, Any], section: str | None, chapter: str | None) -> bool:
+    """True when a reference node says no law, and nothing else that this place contradicts."""
+    if node.get("target_law") or node.get("href") or node.get("target_chapter") or chapter:
+        return False
+    return not node.get("target_section") or str(node["target_section"]).lower() == str(section or "").lower()
+
+
 class GraphBuilder:
     """Accumulate nodes/edges with globally unique IDs."""
 
@@ -713,7 +752,7 @@ class GraphBuilder:
         self._node_ids: set[str] = set()
         self._edge_keys: set[tuple[str, str, str]] = set()
         self._edge_ordinal = 0
-        self._ref_keys: dict[str, str] = {}
+        self._references: dict[str, list[dict[str, Any]]] = {}  # by the words of the citation, first made first
         self.section_ids_by_number: dict[str, list[str]] = {}
         # Edges made from links that go to a section of another document and whose own words are a section number alone,
         # each with every such link it was read from (issue #313). See mark_own_numbers.
@@ -768,26 +807,37 @@ class GraphBuilder:
         target_law: str | None = None,
         target_chapter: str | None = None,
     ) -> str | None:
+        """The node for a citation: found by its words and by the place they go to.
+
+        The place is the law, section and chapter (issue #345), or the whole address when the link goes to something that is
+        not a law: an EU act has no law id (issue #360).
+        """
         citation_norm = _norm_space(citation)
         if not citation_norm:
             return None
-        key = citation_norm.lower()
-        if key in self._ref_keys:
-            ref_id = self._ref_keys[key]
-            for node in self.nodes:
-                if node["id"] == ref_id:
-                    if href and not node.get("href"):
-                        node["href"] = href
-                    if target_section and not node.get("target_section"):
-                        node["target_section"] = target_section
-                    if target_law and not node.get("target_law"):
-                        node["target_law"] = target_law
-                    break
-            return ref_id
+        same_words = self._references.setdefault(citation_norm.lower(), [])
+        outside = _outside_address(href)
+        known = bool(outside) or (target_law is not None and not str(target_law).startswith("other:"))
+        node = next((n for n in same_words if _goes_to(n, href, target_law, target_section, target_chapter)), None) if known else None
+        if node is None:
+            # A citation that does not say its law takes the first node with its words, and a node that does not say its
+            # law takes the law of the first link with its words.
+            node = next((n for n in same_words[:1] if not known or _is_open(n, target_section, target_chapter)), None)
+        if node is not None:
+            if href and not node.get("href"):
+                node["href"] = href
+            if target_section and not node.get("target_section"):
+                node["target_section"] = target_section
+            if target_law and not node.get("target_law"):
+                node["target_law"] = target_law
+            return str(node["id"])
         ref_id = f"reference:{_slug(citation_norm)}"
+        if same_words:
+            # The same words, another place: "§ 7" of arvelova beside "§ 7" of another law (issue #345).
+            place = "-".join(str(part) for part in (target_law, outside, target_section, target_chapter and f"kap{target_chapter}") if part)
+            ref_id = f"{ref_id}--{'forskrift-' if _is_regulation_href(href) else ''}{_slug(place)}"
         if ref_id in self._node_ids:
-            ref_id = f"{ref_id}-{len(self._ref_keys) + 1}"
-        self._ref_keys[key] = ref_id
+            ref_id = f"{ref_id}-{len(self._references)}"
         resolved = self._is_own_law_resolvable(
             target_section, target_law, citation=citation_norm
         )
@@ -803,6 +853,7 @@ class GraphBuilder:
                 "resolved": resolved,
             }
         )
+        same_words.append(self.nodes[-1])
         return ref_id
 
     def _is_own_law_resolvable(
@@ -1709,14 +1760,16 @@ def _extract_structure_refs(
         section = _parse_section_number(label, href) if label and "§" in label and not chapter else None
         if not section:
             section = _section_from_href(href)
-        if not section and not chapter and label and re.fullmatch(
-            rf"\d+[{LETTER}]?(?:-\d+[{LETTER}]?)?", label
-        ):
+        bare_number = bool(re.fullmatch(rf"\d+[{LETTER}]?(?:-\d+[{LETTER}]?)?", label or ""))
+        outside = bool(_outside_address(href))
+        # "23" that links to article 23 of an EU act is not § 23, and "12 til 14a" there is not § 14a (issue #360).
+        outside_article = bare_number and outside
+        if not section and not chapter and bare_number and not outside_article:
             section = _section_from_href(href) or _normalize_section_body(label)
         target_law = _href_law_id(href)
         # A chapter link is keyed by its href, so "30" for a chapter never merges with "30" for a section.
         citation = href if chapter else (label or href)
-        following = _anchor_following_text(anchor)
+        following = "" if outside_article else _anchor_following_text(anchor)
 
         if section:
             link_ref(
@@ -1782,7 +1835,9 @@ def _extract_structure_refs(
                 )
             else:
                 # Rare: "grannelovens" then "§ 10" as plain text (usually linked separately).
-                cont = _iter_list_continuation_sections(following)
+                # A number after an EU act is a footnote mark, the next point of a list, a date, the next act or an
+                # article, and never a section (issue #362).
+                cont = [] if outside else _iter_list_continuation_sections(following)
                 if cont:
                     _emit_section_list(
                         cont,
@@ -1791,7 +1846,7 @@ def _extract_structure_refs(
                         evidence="linked section list",
                         base_citation=label,
                     )
-            _cover_label_in_texts(label, target_law=target_law, extra_after=following)
+            _cover_label_in_texts(label, target_law=target_law, extra_after="" if outside else following)
             if range_match:
                 # Cover " §§ 6-8" in plain texts after the law name.
                 for index, text in enumerate(text_list):
@@ -2226,7 +2281,7 @@ def _ingest_metadata_edges(builder: GraphBuilder, soup: BeautifulSoup, law_node_
         for anchor in changes.find_all("a", href=True):
             href = anchor.get("href")
             label = _text_of(anchor) or href
-            ref_id = builder.get_or_create_reference(label, href=href, target_law=_href_law_id(href))
+            ref_id = builder.get_or_create_reference(label, href=href, target_section=_section_from_href(href), target_law=_href_law_id(href))
             if ref_id:
                 builder.add_edge("ENDRER", law_node_id, ref_id, evidence="metadata changesToDocuments")
 
@@ -2271,6 +2326,72 @@ def _ingest_metadata_edges(builder: GraphBuilder, soup: BeautifulSoup, law_node_
                 to_id,
                 evidence="metadata basedOn",
             )
+
+
+_MONTHS = ("jan", "feb", "mar", "apr", "mai", "jun", "jul", "aug", "sep", "okt", "nov", "des")
+# Headings Lovdata puts over the text a ministry wrote to explain a regulation: "Merknader til de enkelte bestemmelsene".
+_REMARKS_RE = re.compile(r"merknad|kommentar|veiled|rettleiing|retningslinj", re.IGNORECASE)
+
+
+def _names_act_by_date(text: str, lov_id: str) -> bool:
+    """True when the text gives the act's date in words, as "lov 20. juni 2014 nr. 43" gives 2014-06-20-43."""
+    year, month, day = lov_id.split("-")[:3]
+    return bool(re.search(rf"(?<!\d){int(day)}\.?\s*{_MONTHS[int(month) - 1]}\w*\.?\s*{year}(?!\d)", text, re.IGNORECASE))
+
+
+def _ingest_links_outside_sections(builder: GraphBuilder, soup: BeautifulSoup, document_id: str) -> int:
+    """Lovdata's links in the text that stands outside the document's sections (issue #312).
+
+    That is the words before the first section, a delegation written as a list, annexes, and the remarks (merknader)
+    after the text. Each target gives one HENVISER_TIL edge from the document itself, with ``place``: ``remarks`` when
+    the text stands under a heading such as "Merknader", else ``outside_sections`` (which wins when it stands in both).
+
+    Remarks can be older than the act they seem to name: in a regulation of 2005, "helseregisterloven § 6" is the act of
+    2001, and Lovdata's link goes to the act of 2014. A link to an act made after the document is therefore read only
+    when the paragraph it stands in gives that act's date. Returns how many targets were left out by that rule alone.
+    """
+    main = soup.find("main", class_="documentBody")
+    if main is None:
+        return 0
+    has_articles = main.select_one("article.legalArticle") is not None
+    found: dict[tuple[str, str], tuple[Tag, str]] = {}
+    left_out: set[tuple[str, str]] = set()
+    for anchor in main.find_all("a", href=True):
+        parents = [p for p in anchor.parents if isinstance(p, Tag)]
+        parents = parents[:next(i for i, p in enumerate(parents) if p is main)]
+        if any(_is_skipped(p) or _has_class(p, "changesToParent") or _has_class(p, "legalArticle") for p in parents):
+            continue
+        headed = [p for p in parents if p.name == "section"]
+        if headed and not has_articles:
+            continue  # a document without articles: its parts are sections in the graph, and are read there
+        href = str(anchor["href"])
+        target_law = _href_law_id(href)
+        if not target_law:
+            continue
+        part = _section_from_href(href) or (f"kap{_chapter_from_href(href)}" if _chapter_from_href(href) else "")
+        key = (("f" if href.startswith("forskrift/") else "") + target_law, part.lower())
+        if builder.lov_id and target_law[:10] > builder.lov_id[:10]:
+            block = next((p for p in parents if p.name in ("article", "li", "td", "p")), anchor.parent)
+            if not _names_act_by_date(_text_of(block), target_law):
+                left_out.add(key)
+                continue
+        headings = [_text_of(h) for p in headed if (h := p.find(re.compile(r"^h[1-6]$")))]
+        place = "remarks" if any(_REMARKS_RE.search(h) for h in headings) else "outside_sections"
+        if key not in found or (found[key][1] == "remarks" and place != "remarks"):
+            found[key] = (anchor, place)
+    for anchor, place in found.values():
+        href = str(anchor["href"])
+        target_law, number, chapter = _href_law_id(href), _section_from_href(href), _chapter_from_href(href)
+        to_id = _resolve_internal_section(builder, number, target_law=target_law, citation=href)
+        if to_id is None and target_law == builder.lov_id:
+            continue  # the document naming itself as a whole, or a part of itself that is no section in the graph
+        if to_id is None:
+            # Named by its address, not its words: "§ 5" stands for many laws in one set of remarks (issue #345).
+            address = re.sub(r"/(?:ledd|setning|bokstav|nummer)/[^/\s]*", "", href, flags=re.IGNORECASE)
+            to_id = builder.get_or_create_reference(address, href=address, target_section=number, target_law=target_law, target_chapter=chapter)
+        if to_id and builder.add_edge("HENVISER_TIL", document_id, to_id, evidence=href):
+            builder.edges[-1]["place"] = place
+    return len(left_out - set(found))
 
 
 SECTION_RANGE_RE = re.compile(rf"§§\s*(\d+\s*[{LETTER}]?)\s*(?:til|[-–—])\s*(\d+\s*[{LETTER}]?)", re.IGNORECASE)
@@ -2708,6 +2829,7 @@ def parse_law_html(
         parsed = _parse_legacy(soup, builder=builder, law_node_id=law_node_id, lov_id=lov_id)
 
     _ingest_metadata_edges(builder, soup, law_node_id)
+    left_out = _ingest_links_outside_sections(builder, soup, law_node_id)
     builder.move_links_off_shared_numbers()
     builder.mark_own_numbers()
     builder.resolve_references()
@@ -2735,6 +2857,8 @@ def parse_law_html(
             "input_sha256": _stable_hash(html),
             "law_id": lov_id,
             "title": title,
+            # Targets named outside the sections only, by links to an act made after the document (issue #312).
+            "links_to_a_later_act_left_out": left_out,
         },
         "nodes": builder.nodes,
         "edges": builder.edges,

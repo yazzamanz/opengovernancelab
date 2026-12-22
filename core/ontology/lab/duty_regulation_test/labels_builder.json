@@ -1,0 +1,663 @@
+{
+ "section:1988-05-15-356:paragraf-12": {
+  "duty": "yes",
+  "kind": "authority",
+  "note": "A passive in a section on the kommune's own permits."
+ },
+ "section:1988-05-15-356:paragraf-13": {
+  "duty": "yes",
+  "kind": "organisation"
+ },
+ "section:1988-05-15-356:paragraf-6": {
+  "duty": "yes",
+  "kind": "authority"
+ },
+ "section:1992-12-16-1243:paragraf-2": {
+  "duty": "yes",
+  "kind": "organisation"
+ },
+ "section:1993-02-11-107:kapittel-1-paragraf-3": {
+  "duty": "yes",
+  "kind": "authority",
+  "note": "What the kommune's own form must hold; unsure."
+ },
+ "section:1994-11-10-1001:kapittel-6-kapittel-2-kapittel-5": {
+  "duty": "yes",
+  "kind": "authority"
+ },
+ "section:1995-09-20-4146:kapittel-2": {
+  "duty": "yes",
+  "kind": "organisation"
+ },
+ "section:1995-09-20-4146:kapittel-4": {
+  "duty": "yes",
+  "kind": "organisation"
+ },
+ "section:1996-03-01-291:paragraf-17": {
+  "duty": "yes",
+  "kind": "authority"
+ },
+ "section:1996-06-13-592:kapittel-5-paragraf-5": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:1997-01-10-16:kapittel-1-paragraf-2": {
+  "duty": "yes",
+  "kind": "organisation"
+ },
+ "section:1997-04-15-323:paragraf-2": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:1997-04-22-374:paragraf-1": {
+  "duty": "no",
+  "kind": null,
+  "note": "A limit on the pension schemes, not said to the kommune; unsure."
+ },
+ "section:1998-04-03-327:kapittel-1-paragraf-3": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2001-06-08-570:kapittel-2-paragraf-3": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2001-07-23-881:paragraf-1": {
+  "duty": "yes",
+  "kind": "organisation"
+ },
+ "section:2002-06-26-922:kapittel-7-paragraf-1": {
+  "duty": "yes",
+  "kind": "authority",
+  "note": "Present tense: the kommune gives the permit. Read as an assigned task."
+ },
+ "section:2003-03-26-401:kapittel-4-paragraf-6": {
+  "duty": "yes",
+  "kind": "authority",
+  "note": "Present tense: the fylkeskommune decides complaints. Read as an assigned task."
+ },
+ "section:2003-04-25-486:kapittel-2-paragraf-2": {
+  "duty": "yes",
+  "kind": "organisation"
+ },
+ "section:2003-04-25-486:kapittel-6-paragraf-2": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2003-06-20-740:kapittel-2-paragraf-8": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2003-06-27-792:paragraf-2": {
+  "duty": "yes",
+  "kind": "organisation"
+ },
+ "section:2003-12-19-1728:paragraf-3": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2004-06-01-930:kapittel-1-kapittel-3-paragraf-3": {
+  "duty": "yes",
+  "kind": "service"
+ },
+ "section:2004-06-01-930:kapittel-14-paragraf-7": {
+  "duty": "no",
+  "kind": null,
+  "note": "What the kommune's scheme must meet to be exempt; read as a condition."
+ },
+ "section:2004-06-01-931:kapittel-5-kapittel-1-paragraf-4": {
+  "duty": "yes",
+  "kind": "authority",
+  "note": "A passive about the kommune's fees; unsure."
+ },
+ "section:2004-12-17-1661:paragraf-3": {
+  "duty": "yes",
+  "kind": "authority"
+ },
+ "section:2005-06-08-538:kapittel-10-paragraf-5": {
+  "duty": "yes",
+  "kind": "authority"
+ },
+ "section:2005-06-14-548:paragraf-4": {
+  "duty": "yes",
+  "kind": "organisation"
+ },
+ "section:2005-06-14-548:paragraf-5": {
+  "duty": "yes",
+  "kind": "organisation"
+ },
+ "section:2005-06-17-655:paragraf-3": {
+  "duty": "yes",
+  "kind": "authority"
+ },
+ "section:2005-06-24-686:paragraf-1": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2005-12-16-1478:paragraf-4": {
+  "duty": "yes",
+  "kind": "service"
+ },
+ "section:2005-12-16-1478:paragraf-8": {
+  "duty": "yes",
+  "kind": "authority"
+ },
+ "section:2005-12-21-1656:paragraf-4": {
+  "duty": "yes",
+  "kind": "service"
+ },
+ "section:2006-02-17-204:kapittel-2-paragraf-1": {
+  "duty": "yes",
+  "kind": "organisation"
+ },
+ "section:2006-06-07-593:kapittel-2-paragraf-3": {
+  "duty": "yes",
+  "kind": "authority"
+ },
+ "section:2006-06-07-593:kapittel-4-paragraf-2": {
+  "duty": "yes",
+  "kind": "authority"
+ },
+ "section:2006-06-07-593:kapittel-5-paragraf-1": {
+  "duty": "yes",
+  "kind": "authority"
+ },
+ "section:2006-07-03-881:kapittel-5-paragraf-1": {
+  "duty": "yes",
+  "kind": "authority"
+ },
+ "section:2006-07-03-881:kapittel-5-paragraf-2": {
+  "duty": "yes",
+  "kind": "authority"
+ },
+ "section:2006-09-08-1041:kapittel-1-kapittel-1-kapittel-1-paragraf-42": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2006-12-15-1446:kapittel-7-paragraf-1": {
+  "duty": "yes",
+  "kind": "organisation"
+ },
+ "section:2007-05-14-506:kapittel-6-paragraf-6": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2009-06-26-864:kapittel-1-kapittel-3-paragraf-6": {
+  "duty": "yes",
+  "kind": "authority"
+ },
+ "section:2009-06-26-864:kapittel-1-kapittel-6-paragraf-2": {
+  "duty": "yes",
+  "kind": "authority"
+ },
+ "section:2009-06-26-864:kapittel-3-kapittel-2-paragraf-1": {
+  "duty": "yes",
+  "kind": "authority"
+ },
+ "section:2009-10-02-1229:paragraf-1": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2009-10-15-1286:kapittel-17-kapittel-5-paragraf-3": {
+  "duty": "yes",
+  "kind": "organisation"
+ },
+ "section:2010-03-26-488:kapittel-2-kapittel-6-paragraf-6": {
+  "duty": "yes",
+  "kind": "authority"
+ },
+ "section:2010-03-26-488:kapittel-3-kapittel-4-paragraf-2": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2010-03-26-488:kapittel-4-kapittel-3-paragraf-3": {
+  "duty": "yes",
+  "kind": "authority"
+ },
+ "section:2011-08-22-894:paragraf-8": {
+  "duty": "yes",
+  "kind": "organisation"
+ },
+ "section:2011-11-18-1115:kapittel-1-paragraf-2": {
+  "duty": "yes",
+  "kind": "organisation",
+  "note": "'Betalingsplikten gjelder for den kommunen' says who must pay; unsure."
+ },
+ "section:2012-06-22-603:kapittel-2-paragraf-6": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2012-08-29-843:paragraf-4": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2012-12-07-1144:kapittel-6-paragraf-7": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2013-09-20-1097:kapittel-8-kapittel-1-paragraf-3": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2013-12-20-1656:paragraf-4": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2014-02-14-137:kapittel-2-paragraf-8": {
+  "duty": "yes",
+  "kind": "organisation",
+  "note": "The kommune's auditor must audit; unsure."
+ },
+ "section:2014-09-01-1139:paragraf-6": {
+  "duty": "yes",
+  "kind": "organisation"
+ },
+ "section:2014-12-10-1566:paragraf-12": {
+  "duty": "yes",
+  "kind": "organisation"
+ },
+ "section:2014-12-10-1566:paragraf-13": {
+  "duty": "yes",
+  "kind": "organisation"
+ },
+ "section:2014-12-19-1816:paragraf-4": {
+  "duty": "yes",
+  "kind": "service"
+ },
+ "section:2014-12-19-1816:paragraf-6": {
+  "duty": "yes",
+  "kind": "organisation"
+ },
+ "section:2015-03-20-231:kapittel-2-paragraf-2": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2015-06-17-817:paragraf-8": {
+  "duty": "yes",
+  "kind": "authority"
+ },
+ "section:2015-07-01-853:kapittel-2-paragraf-4": {
+  "duty": "yes",
+  "kind": "organisation"
+ },
+ "section:2015-07-01-853:kapittel-3-paragraf-3": {
+  "duty": "yes",
+  "kind": "organisation"
+ },
+ "section:2015-10-09-1166:paragraf-5": {
+  "duty": "yes",
+  "kind": "service"
+ },
+ "section:2015-11-11-1285:paragraf-6": {
+  "duty": "yes",
+  "kind": "authority"
+ },
+ "section:2015-12-17-1710:kapittel-4-paragraf-7": {
+  "duty": "yes",
+  "kind": "organisation"
+ },
+ "section:2015-12-18-1824:kapittel-5-kapittel-2-paragraf-5": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2016-01-08-12:paragraf-3": {
+  "duty": "yes",
+  "kind": "organisation"
+ },
+ "section:2016-01-08-12:paragraf-33": {
+  "duty": "yes",
+  "kind": "authority"
+ },
+ "section:2016-03-18-264:paragraf-2": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2016-06-30-855:paragraf-7": {
+  "duty": "yes",
+  "kind": "authority"
+ },
+ "section:2016-09-14-1064:kapittel-4-paragraf-12": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2016-11-23-1360:kapittel-6-kapittel-8-kapittel-6-paragraf-1": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2016-12-16-1659:kapittel-7-paragraf-1": {
+  "duty": "no",
+  "kind": null,
+  "note": "A delegation of authority to the kommuner, with no duty in words; unsure."
+ },
+ "section:2016-12-20-1681:paragraf-19": {
+  "duty": "yes",
+  "kind": "organisation"
+ },
+ "section:2017-02-17-192:paragraf-6": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2017-05-23-638:paragraf-9": {
+  "duty": "yes",
+  "kind": "authority"
+ },
+ "section:2017-05-24-2480:kapittel-1-kapittel-7": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2017-06-15-844:kapittel-3-paragraf-1": {
+  "duty": "yes",
+  "kind": "authority",
+  "note": "Present tense: the kommune handles applications. Read as an assigned task."
+ },
+ "section:2017-06-19-840:kapittel-16-paragraf-2": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2017-08-24-1277:kapittel-4-paragraf-6": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2017-12-18-2235:paragraf-8": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2017-12-20-2333:paragraf-6": {
+  "duty": "yes",
+  "kind": "organisation",
+  "note": "The fee is put on the fylkeskommune, which must pay; unsure."
+ },
+ "section:2017-12-20-2397:kapittel-2-paragraf-5": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2018-06-25-1169:paragraf-2": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2018-06-28-1060:paragraf-6": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2018-09-14-1324:kapittel-10-paragraf-3": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2019-03-30-2307:kapittel-4-paragraf-3": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2019-06-07-714:kapittel-5-paragraf-14": {
+  "duty": "yes",
+  "kind": "organisation",
+  "note": "A passive about the fylkeskommune's own accounts."
+ },
+ "section:2019-06-17-727:paragraf-2": {
+  "duty": "yes",
+  "kind": "organisation"
+ },
+ "section:2019-06-21-789:kapittel-2-paragraf-1": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2019-12-11-1731:paragraf-3": {
+  "duty": "no",
+  "kind": null,
+  "note": "A rule of counting; unsure."
+ },
+ "section:2019-12-18-2024:paragraf-7": {
+  "duty": "yes",
+  "kind": "authority"
+ },
+ "section:2019-12-18-2110:paragraf-6": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2020-02-04-105:kapittel-5-paragraf-2": {
+  "duty": "yes",
+  "kind": "other",
+  "note": "'kan ikke' read as a ban."
+ },
+ "section:2020-12-11-2714:kapittel-1-paragraf-13": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2020-12-11-2714:kapittel-1-paragraf-16": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2020-12-11-2714:kapittel-1-paragraf-19": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2020-12-11-2731:paragraf-1": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2021-03-12-721:kapittel-1-paragraf-3": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2021-05-28-1666:kapittel-10-kapittel-2": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2021-05-28-1666:kapittel-3": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2021-06-20-2053:kapittel-2-kapittel-3": {
+  "duty": "yes",
+  "kind": "service"
+ },
+ "section:2021-09-15-2755:kapittel-1-paragraf-1": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2021-11-23-3261:kapittel-2-paragraf-5": {
+  "duty": "yes",
+  "kind": "service"
+ },
+ "section:2022-11-07-1929:kapittel-8-paragraf-10": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2022-12-20-2359:paragraf-5": {
+  "duty": "yes",
+  "kind": "organisation"
+ },
+ "section:2022-12-22-2474:kapittel-3-paragraf-4": {
+  "duty": "yes",
+  "kind": "organisation",
+  "note": "Kommunale institutions are named as the ones who must keep accounts."
+ },
+ "section:2022-12-22-2474:kapittel-5-paragraf-1": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2022-12-22-2509:kapittel-2-paragraf-5": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2022-12-28-2525:paragraf-3": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2023-08-17-1330:paragraf-3": {
+  "duty": "yes",
+  "kind": "organisation"
+ },
+ "section:2023-09-21-1464:kapittel-2-paragraf-7": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2023-10-13-1632:kapittel-3-paragraf-4": {
+  "duty": "yes",
+  "kind": "service"
+ },
+ "section:2023-10-24-1698:paragraf-1": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2023-11-15-1847:paragraf-3": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2024-03-22-515:kapittel-5-paragraf-2": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2024-06-03-900:kapittel-1-kapittel-2-paragraf-1": {
+  "duty": "yes",
+  "kind": "service"
+ },
+ "section:2024-06-03-900:kapittel-2-kapittel-1-kapittel-2-paragraf-3": {
+  "duty": "yes",
+  "kind": "service"
+ },
+ "section:2024-06-03-900:kapittel-2-kapittel-1-kapittel-4-paragraf-3": {
+  "duty": "yes",
+  "kind": "authority"
+ },
+ "section:2024-06-03-900:kapittel-2-kapittel-1-kapittel-4-paragraf-4": {
+  "duty": "yes",
+  "kind": "service"
+ },
+ "section:2024-06-03-900:kapittel-2-kapittel-5-paragraf-2": {
+  "duty": "yes",
+  "kind": "service",
+  "note": "What the fylkeskommune's own regulation must hold; unsure."
+ },
+ "section:2024-06-03-900:kapittel-3-kapittel-1-kapittel-1-paragraf-9": {
+  "duty": "yes",
+  "kind": "organisation"
+ },
+ "section:2024-06-03-900:kapittel-3-kapittel-1-kapittel-8-paragraf-10": {
+  "duty": "yes",
+  "kind": "service"
+ },
+ "section:2024-06-03-900:kapittel-3-kapittel-4-kapittel-1-paragraf-13": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2024-06-03-900:kapittel-3-kapittel-4-kapittel-1-paragraf-9": {
+  "duty": "yes",
+  "kind": "organisation"
+ },
+ "section:2024-06-03-900:kapittel-5-kapittel-2-paragraf-4": {
+  "duty": "yes",
+  "kind": "organisation"
+ },
+ "section:2024-06-03-900:kapittel-5-kapittel-5-paragraf-2": {
+  "duty": "yes",
+  "kind": "organisation"
+ },
+ "section:2024-06-03-901:kapittel-3-kapittel-3-paragraf-8": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2024-12-20-3359:kapittel-2": {
+  "duty": "yes",
+  "kind": "organisation"
+ },
+ "section:2024-12-20-3359:kapittel-4-kapittel-2": {
+  "duty": "yes",
+  "kind": "organisation"
+ },
+ "section:2025-01-20-52:kapittel-3-paragraf-1": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2025-01-24-69:kapittel-1": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2025-01-24-69:kapittel-9": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2025-01-29-115:kapittel-4-paragraf-2": {
+  "duty": "yes",
+  "kind": "authority"
+ },
+ "section:2025-01-29-115:kapittel-7-paragraf-3": {
+  "duty": "yes",
+  "kind": "authority",
+  "note": "The duty is on whoever decides; the first paragraph is the kommune."
+ },
+ "section:2025-01-29-115:kapittel-7-paragraf-5": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2025-01-29-116:kapittel-2-paragraf-10": {
+  "duty": "yes",
+  "kind": "organisation"
+ },
+ "section:2025-03-14-472:kapittel-1-kapittel-1-paragraf-7": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2025-04-03-594:paragraf-2": {
+  "duty": "yes",
+  "kind": "authority",
+  "note": "What the kommune's own regulation must hold."
+ },
+ "section:2025-04-29-709:paragraf-6": {
+  "duty": "yes",
+  "kind": "authority",
+  "note": "Present tense: the kommune decides the amount. Read as an assigned task."
+ },
+ "section:2025-06-10-985:kapittel-3-paragraf-6": {
+  "duty": "yes",
+  "kind": "organisation"
+ },
+ "section:2025-06-22-1188:kapittel-1-paragraf-1": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2025-07-04-1456:kapittel-4-paragraf-3": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2025-07-04-1458:kapittel-1-paragraf-2": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2025-12-02-2405:kapittel-3-paragraf-1": {
+  "duty": "yes",
+  "kind": "organisation"
+ },
+ "section:2025-12-02-2405:kapittel-4-paragraf-1": {
+  "duty": "yes",
+  "kind": "organisation",
+  "note": "Whoever leads the kommune's own GP office is the kommune's; unsure."
+ },
+ "section:2025-12-17-2647:kapittel-9-paragraf-2": {
+  "duty": "yes",
+  "kind": "organisation"
+ },
+ "section:2026-03-23-454:kapittel-4-paragraf-2": {
+  "duty": "yes",
+  "kind": "service"
+ },
+ "section:2026-03-23-454:kapittel-5-paragraf-2": {
+  "duty": "yes",
+  "kind": "service"
+ },
+ "section:2026-03-23-454:kapittel-7-paragraf-2": {
+  "duty": "yes",
+  "kind": "service"
+ },
+ "section:2026-05-22-870:paragraf-8": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2026-06-12-1092:kapittel-6-paragraf-1": {
+  "duty": "no",
+  "kind": null
+ },
+ "section:2026-12-16-2914:paragraf-1": {
+  "duty": "no",
+  "kind": null
+ }
+}

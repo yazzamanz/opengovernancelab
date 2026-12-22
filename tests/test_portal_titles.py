@@ -38,7 +38,7 @@ NAMES = sorted(set(re.findall(r'name === "([a-z-]+)"', ROUTER)) - {"utforsk", "f
 ARGS = {"search": "section/barnehage*", "section": S1, "document": LAW, "eu-act": "32016r0679", "lab": S1, "kommune": "0301", "changed-doc": LAW, "duties-doc": LAW,
         "service-type": "service_type:proving", "service-area": "service_area:proving", "service-area-kommune": "service_area:proving/0301", "law-decision": "vedtak-202627-001",
         "screening-doc": f"{LAW}/regulations_under", "form": "service:brreg:1", "screening": "forms"}
-VIEWS = [name + ("/" + ARGS[name] if name in ARGS else "") for name in NAMES] + ["", "finnes-ikke"]
+VIEWS = [name + ("/" + ARGS[name] if name in ARGS else "") for name in NAMES] + ["", "finnes-ikke", "duties/forskrift"]
 
 
 @pytest.fixture(scope="module")
@@ -83,6 +83,15 @@ def test_the_tab_says_the_views_heading_and_the_front_page_keeps_the_sites_title
     assert len(set(titles)) >= 20
 
 
+def test_the_duty_candidates_of_laws_and_of_regulations_are_two_views_with_names_of_their_own(found):
+    assert found["duties"]["h1"] == ["Paragrafer i lov som kan legge en plikt på kommunen"]
+    assert found["duties/forskrift"]["h1"] == ["Paragrafer i sentrale forskrifter som kan legge en plikt på kommunen"]
+
+
+def test_the_supervision_of_a_kommune_is_a_view_with_a_name_of_its_own(found):
+    assert found["supervision"]["h1"] == ["Paragrafer som kan gi staten tilsyn med kommunen, eller en sanksjon mot den"]
+
+
 def test_a_mark_beside_the_heading_is_not_part_of_the_tabs_title(found):
     assert all("Lisens ikke bekreftet" not in row["title"] and "Ikke validert" not in row["title"] for row in found.values() if "title" in row)
 
@@ -103,6 +112,7 @@ def test_the_search_field_keeps_the_words_on_the_search_page_and_is_emptied_on_a
     assert walk["before"]["q"] == "barnehage*" and "treff på «barnehage*»" in walk["before"]["title"]
     assert walk["after"] == {"q": "", "title": "Bidra til Lovgraf Norge – Lovgraf Norge"} and walk["home"] == SITE
     assert walk["anchor"] == {"q": "", "title": SITE}   # a place on the front page shows the front page
+    assert walk["about"] == {"q": "", "title": "Hvor opplysningene kommer fra – Lovgraf Norge"}
     assert walk["form"]["q"] == "barnehage*" and "treff på «barnehage*»" in walk["form"]["h1"]   # the form lies under the search, which is still shown
 
 

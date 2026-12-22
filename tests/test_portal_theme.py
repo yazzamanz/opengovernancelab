@@ -84,7 +84,7 @@ def test_utforsk_has_a_button_of_its_own_that_presses_the_headers():
 def test_the_header_has_the_button_with_a_place_for_its_sign_and_word():
     page = (SRC / "page.html").read_text("utf-8")
     assert '<button type="button" id="tema" aria-pressed="false"><span aria-hidden="true"></span><span></span></button>' in page
-    assert page.index('id="vis-som"') < page.index('id="tema"') < page.index('id="search"')
+    assert page.index('id="search"') < page.index('id="vis-som"') < page.index('id="tema"') < page.index('<main id="view"')   # in the header, after the search (issue #298)
 
 
 RUN = """
@@ -112,7 +112,7 @@ def test_the_button_switches_keeps_the_choice_over_a_reload_and_switches_back(tm
     assert found, done.stderr[-2000:]
     first, pressed, reloaded, back = json.loads(found.group(1).replace("&quot;", '"').replace("&amp;", "&"))
     # A browser without a window says the system is light: the page starts by day, with the button offering night.
-    assert first == {"theme": "", "pressed": "false", "label": "Bytt til nattvisning", "word": "☾Natt", "bg": "rgb(255, 255, 255)", "kept": None}
-    assert pressed == {"theme": "dark", "pressed": "true", "label": "Bytt til dagvisning", "word": "☀Dag", "bg": "rgb(10, 21, 38)", "kept": "dark"}
+    assert first == {"theme": "", "pressed": "false", "label": "Natt: bytt til nattvisning", "word": "☾Natt", "bg": "rgb(255, 255, 255)", "kept": None}
+    assert pressed == {"theme": "dark", "pressed": "true", "label": "Dag: bytt til dagvisning", "word": "☀Dag", "bg": "rgb(10, 21, 38)", "kept": "dark"}
     assert reloaded == pressed
     assert back == {**first, "theme": "light", "kept": "light"}

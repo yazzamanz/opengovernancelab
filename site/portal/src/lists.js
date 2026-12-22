@@ -98,28 +98,88 @@ const notReviewed = () => el("span", { class: "tag warn" }, "Ikke validert");
 const reviewIt = () => el("p", {}, "Kjenner du fagfeltet? ", el("a", { href: "#feedback", onclick: () => { const r = document.querySelector('#feedback-form input[value="vurdering"]'); if (r) r.checked = true; } }, "Si hva som stemmer og hva som ikke stemmer"),
   ". Det krever ingen konto. Skriv ikke navn; det du skriver, blir offentlig.");
 const LEVELS = { kommune: "kommune", fylkeskommune: "fylkeskommune", "fylkeskommune+kommune": "kommune og fylkeskommune" };
+// What kind of duty a sentence states, and where in the result chain it steers: a rule's draft (issue #271). The words are those of duty_kinds.json.
+const DUTY_KINDS = { task: "sørge for", right: "rettighet", norm: "norm", competence: "kompetanse", process: "prosess", documentation: "dokumentasjon", organisation: "organisering", plan: "plan", supervision: "tilsyn", appeal: "klage", unknown: "ukjent" };
+const CHAIN_LEVELS = { input: "innsats", activity: "aktivitet", service: "tjeneste", unknown: "ukjent" };
+const DUTY_KIND_MEANS = { task: "får en oppgave å sørge for, uten at det står hvordan", right: "skal gi noen det de har rett til", norm: "et antall eller en størrelse er satt", competence: "krav til dem som gjør arbeidet",
+  process: "hvordan en sak eller et arbeid skal gjøres", documentation: "skal skrive ned, registrere eller rapportere", organisation: "hvordan kommunen er satt sammen, og hvem den samarbeider med",
+  plan: "skal lage eller endre en plan eller et budsjett", supervision: "kommunen skal føre tilsyn med andre; ikke statens tilsyn med kommunen", appeal: "skal behandle eller sende videre en klage", unknown: "ingen regel leste setningen" };
+const CHAIN_LEVEL_MEANS = { input: "styrer det som går inn: folk, kompetanse, mengde", activity: "styrer hvordan arbeidet gjøres", service: "styrer det som kommer ut", unknown: "ordene sier det ikke" };
+const sentenceKind = st => !st.kind ? null : el("div", {}, el("span", { class: "tag" }, "Slag: " + DUTY_KINDS[st.kind] + (st.chain_level === "unknown" ? "" : ", nivå: " + CHAIN_LEVELS[st.chain_level])));
+// The data has one entry for each place the program marked, and a sentence can hold two ("Kommunen skal …, og … skal kommunen …"). The page lists the
+// sentence once, with every kind its places have (issue #391). "Ukjent" is said only when no place says more, as in the counts by kind.
+function sentencesOf(statements) {
+  const bySentence = new Map();
+  for (const st of statements) bySentence.set(st.sentence, [...(bySentence.get(st.sentence) || []), st]);
+  return [...bySentence].map(([sentence, places]) => {
+    const known = places.filter(p => p.kind !== "unknown");
+    const kinds = (known.length ? known : places).filter((p, i, all) =>
+      all.findIndex(q => q.kind === p.kind && q.chain_level === p.chain_level) === i && !(p.chain_level === "unknown" && all.some(q => q.kind === p.kind && q.chain_level !== "unknown")));
+    return { sentence, followed_by_not: places.some(p => p.followed_by_not), kinds };
+  });
+}
+// The total is not shown alone: beside it stand how many candidates there are of each kind and level.
+function dutyKinds(page) {
+  if (!(page.kinds || []).some(r => r.kind !== "unknown" && r.candidates)) return null;   // a build from before the kinds
+  const tested = r => !r.read_in_test ? "" : r.right_in_test[0] === r.right_in_test[1] ? r.right_in_test[0] + " av " + r.read_in_test : r.right_in_test[0] + " og " + r.right_in_test[1] + " av " + r.read_in_test;
+  const table = (head, rows, name, words, means, test) => el("div", { class: "figures-wrap" }, el("table", { class: "figures explained" },
+    el("thead", {}, el("tr", {}, el("th", { scope: "col" }, head), el("th", { scope: "col" }, "Paragrafer"), test ? el("th", { scope: "col" }, "Riktig i test") : null)),
+    el("tbody", {}, rows.map(r => el("tr", {}, el("th", { scope: "row" }, words[r[name]], " ", el("span", { class: "soft" }, means[r[name]])), el("td", {}, number(r.candidates)), test ? el("td", {}, tested(r)) : null)))));
+  return el("section", { class: "group" }, el("h2", { class: "small" }, "Hva slags plikter"), el("p", {}, notReviewed(), " Slag og nivå er satt av faste regler over ordene i setningen, ikke av en person."),
+    table("Slag", page.kinds, "kind", DUTY_KINDS, DUTY_KIND_MEANS, true), table("Nivå", page.chain_levels, "chain_level", CHAIN_LEVELS, CHAIN_LEVEL_MEANS),
+    el("p", { class: "soft" }, "Tallene er paragrafer av " + number(page.candidates) + " kandidater. En paragraf med setninger av flere slag er talt under hvert av dem, så radene kan ikke legges sammen. «Riktig i test» er hvor mange trukne setninger to KI-lesere ga samme slag som reglene; to tall betyr at de to var uenige. Nivået stemte i 119 og 126 av de 155 trukne setningene."));
+}
 function dutyItem(r) {
   return el("li", {}, link("section/" + enc(r.section_id), sectionLabel(r.section_number, r.section_title)),
     el("span", { class: "tag" }, "gjelder " + (LEVELS[r.levels] || r.levels)), r.also_states_a_right ? el("span", { class: "tag" }, "har også ord om en rettighet") : null,
     r.every_statement_followed_by_not ? el("span", { class: "tag warn" }, "«ikke» rett etter verbet") : null,
-    el("ul", {}, r.statements.map(st => el("li", { class: "soft" }, "«" + st.sentence + "»", st.followed_by_not ? " (med «ikke» rett etter verbet)" : ""))));
+    el("ul", {}, sentencesOf(r.statements).map(st => el("li", { class: "soft" }, "«" + st.sentence + "»", st.followed_by_not ? " (med «ikke» rett etter verbet)" : "", st.kinds.map(sentenceKind)))));
 }
-async function dutiesView() {
+// Laws and central regulations are two lists: how often the program is right was counted apart, and the two are never added.
+const DUTY_KIND = {
+  law: { address: "duties", over: "Mulige kommuneplikter i lov", title: "Paragrafer i lov som kan legge en plikt på kommunen", plural: "lover", total: "laws", back: "Tilbake til alle lover",
+    under: "Dette utkastet, uten kommuneloven" },
+  forskrift: { address: "duties/forskrift", over: "Mulige kommuneplikter i forskrift", title: "Paragrafer i sentrale forskrifter som kan legge en plikt på kommunen", plural: "sentrale forskrifter",
+    total: "regulations", back: "Tilbake til alle forskrifter", under: "Dette utkastet, uten forskrifter etter kommuneloven",
+    misses: " I en test fant det under halvparten av paragrafene som legger en plikt på en kommune (44 til 47 prosent), så mange mangler her." },
+};
+// A document where the same words mean something else every time. The rows stay in the list; the reader is told what they are.
+const DUTY_NOTE = {
+  "forskrift:2020-12-11-2714": "Merk: Alle setningene her sier hvilken jordskifterett kommunene hører til («Følgjande kommunar skal sokne til …»). De ser ikke ut til å legge en plikt på kommunene, og er trolig feiltreff.",
+};
+const dutyNote = id => DUTY_NOTE[id] ? el("p", { class: "soft" }, DUTY_NOTE[id]) : null;
+function dutyRow(r) {
+  return el("li", {}, link("duties-doc/" + enc(r.document_id), docName(r.title, r.short_title)), " ", inForceTag(r.in_force_state, r.in_force_next, kindOfId(r.document_id)),
+    el("div", { class: "soft" }, number(r.candidates) + (r.candidates === 1 ? " kandidat" : " kandidater") + " blant " + number(r.sections) + " paragrafer · " + number(r.naming_a_kommune) + " gjelder kommunen, " + number(r.naming_a_fylkeskommune) + " fylkeskommunen"), dutyNote(r.document_id));
+}
+// The draft beside the counts others have made. The unit stands in every row: they count tasks, the draft counts sections.
+function dutyCounts(kind, page) {
+  const row = (name, count, unit) => el("tr", {}, el("th", { scope: "row" }, name), el("td", {}, count), el("td", {}, unit));
+  if (!page.outside_counts.length) return el("p", { class: "soft" }, "Tellingene andre har gjort, er ikke med i dette bygget.");
+  return el("section", { class: "group" }, el("h2", { class: "small" }, "Ved siden av andres tellinger"),
+    el("div", { class: "figures-wrap" }, el("table", { class: "figures" },
+      el("thead", {}, el("tr", {}, el("th", { scope: "col" }, "Hvem har talt"), el("th", { scope: "col" }, "Antall"), el("th", { scope: "col" }, "Enhet"))),
+      el("tbody", {}, row("Dette utkastet (ikke validert)", number(page.candidates), "paragrafer"), row(DUTY_KIND[kind].under, number(page.candidates_outside_kommuneloven), "paragrafer"),
+        page.outside_counts.map(c => row(c.source, "minst " + number(c.value), "oppgaver"))))),
+    el("p", { class: "soft" }, "Tallene måler ikke det samme: Én paragraf kan ha flere oppgaver, og én oppgave kan bygge på flere paragrafer. Studentene telte ikke plikter etter kommuneloven, og heller ikke plikter alle arbeidsgivere eller offentlige organer har. De siste er fortsatt med i utkastet. At tallene ligner, viser ikke at listen er fullstendig."));
+}
+async function dutiesView(asked) {
+  const kind = asked === "forskrift" ? "forskrift" : "law", words = DUTY_KIND[kind];
   const list = el("ol", { class: "list" }), wrap = el("div", {}, list);
   const load = async (after, button) => {
-    const body = await api("/duties", { limit: 100, after });
-    list.append(...body.data.map(r => el("li", {}, link("duties-doc/" + enc(r.document_id), docName(r.title, r.short_title)),
-      el("div", { class: "soft" }, number(r.candidates) + (r.candidates === 1 ? " kandidat" : " kandidater") + " blant " + number(r.sections) + " paragrafer · " + number(r.naming_a_kommune) + " gjelder kommunen, " + number(r.naming_a_fylkeskommune) + " fylkeskommunen"))));
+    const body = await api("/duties", { limit: 100, after, kind });
+    list.append(...body.data.map(dutyRow));
     if (button) button.remove();
     const next = more(body, load); if (next) wrap.append(next);
     return body;
   };
   const body = await load(null, null);
-  visit("Pliktkandidater (utkast)");
+  visit(kind === "law" ? "Pliktkandidater (utkast)" : "Pliktkandidater i forskrift (utkast)");
   show(trailBar(), el("p", {}, el("span", { class: "tag draft" }, "Første utkast"), notReviewed()),
-    el("p", { class: "overline" }, "Mulige kommuneplikter i lov"), el("h1", { class: "small" }, "Paragrafer som kan legge en plikt på kommunen"),
-    el("p", { class: "lead" }, number(body.page.candidates) + " paragrafer i " + number(body.page.laws) + " lover er funnet av et program som leter etter «kommunen skal», «kommunestyret skal», «barnevernstjenesten skal» og lignende. Ingen av dem er validert av en person. Listen er et utkast til gjennomgang, ikke en oversikt over pliktene."),
-    caveats(body), wrap);
+    el("p", { class: "overline" }, words.over), el("h1", { class: "small" }, words.title),
+    el("p", { class: "lead" }, number(body.page.candidates) + " paragrafer i " + number(body.page[words.total]) + " " + words.plural + " er funnet av et program som leter etter «kommunen skal», «kommunestyret skal», «barnevernstjenesten skal» og lignende. Ingen av dem er validert av en person. Listen er et utkast til gjennomgang, ikke en oversikt over pliktene." + (words.misses || "")),
+    el("p", {}, "Vis: ", kind === "law" ? el("strong", {}, "lover") : link(DUTY_KIND.law.address, "lover"), " · ", kind === "forskrift" ? el("strong", {}, "sentrale forskrifter") : link(DUTY_KIND.forskrift.address, "sentrale forskrifter")),
+    el("p", {}, link("supervision", "Se paragrafer som kan gi staten tilsyn med kommunen")), reviewIt(), caveats(body), dutyKinds(body.page), dutyCounts(kind, body.page), el("h2", { class: "small" }, kind === "law" ? "Lov for lov" : "Forskrift for forskrift"), wrap);
   foot(body);
 }
 async function dutiesDocument(id) {
@@ -127,12 +187,58 @@ async function dutiesDocument(id) {
   const d = doc.data, groups = new Map();
   for (const r of body.data) { const key = r.chapter_title || "Uten kapitteloverskrift"; if (!groups.has(key)) groups.set(key, []); groups.get(key).push(r); }
   visit(short(docName(d.title, d.short_title), 24) + " · pliktkandidater");
-  show(trailBar(), el("p", {}, el("span", { class: "tag draft" }, "Første utkast"), notReviewed()),
+  show(trailBar(), el("p", {}, el("span", { class: "tag draft" }, "Første utkast"), notReviewed(), " ", inForceTag(d.in_force_state, d.in_force_next, d.kind)),
     el("p", { class: "overline" }, "Paragrafer som kan legge en plikt på kommunen"), el("h1", { class: "small" }, docName(d.title, d.short_title)),
     el("p", { class: "lead" }, number(body.data.length) + " av " + number(d.sections) + " paragrafer er kandidater. Setningen programmet reagerte på, står under hver. Ingen er validert av en person."),
-    el("p", {}, link("document/" + enc(id), "Åpne loven"), " · ", link("duties", "Tilbake til alle lover")),
+    el("p", {}, link("document/" + enc(id), d.kind === "law" ? "Åpne loven" : "Åpne forskriften"), " · ", link(DUTY_KIND[kindOfId(id)].address, DUTY_KIND[kindOfId(id)].back)),
+    dutyNote(id),
     caveats(body),
     [...groups].map(([chapter, rows]) => el("section", { class: "group" }, el("h3", {}, chapter), el("ul", { class: "list" }, rows.map(dutyItem)))));
+  foot(body);
+}
+
+// ---- the state's supervision of a kommune (issue #234): sections whose words name a kommune. A draft; no row is reviewed ----
+// Only rows over a kommune are shown. The rows with general words mostly concern others, so they are counted here and never listed.
+const POWER_WORDS = { supervision: ["Tilsyn", "Ordene kan gi et statlig organ tilsyn med kommunen eller fylkeskommunen. Der en paragraf viser til en rekke, som «§§ 9 til 16», kjenner dataene bare den første og den siste. Derfor står det «minst» når ikke alle pliktkandidatene i loven er med."],
+  sanction: ["Sanksjoner", "Ordene kan gi et statlig organ rett til å gi kommunen eller fylkeskommunen pålegg om retting, mulkt eller gebyr."] };
+function supervisionItem(r) {
+  const duties = (r.duty_sections_referred_to || []).length;
+  return el("li", {}, link("section/" + enc(r.section_id), docName(r.document_title, r.document_short_title) + " " + sectionLabel(r.section_number, r.section_title)), " ",
+    inForceTag(r.in_force_state, r.in_force_next, kindOfId(r.document_id)), r.chapter_30_applies ? el("span", { class: "tag" }, "nevner kapittel 30 i kommuneloven") : null,
+    el("ul", {}, r.statements.map(st => el("li", { class: "soft" }, "«" + st.sentence + "»"))),
+    duties ? el("div", { class: "soft" }, "Paragrafen viser til " + (duties < r.duty_candidates_in_law ? "minst " + number(duties) + " av " + number(r.duty_candidates_in_law) + " pliktkandidater" : duties === 1 ? "den ene pliktkandidaten" : "alle " + number(duties) + " pliktkandidatene") + " i loven (ikke validert). ", link("duties-doc/" + enc(r.document_id), "Se kandidatene")) : null);
+}
+function supervisionLists(rows) {
+  return el("div", {}, Object.entries(POWER_WORDS).map(([power, [heading, words]]) => {
+    const mine = rows.filter(r => r.over === "kommune" && r.power === power);
+    return mine.length ? el("section", { class: "group" }, el("h2", { class: "small" }, heading + " (" + number(mine.length) + ") ", notReviewed()), el("p", { class: "soft" }, words), el("ul", { class: "list" }, mine.map(supervisionItem))) : null;
+  }));
+}
+// What the program misses, in plain words and before the list. The figures are those of api.SUPERVISION_MEASURED; a test holds them together.
+function supervisionMisses(general) {
+  return el("section", { class: "group" }, el("h2", { class: "small" }, "Listen er ikke fullstendig"),
+    el("p", {}, el("strong", {}, "Programmet overser flere paragrafer enn det finner. "), "Mange lover sier bare at noen skal føre tilsyn med at loven følges, uten å nevne kommunen. Slike regler kan også gjelde en kommune, for eksempel som arbeidsgiver eller eier av et bygg. Etter en prøve anslår vi at omtrent 300 slike paragrafer ikke er funnet (usikkerhet omtrent 130 til 720)."),
+    el("p", {}, "Programmet har også merket " + number(general) + " treff med slike generelle ord. De står ikke i listen under, fordi mange av dem gjelder andre: To KI-økter leste 50 av dem hver for seg, og fant at 22 og 26 kunne gjelde en kommune. De ligger i de åpne dataene, merket for seg."),
+    el("p", {}, "Forskrifter og klageordninger er ikke lest. At en lov ikke står her, betyr ikke at staten ikke kan føre tilsyn etter den."));
+}
+// The API's caveats are about all its rows, also those with general words, and name laws that are not on this page. The page has its own;
+// the last of the API's, on what current law the data holds, is true of both.
+function supervisionCaveats(body) {
+  return caveats({ caveats_nb: [
+    "En rad er en paragraf i en lov der et program har funnet ord som kan gi et statlig organ tilsyn eller en sanksjon (pålegg om retting, mulkt eller overtredelsesgebyr) som en kommune kan møte. Alle radene på denne siden nevner en kommune eller fylkeskommune, eller sier at kapittel 30 i kommuneloven gjelder. Programmet leser ordene og ikke noe annet.",
+    "Ingen rad er validert, og ingen jurist har vurdert en eneste paragraf.",
+    "Målt 22. desember 2026, for versjon 1 av programmet: To KI-økter leste de 26 paragrafene som da nevnte en kommune, hver for seg, og fant at myndigheten stemte i alle 26. Den ene økten hadde skrevet programmet og sett de fleste på forhånd; for den er dette ikke en prøve på ukjente paragrafer. At radene stemmer, viser ikke at listen er fullstendig.",
+    ...body.caveats_nb.slice(-1)] });
+}
+async function supervisionView() {
+  const [body, general] = await Promise.all([api("/supervision-powers", { over: "kommune", limit: 200 }), api("/supervision-powers", { over: "law", limit: 1 })]);
+  const sections = new Set(body.data.map(r => r.section_id)).size;
+  visit("Statlig tilsyn (utkast)");
+  show(trailBar(), el("p", {}, el("span", { class: "tag draft" }, "Første utkast"), notReviewed()),
+    el("p", { class: "overline" }, "Mulig statlig tilsyn med kommuner"), el("h1", { class: "small" }, "Paragrafer som kan gi staten tilsyn med kommunen, eller en sanksjon mot den"),
+    el("p", { class: "lead" }, number(sections) + " paragrafer i " + number(body.page.laws) + " lover er funnet av et program som leter etter ord om tilsyn, pålegg, mulkt og gebyr der en kommune eller fylkeskommune er nevnt. Ingen av dem er validert av en person."),
+    supervisionMisses(general.page.rows), reviewIt(), supervisionLists(body.data), supervisionCaveats(body),
+    el("p", {}, link("duties", "Se paragrafer som kan legge en plikt på kommunen")));
   foot(body);
 }
 
@@ -160,7 +266,7 @@ async function screeningView(by, kind) {
   const withForms = body.data.some(r => r.forms !== null && r.forms !== undefined) || body.provenance.some(p => p.input === "forms");
   visit("Hva henger det mest på");
   show(trailBar(), el("p", {}, el("span", { class: "tag draft" }, "Første utkast"), withForms ? licenceNotConfirmed() : null),
-    el("p", { class: "overline" }, "Verdieksempel 4 · første steg mot forenkling"), el("h1", { class: "small" }, "Hva henger det mest på?"),
+    el("p", { class: "overline" }, "Første steg mot forenkling"), el("h1", { class: "small" }, "Hva henger det mest på?"),
     el("p", { class: "lead" }, "Lover og forskrifter ordnet etter én telling om gangen, størst først. Tallene sier hvor mye som er knyttet til et dokument, ikke at det bør endres."),
     el("p", { class: "soft" }, "En forskrift med hjemmel i et dokument er også et dokument som viser til det. Det første tallet er derfor en del av det andre; de to kan ikke legges sammen."),
     countChoice(kind ? "screening-" + kind : "screening", by, withForms, body.provenance.some(p => p.input === "kommune_duties")),

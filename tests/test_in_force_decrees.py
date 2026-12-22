@@ -193,9 +193,10 @@ def test_the_static_reader_answers_as_the_api_does(which, request):
     assert outside == [] and all(a["ok"] for a in answers), answers
     for (route, params), answer in zip(requests, answers):
         theirs = get(api, route, **params)
-        for data in (answer["body"]["data"], theirs["data"]):
-            data.pop("chapters", None)  # the folder's reader gives the headings without document_id, with or without decrees
-        assert answer["body"]["data"] == theirs["data"] and answer["body"]["provenance"] == theirs["provenance"], route
+        mine, theirs_data = answer["body"]["data"], theirs["data"]
+        if route.startswith("/sections"):  # what a section answers beside its law is compared elsewhere; the decree stands on the law
+            mine, theirs_data = mine["document"], theirs_data["document"]
+        assert mine == theirs_data and answer["body"]["provenance"] == theirs["provenance"], route
         assert (DECREES_ARE in answer["body"]["caveats"]) == (DECREES_ARE in theirs["caveats"]) == (len(theirs["provenance"]) > 1), route
         if not route.startswith("/documents"):  # the folder's reader has one caveat more on a document than the API, with or without decrees
             assert answer["body"]["caveats"] == theirs["caveats"] and answer["body"]["caveats_nb"] == theirs["caveats_nb"], route
@@ -210,16 +211,17 @@ def test_a_law_a_decree_has_set_in_force_is_not_shown_as_not_in_force(in_force_n
     api = in_force_now[1]
     new, old, cite = get(api, f"/documents/{NEW}")["data"], get(api, f"/documents/{OLD}")["data"], get(api, "/cite", q="forvaltningsloven § 28")["data"]
     note = text(view("inForceNote", new))
-    assert note.startswith("Loven er satt i kraft ved forskrift fra 1.12.2026. Lovdatas felt har ikke fått med dette per 19.12.2026.")
+    assert note.startswith("Loven, eller deler av den, er satt i kraft ved forskrift fra 1.12.2026. Lovdatas felt har ikke fått med dette per 19.12.2026.")
     assert "FOR-2026-10-01-1" in note and "«I kraft fra: Kongen bestemmer»" in note and "sier hvilke deler av loven" in note
     assert "ikke i kraft" not in note and "ikke gjeldende rett" not in note
     tag = text(view("inForceTag", {"__args": [new["in_force_state"], new["in_force_next"], "law", new["in_force_decrees"]]}))
-    assert tag == "Satt i kraft ved forskrift fra 1.12.2026"
+    assert tag == "Helt eller delvis satt i kraft ved forskrift fra 1.12.2026"  # the title does not say "Delt", and that is no word on the whole law
     words = text(view("citationBlock", cite))
     assert tag in words and "ikke i kraft" not in words
     repeals = text(view("repealNotes", old))
     assert "helt eller delvis satt i kraft: Forvaltningsloven (LOV-2025-06-20-81) (ved forskrift fra 1.12.2026)" in repeals and "ikke i kraft" not in repeals and "Til da" not in repeals
-    assert "Nå står den i Lovdatas data" in text(view("repealNotes", new))
+    repeals = text(view("repealNotes", new))   # which part is in force is not read, so neither is whether the old law is repealed
+    assert "Dataene sier ikke om den bestemmelsen er satt i kraft, og den står fortsatt i Lovdatas data" in repeals and "Når loven trer i kraft" not in repeals
 
 
 @needs_node

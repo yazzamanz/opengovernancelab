@@ -1,0 +1,71 @@
+{
+ "type": "labelled_counts",
+ "method": "reporting_words_in_a_kommune_duty",
+ "counts": [
+  {
+   "method_version": 1,
+   "rests_on": {
+    "subject_beside_duty_verb": 2,
+    "subject_beside_duty_verb_in_regulations": 1
+   },
+   "labelled_on": "2026-12-22",
+   "sample": "88de543073159f0fd1a91c01aad2fbb1261c630bf26c98cf9f6b9dd46d34b4a9",
+   "labels": {
+    "builder": "bf8ec8d854630ff0030583e52549dbf535c42dafe0b9114954c4d2210cf885e0",
+    "second_reader": "5ac38ef76f83ef858c404c8e5a4667b106ca36544ef62f073f5a5e29a7165743"
+   },
+   "pool": {
+    "report": 32,
+    "document_or_register": 20,
+    "duty_not_marked": 172,
+    "no_duty_marked": 1096
+   },
+   "figures": {
+    "builder": {
+     "report": {
+      "yes": 32,
+      "labelled": 32,
+      "drawn": 32
+     },
+     "document_or_register": {
+      "yes": 19,
+      "labelled": 20,
+      "drawn": 20
+     },
+     "duty_not_marked": {
+      "yes": 13,
+      "labelled": 40,
+      "drawn": 40
+     },
+     "no_duty_marked": {
+      "yes": 0,
+      "labelled": 40,
+      "drawn": 40
+     }
+    },
+    "second_reader": {
+     "report": {
+      "yes": 32,
+      "labelled": 32,
+      "drawn": 32
+     },
+     "document_or_register": {
+      "yes": 20,
+      "labelled": 20,
+      "drawn": 20
+     },
+     "duty_not_marked": {
+      "yes": 17,
+      "labelled": 40,
+      "drawn": 40
+     },
+     "no_duty_marked": {
+      "yes": 0,
+      "labelled": 40,
+      "drawn": 40
+     }
+    }
+   }
+  }
+ ]
+}
