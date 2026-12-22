@@ -238,7 +238,9 @@ publishers=()
 [ ! -s "$PUBLISHERS/udir_guidance.jsonl" ] || publishers+=(--udir-guidance "$PUBLISHERS/udir_guidance.jsonl")
 [ ! -s "$PUBLISHERS/nav_guides.jsonl" ] || publishers+=(--nav-guides "$PUBLISHERS/nav_guides.jsonl")
 [ ! -s "$PUBLISHERS/nav_statements.jsonl" ] || publishers+=(--nav-statements "$PUBLISHERS/nav_statements.jsonl")
-echo "$((${#publishers[@]} / 2)) of 3 sources go into the build"
+[ ! -s "$PUBLISHERS/storting_recommendations.jsonl" ] || publishers+=(--recommendations "$PUBLISHERS/storting_recommendations.jsonl")
+[ ! -s "$PUBLISHERS/court_decisions.jsonl" ] || publishers+=(--court-decisions "$PUBLISHERS/court_decisions.jsonl")
+echo "$((${#publishers[@]} / 2)) of 5 sources go into the build"
 
 # The law cases asked for at the start.
 step "Stortinget's law cases (waiting for them)"
@@ -263,7 +265,7 @@ rm -rf "$WORK/builds" "$WORK/served" dist
   --service-types "$WORK/service-types/service_types.jsonl" --catalogue-services "$FDKDIR/fdk_services.jsonl" \
   --kostra-functions "$SSBDIR/ssb_kostra_function_totals.jsonl" --kostra-indicators "$SSBDIR/ssb_duty_indicators.jsonl" \
   --rundskriv-comments "$HDDIR/helsedirektoratet_commentaries.jsonl" \
-  ${publishers[@]+"${publishers[@]}"} \
+  --ministry-circulars ${publishers[@]+"${publishers[@]}"} \
   --out "$WORK/builds" --publish
 build=$("$PYTHON" -c "import json; print(json.load(open('$WORK/builds/current.json'))['build_id'])")
 

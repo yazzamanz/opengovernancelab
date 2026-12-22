@@ -20,7 +20,10 @@ that has none (404) has no rule; one that will not say (any other answer) is not
 **The page's text is not in the copy.** The release is public, and no licence is stated for these pages. The connectors'
 files hold the text so that citations can be read in it. Here each passage is cut to its citations (``excerpt``): the name
 of the law and the section numbers, and no sentence around them. That also keeps what a letter says of a person's case out
-of the release (AGENTS.md rule 3). The one sentence in which a document says whether it is binding is kept as it is; the build publishes it. The rows are the same as from the
+of the release (AGENTS.md rule 3). The one sentence in which a document says whether it is binding is kept as it is; the build publishes it.
+Two sources are kept whole, since what the build shows of them is their own words: the title and summary the court itself gives a decision (issue #153), and
+the paragraphs of a committee's recommendation that name a section (issue #151). Their connectors have already left out what is not to be shown.
+For these two a document that is in the copy from before is not asked for again, and one run asks for a bounded number, so the first copy is whole after a few runs. The rows are the same as from the
 connectors' own files; docs/lab/2026-12-22-stored-publisher-documents.md has the count.
 
 Exit codes of fetch: 0 every source was read anew; 1 a source was kept from before, or is missing. The file is written in
@@ -52,7 +55,7 @@ from pathlib import Path
 from typing import Any
 
 from ogl_publish import citedin, modeltext
-from ogl_publish.steps import rundskrivcomments
+from ogl_publish.steps import legalsources, rundskrivcomments
 
 COPY = "publisher-documents.tar.gz"
 INDEX = "index.json"
@@ -166,7 +169,8 @@ class Source:
 
     input: str
     site: str
-    read: Callable[[Path, Path, Asked], Mapping[str, Any]]  # (out, cache, asked) -> the connector's manifest
+    read: Callable[..., Mapping[str, Any]]  # (out, cache, asked) -> the connector's manifest; with ``whole``, also the records from before
+    whole: bool = False  # kept as the connector wrote it, and a document read before is not asked for again
 
 
 class Refused(RuntimeError):
@@ -243,9 +247,24 @@ def _nav_statements(out: Path, cache: Path, asked: Asked) -> Mapping[str, Any]:
     return connector.run_statements(out, cache, fetcher=asked.fetcher(connector, "opengovernancelab-nav", NAV, cache, connector.http_get))
 
 
-SOURCES = (Source("udir_guidance", UDIR, _udir), Source("nav_guides", NAV, _nav_guides), Source("nav_statements", NAV, _nav_statements))
+def _court_decisions(out: Path, cache: Path, asked: Asked, before: list[dict[str, Any]]) -> Mapping[str, Any]:
+    from domstol import __main__ as connector
+    return connector.run_decisions(out, cache, fetcher=asked.fetcher(connector, "opengovernancelab-domstol", DOMSTOL, cache, connector.http_get), before=before)
+
+
+def _recommendations(out: Path, cache: Path, asked: Asked, before: list[dict[str, Any]]) -> Mapping[str, Any]:
+    from stortinget import __main__ as connector
+    from stortinget import api
+    if not asked.rules_of(STORTINGET, "opengovernancelab-stortinget").can_fetch("opengovernancelab-stortinget", f"{api.BASE}/publikasjon"):
+        raise Refused(f"robots.txt disallows {api.BASE}")
+    return connector.run_recommendations(out, before=before)
+
+
+DOMSTOL, STORTINGET = "https://www.domstol.no", "https://data.stortinget.no"
+SOURCES = (Source("udir_guidance", UDIR, _udir), Source("nav_guides", NAV, _nav_guides), Source("nav_statements", NAV, _nav_statements),
+           Source(legalsources.RECOMMENDATIONS, STORTINGET, _recommendations, whole=True), Source(legalsources.RULINGS, DOMSTOL, _court_decisions, whole=True))
 PUBLISHERS = {p.input: p for p in rundskrivcomments.DOCUMENTS}
-FEWEST = {name: p.fewest_pages for name, p in PUBLISHERS.items()}  # the build stops at fewer, so the copy never holds fewer
+FEWEST = {**{name: p.fewest_pages for name, p in PUBLISHERS.items()}, **legalsources.FEWEST}  # the build stops at fewer, so the copy never holds fewer
 
 
 # --- the copy ---------------------------------------------------------------------------------------------------------
@@ -326,10 +345,12 @@ def fetch(before: bytes | None, work: Path, today: str, sources: tuple[Source, .
     for source in sources:
         name, file, had = source.input, f"{source.input}.jsonl", old["sources"].get(source.input)
         try:
-            manifest = source.read(work / "full", work / "cache" / source.site.split("//")[1], asked)
+            earlier = ([json.loads(line) for line in old_files[file].decode("utf-8").splitlines()] if had else [],) if source.whole else ()
+            manifest = source.read(work / "full", work / "cache" / source.site.split("//")[1], asked, *earlier)
             if not manifest["ok"]:
                 raise Refused("a check of the connector failed: " + "; ".join(manifest["failures"]))
-            records = [stored_record(json.loads(line), PUBLISHERS[name].letters) for line in (work / "full" / file).read_text("utf-8").splitlines()]
+            read = [json.loads(line) for line in (work / "full" / file).read_text("utf-8").splitlines()]
+            records = read if source.whole else [stored_record(record, PUBLISHERS[name].letters) for record in read]
             now = counts(records)
             if (why := too_short(name, now, None if accept == name else had and had["counts"])) is not None:
                 raise Refused(why)

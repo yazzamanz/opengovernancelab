@@ -23,7 +23,7 @@ LOVDATA = "Inneholder data under Norsk lisens for offentlige data (NLOD 2.0) til
 
 def _build(args: argparse.Namespace) -> int:
     # The steps read the sources and need the parser; loading and serving a build do not, so they are imported here.
-    from .steps import changedsections, changes, duties, euacts, forms, inforcedecrees, kor, kostrafunctions, kostraindicators, lawcases, lawgraph, markings, modeltext, origin, reporting, rundskrivcomments, screening, servicecosts, services, supervision
+    from .steps import changedsections, changes, duties, euacts, forms, inforcedecrees, kor, kostrafunctions, kostraindicators, lawcases, lawgraph, legalsources, markings, modeltext, origin, reporting, rundskrivcomments, screening, servicecosts, services, supervision
 
     steps = [lawgraph.run, euacts.run, changes.run]
     if args.forms or args.form_links:
@@ -133,7 +133,25 @@ def _build(args: argparse.Namespace) -> int:
             inputs.append(Input(name=publisher.input, path=str(path), source=publisher.source, licence=publisher.licence, licence_verified=publisher.licence_verified,
                                 attribution=publisher.attribution, retrieved_at=rundskrivcomments.fetched_on(path),
                                 content_sha256=rundskrivcomments.records_sha256(path), sha256_covers=rundskrivcomments.COVERS))
-    if args.rundskriv_comments or args.udir_guidance or args.nav_guides or args.nav_statements:
+    if args.ministry_circulars:
+        # Circulars of the ministries that an AI session looked up one by one (issue #152); the file travels with the code.
+        ministries = rundskrivcomments.MINISTRIES
+        inputs.append(Input(name=ministries.input, path=str(rundskrivcomments.CIRCULARS_FILE), source=ministries.source, licence="not stated for these pages by the publisher",
+                            licence_verified=False, attribution=ministries.attribution, retrieved_at=rundskrivcomments.fetched_on(rundskrivcomments.CIRCULARS_FILE),
+                            content_sha256=rundskrivcomments.records_sha256(rundskrivcomments.CIRCULARS_FILE), sha256_covers=rundskrivcomments.COVERS))
+    if args.court_decisions or args.recommendations:
+        if args.recommendations and not args.law_origin:
+            print("--recommendations needs --law-origin: Lovtidend says which act a recommendation led to", file=sys.stderr)
+            return 2
+        # The court's own summaries (issue #153): no licence is stated; official texts of a court, åndsverkloven § 14. Stortinget states NLOD (issue #151).
+        for name, path, source, licence, verified, credit in (
+                (legalsources.RULINGS, args.court_decisions, "domstol", "not stated for these pages by the publisher", False, "Kilde: Høyesterett, domstol.no"),
+                (legalsources.RECOMMENDATIONS, args.recommendations, "stortinget", "NLOD", True, STORTINGET)):
+            if path:
+                inputs.append(Input(name=name, path=str(path), source=source, licence=licence, licence_verified=verified, attribution=credit, retrieved_at=legalsources.fetched_on(path),
+                                    content_sha256=legalsources.records_sha256(path), sha256_covers=legalsources.COVERS))
+        steps.append(legalsources.run)  # after changes and origin: which act changed a section, and which recommendation it came from
+    if args.rundskriv_comments or args.udir_guidance or args.nav_guides or args.nav_statements or args.ministry_circulars:
         steps.append(rundskrivcomments.run)  # one table for all of them
     if args.model_drafts:
         # Texts a language model wrote earlier, each let in only through the gate (issue #256). They are marked as AI and
@@ -244,6 +262,9 @@ def main(argv: list[str] | None = None) -> int:
     build.add_argument("--udir-guidance", type=Path, help="udir_guidance.jsonl from python -m udir guidance")
     build.add_argument("--nav-guides", type=Path, help="nav_guides.jsonl from python -m nav_no guides")
     build.add_argument("--nav-statements", type=Path, help="nav_statements.jsonl from python -m nav_no statements")
+    build.add_argument("--ministry-circulars", action="store_true", help="add the ministries' circulars that were looked up one by one (issue #152); the file travels with the code")
+    build.add_argument("--court-decisions", type=Path, help="court_decisions.jsonl from python -m domstol decisions")
+    build.add_argument("--recommendations", type=Path, help="storting_recommendations.jsonl from python -m stortinget recommendations")
     build.add_argument("--model-drafts", type=Path, help="a file of texts a language model wrote, one JSON object per line; each is checked by ogl_publish.modeltext")
     build.add_argument("--retrieved-at", help="when the packs were fetched")
     build.add_argument("--out", type=Path, required=True, help="the folder that holds builds")

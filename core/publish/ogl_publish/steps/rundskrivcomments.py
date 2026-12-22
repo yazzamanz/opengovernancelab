@@ -81,7 +81,17 @@ NAV_STATEMENTS = Publisher(
     licence=None, attribution=NAV.attribution,
     # On 22 Dec 2026 Nav listed 128 tolkningsuttalelser with a text of their own, and they gave 226 rows.
     fewest_pages=100, fewest_rows=100, not_here="the words of the letters, and those that name no law beside the number", letters=True)
-DOCUMENTS = (UDIR, NAV, NAV_STATEMENTS)
+# The ministries' circulars are on regjeringen.no, which refuses programs, and the project does not get around that. These few were looked up one by
+# one by an AI session on 22 Dec 2026 with its web reading tool, which gave stored copies of the pages. It wrote down which sections each names, under
+# which heading. The passages are therefore the session's list of citations ("helse- og omsorgstjenesteloven § 3-8") and not the circular's sentences;
+# each record says which model read it (``generated_by``), and from a copy of which day where the tool said so. Nobody has checked them.
+CIRCULARS_FILE = Path(__file__).parent / "data" / "ministry_circulars.jsonl"
+CIRCULARS_LISTED = 1769  # on regjeringen.no's own list, in the newest copy read on 22 Dec 2026
+MINISTRIES = Publisher(
+    input="ministry_circulars", issuer="departementene", address_start="https://www.regjeringen.no/", source="regjeringen",
+    licence=None, attribution="Kilde: departementene, regjeringen.no",
+    fewest_pages=9, fewest_rows=80, not_here=f"all but these few of the {CIRCULARS_LISTED} circulars on the ministries' list; places where a circular names a section in passing; the circulars' own words")
+DOCUMENTS = (UDIR, NAV, NAV_STATEMENTS, MINISTRIES)
 
 RUNDSKRIV_COMMENT = Table(
     name="rundskriv_comment", sources=(INPUT,),
@@ -190,7 +200,7 @@ def _pages(build: Build, publisher: Publisher, linker: citedin.Linker, options: 
             tied_documents.add(page["document_url"])
             number, anchor = tie["section_id"].split(":", 2)[1:]
             rows.append({
-                "id": f"{page['id']}:{number}:{anchor}", "input": publisher.input, "issuer": publisher.issuer,
+                "id": f"{page['id']}:{number}:{anchor}", "input": publisher.input, "issuer": page.get("ministry") or publisher.issuer,
                 "rundskriv": page["document_url"].partition("#")[0].rstrip("/").rsplit("/", 1)[-1], "rundskriv_title": page["document_title"],
                 "chapter_heading": page["page_title"] if page["page_url"] != page["document_url"] else None,
                 "document_id": tie["document_id"], "section_id": tie["section_id"], "heading": tie["heading"] or page["page_title"],
