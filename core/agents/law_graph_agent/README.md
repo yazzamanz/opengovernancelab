@@ -56,13 +56,13 @@ On the pinned pack: 15,177 notes in 580 laws (the nynorsk file of the Constituti
 
 ## How old the law data is
 
-Lovdata rebuilds its public packs every night under the same file name. One day after the current pin, the
+Lovdata rebuilds its public packs every night under the same file name. One day after the pin of 16 and 18 December 2026, the
 laws pack had 13 new and 38 changed files, and the regulations pack 33 new, 2 removed and 2 changed.
 
 - **The pin is renewed by hand, not on a schedule.** It changes when someone updates the checksums below in a
   pull request. Until then every build reads the pinned packs, however old they are.
 - **The date of a pack is read from the pack** (`law_graph_agent/packs.py`): the time of the newest file in
-  it. For the pinned packs that is 16 December 2026 (laws) and 18 December 2026 (regulations). For the laws
+  it. For the pinned packs that is 22 December 2026 for both. For the laws
   pack it agrees to the minute with `lastModified` in Lovdata's list at
   `https://api.lovdata.no/v1/publicData/list` on the day it was pinned.
 - **Where the date goes:** `meta.pack_dates` in the combined graph, `laws_pack_date` and
@@ -76,10 +76,10 @@ A change in the law after the pack date is not in any figure this project shows.
 GitHub Actions (`.github/workflows/tests.yml`) pins the Lovdata packs with
 exact SHA-256 digests (no cache `restore-keys`):
 
-- Laws: `NLOD_PACK` / `NLOD_PACK_SHA256` (currently `433ebd31…`) for
+- Laws: `NLOD_PACK` / `NLOD_PACK_SHA256` (currently `2668bc57…`) for
   `gjeldende-lover.tar.bz2`.
 - Regulations: `NLOD_FORSKRIFT_PACK` / `NLOD_FORSKRIFT_PACK_SHA256`
-  (currently `22f34550…`) for `gjeldende-sentrale-forskrifter.tar.bz2`.
+  (currently `621e94d7…`) for `gjeldende-sentrale-forskrifter.tar.bz2`.
 
 When Lovdata publishes a new pack and CI fails the checksum check:
 
