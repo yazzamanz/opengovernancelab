@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8"><pre id="out"></pre><script>
+// Reads the short note and the whole note as the page gives them to the clipboard (issue #463).
+const out = {}, frame = document.createElement("iframe"); frame.style.cssText = "width:1400px;height:900px";
+const wait = async (test, what) => { for (let i = 0; i < 400; i++) { if (test()) return; await new Promise(r => setTimeout(r, 25)); } throw new Error("waited for " + what); };
+const at = s => frame.contentDocument && frame.contentDocument.querySelector(s);
+const PAGES = JSON.parse(decodeURIComponent(location.hash.slice(1)));
+async function run() {
+  for (const [name, hash] of Object.entries(PAGES)) {
+    frame.remove(); await new Promise(r => { frame.onload = r; frame.src = "index.html?" + name + "#" + hash; document.body.append(frame); });
+    await wait(() => at("#view .takeaway"), name);
+    const w = frame.contentWindow, copied = [];
+    Object.defineProperty(w.navigator, "clipboard", { configurable: true, value: { writeText: async t => { copied.push(t); }, write: async items => { copied.push(await (await items[0].getType("text/plain")).text(), await (await items[0].getType("text/html")).text()); } } });
+    const press = async words => { copied.length = 0; [...w.document.querySelectorAll(".takeaway button")].find(b => b.textContent === words).click(); await wait(() => copied.length, words); return [...copied]; };
+    const short = await press("Kopier kort notat"), all = await press("Kopier alt på siden");
+    out[name] = { short: short[0], shortHtml: short[1] || "", all: all[0], allHtml: all[1] || "" };
+  }
+}
+run().catch(e => { out.error = String(e); }).finally(() => { document.getElementById("out").textContent = JSON.stringify(out); });
+</script>
