@@ -4,23 +4,27 @@ The input is a file of drafts, one JSON object per line. No model is called: the
 that passes is one row of ``model_text``. A draft that fails one check is left out whole, and the build's notes give
 its id and the reasons, never its words. A draft that is not marked as rule 4 in AGENTS.md asks stops the build.
 
+The drafts can come in several files; ``lines_of`` reads them as one. Lines of kind ``duty_find`` are not text but a section a
+model pointed at, and are for ``steps.moreduties``.
+
 ``guard`` runs last in every build, with or without drafts: a table that carries ``generated_by`` is text or a value a
-model made, and only ``model_text`` may, so a later step cannot take model text past the gate.
+model made, and only ``model_text`` may, so a later step cannot take model text past the gate. ``CHECKED_ELSEWHERE``
+names the exceptions, each with the hard check that holds its marking; without that check, passed, it is stopped too.
 """
 
 from __future__ import annotations
 
-import json
 from collections import Counter
 from collections.abc import Mapping
-from pathlib import Path
 from typing import Any
 
 from ..build import Build
 from ..modeltext import OUTCOMES, REVIEW_STATUS, Sources, check_draft, mark, marking_faults
 from ..tables import Column, Table
+from .moreduties import MARKING, is_find, lines_of
 
 INPUT = "model_drafts"
+CHECKED_ELSEWHERE = {"more_duty": MARKING}
 
 MODEL_TEXT = Table(
     name="model_text", sources=(INPUT, "law_graph"),
@@ -42,8 +46,13 @@ MODEL_TEXT = Table(
 TABLES = (MODEL_TEXT,)
 
 
+def input_names(files: int) -> list[str]:
+    """The names of the inputs when the drafts come in that many files."""
+    return [INPUT if n == 1 else f"{INPUT}_{n}" for n in range(1, files + 1)]
+
+
 def run(build: Build, options: Mapping[str, Any]) -> None:
-    drafts = [json.loads(line) for line in Path(build.input(INPUT).path).read_text("utf-8").splitlines() if line.strip()]
+    drafts = [line for line in lines_of(build) if not is_find(line)]
     sources = Sources.of(build.rows("document"), build.rows("section"))
     rows, refused, badly_marked = [], [], []
     for number, draft in enumerate(drafts, start=1):
@@ -80,5 +89,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
 
 
 def guard(build: Build, options: Mapping[str, Any]) -> None:
-    build.check_none("model text: no table but model_text carries generated_by, so none goes past the gate",
-                     sorted(name for name, table in build.tables.items() if name != MODEL_TEXT.name and any(c.name == "generated_by" for c in table.columns)))
+    passed = {c["check"] for c in build.checks if c["passed"]}
+    build.check_none("model text: no table but model_text carries generated_by without a check of its own, so none goes past the gate",
+                     sorted(name for name, table in build.tables.items() if name != MODEL_TEXT.name and any(c.name == "generated_by" for c in table.columns)
+                            and CHECKED_ELSEWHERE.get(name) not in passed))

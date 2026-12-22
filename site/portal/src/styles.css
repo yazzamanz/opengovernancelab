@@ -318,6 +318,7 @@
   .merke-ok::before { background: currentColor; }
   .merke-ikke-validert::before { background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
   .merke-utkast::before { background: transparent; }
+  .tag.merke-ki::before { border-radius: 0; transform: rotate(45deg); background: currentColor; width: .5em; height: .5em; }
   ul.legend { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 8px; } ul.legend .tag { margin-right: 10px; }
   .impact { border: 1px solid var(--infoline); background: var(--infobg); border-radius: 8px; padding: 18px 20px; }
   .impact h3 { margin: 4px 0 8px; font-size: 1.25rem; }

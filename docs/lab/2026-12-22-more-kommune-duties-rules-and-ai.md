@@ -1,0 +1,66 @@
+---
+title: "More kommune duties in laws and regulations: further word rules, and a reading by two AI models"
+type: lab
+date: 2026-12-22
+status: proposed
+source: "Lovdata's open packs gjeldende-lover (sha256 2668bc57…) and gjeldende-sentrale-forskrifter (sha256 621e94d7…), fetched 22 December 2026, NLOD 2.0"
+related:
+  issues: [122, 327, 375]
+  prs: [353, 476]
+---
+
+# More kommune duties: further rules, and a reading by AI
+
+**Of the sections that name a kommune and put a duty on one, the lists now have about 97 per cent in laws and 99 in regulations. The first reader alone has 52 and 45.** The figures rest on a key made by AI models. No lawyer has judged a section, and every row is unreviewed.
+
+## What was done
+
+1. **Further word rules** (`ogl_ontology.duties.otherwords`) for forms the first reader does not know: "Kommunen gir tillatelse", "Kommunen er ansvarlig for", "Fylkeskommunen er klageinstans", "kan ikke", and duties on bodies such as valgstyret. They add 138 sections of laws and 166 of regulations.
+2. **A reading by Opus 5.6** of all 4,407 sections that name a kommune or a body of one and that the first reader does not mark. It calls about three in ten a duty.
+3. **A second reading by Fable 5.2** of every section Opus called a duty or a borderline case, every section the new rules mark, and 240 Opus had said a clear no to. Fable was not told which was which.
+4. **Only sections both call a duty are used:** 1,152, of which 464 in laws and 688 in regulations. 559 of them are borderline by at least one of the two.
+
+The models and the question were chosen by the benchmark in [How well four AI models read Norwegian law](https://github.com/yazzamanz/opengovernancelab/pull/476) (PR #476). The rules were fixed before anyone who wrote them saw the test sample or an answer.
+
+| Not on the first list | Laws | Regulations |
+| --- | --- | --- |
+| Found by AI only | 332 | 529 |
+| Found by AI and the further rules | 132 | 159 |
+| Found by the further rules only | 6 | 7 |
+| **In all** | **470 in 113 laws** | **695 in 263 regulations** |
+
+## What was measured
+
+On the 400 sections of the shared sample, 200 of laws and 200 of regulations, drawn by hash and never read before. Each group is weighted to its size.
+
+| | Laws: found | Laws: right | Regulations: found | Regulations: right |
+| --- | --- | --- | --- | --- |
+| First reader | 52 % | 96 % | 45 % | 92 % |
+| With the further rules | 65 % | 97 % | 59 % | 92 % |
+| With the AI finds too | 97 % | 97 % | 99 % | 94 % |
+| The same, borderline cases left out | 100 % | 97 % | 100 % | 95 % |
+
+"Found" is the share of the sections with a duty that are marked. "Right" is the share of what is marked that has one.
+
+- **The further rules alone:** of all 304 sections they mark, Opus calls 297 a duty and Fable 292; both do so for 291.
+- **What Opus says no to:** Fable found 1 duty among the 240, a borderline one.
+- **Where the two disagree:** 127 sections. They are in `for_a_lawyer.json`, and on no list unless a rule found them.
+
+## What limits it
+
+- **The figures are probably too good.** The two models that found the sections are among the four that made the key, and Opus settled the 39 where the four differed. An error they share is not seen. A lawyer's reading of a drawn sample is the test that is missing.
+- **Sections that never name a kommune are not read.** Of 100 such sections, in documents with other kommune duties, 7 had a duty (PR #476). That would be some 670 sections, most of them in regulations, and the range is wide. Counted in, the lists would have roughly nine in ten of the duties in laws and seven in ten of those in regulations.
+- **Nearly half of the AI finds are borderline:** mostly limits on something the kommune may choose, or duties that hold only when it has chosen something. The page marks them. Whether they count is a question for a lawyer, and the answer moves the totals a lot.
+- A section is counted once however many duties it has. These are not the units of the outside counts (420/564 and 450/550), which are tasks.
+- Local regulations, delegations and instructions are not read.
+- The kind of duty, the reporting duties and the supervision list rest on the first reader's sections and do not cover the new ones.
+
+## How it stands in the data
+
+The new rows are in a table of their own, `more_duty`, and never in the first list or its counts. Each says whether rules or a model found it. A row by a model has both models, the day, the words of the section it points at, and "Funnet av KI" beside it on the page. The finds are stored in `core/publish/drafts/duty_finds.jsonl`; the build calls no model. When a section changes so that the words no longer stand in it, the find falls out by itself and is counted in the build's notes. It is not replaced until someone runs the reading again.
+
+One find was dropped before it was stored: the words the model quoted are in the section's heading and not in its text.
+
+## Files
+
+`core/ontology/lab/duty_other_words_test/` has every answer. `python core/ontology/lab/run_duty_other_words_test.py GRAPH.json` makes the figures again; those by the shared key need PR #476. The reading took 74 batches of up to 80 sections: about 4.8 million tokens for Opus and 2.0 million for Fable.

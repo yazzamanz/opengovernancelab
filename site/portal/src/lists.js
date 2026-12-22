@@ -156,6 +156,52 @@ function dutyTable(rows, name) {
     { head: "Status", value: () => "Ikke validert", cell: notReviewed },
   ].filter(Boolean), rows, { id: "plikt", label: "Avgrens på ord i paragrafen, setningen eller slaget", hint: "f.eks. et ord i setningen", empty: "Ingen kandidater passer med det du har skrevet." });
 }
+// Sections the first list lacks (issues #327, #375). A find by a language model never stands without the words that say so, with the
+// model and the day (r.mark), and never in the first list's count. The mark is a shape and words, not a colour alone.
+const byModel = r => r.found_by.includes("model"), byWords = r => r.found_by.includes("words");
+const foundByTag = r => [byModel(r) ? el("span", { class: "tag draft merke-ki" }, "Funnet av KI") : null, byWords(r) ? el("span", { class: "tag" }, "Funnet av ordregler") : null];
+const foundByWords = r => byModel(r) ? (byWords(r) ? "KI og ordregler" : "KI") : "ordregler";
+const moreRemarks = r => [r.borderline ? "grensetilfelle" : null, r.only_a_ban ? "bare en grense for hva kommunen kan gjøre" : null].filter(Boolean).join("; ");
+const moreWords = r => r.statements.length ? [...new Set(r.statements.map(st => st.sentence))] : [r.quote];
+function moreDutyTable(rows, name) {
+  return dataTable(name + ": flere paragrafer som kan legge en plikt på kommunen, funnet av KI eller av nye ordregler. Ingen rad er validert av en person.", [
+    { head: "Paragraf", value: r => sectionLabel(r.section_number, r.section_title), cell: r => link("section/" + enc(r.section_id), sectionLabel(r.section_number, r.section_title)) },
+    { head: "Kapittel", value: r => r.chapter_title },
+    { head: "Gjelder", value: r => LEVELS[r.levels] || r.levels },
+    { head: "Ordene i paragrafen", value: r => moreWords(r).join(" "), cell: r => moreWords(r).map(w => el("div", {}, "«" + w + "»")) },
+    { head: "Funnet av", value: foundByWords, cell: r => el("div", {}, foundByTag(r), r.generated_by ? el("div", { class: "soft" }, modelsOf(r)) : null) },
+    { head: "Merk", value: moreRemarks },
+    { head: "Status", value: () => "Ikke validert", cell: notReviewed },
+  ], rows, { id: "plikt-flere", label: "Avgrens på ord i paragrafen, eller på KI eller ordregler", hint: "f.eks. KI", empty: "Ingen paragrafer passer med det du har skrevet." });
+}
+function moreDutyItem(r) {
+  return el("li", {}, foundByTag(r), " ", el("span", { class: "tag" }, "gjelder " + (LEVELS[r.levels] || r.levels)), moreRemarks(r) ? el("span", { class: "tag warn" }, moreRemarks(r)) : null,
+    el("ul", {}, moreWords(r).map(w => el("li", { class: "soft" }, "«" + w + "»"))), r.mark ? el("p", { class: "soft" }, r.mark) : null);
+}
+// The models and the day, in the words of a table: the tag beside it says "Funnet av KI", and the row "Ikke validert". On the section page r.mark says it whole.
+const modelsOf = r => r.generated_by.model + " " + r.generated_by.version + ", " + day(r.written_on) + "; " + r.confirmed_by.model + " " + r.confirmed_by.version + " er enig";
+const moreAddress = kind => "more-duties" + (kind === "law" ? "" : "/forskrift");
+async function moreDutiesView(asked) {
+  const kind = asked === "forskrift" ? "forskrift" : "law", words = DUTY_KIND[kind], list = el("ol", { class: "list" }), wrap = el("div", {}, list);
+  const load = async (after, button) => {
+    const body = await api("/more-duties", { limit: 100, after, kind });
+    list.append(...body.data.map(r => el("li", {}, link("duties-doc/" + enc(r.document_id), docName(r.title, r.short_title)), " ", inForceTag(r.in_force_state, r.in_force_next, kindOfId(r.document_id)),
+      el("div", { class: "soft" }, number(r.found) + (r.found === 1 ? " paragraf" : " paragrafer") + " · " + number(r.found_by_a_model) + " funnet av KI, " + number(r.found_by_words) + " av ordregler"))));
+    if (button) button.remove();
+    const next = more(body, load); if (next) wrap.append(next);
+    return body;
+  };
+  const body = await load(null, null), p = body.page;
+  visit("Flere pliktkandidater (utkast)");
+  show(trailBar(), el("p", {}, el("span", { class: "tag draft merke-utkast" }, "Første utkast"), p.found_by_a_model ? el("span", { class: "tag draft merke-ki" }, "Funnet av KI") : null, notReviewed()),
+    el("p", { class: "overline" }, words.over), el("h1", { class: "small" }, "Flere paragrafer i " + (kind === "law" ? "lov" : "sentrale forskrifter") + " som kan legge en plikt på kommunen"),
+    el("p", { class: "lead" }, number(p.found) + " paragrafer i " + number(p[words.total]) + " " + words.plural + " kan legge en plikt på kommunen, men står ikke på den første listen. "
+      + (p.found_by_a_model ? "KI har funnet " + number(p.found_by_a_model) + " av dem, og nye ordregler " + number(p.found_by_words) + "; noen er funnet av begge. " + number(p.borderline) + " er grensetilfeller. " : "De er funnet av nye ordregler. ")
+      + "Ingen er validert av en person."),
+    el("p", {}, "Vis: ", kind === "law" ? el("strong", {}, "lover") : link(moreAddress("law"), "lover"), " · ", kind === "forskrift" ? el("strong", {}, "sentrale forskrifter") : link(moreAddress("forskrift"), "sentrale forskrifter")),
+    el("p", {}, link(words.address, "Se den første listen")), reviewIt(), caveats(body), el("h2", { class: "small" }, kind === "law" ? "Lov for lov" : "Forskrift for forskrift"), wrap);
+  foot(body);
+}
 // Laws and central regulations are two lists: how often the program is right was counted apart, and the two are never added.
 const DUTY_KIND = {
   law: { address: "duties", over: "Mulige kommuneplikter i lov", title: "Paragrafer i lov som kan legge en plikt på kommunen", plural: "lover", total: "laws", back: "Tilbake til alle lover",
@@ -194,28 +240,32 @@ async function dutiesView(asked) {
     const next = more(body, load); if (next) wrap.append(next);
     return body;
   };
-  const body = await load(null, null);
+  const body = await load(null, null), others = await api("/more-duties", { limit: 1, kind }).catch(() => null);   // null when the build has none
   visit(kind === "law" ? "Pliktkandidater (utkast)" : "Pliktkandidater i forskrift (utkast)");
   show(trailBar(), el("p", {}, el("span", { class: "tag draft merke-utkast" }, "Første utkast"), notReviewed()),
     el("p", { class: "overline" }, words.over), el("h1", { class: "small" }, words.title),
     el("p", { class: "lead" }, number(body.page.candidates) + " paragrafer i " + number(body.page[words.total]) + " " + words.plural + " er funnet av et program som leter etter «kommunen skal», «kommunestyret skal», «barnevernstjenesten skal» og lignende. Ingen av dem er validert av en person. Listen er et utkast til gjennomgang, ikke en oversikt over pliktene." + (words.misses || "")),
+    others && others.page.found ? el("p", {}, others.page.found_by_a_model ? el("span", { class: "tag draft merke-ki" }, "Funnet av KI") : null, link(moreAddress(kind), "Se " + number(others.page.found) + " paragrafer til som ikke er med her"),
+      others.page.found_by_a_model ? ", de fleste funnet av KI. Ingen er validert." : ", funnet av nye ordregler. Ingen er validert.") : null,
     el("p", {}, "Vis: ", kind === "law" ? el("strong", {}, "lover") : link(DUTY_KIND.law.address, "lover"), " · ", kind === "forskrift" ? el("strong", {}, "sentrale forskrifter") : link(DUTY_KIND.forskrift.address, "sentrale forskrifter")),
     el("p", {}, link("supervision", "Se paragrafer som kan gi staten tilsyn med kommunen")), reviewIt(), caveats(body), dutyKinds(body.page), dutyCounts(kind, body.page), el("h2", { class: "small" }, kind === "law" ? "Lov for lov" : "Forskrift for forskrift"), wrap);
   foot(body);
 }
 async function dutiesDocument(id) {
-  const [doc, body] = await Promise.all([api("/documents/" + enc(id)), all("/documents/" + enc(id) + "/duties")]);
-  const d = doc.data;
+  const [doc, body, others] = await Promise.all([api("/documents/" + enc(id)), all("/documents/" + enc(id) + "/duties"), all("/documents/" + enc(id) + "/more-duties").catch(() => null)]);
+  const d = doc.data, further = others && others.data.length ? others : null;
   visit(short(docName(d.title, d.short_title), 24) + " · pliktkandidater");
   show(trailBar(), el("p", {}, el("span", { class: "tag draft merke-utkast" }, "Første utkast"), notReviewed(), " ", inForceTag(d.in_force_state, d.in_force_next, d.kind, d.in_force_decree || d.in_force_decrees)),
     el("p", { class: "overline" }, "Paragrafer som kan legge en plikt på kommunen"), el("h1", { class: "small" }, docName(d.title, d.short_title)),
-    el("p", { class: "lead" }, number(body.data.length) + " av " + number(d.sections) + " paragrafer er kandidater. Setningen programmet reagerte på, står i hver rad. Ingen er validert av en person."),
+    el("p", { class: "lead" }, number(body.data.length) + " av " + number(d.sections) + " paragrafer er kandidater. Setningen programmet reagerte på, står i hver rad. " + (further ? "I tillegg har KI og nye ordregler funnet " + number(further.data.length) + (further.data.length === 1 ? " paragraf" : " paragrafer") + ", i egen tabell nederst. " : "") + "Ingen er validert av en person."),
     el("p", {}, link("document/" + enc(id), d.kind === "law" ? "Åpne loven" : "Åpne forskriften"), " · ", link(DUTY_KIND[kindOfId(id)].address, DUTY_KIND[kindOfId(id)].back)), atLovdata(d),
     dutyNote(id),
     caveats(body),
     el("p", { class: "soft" }, "Rekkefølgen er din egen: tabellen sorterer på det du velger, og vurderer ingenting. Slaget er satt av faste regler over ordene i setningen, ikke av en person."),
-    dutyTable(body.data, docName(d.title, d.short_title)));
-  foot(body);
+    body.data.length ? dutyTable(body.data, docName(d.title, d.short_title)) : el("p", {}, "Det første programmet har ikke funnet noen kandidater her."),
+    further ? el("section", { class: "group", id: "flere-plikter" }, el("h2", { class: "small" }, "Flere paragrafer, funnet av KI eller nye ordregler (" + number(further.data.length) + ") ", notReviewed()),
+      el("p", {}, "Disse står for seg fordi de er funnet på en annen måte. Der KI har funnet paragrafen, står modellen og datoen i raden, og ordene er paragrafens egne."), caveats(further), moreDutyTable(further.data, docName(d.title, d.short_title))) : null);
+  foot(body, ...(further ? [further] : []));
 }
 
 // ---- the state's supervision of a kommune (issue #234): sections whose words name a kommune. A draft; no row is reviewed ----

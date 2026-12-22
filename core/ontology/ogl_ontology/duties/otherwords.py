@@ -146,7 +146,8 @@ def other_statements(text: str, document_id: str | None = None) -> list[dict[str
              "sentence": sentence_around(text, match.start(), match.end())} for match, order, form in taken]
 
 
-_WORTH_READING_RE = re.compile(r"kommun|fylkes|formannsk|styre|styresmakt|ordfør|barnevern|sosialtj|myndighet|helsestasj", re.IGNORECASE)
+# Every pattern asks for one of these. Text without them is passed over at once: a build reads some 90,000 sections.
+_WORTH_READING_RE = re.compile(r"kommun|fylkes|formannsk|valgstyre|stemmestyre|planstyresmakt|planmyndighet|bygningsmynd|ordfør|barnevern|sosialtj|helsestasj", re.IGNORECASE)
 
 
 def other_candidate(section_id: str, entry: Mapping[str, Any]) -> dict[str, Any] | None:
@@ -154,7 +155,8 @@ def other_candidate(section_id: str, entry: Mapping[str, Any]) -> dict[str, Any]
     text = text_of(entry)
     if not _WORTH_READING_RE.search(text):
         return None
-    statements = [{"paragraph": ordinal, "paragraph_kind": kind, **statement} for ordinal, kind, part in entry["paragraphs"] for statement in other_statements(part, entry["law"]["id"])]
+    statements = [{"paragraph": ordinal, "paragraph_kind": kind, **statement} for ordinal, kind, part in entry["paragraphs"] if _WORTH_READING_RE.search(part)
+                  for statement in other_statements(part, entry["law"]["id"])]
     if not statements:
         return None
     section, document = entry["section"], entry["law"]

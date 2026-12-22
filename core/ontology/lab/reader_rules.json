@@ -162,7 +162,13 @@
    "versions": [
     {
      "method_version": 1,
-     "rules": "cf9f18e0bac66f2af65c47f7961c7777f439a8e5e051a913c1ae3aeda3625ee0"
+     "rules": "cf9f18e0bac66f2af65c47f7961c7777f439a8e5e051a913c1ae3aeda3625ee0",
+     "same_answers": [
+      {
+       "rules": "2156adca105016b49c59f271ab1edfada1dc4a6b90a055b7d55334bdc1488052",
+       "checked": "On the packs of 22 December 2026 the 304 records before and after are equal, field for field; the change passes over text without any word the patterns ask for"
+      }
+     ]
     }
    ]
   }

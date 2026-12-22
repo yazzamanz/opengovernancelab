@@ -1618,6 +1618,72 @@ def section_duties(request: Request) -> Answer:
     return Answer([_duty(r) for r in rows], ("duty_candidate", "section"), statements=statements, caveats=(DUTIES_ARE, measured, DUTY_KINDS_ARE))
 
 
+MORE_DUTIES_ARE = (
+    "A row is a section of a law or a central regulation that may put a duty on a kommune or fylkeskommune and that is not on the first list of candidates. found_by says who found it: words "
+    "is a second set of written rules, for forms the first program does not know (\"Kommunen gir tillatelse\", \"er ansvarlig for\", \"kan ikke\"); model is a language model that read the section on "
+    "the day written_on, and a second model that read it again without being told the answer and agreed. The model's answer is stored; no model is called when the data is made or read. "
+    "Only sections that name a kommune or a body of one were read. borderline is true when a model says that the duty is only a limit on something the kommune may choose, or holds only when "
+    "it has chosen something, or that lawyers could differ. No row is reviewed, and no lawyer has judged a section: this is a draft for a person to go through.")
+MORE_DUTIES_MEASURED = (
+    "Measured on 22 December 2026 on 400 sections drawn from those that name a kommune, none read before. The key was made by four AI models and, where they differed, by one of them; no "
+    "lawyer has checked it, and the two models that found the rows are among the four, so the figures are probably too good. Of the sections with a duty, the first list has 52 per cent in laws and "
+    "45 per cent in regulations; with the second set of rules 65 and 59; with the models too 97 and 99. Of all that is then marked, 97 and 94 per cent are right by the same key. A duty in a section "
+    "that never names a kommune is not found: of 100 such sections, 7 had one, which would be some 670 sections, and the range is wide.")
+MORE_DUTIES_SUGGESTED = {"link_class": "suggested", "review_status": "unreviewed", "method": "kommune_duty_in_other_words, version 1; or a language model, named in generated_by",
+                         "meaning": "found by this project's program or by a language model from the words of the section; a candidate for a person to judge, never a statement of what the law requires"}
+MORE_DUTY_ROW = ('SELECT m.*, s.number AS section_number, s.title AS section_title, s.ordinal, d.title AS document_title, d.short_title AS document_short_title '
+                 'FROM "more_duty" AS m JOIN "section" AS s ON s.id = m.section_id JOIN "document" AS d ON d.id = m.document_id')
+
+
+def _has_more_duties(request: Request) -> None:
+    if not _has_table(request.db, "more_duty"):
+        raise ApiError(404, "this build has no further duty candidates")
+
+
+def _more_duty(row: dict[str, Any]) -> dict[str, Any]:
+    read = lambda value: json.loads(value) if isinstance(value, str) else value  # noqa: E731
+    return dict(row, **{name: read(row[name]) for name in ("found_by", "statements", "generated_by", "confirmed_by")}, only_a_ban=bool(row["only_a_ban"]),
+                borderline=None if row["borderline"] is None else bool(row["borderline"]), under_kommuneloven=bool(row["under_kommuneloven"]))
+
+
+_BY_WORDS, _BY_MODEL = ("SUM(m.method IS NOT NULL)", "SUM(m.generated_by IS NOT NULL)")
+
+
+def more_duties(request: Request) -> Answer:
+    """The laws, or the central regulations, with a section the first list lacks, most sections first."""
+    _has_more_duties(request)
+    kind = request.get("kind") or "law"
+    if kind not in DUTIES_BY_KIND:
+        raise ApiError(400, "kind must be law or forskrift")
+    start = _offset(request)
+    of_kind = 'FROM "more_duty" AS m JOIN "document" AS d ON d.id = m.document_id WHERE d.kind = ?'
+    rows = request.rows('SELECT m.document_id, d.title, d.short_title, d.sections, d.in_force_state, d.in_force_next, COUNT(*) AS found, '
+                        f"{_BY_WORDS} AS found_by_words, {_BY_MODEL} AS found_by_a_model {of_kind} GROUP BY m.document_id ORDER BY found DESC, m.document_id LIMIT ? OFFSET ?",
+                        (kind, request.limit + 1, start))
+    total = request.rows(f'SELECT COUNT(*) AS found, COUNT(DISTINCT m.document_id) AS {"laws" if kind == "law" else "regulations"}, COALESCE({_BY_WORDS}, 0) AS found_by_words, '
+                         f"COALESCE({_BY_MODEL}, 0) AS found_by_a_model, COALESCE(SUM(m.borderline), 0) AS borderline {of_kind}", (kind,))[0]
+    return Answer(rows[: request.limit], ("more_duty", "document"), statements=MORE_DUTIES_SUGGESTED, caveats=(MORE_DUTIES_ARE, MORE_DUTIES_MEASURED, CURRENT_LAW_ONLY),
+                  page={"limit": request.limit, "next_after": str(start + request.limit) if len(rows) > request.limit else None, **total})
+
+
+def document_more_duties(request: Request) -> Answer:
+    """The further candidates of one law or regulation, in the order of its text."""
+    _has_more_duties(request)
+    request.one("document", request.path_args["id"])
+    start = _offset(request)
+    rows = request.rows(MORE_DUTY_ROW + " WHERE m.document_id = ? ORDER BY s.ordinal LIMIT ? OFFSET ?", (request.path_args["id"], request.limit + 1, start))
+    return Answer([_more_duty(r) for r in rows[: request.limit]], ("more_duty", "section"), statements=MORE_DUTIES_SUGGESTED, caveats=(MORE_DUTIES_ARE, MORE_DUTIES_MEASURED),
+                  page={"limit": request.limit, "next_after": str(start + request.limit) if len(rows) > request.limit else None})
+
+
+def section_more_duties(request: Request) -> Answer:
+    """Whether a section is a further candidate: one row or none."""
+    _has_more_duties(request)
+    request.one("section", request.path_args["id"])
+    rows = request.rows(MORE_DUTY_ROW + " WHERE m.section_id = ?", (request.path_args["id"],))
+    return Answer([_more_duty(r) for r in rows], ("more_duty", "section"), statements=MORE_DUTIES_SUGGESTED, caveats=(MORE_DUTIES_ARE, MORE_DUTIES_MEASURED))
+
+
 def _screening(request: Request) -> tuple[str, bool, bool]:
     if not request.rows("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'document_indicator'"):
         raise ApiError(404, "this build has no counts for screening")
@@ -1937,6 +2003,17 @@ NORWEGIAN: dict[str, str] = {
         "paragrafer la 72 og 73 en plikt på en kommune (usikkerheten i anslaget er 81 til 96 prosent). Av 80 trukne paragrafer som nevner en kommune og ikke er merket, gjorde 21 og 24 "
         "det likevel. Regnet opp finner programmet under halvparten av paragrafene med en slik plikt, omtrent 44 til 47 prosent (usikkerhet 37 til 57). Listen mangler altså omtrent like "
         "mange paragrafer som den har. Delegeringer, instrukser og forskrifter som bare endrer andre regler, er ikke lest, og heller ikke lokale forskrifter."),
+    MORE_DUTIES_ARE: (
+        "En rad er en paragraf i en lov eller en sentral forskrift som kan legge en plikt på en kommune eller fylkeskommune, og som ikke står på den første listen over kandidater. found_by sier hvem som fant den: «words» "
+        "er et nytt sett faste ordregler, for former det første programmet ikke kjenner («Kommunen gir tillatelse», «er ansvarlig for», «kan ikke»). «model» er en språkmodell som leste paragrafen den dagen "
+        "som står i written_on, og en annen modell som leste den på nytt uten å få vite svaret, og var enig. Svaret er lagret; ingen modell blir spurt når dataene lages eller leses. "
+        "Bare paragrafer som nevner en kommune eller et organ i den, er lest. «Grensetilfelle» betyr at en av modellene sier at plikten bare er en grense for noe kommunen kan velge, at den bare gjelder når "
+        "kommunen har valgt noe, eller at jurister kan være uenige. Ingen rad er validert, og ingen jurist har vurdert en eneste paragraf: dette er et utkast en person må gå gjennom."),
+    MORE_DUTIES_MEASURED: (
+        "Målt 22. desember 2026 på 400 paragrafer trukket blant dem som nevner en kommune, og som ingen hadde lest før. Fasiten er laget av fire KI-modeller, og av én av dem der de var uenige. Ingen "
+        "jurist har kontrollert den, og de to modellene som fant radene, er blant de fire, så tallene er trolig for gode. Av paragrafene med en plikt har den første listen 52 prosent i lov og 45 prosent "
+        "i forskrift. Med de nye ordreglene er det 65 og 59, og med KI-modellene 97 og 99. Av alt som da er merket, er 97 og 94 prosent riktig etter samme fasit. En plikt i en paragraf som aldri nevner en "
+        "kommune, blir ikke funnet: Av 100 slike paragrafer hadde 7 en plikt. Det tilsvarer omtrent 670 paragrafer, og usikkerheten er stor."),
     DUTY_KINDS_ARE: (
         "Hver merket setning har fått et slag plikt og et nivå i resultatkjeden av faste regler over ordene (kind_of_duty_by_words, versjon 1), ikke av en person og ikke av en språkmodell. "
         "Hva slags plikt noe er, er en juridisk vurdering, og ingen jurist har sett på en eneste. Målt 22. desember 2026 av to KI-økter som leste hver for seg, den ene økten som skrev reglene, på 155 "
@@ -2108,6 +2185,10 @@ ROUTES: tuple[Route, ...] = (
           section_comments, (), ("rundskriv_comment",)),
     Route("/v1/documents/{id}/comments", "The sections of a document with a directorate's own comment, in the order of the document (issue #243)",
           document_comments, (), ("rundskriv_comment",)),
+    Route("/v1/more-duties", "Laws, or central regulations, with sections that may put a duty on a kommune and are not among the duty candidates: found by further word rules or by a language model, unreviewed (issues #327, #375)",
+          more_duties, (Param("kind", "law or forskrift; law when not given"), *PAGING), ("more_duty",)),
+    Route("/v1/documents/{id}/more-duties", "The further duty candidates of one law or regulation, in the order of its text", document_more_duties, PAGING, ("more_duty",)),
+    Route("/v1/sections/{id}/more-duties", "Whether a section is a further duty candidate, and who found it: one row or none", section_more_duties, (), ("more_duty",)),
     Route("/v1/reporting-duties", "Sections that may make a kommune report, document or keep a register: unreviewed candidates (issue #235)",
           reporting_duties, (Param("asks_for", "report, document or register; all when not given"), Param("recipient", "state or own_council: who the words name as the one who gets it"),
                              Param("kind", "law or forskrift; both when not given"), *PAGING), ("reporting_duty",)),

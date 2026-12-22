@@ -143,6 +143,8 @@ Routes: `/v1/duties` (laws by number of candidates, or central regulations with 
 
 What it is not: an overview of the duties of the kommuner; a list of all duties in regulations (`DUTIES_MEASURED_IN_REGULATIONS`: fewer than half are found); a reading of what a duty is about; a list of services. Review through the screen of issue #96 is not built.
 
+**Sections the first reader misses** (issues #327, #375) are in `more_duty`, made by `steps/moreduties.py`: further word rules run on the graph, and the stored finds of a language model in `core/publish/drafts/duty_finds.jsonl` (`--model-drafts`). The two are told apart on every row and are never added to the first list. What was measured, and what was not, is in `docs/lab/2026-12-22-more-kommune-duties-rules-and-ai.md`.
+
 ## Services of kommuner and their legal basis; the catalogue's services (issue #23, a draft)
 
 With `--service-types` and `--catalogue-services` the build has `service_type`, `service_type_basis` and `catalogue_service`.
