@@ -24,7 +24,7 @@ from ogl_publish.store import load
 
 from test_care_projection import built  # noqa: F401
 from test_portal_layout import CHROME, Quiet
-from test_publish import LAW, S1
+from test_publish import LAW, S1, S2
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "site" / "portal" / "src"
@@ -38,7 +38,8 @@ NAMES = sorted(set(re.findall(r'name === "([a-z-]+)"', ROUTER)) - {"utforsk", "f
 ARGS = {"search": "section/barnehage*", "section": S1, "document": LAW, "eu-act": "32016r0679", "lab": S1, "kommune": "0301", "changed-doc": LAW, "duties-doc": LAW,
         "service-type": "service_type:proving", "service-area": "service_area:proving", "service-area-kommune": "service_area:proving/0301", "law-decision": "vedtak-202627-001",
         "screening-doc": f"{LAW}/regulations_under", "form": "service:brreg:1", "screening": "forms"}
-VIEWS = [name + ("/" + ARGS[name] if name in ARGS else "") for name in NAMES] + ["", "finnes-ikke", "duties/forskrift"]
+WITH_DUTY = "section/" + S2   # a section the build has a duty candidate on: its page lists the candidate
+VIEWS = [name + ("/" + ARGS[name] if name in ARGS else "") for name in NAMES] + ["", "finnes-ikke", "duties/forskrift", WITH_DUTY]
 
 
 @pytest.fixture(scope="module")
@@ -81,6 +82,13 @@ def test_the_tab_says_the_views_heading_and_the_front_page_keeps_the_sites_title
     # Some views share a heading today: a law's page, its duty candidates and its changed sections are all headed by the law's
     # name, and the screening lists by one question. The tab cannot tell those apart yet; most views it can.
     assert len(set(titles)) >= 20
+
+
+def test_a_section_with_a_duty_candidate_is_shown_with_its_candidate(found):
+    """QA on PR 401: the section page failed wherever a section had a candidate, and no test opened such a page."""
+    assert found[WITH_DUTY]["h1"] != ["Det gikk ikke"] and found[WITH_DUTY]["duty"] is True
+    assert found["section/" + S1]["h1"] != ["Det gikk ikke"] and found["section/" + S1]["duty"] is False
+    assert found["duties-doc/" + LAW]["h1"] != ["Det gikk ikke"]
 
 
 def test_the_duty_candidates_of_laws_and_of_regulations_are_two_views_with_names_of_their_own(found):

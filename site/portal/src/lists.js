@@ -117,14 +117,20 @@ function dutyKinds(page) {
     table("Slag", page.kinds, "kind", DUTY_KINDS, DUTY_KIND_MEANS, true), table("Nivå", page.chain_levels, "chain_level", CHAIN_LEVELS, CHAIN_LEVEL_MEANS),
     el("p", { class: "soft" }, "Tallene er paragrafer av " + number(page.candidates) + " kandidater. En paragraf med setninger av flere slag er talt under hvert av dem, så radene kan ikke legges sammen. «Riktig i test» er hvor mange trukne setninger to KI-lesere ga samme slag som reglene; to tall betyr at de to var uenige. Nivået stemte i 119 og 126 av de 155 trukne setningene."));
 }
+function dutyItem(r) {
+  return el("li", {}, link("section/" + enc(r.section_id), sectionLabel(r.section_number, r.section_title)),
+    el("span", { class: "tag" }, "gjelder " + (LEVELS[r.levels] || r.levels)), r.also_states_a_right ? el("span", { class: "tag" }, "har også ord om en rettighet") : null,
+    r.every_statement_followed_by_not ? el("span", { class: "tag warn" }, "«ikke» rett etter verbet") : null,
+    el("ul", {}, r.statements.map(st => el("li", { class: "soft" }, "«" + st.sentence + "»", st.followed_by_not ? " (med «ikke» rett etter verbet)" : "", sentenceKind(st)))));
+}
 // The candidates of one document as the shared table (issue #302): a row per section, the sentences the program reacted to
-// in a column of their own, and "Ikke validert" on every row. What a column says in words is also what it is sorted and
+// in a column of their own, and "Ikke validert" on every row. (A section's own page lists its candidate with dutyItem, above.) What a column says in words is also what it is sorted and
 // narrowed on. The rows come in the document's own order, and that is the order until the reader chooses another.
 const dutyKindWords = r => [...new Set(r.statements.filter(st => st.kind).map(st => DUTY_KINDS[st.kind] + (st.chain_level === "unknown" ? "" : " (nivå: " + CHAIN_LEVELS[st.chain_level] + ")")))].join("; ");
 const dutyRemarks = r => [r.also_states_a_right ? "har også ord om en rettighet" : null, r.every_statement_followed_by_not ? "«ikke» rett etter verbet i hver setning" : null].filter(Boolean).join("; ");
 function dutyTable(rows, name) {
   const kinds = rows.some(r => r.statements.some(st => st.kind));   // a build from before the kinds has no such column
-  return dataTable("Paragrafer i " + name + " der et program har funnet ord som kan legge en plikt på kommunen. Ingen rad er validert av en person. Velg en overskrift for å sortere.", [
+  return dataTable(name + ": paragrafer der et program har funnet ord som kan legge en plikt på kommunen. Ingen rad er validert av en person. Velg en overskrift for å sortere.", [
     { head: "Paragraf", value: r => sectionLabel(r.section_number, r.section_title), cell: r => link("section/" + enc(r.section_id), sectionLabel(r.section_number, r.section_title)) },
     { head: "Kapittel", value: r => r.chapter_title },
     { head: "Gjelder", value: r => LEVELS[r.levels] || r.levels },

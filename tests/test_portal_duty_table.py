@@ -37,7 +37,8 @@ def cells(node):
 
 def test_the_table_has_a_caption_and_a_head_per_column_that_sorts():
     node = table()
-    assert "Ingen rad er validert av en person" in text(find(node, "caption")[0])
+    caption = text(find(node, "caption")[0])
+    assert "Ingen rad er validert av en person" in caption and caption.startswith("en lov: paragrafer der"), "the document's name stands first, so its capital is not in the middle of a sentence"
     heads = find(find(node, "thead")[0], "th")
     assert [text(h) for h in heads] == ["Paragraf", "Kapittel", "Gjelder", "Setningen programmet reagerte på", "Slag", "Merk", "Status"]
     assert all(h["attrs"]["scope"] == "col" and find(h, "button") for h in heads)
@@ -77,4 +78,26 @@ def test_the_documents_page_is_that_table_and_says_the_order_is_the_readers():
     view = LISTS[LISTS.index("async function dutiesDocument("):LISTS.index("// ---- the state's supervision")]
     assert "dutyTable(body.data, docName(d.title, d.short_title))" in view and "notReviewed()" in view
     assert "Rekkefølgen er din egen" in view and "vurderer ingenting" in view
-    assert "function dutyItem(" not in LISTS
+
+
+def test_the_section_page_still_has_its_own_renderer_for_a_candidate():
+    """The section's own page lists its candidate with dutyItem. The table did not replace it there (QA on PR 401: the
+    function was taken out while the section page still called it, and every such page failed)."""
+    explorer = (ROOT / "site" / "portal" / "src" / "explorer.js").read_text("utf-8")
+    assert "duty.data.map(dutyItem)" in explorer and "function dutyItem(" in LISTS
+    item = render("dutyItem", ROWS[0])
+    assert "Kommunen skal lage en plan." in text(item) and find(item, "a")[0]["attrs"]["href"] == "#section/section%3A2001-01-01-1%3Ap3"
+
+
+def test_every_function_a_view_hands_to_map_is_defined_in_the_pages_parts():
+    """A guard for the same fault anywhere: a name given to .map( or .forEach( must be a function or a constant of the page."""
+    import re
+    parts = "\n".join(path.read_text("utf-8") for path in sorted((ROOT / "site" / "portal" / "src").glob("*.js")))
+    handed = set(re.findall(r"\.(?:map|forEach|filter|some|every|find)\(([A-Za-z_$][\w$]*)\)", parts))
+    known = set(re.findall(r"(?:function\s+|const\s+|let\s+|,\s*)([A-Za-z_$][\w$]*)\s*(?:=|\()", parts)) | {"Boolean", "String", "Number", "encodeURIComponent", "decodeURIComponent"}
+    assert handed and sorted(handed - known) == []
+
+
+def test_sections_sort_by_their_number_and_not_letter_by_letter():
+    core = (ROOT / "site" / "portal" / "src" / "core.js").read_text("utf-8")
+    assert 'localeCompare(String(y), "nb", { numeric: true })' in core
