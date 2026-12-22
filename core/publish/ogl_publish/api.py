@@ -1502,6 +1502,40 @@ def comments_say(db: Any) -> tuple[dict[str, Any], tuple[str, ...]]:
     return (COMMENTS_AND_GUIDANCE, (COMMENTS_ARE, GUIDANCE_IS)) if has_guidance else (ASSERTED, (COMMENTS_ARE,))
 
 
+NOT_READ_NAMED = 10  # titles in the caveat; the build's notes have them all
+
+
+def _not_read(db: Any) -> list[tuple[str, str, str]]:
+    """The caveat in English, Norwegian and short Norwegian for each source with pages on its lists that this build could not read."""
+    said: list[tuple[str, str, str]] = []
+    for name, notes in (manifest_of(db)["notes"].get("guidance") or {}).items():
+        pages = notes.get("pages_not_read") or []
+        if not pages:
+            continue
+        titles = "; ".join(p["title"] or p["document_url"] for p in pages[:NOT_READ_NAMED])
+        more = len(pages) - NOT_READ_NAMED
+        letters = name.endswith("_statements")
+        said.append((f"{len(pages)} of the pages on {notes['issuer']}'s list of {'letters of interpretation' if letters else 'rundskriv and guides'} could not be read when the data was "
+             f"fetched, so they are missing here: {titles}{f'; and {more} more' if more > 0 else ''}. That says nothing about the documents themselves.",
+            f"{len(pages)} av sidene på listen over {'tolkningsuttalelser' if letters else 'rundskriv og veiledere'} fra {notes['issuer']} kunne ikke leses da dataene ble hentet, "
+            f"og mangler derfor her: {titles}{f'; og {more} til' if more > 0 else ''}. Det sier ingenting om dokumentene selv.",
+            f"{len(pages)} av {'tolkningsuttalelsene' if letters else 'sidene'} fra {notes['issuer']} kunne ikke leses og mangler her; det sier ingenting om dem."))
+    return said
+
+
+def comments_not_read(db: Any) -> dict[str, str]:
+    """A caveat, English to Norwegian, for each source with pages on its lists that this build could not read (issue #152).
+
+    Such a page is missing from every section it cites. The caveat says so and says nothing else of the document.
+    """
+    return {english: norwegian for english, norwegian, _ in _not_read(db)}
+
+
+def comments_not_read_short(db: Any) -> dict[str, str]:
+    """The same caveats, English to their short Norwegian form (issue #415)."""
+    return {english: short for english, _, short in _not_read(db)}
+
+
 def section_comments(request: Request) -> Answer:
     """The directorates' comments to one section, in their own words, and the documents that name it."""
     if not request.rows("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'rundskriv_comment'"):
@@ -1509,7 +1543,9 @@ def section_comments(request: Request) -> Answer:
     request.one("section", request.path_args["id"])
     rows = request.rows('SELECT * FROM "rundskriv_comment" WHERE section_id = ? ORDER BY issuer, rundskriv, id', (request.path_args["id"],))
     statements, caveats = comments_say(request.db)
-    return Answer(rows, ("rundskriv_comment",), statements=statements, caveats=caveats)
+    not_read = comments_not_read(request.db)
+    return Answer(rows, ("rundskriv_comment",), statements=statements, caveats=(*caveats, *not_read), norwegian=not_read,
+                  norwegian_short=comments_not_read_short(request.db))
 
 
 # The sections of one document that have a comment, in the order of the document: where each comment is, not its words.
@@ -1525,8 +1561,9 @@ def document_comments(request: Request) -> Answer:
     request.one("document", request.path_args["id"])
     rows = request.rows(DOCUMENT_COMMENT_ROW, (request.path_args["id"],))
     statements, caveats = comments_say(request.db)
-    return Answer(rows, ("rundskriv_comment",), statements=statements, caveats=caveats,
-                  page={"comments": len(rows), "sections": len({r["section_id"] for r in rows})})
+    not_read = comments_not_read(request.db)
+    return Answer(rows, ("rundskriv_comment",), statements=statements, caveats=(*caveats, *not_read), norwegian=not_read,
+                  norwegian_short=comments_not_read_short(request.db), page={"comments": len(rows), "sections": len({r["section_id"] for r in rows})})
 
 
 def _has_duties(request: Request) -> None:
