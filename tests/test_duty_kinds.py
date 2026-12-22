@@ -102,7 +102,7 @@ def test_the_page_shows_the_kinds_beside_the_total_with_the_unit_and_the_test():
             "chain_levels": [{"chain_level": "input", "candidates": 3}, {"chain_level": "unknown", "candidates": 9}]}
     node = render("dutyKinds", page)
     rows = [[text(c) for c in find(r, "th") + find(r, "td")][:3] for r in find(node, "tr")]
-    assert rows[0] == ["Slag", "Paragrafer", "Riktig i test"] and ["norm", "3", "5 og 13 av 15"] in rows and ["ukjent", "9", "8 av 15"] in rows
+    assert rows[0] == ["Slag", "Paragrafer", "Riktig i test"] and ["norm et antall eller en størrelse er satt", "3", "5 og 13 av 15"] in rows and ["ukjent ingen regel leste setningen", "9", "8 av 15"] in rows
     assert "Ikke validert" in text(node) and "paragrafer av 12 kandidater" in text(node) and "kan ikke legges sammen" in text(node)
 
 

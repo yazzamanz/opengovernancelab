@@ -110,9 +110,9 @@ const sentenceKind = st => !st.kind ? "" : st.kind === "unknown" ? " Slag: ukjen
 function dutyKinds(page) {
   if (!(page.kinds || []).some(r => r.kind !== "unknown" && r.candidates)) return null;   // a build from before the kinds
   const tested = r => !r.read_in_test ? "" : r.right_in_test[0] === r.right_in_test[1] ? r.right_in_test[0] + " av " + r.read_in_test : r.right_in_test[0] + " og " + r.right_in_test[1] + " av " + r.read_in_test;
-  const table = (head, rows, name, words, means, test) => el("div", { class: "figures-wrap" }, el("table", { class: "figures" },
-    el("thead", {}, el("tr", {}, el("th", { scope: "col" }, head), el("th", { scope: "col" }, "Paragrafer"), test ? el("th", { scope: "col" }, "Riktig i test") : null, el("th", { scope: "col" }, "Hva det betyr"))),
-    el("tbody", {}, rows.map(r => el("tr", {}, el("th", { scope: "row" }, words[r[name]]), el("td", {}, number(r.candidates)), test ? el("td", {}, tested(r)) : null, el("td", {}, means[r[name]]))))));
+  const table = (head, rows, name, words, means, test) => el("div", { class: "figures-wrap" }, el("table", { class: "figures explained" },
+    el("thead", {}, el("tr", {}, el("th", { scope: "col" }, head), el("th", { scope: "col" }, "Paragrafer"), test ? el("th", { scope: "col" }, "Riktig i test") : null)),
+    el("tbody", {}, rows.map(r => el("tr", {}, el("th", { scope: "row" }, words[r[name]], " ", el("span", { class: "soft" }, means[r[name]])), el("td", {}, number(r.candidates)), test ? el("td", {}, tested(r)) : null)))));
   return el("section", { class: "group" }, el("h2", { class: "small" }, "Hva slags plikter"), el("p", {}, notReviewed(), " Slag og nivå er satt av faste regler over ordene i setningen, ikke av en person."),
     table("Slag", page.kinds, "kind", DUTY_KINDS, DUTY_KIND_MEANS, true), table("Nivå", page.chain_levels, "chain_level", CHAIN_LEVELS, CHAIN_LEVEL_MEANS),
     el("p", { class: "soft" }, "Tallene er paragrafer av " + number(page.candidates) + " kandidater. En paragraf med setninger av flere slag er talt under hvert av dem, så radene kan ikke legges sammen. Innsats styrer kommunen mest, tjeneste minst. «Riktig i test» er hvor mange trukne setninger to KI-lesere ga samme slag som reglene; to tall betyr at de to var uenige."));

@@ -34,6 +34,25 @@ Weighed by how many sentences each kind has, 0.72 (builder) and 0.69 (second rea
 
 The level: `activity` was right in 76 of 80 by both readers, `service` in 14 of 19, `input` in 19 and 27 of 30. Where the rules said `unknown`, the readers found a level in 16 and 17 of 26.
 
+## The overview
+
+Candidates (sections) of each kind. A section with sentences of two kinds is counted under both, and laws and regulations are not added.
+
+| | Laws (514) | Regulations (719) |
+| --- | --- | --- |
+| Task | 199 | 200 |
+| Right | 20 | 5 |
+| Norm | 2 | 9 |
+| Competence | 15 | 21 |
+| Process | 197 | 348 |
+| Documentation | 29 | 76 |
+| Organisation | 39 | 30 |
+| Plan | 36 | 12 |
+| Supervision | 20 | 30 |
+| Appeal | 0 | 6 |
+| Unknown only | 64 | 113 |
+| **Level** input / activity / service / unknown only | 17 / 280 / 140 / 115 | 30 / 448 / 111 / 169 |
+
 ## What goes wrong
 
 - **Task is the weak kind.** "Sørge for" stands before almost anything. Of the 7 wrong by both readers, 4 are procedure ("sørgje for at eigarar blir gjort kjent med vedtaket"), 2 organisation and 1 cut off.
