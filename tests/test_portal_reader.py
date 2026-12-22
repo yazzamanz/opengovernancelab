@@ -349,6 +349,11 @@ def test_the_lab_and_the_page_for_a_kommune_say_what_they_are_and_work_nothing_o
     lab = page[page.index("async function labHome()"):page.index("// ---- for a kommune")]
     for word in ("innsparing du", "sparer", "besparelse", "anbefal", "forslag til"):
         assert word not in lab.lower()
+    start = page.index("// ---- for a kommune")
+    kommune = page[start:page.index("\n// ----", start + 10)]
+    assert "async function kommuneView(" in kommune
+    for word in ("innsparing du", "sparer", "besparelse"):
+        assert word not in kommune.lower()
 
 
 def test_a_view_can_be_taken_along_as_a_note_and_as_a_brief_for_the_readers_own_assistant():

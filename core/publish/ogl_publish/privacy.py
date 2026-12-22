@@ -58,6 +58,8 @@ FEATURES = {"feature", "features"}  # where a model or a method lists what it re
 
 # (table or file, field) -> what it names. The contract has the same rows, under "Fields that could be about a person".
 _BODY = "the public body that owns the form or is responsible for the service"
+_MANAGES = "the public body that manages a reporting duty"
+_REPORTS_AT = "the web address where a reporting duty is met"
 _KOMMUNE = "a kommune, by SSB's name for it"
 _WEB = "the web address of the form"
 _COMMENT = "a directorate's own comment to a section, from its published rundskriv"
@@ -72,6 +74,10 @@ NAMED: dict[tuple[str, str], str] = {
     ("data/form_links.json", "owner_name"): _BODY,
     ("table form", "web_address"): _WEB,
     ("data/forms.json", "web_address"): _WEB,
+    ("table kor_duty", "owner_name"): _MANAGES,
+    ("data/kor_duties.json", "owner_name"): _MANAGES,
+    ("table kor_duty", "web_address"): _REPORTS_AT,
+    ("data/kor_duties.json", "web_address"): _REPORTS_AT,
     ("table service_area_cost_kommune", "region_name"): _KOMMUNE,
     ("data/service_areas.json", "region_name"): _KOMMUNE,
     ("table rundskriv_comment", "comment"): _COMMENT,
@@ -100,6 +106,8 @@ ADDRESSES: dict[str, str] = {
     "data/explore.json": _LAW,
     "table duty_candidate": _LAW,
     "data/duties.json": _LAW,
+    "table kor_duty": "the purpose of a reporting duty, as Kommunalt rapporteringsregister writes it",
+    "data/kor_duties.json": "the purpose of a reporting duty, as Kommunalt rapporteringsregister writes it",
     "table reporting_duty": _LAW,
     "data/reporting_duties.json": _LAW,
     "table supervision_power": _LAW,
