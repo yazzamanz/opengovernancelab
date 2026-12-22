@@ -5,63 +5,63 @@ const day = text => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(text || ""); ret
 const REPO = "https://github.com/yazzamanz/opengovernancelab";
 const ISSUES = REPO + "/issues/";
 const NOW = [
-  { over: "Verdieksempel 1 · grunnlag for konsekvensanalyse", title: "Hva viser til en paragraf?", roles: ["utreder", "jurist"],
+  { thing: "lover", title: "Hva viser til en paragraf?", roles: ["utreder", "jurist"],
     text: "Velg en paragraf og se hvilke forskrifter som har hjemmel i den, og hvilke andre bestemmelser som viser til den.",
     go: ["section/" + encodeURIComponent("section:1967-02-10-0:kapittel-6-paragraf-1"), "Se eksempel: forvaltningsloven § 28"],
     limits: "Dekker gjeldende lover og sentrale forskrifter. Rundskriv, rettsavgjørelser og forarbeider er ikke med." },
-  { over: "Verdieksempel 3 · EØS-regelverk", title: "Hvilke EU-rettsakter nevner regelverket?", roles: ["utreder"],
+  { thing: "lover", title: "Hvilke EU-rettsakter nevner regelverket?", roles: ["utreder"],
     text: "Se hvilke lover og forskrifter som lenker til en EU-rettsakt, og hvilke av dem som selv sier at de gjennomfører den. De fleste lenkene bare nevner rettsakten.",
     go: ["eu-act/32016r0679", "Se eksempel: personvernforordningen"],
     limits: "Opplysningen er dokumentets egen og er ikke kontrollert mot EØS-avtalen. Hvilken artikkel en paragraf gjennomfører, er ikke kartlagt." },
-  { over: "Verdieksempel 2 · første steg", title: "Søk i lovteksten",
+  { thing: "lover", title: "Søk i lovteksten",
     text: "Søk etter ord i alle paragrafer eller i titler, og gå rett til paragrafen.",
     go: ["search/section/" + encodeURIComponent("rett til plass i barnehage"), "Se eksempel: rett til plass i barnehage"],
     limits: "Søket finner ord, ikke mening, og skriver ingen svar. Et treff er alltid tekst fra kilden." },
-  { over: "Paragrafens historikk", title: "Hva har endret en paragraf?", roles: ["storting", "utreder"],
+  { thing: "lover", title: "Hva har endret en paragraf?", roles: ["storting", "utreder"],
     text: "Se hvilke lover som har endret en paragraf, nyeste først, slik Lovdata oppgir det i noten under paragrafen. For lover fra 2001 står proposisjonen, innstillingen og Stortingets lovvedtak ved siden av.",
     go: ["section/" + encodeURIComponent("section:2005-06-17-64:kapittel-4-paragraf-6"), "Se eksempel: barnehageloven § 16"],
     limits: "Gjelder lover, ikke forskrifter. Hva hver endring gikk ut på, er ikke med. Stortingets vedtak er med for lover kunngjort fra 2001, slik Lovdata oppgir det; saken og voteringene er med for de to nyeste sesjonene." },
-  { over: "Tjenester og lovhjemler", title: "Hvilke tjenester yter kommunen, og hvor står det i loven?", roles: ["kommuneleder", "jurist"], draft: true,
+  { thing: "tjenester", title: "Hvilke tjenester yter kommunen, og hvor står det i loven?", roles: ["kommuneleder", "jurist"], draft: true,
     text: "Et utkast: tjenester kommuner og fylkeskommuner yter, hver med paragrafene den er lest ut av. I tillegg tjenestene offentlige organer selv har registrert i Felles datakatalog.",
     go: ["service-types", "Se tjenestene og paragrafene"],
     limits: "Listen er skrevet av en KI-økt og er ikke validert av noen som kjenner fagfeltet. Den er ikke fullstendig. I Felles datakatalog oppgir nesten ingen tjenester en lovhjemmel." },
-  { over: "Brukere og kostnad", title: "Hvor mange bruker tjenesten, og hva koster den?", roles: ["kommuneleder", "utreder"], draft: true,
+  { thing: "tjenester", title: "Hvor mange bruker tjenesten, og hva koster den?", roles: ["kommuneleder", "utreder"], draft: true,
     text: "For sju tjenesteområder, som barnehage, grunnskole og barnevern: en paragraf prosjektet har koblet tjenesten til, hvor mange brukere SSB teller, og hva kommunene brukte i regnskapet, for landet og kommune for kommune.",
     go: ["service-areas", "Se tjenesteområdene"],
     limits: "Koblingen fra paragraf til tjenesteområde er prosjektets egen og er ikke validert. Tallene gjelder hele tjenesteområdet, ikke paragrafen. Statens utgifter er ikke med." },
-  { over: "Fra forslag til vedtak", title: "Hva skjedde med loven i Stortinget?", roles: ["storting", "horingsinstans"],
+  { thing: "stortinget", title: "Hva skjedde med loven i Stortinget?", roles: ["storting", "horingsinstans"],
     text: "Se et lovvedtak sammen med forslaget, komiteens innstilling, behandlingen dato for dato og voteringene med tall, slik Stortinget oppgir dem.",
     go: ["law-decisions", "Se lovvedtakene, nyeste først"],
     limits: "Bare de to nyeste sesjonene er lest. Hvem som stemte hva, er ikke med, og høringen før forslaget er ikke koblet på ennå." },
-  { over: "Lovlab · prøv en endring", title: "Hva berøres hvis en paragraf endres eller oppheves?", roles: ["utreder", "kommuneleder", "horingsinstans"], draft: true,
+  { thing: "verktoy", title: "Hva berøres hvis en paragraf endres eller oppheves?", roles: ["utreder", "kommuneleder", "horingsinstans"], draft: true,
     text: "Velg en paragraf og se lag for lag hva som er koblet til den: forskrifter, henvisninger, skjemaer, kommunenes tjenester, brukere og kostnad. Sett inn din egen forutsetning og se hva den utgjør i kroner, for landet og for én kommune.",
     go: ["lab", "Åpne lovlaben"],
     limits: "Laben regner ikke ut hva en lovendring vil bety, og foreslår ingen endring. Prosenten er din egen. Regnskapstall finnes for sju tjenesteområder, og gjelder området, ikke paragrafen." },
-  { over: "For kommunen", title: "Hva må kommunen levere, hvordan og hvorfor?", roles: ["kommuneleder", "jurist"], draft: true,
+  { thing: "kommune", title: "Hva må kommunen levere, hvordan og hvorfor?", roles: ["kommuneleder", "jurist"], draft: true,
     text: "Tjenestene prosjektet har lest ut av lovene, hver med hva den er, paragrafene som gir retten eller plikten, og paragrafene om saksbehandlingen. Velg din kommune og se hva den brukte, og hvordan tjenesten er løst.",
     go: ["kommune", "Se kommunens oppgaver"],
     limits: "Listen er skrevet av en KI-økt og er ikke validert av noen som kjenner fagfeltet. Den er ikke fullstendig. Forskrifter, rundskriv og veiledere er ikke lest." },
-  { over: "Ta med videre", title: "Kopier en side som notat, eller til KI-assistenten din",
+  { thing: "verktoy", title: "Kopier en side som notat, eller til KI-assistenten din",
     text: "Hver side kan kopieres med overskrifter, tabeller, forbehold og kilde, til Word eller saken du arbeider med. Eller som et utdrag med regler og oppgave til Copilot, Gemini, ChatGPT eller en annen assistent.",
     go: ["assistant", "Se hvordan"],
     limits: "Lovgraf Norge sender ingenting til noen assistent og skriver ingen svar. Det assistenten svarer, må du selv holde opp mot kilden." },
-  { over: "Verdieksempel 5 · første steg", title: "Hva er endret sist?", roles: ["horingsinstans", "naering", "kommuneleder"],
+  { thing: "lover", title: "Hva er endret sist?", roles: ["horingsinstans", "naering", "kommuneleder"],
     text: "Se hvilke lover og forskrifter som sist ble endret, og hvor mye som viser til hver av dem.",
     go: ["changes", "Se listen over sist endrede dokumenter"],
     limits: "Bygger på filene fra Lovdata og følger ikke med før et nytt bygg er lagt ut. Listen kan følges som feed." },
-  { over: "Verdieksempel 5 · varsel når en lov endres", title: "Hvilke paragrafer nevner lovens siste endring, og hva hviler på dem?", roles: ["naering", "skjemaeier", "utreder"],
+  { thing: "lover", title: "Hvilke paragrafer nevner lovens siste endring, og hva hviler på dem?", roles: ["naering", "skjemaeier", "utreder"],
     text: "Se paragrafene der Lovdatas note nevner lovens siste endring, og hvilke skjemaer som oppgir akkurat den paragrafen som lovhjemmel.",
     go: ["changed-sections", "Se paragrafene"],
     limits: "Leser Lovdatas noter i filene fra én dag; to dager er ikke sammenlignet. Bare lover, og bare siste endring. En paragraf som er opphevet helt, kan mangle. Hva endringen gikk ut på, står ikke der." },
-  { over: "Verdieksempel 5 · lovgraf koblet til tjenester", title: "Hvilke skjemaer hviler på en lov?", roles: ["naering", "skjemaeier"],
+  { thing: "skjemaer", title: "Hvilke skjemaer hviler på en lov?", roles: ["naering", "skjemaeier"],
     text: "Se hvilke rapporteringsskjemaer fra statlige etater som oppgir en paragraf eller en lov som hjemmel, og hvilke som oppgir en hjemmel som ikke er i datagrunnlaget.",
     go: ["forms", "Se skjemaene og lovhjemlene de oppgir"],
     limits: "Gjelder skjemaer til næringslivet i Oppgaveregisteret. Lisensen for registerets data er ikke bekreftet av Brønnøysundregistrene." },
-  { over: "Mulige kommuneplikter i lov og forskrift", title: "Hvilke paragrafer kan legge en plikt på kommunen?", roles: ["jurist", "kommuneleder"], draft: true,
+  { thing: "kommune", title: "Hvilke paragrafer kan legge en plikt på kommunen?", roles: ["jurist", "kommuneleder"], draft: true,
     text: "Et utkast: paragrafer i lover og sentrale forskrifter der et program har funnet «kommunen skal», «kommunestyret skal» og lignende, dokument for dokument, med setningen det reagerte på.",
     go: ["duties", "Se utkastet, lov for lov"],
     limits: "Ingen paragraf er validert av en person. I tester var omtrent 9 av 10 merkede paragrafer riktige. Mange plikter mangler: I forskrifter fant programmet under halvparten av paragrafene med en plikt." },
-  { over: "Verdieksempel 4 · første steg", title: "Hva henger det mest på?", roles: ["utreder", "storting"], draft: true,
+  { thing: "lover", title: "Hva henger det mest på?", roles: ["utreder", "storting"], draft: true,
     text: "Se hvilke lover og paragrafer som har flest forskrifter under seg, flest dokumenter som viser til dem, flest endringslover nevnt i notene og flest skjemaer. En liste til faglig vurdering.",
     go: ["screening", "Se tellingene per lov"],
     limits: "Bare tellinger av lenker i dataene. Ingen poengsum og ingen forslag: om noe kan forenkles, må en som kjenner fagfeltet vurdere. Plikter og kostnader er ikke med." },
@@ -100,35 +100,70 @@ const lens = () => (ROLES[keep.get("rolle")] ? keep.get("rolle") : "");
   pick.value = lens();
   pick.addEventListener("change", () => { keep.set("rolle", pick.value); if (location.hash.replace(/^#/, "") === "") route(); else location.hash = ""; });
 }
-const taskCard = c => el("li", { class: "card" },
-  c.draft ? el("span", { class: "tag draft" }, "Første utkast") : el("span", { class: "tag ok" }, "Kan brukes"), el("p", { class: "overline" }, c.over), el("h3", {}, c.title), el("p", {}, c.text),
+// A task as the start page shows it (issue #299): what the reader wants to do, whether it can be used or is a first draft,
+// the way in, and what it does not cover. The limits stand with the task, so nothing is promised that the page behind does not hold.
+const taskItem = c => el("li", { class: "task" }, el("h4", {}, c.title, " ", c.draft ? el("span", { class: "tag draft" }, "Første utkast") : el("span", { class: "tag ok" }, "Kan brukes")),
   el("p", { class: "go" }, link(c.go[0], c.go[1])), el("p", { class: "limits" }, c.limits));
+// The five things the data holds, as the menu names them, and the tools. Each group's heading leads to that thing's own start.
+const THINGS = [["lover", "Lover", "lover"], ["tjenester", "Tjenester", "service-types"], ["kommune", "Kommune", "kommune"], ["stortinget", "Stortinget", "law-decisions"],
+  ["skjemaer", "Skjemaer", "forms"], ["verktoy", "Verktøy", null]];
+const FIRST_THING = { kommuneleder: "kommune", utreder: "lover", horingsinstans: "stortinget", storting: "stortinget", naering: "skjemaer", jurist: "kommune", skjemaeier: "skjemaer" };
+const REPORT = { thing: "verktoy", title: "Si fra om feil, og kom med ideer", draft: true, go: ["feedback", "Gå til skjemaet"],
+  limits: "Det du skriver, blir en offentlig sak på GitHub. Ikke skriv personopplysninger. Det tar et minutt og krever ingen konto." };
+function taskGroups(tasks, first) {
+  const order = [...THINGS].sort((x, y) => (y[0] === first) - (x[0] === first));   // the role's thing first; the rest keep their order
+  return el("div", { class: "groups" }, order.map(([key, name, start]) => { const mine = tasks.filter(c => c.thing === key);
+    return mine.length ? el("section", { class: "group" + (key === first ? " first" : ""), "aria-labelledby": "gruppe-" + key },
+      el("h3", { id: "gruppe-" + key }, start ? link(start, name) : name), el("ul", {}, mine.map(taskItem))) : null; }));
+}
+// The search as the start page's main act. It sends the words to the same search as the field in the header.
+function startSearch(id, examples) {
+  const field = el("input", { type: "search", id, autocomplete: "off", required: "", placeholder: "Søk i lover og forskrifter" });
+  const form = el("form", { class: "startsearch", role: "search", "aria-label": "Søk fra denne siden" },
+    el("label", { for: id }, "Finn en lov, en paragraf eller et ord"), field, el("button", { type: "submit" }, "Søk"));
+  form.addEventListener("submit", event => { event.preventDefault(); if (field.value.trim()) location.hash = "search/section/" + enc(field.value.trim()); });
+  return [form,
+    el("p", { class: "soft examples" }, "Prøv: ", examples.map(([hash, words], i) => [i ? " · " : "", link(hash, words)]))];
+}
+const EXAMPLES = [["search/section/" + encodeURIComponent("matloven § 7"), "matloven § 7"], ["search/section/" + encodeURIComponent("rett til plass i barnehage"), "rett til plass i barnehage"],
+  ["search/document/" + encodeURIComponent("barnehageloven"), "barnehageloven, i titler"]];
 async function home() {
-  const role = lens(), as = ROLES[role], mine = as ? NOW.filter(c => (c.roles || []).includes(role)) : [], rest = NOW.filter(c => !mine.includes(c));
+  const role = lens(), as = ROLES[role], mine = as ? NOW.filter(c => (c.roles || []).includes(role)) : [], rest = [...NOW.filter(c => !mine.includes(c)), REPORT];
   show(
     as ? el("section", { class: "workspace", "aria-label": "Arbeidsflate for " + as.name }, el("span", { class: "mark not-in-note", "aria-hidden": "true" }, as.letter),
       el("div", {}, el("p", { class: "overline" }, as.name + " · arbeidsflate"), el("h1", { class: "small" }, as.title), el("p", {}, as.text),
         el("p", {}, link(as.start()[0], as.start()[1])),
         el("p", { class: "soft" }, "Rollen setter oppgavene dine først. Alt annet står under, og ingenting er skjult. Valget ligger i din egen nettleser."))) : null,
-    as ? el("section", { class: "block", id: "bruk", "aria-labelledby": "mine-tittel" }, el("p", { class: "overline" }, "For " + as.name.toLowerCase()), el("h2", { id: "mine-tittel" }, "Oppgavene dine først"),
-      el("ul", { class: "cards" }, mine.map(taskCard))) : null,
     as ? null : el("div", { class: "hero" },
       el("p", { class: "overline" }, "Åpen kunnskapsgraf over norsk regelverk · beta"),
       el("h1", {}, "Se hva en lovbestemmelse henger sammen med."),
-      el("p", { class: "lead" }, "Lovgraf Norge kobler gjeldende lover og sentrale forskrifter sammen, paragraf for paragraf. Du kan se hva som viser til en bestemmelse, hvilke EU-rettsakter regelverket lenker til, og søke i lovteksten. Alt er lest fra åpne kilder, og hver side viser hvor opplysningene kommer fra.")),
+      el("p", { class: "lead" }, "Lovgraf Norge kobler gjeldende lover og sentrale forskrifter sammen, paragraf for paragraf. Alt er lest fra åpne kilder, og hver side viser hvor opplysningene kommer fra.")),
+    startSearch("start-q", EXAMPLES),
+    as ? el("section", { class: "block", id: "bruk", "aria-labelledby": "mine-tittel" }, el("p", { class: "overline" }, "For " + as.name.toLowerCase()), el("h2", { id: "mine-tittel" }, "Oppgavene dine først"),
+      el("ul", { class: "tasks" }, mine.map(taskItem))) : null,
     el("section", { class: "block", id: as ? "annet" : "bruk", "aria-labelledby": "bruk-tittel" },
-      el("p", { class: "overline" }, "Bruksområder"),
       el("h2", { id: "bruk-tittel" }, as ? "Alt annet du kan gjøre" : "Dette kan du gjøre nå"),
-      as ? null : el("p", { class: "soft" }, "Velg en oppgave. Med «Vis som» øverst kan du få oppgavene for din rolle først: kommuneleder, utreder, høringsinstans og flere."),
-      el("ul", { class: "cards" }, rest.map(taskCard),
-        el("li", { class: "card" }, el("span", { class: "tag draft" }, "Første utkast"), el("p", { class: "overline" }, "Tilbakemelding"),
-          el("h3", {}, "Si fra om feil, og kom med ideer"), el("p", {}, "Meld en feil, foreslå en forbedring, eller kom med en idé til ny bruk av dataene. Det tar et minutt og krever ingen konto."),
-          el("p", { class: "go" }, el("a", { href: "#feedback" }, "Gå til skjemaet")), el("p", { class: "limits" }, "Det du skriver, blir en offentlig sak på GitHub. Ikke skriv personopplysninger.")))),
+      as ? null : el("p", { class: "soft" }, "Oppgavene står under det de gjelder. Med «Vis som» øverst kan du få oppgavene for din rolle først: kommuneleder, utreder, høringsinstans og flere."),
+      taskGroups(rest, FIRST_THING[role])),
     el("p", { class: "soft" }, "Tallene fra datagrunnlaget, kildene og det vi arbeider med, står under ", link("om-dataene", "Om dataene"), "."));
   let body = null;
   try { body = await api("/build"); } catch (error) { body = null; }
   foot(body);
   return body;
+}
+
+// ---- laws (issue #299): the start for the first thing in the menu. The search, then every way in that exists today. ----
+async function lawsView() {
+  const counts = el("p", { class: "lead" });
+  show(el("p", { class: "overline" }, "Lover og forskrifter"), el("h1", { class: "small" }, "Lover"), counts,
+    startSearch("lover-q", EXAMPLES),
+    el("section", { class: "block", "aria-labelledby": "lover-veier" }, el("h2", { id: "lover-veier" }, "Veier inn"),
+      el("ul", { class: "tasks" }, NOW.filter(c => c.thing === "lover").map(taskItem))));
+  let body = null;
+  try { body = await api("/build"); } catch (error) { body = null; }
+  if (body) { const rows = Object.fromEntries(body.data.tables.map(t => [t.table, t.rows]));
+    counts.replaceChildren(number(rows.document) + " lover og sentrale forskrifter med " + number(rows.section) + " paragrafer, lest fra Lovdatas åpne datasett. Tallet er alle dokumentene i datagrunnlaget, også de som er vedtatt og ikke trådt i kraft; det står på dokumentet. Et dokument som ikke er her, er ikke dermed opphevet."); }
+  foot(body);
 }
 
 // ---- about the data (issue #297): the counts, the sources and what is on its way, on an address of their own ----
