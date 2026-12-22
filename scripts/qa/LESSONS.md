@@ -215,3 +215,9 @@ Also checked on this deploy: two acts with the same Lovvedtak (law:2025-04-25-13
 **What happened.** #458 made every input name a licence or a ground, and added two columns. #428 and #475 were green on their own heads, but merged with the new main, #428's column test failed and #475's build stopped (`ministry_consultations` from #444 had no ground). GitHub's pytest on the PR head runs without the latest main.
 
 **Check from now on.** After any merge that adds a check across the whole build (a rule for every input, every column or every route), test every open PR that passed before against the new main with `git merge-tree`, then a chain. Do not merge a PR on an old PASS when main gained a check like that since.
+
+## 2026-12-22: a workflow that reads the live site must wait for the deploy (#484)
+
+**What happened.** QA started `link-status` by hand right after merging #484. The workflow reads `data/outside_links.json` from the live site, but the deploy of the merge was not live yet. That address answered 404 and the run stopped at once. No site was asked and nothing was stored.
+
+**Check from now on.** Before starting a workflow that reads the live site, wait until the file it reads answers 200 and `data/build.json` names the new build. Then start the workflow.
