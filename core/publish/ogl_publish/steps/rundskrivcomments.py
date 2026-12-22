@@ -189,7 +189,7 @@ def _pages(build: Build, publisher: Publisher, linker: citedin.Linker, options: 
     build.notes.setdefault("guidance", {})[publisher.input] = {
         "issuer": publisher.issuer, "documents": len(documents), "pages": len(pages), "rows": len(rows), "sections": len({r["section_id"] for r in rows}),
         "by_basis": dict(sorted(Counter(r["link_basis"] for r in rows).items())),
-        "documents_that_name_no_section_here": sorted(title for url, title in documents.items() if url not in tied_documents),
+        "documents_tied_to_no_section": sorted(title for url, title in documents.items() if url not in tied_documents),
         "documents_that_say_whether_they_bind": sorted(documents[url] for url, words in said.items() if words),
         "places_not_tied": dict(sorted(linker.not_tied.items())),
         "what_is_not_here": "the publisher's letters of interpretation and other pages; places where no law is named beside the number; whether a document is still followed",
