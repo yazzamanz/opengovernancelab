@@ -67,6 +67,7 @@ _PROJECT = "the project itself, as the feed's author"
 NAMED: dict[tuple[str, str], str] = {
     ("table catalogue_service", "authority_name"): _BODY,
     ("data/catalogue_services.json", "authority_name"): _BODY,
+    ("data/service_types.json", "authority_name"): _BODY,
     ("table form", "owner_name"): _BODY,
     ("data/forms.json", "owner_name"): _BODY,
     ("data/form_links.json", "owner_name"): _BODY,
