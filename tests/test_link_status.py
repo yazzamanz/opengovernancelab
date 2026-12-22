@@ -251,6 +251,32 @@ def test_an_address_that_did_not_answer_is_tried_once_more_at_the_end():
     assert record["verdict"] == "ok" and record["checked_on"] == "2026-12-22"
 
 
+def test_when_the_time_is_out_the_rest_keep_their_record_from_before_and_the_oldest_are_asked_first():
+    """Stortinget asks for five seconds between requests and has thousands of links: one run cannot ask for them all."""
+    now, asked = [0.0], []
+
+    def sender(method, url, cookies):
+        now[0] += 25
+        if url.endswith("/robots.txt"):
+            return Reply(404, {})
+        asked.append(url)
+        return Reply(404, {})
+
+    new, old, older, last = (f"https://a.no/{name}.pdf" for name in ("new", "old", "older", "last"))
+    before = {url: {"url": url, "verdict": "ok", "checked_on": day, "places": 9, "carried_by": ["gone"]}
+              for url, day in ((old, "2026-12-12"), (older, "2026-12-05"), (last, "2026-12-19"), ("https://a.no/no-longer-carried", "2026-12-05"))}
+    asker = link_status.Asker(sender, pause=0, clock=lambda: now[0])
+    links = {url: Link(url, places=1) for url in (last, old, older, new, "https://a.no/zz.pdf", "https://lovdata.no/dokument/NL/lov/1967-02-10")}
+    records = {r["url"]: r for r in link_status.check_all(links, asker, "2026-12-26", before=before, minutes=2)}
+    assert list(dict.fromkeys(asked)) == [new, "https://a.no/zz.pdf"]
+    assert {url: (records[url]["verdict"], records[url]["checked_on"]) for url in (new, older, old, last)} == {
+        new: ("dead", "2026-12-26"), older: ("ok", "2026-12-05"), old: ("ok", "2026-12-12"), last: ("ok", "2026-12-19")}
+    assert records[old]["places"] == 1 and records[old]["carried_by"] == []  # where it stands is of today
+    assert "https://a.no/no-longer-carried" not in records and records["https://lovdata.no/dokument/NL/lov/1967-02-10"]["verdict"] == "skipped"
+    never = link_status.check_all({new: Link(new)}, asker, "2026-12-26", minutes=0)
+    assert never == []  # nothing is said of an address that was never reached
+
+
 def test_a_real_request_says_who_asks_sends_cookies_back_and_does_not_follow_by_itself():
     seen = []
 

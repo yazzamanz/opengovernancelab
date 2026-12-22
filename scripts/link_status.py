@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Does every outside link on the portal open what it points to? (issue #424)
 
-    python scripts/link_status.py check LINKS --out FOLDER [--only TEXT]
+    python scripts/link_status.py check LINKS --out FOLDER [--before FILE] [--minutes N] [--only TEXT]
 
 LINKS is ``data/outside_links.json`` from a folder ``ogl_publish export`` wrote, or from the site that is live: every outside
 address with the places that carry it. Each address is asked once, and two files are written in FOLDER:
@@ -17,6 +17,11 @@ needed GET, its other addresses are asked with GET at once, but for those that e
 **How it is asked.** One request at a time per host with a pause between, also when redirects lead to the same host from
 several links, with a name that says who asks. robots.txt is asked first and obeyed (RFC 9309), with its Crawl-delay.
 An address that did not answer is tried once more after all the others.
+
+**How long it takes.** Most sites are done in an hour. A site with many links and a long Crawl-delay is not: Stortinget asks for
+five seconds and has thousands. So no new address is asked after ``--minutes``. ``--before`` is the file from the last check:
+addresses it does not have are asked first, then those asked longest ago, and an address that is not reached keeps its record
+from before, with its own day. One that has never been reached has no record.
 
 **What is never asked.** lovdata.no (AGENTS.md rule 2), also when another address redirects there: those addresses are
 only held against the shapes Lovdata uses and against the documents in the export (from Lovdata's packs). regjeringen.no is not
@@ -72,6 +77,8 @@ PAUSE_SECONDS = 1.0
 LONGEST_DELAY = 30.0  # a Crawl-delay above this is held to this; the check would not end otherwise
 TIMEOUT_SECONDS = 25.0
 HOSTS_AT_ONCE = 16
+MINUTES = 180.0
+SECOND_ROUND_MINUTES = 20.0  # on top, for those that did not answer
 MOST_READ = 300_000
 MOST_REDIRECTS = 10
 VERDICTS = ("ok", "dead", "moved_home", "error", "refused", "skipped")
@@ -405,28 +412,39 @@ def check(link: Link, asker: Asker) -> dict[str, Any]:
     return found("ok", None, reply.status, title, text)
 
 
-def check_all(links: Mapping[str, Link], asker: Asker, today: str, say: Callable[[str], None] = lambda _: None) -> list[dict[str, Any]]:
-    """Every link, hosts side by side and the links of one host in turn. What did not answer is tried once more at the end."""
+def check_all(links: Mapping[str, Link], asker: Asker, today: str, say: Callable[[str], None] = lambda _: None,
+              before: Mapping[str, Mapping[str, Any]] | None = None, minutes: float = MINUTES) -> list[dict[str, Any]]:
+    """Every link, hosts side by side and the links of one host in turn. What did not answer is tried once more at the end.
+
+    When the time is out, an address that was not reached keeps its record in ``before``, and has none when there is none there."""
+    before = before or {}
     found: dict[str, dict[str, Any]] = {}
 
-    def one_host(of_host: list[Link]) -> None:
-        for link in of_host:
-            found[link.url] = check(link, asker)
-
-    def round_of(some: list[Link]) -> None:
+    def round_of(some: list[Link], minutes: float) -> None:
+        ends = asker.clock() + minutes * 60
         by_host: dict[str, list[Link]] = defaultdict(list)
         for link in some:
             url = whole(link.url)
             by_host["" if why_never(url) else host_of(url)].append(link)
+
+        def one_host(name: str) -> None:
+            for link in by_host[name]:
+                if name and asker.clock() >= ends:  # what is never asked takes no time
+                    return
+                found[link.url] = check(link, asker)
+
         with ThreadPoolExecutor(HOSTS_AT_ONCE) as pool:
-            for job in [pool.submit(one_host, part) for _, part in sorted(by_host.items(), key=lambda item: -len(item[1]))]:
+            for job in [pool.submit(one_host, name) for name in sorted(by_host, key=lambda name: -len(by_host[name]))]:
                 job.result()
 
-    round_of(list(links.values()))
+    round_of(sorted(links.values(), key=lambda link: before.get(link.url, {}).get("checked_on", "")), minutes)
     again = [links[url] for url, record in found.items() if record["verdict"] == "error"]
-    say(f"{len(found)} addresses asked for; {len(again)} without an answer are tried once more")
-    round_of(again)
-    return [{**found[url], "checked_on": today, "carried_by": links[url].carried_by, "places": links[url].places} for url in sorted(found)]
+    say(f"{len(found)} of {len(links)} addresses looked at; {len(again)} without an answer are tried once more")
+    round_of(again, SECOND_ROUND_MINUTES)
+    records = {url: {**record, "checked_on": today} for url, record in found.items()}
+    kept = {url: dict(before[url]) for url in links if url not in found and url in before}
+    say(f"not reached in the time: {len(links) - len(found)}, of which {len(kept)} keep their record from before")
+    return [{**record, "carried_by": links[url].carried_by, "places": links[url].places} for url, record in sorted({**kept, **records}.items())]
 
 
 # --- the command ---------------------------------------------------------------------------------------------------------
@@ -440,7 +458,7 @@ def too_few_answers(records: list[Mapping[str, Any]]) -> str | None:
 
 def write(records: list[Mapping[str, Any]], out: Path, today: str) -> dict[str, Any]:
     body = "".join(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n" for r in records).encode("utf-8")
-    summary = {"checked_on": today, "checker": USER_AGENT, "addresses": len(records), "bytes": len(body), "sha256": hashlib.sha256(body).hexdigest(),
+    summary = {"checked_on": today, "checker": USER_AGENT, "addresses": len(records), "asked_today": sum(1 for r in records if r["checked_on"] == today), "bytes": len(body), "sha256": hashlib.sha256(body).hexdigest(),
                "verdicts": {v: sum(1 for r in records if r["verdict"] == v) for v in VERDICTS}}
     out.mkdir(parents=True, exist_ok=True)
     (out / "link_status.jsonl").write_bytes(body)
@@ -455,18 +473,22 @@ def main(argv: list[str] | None = None) -> int:
     checker.add_argument("links", type=Path, help="data/outside_links.json from an exported folder")
     checker.add_argument("--out", type=Path, required=True, help="the folder to write link_status.jsonl and link_status.json in")
     checker.add_argument("--only", default="", help="only addresses that hold this text, for a look at one site")
+    checker.add_argument("--before", type=Path, help="link_status.jsonl from the last check; a file that is not there is no check")
+    checker.add_argument("--minutes", type=float, default=MINUTES, help="ask for no new address after this")
     args = parser.parse_args(argv)
     try:
         links = {url: link for url, link in read(args.links).items() if args.only in url}
+        lines = args.before.read_text("utf-8").splitlines() if args.before and args.before.is_file() else []
+        before = {record["url"]: record for record in map(json.loads, lines)}
     except (OSError, ValueError, KeyError, TypeError) as error:
-        print(f"link_status: the list of links could not be read: {type(error).__name__}: {error}", file=sys.stderr)
+        print(f"link_status: the list of links or the last check could not be read: {type(error).__name__}: {error}", file=sys.stderr)
         return 1
     if not links:
         print("link_status: the list holds no links", file=sys.stderr)
         return 1
     today = datetime.now(timezone.utc).date().isoformat()
-    records = check_all(links, Asker(), today, lambda line: print(line, file=sys.stderr))
-    if why := too_few_answers(records):
+    records = check_all(links, Asker(), today, lambda line: print(line, file=sys.stderr, flush=True), before, args.minutes)
+    if why := too_few_answers([r for r in records if r["checked_on"] == today]):
         print(f"link_status: {why}. Nothing is written.", file=sys.stderr)
         return 1
     print(json.dumps(write(records, args.out, today), indent=2))
