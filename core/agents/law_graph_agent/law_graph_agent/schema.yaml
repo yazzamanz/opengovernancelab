@@ -118,7 +118,9 @@ graph_document:
     required: [id, type, from, to]
     # place (HENVISER_TIL from a document only): the link stands outside the document's sections, in the remarks to it
     # (remarks) or elsewhere, as in the words before the first section, a delegation or an annex (outside_sections) (issue #312).
-    optional: [evidence, valid_from, valid_to, place]
+    # own_section_number (HENVISER_TIL only): the link goes to another document, its words name none, and the document it
+    # stands in has a section with this number (issue #313). A mark; the edge goes where the source's link goes.
+    optional: [evidence, valid_from, valid_to, own_section_number, place]
 
 id_conventions:
   law: "law:{lov_id}"

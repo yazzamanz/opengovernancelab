@@ -436,6 +436,20 @@ def test_what_refers_to_a_section(api: Api):
     assert whole_law["page"]["total_by_type"] == {"HENVISER_TIL": 2, "HJEMLER": 1}
 
 
+def test_a_link_that_can_mean_an_own_section_is_marked_and_not_moved(tmp_path):
+    """Issue #313: the mark is on the row, and a mark that does not hold stops the build."""
+    graph = small_graph()
+    link = next(e for e in graph["edges"] if e["id"] == "edge:HENVISER_TIL:2")
+    link["own_section_number"] = "1"
+    build = make_build(tmp_path, graph)
+    rows = {r["from_section_id"]: r for r in build.rows("reference") if r["type"] == "HENVISER_TIL" and r["to_id"]}
+    assert (rows[R1]["to_id"], rows[R1]["own_section_number"]) == (S1, "1") and rows[S2]["own_section_number"] is None
+    assert not [c for c in build.checks if not c["passed"]]
+    link["own_section_number"] = "77"   # the regulation has no § 77
+    assert [c["check"] for c in make_build(tmp_path, graph).checks if not c["passed"]] == [
+        "lawgraph: a link marked with an own section number goes to another document, and its own has that number"]
+
+
 def test_a_link_outside_the_sections_says_where_it_stands(tmp_path):
     """Issue #312: remarks explain a regulation, so a reference from them is told apart; a wrong place stops the build."""
     graph = small_graph()

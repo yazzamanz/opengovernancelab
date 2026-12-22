@@ -101,8 +101,11 @@ class _Writer:
 
 
 def _marks(row: Any) -> list[Any]:
-    """The last place of a reference row in a document's file: there only when the link stands outside the sections (issue #312)."""
-    return [row["place"]] if row["place"] is not None else []
+    """The last places of a reference row in a document's file: the own section number of a marked link (issue #313), and
+    where a link outside the sections stands (issue #312). Most rows have neither, and end before them."""
+    if row["place"] is not None:
+        return [row["own_section_number"], row["place"]]
+    return [row["own_section_number"]] if row["own_section_number"] is not None else []
 
 
 def _rows(db: sqlite3.Connection, sql: str, args: tuple[Any, ...] = ()) -> list[sqlite3.Row]:
@@ -197,10 +200,10 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         chapters = _rows(db, 'SELECT id, parent_chapter_id, number, title FROM "chapter" WHERE document_id = ? ORDER BY id', (key,))
         sections = _rows(db, 'SELECT id, ordinal, chapter_id, number, number_first, number_last, title, status, source_anchor, text, referred_by '
                              'FROM "section" WHERE document_id = ? ORDER BY ordinal', (key,))  # the order of the source
-        incoming = _rows(db, 'SELECT r.id, r.type, r.from_document_id, r.from_section_id, s.number AS from_section_number, r.to_id, r.evidence, r.place '
+        incoming = _rows(db, 'SELECT r.id, r.type, r.from_document_id, r.from_section_id, s.number AS from_section_number, r.to_id, r.evidence, r.own_section_number, r.place '
                              'FROM "reference" AS r LEFT JOIN "section" AS s ON s.id = r.from_section_id WHERE r.to_document_id = ? ORDER BY r.id', (key,))
         outgoing = _rows(db, 'SELECT r.id, r.type, r.from_section_id, r.to_id, r.to_kind, r.to_document_id, s.number AS to_section_number, '
-                             "r.citation, r.href, r.evidence, r.place FROM \"reference\" AS r LEFT JOIN \"section\" AS s ON s.id = r.to_id AND r.to_kind = 'section' "
+                             "r.citation, r.href, r.evidence, r.own_section_number, r.place FROM \"reference\" AS r LEFT JOIN \"section\" AS s ON s.id = r.to_id AND r.to_kind = 'section' "
                              'WHERE r.from_document_id = ? ORDER BY r.id', (key,))
         acts = _rows(db, 'SELECT act, mentions, carries_out, names FROM "eu_act_document" WHERE document_id = ? ORDER BY act', (key,))
         in_sections: dict[str, list[list[Any]]] = defaultdict(list)
