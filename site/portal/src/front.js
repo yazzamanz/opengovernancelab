@@ -226,15 +226,29 @@ async function aboutView() {
 }
 
 // A citation such as "matloven § 7" (issue #223): the section it names, put above the word hits. The route /cite reads
-// the name against the titles, short titles and ids in the build; nothing is guessed, so no match gives no block.
+// the name against the titles, short titles and ids in the build; nothing is guessed. No match gives no block, unless the
+// name reads as a law's: then the page says that the law is not in the build (notInBuild).
 const citeId = id => (id.startsWith("law:") ? "LOV-" : "FOR-") + id.slice(id.indexOf(":") + 1).replace(/-0$/, "");
 // The query names a chapter: "kapittel 20", "kap. 3" (issue #323). /cite decides whether it is a citation.
 // A section may stand with no § after the name: "pbl. 18-1" (issue #339).
 const CITES = /§|[\p{L}\p{N}]\.?\s+\d{1,3}-\d|(?<![\p{L}\p{N}_])kap(?:it(?:tel(?:et)?|let|lene|ler|la))?(?![\p{L}\p{N}_])\.?\s*[\dIVXLC]/iu;
 // A chapter's title without its own number, which the link says: "Kapittel 28 A. Rett til innsyn" is "Rett til innsyn", and "2det kapitel. Om fuldmagt." is "Om fuldmagt.".
 const chapterTitle = c => String(c.title || "").replace(new RegExp("^(?:kap\\p{L}*\\.?\\s*)?" + c.number.replace(/(.)(\p{L})$/u, "$1\\s*$2") + "(?:[a-zæøå]{0,4}\\.?\\s*kapit(?!al)\\p{L}*|(?![\\p{L}\\p{N}]))[\\s.:–-]*", "iu"), "");
+// A citation to a law the build does not have (issue #405, persona task P-3: "barnevernloven § 4-5", the act of 1992).
+// The build holds laws and regulations in force now, so the page cannot know why a name is not there. It says that
+// plainly, and never calls the law repealed or names a successor: nothing in the data says either. Only a name that reads
+// as a law's or a regulation's gets these words; "barnehage § 3" is a word search and nothing more.
+const LAW_NAME = /(?:lov(?:en|a)?|forskrift(?:en|a)?)$|^(?:lov|forskrift)\s+(?:om|av|for|til)\s|^(?:lov|for)-\d{4}-\d\d-\d\d/i;
+function notInBuild(cite) {
+  if (!cite || !cite.name || !LAW_NAME.test(cite.name.trim()) || !((cite.numbers || []).length || (cite.chapter_numbers || []).length)) return null;
+  return el("div", { class: "cite" },
+    el("p", {}, el("strong", {}, "«" + cite.name.trim() + "» er ikke i datagrunnlaget."), " Her er bare lover og sentrale forskrifter som gjelder nå, med navnene Lovdata gir dem."),
+    el("p", {}, "Loven kan være opphevet eller avløst av en ny, eller den kan hete noe annet enn det du skrev. Dataene sier ikke hvilket, så siden kan ikke si hvor bestemmelsen står nå. ",
+      link("search/document/" + encodeURIComponent(cite.name.trim().replace(/(loven|lova)$/i, "").replace(/^(lov|forskrift)\s+(om|av|for|til)\s+/i, "") + "*"), "Søk etter lignende navn blant lovene og forskriftene"), "."),
+    el("p", { class: "soft" }, "Treffene under er fra ordsøket: steder i gjeldende lover og forskrifter der ordene står."));
+}
 function citationBlock(cite) {
-  if (!cite || !cite.documents || !cite.documents.length) return null;
+  if (!cite || !cite.documents || !cite.documents.length) return notInBuild(cite);
   const numbers = cite.numbers && cite.numbers.length ? cite.numbers : cite.number ? [cite.number] : [];  // a list or range names more than one (issue #253)
   const asked = cite.chapter_numbers || [], chapters = cite.chapters || [];
   // What the document does not have is said, number by number for chapters; a long range is cut short.
