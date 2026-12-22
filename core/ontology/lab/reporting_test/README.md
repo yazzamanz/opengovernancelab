@@ -15,7 +15,7 @@ Only sections in the half kept for the test are drawn. They are put in the order
 | `duty_not_marked` | sections a duty reader marks and this one does not, with a word of reporting, documents, notices or registers | 40 |
 | `no_duty_marked` | sections no duty reader marks, with such a word, that name a kommune or a body of one | 40 |
 
-`sample.json` holds the ids and the size of each pool. `python core/ontology/lab/run_reporting_test.py draw GRAPH.json --out DIR` writes the texts for the readers, in one order that does not show the group.
+`sample.json` holds the ids and the size of each pool. `python core/ontology/lab/run_reporting_test.py draw GRAPH.json --out DIR` writes the texts for the readers, in one order that does not show the group, and the ids by group to a file of their own; a reader opens only the first. Until QA's first round the command printed the ids by group too, so QA's own reader saw them on the screen; it labelled from the mixed file.
 
 ## The question
 

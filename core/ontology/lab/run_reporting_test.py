@@ -4,7 +4,8 @@
     python core/ontology/lab/run_reporting_test.py count GRAPH.json [--record YYYY-MM-DD]
 
 ``draw`` writes ``reporting_sample.jsonl`` (the text of each drawn section, in an order that does not show the group) into
-``DIR`` and prints the ids, which are kept in ``reporting_test/sample.json``. ``count`` checks that the draw still gives those
+``DIR``, and the ids by group into ``sample.json`` beside it, which is kept in ``reporting_test/``. It prints only how large the
+groups are, so that whoever runs it can still label without seeing which group a section is in. ``count`` checks that the draw still gives those
 ids, reads the labels beside them and prints the figures. With ``--record`` it writes ``reporting_test/counts.json``. The draw
 and the question are described in ``reporting_test/README.md``.
 """
@@ -102,7 +103,8 @@ def main(argv: list[str] | None = None) -> int:
                 entry = found["sections"][s]
                 out.write(json.dumps({"section": s, "law": entry["law"].get("short_title") or entry["law"].get("title"), "number": entry["section"].get("number"),
                                       "title": entry["section"].get("title"), "text": text_of(entry)}, ensure_ascii=False) + "\n")
-        print(json.dumps(sample, ensure_ascii=False, indent=1))
+        (args.out / "sample.json").write_text(json.dumps(sample, ensure_ascii=False, indent=1) + "\n", "utf-8")
+        print(json.dumps({"drawn": {g: len(ids) for g, ids in sample.items() if not g.startswith("_")}, "pool": sample["_pool"]}, indent=1))
         return 0
     files = files_of(METHOD_VERSION)
     if sample != json.loads((HERE / files.sample).read_text("utf-8")):

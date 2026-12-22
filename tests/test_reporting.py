@@ -28,6 +28,7 @@ from ogl_publish.store import load
 ROOT = Path(__file__).parents[1]
 sys.path.insert(0, str(ROOT / "core/ontology/lab"))
 from labelled_counts import counts_in  # noqa: E402
+import run_reporting_test  # noqa: E402
 from run_reporting_test import MARKED, UNMARKED, figures, scaled_up  # noqa: E402
 
 S1, S2 = "section:2001-01-01-1:paragraf-1", "section:2001-01-01-1:paragraf-2"
@@ -138,8 +139,12 @@ def test_what_the_api_says_was_measured_is_what_the_labels_say():
         assert all_marked in said and right in said and lacks in said
     assert (yes(one, *MARKED), yes(two, *MARKED)) == (51, 52)
     assert (yes(one, "duty_not_marked"), yes(two, "duty_not_marked"), yes(one, "no_duty_marked"), yes(two, "no_duty_marked")) == (13, 17, 0, 0)
-    for labels in (one, two):                                                                           # "at least about as many as it has"
-        assert scaled_up(sample, labels, UNMARKED)["estimate"] > scaled_up(sample, labels, MARKED)["estimate"]
+    lacks = [scaled_up(sample, labels, UNMARKED) for labels in (one, two)]                              # the range goes below 52, so "at least" would be too strong
+    assert [round(l["estimate"]) for l in lacks] == [56, 73] and round(min(l["low"] for l in lacks)) == 35 < drawn and round(max(l["high"] for l in lacks)) == 196
+    assert "about 56 or 73 sections" in english and "about 35 to 196" in english and "or more" in english and "at least" not in english
+    assert "omtrent 56 eller 73" in norwegian and "omtrent 35 til 196" in norwegian and "eller flere" in norwegian and "minst" not in norwegian
+    assert "the writer says" in english and "sier at reglene" in norwegian                               # its own account, and said to be
+
     newest = counts_in(folder / "counts.json")[-1]
     assert newest["method_version"] == reporting.MEASURED_VERSION and f"version {reporting.MEASURED_VERSION}" in api_module.REPORTING_SUGGESTED["method"]
 
@@ -150,3 +155,14 @@ def test_a_mark_of_the_wrong_kind_is_counted_as_wrong():
     labels = {"a": {"asks_for": ["report"], "recipients": []}, "b": {"asks_for": ["document"], "recipients": []}}
     kinds = figures(sample, labels, marked)["kinds"]
     assert kinds["report"] == {"marked": 1, "right": 1} and kinds["register"] == {"marked": 1, "right": 0} and kinds["recipient_state"] == {"marked": 1, "right": 0}
+
+
+def test_the_draw_does_not_print_which_group_a_section_is_in(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture):
+    text = {"law": {"title": "Lov om prøving"}, "section": {"number": "1", "title": "Prøving"}, "paragraphs": [(1, "", "Kommunen skal føre register.")]}
+    ids = [f"section:2001-01-01-1:paragraf-{n}" for n in range(1, 41)]
+    monkeypatch.setattr(run_reporting_test, "reporting_duties", lambda nodes: {"records": [], "duties": [{"section": s} for s in ids[:20]], "sections": dict.fromkeys(ids, text)})
+    (tmp_path / "graph.json").write_text('{"nodes": []}', "utf-8")
+    assert run_reporting_test.main(["draw", str(tmp_path / "graph.json"), "--out", str(tmp_path / "out")]) == 0
+    printed = capsys.readouterr().out
+    assert "section:" not in printed and json.loads(printed)["drawn"]["duty_not_marked"] > 0
+    assert len((tmp_path / "out/reporting_sample.jsonl").read_text("utf-8").splitlines()) == sum(json.loads(printed)["drawn"].values())
