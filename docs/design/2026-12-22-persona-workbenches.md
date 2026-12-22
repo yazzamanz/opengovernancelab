@@ -308,6 +308,8 @@ What stays: the decision as `h1`, the four steps, the labels, the no-change alte
 
 **The kommunejurist works through a list, not one matter.** Steps 2 and 3 become one: a list to the left, the chosen duty with the law's text to the right, `Forrige` and `Neste` under it. Under 80 rem the list folds and one duty shows at a time. A choice does not move on by itself, since that takes away the chance to check it. The order is the law's own. The count is of rows looked at, `{n} av {m} sett på`, never a share of duties met. The text has to be a table: the rich version holds a `table`, the plain one tabs between cells so it lands in a spreadsheet, and D14 to D17 hold as they are. The label is `Vurdert av oss {dato}`; everything else reads `Ikke vurdert`. The list ends with what share of duties the program was measured to find.
 
+**The høringsinstans as built** (`site/portal/src/workbench_hearing.js`). It opens from "Lag et svar" on the list of consultations, `#horinger`, which has the deadlines. Two things differ from the table above. The possible duties come from the service area the reader picks and from the laws the consultation names, not from a section search. There is a fourth view, comments without taking a side. No AI text is written: the consultation paper itself is not read, so what speaks for and against is the reader's own to write, and the page says so.
+
 Build order: høringsinstans or skjemaeier second (closest to the kommuneleder's pattern), the kommunejurist as a build of its own.
 
 ## 6. Testing the design

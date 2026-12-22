@@ -56,7 +56,7 @@ def test_the_list_is_marked_as_an_unreviewed_draft_and_says_that_the_outcomes_ar
 def test_a_workbench_is_called_built_only_when_every_case_of_it_is_walked_and_together_they_prove_every_requirement():
     walked = set(re.findall(r'async "(WB-[A-Z]\d)"', CODE))
     built = [p for p in PERSONAS if p["state"] == "built"]
-    assert walked == {c["id"] for p in built for c in p["cases"]} and [p["id"] for p in built] == ["kommuneleder"]
+    assert walked == {c["id"] for p in built for c in p["cases"]} and [p["id"] for p in built] == ["kommuneleder", "horingsinstans"]
     assert {w for c in built[0]["cases"] for w in c["proves"]} == {r["id"] for r in LIST["requirements"]}
     for p in PERSONAS:
         assert p["state"] == "built" or (p["state"] == "not built" and {g["step"] for g in p["ground"]} >= {"issue", "analysis", "alternatives"}), p["id"]
@@ -104,10 +104,13 @@ def test_a_copied_text_is_judged_by_its_labels_sources_and_words(old: str, new: 
 # One fault each, put into a copy of the page: what is changed, and the case and the check that must find it.
 FAULTS = {
     "a label lost on the way to the clipboard": ('(b.label ? b.label + ": " : "")', '""', "WB-K1", "W-05"),
-    "a proposal chosen beforehand": ('r.checked = s.choice === a.id', 'r.checked = true', "WB-K3", "W-04"),
+    "a proposal chosen beforehand": ('r.checked = ui.s.choice === a.id', 'r.checked = true', "WB-K3", "W-04"),
     "the reader's words under AI's label": ('own: "Vår tekst" }', 'own: "Forslag fra KI" }', "WB-K3", "W-08"),
     "a kommune without AI text that says nothing of it": ('"Det er ikke skrevet alternativer fra KI for denne saken."', '"Ingen flere."', "WB-K4", "the text has no AI label"),
     "a draft that is not kept": ('keep.set(STORE + key, value);', '', "WB-K5", "W-10"),
+    "a view given beforehand": ('view: "", gives', 'view: "for", gives', "WB-H2", "W-04"),
+    "the figures lost from an answer": ('if (m.figures.cost) say(m.figures.cost, "kostnad"); else p(m.figures.none, "kostnad"); for (const g of m.figures.people) say(g, "kostnad"); if', 'if', "WB-H2", "the text has the kommune's own figures"),
+    "a promise on the receiver's behalf": ('"Selve høringsnotatet er ikke lest', '"Departementet vil lytte. Selve høringsnotatet er ikke lest', "WB-H2", "nothing says what the receiver will do"),
 }
 
 
@@ -140,17 +143,17 @@ def runs(tmp_path_factory) -> dict:
 
 
 @needs_browser
-def test_the_kommuneleders_cases_pass_on_the_page_as_it_is(runs: dict):
+def test_the_cases_of_the_two_that_are_built_pass_on_the_page_as_it_is(runs: dict):
     code, said, out = runs["as it is"]
     assert code == 0, said
-    assert {r["id"]: r["verdict"] for r in out["results"] if r["id"].startswith("WB-K")} == {f"WB-K{n}": "ok" for n in range(1, 6)}
+    assert {r["id"]: r["verdict"] for r in out["results"] if r["id"][3] in "KH"} == {case: "ok" for case in ("WB-K1", "WB-K2", "WB-K3", "WB-K4", "WB-K5", "WB-H1", "WB-H2")}
 
 
 @needs_browser
 def test_a_workbench_that_is_not_built_is_never_a_pass(runs: dict):
     _, said, out = runs["as it is"]
-    assert {r["verdict"] for r in out["results"] if not r["id"].startswith("WB-K")} == {"not built"}
-    assert "5 of 17 cases pass, 0 fail, 0 not judged, 12 not built. A pass means that the task can be done, not that it helps a real reader." in said
+    assert {r["verdict"] for r in out["results"] if r["id"][3] not in "KH"} == {"not built"}
+    assert "7 of 17 cases pass, 0 fail, 0 not judged, 10 not built. A pass means that the task can be done, not that it helps a real reader." in said
 
 
 @needs_browser

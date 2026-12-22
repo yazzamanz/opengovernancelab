@@ -315,7 +315,7 @@
    "id": "horingsinstans",
    "name": "Høringsinstans",
    "issue_number": 162,
-   "state": "not built",
+   "state": "built",
    "key_issue": "Short deadlines to answer, and often no public trace of what the answer led to.",
    "evidence": [
     {
@@ -340,8 +340,8 @@
    "text_kind": "Høringssvar (utkast)",
    "steps": {
     "issue": "One open consultation: who asks, what it is about in the ministry's own words, and the deadline or that it is not in the data.",
-    "analysis": "What hangs on the sections the reader says it concerns: services, users, cost and forms. For a kommune, its own figures.",
-    "alternatives": "Answer alone, answer with others, or leave it; and for the content: support, support with changes, or oppose, each with what in the data speaks for and against.",
+    "analysis": "The cost and residents of the service area and the kommune the reader picks, and possible duties in the laws behind it and in those the consultation names.",
+    "alternatives": "Answer alone, answer with others, or leave it; and for the content: support, support with changes, oppose, or comments without a view. What speaks for and against is the reader's own words: the consultation paper is not read.",
     "text": "An answer with the organisation's view in its own words, the facts with sources, and concrete changes asked for."
    },
    "cases": [
@@ -351,6 +351,7 @@
      "given": "Open consultations on the day",
      "proves": [
       "W-01",
+      "W-02",
       "W-09"
      ],
      "passes": "A list with who asks and the deadline, or plain words that the deadline is not in the data."
@@ -361,44 +362,28 @@
      "given": "One consultation and a kommune",
      "proves": [
       "W-03",
+      "W-04",
       "W-05",
       "W-06",
-      "W-08"
+      "W-07",
+      "W-08",
+      "W-12",
+      "W-13"
      ],
      "passes": "A draft answer where the view is the reader's, the figures have sources, and nothing says what the ministry will do."
     }
    ],
-   "ground": [
-    {
-     "step": "issue",
-     "route": "horinger",
-     "needs": "[Hh]øring",
-     "says": "the open consultations are listed",
-     "state": "in PR 444",
-     "issue": 121
-    },
-    {
-     "step": "analysis",
-     "route": "kommune/4032",
-     "needs": "Tjenesteområdene",
-     "says": "the kommune's own figures are there to argue with",
-     "state": "in the build",
-     "issue": null
-    },
-    {
-     "step": "alternatives",
-     "route": null,
-     "needs": null,
-     "says": "no alternatives are written",
-     "state": "missing",
-     "issue": null
-    }
-   ],
+   "ground": [],
    "missing": [
     {
-     "what": "The list of open consultations",
-     "today": "in PR 444, not merged",
+     "what": "What came of the last consultation, and of this one",
+     "today": "the committee's hearings stand on a law decision's page; a ministry's consultation is not tied to its result",
      "issue": 121
+    },
+    {
+     "what": "Search in one's own earlier answers",
+     "today": "not planned",
+     "issue": null
     },
     {
      "what": "Deadlines for the ministries' consultations",

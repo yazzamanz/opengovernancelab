@@ -27,9 +27,10 @@ function stortingItem(h, now) {
     h.cases.slice(1).map(c => el("div", {}, "og: ", c.title)),
     el("div", { class: "soft" }, h.committee, " · ", h.written ? "skriftlig innspill" : ["muntlig høring", h.start ? " " + day(h.start) : "", open && h.request_deadline ? ", be om å delta innen " + dayAndHour(h.request_deadline) : ""],
       h.cases.filter(c => c.url && c.reference).map(c => [" · ", outside(c.url, c.reference)])),
-    kommuneSigns(h));
+    kommuneSigns(h), open ? answerIt(h) : null);
 }
-const ministryItem = c => el("li", {}, el("span", { class: "tag" }, "Lagt ut " + day(c.published)), " ", outside(c.url, c.title), c.summary ? el("div", {}, c.summary) : null, kommuneSigns(c));
+const answerIt = h => el("p", {}, el("a", { href: "#arbeidsbenk/horing/" + enc(h.id), "aria-label": "Lag et svar: " + (h.title || h.cases[0].title) }, "Lag et svar"));   // the workbench, workbench_hearing.js
+const ministryItem = c => el("li", {}, el("span", { class: "tag" }, "Lagt ut " + day(c.published)), " ", outside(c.url, c.title), c.summary ? el("div", {}, c.summary) : null, kommuneSigns(c), answerIt(c));
 async function hearingsView(only) {
   const body = await api("/hearings"), d = body.data, now = Date.now(), kommune = only === "kommune";
   const chosen = rows => kommune ? rows.filter(r => r.may_concern_kommuner) : rows;

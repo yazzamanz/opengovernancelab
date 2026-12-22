@@ -22,7 +22,8 @@ import { fileURLToPath } from "node:url";
 
 const CATALOGUE = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), "../core/ontology/lab/persona_workbenches/workbenches.json"), "utf-8"));
 export const LABELS = ["Fakta", "Fakta, gjengitt av KI", "Regnestykke fra Lovgraf Norge", "Mulig plikt, ikke validert", "Analyse fra KI", "Forslag fra KI", "Vår tekst"];
-const HEADS = ["SAKEN GJELDER", "LOVKRAV", "ALTERNATIVER", "ØKONOMI", "INNSTILLING", "USIKKERHET"];
+const HEADS = { "SAKSFRAMLEGG (UTKAST)": ["SAKEN GJELDER", "LOVKRAV", "ALTERNATIVER", "ØKONOMI", "INNSTILLING", "USIKKERHET"],
+  "HØRINGSSVAR (UTKAST)": ["OM HØRINGEN", "VÅRT SYN", "ENDRINGER VI BER OM", "FAKTA VI BYGGER PÅ", "PLIKTER I LOVENE I DAG", "USIKKERHET"], "NOTAT TIL SAKEN (UTKAST)": ["OM HØRINGEN", "VURDERING"] };
 const cut = (text, n = 150) => String(text || "").replace(/\s+/g, " ").trim().slice(0, n);
 const given = (name, yes, saw) => ({ name, verdict: yes ? "ok" : "FAIL", saw });
 const flat = text => text.replace(/\s+/g, " ").trim();
@@ -34,8 +35,9 @@ export function judge(plain) {
   const rows = list.map(l => /^\[(\d+)\] (.+?): (.+?) (https:\/\/\S+) \. (.+)$/.exec(l)), said = body.map(l => ({ l, label: labelOf(l) })).filter(x => x.label), grounded = said.filter(x => x.label !== "Vår tekst");
   const refs = l => [...(/(?: \[\d+\])+$/.exec(l) || [""])[0].matchAll(/\[(\d+)\]/g)].map(m => Number(m[1])), used = [...new Set(grounded.flatMap(x => refs(x.l)))], numbers = rows.filter(Boolean).map(r => Number(r[1]));
   const without = grounded.filter(x => !refs(x.l).length), forbidden = body.filter(l => /\b(besparelse|innsparing|bryter loven|oppfyller (ikke )?loven|ulovlig|beste alternativ|rangert)\b/i.test(l) && !/\b(ikke|ingen)\b/i.test(l));
+  const heads = HEADS[lines[0]] || ["a known kind of text"];
   return { lines, body, said, rows, checks: [
-    given("W-05 the text has every part of a case", HEADS.every(h => body.includes(h)), HEADS.filter(h => !body.includes(h)).join(", ") || HEADS.length + " parts"),
+    given("W-05 the text has every part of its kind", heads.every(h => body.includes(h)), heads.filter(h => !body.includes(h)).join(", ") || heads.length + " parts"),
     given("W-06 every statement that is not the reader's own has a source number", grounded.length > 0 && !without.length, without.length ? cut(without[0].l) : grounded.length + " statements"),
     given("W-06 every number is in the list, every row is used, and each has an address and a date", rows.length > 0 && rows.every(Boolean) && numbers.every((n, i) => n === i + 1) && used.every(n => numbers.includes(n)) && numbers.every(n => used.includes(n)), `${numbers.length} sources, ${used.length} used`),
     given("W-12 no saving, no ranking and no verdict on the law", !forbidden.length, forbidden.length ? cut(forbidden[0]) : "none of the words") ] };
@@ -44,10 +46,15 @@ export function judge(plain) {
 // ---- the walks -------------------------------------------------------------------------------------------------------------------
 const BENCH = ".wb-preview";
 const clip = page => page.evaluate(async () => { const items = await navigator.clipboard.read(), of = async type => items[0].types.includes(type) ? (await items[0].getType(type)).text() : ""; return { plain: await of("text/plain"), rich: await of("text/html") }; });
+// The cases are walked side by side and the browser has one clipboard: from the copying to the reading of it, one case has it alone.
+let held = Promise.resolve();
+const alone = work => { const mine = held.then(work); held = mine.catch(() => {}); return mine; };
 async function copied(page) {
-  await page.getByRole("button", { name: "Kopier teksten", exact: true }).click();
-  await page.waitForFunction(() => /^Kopiert/.test(document.querySelector(".wb-says").textContent), null, { timeout: 5000 });
-  const shown = flat(await page.locator(BENCH).evaluate(e => [...e.children].map(c => c.textContent).join("\n"))), got = await clip(page);
+  const shown = flat(await page.locator(BENCH).evaluate(e => [...e.children].map(c => c.textContent).join("\n"))), got = await alone(async () => {
+    await page.getByRole("button", { name: "Kopier teksten", exact: true }).click();
+    await page.waitForFunction(() => /^Kopiert/.test(document.querySelector(".wb-says").textContent), null, { timeout: 5000 });
+    return clip(page);
+  });
   const bare = await page.evaluate(html => { const d = new DOMParser().parseFromString(html, "text/html"); return { words: [...d.body.children].map(c => c.textContent).join("\n"), styled: d.querySelectorAll("[class],[style],script,img").length }; }, got.rich);
   return { ...got, checks: [given("W-05 what is copied is what the page showed", flat(got.plain) === shown, got.plain.length + " characters"),
     given("W-07 the rich text has the same words, and needs no style to be read", flat(bare.words) === shown && !bare.styled, bare.styled ? bare.styled + " elements with a class or a style" : "same words")] };
@@ -92,6 +99,26 @@ export const WALKS = {
     return [given("W-13 the page says that AI has written nothing here", /KI har ikke skrevet/.test(says), cut(says)), given("the text has no AI label, and says that no AI alternatives are written", !j.said.some(x => /KI/.test(x.label)) && text.plain.includes("Det er ikke skrevet alternativer fra KI for denne saken."), "said"),
       given("the text has the area's figures", j.said.some(x => x.label === "Fakta" && /^Fakta: Netto utgift/.test(x.l)), cut((/Fakta: Netto.*/.exec(text.plain) || [])[0])), given("W-09 what is missing is said", /Frist: ikke fylt ut/.test(text.plain) && /Innstillingen er ikke fylt ut/.test(text.plain), "deadline and recommendation"), ...text.checks, ...j.checks];
   },
+  async "WB-H1"({ go, page }) {
+    await go("horinger"); const rows = await page.evaluate(() => [...document.querySelectorAll("#view li")].filter(l => l.querySelector("a[href^='#arbeidsbenk/horing/']")).map(l => [...l.querySelectorAll(".tag")].map(t => t.textContent).join(" "))), split = await page.locator("a[href='#horinger/kommune']").count();
+    const dated = rows.filter(r => /^Frist \d/.test(r)).length, sent = rows.filter(r => /^Lagt ut \d/.test(r)).length, { title, says } = await toAnswer(go, page), head = await page.evaluate(() => ({ lead: document.querySelector("#view .lead").textContent, when: document.querySelector(".wb-when").textContent, seen: document.querySelector(".wb-when").getBoundingClientRect().bottom < innerHeight }));
+    const facts = await page.locator("#wb-saken .wb-facts").innerText();
+    return [given("each consultation that can be answered has its deadline, or the day it was sent out", rows.length > 0 && dated + sent === rows.length, `${dated} with a deadline, ${sent} with the day it was sent out`), given("where the source gives no deadline, the list says so", !sent || /Kilden oppgir ikke fristen/.test(says) || /Kilden oppgir ikke fristen/.test(await (await go("horinger"), page.locator("#view").innerText())), "said"),
+      given("those that may concern kommuner can be shown alone", split > 0, "a choice on the list"), given("W-01 the consultation and its deadline stand on the first screen of the workbench", flat(head.lead) === title && head.seen && /Frist: (\d|ikke i dataene)/.test(head.when), cut(head.lead + " · " + head.when)),
+      given("who asks is said, with a source", /ber om skriftlige innspill|holder muntlig høring|avsenderens egne ord|lagt ut på regjeringen/.test(facts) && /Kilde: /.test(facts), cut(facts))];
+  },
+  async "WB-H2"({ go, page, kommune }) {
+    await toAnswer(go, page); const none = await nothingChosen(page), open = await page.locator(BENCH).innerText(), note = await page.locator("#wb-alternativene .note").first().innerText();
+    await page.locator("#wb-kommune").selectOption(kommune); if (!await page.locator("#wb-area").inputValue()) await page.locator("#wb-area").selectOption({ index: 1 }); await page.locator(".wb-duty").first().waitFor();
+    await page.getByLabel("Hvem svarer?").fill("Prøveorganisasjonen"); await page.getByLabel("Ja, sammen med andre").check(); await page.getByLabel("Sammen med hvem?").fill("Prøvenaboen"); await page.getByLabel("Vi støtter forslaget med endringer.").check();
+    await page.getByLabel("Hva taler for forslaget?").fill("Prøvegrunn for"); await page.getByLabel("Hva taler mot forslaget?").fill("Prøvegrunn <b>mot</b>"); await page.getByLabel("Hvilke endringer ber dere om?").fill("Prøveendring"); await page.locator(".wb-duty input").first().check();
+    const text = await copied(page), j = judge(text.plain), own = w => j.said.some(x => x.label === "Vår tekst" && x.l.includes(w)), promise = /\b(departementet|komiteen|Stortinget) (vil|kommer til å) /i;
+    await page.getByLabel("Nei, vi svarer ikke").check(); await page.getByLabel("Hvorfor?").fill("Prøvegrunn til å la være"); const left = await copied(page), k = judge(left.plain);
+    return [given("W-04 no answer and no view is given beforehand, and the text says so", none === 0 && /Synet er ikke fylt ut/.test(open), none + " chosen at first"), given("W-03 to answer alone, with others or not at all, four views and the reader's own words", await page.locator("input[name=wb-answer]").count() === 3 && await page.locator("input[name=wb-view]").count() === 4, "3 ways and 4 views"),
+      given("W-13 the page says that AI has written no proposal, and the text has no AI label", /KI har ikke skrevet forslag/.test(note) && !j.said.some(x => /KI/.test(x.label)), cut(note)), given("W-08 the reader's words stand under the reader's own label", ["Prøvenaboen", "Vi støtter forslaget med endringer.", "Prøvegrunn for", "Prøvegrunn <b>mot</b>", "Prøveendring"].every(own) && text.plain.includes("Prøveorganisasjonen. Laget"), "all six"),
+      given("the text has the kommune's own figures", j.said.some(x => /^Fakta: Netto utgift/.test(x.l)), cut((/Fakta: Netto.*/.exec(text.plain) || [])[0])), given("nothing says what the receiver will do", !j.body.filter(l => !/^Fakta: |^Mulig plikt/.test(l)).some(l => promise.test(l)), "no such words"), ...text.checks, ...j.checks,
+      given("not to answer gives a short note with the reason, and no view", left.plain.startsWith("NOTAT TIL SAKEN") && /Vi svarer ikke på denne høringen/.test(left.plain) && left.plain.includes("Prøvegrunn til å la være") && !left.plain.includes("Prøvegrunn for"), left.plain.length + " characters"), ...left.checks, ...k.checks.map(c => ({ ...c, name: c.name + " (the note)" }))];
+  },
   async "WB-K5"({ go, page, kommune, outside }) {
     await toCase(go, page, kommune); await page.getByLabel("Hvorfor?").fill("Prøvebegrunnelse som skal være her"); await page.waitForTimeout(500); await page.reload(); await ready(page);
     const back = await page.getByLabel("Hvorfor?").inputValue(), stored = () => page.evaluate(() => Object.keys(localStorage).filter(k => k.startsWith("lovgraf.arbeidsbenk.")).length); const had = await stored();
@@ -105,6 +132,12 @@ export const WALKS = {
       given("W-11 no sideways scroll at 375 px, every control has a name, and the result is a status", phone.over <= 0 && !phone.bare && phone.says === "status", `${phone.over} px, ${phone.bare} without a name`), given("W-01 when and why begin on the first screen of a phone", phone.why, "375 by 812 px"), given("where the browser will not copy, the text is marked in a box", hand, hand ? "marked" : "not marked"), given("W-11 the keyboard reaches every part", keys, "tabbed from the first part to the text")];
   },
 };
+async function toAnswer(go, page) {   // from the list of consultations, those that may concern kommuner first, to the workbench of the first one that can be answered
+  for (const list of ["horinger/kommune", "horinger"]) { await go(list); if (await page.locator("a[href^='#arbeidsbenk/horing/']").count()) break; }
+  const row = page.locator("#view li", { has: page.locator("a[href^='#arbeidsbenk/horing/']") }).first(), title = flat(await row.locator("a[href^='https:']").first().innerText()), says = await page.locator("#view").innerText();
+  await row.locator("a[href^='#arbeidsbenk/horing/']").click(); await ready(page);
+  return { title, says };
+}
 async function keyboard(page) {   // from the first button of the steps, Tab alone comes to the copy button
   await page.locator(".wb-steps button").first().focus();
   for (let i = 0; i < 200; i++) { if (await page.evaluate(() => document.activeElement.textContent === "Kopier teksten")) return true; await page.keyboard.press("Tab"); }
