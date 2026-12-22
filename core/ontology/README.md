@@ -299,6 +299,10 @@ Limits:
 
 `ogl_ontology.supervision.supervision_powers(nodes)` lists the sections of laws whose words may give a state body supervision, or a sanction, that a kommune can meet. The build runs it on the law graph and writes the table `supervision_power`. How often it is right is in [lab/supervision_test](lab/supervision_test/README.md).
 
+## `reporting/` (issue #235)
+
+`ogl_ontology.reporting.of_duty(record)` says whether a section the duty readers mark asks a kommune to report, document or keep a register, and who the words name as the one who gets it. The build runs it on its duty candidates and writes the table `reporting_duty`. How often it is right, and how much it lacks, is in [lab/reporting_test](lab/reporting_test/README.md).
+
 ## `duties/` (issue #90)
 
 The value cases that end in "who is affected" need a list of the services a kommune gives people, each tied to the section of law that creates it. No open Norwegian list exists. This is the first step towards one: a reader that marks the sections of current law whose words put a duty on a kommune or fylkeskommune.
