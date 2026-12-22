@@ -56,5 +56,4 @@ These are left as they are. Changing the reader needs a new version and a new dr
 
 ## Not done
 
-- A page for the regulations. The API and the export have them; the portal's list still shows laws only.
 - A kind for each duty (#271), and review by people with legal or service knowledge (#96).
