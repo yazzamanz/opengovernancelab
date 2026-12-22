@@ -10,6 +10,7 @@ model pointed at, and are for ``steps.moreduties``.
 ``guard`` runs last in every build, with or without drafts: a table that carries ``generated_by`` is text or a value a
 model made, and only ``model_text`` may, so a later step cannot take model text past the gate. ``CHECKED_ELSEWHERE``
 names the exceptions, each with the hard check that holds its marking; without that check, passed, it is stopped too.
+The tables of the accuracy count (issue #198) are such: they hold answers from fixed lists and no sentence.
 """
 
 from __future__ import annotations
@@ -21,10 +22,11 @@ from typing import Any
 from ..build import Build
 from ..modeltext import OUTCOMES, REVIEW_STATUS, Sources, check_draft, mark, marking_faults
 from ..tables import Column, Table
+from . import accuracy
 from .moreduties import MARKING, is_find, lines_of
 
 INPUT = "model_drafts"
-CHECKED_ELSEWHERE = {"more_duty": MARKING}
+CHECKED_ELSEWHERE = {"more_duty": MARKING, **{t.name: accuracy.MARKING for t in accuracy.TABLES if any(c.name == "generated_by" for c in t.columns)}}
 
 MODEL_TEXT = Table(
     name="model_text", sources=(INPUT, "law_graph"),

@@ -34,6 +34,7 @@ The pages are one HTML file with addresses after `#` (for example `#lab/…`, `#
 - [data/service_areas.json](data/service_areas.json): service areas linked to a section, with users and cost from SSB's KOSTRA, per kommune.
 - [data/service_area_forecasts.json](data/service_area_forecasts.json): SSB's population projection per kommune and age group, and the cost carried forward at the same amount per resident (the project's arithmetic, not a budget forecast).
 - [data/kostra_functions.json](data/kostra_functions.json): SSB's sum for the whole country of what the kommuner spent on each KOSTRA function (table 12367, 1000 kr), each function with the draft service types that name it; SSB's own groups apart and never added to the functions. A count in kroner, not a score.
+- [data/accuracy.json](data/accuracy.json): how often the law graph is right, counted on a drawn sample: shares as k of n with an interval, and every row they are counted from. An AI session's count, unreviewed.
 - [data/section_kostra_indicators.json](data/section_kostra_indicators.json): figures from SSB's KOSTRA set beside the section of law each bears on, with the table number, the year and the figure of each kommune. The figures are SSB's; the tie to the section is the project's unreviewed draft, and a figure does not say whether a kommune meets the duty.
 - [data/catalogue_services.json](data/catalogue_services.json): services public bodies have registered in Felles datakatalog.
 - [data/eu_acts.json](data/eu_acts.json): EU acts linked from the documents.

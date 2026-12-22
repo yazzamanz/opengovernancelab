@@ -1,0 +1,141 @@
+{
+ "what_this_is": "Answers to 9 items whose sheet was cut short by a fault in legal_check.py. The items were read again, whole. These answers are not counted.",
+ "generated_by": {
+  "a": "claude-opus-5-6",
+  "b": "claude-sonnet-5-6"
+ },
+ "review_status": "unreviewed",
+ "counts_as_legal_review": false,
+ "answers": {
+  "a": [
+   {
+    "id": "R080",
+    "answer": "no",
+    "quote": "kreves det tillatelse, jf. § 11 og vedlegg V",
+    "reason": "own_section",
+    "note": "The salmon act is named only as a whole; § 11 is the regulation's own."
+   },
+   {
+    "id": "R099",
+    "answer": "cannot_judge",
+    "quote": null,
+    "reason": null,
+    "note": "The § 2 shown is the reconstruction rules' own, but the excerpt has gaps, and R016 shows that the same act lists provisions in other acts, cut at \"lov 10. apr\"."
+   },
+   {
+    "id": "R136",
+    "answer": "no",
+    "quote": "internkontrollforskriften § 4 og § 5",
+    "reason": "other_law",
+    "note": null
+   },
+   {
+    "id": "R137",
+    "answer": "no",
+    "quote": "Helseregisterloven § 6 tredje ledd stiller krav",
+    "reason": "not_there",
+    "note": "The act is cited for § 6; no § 31-32, § 31 or § 32."
+   },
+   {
+    "id": "R141",
+    "answer": "no",
+    "quote": "jf. for øvrig forskriften § 5 og merknadene til denne",
+    "reason": "own_section",
+    "note": null
+   },
+   {
+    "id": "R154",
+    "answer": "no",
+    "quote": "jf konkursloven §§ 6 og 79",
+    "reason": "other_law",
+    "note": null
+   },
+   {
+    "id": "R200",
+    "answer": "yes",
+    "quote": "Helseregisterloven § 6 tredje ledd",
+    "reason": null,
+    "note": null
+   },
+   {
+    "id": "R201",
+    "answer": "no",
+    "quote": "samt kapitlene 5, 6 og 7",
+    "reason": "not_there",
+    "note": null
+   },
+   {
+    "id": "R208",
+    "answer": "no",
+    "quote": "(Forurensningsloven) § 5 første ledd",
+    "reason": "other_law",
+    "note": null
+   }
+  ],
+  "b": [
+   {
+    "id": "R080",
+    "answer": "no",
+    "quote": "krever tillatelse etter lakse- og innlandsfiskloven. Til § 11.",
+    "reason": "own_section",
+    "note": null
+   },
+   {
+    "id": "R099",
+    "answer": "no",
+    "quote": "tilfredsstiller kravene etter § 2",
+    "reason": "own_section",
+    "note": null
+   },
+   {
+    "id": "R136",
+    "answer": "no",
+    "quote": "internkontrollforskriften § 4 og § 5",
+    "reason": "other_law",
+    "note": null
+   },
+   {
+    "id": "R137",
+    "answer": "no",
+    "quote": "Helseregisterloven § 6 tredje ledd",
+    "reason": "not_there",
+    "note": null
+   },
+   {
+    "id": "R141",
+    "answer": "no",
+    "quote": "jf. merknadene til § 5.",
+    "reason": "own_section",
+    "note": null
+   },
+   {
+    "id": "R154",
+    "answer": "no",
+    "quote": "registrert etter § 6 annet ledd",
+    "reason": "own_section",
+    "note": null
+   },
+   {
+    "id": "R200",
+    "answer": "yes",
+    "quote": "Helseregisterloven § 6 tredje ledd stiller krav om",
+    "reason": null,
+    "note": null
+   },
+   {
+    "id": "R201",
+    "answer": "no",
+    "quote": null,
+    "reason": "not_there",
+    "note": null
+   },
+   {
+    "id": "R208",
+    "answer": "no",
+    "quote": "(Forurensningsloven) § 5 første ledd.",
+    "reason": "other_law",
+    "note": null
+   }
+  ]
+ }
+}

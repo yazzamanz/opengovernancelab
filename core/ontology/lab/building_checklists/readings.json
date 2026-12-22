@@ -1,0 +1,4832 @@
+{
+ "what_this_is": "What each wording of a legal basis in points.json names. cites is read from the words; when the words name no law, the law comes from the link. link_names is what the link itself points at. The letter and the sentence stay in as_written.",
+ "generated_by": {
+  "agent": "Claude Code",
+  "model": "claude-opus-5-6",
+  "date": "2026-12-21",
+  "how": "drafted by a pattern outside the project's own citation reader, then every row read by the AI session"
+ },
+ "review_status": "unreviewed",
+ "reviewed_by": null,
+ "readings": [
+  {
+   "as_written": "Arbeidsmiljøloven § 18-9",
+   "links": [
+    "https://lovdata.no/lov/2005-06-17-62/§18-9"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2005-06-17-62",
+     "section": "18-9"
+    }
+   ],
+   "link_names": {
+    "document": "law:2005-06-17-62",
+    "section": "18-9"
+   }
+  },
+  {
+   "as_written": "Forurensningsforskriften § 2-8 første ledd",
+   "links": [
+    "https://lovdata.no/forskrift/2004-06-01-931/§2-8"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2004-06-01-931",
+     "section": "2-8",
+     "ledd": [
+      1
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2004-06-01-931",
+    "section": "2-8"
+   }
+  },
+  {
+   "as_written": "Forvaltningsloven § 35",
+   "links": [
+    "https://lovdata.no/dokument/NL/lov/1967-02-10/KAPITTEL_6#%C2%A735"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:1967-02-10-0",
+     "section": "35"
+    }
+   ],
+   "link_names": {
+    "document": "law:1967-02-10-0",
+    "section": "35"
+   }
+  },
+  {
+   "as_written": "Forvaltningsloven § 41",
+   "links": [
+    "https://lovdata.no/dokument/NL/lov/1967-02-10/KAPITTEL_8#%C2%A741"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:1967-02-10-0",
+     "section": "41"
+    }
+   ],
+   "link_names": {
+    "document": "law:1967-02-10-0",
+    "section": "41"
+   }
+  },
+  {
+   "as_written": "Jernbaneloven § 10",
+   "links": [
+    "https://lovdata.no/lov/1993-06-11-100/§10"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:1993-06-11-100",
+     "section": "10"
+    }
+   ],
+   "link_names": {
+    "document": "law:1993-06-11-100",
+    "section": "10"
+   }
+  },
+  {
+   "as_written": "KPA § 1-10",
+   "links": [
+    "https://www.lillestrom.kommune.no/globalassets/pdf/kommuneplan/3.1-bestemmelser-med-retningslinjer-revidert-04.09.2024.pdf"
+   ],
+   "cites": [
+    {
+     "what": "local"
+    }
+   ],
+   "link_names": null
+  },
+  {
+   "as_written": "KPA § 1-20",
+   "links": [
+    "https://www.lillestrom.kommune.no/globalassets/pdf/kommuneplan/3.1-bestemmelser-med-retningslinjer-revidert-04.09.2024.pdf"
+   ],
+   "cites": [
+    {
+     "what": "local"
+    }
+   ],
+   "link_names": null
+  },
+  {
+   "as_written": "KPA § 1-8.3.1",
+   "links": [
+    "https://www.lillestrom.kommune.no/globalassets/pdf/kommuneplan/3.1-bestemmelser-med-retningslinjer-revidert-04.09.2024.pdf"
+   ],
+   "cites": [
+    {
+     "what": "local"
+    }
+   ],
+   "link_names": null
+  },
+  {
+   "as_written": "KPA § 2-1.2.1",
+   "links": [
+    "https://www.lillestrom.kommune.no/globalassets/pdf/kommuneplan/3.1-bestemmelser-med-retningslinjer-revidert-04.09.2024.pdf"
+   ],
+   "cites": [
+    {
+     "what": "local"
+    }
+   ],
+   "link_names": null
+  },
+  {
+   "as_written": "KPA § 2-1.3",
+   "links": [
+    "https://www.lillestrom.kommune.no/globalassets/pdf/kommuneplan/3.1-bestemmelser-med-retningslinjer-revidert-04.09.2024.pdf"
+   ],
+   "cites": [
+    {
+     "what": "local"
+    }
+   ],
+   "link_names": null
+  },
+  {
+   "as_written": "KPA § 2-1.7",
+   "links": [
+    "https://www.lillestrom.kommune.no/globalassets/pdf/kommuneplan/3.1-bestemmelser-med-retningslinjer-revidert-04.09.2024.pdf"
+   ],
+   "cites": [
+    {
+     "what": "local"
+    }
+   ],
+   "link_names": null
+  },
+  {
+   "as_written": "KPA § 2-1.8",
+   "links": [
+    "https://www.lillestrom.kommune.no/globalassets/pdf/kommuneplan/3.1-bestemmelser-med-retningslinjer-revidert-04.09.2024.pdf"
+   ],
+   "cites": [
+    {
+     "what": "local"
+    }
+   ],
+   "link_names": null
+  },
+  {
+   "as_written": "KPA § 2-2.1.3",
+   "links": [
+    "https://www.lillestrom.kommune.no/globalassets/pdf/kommuneplan/3.1-bestemmelser-med-retningslinjer-revidert-04.09.2024.pdf"
+   ],
+   "cites": [
+    {
+     "what": "local"
+    }
+   ],
+   "link_names": null
+  },
+  {
+   "as_written": "KPA § 2-2.1.5",
+   "links": [
+    "https://www.lillestrom.kommune.no/globalassets/pdf/kommuneplan/3.1-bestemmelser-med-retningslinjer-revidert-04.09.2024.pdf"
+   ],
+   "cites": [
+    {
+     "what": "local"
+    }
+   ],
+   "link_names": null
+  },
+  {
+   "as_written": "KPA § 2-2.1.7",
+   "links": [
+    "https://www.lillestrom.kommune.no/globalassets/pdf/kommuneplan/3.1-bestemmelser-med-retningslinjer-revidert-04.09.2024.pdf"
+   ],
+   "cites": [
+    {
+     "what": "local"
+    }
+   ],
+   "link_names": null
+  },
+  {
+   "as_written": "Kommuneplanens arealdel § 21, jf. pbl. § 11-9 nr. 5",
+   "links": [
+    "https://api.arealplaner.no/api/kunder/nesodden3212/dokumenter/11057/download/Bestemmelser%20og%20retningslinjer%20%E2%80%93%20kommuneplanens%20arealdel%202022%E2%80%932046.pdf"
+   ],
+   "cites": [
+    {
+     "what": "local"
+    },
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "11-9"
+    }
+   ],
+   "link_names": null
+  },
+  {
+   "as_written": "Kommuneplanens arealdel § 24 og 26, jf. pbl. § 11-9 nr. 6 og 8",
+   "links": [
+    "https://api.arealplaner.no/api/kunder/nesodden3212/dokumenter/11057/download/Bestemmelser%20og%20retningslinjer%20%E2%80%93%20kommuneplanens%20arealdel%202022%E2%80%932046.pdf"
+   ],
+   "cites": [
+    {
+     "what": "local"
+    },
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "11-9"
+    }
+   ],
+   "link_names": null
+  },
+  {
+   "as_written": "Kommuneplanens arealdel § 37",
+   "links": [
+    "https://api.arealplaner.no/api/kunder/nesodden3212/dokumenter/11057/download/Bestemmelser%20og%20retningslinjer%20%E2%80%93%20kommuneplanens%20arealdel%202022%E2%80%932046.pdf"
+   ],
+   "cites": [
+    {
+     "what": "local"
+    }
+   ],
+   "link_names": null
+  },
+  {
+   "as_written": "Kommuneplanens arealdel § 37, jf. pbl. § 11-8",
+   "links": [
+    "https://api.arealplaner.no/api/kunder/nesodden3212/dokumenter/11057/download/Bestemmelser%20og%20retningslinjer%20%E2%80%93%20kommuneplanens%20arealdel%202022%E2%80%932046.pdf"
+   ],
+   "cites": [
+    {
+     "what": "local"
+    },
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "11-8"
+    }
+   ],
+   "link_names": null
+  },
+  {
+   "as_written": "Kommuneplanens arealdel § 8",
+   "links": [
+    "https://api.arealplaner.no/api/kunder/nesodden3212/dokumenter/11057/download/Bestemmelser%20og%20retningslinjer%20%E2%80%93%20kommuneplanens%20arealdel%202022%E2%80%932046.pdf"
+   ],
+   "cites": [
+    {
+     "what": "local"
+    }
+   ],
+   "link_names": null
+  },
+  {
+   "as_written": "Kulml § 25.Meldeplikt for offentlige organer.",
+   "links": [
+    "https://lovdata.no/lov/1978-06-09-50/§25"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:1978-06-09-50",
+     "section": "25"
+    }
+   ],
+   "link_names": {
+    "document": "law:1978-06-09-50",
+    "section": "25"
+   }
+  },
+  {
+   "as_written": "Kulturminneloven",
+   "links": [
+    "https://lovdata.no/dokument/NL/lov/1978-06-09-50"
+   ],
+   "cites": [
+    {
+     "what": "document",
+     "document": "law:1978-06-09-50"
+    }
+   ],
+   "link_names": {
+    "document": "law:1978-06-09-50"
+   }
+  },
+  {
+   "as_written": "Matrikkellova § 25",
+   "links": [
+    "https://lovdata.no/lov/2005-06-17-101/§25"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2005-06-17-101",
+     "section": "25"
+    }
+   ],
+   "link_names": {
+    "document": "law:2005-06-17-101",
+    "section": "25"
+   }
+  },
+  {
+   "as_written": "Matrikkellova § 27",
+   "links": [
+    "https://lovdata.no/lov/2005-06-17-101/§27"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2005-06-17-101",
+     "section": "27"
+    }
+   ],
+   "link_names": {
+    "document": "law:2005-06-17-101",
+    "section": "27"
+   }
+  },
+  {
+   "as_written": "Nesodden kommunes VA-norm pkt. 4.4",
+   "links": [
+    "https://va-norm.no/content/uploads/dokumenter/dok658d60770348a8.75817791.pdf"
+   ],
+   "cites": [
+    {
+     "what": "local"
+    }
+   ],
+   "link_names": null
+  },
+  {
+   "as_written": "Plan og bygningsloven § 12-14",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§12-14"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "12-14"
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "12-14"
+   }
+  },
+  {
+   "as_written": "Rekkefølgebestemmelse",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§12-10"
+   ],
+   "cites": [
+    {
+     "what": "outside"
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "12-10"
+   }
+  },
+  {
+   "as_written": "SAK 10 § 5-4 bokstav d",
+   "links": [
+    "https://www.dibk.no/regelverk/sak/2/5/5-4#panel7b"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2010-03-26-488",
+     "section": "5-4"
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2010-03-26-488",
+    "section": "5-4"
+   }
+  },
+  {
+   "as_written": "SAK10 kap. 3",
+   "links": [
+    "https://dibk.no/byggeregler/sak/2/3/innledning/"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2010-03-26-488",
+     "chapter": "3"
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2010-03-26-488"
+   }
+  },
+  {
+   "as_written": "SAK10 § 11-3",
+   "links": [
+    "https://lovdata.no/forskrift/2010-03-26-488/%C2%A711-3"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2010-03-26-488",
+     "section": "11-3"
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2010-03-26-488",
+    "section": "11-3"
+   }
+  },
+  {
+   "as_written": "SAK10 § 11-4 sjette ledd",
+   "links": [
+    "https://dibk.no/byggeregler/sak/3/11/11-4/"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2010-03-26-488",
+     "section": "11-4",
+     "ledd": [
+      6
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2010-03-26-488",
+    "section": "11-4"
+   }
+  },
+  {
+   "as_written": "SAK10 § 14-2",
+   "links": [
+    "https://dibk.no/regelverk/sak/4/14/14-2/"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2010-03-26-488",
+     "section": "14-2"
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2010-03-26-488",
+    "section": "14-2"
+   }
+  },
+  {
+   "as_written": "SAK10 § 14-3",
+   "links": [
+    "https://dibk.no/regelverk/sak/4/14/14-3/"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2010-03-26-488",
+     "section": "14-3"
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2010-03-26-488",
+    "section": "14-3"
+   }
+  },
+  {
+   "as_written": "SAK10 § 15-3",
+   "links": [
+    "https://dibk.no/byggeregler/sak/4/15/15-3/"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2010-03-26-488",
+     "section": "15-3"
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2010-03-26-488",
+    "section": "15-3"
+   }
+  },
+  {
+   "as_written": "SAK10 § 3-1",
+   "links": [
+    "https://www.dibk.no/regelverk/sak/2/3/3-1",
+    "https://dibk.no/byggeregler/sak/2/3/3-1/"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2010-03-26-488",
+     "section": "3-1"
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2010-03-26-488",
+    "section": "3-1"
+   }
+  },
+  {
+   "as_written": "SAK10 § 3-1, A",
+   "links": [
+    "https://www.dibk.no/regelverk/sak/2/3/3-1#panel2b"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2010-03-26-488",
+     "section": "3-1"
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2010-03-26-488",
+    "section": "3-1"
+   }
+  },
+  {
+   "as_written": "SAK10 § 3-1, B",
+   "links": [
+    "https://www.dibk.no/regelverk/sak/2/3/3-1#panel3b"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2010-03-26-488",
+     "section": "3-1"
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2010-03-26-488",
+    "section": "3-1"
+   }
+  },
+  {
+   "as_written": "SAK10 § 3-1, C",
+   "links": [
+    "https://www.dibk.no/regelverk/sak/2/3/3-1#panel4b"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2010-03-26-488",
+     "section": "3-1"
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2010-03-26-488",
+    "section": "3-1"
+   }
+  },
+  {
+   "as_written": "SAK10 § 3-1, D",
+   "links": [
+    "https://www.dibk.no/regelverk/sak/2/3/3-1#panel5b"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2010-03-26-488",
+     "section": "3-1"
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2010-03-26-488",
+    "section": "3-1"
+   }
+  },
+  {
+   "as_written": "SAK10 § 3-2, A",
+   "links": [
+    "https://www.dibk.no/regelverk/sak/2/3/3-2#article--main-0-tab-1#ledd2"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2010-03-26-488",
+     "section": "3-2"
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2010-03-26-488",
+    "section": "3-2"
+   }
+  },
+  {
+   "as_written": "SAK10 § 3-2, B",
+   "links": [
+    "https://www.dibk.no/regelverk/sak/2/3/3-2#article--main-0-tab-1#ledd3"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2010-03-26-488",
+     "section": "3-2"
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2010-03-26-488",
+    "section": "3-2"
+   }
+  },
+  {
+   "as_written": "SAK10 § 5-1 andre ledd",
+   "links": [
+    "https://dibk.no/byggeregler/sak/2/5/5-1/"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2010-03-26-488",
+     "section": "5-1",
+     "ledd": [
+      2
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2010-03-26-488",
+    "section": "5-1"
+   }
+  },
+  {
+   "as_written": "SAK10 § 5-2 første ledd",
+   "links": [
+    "https://dibk.no/byggeregler/sak/2/5/5-2/"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2010-03-26-488",
+     "section": "5-2",
+     "ledd": [
+      1
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2010-03-26-488",
+    "section": "5-2"
+   }
+  },
+  {
+   "as_written": "SAK10 § 5-2 tredje ledd",
+   "links": [
+    "https://dibk.no/byggeregler/sak/2/5/5-2/"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2010-03-26-488",
+     "section": "5-2",
+     "ledd": [
+      3
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2010-03-26-488",
+    "section": "5-2"
+   }
+  },
+  {
+   "as_written": "SAK10 § 5-4",
+   "links": [
+    "https://www.dibk.no/regelverk/sak/2/5/5-4#article--main-0-tab-1#ledd19"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2010-03-26-488",
+     "section": "5-4"
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2010-03-26-488",
+    "section": "5-4"
+   }
+  },
+  {
+   "as_written": "SAK10 § 5-4 a)",
+   "links": [
+    "https://dibk.no/regelverk/sak/2/5/5-4/"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2010-03-26-488",
+     "section": "5-4"
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2010-03-26-488",
+    "section": "5-4"
+   }
+  },
+  {
+   "as_written": "SAK10 § 5-4 bokstav m",
+   "links": [
+    "https://dibk.no/regelverk/sak/2/5/5-4/"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2010-03-26-488",
+     "section": "5-4"
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2010-03-26-488",
+    "section": "5-4"
+   }
+  },
+  {
+   "as_written": "SAK10 § 5-4 tredje bokstav j",
+   "links": [
+    "https://dibk.no/byggeregler/sak/2/5/5-4/"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2010-03-26-488",
+     "section": "5-4",
+     "ledd": [
+      3
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2010-03-26-488",
+    "section": "5-4"
+   }
+  },
+  {
+   "as_written": "SAK10 § 5-4 tredje ledd bokstav b",
+   "links": [
+    "https://dibk.no/byggeregler/sak/2/5/5-4/"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2010-03-26-488",
+     "section": "5-4",
+     "ledd": [
+      3
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2010-03-26-488",
+    "section": "5-4"
+   }
+  },
+  {
+   "as_written": "SAK10 § 5-4 tredje ledd bokstav b og c",
+   "links": [
+    "https://dibk.no/byggeregler/sak/2/5/5-4/"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2010-03-26-488",
+     "section": "5-4",
+     "ledd": [
+      3
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2010-03-26-488",
+    "section": "5-4"
+   }
+  },
+  {
+   "as_written": "SAK10 § 5-4 tredje ledd bokstav b, c, d, i og m",
+   "links": [
+    "https://dibk.no/byggeregler/sak/2/5/5-4/"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2010-03-26-488",
+     "section": "5-4",
+     "ledd": [
+      3
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2010-03-26-488",
+    "section": "5-4"
+   }
+  },
+  {
+   "as_written": "SAK10 § 5-4 tredje ledd bokstav c og fjerde ledd bokstav a",
+   "links": [
+    "https://dibk.no/byggeregler/sak/2/5/5-4/"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2010-03-26-488",
+     "section": "5-4",
+     "ledd": [
+      3,
+      4
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2010-03-26-488",
+    "section": "5-4"
+   }
+  },
+  {
+   "as_written": "SAK10 § 5-4 tredje ledd bokstav d",
+   "links": [
+    "https://dibk.no/byggeregler/sak/2/5/5-4/"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2010-03-26-488",
+     "section": "5-4",
+     "ledd": [
+      3
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2010-03-26-488",
+    "section": "5-4"
+   }
+  },
+  {
+   "as_written": "SAK10 § 5-4 tredje ledd bokstav d og m",
+   "links": [
+    "https://dibk.no/byggeregler/sak/2/5/5-4/"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2010-03-26-488",
+     "section": "5-4",
+     "ledd": [
+      3
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2010-03-26-488",
+    "section": "5-4"
+   }
+  },
+  {
+   "as_written": "SAK10 § 5-4 tredje ledd bokstav e",
+   "links": [
+    "https://dibk.no/byggeregler/sak/2/5/5-4/"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2010-03-26-488",
+     "section": "5-4",
+     "ledd": [
+      3
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2010-03-26-488",
+    "section": "5-4"
+   }
+  },
+  {
+   "as_written": "SAK10 § 5-4 tredje ledd bokstav f",
+   "links": [
+    "https://dibk.no/byggeregler/sak/2/5/5-4/"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2010-03-26-488",
+     "section": "5-4",
+     "ledd": [
+      3
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2010-03-26-488",
+    "section": "5-4"
+   }
+  },
+  {
+   "as_written": "SAK10 § 5-4 tredje ledd bokstav f fjerde ledd og bokstav a.",
+   "links": [
+    "https://dibk.no/byggeregler/sak/2/5/5-4/"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2010-03-26-488",
+     "section": "5-4",
+     "ledd": [
+      3,
+      4
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2010-03-26-488",
+    "section": "5-4"
+   }
+  },
+  {
+   "as_written": "SAK10 § 5-4 tredje ledd bokstav g",
+   "links": [
+    "https://dibk.no/byggeregler/sak/2/5/5-4/"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2010-03-26-488",
+     "section": "5-4",
+     "ledd": [
+      3
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2010-03-26-488",
+    "section": "5-4"
+   }
+  },
+  {
+   "as_written": "SAK10 § 5-4 tredje ledd bokstav g og fjerde ledd bokstav b",
+   "links": [
+    "https://dibk.no/byggeregler/sak/2/5/5-4/"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2010-03-26-488",
+     "section": "5-4",
+     "ledd": [
+      3,
+      4
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2010-03-26-488",
+    "section": "5-4"
+   }
+  },
+  {
+   "as_written": "SAK10 § 5-4 tredje ledd bokstav h",
+   "links": [
+    "https://dibk.no/byggeregler/sak/2/5/5-4/"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2010-03-26-488",
+     "section": "5-4",
+     "ledd": [
+      3
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2010-03-26-488",
+    "section": "5-4"
+   }
+  },
+  {
+   "as_written": "SAK10 § 5-4 tredje ledd bokstav i",
+   "links": [
+    "https://dibk.no/regelverk/sak/2/5/5-4/"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2010-03-26-488",
+     "section": "5-4",
+     "ledd": [
+      3
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2010-03-26-488",
+    "section": "5-4"
+   }
+  },
+  {
+   "as_written": "SAK10 § 5-4 tredje ledd bokstav j",
+   "links": [
+    "https://dibk.no/byggeregler/sak/2/5/5-4/",
+    "https://www.dibk.no/regelverk/sak/2/5/5-4/"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2010-03-26-488",
+     "section": "5-4",
+     "ledd": [
+      3
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2010-03-26-488",
+    "section": "5-4"
+   }
+  },
+  {
+   "as_written": "SAK10 § 5-4 tredje ledd bokstav k",
+   "links": [
+    "https://dibk.no/byggeregler/sak/2/5/5-4/"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2010-03-26-488",
+     "section": "5-4",
+     "ledd": [
+      3
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2010-03-26-488",
+    "section": "5-4"
+   }
+  },
+  {
+   "as_written": "SAK10 § 5-4 tredje ledd bokstav l",
+   "links": [
+    "https://dibk.no/byggeregler/sak/2/5/5-4/"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2010-03-26-488",
+     "section": "5-4",
+     "ledd": [
+      3
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2010-03-26-488",
+    "section": "5-4"
+   }
+  },
+  {
+   "as_written": "SAK10 § 5-4 tredje ledd bokstav m",
+   "links": [
+    "https://lovdata.no/forskrift/2010-03-26-488/%C2%A75-4"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2010-03-26-488",
+     "section": "5-4",
+     "ledd": [
+      3
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2010-03-26-488",
+    "section": "5-4"
+   }
+  },
+  {
+   "as_written": "SAK10 § 5-4 tredje ledd bokstav n",
+   "links": [
+    "https://dibk.no/byggeregler/sak/2/5/5-4/"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2010-03-26-488",
+     "section": "5-4",
+     "ledd": [
+      3
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2010-03-26-488",
+    "section": "5-4"
+   }
+  },
+  {
+   "as_written": "SAK10 § 5-4 tredje ledd bokstav o",
+   "links": [
+    "https://dibk.no/byggeregler/sak/2/5/5-4/"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2010-03-26-488",
+     "section": "5-4",
+     "ledd": [
+      3
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2010-03-26-488",
+    "section": "5-4"
+   }
+  },
+  {
+   "as_written": "SAK10 § 5-4 tredje ledd bokstav q",
+   "links": [
+    "https://dibk.no/byggeregler/sak/2/5/5-4/"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2010-03-26-488",
+     "section": "5-4",
+     "ledd": [
+      3
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2010-03-26-488",
+    "section": "5-4"
+   }
+  },
+  {
+   "as_written": "SAK10 § 5-4 tredje ledd bostav b",
+   "links": [
+    "https://dibk.no/byggeregler/sak/2/5/5-4/"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2010-03-26-488",
+     "section": "5-4",
+     "ledd": [
+      3
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2010-03-26-488",
+    "section": "5-4"
+   }
+  },
+  {
+   "as_written": "SAK10 § 5-4, tredje ledd, bokstav j",
+   "links": [
+    "https://dibk.no/byggeregler/sak/2/5/5-4/"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2010-03-26-488",
+     "section": "5-4",
+     "ledd": [
+      3
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2010-03-26-488",
+    "section": "5-4"
+   }
+  },
+  {
+   "as_written": "SAK10 § 6-4 ",
+   "links": [
+    "https://www.dibk.no/regelverk/sak/2/6/6-4/#panel4b"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2010-03-26-488",
+     "section": "6-4"
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2010-03-26-488",
+    "section": "6-4"
+   }
+  },
+  {
+   "as_written": "SAK10 § 6-4 første ledd bokstav g",
+   "links": [
+    "https://www.dibk.no/regelverk/sak/2/6/6-4/"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2010-03-26-488",
+     "section": "6-4",
+     "ledd": [
+      1
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2010-03-26-488",
+    "section": "6-4"
+   }
+  },
+  {
+   "as_written": "SAK10 § 6-8",
+   "links": [
+    "https://lovdata.no/dokument/SF/forskrift/2010-03-26-488/KAPITTEL_2-5#%C2%A76-9"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2010-03-26-488",
+     "section": "6-8"
+    }
+   ],
+   "link_names": null
+  },
+  {
+   "as_written": "SAK10 § 6-8",
+   "links": [
+    "https://dibk.no/regelverk/sak/2/6/6-8"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2010-03-26-488",
+     "section": "6-8"
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2010-03-26-488",
+    "section": "6-8"
+   }
+  },
+  {
+   "as_written": "SAK10 § 7-3",
+   "links": [
+    "https://dibk.no/byggeregler/sak/2/7/7-3/"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2010-03-26-488",
+     "section": "7-3"
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2010-03-26-488",
+    "section": "7-3"
+   }
+  },
+  {
+   "as_written": "SAK10 § 8-1",
+   "links": [
+    "https://www.dibk.no/regelverk/sak/2/8/8-1#article--main-0-tab-1#ledd4",
+    "https://www.dibk.no/regelverk/sak/2/8/8-1"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2010-03-26-488",
+     "section": "8-1"
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2010-03-26-488",
+    "section": "8-1"
+   }
+  },
+  {
+   "as_written": "SAK10 § 8-1 L.2",
+   "links": [
+    "https://www.dibk.no/regelverk/sak/2/8/8-1#article--main-0-tab-1#ledd4"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2010-03-26-488",
+     "section": "8-1"
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2010-03-26-488",
+    "section": "8-1"
+   }
+  },
+  {
+   "as_written": "SAK10 § 8-1 bokstav c",
+   "links": [
+    "https://dibk.no/byggeregler/sak/2/8/8-1/"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2010-03-26-488",
+     "section": "8-1"
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2010-03-26-488",
+    "section": "8-1"
+   }
+  },
+  {
+   "as_written": "SAK10 § 8-1 femte ledd",
+   "links": [
+    "https://www.dibk.no/regelverk/sak/2/8/8-1#panel6b"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2010-03-26-488",
+     "section": "8-1",
+     "ledd": [
+      5
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2010-03-26-488",
+    "section": "8-1"
+   }
+  },
+  {
+   "as_written": "SAK10 § 8-1 fjerde ledd",
+   "links": [
+    "https://dibk.no/byggeregler/sak/2/8/8-1/",
+    "https://www.dibk.no/regelverk/sak/2/8/8-1#panel5b"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2010-03-26-488",
+     "section": "8-1",
+     "ledd": [
+      4
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2010-03-26-488",
+    "section": "8-1"
+   }
+  },
+  {
+   "as_written": "SAK10 § 9-4",
+   "links": [
+    "https://www.dibk.no/regelverk/sak/3/9/9-4"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2010-03-26-488",
+     "section": "9-4"
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2010-03-26-488",
+    "section": "9-4"
+   }
+  },
+  {
+   "as_written": "Sak 10 § 5-4",
+   "links": [
+    "https://www.dibk.no/regelverk/sak/2/5/5-4/#panel5b"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2010-03-26-488",
+     "section": "5-4"
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2010-03-26-488",
+    "section": "5-4"
+   }
+  },
+  {
+   "as_written": "Sluttrapport for faktisk disponering av avfall",
+   "links": [
+    "https://dibk.no/regelverk/byggteknisk-forskrift-tek17/9/9-9/"
+   ],
+   "cites": [
+    {
+     "what": "outside"
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2017-06-19-840",
+    "section": "9-9"
+   }
+  },
+  {
+   "as_written": "TEK 17 §9-9",
+   "links": [
+    "https://www.dibk.no/regelverk/byggteknisk-forskrift-tek17/9/9-9#article--main-0-tab-1#ledd0"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2017-06-19-840",
+     "section": "9-9"
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2017-06-19-840",
+    "section": "9-9"
+   }
+  },
+  {
+   "as_written": "TEK17 kap 16",
+   "links": [
+    "https://www.dibk.no/regelverk/byggteknisk-forskrift-tek17/16/innledning"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2017-06-19-840",
+     "chapter": "16"
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2017-06-19-840"
+   }
+  },
+  {
+   "as_written": "TEK17 § 15-8 første ledd",
+   "links": [
+    "https://www.dibk.no/regelverk/byggteknisk-forskrift-tek17/15/iii/15-8"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2017-06-19-840",
+     "section": "15-8",
+     "ledd": [
+      1
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2017-06-19-840",
+    "section": "15-8"
+   }
+  },
+  {
+   "as_written": "TEK17 § 16-1",
+   "links": [
+    "https://www.dibk.no/regelverk/byggteknisk-forskrift-tek17/16/16-1#panel2b"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2017-06-19-840",
+     "section": "16-1"
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2017-06-19-840",
+    "section": "16-1"
+   }
+  },
+  {
+   "as_written": "TEK17 § 5-7",
+   "links": [
+    "https://dibk.no/byggereglene/byggteknisk-forskrift-tek17/5/5-7/"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2017-06-19-840",
+     "section": "5-7"
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2017-06-19-840",
+    "section": "5-7"
+   }
+  },
+  {
+   "as_written": "TEK17 § 6-2",
+   "links": [
+    "https://www.dibk.no/regelverk/byggteknisk-forskrift-tek17/6/6-2"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2017-06-19-840",
+     "section": "6-2"
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2017-06-19-840",
+    "section": "6-2"
+   }
+  },
+  {
+   "as_written": "TEK17 § 6-3",
+   "links": [
+    "https://dibk.no/byggereglene/byggteknisk-forskrift-tek17/6/6-3/"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2017-06-19-840",
+     "section": "6-3"
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2017-06-19-840",
+    "section": "6-3"
+   }
+  },
+  {
+   "as_written": "TEK17 § 6-4, pbl. § 29-4 andre ledd",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§29-4"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2017-06-19-840",
+     "section": "6-4"
+    },
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "29-4",
+     "ledd": [
+      2
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "29-4"
+   }
+  },
+  {
+   "as_written": "TEK17 § 7-1",
+   "links": [
+    "https://dibk.no/byggereglene/byggteknisk-forskrift-tek17/7/7-1/"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2017-06-19-840",
+     "section": "7-1"
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2017-06-19-840",
+    "section": "7-1"
+   }
+  },
+  {
+   "as_written": "TEK17 § 7-2",
+   "links": [
+    "https://dibk.no/byggereglene/byggteknisk-forskrift-tek17/7/7-2/"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2017-06-19-840",
+     "section": "7-2"
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2017-06-19-840",
+    "section": "7-2"
+   }
+  },
+  {
+   "as_written": "TEK17 § 7-2 andre ledd og tredje ledd",
+   "links": [
+    "https://dibk.no/byggereglene/byggteknisk-forskrift-tek17/7/7-2/"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2017-06-19-840",
+     "section": "7-2",
+     "ledd": [
+      2,
+      3
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2017-06-19-840",
+    "section": "7-2"
+   }
+  },
+  {
+   "as_written": "TEK17 § 7-2, fjerde ledd",
+   "links": [
+    "https://dibk.no/byggereglene/byggteknisk-forskrift-tek17/7/7-2/"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2017-06-19-840",
+     "section": "7-2",
+     "ledd": [
+      4
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2017-06-19-840",
+    "section": "7-2"
+   }
+  },
+  {
+   "as_written": "TEK17 § 7-2-1",
+   "links": [
+    "https://dibk.no/regelverk/byggteknisk-forskrift-tek17/7/7-2"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2017-06-19-840",
+     "section": "7-2-1"
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2017-06-19-840",
+    "section": "7-2"
+   }
+  },
+  {
+   "as_written": "TEK17 § 7-3 andre ledd",
+   "links": [
+    "https://dibk.no/byggereglene/byggteknisk-forskrift-tek17/7/7-3/"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2017-06-19-840",
+     "section": "7-3",
+     "ledd": [
+      2
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2017-06-19-840",
+    "section": "7-3"
+   }
+  },
+  {
+   "as_written": "TEK17 § 7-3 første ledd",
+   "links": [
+    "https://dibk.no/regelverk/byggteknisk-forskrift-tek17/7/7-3"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2017-06-19-840",
+     "section": "7-3",
+     "ledd": [
+      1
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2017-06-19-840",
+    "section": "7-3"
+   }
+  },
+  {
+   "as_written": "TEK17 § 7-3 første og andre ledd",
+   "links": [
+    "https://dibk.no/byggereglene/byggteknisk-forskrift-tek17/7/7-3/"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2017-06-19-840",
+     "section": "7-3",
+     "ledd": [
+      1,
+      2
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2017-06-19-840",
+    "section": "7-3"
+   }
+  },
+  {
+   "as_written": "TEK17 § 7-3, første ledd",
+   "links": [
+    "https://dibk.no/byggereglene/byggteknisk-forskrift-tek17/7/7-3/"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2017-06-19-840",
+     "section": "7-3",
+     "ledd": [
+      1
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2017-06-19-840",
+    "section": "7-3"
+   }
+  },
+  {
+   "as_written": "TEK17 § 7-4 annet ledd",
+   "links": [
+    "https://dibk.no/regelverk/byggteknisk-forskrift-tek17/7/7-4"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2017-06-19-840",
+     "section": "7-4",
+     "ledd": [
+      2
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2017-06-19-840",
+    "section": "7-4"
+   }
+  },
+  {
+   "as_written": "TEK17 § 7-4 bokstav a og b",
+   "links": [
+    "https://dibk.no/regelverk/byggteknisk-forskrift-tek17/7/7-4"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2017-06-19-840",
+     "section": "7-4"
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2017-06-19-840",
+    "section": "7-4"
+   }
+  },
+  {
+   "as_written": "TEK17 § 7-4 første ledd bokstav a og b",
+   "links": [
+    "https://dibk.no/regelverk/byggteknisk-forskrift-tek17/7/7-4"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2017-06-19-840",
+     "section": "7-4",
+     "ledd": [
+      1
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2017-06-19-840",
+    "section": "7-4"
+   }
+  },
+  {
+   "as_written": "TEK17 § 8-2 første ledd",
+   "links": [
+    "https://dibk.no/byggereglene/byggteknisk-forskrift-tek17/8/8-2/"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2017-06-19-840",
+     "section": "8-2",
+     "ledd": [
+      1
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2017-06-19-840",
+    "section": "8-2"
+   }
+  },
+  {
+   "as_written": "TEK17 § 8-4",
+   "links": [
+    "https://www.dibk.no/regelverk/byggteknisk-forskrift-tek17/8/8-4"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2017-06-19-840",
+     "section": "8-4"
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2017-06-19-840",
+    "section": "8-4"
+   }
+  },
+  {
+   "as_written": "TEK17 § 8-4 første og fjerde ledd",
+   "links": [
+    "https://dibk.no/byggereglene/byggteknisk-forskrift-tek17/8/8-4/"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2017-06-19-840",
+     "section": "8-4",
+     "ledd": [
+      1,
+      4
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2017-06-19-840",
+    "section": "8-4"
+   }
+  },
+  {
+   "as_written": "TEK17 § 8-6",
+   "links": [
+    "https://www.dibk.no/regelverk/byggteknisk-forskrift-tek17/8/8-6"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2017-06-19-840",
+     "section": "8-6"
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2017-06-19-840",
+    "section": "8-6"
+   }
+  },
+  {
+   "as_written": "TEK17 § 8-9.",
+   "links": [
+    "https://dibk.no/byggereglene/byggteknisk-forskrift-tek17/8/8-9/"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2017-06-19-840",
+     "section": "8-9"
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2017-06-19-840",
+    "section": "8-9"
+   }
+  },
+  {
+   "as_written": "TEK17 § 9-3 andre punktum",
+   "links": [
+    "https://dibk.no/byggereglene/byggteknisk-forskrift-tek17/9/9-3/"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2017-06-19-840",
+     "section": "9-3"
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2017-06-19-840",
+    "section": "9-3"
+   }
+  },
+  {
+   "as_written": "TEK17 § 9-3 første punktum",
+   "links": [
+    "https://dibk.no/byggereglene/byggteknisk-forskrift-tek17/9/9-3/"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2017-06-19-840",
+     "section": "9-3"
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2017-06-19-840",
+    "section": "9-3"
+   }
+  },
+  {
+   "as_written": "TEK17 § 9-4",
+   "links": [
+    "https://dibk.no/regelverk/byggteknisk-forskrift-tek17/9/9-4/"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2017-06-19-840",
+     "section": "9-4"
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2017-06-19-840",
+    "section": "9-4"
+   }
+  },
+  {
+   "as_written": "TEK17 § 9-4 bokstav a",
+   "links": [
+    "https://dibk.no/byggereglene/byggteknisk-forskrift-tek17/9/9-4/"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2017-06-19-840",
+     "section": "9-4"
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2017-06-19-840",
+    "section": "9-4"
+   }
+  },
+  {
+   "as_written": "TEK17 § 9-4 bokstav b",
+   "links": [
+    "https://dibk.no/byggereglene/byggteknisk-forskrift-tek17/9/9-4/"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2017-06-19-840",
+     "section": "9-4"
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2017-06-19-840",
+    "section": "9-4"
+   }
+  },
+  {
+   "as_written": "TEK17 § 9-8",
+   "links": [
+    "https://www.dibk.no/regelverk/byggteknisk-forskrift-tek17/9/9-8#article--main-0-tab-1#ledd0"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2017-06-19-840",
+     "section": "9-8"
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2017-06-19-840",
+    "section": "9-8"
+   }
+  },
+  {
+   "as_written": "TEK17 § 9-9",
+   "links": [
+    "https://dibk.no/byggereglene/byggteknisk-forskrift-tek17/9/9-9/"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2017-06-19-840",
+     "section": "9-9"
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2017-06-19-840",
+    "section": "9-9"
+   }
+  },
+  {
+   "as_written": "Teknisk forskrift (TEK17) § 15-8 første ledd",
+   "links": [
+    "https://www.dibk.no/regelverk/byggteknisk-forskrift-tek17/15/iii/15-8"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2017-06-19-840",
+     "section": "15-8",
+     "ledd": [
+      1
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2017-06-19-840",
+    "section": "15-8"
+   }
+  },
+  {
+   "as_written": "Veglova § 29",
+   "links": [
+    "https://lovdata.no/lov/1963-06-21-23/§29"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:1963-06-21-23",
+     "section": "29"
+    }
+   ],
+   "link_names": {
+    "document": "law:1963-06-21-23",
+    "section": "29"
+   }
+  },
+  {
+   "as_written": "Veglova § 29",
+   "links": [
+    "https://lovdata.no/lov/1963-06-21-23/§43"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:1963-06-21-23",
+     "section": "29"
+    }
+   ],
+   "link_names": {
+    "document": "law:1963-06-21-23",
+    "section": "43"
+   }
+  },
+  {
+   "as_written": "Veglova § 40",
+   "links": [
+    "https://lovdata.no/lov/1963-06-21-23/§40"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:1963-06-21-23",
+     "section": "40"
+    }
+   ],
+   "link_names": {
+    "document": "law:1963-06-21-23",
+    "section": "40"
+   }
+  },
+  {
+   "as_written": "Vegloven § 29",
+   "links": [
+    "https://lovdata.no/dokument/NL/lov/1963-06-21-23#KAPITTEL_6"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:1963-06-21-23",
+     "section": "29"
+    }
+   ],
+   "link_names": {
+    "document": "law:1963-06-21-23"
+   }
+  },
+  {
+   "as_written": "Veileder for grad av utnytting",
+   "links": [
+    "https://www.regjeringen.no/globalassets/upload/KMD/BOBY/Grad_av_utnytting.pdf",
+    "https://www.dibk.no/globalassets/byggeregler/h-2300_grad_av_utnytting.pdf"
+   ],
+   "cites": [
+    {
+     "what": "outside"
+    }
+   ],
+   "link_names": null
+  },
+  {
+   "as_written": "Veiledning til SAK10 § 8-1",
+   "links": [
+    "https://www.dibk.no/regelverk/sak/2/8/8-1"
+   ],
+   "cites": [
+    {
+     "what": "outside"
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2010-03-26-488",
+    "section": "8-1"
+   }
+  },
+  {
+   "as_written": "Visuelle kvaliteter for småhus",
+   "links": [
+    "https://www.dibk.no/bygge-eller-endre/veileder-for-visuelle-kvaliteter"
+   ],
+   "cites": [
+    {
+     "what": "outside"
+    }
+   ],
+   "link_names": null
+  },
+  {
+   "as_written": "jf. Naturmangfoldloven-nml § 52",
+   "links": [
+    "https://lovdata.no/lov/2009-06-19-100/§52"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2009-06-19-100",
+     "section": "52"
+    }
+   ],
+   "link_names": {
+    "document": "law:2009-06-19-100",
+    "section": "52"
+   }
+  },
+  {
+   "as_written": "jf. SAK10 kapittel. 7",
+   "links": [
+    "https://dibk.no/byggeregler/sak/2/7/innledning/"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2010-03-26-488",
+     "chapter": "7"
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2010-03-26-488"
+   }
+  },
+  {
+   "as_written": "jf. SAK10 § 6-2",
+   "links": [
+    "https://dibk.no/byggeregler/sak/2/6/6-2/"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2010-03-26-488",
+     "section": "6-2"
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2010-03-26-488",
+    "section": "6-2"
+   }
+  },
+  {
+   "as_written": "jf. SAK10 § 6-3",
+   "links": [
+    "https://dibk.no/byggeregler/sak/2/6/6-3/"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2010-03-26-488",
+     "section": "6-3"
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2010-03-26-488",
+    "section": "6-3"
+   }
+  },
+  {
+   "as_written": "jf. SAK10 § 6-3",
+   "links": [
+    "https://dibk.no/regelverk/byggteknisk-forskrift-tek17/6/6-3/"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2010-03-26-488",
+     "section": "6-3"
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2017-06-19-840",
+    "section": "6-3"
+   }
+  },
+  {
+   "as_written": "jf. TEK17 § 9-4",
+   "links": [
+    "https://dibk.no/byggereglene/byggteknisk-forskrift-tek17/9/9-4/"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2017-06-19-840",
+     "section": "9-4"
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2017-06-19-840",
+    "section": "9-4"
+   }
+  },
+  {
+   "as_written": "jf. pbl. § 28-8",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§28-8"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "28-8"
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "28-8"
+   }
+  },
+  {
+   "as_written": "jf. pbl. § 6-4 første ledd bokstav d",
+   "links": [
+    "https://dibk.no/byggeregler/sak/2/6/6-4/"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "6-4",
+     "ledd": [
+      1
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2010-03-26-488",
+    "section": "6-4"
+   }
+  },
+  {
+   "as_written": "jf. pbl. § 6-4 første ledd bokstav g",
+   "links": [
+    "https://dibk.no/byggeregler/sak/2/6/6-4/"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "6-4",
+     "ledd": [
+      1
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2010-03-26-488",
+    "section": "6-4"
+   }
+  },
+  {
+   "as_written": "jf. pbl. § 6-4 første ledd bokstav g",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§18-1"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "6-4",
+     "ledd": [
+      1
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "18-1"
+   }
+  },
+  {
+   "as_written": "jf. pbl. § 6-4 første ledd bokstav h",
+   "links": [
+    "https://dibk.no/byggeregler/sak/2/6/6-4/"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "6-4",
+     "ledd": [
+      1
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2010-03-26-488",
+    "section": "6-4"
+   }
+  },
+  {
+   "as_written": "jf. pbl. § 6-4 første ledd bokstav i",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§6-4"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "6-4",
+     "ledd": [
+      1
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "6-4"
+   }
+  },
+  {
+   "as_written": "jf. § 6-4 første ledd bokstav c",
+   "links": [
+    "https://dibk.no/byggeregler/sak/2/6/6-4/"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2010-03-26-488",
+     "section": "6-4",
+     "ledd": [
+      1
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2010-03-26-488",
+    "section": "6-4"
+   }
+  },
+  {
+   "as_written": "jf. § 6-4 første ledd bokstav d.",
+   "links": [
+    "https://dibk.no/byggeregler/sak/2/6/6-4/"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2010-03-26-488",
+     "section": "6-4",
+     "ledd": [
+      1
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2010-03-26-488",
+    "section": "6-4"
+   }
+  },
+  {
+   "as_written": "jf. § 6-4 første ledd bokstav g",
+   "links": [
+    "https://dibk.no/byggeregler/sak/2/6/6-4/"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2010-03-26-488",
+     "section": "6-4",
+     "ledd": [
+      1
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2010-03-26-488",
+    "section": "6-4"
+   }
+  },
+  {
+   "as_written": "jf. § 6-4 første ledd,bokstav a",
+   "links": [
+    "https://dibk.no/byggeregler/sak/2/6/6-4/"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2010-03-26-488",
+     "section": "6-4",
+     "ledd": [
+      1
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2010-03-26-488",
+    "section": "6-4"
+   }
+  },
+  {
+   "as_written": "jf. § TEK17 9-6 første ledd",
+   "links": [
+    "https://dibk.no/byggereglene/byggteknisk-forskrift-tek17/9/9-6/"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2017-06-19-840",
+     "section": "9-6",
+     "ledd": [
+      1
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2017-06-19-840",
+    "section": "9-6"
+   }
+  },
+  {
+   "as_written": "og Naturmangfoldloven-nml § 53",
+   "links": [
+    "https://lovdata.no/lov/2009-06-19-100/§53"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2009-06-19-100",
+     "section": "53"
+    }
+   ],
+   "link_names": {
+    "document": "law:2009-06-19-100",
+    "section": "53"
+   }
+  },
+  {
+   "as_written": "og TEK17 kapittel 12",
+   "links": [
+    "https://dibk.no/byggereglene/byggteknisk-forskrift-tek17/12/i/innledning2/"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2017-06-19-840",
+     "chapter": "12"
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2017-06-19-840"
+   }
+  },
+  {
+   "as_written": "og TEK17 § 6-4 første ledd bokstav a, b og d.",
+   "links": [
+    "https://dibk.no/byggeregler/sak/2/6/6-4/"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2017-06-19-840",
+     "section": "6-4",
+     "ledd": [
+      1
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2010-03-26-488",
+    "section": "6-4"
+   }
+  },
+  {
+   "as_written": "og TEK17 § 8-3",
+   "links": [
+    "https://dibk.no/byggereglene/byggteknisk-forskrift-tek17/8/8-3/"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "forskrift:2017-06-19-840",
+     "section": "8-3"
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2017-06-19-840",
+    "section": "8-3"
+   }
+  },
+  {
+   "as_written": "og fjerde ledd bokstav b jf. pbl § 6-4 første ledd bokstav e",
+   "links": [
+    "https://dibk.no/byggeregler/sak/2/6/6-4/"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "6-4",
+     "ledd": [
+      1
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2010-03-26-488",
+    "section": "6-4"
+   }
+  },
+  {
+   "as_written": "og pbl. § 29-4 første ledd tredje punktum",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§29-4"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "29-4",
+     "ledd": [
+      1
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "29-4"
+   }
+  },
+  {
+   "as_written": "og pbl. § 29-5",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§29-5"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "29-5"
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "29-5"
+   }
+  },
+  {
+   "as_written": "pbl § 18-1 tredje ledd",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§18-1"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "18-1",
+     "ledd": [
+      3
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "18-1"
+   }
+  },
+  {
+   "as_written": "pbl. 18-1 tredje ledd andre punktum",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§18-1"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "18-1",
+     "ledd": [
+      3
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "18-1"
+   }
+  },
+  {
+   "as_written": "pbl. 18-1 tredje ledd andre punktum.",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§18-1"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "18-1",
+     "ledd": [
+      3
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "18-1"
+   }
+  },
+  {
+   "as_written": "pbl. 18-1 tredje ledd fjerde punktum",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§18-1"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "18-1",
+     "ledd": [
+      3
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "18-1"
+   }
+  },
+  {
+   "as_written": "pbl. 18-1 tredje ledd første punktum",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§18-1"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "18-1",
+     "ledd": [
+      3
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "18-1"
+   }
+  },
+  {
+   "as_written": "pbl. 18-1 tredje ledd første punktum.",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§18-1"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "18-1",
+     "ledd": [
+      3
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "18-1"
+   }
+  },
+  {
+   "as_written": "pbl. § 1-8",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§1-8"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "1-8"
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "1-8"
+   }
+  },
+  {
+   "as_written": "pbl. § 11-6",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§11-6"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "11-6"
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "11-6"
+   }
+  },
+  {
+   "as_written": "pbl. § 11-7 nr. 5",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§11-7"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "11-7"
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "11-7"
+   }
+  },
+  {
+   "as_written": "pbl. § 11-9 ",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§11-9"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "11-9"
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "11-9"
+   }
+  },
+  {
+   "as_written": "pbl. § 12-5",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§12-5"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "12-5"
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "12-5"
+   }
+  },
+  {
+   "as_written": "pbl. § 12-6",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§12-6"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "12-6"
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "12-6"
+   }
+  },
+  {
+   "as_written": "pbl. § 12-7",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§12-7"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "12-7"
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "12-7"
+   }
+  },
+  {
+   "as_written": "pbl. § 12-7 tiende punktum",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§12-7"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "12-7"
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "12-7"
+   }
+  },
+  {
+   "as_written": "pbl. § 13-1",
+   "links": [
+    "https://lovdata.no/dokument/NL/lov/2008-06-27-71/KAPITTEL_2-4-5#KAPITTEL_2-4-5"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "13-1"
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71"
+   }
+  },
+  {
+   "as_written": "pbl. § 13-1 første ledd",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§13-1"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "13-1",
+     "ledd": [
+      1
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "13-1"
+   }
+  },
+  {
+   "as_written": "pbl. § 18-1",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§18-1"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "18-1"
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "18-1"
+   }
+  },
+  {
+   "as_written": "pbl. § 18-1 bokstav d",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§18-1"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "18-1"
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "18-1"
+   }
+  },
+  {
+   "as_written": "pbl. § 18-1 tredje ledd annet punktum",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§18-1"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "18-1",
+     "ledd": [
+      3
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "18-1"
+   }
+  },
+  {
+   "as_written": "pbl. § 18-1 tredje ledd fjerde punktum",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§18-1"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "18-1",
+     "ledd": [
+      3
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "18-1"
+   }
+  },
+  {
+   "as_written": "pbl. § 18-1, tredje ledd annet punktum",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§18-1"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "18-1",
+     "ledd": [
+      3
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "18-1"
+   }
+  },
+  {
+   "as_written": "pbl. § 18-1, tredje ledd fjerde punktum",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§18-1"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "18-1",
+     "ledd": [
+      3
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "18-1"
+   }
+  },
+  {
+   "as_written": "pbl. § 18-1,tredje ledd annet punktum",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§18-1"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "18-1",
+     "ledd": [
+      3
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "18-1"
+   }
+  },
+  {
+   "as_written": "pbl. § 18-1,tredje ledd, annet punktum",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§18-1"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "18-1",
+     "ledd": [
+      3
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "18-1"
+   }
+  },
+  {
+   "as_written": "pbl. § 18-2",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§18-2"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "18-2"
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "18-2"
+   }
+  },
+  {
+   "as_written": "pbl. § 19-1",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§19-1"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "19-1"
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "19-1"
+   }
+  },
+  {
+   "as_written": "pbl. § 19-1 ",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§19-1"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "19-1"
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "19-1"
+   }
+  },
+  {
+   "as_written": "pbl. § 19-2",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§19-2"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "19-2"
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "19-2"
+   }
+  },
+  {
+   "as_written": "pbl. § 19-2 andre ledd",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§19-2"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "19-2",
+     "ledd": [
+      2
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "19-2"
+   }
+  },
+  {
+   "as_written": "pbl. § 20-1 (1) bokstav c",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§20-1"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "20-1"
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "20-1"
+   }
+  },
+  {
+   "as_written": "pbl. § 20-1 første ledd bokstav j,",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§20-1"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "20-1",
+     "ledd": [
+      1
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "20-1"
+   }
+  },
+  {
+   "as_written": "pbl. § 20-4",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§20-4"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "20-4"
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "20-4"
+   }
+  },
+  {
+   "as_written": "pbl. § 20-4 bokstav c",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§20-4"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "20-4"
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "20-4"
+   }
+  },
+  {
+   "as_written": "pbl. § 20-4, B.b, § 30-1, SAK10 § 3-2 pbl. § 20-4",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§20-4"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "20-4"
+    },
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "30-1"
+    },
+    {
+     "what": "place",
+     "document": "forskrift:2010-03-26-488",
+     "section": "3-2"
+    },
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "20-4"
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "20-4"
+   }
+  },
+  {
+   "as_written": "pbl. § 20-4, B.c,",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§20-4"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "20-4"
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "20-4"
+   }
+  },
+  {
+   "as_written": "pbl. § 20-4, B.e",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§20-4"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "20-4"
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "20-4"
+   }
+  },
+  {
+   "as_written": "pbl. § 20-5 (1) bokstav f",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§20-5"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "20-5"
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "20-5"
+   }
+  },
+  {
+   "as_written": "pbl. § 21-1",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§21-1"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "21-1"
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "21-1"
+   }
+  },
+  {
+   "as_written": "pbl. § 21-10",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§21-10"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "21-10"
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "21-10"
+   }
+  },
+  {
+   "as_written": "pbl. § 21-2",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§21-2"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "21-2"
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "21-2"
+   }
+  },
+  {
+   "as_written": "pbl. § 21-2 første ledd",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§21-2l"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "21-2",
+     "ledd": [
+      1
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "21-2"
+   }
+  },
+  {
+   "as_written": "pbl. § 21-2 første ledd punktum 3",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§21-2"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "21-2",
+     "ledd": [
+      1
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "21-2"
+   }
+  },
+  {
+   "as_written": "pbl. § 21-2 syvende ledd",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§21-2"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "21-2",
+     "ledd": [
+      7
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "21-2"
+   }
+  },
+  {
+   "as_written": "pbl. § 21-3",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§21-3"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "21-3"
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "21-3"
+   }
+  },
+  {
+   "as_written": "pbl. § 21-3 andre ledd",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§21-3"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "21-3",
+     "ledd": [
+      2
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "21-3"
+   }
+  },
+  {
+   "as_written": "pbl. § 21-3 tredje ledd",
+   "links": [
+    "https://lovdata.no/dokument/NL/lov/2008-06-27-71/KAPITTEL_4-2#KAPITTEL_4-2"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "21-3",
+     "ledd": [
+      3
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71"
+   }
+  },
+  {
+   "as_written": "pbl. § 21-4",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§21-4"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "21-4"
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "21-4"
+   }
+  },
+  {
+   "as_written": "pbl. § 21-4 andre ledd",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§21-4"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "21-4",
+     "ledd": [
+      2
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "21-4"
+   }
+  },
+  {
+   "as_written": "pbl. § 21-4 andre ledd jf pbl. § 23-1 fjerde ledd og SAK10 § 5-4 bokstav q",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§21-4"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "21-4",
+     "ledd": [
+      2
+     ]
+    },
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "23-1",
+     "ledd": [
+      4
+     ]
+    },
+    {
+     "what": "place",
+     "document": "forskrift:2010-03-26-488",
+     "section": "5-4"
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "21-4"
+   }
+  },
+  {
+   "as_written": "pbl. § 21-4 andre ledd.",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§21-4"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "21-4",
+     "ledd": [
+      2
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "21-4"
+   }
+  },
+  {
+   "as_written": "pbl. § 21-4 femte ledd første punktum",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§21-4"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "21-4",
+     "ledd": [
+      5
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "21-4"
+   }
+  },
+  {
+   "as_written": "pbl. § 21-4 femte ledd første punktum",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "21-4",
+     "ledd": [
+      5
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71"
+   }
+  },
+  {
+   "as_written": "pbl. § 21-4 tredje ledd",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§21-4"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "21-4",
+     "ledd": [
+      3
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "21-4"
+   }
+  },
+  {
+   "as_written": "pbl. § 21-4, 4.ledd, 1.punktum",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§21-4"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "21-4",
+     "ledd": [
+      4
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "21-4"
+   }
+  },
+  {
+   "as_written": "pbl. § 21-4, femte ledd, andre punktum, bokstav c)",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§21-4"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "21-4",
+     "ledd": [
+      5
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "21-4"
+   }
+  },
+  {
+   "as_written": "pbl. § 21-4femte ledd andre punktum bokstav b",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "21-4",
+     "ledd": [
+      5
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71"
+   }
+  },
+  {
+   "as_written": "pbl. § 21-5",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§21-5"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "21-5"
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "21-5"
+   }
+  },
+  {
+   "as_written": "pbl. § 21-5 første ledd andre punktum",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§21-5"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "21-5",
+     "ledd": [
+      1
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "21-5"
+   }
+  },
+  {
+   "as_written": "pbl. § 21-5 første ledd tredje punktum",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§21-5"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "21-5",
+     "ledd": [
+      1
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "21-5"
+   }
+  },
+  {
+   "as_written": "pbl. § 21-5 tredje ledd andre punktum",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§21-5"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "21-5",
+     "ledd": [
+      3
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "21-5"
+   }
+  },
+  {
+   "as_written": "pbl. § 21-5 tredje ledd tredje punktum",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§21-5"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "21-5",
+     "ledd": [
+      3
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "21-5"
+   }
+  },
+  {
+   "as_written": "pbl. § 21-5, første ledd tredje punktum",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§21-5"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "21-5",
+     "ledd": [
+      1
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "21-5"
+   }
+  },
+  {
+   "as_written": "pbl. § 21-6",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§21-6"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "21-6"
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "21-6"
+   }
+  },
+  {
+   "as_written": "pbl. § 21-7",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§21-7"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "21-7"
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "21-7"
+   }
+  },
+  {
+   "as_written": "pbl. § 23-1 fjerde ledd",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§23-1"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "23-1",
+     "ledd": [
+      4
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "23-1"
+   }
+  },
+  {
+   "as_written": "pbl. § 27-1",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§27-1"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "27-1"
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "27-1"
+   }
+  },
+  {
+   "as_written": "pbl. § 27-1 andre ledd andre punktum fjerde ledd.",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§27-1"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "27-1",
+     "ledd": [
+      2,
+      4
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "27-1"
+   }
+  },
+  {
+   "as_written": "pbl. § 27-1 første ledd første punktum",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§27-1"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "27-1",
+     "ledd": [
+      1
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "27-1"
+   }
+  },
+  {
+   "as_written": "pbl. § 27-1 tredje ledd fjerde ledd",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§27-1"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "27-1",
+     "ledd": [
+      3,
+      4
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "27-1"
+   }
+  },
+  {
+   "as_written": "pbl. § 27-2",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§27-2"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "27-2"
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "27-2"
+   }
+  },
+  {
+   "as_written": "pbl. § 27-2 første ledd første punktum.",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§27-2"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "27-2",
+     "ledd": [
+      1
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "27-2"
+   }
+  },
+  {
+   "as_written": "pbl. § 27-4 andre ledd",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§27-4"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "27-4",
+     "ledd": [
+      2
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "27-4"
+   }
+  },
+  {
+   "as_written": "pbl. § 27-4 første ledd første punktum",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§27-4"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "27-4",
+     "ledd": [
+      1
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "27-4"
+   }
+  },
+  {
+   "as_written": "pbl. § 27-4 første ledd første punktum.",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§27-4"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "27-4",
+     "ledd": [
+      1
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "27-4"
+   }
+  },
+  {
+   "as_written": "pbl. § 27-5",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§27-5"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "27-5"
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "27-5"
+   }
+  },
+  {
+   "as_written": "pbl. § 28-1",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§28-1"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "28-1"
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "28-1"
+   }
+  },
+  {
+   "as_written": "pbl. § 28-1 andre ledd",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§28-1"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "28-1",
+     "ledd": [
+      2
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "28-1"
+   }
+  },
+  {
+   "as_written": "pbl. § 28-1 tredje ledd",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§28-1"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "28-1",
+     "ledd": [
+      3
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "28-1"
+   }
+  },
+  {
+   "as_written": "pbl. § 28-1, første ledd første og andre punktum tredje ledd",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§28-1"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "28-1",
+     "ledd": [
+      1,
+      3
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "28-1"
+   }
+  },
+  {
+   "as_written": "pbl. § 28-10",
+   "links": [
+    "https://lovdata.no/dokument/NL/lov/2008-06-27-71/KAPITTEL_4-9#%C2%A728-10"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "28-10"
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "28-10"
+   }
+  },
+  {
+   "as_written": "pbl. § 28-2",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§28-2"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "28-2"
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "28-2"
+   }
+  },
+  {
+   "as_written": "pbl. § 28-3",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§28-3"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "28-3"
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "28-3"
+   }
+  },
+  {
+   "as_written": "pbl. § 28-3 andre ledd andre punktum",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§28-3"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "28-3",
+     "ledd": [
+      2
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "28-3"
+   }
+  },
+  {
+   "as_written": "pbl. § 28-3 første ledd",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§28-3"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "28-3",
+     "ledd": [
+      1
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "28-3"
+   }
+  },
+  {
+   "as_written": "pbl. § 28-3 tredje ledd",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§28-3"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "28-3",
+     "ledd": [
+      3
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "28-3"
+   }
+  },
+  {
+   "as_written": "pbl. § 28-3, andre ledd første punktum",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§28-3"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "28-3",
+     "ledd": [
+      2
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "28-3"
+   }
+  },
+  {
+   "as_written": "pbl. § 28-7 andre ledd andre punktum.",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§28-7"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "28-7",
+     "ledd": [
+      2
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "28-7"
+   }
+  },
+  {
+   "as_written": "pbl. § 28-7 andre ledd første punktum og fjerde ledd",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§28-7"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "28-7",
+     "ledd": [
+      2,
+      4
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "28-7"
+   }
+  },
+  {
+   "as_written": "pbl. § 28-7 femte ledd",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§28-7"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "28-7",
+     "ledd": [
+      5
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "28-7"
+   }
+  },
+  {
+   "as_written": "pbl. § 28-7 første ledd første andre punktum og fjerde ledd",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§28-7"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "28-7",
+     "ledd": [
+      1,
+      4
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "28-7"
+   }
+  },
+  {
+   "as_written": "pbl. § 28-7 tredje ledd andre punktum og femte ledd",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§28-7"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "28-7",
+     "ledd": [
+      3,
+      5
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "28-7"
+   }
+  },
+  {
+   "as_written": "pbl. § 28-8",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§28-8"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "28-8"
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "28-8"
+   }
+  },
+  {
+   "as_written": "pbl. § 28.10",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§28-10"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "28-10"
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "28-10"
+   }
+  },
+  {
+   "as_written": "pbl. § 29-1",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§29-1"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "29-1"
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "29-1"
+   }
+  },
+  {
+   "as_written": "pbl. § 29-10",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§29-10"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "29-10"
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "29-10"
+   }
+  },
+  {
+   "as_written": "pbl. § 29-11",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§29-11"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "29-11"
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "29-11"
+   }
+  },
+  {
+   "as_written": "pbl. § 29-2",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§29-2"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "29-2"
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "29-2"
+   }
+  },
+  {
+   "as_written": "pbl. § 29-2.",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§29-2"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "29-2"
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "29-2"
+   }
+  },
+  {
+   "as_written": "pbl. § 29-3",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§29-3"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "29-3"
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "29-3"
+   }
+  },
+  {
+   "as_written": "pbl. § 29-4 andre og fjerde ledd",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§29-4"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "29-4",
+     "ledd": [
+      2,
+      4
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "29-4"
+   }
+  },
+  {
+   "as_written": "pbl. § 29-4 tredje ledd bokstav a",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§29-4"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "29-4",
+     "ledd": [
+      3
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "29-4"
+   }
+  },
+  {
+   "as_written": "pbl. § 29-4, første ledd andre punktum",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§29-4"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "29-4",
+     "ledd": [
+      1
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "29-4"
+   }
+  },
+  {
+   "as_written": "pbl. § 29-5",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§29-5"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "29-5"
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "29-5"
+   }
+  },
+  {
+   "as_written": "pbl. § 29-9",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§29-9"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "29-9"
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "29-9"
+   }
+  },
+  {
+   "as_written": "pbl. § 29-9, 5. ledd",
+   "links": [
+    "https://lovdata.no/dokument/NL/lov/2008-06-27-71/KAPITTEL_4-10#%C2%A729-9"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "29-9",
+     "ledd": [
+      5
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "29-9"
+   }
+  },
+  {
+   "as_written": "pbl. § 30-1",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§30-1"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "30-1"
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "30-1"
+   }
+  },
+  {
+   "as_written": "pbl. § 30-3",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§30-3"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "30-3"
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "30-3"
+   }
+  },
+  {
+   "as_written": "pbl. § 31-2",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§31-2"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "31-2"
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "31-2"
+   }
+  },
+  {
+   "as_written": "pbl. § 31-4",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§31-4"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "31-4"
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "31-4"
+   }
+  },
+  {
+   "as_written": "pbl. § 32-8 (1) bokstav f",
+   "links": [
+    "https://lovdata.no/dokument/NL/lov/2008-06-27-71/KAPITTEL_5-1#%C2%A732-8"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "32-8"
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "32-8"
+   }
+  },
+  {
+   "as_written": "pbl. § 6-4 første ledd bokstav e",
+   "links": [
+    "https://dibk.no/byggeregler/sak/2/6/6-4/"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "6-4",
+     "ledd": [
+      1
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2010-03-26-488",
+    "section": "6-4"
+   }
+  },
+  {
+   "as_written": "pbl. § 6-4 første ledd bokstav h",
+   "links": [
+    "https://dibk.no/byggeregler/sak/2/6/6-4/"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "6-4",
+     "ledd": [
+      1
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "forskrift:2010-03-26-488",
+    "section": "6-4"
+   }
+  },
+  {
+   "as_written": "§ 19-2",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§19-2"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "19-2"
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "19-2"
+   }
+  },
+  {
+   "as_written": "§ 20-2 bokstav c",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§20-2"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "20-2"
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "20-2"
+   }
+  },
+  {
+   "as_written": "§ 21-3",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§21-3"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "21-3"
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "21-3"
+   }
+  },
+  {
+   "as_written": "§ 21-5 tredje ledd",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§21-5"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "21-5",
+     "ledd": [
+      3
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "21-5"
+   }
+  },
+  {
+   "as_written": "§ 29-4 første ledd første punktum og fjerde ledd",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§29-4"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "29-4",
+     "ledd": [
+      1,
+      4
+     ]
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "29-4"
+   }
+  },
+  {
+   "as_written": "§ 30-5,",
+   "links": [
+    "https://lovdata.no/lov/2008-06-27-71/§30-5"
+   ],
+   "cites": [
+    {
+     "what": "place",
+     "document": "law:2008-06-27-71",
+     "section": "30-5"
+    }
+   ],
+   "link_names": {
+    "document": "law:2008-06-27-71",
+    "section": "30-5"
+   }
+  }
+ ]
+}
