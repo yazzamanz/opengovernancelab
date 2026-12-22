@@ -1161,6 +1161,7 @@ def explore_graph(db: sqlite3.Connection) -> dict[str, Any]:
     def edge(s: str, o: str, k: str, **more: Any) -> None:
         edges.setdefault((s, o, k), {"s": s, "o": o, "k": k, **more})
 
+    decrees = decrees_in_force(db)
     changes: dict[str, list[dict[str, Any]]] = {}
     for r in map(dict, db.execute('SELECT document_id, act_id, from_date, in_force, sections_naming_the_act FROM "document_change" ORDER BY document_id, ordinal')):
         changes.setdefault(r.pop("document_id"), []).append(r)
@@ -1168,12 +1169,13 @@ def explore_graph(db: sqlite3.Connection) -> dict[str, Any]:
     def document(key: str) -> dict[str, Any] | None:
         if key in nodes:
             return nodes[key]
-        row = db.execute('SELECT id, kind, title, short_title, valid_from, sections FROM "document" WHERE id = ?', (key,)).fetchone()
+        row = db.execute('SELECT id, kind, title, short_title, valid_from, sections, in_force_state, in_force_next FROM "document" WHERE id = ?', (key,)).fetchone()
         if row is None:
             return None
         counts = indicator.get(key, (None, None))
         nodes[key] = {"id": key, "t": row["kind"], "name": docName(row["title"], row["short_title"]), "full": row["title"], "sections": row["sections"],
-                      "referring": counts[0], "regs": counts[1], "from": row["valid_from"], "changes": changes.get(key, [])}
+                      "referring": counts[0], "regs": counts[1], "from": row["valid_from"], "changes": changes.get(key, []),
+                      "in_force_state": row["in_force_state"], "in_force_next": row["in_force_next"], "in_force_decree": brief_decree(decrees, key)}  # issue #295
         return nodes[key]
 
     # Service types and the sections each is read from.
@@ -1235,7 +1237,9 @@ def docName(title: str | None, short: str | None) -> str:
 
 def explore(request: Request) -> Answer:
     """The slice the full-screen Explore view draws (issue #185)."""
-    return Answer(explore_graph(request.db), EXPLORE_TABLES, statements=EXPLORE_STATEMENTS, caveats=(EXPLORE_IS, SERVICE_TYPES_ARE, CURRENT_LAW_ONLY))
+    graph = explore_graph(request.db)
+    tables, said = _decrees_said(any(n.get("in_force_decree") for n in graph["nodes"]))
+    return Answer(graph, (*EXPLORE_TABLES, *tables), statements=EXPLORE_STATEMENTS, caveats=(*said, EXPLORE_IS, SERVICE_TYPES_ARE, CURRENT_LAW_ONLY))
 
 
 CATALOGUE_TABLES = ("catalogue_service", "service_type_catalogue_service", "service_type")
@@ -1530,7 +1534,10 @@ def duties(request: Request) -> Answer:
     total = request.rows(f'SELECT COUNT(*) AS candidates, COUNT(DISTINCT c.document_id) AS {"laws" if kind == "law" else "regulations"}, '
                          'COALESCE(SUM(NOT c.under_kommuneloven), 0) AS candidates_outside_kommuneloven '
                          'FROM "duty_candidate" AS c JOIN "document" AS d ON d.id = c.document_id WHERE d.kind = ?', (kind,))[0]
-    return Answer(rows[: request.limit], ("duty_candidate", "document"), statements=statements, caveats=(DUTIES_ARE, measured, DUTY_KINDS_ARE, DUTIES_COMPARED, CURRENT_LAW_ONLY),
+    decrees = decrees_in_force(request.db)
+    data = [{**r, "in_force_decree": brief_decree(decrees, r["document_id"])} for r in rows[: request.limit]]
+    tables, said = _decrees_said(any(r["in_force_decree"] for r in data))
+    return Answer(data, ("duty_candidate", "document", *tables), statements=statements, caveats=(*said, DUTIES_ARE, measured, DUTY_KINDS_ARE, DUTIES_COMPARED, CURRENT_LAW_ONLY),
                   page={"limit": request.limit, "next_after": str(start + request.limit) if more else None, **total, **duty_kind_counts(request.rows, kind), "outside_counts": DUTY_OUTSIDE_COUNTS[kind]})
 
 
