@@ -27,6 +27,9 @@ elif [ "${NETLIFY:-}" = "true" ]; then
 else
   STORE=""
 fi
+# Whether a store from an earlier build was there when this one began (data/store.json says so at the end).
+store_found=false
+if [ -n "$STORE" ] && [ -d "$STORE" ]; then store_found=true; fi
 # stored NAME --out PATH -- the step as it would stand after "python"
 stored() { "$PYTHON" scripts/step_store.py --store "$STORE" --tally "$WORK/store-tally" --name "$@"; }
 rm -f "$WORK/store-tally"
@@ -235,7 +238,9 @@ stored service-types --out "$WORK/service-types" -- -m ogl_ontology.services "$W
 wc -l "$WORK/service-types/service_types.jsonl" "$FDKDIR/fdk_services.jsonl"
 
 # The last step that can come from the store is done: how many did, in one line of the log.
-echo "[store] reused $(grep -c '^reused ' "$WORK/store-tally" || true) of $(wc -l < "$WORK/store-tally" | tr -d ' ') steps"
+reused=$(grep -c '^reused ' "$WORK/store-tally" || true)
+steps=$(wc -l < "$WORK/store-tally" | tr -d ' ')
+echo "[store] reused $reused of $steps steps"
 
 step "Helsedirektoratet's comments to sections (waiting for them)"
 wait_for helsedirektoratet "Helsedirektoratet's comments"
@@ -316,6 +321,10 @@ SITE_URL="${OGL_SITE_URL:-${URL:-}}"
 
 step "the page's own reader, run over the folder, against the database (stops here if they differ)"
 "$PYTHON" scripts/check_export.py "$WORK/served/$build.sqlite" dist
+
+# How this build was made, for a person without access to the host's log: how many steps came from the store. It is a file of
+# its own, since it is about the build and not the law: every other file is the same with a store and without (issue #432).
+printf '{"found":%s,"reused":%s,"steps":%s}\n' "$store_found" "$reused" "$steps" > dist/data/store.json
 
 # The earlier page for six sections (site/index.html) is not copied into dist/. Its data file is built from sources whose
 # licence the contract marks as not verified (SSB, Klass, Felles datakatalog), and issue #125 says such data is linked
