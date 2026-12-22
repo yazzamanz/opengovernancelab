@@ -66,6 +66,26 @@ def test_an_emptied_or_wild_number_gives_no_result(used):
     assert used["wild"]["results"] == [] and "mellom −100 og 100" in used["wild"]["says"]
 
 
-def test_an_address_with_nonsense_opens_as_a_fresh_calculator(used):
-    odd = used["odd"]
-    assert odd["percent"] == "" and odd["kommune"] == "" and odd["results"] == []
+def test_an_unknown_line_in_the_address_is_told_and_gives_no_figures_for_another_line(used):
+    odd = used["oddLine"]
+    assert "Vi fant ikke linjen i regnskapet som står i lenken (x)." in odd["says"] and odd["results"] == [] and "/x/4/" in odd["hash"]
+    assert len(used["lineChosen"]["results"]) == 2 and "/x/" not in used["lineChosen"]["hash"]
+
+
+def test_an_unknown_kommune_in_the_address_is_told_and_gives_no_figures_for_the_country(used):
+    odd = used["oddKommune"]
+    assert "Vi fant ikke kommunen i lenken (9999)." in odd["says"] and odd["results"] == [] and odd["hash"].endswith("/4/9999")
+    assert len(used["countryChosen"]["results"]) == 1 and "9999" not in used["countryChosen"]["hash"]
+
+
+def test_a_percent_that_cannot_be_read_is_told(used):
+    assert "Vi kunne ikke lese prosenten i lenken (abc)." in used["oddPercent"]["says"] and used["oddPercent"]["results"] == []
+    assert used["percentWritten"]["results"] and used["percentWritten"]["hash"].endswith("/3")
+
+
+def test_an_address_typed_with_plain_colons_keeps_the_choice(used):
+    assert used["plainAddress"]["hash"].endswith("/3")
+
+
+def test_a_kommune_chosen_before_the_percent_is_kept(used):
+    assert "/-/" in used["noPercent"]["hash"] and used["noPercentAgain"] == used["noPercent"] and used["noPercent"]["results"] == []

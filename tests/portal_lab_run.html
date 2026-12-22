@@ -12,7 +12,15 @@ async function run() {
   await open(hash()); out.again = now();
   tell(at("#lab-pct"), "", "input"); out.emptied = now();
   tell(at("#lab-pct"), "500", "input"); out.wild = now();
-  await open("#LAB/x/abc/0000"); out.odd = now();
+  const linePart = out.chosen.hash.split("/")[2];
+  await open("#LAB/x/4/" + out.chosen.kommune); out.oddLine = now();
+  tell(at("#lab-line"), "0", "change"); await wait(() => now().results.length === 2, "the line chosen"); out.lineChosen = now();
+  await open("#LAB/" + linePart + "/4/9999"); out.oddKommune = now();
+  tell(at("#lab-kommune"), "", "change"); out.countryChosen = now();
+  await open("#LAB/" + linePart + "/abc"); out.oddPercent = now();
+  tell(at("#lab-pct"), "3", "input"); out.percentWritten = now();
+  await open(decodeURIComponent("#LAB")); tell(at("#lab-pct"), "3", "input"); out.plainAddress = now();
+  await open("#LAB"); tell(at("#lab-kommune"), out.chosen.kommune, "change"); out.noPercent = now(); await open(hash()); out.noPercentAgain = now();
 }
 run().catch(e => { out.error = String(e) + " " + words(at("#view")); }).finally(() => { document.getElementById("out").textContent = JSON.stringify(out); });
 </script>
