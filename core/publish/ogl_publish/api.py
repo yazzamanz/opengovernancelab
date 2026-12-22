@@ -1523,6 +1523,11 @@ def comments_not_read(db: Any) -> dict[str, str]:
     return said
 
 
+def comment_row(row: Mapping[str, Any]) -> dict[str, Any]:
+    """A row of ``rundskriv_comment`` as it is answered and exported: the database keeps true and false as 1 and 0."""
+    return dict(row, quote_cut=None if row["quote_cut"] is None else bool(row["quote_cut"]))
+
+
 def section_comments(request: Request) -> Answer:
     """The directorates' comments to one section, in their own words, and the documents that name it."""
     if not request.rows("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'rundskriv_comment'"):
@@ -1531,7 +1536,7 @@ def section_comments(request: Request) -> Answer:
     rows = request.rows('SELECT * FROM "rundskriv_comment" WHERE section_id = ? ORDER BY issuer, rundskriv, id', (request.path_args["id"],))
     statements, caveats = comments_say(request.db)
     not_read = comments_not_read(request.db)
-    return Answer(rows, ("rundskriv_comment",), statements=statements, caveats=(*caveats, *not_read), norwegian=not_read)
+    return Answer([comment_row(r) for r in rows], ("rundskriv_comment",), statements=statements, caveats=(*caveats, *not_read), norwegian=not_read)
 
 
 # The sections of one document that have a comment, in the order of the document: where each comment is, not its words.

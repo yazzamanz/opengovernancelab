@@ -89,6 +89,7 @@ def test_the_routes_say_that_a_program_tied_some_of_the_rows(built):
     _, api = built
     body = get(api, f"/v1/sections/{S1}/comments")
     assert [r["input"] for r in body["data"]] == [rc.INPUT, rc.UDIR.input, rc.UDIR.input]
+    assert all(r["quote_cut"] is None or isinstance(r["quote_cut"], bool) for r in body["data"])   # true and false, not 1 and 0
     assert (body["statements"]["link_class"], body["statements"]["review_status"]) == ("mixed", "unreviewed") and "no person has reviewed" in body["caveats"][1]
     assert {p["input"]: (p["licence"], p["licence_verified"], p["reuse_basis"]) for p in body["provenance"]}[rc.UDIR.input] == (None, False, "offentleglova/vidarebruk")
     rows = get(api, f"/v1/documents/{LAW}/comments")["data"]

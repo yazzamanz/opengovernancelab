@@ -64,6 +64,7 @@ class Publisher:
     not_here: str = "the publisher's letters of interpretation and other pages; places where no law is named beside the number; whether a document is still followed"
     letters: bool = False  # letters that may describe a person's case: only sentences on the law in general are quoted (AGENTS.md rule 3)
     from_pdf: bool = False  # the text is read from PDF pages, where a heading or a footnote can run into a sentence
+    paragraphs: bool = True  # each passage is a whole paragraph; false when the connector gives sentences or pages (``quoting.is_whole``)
     names: Mapping[str, str] = field(default_factory=dict)  # what the publisher means by a name that another document of the build carries
 
 
@@ -78,12 +79,12 @@ NAV = Publisher(
     input="nav_guides", issuer="Arbeids- og velferdsdirektoratet", address_start="https://www.nav.no/_/attachment/", source="nav_no",
     licence=None, attribution="Kilde: Arbeids- og velferdsdirektoratet",
     # On 22 Dec 2026 Nav listed three veiledere to sosialtjenesteloven, each one PDF, and they gave 60 rows.
-    fewest_pages=3, fewest_rows=30, from_pdf=True)
+    fewest_pages=3, fewest_rows=30, from_pdf=True, paragraphs=False)
 NAV_STATEMENTS = Publisher(
     input="nav_statements", issuer=NAV.issuer, address_start="https://www.nav.no/samarbeidspartner/tolkning-sosialtjenesteloven#", source="nav_no",
     licence=None, attribution=NAV.attribution,
     # On 22 Dec 2026 Nav listed 128 tolkningsuttalelser with a text of their own, and they gave 226 rows.
-    fewest_pages=100, fewest_rows=100, not_here="what the letters say of a case, and those that name no law beside the number", letters=True)
+    fewest_pages=100, fewest_rows=100, not_here="what the letters say of a case, and those that name no law beside the number", letters=True, paragraphs=False)
 BUFDIR = Publisher(
     input="bufdir_documents", issuer="Bufdir", address_start="https://www.bufdir.no/fagstotte/produkter/", source="bufdir",
     licence=None, attribution="Kilde: Bufdir (Barne-, ungdoms- og familiedirektoratet)",
@@ -133,6 +134,7 @@ RUNDSKRIV_COMMENT = Table(
         Column("quote", description="the passage of the page that names the section, in the publisher's own words and whole sentences, neither shortened nor changed; "
                                     "empty when none could be quoted so, and always empty for a comment"),
         Column("quote_url", description="the address of the page at the heading the quote stands under; empty when there is no quote"),
+        Column("quote_cut", "boolean", description="true when the quote is a part of a longer paragraph, letter or page, so that it is not shown as the whole; empty when there is no quote"),
         Column("section_changed_since", description="the latest day the section was changed after the page was, from Lovdata's note under it; empty when the note names none, "
                                                     "and always empty for a regulation, whose notes are not read"),
     ))
@@ -176,7 +178,7 @@ def _comments(build: Build, options: Mapping[str, Any]) -> list[dict[str, Any]]:
             "comment_characters": len(record["comment"]), "last_changed": record.get("last_changed"),
             "page_url": record["page_url"], "section_url": record["section_url"], "link_basis": "publisher_link", **_class("publisher_link"),
             **dict.fromkeys(("cited_as", "document_url", "document_kind", "published", "publisher_status", "publisher_notice", "publisher_notice_read",
-                             "binding_words", "quote", "quote_url", "section_changed_since")),
+                             "binding_words", "quote", "quote_url", "quote_cut", "section_changed_since")),
         })
     fewest = int(options.get("fewest_rundskriv_comments") or FEWEST_ROWS)
     build.check("rundskriv comments: the directorate's pages were read whole", len(rows) >= fewest, f"{len(rows)} comments; at least {fewest}")
@@ -209,13 +211,16 @@ def _pages(build: Build, publisher: Publisher, linker: citedin.Linker, options: 
     rows, tied_documents = [], set()
     for page in pages:
         # The stored copy has what can be quoted set out, for the same reason. A copy from before issue #456 has none.
-        passages = [{**p, "quotes": [q for q in p.get("quotes", ()) if quoting.may_be_quoted(q, publisher.letters, publisher.from_pdf)] if "binding_words" in page
-                     else quoting.quotable(p, publisher.letters, publisher.from_pdf)} for p in page["passages"]]
+        if "binding_words" in page:
+            passages = [{**p, "quotes": [q for q in p.get("quotes", ()) if quoting.may_be_quoted(q, publisher.letters, publisher.from_pdf)]} for p in page["passages"]]
+        else:
+            passages = [{**p, "quotes": (quotes := quoting.quotable(p, publisher.letters, publisher.from_pdf)),
+                         "quotes_whole": quoting.is_whole(p, quotes, publisher.paragraphs)} for p in page["passages"]]
         names = {**ownnames.own_names(page.get("names", ()), linker.sources), **publisher.names}
         notice = page.get("publisher_notice")
         for tie in linker.tie(passages, page["last_changed"] or page["published"], names):
             tied_documents.add(page["document_url"])
-            quote, under = quoting.first_quote(linker.places[tie["section_id"]]) or (None, None)
+            quote, under, cut = quoting.first_quote(linker.places[tie["section_id"]]) or (None, None, None)
             number, anchor = tie["section_id"].split(":", 2)[1:]
             rows.append({
                 "id": f"{page['id']}:{number}:{anchor}", "input": publisher.input, "issuer": page.get("issuer") or publisher.issuer,
@@ -227,7 +232,7 @@ def _pages(build: Build, publisher: Publisher, linker: citedin.Linker, options: 
                 "cited_as": tie["cited_as"], "document_url": page["document_url"], "document_kind": page["kind"], "published": page["published"],
                 "publisher_status": page["publisher_status"], "publisher_notice": notice,
                 "publisher_notice_read": page.get("publisher_notice_read") if notice else None, "binding_words": said[page["document_url"]],
-                "quote": quote, "quote_url": page["page_url"] + (f"#{under}" if under else "") if quote else None,
+                "quote": quote, "quote_url": page["page_url"] + (f"#{under}" if under else "") if quote else None, "quote_cut": cut,
                 "section_changed_since": tie["section_changed_since"],
             })
     what = f"documents from {publisher.issuer}"
@@ -283,7 +288,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     build.check_none("rundskriv comments: each comment's section is in its document",
                      [r["id"] for r in rows if not r["section_id"].startswith("section:" + r["document_id"].split(":", 1)[1] + ":")])
     build.check_none("rundskriv comments: a quote is whole sentences from the page's own address, on a row with no comment",
-                     [r["id"] for r in rows if (r["quote"] is None) != (r["quote_url"] is None) or r["quote"] and (r["comment"] or not quoting.may_be_quoted(r["quote"])
+                     [r["id"] for r in rows if len({r[k] is None for k in ("quote", "quote_url", "quote_cut")}) > 1 or r["quote"] and (r["comment"] or not quoting.may_be_quoted(r["quote"])
                                                                                                                or not r["quote_url"].startswith(r["page_url"]))])
     build.check_none("rundskriv comments: no words of a letter are shown but its title, theme, date, citation and a sentence on the law in general", words_that_may_not_be_shown(rows))
     build.check_none("rundskriv comments: a row that a program tied to its section says so, and is unreviewed",

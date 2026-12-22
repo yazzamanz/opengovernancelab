@@ -155,6 +155,17 @@ def test_the_row_has_the_first_passage_that_can_be_quoted_and_the_address_of_its
     assert build.notes["guidance"][rc.UDIR.input]["rows_with_a_quote"] == 1 and all(c["passed"] for c in build.checks)
 
 
+def test_a_quote_that_is_a_part_says_so_from_the_page_and_from_the_copy(tmp_path: Path):
+    said = "Skolen skal gi melding om prøven, jf. prøveloven § 1."
+    long = said + " Dette gjelder alle skoler i landet og alle prøver." * (LONGEST_PARAGRAPH // 40)
+    for n, (text, cut) in enumerate(((said, False), (long, True))):
+        whole = page("ansvar", [("Hvem", text)])
+        for name, given in (("whole", whole), ("copy", pd.stored_record(whole))):
+            [row] = [r for r in with_guidance(tmp_path / f"{n}{name}", [given]).rows("rundskriv_comment") if r["quote"]]
+            assert (row["quote"], row["quote_cut"]) == (said, cut)
+    assert not rc.NAV.paragraphs and not rc.NAV_STATEMENTS.paragraphs   # their passages are pages and sentences
+
+
 def stored(tmp_path: Path, change=lambda r: r):
     return with_guidance(tmp_path, [change(pd.stored_record(p)) for p in PAGES])
 

@@ -87,6 +87,12 @@ def quotable(passage: Mapping[str, Any], letters: bool = False, from_pdf: bool =
     return [p for p in dict.fromkeys(pieces) if any(c in p for c in cites) and may_be_quoted(p, letters, from_pdf)]
 
 
+def is_whole(passage: Mapping[str, Any], quotes: list[str], paragraphs: bool) -> bool:
+    """Whether the quote is all of the passage. ``paragraphs`` is false for a source whose passages are themselves sentences or
+    pages cut out by its connector: there it cannot be known, and the quote counts as a part."""
+    return paragraphs and quotes == [passage["text"]]
+
+
 def may_be_quoted(piece: str, letters: bool = False, from_pdf: bool = False) -> bool:
     """The rule for one piece. The build asks it again of what the stored copy holds, which an earlier version of it let in."""
     return len(piece) <= LONGEST_SENTENCE and _whole(piece) and _may_be_shown(piece, letters, from_pdf)
@@ -98,7 +104,7 @@ def quote_with(words: str, quotes: Iterable[str]) -> str | None:
     return next((q for q in quotes if found.search(q)), None) if found else None
 
 
-def first_quote(places: Iterable[tuple[str, Mapping[str, Any]]]) -> tuple[str, str | None] | None:
-    """The first of the places a page names a section that can be quoted, from each passage's ``quotes``, and the anchor of the
-    heading it stands under. It can be another place than the first, which may be a heading or a list."""
-    return next(((quote, passage["anchor"]) for words, passage in places if (quote := quote_with(words, passage.get("quotes", ())))), None)
+def first_quote(places: Iterable[tuple[str, Mapping[str, Any]]]) -> tuple[str, str | None, bool] | None:
+    """The first of the places a page names a section that can be quoted, from each passage's ``quotes``, the anchor of the
+    heading it stands under, and whether it is a part of a longer passage (it is, unless ``quotes_whole`` says that it is all of it). It can be another place than the first, which may be a heading or a list."""
+    return next(((quote, passage["anchor"], not passage.get("quotes_whole")) for words, passage in places if (quote := quote_with(words, passage.get("quotes", ())))), None)

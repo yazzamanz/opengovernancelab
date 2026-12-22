@@ -163,7 +163,7 @@ def _new_quotes(passage: Mapping[str, Any], quotes: list[str], seen: set[str]) -
     return kept
 
 
-def stored_record(record: Mapping[str, Any], letters: bool = False, from_pdf: bool = False) -> dict[str, Any]:
+def stored_record(record: Mapping[str, Any], letters: bool = False, from_pdf: bool = False, paragraphs: bool = True) -> dict[str, Any]:
     """A connector's record as the copy holds it: what the document is, its citations, and the passages that can be quoted.
 
     A record of a page that was not read (``left_out``) has no text and is kept whole: the build says what is missing.
@@ -177,7 +177,7 @@ def stored_record(record: Mapping[str, Any], letters: bool = False, from_pdf: bo
         words = excerpt(passage["text"])
         if words or passage.get("links"):
             passages.append({"heading": passage["heading"], "anchor": passage["anchor"], "text": words, **({"links": passage["links"]} if passage.get("links") else {}),
-                             **({"quotes": quotes} if (quotes := _new_quotes(passage, quoting.quotable(passage, letters, from_pdf), seen)) else {})})
+                             **({"quotes": quotes, **({"quotes_whole": True} if quoting.is_whole(passage, quotes, paragraphs) else {})} if (quotes := _new_quotes(passage, quoting.quotable(passage, letters, from_pdf), seen)) else {})})
     kept = {k: v for k, v in record.items() if k != "passages"}
     if "names" in kept:  # the words before "(rettighetsforskriften)": as many as a title and its date can have (ogl_publish.ownnames)
         kept["names"] = [{**n, "before": " ".join(n["before"].split(" ")[-LONGEST_NAME - 6:])} if "before" in n else n for n in kept["names"]]
@@ -377,7 +377,7 @@ def fetch(before: bytes | None, work: Path, today: str, sources: tuple[Source, .
             manifest = source.read(work / "full", work / "cache" / source.site.split("//")[1], asked)
             if not manifest["ok"]:
                 raise Refused("a check of the connector failed: " + "; ".join(manifest["failures"]))
-            records = [stored_record(json.loads(line), PUBLISHERS[name].letters, PUBLISHERS[name].from_pdf) for line in (work / "full" / file).read_text("utf-8").splitlines()]
+            records = [stored_record(json.loads(line), PUBLISHERS[name].letters, PUBLISHERS[name].from_pdf, PUBLISHERS[name].paragraphs) for line in (work / "full" / file).read_text("utf-8").splitlines()]
             now = counts(records)
             if (why := too_short(name, now, None if accept == name else had and had["counts"])) is not None:
                 raise Refused(why)
