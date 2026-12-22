@@ -19,7 +19,7 @@ several links, with a name that says who asks. robots.txt is asked first and obe
 An address that did not answer is tried once more after all the others.
 
 **What is never asked.** lovdata.no (AGENTS.md rule 2), also when another address redirects there: those addresses are
-only held against the shapes Lovdata uses. regjeringen.no is asked only for the shapes of address the connector uses.
+only held against the shapes Lovdata uses and against the documents in the export (from Lovdata's packs). regjeringen.no is asked only for the shapes of address the connector uses.
 
 **The verdicts** (the same words as QA's checker):
 
@@ -103,6 +103,16 @@ class Link:
     places: list[dict[str, Any]] = field(default_factory=list)  # the first PLACES_KEPT
     carried: int = 0
     forms: list[tuple[str | None, str | None]] = field(default_factory=list)  # number and title of the forms whose page it is
+    in_data: bool | None = None  # for an address at Lovdata that names a law or regulation: whether the export has that document
+
+
+_LAW_IN_ADDRESS = re.compile(r"/(lov|forskrift)/(\d{4})[/-](\d\d)[/-](\d\d)(?:[/-](\d+))?")
+
+
+def law_named(url: str) -> tuple[str, str, int] | None:
+    """The document an address at Lovdata names: kind, date and number. Lovdata writes the number with and without a zero before it."""
+    found = _LAW_IN_ADDRESS.search(url)
+    return ("law" if found[1] == "lov" else "forskrift", f"{found[2]}-{found[3]}-{found[4]}", int(found[5] or 0)) if found else None
 
 
 def collect(dist: Path) -> dict[str, Link]:
@@ -134,6 +144,12 @@ def collect(dist: Path) -> dict[str, Link]:
         for url in _IN_PAGE.findall(path.read_text("utf-8")):
             if "${" not in url and not url.startswith(_NAMES_ONLY):
                 add(html.unescape(url), path.name, None, None, None)
+    listed = dist / "data" / "documents.json"
+    if listed.is_file():
+        documents = {law_named("/" + row[0].replace("law:", "lov:").replace(":", "/")) for row in json.loads(listed.read_text("utf-8"))}
+        for link in links.values():
+            if never_asked_lovdata(link.url) and (named := law_named(link.url)):
+                link.in_data = named in documents
     return links
 
 
@@ -149,6 +165,13 @@ def host_of(url: str) -> str:
 
 def _is(host: str, domain: str) -> bool:
     return host == domain or host.endswith("." + domain)
+
+
+def never_asked_lovdata(url: str) -> bool:
+    try:
+        return _is(host_of(url), "lovdata.no")
+    except ValueError:
+        return False
 
 
 def why_never(url: str) -> str | None:
@@ -412,7 +435,8 @@ def check(link: Link, asker: Asker) -> dict[str, Any]:
                 "names_the_form": names_a_form(link.forms, f"{title} {text}") if link.forms and text is not None and verdict == "ok" else None, "why": why}
 
     if never := why_never(link.url):
-        return found("skipped", never)
+        document = {None: "", True: "; the document it names is in the data", False: "; the document it names is not in the data, which does not say that the address is wrong"}
+        return found("skipped", never + document[link.in_data])
     try:
         steps = 0
         while True:

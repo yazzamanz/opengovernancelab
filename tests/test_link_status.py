@@ -121,6 +121,18 @@ def test_an_address_at_lovdata_is_held_against_the_shapes_lovdata_uses():
     assert "has a form Lovdata uses" in good and "has a form" in link_status.why_never("https://lovdata.no/dokument/NL/lov/1996-11-29-72?q=petroleumsloven") and "does not have a form" in bad
 
 
+def test_an_address_at_lovdata_is_held_against_the_documents_of_the_export(dist):
+    documents = [["law:2001-01-01-1", "law"], ["forskrift:1905-11-15-1", "forskrift"], ["law:1967-02-10-0", "law"]]
+    links = ["https://lovdata.no/eli/forskrift/1905/11/15/01", "https://lovdata.no/dokument/NL/lov/1967-02-10", "https://lovdata.no/lov/2001-01-01-1/§8",
+             "https://lovdata.no/lov/1956-12-07-1/§4", "https://lovdata.no/"]
+    (dist / "data" / "documents.json").write_text(json.dumps(documents), "utf-8")
+    (dist / "data" / "form_links.json").write_text(json.dumps([{"id": str(n), "target_url": u} for n, u in enumerate(links)]), "utf-8")
+    found = link_status.collect(dist)
+    assert [found[u].in_data for u in links] == [True, True, True, False, None] and found[A].in_data is None
+    record = link_status.check(found[links[3]], link_status.Asker(Web({}), pause=0))
+    assert record["verdict"] == "skipped" and "is not in the data, which does not say that the address is wrong" in record["why"]
+
+
 def test_a_name_that_only_looks_like_lovdata_is_another_site():
     assert link_status.why_never("https://lovdata.no.example.org/x") is None and link_status.why_never("https://minlovdata.no/x") is None
 
