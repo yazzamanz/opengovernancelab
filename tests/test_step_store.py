@@ -175,10 +175,11 @@ def test_a_step_that_starts_a_new_python_is_not_kept_and_never_stale(step, metho
     assert (step / "copy").read_text() == "changed"
 
 
-def test_a_place_on_pythons_path_that_is_no_file_is_no_ground(step):
+def test_a_place_on_pythons_path_that_is_no_file_does_not_leave_the_step_out(step, monkeypatch):
     """An editable install puts a placeholder on the path. A step that asks which packages there are looks for it as a file."""
     asks = step / "code" / "asks.py"
-    asks.write_text("import sys, pathlib, importlib.metadata\nsys.path.append('__editable__.finder.__path_hook__')\n"
+    monkeypatch.setenv("PYTHONPATH", "__editable__.finder.__path_hook__")
+    asks.write_text("import sys, pathlib, importlib.metadata\n"
                     "pathlib.Path(sys.argv[1]).write_text(str(len(list(importlib.metadata.distributions())) > 0))\n", "utf-8")
     command = (str(asks), str(step / "x"))
     first = run(step, out="x", command=command)
@@ -187,6 +188,58 @@ def test_a_place_on_pythons_path_that_is_no_file_is_no_ground(step):
     # any other file that is asked for and is not there still leaves the step out
     asks.write_text("import sys, pathlib\npathlib.Path(sys.argv[1]).write_text('x')\ntry:\n    open('gone')\nexcept OSError:\n    pass\n", "utf-8")
     assert "not kept" in run(step, out="x", command=command).stderr
+
+
+OPTIONAL = """
+import sys, pathlib
+out, extra, adds = sys.argv[1], sys.argv[2], sys.argv[3]
+if adds == "itself":
+    sys.path.append(extra)
+try:
+    value = open(extra).read()
+except OSError:
+    value = "default"
+pathlib.Path(out).write_text(value)
+"""
+
+
+@pytest.mark.parametrize("adds, kept", [("itself", False), ("PYTHONPATH", True)])
+def test_a_place_on_the_path_that_appears_later_runs_the_step_again(step, monkeypatch, adds, kept):
+    """A missing place is a ground too: it must still be missing for the output to be taken."""
+    optional = step / "code" / "optional.py"
+    optional.write_text(OPTIONAL, "utf-8")
+    if adds == "PYTHONPATH":
+        monkeypatch.setenv("PYTHONPATH", str(step / "extra.zip"))
+    command = (str(optional), str(step / "x"), str(step / "extra.zip"), adds)
+    run(step, out="x", command=command)
+    assert ("taken from the store" in run(step, out="x", command=command).stderr) is kept
+    (step / "extra.zip").write_text("overridden", "utf-8")
+    run(step, out="x", command=command)
+    assert (step / "x").read_text() == "overridden"
+
+
+def test_a_folder_that_was_not_there_and_appears_runs_the_step_again(step):
+    lister = step / "code" / "lister.py"
+    lister.write_text("import sys, os, pathlib\ntry:\n    names = os.listdir(sys.argv[2])\nexcept OSError:\n    names = ['none']\n"
+                      "pathlib.Path(sys.argv[1]).write_text(' '.join(names))\n", "utf-8")
+    command = (str(lister), str(step / "x"), str(step / "later"))
+    run(step, out="x", command=command)
+    assert "taken from the store" in run(step, out="x", command=command).stderr
+    (step / "later").mkdir()
+    (step / "later" / "a").write_text("", "utf-8")
+    run(step, out="x", command=command)
+    assert (step / "x").read_text() == "a"
+
+
+def test_a_file_that_is_read_and_then_written_leaves_the_step_out(step):
+    counter = step / "code" / "counter.py"
+    counter.write_text("import sys, pathlib\nstate = pathlib.Path(sys.argv[2])\nn = int(state.read_text())\nstate.write_text(str(n + 1))\n"
+                       "pathlib.Path(sys.argv[1]).write_text(str(n))\n", "utf-8")
+    (step / "state").write_text("1", "utf-8")
+    command = (str(counter), str(step / "x"), str(step / "state"))
+    assert "read and then written" in run(step, out="x", command=command).stderr
+    run(step, out="x", command=command)
+    assert (step / "x").read_text() == "2"
 
 
 def test_each_step_says_in_the_tally_whether_it_was_reused(step):

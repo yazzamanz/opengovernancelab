@@ -135,13 +135,21 @@ def watch_new_programs(recorder: Recorder) -> None:
     _posixsubprocess.fork_exec = fork_exec
 
 
-def recorded(log: Path, made: list[Path], ignored: list[Path]) -> list[list[str]]:
-    """[kind, path, checksum] of everything the step read. Raises NotKept when something it rests on cannot be told."""
-    installed = tuple(str(Path(p)) + os.sep for p in {sys.prefix, sys.base_prefix, *(p for p in sys.path if "site-packages" in p)})
+class Places:
+    """What Python's path held before the step ran. A step can add to the path itself, and what it adds is a ground like any other."""
+
+    def __init__(self) -> None:
+        # Covered by the versions of Python and of the packages.
+        self.installed = tuple(str(Path(p)) + os.sep for p in {sys.prefix, sys.base_prefix, *(p for p in sys.path if "site-packages" in p)})
+        # Entries that are not there, as the placeholder of an editable install. Python looks in them for modules and packages.
+        self.not_there = {os.path.abspath(p) for p in sys.path if not os.path.exists(p)}
+
+
+def recorded(log: Path, made: list[Path], ignored: list[Path], places: Places) -> list[list[str | None]]:
+    """[kind, path, checksum] of everything the step read. The checksum is None for a place that was not there: it must still not be
+    there for the output to be taken. Raises NotKept when something the step rests on cannot be told."""
+    installed = places.installed
     own = {str(log)}
-    # Entries of Python's path that are not there, as the placeholder of an editable install. Python looks in them, for modules
-    # and for the packages there are, and finds nothing.
-    not_there = {os.path.abspath(p) for p in sys.path if not os.path.exists(p)}
     left_out = [str(p.absolute()) for p in made + ignored]
     wrote: set[str] = set()
     rests_on: dict[tuple[str, str], None] = {}
@@ -154,22 +162,23 @@ def recorded(log: Path, made: list[Path], ignored: list[Path]) -> list[list[str]
                 raise NotKept(f"the step used the database {os.path.basename(path)}")
             continue
         if kind == "written":
+            if ("read", path) in rests_on:
+                raise NotKept(f"{path} was read and then written")  # what it held when it was read is gone
             wrote.add(path)
             continue
         if path.endswith(".pyc"):  # a module read from its compiled file: the source is what counts
             with contextlib.suppress(ValueError):
                 path = importlib.util.source_from_cache(path)
-        if path in own or path in wrote or path in not_there or path.startswith(installed + SYSTEM) or path + os.sep in installed:
+        if path in own or path in wrote or path.startswith(installed + SYSTEM) or path + os.sep in installed:
             continue
         if any(path == o or path.startswith(o + os.sep) for o in left_out):
             continue
         rests_on[kind, path] = None
-    found = []
+    found: list[list[str | None]] = []
     for kind, path in rests_on:
-        if kind == "folder" and not os.path.isdir(path):
-            continue  # Python looks in every folder of its path, also one that is not there
         state = state_of(kind, path)
-        if state is None:
+        # Python looks in every folder of its path, also one that is not there.
+        if state is None and not (path in places.not_there or kind == "folder" and not os.path.exists(path)):
             raise NotKept(f"{path} was read and is not there any more")
         found.append([kind, path, state])
     return found
@@ -179,7 +188,7 @@ def files_under(path: Path) -> list[Path]:
     return sorted(p for p in path.rglob("*") if p.is_file()) if path.is_dir() else [path]
 
 
-def keep(entry: Path, key: dict[str, Any], rests_on: list[list[str]], outs: list[Path], said: str) -> None:
+def keep(entry: Path, key: dict[str, Any], rests_on: list[list[str | None]], outs: list[Path], said: str) -> None:
     """Write the entry beside the old one and put it in its place when it is whole."""
     scratch = entry.with_name(entry.name + ".writing")
     shutil.rmtree(scratch, ignore_errors=True)
@@ -306,6 +315,7 @@ def main(argv: list[str] | None = None) -> int:
     tally(args.tally, args.name, False)
     with tempfile.TemporaryDirectory(prefix="step-store-") as scratch:
         log = Path(scratch) / "read"
+        places = Places()
         recorder = Recorder(log)
         multiprocessing.set_start_method("fork", force=True)  # a forked process is recorded too; one started anew is not
         try:
@@ -320,7 +330,7 @@ def main(argv: list[str] | None = None) -> int:
         sys.stdout.flush()
         if code == 0:
             try:
-                keep(entry, key, recorded(log, args.out, args.ignore), args.out, "".join(out.parts))
+                keep(entry, key, recorded(log, args.out, args.ignore, places), args.out, "".join(out.parts))
             except Exception as error:  # what the step made is there; only the store goes without
                 shutil.rmtree(entry, ignore_errors=True)
                 print(f"[store] {args.name}: not kept ({error})", file=sys.stderr)

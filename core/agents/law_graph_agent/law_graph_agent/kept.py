@@ -22,6 +22,7 @@ import hashlib
 import importlib.metadata
 import json
 import os
+import platform
 import sqlite3
 import sys
 import zlib
@@ -41,7 +42,7 @@ def rules_sha256(modules: Iterable[Path] = ()) -> str:
     """A checksum of everything but the file that decides what a reader finds in it."""
     package = Path(__file__).resolve().parent
     packages = sorted({f"{d.metadata['Name']} {d.version}" for d in importlib.metadata.distributions()})
-    digest = hashlib.sha256(json.dumps([FORMAT, sys.version, packages]).encode("utf-8"))
+    digest = hashlib.sha256(json.dumps([FORMAT, sys.version, platform.machine(), packages]).encode("utf-8"))
     for path in [*sorted(p for p in package.rglob("*") if p.suffix in (".py", ".yaml")), *(Path(m).resolve() for m in modules)]:
         digest.update(path.name.encode("utf-8") + b"\0" + path.read_bytes() + b"\0")
     return digest.hexdigest()
