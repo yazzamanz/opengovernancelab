@@ -196,7 +196,7 @@ def test_a_register_that_was_not_read_whole_stops_the_build(tmp_path: Path, monk
 
 
 @pytest.mark.parametrize("verified", [True, False])
-def test_the_attribution_says_so_when_the_licence_was_not_read(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, verified: bool):
+def test_the_flag_says_so_when_the_licence_was_not_read_and_the_attribution_warns_of_nothing(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, verified: bool):
     """The command line sets the inputs; the build is stopped as soon as it has them."""
     from ogl_publish import __main__ as cli
     seen: list = []
@@ -214,7 +214,7 @@ def test_the_attribution_says_so_when_the_licence_was_not_read(tmp_path: Path, m
     with pytest.raises(KeyboardInterrupt):
         cli.main(["build", *(part for option, name in given.items() for part in (option, str(tmp_path / name))), "--out", str(tmp_path / "builds")])
     of_kor = [i for i in seen if i.name in kor.INPUTS]
-    assert len(of_kor) == 2 and all(i.licence_verified is verified and ("ikke bekreftet" in i.attribution) is not verified for i in of_kor)
+    assert len(of_kor) == 2 and all(i.licence_verified is verified and "isens" not in i.attribution for i in of_kor)
 
 
 def test_a_licence_flag_the_records_do_not_carry_stops_the_build(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):

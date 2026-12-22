@@ -97,9 +97,7 @@ async function changesView() {
   try { feeds = (await api("/build")).data.feeds || []; } catch (error) { feeds = []; }
   const feedWords = { "feed/changes.xml": "alle endrede lover og forskrifter", "feed/changes-with-forms.xml": "bare dem som skjemaer hviler på" };
   visit("Sist endret");
-  // The caveat on the register's licence is folded with the others; the mark for it stands outside the fold, as on the pages of forms.
-  const licence = (body.caveats_nb || []).some(c => /lisensen\b.*\bikke bekreftet/i.test(c));
-  show(trailBar(), licence ? el("p", {}, licenceNotConfirmed()) : null, el("p", { class: "overline" }, "Første steg mot varsling"), el("h1", { class: "small" }, "Sist endrede lover og forskrifter"),
+  show(trailBar(), el("p", { class: "overline" }, "Første steg mot varsling"), el("h1", { class: "small" }, "Sist endrede lover og forskrifter"),
     el("p", { class: "lead" }, "Dokumentene er ordnet etter dagen siste endring gjelder fra, nyeste først, med det som henger på hvert av dem. Listen bygger på det Lovdatas filer selv sier om endringer."),
     el("p", { class: "soft" }, "For lover står det hvor mange paragrafer som nevner endringen i sin note. For forskrifter står det ikke: notene under forskrifter er ikke lest. ",
       link("changed-sections", "Se paragrafene samlet, med skjemaene som hviler på dem"), "."),

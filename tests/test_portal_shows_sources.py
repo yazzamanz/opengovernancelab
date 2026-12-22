@@ -27,7 +27,6 @@ NOT_SHOWN = {
 _ID = "an id or a file name that ties rows together, for machines"
 _VERSION = "which version of this project's reader made the row; the build is stopped when it is not the version that was measured"
 _ANOTHER = "the page shows the same fact from another column or from the answer that joins it"
-_QUOTE = "the quotes come on the page with the page part of issue #456"
 _NOT_LIVE = "no text a language model wrote is in the live build, so there is nothing to show yet"
 NOT_NAMED = {
     ("form", "owner_organisation_number"): _ID, ("form", "source_uri"): _ID, ("kor_duty", "owner_organisation_number"): _ID,
@@ -64,7 +63,6 @@ NOT_NAMED = {
     ("accuracy_figure", "value_case"): _ANOTHER, ("accuracy_figure", "stage"): _ANOTHER,
     ("accuracy_reference", "by_range"): "how the text wrote the reference; the page names the section it lands on",
     ("accuracy_link", "stated_document"): _ANOTHER, ("accuracy_link", "stated_numbers"): _ANOTHER,
-    ("rundskriv_comment", "quote_url"): _QUOTE, ("rundskriv_comment", "quote_cut"): _QUOTE,
 }
 
 

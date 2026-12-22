@@ -19,7 +19,7 @@ from test_portal_reader import NODE, ROOT, run_reader
 from test_publish import LAW, REG, R1, S1, S2, get, make_build
 
 COMMENT = "Bestemmelsen sier hva loven skal sikre."
-LICENCE_NB = "NLOD (slik Helsedirektoratet oppgir den for sine åpne data; ikke bekreftet for akkurat disse sidene)."
+LICENCE_NB = "NLOD (slik Helsedirektoratet oppgir den for sine åpne data)."
 needs_node = pytest.mark.skipif(NODE is None, reason="node is needed to run the page's code")
 
 
@@ -133,7 +133,7 @@ def test_the_section_shows_the_directorates_words_whole_with_source_date_and_lic
     body = get(api, f"/v1/sections/{S1}/comments")
     shown = render("commentsBlock", body)
     words = text(shown)
-    assert "Helsedirektoratets kommentar" in words and "Direktoratets tolkning" in words and "Lisens ikke bekreftet" in words
+    assert "Helsedirektoratets kommentar" in words and "Direktoratets tolkning" in words and "ikke bekreftet" not in words
     assert "egen tolkning av paragrafen" in words and "ikke lovens tekst og ikke dette prosjektets syn" in words
     assert "Kilde: Helsedirektoratet. Lisens: " + LICENCE_NB in words
     assert "Siste faglige endring 28.5.2025" in words and "Prøveloven med kommentarer" in words

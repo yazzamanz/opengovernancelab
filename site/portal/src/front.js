@@ -58,7 +58,7 @@ const NOW = [
   { thing: "skjemaer", title: "Hvilke skjemaer hviler på en lov?", roles: ["naering", "skjemaeier"],
     text: "Se hvilke rapporteringsskjemaer fra statlige etater som oppgir en paragraf eller en lov som hjemmel, og hvilke som oppgir en hjemmel som ikke er i datagrunnlaget.",
     go: ["forms", "Se skjemaene og lovhjemlene de oppgir"],
-    limits: "Gjelder skjemaer til næringslivet i Oppgaveregisteret. Lisensen for registerets data er ikke bekreftet av Brønnøysundregistrene." },
+    limits: "Gjelder skjemaer til næringslivet i Oppgaveregisteret." },
   { thing: "kommune", title: "Hvilke paragrafer kan legge en plikt på kommunen?", roles: ["jurist", "kommuneleder"], draft: true,
     text: "Et utkast: paragrafer i lover og sentrale forskrifter der et program har funnet «kommunen skal», «kommunestyret skal» og lignende, dokument for dokument, med setningen det reagerte på.",
     go: ["duties", "Se utkastet, lov for lov"],
@@ -218,7 +218,8 @@ async function aboutView() {
   about.append(
     el("li", {}, "Kilden er Lovdatas åpne datasett for gjeldende lover og sentrale forskrifter, under Norsk lisens for offentlige data (NLOD 2.0)."),
     el("li", {}, body ? "Lovdata endret sist lovene " + day(dates.laws) + " og forskriftene " + day(dates.regulations) + ". Portalen følger ikke med før et nytt bygg er lagt ut." : "Datoen for lovdataene kunne ikke hentes."),
-    el("li", {}, "Skjemaene er fra Oppgaveregisteret hos Brønnøysundregistrene. Lisensen for de dataene er ikke bekreftet av utgiveren, og de vises med det forbeholdet."),
+    el("li", {}, "Skjemaene er fra Oppgaveregisteret hos Brønnøysundregistrene."),
+    el("li", {}, "Det norske offentlige organer selv har skrevet og publisert, er åpent innhold, og vi viser det med kilde og lenke også når utgiveren ikke oppgir noen lisens. Se ", link("section/" + enc("section:2018-06-15-40:kapittel-1-paragraf-14"), "åndsverkloven § 14"), " og ", link("section/" + enc("section:2006-05-19-16:kapittel-2-paragraf-5"), "offentleglova § 7"), ". " + OUR_READING + " Bilder, andres rapporter og personopplysninger gjengir vi ikke."),
     el("li", {}, "Bare lover og sentrale forskrifter som gjelder nå, er med. Et dokument som ikke er her, er ikke dermed opphevet."),
     body && (body.data.tables || []).some(t => t.table === "accuracy_figure") ? el("li", {}, link("accuracy", "Hvor godt treffer lovgrafen?"), " Tall fra et lite utvalg, med feilene som ble funnet.") : "",
     el("li", {}, "Dette er data lest av et program. Det er ikke juridisk rådgivning, og det er ikke en uttalelse om hva som er gjeldende rett."),
@@ -236,7 +237,7 @@ async function aboutView() {
       stat("Paragrafer", rows.section, "i lover og forskrifter"),
       stat("Henvisninger", rows.reference, placed === null ? "som dokumentene selv oppgir" : number(placed) + " av dem peker på et dokument eller en paragraf i datagrunnlaget"),
       stat("Lenker til EU-rettsakter", rows.eu_act_mention, "i lover og forskrifter"),
-      rows.form ? stat("Skjemaer", rows.form, number(rows.form_link) + " oppgitte lovhjemler · lisens ikke bekreftet") : null].filter(Boolean));
+      rows.form ? stat("Skjemaer", rows.form, number(rows.form_link) + " oppgitte lovhjemler") : null].filter(Boolean));
   }
   // The page shows a figure from the register, so its footer names the register and its licence too.
   let register = null;

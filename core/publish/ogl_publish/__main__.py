@@ -11,7 +11,7 @@ from .build import NOT_PROTECTED, OPEN_DOCUMENTS, PUBLIC_STATEMENTS, Build, Buil
 from .store import load
 
 KOR = "Kilde: Brønnøysundregistrene, Kommunalt rapporteringsregister"
-BRREG = "Kilde: Brønnøysundregistrene, Oppgaveregisteret. Lisensen for dette datasettet er ikke bekreftet av utgiveren."
+BRREG = "Kilde: Brønnøysundregistrene, Oppgaveregisteret."
 LOVTIDEND = "Kilde: Lovdata, Norsk Lovtidend avd. I (Lovdatas åpne data)."
 STORTINGET = "Kilde: Stortinget, data.stortinget.no (NLOD)."
 SSB = "Kilde: Statistisk sentralbyrå, KOSTRA (tabell 12367, 12364, 14522, 11980, 12275, 12003) og befolkning."
@@ -116,7 +116,7 @@ def _build(args: argparse.Namespace) -> int:
         licence, verified = kor.licence_of(args.kor_duties)
         for name, path in ((kor.DUTIES, args.kor_duties), (kor.LINKS, args.kor_links)):
             inputs.append(Input(name=name, path=str(path), source="brreg-kor", licence=licence, licence_verified=verified, reuse_basis=None if verified else OPEN_DOCUMENTS,
-                                attribution=KOR if verified else KOR + ". Lisensen for dette datasettet er ikke bekreftet av utgiveren.", content_sha256=kor.records_sha256(path), sha256_covers=kor.COVERS))
+                                attribution=KOR, content_sha256=kor.records_sha256(path), sha256_covers=kor.COVERS))
         steps.append(kor.run)
     if args.rundskriv_comments:
         # Helsedirektoratet's comments to the sections of the laws it publishes "med kommentarer". The directorate states NLOD for
