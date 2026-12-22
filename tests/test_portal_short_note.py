@@ -27,7 +27,7 @@ from test_publish import make_build
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = {"care": "service-area-kommune/service_area:proving/0301", "kommune": "kommune/0301", "area": "service-area/service_area:proving",
          "section": "section/section:2001-01-01-1:paragraf-1", "lab": "lab/section:2001-01-01-1:paragraf-1", "type": "service-type/service_type:proving",
-         "duties": "duties-doc/law:2001-01-01-1", "forms": "forms", "changes": "changes"}
+         "duties": "duties-doc/law:2001-01-01-1", "forms": "forms", "changes": "changes", "kinds": "duties", "decisions": "law-decisions", "form": "form/service:brreg:101"}
 
 
 @pytest.fixture(scope="module")
@@ -54,9 +54,10 @@ def notes(tmp_path_factory) -> dict:
 @pytest.mark.parametrize("page", PAGES)
 def test_the_short_note_is_short_and_carries_its_heading_and_source(notes, page):
     short = notes[page]["short"]
-    assert len(short) <= 1500 and short.startswith("# ")
+    answer = re.split(r"\n\n(?:Tallene sier ikke hva loven krever|Les dette først:|Kilder?: )", short)[0]
+    assert len(answer) <= 1500 and len(short) <= 2600 and short.startswith("# ")
     assert "Lovgraf Norge, et privat initiativ: http" in short and "ikke en juridisk vurdering" in short
-    assert "Les dette først" not in short and "Kjenner du fagfeltet" not in short and "undefined" not in short
+    assert "Kjenner du fagfeltet" not in short and "undefined" not in short
 
 
 @needs_chrome
@@ -72,7 +73,32 @@ def test_the_care_note_begins_with_the_figures_and_keeps_what_they_do_not_say(no
     first = next(line for line in short.split("\n") if line.startswith("- "))
     assert re.search(r"\d+ i 20\d\d", first) and "SSBs hovedalternativ" in first
     assert "netto" in short and "[utregning, ikke budsjettprognose]" in short
-    assert "Tallene sier ikke hva loven krever." in short and "innsparing" not in short
+    assert "Tallene sier ikke hva loven krever." in short and "ikke en innsparing noen har funnet" in short and "2025-kroner" in short
+
+
+# What a list, a table or a count needs said about it. The list may be cut; these words may not (QA on PR 480).
+LIMITS = {"kommune": ["Tallene gjelder hele tjenesteområdet, ikke en enkelt paragraf."],
+          "type": ["Det er prosjektet som har vurdert hva hver paragraf handler om. Det er ikke noe loven eller en myndighet har sagt."],
+          "kinds": ["«Riktig i test» er", "KI-lesere"], "decisions": ["Sesjonene som er lest fra Stortinget:"], "form": ["Det betyr ikke at loven eller forskriften er opphevet."]}
+
+
+@needs_chrome
+@pytest.mark.parametrize("page", LIMITS)
+def test_a_limit_goes_with_what_it_limits(notes, page):
+    for limit in LIMITS[page]:
+        assert limit in notes[page]["all"] and limit in notes[page]["short"], limit
+
+
+@needs_chrome
+def test_a_nought_keeps_the_sentence_that_says_what_it_means(notes):
+    noughts = [line for line in notes["lab"]["short"].split("\n") if line.startswith("- 0 ")]
+    assert noughts and all(line.replace(" [Ikke validert]", "").count(".") >= 2 for line in noughts)
+
+
+@needs_chrome
+@pytest.mark.parametrize("page", PAGES)
+def test_the_box_with_the_caveats_gives_its_line_when_the_page_has_one(notes, page):
+    assert ("\nLes dette først\n" in notes[page]["all"]) <= ("Les dette først: " in notes[page]["short"] or "forbehold" in notes[page]["short"])
 
 
 @needs_chrome
@@ -89,8 +115,8 @@ def test_a_table_keeps_its_column_names_and_a_cut_is_told(notes):
     assert "<th>Netto</th>" in notes["kommune"]["shortHtml"].replace(' xmlns="http://www.w3.org/1999/xhtml"', "")
     assert "Skjema | Etat" in notes["forms"]["all"]   # the heads that sort are buttons, and still names
     for page in PAGES:
-        if "til. Resten" in notes[page]["short"]:
-            assert re.search(r"Og \d+ rad(er)? til\. Resten står på siden\.", notes[page]["short"])
+        if "\nOg " in notes[page]["short"]:
+            assert re.search(r"\nOg \d+ til\.\n", notes[page]["short"]) and "Resten står på siden." in notes[page]["short"]
 
 
 @needs_chrome

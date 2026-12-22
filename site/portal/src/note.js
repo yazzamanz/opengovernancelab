@@ -1,67 +1,85 @@
 // ---- the short note (issue #463): what a reader pastes into a case paper ---------------------------------------------
-// First the answer, at most SHORT_MAX characters with the source. The words are the page's own: nothing is written or
-// summarised here. A view may say what a part is in short, with the attribute data-short on the part itself (or
-// data-short-end for what always stands, last), one line per line; otherwise the page is read from the top, without its method,
-// caveats, folds and link lines, and without what the view says belongs in the full copy (data-in-full). A mark such as "Ikke validert" stays in the line it stands in, and a cut is always told.
-const SHORT_MAX = 1500, SHORT_COLUMNS = 3;
-const SHORT_OUT = ".note, .overline, .crumbs, .sources, .source, h1, caption, figure, form, [data-in-full], details:not([open]):not(.lawtext)";
-// Small print is left out of the short note, but never the words that say who wrote a text or what a figure covers.
-const SMALL_PRINT_KEPT = /\bKI\b|ikke validert|gjelder hele/i;
+// First the answer, in at most SHORT_AIM characters, then what limits it and the source. The words are the page's own: nothing is written or
+// summarised here. A list, a table or a law's text may be cut, and a cut is told. **The words around it never are:** what
+// says who made a figure, what it covers or what is missing goes with it, or the whole part is left out (QA on PR 480).
+// A view may say what a part is in short, with the attribute data-short on the part itself (or data-short-end for what
+// always stands, last), one line per line, with its limits; otherwise the page is read from the top. What the view says
+// belongs in the full copy (data-in-full) is left out. A box "Les dette først" gives its one line: with its part when it
+// stands in one, and at the end when it is the whole page's.
+const SHORT_AIM = 1500, SHORT_COLUMNS = 3;
+const SHORT_OUT = ".overline, .crumbs, .sources, .source, h1, caption, figure, form, .count, [data-in-full], details:not([open]):not(.lawtext)";
 const oneLine = node => plain(node).replace(/\s+/g, " ").replace(/ ([.,;:])/g, "$1").trim();
 const onlyLinks = node => { const words = [...node.childNodes].map(n => n.nodeType === 1 && (n.matches("a, br, " + LEFT_OUT)) ? "" : n.textContent).join(""); return Boolean(node.querySelector("a")) && !/[\p{L}\p{N}]/u.test(words); };
-function shortParts(root) {
+// The page as groups: one for each heading, and first what stands before any. In a group a line is an item (it may be cut
+// away) or words (they stay). `always` is what is said of the whole page: the box, and small print outside the sections.
+function shortGroups(root) {
+  const always = [], groups = [{ lines: [] }], add = line => groups[groups.length - 1].lines.push(line);
   const told = [...root.querySelectorAll("[data-short]")].filter(n => !n.closest(LEFT_OUT));
-  if (told.length) return told.flatMap(n => n.getAttribute("data-short").split("\n").map(text => ({ kind: "li", text })));
-  const out = [];
+  const boxWords = box => [...box.querySelectorAll(":scope > p")].map(oneLine).filter(Boolean);
+  for (const box of root.querySelectorAll(":scope > .note")) for (const text of boxWords(box)) if (!always.includes(text)) always.push(text);
+  if (told.length) { for (const n of told) for (const text of n.getAttribute("data-short").split("\n")) add({ kind: "li", text }); return { always, groups }; }
   const walk = node => {
     if (node.nodeType !== 1 || node.matches(LEFT_OUT) || node.matches(SHORT_OUT)) return;
-    if (node.matches("table")) { const table = {};
+    if (node.matches(".note")) { if (node.parentNode !== root) for (const text of boxWords(node)) add({ kind: "p", text }); return; }
+    if (node.matches("table")) {
       for (const tr of node.querySelectorAll("tr")) { if (tr.closest("[hidden]")) continue;
-        const cells = [...tr.children].slice(0, SHORT_COLUMNS).map(oneLine); if (cells.some(Boolean)) out.push({ kind: "row", head: Boolean(tr.closest("thead")), table, cells, text: cells.join(" | ") }); }
+        const cells = [...tr.children].slice(0, SHORT_COLUMNS).map(oneLine); if (cells.some(Boolean)) add({ kind: "row", head: Boolean(tr.closest("thead")), item: true, cells, text: cells.join(" | ") }); }
       return; }
     if (node.matches("li.stat")) { const part = c => { const n = node.querySelector("." + c); return n ? oneLine(n) : ""; };
-      out.push({ kind: "li", text: part("label") + ": " + part("figure") + (part("sub") ? " (" + part("sub") + ")" : "") }); return; }
-    // A layer or a count: a number, what it counts, and the rest. A nought is told by its name alone.
-    const figure = node.matches("li") ? node.querySelector(":scope > .figure") : null, name = figure ? node.querySelector("strong") : null;
-    if (name && figure.textContent.trim() === "0") { const tag = node.querySelector(".tag"); out.push({ kind: "li", text: "0 " + oneLine(name) + (tag ? " " + plain(tag).trim() : "") }); return; }
+      add({ kind: "li", item: true, text: part("label") + ": " + part("figure") + (part("sub") ? " (" + part("sub") + ")" : "") }); return; }
     if (node.matches(BLOCK) || ![...node.children].some(c => c.matches(HOLDS_BLOCKS))) {
       const text = oneLine(node);
-      if (!text || (node.matches("p, div") && onlyLinks(node)) || (node.matches(".soft") && !SMALL_PRINT_KEPT.test(text))) return;
-      out.push({ kind: node.matches("h2, h3, h4, summary") ? "head" : node.matches("li") ? "li" : "p", text });
+      if (!text || (node.matches("p, div") && onlyLinks(node))) return;
+      if (node.matches("h2, h3, h4, summary")) { groups.push({ head: text, lines: [] }); return; }
+      add(node.matches("li") ? { kind: "li", item: true, text } : { kind: "p", item: Boolean(node.closest(".text, .lawquote")), law: Boolean(node.closest(".text, .lawquote")), text, loose: node.parentNode === root && node.matches(".soft") });
       return;
     }
     for (const child of node.children) walk(child);
   };
   const h1 = root.querySelector("h1");   // what stands before the heading is the page's marks and the way to it
   for (const child of root.children) if (!(h1 && h1.compareDocumentPosition(child) & 2)) walk(child);
-  return out;
+  // Small print that ends the page, outside its sections, is said of the whole page.
+  const last = groups[groups.length - 1].lines, ending = [];
+  while (groups.length > 1 && last.length && last[last.length - 1].loose) ending.unshift(last.pop().text);
+  always.push(...ending);
+  return { always, groups: groups.filter(g => g.lines.length) };
 }
 function shortSource() {
   const pill = document.getElementById("status"), from = view.querySelector(".sources");
   return (from ? oneLine(from) + ". " : "") + "Hentet via Lovgraf Norge, et privat initiativ: " + hereIs() + " (" + new Date().toLocaleDateString("nb-NO") + (pill && !pill.hidden ? "; " + pill.textContent.replace(" · ", ", ") : "") +
     "). «Ikke validert» betyr at ingen fagperson har gått gjennom det. Notatet er ikke en juridisk vurdering.";
 }
-// The note's lines: the heading, the page's own marks, what fits, and the source.
+// The note's lines: the heading, the page's own marks, what fits, what is said of the whole page, and the source.
 function shortLines() {
   const h1 = view.querySelector("h1"), marks = [...view.querySelectorAll(".tag")].filter(t => (h1.contains(t) || (h1.compareDocumentPosition(t) & 2)) && !t.closest(LEFT_OUT)).map(t => "[" + t.textContent.trim() + "]");
-  const head = [{ kind: "h1", text: headingText(h1) }, ...(marks.length ? [{ kind: "p", text: marks.join(" ") }] : [])], source = [...[...view.querySelectorAll("[data-short-end]")].map(n => ({ kind: "p", text: n.getAttribute("data-short-end") })), { kind: "p", text: shortSource() }];
-  const all = shortParts(view), kept = [], REST = "Resten står på siden.";
-  let left = SHORT_MAX - [...head, ...source].reduce((n, l) => n + l.text.length + 4, 0) - 60, at = 0;
-  for (; at < all.length; at++) {
-    const l = all[at], next = all[at + 1];
-    const need = l.text.length + 4;
-    if (l.kind === "head" ? !next || next.kind === "head" || need + next.text.length + 4 > left && next.kind !== "p" : false) { if (!next || next.kind === "head") continue; break; }
-    if (need > left) {   // a long passage, most often of a law: whole sentences and a sign for the cut
-      const cut = l.kind === "p" && left > 200 ? l.text.slice(0, left - 4).lastIndexOf(". ") : -1;
-      if (cut > 80) kept.push({ ...l, text: l.text.slice(0, cut + 1) + " …" });
-      break;
+  const { always, groups } = shortGroups(view), size = lines => lines.reduce((n, l) => n + l.text.length + 4, 0);
+  const head = [{ kind: "h1", text: headingText(h1) }, ...(marks.length ? [{ kind: "p", text: marks.join(" ") }] : [])];
+  const ends = [...[...view.querySelectorAll("[data-short-end]")].map(n => n.getAttribute("data-short-end")), ...(always.length ? ["Les dette først: " + always.join(" ")] : []), shortSource()].map(text => ({ kind: "p", text }));
+  const kept = [];
+  let left = SHORT_AIM - size(head) - 60, cut = false;
+  for (const [i, g] of groups.entries()) {
+    const words = [...(g.head ? [{ kind: "head", text: g.head }] : []), ...g.lines.filter(l => !l.item)], items = g.lines.filter(l => l.item), first = items.find(l => !l.head);
+    // A group comes with its words and one item at least, or not at all. The first comes in any case.
+    if (i && size(words) + (first ? Math.min(first.text.length + 4, first.law ? 200 : Infinity) : 0) > left) { cut = true; break; }
+    left -= size(words);
+    if (g.head) kept.push(words[0]);
+    let full = false, dropped = 0, got = 0;
+    const drop = () => { if (dropped) kept.push({ kind: "p", text: "Og " + number(dropped) + " til." }); dropped = 0; };
+    for (const l of g.lines) {
+      if (!l.item) { drop(); kept.push(l); continue; }
+      const need = l.text.length + 4;
+      if (!full && (need <= left || (!got && !l.law))) { kept.push(l); left -= need; if (!l.head) got++; continue; }
+      if (!full && l.law && left > 100) {   // a long passage of a law: whole sentences and a sign for the cut
+        const at = l.text.slice(0, left - 4).lastIndexOf(". ");
+        if (at > 60) kept.push({ ...l, text: l.text.slice(0, at + 1) + " … (utdrag)" }); full = cut = true; continue;
+      }
+      full = cut = true; if (!l.law && !items.some(x => x.law)) dropped++;
     }
-    kept.push(l); left -= need;
+    drop();
+    if (full) { cut = cut || i < groups.length - 1; break; }
   }
-  while (kept.length && (kept[kept.length - 1].kind === "head" || kept[kept.length - 1].head)) kept.pop();
-  const last = kept[kept.length - 1], rows = last && last.kind === "row" ? all.slice(at).filter(l => l.table === last.table).length : 0;
-  if (at < all.length) kept.push({ kind: "p", text: (rows ? "Og " + number(rows) + (rows === 1 ? " rad" : " rader") + " til. " : "") + REST });
-  return [...head, ...kept, ...source];
+  if (cut) kept.push({ kind: "p", text: "Resten står på siden." });
+  return [...head, ...kept, ...ends];
 }
 function shortText() {
   const lead = { h1: "# ", head: "## ", li: "- " };

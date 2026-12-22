@@ -123,7 +123,8 @@ async function serviceTypeView(id) {
       el("p", { class: "soft" }, "Det er prosjektet som har vurdert hva hver paragraf handler om. Det er ikke noe loven eller en myndighet har sagt."),
       el("ul", { class: "list" }, t.legal_basis.map(typeBasisItem))),
     read.length ? el("section", { class: "group" }, el("h2", { class: "small" }, "Lovteksten i disse paragrafene"),
-      el("p", { class: "soft" }, "Her er lovteksten ord for ord, fra Lovdatas åpne filer. Vi har ikke skrevet om eller kortet ned noe. Under står forskriftene som er gitt med hjemmel i paragrafen. Det kan stå krav til tjenesten i andre paragrafer og forskrifter også. De vises ikke her."),
+      el("p", { class: "soft", "data-in-full": "" }, "Her er lovteksten ord for ord, fra Lovdatas åpne filer. Vi har ikke skrevet om eller kortet ned noe."),   // the short note may cut it
+      el("p", { class: "soft" }, "Under står forskriftene som er gitt med hjemmel i paragrafen. Det kan stå krav til tjenesten i andre paragrafer og forskrifter også. De vises ikke her."),
       read.map(quote),
       typeNotIncluded(read.map(r => r.basis), (t.chapters || []).length, read.map(r => r.comments).find(Boolean))) : null,
     registeredBlock(t),
@@ -173,8 +174,9 @@ const BASIS = { age_in_law: "loven oppgir alderen", age_from_grade: "alderen fø
 const groupWords = id => { const m = /^group:age:(\d+)(?:-(\d+)|(\+))?$/.exec(id || ""); return m ? (m[3] ? m[1] + " år og eldre" : m[2] ? m[1] + "–" + m[2] + " år" : m[1] + " år") : String(id || ""); };
 // Where the law sets no age, the group is the project's planning choice (issue #221). Said next to every figure for the group, never only elsewhere.
 const planningGroup = (links, group) => (links || []).some(k => k.group_id === group && k.basis === "not_age_limited");
-const planningNote = group => el("div", { class: "soft" }, "Loven setter ingen aldersgrense for disse tjenestene. " + groupWords(group)[0].toUpperCase() + groupWords(group).slice(1)
-  + " er prosjektets eget valg av planleggingsgruppe; også yngre mottar tjenestene, og kostnaden gjelder brukere i alle aldre. Beløpet per innbygger i gruppen er derfor ikke det en eldre innbygger koster.");
+const planningLimit = group => "Loven setter ingen aldersgrense for disse tjenestene. " + groupWords(group)[0].toUpperCase() + groupWords(group).slice(1)
+  + " er prosjektets eget valg av planleggingsgruppe; også yngre mottar tjenestene, og kostnaden gjelder brukere i alle aldre.";
+const planningNote = group => el("div", { class: "soft" }, planningLimit(group) + " Beløpet per innbygger i gruppen er derfor ikke det en eldre innbygger koster.");
 function costLine(l, links) {
   return el("li", {}, el("strong", {}, l.label), el("span", { class: "tag", style: "margin-left:8px" }, "regnskap " + l.year),
     el("div", {}, "Netto driftsutgifter " + kroner(l.net) + " (brutto " + kroner(l.gross) + ") i " + number(l.kommuner) + " kommuner."),
@@ -320,11 +322,11 @@ function forecastChart(title, points, words, describe) {
 // The line in the short note (issue #463): what was spent, how many it is for, and what it comes to. The people are told
 // once for each age group, by the first line that has it.
 const YEARS_TOLD = ["2030", "2040", "2050"];
-function shortOfLine(l, people, money, told) {
+function shortOfLine(l, people, money, told, limit) {
   const spent = l.label + ": netto " + kroner(l.net) + " i " + l.year + (l.net_share_of_kommune_net_pct === null ? "" : ", " + number(l.net_share_of_kommune_net_pct) + " % av kommunens netto driftsutgifter") + ".";
   if (!people) return spent;
   const of = (points, words) => points.filter(p => YEARS_TOLD.includes(String(p.year))).map(p => words(p.main) + (p.low !== p.high ? " (" + words(p.low) + "–" + words(p.high) + ")" : "") + " i " + p.year).join(", ");
-  const group = told.has(l.group_id) ? "" : "Innbyggere " + groupWords(l.group_id) + ": " + number(people[0].main) + " i " + people[0].year + ", " + of(people.slice(1), number) + " (SSBs hovedalternativ, lav–høy i parentes).\n";
+  const group = told.has(l.group_id) ? "" : "Innbyggere " + groupWords(l.group_id) + ": " + number(people[0].main) + " i " + people[0].year + ", " + of(people.slice(1), number) + " (SSBs hovedalternativ, lav–høy i parentes)." + (limit ? " " + limit : "") + "\n";
   told.add(l.group_id);
   return group + spent + " Med samme beløp per innbygger [utregning, ikke budsjettprognose]: " + money.slice(1).filter(p => YEARS_TOLD.includes(String(p.year))).map(p => kroner(p.main) + " i " + p.year).join(", ") + ".";
 }
@@ -343,7 +345,7 @@ function forecastOfLine(l, name, links, told) {
   const money = [{ year: l.year, main: l.net }, ...years.map(y => pick(y, "net_at_unchanged_cost_per_resident"))];
   const end = years[years.length - 1], final = by[end].MMMM;
   const direction = final.residents === l.residents ? "like mange som" : final.residents > l.residents ? "flere enn" : "færre enn";
-  return el("section", { class: "group", "data-short": shortOfLine(l, people, money, told || new Set()) }, head, today, note, costElements(l), el("h3", { class: "small" }, "Framskriving"),
+  return el("section", { class: "group", "data-short": shortOfLine(l, people, money, told || new Set(), note ? planningLimit(l.group_id) : "") }, head, today, note, costElements(l), el("h3", { class: "small" }, "Framskriving"),
     el("p", {}, el("strong", {}, "I " + end + " venter SSB " + number(final.residents) + " innbyggere " + groupWords(l.group_id) + " i " + name + " (" + percent(l.residents, final.residents) + ", hovedalternativet), " + direction + " i dag. "),
       "Med samme beløp per innbygger i gruppen som i " + l.year + " blir det " + kroner(final.net_at_unchanged_cost_per_resident) + " i året, " + signed(final.net_change, kroner) + " mot regnskapet."),
     el("div", { class: "charts" },
@@ -366,7 +368,7 @@ async function serviceAreaKommuneView(id, code) {
     el("p", {}, link("service-area/" + enc(id), "Alle kommuner i " + area.data.label)),
     el("p", { class: "lead" }, "Hva tjenesten er, hva kommunen brukte på den og på hva, hvor mange i aldersgruppen SSB venter fram mot 2050, og hva tjenesten ville kostet om kommunen brukte like mye per innbygger i gruppen som i dag."),
     // A reader who weighs a cut must not take the cost for the price of the duty (issue #409): the accounts say what was spent.
-    el("p", { class: "cite", id: "ikke-minstenivaa", "data-short-end": "Tallene sier ikke hva loven krever. Beløpene i framskrivingen holder priser, lønn og bruk av tjenesten uendret." }, el("strong", {}, "Tallene sier ikke hva loven krever. "), "Regnskapet viser hva kommunen brukte, ikke hva som er det laveste nivået loven tillater. Det står ikke i dataene, og det kan ikke leses ut av kostnaden: det må vurderes mot paragrafene tjenesten er lest ut av."),
+    el("p", { class: "cite", id: "ikke-minstenivaa", "data-short-end": "Tallene sier ikke hva loven krever. Framskrivingen er i " + k.lines[0].year + "-kroner og holder priser, lønn og bruk av tjenesten uendret. Et lavere tall er ikke en innsparing noen har funnet." }, el("strong", {}, "Tallene sier ikke hva loven krever. "), "Regnskapet viser hva kommunen brukte, ikke hva som er det laveste nivået loven tillater. Det står ikke i dataene, og det kan ikke leses ut av kostnaden: det må vurderes mot paragrafene tjenesten er lest ut av."),
     k.lines.map(l => forecastOfLine(l, k.region_name, area.data.links, told)), serviceDescription(area.data),
     // How the figures are made stands after them (issue #463): a reader comes for the figures.
     el("p", {}, "Regnskapstallene og kostnadselementene er SSBs, og det er også tallene for folk. Kronene i framskrivingen er prosjektets egen utregning: priser, lønn, hvor mange som bruker tjenesten, og kommunens egne valg er holdt uendret. Et lavere tall der betyr færre innbyggere ganget med samme beløp, ikke en innsparing noen har funnet."), caveats(body));

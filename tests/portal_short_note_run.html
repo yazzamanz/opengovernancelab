@@ -8,12 +8,14 @@ async function run() {
   for (const [name, hash] of Object.entries(PAGES)) {
     frame.remove(); await new Promise(r => { frame.onload = r; frame.src = "index.html?" + name + "#" + hash; document.body.append(frame); });
     await wait(() => at("#view .takeaway"), name);
-    const w = frame.contentWindow, copied = [];
-    Object.defineProperty(w.navigator, "clipboard", { configurable: true, value: { writeText: async t => { copied.push(t); }, write: async items => { copied.push(await (await items[0].getType("text/plain")).text(), await (await items[0].getType("text/html")).text()); } } });
+    const w = frame.contentWindow, copied = []; w.faults = []; w.addEventListener("unhandledrejection", e => w.faults.push(String(e.reason && e.reason.stack || e.reason)));
+    // Plain stand-ins: a real Blob is read outside the clock that Chrome runs fast here, and the wait below could end first.
+    w.Blob = class { constructor(parts) { this.words = parts.join(""); } }; w.ClipboardItem = class { constructor(held) { Object.assign(this, held); } };
+    Object.defineProperty(w.navigator, "clipboard", { configurable: true, value: { writeText: async t => { copied.push(t); }, write: async items => { copied.push(items[0]["text/plain"].words, items[0]["text/html"].words); } } });
     const press = async words => { copied.length = 0; [...w.document.querySelectorAll(".takeaway button")].find(b => b.textContent === words).click(); await wait(() => copied.length, words); return [...copied]; };
     const short = await press("Kopier kort notat"), all = await press("Kopier alt på siden");
     out[name] = { short: short[0], shortHtml: short[1] || "", all: all[0], allHtml: all[1] || "" };
   }
 }
-run().catch(e => { out.error = String(e); }).finally(() => { document.getElementById("out").textContent = JSON.stringify(out); });
+run().catch(e => { out.error = String(e) + " on " + Object.keys(out).length + " done; faults: " + (frame.contentWindow.faults || []).join(" | "); }).finally(() => { document.getElementById("out").textContent = JSON.stringify(out); });
 </script>
