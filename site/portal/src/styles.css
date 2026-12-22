@@ -248,6 +248,9 @@
   .figures th:first-child, .figures td:first-child { text-align: left; }
   .figures tbody th { font-weight: 500; }
   .figures th:not(:first-child), .figures td:not(:first-child) { white-space: nowrap; }
+  .figures.explained td, .figures.explained th { vertical-align: top; padding-left: 4px; padding-right: 4px; }
+  .figures.explained thead th:not(:first-child) { white-space: normal; }
+  .figures.explained th .soft { display: block; font-weight: 400; font-size: .9em; }
   .figures-wrap { overflow-x: auto; }
   .datatable { margin: 16px 0; }
   .tablebar { display:flex; flex-wrap:wrap; gap: 8px 16px; align-items:end; margin: 0 0 10px; }
