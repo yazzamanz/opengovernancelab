@@ -482,3 +482,16 @@ def test_a_sections_history_says_it_is_complete_from_no_year_and_why():
     assert "Listen er ikke fullstendig fra noe bestemt år. Lover kunngjort fra " in page and "const MARKED_FROM = 2024;" in page
     assert '"Hva hver endring gikk ut på, står ikke i dataene. ", notComplete' in page                          # under a list of acts
     assert '"Paragrafen har ingen note om endringer i datagrunnlaget. Det betyr ikke at den aldri er endret. ", notComplete' in page  # and with none
+
+
+def test_a_folder_without_the_outside_counts_still_gives_the_duty_candidates(both, tmp_path):
+    """The page and the data can come from two days: a build made before the field was added has none (QA on PR 361)."""
+    folder = tmp_path / "dist"
+    shutil.copytree(both[0], folder)
+    build = json.loads((folder / "data" / "build.json").read_text("utf-8"))
+    del build["duty_outside_counts"]
+    (folder / "data" / "build.json").write_text(json.dumps(build), "utf-8")
+    (law, regulation), _ = run_reader(folder, [("/duties", {}), ("/duties", {"kind": "forskrift"})])
+    for answer in (law, regulation):
+        assert answer["ok"], answer
+        assert answer["body"]["data"] and answer["body"]["page"]["outside_counts"] == []

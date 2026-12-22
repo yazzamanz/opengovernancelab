@@ -18,7 +18,8 @@
       <span class="mark" aria-hidden="true">L</span>
       <span><strong>Lovgraf Norge <span class="beta">Beta</span></strong><span>Privat initiativ · ikke en offentlig tjeneste</span></span>
     </a>
-    <nav aria-label="Hovedmeny">
+    <button type="button" id="meny-knapp" aria-expanded="false" aria-controls="meny-nav meny-mer">Meny</button>
+    <nav aria-label="Hovedmeny" class="fold" id="meny-nav">
       <ul id="meny">
         <li><a href="#lover" data-menu="lover">Lover</a></li>
         <li><a href="#service-types" data-menu="tjenester">Tjenester</a></li>
@@ -29,23 +30,9 @@
         <li class="tool"><a href="#lab" data-menu="lovlab">Lovlab</a></li>
       </ul>
     </nav>
-    <nav aria-label="Om prosjektet" class="second">
-      <ul>
-        <li><a href="#om-dataene" data-menu="om">Om dataene</a></li>
-        <li><a href="#feedback">Si fra</a></li>
-        <li><a href="#bidra" data-menu="bidra">Bidra</a></li>
-      </ul>
-    </nav>
-    <label class="lens" for="vis-som">Vis som <select id="vis-som"></select></label>
-    <button type="button" id="tema" aria-pressed="false"><span aria-hidden="true"></span><span></span></button>
-  </div>
-</header>
-<div class="searchband">
-  <div class="wrap">
-    <span class="status" id="status" hidden></span>
     <form id="search" role="search" aria-label="Søk i lover og forskrifter">
       <label for="q">Søk i gjeldende lover og sentrale forskrifter</label>
-      <input id="q" type="search" name="q" autocomplete="off" required aria-describedby="q-hint">
+      <input id="q" type="search" name="q" autocomplete="off" required aria-describedby="q-hint" placeholder="Lov, forskrift">
       <select id="in" aria-label="Hvor det søkes">
         <option value="section">i paragrafer</option>
         <option value="document">i titler</option>
@@ -53,8 +40,22 @@
       <button type="submit">Søk</button>
       <p class="soft hint" id="q-hint">Søket finner ord slik de er skrevet, på bokmål eller nynorsk som i teksten. En stjerne til slutt finner ord som begynner slik: <code>barnehage*</code></p>
     </form>
+    <div class="fold tools" id="meny-mer">
+      <label class="lens" for="vis-som">Vis som <select id="vis-som"></select></label>
+      <button type="button" id="tema" aria-pressed="false"><span aria-hidden="true"></span><span></span></button>
+      <div class="about-row">
+      <nav aria-label="Om prosjektet" class="second">
+        <ul>
+          <li><a href="#om-dataene" data-menu="om">Om dataene</a></li>
+          <li><a href="#feedback">Si fra</a></li>
+          <li><a href="#bidra" data-menu="bidra">Bidra</a></li>
+        </ul>
+      </nav>
+      <span class="status" id="status" hidden></span>
+      </div>
+    </div>
   </div>
-</div>
+</header>
 <main id="view" class="wrap" tabindex="-1"></main>
 
 <section id="feedback" aria-labelledby="feedback-title"><div class="wrap">
