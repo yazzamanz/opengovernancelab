@@ -19,7 +19,8 @@ several links, with a name that says who asks. robots.txt is asked first and obe
 An address that did not answer is tried once more after all the others.
 
 **What is never asked.** lovdata.no (AGENTS.md rule 2), also when another address redirects there: those addresses are
-only held against the shapes Lovdata uses and against the documents in the export (from Lovdata's packs). regjeringen.no is asked only for the shapes of address the connector uses.
+only held against the shapes Lovdata uses and against the documents in the export (from Lovdata's packs). regjeringen.no is not
+asked either: rule 2 leaves it to the connector.
 
 **The verdicts** (the same words as QA's checker):
 
@@ -64,7 +65,6 @@ from typing import Any
 AGENT = "opengovernancelab-linkcheck"
 USER_AGENT = f"{AGENT}/1.0 (+https://github.com/yazzamanz/opengovernancelab)"
 PAUSE_SECONDS = 1.0
-SLOW_HOSTS = {"www.regjeringen.no": 3.0}  # the pause the connector keeps
 LONGEST_DELAY = 30.0  # a Crawl-delay above this is held to this; the check would not end otherwise
 TIMEOUT_SECONDS = 25.0
 HOSTS_AT_ONCE = 16
@@ -156,7 +156,14 @@ def collect(dist: Path) -> dict[str, Link]:
 # --- which addresses may be asked ----------------------------------------------------------------------------------------
 
 _LOVDATA = re.compile(r"https://(?:www\.)?lovdata\.no/(?:eli/[^\s?#]+|(?:pro/#|)dokument/[^\s?#]+(?:\?[^\s#]*)?(?:#\S+)?|(?:lov|forskrift)/\S+)?")
-_REGJERINGEN = re.compile(r"https://www\.regjeringen\.no/(?:id/PRP[0-9A-Z]{6,40}|no/dokumenter/[^?#]*/id\d+/(?:\?ch=[1-9]\d?)?)")
+
+
+_BARE = re.compile(r"(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}(?:[/?#]\S*)?", re.IGNORECASE)
+
+
+def whole(address: str) -> str:
+    """The address with https:// where the source left it out ("www.altinn.no"). The portal's page does the same."""
+    return "https://" + address if _BARE.fullmatch(address) else address
 
 
 def host_of(url: str) -> str:
@@ -186,8 +193,8 @@ def why_never(url: str) -> str | None:
         return "not a web address"
     if _is(host, "lovdata.no"):
         return "lovdata.no is not asked by a program; the address " + ("has a form Lovdata uses" if _LOVDATA.fullmatch(url) else "does not have a form Lovdata uses")
-    if _is(host, "regjeringen.no") and not _REGJERINGEN.fullmatch(url):
-        return "regjeringen.no is asked only for the kinds of address the connector uses"
+    if _is(host, "regjeringen.no"):
+        return "regjeringen.no is not asked by this program"
     try:
         inside = not ipaddress.ip_address(host).is_global
     except ValueError:
@@ -320,7 +327,7 @@ class Asker:
             try:
                 return self.sender(method, url, cookies)
             finally:
-                host.free_at = self.clock() + max(self.pause, host.delay, SLOW_HOSTS.get(name, 0.0) if self.pause else 0.0)
+                host.free_at = self.clock() + max(self.pause, host.delay)
 
     def first_method(self, url: str) -> str:
         return "GET" if host_of(url) in self.needs_get and not _FILE.search(urllib.parse.urlsplit(url).path) else "HEAD"
@@ -427,14 +434,14 @@ def _kept_address(asked: str, final: str) -> str | None:
 
 def check(link: Link, asker: Asker) -> dict[str, Any]:
     """What one address answers, without the day and the places."""
-    asked = urllib.parse.urldefrag(link.url)[0]
+    asked = urllib.parse.urldefrag(whole(link.url))[0]
     url, method, cookies = asked, asker.first_method(asked), http.cookiejar.CookieJar()
 
     def found(verdict: str, why: str | None = None, status: int | None = None, title: str = "", text: str | None = None) -> dict[str, Any]:
         return {"url": link.url, "verdict": verdict, "http_status": status, "final_url": _kept_address(asked, url), "page_title": title or None,
                 "names_the_form": names_a_form(link.forms, f"{title} {text}") if link.forms and text is not None and verdict == "ok" else None, "why": why}
 
-    if never := why_never(link.url):
+    if never := why_never(whole(link.url)):
         document = {None: "", True: "; the document it names is in the data", False: "; the document it names is not in the data, which does not say that the address is wrong"}
         return found("skipped", never + document[link.in_data])
     try:
@@ -501,8 +508,8 @@ def check_all(links: Mapping[str, Link], asker: Asker, today: str, say: Callable
     def round_of(some: list[Link]) -> None:
         by_host: dict[str, list[Link]] = defaultdict(list)
         for link in some:
-            never = why_never(link.url)
-            by_host["" if never else host_of(link.url)].append(link)
+            url = whole(link.url)
+            by_host["" if why_never(url) else host_of(url)].append(link)
         with ThreadPoolExecutor(HOSTS_AT_ONCE) as pool:
             for job in [pool.submit(one_host, part) for _, part in sorted(by_host.items(), key=lambda item: -len(item[1]))]:
                 job.result()

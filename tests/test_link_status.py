@@ -137,16 +137,22 @@ def test_a_name_that_only_looks_like_lovdata_is_another_site():
     assert link_status.why_never("https://lovdata.no.example.org/x") is None and link_status.why_never("https://minlovdata.no/x") is None
 
 
-@pytest.mark.parametrize("url, asked", [
-    ("https://www.regjeringen.no/no/dokumenter/en-horing/id3048094/", True), ("https://www.regjeringen.no/id/PRP202120220079000DDDEPIS", True),
-    ("https://www.regjeringen.no/no/dokumenter/prop/id1/?ch=3", True), ("https://www.regjeringen.no/no/dokumenter/en-horing/id3048094/?uid=1", False),
-    ("https://www.regjeringen.no/no/dep/", False)])
-def test_regjeringen_is_asked_only_for_the_connectors_kinds_of_address(url, asked):
-    assert (link_status.why_never(url) is None) is asked
+@pytest.mark.parametrize("url", ["https://www.regjeringen.no/no/dokumenter/en-horing/id3048094/", "https://regjeringen.no/no/dep/"])
+def test_regjeringen_is_never_asked_nor_followed_to(url):
+    record, web = ask(url, {})
+    assert record["verdict"] == "skipped" and web.asked == []
+    record, web = ask(A, {A: to(url)})
+    assert record["verdict"] == "skipped" and not any("regjeringen.no" in u for _, u in web.asked)
+
+
+def test_an_address_without_https_is_asked_with_it_and_recorded_as_the_source_gives_it():
+    record, web = ask("www.example.no/Skjema", {"https://www.example.no/Skjema": page("Skjema")})
+    assert (record["url"], record["verdict"], record["final_url"]) == ("www.example.no/Skjema", "ok", None) and ("GET", "https://www.example.no/Skjema") in web.asked
+    assert ask("www.lovdata.no", {})[1].asked == [] and ask("se brevet", {})[0]["why"] == "not a web address"
 
 
 @pytest.mark.parametrize("url", ["http://127.0.0.1/x", "http://169.254.169.254/latest", "http://localhost/x", "http://intranett/x", "ftp://etat.example.no/x",
-                                 "Altinn.no", "http://[::1", "https://etat.example.no:port/x"])
+                                 "http://[::1", "https://etat.example.no:port/x"])
 def test_what_is_not_on_the_open_web_is_not_asked(url):
     record, web = ask(url, {}) if not url.startswith("http://[") else ({"verdict": "skipped" if link_status.why_never(url) else "ok"}, Web({}))
     assert record["verdict"] == "skipped" and web.asked == []
