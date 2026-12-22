@@ -221,7 +221,7 @@ async function section(id) {
     // kommune (duty, services, users and cost), then what hangs on it, then the lists, and the figure last.
     el("details", { class: "lawtext", open: s.text && s.text.length < 2500 ? "" : null }, el("summary", {}, "Paragrafens tekst"),
       s.text ? el("div", { class: "text" }, s.text) : el("p", { class: "soft" }, "Ingen tekst i datagrunnlaget for denne paragrafen.")),
-    commented ? commentsBlock(commented) : null,
+    commented ? commentsBlock(commented) : null, commented ? null : notReadBlock(comments, "paragrafen"),
     duty && duty.data.length ? el("section", { class: "group", id: "liste-plikt", "aria-label": "Kandidat: plikt for kommunen" },
       el("h3", {}, "Kandidat: kan legge en plikt på kommunen ", notReviewed()),
       el("p", { class: "soft" }, "Et program har funnet ord som «kommunen skal» i paragrafen. Ingen person har validert at den legger en plikt på kommunen. ", link("duties-doc/" + enc(s.document_id || d.id), "Se alle kandidatene i " + (d.kind === "law" ? "loven" : "forskriften"))),
@@ -352,7 +352,7 @@ async function documentView(id) {
       carried.length ? [el("p", {}, el("span", { class: "tag strong" }, "Dokumentet sier selv at det gjennomfører"), " (EØS-henvisning i hodet, eller «gjelder som forskrift/lov»)"), el("ul", {}, carried.map(actItem))] : null,
       named.length ? [el("p", {}, el("span", { class: "tag" }, "Nevnt"), " (også endringsrettsakter)"), el("ul", {}, named.map(actItem))] : null, caveats(acts)] : null,
     skjema.length ? formsList("liste-skjema", "Skjemaer som oppgir dokumentet eller en paragraf i det som hjemmel", onDocument.data, onDocument) : null,
-    commented ? commentedSections(commented) : null,
+    commented ? commentedSections(commented) : null, commented ? null : notReadBlock(comments, "en paragraf her"),
     ...inBlock, caveats(incoming));
   foot(body, onDocument, origin, commented && someOf(commented, commented.data));
 }
