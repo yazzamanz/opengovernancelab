@@ -174,7 +174,7 @@ async function section(id) {
   const areas = await api("/sections/" + enc(id) + "/service-areas").catch(notThere);   // null when the build has no service areas; an empty list for nearly every section
   const comments = await api("/sections/" + enc(id) + "/comments").catch(notThere);   // null when the build has no comments from rundskriv; an empty list for most sections
   const commented = comments && comments.data.length ? comments : null;
-  const [rulings, remarks] = await Promise.all(["court-decisions", "preparatory-works"].map(of => api("/sections/" + enc(id) + "/" + of).catch(() => null)));   // null when the build has none; an empty list for most sections
+  const [rulings, remarks] = await Promise.all(["court-decisions", "preparatory-works"].map(of => api("/sections/" + enc(id) + "/" + of).catch(notThere)));   // null when the build has none; an empty list for most sections
   const s = body.data, d = s.document;
   const name = sectionNameWithTitle(s.number, s.title), law = docName(d.title, d.short_title);
   const title = sectionLabel(s.number, s.title, "Artikkel ");
