@@ -345,7 +345,7 @@ async function documentView(id) {
     d.sections ? el("p", {}, link("screening-doc/" + enc(id) + "/regulations_under", "Se tellinger per paragraf: hva som henger på hver av dem")) : null,
     formsOnDocument(d, forms),
     lastChange.length ? el("p", {}, el("span", { class: "tag draft" }, "Sist endret"), " ", lastChange[0].in_force ? "Siste endring gjelder fra " + day(lastChange[0].in_force) + ", ved " : "Ved ",
-      lastChange.map((c, i) => [i ? ", " : "", changeWords(d.kind, c.act_href)]), ". ", lastChange[0].sections_naming_the_act ? [link("changed-doc/" + enc(id), "Se paragrafene der noten nevner endringen"), "."] : "",
+      lastChange.map((c, i) => [i ? ", " : "", announced(c.act_href, changeWords(d.kind, c.act_href))]), ". ", lastChange[0].sections_naming_the_act ? [link("changed-doc/" + enc(id), "Se paragrafene der noten nevner endringen"), "."] : "",
       lastChange.filter(c => c.origin).map(c => originLine(c.origin))) : null,
     origin && origin.data.origin ? el("p", { id: "opphav" }, el("span", { class: "tag draft" }, "Stortingets vedtak"), " Loven kom fra: ", originLine(origin.data.origin)) : null,
     origin && !origin.data.origin && beforeOrigin(d.id) ? el("p", { class: "soft", id: "opphav" }, "Loven er kunngjort før " + ORIGIN_FROM + ". Stortingets vedtak bak den er ikke i dataene.") : null,
@@ -376,6 +376,7 @@ async function euAct(act) {
   };
   const body = await load(null, null);
   const other = body.page.other_form;
+  const celex = /^3\d{4}[a-z]{1,2}\d{4}$/.test(act) ? "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:" + act.toUpperCase() : null;   // the number as the EU's own register writes it
   visit("EU " + act.toUpperCase());
   const linking = await all("/eu-acts/" + enc(act));
   const node = r => ({ label: short(docName(r.title, r.short_title), 24), sub: number(r.mentions) + (r.mentions === 1 ? " lenke" : " lenker"), hash: "document/" + enc(r.document_id), n: r.mentions });
@@ -384,6 +385,7 @@ async function euAct(act) {
     { key: "nevner", nodes: linking.data.filter(r => !r.carries_out).map(node).sort((x, y) => y.n - x.n), max: 5 }]);
   show(trailBar(), el("h1", { class: "small" }, "EU-rettsakt " + act.toUpperCase()),
     el("p", { class: "soft" }, "Nummeret er hentet fra lenken i kilden, slik det står der. Lover og forskrifter som lenker til rettsakten:"),
+    celex ? el("p", { class: "soft source" }, outside(celex, "Les rettsakten hos EUR-Lex"), " (EUs egen side, på engelsk).") : null,
     other ? el("p", {}, "Samme nummer er også skrevet ", link("eu-act/" + enc(other.act), other.act.toUpperCase()), " i lenker, i " + other.documents +
       (other.documents === 1 ? " dokument" : " dokumenter") + " som ikke står i denne listen. De to skrivemåtene er ikke slått sammen, fordi det ikke er kjent hva stjernen betyr.") : null,
     el("p", { class: "overline" }, "Utforsker"), el("h2", { class: "small" }, "Rettsakten og dokumentene som lenker til den"), picture,
