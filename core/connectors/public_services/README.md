@@ -70,6 +70,9 @@ A service record holds: `id`, `jurisdiction`, `uri`, `catalogue_page`, `identifi
 `events`, `thematic_areas`, `classifications`, `spatial`, `legal_link_count`,
 `other_predicates` and `provenance`.
 
+Each `competent_authority` has `organisation_form`: the code the source states for the body (`rov:orgType`; `KOMM` is a kommune, `ORGL` a state
+body), or null when it states none or more than one. It is never read from the body's name.
+
 ### Legal links
 
 Only links the source already states are recorded. Each has:

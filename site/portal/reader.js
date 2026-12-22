@@ -503,7 +503,8 @@ async function staticApi(path, params) {
     const all = await file("catalogue_services.json");
     const [rows, page] = paged(params.authority ? all.filter(r => r.authority_name === params.authority) : all, params);
     return envelope(rows, "catalogue_services", { ...page, services: all.length, stating_a_legal_basis: all.filter(r => r.legal_bases_stated > 0).length,
-                                                 bodies: new Set(all.map(r => r.authority_name).filter(Boolean)).size });
+                                                 bodies: new Set(all.map(r => r.authority_name).filter(Boolean)).size, registered_by_kommuner: all.filter(r => r.project_reading).length,
+                                                 of_them_with_a_service_type: all.filter(r => r.project_reading === "service_type").length });
   }
   if (parts[0] === "kostra-functions") {  // SSB's spending per KOSTRA function, with the service types that name each; SSB's groups apart
     return envelope(await file("kostra_functions.json").catch(() => { throw new Error("Dette bygget har ingen KOSTRA-funksjoner"); }), "kostra_functions");

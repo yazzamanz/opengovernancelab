@@ -177,6 +177,19 @@ CATALOGUE = [
     {"id": "service:altinn:prove", "type": "public_service", "title": {"nn": "Søknad om prøving"}, "legal_link_count": 0, "catalogue_page": "https://data.norge.no/nb/services/2",
      "competent_authority": [{"id": "971526920", "id_scheme": "no-orgnr", "name": {"nb": "Prøvingsetaten"}}], "contact_points": [], "provenance": {"retrieved_at": "2026-12-20T19:00:00Z"}},
 ]
+def kommune_service(key: str, title: str, form: str | None = "KOMM") -> dict:
+    """A record as the connector writes it for a service registered by a body with this organisation form."""
+    return {"id": f"service:altinn:{key}", "type": "public_service", "title": {"nb": title}, "legal_link_count": 0, "catalogue_page": f"https://data.norge.no/nb/services/{key}",
+            "competent_authority": [{"id": "964983291", "id_scheme": "no-orgnr", "name": {"nb": "Brønnøy kommune"}, "organisation_form": form}], "contact_points": []}
+
+
+# Ids and titles from Felles datakatalog, 22 December 2026; the last one is made up to stand for a service registered later.
+REGISTERED = [kommune_service("app_dihe_motorferdsel", "Søknad om motorferdsel i utmark"), kommune_service("app_dihe_salg-fyrverkeri", "Søk om tillatelse til salg og oppbevaring av fyrverkeri"),
+              kommune_service("nyere", "Ny tjeneste")]
+CATALOGUE += REGISTERED
+services.load_catalogue_links = lambda: {"services": {   # the project's reading, for the records of this small build
+    "service:altinn:app_dihe_motorferdsel": {"service_types": [TYPE]}, "service:altinn:app_dihe_salg-fyrverkeri": {"left_out": "no_section_found"},
+    "service:altinn:borte": {"service_types": [TYPE]}}}   # no longer in the catalogue
 FDK = dict(source="fdk", licence="CC0-1.0 (as the dataset's page states it; not marked verified in the contract)", licence_verified=False, attribution="Kilde: Felles datakatalog")
 servicecosts.FEWEST_KOMMUNER = 1   # the bound is for the country whole
 AREA, AREA_FYLKE = "service_area:proving", "service_area:vidare"
@@ -1051,15 +1064,49 @@ def test_a_basis_whose_section_is_not_in_the_build_is_kept_and_not_called_repeal
 
 def test_the_catalogues_services_come_as_registered_with_no_legal_basis_made_up_and_no_contact(api: Api):
     body = get(api, "/v1/catalogue-services")
-    plain, form_too = body["data"]   # in the order of their ids
+    assert [r["id"] for r in body["data"]] == sorted(r["id"] for r in CATALOGUE)
+    plain, form_too = (r for r in body["data"] if r["id"] in ("service:altinn:prove", FORM))
     # the one that states a legal basis is a form of this build: its bases are shown there, not here
     assert (form_too["id"], form_too["title"], form_too["legal_bases_stated"], form_too["form_id"]) == (FORM, "Melding om prøving", 3, FORM)
     assert (plain["title"], plain["authority_name"], plain["authority_organisation_number"], plain["legal_bases_stated"], plain["form_id"]) == (
         "Søknad om prøving", "Prøvingsetaten", "971526920", 0, None)
-    assert body["page"]["services"] == 2 and body["page"]["stating_a_legal_basis"] == 1 and body["page"]["bodies"] == 2
+    assert body["page"]["services"] == 5 and body["page"]["stating_a_legal_basis"] == 1 and body["page"]["bodies"] == 3
     assert "en.person" not in json.dumps(body) and "contact" not in json.dumps(body["data"])   # contact points are not read
     assert [r["id"] for r in get(api, "/v1/catalogue-services", "authority=Pr%C3%B8vingsetaten")["data"]] == ["service:altinn:prove"]
-    assert [(e["input"], e["licence_verified"]) for e in body["provenance"]] == [("catalogue_services", False)]
+    assert [(e["input"], e["licence_verified"]) for e in body["provenance"]] == [("catalogue_services", False), ("service_types", True)]   # the ties are the project's
+
+
+def test_a_service_a_kommune_has_registered_reaches_the_sections_through_its_service_type(tmp_path: Path):
+    """Issue #191. The tie is the project's draft and says so; a service without one has the reason; one not read says that."""
+    build = make_build(tmp_path)
+    api = Api(load(build.write(tmp_path / "builds"), tmp_path / "served"))
+    body = get(api, "/v1/catalogue-services")
+    rows = {r["id"]: r for r in body["data"]}
+    tied, left_out, newer = (rows[r["id"]] for r in REGISTERED)
+    assert (tied["authority_form"], tied["project_reading"], tied["legal_bases_stated"]) == ("KOMM", "service_type", 0)
+    assert tied["service_types"] == [{"id": TYPE, "label": "Prøving for barn", "link_class": "curated", "review_status": "unreviewed"}]
+    assert (left_out["project_reading"], left_out["left_out_reason"], left_out["service_types"]) == ("left_out", "no_section_found", [])
+    assert (newer["project_reading"], newer["left_out_reason"]) == ("not_read", None)
+    assert rows["service:altinn:prove"]["project_reading"] is None   # not a kommune's
+    assert (body["page"]["registered_by_kommuner"], body["page"]["of_them_with_a_service_type"]) == (3, 1)
+    assert "not in the catalogue" in body["caveats"][0]
+    assert [r["id"] for r in get(api, f"/v1/service-types/{TYPE}")["data"]["registered_services"]] == ["service:altinn:app_dihe_motorferdsel"]
+    assert get(api, f"/v1/service-types/{TYPE_GONE}")["data"]["registered_services"] == []
+    note = build.notes["services"]["registered_by_kommuner"]
+    assert (note["services"], note["that_reach_a_section"], note["with_a_service_type"], note["left_out"], note["not_read"]) == (3, 1, 1, 1, 1)
+
+
+def test_a_service_that_is_not_a_kommunes_is_not_tied_whatever_its_name_says(tmp_path: Path, monkeypatch):
+    monkeypatch.setattr(sys.modules[__name__], "CATALOGUE", [kommune_service("app_dihe_motorferdsel", "Søknad til Prøve kommune", "ORGL"), CATALOGUE[0]])
+    build = make_build(tmp_path)
+    assert build.rows("service_type_catalogue_service") == [] and {r["project_reading"] for r in build.rows("catalogue_service")} == {None}
+
+
+def test_the_portal_says_beside_a_registered_service_that_the_tie_is_not_validated():
+    page = (Path(__file__).resolve().parents[1] / "site" / "portal" / "src" / "services.js").read_text("utf-8")
+    reading = page[page.index("function kommuneReading(r) {"):page.index("function serviceTypeItem(")]
+    assert reading.count("notReviewed()") == 2 and "Kommunene oppgir ingen lovhjemmel" in reading
+    assert all(reason in page for reason in ("internal:", "technical:", "no_section_found:"))
 
 
 @pytest.mark.parametrize(("types", "catalogue", "check"), [
@@ -1068,11 +1115,13 @@ def test_the_catalogues_services_come_as_registered_with_no_legal_basis_made_up_
     ([dict(SERVICE_TYPES[0], legal_basis=[dict(SERVICE_TYPES[0]["legal_basis"][0], role="guess")])], CATALOGUE, "a role the page knows"),
     ([dict(SERVICE_TYPES[0], legal_basis=[dict(SERVICE_TYPES[0]["legal_basis"][0], law=REG)])], CATALOGUE, "stands in the law it names"),
     (SERVICE_TYPES, [dict(CATALOGUE[1], legal_link_count=2)], "is a form of this build"),
+    # the link names a service type that is not in the build
+    (SERVICE_TYPES[1:], [REGISTERED[0]], "is tied to a service type of this build"),
 ])
 def test_a_service_type_or_a_catalogue_service_that_does_not_fit_stops_the_build(tmp_path: Path, types: list, catalogue: list, check: str):
     build = make_build(tmp_path)
     build.checks.clear()
-    for name in ("service_type", "service_type_basis", "catalogue_service"):
+    for name in ("service_type", "service_type_basis", "catalogue_service", "service_type_catalogue_service"):
         build.tables.pop(name)
     (tmp_path / "service_types.jsonl").write_text("".join(json.dumps(c) + "\n" for c in types), "utf-8")
     (tmp_path / "catalogue.jsonl").write_text("".join(json.dumps(c) + "\n" for c in catalogue), "utf-8")
@@ -1224,7 +1273,7 @@ def test_a_service_areas_linked_section_is_one_its_service_types_are_read_from_o
     """Issue #225: the hard check that holds the two curated files together."""
     build = make_build(tmp_path)
     build.checks.clear()
-    for name in ("service_area_link", "service_area_cost", "service_area_cost_kommune", "service_area_forecast_kommune", "service_type", "service_type_basis", "catalogue_service"):
+    for name in ("service_area_link", "service_area_cost", "service_area_cost_kommune", "service_area_forecast_kommune", "service_type", "service_type_basis", "catalogue_service", "service_type_catalogue_service"):
         build.tables.pop(name)
     (tmp_path / "area_links.jsonl").write_text("".join(json.dumps(c) + "\n" for c in [dict(AREA_LINKS[0], outside_service_types=reason), AREA_LINKS[1]]), "utf-8")
     (tmp_path / "service_types.jsonl").write_text(json.dumps(type_record(TYPE, "Prøving for barn", bases)) + "\n", "utf-8")
