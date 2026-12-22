@@ -1,0 +1,70 @@
+// ---- what a reader can answer now (issues #121 and #162): Stortinget's committee hearings and the ministries' consultations ----
+// Open or closed is worked out here, against the reader's own clock: the build is older than the page view, and Stortinget's own
+// word for the state is not always kept up to date.
+const hearingEnd = h => h.input_deadline || h.start;
+const hearingOpen = (h, now) => !h.cancelled && !!hearingEnd(h) && Date.parse(hearingEnd(h)) >= now;
+const osloDay = now => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Oslo" }).format(new Date(now));
+const daysBetween = (from, to) => Math.round((Date.parse(to.slice(0, 10)) - Date.parse(from)) / 864e5);
+const daysLeft = (when, now) => { const n = daysBetween(osloDay(now), when); return n <= 0 ? "i dag" : n === 1 ? "i morgen" : "om " + number(n) + " dager"; };
+const dayAndHour = when => { const m = /T(\d{2}):(\d{2})/.exec(when || ""); return day(when) + (m && m[1] + m[2] !== "0000" ? " kl. " + m[1] + "." + m[2] : ""); };
+const hearingCount = n => number(n) + (n === 1 ? " høring" : " høringer");
+// Why a row is marked, in the words the mark rests on. It is the project's own reading and says so beside every row.
+function kommuneSigns(h) {
+  const parts = [];
+  if (h.kommune_words.length) parts.push(["teksten nevner ", h.kommune_words.map(w => "«" + w + "»").join(", ")]);
+  for (const s of h.service_words) parts.push(["«" + s.word + "» kan høre til tjenesten ", link("service-type/" + enc(s.service_type_id), s.label)]);
+  const laws = h.laws.map(l => [link("document/" + enc(l.document_id), l.as_written),
+    l.duty_sections ? [" (", link("duties-doc/" + enc(l.document_id), number(l.duty_sections) + (l.duty_sections === 1 ? " mulig kommuneplikt" : " mulige kommuneplikter")), ")"] : null]);
+  const list = laws.length ? el("div", { class: "soft" }, "Lover teksten nevner: ", laws.map((l, i) => [i ? ", " : "", l]), ".") : null;
+  if (!h.may_concern_kommuner) return list;
+  return [el("div", { class: "soft" }, el("strong", {}, "Kan angå kommuner"), " ", notReviewed(), " ",
+    parts.length ? [parts.map((p, i) => [i ? "; " : "", p]), "."] : "teksten nevner en lov med mange mulige kommuneplikter."), list];
+}
+function stortingItem(h, now) {
+  const open = hearingOpen(h, now), first = h.cases[0];
+  return el("li", {}, el("span", { class: "tag" + (open ? " strong" : "") }, h.cancelled ? "avlyst" : hearingEnd(h) ? (open ? "Frist " : "Fristen var ") + dayAndHour(hearingEnd(h)) : "ingen frist oppgitt"),
+    open ? el("span", { class: "tag" }, daysLeft(hearingEnd(h), now)) : null, " ", outside(h.url, first.title),
+    h.cases.slice(1).map(c => el("div", {}, "og: ", c.title)),
+    el("div", { class: "soft" }, h.committee, " · ", h.written ? "skriftlig innspill" : ["muntlig høring", h.start ? " " + day(h.start) : "", open && h.request_deadline ? ", be om å delta innen " + dayAndHour(h.request_deadline) : ""],
+      h.cases.filter(c => c.url && c.reference).map(c => [" · ", outside(c.url, c.reference)])),
+    kommuneSigns(h));
+}
+const ministryItem = c => el("li", {}, el("span", { class: "tag" }, "Lagt ut " + day(c.published)), " ", outside(c.url, c.title), c.summary ? el("div", {}, c.summary) : null, kommuneSigns(c));
+async function hearingsView(only) {
+  const body = await api("/hearings"), d = body.data, now = Date.now(), kommune = only === "kommune";
+  const chosen = rows => kommune ? rows.filter(r => r.may_concern_kommuner) : rows;
+  const allOpen = d.storting_hearings.filter(h => hearingOpen(h, now)), open = chosen(allOpen);
+  const closed = chosen(d.storting_hearings.filter(h => !hearingOpen(h, now))).reverse(), CLOSED = 50, NEW = 20;
+  const sent = d.ministry_consultations, ministries = sent && chosen(sent);
+  const marked = rows => rows.filter(r => r.may_concern_kommuner).length;
+  const total = allOpen.length + (sent || []).length, forKommuner = marked(allOpen) + marked(sent || []);
+  const choice = (hash, words, n, on) => on ? el("strong", { "aria-current": "true" }, words + " (" + number(n) + ")") : link(hash, words + " (" + number(n) + ")");
+  const within = allOpen.filter(h => daysBetween(osloDay(now), hearingEnd(h)) <= 14);
+  visit("Høringer");
+  show(trailBar(), el("p", { class: "overline" }, "Fra høring til vedtak"), el("h1", { class: "small" }, "Høringer du kan svare på"),
+    el("p", { class: "lead" }, allOpen.length ? hearingCount(allOpen.length) + " i Stortinget har åpen frist. " + (within.length ? number(within.length) + " av dem går ut innen to uker, den første " + dayAndHour(hearingEnd(within[0])) + ". " : "")
+      + number(marked(allOpen)) + " kan angå kommuner." : "Ingen høringer i Stortinget har åpen frist nå.",
+      sent ? " Under står også de " + number(sent.length) + " nyeste høringene fra departementene; " + number(marked(sent)) + " av dem kan angå kommuner." : ""),
+    el("p", {}, el("strong", {}, "Vis: "), choice("horinger", "alle", total, !kommune), " · ", choice("horinger/kommune", "kan angå kommuner", forKommuner, kommune)),
+    el("p", { class: "soft" }, "Titler, frister og omtaler er kildenes egne. «Kan angå kommuner» er prosjektets egen leting etter ord, ikke en vurdering. En høring uten merket kan også angå kommuner."),
+    el("section", { class: "group" }, el("h2", { class: "small" }, "Stortinget: åpen frist, den nærmeste først (" + number(open.length) + ")"),
+      open.length ? el("ul", { class: "list" }, open.map(h => stortingItem(h, now))) : el("p", { class: "soft" }, "Ingen med åpen frist i dette utvalget.")),
+    el("section", { class: "group" }, el("h2", { class: "small" }, "Departementene: nyeste først" + (ministries ? " (" + number(ministries.length) + ")" : "")),
+      ministries ? [el("p", { class: "soft" }, "Kilden oppgir ikke fristen. Den står på høringens egen side hos regjeringen.no. Noen av fristene kan ha gått ut."),
+        ministries.length ? el("ul", { class: "list" }, ministries.slice(0, NEW).map(ministryItem)) : el("p", { class: "soft" }, "Ingen i dette utvalget."),
+        ministries.length > NEW ? el("details", {}, el("summary", {}, "Vis " + number(ministries.length - NEW) + " eldre"), el("ul", { class: "list" }, ministries.slice(NEW).map(ministryItem))) : null]
+        : el("p", {}, "Høringene fra departementene kunne ikke leses da siden ble bygget. ", outside("https://www.regjeringen.no/no/dokument/hoyringar/id1763/", "Se dem hos regjeringen.no"), ".")),
+    closed.length ? el("details", {}, el("summary", {}, "Stortinget: fristen er ute (" + number(closed.length) + ")"),
+      closed.length > CLOSED ? el("p", { class: "soft" }, "De " + number(CLOSED) + " siste vises.") : null, el("ul", { class: "list" }, closed.slice(0, CLOSED).map(h => stortingItem(h, now)))) : null,
+    el("p", { class: "soft" }, "Sesjonene som er lest fra Stortinget: " + d.sessions_read.map(sessionWords).join(" og ") + ". ", link("law-decisions", "Se hva som ble vedtatt"), "."),
+    caveats(body));
+  foot(body);
+}
+// On the page of a law decision: the committee's hearings on the case. Null is a build that read none; an empty list is a case without one.
+function caseHearings(list) {
+  if (!list) return null;
+  return [el("h3", {}, "Høringer i komiteen (" + number(list.length) + ")"),
+    list.length ? el("ul", { class: "list" }, list.map(h => el("li", {}, outside(h.url, (h.written ? "Skriftlig høring" : "Muntlig høring") + (h.committee ? " i " + h.committee[0].toLowerCase() + h.committee.slice(1) : "")),
+      el("div", { class: "soft" }, h.cancelled ? "avlyst" : [!h.written && h.start ? "holdt " + day(h.start) + (h.input_deadline ? " · " : "") : "", h.input_deadline ? "frist for innspill " + dayAndHour(h.input_deadline) : ""]))))
+      : el("p", { class: "soft" }, "Stortinget oppgir ingen høring på saken i sesjonene som er lest.")];
+}
