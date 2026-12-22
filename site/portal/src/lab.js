@@ -24,16 +24,22 @@ async function labHome() {
   if (areas) foot(areas);
 }
 // The reader's own assumption: a percent on the net expenditure of one line of cost, for all kommuner and for one of them.
-function labAssumption(lines) {
+// Nothing is filled in beforehand (issue #460): a number that already stands there pulls the answer towards it. What the
+// reader chooses stands in the address, so that a link, a reload and a copied note keep it: #lab/<section>/<line>/<percent>/<kommune>.
+function labAssumption(lines, address, asked) {
+  const [askedLine, askedPercent, askedKommune] = asked || [], startLine = Math.max(0, lines.findIndex(l => l.id === askedLine));
+  let wanted = askedKommune || "";
   const out = el("div", { role: "status", "aria-live": "polite" });
-  const percent = el("input", { type: "number", id: "lab-pct", min: "-100", max: "100", step: "1", value: "-5", inputmode: "decimal", style: "width:6.5rem" });
-  const line = el("select", { id: "lab-line", "aria-label": "Linje i regnskapet" }, lines.map((l, i) => el("option", { value: String(i) }, l.label)));
+  const percent = el("input", { type: "number", id: "lab-pct", min: "-100", max: "100", step: "any", value: askedPercent && Number.isFinite(Number(askedPercent)) ? askedPercent : "", inputmode: "decimal", style: "width:6.5rem" });
+  const line = el("select", { id: "lab-line", "aria-label": "Linje i regnskapet" }, lines.map((l, i) => el("option", { value: String(i), selected: i === startLine ? "" : null }, l.label)));
   const kommune = el("select", { id: "lab-kommune" }, el("option", { value: "" }, "Hele landet"));
   let rows = [];
   const bar = (label, value, top) => el("div", { class: "labbar" }, el("span", {}, label), el("span", { class: "track" }, el("span", { class: "fill", style: "width:" + Math.max(0, Math.min(100, value / top * 100)).toFixed(1) + "%" })), el("span", { class: "amount" }, kroner(value)));
   const small = thousands => Math.abs(thousands) < 1000 ? number(Math.round(thousands * 1000)) + " kr" : kroner(thousands);   // under a million, kroner in full
   const draw = () => {
     const l = lines[Number(line.value)], p = Number(percent.value);
+    if (location.hash.startsWith("#" + address)) history.replaceState(null, "", "#" + address + (percent.value === "" ? "" : "/" + [l.id, percent.value, kommune.value].filter(x => x !== "").map(enc).join("/")));
+    if (percent.value === "" && !percent.validity.badInput) { out.replaceChildren(el("p", { class: "soft" }, "Skriv en prosent eller velg en av dem over, så regner laben den ut.")); return; }
     if (!Number.isFinite(p) || percent.value === "" || p < -100 || p > 100) { out.replaceChildren(el("p", { class: "error" }, "Skriv et tall mellom −100 og 100.")); return; }
     const k = rows.find(r => r.region_code === kommune.value);
     const block = (name, net, users) => { const then = net * (1 + p / 100), top = Math.max(net, then, 1);
@@ -56,9 +62,10 @@ function labAssumption(lines) {
       }
     } catch (error) { rows = []; lost = Boolean(error && error.failed); }   // only a request that did not get through is told as that (QA on PR 451)
     kommune.replaceChildren(el("option", { value: "" }, lost ? "Hele landet (vi fikk ikke hentet kommunene)" : "Hele landet"), ...rows.slice().sort((x, y) => x.region_name.localeCompare(y.region_name, "nb")).map(r => el("option", { value: r.region_code }, r.region_name)));
+    if (rows.some(r => r.region_code === wanted)) kommune.value = wanted;   // the kommune stays chosen when the line of cost changes
     draw();
   };
-  percent.addEventListener("input", draw); kommune.addEventListener("change", draw); line.addEventListener("change", load);
+  percent.addEventListener("input", draw); kommune.addEventListener("change", () => { wanted = kommune.value; draw(); }); line.addEventListener("change", load);
   const preset = n => { const b = el("button", { type: "button" }, signed(n, x => x + " %")); b.addEventListener("click", () => { percent.value = String(n); draw(); }); return b; };
   load();
   return el("section", { class: "impact", "aria-labelledby": "lab-own" }, el("p", { class: "overline" }, "Din egen forutsetning"), el("h3", { id: "lab-own" }, "Prøv et tall"),
@@ -68,7 +75,7 @@ function labAssumption(lines) {
     el("p", {}, el("label", { for: "lab-kommune" }, "Kommune: "), kommune), out,
     el("p", { class: "limits" }, "Prosenten er din egen. Dataene sier ikke om en endring i paragrafen endrer kostnaden, eller med hvor mye. Tallene gjelder hele tjenesteområdet i kommunenes regnskap (SSB KOSTRA), ikke paragrafen, og et lavere tall er ikke en innsparing noen har funnet."));
 }
-async function labView(id) {
+async function labView(id, asked) {
   const path = "/sections/" + enc(id);
   const [body, incoming, acts, history, forms, duty, types, areas] = await Promise.all([api(path), all(path + "/referred-by"), api(path + "/eu-acts"), api(path + "/changes"),
     formsOn(path + "/forms"), formsOn(path + "/duties"), api(path + "/service-types").catch(notThere), api(path + "/service-areas").catch(notThere)]);
@@ -113,7 +120,7 @@ async function labView(id) {
     el("details", { class: "lawtext" }, el("summary", {}, "Paragrafens tekst"), s.text ? el("div", { class: "text" }, s.text) : el("p", { class: "soft" }, "Ingen tekst i datagrunnlaget for denne paragrafen.")),
     el("section", { class: "group" }, el("h2", { class: "small" }, "Hva tester du?"), el("p", { role: "group", "aria-label": "Hva som skjer med paragrafen" }, choose.change, " ", choose.repeal), list,
       el("p", {}, link("section/" + enc(s.id), "Se hver liste på paragrafens side"), " · ", link("document/" + enc(d.id), "Se hele " + law))),
-    lines.length ? labAssumption(lines) : el("p", { class: "soft" }, (areas && areas.data.length ? "Tjenesteområdet paragrafen er koblet til, har ingen regnskapstall her" : "Paragrafen er ikke koblet til et tjenesteområde med regnskapstall") + ", så det er ikke noe å regne på. ", link("lab", "Se paragrafene som har tall")),
+    lines.length ? labAssumption(lines, "lab/" + enc(id), asked) : el("p", { class: "soft" }, (areas && areas.data.length ? "Tjenesteområdet paragrafen er koblet til, har ingen regnskapstall her" : "Paragrafen er ikke koblet til et tjenesteområde med regnskapstall") + ", så det er ikke noe å regne på. ", link("lab", "Se paragrafene som har tall")),
     el("p", { class: "soft" }, "Ikke med: rundskriv, rettsavgjørelser, forarbeider, statens utgifter, og hva endringen selv går ut på."),
     caveats(incoming), areas && areas.data.length ? caveats(areas) : null);
   foot(body, forms, areas && areas.data.length ? areas : null);
