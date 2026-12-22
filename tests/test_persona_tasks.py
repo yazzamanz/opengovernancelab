@@ -134,6 +134,9 @@ def test_a_link_to_the_whole_law_passes_and_the_battery_says_which_link_it_was(t
     done, out = _run(tmp_path / "whole", on_section, "--only", "P-1")
     assert out["P-1"]["verdict"] == "ok"
     assert out["P-1"]["checks"][-1]["saw"] == "the whole law, linked on the section's page: https://lovdata.no/eli/lov/0000/00/00/0"
+    own = {**on_section, "section/a32": '<h1>§ 3-2</h1><a href="https://lovdata.no/lov/0000-00-00-0/§3-2">Les paragrafen hos Lovdata</a> <a href="https://lovdata.no/eli/lov/0000/00/00/0">Les hele loven hos Lovdata</a>'}
+    done, out = _run(tmp_path / "own", own, "--only", "P-1")
+    assert out["P-1"]["checks"][-1]["saw"] == "the section itself, linked on the section's page: https://lovdata.no/lov/0000-00-00-0/§3-2"
     done, out = _run(tmp_path / "beside", PASSING, "--only", "P-1")
     assert out["P-1"]["checks"][-1]["saw"].startswith("beside the section on the list: https://lovdata.no/")
     done, out = _run(tmp_path / "none", {**PASSING, "duties-doc/a": FAILING["duties-doc/a"], "section/a32": "<h1>§ 3-2</h1>"}, "--only", "P-1")
