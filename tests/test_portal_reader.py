@@ -302,7 +302,7 @@ def test_the_explorer_shows_a_section_among_its_relations_with_no_example_figure
     assert "function focusGraph(" in page and 'role: "group"' in page and "Det samme står som lister på siden" in page
     assert 'id: "liste-" + key' in page and "function trailBar()" in page and "function seen()" in page   # the history is "Sist sett" on the start page (#299)
     assert "Oversikten sier hva som er knyttet til bestemmelsen, ikke hva en endring vil bety." in page
-    assert "Rettsavgjørelser og forarbeider er ikke lest inn ennå." in page
+    assert "Rettsavgjørelser og forarbeider er ikke med ennå." in page
     for invented in ("Alvorlighetsgrad", "Konfidens", "AI-anbefaling", "AI-forslag"):
         assert invented not in page                                                # nothing is scored or proposed by a model
 

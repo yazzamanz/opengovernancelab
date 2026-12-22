@@ -199,9 +199,8 @@ CATALOGUE += REGISTERED
 services.load_catalogue_links = lambda: {"services": {   # the project's reading, for the records of this small build
     "service:altinn:app_dihe_motorferdsel": {"service_types": [TYPE]}, "service:altinn:app_dihe_salg-fyrverkeri": {"left_out": "no_section_found"},
     "service:altinn:borte": {"service_types": [TYPE]}}}   # no longer in the catalogue
-TIES = {"generated_by": "a model (a-model-1)", "link_class": "curated", "review_status": "unreviewed", "drafted": "2026-12-22",   # the regulation as a whole is about the service
-        "documents": {REG: {"title": "Forskrift om prøving", "ties": [{"service_types": [TYPE]}]}}}
-services.load_chapter_ties = lambda: TIES
+TIES = [{"id": "tie-1", "kind": "service_tie", "document_id": REG, "document_title": "Forskrift om prøving", "chapter_id": None, "chapter_title": None, "service_types": [TYPE],   # the regulation as a whole is about the service
+         "written_on": "2026-12-22", "generated_by": {"model": "a model", "version": "1"}, "review_status": "unreviewed"}]
 FDK = dict(source="fdk", licence="CC0-1.0 (as the dataset's page states it; not marked verified in the contract)", licence_verified=False, attribution="Kilde: Felles datakatalog")
 servicecosts.FEWEST_KOMMUNER = 1   # the bound is for the country whole
 AREA, AREA_FYLKE = "service_area:proving", "service_area:vidare"
@@ -287,7 +286,7 @@ ORIGINS.append(origin_record(SECOND_ACT, ORIGINS[0]["origin_text"], [(c["kind"],
 LOVTIDEND = dict(source="lovdata-lovtidend", licence="NLOD-2.0 (not stated for these files by the publisher)", licence_verified=False, reuse_basis=NOT_PROTECTED, attribution="Kilde: Lovdata, Norsk Lovtidend")
 
 
-def make_build(tmp_path: Path, graph: dict | None = None, **stated) -> Build:
+def make_build(tmp_path: Path, graph: dict | None = None, drafts: list[dict] | None = None, **stated) -> Build:
     tmp_path.mkdir(parents=True, exist_ok=True)
     path = tmp_path / "graph.json"
     path.write_text(json.dumps(graph or small_graph()), "utf-8")
@@ -300,6 +299,7 @@ def make_build(tmp_path: Path, graph: dict | None = None, **stated) -> Build:
     (tmp_path / "area_links.jsonl").write_text("".join(json.dumps(c) + "\n" for c in AREA_LINKS), "utf-8")
     (tmp_path / "kommune_costs.jsonl").write_text("".join(json.dumps(c) + "\n" for c in KOMMUNE_COSTS), "utf-8")
     (tmp_path / "service_types.jsonl").write_text("".join(json.dumps(c) + "\n" for c in SERVICE_TYPES), "utf-8")
+    (tmp_path / "drafts.jsonl").write_text("".join(json.dumps(c) + "\n" for c in (TIES if drafts is None else drafts)), "utf-8")
     (tmp_path / "comments.jsonl").write_text("".join(json.dumps(c) + "\n" for c in COMMENTS), "utf-8")
     (tmp_path / "catalogue.jsonl").write_text("".join(json.dumps(c) + "\n" for c in CATALOGUE), "utf-8")
     for name, rows in (("kor_duties", KOR_DUTIES), ("kor_links", KOR_LINKS)):
@@ -322,6 +322,7 @@ def make_build(tmp_path: Path, graph: dict | None = None, **stated) -> Build:
                    Input(name="service_types", path=str(tmp_path / "service_types.jsonl"), **lovdata),
                    Input(name="catalogue_services", path=str(tmp_path / "catalogue.jsonl"), **FDK, content_sha256=services.records_sha256(tmp_path / "catalogue.jsonl"),
                          sha256_covers=services.COVERS),
+                   *([Input(name="model_drafts", path=str(tmp_path / "drafts.jsonl"), source="drafts", licence="Apache-2.0", licence_verified=False, attribution="KI")] if drafts != [] else []),
                    Input(name="helsedirektoratet_commentaries", path=str(tmp_path / "comments.jsonl"), **HELSEDIR,
                          content_sha256=rundskrivcomments.records_sha256(tmp_path / "comments.jsonl"), sha256_covers=rundskrivcomments.COVERS)])
     lawgraph.run(build, {})
@@ -454,6 +455,8 @@ def test_every_route_answers_with_the_envelope(api: Api):
                     assert entry["source"] == "stortinget" and entry["licence"] == "NLOD" and entry["licence_verified"] is True
                 elif entry["input"] == "helsedirektoratet_commentaries":   # the directorate states NLOD for its open data APIs, not for these pages
                     assert entry["source"] == "helsedirektoratet" and entry["licence_verified"] is False and "not marked verified" in entry["licence"]
+                elif entry["input"] == "model_drafts":   # what a model wrote: this project's own, never marked as a verified source
+                    assert entry["licence"] == "Apache-2.0" and entry["licence_verified"] is False
                 elif entry["input"] == "law_origin":   # Lovtidend: Lovdata's list names no licence for the files, and every answer built on them says so
                     assert entry["source"] == "lovdata-lovtidend" and entry["licence_verified"] is False and "not stated" in entry["licence"]
                 else:

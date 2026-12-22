@@ -393,7 +393,7 @@ The first draft of the list the value cases need: the services a kommune or fylk
 python -m ogl_ontology.services GRAPH.json --out /tmp/svc
 ```
 
-**Chapters and services.** `services/data/service_type_chapters.json` says which chapters, or whole laws and regulations, are rules about which service types. An AI model wrote it from titles on 22 December 2026; it is `unreviewed`. The build uses it to show services beside sections no service type is read from. `check_chapter_ties` refuses a tie to a service type that does not exist, a tie without a service type and a file without its marks.
+**Chapters and services.** Which chapters, or whole laws and regulations, are rules about which service types is a proposal by an AI model, and stands with the other drafts in `core/publish/drafts/section_service_ties.jsonl` (see `core/publish/README.md`).
 
 **Every entry is a proposal.** The owner asked the builder to draft and propose with a rationale. The entries in `services/data/service_types.json` (49 on 19 December 2026, 95 on 22 December) are `unreviewed`. The owner has said the field is not theirs to judge, and that the release will have a screen for the review. So a person who knows the field, named by the owner, accepts or rejects each entry; the decision goes in `service_type_reviews.json` with who decided, and only then may an entry be shown or have figures joined to it. Who that person is has not been decided. The command writes `service_types_review.md`, the same proposals as a page to read.
 

@@ -28,10 +28,12 @@ Anything the gate cannot read is refused, not let through.
 
 from __future__ import annotations
 
+import json
 import re
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
 from datetime import date
+from pathlib import Path
 from typing import Any
 
 from ogl_ontology.ids.citation import citation_names, match_names, name_key, other_spellings, read_places, section_numbers
@@ -42,6 +44,8 @@ from .inforce import read as read_in_force
 MARKS = {"answer": "Svar fra KI", "proposal": "Forslag fra KI", "summary": "Oppsummert av KI"}
 OUTCOMES = ("answered", "premise_corrected", "declined")
 REVIEW_STATUS = "unreviewed"
+DRAFTS = "model_drafts"            # the input of the option --model-drafts; a second file is model_drafts_2, and so on
+OTHER_KINDS = ("service_tie",)     # lines that hold no text for this gate; the step that reads them checks their marks
 DRAFT_FIELDS = {"id", "kind", "question", "written_on", "generated_by", "review_status", "outcome", "claims"}
 CLAIM_FIELDS = {"text", "citations"}
 CITATION_FIELDS = {"citation", "section_id", "quote"}
@@ -500,6 +504,14 @@ def check_claim(claim: Any, sources: Sources, day: str) -> tuple[dict[str, Any] 
     if _said_gone(signed, mentions, _REPEAL_IN_CLAIM):
         reasons.append("says_repealed_what_stands")  # what a claim cites is in the build and not repealed, or it failed above
     return {"text": _spaces(text), "citations": rows}, list(dict.fromkeys(reasons))
+
+
+def drafts_of(build: Any, kind: str | None = None) -> list[Any]:
+    """The lines of every file of drafts the build was given, in order: those of one of ``OTHER_KINDS``, or, without a kind, the rest."""
+    lines = [json.loads(line) for i in build.inputs if i.name == DRAFTS or i.name.startswith(DRAFTS + "_")
+             for line in Path(i.path).read_text("utf-8").splitlines() if line.strip()]
+    kind_of = lambda line: line.get("kind") if isinstance(line, dict) else None  # noqa: E731
+    return [line for line in lines if (kind_of(line) == kind if kind else kind_of(line) not in OTHER_KINDS)]
 
 
 def marking_faults(draft: Mapping[str, Any]) -> list[str]:

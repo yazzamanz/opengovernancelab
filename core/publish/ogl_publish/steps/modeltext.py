@@ -4,6 +4,9 @@ The input is a file of drafts, one JSON object per line. No model is called: the
 that passes is one row of ``model_text``. A draft that fails one check is left out whole, and the build's notes give
 its id and the reasons, never its words. A draft that is not marked as rule 4 in AGENTS.md asks stops the build.
 
+The drafts can come in several files, read as one. A line of kind ``service_tie`` is no text but a chapter a model tied to a
+service, and is for ``steps.services``.
+
 ``guard`` runs last in every build, with or without drafts: a table that carries ``generated_by`` is text or a value a
 model made, and only ``model_text`` may, so a later step cannot take model text past the gate. There are two kinds of
 exception. ``COUNTS_BY_A_MODEL``: the tables of the accuracy count (issue #198), which hold answers from fixed lists and no
@@ -13,21 +16,19 @@ that check, passed, it is stopped too.
 
 from __future__ import annotations
 
-import json
 from collections import Counter
 from collections.abc import Mapping
-from pathlib import Path
 from typing import Any
 
 from ..build import Build
-from ..modeltext import OUTCOMES, REVIEW_STATUS, Sources, check_draft, mark, marking_faults
+from ..modeltext import DRAFTS, OUTCOMES, REVIEW_STATUS, Sources, check_draft, drafts_of, mark, marking_faults
 from ..tables import Column, Table
-from . import accuracy
+from . import accuracy, services
 
-INPUT = "model_drafts"
+INPUT = DRAFTS
 # Rows a model wrote that hold no text of its own, so the gate, which reads claims and their citations, has nothing to read:
 # a tie from a section to a service is two ids, and the chapter title in it is the law's own.
-CHECKED_ELSEWHERE = {"section_service_tie": "services: every tie from a section through its chapter or document is a draft, and says which model wrote it"}
+CHECKED_ELSEWHERE = {"section_service_tie": services.TIES_MARKED}
 
 MODEL_TEXT = Table(
     name="model_text", sources=(INPUT, "law_graph"),
@@ -50,8 +51,13 @@ TABLES = (MODEL_TEXT,)
 COUNTS_BY_A_MODEL = tuple(t.name for t in accuracy.TABLES if any(c.name == "generated_by" for c in t.columns))
 
 
+def input_names(files: int) -> list[str]:
+    """The names of the inputs when the drafts come in that many files."""
+    return [INPUT if n == 1 else f"{INPUT}_{n}" for n in range(1, files + 1)]
+
+
 def run(build: Build, options: Mapping[str, Any]) -> None:
-    drafts = [json.loads(line) for line in Path(build.input(INPUT).path).read_text("utf-8").splitlines() if line.strip()]
+    drafts = drafts_of(build)
     sources = Sources.of(build.rows("document"), build.rows("section"))
     rows, refused, badly_marked = [], [], []
     for number, draft in enumerate(drafts, start=1):

@@ -1041,6 +1041,8 @@ SECTION_SERVICES_ARE = ("The services beside a section are this project's readin
 SECTION_SERVICE_FIGURES = ("Spending and users are SSB's figures for the whole country and for a whole KOSTRA function or service area. They are never the cost "
                            "or the users of one section or one service: a function can hold several services. Where there is no figure, SSB counts none "
                            "or this project has not read it; it is never zero.")
+SECTION_SERVICES_READ = ("The services beside a section are this project's reading, and no person has reviewed it. Only services read from the section itself are "
+                         "here: this build has no reading of what each chapter is about. A section without a service here may still matter to one.")
 # How a service comes to stand beside a section, the closest first.
 SERVICE_VIA = ("section", "named", "chapter", "document")
 
@@ -1074,7 +1076,7 @@ def section_services_of(db: sqlite3.Connection, section_id: str | None = None) -
         ties.setdefault(section, []).append({"service_type_id": kind, "via": "section", "roles": roles, "chapter_id": None, "chapter_title": None, "generated_by": None, "drafted": None})
     if _has_table(db, "section_service_tie"):
         for r in map(dict, db.execute(f'SELECT section_id, service_type_id, via, chapter_id, chapter_title, generated_by, drafted FROM "section_service_tie" WHERE 1 = 1{where} ORDER BY section_id, service_type_id', args)):
-            ties.setdefault(r.pop("section_id"), []).append(dict(r, roles=[]))
+            ties.setdefault(r.pop("section_id"), []).append(dict(r, generated_by=json.loads(r["generated_by"]), roles=[]))
     for rows in ties.values():
         rows.sort(key=lambda t: (SERVICE_VIA.index(t["via"]), t["service_type_id"]))
     wanted = {t["service_type_id"] for rows in ties.values() for t in rows}
@@ -1096,7 +1098,11 @@ def section_services_of(db: sqlite3.Connection, section_id: str | None = None) -
             services[r["id"]] = dict(r, kostra_functions=functions, registered_services=registered.get(r["id"], []),
                                      spending=[spending[c] for c in functions if c in spending],
                                      users=[line for line in lines if set(line["functions"]) & set(functions)])
-    return {"services": services, "sections": ties}
+    return {"services": services, "sections": ties, "through_chapters": _has_table(db, "section_service_tie")}
+
+
+def section_services_caveats(db: sqlite3.Connection) -> tuple[str, ...]:
+    return (SECTION_SERVICES_ARE if _has_table(db, "section_service_tie") else SECTION_SERVICES_READ, SECTION_SERVICE_FIGURES)
 
 
 def section_services_tables(db: sqlite3.Connection) -> tuple[str, ...]:
@@ -1111,7 +1117,8 @@ def section_services(request: Request) -> Answer:
     request.one("section", section)
     found = section_services_of(request.db, section)
     return Answer([{**tie, "service": found["services"][tie["service_type_id"]]} for tie in found["sections"].get(section, [])],
-                  section_services_tables(request.db), statements=CURATED_TYPES, caveats=(SECTION_SERVICES_ARE, SECTION_SERVICE_FIGURES))
+                  section_services_tables(request.db), statements=CURATED_TYPES, caveats=section_services_caveats(request.db),
+                  page={"through_chapters": found["through_chapters"]})
 
 
 EXPLORE_IS = ("The explore graph is a slice of the build drawn as one picture: the project's draft service types, the sections each is read from, "
@@ -2155,13 +2162,15 @@ NORWEGIAN: dict[str, str] = {
                       "eget tall for landet, og hver sum sier hvor mange kommuner som er med. Kroner per bruker er regnet over kommunene som har "
                       "begge deler. Det staten bruker, det husholdningene betaler utenom kommunens regnskap, og fylkeskommunene er ikke med. "
                       "Kommunens rammetilskudd og skatt er ikke øremerket, så ingenting sier hvem som til slutt betaler for et tjenesteområde."),
-    SECTION_SERVICES_ARE: ("Tjenestene ved en paragraf er prosjektets lesning, og ingen person har validert den. Noen er lest ut av paragrafen selv. De andre står her "
-                           "fordi en KI-modell har lest kapitlet paragrafen står i, eller hele loven eller forskriften, som regler om tjenesten. Det sies ved hver av dem, og "
-                           "det betyr ikke at paragrafen selv nevner tjenesten. Modellen leste overskrifter, ikke teksten i hver paragraf. En paragraf uten tjeneste her kan "
+    SECTION_SERVICES_ARE: ("KI har foreslått hvilke tjenester som hører til en paragraf, og ingen person har validert det. Noen tjenester er koblet til ut fra teksten i paragrafen. De andre står her "
+                           "fordi KI mener at kapitlet, eller hele loven eller forskriften, handler om tjenesten. Det sies ved hver av dem, og "
+                           "det betyr ikke at paragrafen selv nevner tjenesten. KI leste overskriftene, ikke teksten i hver paragraf. En paragraf uten tjeneste her kan "
                            "likevel ha noe å si for en."),
+    SECTION_SERVICES_READ: ("KI har koblet tjenester til paragrafen ut fra teksten i den, og ingen person har validert det. Hva resten av kapitlet handler om, er ikke vurdert her. "
+                            "En paragraf uten tjeneste her kan likevel ha noe å si for en."),
     SECTION_SERVICE_FIGURES: ("Kostnad og brukere er SSBs tall for hele landet og for en hel KOSTRA-funksjon eller et helt tjenesteområde. De er aldri kostnaden eller brukerne "
-                              "til én paragraf eller én tjeneste: en funksjon kan romme flere tjenester. Der tallet mangler, teller SSB det ikke, eller prosjektet har "
-                              "ikke lest det; det er aldri null."),
+                              "til én paragraf eller én tjeneste: en funksjon kan romme flere tjenester. Der tallet mangler, teller SSB det ikke, eller vi har "
+                              "ikke hentet det ennå; det er aldri null."),
     SERVICE_TYPES_ARE: ("En tjenestetype er en type tjeneste en kommune eller fylkeskommune yter, skrevet ned av dette prosjektet ut fra lovteksten: "
                         "hvem som får den, og paragrafene den er lest ut av, hver med en rolle (rettigheten, plikten, hvem som har ansvaret). Listen "
                         "er skrevet av en KI-økt. Ingen som kjenner fagfeltet, har gått gjennom den, og ingen jurist har vurdert en oppføring: den "
