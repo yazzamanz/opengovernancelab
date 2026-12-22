@@ -320,19 +320,25 @@ async function screeningDocument(id, by) {
 const LONG_COMMENT = 1500;
 const fetchedOn = p => p.retrieved_at ? " Hentet fra utgiveren " + day(p.retrieved_at) + "." : "";
 // The sources of a block, each with its licence. Where the block shows their words, the ground for that comes after them, once.
-function commentLicence(body) {
+function commentLicence(body, withDay = true) {
   const grounds = body.data.some(r => r.comment || r.quote) ? [...new Set(body.provenance.map(p => REUSE_GROUNDS[p.reuse_basis]).filter(Boolean))] : [];
   const noLicence = p => grounds.length && !p.licence && REUSE_GROUNDS[p.reuse_basis];
   const sources = [...new Set(body.provenance.map(p => p.attribution + "." + (noLicence(p) ? "" : " Lisens: " + (p.licence_verified ? (p.licence || "ikke oppgitt") + " (bekreftet)."
-    : (p.licence || "ikke oppgitt").replace(/\s*\(.*\)$/, "") + " (" + licenceNote(p.licence) + ").")) + fetchedOn(p)))];
+    : (p.licence || "ikke oppgitt").replace(/\s*\(.*\)$/, "") + " (" + licenceNote(p.licence) + ").")) + (withDay ? fetchedOn(p) : "")))];
   return [...sources, body.provenance.some(noLicence) ? "Lisens er ikke oppgitt." : null, ...grounds.map(g => "Teksten er gjengitt fordi " + g + "."), grounds.length ? OUR_READING : null].filter(Boolean).join(" ");
 }
 // The text over a block, and then its sources. Where the block shows the publisher's words, the sources are folded with the reason
-// they can be shown: the lines under the heading stay short, and the footer has the same in full.
+// they can be shown: the lines under the heading stay short, and the footer has the same in full. The day the text was fetched is
+// not folded: a copy can be weeks old, and the date by each quote is the publisher's own and not that day.
+function fetchedDays(body) {
+  const from = body.provenance.filter(p => p.retrieved_at), days = [...new Set(from.map(p => day(p.retrieved_at)))];
+  return days.length < 2 ? days.map(d => "Hentet fra utgiveren " + d + ".").join("")
+    : "Hentet fra utgiveren: " + [...new Set(from.map(p => p.attribution.replace(/^Kilde: /, "") + " " + day(p.retrieved_at)))].join(", ") + ".";
+}
 function introOf(body, ...words) {
   const shown = body.data.some(r => r.comment || r.quote);
-  return [el("p", { class: "soft" }, words, shown ? null : commentLicence(body)),
-    shown ? el("details", { class: "more" }, el("summary", {}, "Kilde, og hvorfor vi kan gjengi teksten"), el("p", { class: "soft" }, commentLicence(body))) : null];
+  return [el("p", { class: "soft" }, words, shown ? fetchedDays(body) : commentLicence(body)),
+    shown ? el("details", { class: "more" }, el("summary", {}, "Kilde, og hvorfor vi kan gjengi teksten"), el("p", { class: "soft" }, commentLicence(body, false))) : null];
 }
 // The passage that names the section, in the body's own words, with the body's name, the date and the way to it (issue #456). It is
 // set as text and never changed. A part of a longer text has "…" at both ends and is called an extract, so it is not read as the whole.

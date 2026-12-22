@@ -285,10 +285,30 @@ def test_the_page_shows_the_quote_with_its_source_and_says_the_ground_once():
     assert text(part) == "… " + said + " …Utdrag. Utdanningsdirektoratet, 17.4.2026"
     assert [a["attrs"]["href"] for q in (whole, part) for a in find(q, "a")] == [SITE + "#melding"] * 2
     words = text(block)
-    assert words.count(GROUND) == 1 and "Kilde: Udir. Hentet fra utgiveren 22.12.2026. Lisens er ikke oppgitt. " + GROUND in words
+    assert words.count(GROUND) == 1 and "Kilde: Udir. Lisens er ikke oppgitt. " + GROUND in words
     [fold] = [d for d in find(block, "details") if GROUND in text(d)]
     assert text(find(fold, "summary")[0]) == "Kilde, og hvorfor vi kan gjengi teksten" and "Sitatene er utgiverens egne ord" not in text(fold)
     assert "bare hos utgiveren" not in words and "Ikke validert" in words and "Ikke validert" not in text(whole)
+
+
+def outside_folds(node) -> str:
+    return node if isinstance(node, str) else "" if node["tag"] == "details" else "".join(outside_folds(c) for c in node["children"])
+
+
+@needs_node
+@pytest.mark.parametrize("input", ["udir_guidance", "nav_statements"])
+def test_the_day_the_text_was_fetched_is_not_inside_a_fold(input: str):
+    """A copy can be weeks old, and the date by a quote is the publisher's own (QA on PR #486)."""
+    block = shown("commentsBlock", [(RULE, True)], input)
+    assert outside_folds(block).count("Hentet fra utgiveren 22.12.2026.") == 1 == text(block).count("Hentet fra utgiveren")
+    assert "Hentet fra utgiveren 22.12.2026." in outside_folds(shown("commentsBlock", [(None, None)], input))
+
+
+@needs_node
+def test_two_sources_fetched_on_two_days_each_have_their_day():
+    source = {"licence": None, "licence_verified": False, "reuse_basis": PUBLIC_STATEMENTS}
+    said = render("fetchedDays", {"provenance": [{**source, "attribution": "Kilde: Udir", "retrieved_at": "2026-12-22"}, {**source, "attribution": "Kilde: Bufdir", "retrieved_at": "2026-12-20"}]})
+    assert said == "Hentet fra utgiveren: Udir 22.12.2026, Bufdir 20.12.2026."
 
 
 @needs_node
