@@ -224,7 +224,7 @@ def _pages(build: Build, publisher: Publisher, linker: citedin.Linker, options: 
         "documents_tied_to_no_section": sorted(title for url, title in documents.items() if url not in tied_documents),
         "documents_that_say_whether_they_bind": sorted(documents[url] for url, words in said.items() if words),
         "documents_with_a_notice_of_the_publishers_own": sorted({p["document_title"] for p in pages if p.get("publisher_notice")}),
-        "pages_not_read": [{"title": p["document_title"], "address": p["document_url"], "reason": p["left_out"]} for p in not_read],
+        "pages_not_read": [{"title": p["document_title"], "document_url": p["document_url"], "reason": p["left_out"]} for p in not_read],
         "places_not_tied": dict(sorted(linker.not_tied.items())),
         "what_is_not_here": publisher.not_here,
     }

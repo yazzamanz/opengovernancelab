@@ -1359,7 +1359,7 @@ def comments_not_read(db: Any) -> dict[str, str]:
         pages = notes.get("pages_not_read") or []
         if not pages:
             continue
-        titles = "; ".join(p["title"] or p["address"] for p in pages[:NOT_READ_NAMED])
+        titles = "; ".join(p["title"] or p["document_url"] for p in pages[:NOT_READ_NAMED])
         more = len(pages) - NOT_READ_NAMED
         letters = name.endswith("_statements")
         said[f"{len(pages)} of the pages on {notes['issuer']}'s list of {'letters of interpretation' if letters else 'rundskriv and guides'} could not be read when the data was "
