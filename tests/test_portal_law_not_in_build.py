@@ -45,7 +45,7 @@ def test_the_reader_is_given_a_search_among_the_names_and_nothing_is_chosen_for_
 
 
 @pytest.mark.parametrize("name", ["barnevernloven", "opplæringslova", "lov om barneverntjenester", "byggesaksforskriften", "forskrift om byggesak", "LOV-1992-07-17-100",
-                                  "plan- og bygningsloven", "helse- og omsorgstjenesteloven", "arbeids- og velferdsforvaltningsloven", "lov om sosiale tjenester"])
+                                  "plan- og bygningsloven", "helse- og omsorgstjenesteloven", "fantasi- og tullloven", "lov om sosiale tjenester"])
 def test_a_name_that_reads_as_a_laws_or_a_regulations_gets_the_words(name):
     assert "er ikke i datagrunnlaget" in text(render(BLOCK, cite(name)))
 
@@ -91,3 +91,35 @@ def test_a_law_that_is_in_the_build_is_answered_as_before():
              "sections": [{"id": "section:2003-12-19-124:p7", "document_id": "law:2003-12-19-124", "number": "7", "title": "Tittel", "status": "in_force",
                            "document_title": "Lov om matproduksjon", "document_short_title": "Matloven", "document_in_force_state": "in_force", "document_in_force_next": None}]}
     assert "er ikke i datagrunnlaget" not in text(render(BLOCK, found))
+
+
+# --- a law that is in the data is never said not to be (QA on PR 408, round 4) --------------------------------------
+# The title is the one in Lovdata's pack: a second short name in square brackets follows the name in brackets. Read only
+# at the very end of the title, the name in brackets was missed, and the search got the words above for a law in force.
+NAV_TITLE = "Lov om arbeids- og velferdsforvaltningen (arbeids- og velferdsforvaltningsloven) [Nav-loven]"
+
+
+def test_the_python_side_reads_the_name_in_brackets_when_square_brackets_follow_it():
+    from ogl_ontology.ids.citation import citation_names
+    own, read = citation_names("law", "2006-06-16-20", NAV_TITLE, "Nav-loven")
+    assert "nav-loven" in own and {"arbeids- og velferdsforvaltningsloven", "lov om arbeids- og velferdsforvaltningen"} <= read
+    _, plain = citation_names("law", "2005-06-17-64", "Lov om barnehager (barnehageloven)", "Barnehageloven")
+    assert "barnehageloven" in plain
+
+
+def test_the_static_reader_reads_the_same_names_as_the_python_side():
+    import json
+    from pathlib import Path
+    import subprocess
+    from ogl_ontology.ids.citation import citation_names
+    reader = Path(__file__).resolve().parents[1] / "site" / "portal" / "reader.js"
+    cases = [["law", "2006-06-16-20", NAV_TITLE, "Nav-loven"], ["law", "2005-06-17-64", "Lov om barnehager (barnehageloven)", "Barnehageloven"],
+             ["forskrift", "2010-03-26-488", "Forskrift om byggesak (byggesaksforskriften)", "Byggesaksforskriften (SAK 10)"]]
+    script = ('const vm = require("vm"), fs = require("fs"); const c = vm.createContext({ fetch: () => Promise.reject(new Error("nothing is fetched")), URLSearchParams, console, module: { exports: {} } });'
+              'vm.runInContext(fs.readFileSync(process.argv[1], "utf8"), c);'
+              'console.log(JSON.stringify(JSON.parse(process.argv[2]).map(a => vm.runInContext("citeNames", c)(...a).map(s => [...s].sort()))));')
+    done = subprocess.run([shutil.which("node"), "-e", script, str(reader), json.dumps(cases)], capture_output=True, text=True, check=True)
+    for case, (own, read) in zip(cases, json.loads(done.stdout)):
+        there_own, there_read = citation_names(*case)
+        assert (own, read) == (sorted(there_own), sorted(there_read)), case
+    assert "arbeids- og velferdsforvaltningsloven" in json.loads(done.stdout)[0][1]

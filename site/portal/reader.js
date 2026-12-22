@@ -325,7 +325,7 @@ function citeReadings(q) {
 }
 const unbracket = text => String(text || "").replace(/\s*\([^()]*\)\s*$/, "");
 function citeNames(kind, lovId, title, shortTitle) {  // [the document's own names, names read from longer text]
-  const own = new Set(), read = new Set([citeName(title), citeName(unbracket(title))]);
+  const own = new Set(), read = new Set([citeName(title), citeName(unbracket(title)), citeName(unbracket(String(title || "").replace(/\s*\[[^\]]*\]\s*$/, "")))]);
   if (shortTitle) for (const part of [shortTitle, ...shortTitle.split(/\s[–-]\s/)]) { own.add(citeName(part)); own.add(citeName(unbracket(part))); }
   if (shortTitle) {
     own.add(citeName(shortTitle.replace(/\s[–-]\s/g, "-")));  // "Naturmangfoldloven-nml"
@@ -337,7 +337,8 @@ function citeNames(kind, lovId, title, shortTitle) {  // [the document's own nam
     own.add(prefix + lovId.toLowerCase());
     if (lovId.endsWith("-0")) own.add(prefix + lovId.slice(0, -2).toLowerCase());  // a statute Lovdata writes without a number
   }
-  for (const text of [title, shortTitle]) { const bracket = /\(([^()]+)\)\s*$/.exec(text || ""); if (bracket) read.add(citeName(bracket[1])); }
+  // A second short name in square brackets may follow the name in brackets: "(arbeids- og velferdsforvaltningsloven) [Nav-loven]".
+  for (const text of [title, shortTitle]) { const bracket = /\(([^()]+)\)\s*$/.exec(String(text || "").replace(/\s*\[[^\]]*\]\s*$/, "")); if (bracket) read.add(citeName(bracket[1])); }
   own.delete(""); read.delete("");
   return [own, read];
 }

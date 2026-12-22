@@ -94,7 +94,7 @@ def citation_names(kind: str, lov_id: str | None, title: str | None, short_title
     bracket at the end ("Grunnloven (bokmål) – Grl."), the two sides written as one ("Naturmangfoldloven-nml"), the code in
     that bracket with and without a space ("SAK 10", "SAK10"), and its id with LOV- or FOR-. The second is read from longer
     text: the title, the title without the name in brackets at its end ("Lov om barnehager"), and that name in
-    brackets ("(barnehageloven)", "(TEK17)"). An amending act often carries the same bracket, so the second rank is
+    brackets ("(barnehageloven)", "(TEK17)"), also when a name in square brackets follows it. An amending act often carries the same bracket, so the second rank is
     asked only when no document has the name in the first. ``kind`` is ``law`` for a law.
     """
     own: set[str] = set()
@@ -110,9 +110,11 @@ def citation_names(kind: str, lov_id: str | None, title: str | None, short_title
         own.add(prefix + lov_id.lower())
         if lov_id.endswith("-0"):  # a statute Lovdata writes without a number has number 0 in the build (LOV-1967-02-10)
             own.add(prefix + lov_id[:-2].lower())
-    read = {name_key(title), name_key(re.sub(r"\s*\([^()]*\)\s*$", "", title or ""))}
+    read = {name_key(title), name_key(re.sub(r"\s*\([^()]*\)\s*$", "", title or "")),
+            name_key(re.sub(r"\s*\([^()]*\)\s*$", "", re.sub(r"\s*\[[^\]]*\]\s*$", "", title or "")))}
     for text in (title, short_title):
-        bracket = re.search(r"\(([^()]+)\)\s*$", text or "")
+        # A second short name in square brackets may follow: "(arbeids- og velferdsforvaltningsloven) [Nav-loven]".
+        bracket = re.search(r"\(([^()]+)\)\s*$", re.sub(r"\s*\[[^\]]*\]\s*$", "", text or ""))
         if bracket:
             read.add(name_key(bracket.group(1)))
     own.discard("")
