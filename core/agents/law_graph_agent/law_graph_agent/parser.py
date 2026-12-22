@@ -1761,8 +1761,9 @@ def _extract_structure_refs(
         if not section:
             section = _section_from_href(href)
         bare_number = bool(re.fullmatch(rf"\d+[{LETTER}]?(?:-\d+[{LETTER}]?)?", label or ""))
+        outside = bool(_outside_address(href))
         # "23" that links to article 23 of an EU act is not § 23, and "12 til 14a" there is not § 14a (issue #360).
-        outside_article = bare_number and bool(_outside_address(href))
+        outside_article = bare_number and outside
         if not section and not chapter and bare_number and not outside_article:
             section = _section_from_href(href) or _normalize_section_body(label)
         target_law = _href_law_id(href)
@@ -1834,7 +1835,9 @@ def _extract_structure_refs(
                 )
             else:
                 # Rare: "grannelovens" then "§ 10" as plain text (usually linked separately).
-                cont = _iter_list_continuation_sections(following)
+                # A number after an EU act is a footnote mark, the next point of a list, a date, the next act or an
+                # article, and never a section (issue #362).
+                cont = [] if outside else _iter_list_continuation_sections(following)
                 if cont:
                     _emit_section_list(
                         cont,
@@ -1843,7 +1846,7 @@ def _extract_structure_refs(
                         evidence="linked section list",
                         base_citation=label,
                     )
-            _cover_label_in_texts(label, target_law=target_law, extra_after=following)
+            _cover_label_in_texts(label, target_law=target_law, extra_after="" if outside else following)
             if range_match:
                 # Cover " §§ 6-8" in plain texts after the law name.
                 for index, text in enumerate(text_list):
