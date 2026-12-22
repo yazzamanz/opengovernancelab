@@ -137,7 +137,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
 
     def provenance(*tables: str) -> list[dict[str, Any]]:
         names = sorted({name for table in tables for name in sources.get(table, ())})
-        return [{"input": n, **{k: inputs[n].get(k) for k in ("source", "licence", "licence_verified", "attribution", "as_of", "retrieved_at", "sha256")}}
+        return [{"input": n, **{k: inputs[n].get(k) for k in ("source", "licence", "licence_verified", "reuse_basis", "reuse_note", "attribution", "as_of", "retrieved_at", "sha256")}}
                 for n in names]
 
     # --- documents -----------------------------------------------------------------------------------------
@@ -253,7 +253,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         if has_comments:
             for row in db.execute('SELECT c.* FROM "rundskriv_comment" AS c JOIN "section" AS s ON s.id = c.section_id WHERE c.document_id = ? '
                                   'ORDER BY s.ordinal, c.issuer, c.rundskriv, c.id', (key,)):
-                comments[row["section_id"]].append(dict(row))
+                comments[row["section_id"]].append(api.comment_row(dict(row)))
         named_here = {key, *(r["act_id"] for r in last_change), *(r["act_id"] for of_section in history.values() for r in of_section["rows"])}
         size = writer.write(f"data/doc/{file_name(key)}.json", {
             "build": manifest["build_id"],  # every document file names its build, so one kept by a cache from an older build is seen

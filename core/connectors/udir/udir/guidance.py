@@ -10,7 +10,7 @@ writes them. A kind says nothing of whether a document binds.
 
 **The words.** The page's own text is kept as passages (a paragraph, a list item, a table row), each with the heading it
 stands under and that heading's anchor, so that a citation can be read where it stands. The menu, the table of contents
-and the page's controls are not text. The passages are for reading citations in the build; the build does not publish them.
+and the page's controls are not text. The build reads citations in the passages, and quotes the one that names a section (issue #456).
 
 **Licence.** Udir states NLOD for the data on data.udir.no (udir.no/om-udir/data/vilkar-for-bruk, read 22 Dec 2026). No
 licence was found stated for the ordinary web pages, so none is marked as verified (AGENTS.md section 4, rule 6).
@@ -133,7 +133,9 @@ def _passages(main: Tag) -> list[dict[str, Any]]:
             holder = part if part.get("id") else part.find(id=True)
             anchor = holder.get("id") if isinstance(holder, Tag) else None
         links = [{"href": a["href"].strip(), "text": _words(a.get_text())} for a in part.find_all("a", href=True) if "lovdata.no" in a["href"]]
-        out.append({"heading": heading, "anchor": anchor, "text": text, **({"links": links} if links else {})})
+        # Text the page sets out as a quotation is someone else's: the law's, or a third party's. The build does not quote it as Udir's.
+        others = part.name == "blockquote" or part.find_parent("blockquote") is not None
+        out.append({"heading": heading, "anchor": anchor, "text": text, **({"links": links} if links else {}), **({"quotes_others": True} if others else {})})
     return out
 
 
