@@ -63,19 +63,17 @@ function formFacts(f) {
     f.languages.length ? line("Språk", f.languages.join(", ")) : null, f.eea ? line("EØS", f.eea) : null,
     f.approved_on ? line("Sist godkjent i registeret", day(f.approved_on)) : null);
 }
-function formFigures(f, all) {
+function formFigures(f) {
   if (f.hours_per_year === null || f.hours_per_year === undefined) return null;
-  const before = list => list.filter(o => (o.hours_per_year || 0) > f.hours_per_year).length + 1, own = (all || []).filter(o => o.owner_name === f.owner_name);
   const both = f.minutes_electronic && f.minutes_paper, each = minutesWords(f.minutes_electronic || f.minutes_paper);
   return [el("ul", { class: "stats", "aria-label": "Tidsbruk for skjemaet" },
-    figureTile("Tid i året", hoursWords(f.hours_per_year), "lest som tall for hele landet, regnet ut"), figureTile("Innsendinger i året", number(f.submissions_per_year), "etatens anslag"), figureTile("Tid per innsending", each, (both ? "elektronisk, " + minutesWords(f.minutes_paper) + " på papir · " : f.minutes_electronic ? "" : "på papir · ") + "etatens anslag"),
-    all ? figureTile("Plass etter tidsbruk", number(before(all)) + " av " + number(all.length), own.length > 1 ? number(before(own)) + " av " + number(own.length) + " hos etaten" : "eneste skjema hos etaten") : null), hoursAreEstimates()];
+    figureTile("Tid i året", hoursWords(f.hours_per_year), "lest som tall for hele landet, regnet ut"), figureTile("Innsendinger i året", number(f.submissions_per_year), "etatens anslag"), figureTile("Tid per innsending", each, (both ? "elektronisk, " + minutesWords(f.minutes_paper) + " på papir · " : f.minutes_electronic ? "" : "på papir · ") + "etatens anslag")), hoursAreEstimates()];
 }
 // The form's own page in the register comes first: it is there for every form. The address at the body is the register's, and may be old.
 const formLinks = f => el("p", {},  f.register_page ? el("a", { href: f.register_page, rel: "noopener" }, "Skjemaet i Oppgaveregisteret") : null, f.register_page && f.web_address ? " · " : null,
   f.web_address ? [el("a", { href: f.web_address, rel: "noopener" }, "Skjemaets side hos etaten"), el("span", { class: "soft" }, " (registerets adresse, kan være utdatert)")] : null);
 async function formView(id) {
-  const [body, every] = await Promise.all([api("/forms/" + enc(id)), everyRow("/forms").catch(() => null)]);
+  const body = await api("/forms/" + enc(id));
   const f = body.data, inside = f.legal_basis.filter(l => l.to_id), outside = f.legal_basis.filter(l => !l.to_id);
   visit(short(f.number || f.title, 26));
   const picture = focusGraph({ label: f.number || f.title, sub: "Skjema" }, [
@@ -85,7 +83,7 @@ async function formView(id) {
     el("h1", { class: "small" }, f.title),
     el("p", { class: "soft" }, f.owner_name || "", f.units_stated ? " · gjelder " + number(f.units_stated) + " enheter ifølge registeret" : ""),
     f.purpose ? el("p", {}, f.purpose) : null,
-    formLinks(f), formFigures(f, every && every.data),
+    formLinks(f), formFigures(f),
     el("h2", { class: "small" }, "Hva skjemaet krever"), formFacts(f),
     inside.length ? [el("p", { class: "overline" }, "Utforsker"), el("h2", { class: "small" }, "Skjemaet og lovhjemlene det oppgir"), picture] : null,
     el("h3", { id: "liste-skjemahjemmel", tabindex: "-1" }, "Lovhjemler skjemaet oppgir (" + number(f.legal_bases) + ")"),
@@ -118,19 +116,18 @@ function formsAnalysis(rows) {
   if (!counted.length) return null;
   const hours = list => list.reduce((sum, r) => sum + (r.hours_per_year || 0), 0), total = hours(rows);
   const group = keys => { const by = new Map(); for (const r of rows) for (const k of keys(r)) by.set(k, [...(by.get(k) || []), r]);
-    return [...by].map(([name, list]) => ({ name, forms: list.length, bodies: new Set(list.map(r => r.owner_name)).size, hours: hours(list) })).sort((a, b) => b.hours - a.hours || a.name.localeCompare(b.name, "nb")); };
-  const share = h => total ? number(Math.round(1000 * h / total) / 10) + " %" : "–";
-  const table = (caption, head, list, middle, value) => el("div", { class: "figures-wrap", tabindex: "0", role: "region", "aria-label": caption }, el("table", { class: "figures" }, el("caption", {}, caption),
-    el("thead", {}, el("tr", {}, [head, "Timer i året", "Skjemaer", middle].map(h => el("th", { scope: "col" }, h)))),
-    el("tbody", {}, list.map(r => el("tr", {}, el("th", { scope: "row" }, r.name), el("td", {}, number(Math.round(r.hours))), el("td", {}, number(r.forms)), el("td", {}, value(r)))))));
+    return [...by].map(([name, list]) => ({ name, forms: list.length, bodies: new Set(list.map(r => r.owner_name)).size, hours: hours(list) })); };
+  // The tables open by name. How much a body asks for is an estimate, so the page ranks nobody; a reader may sort on any column.
+  const table = (id, caption, label, head, list, last) => dataTable(caption + " Velg en overskrift for å sortere.", [{ head, value: r => r.name },
+    { head: "Timer i året", number: true, value: r => Math.round(r.hours) }, { head: "Skjemaer", number: true, value: r => r.forms }, last], list, { id, label, sort: 0 });
   const bodies = group(r => [r.owner_name || "ukjent"]), kinds = group(r => r.asks_for), reusing = rows.filter(r => r.reuses.length);
-  const bodyTable = list => table("Etater etter tiden skjemaene tar", "Etat", list, "Andel", r => share(r.hours));
   return el("section", { class: "group", id: "skjema-analyse", "aria-label": "Tidsbruk og innhold i skjemaene" }, el("h2", { class: "small" }, "Hva skjemaene krever av næringslivet"),
     el("ul", { class: "stats", "aria-label": "Tall for skjemaene" }, figureTile("Tid i året", hoursWords(total), "alle " + number(rows.length) + " skjemaene, regnet ut"),
       figureTile("Innsendinger i året", largeNumber(rows.reduce((s, r) => s + (r.submissions_per_year || 0), 0)), "etatenes anslag"),
       figureTile("Henter fra andre registre", number(reusing.length) + " av " + number(rows.length), "oppgir minst ett register de henter fra")),
-    hoursAreEstimates(), bodyTable(bodies.slice(0, 8)), bodies.length > 8 ? el("details", {}, el("summary", {}, "Se alle " + number(bodies.length) + " etatene"), bodyTable(bodies)) : null,
-    table("Hva skjemaene spør om, etter registerets inndeling", "Opplysning", kinds, "Etater", r => number(r.bodies)),
+    hoursAreEstimates(),
+    table("etater", "Etatene og tiden skjemaene deres tar.", "Avgrens på etat", "Etat", bodies, { head: "Prosent av timene", number: true, value: r => total ? Math.round(1000 * r.hours / total) / 10 : null }),
+    table("opplysninger", "Hva skjemaene spør om, etter registerets inndeling.", "Avgrens på opplysning", "Opplysning", kinds, { head: "Etater", number: true, value: r => r.bodies }),
     el("p", { class: "soft" }, "Et skjema som spør om flere slags opplysninger, er talt med alle timene under hver av dem, så de radene kan ikke legges sammen."));
 }
 // One table for both addresses (issue #302): #forms, and #forms-outside with the box ticked. What stands after #forms/ narrows
@@ -375,12 +372,11 @@ async function reportingView() {
       rows, { id: "kor", label: "Avgrens på plikt eller lov", hint: "f.eks. barnevern", extra: [bodyLabel, areaLabel, whoLabel],
         keep: r => (!body.value || r.owner_name === body.value) && (!area.value || r.areas.includes(area.value)) && (!who.value || r.organisation_forms[who.value] > 0) });
     for (const s of [body, area, who]) s.addEventListener("change", table.redraw);
-    const largest = [...new Set(rows.map(r => r.owner_name))].map(o => [o, rows.filter(r => r.owner_name === o).length]).sort((a, b) => b[1] - a[1])[0];
     const noSection = rows.filter(r => !r.legal_basis.some(b => b.to_kind === "section")).length;
     return el("section", { class: "group", id: "kor" }, el("h2", { class: "small" }, "Pliktene staten har registrert"),
       el("ul", { class: "stats", "aria-label": "Tall for rapporteringspliktene" }, figureTile("Rapporteringsplikter", number(rows.length), "fra " + number(new Set(rows.map(r => r.owner_name)).size) + " statlige organer"),
         figureTile("Gjelder kommuner", number(rows.filter(r => r.organisation_forms.KOMM).length), number(rows.filter(r => r.organisation_forms.FYLK).length) + " gjelder fylkeskommuner"),
-        largest ? figureTile("Flest fra ett organ", number(largest[1]), largest[0]) : null, figureTile("Uten paragraf vi kan slå opp", number(noSection), "hjemmelen er en hel lov, eller er ikke i dataene")),
+        figureTile("Uten paragraf vi kan slå opp", number(noSection), "hjemmelen er en hel lov, eller er ikke i dataene")),
       table, caveats(kor));
   };
   const found = () => {

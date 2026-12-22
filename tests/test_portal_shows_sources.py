@@ -79,3 +79,11 @@ def test_every_column_of_the_build_is_named_by_a_page_or_has_a_reason():
     unnamed = {(name, column.name) for name, table in tables.items() for column in table.columns
                if not re.search(rf"\b{re.escape(column.name)}\b", source)}
     assert unnamed == set(NOT_NAMED), "a new column needs a place on the portal, or a reason in NOT_NAMED"
+
+
+def test_the_pages_of_forms_and_duties_rank_no_body_by_burden():
+    """The hours are estimates. The tables open by name and a reader sorts them; no tile gives a place or names who asks for most."""
+    lists = (SRC / "lists.js").read_text("utf-8")
+    analysis = lists[lists.index("function formsAnalysis"):lists.index("// One table for both addresses")]
+    assert "sort: 0 }" in analysis and ".sort(" not in analysis
+    assert "Plass etter" not in lists and "Flest fra" not in lists
