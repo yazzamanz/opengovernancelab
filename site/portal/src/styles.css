@@ -52,7 +52,7 @@
   .lead { font-size: 1.15rem; color: var(--soft); max-width: 60ch; }
   .soft { color: var(--soft); font-size: .95rem; }
   .overline { color: var(--accent); font-size: .9rem; font-weight: 500; margin: 0; }
-  code { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: .92em; }
+  code { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: .92em; overflow-wrap: anywhere; }
 
   /* topp (issue #298). The header holds the brand, the menu, the search, "Vis som", day/night, the links about the project
      and the day of the data. The order in the page is the order on the screen at every width, so the keyboard goes the way
@@ -136,6 +136,7 @@
     .about-row { flex-basis: 100%; } .status { font-size: .74rem; padding: 1px 8px; }
   }
   input[type=search], select, textarea { font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--soft); border-radius: 4px; padding: 11px 12px; min-height: 48px; }
+  select { max-width: 100%; }
   button { font: inherit; font-weight: 500; min-height: 48px; padding: 11px 18px; border-radius: 4px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
   button:hover { border-color: var(--soft); }
   button.primary, #search button, #feedback-form button { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
@@ -196,7 +197,7 @@
 
   ul.list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
   ul.list > li { padding: 12px 0; border-bottom: 1px solid var(--line); }
-  mark { background: var(--mark); color: inherit; padding: 0 2px; }
+  mark { background: var(--mark); color: var(--ink); padding: 0 2px; }   /* the ink also inside soft text: soft on the mark is too weak by night */
   .text { white-space: pre-wrap; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; overflow-wrap: anywhere; }
   .note { background: var(--warnbg); color: var(--warn); border: 1px solid var(--warnline); border-radius: 8px; padding: 14px 18px; margin: 20px 0; font-size: .95rem; }
   .note ul { margin: 6px 0 0; padding-left: 1.2rem; }
