@@ -66,7 +66,7 @@ def law_build(tmp_path: Path, drafts: list | None = None) -> Build:
     if drafts is not None:
         lines = tmp_path / "drafts.jsonl"
         lines.write_text("".join(json.dumps(d, ensure_ascii=False) + "\n" for d in drafts), "utf-8")
-        inputs.append(Input(name=modeltext.INPUT, path=str(lines), source="drafts", licence=None, licence_verified=False, attribution=""))
+        inputs.append(Input(name=modeltext.INPUT, path=str(lines), source="drafts", licence="Apache-2.0", licence_verified=False, attribution=""))
     build = Build(inputs)
     lawgraph.run(build, {})
     if drafts is not None:
