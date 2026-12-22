@@ -69,11 +69,13 @@ def test_the_build_script_passes_every_input_the_build_takes():
     script = SCRIPT.read_text("utf-8")
     call = script[script.index("-m ogl_publish build"):]
     call = call[:call.index("--publish")]
+    assert '${links[@]+"${links[@]}"}' in call
     # The publishers' documents are passed by a list the script fills with the files that are in the stored copy.
     assert '"${publishers[@]}"' in call
     call += " ".join(re.findall(r"publishers\+=\((--[a-z-]+) ", script))
     drafts = re.search(r"--model-drafts (\S+)", call)
     assert drafts and (SCRIPT.parents[1] / drafts.group(1)).is_file()
+    call += " ".join(re.findall(r"links\+=\((--[a-z-]+) ", script))   # passed only when there is a stored check (issue #424)
     missing = sorted(option for option in options if option not in call)
     assert not missing, f"the build script does not pass {missing}"
 
