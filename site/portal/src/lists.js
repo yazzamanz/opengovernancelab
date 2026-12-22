@@ -357,7 +357,7 @@ const documentWords = rows => rows.every(isStatement) ? "tolkningsuttalelser" : 
 // On a law's page: how many of its sections have a comment or are named in a rundskriv or veileder, and a link to each.
 function commentedSections(body) {
   const comments = body.data.filter(isComment), guidance = body.data.filter(r => !isComment(r));
-  return el("div", {}, comments.length ? commentedOnly(someOf(body, comments)) : null, guidance.length ? guidedSections(someOf(body, guidance)) : null);
+  return el("div", {}, comments.length ? commentedOnly(someOf(body, comments)) : null, guidance.length ? guidedSections(someOf(body, guidance)) : null, caveats(body));
 }
 function guidedSections(body) {
   const bySection = new Map();

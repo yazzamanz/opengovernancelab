@@ -10,7 +10,7 @@ related:
 
 # Bufdir's rundskriv, veiledere and tolkningsuttalelser
 
-The connector `bufdir` read every document Bufdir's sitemap has on its lists of guidance: 69 veiledere, rundskriv, retningslinjer and the like, 161 tolkningsuttalelser, and 3 letters from the ministry. DFØ 2024:10 counts 44 for kommunal barnevern; the 69 also cover adoption, krisesentre, familievern and universell utforming, so the two figures are not of the same thing.
+The connector `bufdir` read every document Bufdir's sitemap has on its lists of guidance: 69 veiledere, rundskriv, retningslinjer and the like, 161 tolkningsuttalelser, and 3 letters from the ministry. None was left out in this reading; when a page cannot be read, the build's notes and the page say which. DFØ 2024:10 counts 44 for kommunal barnevern; the 69 also cover adoption, krisesentre, familievern and universell utforming, so the two figures are not of the same thing.
 
 ## What could be tied, and what could not
 

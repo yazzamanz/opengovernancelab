@@ -186,7 +186,8 @@ def _class(basis: str) -> dict[str, str | None]:
 
 def _pages(build: Build, publisher: Publisher, linker: citedin.Linker, options: Mapping[str, Any]) -> list[dict[str, Any]]:
     """One row for each section each page of a publisher's documents names."""
-    pages = _lines(build.input(publisher.input).path)
+    lines = _lines(build.input(publisher.input).path)
+    pages, not_read = [p for p in lines if not p.get("left_out")], [p for p in lines if p.get("left_out")]
     linker.not_tied.clear()
     linker.refused.clear()
     said: dict[str, str | None] = {}  # by document: its own words on whether it is binding, from any of its pages
@@ -223,6 +224,7 @@ def _pages(build: Build, publisher: Publisher, linker: citedin.Linker, options: 
         "documents_tied_to_no_section": sorted(title for url, title in documents.items() if url not in tied_documents),
         "documents_that_say_whether_they_bind": sorted(documents[url] for url, words in said.items() if words),
         "documents_with_a_notice_of_the_publishers_own": sorted({p["document_title"] for p in pages if p.get("publisher_notice")}),
+        "pages_not_read": [{"title": p["document_title"], "address": p["document_url"], "reason": p["left_out"]} for p in not_read],
         "places_not_tied": dict(sorted(linker.not_tied.items())),
         "what_is_not_here": publisher.not_here,
     }

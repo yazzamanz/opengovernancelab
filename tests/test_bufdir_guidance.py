@@ -8,6 +8,7 @@ from pathlib import Path
 import pytest
 
 from bufdir import documents
+from ogl_publish import api
 from ogl_publish.build import Build, Input
 from ogl_publish.modeltext import Sources
 from ogl_publish.ownnames import own_names
@@ -34,12 +35,13 @@ SECTIONS = [{"id": f"section:{d.split(':')[1]}:paragraf-{n}", "document_id": d, 
 BINDING = "<p>Rundskriv og veiledere er bindende for barnevernstjenesten, jf. barnevernsloven § 1-3.</p>"
 
 
-def build_of(tmp_path: Path, guides: list[tuple[str, str]], letters: list[tuple[str, str]]) -> Build:
+def build_of(tmp_path: Path, guides: list[tuple[str, str]], letters: list[tuple[str, str]], not_read: tuple[dict, ...] = ()) -> Build:
     inputs = []
     for publisher, pages in ((step.BUFDIR, guides), (step.BUFDIR_STATEMENTS, letters)):
         path = tmp_path / f"{publisher.input}.jsonl"
         records = [documents.read_page(markup, address) for markup, address in pages]
-        path.write_text("".join(json.dumps({**r, "publisher_notice_read": "2026-12-22" if r["publisher_notice"] else None}, ensure_ascii=False) + "\n" for r in records), "utf-8")
+        path.write_text("".join(json.dumps({**r, "publisher_notice_read": "2026-12-22" if r["publisher_notice"] else None}, ensure_ascii=False) + "\n" for r in records)
+                        + "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in not_read if (r["list"] == "tolkningsuttalelser") == publisher.letters), "utf-8")
         inputs.append(Input(name=publisher.input, path=str(path), source=publisher.source, licence=publisher.licence, licence_verified=publisher.licence_verified,
                             attribution=publisher.attribution))
     build = Build(inputs)
@@ -133,3 +135,56 @@ def test_the_letters_stand_in_the_block_for_tolkningsuttalelser(built):
     body = {"data": [guide, row], "caveats": [], "caveats_nb": [], "statements": {}, "provenance": [{"input": i, **source} for i in ("bufdir_documents", "bufdir_statements")]}
     words = text(render("commentsBlock", body))
     assert "Rundskriv og veiledere som nevner paragrafen (1)" in words and "Tolkningsuttalelser som nevner paragrafen (1)" in words and "21.11.2023" in words
+
+
+NOT_READ = ({"id": "bufdir:veiledere-og-retningslinjer:x", "list": "veiledere-og-retningslinjer", "document_url": "https://www.bufdir.no/fagstotte/produkter/x/",
+             "document_title": "Samværsveilederen", "left_out": "no_answer"},
+            {"id": "bufdir:veiledere-og-retningslinjer:y", "list": "veiledere-og-retningslinjer", "document_url": "https://www.bufdir.no/fagstotte/produkter/y/",
+             "document_title": None, "left_out": "moved"})
+
+
+class Database:
+    """Only what ``comments_not_read`` asks a database for: the build's manifest."""
+
+    def __init__(self, notes: dict) -> None:
+        self.notes = notes
+
+    def execute(self, sql: str):
+        return self
+
+    def fetchone(self):
+        return [json.dumps({"notes": self.notes})]
+
+
+def test_the_build_and_the_page_say_which_pages_were_not_read(tmp_path):
+    build = build_of(tmp_path, [(GUIDE_PAGE, GUIDE)], [(LETTER_PAGE, LETTER)], NOT_READ)
+    assert not [c for c in build.checks if not c["passed"]]
+    notes = build.notes["guidance"]
+    assert notes["bufdir_documents"]["documents"] == 1    # a page that was not read is no document of the build
+    assert notes["bufdir_documents"]["pages_not_read"] == [
+        {"title": "Samværsveilederen", "address": NOT_READ[0]["document_url"], "reason": "no_answer"},
+        {"title": None, "address": NOT_READ[1]["document_url"], "reason": "moved"}]
+    assert notes["bufdir_statements"]["pages_not_read"] == []
+    [(english, norwegian)] = api.comments_not_read(Database(build.notes)).items()   # one source with pages not read: one caveat
+    assert norwegian == ("2 av sidene på listen over rundskriv og veiledere fra Bufdir kunne ikke leses da dataene ble hentet, og mangler derfor her: "
+                         "Samværsveilederen; https://www.bufdir.no/fagstotte/produkter/y/. Det sier ingenting om dokumentene selv.")
+    assert english.startswith("2 of the pages on Bufdir's list of rundskriv and guides could not be read") and "Samværsveilederen" in english
+    for word in ("opphev", "fjernet", "utgått", "utdatert", "repealed", "withdrawn", "removed", "gone"):
+        assert word not in (english + norwegian).lower()
+
+
+def test_nothing_is_said_when_every_page_was_read_and_a_long_list_is_counted(built):
+    assert api.comments_not_read(Database(built.notes)) == {} and api.comments_not_read(Database({})) == {}
+    many = {"guidance": {"bufdir_statements": {"issuer": "Bufdir", "pages_not_read": [{"title": f"Brev {n}", "address": "a", "reason": "moved"} for n in range(12)]}}}
+    [norwegian] = api.comments_not_read(Database(many)).values()
+    assert norwegian.startswith("12 av sidene på listen over tolkningsuttalelser fra Bufdir") and "Brev 9; og 2 til." in norwegian and "Brev 10" not in norwegian
+
+
+@needs_node
+def test_the_caveat_stands_on_the_section_and_on_the_law(built):
+    [caveat] = api.comments_not_read(Database({"guidance": {"bufdir_documents": {"issuer": "Bufdir", "pages_not_read": [{"title": "Samværsveilederen", "address": "a", "reason": "moved"}]}}})).values()
+    row = {**rows(built)["saksbehandlingsrundskrivet", "2021-06-18-97:paragraf-1-3"], "section_number": "1-3", "section_title": "Barnets beste"}
+    body = {"data": [row], "caveats": ["x"], "caveats_nb": [caveat], "statements": {},
+            "provenance": [{"input": "bufdir_documents", "attribution": step.BUFDIR.attribution, "licence": None, "licence_verified": False}]}
+    for view in ("commentsBlock", "commentedSections"):
+        assert caveat in text(render(view, body)), view

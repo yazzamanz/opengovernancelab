@@ -164,8 +164,8 @@ def test_a_run_writes_guides_and_letters_apart_and_asks_for_nothing_twice(tmp_pa
     manifest = run_documents(tmp_path / "out", tmp_path / "cache", fetcher=Fetcher(tmp_path / "cache", http=site, sleep=waits.append, clock=lambda: DAY))
     assert manifest["ok"] and manifest["records"] == 2 and manifest["pages_gone"] == [OLD_LETTER] and waits == [3.0, 3.0, 3.0]
     assert manifest["licence"] is None and manifest["by_kind"] == {"tolkningsuttalelse": 1, "veileder": 1} and len(manifest["with_a_notice"]) == 1
-    written = {name: [json.loads(line)["page_url"] for line in (tmp_path / "out" / name).read_text("utf-8").splitlines()] for name in (RECORDS_FILE, STATEMENTS_FILE)}
-    assert written == {RECORDS_FILE: [GUIDE], STATEMENTS_FILE: [LETTER]} and json.loads((tmp_path / "out" / MANIFEST_FILE).read_text("utf-8")) == manifest
+    written = {name: [json.loads(line)["document_url"] for line in (tmp_path / "out" / name).read_text("utf-8").splitlines()] for name in (RECORDS_FILE, STATEMENTS_FILE)}
+    assert written == {RECORDS_FILE: [GUIDE], STATEMENTS_FILE: [LETTER, OLD_LETTER]} and json.loads((tmp_path / "out" / MANIFEST_FILE).read_text("utf-8")) == manifest
     again = Fetcher(tmp_path / "cache", http=site, sleep=waits.append, clock=lambda: DAY + timedelta(days=6))
     run_documents(tmp_path / "out", tmp_path / "cache", fetcher=again)
     assert again.requested == [documents.SITEMAP, OLD_LETTER] and again.from_cache == 2
@@ -248,6 +248,20 @@ def test_one_page_that_does_not_answer_is_asked_again_and_does_not_stop_the_run(
     manifest = run_documents(tmp_path / "out", tmp_path / "b", fetcher=Fetcher(tmp_path / "b", http=site_of({documents.SITEMAP: sitemap(GUIDE, LETTER), GUIDE: (200, GUIDE_PAGE), LETTER: unknown}),
                                                                                sleep=lambda s: None))
     assert manifest["ok"] and manifest["pages_in_a_layout_not_known"] == [LETTER]
+
+
+def test_a_page_that_was_not_read_is_a_record_of_its_own_with_the_title_from_an_older_copy(tmp_path):
+    other = documents.LAW_PAGES + "/tolkningsuttalelser/1-2024/"
+    pages = {documents.SITEMAP: sitemap(GUIDE, CIRCULAR, LETTER, OLD_LETTER, other), GUIDE: (200, GUIDE_PAGE), CIRCULAR: (200, CIRCULAR_PAGE), LETTER: (200, LETTER_PAGE),
+             OLD_LETTER: (404, ""), other: (301, "https://www.bufdir.no/annet/")}
+    run_documents(tmp_path / "out", tmp_path / "cache", fetcher=Fetcher(tmp_path / "cache", http=site_of(pages), sleep=lambda s: None, clock=lambda: DAY))
+    later = Fetcher(tmp_path / "cache", http=site_of({**pages, GUIDE: (429, ""), LETTER: (200, "<html><main></main></html>")}), sleep=lambda s: None, clock=lambda: DAY + timedelta(days=8))
+    manifest = run_documents(tmp_path / "out", tmp_path / "cache", fetcher=later)
+    lines = [json.loads(line) for name in (RECORDS_FILE, STATEMENTS_FILE) for line in (tmp_path / "out" / name).read_text("utf-8").splitlines()]
+    said = {r["document_url"]: (r["left_out"], r["document_title"]) for r in lines if r.get("left_out")}
+    assert said == {GUIDE: ("no_answer", "Internkontroll for kommunens barnevernstjeneste - en veileder"), LETTER: ("layout_not_known", None),
+                    OLD_LETTER: ("not_found", None), other: ("moved", None)}
+    assert later.requested.count(GUIDE) == 3 and manifest["pages_read"] == 1 and manifest["records"] == 1    # 429 is asked again, and stops nothing
 
 
 def test_a_site_that_is_down_or_changed_still_fails(tmp_path, monkeypatch, capsys):

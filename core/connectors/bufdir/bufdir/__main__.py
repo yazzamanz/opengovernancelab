@@ -48,7 +48,11 @@ class SourceError(RuntimeError):
 
 
 class NoAnswer(SourceError):
-    """One page did not answer, or answered 5xx, each time it was asked for."""
+    """One page did not answer, or answered with an error (429, 5xx), each time it was asked for."""
+
+
+class TooLarge(NoAnswer):
+    """One page is larger than a page of Bufdir's can be. It is not asked for again."""
 
 
 class _NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -72,7 +76,7 @@ def http_page(address: str, timeout: float = 90.0) -> tuple[int, str, str]:
     except (urllib.error.URLError, TimeoutError, ConnectionError) as error:
         raise NoAnswer(f"{address} could not be fetched: {type(error).__name__}: {error}") from error
     if len(body) > LARGEST_PAGE:
-        raise SourceError(f"{address} is larger than {LARGEST_PAGE} bytes")
+        raise TooLarge(f"{address} is larger than {LARGEST_PAGE} bytes")
     return 200, address, body.decode("utf-8", "replace")
 
 
@@ -93,16 +97,18 @@ class Fetcher:
         cache.mkdir(parents=True, exist_ok=True)
 
     def _ask(self, address: str) -> tuple[int, str, str]:
-        """Ask, and ask again when the site did not answer or answered 5xx. A refusal (403) is never asked again."""
+        """Ask, and ask again when the site did not answer or answered 429 or 5xx. A refusal (401, 403) is never asked again."""
         for wait in (*RETRY_AFTER, None):
             self.requested.append(address)
             try:
                 answer = self.http(address)
+            except TooLarge:
+                raise
             except NoAnswer:
                 if wait is None:
                     raise
             else:
-                if answer[0] < 500:
+                if answer[0] < 500 and answer[0] != 429:
                     return answer
                 if wait is None:
                     raise NoAnswer(f"{address} answered {answer[0]}")
@@ -133,13 +139,30 @@ class Fetcher:
         if status in (301, 302, 303, 307, 308):
             self.moved[address] = answered
             return None
-        if status != 200:
+        if status in (401, 403):
             raise SourceError(f"{address} answered {status}")
+        if status != 200:
+            raise NoAnswer(f"{address} answered {status}")
         self.read_at[address] = self.clock().strftime(STAMP_FORMAT)
         if keep:
             stored.write_text(markup, "utf-8")
             stamp.write_text(self.read_at[address] + "\n", "utf-8")
         return markup
+
+    def older(self, address: str) -> str | None:
+        """The copy of a page in the cache, however old it is. Only for its title, when the page could not be read now."""
+        stored = self.cache / (hashlib.sha256(address.encode()).hexdigest() + ".html")
+        return stored.read_text("utf-8") if stored.exists() else None
+
+
+def left_out(address: str, reason: str, fetcher: Fetcher) -> dict[str, str | None]:
+    """A record of a page that is on Bufdir's lists and was not read. It says nothing of the document but its title, when that is known."""
+    listed, name, _ = documents.place(address)  # type: ignore[misc]
+    try:
+        title = documents.read_page(older, address)["document_title"] if (older := fetcher.older(address)) else None
+    except documents.UnknownLayout:
+        title = None
+    return {"id": f"bufdir:{listed}:{name}", "list": listed, "document_url": address, "document_title": title, "left_out": reason}
 
 
 def run_documents(out: Path, cache: Path, only: list[str] | None = None, fetcher: Fetcher | None = None, retrieved_at: str | None = None) -> dict:
@@ -150,23 +173,26 @@ def run_documents(out: Path, cache: Path, only: list[str] | None = None, fetcher
         raise SourceError("the sitemap could not be read")
     listed = documents.pages_in_sitemap(sitemap)
     chosen = [p for p in listed if not only or documents.place(p)[1] in only]
-    records, gone, unknown, silent = [], [], [], []
+    records, gone, unknown, silent, not_read = [], [], [], [], []
     for address in chosen:
         try:
             markup = fetcher.get(address)
         except NoAnswer:
             silent.append(address)
+            not_read.append(left_out(address, "no_answer", fetcher))
             if len(silent) > MOST_UNREAD:  # the site is down: do not go on asking
                 raise
             continue
         if markup is None:
             if address not in fetcher.moved:
                 gone.append(address)
+            not_read.append(left_out(address, "moved" if address in fetcher.moved else "not_found", fetcher))
             continue
         try:
             record = documents.read_page(markup, address)
         except documents.UnknownLayout:
             unknown.append(address)
+            not_read.append(left_out(address, "layout_not_known", fetcher))
             continue
         # The day is outside the provenance: the page shows it, so a new reading must give the build a new checksum.
         record["publisher_notice_read"] = fetcher.read_at[address][:10] if record["publisher_notice"] else None
@@ -183,13 +209,14 @@ def run_documents(out: Path, cache: Path, only: list[str] | None = None, fetcher
         failures.append("no_paragraph_with_a_section_sign")
     if not records:
         failures.append("no_records")
-    is_letter = {r["id"]: r["list"].startswith("tolkningsuttalelser") for r in records}
-    bodies = {name: "".join(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n" for r in records if is_letter[r["id"]] == letters).encode()
+    lines = [*records, *not_read]  # the build and the page say which pages were not read
+    is_letter = {r["id"]: r["list"].startswith("tolkningsuttalelser") for r in lines}
+    bodies = {name: "".join(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n" for r in lines if is_letter[r["id"]] == letters).encode()
               for name, letters in ((RECORDS_FILE, False), (STATEMENTS_FILE, True))}
     manifest = {
         "connector": "bufdir", "connector_version": __version__, "retrieved_at": retrieved_at,
         "licence": documents.LICENCE, "attribution": documents.ATTRIBUTION,
-        "pages_listed": len(listed), "pages_read": len(chosen) - len(gone) - len(silent) - len(fetcher.moved), "pages_gone": gone,
+        "pages_listed": len(listed), "pages_read": len(chosen) - len(gone) - len(silent) - len(fetcher.moved) - len(unknown), "pages_gone": gone,
         "pages_moved": fetcher.moved, "pages_with_no_answer": silent, "pages_in_a_layout_not_known": unknown,
         "requests": len(fetcher.requested), "from_cache": fetcher.from_cache, "records": len(records),
         "by_list": dict(Counter(r["list"] for r in records)), "by_kind": dict(Counter(r["kind"] or "not said in the title" for r in records)),
