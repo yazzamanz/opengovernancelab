@@ -1,0 +1,802 @@
+{
+ "section:1988-05-15-356:paragraf-12": {
+  "duty": "yes",
+  "kind": "authority",
+  "note": "Only the kommune grants permission here; before it does, transportbehovet skal vurderes."
+ },
+ "section:1988-05-15-356:paragraf-13": {
+  "duty": "yes",
+  "kind": "organisation",
+  "note": "Kommunene skal rapportere behandlingen av saker."
+ },
+ "section:1988-05-15-356:paragraf-6": {
+  "duty": "yes",
+  "kind": "authority",
+  "note": "Kommunen skal i forskrift gi bestemmelser om løypene, skal sørge for merking, skal ta hensyn, skal rapportere."
+ },
+ "section:1992-12-16-1243:paragraf-2": {
+  "duty": "yes",
+  "kind": "organisation",
+  "note": "Barnevernstjenesten skal sende statsforvalteren kvartalsvise rapporter."
+ },
+ "section:1993-02-11-107:kapittel-1-paragraf-3": {
+  "duty": "yes",
+  "kind": "authority",
+  "note": "The form the kommune fixes skal inneholde its guidelines and fields; only the kommune makes the form."
+ },
+ "section:1994-11-10-1001:kapittel-6-kapittel-2-kapittel-5": {
+  "duty": "yes",
+  "kind": "authority",
+  "note": "Fylkeskommunen gets a særlig plikt to give information and skal se til at kommunene følger opp the guidelines."
+ },
+ "section:1995-09-20-4146:kapittel-2": {
+  "duty": "yes",
+  "kind": "authority",
+  "note": "Kommunen skal vurdere konsekvenser for barn i plan- og byggesaksbehandling, avsette areal; fylkeskommunene skal veilede."
+ },
+ "section:1995-09-20-4146:kapittel-4": {
+  "duty": "yes",
+  "kind": "organisation",
+  "note": "Kommunen skal sørge for that all planning follows the guidelines; kommunene skal vurdere oppvekstmiljøet; fylkeskommunen skal veilede kommunene."
+ },
+ "section:1996-03-01-291:paragraf-17": {
+  "duty": "yes",
+  "kind": "authority",
+  "note": "Kommunen skal bistå statsforvalteren med kontroll- og godkjenningsoppgaver."
+ },
+ "section:1996-06-13-592:kapittel-5-paragraf-5": {
+  "duty": "no",
+  "kind": null,
+  "note": "Duty on owners of pools; kommune receives the notice."
+ },
+ "section:1997-01-10-16:kapittel-1-paragraf-2": {
+  "duty": "yes",
+  "kind": "organisation",
+  "note": "Kommunen skal sørge for tilstrekkelig areal til gravplass og regulere det."
+ },
+ "section:1997-04-15-323:paragraf-2": {
+  "duty": "no",
+  "kind": null,
+  "note": "Duty on hjelpemiddelsentralen; the kommune's responsibility is only described by reference to the law."
+ },
+ "section:1997-04-22-374:paragraf-1": {
+  "duty": "yes",
+  "kind": "organisation",
+  "note": "Kommunale pensjonsordninger må ikke gi høyere ytelser: ban about staff."
+ },
+ "section:1998-04-03-327:kapittel-1-paragraf-3": {
+  "duty": "no",
+  "kind": null,
+  "note": "Duties on doctors, undertakers and institutions; kommunelegen only receives notice."
+ },
+ "section:2001-06-08-570:kapittel-2-paragraf-3": {
+  "duty": "no",
+  "kind": null,
+  "note": "Duties on statsforvaltaren; the kommune is only consulted or notified."
+ },
+ "section:2001-07-23-881:paragraf-1": {
+  "duty": "yes",
+  "kind": "organisation",
+  "note": "Virksomhetene, defined to include kommune and fylkeskommune, skal utføre beredskapsplanlegging."
+ },
+ "section:2002-06-26-922:kapittel-7-paragraf-1": {
+  "duty": "no",
+  "kind": null,
+  "note": "Kommunen gir tillatelse (assigns competence, present tense) and kan fastsette vilkår; no 'must'."
+ },
+ "section:2003-03-26-401:kapittel-4-paragraf-6": {
+  "duty": "no",
+  "kind": null,
+  "note": "Løyvemyndigheten kan gi dispensasjon; 'fylkeskommunen avgjør klage' assigns competence, not a 'must'."
+ },
+ "section:2003-04-25-486:kapittel-2-paragraf-2": {
+  "duty": "yes",
+  "kind": "organisation",
+  "note": "Kommunen skal ha oversikt, gjennomføre ROS-analyse, iverksette tiltak and vurdere capacity at environmental incidents."
+ },
+ "section:2003-04-25-486:kapittel-6-paragraf-2": {
+  "duty": "no",
+  "kind": null,
+  "note": "Appeal route only."
+ },
+ "section:2003-06-20-740:kapittel-2-paragraf-8": {
+  "duty": "no",
+  "kind": null,
+  "note": "Duties on Folkehelseinstituttet."
+ },
+ "section:2003-06-27-792:paragraf-2": {
+  "duty": "yes",
+  "kind": "organisation",
+  "note": "Kommunen skal ved avtale sikre seg that private providers follow the regulation."
+ },
+ "section:2003-12-19-1728:paragraf-3": {
+  "duty": "no",
+  "kind": null,
+  "note": "Kommunen kan dekke."
+ },
+ "section:2004-06-01-930:kapittel-1-kapittel-3-paragraf-3": {
+  "duty": "yes",
+  "kind": "service",
+  "note": "Kommunen skal informere husstander og bedrifter about EE-waste."
+ },
+ "section:2004-06-01-930:kapittel-14-paragraf-7": {
+  "duty": "yes",
+  "kind": "service",
+  "note": "Kommunale mottaksordninger under the exemption skal drives i samsvar med vedlegg 3 (the kommune's own scheme)."
+ },
+ "section:2004-06-01-931:kapittel-5-kapittel-1-paragraf-4": {
+  "duty": "yes",
+  "kind": "authority",
+  "note": "Rules on how the kommune's water/sewage årsgebyr skal beregnes; ban on minimum fees; the kommune is the one charging."
+ },
+ "section:2004-12-17-1661:paragraf-3": {
+  "duty": "yes",
+  "kind": "organisation",
+  "note": "Kommunen skal gi regler for brukerrommet and submit them to the ministry."
+ },
+ "section:2005-06-08-538:kapittel-10-paragraf-5": {
+  "duty": "yes",
+  "kind": "authority",
+  "note": "Kommunen skal sende forhåndsvarsel om prikktildeling; kommunestyret fatter vedtak."
+ },
+ "section:2005-06-14-548:paragraf-4": {
+  "duty": "yes",
+  "kind": "organisation",
+  "note": "Fylkeskommunen skal avklare transportberedskapsbehov, føre oversikt, holde møter, orientere departementet."
+ },
+ "section:2005-06-14-548:paragraf-5": {
+  "duty": "yes",
+  "kind": "organisation",
+  "note": "Fylkeskommunen skal fremlegge dokumentasjon to the ministry or statsforvalter."
+ },
+ "section:2005-06-17-655:paragraf-3": {
+  "duty": "yes",
+  "kind": "authority",
+  "note": "Kommunen skal utarbeide rapport etter befaring and plikter å melde; inspection."
+ },
+ "section:2005-06-24-686:paragraf-1": {
+  "duty": "no",
+  "kind": null,
+  "note": "Duty on institutions in general; no kommune named as one."
+ },
+ "section:2005-12-16-1478:paragraf-4": {
+  "duty": "yes",
+  "kind": "service",
+  "note": "Kommunen skal gi foreldre søskenmoderasjon in kindergarten fees."
+ },
+ "section:2005-12-16-1478:paragraf-8": {
+  "duty": "yes",
+  "kind": "authority",
+  "note": "Kommunen skal innhente opplysninger to decide applications for reduced fees; skal be søker levere skattemelding."
+ },
+ "section:2005-12-21-1656:paragraf-4": {
+  "duty": "yes",
+  "kind": "service",
+  "note": "Dekker kommunen reiseutgiftene for the chiropractor: payment for a person's treatment (indicative but normative)."
+ },
+ "section:2006-02-17-204:kapittel-2-paragraf-1": {
+  "duty": "yes",
+  "kind": "organisation",
+  "note": "Kommunen plikter å sende inn opplysninger to IPLOS (report to the state)."
+ },
+ "section:2006-06-07-593:kapittel-2-paragraf-3": {
+  "duty": "yes",
+  "kind": "authority",
+  "note": "Ved avgjerda skal kommunen leggje vekt på ... (how it decides approvals)."
+ },
+ "section:2006-06-07-593:kapittel-4-paragraf-2": {
+  "duty": "yes",
+  "kind": "authority",
+  "note": "Kommunen skal overvake skogen for skogskadar."
+ },
+ "section:2006-06-07-593:kapittel-5-paragraf-1": {
+  "duty": "yes",
+  "kind": "authority",
+  "note": "Kommunen skal føre tilsyn og kontrollere by spot checks."
+ },
+ "section:2006-07-03-881:kapittel-5-paragraf-1": {
+  "duty": "yes",
+  "kind": "authority",
+  "note": "Avtalen skal godkjennast av kommunen; kommunen skal fastsetje fordelinga."
+ },
+ "section:2006-07-03-881:kapittel-5-paragraf-2": {
+  "duty": "yes",
+  "kind": "authority",
+  "note": "Kommunen skal kontrollere investments and planting by spot checks."
+ },
+ "section:2006-09-08-1041:kapittel-1-kapittel-1-kapittel-1-paragraf-42": {
+  "duty": "no",
+  "kind": null,
+  "note": "EU sanctions; 'kommunale avgifter' only."
+ },
+ "section:2006-12-15-1446:kapittel-7-paragraf-1": {
+  "duty": "yes",
+  "kind": "organisation",
+  "note": "Fylkeskommuner og kommuner skal fremskaffe informasjon for the water region's reporting."
+ },
+ "section:2007-05-14-506:kapittel-6-paragraf-6": {
+  "duty": "no",
+  "kind": null,
+  "note": "Cross-reference to election rules."
+ },
+ "section:2009-06-26-864:kapittel-1-kapittel-3-paragraf-6": {
+  "duty": "yes",
+  "kind": "authority",
+  "note": "Kommunen skal varsle registrerte eiere before re-registration."
+ },
+ "section:2009-06-26-864:kapittel-1-kapittel-6-paragraf-2": {
+  "duty": "yes",
+  "kind": "authority",
+  "note": "Kommunen skal behandle og matrikkelføre within six weeks."
+ },
+ "section:2009-06-26-864:kapittel-3-kapittel-2-paragraf-1": {
+  "duty": "yes",
+  "kind": "authority",
+  "note": "Kommunen skal arkivere kravet; referansen skal ikke føres unless proven (register)."
+ },
+ "section:2009-10-02-1229:paragraf-1": {
+  "duty": "no",
+  "kind": null,
+  "note": "Scope clause."
+ },
+ "section:2009-10-15-1286:kapittel-17-kapittel-5-paragraf-3": {
+  "duty": "yes",
+  "kind": "organisation",
+  "note": "Kommunene skal gi opplysninger to police/UDI on request."
+ },
+ "section:2010-03-26-488:kapittel-2-kapittel-6-paragraf-6": {
+  "duty": "yes",
+  "kind": "authority",
+  "note": "Kommunen skal tilbakebetale 25 % of the fee per week a deadline is overrun."
+ },
+ "section:2010-03-26-488:kapittel-3-kapittel-4-paragraf-2": {
+  "duty": "no",
+  "kind": null,
+  "note": "Duties on ansvarlig søker; kommune only named."
+ },
+ "section:2010-03-26-488:kapittel-4-kapittel-3-paragraf-3": {
+  "duty": "yes",
+  "kind": "authority",
+  "note": "Kommunen skal varsle påtalemyndigheten about offences (enforcement)."
+ },
+ "section:2011-08-22-894:paragraf-8": {
+  "duty": "yes",
+  "kind": "organisation",
+  "note": "Kommunen skal evaluere krisehåndteringen after exercises."
+ },
+ "section:2011-11-18-1115:kapittel-1-paragraf-2": {
+  "duty": "yes",
+  "kind": "organisation",
+  "note": "Betalingsplikten gjelder for den kommunen pasienten skal oppholde seg i: payment to the health trust (borderline; scope clause)."
+ },
+ "section:2012-06-22-603:kapittel-2-paragraf-6": {
+  "duty": "no",
+  "kind": null,
+  "note": "Passive cover of costs; does not say the kommune must act."
+ },
+ "section:2012-08-29-843:paragraf-4": {
+  "duty": "no",
+  "kind": null,
+  "note": "A person's right; no kommune duty in words."
+ },
+ "section:2012-12-07-1144:kapittel-6-paragraf-7": {
+  "duty": "no",
+  "kind": null,
+  "note": "Fees for fishing vessels; kommunegrenser only named."
+ },
+ "section:2013-09-20-1097:kapittel-8-kapittel-1-paragraf-3": {
+  "duty": "no",
+  "kind": null,
+  "note": "Definitions for police records."
+ },
+ "section:2013-12-20-1656:paragraf-4": {
+  "duty": "no",
+  "kind": null,
+  "note": "Kommunen dokumenterer is a condition for a dispensation; duty on Nasjonalbiblioteket."
+ },
+ "section:2014-02-14-137:kapittel-2-paragraf-8": {
+  "duty": "yes",
+  "kind": "organisation",
+  "note": "Regnskapet skal undergis revisjon av kommunerevisor (a kommune body named as agent); institutions include kommunal ones."
+ },
+ "section:2014-09-01-1139:paragraf-6": {
+  "duty": "yes",
+  "kind": "organisation",
+  "note": "Applications skal bekreftes av kommunen; funds skal kanaliseres videre fra kommunen to the body that paid."
+ },
+ "section:2014-12-10-1566:paragraf-12": {
+  "duty": "yes",
+  "kind": "organisation",
+  "note": "Fylkeskommunen (and Oslo kommune) skal utarbeide plan for tilpasning of existing tunnels."
+ },
+ "section:2014-12-10-1566:paragraf-13": {
+  "duty": "yes",
+  "kind": "organisation",
+  "note": "Fylkeskommunen (and Oslo kommune) skal utarbeide rapporter og tidsplan and send them on."
+ },
+ "section:2014-12-19-1816:paragraf-4": {
+  "duty": "yes",
+  "kind": "service",
+  "note": "Kommunen skal veilede om søknader; skal gi informasjon to Innovasjon Norge."
+ },
+ "section:2014-12-19-1816:paragraf-6": {
+  "duty": "yes",
+  "kind": "organisation",
+  "note": "Kommunen skal melde til Innovasjon Norge."
+ },
+ "section:2015-03-20-231:kapittel-2-paragraf-2": {
+  "duty": "no",
+  "kind": null,
+  "note": "Cross-reference only."
+ },
+ "section:2015-06-17-817:paragraf-8": {
+  "duty": "yes",
+  "kind": "authority",
+  "note": "Fylkeskommunen skal behandle søknaden og gjere vedtak; skal gjere positivt vedtak; skal omstøyte."
+ },
+ "section:2015-07-01-853:kapittel-2-paragraf-4": {
+  "duty": "yes",
+  "kind": "organisation",
+  "note": "Kommuner plikter å kunne motta discharge messages; kommunal services must use set message standards."
+ },
+ "section:2015-07-01-853:kapittel-3-paragraf-3": {
+  "duty": "yes",
+  "kind": "organisation",
+  "note": "Kommunen har ansvaret for at kommunale legevakter og fastleger tar i bruk e-resept."
+ },
+ "section:2015-10-09-1166:paragraf-5": {
+  "duty": "yes",
+  "kind": "service",
+  "note": "Kommunen skal legge til grunn pension costs and skal indeksregulere; kommunens plikt til å dekke private kindergartens' costs."
+ },
+ "section:2015-11-11-1285:paragraf-6": {
+  "duty": "yes",
+  "kind": "authority",
+  "note": "Kommunen skal innhente politiattest and skal ikke godkjenne ... (approval)."
+ },
+ "section:2015-12-17-1710:kapittel-4-paragraf-7": {
+  "duty": "yes",
+  "kind": "organisation",
+  "note": "Kommunen skal iverksette rutiner and skal evaluere its preventive fire work."
+ },
+ "section:2015-12-18-1824:kapittel-5-kapittel-2-paragraf-5": {
+  "duty": "no",
+  "kind": null,
+  "note": "Insurers' accounts; 'kommuner' only a line of business."
+ },
+ "section:2016-01-08-12:paragraf-3": {
+  "duty": "yes",
+  "kind": "organisation",
+  "note": "Kommunen skal vedta mål for bestandene (a plan)."
+ },
+ "section:2016-01-08-12:paragraf-33": {
+  "duty": "yes",
+  "kind": "authority",
+  "note": "Kommunen skal benytte og registrere i Hjorteviltregisteret."
+ },
+ "section:2016-03-18-264:paragraf-2": {
+  "duty": "no",
+  "kind": null,
+  "note": "A permit holder's right to park; no kommune duty."
+ },
+ "section:2016-06-30-855:paragraf-7": {
+  "duty": "yes",
+  "kind": "authority",
+  "note": "Fylkeskommunen skal behandle søknaden og gjøre vedtak."
+ },
+ "section:2016-09-14-1064:kapittel-4-paragraf-12": {
+  "duty": "no",
+  "kind": null,
+  "note": "Businesses may hand over material; no kommune duty."
+ },
+ "section:2016-11-23-1360:kapittel-6-kapittel-8-kapittel-6-paragraf-1": {
+  "duty": "yes",
+  "kind": "organisation",
+  "note": "Kommunale myndigheter are expressly kept under the oppdragsgiver's opplysningsplikt to the tax authority (borderline)."
+ },
+ "section:2016-12-16-1659:kapittel-7-paragraf-1": {
+  "duty": "no",
+  "kind": null,
+  "note": "Describes delegation of supervisory power to the kommuner; no 'must'."
+ },
+ "section:2016-12-20-1681:paragraf-19": {
+  "duty": "yes",
+  "kind": "organisation",
+  "note": "Kommuner with low-emission zones skal samarbeide om felles systemer and are ansvarlig for kostnadene."
+ },
+ "section:2017-02-17-192:paragraf-6": {
+  "duty": "no",
+  "kind": null,
+  "note": "Transitional exemption for doctors; no duty on the kommune."
+ },
+ "section:2017-05-23-638:paragraf-9": {
+  "duty": "yes",
+  "kind": "authority",
+  "note": "Kommunen skal sende vedtaket vidare til partane and gjere det kjent."
+ },
+ "section:2017-05-24-2480:kapittel-1-kapittel-7": {
+  "duty": "no",
+  "kind": null,
+  "note": "Police districts by kommune."
+ },
+ "section:2017-06-15-844:kapittel-3-paragraf-1": {
+  "duty": "no",
+  "kind": null,
+  "note": "Kommunen behandler søknader: competence assigned in present tense, no 'must'."
+ },
+ "section:2017-06-19-840:kapittel-16-paragraf-2": {
+  "duty": "no",
+  "kind": null,
+  "note": "Who may carry out lift inspections; a kommunal scheme is only named."
+ },
+ "section:2017-08-24-1277:kapittel-4-paragraf-6": {
+  "duty": "no",
+  "kind": null,
+  "note": "Company board deputies; kommuneloven only cited."
+ },
+ "section:2017-12-18-2235:paragraf-8": {
+  "duty": "no",
+  "kind": null,
+  "note": "What an application must include; a condition of applying, not a duty to act."
+ },
+ "section:2017-12-20-2333:paragraf-6": {
+  "duty": "yes",
+  "kind": "organisation",
+  "note": "Fylkeskommune skal ilegges gebyr to Jernbanedirektoratet: pays another public body."
+ },
+ "section:2017-12-20-2397:kapittel-2-paragraf-5": {
+  "duty": "no",
+  "kind": null,
+  "note": "How applicants send applications to the fylkeskommune."
+ },
+ "section:2018-06-25-1169:paragraf-2": {
+  "duty": "no",
+  "kind": null,
+  "note": "Kommuner kan få tilskudd."
+ },
+ "section:2018-06-28-1060:paragraf-6": {
+  "duty": "no",
+  "kind": null,
+  "note": "Duty on nettselskap; kommuner get a copy."
+ },
+ "section:2018-09-14-1324:kapittel-10-paragraf-3": {
+  "duty": "no",
+  "kind": null,
+  "note": "Entry into force."
+ },
+ "section:2019-03-30-2307:kapittel-4-paragraf-3": {
+  "duty": "no",
+  "kind": null,
+  "note": "Duty on kirkelig fellesråd, not a kommune body."
+ },
+ "section:2019-06-07-714:kapittel-5-paragraf-14": {
+  "duty": "yes",
+  "kind": "organisation",
+  "note": "The note to the fylkeskommune's årsregnskap skal gi resultatoppstillinger (the fylkeskommune is plainly the one who acts)."
+ },
+ "section:2019-06-17-727:paragraf-2": {
+  "duty": "yes",
+  "kind": "organisation",
+  "note": "Kommunestyret skal forelegge saker for rådene and skal etablere rutiner."
+ },
+ "section:2019-06-21-789:kapittel-2-paragraf-1": {
+  "duty": "no",
+  "kind": null,
+  "note": "Data types a register may hold."
+ },
+ "section:2019-12-11-1731:paragraf-3": {
+  "duty": "no",
+  "kind": null,
+  "note": "How selvkost is computed; describes a rule without telling the kommune to act."
+ },
+ "section:2019-12-18-2024:paragraf-7": {
+  "duty": "yes",
+  "kind": "organisation",
+  "note": "The kommuner concerned skal avklare which of them handles applications (cooperation)."
+ },
+ "section:2019-12-18-2110:paragraf-6": {
+  "duty": "no",
+  "kind": null,
+  "note": "Appeal route only."
+ },
+ "section:2020-02-04-105:kapittel-5-paragraf-2": {
+  "duty": "yes",
+  "kind": "other",
+  "note": "Fylkeskommunen kan ikke sette særskilte vilkår: a ban."
+ },
+ "section:2020-12-11-2714:kapittel-1-paragraf-13": {
+  "duty": "no",
+  "kind": null,
+  "note": "Lists which kommuner belong to a court district."
+ },
+ "section:2020-12-11-2714:kapittel-1-paragraf-16": {
+  "duty": "no",
+  "kind": null,
+  "note": "Lists which kommuner belong to a court district."
+ },
+ "section:2020-12-11-2714:kapittel-1-paragraf-19": {
+  "duty": "no",
+  "kind": null,
+  "note": "Lists which kommuner belong to a court district."
+ },
+ "section:2020-12-11-2731:paragraf-1": {
+  "duty": "no",
+  "kind": null,
+  "note": "Kommuner may be given access to data."
+ },
+ "section:2021-03-12-721:kapittel-1-paragraf-3": {
+  "duty": "no",
+  "kind": null,
+  "note": "Adaptations for Svalbard; 'kommunal' only in replaced text."
+ },
+ "section:2021-05-28-1666:kapittel-10-kapittel-2": {
+  "duty": "no",
+  "kind": null,
+  "note": "Planning guideline in 'bør'; the 'skal tillegges vekt' passive names no actor."
+ },
+ "section:2021-05-28-1666:kapittel-3": {
+  "duty": "no",
+  "kind": null,
+  "note": "Kommunen kan gi bestemmelser; describes the ban."
+ },
+ "section:2021-06-20-2053:kapittel-2-kapittel-3": {
+  "duty": "yes",
+  "kind": "service",
+  "note": "Kommunen og fylkeskommunen skal sørge for opplæring until the participant reaches the minimum level."
+ },
+ "section:2021-09-15-2755:kapittel-1-paragraf-1": {
+  "duty": "no",
+  "kind": null,
+  "note": "Purpose clause: describes that the regulation sets requirements."
+ },
+ "section:2021-11-23-3261:kapittel-2-paragraf-5": {
+  "duty": "yes",
+  "kind": "organisation",
+  "note": "Kommunen skal oppnevne en kontaktperson for Bufdir."
+ },
+ "section:2022-11-07-1929:kapittel-8-paragraf-10": {
+  "duty": "no",
+  "kind": null,
+  "note": "Fylkeskommunen kan stille krav; duty on applicants."
+ },
+ "section:2022-12-20-2359:paragraf-5": {
+  "duty": "yes",
+  "kind": "organisation",
+  "note": "Kommunen skal kreve politiattest from persons who supervise children in foster homes."
+ },
+ "section:2022-12-22-2474:kapittel-3-paragraf-4": {
+  "duty": "yes",
+  "kind": "organisation",
+  "note": "Kommunale institusjoner skal føre årsregnskap."
+ },
+ "section:2022-12-22-2474:kapittel-5-paragraf-1": {
+  "duty": "no",
+  "kind": null,
+  "note": "Oslo kommune kan søke dispensasjon."
+ },
+ "section:2022-12-22-2509:kapittel-2-paragraf-5": {
+  "duty": "no",
+  "kind": null,
+  "note": "Barnevernstjenesten is only to be given notice (passive); duty is on Bufetat."
+ },
+ "section:2022-12-28-2525:paragraf-3": {
+  "duty": "no",
+  "kind": null,
+  "note": "Kommuner kan få tilskudd."
+ },
+ "section:2023-08-17-1330:paragraf-3": {
+  "duty": "no",
+  "kind": null,
+  "note": "Kommunen er behandlingsansvarlig: describes a role, no 'must'."
+ },
+ "section:2023-09-21-1464:kapittel-2-paragraf-7": {
+  "duty": "no",
+  "kind": null,
+  "note": "Fylkeskommunen writes out the permit; no duty words on it."
+ },
+ "section:2023-10-13-1632:kapittel-3-paragraf-4": {
+  "duty": "yes",
+  "kind": "service",
+  "note": "Barnevernstjenesten skal gi barnet og fosterforeldrene informasjon."
+ },
+ "section:2023-10-24-1698:paragraf-1": {
+  "duty": "no",
+  "kind": null,
+  "note": "Lists of roads; no duty."
+ },
+ "section:2023-11-15-1847:paragraf-3": {
+  "duty": "no",
+  "kind": null,
+  "note": "Kommuner kan søke om tilskudd."
+ },
+ "section:2024-03-22-515:kapittel-5-paragraf-2": {
+  "duty": "no",
+  "kind": null,
+  "note": "Appeal route only."
+ },
+ "section:2024-06-03-900:kapittel-1-kapittel-2-paragraf-1": {
+  "duty": "yes",
+  "kind": "service",
+  "note": "Kommunen skal ha eit tilbod om leksehjelp."
+ },
+ "section:2024-06-03-900:kapittel-2-kapittel-1-kapittel-2-paragraf-3": {
+  "duty": "yes",
+  "kind": "service",
+  "note": "Fylkeskommunen skal informere søkjaren; har plikt til å ha inntak (a school place)."
+ },
+ "section:2024-06-03-900:kapittel-2-kapittel-1-kapittel-4-paragraf-3": {
+  "duty": "yes",
+  "kind": "authority",
+  "note": "Fylkeskommunen skal rangere søkjarane and treat named applicants individually in admission."
+ },
+ "section:2024-06-03-900:kapittel-2-kapittel-1-kapittel-4-paragraf-4": {
+  "duty": "yes",
+  "kind": "authority",
+  "note": "Kommunen skal melde eleven til fylkeskommunen; fylkeskommunens PPT skal vurdere (expert assessment in a case)."
+ },
+ "section:2024-06-03-900:kapittel-2-kapittel-5-paragraf-2": {
+  "duty": "yes",
+  "kind": "service",
+  "note": "If the fylkeskommune sets a discount scheme, the price skal vere under 50 % and cover all trips: conditional duty on its scheme."
+ },
+ "section:2024-06-03-900:kapittel-3-kapittel-1-kapittel-1-paragraf-9": {
+  "duty": "yes",
+  "kind": "organisation",
+  "note": "Kommunen og fylkeskommunen skal ha eit system for føring av karakterar og fråvær."
+ },
+ "section:2024-06-03-900:kapittel-3-kapittel-1-kapittel-8-paragraf-10": {
+  "duty": "yes",
+  "kind": "service",
+  "note": "Fylkeskommunen har ansvaret for å utarbeide praksisbrev- and kompetanseprøver and for their assessment."
+ },
+ "section:2024-06-03-900:kapittel-3-kapittel-4-kapittel-1-paragraf-13": {
+  "duty": "no",
+  "kind": null,
+  "note": "Transition rules on who may be employed; kommune's assessment is a condition, not a duty."
+ },
+ "section:2024-06-03-900:kapittel-3-kapittel-4-kapittel-1-paragraf-9": {
+  "duty": "yes",
+  "kind": "organisation",
+  "note": "Fylkeskommunen skal sørgje for teachers' subject competence (staff)."
+ },
+ "section:2024-06-03-900:kapittel-5-kapittel-2-paragraf-4": {
+  "duty": "yes",
+  "kind": "organisation",
+  "note": "Fylkeskommunen skal sørgje for at the national surveys are carried out and followed up."
+ },
+ "section:2024-06-03-900:kapittel-5-kapittel-5-paragraf-2": {
+  "duty": "yes",
+  "kind": "organisation",
+  "note": "Fylkeskommunen skal bruke utrekningsnøkkelen for refunds between counties (payment between public bodies)."
+ },
+ "section:2024-06-03-901:kapittel-3-kapittel-3-paragraf-8": {
+  "duty": "no",
+  "kind": null,
+  "note": "Duty on the private school; kommune only named."
+ },
+ "section:2024-12-20-3359:kapittel-2": {
+  "duty": "yes",
+  "kind": "organisation",
+  "note": "Fylkeskommunene skal legge retningslinjene til grunn; they skal legges til grunn i kommunal planlegging og virksomhet."
+ },
+ "section:2024-12-20-3359:kapittel-4-kapittel-2": {
+  "duty": "yes",
+  "kind": "organisation",
+  "note": "Kommunene/fylkeskommunene skal innarbeide klimamål in their planning, evaluere, samarbeide."
+ },
+ "section:2025-01-20-52:kapittel-3-paragraf-1": {
+  "duty": "no",
+  "kind": null,
+  "note": "Passive rules on how an arealplan is made; does not make clear the kommune is the one who acts."
+ },
+ "section:2025-01-24-69:kapittel-1": {
+  "duty": "no",
+  "kind": null,
+  "note": "Purpose clause; 'planleggingen skal bidra' names no actor."
+ },
+ "section:2025-01-24-69:kapittel-9": {
+  "duty": "no",
+  "kind": null,
+  "note": "Guidance text listing kommuner by category; 'skal hovedtyngden av veksten komme' names no actor."
+ },
+ "section:2025-01-29-115:kapittel-4-paragraf-2": {
+  "duty": "yes",
+  "kind": "authority",
+  "note": "Kommunen skal forelegge meldingen for miljørettet helsevern before acting on it (case handling)."
+ },
+ "section:2025-01-29-115:kapittel-7-paragraf-3": {
+  "duty": "no",
+  "kind": null,
+  "note": "Kommunen kan gi dispensasjon; passives also cover statsforvalteren's dispensations."
+ },
+ "section:2025-01-29-115:kapittel-7-paragraf-5": {
+  "duty": "no",
+  "kind": null,
+  "note": "Appeal route only."
+ },
+ "section:2025-01-29-116:kapittel-2-paragraf-10": {
+  "duty": "yes",
+  "kind": "organisation",
+  "note": "Kommunene skal oppbevare opplysningene i minst ti år."
+ },
+ "section:2025-03-14-472:kapittel-1-kapittel-1-paragraf-7": {
+  "duty": "no",
+  "kind": null,
+  "note": "EU sanctions; 'kommunale avgifter' only."
+ },
+ "section:2025-04-03-594:paragraf-2": {
+  "duty": "yes",
+  "kind": "authority",
+  "note": "If the kommune adopts such a regulation, it skal åpne for unntak: a conditional duty on its rule-making."
+ },
+ "section:2025-04-29-709:paragraf-6": {
+  "duty": "yes",
+  "kind": "service",
+  "note": "The kommune decides grants to persons, and the grant skal ikke overstige 50 %: a cap on its grant."
+ },
+ "section:2025-06-10-985:kapittel-3-paragraf-6": {
+  "duty": "yes",
+  "kind": "organisation",
+  "note": "Fylkeskommunen skal innhente og oversende dokumenter to the ministry."
+ },
+ "section:2025-06-22-1188:kapittel-1-paragraf-1": {
+  "duty": "no",
+  "kind": null,
+  "note": "Purpose clause."
+ },
+ "section:2025-07-04-1456:kapittel-4-paragraf-3": {
+  "duty": "no",
+  "kind": null,
+  "note": "Learning outcomes for a master's degree."
+ },
+ "section:2025-07-04-1458:kapittel-1-paragraf-2": {
+  "duty": "no",
+  "kind": null,
+  "note": "Aims of a nursing education."
+ },
+ "section:2025-12-02-2405:kapittel-3-paragraf-1": {
+  "duty": "yes",
+  "kind": "organisation",
+  "note": "Kommunen skal inngå en individuell avtale med alle fastleger."
+ },
+ "section:2025-12-02-2405:kapittel-4-paragraf-1": {
+  "duty": "yes",
+  "kind": "organisation",
+  "note": "Whoever has overall responsibility at a kommunalt fastlegekontor has ansvar for planning and quality work; the kommune's own office."
+ },
+ "section:2025-12-17-2647:kapittel-9-paragraf-2": {
+  "duty": "no",
+  "kind": null,
+  "note": "States who keeps responsibility for records when tasks move; describes, does not tell to act."
+ },
+ "section:2026-03-23-454:kapittel-4-paragraf-2": {
+  "duty": "yes",
+  "kind": "service",
+  "note": "Kommunen skal legge til grunn ... og indeksregulere; kommunens plikt til å dekke private kindergartens' pension costs (payment to businesses)."
+ },
+ "section:2026-03-23-454:kapittel-5-paragraf-2": {
+  "duty": "yes",
+  "kind": "service",
+  "note": "Kommunen skal gi grunntilskudd to private open kindergartens."
+ },
+ "section:2026-03-23-454:kapittel-7-paragraf-2": {
+  "duty": "yes",
+  "kind": "service",
+  "note": "Kommunen skal indeksregulere and gjøre fratrekk in subsidies to private kindergartens."
+ },
+ "section:2026-05-22-870:paragraf-8": {
+  "duty": "no",
+  "kind": null,
+  "note": "Appeal route only."
+ },
+ "section:2026-06-12-1092:kapittel-6-paragraf-1": {
+  "duty": "no",
+  "kind": null,
+  "note": "Contents of a notice; kommune name is a field."
+ },
+ "section:2026-12-16-2914:paragraf-1": {
+  "duty": "no",
+  "kind": null,
+  "note": "Table of rates; no duty."
+ }
+}
