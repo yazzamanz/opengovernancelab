@@ -23,6 +23,7 @@ DATES = "ontology/ogl_ontology/lawchain/consultation_dates.py"
 IN_REGULATIONS = "subject_beside_duty_verb_in_regulations"
 DUTY, RIGHT, HJEMMEL, EU_RULE, DATE_METHOD = (
     "subject_beside_duty_verb", "words_of_a_right", "hjemmel_i_in_text", "eu_act_by_place_of_link", "consultation_by_date")
+DUTY_KIND = "kind_of_duty_by_words"
 SUPERVISION = "state_body_beside_supervision_or_sanction"
 
 
@@ -90,6 +91,7 @@ def test_what_the_api_says_of_the_eu_rule_names_the_version_measured_and_the_one
     (EU, 'begin = layout.text.rfind("EØS-avtal"', 'begin = layout.text.find("EØS-avtal"', {EU_RULE}),
     (DATES, "SENT_SLACK_WITH_DEADLINE = 10", "SENT_SLACK_WITH_DEADLINE = 12", {DATE_METHOD}),
     ("ontology/ogl_ontology/supervision/__init__.py", "(?:finans|forbruker|forbrukar)tilsynet", "(?:finans|forbruker)tilsynet", {SUPERVISION}),
+    ("ontology/ogl_ontology/duties/kinds.py", "samarbeide samordne", "samordne", {DUTY_KIND}),
 ])
 def test_changed_rules_under_the_same_version_fail(core: Path, file: str, old: str, new: str, readers: set[str]):
     assert problems(core) == []

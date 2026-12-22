@@ -1,0 +1,36 @@
+// ---- the accessibility statement (issue #257) ---------------------------------------------------------------
+// Says what was measured, when and with what, what the measuring cannot see, and what nobody has tested. The figures are
+// those of one run of scripts/accessibility_check.mjs and are changed only together with a new run. It is the project's own
+// account and never a certification (AGENTS.md rule 5).
+const ACCESSIBILITY_RUN = { day: "2026-12-22", routes: 40, widths: [1920, 2560, 375], axe: "4.14.1", build: "b4371cd78aa6eaeb5", faults: 0 };
+async function accessibilityView() {
+  const r = ACCESSIBILITY_RUN, body = await api("/build").catch(() => null);
+  const items = (...lines) => el("ul", {}, lines.map(l => el("li", {}, l)));
+  const part = (title, ...nodes) => el("section", { class: "group", style: "margin-top:28px" }, el("h2", { class: "small" }, title), nodes);
+  show(el("p", { class: "overline" }, "Om nettstedet"), el("h1", { class: "small" }, "Tilgjengelighetserklæring"),
+    el("p", { class: "lead" }, "Her står det hva vi har målt av tilgjengeligheten på Lovgraf Norge, hva målingen fant, og hva vi ikke har kontrollert."),
+    el("div", { class: "note", role: "note" }, el("strong", {}, "Dette er prosjektets egen erklæring, ikke en sertifisering. "),
+      "Verken Uutilsynet eller andre utenforstående har kontrollert nettstedet. Et program finner bare en del av feilene, så målingen viser ikke at alle kravene er oppfylt."),
+    part("Dette er målt",
+      el("p", {}, "Målingen ble gjort " + day(r.day) + " i nettleseren Chromium. Den åpnet " + number(r.routes) + " sider, minst én av hver type nettstedet har, i " + r.widths.slice(0, -1).join(", ") + " og " + r.widths[r.widths.length - 1] + " piksler bredde og i både dagvisning og nattvisning: " + number(r.routes * r.widths.length * 2) + " visninger i alt."),
+      items("Tastatur: om alle synlige lenker, knapper og felt kan nås med tabulatortasten, om det vises hvor du er, og om du kommer deg videre.",
+        "Tabeller: om alle tabeller har overskriftsceller som er kodet som det.",
+        "Bilder og figurer: om de har en tekst, eller er skjult for skjermlesere.",
+        "Siden: om språket er oppgitt som bokmål, om det er én hovedoverskrift, og om siden får plass i bredden.",
+        "Regler: de verktøyet axe-core " + r.axe + " har for WCAG 2.1 på nivå A og AA, blant dem kontrast.")),
+    part("Dette fant målingen",
+      el("p", {}, r.faults ? number(r.faults) + " feil gjensto da målingen ble gjort." : "Den første målingen fant feil, blant annet for svak kontrast på markerte ord i nattvisning, to sider som var bredere enn en mobilskjerm, og tabeller i Utforsk uten riktig kodede overskrifter. De er rettet. Målingen etterpå fant ingen feil på de punktene den kontrollerer."),
+      el("p", {}, "Noen steder kan ikke programmet avgjøre om kontrasten er god nok, for eksempel tekst inne i figurer og tekst over fargeoverganger i Utforsk. De stedene er ikke regnet som feil, og ingen person har kontrollert dem.")),
+    part("Dette er ikke kontrollert",
+      items("Ingen har prøvd nettstedet med skjermleser, talestyring eller forstørring som del av denne målingen.",
+        "Vi har ingen test med brukere med funksjonsnedsettelse å vise til.",
+        "Målingen åpnet ett eksempel på hver type side. Andre lover, kommuner og skjemaer kan ha innhold som gir feil vi ikke har sett.",
+        "Målingen ble gjort med nettleserens innstilling for mindre bevegelse. Båndet med siste endringer i Utforsk sto da stille.",
+        "Det som vises først når du trykker på noe, for eksempel vinduer i Utforsk og svar fra skjemaet, er ikke målt.",
+        "Lovtekstene er gjengitt slik Lovdata har dem. Vi har ikke vurdert om språket i dem er lett å forstå.",
+        "Nettsider vi lenker til, er ikke med.")),
+    part("Fant du noe som stenger deg ute?",
+      el("p", {}, el("a", { href: "#feedback" }, "Si fra i skjemaet her på siden"), ". Det krever ingen konto. Meldingen blir offentlig, så ikke skriv helseopplysninger eller andre personopplysninger."),
+      el("p", { class: "soft" }, "Programmet som måler, ligger åpent ", el("a", { href: REPO + "/blob/main/scripts/accessibility_check.mjs", rel: "noopener" }, "i prosjektet på GitHub"), ". Målt på bygget ", el("code", {}, r.build), ", som var ute da målingen ble gjort. Siden «Hvor godt treffer lovgrafen?» var ikke lagt ut da, og ble målt på et eget bygg, ", el("code", {}, "bea4331a6605ec17f"), ". Nettstedet kan ha fått nyere data siden; hvilket bygg du ser nå, står nederst på siden.")));
+  foot(body);
+}

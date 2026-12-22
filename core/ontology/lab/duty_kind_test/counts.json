@@ -1,0 +1,148 @@
+{
+ "type": "labelled_counts",
+ "method": "kind_of_duty_by_words",
+ "counts": [
+  {
+   "method_version": 1,
+   "rests_on": {
+    "subject_beside_duty_verb": 2,
+    "subject_beside_duty_verb_in_regulations": 1
+   },
+   "labelled_on": "2026-12-22",
+   "sample": "34196daf19fbcf5dfa4bbd63c136c6ac5d1412b6908b29ff0b1b55ae9434c9f1",
+   "labels": {
+    "builder": "c06439e654298ca5235d575d63eb9453e4b79142a5d602f828d76489ff799704",
+    "second_reader": "39bd97db94df7cf4359e4a2e7749a4d02fb480c385b9dd2b605b7ae0f2d12c7f"
+   },
+   "pool": {
+    "task": 377,
+    "right": 18,
+    "norm": 16,
+    "competence": 24,
+    "process": 507,
+    "documentation": 69,
+    "organisation": 52,
+    "plan": 34,
+    "supervision": 32,
+    "appeal": 5,
+    "unknown": 216
+   },
+   "figures": {
+    "builder": {
+     "task": {
+      "yes": 8,
+      "labelled": 15,
+      "drawn": 15
+     },
+     "right": {
+      "yes": 12,
+      "labelled": 15,
+      "drawn": 15
+     },
+     "norm": {
+      "yes": 5,
+      "labelled": 15,
+      "drawn": 15
+     },
+     "competence": {
+      "yes": 14,
+      "labelled": 15,
+      "drawn": 15
+     },
+     "process": {
+      "yes": 12,
+      "labelled": 15,
+      "drawn": 15
+     },
+     "documentation": {
+      "yes": 13,
+      "labelled": 15,
+      "drawn": 15
+     },
+     "organisation": {
+      "yes": 12,
+      "labelled": 15,
+      "drawn": 15
+     },
+     "plan": {
+      "yes": 15,
+      "labelled": 15,
+      "drawn": 15
+     },
+     "supervision": {
+      "yes": 11,
+      "labelled": 15,
+      "drawn": 15
+     },
+     "appeal": {
+      "yes": 5,
+      "labelled": 5,
+      "drawn": 5
+     },
+     "unknown": {
+      "yes": 8,
+      "labelled": 15,
+      "drawn": 15
+     }
+    },
+    "second_reader": {
+     "task": {
+      "yes": 8,
+      "labelled": 15,
+      "drawn": 15
+     },
+     "right": {
+      "yes": 12,
+      "labelled": 15,
+      "drawn": 15
+     },
+     "norm": {
+      "yes": 13,
+      "labelled": 15,
+      "drawn": 15
+     },
+     "competence": {
+      "yes": 14,
+      "labelled": 15,
+      "drawn": 15
+     },
+     "process": {
+      "yes": 11,
+      "labelled": 15,
+      "drawn": 15
+     },
+     "documentation": {
+      "yes": 13,
+      "labelled": 15,
+      "drawn": 15
+     },
+     "organisation": {
+      "yes": 11,
+      "labelled": 15,
+      "drawn": 15
+     },
+     "plan": {
+      "yes": 15,
+      "labelled": 15,
+      "drawn": 15
+     },
+     "supervision": {
+      "yes": 11,
+      "labelled": 15,
+      "drawn": 15
+     },
+     "appeal": {
+      "yes": 5,
+      "labelled": 5,
+      "drawn": 5
+     },
+     "unknown": {
+      "yes": 8,
+      "labelled": 15,
+      "drawn": 15
+     }
+    }
+   }
+  }
+ ]
+}
