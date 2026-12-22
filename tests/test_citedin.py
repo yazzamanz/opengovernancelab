@@ -90,6 +90,16 @@ def test_a_section_changed_later_is_tied_and_says_when(linker: Linker):
     assert row["section_changed_since"] is None
 
 
+def test_a_regulation_under_an_act_is_not_the_act(linker: Linker):
+    assert tie(linker, "Se økonomiforskriften til barnehageloven § 1 og § 26.") == [] and linker.not_tied["regulation_under_the_law"] == 1
+    assert tie(linker, "Se forarbeidene til barnehageloven § 1.") == [("64 1", "cited_in_text")]
+
+
+def test_a_repealed_section_in_a_range_is_not_tied():
+    sections = [{**s, "status": "repealed" if s["number"] == "32" else "in_force"} for s in SECTIONS]
+    assert tie(Linker(DOCUMENTS, sections, CHANGES), "Se barnehageloven §§ 31 til 33.") == [("64 31", "cited_in_text"), ("64 33", "cited_in_text")]
+
+
 def test_a_page_without_a_date_is_not_tied(linker: Linker):
     assert tie(linker, "Se barnehageloven § 1.", None) == [] and linker.not_tied == {"page_without_a_date": 1}
 
