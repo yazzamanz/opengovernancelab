@@ -68,7 +68,12 @@ UDIR = Publisher(
     fewest_pages=150, fewest_rows=300,
     # In Lovdata's pack a regulation on the training of railway staff carries "opplæringsforskriften" in its title. Udir means the regulation under opplæringslova.
     names={"opplæringsforskriften": "forskrift:2024-06-03-900"})
-DOCUMENTS = (UDIR,)
+NAV = Publisher(
+    input="nav_guides", issuer="Arbeids- og velferdsdirektoratet", address_start="https://www.nav.no/_/attachment/", source="nav_no",
+    licence=None, attribution="Kilde: Arbeids- og velferdsdirektoratet",
+    # On 22 Dec 2026 Nav listed three veiledere to sosialtjenesteloven, each one PDF, and they gave 60 rows.
+    fewest_pages=3, fewest_rows=30)
+DOCUMENTS = (UDIR, NAV)
 
 RUNDSKRIV_COMMENT = Table(
     name="rundskriv_comment", sources=(INPUT,),
@@ -87,7 +92,7 @@ RUNDSKRIV_COMMENT = Table(
         Column("heading", nullable=False, description="the section's heading as the directorate's page shows it; for a page that names the section, the heading it is first named under"),
         Column("comment", description="the directorate's comment, as text, in its own words; empty when the row is a page that names the section"),
         Column("comment_characters", "integer", nullable=False, description="the length of the comment in characters; 0 when there is none"),
-        Column("last_changed", description="the date the directorate gives for the last change of the page's content"),
+        Column("last_changed", description="the date the directorate gives for the last change of the page's content; a month (2026-11) when the publisher gives no day"),
         Column("page_url", nullable=False, description="the publisher's page the comment is on, or that names the section"),
         Column("section_url", nullable=False, description="the address of the section on the page, or of the heading it is first named under"),
         Column("link_basis", nullable=False, description="how the row is tied to the section: publisher_link (the publisher's own link to the section at Lovdata) or "
