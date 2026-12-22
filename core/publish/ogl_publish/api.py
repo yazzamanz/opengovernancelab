@@ -53,9 +53,10 @@ SEARCH_SIGN = ("The sign § is not searched for, and a number is found wherever 
                "To find a section by its number use /v1/lookup with the document and the number.")
 CITE_READS = ("A citation is read as a document's name and the sign § with a section number, or \"kapittel\" with a chapter number. The name is the document's title, the title without the name in "
               "brackets at its end, that name in brackets, its short title or the abbreviation after the dash in it, or its id with LOV- or FOR- before the date and "
-              "number. A name read from the title or a bracket is used only when no document has it as its short title or id. Capital letters, a full stop at the end and a genitive s are not told apart; nothing else is guessed, and a name that is "
+              "number. A short code in a regulation's own short title is its name too, with or without a space (\"SAK10\"). A name read from the title or a bracket is used only when no document has it as its short title or id. Capital letters, a full stop at the end and a genitive s are not told apart, and a name no document has as written is tried with -loven for -lova or the reverse, and with the hyphen of \"plan- og\" added; nothing else is guessed, and a name that is "
               "no document's in the build gives no answer. After §§ the citation may list numbers with commas and \"og\" and give a range with \"til\" "
               "or a dash; a range is every section from one end to the other in the document's order. After a single § a further number is read only when it has its own §. "
+              "A number with a hyphen right after the name is read as a section without the sign (\"pbl. 18-1\"), and a dot after a single § as a hyphen (\"§ 28.10\"). "
               "Chapters are listed and given as a range the same way (\"kapittel 17 til 20\"); a Roman number is read in capitals, and a range of them gives its two ends only. Only a heading the document itself calls a chapter is one. "
               "Words the reading stops at, such as a second law, are given in unread. "
               "A section that stands for a run of sections is not found by one number in the run.")
@@ -1568,10 +1569,11 @@ NORWEGIAN: dict[str, str] = {
     SEARCH_SIGN: ("Tegnet § søkes det ikke etter, og et tall finnes hvor som helst i teksten. "
                   "For å finne en paragraf etter nummer, slå opp på dokument og nummer."),
     CITE_READS: ("En henvisning leses som et dokuments navn og tegnet § med et paragrafnummer, eller «kapittel» med et kapittelnummer. Navnet er dokumentets tittel, tittelen uten navnet i parentes til "
-                 "slutt, navnet i parentesen, korttittelen eller forkortelsen etter tankestreken i den, eller id-en med LOV- eller FOR- foran dato og nummer. "
-                 "Et navn fra tittelen eller en parentes brukes bare når ingen dokumenter har det som korttittel eller id. Store og små bokstaver, punktum til slutt og en genitivs-s skilles ikke; ellers gjettes det ikke, og et navn som ikke er et "
+                 "slutt, navnet i parentesen, korttittelen eller forkortelsen etter tankestreken i den, eller id-en med LOV- eller FOR- foran dato og nummer. En kort kode i en forskrifts egen korttittel er også navnet, med eller uten mellomrom («SAK10»). "
+                 "Et navn fra tittelen eller en parentes brukes bare når ingen dokumenter har det som korttittel eller id. Store og små bokstaver, punktum til slutt og en genitivs-s skilles ikke, og et navn ingen dokumenter har slik det er skrevet, prøves med -lova for -loven eller omvendt, og med bindestreken i «plan- og»; ellers gjettes det ikke, og et navn som ikke er et "
                  "dokuments i bygget, gir ikke noe svar. Etter §§ kan henvisningen liste numre med komma og «og» og gi et spenn med «til» eller tankestrek; "
                  "et spenn er alle paragrafer fra den ene enden til den andre i dokumentets rekkefølge. Etter én § leses et nummer til bare når det har sin egen §. "
+                 "Et nummer med bindestrek rett etter navnet leses som en paragraf uten tegnet («pbl. 18-1»), og et punktum etter én § som en bindestrek («§ 28.10»). "
                  "Kapitler listes og gis som spenn på samme måte («kapittel 17 til 20»); romertall leses med store bokstaver, og et spenn av dem gir bare de to endene. Bare en overskrift dokumentet selv kaller et kapittel, regnes som et. "
                  "Ord som lesingen stopper ved, som en lov til, står i unread. "
                  "En paragraf som står for en rekke paragrafer, finnes ikke på ett nummer i rekken."),

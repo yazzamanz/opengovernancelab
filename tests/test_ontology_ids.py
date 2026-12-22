@@ -11,7 +11,7 @@ import pytest
 
 from ogl_ontology import ids
 from ogl_ontology.ids.legal import law_graph_id, parse_document_ref
-from ogl_ontology.ids.resolve_legal_ref import current_laws, main, resolve_legal_ref
+from ogl_ontology.ids.resolve_legal_ref import current_laws, main, resolve_legal_ref, resolve_legal_refs
 from public_services.model import service_id as connector_service_id
 from public_services.sources import fdk
 
@@ -405,8 +405,66 @@ def test_a_name_two_current_laws_share_is_not_resolved_to_either():
     assert resolve_legal_ref("fvl. § 28")["lov_id"] == "1967-02-10"   # the abbreviation is the act of 1967's alone
 
 
+# Wordings of a legal basis on DiBK's checklists for building permits (issue #339), and the section each names. An AI
+# session read the sections, and no lawyer has checked them (review_status: unreviewed; PR #330 has the whole key).
+DIBK_WORDINGS = {
+    "SAK 10 § 5-4 bokstav d": ("forskrift:2010-03-26-488", "5-4"),
+    "Sak 10 § 5-4": ("forskrift:2010-03-26-488", "5-4"),
+    "SAK10 § 11-4 sjette ledd": ("forskrift:2010-03-26-488", "11-4"),
+    "SAK10 § 3-1, A": ("forskrift:2010-03-26-488", "3-1"),
+    "SAK10 § 5-4 tredje ledd bokstav b, c, d, i og m": ("forskrift:2010-03-26-488", "5-4"),
+    "SAK10 § 5-4, tredje ledd, bokstav j": ("forskrift:2010-03-26-488", "5-4"),
+    "jf. SAK10 § 6-2": ("forskrift:2010-03-26-488", "6-2"),
+    "TEK 17 §9-9": ("forskrift:2017-06-19-840", "9-9"),
+    "TEK17 § 15-8 første ledd": ("forskrift:2017-06-19-840", "15-8"),
+    "TEK17 § 8-9.": ("forskrift:2017-06-19-840", "8-9"),
+    "TEK17 § 9-3 andre punktum": ("forskrift:2017-06-19-840", "9-3"),
+    "jf. TEK17 § 9-4": ("forskrift:2017-06-19-840", "9-4"),
+    "og TEK17 § 6-4 første ledd bokstav a, b og d.": ("forskrift:2017-06-19-840", "6-4"),
+    "og TEK17 § 8-3": ("forskrift:2017-06-19-840", "8-3"),
+    "pbl. 18-1 tredje ledd andre punktum": ("law:2008-06-27-71", "18-1"),
+    "pbl. 18-1 tredje ledd andre punktum.": ("law:2008-06-27-71", "18-1"),
+    "pbl. § 28.10": ("law:2008-06-27-71", "28-10"),
+    "pbl. § 21-4femte ledd andre punktum bokstav b": ("law:2008-06-27-71", "21-4"),
+    "Vegloven § 29": ("law:1963-06-21-23", "29"),
+    "Plan og bygningsloven § 12-14": ("law:2008-06-27-71", "12-14"),
+    "jf. Naturmangfoldloven-nml § 52": ("law:2009-06-19-100", "52"),
+    "og Naturmangfoldloven-nml § 53": ("law:2009-06-19-100", "53"),
+    "Forurensningsforskriften § 2-8 første ledd": ("forskrift:2004-06-01-931", "2-8"),
+}
+
+
+@pytest.mark.parametrize("ref", DIBK_WORDINGS)
+def test_the_wordings_of_the_building_permit_checklists_are_read(ref):
+    document, section = DIBK_WORDINGS[ref]
+    got = resolve_legal_ref(ref)
+    assert (got["status"], got["law_graph_id"], got["sections"]) == ("resolved", document, [section])
+
+
+def test_a_short_code_is_the_regulations_own_and_not_the_amending_acts():
+    from ogl_ontology.ids.citation import citation_names
+    own, _ = citation_names("forskrift", "2010-03-26-488", "Forskrift om byggesak (byggesaksforskriften)", "Byggesaksforskriften (SAK 10)")
+    assert {"sak10", "sak 10"} <= own
+    own, read = citation_names("forskrift", "2026-12-15-2879", "Forskrift om endring i forskrift om byggesak (byggesaksforskriften)", "Endr. i byggesaksforskriften (SAK 10)")
+    assert not {"sak10", "sak 10"} & own and "sak 10" in read
+
+
+def test_a_section_without_a_sign_is_read_in_a_text_only_right_after_a_name():
+    got = resolve_legal_refs("Søknad etter pbl. 18-1 tredje ledd og SAK10 § 5-4")
+    assert [(r["law_graph_id"], r["sections"], r["input"]) for r in got["refs"]] == [
+        ("law:2008-06-27-71", ["18-1"], "pbl. 18-1 tredje ledd"), ("forskrift:2010-03-26-488", ["5-4"], "SAK10 § 5-4")]
+    for text in ("barnehageloven 2-3 ganger i året", "KPA 2-1", "pbl. gjelder 2-3, og mer", "kommuneloven 2018-2019"):
+        assert resolve_legal_refs(text) == {"input": text, "refs": [], "unread": [text]}, text
+
+
+def test_what_the_checklists_leave_open_stays_open():
+    for ref in ("§ 21-3", "KPA § 2-1.2.1", "Kommuneplanens arealdel § 8", "Veiledning til SAK10 § 8-1"):
+        assert resolve_legal_ref(ref)["status"] == "unparsed", ref
+    assert resolve_legal_ref("Forvaltningsloven § 35")["status"] == "ambiguous_name"
+
+
 def test_a_name_no_current_law_has_stays_unparsed():
-    for ref in ("plan og bygningslov § 1", "loven § 3-2", "pbl 12-1", "plan- og bygningsloven", "§ 3-2"):
+    for ref in ("plan og bygningslov § 1", "loven § 3-2", "pbl 12", "plan- og bygningsloven", "§ 3-2"):
         got = resolve_legal_ref(ref)
         assert (got["status"], got["lov_id"], got["candidates"]) == ("unparsed", None, []), ref
 
