@@ -98,6 +98,12 @@ def main(argv: list[str]) -> int:
                       (f"/documents/{old}/changed-sections", {})]
             whole += [("/changed-sections", {"on": on, "limit": 200}) for on, table in (("forms", "form_link"), ("service-types", "service_type"), ("duties", "duty_candidate"))
                       if db.execute("SELECT 1 FROM sqlite_master WHERE name = ?", (table,)).fetchone()]
+    if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'section_change_marking'").fetchone():
+        # a section with an act that marks it while its note leaves the act out (issue #206), and one whose note names every act that marks it
+        for in_note in (0, 1):
+            found = db.execute('SELECT section_id FROM "section_change_marking" WHERE in_note = ? ORDER BY section_id LIMIT 1', (in_note,)).fetchone()
+            if found:
+                whole.append((f"/sections/{found[0]}/changes", {}))
     if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'supervision_power'").fetchone():
         most = db.execute('SELECT section_id FROM "supervision_power" GROUP BY section_id ORDER BY COUNT(*) DESC, section_id LIMIT 1').fetchone()
         power_section = most[0] if most else section   # a build may have the table and no row; the answers must still be the same
@@ -145,6 +151,8 @@ def main(argv: list[str]) -> int:
         elif (route, params) in whole:
             if any(mine.get(k) != theirs.get(k) for k in ("data", "caveats", "caveats_nb", "provenance", "statements")):
                 wrong.append(f"{route}: the answer differs")
+            if route.startswith("/sections/") and route.endswith("/changes") and mine.get("page") != theirs.get("page"):
+                wrong.append(f"{route}: the year from which every act marks its changes differs")
             if route in ("/catalogue-services", "/changed-sections", "/supervision-powers", "/reporting-duties", "/kor-duties") and mine["page"] != theirs["page"]:
                 wrong.append(f"{route} {params}: the page differs")
             if route == "/law-decisions" and any(mine["page"].get(k) != theirs["page"].get(k) for k in ("sessions_read", "law_decisions", "next_after")):

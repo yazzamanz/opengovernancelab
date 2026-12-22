@@ -42,3 +42,7 @@ On the packs of the same week, 27 of the 31 documents are tied to 298 sections w
 - **What is asked for.** One page at a time, with a pause of three seconds, about twelve minutes for a run with an empty cache. robots.txt disallows `/api/`, `/PrintPageAsPdfService/`, `/beta/`, `/gamlesider/` and `/ny-forside/`; the reader refuses every address outside `/regelverk-og-tilsyn/` and `/regelverkstolkninger/`.
 - **A page the reader does not know the form of stops the run**, and so does any answer but 200, 404, 410 and a redirect. A redirect is written down in `pages_moved` and never followed, since it could lead to any site. When Udir does not answer or answers 5xx, the page is asked for twice more, after 15 and 60 seconds.
 - **Approval.** The owner approved Udir as a source under the grant recorded on issue #191.
+
+## Where it runs
+
+The workflow `.github/workflows/publisher-documents.yml` runs `guidance` once a week and keeps the citations, without the pages' text, on the release `publisher-documents`. The portal's build reads that copy and never the site. [The note on the stored copy](../../../docs/lab/2026-12-22-stored-publisher-documents.md) says what it holds and how to run it by hand.

@@ -14,6 +14,8 @@ import json
 import re
 import subprocess
 import sys
+import tempfile
+import threading
 import zlib
 from collections.abc import Callable
 from typing import Any
@@ -27,14 +29,17 @@ _ESCAPES = {b"n": b"\n", b"r": b"\r", b"t": b"\t", b"b": b"\b", b"f": b"\f"}
 # A step down or up of more than this many points is a new line; a smaller one is a raised footnote number.
 _LINE_STEP = 6.0
 # What reading one file may cost, so that a small file made to grow is refused and not read for hours. Everything that can grow
-# faster than the file draws on the same sum: bytes unpacked or read again, letters in tables and on pages, pages, and links
-# times the words they are laid over. The largest of Nav's three veiledere, 25 pages, costs 2.5 million (22 Dec 2026).
+# faster than the file draws on the same sum: bytes unpacked or read again, letters in tables and on pages, pages, and for each
+# link the runs it is held against, its address and the letters it is laid over. The largest of Nav's three veiledere, 25 pages, costs
+# 2.3 million (22 Dec 2026).
 MOST_WORK = 20_000_000
 _PAGE_COST = 1_000
 # The budget holds only for costs someone thought of. So ``read_apart`` reads in a process of its own, which is stopped at these
 # limits whatever it is doing. The largest of the three veiledere takes under a second.
 MOST_SECONDS = 60
 MOST_MEMORY = 2_000_000_000
+# What the connector takes from that process, which limits only itself: bytes of its answer.
+MOST_ANSWER = 10_000_000
 _CODES = 65_536      # a code in a font of this kind has two bytes
 _LONGEST_LETTER = 16  # what one code may stand for: a ligature is two or three letters
 
@@ -365,7 +370,9 @@ def _page_links(file: _File, page: dict[str, Any], runs: list[tuple[float, float
             continue
         left, low, right, high = file.get(note["Rect"])
         file.spend(len(runs))
-        words = "".join(text for x, y, text in runs if left - 1 <= x < right and low <= y < high)
+        inside = [text for x, y, text in runs if left - 1 <= x < right and low <= y < high]
+        file.spend(len(action["URI"]) + sum(map(len, inside)))   # many links may be laid over the same long text, or name one long address
+        words = "".join(inside)
         out.append({"href": action["URI"].decode("utf-8", "strict"), "text": " ".join(words.split())})
     return out
 
@@ -385,14 +392,33 @@ def read_pdf(data: bytes) -> dict[str, list[Any]]:
 
 
 def read_apart(data: bytes) -> dict[str, list[Any]]:
-    """``read_pdf`` in a process of its own, stopped after ``MOST_SECONDS`` or at ``MOST_MEMORY`` bytes: the way to read a file from the net."""
+    """``read_pdf`` in a process of its own, stopped after ``MOST_SECONDS`` or at ``MOST_MEMORY`` bytes: the way to read a file from the net.
+
+    No more than ``MOST_ANSWER`` bytes of what it writes are taken in; its errors come the same way, so that one limit holds for both.
+    """
+    late = threading.Event()
+    with tempfile.TemporaryFile() as given:
+        given.write(data)
+        given.seek(0)
+        with subprocess.Popen([sys.executable, "-I", __file__, str(MOST_MEMORY)], stdin=given, stdout=subprocess.PIPE, stderr=subprocess.STDOUT) as reader:
+            clock = threading.Timer(MOST_SECONDS, lambda: (late.set(), reader.kill()))
+            clock.start()
+            try:
+                answer = reader.stdout.read(MOST_ANSWER + 1)
+                if len(answer) > MOST_ANSWER:
+                    raise NotReadable(f"the reader answered with more than {MOST_ANSWER} bytes")
+                reader.wait()
+            finally:
+                clock.cancel()
+                reader.kill()     # does nothing to one that has ended
+    if reader.returncode:
+        if late.is_set():
+            raise NotReadable(f"reading the file took more than {MOST_SECONDS} seconds")
+        raise NotReadable(answer.decode("utf-8", "replace").strip()[-300:] or f"the reader was stopped ({reader.returncode})")
     try:
-        done = subprocess.run([sys.executable, "-I", __file__, str(MOST_MEMORY)], input=data, capture_output=True, timeout=MOST_SECONDS, check=False)
-    except subprocess.TimeoutExpired as error:
-        raise NotReadable(f"reading the file took more than {MOST_SECONDS} seconds") from error
-    if done.returncode:
-        raise NotReadable(done.stderr.decode("utf-8", "replace").strip()[-300:] or f"the reader was stopped ({done.returncode})")
-    return json.loads(done.stdout)
+        return json.loads(answer)
+    except (ValueError, RecursionError) as error:
+        raise NotReadable(f"the reader's answer is not JSON: {type(error).__name__}") from error
 
 
 def _main() -> int:
