@@ -5,15 +5,15 @@ name: link-status
 # portal read what is kept here and ask no one.
 #
 # What is asked, and how, is in scripts/link_status.py: one request at a time per host with a pause, robots.txt first.
-# lovdata.no and regjeringen.no are never asked. No new
-# address is asked after three hours: Stortinget asks for five seconds between requests and has thousands. Those not reached
-# keep their answer from before and come first the next week.
+# lovdata.no and regjeringen.no are never asked. No new address is asked after three hours: Stortinget asks
+# for five seconds between requests and has thousands. Those not reached keep their answer from before and come first the next
+# week; the builds use no answer older than three weeks.
 #
 # The result is one file on the release "link-status" of this repository, not in the repository itself:
 #   link_status.jsonl.gz   one record per address: what answered, the day, and which pages carry it
 #
-# Dead links do not fail the job. It fails, and the file from before stands, when the list or the last check cannot be fetched or when most
-# addresses give no answer, which says more of the network here than of the sites.
+# Dead links do not fail the job. It fails, and the file from before stands, when the list or the last check cannot be
+# fetched or when most addresses give no answer, which says more of the network here than of the sites.
 
 on:
   schedule:

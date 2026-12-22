@@ -39,10 +39,11 @@ class Web:
     """A stand-in for the web: address -> the answer. Everything asked is written down; robots.txt is 404 where none is given."""
 
     def __init__(self, answers: dict):
-        self.answers, self.asked = answers, []
+        self.answers, self.asked, self.accepts = answers, [], []
 
-    def __call__(self, method, url, cookies) -> Reply:
+    def __call__(self, method, url, cookies, accept=link_status.ACCEPT) -> Reply:
         self.asked.append((method, url))
+        self.accepts.append(accept)
         answer = self.answers.get(url)
         if callable(answer):
             answer = answer(method)
@@ -62,10 +63,11 @@ A = "https://etat.example.no/skjema"
 
 
 @pytest.mark.parametrize("answer, verdict, status", [
-    (page("Skjema"), "ok", 200), (page("Borte", 404), "dead", 404), (page("Borte", 410), "dead", 410), (page("Feil", 400), "dead", 400),
+    (page("Skjema"), "ok", 200), (page("Borte", 404), "dead", 404), (page("Borte", 410), "dead", 410), (page("Feil", 400), "unclear", 400),
+    (page("Nei", 406), "unclear", 406), (page("For sent", 408), "unclear", 408), (page("Sperret", 451), "unclear", 451),
     (page("Nei", 401), "refused", 401), (page("Nei", 403), "refused", 403), (page("For mange", 429), "refused", 429), (page("Feil", 503), "error", 503),
-    (page("Beklager, siden finnes ikke"), "dead", 200), (page("Side ikke funnet - Etaten"), "dead", 200), (page("Denne siden fant vi ikke"), "dead", 200)])
-def test_a_dead_link_is_marked_and_so_is_every_other_answer(answer, verdict, status):
+    (page("Beklager, siden finnes ikke"), "unclear", 200), (page("Side ikke funnet - Etaten"), "unclear", 200), (page("Denne siden fant vi ikke"), "unclear", 200)])
+def test_only_404_and_410_are_dead_and_every_other_answer_has_its_own_word(answer, verdict, status):
     record, _ = ask(A, {A: answer})
     assert (record["verdict"], record["http_status"]) == (verdict, status)
 
@@ -97,10 +99,11 @@ def test_a_link_that_ends_at_the_front_page_is_not_ok():
     assert ask(front, {front: to(front + "/"), front + "/": page("Forsiden")})[0]["verdict"] == "ok"   # it pointed there itself
 
 
-def test_a_link_that_ends_at_the_sites_page_for_wrong_addresses_is_dead():
+def test_a_link_that_ends_at_the_sites_page_for_what_it_cannot_show_is_not_called_dead():
+    """Jernbanetilsynet's page of that name says «ikke tilgjengelig for øyeblikket», not that the form does not exist."""
     end = "https://etat.example.no:443/ugyldigskjema.aspx"
     record, _ = ask(A, {A: to(end), end: page("Etaten")})
-    assert (record["verdict"], record["http_status"], record["final_url"]) == ("dead", 200, "https://etat.example.no/ugyldigskjema.aspx")
+    assert (record["verdict"], record["http_status"], record["final_url"]) == ("unclear", 200, "https://etat.example.no/ugyldigskjema.aspx")
 
 
 def test_redirects_in_a_ring_end():
@@ -174,6 +177,28 @@ def test_head_first_then_get_for_a_page_or_when_head_is_refused():
     assert record["verdict"] == "ok" and [m for m, u in web.asked if u == pdf] == ["HEAD", "GET"]
     record, web = ask(A, {A: lambda method: page("", 404) if method == "HEAD" else page("Skjema")})
     assert record["verdict"] == "ok"                                                               # a 404 to HEAD alone is not dead
+
+
+@pytest.mark.parametrize("status", [401, 403, 429])
+def test_a_site_that_says_no_is_not_asked_again_for_the_address(status):
+    record, web = ask(A, {A: page("Nei", status)})
+    assert record["verdict"] == "refused" and [m for m, u in web.asked if u == A] == ["HEAD"]
+
+
+def test_a_site_that_says_too_many_gets_the_longest_pause():
+    slept = []
+    asker = link_status.Asker(Web({A: page("", 429), A + "/2": page("To")}), pause=1, sleep=slept.append, clock=lambda: 0.0)
+    assert [link_status.check(Link(u), asker)["verdict"] for u in (A, A + "/2")] == ["refused", "ok"]
+    assert slept == [1, link_status.LONGEST_DELAY, link_status.LONGEST_DELAY]
+
+
+@pytest.mark.parametrize("status", [405, 406])
+def test_a_site_that_dislikes_what_we_would_like_is_asked_once_more_for_anything(status):
+    said = iter([page("", 405), page("", status), page("Skjema")])
+    record, web = ask(A, {A: lambda method: next(said)})
+    assert record["verdict"] == "ok" and web.accepts[1:] == [link_status.ACCEPT] * 2 + ["*/*"]
+    record, web = ask(A, {A: page("", status)})
+    assert (record["verdict"], record["http_status"]) == ("unclear", status) and len(web.asked) == 4     # robots.txt, HEAD, GET, GET
 
 
 def test_a_host_that_has_needed_get_is_asked_once_for_its_next_pages_and_a_file_still_by_head():
@@ -369,7 +394,7 @@ def test_dead_links_do_not_fail_the_check_and_the_record_says_when_and_where(dis
     assert code == 0 and not any("lovdata" in url for _, url in web.asked)
     lines = [json.loads(line) for line in (tmp_path / "out" / "link_status.jsonl").read_text("utf-8").splitlines()]
     summary = json.loads((tmp_path / "out" / "link_status.json").read_text("utf-8"))
-    assert summary["verdicts"] == {"ok": 0, "dead": 6, "moved_home": 0, "error": 0, "refused": 0, "skipped": 1} and summary["addresses"] == len(lines) == 7
+    assert summary["verdicts"] == {"ok": 0, "dead": 6, "moved_home": 0, "unclear": 0, "error": 0, "refused": 0, "skipped": 1} and summary["addresses"] == len(lines) == 7
     record = next(r for r in lines if r["url"] == A)
     assert set(record) == {"url", "verdict", "http_status", "final_url", "page_title", "names_the_form", "why", "checked_on", "carried_by", "places"}
     assert record["places"] == 2 and record["carried_by"][1]["page"] == "#form/form:2" and record["checked_on"] == summary["checked_on"]
@@ -396,16 +421,22 @@ def test_the_build_reads_the_stored_check_and_says_how_old_it_is(tmp_path, monke
     monkeypatch.setattr(link_status, "download", lambda address: packed(STORED))
     assert link_status.read_stored("x", tmp_path, "2026-12-08") == 0
     assert json.loads((tmp_path / "link_status.jsonl").read_text("utf-8")) == STORED
-    assert "7 days ago:" in (said := capsys.readouterr().out) and "1 dead" in said
-    link_status.read_stored("x", tmp_path, "2026-12-29")
-    assert "OLD" in capsys.readouterr().out
-    # An address the last run did not reach keeps its day; the check itself is not old for that.
-    monkeypatch.setattr(link_status, "download", lambda address: packed(STORED, {**STORED, "url": A + "/2", "checked_on": "2026-12-26"}))
-    link_status.read_stored("x", tmp_path, "2026-12-29")
-    assert "check of 2026-12-26, 3 days ago" in (said := capsys.readouterr().out) and "OLD" not in said and "longest ago on 2026-12-01" in said
+    assert "between 7 and 7 days ago" in (said := capsys.readouterr().out) and "1 dead" in said
 
 
-def test_with_no_stored_check_the_build_goes_on_and_a_broken_one_stops_it(tmp_path, monkeypatch, capsys):
+def test_no_answer_older_than_three_weeks_is_used_one_by_one(tmp_path, monkeypatch, capsys):
+    """An address the weekly run has not reached keeps its earlier answer, which must not mark a link for ever."""
+    newer = {**STORED, "url": A + "/2", "checked_on": "2026-12-26"}
+    monkeypatch.setattr(link_status, "download", lambda address: packed(STORED, newer))
+    file = tmp_path / "link_status.jsonl"
+    for today, kept in (("2026-12-22", [STORED, newer]), ("2026-12-23", [newer])):   # 21 days, and 22
+        assert link_status.read_stored("x", tmp_path, today) == 0
+        assert [json.loads(line) for line in file.read_text("utf-8").splitlines()] == kept
+    assert "TOO OLD: 1 of 2" in capsys.readouterr().out
+    assert link_status.read_stored("x", tmp_path, "2027-12-23") == 0 and not file.exists()   # nothing left: the build is made without
+
+
+def test_with_no_stored_check_there_is_no_file_and_a_broken_one_is_an_error(tmp_path, monkeypatch, capsys):
     (tmp_path / "link_status.jsonl").write_text("from an earlier build", "utf-8")
     monkeypatch.setattr(link_status, "download", lambda address: None)
     assert link_status.read_stored("x", tmp_path, "2026-12-08") == 0
@@ -426,3 +457,5 @@ def test_the_workflow_holds_a_writing_token_only_where_it_stores_and_the_build_a
     script = (ROOT / "scripts" / "netlify_build.sh").read_text("utf-8")
     assert "link_status.py read" in script and "link_status.py check" not in script
     assert script.index("link_status.py read") < script.index("-m ogl_publish build")
+    # The check only adds marks: a stored copy that cannot be read does not hold back new law data.
+    assert re.search(r'link_status\.py read --out "\$LINKS" \|\| echo "NO LINK CHECK', script)

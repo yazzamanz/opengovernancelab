@@ -262,13 +262,14 @@ echo "$((${#publishers[@]} / 2)) of 5 sources go into the build"
 
 # What the outside links answered when they were last asked (issue #424). The build asks none of them: a weekly workflow
 # (.github/workflows/link-status.yml) does, and keeps one file on a release of this repository, which this step fetches.
-# With no file yet, the build says nothing of its links and its log says so. A file that cannot be fetched or is not whole
-# stops the script, since dead links would then be offered as working. However many links are dead, the build goes on.
+# An answer more than three weeks old is not used. With no file, or one that cannot be fetched or is not whole, the build
+# says nothing of its links and its log says so: the check only adds marks, and a day without them is better than a day
+# without new law data. However many links are dead, the build goes on.
 # Set OGL_LINKS_DIR to a folder that already holds link_status.jsonl to build without fetching it.
 step "what the outside links answered (the stored check)"
 LINKS="${OGL_LINKS_DIR:-$WORK/links}"
 if [ -z "${OGL_LINKS_DIR:-}" ]; then
-  "$PYTHON" scripts/link_status.py read --out "$LINKS"
+  "$PYTHON" scripts/link_status.py read --out "$LINKS" || echo "NO LINK CHECK IN THIS BUILD: the stored copy could not be read, so no link is marked" >&2
 fi
 links=()
 [ ! -s "$LINKS/link_status.jsonl" ] || links+=(--link-status "$LINKS/link_status.jsonl")

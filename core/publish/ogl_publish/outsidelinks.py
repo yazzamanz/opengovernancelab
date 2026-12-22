@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Any
 
 FILE = "data/outside_links.json"
-OWN_FILES = (FILE, "data/link_status.json", "data/links_not_working.json")
+OWN_FILES = (FILE, "data/link_status.json", "data/links_noted.json")
 PLACES_KEPT = 5
 
 
