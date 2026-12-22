@@ -91,7 +91,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     build.notes["decision_sheet"] = {
         "sheets": len(sheets), "shown": len(rows), "refused": sorted(refused, key=lambda r: r["id"]), "reviewed": 0,
         "what_the_gate_does_not_see": "whether an outside page says what the fact says it does, whether an analysis follows from its facts, whether a figure is the right one for the words around it, "
-                                      "a figure written in words, whether the named weakest point is the weakest, whether a course is missing, and whether a proposal is wise",
+                                      "a figure in words the list of them does not have, whether the named weakest point is the weakest, whether a course is missing, and whether a proposal is wise",
     }
 
 

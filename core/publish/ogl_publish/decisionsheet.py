@@ -13,7 +13,7 @@ file of drafts (``--model-drafts``). No model is called here or on the portal. T
   the build goes on.
 
 **What the gate cannot see.** Whether an outside page says what the fact says it does, whether an analysis follows from its
-facts, whether a figure is the right one for the words around it, a figure written in words ("førti prosent"), whether the
+facts, whether a figure is the right one for the words around it, a figure in words the list of them does not have, whether the
 named weakest point is the weakest, whether another course is missing, and whether a name in the text is a private
 person's. A person reads for those before the file is committed, and the text says that nobody has validated it.
 """
@@ -51,15 +51,23 @@ _VALUE = "value"  # a figure's own statement has its value at {value}
 _QUOTED = re.compile(r"«[^«»]*»")
 _MONTH = "januar|februar|mars|april|mai|juni|juli|august|september|oktober|november|desember"
 _YEAR = r"(?:19|20)\d\d"
+_UNIT = "kr|kroner|innbyggere|personer|pasienter|brukere|ansatte|årsverk|stillinger|timer|barn|elever|eldre|plasser|sykehjemsplasser|institusjonsplasser|boliger|senger"
 # A year is one only where it reads as one: after a word of time, alone or in a span, and with no thing to count after it.
 _YEARS = rf"\b(?i:i|fra|innen|til|mot|for|før|etter|siden|per|mellom|år|{_MONTH}) {_YEAR}(?:(?:\s?[–-]\s?|, ){_YEAR})*(?: (?:og|til) {_YEAR})?"
 _AFTER_YEAR = r"(?=\s*(?:$|[.,;:!?)»–-](?!\d)|(?:og|eller|men|til|fra|i|på|for|mot|med|av|ved|om|etter|før|enn|som|når|hvis|da|er|var|ble|blir|skal|vil|kan|må|har|hadde|ventes|koster|kostet)\b))"
 _PEOPLE = r"\b(?i:innbyggere|personer|pasienter|brukere|barn|unge|voksne|eldre|alle|dem|de)(?: (?:som er|på|over|under|mellom|fra))*"
 # The only digits a text may hold: a date, the number of an NOU, someone's age, a place in a law and a year.
 _ALLOWED = re.compile(rf"\b\d{{1,2}}\. (?:{_MONTH})\b(?: {_YEAR}\b)?|\bNOU {_YEAR}: \d+\b|{_PEOPLE} \d{{1,2}}(?: (?:til|og) \d{{1,2}})? år\b|\b\d{{1,2}} år og (?:eldre|yngre)\b"
-                      rf"|\b(?:LOV|FOR)-\d{{4}}-\d\d-\d\d(?:-\d+)?\b|§\s*\d+(?:-\d+)*(?:\s?[a-z]\b)?(?: nr\. \d+\b)?|\b\d{{1,2}}\. ledd\b|{_YEARS}\b{_AFTER_YEAR}")
+                      rf"|\b(?:LOV|FOR)-\d{{4}}-\d\d-\d\d(?:-\d+)?\b|§\s*\d{{1,3}}(?!\d)(?:-\d{{1,3}}(?!\d))*(?:\s?[a-z]\b)?(?: nr\. \d{{1,2}}\b)?|\b\d{{1,2}}\. ledd\b|{_YEARS}\b{_AFTER_YEAR}")
 # Words that set one option above the others. A fact may say what a source recommends; the sheet itself recommends nothing.
-_RANKS = re.compile(r"\banbefal\w*|\b(?:det|den) beste\b|\bbeste (?:valg|alternativ|løsning|tiltak)\w*|\b(?:valg|alternativ)\w* er best\b", re.IGNORECASE)
+_RANKS = re.compile(r"\banbefal\w*|\bbeste?\b(?! mulig)|\bå foretrekke\b|\bforetrekkes\b|\b(?:frem|fram)for\b|\bbedre enn\b(?! (?:i dag|før|nå)\b)", re.IGNORECASE)
+# A figure in words. Small numbers may count what is on the page ("to dyre tjenester"); an amount, a share or a count of people may not be told.
+_SMALL = "en|én|ett|to|tre|fire|fem|seks|sju|syv|åtte|ni|ti|elleve|tolv"
+_LARGE = r"(?:tretten|fjorten|femten|seksten|sytten|atten|nitten|tjue|tyve|tretti|tredve|førti|femti|seksti|sytti|åtti|nitti)(?:en|én|ett|to|tre|fire|fem|seks|sju|syv|åtte|ni)?"
+_WORD_FIGURES = re.compile(
+    rf"\b(?:prosent\w*|promille\w*|\w*hundre\w*|\w*tusen\w*|\w*million\w*|\w*milliard\w*|halvpart\w*|halvdel\w*|halvannen|halvannet|dusin\w*|\w*dobbel\w*|\w*doble\w*|\w*dobling\w*|halver\w*"
+    rf"|(?:to|tre|tredje|fire|fjerde|kvart|fem|femte|seks|sjette|sju|syv|sjuende|syvende|åtte|åttende|ni|niende|ti|tiende)de(?:l|ler|len|lene)|(?:{_SMALL}|{_LARGE}) av (?:{_SMALL}|{_LARGE})|{_LARGE}"
+    rf"|(?:{_SMALL}) (?:ganger|{_UNIT}))\b", re.IGNORECASE)
 
 
 @dataclass(frozen=True)
@@ -104,6 +112,11 @@ def _is_day(value: Any) -> bool:
 def loose_digits(text: str) -> list[str]:
     """The digits of ``text`` that are neither a figure's place nor a date, a year, an age, an NOU or a place in a law."""
     return re.findall(r"\d[\d,.]*", _ALLOWED.sub(" ", _PLACE.sub(" ", text)))
+
+
+def typed_figures(text: str) -> list[str]:
+    """The figures a text holds itself, in digits or in words, where it should name one of the build's."""
+    return loose_digits(text) + [m.group() for m in _WORD_FIGURES.finditer(_PLACE.sub(" ", text))]
 
 
 # --- the form: what is wrong with the sheet itself -------------------------------------------------------------------
@@ -157,9 +170,10 @@ def _statement_faults(where: str, s: Any, facts: Mapping[str, Any], kinds: tuple
         yield "form", f"{where}: the figure {strange[0]!r} is not among the statement's facts"
     if s["kind"] == "fakta" and any(isinstance(facts[n]["table"], str) and (f := _figures_of(facts[n])) and f.computed for n in figures if set(facts[n]) == FACTS["build"]):
         yield "form", f"{where}: a figure this project has worked out is an analysis, not a fact"
-    if s["kind"] != "fakta" and _RANKS.search(s["text"]):
+    told = s["kind"] == "fakta" and any(isinstance(facts.get(n), Mapping) and facts[n].get("from") == "source" for n in s["facts"])
+    if not told and _RANKS.search(s["text"]):  # what an outside source recommends may be told, as a fact and with the source named
         yield "form", f"{where}: sets one option above the others"
-    if loose_digits(s["text"]):
+    if typed_figures(s["text"]):
         yield "figure_typed_in", where
 
 
@@ -210,10 +224,12 @@ def _fact_faults(name: str, fact: Any) -> Iterator[tuple[str, str]]:
         yield "form", f"{where}: a figure of the build is named by table, key and column"
     elif kind == "build" and _figures_of(fact) is None:
         yield "form", f"{where}: a sheet cannot take a figure from {fact['table']}.{fact['column']}"
+    if kind != "source" and _RANKS.search(_QUOTED.sub(" ", fact["statement"])):
+        yield "form", f"{where}: sets one option above the others"
     if _PLACE.findall(fact["statement"]) != ([_VALUE] if kind == "build" else []):
         yield "form", f"{where}: {{value}} stands once in the statement of a figure of the build, and nowhere else"
     # The words of a law may hold a number when they stand in quotation marks: they are looked up in the section.
-    if loose_digits(_QUOTED.sub(" ", fact["statement"]) if kind == "section" else fact["statement"]):
+    if typed_figures(_QUOTED.sub(" ", fact["statement"]) if kind == "section" else fact["statement"]):
         yield "figure_typed_in", where
 
 
@@ -261,7 +277,7 @@ def form_faults(sheet: Any) -> list[tuple[str, str]]:
         out.append(("form", "unknowns: at least one, each with what is unknown and what it would change"))
     if out:
         return out
-    out += [("figure_typed_in", where) for where, text in _loose_texts(sheet) if loose_digits(text) or _PLACE.search(text)]
+    out += [("figure_typed_in", where) for where, text in _loose_texts(sheet) if typed_figures(text) or _PLACE.search(text)]
     out += [("form", f"{where}: sets one option above the others") for where, text in _loose_texts(sheet) if _RANKS.search(text)]
     if not _text(sheet["sections_sha256"]):
         out.append(("form", "sections_sha256: the checksum of the cited sections' text"))

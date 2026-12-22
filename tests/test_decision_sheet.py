@@ -11,7 +11,7 @@ import pytest
 from ogl_publish import decisionsheet
 from ogl_publish.api import NORWEGIAN, Api
 from ogl_publish.build import Build, Input
-from ogl_publish.decisionsheet import POINTS, fingerprint, form_faults, loose_digits, sections_fingerprint, written
+from ogl_publish.decisionsheet import POINTS, fingerprint, form_faults, loose_digits, sections_fingerprint, typed_figures, written
 from ogl_publish.export import export
 from ogl_publish.steps import decisionsheet as step
 from ogl_publish.steps import modeltext, servicecosts
@@ -135,6 +135,11 @@ def _lacks_a_point(s):
     ("form", lambda s: s.update(figures_sha256=None)),
     ("form", lambda s: s.update(sections_sha256=None)),
     ("form", lambda s: s["options"][0]["what"].update(text="Dette er det beste valget.")),
+    ("form", lambda s: s["why_now"][0].update(text="Vi anbefaler å dele med naboen.")),   # a fact that rests on a section
+    ("form", lambda s: s["facts"]["duty"].update(statement="Loven gjør det best å dele.")),
+    ("figure_typed_in", lambda s: s["options"][0]["against"].update(text="Førti prosent av to tusen brukere må flytte, dobbelt så mange som før.")),
+    ("figure_typed_in", lambda s: s["unknowns"][0].update(unknown="Om halvparten flytter.")),
+    ("figure_typed_in", lambda s: s["facts"]["plan"].update(statement="Kommunen skriver at tre av fire slutter.")),
     ("form", lambda s: s["options"][0].update(title="Anbefalt: del med naboen")),
     ("form", lambda s: (s["facts"]["net"].update(column="net_kroner_per_resident"), s["why_now"][0].update(facts=["net"]))),   # worked out, so no fact
     ("figure_typed_in", lambda s: s["why_now"][0].update(text="Det koster 12 millioner.")),
@@ -204,6 +209,18 @@ def test_two_sheets_with_one_id_stop_the_build(tmp_path: Path):
     assert failed(build_with(tmp_path, sheet(), sheet())) == ["decision sheet: no sheet is there twice"]
 
 
+def test_a_figure_in_words_is_a_figure_and_a_small_count_of_other_things_is_not():
+    for text in ("ti prosent", "tre av fire", "en av tretti", "halvparten", "en tredjedel", "to femdeler", "tjueto", "flere hundre", "ti brukere", "tre ganger så mye", "fordoblet", "to millioner"):
+        assert typed_figures(text), text
+    for text in ("to dyre tjenester samtidig", "en av kommunene", "en fordel for bydelen", "andelen", "en del av jobben", "de neste fire årene", "ventelisten", "betenkelig", "{net} mer"):
+        assert not typed_figures(text), text
+
+
+def test_a_fact_may_tell_what_an_outside_source_recommends():
+    assert form_faults(changed(lambda s: s["why_now"][1].update(text="Planen anbefaler å dele med naboen."))) == []
+    assert form_faults(changed(lambda s: s["options"][0]["against"].update(text="Det blir bedre enn i dag, og tjenesten skal være best mulig."))) == []
+
+
 def test_every_figure_a_sheet_may_name_is_a_column_of_its_table():
     tables = {t.name: t for t in servicecosts.TABLES}
     for name, kinds in decisionsheet.FIGURES.items():
@@ -213,7 +230,7 @@ def test_every_figure_a_sheet_may_name_is_a_column_of_its_table():
 def test_digits_that_are_no_figure_may_stand():
     for year in ("Slik er det i 2040.", "Tallene for 2025 og 2026 er like", "Planen gjelder fra 2026–2030.", "Mer i 2040 enn i dag", "Fram til 2030 og 2040, da", "I 2030 vil flere trenge plass", "Innbyggere over 80 år", "1. januar 2027"):
         assert not loose_digits(year), year
-    for count in ("2000 brukere", "I 2030 vil 2000 brukere trenge plass", "Det krever 2040 timer i uka", "2040 timer", "2010 sykehjemsplasser", "for 2000 brukere", "fra 2000 plasser", "Behovet er 2040.", "nr. 40", "under 10 år", "3 til 5 år", "i 2040 prosent"):
+    for count in ("2000 brukere", "I 2030 vil 2000 brukere trenge plass", "Det krever 2040 timer i uka", "2040 timer", "2010 sykehjemsplasser", "for 2000 brukere", "fra 2000 plasser", "Behovet er 2040.", "nr. 40", "§ 12345", "under 10 år", "3 til 5 år", "i 2040 prosent"):
         assert loose_digits(count), count
     assert not loose_digits("Fra 1. august 2027, etter § 3-2 a og LOV-2011-06-24-30 § 3-1, for dem over 80 år og dem på 80 år og eldre, sier NOU 2026: 12.")
     assert loose_digits("2027 innbyggere") and loose_digits("§ 3-1 gir 40 plasser") == ["40"]
