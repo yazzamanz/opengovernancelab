@@ -327,6 +327,13 @@ function commentLicence(body) {
     : (p.licence || "ikke oppgitt").replace(/\s*\(.*\)$/, "") + " (" + licenceNote(p.licence) + ").")) + fetchedOn(p)))];
   return [...sources, body.provenance.some(noLicence) ? "Lisens er ikke oppgitt." : null, ...grounds.map(g => "Teksten er gjengitt fordi " + g + "."), grounds.length ? OUR_READING : null].filter(Boolean).join(" ");
 }
+// The text over a block, and then its sources. Where the block shows the publisher's words, the sources are folded with the reason
+// they can be shown: the lines under the heading stay short, and the footer has the same in full.
+function introOf(body, ...words) {
+  const shown = body.data.some(r => r.comment || r.quote);
+  return [el("p", { class: "soft" }, words, shown ? null : commentLicence(body)),
+    shown ? el("details", { class: "more" }, el("summary", {}, "Kilde, og hvorfor vi kan gjengi teksten"), el("p", { class: "soft" }, commentLicence(body))) : null];
+}
 // The passage that names the section, in the body's own words, with the body's name, the date and the way to it (issue #456). It is
 // set as text and never changed. A part of a longer text has "…" at both ends and is called an extract, so it is not read as the whole.
 function quoteOf(r) {
@@ -349,8 +356,8 @@ function commentsOnly(body) {
   const rows = body.data;
   return el("section", { class: "group", id: "liste-kommentar", tabindex: "-1", "aria-label": issuersOf(rows) + " kommentar" },
     el("h3", {}, issuersOf(rows) + (rows.length > 1 ? " kommentarer " : " kommentar "), el("span", { class: "tag draft" }, "Direktoratets tolkning"), licenceNotConfirmed()),
-    el("p", { class: "soft" }, "Teksten under er direktoratets egen tolkning av paragrafen, med direktoratets egne ord, uendret og uforkortet. ",
-      "Den er ikke lovens tekst og ikke dette prosjektets syn. ", commentLicence(body)),
+    introOf(body, "Teksten under er direktoratets egen tolkning av paragrafen, med direktoratets egne ord, uendret og uforkortet. ",
+      "Den er ikke lovens tekst og ikke dette prosjektets syn. "),
     rows.map(c => el("article", { class: "comment" },
       el("p", {}, "Fra rundskrivet ", el("a", { href: c.page_url, rel: "noopener" }, c.rundskriv_title || c.rundskriv), c.chapter_heading ? ", " + c.chapter_heading : null, " · ",
         c.last_changed ? "Siste faglige endring " + day(c.last_changed) : "Siste faglige endring er ikke oppgitt", " · ",
@@ -380,8 +387,8 @@ function guidanceBlock(body) {
   const documents = documentsIn(body.data), found = body.data.some(r => r.link_basis === "cited_in_text");
   return el("section", { class: "group", id: "liste-veiledning", tabindex: "-1", "aria-label": "Rundskriv og veiledere som nevner paragrafen" },
     el("h3", {}, "Rundskriv og veiledere som nevner paragrafen (" + number(documents.length) + ") ", found ? notReviewed() : null, licenceNotConfirmed()),
-    el("p", { class: "soft" }, body.data.some(r => r.quote) ? "Sitatene er utgiverens egne ord, ikke lovens og ikke våre. " : "Dokumentene er utgiverens egne, og teksten står bare hos utgiveren. ",
-      found ? "Et program har funnet henvisningene i teksten; ingen har kontrollert dem. " : "", "Et dokument kan handle om paragrafen uten å stå her. ", commentLicence(body)),
+    introOf(body, body.data.some(r => r.quote) ? "Sitatene er utgiverens egne ord, ikke lovens og ikke våre. " : "Dokumentene er utgiverens egne, og teksten står bare hos utgiveren. ",
+      found ? "Et program har funnet henvisningene i teksten; ingen har kontrollert dem. " : "", "Et dokument kan handle om paragrafen uten å stå her. "),
     documents.map(pages => {
       const first = pages[0];
       return el("article", { class: "comment" },
@@ -402,12 +409,12 @@ function statementsBlock(body) {
   const line = r => el("li", {}, el("a", { href: r.document_url, rel: "noopener" }, r.rundskriv_title), " · " + (r.published ? day(r.published) : "uten dato"),
     " · " + (r.link_basis === "publisher_link" ? "utgiveren lenker til paragrafen" : "nevner «" + r.cited_as + "»"),
     r.section_changed_since ? el("div", { class: "soft" }, "Paragrafen er endret etter det (" + day(r.section_changed_since) + "). Uttalelsen kan gjelde den gamle ordlyden.") : null,
-    r.quote ? el("details", { class: "more" }, el("summary", {}, "Vis sitatet"), quoteOf(r)) : null);
+    r.quote ? el("details", { class: "more" }, el("summary", {}, "Vis sitatet" + (r.published ? " fra " + day(r.published) : "")), quoteOf(r)) : null);
   const older = rows.slice(STATEMENTS_SHOWN);
   return el("section", { class: "group", id: "liste-uttalelse", tabindex: "-1", "aria-label": "Tolkningsuttalelser som nevner paragrafen" },
     el("h3", {}, "Tolkningsuttalelser som nevner paragrafen (" + number(rows.length) + ") ", found ? notReviewed() : null, licenceNotConfirmed()),
-    el("p", { class: "soft" }, "Uttalelsene er svar fra " + [...new Set(rows.map(r => r.issuer))].join(" og ") + " på spørsmål om loven. Hvert svar gjelder det som ble spurt om, slik reglene var den dagen" + (rows.some(r => r.quote) ? ". Sitatene er setninger om loven, med organets egne ord. " : ", og teksten står bare hos utgiveren. "),
-      found ? "Et program har funnet henvisningene i teksten; ingen har kontrollert dem. " : "", "En uttalelse kan handle om paragrafen uten å stå her. ", commentLicence(body)),
+    introOf(body, "Uttalelsene er svar fra " + [...new Set(rows.map(r => r.issuer))].join(" og ") + " på spørsmål om loven. Hvert svar gjelder det som ble spurt om, slik reglene var den dagen" + (rows.some(r => r.quote) ? ". " : ", og teksten står bare hos utgiveren. "),
+      found ? "Et program har funnet henvisningene i teksten; ingen har kontrollert dem. " : "", "En uttalelse kan handle om paragrafen uten å stå her. "),
     el("ul", { class: "list" }, rows.slice(0, STATEMENTS_SHOWN).map(line)),
     older.length ? el("details", {}, el("summary", {}, "Vis " + number(older.length) + (older.length === 1 ? " eldre uttalelse" : " eldre uttalelser")), el("ul", { class: "list" }, older.map(line))) : null);
 }

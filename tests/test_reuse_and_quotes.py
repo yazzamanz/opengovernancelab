@@ -286,22 +286,25 @@ def test_the_page_shows_the_quote_with_its_source_and_says_the_ground_once():
     assert [a["attrs"]["href"] for q in (whole, part) for a in find(q, "a")] == [SITE + "#melding"] * 2
     words = text(block)
     assert words.count(GROUND) == 1 and "Kilde: Udir. Hentet fra utgiveren 22.12.2026. Lisens er ikke oppgitt. " + GROUND in words
+    [fold] = [d for d in find(block, "details") if GROUND in text(d)]
+    assert text(find(fold, "summary")[0]) == "Kilde, og hvorfor vi kan gjengi teksten" and "Sitatene er utgiverens egne ord" not in text(fold)
     assert "bare hos utgiveren" not in words and "Ikke validert" in words and "Ikke validert" not in text(whole)
 
 
 @needs_node
 def test_without_a_quote_the_page_has_no_box_and_no_ground():
     block = shown("commentsBlock", [(None, None)])
-    assert not find(block, "blockquote") and GROUND not in text(block) and "teksten står bare hos utgiveren" in text(block)
+    assert not find(block, "blockquote") and not find(block, "details") and "Kilde: Udir. Lisens: ikke oppgitt" in text(block) and GROUND not in text(block) and "teksten står bare hos utgiveren" in text(block)
     assert GROUND not in text(shown("commentedSections", [(None, None)]))
 
 
 @needs_node
 def test_a_letters_quote_is_folded_and_a_guides_is_open():
     letters = shown("commentsBlock", [(RULE, True), (None, None)], "nav_statements")
-    [fold] = find(letters, "details")
-    assert text(find(fold, "summary")[0]) == "Vis sitatet" and RULE in text(fold) and "Utdrag. Utdanningsdirektoratet, 11.3.2026" in text(fold)
-    assert not find(shown("commentsBlock", [(RULE, False)]), "details")
+    [sources, fold] = find(letters, "details")
+    assert GROUND in text(sources) and text(find(fold, "summary")[0]) == "Vis sitatet fra 11.3.2026" and RULE in text(fold) and "Utdrag. Utdanningsdirektoratet, 11.3.2026" in text(fold)
+    [guide] = [q for q in find(shown("commentsBlock", [(RULE, False)]), "li") if find(q, "blockquote")]
+    assert not find(guide, "details")
 
 
 def test_the_page_has_words_for_every_ground():
