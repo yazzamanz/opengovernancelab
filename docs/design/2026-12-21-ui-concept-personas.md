@@ -223,7 +223,7 @@ The KI block:
 - **Keeps minority positions.** A summary of many voices has a part "Syn som skiller seg ut", listed apart and never folded away by default.
 - **Decides nothing.** It has no button that changes data. Its only actions are "Si hva som stemmer og ikke stemmer" (the report form, kind "Faglig vurdering") and copy.
 - **Keeps counts apart from scores.** A model's ranking or score is never in the same column, tile or chart as a measured count; its column head says "Modellens rangering".
-- **Travels with its mark.** "Kopier som notat" puts the head line before and after the block's text.
+- **Travels with its mark.** The copied note (short or whole) puts the head line before and after the block's text.
 - **Is announced.** It is a `section` with a label such as "Forslag fra KI, ikke validert", so a screen reader says it before the text.
 - **Fails closed.** The block draws only when the row has `generated_by` and `review_status: unreviewed`; without them it draws nothing, and a test holds that. New model text also waits for the citation gate in issue #256.
 
