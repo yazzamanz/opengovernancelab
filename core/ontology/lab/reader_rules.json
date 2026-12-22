@@ -102,6 +102,18 @@
      "rules": "15e4ed53bedc8b2b8878362dbc0723ad1da853ca8602c1d2f58188ab1fa92dae"
     }
    ]
+  },
+  "section_cited_in_guidance": {
+   "rules_start_at": [
+    "Names",
+    "read"
+   ],
+   "versions": [
+    {
+     "method_version": 1,
+     "rules": "2cecef11dc48d1c22127a95814a85a6779738c5aaa14b5a9a958d2dd3d2998a1"
+    }
+   ]
   }
  }
 }
