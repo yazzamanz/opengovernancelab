@@ -37,6 +37,7 @@ Path, type, status, date, and related issues and pull requests. The convention i
 | [docs/lab/2026-12-22-guidance-links.md](lab/2026-12-22-guidance-links.md) | lab | proposed | 2026-12-22 | issues #152, #191 |
 | [docs/lab/2026-12-22-kor-register.md](lab/2026-12-22-kor-register.md) | lab | proposed | 2026-12-22 | issues #122, #235; PRs #371, #400 |
 | [docs/lab/2026-12-22-reporting-duties.md](lab/2026-12-22-reporting-duties.md) | lab | proposed | 2026-12-22 | issues #122, #235, #254; PR #371 |
+| [docs/lab/2026-12-22-sources-kept-and-shown.md](lab/2026-12-22-sources-kept-and-shown.md) | lab | proposed | 2026-12-22 | issues #429, #73, #74, #75, #76, #121, #235; PR #428 |
 | [docs/lab/2026-12-22-kinds-of-duty.md](lab/2026-12-22-kinds-of-duty.md) | lab | proposed | 2026-12-22 | issues #122, #198, #217, #234, #271 |
 | [docs/lab/2026-12-22-supervision-powers.md](lab/2026-12-22-supervision-powers.md) | lab | proposed | 2026-12-22 | issues #122, #234; PR #359 |
 | [docs/lab/2026-12-22-duty-indicators-and-kostra.md](lab/2026-12-22-duty-indicators-and-kostra.md) | lab | proposed | 2026-12-22 | issues #122, #232, #233 |

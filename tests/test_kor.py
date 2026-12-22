@@ -227,3 +227,15 @@ def test_a_licence_flag_the_records_do_not_carry_stops_the_build(tmp_path: Path,
 def test_the_build_script_reads_the_register_before_the_build():
     script = (ROOT / "scripts/netlify_build.sh").read_text("utf-8")
     assert script.index("-m kor duties") < script.index("kor-links\" \"$PACKS") < script.index("-m ogl_publish build")
+
+
+def test_deadlines_content_and_the_registers_own_words_are_kept(tmp_path: Path):
+    run(tmp_path, source([item(
+        rapporteringstyper={"periodisk": {"rapporteringshyppighet": 4.0, "tidsfrister": [{"maaned": 4, "dag": 22}, {"maaned": 1, "dag": 22}], "beskrivelse": "Kvartalsvis"}},
+        rapporteringsinnhold={"innhold": [{"kode": "OKONOMI", "beskrivelse": "Økonomi"}], "annetInnhold": "Data om prøving"}, vedleggskrav="Rapport",
+        datakilde={"_embedded": {"datakilder": [{"dataeier": "Kommunen", "datasett": "Regnskap"}, {"dataeier": "Kommunen"}]}},
+        medium={"kode": "ELEKTRONISK", "beskrivelse": "Elektronisk"}, nettadresser=["example.org/skjema"])]))
+    (duty,) = lines(tmp_path / "kor_duties.jsonl")
+    assert (duty["deadlines"], duty["timing_as_written"], duty["asks_for"], duty["asks_for_as_written"]) == (["01-22", "04-22"], "Kvartalsvis", ["Økonomi"], "Data om prøving")
+    assert (duty["attachments_as_written"], duty["reuses"], duty["medium"]) == ("Rapport", ["Regnskap", "Kommunen"], "Elektronisk")
+    assert duty["web_addresses"] == ["https://example.org/skjema"] and duty["register_page"].endswith("/oppslag/rapporteringsplikter/u-1")

@@ -22,7 +22,7 @@ from typing import Any
 
 from ..build import Build
 from ..tables import Column, Table
-from .forms import COVERS, _lines, records_sha256  # noqa: F401  (the time of fetching is left out of the checksum in the same way)
+from .forms import COVERS, _lines, live_address, records_sha256  # noqa: F401  (the time of fetching is left out of the checksum in the same way)
 
 DUTIES, LINKS = INPUTS = ("kor_duties", "kor_links")
 # The register holds 79 on 22 December 2026. Far fewer means that it was not read whole.
@@ -42,12 +42,21 @@ KOR_DUTY = Table(
         Column("areas", "json", nullable=False, description="the register's areas"),
         Column("how_it_comes", "json", nullable=False, description="periodic, event or application"),
         Column("times_per_year", "real", description="for a periodic duty, as the register states it"),
+        Column("deadlines", "json", nullable=False, description="the deadlines in a year, as month-day"),
+        Column("timing_as_written", description="more on when it is sent in, in the register's free text"),
+        Column("asks_for", "json", nullable=False, description="the register's kinds of information asked for"),
+        Column("asks_for_as_written", description="other information asked for, in the register's free text"),
+        Column("attachments_as_written", description="attachments it requires, in the register's free text"),
+        Column("reuses", "json", nullable=False, description="the data sources the register names for the duty"),
+        Column("medium", description="electronic, on paper or both, in the register's words"), Column("audience_note", description="more on whom it falls on, in the register's free text"),
         Column("organisation_forms", "json", nullable=False, description="how many units of each kind the register says it falls on: KOMM kommuner, FYLK fylkeskommuner, KF and FKF their companies"),
         Column("minutes_electronic", "integer", description="the register's estimate of the minutes one electronic submission takes; 0 can mean that none is stated"),
         Column("minutes_paper", "integer", description="the same on paper"),
         Column("submissions_per_year", "integer", description="as the body wrote it: some give the sum for the country, some what one kommune sends. Not to be multiplied into a total"),
         Column("other_basis", "json", nullable=False, description="a basis that is not a law, such as a budget decision"),
-        Column("web_address", description="the first web address the register gives"),
+        Column("web_address", description="the first web address the register gives that is not known to be dead; when all are, the first"),
+        Column("web_link_not_found_on", description="the day that address was tried and answered 404 or 410; empty when it did not"),
+        Column("register_page", description="the duty's page in the register, for a person to read"),
         Column("approved_on", description="the day the register last approved the entry"),
         Column("source_uri", nullable=False, description="the duty's address in the register's API"),
         Column("legal_bases", "integer", nullable=False), Column("legal_bases_in_the_packs", "integer", nullable=False),
@@ -103,7 +112,8 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
         "id": d["id"], "title": d["name"], "number": d["number"], "owner_name": d["owner"]["name"], "owner_organisation_number": d["owner"]["id"], "purpose": d["purpose"],
         "areas": d["areas"], "how_it_comes": d["how_it_comes"], "times_per_year": d["times_per_year"], "organisation_forms": d["organisation_forms"],
         "minutes_electronic": d["minutes_electronic"], "minutes_paper": d["minutes_paper"], "submissions_per_year": d["submissions_per_year"],
-        "other_basis": d["other_basis"], "web_address": (d["web_addresses"] or [None])[0], "approved_on": d["approved_on"], "source_uri": d["uri"],
+        "other_basis": d["other_basis"], **live_address(d), "register_page": d.get("register_page"), **{k: d.get(k) or [] for k in ("deadlines", "asks_for", "reuses")},
+        **{k: d.get(k) for k in ("timing_as_written", "asks_for_as_written", "attachments_as_written", "medium", "audience_note")}, "approved_on": d["approved_on"], "source_uri": d["uri"],
         "legal_bases": stated[d["id"]], "legal_bases_in_the_packs": landing[d["id"]],
     } for d in duties))
     build.add(KOR_LINK, rows)

@@ -1640,7 +1640,7 @@ KOR_FIGURES = ("The minutes are the register's estimate of the time one submissi
                "one kommune sends. The two must not be multiplied, or summed over rows, into the time kommuner use on reporting.")
 KOR_STATEMENTS = {"link_class": "asserted", "review_status": None,
                   "meaning": "stated by the register itself; target_status says whether the document named is in Lovdata's packs"}
-_KOR_JSON = ("areas", "how_it_comes", "organisation_forms", "other_basis")
+_KOR_JSON = ("deadlines", "asks_for", "reuses", "areas", "how_it_comes", "organisation_forms", "other_basis")
 
 
 def kor_duties_of(db: sqlite3.Connection) -> list[dict[str, Any]]:

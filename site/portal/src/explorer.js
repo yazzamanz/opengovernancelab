@@ -141,6 +141,7 @@ async function section(id) {
   const areas = await api("/sections/" + enc(id) + "/service-areas").catch(() => null);   // null when the build has no service areas; an empty list for nearly every section
   const comments = await api("/sections/" + enc(id) + "/comments").catch(() => null);   // null when the build has no comments from rundskriv; an empty list for most sections
   const commented = comments && comments.data.length ? comments : null;
+  const [korHere, reportingHere] = await Promise.all(["/kor-duties", "/reporting-duties"].map(path => api("/sections/" + enc(id) + path).catch(() => null)));   // null when the build has none
   const s = body.data, d = s.document;
   const name = sectionNameWithTitle(s.number, s.title), law = docName(d.title, d.short_title);
   const title = sectionLabel(s.number, s.title, "Artikkel ");
@@ -225,6 +226,8 @@ async function section(id) {
       el("h3", {}, "Kandidat: kan legge en plikt på kommunen ", notReviewed()),
       el("p", { class: "soft" }, "Et program har funnet ord som «kommunen skal» i paragrafen. Ingen person har validert at den legger en plikt på kommunen. ", link("duties-doc/" + enc(s.document_id || d.id), "Se alle kandidatene i " + (d.kind === "law" ? "loven" : "forskriften"))),
       el("ul", { class: "list" }, duty.data.map(dutyItem)), caveats(duty)) : null,
+    korHere && korHere.data.length ? korList("Rapporteringsplikter som oppgir paragrafen som hjemmel", korHere) : null,
+    reportingHere && reportingHere.data.length ? reportingOnSection(reportingHere) : null,
     types && types.data.length ? el("section", { class: "group", id: "liste-tjenestetype", "aria-label": "Tjenester lest ut av paragrafen" },
       el("h3", {}, "Tjenester prosjektet har lest ut av paragrafen (" + number(types.data.length) + ") ", notReviewed()),
       el("p", { class: "soft" }, "Et utkast skrevet av en KI-økt ut fra lovteksten. Ingen som kjenner fagfeltet, har validert det. ", link("service-types", "Se hele listen")),
@@ -274,6 +277,7 @@ async function documentView(id) {
   const origin = await api("/documents/" + enc(id) + "/origin").catch(() => null);   // null when the build does not know where acts came from
   const comments = await api("/documents/" + enc(id) + "/comments").catch(() => null);   // null when the build has no comments from rundskriv
   const commented = comments && comments.data.length ? comments : null;
+  const korHere = await api("/documents/" + enc(id) + "/kor-duties", { limit: 200 }).catch(() => null);   // null when the build does not have the register
   visit(short(docName(d.title, d.short_title), 30));
   const sectionList = el("ul", { class: "list" });
   const addSections = b => sectionList.append(...b.data.map(s => el("li", {}, link("section/" + enc(s.id), sectionLabel(s.number, s.title)),
@@ -329,6 +333,7 @@ async function documentView(id) {
       carried.length ? [el("p", {}, el("span", { class: "tag strong" }, "Dokumentet sier selv at det gjennomfører"), " (EØS-henvisning i hodet, eller «gjelder som forskrift/lov»)"), el("ul", {}, carried.map(actItem))] : null,
       named.length ? [el("p", {}, el("span", { class: "tag" }, "Nevnt"), " (også endringsrettsakter)"), el("ul", {}, named.map(actItem))] : null, caveats(acts)] : null,
     skjema.length ? formsList("liste-skjema", "Skjemaer som oppgir dokumentet eller en paragraf i det som hjemmel", onDocument.data, onDocument) : null,
+    korHere && korHere.data.length ? korList("Rapporteringsplikter for kommuner som oppgir dokumentet eller en paragraf i det", korHere) : null,
     commented ? commentedSections(commented) : null,
     ...inBlock, caveats(incoming));
   foot(body, onDocument, origin, commented && someOf(commented, commented.data));
@@ -375,5 +380,6 @@ const beforeOrigin = act => /^law:\d{4}-/.test(act || "") && Number(act.slice(4,
 function originLine(o) {
   return el("div", { class: "soft" }, o.named.flatMap((n, i) => [i ? " · " : "", n.url ? el("a", { href: n.url, rel: "noopener" }, n.text) : n.text]),
     o.proposed_by ? " · fremmet av " + o.proposed_by : "",
+    o.handling ? " · " + o.handling.replace(/\.$/, "") : "",
     o.has_case ? [" · ", link("law-decision/" + enc(o.law_decision_id), "Følg saken i Stortinget")] : "");
 }

@@ -6,9 +6,9 @@ Reads every published form in Brønnøysund's Oppgaveregisteret from its open AP
 ``oppgaveregisteret_forms.jsonl``, ``oppgaveregisteret_legal_links.jsonl`` and
 ``oppgaveregisteret.manifest.json``. The links file has the shape ``core/ontology/lab/run_asserted.py`` reads.
 
-    python -m oppgaveregisteret check-links data/derived/services/oppgaveregisteret_forms.jsonl
+    python -m oppgaveregisteret check-links oppgaveregisteret_forms.jsonl kor_duties.jsonl
 
-Asks every web address in the forms file once and writes those that are not found to ``data/not_found.json`` in this
+Asks every web address in the files once (KOR's duties have theirs written the same way) and writes those that are not found to ``data/not_found.json`` in this
 package. It takes some minutes and is run by hand; a build reads the kept file (see ``links_check``).
 
 Exit codes: 0 all hard checks pass; 1 a hard check failed (files are still written, with ``ok: false``);
@@ -139,12 +139,12 @@ def main(argv: list[str] | None = None) -> int:
     one = commands.add_parser("forms", help="every published form and its stated legal basis")
     one.add_argument("--out", type=Path, required=True)
     one.add_argument("--retrieved-at")
-    links = commands.add_parser("check-links", help="ask every web address in a forms file once, and keep those that are not found")
-    links.add_argument("forms", type=Path)
+    links = commands.add_parser("check-links", help="ask every web address in the files once, and keep those that are not found")
+    links.add_argument("files", type=Path, nargs="+", help="oppgaveregisteret_forms.jsonl, and kor_duties.jsonl from the kor connector")
     links.add_argument("--out", type=Path, default=links_check.KEPT)
     args = parser.parse_args(argv)
     if args.command == "check-links":
-        rows = [json.loads(line) for line in args.forms.read_text("utf-8").splitlines() if line.strip()]
+        rows = [json.loads(line) for file in args.files for line in file.read_text("utf-8").splitlines() if line.strip()]
         found = links_check.check((a for r in rows for a in r["web_addresses"]), datetime.now(timezone.utc).strftime("%Y-%m-%d"))
         args.out.write_text(json.dumps(found, ensure_ascii=False, indent=1) + "\n", "utf-8")
         print(f"{len(found['not_found'])} of {found['addresses_asked']} addresses are not found")

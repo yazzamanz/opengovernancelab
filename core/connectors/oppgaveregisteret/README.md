@@ -41,7 +41,7 @@ Is `antallPrAar` for the whole country, and not what one business sends? 428 for
 ## Dead web addresses
 
 ```bash
-python -m oppgaveregisteret check-links data/derived/services/oppgaveregisteret_forms.jsonl
+python -m oppgaveregisteret check-links oppgaveregisteret_forms.jsonl kor_duties.jsonl
 ```
 
 This asks each address once (one at a time per host, half a second between, never lovdata.no) and keeps those that answer 404 or 410 in `oppgaveregisteret/data/not_found.json`. On 22 December 2026 it was 274 of 748 addresses, and 244 forms had no other address. A login page, a refusal or no answer is not counted as dead. A sample of 81 was asked again as a browser would, and all 81 were still 404. Run it again now and then, and commit the file.

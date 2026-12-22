@@ -33,6 +33,7 @@ function basisItem(l) {
     : l.target_status === "not_in_current_pack" ? el("span", { class: "tag warn" }, "ikke i datagrunnlaget") : el("span", { class: "tag warn" }, "hjemmelen kunne ikke leses");
   return el("li", {}, status, target, l.to_id && l.to_kind !== "section" && l.section_number ? el("span", { class: "soft" }, " (oppgir § " + l.section_number + ", som ikke er plassert på en paragraf)") : null,
     el("div", { class: "soft" }, "Registeret skriver: ", [l.title_as_written, l.reference_as_written].filter(Boolean).join(", ") || "ingenting", l.may_be_a_span ? " · kan være et spenn av paragrafer, som ikke er regnet ut" : "",
+      l.title_names_another_document ? " · tittelen registeret skriver, har ingen ord felles med tittelen på dokumentet koden peker på" : "",
       !l.to_id && l.target_url ? [" · ", el("a", { href: l.target_url, rel: "noopener" }, "åpne adressen hos Lovdata")] : null));
 }
 const dayMonth = d => { const [m, n] = d.split("-").map(Number); return n + ". " + ["januar", "februar", "mars", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "desember"][m - 1]; };
@@ -277,7 +278,7 @@ async function dutiesView(asked) {
     el("p", { class: "overline" }, words.over), el("h1", { class: "small" }, words.title),
     el("p", { class: "lead" }, number(body.page.candidates) + " paragrafer i " + number(body.page[words.total]) + " " + words.plural + " er funnet av et program som leter etter «kommunen skal», «kommunestyret skal», «barnevernstjenesten skal» og lignende. Ingen av dem er validert av en person. Listen er et utkast til gjennomgang, ikke en oversikt over pliktene." + (words.misses || "")),
     el("p", {}, "Vis: ", kind === "law" ? el("strong", {}, "lover") : link(DUTY_KIND.law.address, "lover"), " · ", kind === "forskrift" ? el("strong", {}, "sentrale forskrifter") : link(DUTY_KIND.forskrift.address, "sentrale forskrifter")),
-    el("p", {}, link("supervision", "Se paragrafer som kan gi staten tilsyn med kommunen")), reviewIt(), caveats(body), dutyKinds(body.page), dutyCounts(kind, body.page), el("h2", { class: "small" }, kind === "law" ? "Lov for lov" : "Forskrift for forskrift"), wrap);
+    el("p", {}, link("supervision", "Se paragrafer som kan gi staten tilsyn med kommunen"), " · ", link("reporting", "Se hva kommunen skal rapportere")), reviewIt(), caveats(body), dutyKinds(body.page), dutyCounts(kind, body.page), el("h2", { class: "small" }, kind === "law" ? "Lov for lov" : "Forskrift for forskrift"), wrap);
   foot(body);
 }
 async function dutiesDocument(id) {
@@ -337,6 +338,84 @@ async function supervisionView() {
     el("p", { class: "lead" }, number(sections) + " paragrafer i " + number(body.page.laws) + " lover er funnet av et program som leter etter ord om tilsyn, pålegg, mulkt og gebyr der en kommune eller fylkeskommune er nevnt. Ingen av dem er validert av en person."),
     supervisionMisses(general.page.rows), reviewIt(), supervisionLists(body.data), supervisionCaveats(body),
     el("p", {}, link("duties", "Se paragrafer som kan legge en plikt på kommunen")));
+  foot(body);
+}
+
+// ---- reporting duties on kommuner: the register's own (KOR), and sections of law found by this project's program (issues #235, #429) ----
+const KOR_COMES = { periodic: "fast", event: "ved en hendelse", application: "ved en søknad" };
+const KOR_ON = { KOMM: "kommuner", FYLK: "fylkeskommuner", KF: "kommunale foretak", FKF: "fylkeskommunale foretak" };
+const korOn = r => Object.keys(KOR_ON).filter(k => r.organisation_forms[k]);
+const korMinutes = r => r.minutes_electronic || r.minutes_paper || null;   // 0 can mean that no time is stated
+const korTime = r => [r.minutes_electronic ? minutesWords(r.minutes_electronic) + (r.minutes_paper ? " elektronisk" : "") : "", r.minutes_paper ? minutesWords(r.minutes_paper) + " på papir" : ""].filter(Boolean).join(", ") || "ikke oppgitt";
+const korOften = r => r.times_per_year ? timesWords(r.times_per_year) : r.how_it_comes.map(h => KOR_COMES[h] || h).join(", ") || "ikke oppgitt";
+const korBases = r => [...new Set(r.legal_basis.map(b => b.to_document_title ? docName(b.to_document_title, b.to_document_short_title) : b.title_as_written).filter(Boolean))].join("; ");
+function korList(heading, body) {   // the duties that state a section or a document, on its own page
+  return el("section", { class: "group", id: "liste-kor", tabindex: "-1", "aria-label": heading }, el("h3", {}, heading + " (" + number(body.data.length) + (body.page && body.page.next_after ? "+" : "") + ")"),
+    el("p", { class: "soft" }, "Fra Kommunalt rapporteringsregister (KOR). Registeret oppgir selv hjemmelen. ", link("reporting", "Se alle rapporteringspliktene"), "."),
+    el("ul", { class: "list" }, body.data.map(r => el("li", {}, link("kor-duty/" + enc(r.id), r.title), el("div", { class: "soft" }, [r.owner_name, korTime(r) === "ikke oppgitt" ? "" : korTime(r) + " per innsending", korOften(r)].filter(Boolean).join(" · "))))), caveats(body));
+}
+const ASKS_FOR = { report: "rapport, data eller melding", document: "dokumentasjon", register: "register" };
+const RECIPIENT = { state: "staten", own_council: "eget kommunestyre eller fylkesting" };
+const asksWords = r => r.asks_for.map(a => ASKS_FOR[a] || a).join(", ");
+const recipientWords = r => [...new Set(r.statements.map(s => s.recipient_as_written).filter(Boolean))].join(", ") || r.recipients.map(a => RECIPIENT[a] || a).join(", ");
+const reportingSentences = r => el("ul", { class: "plain" }, [...new Set(r.statements.map(s => s.sentence))].map(s => el("li", {}, "«" + s + "»")));
+function reportingOnSection(body) {
+  return el("section", { class: "group", id: "liste-rapportering", "aria-label": "Kandidat: krav om rapportering" }, el("h3", {}, "Kandidat: kan kreve at kommunen rapporterer eller dokumenterer ", notReviewed()),
+    body.data.map(r => [el("p", {}, "Ber om: " + asksWords(r) + (recipientWords(r) ? ". Mottaker etter ordene: " + recipientWords(r) : "") + "."), reportingSentences(r)]), el("p", {}, link("reporting", "Se alle paragrafene")), caveats(body));
+}
+async function reportingView() {
+  const none = () => null, [kor, drafts] = await Promise.all([everyRow("/kor-duties").catch(none), everyRow("/reporting-duties").catch(none)]);
+  if (!kor && !drafts) throw new Error("Dette bygget har ingen rapporteringsplikter");
+  visit("Rapportering fra kommunen");
+  const choice = (id, label, values, words) => { const s = el("select", { id }, el("option", { value: "" }, "Alle"), values.map(v => el("option", { value: v }, words ? words[v] : v))); return [s, el("label", { for: id }, label, s)]; };
+  const sorted = list => [...new Set(list.filter(Boolean))].sort((a, b) => a.localeCompare(b, "nb"));
+  const registered = () => {
+    const rows = kor.data, [body, bodyLabel] = choice("kor-etat", "Etat", sorted(rows.map(r => r.owner_name))), [area, areaLabel] = choice("kor-omrade", "Område", sorted(rows.flatMap(r => r.areas)));
+    const [who, whoLabel] = choice("kor-hvem", "Gjelder", Object.keys(KOR_ON).filter(k => rows.some(r => r.organisation_forms[k])), KOR_ON);
+    const table = dataTable("Rapporteringspliktene i Kommunalt rapporteringsregister. Velg en overskrift for å sortere.", [
+      { head: "Plikt", value: r => r.title, cell: r => link("kor-duty/" + enc(r.id), r.title) }, { head: "Etat", value: r => r.owner_name }, { head: "Område", value: r => r.areas.join(", ") },
+      { head: "Tid per innsending", number: true, value: korMinutes, cell: korTime }, { head: "Ganger i året", number: true, value: r => r.times_per_year, cell: korOften }, { head: "Frist", value: r => r.deadlines.join(" "), cell: r => r.deadlines.map(dayMonth).join(", ") }, { head: "Oppgitt hjemmel", value: korBases }],
+      rows, { id: "kor", label: "Avgrens på plikt eller lov", hint: "f.eks. barnevern", extra: [bodyLabel, areaLabel, whoLabel],
+        keep: r => (!body.value || r.owner_name === body.value) && (!area.value || r.areas.includes(area.value)) && (!who.value || r.organisation_forms[who.value] > 0) });
+    for (const s of [body, area, who]) s.addEventListener("change", table.redraw);
+    const largest = [...new Set(rows.map(r => r.owner_name))].map(o => [o, rows.filter(r => r.owner_name === o).length]).sort((a, b) => b[1] - a[1])[0];
+    const noSection = rows.filter(r => !r.legal_basis.some(b => b.to_kind === "section")).length;
+    return el("section", { class: "group", id: "kor" }, el("h2", { class: "small" }, "Pliktene staten har registrert"),
+      el("ul", { class: "stats", "aria-label": "Tall for rapporteringspliktene" }, figureTile("Rapporteringsplikter", number(rows.length), "fra " + number(new Set(rows.map(r => r.owner_name)).size) + " statlige organer"),
+        figureTile("Gjelder kommuner", number(rows.filter(r => r.organisation_forms.KOMM).length), number(rows.filter(r => r.organisation_forms.FYLK).length) + " gjelder fylkeskommuner"),
+        largest ? figureTile("Flest fra ett organ", number(largest[1]), largest[0]) : null, figureTile("Uten paragraf vi kan slå opp", number(noSection), "hjemmelen er en hel lov, eller er ikke i dataene")),
+      table, caveats(kor));
+  };
+  const found = () => {
+    const rows = drafts.data, [asks, asksLabel] = choice("rapp-hva", "Ber om", Object.keys(ASKS_FOR), ASKS_FOR), [to, toLabel] = choice("rapp-til", "Mottaker", Object.keys(RECIPIENT), RECIPIENT);
+    const table = dataTable("Paragrafer der et program har funnet ord om å rapportere, dokumentere eller føre register. Velg en overskrift for å sortere.", [
+      { head: "Paragraf", value: r => docName(r.document_title, r.document_short_title) + " " + sectionHead(r.section_number), cell: r => [link("section/" + enc(r.section_id), sectionLabel(r.section_number, r.section_title)), el("div", { class: "soft" }, docName(r.document_title, r.document_short_title))] },
+      { head: "Ber om", value: asksWords }, { head: "Mottaker etter ordene", value: recipientWords }, { head: "Setningen", value: r => r.statements.map(s => s.sentence).join(" "), cell: reportingSentences }],
+      rows, { id: "rapp", label: "Avgrens på lov eller ord", hint: "f.eks. statsforvalteren", extra: [asksLabel, toLabel], keep: r => (!asks.value || r.asks_for.includes(asks.value)) && (!to.value || r.recipients.includes(to.value)) });
+    for (const s of [asks, to]) s.addEventListener("change", table.redraw);
+    return el("section", { class: "group", id: "rapp" }, el("h2", { class: "small" }, "Paragrafer som kan kreve rapportering ", notReviewed()),
+      el("p", {}, number(rows.length) + " paragrafer i " + number(new Set(rows.map(r => r.document_id)).size) + " lover og forskrifter er funnet av et program. Ingen person har validert dem, og listen mangler mye."), reviewIt(), table, caveats(drafts));
+  };
+  show(trailBar(), el("p", { class: "overline" }, "Kommunen og staten"), el("h1", { class: "small" }, "Hva kommunen skal rapportere"),
+    el("p", { class: "lead" }, "Først det staten selv har registrert at kommuner og fylkeskommuner skal sende inn, med tid og hyppighet. Så paragrafene der loven ser ut til å kreve det."), kor ? registered() : null, drafts ? found() : null);
+  foot(...[kor, drafts].filter(Boolean));
+}
+async function korDutyView(id) {
+  const body = await everyRow("/kor-duties"), r = body.data.find(d => d.id === id);
+  if (!r) throw new Error("Ingen rapporteringsplikt har id " + id + " i dette bygget");
+  visit(short(r.title, 26));
+  const line = (name, ...what) => [el("dt", {}, name), el("dd", {}, ...what)], on = korOn(r), marked = r.legal_basis.filter(b => b.on_the_reporting_list).length;
+  show(trailBar(), el("p", {}, el("span", { class: "tag strong" }, "Rapporteringsplikt"), r.number ? el("span", { class: "tag" }, r.number) : null), el("h1", { class: "small" }, r.title), el("p", { class: "soft" }, r.owner_name || "Organet er ikke oppgitt"),
+    r.purpose ? el("p", {}, r.purpose) : null, formLinks(r),
+    el("h2", { class: "small" }, "Hva som skal rapporteres"), el("dl", { class: "facts" }, line("Tid per innsending", korTime(r), el("span", { class: "soft" }, " etter registerets anslag")), line("Hvor ofte", korOften(r), r.timing_as_written ? [el("br"), asWritten(r.timing_as_written)] : null),
+      r.deadlines.length ? line(r.deadlines.length > 1 ? "Frister" : "Frist", r.deadlines.map(dayMonth).join(", ")) : null,
+      r.asks_for.length || r.asks_for_as_written ? line("Spør om", r.asks_for.join(", "), r.asks_for.length && r.asks_for_as_written ? el("br") : null, r.asks_for_as_written ? asWritten(r.asks_for_as_written) : null) : null,
+      r.attachments_as_written ? line("Krever vedlagt", asWritten(r.attachments_as_written)) : null, r.reuses.length ? line("Datakilder registeret oppgir", r.reuses.join(", ")) : null, r.medium ? line("Sendes inn", r.medium) : null,
+      on.length ? line("Gjelder", on.map(k => number(r.organisation_forms[k]) + " " + KOR_ON[k]).join(", "), r.audience_note ? [el("br"), asWritten(r.audience_note)] : null) : null, r.areas.length ? line("Område", r.areas.join(", ")) : null,
+      r.submissions_per_year ? line("Innsendinger i året", number(r.submissions_per_year), el("span", { class: "soft" }, " slik organet har skrevet det; kan gjelde hele landet eller én kommune")) : null,
+      r.other_basis.length ? line("Annet grunnlag", r.other_basis.join("; ")) : null, r.approved_on ? line("Sist godkjent i registeret", day(r.approved_on)) : null),
+    el("h2", { class: "small" }, "Lovhjemler registeret oppgir (" + number(r.legal_bases) + ")"), el("ul", { class: "list" }, r.legal_basis.map(basisItem)),
+    marked ? el("p", { class: "soft" }, number(marked) + " av hjemlene står også på prosjektets egen liste over paragrafer som kan kreve rapportering. ", notReviewed()) : null, el("p", {}, link("reporting", "Se alle rapporteringspliktene")), caveats(body));
   foot(body);
 }
 
@@ -438,7 +517,7 @@ function guidanceBlock(body) {
     documents.map(pages => {
       const first = pages[0];
       return el("article", { class: "comment" },
-        el("p", {}, el("a", { href: first.document_url, rel: "noopener" }, first.rundskriv_title), " · " + first.issuer + " · utgiveren kaller det «" + first.document_kind + "»"),
+        el("p", {}, el("a", { href: first.document_url, rel: "noopener" }, first.rundskriv_title), " · " + first.issuer + " · utgiveren kaller det «" + first.document_kind + "»" + (first.publisher_status ? " og oppgir status «" + first.publisher_status + "»" : "")),
         el("ul", { class: "list" }, pages.map(r => el("li", {}, el("a", { href: r.section_url, rel: "noopener" }, r.chapter_heading || r.heading),
           " · " + (r.link_basis === "publisher_link" ? "utgiveren lenker til paragrafen" : "nevner «" + r.cited_as + "»"), r.last_changed ? " · sist endret " + day(r.last_changed) : " · uten dato",
           r.section_changed_since ? el("div", { class: "soft" }, "Paragrafen er endret etter det (" + day(r.section_changed_since) + "). Siden kan gjelde den gamle ordlyden.") : null))),

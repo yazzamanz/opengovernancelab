@@ -127,13 +127,17 @@ _VALUES = ("asks_for_as_written", "attachments_as_written", "minutes_electronic"
            "hours_per_year", "medium", "eea", "audience_note")
 
 
+def live_address(record: dict[str, Any]) -> dict[str, Any]:
+    """The first web address of a record that is not known to be dead, and the day it was tried when every one is."""
+    addresses, dead = record.get("web_addresses") or [], set(record.get("web_addresses_not_found") or [])
+    web = next((a for a in addresses if a not in dead), addresses[0] if addresses else None)
+    return {"web_address": web, "web_link_not_found_on": record.get("web_addresses_checked_on") if web in dead else None}
+
+
 def _content(form: dict[str, Any]) -> dict[str, Any]:
     content = form.get("content") or {}
-    addresses, dead = form.get("web_addresses") or [], set(form.get("web_addresses_not_found") or [])
-    web = next((a for a in addresses if a not in dead), addresses[0] if addresses else None)
     return {**{k: content.get(k) or [] for k in _LISTS}, **{k: content.get(k) for k in _VALUES}, "only_with_employees": bool(content.get("only_with_employees")),
-            "web_address": web, "web_link_not_found_on": form.get("web_addresses_checked_on") if web in dead else None,
-            "register_page": form.get("register_page"), "approved_on": _as_day(form.get("approved_as_written"))}
+            **live_address(form), "register_page": form.get("register_page"), "approved_on": _as_day(form.get("approved_as_written"))}
 
 
 def _newest_approval(forms: list[dict[str, Any]]) -> str | None:

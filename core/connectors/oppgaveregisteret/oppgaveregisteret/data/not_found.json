@@ -1,6 +1,6 @@
 {
  "checked_on": "2026-12-22",
- "addresses_asked": 748,
+ "addresses_asked": 764,
  "not_found": [
   "http://www.legemiddelverket.no/Veterinaermedisin/preparater_uten_MT/Godkjenningsfritak/Sider/default.aspx",
   "http://www.medietilsynet.no/skjemaer/film-og-video/",
@@ -153,10 +153,12 @@
   "https://www.landbruksdirektoratet.no/no/eiendom-og-skog/eiendom/konsesjon/skjema",
   "https://www.landbruksdirektoratet.no/no/eiendom-og-skog/om-skogbruk/skjema",
   "https://www.mattilsynet.no/eksport",
+  "https://www.mattilsynet.no/planter-og-dyrking/produksjon-og-omsetning/floghavre/krav-om-floghavre-som-angar-kommunene",
   "https://www.mattilsynet.no/skjemaer/ny-forvarevirksomhet",
   "https://www.mattilsynet.no/skjemaer/ny-importor-av-planter-og-plantemateriale-m.m",
   "https://www.miljodirektoratet.no/ansvarsomrader/klima/for-naringsliv/sok-om-tilgang-og-konto/",
   "https://www.miljodirektoratet.no/for-private/fiske/rapportere-fangst/",
+  "https://www.miljodirektoratet.no/skjema/bioavfall-slam-rapportering/",
   "https://www.nav.no/no/Bedrift/Skjemaer-for-arbeidsgivere/Skjemaer",
   "https://www.nav.no/no/Bedrift/Skjemaer-for-arbeidsgivere/Skjemaer/Arbeidspraksis+lonnstilskudd+kurs+og+tiltak/Soknads-+og+registreringsskjemaer",
   "https://www.nav.no/no/Bedrift/Tjenester+og+skjemaer/NAV-+og+Altinn-tjenester/inntektsmelding",
@@ -268,6 +270,7 @@
   "https://www.ssb.no/innrapportering/naeringsliv/bkibol",
   "https://www.ssb.no/innrapportering/naeringsliv/gronne-varer-og-tjenester",
   "https://www.ssb.no/innrapportering/naeringsliv/helseforetak",
+  "https://www.ssb.no/innrapportering/naeringsliv/manedlig-omsetning-for-tjenestenaeringer",
   "https://www.ssb.no/innrapportering/naeringsliv/miljokostind_kontinentalsokkel",
   "https://www.ssb.no/innrapportering/naeringsliv/pensjonsfond?fane=veiledning",
   "https://www.ssb.no/innrapportering/naeringsliv/piia",

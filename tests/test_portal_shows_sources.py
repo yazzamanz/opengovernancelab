@@ -1,0 +1,81 @@
+"""Every answer the API gives is shown somewhere on the portal, or the list below says why it is not (issue #429).
+
+A source that is read, built and answered, but that no page asks for, is work no reader can see. Kommunalt rapporteringsregister
+and the sections that ask for reporting stood like that. The check reads the page's source for the last fixed part of each
+route; it does not judge whether the page shows enough of what the answer holds.
+"""
+
+from __future__ import annotations
+
+import importlib
+import pkgutil
+import re
+from pathlib import Path
+
+from ogl_publish import steps
+from ogl_publish.api import ROUTES
+from ogl_publish.build import Table
+
+SRC = Path(__file__).resolve().parents[1] / "site" / "portal" / "src"
+NOT_SHOWN = {
+    "/v1/forms-not-in-packs": "the forms page makes the same list from /v1/form-links, with the box for bases that are not in the data",
+    "/v1/documents/{id}/eu-act-mentions": "each single mention, for machines; the document's page shows them per act from /v1/documents/{id}/eu-acts",
+    "/v1/lookup": "for machines that have an address or a citation; the page's search answers a reader",
+}
+
+# Columns of the build that no page names, each with the reason. A new column gets a place on a page, or a line here.
+_ID = "an id or a file name that ties rows together, for machines"
+_VERSION = "which version of this project's reader made the row; the build is stopped when it is not the version that was measured"
+_ANOTHER = "the page shows the same fact from another column or from the answer that joins it"
+_NOT_LIVE = "no text a language model wrote is in the live build, so there is nothing to show yet"
+NOT_NAMED = {
+    ("form", "owner_organisation_number"): _ID, ("form", "source_uri"): _ID, ("kor_duty", "owner_organisation_number"): _ID,
+    ("kor_duty", "source_uri"): _ID, ("kor_link", "duty_id"): _ID, ("service_type_basis", "service_type_id"): _ID,
+    ("service_type_catalogue_service", "service_type_id"): _ID, ("service_type_catalogue_service", "catalogue_service_id"): _ID,
+    ("service_area_cost_kommune", "cost_id"): _ID, ("service_area_forecast_kommune", "cost_id"): _ID,
+    ("catalogue_service", "authority_organisation_number"): _ID, ("section", "source_anchor"): _ID, ("document", "dokid"): _ID,
+    ("document", "source_path"): _ID, ("act_origin", "source_file"): _ID, ("service_area_cost", "users_table"): _ID,
+    ("service_area_link", "age_rule_section_id"): _ID, ("reference", "from_id"): _ID, ("reference", "from_kind"): _ID,
+    ("reference", "target_law"): _ID, ("reference", "target_section"): _ID,
+    ("duty_candidate", "kinds_version"): _VERSION, ("duty_candidate", "method_version"): _VERSION,
+    ("reporting_duty", "method_version"): _VERSION, ("supervision_power", "method_version"): _VERSION,
+    ("form", "legal_bases_in_the_packs"): _ANOTHER, ("kor_duty", "legal_bases_in_the_packs"): _ANOTHER,
+    ("service_type", "legal_bases_in_build"): _ANOTHER, ("storting_case", "first_event"): _ANOTHER,
+    ("section_change", "stands_under"): _ANOTHER, ("document_change", "from_date"): _ANOTHER, ("act_origin", "laws_changed"): _ANOTHER,
+    ("eu_act_mention", "stands_in"): _ANOTHER, ("eu_act_mention", "relation"): _ANOTHER,
+    ("eu_act_mention", "act_well_formed"): "a mark on how Lovdata wrote the number, for the build's checks",
+    ("eu_act_mention", "starred"): "a mark on how Lovdata wrote the number, for the build's checks",
+    ("document", "valid_to"): "empty for every document in the packs: they hold what is current",
+    ("kor_link", "on_the_duty_list"): "a comparison with the project's own list of candidates; the section's page shows both",
+    ("supervision_power", "duty_kind"): "a guess from the words; the page shows over whom, which it is made from",
+    ("catalogue_service", "authority_form"): "used to count the bodies that are a kommune; the page shows the body's name",
+    ("document_indicator", "sections_with_a_note"): "a count for machines; the document's own list of changes shows the notes",
+    ("document", "valid_from"): "sent to the page under a shorter name, for the lab",
+    ("storting_vote", "alternative_to"): "Stortinget gives an id only; the page says that alternatives stand as two rows",
+    **{("model_text", name): _NOT_LIVE for name in ("written_on", "generated_by", "outcome", "premise_findings", "claims")},
+}
+
+
+def asked_for(route: str, source: str) -> bool:
+    last = [part for part in route.removeprefix("/v1").split("/") if part and not part.startswith("{")][-1]
+    return re.search(r"/" + re.escape(last) + r"(?![\w-])", source) is not None
+
+
+def test_every_route_is_asked_for_by_a_page_or_has_a_reason():
+    source = "\n".join(part.read_text("utf-8") for part in sorted(SRC.glob("*.js")))
+    unseen = {route.path for route in ROUTES if not asked_for(route.path, source)}
+    assert unseen == set(NOT_SHOWN), "a new answer needs a place on the portal, or a reason in NOT_SHOWN"
+
+
+def test_the_check_sees_a_route_no_page_asks_for():
+    assert asked_for("/v1/sections/{id}/kor-duties", 'api("/kor-duties")') and not asked_for("/v1/kor", 'api("/kor-duties")')
+
+
+def test_every_column_of_the_build_is_named_by_a_page_or_has_a_reason():
+    """The name standing in the page's source is a weak sign that it is shown, but a column named nowhere cannot be."""
+    source = "\n".join(part.read_text("utf-8") for part in (*sorted(SRC.glob("*.js")), SRC.parent / "reader.js"))
+    modules = [importlib.import_module(f"{steps.__name__}.{found.name}") for found in pkgutil.iter_modules(steps.__path__)]
+    tables = {value.name: value for module in modules for value in vars(module).values() if isinstance(value, Table)}
+    unnamed = {(name, column.name) for name, table in tables.items() for column in table.columns
+               if not re.search(rf"\b{re.escape(column.name)}\b", source)}
+    assert unnamed == set(NOT_NAMED), "a new column needs a place on the portal, or a reason in NOT_NAMED"
