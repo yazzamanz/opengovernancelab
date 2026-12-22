@@ -16,7 +16,9 @@ Path, type, status, date, and related issues and pull requests. The convention i
 | [docs/research/2026-12-19-linking-services-to-forskrifter.md](research/2026-12-19-linking-services-to-forskrifter.md) | research | proposed | 2026-12-19 | issues #8, #23; PR #38 |
 | [docs/research/2026-12-21-hjemmel-i-in-running-text.md](research/2026-12-21-hjemmel-i-in-running-text.md) | research | proposed | 2026-12-21 | issue #174 |
 | [docs/research/2026-12-21-personas-and-interaction-ideas.md](research/2026-12-21-personas-and-interaction-ideas.md) | research | proposed | 2026-12-21 | issues #159, #160, #161, #162, #163, #164, #165, #166 |
+| [docs/research/2026-12-22-personas-and-high-quality-decisions.md](research/2026-12-22-personas-and-high-quality-decisions.md) | research | proposed | 2026-12-22 | issues #460, #461, #462, #463, #464, #465, #466, #467, #468, #469, #470, #307, #409; PRs #413, #444, #451 |
 | [docs/research/2026-12-21-regel-ide-lessons-for-precision-and-services.md](research/2026-12-21-regel-ide-lessons-for-precision-and-services.md) | research | proposed | 2026-12-21 | issues #23, #116, #198, #201, #202 |
+| [docs/research/2026-12-21-building-permit-checklists.md](research/2026-12-21-building-permit-checklists.md) | research | proposed | 2026-12-21 | issues #116, #198, #215; PR #330 |
 | [docs/research/2026-12-19-service-to-law-linking-norway.md](research/2026-12-19-service-to-law-linking-norway.md) | research | proposed | 2026-12-19 | issues #8, #9, #23 |
 | [docs/research/2026-12-19-norwegian-consultations-and-bills-data.md](research/2026-12-19-norwegian-consultations-and-bills-data.md) | research | proposed | 2026-12-19 | issues #119, #121 |
 | [docs/research/2026-12-20-value-cases-on-current-foundation.md](research/2026-12-20-value-cases-on-current-foundation.md) | research | proposed | 2026-12-20 | issues #116, #117, #118, #119, #120, #121, #122, #123, #124 |
@@ -30,12 +32,14 @@ Path, type, status, date, and related issues and pull requests. The convention i
 | [docs/contract/CONTRACT.md](contract/CONTRACT.md) | contract | proposed | 2026-12-18 | issues #3, #5, #7, #10, #11, #12, #13, #14, #15, #18, #39, #41, #43, #51, #53, #56, #58, #59, #60, #61, #62, #63, #64, #70, #71, #72, #73, #74, #75, #76, #87, #89, #90, #92, #94, #100, #102, #108, #110, #111, #112, #113, #114, #125, #116, #118, #117, #123, #120, #122, #119, #121, #23, #209; PRs #21, #22, #26, #32, #34, #35, #38, #42, #44, #45, #49, #50, #52 |
 | [docs/lab/public-services-lab-2026-12-18.md](lab/public-services-lab-2026-12-18.md) | lab | draft | 2026-12-18 | issues #6, #9; PRs #21 |
 | [docs/lab/2026-12-21-failure-mode-test-batteries.md](lab/2026-12-21-failure-mode-test-batteries.md) | lab | proposed | 2026-12-21 | issues #122, #198, #201, #202, #214, #223, #224, #226, #232, #233, #253, #254, #255, #256, #257, #258, #259; PRs #239 |
+| [docs/lab/2026-12-21-legal-check-agent.md](lab/2026-12-21-legal-check-agent.md) | lab | proposed | 2026-12-21 | issues #96, #116, #122, #198, #215, #254, #256, #327; PRs #260, #288, #315 |
 | [docs/lab/2026-12-21-acceptance-tests-from-the-reports.md](lab/2026-12-21-acceptance-tests-from-the-reports.md) | lab | proposed | 2026-12-21 | issues #122, #198, #214, #215, #216, #217, #219, #220, #226, #232, #233, #234, #235 |
+| [docs/lab/2026-12-21-building-permit-checklists.md](lab/2026-12-21-building-permit-checklists.md) | lab | proposed | 2026-12-21 | issues #116, #122, #198, #215, #253, #254, #319, #339; PRs #288, #315, #324, #328, #351 |
 | [docs/lab/2026-12-21-passive-duties-hand-reading.md](lab/2026-12-21-passive-duties-hand-reading.md) | lab | proposed | 2026-12-21 | issues #254, #122, #214; PRs #239, #260 |
 | [docs/lab/2026-12-22-kommune-duties-in-regulations.md](lab/2026-12-22-kommune-duties-in-regulations.md) | lab | proposed | 2026-12-22 | issues #122, #214, #254, #255, #114, #267; PRs #140, #288, #353 |
 | [docs/lab/2026-12-21-ks-menon-40-requirements.md](lab/2026-12-21-ks-menon-40-requirements.md) | lab | proposed | 2026-12-21 | issues #116, #122, #152, #198, #214, #216, #232, #253, #254, #255, #319; PRs #239, #282, #285 |
 | [docs/lab/2026-12-22-bufdir-guidance.md](lab/2026-12-22-bufdir-guidance.md) | lab | proposed | 2026-12-22 | issues #152, #191 |
-| [docs/lab/2026-12-22-stored-publisher-documents.md](lab/2026-12-22-stored-publisher-documents.md) | lab | proposed | 2026-12-22 | issue #152 |
+| [docs/lab/2026-12-22-stored-publisher-documents.md](lab/2026-12-22-stored-publisher-documents.md) | lab | proposed | 2026-12-22 | issues #152, #456 |
 | [docs/lab/2026-12-22-guidance-links.md](lab/2026-12-22-guidance-links.md) | lab | proposed | 2026-12-22 | issues #152, #191 |
 | [docs/lab/2026-12-22-kor-register.md](lab/2026-12-22-kor-register.md) | lab | proposed | 2026-12-22 | issues #122, #235; PRs #371, #400 |
 | [docs/lab/2026-12-22-reporting-duties.md](lab/2026-12-22-reporting-duties.md) | lab | proposed | 2026-12-22 | issues #122, #235, #254; PR #371 |

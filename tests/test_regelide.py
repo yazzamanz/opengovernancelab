@@ -6,6 +6,7 @@ from __future__ import annotations
 import copy
 import io
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -168,7 +169,8 @@ def test_no_answer_or_page_text_names_the_person_behind_the_account(tmp_path: Pa
         assert not [w for w in _words(body) if "finnuro" in w.lower()], path
     assert get(api, "/v1/regelide-services")["provenance"][0]["attribution"] == "Kilde: Regel-IDE, åpen tjenestekatalog"
     page = portal_page(ROOT / "site" / "portal")
-    assert "finnuro" not in page.lower()
+    # An address may hold the account: it is where something is read from (accuracy.js links the repository, #315).
+    assert "finnuro" not in re.sub(r"https?://[^\s\"']+", "", page).lower()
 
 
 def test_the_build_with_regelide_passes_the_model_text_guard(tmp_path: Path):

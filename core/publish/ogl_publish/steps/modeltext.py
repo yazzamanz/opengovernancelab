@@ -6,7 +6,8 @@ its id and the reasons, never its words. A draft that is not marked as rule 4 in
 
 ``guard`` runs last in every build, with or without drafts: a table that carries ``generated_by`` is text or a value a
 model made, and only ``model_text`` may, so a later step cannot take model text past the gate. The exceptions are named
-one by one in ``NOT_THROUGH_THE_GATE``, each with why, and the contract lists the same tables.
+one by one in ``NOT_THROUGH_THE_GATE``, each with why, and the contract lists the same tables: the tables of the accuracy
+count (``COUNTS_BY_A_MODEL``, issue #198) and Regel-IDE's catalogue (issue #209).
 """
 
 from __future__ import annotations
@@ -20,6 +21,7 @@ from typing import Any
 from ..build import Build
 from ..modeltext import OUTCOMES, REVIEW_STATUS, Sources, check_draft, mark, marking_faults
 from ..tables import Column, Table
+from . import accuracy
 
 INPUT = "model_drafts"
 
@@ -41,10 +43,13 @@ MODEL_TEXT = Table(
         Column("mark", nullable=False, description="the words that stand beside the text wherever it is shown: AI wrote it, model, date, not validated"),
     ))
 TABLES = (MODEL_TEXT,)
+COUNTS_BY_A_MODEL = tuple(t.name for t in accuracy.TABLES if any(c.name == "generated_by" for c in t.columns))
 
 # Tables that carry generated_by (AGENTS.md rule 4) and cannot go through the gate, each with the reason. A test holds the
 # same list in the contract. Each keeps its own hard check that every row is unreviewed and says what made it.
 NOT_THROUGH_THE_GATE: dict[str, str] = {
+    **{name: "the accuracy count (issue #198): answers from fixed lists and no sentence, which its own step checks; it is a count an AI "
+                "session made by reading, not text a model wrote" for name in COUNTS_BY_A_MODEL},
     "regelide_service": "Regel-IDE's catalogue, a machine proposal checked by an AI by its own statement (issue #209). It is another's "
                         "published data, not text this project's model wrote, and it does not name the model, so the gate's model and "
                         "version cannot be given. steps/regelide.py holds every row suggested and unreviewed with generated_by.",
@@ -89,6 +94,6 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
 
 
 def guard(build: Build, options: Mapping[str, Any]) -> None:
-    build.check_none("model text: no table but model_text carries generated_by, so none goes past the gate",
+    build.check_none("model text: no table but model_text and those NOT_THROUGH_THE_GATE names carries generated_by, so none goes past the gate",
                      sorted(name for name, table in build.tables.items()
                             if name != MODEL_TEXT.name and name not in NOT_THROUGH_THE_GATE and any(c.name == "generated_by" for c in table.columns)))
