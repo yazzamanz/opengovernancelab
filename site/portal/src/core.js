@@ -19,7 +19,7 @@ const theme = {
   paint(button) {
     const dark = theme.dark(), [sign, word] = button.children;
     button.setAttribute("aria-pressed", String(dark));
-    button.setAttribute("aria-label", dark ? "Bytt til dagvisning" : "Bytt til nattvisning");
+    button.setAttribute("aria-label", dark ? "Dag: bytt til dagvisning" : "Natt: bytt til nattvisning");   // the word that is shown comes first (WCAG 2.5.3)
     sign.textContent = dark ? "☀" : "☾"; word.textContent = dark ? "Dag" : "Natt";
   },
   choose(button) {

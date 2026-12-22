@@ -233,7 +233,7 @@ const exploreView = (() => {
   const figs = pairs => el("div", { class: "figs" }, pairs.map(([v, words]) => el("div", {}, el("b", {}, v ?? "–"), el("span", {}, words))));
   const kind = text => el("span", { class: "kind" }, text);
   function tableOf(ns) {
-    return el("div", { class: "tw" }, el("table", {}, el("thead", {}, el("tr", {}, el("th", {}, "Navn"), el("th", {}, "Type"), el("th", { class: "num" }, "Koblinger"))),
+    return el("div", { class: "tw" }, el("table", {}, el("thead", {}, el("tr", {}, el("th", { scope: "col" }, "Navn"), el("th", { scope: "col" }, "Type"), el("th", { scope: "col", class: "num" }, "Koblinger"))),
       el("tbody", {}, ns.map(n => el("tr", {}, el("td", {}, el("button", { type: "button", class: "lnk", "data-go": n.id }, n.name), draft(n)), el("td", {}, TYPES[n.t].one), el("td", { class: "num" }, n.links))))));
   }
   function changeList(n) {
@@ -329,9 +329,9 @@ const exploreView = (() => {
     $("cg").replaceChildren(el("col", { style: "width:52px" }), ...C.map(c => el("col", { style: `width:${width(c)}px` })));
     $("table").style.width = 52 + C.reduce((s, c) => s + width(c), 0) + "px";
     $("table").tHead.replaceChildren(
-      el("tr", {}, el("th", {}, el("span", { class: "xnote" }, "Velg")), C.map(c => el("th", { class: c.num ? "num" : null, "aria-sort": sc === c.key ? (sd > 0 ? "ascending" : "descending") : null },
+      el("tr", {}, el("th", { scope: "col" }, el("span", { class: "xnote" }, "Velg")), C.map(c => el("th", { scope: "col", class: c.num ? "num" : null, "aria-sort": sc === c.key ? (sd > 0 ? "ascending" : "descending") : null },
         el("button", { type: "button", "data-sort": c.key, title: c.label }, c.label + (sc === c.key ? (sd > 0 ? " ▲" : " ▼") : "")), el("span", { class: "cr", "data-cr": c.key, "aria-hidden": "true" })))),
-      el("tr", {}, el("th", {}), C.map(c => el("th", {}, el("input", { "data-tf": c.key, value: state.tf[c.key] || "", "aria-label": "Filtrer " + c.label, placeholder: "Filtrer" })))));
+      el("tr", {}, el("td", {}), C.map(c => el("td", {}, el("input", { "data-tf": c.key, value: state.tf[c.key] || "", "aria-label": "Filtrer " + c.label, placeholder: "Filtrer" })))));
     $("table").tBodies[0].replaceChildren(...rows.map(n => el("tr", { "data-row": n.id, class: n.id === sel ? "sel" : null },
       el("td", {}, el("input", { type: "checkbox", "data-ck": n.id, "aria-label": "Velg " + n.name, checked: checked.has(n.id) })),
       C.map(c => el("td", { class: c.num ? "num" : null }, c.key === "name" ? [el("button", { type: "button", class: "lnk", "data-go": n.id }, n.name), draft(n)] : shown(n, c.key) ?? "")))));
@@ -402,7 +402,8 @@ const exploreView = (() => {
   }
 
   // ---- sizes and saved views, kept in this browser only --------------------------------------------------------------------
-  function sizes() { const s = root.style; s.setProperty("--lw", state.lw + "px"); s.setProperty("--rw", state.rw + "px"); s.setProperty("--th", state.th + "vh"); }
+  function sizes() { const s = root.style; s.setProperty("--lw", state.lw + "px"); s.setProperty("--rw", state.rw + "px"); s.setProperty("--th", state.th + "vh");
+    for (const [id, key] of [["rzl", "lw"], ["rzr", "rw"], ["rzt", "th"]]) if ($(id)) $(id).setAttribute("aria-valuenow", Math.round(state[key])); }
   function save() { const s = store.get(); s.cur = state; store.set(s); }
   function renderSaved() {
     const views = store.get().views || {}, names = Object.keys(views);
@@ -479,9 +480,9 @@ const exploreView = (() => {
             button("csv", "Last ned valgte som CSV"), el("div", { class: "cols", id: "xp-cols" }, el("button", { type: "button", class: "btn xsmall", id: "xp-colbtn", "aria-expanded": "false" }, "Kolonner"), el("div", { class: "menu", id: "xp-colmenu" })),
             el("span", { class: "xnote", id: "xp-tmsg", role: "status" })),
           el("div", { class: "tw" }, el("table", { id: "xp-table" }, el("colgroup", { id: "xp-cg" }), el("thead"), el("tbody"))))),
-      el("div", { class: "rz", id: "xp-rzl", role: "separator", "aria-label": "Endre bredden på søkepanelet", "aria-orientation": "vertical", tabindex: "0" }),
-      el("div", { class: "rz", id: "xp-rzr", role: "separator", "aria-label": "Endre bredden på detaljpanelet", "aria-orientation": "vertical", tabindex: "0" }),
-      el("div", { class: "rz", id: "xp-rzt", role: "separator", "aria-label": "Endre høyden på tabellen", "aria-orientation": "horizontal", tabindex: "0" }),
+      el("div", { class: "rz", id: "xp-rzl", role: "separator", "aria-label": "Endre bredden på søkepanelet", "aria-valuemin": "220", "aria-valuemax": "560", "aria-orientation": "vertical", tabindex: "0" }),
+      el("div", { class: "rz", id: "xp-rzr", role: "separator", "aria-label": "Endre bredden på detaljpanelet", "aria-valuemin": "260", "aria-valuemax": "700", "aria-orientation": "vertical", tabindex: "0" }),
+      el("div", { class: "rz", id: "xp-rzt", role: "separator", "aria-label": "Endre høyden på tabellen", "aria-valuemin": "10", "aria-valuemax": "75", "aria-orientation": "horizontal", tabindex: "0" }),
       el("div", { id: "xp-modal" }, el("div", { class: "dlg", role: "dialog", "aria-modal": "true", "aria-labelledby": "xp-mtitle" },
         el("header", {}, el("h3", { id: "xp-mtitle" }), button("mcentre", "Sentrer grafen her", "btn pri"), button("mclose", "Lukk", "btn")), el("div", { id: "xp-mbody" }))));
   }
@@ -542,7 +543,7 @@ const exploreView = (() => {
     // header's, so there is one choice and one place that keeps it.
     {
       const own = $("tema"), main = document.getElementById("tema");
-      const say = () => { const dark = theme.dark(); own.textContent = dark ? "☀ Dag" : "☾ Natt"; own.setAttribute("aria-pressed", String(dark)); own.setAttribute("aria-label", dark ? "Bytt til dagvisning" : "Bytt til nattvisning"); };
+      const say = () => { const dark = theme.dark(); own.textContent = dark ? "☀ Dag" : "☾ Natt"; own.setAttribute("aria-pressed", String(dark)); own.setAttribute("aria-label", dark ? "Dag: bytt til dagvisning" : "Natt: bytt til nattvisning"); };
       own.addEventListener("click", () => { theme.choose(main); say(); });
       say();
     }
