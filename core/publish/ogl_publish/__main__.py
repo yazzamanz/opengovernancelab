@@ -7,7 +7,7 @@ import json
 import sys
 from pathlib import Path
 
-from .build import Build, BuildFailed, Input, publish
+from .build import NOT_PROTECTED, OPEN_DOCUMENTS, Build, BuildFailed, Input, publish
 from .store import load
 
 KOR = "Kilde: Brønnøysundregistrene, Kommunalt rapporteringsregister"
@@ -40,23 +40,23 @@ def _build(args: argparse.Namespace) -> int:
         # Brønnøysundregistrene publishes its open data under NLOD; the terms for this API are not confirmed by the publisher.
         for name, path in (("forms", args.forms), ("form_links", args.form_links)):
             inputs.append(Input(name=name, path=str(path), source="brreg-oppgaveregisteret", licence="NLOD-2.0 (not confirmed by the publisher)",
-                                licence_verified=False, attribution=BRREG, content_sha256=forms.records_sha256(path), sha256_covers=forms.COVERS))
+                                licence_verified=False, reuse_basis=OPEN_DOCUMENTS, attribution=BRREG, content_sha256=forms.records_sha256(path), sha256_covers=forms.COVERS))
     if args.law_origin:
         # Lovdata's open packs of Norsk Lovtidend. Lovdata's list of the files names no licence for them, so the licence is not
         # marked as verified. The owner decided on 20 December 2026 that the source is used and named.
         inputs.append(Input(name=origin.INPUT, path=str(args.law_origin), source="lovdata-lovtidend", licence="NLOD-2.0 (not stated for these files by the publisher)",
-                            licence_verified=False, attribution=LOVTIDEND, content_sha256=origin.records_sha256(args.law_origin), sha256_covers=origin.COVERS))
+                            licence_verified=False, reuse_basis=NOT_PROTECTED, attribution=LOVTIDEND, content_sha256=origin.records_sha256(args.law_origin), sha256_covers=origin.COVERS))
         steps.append(origin.run)
     if args.law_changes:
         # The same open packs of Norsk Lovtidend: the sections each amending act marks as ones it changes (issue #206). The connector's
         # manifest beside the file says whether its run passed its checks and from which year every act marks its changes.
         inputs.append(Input(name=markings.INPUT, path=str(args.law_changes), source="lovdata-lovtidend", licence="NLOD-2.0 (not stated for these files by the publisher)",
-                            licence_verified=False, attribution=LOVTIDEND, content_sha256=markings.records_sha256(args.law_changes), sha256_covers=markings.COVERS))
+                            licence_verified=False, reuse_basis=NOT_PROTECTED, attribution=LOVTIDEND, content_sha256=markings.records_sha256(args.law_changes), sha256_covers=markings.COVERS))
         steps.append(markings.run)
     if args.in_force_decrees:
         # The same open packs of Norsk Lovtidend: the regulations that set a law in force (issue #283).
         inputs.append(Input(name=inforcedecrees.INPUT, path=str(args.in_force_decrees), source="lovdata-lovtidend", licence="NLOD-2.0 (not stated for these files by the publisher)",
-                            licence_verified=False, attribution=LOVTIDEND, content_sha256=inforcedecrees.records_sha256(args.in_force_decrees), sha256_covers=inforcedecrees.COVERS))
+                            licence_verified=False, reuse_basis=NOT_PROTECTED, attribution=LOVTIDEND, content_sha256=inforcedecrees.records_sha256(args.in_force_decrees), sha256_covers=inforcedecrees.COVERS))
         steps.append(inforcedecrees.run)
     if args.law_cases and not args.law_origin:
         print("--law-cases needs --law-origin: a case is set next to the act Lovtidend names for its law decision", file=sys.stderr)
@@ -115,7 +115,7 @@ def _build(args: argparse.Namespace) -> int:
         # The licence flag is the connector's: true only when it read Brønnøysundregistrene's own statement of NLOD 2.0 for this register in the same run.
         licence, verified = kor.licence_of(args.kor_duties)
         for name, path in ((kor.DUTIES, args.kor_duties), (kor.LINKS, args.kor_links)):
-            inputs.append(Input(name=name, path=str(path), source="brreg-kor", licence=licence, licence_verified=verified,
+            inputs.append(Input(name=name, path=str(path), source="brreg-kor", licence=licence, licence_verified=verified, reuse_basis=None if verified else OPEN_DOCUMENTS,
                                 attribution=KOR if verified else KOR + ". Lisensen for dette datasettet er ikke bekreftet av utgiveren.", content_sha256=kor.records_sha256(path), sha256_covers=kor.COVERS))
         steps.append(kor.run)
     if args.rundskriv_comments:
@@ -124,14 +124,14 @@ def _build(args: argparse.Namespace) -> int:
         # owner gave the source his yes on 21 December 2026 (issue #191).
         inputs.append(Input(name=rundskrivcomments.INPUT, path=str(args.rundskriv_comments), source="helsedirektoratet",
                             licence="NLOD (as Helsedirektoratet states it for its open data; not marked verified for these pages)",
-                            licence_verified=False, attribution="Kilde: Helsedirektoratet",
+                            licence_verified=False, reuse_basis=OPEN_DOCUMENTS, attribution="Kilde: Helsedirektoratet",
                             content_sha256=rundskrivcomments.records_sha256(args.rundskriv_comments), sha256_covers=rundskrivcomments.COVERS))
     for publisher, path in ((rundskrivcomments.UDIR, args.udir_guidance), (rundskrivcomments.NAV, args.nav_guides),
                             (rundskrivcomments.NAV_STATEMENTS, args.nav_statements), (rundskrivcomments.BUFDIR, args.bufdir_documents),
                             (rundskrivcomments.BUFDIR_STATEMENTS, args.bufdir_statements)):
         if path:
             # Rundskriv and veiledere that name sections (issue #152). The owner gave these sources his yes on 21 December 2026 (issue #191).
-            inputs.append(Input(name=publisher.input, path=str(path), source=publisher.source, licence=publisher.licence, licence_verified=publisher.licence_verified,
+            inputs.append(Input(name=publisher.input, path=str(path), source=publisher.source, licence=publisher.licence, licence_verified=publisher.licence_verified, reuse_basis=publisher.reuse_basis,
                                 attribution=publisher.attribution, retrieved_at=rundskrivcomments.fetched_on(path),
                                 content_sha256=rundskrivcomments.records_sha256(path), sha256_covers=rundskrivcomments.COVERS))
     if args.rundskriv_comments or args.udir_guidance or args.nav_guides or args.nav_statements or args.bufdir_documents or args.bufdir_statements:

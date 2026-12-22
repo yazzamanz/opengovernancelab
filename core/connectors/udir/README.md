@@ -26,7 +26,7 @@ One record per page, in `udir_guidance.jsonl`:
 | `passages` | the page's text: each paragraph, list item and table row, with the heading it stands under, that heading's anchor, and its links to Lovdata |
 | `provenance` | the page, when it was read, and a checksum of it |
 
-The passages are read by the build to find citations (`ogl_publish.citedin`). The build does not publish them.
+The passages are read by the build to find citations (`ogl_publish.citedin`). It quotes the passage that names a section, with its date and link (`ogl_publish.quoting`, issue #456), and nothing else of the page. A passage the page sets out as a quotation has `quotes_others`, and is not quoted.
 
 ## What was read on 22 Dec 2026
 
@@ -38,11 +38,11 @@ On the packs of the same week, 27 of the 31 documents are tied to 298 sections w
 
 ## Licence and limits
 
-- **Licence.** Udir states NLOD for the data on data.udir.no ([vilkår for bruk](https://www.udir.no/om-udir/data/vilkar-for-bruk/), read 22 Dec 2026). No licence was found stated for the ordinary web pages. So the build says that no licence is stated, and `licence_verified` is false (rule 6). The build links to the pages and does not republish their text.
+- **Licence.** Udir states NLOD for the data on data.udir.no ([vilkår for bruk](https://www.udir.no/om-udir/data/vilkar-for-bruk/), read 22 Dec 2026). No licence was found stated for the ordinary web pages. So the build says that no licence is stated, and `licence_verified` is false (rule 6). The build links to the pages and quotes the passages that name a section, on the ground that they are open documents of a public body (`reuse_basis` `offentleglova/vidarebruk`, issue #456).
 - **What is asked for.** One page at a time, with a pause of three seconds, about twelve minutes for a run with an empty cache. robots.txt disallows `/api/`, `/PrintPageAsPdfService/`, `/beta/`, `/gamlesider/` and `/ny-forside/`; the reader refuses every address outside `/regelverk-og-tilsyn/` and `/regelverkstolkninger/`.
 - **A page the reader does not know the form of stops the run**, and so does any answer but 200, 404, 410 and a redirect. A redirect is written down in `pages_moved` and never followed, since it could lead to any site. When Udir does not answer or answers 5xx, the page is asked for twice more, after 15 and 60 seconds.
 - **Approval.** The owner approved Udir as a source under the grant recorded on issue #191.
 
 ## Where it runs
 
-The workflow `.github/workflows/publisher-documents.yml` runs `guidance` once a week and keeps the citations, without the pages' text, on the release `publisher-documents`. The portal's build reads that copy and never the site. [The note on the stored copy](../../../docs/lab/2026-12-22-stored-publisher-documents.md) says what it holds and how to run it by hand.
+The workflow `.github/workflows/publisher-documents.yml` runs `guidance` once a week and keeps the citations and the passages that can be quoted, not the whole pages, on the release `publisher-documents`. The portal's build reads that copy and never the site. [The note on the stored copy](../../../docs/lab/2026-12-22-stored-publisher-documents.md) says what it holds and how to run it by hand.

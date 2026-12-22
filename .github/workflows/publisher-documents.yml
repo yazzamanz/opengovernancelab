@@ -6,7 +6,8 @@ name: publisher-documents
 #
 # The result is one file on the release "publisher-documents" of this repository, not in the repository itself:
 #   publisher-documents.tar.gz   an index (sizes, checksums, the day each source was read) and one .jsonl file per source
-# It holds what each document is and the words of its citations. The pages' text is not in it: no licence is stated for it.
+# It holds what each document is, the words of its citations, and the passages that can be quoted under a section (issue #456).
+# The rest of the pages is not in it.
 #
 # When a site refuses, or lists far fewer documents than the copy from before, that source is kept from before and the
 # job fails so that it is seen. A person who has looked, and found that the publisher did take documents down, runs the
@@ -80,10 +81,18 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
+          NOTES: >-
+            Data, not a version of the code. Written weekly by the workflow publisher-documents: which rundskriv, veiledere and
+            tolkningsuttalelser there are, the words of their citations, and the passages that name a section of the law, in the
+            publishers' own words. Kilde: Utdanningsdirektoratet, Arbeids- og velferdsdirektoratet, Bufdir. The publishers state no
+            licence for these pages. The passages are quoted as open documents of public bodies (offentleglova § 7). See
+            scripts/publisher_documents.py.
         run: |
-          gh release view "$TAG" > /dev/null 2>&1 || gh release create "$TAG" --latest=false \
-            --title "Documents of Udir, Nav and Bufdir (data)" \
-            --notes "Data, not a version of the code. Written weekly by the workflow publisher-documents: which rundskriv, veiledere and tolkningsuttalelser there are, and the words of their citations. Kilde: Utdanningsdirektoratet, Arbeids- og velferdsdirektoratet, Bufdir. No licence is stated by the publishers for these pages, and their text is not here. See scripts/publisher_documents.py."
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release edit "$TAG" --notes "$NOTES"  # what the release says of itself follows what the file holds
+          else
+            gh release create "$TAG" --latest=false --title "Documents of Udir, Nav and Bufdir (data)" --notes "$NOTES"
+          fi
           gh release upload "$TAG" "out/$FILE" --clobber
       - name: Fail when a source was not read
         run: '[ "${{ steps.read.outputs.code }}" -eq 0 ]'

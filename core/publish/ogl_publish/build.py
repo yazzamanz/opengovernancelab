@@ -9,6 +9,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 from collections.abc import Callable, Iterable, Mapping
 from dataclasses import asdict, dataclass, replace
 from datetime import datetime, timezone
@@ -23,12 +24,26 @@ class BuildFailed(RuntimeError):
     """A hard check did not pass. The build is kept for reading the reason, and it is not published."""
 
 
+# The ground on which a public body's text is quoted when it states no licence for it (the owner's rule of 22 Dec 2026, issue
+# #456). It is this project's reading of the law and no statement of the publisher's, so it never makes ``licence_verified`` true.
+OPEN_DOCUMENTS = "offentleglova/vidarebruk"  # § 7: what the public may see may be reused, unless another law or a third party's right stands in the way
+NOT_PROTECTED = "åndsverkloven § 14"  # laws, regulations, decisions of public authorities and their preparatory works have no copyright
+REUSE_BASES = (OPEN_DOCUMENTS, NOT_PROTECTED)
+_NOT_FOR_THESE = re.compile(r"\(.*\b(?:not stated|not confirmed|not marked verified for these pages)\b.*\)")
+
+
+def licence_stated(licence: str | None) -> bool:
+    """Whether the publisher states a licence for the very thing the build reads. "NLOD-2.0 (not stated for these files …)" is none."""
+    return licence is not None and not _NOT_FOR_THESE.search(licence)
+
+
 @dataclass(frozen=True)
 class Input:
     """One file the build reads, with the terms it comes under.
 
     ``licence_verified`` is true only when the publisher has confirmed the licence in writing or states it for
     this very file; the contract has the list. An answer built on the input carries the flag as it stands here.
+    ``reuse_basis`` is one of ``REUSE_BASES`` when the publisher states no licence for it, and None when it does.
     """
 
     name: str
@@ -44,6 +59,7 @@ class Input:
     # With neither, the checksum is of the file's bytes.
     content_sha256: str | None = None
     sha256_covers: str | None = None
+    reuse_basis: str | None = None
 
 
 def code_sha256() -> str:
@@ -113,6 +129,13 @@ class Build:
         checks.append({"check": "privacy: the build's notes hold none of these either", "passed": not found, "detail": "; ".join(found[:5])})
         return checks
 
+    def _terms_checks(self) -> list[dict[str, Any]]:
+        """Two hard checks no step has to ask for (issue #456): nothing is shown without a licence or a ground for reuse, and a ground is no licence."""
+        without = [i.name for i in self.inputs if not licence_stated(i.licence) and i.reuse_basis not in REUSE_BASES]
+        both = [i.name for i in self.inputs if i.reuse_basis is not None and (i.licence_verified or licence_stated(i.licence))]
+        return [{"check": "terms: every input has a licence its publisher states, or names the ground on which it is reused", "passed": not without, "detail": ", ".join(without)},
+                {"check": "terms: a ground for reuse stands only where the publisher states no licence", "passed": not both, "detail": ", ".join(both)}]
+
     def write(self, root: Path) -> Path:
         """Write the build under ``root`` in a folder named by its id. Raises BuildFailed after writing when a check failed."""
         scratch = root / f".writing-{os.getpid()}"
@@ -122,7 +145,7 @@ class Build:
         stated = [dict({k: v for k, v in asdict(i).items() if k != "content_sha256"}, path=Path(i.path).name, sha256=self.input_sha256[i.name])
                   for i in self.inputs]
         code = code_sha256()
-        checks = self.checks + self._privacy_checks()
+        checks = self.checks + self._terms_checks() + self._privacy_checks()
         identity = json.dumps({"code": code, "inputs": stated, "tables": {w["table"]: w["sha256"] for w in written},
                                "checks": checks, "notes": self.notes}, sort_keys=True, ensure_ascii=False)
         build_id = "b" + hashlib.sha256(identity.encode("utf-8")).hexdigest()[:16]
