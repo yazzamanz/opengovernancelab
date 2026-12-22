@@ -6,7 +6,7 @@ status: proposed
 source: "Lovdata's open packs gjeldende-lover and gjeldende-sentrale-forskrifter of 19 December 2026 (sha256 6ac0e724…, 5d554d7c…, NLOD 2.0); the description of KOR in Felles datakatalog, read 22 December 2026"
 related:
   issues: [235, 122, 254]
-  prs: []
+  prs: [371]
 ---
 
 # Sections that make a kommune report, document or keep a register
