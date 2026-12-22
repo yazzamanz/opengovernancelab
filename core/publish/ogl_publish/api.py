@@ -1346,6 +1346,45 @@ def kostra_functions(request: Request) -> Answer:
     return Answer(kostra_functions_of(request.db), kostra_tables(request.db), statements=KOSTRA_STATEMENTS, caveats=(KOSTRA_FUNCTIONS_ARE, KOSTRA_TIES_ARE))
 
 
+ACCURACY_IS = ("These are counts on a drawn sample, not a score and not an estimate for the whole graph. An AI session read the source and, by its own "
+               "account, wrote down what it found before it opened the graph's answer. No person and no lawyer has counted, and every row is unreviewed.")
+ACCURACY_LIMITS = ("The sample is small, and references to one section are not independent of each other, so the true uncertainty is wider than the interval says. "
+                   "The count was made once, on the packs and the code it names; it is not made again when the graph is built again. What a word search does not "
+                   "bring up, the count does not have either. Circulars, judgments and preparatory works are in neither.")
+ACCURACY_BASES = ("That a stated legal basis lands on the section the form names does not say that the section is the correct legal basis for the form. "
+                  "That is a legal judgement and is not measured.")
+ACCURACY_STATEMENTS = {"link_class": "derived", "review_status": "unreviewed", "method": "count by an AI session on a drawn sample",
+                       "meaning": "counted shares over rows that are listed; a draft for a person to check"}
+ACCURACY_TABLES = ("accuracy_figure", "accuracy_section", "accuracy_reference", "accuracy_link")
+
+
+def accuracy_of(db: sqlite3.Connection) -> dict[str, Any]:
+    """The figures, each section of the sample with its references, and each stated legal basis. ``in_build`` says whether a
+    page can link there: the sample is of one day's packs, and a section can have gone since."""
+    sections = {r[0]: r[1] for r in db.execute('SELECT id, number FROM "section" WHERE id IN (SELECT section_id FROM "accuracy_reference" UNION SELECT id FROM "accuracy_section" '
+                                               "UNION SELECT 'section:' || substr(document_id, instr(document_id, ':') + 1) || ':' || place FROM \"accuracy_reference\")")}
+    documents = {r[0] for r in db.execute('SELECT id FROM "document" WHERE id IN (SELECT document_id FROM "accuracy_reference" UNION SELECT stated_document FROM "accuracy_link")')}
+    order = {"few": 0, "some": 1, "many": 2}
+    references: dict[str, list[dict[str, Any]]] = {}
+    for r in map(dict, db.execute('SELECT * FROM "accuracy_reference" ORDER BY id')):
+        place = f"section:{r['document_id'].split(':', 1)[1]}:{r['place']}"
+        references.setdefault(r["section_id"], []).append(dict(r, generated_by=json.loads(r["generated_by"]), by_range=bool(r["by_range"]), from_section_id=place if place in sections else None,
+                                                               from_section_number=sections.get(place), document_in_build=r["document_id"] in documents))
+    rows = [dict(r, generated_by=json.loads(r["generated_by"]), in_build=r["id"] in sections, references=references.get(r["id"], [])) for r in map(dict, db.execute('SELECT * FROM "accuracy_section"'))]
+    links = [dict(r, generated_by=json.loads(r["generated_by"]), stated_numbers=json.loads(r["stated_numbers"]), not_covered=json.loads(r["not_covered"]) if r["not_covered"] else None)
+             for r in map(dict, db.execute('SELECT * FROM "accuracy_link" ORDER BY id'))]
+    return {"figures": {r["id"]: r for r in map(dict, db.execute('SELECT * FROM "accuracy_figure" ORDER BY id'))},
+            "sections": sorted(rows, key=lambda r: (order.get(r["group"], 9), r["places_read"], r["id"])), "links": links,
+            "about": manifest_of(db)["notes"].get("accuracy") or {}}
+
+
+def accuracy(request: Request) -> Answer:
+    """How often the graph is right, counted on a drawn sample (issue #198)."""
+    if not _has_table(request.db, "accuracy_figure"):
+        raise ApiError(404, "this build has no count of how often the graph is right")
+    return Answer(accuracy_of(request.db), ACCURACY_TABLES, statements=ACCURACY_STATEMENTS, caveats=(ACCURACY_IS, ACCURACY_LIMITS, ACCURACY_BASES))
+
+
 KOSTRA_INDICATORS_ARE = ("Each figure is SSB's, from the KOSTRA table and for the year given beside it. The kommuner report the figures to SSB themselves. A figure "
                          "answers its own label and nothing more: a count above zero does not say that a kommune meets the duty in the section, and zero does not "
                          "say that it breaks it.")
@@ -1516,7 +1555,8 @@ GUIDANCE_IS = ("A row with no comment is a page of a public body's rundskriv or 
                "publisher_link is the publisher's own link to the section, cited_in_text is a citation in the page's text that a program found and no "
                "person has reviewed. Only citations that name their law are read, so a document may deal with the section and not be here. A page last "
                "changed before the law took effect, or before the section got its number, is not tied to it; notes under regulations are not read, so "
-               "for a regulation a changed number is not seen. In a drawn sample of Udir's documents two AI readers found 38 of 40 ties right. What kind of document it is does not say whether it is binding.")
+               "for a regulation a changed number is not seen. In a drawn sample of Udir's documents two AI readers found 38 of 40 ties right. What kind of document it is does not say whether it is binding. "
+               "quote is a passage of the page that names the section, in the body's own words and whole sentences; an empty quote means that none could be shown so, not that the page says nothing.")
 COMMENTS_AND_GUIDANCE = {"link_class": "mixed", "review_status": "unreviewed", "method": f"{citedin.METHOD}, version {citedin.METHOD_VERSION}",
                          "meaning": "the documents and comments are the publishers' own; link_class on each row says whether the publisher (asserted) or this project's program "
                                     "(suggested, unreviewed) tied it to the section"}
@@ -1551,6 +1591,11 @@ def comments_not_read(db: Any) -> dict[str, str]:
     return said
 
 
+def comment_row(row: Mapping[str, Any]) -> dict[str, Any]:
+    """A row of ``rundskriv_comment`` as it is answered and exported: the database keeps true and false as 1 and 0."""
+    return dict(row, quote_cut=None if row["quote_cut"] is None else bool(row["quote_cut"]))
+
+
 def section_comments(request: Request) -> Answer:
     """The directorates' comments to one section, in their own words, and the documents that name it."""
     if not request.rows("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'rundskriv_comment'"):
@@ -1559,7 +1604,7 @@ def section_comments(request: Request) -> Answer:
     rows = request.rows('SELECT * FROM "rundskriv_comment" WHERE section_id = ? ORDER BY issuer, rundskriv, id', (request.path_args["id"],))
     statements, caveats = comments_say(request.db)
     not_read = comments_not_read(request.db)
-    return Answer(rows, ("rundskriv_comment",), statements=statements, caveats=(*caveats, *not_read), norwegian=not_read)
+    return Answer([comment_row(r) for r in rows], ("rundskriv_comment",), statements=statements, caveats=(*caveats, *not_read), norwegian=not_read)
 
 
 # The sections of one document that have a comment, in the order of the document: where each comment is, not its words.
@@ -1900,6 +1945,13 @@ RELATION = Param("relation", "carries_out or names")
 # The same sentences in Norwegian, for a page in Norwegian. The English ones stay the API's own words; an answer carries
 # both, in the same order. A sentence made for one answer brings its Norwegian with it in ``Answer.norwegian``.
 NORWEGIAN: dict[str, str] = {
+    ACCURACY_IS: ("Dette er tellinger i et trukket utvalg, ikke en poengsum og ikke et anslag for hele grafen. En KI-økt leste kilden og skrev, etter eget utsagn, ned hva "
+                  "den fant før den åpnet grafens svar. Ingen person og ingen jurist har telt, og ingen rad er validert."),
+    ACCURACY_LIMITS: ("Utvalget er lite, og henvisninger til samme paragraf er ikke uavhengige av hverandre. Den virkelige usikkerheten er derfor større enn intervallet "
+                      "viser. Tellingen er gjort én gang, på filene og koden den oppgir, og gjøres ikke på nytt når grafen bygges igjen. Det ordsøket ikke fant, "
+                      "mangler også i tellingen. Rundskriv, rettsavgjørelser og forarbeider er verken i grafen eller i tellingen."),
+    ACCURACY_BASES: ("At en oppgitt hjemmel lander på paragrafen skjemaet nevner, sier ikke at paragrafen er riktig hjemmel for skjemaet. Det er en juridisk "
+                     "vurdering og er ikke målt."),
     DECREES_ARE: ("Forskriftene om ikraftsetting er lest fra Norsk Lovtidend. De er funnet på tittelen og satt ved siden av Lovdatas felt i pakken med "
                   "gjeldende lover, som kan ligge etter; feltet er ikke endret. Hvilke paragrafer en forskrift setter i kraft, står i teksten i den og er "
                   "ikke lest. En lov uten en slik forskrift her er ikke dermed uten ikraftsetting."),
@@ -1924,7 +1976,8 @@ NORWEGIAN: dict[str, str] = {
                   "utgiverens egen lenke til paragrafen, cited_in_text er en henvisning i teksten som et program har funnet og ingen har kontrollert. Bare "
                   "henvisninger som nevner loven ved navn, er lest, så et dokument kan handle om paragrafen uten å stå her. En side som sist ble endret før loven "
                   "trådte i kraft, eller før paragrafen fikk nummeret sitt, er ikke koblet til den. Noter under forskrifter er ikke lest, så for en forskrift er et "
-                  "endret nummer ikke fanget opp. I en trukket prøve fra Udirs dokumenter fant to KI-lesere 38 av 40 koblinger riktige. Hva slags dokument det er, sier ikke om det er bindende."),
+                  "endret nummer ikke fanget opp. I en trukket prøve fra Udirs dokumenter fant to KI-lesere 38 av 40 koblinger riktige. Hva slags dokument det er, sier ikke om det er bindende. "
+                  "quote er et avsnitt på siden som nevner paragrafen, med organets egne ord og i hele setninger. Er quote tom, kunne ingen setning vises slik; det betyr ikke at siden ikke sier noe."),
     EXPLORE_IS: ("Utforsk viser et utsnitt av bygget som ett bilde: prosjektets utkast til tjenestetyper, paragrafene hver av dem bygger på, lovene "
                  "paragrafene står i, forskriftene som i hodet sitt oppgir en av disse paragrafene som hjemmel, henvisningene fra én av disse lovene til en "
                  "annen, og dokumentene med de siste endringene, med det hver forskrift blant dem er gitt med hjemmel i. Hver kobling er en som bygget har; "
@@ -2172,6 +2225,8 @@ ROUTES: tuple[Route, ...] = (
     Route("/v1/sections/{id}/service-types", "The service types the project reads from a section", section_service_types, (), SERVICE_TYPE_TABLES),
     Route("/v1/kostra-functions", "What the kommuner in the whole country spent on each KOSTRA function in the latest year, as SSB sums it, with the draft "
           "service types that name each function; SSB's groups apart (issue #191)", kostra_functions, (), ("kostra_function", "service_type")),
+    Route("/v1/accuracy", "How often the graph is right: shares counted on a drawn sample, with every row they are counted from; an AI session's count, unreviewed "
+          "(issue #198)", accuracy, (), ACCURACY_TABLES),
     Route("/v1/sections/{id}/kostra-indicators", "What SSB's KOSTRA counts for the duty in a section, with table number, year and the figure of each kommune; the tie to "
           "the section is an unreviewed draft (issue #233)", section_kostra_indicators, (), KOSTRA_INDICATOR_TABLES),
     Route("/v1/explore", "The slice the full-screen Explore view draws: draft service types, their sections and laws, the regulations issued under "
@@ -2223,7 +2278,7 @@ def openapi() -> dict[str, Any]:
         "data": {}, "page": {"type": "object"},
         "build": {"type": "object", "properties": {"id": {"type": "string"}, "law_data_as_of": {"type": "object"}}},
         "provenance": {"type": "array", "items": {"type": "object", "properties": {
-            "input": {"type": "string"}, "sha256": {"type": "string"}, "source": {"type": "string"}, "licence": {"type": "string"}, "licence_verified": {"type": "boolean"},
+            "input": {"type": "string"}, "sha256": {"type": "string"}, "source": {"type": "string"}, "licence": {"type": "string"}, "licence_verified": {"type": "boolean"}, "reuse_basis": {"type": "string", "nullable": True}, "reuse_note": {"type": "string", "nullable": True},
             "attribution": {"type": "string"}, "as_of": {"type": "string"}, "retrieved_at": {"type": "string"}}}},
         "statements": {"type": "object", "properties": {"link_class": {"type": "string"}, "review_status": {"type": "string"}}},
         "caveats": {"type": "array", "items": {"type": "string"}},
@@ -2260,7 +2315,7 @@ class Api:
         body: dict[str, Any] = {
             "data": answer.data,
             "build": {"id": self.manifest["build_id"], "law_data_as_of": (self.manifest["notes"].get("law_graph") or {}).get("pack_dates")},
-            "provenance": [{"input": n, **{k: self.inputs[n].get(k) for k in ("source", "licence", "licence_verified", "attribution", "as_of",
+            "provenance": [{"input": n, **{k: self.inputs[n].get(k) for k in ("source", "licence", "licence_verified", "reuse_basis", "reuse_note", "attribution", "as_of",
                                                                              "retrieved_at", "sha256")}} for n in names],
             "statements": dict(answer.statements) if answer.statements else {"link_class": None, "review_status": None},
             "caveats": list(answer.caveats),

@@ -14,6 +14,7 @@ API answers from is also written as a folder of JSON files, shaped by what the p
     data/service_types.json    the project's draft list of the services of kommuner, each with its legal basis (unreviewed)
     data/explore.json          the slice the Explore view draws: service types, their sections and laws, regulations, references, latest changes
     data/catalogue_services.json  the services registered in Felles datakatalog
+    data/accuracy.json          how often the graph is right, counted on a drawn sample, with every row the figures are counted from
     data/kostra_functions.json  SSB's whole-country spending per KOSTRA function, each with the draft service types that name it; SSB's groups apart
     data/section_kostra_indicators.json  figures from SSB's KOSTRA beside the section each bears on (unreviewed ties), whole and per kommune
     data/service_areas.json    service areas linked to sections (unreviewed), with users and cost per area and per kommune
@@ -132,7 +133,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
 
     def provenance(*tables: str) -> list[dict[str, Any]]:
         names = sorted({name for table in tables for name in sources.get(table, ())})
-        return [{"input": n, **{k: inputs[n].get(k) for k in ("source", "licence", "licence_verified", "attribution", "as_of", "retrieved_at", "sha256")}}
+        return [{"input": n, **{k: inputs[n].get(k) for k in ("source", "licence", "licence_verified", "reuse_basis", "reuse_note", "attribution", "as_of", "retrieved_at", "sha256")}}
                 for n in names]
 
     # --- documents -----------------------------------------------------------------------------------------
@@ -248,7 +249,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         if has_comments:
             for row in db.execute('SELECT c.* FROM "rundskriv_comment" AS c JOIN "section" AS s ON s.id = c.section_id WHERE c.document_id = ? '
                                   'ORDER BY s.ordinal, c.issuer, c.rundskriv, c.id', (key,)):
-                comments[row["section_id"]].append(dict(row))
+                comments[row["section_id"]].append(api.comment_row(dict(row)))
         named_here = {key, *(r["act_id"] for r in last_change), *(r["act_id"] for of_section in history.values() for r in of_section["rows"])}
         size = writer.write(f"data/doc/{file_name(key)}.json", {
             "build": manifest["build_id"],  # every document file names its build, so one kept by a cache from an older build is seen
@@ -314,6 +315,11 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
     has_kostra = api._has_table(db, "kostra_function")
     if has_kostra:
         writer.write("data/kostra_functions.json", api.kostra_functions_of(db))
+
+    # --- how often the graph is right, counted on a drawn sample (only when the build has it) ----------------------------
+    has_accuracy = api._has_table(db, "accuracy_figure")
+    if has_accuracy:
+        writer.write("data/accuracy.json", api.accuracy_of(db))
 
     # --- what KOSTRA counts for the duty in a section, with the figure of each kommune (only when the build has it) -----------
     has_indicators = api._has_table(db, "section_kostra_indicator")
@@ -386,6 +392,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "law_decisions": [api.LAW_CASES_ARE, api.ORIGIN_IS], "law_decision": [api.LAW_CASES_ARE, api.ORIGIN_IS],
         "service_types": [api.SERVICE_TYPES_ARE, api.CURRENT_LAW_ONLY], "service_type": [api.SERVICE_TYPES_ARE], "catalogue_services": [api.CATALOGUE_IS],
         "kostra_functions": ([api.KOSTRA_FUNCTIONS_ARE, api.KOSTRA_TIES_ARE] if has_kostra else []),
+        "accuracy": ([api.ACCURACY_IS, api.ACCURACY_LIMITS, api.ACCURACY_BASES] if has_accuracy else []),
         "section_kostra_indicators": ([api.KOSTRA_INDICATORS_ARE, api.KOSTRA_INDICATOR_TIES_ARE, api.KOSTRA_INDICATOR_GAPS] if has_indicators else []),
         "service_areas": list(api._area_caveats(db, api.CURRENT_LAW_ONLY)), "service_area": list(api._area_caveats(db)),
         "service_area_kommuner": [api.SERVICE_FIGURES], "service_area_kommune": [api.FORECAST_IS, api.COST_ELEMENTS, api.SERVICE_FIGURES],
@@ -415,6 +422,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
                        "service_types": provenance(*api.service_type_tables(db)), "service_type": provenance(*api.service_type_tables(db)),
                        "catalogue_services": provenance(*api.CATALOGUE_TABLES),
                        **({"kostra_functions": provenance(*api.kostra_tables(db))} if has_kostra else {}),
+                       **({"accuracy": provenance(*api.ACCURACY_TABLES)} if has_accuracy else {}),
                        **({"section_kostra_indicators": provenance(*api.KOSTRA_INDICATOR_TABLES)} if has_indicators else {}),
                        "service_areas": provenance(*api.area_tables(db)), "service_area": provenance(*api.area_tables(db)),
                        "service_area_kommuner": provenance("service_area_cost_kommune"),
@@ -444,6 +452,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "has_service_areas": has_service_areas,
         "has_services": has_services,
         "has_kostra_functions": has_kostra,
+        "has_accuracy": has_accuracy,
         "has_section_kostra_indicators": has_indicators,
         "has_changed_sections": has_changed,
         "has_rundskriv_comments": has_comments,
@@ -454,6 +463,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "caveats_nb": {kind: [api.NORWEGIAN.get(c) or local.get(c) or c for c in lines] for kind, lines in caveats.items()},
         "statements": {"references": api.ASSERTED, "eu_acts": api.EU_STATEMENTS, "changes": api.ASSERTED, "section_changes": api.ASSERTED,
                        "document_changes": api.ASSERTED, "document_origin": api.ASSERTED, "law_decisions": api.ASSERTED, "law_decision": api.ASSERTED, "service_areas": api.CURATED, "service_area": api.CURATED, "service_types": api.CURATED_TYPES, "service_type": api.CURATED_TYPES,
+                       "accuracy": api.ACCURACY_STATEMENTS,
                        "catalogue_services": api.CATALOGUE_STATEMENTS, "kostra_functions": api.KOSTRA_STATEMENTS, "section_kostra_indicators": api.KOSTRA_INDICATOR_STATEMENTS, "changed_sections": api.CHANGED_STATEMENTS, "document_changed_sections": api.CHANGED_STATEMENTS,
                        "service_area_kommuner": api.COUNTED_FROM_SSB, "service_area_kommune": api.FORECAST_STATEMENTS, "screening": api.COUNTED, "document_screening": api.COUNTED, "forms": api.FORMS_STATEMENTS, "forms_list": api.FORMS_STATEMENTS, "form": api.FORMS_STATEMENTS,
                        "forms_outside": api.FORMS_STATEMENTS, "form_links": api.FORMS_STATEMENTS, "explore": api.EXPLORE_STATEMENTS,

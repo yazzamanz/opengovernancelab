@@ -75,6 +75,7 @@ export const ROUTES = [
   { name: "utforsk", at: "utforsk", over: true },   // lies over the whole page, so the header's controls are out of reach
   { name: "assistant", at: "assistant" },
   { name: "om-dataene", at: "om-dataene" },
+  { name: "accuracy", at: "accuracy" },
   { name: "tilgjengelighet", at: "tilgjengelighet" },
   { name: "bidra", at: "bidra" },
   { name: "feedback", at: "feedback" },
