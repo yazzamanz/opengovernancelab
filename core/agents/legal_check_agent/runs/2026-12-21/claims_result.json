@@ -1,0 +1,121 @@
+{
+ "checked_by": "a program (legal_check.py claims)",
+ "review_status": "unreviewed",
+ "counts_as_legal_review": false,
+ "claims": [
+  {
+   "id": "C-01",
+   "claim": "Menon 2022: 420 oppgaver i lov og 564 i forskrift, telt av studenter for KDD",
+   "stated_in": "success criteria; #122",
+   "kind": "quote",
+   "text": "Menon-2022-46-Staa-i-norske-kommuner.txt",
+   "quote": "420 kommunale oppgaver i lov og 564 oppgaver i forskrift",
+   "found_on_pdf_pages": [
+    19
+   ],
+   "verdict": "holds"
+  },
+  {
+   "id": "C-02",
+   "claim": "Tellingen i Menon 2022 er et minstetall",
+   "stated_in": "success criteria",
+   "kind": "quote",
+   "text": "Menon-2022-46-Staa-i-norske-kommuner.txt",
+   "quote": "minst står overfor 420 kommunale oppgaver",
+   "found_on_pdf_pages": [
+    19
+   ],
+   "verdict": "holds"
+  },
+  {
+   "id": "C-03",
+   "claim": "Tellingen i Menon 2022 utelater plikter etter kommuneloven og aktørplikter",
+   "stated_in": "success criteria",
+   "kind": "quote",
+   "text": "Menon-2022-46-Staa-i-norske-kommuner.txt",
+   "quote": "omfatter ikke plikter etter kommuneloven og aktørplikter",
+   "found_on_pdf_pages": [
+    19
+   ],
+   "verdict": "holds"
+  },
+  {
+   "id": "C-04",
+   "claim": "NOU 2026: 1 gjengir minst 450 oppgaver i lov og minst 550 i forskrift",
+   "stated_in": "success criteria; #122",
+   "kind": "quote",
+   "text": "NOU-2026-1-En-baerekraftig-kommunesektor.txt",
+   "quote": "minst 450 oppgaver som følger av lov og minst 550",
+   "found_on_pdf_pages": [
+    29
+   ],
+   "verdict": "holds"
+  },
+  {
+   "id": "C-05",
+   "claim": "Riksrevisjonen Dokument 3:15 gjengir 420 og 564",
+   "stated_in": "#214",
+   "kind": "quote",
+   "text": "Riksrevisjonen-Dok3-15-2025-2026.txt",
+   "quote": "kommunale oppgaver i lov og 564 oppgaver i forskrift",
+   "found_on_pdf_pages": [
+    94
+   ],
+   "verdict": "holds"
+  },
+  {
+   "id": "C-06",
+   "claim": "NOU 2026: 1: ingen samlet oversikt over kommunesektorens ansvar",
+   "stated_in": "#214",
+   "kind": "quote",
+   "text": "NOU-2026-1-En-baerekraftig-kommunesektor.txt",
+   "quote": "samlet oversikt over alt kommunesektoren har",
+   "found_on_pdf_pages": [
+    29
+   ],
+   "verdict": "holds"
+  },
+  {
+   "id": "C-07",
+   "claim": "Om lag 700 lover gjelder",
+   "stated_in": "#122",
+   "kind": "count",
+   "counts": "laws_in_the_pack",
+   "low": 650,
+   "high": 850,
+   "found": 766,
+   "verdict": "holds"
+  },
+  {
+   "id": "C-08",
+   "claim": "Om lag 5000 forskrifter gjelder",
+   "stated_in": "#122",
+   "kind": "count",
+   "counts": "regulations_in_the_pack",
+   "low": 4500,
+   "high": 5500,
+   "found": 5307,
+   "verdict": "holds"
+  },
+  {
+   "id": "C-09",
+   "claim": "Den nye forvaltningsloven (LOV-2025-06-20-81) er ikke i kraft",
+   "stated_in": "#255; failure mode F-04",
+   "kind": "in_force",
+   "law": "law:2025-06-20-81",
+   "states": "Kongen bestemmer",
+   "found": "Kongen bestemmer",
+   "verdict": "holds"
+  },
+  {
+   "id": "C-10",
+   "claim": "Forvaltningsloven av 1967 gjelder",
+   "stated_in": "#255; failure mode F-04",
+   "kind": "in_force",
+   "law": "law:1967-02-10-0",
+   "states": "1970-01-01",
+   "found": "1970-01-01",
+   "verdict": "holds"
+  }
+ ]
+}

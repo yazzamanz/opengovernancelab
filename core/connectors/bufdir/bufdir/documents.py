@@ -9,8 +9,8 @@ Bufdir (Barne-, ungdoms- og familiedirektoratet) publishes two lists that say ho
 
 **What is kept.** The document's own title, date and address; a word for its kind when the title itself uses one; the
 notice Bufdir has set at the top of some pages, word for word; and the paragraphs with a "§" in them, each with the
-heading it stands under. The paragraphs are the input to the build's citation reader. They are not published: no licence
-for these pages was found (22 Dec 2026), so the build keeps the words of each citation and not the text around it.
+heading it stands under. The paragraphs are the input to the build's citation reader, which quotes the passage that names a
+section (issue #456). No licence for these pages was found (22 Dec 2026); the build names the ground for reuse instead.
 
 **What is not kept.** The lines at the top of a letter: they name who asked. Nothing here says that a document is
 outdated, replaced or binding; only the document's own words may.
@@ -29,7 +29,7 @@ SITE = "https://www.bufdir.no"
 SITEMAP = f"{SITE}/sitemap.xml"
 PUBLISHER = "Bufdir"
 ATTRIBUTION = "Kilde: Bufdir (Barne-, ungdoms- og familiedirektoratet)"
-LICENCE = None  # none is stated on the pages read; the build says so and does not republish the text
+LICENCE = None  # none is stated on the pages read; the build says so, and on what ground it quotes them
 LAW_PAGES = f"{SITE}/fagstotte/barnevern-oppvekst/lover-og-regelverk"
 _NAME = r"([A-Za-z0-9_-]+)"
 # The list a page is on, the address shape of its documents, and who wrote them.
@@ -169,7 +169,8 @@ def _passages(blocks: list[tuple[Tag, str]], address: str) -> list[dict[str, Any
             continue
         links = [{"text": _spaces(a.get_text()), "href": urljoin(address, a["href"])} for a in block.find_all("a", href=True)
                  if a.find_parent(_BLOCKS) is block and "lovdata.no/" in a["href"]]
-        passages.append({"heading": heading, "anchor": anchor, "in_heading": block.name in _HEADINGS, "text": text, "links": links})
+        others = block.name in ("blockquote", "figcaption") or block.find_parent(["blockquote", "figure"]) is not None  # the law's words, or a third party's
+        passages.append({"heading": heading, "anchor": anchor, "in_heading": block.name in _HEADINGS, "text": text, "links": links, **({"quotes_others": True} if others else {})})
     return passages
 
 
