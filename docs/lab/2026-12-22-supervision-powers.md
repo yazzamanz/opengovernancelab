@@ -46,7 +46,7 @@ The reader also finds supervision that names a kommune in laws that are not in D
 
 - Regulations, and the state's appeal bodies, which the comments on the issue ask for.
 - A field for the national authority and for who carries out the supervision. The body stands in the words of each row.
-- A view on the portal. The rows are in the API and in the open files.
+- A better reader for the general words. The portal's view `#supervision` lists only the rows that name a kommune, and says what is missing.
 - No lawyer has judged a section. DFØ's report was not read again here.
 
 The question, the draw and both readers' answers are in `core/ontology/lab/supervision_test/`.
