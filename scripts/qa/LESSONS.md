@@ -203,3 +203,9 @@ Also checked on this deploy: two acts with the same Lovvedtak (law:2025-04-25-13
 - The shared venv's editable install points at the QA branch checkout, not at the PR. Tests that start a subprocess import stale code unless PYTHONPATH is set to the worktree's packages. chain.sh does this; testers must too.
 - The poller for a new deploy read `build_id` at the top level of data/build.json, but the id is at `build.id`. Both reads gave None, so it never saw the deploy and ran its full hour. **Check:** read `build.id`, and stop a poller that starts from None.
 - live_check.py's `--export` takes a local export directory, not a URL. Without a local export of main, check the deploy by hand: build.json's `build.id` and `notes.guidance`, a forced 502 on one data file, and an unknown id.
+
+## 2026-12-22: a parser fix can trade repeats for wrong order (#491)
+
+**What happened.** #491 removed every repeated list text (2,540 sections down to 0), and every count check passed. But in 58 sections it moved the words that stand after a list to before it. One section then read as a different rule (law:1948-12-03-7 kap. 3 § 1). The repeat check and the letter test count, but do not look at order.
+
+**Check from now on.** For any change to the pack parser, compare each ledd's text, with whitespace removed, against the source XML's text and require it to stand there as one run. Compare main with the branch, and list the sections that were in order on main and are not on the branch. Do this beside the counts, not instead of them.
