@@ -187,7 +187,7 @@ function supervisionLists(rows) {
 function supervisionMisses(general) {
   return el("section", { class: "group" }, el("h2", { class: "small" }, "Listen er ikke fullstendig"),
     el("p", {}, el("strong", {}, "Programmet overser flere paragrafer enn det finner. "), "Mange lover sier bare at noen skal føre tilsyn med at loven følges, uten å nevne kommunen. Slike regler kan også gjelde en kommune, for eksempel som arbeidsgiver eller eier av et bygg. Etter en prøve anslår vi at omtrent 300 slike paragrafer ikke er funnet (usikkerhet omtrent 130 til 720)."),
-    el("p", {}, "Programmet har også merket " + number(general) + " treff med slike generelle ord. De står ikke i listen under, fordi bare omtrent halvparten kunne gjelde en kommune da to KI-økter leste 50 av dem. De ligger i de åpne dataene, merket for seg."),
+    el("p", {}, "Programmet har også merket " + number(general) + " treff med slike generelle ord. De står ikke i listen under, fordi mange av dem gjelder andre: To KI-økter leste 50 av dem hver for seg, og fant at 22 og 26 kunne gjelde en kommune. De ligger i de åpne dataene, merket for seg."),
     el("p", {}, "Forskrifter og klageordninger er ikke lest. At en lov ikke står her, betyr ikke at staten ikke kan føre tilsyn etter den."));
 }
 async function supervisionView() {

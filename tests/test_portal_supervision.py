@@ -64,8 +64,7 @@ def test_the_view_says_what_is_missing_with_the_figures_the_api_gives():
     for words in ("omtrent 300 slike paragrafer", "omtrent 130 til 720"):
         assert words in said and words in measured
     drawn = [int(n) for n in re.search(r"av (\d+) trukne paragrafer med tilsyn gir (\d+) og (\d+) .*? av (\d+) med bare en sanksjon (\d+) og (\d+)", measured).groups()]
-    assert drawn[0] + drawn[3] == 50 and "leste 50 av dem" in said
-    assert all(0.4 < (drawn[1 + i] + drawn[4 + i]) / 50 < 0.6 for i in (0, 1)) and "omtrent halvparten" in said
+    assert f"leste {drawn[0] + drawn[3]} av dem hver for seg, og fant at {drawn[1] + drawn[4]} og {drawn[2] + drawn[5]} kunne gjelde en kommune" in said
     assert "merket 191 treff med slike generelle ord. De står ikke i listen" in said
 
 
