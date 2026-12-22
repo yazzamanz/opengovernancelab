@@ -104,6 +104,8 @@ The script is not tied to Netlify. Cloudflare Pages takes the same command and t
 
 **What the build before made is taken again when nothing it rests on has changed** (issue #432). Each step that only computes is run through `scripts/step_store.py`, which records every file the step opens and every folder it lists, and keeps the output with their checksums. A missing or damaged store gives a full build and never another result; the checks, the build itself and everything that asks a source always run. On Netlify the store is in the build cache, which needs no token. `OGL_STORE_DIR=` (empty) builds everything anew.
 
+**On a night when a few files in the packs changed, only those are read** (issue #432). What a reader found in one file is kept by a checksum of the file and of the reader's rules (`law_graph_agent.kept`), in the same store. The rules are the reader's source and the versions of Python and the HTML parsers, so a changed line reads every file again.
+
 **Time.** In a clean copy with a new Python environment and the packs already on disk, the whole script took 1 minute on a desk machine with 20 cores. The law graph is read in as many processes as the machine has; the graph is the same byte for byte whatever the number (checked against the graph QA built: same checksum). On one core that step takes about a minute and a half of processor time. Netlify's build limit as I know it is 15 minutes.
 
 ## Not done

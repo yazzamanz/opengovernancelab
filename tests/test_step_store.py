@@ -197,3 +197,26 @@ def test_where_the_store_is(env, store):
     clean = {k: v for k, v in os.environ.items() if k not in ("NETLIFY", "NETLIFY_BUILD_BASE", "OGL_STORE_DIR")}
     done = subprocess.run(["bash", "-euc", lines + 'printf %s "$STORE"'], env={**clean, **env}, capture_output=True, text=True)
     assert done.stdout == store, done.stderr
+
+
+def test_a_store_of_a_reader_that_is_named_may_be_used_by_a_kept_step(step):
+    """law_graph_agent.kept makes a step faster and never changes what it makes, so it is no ground of the step."""
+    other = step / "code" / "other.py"
+    other.write_text("import sys, pathlib, sqlite3\nsqlite3.connect(sys.argv[2]).execute('CREATE TABLE IF NOT EXISTS t (a)')\n"
+                     "pathlib.Path(sys.argv[1]).write_text('x')\n", "utf-8")
+    command = [sys.executable, str(STORE), "--store", str(step / "store"), "--ignore", str(step / "files"), "--name", "a-step", "--out", str(step / "x"),
+               "--", str(other), str(step / "x"), str(step / "files" / "a.sqlite")]
+    (step / "files").mkdir()
+    subprocess.run(command, cwd=step, check=True, capture_output=True)
+    (step / "files" / "a.sqlite").unlink()
+    assert "taken from the store" in subprocess.run(command, cwd=step, capture_output=True, text=True).stderr
+
+
+@pytest.mark.parametrize("store, kept", [("", "none"), ("/mine", "/mine/files")])
+def test_the_readers_store_is_beside_the_steps_store_and_away_with_it(store, kept):
+    script = _script()
+    lines = script[script.index("unset OGL_KEPT_DIR"):]
+    lines = lines[:lines.index("\nstored()")]
+    done = subprocess.run(["bash", "-euc", f'STORE="{store}"\n{lines}\nprintf %s "${{OGL_KEPT_DIR:-none}}"'], env={**os.environ, "OGL_KEPT_DIR": "/left/over"},
+                          capture_output=True, text=True)
+    assert done.stdout == kept, done.stderr

@@ -36,6 +36,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from law_graph_agent.errors import InputError  # noqa: E402
+from law_graph_agent.kept import Kept  # noqa: E402
 from law_graph_agent.pack_member import parse_member  # noqa: E402
 from law_graph_agent.packs import pack_date  # noqa: E402
 from law_graph_agent.parser import parse_law_html  # noqa: E402
@@ -51,7 +52,7 @@ DEFAULT_OUT = Path("/tmp/nlod/corpus_graph.json")
 
 def _iter_xml(pack: Path):
     with tarfile.open(pack, "r:bz2") as archive:
-        for member in archive.getmembers():
+        for member in archive:  # in the order of the pack, unpacked once; a list of them first would unpack it twice
             if member.isfile() and member.name.lower().endswith(".xml"):
                 extracted = archive.extractfile(member)
                 if extracted is None:
@@ -134,7 +135,8 @@ def build_corpus_graph(laws_pack: Path, forskrift_pack: Path, workers: int = 1) 
     try:
         for label, pack in (("laws", laws_pack), ("regulations", forskrift_pack)):
             files[label] = 0
-            parsed_files = pool.map(parse_member, _iter_xml(pack), chunksize=16) if pool else map(_parse_here, _iter_xml(pack))
+            # What the parser made of a file is kept for the next build where OGL_KEPT_DIR says so (law_graph_agent.kept).
+            parsed_files = Kept.from_environment(f"graph-{label}").each(_iter_xml(pack), parse_member if pool else _parse_here, pool)
             for name, language, graph, reason in parsed_files:
                 files[label] += 1
                 if graph is None:

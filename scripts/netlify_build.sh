@@ -27,8 +27,12 @@ elif [ "${NETLIFY:-}" = "true" ]; then
 else
   STORE=""
 fi
+# What the readers found in each file of Lovdata's packs is kept beside it, for the nights when a few of the files changed
+# (law_graph_agent.kept). The build's own step reads the packs too, so it is said here for all of them.
+unset OGL_KEPT_DIR
+[ -z "$STORE" ] || export OGL_KEPT_DIR="$STORE/files"
 # stored NAME --out PATH -- the step as it would stand after "python"
-stored() { "$PYTHON" scripts/step_store.py --store "$STORE" --name "$@"; }
+stored() { "$PYTHON" scripts/step_store.py --store "$STORE" ${OGL_KEPT_DIR:+--ignore "$OGL_KEPT_DIR"} --name "$@"; }
 
 # When the build stops, the last lines of the log say in which step and with which exit code, and show the end of each
 # log the step wrote, so that a failed night's build can be read without running it again (issue #189).
