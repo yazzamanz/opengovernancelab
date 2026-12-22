@@ -162,17 +162,17 @@
   .kommunehode { display:flex; flex-wrap: wrap; gap: 4px 20px; align-items: center; } .kommunehode h1 { margin: 0; font-size: clamp(1.8rem, 4vw, 2.6rem); } .kommunehode .overline { margin: 0; }
   .kommunehode ~ section, .kommunehode ~ div > section { margin-top: 34px; }
   .finnmin { flex-basis: 100%; } .finnmin p { margin: 6px 0; } .finnmin [role=status] { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .finnmin[hidden] { display: none; }
-  .workspace a.open { display: inline-flex; align-items: center; min-height: 48px; padding: 10px 20px; border-radius: 4px; background: var(--accent); color: var(--on-accent); font-weight: 500; text-decoration: none; }
-  .workspace a.open:hover { background: var(--accent-strong); }
+  a.open { display: inline-flex; align-items: center; min-height: 48px; padding: 10px 20px; border-radius: 4px; background: var(--accent); color: var(--on-accent); font-weight: 500; text-decoration: none; }
+  a.open:hover { background: var(--accent-strong); }
   .bytt summary { cursor: pointer; min-height: 44px; display: inline-flex; align-items: center; padding: 6px 14px; border: 1px solid var(--line); border-radius: 4px; background: var(--panel); font-weight: 500; }
   .bytt[open] { flex-basis: 100%; }
-  .follow { min-height: 44px; padding: 6px 14px; margin-top: 6px; font-size: .92rem; } .follow[aria-pressed="true"] { border-color: var(--accent); background: var(--tint); } .follow[aria-pressed="true"]::before { content: "✓ "; }
+  .follow { min-height: 44px; padding: 6px 14px; margin-top: 6px; font-size: .92rem; } .follow[aria-pressed="true"] { border-color: var(--accent); background: var(--tint); color: var(--ink); } .follow[aria-pressed="true"]::before { content: "✓ "; }
   table.areas th.over { text-align: center; border-left: 1px solid var(--line); } table.areas thead td { background: var(--panel); }
   table.areas .law a { display: inline-block; min-width: 24px; min-height: 24px; }
   .figures caption { text-align: left; color: var(--soft); font-size: .9rem; padding: 0 0 6px; }
   .figures th div.soft, .figures td div.soft { font-size: .84rem; }
   @media (max-width: 46rem) {
-    .tabs.desk { display: none; } .figures th, .figures td { padding: 6px 4px; } .figures { font-size: .88rem; } .figures th[scope=row] { overflow-wrap: anywhere; hyphens: auto; } .figures thead th:not(:first-child) { white-space: normal; }
+    .tabs.row { flex-wrap: nowrap; overflow-x: auto; margin-right: -20px; padding: 3px 20px 6px 3px; } .tabs.row button { flex: none; } .figures th, .figures td { padding: 6px 4px; } .figures { font-size: .88rem; } .figures th[scope=row] { overflow-wrap: anywhere; hyphens: auto; } .figures thead th:not(:first-child) { white-space: normal; }
     .stats.economy { display: block; margin: 8px 0; } .stats.economy .stat { display: grid; grid-template-columns: 1fr auto; gap: 0 12px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 8px 0; }
     .stats.economy .figure { font-size: 1.35rem; margin: 0; grid-row: span 2; align-self: center; } .stats.economy .label { grid-column: 1; } .stats.economy .sub { grid-column: 1; } .stats.economy .what { grid-column: 1 / -1; }
     table.areas tbody td.law { display: inline-block; margin-right: 14px; line-height: 44px; vertical-align: top; } table.areas tbody th a { font-size: 1.15rem; }

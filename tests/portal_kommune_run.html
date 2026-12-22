@@ -18,6 +18,7 @@ async function run() {
   type(at("#kommune-velg"), "osl"); submit(); await wait(() => words(at("h1")) === "Oslo", "Oslo");
   const own = () => ({ heads: all("table.areas thead tr:last-child th").map(words), rows: all("table.areas tbody tr").map(tr => [...tr.children].map(words)), links: all("table.areas tbody a").map(a => a.getAttribute("href")) });
   out.oslo = { hash: frame.contentWindow.location.hash, ...own(), sections: all("#view h2").filter(h => !h.closest("#k-alle-tjenester")).map(words), economy: all(".economy .stat").map(words), folded: !at("#k-alle-tjenester").open, tables: all("#k-framover table").map(t => [...t.querySelectorAll("tbody tr")].map(tr => [...tr.children].map(words))) };
+  out.saved = words(at("#view > [role=status]")); out.note = frame.contentWindow.eval("noteText()");
   await open("service-types", () => /Tjenester kommunene/.test(words(at("h1")) || ""));
   await open("kommune", () => words(at("h1")) === "Oslo"); out.remembered = frame.contentWindow.location.hash;
   type(at("#tjeneste-finn"), "eldre"); out.byName = { groups: groups(), says: words(at("#k-tjenester [role=status]")) };
@@ -25,8 +26,8 @@ async function run() {
   type(at("#tjeneste-finn"), "romferd"); out.none = { groups: groups(), says: words(at("#k-tjenester [role=status]")), link: at("#k-tjenester a[href^='#search/']").getAttribute("href") };
   type(at("#tjeneste-finn"), ""); out.emptied = groups();
   at(".follow").click(); out.follow = { pressed: at(".follow").getAttribute("aria-pressed"), says: words(at("#k-omrader [role=status]")), kept: frame.contentWindow.localStorage.getItem("lovgraf.folger") };
-  await open("kommune/1820", () => words(at("h1")) === "Alstahaug");
-  out.other = { note: words(at("#view > .note")), kept: frame.contentWindow.localStorage.getItem("lovgraf.kommune"), economy: all(".economy .stat").map(words), gap: words(at("#k-okonomi details")), followed: !!at("table.areas tbody .tag") };
+  type(at("#kommune-velg"), "alsta"); submit(); await wait(() => words(at("h1")) === "Alstahaug", "Alstahaug");
+  out.other = { note: words(at("#view > .note")), kept: frame.contentWindow.localStorage.getItem("lovgraf.kommune"), economy: all(".economy .stat").map(words), gap: words(at("#k-okonomi details")), filter: at("#endringer-folger") && at("#endringer-folger").checked, followed: at(".follow").getAttribute("aria-pressed") === "true" };
   await open("krav/service_area:proving", () => /hva ber loven/.test(words(at("h1")) || "")); out.demands = { h2: all("#view h2").map(words), h3: all("#view h3").map(words), duties: at("#view a[href^='#duties-doc/']") && words(at("#view a[href^='#duties-doc/']")) };
   await open("kommune/alle", () => /^Hva må en kommune/.test(words(at("h1")) || "")); out.stillMine = frame.contentWindow.localStorage.getItem("lovgraf.kommune");
   await open("", () => at("#rolle-kommuneleder"));

@@ -129,7 +129,7 @@ def _export(args: argparse.Namespace) -> int:
     from .export import ExportError, export
 
     try:
-        print(json.dumps(export(args.database, args.out, args.site, args.site_url), indent=2))
+        print(json.dumps(export(args.database, args.out, args.site, args.site_url, args.kommune_borders), indent=2))
     except ExportError as error:
         print(str(error), file=sys.stderr)
         return 1
@@ -211,6 +211,7 @@ def main(argv: list[str] | None = None) -> int:
     exporter.add_argument("--out", type=Path, required=True, help="a new, empty folder")
     exporter.add_argument("--site", type=Path, help="the portal's files to put at the top of the folder, for example site/portal")
     exporter.add_argument("--site-url", help="the address the folder is served at; with it the feeds of last changes are written")
+    exporter.add_argument("--kommune-borders", type=Path, help="kommunegrenser.json from the connector kartverket; with it the page can find the reader's kommune from the place")
     exporter.set_defaults(run=_export)
     joiner = commands.add_parser("page", help="write the portal page joined from its parts in site/portal/src (issue #179)")
     joiner.add_argument("--site", type=Path, default=Path("site/portal"), help="the portal's folder, with its parts in src/")

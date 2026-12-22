@@ -11,6 +11,7 @@ API answers from is also written as a folder of JSON files, shaped by what the p
     data/eu_acts.json          every EU act linked, with the documents that link it
     data/changed_sections.json  the sections of laws whose note names the act that changed the law last, with what rests on each
     data/service_area_forecasts.json  SSB's projection of each line's age group per kommune, with the cost carried forward
+    data/kommunegrenser.json   the outline of each kommune from Kartverket, when the export is given it
     data/kommune/<code>.json   one kommune as a whole: SSB's key figures of its economy, and its residents today and projected
     data/service_types.json    the project's draft list of the services of kommuner, each with its legal basis (unreviewed)
     data/explore.json          the slice the Explore view draws: service types, their sections and laws, regulations, references, latest changes
@@ -113,8 +114,11 @@ def _rows(db: sqlite3.Connection, sql: str, args: tuple[Any, ...] = ()) -> list[
     return db.execute(sql, args).fetchall()
 
 
-def export(database: Path, out: Path, site: Path | None = None, site_url: str | None = None) -> dict[str, Any]:
+def export(database: Path, out: Path, site: Path | None = None, site_url: str | None = None, kommune_borders: Path | None = None) -> dict[str, Any]:
     """Write the folder for one build. ``site`` is the portal's own files, copied to the top of the folder.
+
+    ``kommune_borders`` is ``kommunegrenser.json`` from the connector ``kartverket``, copied as it is. It is no part of the build:
+    it is a map the page finds a kommune with, and holds its own source and licence.
 
     ``site_url`` is the address the folder will be served at. With it the feeds of last changes are written
     (``feed/``); a feed needs whole addresses, so without it there is none.
@@ -436,6 +440,8 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         for name, only in (("changes.xml", False), *((("changes-with-forms.xml", True),) if has_forms else ())):
             (out / "feed" / name).write_text(feed.atom(db, site_url, only_with_forms=only), "utf-8")
             feeds.append(f"feed/{name}")
+    if kommune_borders is not None:
+        shutil.copyfile(kommune_borders, out / "data" / "kommunegrenser.json")
     (out / "_headers").write_text(HEADERS, "utf-8")
     if site is not None:
         from .portal import page

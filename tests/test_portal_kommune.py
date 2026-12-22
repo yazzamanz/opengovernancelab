@@ -73,10 +73,10 @@ def test_the_accounts_are_one_table_with_a_row_for_each_line_and_a_dash_for_what
 def test_a_kommunes_own_page_sets_cost_people_and_the_laws_marks_side_by_side(used: dict):
     oslo = used["oslo"]
     assert oslo["sections"][:3] == ["Økonomien i kommunen", "Tjenesteområdene", "Endringer i paragrafer en tjeneste er lest ut av"] and oslo["sections"][-1] == "Dette vet siden ikke"
-    assert oslo["heads"] == ["Tjenesteområde", "Netto utgift", "Aldersgruppen", "Mulige plikter", "Rapportering", "Statlig tilsyn", "Endret"]
+    assert oslo["heads"] == ["Tjenesteområde", "Netto utgift", "Aldersgruppen", "Mulige plikter", "Rapportering", "Tilsyn og sanksjon", "Endret"]
     (row,) = oslo["rows"]   # the area's two lines of cost are one figure, and the link leads to the parts
     assert row[1] == "0,9 mill. kr29,4 % av kommunens netto" and row[2] == "1–5 år: 45 nå, 54 i 2030, 45 i 2040"
-    assert oslo["links"][0] == "#service-area-kommune/service_area%3Aproving/0301" and set(oslo["links"][1:]) == {"#krav/service_area%3Aproving"}
+    assert oslo["links"][0] == "#service-area-kommune/service_area%3Aproving/0301" and oslo["links"][1:] == [f"#krav/service_area%3Aproving/{part}/0301" for part in ("plikter", "rapportering", "tilsyn")]
     assert oslo["folded"]
 
 
@@ -103,14 +103,29 @@ def test_the_kommune_the_reader_chose_is_kept_and_a_link_to_another_does_not_rep
 
 
 @needs_chrome
+def test_the_first_choice_is_said_to_be_kept_and_a_look_at_a_neighbour_is_only_a_look(used: dict):
+    assert "Oslo er lagret som din kommune i denne nettleseren." in used["saved"]
+    assert used["other"]["kept"] == "0301"   # Alstahaug was picked in the field for changing kommune, and Oslo is still the reader's own
+
+
+@needs_chrome
+def test_the_note_is_the_figures_with_their_limits_and_not_the_controls(used: dict):
+    note = used["note"]
+    assert "Netto driftsresultat" in note and "[Ikke validert]" in note and "Dette vet siden ikke" in note and "Kilde: Lovgraf Norge" in note
+    for control in ("Bytt kommune", "Posisjonen brukes", "Alle kommuner samlet", "er lagret som din", "Se årene bak", "Alle tjenestene og paragrafene bak"):
+        assert control not in note, control
+
+
+@needs_chrome
 def test_an_area_can_be_followed_and_the_page_says_that_no_notice_is_sent(used: dict):
     assert used["follow"]["pressed"] == "true" and json.loads(used["follow"]["kept"]) == ["service_area:proving"] and "du får ikke varsel" in used["follow"]["says"]
+    assert used["other"]["filter"] in (False, None)   # following orders the areas; it never hides a change by itself
     assert used["other"]["followed"]   # the areas followed are the reader's, whichever kommune is shown
 
 
 @needs_chrome
 def test_what_the_laws_behind_an_area_ask_for_is_one_page(used: dict):
-    assert used["demands"]["h2"] and set(used["demands"]["h3"]) == {"Rapportering og dokumentasjon", "Hva staten kan gjøre"} and used["demands"]["duties"]
+    assert used["demands"]["h2"] and {h.split(" (")[0] for h in used["demands"]["h3"]} == {"Rapportering og dokumentasjon", "Tilsyn, pålegg og sanksjon"} and used["demands"]["duties"]
 
 
 @needs_chrome
@@ -180,10 +195,23 @@ def test_a_place_gives_its_kommune_and_the_neighbours_when_it_is_near_a_boundary
     assert json.loads(done.stdout) == [codes for _, codes in asked]
 
 
+@needs_node
+def test_any_official_name_finds_a_kommune_and_a_shared_name_gives_a_choice(tmp_path: Path):
+    source = (LAB).read_text("utf-8")
+    helper = source[source.index("function kommunerNamed"):source.index("// Without a code the page opens")]
+    known = [{"code": "5612", "name": "Guovdageaidnu - Kautokeino"}, {"code": "3114", "name": "Våler (Østfold)"}, {"code": "3419", "name": "Våler (Innlandet)"}, {"code": "0301", "name": "Oslo - Oslove"}]
+    script = f"{helper}\nconst k = {json.dumps(known)};\nprocess.stdout.write(JSON.stringify(['kautokeino', 'våler', 'oslo', 'x', ''].map(n => [kommunerNamed(k, n).map(x => x.code), (kommuneNamed(k, n) || {{}}).code || null])));"
+    (tmp_path / "run.js").write_text(script, "utf-8")
+    done = subprocess.run([shutil.which("node"), str(tmp_path / "run.js")], capture_output=True, text=True, timeout=60)
+    assert done.returncode == 0, done.stderr[-2000:]
+    assert json.loads(done.stdout) == [[["5612"], "5612"], [["3114", "3419"], None], [["0301"], "0301"], [[], None], [[], None]]
+
+
 def test_the_place_is_never_sent_kept_or_asked_for_when_the_page_opens():
     source = (LAB.parent / "kommune.js").read_text("utf-8")
     assert source.count("getCurrentPosition") == 1 and "watchPosition" not in source
-    assert "http" not in source.replace("https://github.com", "")   # no address outside the site
+    assert set(re.findall(r"https?://[^/\"]+", source)) == {"https://kartkatalog.geonorge.no"}   # the link to the dataset; nothing is asked there
+    assert set(re.findall(r'fetch\("([^"]+)"', source)) == {"data/kommunegrenser.json"}
     assert not re.search(r"keep\.set\([^)]*(coords|latitude|longitude)", source)
 
 
