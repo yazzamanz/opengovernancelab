@@ -8,14 +8,15 @@ from pathlib import Path
 
 import pytest
 
-from ogl_publish.build import NOT_PROTECTED, OPEN_DOCUMENTS, Build, BuildFailed, Input, licence_stated
+from ogl_publish.build import NOT_PROTECTED, OPEN_DOCUMENTS, REUSE_BASES, Build, BuildFailed, Input, licence_stated
 from ogl_publish.quoting import LONGEST_PARAGRAPH, LONGEST_SENTENCE, may_be_quoted, quotable, quote_with
 from ogl_publish import __main__ as command
 from ogl_publish.steps import rundskrivcomments as rc
 from ogl_publish.tables import Column, Table
 
-from test_guidance_documents import PAGES, SITE, S1, S2, page, with_guidance
+from test_guidance_documents import PAGES, SITE, S1, S2, needs_node, page, with_guidance
 from test_publisher_documents import pd
+from test_rundskriv_comments_portal import find, render, text
 
 RULE = "Kommunen skal vurdere hver sak for seg, jf. barnehageloven § 30 første ledd."
 
@@ -202,3 +203,51 @@ def test_the_copy_keeps_a_letters_general_sentence_and_nothing_of_the_case(tmp_p
     record = {**PAGES[1], "passages": [{"heading": "Tema", "anchor": None, "text": s} for s in ("Hun har søkt etter sosialtjenesteloven § 18 for barna.", general)]}
     kept = pd.stored_record(record, letters=True)
     assert [p.get("quotes") for p in kept["passages"]] == [None, [general]] and "barna" not in json.dumps(kept)
+
+
+# --- the page ---------------------------------------------------------------------------------------------------------------
+
+GROUND = "Teksten er gjengitt fordi dokumenter fra offentlige organer er åpne (offentleglova § 7)."
+
+
+def shown(function: str, quotes: list[tuple[str | None, bool | None]], input: str = "udir_guidance") -> dict:
+    letters = input.endswith("statements")
+    row = {"input": input, "issuer": "Utdanningsdirektoratet", "document_kind": "Rundskriv", "comment": None, "comment_characters": 0, "link_basis": "cited_in_text", "cited_as": "prøveloven § 1",
+           "section_id": S1, "section_number": "1", "section_title": "Prøver", "section_changed_since": None, "last_changed": None if letters else "2026-04-17", "published": "2026-03-11",
+           "binding_words": None, "publisher_notice": None, "heading": "Hvem", "chapter_heading": None, "rundskriv_title": "Om prøving", "document_url": SITE, "section_url": SITE}
+    rows = [{**row, "id": str(n), "quote": q, "quote_cut": cut, "quote_url": SITE + "#melding" if q else None} for n, (q, cut) in enumerate(quotes)]
+    return render(function, {"data": rows, "caveats": [], "caveats_nb": [], "provenance": [{"input": input, "attribution": "Kilde: Udir", "licence": None, "licence_verified": False,
+                                                                                             "reuse_basis": OPEN_DOCUMENTS, "retrieved_at": "2026-12-22"}]})
+
+
+@needs_node
+def test_the_page_shows_the_quote_with_its_source_and_says_the_ground_once():
+    said = "Skolen skal gi melding, <b>jf.</b> prøveloven § 1."
+    block = shown("commentsBlock", [(said, False), (said, True)])
+    whole, part = find(block, "blockquote")
+    assert text(whole) == said + "Utdanningsdirektoratet, 17.4.2026" and not find(whole, "b")   # text, never markup
+    assert text(part) == "… " + said + " …Utdrag. Utdanningsdirektoratet, 17.4.2026"
+    assert [a["attrs"]["href"] for q in (whole, part) for a in find(q, "a")] == [SITE + "#melding"] * 2
+    words = text(block)
+    assert words.count(GROUND) == 1 and "Kilde: Udir. Hentet fra utgiveren 22.12.2026. Lisens er ikke oppgitt. " + GROUND in words
+    assert "bare hos utgiveren" not in words and "Ikke validert" in words and "Ikke validert" not in text(whole)
+
+
+@needs_node
+def test_without_a_quote_the_page_has_no_box_and_no_ground():
+    block = shown("commentsBlock", [(None, None)])
+    assert not find(block, "blockquote") and GROUND not in text(block) and "teksten står bare hos utgiveren" in text(block)
+    assert GROUND not in text(shown("commentedSections", [(None, None)]))
+
+
+@needs_node
+def test_a_letters_quote_is_folded_and_a_guides_is_open():
+    letters = shown("commentsBlock", [(RULE, True), (None, None)], "nav_statements")
+    [fold] = find(letters, "details")
+    assert text(find(fold, "summary")[0]) == "Vis sitatet" and RULE in text(fold) and "Utdrag. Utdanningsdirektoratet, 11.3.2026" in text(fold)
+    assert not find(shown("commentsBlock", [(RULE, False)]), "details")
+
+
+def test_the_page_has_words_for_every_ground():
+    core = (Path(__file__).parents[1] / "site" / "portal" / "src" / "core.js").read_text("utf-8")
+    assert all(f'  "{basis}": "' in core for basis in REUSE_BASES) and "REUSE_GROUNDS[p.reuse_basis]" in core
