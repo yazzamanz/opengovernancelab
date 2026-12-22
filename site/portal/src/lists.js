@@ -106,6 +106,18 @@ const DUTY_KIND_MEANS = { task: "får en oppgave å sørge for, uten at det stå
   plan: "skal lage eller endre en plan eller et budsjett", supervision: "kommunen skal føre tilsyn med andre; ikke statens tilsyn med kommunen", appeal: "skal behandle eller sende videre en klage", unknown: "ingen regel leste setningen" };
 const CHAIN_LEVEL_MEANS = { input: "styrer det som går inn: folk, kompetanse, mengde", activity: "styrer hvordan arbeidet gjøres", service: "styrer det som kommer ut", unknown: "ordene sier det ikke" };
 const sentenceKind = st => !st.kind ? null : el("div", {}, el("span", { class: "tag" }, "Slag: " + DUTY_KINDS[st.kind] + (st.chain_level === "unknown" ? "" : ", nivå: " + CHAIN_LEVELS[st.chain_level])));
+// The data has one entry for each place the program marked, and a sentence can hold two ("Kommunen skal …, og … skal kommunen …"). The page lists the
+// sentence once, with every kind its places have (issue #391). "Ukjent" is said only when no place says more, as in the counts by kind.
+function sentencesOf(statements) {
+  const bySentence = new Map();
+  for (const st of statements) bySentence.set(st.sentence, [...(bySentence.get(st.sentence) || []), st]);
+  return [...bySentence].map(([sentence, places]) => {
+    const known = places.filter(p => p.kind !== "unknown");
+    const kinds = (known.length ? known : places).filter((p, i, all) =>
+      all.findIndex(q => q.kind === p.kind && q.chain_level === p.chain_level) === i && !(p.chain_level === "unknown" && all.some(q => q.kind === p.kind && q.chain_level !== "unknown")));
+    return { sentence, followed_by_not: places.some(p => p.followed_by_not), kinds };
+  });
+}
 // The total is not shown alone: beside it stand how many candidates there are of each kind and level.
 function dutyKinds(page) {
   if (!(page.kinds || []).some(r => r.kind !== "unknown" && r.candidates)) return null;   // a build from before the kinds
@@ -121,7 +133,7 @@ function dutyItem(r) {
   return el("li", {}, link("section/" + enc(r.section_id), sectionLabel(r.section_number, r.section_title)),
     el("span", { class: "tag" }, "gjelder " + (LEVELS[r.levels] || r.levels)), r.also_states_a_right ? el("span", { class: "tag" }, "har også ord om en rettighet") : null,
     r.every_statement_followed_by_not ? el("span", { class: "tag warn" }, "«ikke» rett etter verbet") : null,
-    el("ul", {}, r.statements.map(st => el("li", { class: "soft" }, "«" + st.sentence + "»", st.followed_by_not ? " (med «ikke» rett etter verbet)" : "", sentenceKind(st)))));
+    el("ul", {}, sentencesOf(r.statements).map(st => el("li", { class: "soft" }, "«" + st.sentence + "»", st.followed_by_not ? " (med «ikke» rett etter verbet)" : "", st.kinds.map(sentenceKind)))));
 }
 // Laws and central regulations are two lists: how often the program is right was counted apart, and the two are never added.
 const DUTY_KIND = {
