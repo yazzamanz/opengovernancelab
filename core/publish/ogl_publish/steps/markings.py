@@ -87,7 +87,11 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     documents = {r["id"] for r in build.rows("document")}
     links, summary = change_links(_lines(path), documents, lambda document, number: list(by_number.get((document, number.lower()), [])))
 
-    named = {(r["section_id"], r["act_id"]) for r in build.rows("section_change") if r["section_id"] and r["act_id"]}
+    roles: dict[tuple[str, str], set[str | None]] = defaultdict(set)
+    for r in build.rows("section_change"):
+        if r["section_id"] and r["act_id"]:
+            roles[(r["section_id"], r["act_id"])].add(r["role"])
+    named = set(roles)
     section_document = {r["id"]: r["document_id"] for r in sections}
     rows = [{"id": link["id"], "act_id": link["from"], "section_id": link["to"], "document_id": section_document.get(link["to"]),
              "change": link["change"], "paths": link["paths"], "in_note": (link["to"], link["from"]) in named,
@@ -108,6 +112,8 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
         "marked_changes_by_status": summary["by_status"],
         "pairs_by_year_of_the_act": against["by_year_of_the_act"],
         "pairs_not_named_in_the_note": len(against["not_named_in_the_note"]),
+        # The note names the act, but only as the one that set when a change applies. No row is added for it; the page shows it because it marks the section.
+        "pairs_the_note_names_only_as_commencement": len({(r["section_id"], r["act_id"]) for r in rows if roles.get((r["section_id"], r["act_id"])) == {"commencement"}}),
         "items_the_connector_could_not_read": manifest.get("items_not_read_count"),
         "is": "the sections each act marks as ones it changes, looked up in today's law; one row per act, section and kind of change",
         "what_is_not_here": "a marking of a chapter, a part or a whole law; a section not in today's law under that number; a number an act has "

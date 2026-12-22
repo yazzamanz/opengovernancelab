@@ -91,7 +91,7 @@ def test_one_row_per_act_section_and_kind_and_each_says_whether_the_note_names_t
     assert notes["every_act_marked_from"] == "2024" and notes["first_year_with_markings"] == "2020"
     # the chapter and the section the law does not have today give no row and are counted
     assert notes["marked_changes_by_status"] == {"not_a_section": 1, "section_in_graph": 5, "section_not_in_graph": 1}
-    assert notes["pairs_not_named_in_the_note"] == 3
+    assert notes["pairs_not_named_in_the_note"] == 3 and notes["pairs_the_note_names_only_as_commencement"] == 0
 
 
 def test_a_run_of_the_connector_that_failed_its_checks_or_a_manifest_of_other_records_stops_the_build(tmp_path: Path):
@@ -108,6 +108,17 @@ def test_a_run_of_the_connector_that_failed_its_checks_or_a_manifest_of_other_re
     markings.run(other, {})
     with pytest.raises(BuildFailed, match="markings: the manifest is the one written with the records"):
         other.write(tmp_path / "other" / "builds")
+
+
+def test_an_act_the_note_names_only_as_a_commencement_is_counted_and_the_page_keeps_it(tmp_path: Path):
+    build = with_markings(tmp_path)
+    build._rows["section_change"] = [dict(r, role="commencement") if r["act_id"] == NOTED else r for r in build.rows("section_change")]
+    markings.run(build, {})
+    assert build.notes["markings"]["pairs_the_note_names_only_as_commencement"] == 1
+    body = get(Api(load(build.write(tmp_path / "builds"), tmp_path / "served")), f"/v1/sections/{S1}/changes")
+    # one row, the note's own; that the act marks the section is what lets the page show it
+    assert [(r["source"], r["role"], r["marked_by_act"]) for r in body["data"] if r["act_id"] == NOTED] == [("note", "commencement", True)]
+    assert 'r.role !== "commencement" || r.marked_by_act' in portal_page(ROOT / "site" / "portal")
 
 
 def test_too_few_rows_stop_the_build(tmp_path: Path, monkeypatch):

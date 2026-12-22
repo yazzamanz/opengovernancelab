@@ -140,7 +140,8 @@ async function section(id) {
   // data is a link; most amending acts are not, since the packs hold the laws in force and not the acts that changed them.
   // An act that marks the section as one it changes while the note leaves it out has no link of a note; its name is read from its id (issue #206).
   const actName = r => r.act_title ? docName(r.act_title, r.act_short_title) : actWords(r.act_href || "lov/" + String(r.act_id || "").slice(4));
-  const endrer = unique(history.data.filter(r => r.role !== "commencement").map(r => ({ label: actName(r), sub: r.act_title && r.act_date ? day(r.act_date) : null,
+  // An act the note names only as setting when a change applies is left out, unless it marks the section itself as one it changes.
+  const endrer = unique(history.data.filter(r => r.role !== "commencement" || r.marked_by_act).map(r => ({ label: actName(r), sub: r.act_title && r.act_date ? day(r.act_date) : null,
     hash: r.act_title ? "document/" + enc(r.act_id) : "act:" + (r.act_href || r.act_id), real: Boolean(r.act_title), origin: r.origin, act: r.act_id, date: r.act_date,
     marked: r.source === "act_marking" }))).map(n => n.real ? n : { ...n, hash: null });
   const markedFrom = history.page && history.page.every_act_marked_from !== undefined ? history.page.every_act_marked_from : undefined;   // undefined: the build has no markings
