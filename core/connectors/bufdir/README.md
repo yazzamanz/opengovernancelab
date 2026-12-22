@@ -30,3 +30,7 @@ It reads `https://www.bufdir.no/sitemap.xml` and then each document it lists und
 - **It says which pages it did not read.** Each gets a record with its address, its title when an older copy in the cache gives it, and why (`left_out`). The build puts them in its notes and the page says so. That a page was not read says nothing about the document.
 - **It does not call a document outdated or binding.** The notice is Bufdir's own.
 - **PDF files are not read.** The list of veiledere also links to some on `cms.bufdir.no` and to other publishers' pages.
+
+## Where it runs
+
+The workflow `.github/workflows/publisher-documents.yml` runs `documents` once a week and keeps the citations, without the pages' text, on the release `publisher-documents`. The portal's build reads that copy and never the site. [The note on the stored copy](../../../docs/lab/2026-12-22-stored-publisher-documents.md) says what it holds and how to run it by hand.

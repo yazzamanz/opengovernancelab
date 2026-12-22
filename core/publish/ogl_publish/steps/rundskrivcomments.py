@@ -147,7 +147,7 @@ def records_sha256(path: str | Path) -> str:
 
 def fetched_on(path: str | Path) -> str | None:
     """The day the records were read from the publisher, the earliest when there are more. A day and not a time: the portal shows it."""
-    return min((record["provenance"]["retrieved_at"][:10] for record in _lines(path)), default=None)
+    return min((record["provenance"]["retrieved_at"][:10] for record in _lines(path) if not record.get("left_out")), default=None)
 
 
 def _comments(build: Build, options: Mapping[str, Any]) -> list[dict[str, Any]]:
