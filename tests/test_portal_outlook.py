@@ -76,7 +76,7 @@ def test_the_head_says_which_way_and_never_how_bad(tmp_path: Path):
 @needs_node
 @pytest.mark.parametrize(("case", "titles"), [
     (kommune(), []),
-    (kommune(figures={"net_operating_result": (-.1, 2), "free_reserve": (4.9, 10), "net_loan_debt": (113, 90)}), ["Driften gikk i minus", "Lite på sparekontoen", "Mye lån å betjene"]),
+    (kommune(figures={"net_operating_result": (-.1, 2), "free_reserve": (4.9, 10), "net_loan_debt": (113, 90)}), ["Driften gikk i minus", "Mindre på sparekontoen enn landet", "Mer lån enn landet"]),
     (kommune(figures={"net_operating_result": (0, 2), "free_reserve": (5, 10), "net_loan_debt": (112, 90)}), []),
     (kommune(figures={"net_operating_result": (None, 2), "free_reserve": (None, 10), "net_loan_debt": (200, None)}), []),
     (kommune(people={"80+": {2030: .2}}), ["Mange flere over 80 år"]),
@@ -107,7 +107,7 @@ def test_the_page_says_what_the_picture_is_not():
     source = SOURCE.read_text("utf-8")
     for words in ("Dette er ikke en budsjettprognose: ", "inntektene framover er ikke med", "all eldreomsorg følger tallet på dem som er 80 år og eldre", "Siden vet ikke hva valget gjør med tilbudet", "kan ikke sammenlignes med bakken i en annen kommune"):
         assert words in source
-    for word in ("tyngre", "lettere", "innspar", "besparelse", "krise", "billigst", "dyrest"):
+    for word in ("uventet", "merkes da", "sjekk om", "tyngre", "lettere", "innspar", "besparelse", "krise", "billigst", "dyrest"):
         assert word not in source.lower()
 
 

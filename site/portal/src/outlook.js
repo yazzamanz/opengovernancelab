@@ -66,22 +66,23 @@ function watchOf(m) {
   const first = (g, limits, least = 0) => { for (const [y, limit] of limits) { const c = m.change(g, alt, y); if (c === null) continue; if (c / limit >= 1 - 1e-9 && Math.abs(at(g, y) - at(g, m.now)) >= least) return { y, c, w: c / limit }; } return null; };
   const last = f => m.figures.filter(r => r.figure === f && r.value !== null).sort((a, b) => a.year.localeCompare(b.year)).slice(-3);
   const people = g => ({ bars: [[at(g, m.now), "nå"], [at(g, 2030), "2030"], [at(g, 2040), "2040"]] });
+  const fromTo = (g, y) => `SSB venter ${nf(at(g, y), 0)} i ${y}. I dag er det ${nf(at(g, m.now), 0)}.`;
   const result = last("net_operating_result"), r = result.at(-1);
   if (r && r.value < 0) add(m.now, 3 - r.value, { title: "Driften gikk i minus", text: `I ${r.year} var utgiftene større enn inntektene, når renter og avdrag er med.${result.filter(x => x.value < 0).length > 1 ? " Det er ikke første gang på tre år." : ""}`, mini: { a: r.country, b: r.value, la: "landet", lb: "her" }, to: ["k-okonomi", "Se økonomien"] });
   const f = last("free_reserve").at(-1);
-  if (f && f.country !== null && f.value < f.country / 2) add(m.now, 2, { title: "Lite på sparekontoen", text: `Kommunen har under halvparten så mye fritt fond som landet samlet i ${f.year}. Det gir mindre å gå på når noe uventet skjer.`, mini: { a: f.country, b: f.value, la: "landet", lb: "her" }, to: ["k-okonomi", "Se økonomien"] });
+  if (f && f.country !== null && f.value < f.country / 2) add(m.now, 2, { title: "Mindre på sparekontoen enn landet", text: `Kommunen har under halvparten så mye fritt fond som landet samlet i ${f.year}.`, mini: { a: f.country, b: f.value, la: "landet", lb: "her" }, to: ["k-okonomi", "Se økonomien"] });
   const d = last("net_loan_debt").at(-1);
-  if (d && d.country !== null && d.value > d.country * 1.25) add(m.now, 1, { title: "Mye lån å betjene", text: "Lånegjelden er minst en firedel høyere enn i landet samlet, målt mot inntektene. Høyere rente merkes da mer.", mini: { a: d.country, b: d.value, la: "landet", lb: "her" }, to: ["k-okonomi", "Se økonomien"] });
+  if (d && d.country !== null && d.value > d.country * 1.25) add(m.now, 1, { title: "Mer lån enn landet", text: "Lånegjelden er minst en firedel høyere enn i landet samlet, målt mot inntektene.", mini: { a: d.country, b: d.value, la: "landet", lb: "her" }, to: ["k-okonomi", "Se økonomien"] });
   if (!m.ok) return out.sort((x, y) => y.weight - x.weight);
   const old = first("80+", [[2030, .2], [2040, .5]]);
-  if (old) add(old.y, old.w, { title: "Mange flere over 80 år", text: "Det er de som oftest trenger hjemmetjenester og sykehjem.", mini: people("80+", old.y), to: ["service_area:omsorgstjenester", "Se eldreomsorgen"] });
+  if (old) add(old.y, old.w, { title: "Mange flere over 80 år", text: fromTo("80+", old.y), mini: people("80+", old.y), to: ["service_area:omsorgstjenester", "Se eldreomsorgen"] });
   const fewer = first("19-66", [[2030, -.03], [2040, -.05]]);
   if (fewer) add(fewer.y, fewer.w, { title: "Færre i arbeidsfør alder", text: "Tallet på innbyggere fra 19 til 66 år går ned. Det er dem bakken deler på.", mini: people("19-66", fewer.y), to: ["k-folk", "Se innbyggerne"] });
   const more = first("19-66", [[2030, .03], [2040, .05]]);
   if (more) add(more.y, more.w, { title: "Flere i arbeidsfør alder", text: "Tallet på innbyggere fra 19 til 66 år går opp. Det er dem bakken deler på.", mini: people("19-66", more.y), to: ["k-folk", "Se innbyggerne"] });
   for (const [g, up, down, id, link] of [["6-15", "Flere skolebarn", "Færre skolebarn", "grunnskole", "Se grunnskolen"], ["1-5", "Flere barnehagebarn", "Færre barnehagebarn", "barnehage", "Se barnehagene"]]) {
     const p = first(g, [[2030, .1], [2040, .15]], 10), n = first(g, [[2030, -.1], [2040, -.15]], 10), one = p && n ? (p.y <= n.y ? p : n) : p || n; if (!one) continue;
-    add(one.y, one.w, { title: one.c > 0 ? up : down, text: one.c > 0 ? "Sjekk om det er plass i byggene dere har, og om det er folk nok." : "Bildet lar utgiften følge antall barn ned. Det er en forenkling i regnestykket.", mini: people(g, one.y), to: ["service_area:" + id, link] }); }
+    add(one.y, one.w, { title: one.c > 0 ? up : down, text: one.c > 0 ? fromTo(g, one.y) : "Bildet lar utgiften følge antall barn ned. Det er en forenkling i regnestykket.", mini: people(g, one.y), to: ["service_area:" + id, link] }); }
   const ys = m.years.map(y => m.press(alt, y)), easy = [1, 2].find(i => ys[i] <= 0 && ys.slice(i + 1).some(v => v >= .1));
   if (easy) { const j = ys.findIndex((v, i) => i > easy && v >= .1); add(m.years[easy], 9, { title: (ys[easy] < -.005 ? "Mindre" : "Like mye") + " å bære først, mer siden", text: `Rundt ${m.years[easy]} er det ikke mer å bære enn i dag. Mot ${m.years[j]} snur det.`, mini: { bars: [[1, "nå"], [1 + ys[easy], String(m.years[easy])], [1 + ys[j], String(m.years[j])]] }, to: ["k-veien", "Se veien"] }); }
   const steep = steepest(ys, m.years);
