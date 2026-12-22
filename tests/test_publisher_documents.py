@@ -291,11 +291,18 @@ def test_a_whole_copy_is_unpacked_and_the_log_says_how_old_it_is(server, before,
     assert sorted(p.name for p in (tmp_path / "out").iterdir()) == ["nav_statements.jsonl", "udir_guidance.jsonl"]
 
 
-def test_no_copy_yet_is_said_and_nothing_from_an_earlier_build_is_used(server, tmp_path, capsys, no_wait):
+@pytest.mark.parametrize("optional", [None, "0", "1"])
+def test_a_copy_that_is_not_there_stops_the_build_unless_it_is_told_to_go_on(server, tmp_path, capsys, no_wait, monkeypatch, optional):
+    monkeypatch.delenv("OGL_PUBLISHERS_OPTIONAL", raising=False)
+    if optional:
+        monkeypatch.setenv("OGL_PUBLISHERS_OPTIONAL", optional)
     (tmp_path / "out").mkdir()
     (tmp_path / "out" / "udir_guidance.jsonl").write_text("{}\n", "utf-8")
-    assert pd.main(["read", "--out", str(tmp_path / "out"), "--address", server[1]]) == 0
-    assert "NO STORED COPY YET" in capsys.readouterr().out and not list((tmp_path / "out").iterdir())
+    goes_on = optional == "1"
+    assert pd.main(["read", "--out", str(tmp_path / "out"), "--address", server[1]]) == (0 if goes_on else 1)
+    said = capsys.readouterr()
+    assert "NO STORED COPY" in (said.out if goes_on else said.err)
+    assert not list((tmp_path / "out").iterdir())   # nothing from an earlier build is used
 
 
 @pytest.mark.parametrize("damage", ["cut short", "another file", "a changed line"])
@@ -320,8 +327,8 @@ def test_the_same_content_gives_the_same_file(before):
 
 
 @pytest.mark.skipif(shutil.which("bash") is None, reason="needs bash")
-@pytest.mark.parametrize("stored", [True, False])
-def test_the_step_of_the_build_script_passes_on_what_is_in_the_copy_and_nothing_else(server, before, tmp_path, stored):
+@pytest.mark.parametrize(("stored", "optional"), [(True, ""), (False, ""), (False, "1")])
+def test_the_step_of_the_build_script_passes_on_what_is_in_the_copy_and_nothing_else(server, before, tmp_path, stored, optional):
     """The step itself, cut out of the script and run with a real Python against a server on this machine."""
     folder, address = server
     if stored:
@@ -332,14 +339,17 @@ def test_the_step_of_the_build_script_passes_on_what_is_in_the_copy_and_nothing_
     step = step.replace("scripts/publisher_documents.py read", "-c 'import sys, time; time.sleep = lambda s: None; sys.path.insert(0, \"scripts\"); import publisher_documents as p; "
                         "p.download.__defaults__ = (2, 0.0, lambda s: None); raise SystemExit(p.main(sys.argv[1:]))' read")
     env = {**os.environ, "PYTHON": sys.executable, "WORK": str(tmp_path / "work"), "OGL_PUBLISHERS_ADDRESS": address, "no_proxy": "127.0.0.1",
-           "PYTHONPATH": os.pathsep.join(p for p in sys.path if p)}
+           "OGL_PUBLISHERS_OPTIONAL": optional, "PYTHONPATH": os.pathsep.join(p for p in sys.path if p)}
     env.pop("OGL_PUBLISHERS_DIR", None)
     done = subprocess.run(["bash", "-c", 'set -euo pipefail\nstep() { echo "== $1"; }\n' + step + '\nprintf "ARG %s\\n" ${publishers[@]+"${publishers[@]}"}'],
                           cwd=ROOT, env=env, capture_output=True, text=True, timeout=60)
+    if not stored and not optional:
+        assert done.returncode == 1 and "NO STORED COPY" in done.stderr and "sources go into the build" not in done.stdout
+        return
     assert done.returncode == 0, done.stderr
     given = re.findall(r"^ARG (--\S+)", done.stdout, re.MULTILINE)
     assert given == (["--udir-guidance", "--nav-statements"] if stored else [])
-    assert ("2 of 3 sources go into the build" if stored else "NO STORED COPY YET") in done.stdout
+    assert ("2 of 3 sources go into the build" if stored else "0 of 3 sources go into the build") in done.stdout
 
 
 def test_the_build_script_never_asks_a_publisher():

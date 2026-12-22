@@ -30,8 +30,8 @@ at least every fourth week (``FULL_READ_DAYS``), in case a page changed without 
 read each time. The index says of every page when it was last fetched and when what it says was last seen to change.
 
 Exit codes of fetch: 0 every source was read anew; 1 a source was kept from before, or is missing. The file is written in
-both cases. Exit codes of read: 0 unpacked, or there is no copy yet (it says so, and the folder is empty); 1 the copy could
-not be fetched or is not whole.
+both cases. Exit codes of read: 0 unpacked; 1 the copy is not there, could not be fetched or is not whole.
+With ``OGL_PUBLISHERS_OPTIONAL=1`` a copy that is not there gives 0 and an empty folder, for a site that has none yet.
 """
 
 from __future__ import annotations
@@ -44,6 +44,7 @@ import importlib
 import importlib.metadata
 import io
 import json
+import os
 import re
 import sys
 import tarfile
@@ -468,9 +469,11 @@ def main(argv: list[str] | None = None) -> int:
     try:
         packed = download(args.address)
         if packed is None:
-            print(f"NO STORED COPY YET at {args.address}: the build is made without the documents of Udir and Nav. "
-                  "The workflow publisher-documents writes it.")
-            return 0
+            optional = os.environ.get("OGL_PUBLISHERS_OPTIONAL") == "1"
+            print(f"NO STORED COPY at {args.address}. " + ("The build is made without the documents in it, since OGL_PUBLISHERS_OPTIONAL is 1." if optional else
+                  "The build stops, so that the documents do not disappear from the portal. Start the workflow publisher-documents, which writes the "
+                  "copy, or set OGL_PUBLISHERS_OPTIONAL=1 for one build without them."), file=sys.stdout if optional else sys.stderr)
+            return 0 if optional else 1
         index, files = unpack(packed)
     except (NotWhole, OSError, http.client.HTTPException) as error:
         print(f"error: the stored copy could not be read: {error}", file=sys.stderr)

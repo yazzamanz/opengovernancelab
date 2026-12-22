@@ -1,5 +1,6 @@
 """The way out to the source (issue #405, persona task P-1): a section's page and a document's page link to the
-document at Lovdata by the ELI Lovdata itself gives it. No address is made up, and the page never fetches it."""
+document at Lovdata by the ELI Lovdata itself gives it, and a section's page links to the section where the data holds an
+address for it (issue #411). No address is made up on the page, and the page never fetches one."""
 
 from __future__ import annotations
 
@@ -33,7 +34,37 @@ def test_only_lovdatas_own_address_becomes_a_link(eli):
 def test_the_section_page_and_the_document_page_both_show_it_and_no_address_is_built_for_a_section():
     section = EXPLORER[EXPLORER.index("async function section(id)"):EXPLORER.index("async function documentView(")]
     document = EXPLORER[EXPLORER.index("async function documentView("):]
-    assert "atLovdata(d)," in section and "atLovdata(d)," in document
+    assert "atLovdata(d, s)," in section and "atLovdata(d)," in document
     assert "https://lovdata.no/" not in EXPLORER, "an address at Lovdata is written out; only the data's own ELI is used"
     for part in SRC.glob("*.js"):
         assert 'fetch("https://lovdata.no' not in part.read_text("utf-8") and "fetch(d.eli" not in part.read_text("utf-8"), part.name
+
+
+DOC = {"kind": "law", "eli": "https://lovdata.no/eli/lov/2001/01/01/1"}
+BOTH = '((d, s) => atLovdata(d, s) || document.createElement("nothing"))'
+
+
+def test_a_section_with_an_address_in_the_data_links_to_the_section_and_to_the_whole_law():
+    line = render("atLovdata", {"__args": [DOC, {"lovdata_url": "https://lovdata.no/lov/2001-01-01-1/§6b", "lovdata_url_built_by": "connector"}]})
+    assert [(a["attrs"]["href"], text(a)) for a in find(line, "a")] == [("https://lovdata.no/lov/2001-01-01-1/§6b", "Les paragrafen hos Lovdata"),
+                                                                         ("https://lovdata.no/eli/lov/2001/01/01/1", "Les hele loven hos Lovdata")]
+    assert "Adressen til paragrafen er satt sammen av prosjektet etter Lovdatas mønster." in text(line), "an address the connector built is said to be built"
+
+
+@pytest.mark.parametrize("address", ["https://lovdata.no/lov/2001-01-01-1/a5", "https://lovdata.no/forskrift/2002-02-02-2/gdpr/a9", "https://lovdata.no/lov/1814-05-17/§1",
+                                     "https://lovdata.no/lov/2001-01-01-1/§3–5", "https://lovdata.no/lov/2001-01-01-1/kapæøå"])
+def test_the_place_in_a_sections_address_need_not_be_a_section_sign(address):
+    line = render("atLovdata", {"__args": [DOC, {"lovdata_url": address}]})
+    assert find(line, "a")[0]["attrs"]["href"] == address
+
+
+@pytest.mark.parametrize("address", [None, "", "javascript:alert(1)", "http://lovdata.no/lov/2001-01-01-1/§1", "https://example.org/lov/2001-01-01-1/§1", "https://lovdata.no.example.org/lov/2001-01-01-1/§1",
+                                     "https://lovdata.no/lov/2001-01-01-1/§1?x=1", "https://lovdata.no/lov/2001-01-01-1/§1#a", 'https://lovdata.no/lov/2001-01-01-1/"><script>', "https://lovdata.no/lov/2001-01-01-1/a b",
+                                     "https://lovdata.no/annet/2001-01-01-1/§1", "https://lovdata.no/lov/§1", 5])
+def test_a_section_without_an_address_or_with_anything_else_in_the_field_keeps_only_the_whole_law(address):
+    line = render("atLovdata", {"__args": [DOC, {"lovdata_url": address}]})
+    assert [text(a) for a in find(line, "a")] == ["Les hele loven hos Lovdata"] and "satt sammen" not in text(line)
+
+
+def test_neither_address_gives_no_line():
+    assert render(BOTH, {"__args": [{"kind": "law", "eli": None}, {"lovdata_url": None}]})["tag"] == "nothing"
