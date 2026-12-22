@@ -356,7 +356,7 @@ def test_a_view_can_be_taken_along_as_a_note_and_as_a_brief_for_the_readers_own_
     import re
 
     page = portal_page(ROOT / "site" / "portal")
-    assert 'if (name && name !== "search" && name !== "assistant" && name !== "bidra") takeAway(name);' in page and 'name === "assistant" ? assistantView()' in page
+    assert 'if (name && name !== "search" && name !== "assistant" && name !== "bidra" && name !== "om-dataene") takeAway(name);' in page and 'name === "assistant" ? assistantView()' in page
     assert '"Kopier som notat"' in page and '"Til KI-assistenten din"' in page and '"Kopier utdrag og oppgave"' in page
     assert 'node.matches(".tag") ? " [" + inner.trim() + "] "' in page                    # "Ikke validert" goes along, in brackets
     assert 'const LEFT_OUT = "button, input, select, textarea, svg, label, script, .takeaway, .trail, .not-in-note, [hidden]"' in page

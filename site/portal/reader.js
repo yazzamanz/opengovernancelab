@@ -214,13 +214,20 @@ async function searchTitles(q, limit) {
 // it names (issues #223, #253, #323). The same rule as the API's cite and resolve_legal_ref (ogl_ontology/ids/citation.py:
 // read_citations, read_places for sections and chapters, chapter_number, unread_words, citation_names, match_names). Words that are not read are given in unread (issue #319).
 const CITE_NUMBER = String.raw`\d+(?:-\d+)*(?:[a-zæøå](?![\p{L}\p{N}_])|\s(?![iå]\s+\p{L})[a-zæøå](?![\p{L}\p{N}_]))?`;
-const CITATION = new RegExp(String.raw`^\s*([^§]+?)[\s,]*(§§?)\s*(${CITE_NUMBER})(?:[\s,.;][\s\S]*)?$`, "iu");
 const CITE_MARKED = new RegExp(String.raw`(§§?)\s*(${CITE_NUMBER})`, "iuy"), CITE_BARE = new RegExp(CITE_NUMBER, "iuy");
-const CITE_CHAPTER_MARK = String.raw`(?<![\p{L}\p{N}_])(?:kapit(?:tel(?:et)?|let|lene|ler|la)(?![\p{L}\p{N}_])|kap(?![\p{L}\p{N}_])\.?)\s*`;
+const CITE_CHAPTER_MARK = String.raw`(?<![\p{L}\p{N}_])(?:kapit(?:tel(?:et)?|let|lene|ler|la)|kap)(?![\p{L}\p{N}_])\.?\s*`;
 const CITE_CHAPTER_AT = new RegExp(CITE_CHAPTER_MARK, "iuy"), CITE_CHAPTERS = new RegExp(CITE_CHAPTER_MARK, "iug");
 const CITE_CHAPTER = /(?:\d+(?:-\d+)*|[IVXLC]+)(?:[A-Za-zÆØÅæøå]|\s[A-HJ-Za-hj-zÆØæø](?!\.[\p{L}\p{N}_]))?(?![\p{L}\p{N}_])(?!\.\d)/uy;  // "12 A", "II A"; a Roman number in capitals
 const CITE_JOINT = new RegExp(String.raw`\s*(,\s*(?:og|samt|eller)(?![\p{L}\p{N}_])|,|(?:og|samt|eller|til)(?![\p{L}\p{N}_])|[–—]|-(?=\s))\s*`, "iuy");
-const CITE_ORDINAL = String.raw`(?:første|fyrste|andre|annet|annen|anna|tredje|fjerde|femte|sjette|sjuende|syvende|åttende|niende|tiende|\d+\.)`;
+const CITE_ORDINAL_WORD = "første|fyrste|andre|annet|annen|anna|tredje|fjerde|femte|sjette|sjuende|syvende|åttende|niende|tiende";
+const CITE_ORDINAL = String.raw`(?:${CITE_ORDINAL_WORD}|\d+\.)`, CITE_LEDD_NEXT = String.raw`(?:${CITE_ORDINAL_WORD})\s+ledd`;
+const CITATION = new RegExp(String.raw`^\s*([^§]+?)[\s,]*(§§?)\s*(${CITE_NUMBER})(?:(?:[\s,.;]|(?=${CITE_LEDD_NEXT}))[\s\S]*)?$`, "iu");
+// Two slips after a single §: a dot for the hyphen ("§ 28.10"), and no space before the ledd ("§ 21-4femte ledd").
+const CITE_SLIP = new RegExp(String.raw`§\s*(?:(\d+\.\d+(?:[a-zæøå](?![\p{L}\p{N}_]))?)(?![\p{L}\p{N}_-])(?!\.\d|\.?\s*ledd)|(\d+(?:-\d+)*)(?=${CITE_LEDD_NEXT}))`, "iuy");
+// A section with no § before it, right after a name ("pbl. 18-1 tredje ledd"): a hyphen in it, and what may follow a section after it (BARE in Python).
+const CITE_NO_SIGN = String.raw`(?<=\s)(\d{1,3}(?:-\d+)+(?:[a-zæøå]|\s(?![iå]\s)[a-zæøå](?![\p{L}\p{N}_]))?)(?![\p{L}\p{N}_-])`
+  + String.raw`(?=\s*(?:$|[,;:)]|\.(?!\d)|(?:${CITE_ORDINAL}(?:(?:\s*,\s*|\s+og\s+|\s+til\s+)${CITE_ORDINAL})*\s+(?:ledd|punktum)|siste\s+ledd|bokstav|litra|nr|jfr?|og|samt|eller|til)(?![\p{L}\p{N}_])))`;
+const CITE_BARE_AT = new RegExp(CITE_NO_SIGN, "iuy"), CITE_BARE_FIRST = new RegExp(CITE_NO_SIGN, "iu");
 const CITE_LEDD = new RegExp(String.raw`\s*(?:,\s*|og\s+)?${CITE_ORDINAL}(?:(?:\s*,\s*|\s+og\s+|\s+til\s+)${CITE_ORDINAL})*\s+ledd(?:et)?(?![\p{L}\p{N}_])`, "iuy");
 const CITE_LETTER = new RegExp(String.raw`\s*,?\s*(?:bokstav|litra)\s+[a-zæøå](?![\p{L}\p{N}_])\)?`, "iuy");
 const citeName = text => String(text || "").toLowerCase().replace(/\s+/g, " ").trim().replace(/\.+$/, "").trim();
@@ -233,12 +240,13 @@ function citeRange(first, last) {  // every plain number from one end to the oth
   return out;
 }
 const citeAt = (pattern, text, at) => { pattern.lastIndex = at; return pattern.exec(text); };
+const CITE_LEADING = /^(?:og|samt|eller|med|etter|jfr?)(?![\p{L}\p{N}_])\.?\s*/u;
 function citeUnread(text) {  // [what is left when signs and joining words at the ends are cut], or []
   const trim = t => t.replace(/^[ \t\r\n,.;:]+|[ \t\r\n,.;:]+$/g, "");
   let left = trim(text), before;
   do {
     before = left;
-    left = trim(left.replace(/^(?:og|samt|eller|med|etter|jfr?)(?![\p{L}\p{N}_])\.?\s*/u, "").replace(/(\S)\s+(?:og|samt|eller|med|etter|jfr?|i)$/u, "$1"));
+    left = trim(left.replace(CITE_LEADING, "").replace(/(\S)\s+(?:og|samt|eller|med|etter|jfr?|i)$/u, "$1"));
   } while (left !== before);
   return /[\p{L}\p{N}_§]/u.test(left) ? [left] : [];
 }
@@ -262,10 +270,12 @@ function citePlaces(text, at) {  // the sections and chapters from the mark at `
     if (kind && !joint) break;
     let start = joint ? at + joint[0].length : at;
     const signed = text[start] === "§", heading = signed ? null : citeAt(CITE_CHAPTER_AT, text, start);
-    if (!signed && !heading && !listed) break;
-    const now = signed ? "section" : heading ? "chapter" : kind;
+    const bare = !kind && !signed && !heading ? citeAt(CITE_BARE_AT, text, start) : null;
+    if (!signed && !heading && !listed && !bare) break;
+    const now = signed || bare ? "section" : heading ? "chapter" : kind;
     if (heading) start += heading[0].length;
-    const read = citeAt(signed ? CITE_MARKED : now === "chapter" ? CITE_CHAPTER : CITE_BARE, text, start);
+    const slip = signed ? citeAt(CITE_SLIP, text, start) : null;
+    const read = bare || slip || citeAt(signed ? CITE_MARKED : now === "chapter" ? CITE_CHAPTER : CITE_BARE, text, start);
     const to = joint && ["til", "–", "—", "-"].includes(joint[1].toLowerCase());
     if (!read || (to && now !== kind)) break;
     if (signed || heading) listed = now === "chapter" || read[1] === "§§" || (listed && kind === "section");
@@ -279,7 +289,7 @@ function citePlaces(text, at) {  // the sections and chapters from the mark at `
         chapters = chapters.concat((counted || [last, number]).slice(1));
       } else chapters.push(number);
     } else {
-      const number = citeCompact(signed ? read[2] : read[0]), last = numbers[numbers.length - 1];
+      const number = citeCompact(slip ? (slip[1] || slip[2]).replace(".", "-") : bare ? bare[1] : signed ? read[2] : read[0]), last = numbers[numbers.length - 1];
       if (to) {
         range.push([last, number]);
         numbers = numbers.concat((citeRange(last, number) || [last, number]).slice(1));
@@ -301,12 +311,20 @@ function citeReadings(q) {
   const found = CITATION.exec(q), sign = q.indexOf("§");
   if (found) add(found[1], sign);  // a name holds no §, so the first § is the citation's
   for (const mark of (sign < 0 ? q : q.slice(0, sign)).matchAll(CITE_CHAPTERS)) if (add(q.slice(0, mark.index).replace(/[ \t\r\n,]+$/, ""), mark.index)) break;
-  return readings;
+  const bare = CITE_BARE_FIRST.exec(sign < 0 ? q : q.slice(0, sign));  // a section right after the name needs no §
+  if (bare) add(q.slice(0, bare.index), bare.index);
+  // A joining word before the name is cut ("jf. SAK10 § 6-2") in a reading of its own, after the others.
+  return readings.concat(readings.map(r => ({ ...r, name: citeName(r.name.replace(CITE_LEADING, "")) })).filter((r, i) => r.name && r.name !== readings[i].name));
 }
 const unbracket = text => String(text || "").replace(/\s*\([^()]*\)\s*$/, "");
 function citeNames(kind, lovId, title, shortTitle) {  // [the document's own names, names read from longer text]
   const own = new Set(), read = new Set([citeName(title), citeName(unbracket(title))]);
   if (shortTitle) for (const part of [shortTitle, ...shortTitle.split(/\s[–-]\s/)]) { own.add(citeName(part)); own.add(citeName(unbracket(part))); }
+  if (shortTitle) {
+    own.add(citeName(shortTitle.replace(/\s[–-]\s/g, "-")));  // "Naturmangfoldloven-nml"
+    const code = /\(([A-ZÆØÅ]{2,})\s?(\d+)\)\s*$/.exec(shortTitle);  // "(SAK 10)", "(TEK17)", but not from an act about another one
+    if (code && !/^(?:endr|ikrafttr|delegering|opphev)/i.test(shortTitle)) for (const space of ["", " "]) own.add(citeName(code[1] + space + code[2]));
+  }
   if (lovId) {
     const prefix = kind === "law" ? "lov-" : "for-";
     own.add(prefix + lovId.toLowerCase());
@@ -315,6 +333,12 @@ function citeNames(kind, lovId, title, shortTitle) {  // [the document's own nam
   for (const text of [title, shortTitle]) { const bracket = /\(([^()]+)\)\s*$/.exec(text || ""); if (bracket) read.add(citeName(bracket[1])); }
   own.delete(""); read.delete("");
   return [own, read];
+}
+function citeSpellings(name) {  // the other written standard ("vegloven", "veglova"), and the hyphen left out ("plan og bygningsloven")
+  const names = [name];
+  for (const [ending, other] of [["loven", "lova"], ["lova", "loven"], ["forskriften", "forskrifta"], ["forskrifta", "forskriften"]])
+    if (name.endsWith(ending) && name !== ending) { names.push(name.slice(0, -ending.length) + other); break; }
+  return [...names.slice(1), ...names.filter(n => /[\p{L}\p{N}_] og /u.test(n)).map(n => n.replace(/(?<=[\p{L}\p{N}_]) og /u, "- og "))];
 }
 function citeInRange(rows, first, last) {  // the sections from one end to the other in the document's order; none unless both are there
   const numbers = rows.map(s => citeCompact(String(s.number || "")));
@@ -349,7 +373,8 @@ async function staticCite(q) {
   const names = docs.rows.map(r => citeNames(r[1], r[2], r[3], r[4]));
   let matched = [], read = readings[0];
   for (const reading of readings) {
-    for (const asked of reading.name.endsWith("s") ? [reading.name, reading.name.slice(0, -1)] : [reading.name])  // "matlovens § 7" is read as "matloven" when no name has the s
+    const written = reading.name.endsWith("s") ? [reading.name, reading.name.slice(0, -1)] : [reading.name];  // "matlovens § 7" is read as "matloven" when no name has the s
+    for (const asked of [...written, ...written.flatMap(citeSpellings)])
       for (const rank of [0, 1]) if (!matched.length) matched = docs.rows.filter((r, i) => names[i][rank].has(asked));
     if (matched.length) { read = reading; break; }
   }

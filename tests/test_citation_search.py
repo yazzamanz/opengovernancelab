@@ -24,6 +24,7 @@ from ogl_publish.store import load
 
 from test_publish import make_build, small_graph
 from test_portal_reader import run_reader
+from test_ontology_ids import DIBK_WORDINGS
 
 ROOT = Path(__file__).resolve().parents[1]
 NODE = shutil.which("node")
@@ -38,6 +39,7 @@ F28, R1A, R1B = "section:1967-02-10-0:paragraf-28", "section:2006-12-15-1456:del
 KAP8, KAP11, KAP11A, KAP12, KAP12_I = ("chapter:1997-02-28-19:" + key for key in ("kapittel-8", "kapittel-4-kapittel-7", "kapittel-4-kapittel-8", "kapittel-4-kapittel-9",
                                                                                  "kapittel-4-kapittel-9-kapittel-1"))
 S111, S11A1, S121 = "section:1997-02-28-19:kapittel-11-paragraf-1", "section:1997-02-28-19:kapittel-11a-paragraf-1", "section:1997-02-28-19:kapittel-12-paragraf-1"
+SAK, SAK_CHANGE, VEGL, PBRL = "forskrift:2010-03-26-488", "forskrift:2026-12-15-2879", "law:1963-06-21-23", "law:1999-07-02-63"
 BOAT, BOAT1, BOAT_KAP = "forskrift:1997-12-12-1295", "section:1997-12-12-1295:paragraf-1", "chapter:1997-12-12-1295:kapittel-1"
 
 
@@ -101,6 +103,19 @@ def citation_graph() -> dict:
         {"id": BOAT_KAP, "type": "chapter", "law_id": BOAT, "number": "kapII", "title": "II"},
         {"id": BOAT1, "type": "section", "law_id": BOAT, "chapter_id": BOAT_KAP, "number": "1", "title": "Ikrafttredelse", "status": "in_force"},
     ]
+    # SAK10 with the act that amends it, and two laws whose names are written in more than one way (issue #339).
+    for doc, kind, title, short, chapter, name, number in (
+        (SAK, "forskrift", "Forskrift om byggesak (byggesaksforskriften)", "Byggesaksforskriften (SAK 10)", "6", "Søknad om tillatelse", "6-2"),
+        (SAK_CHANGE, "forskrift", "Forskrift om endring i forskrift om byggesak (byggesaksforskriften)", "Endr. i byggesaksforskriften (SAK 10)", "6", "Endringer", "6-2"),
+        (VEGL, "law", "Lov om vegar (veglova)", "Veglova – vegl", "5", "Byggegrenser", "29"),
+        (PBRL, "law", "Lov om pasient- og brukerrettigheter (pasient- og brukerrettighetsloven)", "Pasient- og brukerrettighetsloven – pbrl", "2", "Rett til helsehjelp", "2-1"),
+    ):
+        lov_id = doc.partition(":")[2]
+        path, eli = "lov" if kind == "law" else "forskrift", lov_id.split("-")
+        nodes += [{"id": doc, "type": kind, "title": title, "short_title": short, "eli": f"https://lovdata.no/eli/{path}/{'/'.join(eli)}", "lov_id": lov_id},
+                  {"id": f"chapter:{lov_id}:kapittel-{chapter}", "type": "chapter", "law_id": doc, "number": chapter, "title": name},
+                  {"id": f"section:{lov_id}:paragraf-{number}", "type": "section", "law_id": doc, "chapter_id": f"chapter:{lov_id}:kapittel-{chapter}",
+                   "number": number, "title": name, "status": "in_force"}]
     for sid in (S81, S81A, S82, F28, R1A, R1B):  # word search finds "folketrygdloven" and "§ 8-1" in other sections, as in the report on the live site
         nodes.append({"id": f"paragraph:{sid}:1", "type": "paragraph", "section_id": sid, "ordinal": 1, "text": "Se folketrygdloven § 8-1 og forvaltningsloven § 28."})
     return graph
@@ -153,9 +168,9 @@ def test_the_documents_own_short_name_comes_before_a_name_read_from_a_title(both
     api = both[1]
     # The delegating regulation's title ends "(folketrygdloven)" and it has a § 8-1, but the law's own short title wins.
     assert [d["id"] for d in cite(api, "folketrygdloven § 8-1")["data"]["documents"]] == [FTRL]
-    # A name only a title or a bracket gives is used when no short title or id has it; the amending regulation has no § 12-2.
+    # The code in the bracket is the regulation's own name, and not the name of the act that amends it (issue #339).
     tek = cite(api, "TEK17 § 12-2")["data"]
-    assert [d["id"] for d in tek["documents"]] == [TEK, TEK_CHANGE] and ids({"data": tek}) == ["section:2017-06-19-840:kapittel-12-paragraf-2"]
+    assert [d["id"] for d in tek["documents"]] == [TEK] and ids({"data": tek}) == ["section:2017-06-19-840:kapittel-12-paragraf-2"]
     assert [d["id"] for d in cite(api, "Byggteknisk forskrift § 12-2")["data"]["documents"]] == [TEK]   # the short title without its bracket
     # "Grunnloven (bokmål) – Grl.": the name without its bracket, and the abbreviation with its full stop.
     assert ids(cite(api, "Grunnloven § 100")) == ids(cite(api, "Grl. § 100")) == ["section:1814-05-17-0:kapittel-5-paragraf-9"]
@@ -171,12 +186,50 @@ def test_a_number_two_sections_share_gives_both_and_says_so(both):
 
 def test_nothing_is_guessed(both):
     api = both[1]
-    for q in ("folketrygdlov § 8-1", "trygd § 8-1", "folketrygdloven 8-1", "folketrygdloven", "§ 8-1", "folketrygdloven § ", "folketrygdloven § åtte", "loven § 1"):
+    for q in ("folketrygdlov § 8-1", "trygd § 8-1", "trygd 8-1", "folketrygdloven 8", "folketrygdloven", "§ 8-1", "folketrygdloven § ", "folketrygdloven § åtte", "loven § 1"):
         assert cite(api, q)["data"]["documents"] == [], q
     missing = cite(api, "folketrygdloven § 99")["data"]
     assert [d["id"] for d in missing["documents"]] == [FTRL] and missing["sections"] == []   # the law is named; it has no such section
-    assert read_citations("folketrygdloven 8-1") == [] and read_citations("ftrl. § 8-1 b") == [
+    assert read_citations("folketrygdloven 8") == [] and read_citations("ftrl. § 8-1 b") == [
         {"name": "ftrl", "numbers": ["8-1b"], "range": [], "chapter_numbers": [], "chapter_range": [], "unread": []}]
+
+
+def only(api: Api, q: str) -> tuple[list[str], list[str], list[str]]:
+    data = cite(api, q)["data"]
+    return [d["id"] for d in data["documents"]], data["numbers"], data["unread"]
+
+
+def test_a_regulation_is_found_by_its_short_code_with_or_without_a_space(both):
+    api = both[1]
+    for q in ("SAK10 § 6-2", "SAK 10 § 6-2", "Sak 10 § 6-2", "jf. SAK10 § 6-2", "og SAK10 § 6-2", "SAK10 6-2"):
+        assert only(api, q) == ([SAK], ["6-2"], []) and ids(cite(api, q)) == ["section:2010-03-26-488:paragraf-6-2"], q
+    assert only(api, "TEK 17 §12-2") == ([TEK], ["12-2"], [])
+    assert chapter_ids(cite(api, "jf. SAK10 kapittel. 6")) == ["chapter:2010-03-26-488:kapittel-6"]
+    assert only(api, "SAK11 § 6-2")[0] == [] and only(api, "SAK § 6-2")[0] == []
+
+
+def test_a_section_needs_no_sign_right_after_a_name(both):
+    api = both[1]
+    for q in ("ftrl. 8-1 tredje ledd", "folketrygdloven 8-1", "ftrl 8-1.", "ftrl. 8-1 første og andre ledd", "Folketrygdloven-ftrl § 8-1", "jf. ftrl. 8-1"):
+        assert only(api, q) == ([FTRL], ["8-1"], []), q
+    assert only(api, "ftrl. 8-1 tredje ledd andre punktum") == ([FTRL], ["8-1"], ["andre punktum"])
+    assert only(api, "ftrl. 8-1 og 8-2") == ([FTRL], ["8-1"], ["8-2"])   # as after a single §
+    for q in ("ftrl 2-3 ganger i året", "ftrl. 2018-2019", "ftrl. 8-1.5", "ftrl. 8-1 i loven", "ftrl. 8"):
+        assert only(api, q)[0] == [], q
+
+
+def test_a_dot_for_the_hyphen_and_a_missing_space_are_read(both):
+    api = both[1]
+    assert only(api, "ftrl. § 8.1") == ([FTRL], ["8-1"], []) and only(api, "ftrl. § 8-1femte ledd") == ([FTRL], ["8-1"], [])
+    assert only(api, "ftrl. § 8.1.2")[1:] == (["8"], ["1.2"])
+    assert only(api, "ftrl. § 8.1 ledd")[1:] == (["8"], ["1 ledd"]) and only(api, "ftrl. § 8.1. ledd")[1] == ["8"]   # "first ledd" of § 8
+
+
+def test_a_name_in_the_other_written_standard_or_without_its_hyphen_is_found_when_nothing_has_it_as_written(both):
+    api = both[1]
+    assert only(api, "Vegloven § 29") == only(api, "veglovens § 29") == only(api, "veglova § 29") == ([VEGL], ["29"], [])
+    assert only(api, "Pasient og brukerrettighetsloven § 2-1") == ([PBRL], ["2-1"], [])
+    assert only(api, "loven § 29")[0] == only(api, "veglov § 29")[0] == []
 
 
 def test_every_answer_says_how_a_citation_is_read(both):
@@ -231,7 +284,13 @@ def test_the_static_reader_reads_a_citation_as_the_api_does(both):
                "fvl. kapittel VI", "fvl. kapittel vi", "fvl. kapittel 6", "fvl. kapittel IV til VI", "forvaltningslovforskriften kapittel 1", "ftrl kapittel 4.2", "ftrl kapittel", "kapittel 8",
                "folketrygd kapittel 8", "Ikrafttr. av småbåtregisterloven kapittel II § 1", "Ikrafttr. av småbåtregisterloven kapittel II kapittel II", "LOV-1997-02-28-19, kapittel 8",
                "ftrl kapittel 8 til § 11-1", "ftrl § 8-1 til kapittel 11", "ftrl kapittel 11–12", "ftrl kapittel 8 og fvl. kapittel VI", "ftrl kapital 8", "ftrl kapittel 1 til 300", "ftrl kapittel 11 i",
-               "ftrl. § 8-1 siste ledd", "ftrl. § 8-1 i kapittel 8", "ftrl. § 8-1 i", "ftrl. § 8-1 og fvl. § 28", "ftrl. §§ 8-1, og 8-2, jf.", "ftrl. §§ 8-1 eller 8-2 med mer"]
+               "ftrl. § 8-1 siste ledd", "ftrl. § 8-1 i kapittel 8", "ftrl. § 8-1 i", "ftrl. § 8-1 og fvl. § 28", "ftrl. §§ 8-1, og 8-2, jf.", "ftrl. §§ 8-1 eller 8-2 med mer",
+               "SAK10 § 6-2", "SAK 10 § 6-2", "Sak 10 6-2", "jf. SAK10 § 6-2", "og etter SAK10 § 6-2", "jf. SAK10 kapittel. 6", "SAK11 § 6-2", "TEK 17 §12-2", "Endr. i Byggteknisk forskrift (TEK17) § I",
+               "Vegloven § 29", "veglovens § 29", "veglovas § 29", "loven § 29", "Pasient og brukerrettighetsloven § 2-1", "Folketrygdloven-ftrl § 8-1", "Lov om veger § 29",
+               "ftrl. 8-1 tredje ledd andre punktum", "ftrl. 8-1 første og andre ledd", "ftrl. 8-1 a", "ftrl. 8-1 i loven", "ftrl. 8-1,bokstav a", "ftrl. 8-1 2. ledd", "ftrl. 8-1 og 8-2", "ftrl. 8-1 og § 8-2",
+               "ftrl. 8-1.", "ftrl. 8-1.5", "ftrl 2-3 ganger", "ftrl. 2018-2019", "ftrl. 8-1 siste ledd", "trygd 8-1", "ftrl. 8", "ftrl.8-1", "ftrl. 8-1a", "ftrl. 8-1-2", "ftrl. 8-1 til 8-2",
+               "ftrl. § 8.1", "ftrl. § 8.1a", "ftrl. § 8.1.2", "ftrl. § 8.1 ledd", "ftrl. § 8.1. ledd", "ftrl. § 8.1 første ledd", "ftrl. § 8-1femte ledd andre punktum bokstav b", "ftrl. § 8-1femten",
+               "ftrl. §§ 8.1 og 8-2", *DIBK_WORDINGS]
     answers, outside = run_reader(folder, [("/cite", {"q": q}) for q in queries])
     assert outside == []
     for q, answer in zip(queries, answers):
@@ -405,8 +464,8 @@ def test_the_search_view_asks_for_a_citation_only_when_the_query_names_a_place()
     source = (ROOT / "site" / "portal" / "src" / "front.js").read_text("utf-8")
     assert 'CITES.test(q) ? api("/cite", { q })' in source and "show(cited, " in source
     asks = view("((...qs) => el('p', {}, ...qs.map(q => CITES.test(q) ? 'ja ' : 'nei ')))",
-                {"__args": ["ftrl. § 8-1", "kommuneloven kapittel 20", "kommuneloven kap. 20", "fvl. kapittel VI", "barnehage", "kapital 8", "utkapittel 2", "kapittel"]})
-    assert text(asks).split() == ["ja", "ja", "ja", "ja", "nei", "nei", "nei", "nei"]
+                {"__args": ["ftrl. § 8-1", "kommuneloven kapittel 20", "kommuneloven kap. 20", "fvl. kapittel VI", "barnehage", "kapital 8", "utkapittel 2", "kapittel", "pbl. 18-1 tredje ledd", "SAK10 5-4", "barnehage 2-", "8-1"]})
+    assert text(asks).split() == ["ja", "ja", "ja", "ja", "nei", "nei", "nei", "nei", "ja", "ja", "nei", "nei"]
 
 
 @needs_node
