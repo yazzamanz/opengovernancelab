@@ -193,3 +193,11 @@ The deploy of main 2d7ca86 (merged 13:49 UTC) went live as build b7419254094e566
 Check: poll for the new build id for 60 minutes, not 30. Before calling a deploy failed, look at whether previews were building in the same window (commit statuses `netlify/*/deploy-preview` on open heads). Only then ask the owner for the Netlify log.
 
 Also checked on this deploy: two acts with the same Lovvedtak (law:2025-04-25-13 and law:2025-06-20-67, both "Lovvedtak 41 (2024–2025)") are not a fault. Lovdata's own files give both acts the same title and decision. In the build of 22 Dec, 3 decisions are shared by two acts in this way.
+
+## 2026-12-22: two passing PRs, one failing test, twice in one evening
+
+- Y5a: #280's new stand-in Python in tests/test_build_script.py had no shim for #452's `step_store.py --tally`, so the build stopped early (exit 1, not 3).
+- Y5c: #451's failed-fetch test read the page's first quote, and #453 put a new quote (the law's own words) above it.
+- Each PR passed alone. **Check:** never merge a PR on its own green run when another PR in the batch touches the same test helper or the same page. The merged batch's chain is the gate. When a batch fails, take out the later PR of the clashing pair, re-run, and tell its builder which line to change.
+- Testers ran out of the 5-hour usage limit at 17:45 and lost about three hours. **Check:** when a tester is cut by the limit, resume it with SendMessage once the limit resets, rather than starting a new one.
+- The shared venv's editable install points at the QA branch checkout, not at the PR. Tests that start a subprocess import stale code unless PYTHONPATH is set to the worktree's packages. chain.sh does this; testers must too.
