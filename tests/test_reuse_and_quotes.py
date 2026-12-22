@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from ogl_publish.build import NOT_PROTECTED, OPEN_DOCUMENTS, Build, BuildFailed, Input, licence_stated
+from ogl_publish.build import NOT_PROTECTED, OPEN_DOCUMENTS, PUBLIC_STATEMENTS, REUSE_NOTE, Build, BuildFailed, Input, licence_stated
 from ogl_publish.quoting import LONGEST_PARAGRAPH, LONGEST_SENTENCE, may_be_quoted, quotable, quote_with
 from ogl_publish import __main__ as command
 from ogl_publish.steps import rundskrivcomments as rc
@@ -33,7 +33,7 @@ def built(tmp_path: Path, **terms) -> list[dict]:
     except BuildFailed:
         manifest = next((tmp_path / "builds").glob("b*/build.json"))
     said = json.loads(manifest.read_text("utf-8"))
-    assert said["inputs"][0]["reuse_basis"] == terms.get("reuse_basis") and said["passed"] == all(c["passed"] for c in said["checks"])
+    assert said["inputs"][0]["reuse_basis"] == terms.get("reuse_basis") and (said["inputs"][0]["reuse_note"] == REUSE_NOTE) == bool(terms.get("reuse_basis")) and said["passed"] == all(c["passed"] for c in said["checks"])
     return [c["check"] for c in said["checks"] if not c["passed"]]
 
 
@@ -62,7 +62,8 @@ def test_every_source_the_command_line_reads_names_its_licence_or_its_ground():
 
 
 def test_no_publisher_of_documents_is_marked_as_licensed_by_the_ground():
-    assert all(p.licence is None and p.licence_verified is False and p.reuse_basis == OPEN_DOCUMENTS for p in rc.DOCUMENTS)
+    assert all(p.licence is None and p.licence_verified is False and p.reuse_basis == PUBLIC_STATEMENTS for p in rc.DOCUMENTS)
+    assert PUBLIC_STATEMENTS.split("; ") == ["åndsverkloven § 14 første ledd", "offentleglova § 7", "åndsverkloven § 29"]   # the main ground first
 
 
 # --- what can be quoted ---------------------------------------------------------------------------------------------------
@@ -96,6 +97,18 @@ def test_what_is_not_whole_sentences_of_the_bodys_own_is_not_quoted(text: str):
 
 def test_what_a_page_sets_out_as_a_quotation_is_not_quoted_as_its_own():
     assert quotable({"text": RULE}) == [RULE] and quotable({"text": RULE, "quotes_others": True}) == []
+
+
+@pytest.mark.parametrize("text", [
+    "En barnehageeier jobbet som daglig leder i barnehagen, og lønnen var et brudd på barnehageloven § 14 a.",
+    "Barnehagen var belastet kostnader uten dokumentasjon. Dette var brudd på barnehageloven § 14 a første ledd.",
+    "KD var også enig med Udir i at kostnadene ikke kan belastes etter barnehageloven § 14 a.",
+    "Retten mente at barnehagen pålegges å sikre bevis etter barnehageloven § 14 a.",
+    "Vedtaket om tilbakebetaling til kommunen ble opprettholdt etter barnehageloven § 56.",
+])
+def test_a_case_that_a_guide_retells_is_not_quoted(text: str):
+    """From Udir's guide on private barnehager, where such cases stand among the rules."""
+    assert quotable({"text": text}) == []
 
 
 @pytest.mark.parametrize("text", [

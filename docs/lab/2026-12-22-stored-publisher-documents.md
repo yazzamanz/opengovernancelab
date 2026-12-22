@@ -32,17 +32,18 @@ The owner's rule of 22 December 2026 is that public bodies' texts may be quoted 
 
 | File | Rows | Rows with a quote | Characters of quotes in the copy, of the page text | The file in the copy |
 | --- | --- | --- | --- | --- |
-| `udir_guidance` | 563 | 480 | 135,264 of 1,045,917 (13 %) | 515 kB |
+| `udir_guidance` | 563 | 475 | 131,723 of 1,045,917 (13 %) | 511 kB |
 | `nav_guides` | 60 | 27 | 4,657 of 127,713 (4 %) | 17 kB |
 | `nav_statements` | 226 | 163 | 30,631 of 79,960 (38 %) | 195 kB |
 | `bufdir_documents` | 1,146 | 1,061 | 470,350 of 1,138,485 (41 %) | 1,216 kB |
-| `bufdir_statements` | 339 | 238 | 160,446 of 742,380 (22 %) | 535 kB |
+| `bufdir_statements` | 339 | 238 | 160,218 of 742,380 (22 %) | 534 kB |
 
 The connectors for Nav's statements and for Bufdir drop every sentence or paragraph without a section sign before this, so their shares are of a smaller text than the pages have.
 
 - **The rows are the same as before**, 2,334 of 2,334, field for field, and so are the counts of places not tied.
 - **The copy keeps a quote only when it cites a law in words no quote before it on the page has**, since the build shows one for each section a page names. The build shows the same quotes from the copy as from the connectors' whole files on 2,333 of 2,334 rows. On one row (Bufdir's guidelines on politi og barnevern, forvaltningsloven § 13 a) the copy has none.
-- **Every quote from a letter that the copy holds was read** by the AI session that wrote the rules: 1,056 different ones. The first rules had let through sentences that gave a statsforvalter's, Bufetat's or the asker's view, and a few that told of a case; QA found them on the live pages. The rules were widened and all quotes read again, and about 60 were left out. The session found none of either kind in what is left. No person has read them, and the rules know words and not meaning, so a new letter can hold a sentence they miss.
+- **Every quote from a letter that the copy holds was read** by the AI session that wrote the rules: 1,055 different ones. The first rules had let through sentences that gave a statsforvalter's, Bufetat's or the asker's view, and a few that told of a case; QA found them on the live pages. The rules were widened and all quotes read again, and about 60 were left out. The session found none of either kind in what is left. No person has read them, and the rules know words and not meaning, so a new letter can hold a sentence they miss.
+- **Guides can retell cases.** Udir's guide on private barnehager does, among the rules, one of them on what a single owner was paid. Ten such quotes are left out. The guides' quotes were searched for the words of a case, and not all read.
 - **Nav's PDF files give few quotes**, since a heading or a footnote often runs into the sentence when a PDF is read, and such a sentence is left out.
 
 ## Where it is, and how old

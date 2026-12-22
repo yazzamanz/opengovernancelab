@@ -6,6 +6,7 @@ cite. Nothing is shortened, joined or put right; what cannot be shown so is left
 
 - a third party's work: what the page sets out as a quotation, and a passage with a photo credit or a copyright mark;
 - what may be about a private person: an address, a number of the form of a national id, two names in a row;
+- a case that a guide retells, and what a ministry or a court said in it (``_RETOLD``);
 - in a letter, what its words show to be about a case (``_OF_A_CASE``, ``_TOLD``), or what another body asks or thinks
   (``_REPORTED``), and every sentence with an unknown capital word.
 
@@ -63,6 +64,11 @@ _REPORTED = re.compile(rf"\b{_ASKER}\s+(?:vil\s+(?:\w+\s+){{0,2}}?(?:nevne|bemer
 # What happened in a case, told as it happened, or said of one person in the case and not of anyone the rule is for.
 _TOLD = re.compile(r"\b(?:begge|disse|de to|nevnte|aktuelle|konkrete|foreliggende|slike to)\s+sak(?:er|ene)\b|\bsakene\b|\b(?:handlet|gjaldt|hadde|fikk|søkte|flyttet|klaget|avslo|bodde|rømte|oppsto|oppstod|tok|kom|det har hendt|fordi det ikke foreligger)\b"
                    r"|\b(?:brukeren|ungdommen|søkeren|beboeren|barnet|personen|deltakeren)\s+(?:har|er)\s+(?:dermed|nå|allerede|derfor|tidligere|altså)\b|\s–\s(?:Barnevern|Sosialtjeneste|Rettighets|Forvaltnings)", re.IGNORECASE)
+# A guide that retells cases it is to learn from: what one kindergarten did, and what the ministry or a court found. Asked of all documents.
+_RETOLD = re.compile(r"\b(?:udir|bufdir|direktoratet|departementet|kd|retten|kommunen|barnehagen|skolen|institusjonen|statsforvalteren|fylkesmannen|\w+eier(?:en)?)\s+(?:var|hadde|vurderte|førte|mente|vedtok"
+                     r"|fattet|fant|viste|betalte|påla|anførte|klaget|jobbet|kom\s+til|la\s+til|ble\s+pålagt)\b|\b(?:spørsmålet\s+var|i\s+dommen|vedtaket\s+(?:\S+\s+){0,8}?ble)\b|\bkr\s\d"
+                     r"|\bdepartementet\s+har\s+i\b|\b(?:departementets|statsforvalterens|fylkesmannens)\s+(?:vurdering|syn|oppfatning)\w*\s+er\b|\w+departementets\s+(?:vurdering|syn)\b", re.IGNORECASE)
+_KD = re.compile(r"\bKDs?\b")  # Kunnskapsdepartementet, whose decisions in appeals Udir retells
 # Text read from a PDF page: a heading, a footnote's number or a list's sign has run into the sentence.
 _RUN_TOGETHER = re.compile(r"\s;\s|^;|\d\w?\.\s+§|[a-zæøå.?!:]\s+\d+(?:\.\d+)*\.?\s+[A-ZÆØÅ§]|[a-zæøå)][.,]?\d(?!\w*-)|§\s*\d+(?:-\d+)*(?:\s?[a-z])?\s+[A-ZÆØÅ]|^\d+(?:\.\d+)*\.?\s+[A-ZÆØÅ]")
 # A capital inside a sentence is a name, or the start of a line that has run into it. In a letter it could be someone's name, so
@@ -91,7 +97,7 @@ def _whole(text: str) -> bool:
 def _may_be_shown(text: str, letters: bool, from_pdf: bool) -> bool:
     if (letters or from_pdf) and any(not _KNOWN.fullmatch(word) for word in _CAPITAL.findall(text)):
         return False
-    return not (_ONLY_POINTS.fullmatch(text) or _TWO_NAMES.search(text) or _REACHED_AT.search(text) or _OTHERS_WORK.search(text) or _NOTE_NUMBER.search(text)
+    return not (_ONLY_POINTS.fullmatch(text) or _TWO_NAMES.search(text) or _REACHED_AT.search(text) or _OTHERS_WORK.search(text) or _NOTE_NUMBER.search(text) or _RETOLD.search(text) or _KD.search(text)
                 or letters and (_OF_A_CASE.search(text) or _REPORTED.search(text) or _TOLD.search(text) or text.endswith("?") or text.startswith(("Og ", "Veileder «")) or text[0].isdigit()) or from_pdf and _RUN_TOGETHER.search(text)
                 or text[0] in "«“" and text.rstrip(".")[-1] in "»”")  # someone else's words, all of it
 

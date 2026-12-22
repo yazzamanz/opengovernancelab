@@ -11,7 +11,7 @@ from pathlib import Path
 import pytest
 
 from ogl_publish.api import FORMS_LICENCE, ROUTES, Api, openapi
-from ogl_publish.build import NOT_PROTECTED, OPEN_DOCUMENTS, Build, BuildFailed, Input, publish
+from ogl_publish.build import NOT_PROTECTED, OPEN_DOCUMENTS, PUBLIC_STATEMENTS, Build, BuildFailed, Input, publish
 from ogl_publish.portal import page as portal_page
 from ogl_publish.steps import changedsections, changes, duties, euacts, forms, kor, lawcases, lawgraph, origin, reporting, rundskrivcomments, screening, servicecosts, services, supervision
 from ogl_publish.store import load, open_readonly
@@ -259,7 +259,7 @@ LAW_CASES = [
     # a case carried over is in two sessions' lists: one case, and the newer answer is the one kept
     law_case(900, "2020-2021", "Endringer i lov om prøving", [DECISION], [DECISION], [COUNTED, NOT_COUNTED], finished=True),
 ]
-HELSEDIR = dict(source="helsedirektoratet", licence="NLOD (as Helsedirektoratet states it for its open data; not marked verified for these pages)", licence_verified=False, reuse_basis=OPEN_DOCUMENTS, attribution="Kilde: Helsedirektoratet")
+HELSEDIR = dict(source="helsedirektoratet", licence="NLOD (as Helsedirektoratet states it for its open data; not marked verified for these pages)", licence_verified=False, reuse_basis=PUBLIC_STATEMENTS, attribution="Kilde: Helsedirektoratet")
 RUNDSKRIV = "proveloven-med-kommentarer"
 
 

@@ -2199,7 +2199,7 @@ def openapi() -> dict[str, Any]:
         "data": {}, "page": {"type": "object"},
         "build": {"type": "object", "properties": {"id": {"type": "string"}, "law_data_as_of": {"type": "object"}}},
         "provenance": {"type": "array", "items": {"type": "object", "properties": {
-            "input": {"type": "string"}, "sha256": {"type": "string"}, "source": {"type": "string"}, "licence": {"type": "string"}, "licence_verified": {"type": "boolean"}, "reuse_basis": {"type": "string", "nullable": True},
+            "input": {"type": "string"}, "sha256": {"type": "string"}, "source": {"type": "string"}, "licence": {"type": "string"}, "licence_verified": {"type": "boolean"}, "reuse_basis": {"type": "string", "nullable": True}, "reuse_note": {"type": "string", "nullable": True},
             "attribution": {"type": "string"}, "as_of": {"type": "string"}, "retrieved_at": {"type": "string"}}}},
         "statements": {"type": "object", "properties": {"link_class": {"type": "string"}, "review_status": {"type": "string"}}},
         "caveats": {"type": "array", "items": {"type": "string"}},
@@ -2236,7 +2236,7 @@ class Api:
         body: dict[str, Any] = {
             "data": answer.data,
             "build": {"id": self.manifest["build_id"], "law_data_as_of": (self.manifest["notes"].get("law_graph") or {}).get("pack_dates")},
-            "provenance": [{"input": n, **{k: self.inputs[n].get(k) for k in ("source", "licence", "licence_verified", "reuse_basis", "attribution", "as_of",
+            "provenance": [{"input": n, **{k: self.inputs[n].get(k) for k in ("source", "licence", "licence_verified", "reuse_basis", "reuse_note", "attribution", "as_of",
                                                                              "retrieved_at", "sha256")}} for n in names],
             "statements": dict(answer.statements) if answer.statements else {"link_class": None, "review_status": None},
             "caveats": list(answer.caveats),

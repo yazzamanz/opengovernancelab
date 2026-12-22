@@ -19,7 +19,7 @@ to a section, and what is not tied. ``DOCUMENTS`` has one entry for each publish
 
 **Licence.** Helsedirektoratet states NLOD for the content of its open data APIs (om-oss/apne-data-api). The rundskriv
 pages are ordinary web pages, not API content, so the licence is not marked as verified (rule 6). The other publishers state
-none. Their words are quoted on the ground ``reuse_basis`` names: they are open documents of public bodies (offentleglova § 7).
+none. Their words are quoted on the ground ``reuse_basis`` names: they are a public authority's statements on how the law is applied (åndsverkloven § 14).
 """
 
 from __future__ import annotations
@@ -34,7 +34,7 @@ from pathlib import Path
 from typing import Any
 
 from .. import citedin, ownnames, quoting
-from ..build import OPEN_DOCUMENTS, Build
+from ..build import PUBLIC_STATEMENTS, Build
 from ..tables import Column, Table
 
 INPUT = "helsedirektoratet_commentaries"
@@ -60,7 +60,7 @@ class Publisher:
     fewest_pages: int
     fewest_rows: int
     licence_verified: bool = False
-    reuse_basis: str | None = OPEN_DOCUMENTS  # the ground on which the text is quoted, when no licence is stated (issue #456)
+    reuse_basis: str | None = PUBLIC_STATEMENTS  # the ground on which the text is quoted, when no licence is stated (issue #456)
     not_here: str = "the publisher's letters of interpretation and other pages; places where no law is named beside the number; whether a document is still followed"
     letters: bool = False  # letters that may describe a person's case: only sentences on the law in general are quoted (AGENTS.md rule 3)
     from_pdf: bool = False  # the text is read from PDF pages, where a heading or a footnote can run into a sentence

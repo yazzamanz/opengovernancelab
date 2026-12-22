@@ -85,7 +85,8 @@ jobs:
             Data, not a version of the code. Written weekly by the workflow publisher-documents: which rundskriv, veiledere and
             tolkningsuttalelser there are, the words of their citations, and the passages that name a section of the law, in the
             publishers' own words. Kilde: Utdanningsdirektoratet, Arbeids- og velferdsdirektoratet, Bufdir. The publishers state no
-            licence for these pages. The passages are quoted as open documents of public bodies (offentleglova § 7). See
+            licence for these pages. The passages are quoted as a public authority's statements (åndsverkloven § 14 first paragraph) and open documents
+            (offentleglova § 7). That is this project's reading of the law, not a lawyer's opinion. See
             scripts/publisher_documents.py.
         run: |
           if gh release view "$TAG" > /dev/null 2>&1; then
