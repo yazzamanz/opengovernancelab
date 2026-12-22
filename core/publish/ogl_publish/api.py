@@ -1440,6 +1440,60 @@ def section_supervision_powers(request: Request) -> Answer:
                   caveats=(SUPERVISION_IS, SUPERVISION_MEASURED, CURRENT_LAW_ONLY))
 
 
+REPORTING_IS = ("A row is a section of a law or a central regulation where a program found words that may make a kommune or fylkeskommune report (give a report, or give a state "
+                "body data or a notice), document what is done, or keep a register. The program reads only the sentences this project's duty reader has marked, and only the words. "
+                "recipients says who the words name as the one who gets it, not who uses it. Whether a state body already has the data is not known here. Accounts, budgets, "
+                "plans and sending on an application or a complaint are not read. No row is reviewed, and no lawyer has judged a section.")
+REPORTING_MEASURED = ("Measured on 22 December 2026, for version 1 of the program, by two AI sessions that read apart, one of them the session that wrote it, on sections kept out "
+                      "while the rules were written. All 52 marked sections there were read: 51 and 52 ask a kommune for one of the three. The list lacks much: of 40 drawn "
+                      "sections that the duty reader marks and this list does not have, and that have a word of reporting, documents, notices or registers, 13 and 17 ask for one of "
+                      "the three. Scaled up, the list lacks at least about as many sections as it has. Of 40 drawn sections with such a word that the duty reader does not "
+                      "mark, neither found any; that does not show that there are none.")
+REPORTING_SUGGESTED = {"link_class": "suggested", "review_status": "unreviewed", "method": "reporting_words_in_a_kommune_duty, version 1",
+                       "meaning": "found by this project's program from the words of the law; a candidate for a person to judge, never a statement of what the law requires"}
+REPORTING_ROW = ('SELECT p.*, s.number AS section_number, s.title AS section_title, s.ordinal, d.title AS document_title, d.short_title AS document_short_title, d.kind AS document_kind '
+                 'FROM "reporting_duty" AS p JOIN "section" AS s ON s.id = p.section_id JOIN "document" AS d ON d.id = p.document_id')
+REPORTING_ORDER = " ORDER BY d.kind DESC, p.document_id, s.ordinal, p.id"  # those of laws first
+
+
+def _has_reporting(request: Request) -> None:
+    if not _has_table(request.db, "reporting_duty"):
+        raise ApiError(404, "this build has no reporting duties")
+
+
+def _reporting(row: dict[str, Any]) -> dict[str, Any]:
+    return dict(row, **{name: json.loads(row[name]) for name in ("asks_for", "recipients", "statements")})
+
+
+def reporting_duties(request: Request) -> Answer:
+    """Every section that may make a kommune report, document or keep a register, those of laws first."""
+    _has_reporting(request)
+    start, where, values = _offset(request), [], []
+    for name, column, known in (("asks_for", "p.asks_for", ("report", "document", "register")), ("recipient", "p.recipients", ("state", "own_council")),
+                                ("kind", "d.kind", ("law", "forskrift"))):
+        if value := request.get(name):
+            if value not in known:
+                raise ApiError(400, f"{name} must be {' or '.join(known)}")
+            where.append(f"{column} = ?" if name == "kind" else f"EXISTS (SELECT 1 FROM json_each({column}) WHERE value = ?)")
+            values.append(value)
+    only = " WHERE " + " AND ".join(where) if where else ""
+    rows = request.rows(REPORTING_ROW + only + REPORTING_ORDER + " LIMIT ? OFFSET ?", (*values, request.limit + 1, start))
+    total = request.rows('SELECT COUNT(*) AS rows, COUNT(DISTINCT p.document_id) AS documents FROM "reporting_duty" AS p JOIN "document" AS d ON d.id = p.document_id' + only,
+                         tuple(values))[0]
+    return Answer([_reporting(r) for r in rows[: request.limit]], ("reporting_duty", "section"), statements=REPORTING_SUGGESTED,
+                  caveats=(REPORTING_IS, REPORTING_MEASURED, CURRENT_LAW_ONLY),
+                  page={"limit": request.limit, "next_after": str(start + request.limit) if len(rows) > request.limit else None, **total})
+
+
+def section_reporting_duties(request: Request) -> Answer:
+    """The row of one section, or none."""
+    _has_reporting(request)
+    request.one("section", request.path_args["id"])
+    rows = request.rows(REPORTING_ROW + " WHERE p.section_id = ?" + REPORTING_ORDER, (request.path_args["id"],))
+    return Answer([_reporting(r) for r in rows], ("reporting_duty", "section"), statements=REPORTING_SUGGESTED,
+                  caveats=(REPORTING_IS, REPORTING_MEASURED, CURRENT_LAW_ONLY))
+
+
 def _offset(request: Request) -> int:
     after = request.get("after")
     if after is not None and not after.isdigit():
@@ -1575,6 +1629,15 @@ NORWEGIAN: dict[str, str] = {
         "uten plikter etter kommuneloven og plikter alle arbeidsgivere eller offentlige organer har. NOU 2023: 9 fant minst 450 i lov og 550 i forskrift (gjengitt i NOU 2026: 1 s. 27), "
         "der det ikke står hva som er utelatt. De teller oppgaver, og denne listen teller paragrafer: Én paragraf kan ha flere oppgaver, og én oppgave kan bygge på flere paragrafer. "
         "At tallene ligner, viser ikke at listen er fullstendig, og ingen av dem er et mål."),
+    REPORTING_IS: ("En rad er en paragraf i en lov eller en sentral forskrift der et program har funnet ord som kan pålegge en kommune eller fylkeskommune å rapportere (gi en "
+                   "rapport, eller gi et statlig organ data eller en melding), å dokumentere det som gjøres, eller å føre et register. Programmet leser bare setningene som "
+                   "prosjektets pliktleser har merket, og bare ordene. Mottakeren er den ordene nevner, ikke den som bruker opplysningene. Om et statlig organ alt har dataene, er ikke "
+                   "kjent her. Regnskap, budsjett, planer og videresending av en søknad eller klage er ikke lest. Ingen rad er validert, og ingen jurist har vurdert en eneste paragraf."),
+    REPORTING_MEASURED: ("Målt 22. desember 2026, for versjon 1 av programmet, av to KI-økter som leste hver for seg, den ene økten som skrev programmet, på paragrafer som var holdt "
+                         "utenfor mens reglene ble skrevet. Alle de 52 merkede paragrafene der er lest: 51 og 52 ber en kommune om én av de tre. Listen mangler mye: av 40 trukne "
+                         "paragrafer som pliktleseren merker og denne listen ikke har, og som har et ord om rapportering, dokumenter, meldinger eller registre, ber 13 og 17 om én av de "
+                         "tre. Regnet opp mangler listen minst omtrent like mange paragrafer som den har. Av 40 trukne paragrafer med et slikt ord som pliktleseren ikke merker, "
+                         "fant ingen av dem noen; det viser ikke at det ikke finnes noen."),
     SUPERVISION_IS: ("En rad er en paragraf i en lov der et program har funnet ord som kan gi et statlig organ tilsyn eller en sanksjon (pålegg om retting, mulkt eller "
                      "overtredelsesgebyr) som en kommune kan møte. Programmet leser ordene og ikke noe annet. Når de nevner en kommune, eller sier at kapittel 30 i "
                      "kommuneloven gjelder, er raden merket som kommuneplikt: en plikt bare kommuner har. Når de bare sier at loven skal følges, er den merket som "
@@ -1715,6 +1778,11 @@ ROUTES: tuple[Route, ...] = (
           section_comments, (), ("rundskriv_comment",)),
     Route("/v1/documents/{id}/comments", "The sections of a document with a directorate's own comment, in the order of the document (issue #243)",
           document_comments, (), ("rundskriv_comment",)),
+    Route("/v1/reporting-duties", "Sections that may make a kommune report, document or keep a register: unreviewed candidates (issue #235)",
+          reporting_duties, (Param("asks_for", "report, document or register; all when not given"), Param("recipient", "state or own_council: who the words name as the one who gets it"),
+                             Param("kind", "law or forskrift; both when not given"), *PAGING), ("reporting_duty",)),
+    Route("/v1/sections/{id}/reporting-duties", "Whether a section may make a kommune report, document or keep a register: one row or none",
+          section_reporting_duties, (), ("reporting_duty",)),
     Route("/v1/supervision-powers", "Sections that may give a state body supervision, or a sanction, a kommune can meet: unreviewed candidates (issue #234)",
           supervision_powers, (Param("over", "kommune (the words name one) or law (general words); both when not given"),
                                Param("power", "supervision or sanction; both when not given"), *PAGING), ("supervision_power",)),
