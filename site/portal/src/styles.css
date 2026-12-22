@@ -251,6 +251,10 @@
   .figures.explained thead th:not(:first-child) { white-space: normal; }
   .figures.explained th .soft { display: block; font-weight: 400; font-size: .9em; }
   .figures-wrap { overflow-x: auto; }
+  /* the kommune page's picker (issue #303): the name first, as a field with suggestions */
+  .kommune-pick { display:flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin: 14px 0 6px; }
+  .kommune-pick label { font-weight: 500; flex-basis: 100%; } .kommune-pick input[type=search] { flex: 0 1 22rem; min-width: 0; }
+  .kommune-pick [role=status] { flex-basis: 100%; }
   .datatable { margin: 16px 0; }
   .tablebar { display:flex; flex-wrap:wrap; gap: 8px 16px; align-items:end; margin: 0 0 10px; }
   .tablebar label { display:grid; grid-template-columns: minmax(0, 1fr); gap: 4px; font-size: .92rem; color: var(--soft); min-width: 0; max-width: 100%; }
