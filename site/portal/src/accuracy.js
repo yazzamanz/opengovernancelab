@@ -19,7 +19,7 @@ const accuracySince = issues => el("p", {}, el("strong", {}, "Slik var det da vi
   issues.flatMap((n, i) => [i ? " og " : "", el("a", { href: ISSUES + n, rel: "noopener" }, "sak " + n)]), " på GitHub.");
 const accuracyWhy = r => ACCURACY_WHY[r.verdict + "/" + r.cause] || ACCURACY_WHY[r.verdict] || "";
 const accuracyPlace = r => [r.document_in_build ? link("document/" + enc(r.document_id), r.document_title) : r.document_title,
-  r.from_section_id ? [", ", link("section/" + enc(r.from_section_id), sectionName(r.from_section_number))] : r.place === "header" ? ", hjemmelen i hodet" : r.place === "outside" ? ", utenfor paragrafene" : ""];
+  r.from_section_id ? [", ", link("section/" + enc(r.from_section_id), sectionName(r.from_section_number))] : r.place === "header" ? ", oppgitt som hjemmel øverst i dokumentet" : r.place === "outside" ? ", utenfor paragrafene" : ""];
 const accuracySection = s => s.in_build ? link("section/" + enc(s.id), s.document_title + " " + sectionName(s.number)) : s.document_title + " " + sectionName(s.number);
 const ACCURACY_OUTCOME = { right: "Lander på en paragraf skjemaet oppgir", wrong: "Lander feil", missed: "Paragrafen finnes, men lenken går bare til dokumentet",
   right_document: "Skjemaet oppgir hele loven eller forskriften, og lenken går dit", not_in_the_packs: "Det skjemaet oppgir, er ikke i datagrunnlaget", unsure: "Kan ikke avgjøres" };

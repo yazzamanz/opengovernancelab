@@ -8,11 +8,23 @@
 // The API is the one at the page's own address; a link cannot point the page at another server.
 const API = "/v1";
 
+// A request that did not get through is not the same as data that is not there (issue #449). A server fault (5xx), a
+// network fault and an answer that cannot be read give an error marked `failed`; the page then says that it could not
+// fetch, and never that something "is not in the data". A 404 and the reader's own "this build has no ..." are not marked.
+const FAILED_WORDS = "Vi fikk ikke hentet dataene akkurat nå.";
+function failed(what) { const error = new Error(FAILED_WORDS); error.failed = true; error.what = what; return error; }
+const missing = words => error => { if (error && error.failed) throw error; throw new Error(words); };   // a file a build may lack: its words only when it is truly not there
+// A fault in passing is tried once more before the reader is told. A 404 is an answer and is not tried again.
+const FAULTS = [500, 502, 503, 504];
+async function request(url, options) {
+  const once = () => fetch(url, options).then(r => { if (FAULTS.includes(r.status)) throw failed(url + " " + r.status); return r; }, () => { throw failed(url); });
+  return once().catch(() => new Promise(done => setTimeout(done, 400)).then(once));
+}
 async function serverApi(path, params) {
   const query = new URLSearchParams(Object.entries(params || {}).filter(([, v]) => v !== null && v !== undefined && v !== ""));
-  const response = await fetch(API + path + (query.size ? "?" + query : ""));
-  const body = await response.json();
-  if (!response.ok) throw new Error(body.error ? body.error.message : response.statusText);
+  const response = await request(API + path + (query.size ? "?" + query : ""));
+  const body = await response.json().catch(() => { if (response.status === 404) return {}; throw failed(path); });   // a 404 is an answer, also as a page of HTML
+  if (!response.ok) throw new Error(body.error ? body.error.message : response.statusText || "Fant ikke " + path);
   return body;
 }
 
@@ -21,7 +33,8 @@ async function serverApi(path, params) {
 // the API route of the same name gives, so the views do not know which of the two they read.
 const files = new Map();
 function file(name) {
-  if (!files.has(name)) files.set(name, fetch("data/" + name).then(r => { if (!r.ok) throw new Error("Fant ikke " + name); return r.json(); }));
+  // A file that could not be fetched is not kept: the next ask tries again. Only a 404 says that the file is not there.
+  if (!files.has(name)) files.set(name, request("data/" + name).then(r => { if (r.status === 404) throw new Error("Fant ikke " + name); if (!r.ok) throw failed(name + " " + r.status); return r.json().catch(() => { throw failed(name); }); }).catch(error => { if (error.failed) files.delete(name); throw error; }));
   return files.get(name);
 }
 const fileName = id => id.replace(/:/g, "-");
@@ -434,8 +447,8 @@ async function staticApi(path, params) {
     return envelope({ build_id: build.build.id, tables: build.tables, notes: build.notes, feeds: build.feeds || [] }, "section");
   }
   // Reporting forms and the legal basis each states. Two files hold all of it: the forms, and every stated basis.
-  const formLinks = () => file("form_links.json").catch(() => { throw new Error("Dette bygget har ingen skjemaer"); });
-  if (parts[0] === "forms" && !parts[1]) { const [rows, page] = paged(await file("forms.json").catch(() => { throw new Error("Dette bygget har ingen skjemaer"); }), params); return envelope(rows, "forms_list", page); }
+  const formLinks = () => file("form_links.json").catch(missing("Dette bygget har ingen skjemaer"));
+  if (parts[0] === "forms" && !parts[1]) { const [rows, page] = paged(await file("forms.json").catch(missing("Dette bygget har ingen skjemaer")), params); return envelope(rows, "forms_list", page); }
   if (parts[0] === "form-links") { const [rows, page] = paged(await formLinks(), params); return envelope(rows, "form_links", page); }
   if (parts[0] === "forms-not-in-packs") { const [rows, page] = paged((await formLinks()).filter(l => l.target_status === "not_in_current_pack"), params); return envelope(rows, "forms_outside", page); }
   if (parts[0] === "forms" && parts[1]) {
@@ -446,18 +459,18 @@ async function staticApi(path, params) {
   // Counts for screening. The order is the count asked for, largest first, then the id: the same as the API's.
   const BY = ["regulations_under", "referring_documents", "references_from_others", "acts_in_notes", "forms", "duty_candidates"];
   // Duty candidates: one file holds every row, in the order of each law.
-  const duties = () => file("duties.json").catch(() => { throw new Error("Dette bygget har ingen pliktkandidater"); });
+  const duties = () => file("duties.json").catch(missing("Dette bygget har ingen pliktkandidater"));
   // Laws and central regulations were measured apart (issue #122): each has its own words about itself in build.json.
   const dutyMark = kind => kind === "forskrift" ? "_in_regulations" : "";
   // The reporting duties in Kommunalt rapporteringsregister, each with the legal bases it states: one file, by name.
   const korDuties = async (on = () => true) => {
-    const all = await file("kor_duties.json").catch(() => { throw new Error("Dette bygget har ingen plikter fra Kommunalt rapporteringsregister"); });
+    const all = await file("kor_duties.json").catch(missing("Dette bygget har ingen plikter fra Kommunalt rapporteringsregister"));
     const rows = all.filter(on), [shown, page] = paged(rows, params);
     return envelope(shown, "kor_duties", { ...page, rows: rows.length });
   };
   if (parts[0] === "kor-duties") return korDuties();
   // Sections that ask a kommune to report, document or keep a register: one file holds every row, in the API's order.
-  const reporting = () => file("reporting_duties.json").catch(() => { throw new Error("Dette bygget har ingen rapporteringsplikter"); });
+  const reporting = () => file("reporting_duties.json").catch(missing("Dette bygget har ingen rapporteringsplikter"));
   if (parts[0] === "reporting-duties") {
     for (const [name, known] of [["asks_for", ["report", "document", "register"]], ["recipient", ["state", "own_council"]], ["kind", ["law", "forskrift"]]])
       if (params[name] && !known.includes(params[name])) throw new Error(name + " må være " + known.join(" eller "));
@@ -467,7 +480,7 @@ async function staticApi(path, params) {
     return envelope(shown, "reporting_duties", { ...page, rows: rows.length, documents: new Set(rows.map(r => r.document_id)).size });
   }
   // Supervision and sanctions a kommune can meet: one file holds every row, in the API's order.
-  const powers = () => file("supervision_powers.json").catch(() => { throw new Error("Dette bygget har ingen tilsynshjemler"); });
+  const powers = () => file("supervision_powers.json").catch(missing("Dette bygget har ingen tilsynshjemler"));
   if (parts[0] === "supervision-powers") {
     for (const [name, known] of [["over", ["kommune", "law"]], ["power", ["supervision", "sanction"]]])
       if (params[name] && !known.includes(params[name])) throw new Error(name + " må være " + known.join(" eller "));
@@ -498,14 +511,14 @@ async function staticApi(path, params) {
   const byOf = () => { const by = params.by || "regulations_under"; if (!BY.includes(by)) throw new Error("by må være en av " + BY.join(", ")); return by; };
   if (parts[0] === "screening") {
     const by = byOf();
-    const all = (await file("screening.json").catch(() => { throw new Error("Dette bygget har ingen tellinger"); }))
+    const all = (await file("screening.json").catch(missing("Dette bygget har ingen tellinger")))
       .filter(r => r[by] > 0 && (!params.kind || r.kind === params.kind))
       .sort((x, y) => y[by] - x[by] || (x.document_id < y.document_id ? -1 : 1));
     const [rows, page] = paged(all, params);
     return envelope(rows, "screening", { ...page, by });
   }
   if (parts[0] === "explore") {  // the slice the Explore view draws; written only when the build has service types
-    const graph = await sameBuild(await file("explore.json").catch(() => { throw new Error("Dette bygget har ingen tjenestetyper"); }), "explore.json");
+    const graph = await sameBuild(await file("explore.json").catch(missing("Dette bygget har ingen tjenestetyper")), "explore.json");
     const { build, ...data } = graph;
     return withDecrees(await envelope(data, "explore"), data.nodes.some(n => n.in_force_decree));
   }
@@ -524,7 +537,7 @@ async function staticApi(path, params) {
                                                  of_them_with_a_service_type: all.filter(r => r.project_reading === "service_type").length });
   }
   if (parts[0] === "kostra-functions") {  // SSB's spending per KOSTRA function, with the service types that name each; SSB's groups apart
-    return envelope(await file("kostra_functions.json").catch(() => { throw new Error("Dette bygget har ingen KOSTRA-funksjoner"); }), "kostra_functions");
+    return envelope(await file("kostra_functions.json").catch(missing("Dette bygget har ingen KOSTRA-funksjoner")), "kostra_functions");
   }
   if (parts[0] === "accuracy") {  // how often the graph is right, counted on a drawn sample
     return envelope(await file("accuracy.json").catch(() => { throw new Error("Dette bygget har ingen telling av hvor godt lovgrafen treffer"); }), "accuracy");
@@ -598,7 +611,7 @@ async function staticApi(path, params) {
     if (parts[2] === "service-types") return envelope((await file("service_types.json")).filter(t => t.legal_basis.some(b => b.section_id === section.id)), "service_type");
     if (parts[2] === "service-areas") return envelope((await file("service_areas.json")).areas.filter(a => a.sections.some(s => s.section_id === section.id)), "service_area");
     if (parts[2] === "kostra-indicators") {
-      const all = await file("section_kostra_indicators.json").catch(() => { throw new Error("Dette bygget har ingen KOSTRA-tall for paragrafer"); });
+      const all = await file("section_kostra_indicators.json").catch(missing("Dette bygget har ingen KOSTRA-tall for paragrafer"));
       return envelope(all.filter(r => r.section_id === section.id), "section_kostra_indicators");
     }
     if (parts[2] === "changes") {
@@ -679,8 +692,14 @@ async function staticApi(path, params) {
   throw new Error("Denne siden kan ikke svare på " + path);
 }
 // Which of the two the page reads is decided once: a folder "data/" beside the page means plain files.
-const mode = fetch("data/build.json", { method: "HEAD" }).then(r => r.ok && (r.headers.get("content-type") || "").includes("json")).catch(() => false);
-async function api(path, params) { return (await mode) ? staticApi(path, params) : serverApi(path, params); }
+// A request that failed decides nothing, and is asked again at the next need: else one fault would leave the page asking a
+// static host for an API it does not have until it is loaded anew.
+let mode = null;
+function plainFiles() {
+  if (!mode) mode = request("data/build.json", { method: "HEAD" }).then(r => r.ok && (r.headers.get("content-type") || "").includes("json"), error => { mode = null; throw error; });
+  return mode;
+}
+async function api(path, params) { return (await plainFiles()) ? staticApi(path, params) : serverApi(path, params); }
 
 // Every row of a paged list, up to a bound, for views that group what they show. Says whether the bound cut it.
 async function all(path, params, bound = 1000) {
