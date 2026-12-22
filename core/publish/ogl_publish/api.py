@@ -1398,8 +1398,8 @@ SUPERVISION_MEASURED = ("Measured on 22 December 2026, for version 1 of the prog
                         "program finds the section DFØ names in 21, another section in one, and nothing in helseberedskapsloven.")
 SUPERVISION_SUGGESTED = {"link_class": "suggested", "review_status": "unreviewed", "method": "state_body_beside_supervision_or_sanction, version 1",
                          "meaning": "found by this project's program from the words of the law; a candidate for a person to judge, never a statement of what the law allows"}
-SUPERVISION_ROW = ('SELECT p.*, s.number AS section_number, s.title AS section_title, s.ordinal, d.title AS document_title, d.short_title AS document_short_title '
-                   'FROM "supervision_power" AS p JOIN "section" AS s ON s.id = p.section_id JOIN "document" AS d ON d.id = p.document_id')
+SUPERVISION_ROW = ('SELECT p.*, s.number AS section_number, s.title AS section_title, s.ordinal, d.title AS document_title, d.short_title AS document_short_title, '
+                   'd.in_force_state, d.in_force_next FROM "supervision_power" AS p JOIN "section" AS s ON s.id = p.section_id JOIN "document" AS d ON d.id = p.document_id')
 SUPERVISION_ORDER = " ORDER BY p.over, p.document_id, s.ordinal, p.id"  # those over a kommune first
 
 

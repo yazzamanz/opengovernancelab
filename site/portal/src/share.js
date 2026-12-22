@@ -193,7 +193,7 @@ const ANCHORS = ["bruk"];   // a place on the front page that old links point to
 const MENU_OF = { search: "lover", section: "lover", document: "lover", "eu-act": "lover", changes: "lover", "changed-sections": "lover", "changed-doc": "lover",
   screening: "lover", "screening-law": "lover", "screening-forskrift": "lover", "screening-doc": "lover",
   "service-types": "tjenester", "service-type": "tjenester", catalogue: "tjenester", "kostra-functions": "tjenester", "service-areas": "tjenester", "service-area": "tjenester",
-  kommune: "kommune", "service-area-kommune": "kommune", duties: "kommune", "duties-doc": "kommune",
+  kommune: "kommune", "service-area-kommune": "kommune", duties: "kommune", "duties-doc": "kommune", supervision: "kommune",
   "law-decisions": "stortinget", "law-decision": "stortinget", forms: "skjemaer", "forms-outside": "skjemaer", form: "skjemaer",
   utforsk: "utforsk", lab: "lovlab", "om-dataene": "om", assistant: "om", bidra: "bidra" };
 function markMenu(name) {
@@ -214,7 +214,7 @@ function route() {
   let shown = name;
   const go = name === "search" ? search(args[0], args.slice(1).join("/")) : name === "section" ? section(args.join("/")) : name === "document" ? documentView(args.join("/"))
     : name === "eu-act" ? euAct(args.join("/")) : name === "assistant" ? assistantView() : name === "bidra" ? contributeView() : name === "om-dataene" ? aboutView() : name === "lab" ? (args.length ? labView(args.join("/")) : labHome()) : name === "kommune" ? kommuneView(args[0]) : name === "changes" ? changesView() : name === "changed-sections" ? changedSectionsView(args[0]) : name === "changed-doc" ? changedDocumentView(args[0]) : name === "service-types" ? serviceTypesView() : name === "service-type" ? serviceTypeView(args[0]) : name === "catalogue" ? catalogueView() : name === "kostra-functions" ? kostraFunctionsView(args[0]) : name === "service-areas" ? serviceAreasView() : name === "service-area-kommune" ? serviceAreaKommuneView(args[0], args[1]) : name === "service-area" ? serviceAreaView(args[0], args[1]) : name === "law-decisions" ? lawDecisionsView() : name === "law-decision" ? lawDecisionView(args[0]) : name === "duties" ? dutiesView(args[0]) : name === "duties-doc" ? dutiesDocument(args[0]) : name === "screening" ? screeningView(args[0], null) : name === "screening-law" ? screeningView(args[0], "law") : name === "screening-forskrift" ? screeningView(args[0], "forskrift")
-    : name === "screening-doc" ? screeningDocument(args[0], args[1]) : name === "form" ? formView(args.join("/")) : name === "forms" ? formsView(false, args.join("/")) : name === "forms-outside" ? formsView(true, args.join("/")) : (shown = "", home());   // an address the page does not know shows the front page, and is named as it
+    : name === "supervision" ? supervisionView() : name === "screening-doc" ? screeningDocument(args[0], args[1]) : name === "form" ? formView(args.join("/")) : name === "forms" ? formsView(false, args.join("/")) : name === "forms-outside" ? formsView(true, args.join("/")) : (shown = "", home());   // an address the page does not know shows the front page, and is named as it
   go.then(() => { if (name && name !== "search" && name !== "assistant" && name !== "bidra" && name !== "om-dataene") takeAway(name); arrived(shown); if (name) view.focus({ preventScroll: true }); })
     .catch(error => { fail(error); arrived(shown); if (name) view.focus({ preventScroll: true }); });  // after a change of view, the keyboard and a screen reader start at its top
   window.scrollTo(0, 0);
@@ -225,7 +225,7 @@ document.getElementById("search").addEventListener("submit", event => {
 });
 // The suggestion form's area follows the view the reader stands on, until the reader has chosen one.
 const AREA_OF = { section: "paragraf", document: "paragraf", search: "sok", "law-decisions": "historikk", "law-decision": "historikk", "eu-act": "eu", forms: "skjema", "forms-outside": "skjema", form: "skjema",
-  kommune: "kommune", duties: "kommune", "duties-doc": "kommune", "service-types": "kommune", "service-type": "kommune", "service-areas": "kostnad", "service-area": "kostnad", "service-area-kommune": "kostnad", "kostra-functions": "kostnad",
+  kommune: "kommune", duties: "kommune", "duties-doc": "kommune", supervision: "kommune", "service-types": "kommune", "service-type": "kommune", "service-areas": "kostnad", "service-area": "kostnad", "service-area-kommune": "kostnad", "kostra-functions": "kostnad",
   lab: "lab", changes: "endringer", "changed-sections": "endringer", "changed-doc": "endringer", assistant: "assistent", screening: "paragraf", catalogue: "skjema" };
 {
   const area = document.getElementById("feedback-area");
