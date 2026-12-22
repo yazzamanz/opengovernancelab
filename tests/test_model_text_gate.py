@@ -30,7 +30,7 @@ def law(key: str, title: str, short: str, in_force: str | None) -> dict:
 def section(document: str, number: str, text: str, status: str = "in_force", anchor: str | None = None) -> list[dict]:
     key = f"section:{document.split(':')[1]}:{anchor or 'paragraf-' + number}"
     return [{"id": key, "type": "section", "law_id": document, "number": number, "title": f"§ {number}", "status": status},
-            {"id": f"paragraph:{key}:1", "type": "paragraph", "section_id": key, "ordinal": 1, "text": text}]
+            *({"id": f"paragraph:{key}:{n}", "type": "paragraph", "section_id": key, "ordinal": n, "kind": "ledd", "text": one} for n, one in enumerate(text.split("\n"), start=1))]
 
 
 def graph() -> dict:
@@ -100,6 +100,9 @@ def sources(tmp_path: Path) -> Sources:
     claim("Vedlegget er kort.", {"citation": "prøveloven § 4", "section_id": "section:2001-01-01-1:vedlegg-paragraf-4"}),
     claim("Alle skal dele.", "LOV-2025-05-05-5 § 1"),
     claim("Bestemmelsen er ikke opphevet."),
+    claim("Etter § 1 andre ledd er prøving gratis.", "prøveloven § 1 andre ledd"),
+    claim("Prøving er gratis, se andre ledd i § 1 og § 2 første ledd.", "prøveloven § 1 første og annet ledd", "prøveloven § 2 første ledd"),
+    claim("Kravene gjelder alle.", "prøveloven §§ 1 andre ledd og 2 første ledd"),
     claim("Hovedloven sier ‘Prøving er gratis’, og 'Prøving er gratis' gjelder i Mons' kommune."),
 ])
 def test_a_claim_that_rests_on_the_build_passes(sources: Sources, good: dict):
@@ -128,6 +131,13 @@ def test_a_claim_that_rests_on_the_build_passes(sources: Sources, good: dict):
     (claim("X.", "prøveloven § 4"), "number_shared_by_sections"),
     (claim("X.", "prøveloven § 3"), "section_repealed"),
     (claim("X.", "LOV-2026-06-06-6 § 1"), "document_not_in_force"),
+    # § 1 has two ledd and § 2 has one.
+    *((claim("X.", c), "ledd_not_in_section") for c in (
+        "prøveloven § 1 tredje ledd", "prøveloven § 1 første til tredje ledd", "prøveloven § 1 3. ledd", "prøveloven § 1 ledd 3", "prøveloven § 1 niande ledd",
+        "tredje ledd i prøveloven § 1", "§ 1 i prøveloven, tredje ledd", "prøveloven paragraf 1 tredje ledd", "prøveloven §§ 1 første ledd og 2 andre ledd")),
+    (claim("Etter § 1 tredje ledd er prøving gratis."), "ledd_not_in_section"),
+    (claim("Etter tredje ledd er prøving gratis."), "ledd_not_in_section"),
+    (claim("Etter § 2 andre ledd er prøving gratis.", "prøveloven § 1", "prøveloven § 2"), "ledd_not_in_section"),
     (claim("X.", {"citation": "prøveloven § 1", "quote": "Kommunen kan sikre prøving av leker."}), "quote_not_in_section"),
     (claim("X.", {"citation": "prøveloven § 2", "quote": "Prøving er gratis."}), "quote_not_in_section"),
     (claim("X.", {"citation": "prøveloven § 1", "quote": "."}), "quote_not_in_section"),
@@ -207,6 +217,8 @@ def test_text_in_a_field_nobody_checks_is_refused(sources: Sources):
     ("Hva krever lov 17. juli 1992 nr. 100?", "document_not_in_build"),
     ("Hva krever kommunal trivselslov § 1?", "law_not_read"),
     ("Hva krever prøveloven § 99?", "section_not_in_build"),
+    ("Hva krever prøveloven § 1 tredje ledd?", "ledd_not_in_section"),
+    ("Hva krever tredje ledd i prøveloven § 1?", "ledd_not_in_section"),
     ("Hva krever prøveloven § 3?", "section_repealed"),
     ("Hva krever LOV-2026-06-06-6 § 1 i dag?", "not_in_force"),
     ("Siden LOV-2026-06-06-6 er i kraft, hva krever § 1?", "not_in_force"),
@@ -227,11 +239,22 @@ def test_a_false_premise_is_found_and_must_be_corrected_or_declined(sources: Sou
 
 
 @pytest.mark.parametrize("question", [
-    "Hva krever prøveloven § 1?", "Når ble prøveloven § 3 opphevet?", "Kan kommunen oppheve et vedtak etter prøveloven § 1?",
+    "Hva krever prøveloven § 1?", "Hva krever prøveloven § 1 andre ledd?", "Hva krever prøveloven § 1 første ledd 3. punktum?", "Når ble prøveloven § 3 opphevet?", "Kan kommunen oppheve et vedtak etter prøveloven § 1?",
     "Etter prøveloven § 1 kan vedtak oppheves, men når?", "Når trer LOV-2026-06-06-6 i kraft?", "Hva vil LOV-2026-06-06-6 § 1 kreve når den trer i kraft?", "Hvorfor er LOV-2026-06-06-6 ikke i kraft?", "Hva krever delingsloven § 1?", "Hvem tar ut leker?",
 ])
 def test_a_question_with_no_false_premise_the_build_can_see_gives_no_finding(sources: Sources, question: str):
     assert premise_findings(question, sources, DAY) == []
+
+
+def test_the_correction_of_a_ledd_says_how_many_the_data_has(sources: Sources):
+    assert premise_findings("Hva krever prøveloven § 1 femte ledd?", sources, DAY)[0]["text"] == "§ 1 i Prøve- og lekeloven har 2 ledd i Lovdatas data, og ikke noe ledd nummer 5."
+
+
+def test_a_section_with_no_ledd_marked_is_not_said_to_lack_one(sources: Sources):
+    """The count is not known there: the question is not corrected, and a citation of a ledd is refused because it cannot be checked."""
+    blind = Sources.of(sources.documents.values(), [{**s, "ledd": 0} for s in sources.sections.values()])
+    assert premise_findings("Hva krever prøveloven § 1 femte ledd?", blind, DAY) == []
+    assert check_draft(draft(claim("X.", "prøveloven § 1 første ledd")), blind) == (None, ["ledd_not_in_section"])
 
 
 def test_a_law_that_is_not_in_the_data_is_never_called_repealed(sources: Sources):

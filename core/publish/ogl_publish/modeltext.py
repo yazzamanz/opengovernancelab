@@ -12,12 +12,15 @@ the gate reads a draft that was written earlier, and checks it against the docum
 3. Every quote, given beside a citation or in quotation marks inside a claim, stands word for word in a cited section.
 4. A section or a law named in the words of a claim is one the claim cites. A source the build does not hold (a court
    decision, a proposition, a web address) cannot be checked, so a claim that names one is refused.
-5. When the question rests on something the build contradicts, the draft corrects it or declines. The correction the
+5. A ledd that a citation or a claim names ("§ 8 tredje ledd") is one the section has.
+6. When the question rests on something the build contradicts, the draft corrects it or declines. The correction the
    reader sees first is written by this module from the build, never by the model.
 
 **What the gate cannot see.** It reads names, numbers, quotes and a few words for repeal. It does not know whether a
-claim follows from the section it cites, it does not read a ledd or a letter ("annet ledd bokstav b"), and it does not find a false premise about what a section says ("why does § 1
-demand two adults per child?"). Text that passes is still unreviewed, and says so.
+claim follows from the section it cites. It counts the ledd of a section and does not read what they say, so a claim may
+name the wrong one of them, and it does not look up a letter or a number under a ledd ("bokstav b"). It does not find a
+false premise about what a section says ("why does § 1 demand two adults per child?"). Text that passes is still
+unreviewed, and says so.
 
 Anything the gate cannot read is refused, not let through.
 """
@@ -66,6 +69,12 @@ _PART = (rf"(?:{_ORDINAL}(?:(?:\s*,\s*|\s+(?:og|til|eller)\s+){_ORDINAL})*\s+(?:
 _NEXT_NUMBER = r"\s*(?:,\s*)?(?:(?:og|samt|eller|til|jfr?\.?)(?!\w)|(?<=\s)[–—-](?=\s)|[–—]|(?<=,))\s*\d+(?!\d)(?!\.(?-i:\s*[a-zæøå]))"
 _LIST_GOES_ON_AFTER_PARTS = re.compile(rf"(?:\s*(?:(?:,|(?:og|samt|eller|til)(?!\w)|[–—-])\s*)?{_PART})++{_NEXT_NUMBER}", re.IGNORECASE)
 _NUMBER_LATER = re.compile(_NEXT_NUMBER, re.IGNORECASE)  # asked of a citation alone, where every word is part of it
+# A ledd named by its number, where read_places does not reach: before the §, after other words, or as a word it does not know.
+_LEDD_NUMBERS = {**{word: n for n, words in enumerate((
+    "første fyrste", "andre annet annen anna", "tredje", "fjerde", "femte", "sjette", "sjuende syvende sjuande", "åttende åttande", "niende niande", "tiende tiande",
+    "ellevte", "tolvte", "trettende trettande", "fjortende fjortande", "femtende femtande", "sekstende sekstande", "syttende syttande", "attende attande",
+    "nittende nittande", "tjuende tjuande"), start=1) for word in words.split()}}
+_LEDD = re.compile(rf"(?<!\w)(?:(?P<word>{'|'.join(_LEDD_NUMBERS)})|(?P<figure>\d+)\.)\s+ledd(?:et)?(?!\w)|(?<!\w)ledd\s+(?P<after>\d+)(?!\w|\.\s*\w)", re.IGNORECASE)
 _AFTER = re.compile(r"\s+(?:i|av)\s+(?=\S)", re.IGNORECASE)
 # Words that may stand right before a § without being a name.
 _BEFORE_SIGN = {"", "og", "eller", "samt", "til", "i", "av", "etter", "jf", "jf.", "jfr", "jfr.", "se", "ved", "med", "fra", "under", "at", "som", "enn", "hvis", "når",
@@ -317,6 +326,9 @@ def premise_findings(question: str | None, sources: Sources, day: str) -> list[d
     mentions = sources.mentions(question)
     gone = _said_gone(question, mentions, _REPEAL)
     knows = bool(_NOT_YET.search(question)) and not _SAYS_NOW.search(question)
+    # "tredje ledd i § 1": a ledd with no § right before it belongs to the only section the question names, if there is one.
+    numbers = [n for m in mentions for n in m.numbers]
+    named_ledd = [(at, n or (numbers[0] if len(numbers) == 1 else None), ledd) for at, n, ledd in ledd_named(question)]
     out: list[dict[str, str]] = []
 
     def add(finding: str, mention: Mention, text: str) -> None:
@@ -347,6 +359,11 @@ def premise_findings(question: str | None, sources: Sources, day: str) -> list[d
                 add("section_not_in_build", m, f"Dataene har ingen § {n} i {sources.titles(m.documents)}.")
             elif all(sources.sections[k]["status"] == "repealed" for k in keys) and number not in gone:
                 add("section_repealed", m, f"§ {n} i {sources.titles(m.documents)} står som opphevet i Lovdatas data.")
+        for at, n, ledd in named_ledd:
+            # Only a section whose ledd the pack marks can be said not to have one.
+            has = [sources.sections[k]["ledd"] for k in held.get(n or "", []) if sources.sections[k]["status"] != "repealed"]
+            if (m.start <= at < m.end or len(numbers) == 1) and has and min(has) > 0 and ledd > max(has):
+                add("ledd_not_in_section", m, f"§ {n} i {sources.titles(m.documents)} har {max(has)} ledd i Lovdatas data, og ikke noe ledd nummer {ledd}.")
         current = tuple(d for d in m.documents if d not in ahead)
         if number in gone and current:
             shared = len(m.documents) > 1
@@ -358,6 +375,35 @@ def premise_findings(question: str | None, sources: Sources, day: str) -> list[d
                 also = f" {sources.titles(tuple(sorted(ahead)), with_id=True)} er vedtatt, men er ikke i kraft." if ahead else ""
                 add("said_repealed_but_stands", m, f"{sources.titles(current, with_id=shared)} står i Lovdatas samling av gjeldende regelverk, og ikke som opphevet.{also}")
     return out
+
+
+def ledd_named(text: str) -> list[tuple[int, str | None, int]]:
+    """Every ledd named in ``text``: where, the section number it stands right after (None when it does not), and which ledd.
+
+    Of "første til tredje ledd" the last is given: when a section has that one it has the others.
+    """
+    out: list[tuple[int, str | None, int]] = []
+    reach = 0
+    spans = []
+    for sign in _SIGN.finditer(text):
+        if sign.start() >= reach and (read := read_places(text, sign.start(), ("section",))):
+            out += [(sign.start(), _compact(p["section"]), max(p["ledd"])) for p in read["places"] if p.get("ledd")]
+            reach = read["end"]
+            spans.append((sign.start(), reach))
+    for m in _LEDD.finditer(text):
+        if not any(a <= m.start() < b for a, b in spans):
+            out.append((m.start(), None, _LEDD_NUMBERS[m["word"].lower()] if m["word"] else int(m["figure"] or m["after"])))
+    return out
+
+
+def _lacks_ledd(text: str, sections: Iterable[Mapping[str, Any]]) -> bool:
+    """True when ``text`` names a ledd none of ``sections`` has: of those with its number, or of all when it gives none."""
+    own = list(sections)
+    for _, number, ledd in ledd_named(text):
+        meant = [s for s in own if _compact(s["number"]) == number] or own
+        if meant and not any(1 <= ledd <= s["ledd"] for s in meant):
+            return True
+    return False
 
 
 def _said_gone(text: str, mentions: list[Mention], patterns: list[re.Pattern[str]]) -> set[int]:
@@ -411,6 +457,8 @@ def check_claim(claim: Any, sources: Sources, day: str) -> tuple[dict[str, Any] 
             cited[s["id"]] = s
             rows.append({"section_id": s["id"], "document_id": s["document_id"], "number": s["number"], "quote": citation.get("quote"),
                          "in_force_state": state, "in_force_note": OPEN_STATES.get(state or "")})
+        if _lacks_ledd(_with_signs(citation.get("citation") or ""), own):
+            reasons.append("ledd_not_in_section")
         if "quote" in citation and not _stands_in(citation["quote"], own):
             reasons.append("quote_not_in_section")
     text = claim["text"]
@@ -439,6 +487,8 @@ def check_claim(claim: Any, sources: Sources, day: str) -> tuple[dict[str, Any] 
             within = documents & set(m.documents) if m.named else documents
             if any(not any(s["document_id"] in within and _compact(s["number"]) == n for s in cited.values()) for n in m.numbers):
                 reasons.append("names_a_section_it_does_not_cite")
+    if _lacks_ledd(signed, cited.values()):
+        reasons.append("ledd_not_in_section")
     if _said_gone(signed, mentions, _REPEAL_IN_CLAIM):
         reasons.append("says_repealed_what_stands")  # what a claim cites is in the build and not repealed, or it failed above
     return {"text": _spaces(text), "citations": rows}, list(dict.fromkeys(reasons))
