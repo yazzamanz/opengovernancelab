@@ -38,13 +38,9 @@ A record also has `content`: the kinds of information the form asks for, attachm
 
 Is `antallPrAar` for the whole country, and not what one business sends? 428 forms' uses state a number of periods a year. In 355 of them the submissions are within a factor of two of the number of units times the periods, so the number is read as a national total. (KOR, the register for kommuner, is not so clear, and is not multiplied.) Some bodies write round guesses such as 10.
 
-## Dead web addresses
+## Web addresses
 
-```bash
-python -m oppgaveregisteret check-links oppgaveregisteret_forms.jsonl kor_duties.jsonl
-```
-
-This asks each address once (one at a time per host, half a second between, never lovdata.no) and keeps those that answer 404 or 410 in `oppgaveregisteret/data/not_found.json`. On 22 December 2026 it was 274 of 748 addresses, and 244 forms had no other address. A login page, a refusal or no answer is not counted as dead. A sample of 81 was asked again as a browser would, and all 81 were still 404. Run it again now and then, and commit the file.
+`web_addresses` holds the addresses as the register gives them, with `https://` in front where it leaves the scheme out. Many are old and lead nowhere. This connector does not try them: checking links is one job for the whole portal (issue #424). `register_page` is the form's page in the register, for a person to read.
 
 ## What the register gave on 19 December 2026
 

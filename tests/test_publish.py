@@ -96,14 +96,13 @@ FORM, FORM2 = "service:brreg:101", "service:brreg:102"
 WHEN = {"provenance": {"retrieved_at": "2026-12-19T17:50:07Z"}}
 FORMS = [
     {"id": FORM, "form_number": "BR-1080", "title": "Melding om prøving", "owner": {"id": "974760673", "name": "REGISTERENHETEN I BRØNNØYSUND"},
-     "purpose": "Holde oversikt over prøving.", "target_group": {"units_stated": 11923}, "web_addresses": ["https://www.brreg.no/gammel", "https://www.brreg.no/skjema"],
-     "web_addresses_not_found": ["https://www.brreg.no/gammel"], "web_addresses_checked_on": "2026-12-22", "approved_as_written": "23.12.2025 08:42:37",
+     "purpose": "Holde oversikt over prøving.", "target_group": {"units_stated": 11923}, "web_addresses": ["https://www.brreg.no/skjema", "https://www.brreg.no/annen"],
+     "approved_as_written": "23.12.2025 08:42:37",
      "content": {"asks_for": ["Kontaktinformasjon"], "occasions": [{"kind": "Søknad / registrering", "times_per_year": None, "deadlines": []}],
                  "minutes_electronic": 5, "minutes_paper": 10, "submissions_per_year": 882, "paper_share_pct": 34, "hours_per_year": 98.5},
      "uri": "https://data.brreg.no/oppgaveregisteret/api/skjema/101", **WHEN},
     {"id": FORM2, "form_number": "RF-1", "title": "Oppgave over barnehager", "owner": {"id": "974761076", "name": "SKATTEETATEN"}, "purpose": None,
-     "target_group": {}, "web_addresses": ["https://www.example.org/borte"], "web_addresses_not_found": ["https://www.example.org/borte"],
-     "web_addresses_checked_on": "2026-12-22", "content": {"hours_per_year": 1.5}, "uri": "https://data.brreg.no/oppgaveregisteret/api/skjema/102", **WHEN},
+     "target_group": {}, "web_addresses": ["https://www.example.org/skjema"], "content": {"hours_per_year": 1.5}, "uri": "https://data.brreg.no/oppgaveregisteret/api/skjema/102", **WHEN},
 ]
 
 
@@ -1568,10 +1567,8 @@ def test_the_note_gives_a_list_of_facts_one_line_each():
     assert 0 < share.index('node.matches("dl")') < share.index("if (node.matches(BLOCK)")   # before the rule that takes a node without blocks as one line
 
 
-def test_a_live_address_goes_before_a_dead_one_and_a_dead_one_says_so(api: Api):
-    one, two = (get(api, f"/v1/forms/{f}")["data"] for f in (FORM, FORM2))
-    assert (one["web_address"], one["web_link_not_found_on"]) == ("https://www.brreg.no/skjema", None)
-    assert (two["web_address"], two["web_link_not_found_on"]) == ("https://www.example.org/borte", "2026-12-22")
+def test_a_form_has_the_first_address_the_register_gives(api: Api):
+    assert [get(api, f"/v1/forms/{f}")["data"]["web_address"] for f in (FORM, FORM2)] == ["https://www.brreg.no/skjema", "https://www.example.org/skjema"]
 
 
 def test_the_list_of_last_changes_says_how_many_forms_rest_on_the_document(api: Api):

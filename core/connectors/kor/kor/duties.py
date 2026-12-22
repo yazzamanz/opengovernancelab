@@ -19,8 +19,7 @@ from __future__ import annotations
 import re
 from typing import Any
 
-from oppgaveregisteret.forms import _said, _text, _written, legal_links
-from oppgaveregisteret.links_check import kept, whole
+from oppgaveregisteret.forms import _said, _text, _written, legal_links, whole
 
 API = "https://data.brreg.no/kommunalt-rapporteringsregister/api/rapporteringsplikter"
 DUTY_PAGE = "https://data.brreg.no/kommunalt-rapporteringsregister/oppslag/rapporteringsplikter/{uuid}"  # the register's own page for a person to read
@@ -40,7 +39,7 @@ def build_duty(item: dict[str, Any], owner_name: str | None, retrieved_at: str, 
     provenance = {"source": "brreg-kor", "source_url": API, "source_uri": page, "licence": licence["claimed"], "licence_verified": licence["verified"],
                   "attribution": ATTRIBUTION, "retrieved_at": retrieved_at}
     links = legal_links(item, duty_id, page, provenance, PREDICATE)
-    addresses, checked = [whole(a) for a in item.get("nettadresser") or [] if isinstance(a, str) and a.strip()], kept()
+    addresses = [whole(a) for a in item.get("nettadresser") or [] if isinstance(a, str) and a.strip()]
     how, estimate, group = item.get("rapporteringstyper") or {}, item.get("belastningsestimat") or {}, item.get("maalgruppe") or {}
     other, holds, periodic = item.get("annenHjemmel") or {}, item.get("rapporteringsinnhold") or {}, how.get("periodisk") or {}
     deadlines = {f"{int(d['maaned']):02d}-{int(d['dag']):02d}" for d in periodic.get("tidsfrister") or [] if d.get("maaned") and d.get("dag")}
@@ -60,7 +59,7 @@ def build_duty(item: dict[str, Any], owner_name: str | None, retrieved_at: str, 
         "organisation_forms": {o["kode"]: o.get("antall") for o in group.get("organisasjonsformer") or []},
         "minutes_electronic": estimate.get("elektronisk"), "minutes_paper": estimate.get("manuell"), "submissions_per_year": estimate.get("innsendelserPrAar"),
         "other_basis": [t for t in [*(_text(g.get("beskrivelse")) for g in other.get("grunnlag") or []), _text(other.get("annetGrunnlag"))] if t],
-        "web_addresses": addresses, "web_addresses_not_found": [a for a in addresses if a in checked["not_found"]], "web_addresses_checked_on": checked["checked_on"],
+        "web_addresses": addresses,
         "register_page": DUTY_PAGE.format(uuid=uuid),
         "legal_link_count": len(links), "provenance": provenance,
     }

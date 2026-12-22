@@ -7,7 +7,7 @@ import re
 
 import pytest
 
-from oppgaveregisteret import forms, links_check
+from oppgaveregisteret import forms
 from oppgaveregisteret.__main__ import SourceError, fetch, run
 from ogl_ontology.links.asserted import resolve_asserted_links
 
@@ -336,21 +336,6 @@ def test_a_form_without_the_new_fields_says_nothing_of_them():
     assert content["hours_per_year"] is None and content["asks_for"] == content["occasions"] == content["reuses"] == []
 
 
-def test_an_address_gets_its_scheme_and_a_dead_one_is_named_with_the_day():
-    checked = {"checked_on": "2026-12-22", "not_found": ["https://example.org/borte"]}
-    form, _ = forms.build_form(item(nettadresser=["https://example.org/borte", "www.altinn.no", " "]), "t", "x", checked)
-    assert form["web_addresses"] == ["https://example.org/borte", "https://www.altinn.no"]
-    assert form["web_addresses_not_found"] == ["https://example.org/borte"] and form["web_addresses_checked_on"] == "2026-12-22"
-
-
-def test_only_not_found_and_gone_count_as_dead_and_lovdata_is_never_asked():
-    answers = {"https://a.no/1": 404, "https://a.no/2": 200, "https://b.no/": 403, "https://c.no/": None, "https://d.no/": 410}
-    asked = []
-    found = links_check.check([*answers, "https://a.no/1", "https://lovdata.no/lov/1", "https://www.lovdata.no/x"], "2026-12-22", lambda a: asked.append(a) or answers[a], pause=0)
-    assert found == {"checked_on": "2026-12-22", "addresses_asked": 5, "not_found": ["https://a.no/1", "https://d.no/"]} and sorted(asked) == sorted(answers)
-
-
-def test_the_kept_list_of_dead_addresses_can_be_read():
-    kept = links_check.kept()
-    assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", kept["checked_on"]) and 0 < len(kept["not_found"]) < kept["addresses_asked"]
-    assert all("://" in a for a in kept["not_found"]) and kept["not_found"] == sorted(set(kept["not_found"]))
+def test_an_address_gets_its_scheme():
+    form, _ = forms.build_form(item(nettadresser=["https://example.org/skjema", "www.altinn.no", " "]), "t", "x")
+    assert form["web_addresses"] == ["https://example.org/skjema", "https://www.altinn.no"]

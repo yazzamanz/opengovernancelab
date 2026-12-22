@@ -22,8 +22,6 @@ from typing import Any
 
 from ogl_ontology.ids.citation import expand_range
 
-from .links_check import kept, whole
-
 API = "https://data.brreg.no/oppgaveregisteret/api/skjema"
 FORM_PAGE = API + "/{guid}"
 REGISTER_PAGE = "https://data.brreg.no/oppgaveregisteret/oppslag/skjema/{guid}"  # the register's own page for a person to read
@@ -260,9 +258,14 @@ def content(item: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def build_form(item: dict[str, Any], retrieved_at: str, licence: str, checked: dict[str, Any] | None = None) -> tuple[dict[str, Any], list[dict[str, Any]]]:
-    """One form record and its stated legal links. ``checked`` is the last look at the register's web addresses (``links_check``)."""
-    checked = kept() if checked is None else checked
+def whole(address: str) -> str:
+    """The address with its scheme. The register writes some as ``www.altinn.no``, which a browser reads as a page of this site."""
+    address = address.strip()
+    return address if "://" in address else "https://" + address
+
+
+def build_form(item: dict[str, Any], retrieved_at: str, licence: str) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    """One form record and its stated legal links."""
     addresses = [whole(a) for a in item.get("nettadresser") or [] if isinstance(a, str) and a.strip()]
     guid = item["guid"]
     form_id = f"service:brreg:{guid}"  # the id Felles datakatalog's eight Brønnøysund forms already have
@@ -287,8 +290,7 @@ def build_form(item: dict[str, Any], retrieved_at: str, licence: str, checked: d
             "organisation_forms": sorted({o.get("kode") or o.get("verdi") for g in group.get("naeringsgrupper") or []
                                           for o in g.get("organisasjonsformer") or [] if isinstance(o, dict) and (o.get("kode") or o.get("verdi"))}),
             "only_with_employees": group.get("gjelderKunVedAnsatte")},
-        "web_addresses": addresses, "web_addresses_not_found": [a for a in addresses if a in checked["not_found"]],
-        "web_addresses_checked_on": checked["checked_on"],
+        "web_addresses": addresses,
         "register_page": REGISTER_PAGE.format(guid=guid), "content": content(item),
         "legal_link_count": len(links), "provenance": provenance,
     }

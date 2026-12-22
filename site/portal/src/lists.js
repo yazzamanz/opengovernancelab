@@ -68,14 +68,12 @@ function formFigures(f, all) {
   const before = list => list.filter(o => (o.hours_per_year || 0) > f.hours_per_year).length + 1, own = (all || []).filter(o => o.owner_name === f.owner_name);
   const both = f.minutes_electronic && f.minutes_paper, each = minutesWords(f.minutes_electronic || f.minutes_paper);
   return [el("ul", { class: "stats", "aria-label": "Tidsbruk for skjemaet" },
-    figureTile("Tid i året", hoursWords(f.hours_per_year), "hele landet, regnet ut"), figureTile("Innsendinger i året", number(f.submissions_per_year), "etatens anslag"), figureTile("Tid per innsending", each, (both ? "elektronisk, " + minutesWords(f.minutes_paper) + " på papir · " : f.minutes_electronic ? "" : "på papir · ") + "etatens anslag"),
+    figureTile("Tid i året", hoursWords(f.hours_per_year), "lest som tall for hele landet, regnet ut"), figureTile("Innsendinger i året", number(f.submissions_per_year), "etatens anslag"), figureTile("Tid per innsending", each, (both ? "elektronisk, " + minutesWords(f.minutes_paper) + " på papir · " : f.minutes_electronic ? "" : "på papir · ") + "etatens anslag"),
     all ? figureTile("Plass etter tidsbruk", number(before(all)) + " av " + number(all.length), own.length > 1 ? number(before(own)) + " av " + number(own.length) + " hos etaten" : "eneste skjema hos etaten") : null), hoursAreEstimates()];
 }
-// The address the register gives, or, when it was tried and is dead, that it is. The register's own page of the form is always there.
-const formLinks = f => el("p", {}, !f.web_address ? null : f.web_link_not_found_on
-  ? [el("span", { class: "tag warn" }, "Død lenke i registeret"), " Adressen registeret oppgir hos etaten, fantes ikke da den ble prøvd " + day(f.web_link_not_found_on) + ": ", el("span", { class: "soft address" }, f.web_address), el("br")]
-  : [el("a", { href: f.web_address, rel: "noopener" }, "Skjemaets side hos etaten"), " · "],
-  f.register_page ? el("a", { href: f.register_page, rel: "noopener" }, "Skjemaet i Oppgaveregisteret") : null);
+// The form's own page in the register comes first: it is there for every form. The address at the body is the register's, and may be old.
+const formLinks = f => el("p", {},  f.register_page ? el("a", { href: f.register_page, rel: "noopener" }, "Skjemaet i Oppgaveregisteret") : null, f.register_page && f.web_address ? " · " : null,
+  f.web_address ? [el("a", { href: f.web_address, rel: "noopener" }, "Skjemaets side hos etaten"), el("span", { class: "soft" }, " (registerets adresse, kan være utdatert)")] : null);
 async function formView(id) {
   const [body, every] = await Promise.all([api("/forms/" + enc(id)), everyRow("/forms").catch(() => null)]);
   const f = body.data, inside = f.legal_basis.filter(l => l.to_id), outside = f.legal_basis.filter(l => !l.to_id);
@@ -125,13 +123,12 @@ function formsAnalysis(rows) {
   const table = (caption, head, list, middle, value) => el("div", { class: "figures-wrap", tabindex: "0", role: "region", "aria-label": caption }, el("table", { class: "figures" }, el("caption", {}, caption),
     el("thead", {}, el("tr", {}, [head, "Timer i året", "Skjemaer", middle].map(h => el("th", { scope: "col" }, h)))),
     el("tbody", {}, list.map(r => el("tr", {}, el("th", { scope: "row" }, r.name), el("td", {}, number(Math.round(r.hours))), el("td", {}, number(r.forms)), el("td", {}, value(r)))))));
-  const bodies = group(r => [r.owner_name || "ukjent"]), kinds = group(r => r.asks_for), dead = rows.filter(r => r.web_link_not_found_on), reusing = rows.filter(r => r.reuses.length);
+  const bodies = group(r => [r.owner_name || "ukjent"]), kinds = group(r => r.asks_for), reusing = rows.filter(r => r.reuses.length);
   const bodyTable = list => table("Etater etter tiden skjemaene tar", "Etat", list, "Andel", r => share(r.hours));
   return el("section", { class: "group", id: "skjema-analyse", "aria-label": "Tidsbruk og innhold i skjemaene" }, el("h2", { class: "small" }, "Hva skjemaene krever av næringslivet"),
     el("ul", { class: "stats", "aria-label": "Tall for skjemaene" }, figureTile("Tid i året", hoursWords(total), "alle " + number(rows.length) + " skjemaene, regnet ut"),
       figureTile("Innsendinger i året", largeNumber(rows.reduce((s, r) => s + (r.submissions_per_year || 0), 0)), "etatenes anslag"),
-      figureTile("Henter fra andre registre", number(reusing.length) + " av " + number(rows.length), "oppgir minst ett register de henter fra"),
-      figureTile("Død lenke i registeret", number(dead.length) + " av " + number(rows.length), dead.length ? "prøvd " + day(dead[0].web_link_not_found_on) : "")),
+      figureTile("Henter fra andre registre", number(reusing.length) + " av " + number(rows.length), "oppgir minst ett register de henter fra")),
     hoursAreEstimates(), bodyTable(bodies.slice(0, 8)), bodies.length > 8 ? el("details", {}, el("summary", {}, "Se alle " + number(bodies.length) + " etatene"), bodyTable(bodies)) : null,
     table("Hva skjemaene spør om, etter registerets inndeling", "Opplysning", kinds, "Etater", r => number(r.bodies)),
     el("p", { class: "soft" }, "Et skjema som spør om flere slags opplysninger, er talt med alle timene under hver av dem, så de radene kan ikke legges sammen."));

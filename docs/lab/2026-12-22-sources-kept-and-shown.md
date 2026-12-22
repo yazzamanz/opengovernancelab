@@ -32,9 +32,9 @@ The owner said on 22 December 2026 that too little of what the sources say is li
 
 | Source | Shown before | Lifted now | Left out, and why |
 | --- | --- | --- | --- |
-| Oppgaveregisteret (forms) | Title, owner, legal basis | Time, content, deadlines, attachments, dead links (#428) | Contact persons: private persons are never kept |
+| Oppgaveregisteret (forms) | Title, owner, legal basis | Time, content, deadlines, attachments (#428) | Contact persons: private persons are never kept |
 | Felles datakatalog (services) | Title, body | Descriptions (#428) | Contact points and e-mail (may be persons); keywords and life events (few services have them); the raw RDF names |
-| KOR (reporting duties) | Nothing | A page for each of the 79 duties and a page that compares them; the duties on the section and the law; dead links; a warning when the register's title and code point to different documents | Submissions are shown as written and never multiplied into hours: they are not clearly national totals |
+| KOR (reporting duties) | Nothing | A page for each of the 79 duties and a page that compares them; the duties on the section and the law; a warning when the register's title and code point to different documents | Submissions are shown as written and never multiplied into hours: they are not clearly national totals |
 | Sections that ask for reports (this project's reader) | Nothing | On the same page as KOR and on the section, marked "Ikke validert" | Nothing |
 | Norsk Lovtidend | Proposal, recommendation, law decision | The days Stortinget dealt with the law, as the line in Lovtidend writes them | The parts of the line the reader did not recognise |
 | Stortinget's law cases | Documents, events, votes, short text | Nothing | Codes Stortinget does not explain (kept in the tooltip); which vote an alternative belongs to, given as an id only; minutes |

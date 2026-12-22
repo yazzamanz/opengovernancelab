@@ -1257,8 +1257,8 @@ FORMS_NOT_IN_PACK = ("A basis that is not in the packs is not thereby repealed: 
 FORMS_LICENCE = ("The licence for the register's data is not confirmed. Brønnøysundregistrene publishes its open data under NLOD, but the terms for "
                  "this API have not been confirmed by the publisher. The data is shown so marked.")
 FORMS_HOURS = ("Hours per year are worked out: the minutes the register gives for one submission times the submissions it gives for a year. Both are "
-               "the owning body's own estimates, not measurements, and some are round guesses. The hours are for the whole country and all who send the "
-               "form in. A form that states several laws counts in full under each, so hours cannot be added across laws.")
+               "the owning body's own estimates, not measurements, and some are round guesses. The submissions are read as "
+               "figures for the whole country; the register does not say so in words. A form that states several laws counts in full under each, so hours cannot be added across laws.")
 FORMS_STATEMENTS = {"link_class": "asserted", "review_status": None,
                     "meaning": "stated by the register itself; target_status says whether the document named is in Lovdata's packs"}
 FORM_LINK_ROW = ('SELECT l.*, f.number AS form_number, f.title AS form_title, f.owner_name, f.units_stated, f.hours_per_year, d.title AS to_document_title, '
@@ -1943,7 +1943,8 @@ NORWEGIAN: dict[str, str] = {
                 "opplysninger fra næringslivet. Lovhjemmelen er den registeret selv oppgir, slått opp i Lovdatas filer. Ingenting er utledet av skjemaets "
                 "navn eller formål. Skjemaer og tjenester for innbyggere, og kommunenes, står ikke i registeret og er ikke med."),
     FORMS_HOURS: ("Timer per år er regnet ut: minuttene registeret oppgir for én innsending, ganget med innsendingene det oppgir for et år. Begge er "
-                  "etatens egne anslag, ikke målinger, og noen er runde gjetninger. Timene gjelder hele landet og alle som sender inn skjemaet. Et skjema "
+                  "etatens egne anslag, ikke målinger, og noen er runde gjetninger. Innsendingene er lest som tall for "
+                  "hele landet; registeret sier det ikke med ord. Et skjema "
                   "som oppgir flere lover, teller fullt under hver av dem, så timene kan ikke legges sammen på tvers av lover."),
     FORMS_NOT_IN_PACK: ("En hjemmel som ikke er i filene, er ikke dermed opphevet: filene har gjeldende lover og sentrale forskrifter, en lokal forskrift "
                         "har aldri vært i dem, og registeret kan være utdatert. Det betyr bare at dokumentet som er oppgitt, ikke er i datagrunnlaget."),

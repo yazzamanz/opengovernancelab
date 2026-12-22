@@ -167,7 +167,6 @@
   .facts ul { margin: 0; padding: 0; list-style: none; }
   .facts li + li { margin-top: 6px; }
   .aswritten { white-space: pre-line; overflow-wrap: anywhere; }
-  .address { overflow-wrap: anywhere; }
   @media (max-width: 40rem) { .facts { grid-template-columns: minmax(0, 1fr); } .facts dd { border-top: 0; padding-top: 0; } }
   .figures caption { text-align: left; font-weight: 500; padding: 14px 0 6px; }
   #skjema-analyse tbody th { overflow-wrap: anywhere; min-width: 7.5rem; }

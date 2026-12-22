@@ -49,8 +49,7 @@ FORM = Table(
         Column("owner_organisation_number", description="that body's organisation number"),
         Column("purpose", description="the purpose as the register states it"),
         Column("units_stated", "integer", description="how many units the register says the form applies to"),
-        Column("web_address", description="the first web address the register gives for the form that is not known to be dead; when all are, the first"),
-        Column("web_link_not_found_on", description="the day that address was tried and answered 404 or 410; empty when it did not"),
+        Column("web_address", description="the first web address the register gives for the form, not tried by this step"),
         Column("register_page", description="the form's page in the register, for a person to read"),
         Column("approved_on", description="the day the register last approved the form"),
         Column("purposes", "json", nullable=False, description="the register's kinds of purpose: control, statistics, tax, other"),
@@ -127,17 +126,10 @@ _VALUES = ("asks_for_as_written", "attachments_as_written", "minutes_electronic"
            "hours_per_year", "medium", "eea", "audience_note")
 
 
-def live_address(record: dict[str, Any]) -> dict[str, Any]:
-    """The first web address of a record that is not known to be dead, and the day it was tried when every one is."""
-    addresses, dead = record.get("web_addresses") or [], set(record.get("web_addresses_not_found") or [])
-    web = next((a for a in addresses if a not in dead), addresses[0] if addresses else None)
-    return {"web_address": web, "web_link_not_found_on": record.get("web_addresses_checked_on") if web in dead else None}
-
-
 def _content(form: dict[str, Any]) -> dict[str, Any]:
     content = form.get("content") or {}
     return {**{k: content.get(k) or [] for k in _LISTS}, **{k: content.get(k) for k in _VALUES}, "only_with_employees": bool(content.get("only_with_employees")),
-            **live_address(form), "register_page": form.get("register_page"), "approved_on": _as_day(form.get("approved_as_written"))}
+            "web_address": (form.get("web_addresses") or [None])[0], "register_page": form.get("register_page"), "approved_on": _as_day(form.get("approved_as_written"))}
 
 
 def _newest_approval(forms: list[dict[str, Any]]) -> str | None:
@@ -190,7 +182,6 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
         "forms": len(forms), "bodies": len({(f.get("owner") or {}).get("name") for f in forms}), "stated_bases": len(rows),
         "by_status": dict(Counter(r["target_status"] for r in rows)), "landing_on_a_section": sum(1 for r in rows if r["to_kind"] == "section" and r["to_id"]),
         "hours_per_year": round(sum(r["hours_per_year"] or 0 for r in build.rows("form"))), "forms_with_hours": sum(1 for r in build.rows("form") if r["hours_per_year"] is not None),
-        "forms_whose_web_page_is_not_found": sum(1 for r in build.rows("form") if r["web_link_not_found_on"]),
         "landing_on_a_document": sum(1 for r in rows if r["to_id"] and r["to_kind"] != "section"),
         "sections_with_a_form": len({r["to_id"] for r in rows if r["to_kind"] == "section" and r["to_id"]}),
         "documents_with_a_form": len({r["to_document_id"] for r in rows if r["in_build"]}),
