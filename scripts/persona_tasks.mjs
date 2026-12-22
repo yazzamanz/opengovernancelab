@@ -69,16 +69,17 @@ export const TASKS = [
       const section = first(page, l => inside("section/")(l) && /^§ 3-2(\s|$)/.test(l.text));
       checks.push(given("§ 3-2 is on the list", !!section, section ? "«" + cut(section.text, 60) + "»" : "no row for § 3-2"));
       checks.push(given("the page says how the list was made and that a person has not checked every row", /program/i.test(page.text) && /validert av en person|Ikke validert/.test(page.text), cut(page.text.match(/[^.\n]*validert av en person[^.\n]*\./)?.[0] || "no such words")));
-      // The pass mark: "the list shows section numbers that link to Lovdata". So the link must stand in a row of the list,
-      // beside the section. A link to the whole law, on the list or on the section's page, is not that; it is reported as
-      // seen and not judged, never as a pass.
+      // The pass mark as changed on 22 Dec 2026: the section leads on to the law at Lovdata, from the list or from the
+      // section's own page. The data has Lovdata's address for a law and none for a single section. What was seen is said:
+      // a link beside the section on the list, a link to the whole law on the list, or one on the section's page.
       const atLovdata = l => /^https:\/\/lovdata\.no\//.test(l.href);
       const row = page.rows.find(r => r.some(l => inside("section/")(l) && /^§ /.test(l.text)) && r.some(atLovdata));
-      let whole = first(page, atLovdata);
-      if (!row && !whole && section) whole = first(await go(section.href.slice(1)), atLovdata);
-      checks.push(row ? ok("the section numbers on the list link to Lovdata", row.find(atLovdata).href)
-        : whole ? unjudged("the section numbers on the list link to Lovdata", "a link to the whole law (" + whole.href + "), none beside a section number on the list")
-        : fail("the section numbers on the list link to Lovdata", "no link to lovdata.no on the list or on the section's page"));
+      const onList = first(page, atLovdata);
+      const onSection = !row && !onList && section ? first(await go(section.href.slice(1)), atLovdata) : null;
+      checks.push(row ? ok("the sections lead on to the law at Lovdata", "beside the section on the list: " + row.find(atLovdata).href)
+        : onList ? ok("the sections lead on to the law at Lovdata", "the whole law, linked on the list: " + onList.href)
+        : onSection ? ok("the sections lead on to the law at Lovdata", "the whole law, linked on the section's page: " + onSection.href)
+        : fail("the sections lead on to the law at Lovdata", "no link to lovdata.no on the list or on the section's page"));
       return checks;
     } },
   { id: "P-2", who: "Byggesaksleder", asks: "Do we meet the supervision duty?", need: "R-06",

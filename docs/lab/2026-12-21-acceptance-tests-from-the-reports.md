@@ -60,7 +60,9 @@ Read three numbers first:
 Each task has a pass mark a person can judge in a minute. Do them after each deploy (issue #226). Do not send the feedback form during a test: it opens a public issue.
 
 **P-1 Kommunedirektør: "What must my kommune do in helse og omsorg?"** (R-01)
-From the page for one kommune, find the duties in helse- og omsorgstjenesteloven. Pass: the list shows section numbers that link to Lovdata, says how it was made and that a person has not checked every row, and § 3-2 is on it.
+From the page for one kommune, find the duties in helse- og omsorgstjenesteloven. Pass: the list shows section numbers, each leads on to the law at Lovdata (from the list or from the section's own page), the list says how it was made and that a person has not checked every row, and § 3-2 is on it.
+
+*Changed 22 Dec 2026.* The pass mark first asked for "section numbers that link to Lovdata". The data holds Lovdata's address for each law and regulation (its ELI) and none for a single section, so that could only be met by building an address the data does not have. Decided by the operator session on 22 Dec 2026, on the owner's delegation: the mark is "leads to the law at Lovdata". A link per section comes only if Lovdata's open packs turn out to carry what its addresses are built from; no request is made to lovdata.no pages to find out.
 
 **P-2 Byggesaksleder: "Do we meet the supervision duty?"** (R-06, #215)
 Find plan- og bygningsloven § 25-1 and the KOSTRA figure for byggtilsyn for one kommune. Pass: the section, the table number (13124 or its successor) and the year of the figure are on one page. Menon 2022 found 36.7 per cent of kommuner reported no time spent on supervision in 2020; the page should make that kind of gap visible.
@@ -93,7 +95,7 @@ A program reads words on a page. A pass means the pass mark's own words are met;
 
 | Task | Verdict | What fails |
 | --- | --- | --- |
-| P-1 | FAIL | Three of four checks hold: a kommune's page links to the duty candidates, § 3-2 is on the list for helse- og omsorgstjenesteloven, and the page says no row is validated. No section number on the list links to Lovdata, and nothing else on the list or the section's page does. |
+| P-1 | FAIL | Three of four checks hold: a kommune's page links to the duty candidates, § 3-2 is on the list for helse- og omsorgstjenesteloven, and the page says no row is validated. Neither the list nor the section's page leads to the law at Lovdata. |
 | P-2 | FAIL | Plan- og bygningsloven § 25-1 is found. Its page names no KOSTRA table and no year. |
 | P-3 | FAIL | The search for barnevernloven § 4-5 gives 24 hits from the word search. Its answer to the citation does not say the 1992 law is replaced, and does not say that it cannot. |
 | P-4 | FAIL | Helse- og omsorgstjenesteloven § 3-2 leads to its service area. Forvaltningsloven § 28 is found and 135 documents that refer to it are counted, but its page does not say that the data ties it to no service area. By the first wording of the mark it failed too, and could not have passed. |

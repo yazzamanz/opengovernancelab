@@ -102,7 +102,7 @@ def test_each_miss_the_live_portal_had_is_found_and_said_in_words(tmp_path: Path
     said = {task: [(c["verdict"], c["name"], c["saw"]) for c in r["checks"]] for task, r in out.items()}
     assert {task: r["verdict"] for task, r in out.items()} == {"P-1": "FAIL", "P-2": "FAIL", "P-3": "FAIL", "P-4": "FAIL", "P-5": "not judged"}
     assert ("FAIL", "one kommune's page links to the duty candidates (the list for the law is then opened from #duties, not through that link)", "no link to the duty candidates on #kommune/0000") in said["P-1"]
-    assert ("FAIL", "the section numbers on the list link to Lovdata", "no link to lovdata.no on the list or on the section's page") in said["P-1"]
+    assert ("FAIL", "the sections lead on to the law at Lovdata", "no link to lovdata.no on the list or on the section's page") in said["P-1"]
     assert ("ok", "§ 3-2 is on the list", "«§ 3-2 Ansvar»") in said["P-1"], "what holds is still said"
     assert ("FAIL", "the KOSTRA table number is on the section's page", "KOSTRA is not named on the page") in said["P-2"]
     assert said["P-3"][0][0] == "FAIL" and said["P-3"][0][2].startswith("neither in the search's answer to the citation; the page opens with: 24 treff")
@@ -127,16 +127,18 @@ def test_a_section_tied_to_no_service_area_passes_when_the_page_says_so_in_plain
 
 
 @needs_browser
-def test_a_link_to_the_whole_law_is_seen_and_not_judged_never_a_pass(tmp_path: Path):
-    """QA on PR 406: the pass mark asks for section numbers on the list that link to Lovdata. A link to the whole law, on
-    the list or on the section's page, was counted as a pass."""
-    on_section = {**FAILING, "kommune/0000": PASSING["kommune/0000"], "section/a32": '<h1>§ 3-2</h1><a href="https://lovdata.no/eli/lov/0000/00/00/0">Les hele loven hos Lovdata</a>'}
+def test_a_link_to_the_whole_law_passes_and_the_battery_says_which_link_it_was(tmp_path: Path):
+    """The pass mark of P-1 as changed on 22 Dec 2026: the section leads on to the law at Lovdata. The battery says whether
+    the link stood beside the section, on the list, or on the section's page, so a reader sees what the pass rests on."""
+    on_section = {**PASSING, "duties-doc/a": FAILING["duties-doc/a"], "section/a32": '<h1>§ 3-2</h1><a href="#service-area/x">Prøveområde</a><a href="https://lovdata.no/eli/lov/0000/00/00/0">Les hele loven hos Lovdata</a>'}
     done, out = _run(tmp_path / "whole", on_section, "--only", "P-1")
-    assert done.returncode == 1 and out["P-1"]["verdict"] == "not judged"
-    assert out["P-1"]["checks"][-1]["saw"] == "a link to the whole law (https://lovdata.no/eli/lov/0000/00/00/0), none beside a section number on the list"
-    on_list = {**PASSING, "duties-doc/a": '<h1>Loven</h1><p>Funnet av et program. Ingen er validert av en person.</p><a href="https://lovdata.no/eli/lov/0000/00/00/0">Les hele loven</a><ul class="list"><li><a href="#section/a32">§ 3-2 Ansvar</a></li></ul>'}
-    done, out = _run(tmp_path / "whole-on-list", on_list, "--only", "P-1")
-    assert out["P-1"]["verdict"] == "not judged", "a link above the list is not a link beside a section number"
+    assert out["P-1"]["verdict"] == "ok"
+    assert out["P-1"]["checks"][-1]["saw"] == "the whole law, linked on the section's page: https://lovdata.no/eli/lov/0000/00/00/0"
+    done, out = _run(tmp_path / "beside", PASSING, "--only", "P-1")
+    assert out["P-1"]["checks"][-1]["saw"].startswith("beside the section on the list: https://lovdata.no/")
+    done, out = _run(tmp_path / "none", {**PASSING, "duties-doc/a": FAILING["duties-doc/a"], "section/a32": "<h1>§ 3-2</h1>"}, "--only", "P-1")
+    assert out["P-1"]["verdict"] == "FAIL" and out["P-1"]["checks"][-1]["saw"] == "no link to lovdata.no on the list or on the section's page"
+    assert "another host" not in done.stdout, "the link is read and never followed"
 
 
 @needs_browser
