@@ -33,6 +33,7 @@ from run_duty_other_words_test import KEY, READERS, count, found_by_ai  # noqa: 
 
 LAW = "law:2001-01-01-1"
 S1, S2, S3, S4, S5 = (f"section:2001-01-01-1:paragraf-{n}" for n in (1, 2, 3, 4, 5))
+PROGRAM = "et program som leter etter bestemte ord"
 READ = [
     ("Kommunen tildeler plass i barnehage.", "present"),
     ("Fylkeskommunen avgjør klage over vedtaket.", "present"),
@@ -101,7 +102,7 @@ def test_a_find_by_a_model_is_marked_and_kept_apart_from_what_the_rules_found(tm
     build = build_with(tmp_path, monkeypatch, FIND, {**FIND, "id": "duty-2", "section_id": S5, "quote": "Kommunen er ansvarlig for drift"})
     rows = rows_of(build)
     assert {s: r["found_by"] for s, r in rows.items()} == {S3: ["words"], S4: ["model"], S5: ["words", "model"]}
-    assert rows[S4]["mark"] == "Funnet av KI: Claude Opus 5.6, 2026-12-22. Claude Fable 5.2 leste paragrafen for seg og er enig. Ikke validert av et menneske."
+    assert rows[S4]["mark"] == "Funnet av KI: Claude Opus 5.6, 22.12.2026. Claude Fable 5.2 leste paragrafen for seg og er enig. Ikke validert av et menneske."
     assert rows[S4]["method"] is None and rows[S4]["statements"] == [] and rows[S4]["levels"] == "kommune"
     assert rows[S3]["generated_by"] is None and rows[S3]["mark"] is None and all(r["review_status"] == "unreviewed" for r in rows.values())
     assert not failed(build) and build.rows("model_text") == [] and build.notes["more_duties"]["laws"]["found_by"] == {"model": 1, "words": 1, "words+model": 1}
@@ -175,11 +176,35 @@ def test_the_page_says_in_words_that_ai_found_it_beside_the_row(tmp_path: Path, 
     api = Api(load(build.write(tmp_path / "builds"), tmp_path / "served"))
     by_model, by_words = (json.loads(json.dumps(api.answer("GET", f"/v1/sections/{s}/more-duties", "")[1]["data"][0])) for s in (S4, S3))
     one, other = (render("moreDutyItem", {"__args": [r]}) for r in (by_model, by_words))
-    assert "Funnet av KI" in text(one) and "Claude Opus 5.6, 2026-12-22" in text(one) and "«er det kommunen som stiller til rådighet»" in text(one) and "grensetilfelle" in text(one)
-    assert "KI" not in text(other) and "Funnet av ordregler" in text(other)
+    assert "Funnet av KI" in text(one) and "Claude Opus 5.6, 22.12.2026" in text(one) and "«er det kommunen som stiller til rådighet»" in text(one) and "grensetilfelle" in text(one)
+    assert "KI" not in text(other) and "Funnet av et program som leter etter bestemte ord" in text(other)
     table = render("moreDutyTable", {"__args": [[by_model, by_words], "Prøveloven"]})
     rows = [text(r) for r in find(table, "tr")][1:]
     assert len(rows) == 2 and all("Ikke validert" in r for r in rows) and ["Funnet av KI" in r for r in rows] == [True, False]
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="node is needed to run the page's own code")
+@pytest.mark.parametrize("lines, ai, program", [((), False, True), ((FIND,), True, True)])
+def test_the_page_names_ai_as_the_finder_only_where_ai_found_something(tmp_path: Path, monkeypatch, lines: tuple, ai: bool, program: bool):
+    """The live build has no drafts today, and then every row is from the word rules: nothing on the page may say that AI found it (QA on PR #481)."""
+    api = Api(load(build_with(tmp_path, monkeypatch, *lines).write(tmp_path / "builds"), tmp_path / "served"))
+    ask = lambda path: json.loads(json.dumps(api.answer("GET", "/v1" + path, "")[1]))  # noqa: E731
+    laws, document = ask("/more-duties"), ask(f"/documents/{LAW}/more-duties")
+    found = "I tillegg har " + ("KI og " if ai else "") + "et program som leter etter bestemte ord, funnet " + ("3 paragrafer" if ai else "2 paragrafer")
+    assert render("(rows => el('p', {}, moreFound(rows)))", {"__args": [document["data"]]})["children"][0].startswith(found)
+    shown = [render("moreLead", {"__args": [laws["page"], {"total": "laws", "plural": "lover"}]}), render("moreSection", {"__args": [document, "Prøveloven"]})]
+    for part in map(json.dumps, shown):
+        said = json.loads(json.dumps(part)).encode().decode("unicode_escape")
+        assert ("KI har funnet" in said or "funnet av KI" in said or "Funnet av KI" in said) is ai and (PROGRAM in said) is program and "ordregl" not in said
+    assert (api_module.MORE_DUTIES_BY_AI in laws["caveats"]) is (api_module.MORE_DUTIES_BY_AI in document["caveats"]) is ai
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="node is needed to run the page's own code")
+def test_a_document_where_only_ai_found_sections_does_not_name_the_program(tmp_path: Path, monkeypatch):
+    api = Api(load(build_with(tmp_path, monkeypatch, FIND).write(tmp_path / "builds"), tmp_path / "served"))
+    body = json.loads(json.dumps(api.answer("GET", f"/v1/sections/{S4}/more-duties", "")[1]))
+    said = render("(rows => el('p', {}, moreFound(rows)))", {"__args": [body["data"]]})["children"][0]
+    assert said.startswith("I tillegg har KI funnet 1 paragraf,") and PROGRAM not in said
 
 
 # --- the drafts and the counts in the repository -------------------------------------------------------------------
@@ -199,8 +224,9 @@ def test_what_the_api_says_was_measured_is_what_the_labels_say():
     folder = ROOT / "core/ontology/lab/duty_other_words_test"
     read = lambda name: json.loads((folder / name).read_text("utf-8"))  # noqa: E731
     found = count(read("sample.json"), {n: read(f) for n, f in READERS.items()}, json.loads(KEY.read_text("utf-8")), read("ai_reading.json")["sections"])["found"]
-    said, whole = api_module.MORE_DUTIES_MEASURED, lambda share: int(share * 100 + 0.5)
+    said, by_ai, whole = api_module.MORE_DUTIES_MEASURED, api_module.MORE_DUTIES_BY_AI, lambda share: int(share * 100 + 0.5)
     laws, regulations = found["laws"]["all"], found["regulations"]["all"]
     first, further, three = ([whole(kind[way]["found"]) for kind in (laws, regulations)] for way in ("first_rules", "first_and_further_rules", "all_three"))
-    assert f"{first[0]} per cent in laws and {first[1]} per cent in regulations" in said and f"rules {further[0]} and {further[1]};" in said and f"too {three[0]} and {three[1]}." in said
-    assert "{} and {} per cent are right".format(*(whole(kind["all_three"]["right"]) for kind in (laws, regulations))) in said
+    assert f"{first[0]} per cent in laws and {first[1]} per cent in regulations" in said and f"rules {further[0]} and {further[1]}." in said and f"found is {three[0]} per cent in laws and {three[1]} in regulations" in by_ai
+    right = lambda way: tuple(whole(kind[way]["right"]) for kind in (laws, regulations))  # noqa: E731
+    assert "{} and {} per cent are right".format(*right("first_and_further_rules")) in said and "{} and {} per cent of all".format(*right("all_three")) in by_ai

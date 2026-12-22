@@ -82,7 +82,8 @@ def _spaces(text: str) -> str:
 
 def mark(line: Mapping[str, Any]) -> str:
     named = lambda who: f"{who['model']} {who['version']}"  # noqa: E731
-    return f"Funnet av KI: {named(line['generated_by'])}, {line['written_on']}. {named(line['confirmed_by'])} leste paragrafen for seg og er enig. Ikke validert av et menneske."
+    day = ".".join(str(int(part)) for part in reversed(line["written_on"].split("-")))  # as the portal writes a day: 22.12.2026
+    return f"Funnet av KI: {named(line['generated_by'])}, {day}. {named(line['confirmed_by'])} leste paragrafen for seg og er enig. Ikke validert av et menneske."
 
 
 def line_faults(line: Mapping[str, Any]) -> list[str]:
