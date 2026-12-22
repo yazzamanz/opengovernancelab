@@ -109,6 +109,22 @@ def test_no_view_turns_a_failed_request_into_nothing_there():
     assert {name for name, _ in silent} == {"share.js", "accessibility.js", "explorer.js"}, silent
 
 
+def test_the_labs_list_of_kommuner_tells_only_a_lost_request_as_lost():
+    lab = (SRC / "lab.js").read_text("utf-8")
+    assert "lost = Boolean(error && error.failed);" in lab and 'lost ? "Hele landet (vi fikk ikke hentet kommunene)" : "Hele landet"' in lab
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="node is needed to run the reader")
+@pytest.mark.parametrize("status, body, lost", [(404, "<html>", False), (404, '{"error": {"message": "Finnes ikke"}}', False), (502, "<html>", True), (200, "<html>", True)])
+def test_the_api_reader_tells_a_404_from_a_request_that_was_lost(status, body, lost):
+    script = ('const vm = require("vm"), fs = require("fs"); const [file, status, body] = process.argv.slice(1);'
+              'const c = vm.createContext({ setTimeout: run => run(), URLSearchParams, console, module: { exports: {} }, fetch: async () => ({ ok: status === "200", status: Number(status), statusText: "", json: async () => JSON.parse(body) }) });'
+              'vm.runInContext(fs.readFileSync(file, "utf8"), c); c.module.exports.serverApi("/x").then(() => console.log("ok"), e => console.log(JSON.stringify([Boolean(e.failed), e.message])));')
+    done = subprocess.run(["node", "-e", script, str(ROOT / "site" / "portal" / "reader.js"), str(status), body], capture_output=True, text=True, check=True)
+    failed, message = json.loads(done.stdout)
+    assert failed is lost and message
+
+
 def test_a_regulations_legal_basis_is_told_in_everyday_words():
     for path in SRC.glob("*.js"):
         assert "i hodet" not in path.read_text("utf-8"), path.name

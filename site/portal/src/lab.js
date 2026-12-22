@@ -46,6 +46,7 @@ function labAssumption(lines) {
   };
   const load = async () => {
     const l = lines[Number(line.value)];
+    let lost = false;
     rows = [];
     kommune.replaceChildren(el("option", { value: "" }, "Henter kommunene …"));
     try {
@@ -53,8 +54,8 @@ function labAssumption(lines) {
         const part = await api("/service-areas/" + enc(l.area.id) + "/kommuner", { line: l.id, limit: 200, after });
         rows.push(...part.data); after = part.page.next_after;
       }
-    } catch (error) { rows = []; }
-    kommune.replaceChildren(el("option", { value: "" }, rows.length ? "Hele landet" : "Hele landet (vi fikk ikke hentet kommunene)"), ...rows.slice().sort((x, y) => x.region_name.localeCompare(y.region_name, "nb")).map(r => el("option", { value: r.region_code }, r.region_name)));
+    } catch (error) { rows = []; lost = Boolean(error && error.failed); }   // only a request that did not get through is told as that (QA on PR 451)
+    kommune.replaceChildren(el("option", { value: "" }, lost ? "Hele landet (vi fikk ikke hentet kommunene)" : "Hele landet"), ...rows.slice().sort((x, y) => x.region_name.localeCompare(y.region_name, "nb")).map(r => el("option", { value: r.region_code }, r.region_name)));
     draw();
   };
   percent.addEventListener("input", draw); kommune.addEventListener("change", draw); line.addEventListener("change", load);

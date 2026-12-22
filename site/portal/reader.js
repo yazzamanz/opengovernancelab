@@ -23,8 +23,8 @@ async function request(url, options) {
 async function serverApi(path, params) {
   const query = new URLSearchParams(Object.entries(params || {}).filter(([, v]) => v !== null && v !== undefined && v !== ""));
   const response = await request(API + path + (query.size ? "?" + query : ""));
-  const body = await response.json().catch(() => { throw failed(path); });
-  if (!response.ok) throw new Error(body.error ? body.error.message : response.statusText);
+  const body = await response.json().catch(() => { if (response.status === 404) return {}; throw failed(path); });   // a 404 is an answer, also as a page of HTML
+  if (!response.ok) throw new Error(body.error ? body.error.message : response.statusText || "Fant ikke " + path);
   return body;
 }
 
