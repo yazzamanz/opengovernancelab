@@ -234,15 +234,43 @@ async function aboutView() {
 }
 
 // A citation such as "matloven § 7" (issue #223): the section it names, put above the word hits. The route /cite reads
-// the name against the titles, short titles and ids in the build; nothing is guessed, so no match gives no block.
+// the name against the titles, short titles and ids in the build; nothing is guessed. No match gives no block, unless the
+// name reads as a law's: then the page says that the law is not in the build (notInBuild).
 const citeId = id => (id.startsWith("law:") ? "LOV-" : "FOR-") + id.slice(id.indexOf(":") + 1).replace(/-0$/, "");
 // The query names a chapter: "kapittel 20", "kap. 3" (issue #323). /cite decides whether it is a citation.
 // A section may stand with no § after the name: "pbl. 18-1" (issue #339).
 const CITES = /§|[\p{L}\p{N}]\.?\s+\d{1,3}-\d|(?<![\p{L}\p{N}_])kap(?:it(?:tel(?:et)?|let|lene|ler|la))?(?![\p{L}\p{N}_])\.?\s*[\dIVXLC]/iu;
 // A chapter's title without its own number, which the link says: "Kapittel 28 A. Rett til innsyn" is "Rett til innsyn", and "2det kapitel. Om fuldmagt." is "Om fuldmagt.".
 const chapterTitle = c => String(c.title || "").replace(new RegExp("^(?:kap\\p{L}*\\.?\\s*)?" + c.number.replace(/(.)(\p{L})$/u, "$1\\s*$2") + "(?:[a-zæøå]{0,4}\\.?\\s*kapit(?!al)\\p{L}*|(?![\\p{L}\\p{N}]))[\\s.:–-]*", "iu"), "");
+// A citation to a law the build does not have (issue #405, persona task P-3: "barnevernloven § 4-5", the act of 1992).
+// The build holds Lovdata's collection of current law, so the page cannot know why a name is not there. It says that
+// plainly, and never calls the law repealed or names a successor: nothing in the data says either. Only a name that reads
+// as a law's or a regulation's gets these words; "barnehage § 3" is a word search and nothing more.
+// A name and nothing in front of it: one word ("barnevernloven", "opplæringslova", "byggesaksforskriften"), two joined by
+// a hyphen and "og" ("plan- og bygningsloven"; not "kommunen og barnevernsloven", which is two things), "lov om …" / "forskrift om …", or an id. /cite reads whatever stands before § as the
+// name, so "i barnevernsloven § 4-5" and "kommunen skal etter barnevernsloven § 4-5" are words in a sentence: they get
+// nothing, and so do "loven § 3", "forskriften § 3" and "etter denne lov § 5". A wrong answer here would say of a law
+// that is in the data and in force that it may be repealed.
+const LAW_NAMED = /^(?:\p{L}+-\s+og\s+)?[\p{L}-]*\p{L}{3}(?:lov(?:en|a)?|forskrift(?:en|a)?)$|^(?:lov|forskrift)\s+(?:om|av|for|til)\s+\S/iu;
+const LAW_ID = /^(?:lov|for)-\d{4}-\d\d-\d\d(?:-\d+)?$/i;
+function notInBuild(cite) {
+  const name = cite && cite.name ? cite.name.trim() : "";
+  if (!name || !(LAW_NAMED.test(name) || LAW_ID.test(name)) || !((cite.numbers || []).length || (cite.chapter_numbers || []).length)) return null;
+  const samling = " Her er bare lover og sentrale forskrifter fra Lovdatas samling av gjeldende regelverk, med navnene Lovdata gir dem.";
+  const hits = el("p", { class: "soft" }, "Treffene under er fra ordsøket: steder i lovene og forskriftene der ordene står.");
+  if (LAW_ID.test(name)) return el("div", { class: "cite" },
+    el("p", {}, el("strong", {}, "«" + name.toUpperCase() + "» er ikke i datagrunnlaget."), samling),
+    el("p", {}, "Ingen lov eller forskrift med denne id-en er i samlingen. Den kan være opphevet eller avløst av en ny. Dataene sier ikke hvilket, så siden kan ikke si hvor bestemmelsen står nå."), hits);
+  const it = /forskrift(?:en|a)?$|^forskrift\s/i.test(name) ? "Forskriften" : "Loven";
+  const stem = name.replace(/(loven|lova|lov|forskriften|forskrifta|forskrift)$/i, "").replace(/^(lov|forskrift)\s+(om|av|for|til)\s+/i, "").trim();
+  return el("div", { class: "cite" },
+    el("p", {}, el("strong", {}, "«" + name + "» er ikke i datagrunnlaget."), samling),
+    el("p", {}, it + " kan hete noe annet enn det du skrev, eller den kan være opphevet eller avløst av en ny. Dataene sier ikke hvilket, så siden kan ikke si hvor bestemmelsen står nå. ",
+      stem.length >= 3 ? [link("search/document/" + encodeURIComponent(stem + "*"), "Søk etter lignende navn blant lovene og forskriftene"), "."] : null),
+    hits);
+}
 function citationBlock(cite) {
-  if (!cite || !cite.documents || !cite.documents.length) return null;
+  if (!cite || !cite.documents || !cite.documents.length) return notInBuild(cite);
   const numbers = cite.numbers && cite.numbers.length ? cite.numbers : cite.number ? [cite.number] : [];  // a list or range names more than one (issue #253)
   const asked = cite.chapter_numbers || [], chapters = cite.chapters || [];
   // What the document does not have is said, number by number for chapters; a long range is cut short.
