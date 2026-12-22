@@ -13,7 +13,7 @@ import pytest
 
 from ogl_ontology.accuracy import compare_references, figures, interval, judge_link, measure
 from ogl_publish.api import NORWEGIAN, Api
-from ogl_publish.build import Input
+from ogl_publish.build import OPEN_DOCUMENTS, Input
 from ogl_publish.export import export
 from ogl_publish.portal import page as portal_page
 from ogl_publish.steps import accuracy, modeltext
@@ -179,7 +179,7 @@ def with_accuracy(tmp: Path, data: dict):
     build, path = make_build(tmp), tmp / "graph_accuracy.json"
     path.write_text(json.dumps(data, ensure_ascii=False), "utf-8")
     build.inputs.append(Input(name=accuracy.INPUT, path=str(path), source="ogl_ontology.accuracy", licence="NLOD-2.0 (not confirmed by the publisher)",
-                              licence_verified=False, attribution="Kilde"))
+                              licence_verified=False, reuse_basis=OPEN_DOCUMENTS, attribution="Kilde"))
     build.input_sha256[accuracy.INPUT] = hashlib.sha256(path.read_bytes()).hexdigest()
     accuracy.run(build, {})
     return build
@@ -243,7 +243,7 @@ def test_the_route_gives_the_figures_and_every_row_behind_them(built):
     assert not any(s["in_build"] for s in data["sections"])   # the test build has none of the sampled sections, and says so
     assert body["statements"]["review_status"] == "unreviewed" and data["about"]["measured"]["pack_dates"]["laws"].startswith("2026-12-19")
     assert len(body["caveats"]) == 3 and all(c in NORWEGIAN for c in body["caveats"])
-    assert {p["input"]: p["licence_verified"] for p in body["provenance"]} == {accuracy.INPUT: False}
+    assert {p["input"]: (p["licence_verified"], p["reuse_basis"]) for p in body["provenance"]} == {accuracy.INPUT: (False, OPEN_DOCUMENTS)}   # as the register of forms it repeats
 
 
 def test_the_export_file_holds_what_the_route_gives_and_the_pages_reader_gives_it(built):

@@ -1,0 +1,269 @@
+{
+ "generated_by": "claude-opus-5-6",
+ "review_status": "unreviewed",
+ "counts_as_legal_review": false,
+ "accepted_on_first_try": 1.0,
+ "refused_on_first_try": [],
+ "answers": [
+  {
+   "id": "D023",
+   "answer": "no",
+   "quote": "Dette skal følges opp i planleggingen etter denne lov",
+   "reason": "names_nobody",
+   "note": "A duty that names nobody counts only if the section makes clear the kommune must do it; the named duty is on Kongen, and 'planleggingen etter denne lov' does not say whose."
+  },
+  {
+   "id": "D028",
+   "answer": "yes",
+   "quote": "skal det nødvendige antallet kandidater fra det underrepresenterte kjønnet settes inn for å oppfylle kravet",
+   "reason": null,
+   "note": "The section makes clear that kommunestyret or fylkestinget holds the election, so the unnamed duty is theirs; that the method is optional does not remove the duty once it is chosen."
+  },
+  {
+   "id": "D040",
+   "answer": "unsure",
+   "quote": "vedkomande kommune skal syte for eigedomsinngrep",
+   "reason": null,
+   "note": "The fylkeskommune only may decide, but the decision puts a 'skal' on the kommune, and the work must then follow the plan; it can be read as a power or as a duty."
+  },
+  {
+   "id": "D047",
+   "answer": "yes",
+   "quote": "Vedtak etter første ledd skal gjøres av kommunelegen",
+   "reason": null,
+   "note": "A duty on a body or service of the kommune counts, and 'skal gjøres av' assigns the decision to kommunelegen, although the ban itself is a 'kan'."
+  },
+  {
+   "id": "D059",
+   "answer": "no",
+   "quote": "Offentlege organ skal kommunisere på eit klart og korrekt språk",
+   "reason": "no_kommune",
+   "note": "The section names only public bodies in general and never a kommune or fylkeskommune."
+  },
+  {
+   "id": "D063",
+   "answer": "yes",
+   "quote": "Barnevernstjenesten skal, uten hinder av taushetsplikt, gi Arbeids- og velferdsetaten de opplysninger som er nødvendige",
+   "reason": null,
+   "note": "A duty on barnevernstjenesten counts as a duty on the kommune; it stands in the amended text at no. 21."
+  },
+  {
+   "id": "D111",
+   "answer": "yes",
+   "quote": "Pålegg etter denne bestemmelsen skal være saklig begrunnet og ikke omfatte flere opplysninger enn det som er nødvendig",
+   "reason": null,
+   "note": "The order is a 'kan', but only the kommune gives it, so the section makes clear that the requirement and the ban bind the kommune."
+  },
+  {
+   "id": "D113",
+   "answer": "unsure",
+   "quote": "Kommunestyret eller fylkestinget delegerer selv myndighet til å treffe vedtak som er nevnt i første ledd",
+   "reason": null,
+   "note": "The present tense can assign a task, or only say who holds the power and how it is used within a voluntary cooperation."
+  },
+  {
+   "id": "D124",
+   "answer": "unsure",
+   "quote": "Kontoret skal samarbeide med andre offentlige organer og tjenesteytere",
+   "reason": null,
+   "note": "There is a clear duty, but the section does not say whether 'kontoret' is a body of the kommune, which decides the answer."
+  },
+  {
+   "id": "D139",
+   "answer": "no",
+   "quote": "Kommunestyrene og fylkestingene vedtar selv å opprette et oppgavefellesskap",
+   "reason": "power_only",
+   "note": "The kommuner may ('kan') set it up; 'vedtar selv' only says who holds that power, and the rule on the name is on the oppgavefellesskap."
+  },
+  {
+   "id": "D206",
+   "answer": "no",
+   "quote": "Verdet av eigedomen skal setjast til det beløp ein må gå ut frå",
+   "reason": "names_nobody",
+   "note": "The valuation duties name nobody and the section does not say who values; kommunestyret itself only has a 'kan'."
+  },
+  {
+   "id": "D209",
+   "answer": "yes",
+   "quote": "Den offentlige parten skal normalt være representert av en advokat",
+   "reason": null,
+   "note": "The section speaks of 'kommunens begjæring om tiltak', which makes clear that the public party with the duty is the kommune."
+  },
+  {
+   "id": "D220",
+   "answer": "yes",
+   "quote": "Opplysninger skal så langt som mulig innhentes i samarbeid med tjenestemottaker",
+   "reason": null,
+   "note": "The duty names nobody, but the section makes clear that the kommune collects the information; the access to Folkeregisteret is a right, not the duty."
+  },
+  {
+   "id": "D225",
+   "answer": "yes",
+   "quote": "Kommunestyret og fylkestinget deler selv alle kommunestyrets og fylkestingets medlemmer inn i kommunestyrekomiteer og fylkestingskomiteer",
+   "reason": null,
+   "note": "A present tense that assigns a task counts; setting up committees is optional, but once they exist all members must be placed."
+  },
+  {
+   "id": "D236",
+   "answer": "yes",
+   "quote": "Kommunen må på tidspunktet for innsending av søknad dokumentere at vilkårene",
+   "reason": null,
+   "note": "'Kommunen må' is a stated duty, even though applying is voluntary."
+  },
+  {
+   "id": "D242",
+   "answer": "yes",
+   "quote": "Gebyret skal ikke overskride selvkost",
+   "reason": null,
+   "note": "A ban counts, and the section makes clear that it binds whoever sets the fee, kommunestyret for the kommune's own processing."
+  },
+  {
+   "id": "D282",
+   "answer": "unsure",
+   "quote": "En kommune eller fylkeskommune kan ikke tas under konkursbehandling eller begjære åpning av gjeldsforhandling",
+   "reason": null,
+   "note": "'Kan ikke begjære' can be a ban on the kommune, which counts, or only a statement of what applies to it."
+  },
+  {
+   "id": "D302",
+   "answer": "unsure",
+   "quote": "Følgende enheter skal registreres i Enhetsregisteret hvis de registreres i et tilknyttet register",
+   "reason": null,
+   "note": "Kommuner are listed under a heading on 'registreringsplikt', but the passive can mean that they must register or only that they are to be entered by someone."
+  },
+  {
+   "id": "D328",
+   "answer": "no",
+   "quote": "skal det foreligge uttalelser fra politiet, sosialtjenesten og kommunestyret",
+   "reason": "only_named",
+   "note": "The words set a condition for the ministry's licence; kommunestyret is named as a source and is not told to give a statement."
+  },
+  {
+   "id": "D407",
+   "answer": "yes",
+   "quote": "Krav om erstatning etter første ledd fremmes av den kommunale forurensningsmyndighet",
+   "reason": null,
+   "note": "A present tense that assigns a task counts, and the task is given to a body of the kommune."
+  },
+  {
+   "id": "D438",
+   "answer": "no",
+   "quote": "Barn med funksjonsnedsettelse har rett til egnet individuell tilrettelegging av kommunale barnehagetilbud",
+   "reason": "names_nobody",
+   "note": "The section gives persons a right and does not say who must act; 'kommunale' only describes the services."
+  },
+  {
+   "id": "D441",
+   "answer": "no",
+   "quote": "kan kommunestyret eller fylkestinget selv vedta å suspendere den folkevalgte fra vervet",
+   "reason": "power_only",
+   "note": "The kommunestyre may but need not; the majority rules say what a valid decision takes, not that it must act."
+  },
+  {
+   "id": "D446",
+   "answer": "yes",
+   "quote": "syter vegstyremakta for at vasslaup under avkjørsla blir halde ope",
+   "reason": null,
+   "note": "A present tense that assigns a task counts, and the last sentence makes the kommune and fylkeskommune responsible for their own roads."
+  },
+  {
+   "id": "D453",
+   "answer": "yes",
+   "quote": "Kontrakten skal godkjennast av fylkeskommunen",
+   "reason": null,
+   "note": "'Skal' with the fylkeskommune as the one who acts assigns it the task of deciding on approval, though it need not say yes."
+  },
+  {
+   "id": "D467",
+   "answer": "yes",
+   "quote": "Valgstyret skal senest 31. mai i valgåret orientere Valgdirektoratet",
+   "reason": null,
+   "note": "A duty on a body of the kommune counts; the section shows that valgstyret acts for the kommune."
+  },
+  {
+   "id": "D472",
+   "answer": "yes",
+   "quote": "Fastsetting av skuddpremieordninger skal godkjennes av kommunen",
+   "reason": null,
+   "note": "'Skal' with the kommune as the one who acts assigns it the task of deciding on approval, though it need not say yes."
+  },
+  {
+   "id": "D498",
+   "answer": "no",
+   "quote": "kan i alle tilfelle fjernast av kommunen",
+   "reason": "power_only",
+   "note": "The kommune may remove marks; the duty to carry out removal is on the owners of the mark."
+  },
+  {
+   "id": "R002",
+   "answer": "no",
+   "quote": "er å anse som behandlingsrettede helseregistre (jf. helseregisterloven § 6)",
+   "reason": "other_law",
+   "note": "An earlier law of the same name is 'no': the regulation is from 2009 and the law from 2014; inferred from the dates, as the sheet does not show whether the notes were updated later."
+  },
+  {
+   "id": "R038",
+   "answer": "no",
+   "quote": "svares skatt til staten etter skattesatsene som følger av § 3-1, § 3-2 og § 3-8",
+   "reason": "own_section",
+   "note": "The number belongs to the document itself: '§ 3-2' stands without a law's name beside § 3-1 and § 3-8, and the text earlier says 'dette vedtaket § 3-2'."
+  },
+  {
+   "id": "R088",
+   "answer": "no",
+   "quote": "svares skatt til staten etter skattesatsene som følger av § 3-1, § 3-2 og § 3-8",
+   "reason": "own_section",
+   "note": "The number belongs to the document itself: '§ 3-2' stands without a law's name beside § 3-1 and § 3-8, and the text earlier says 'dette vedtaket § 3-2'."
+  },
+  {
+   "id": "R142",
+   "answer": "no",
+   "quote": "svares skatt til staten etter skattesatsene som følger av § 3-1, § 3-2 og § 3-8",
+   "reason": "own_section",
+   "note": "The number belongs to the document itself: '§ 3-2' stands without a law's name beside § 3-1 and § 3-8, and the text earlier says 'dette vedtaket § 3-2'."
+  },
+  {
+   "id": "R253",
+   "answer": "no",
+   "quote": "er å anse som behandlingsrettede helseregistre, jf. helseregisterloven § 6",
+   "reason": "other_law",
+   "note": "An earlier law of the same name is 'no': the regulation is from 2005 and the law from 2014; inferred from the dates alone, as the sheet does not show whether the notes were updated later."
+  },
+  {
+   "id": "R260",
+   "answer": "no",
+   "quote": "regulert i forskrift etter helseregisterloven § 6 til § 8, herunder denne forskriften",
+   "reason": "other_law",
+   "note": "An earlier law of the same name is 'no': the text says this 2007 regulation was itself made under §§ 6 to 8, so the law meant is older than the one from 2014."
+  },
+  {
+   "id": "R265",
+   "answer": "no",
+   "quote": "svares skatt til staten etter skattesatsene som følger av § 3-1, § 3-2 og § 3-8",
+   "reason": "own_section",
+   "note": "The number belongs to the document itself: '§ 3-2' stands without a law's name beside § 3-1 and § 3-8, and the text earlier says 'dette vedtaket § 3-2'."
+  },
+  {
+   "id": "S005",
+   "answer": "sections",
+   "quote": "§ 12",
+   "reason": null,
+   "note": "One section is stated; the written title differs from the act's title and gives no date or number, so it does not name that act, though the subject is close.",
+   "numbers": [
+    "12"
+   ],
+   "same_law": "no"
+  },
+  {
+   "id": "S061",
+   "answer": "sections",
+   "quote": "§ 5",
+   "reason": null,
+   "note": "One section is stated; same_law is null because the act field is empty.",
+   "numbers": [
+    "5"
+   ],
+   "same_law": null
+  }
+ ]
+}
