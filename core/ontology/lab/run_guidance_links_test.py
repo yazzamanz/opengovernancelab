@@ -25,11 +25,11 @@ from labelled_counts import QUESTIONS, READERS, files_of, record  # noqa: E402
 
 from run_duty_pattern_test import interval  # noqa: E402
 
-from ogl_publish.citedin import METHOD, METHOD_VERSION, Linker  # noqa: E402
+from ogl_publish.citedin import METHOD, METHOD_VERSION, Linker, note_dates  # noqa: E402
 
 HERE = Path(__file__).with_name("guidance_links_test")
-SALT = "guidance-links-test-1|"
-SIZES = {"tied": 60, "too_old": 20}
+SALT = f"guidance-links-test-{METHOD_VERSION}|"
+SIZES = {1: {"tied": 60, "too_old": 20}, 2: {"tied": 40, "newly_tied": 20, "too_old": 20}}[METHOD_VERSION]
 
 
 def order(key: str) -> str:
@@ -48,6 +48,16 @@ def places(linker: Linker, pages: list[Mapping[str, Any]], names: Mapping[str, s
             found.setdefault(f"{page['id']}|{section}", {"group": group, "section": section, "words": words, "passage": around, "page": page["page_url"],
                                                          "document": page["document_title"], "page_last_changed": page["last_changed"]})
     return found
+
+
+def regroup(linker: Linker, found: dict[str, dict[str, Any]]) -> None:
+    """Version 1 refused a section changed on any day when another section of the law was moved. Those now tied are a group of their own."""
+    for place in found.values():
+        moved = linker.moved.get(linker.sources.sections[place["section"]]["document_id"], {})
+        days = {day for note in linker.notes.get(place["section"], ()) for day in note_dates(note)[0]}
+        if place["group"] == "tied" and any(place["page_last_changed"] < day <= linker.sources.documents[linker.sources.sections[place["section"]]["document_id"]]["in_force_as_of"]
+                                            for day in days.intersection(moved)):
+            place["group"] = "newly_tied"
 
 
 def draw(found: Mapping[str, Mapping[str, Any]]) -> dict[str, Any]:
@@ -81,6 +91,7 @@ def main(argv: list[str] | None = None) -> int:
 
         linker = _linker(args.graph, args.laws, args.regulations)
         found = places(linker, [json.loads(line) for line in args.pages.read_text("utf-8").splitlines()], UDIR.names)
+        regroup(linker, found)
         sample = draw(found)
         if not path.exists():
             path.write_text(json.dumps(sample, ensure_ascii=False, indent=1) + "\n", "utf-8")

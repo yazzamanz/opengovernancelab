@@ -13,6 +13,8 @@ A place is one page and one section. Places are put in the order of `sha256("gui
 
 `sample.json` holds the ids. `python core/ontology/lab/run_guidance_links_test.py draw …` writes the passages and the sections' text for the readers, in one order that does not show the group. That file is not committed: the passages are Udir's.
 
+**Version 2.** Version 1 refused every section that was changed on a day when any other section of the law was moved. Both readers found 9 of its 20 drawn refusals to be true links. Version 2 refuses such a section only when another section says it had the number until then, or when ten or more sections were moved that day. Its rules and its draw (`sample_2.json`, with `guidance-links-test-2|` in the order) were committed and pushed before any place in it was judged: 40 `tied`, 20 `too_old`, and `newly_tied`, the places version 1 refused and version 2 ties (20, or all when there are fewer). Some places can be in both draws.
+
 ## The question
 
 **Does the passage, where it says `words`, mean this section, with what the section is about today?** `same_section` is `yes` or `no`.
@@ -22,10 +24,11 @@ A place is one page and one section. Places are put in the order of `sha256("gui
 - When the passage only gives the number and says nothing of the rule, judge from the law, the page's date and what the passage is about. If that does not settle it, `same_section` is `no` and `why` is `cannot_tell`.
 - Judge from the row given. A reader may use what they know of the law, and says so in `note`.
 
-For `tied`, `yes` is right. For `too_old`, `yes` means that a true link was left out.
+For `tied` and `newly_tied`, `yes` is right. For `too_old`, `yes` means that a true link was left out.
 
 ## The files
 
 - `labels_builder.json`: the builder session's answers. The builder wrote the program.
 - `labels.json`: a second reader's, a separate AI agent that got this question and the rows, and was not told the group.
+- `sample_2.json`, `labels_2_builder.json`, `labels_2.json`: the same for version 2.
 - `counts.json`: the figures, with checksums of the draw and the labels.

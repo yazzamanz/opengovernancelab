@@ -111,6 +111,10 @@
     {
      "method_version": 1,
      "rules": "c4c41f6198c7a55ec630ef31c4a92cca69e819a85987c1abfcd587ba77e949a3"
+    },
+    {
+     "method_version": 2,
+     "rules": "71a0ec67d11338b8ca0b1240eae01d9efbd32f53f0c2b05af3d695149e540080"
     }
    ]
   }
