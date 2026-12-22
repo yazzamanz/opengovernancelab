@@ -120,15 +120,17 @@ function formsAnalysis(rows) {
   // The tables open by name. How much a body asks for is an estimate, so the page ranks nobody; a reader may sort on any column.
   const table = (id, caption, label, head, list, last) => dataTable(caption + " Velg en overskrift for å sortere.", [{ head, value: r => r.name },
     { head: "Timer i året", number: true, value: r => Math.round(r.hours) }, { head: "Skjemaer", number: true, value: r => r.forms }, last], list, { id, label, sort: 0 });
+  const percent = h => !total ? "–" : h && h / total < 0.0005 ? "under 0,1" : number(Math.round(1000 * h / total) / 10);
   const bodies = group(r => [r.owner_name || "ukjent"]), kinds = group(r => r.asks_for), reusing = rows.filter(r => r.reuses.length);
   return el("section", { class: "group", id: "skjema-analyse", "aria-label": "Tidsbruk og innhold i skjemaene" }, el("h2", { class: "small" }, "Hva skjemaene krever av næringslivet"),
     el("ul", { class: "stats", "aria-label": "Tall for skjemaene" }, figureTile("Tid i året", hoursWords(total), "alle " + number(rows.length) + " skjemaene, regnet ut"),
       figureTile("Innsendinger i året", largeNumber(rows.reduce((s, r) => s + (r.submissions_per_year || 0), 0)), "etatenes anslag"),
       figureTile("Henter fra andre registre", number(reusing.length) + " av " + number(rows.length), "oppgir minst ett register de henter fra")),
     hoursAreEstimates(),
-    table("etater", "Etatene og tiden skjemaene deres tar.", "Avgrens på etat", "Etat", bodies, { head: "Prosent av timene", number: true, value: r => total ? Math.round(1000 * r.hours / total) / 10 : null }),
     table("opplysninger", "Hva skjemaene spør om, etter registerets inndeling.", "Avgrens på opplysning", "Opplysning", kinds, { head: "Etater", number: true, value: r => r.bodies }),
-    el("p", { class: "soft" }, "Et skjema som spør om flere slags opplysninger, er talt med alle timene under hver av dem, så de radene kan ikke legges sammen."));
+    el("p", { class: "soft" }, "Et skjema som spør om flere slags opplysninger, er talt med alle timene under hver av dem, så de radene kan ikke legges sammen."),
+    el("details", {}, el("summary", {}, "Se timene for hver av de " + number(bodies.length) + " etatene"),
+      table("etater", "Etatene og tiden skjemaene deres tar.", "Avgrens på etat", "Etat", bodies, { head: "Prosent av timene", number: true, value: r => total ? 100 * r.hours / total : null, cell: r => percent(r.hours) })));
 }
 // One table for both addresses (issue #302): #forms, and #forms-outside with the box ticked. What stands after #forms/ narrows
 // it: a document's id gives the forms whose stated basis was placed on that document or a section of it (the same forms a
