@@ -171,3 +171,9 @@ Check: for any parser of files fetched from outside (PDF, XML, HTML, zip), ask f
 What happened: the 40-route accessibility run for #228 needs a full build, and data.stortinget.no was blocked in QA's environment, so it could not be made. The owner has since allowed any webpage (22 Dec), and the environment is unrestricted.
 
 Check: before a full-build task, list the hosts in scripts/netlify_build.sh (`grep -o 'https://[^/"]*'`) and try each once. AGENTS.md rule 2 still holds: no automated requests to lovdata.no pages.
+
+## 2026-12-22: a deploy that changes only page code keeps the same build id
+
+What happened: after merging #394, #397 and #399 (page code and test pins only), QA polled data/build.json for a new build id. It never came, and QA told the operator production had not deployed. It had: the build id is a checksum of the data, and the data had not changed.
+
+Check: after a deploy, tell the two cases apart. When the data changed, wait for a new `build.id`. When only page code changed, fetch the live index.html and grep for a string the merge added (e.g. a new function name). Only then say whether a deploy happened.
