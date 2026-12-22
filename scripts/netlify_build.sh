@@ -260,6 +260,11 @@ publishers=()
 [ ! -s "$PUBLISHERS/bufdir_statements.jsonl" ] || publishers+=(--bufdir-statements "$PUBLISHERS/bufdir_statements.jsonl")
 echo "$((${#publishers[@]} / 2)) of 5 sources go into the build"
 
+# How often the graph is right (issue #198). The count was made once on a drawn sample and is kept in the repository with
+# the graph's answer of that day; this puts them side by side. It reads no pack and fetches nothing.
+step "how often the graph is right (the count kept in the repository)"
+"$PYTHON" core/ontology/lab/run_graph_accuracy.py result --out "$WORK/graph_accuracy.json" > "$WORK/graph-accuracy.log"
+
 # The law cases asked for at the start.
 step "Stortinget's law cases (waiting for them)"
 wait_for stortinget "Stortinget's law cases"
@@ -284,6 +289,7 @@ rm -rf "$WORK/builds" "$WORK/served" dist
   --kostra-functions "$SSBDIR/ssb_kostra_function_totals.jsonl" --kostra-indicators "$SSBDIR/ssb_duty_indicators.jsonl" \
   --rundskriv-comments "$HDDIR/helsedirektoratet_commentaries.jsonl" \
   ${publishers[@]+"${publishers[@]}"} \
+  --graph-accuracy "$WORK/graph_accuracy.json" \
   --out "$WORK/builds" --publish
 build=$("$PYTHON" -c "import json; print(json.load(open('$WORK/builds/current.json'))['build_id'])")
 
