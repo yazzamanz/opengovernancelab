@@ -47,10 +47,10 @@ ACTS = {
 }
 
 
-def with_markings(tmp_path: Path):
+def with_markings(tmp_path: Path, retrieved_at: str = "2026-12-21T00:00:00Z"):
     """The test build of test_publish, with the markings of the made-up acts above."""
     build = make_build(tmp_path)
-    run_changes(tmp_path / "law-changes", [pack(tmp_path / "lovtidend-avd1-2001-2025.tar.bz2", ACTS)], "2026-12-21T00:00:00Z")
+    run_changes(tmp_path / "law-changes", [pack(tmp_path / "lovtidend-avd1-2001-2025.tar.bz2", ACTS)], retrieved_at)
     path = tmp_path / "law-changes" / "law_changes.jsonl"
     build.inputs.append(Input(name=markings.INPUT, path=str(path), **LOVTIDEND, content_sha256=markings.records_sha256(path), sha256_covers=markings.COVERS))
     build.input_sha256[markings.INPUT] = markings.records_sha256(path)
@@ -92,6 +92,17 @@ def test_one_row_per_act_section_and_kind_and_each_says_whether_the_note_names_t
     # the chapter and the section the law does not have today give no row and are counted
     assert notes["marked_changes_by_status"] == {"not_a_section": 1, "section_in_graph": 5, "section_not_in_graph": 1}
     assert notes["pairs_not_named_in_the_note"] == 3 and notes["pairs_the_note_names_only_as_commencement"] == 0
+
+
+def test_the_same_packs_read_at_another_time_give_the_same_build(tmp_path: Path):
+    """The records say when they were read. Nothing of that goes into the build, so a night without a change publishes nothing new (#432)."""
+    folders = []
+    for name, at in (("a", "2026-12-21T00:00:00Z"), ("b", "2026-12-22T03:04:05Z")):
+        build = with_markings(tmp_path / name, at)
+        markings.run(build, {})
+        folders.append(build.write(tmp_path / name / "builds"))
+    first, second = folders
+    assert first.name == second.name and (first / "build.json").read_bytes() == (second / "build.json").read_bytes()
 
 
 def test_a_run_of_the_connector_that_failed_its_checks_or_a_manifest_of_other_records_stops_the_build(tmp_path: Path):
@@ -177,7 +188,7 @@ def test_the_build_command_takes_the_markings_and_reads_the_manifest_beside_them
 
 def test_the_build_script_reads_the_markings_from_the_same_packs_and_gives_them_to_the_build():
     script = (ROOT / "scripts" / "netlify_build.sh").read_text("utf-8")
-    run = '"$PYTHON" -m lovtidend changes "${lovtidend_packs[@]}" --out "$WORK/law-changes"'
+    run = 'stored law-changes --out "$WORK/law-changes" -- -m lovtidend changes "${lovtidend_packs[@]}" --out "$WORK/law-changes"'
     assert run in script
     assert script.index('lovtidend_packs+=(--pack "$pack")') < script.index(run) < script.index("-m ogl_publish build")
     build = script[script.index("-m ogl_publish build"):script.index("--publish")]

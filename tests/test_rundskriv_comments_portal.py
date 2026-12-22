@@ -180,8 +180,8 @@ def test_the_laws_page_counts_its_commented_sections_and_links_each(built):
 
 def test_the_views_ask_for_the_comments_and_show_nothing_without_them():
     page = portal_page(ROOT / "site" / "portal")
-    assert 'api("/sections/" + enc(id) + "/comments").catch(() => null)' in page and "commented ? commentsBlock(commented) : null" in page
-    assert 'api("/documents/" + enc(id) + "/comments").catch(() => null)' in page and "commented ? commentedSections(commented) : null" in page
+    assert 'api("/sections/" + enc(id) + "/comments").catch(notThere)' in page and "commented ? commentsBlock(commented) : null" in page
+    assert 'api("/documents/" + enc(id) + "/comments").catch(notThere)' in page and "commented ? commentedSections(commented) : null" in page
     assert "const commented = comments && comments.data.length ? comments : null;" in page   # an empty list shows nothing
 
 
@@ -208,5 +208,5 @@ def test_a_service_types_page_says_which_rundskriv_the_build_has_read(request, f
 def test_a_service_types_page_asks_the_build_for_its_comments():
     page = portal_page(ROOT / "site" / "portal")
     view = page[page.index("async function serviceTypeView(id) {"):page.index("async function catalogueView() {")]
-    assert 'api("/sections/" + enc(b.section_id) + "/comments").catch(() => null)' in view
+    assert 'api("/sections/" + enc(b.section_id) + "/comments").catch(notThere)' in view
     assert "typeNotIncluded(read.map(r => r.basis), (t.chapters || []).length, read.map(r => r.comments).find(Boolean))" in view
