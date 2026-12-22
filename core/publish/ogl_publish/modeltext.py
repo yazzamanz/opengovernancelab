@@ -18,7 +18,8 @@ the gate reads a draft that was written earlier, and checks it against the docum
 
 **What the gate cannot see.** It reads names, numbers, quotes and a few words for repeal. It does not know whether a
 claim follows from the section it cites. It counts the ledd of a section and does not read what they say, so a claim may
-name the wrong one of them, and it does not look up a letter or a number under a ledd ("bokstav b"). It does not find a
+name the wrong one of them. It does not look up a letter or a number under a ledd ("bokstav b"), or a ledd inside a
+numbered part of a section ("§ 6 nr. 4 sjette ledd"). It does not find a
 false premise about what a section says ("why does § 1 demand two adults per child?"). Text that passes is still
 unreviewed, and says so.
 
@@ -75,6 +76,10 @@ _LEDD_NUMBERS = {**{word: n for n, words in enumerate((
     "ellevte", "tolvte", "trettende trettande", "fjortende fjortande", "femtende femtande", "sekstende sekstande", "syttende syttande", "attende attande",
     "nittende nittande", "tjuende tjuande"), start=1) for word in words.split()}}
 _LEDD = re.compile(rf"(?<!\w)(?:(?P<word>{'|'.join(_LEDD_NUMBERS)})|(?P<figure>\d+)\.)\s+ledd(?:et)?(?!\w)|(?<!\w)ledd\s+(?P<after>\d+)(?!\w|\.\s*\w)", re.IGNORECASE)
+# A ledd inside a numbered part of a section: "§ 6 nr. 4 første og sjette ledd", "§ 6 (4) andre ledd", "sjette ledd i nr. 4".
+_PART_NUMBER = r"(?:(?<!\w)(?:nr|nummer|pkt|punkt)\.?\s*\d+(?:\.\d+)*(?:\s?[a-zæøå](?!\w))?|\(\d+\))"
+_IN_PART_BEFORE = re.compile(rf"{_PART_NUMBER}[\s,]*(?:(?:{'|'.join(_LEDD_NUMBERS)}|\d+\.|ledd(?:et)?|og|eller|til)(?!\w)[\s,]*)*$", re.IGNORECASE)
+_IN_PART_AFTER = re.compile(rf"\s*(?:i|av|under|til)\s+{_PART_NUMBER}", re.IGNORECASE)
 _AFTER = re.compile(r"\s+(?:i|av)\s+(?=\S)", re.IGNORECASE)
 # Words that may stand right before a § without being a name.
 _BEFORE_SIGN = {"", "og", "eller", "samt", "til", "i", "av", "etter", "jf", "jf.", "jfr", "jfr.", "se", "ved", "med", "fra", "under", "at", "som", "enn", "hvis", "når",
@@ -380,18 +385,21 @@ def premise_findings(question: str | None, sources: Sources, day: str) -> list[d
 def ledd_named(text: str) -> list[tuple[int, str | None, int]]:
     """Every ledd named in ``text``: where, the section number it stands right after (None when it does not), and which ledd.
 
-    Of "første til tredje ledd" the last is given: when a section has that one it has the others.
+    Of "første til tredje ledd" the last is given: when a section has that one it has the others. A ledd inside a numbered
+    part ("§ 6 nr. 4 sjette ledd") is left out: the build has the number of ledd in a section, not in a part of it.
     """
     out: list[tuple[int, str | None, int]] = []
     reach = 0
     spans = []
     for sign in _SIGN.finditer(text):
         if sign.start() >= reach and (read := read_places(text, sign.start(), ("section",))):
-            out += [(sign.start(), _compact(p["section"]), max(p["ledd"])) for p in read["places"] if p.get("ledd")]
+            in_part = bool(_IN_PART_AFTER.match(text, read["end"]))  # "§ 6 sjette ledd i nr. 4": said of the last place read
+            out += [(sign.start(), _compact(p["section"]), max(p["ledd"])) for i, p in enumerate(read["places"], start=1)
+                    if p.get("ledd") and not (in_part and i == len(read["places"]))]
             reach = read["end"]
             spans.append((sign.start(), reach))
     for m in _LEDD.finditer(text):
-        if not any(a <= m.start() < b for a, b in spans):
+        if not any(a <= m.start() < b for a, b in spans) and not _IN_PART_BEFORE.search(text, 0, m.start()) and not _IN_PART_AFTER.match(text, m.end()):
             out.append((m.start(), None, _LEDD_NUMBERS[m["word"].lower()] if m["word"] else int(m["figure"] or m["after"])))
     return out
 

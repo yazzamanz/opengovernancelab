@@ -273,19 +273,74 @@ id="kapittel-5-kapittel-4-paragraf-14-ledd-2">Omstillingsstønaden avkortes ikke
 
 
 def test_a_ledd_folketrygdloven_no_longer_has_is_refused(tmp_path: Path):
-    from law_graph_agent.parser import parse_law_html
-
-    path = tmp_path / "graph.json"
-    path.write_text(json.dumps({**parse_law_html(FOLKETRYGDLOVEN, source="nl-19970228-019.xml"), "meta": graph()["meta"]}), "utf-8")
-    build = Build([Input(name=lawgraph.INPUT, path=str(path), source="lovdata", licence="NLOD-2.0", licence_verified=True, attribution="")])
-    lawgraph.run(build, {})
-    real = Sources.of(build.rows("document"), build.rows("section"))
+    real = real_law(tmp_path, FOLKETRYGDLOVEN)
     said = "Omstillingsstønaden avkortes ikke på grunn av redusert trygdetid."
     asked = {"question": "Avkortes omstillingsstønaden ved yrkesskade?"}
     assert check_draft(draft(claim(said, "LOV-1997-02-28-19 § 17-12 andre ledd"), **asked), real)[1] == []
     assert check_draft(draft(claim(said, "LOV-1997-02-28-19 § 17-12 tredje ledd"), **asked), real) == (None, ["ledd_not_in_section"])
     finding, = premise_findings("Hva sier LOV-1997-02-28-19 § 17-12 tredje ledd?", real, DAY)
     assert finding["finding"] == "ledd_not_in_section" and "har 2 ledd" in finding["text"]
+
+
+# Lov 13 December 1946 no. 22 § 6, without its links: four numbered parts, and the ledd stand inside them. § 32 cites "§ 6 nr. 4 sjette ledd".
+WAR_PENSIONS = """<html lang="nb"><head><title>x</title></head><body><header class="documentHeader"><dl class="data-document-key-info">
+<dd class="dokid">NL/lov/1946-12-13-22</dd><dd class="legacyID">LOV-1946-12-13-22</dd><dd class="title">Lov om krigspensjonering for hjemmestyrkepersonell og sivilpersoner</dd>
+<dd class="dateInForce">1946-12-13</dd></dl></header><main class="documentBody" id="dokument">
+<article class="legalArticle" data-lovdata-url="NL/lov/1946-12-13-22/§6" data-name="§6" id="kapittel-2-paragraf-3"><h3 class="legalArticleHeader"><span
+class="legalArticleValue">§ 6</span>.</h3><article class="numberedLegalP" data-numerator="1" id="kapittel-2-paragraf-3-nummer-1">1. Til person som har fylt 18 år ytes
+sykepenger i form av invalidepensjon beregnet pr. dag etter nr. 3. Ved delvis sykmelding avkortes sykepengene forholdsmessig.<article class="legalP"
+id="kapittel-2-paragraf-3-nummer-1-ledd-1">Får den skadede full lønn under sykdom, har arbeidsgiveren rett til å kreve sykepengene utbetalt, begrenset til lønnens
+størrelse, eller til å gjøre et tilsvarende fradrag i lønnen.</article></article>
+<article class="numberedLegalP" data-numerator="2" id="kapittel-2-paragraf-3-nummer-2">2. Når det finnes rimelig, kan det tilstås sykepenger til person under 18 år. Ved
+fastsetting av sykepenger skal det tas hensyn til vedkommendes alder og til om vedkommende får tillegg etter §§ 7 og 11 eller pensjon etter § 19.</article>
+<article class="numberedLegalP" data-numerator="3" id="kapittel-2-paragraf-3-nummer-3">3. Sykepenger etter nr. 1 beregnes ved at årspensjonen divideres med 312. Ytelsen
+gis for alle dager unntatt søndager.</article>
+<article class="numberedLegalP" data-numerator="4" id="kapittel-2-paragraf-3-nummer-4">4. Får den skadede fri kur og pleie i institusjon under statlig ansvar, eller i
+anstalt under kriminalomsorgen, ytes stønad med uforandret beløp til og med den tredje kalendermåneden etter den måneden forpleiningen tok til. Dersom innlegging er for
+skade eller sykdom som går inn under loven her, ytes full invalidepensjon med eventuelle forsørgingstillegg.<article class="legalP"
+id="kapittel-2-paragraf-3-nummer-4-ledd-1">Ved forpleining ut over nevnte tidsrom skal det til enslig person utbetales så stor del av nevnte ytelse at denne sammen med
+eventuelle andre pensjons- og trygdeytelser, svarer til 37 prosent av den fulle invalidepensjon, dog ikke mer enn nevnt i første ledd. For den som forsørger ektefelle og
+barn, skal slik stønad ut over nevnte tidsrom svare til en fjerdedel av folketrygdens grunnbeløp tillagt familiestønad etter reglene i §§ 17 og 19, dog ikke mer enn nevnt
+i første ledd.</article>
+<article class="legalP" id="kapittel-2-paragraf-3-nummer-4-ledd-2">Bestemmelsene i første og andre ledd gjelder ikke for opphold i somatiske sykehusavdelinger.</article>
+<article class="legalP" id="kapittel-2-paragraf-3-nummer-4-ledd-3">Kongen kan gi nærmere regler om ytelser under fri kur og pleie etter denne lov.</article>
+<article class="legalP" id="kapittel-2-paragraf-3-nummer-4-ledd-4">Bestemmelsen i nr. 1 annet ledd gjelder på tilsvarende måte.</article>
+<article class="legalP" id="kapittel-2-paragraf-3-nummer-4-ledd-5">Bestemmelsen etter annet ledd om full minsteytelse på 37 prosent skal også gjelde ved innleggelse i
+sykehjem m.v.</article></article></article>
+</main></body></html>"""
+
+
+def real_law(tmp_path: Path, html: str) -> Sources:
+    from law_graph_agent.parser import parse_law_html
+
+    path = tmp_path / "graph.json"
+    path.write_text(json.dumps({**parse_law_html(html), "meta": graph()["meta"]}), "utf-8")
+    build = Build([Input(name=lawgraph.INPUT, path=str(path), source="lovdata", licence="NLOD-2.0", licence_verified=True, attribution="")])
+    lawgraph.run(build, {})
+    return Sources.of(build.rows("document"), build.rows("section"))
+
+
+@pytest.mark.parametrize("written", ["§ 6 nr. 4 sjette ledd", "§ 6 nr. 4 første og sjette ledd", "§ 6 punkt 4 sjette ledd", "§ 6 (4) sjette ledd", "§ 6 sjette ledd i nr. 4"])
+def test_a_ledd_inside_a_numbered_part_is_not_held_to_the_number_of_parts(tmp_path: Path, written: str):
+    real = real_law(tmp_path, WAR_PENSIONS)
+    assert [s["ledd"] for s in real.sections.values()] == [0]  # four parts, and the ledd are inside them: not known
+    citation, asked = f"LOV-1946-12-13-22 {written}", {"question": "Hva gjelder ved forpleining?"}
+    assert premise_findings(f"Hva sier {citation}?", real, DAY) == []
+    assert check_draft(draft(claim("Kongen kan gi nærmere regler.", citation), **asked), real)[1] == []
+    assert check_draft(draft(claim(f"Etter {written} gjelder en grense.", "LOV-1946-12-13-22 § 6"), **asked), real)[1] == []
+
+
+def test_a_ledd_of_a_section_divided_by_numbers_is_not_said_to_be_missing(tmp_path: Path):
+    real = real_law(tmp_path, WAR_PENSIONS)
+    assert premise_findings("Hva sier LOV-1946-12-13-22 § 6 sjette ledd?", real, DAY) == []
+    assert check_draft(draft(claim("X.", "LOV-1946-12-13-22 § 6 sjette ledd"), question="Hva gjelder?"), real) == (None, ["ledd_not_in_section"])
+
+
+def test_a_part_written_in_brackets_is_a_ledd(tmp_path: Path):
+    bracketed = WAR_PENSIONS
+    for n in "1234":
+        bracketed = bracketed.replace(f">{n}. ", f">({n}) ")
+    assert [s["ledd"] for s in real_law(tmp_path, bracketed).sections.values()] == [4]
 
 
 def test_a_law_that_is_not_in_the_data_is_never_called_repealed(sources: Sources):
