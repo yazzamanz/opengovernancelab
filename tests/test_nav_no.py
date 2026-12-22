@@ -98,6 +98,23 @@ def test_a_redirect_is_not_followed(monkeypatch):
     assert cli.http_get(guides.LIST_PAGE) == (302, b"") and used == [cli._NoRedirect]
 
 
+def test_an_answer_that_is_too_large_is_not_read_whole(monkeypatch):
+    import io
+
+    class Answer(io.BytesIO):
+        status = 200
+
+    class Opener:
+        def open(self, request, timeout):
+            return Answer(b"x" * 50)
+
+    monkeypatch.setattr(cli.urllib.request, "build_opener", lambda *handlers: Opener())
+    assert cli.http_get(guides.LIST_PAGE) == (200, b"x" * 50)
+    monkeypatch.setattr(cli, "MOST_BYTES", 49)
+    with pytest.raises(cli.SourceError, match="more than 49 bytes"):
+        cli.http_get(guides.LIST_PAGE)
+
+
 def test_a_pdf_is_read_whole_with_its_footer_kept_apart_and_its_links():
     read = pdftext.read_pdf(pdf([["Økt råd – «her", "og nå»"], ["Side to"]], footer="Sist oppdatert november 2026", links=[r"https://lovdata.no/x\(1\)"]))
     assert [p.split() for p in read["pages"]] == [["Økt", "råd", "–", "«her", "og", "nå»"], ["Side", "to"]]
@@ -111,6 +128,41 @@ def test_a_pdf_of_another_kind_is_refused_and_no_letter_is_guessed():
             pdftext.read_pdf(bad)
     with pytest.raises(pdftext.NotReadable, match="not in the font's table"):
         pdftext._letters(_Table({3: "a"}), {"Subtype": "Type0", "Encoding": "Identity-H", "ToUnicode": pdftext.Ref(5)})(b"\x00\x04")
+
+
+def _raw(*objects: bytes) -> bytes:
+    return b"%PDF-1.7\n" + b"\n".join(objects) + b"\ntrailer\n<</Root 1 0 R>>\n%%EOF"
+
+
+# Each of these made the reader run for ever or fill the memory (QA on #387).
+HOSTILE = {
+    "a negative length": _raw(b"1 0 obj <</Length -40>> stream\nabc\nendstream endobj"),
+    "a length past the end of the file": _raw(b"1 0 obj <</Length 99999999>> stream\nabc\nendstream endobj"),
+    "a length too large for a number": _raw(b"1 0 obj <</Length " + b"9" * 400 + b">> stream\nabc\nendstream endobj"),
+    "a stream with no end": _raw(b"1 0 obj <</Length 9 0 R>> stream\nabc"),
+    "an object that points at itself": _raw(b"1 0 obj 1 0 R endobj"),
+    "two objects that point at each other": _raw(b"1 0 obj 2 0 R endobj", b"2 0 obj 1 0 R endobj"),
+    "a page tree that holds itself": _raw(b"1 0 obj <</Pages 2 0 R>> endobj", b"2 0 obj <</Type/Pages/Kids[2 0 R]>> endobj"),
+}
+
+
+@pytest.mark.parametrize("name", HOSTILE)
+def test_a_broken_or_hostile_pdf_is_refused_and_never_hangs(name):
+    code = "import sys; from nav_no import pdftext\ntry: pdftext.read_pdf(sys.stdin.buffer.read())\nexcept pdftext.NotReadable: print('refused')"
+    done = subprocess.run([sys.executable, "-c", code], input=HOSTILE[name], capture_output=True, timeout=20, env={"PYTHONPATH": str(ROOT / "core/connectors/nav_no")})
+    assert done.stdout.strip() == b"refused", done.stderr.decode()[-500:]
+
+
+def test_what_a_pdf_unpacks_to_has_a_limit(monkeypatch):
+    monkeypatch.setattr(pdftext, "MOST_UNPACKED", 100_000)
+    assert pdftext.read_pdf(pdf([["kort tekst"]]))["pages"]
+    with pytest.raises(pdftext.NotReadable, match="unpacks to more than"):
+        pdftext.read_pdf(pdf([["a" * 100] for _ in range(300)]))              # many streams, each of them small
+    bomb = zlib.compress(b" " * 5_000_000)
+    file = _raw(b"1 0 obj <</Pages 2 0 R>> endobj", b"2 0 obj <</Type/Page/Contents 3 0 R/Resources<<>>>> endobj",
+                b"3 0 obj <</Filter/FlateDecode/Length %d>> stream\n" % len(bomb) + bomb + b"\nendstream endobj")
+    with pytest.raises(pdftext.NotReadable, match="unpacks to more than"):
+        pdftext.read_pdf(file)
 
 
 class _Table:

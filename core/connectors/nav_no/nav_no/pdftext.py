@@ -22,6 +22,8 @@ _TOKEN = re.compile(rb"""
 _ESCAPES = {b"n": b"\n", b"r": b"\r", b"t": b"\t", b"b": b"\b", b"f": b"\f"}
 # A step down or up of more than this many points is a new line; a smaller one is a raised footnote number.
 _LINE_STEP = 6.0
+# The most bytes one file may unpack to, all its streams together. Nav's three veiledere unpack to less than 2 MB each.
+MOST_UNPACKED = 20_000_000
 
 
 class NotReadable(ValueError):
@@ -111,6 +113,7 @@ class _File:
         self.objects: dict[int, Any] = {}
         self.streams: dict[int, bytes] = {}
         self.root: Any = None
+        self.left = MOST_UNPACKED
         at = 0
         packed = []
         while found := _OBJECT.search(data, at):
@@ -122,6 +125,8 @@ class _File:
             if isinstance(value, dict) and begins:
                 length = value.get("Length")
                 end = begins.end() + int(length) if isinstance(length, float) else data.find(b"endstream", begins.end())
+                if not begins.end() <= end <= len(data):   # a negative length would send the search back, for ever
+                    raise NotReadable("a stream whose length is not in the file")
                 self.streams[number] = data[begins.end():end]
                 at = end
                 if value.get("Type") == "ObjStm":
@@ -143,7 +148,11 @@ class _File:
         self.root = value.get("Root", self.root)
 
     def get(self, value: Any) -> Any:
+        seen: set[int] = set()
         while isinstance(value, Ref):
+            if int(value) in seen:
+                raise NotReadable("pointers that go in a ring")
+            seen.add(int(value))
             value = self.objects.get(int(value))
         return value
 
@@ -153,7 +162,11 @@ class _File:
         for name in filters if isinstance(filters, list) else [filters]:
             if name != "FlateDecode" or self.get(self.objects[number].get("DecodeParms")):
                 raise NotReadable(f"a stream packed with {name}")
-            data = zlib.decompressobj().decompress(data)
+            unpacking = zlib.decompressobj()
+            data = unpacking.decompress(data, self.left + 1)
+            self.left -= len(data)
+            if self.left < 0:
+                raise NotReadable(f"the file unpacks to more than {MOST_UNPACKED} bytes")
         return data
 
     def pages(self) -> list[dict[str, Any]]:
@@ -307,7 +320,7 @@ def read_pdf(data: bytes) -> dict[str, list[Any]]:
         runs = [_page_runs(file, p) for p in pages]
         return {"pages": [_joined(r) for r in runs], "artifacts": [_joined(_page_runs(file, p, artifacts=True)) for p in pages],
                 "links": [_page_links(file, p, r) for p, r in zip(pages, runs, strict=True)]}
-    except (zlib.error, ValueError, KeyError, IndexError, TypeError, AttributeError, RecursionError) as error:
+    except (zlib.error, ValueError, ArithmeticError, LookupError, TypeError, AttributeError, RecursionError, MemoryError) as error:
         if isinstance(error, NotReadable):
             raise
         raise NotReadable(f"{type(error).__name__}: {error}") from error

@@ -41,7 +41,7 @@ On 22 Dec 2026, with that day's packs from Lovdata, the three veiledere gave 60 
 
 ## Reading the PDFs
 
-`pdftext.py` reads PDFs made by Microsoft Word with the standard library, so the build needs no new dependency. A file of another kind stops the run with a reason; no letter is guessed. On 22 Dec 2026 its text was the same as `pdftotext`'s, letter for letter without spaces, on all 51 pages, apart from page headers and footers, which it keeps apart.
+`pdftext.py` reads PDFs made by Microsoft Word with the standard library, so the build needs no new dependency. A file of another kind stops the run with a reason; no letter is guessed. So does a broken or hostile file: a length that is not in the file, pointers in a ring, or more than 20 MB when unpacked. On 22 Dec 2026 its text was the same as `pdftotext`'s, letter for letter without spaces, on all 51 pages, apart from page headers and footers, which it keeps apart.
 
 ## Licence and limits
 
