@@ -94,6 +94,15 @@ def test_the_banner_is_the_kommuneleders_own(used: dict):
 
 
 @needs_chrome
+def test_the_roles_are_buttons_on_the_start_page_and_the_same_choice_as_in_the_header(used: dict):
+    """The owner did not find the roles on a phone, where "Vis som" lies behind "Meny" (22 Dec 2026)."""
+    roles = used["roles"]
+    assert roles["names"] == ["Alle", "Kommuneleder", "Utreder", "Høringsinstans", "Stortingsrådgiver", "Næringsrådgiver", "Kommunejurist", "Skjemaeier"] and roles["before"]
+    assert roles["start"]["pressed"] == ["Alle"] and roles["start"]["header"] == "" and roles["start"]["banner"] is None
+    assert roles["chosen"] == {"pressed": ["Kommuneleder"], "header": "kommuneleder", "focus": "rolle-kommuneleder", "banner": "Kommuneleder · arbeidsflate"}
+
+
+@needs_chrome
 def test_an_areas_kommuner_are_the_shared_table_ordered_by_name(used: dict):
     area = used["area"]
     assert area["heads"][:3] == ["Kommune", "Netto", "Andel av netto driftsutgifter"] and [r[0] for r in area["rows"]] == ["Alstahaug", "Oslo"]

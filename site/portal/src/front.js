@@ -100,6 +100,15 @@ const lens = () => (ROLES[keep.get("rolle")] ? keep.get("rolle") : "");
   pick.value = lens();
   pick.addEventListener("change", () => { keep.set("rolle", pick.value); if (location.hash.replace(/^#/, "") === "") route(); else location.hash = ""; });
 }
+// The roles as buttons on the start page. On a phone "Vis som" lies behind "Meny", and a reader who did not open the menu never
+// saw that there are roles (the owner, 22 Dec 2026). The buttons and "Vis som" are one choice; the keyboard stays on the button pressed.
+function roleChoice() {
+  const now = lens(), choose = key => { keep.set("rolle", key); document.getElementById("vis-som").value = key; route(); const b = document.getElementById("rolle-" + (key || "alle")); if (b) b.focus({ preventScroll: true }); };
+  return el("section", { class: "roles", "aria-labelledby": "roller-tittel" }, el("h2", { class: "small", id: "roller-tittel" }, "Hvem er du?"),
+    el("p", { class: "soft" }, "Velg en rolle, så står oppgavene dine først. Ingenting blir skjult."),
+    el("div", { role: "group", "aria-labelledby": "roller-tittel" }, [["", "Alle"], ...Object.entries(ROLES).map(([key, r]) => [key, r.name])].map(([key, name]) =>
+      el("button", { type: "button", id: "rolle-" + (key || "alle"), "aria-pressed": String(key === now), onclick: () => choose(key) }, name))));
+}
 // A task as the start page shows it (issue #299): what the reader wants to do, whether it can be used or is a first draft,
 // the way in, and what it does not cover. The limits stand with the task, so nothing is promised that the page behind does not hold.
 const taskItem = c => el("li", { class: "task" }, el("h4", {}, c.title, " ", c.draft ? el("span", { class: "tag draft" }, "Første utkast") : el("span", { class: "tag ok" }, "Kan brukes")),
@@ -152,13 +161,14 @@ async function home() {
       el("p", { class: "overline" }, "Åpen kunnskapsgraf over norsk regelverk · beta"),
       el("h1", {}, "Se hva en lovbestemmelse henger sammen med."),
       el("p", { class: "lead" }, "Lovgraf Norge kobler gjeldende lover og sentrale forskrifter sammen, paragraf for paragraf. Alt er lest fra åpne kilder, og hver side viser hvor opplysningene kommer fra.")),
+    roleChoice(),   // before the search, so that a phone shows it on the first screen; the header has a search field above it
     startSearch("start-q", EXAMPLES),
     seenList(),   // straight after the search, where a reader who comes back sees it without scrolling
     as ? el("section", { class: "block", id: "bruk", "aria-labelledby": "mine-tittel" }, el("p", { class: "overline" }, "For " + as.name.toLowerCase()), el("h2", { id: "mine-tittel" }, "Oppgavene dine først"),
       el("ul", { class: "tasks" }, mine.map(taskItem))) : null,
     el("section", { class: "block", id: as ? "annet" : "bruk", "aria-labelledby": "bruk-tittel" },
       el("h2", { id: "bruk-tittel" }, as ? "Alt annet du kan gjøre" : "Dette kan du gjøre nå"),
-      as ? null : el("p", { class: "soft" }, "Oppgavene står under det de gjelder. Med «Vis som» øverst kan du få oppgavene for din rolle først: kommuneleder, utreder, høringsinstans og flere."),
+      as ? null : el("p", { class: "soft" }, "Oppgavene står under det de gjelder. Velger du en rolle over, står oppgavene for den først."),
       taskGroups(rest, FIRST_THING[role])),
     el("p", { class: "soft" }, "Tallene fra datagrunnlaget, kildene og det vi arbeider med, står under ", link("om-dataene", "Om dataene"), "."));
   let body = null;

@@ -174,6 +174,9 @@
   .card .go { font-weight: 500; }
   .card.later { background: var(--panel); }
   /* the start page (issue #299): the search, then the tasks under the thing each is about */
+  .roles { margin: 22px 0 8px; } .roles h2 { margin: 0 0 2px; } .roles p { margin: 0 0 10px; }
+  .roles div { display:flex; flex-wrap: wrap; gap: 8px; } .roles button { min-height: 44px; padding: 8px 14px; border-radius: 999px; }
+  .roles button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
   .startsearch { display:flex; flex-wrap: wrap; gap: 8px; align-items: end; max-width: 52rem; margin: 18px 0 8px; }
   .startsearch label { flex-basis: 100%; font-weight: 500; } .startsearch input[type=search] { flex: 1 1 16rem; min-height: 56px; font-size: 1.15rem; }
   .startsearch button { min-height: 56px; padding-left: 26px; padding-right: 26px; background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
