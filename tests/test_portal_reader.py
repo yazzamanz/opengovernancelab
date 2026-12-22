@@ -298,7 +298,7 @@ def test_the_explorer_shows_a_section_among_its_relations_with_no_example_figure
     assert "utviklet av en privatperson, Jan Eivind Raa Danielsen, som et personlig initiativ" in page and "Takk til Aker ASA for tokens til å bygge løsningen." in page
     assert "ikke en offentlig tjeneste" in page and "fra andre dokumenter lander i sin tur" in page and "Hva henger sammen med " in page
     assert 'body.data.tables.some(t => t.table === "form")' in page and "foot(body, register)" in page   # the front page's footer names the register
-    assert "function focusGraph(" in page and 'role: "group"' in page and "Det samme står som lister under" in page
+    assert "function focusGraph(" in page and 'role: "group"' in page and "Det samme står som lister på siden" in page
     assert 'id: "liste-" + key' in page and "function trailBar()" in page and "function seen()" in page   # the history is "Sist sett" on the start page (#299)
     assert "Den sier hva som er knyttet til bestemmelsen, ikke hva en endring vil bety." in page
     assert "Ikke med i tellingen: rundskriv, rettsavgjørelser, forarbeider, og tjenester og skjemaer for innbyggere og i kommunene." in page
@@ -411,11 +411,11 @@ def test_a_service_types_page_gives_the_laws_own_text_and_the_regulations_under_
     """What can be read from the source (the owner, 21 Dec 2026: the text describing the service and its rules was not to
     be found): the page of a service type quotes each section it is read from and lists what is issued under it."""
     page = portal_page(ROOT / "site" / "portal")
-    assert '"Lovteksten i paragrafene tjenesten er lest ut av"' in page and 'el("div", { class: "text" }, r.section.text)' in page
-    assert "Prosjektet har ikke skrevet om eller oppsummert noe." in page                      # the law's words, not the project's
+    assert '"Lovteksten i disse paragrafene"' in page and 'el("div", { class: "text" }, r.section.text)' in page
+    assert "Vi har ikke skrevet om eller kortet ned noe." in page                      # the law's words, not the project's
     # QA on PR 173: the heading claims no more than the page holds, and only a basis stated in a regulation's header is listed as one
-    assert "Krav til tjenesten kan også stå i andre paragrafer og i forskrifter som ikke vises her." in page and "Hva loven sier om tjenesten" not in page and "kravene til tjenesten står" not in page
-    assert "under.filter(issuedUnder)" in page and "Forskrifter som oppgir paragrafen som hjemmel (" in page
+    assert "Det kan stå krav til tjenesten i andre paragrafer og forskrifter også. De vises ikke her." in page and "Hva loven sier om tjenesten" not in page and "kravene til tjenesten står" not in page
+    assert "under.filter(issuedUnder)" in page and "Forskrifter som er gitt med hjemmel i denne paragrafen (" in page
     assert "Det kan være en omtale av paragrafen og ikke bestemmelsens egen hjemmel:" in page
     assert "rundskriv og veiledere, som ofte sier mest om hvordan kravene skal forstås. " in page                              # and what of them is read in: test_rundskriv_comments_portal.py
     assert '"Les lovteksten")' in page and "Les lovteksten og kravene" not in page                                               # the way in from the kommune page
@@ -429,7 +429,7 @@ def test_a_service_types_page_lists_the_rest_of_each_chapter_without_giving_it_a
     assert '"Resten av kapitlene paragrafene står i"' in block and "chapterBlock(t)," in page
     assert "De andre har ingen rolle fra prosjektet; les teksten selv." in block
     assert '"Ikke med her: paragrafene utenfor kapitlene som er listet nedenfor ("' in page   # the note above no longer says the whole rest of the law is left out
-    assert 's.basis_roles.length ? el("span", { class: "tag", style: "margin-left:8px" }, "lest som "' in block   # a role only where the draft gives one
+    assert 's.basis_roles.length ? el("span", { class: "tag", style: "margin-left:8px" }, "handler om "' in block   # a role only where the draft gives one
     assert 'c.outside_chapters ? "paragrafene som ikke står i et kapittel"' in block and "Uten kapittel" not in block
 
 
