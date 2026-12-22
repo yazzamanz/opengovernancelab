@@ -60,7 +60,9 @@ Read three numbers first:
 Each task has a pass mark a person can judge in a minute. Do them after each deploy (issue #226). Do not send the feedback form during a test: it opens a public issue.
 
 **P-1 Kommunedirektør: "What must my kommune do in helse og omsorg?"** (R-01)
-From the page for one kommune, find the duties in helse- og omsorgstjenesteloven. Pass: the list shows section numbers that link to Lovdata, says how it was made and that a person has not checked every row, and § 3-2 is on it.
+From the page for one kommune, find the duties in helse- og omsorgstjenesteloven. Pass: the list shows section numbers, each leads on to the law at Lovdata (from the list or from the section's own page), the list says how it was made and that a person has not checked every row, and § 3-2 is on it.
+
+*Changed 22 Dec 2026.* The pass mark first asked for "section numbers that link to Lovdata". The data holds Lovdata's address for each law and regulation (its ELI) and none for a single section, so that could only be met by building an address the data does not have. Decided by the operator session on 22 Dec 2026, on the owner's delegation: the mark is "leads to the law at Lovdata". A link per section comes only if Lovdata's open packs turn out to carry what its addresses are built from; no request is made to lovdata.no pages to find out.
 
 **P-2 Byggesaksleder: "Do we meet the supervision duty?"** (R-06, #215)
 Find plan- og bygningsloven § 25-1 and the KOSTRA figure for byggtilsyn for one kommune. Pass: the section, the table number (13124 or its successor) and the year of the figure are on one page. Menon 2022 found 36.7 per cent of kommuner reported no time spent on supervision in 2020; the page should make that kind of gap visible.
@@ -69,10 +71,37 @@ Find plan- og bygningsloven § 25-1 and the KOSTRA figure for byggtilsyn for one
 Search for barnevernloven § 4-5 (1992). Pass: the portal says the law is replaced and points to barnevernsloven (2021), or says plainly that it cannot.
 
 **P-4 Utreder in a ministry: "Who is hit if we change this section?"** (R-09, R-10)
-Pick forvaltningsloven § 28. Pass: in under ten minutes the adviser finds the laws and regulations that refer to it, and the kommune cost tables that bear on the area, without leaving the portal.
+Two sections. Helse- og omsorgstjenesteloven § 3-2, in a sector: its page leads to the service area it is tied to, where the kommune cost tables are. Forvaltningsloven § 28: in under ten minutes the adviser finds the laws and regulations that refer to it without leaving the portal, and the page says plainly that the data ties the section to no service area, so that the missing cost is not read as "none".
+
+*Changed 22 Dec 2026.* The pass mark first asked for "the kommune cost tables that bear on the area" from forvaltningsloven § 28 alone. That could not be met: the data ties that section to no service area, and a cost table set beside it would be a measured figure saying something it does not (AGENTS.md rule 5). The operator session decided that the mark should change and not the data; the owner had told the UI session to take open questions to the team. QA, reviewing PR #406, judged the same and asked for an example in a sector. Both are here. The page says only what the data holds: it does not call § 28 a general rule, which is a legal reading.
 
 **P-5 Any user: "Was this written by a model?"** (R-12)
 Open any summary or proposal text. Pass: it says it was made by AI and has not been checked by a person, where that is so.
+
+## The persona tasks as a script
+
+`scripts/persona_tasks.mjs` walks P-1 to P-5 in a browser and judges each against its pass mark (issue #405):
+
+```
+node scripts/persona_tasks.mjs https://forvaltningstvilling.netlify.app            # the live site
+node scripts/persona_tasks.mjs https://forvaltningstvilling.netlify.app --page site/portal   # this checkout's page over the live data
+```
+
+Each task is a few checks. A check is `ok`, `FAIL` or `not judged` (the program could not get far enough to look), and says what it saw. A task passes only when every check is ok; "not judged" is never a pass. The script only reads: it sends no form, and a request to any other host is stopped, so the link to Lovdata is read and never followed. It needs Playwright where it is run.
+
+A program reads words on a page. A pass means the pass mark's own words are met; it does not say that a kommunedirektør finds the page useful. A person still does the tasks (#226).
+
+**First run, 22 Dec 2026**, main at `d33b5eb` over the live site's data: 1 of 5 tasks pass.
+
+| Task | Verdict | What fails |
+| --- | --- | --- |
+| P-1 | FAIL | Three of four checks hold: a kommune's page links to the duty candidates, § 3-2 is on the list for helse- og omsorgstjenesteloven, and the page says no row is validated. Neither the list nor the section's page leads to the law at Lovdata. |
+| P-2 | FAIL | Plan- og bygningsloven § 25-1 is found. Its page names no KOSTRA table and no year. |
+| P-3 | FAIL | The search for barnevernloven § 4-5 gives 24 hits from the word search. Its answer to the citation does not say the 1992 law is replaced, and does not say that it cannot. |
+| P-4 | FAIL | Helse- og omsorgstjenesteloven § 3-2 leads to its service area. Forvaltningsloven § 28 is found and 135 documents that refer to it are counted, but its page does not say that the data ties it to no service area. By the first wording of the mark it failed too, and could not have passed. |
+| P-5 | ok | A service type's page says its reasoning was written by a KI session, and "Ikke validert". One page is sampled, and the two are found on the same page, not tied to the same text. |
+
+The figures are the script's reading on that day and are not kept up to date here; run it to see today's.
 
 ## Limits
 

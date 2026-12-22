@@ -10,6 +10,7 @@ from pathlib import Path
 from .build import Build, BuildFailed, Input, publish
 from .store import load
 
+KOR = "Kilde: Brønnøysundregistrene, Kommunalt rapporteringsregister"
 BRREG = "Kilde: Brønnøysundregistrene, Oppgaveregisteret. Lisensen for dette datasettet er ikke bekreftet av utgiveren."
 LOVTIDEND = "Kilde: Lovdata, Norsk Lovtidend avd. I (Lovdatas åpne data)."
 STORTINGET = "Kilde: Stortinget, data.stortinget.no (NLOD)."
@@ -21,7 +22,7 @@ LOVDATA = "Inneholder data under Norsk lisens for offentlige data (NLOD 2.0) til
 
 def _build(args: argparse.Namespace) -> int:
     # The steps read the sources and need the parser; loading and serving a build do not, so they are imported here.
-    from .steps import changedsections, changes, duties, euacts, forms, kostrafunctions, lawcases, lawgraph, modeltext, origin, reporting, rundskrivcomments, screening, servicecosts, services, supervision
+    from .steps import changedsections, changes, duties, euacts, forms, inforcedecrees, kor, kostrafunctions, lawcases, lawgraph, modeltext, origin, reporting, rundskrivcomments, screening, servicecosts, services, supervision
 
     steps = [lawgraph.run, euacts.run, changes.run]
     if args.forms or args.form_links:
@@ -45,6 +46,11 @@ def _build(args: argparse.Namespace) -> int:
         inputs.append(Input(name=origin.INPUT, path=str(args.law_origin), source="lovdata-lovtidend", licence="NLOD-2.0 (not stated for these files by the publisher)",
                             licence_verified=False, attribution=LOVTIDEND, content_sha256=origin.records_sha256(args.law_origin), sha256_covers=origin.COVERS))
         steps.append(origin.run)
+    if args.in_force_decrees:
+        # The same open packs of Norsk Lovtidend: the regulations that set a law in force (issue #283).
+        inputs.append(Input(name=inforcedecrees.INPUT, path=str(args.in_force_decrees), source="lovdata-lovtidend", licence="NLOD-2.0 (not stated for these files by the publisher)",
+                            licence_verified=False, attribution=LOVTIDEND, content_sha256=inforcedecrees.records_sha256(args.in_force_decrees), sha256_covers=inforcedecrees.COVERS))
+        steps.append(inforcedecrees.run)
     if args.law_cases and not args.law_origin:
         print("--law-cases needs --law-origin: a case is set next to the act Lovtidend names for its law decision", file=sys.stderr)
         return 2
@@ -87,6 +93,16 @@ def _build(args: argparse.Namespace) -> int:
         steps.append(duties.run)
         steps.append(reporting.run)  # reads the marked sentences of the duty candidates
         steps.append(supervision.run)  # reads the law graph itself, and is set beside the duty candidates
+    if args.kor_duties or args.kor_links:
+        if not (args.kor_duties and args.kor_links and args.duties):
+            print("--kor-duties and --kor-links go together, and with --duties: each basis is set beside the duty candidates", file=sys.stderr)
+            return 2
+        # The licence flag is the connector's: true only when it read Brønnøysundregistrene's own statement of NLOD 2.0 for this register in the same run.
+        licence, verified = kor.licence_of(args.kor_duties)
+        for name, path in ((kor.DUTIES, args.kor_duties), (kor.LINKS, args.kor_links)):
+            inputs.append(Input(name=name, path=str(path), source="brreg-kor", licence=licence, licence_verified=verified,
+                                attribution=KOR if verified else KOR + ". Lisensen for dette datasettet er ikke bekreftet av utgiveren.", content_sha256=kor.records_sha256(path), sha256_covers=kor.COVERS))
+        steps.append(kor.run)
     if args.rundskriv_comments:
         # Helsedirektoratet's comments to the sections of the laws it publishes "med kommentarer". The directorate states NLOD for
         # the content of its open data APIs; these are ordinary web pages, so the licence is not marked as verified (rule 6). The
@@ -95,7 +111,14 @@ def _build(args: argparse.Namespace) -> int:
                             licence="NLOD (as Helsedirektoratet states it for its open data; not marked verified for these pages)",
                             licence_verified=False, attribution="Kilde: Helsedirektoratet",
                             content_sha256=rundskrivcomments.records_sha256(args.rundskriv_comments), sha256_covers=rundskrivcomments.COVERS))
-        steps.append(rundskrivcomments.run)
+    for publisher, path in ((rundskrivcomments.UDIR, args.udir_guidance), (rundskrivcomments.NAV, args.nav_guides),
+                            (rundskrivcomments.NAV_STATEMENTS, args.nav_statements)):
+        if path:
+            # Rundskriv and veiledere that name sections (issue #152). The owner gave these sources his yes on 21 December 2026 (issue #191).
+            inputs.append(Input(name=publisher.input, path=str(path), source=publisher.source, licence=publisher.licence, licence_verified=publisher.licence_verified,
+                                attribution=publisher.attribution, content_sha256=rundskrivcomments.records_sha256(path), sha256_covers=rundskrivcomments.COVERS))
+    if args.rundskriv_comments or args.udir_guidance or args.nav_guides or args.nav_statements:
+        steps.append(rundskrivcomments.run)  # one table for all of them
     if args.model_drafts:
         # Texts a language model wrote earlier, each let in only through the gate (issue #256). They are marked as AI and
         # unreviewed; no model is called here. No publisher states a licence for the file, so it is not marked as verified (rule 6).
@@ -188,7 +211,10 @@ def main(argv: list[str] | None = None) -> int:
     build.add_argument("--forskrifter", type=Path, required=True, help="Lovdata's pack of current central regulations")
     build.add_argument("--forms", type=Path, help="oppgaveregisteret_forms.jsonl from the connector oppgaveregisteret")
     build.add_argument("--form-links", type=Path, help="service_law_links_asserted.jsonl: the forms' stated legal bases, looked up in the packs")
+    build.add_argument("--kor-duties", type=Path, help="kor_duties.jsonl from python -m kor duties")
+    build.add_argument("--kor-links", type=Path, help="service_law_links_asserted.jsonl: the legal bases KOR states, looked up in the packs")
     build.add_argument("--law-origin", type=Path, help="law_origin.jsonl from python -m lovtidend origin, run on Lovdata's packs of Norsk Lovtidend avd. I")
+    build.add_argument("--in-force-decrees", type=Path, help="in_force_decrees.jsonl from python -m lovtidend in-force, run on the same packs")
     build.add_argument("--law-cases", type=Path, help="the stortinget_law_cases_{session}.jsonl files of python -m stortinget law-cases, put together in one file")
     build.add_argument("--service-area-links", type=Path, help="group_links.jsonl from core/ontology/lab/run_kommune_groups.py: sections set next to service areas, unreviewed")
     build.add_argument("--kommune-costs", type=Path, help="kommune_service_costs.jsonl from core/ontology/lab/run_kommune_costs.py: KOSTRA accounts and users per service area")
@@ -197,6 +223,9 @@ def main(argv: list[str] | None = None) -> int:
     build.add_argument("--kostra-functions", type=Path, help="ssb_kostra_function_totals.jsonl from python -m ssb_pxweb function-totals: the whole country's spending per KOSTRA function")
     build.add_argument("--duties", type=Path, help="kommune_duty_sections.jsonl from python -m ogl_ontology.duties, run on the same graph")
     build.add_argument("--rundskriv-comments", type=Path, help="helsedirektoratet_commentaries.jsonl from python -m helsedirektoratet commentaries")
+    build.add_argument("--udir-guidance", type=Path, help="udir_guidance.jsonl from python -m udir guidance")
+    build.add_argument("--nav-guides", type=Path, help="nav_guides.jsonl from python -m nav_no guides")
+    build.add_argument("--nav-statements", type=Path, help="nav_statements.jsonl from python -m nav_no statements")
     build.add_argument("--model-drafts", type=Path, help="a file of texts a language model wrote, one JSON object per line; each is checked by ogl_publish.modeltext")
     build.add_argument("--retrieved-at", help="when the packs were fetched")
     build.add_argument("--out", type=Path, required=True, help="the folder that holds builds")

@@ -628,9 +628,12 @@ def test_pack_smoke_counts(nlod_pack: Path):
     assert result.stdout.strip(), result.stderr[-2000:]
     summary = json.loads(result.stdout)
     assert summary["validation_fail"] == 0
-    assert summary["ok"] == 767
-    assert summary["total"] == 767
-    assert summary["sections_extracted"] == 29100
+    # The packs of 22 Dec 2026 against those of 19 Dec (issue #392): 15 new acts, all of 21 Dec 2026, and none gone, so
+    # 767 files became 782. The 58 new sections are the 43 in those acts and 15 that they put into older laws:
+    # 8 in LOV-2024-01-12-1 (chapter 8), 4 in LOV-2026-06-19-41, 2 in LOV-2020-04-17-29 and 1 in LOV-2020-04-24-31.
+    assert summary["ok"] == 782
+    assert summary["total"] == 782
+    assert summary["sections_extracted"] == 29158
     assert summary["zero_or_input_fail"] == 0
     assert summary["other_fail"] == 0
 
