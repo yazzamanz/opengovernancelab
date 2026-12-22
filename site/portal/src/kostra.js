@@ -42,7 +42,7 @@ async function kostraFunctionsView(shown) {
     el("p", {}, el("strong", {}, "Dette er en telling i kroner, ikke en poengsum."), " Tallene er kommunenes regnskap, ikke budsjett, og sier ikke hva en tjeneste koster: en funksjon kan romme flere tjenester. Funksjonene står etter netto driftsutgifter, størst først."),
     el("p", {}, "Kilde: Statistisk sentralbyrå, tabell 12367", updated ? " (oppdatert av SSB " + day(updated) + ")" : "", ". ",
       source ? el("a", { href: source, rel: "noopener" }, "Tallene slik de ble hentet") : null),
-    el("p", {}, el("span", { class: "tag draft" }, "Første utkast"), " Koblingen fra en funksjon til en tjenestetype er prosjektets eget utkast. ", notReviewed(), " ",
+    el("p", {}, el("span", { class: "tag draft merke-utkast" }, "Første utkast"), " Koblingen fra en funksjon til en tjenestetype er prosjektets eget utkast. ", notReviewed(), " ",
       link("service-types", "Se alle tjenestetypene")),
     caveats(body),
     el("section", { class: "group" }, el("h2", { class: "small" }, "Funksjonene (" + number(rows.length) + " av " + number(functions.length) + ")"),
