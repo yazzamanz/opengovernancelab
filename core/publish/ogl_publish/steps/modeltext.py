@@ -5,7 +5,8 @@ that passes is one row of ``model_text``. A draft that fails one check is left o
 its id and the reasons, never its words. A draft that is not marked as rule 4 in AGENTS.md asks stops the build.
 
 ``guard`` runs last in every build, with or without drafts: a table that carries ``generated_by`` is text or a value a
-model made, and only ``model_text`` may, so a later step cannot take model text past the gate.
+model made, and only ``model_text`` may, so a later step cannot take model text past the gate. The one exception is ``COUNTS_BY_A_MODEL``: the tables of the
+accuracy count (issue #198), which hold answers from fixed lists and no sentence. Their own step checks that.
 """
 
 from __future__ import annotations
@@ -19,6 +20,7 @@ from typing import Any
 from ..build import Build
 from ..modeltext import OUTCOMES, REVIEW_STATUS, Sources, check_draft, mark, marking_faults
 from ..tables import Column, Table
+from . import accuracy
 
 INPUT = "model_drafts"
 
@@ -40,6 +42,7 @@ MODEL_TEXT = Table(
         Column("mark", nullable=False, description="the words that stand beside the text wherever it is shown: AI wrote it, model, date, not validated"),
     ))
 TABLES = (MODEL_TEXT,)
+COUNTS_BY_A_MODEL = tuple(t.name for t in accuracy.TABLES if any(c.name == "generated_by" for c in t.columns))
 
 
 def run(build: Build, options: Mapping[str, Any]) -> None:
@@ -80,5 +83,5 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
 
 
 def guard(build: Build, options: Mapping[str, Any]) -> None:
-    build.check_none("model text: no table but model_text carries generated_by, so none goes past the gate",
-                     sorted(name for name, table in build.tables.items() if name != MODEL_TEXT.name and any(c.name == "generated_by" for c in table.columns)))
+    build.check_none("model text: no table but model_text and the accuracy count carries generated_by, so none goes past the gate",
+                     sorted(name for name, table in build.tables.items() if name not in (MODEL_TEXT.name, *COUNTS_BY_A_MODEL) and any(c.name == "generated_by" for c in table.columns)))
