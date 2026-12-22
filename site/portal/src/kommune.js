@@ -102,8 +102,8 @@ function aheadOf(whole, name, areas, own) {
     el("p", {}, "SSBs framskriving av innbyggere, ikke kommunens egen. Den er usikker, og mest for små kommuner. Tallene sier hvor mange innbyggerne kan bli. De sier ikke hva budsjettet blir."), people,
     people ? el("p", { class: "soft" }, "Barn under ett år er bare med i «Alle».") : null, money);
 }
-const notKnown = name => el("section", { class: "group take-away-here", id: "k-vet-ikke" }, el("h2", { class: "small" }, "Dette vet siden ikke"),
-  el("ul", {}, ["Om " + name + " oppfyller kravene i lovene.", "Hva statlige tilsyn har funnet i " + name + ".", "Kommunens budsjett og økonomiplan.", "Hvordan " + name + " ligger an mot sin KOSTRA-gruppe.", "Hva det koster å gjøre det loven krever som et minimum."].map(t => el("li", {}, t))),
+const notKnown = (name, said) => el("section", { class: "group take-away-here", id: "k-vet-ikke" }, el("h2", { class: "small" }, "Dette vet siden ikke"),
+  el("ul", {}, ["Om " + name + " oppfyller kravene i lovene.", "Hva statlige tilsyn har funnet i " + name + ".", said ? "Kommunens budsjett og økonomiplan som tall år for år. Det oppsummeringen fra KI sier om dem, er lest i kommunens egne dokumenter." : "Kommunens budsjett og økonomiplan. Oppsummeringen fra KI, som leser slike dokumenter, er foreløpig bare skrevet for noen få kommuner.", "Hvordan " + name + " ligger an mot sin KOSTRA-gruppe.", "Hva det koster å gjøre det loven krever som et minimum."].map(t => el("li", {}, t))),
   el("p", {}, "Siden kan ikke brukes som bevis på at kommunen følger loven."));
 
 // ---- which kommune a place is in. The browser gives the place, and the boundaries are a file beside the page (Kartverket, read when the

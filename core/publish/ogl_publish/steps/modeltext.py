@@ -5,7 +5,8 @@ that passes is one row of ``model_text``. A draft that fails one check is left o
 its id and the reasons, never its words. A draft that is not marked as rule 4 in AGENTS.md asks stops the build.
 
 ``guard`` runs last in every build, with or without drafts: a table that carries ``generated_by`` is text or a value a
-model made, and only ``model_text`` may, so a later step cannot take model text past the gate.
+model made, and only the tables in ``GATED`` may, each of which has a gate of its own, so a later step cannot take model
+text past a gate.
 """
 
 from __future__ import annotations
@@ -79,6 +80,9 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     }
 
 
+GATED = {MODEL_TEXT.name: "ogl_publish.modeltext", "kommune_brief": "ogl_publish.kommunebrief"}   # table -> the gate in front of it
+
+
 def guard(build: Build, options: Mapping[str, Any]) -> None:
-    build.check_none("model text: no table but model_text carries generated_by, so none goes past the gate",
-                     sorted(name for name, table in build.tables.items() if name != MODEL_TEXT.name and any(c.name == "generated_by" for c in table.columns)))
+    build.check_none("model text: no table but model_text and kommune_brief carries generated_by, so none goes past a gate",
+                     sorted(name for name, table in build.tables.items() if name not in GATED and any(c.name == "generated_by" for c in table.columns)))

@@ -177,6 +177,7 @@
   table.areas .law a { display: inline-block; min-width: 24px; min-height: 24px; }
   .figures caption { text-align: left; color: var(--soft); font-size: .9rem; padding: 0 0 6px; }
   .figures th div.soft, .figures td div.soft { font-size: .84rem; }
+  @media (max-width: 60rem) { table.rows.areas thead th { white-space: normal; } table.rows.areas th, table.rows.areas td { padding: 10px 6px; } }   /* a tablet: the heads fold before the page grows wider than the screen */
   @media (max-width: 46rem) {
     .tabs.row { flex-wrap: nowrap; overflow-x: auto; margin-right: -20px; padding: 3px 20px 6px 3px; } .tabs.row button { flex: none; } .figures th, .figures td { padding: 6px 4px; } .figures { font-size: .88rem; } .figures th[scope=row] { overflow-wrap: anywhere; hyphens: auto; } .figures thead th:not(:first-child) { white-space: normal; }
     table.areas tbody td.law { display: inline-block; margin-right: 14px; line-height: 44px; vertical-align: top; } table.areas tbody th a { font-size: 1.15rem; }
@@ -392,6 +393,19 @@
   .o-seg label:first-child{border-radius:22px 0 0 22px}.o-seg label:last-child{border-radius:0 22px 22px 0}
   .o-seg label:has(:checked){background:var(--accent);color:var(--on-accent)}
   .o-honest{flex:1 1 26em;font-size:.92rem;color:var(--soft);line-height:1.5}
+  /* What AI has written (AGENTS.md, rule 4): the one box with a dashed border and a tinted head row, so that it is known by its shape and
+     its words, not by colour alone. Nothing else may look like it. */
+  .ki{border:2px dashed var(--accent);border-radius:8px;margin:14px 0 36px;overflow:clip}
+  .ki-head{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;margin:0;max-width:none;padding:10px 20px;background:var(--tint);border-bottom:2px dashed var(--accent)}
+  .ki-body{padding:18px 20px 14px} .ki h2{font-size:clamp(1.55rem,3.4vw,2.2rem);font-weight:650;letter-spacing:-.02em;line-height:1.15;margin:0 0 8px;max-width:26em;text-wrap:balance}
+  .ki-under{margin-bottom:12px} .ki-points{list-style:none;padding:0;margin:0 0 14px;max-width:72ch} .ki-points li{padding:10px 0;border-top:1px solid var(--line)}
+  .ki .ki-kind{margin:0 4px 0 0;background:none;color:var(--ink);border:1px solid var(--soft)} .ki .ki-analyse{border-style:dashed} .ki .ki-forslag{border-style:dotted;border-width:2px}
+  .ki-refs{font-size:.85rem;white-space:normal} .ki-refs a{display:inline-block;padding:2px 3px}
+  .ki-top,.ki-parts{display:grid;gap:8px 48px} .ki h3{font-size:1.15rem;font-weight:600;margin:16px 0 6px}
+  .ki details{border-top:1px solid var(--line)} .ki summary{cursor:pointer;min-height:44px;padding:10px 0} .ki summary strong{font-weight:500} .ki-when{display:block;font-size:.9rem;color:var(--soft)}
+  .ki summary>span{display:inline-block;vertical-align:top;max-width:calc(100% - 1.6em)} .ki-in{padding:0 0 10px 18px} .ki-in p{margin-bottom:8px}
+  .ki-options{list-style:none;padding:0;margin:0} .ki-options li{border-left:3px solid var(--line);padding:2px 0 2px 14px;margin:0 0 14px} .ki-facts li{margin-bottom:8px;overflow-wrap:anywhere} .ki-foot{margin:18px 0 0}
+  @media (min-width:60rem){.ki-head{padding:10px 28px}.ki-body{padding:24px 28px 16px}.ki-top{grid-template-columns:7fr 5fr;align-items:start}.ki-top h3{margin-top:10px}.ki-parts{grid-template-columns:repeat(3,1fr);gap:8px 36px;align-items:start}}
   .o-sec{padding-top:52px} .o-sec>h2{font-size:clamp(1.5rem,3vw,1.9rem)} .o-sec>p{max-width:62ch;margin-top:6px;color:var(--soft)}
   .o-two{display:grid;gap:44px 56px;margin-top:14px}
 

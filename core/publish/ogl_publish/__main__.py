@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 
 from .build import Build, BuildFailed, Input, publish
+from .kommunebrief import BRIEFS
 from .store import load
 
 KOR = "Kilde: Brønnøysundregistrene, Kommunalt rapporteringsregister"
@@ -17,12 +18,13 @@ STORTINGET = "Kilde: Stortinget, data.stortinget.no (NLOD)."
 SSB = "Kilde: Statistisk sentralbyrå, KOSTRA (tabell 12367, 12364, 12143, 14522, 11980, 12275, 12003) og befolkning."
 FDK = "Kilde: Digitaliseringsdirektoratet, Felles datakatalog (data.norge.no)."
 DRAFTS = "Utkast skrevet av en språkmodell, med sitater fra Lovdatas data."
+WRITTEN_BRIEFS = "Oppsummeringer skrevet av en språkmodell, fra tallene i bygget og navngitte offentlige kilder."
 LOVDATA = "Inneholder data under Norsk lisens for offentlige data (NLOD 2.0) tilgjengeliggjort av Stiftelsen Lovdata."
 
 
 def _build(args: argparse.Namespace) -> int:
     # The steps read the sources and need the parser; loading and serving a build do not, so they are imported here.
-    from .steps import changedsections, changes, duties, euacts, forms, inforcedecrees, kor, kostrafunctions, lawcases, lawgraph, modeltext, origin, reporting, rundskrivcomments, screening, servicecosts, services, supervision
+    from .steps import changedsections, changes, duties, euacts, forms, inforcedecrees, kommunebrief, kor, kostrafunctions, lawcases, lawgraph, modeltext, origin, reporting, rundskrivcomments, screening, servicecosts, services, supervision
 
     steps = [lawgraph.run, euacts.run, changes.run]
     if args.forms or args.form_links:
@@ -70,6 +72,11 @@ def _build(args: argparse.Namespace) -> int:
         inputs.append(Input(name=servicecosts.COSTS, path=str(args.kommune_costs), source="ssb-kostra", licence="CC-BY-4.0 (as SSB states it; not marked verified in the contract)",
                             licence_verified=False, attribution=SSB, content_sha256=servicecosts.records_sha256(args.kommune_costs), sha256_covers=servicecosts.COVERS))
         steps.append(servicecosts.run)
+        # What a language model has written about some kommuner, from these figures and named public sources. The file is part of
+        # the package and each brief is let in only through its gate; no model is called. It is this project's own text.
+        inputs.append(Input(name=kommunebrief.INPUT, path=str(BRIEFS), source="this project's briefs by a language model", licence="Apache-2.0",
+                            licence_verified=False, attribution=WRITTEN_BRIEFS))
+        steps.append(kommunebrief.run)
     if args.service_types or args.catalogue_services:
         if not (args.service_types and args.catalogue_services):
             print("--service-types and --catalogue-services go together", file=sys.stderr)
