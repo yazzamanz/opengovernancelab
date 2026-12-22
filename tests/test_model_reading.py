@@ -33,5 +33,20 @@ def test_the_figures_are_those_of_the_note():
     assert result["settled_after_disagreement"] == {"named": 39, "all": 45}
 
 
+def test_the_spot_check_is_recorded_on_agreed_rows_only():
+    duties, _ = load()
+    checked = [r for r in duties["sections"] if "spot_check" in r]
+    assert all(r["settled_by"] == "all_agree" for r in checked) and duties["spot_check"]["by"]
+    assert count(*load())["spot_check"] == {"holds": 42, "arguable": 1}
+    ruled = [r for r in duties["sections"] if r["group"].endswith("_marked") and r["settled_by"] == "all_agree" and r["key"] == "no"]
+    assert len(ruled) == 6 and all("spot_check" in r for r in ruled)
+
+
+def test_every_checklist_basis_is_among_the_candidates():
+    matches = load()[1]
+    assert len(matches["candidate_sections"]) == 200
+    assert all(set(p["key"]) <= set(matches["candidate_sections"]) for p in matches["points"])
+
+
 def test_a_share_of_nothing_has_no_figure():
     assert share(0, 0)["share"] is None
