@@ -168,6 +168,18 @@ if [ ! -s "$HDDIR/helsedirektoratet_commentaries.jsonl" ]; then
 fi
 wc -l "$HDDIR/helsedirektoratet_commentaries.jsonl"
 
+# Nav's veiledere to sosialtjenesteloven (issue #152): one list on nav.no and the three PDFs on it, one at a time with a
+# pause of three seconds. Nav states no licence for them, so none is claimed; the build keeps the title, dates, address and
+# the sections cited, not the text. If Nav cannot be read, or the list no longer has three, the script stops here. Set
+# OGL_NAV_DIR to a folder that already holds nav_guides.jsonl to build without asking.
+step "Nav's veiledere and the sections they name"
+NAVDIR="${OGL_NAV_DIR:-$WORK/nav_no}"
+mkdir -p "$NAVDIR"
+if [ ! -s "$NAVDIR/nav_guides.jsonl" ]; then
+  "$PYTHON" -m nav_no guides --out "$NAVDIR" --cache "$WORK/nav_no-cache" > "$WORK/nav_no.log"
+fi
+wc -l "$NAVDIR/nav_guides.jsonl"
+
 # The law cases asked for at the start. If Stortinget could not be read the script stops here and the live site stays
 # as it is.
 step "Stortinget's law cases (waiting for them)"
@@ -193,6 +205,7 @@ rm -rf "$WORK/builds" "$WORK/served" dist
   --service-types "$WORK/service-types/service_types.jsonl" --catalogue-services "$FDKDIR/fdk_services.jsonl" \
   --kostra-functions "$SSBDIR/ssb_kostra_function_totals.jsonl" \
   --rundskriv-comments "$HDDIR/helsedirektoratet_commentaries.jsonl" \
+  --nav-guides "$NAVDIR/nav_guides.jsonl" \
   --out "$WORK/builds" --publish
 build=$("$PYTHON" -c "import json; print(json.load(open('$WORK/builds/current.json'))['build_id'])")
 
