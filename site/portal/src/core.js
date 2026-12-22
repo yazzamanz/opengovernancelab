@@ -158,7 +158,7 @@ const LICENCE_NOTES = {
   "as the dataset's page states it; not marked verified in the contract": "slik datasettets side oppgir den; prosjektet har ikke kontrollert vilkårene",
   "as Helsedirektoratet states it for its open data; not marked verified for these pages": "slik Helsedirektoratet oppgir den for sine åpne data; ikke bekreftet for akkurat disse sidene",
 };
-const licenceNote = licence => { const m = /\((.*)\)\s*$/.exec(licence || ""); return (m && LICENCE_NOTES[m[1]]) || "ikke kontrollert av prosjektet"; };
+const licenceNote = licence => { if (!licence) return "prosjektet har ikke funnet noen lisens fra utgiveren"; const m = /\((.*)\)\s*$/.exec(licence || ""); return (m && LICENCE_NOTES[m[1]]) || "ikke kontrollert av prosjektet"; };
 function foot(body, ...others) {
   const footer = document.getElementById("foot");
   footer.replaceChildren();

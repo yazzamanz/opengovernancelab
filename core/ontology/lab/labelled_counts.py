@@ -61,6 +61,7 @@ QUESTIONS = {
                                  lambda label: label["right"] == "yes" and label.get("from_kommune") == "yes"),
     "state_body_beside_supervision_or_sanction": Question(("over_a_kommune", "law_supervision", "law_sanction", "unmarked_kommune", "unmarked_other"),
                                                           lambda label: bool(label["kinds"])),
+    "section_named_in_a_public_bodys_document": Question(("tied", "too_old"), lambda label: label["same_section"] == "yes"),
 }
 
 

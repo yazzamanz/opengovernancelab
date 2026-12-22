@@ -346,7 +346,7 @@ def name_before(lead: str, lookup: Callable[[str], list[tuple[str, str]]]) -> tu
     return last(aside["head"]) if aside and not _DOCUMENT_WORD.search(aside["about"]) else None
 
 
-def _other_spellings(name: str) -> list[str]:
+def other_spellings(name: str) -> list[str]:
     """A name in the other written standard ("vegloven" is "veglova"), and with the hyphen left out of it
     ("plan og bygningsloven" is "plan- og bygningsloven")."""
     names = [name]
@@ -360,10 +360,10 @@ def _other_spellings(name: str) -> list[str]:
 def match_names(name: str, documents: Iterable[tuple[Any, tuple[set[str], set[str]]]]) -> list[Any]:
     """The documents a name gives, by ``citation_names``: the first rank before the second, and a genitive s dropped
     ("matlovens") only when nothing has the name with it. Last, when still nothing has it, the same name in the other
-    written standard or without its hyphen (``_other_spellings``). ``documents`` is ``(document, names)`` pairs."""
+    written standard or without its hyphen (``other_spellings``). ``documents`` is ``(document, names)`` pairs."""
     pairs = list(documents)
     written = (name, name[:-1]) if name.endswith("s") else (name,)
-    for asked in dict.fromkeys([*written, *(other for n in written for other in _other_spellings(n))]):
+    for asked in dict.fromkeys([*written, *(other for n in written for other in other_spellings(n))]):
         for rank in (0, 1):
             matched = [d for d, names in pairs if asked in names[rank]]
             if matched:

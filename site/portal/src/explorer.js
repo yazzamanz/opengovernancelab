@@ -208,7 +208,7 @@ async function section(id) {
       areas.data.map(serviceAreaBlock), caveats(areas)) : null,
     incoming.cut || outgoing.cut ? el("p", { class: "soft" }, "Listene er kuttet ved 1000 rader.") : null,
     caveats(incoming));
-  foot(body, onSection, withOrigin ? history : null, areas && areas.data.length ? areas : null, commented);
+  foot(body, onSection, withOrigin ? history : null, areas && areas.data.length ? areas : null, commented && someOf(commented, commented.data));
   // Layer 2, fetched after the view is shown: how much refers in turn to each regulation issued under the section.
   if (regs.length) {
     const BOUND = 40;
@@ -304,7 +304,7 @@ async function documentView(id) {
     skjema.length ? formsList("liste-skjema", "Skjemaer som oppgir dokumentet eller en paragraf i det som hjemmel", onDocument.data, onDocument) : null,
     commented ? commentedSections(commented) : null,
     ...inBlock, caveats(incoming));
-  foot(body, onDocument, origin, commented);
+  foot(body, onDocument, origin, commented && someOf(commented, commented.data));
 }
 
 async function euAct(act) {
