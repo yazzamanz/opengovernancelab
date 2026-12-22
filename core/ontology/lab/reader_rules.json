@@ -154,6 +154,17 @@
      ]
     }
    ]
+  },
+  "kommune_duty_in_other_words": {
+   "rules_start_at": [
+    "in_other_words"
+   ],
+   "versions": [
+    {
+     "method_version": 1,
+     "rules": "cf9f18e0bac66f2af65c47f7961c7777f439a8e5e051a913c1ae3aeda3625ee0"
+    }
+   ]
   }
  }
 }
