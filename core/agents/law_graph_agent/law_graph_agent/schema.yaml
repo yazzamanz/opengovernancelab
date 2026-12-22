@@ -54,7 +54,9 @@ node_types:
     parent_fields: [law_id, parent_chapter_id]
   section:
     required: [id, type, law_id, chapter_id, number, title]
-    optional: [status, source_anchor, number_first, number_last, valid_from, valid_to]
+    # lovdata_url: the section's address at Lovdata, built from what the pack file states (issue #411). Absent when
+    # sections share it. lovdata_url_built_by is then "connector".
+    optional: [status, source_anchor, lovdata_url, lovdata_url_built_by, number_first, number_last, valid_from, valid_to]
     parent_fields: [law_id, chapter_id]
   paragraph:
     required: [id, type, section_id, ordinal, text]

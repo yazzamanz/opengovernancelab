@@ -195,6 +195,8 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
 
     has_screening = bool(_rows(db, "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'document_indicator'"))
     has_origin = bool(_rows(db, "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'act_origin'"))
+    has_markings = api.has_markings(db)
+    marked_from = api.every_act_marked_from(db) if has_markings else None
     # Where an act came from, by act: a document's file carries those of the acts it names and its own.
     origins = {r["act_id"]: api._origin(dict(r)) for r in db.execute(api.origin_select(db))} if has_origin else {}
     has_cases = api._has_table(db, "storting_case")
@@ -205,7 +207,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
     for document in documents:
         key = document["id"]
         chapters = _rows(db, 'SELECT id, parent_chapter_id, number, title FROM "chapter" WHERE document_id = ? ORDER BY id', (key,))
-        sections = _rows(db, 'SELECT id, ordinal, chapter_id, number, number_first, number_last, title, status, source_anchor, text, referred_by '
+        sections = _rows(db, 'SELECT id, ordinal, chapter_id, number, number_first, number_last, title, status, source_anchor, lovdata_url, lovdata_url_built_by, text, referred_by '
                              'FROM "section" WHERE document_id = ? ORDER BY ordinal', (key,))  # the order of the source
         incoming = _rows(db, 'SELECT r.id, r.type, r.from_document_id, r.from_section_id, s.number AS from_section_number, r.to_id, r.evidence, r.own_section_number, r.place '
                              'FROM "reference" AS r LEFT JOIN "section" AS s ON s.id = r.from_section_id WHERE r.to_document_id = ? ORDER BY r.id', (key,))
@@ -220,16 +222,27 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
             in_sections[row["section_id"]].append([row["act"], row["mentions"], row["carries_out"], row["names"]])
         # A section's history: the acts its note names, newest first. The note's own words are long and the same for every
         # act it names, so each note is written once per section and the rows point at it by place.
-        history: dict[str, dict[str, list[Any]]] = {}
+        # With the acts' own markings in the build, each section's rows are those of the API: the note's acts, and the acts that mark the
+        # section while the note leaves them out (issue #206). A row of the second kind has no note, and its place is null.
+        noted: dict[str, list[dict[str, Any]]] = defaultdict(list)
         for row in db.execute('SELECT c.section_id, c.id, c.act_id, c.act_href, c.act_date, c.role, c.note, d.title AS act_title, d.short_title AS act_short_title '
                               'FROM "section_change" AS c LEFT JOIN "document" AS d ON d.id = c.act_id WHERE c.document_id = ? AND c.section_id IS NOT NULL '
                               "ORDER BY c.section_id, COALESCE(c.act_date, '') DESC, c.id", (key,)):
             entry = dict(row)
-            of_section = history.setdefault(entry.pop("section_id"), {"notes": [], "rows": []})
-            note = entry.pop("note")
-            if note not in of_section["notes"]:
-                of_section["notes"].append(note)
-            of_section["rows"].append({**entry, "note": of_section["notes"].index(note)})
+            noted[entry.pop("section_id")].append(entry)
+        marks: dict[str, list[dict[str, Any]]] = defaultdict(list)
+        if has_markings:
+            for row in db.execute(api.MARKING_ROW + " WHERE m.document_id = ?" + api.MARKING_ORDER, (key,)):
+                marks[row["section_id"]].append(dict(row))
+        history: dict[str, dict[str, list[Any]]] = {}
+        for section_id in sorted(set(noted) | set(marks)):
+            rows = api.history_with_markings(section_id, noted[section_id], marks[section_id]) if has_markings else noted[section_id]
+            of_section = history.setdefault(section_id, {"notes": [], "rows": []})
+            for entry in rows:
+                note = entry["note"]
+                if note is not None and note not in of_section["notes"]:
+                    of_section["notes"].append(note)
+                of_section["rows"].append({**entry, "note": None if note is None else of_section["notes"].index(note)})
         indicators = [dict(r) for r in db.execute('SELECT i.*, s.number, s.title FROM "section_indicator" AS i JOIN "section" AS s ON s.id = i.section_id '
                                                   'WHERE i.document_id = ? ORDER BY s.ordinal', (key,))] if has_screening else None
         last_change = [dict(r) for r in _rows(db, 'SELECT document_id, ordinal, act_id, act_href, from_date, in_force, sections_naming_the_act '
@@ -360,6 +373,9 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         f": {', '.join(too_common)}. In a search with other words, the other words decide." if too_common else "; no word in this build does.")
     local = {too_common_en: f"Et ord som står i mer enn {TOO_COMMON} paragrafer, søkes det ikke etter" + (
         f": {', '.join(too_common)}. I et søk med andre ord er det de andre ordene som avgjør." if too_common else "; ingen ord i dette bygget gjør det.")}
+    history_is = api.marking_caveat(marked_from)[0] if has_markings else api.NOTE_NOT_COMPLETE
+    if has_markings:
+        local[history_is] = api.marking_caveat(marked_from)[1]
     duty_marks = (("law", ""), ("forskrift", "_in_regulations"))  # reader.js names what it asks for with these
     caveats = {
         "section": [api.NOT_LEGAL_ADVICE, api.CURRENT_LAW_ONLY],
@@ -369,7 +385,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "search_titles": [api.SEARCH_WORDS, api.SEARCH_LANGUAGE, api.CURRENT_LAW_ONLY],  # titles are read from documents.json, not the word index
         "cite": [api.CITE_READS, api.CURRENT_LAW_ONLY],  # a citation read against documents.json and the document's own file (issue #223)
         "changes": [api.CHANGES_ARE, api.CHANGES_REACH, api.CURRENT_LAW_ONLY] + ([api.FORMS_LICENCE] if has_forms else []),
-        "section_changes": [api.CHANGES_ARE, api.NOTE_NOT_COMPLETE] + ([api.ORIGIN_IS] if has_origin else []) + [api.CURRENT_LAW_ONLY],
+        "section_changes": [api.CHANGES_ARE, history_is] + ([api.ORIGIN_IS] if has_origin else []) + [api.CURRENT_LAW_ONLY],
         "document_changes": [api.CHANGES_ARE] + ([api.ORIGIN_IS] if has_origin else []),
         "document_origin": [api.ORIGIN_IS],
         "changed_sections": ([*api._changed_caveats(db), api.CURRENT_LAW_ONLY] if has_changed else []),
@@ -399,7 +415,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
     writer.write("data/build.json", {
         "build": {"id": manifest["build_id"], "law_data_as_of": (manifest["notes"].get("law_graph") or {}).get("pack_dates")},
         "provenance": {"law_graph": provenance("document", "section", "reference"), "eu_acts": provenance("eu_act_mention"),
-                       "changes": provenance("document_change", "document", *(("form_link",) if has_forms else ())), "section_changes": provenance("section_change", *(origin_tables if has_origin else ())),
+                       "changes": provenance("document_change", "document", *(("form_link",) if has_forms else ())), "section_changes": provenance("section_change", *(("section_change_marking",) if has_markings else ()), *(origin_tables if has_origin else ())),
                        "document_changes": provenance("document_change", *(origin_tables if has_origin else ())),
                        "document_origin": provenance(*origin_tables, "document"),
                        **({"changed_sections": provenance(*api.CHANGED_TABLES), "document_changed_sections": provenance(*api.CHANGED_TABLES)} if has_changed else {}),
@@ -439,6 +455,8 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "has_changed_sections": has_changed,
         "has_rundskriv_comments": has_comments,
         "origin_known_from": api.ORIGIN_FIRST_YEAR if has_origin else None,
+        "has_markings": has_markings,
+        "every_act_marked_from": marked_from,  # read by the build from the connector's manifest; null without markings
         "caveats": caveats,
         "caveats_nb": {kind: [api.NORWEGIAN.get(c) or local.get(c) or c for c in lines] for kind, lines in caveats.items()},
         "statements": {"references": api.ASSERTED, "eu_acts": api.EU_STATEMENTS, "changes": api.ASSERTED, "section_changes": api.ASSERTED,

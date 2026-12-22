@@ -6,6 +6,7 @@ import json
 import shutil
 import subprocess
 import sys
+import tracemalloc
 import urllib.error
 import urllib.request
 import zlib
@@ -170,6 +171,12 @@ def _tree(levels: int, wide: int) -> bytes:
                 b"%d 0 obj <</Type/Page>> endobj" % (10 + levels))
 
 
+def _long_text(links: int, *more: bytes, codes: int = 60_000) -> bytes:
+    """One page that shows ``codes`` codes in one run and one in another, each standing for eight letters outside the first 65,536, and the object 8 as a link, ``links`` times."""
+    return _page(_stream(4, b"BT /F 9 Tf <" + b"0003" * codes + b"> Tj <0003> Tj ET"), _stream(6, b"1 beginbfchar <0003> <" + b"D83DDE00" * 8 + b"> endbfchar"), *more,
+                 page=b"/Annots[" + b"8 0 R " * links + b"]")
+
+
 SHOW = _stream(4, b"BT /F 9 Tf <0003> Tj ET")
 # Small files whose cost grows far faster than their size: the first two, and those with full ranges, empty tables and trailers, from QA on #387; the rest from reading the reader for more of the same.
 COSTLY = {
@@ -190,6 +197,9 @@ COSTLY = {
     "very many marks inside each other": lambda: _page(_stream(4, b"BT /F 9 Tf " + b"/P BMC " * 200_000 + b"<0003> Tj " * 200_000), _stream(6, b"1 beginbfchar <0003> <0041> endbfchar")),
     "very many links over very many words": lambda: _page(_stream(4, b"BT /F 9 Tf " + b"<0003> Tj " * 150_000), _stream(6, b"1 beginbfchar <0003> <0041> endbfchar"),
                                                          b"8 0 obj <</Rect[0 0 9 9]/A<</URI(x)>>>> endobj", page=b"/Annots[" + b"8 0 R " * 100_000 + b"]"),
+    "a page-sized link laid many times over one long run": lambda: _long_text(1_000, b"8 0 obj <</Rect[-9 -9 9 9]/A<</URI(https://lovdata.no/x)>>>> endobj"),
+    "one link with a very long address, many times": lambda: _page(SHOW, _stream(6, b"1 beginbfchar <0003> <0041> endbfchar"),
+                                                                b"8 0 obj <</Rect[0 0 9 9]/A<</URI(" + b"x" * 1_000_000 + b")>>>> endobj", page=b"/Annots[" + b"8 0 R " * 2_000 + b"]"),
 }
 
 
@@ -215,6 +225,35 @@ def test_a_file_from_the_net_is_read_in_a_process_that_is_stopped_at_its_limits(
     monkeypatch.setattr(pdftext, "MOST_SECONDS", 0.001)
     with pytest.raises(pdftext.NotReadable, match="took more than 0.001 seconds"):
         pdftext.read_apart(good)
+
+
+def test_the_connector_holds_no_more_of_the_readers_answer_than_its_limit():
+    """The reader's process has a limit on its memory; the connector's own has none, so it must stop reading by itself (#418)."""
+    costly = _long_text(0, codes=200_000)                                        # within the budget; its answer is 38 MB
+    assert len(costly) < 10_000
+    tracemalloc.start()
+    try:
+        with pytest.raises(pdftext.NotReadable, match="answered with more than"):
+            pdftext.read_apart(costly)
+        assert tracemalloc.get_traced_memory()[1] < 3 * pdftext.MOST_ANSWER
+    finally:
+        tracemalloc.stop()
+
+
+@pytest.mark.parametrize("answer", ["print('{\"pages\": [')", "print('[' * 200_000)", "import sys; sys.stdout.buffer.write(b'\\xff\\xfe\\x00')", "pass"])
+def test_an_answer_that_is_not_json_is_refused(monkeypatch, tmp_path, answer):
+    (tmp_path / "reader.py").write_text(answer, "utf-8")
+    monkeypatch.setattr(pdftext, "__file__", str(tmp_path / "reader.py"))
+    with pytest.raises(pdftext.NotReadable, match="answer"):
+        pdftext.read_apart(b"%PDF-")
+
+
+def test_a_reader_that_fills_its_error_stream_is_stopped_too(monkeypatch, tmp_path):
+    (tmp_path / "reader.py").write_text("import sys\nwhile True: sys.stderr.write('x' * 100_000)", "utf-8")
+    monkeypatch.setattr(pdftext, "__file__", str(tmp_path / "reader.py"))
+    monkeypatch.setattr(pdftext, "MOST_SECONDS", 20)
+    with pytest.raises(pdftext.NotReadable, match="answered with more than"):
+        pdftext.read_apart(b"%PDF-")
 
 
 def test_the_connector_reads_no_pdf_in_its_own_process(monkeypatch, tmp_path):
