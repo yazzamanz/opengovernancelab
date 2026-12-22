@@ -23,6 +23,8 @@ DOCUMENT_KINDS = ("law", "forskrift")
 REFERENCE_TYPES = ("HENVISER_TIL", "HJEMLER", "HJEMMEL_IN_TEXT", "ENDRER", "OPPHEVER")
 # What a regulation's header names as the basis it is issued under. "hjemmel i" in running text is HJEMMEL_IN_TEXT (issue #174).
 HEADER_BASIS = "metadata basedOn"
+# Where a link stands when it is outside the document's sections (issue #312).
+PLACES = ("remarks", "outside_sections")
 
 DOCUMENT = Table(
     name="document", description="A law or a regulation in Lovdata's packs of current law.", sources=(INPUT,),
@@ -90,6 +92,9 @@ REFERENCE = Table(
         Column("own_section_number", description="a mark on a HENVISER_TIL row (issue #313): the source's link goes to another document, the words "
                                                  "beside it name none, and the document it stands in has a section with this number. The link can "
                                                  "go to the wrong document. It is not corrected; null on every other row"),
+        Column("place", description="set when the source's link stands outside the document's sections (issue #312): remarks (in the remarks to the "
+                                    "document, which explain it and are not binding) or outside_sections (the words before the first section, a "
+                                    "delegation, an annex); null on every other row"),
     ))
 
 TABLES = (DOCUMENT, CHAPTER, SECTION, REFERENCE)
@@ -146,7 +151,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
             "to_document_id": document_of.get(target["id"]) if placed else None,
             "citation": None if placed else target.get("citation"), "href": None if placed else target.get("href"),
             "target_law": None if placed else target.get("target_law"), "target_section": None if placed else target.get("target_section"),
-            "evidence": edge.get("evidence"), "own_section_number": edge.get("own_section_number"),
+            "evidence": edge.get("evidence"), "own_section_number": edge.get("own_section_number"), "place": edge.get("place"),
         }
         references.append(row)
         if placed:
@@ -226,6 +231,9 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
                      (r["id"] for r in references if r["own_section_number"] is not None and (
                          r["type"] != "HENVISER_TIL" or r["to_document_id"] == r["from_document_id"]
                          or (r["from_document_id"], r["own_section_number"].lower()) not in own_numbers)))
+    build.check_none("lawgraph: a reference that stands outside the sections comes from the document itself, and its place is one of two",
+                     (r["id"] for r in references if r["place"] is not None and (
+                         r["place"] not in PLACES or r["type"] != "HENVISER_TIL" or r["from_section_id"] is not None)))
     build.check("lawgraph: the graph is not empty", bool(documents) and bool(sections), f"{len(documents)} documents, {len(sections)} sections")
     build.check_none("lawgraph: every document has an in-force state when the graph names the day of its pack",
                      [k for k, v in state.items() if v["as_of"] and v["state"] not in inforce.STATES])
@@ -236,7 +244,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
         build.state(INPUT, as_of="; ".join(f"{name} {dates[name]}" for name in sorted(dates)))
     build.notes["law_graph"] = {key: meta.get(key) for key in ("schema_version", "source", "pack_dates", "files", "documents",
                                                                "documents_without_sections", "resolved_reference_edges",
-                                                               "links_whose_words_fit_an_own_section")}
+                                                               "links_whose_words_fit_an_own_section", "links_outside_sections", "links_to_a_later_act_left_out")}
     build.notes["law_graph"]["references_not_placed"] = sum(1 for r in references if r["to_id"] is None)
     build.notes["law_graph"]["in_force_states"] = {kind: {str(s): n for s, n in sorted(Counter(str(state[k]["state"]) for k, node in nodes.items()
                                                                                                 if node["type"] == kind).items())}

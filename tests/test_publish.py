@@ -508,6 +508,20 @@ def test_a_link_that_can_mean_an_own_section_is_marked_and_not_moved(tmp_path):
         "lawgraph: a link marked with an own section number goes to another document, and its own has that number"]
 
 
+def test_a_link_outside_the_sections_says_where_it_stands(tmp_path):
+    """Issue #312: remarks explain a regulation, so a reference from them is told apart; a wrong place stops the build."""
+    graph = small_graph()
+    link = next(e for e in graph["edges"] if e["id"] == "edge:HENVISER_TIL:4")
+    link.update({"from": REG, "to": S1, "place": "remarks"})
+    build = make_build(tmp_path, graph)
+    row = next(r for r in build.rows("reference") if r["place"])
+    assert (row["from_id"], row["from_section_id"], row["to_id"], row["place"]) == (REG, None, S1, "remarks")
+    assert not [c for c in build.checks if not c["passed"]]
+    link["place"] = "somewhere"
+    assert [c["check"] for c in make_build(tmp_path, graph).checks if not c["passed"]] == [
+        "lawgraph: a reference that stands outside the sections comes from the document itself, and its place is one of two"]
+
+
 def test_pages_follow_each_other_and_miss_nothing(api: Api):
     seen, after = [], ""
     while True:

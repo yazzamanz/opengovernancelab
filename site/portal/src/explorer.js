@@ -156,7 +156,7 @@ async function section(id) {
     el("ol", { class: "layers" },
       el("li", {}, el("span", { class: "figure" }, number(hjemmel.length)), el("span", {}, el("strong", {}, "Ledd 1: gitt med hjemmel her. "), hjemmel.length === 0 ? "Ingen forskrift oppgir i hodet sitt denne paragrafen som hjemmel." : hjemmel.length === 1 ? "Én forskrift oppgir i hodet sitt denne paragrafen som hjemmel." : number(hjemmel.length) + " forskrifter oppgir i hodet sitt denne paragrafen som hjemmel.")),
       hjemmeltekst.length ? el("li", {}, el("span", { class: "figure" }, number(hjemmeltekst.length)), el("span", {}, el("strong", {}, "Nevner paragrafen som hjemmel i teksten. "), "Bestemmelser der ordene «hjemmel i» står ved paragrafen. Det kan være en omtale av paragrafen og ikke bestemmelsens egen hjemmel, så de er ikke talt med over.")) : null,
-      el("li", {}, el("span", { class: "figure" }, number(henviser.length)), el("span", {}, el("strong", {}, "Ledd 1: viser hit. "), "Bestemmelser i " + number(refDocs.length) + (refDocs.length === 1 ? " dokument" : " dokumenter") + " viser til paragrafen" + (ownRefs ? ", " + number(ownRefs) + " av dem i samme lov." : "."))),
+      el("li", {}, el("span", { class: "figure" }, number(henviser.length)), el("span", {}, el("strong", {}, "Ledd 1: viser hit. "), (henviser.some(n => n.row.place) ? "Steder i " : "Bestemmelser i ") + number(refDocs.length) + (refDocs.length === 1 ? " dokument" : " dokumenter") + " viser til paragrafen" + (ownRefs ? ", " + number(ownRefs) + " av dem i samme lov." : "."))),
       el("li", {}, el("span", { class: "figure" }, number(eu.length)), el("span", {}, el("strong", {}, "EU-rettsakter. "), "Rettsakter det lenkes til fra selve paragrafen.")),
       onSection ? el("li", {}, el("span", { class: "figure" }, number(skjema.length)), el("span", {}, el("strong", {}, "Skjemaer. "), skjema.length ? formsWords(onSection.data) + " oppgir paragrafen som lovhjemmel. " : "Ingen rapporteringsskjemaer i Oppgaveregisteret oppgir paragrafen som lovhjemmel. ", licenceNotConfirmed())) : null),
     el("h4", {}, "Ledd 2: det som viser til forskriftene under paragrafen"), layer3,
@@ -165,7 +165,7 @@ async function section(id) {
   const list = (key, nodes, empty) => el("section", { class: "group", id: "liste-" + key, tabindex: "-1", "aria-label": KINDS_OF_LINK[key].label },
     el("h3", {}, KINDS_OF_LINK[key].label + " (" + number(nodes.length) + ")"),
     nodes.length ? el("ul", { class: "list" }, nodes.map(n => el("li", {}, n.hash ? link(n.hash, n.label + (n.sub && n.sub.length > 12 ? " " + n.sub : "")) : n.label, n.sub && n.sub.length <= 12 ? el("span", { class: "tag", style: "margin-left:8px" }, n.sub) : null,
-      n.row && n.row.evidence ? el("div", { class: "soft" }, "Lest fra: ", n.row.evidence) : null, n.row ? ownNumberNote(n.row) : null))) : el("p", { class: "soft" }, empty));
+      n.row && n.row.evidence ? el("div", { class: "soft" }, "Lest fra: ", n.row.evidence, placeWords(n.row)) : null, n.row ? ownNumberNote(n.row) : null))) : el("p", { class: "soft" }, empty));
   show(trailBar(),
     el("p", { class: "crumbs" }, link("document/" + enc(d.id), d.title), s.chapters.slice().reverse().map(c => [" › ", c.title || c.number])),
     el("h1", { class: "small" }, title),
