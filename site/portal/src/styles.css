@@ -237,6 +237,7 @@
   .note summary::before { content: "▸"; margin-right: 8px; } .note details[open] summary::before { content: "▾"; }
   .note ul { margin: 6px 0 0; padding-left: 1.2rem; }
   .cite { background: var(--tint); border: 1px solid var(--line); border-radius: 8px; padding: 12px 18px; margin: 20px 0; }
+  .beside { margin-bottom: 32px; } .beside section + section { margin-top: 24px; }
   .cite .list { margin: 0; } .cite a { font-weight: 600; } .cite p { margin: 8px 0 0; } .cite .id { white-space: nowrap; }
   .counts { display:flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 12px; }
   .crumbs { font-size: .95rem; color: var(--soft); overflow-wrap: anywhere; }
