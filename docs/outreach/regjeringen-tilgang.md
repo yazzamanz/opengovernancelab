@@ -16,7 +16,7 @@ Jeg skriver på vegne av Open Governance Lab, et privat initiativ med åpen kild
 
 **Hva som har skjedd**
 
-22. desember 2026 ble vår ukentlige lesing av høringsoversikten avvist. Den første forespørselen (CSV-eksporten på `/no/dokument/hoyringar/oversyn-over-hoyringssaker/id546535/ExportAll/`) fikk HTTP 403 i tre forsøk. Forespørsler om rundskriv fra en skytjener ble også avvist med 403 og en nettleserkontroll fra Cloudflare. Vi forsøker ikke å komme rundt slike sperrer, og spør derfor dere.
+Den første kjøringen av vår ukentlige lesing av høringsoversikten (startet for hånd 22. desember 2026) ble avvist. Den første forespørselen (CSV-eksporten på `/no/dokument/hoyringar/oversyn-over-hoyringssaker/id546535/ExportAll/`) fikk HTTP 403 i tre forsøk. Da vi forberedte lesing av rundskriv, ble også forespørsler fra en skytjener om `/robots.txt` og `/sitemap.xml` avvist med 403 og en nettleserkontroll fra Cloudflare. Vi forsøker ikke å komme rundt slike sperrer, og spør derfor dere.
 
 **Hva vi ønsker å lese**
 
