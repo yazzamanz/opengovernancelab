@@ -10,8 +10,12 @@ joined by a line break; a word divided over two lines keeps its hyphen.
 
 from __future__ import annotations
 
+import json
 import re
+import subprocess
+import sys
 import zlib
+from collections.abc import Callable
 from typing import Any
 
 _OBJECT = re.compile(rb"(?<!\d)(\d+)\s+(\d+)\s+obj\b")
@@ -22,8 +26,17 @@ _TOKEN = re.compile(rb"""
 _ESCAPES = {b"n": b"\n", b"r": b"\r", b"t": b"\t", b"b": b"\b", b"f": b"\f"}
 # A step down or up of more than this many points is a new line; a smaller one is a raised footnote number.
 _LINE_STEP = 6.0
-# The most bytes one file may unpack to, all its streams together. Nav's three veiledere unpack to less than 2 MB each.
-MOST_UNPACKED = 20_000_000
+# What reading one file may cost, so that a small file made to grow is refused and not read for hours. Everything that can grow
+# faster than the file draws on the same sum: bytes unpacked or read again, letters in tables and on pages, pages, and links
+# times the words they are laid over. The largest of Nav's three veiledere, 25 pages, costs 2.5 million (22 Dec 2026).
+MOST_WORK = 20_000_000
+_PAGE_COST = 1_000
+# The budget holds only for costs someone thought of. So ``read_apart`` reads in a process of its own, which is stopped at these
+# limits whatever it is doing. The largest of the three veiledere takes under a second.
+MOST_SECONDS = 60
+MOST_MEMORY = 2_000_000_000
+_CODES = 65_536      # a code in a font of this kind has two bytes
+_LONGEST_LETTER = 16  # what one code may stand for: a ligature is two or three letters
 
 
 class NotReadable(ValueError):
@@ -113,7 +126,8 @@ class _File:
         self.objects: dict[int, Any] = {}
         self.streams: dict[int, bytes] = {}
         self.root: Any = None
-        self.left = MOST_UNPACKED
+        self.left = MOST_WORK
+        self.tables: dict[int, dict[int, str]] = {}   # by the table's object: a font is used on many pages
         at = 0
         packed = []
         while found := _OBJECT.search(data, at):
@@ -133,14 +147,23 @@ class _File:
                     packed.append(number)
                 if value.get("Type") == "XRef":
                     self._trailer(value)
-        for trailer in re.finditer(rb"\btrailer\b", data):
-            self._trailer(_values(data, trailer.end(), one=True)[0])
+        at = 0
+        while trailer := re.compile(rb"\btrailer\b").search(data, at):   # one inside the value of another is part of that value
+            value, at = _values(data, trailer.end(), one=True)
+            self._trailer(value)
         for number in packed:
             head, body = self.objects[number], self.stream(number)
             first = int(head["First"])
             index = [int(n) for n in _values(body[:first])]
             for inner, offset in zip(index[::2], index[1::2]):
-                self.objects.setdefault(inner, _values(body, first + offset, one=True)[0])
+                value, end = _values(body, first + offset, one=True)
+                self.spend(end - first - offset)     # many entries may name the same large value
+                self.objects.setdefault(inner, value)
+
+    def spend(self, cost: int) -> None:
+        self.left -= cost
+        if self.left < 0:
+            raise NotReadable(f"the file takes more than {MOST_WORK} steps to read")
 
     def _trailer(self, value: dict[str, Any]) -> None:
         if "Encrypt" in value:
@@ -159,20 +182,25 @@ class _File:
     def stream(self, number: int) -> bytes:
         filters = self.get(self.objects[number].get("Filter")) or []
         data = self.streams[number]
+        self.spend(len(data))
         for name in filters if isinstance(filters, list) else [filters]:
             if name != "FlateDecode" or self.get(self.objects[number].get("DecodeParms")):
                 raise NotReadable(f"a stream packed with {name}")
             unpacking = zlib.decompressobj()
             data = unpacking.decompress(data, self.left + 1)
-            self.left -= len(data)
-            if self.left < 0:
-                raise NotReadable(f"the file unpacks to more than {MOST_UNPACKED} bytes")
+            self.spend(len(data))
         return data
 
     def pages(self) -> list[dict[str, Any]]:
         out: list[dict[str, Any]] = []
 
+        seen: set[int] = set()
+
         def walk(node: Any, inherited: Any) -> None:
+            if not isinstance(node, Ref) or int(node) in seen:   # each page and each branch stands once in the tree
+                raise NotReadable("the pages are not a tree")
+            seen.add(int(node))
+            self.spend(_PAGE_COST)
             node = self.get(node)
             resources = node.get("Resources", inherited)
             if node.get("Type") == "Pages":
@@ -185,25 +213,50 @@ class _File:
         return out
 
 
-def _to_unicode(table: bytes) -> dict[int, str]:
+def _to_unicode(table: bytes, spend: Callable[[int], None]) -> dict[int, str]:
     out: dict[int, str] = {}
-    text = lambda b: b.decode("utf-16-be")  # noqa: E731
-    for block in re.finditer(rb"begin(bfchar|bfrange)(.*?)end\1", table, re.DOTALL):
-        items = _values(block[2])
-        if block[1] == b"bfchar":
-            out |= {int.from_bytes(code, "big"): text(to) for code, to in zip(items[::2], items[1::2])}
-            continue
-        for low, high, to in zip(items[::3], items[1::3], items[2::3]):
-            first, last = int.from_bytes(low, "big"), int.from_bytes(high, "big")
-            for n in range(first, last + 1):
-                out[n] = text(to[n - first]) if isinstance(to, list) else text(to)[:-1] + chr(ord(text(to)[-1]) + n - first)
+
+    def code(of: bytes) -> int:
+        if (number := int.from_bytes(of, "big")) >= _CODES:
+            raise NotReadable("a code of more than two bytes")
+        return number
+
+    def letter(to: bytes) -> str:
+        if not 0 < len(to) <= 2 * _LONGEST_LETTER:
+            raise NotReadable("a code that stands for no letter, or for a long text")
+        return to.decode("utf-16-be")
+
+    at = named = 0
+    while begins := re.compile(rb"begin(bfchar|bfrange)").search(table, at):
+        at = table.find(b"end" + begins[1], begins.end())
+        if at < 0:
+            raise NotReadable("a table of letters with no end")
+        items = _values(table[begins.end():at])
+        if begins[1] == b"bfchar":
+            out |= {code(of): letter(to) for of, to in zip(items[::2], items[1::2])}
+        else:
+            for low, high, to in zip(items[::3], items[1::3], items[2::3]):
+                first, last = code(low), code(high)
+                named += max(0, last - first + 1)
+                if named > _CODES:
+                    raise NotReadable("ranges that name more codes than there are")
+                spend(max(0, last - first + 1))
+                if isinstance(to, list):
+                    out |= {n: letter(to[n - first]) for n in range(first, last + 1)}
+                else:
+                    start = letter(to)
+                    out |= {n: start[:-1] + chr(ord(start[-1]) + n - first) for n in range(first, last + 1)}
     return out
 
 
 def _letters(file: _File, font: dict[str, Any]):
     """How the codes in a string shown with this font become letters."""
     pointer, encoding = font.get("ToUnicode"), file.get(font.get("Encoding"))
-    table = _to_unicode(file.stream(int(pointer))) if isinstance(pointer, Ref) else None
+    table = None
+    if isinstance(pointer, Ref):
+        if int(pointer) not in file.tables:
+            file.tables[int(pointer)] = _to_unicode(file.stream(int(pointer)), file.spend)
+        table = file.tables[int(pointer)]
     if font.get("Subtype") == "Type0":
         if table is None or encoding != "Identity-H":
             raise NotReadable("a font with no table of its letters")
@@ -235,29 +288,32 @@ def _page_runs(file: _File, page: dict[str, Any], artifacts: bool = False) -> li
     fonts: dict[str, Any] = {}
     out: list[tuple[float, float, str]] = []
     marks: list[bool] = []           # per open marked part: is it an artifact
+    hidden = 0                       # how many of them are
     operands: list[Any] = []
     matrix, saved = [1.0, 0.0, 0.0, 1.0, 0.0, 0.0], []
     line = [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
     leading, letters = 0.0, None
 
     def show(codes: bytes) -> None:
-        if any(marks) and not artifacts:
+        if hidden and not artifacts:
             return
         if letters is None:
             raise NotReadable("text with no font")
-        out.append((*_multiply(line, matrix)[4:], letters(codes)))
+        text = letters(codes)
+        file.spend(len(text))
+        out.append((*_multiply(line, matrix)[4:], text))
 
-    # An image in the page itself ("BI … EI") would be read as operators; Word does not write them.
-    if re.search(rb"(?<!\S)BI\s.*?\sID\s", data, re.DOTALL):
-        raise NotReadable("an image inside the page's text")
     for item in _values(data):
         if not isinstance(item, Word) or item in ("true", "false", "null"):
             operands.append(item)
             continue
         if item in ("BMC", "BDC"):
             marks.append(operands[0] == "Artifact")
+            hidden += marks[-1]
         elif item == "EMC":
-            marks.pop()
+            hidden -= marks.pop()
+        elif item == "BI":   # an image in the page itself would be read as operators; Word does not write them
+            raise NotReadable("an image inside the page's text")
         elif item == "q":
             saved.append((matrix, leading, letters))
         elif item == "Q":
@@ -303,10 +359,12 @@ def _page_links(file: _File, page: dict[str, Any], runs: list[tuple[float, float
     """The links on the page: the address, and the words that begin inside the link's own frame."""
     out = []
     for note in map(file.get, file.get(page.get("Annots")) or []):
+        file.spend(1)
         action = file.get(note.get("A")) or {}
         if not isinstance(action.get("URI"), bytes):
             continue
         left, low, right, high = file.get(note["Rect"])
+        file.spend(len(runs))
         words = "".join(text for x, y, text in runs if left - 1 <= x < right and low <= y < high)
         out.append({"href": action["URI"].decode("utf-8", "strict"), "text": " ".join(words.split())})
     return out
@@ -324,3 +382,34 @@ def read_pdf(data: bytes) -> dict[str, list[Any]]:
         if isinstance(error, NotReadable):
             raise
         raise NotReadable(f"{type(error).__name__}: {error}") from error
+
+
+def read_apart(data: bytes) -> dict[str, list[Any]]:
+    """``read_pdf`` in a process of its own, stopped after ``MOST_SECONDS`` or at ``MOST_MEMORY`` bytes: the way to read a file from the net."""
+    try:
+        done = subprocess.run([sys.executable, "-I", __file__, str(MOST_MEMORY)], input=data, capture_output=True, timeout=MOST_SECONDS, check=False)
+    except subprocess.TimeoutExpired as error:
+        raise NotReadable(f"reading the file took more than {MOST_SECONDS} seconds") from error
+    if done.returncode:
+        raise NotReadable(done.stderr.decode("utf-8", "replace").strip()[-300:] or f"the reader was stopped ({done.returncode})")
+    return json.loads(done.stdout)
+
+
+def _main() -> int:
+    try:
+        import resource
+    except ImportError:  # not on Windows; the time limit holds there too
+        pass
+    else:
+        resource.setrlimit(resource.RLIMIT_AS, (int(sys.argv[1]),) * 2)
+    try:
+        read = read_pdf(sys.stdin.buffer.read())
+    except NotReadable as error:
+        print(error, file=sys.stderr)
+        return 1
+    sys.stdout.buffer.write(json.dumps(read).encode())
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(_main())

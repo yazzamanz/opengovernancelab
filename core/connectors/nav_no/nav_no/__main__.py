@@ -103,7 +103,7 @@ def run_guides(out: Path, cache: Path, fetcher: Fetcher | None = None, retrieved
     records = []
     for guide in listed:
         body = fetcher.get(guide["address"])
-        pdf = pdftext.read_pdf(body)
+        pdf = pdftext.read_apart(body)
         records.append({
             "id": f"nav:{guides.slug(guide['title'])}", "document_url": guide["address"], "document_title": guide["title"], "page_url": guide["address"],
             "page_title": guide["title"], "kind": guides.KIND, **guides.dates(pdf["artifacts"][0]), "publisher_status": None,
