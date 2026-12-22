@@ -66,9 +66,9 @@ def test_one_missing_figure_means_no_picture_rather_than_a_lighter_sack(tmp_path
 
 
 @needs_node
-def test_the_words_for_the_load_have_the_limits_the_page_gives(tmp_path: Path):
-    asked = {-.6: "mye lettere", -.3: "lettere", -.1: "litt lettere", -.049: "omtrent som i dag", .049: "omtrent som i dag", .05: "litt tyngre", .249: "litt tyngre", .25: "tyngre", .499: "tyngre", .5: "mye tyngre"}
-    (said, amounts), = run(tmp_path, f"[{json.dumps(list(asked))}.map(x => outlook.verdictOf(x).word), [.1, .25, -.33, .5, 1, 2].map(outlook.amountWords)]", kommune())
+def test_the_head_says_which_way_and_never_how_bad(tmp_path: Path):
+    asked = {-.6: "mindre", -.05: "mindre", -.004: "like mye", 0: "like mye", .004: "like mye", .05: "mer", .6: "mer"}
+    (said, amounts), = run(tmp_path, f"[{json.dumps(list(asked))}.map(x => outlook.wayOf(x).word), [.1, .25, -.33, .5, 1, 2].map(outlook.amountWords)]", kommune())
     assert said == list(asked.values())
     assert amounts == ["om lag en tidel mer", "om lag en firedel mer", "om lag en tredel mindre", "om lag halvparten mer", "om lag dobbelt så mye", "mer enn dobbelt så mye"]
 
@@ -82,8 +82,8 @@ def test_the_words_for_the_load_have_the_limits_the_page_gives(tmp_path: Path):
     (kommune(people={"80+": {2030: .2}}), ["Mange flere over 80 år"]),
     (kommune(people={"80+": {2030: .19, 2040: .49}}), []),
     (kommune(people={"6-15": {2040: -.15}, "1-5": {2030: .1}}), ["Flere barnehagebarn", "Færre skolebarn"]),   # the nearest in time first
-    (kommune(cost={2030: -.02, 2040: .15, 2050: .15}), ["Lettere først, tyngre siden"]),
-    (kommune(cost={2040: .15, 2050: .15}), ["Som i dag først, tyngre siden"]),
+    (kommune(cost={2030: -.02, 2040: .15, 2050: .15}), ["Mindre å bære først, mer siden"]),
+    (kommune(cost={2040: .15, 2050: .15}), ["Like mye å bære først, mer siden"]),
     (kommune(cost={2030: .01, 2040: .15, 2050: .15}), ["Brattest fra 2030 til 2040"]),
     (kommune(spread=.1), ["Retningen er usikker"]),
 ])
@@ -107,15 +107,15 @@ def test_the_page_says_what_the_picture_is_not():
     source = SOURCE.read_text("utf-8")
     for words in ("Dette er ikke en budsjettprognose: ", "inntektene framover er ikke med", "all eldreomsorg følger tallet på dem som er 80 år og eldre", "Siden vet ikke hva valget gjør med tilbudet", "kan ikke sammenlignes med bakken i en annen kommune"):
         assert words in source
-    for word in ("innspar", "besparelse", "krise", "billigst", "dyrest"):
+    for word in ("tyngre", "lettere", "innspar", "besparelse", "krise", "billigst", "dyrest"):
         assert word not in source.lower()
 
 
 @needs_chrome
 def test_a_reader_can_choose_a_year_and_repack_the_sack(used: dict):  # noqa: F811
     way = used["outlook"]
-    assert way["start"].startswith("Mot 2040 blir det tyngre") and way["year"].startswith("Mot 2030 blir det omtrent som i dag")
-    assert way["warned"] == ["Som i dag først, tyngre siden", "Mange flere over 80 år"] and way["link"] == "#service-area-kommune/service_area%3Aomsorgstjenester/0301"
-    assert way["packed"].startswith("Sekken blir lettere av valget.") and "med endringene du har valgt" in way["lead"] and "eldreomsorg −5 % per innbygger" in way["table"]
+    assert way["start"].startswith("Mot 2040 får hver i arbeidsfør alder mer å bære") and way["year"].startswith("Mot 2030 får hver i arbeidsfør alder like mye å bære")
+    assert way["warned"] == ["Like mye å bære først, mer siden", "Mange flere over 80 år"] and way["link"] == "#service-area-kommune/service_area%3Aomsorgstjenester/0301"
+    assert way["packed"].startswith("Valget gir hver mindre å bære.") and "med endringene du har valgt" in way["lead"] and "eldreomsorg −5 % per innbygger" in way["table"]
     assert way["reset"].startswith("Trykk pluss eller minus") and way["wide"] <= 0
-    assert "Mot 2040 blir det tyngre" in way["note"] and "Pakk om sekken" not in way["note"] and "Dette er ikke en budsjettprognose" in way["note"]
+    assert "Mot 2040 får hver i arbeidsfør alder mer å bære" in way["note"] and "Pakk om sekken" not in way["note"] and "Dette er ikke en budsjettprognose" in way["note"]

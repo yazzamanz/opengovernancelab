@@ -2,7 +2,7 @@
 
 The input is a file of drafts, one JSON object per line. No model is called: the drafts were written earlier. A draft
 that passes is one row of ``model_text``. A draft that fails one check is left out whole, and the build's notes give
-its id and the reasons, never its words. A draft that is not marked as rule 4 in AGENTS.md asks stops the build.
+its id and the reasons, never its words. The lines of kind ``kommune_brief`` are for ``steps.kommunebrief``. A draft that is not marked as rule 4 in AGENTS.md asks stops the build.
 
 ``guard`` runs last in every build, with or without drafts: a table that carries ``generated_by`` is text or a value a
 model made, and only the tables in ``GATED`` may, each of which has a gate of its own, so a later step cannot take model
@@ -18,6 +18,7 @@ from pathlib import Path
 from typing import Any
 
 from ..build import Build
+from ..kommunebrief import KIND
 from ..modeltext import OUTCOMES, REVIEW_STATUS, Sources, check_draft, mark, marking_faults
 from ..tables import Column, Table
 
@@ -43,8 +44,14 @@ MODEL_TEXT = Table(
 TABLES = (MODEL_TEXT,)
 
 
+def drafts_of(build: Build, *, brief: bool) -> list[Any]:
+    """The lines of the file of drafts: a kommune's briefs, or everything else. No line is in neither."""
+    lines = [json.loads(line) for line in Path(build.input(INPUT).path).read_text("utf-8").splitlines() if line.strip()]
+    return [d for d in lines if (isinstance(d, dict) and d.get("kind") == KIND) == brief]
+
+
 def run(build: Build, options: Mapping[str, Any]) -> None:
-    drafts = [json.loads(line) for line in Path(build.input(INPUT).path).read_text("utf-8").splitlines() if line.strip()]
+    drafts = drafts_of(build, brief=False)
     sources = Sources.of(build.rows("document"), build.rows("section"))
     rows, refused, badly_marked = [], [], []
     for number, draft in enumerate(drafts, start=1):

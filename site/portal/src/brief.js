@@ -22,7 +22,7 @@ const brief = (() => {
         el("h2", {}, b.headline.text), el("p", { class: "ki-under" }, kindTag(b.headline.kind), refs(b.headline.facts)),
         old ? el("p", { class: "note" }, "Oppsummeringen er mer enn tre måneder gammel. Sjekk om noe har skjedd siden.") : null,
         el("div", { class: "ki-top" }, el("div", {}, el("ul", { class: "ki-points" }, b.summary.map(s => say(s, "li"))),
-          el("p", { class: "soft" }, "Fakta er det kilden sier. Analyser og forslag er KI-ens egne. Tallene i klammer går til kilden. Dere vurderer og bestemmer.")),
+          el("p", { class: "soft" }, "Fakta er det kilden sier. Analyser og forslag er KI-ens egne. Tallene i klammer går til kilden. Andre tall enn SSBs er fortalt med ord her og står hos kilden. Dere vurderer og bestemmer.")),
           part("Dette må dere ta stilling til", b.decisions.map(d => fold(d.title, d.when, say(d.why), el("p", {}, el("strong", {}, "Alternativer fra ulike fag")), el("ul", { class: "ki-options" }, d.options.map(option)))))),
         el("div", { class: "ki-parts" },
           part("Dette endrer seg", b.changes.map(c => fold(c.title, c.when + " · " + (c.until && c.until < now ? "datoen er passert" : c.status), say(c.fact), say(c.here)))),

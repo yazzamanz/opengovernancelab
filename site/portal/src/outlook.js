@@ -42,13 +42,9 @@ function modelOf(whole, lines, name) {
   return { name, now, years, figures: whole.key_figures, residents, costOf, total, press, share, change, ok };
 }
 
-// The verdict: ONE rule on the load per person of working age. 5 %, a quarter and a half are the only limits.
-const SAME = .05, MUCH = .25, VERY = .5;
-function verdictOf(x) {
-  const a = Math.abs(x), up = x > 0;
-  if (a < SAME) return { word: "omtrent som i dag", dir: 0 };
-  return { word: (a < MUCH ? "litt " : a < VERY ? "" : "mye ") + (up ? "tyngre" : "lettere"), dir: up ? 1 : -1 };
-}
+// What the head says: which way the load goes, and nothing about how bad that is. There are no steps such as "a little" or "much": a word
+// for each would be a judgement of the kommune, not a count (decided on PR 413, 22 Dec 2026). Under half a per cent is no change.
+const wayOf = x => Math.abs(x) < .005 ? { word: "like mye", dir: 0 } : x > 0 ? { word: "mer", dir: 1 } : { word: "mindre", dir: -1 };
 function amountWords(x) {
   const a = Math.abs(x), w = [[.08, "noen få prosent"], [.12, "en tidel"], [.17, "en syvendedel"], [.225, "en femdel"], [.29, "en firedel"], [.37, "en tredel"], [.45, "fire tideler"], [.56, "halvparten"], [.71, "to tredeler"], [.87, "tre firedeler"], [1.12, "dobbelt så mye"]].find(p => a < p[0]);
   if (!w) return "mer enn dobbelt så mye"; return w[1].startsWith("dobbelt") ? "om lag dobbelt så mye" : (w[1].startsWith("noen") ? "" : "om lag ") + w[1] + (x > 0 ? " mer" : " mindre");
@@ -78,18 +74,18 @@ function watchOf(m) {
   if (d && d.country !== null && d.value > d.country * 1.25) add(m.now, 1, { title: "Mye lån å betjene", text: "Lånegjelden er minst en firedel høyere enn i landet samlet, målt mot inntektene. Høyere rente merkes da mer.", mini: { a: d.country, b: d.value, la: "landet", lb: "her" }, to: ["k-okonomi", "Se økonomien"] });
   if (!m.ok) return out.sort((x, y) => y.weight - x.weight);
   const old = first("80+", [[2030, .2], [2040, .5]]);
-  if (old) add(old.y, old.w, { title: "Mange flere over 80 år", text: "Det er de som oftest trenger hjemmetjenester og sykehjem. Plasser og folk tar tid å få på plass.", mini: people("80+", old.y), to: ["service_area:omsorgstjenester", "Se eldreomsorgen"] });
+  if (old) add(old.y, old.w, { title: "Mange flere over 80 år", text: "Det er de som oftest trenger hjemmetjenester og sykehjem.", mini: people("80+", old.y), to: ["service_area:omsorgstjenester", "Se eldreomsorgen"] });
   const fewer = first("19-66", [[2030, -.03], [2040, -.05]]);
-  if (fewer) add(fewer.y, fewer.w, { title: "Færre i arbeidsfør alder", text: "Det blir færre å ansette og færre som betaler skatt, mens tjenestene skal gå som før.", mini: people("19-66", fewer.y), to: ["k-folk", "Se innbyggerne"] });
+  if (fewer) add(fewer.y, fewer.w, { title: "Færre i arbeidsfør alder", text: "Tallet på innbyggere fra 19 til 66 år går ned. Det er dem bakken deler på.", mini: people("19-66", fewer.y), to: ["k-folk", "Se innbyggerne"] });
   const more = first("19-66", [[2030, .03], [2040, .05]]);
-  if (more) add(more.y, more.w, { title: "Flere i arbeidsfør alder", text: "Det drar i motsatt retning: flere å dele på. Det forutsetter at folk faktisk flytter hit og blir.", mini: people("19-66", more.y), to: ["k-folk", "Se innbyggerne"] });
+  if (more) add(more.y, more.w, { title: "Flere i arbeidsfør alder", text: "Tallet på innbyggere fra 19 til 66 år går opp. Det er dem bakken deler på.", mini: people("19-66", more.y), to: ["k-folk", "Se innbyggerne"] });
   for (const [g, up, down, id, link] of [["6-15", "Flere skolebarn", "Færre skolebarn", "grunnskole", "Se grunnskolen"], ["1-5", "Flere barnehagebarn", "Færre barnehagebarn", "barnehage", "Se barnehagene"]]) {
     const p = first(g, [[2030, .1], [2040, .15]], 10), n = first(g, [[2030, -.1], [2040, -.15]], 10), one = p && n ? (p.y <= n.y ? p : n) : p || n; if (!one) continue;
-    add(one.y, one.w, { title: one.c > 0 ? up : down, text: one.c > 0 ? "Sjekk om det er plass i byggene dere har, og om det er folk nok." : "Bildet lar utgiften følge antall barn ned. I praksis skjer det ikke av seg selv: bygg og klasser står der fortsatt.", mini: people(g, one.y), to: ["service_area:" + id, link] }); }
+    add(one.y, one.w, { title: one.c > 0 ? up : down, text: one.c > 0 ? "Sjekk om det er plass i byggene dere har, og om det er folk nok." : "Bildet lar utgiften følge antall barn ned. Det er en forenkling i regnestykket.", mini: people(g, one.y), to: ["service_area:" + id, link] }); }
   const ys = m.years.map(y => m.press(alt, y)), easy = [1, 2].find(i => ys[i] <= 0 && ys.slice(i + 1).some(v => v >= .1));
-  if (easy) { const j = ys.findIndex((v, i) => i > easy && v >= .1); add(m.years[easy], 9, { title: (ys[easy] < -.005 ? "Lettere" : "Som i dag") + " først, tyngre siden", text: `Rundt ${m.years[easy]} er det ikke tyngre enn i dag. Mot ${m.years[j]} snur det.`, mini: { bars: [[1, "nå"], [1 + ys[easy], String(m.years[easy])], [1 + ys[j], String(m.years[j])]] }, to: ["k-veien", "Se veien"] }); }
+  if (easy) { const j = ys.findIndex((v, i) => i > easy && v >= .1); add(m.years[easy], 9, { title: (ys[easy] < -.005 ? "Mindre" : "Like mye") + " å bære først, mer siden", text: `Rundt ${m.years[easy]} er det ikke mer å bære enn i dag. Mot ${m.years[j]} snur det.`, mini: { bars: [[1, "nå"], [1 + ys[easy], String(m.years[easy])], [1 + ys[j], String(m.years[j])]] }, to: ["k-veien", "Se veien"] }); }
   const steep = steepest(ys, m.years);
-  if (steep && steep.i > 0 && easy === undefined && out.length < 5) add(m.years[steep.i], 8, { title: `Brattest fra ${m.years[steep.i]} til ${m.years[steep.i + 1]}`, text: `Fram til ${m.years[steep.i]} stiger det saktere. Valg som tar tid å virke, må tas før det bratteste. Stolpene viser hvor fort det stiger.`, mini: { bars: [0, 1, 2].map(i => [(ys[i + 1] - ys[i]) / (m.years[i + 1] - m.years[i]), String(m.years[i + 1])]) }, to: ["k-veien", "Se veien"] });
+  if (steep && steep.i > 0 && easy === undefined && out.length < 5) add(m.years[steep.i], 8, { title: `Brattest fra ${m.years[steep.i]} til ${m.years[steep.i + 1]}`, text: `Fram til ${m.years[steep.i]} stiger det saktere. Stolpene viser hvor fort det stiger.`, mini: { bars: [0, 1, 2].map(i => [(ys[i + 1] - ys[i]) / (m.years[i + 1] - m.years[i]), String(m.years[i + 1])]) }, to: ["k-veien", "Se veien"] });
   const signs = new Set(Object.keys(ALTS).map(a => m.press(a, 2040) > 0));
   if (signs.size > 1) add(2040, 9, { title: "Retningen er usikker", text: "SSBs lave og høye alternativ peker hver sin vei for 2040. Prøv alle tre før dere planlegger for ett.", mini: { bars: [[1, "nå"], [1 + Math.min(...Object.keys(ALTS).map(a => m.press(a, 2040))), "lavest"], [1 + Math.max(...Object.keys(ALTS).map(a => m.press(a, 2040))), "høyest"]] }, to: ["k-veien", "Prøv alternativene"] });
   return out.sort((x, y) => x.order - y.order || y.weight - x.weight).slice(0, 5);
@@ -132,7 +128,7 @@ function drawLand(svg, m, v, W, wide) {
   parts.push(s("path", { d: `M${P(hi)}L${W} ${Y(hi(2050)).toFixed(1)}L${W} ${Y(lo(2050)).toFixed(1)}L${back}Z`, fill: "var(--fog)", opacity: "var(--fog-o)" }), s("path", { d: "M" + edge(hi), fill: "none", stroke: "var(--fogline)", "stroke-width": 1.2 }), s("path", { d: "M" + edge(lo), fill: "none", stroke: "var(--fogline)", "stroke-width": 1.2 }));
   // today's level and the marks above it
   const level = (p, words, strong) => { if (p > top - .02) return; const y = Y(p), at = strong ? { x: 10 } : { x: W - 10, "text-anchor": "end" }; parts.push(s("path", { d: `M${wide && !strong ? W * .6 : 0} ${y}H${W}`, stroke: "var(--ink)", "stroke-width": strong ? 1.6 : 1, opacity: strong ? .75 : .16 }), s("text", { ...at, y: y + 17, "font-weight": strong ? 600 : 400 }, words)); };
-  level(0, "Som i dag", true); if (Math.abs(v.main[3] - .5) > .09 && (wide || top < 1)) level(.5, "Halvparten tyngre"); level(1, "Dobbelt så tungt");
+  level(0, "Som i dag", true); if (Math.abs(v.main[3] - .5) > .09 && (wide || top < 1)) level(.5, "Halvparten mer"); level(1, "Dobbelt så mye");
   if (v.changed) parts.push(s("path", { d: "M" + P(smooth(v.plain, m.years)), fill: "none", stroke: "var(--ink)", "stroke-width": 1.6, "stroke-dasharray": "2 6", "stroke-linecap": "round" }));
   parts.push(s("path", { d: `M${edge(main)}`, fill: "none", stroke: "var(--ridge)", "stroke-width": 3.5, "stroke-linejoin": "round" }));
   const steep = steepest(v.main, m.years);
@@ -151,11 +147,10 @@ function withTip(node, lines) {   // the same words are always in the text or th
 function radios(name, legend, options, value, on) { return el("fieldset", { class: "o-seg not-in-note" }, el("legend", {}, legend), el("div", { class: "opts" }, options.map(([v, words]) => { const i = el("input", { type: "radio", name, value: v, checked: v === value }); i.addEventListener("change", () => on(v)); return el("label", {}, i, words); }))); }
 
 function verdictPart(m, st) {
-  const x = m.press(st.alt, st.year, st.lever), v = verdictOf(x), chosen = Object.values(st.lever).some(Boolean);
-  const text = v.dir === 0 ? "Hver i arbeidsfør alder får omtrent like mye å bære som i dag, hvis tjenestene skal være som nå." : `Hver i arbeidsfør alder får ${amountWords(x)} å bære, hvis tjenestene skal være som nå.`;
+  const x = m.press(st.alt, st.year, st.lever), v = wayOf(x), chosen = Object.values(st.lever).some(Boolean);
+  const how = v.dir === 0 ? "Like mye som i dag" : amountWords(x) + " enn i dag", text = how.charAt(0).toUpperCase() + how.slice(1).replace("så mye enn i dag", "så mye som i dag") + ", hvis tjenestene skal være som nå.";
   const signs = new Set(Object.keys(ALTS).map(a => m.press(a, st.year, st.lever) > 0)).size > 1;
-  const words = v.word.split(" "), end = words.pop();   // the arrow never stands alone on a line
-  return [el("h2", {}, `Mot ${st.year} blir det ${words.map(w => w + " ").join("")}`, el("span", { class: "o-end" }, end + "\u00a0", arrow(v.dir))),
+  return [el("h2", {}, `Mot ${st.year} får hver i arbeidsfør alder ${v.word} å `, el("span", { class: "o-end" }, "bære\u00a0", arrow(v.dir))),
     el("p", { class: "lead" }, chosen ? text.replace("hvis tjenestene skal være som nå", "med endringene du har valgt") : text),
     el("ul", { class: "o-causes", "aria-label": "Hvorfor" }, causesOf(m, st).map(([d, w]) => el("li", {}, arrow(d), w)), signs ? el("li", {}, "Usikkert: SSBs alternativer spriker") : null)];
 }
@@ -260,16 +255,16 @@ function draw(root, { whole, lines, name, code, economy, jumps }) {
   const measure = () => { carry.replaceChildren(...carryPart(m, st, carry.clientWidth || 320)); people.replaceChildren(peoplePart(m, st, people.clientWidth || 320)); };
   function update() { tip.hidden = true; head.replaceChildren(...verdictPart(m, st)); pack.replaceChildren(...packPart(m, st, change)); table.replaceChildren(tablePart(m, st)); measure();
     const some = Object.values(st.lever).some(Boolean), before = m.press(st.alt, st.year), after = m.press(st.alt, st.year, st.lever); reset.hidden = !some;
-    const b = verdictOf(before), a = verdictOf(after), nil = Math.abs(after - before) < .0005;
-    said.textContent = !some ? "Trykk pluss eller minus, og se hva det gjør med sekken." : nil ? "Endringene veier hverandre opp." : `Sekken blir ${after < before ? "lettere" : "tyngre"} av valget. Mot ${st.year} blir det ${a.word === b.word ? "fortsatt " : ""}${a.word}.`;
-    rise.replaceChildren(...(some && before > SAME && !nil ? [el("p", { class: "soft" }, after < before ? "Stigningen fra i dag. Det stiplede er det valget tar bort:" : "Stigningen fra i dag. Det mørke er det valget legger til:"), riseBar(before, after), el("p", { class: "soft" }, `${sign(before * 100)} % uten valget, ${sign(after * 100)} % med. Siden vet ikke hva valget gjør med tilbudet.`)] : some ? [el("p", { class: "soft" }, `${sign(before * 100)} % uten valget, ${sign(after * 100)} % med. Siden vet ikke hva valget gjør med tilbudet.`)] : []));
+    const a = wayOf(after), nil = Math.abs(after - before) < .0005;
+    said.textContent = !some ? "Trykk pluss eller minus, og se hva det gjør med sekken." : nil ? "Endringene veier hverandre opp." : `Valget gir hver ${after < before ? "mindre" : "mer"} å bære. Mot ${st.year} blir det ${a.dir ? a.word + " enn" : "like mye som"} i dag.`;
+    rise.replaceChildren(...(some && before > .05 && !nil ? [el("p", { class: "soft" }, after < before ? "Stigningen fra i dag. Det stiplede er det valget tar bort:" : "Stigningen fra i dag. Det mørke er det valget legger til:"), riseBar(before, after), el("p", { class: "soft" }, `${sign(before * 100)} % uten valget, ${sign(after * 100)} % med. Siden vet ikke hva valget gjør med tilbudet.`)] : some ? [el("p", { class: "soft" }, `${sign(before * 100)} % uten valget, ${sign(after * 100)} % med. Siden vet ikke hva valget gjør med tilbudet.`)] : []));
     folkTitle.textContent = `Hvem bor her i ${st.year}?`; packText.textContent = `Tykk strek er ${st.year}. Tynn grå strek er i dag. Prøv hva som skjer om dere bruker mer eller mindre per innbygger.`; go(); }
   root.replaceChildren(
     el("section", { id: "k-veien", tabindex: "-1", "aria-label": "Veien videre" }, el("div", { class: "o-scene" }, el("div", { class: "o-verdict" }, head, watch.length ? el("button", { type: "button", class: "o-link", onclick: () => jumpTo("k-varsel") }, `${watch.length} ting å være oppmerksom på`) : null), land, years),
       el("div", { class: "o-under" }, radios("k-alt", "Befolkningsvekst", Object.entries(ALTS).map(([a, w]) => [a, w[0]]), st.alt, a => { st.alt = a; update(); }),
         el("p", { class: "o-honest" }, "Bratt bakke og stor sekk betyr mer å bære for hver på 19–66 år, i dagens priser. Det lyse feltet viser hvor usikkert det er. ", el("strong", {}, "Dette er ikke en budsjettprognose: "), "inntektene framover er ikke med.")),
       el("details", {}, el("summary", {}, "Tallene og regelen bak"),
-        el("p", { class: "soft" }, `Prosjektets regnestykke: det ${lineCount} tjenester koster per innbygger i dag, ganget med SSBs antall innbyggere i aldersgruppen, delt på dem som er 19–66 år. Under 5 prosent endring er «omtrent som i dag», opp til en firedel er «litt», og fra halvparten er «mye». Brattest er perioden som stiger mest per år. SSB har tall for 2030, 2040 og 2050; kurven mellom dem er tegnet.`),
+        el("p", { class: "soft" }, `Prosjektets regnestykke: det ${lineCount} tjenester koster per innbygger i dag, ganget med SSBs antall innbyggere i aldersgruppen, delt på dem som er 19–66 år. Overskriften sier bare om det blir mer eller mindre enn i dag, ikke om det er bra eller dårlig. Brattest er perioden som stiger mest per år. SSB har tall for 2030, 2040 og 2050; kurven mellom dem er tegnet.`),
         el("p", { class: "soft" }, "Det svakeste punktet: all eldreomsorg følger tallet på dem som er 80 år og eldre. Mange som får omsorgstjenester, er yngre. Friskere eldre, nye måter å jobbe på og høyere lønn er heller ikke med. Bakken kan ikke sammenlignes med bakken i en annen kommune."), table)),
     jumps, watchPart(m, watch, code),
     el("section", { class: "o-sec not-in-note", id: "k-sekken", tabindex: "-1" }, el("h2", {}, "Pakk om sekken"), packText, el("div", { class: "o-packing" }, el("div", { class: "o-stage" }, sacks, result), pack)),
@@ -278,5 +273,5 @@ function draw(root, { whole, lines, name, code, economy, jumps }) {
   result.append(said, rise, reset); update();
   let w = innerWidth; addEventListener("resize", () => { if (!root.isConnected) { off.abort(); return; } if (innerWidth === w) return; w = innerWidth; height = 0; paint({ ...shown, step: .9 }); measure(); }, { signal: off.signal });
 }
-return { modelOf, verdictOf, amountWords, causesOf, watchOf, steepest, smooth, economyChart, countryKey, draw };
+return { modelOf, wayOf, amountWords, causesOf, watchOf, steepest, smooth, economyChart, countryKey, draw };
 })();

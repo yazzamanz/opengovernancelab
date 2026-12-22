@@ -1,8 +1,9 @@
 """The briefs a model has written, one per kommune, let into the build only through ``ogl_publish.kommunebrief`` (issue #160).
 
-The input is ``data/kommune_briefs.json`` in the package. A brief that fails one check is left out whole, and the build's
-notes give the kommune and the reasons. That is no fault in the build: when SSB's figures change, the briefs that rest on
-them go out until they are written again. A brief that is not marked as rule 4 in AGENTS.md asks stops the build.
+The input is the build's file of drafts (``--model-drafts``): the lines of kind ``kommune_brief``. ``steps.modeltext`` takes
+the other lines. A brief that fails one check is left out whole, and the build's notes give the kommune and the reasons.
+That is no fault in the build: when SSB's figures change, the briefs that rest on them go out until they are written
+again. A brief that is not marked as rule 4 in AGENTS.md asks stops the build.
 """
 
 from __future__ import annotations
@@ -12,11 +13,12 @@ from collections.abc import Mapping
 from typing import Any
 
 from ..build import Build
-from ..kommunebrief import Figures, check, load, marking_faults
+from ..kommunebrief import Figures, check, marking_faults
 from ..modeltext import REVIEW_STATUS, mark
 from ..tables import Column, Table
+from .modeltext import INPUT, drafts_of
 
-INPUT = "kommune_briefs"
+FIGURES = ("kommune_population", "kommune_key_figure", "service_area_cost_kommune", "service_area_forecast_kommune")
 
 KOMMUNE_BRIEF = Table(
     name="kommune_brief", sources=(INPUT, "kommune_service_costs"),
@@ -40,22 +42,23 @@ TABLES = (KOMMUNE_BRIEF,)
 
 
 def run(build: Build, options: Mapping[str, Any]) -> None:
-    held = load(build.input(INPUT).path)
-    briefs = held["briefs"]
-    figures = Figures(*(build.rows(t) for t in ("kommune_population", "kommune_key_figure", "service_area_cost_kommune", "service_area_forecast_kommune")))
+    briefs = drafts_of(build, brief=True)
+    with_figures = all(t in build.tables for t in FIGURES)   # a build without --kommune-costs has no figure to put in a brief
+    figures = Figures(*(build.rows(t) for t in FIGURES)) if with_figures else None
     build.check_none("kommune brief: every brief names its model and version, its day and review_status unreviewed",
                      [(b.get("region_code"), faults) for b in briefs if (faults := marking_faults(b))])
-    build.check_none("kommune brief: no kommune has two", [code for code, n in Counter(b["region_code"] for b in briefs).items() if n > 1])
+    build.check_none("kommune brief: no kommune has two", [code for code, n in Counter(b.get("region_code") for b in briefs).items() if n > 1])
     rows, refused = [], []
     for brief in briefs:
         if marking_faults(brief):
             continue
-        row, reasons = check(brief, held, figures)
+        row, reasons = check(brief, figures) if figures else (None, ["kommune_figures_not_in_build"])
         if row is None:
-            refused.append({"region_code": brief["region_code"], "reasons": reasons})
+            refused.append({"region_code": brief.get("region_code"), "reasons": reasons})
         else:
             rows.append(row)
-    build.add(KOMMUNE_BRIEF, list({r["region_code"]: r for r in rows}.values()))
+    if figures:
+        build.add(KOMMUNE_BRIEF, list({r["region_code"]: r for r in rows}.values()))
 
     # What was written is read again, apart from the code that let it in.
     build.check_none("kommune brief: every row carries generated_by, review_status unreviewed and the AI mark",
@@ -64,7 +67,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     build.check_none("kommune brief: every statement rests on a fact with a publisher and an address",
                      [r["region_code"] for r in rows if any(not set(names) or not set(names) <= {f["id"] for f in r["facts"] if f["publisher"] and f["url"]} for names in _named(r))])
     build.notes["kommune_brief"] = {
-        "briefs": len(briefs), "shown": len(rows), "refused": sorted(refused, key=lambda r: r["region_code"]), "reviewed": 0,
+        "briefs": len(briefs), "shown": len(rows), "refused": sorted(refused, key=lambda r: str(r["region_code"])), "reviewed": 0,
         "what_the_gate_does_not_see": "whether an outside page says what the fact says it does, whether an analysis follows from its facts, whether a word fits the figures, and whether a proposal is wise",
     }
 

@@ -1,9 +1,10 @@
 """The gate in front of a kommune's brief: a summary a model wrote of what is going on in one kommune (issue #160).
 
 A brief says what is going on, what is changing, patterns across sources, decisions with alternatives, and what is not
-known. No model is called here or on the portal: ``data/kommune_briefs.json`` holds briefs written earlier, and each
-reaches a build only through this module. ``ogl_publish.modeltext`` is the same kind of gate for text that rests on law;
-a brief rests on figures and on what public bodies have published, so what is checked is another thing.
+known. No model is called here or on the portal: a brief is one line of kind ``kommune_brief`` in the file of drafts that
+a build is given with ``--model-drafts``, written earlier, and it reaches the build only through this module.
+``ogl_publish.modeltext`` is the same kind of gate for text that rests on law; a brief rests on figures and on what public
+bodies have published, so what is checked is another thing.
 
 **What a brief must keep to**, or it is left out whole:
 
@@ -11,9 +12,11 @@ a brief rests on figures and on what public bodies have published, so what is ch
    ``forslag`` (the model proposes it). An alternative under a decision is always a proposal.
 2. Every statement names the facts it rests on, and each is one of two kinds: a figure this build holds
    (``pop:80+:2040``), or an outside fact with a publisher, a title, an address and the day it was read.
-3. Every number written in figures in a statement stands in a fact it names, to the decimals the statement gives.
-4. The figures of the build are the ones the model read. When SSB's figures change, the brief is about something else than
-   what the page shows beside it, so it goes out until it is written again.
+3. The brief holds no figure. Where one belongs, the text has the figure's id in braces (``{pop:80+:2040}``), the statement
+   names it among its facts, and the build writes what SSB says. Digits may stand only in a year, a date, the number of an
+   NOU and an age. What an outside source gives in figures is told in words, with the source beside it.
+4. The figures of the build are the ones the model read: the brief carries a fingerprint of them. When SSB's figures change,
+   an analysis may no longer follow, so the brief goes out until it is read and written again.
 5. A pattern rests on at least two sources, and a decision has at least two alternatives, from different fields.
 
 **What the gate cannot see.** Whether an outside page says what the fact says it does, whether an analysis follows from its
@@ -23,34 +26,41 @@ and says so.
 
 from __future__ import annotations
 
-import json
+import hashlib
 import re
 from collections.abc import Iterable, Iterator, Mapping
 from dataclasses import dataclass
 from datetime import date
-from pathlib import Path
 from typing import Any
 
 from .modeltext import REVIEW_STATUS, mark
 
-BRIEFS = Path(__file__).resolve().parent / "data" / "kommune_briefs.json"
+KIND = "kommune_brief"
 KINDS = ("fakta", "analyse", "forslag")
 STATUSES = ("vedtatt", "på høring", "foreslått", "pågår", "ventet", "uavklart")
-FIELDS = {"region_code", "written_on", "generated_by", "review_status", "headline", "summary", "changes", "patterns", "decisions", "unsure", "figures"}
+FIELDS = {"id", "kind", "region_code", "written_on", "generated_by", "review_status", "headline", "summary", "changes", "patterns", "decisions", "unsure",
+          "facts", "sources", "figures_sha256"}
+NOT_TEXT = FIELDS - {"headline", "summary", "changes", "patterns", "decisions", "unsure"} | {"facts", "until"}   # ids, dates and marks
 NBSP = "\u00a0"
 STATBANK = "https://www.ssb.no/statbank/table/"
 CARE = ("cost:omsorg-aktivisering", "cost:omsorg-hjemme", "cost:omsorg-institusjon")
 SCHOOL = ("cost:grunnskole", "cost:skolefritidsordning")
 LINES = {"omsorg": ("Omsorgstjenestene", CARE), "skole": ("Grunnskole og SFO", SCHOOL)}
 KEY = {"net_operating_result": "Netto driftsresultat", "free_reserve": "Disposisjonsfond", "net_loan_debt": "Netto lånegjeld"}
-_NUMBER = re.compile(rf"\d+(?:{NBSP}\d{{3}})*(?:,\d+)?")
+_PLACE = re.compile(r"\{([^{}]*)\}")
+_MONTH = "januar|februar|mars|april|mai|juni|juli|august|september|oktober|november|desember"
+_UNIT = "kr|kroner|millioner|milliarder|prosent|promille|innbyggere|personer|ansatte|barn|plasser"
+# The only digits a text may hold: a date, the number of an NOU, an age and a year.
+_ALLOWED = re.compile(rf"\b\d{{1,2}}\. (?:{_MONTH})\b|\bNOU (?:19|20)\d\d: \d+\b|\b(?:over|under) \d{{1,2}} år\b|\b\d{{1,2}} til \d{{1,2}} år\b"
+                      rf"|(?<![\d,.{NBSP}])(?:19|20)\d\d(?![\d%{NBSP}]|,\d| ?%| (?:{_UNIT})\b)")
 
 
 @dataclass(frozen=True)
 class Figure:
-    """A figure of the build: its value, the sentence this project's code writes of it, and SSB's table."""
+    """A figure of the build: its value, how it is written inside a text, the sentence this project's code writes of it, and SSB's table."""
 
     value: float
+    text: str
     statement: str
     table: str
     title: str
@@ -58,6 +68,12 @@ class Figure:
 
 def number(value: float, decimals: int = 0) -> str:
     return f"{value:,.{decimals}f}".replace(",", NBSP).replace(".", ",").replace("-", "−")
+
+
+def amount(thousands: float) -> str:
+    """The size of a change in money, given in thousands of kroner. The text says whether it is more or less."""
+    size = abs(thousands)
+    return f"{number(size / 1e6, 1)}{NBSP}milliarder kroner" if size >= 1e6 else f"{number(size / 1000)}{NBSP}millioner kroner"
 
 
 class Figures:
@@ -91,43 +107,55 @@ class Figures:
         kind = parts[0]
         if kind == "pop":
             value = self._residents(code, parts[1], parts[2])
-            return Figure(value, f"{who(parts[1])} i {parts[2]}: {number(value)}.", *people)
+            return Figure(value, number(value), f"{who(parts[1])} i {parts[2]}: {number(value)}.", *people)
         if kind == "diff":
             first, then = self._residents(code, parts[1], parts[2]), self._residents(code, parts[1], parts[3])
-            return Figure(then - first, f"{who(parts[1])}: {number(first)} i {parts[2]} og {number(then)} i {parts[3]}, en endring på {number(then - first)}.", *people)
+            return Figure(then - first, number(abs(then - first)), f"{who(parts[1])}: {number(first)} i {parts[2]} og {number(then)} i {parts[3]}, en endring på {number(then - first)}.", *people)
         if kind == "per80":
             working, old = self._residents(code, "19-66", parts[1]), self._residents(code, "80+", parts[1])
-            return Figure(round(working / old, 1), f"Innbyggere 19–66 år for hver innbygger 80 år og eldre i {parts[1]}: {number(working / old, 1)} ({number(working)} delt på {number(old)}).", *people)
+            return Figure(round(working / old, 1), number(working / old, 1), f"Innbyggere 19–66 år for hver innbygger 80 år og eldre i {parts[1]}: {number(working / old, 1)} ({number(working)} delt på {number(old)}).", *people)
         if kind == "sum":
             codes = parts[3].split(",")
             value = sum(self._residents(k, parts[1], parts[2]) for k in codes)
-            return Figure(value, f"{who(parts[1])} i {parts[2]}, {len(codes)} kommuner lagt sammen: {number(value)}.", *people)
+            return Figure(value, number(value), f"{who(parts[1])} i {parts[2]}, {len(codes)} kommuner lagt sammen: {number(value)}.", *people)
         if kind in ("key", "land"):
             row = self.key[(code, parts[1], parts[2])]
             value = row["value"] if kind == "key" else row["country"]
-            return Figure(value, f"{KEY[parts[1]]} i {parts[2]}{'' if kind == 'key' else ', landet'}: {number(value, 1)} prosent av brutto driftsinntekter.", "12143", "Nøkkeltall for kommunens økonomi")
+            return Figure(value, number(value, 1), f"{KEY[parts[1]]} i {parts[2]}{'' if kind == 'key' else ', landet'}: {number(value, 1)} prosent av brutto driftsinntekter.", "12143", "Nøkkeltall for kommunens økonomi")
         if kind in LINES and parts[1] == "add":
             label, lines = LINES[kind]
             net, change = sum(self.net[(code, line)] for line in lines), sum(self.change[(code, line, parts[2])] for line in lines)
             in_billions = f" ({number(change / 1e6, 1)} milliarder)" if abs(change) >= 1e6 else ""
-            return Figure(change, f"{label}: {number(net / 1000, 1)} millioner kroner netto i dag. Med samme beløp per innbygger i aldersgruppen er endringen fram til {parts[2]} "
+            return Figure(change, amount(change), f"{label}: {number(net / 1000, 1)} millioner kroner netto i dag. Med samme beløp per innbygger i aldersgruppen er endringen fram til {parts[2]} "
                                   f"{number(change / 1000, 1)} millioner kroner{in_billions}. Regnet ut av prosjektet, ikke en prognose.", "12367", "KOSTRA-regnskapet, ganget med SSBs framskriving (tabell 14746)")
         return None
 
 
-def numbers_in(text: str) -> list[tuple[float, int]]:
-    """Each number written in figures in ``text``, and how many decimals it is given with."""
-    return [(float(m.group().replace(NBSP, "").replace(",", ".")), len(m.group().partition(",")[2])) for m in _NUMBER.finditer(text)]
+def loose_digits(text: str) -> list[str]:
+    """The digits of ``text`` that are neither a figure's place nor a year, a date, the number of an NOU or an age."""
+    return re.findall(r"\d[\d,.]*", _ALLOWED.sub(" ", _PLACE.sub(" ", text)))
 
 
-def unsupported(text: str, statements: Iterable[str]) -> list[str]:
-    """The numbers of ``text`` that stand in none of ``statements``, to the decimals ``text`` gives them with."""
-    held = [value for s in statements for value, _ in numbers_in(s)]
-    return [number(value, places) for value, places in numbers_in(text) if not any(abs(h - value) <= 0.5 * 10 ** -places + 1e-9 for h in held if places or h == value or h != int(h))]
+def fingerprint(values: Mapping[str, float]) -> str:
+    """One hash of the figures a brief rests on, so the file can say which ones were read without holding any of them."""
+    return hashlib.sha256("\n".join(f"{name}={values[name]!r}" for name in sorted(values)).encode()).hexdigest()
 
 
-def _statements(brief: Mapping[str, Any], national: Mapping[str, Any]) -> Iterator[tuple[str, str, list[str], str]]:
-    """(where, kind, facts, text) for every statement of the brief. An alternative's three texts share its facts."""
+def _texts(part: Any) -> Iterator[str]:
+    """Every string of the brief that a reader may meet."""
+    if isinstance(part, str):
+        yield part
+    elif isinstance(part, Mapping):
+        for key, value in part.items():
+            if key not in NOT_TEXT:
+                yield from _texts(value)
+    elif isinstance(part, list):
+        for value in part:
+            yield from _texts(value)
+
+
+def _statements(brief: Mapping[str, Any]) -> Iterator[tuple[str, str, list[str], str]]:
+    """(where, kind, facts, text) for every statement of the brief. A text without facts of its own shares those beside it."""
     def one(where: str, s: Mapping[str, Any]) -> tuple[str, str, list[str], str]:
         return where, s["kind"], s["facts"], s["text"]
 
@@ -135,24 +163,23 @@ def _statements(brief: Mapping[str, Any], national: Mapping[str, Any]) -> Iterat
     for s in brief["summary"]:
         yield one("summary", s)
     for c in brief["changes"]:
-        whole = {**national[c["national"]], **c} if "national" in c else c
-        yield one("changes", whole["fact"])
-        yield one("changes", whole["here"])
-        yield "changes", "fakta", whole["fact"]["facts"], f"{whole['title']} {whole['when']}"
+        yield one("changes", c["fact"])
+        yield one("changes", c["here"])
+        yield "changes", "fakta", c["fact"]["facts"], f"{c['title']} {c['when']}"
     for p in brief["patterns"]:
         yield one("patterns", p)
         yield "patterns", p["kind"], p["facts"], p["title"]
     for d in brief["decisions"]:
         yield one("decisions", d["why"])
         shared = sorted({f for part in (d["why"], *d["options"]) for f in part["facts"]})
-        yield "decisions", "forslag", shared, d["title"]
+        yield "decisions", "forslag", shared, f"{d['title']} {d['when']}"
         for o in d["options"]:
-            yield "decisions", "forslag", o["facts"], " ".join((o["title"], o["gives"], o["costs"]))
+            yield "decisions", "forslag", o["facts"], " ".join((o["field"], o["title"], o["gives"], o["costs"]))
 
 
-def fact_ids(brief: Mapping[str, Any], national: Mapping[str, Any]) -> list[str]:
+def fact_ids(brief: Mapping[str, Any]) -> list[str]:
     """The facts the brief names, in the order a reader meets them."""
-    return list(dict.fromkeys(f for _, _, facts, _ in _statements(brief, national) for f in facts))
+    return list(dict.fromkeys(f for _, _, facts, _ in _statements(brief) for f in facts))
 
 
 def marking_faults(brief: Mapping[str, Any]) -> list[str]:
@@ -169,62 +196,74 @@ def marking_faults(brief: Mapping[str, Any]) -> list[str]:
     return faults
 
 
-def check(brief: Mapping[str, Any], shared: Mapping[str, Any], figures: Figures) -> tuple[dict[str, Any] | None, list[str]]:
+def check(brief: Mapping[str, Any], figures: Figures) -> tuple[dict[str, Any] | None, list[str]]:
     """``(row, [])`` for a brief that may be shown, or ``(None, reasons)``. It is taken whole or not at all."""
-    outside, sources, national, code = shared["facts"], shared["sources"], shared["national"], brief["region_code"]
-    if set(brief) != FIELDS:
+    if set(brief) != FIELDS or not isinstance(brief["facts"], Mapping):
         return None, ["brief_not_read"]   # a text in a field nothing checks would pass unread
     try:
-        statements = list(_statements(brief, national))
-    except (KeyError, TypeError):
+        return _check(brief, figures)
+    except (AttributeError, KeyError, TypeError):
         return None, ["brief_not_read"]
+
+
+def _check(brief: Mapping[str, Any], figures: Figures) -> tuple[dict[str, Any] | None, list[str]]:
+    outside, sources, code = brief["facts"], brief["sources"], brief["region_code"]
+    statements = list(_statements(brief))
     reasons: list[str] = []
     facts: list[dict[str, Any]] = []
-    said: dict[str, tuple[str, str]] = {}   # fact -> its sentence and where it comes from
-    for name in fact_ids(brief, national):
+    comes_from: dict[str, str] = {}
+    read: dict[str, Figure] = {}
+    for name in fact_ids(brief):
         if name in outside:
             fact, source = outside[name], sources.get(outside[name]["source"])
             if not source or not all(source.get(k) for k in ("publisher", "title", "url", "read_on")) or not source["url"].startswith("https://"):
                 reasons.append(f"source_not_named: {name}")
                 continue
-            said[name] = (fact["statement"], fact["source"])
-            facts.append({"id": name, "statement": fact["statement"], "from": "source", **source})
+            if loose := loose_digits(fact["statement"]):
+                reasons.append(f"figure_typed_in: {name}: {', '.join(loose)}")
+            if _PLACE.search(fact["statement"]):
+                reasons.append(f"figure_not_among_its_facts: {name}")
+            comes_from[name] = fact["source"]
+            facts.append({"id": name, "statement": fact["statement"], "from": "source", **{k: source[k] for k in ("publisher", "title", "url", "read_on")}})
             continue
         figure = figures.of(name, code)
         if figure is None:
             reasons.append(f"fact_not_held: {name}")
-        elif brief["figures"].get(name) != figure.value:
-            reasons.append(f"figure_changed: {name}")
-        else:
-            said[name] = (figure.statement, "ssb-" + figure.table)
-            facts.append({"id": name, "statement": figure.statement, "from": "build", "publisher": "SSB", "title": f"Tabell {figure.table}: {figure.title}",
-                          "url": STATBANK + figure.table, "read_on": None})
+            continue
+        read[name], comes_from[name] = figure, "ssb-" + figure.table
+        facts.append({"id": name, "statement": figure.statement, "from": "build", "publisher": "SSB", "title": f"Tabell {figure.table}: {figure.title}",
+                      "url": STATBANK + figure.table, "read_on": None})
     for where, kind, names, text in statements:
         if kind not in KINDS:
             reasons.append(f"kind_not_known: {where}")
         if not names:
             reasons.append(f"rests_on_nothing: {where}")
-        if set(names) <= set(said) and (loose := unsupported(text, [said[n][0] for n in names])):   # a fact that is not held is said above
-            reasons.append(f"number_not_in_its_facts: {where}: {', '.join(loose)}")
+        if strange := [n for n in _PLACE.findall(text) if n not in names or n in outside]:
+            reasons.append(f"figure_not_among_its_facts: {where}: {', '.join(strange)}")
+    reasons += [f"figure_not_among_its_facts: unsure: {n}" for text in brief["unsure"] for n in _PLACE.findall(text)]
+    reasons += [f"figure_typed_in: {', '.join(loose)}: {text[:60]}" for text in _texts(brief) if (loose := loose_digits(text))]
+    if not any(r.startswith("fact_not_held") for r in reasons) and (now := fingerprint({n: f.value for n, f in read.items()})) != brief["figures_sha256"]:
+        reasons.append(f"figures_changed: {now}")
     for p in brief["patterns"]:
-        if len({said[n][1] for n in p["facts"] if n in said}) < 2:
+        if len({comes_from[n] for n in p["facts"] if n in comes_from}) < 2:
             reasons.append("pattern_from_one_source")
     for d in brief["decisions"]:
         if len(d["options"]) < 2 or len({o["field"] for o in d["options"]}) < 2:
             reasons.append("decision_without_alternatives")
-    changes = [{k: whole[k] for k in ("title", "when", "status", "until", "fact", "here")}
-               for c in brief["changes"] for whole in [{**national[c["national"]], **c} if "national" in c else c]]
-    if any(c["status"] not in STATUSES for c in changes):
+    if any(c["status"] not in STATUSES for c in brief["changes"]):
         reasons.append("status_not_known")
-    if any(numbers_in(text) for text in brief["unsure"] if not re.fullmatch(r"[^\d]*(?:(?:19|20)\d\d|\d{1,2}\. [a-zæøå]+)?(?:[^\d]*(?:(?:19|20)\d\d|\d{1,2}\. [a-zæøå]+))*[^\d]*", text)):
-        reasons.append("number_without_a_fact: unsure")   # only a year or a date may stand there
     if reasons:
         return None, list(dict.fromkeys(reasons))
+
+    def filled(part: Any) -> Any:
+        if isinstance(part, str):
+            return _PLACE.sub(lambda m: read[m.group(1)].text, part)
+        if isinstance(part, Mapping):
+            return {k: filled(v) for k, v in part.items()}
+        return [filled(v) for v in part] if isinstance(part, list) else part
+
     made = {k: brief["generated_by"][k] for k in ("model", "version")}
+    changes = [{k: c.get(k) for k in ("title", "when", "status", "until", "fact", "here")} for c in brief["changes"]]
     return {"region_code": code, "written_on": brief["written_on"], "generated_by": made, "review_status": REVIEW_STATUS, "mark": mark("summary", made, brief["written_on"]),
-            "headline": brief["headline"], "summary": brief["summary"], "changes": changes, "patterns": brief["patterns"], "decisions": brief["decisions"],
-            "unsure": brief["unsure"], "facts": facts}, []
-
-
-def load(path: str | Path = BRIEFS) -> dict[str, Any]:
-    return json.loads(Path(path).read_text("utf-8"))
+            **{k: filled(brief[k]) for k in ("headline", "summary")}, "changes": filled(changes), **{k: filled(brief[k]) for k in ("patterns", "decisions", "unsure")},
+            "facts": facts}, []

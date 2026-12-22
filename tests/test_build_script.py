@@ -57,8 +57,8 @@ def test_a_build_that_stops_at_its_first_step_names_that_step(tmp_path):
 
 def test_the_build_script_passes_every_input_the_build_takes():
     """An input the build can read but the nightly build never passes is a table that never reaches the portal (#238).
-    --retrieved-at is not a file of data. --model-drafts has no file yet: the first drafts come with issue #201, which
-    adds the line to the script and takes the option out of the exceptions here (issue #256)."""
+    --retrieved-at is not a file of data. --model-drafts has a file, core/publish/drafts/model_drafts.jsonl, and the
+    line in the script waits for the owner's yes; that change takes the option out of the exceptions here (issue #160)."""
     import argparse
     import re
 
