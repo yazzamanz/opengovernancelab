@@ -1,0 +1,59 @@
+---
+title: "Kinds of duty: what the rules say a marked sentence asks of a kommune, and how often they are right"
+type: lab
+date: 2026-12-22
+status: proposed
+source: "Lovdata's open packs gjeldende-lover and gjeldende-sentrale-forskrifter as published on 22 December 2026 (sha256 2668bc57…, 621e94d7…); the kinds and levels as listed in issue #271 from Lund & Co/BDO for KS 2024 and DFØ 2024:11"
+related:
+  issues: [122, 198, 217, 234, 271]
+---
+
+# Kinds of duty
+
+**Each of the 2,048 sentences the duty reader marks now has a kind and a level in the result chain, or `unknown`. In a test on sentences the rules were not written from, about 7 in 10 of those given a kind got the right one.** The kinds are drafts. No lawyer has judged a sentence.
+
+The rules are in `ogl_ontology.duties.kinds`, the SKOS list in `duties/data/duty_kinds.json`, and the test in `core/ontology/lab/duty_kind_test/`. The kinds are rules over words; no model gives them.
+
+## The count
+
+| Kind | Sentences | Right, builder | Right, second reader | Read |
+| --- | --- | --- | --- | --- |
+| Process | 778 | 12 | 11 | 15 |
+| Task ("sørge for") | 556 | 8 | 8 | 15 |
+| Documentation | 122 | 13 | 13 | 15 |
+| Organisation | 85 | 12 | 11 | 15 |
+| Supervision | 59 | 11 | 11 | 15 |
+| Plan | 52 | 15 | 15 | 15 |
+| Competence | 39 | 14 | 14 | 15 |
+| Right | 32 | 12 | 12 | 15 |
+| Norm | 19 | 5 | 13 | 15 |
+| Appeal | 7 | 5 | 5 | 5 |
+| Unknown | 299 | 8 | 8 | 15 |
+
+Weighed by how many sentences each kind has, 0.72 (builder) and 0.69 (second reader) of the sentences given a kind got the right one. The two readers agree on the kind of 141 of the 155 sentences. With 15 sentences a kind, each share is uncertain by some 20 to 25 percentage points either way.
+
+The level: `activity` was right in 76 of 80 by both readers, `service` in 14 of 19, `input` in 19 and 27 of 30. Where the rules said `unknown`, the readers found a level in 16 and 17 of 26.
+
+## What goes wrong
+
+- **Task is the weak kind.** "Sørge for" stands before almost anything. Of the 7 wrong by both readers, 4 are procedure ("sørgje for at eigarar blir gjort kjent med vedtaket"), 2 organisation and 1 cut off.
+- **Norm depends on one question.** Eight of the 15 are the smallest size of a kommunestyre or fylkesting (kommuneloven § 5-5). The builder calls that organisation, the second reader a norm. A person should decide.
+- **Checking papers is not supervision.** "Kontrollere" is read as supervision unless a few words say otherwise, and 3 of the 4 wrong are checks in the kommune's own case.
+- **Unknown hides duties.** 7 of 15 state one, with a verb the rules do not know ("rangere", "tildele").
+
+The rules were not changed after the labels were read. A change needs a new version and a new draw.
+
+## How the test was kept apart
+
+The candidates were split by checksum. The rules were written from about 5 in 16 of them, and the test was drawn from the rest. The rules, the question and the draw were committed before the labels. The builder wrote the rules and so was not blind to them; the second reader is a separate AI agent, started by the builder, that got the question and the sentences only. It is not the project's QA session.
+
+## Choices to review
+
+- **Supervision and appeal are the kommune's own duties.** Lund & Co/BDO mean the state's supervision of kommuner and the state as appeal body. The state's supervision is in `supervision_power` (#234).
+- **The level follows from the kind**, but for a task and a right. That organisation is `activity` and not `input` is the project's own choice.
+- **A section can have several kinds.** It is counted under each, so the counts do not add up to the number of sections.
+
+## Not done
+
+- **The test against DFØ 2024:10** that issue #271 asks for. The change tables are in a PDF on regjeringen.no, at an address of a shape no connector uses, and rule 2 in AGENTS.md says not to fetch such by program. Someone with the PDF can type the tables in.
+- Review by a lawyer (#96).
