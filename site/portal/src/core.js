@@ -141,11 +141,30 @@ function marked(snippet) {  // "[word]" from the API becomes <mark>word</mark>; 
   for (const part of String(snippet || "").split(/(\[[^\]]*\])/)) out.push(part.startsWith("[") && part.endsWith("]") ? el("mark", {}, part.slice(1, -1)) : part);
   return out;
 }
+// "Les dette først" is short (the owner, 22 Dec 2026: "way too big; make the point with just a couple of sentences"). The box
+// shows the first sentence of each of the first two caveats when those are short. Many caveats open with a sentence of
+// sixty words, and cutting one in the middle could change what it says; then the box says in two short sentences that
+// there are caveats and what they are about. Every caveat stands whole in the fold right under, and a note copied from
+// the page has them all. Short forms written with each caveat are a task for the data (see the pull request).
+const CAVEATS_SHOWN = 2, CAVEAT_SHORT = 160;
+function firstSentence(words) {
+  // A full stop, question mark or exclamation mark that a new sentence follows: a space and a capital letter or an opening quote.
+  // "f.eks. en", "nr. 3" and "§ 3. ledd" do not end a sentence that way.
+  const end = /[.!?](?=\s+[A-ZÆØÅ«"(])/u.exec(words);
+  return end ? words.slice(0, end.index + 1) : words;
+}
 function caveats(body) {
-  const lines = body.caveats_nb && body.caveats_nb.length ? body.caveats_nb : body.caveats;
+  const norwegian = body.caveats_nb && body.caveats_nb.length, lines = norwegian ? body.caveats_nb : body.caveats;
   if (!lines || !lines.length) return null;
-  return el("div", { class: "note", role: "note" }, el("strong", {}, "Les dette først"),
-    el("ul", {}, lines.map(c => el("li", body.caveats_nb && body.caveats_nb.length ? {} : { lang: "en" }, c))));
+  const lang = norwegian ? {} : { lang: "en" };
+  const firsts = lines.slice(0, CAVEATS_SHOWN).map(firstSentence), short = firsts.every(words => words.length <= CAVEAT_SHORT);
+  const all = short && firsts.length === lines.length && firsts.every((words, i) => words === lines[i]);   // nothing was cut: no fold
+  const point = short ? el("p", lang, firsts.join(" "))
+    : el("p", {}, lines.length === 1 ? "Det er et forbehold om hvordan dette er laget og hva som ikke er med. Les det før du bruker opplysningene."
+      : "Det er " + number(lines.length) + " forbehold om hvordan dette er laget og hva som ikke er med. Les dem før du bruker opplysningene.");
+  return el("div", { class: "note", role: "note" }, el("strong", {}, "Les dette først"), point,
+    all ? null : el("details", {}, el("summary", {}, lines.length === 1 ? "Les hele forbeholdet" : "Les alle forbeholdene (" + number(lines.length) + ")"),
+      el("ul", {}, lines.map(c => el("li", lang, c)))));
 }
 // The sources of everything on the view: the main answer's, and those of any other answer shown with it (forms).
 // What is the case for a licence that is not marked as verified. The words follow the input's own text, source by source:
