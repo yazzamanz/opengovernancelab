@@ -1187,12 +1187,12 @@ def explore_graph(db: sqlite3.Connection) -> dict[str, Any]:
     def document(key: str) -> dict[str, Any] | None:
         if key in nodes:
             return nodes[key]
-        row = db.execute('SELECT id, kind, title, short_title, valid_from, sections, in_force_state, in_force_next FROM "document" WHERE id = ?', (key,)).fetchone()
+        row = db.execute('SELECT id, kind, title, short_title, valid_from, sections, in_force_state, in_force_next, eli FROM "document" WHERE id = ?', (key,)).fetchone()
         if row is None:
             return None
         counts = indicator.get(key, (None, None))
         nodes[key] = {"id": key, "t": row["kind"], "name": docName(row["title"], row["short_title"]), "full": row["title"], "sections": row["sections"],
-                      "referring": counts[0], "regs": counts[1], "from": row["valid_from"], "changes": changes.get(key, []),
+                      "referring": counts[0], "regs": counts[1], "from": row["valid_from"], "eli": row["eli"], "changes": changes.get(key, []),
                       "in_force_state": row["in_force_state"], "in_force_next": row["in_force_next"], "in_force_decree": brief_decree(decrees, key)}  # issue #295
         return nodes[key]
 
