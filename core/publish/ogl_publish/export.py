@@ -390,6 +390,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "feeds": (["feed/changes.xml"] + (["feed/changes-with-forms.xml"] if has_forms else [])) if site_url else [],
         "has_screening": has_screening,
         "has_duties": has_duties,
+        "duty_outside_counts": api.DUTY_OUTSIDE_COUNTS if has_duties else None,
         "has_supervision_powers": has_supervision,
         "has_origin": has_origin,
         "has_law_cases": has_cases,
