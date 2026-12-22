@@ -387,7 +387,7 @@ The first draft of the list the value cases need: the services a kommune or fylk
 python -m ogl_ontology.services GRAPH.json --out /tmp/svc
 ```
 
-**Every entry is a proposal.** The owner asked the builder to draft and propose with a rationale. The 49 entries in `services/data/service_types.json` are `unreviewed`. The owner has said the field is not theirs to judge, and that the release will have a screen for the review. So a person who knows the field, named by the owner, accepts or rejects each entry; the decision goes in `service_type_reviews.json` with who decided, and only then may an entry be shown or have figures joined to it. Who that person is has not been decided. The command writes `service_types_review.md`, the same proposals as a page to read.
+**Every entry is a proposal.** The owner asked the builder to draft and propose with a rationale. The entries in `services/data/service_types.json` (49 on 19 December 2026, 94 on 22 December) are `unreviewed`. The owner has said the field is not theirs to judge, and that the release will have a screen for the review. So a person who knows the field, named by the owner, accepts or rejects each entry; the decision goes in `service_type_reviews.json` with who decided, and only then may an entry be shown or have figures joined to it. Who that person is has not been decided. The command writes `service_types_review.md`, the same proposals as a page to read.
 
 **What is typed and what is worked out.** An editor typed the name, who gets the service, which sections it rests on and what each does (gives the right, puts the duty, places the responsibility), the KOSTRA functions and the reason. Code works out whether each section is in force in the law graph and which of the two readers in `duties/` marks it.
 
@@ -402,6 +402,13 @@ python -m ogl_ontology.services GRAPH.json --out /tmp/svc
 | With an open point for the reviewer | 19 |
 
 **What it shows about the readers.** Most services rest on two sections that do different things: one gives the right and names nobody, another says the kommune must meet it. Grunnskoleopplæring is opplæringslova § 2-1 and § 28-1. So the open question from the rights test, whether a section that says who must meet a right itself gives one, has a practical answer for an editor: such a section is half of a service, and the entry needs both halves.
+
+**From what kommuner have registered (issue #191).** On 22 December 2026, 35 entries were added for services that kommuner themselves have registered in Felles datakatalog and that the list did not have. `services/data/catalogue_links.json` has every one of the 134 services registered by a kommune that day: 86 with the service types they belong to, 48 with the reason they have none (`internal`, `technical`, `no_section_found`). The catalogue states no law for any of them, so the ties and the sections are the project's reading, `unreviewed`. For these entries only the cited sections were read, not the whole law. A basis can now be a section of a central regulation (`FOR-2016-03-18-264 § 3`), since that is where some of the kommune's tasks stand; the duty reader's rule marks those sections too. A fireworks permit has no entry: the kommuner's form says the kommune gives it, and no section that says so was found.
+
+| On 22 December 2026 | |
+|---|---|
+| Proposed service types | 94 (75 kommune, 6 fylkeskommune, 13 both) |
+| Sections they rest on, all found in force | 180 |
 
 **What it does not cover.** A role is enough for who decided; the file is public, and a reviewer's name is written only when that person has agreed. Seventeen laws where the queue is densest have been gone through, and a law gone through is not covered in full: the editor has not checked that every service of each law has an entry (svangerskaps- og barselomsorg and medisinsk nødmeldetjeneste in helse- og omsorgstjenesteloven § 3-2 have none); plan- og bygningsloven, kommuneloven, folkehelseloven and the rest have not. Grants to private barnehager, case handling and the kommune's own running are left out on purpose. The KOSTRA functions outside the seven older service areas are the builder's reading of the function names. No lawyer has read the list.
 
