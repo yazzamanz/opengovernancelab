@@ -140,15 +140,14 @@ def _build(args: argparse.Namespace) -> int:
                                 content_sha256=rundskrivcomments.records_sha256(path), sha256_covers=rundskrivcomments.COVERS))
     if args.rundskriv_comments or args.udir_guidance or args.nav_guides or args.nav_statements or args.bufdir_documents or args.bufdir_statements:
         steps.append(rundskrivcomments.run)  # one table for all of them
-    for name, path, terms in (
-            (hearings.HEARINGS, args.storting_hearings, dict(source="stortinget", licence="NLOD", licence_verified=True, attribution=STORTINGET)),
-            # regjeringen.no states no licence for text, so none is marked as verified (rule 6). The owner said yes to this feed on 22 December 2026.
-            # An empty file is a night the feed did not answer: the build then has no such table, and the page says so.
-            (hearings.CONSULTATIONS, args.ministry_consultations if args.ministry_consultations and args.ministry_consultations.stat().st_size else None,
-             dict(source="regjeringen.no", licence=None, licence_verified=False, attribution=REGJERINGEN))):
-        if path:
-            inputs.append(Input(name=name, path=str(path), content_sha256=hearings.records_sha256(path), sha256_covers=hearings.COVERS, **terms))
     if args.storting_hearings:
+        inputs.append(Input(name=hearings.HEARINGS, path=str(args.storting_hearings), source="stortinget", licence="NLOD", licence_verified=True, attribution=STORTINGET,
+                            content_sha256=hearings.records_sha256(args.storting_hearings), sha256_covers=hearings.COVERS))
+        # An empty file is a night the feed did not answer: the build then has no such table, and the page says so.
+        if args.ministry_consultations and args.ministry_consultations.stat().st_size:
+            # regjeringen.no states no licence for text, so none is marked as verified (rule 6). The owner said yes to this feed on 22 December 2026.
+            inputs.append(Input(name=hearings.CONSULTATIONS, path=str(args.ministry_consultations), source="regjeringen.no", licence=None, licence_verified=False,
+                                reuse_basis=PUBLIC_STATEMENTS, attribution=REGJERINGEN, content_sha256=hearings.records_sha256(args.ministry_consultations), sha256_covers=hearings.COVERS))
         steps.append(hearings.run)  # after services and duties: it reads the words against both
     if args.model_drafts:
         # Texts a language model wrote earlier, each let in only through the gate (issue #256). They are marked as AI and

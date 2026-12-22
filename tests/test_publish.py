@@ -258,7 +258,7 @@ STORTING_HEARINGS = [hearing_record(2, "Endringer i lov om prøving", "2020-05-0
 MINISTRY = [{"id": f"regjeringen:consultation:{n}", "title": title, "summary": summary, "published": published, "url": f"https://www.regjeringen.no/no/dokumenter/horing/id{n}/",
              "provenance": {"retrieved_at": "2026-12-22T12:00:00Z"}} for n, title, summary, published in (
     (11, "Høring om noe annet", "Kommunal- og distriktsdepartementet sender på høring.", "2026-12-01"), (12, "Høring om prøveloven", None, "2026-12-02"))]
-REGJERINGEN = dict(source="regjeringen.no", licence=None, licence_verified=False, attribution="Kilde: regjeringen.no")
+REGJERINGEN = dict(source="regjeringen.no", licence=None, licence_verified=False, reuse_basis=PUBLIC_STATEMENTS, attribution="Kilde: regjeringen.no")
 DECISION = "vedtak-201920-132"
 
 

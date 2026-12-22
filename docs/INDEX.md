@@ -47,4 +47,4 @@ Path, type, status, date, and related issues and pull requests. The convention i
 | [docs/lab/2026-12-22-kinds-of-duty.md](lab/2026-12-22-kinds-of-duty.md) | lab | proposed | 2026-12-22 | issues #122, #198, #217, #234, #271 |
 | [docs/lab/2026-12-22-supervision-powers.md](lab/2026-12-22-supervision-powers.md) | lab | proposed | 2026-12-22 | issues #122, #234; PR #359 |
 | [docs/lab/2026-12-22-duty-indicators-and-kostra.md](lab/2026-12-22-duty-indicators-and-kostra.md) | lab | proposed | 2026-12-22 | issues #122, #232, #233 |
-| [docs/notes/2026-12-22-decisions.md](notes/2026-12-22-decisions.md) | notes | draft | 2026-12-22 | issues #121, #152, #258, #271 |
+| [docs/notes/2026-12-22-decisions.md](notes/2026-12-22-decisions.md) | notes | draft | 2026-12-22 | issues #121, #152, #258, #271; PR #444 |

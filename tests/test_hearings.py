@@ -110,6 +110,19 @@ def test_open_is_read_from_the_deadline_and_the_readers_clock_not_from_stortinge
     assert "avlyst" in view(tmp_path, "stortingItem", {**row, "cancelled": True}, before)
 
 
+@pytest.mark.skipif(NODE is None, reason="node is needed to run the page's own functions")
+def test_an_oral_hearing_says_which_deadline_is_which_and_when_one_is_over(tmp_path: Path):
+    row = {"written": False, "cancelled": False, "input_deadline": "2027-01-08T10:00:00+01:00", "request_deadline": "2027-01-04T10:00:00+01:00", "start": "2027-01-12T00:00:00+01:00",
+           "committee": "Helsekomiteen", "url": "https://www.stortinget.no/h", "cases": [{"title": "Sak", "reference": None, "url": None}], **READER.read("Endringer i straffeloven")}
+    third, fifth = 1798930800000, 1799103600000   # midnight in Oslo at the start of 3 and of 5 January 2027
+    shown = view(tmp_path, "stortingItem", row, third)
+    assert "Frist for skriftlig innspill 8.1.2027 kl. 10.00" in shown and "muntlig høring 12.1.2027, be om å delta innen 4.1.2027 kl. 10.00" in shown
+    assert "fristen for å be om å delta var 4.1.2027 kl. 10.00" in view(tmp_path, "stortingItem", row, fifth)
+    assert "Holdes 12.1.2027" in view(tmp_path, "stortingItem", {**row, "input_deadline": None}, third)
+    # The names of laws are the program's reading too, also on a row that is not marked for kommuner.
+    assert "Kan angå kommuner" not in shown and "Lover teksten nevner: straffeloven (9 mulige kommuneplikter). Ikke validert" in shown
+
+
 def test_the_build_script_goes_on_without_the_feed_and_not_without_stortinget():
     script = (ROOT / "scripts" / "netlify_build.sh").read_text("utf-8")
     assert script.index("--list-only") < script.index("-m regjeringen consultation-feed") < script.index("-m ogl_publish build")
