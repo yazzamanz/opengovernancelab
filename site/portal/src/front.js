@@ -1,7 +1,9 @@
 // ---- views ----------------------------------------------------------------------------------------------
 // ---- the front page: what the portal can be used for today, and what is on its way -----------------------
 const number = n => Number(n).toLocaleString("nb-NO");
-const day = text => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(text || ""); return m ? Number(m[3]) + "." + Number(m[2]) + "." + m[1] : "ukjent dato"; };
+const MONTH_NAMES = ["januar", "februar", "mars", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "desember"];
+// "2026-11" is a source that gives the month and no day: "november 2026".
+const day = text => { const m = /^(\d{4})-(\d{2})(?:-(\d{2})|$)/.exec(text || ""); return !m ? "ukjent dato" : m[3] ? Number(m[3]) + "." + Number(m[2]) + "." + m[1] : MONTH_NAMES[Number(m[2]) - 1] + " " + m[1]; };
 const REPO = "https://github.com/yazzamanz/opengovernancelab";
 const ISSUES = REPO + "/issues/";
 const NOW = [
@@ -244,15 +246,16 @@ function citationBlock(cite) {
   // Words the reading stopped at, such as a second law, are shown and never dropped without a word (issue #319).
   const unread = cite.unread && cite.unread.length ? el("p", {}, "Ikke lest som del av henvisningen: «" + cite.unread.join("», «") + "».") : null;
   if (!cite.sections.length && !chapters.length) {
-    return el("div", { class: "cite" }, el("p", {}, "Fant ", cite.documents.map((d, i) => [i ? ", " : "", link("document/" + enc(d.id), docName(d.title, d.short_title)), inForceTag(d.in_force_state, d.in_force_next, d.kind) ? [" ", inForceTag(d.in_force_state, d.in_force_next, d.kind)] : null]),
+    return el("div", { class: "cite" }, el("p", {}, "Fant ", cite.documents.map((d, i) => [i ? ", " : "", link("document/" + enc(d.id), docName(d.title, d.short_title)), inForceTag(d.in_force_state, d.in_force_next, d.kind, d.in_force_decree) ? [" ", inForceTag(d.in_force_state, d.in_force_next, d.kind, d.in_force_decree)] : null]),
       ", men datagrunnlaget har ", lacks, " der. Treffene under er fra ordsøket."), unread);
   }
+  const waits = d => d.in_force_state === "not_in_force" && (d.in_force_decree || {}).state !== "set";  // a decree may have set it in force (issue #283)
   // The note on a number that stands twice is for that, not for the sections of a list: "§§ 11-10 og 11-11" names two.
   const several = new Set(cite.sections.map(s => s.number)).size < cite.sections.length;
   const severalChapters = held.size < chapters.length;
   // Two documents can share a name (the forvaltningsloven of 1967 and of 2025); the id as Lovdata writes it tells them apart.
   const which = row => [cite.documents.length > 1 ? [" ", el("span", { class: "soft id" }, "(" + citeId(row.document_id) + ")")] : null];
-  const inForce = row => { const tag = inForceTag(row.document_in_force_state, row.document_in_force_next, kindOfId(row.document_id)); return tag ? [" ", tag] : null; };
+  const inForce = row => { const tag = inForceTag(row.document_in_force_state, row.document_in_force_next, kindOfId(row.document_id), row.document_in_force_decree); return tag ? [" ", tag] : null; };
   const readAs = [numbers.length ? (numbers.length > 1 ? "flere paragrafer" : "en paragraf") : null, asked.length ? (asked.length > 1 ? "flere kapitler" : "et kapittel") : null].filter(Boolean).join(" og ");
   return el("div", { class: "cite" },
     el("ul", { class: "list" }, cite.sections.map(s => el("li", {},
@@ -267,8 +270,8 @@ function citationBlock(cite) {
         : "Kapitlet har ingen paragrafer i datagrunnlaget. Lenken åpner dokumentet.")))),
     lacks ? el("p", {}, "Datagrunnlaget har " + lacks + " der.") : null,
     // Two laws of one name where one is not in force (the forvaltningslov of 1967 and of 2025): say which is in force (issue #255).
-    cite.documents.some(d => d.in_force_state === "not_in_force") && cite.documents.some(d => d.in_force_state !== "not_in_force")
-      ? el("p", {}, "Av dokumentene med dette navnet er ", cite.documents.filter(d => d.in_force_state === "not_in_force").map((d, i) => [i ? ", " : "", citeId(d.id)]),
+    cite.documents.some(waits) && !cite.documents.every(waits)
+      ? el("p", {}, "Av dokumentene med dette navnet er ", cite.documents.filter(waits).map((d, i) => [i ? ", " : "", citeId(d.id)]),
           " vedtatt, men ikke i kraft ifølge Lovdatas data. Treffet i det som er i kraft, står først.") : null,
     unread,
     several ? el("p", { class: "soft" }, "Nummeret står mer enn én gang, i en del eller et vedlegg som begynner på nytt eller i flere dokumenter med samme navn. Alle vises.") : null,
@@ -284,9 +287,9 @@ async function search(where, q) {
   const cited = citing ? citationBlock((await citing || {}).data) : null;
   const items = body.data.map(row => where === "section"
     ? el("li", {}, link("section/" + enc(row.id), sectionLabel(row.number, row.title)),
-         row.status && row.status !== "in_force" ? el("span", { class: "tag" }, "opphevet paragraf") : null, inForceTag(row.document_in_force_state, null, kindOfId(row.document_id)),
+         row.status && row.status !== "in_force" ? el("span", { class: "tag" }, "opphevet paragraf") : null, inForceTag(row.document_in_force_state, null, kindOfId(row.document_id), row.document_in_force_decree),
          el("div", { class: "soft" }, marked(row.snippet)), el("div", { class: "crumbs" }, link("document/" + enc(row.document_id), docName(row.document_title, row.document_short_title))))
-    : el("li", {}, el("span", { class: "tag" }, KIND[row.kind] || row.kind), link("document/" + enc(row.id), row.title), " ", inForceTag(row.in_force_state, null, row.kind)));
+    : el("li", {}, el("span", { class: "tag" }, KIND[row.kind] || row.kind), link("document/" + enc(row.id), row.title), " ", inForceTag(row.in_force_state, null, row.kind, row.in_force_decree)));
   show(cited, el("h1", { class: "small" }, body.data.length + (body.data.length === 50 ? " første treff" : " treff") + " på «" + q + "»"),
     body.data.length ? el("ul", { class: "list" }, items) : el("p", {}, "Ingen treff. Søket finner ord slik de er skrevet i teksten, på bokmål eller nynorsk, og gjetter ikke på andre former. En stjerne til slutt finner ord som begynner slik."), caveats(body));
   foot(body);
