@@ -225,7 +225,7 @@ async function aboutView() {
   show(el("p", { class: "overline" }, "Om dataene"), el("h1", { class: "small" }, "Hvor opplysningene kommer fra"),
     stats, el("div", { class: "about" }, about),
     el("section", { class: "block", "aria-labelledby": "merker-tittel" }, el("h2", { id: "merker-tittel" }, "Slik leser du merkene"),
-      el("p", { class: "soft" }, "Det som ikke har noe merke, er lest fra kilden eller talt opp fra den: lovtekst, regnskap, registre og antall lenker. Det et program eller en KI-økt har laget ut over det, har et merke med ord, tegn og farge. Kilden står nederst på hver side."),
+      el("p", { class: "soft" }, "Det som ikke har noe merke, er lest fra kilden eller talt opp fra den: lovtekst, regnskap, registre og antall lenker. Det et program eller en KI-økt har laget ut over det, har et merke med ord og farge, og de fleste steder et tegn. Kilden står nederst på hver side."),
       el("ul", { class: "legend" },
         el("li", {}, el("span", { class: "tag ok merke-ok" }, "Kan brukes"), "Bygger på kilden og på tellinger av den. Kan brukes som oppslag."),
         el("li", {}, el("span", { class: "tag draft merke-utkast" }, "Første utkast"), "En første versjon. Innholdet kan mangle noe og kan endres."),
@@ -298,7 +298,7 @@ function notInBuild(cite) {
   const hits = el("p", { class: "soft" }, "Treffene under er fra ordsøket: steder i lovene og forskriftene der ordene står.");
   if (LAW_ID.test(name)) return el("div", { class: "cite" },
     el("p", {}, el("strong", {}, "«" + name.toUpperCase() + "» er ikke i datagrunnlaget."), samling),
-    el("p", {}, "Ingen lov eller forskrift med denne id-en er i samlingen. Den kan være opphevet eller avløst av en ny. Dataene sier ikke hvilket, så siden kan ikke si hvor bestemmelsen står nå."), hits);
+    el("p", {}, "Ingen lov eller forskrift med denne id-en er i samlingen. Den kan være skrevet feil, være en lokal forskrift, eller være opphevet eller avløst. Dataene sier ikke hvilket, så siden kan ikke si hvor bestemmelsen står nå."), hits);
   const it = /forskrift(?:en|a)?$|^forskrift\s/i.test(name) ? "Forskriften" : "Loven";
   const stem = name.replace(/(loven|lova|lov|forskriften|forskrifta|forskrift)$/i, "").replace(/^(lov|forskrift)\s+(om|av|for|til)\s+/i, "").trim();
   return el("div", { class: "cite" },
@@ -353,10 +353,14 @@ function citationBlock(cite) {
 
 async function search(where, q) {
   document.getElementById("q").value = q; document.getElementById("in").value = where;
-  // A citation is looked up beside the word search; an answer without one, or an error from it, leaves the word hits alone.
-  const citing = CITES.test(q) ? api("/cite", { q }).catch(() => null) : null;
+  // A citation is looked up beside the word search; an answer without one leaves the word hits alone. A lookup that did not
+  // get through says so in its own place, with a button that asks again (issue #449), and the word hits still stand.
+  const lookUp = () => api("/cite", { q }).catch(error => error && error.failed ? { failed: true } : null);
+  const block = answer => { if (!answer || !answer.failed) return citationBlock((answer || {}).data);
+    const node = notFetched("paragrafen du søkte etter", async () => { const now = block(await lookUp()); now ? node.replaceWith(now) : node.remove(); }); return node; };
+  const citing = CITES.test(q) ? lookUp() : null;
   const body = await api("/search", { q, in: where, limit: 50 });
-  const cited = citing ? citationBlock((await citing || {}).data) : null;
+  const cited = citing ? block(await citing) : null;
   const items = body.data.map(row => where === "section"
     ? el("li", {}, link("section/" + enc(row.id), sectionLabel(row.number, row.title)),
          row.status && row.status !== "in_force" ? el("span", { class: "tag" }, "opphevet paragraf") : null, inForceTag(row.document_in_force_state, null, kindOfId(row.document_id), row.document_in_force_decree),

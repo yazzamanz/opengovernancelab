@@ -474,7 +474,7 @@ def test_the_search_view_shows_a_chapters_title_without_its_number():
 @needs_node
 def test_the_search_view_asks_for_a_citation_only_when_the_query_names_a_place():
     source = (ROOT / "site" / "portal" / "src" / "front.js").read_text("utf-8")
-    assert 'CITES.test(q) ? api("/cite", { q })' in source and "show(cited, " in source
+    assert 'const lookUp = () => api("/cite", { q })' in source and "CITES.test(q) ? lookUp() : null" in source and source.count('api("/cite"') == 1 and "show(cited, " in source
     asks = view("((...qs) => el('p', {}, ...qs.map(q => CITES.test(q) ? 'ja ' : 'nei ')))",
                 {"__args": ["ftrl. § 8-1", "kommuneloven kapittel 20", "kommuneloven kap. 20", "fvl. kapittel VI", "barnehage", "kapital 8", "utkapittel 2", "kapittel", "pbl. 18-1 tredje ledd", "SAK10 5-4", "barnehage 2-", "8-1"]})
     assert text(asks).split() == ["ja", "ja", "ja", "ja", "nei", "nei", "nei", "nei", "ja", "ja", "nei", "nei"]
