@@ -247,7 +247,7 @@ async function aboutView() {
       rows.form ? stat("Skjemaer", rows.form, number(rows.form_link) + " oppgitte lovhjemler · lisens ikke bekreftet") : null].filter(Boolean));
   }
   const links = body && (body.data.notes || {}).link_status;
-  if (links) about.append(el("li", {}, "Lenkene ut av portalen ble sist kontrollert " + day(links.checked_on) + ". " + number(links.not_offered_as_links) + " av " + number(links.addresses - links.verdicts.skipped) +
+  if (links) about.append(el("li", {}, "Lenkene ut av portalen ble sist kontrollert " + (links.oldest_checked_on === links.checked_on ? "" : "mellom " + day(links.oldest_checked_on) + " og ") + day(links.checked_on) + ". " + number(links.not_offered_as_links) + " av " + number(links.addresses - links.verdicts.skipped) +
     " adresser virket ikke da, og vises som tekst med dato. Lenkene til Lovdata er ikke prøvd av et program. ", el("a", { href: "data/link_status.json" }, "Se hele kontrollen (rådata)"), "."));
   // The page shows a figure from the register, so its footer names the register and its licence too.
   let register = null;

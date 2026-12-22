@@ -30,7 +30,7 @@ def record(url: str, verdict: str, status: int | None = None, **more) -> dict:
             "checked_on": "2026-12-22", "places": 1, "carried_by": [{"file": "data/forms.json", "field": "web_address", "id": FORM, "page": "#form/" + FORM}], **more}
 
 
-RECORDS = [record(FORM_PAGE, "dead", 404, page_title="Side ikke funnet"), record("https://etat.example.no/a", "ok", 200, names_the_form=False),
+RECORDS = [record(FORM_PAGE, "dead", 404, page_title="Side ikke funnet"), record("https://etat.example.no/a", "ok", 200, names_the_form=False, checked_on="2026-12-19"),
            record("https://etat.example.no/b", "moved_home", 200, final_url="https://etat.example.no/"), record("https://etat.example.no/c", "error", why="no answer: timed out"),
            record("https://etat.example.no/d", "refused", 403), record("https://lovdata.no/eli/lov/2001/01/01/1", "skipped")]
 
@@ -65,7 +65,7 @@ def test_a_build_with_dead_links_passes_and_its_notes_count_them(tmp_path):
     assert not failed(build)
     notes = build.notes["link_status"]
     assert notes["verdicts"] == {"ok": 1, "dead": 1, "moved_home": 1, "error": 1, "refused": 1, "skipped": 1}
-    assert (notes["not_offered_as_links"], notes["form_pages_that_do_not_name_the_form"], notes["checked_on"]) == (3, 1, "2026-12-22")
+    assert (notes["not_offered_as_links"], notes["form_pages_that_do_not_name_the_form"], notes["checked_on"], notes["oldest_checked_on"]) == (3, 1, "2026-12-22", "2026-12-19")  # one address was not reached this time
     assert not failed(with_check(tmp_path / "all", [record(f"https://etat.example.no/{n}", "dead", 404) for n in range(5)]))   # even when every one is dead
 
 

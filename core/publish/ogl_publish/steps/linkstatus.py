@@ -61,8 +61,8 @@ def _lines(path: str | Path) -> list[dict[str, Any]]:
 
 
 def checked_on(path: str | Path) -> str | None:
-    """The day of the check, the earliest when there are more."""
-    return min((r["checked_on"] for r in _lines(path)), default=None)
+    """The day of the last check. An address it did not reach in its time keeps the day it was asked before."""
+    return max((r["checked_on"] for r in _lines(path)), default=None)
 
 
 def _is_lovdata(url: str | None) -> bool:
@@ -97,7 +97,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     build.check_none("link status: lovdata.no was not asked", [r["url"] for r in rows if _is_lovdata(r["url"]) and (r["verdict"] != "skipped" or r["http_status"] is not None)])
     counts = Counter(r["verdict"] for r in rows)
     build.notes["link_status"] = {
-        "checked_on": checked_on(build.input(INPUT).path), "addresses": len(rows), "verdicts": {v: counts.get(v, 0) for v in VERDICTS},
+        "checked_on": checked_on(build.input(INPUT).path), "oldest_checked_on": min(r["checked_on"] for r in rows) if rows else None, "addresses": len(rows), "verdicts": {v: counts.get(v, 0) for v in VERDICTS},
         "not_offered_as_links": sum(counts.get(v, 0) for v in NOT_WORKING),
         "form_pages_that_do_not_name_the_form": sum(1 for r in rows if r["names_the_form"] is False),
         "what_is_not_here": "whether a page says what the portal says it does, but for the number or title of a form; links that came to the portal after the check",
