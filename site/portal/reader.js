@@ -213,7 +213,7 @@ async function searchTitles(q, limit) {
 // A citation such as "matloven § 7", "pbl. §§ 11-9 til 11-11" or "kommuneloven kapittel 20" read as the sections and chapters
 // it names (issues #223, #253, #323). The same rule as the API's cite and resolve_legal_ref (ogl_ontology/ids/citation.py:
 // read_citations, read_places for sections and chapters, chapter_number, unread_words, citation_names, match_names). Words that are not read are given in unread (issue #319).
-const CITE_NUMBER = String.raw`\d+(?:-\d+)*(?:[a-zæøå](?![\p{L}\p{N}_])|\s(?![iå]\s+\p{L})[a-zæøå](?![\p{L}\p{N}_]))?`;
+const CITE_NUMBER = String.raw`\d+(?:-\d+)*(?:[a-zæøå](?![\p{L}\p{N}_])|\s(?![iå]\s+\p{L})[a-zæøå](?![\p{L}\p{N}_]|\.\d))?`;
 const CITE_MARKED = new RegExp(String.raw`(§§?)\s*(${CITE_NUMBER})`, "iuy"), CITE_BARE = new RegExp(CITE_NUMBER, "iuy");
 const CITE_CHAPTER_MARK = String.raw`(?<![\p{L}\p{N}_])(?:kapit(?:tel(?:et)?|let|lene|ler|la)|kap)(?![\p{L}\p{N}_])\.?\s*`;
 const CITE_CHAPTER_AT = new RegExp(CITE_CHAPTER_MARK, "iuy"), CITE_CHAPTERS = new RegExp(CITE_CHAPTER_MARK, "iug");
@@ -229,7 +229,14 @@ const CITE_NO_SIGN = String.raw`(?<=\s)(\d{1,3}(?:-\d+)+(?:[a-zæøå]|\s(?![iå
   + String.raw`(?=\s*(?:$|[,;:)]|\.(?!\d)|(?:${CITE_ORDINAL}(?:(?:\s*,\s*|\s+og\s+|\s+til\s+)${CITE_ORDINAL})*\s+(?:ledd|punktum)|siste\s+ledd|bokstav|litra|nr|jfr?|og|samt|eller|til)(?![\p{L}\p{N}_])))`;
 const CITE_BARE_AT = new RegExp(CITE_NO_SIGN, "iuy"), CITE_BARE_FIRST = new RegExp(CITE_NO_SIGN, "iu");
 const CITE_LEDD = new RegExp(String.raw`\s*(?:,\s*|og\s+)?${CITE_ORDINAL}(?:(?:\s*,\s*|\s+og\s+|\s+til\s+)${CITE_ORDINAL})*\s+ledd(?:et)?(?![\p{L}\p{N}_])`, "iuy");
-const CITE_LETTER = new RegExp(String.raw`\s*,?\s*(?:bokstav|litra)\s+[a-zæøå](?![\p{L}\p{N}_])\)?`, "iuy");
+const CITE_LETTER = new RegExp(String.raw`\s*,?\s*(?:(?:bokstav|litra)\s+[a-zæøå](?![\p{L}\p{N}_])\)?|(?<=[\s,])[a-zæøå]\))`, "iuy");
+function citeSectionEnd(text, start, end) {  // section_end in Python: "§ 5-4 a)" is point a in § 5-4, but the bracket of "(jf. § 18 c)" closes an earlier one (issue #350)
+  const letter = /\s+[a-zæøå]$/iu.exec(text.slice(start, end));
+  if (!letter || text[end] !== ")") return end;
+  let open = 0;
+  for (const sign of text.slice(0, start).match(/[()]/g) || []) open = sign === "(" ? open + 1 : Math.max(0, open - 1);
+  return open ? end : start + letter.index;
+}
 const citeName = text => String(text || "").toLowerCase().replace(/\s+/g, " ").trim().replace(/\.+$/, "").trim();
 const citeCompact = n => n.replace(/\s+/g, "").toLowerCase();
 function citeRange(first, last) {  // every plain number from one end to the other in one chapter, or null
@@ -279,7 +286,7 @@ function citePlaces(text, at) {  // the sections and chapters from the mark at `
     const to = joint && ["til", "–", "—", "-"].includes(joint[1].toLowerCase());
     if (!read || (to && now !== kind)) break;
     if (signed || heading) listed = now === "chapter" || read[1] === "§§" || (listed && kind === "section");
-    const end = start + read[0].length;
+    const end = now === "chapter" || slip ? start + read[0].length : citeSectionEnd(text, start, start + read[0].length);
     if (now === "chapter") {
       const number = read[0].replace(/\s+/g, "");
       if (to) {
@@ -289,7 +296,7 @@ function citePlaces(text, at) {  // the sections and chapters from the mark at `
         chapters = chapters.concat((counted || [last, number]).slice(1));
       } else chapters.push(number);
     } else {
-      const number = citeCompact(slip ? (slip[1] || slip[2]).replace(".", "-") : bare ? bare[1] : signed ? read[2] : read[0]), last = numbers[numbers.length - 1];
+      const number = citeCompact(slip ? (slip[1] || slip[2]).replace(".", "-") : text.slice(start + (signed ? read[0].length - read[2].length : 0), end)), last = numbers[numbers.length - 1];
       if (to) {
         range.push([last, number]);
         numbers = numbers.concat((citeRange(last, number) || [last, number]).slice(1));

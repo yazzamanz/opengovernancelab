@@ -17,7 +17,8 @@ from typing import Any
 
 # A name, the sign § (or §§ before a list), and what follows. The number is digits with hyphens and at most one letter
 # after it ("7 a", "1-1a"); "i" or "å" before a word is that word ("§ 4 i loven"), and words after the number are left alone.
-NUMBER = r"\d+(?:-\d+)*(?:[a-zæøå](?!\w)|\s(?![iå]\s+[^\W\d])[a-zæøå](?!\w))?"
+# "L.2" after a space names a point in the section, and is no part of its number. For "7 a)" see section_end.
+NUMBER = r"\d+(?:-\d+)*(?:[a-zæøå](?!\w)|\s(?![iå]\s+[^\W\d])[a-zæøå](?!\w|\.\d))?"
 
 # What a place starts with: § or §§, "kapittel" ("kapitlene", "kap."), or "punkt" ("pkt.").
 MARK = re.compile(r"(?P<sign>§§?)|(?<!\w)(?:(?P<chapter>(?:kapit(?:tel(?:et)?|let|lene|ler|la)|kap)(?!\w)\.?)"
@@ -46,12 +47,29 @@ BARE = re.compile(rf"(?<=\s)(?P<number>\d{{1,3}}(?:-\d+)+(?:[a-zæøå]|\s(?![i�
 # "andre ledd", "første og andre ledd", "første til tredje ledd"; then "bokstav k".
 _LEDD = re.compile(rf"\s*(?:,\s*|og\s+)?(?P<first>{_ORDINAL})(?P<more>(?:(?:\s*,\s*|\s+og\s+|\s+til\s+){_ORDINAL})*)\s+ledd(?:et)?(?!\w)", re.IGNORECASE)
 _LEDD_MORE = re.compile(rf"(?P<joint>,|og|til)\s*(?P<n>{_ORDINAL})", re.IGNORECASE)
-_LETTER = re.compile(r"\s*,?\s*(?:bokstav|litra)\s+(?P<letter>[a-zæøå])(?!\w)\)?", re.IGNORECASE)
+# "bokstav k", or a list point as the law writes it: "a)".
+_LETTER = re.compile(r"\s*,?\s*(?:(?:bokstav|litra)\s+(?P<named>[a-zæøå])(?!\w)\)?|(?<=[\s,])(?P<point>[a-zæøå])\))", re.IGNORECASE)
+_LIST_POINT = re.compile(r"\s+[a-zæøå]$", re.IGNORECASE)
 
 # Words that only join: they say nothing by themselves, so they are cut from the ends of what is reported as unread.
 _LEADING = re.compile(r"^(?:og|samt|eller|med|etter|jfr?)(?!\w)\.?\s*")
 _TRAILING = re.compile(r"(?<=\S)\s+(?:og|samt|eller|med|etter|jfr?|i)$")
 _EDGE = " \t\r\n,.;:"
+
+
+def section_end(text: str, start: int, end: int) -> int:
+    """Where a section number ends that was read from ``start`` to ``end``: before a letter after a space that is a list point.
+
+    "§ 5-4 a)" is point a in § 5-4 (issue #350). In "(jf. § 18 c)" the bracket closes one that was opened before the
+    number, and says nothing of the letter, which is then read as in "§ 18 c".
+    """
+    letter = _LIST_POINT.search(text, start, end)
+    if not letter or text[end:end + 1] != ")":
+        return end
+    still_open = 0
+    for sign in re.findall(r"[()]", text[:start]):
+        still_open = still_open + 1 if sign == "(" else max(0, still_open - 1)  # the bracket of "1)" closes nothing
+    return end if still_open else letter.start()
 
 
 def name_key(text: str | None) -> str:
@@ -141,7 +159,8 @@ def read_places(text: str, at: int = 0, kinds: tuple[str, ...] = ("section", "ch
                 first_section: Callable[[str, int], tuple[str, int] | None] | None = None) -> dict[str, Any] | None:
     """The places named from ``at``, where a mark (§, "kapittel", "punkt") stands. None when no number follows the mark.
 
-    ``places`` holds them in order: ``{"section": "19-1", "ledd": [2]}``, ``{"section": "11-3", "letter": "k"}``,
+    ``places`` holds them in order: ``{"section": "19-1", "ledd": [2]}``, ``{"section": "11-3", "letter": "k"}``
+    (also for ``§ 11-3 k)``),
     ``{"chapter": "20"}``, ``{"point": "6.3.6"}``. ``range`` holds the two ends of each range of sections, ``chapter_range``
     the same for chapters, and ``end`` says where the reading stopped: what stands after it is not read. ``unread`` has the words of a range of chapters or
     points that cannot be counted from end to end, since only its ends are in ``places``.
@@ -176,12 +195,15 @@ def read_places(text: str, at: int = 0, kinds: tuple[str, ...] = ("section", "ch
             break
         if not places and not mark:
             read = (found := BARE.match(text, at))["number"], found.end()
+            read = text[at:(end := section_end(text, at, read[1]))], end
         elif mark and mark["sign"] and (slip := _SLIP.match(text, mark.start())):
             read = (slip["dotted"] or slip["glued"]).replace(".", "-"), slip.end()
         elif mark and mark["sign"] and first_section:
             read = first_section(text, mark.start())
         else:
             read = (found[0], found.end()) if (found := _NUMBERS[new].match(text, start)) else None
+            if read and new == "section":
+                read = text[start:(end := section_end(text, start, read[1]))], end
         to = bool(joint) and joint["joint"].lower() in _TO
         if read is None or (to and new != kind):
             break
@@ -209,7 +231,7 @@ def read_places(text: str, at: int = 0, kinds: tuple[str, ...] = ("section", "ch
             if ledd:
                 place["ledd"] = ledd
             if letter := _LETTER.match(text, at):
-                place["letter"], at = letter["letter"].lower(), letter.end()
+                place["letter"], at = (letter["named"] or letter["point"]).lower(), letter.end()
         places.append(place)
     if not places:
         return None
