@@ -27,7 +27,7 @@ class BuildFailed(RuntimeError):
 # The ground on which a public body's text is quoted when it states no licence for it (the owner's rule of 22 Dec 2026, issue
 # #456). It is this project's reading of the law and no statement of the publisher's, so it never makes ``licence_verified`` true.
 OPEN_DOCUMENTS = "offentleglova/vidarebruk"  # § 7: what the public may see may be reused, unless another law or a third party's right stands in the way
-NOT_PROTECTED = "åndsverkloven § 14"  # laws, regulations, decisions of public authorities and their preparatory works have no copyright
+NOT_PROTECTED = "åndsverkloven § 14"  # laws, regulations, decisions, and statements and the like on the exercise of public authority have no copyright
 REUSE_BASES = (OPEN_DOCUMENTS, NOT_PROTECTED)
 _NOT_FOR_THESE = re.compile(r"\(.*\b(?:not stated|not confirmed|not marked verified for these pages)\b.*\)")
 

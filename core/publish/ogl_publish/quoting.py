@@ -6,7 +6,8 @@ cite. Nothing is shortened, joined or put right; what cannot be shown so is left
 
 - a third party's work: what the page sets out as a quotation, and a passage with a photo credit or a copyright mark;
 - what may be about a private person: an address, a number of the form of a national id, two names in a row;
-- in a letter, every sentence that is not plainly about the law in general (``_OF_A_CASE``, and every unknown capital word).
+- in a letter, what its words show to be about a case (``_OF_A_CASE``, ``_TOLD``), or what another body asks or thinks
+  (``_REPORTED``), and every sentence with an unknown capital word.
 
 The rules are made to leave out too much rather than too little. No program sees every name: a letter's sentence that starts with
 a first name and has none of the words above would pass. The publishers take names out of their letters before they publish them.
@@ -43,6 +44,25 @@ _OF_A_CASE = re.compile(
     r"|dere|dykk|deres|spørsmålet|spørsmål|henvendelse\w*|førespurnad\w*|anfører|anført|opplyser|opplyst|oppgir|oppgitt|skriver|brev|brevet|e-post\w*|saken|saka|sakens|tilfellet|beskrevet|beskriver|ønskes|ønsker|ber\som|nevner|reises|lurer|avdød\w*"
     r"|dødsfall\w*|drap\w*|kr|kroner)\b|\b\d{1,2}\.\s?(?:\d{1,2}\.\s?\d{2,4}|(?:januar|februar|mars|april|mai|juni|juli|august|september|oktober|november|desember)\b)|\bNN\b|\bkommune (?-i:[A-ZÆØÅ])\b"
     r"|\b(?:statsforvalter|fylkesmann|kommune|nav-kontor|departement)\w*\s+(?:mener|meiner|viser|ønsker|ber|legger|spør|stiller|vurderer|oppfatter|hevder|antar)\b|\bregion (?:nord|sør|øst|vest|midt)\w*", re.IGNORECASE)
+# What another body thinks, asks or says, which the letter only reports: "Etter Statsforvalterens vurdering …", "Videre vurderer
+# fylkesmannen at …", "De påpeker at …". Published as a quote, it would read as the directorate's own view (QA on PR #458).
+_BODY = (r"(?:statsforvalter|fylkesm[ae]nn|helsetilsyn|bufetat|region|barneverns?tjenest|barneverns?institusjon|barneverns?leder|institusjon|kommun|bydel|departement|nav-kontor|sivilombud"
+         r"|politi|fylkesnemnd|nemnd|barneombud|kommuneadvokat|avdeling|etat|senter|sentre|advokat|organisasjon|foreldre|ungdom)\w*")
+_SAYS = (r"(?:mene[r]?|meine[r]?|mente|meinte|vurderer|vurderte|viser|viste|ber|ba|bad|anfører|anførte|spør|spurte|reiser|reiste|påpeke[r]|påpeikar|påpekte|peker|peikar|pekte|hevder|hevdar|hevdet|oppfatter|oppfattar"
+         r"|oppfattet|forstår|forstod|forsto|(?:legger|legg|la)\s+(?:også\s+|derfor\s+)?til\s+grunn|antar|antok|ønsker|ønskjer|ønsket|foreslår|foreslo|fremhever|framhevar|fremhevet|redegjør|redegjorde|konkluderer|konkluderte|tolker|tolkar|tolket|stiller|stilte"
+         r"|uttaler|uttalar|uttalte|opplyser|opplyste|skriver|skriv|skrev|nevner|nemner|nevnte|svarte|svarer|tviler|opplever|erfarer|etterspør|etterlyser|bemerker|bemerket|presiserte|kommenterer)")
+# Those that write to the directorate, or that it reports from: here any word on what they think or do in the matter counts.
+_ASKER = r"(?:statsforvalteren|statsforvalterne|fylkesmannen|fylkesmennene|helsetilsynet|sivilombudet|sivilombudsmannen|bufetat|regionen|regionene|departementet|utvalget|lovavdelingen|lagmannsretten|tingretten)"
+_REPORTED = re.compile(rf"\b{_ASKER}\s+(?:vil\s+(?:\w+\s+){{0,2}}?(?:nevne|bemerke|understreke|presisere|peke)|er\s+(?:\w+\s+)?(?:enig|uenig|kjent|usikker|i\s+tvil|av\s+den)|gjør\s+(?:\w+\s+)?(?:rede|oppmerksom|gjeldende)"
+                       r"|har\s+(?:\w+\s+){0,2}?(?:henvist|vist|bedt|bede|spurt|uttalt|kjennskap|erfaring|erfart|sett|lagt|opplyst|stilt|reist|mottatt|vurdert|konkludert)|anser|anså|finner|fant|fremholder|framheld|undrer|gir\s+(?:\w+\s+)?uttrykk)\b"
+                       r"|\bvil\s+departementet\b|\bvi\s+(?:hos|i|ved)\s+(?:fylkesm|statsforv|bufetat|region|kommun)|\bdirektoratet\s+gir\s+(?:\w+\s+)?uttrykk\b|\b(?:ifølge|i\s+følge)\s+direktoratet\b|\bbufdir\s+(?:viser|mener|uttaler|skriver)\b"
+                       r"|\b(?:det\s+bes|bes\s+det|anmodet|anmoder|spørsmålene|det\s+(?:er|ble)\s+bedt|det\s+vises|vises\s+det)\b|"
+                       rf"\b{_BODY}(?:\s+(?!(?:dersom|hvis|når|at)\b)[\w,/()-]+){{0,4}}?\s+{_SAYS}\b|\b{_SAYS}(?:\s+[\w-]+){{0,2}}?\s+{_BODY}\b"
+                       rf"|\b{_BODY}s?\s+(?:sin\s+|sitt\s+)?(?:egen\s+)?(?:vurdering|syn|oppfatning|mening|forståelse|tolkning|fortolkning|spørsmål|redegjørelse|anmodning|henvendelse|standpunkt|konklusjon|argument|eksempel)\w*"
+                       rf"|(?<!dersom )(?<!hvis )\b(?:de|dei|disse)\s+(?:også\s+)?{_SAYS}\b|\b(?:ifølge|i følge|i følgje)\s+{_BODY}", re.IGNORECASE)
+# What happened in a case, told as it happened, or said of one person in the case and not of anyone the rule is for.
+_TOLD = re.compile(r"\b(?:begge|disse|de to|nevnte|aktuelle|konkrete|foreliggende|slike to)\s+sak(?:er|ene)\b|\bsakene\b|\b(?:handlet|gjaldt|hadde|fikk|søkte|flyttet|klaget|avslo|bodde|rømte|oppsto|oppstod|tok|kom|det har hendt|fordi det ikke foreligger)\b"
+                   r"|\b(?:brukeren|ungdommen|søkeren|beboeren|barnet|personen|deltakeren)\s+(?:har|er)\s+(?:dermed|nå|allerede|derfor|tidligere|altså)\b|\s–\s(?:Barnevern|Sosialtjeneste|Rettighets|Forvaltnings)", re.IGNORECASE)
 # Text read from a PDF page: a heading, a footnote's number or a list's sign has run into the sentence.
 _RUN_TOGETHER = re.compile(r"\s;\s|^;|\d\w?\.\s+§|[a-zæøå.?!:]\s+\d+(?:\.\d+)*\.?\s+[A-ZÆØÅ§]|[a-zæøå)][.,]?\d(?!\w*-)|§\s*\d+(?:-\d+)*(?:\s?[a-z])?\s+[A-ZÆØÅ]|^\d+(?:\.\d+)*\.?\s+[A-ZÆØÅ]")
 # A capital inside a sentence is a name, or the start of a line that has run into it. In a letter it could be someone's name, so
@@ -72,7 +92,7 @@ def _may_be_shown(text: str, letters: bool, from_pdf: bool) -> bool:
     if (letters or from_pdf) and any(not _KNOWN.fullmatch(word) for word in _CAPITAL.findall(text)):
         return False
     return not (_ONLY_POINTS.fullmatch(text) or _TWO_NAMES.search(text) or _REACHED_AT.search(text) or _OTHERS_WORK.search(text) or _NOTE_NUMBER.search(text)
-                or letters and (_OF_A_CASE.search(text) or text.endswith("?") or text.startswith("Og ")) or from_pdf and _RUN_TOGETHER.search(text)
+                or letters and (_OF_A_CASE.search(text) or _REPORTED.search(text) or _TOLD.search(text) or text.endswith("?") or text.startswith(("Og ", "Veileder «")) or text[0].isdigit()) or from_pdf and _RUN_TOGETHER.search(text)
                 or text[0] in "«“" and text.rstrip(".")[-1] in "»”")  # someone else's words, all of it
 
 
