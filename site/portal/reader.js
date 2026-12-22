@@ -452,7 +452,7 @@ async function staticApi(path, params) {
     }
     const [page, cursor] = paged([...laws.values()].sort((x, y) => y.candidates - x.candidates || (x.document_id < y.document_id ? -1 : 1)), params);
     return envelope(page, "duties" + dutyMark(kind), { ...cursor, candidates: rows.length, [kind === "law" ? "laws" : "regulations"]: laws.size,
-      candidates_outside_kommuneloven: rows.filter(r => !r.under_kommuneloven).length, outside_counts: (await file("build.json")).duty_outside_counts[kind] });
+      candidates_outside_kommuneloven: rows.filter(r => !r.under_kommuneloven).length, outside_counts: ((await file("build.json")).duty_outside_counts || {})[kind] || [] });   // a build from before the field has none
   }
   const byOf = () => { const by = params.by || "regulations_under"; if (!BY.includes(by)) throw new Error("by må være en av " + BY.join(", ")); return by; };
   if (parts[0] === "screening") {
