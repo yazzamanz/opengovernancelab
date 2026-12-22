@@ -37,6 +37,7 @@ _TWO_NAMES = re.compile(r"(?<=[a-zæøå,] )[A-ZÆØÅ][a-zæøå]+(?:-[A-ZÆØ�
 _REACHED_AT = re.compile(r"@|\b\d{6}\s?\d{5}\b|\b(?:tlf|telefon|mobil)\b\.?:?\s*\+?\d|\b(?:herr|fru)\s+[A-ZÆØÅ]|\bhilsen\b", re.IGNORECASE)
 # The work of a third party: the ground for reuse does not cover it (offentleglova § 7, åndsverkloven § 14 second paragraph).
 _OTHERS_WORK = re.compile(r"©|\b(?:foto|illustrasjon|copyright)\b\s*:", re.IGNORECASE)
+_HALF_A_QUESTION = re.compile(r"«[^»]+».*\beller om\b")  # the end of "… om «tar opphold» i § 3 …, eller om …", cut at a full stop before it
 _NOTE_NUMBER = re.compile(r"[a-zæøå]{4}\.?\d+(?![\w.-])|&#?\w+;")  # "kompetansekrava1": a note's mark that has run into the word; "vg2" is a word. Or markup shown as text ("12&nbsp;kan")
 # In a letter: what the asker wrote, and what is said of someone's case. Only sentences that speak of the law in general are quoted.
 _OF_A_CASE = re.compile(
@@ -48,7 +49,7 @@ _OF_A_CASE = re.compile(
 # What another body thinks, asks or says, which the letter only reports: "Etter Statsforvalterens vurdering …", "Videre vurderer
 # fylkesmannen at …", "De påpeker at …". Published as a quote, it would read as the directorate's own view (QA on PR #458).
 _BODY = (r"(?:statsforvalter|fylkesm[ae]nn|helsetilsyn|bufetat|region|barneverns?tjenest|barneverns?institusjon|barneverns?leder|institusjon|kommun|bydel|departement|nav-kontor|sivilombud"
-         r"|politi|fylkesnemnd|nemnd|barneombud|kommuneadvokat|avdeling|etat|senter|sentre|advokat|organisasjon|foreldre|ungdom)\w*")
+         r"|politi|fylkesnemnd|nemnd|barneombud|kommuneadvokat|avdeling|etat|senter|sentre|advokat|organisasjon|foreldre|ungdom|\w+departement|\w+avdeling|\w+tilsyn)\w*")
 _SAYS = (r"(?:mene[r]?|meine[r]?|mente|meinte|vurderer|vurderte|viser|viste|ber|ba|bad|anfører|anførte|spør|spurte|reiser|reiste|påpeke[r]|påpeikar|påpekte|peker|peikar|pekte|hevder|hevdar|hevdet|oppfatter|oppfattar"
          r"|oppfattet|forstår|forstod|forsto|(?:legger|legg|la)\s+(?:også\s+|derfor\s+)?til\s+grunn|antar|antok|ønsker|ønskjer|ønsket|foreslår|foreslo|fremhever|framhevar|fremhevet|redegjør|redegjorde|konkluderer|konkluderte|tolker|tolkar|tolket|stiller|stilte"
          r"|uttaler|uttalar|uttalte|opplyser|opplyste|skriver|skriv|skrev|nevner|nemner|nevnte|svarte|svarer|tviler|opplever|erfarer|etterspør|etterlyser|bemerker|bemerket|presiserte|kommenterer)")
@@ -98,7 +99,7 @@ def _may_be_shown(text: str, letters: bool, from_pdf: bool) -> bool:
     if (letters or from_pdf) and any(not _KNOWN.fullmatch(word) for word in _CAPITAL.findall(text)):
         return False
     return not (_ONLY_POINTS.fullmatch(text) or _TWO_NAMES.search(text) or _REACHED_AT.search(text) or _OTHERS_WORK.search(text) or _NOTE_NUMBER.search(text) or _RETOLD.search(text) or _KD.search(text)
-                or letters and (_OF_A_CASE.search(text) or _REPORTED.search(text) or _TOLD.search(text) or text.endswith("?") or text.startswith(("Og ", "Veileder «")) or text[0].isdigit()) or from_pdf and _RUN_TOGETHER.search(text)
+                or letters and (_OF_A_CASE.search(text) or _REPORTED.search(text) or _TOLD.search(text) or text.endswith("?") or text.startswith(("Og ", "Veileder «")) or _HALF_A_QUESTION.match(text) or text[0].isdigit()) or from_pdf and _RUN_TOGETHER.search(text)
                 or text[0] in "«“" and text.rstrip(".")[-1] in "»”")  # someone else's words, all of it
 
 

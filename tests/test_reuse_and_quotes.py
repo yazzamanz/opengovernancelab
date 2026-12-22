@@ -139,6 +139,9 @@ def test_a_letters_sentence_on_a_case_or_from_the_asker_is_not_quoted(text: str)
     "Vi hos Fylkesmannen undrer oss over hvordan dette kan forstås etter barnevernloven § 4-23.",
     "I følge direktoratet fremholder Fylkesmannen at det ikke er nødvendig etter barnevernloven § 5-8.",
     "Lagmannsretten anså vedtaket for å være iverksatt etter barnevernloven § 6-8 i den saken.",
+    "Lovavdelingen i Justis- og beredskapsdepartement (Lovavdelingen) viser til at hovedregelen følger av tvisteloven § 36-9.",
+    "Kunnskapsdepartementet uttaler at dette følger av barnehageloven § 30 første ledd.",
+    "«Tar vedkommende opphold» i sosialtjenesteloven § 3 tredje ledd, eller om adgangen til refusjon er begrenset.",
     "Bufdir viser til at ordlyden i barnevernsloven § 2-3 er klar på dette punktet.",             # in the ministry's letter
     "De påpeikar at deltakarar må få dekka slike utgifter etter sosialtenestelova §§ 18 og 19.",
     "Det bes også om en presisering av hva det betyr å åpne sak etter barnevernloven § 4-2 a.",
