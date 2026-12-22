@@ -64,7 +64,7 @@ class Publisher:
 UDIR = Publisher(
     input="udir_guidance", issuer="Utdanningsdirektoratet", address_start="https://www.udir.no/", source="udir",
     licence=None, attribution="Kilde: Utdanningsdirektoratet",
-    # On 22 Dec 2026 Udir's two lists gave 31 documents on 231 pages, and 551 rows.
+    # On 22 Dec 2026 Udir's two lists gave 31 documents on 231 pages, and 563 rows.
     fewest_pages=150, fewest_rows=300,
     # In Lovdata's pack a regulation on the training of railway staff carries "opplæringsforskriften" in its title. Udir means the regulation under opplæringslova.
     names={"opplæringsforskriften": "forskrift:2024-06-03-900"})

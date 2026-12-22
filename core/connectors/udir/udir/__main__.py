@@ -23,6 +23,7 @@ from collections import Counter
 from collections.abc import Callable
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import urljoin
 
 from . import __version__, guidance
 
@@ -30,6 +31,8 @@ STAMP_FORMAT = "%Y-%m-%dT%H:%M:%SZ"
 RECORDS_FILE = "udir_guidance.jsonl"
 MANIFEST_FILE = "udir_guidance.manifest.json"
 PAUSE_SECONDS = 3.0
+RETRY_AFTER = (15.0, 60.0)  # seconds before a page is asked for again when Udir did not answer, or answered 5xx
+LARGEST_PAGE = 10_000_000  # bytes; the largest page of 22 Dec 2026 is under half a million
 # The two lists held 31 documents on udir.no on 22 Dec 2026; far fewer means that a list was not read whole.
 FEWEST_DOCUMENTS = 20
 
@@ -38,16 +41,29 @@ class SourceError(RuntimeError):
     """The source could not be read, or answered with something that is not the page."""
 
 
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    """A redirect is an answer to read, never an address to ask for: it could lead to any site."""
+
+    def redirect_request(self, *args, **kwargs):  # type: ignore[override]
+        return None
+
+
+_OPENER = urllib.request.build_opener(_NoRedirect)
+
+
 def http_page(address: str, timeout: float = 60.0) -> tuple[int, str, str]:
-    """Status, the address that answered (a page may have moved) and the markup."""
+    """Status, the address the page is at (for a redirect, the one it names, which is not asked for) and the markup."""
     request = urllib.request.Request(address, headers={"User-Agent": f"opengovernancelab-udir/{__version__}"})
     try:
-        with urllib.request.urlopen(request, timeout=timeout) as response:
-            return response.status, response.url, response.read().decode("utf-8", "replace")
+        with _OPENER.open(request, timeout=timeout) as response:
+            body = response.read(LARGEST_PAGE + 1)
     except urllib.error.HTTPError as error:
-        return error.code, address, ""
+        return error.code, urljoin(address, error.headers.get("Location") or address), ""
     except (urllib.error.URLError, TimeoutError, ConnectionError) as error:
         raise SourceError(f"{address} could not be fetched: {type(error).__name__}: {error}") from error
+    if len(body) > LARGEST_PAGE:
+        raise SourceError(f"{address} is larger than {LARGEST_PAGE} bytes")
+    return 200, address, body.decode("utf-8", "replace")
 
 
 class Fetcher:
@@ -60,8 +76,23 @@ class Fetcher:
         self.from_cache = 0
         cache.mkdir(parents=True, exist_ok=True)
 
+    def _ask(self, address: str) -> tuple[int, str, str]:
+        """Ask, and ask again when the site did not answer or answered 5xx. A refusal (403) is never asked again."""
+        for wait in (*RETRY_AFTER, None):
+            self.requested.append(address)
+            try:
+                answer = self.http(address)
+            except SourceError:
+                if wait is None:
+                    raise
+            else:
+                if answer[0] < 500 or wait is None:
+                    return answer
+            self.sleep(wait)
+        raise AssertionError("the last round answers or raises")
+
     def get(self, address: str, keep: bool = True) -> str | None:
-        """The page, or None when it is gone (404, 410) or has moved to an address that is not the document's own."""
+        """The page, or None when it is gone (404, 410) or has moved. A redirect is written down and not followed."""
         guidance.allowed(address)
         stored = self.cache / (hashlib.sha256(address.encode()).hexdigest() + ".html")
         if keep and stored.exists():
@@ -69,15 +100,14 @@ class Fetcher:
             return stored.read_text("utf-8")
         if self.requested:
             self.sleep(self.pause)
-        self.requested.append(address)
-        status, answered, markup = self.http(address)
+        status, answered, markup = self._ask(address)
         if status in (404, 410):
+            return None
+        if status in (301, 302, 303, 307, 308):
+            self.moved[address] = answered
             return None
         if status != 200:
             raise SourceError(f"{address} answered {status}")
-        if answered.rstrip("/").lower() != address.rstrip("/").lower():
-            self.moved[address] = answered
-            return None
         if keep:
             stored.write_text(markup, "utf-8")
         return markup
