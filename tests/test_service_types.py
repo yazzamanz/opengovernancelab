@@ -4,7 +4,9 @@ import copy
 
 import pytest
 
-from ogl_ontology.services import check_draft, load_draft, load_reviews, review_sheet, service_types
+from ogl_ontology.groups import load_service_areas
+from ogl_ontology.services import (check_area_sections, check_catalogue_links, check_draft, load_catalogue_links, load_draft, load_reviews,
+                                   review_sheet, service_types)
 
 
 def node(type_, id_, **fields):
@@ -68,6 +70,7 @@ def test_every_entry_is_a_proposal_until_the_owner_decides():
     lambda d, r: d["service_types"][0].update(legal_basis=[]),
     lambda d, r: d["service_types"][0]["legal_basis"][0].update(role="basis"),
     lambda d, r: d["service_types"][0]["legal_basis"][0].update(ref="sosialtjenesteloven § 18"),
+    lambda d, r: d["service_types"][0]["legal_basis"][0].update(ref="RUNDSKRIV-2001-01-01-1 § 2"),
     lambda d, r: d["service_types"][0].update(kostra_functions=["28"]),
     lambda d, r: d["service_types"][0].update(service_area="service_area:finnes-ikke"),
     lambda d, r: d["service_types"][0].update(drafted="21. desember 2026"),
@@ -102,10 +105,85 @@ def test_review_sheet_says_what_is_not_found():
 def test_the_committed_draft_keeps_the_rules_and_holds_no_decision_yet():
     draft, reviews = load_draft(), load_reviews()
     check_draft(draft, reviews)
-    assert len(draft["service_types"]) == 59 and reviews["decisions"] == {}
+    assert len(draft["service_types"]) == 95 and reviews["decisions"] == {}
     assert "not covered in full" in draft["coverage_note"]
     assert all(entry["rationale"][0].isupper() for entry in draft["service_types"])
     # The entries of 21 December 2026 (issues #9 and #191) carry their date, a function each, and the laws they cite are listed as read.
     added = [entry for entry in draft["service_types"] if entry.get("drafted") == "2026-12-21"]
     assert len(added) == 10 and all(entry["kostra_functions"] for entry in added)
     assert {"Veglova", "Plan- og bygningsloven", "Matrikkellova", "Kulturlova", "Friluftsloven"} <= set(draft["laws_gone_through"])
+
+
+def test_barnevern_rests_on_the_sections_its_service_type_is_read_from_and_says_why_its_age_section_is_not_one():
+    """Issue #225: the lab offered barnevernsloven § 1-2, the kommune page § 1-6 and § 15-2. The files must agree, or say why not."""
+    draft, areas = load_draft(), load_service_areas()
+    check_area_sections(draft, areas)
+    refs = {b["ref"] for e in draft["service_types"] if e["service_area"] == "service_area:barnevern" for b in e["legal_basis"]}
+    assert {"LOV-2021-06-18-97 § 1-6", "LOV-2021-06-18-97 § 15-2"} <= refs
+    (barnevern,) = [a for a in areas if a["id"] == "service_area:barnevern"]
+    assert barnevern["legal_basis"] not in refs and "aldersgruppen er lest herfra" in barnevern["outside_service_types"]
+    assert [a["id"] for a in areas if a["outside_service_types"]] == ["service_area:barnevern"]
+
+
+@pytest.mark.parametrize(("area", "reason"), [
+    ("service_area:barnevern", ""),                       # outside its service types, and no reason
+    ("service_area:barnehage", "Ingen grunn."),           # among them, so a reason is stale
+])
+def test_a_service_area_and_its_service_types_that_disagree_are_refused(area: str, reason: str):
+    areas = [dict(a, outside_service_types=reason) if a["id"] == area else a for a in load_service_areas()]
+    with pytest.raises(ValueError, match=area):
+        check_area_sections(load_draft(), areas)
+
+
+# --- services kommuner have registered in Felles datakatalog (issue #191) ----------------------------------------
+
+def test_a_basis_can_stand_in_a_central_regulation_and_in_a_law_without_a_number():
+    """The parking permit for people who cannot walk is the kommune's by a regulation; forvaltningsloven has a date and no number."""
+    graph = GRAPH + [
+        node("forskrift", "forskrift:2016-03-18-264", title="Forskrift om oppdiktet tillatelse", dokid="SF/forskrift/2016-03-18-264"),
+        *section("2016-03-18-264", "3", "§ 3. Vilkår", "Kommunen skal gi tillatelse etter søknad."),
+        *section("2016-03-18-264", "4 a", "§ 4 a. Bevis", "Beviset er gyldig i fem år."),
+        node("law", "law:1967-02-10-0", title="Lov om oppdiktet saksbehandling", dokid="NL/lov/1967-02-10"),
+        *section("1967-02-10-0", "28", "§ 28. Klage", "Vedtak kan påklages."),
+    ]
+    for n in graph:
+        if n["id"].startswith("section:2016-03-18-264"):
+            n["law_id"] = "forskrift:2016-03-18-264"
+    draft = copy.deepcopy(DRAFT)
+    draft["service_types"][0]["legal_basis"] = [{"ref": ref, "role": "duty"} for ref in (
+        "FOR-2016-03-18-264 § 3", "FOR-2016-03-18-264 § 4a", "LOV-1967-02-10 § 28", "LOV-2016-03-18-264 § 3")]
+    bases = service_types(graph, draft, NO_REVIEWS)["records"][0]["legal_basis"]
+    assert [(b["law"], b["section"], b["marked_by"]) for b in bases] == [
+        ("forskrift:2016-03-18-264", "section:2016-03-18-264:3", ["duty_reader"]), ("forskrift:2016-03-18-264", "section:2016-03-18-264:4 a", []),
+        ("law:1967-02-10-0", "section:1967-02-10-0:28", []), ("law:2016-03-18-264", None, [])]   # a law is not the regulation with its number
+    assert bases[0]["law_title"] == "Forskrift om oppdiktet tillatelse"
+
+
+def test_the_committed_links_cover_what_was_read_and_every_new_type_has_a_registered_service():
+    draft, links = load_draft(), load_catalogue_links()
+    check_catalogue_links(links, draft)
+    entries = links["services"].values()
+    assert len(entries) == 134 and sum("service_types" in e for e in entries) == 85
+    assert set(links["reasons"]) == {e["left_out"] for e in entries if "left_out" in e}
+    # An entry of 22 December is there because a kommune registered the service, not because the session thought of it.
+    tied = {t for e in entries for t in e.get("service_types", [])}
+    added = {e["id"] for e in draft["service_types"] if e.get("drafted") == "2026-12-22"}
+    assert len(added) == 36 and added <= tied
+
+
+@pytest.mark.parametrize("entry", [
+    {}, {"service_types": []}, {"service_types": ["service_type:finnes-ikke"]}, {"service_types": ["service_type:vigsel", "service_type:vigsel"]},
+    {"left_out": "vet ikke"}, {"service_types": ["service_type:vigsel"], "left_out": "internal"},
+])
+def test_a_link_that_says_nothing_or_two_things_is_refused(entry: dict):
+    with pytest.raises(ValueError, match="service:altinn:x"):
+        check_catalogue_links({"services": {"service:altinn:x": entry}}, load_draft())
+
+
+def test_the_command_the_build_runs_stops_on_a_broken_link_file(tmp_path, monkeypatch):
+    from ogl_ontology.services import __main__ as command
+    monkeypatch.setattr(command, "load_catalogue_links", lambda: {"services": {"service:altinn:x": {"service_types": ["service_type:finnes-ikke"]}}})
+    (tmp_path / "graph.json").write_text('{"nodes": []}', "utf-8")
+    with pytest.raises(ValueError, match="service:altinn:x"):
+        command.main([str(tmp_path / "graph.json"), "--out", str(tmp_path / "out")])
+    assert not (tmp_path / "out").exists()

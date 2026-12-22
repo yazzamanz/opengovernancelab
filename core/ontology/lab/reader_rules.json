@@ -1,0 +1,130 @@
+{
+ "type": "reader_rules",
+ "readers": {
+  "subject_beside_duty_verb": {
+   "rules_start_at": [
+    "section_texts",
+    "candidate"
+   ],
+   "versions": [
+    {
+     "method_version": 1,
+     "rules": "0637e9a926194999fac2aec959af79b2529bab74e293e4cb7b5cf103a5d7c6a2"
+    },
+    {
+     "method_version": 2,
+     "rules": "b145f207bdd08d4a2912f3aebaec9507d505a7b556016250c2e5fc9e7c9fbad9"
+    }
+   ]
+  },
+  "subject_beside_duty_verb_in_regulations": {
+   "rules_start_at": [
+    "regulation_candidates"
+   ],
+   "versions": [
+    {
+     "method_version": 1,
+     "rules": "1115f14364edce1e638af47c17db0c612044f0dccbada8770d0614dc87ee4c15"
+    }
+   ]
+  },
+  "words_of_a_right": {
+   "rules_start_at": [
+    "rights"
+   ],
+   "versions": [
+    {
+     "method_version": 1,
+     "rules": "02a9e7f9790c70044831fdafbaae3ed807c25218ecac2c34affc184a1091f390",
+     "same_answers": [
+      {
+       "rules": "1cf1a90a0ce09f7a0cfdcb682f650c0a6527e5da043b3c06949395e23b8ca874",
+       "checked": "#288 takes the rule of duty reader version 1 by name instead of through the duty reader. All 3,815 records, the report and the 416 duty sections are equal before and after, on the law graph from the packs of 19 Dec 2026 that CI pins (6ac0e724, 5d554d7c)."
+      }
+     ]
+    }
+   ]
+  },
+  "hjemmel_i_in_text": {
+   "rules_start_at": [
+    "_extract_structure_refs:hjemmel_scan_texts"
+   ],
+   "versions": [
+    {
+     "method_version": 1,
+     "rules": "2f55b47e54a10da9c89a552b2c4e573ea6022ffd61c262a8993dc03dcf665576",
+     "same_answers": [
+      {
+       "rules": "b24d179562ab31aca766a8e814d2e393206ba60ec167f0ea2d22a9c7c9e16732",
+       "checked": "#317 gives the links a type of their own (HJEMMEL_IN_TEXT) and does not change how the words are read. All 1,746 links are equal before and after but for the type and the id made from it, and every other link and every node is equal, on the law graph from the packs of 19 Dec 2026 that CI pins (6ac0e724, 5d554d7c)."
+      }
+     ]
+    },
+    {
+     "method_version": 2,
+     "rules": "b24d179562ab31aca766a8e814d2e393206ba60ec167f0ea2d22a9c7c9e16732"
+    }
+   ]
+  },
+  "eu_act_by_place_of_link": {
+   "rules_start_at": [
+    "classify"
+   ],
+   "versions": [
+    {
+     "method_version": 1,
+     "rules": "4d2048b5496a7b534e1f52a2438e5455ea6bdfe8e627ae83ce4225f203067c14"
+    },
+    {
+     "method_version": 2,
+     "rules": "185ce462b8f8b215954697aef4833e72cb12e3dcdce75a9532f3ff51389102fa"
+    }
+   ]
+  },
+  "consultation_by_date": {
+   "rules_start_at": [
+    "match_proposition"
+   ],
+   "versions": [
+    {
+     "method_version": 1,
+     "rules": "6672906f269a2ba9b2c61a5a0620b0bac66b9d485f3164a2605a6f29932e4cff"
+    }
+   ]
+  },
+  "state_body_beside_supervision_or_sanction": {
+   "rules_start_at": [
+    "supervision_powers"
+   ],
+   "versions": [
+    {
+     "method_version": 1,
+     "rules": "15e4ed53bedc8b2b8878362dbc0723ad1da853ca8602c1d2f58188ab1fa92dae"
+    }
+   ]
+  },
+  "kind_of_duty_by_words": {
+   "rules_start_at": [
+    "with_kinds",
+    "of_section"
+   ],
+   "versions": [
+    {
+     "method_version": 1,
+     "rules": "70d0b056a6640678f7a09bdb461faf221a6a17fb47757e9818dc5251b0803288"
+    }
+   ]
+  },
+  "reporting_words_in_a_kommune_duty": {
+   "rules_start_at": [
+    "of_duty"
+   ],
+   "versions": [
+    {
+     "method_version": 1,
+     "rules": "281c7ba99256529fd2f844fc2f7e85fa26135d5830caf5b4e4008342167df90f"
+    }
+   ]
+  }
+ }
+}

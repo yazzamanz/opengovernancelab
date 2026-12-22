@@ -1,11 +1,12 @@
 """Draw the sample for the test of the rights reader, and count it against the readers' labels (issue #92).
 
     python core/ontology/lab/run_right_pattern_test.py draw GRAPH.json --out DIR
-    python core/ontology/lab/run_right_pattern_test.py count GRAPH.json --out DIR
+    python core/ontology/lab/run_right_pattern_test.py count GRAPH.json --out DIR [--record YYYY-MM-DD]
 
 ``draw`` writes ``right_pattern_sample.jsonl`` (the text of each drawn section, for the readers) into ``DIR`` and
 prints the ids, which are kept in ``right_pattern_test/sample.json`` beside this script. ``count`` checks that the
 draw still gives the ids in that file, reads the labels beside it, and writes ``right_pattern_test.json``.
+With ``--record`` it also writes the count into ``right_pattern_test/counts.json``, which a test holds to the version of the reader (issue #259).
 
 The draw and the questions are described in ``right_pattern_test/README.md``. Nothing here makes a link.
 """
@@ -16,9 +17,11 @@ import argparse
 import hashlib
 import json
 import sys
+from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
+from labelled_counts import record  # noqa: E402
 from run_duty_pattern_test import interval, share  # noqa: E402
 
 from ogl_ontology.duties import text_of  # noqa: E402
@@ -111,7 +114,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("command", choices=("draw", "count"))
     parser.add_argument("graph", type=Path)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--record", metavar="YYYY-MM-DD", type=lambda day: date.fromisoformat(day).isoformat(),
+                        help="with count: also write the count into counts.json, with the day the labels were read")
     args = parser.parse_args(argv)
+    if args.record and args.command != "count":
+        parser.error("--record goes with count")
     found = rights(json.loads(args.graph.read_text("utf-8"))["nodes"])
     drawn = draw(found)
     args.out.mkdir(parents=True, exist_ok=True)
@@ -145,6 +152,10 @@ def main(argv: list[str] | None = None) -> int:
     }
     (args.out / "right_pattern_test.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", "utf-8")
     print(json.dumps(result, ensure_ascii=False, indent=2))
+    if args.record:
+        wrong = record(HERE, METHOD, METHOD_VERSION, {}, args.record)
+        print("\n".join(wrong) or f"recorded in {HERE.name}/counts.json", file=sys.stderr)
+        return 1 if wrong else 0
     return 0
 
 

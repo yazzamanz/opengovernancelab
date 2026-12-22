@@ -1,0 +1,711 @@
+{
+ "source": "Menon Economics, rapport 46/2022, «Ståa i norske kommuner. En kartlegging av kommunenes oppfyllelse av lovpålagte oppgaver», for Generalistkommuneutvalget",
+ "read": "2026-12-21, whole report, by an AI session; the owner supplied the PDF",
+ "what_this_is": "The legal requirements Menon measured compliance with, one row per indicator in table 7.1 (40 unique; the emergency 24-hour offer is counted once although the report lists it under two areas). Each row gives the requirement as the report's tables state it, the section as the report writes it, and the Lovdata address of that section. The address is built from the Lovdata links in the report's appendix 2.",
+ "generated_by": {
+  "agent": "Claude Code",
+  "model": "claude-opus-5-5",
+  "date": "2026-12-21",
+  "how": "typed from full-text reading of the reports"
+ },
+ "review_status": "unreviewed",
+ "reviewed_by": null,
+ "what_this_is_not": "Not a list of all duties, and not a measure of quality (report ch. 2.1). No compliance figures are copied here; only the requirement, the section, the kind of requirement and the data source.",
+ "licence": {
+  "claimed": null,
+  "verified": false,
+  "note": "Only short descriptions of each requirement and the section references are kept, in our own words where not a section reference."
+ },
+ "area_counts_in_table_7_1": {
+  "helse_omsorg": 7,
+  "barnehage_grunnskole": 6,
+  "barnevern": 4,
+  "rus_psykiatri": 2,
+  "brann_redning": 2,
+  "vannforsyning": 3,
+  "byggtilsyn_byggesak": 3,
+  "arkiv": 4,
+  "kommuneplan": 3,
+  "ros": 4,
+  "klima_miljo": 3
+ },
+ "shared_indicator": {
+  "id": "M22-03",
+  "also_in_area": "rus_psykiatri"
+ },
+ "indicators": [
+  {
+   "id": "M22-01",
+   "area": "helse_omsorg",
+   "role": "tjenesteyter",
+   "requirement": "The kommune must have helsesykepleier, jordmor, sykepleier, fysioterapeut and ergoterapeut attached",
+   "as_written": "hol § 3-2",
+   "refs": [
+    "https://lovdata.no/dokument/NL/lov/2011-06-24-30/§3-2"
+   ],
+   "ref_kind": "section",
+   "kind_of_requirement": "Kompetansekrav, uavhengig",
+   "variables": [
+    "årsverk helsesykepleier",
+    "årsverk jordmor",
+    "årsverk sykepleier",
+    "årsverk fysioterapeut",
+    "årsverk ergoterapeut"
+   ],
+   "data_source": "KOSTRA",
+   "where_in_report": "table 4.1, p. 25; table V3.3, p. 134",
+   "note": null
+  },
+  {
+   "id": "M22-02",
+   "area": "helse_omsorg",
+   "role": "tjenesteyter",
+   "requirement": "Health station offer for young people up to 20",
+   "as_written": "Forskrift om kommunens helsefremmende og forebyggende arbeid i helsestasjons- og skolehelsetjenesten § 3 første ledd bokstav b",
+   "refs": [
+    "https://lovdata.no/dokument/SF/forskrift/2018-10-19-1584/§3"
+   ],
+   "ref_kind": "section",
+   "kind_of_requirement": "Tjenestetilbud, uavhengig",
+   "variables": [],
+   "data_source": "KOSTRA",
+   "where_in_report": "table 4.1, p. 25",
+   "note": null
+  },
+  {
+   "id": "M22-03",
+   "area": "helse_omsorg",
+   "role": "tjenesteyter",
+   "requirement": "Emergency 24-hour stay offer (somatics, mental health and substance use)",
+   "as_written": "hol § 3-5",
+   "refs": [
+    "https://lovdata.no/dokument/NL/lov/2011-06-24-30/§3-5"
+   ],
+   "ref_kind": "section",
+   "kind_of_requirement": "Tjenestetilbud, uavhengig",
+   "variables": [],
+   "data_source": "KOSTRA",
+   "where_in_report": "table 4.1, p. 25; also counted under rus og psykiatri (table 7.1 note, p. 89)",
+   "note": null
+  },
+  {
+   "id": "M22-04",
+   "area": "helse_omsorg",
+   "role": "tjenesteyter",
+   "requirement": "Recipients of habilitation and rehabilitation shall have a decision on an individual plan",
+   "as_written": "hol § 7-1",
+   "refs": [
+    "https://lovdata.no/dokument/NL/lov/2011-06-24-30/§7-1"
+   ],
+   "ref_kind": "section",
+   "kind_of_requirement": "Tjenestetilbud, avhengig",
+   "variables": [
+    "in institution",
+    "at home"
+   ],
+   "data_source": "KOSTRA / NKI",
+   "where_in_report": "table 4.1, pp. 25-26",
+   "note": null
+  },
+  {
+   "id": "M22-05",
+   "area": "helse_omsorg",
+   "role": "tjenesteyter",
+   "requirement": "Open places on the regular GP list",
+   "as_written": "FPBF § 6 og pasient- og brukerrettighetsloven",
+   "refs": [
+    "https://lovdata.no/dokument/SF/forskrift/2012-08-29-843/§6",
+    "https://lovdata.no/dokument/NL/lov/1999-07-02-63"
+   ],
+   "ref_kind": "section",
+   "kind_of_requirement": "Kompetansekrav, uavhengig (as V3.3 classes it)",
+   "variables": [],
+   "data_source": "KOSTRA / NKI",
+   "where_in_report": "table 4.1, p. 26",
+   "note": null
+  },
+  {
+   "id": "M22-06",
+   "area": "helse_omsorg",
+   "role": "tjenesteyter",
+   "requirement": "Day activity offer for people with dementia",
+   "as_written": "hol § 3-2",
+   "refs": [
+    "https://lovdata.no/dokument/NL/lov/2011-06-24-30/§3-2"
+   ],
+   "ref_kind": "section",
+   "kind_of_requirement": "Tjenestetilbud, uavhengig",
+   "variables": [],
+   "data_source": "KOSTRA / NKI",
+   "where_in_report": "table 4.1, p. 26",
+   "note": null
+  },
+  {
+   "id": "M22-07",
+   "area": "helse_omsorg",
+   "role": "tjenesteyter",
+   "requirement": "Nutrition status mapped for residents in institutions and home nursing",
+   "as_written": "Nasjonale faglige retningslinjer for forebygging og behandling av underernæring",
+   "refs": [],
+   "ref_kind": "guideline",
+   "kind_of_requirement": "Tjenestetilbud, avhengig",
+   "variables": [
+    "in institution",
+    "home nursing"
+   ],
+   "data_source": "KOSTRA / NKI",
+   "where_in_report": "table 4.1, p. 26",
+   "note": null
+  },
+  {
+   "id": "M22-08",
+   "area": "barnehage_grunnskole",
+   "role": "tjenesteyter",
+   "requirement": "At most 15 pupils per teacher in years 1-4",
+   "as_written": "FOL § 14A-1",
+   "refs": [
+    "https://lovdata.no/dokument/SF/forskrift/2006-06-23-724/§14A-1"
+   ],
+   "ref_kind": "section",
+   "kind_of_requirement": "Bemanningskrav, avhengig",
+   "variables": [],
+   "data_source": "Udir",
+   "where_in_report": "table 4.4, p. 37",
+   "note": "The 1998 Education Act and its 2006 regulation were replaced by a new act and regulation in force from 1 Aug 2024; the section may not be in the current graph. Map to the successor and record it."
+  },
+  {
+   "id": "M22-09",
+   "area": "barnehage_grunnskole",
+   "role": "tjenesteyter",
+   "requirement": "At most 20 pupils per teacher in years 5-7",
+   "as_written": "FOL § 14A-1",
+   "refs": [
+    "https://lovdata.no/dokument/SF/forskrift/2006-06-23-724/§14A-1"
+   ],
+   "ref_kind": "section",
+   "kind_of_requirement": "Bemanningskrav, avhengig",
+   "variables": [],
+   "data_source": "Udir",
+   "where_in_report": "table 4.4, p. 37",
+   "note": "The 1998 Education Act and its 2006 regulation were replaced by a new act and regulation in force from 1 Aug 2024; the section may not be in the current graph. Map to the successor and record it."
+  },
+  {
+   "id": "M22-10",
+   "area": "barnehage_grunnskole",
+   "role": "tjenesteyter",
+   "requirement": "At most 20 pupils per teacher in years 8-10",
+   "as_written": "FOL § 14A-1",
+   "refs": [
+    "https://lovdata.no/dokument/SF/forskrift/2006-06-23-724/§14A-1"
+   ],
+   "ref_kind": "section",
+   "kind_of_requirement": "Bemanningskrav, avhengig",
+   "variables": [],
+   "data_source": "Udir",
+   "where_in_report": "table 4.4, p. 37",
+   "note": "The 1998 Education Act and its 2006 regulation were replaced by a new act and regulation in force from 1 Aug 2024; the section may not be in the current graph. Map to the successor and record it."
+  },
+  {
+   "id": "M22-11",
+   "area": "barnehage_grunnskole",
+   "role": "tjenesteyter",
+   "requirement": "A person appointed to a teaching post must meet the appointment requirements",
+   "as_written": "FOL §§ 14-1, 14-2 og 14-3",
+   "refs": [
+    "https://lovdata.no/dokument/SF/forskrift/2006-06-23-724/§14-1",
+    "https://lovdata.no/dokument/SF/forskrift/2006-06-23-724/§14-2",
+    "https://lovdata.no/dokument/SF/forskrift/2006-06-23-724/§14-3"
+   ],
+   "ref_kind": "section",
+   "kind_of_requirement": "Kompetansekrav, avhengig",
+   "variables": [],
+   "data_source": "Udir",
+   "where_in_report": "table 4.4, p. 37",
+   "note": "The 1998 Education Act and its 2006 regulation were replaced by a new act and regulation in force from 1 Aug 2024; the section may not be in the current graph. Map to the successor and record it."
+  },
+  {
+   "id": "M22-12",
+   "area": "barnehage_grunnskole",
+   "role": "tjenesteyter",
+   "requirement": "At least 30 credits to teach Norwegian, Sami, sign language, mathematics or English in primary school",
+   "as_written": "(no section stated in table 4.4)",
+   "refs": [],
+   "ref_kind": "unstated",
+   "kind_of_requirement": "Kompetansekrav, avhengig",
+   "variables": [
+    "norsk",
+    "matematikk",
+    "engelsk"
+   ],
+   "data_source": "Udir",
+   "where_in_report": "table 4.4, p. 37",
+   "note": "The 1998 Education Act and its 2006 regulation were replaced by a new act and regulation in force from 1 Aug 2024; the section may not be in the current graph. Map to the successor and record it."
+  },
+  {
+   "id": "M22-13",
+   "area": "barnehage_grunnskole",
+   "role": "tjenesteyter",
+   "requirement": "At least one pedagogical leader per 7 children under three and per 14 children over three",
+   "as_written": "FPD § 1",
+   "refs": [
+    "https://lovdata.no/dokument/SF/forskrift/2017-06-22-1049/§1"
+   ],
+   "ref_kind": "section",
+   "kind_of_requirement": "Bemannings- og kompetansekrav, avhengig",
+   "variables": [],
+   "data_source": "Udir",
+   "where_in_report": "table 4.4, p. 37",
+   "note": null
+  },
+  {
+   "id": "M22-14",
+   "area": "barnevern",
+   "role": "tjenesteyter",
+   "requirement": "The child welfare service shall visit the foster home at least four (or two) times a year",
+   "as_written": "Forskrift om fosterhjem § 7",
+   "refs": [
+    "https://lovdata.no/dokument/SF/forskrift/2003-12-18-1659/§7"
+   ],
+   "ref_kind": "section",
+   "kind_of_requirement": "Tjenestetilbud, avhengig",
+   "variables": [],
+   "data_source": "Half-yearly reports to Bufdir via the county governor",
+   "where_in_report": "table 4.8, p. 44",
+   "note": "Barnevernloven of 1992 was replaced by barnevernsloven of 2021 (in force 1 Jan 2023); the section may not be in the current graph. Map to the successor and record it."
+  },
+  {
+   "id": "M22-15",
+   "area": "barnevern",
+   "role": "tjenesteyter",
+   "requirement": "The foster home kommune shall supervise each child at least four (or two) times a year",
+   "as_written": "Forskrift om fosterhjem § 9 (the text also cites § 8)",
+   "refs": [
+    "https://lovdata.no/dokument/SF/forskrift/2003-12-18-1659/§9",
+    "https://lovdata.no/dokument/SF/forskrift/2003-12-18-1659/§8"
+   ],
+   "ref_kind": "section",
+   "kind_of_requirement": "Tilsynskrav",
+   "variables": [],
+   "data_source": "Half-yearly reports to Bufdir via the county governor",
+   "where_in_report": "table 4.8, p. 44; ch. 4.3.2",
+   "note": null
+  },
+  {
+   "id": "M22-16",
+   "area": "barnevern",
+   "role": "tjenesteyter",
+   "requirement": "An investigation shall be done within three (or six) months",
+   "as_written": "Barnevernloven § 6-9 (investigation under § 4-3)",
+   "refs": [
+    "https://lovdata.no/dokument/NL/lov/1992-07-17-100/§6-9",
+    "https://lovdata.no/dokument/NL/lov/1992-07-17-100/§4-3"
+   ],
+   "ref_kind": "section",
+   "kind_of_requirement": "Saksbehandlingskrav",
+   "variables": [],
+   "data_source": "Half-yearly reports to Bufdir via the county governor",
+   "where_in_report": "table 4.8, p. 44",
+   "note": "Barnevernloven of 1992 was replaced by barnevernsloven of 2021 (in force 1 Jan 2023); the section may not be in the current graph. Map to the successor and record it."
+  },
+  {
+   "id": "M22-17",
+   "area": "barnevern",
+   "role": "tjenesteyter",
+   "requirement": "A time-limited plan when support measures are decided",
+   "as_written": "Barnevernloven § 4-5",
+   "refs": [
+    "https://lovdata.no/dokument/NL/lov/1992-07-17-100/§4-5"
+   ],
+   "ref_kind": "section",
+   "kind_of_requirement": "Tjenestetilbud, avhengig",
+   "variables": [],
+   "data_source": "Half-yearly reports to Bufdir via the county governor",
+   "where_in_report": "table 4.8, p. 44",
+   "note": "Barnevernloven of 1992 was replaced by barnevernsloven of 2021 (in force 1 Jan 2023); the section may not be in the current graph. Map to the successor and record it."
+  },
+  {
+   "id": "M22-18",
+   "area": "rus_psykiatri",
+   "role": "tjenesteyter",
+   "requirement": "The kommune shall have a psychologist attached (from January 2020)",
+   "as_written": "helse- og omsorgstjenesteloven § 3-2 annet ledd",
+   "refs": [
+    "https://lovdata.no/dokument/NL/lov/2011-06-24-30/§3-2"
+   ],
+   "ref_kind": "section",
+   "kind_of_requirement": "Kompetansekrav, uavhengig",
+   "variables": [],
+   "data_source": "KOSTRA",
+   "where_in_report": "ch. 4.4.2",
+   "note": null
+  },
+  {
+   "id": "M22-19",
+   "area": "brann_redning",
+   "role": "tjenesteyter",
+   "requirement": "The fire service's preventive unit shall be staffed and competent",
+   "as_written": "forskrift om organisering og dimensjonering av brannvesen § 3-2",
+   "refs": [
+    "https://lovdata.no/dokument/SF/forskrift/2002-06-26-729/§3-2"
+   ],
+   "ref_kind": "section",
+   "kind_of_requirement": "Bemanningskrav, uavhengig",
+   "variables": [
+    "årsverk til forebygging"
+   ],
+   "data_source": "KOSTRA table 12058; DSB",
+   "where_in_report": "ch. 4.5.2; table V3.3, p. 135",
+   "note": null
+  },
+  {
+   "id": "M22-20",
+   "area": "brann_redning",
+   "role": "tjenesteyter",
+   "requirement": "Readiness that secures response within the required response times",
+   "as_written": "brann- og eksplosjonsvernloven § 9; forskrift om organisering og dimensjonering av brannvesen § 4-8",
+   "refs": [
+    "https://lovdata.no/dokument/NL/lov/2002-06-14-20/§9",
+    "https://lovdata.no/dokument/SF/forskrift/2002-06-26-729/§4-8"
+   ],
+   "ref_kind": "section",
+   "kind_of_requirement": "Beredskapskrav / Bemanningskrav",
+   "variables": [
+    "årsverk til beredskap",
+    "dimensjonering for beredskap"
+   ],
+   "data_source": "KOSTRA table 12058; DSB",
+   "where_in_report": "ch. 4.5.2; table V3.3, p. 135",
+   "note": null
+  },
+  {
+   "id": "M22-21",
+   "area": "vannforsyning",
+   "role": "tjenesteyter",
+   "requirement": "Municipal waterworks shall have readiness plans",
+   "as_written": "DF § 9 første ledd",
+   "refs": [
+    "https://lovdata.no/dokument/SF/forskrift/2016-12-22-1868/§9"
+   ],
+   "ref_kind": "section",
+   "kind_of_requirement": "Beredskapskrav",
+   "variables": [],
+   "data_source": "KOSTRA",
+   "where_in_report": "table 4.13, p. 60",
+   "note": null
+  },
+  {
+   "id": "M22-22",
+   "area": "vannforsyning",
+   "role": "tjenesteyter",
+   "requirement": "Sufficient drinking water at all times (unplanned interruptions)",
+   "as_written": "DF § 9 første ledd",
+   "refs": [
+    "https://lovdata.no/dokument/SF/forskrift/2016-12-22-1868/§9"
+   ],
+   "ref_kind": "section",
+   "kind_of_requirement": "Tjenestetilbud, avhengig",
+   "variables": [],
+   "data_source": "KOSTRA table 11787",
+   "where_in_report": "table 4.13, p. 60",
+   "note": null
+  },
+  {
+   "id": "M22-23",
+   "area": "vannforsyning",
+   "role": "tjenesteyter",
+   "requirement": "Drinking water samples analysed for E. coli",
+   "as_written": "DF §§ 1 og 21",
+   "refs": [
+    "https://lovdata.no/dokument/SF/forskrift/2016-12-22-1868/§21",
+    "https://lovdata.no/dokument/SF/forskrift/2016-12-22-1868/§1"
+   ],
+   "ref_kind": "section",
+   "kind_of_requirement": "Tjenestetilbud, avhengig",
+   "variables": [],
+   "data_source": "KOSTRA / Mattilsynet",
+   "where_in_report": "table 4.13, p. 60",
+   "note": null
+  },
+  {
+   "id": "M22-24",
+   "area": "byggtilsyn_byggesak",
+   "role": "myndighetsutøver",
+   "requirement": "Supervision on a scale that can reveal breaches",
+   "as_written": "plan- og bygningsloven § 25-1",
+   "refs": [
+    "https://lovdata.no/dokument/NL/lov/2008-06-27-71/§25-1"
+   ],
+   "ref_kind": "section",
+   "kind_of_requirement": "Tilsynskrav",
+   "variables": [],
+   "data_source": "KOSTRA (SSB table 07420, a closed series)",
+   "where_in_report": "ch. 5.1.2, pp. 65-66",
+   "note": null
+  },
+  {
+   "id": "M22-25",
+   "area": "byggtilsyn_byggesak",
+   "role": "myndighetsutøver",
+   "requirement": "Application for start of work decided within the deadline",
+   "as_written": "plan- og bygningsloven § 21-7",
+   "refs": [
+    "https://lovdata.no/dokument/NL/lov/2008-06-27-71/§21-7"
+   ],
+   "ref_kind": "section",
+   "kind_of_requirement": "Saksbehandlingskrav",
+   "variables": [],
+   "data_source": "KOSTRA table 13124",
+   "where_in_report": "ch. 5.1.2, p. 66",
+   "note": null
+  },
+  {
+   "id": "M22-26",
+   "area": "byggtilsyn_byggesak",
+   "role": "myndighetsutøver",
+   "requirement": "Completion certificate decided within the deadline",
+   "as_written": "plan- og bygningsloven § 21-7",
+   "refs": [
+    "https://lovdata.no/dokument/NL/lov/2008-06-27-71/§21-7"
+   ],
+   "ref_kind": "section",
+   "kind_of_requirement": "Saksbehandlingskrav",
+   "variables": [],
+   "data_source": "KOSTRA table 13124",
+   "where_in_report": "ch. 5.1.2, p. 66",
+   "note": null
+  },
+  {
+   "id": "M22-27",
+   "area": "arkiv",
+   "role": "myndighetsutøver",
+   "requirement": "Older and closed archives delivered to an archive depository (extracts from electronic systems)",
+   "as_written": "forskrift om offentlege arkiv § 18",
+   "refs": [
+    "https://lovdata.no/dokument/SF/forskrift/2017-12-15-2105/§18"
+   ],
+   "ref_kind": "section",
+   "kind_of_requirement": "Tilsynskrav (as V3.3 classes it)",
+   "variables": [],
+   "data_source": "Arkivverket's municipal survey",
+   "where_in_report": "ch. 5.2.2, table 5.1, p. 68",
+   "note": null
+  },
+  {
+   "id": "M22-28",
+   "area": "arkiv",
+   "role": "myndighetsutøver",
+   "requirement": "Clear authority and delegation for all archive work, in the archive plan",
+   "as_written": "FOA § 4 og RAF § 1-1",
+   "refs": [
+    "https://lovdata.no/dokument/SF/forskrift/2017-12-15-2105/§4"
+   ],
+   "ref_kind": "section",
+   "kind_of_requirement": "Tilsynskrav (as V3.3 classes it)",
+   "variables": [],
+   "data_source": "Arkivverket's municipal survey",
+   "where_in_report": "table 5.1, p. 68 (Riksarkivarens forskrift has no address in appendix 2; not given a ref)",
+   "note": null
+  },
+  {
+   "id": "M22-29",
+   "area": "arkiv",
+   "role": "myndighetsutøver",
+   "requirement": "Documented routines for all archive work",
+   "as_written": "FOA §§ 4 og 12 og RAF § 1-1",
+   "refs": [
+    "https://lovdata.no/dokument/SF/forskrift/2017-12-15-2105/§4",
+    "https://lovdata.no/dokument/SF/forskrift/2017-12-15-2105/§12"
+   ],
+   "ref_kind": "section",
+   "kind_of_requirement": "Tilsynskrav (as V3.3 classes it)",
+   "variables": [],
+   "data_source": "Arkivverket's municipal survey",
+   "where_in_report": "table 5.1, p. 68",
+   "note": null
+  },
+  {
+   "id": "M22-30",
+   "area": "arkiv",
+   "role": "myndighetsutøver",
+   "requirement": "All electronic systems with archival information documented in the archive plan",
+   "as_written": "FOA § 4 og RAF § 1-1",
+   "refs": [
+    "https://lovdata.no/dokument/SF/forskrift/2017-12-15-2105/§4"
+   ],
+   "ref_kind": "section",
+   "kind_of_requirement": "Tilsynskrav (as V3.3 classes it)",
+   "variables": [],
+   "data_source": "Arkivverket's municipal survey",
+   "where_in_report": "table 5.1, p. 68",
+   "note": null
+  },
+  {
+   "id": "M22-31",
+   "area": "kommuneplan",
+   "role": "samfunnsutvikler",
+   "requirement": "Municipal planning strategy at least once each election period",
+   "as_written": "plan- og bygningsloven § 10-1",
+   "refs": [
+    "https://lovdata.no/dokument/NL/lov/2008-06-27-71/§10-1"
+   ],
+   "ref_kind": "section",
+   "kind_of_requirement": "Plankrav",
+   "variables": [],
+   "data_source": "KOSTRA (ch. 6.1 cites tables 12594 and 13118)",
+   "where_in_report": "ch. 6.1.2",
+   "note": null
+  },
+  {
+   "id": "M22-32",
+   "area": "kommuneplan",
+   "role": "samfunnsutvikler",
+   "requirement": "Nature, outdoor life, cultural heritage, landscape, universal design, climate and energy, climate adaptation and public health anchored in the overall plans",
+   "as_written": "Nasjonale forventninger til regional og kommunal planlegging 2019-2023; statlig planretningslinje for klima- og energiplanlegging",
+   "refs": [],
+   "ref_kind": "expectation",
+   "kind_of_requirement": "Plankrav",
+   "variables": [
+    "naturmangfold",
+    "friluftsliv",
+    "kulturminner og kulturmiljøer",
+    "landskap",
+    "universell utforming",
+    "klima og energi",
+    "klimatilpasning",
+    "folkehelse"
+   ],
+   "data_source": "KOSTRA table 13118",
+   "where_in_report": "ch. 6.1.2; the report says this departs from statutory duties (ch. 3)",
+   "note": null
+  },
+  {
+   "id": "M22-33",
+   "area": "kommuneplan",
+   "role": "samfunnsutvikler",
+   "requirement": "The economic plan is or is part of the action part of the municipal plan",
+   "as_written": "plan- og bygningsloven § 11-1",
+   "refs": [
+    "https://lovdata.no/dokument/NL/lov/2008-06-27-71/§11-1"
+   ],
+   "ref_kind": "section",
+   "kind_of_requirement": "Plankrav",
+   "variables": [],
+   "data_source": "KOSTRA table 12594",
+   "where_in_report": "ch. 6.1.2",
+   "note": null
+  },
+  {
+   "id": "M22-34",
+   "area": "ros",
+   "role": "samfunnsutvikler",
+   "requirement": "An up-to-date, overall risk and vulnerability analysis",
+   "as_written": "sivilbeskyttelsesloven § 14",
+   "refs": [
+    "https://lovdata.no/dokument/NL/lov/2010-06-25-45/§14"
+   ],
+   "ref_kind": "section",
+   "kind_of_requirement": "Plankrav",
+   "variables": [],
+   "data_source": "DSB, Kommuneundersøkelsen",
+   "where_in_report": "ch. 6.2.2, p. 80",
+   "note": null
+  },
+  {
+   "id": "M22-35",
+   "area": "ros",
+   "role": "samfunnsutvikler",
+   "requirement": "An up-to-date readiness plan",
+   "as_written": "sivilbeskyttelsesloven § 15",
+   "refs": [
+    "https://lovdata.no/dokument/NL/lov/2010-06-25-45/§15"
+   ],
+   "ref_kind": "section",
+   "kind_of_requirement": "Plan- og beredskapskrav",
+   "variables": [],
+   "data_source": "DSB, Kommuneundersøkelsen",
+   "where_in_report": "ch. 6.2.2, p. 81",
+   "note": null
+  },
+  {
+   "id": "M22-36",
+   "area": "ros",
+   "role": "samfunnsutvikler",
+   "requirement": "The overall ROS analysis is anchored in the municipal council",
+   "as_written": "Forskrift om kommunal beredskapsplikt § 2",
+   "refs": [
+    "https://lovdata.no/dokument/SF/forskrift/2011-08-22-894/§2"
+   ],
+   "ref_kind": "section",
+   "kind_of_requirement": "Plankrav",
+   "variables": [],
+   "data_source": "DSB, Kommuneundersøkelsen",
+   "where_in_report": "ch. 6.2.2, p. 81",
+   "note": null
+  },
+  {
+   "id": "M22-37",
+   "area": "ros",
+   "role": "samfunnsutvikler",
+   "requirement": "A plan to follow up civil protection and readiness work",
+   "as_written": "Forskrift om kommunal beredskapsplikt § 3 bokstav a",
+   "refs": [
+    "https://lovdata.no/dokument/SF/forskrift/2011-08-22-894/§3"
+   ],
+   "ref_kind": "section",
+   "kind_of_requirement": "Plankrav",
+   "variables": [],
+   "data_source": "DSB, Kommuneundersøkelsen",
+   "where_in_report": "ch. 6.2.2, p. 81",
+   "note": null
+  },
+  {
+   "id": "M22-38",
+   "area": "klima_miljo",
+   "role": "samfunnsutvikler",
+   "requirement": "An impact assessment of the land-use part of the municipal plan",
+   "as_written": "forskrift om konsekvensutredninger § 6 første ledd bokstav a",
+   "refs": [
+    "https://lovdata.no/dokument/SF/forskrift/2017-06-21-854/§6"
+   ],
+   "ref_kind": "section",
+   "kind_of_requirement": "Plankrav",
+   "variables": [],
+   "data_source": "Menon's review of impact assessments in 90 kommuner (Pedersen mfl.)",
+   "where_in_report": "ch. 6.3.2, pp. 85-88",
+   "note": null
+  },
+  {
+   "id": "M22-39",
+   "area": "klima_miljo",
+   "role": "samfunnsutvikler",
+   "requirement": "Relevant and realistic alternatives assessed",
+   "as_written": "forskrift om konsekvensutredninger § 19 andre ledd",
+   "refs": [
+    "https://lovdata.no/dokument/SF/forskrift/2017-06-21-854/§19"
+   ],
+   "ref_kind": "section",
+   "kind_of_requirement": "Plankrav",
+   "variables": [],
+   "data_source": "Menon's review of impact assessments in 90 kommuner (Pedersen mfl.)",
+   "where_in_report": "ch. 6.3.2, pp. 85-88",
+   "note": null
+  },
+  {
+   "id": "M22-40",
+   "area": "klima_miljo",
+   "role": "samfunnsutvikler",
+   "requirement": "Climate and environment topics assessed, with technical and knowledge gaps described",
+   "as_written": "forskrift om konsekvensutredninger §§ 21 og 22",
+   "refs": [
+    "https://lovdata.no/dokument/SF/forskrift/2017-06-21-854/§21",
+    "https://lovdata.no/dokument/SF/forskrift/2017-06-21-854/§22"
+   ],
+   "ref_kind": "section",
+   "kind_of_requirement": "Plankrav",
+   "variables": [],
+   "data_source": "Menon's review of impact assessments in 90 kommuner (Pedersen mfl.)",
+   "where_in_report": "ch. 6.3.2, pp. 87-88",
+   "note": null
+  }
+ ]
+}

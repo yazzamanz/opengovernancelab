@@ -1,0 +1,152 @@
+{
+ "what_this_is": "Sentence forms Norwegian statutes use to lay, or not lay, a duty on a kommune, with the answer an outside gold set (Menon 2022/2026, the KOSTRA guide) would give. Constructed sentences, not law text. pytest holds every case the reader gets right today; the lab run reports the rest.",
+ "generated_by": {
+  "agent": "Claude Code",
+  "model": "claude-opus-5-5",
+  "date": "2026-12-21",
+  "how": "constructed sentences in the forms Norwegian statutes use; not quotations of any law"
+ },
+ "review_status": "unreviewed",
+ "reviewed_by": null,
+ "note_on_definition": "A duty on a body or service of the kommune (kommunestyret, barnevernstjenesten) is a duty on the kommune, here and in duty_pattern_test/README.md since version 2 of the reader (issue #254). Version 1 was tested under a definition that left them out, which hid the misses: failure mode F-08.",
+ "cases": [
+  {
+   "id": "S-01",
+   "form": "subject_first",
+   "sentence": "Kommunen skal sørge for nødvendige tjenester.",
+   "kommune_duty": "yes",
+   "why": "The kommune is the subject of 'skal'."
+  },
+  {
+   "id": "S-02",
+   "form": "verb_first",
+   "sentence": "Etter søknad skal kommunen gi tilbud.",
+   "kommune_duty": "yes",
+   "why": "Verb second, kommune after it."
+  },
+  {
+   "id": "S-03",
+   "form": "nynorsk",
+   "sentence": "Kommunane skal ha ein plan for arbeidet.",
+   "kommune_duty": "yes",
+   "why": "Nynorsk plural."
+  },
+  {
+   "id": "S-04",
+   "form": "duty_verb_plikter",
+   "sentence": "Kommunen plikter å gi opplysninger.",
+   "kommune_duty": "yes",
+   "why": "'plikter' is a verb of duty."
+  },
+  {
+   "id": "S-05",
+   "form": "responsibility",
+   "sentence": "Kommunen har ansvar for at det finnes nok plasser.",
+   "kommune_duty": "yes",
+   "why": "'har ansvar for' puts the duty on the kommune."
+  },
+  {
+   "id": "S-06",
+   "form": "ban",
+   "sentence": "Kommunen skal ikke kreve betaling for tilbudet.",
+   "kommune_duty": "yes",
+   "why": "A ban is a duty too (duty_pattern_test README)."
+  },
+  {
+   "id": "S-07",
+   "form": "organ_kommunestyret",
+   "sentence": "Kommunestyret skal selv vedta planen.",
+   "kommune_duty": "yes",
+   "why": "Kommunestyret is the kommune's own organ; outside gold sets count it as the kommune's duty."
+  },
+  {
+   "id": "S-08",
+   "form": "organ_kommunedirektor",
+   "sentence": "Kommunedirektøren skal sørge for internkontroll.",
+   "kommune_duty": "yes",
+   "why": "Kommunedirektøren acts for the kommune."
+  },
+  {
+   "id": "S-09",
+   "form": "service_as_subject",
+   "sentence": "Barnevernstjenesten skal undersøke saken.",
+   "kommune_duty": "yes",
+   "why": "Barnevernstjenesten is a kommune service; outside gold sets count it."
+  },
+  {
+   "id": "S-10",
+   "form": "authority_as_subject",
+   "sentence": "Planmyndigheten skal behandle forslaget.",
+   "kommune_duty": "yes",
+   "why": "In plan- og bygningsloven the planning authority is the kommune."
+  },
+  {
+   "id": "S-11",
+   "form": "passive",
+   "sentence": "Det skal utarbeides en planstrategi.",
+   "kommune_duty": "yes",
+   "why": "Passive: the duty-bearer is given by the chapter, often the kommune."
+  },
+  {
+   "id": "S-12",
+   "form": "present_tense",
+   "sentence": "Kommunen sørger for at alle tilbys nødvendige tjenester.",
+   "kommune_duty": "yes",
+   "why": "Present tense used as a command."
+  },
+  {
+   "id": "S-13",
+   "form": "power_kan",
+   "sentence": "Kommunen kan gi forskrift om gebyr.",
+   "kommune_duty": "no",
+   "why": "A power, not a duty."
+  },
+  {
+   "id": "S-14",
+   "form": "shared_subject",
+   "sentence": "Kommunen og staten skal samarbeide om tilbudet.",
+   "kommune_duty": "yes",
+   "why": "A duty shared with the state is still a kommune duty."
+  },
+  {
+   "id": "S-15",
+   "form": "other_bearer",
+   "sentence": "Staten skal dekke utgiftene kommunen har hatt.",
+   "kommune_duty": "no",
+   "why": "The duty is on the state; the kommune is only named."
+  },
+  {
+   "id": "S-16",
+   "form": "right_of_person",
+   "sentence": "Pasienten har rett til nødvendig hjelp fra kommunen.",
+   "kommune_duty": "no",
+   "why": "A person's right; the kommune duty follows from it but the words do not state one."
+  },
+  {
+   "id": "S-17",
+   "form": "word_kommunikasjon",
+   "sentence": "Kommunikasjonen skal skje elektronisk.",
+   "kommune_duty": "no",
+   "why": "The letters 'kommun' in another word."
+  }
+ ],
+ "right_today": [
+  "S-01",
+  "S-02",
+  "S-03",
+  "S-04",
+  "S-05",
+  "S-06",
+  "S-07",
+  "S-08",
+  "S-09",
+  "S-10",
+  "S-12",
+  "S-13",
+  "S-14",
+  "S-15",
+  "S-16",
+  "S-17"
+ ],
+ "right_today_note": "Cases version 2 of the duty reader gets right (issue #254). S-11 is left out on purpose: the words name nobody who must act, and of 20 drawn sections with such a passive that also name a kommune, about 3 put the duty on it. pytest fails if one of them goes wrong. When a change fixes another case, add it here in the same pull request."
+}

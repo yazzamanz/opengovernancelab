@@ -62,6 +62,8 @@ def both(tmp_path_factory) -> tuple[Path, Api]:
                            "short_title": "Forvaltningsloven – fvl", "eli": "https://lovdata.no/eli/lov/1967/02/10/0", "lov_id": "1967-02-10-0"})
     graph["nodes"].append({"id": "law:1999-01-01-9", "type": "law", "title": "Lov om forvaltningslovens anvendelse på Svalbard",
                            "eli": "https://lovdata.no/eli/lov/1999/01/01/9", "lov_id": "1999-01-01-9"})
+    next(e for e in graph["edges"] if e["id"] == "edge:HENVISER_TIL:2")["own_section_number"] = "1"   # a marked link (issue #313)
+    next(e for e in graph["edges"] if e["id"] == "edge:HENVISER_TIL:4").update({"from": REG, "to": S2, "place": "remarks"})   # issue #312
     database = load(make_build(tmp, graph).write(tmp / "builds"), tmp / "served")
     export(database, tmp / "dist")
     return tmp / "dist", Api(database)
@@ -79,8 +81,9 @@ REQUESTS: list[tuple[str, dict]] = [
     (f"/documents/{LAW}/forms", {"limit": 200}),
     ("/forms", {"limit": 200}),
     (f"/forms/{FORM}", {}),
-    ("/forms-not-in-packs", {"limit": 200}),
+    ("/forms-not-in-packs", {"limit": 200}), ("/form-links", {"limit": 200}),
     ("/duties", {"limit": 200}), (f"/documents/{LAW}/duties", {"limit": 200}), (f"/sections/{S2}/duties", {}),
+    ("/duties", {"limit": 200, "kind": "forskrift"}), (f"/documents/{REG}/duties", {"limit": 200}), (f"/sections/{R1}/duties", {}),
     ("/screening", {"by": "duty_candidates", "limit": 200}),
     ("/screening", {"limit": 200}), ("/screening", {"by": "forms", "limit": 200}), ("/screening", {"by": "references_from_others", "kind": "law", "limit": 200}),
     (f"/documents/{LAW}/screening", {"by": "forms", "limit": 200}), (f"/documents/{LAW}/screening", {"limit": 200}),
@@ -119,7 +122,8 @@ def test_the_reader_gives_what_the_api_gives(both):
             assert mine["data"] == theirs["data"] and mine["data"], route
             assert (mine["caveats"], mine["caveats_nb"], mine["provenance"], mine["statements"]) == (theirs["caveats"], theirs["caveats_nb"], theirs["provenance"], theirs["statements"]), route
             if route == "/duties":
-                assert (mine["page"]["candidates"], mine["page"]["laws"]) == (theirs["page"]["candidates"], theirs["page"]["laws"])
+                totals = {"kinds", "chain_levels", "outside_counts", "candidates", "candidates_outside_kommuneloven", "regulations" if params.get("kind") == "forskrift" else "laws"}
+                assert {k: mine["page"][k] for k in totals} == {k: theirs["page"][k] for k in totals}
             continue
         if "screening" in route:   # counts: the rows in the same order, what the answer says of itself, and its sources
             assert mine["data"] == theirs["data"] and mine["data"], (route, params)
@@ -155,7 +159,7 @@ def test_the_reader_gives_what_the_api_gives(both):
             assert mine["caveats"] == theirs["caveats"] and mine["provenance"] == theirs["provenance"] and mine["statements"] == theirs["statements"], route
         elif route.endswith(("referred-by", "refers-to")):
             keys = ("type", "from_document_id", "from_section_id", "from_section_number", "to_id", "to_kind", "to_document_id", "to_section_number",
-                    "from_document_title", "to_document_title", "evidence")
+                    "from_document_title", "to_document_title", "evidence", "own_section_number", "place")
             row = lambda r: tuple(r.get(k) for k in keys)  # noqa: E731
             assert sorted(map(row, mine["data"]), key=str) == sorted(map(row, theirs["data"]), key=str), route
             assert mine["page"]["total_by_type"] == theirs["page"]["total_by_type"], route
@@ -295,7 +299,7 @@ def test_the_explorer_shows_a_section_among_its_relations_with_no_example_figure
     assert "ikke en offentlig tjeneste" in page and "fra andre dokumenter lander i sin tur" in page and "Hva henger sammen med " in page
     assert 'body.data.tables.some(t => t.table === "form")' in page and "foot(body, register)" in page   # the front page's footer names the register
     assert "function focusGraph(" in page and 'role: "group"' in page and "Det samme står som lister under" in page
-    assert 'id: "liste-" + key' in page and "function trailBar()" in page and '"aria-current": "page"' in page
+    assert 'id: "liste-" + key' in page and "function trailBar()" in page and "function seen()" in page   # the history is "Sist sett" on the start page (#299)
     assert "Den sier hva som er knyttet til bestemmelsen, ikke hva en endring vil bety." in page
     assert "Ikke med i tellingen: rundskriv, rettsavgjørelser, forarbeider, og tjenester og skjemaer for innbyggere og i kommunene." in page
     for invented in ("Alvorlighetsgrad", "Konfidens", "AI-anbefaling", "AI-forslag"):
@@ -309,7 +313,7 @@ def test_a_brief_document_answer_has_the_same_counts_as_the_whole_one(both):
     assert brief["ok"] and all(brief["body"]["data"][k] == whole[k] for k in ("id", "kind", "title", "short_title", "sections", "referred_by",
                                                                                "referred_by_all", "referred_by_others"))
     # QA on PR 133: what lands on the document or a section of it; and of that, what comes from another document
-    assert (whole["referred_by"], whole["referred_by_all"], whole["referred_by_others"]) == (0, 3, 2)
+    assert (whole["referred_by"], whole["referred_by_all"], whole["referred_by_others"]) == (0, 4, 3)   # with the link from the remarks (issue #312)
     assert whole["referred_by_all"] == sum(from_api(api, f"/documents/{LAW}/referred-by", {"limit": 1})["page"]["total_by_type"].values())
 
 
@@ -352,7 +356,7 @@ def test_a_view_can_be_taken_along_as_a_note_and_as_a_brief_for_the_readers_own_
     import re
 
     page = portal_page(ROOT / "site" / "portal")
-    assert 'if (name && name !== "search" && name !== "assistant" && name !== "bidra") takeAway(name);' in page and 'name === "assistant" ? assistantView()' in page
+    assert 'if (name && name !== "search" && name !== "assistant" && name !== "bidra" && name !== "om-dataene" && name !== "lover") takeAway(name);' in page and 'name === "assistant" ? assistantView()' in page
     assert '"Kopier som notat"' in page and '"Til KI-assistenten din"' in page and '"Kopier utdrag og oppgave"' in page
     assert 'node.matches(".tag") ? " [" + inner.trim() + "] "' in page                    # "Ikke validert" goes along, in brackets
     assert 'const LEFT_OUT = "button, input, select, textarea, svg, label, script, .takeaway, .trail, .not-in-note, [hidden]"' in page
@@ -386,7 +390,8 @@ def test_the_role_is_a_lens_over_the_same_pages_and_hides_nothing():
     assert '<label class="lens" for="vis-som">Vis som <select id="vis-som"></select></label>' in page
     for name in ("Kommuneleder", "Utreder", "Høringsinstans", "Stortingsrådgiver", "Næringsrådgiver", "Kommunejurist", "Skjemaeier"):
         assert f'name: "{name}"' in page
-    assert "rest = NOW.filter(c => !mine.includes(c))" in page and "rest.map(taskCard)" in page and "mine.map(taskCard)" in page   # the two lists are all of NOW
+    # The role's tasks and the rest are all of NOW: the rest is every task the role's list does not hold, and both are shown (issue #299).
+    assert "rest = [...NOW.filter(c => !mine.includes(c)), REPORT]" in page and "taskGroups(rest, FIRST_THING[role])" in page and "mine.map(taskItem)" in page
     assert "Rollen setter oppgavene dine først. Alt annet står under, og ingenting er skjult. Valget ligger i din egen nettleser." in page
     assert 'localStorage.getItem("lovgraf." + key)' in page and "catch (error) { return kept[key] || null; }" in page     # a browser that keeps nothing holds the choice for the visit
     assert "tjenestene prosjektet har lest ut av lovene (utkast, ikke validert)" in page and "tjenestene loven krever" not in page   # QA on PR 168
@@ -407,23 +412,36 @@ def test_a_service_types_page_gives_the_laws_own_text_and_the_regulations_under_
     assert "Krav til tjenesten kan også stå i andre paragrafer og i forskrifter som ikke vises her." in page and "Hva loven sier om tjenesten" not in page and "kravene til tjenesten står" not in page
     assert "under.filter(issuedUnder)" in page and "Forskrifter som oppgir paragrafen som hjemmel (" in page
     assert "Det kan være en omtale av paragrafen og ikke bestemmelsens egen hjemmel:" in page
-    assert "rundskriv og veiledere, som ofte sier mest om hvordan kravene skal forstås. De er ikke lest inn ennå." in page
+    assert "rundskriv og veiledere, som ofte sier mest om hvordan kravene skal forstås. " in page                              # and what of them is read in: test_rundskriv_comments_portal.py
     assert '"Les lovteksten")' in page and "Les lovteksten og kravene" not in page                                               # the way in from the kommune page
+
+
+def test_a_service_types_page_lists_the_rest_of_each_chapter_without_giving_it_a_role():
+    """Issue #157: the other sections of the chapters a service is read from, by Lovdata's own chapters. Only a section the
+    service is read from carries a role; the law graph's "Uten kapittel" is never shown as a chapter of the law."""
+    page = portal_page(ROOT / "site" / "portal")
+    block = page[page.index("function chapterBlock(t) {"):page.index("async function serviceTypeView(id) {")]
+    assert '"Resten av kapitlene paragrafene står i"' in block and "chapterBlock(t)," in page
+    assert "De andre har ingen rolle fra prosjektet; les teksten selv." in block
+    assert '"Ikke med her: paragrafene utenfor kapitlene som er listet nedenfor ("' in page   # the note above no longer says the whole rest of the law is left out
+    assert 's.basis_roles.length ? el("span", { class: "tag", style: "margin-left:8px" }, "lest som "' in block   # a role only where the draft gives one
+    assert 'c.outside_chapters ? "paragrafene som ikke står i et kapittel"' in block and "Uten kapittel" not in block
 
 
 def test_a_basis_read_from_running_text_is_never_shown_or_counted_as_issued_under():
     """Issue #174: the words "hjemmel i" in running text are often a mention of a provision, not the provision's own basis.
-    Only a basis a regulation's header names is "gitt med hjemmel her"; the other kind is shown under its own name."""
+    Only a basis a regulation's header names is "gitt med hjemmel her"; the other has a type and a name of its own."""
     page = portal_page(ROOT / "site" / "portal")
-    assert 'const HEADER_BASIS = "metadata basedOn";' in page
-    assert 'const issuedUnder = r => r.type === "HJEMLER" && r.evidence === HEADER_BASIS;' in page
-    assert 'const basisInText = r => r.type === "HJEMLER" && r.evidence !== HEADER_BASIS;' in page
-    # Every other place that picks HJEMLER rows does it through the two; the service type page takes all and splits them at once.
+    assert 'const issuedUnder = r => r.type === "HJEMLER";' in page
+    assert 'const basisInText = r => r.type === "HJEMMEL_IN_TEXT";' in page
+    assert 'HJEMMEL_IN_TEXT: "nevner som hjemmel i teksten"' in page and 'HJEMMEL_IN_TEXT: "steder der ordene «hjemmel i» står i teksten"' in page
+    assert "metadata basedOn" not in page   # the type alone tells the two apart
+    # Every other place that picks one of the two types does it through these.
     # The Explore view (site/portal/src/explore.js) is left out here: its HJEMLER links come from /v1/explore, which holds only
     # those a regulation's header names (test_the_explore_slice_never_takes_hjemmel_i_in_running_text_for_the_basis_...).
     explore = (ROOT / "site" / "portal" / "src" / "explore.js").read_text("utf-8")
-    picks = [line.strip() for line in page.replace(explore, "").splitlines() if '"HJEMLER"' in line and "const issuedUnder" not in line and "const basisInText" not in line]
-    assert picks == ['const under = incoming ? incoming.data.filter(r => r.type === "HJEMLER") : [];'], picks
+    picks = [line.strip() for line in page.replace(explore, "").splitlines() if ('"HJEMLER"' in line or '"HJEMMEL_IN_TEXT"' in line) and "const issuedUnder" not in line and "const basisInText" not in line]
+    assert picks == [], picks
     assert 'hjemmeltekst: { label: "Nevner dette som hjemmel i teksten"' in page
     for use in ("incoming.data.filter(issuedUnder).map(fromNode)", "incoming.data.filter(basisInText).map(fromNode)", "byDocument(issuedUnder)", "byDocument(basisInText)",
                 "const basis = incoming.data.filter(issuedUnder), inText = incoming.data.filter(basisInText)"):
@@ -464,3 +482,16 @@ def test_a_sections_history_says_it_is_complete_from_no_year_and_why():
     assert "Listen er ikke fullstendig fra noe bestemt år. Lover kunngjort fra " in page and "const MARKED_FROM = 2024;" in page
     assert '"Hva hver endring gikk ut på, står ikke i dataene. ", notComplete' in page                          # under a list of acts
     assert '"Paragrafen har ingen note om endringer i datagrunnlaget. Det betyr ikke at den aldri er endret. ", notComplete' in page  # and with none
+
+
+def test_a_folder_without_the_outside_counts_still_gives_the_duty_candidates(both, tmp_path):
+    """The page and the data can come from two days: a build made before the field was added has none (QA on PR 361)."""
+    folder = tmp_path / "dist"
+    shutil.copytree(both[0], folder)
+    build = json.loads((folder / "data" / "build.json").read_text("utf-8"))
+    del build["duty_outside_counts"]
+    (folder / "data" / "build.json").write_text(json.dumps(build), "utf-8")
+    (law, regulation), _ = run_reader(folder, [("/duties", {}), ("/duties", {"kind": "forskrift"})])
+    for answer in (law, regulation):
+        assert answer["ok"], answer
+        assert answer["body"]["data"] and answer["body"]["page"]["outside_counts"] == []

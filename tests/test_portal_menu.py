@@ -1,0 +1,87 @@
+"""The menu by thing and tool (issue #297): every address the page knows belongs to one item, and that item is marked."""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+import shutil
+import subprocess
+from pathlib import Path
+
+import pytest
+
+from ogl_publish.portal import join
+
+ROOT = Path(__file__).resolve().parents[1]
+SRC = ROOT / "site" / "portal" / "src"
+PAGE = (SRC / "page.html").read_text("utf-8")
+ROUTER = (SRC / "share.js").read_text("utf-8")
+FRONT = (SRC / "front.js").read_text("utf-8")
+CHROME = next(filter(None, map(shutil.which, ("google-chrome", "chromium", "chromium-browser", "chrome"))), None)
+
+ITEMS = re.findall(r'<a href="#([a-z-]+)" data-menu="([a-z]+)">([^<]+)</a>', PAGE)
+MENU_OF = dict(re.findall(r'"?([a-z-]+)"?: "([a-z]+)"', ROUTER[ROUTER.index("const MENU_OF = {"):ROUTER.index("function markMenu")]))
+ROUTES = set(re.findall(r'name === "([a-z-]+)"', ROUTER[ROUTER.index("function route()"):])) - {"feedback"}
+
+
+def test_the_menu_names_the_five_things_then_the_two_tools_and_the_project_stands_apart():
+    main = PAGE[PAGE.index('<nav aria-label="Hovedmeny"'):PAGE.index('<form id="search"')]
+    assert re.findall(r">([^<>]+)</a>", main) == ["Lover", "Tjenester", "Kommune", "Stortinget", "Skjemaer", "Utforsk", "Lovlab"]
+    second = PAGE[PAGE.index('<nav aria-label="Om prosjektet"'):PAGE.index('<span class="status"')]
+    assert re.findall(r">([^<>]+)</a>", second) == ["Om dataene", "Si fra", "Bidra"]
+    assert "Bruksområder" not in PAGE
+
+
+def test_every_item_opens_an_address_the_page_knows_and_is_marked_when_the_reader_stands_there():
+    for address, item, words in ITEMS:
+        assert address in ROUTES, words
+        assert MENU_OF[address] == item, words
+
+
+def test_every_address_the_page_knows_belongs_to_one_item_of_the_menu():
+    assert ROUTES - set(MENU_OF) == set()   # a new address is given its place in the menu, or this fails
+    assert set(MENU_OF.values()) == {item for _, item, _ in ITEMS}
+
+
+def test_about_the_data_is_a_view_of_its_own_with_what_the_front_page_held():
+    assert 'name === "om-dataene" ? aboutView()' in ROUTER and '"om-dataene"' not in ROUTER[ROUTER.index("const ANCHORS"):ROUTER.index("const MENU_OF")]
+    about = FRONT[FRONT.index("async function aboutView()"):FRONT.index("// A citation such as")]
+    home = FRONT[FRONT.index("async function home()"):FRONT.index("async function aboutView()")]
+    for words in ("Hvor opplysningene kommer fra", "Dette arbeider vi med", "Nøkkeltall fra datagrunnlaget", "ikke en tjeneste fra en offentlig myndighet", "Dette er en betaversjon"):
+        assert words in about and words not in home, words
+    assert 'link("om-dataene", "Om dataene")' in home and "Dette kan du gjøre nå" in home
+    assert '<span>Privat initiativ · ikke en offentlig tjeneste</span>' in PAGE   # the front page still says whose it is, in the header
+
+
+RUN = """
+<!doctype html><meta charset="utf-8"><pre id="out"></pre><script>
+const frame = document.createElement("iframe"); frame.style.cssText = "width:1400px;height:800px"; frame.src = "index.html"; document.body.append(frame);
+const wait = ms => new Promise(r => setTimeout(r, ms));
+frame.addEventListener("load", async () => {
+  const d = frame.contentDocument, w = frame.contentWindow, out = {};
+  const current = () => [...d.querySelectorAll("[aria-current]")].map(a => a.textContent + "=" + a.getAttribute("aria-current"));
+  await wait(300); out.front = current();
+  for (const hash of %s) { w.location.hash = hash; await wait(250); out[hash] = current(); }
+  w.location.hash = "forms"; await wait(250); w.location.hash = "feedback"; await wait(250); out.underForm = current();
+  w.location.hash = ""; await wait(250); out.back = current();
+  document.getElementById("out").textContent = JSON.stringify(out);
+});
+</script>
+"""
+WALK = ["changes", "section/x", "service-types", "kommune", "service-area-kommune/a/b", "law-decisions", "forms-outside", "lab", "om-dataene", "bidra", "utforsk"]
+
+
+@pytest.mark.skipif(CHROME is None and not os.environ.get("CI"), reason="Chrome or Chromium is needed to walk the menu")
+def test_one_item_is_marked_on_each_address_and_none_on_the_front_page(tmp_path: Path):
+    (tmp_path / "index.html").write_text(join(SRC).replace('<script src="reader.js"></script>', ""), "utf-8")
+    (tmp_path / "run.html").write_text(RUN % json.dumps(WALK), "utf-8")
+    done = subprocess.run([CHROME, "--headless", "--no-sandbox", "--disable-gpu", "--no-proxy-server", "--allow-file-access-from-files", f"--user-data-dir={tmp_path / 'profile'}",
+                           "--virtual-time-budget=30000", "--dump-dom", (tmp_path / "run.html").as_uri()], capture_output=True, text=True, timeout=120)
+    found = re.search(r'<pre id="out">(.+?)</pre>', done.stdout, re.S)
+    assert found, done.stderr[-2000:]
+    out = json.loads(found.group(1).replace("&quot;", '"').replace("&amp;", "&"))
+    assert out["front"] == [] and out["back"] == []
+    assert [out[h] for h in WALK] == [["Lover=page"], ["Lover=page"], ["Tjenester=page"], ["Kommune=page"], ["Kommune=page"], ["Stortinget=page"], ["Skjemaer=page"],
+                                      ["Lovlab=page"], ["Om dataene=page"], ["Bidra=page"], ["Utforsk=page"]]
+    assert out["underForm"] == ["Skjemaer=page"]   # the form lies under the view that is shown

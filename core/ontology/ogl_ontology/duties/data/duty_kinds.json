@@ -1,0 +1,288 @@
+{
+ "@context": {
+  "skos": "http://www.w3.org/2004/02/skos/core#",
+  "dct": "http://purl.org/dc/terms/",
+  "skos:prefLabel": {
+   "@container": "@language"
+  },
+  "skos:definition": {
+   "@container": "@language"
+  },
+  "skos:note": {
+   "@container": "@language"
+  }
+ },
+ "@graph": [
+  {
+   "@id": "https://opengovernancelab.no/law-graph/duty-kind",
+   "@type": "skos:ConceptScheme",
+   "skos:prefLabel": {
+    "nb": "Slag plikt (utkast)",
+    "en": "Kind of duty (draft)"
+   },
+   "dct:source": "Lund & Co og BDO for KS, FoU 244022, desember 2024, kapittel 3.3, as listed in issue #271; the definitions are this project's own",
+   "skos:note": {
+    "en": "A draft. No lawyer has reviewed the kinds or their definitions. unknown is not a concept: it says that no rule read the sentence."
+   }
+  },
+  {
+   "@id": "https://opengovernancelab.no/law-graph/duty-kind/task",
+   "@type": "skos:Concept",
+   "skos:notation": "task",
+   "skos:prefLabel": {
+    "nb": "sørge for",
+    "en": "task"
+   },
+   "skos:definition": {
+    "nb": "Loven gir kommunen en oppgave eller et resultat å sørge for, uten å si hvordan. Også å tilby, gi, betale og arbeide for noe.",
+    "en": "The law gives the kommune a task or a result to see to, without saying how. Offering, giving, paying for and working for something count too."
+   },
+   "skos:inScheme": {
+    "@id": "https://opengovernancelab.no/law-graph/duty-kind"
+   },
+   "skos:topConceptOf": {
+    "@id": "https://opengovernancelab.no/law-graph/duty-kind"
+   }
+  },
+  {
+   "@id": "https://opengovernancelab.no/law-graph/duty-kind/right",
+   "@type": "skos:Concept",
+   "skos:notation": "right",
+   "skos:prefLabel": {
+    "nb": "rettighet",
+    "en": "individual right"
+   },
+   "skos:definition": {
+    "nb": "Kommunen skal gi noen det de selv har rett til eller krav på.",
+    "en": "The kommune must give someone what that person has a right to or a claim on."
+   },
+   "skos:inScheme": {
+    "@id": "https://opengovernancelab.no/law-graph/duty-kind"
+   },
+   "skos:topConceptOf": {
+    "@id": "https://opengovernancelab.no/law-graph/duty-kind"
+   }
+  },
+  {
+   "@id": "https://opengovernancelab.no/law-graph/duty-kind/norm",
+   "@type": "skos:Concept",
+   "skos:notation": "norm",
+   "skos:prefLabel": {
+    "nb": "norm",
+    "en": "norm"
+   },
+   "skos:definition": {
+    "nb": "Loven setter et antall, en andel eller en størrelse på det som skal settes inn, for eksempel bemanning. En frist er ikke en norm.",
+    "en": "The law sets a number, a share or a size for what must go in, for example staffing. A time limit is not a norm."
+   },
+   "skos:inScheme": {
+    "@id": "https://opengovernancelab.no/law-graph/duty-kind"
+   },
+   "skos:topConceptOf": {
+    "@id": "https://opengovernancelab.no/law-graph/duty-kind"
+   }
+  },
+  {
+   "@id": "https://opengovernancelab.no/law-graph/duty-kind/competence",
+   "@type": "skos:Concept",
+   "skos:notation": "competence",
+   "skos:prefLabel": {
+    "nb": "kompetanse",
+    "en": "competence"
+   },
+   "skos:definition": {
+    "nb": "Hva de som gjør arbeidet, skal kunne, ha av utdanning eller legge fram, for eksempel politiattest.",
+    "en": "What the people who do the work must know, have of education or show, for example a police certificate."
+   },
+   "skos:inScheme": {
+    "@id": "https://opengovernancelab.no/law-graph/duty-kind"
+   },
+   "skos:topConceptOf": {
+    "@id": "https://opengovernancelab.no/law-graph/duty-kind"
+   }
+  },
+  {
+   "@id": "https://opengovernancelab.no/law-graph/duty-kind/process",
+   "@type": "skos:Concept",
+   "skos:notation": "process",
+   "skos:prefLabel": {
+    "nb": "prosess",
+    "en": "process"
+   },
+   "skos:definition": {
+    "nb": "Hvordan kommunen skal arbeide eller behandle en sak: vurdere, høre, varsle, avgjøre, fastsette, holde en frist.",
+    "en": "How the kommune must work or handle a case: assess, consult, notify, decide, set, keep a time limit."
+   },
+   "skos:inScheme": {
+    "@id": "https://opengovernancelab.no/law-graph/duty-kind"
+   },
+   "skos:topConceptOf": {
+    "@id": "https://opengovernancelab.no/law-graph/duty-kind"
+   }
+  },
+  {
+   "@id": "https://opengovernancelab.no/law-graph/duty-kind/documentation",
+   "@type": "skos:Concept",
+   "skos:notation": "documentation",
+   "skos:prefLabel": {
+    "nb": "dokumentasjon",
+    "en": "documentation"
+   },
+   "skos:definition": {
+    "nb": "Kommunen skal skrive ned, registrere, rapportere, føre regnskap eller ha oversikt.",
+    "en": "The kommune must write down, register, report, keep accounts or keep an overview."
+   },
+   "skos:inScheme": {
+    "@id": "https://opengovernancelab.no/law-graph/duty-kind"
+   },
+   "skos:topConceptOf": {
+    "@id": "https://opengovernancelab.no/law-graph/duty-kind"
+   }
+  },
+  {
+   "@id": "https://opengovernancelab.no/law-graph/duty-kind/organisation",
+   "@type": "skos:Concept",
+   "skos:notation": "organisation",
+   "skos:prefLabel": {
+    "nb": "organisering",
+    "en": "organisation"
+   },
+   "skos:definition": {
+    "nb": "Hvordan kommunen skal være satt sammen, hvem den skal ha, og hvem den skal samarbeide eller ha avtale med.",
+    "en": "How the kommune must be set up, whom it must have, and whom it must work with or have an agreement with."
+   },
+   "skos:inScheme": {
+    "@id": "https://opengovernancelab.no/law-graph/duty-kind"
+   },
+   "skos:topConceptOf": {
+    "@id": "https://opengovernancelab.no/law-graph/duty-kind"
+   }
+  },
+  {
+   "@id": "https://opengovernancelab.no/law-graph/duty-kind/plan",
+   "@type": "skos:Concept",
+   "skos:notation": "plan",
+   "skos:prefLabel": {
+    "nb": "plan",
+    "en": "plan"
+   },
+   "skos:definition": {
+    "nb": "Kommunen skal lage, vedta eller endre en plan, en strategi eller et budsjett.",
+    "en": "The kommune must make, adopt or change a plan, a strategy or a budget."
+   },
+   "skos:inScheme": {
+    "@id": "https://opengovernancelab.no/law-graph/duty-kind"
+   },
+   "skos:topConceptOf": {
+    "@id": "https://opengovernancelab.no/law-graph/duty-kind"
+   }
+  },
+  {
+   "@id": "https://opengovernancelab.no/law-graph/duty-kind/supervision",
+   "@type": "skos:Concept",
+   "skos:notation": "supervision",
+   "skos:prefLabel": {
+    "nb": "tilsyn",
+    "en": "supervision"
+   },
+   "skos:definition": {
+    "nb": "Kommunen skal føre tilsyn eller kontroll med andre. Statens tilsyn med kommunen er en annen liste.",
+    "en": "The kommune must supervise or inspect others. The state's supervision of the kommune is another list."
+   },
+   "skos:inScheme": {
+    "@id": "https://opengovernancelab.no/law-graph/duty-kind"
+   },
+   "skos:topConceptOf": {
+    "@id": "https://opengovernancelab.no/law-graph/duty-kind"
+   }
+  },
+  {
+   "@id": "https://opengovernancelab.no/law-graph/duty-kind/appeal",
+   "@type": "skos:Concept",
+   "skos:notation": "appeal",
+   "skos:prefLabel": {
+    "nb": "klage",
+    "en": "appeal"
+   },
+   "skos:definition": {
+    "nb": "Kommunen skal ta imot, sende videre eller avgjøre en klage.",
+    "en": "The kommune must receive, forward or decide an appeal."
+   },
+   "skos:inScheme": {
+    "@id": "https://opengovernancelab.no/law-graph/duty-kind"
+   },
+   "skos:topConceptOf": {
+    "@id": "https://opengovernancelab.no/law-graph/duty-kind"
+   }
+  },
+  {
+   "@id": "https://opengovernancelab.no/law-graph/duty-chain-level",
+   "@type": "skos:ConceptScheme",
+   "skos:prefLabel": {
+    "nb": "Ledd i resultatkjeden (utkast)",
+    "en": "Level in the result chain (draft)"
+   },
+   "dct:source": "DFØ-rapport 2024:11, PDF pp. 23-26, as listed in issue #271; the definitions are this project's own",
+   "skos:note": {
+    "en": "A draft. No lawyer has reviewed the levels."
+   }
+  },
+  {
+   "@id": "https://opengovernancelab.no/law-graph/duty-chain-level/input",
+   "@type": "skos:Concept",
+   "skos:notation": "input",
+   "skos:prefLabel": {
+    "nb": "innsats",
+    "en": "input"
+   },
+   "skos:definition": {
+    "nb": "Det som går inn: folk, kompetanse, mengde.",
+    "en": "What goes in: people, competence, amounts."
+   },
+   "skos:inScheme": {
+    "@id": "https://opengovernancelab.no/law-graph/duty-chain-level"
+   },
+   "skos:topConceptOf": {
+    "@id": "https://opengovernancelab.no/law-graph/duty-chain-level"
+   }
+  },
+  {
+   "@id": "https://opengovernancelab.no/law-graph/duty-chain-level/activity",
+   "@type": "skos:Concept",
+   "skos:notation": "activity",
+   "skos:prefLabel": {
+    "nb": "aktivitet",
+    "en": "activity"
+   },
+   "skos:definition": {
+    "nb": "Hvordan arbeidet gjøres: saksgang, dokumentasjon, organisering, planer, tilsyn.",
+    "en": "How the work is done: procedure, documentation, organisation, plans, supervision."
+   },
+   "skos:inScheme": {
+    "@id": "https://opengovernancelab.no/law-graph/duty-chain-level"
+   },
+   "skos:topConceptOf": {
+    "@id": "https://opengovernancelab.no/law-graph/duty-chain-level"
+   }
+  },
+  {
+   "@id": "https://opengovernancelab.no/law-graph/duty-chain-level/service",
+   "@type": "skos:Concept",
+   "skos:notation": "service",
+   "skos:prefLabel": {
+    "nb": "tjeneste",
+    "en": "service"
+   },
+   "skos:definition": {
+    "nb": "Det som kommer ut til innbyggere eller andre.",
+    "en": "What comes out to residents or others."
+   },
+   "skos:inScheme": {
+    "@id": "https://opengovernancelab.no/law-graph/duty-chain-level"
+   },
+   "skos:topConceptOf": {
+    "@id": "https://opengovernancelab.no/law-graph/duty-chain-level"
+   }
+  }
+ ]
+}

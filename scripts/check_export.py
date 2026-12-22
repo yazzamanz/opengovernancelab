@@ -57,9 +57,11 @@ def main(argv: list[str]) -> int:
         requests += [("/screening", {"limit": 200}), ("/screening", {"by": "acts_in_notes", "kind": "law", "limit": 200}),
                      ("/screening", {"by": "referring_documents", "limit": 200, "after": "200"}), (f"/documents/{most}/screening", {"by": "referring_documents", "limit": 200})]
     if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'duty_candidate'").fetchone():
-        law, a_section = db.execute('SELECT document_id, MIN(section_id) FROM "duty_candidate" GROUP BY document_id ORDER BY COUNT(*) DESC, document_id LIMIT 1').fetchone()
-        requests += [("/duties", {"limit": 200}), (f"/documents/{law}/duties", {"limit": 200}), (f"/sections/{a_section}/duties", {}),
-                     ("/screening", {"by": "duty_candidates", "limit": 200})]
+        for kind in ("law", "forskrift"):
+            most = db.execute('SELECT c.document_id, MIN(c.section_id) FROM "duty_candidate" AS c JOIN "document" AS d ON d.id = c.document_id WHERE d.kind = ? '
+                              'GROUP BY c.document_id ORDER BY COUNT(*) DESC, c.document_id LIMIT 1', (kind,)).fetchone()
+            requests += [("/duties", {"kind": kind, "limit": 200}), (f"/documents/{most[0]}/duties", {"limit": 200}), (f"/sections/{most[1]}/duties", {})]
+        requests += [("/duties", {"limit": 200}), ("/screening", {"by": "duty_candidates", "limit": 200})]
     whole = []  # routes whose whole answer must be the same from the folder and from the database
     if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'act_origin'").fetchone():
         noted = db.execute('SELECT c.section_id, c.document_id FROM "section_change" AS c JOIN "act_origin" AS o ON o.act_id = c.act_id WHERE c.section_id IS NOT NULL '
@@ -92,6 +94,19 @@ def main(argv: list[str]) -> int:
             whole += [("/changed-sections", {"on": on, "limit": 200}) for on, table in (("forms", "form_link"), ("service-types", "service_type"), ("duties", "duty_candidate"))
                       if db.execute("SELECT 1 FROM sqlite_master WHERE name = ?", (table,)).fetchone()]
         requests += whole
+    if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'supervision_power'").fetchone():
+        most = db.execute('SELECT section_id FROM "supervision_power" GROUP BY section_id ORDER BY COUNT(*) DESC, section_id LIMIT 1').fetchone()
+        power_section = most[0] if most else section   # a build may have the table and no row; the answers must still be the same
+        supervision = [("/supervision-powers", {"limit": 200}), ("/supervision-powers", {"over": "kommune", "limit": 200}),
+                       ("/supervision-powers", {"power": "sanction", "limit": 50, "after": "50"}), (f"/sections/{power_section}/supervision-powers", {})]
+        whole += supervision
+        requests += supervision
+    if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'reporting_duty'").fetchone():
+        first = db.execute('SELECT section_id FROM "reporting_duty" ORDER BY id LIMIT 1').fetchone()
+        reporting = [("/reporting-duties", {"limit": 200}), ("/reporting-duties", {"asks_for": "report", "recipient": "state", "limit": 200}),
+                     ("/reporting-duties", {"kind": "forskrift", "limit": 50, "after": "50"}), (f"/sections/{first[0] if first else section}/reporting-duties", {})]
+        whole += reporting
+        requests += reporting
     with tempfile.TemporaryDirectory() as scratch:
         wanted = Path(scratch) / "requests.json"
         wanted.write_text(json.dumps(requests), "utf-8")
@@ -118,7 +133,7 @@ def main(argv: list[str]) -> int:
         elif (route, params) in whole:
             if any(mine.get(k) != theirs.get(k) for k in ("data", "caveats", "caveats_nb", "provenance", "statements")):
                 wrong.append(f"{route}: the answer differs")
-            if route in ("/catalogue-services", "/changed-sections") and mine["page"] != theirs["page"]:
+            if route in ("/catalogue-services", "/changed-sections", "/supervision-powers", "/reporting-duties") and mine["page"] != theirs["page"]:
                 wrong.append(f"{route} {params}: the page differs")
             if route == "/law-decisions" and any(mine["page"].get(k) != theirs["page"].get(k) for k in ("sessions_read", "law_decisions", "next_after")):
                 wrong.append(f"{route}: the sessions read, the number of law decisions or the next page differ")
@@ -137,6 +152,8 @@ def main(argv: list[str]) -> int:
             if "referred-by" in route:
                 if mine["page"]["total_by_type"] != theirs["page"]["total_by_type"]:
                     wrong.append(f"{route}: totals per type differ")
+            elif route == "/duties" and any(mine["page"].get(k) != theirs["page"].get(k) for k in ("candidates", "candidates_outside_kommuneloven", "laws", "regulations", "outside_counts", "kinds", "chain_levels")):
+                wrong.append(f"{route} {params}: the totals differ")
             elif "forms" in route or route == "/changes" or "screening" in route or route.endswith("duties"):
                 # the folder's reader pages by position and the API by key, so the cursors are not compared
                 if mine["data"] != theirs["data"] or mine.get("caveats_nb") != theirs.get("caveats_nb") or mine.get("provenance") != theirs.get("provenance"):

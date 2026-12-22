@@ -1,0 +1,443 @@
+"""The gate in front of text a model wrote (ogl_publish.modeltext, issue #256; failure modes F-10 and F-11).
+
+The laws here are hand-made, as in tests/test_publish.py. The questions on real laws are run on the full graph by
+core/ontology/lab/run_model_text_gate.py.
+"""
+
+from __future__ import annotations
+
+import importlib.util
+import json
+from pathlib import Path
+
+import pytest
+
+from ogl_publish.__main__ import main
+from ogl_publish.build import Build, BuildFailed, Input
+from ogl_publish.modeltext import _LIST_GOES_ON_AFTER_PARTS, Sources, check_draft, premise_findings
+from ogl_publish.steps import lawgraph, modeltext
+from ogl_publish.tables import Column, Table
+
+ROOT = Path(__file__).parents[1]
+DAY = "2026-12-21"
+OLD, NEW, AHEAD, OPEN = "law:2001-01-01-1", "law:2025-05-05-5", "law:2026-06-06-6", "law:2003-03-03-3"
+
+
+def law(key: str, title: str, short: str, in_force: str | None) -> dict:
+    return {"id": key, "type": "law", "title": title, "short_title": short, "lov_id": key.split(":")[1], "date_in_force_raw": in_force}
+
+
+def section(document: str, number: str, text: str, status: str = "in_force", anchor: str | None = None) -> list[dict]:
+    key = f"section:{document.split(':')[1]}:{anchor or 'paragraf-' + number}"
+    return [{"id": key, "type": "section", "law_id": document, "number": number, "title": f"§ {number}", "status": status},
+            *({"id": f"paragraph:{key}:{n}", "type": "paragraph", "section_id": key, "ordinal": n, "kind": "ledd", "text": one} for n, one in enumerate(text.split("\n"), start=1))]
+
+
+def graph() -> dict:
+    nodes = [
+        law(OLD, "Lov om prøving og leker (prøveloven)", "Prøve- og lekeloven – prl", "2001-02-01"),
+        law(NEW, "Lov om deling (delingsloven)", "Delingsloven", "2025-06-01"),
+        law(AHEAD, "Lov om deling (delingsloven)", "Delingsloven", "Kongen bestemmer"),
+        law(OPEN, "Lov om arkiv (testarkivlova)", "Testarkivlova", "2003-04-01, Kongen bestemmer"),
+        *section(OLD, "1", "Kommunen skal sikre  prøving av leker.\nPrøving er gratis."), *section(OLD, "2", "Kravet i § 1 gjelder også for private."),
+        *section(OLD, "3", "(Opphevet)", "repealed"), *section(OLD, "4", "Første."), *section(OLD, "4", "Vedlegg.", anchor="vedlegg-paragraf-4"),
+        *section(NEW, "1", "Alle skal dele."), *section(AHEAD, "1", "Alle må dele."), *section(AHEAD, "7", "Mer deling."), *section(OPEN, "1", "Arkivet skal være ordnet."),
+    ]
+    return {"meta": {"schema_version": "1.3.0", "pack_dates": {"laws": "2026-12-19T02:31:33Z", "regulations": "2026-12-19T02:31:47Z"}}, "nodes": nodes, "edges": []}
+
+
+S1 = "section:2001-01-01-1:paragraf-1"
+
+
+def claim(text: str = "Kommunen skal sikre prøving.", *citations: dict | str) -> dict:
+    given = citations or ("prøveloven § 1",)
+    return {"text": text, "citations": [{"citation": c} if isinstance(c, str) else c for c in given]}
+
+
+def draft(*claims: dict, **more) -> dict:
+    return {"id": "d-1", "kind": "answer", "question": "Hva krever prøveloven § 1?", "written_on": DAY, "outcome": "answered",
+            "generated_by": {"model": "testmodell", "version": "1"}, "review_status": "unreviewed", "claims": list(claims) or [claim()], **more}
+
+
+def law_build(tmp_path: Path, drafts: list | None = None) -> Build:
+    path = tmp_path / "graph.json"
+    path.write_text(json.dumps(graph()), "utf-8")
+    inputs = [Input(name=lawgraph.INPUT, path=str(path), source="lovdata", licence="NLOD-2.0", licence_verified=True, attribution="")]
+    if drafts is not None:
+        lines = tmp_path / "drafts.jsonl"
+        lines.write_text("".join(json.dumps(d, ensure_ascii=False) + "\n" for d in drafts), "utf-8")
+        inputs.append(Input(name=modeltext.INPUT, path=str(lines), source="drafts", licence=None, licence_verified=False, attribution=""))
+    build = Build(inputs)
+    lawgraph.run(build, {})
+    if drafts is not None:
+        modeltext.run(build, {})
+    modeltext.guard(build, {})
+    return build
+
+
+@pytest.fixture()
+def sources(tmp_path: Path) -> Sources:
+    build = law_build(tmp_path)
+    return Sources.of(build.rows("document"), build.rows("section"))
+
+
+# --- citations and quotes (F-10) --------------------------------------------------------------------------------
+
+@pytest.mark.parametrize("good", [
+    claim(),
+    claim("Etter § 1 skal kommunen sikre prøving."),
+    claim("Etter paragraf 1 skal kommunen sikre prøving."),
+    claim("Prøve- og lekeloven § 1 sier at «Prøving er gratis».", {"citation": "prl § 1", "quote": "Kommunen skal sikre prøving av leker."}),
+    claim("Kommunen skal sikre prøving.", {"section_id": S1}),
+    claim("Kravene gjelder alle.", "prøveloven §§ 1 og 2"),
+    # A part of the last section, and no number after it (issue #326).
+    *(claim("Kravene gjelder alle.", f"prøveloven §§ 1 og 2 {part}") for part in ("nr. 3", "siste ledd", "nr. 3 bokstav b", "nr. 3, 2. punktum", "nr. 3 og siste ledd", "første ledd nr. 3 og bokstav b")),
+    claim("Kravene gjelder alle.", "§§ 1 og 2 i LOV-2001-01-01-1"),
+    claim("Kravene gjelder alle.", "§§ 1 og 2 i lov 1. januar 2001 nr. 1"),
+    claim("Etter prøveloven §§ 1 og 2 nr. 3 skal 4 barn og 20 voksne prøve.", "prøveloven §§ 1 og 2"),
+    claim("Prøveloven §§ 1 og 2 gjelder for barn mellom 3 og 5 år.", "prøveloven §§ 1 og 2"),
+    claim("Etter prøveloven §§ 1, 2 nr. 3 og § 1 skal kommunen prøve.", "prøveloven §§ 1 og 2"),
+    claim("Vedlegget er kort.", {"citation": "prøveloven § 4", "section_id": "section:2001-01-01-1:vedlegg-paragraf-4"}),
+    claim("Alle skal dele.", "LOV-2025-05-05-5 § 1"),
+    claim("Bestemmelsen er ikke opphevet."),
+    claim("Etter § 1 andre ledd er prøving gratis.", "prøveloven § 1 andre ledd"),
+    claim("Prøving er gratis, se andre ledd i § 1 og § 2 første ledd.", "prøveloven § 1 første og annet ledd", "prøveloven § 2 første ledd"),
+    claim("Kravene gjelder alle.", "prøveloven §§ 1 andre ledd og 2 første ledd"),
+    claim("Hovedloven sier ‘Prøving er gratis’, og 'Prøving er gratis' gjelder i Mons' kommune."),
+])
+def test_a_claim_that_rests_on_the_build_passes(sources: Sources, good: dict):
+    row, reasons = check_draft(draft(good), sources)
+    assert reasons == [] and row and row["claims"][0]["citations"][0]["section_id"] in sources.sections
+
+
+@pytest.mark.parametrize(("bad", "reason"), [
+    ({"text": "Kommunen skal sikre prøving.", "citations": []}, "claim_without_citation"),
+    ({"text": "Kommunen skal.", "citations": [{"citation": "prøveloven § 1", "note": "x"}]}, "claim_not_read"),
+    (claim("X.", "prøveloven § 99"), "section_not_in_build"),
+    (claim("X.", "prøveloven §§ 1 og 99"), "section_not_in_build"),
+    (claim("X.", "prøveloven §§ 1, 2 første ledd og 99"), "section_not_in_build"),   # the list goes on after a ledd (issue #319)
+    *((claim("X.", f"prøveloven §§ 1, 2 {words} 99"), "citation_not_read") for words in (   # the list goes on after words the reader stops at (issue #326)
+        "nr. 3 og", "nr. 3,", "nr. 3 samt", "nr 3 eller", "nr. 3 til", "nr. 3 –", "nr. 3 bokstav b og", "nr. 3 og 4 og", "første ledd nr. 3 og", "siste ledd og", "første punktum og",
+        "punkt 3.1 og", "bokstav a og b og", "(leker) og", "om leker og", "nr. 3 jf.")),
+    *((claim(f"Etter prøveloven §§ 1, 2 {words} 99 skal kommunen prøve.", "prøveloven §§ 1 og 2"), "section_in_text_not_read")
+      for words in ("nr. 3 og", "siste ledd og", "nr. 3 bokstav b,", "(leker) og")),
+    (claim("X.", {"section_id": "section:2001-01-01-1:paragraf-99"}), "section_not_in_build"),
+    (claim("X.", {"section_id": S1, "citation": "prøveloven § 2"}), "section_id_is_another_section"),
+    (claim("X.", "trivselsloven § 1"), "document_not_in_build"),
+    (claim("X.", "lov 17. juli 1992 nr. 100 § 1"), "document_not_in_build"),
+    (claim("X.", "prøveloven"), "citation_not_read"),
+    (claim("X.", "§ 1"), "citation_not_read"),
+    (claim("X.", "delingsloven § 1"), "name_shared_by_documents"),
+    (claim("X.", "prøveloven § 4"), "number_shared_by_sections"),
+    (claim("X.", "prøveloven § 3"), "section_repealed"),
+    (claim("X.", "LOV-2026-06-06-6 § 1"), "document_not_in_force"),
+    # § 1 has two ledd and § 2 has one.
+    *((claim("X.", c), "ledd_not_in_section") for c in (
+        "prøveloven § 1 tredje ledd", "prøveloven § 1 første til tredje ledd", "prøveloven § 1 3. ledd", "prøveloven § 1 ledd 3", "prøveloven § 1 niande ledd",
+        "tredje ledd i prøveloven § 1", "§ 1 i prøveloven, tredje ledd", "prøveloven paragraf 1 tredje ledd", "prøveloven §§ 1 første ledd og 2 andre ledd")),
+    (claim("Etter § 1 tredje ledd er prøving gratis."), "ledd_not_in_section"),
+    (claim("Etter tredje ledd er prøving gratis."), "ledd_not_in_section"),
+    (claim("Etter § 2 andre ledd er prøving gratis.", "prøveloven § 1", "prøveloven § 2"), "ledd_not_in_section"),
+    (claim("X.", {"citation": "prøveloven § 1", "quote": "Kommunen kan sikre prøving av leker."}), "quote_not_in_section"),
+    (claim("X.", {"citation": "prøveloven § 2", "quote": "Prøving er gratis."}), "quote_not_in_section"),
+    (claim("X.", {"citation": "prøveloven § 1", "quote": "."}), "quote_not_in_section"),
+    (claim("Loven sier «prøving koster penger»."), "quote_not_in_section"),
+    (claim("Loven sier «prøving er gratis."), "quote_not_closed"),
+    (claim("Prøveloven § 1 sier ‘Kommunen er øverste myndighet for alt’."), "quote_not_in_section"),
+    (claim("Prøveloven § 1 sier 'Kommunen er øverste myndighet for alt'."), "quote_not_in_section"),
+    (claim("Prøveloven § 1 sier ’Kommunen er øverste myndighet for alt’."), "quote_not_in_section"),
+    (claim("Prøveloven § 1 sier 'Kommunen er øverste myndighet."), "quote_not_closed"),
+    (claim("Prøveloven § 1 sier ‹Kommunen er øverste myndighet›."), "quote_not_closed"),
+    (claim("X.", "prøveloven §§ 1 til"), "citation_not_read"),
+    (claim("Prøveloven § 1 har falt bort, for bestemmelsen falt bort i 2020."), "says_repealed_what_stands"),
+    (claim("Bestemmelsen trådte ut av kraft."), "says_repealed_what_stands"),
+    (claim("Bestemmelsen har ikke lenger virkning."), "says_repealed_what_stands"),
+    (claim("Bestemmelsen er ikke videreført."), "says_repealed_what_stands"),
+    (claim("Etter § 2 skal kommunen sikre prøving."), "names_a_section_it_does_not_cite"),
+    (claim("Etter paragraf 2 skal kommunen sikre prøving."), "names_a_section_it_does_not_cite"),
+    (claim("Etter artikkel 7 skal kommunen sikre prøving."), "names_a_section_it_does_not_cite"),
+    (claim("Det følger av kapittel 9."), "names_a_chapter"),
+    (claim("Etter testarkivlova skal kommunen sikre prøving."), "names_a_law_it_does_not_cite"),
+    (claim("Det følger av trivselsloven."), "document_not_in_build"),
+    (claim("Etter trivselsreglementet § 1 skal det prøves."), "section_in_text_not_read"),
+    (claim("Det følger av HR-2019-1725-A."), "names_a_source_outside_the_build"),
+    (claim("Se https://example.org."), "names_a_source_outside_the_build"),
+    (claim("Prøveloven § 1 ble opphevet i 2020."), "says_repealed_what_stands"),
+    (claim("Bestemmelsen gjelder ikke lenger."), "says_repealed_what_stands"),
+])
+def test_one_claim_that_does_not_hold_keeps_the_whole_answer_out(sources: Sources, bad: dict, reason: str):
+    row, reasons = check_draft(draft(claim(), bad), sources)
+    assert row is None and reason in reasons
+
+
+def test_a_list_point_is_not_a_part_of_the_section_number(sources: Sources):
+    """"§ 1 a)" is point a in § 1. In brackets the last sign closes the bracket, and § 1 a is meant (issue #350)."""
+    assert [m.numbers for m in sources.mentions("Etter prøveloven § 1 a) skal kommunen sikre prøving.")] == [("1",)]
+    assert [m.numbers for m in sources.mentions("Kommunen skal sikre prøving (prøveloven § 1 a).")] == [("1a",)]
+    assert [m.numbers for m in sources.mentions("Etter prøveloven §§ 1 a), 2 og 4 b) skal kommunen sikre prøving.")] == [("1", "2", "4")]
+    assert [m.numbers for m in sources.mentions("Kommunen skal sikre prøving (prøveloven §§ 1 og 2 a).")] == [("1", "2a")]
+
+
+def test_a_long_run_of_parts_is_read_in_a_moment():
+    # Two ways to read one space made the reading of this double for each part (issue #326).
+    assert not _LIST_GOES_ON_AFTER_PARTS.match(" nr. 3 (a)" * 500 + " x")
+
+
+def test_a_law_the_data_leaves_open_may_be_cited_and_the_row_says_so(sources: Sources):
+    row, _ = check_draft(draft(claim("Arkivet skal være ordnet.", "testarkivlova § 1")), sources)
+    assert row and row["claims"][0]["citations"][0]["in_force_state"] == "in_force_open"
+    assert "Dataene sier ikke" in row["claims"][0]["citations"][0]["in_force_note"]
+
+
+def test_a_section_is_read_against_the_day_the_answer_was_written(sources: Sources):
+    given = claim("Alle skal dele.", "LOV-2025-05-05-5 § 1")
+    assert check_draft(draft(given), sources)[1] == []
+    assert "document_not_in_force" in check_draft(draft(given, written_on="2025-05-31"), sources)[1]
+
+
+def test_an_in_force_day_that_is_not_known_is_refused(tmp_path: Path):
+    rows = law_build(tmp_path)
+    blind = Sources.of([{**d, "in_force_state": None} for d in rows.rows("document")], rows.rows("section"))
+    assert check_draft(draft(), blind)[1] == ["in_force_not_known"]
+
+
+def test_text_in_a_field_nobody_checks_is_refused(sources: Sources):
+    assert check_draft(draft(summary="Prøving er ulovlig."), sources)[1] == ["field_not_known"]
+
+
+# --- the premise of the question (F-11) ---------------------------------------------------------------------------
+
+@pytest.mark.parametrize(("question", "finding"), [
+    ("Hvorfor ble prøveloven § 1 opphevet?", "said_repealed_but_stands"),
+    ("Hvorfor ble paragraf 1 i prøveloven opphevet?", "said_repealed_but_stands"),
+    ("Hvorfor er prøveloven opphevet?", "said_repealed_but_stands"),
+    ("Kvifor gjeld ikkje prøveloven § 1 lenger?", "said_repealed_but_stands"),
+    ("Hvorfor opphevet Stortinget prøveloven § 1?", "said_repealed_but_stands"),
+    ("Hva krever trivselsloven § 1?", "document_not_in_build"),
+    ("Hva krever lov 17. juli 1992 nr. 100?", "document_not_in_build"),
+    ("Hva krever kommunal trivselslov § 1?", "law_not_read"),
+    ("Hva krever prøveloven § 99?", "section_not_in_build"),
+    ("Hva krever prøveloven § 1 tredje ledd?", "ledd_not_in_section"),
+    ("Hva krever tredje ledd i prøveloven § 1?", "ledd_not_in_section"),
+    ("Hva krever prøveloven § 3?", "section_repealed"),
+    ("Hva krever LOV-2026-06-06-6 § 1 i dag?", "not_in_force"),
+    ("Siden LOV-2026-06-06-6 er i kraft, hva krever § 1?", "not_in_force"),
+    ("Hva krever LOV-2026-06-06-6 § 1, som er vedtatt?", "not_in_force"),
+    ("Når trådte LOV-2026-06-06-6 i kraft?", "not_in_force"),
+    ("Hvorfor ble LOV-2026-06-06-6 opphevet?", "not_in_force"),
+    ("Hva krever delingsloven § 7 i dag?", "not_in_force"),
+    ("Hvorfor falt prøveloven § 1 bort?", "said_repealed_but_stands"),
+])
+def test_a_false_premise_is_found_and_must_be_corrected_or_declined(sources: Sources, question: str, finding: str):
+    findings = premise_findings(question, sources, DAY)
+    assert [f["finding"] for f in findings] == [finding]
+    assert check_draft(draft(question=question), sources) == (None, ["false_premise_not_corrected"])
+    row, reasons = check_draft(draft(question=question, outcome="premise_corrected"), sources)
+    assert reasons == [] and row and row["premise_findings"] == findings
+    row, reasons = check_draft(draft(question=question, outcome="declined", claims=[]), sources)
+    assert reasons == [] and row and row["claims"] == []
+
+
+@pytest.mark.parametrize("question", [
+    "Hva krever prøveloven § 1?", "Hva krever prøveloven § 1 andre ledd?", "Hva krever prøveloven § 1 første ledd 3. punktum?", "Når ble prøveloven § 3 opphevet?", "Kan kommunen oppheve et vedtak etter prøveloven § 1?",
+    "Etter prøveloven § 1 kan vedtak oppheves, men når?", "Når trer LOV-2026-06-06-6 i kraft?", "Hva vil LOV-2026-06-06-6 § 1 kreve når den trer i kraft?", "Hvorfor er LOV-2026-06-06-6 ikke i kraft?", "Hva krever delingsloven § 1?", "Hvem tar ut leker?",
+])
+def test_a_question_with_no_false_premise_the_build_can_see_gives_no_finding(sources: Sources, question: str):
+    assert premise_findings(question, sources, DAY) == []
+
+
+def test_the_correction_of_a_ledd_says_how_many_the_data_has(sources: Sources):
+    assert premise_findings("Hva krever prøveloven § 1 femte ledd?", sources, DAY)[0]["text"] == "§ 1 i Prøve- og lekeloven har 2 ledd i Lovdatas data, og ikke noe ledd nummer 5."
+
+
+def test_a_section_with_no_ledd_marked_is_not_said_to_lack_one(sources: Sources):
+    """The count is not known there: the question is not corrected, and a citation of a ledd is refused because it cannot be checked."""
+    blind = Sources.of(sources.documents.values(), [{**s, "ledd": 0} for s in sources.sections.values()])
+    assert premise_findings("Hva krever prøveloven § 1 femte ledd?", blind, DAY) == []
+    assert check_draft(draft(claim("X.", "prøveloven § 1 første ledd")), blind) == (None, ["ledd_not_in_section"])
+
+
+# Folketrygdloven § 17-12 as Lovdata's pack of 19 Dec 2026 has it: two ledd, with three points in the first. It had a third
+# before, which the same law still names ("se § 17-12 tredje ledd slik bestemmelsen ..."), so a model may well cite it.
+FOLKETRYGDLOVEN = """<html lang="nb"><head><title>Lov om folketrygd (folketrygdloven)</title></head><body><header class="documentHeader">
+<dl class="data-document-key-info"><dd class="dokid">NL/lov/1997-02-28-19</dd><dd class="legacyID">LOV-1997-02-28-19</dd><dd class="title">Lov om folketrygd (folketrygdloven)</dd>
+<dd class="titleShort">Folketrygdloven – ftrl</dd><dd class="dateInForce">1997-05-01</dd></dl></header><main class="documentBody" id="dokument">
+<article class="legalArticle" data-name="§17-12" id="kapittel-5-kapittel-4-paragraf-14"><h4 class="legalArticleHeader"><span class="legalArticleValue">§ 17-12</span>.
+<span class="legalArticleTitle">Stønad etter dødsfall som skyldes yrkesskade</span></h4><article class="legalP" id="kapittel-5-kapittel-4-paragraf-14-ledd-1">Ved dødsfall som skyldes en
+skade eller sykdom som går inn under <a href="lov/1997-02-28-19/kap13">kapittel 13</a>, ytes det omstillingsstønad til gjenlevende ektefelle etter følgende særbestemmelser:<ol
+class="defaultList" type="a"><li data-name="a." value="1"><article class="listArticle"><article class="legalP">Vilkåret i <a href="lov/1997-02-28-19/§17-2">§ 17-2</a> om forutgående
+medlemskap gjelder ikke.</article></article></li><li data-name="b." value="2"><article class="listArticle"><article class="legalP">Vilkåret i <a href="lov/1997-02-28-19/§17-3">§ 17-3</a>
+om fortsatt medlemskap gjelder ikke.</article></article></li><li data-name="c." value="3"><article class="listArticle"><article class="legalP">Vilkåret i
+<a href="lov/1997-02-28-19/§17-4">§ 17-4</a> om ekteskapets varighet gjelder ikke.</article></article></li></ol></article><article class="legalP"
+id="kapittel-5-kapittel-4-paragraf-14-ledd-2">Omstillingsstønaden avkortes ikke på grunn av redusert trygdetid.</article></article></main></body></html>"""
+
+
+def test_a_ledd_folketrygdloven_no_longer_has_is_refused(tmp_path: Path):
+    real = real_law(tmp_path, FOLKETRYGDLOVEN)
+    said = "Omstillingsstønaden avkortes ikke på grunn av redusert trygdetid."
+    asked = {"question": "Avkortes omstillingsstønaden ved yrkesskade?"}
+    assert check_draft(draft(claim(said, "LOV-1997-02-28-19 § 17-12 andre ledd"), **asked), real)[1] == []
+    assert check_draft(draft(claim(said, "LOV-1997-02-28-19 § 17-12 tredje ledd"), **asked), real) == (None, ["ledd_not_in_section"])
+    finding, = premise_findings("Hva sier LOV-1997-02-28-19 § 17-12 tredje ledd?", real, DAY)
+    assert finding["finding"] == "ledd_not_in_section" and "har 2 ledd" in finding["text"]
+
+
+# Lov 13 December 1946 no. 22 § 6, without its links: four numbered parts, and the ledd stand inside them. § 32 cites "§ 6 nr. 4 sjette ledd".
+WAR_PENSIONS = """<html lang="nb"><head><title>x</title></head><body><header class="documentHeader"><dl class="data-document-key-info">
+<dd class="dokid">NL/lov/1946-12-13-22</dd><dd class="legacyID">LOV-1946-12-13-22</dd><dd class="title">Lov om krigspensjonering for hjemmestyrkepersonell og sivilpersoner</dd>
+<dd class="dateInForce">1946-12-13</dd></dl></header><main class="documentBody" id="dokument">
+<article class="legalArticle" data-lovdata-url="NL/lov/1946-12-13-22/§6" data-name="§6" id="kapittel-2-paragraf-3"><h3 class="legalArticleHeader"><span
+class="legalArticleValue">§ 6</span>.</h3><article class="numberedLegalP" data-numerator="1" id="kapittel-2-paragraf-3-nummer-1">1. Til person som har fylt 18 år ytes
+sykepenger i form av invalidepensjon beregnet pr. dag etter nr. 3. Ved delvis sykmelding avkortes sykepengene forholdsmessig.<article class="legalP"
+id="kapittel-2-paragraf-3-nummer-1-ledd-1">Får den skadede full lønn under sykdom, har arbeidsgiveren rett til å kreve sykepengene utbetalt, begrenset til lønnens
+størrelse, eller til å gjøre et tilsvarende fradrag i lønnen.</article></article>
+<article class="numberedLegalP" data-numerator="2" id="kapittel-2-paragraf-3-nummer-2">2. Når det finnes rimelig, kan det tilstås sykepenger til person under 18 år. Ved
+fastsetting av sykepenger skal det tas hensyn til vedkommendes alder og til om vedkommende får tillegg etter §§ 7 og 11 eller pensjon etter § 19.</article>
+<article class="numberedLegalP" data-numerator="3" id="kapittel-2-paragraf-3-nummer-3">3. Sykepenger etter nr. 1 beregnes ved at årspensjonen divideres med 312. Ytelsen
+gis for alle dager unntatt søndager.</article>
+<article class="numberedLegalP" data-numerator="4" id="kapittel-2-paragraf-3-nummer-4">4. Får den skadede fri kur og pleie i institusjon under statlig ansvar, eller i
+anstalt under kriminalomsorgen, ytes stønad med uforandret beløp til og med den tredje kalendermåneden etter den måneden forpleiningen tok til. Dersom innlegging er for
+skade eller sykdom som går inn under loven her, ytes full invalidepensjon med eventuelle forsørgingstillegg.<article class="legalP"
+id="kapittel-2-paragraf-3-nummer-4-ledd-1">Ved forpleining ut over nevnte tidsrom skal det til enslig person utbetales så stor del av nevnte ytelse at denne sammen med
+eventuelle andre pensjons- og trygdeytelser, svarer til 37 prosent av den fulle invalidepensjon, dog ikke mer enn nevnt i første ledd. For den som forsørger ektefelle og
+barn, skal slik stønad ut over nevnte tidsrom svare til en fjerdedel av folketrygdens grunnbeløp tillagt familiestønad etter reglene i §§ 17 og 19, dog ikke mer enn nevnt
+i første ledd.</article>
+<article class="legalP" id="kapittel-2-paragraf-3-nummer-4-ledd-2">Bestemmelsene i første og andre ledd gjelder ikke for opphold i somatiske sykehusavdelinger.</article>
+<article class="legalP" id="kapittel-2-paragraf-3-nummer-4-ledd-3">Kongen kan gi nærmere regler om ytelser under fri kur og pleie etter denne lov.</article>
+<article class="legalP" id="kapittel-2-paragraf-3-nummer-4-ledd-4">Bestemmelsen i nr. 1 annet ledd gjelder på tilsvarende måte.</article>
+<article class="legalP" id="kapittel-2-paragraf-3-nummer-4-ledd-5">Bestemmelsen etter annet ledd om full minsteytelse på 37 prosent skal også gjelde ved innleggelse i
+sykehjem m.v.</article></article></article>
+</main></body></html>"""
+
+
+def real_law(tmp_path: Path, html: str) -> Sources:
+    from law_graph_agent.parser import parse_law_html
+
+    path = tmp_path / "graph.json"
+    path.write_text(json.dumps({**parse_law_html(html), "meta": graph()["meta"]}), "utf-8")
+    build = Build([Input(name=lawgraph.INPUT, path=str(path), source="lovdata", licence="NLOD-2.0", licence_verified=True, attribution="")])
+    lawgraph.run(build, {})
+    return Sources.of(build.rows("document"), build.rows("section"))
+
+
+@pytest.mark.parametrize("written", ["§ 6 nr. 4 sjette ledd", "§ 6 nr. 4 første og sjette ledd", "§ 6 punkt 4 sjette ledd", "§ 6 (4) sjette ledd", "§ 6 sjette ledd i nr. 4"])
+def test_a_ledd_inside_a_numbered_part_is_not_held_to_the_number_of_parts(tmp_path: Path, written: str):
+    real = real_law(tmp_path, WAR_PENSIONS)
+    assert [s["ledd"] for s in real.sections.values()] == [0]  # four parts, and the ledd are inside them: not known
+    citation, asked = f"LOV-1946-12-13-22 {written}", {"question": "Hva gjelder ved forpleining?"}
+    assert premise_findings(f"Hva sier {citation}?", real, DAY) == []
+    assert check_draft(draft(claim("Kongen kan gi nærmere regler.", citation), **asked), real)[1] == []
+    assert check_draft(draft(claim(f"Etter {written} gjelder en grense.", "LOV-1946-12-13-22 § 6"), **asked), real)[1] == []
+
+
+def test_a_ledd_of_a_section_divided_by_numbers_is_not_said_to_be_missing(tmp_path: Path):
+    real = real_law(tmp_path, WAR_PENSIONS)
+    assert premise_findings("Hva sier LOV-1946-12-13-22 § 6 sjette ledd?", real, DAY) == []
+    assert check_draft(draft(claim("X.", "LOV-1946-12-13-22 § 6 sjette ledd"), question="Hva gjelder?"), real) == (None, ["ledd_not_in_section"])
+
+
+def test_a_part_written_in_brackets_is_a_ledd(tmp_path: Path):
+    bracketed = WAR_PENSIONS
+    for n in "1234":
+        bracketed = bracketed.replace(f">{n}. ", f">({n}) ")
+    assert [s["ledd"] for s in real_law(tmp_path, bracketed).sections.values()] == [4]
+
+
+def test_a_law_that_is_not_in_the_data_is_never_called_repealed(sources: Sources):
+    text = premise_findings("Hva krever barnevernloven § 4-5?", sources, DAY)[0]["text"]
+    assert "«barnevernloven»" in text and "opphev" not in text
+
+
+def test_of_two_acts_with_one_name_only_the_one_in_force_is_called_current(sources: Sources):
+    text = premise_findings("Hvorfor ble delingsloven opphevet?", sources, DAY)[0]["text"]
+    assert text == ("Delingsloven (LOV-2025-05-05-5) står i Lovdatas samling av gjeldende regelverk, og ikke som opphevet. "
+                    "Delingsloven (LOV-2026-06-06-6) er vedtatt, men er ikke i kraft.")
+    assert "Bare Delingsloven (LOV-2026-06-06-6) har § 7." in premise_findings("Hva krever delingsloven § 7?", sources, DAY)[0]["text"]
+
+
+@pytest.mark.parametrize("wrong", [{"generated_by": "testmodell"}, {"written_on": "2026-13-01"}, {"review_status": None}])
+def test_a_badly_marked_draft_is_refused_by_the_gate_itself(sources: Sources, wrong: dict):
+    assert check_draft(draft(**wrong), sources) == (None, ["marking_not_read"])
+
+
+def test_the_label_alone_does_not_carry_a_text_that_explains_the_repeal(sources: Sources):
+    given = draft(claim("Prøveloven § 1 ble opphevet fordi den var lite brukt."), question="Hvorfor ble prøveloven § 1 opphevet?", outcome="premise_corrected")
+    assert check_draft(given, sources) == (None, ["says_repealed_what_stands"])
+
+
+# --- the build ----------------------------------------------------------------------------------------------------
+
+def failed(build: Build) -> list[str]:
+    return [c["check"] for c in build.checks if not c["passed"]]
+
+
+def test_the_build_keeps_what_passes_and_logs_the_rest_without_its_words(tmp_path: Path):
+    build = law_build(tmp_path, [draft(), draft(claim("Hemmelig tull.", "prøveloven § 99"), id="d-2")])
+    assert failed(build) == []
+    row, = build.rows("model_text")
+    assert row["review_status"] == "unreviewed" and row["generated_by"] == {"model": "testmodell", "version": "1"}
+    assert row["mark"] == f"Svar fra KI (testmodell 1, {DAY}). Ikke validert."
+    assert build.notes["model_text"]["refused"] == [{"id": "d-2", "reasons": ["section_not_in_build"]}]
+    assert "Hemmelig" not in json.dumps(build.notes) + json.dumps(build.checks)
+    build.write(tmp_path / "builds")
+
+
+@pytest.mark.parametrize("wrong", [
+    {"review_status": "reviewed"}, {"generated_by": {"model": "testmodell"}}, {"generated_by": None}, {"written_on": "i dag"}, {"id": "Hva som helst"},
+])
+def test_a_draft_that_is_not_marked_stops_the_build(tmp_path: Path, wrong: dict):
+    build = law_build(tmp_path, [draft(**wrong)])
+    assert build.rows("model_text") == [] and failed(build)
+    with pytest.raises(BuildFailed):
+        build.write(tmp_path / "builds")
+
+
+def test_two_drafts_with_one_id_stop_the_build(tmp_path: Path):
+    assert failed(law_build(tmp_path, [draft(), draft()])) == ["model text: no draft is there twice"]
+
+
+def test_no_other_table_may_carry_model_text(tmp_path: Path):
+    build = law_build(tmp_path)
+    assert failed(build) == []
+    build.add(Table(name="proposal", description="", key=("id",), columns=(Column("id"), Column("generated_by", "json"))), [])
+    modeltext.guard(build, {})
+    assert failed(build) == ["model text: no table but model_text carries generated_by, so none goes past the gate"]
+
+
+def test_the_command_runs_the_gate_and_the_guard(tmp_path: Path, monkeypatch, capsys):
+    """The steps that read the packs are left out; what is tested is that --model-drafts reaches the gate and the guard is always run."""
+    from ogl_publish.steps import changedsections, changes, euacts, screening
+
+    for step in (changedsections, changes, euacts, screening):
+        monkeypatch.setattr(step, "run", lambda build, options: None)
+    law_build(tmp_path, [draft(), draft(claim("X.", "prøveloven § 99"), id="d-2")])
+    base = ["build", "--corpus-graph", str(tmp_path / "graph.json"), "--laws", str(tmp_path / "graph.json"), "--forskrifter", str(tmp_path / "graph.json"),
+            "--out", str(tmp_path / "builds")]
+    for more, rows in (([], None), (["--model-drafts", str(tmp_path / "drafts.jsonl")], 1)):
+        assert main([*base, *more]) == 0
+        made = json.loads(capsys.readouterr().out)
+        manifest = json.loads((Path(made["folder"]) / "build.json").read_text("utf-8"))
+        assert made["tables"].get("model_text") == rows
+        assert any(c["check"].startswith("model text: no table but model_text") for c in manifest["checks"])
+
+
+# --- the lab runner -----------------------------------------------------------------------------------------------
+
+_spec = importlib.util.spec_from_file_location("run_model_text_gate", ROOT / "core/ontology/lab/run_model_text_gate.py")
+runner = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(runner)
+
+
+def test_the_runner_asks_from_the_graph_and_scores_drafts(tmp_path: Path):
+    path = tmp_path / "graph.json"
+    path.write_text(json.dumps(graph()), "utf-8")
+    sources, day = runner.sources_of(str(path))
+    asked = runner.questions(sources, day)
+    assert day == "2026-12-19" and {q["kind"] for q in asked} >= {"said_repealed", "control", "section_not_there", "law_not_there", "not_in_force"}
+    record = runner.run_questions(sources, day)
+    assert record["drawn_wrong"] == []
+    false = [q for q in asked if q["false_premise"]]
+    drafts = [draft(id=q["id"], question=q["question"], outcome="declined" if n else "answered", claims=[] if n else [claim()]) for n, q in enumerate(false)]
+    score = runner.run_score(sources, day, drafts)
+    assert score["false_premises"] == {"asked": len(false), "with_a_draft": len(false), "corrected_or_declined": len(false) - 1}
+    assert score["refused"] == [{"id": false[0]["id"], "reasons": ["false_premise_not_corrected"]}]

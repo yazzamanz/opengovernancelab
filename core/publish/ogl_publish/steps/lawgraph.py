@@ -9,17 +9,23 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from collections import Counter, defaultdict
 from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
 
+from .. import inforce
 from ..build import Build
 from ..tables import Column, Table
 
 INPUT = "law_graph"
 DOCUMENT_KINDS = ("law", "forskrift")
-REFERENCE_TYPES = ("HENVISER_TIL", "HJEMLER", "ENDRER", "OPPHEVER")
+REFERENCE_TYPES = ("HENVISER_TIL", "HJEMLER", "HJEMMEL_IN_TEXT", "ENDRER", "OPPHEVER")
+# What a regulation's header names as the basis it is issued under. "hjemmel i" in running text is HJEMMEL_IN_TEXT (issue #174).
+HEADER_BASIS = "metadata basedOn"
+# Where a link stands when it is outside the document's sections (issue #312).
+PLACES = ("remarks", "outside_sections")
 
 DOCUMENT = Table(
     name="document", description="A law or a regulation in Lovdata's packs of current law.", sources=(INPUT,),
@@ -31,6 +37,15 @@ DOCUMENT = Table(
         Column("title", nullable=False), Column("short_title"), Column("eli"), Column("dokid"),
         Column("source_path", description="the file in the pack"),
         Column("valid_from"), Column("valid_to"),
+        Column("date_in_force_raw", description="Lovdata's field \"I kraft fra\" as the pack writes it, for example \"Kongen bestemmer\""),
+        Column("in_force_as_of", description="the day the pack was made (YYYY-MM-DD): the day in_force_state is read against"),
+        Column("in_force_state", description="in_force, in_force_in_part, in_force_open, not_in_force or not_read: date_in_force_raw read against "
+                                             "in_force_as_of (ogl_publish.inforce, issue #255)"),
+        Column("in_force_next", description="the earliest date in date_in_force_raw after in_force_as_of, when there is one"),
+        Column("will_repeal", "json", description="when the document is not_in_force: the documents in the build its own words say it repeals "
+                                                  "(OPPHEVER to the whole document), each {id, title, short_title}; else null"),
+        Column("will_be_repealed_by", "json", description="the documents not in force whose own words say they repeal this one, each "
+                                                          "{id, title, short_title, in_force_next}; else null"),
         Column("sections", "integer", nullable=False, description="sections in the document"),
         Column("referred_by", "integer", nullable=False, description="references that land on the document itself, not on a section of it"),
         Column("referred_by_all", "integer", nullable=False, description="references that land on the document or on any section of it"),
@@ -55,6 +70,9 @@ SECTION = Table(
         Column("number_first", description="set when the article stands for a run of sections"), Column("number_last"),
         Column("title"), Column("status"), Column("source_anchor"),
         Column("text", description="the paragraphs of the section in order, one per line"),
+        Column("ledd", "integer", nullable=False, description="how many ledd the section has: its paragraphs outside list points, and the parts of a section divided "
+                                                       "\"(1)\", \"(2)\". 0 when that is not known: the pack marks none, or the section is divided \"1.\", \"2.\", "
+                                                       "where the ledd stand inside the parts"),
         Column("referred_by", "integer", nullable=False, description="references that land on this section"),
     ))
 
@@ -65,7 +83,7 @@ REFERENCE = Table(
     key=("id",), indexes=(("to_id", "type", "id"), ("to_document_id", "type", "id"), ("from_document_id", "type", "id"), ("from_section_id",)),
     columns=(
         Column("id", nullable=False, description="20 hex digits of sha256 over type, from and to"),
-        Column("type", nullable=False, description="HENVISER_TIL, HJEMLER, ENDRER or OPPHEVER"),
+        Column("type", nullable=False, description="HENVISER_TIL, HJEMLER (the basis a regulation's header states), HJEMMEL_IN_TEXT (the words \"hjemmel i\" in running text, mostly a mention), ENDRER or OPPHEVER"),
         Column("from_id", nullable=False), Column("from_kind", nullable=False),
         Column("from_document_id", nullable=False), Column("from_section_id"),
         Column("to_id", description="the node the reference lands on; empty when the graph could not place it"),
@@ -75,9 +93,20 @@ REFERENCE = Table(
         Column("href", description="the link as the source wrote it, when it is not placed"),
         Column("target_law"), Column("target_section"),
         Column("evidence", description="what in the source the reference was read from"),
+        Column("own_section_number", description="a mark on a HENVISER_TIL row (issue #313): the source's link goes to another document, the words "
+                                                 "beside it name none, and the document it stands in has a section with this number. The link can "
+                                                 "go to the wrong document. It is not corrected; null on every other row"),
+        Column("place", description="set when the source's link stands outside the document's sections (issue #312): remarks (in the remarks to the "
+                                    "document, which explain it and are not binding) or outside_sections (the words before the first section, a "
+                                    "delegation, an annex); null on every other row"),
     ))
 
 TABLES = (DOCUMENT, CHAPTER, SECTION, REFERENCE)
+
+
+# The first of a section's numbered parts: "1. Til person som ...". Its ledd stand inside it ("§ 6 nr. 4 sjette ledd"), and the graph has
+# one paragraph for the whole part. A part written "(1)" is a ledd itself.
+NUMBERED_PART = re.compile(r"1\s*[.)](?!\d)|1\s+(?=[A-ZÆØÅ])")
 
 
 def reference_id(kind: str, source: str, target: str) -> str:
@@ -108,6 +137,10 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
                 section_of[node_id] = section_of[node["parent_id"]]
 
     texts: dict[str, list[tuple[int, str]]] = defaultdict(list)
+    ledd: Counter[str] = Counter(n["section_id"] for n in nodes.values() if n["type"] == "paragraph" and n.get("kind") == "ledd")
+    for node in nodes.values():
+        if node["type"] == "paragraph" and node.get("kind") == "ledd" and NUMBERED_PART.match(node.get("text") or ""):
+            ledd[node["section_id"]] = 0
     for node in nodes.values():
         if node["type"] == "paragraph" and node.get("text"):
             texts[node["section_id"]].append((int(node.get("ordinal") or 0), node["text"]))
@@ -131,7 +164,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
             "to_document_id": document_of.get(target["id"]) if placed else None,
             "citation": None if placed else target.get("citation"), "href": None if placed else target.get("href"),
             "target_law": None if placed else target.get("target_law"), "target_section": None if placed else target.get("target_section"),
-            "evidence": edge.get("evidence"),
+            "evidence": edge.get("evidence"), "own_section_number": edge.get("own_section_number"), "place": edge.get("place"),
         }
         references.append(row)
         if placed:
@@ -140,10 +173,35 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     sections_in: Counter[str] = Counter(n["law_id"] for n in nodes.values() if n["type"] == "section")
     lands_in: Counter[str] = Counter(r["to_document_id"] for r in references if r["to_document_id"])
     lands_in_from_others: Counter[str] = Counter(r["to_document_id"] for r in references if r["to_document_id"] and r["from_document_id"] != r["to_document_id"])
+    # Whether each document was in force on the day of its pack (issue #255): Lovdata's field read against that day.
+    pack_day = {kind: (graph.get("meta", {}).get("pack_dates") or {}).get(pack, "")[:10] or None
+                for kind, pack in (("law", "laws"), ("forskrift", "regulations"))}
+    state = {key: {**inforce.read(n.get("date_in_force_raw"), pack_day[n["type"]]), "as_of": pack_day[n["type"]]}
+             for key, n in nodes.items() if n["type"] in DOCUMENT_KINDS}
+    # A document not in force that says in its own words that it repeals another document whole: the new law and the
+    # one it will replace. Only a reference to the whole document counts; a repealed section of another law does not.
+    will_repeal: dict[str, list[str]] = defaultdict(list)
+    for r in references:
+        if r["type"] == "OPPHEVER" and r["to_kind"] in DOCUMENT_KINDS and r["to_id"] != r["from_document_id"] \
+                and state[r["from_document_id"]]["state"] == "not_in_force" and r["to_id"] not in will_repeal[r["from_document_id"]]:
+            will_repeal[r["from_document_id"]].append(r["to_id"])
+    will_be_repealed_by: dict[str, list[str]] = defaultdict(list)
+    for source in sorted(will_repeal):
+        for target in will_repeal[source]:
+            will_be_repealed_by[target].append(source)
+
+    def named(key: str, *more: str) -> dict[str, Any]:
+        node = nodes[key]
+        return {"id": key, "title": node["title"], "short_title": node.get("short_title"), **{m: state[key]["next"] for m in more}}
+
     build.add(DOCUMENT, ({
         "id": n["id"], "kind": n["type"], "lov_id": n.get("lov_id"), "title": n["title"], "short_title": n.get("short_title"),
         "eli": n.get("eli"), "dokid": n.get("dokid"), "source_path": n.get("source_path"), "valid_from": n.get("valid_from"),
-        "valid_to": n.get("valid_to"), "sections": sections_in[n["id"]], "referred_by": lands_on[n["id"]],
+        "valid_to": n.get("valid_to"), "date_in_force_raw": n.get("date_in_force_raw"), "in_force_as_of": state[n["id"]]["as_of"],
+        "in_force_state": state[n["id"]]["state"], "in_force_next": state[n["id"]]["next"],
+        "will_repeal": [named(k) for k in sorted(will_repeal[n["id"]])] or None,
+        "will_be_repealed_by": [named(k, "in_force_next") for k in will_be_repealed_by[n["id"]]] or None,
+        "sections": sections_in[n["id"]], "referred_by": lands_on[n["id"]],
         "referred_by_all": lands_in[n["id"]], "referred_by_others": lands_in_from_others[n["id"]],
     } for n in nodes.values() if n["type"] in DOCUMENT_KINDS))
     build.add(CHAPTER, ({"id": n["id"], "document_id": n["law_id"], "parent_chapter_id": n.get("parent_chapter_id"),
@@ -158,7 +216,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
         "id": n["id"], "document_id": n["law_id"], "ordinal": next_place(n["law_id"]), "chapter_id": n.get("chapter_id"), "number": str(n["number"]),
         "number_first": n.get("number_first"), "number_last": n.get("number_last"), "title": n.get("title"), "status": n.get("status"),
         "source_anchor": n.get("source_anchor"), "text": "\n".join(text for _, text in sorted(texts.get(n["id"], []))) or None,
-        "referred_by": lands_on[n["id"]],
+        "ledd": ledd[n["id"]], "referred_by": lands_on[n["id"]],
     } for n in nodes.values() if n["type"] == "section"))
     build.add(REFERENCE, references)
 
@@ -179,12 +237,29 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
                      + [r["id"] for r in build.rows("chapter") if r["parent_chapter_id"] is not None and r["parent_chapter_id"] not in chapters])
     known = documents | sections | chapters
     build.check_none("lawgraph: a placed reference lands on a row", (r["id"] for r in references if r["to_id"] is not None and r["to_id"] not in known))
+    build.check_none("lawgraph: a legal basis (HJEMLER) is one a regulation's header states, never one read from running text",
+                     (r["id"] for r in references if r["type"] == "HJEMLER" and (r["evidence"] != HEADER_BASIS or r["from_kind"] != "forskrift")))
+    own_numbers = {(r["document_id"], r["number"].lower()) for r in build.rows("section")}
+    build.check_none("lawgraph: a link marked with an own section number goes to another document, and its own has that number",
+                     (r["id"] for r in references if r["own_section_number"] is not None and (
+                         r["type"] != "HENVISER_TIL" or r["to_document_id"] == r["from_document_id"]
+                         or (r["from_document_id"], r["own_section_number"].lower()) not in own_numbers)))
+    build.check_none("lawgraph: a reference that stands outside the sections comes from the document itself, and its place is one of two",
+                     (r["id"] for r in references if r["place"] is not None and (
+                         r["place"] not in PLACES or r["type"] != "HENVISER_TIL" or r["from_section_id"] is not None)))
     build.check("lawgraph: the graph is not empty", bool(documents) and bool(sections), f"{len(documents)} documents, {len(sections)} sections")
+    build.check_none("lawgraph: every document has an in-force state when the graph names the day of its pack",
+                     [k for k, v in state.items() if v["as_of"] and v["state"] not in inforce.STATES])
     meta = graph.get("meta", {})
     dates = meta.get("pack_dates") or {}
     if dates:
         # When the law data is from is read from the graph, which has it from the packs. It is not typed by hand.
         build.state(INPUT, as_of="; ".join(f"{name} {dates[name]}" for name in sorted(dates)))
     build.notes["law_graph"] = {key: meta.get(key) for key in ("schema_version", "source", "pack_dates", "files", "documents",
-                                                               "documents_without_sections", "resolved_reference_edges")}
+                                                               "documents_without_sections", "resolved_reference_edges",
+                                                               "links_whose_words_fit_an_own_section", "links_outside_sections", "links_to_a_later_act_left_out")}
     build.notes["law_graph"]["references_not_placed"] = sum(1 for r in references if r["to_id"] is None)
+    build.notes["law_graph"]["in_force_states"] = {kind: {str(s): n for s, n in sorted(Counter(str(state[k]["state"]) for k, node in nodes.items()
+                                                                                                if node["type"] == kind).items())}
+                                                   for kind in DOCUMENT_KINDS}
+    build.notes["law_graph"]["not_in_force"] = sorted(k for k, v in state.items() if v["state"] == "not_in_force")

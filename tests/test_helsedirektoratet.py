@@ -29,7 +29,13 @@ def block(anchor: str, url: str | None, heading: str, comment: str | None, chang
     </div>"""
 
 
-MARKUP = ("<html><body><h1>2. Rett til prøving</h1>"
+SITE_PATH = "https://www.helsedirektoratet.no/rundskriv"
+# The breadcrumb as helsedirektoratet.no wrote it on 21 Dec 2026: a list for the desktop, and a link back for a phone.
+BREADCRUMB = f"""<nav aria-label="Brødsmulesti" class="breadcrumbs"><nav aria-label="brødsmuler"><ol>
+  <li><a href="https://www.helsedirektoratet.no/">Forsiden</a></li><li><a href="{SITE_PATH}">Rundskriv</a></li>
+  <li><a href="{SITE_PATH}/proveloven-med-kommentarer">Prøveloven med kommentarer</a></li><li aria-current="page">Rett til prøving</li></ol></nav>
+  <div><a href="{SITE_PATH}/proveloven-med-kommentarer"><svg></svg>Tilbake</a></div></nav>"""
+MARKUP = ("<html><body>" + BREADCRUMB + "<h1>\n 2. Rett til prøving </h1>"
           + block("kapittel-2-paragraf-1", "NL/lov/2001-01-01-1/§2-1", "§ 2-1 Rett til prøving", "Kommunen skal prøve.")
           + block("kapittel-2-paragraf-2", "NL/lov/2001-01-01-1/§2-2", "§ 2-2 Opphevet", None)
           + block("kapittel-2-paragraf-3", "SF/forskrift/2002-02-02-2/§3", "§ 3 Forskriften", "Forskriften sier mer.", "6. januar 2026")
@@ -39,10 +45,11 @@ MARKUP = ("<html><body><h1>2. Rett til prøving</h1>"
 
 def test_each_section_block_is_tied_to_its_section_by_the_pages_own_markup():
     page = commentaries.read_page(MARKUP, PAGE)
-    assert page["title"] == "2. Rett til prøving" and page["blocks"] == 4
+    assert page["title"] == "Prøveloven med kommentarer" and page["blocks"] == 4
     first, repealed, regulation = page["records"]
     assert first["section_id"] == "section:2001-01-01-1:kapittel-2-paragraf-1" and first["document_id"] == "law:2001-01-01-1"
     assert first["comment"] == "Kommunen skal prøve.\nAndre avsnitt." and first["last_changed"] == "2024-05-31"
+    assert {(r["rundskriv_title"], r["chapter_heading"]) for r in page["records"]} == {("Prøveloven med kommentarer", "2. Rett til prøving")}
     assert first["section_url"] == PAGE + "#kapittel-2-paragraf-1" and first["heading"] == "§ 2-1 Rett til prøving"
     assert "Lovteksten" not in first["comment"] and "ikke tekst" not in first["comment"]   # the quoted law text and scripts are not kept
     assert "Kontakt oss" not in (regulation["comment"] or "")                               # the page footer is not part of the last comment
@@ -87,3 +94,9 @@ def test_a_refusal_from_the_site_stops_the_run(tmp_path):
     fetcher = Fetcher(tmp_path / "cache", http=lambda a: (403, ""), sleep=lambda s: None)
     with pytest.raises(Exception, match="403"):
         run_commentaries(tmp_path / "out", tmp_path / "cache", fetcher=fetcher)
+
+
+def test_a_page_with_no_breadcrumb_to_the_rundskriv_gives_no_title_and_none_is_made_from_the_address():
+    page = commentaries.read_page(MARKUP.replace(BREADCRUMB, f'<a href="{SITE_PATH}/proveloven-med-kommentarer">Meny</a>'), PAGE)
+    assert page["title"] is None and {r["rundskriv_title"] for r in page["records"]} == {None}
+    assert page["records"][0]["chapter_heading"] == "2. Rett til prøving"

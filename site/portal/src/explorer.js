@@ -1,22 +1,29 @@
 // ---- the explorer: a section at the centre of what it is connected to ----------------------------------------
-// The reader's path through the graph, so that every step can be taken back. Kept in memory for the visit only.
-const trail = [];
+// The reader's last pages (issue #299): what the history trail above the pages became. They are listed on the start page under "Sist sett", newest
+// first, and no longer stand above every page: a page has one breadcrumb, and it says where the thing sits, not where the
+// reader has been. The list is kept in this browser only (localStorage), and where the browser keeps nothing, for the visit.
+const SEEN = "lovgraf.sist", SEEN_MOST = 8;
+let trail = [];
+function seen() {
+  let raw = null, kept = null;
+  try { raw = localStorage.getItem(SEEN); } catch (error) { return trail; }   // a browser that keeps nothing: the visit's own list
+  try { kept = JSON.parse(raw || "[]"); } catch (error) { return []; }        // something else wrote there
+  // Only what this page itself wrote is shown: an address inside the page, and a name that is words.
+  return Array.isArray(kept) ? kept.filter(t => t && typeof t.hash === "string" && t.hash.charAt(0) === "#" && typeof t.label === "string" && t.label).slice(0, SEEN_MOST) : [];
+}
 function visit(label) {
   const hash = location.hash;
-  const at = trail.findIndex(t => t.hash === hash);
-  if (at >= 0) trail.splice(at);
-  trail.push({ hash, label });
-  if (trail.length > 7) trail.shift();
+  if (!hash || !label) return;
+  trail = [{ hash, label }, ...seen().filter(t => t.hash !== hash)].slice(0, SEEN_MOST);
+  try { localStorage.setItem(SEEN, JSON.stringify(trail)); } catch (error) { /* kept for this visit only */ }
 }
-function trailBar() {
-  if (trail.length < 2) return null;
-  return el("nav", { class: "trail", "aria-label": "Din sti hit" }, el("span", { class: "soft" }, "Din sti: "),
-    el("ol", {}, trail.map((t, i) => el("li", {}, i === trail.length - 1 ? el("span", { "aria-current": "page" }, t.label) : el("a", { href: t.hash }, t.label)))));
-}
+function forgetSeen() { trail = []; try { localStorage.removeItem(SEEN); } catch (error) { /* nothing was kept */ } }
+// The history no longer stands on the pages. The views still ask for it where it stood, and get nothing.
+function trailBar() { return null; }
 const sectionName = number => sectionHead(number, "art. ");
 // The name of a section on a page that holds its title: a part is named by its label, cut short, so no chapter its
 // title does not carry is made up (QA on PR 237).
-const sectionNameWithTitle = (number, title) => sectionPart(number) ? short(sectionLabel(number, title), 40) : sectionName(number);
+const sectionNameWithTitle = (number, title) => sectionPart(number) || sectionHead(number) === NO_PART_NAMED ? short(sectionLabel(number, title), 40) : sectionName(number);
 const short = (text, n) => { const t = String(text || ""); return t.length > n ? t.slice(0, n - 1).trimEnd() + "…" : t; };
 const KINDS_OF_LINK = {
   hjemmel: { label: "Gitt med hjemmel her", line: "solid", cls: "g-hjemmel" },
@@ -33,21 +40,57 @@ const KINDS_OF_LINK = {
   skjema: { label: "Skjemaer som oppgir dette som hjemmel", line: "solid", cls: "g-skjema" },
   skjemahjemmel: { label: "Lovhjemler skjemaet oppgir", line: "solid", cls: "g-skjema" },
 };
+// Where the boxes of a picture stand: the centre, and for each box around it its place and where its line ends. `sizes`
+// is the number of boxes of each kind of link, in the order they are drawn. Up to nine boxes stand on a ring. From ten
+// the ring puts boxes on top of each other, so they stand in two columns, one on each side of the centre, and the picture
+// grows downwards to hold them. A line ends at the side of its box that faces the centre, so it stays between the two
+// columns and never runs behind another box, which would read as a chain. The columns are split between two kinds where
+// that keeps them about even.
+function graphPlaces(W, sizes) {
+  const cx = W / 2, slots = sizes.reduce((n, size) => n + size, 0);
+  if (slots <= 9) {
+    const H = 470, cy = H / 2, rx = 285, ry = 175;
+    return { H, cx, cy, at: Array.from({ length: slots }, (_, i) => { const angle = -Math.PI / 2 + (2 * Math.PI * i) / slots, x = cx + rx * Math.cos(angle), y = cy + ry * Math.sin(angle); return { x, y, end: [x, y] }; }) };
+  }
+  let before = 0;
+  const ends = sizes.map(size => before += size);
+  const even = ends.reduce((best, n) => Math.abs(n - slots / 2) < Math.abs(best - slots / 2) ? n : best, 0);
+  const left = Math.abs(even - slots / 2) <= 3 ? even : Math.ceil(slots / 2);
+  const step = 56, H = Math.max(left, slots - left) * step + 20, cy = H / 2;
+  const column = (count, x, side) => Array.from({ length: count }, (_, row) => { const y = cy + (row - (count - 1) / 2) * step; return { x, y, end: [x + side * 84, y] }; });
+  return { H, cx, cy, at: [...column(left, 92, 1), ...column(slots - left, W - 92, -1)] };
+}
+// A label cut to the width it has in the picture, measured in the page's own font: letters differ too much in width for
+// a number of characters to say what fits.
+let pen;   // made at the first picture: the tests run this file without a page
+function fitted(text, width, font) {
+  let t = String(text || "");
+  pen ||= document.createElement("canvas").getContext("2d");
+  pen.font = font + " " + getComputedStyle(document.body).fontFamily;
+  if (pen.measureText(t).width <= width) return t;
+  while (t && pen.measureText(t.trimEnd() + "…").width > width) t = t.slice(0, -1);
+  return t.trimEnd() + "…";
+}
 // One picture of a node and what is nearest to it. Every node is a link; the same content stands as lists below it,
 // so nothing is only in the picture.
 function focusGraph(centre, groups) {
   const NS = "http://www.w3.org/2000/svg";
   const svg = (tag, attrs, ...children) => { const n = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs || {})) if (v !== null && v !== undefined) n.setAttribute(k, v); n.append(...children.flat().filter(c => c !== null && c !== undefined)); return n; };
-  const W = 760, H = 470, cx = W / 2, cy = H / 2, rx = 285, ry = 175;
+  const W = 760;
   const shown = groups.filter(g => g.nodes.length).map(g => ({ ...g, picked: g.nodes.slice(0, g.max || 4) }));
-  const slots = shown.reduce((n, g) => n + g.picked.length + (g.nodes.length > g.picked.length ? 1 : 0), 0);
+  const { H, cx, cy, at } = graphPlaces(W, shown.map(g => g.picked.length + (g.nodes.length > g.picked.length ? 1 : 0)));
   const root = svg("svg", { viewBox: `0 0 ${W} ${H}`, class: "graph", role: "group", "aria-label": "Bilde av " + centre.label + " og det som er nærmest knyttet til den. Det samme står som lister under." });
   const lines = svg("g", {}), nodes = svg("g", {});
   let slot = 0;
-  const place = () => { const angle = -Math.PI / 2 + (2 * Math.PI * slot++) / Math.max(slots, 1); return [cx + rx * Math.cos(angle), cy + ry * Math.sin(angle)]; };
-  const box = (x, y, w, h, cls, first, second, hash, title, onClick) => {
+  const place = () => at[slot++];
+  const box = (x, y, w, h, cls, whole, under, hash, kind, onClick) => {
+    const first = fitted(whole, w - 16, "600 13px"), second = under && fitted(under, w - 16, "400 11.5px");   // the sizes of .n1 and .n2 in styles.css
+    // The name of a box holds the words it shows, as they are shown, so that a reader who speaks to the machine can say what
+    // they see (WCAG 2.5.3). Where the box has cut them, the whole follows.
+    const shownAs = first + (second ? " " + second : ""), all = whole + (under ? ", " + under : "");
+    const title = kind + (first === whole && (second || "") === (under || "") ? shownAs : shownAs + " (" + all + ")");
     const inner = [svg("rect", { x: x - w / 2, y: y - h / 2, width: w, height: h, rx: 8, class: "node " + cls }),
-      svg("text", { x, y: second ? y - 3 : y + 5, "text-anchor": "middle", class: "n1" }, first), second ? svg("text", { x, y: y + 14, "text-anchor": "middle", class: "n2" }, second) : null];
+      svg("text", { x, y: second ? y - 3 : y + 5, "text-anchor": "middle", class: "n1" }, first), " ", second ? svg("text", { x, y: y + 14, "text-anchor": "middle", class: "n2" }, second) : null];
     if (!hash && !onClick) return svg("g", {}, svg("title", {}, title), inner);
     const a = svg("a", { href: hash ? "#" + hash : "#", "aria-label": title }, svg("title", {}, title), inner);
     if (onClick) a.addEventListener("click", event => { event.preventDefault(); onClick(); });
@@ -56,18 +99,18 @@ function focusGraph(centre, groups) {
   for (const g of shown) {
     const kind = KINDS_OF_LINK[g.key];
     for (const n of g.picked) {
-      const [x, y] = place();
-      lines.append(svg("line", { x1: cx, y1: cy, x2: x, y2: y, class: "edge " + kind.cls + " " + kind.line }));
-      nodes.append(box(x, y, 168, 46, kind.cls, short(n.label, 24), n.sub ? short(n.sub, 28) : null, n.hash, kind.label + ": " + n.label + (n.sub ? ", " + n.sub : "")));
+      const { x, y, end } = place();
+      lines.append(svg("line", { x1: cx, y1: cy, x2: end[0], y2: end[1], class: "edge " + kind.cls + " " + kind.line }));
+      nodes.append(box(x, y, 168, 46, kind.cls, n.label, n.sub, n.hash, kind.label + ": "));
     }
     if (g.nodes.length > g.picked.length) {
-      const [x, y] = place();
-      lines.append(svg("line", { x1: cx, y1: cy, x2: x, y2: y, class: "edge " + kind.cls + " " + kind.line }));
+      const { x, y, end } = place();
+      lines.append(svg("line", { x1: cx, y1: cy, x2: end[0], y2: end[1], class: "edge " + kind.cls + " " + kind.line }));
       nodes.append(box(x, y, 168, 46, kind.cls + " more", "+ " + number(g.nodes.length - g.picked.length) + " til", "se listen under", null,
-        kind.label + ": " + (g.nodes.length - g.picked.length) + " til, se listen under", () => { const t = document.getElementById("liste-" + g.key) || document.getElementById("liste-alle"); if (t) { t.scrollIntoView(); t.focus({ preventScroll: true }); } }));
+        kind.label + ": ", () => { const t = document.getElementById("liste-" + g.key) || document.getElementById("liste-alle"); if (t) { t.scrollIntoView(); t.focus({ preventScroll: true }); } }));
     }
   }
-  nodes.append(box(cx, cy, 210, 58, "centre", short(centre.label, 26), centre.sub ? short(centre.sub, 32) : null, null, centre.label));
+  nodes.append(box(cx, cy, 210, 58, "centre", centre.label, centre.sub, null, ""));
   root.append(lines, nodes);
   const legend = el("ul", { class: "legend", "aria-label": "Tegnforklaring" }, shown.map(g => el("li", {}, el("span", { class: "swatch " + KINDS_OF_LINK[g.key].cls + " " + KINDS_OF_LINK[g.key].line, "aria-hidden": "true" }), KINDS_OF_LINK[g.key].label + " (" + number(g.nodes.length) + ")")));
   return el("figure", { class: "graphbox" }, root, legend);
@@ -80,6 +123,8 @@ async function section(id) {
   const duty = await formsOn("/sections/" + enc(id) + "/duties");   // null when the build has no duty candidates
   const types = await api("/sections/" + enc(id) + "/service-types").catch(() => null);   // null when the build has no service types; an empty list for most sections
   const areas = await api("/sections/" + enc(id) + "/service-areas").catch(() => null);   // null when the build has no service areas; an empty list for nearly every section
+  const comments = await api("/sections/" + enc(id) + "/comments").catch(() => null);   // null when the build has no comments from rundskriv; an empty list for most sections
+  const commented = comments && comments.data.length ? comments : null;
   const s = body.data, d = s.document;
   const name = sectionNameWithTitle(s.number, s.title), law = docName(d.title, d.short_title);
   const title = sectionLabel(s.number, s.title, "Artikkel ");
@@ -114,13 +159,13 @@ async function section(id) {
   const ownRefs = henviser.filter(n => n.doc === d.id).length;
   const layer3 = el("div", {}, el("p", { class: "soft" }, regs.length ? "Henter …" : "Ingen forskrifter er gitt med hjemmel her, så det er ikke noe neste ledd å telle."));
   const impact = el("section", { class: "impact", "aria-labelledby": "impact-title" },
-    el("p", { class: "overline" }, "Verdieksempel 1 · grunnlag for konsekvensanalyse"),
+    el("p", { class: "overline" }, "Grunnlag for konsekvensanalyse"),
     el("h3", { id: "impact-title" }, "Hva henger sammen med " + name),
     el("p", { class: "soft" }, "Tellingen følger lenkene utover fra paragrafen, ett ledd om gangen. Den sier hva som er knyttet til bestemmelsen, ikke hva en endring vil bety."),
     el("ol", { class: "layers" },
       el("li", {}, el("span", { class: "figure" }, number(hjemmel.length)), el("span", {}, el("strong", {}, "Ledd 1: gitt med hjemmel her. "), hjemmel.length === 0 ? "Ingen forskrift oppgir i hodet sitt denne paragrafen som hjemmel." : hjemmel.length === 1 ? "Én forskrift oppgir i hodet sitt denne paragrafen som hjemmel." : number(hjemmel.length) + " forskrifter oppgir i hodet sitt denne paragrafen som hjemmel.")),
       hjemmeltekst.length ? el("li", {}, el("span", { class: "figure" }, number(hjemmeltekst.length)), el("span", {}, el("strong", {}, "Nevner paragrafen som hjemmel i teksten. "), "Bestemmelser der ordene «hjemmel i» står ved paragrafen. Det kan være en omtale av paragrafen og ikke bestemmelsens egen hjemmel, så de er ikke talt med over.")) : null,
-      el("li", {}, el("span", { class: "figure" }, number(henviser.length)), el("span", {}, el("strong", {}, "Ledd 1: viser hit. "), "Bestemmelser i " + number(refDocs.length) + (refDocs.length === 1 ? " dokument" : " dokumenter") + " viser til paragrafen" + (ownRefs ? ", " + number(ownRefs) + " av dem i samme lov." : "."))),
+      el("li", {}, el("span", { class: "figure" }, number(henviser.length)), el("span", {}, el("strong", {}, "Ledd 1: viser hit. "), (henviser.some(n => n.row.place) ? "Steder i " : "Bestemmelser i ") + number(refDocs.length) + (refDocs.length === 1 ? " dokument" : " dokumenter") + " viser til paragrafen" + (ownRefs ? ", " + number(ownRefs) + " av dem i samme lov." : "."))),
       el("li", {}, el("span", { class: "figure" }, number(eu.length)), el("span", {}, el("strong", {}, "EU-rettsakter. "), "Rettsakter det lenkes til fra selve paragrafen.")),
       onSection ? el("li", {}, el("span", { class: "figure" }, number(skjema.length)), el("span", {}, el("strong", {}, "Skjemaer. "), skjema.length ? formsWords(onSection.data) + " oppgir paragrafen som lovhjemmel. " : "Ingen rapporteringsskjemaer i Oppgaveregisteret oppgir paragrafen som lovhjemmel. ", licenceNotConfirmed())) : null),
     el("h4", {}, "Ledd 2: det som viser til forskriftene under paragrafen"), layer3,
@@ -129,18 +174,20 @@ async function section(id) {
   const list = (key, nodes, empty) => el("section", { class: "group", id: "liste-" + key, tabindex: "-1", "aria-label": KINDS_OF_LINK[key].label },
     el("h3", {}, KINDS_OF_LINK[key].label + " (" + number(nodes.length) + ")"),
     nodes.length ? el("ul", { class: "list" }, nodes.map(n => el("li", {}, n.hash ? link(n.hash, n.label + (n.sub && n.sub.length > 12 ? " " + n.sub : "")) : n.label, n.sub && n.sub.length <= 12 ? el("span", { class: "tag", style: "margin-left:8px" }, n.sub) : null,
-      n.row && n.row.evidence ? el("div", { class: "soft" }, "Lest fra: ", n.row.evidence) : null))) : el("p", { class: "soft" }, empty));
+      n.row && n.row.evidence ? el("div", { class: "soft" }, "Lest fra: ", n.row.evidence, placeWords(n.row)) : null, n.row ? ownNumberNote(n.row) : null))) : el("p", { class: "soft" }, empty));
   show(trailBar(),
     el("p", { class: "crumbs" }, link("document/" + enc(d.id), d.title), s.chapters.slice().reverse().map(c => [" › ", c.title || c.number])),
     el("h1", { class: "small" }, title),
     s.status !== "in_force" ? el("p", {}, el("span", { class: "tag strong" }, "Paragrafen er merket som opphevet i kilden")) : null,
+    ["not_in_force", "in_force_in_part"].includes(d.in_force_state) ? inForceNote(d) : null, d.will_be_repealed_by ? repealNotes(d) : null,
     s.number_first ? el("p", { class: "soft" }, "Denne posten står for paragrafene " + s.number_first + " til " + s.number_last + ".") : null,
     el("div", { class: "explorer" },
       el("div", { class: "not-in-note" }, el("p", { class: "overline" }, "Utforsker"), el("h2", { class: "small" }, "Paragrafen og det den henger sammen med"),
-        el("p", { class: "soft" }, "Velg en boks for å sette den i midten. Stien øverst viser veien du har gått."), focusGraph({ label: name, sub: law }, groups)),
+        el("p", { class: "soft" }, "Velg en boks for å sette den i midten."), focusGraph({ label: name, sub: law }, groups)),
       impact),
     el("details", { class: "lawtext", open: s.text && s.text.length < 1200 ? "" : null }, el("summary", {}, "Paragrafens tekst"),
       s.text ? el("div", { class: "text" }, s.text) : el("p", { class: "soft" }, "Ingen tekst i datagrunnlaget for denne paragrafen.")),
+    commented ? commentsBlock(commented) : null,
     list("hjemmel", hjemmel, "Ingen forskrift i datagrunnlaget oppgir paragrafen som hjemmel i hodet sitt."),
     hjemmeltekst.length ? [list("hjemmeltekst", hjemmeltekst, ""), el("p", { class: "soft" }, "Ordene «hjemmel i» står ved paragrafen i teksten til disse bestemmelsene. Det kan være bestemmelsens egen hjemmel, eller en omtale av noe som er gitt med hjemmel i paragrafen. Programmet skiller ikke de to.")] : null,
     list("henviser", henviser, "Ingen i datagrunnlaget."),
@@ -159,7 +206,7 @@ async function section(id) {
     skjema.length ? formsList("liste-skjema", "Skjemaer som oppgir paragrafen som hjemmel", onSection.data, onSection) : null,
     duty && duty.data.length ? el("section", { class: "group", id: "liste-plikt", "aria-label": "Kandidat: plikt for kommunen" },
       el("h3", {}, "Kandidat: kan legge en plikt på kommunen ", notReviewed()),
-      el("p", { class: "soft" }, "Et program har funnet ord som «kommunen skal» i paragrafen. Ingen person har validert at den legger en plikt på kommunen. ", link("duties-doc/" + enc(s.document_id || d.id), "Se alle kandidatene i loven")),
+      el("p", { class: "soft" }, "Et program har funnet ord som «kommunen skal» i paragrafen. Ingen person har validert at den legger en plikt på kommunen. ", link("duties-doc/" + enc(s.document_id || d.id), "Se alle kandidatene i " + (d.kind === "law" ? "loven" : "forskriften"))),
       el("ul", { class: "list" }, duty.data.map(dutyItem)), caveats(duty)) : null,
     types && types.data.length ? el("section", { class: "group", id: "liste-tjenestetype", "aria-label": "Tjenester lest ut av paragrafen" },
       el("h3", {}, "Tjenester prosjektet har lest ut av paragrafen (" + number(types.data.length) + ") ", notReviewed()),
@@ -171,7 +218,7 @@ async function section(id) {
       areas.data.map(serviceAreaBlock), caveats(areas)) : null,
     incoming.cut || outgoing.cut ? el("p", { class: "soft" }, "Listene er kuttet ved 1000 rader.") : null,
     caveats(incoming));
-  foot(body, onSection, withOrigin ? history : null, areas && areas.data.length ? areas : null);
+  foot(body, onSection, withOrigin ? history : null, areas && areas.data.length ? areas : null, commented);
   // Layer 2, fetched after the view is shown: how much refers in turn to each regulation issued under the section.
   if (regs.length) {
     const BOUND = 40;
@@ -187,9 +234,18 @@ async function section(id) {
   }
 }
 
+// How many reporting forms state the document, or a section of it, as legal basis (issue #302), with the way to the same forms.
+function formsOnDocument(d, forms) {
+  const n = forms && forms.page ? forms.page.forms : null;
+  if (n === null || n === undefined) return null;
+  const name = docName(d.title, d.short_title);
+  return el("p", {}, el("span", { class: "tag" }, "Skjemaer"), " ", n ? [number(n) + (n === 1 ? " rapporteringsskjema oppgir" : " rapporteringsskjemaer oppgir") + " dokumentet eller en paragraf i det som lovhjemmel. ",
+    link("forms/" + enc(d.id), "Se skjemaene som oppgir " + name), ". "] : "Ingen rapporteringsskjemaer i Oppgaveregisteret oppgir dokumentet som lovhjemmel i dataene. ", licenceNotConfirmed());
+}
 async function documentView(id) {
-  const [body, sections, incoming, acts] = await Promise.all([api("/documents/" + enc(id)), api("/documents/" + enc(id) + "/sections", { limit: 200 }),
-    api("/documents/" + enc(id) + "/referred-by", { limit: 1 }), api("/documents/" + enc(id) + "/eu-acts", { limit: 200 })]);
+  const [body, sections, incoming, acts, forms] = await Promise.all([api("/documents/" + enc(id)), api("/documents/" + enc(id) + "/sections", { limit: 200 }),
+    api("/documents/" + enc(id) + "/referred-by", { limit: 1 }), api("/documents/" + enc(id) + "/eu-acts", { limit: 200 }),
+    api("/documents/" + enc(id) + "/forms", { limit: 1 }).catch(() => null)]);   // a build without forms says nothing about them
   for (let next = acts.page.next_after; next; ) {  // every act the document links, however many
     const more = await api("/documents/" + enc(id) + "/eu-acts", { limit: 200, after: next });
     acts.data.push(...more.data);
@@ -199,6 +255,8 @@ async function documentView(id) {
   const d = body.data;
   const lastChange = (await api("/documents/" + enc(id) + "/changes").catch(() => ({ data: [] }))).data;
   const origin = await api("/documents/" + enc(id) + "/origin").catch(() => null);   // null when the build does not know where acts came from
+  const comments = await api("/documents/" + enc(id) + "/comments").catch(() => null);   // null when the build has no comments from rundskriv
+  const commented = comments && comments.data.length ? comments : null;
   visit(short(docName(d.title, d.short_title), 30));
   const sectionList = el("ul", { class: "list" });
   const addSections = b => sectionList.append(...b.data.map(s => el("li", {}, link("section/" + enc(s.id), sectionLabel(s.number, s.title)),
@@ -226,7 +284,7 @@ async function documentView(id) {
   const onDocument = await formsOn("/documents/" + enc(id) + "/forms");
   const seenForms = new Set();
   const skjema = onDocument ? onDocument.data.map(formNode).filter(n => !seenForms.has(n.hash) && seenForms.add(n.hash)) : [];
-  const picture = focusGraph({ label: short(docName(d.title, d.short_title), 26), sub: KIND[d.kind] || d.kind }, [
+  const picture = focusGraph({ label: docName(d.title, d.short_title), sub: KIND[d.kind] || d.kind }, [
     { key: "paragraf", nodes: most, max: 4 }, { key: "hjemmel", nodes: byDocument(issuedUnder), max: 3 }, { key: "hjemmeltekst", nodes: byDocument(basisInText), max: 2 }, { key: "henviser", nodes: byDocument(r => r.type === "HENVISER_TIL"), max: 3 },
     { key: "eu", nodes: euNodes, max: 3 }, { key: "sistendret", nodes: lastChange.map(c => ({ label: actWords(c.act_href), sub: c.in_force ? "i kraft " + day(c.in_force) : null, hash: null })), max: 1 },
     { key: "skjema", nodes: skjema, max: 3 },
@@ -235,10 +293,12 @@ async function documentView(id) {
   const actItem = a => el("li", {}, link("eu-act/" + enc(a.act), a.act.toUpperCase()), " ", el("span", { class: "soft" }, a.mentions + (a.mentions === 1 ? " lenke" : " lenker")));
   const inBlock = referenceBlock("Hva viser til dokumentet eller en av paragrafene", "/documents/" + enc(id) + "/referred-by", true, incoming.page.total_by_type);
   show(trailBar(),
-    el("p", {}, el("span", { class: "tag strong" }, KIND[d.kind] || d.kind), d.lov_id ? el("span", { class: "tag" }, d.lov_id) : null),
+    el("p", {}, el("span", { class: "tag strong" }, KIND[d.kind] || d.kind), d.lov_id ? el("span", { class: "tag" }, d.lov_id) : null, inForceTag(d.in_force_state, d.in_force_next, d.kind)),
     el("h1", { class: "small" }, d.title), d.short_title ? el("p", { class: "soft" }, d.short_title) : null,
+    inForceNote(d), repealNotes(d),
     d.eli ? el("p", { class: "soft" }, "Kjennemerke (ELI): ", d.eli) : null,
     d.sections ? el("p", {}, link("screening-doc/" + enc(id) + "/regulations_under", "Se tellinger per paragraf: hva som henger på hver av dem")) : null,
+    formsOnDocument(d, forms),
     lastChange.length ? el("p", {}, el("span", { class: "tag draft" }, "Sist endret"), " ", lastChange[0].in_force ? "Siste endring gjelder fra " + day(lastChange[0].in_force) + ", ved " : "Ved ",
       lastChange.map((c, i) => [i ? ", " : "", changeWords(d.kind, c.act_href)]), ". ", lastChange[0].sections_naming_the_act ? [link("changed-doc/" + enc(id), "Se paragrafene der noten nevner endringen"), "."] : "",
       lastChange.filter(c => c.origin).map(c => originLine(c.origin))) : null,
@@ -252,8 +312,9 @@ async function documentView(id) {
       carried.length ? [el("p", {}, el("span", { class: "tag strong" }, "Dokumentet sier selv at det gjennomfører"), " (EØS-henvisning i hodet, eller «gjelder som forskrift/lov»)"), el("ul", {}, carried.map(actItem))] : null,
       named.length ? [el("p", {}, el("span", { class: "tag" }, "Nevnt"), " (også endringsrettsakter)"), el("ul", {}, named.map(actItem))] : null, caveats(acts)] : null,
     skjema.length ? formsList("liste-skjema", "Skjemaer som oppgir dokumentet eller en paragraf i det som hjemmel", onDocument.data, onDocument) : null,
+    commented ? commentedSections(commented) : null,
     ...inBlock, caveats(incoming));
-  foot(body, onDocument, origin);
+  foot(body, onDocument, origin, commented);
 }
 
 async function euAct(act) {

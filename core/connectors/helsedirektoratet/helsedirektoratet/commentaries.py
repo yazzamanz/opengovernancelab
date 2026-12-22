@@ -6,6 +6,9 @@ names its section in a ``data-lovdata-url`` such as ``NL/lov/1999-07-02-63/§2-1
 (``kapittel-2-paragraf-1``) as its id. So a comment is tied to a section of this project's build by the publisher's own
 markup, not by a guess.
 
+A page's first heading is the chapter's. The rundskriv's own title is what the page's breadcrumb calls the page above it,
+``/rundskriv/<name>-med-kommentarer`` (issue #261); it is never made from the address.
+
 **Licence.** Helsedirektoratet states that content fetched from helsedirektoratet.no is under the Norwegian licence for
 public data (NLOD) and that Helsedirektoratet is to be named as the source (helsedirektoratet.no/om-oss/apne-data-api/
 om-api-tjenesten, read 21 Dec 2026). That page is about its open data APIs; these are ordinary web pages, so the build does
@@ -21,7 +24,7 @@ import html
 import re
 from html.parser import HTMLParser
 from typing import Any
-from urllib.parse import urlparse
+from urllib.parse import urljoin, urlparse
 
 SITE = "https://www.helsedirektoratet.no"
 SITEMAP = f"{SITE}/sitemap.xml"
@@ -65,8 +68,12 @@ class _Blocks(HTMLParser):
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self.blocks: list[dict[str, Any]] = []
-        self.title: list[str] = []
-        self._in_title = self._in_h1 = False
+        self.first_heading: list[str] = []
+        self.crumbs: list[tuple[str, list[str]]] = []   # the breadcrumb's links: address and text
+        self._in_h1 = False
+        self._trail = 0          # depth inside the breadcrumb's <nav> elements
+        self._crumb: list[str] | None = None
+        self._items = 0          # open <li> elements in the breadcrumb
         self._skip = 0           # inside <script> or <style>
         self._quote = 0          # depth inside the quoted law text (<section class="… lovdata-raw-content">)
         self._heading: list[str] | None = None
@@ -83,6 +90,13 @@ class _Blocks(HTMLParser):
             return
         elif tag == "h1":
             self._in_h1 = True
+        elif tag == "nav" and (self._trail or "brødsmule" in (a.get("aria-label") or "").lower()):
+            self._trail += 1
+        elif tag == "li" and self._trail:
+            self._items += 1
+        elif tag == "a" and self._items:
+            self._crumb = []
+            self.crumbs.append((a.get("href") or "", self._crumb))
         if tag == "div":
             self._divs += 1
         if tag == "div" and "b-collapsible--background" in classes:
@@ -113,6 +127,12 @@ class _Blocks(HTMLParser):
             self._skip -= 1
         elif tag == "h1":
             self._in_h1 = False
+        elif tag == "nav" and self._trail:
+            self._trail -= 1
+        elif tag == "li" and self._items:
+            self._items -= 1
+        elif tag == "a":
+            self._crumb = None
         elif tag == "span" and self._heading is not None:
             self.blocks[-1]["heading"] = " ".join("".join(self._heading).split())
             self._heading = None
@@ -130,7 +150,9 @@ class _Blocks(HTMLParser):
         if self._skip:
             return
         if self._in_h1:
-            self.title.append(data)
+            self.first_heading.append(data)
+        if self._crumb is not None:
+            self._crumb.append(data)
         if self._heading is not None:
             self._heading.append(data)
         if self._h3 is not None:
@@ -163,6 +185,10 @@ def read_page(markup: str, address: str) -> dict[str, Any]:
     parser = _Blocks()
     parser.feed(markup)
     parser.close()
+    chapter_heading = " ".join("".join(parser.first_heading).split()) or None
+    above = address.rsplit("/", 1)[0]
+    title = next((name for href, parts in parser.crumbs
+                  if urljoin(address, href).rstrip("/") == above and (name := " ".join("".join(parts).split()))), None)
     records, unread = [], []
     for block in parser.blocks:
         where = LOVDATA_URL.match(block["lovdata_url"] or "")
@@ -173,10 +199,9 @@ def read_page(markup: str, address: str) -> dict[str, Any]:
         kind, number = ("law" if where.group(2) == "lov" else "forskrift"), where.group(3)
         records.append({
             "id": f"helsedirektoratet:{match.group(1)}:{number}:{anchor}",
-            "rundskriv": match.group(1), "chapter_page": match.group(2), "page_url": address, "section_url": f"{address}#{anchor}",
+            "rundskriv": match.group(1), "rundskriv_title": title, "chapter_heading": chapter_heading, "chapter_page": match.group(2), "page_url": address, "section_url": f"{address}#{anchor}",
             "document_id": f"{kind}:{number}", "section_id": f"section:{number}:{anchor}", "lovdata_url": block["lovdata_url"],
             "heading": block["heading"], "comment": block["comment"] or None, "comment_characters": len(block["comment"] or ""),
             "last_changed": block["last_changed"],
         })
-    title = " ".join("".join(parser.title).split()) or None
     return {"title": title, "records": records, "blocks": len(parser.blocks), "unread": unread, "host": urlparse(address).netloc}

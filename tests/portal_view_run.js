@@ -1,0 +1,32 @@
+// Runs one of the portal's view functions outside a browser, with a small stand-in for the page's DOM.
+//   node tests/portal_view_run.js <site/portal/src> <function name> <argument.json>
+// Loads the parts the views share (core.js, front.js, lists.js, explorer.js, services.js), calls the function with the argument
+// (or, when the argument is {"__args": [...]}, with those arguments in order),
+// and prints the node it returns as JSON: {tag, attrs, children}, with text as plain strings. Nothing is fetched.
+"use strict";
+const fs = require("fs");
+const path = require("path");
+const vm = require("vm");
+const [src, name, argumentFile] = process.argv.slice(2);
+
+class Element {
+  constructor(tag) { this.tag = tag; this.attrs = {}; this.children = []; this.nodeType = 1; this.className = ""; }
+  setAttribute(key, value) { this.attrs[key] = String(value); }
+  append(...nodes) { this.children.push(...nodes); }
+  replaceChildren(...nodes) { this.children = nodes; }
+  addEventListener() {}
+}
+const document = {
+  createElement: tag => new Element(tag), createElementNS: (ns, tag) => new Element(tag),
+  createTextNode: text => ({ nodeType: 3, text: String(text) }),
+  getElementById: () => new Element("div"), querySelector: () => null,
+};
+const plain = node => typeof node === "string" ? node : node.nodeType === 3 ? node.text   // append() takes a string as a text node, as the DOM does
+  : { tag: node.tag, attrs: { ...node.attrs, ...(node.className ? { class: node.className } : {}) }, children: node.children.map(plain) };
+
+const context = vm.createContext({ document, console, location: { hash: "" } });
+const code = ["core.js", "front.js", "lists.js", "explorer.js", "services.js"].map(part => fs.readFileSync(path.join(src, part), "utf8")).join("\n;\n");
+const argument = JSON.parse(fs.readFileSync(argumentFile, "utf8"));
+context.__argument = argument;
+const node = vm.runInContext(code + "\n;\n" + name + "(...(__argument && Array.isArray(__argument.__args) ? __argument.__args : [__argument]));", context, { filename: name });
+process.stdout.write(JSON.stringify(plain(node)) + "\n");

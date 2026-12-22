@@ -1,14 +1,70 @@
 "use strict";
 const view = document.getElementById("view");
-const TYPE = { HENVISER_TIL: "viser til", HJEMLER: "har hjemmel i", ENDRER: "endrer", OPPHEVER: "opphever" };
-const TYPE_IN = { HENVISER_TIL: "henvisninger", HJEMLER: "hjemler (fra forskriftens hode, eller fra ordene «hjemmel i» i teksten)", ENDRER: "endringer", OPPHEVER: "opphevelser" };
-// A HJEMLER edge is of two kinds (issue #174). A regulation's header names the provisions it is issued under ("metadata basedOn"):
-// that is "gitt med hjemmel her". The words "hjemmel i" in running text are read as a basis too, and are often a mention of
+const TYPE = { HENVISER_TIL: "viser til", HJEMLER: "har hjemmel i", HJEMMEL_IN_TEXT: "nevner som hjemmel i teksten", ENDRER: "endrer", OPPHEVER: "opphever" };
+const TYPE_IN = { HENVISER_TIL: "henvisninger", HJEMLER: "hjemler (fra forskriftens hode)", HJEMMEL_IN_TEXT: "steder der ordene «hjemmel i» står i teksten", ENDRER: "endringer", OPPHEVER: "opphevelser" };
+// A legal basis is of two types (issue #174). A regulation's header names the provisions it is issued under (HJEMLER):
+// that is "gitt med hjemmel her". The words "hjemmel i" in running text (HJEMMEL_IN_TEXT) are mostly a mention of
 // another provision, not the provision's own basis; those are shown under their own name and never counted as issued under.
-const HEADER_BASIS = "metadata basedOn";
-const issuedUnder = r => r.type === "HJEMLER" && r.evidence === HEADER_BASIS;
-const basisInText = r => r.type === "HJEMLER" && r.evidence !== HEADER_BASIS;
+const issuedUnder = r => r.type === "HJEMLER";
+const basisInText = r => r.type === "HJEMMEL_IN_TEXT";
 const KIND = { law: "Lov", forskrift: "Forskrift" };
+
+// ---- the search field's own words (issue #298) --------------------------------------------------------------
+// The search covers laws and regulations, and the field says so in the words that fit: the whole phrase where the field is
+// long (the widest layout, where it stands in the first row), and the two nouns where it is short. The label a screen reader
+// is given is the same everywhere and is not these words.
+{
+  const field = document.getElementById("q"), wide = field && typeof window !== "undefined" && window.matchMedia ? window.matchMedia("(min-width: 110rem)") : null;
+  if (field && wide) { const say = () => { field.setAttribute("placeholder", wide.matches ? "Søk i lover og forskrifter" : "Lov, forskrift"); }; say(); wide.addEventListener("change", say);
+    // Asked once more when the page has its size: a frame or a window that is still being laid out can answer for the wrong width.
+    window.addEventListener("resize", say); window.addEventListener("load", say); if (window.requestAnimationFrame) window.requestAnimationFrame(say); }
+}
+
+// ---- the folded menu on a phone (issue #298) --------------------------------------------------------------
+// On a narrow screen the menu and the tools lie behind the button "Meny". It opens and closes them, says which with
+// aria-expanded, and they close again when the reader goes to another address or presses Escape. On a wide screen the
+// button is not shown and nothing is folded.
+{
+  const button = document.getElementById("meny-knapp"), top = button && button.closest ? button.closest(".top") : null;
+  if (top) {
+    const set = open => { top.classList.toggle("open", open); button.setAttribute("aria-expanded", String(open)); };
+    button.addEventListener("click", () => set(!top.classList.contains("open")));
+    window.addEventListener("hashchange", () => set(false));
+    // Escape closes the menu from the button or from inside what it opened. In the search field Escape is the field's own.
+    document.addEventListener("keydown", event => { const at = document.activeElement;
+      if (event.key === "Escape" && top.classList.contains("open") && !(at && at.closest && at.closest("#search"))) { set(false); button.focus(); } });
+  }
+}
+
+// ---- day and night (issue #316) ---------------------------------------------------------------------------
+// The page follows the system's setting until the reader chooses. The choice is data-theme on the root element, which the
+// colour tokens in styles.css read, and it is kept in the reader's own browser where the browser allows it; a kept choice
+// is set as the first thing the page's script does. Utforsk follows through color-scheme.
+const theme = {
+  dark: () => document.documentElement.dataset.theme ? document.documentElement.dataset.theme === "dark" : !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches),
+  // The button says what a press gives: "Natt" by day, "Dag" by night. aria-pressed says whether night is on.
+  paint(button) {
+    const dark = theme.dark(), [sign, word] = button.children;
+    button.setAttribute("aria-pressed", String(dark));
+    button.setAttribute("aria-label", dark ? "Dag: bytt til dagvisning" : "Natt: bytt til nattvisning");   // the word that is shown comes first (WCAG 2.5.3)
+    sign.textContent = dark ? "☀" : "☾"; word.textContent = dark ? "Dag" : "Natt";
+  },
+  choose(button) {
+    const next = theme.dark() ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem("lovgraf.tema", next); } catch (error) { /* kept for this visit only */ }
+    theme.paint(button);
+  },
+};
+{
+  try { const kept = localStorage.getItem("lovgraf.tema"); if (kept === "dark" || kept === "light") document.documentElement.dataset.theme = kept; } catch (error) { /* no kept choice */ }
+  const button = document.getElementById("tema");
+  if (button && button.children && button.children.length === 2) {
+    theme.paint(button);
+    button.addEventListener("click", () => theme.choose(button));
+    if (window.matchMedia) window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => theme.paint(button));
+  }
+}
 
 function el(tag, attrs, ...children) {
   const node = document.createElement(tag);
@@ -25,20 +81,42 @@ const docName = (title, short) => short ? short.split(" – ")[0] : title;
 // A document with no articles has its sections made from its parts, and such a section's number is Lovdata's own name for
 // the part: "kapII", "kap3", "vedlegg3" (issue #224). It is a chapter or an appendix, shown by its own label ("Kapittel II",
 // "Vedlegg 3") and never with "§" before the internal name. ogl_publish.api.section_label keeps the same rule.
-const PART_WORDS = { kapittel: "Kapittel", kap: "Kapittel", vedlegg: "Vedlegg", del: "Del" };
+// A rule of a convention is named the same way: "regel1", "regel53a" (issue #241).
+const PART_WORDS = { kapittel: "Kapittel", kap: "Kapittel", vedlegg: "Vedlegg", del: "Del", regel: "Regel" };
 // The prefix also matches a slug made from a title ("Delegering", "Vedlegg-til-punkt-11"); such a title starts with the same
 // word and is then shown alone, so no head is made from the slug.
-const sectionPart = number => { const m = /^(kapittel|kap|vedlegg|del)[-_]?(.*)$/i.exec(String(number || "")); return m ? [PART_WORDS[m[1].toLowerCase()], m[2]] : null; };
+const sectionPart = number => { const m = /^(kapittel|kap|vedlegg|del|regel)[-_]?(.*)$/i.exec(String(number || "")); return m ? [PART_WORDS[m[1].toLowerCase()], m[2]] : null; };
 // Without its title, a part's name says its number only when it is a figure or a roman numeral of two letters or more
-// ("kap3", "kapII"). One letter may be a chapter letter ("kapA") or the first letter of the title ("kapR" for "Råd og
+// ("kap3", "kapII") or figures joined by dots or hyphens ("kap5.1", "kap3.4.3.3", "kap2-1", issue #248). One letter may be a chapter letter ("kapA") or the first letter of the title ("kapR" for "Råd og
 // utvalg"), and the name alone cannot tell which: the word alone is given. A slug made from a title ("Delegering",
 // "Vedlegg-til-punkt-11") names no part at all (QA on PR 237).
-const PART_NUMBER = /^(\d+[a-z]?|[IVXLCDM]{2,})$/, PART_LETTER = /^[A-Z]?$/, NO_PART_NAMED = "Del av dokumentet";
+const PART_NUMBER = /^(\d+[a-z]?(?:[.-]\d+[a-z]?)*|[IVXLCDM]{2,})$/, PART_LETTER = /^[A-Z]?$/, NO_PART_NAMED = "Del av dokumentet";
+// "§" is written only before a section number: digits, a letter after them, sub-numbers and a run of sections ("7", "120a",
+// "8A-1", "2-1-1", "14–91"). Lovdata names the other parts of a document itself (issue #241): an article inside a named part
+// of a convention or an annex ends in "a" and its number ("oas-a1", "lk-p1-aIII", "ctt-a45bis") and is shown as that article;
+// any other name is made from the part's title ("Kjøleutstyr", "Barn-og-barndom", "Rule-A") and the title alone is shown, or,
+// without the title, "Del av dokumentet". ogl_publish.api.section_head keeps the same rule.
+const SECTION_NUMBER = /^\d+[A-Za-z]*(?:[-–]\d+[A-Za-z]*)*$/, ARTICLE_TAIL = /^[a-zæøå0-9]+(?:-[a-zæøå0-9]+)*-a(\d+[a-z]*|[IVXLCDM]+)$/;
 // A section's head alone: "§ 3", "art. 5" (or as the caller writes an article), or what a part's name alone can say of it.
 function sectionHead(number, art) {
   const n = String(number || ""), part = sectionPart(n);
   if (part) return PART_NUMBER.test(part[1]) ? part[0] + " " + part[1] : PART_LETTER.test(part[1]) ? part[0] : NO_PART_NAMED;
-  return n.startsWith("art-") ? (art || "Art. ") + n.slice(4) : "§ " + n;
+  if (n.startsWith("art-")) return (art || "Art. ") + n.slice(4);
+  if (SECTION_NUMBER.test(n)) return "§ " + n;
+  const article = ARTICLE_TAIL.exec(n);
+  return article ? (art || "Art. ") + article[1] : NO_PART_NAMED;
+}
+// A section's own title, or "" when the title says nothing the head does not (issue #262). Lovdata gives each section of
+// Grunnloven the title "§ 100", and the law graph gives an untitled article "Art 5": the head again, which is shown once.
+// A title that starts with "§" is not shown either ("§ 3-2. Vilkår" repeats the head). ogl_publish.api.section_own_title
+// keeps the same rule.
+// Only a section or an article has a head made from its number; a name made from a title ("Fond") is not compared.
+const OWN_NUMBER = number => { const n = String(number || ""), a = ARTICLE_TAIL.exec(n); return n.startsWith("art-") ? n.slice(4) : a ? a[1] : SECTION_NUMBER.test(n) ? n : null; };
+function sectionOwnTitle(number, title) {
+  const t = String(title || "").trim(), own = OWN_NUMBER(number);
+  if (!t || t.startsWith("§")) return "";
+  const bare = t.replace(/^(?:artikkel|art\.?)\s*/i, "").replace(/[.:]$/, "").trim();
+  return own !== null && bare.toLowerCase() === own.toLowerCase() ? "" : t;
 }
 // A section's head and title, as a reader names it.
 function sectionLabel(number, title, art) {
@@ -54,7 +132,9 @@ function sectionLabel(number, title, art) {
   }
   const said = /^(kapittel|vedlegg|del)\s+(\S+?)[.:]?(\s|$)/i.exec(t);
   if (said && said[2] === n) return t;   // a part whose number is a bare figure, titled "Kapittel 3. …": the title says what it is
-  return head + (t && !t.startsWith("§") ? " " + t : "");
+  const ownTitle = sectionOwnTitle(n, t);
+  if (head === NO_PART_NAMED) return ownTitle || head;
+  return head + (ownTitle ? " " + ownTitle : "");
 }
 function marked(snippet) {  // "[word]" from the API becomes <mark>word</mark>; everything is set as text
   const out = [];
@@ -101,6 +181,108 @@ function more(body, load) {
   button.addEventListener("click", async () => { button.disabled = true; await load(body.page.next_after, button); });
   return button;
 }
+// ---- the shared table (issue #302) -------------------------------------------------------------------------
+// One table for lists of rows a reader sorts and narrows: a caption, a header cell per column that sorts on a press, a text
+// field that narrows on what the columns say, and 50 rows at a time. A column is { head, value, number, cell }: value(row)
+// is what is sorted and searched, cell(row) what is shown when that is more than the value. Sorting is the reader's own
+// choice of order; nothing here scores or ranks. On a narrow screen each row is set as a small block, with the column's
+// head before each value (data-head), and the order is chosen in the head row as before. options: { id, label, hint, text, keep(row), extra, empty, sort, down, of }.
+const TABLE_ROWS = 50;
+function dataTable(caption, columns, rows, options) {
+  const o = options || {}, id = o.id || "tabell";
+  let sort = o.sort === undefined ? null : o.sort, down = !!o.down, page = 0, text = o.text || "";
+  const body = el("tbody"), count = el("p", { class: "soft count", role: "status" }), pager = el("p", { class: "pager" });
+  const field = el("input", { type: "search", id: id + "-filter", value: text, placeholder: o.hint || null, autocomplete: "off" });
+  const heads = columns.map((c, i) => el("th", { scope: "col", class: c.number ? "num" : null },
+    el("button", { type: "button", onclick: () => { if (sort === i) down = !down; else { sort = i; down = !!c.number; } page = 0; draw(); } }, c.head)));
+  const said = v => v === null || v === undefined || v === "" ? "–" : v;
+  function draw() {
+    const needle = text.trim().toLowerCase();
+    let seen = o.keep ? rows.filter(o.keep) : rows;
+    if (needle) seen = seen.filter(r => columns.some(c => String(c.value(r) === null || c.value(r) === undefined ? "" : c.value(r)).toLowerCase().includes(needle)));
+    if (sort !== null) {
+      const c = columns[sort];
+      seen = [...seen].sort((a, b) => { const x = c.value(a), y = c.value(b);   // a row without the value comes last, whichever way the column is ordered
+        if (x === null || x === undefined || x === "") return 1; if (y === null || y === undefined || y === "") return -1;
+        return (down ? -1 : 1) * (c.number ? x - y : String(x).localeCompare(String(y), "nb")); });
+    }
+    heads.forEach((h, i) => h.setAttribute("aria-sort", sort === i ? (down ? "descending" : "ascending") : "none"));
+    const pages = Math.max(1, Math.ceil(seen.length / TABLE_ROWS)); if (page >= pages) page = 0;
+    body.replaceChildren(...seen.slice(page * TABLE_ROWS, (page + 1) * TABLE_ROWS).map(r => el("tr", {}, columns.map((c, i) =>
+      el(i ? "td" : "th", { scope: i ? null : "row", class: c.number ? "num" : null, "data-head": i ? c.head : null }, c.cell ? c.cell(r) : c.number ? said(c.value(r) === null || c.value(r) === undefined ? null : number(c.value(r))) : said(c.value(r)))))));
+    if (!seen.length) body.append(el("tr", {}, el("td", { colspan: columns.length }, o.empty || "Ingen rader passer.")));
+    count.replaceChildren(number(seen.length) + " av " + number(o.of === undefined ? rows.length : o.of) + " rader");   // "of" is the whole list when the rows given are already a part of it
+    pager.replaceChildren(...(pages > 1 ? [el("button", { type: "button", disabled: page === 0 ? "" : null, onclick: () => { page--; draw(); } }, "Forrige"),
+      " Side " + (page + 1) + " av " + pages + " ", el("button", { type: "button", disabled: page >= pages - 1 ? "" : null, onclick: () => { page++; draw(); } }, "Neste")] : []));
+  }
+  field.addEventListener("input", () => { text = field.value; page = 0; draw(); });
+  const node = el("div", { class: "datatable" }, el("div", { class: "tablebar" }, el("label", { for: id + "-filter" }, o.label || "Avgrens", field), o.extra || null, count),
+    el("div", { class: "figures-wrap" }, el("table", { class: "rows" }, el("caption", {}, caption), el("thead", {}, el("tr", {}, heads)), body)), pager);
+  node.redraw = () => { page = 0; draw(); };
+  draw();
+  return node;
+}
 function show(...nodes) { view.replaceChildren(...nodes.flat(4).filter(n => n !== null && n !== undefined && n !== false)); }
-function fail(error) { show(el("p", { class: "error", role: "alert" }, "Det gikk ikke: " + error.message)); foot(null); }
+// A view that could not be made is a view too: it has a heading, so the tab and a screen reader say that it failed.
+function fail(error) { show(el("h1", { class: "small" }, "Det gikk ikke"), el("p", { class: "error", role: "alert" }, error.message)); foot(null); }
 
+// Whether a law or regulation was in force on the day of Lovdata's pack (issue #255). The build reads Lovdata's own field
+// "I kraft fra" against that day (ogl_publish.inforce); the page says what the field says, with the day, and adds nothing.
+// A law that is passed and not in force is never shown as current law without these words beside it.
+const IT = { law: ["loven", "Loven"], forskrift: ["forskriften", "Forskriften"] };
+const itOf = d => IT[d.kind] || ["dokumentet", "Dokumentet"];
+const kindOfId = id => String(id || "").startsWith("law:") ? "law" : "forskrift";
+function inForceTag(state, next, kind) {
+  if (state === "not_in_force") return el("span", { class: "tag warn" }, (kind === "law" ? "Vedtatt, ikke i kraft" : "Ikke i kraft") + (next ? " før " + day(next) : ""));
+  if (state === "in_force_in_part") return el("span", { class: "tag warn" }, "Bare delvis i kraft");
+  return null;
+}
+function inForceNote(d) {
+  const [it, It] = itOf(d);
+  const field = d.date_in_force_raw ? ["Lovdata oppgir «I kraft fra: ", d.date_in_force_raw, "»."] : ["Lovdata oppgir ingen dato for ikrafttredelse."];
+  const asOf = d.in_force_as_of ? " per " + day(d.in_force_as_of) : "";
+  if (d.in_force_state === "not_in_force") {
+    return el("div", { class: "note", role: "note", id: "ikraft" },
+      el("strong", {}, (d.kind === "forskrift" ? "Forskriften er fastsatt, men var ikke i kraft" : "Loven er vedtatt, men var ikke i kraft") + asOf + ". "),
+      d.in_force_next ? It + " trer i kraft " + day(d.in_force_next) + ". " : "Dataene har ingen dato for når " + it + " trer i kraft. ", field,
+      " Teksten var derfor ikke gjeldende rett da dataene ble hentet.");
+  }
+  if (d.in_force_state === "in_force_in_part") {
+    return el("div", { class: "note", role: "note", id: "ikraft" }, el("strong", {}, "Bare deler av " + it + " var i kraft" + asOf + ". "),
+      "Neste del trer i kraft " + day(d.in_force_next) + ". ", field, " Dataene sier ikke hvilke paragrafer som er i kraft.");
+  }
+  if (d.in_force_state === "in_force_open") {
+    return el("p", { class: "soft", id: "ikraft" }, field, " Feltet sier også at noen skal bestemme når deler av " + it + " trer i kraft, og dataene sier ikke om alle deler er satt i kraft.");
+  }
+  return d.date_in_force_raw ? el("p", { class: "soft", id: "ikraft" }, field) : null;
+}
+// A law not in force that says in its own words that it repeals another: the new forvaltningslov and the one of 1967.
+// Only the build's OPPHEVER references to a whole document are used; nothing is called repealed before it is.
+function repealNotes(d) {
+  const [it] = itOf(d);
+  const named = x => link("document/" + enc(x.id), docName(x.title, x.short_title) + " (" + citeId(x.id) + ")");
+  const out = [];
+  if (d.will_be_repealed_by) {
+    const by = d.will_be_repealed_by;
+    out.push(el("div", { class: "note", role: "note", id: "ny-lov" },
+      el("strong", {}, (by.length === 1 ? "En ny " + (kindOfId(by[0].id) === "law" ? "lov" : "forskrift") + " som etter sin egen tekst opphever denne, er vedtatt, men ikke i kraft: "
+        : "Nye regler som etter sin egen tekst opphever denne, er vedtatt, men ikke i kraft: ")),
+      by.map((x, i) => [i ? ", " : "", named(x), x.in_force_next ? " (trer i kraft " + day(x.in_force_next) + ")" : " (dataene har ingen dato for når den trer i kraft)"]), ". ",
+      d.in_force_state === "in_force" ? "Til da er det denne " + it + " som er i kraft, ifølge Lovdatas data" + (d.in_force_as_of ? " per " + day(d.in_force_as_of) : "") + "." : ""));
+  }
+  if (d.will_repeal) {
+    out.push(el("p", { id: "opphever" }, el("span", { class: "tag draft" }, "Opphever"), " Når " + it + " trer i kraft, opphever den etter sin egen tekst ",
+      d.will_repeal.map((x, i) => [i ? ", " : "", named(x)]), ". Til da står " + (d.will_repeal.length === 1 ? "den" : "de") + " i Lovdatas data over gjeldende regler."));
+  }
+  return out.length ? el("div", {}, out) : null;
+}
+// Lovdata's link goes to another document, but the words beside it name none, and the document it stands in has a
+// section with the same number (issue #313). A mark: the link is shown as Lovdata has it.
+function ownNumberNote(row) {
+  return row.own_section_number == null ? null : el("div", { class: "soft" }, el("span", { class: "tag warn" }, "Merket lenke"),
+    "Henvisningen følger Lovdatas lenke. Ordene rett ved lenken nevner ingen annen lov eller forskrift, og ", docName(row.from_document_title, row.from_document_short_title),
+    " har selv en " + sectionHead(row.own_section_number) + ". Lenken kan gå til feil dokument. Den er merket, ikke rettet.");
+}
+// Where Lovdata's link stands when it is outside the document's sections (issue #312). Remarks explain a regulation and do not bind.
+const placeWords = row => row.place === "remarks" ? " · står i merknadene til dokumentet, som forklarer det og ikke er en del av reglene"
+  : row.place ? " · står utenfor paragrafene, for eksempel i innledningen, en delegering eller et vedlegg" : "";

@@ -1,0 +1,369 @@
+{
+ "what_this_is": "The needs the reports name, each with where it is written, what would show it is met, and which test checks it. A catalogue for the QA session, not a claim that a need is met.",
+ "generated_by": {
+  "agent": "Claude Code",
+  "model": "claude-opus-5-5",
+  "date": "2026-12-21",
+  "how": "typed from full-text reading of the reports"
+ },
+ "review_status": "unreviewed",
+ "reviewed_by": null,
+ "quote_and_summary": "quote is verbatim from the report; summary is our English wording of what it says.",
+ "how_checked": {
+  "automated": "pytest, no packs needed",
+  "lab": "run_report_requirements.py on a full law graph",
+  "persona": "a person or browser session does the task on the live portal",
+  "manual": "a reviewer reads the record"
+ },
+ "requirements": [
+  {
+   "id": "R-01",
+   "need": "One overview of the duties the state lays on kommuner, built from the law text.",
+   "sources": [
+    {
+     "report": "Riksrevisjonen Dokument 3:15 (2025-2026)",
+     "where": "ch. 12.6.2, p. 94",
+     "quote": "det ikke foreligger noen totaloversikter, eller lignende, for lover, krav, normer, mv. som kommunene står overfor"
+    },
+    {
+     "report": "Innst. 53 S (2026-2027)",
+     "where": "p. 4 (PDF)",
+     "quote": "har ikke en samlet oversikt over kravene kommunene må følge"
+    },
+    {
+     "report": "NOU 2026: 1",
+     "where": "ch. 6.4",
+     "quote": "Det finnes ingen samlet oversikt over hvilke oppgaver kommunesektoren har"
+    },
+    {
+     "report": "Menon 46/2022, Status i norske kommuner",
+     "where": "ch. 11.2, p. 120",
+     "quote": "en pedagogisk og systematisert oversikt over alle lover og lovkrav"
+    }
+   ],
+   "acceptance": [
+    "The duty reader runs over all current laws and states how many laws and sections it read and left out.",
+    "Every Menon 2022 indicator with a stated section is found in the graph as exactly one section.",
+    "The share of those sections the duty reader marks is reported with a 95 per cent interval."
+   ],
+   "checked_by": "lab",
+   "tests": [
+    "run_report_requirements.py: indicators[].graph_status, indicators[].duty_candidate",
+    "tests/test_report_requirements.py::test_runner_on_a_hand_made_graph"
+   ],
+   "issues": [
+    122,
+    214,
+    232
+   ],
+   "state_today": "partly: reader exists, no overview in the portal yet"
+  },
+  {
+   "id": "R-02",
+   "need": "Each requirement traces to the section it stands in, to an indicator and to a data source.",
+   "sources": [
+    {
+     "report": "Menon 46/2022, Status i norske kommuner",
+     "where": "table 7.1 and ch. 4-7",
+     "summary": "paragraph -> indicator -> data source, 40 indicators in 11 areas"
+    }
+   ],
+   "acceptance": [
+    "All 40 fixture rows have a reference kind, a place in the report and a data source.",
+    "Every section reference parses to a Lovdata law or regulation id."
+   ],
+   "checked_by": "automated",
+   "tests": [
+    "tests/test_report_requirements.py::test_every_indicator_is_traceable",
+    "tests/test_report_requirements.py::test_every_reference_parses"
+   ],
+   "issues": [
+    232,
+    233
+   ],
+   "state_today": "fixture done"
+  },
+  {
+   "id": "R-03",
+   "need": "Requirements that stand outside law and regulation are kept apart and never shown as a legal duty.",
+   "sources": [
+    {
+     "report": "Menon 143/2026",
+     "where": "p. 14",
+     "summary": "18 of the 40 requirements stand in neither law nor regulation"
+    },
+    {
+     "report": "NOU 2026: 1",
+     "where": "ch. 4.3.3",
+     "summary": "KS counted over 400 guides aimed at kommuner in 2023"
+    }
+   ],
+   "acceptance": [
+    "A fixture row whose reference kind is guideline, expectation or unstated carries no section reference.",
+    "The runner reports such rows as 'no section stated', never as found or missing."
+   ],
+   "checked_by": "automated",
+   "tests": [
+    "tests/test_report_requirements.py::test_rows_outside_law_have_no_section"
+   ],
+   "issues": [
+    214,
+    216
+   ],
+   "state_today": "fixture done"
+  },
+  {
+   "id": "R-04",
+   "need": "A duty that moved to a new law is not silently counted as current.",
+   "sources": [
+    {
+     "report": "Menon 46/2022, Status i norske kommuner",
+     "where": "table 7.1",
+     "summary": "cites barnevernloven 1992 and the 2006 regulation to opplæringslova, both replaced since"
+    }
+   ],
+   "acceptance": [
+    "A reference to a replaced law resolves with status not_in_current_laws, and the runner reports it as document_not_in_graph, never as found."
+   ],
+   "checked_by": "automated",
+   "tests": [
+    "tests/test_report_requirements.py::test_replaced_laws_are_flagged"
+   ],
+   "issues": [
+    232
+   ],
+   "state_today": "checked"
+  },
+  {
+   "id": "R-05",
+   "need": "Our own count of duties can be set beside the counts others have made, with what each left out.",
+   "sources": [
+    {
+     "report": "Riksrevisjonen Dokument 3:15 (2025-2026)",
+     "where": "ch. 12.6.2, p. 94"
+    },
+    {
+     "report": "NOU 2026: 1",
+     "where": "ch. 3.1.2"
+    },
+    {
+     "report": "Menon 46/2022, Status i norske kommuner",
+     "where": "p. 18 and footnote 2"
+    }
+   ],
+   "acceptance": [
+    "Each outside count states its value, its source and what it left out.",
+    "The runner prints our candidate count next to them; it never says one is right."
+   ],
+   "checked_by": "automated",
+   "tests": [
+    "tests/test_report_requirements.py::test_external_counts_are_well_formed"
+   ],
+   "issues": [
+    122,
+    214
+   ],
+   "state_today": "fixture done"
+  },
+  {
+   "id": "R-06",
+   "need": "Show how far kommuner meet each duty, where a public figure exists.",
+   "sources": [
+    {
+     "report": "Menon 46/2022, Status i norske kommuner",
+     "where": "summary, p. 6 (PDF 7)",
+     "quote": "Gjennomsnittet og median utgjør litt over 80 prosent"
+    },
+    {
+     "report": "Menon 46/2022, Status i norske kommuner",
+     "where": "ch. 5, p. 65 (PDF 66)",
+     "quote": "36,7 prosent oppgir at de ikke bruker tid på tilsynet"
+    }
+   ],
+   "acceptance": [
+    "For each KOSTRA indicator in the fixture, the portal names the table and shows the kommune's figure.",
+    "Persona task: a kommunedirektør finds byggtilsyn (pbl § 25-1) for their kommune and sees the KOSTRA figure and its year."
+   ],
+   "checked_by": "persona",
+   "tests": [
+    "docs/lab/2026-12-21-acceptance-tests-from-the-reports.md, task P-2"
+   ],
+   "issues": [
+    233
+   ],
+   "state_today": "counts for the whole country in a lab run; nothing on the portal"
+  },
+  {
+   "id": "R-07",
+   "need": "Show who supervises each duty and what they can do if it is not met.",
+   "sources": [
+    {
+     "report": "Riksrevisjonen Dokument 3:15 (2025-2026)",
+     "where": "ch. 5.8"
+    },
+    {
+     "report": "Menon 46/2022, Status i norske kommuner",
+     "where": "ch. 11",
+     "summary": "compliance was 68 per cent for supervision requirements and 65 per cent for planning requirements"
+    }
+   ],
+   "acceptance": [
+    "For a sample of duty sections, the graph links to the section that gives a supervision power, or says none was found."
+   ],
+   "checked_by": "lab",
+   "tests": [
+    "not written yet"
+   ],
+   "issues": [
+    234
+   ],
+   "state_today": "not built"
+  },
+  {
+   "id": "R-08",
+   "need": "Show the reporting duties a kommune has, so 'tell us once' can be checked.",
+   "sources": [
+    {
+     "report": "Menon 143/2026",
+     "where": "measure 20, table 3-2",
+     "summary": "measure 20: «Tell oss en gang» in state reporting"
+    }
+   ],
+   "acceptance": [
+    "The register of reporting duties lists the source for each and whether the same figure is asked for twice."
+   ],
+   "checked_by": "lab",
+   "tests": [
+    "not written yet"
+   ],
+   "issues": [
+    235
+   ],
+   "state_today": "not built"
+  },
+  {
+   "id": "R-09",
+   "need": "Before a rule is changed, show every other provision that refers to it.",
+   "sources": [
+    {
+     "report": "Menon 143/2026",
+     "where": "table 3-2, appendix C",
+     "summary": "13 candidate changes to law and regulation"
+    },
+    {
+     "report": "Innst. 53 S (2026-2027)",
+     "where": "p. 4 (PDF)",
+     "summary": "the state has no arrangement to see the combined burden of state requirements"
+    }
+   ],
+   "acceptance": [
+    "Every Menon 2026 candidate with a section resolves; the runner gives the number of laws and regulations that refer to it."
+   ],
+   "checked_by": "lab",
+   "tests": [
+    "run_report_requirements.py: candidates[].referring_totals"
+   ],
+   "issues": [
+    216
+   ],
+   "state_today": "runner done, needs the full graph"
+  },
+  {
+   "id": "R-10",
+   "need": "Impact assessments can see alternatives and the kommuner they touch.",
+   "sources": [
+    {
+     "report": "DFØ-rapport 2017:1 and 2025:1 on utredningsinstruksen",
+     "where": "2017:1 and 2025:1",
+     "summary": "alternatives not assessed in 71 per cent (2015) and 65 per cent (2023) of cases"
+    }
+   ],
+   "acceptance": [
+    "Persona task: a ministry adviser drafting a change finds the affected sections, the kommuner hit and the cost tables in under 10 minutes."
+   ],
+   "checked_by": "persona",
+   "tests": [
+    "docs/lab/2026-12-21-acceptance-tests-from-the-reports.md, task P-4"
+   ],
+   "issues": [
+    216,
+    219
+   ],
+   "state_today": "not built"
+  },
+  {
+   "id": "R-11",
+   "need": "Terms used in law are defined once and reused.",
+   "sources": [
+    {
+     "report": "Danish evaluation of digitaliseringsklar lovgivning (May 2025)",
+     "where": "ch. 4",
+     "quote": "begrebsmæssig sammenhæng"
+    }
+   ],
+   "acceptance": [
+    "A register of legal definitions links each term to the section that defines it."
+   ],
+   "checked_by": "lab",
+   "tests": [
+    "not written yet"
+   ],
+   "issues": [
+    217
+   ],
+   "state_today": "not built"
+  },
+  {
+   "id": "R-12",
+   "need": "Anything a model wrote is shown as such and never decides.",
+   "sources": [
+    {
+     "report": "AGENTS.md rule 4",
+     "where": "repo"
+    },
+    {
+     "report": "EU AI Act",
+     "where": "see issue #220"
+    }
+   ],
+   "acceptance": [
+    "Every generated record carries generated_by and review_status; the portal marks it as AI."
+   ],
+   "checked_by": "automated",
+   "tests": [
+    "tests/test_duties.py checks review_status on the duty reader's records"
+   ],
+   "issues": [
+    220
+   ],
+   "state_today": "rule merged (PR 203)"
+  },
+  {
+   "id": "R-13",
+   "need": "Gains are measured, not claimed.",
+   "sources": [
+    {
+     "report": "Menon 143/2026",
+     "where": "ch. 3"
+    },
+    {
+     "report": "Danish evaluation of digitaliseringsklar lovgivning (May 2025)",
+     "where": "summary",
+     "summary": "outcome measures were self-assessed"
+    }
+   ],
+   "acceptance": [
+    "Each pilot measure has a baseline, a figure and a date before any gain is claimed."
+   ],
+   "checked_by": "manual",
+   "tests": [
+    "#219 plan"
+   ],
+   "issues": [
+    198,
+    219
+   ],
+   "state_today": "not built"
+  }
+ ]
+}
