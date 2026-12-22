@@ -3,7 +3,7 @@
     python -m kor duties --out DIR
 
 Reads every published duty in Kommunalt rapporteringsregister from Brønnøysundregistrene's open API (one request), the name of
-each body that owns one from Enhetsregisteret (one request per body, about 14, by the address the register gives), and the licence
+each body that owns one from Enhetsregisteret (one request per body, about 14, by its organisation number), and the licence
 from Brønnøysundregistrene's own entry for the register in Felles datakatalog (one query). Writes ``kor_duties.jsonl``,
 ``kor_legal_links.jsonl`` and ``kor.manifest.json``. The links file has the shape ``core/ontology/lab/run_asserted.py`` reads.
 
@@ -19,7 +19,9 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -30,6 +32,7 @@ from typing import Any, Callable
 
 from . import __version__, duties
 
+PAUSE_SECONDS = 0.2  # between two bodies asked for in Enhetsregisteret
 UNIT = "https://data.brreg.no/enhetsregisteret/api/enheter/"
 SPARQL = "https://sparql.fellesdatakatalog.digdir.no/"
 REGISTER_PAGE = "https://data.brreg.no/kommunalt-rapporteringsregister/oppslag/rapporteringsplikter"
@@ -62,8 +65,14 @@ def http_json(address: str, timeout: float = 60.0) -> dict:
         raise SourceError(f"{address} could not be read: {type(error).__name__}: {error}") from error
 
 
-def name_of(number: str, get: Callable[[str], dict]) -> str | None:
-    """A body's name in Enhetsregisteret, or None when that register says it has no such body: one that is gone must not stop every build."""
+def name_of(number: str, get: Callable[[str], dict], pause: float = 0.0) -> str | None:
+    """A body's name in Enhetsregisteret, or None when that register says it has no such body: one that is gone must not stop every build.
+
+    What is not an organisation number (nine digits) is not asked for: it is text from another register, and it would go into an address.
+    """
+    if not re.fullmatch(r"[0-9]{9}", number):
+        return None
+    time.sleep(pause)
     try:
         return get(UNIT + number).get("navn")
     except NotFound:
@@ -84,13 +93,13 @@ def read_licence(get: Callable[[str], dict]) -> dict[str, Any]:
     return {**said, "claimed": None, "evidence": f"No entry by Brønnøysundregistrene that states NLOD 2.0 for the register was found. Found: {stated}"}
 
 
-def run(out: Path, get: Callable[[str], dict] = http_json, retrieved_at: str | None = None) -> dict:
+def run(out: Path, get: Callable[[str], dict] = http_json, retrieved_at: str | None = None, pause: float = 0.0) -> dict:
     retrieved_at = retrieved_at or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     items = (get(duties.API).get("_embedded") or {}).get("rapporteringsplikter")
     if not isinstance(items, list):
         raise SourceError(f"{duties.API} did not answer with a list of duties")
     readable = [i for i in items if isinstance(i, dict) and i.get("uuid") and i.get("navn")]
-    names = {number: name_of(number, get) for number in sorted({duties.owner_number(i) for i in readable} - {None})}
+    names = {number: name_of(number, get, pause) for number in sorted({duties.owner_number(i) for i in readable} - {None})}
     licence = read_licence(get)
     records, links = [], []
     for item in readable:
@@ -144,7 +153,7 @@ def main(argv: list[str] | None = None) -> int:
     one.add_argument("--retrieved-at")
     args = parser.parse_args(argv)
     try:
-        manifest = run(args.out, retrieved_at=args.retrieved_at)
+        manifest = run(args.out, retrieved_at=args.retrieved_at, pause=PAUSE_SECONDS)
     except (SourceError, OSError) as error:
         print(f"error: {error}", file=sys.stderr)
         return 2

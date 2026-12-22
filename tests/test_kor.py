@@ -116,6 +116,19 @@ def test_a_register_of_bodies_that_does_not_answer_stops_the_run(tmp_path: Path)
     assert not list(tmp_path.iterdir())
 
 
+def test_what_is_not_an_organisation_number_is_not_asked_for(tmp_path: Path):
+    whole, asked = source([item(), item("u-2", virksomhet={"organisasjonsnummer": "../roller?x=1"})]), []
+    manifest = run(tmp_path, lambda address: asked.append(address) or whole(address))
+    assert [a for a in asked if a.startswith(UNIT)] == [UNIT + "999999999"] and manifest["owners_not_found_in_enhetsregisteret"] == ["../roller?x=1"]
+
+
+def test_there_is_a_pause_before_each_body(monkeypatch: pytest.MonkeyPatch, tmp_path: Path):
+    waited: list[float] = []
+    monkeypatch.setattr("kor.__main__.time.sleep", waited.append)
+    run(tmp_path, source([item(), item("u-2", virksomhet={"organisasjonsnummer": "888888888"})]), pause=0.2)
+    assert waited == [0.2, 0.2]
+
+
 def test_finding_no_body_at_all_and_a_duty_with_no_owner_are_failures(tmp_path: Path):
     whole = source([item()])
     def nobody(address: str) -> dict:
@@ -180,6 +193,28 @@ def test_a_register_that_was_not_read_whole_stops_the_build(tmp_path: Path, monk
     monkeypatch.setattr(kor, "FEWEST_DUTIES", 40)
     with pytest.raises(BuildFailed, match="2 duties; at least 40"):
         make_build(tmp_path).write(tmp_path / "builds")
+
+
+@pytest.mark.parametrize("verified", [True, False])
+def test_the_attribution_says_so_when_the_licence_was_not_read(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, verified: bool):
+    """The command line sets the inputs; the build is stopped as soon as it has them."""
+    from ogl_publish import __main__ as cli
+    seen: list = []
+
+    def stop(inputs):
+        seen.extend(inputs)
+        raise KeyboardInterrupt
+    make_build(tmp_path)
+    if not verified:
+        for name in kor.INPUTS[:1]:
+            text = (tmp_path / f"{name}.jsonl").read_text("utf-8")
+            (tmp_path / f"{name}.jsonl").write_text(text.replace('"licence_verified": true', '"licence_verified": false'), "utf-8")
+    monkeypatch.setattr(cli, "Build", stop)
+    given = {"--corpus-graph": "graph.json", "--laws": "laws.tar.bz2", "--forskrifter": "regs.tar.bz2", "--duties": "duties.jsonl", "--kor-duties": "kor_duties.jsonl", "--kor-links": "kor_links.jsonl"}
+    with pytest.raises(KeyboardInterrupt):
+        cli.main(["build", *(part for option, name in given.items() for part in (option, str(tmp_path / name))), "--out", str(tmp_path / "builds")])
+    of_kor = [i for i in seen if i.name in kor.INPUTS]
+    assert len(of_kor) == 2 and all(i.licence_verified is verified and ("ikke bekreftet" in i.attribution) is not verified for i in of_kor)
 
 
 def test_a_licence_flag_the_records_do_not_carry_stops_the_build(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):

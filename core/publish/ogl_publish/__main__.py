@@ -96,7 +96,7 @@ def _build(args: argparse.Namespace) -> int:
         licence, verified = kor.licence_of(args.kor_duties)
         for name, path in ((kor.DUTIES, args.kor_duties), (kor.LINKS, args.kor_links)):
             inputs.append(Input(name=name, path=str(path), source="brreg-kor", licence=licence, licence_verified=verified,
-                                attribution=KOR, content_sha256=kor.records_sha256(path), sha256_covers=kor.COVERS))
+                                attribution=KOR if verified else KOR + ". Lisensen for dette datasettet er ikke bekreftet av utgiveren.", content_sha256=kor.records_sha256(path), sha256_covers=kor.COVERS))
         steps.append(kor.run)
     if args.rundskriv_comments:
         # Helsedirektoratet's comments to the sections of the laws it publishes "med kommentarer". The directorate states NLOD for
