@@ -11,7 +11,7 @@ related:
 
 # Failure-mode test batteries
 
-PR 239 turned what the supervisory reports ask for into acceptance tests (R-01 to R-13, persona tasks P-1 to P-5). This note does the other half. It looks at how systems like ours have failed: rules as code, legal knowledge graphs, legal AI, statistics joins and public web services. Each documented failure becomes a test battery the QA session can run. The catalogue is `core/ontology/lab/failure_batteries/catalogue.json` (F-01 to F-19, in batteries B-1 to B-8). An AI session wrote it, and it is marked `unreviewed`.
+PR 239 turned what the supervisory reports ask for into acceptance tests (R-01 to R-13, persona tasks P-1 to P-5). This note does the other half. It looks at how systems like ours have failed: rules as code, legal knowledge graphs, legal AI, statistics joins and public web services. Each documented failure becomes a test battery the QA session can run. The catalogue is `core/ontology/lab/failure_batteries/catalogue.json` (F-01 to F-20, in batteries B-1 to B-8). An AI session wrote it, and it is marked `unreviewed`.
 
 ## What the cases teach, in one line each
 
@@ -36,6 +36,7 @@ PR 239 turned what the supervisory reports ask for into acceptance tests (R-01 t
 | F-17 | Profiling with opaque models and protected traits | SyRI (2020); Dutch tax authority fined EUR 2.75 m for using nationality | Privacy checks before telemetry (#258) |
 | F-18 | Third-party calls leak what is read | AGENTS.md rule 9 | Network list per route |
 | F-19 | EEA law in a blind spot | NAV's EEA case: NOU 2020:9 Blindsonen; Innst. 278 S (2020-2021) | A section governed by EEA law says so |
+| F-20 | A source is named and cannot be opened | Our own portal, 22 Dec 2026: a change with no link to its regulation; 220 of 611 form addresses dead (#424) | Every source is in the view, and its link works |
 
 Three findings came from probing the code, not from the literature:
 
@@ -77,9 +78,11 @@ The batteries do not depend on each other. Give each to its own subagent with th
 - `grep -rn "or 0\|, 0)" core/connectors/ssb_pxweb` and read each hit: may an SSB status symbol become 0 there?
 - On the portal, open Bærum (3201), Ålesund (1508) and Haram (1580). Pass: series with no false zero before 2024, no year counted twice, and each figure names table, year and when it was fetched.
 
-**B-7 Everyone can use it** (F-15, F-16). Live portal, 375 px and desktop.
+**B-7 Everyone can use it** (F-15, F-16, F-20). Live portal, 375 px and desktop.
 - For each route (kommune page, section page, lab, forms, search): keyboard-only walk, visible focus, table headers with scope, text for icons, `lang="nb"`, contrast; run axe-core in the browser session and report the count per route.
   `node scripts/accessibility_check.mjs ADDRESS --axe axe.min.js` does this for every route (#257). Contrast that axe-core cannot decide is measured from the picture the browser draws (#390); a person still has to look at what it lists as "to look at".
+- Every source can be opened (the owner's standing order, 22 Dec 2026): run on **every** pull request that touches the page, and after every deploy.
+  `node scripts/source_links.mjs ADDRESS --links links.json` looks at every route and opens the windows in Utforsk. `links.json` is the input of the link checker; give its result back with `--status FILE`, and a dead link shown as working is a fault. Links to lovdata.no are compared with the build's own addresses and never fetched.
 - Scan rendered text for ids (`law:`, `section:`, `kommune_duty:`), all-caps codes and underscores (#224, #226).
 
 **B-8 No person exposed** (F-17, F-18). Repository and live portal.
