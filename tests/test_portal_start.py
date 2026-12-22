@@ -120,3 +120,31 @@ def test_the_start_search_is_wired_through_the_page_and_no_part_hands_el_a_handl
     assert 'form.addEventListener("submit", event => { event.preventDefault();' in HOME
     for part in SRC.glob("*.js"):
         assert not re.findall(r"\bon(?!click\b)[a-z]+: (?:event|\(\)|async|[a-z]+ =>)", part.read_text("utf-8")), part.name
+
+
+def test_the_start_pages_boxes_are_styled_only_inside_the_start_pages_grid():
+    """"section.group" is also the lists on a section page, the KOSTRA view and Lovlab. A rule on the bare
+    class would box those too, so every rule for the start page's groups starts from ".groups"."""
+    css = (SRC / "styles.css").read_text("utf-8")
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    selectors = [s.strip() for block in re.findall(r"([^{}]+)\{", css) for s in block.split(",")]
+    bare = [s for s in selectors if re.search(r"(?<![\w-])\.group(?![\w-])", s) and ".groups " not in s and s != "section.group:focus"]
+    assert bare == [], bare
+    for other in ("explorer.js", "kostra.js", "lab.js"):
+        assert 'class: "group"' in (SRC / other).read_text("utf-8"), other + " no longer uses the name; the note in styles.css is out of date"
+
+
+def test_the_count_on_the_laws_page_is_not_called_in_force():
+    """The build's count of documents holds those that are passed and not in force, so the page does not
+    put "gjeldende" on the figure, and it says what is counted."""
+    view = FRONT[FRONT.index("async function lawsView()"):FRONT.index("\n}\n", FRONT.index("async function lawsView()"))]
+    line = next(row for row in view.splitlines() if "number(rows.document)" in row)
+    assert "gjeldende" not in line and "også de som er vedtatt og ikke trådt i kraft" in line
+
+
+def test_the_pages_search_field_has_a_name_of_its_own():
+    """The header's field and the page's field stand on one screen and do not work alike, so they are not
+    given one name."""
+    header = re.search(r'<label for="q">([^<]+)</label>', (SRC / "page.html").read_text("utf-8")).group(1)
+    page = re.search(r'el\("label", \{ for: id \}, "([^"]+)"\)', FRONT).group(1)
+    assert page != header and page == "Finn en lov, en paragraf eller et ord"

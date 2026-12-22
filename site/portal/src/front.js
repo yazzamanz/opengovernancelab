@@ -120,7 +120,7 @@ function taskGroups(tasks, first) {
 function startSearch(id, examples) {
   const field = el("input", { type: "search", id, autocomplete: "off", required: "", placeholder: "Søk i lover og forskrifter" });
   const form = el("form", { class: "startsearch", role: "search", "aria-label": "Søk fra denne siden" },
-    el("label", { for: id }, "Søk i gjeldende lover og sentrale forskrifter"), field, el("button", { type: "submit" }, "Søk"));
+    el("label", { for: id }, "Finn en lov, en paragraf eller et ord"), field, el("button", { type: "submit" }, "Søk"));
   form.addEventListener("submit", event => { event.preventDefault(); if (field.value.trim()) location.hash = "search/section/" + enc(field.value.trim()); });
   return [form,
     el("p", { class: "soft examples" }, "Prøv: ", examples.map(([hash, words], i) => [i ? " · " : "", link(hash, words)]))];
@@ -162,7 +162,7 @@ async function lawsView() {
   let body = null;
   try { body = await api("/build"); } catch (error) { body = null; }
   if (body) { const rows = Object.fromEntries(body.data.tables.map(t => [t.table, t.rows]));
-    counts.replaceChildren(number(rows.document) + " gjeldende lover og sentrale forskrifter med " + number(rows.section) + " paragrafer, lest fra Lovdatas åpne datasett. Et dokument som ikke er her, er ikke dermed opphevet."); }
+    counts.replaceChildren(number(rows.document) + " lover og sentrale forskrifter med " + number(rows.section) + " paragrafer, lest fra Lovdatas åpne datasett. Tallet er alle dokumentene i datagrunnlaget, også de som er vedtatt og ikke trådt i kraft; det står på dokumentet. Et dokument som ikke er her, er ikke dermed opphevet."); }
   foot(body);
 }
 
