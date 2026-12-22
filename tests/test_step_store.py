@@ -175,6 +175,20 @@ def test_a_step_that_starts_a_new_python_is_not_kept_and_never_stale(step, metho
     assert (step / "copy").read_text() == "changed"
 
 
+def test_a_place_on_pythons_path_that_is_no_file_is_no_ground(step):
+    """An editable install puts a placeholder on the path. A step that asks which packages there are looks for it as a file."""
+    asks = step / "code" / "asks.py"
+    asks.write_text("import sys, pathlib, importlib.metadata\nsys.path.append('__editable__.finder.__path_hook__')\n"
+                    "pathlib.Path(sys.argv[1]).write_text(str(len(list(importlib.metadata.distributions())) > 0))\n", "utf-8")
+    command = (str(asks), str(step / "x"))
+    first = run(step, out="x", command=command)
+    assert first.returncode == 0 and "not kept" not in first.stderr, first.stderr
+    assert "taken from the store" in run(step, out="x", command=command).stderr
+    # any other file that is asked for and is not there still leaves the step out
+    asks.write_text("import sys, pathlib\npathlib.Path(sys.argv[1]).write_text('x')\ntry:\n    open('gone')\nexcept OSError:\n    pass\n", "utf-8")
+    assert "not kept" in run(step, out="x", command=command).stderr
+
+
 def test_each_step_says_in_the_tally_whether_it_was_reused(step):
     def with_tally(store: str) -> None:
         subprocess.run([sys.executable, str(STORE), "--store", store, "--tally", str(step / "tally"), "--name", "a-step", "--out", str(step / "out"),

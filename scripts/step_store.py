@@ -139,6 +139,9 @@ def recorded(log: Path, made: list[Path], ignored: list[Path]) -> list[list[str]
     """[kind, path, checksum] of everything the step read. Raises NotKept when something it rests on cannot be told."""
     installed = tuple(str(Path(p)) + os.sep for p in {sys.prefix, sys.base_prefix, *(p for p in sys.path if "site-packages" in p)})
     own = {str(log)}
+    # Entries of Python's path that are not there, as the placeholder of an editable install. Python looks in them, for modules
+    # and for the packages there are, and finds nothing.
+    not_there = {os.path.abspath(p) for p in sys.path if not os.path.exists(p)}
     left_out = [str(p.absolute()) for p in made + ignored]
     wrote: set[str] = set()
     rests_on: dict[tuple[str, str], None] = {}
@@ -156,7 +159,7 @@ def recorded(log: Path, made: list[Path], ignored: list[Path]) -> list[list[str]
         if path.endswith(".pyc"):  # a module read from its compiled file: the source is what counts
             with contextlib.suppress(ValueError):
                 path = importlib.util.source_from_cache(path)
-        if path in own or path in wrote or path.startswith(installed + SYSTEM) or path + os.sep in installed:
+        if path in own or path in wrote or path in not_there or path.startswith(installed + SYSTEM) or path + os.sep in installed:
             continue
         if any(path == o or path.startswith(o + os.sep) for o in left_out):
             continue
