@@ -58,12 +58,20 @@ function chapterBlock(t) {
 }
 // What a service type's page leaves out. Which rundskriv are read in follows the build (issue #278): `commented` is the answer
 // about one section's comments, and is missing when the build has none.
+function readIn(commented) {
+  const inputs = commented.provenance.map(p => p.input);
+  const issuers = kept => [...new Set(commented.provenance.filter(p => p.input !== "helsedirektoratet_commentaries" && kept(p.input)).map(p => p.attribution.replace(/^Kilde: /, "")))];
+  const from = issuers(i => !STATEMENT_INPUTS.includes(i)), statementsFrom = issuers(i => STATEMENT_INPUTS.includes(i));
+  return (inputs.includes("helsedirektoratet_commentaries") ? "Helsedirektoratets kommentarer fra rundskriv «med kommentarer» står på siden til hver paragraf som har en. " : "")
+    + (from.length ? "Rundskriv og veiledere fra " + from.join(" og ") + " står på siden til paragrafer de nevner. " : "")
+    + (statementsFrom.length ? "Tolkningsuttalelser fra " + statementsFrom.join(" og ") + " står på siden til paragrafer de nevner. " : "");
+}
 function typeNotIncluded(bases, hasChapters, commented) {
   const laws = [...new Map(bases.map(b => [b.document_id, b])).values()];
   return el("p", { class: "soft" }, hasChapters ? "Ikke med her: paragrafene utenfor kapitlene som er listet nedenfor (" : "Ikke med: resten av loven (",
     laws.flatMap((b, i) => [i ? ", " : "", link("document/" + enc(b.document_id), "se hele " + docName(b.document_title, b.document_short_title))]),
     "), og rundskriv og veiledere, som ofte sier mest om hvordan kravene skal forstås. ",
-    commented ? "Helsedirektoratets kommentarer fra rundskriv «med kommentarer» står på siden til hver paragraf som har en. Andre rundskriv og veiledere er ikke lest inn."
+    commented ? readIn(commented) + "Andre rundskriv og veiledere er ikke lest inn."
       : "Rundskriv og veiledere er ikke lest inn.");
 }
 async function serviceTypeView(id) {

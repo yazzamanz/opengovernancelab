@@ -29,7 +29,7 @@ from urllib.parse import parse_qs, unquote
 from ogl_ontology.duties.kinds import CHAIN_LEVELS, KINDS, UNKNOWN
 from ogl_ontology.ids.citation import chapter_key, chapter_number, citation_names, match_names, read_citations
 
-from . import VERSION
+from . import VERSION, citedin
 from .store import manifest_of, open_readonly
 
 MAX_LIMIT = 200
@@ -1329,19 +1329,37 @@ COMMENTS_ARE = ("A comment is a directorate's own reading of a section, in its o
                "with no comment here may still be commented on elsewhere: in a veileder, a letter or another directorate's rundskriv.")
 
 
+# A build whose rows are not all tied by the publisher itself (issue #152).
+GUIDANCE_IS = ("A row with no comment is a page of a public body's rundskriv or veileder, or one of its letters of interpretation, that names the section. link_basis says how that is known: "
+               "publisher_link is the publisher's own link to the section, cited_in_text is a citation in the page's text that a program found and no "
+               "person has reviewed. Only citations that name their law are read, so a document may deal with the section and not be here. A page last "
+               "changed before the law took effect, or before the section got its number, is not tied to it; notes under regulations are not read, so "
+               "for a regulation a changed number is not seen. In a drawn sample of Udir's documents two AI readers found 38 of 40 ties right. What kind of document it is does not say whether it is binding.")
+COMMENTS_AND_GUIDANCE = {"link_class": "mixed", "review_status": "unreviewed", "method": f"{citedin.METHOD}, version {citedin.METHOD_VERSION}",
+                         "meaning": "the documents and comments are the publishers' own; link_class on each row says whether the publisher (asserted) or this project's program "
+                                    "(suggested, unreviewed) tied it to the section"}
+
+
+def comments_say(db: Any) -> tuple[dict[str, Any], tuple[str, ...]]:
+    """The class of statement and the caveats for the table ``rundskriv_comment``, by whether a program tied any of its rows."""
+    has_guidance = db.execute("SELECT 1 FROM \"rundskriv_comment\" WHERE link_class = 'suggested' LIMIT 1").fetchone()
+    return (COMMENTS_AND_GUIDANCE, (COMMENTS_ARE, GUIDANCE_IS)) if has_guidance else (ASSERTED, (COMMENTS_ARE,))
+
+
 def section_comments(request: Request) -> Answer:
-    """The directorates' comments to one section, in their own words."""
+    """The directorates' comments to one section, in their own words, and the documents that name it."""
     if not request.rows("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'rundskriv_comment'"):
         raise ApiError(404, "this build has no comments from rundskriv")
     request.one("section", request.path_args["id"])
-    rows = request.rows('SELECT * FROM "rundskriv_comment" WHERE section_id = ? ORDER BY issuer, rundskriv', (request.path_args["id"],))
-    return Answer(rows, ("rundskriv_comment",), statements=ASSERTED, caveats=(COMMENTS_ARE,))
+    rows = request.rows('SELECT * FROM "rundskriv_comment" WHERE section_id = ? ORDER BY issuer, rundskriv, id', (request.path_args["id"],))
+    statements, caveats = comments_say(request.db)
+    return Answer(rows, ("rundskriv_comment",), statements=statements, caveats=caveats)
 
 
 # The sections of one document that have a comment, in the order of the document: where each comment is, not its words.
-DOCUMENT_COMMENT_ROW = ('SELECT c.id, c.issuer, c.rundskriv, c.section_id, s.number AS section_number, s.title AS section_title, c.heading, '
+DOCUMENT_COMMENT_ROW = ('SELECT c.id, c.input, c.issuer, c.rundskriv, c.rundskriv_title, c.document_url, c.link_basis, c.section_id, s.number AS section_number, s.title AS section_title, c.heading, '
                         'c.comment_characters, c.last_changed, c.page_url, c.section_url FROM "rundskriv_comment" AS c JOIN "section" AS s ON s.id = c.section_id '
-                        'WHERE c.document_id = ? ORDER BY s.ordinal, c.issuer, c.rundskriv')
+                        'WHERE c.document_id = ? ORDER BY s.ordinal, c.issuer, c.rundskriv, c.id')
 
 
 def document_comments(request: Request) -> Answer:
@@ -1350,7 +1368,8 @@ def document_comments(request: Request) -> Answer:
         raise ApiError(404, "this build has no comments from rundskriv")
     request.one("document", request.path_args["id"])
     rows = request.rows(DOCUMENT_COMMENT_ROW, (request.path_args["id"],))
-    return Answer(rows, ("rundskriv_comment",), statements=ASSERTED, caveats=(COMMENTS_ARE,),
+    statements, caveats = comments_say(request.db)
+    return Answer(rows, ("rundskriv_comment",), statements=statements, caveats=caveats,
                   page={"comments": len(rows), "sections": len({r["section_id"] for r in rows})})
 
 
@@ -1682,6 +1701,11 @@ NORWEGIAN: dict[str, str] = {
     COMMENTS_ARE: ("En kommentar er et direktorats egen lesning av en paragraf, med direktoratets egne ord, fra et rundskriv «med kommentarer». "
                    "Den er knyttet til paragrafen med Lovdata-lenken direktoratet selv oppgir. Den er ikke loven og ikke dette prosjektets lesning. "
                    "En paragraf uten kommentar her kan likevel være kommentert andre steder: i en veileder, et brev eller et annet direktorats rundskriv."),
+    GUIDANCE_IS: ("En rad uten kommentar er en side i et rundskriv eller en veileder, eller en tolkningsuttalelse, som nevner paragrafen. link_basis sier hvordan vi vet det: publisher_link er "
+                  "utgiverens egen lenke til paragrafen, cited_in_text er en henvisning i teksten som et program har funnet og ingen har kontrollert. Bare "
+                  "henvisninger som nevner loven ved navn, er lest, så et dokument kan handle om paragrafen uten å stå her. En side som sist ble endret før loven "
+                  "trådte i kraft, eller før paragrafen fikk nummeret sitt, er ikke koblet til den. Noter under forskrifter er ikke lest, så for en forskrift er et "
+                  "endret nummer ikke fanget opp. I en trukket prøve fra Udirs dokumenter fant to KI-lesere 38 av 40 koblinger riktige. Hva slags dokument det er, sier ikke om det er bindende."),
     EXPLORE_IS: ("Utforsk viser et utsnitt av bygget som ett bilde: prosjektets utkast til tjenestetyper, paragrafene hver av dem bygger på, lovene "
                  "paragrafene står i, forskriftene som i hodet sitt oppgir en av disse paragrafene som hjemmel, henvisningene fra én av disse lovene til en "
                  "annen, og dokumentene med de siste endringene, med det hver forskrift blant dem er gitt med hjemmel i. Hver kobling er en som bygget har; "
@@ -1890,7 +1914,7 @@ ROUTES: tuple[Route, ...] = (
           (Param("kind", "law or forskrift; law when not given. The two were measured apart and are not added"), *PAGING),
           ("duty_candidate",)),
     Route("/v1/documents/{id}/duties", "The duty candidates of one law or regulation, in the order of its text", document_duties, PAGING, ("duty_candidate",)),
-    Route("/v1/sections/{id}/comments", "A directorate's own comments to a section, from its rundskriv 'med kommentarer' (issue #191)",
+    Route("/v1/sections/{id}/comments", "A directorate's own comments to a section, and the rundskriv, veiledere and letters of interpretation that name it (issues #191 and #152)",
           section_comments, (), ("rundskriv_comment",)),
     Route("/v1/documents/{id}/comments", "The sections of a document with a directorate's own comment, in the order of the document (issue #243)",
           document_comments, (), ("rundskriv_comment",)),

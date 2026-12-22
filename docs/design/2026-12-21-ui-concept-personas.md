@@ -3,7 +3,7 @@ title: "One product for seven personas: a UI concept for Lovgraf Norge on office
 type: design
 date: 2026-12-21
 status: proposed
-source: "the owner's request on 21 Dec 2026 ('optimize the user surfaces for the key personas; start with exploring the whole scope to make a total concept that makes sense'); a walk of every route of the live portal at 1920, 1440 and 375 px on 21 Dec 2026, and a read of the portal source, the persona research and the backlog, by a UI session (AI). No interviews and no user test."
+source: "the owner's request on 21 Dec 2026 ('optimize the user surfaces for the key personas; start with exploring the whole scope to make a total concept that makes sense'); a walk of every route of the live portal at 1920, 1440 and 375 px on 21 Dec 2026, and a read of the portal source, the persona research and the backlog, by a UI session (AI). No interviews and no user test.; the owner's word on the five working answers on 22 Dec 2026, as recorded by the UI session (PR #404)"
 related:
   issues: [159, 160, 161, 162, 163, 164, 181, 185, 201, 202, 226, 256, 257, 266, 267, 281, 296, 297, 298, 299, 300, 301, 302, 303, 304, 305, 306, 307, 308, 316, 318]
   prs: []
@@ -324,7 +324,7 @@ Each step ships alone, adds no dependency, and has a test for the behaviour it c
 
 Only D1 (one field on the service type rows) and C3 (one new file from a new source) change data; the others do not.
 
-**Order.** T1 comes first, because every later step is styled from its tokens. B2 comes next (a working answer, see the end of this note): it turns a failing persona task into a passing one. Then A1 to A5, the rest of B, C and D. A1 touches no colours and can go in beside T1.
+**Order.** T1 comes first, because every later step is styled from its tokens. B2 comes next (confirmed by the owner, see the end of this note): it turns a failing persona task into a passing one. Then A1 to A5, the rest of B, C and D. A1 touches no colours and can go in beside T1.
 
 Two things came up while the prototype was built on the build's own files, and are written into the steps they concern:
 
@@ -342,11 +342,11 @@ Two things came up while the prototype was built on the build's own files, and a
 
 A clickable prototype of the frame exists as a private page with the owner: the menu, the start page, the page template with its rail, the shared table, "Vis som" on every page, the KI block, day and night, and Utforsk as a force graph with its list. It is marked as a prototype on every page and holds only data from the build of 19.12.2026. It has no full-text search, Lovlab, law decision page, section history or report form.
 
-## Questions for the owner, with working answers
+## Questions for the owner, with the answers
 
-The answers below are **working answers from the operator session, pending the owner** (21 Dec 2026). They are not the owner's decisions; the owner can overrule each.
+The answers below began as working answers from the operator session (21 Dec 2026). On 22 Dec 2026 the owner told the UI session that made this change (PR #404; the same session that wrote this note on 21 Dec): "the working answers stand, keep going". This is that session's record of the owner's words, not the owner's own text.
 
-| Question | Working answer |
+| Question | Answer |
 |---|---|
 | Are the five menu names right: Lover, Tjenester, Kommune, Stortinget, Skjemaer? | Yes. |
 | May the count tiles leave the top of the start page for "Om dataene"? | Yes. The real counts of what is in view also stand in Utforsk's slim top bar. |

@@ -125,6 +125,35 @@
      "rules": "281c7ba99256529fd2f844fc2f7e85fa26135d5830caf5b4e4008342167df90f"
     }
    ]
+  },
+  "section_named_in_a_public_bodys_document": {
+   "rules_start_at": [
+    "Linker"
+   ],
+   "versions": [
+    {
+     "method_version": 1,
+     "rules": "c4c41f6198c7a55ec630ef31c4a92cca69e819a85987c1abfcd587ba77e949a3"
+    },
+    {
+     "method_version": 2,
+     "rules": "71a0ec67d11338b8ca0b1240eae01d9efbd32f53f0c2b05af3d695149e540080"
+    },
+    {
+     "method_version": 3,
+     "rules": "7b346ba4f360ccb101617f7eddaa5ac87c5ee8f4289f311d849e3f6a25b66b62",
+     "same_answers": [
+      {
+       "rules": "49c9ccd50ea2c5615f07b67b35d0927bb0054bf5fb2ed4db8248d3e22bb763e5",
+       "checked": "Only the quoted words changed (the letter in '§ 14 a'): the 563 rows from Udir's 231 pages of 22 December 2026 have the same ids, in the same order, before and after."
+      },
+      {
+       "rules": "c650aaab4dee08fe8506788c3dcb5695ab11c07405f78c23d85ba21af55a8dd7",
+       "checked": "The fix refuses pages older than an act whose valid_from is empty for its several dates; Udir's documents have none: the 563 rows from the 231 pages of 22 December 2026 are equal in every column before and after."
+      }
+     ]
+    }
+   ]
   }
  }
 }
