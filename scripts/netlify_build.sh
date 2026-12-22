@@ -101,6 +101,21 @@ fi
   "$PACKS/gjeldende-lover.tar.bz2" "$WORK/form-links" "$PACKS/gjeldende-sentrale-forskrifter.tar.bz2" > "$WORK/form-links.log"
 wc -l "$FORMS/oppgaveregisteret_forms.jsonl" "$WORK/form-links/service_law_links_asserted.jsonl"
 
+# The reporting duties the state has put on kommuner, from Kommunalt rapporteringsregister (KOR), which Brønnøysundregistrene keeps:
+# one request to its open API, one per body for its name, and one query for the licence. The connector marks the licence as
+# verified only when Brønnøysundregistrene's own entry in Felles datakatalog states it in the same run. If the register cannot be
+# read the script stops here and the live site stays as it is. Set OGL_KOR_DIR to a folder that already holds kor_duties.jsonl
+# and kor_legal_links.jsonl to build without asking.
+step "reporting duties on kommuner (KOR)"
+KORDIR="${OGL_KOR_DIR:-$WORK/kor}"
+mkdir -p "$KORDIR" "$WORK/kor-links"
+if [ ! -s "$KORDIR/kor_duties.jsonl" ]; then
+  "$PYTHON" -m kor duties --out "$KORDIR" > "$WORK/kor.log"
+fi
+"$PYTHON" core/ontology/lab/run_asserted.py "$KORDIR/kor_legal_links.jsonl" \
+  "$PACKS/gjeldende-lover.tar.bz2" "$WORK/kor-links" "$PACKS/gjeldende-sentrale-forskrifter.tar.bz2" > "$WORK/kor-links.log"
+wc -l "$KORDIR/kor_duties.jsonl" "$WORK/kor-links/service_law_links_asserted.jsonl"
+
 # Candidate sections that may put a duty on a kommune: this project's own reader, run on the graph just made. Every row
 # is unreviewed and the build holds it there.
 step "duty candidates (this project's reader, on the graph)"
@@ -226,6 +241,7 @@ rm -rf "$WORK/builds" "$WORK/served" dist
   --laws "$PACKS/gjeldende-lover.tar.bz2" --forskrifter "$PACKS/gjeldende-sentrale-forskrifter.tar.bz2" \
   --forms "$FORMS/oppgaveregisteret_forms.jsonl" --form-links "$WORK/form-links/service_law_links_asserted.jsonl" \
   --duties "$WORK/duties/kommune_duty_sections.jsonl" \
+  --kor-duties "$KORDIR/kor_duties.jsonl" --kor-links "$WORK/kor-links/service_law_links_asserted.jsonl" \
   --law-origin "$WORK/origin/law_origin.jsonl" --law-cases "$WORK/storting_law_cases.jsonl" \
   --service-area-links "$WORK/service-areas/group_links.jsonl" --kommune-costs "$WORK/service-areas/kommune_service_costs.jsonl" \
   --service-types "$WORK/service-types/service_types.jsonl" --catalogue-services "$FDKDIR/fdk_services.jsonl" \
