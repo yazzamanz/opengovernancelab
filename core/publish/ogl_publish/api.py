@@ -1034,6 +1034,86 @@ def section_service_types(request: Request) -> Answer:
     return Answer(found, SERVICE_TYPE_TABLES, statements=CURATED_TYPES, caveats=(SERVICE_TYPES_ARE,))
 
 
+SECTION_SERVICES_ARE = ("The services beside a section are this project's reading, and no person has reviewed it. Some are read from the section itself. The "
+                        "others are there because an AI model read the chapter the section stands in, or the whole law or regulation, as being about the "
+                        "service; via says which, and that the section itself mentions the service is not claimed. The model read titles, not the text of "
+                        "every section. A section without a service here may still matter to one.")
+SECTION_SERVICE_FIGURES = ("Spending and users are SSB's figures for the whole country and for a whole KOSTRA function or service area. They are never the cost "
+                           "or the users of one section or one service: a function can hold several services. Where there is no figure, SSB counts none "
+                           "or this project has not read it; it is never zero.")
+# How a service comes to stand beside a section, the closest first.
+SERVICE_VIA = ("section", "named", "chapter", "document")
+
+
+def _spending(db: sqlite3.Connection) -> dict[str, dict[str, Any]]:
+    """SSB's figure for each KOSTRA function, those of the kommuner and those of the fylkeskommuner, each with whose accounts it is from."""
+    found: dict[str, dict[str, Any]] = {}
+    for table, level, number in (("kostra_function", "kommune", "12367"), ("kostra_function_fylkeskommune", "fylkeskommune", "12368")):
+        if _has_table(db, table):
+            for r in map(dict, db.execute(f'SELECT code, label, year, net_operating_expenditure AS net, gross_operating_expenditure AS gross FROM "{table}" WHERE kind = \'function\'')):
+                if r["net"] is not None:
+                    found[r["code"]] = dict(r, level=level, ssb_table=number)
+    return found
+
+
+def section_services_of(db: sqlite3.Connection, section_id: str | None = None) -> dict[str, Any]:
+    """Every section with the services it is about, and each of those services once with what the build knows of it.
+
+    ``services``: the service, who gets it, what kommuner have registered of it, what SSB counts of spending on its KOSTRA
+    functions, and the users of the lines of cost those functions are in. ``sections``: for each section the ties, closest
+    first. The API's answer for one section and the export's file are both made from this.
+    """
+    where, args = ("", ()) if section_id is None else (" AND section_id = ?", (section_id,))
+    direct: dict[tuple[str, str], list[str]] = {}
+    for r in db.execute(f'SELECT section_id, service_type_id, role FROM "service_type_basis" WHERE section_id IS NOT NULL{where} ORDER BY section_id, service_type_id, ordinal', args):
+        roles = direct.setdefault((r["section_id"], r["service_type_id"]), [])
+        if r["role"] not in roles:
+            roles.append(r["role"])
+    ties: dict[str, list[dict[str, Any]]] = {}
+    for (section, kind), roles in direct.items():
+        ties.setdefault(section, []).append({"service_type_id": kind, "via": "section", "roles": roles, "chapter_id": None, "chapter_title": None, "generated_by": None})
+    if _has_table(db, "section_service_tie"):
+        for r in map(dict, db.execute(f'SELECT section_id, service_type_id, via, chapter_id, chapter_title, generated_by FROM "section_service_tie" WHERE 1 = 1{where} ORDER BY section_id, service_type_id', args)):
+            ties.setdefault(r.pop("section_id"), []).append(dict(r, roles=[]))
+    for rows in ties.values():
+        rows.sort(key=lambda t: (SERVICE_VIA.index(t["via"]), t["service_type_id"]))
+    wanted = {t["service_type_id"] for rows in ties.values() for t in rows}
+    registered: dict[str, list[dict[str, Any]]] = {}
+    if wanted and _has_table(db, "service_type_catalogue_service"):
+        for r in map(dict, db.execute('SELECT t.service_type_id, c.id, c.title, c.authority_name, c.catalogue_page FROM "service_type_catalogue_service" AS t '
+                                      'JOIN "catalogue_service" AS c ON c.id = t.catalogue_service_id ORDER BY t.service_type_id, c.authority_name, c.title, c.id')):
+            registered.setdefault(r.pop("service_type_id"), []).append(r)
+    spending = _spending(db) if wanted else {}
+    lines = []
+    if wanted and _has_table(db, "service_area_cost"):
+        lines = [dict(r, functions=json.loads(r["functions"])) for r in map(dict, db.execute(
+            'SELECT c.id, c.service_area_id, c.label, c.functions, c.users, c.users_label, c.users_year, c.kommuner_with_users, c.users_table '
+            'FROM "service_area_cost" AS c WHERE c.users IS NOT NULL ORDER BY c.id'))]
+    services = {}
+    for r in map(dict, db.execute('SELECT id, label, level, recipients, kostra_functions, review_status FROM "service_type" ORDER BY id')) if wanted else ():
+        if r["id"] in wanted:
+            functions = json.loads(r.pop("kostra_functions"))
+            services[r["id"]] = dict(r, kostra_functions=functions, registered_services=registered.get(r["id"], []),
+                                     spending=[spending[c] for c in functions if c in spending],
+                                     users=[line for line in lines if set(line["functions"]) & set(functions)])
+    return {"services": services, "sections": ties}
+
+
+def section_services_tables(db: sqlite3.Connection) -> tuple[str, ...]:
+    return ("service_type", "service_type_basis", *(t for t in ("section_service_tie", "service_type_catalogue_service", "catalogue_service", "kostra_function",
+                                                                "kostra_function_fylkeskommune", "service_area_cost") if _has_table(db, t)))
+
+
+def section_services(request: Request) -> Answer:
+    """The services a section is about: those read from it, and those its chapter or the whole document is about, with SSB's figures."""
+    _has_services(request.db)
+    section = request.path_args["id"]
+    request.one("section", section)
+    found = section_services_of(request.db, section)
+    return Answer([{**tie, "service": found["services"][tie["service_type_id"]]} for tie in found["sections"].get(section, [])],
+                  section_services_tables(request.db), statements=CURATED_TYPES, caveats=(SECTION_SERVICES_ARE, SECTION_SERVICE_FIGURES))
+
+
 EXPLORE_IS = ("The explore graph is a slice of the build drawn as one picture: the project's draft service types, the sections each is read from, "
               "the laws those sections stand in, the regulations whose header names one of those sections as its basis, the references from one of those "
               "laws to another, and the documents whose last change applies from the most recent days, with what each regulation among them is issued "
@@ -1997,6 +2077,13 @@ NORWEGIAN: dict[str, str] = {
                       "eget tall for landet, og hver sum sier hvor mange kommuner som er med. Kroner per bruker er regnet over kommunene som har "
                       "begge deler. Det staten bruker, det husholdningene betaler utenom kommunens regnskap, og fylkeskommunene er ikke med. "
                       "Kommunens rammetilskudd og skatt er ikke øremerket, så ingenting sier hvem som til slutt betaler for et tjenesteområde."),
+    SECTION_SERVICES_ARE: ("Tjenestene ved en paragraf er prosjektets lesning, og ingen person har validert den. Noen er lest ut av paragrafen selv. De andre står her "
+                           "fordi en KI-modell har lest kapitlet paragrafen står i, eller hele loven eller forskriften, som regler om tjenesten. Det sies ved hver av dem, og "
+                           "det betyr ikke at paragrafen selv nevner tjenesten. Modellen leste overskrifter, ikke teksten i hver paragraf. En paragraf uten tjeneste her kan "
+                           "likevel ha noe å si for en."),
+    SECTION_SERVICE_FIGURES: ("Kostnad og brukere er SSBs tall for hele landet og for en hel KOSTRA-funksjon eller et helt tjenesteområde. De er aldri kostnaden eller brukerne "
+                              "til én paragraf eller én tjeneste: en funksjon kan romme flere tjenester. Der tallet mangler, teller SSB det ikke, eller prosjektet har "
+                              "ikke lest det; det er aldri null."),
     SERVICE_TYPES_ARE: ("En tjenestetype er en type tjeneste en kommune eller fylkeskommune yter, skrevet ned av dette prosjektet ut fra lovteksten: "
                         "hvem som får den, og paragrafene den er lest ut av, hver med en rolle (rettigheten, plikten, hvem som har ansvaret). Listen "
                         "er skrevet av en KI-økt. Ingen som kjenner fagfeltet, har gått gjennom den, og ingen jurist har vurdert en oppføring: den "
@@ -2113,6 +2200,8 @@ ROUTES: tuple[Route, ...] = (
     Route("/v1/service-types", "The project's draft list of the services of kommuner and fylkeskommuner, each with its legal basis: unreviewed (value case 5, a draft)",
           service_types, (), SERVICE_TYPE_TABLES),
     Route("/v1/service-types/{id}", "One service type with the sections it is read from", service_type, (), SERVICE_TYPE_TABLES),
+    Route("/v1/sections/{id}/services", "The services a section is about, read from it or from its chapter or document, with spending and users from SSB", section_services, (),
+          ("service_type", "service_type_basis", "section_service_tie")),
     Route("/v1/sections/{id}/service-types", "The service types the project reads from a section", section_service_types, (), SERVICE_TYPE_TABLES),
     Route("/v1/kostra-functions", "What the kommuner in the whole country spent on each KOSTRA function in the latest year, as SSB sums it, with the draft "
           "service types that name each function; SSB's groups apart (issue #191)", kostra_functions, (), ("kostra_function", "service_type")),

@@ -17,6 +17,9 @@ of a law (``LOV-…``) or, where the kommune's task stands there, of a central r
 
 ``data/catalogue_links.json`` (issue #191) says what the project makes of each service a kommune has registered in Felles
 datakatalog: the service types it belongs to, or the reason it has none. It is a draft in the same way.
+
+``data/service_type_chapters.json`` says which service types the rules in a chapter, or in a whole regulation, are about. A
+section inherits it from the nearest place that is named, so that a regulation's sections reach a service too. A draft as well.
 """
 
 from __future__ import annotations
@@ -76,6 +79,30 @@ def check_catalogue_links(links: Mapping[str, Any], draft: Mapping[str, Any]) ->
             raise ValueError(f"{name}: {types} are not known service types, each once")
         if reason is not None and reason not in LEFT_OUT_REASONS:
             raise ValueError(f"{name}: unknown reason {reason}")
+
+
+def load_chapter_ties() -> dict[str, Any]:
+    """Which service types the rules in a chapter, or in a whole law or regulation, are about, beyond the sections they are read from. A draft."""
+    return _data("service_type_chapters.json")
+
+
+def check_chapter_ties(ties: Mapping[str, Any], draft: Mapping[str, Any]) -> None:
+    """Raise ``ValueError`` unless the file says who drafted it, is unreviewed, and every tie names known service types, once for each place."""
+    if ties.get("review_status") != "unreviewed" or ties.get("link_class") != "curated" or not str(ties.get("generated_by") or "").strip():
+        raise ValueError("the chapter ties are a draft: curated, unreviewed, and with the model that wrote them")
+    known = {entry["id"] for entry in draft["service_types"]}
+    for document, entry in ties["documents"].items():
+        places: set[tuple[str | None, str | None]] = set()
+        for tie in entry["ties"]:
+            chapter, types = tie.get("chapter"), tie["service_types"]
+            if chapter is not None and (chapter.split(":")[1] != document.split(":")[1] or not tie.get("chapter_title")):
+                raise ValueError(f"{document}: {chapter} is not a chapter of the document, or has no title to know it by")
+            if not types or len(set(types)) != len(types) or not set(types) <= known:
+                raise ValueError(f"{document} {chapter}: {types} are not known service types, each once")
+            for place in ((chapter, s) for s in tie.get("sections", [None])):
+                if place in places:
+                    raise ValueError(f"{document}: {place} is tied twice")
+                places.add(place)
 
 
 def _basis_document(ref: str) -> tuple[str, str]:

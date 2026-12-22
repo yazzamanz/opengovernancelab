@@ -11,6 +11,7 @@ API answers from is also written as a folder of JSON files, shaped by what the p
     data/eu_acts.json          every EU act linked, with the documents that link it
     data/changed_sections.json  the sections of laws whose note names the act that changed the law last, with what rests on each
     data/service_area_forecasts.json  SSB's projection of each line's age group per kommune, with the cost carried forward
+    data/section_services.json  for each section the services it is about, by itself or by its chapter or document (unreviewed), with SSB's spending and users
     data/service_types.json    the project's draft list of the services of kommuner, each with its legal basis (unreviewed)
     data/explore.json          the slice the Explore view draws: service types, their sections and laws, regulations, references, latest changes
     data/catalogue_services.json  the services registered in Felles datakatalog
@@ -306,6 +307,11 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
     has_services = api._has_table(db, "service_type")
     if has_services:
         writer.write("data/service_types.json", api.service_types_of(db))
+        # Each section's services: the services once, the ties once, and per section the places of its ties in that list.
+        around = api.section_services_of(db)
+        ties: dict[str, int] = {}
+        places = {section: [ties.setdefault(json.dumps(t, sort_keys=True, ensure_ascii=False), len(ties)) for t in rows] for section, rows in sorted(around["sections"].items())}
+        writer.write("data/section_services.json", {"services": around["services"], "ties": [json.loads(t) for t in ties], "sections": places})
         writer.write("data/catalogue_services.json", api.catalogue_services_of(db))
         # The slice the Explore view draws (issue #185): the same function the API's /v1/explore answers with.
         writer.write("data/explore.json", {"build": manifest["build_id"], **api.explore_graph(db)})
@@ -382,7 +388,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "changed_sections": ([*api._changed_caveats(db), api.CURRENT_LAW_ONLY] if has_changed else []),
         "document_changed_sections": (list(api._changed_caveats(db)) if has_changed else []),
         "law_decisions": [api.LAW_CASES_ARE, api.ORIGIN_IS], "law_decision": [api.LAW_CASES_ARE, api.ORIGIN_IS],
-        "service_types": [api.SERVICE_TYPES_ARE, api.CURRENT_LAW_ONLY], "service_type": [api.SERVICE_TYPES_ARE], "catalogue_services": [api.CATALOGUE_IS],
+        "service_types": [api.SERVICE_TYPES_ARE, api.CURRENT_LAW_ONLY], "service_type": [api.SERVICE_TYPES_ARE], "section_services": [api.SECTION_SERVICES_ARE, api.SECTION_SERVICE_FIGURES], "catalogue_services": [api.CATALOGUE_IS],
         "kostra_functions": ([api.KOSTRA_FUNCTIONS_ARE, api.KOSTRA_TIES_ARE] if has_kostra else []),
         "section_kostra_indicators": ([api.KOSTRA_INDICATORS_ARE, api.KOSTRA_INDICATOR_TIES_ARE, api.KOSTRA_INDICATOR_GAPS] if has_indicators else []),
         "service_areas": list(api._area_caveats(db, api.CURRENT_LAW_ONLY)), "service_area": list(api._area_caveats(db)),
@@ -411,6 +417,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
                        "document_origin": provenance(*origin_tables, "document"),
                        **({"changed_sections": provenance(*api.CHANGED_TABLES), "document_changed_sections": provenance(*api.CHANGED_TABLES)} if has_changed else {}),
                        "service_types": provenance(*api.SERVICE_TYPE_TABLES), "service_type": provenance(*api.SERVICE_TYPE_TABLES),
+                       **({"section_services": provenance(*api.section_services_tables(db))} if has_services else {}),
                        "catalogue_services": provenance(*api.CATALOGUE_TABLES),
                        **({"kostra_functions": provenance(*api.kostra_tables(db))} if has_kostra else {}),
                        **({"section_kostra_indicators": provenance(*api.KOSTRA_INDICATOR_TABLES)} if has_indicators else {}),
@@ -451,7 +458,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "caveats": caveats,
         "caveats_nb": {kind: [api.NORWEGIAN.get(c) or local.get(c) or c for c in lines] for kind, lines in caveats.items()},
         "statements": {"references": api.ASSERTED, "eu_acts": api.EU_STATEMENTS, "changes": api.ASSERTED, "section_changes": api.ASSERTED,
-                       "document_changes": api.ASSERTED, "document_origin": api.ASSERTED, "law_decisions": api.ASSERTED, "law_decision": api.ASSERTED, "service_areas": api.CURATED, "service_area": api.CURATED, "service_types": api.CURATED_TYPES, "service_type": api.CURATED_TYPES,
+                       "document_changes": api.ASSERTED, "document_origin": api.ASSERTED, "law_decisions": api.ASSERTED, "law_decision": api.ASSERTED, "service_areas": api.CURATED, "service_area": api.CURATED, "service_types": api.CURATED_TYPES, "service_type": api.CURATED_TYPES, "section_services": api.CURATED_TYPES,
                        "catalogue_services": api.CATALOGUE_STATEMENTS, "kostra_functions": api.KOSTRA_STATEMENTS, "section_kostra_indicators": api.KOSTRA_INDICATOR_STATEMENTS, "changed_sections": api.CHANGED_STATEMENTS, "document_changed_sections": api.CHANGED_STATEMENTS,
                        "service_area_kommuner": api.COUNTED_FROM_SSB, "service_area_kommune": api.FORECAST_STATEMENTS, "screening": api.COUNTED, "document_screening": api.COUNTED, "forms": api.FORMS_STATEMENTS, "forms_list": api.FORMS_STATEMENTS, "form": api.FORMS_STATEMENTS,
                        "forms_outside": api.FORMS_STATEMENTS, "form_links": api.FORMS_STATEMENTS, "explore": api.EXPLORE_STATEMENTS,

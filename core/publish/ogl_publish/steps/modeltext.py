@@ -5,7 +5,8 @@ that passes is one row of ``model_text``. A draft that fails one check is left o
 its id and the reasons, never its words. A draft that is not marked as rule 4 in AGENTS.md asks stops the build.
 
 ``guard`` runs last in every build, with or without drafts: a table that carries ``generated_by`` is text or a value a
-model made, and only ``model_text`` may, so a later step cannot take model text past the gate.
+model made, and only ``model_text`` may, so a later step cannot take model text past the gate. ``CHECKED_ELSEWHERE``
+names the exceptions, each with the hard check that holds its marking; without that check, passed, it is stopped too.
 """
 
 from __future__ import annotations
@@ -21,6 +22,9 @@ from ..modeltext import OUTCOMES, REVIEW_STATUS, Sources, check_draft, mark, mar
 from ..tables import Column, Table
 
 INPUT = "model_drafts"
+# Rows a model wrote that hold no text of its own, so the gate, which reads claims and their citations, has nothing to read:
+# a tie from a section to a service is two ids, and the chapter title in it is the law's own.
+CHECKED_ELSEWHERE = {"section_service_tie": "services: every tie from a section through its chapter or document is a draft, and says which model wrote it"}
 
 MODEL_TEXT = Table(
     name="model_text", sources=(INPUT, "law_graph"),
@@ -80,5 +84,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
 
 
 def guard(build: Build, options: Mapping[str, Any]) -> None:
-    build.check_none("model text: no table but model_text carries generated_by, so none goes past the gate",
-                     sorted(name for name, table in build.tables.items() if name != MODEL_TEXT.name and any(c.name == "generated_by" for c in table.columns)))
+    passed = {c["check"] for c in build.checks if c["passed"]}
+    build.check_none("model text: no table but model_text carries generated_by without a check of its own, so none goes past the gate",
+                     sorted(name for name, table in build.tables.items() if name != MODEL_TEXT.name and any(c.name == "generated_by" for c in table.columns)
+                            and CHECKED_ELSEWHERE.get(name) not in passed))

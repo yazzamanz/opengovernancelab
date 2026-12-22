@@ -401,7 +401,7 @@ def test_no_other_table_may_carry_model_text(tmp_path: Path):
     assert failed(build) == []
     build.add(Table(name="proposal", description="", key=("id",), columns=(Column("id"), Column("generated_by", "json"))), [])
     modeltext.guard(build, {})
-    assert failed(build) == ["model text: no table but model_text carries generated_by, so none goes past the gate"]
+    assert failed(build) == ["model text: no table but model_text carries generated_by without a check of its own, so none goes past the gate"]
 
 
 def test_the_command_runs_the_gate_and_the_guard(tmp_path: Path, monkeypatch, capsys):
@@ -441,3 +441,15 @@ def test_the_runner_asks_from_the_graph_and_scores_drafts(tmp_path: Path):
     score = runner.run_score(sources, day, drafts)
     assert score["false_premises"] == {"asked": len(false), "with_a_draft": len(false), "corrected_or_declined": len(false) - 1}
     assert score["refused"] == [{"id": false[0]["id"], "reasons": ["false_premise_not_corrected"]}]
+
+
+def test_a_table_with_its_own_check_is_let_through_only_when_that_check_has_passed(tmp_path: Path):
+    (name, check), *_ = modeltext.CHECKED_ELSEWHERE.items()
+    for passed in (None, False, True):
+        (tmp_path / str(passed)).mkdir()
+        build = law_build(tmp_path / str(passed))
+        build.add(Table(name=name, description="", key=("id",), columns=(Column("id"), Column("generated_by", "json"))), [])
+        if passed is not None:
+            build.check(check, passed, "")
+        modeltext.guard(build, {})
+        assert build.checks[-1]["passed"] is bool(passed)

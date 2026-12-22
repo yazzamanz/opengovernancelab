@@ -38,7 +38,7 @@ from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
 
-from ogl_ontology.services import LEFT_OUT_REASONS, load_catalogue_links
+from ogl_ontology.services import LEFT_OUT_REASONS, load_catalogue_links, load_chapter_ties
 
 from ..build import Build
 from ..tables import Column, Table
@@ -104,7 +104,20 @@ SERVICE_TYPE_CATALOGUE = Table(
         Column("link_class", nullable=False, description="curated on every row"), Column("review_status", nullable=False, description="unreviewed on every row; a hard check holds it there"),
     ))
 
-TABLES = (SERVICE_TYPE, SERVICE_TYPE_BASIS, CATALOGUE_SERVICE, SERVICE_TYPE_CATALOGUE)
+SECTION_SERVICE_TIE = Table(
+    name="section_service_tie", sources=(TYPES,),
+    description="A section whose chapter, or whole document, this project reads as being about a service type that is not read from the section itself. A draft; not reviewed by anyone.",
+    key=("section_id", "service_type_id"), indexes=(("service_type_id", "section_id"),),
+    columns=(
+        Column("section_id", nullable=False), Column("service_type_id", nullable=False), Column("document_id", nullable=False),
+        Column("via", nullable=False, description="what the project tied: named (the section by its number), chapter (a chapter the section stands in) or document (the whole law or regulation)"),
+        Column("chapter_id", description="the chapter that was tied; empty when it was the whole document"), Column("chapter_title"),
+        Column("link_class", nullable=False, description="curated on every row"), Column("review_status", nullable=False, description="unreviewed on every row; a hard check holds it there"),
+        Column("generated_by", nullable=False, description="the model that drafted the tie"), Column("drafted", nullable=False),
+    ))
+
+TABLES = (SERVICE_TYPE, SERVICE_TYPE_BASIS, CATALOGUE_SERVICE, SERVICE_TYPE_CATALOGUE, SECTION_SERVICE_TIE)
+VIA = ("named", "chapter", "document")
 
 
 def _lines(path: str | Path) -> list[dict[str, Any]]:
@@ -124,6 +137,58 @@ def _text(value: Any) -> str | None:
     if isinstance(value, Mapping):
         return next((value[k] for k in ("nb", "nn", "no", "en") if value.get(k)), None) or next(iter(value.values()), None)
     return value or None
+
+
+def _number(value: Any) -> str:
+    return str(value or "").replace(" ", "").lower()
+
+
+def section_ties(ties: Mapping[str, Any], sections: list[Mapping[str, Any]], chapters: list[Mapping[str, Any]], known: set[str],
+                 read_from: set[tuple[str, str]]) -> tuple[list[dict[str, Any]], list[str]]:
+    """One row per section and service type it inherits, from the nearest place that is tied, and the places this build does not have.
+
+    Nearest first: a tie that names the section, then the section's own chapter, then the chapters around it, then the document.
+    A chapter is known by its id and its title. When a later pack has another title there, the law has been changed and the tie
+    is left out until someone has read it again; nothing is carried over to a chapter that may be about something else.
+    """
+    titles, parent = {c["id"]: c["title"] for c in chapters}, {c["id"]: c["parent_chapter_id"] for c in chapters}
+    of_document: dict[str, list[Mapping[str, Any]]] = {}
+    for section in sections:
+        if section["document_id"] in ties["documents"]:
+            of_document.setdefault(section["document_id"], []).append(section)
+    rows, gone = [], []
+    for document, entry in ties["documents"].items():
+        if document not in of_document:
+            gone.append(document)
+            continue
+        named: dict[tuple[str | None, str], Mapping[str, Any]] = {}
+        whole: dict[str | None, Mapping[str, Any]] = {}
+        for tie in entry["ties"]:
+            chapter = tie.get("chapter")
+            if chapter is not None and titles.get(chapter) != tie["chapter_title"]:
+                gone.append(chapter)
+                continue
+            for number in tie.get("sections", []):
+                named[(chapter, _number(number))] = tie
+            if "sections" not in tie:
+                whole[chapter] = tie
+        for section in of_document[document]:
+            around, chapter = [], section["chapter_id"]
+            while chapter:
+                around.append(chapter)
+                chapter = parent.get(chapter)
+            around.append(None)
+            number = _number(section["number"])
+            tie, via = next(((named[(c, number)], "named") for c in around if (c, number) in named), (None, None))
+            if tie is None:
+                tie, via = next(((whole[c], "chapter" if c else "document") for c in around if c in whole), (None, None))
+            if tie is None:
+                continue
+            rows += [{"section_id": section["id"], "service_type_id": t, "document_id": document, "via": via, "chapter_id": tie.get("chapter"),
+                      "chapter_title": tie.get("chapter_title"), "link_class": ties["link_class"], "review_status": ties["review_status"],
+                      "generated_by": ties["generated_by"], "drafted": ties["drafted"]}
+                     for t in tie["service_types"] if t in known and (section["id"], t) not in read_from]
+    return rows, gone
 
 
 def run(build: Build, options: Mapping[str, Any]) -> None:
@@ -167,6 +232,12 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
             "project_reading": None if form != KOMMUNE_FORM else "service_type" if entry.get("service_types") else "left_out" if entry.get("left_out") else "not_read",
             "left_out_reason": entry.get("left_out"),
         })
+    section_tie_rows, ties_gone = section_ties(load_chapter_ties(), build.rows("section"), build.rows("chapter"), known,
+                                              {(b["section_id"], b["service_type_id"]) for b in basis_rows if b["section_id"]})
+    build.add(SECTION_SERVICE_TIE, section_tie_rows)
+    build.check_none("services: every tie from a section through its chapter or document is a draft, and says which model wrote it",
+                     [f"{r['section_id']} {r['service_type_id']}" for r in section_tie_rows
+                      if (r["link_class"], r["review_status"]) != ("curated", "unreviewed") or r["via"] not in VIA or not r["generated_by"]])
     build.add(CATALOGUE_SERVICE, service_rows)
     build.add(SERVICE_TYPE_CATALOGUE, tie_rows)
 
@@ -215,6 +286,10 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
         "laws_with_a_service_type": len({b["document_id"] for b in basis_rows if b["in_build"] and b["document_id"].startswith("law:")}),
         "regulations_with_a_service_type": len({b["document_id"] for b in basis_rows if b["in_build"] and b["document_id"].startswith("forskrift:")}),
         "by_role": dict(Counter(b["role"] for b in basis_rows)),
+        "sections_tied_through_chapter_or_document": {
+            "sections": len({r["section_id"] for r in section_tie_rows}), "documents": len({r["document_id"] for r in section_tie_rows}),
+            "sections_with_any_service": len({r["section_id"] for r in section_tie_rows} | {b["section_id"] for b in basis_rows if b["section_id"]}),
+            "places_not_in_this_build": sorted(ties_gone)},
         "catalogue_services": len(service_rows), "catalogue_services_that_state_a_legal_basis": sum(1 for r in service_rows if r["legal_bases_stated"]),
         "catalogue_bodies": len({r["authority_name"] for r in service_rows if r["authority_name"]}),
         "what_is_not_here": "a full list of the services of kommuner; review by a person who knows the field; a legal basis for a catalogue service that states none; "
