@@ -254,7 +254,7 @@ async function screeningView(by, kind) {
   const withForms = body.data.some(r => r.forms !== null && r.forms !== undefined) || body.provenance.some(p => p.input === "forms");
   visit("Hva henger det mest på");
   show(trailBar(), el("p", {}, el("span", { class: "tag draft" }, "Første utkast"), withForms ? licenceNotConfirmed() : null),
-    el("p", { class: "overline" }, "Verdieksempel 4 · første steg mot forenkling"), el("h1", { class: "small" }, "Hva henger det mest på?"),
+    el("p", { class: "overline" }, "Første steg mot forenkling"), el("h1", { class: "small" }, "Hva henger det mest på?"),
     el("p", { class: "lead" }, "Lover og forskrifter ordnet etter én telling om gangen, størst først. Tallene sier hvor mye som er knyttet til et dokument, ikke at det bør endres."),
     el("p", { class: "soft" }, "En forskrift med hjemmel i et dokument er også et dokument som viser til det. Det første tallet er derfor en del av det andre; de to kan ikke legges sammen."),
     countChoice(kind ? "screening-" + kind : "screening", by, withForms, body.provenance.some(p => p.input === "kommune_duties")),
