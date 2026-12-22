@@ -77,6 +77,7 @@ def test_the_build_script_passes_every_input_the_build_takes():
 def test_the_build_script_runs_the_nav_connector_before_the_build():
     script = (ROOT / "scripts" / "netlify_build.sh").read_text("utf-8")
     assert script.index("-m nav_no guides") < script.index("ogl_publish build") < script.index('--nav-guides "$NAVDIR/nav_guides.jsonl"')
+    assert script.index("-m nav_no statements") < script.index("ogl_publish build") < script.index('--nav-statements "$NAVDIR/nav_statements.jsonl"')
     assert "OGL_NAV_DIR" in script
 
 
