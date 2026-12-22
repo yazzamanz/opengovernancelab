@@ -24,14 +24,15 @@ def test_a_law_that_is_not_in_the_build_is_said_so_in_plain_words():
     block = render(BLOCK, cite("barnevernloven"))
     said = text(block)
     assert said.startswith("«barnevernloven» er ikke i datagrunnlaget.")
-    assert "bare lover og sentrale forskrifter som gjelder nå" in said
+    assert "fra Lovdatas samling av gjeldende regelverk" in said
+    assert "som gjelder nå" not in said and "i gjeldende lover" not in said, "the data also holds laws that are passed and not in force (QA on PR 408)"
     assert "siden kan ikke si hvor bestemmelsen står nå" in said
     assert "Treffene under er fra ordsøket" in said
 
 
 def test_the_page_does_not_call_the_law_repealed_and_names_no_law_in_its_place():
     said = text(render(BLOCK, cite("barnevernloven")))
-    assert "kan være opphevet eller avløst av en ny, eller den kan hete noe annet" in said, "what may be so is said as what may be so"
+    assert "Loven kan hete noe annet enn det du skrev, eller den kan være opphevet eller avløst av en ny." in said, "what may be so is said as what may be so, the other name first"
     import re
     assert not re.search(r"\b(er|ble|blei) (opphevet|avløst|erstattet)\b", said), "the page states it as a fact"
     assert "barnevernsloven" not in said and "gjelder ikke lenger" not in said
@@ -48,10 +49,31 @@ def test_a_name_that_reads_as_a_laws_or_a_regulations_gets_the_words(name):
     assert "er ikke i datagrunnlaget" in text(render(BLOCK, cite(name)))
 
 
-@pytest.mark.parametrize("name", ["barnehage", "en setning med", "kommunen skal etter", "", None])
+@pytest.mark.parametrize("name", ["barnehage", "en setning med", "kommunen skal etter", "", None,
+                                  "loven", "forskriften", "etter denne lov", "samme lov", "lova", "i forskrift", "lov om"])   # the bare words: QA on PR 408
 def test_words_before_a_sign_that_are_no_laws_name_get_nothing(name):
     """/cite reads whatever stands before § as a name. Only a name that reads as a law's is answered; the rest is a word search."""
     assert render(BLOCK, cite(name))["tag"] == "nothing"
+
+
+def test_a_regulation_is_called_a_regulation():
+    for name in ("byggesaksforskriften", "forskrift om barnehagers"):
+        said = text(render(BLOCK, cite(name)))
+        assert "Forskriften kan hete noe annet" in said and "Loven kan" not in said, name
+    assert "Loven kan hete noe annet" in text(render(BLOCK, cite("opplæringslova")))
+
+
+def test_an_id_is_answered_as_an_id_with_no_search_for_a_name():
+    block = render(BLOCK, cite("lov-1992-07-17-100"))
+    said = text(block)
+    assert said.startswith("«LOV-1992-07-17-100» er ikke i datagrunnlaget.") and "Ingen lov eller forskrift med denne id-en er i samlingen." in said
+    assert "kan hete noe annet" not in said and find(block, "a") == []
+
+
+def test_the_search_among_names_is_never_a_search_for_everything():
+    for name in ("barnevernloven", "lov om barneverntjenester", "byggesaksforskriften", "forskrift om byggesak"):
+        for a in find(render(BLOCK, cite(name)), "a"):
+            assert len(a["attrs"]["href"].split("/")[-1].rstrip("*")) >= 3, (name, a["attrs"]["href"])
 
 
 def test_a_name_without_a_section_or_a_chapter_gets_nothing_and_a_chapter_alone_is_enough():
