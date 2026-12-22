@@ -59,6 +59,14 @@ The connectors' files hold the pages' text, since a citation is read where it st
 
 The cut follows the reader in `ogl_publish.citedin` and `ogl_publish.modeltext`. When that reader learns to look further from the section sign, the cut must follow, and `tests/test_publisher_documents.py` holds examples of both.
 
+## Only what changed is asked for
+
+Udir sends no ETag and no Last-Modified, so a conditional request is not possible. Its sitemap has the time each page was last changed, to the second. The weekly run reads the sitemap and the two lists, and asks only for the pages with another time than when they were read. A document whose set of pages in the sitemap has changed is read whole, since a new chapter shows on the page above it.
+
+On 22 December 2026 the sitemap had 182 of the 231 pages. The other 49 are asked for every week, since nothing says that they have not changed.
+
+It is not known whether every change on a page changes its time in the sitemap. So all pages are read again at least every fourth week, and whenever the reader's code has changed.
+
 ## When a source is kept from before
 
 Each source stands alone. It is kept from the copy before, and the workflow fails so that it is seen, when:

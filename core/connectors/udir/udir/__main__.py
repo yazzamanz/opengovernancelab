@@ -20,9 +20,10 @@ import time
 import urllib.error
 import urllib.request
 from collections import Counter
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from datetime import datetime, timezone
 from pathlib import Path
+from typing import Any
 from urllib.parse import urljoin
 
 from . import __version__, guidance
@@ -113,7 +114,12 @@ class Fetcher:
         return markup
 
 
-def run_guidance(out: Path, cache: Path, fetcher: Fetcher | None = None, retrieved_at: str | None = None) -> dict:
+def run_guidance(out: Path, cache: Path, fetcher: Fetcher | None = None, retrieved_at: str | None = None,
+                 known: Mapping[str, Mapping[str, Any]] | None = None) -> dict:
+    """``known`` is what an earlier run read, page by page: ``record``, ``chapters`` and ``listed_change``, the time of the
+    last change Udir's sitemap gave when the page was read. A page with the same time in the sitemap now is not asked for,
+    and its record is given back as it is. When the sitemap has other pages under a document than it had (``listed_under``), every
+    page of the document is asked for: a new chapter shows on the page above it, and that page's own time need not change. Without ``known`` every page is asked for, and the sitemap is not."""
     retrieved_at = retrieved_at or datetime.now(timezone.utc).strftime(STAMP_FORMAT)
     fetcher = fetcher or Fetcher(cache)
     documents: dict[str, str] = {}
@@ -125,20 +131,37 @@ def run_guidance(out: Path, cache: Path, fetcher: Fetcher | None = None, retriev
         here, other = guidance.documents_in_list(markup, address)
         documents = {**here, **documents}
         elsewhere |= other
-    records, gone = [], []
+    records, gone, unchanged = [], [], []
+    listed_change: dict[str, str] = {}
+    if known is not None:  # read before the pages: a page changed after this has another time in the next run, and is read then
+        listed_change = guidance.changes_in_sitemap(fetcher.get(guidance.SITEMAP, keep=False) or "")
+    known = {address: page for address, page in (known or {}).items() if page["listed_change"] and page["listed_change"] == listed_change.get(address)}
+    pages: dict[str, dict[str, Any]] = {}
     for document, listed_as in documents.items():
-        front = fetcher.get(document)
-        if front is None:
+        listed_under = hashlib.sha256("\n".join(sorted(a for a in listed_change if a.startswith(document))).encode()).hexdigest()
+        if any(page.get("listed_under") != listed_under for address, page in known.items() if address.startswith(document)):
+            known = {address: page for address, page in known.items() if not address.startswith(document)}
+        front = None if document in known else fetcher.get(document)
+        if front is None and document not in known:
             gone += [document] if document not in fetcher.moved else []
             continue
-        title = guidance.read_page(front, document)["page_title"]
+        title = known[document]["record"]["page_title"] if front is None else guidance.read_page(front, document)["page_title"]
         addresses = [document]
         for address in addresses:  # grows while it is read: some chapters are linked only from the chapter above them
+            if address in known:
+                chapters = known[address]["chapters"]
+                addresses += [a for a in chapters if a.lower() not in {b.lower() for b in addresses}]
+                records.append({**known[address]["record"], "document_url": document, "document_title": title, "listed_as": listed_as})
+                pages[address] = {"listed_change": listed_change[address], "listed_under": listed_under, "chapters": chapters}
+                unchanged.append(address)
+                continue
             markup = front if address == document else fetcher.get(address)
             if markup is None:
                 gone += [address] if address not in fetcher.moved else []
                 continue
-            addresses += [a for a in guidance.chapters_of(markup, document) if a.lower() not in {b.lower() for b in addresses}]
+            chapters = guidance.chapters_of(markup, document)
+            addresses += [a for a in chapters if a.lower() not in {b.lower() for b in addresses}]
+            pages[address] = {"listed_change": listed_change.get(address), "listed_under": listed_under, "chapters": chapters}
             page = guidance.read_page(markup, address)
             records.append({
                 "id": "udir:" + address.removeprefix(guidance.SITE).strip("/"), "document_url": document, "document_title": title, "listed_as": listed_as,
@@ -157,7 +180,7 @@ def run_guidance(out: Path, cache: Path, fetcher: Fetcher | None = None, retriev
     manifest = {
         "connector": "udir", "connector_version": __version__, "retrieved_at": retrieved_at, "licence": guidance.LICENCE, "attribution": guidance.ATTRIBUTION,
         "documents_listed": len(documents), "listed_on_other_sites": elsewhere, "documents_read": len(fronts), "pages": len(records), "pages_gone": gone,
-        "pages_moved": fetcher.moved, "requests": len(fetcher.requested), "from_cache": fetcher.from_cache,
+        "pages_moved": fetcher.moved, "pages_unchanged": unchanged, "page_facts": pages, "requests": len(fetcher.requested), "from_cache": fetcher.from_cache,
         "documents_by_kind": dict(sorted(Counter(r["kind"] for r in fronts).items())),
         "pages_without_text": sorted(r["page_url"] for r in records if not any(p["text"] != p["heading"] for p in r["passages"])),
         "outputs": {RECORDS_FILE: {"sha256": hashlib.sha256(body).hexdigest(), "bytes": len(body)}},
