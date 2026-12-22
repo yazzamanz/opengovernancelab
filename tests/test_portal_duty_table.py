@@ -67,6 +67,17 @@ def test_the_other_columns_say_the_level_the_kind_and_what_to_note_in_words():
     assert second[5] == "har også ord om en rettighet; «ikke» rett etter verbet i hver setning"
 
 
+def test_a_sentence_marked_in_two_places_stands_once_and_ukjent_is_said_only_when_nothing_more_is_known():
+    """The data has one entry per place the program marked, and a sentence can hold two (issue #391, QA on PR 401)."""
+    twice = {**ROWS[0], "statements": [{"sentence": "Kommunen skal lage en plan, og skal kommunen føre tilsyn.", "followed_by_not": False, "kind": "plan", "chain_level": "activity"},
+                                        {"sentence": "Kommunen skal lage en plan, og skal kommunen føre tilsyn.", "followed_by_not": False, "kind": "unknown", "chain_level": "unknown"}]}
+    row = cells(table([twice]))[0]
+    assert row[3] == "«Kommunen skal lage en plan, og skal kommunen føre tilsyn.»" and row[4] == "plan (nivå: aktivitet)"
+    mixed = {**ROWS[0], "statements": [ROWS[0]["statements"][0], {"sentence": "Kommunen skal noe annet.", "followed_by_not": False, "kind": "unknown", "chain_level": "unknown"}]}
+    assert cells(table([mixed]))[0][4] == "plan (nivå: aktivitet)", "ukjent beside a known kind"
+    assert cells(table([ROWS[1]]))[0][4] == "ukjent"
+
+
 def test_the_section_is_a_link_and_the_row_head():
     row = find(find(table(), "tbody")[0], "tr")[0]
     head = row["children"][0]

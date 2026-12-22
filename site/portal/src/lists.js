@@ -138,7 +138,10 @@ function dutyItem(r) {
 // The candidates of one document as the shared table (issue #302): a row per section, the sentences the program reacted to
 // in a column of their own, and "Ikke validert" on every row. (A section's own page lists its candidate with dutyItem, above.) What a column says in words is also what it is sorted and
 // narrowed on. The rows come in the document's own order, and that is the order until the reader chooses another.
-const dutyKindWords = r => [...new Set(r.statements.filter(st => st.kind).map(st => DUTY_KINDS[st.kind] + (st.chain_level === "unknown" ? "" : " (nivå: " + CHAIN_LEVELS[st.chain_level] + ")")))].join("; ");
+// A sentence stands once with every kind its places have, and "ukjent" only when no place says more (sentencesOf, issue #391).
+const kindWords = k => DUTY_KINDS[k.kind] + (k.chain_level === "unknown" ? "" : " (nivå: " + CHAIN_LEVELS[k.chain_level] + ")");
+const dutyKindWords = r => { const all = sentencesOf(r.statements).flatMap(st => st.kinds.filter(k => k.kind)), known = all.filter(k => k.kind !== "unknown");
+  return [...new Set((known.length ? known : all).map(kindWords))].join("; "); };
 const dutyRemarks = r => [r.also_states_a_right ? "har også ord om en rettighet" : null, r.every_statement_followed_by_not ? "«ikke» rett etter verbet i hver setning" : null].filter(Boolean).join("; ");
 function dutyTable(rows, name) {
   const kinds = rows.some(r => r.statements.some(st => st.kind));   // a build from before the kinds has no such column
@@ -146,8 +149,8 @@ function dutyTable(rows, name) {
     { head: "Paragraf", value: r => sectionLabel(r.section_number, r.section_title), cell: r => link("section/" + enc(r.section_id), sectionLabel(r.section_number, r.section_title)) },
     { head: "Kapittel", value: r => r.chapter_title },
     { head: "Gjelder", value: r => LEVELS[r.levels] || r.levels },
-    { head: "Setningen programmet reagerte på", value: r => r.statements.map(st => st.sentence).join(" "),
-      cell: r => r.statements.map(st => el("div", {}, "«" + st.sentence + "»", st.followed_by_not ? el("span", { class: "soft" }, " (med «ikke» rett etter verbet)") : null)) },
+    { head: "Setningen programmet reagerte på", value: r => sentencesOf(r.statements).map(st => st.sentence).join(" "),
+      cell: r => sentencesOf(r.statements).map(st => el("div", {}, "«" + st.sentence + "»", st.followed_by_not ? el("span", { class: "soft" }, " (med «ikke» rett etter verbet)") : null)) },
     kinds ? { head: "Slag", value: dutyKindWords } : null,
     { head: "Merk", value: dutyRemarks },
     { head: "Status", value: () => "Ikke validert", cell: notReviewed },
