@@ -107,6 +107,12 @@ def main(argv: list[str]) -> int:
                      ("/reporting-duties", {"kind": "forskrift", "limit": 50, "after": "50"}), (f"/sections/{first[0] if first else section}/reporting-duties", {})]
         whole += reporting
         requests += reporting
+    if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'kor_link'").fetchone():
+        named = db.execute('SELECT to_id, to_document_id FROM "kor_link" WHERE to_kind = \'section\' GROUP BY to_id ORDER BY COUNT(*) DESC, to_id LIMIT 1').fetchone()
+        registered = [("/kor-duties", {"limit": 200}), ("/kor-duties", {"limit": 20, "after": "20"})]
+        registered += [(f"/sections/{named[0]}/kor-duties", {"limit": 200}), (f"/documents/{named[1]}/kor-duties", {"limit": 5})] if named else []
+        whole += registered
+        requests += registered
     with tempfile.TemporaryDirectory() as scratch:
         wanted = Path(scratch) / "requests.json"
         wanted.write_text(json.dumps(requests), "utf-8")
@@ -133,7 +139,7 @@ def main(argv: list[str]) -> int:
         elif (route, params) in whole:
             if any(mine.get(k) != theirs.get(k) for k in ("data", "caveats", "caveats_nb", "provenance", "statements")):
                 wrong.append(f"{route}: the answer differs")
-            if route in ("/catalogue-services", "/changed-sections", "/supervision-powers", "/reporting-duties") and mine["page"] != theirs["page"]:
+            if route in ("/catalogue-services", "/changed-sections", "/supervision-powers", "/reporting-duties", "/kor-duties") and mine["page"] != theirs["page"]:
                 wrong.append(f"{route} {params}: the page differs")
             if route == "/law-decisions" and any(mine["page"].get(k) != theirs["page"].get(k) for k in ("sessions_read", "law_decisions", "next_after")):
                 wrong.append(f"{route}: the sessions read, the number of law decisions or the next page differ")
