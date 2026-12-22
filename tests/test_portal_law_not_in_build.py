@@ -5,6 +5,7 @@ data and that it cannot say where the provision stands now. It never calls the l
 from __future__ import annotations
 
 import shutil
+from pathlib import Path
 
 import pytest
 
@@ -100,10 +101,10 @@ NAV_TITLE = "Lov om arbeids- og velferdsforvaltningen (arbeids- og velferdsforva
 
 
 def test_the_python_side_reads_the_name_in_brackets_when_square_brackets_follow_it():
-    from ogl_ontology.ids.citation import citation_names
-    own, read = citation_names("law", "2006-06-16-20", NAV_TITLE, "Nav-loven")
+    from ogl_ontology.ids.citation import cite_names
+    own, read = cite_names("law", "2006-06-16-20", NAV_TITLE, "Nav-loven")
     assert "nav-loven" in own and {"arbeids- og velferdsforvaltningsloven", "lov om arbeids- og velferdsforvaltningen"} <= read
-    _, plain = citation_names("law", "2005-06-17-64", "Lov om barnehager (barnehageloven)", "Barnehageloven")
+    _, plain = cite_names("law", "2005-06-17-64", "Lov om barnehager (barnehageloven)", "Barnehageloven")
     assert "barnehageloven" in plain
 
 
@@ -111,7 +112,7 @@ def test_the_static_reader_reads_the_same_names_as_the_python_side():
     import json
     from pathlib import Path
     import subprocess
-    from ogl_ontology.ids.citation import citation_names
+    from ogl_ontology.ids.citation import cite_names
     reader = Path(__file__).resolve().parents[1] / "site" / "portal" / "reader.js"
     cases = [["law", "2006-06-16-20", NAV_TITLE, "Nav-loven"], ["law", "2005-06-17-64", "Lov om barnehager (barnehageloven)", "Barnehageloven"],
              ["forskrift", "2010-03-26-488", "Forskrift om byggesak (byggesaksforskriften)", "Byggesaksforskriften (SAK 10)"]]
@@ -120,6 +121,15 @@ def test_the_static_reader_reads_the_same_names_as_the_python_side():
               'console.log(JSON.stringify(JSON.parse(process.argv[2]).map(a => vm.runInContext("citeNames", c)(...a).map(s => [...s].sort()))));')
     done = subprocess.run([shutil.which("node"), "-e", script, str(reader), json.dumps(cases)], capture_output=True, text=True, check=True)
     for case, (own, read) in zip(cases, json.loads(done.stdout)):
-        there_own, there_read = citation_names(*case)
+        there_own, there_read = cite_names(*case)
         assert (own, read) == (sorted(there_own), sorted(there_read)), case
     assert "arbeids- og velferdsforvaltningsloven" in json.loads(done.stdout)[0][1]
+
+
+def test_the_readers_that_tie_text_to_sections_keep_their_names_as_they_were():
+    """Their rules are held to a version (core/ontology/lab/reader_rules.py); the lookup a reader types has its own function."""
+    from ogl_ontology.ids.citation import citation_names
+    _, read = citation_names("law", "2006-06-16-20", NAV_TITLE, "Nav-loven")
+    assert "arbeids- og velferdsforvaltningsloven" not in read
+    api = (Path(__file__).resolve().parents[1] / "core" / "publish" / "ogl_publish" / "api.py").read_text("utf-8")
+    assert 'documents = [(d, cite_names(d["kind"], d["lov_id"], d["title"], d["short_title"]))' in api
