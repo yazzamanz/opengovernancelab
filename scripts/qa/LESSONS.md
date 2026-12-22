@@ -177,3 +177,11 @@ Check: before a full-build task, list the hosts in scripts/netlify_build.sh (`gr
 What happened: after merging #394, #397 and #399 (page code and test pins only), QA polled data/build.json for a new build id. It never came, and QA told the operator production had not deployed. It had: the build id is a checksum of the data, and the data had not changed.
 
 Check: after a deploy, tell the two cases apart. When the data changed, wait for a new `build.id`. When only page code changed, fetch the live index.html and grep for a string the merge added (e.g. a new function name). Only then say whether a deploy happened.
+
+## 2026-12-22: QA never checked that links open; the owner found a dead one
+
+What happened: the owner opened a form page (Ldir-910) and its "Skjemaets side hos etaten" link gave a 404. QA had checked pages, counts and layout, but never whether an outside link opens. A full check then found 220 of 611 form addresses dead (the addresses Oppgaveregisteret gives), plus 4 in `reference.href`.
+
+Check: run `scripts/qa/link_check.py` over every outside URL of a build after each deploy, and on any PR that adds links. Look at what it calls dead before reporting: the first version matched error wording inside sites' script bundles and called 22 live SSB pages dead. It now reads only what a reader sees. lovdata.no is not fetched (rule 2); check those links against the pack ids. Issue #424 asks for the same check in the product.
+
+Also: never rewrite a results file while a checker is still appending to it.
