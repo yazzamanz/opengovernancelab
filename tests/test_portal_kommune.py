@@ -231,6 +231,15 @@ def test_a_lower_figure_is_never_called_a_saving_and_nothing_is_ranked():
 
 
 @needs_chrome
+def test_the_short_note_keeps_who_wrote_it_what_kind_it_is_and_the_source(used: dict):
+    lines = [line for line in used["shortNote"].split("\n") if line.startswith("- ")]
+    assert lines[0].startswith("- Oppsummert av KI, Prøvemodell 1, 22.12.2026. [Ikke validert]")
+    said, decisions = [line for line in lines if "(Kilde: " in line], [line for line in lines if "Dette må dere ta stilling til" in line]
+    assert len(said) == 3 and all(re.match(r"- \[(Fakta|Analyse fra KI|Forslag fra KI)\] ", line) for line in said + decisions)
+    assert decisions == ["- [Forslag fra KI] Dette må dere ta stilling til: Skal bygget bygges nå? (2027)"] and not re.search(r"\[\d+\]", used["shortNote"])
+
+
+@needs_chrome
 def test_what_ai_wrote_stands_first_says_so_and_leads_to_its_sources(used: dict):
     ki = used["ki"]
     assert ki["head"] == "Oppsummert av KI Prøvemodell 1, 22.12.2026 Ikke validert" and ki["foot"].endswith("Ikke validert.") and ki["first"]
