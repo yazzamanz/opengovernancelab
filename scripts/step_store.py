@@ -1,0 +1,328 @@
+#!/usr/bin/env python3
+"""Run one Python step of the build, or take what it made last time when nothing it read has changed (issue #432).
+
+    python scripts/step_store.py --store FOLDER --name NAME --out PATH [--out PATH] -- script.py args
+    python scripts/step_store.py --store FOLDER --name NAME --out PATH [--out PATH] -- -m module args
+
+**What a step rests on is recorded, not listed by hand.** While the step runs, every file it opens for reading and every
+folder it lists is written down (Python's audit events, also in the processes it forks). That covers its inputs, its own
+source files and the data files beside them. The step's output is kept with a checksum of each of those. Next time it is
+taken from the store only when all of them have the same checksum, the command is the same, and Python and every installed
+package have the same version. Anything else runs the step.
+
+**A store can be missing or damaged, and the build is still right.** Every kept file has its checksum. If one does not fit,
+if the store has another format, or if the store cannot be read or written, the step runs as if there were no store. A
+step that fails is never kept. A step that starts another program, opens a database or uses the network is not kept either:
+what it rests on would not be known. That holds for a process of multiprocessing that is started anew (``spawn``,
+``forkserver``) as for any other program. Three things are not seen, and no stored step may rest on them: an environment
+variable, whether a file that is never opened exists, and a file that a library in C opens by its name.
+
+**The time a source was asked** (``retrieved_at`` in a .jsonl or .json file) counts with its day and not its hour. The same
+answer fetched twice in a day is then the same input. A kept output can so carry an earlier hour than a new run would
+write. The build leaves these times out of what it publishes (``COVERS`` in ogl_publish/steps/forms.py and origin.py).
+
+Without ``--store`` (or with an empty one) the step just runs. The store is a folder; scripts/netlify_build.sh says where.
+"""
+
+from __future__ import annotations
+
+import argparse
+import contextlib
+import gzip
+import hashlib
+import importlib.metadata
+import importlib.util
+import json
+import multiprocessing
+import os
+import platform
+import re
+import runpy
+import shutil
+import sys
+import tempfile
+from pathlib import Path
+from typing import Any
+
+FORMAT = 1
+# Folders that hold what a build makes or what an installer put there. A name in this list is not part of a folder's listing.
+NOT_LISTED = {"__pycache__", ".git", ".venv", "venv", ".netlify", ".netlify-work", "dist", "build", ".pytest_cache", "node_modules"}
+SYSTEM = ("/proc/", "/sys/", "/dev/", "/etc/", "/usr/", "/lib/", "/lib64/")
+NOT_FOLLOWED = {"a new program", "subprocess.Popen", "os.system", "os.exec", "os.posix_spawn", "os.spawn", "socket.connect", "socket.getaddrinfo", "urllib.Request"}
+_TIME = re.compile(rb'("retrieved_at": ?"\d{4}-\d{2}-\d{2})T[0-9:.]+(?:Z|\+00:00)"')
+
+
+class NotKept(RuntimeError):
+    """Why the output of a step is not put in the store, or not taken from it."""
+
+
+def runtime() -> dict[str, Any]:
+    """Python and every installed package, by version: a new parser under the same code can give another answer."""
+    packages = sorted({f"{d.metadata['Name']} {d.version}" for d in importlib.metadata.distributions()})
+    return {"python": sys.version, "machine": platform.machine(), "packages": packages}
+
+
+def sha256_of(path: Path, whole: bool = False) -> str:
+    """Checksum of a file. For the check of inputs, a time a source was asked counts as its day (see the top)."""
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        if not whole and path.suffix in (".jsonl", ".json"):
+            for line in handle:
+                digest.update(_TIME.sub(rb'\1"', line) if b"retrieved_at" in line else line)
+        else:
+            for block in iter(lambda: handle.read(1 << 20), b""):
+                digest.update(block)
+    return digest.hexdigest()
+
+
+def listing_of(folder: Path) -> str:
+    names = sorted(n for n in os.listdir(folder) if n not in NOT_LISTED and not n.endswith((".pyc", ".egg-info")))
+    return hashlib.sha256("\n".join(names).encode("utf-8", "surrogateescape")).hexdigest()
+
+
+def state_of(kind: str, path: str) -> str | None:
+    """What the store compares for one file or folder; None when it is not there."""
+    try:
+        return listing_of(Path(path)) if kind == "folder" else sha256_of(Path(path))
+    except OSError:
+        return None
+
+
+class Recorder:
+    """Writes down what this process, and the processes it forks, open and list."""
+
+    def __init__(self, log: Path) -> None:
+        self.file = os.open(log, os.O_WRONLY | os.O_CREAT | os.O_APPEND)
+        self.on = True
+
+    def __call__(self, event: str, args: tuple[Any, ...]) -> None:
+        if not self.on:
+            return
+        if event == "open":
+            path, mode, flags = args
+            if isinstance(path, int) or path is None:
+                return
+            written = isinstance(flags, int) and flags & (os.O_WRONLY | os.O_RDWR) != 0
+            self._write("written" if written else "read", path)
+        elif event in ("os.listdir", "os.scandir"):
+            if not isinstance(args[0], int):
+                self._write("folder", args[0] if args[0] is not None else ".")
+        elif event == "sqlite3.connect":  # SQLite opens its files itself, so what it reads is not seen
+            self._write("database", args[0])
+        elif event in NOT_FOLLOWED:
+            self._write("unknown", event)
+
+    def _write(self, kind: str, what: Any) -> None:
+        text = os.fsdecode(what)
+        if kind != "unknown":
+            text = os.path.abspath(text)
+        os.write(self.file, (json.dumps([kind, text]) + "\n").encode("utf-8"))
+
+
+def watch_new_programs(recorder: Recorder) -> None:
+    """Write down every program that is started, also where Python raises no audit event for it.
+
+    ``multiprocessing`` starts a new Python (``spawn`` and ``forkserver``) straight through this one function, as ``subprocess``
+    does after its own event. A new Python has no recorder, so what it reads would go unseen."""
+    import _posixsubprocess
+
+    start = _posixsubprocess.fork_exec
+
+    def fork_exec(*args: Any) -> int:
+        recorder("a new program", ())
+        return start(*args)
+
+    _posixsubprocess.fork_exec = fork_exec
+
+
+def recorded(log: Path, made: list[Path], ignored: list[Path]) -> list[list[str]]:
+    """[kind, path, checksum] of everything the step read. Raises NotKept when something it rests on cannot be told."""
+    installed = tuple(str(Path(p)) + os.sep for p in {sys.prefix, sys.base_prefix, *(p for p in sys.path if "site-packages" in p)})
+    own = {str(log)}
+    left_out = [str(p.absolute()) for p in made + ignored]
+    wrote: set[str] = set()
+    rests_on: dict[tuple[str, str], None] = {}
+    for line in dict.fromkeys(log.read_text("utf-8").splitlines()):
+        kind, path = json.loads(line)
+        if kind == "unknown":
+            raise NotKept(f"the step used {path}")
+        if kind == "database":
+            if not any(path == o or path.startswith(o + os.sep) for o in left_out):
+                raise NotKept(f"the step used the database {os.path.basename(path)}")
+            continue
+        if kind == "written":
+            wrote.add(path)
+            continue
+        if path.endswith(".pyc"):  # a module read from its compiled file: the source is what counts
+            with contextlib.suppress(ValueError):
+                path = importlib.util.source_from_cache(path)
+        if path in own or path in wrote or path.startswith(installed + SYSTEM) or path + os.sep in installed:
+            continue
+        if any(path == o or path.startswith(o + os.sep) for o in left_out):
+            continue
+        rests_on[kind, path] = None
+    found = []
+    for kind, path in rests_on:
+        if kind == "folder" and not os.path.isdir(path):
+            continue  # Python looks in every folder of its path, also one that is not there
+        state = state_of(kind, path)
+        if state is None:
+            raise NotKept(f"{path} was read and is not there any more")
+        found.append([kind, path, state])
+    return found
+
+
+def files_under(path: Path) -> list[Path]:
+    return sorted(p for p in path.rglob("*") if p.is_file()) if path.is_dir() else [path]
+
+
+def keep(entry: Path, key: dict[str, Any], rests_on: list[list[str]], outs: list[Path], said: str) -> None:
+    """Write the entry beside the old one and put it in its place when it is whole."""
+    scratch = entry.with_name(entry.name + ".writing")
+    shutil.rmtree(scratch, ignore_errors=True)
+    scratch.mkdir(parents=True)
+    files = []
+    for number, out in enumerate(outs):
+        if not out.exists():
+            raise NotKept(f"{out} was not made")
+        for path in files_under(out):
+            name = f"{len(files)}.gz"
+            with path.open("rb") as source, gzip.GzipFile(scratch / name, "wb", compresslevel=1, mtime=0) as target:
+                shutil.copyfileobj(source, target, 1 << 20)
+            files.append({"stored": name, "out": number, "path": path.relative_to(out).as_posix(), "sha256": sha256_of(path, whole=True)})
+    manifest = {"format": FORMAT, "key": key, "rests_on": rests_on, "files": files, "said": said}
+    body = json.dumps(manifest, ensure_ascii=False, sort_keys=True)
+    (scratch / "entry.json").write_text(json.dumps({"sha256": hashlib.sha256(body.encode("utf-8")).hexdigest(), "entry": body}), "utf-8")
+    shutil.rmtree(entry, ignore_errors=True)
+    scratch.rename(entry)
+
+
+def take(entry: Path, key: dict[str, Any], outs: list[Path]) -> str:
+    """Put the kept output in place and give back what the step said. Raises NotKept, with the reason, when it does not hold."""
+    if not (entry / "entry.json").exists():
+        raise NotKept("nothing is kept for it")
+    whole = json.loads((entry / "entry.json").read_text("utf-8"))
+    if hashlib.sha256(whole["entry"].encode("utf-8")).hexdigest() != whole["sha256"]:
+        raise NotKept("the entry is damaged")
+    manifest = json.loads(whole["entry"])
+    if manifest["format"] != FORMAT:
+        raise NotKept("the store has another format")
+    for part, value in key.items():
+        if manifest["key"].get(part) != value:
+            raise NotKept(f"another {part}")
+    for kind, path, state in manifest["rests_on"]:
+        if state_of(kind, path) != state:
+            raise NotKept(f"changed: {os.path.relpath(path)}")
+    # Unpacked beside the place first, so that a damaged file leaves nothing of itself behind.
+    unpacked: list[tuple[Path, Path]] = []
+    try:
+        for file in manifest["files"]:
+            out = outs[file["out"]]
+            target = out if file["path"] == "." else out / file["path"]
+            target.parent.mkdir(parents=True, exist_ok=True)
+            beside = target.with_name(target.name + ".from-store")
+            unpacked.append((beside, target))
+            with gzip.open(entry / file["stored"], "rb") as source, beside.open("wb") as handle:
+                shutil.copyfileobj(source, handle, 1 << 20)
+            if sha256_of(beside, whole=True) != file["sha256"]:
+                raise NotKept(f"the kept {file['path']} is damaged")
+        for beside, target in unpacked:
+            beside.replace(target)
+    finally:
+        for beside, _ in unpacked:
+            beside.unlink(missing_ok=True)
+    return manifest["said"]
+
+
+class _Tee:
+    """Standard output that is also kept: what a step says is part of what it made."""
+
+    def __init__(self, to: Any) -> None:
+        self.to, self.parts = to, []
+
+    def write(self, text: str) -> int:
+        self.parts.append(text)
+        return self.to.write(text)
+
+    def __getattr__(self, name: str) -> Any:
+        return getattr(self.to, name)
+
+
+def tally(file: Path | None, name: str, reused: bool) -> None:
+    """One line per step, for the build script to count: "reused 7 of 10 steps"."""
+    if file:
+        with file.open("a", encoding="utf-8") as handle:
+            handle.write(f"{'reused' if reused else 'run'} {name}\n")
+
+
+def execute(command: list[str]) -> int:
+    """Run the step in this process, as ``python script.py args`` or ``python -m module args`` would."""
+    module = command[0] == "-m"
+    sys.argv = command[1:] if module else command
+    sys.path[0] = os.getcwd() if module else str(Path(command[0]).resolve().parent)
+    try:
+        runpy.run_module(command[1], run_name="__main__", alter_sys=True) if module else runpy.run_path(command[0], run_name="__main__")
+    except SystemExit as stop:
+        if isinstance(stop.code, str):
+            print(stop.code, file=sys.stderr)
+            return 1
+        return int(stop.code or 0)
+    return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    argv = sys.argv[1:] if argv is None else argv
+    parser = argparse.ArgumentParser(prog="step_store", description=(__doc__ or "").split("\n\n")[0])
+    parser.add_argument("--store", default="", help="the folder of the store; empty for none")
+    parser.add_argument("--name", required=True, help="the step's own name in the store")
+    parser.add_argument("--out", type=Path, action="append", required=True, help="a file or folder the step makes")
+    parser.add_argument("--ignore", type=Path, action="append", default=[], help="a file or folder that can only make the step faster, never change its output")
+    parser.add_argument("--tally", type=Path, help="a file to add a line to: whether the step was reused or run")
+    at = argv.index("--") if "--" in argv else len(argv)
+    args = parser.parse_args(argv[:at])
+    command = argv[at + 1:]
+    if not command or not re.fullmatch(r"[a-z0-9-]+", args.name):
+        parser.error("a name in small letters and a command after -- are needed")
+    if not args.store:
+        tally(args.tally, args.name, False)
+        return execute(command)
+
+    entry = Path(args.store).absolute() / args.name
+    key = {"command": [os.getcwd(), *command, *(str(o) for o in args.out)], "runtime": runtime(), "store_code": sha256_of(Path(__file__))}
+    try:
+        said = take(entry, key, args.out)
+        sys.stdout.write(said)
+        print(f"[store] {args.name}: taken from the store", file=sys.stderr)
+        tally(args.tally, args.name, True)
+        return 0
+    except NotKept as reason:
+        print(f"[store] {args.name}: run, {reason}", file=sys.stderr)
+    except Exception as error:  # a store that cannot be read is no store
+        print(f"[store] {args.name}: run, the store could not be read ({type(error).__name__}: {error})", file=sys.stderr)
+
+    tally(args.tally, args.name, False)
+    with tempfile.TemporaryDirectory(prefix="step-store-") as scratch:
+        log = Path(scratch) / "read"
+        recorder = Recorder(log)
+        multiprocessing.set_start_method("fork", force=True)  # a forked process is recorded too; one started anew is not
+        try:
+            watch_new_programs(recorder)
+        except (ImportError, AttributeError):
+            recorder("a new program", ())  # it could start one unseen, so nothing it makes is kept
+        sys.addaudithook(recorder)
+        out = _Tee(sys.stdout)
+        with contextlib.redirect_stdout(out):
+            code = execute(command)
+        recorder.on = False
+        sys.stdout.flush()
+        if code == 0:
+            try:
+                keep(entry, key, recorded(log, args.out, args.ignore), args.out, "".join(out.parts))
+            except Exception as error:  # what the step made is there; only the store goes without
+                shutil.rmtree(entry, ignore_errors=True)
+                print(f"[store] {args.name}: not kept ({error})", file=sys.stderr)
+        return code
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
