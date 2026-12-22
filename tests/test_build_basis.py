@@ -118,6 +118,13 @@ def test_a_build_without_service_types_has_no_build_basis(tmp_path: Path):
     assert "service_build_basis" not in build.tables
 
 
+def test_every_system_and_catalogue_says_which_model_wrote_it_and_when(tmp_path: Path):
+    build = rebuilt(tmp_path, BUILD_BASIS)
+    assert all(r["generated_by"] == BUILD_SOLUTIONS["generated_by"] and r["review_status"] == "unreviewed" for r in build.rows("service_solution"))
+    named = {c["check"]: c["passed"] for c in build.checks}
+    assert named["build basis: every solution is unreviewed and says which model wrote it and when"]
+
+
 # --- what an agent is given -----------------------------------------------------------------------------------------
 
 @pytest.fixture(scope="module")
@@ -144,3 +151,15 @@ def test_the_overview_names_every_service_and_every_system(folder: Path):
     data = json.loads((folder / "build_basis.json").read_text("utf-8"))
     assert {s["id"]: s["has_basis"] for s in data["services"]} == {TYPE: True, TYPE_GONE: False}
     assert [len(data[k]) for k in ("solutions", "shared_parts", "catalogues")] == [1, 1, 1]
+    assert all(s["generated_by"]["model"] == "test-model" for k in ("solutions", "shared_parts", "catalogues") for s in data[k])
+    assert [s["generated_by"] and s["generated_by"]["model"] for s in data["services"]] == ["test-model" if s["has_basis"] else None for s in data["services"]]
+
+
+def test_a_list_of_systems_is_marked_as_the_work_of_ai_also_where_no_rules_are_written(folder: Path):
+    text = (folder / "build_basis" / "gammel-proving.md").read_text("utf-8")
+    assert "Utkast fra KI, ikke validert. Listen er skrevet av test-model" in text
+
+
+def test_the_page_names_the_model_and_the_day_at_every_list_of_systems():
+    page = (Path(__file__).parents[1] / "site" / "portal" / "src" / "buildbasis.js").read_text("utf-8")
+    assert page.count("listedByAi(") == 3 and "Listen er laget av KI (\" + writtenBy(rows)" in page and page.count("writtenBy([") == 1

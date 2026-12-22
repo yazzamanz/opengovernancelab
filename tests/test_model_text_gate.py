@@ -401,7 +401,17 @@ def test_no_other_table_may_carry_model_text(tmp_path: Path):
     assert failed(build) == []
     build.add(Table(name="proposal", description="", key=("id",), columns=(Column("id"), Column("generated_by", "json"))), [])
     modeltext.guard(build, {})
-    assert failed(build) == ["model text: no table but model_text carries generated_by, so none goes past the gate"]
+    assert failed(build) == ["model text: no table but model_text carries generated_by without a check of its own, so none goes past the gate"]
+
+
+@pytest.mark.parametrize("own_check, stopped", [(None, True), (False, True), (True, False)])
+def test_the_list_of_systems_may_say_which_model_wrote_it_only_while_its_own_check_passes(tmp_path: Path, own_check, stopped: bool):
+    build = law_build(tmp_path)
+    build.add(Table(name="service_solution", description="", key=("id",), columns=(Column("id"), Column("generated_by", "json"))), [])
+    if own_check is not None:
+        build.check(modeltext.CHECKED_ELSEWHERE["service_solution"], own_check)
+    modeltext.guard(build, {})
+    assert any(name.startswith("model text: no table but") for name in failed(build)) is stopped
 
 
 def test_the_command_runs_the_gate_and_the_guard(tmp_path: Path, monkeypatch, capsys):

@@ -56,6 +56,7 @@ SERVICE_SOLUTION = Table(
         Column("licence", description="as it was read; null when none was recognised"), Column("licence_basis", description="where the licence was read"),
         Column("note"), Column("checked_on", nullable=False, description="the day the page was looked at"),
         Column("service_types", "json", nullable=False, description="the service types the draft says it belongs to"),
+        Column("generated_by", "json", nullable=False, description="the model that wrote the row and the day it did; a hard check holds both there"),
         Column("review_status", nullable=False, description="unreviewed on every row; a hard check holds it there"),
     ))
 TABLES = (SERVICE_BUILD_BASIS, SERVICE_SOLUTION)
@@ -71,7 +72,7 @@ def _solution_rows(found: Mapping[str, Any]) -> list[dict[str, Any]]:
         for ordinal, e in enumerate(entries, 1):
             rows.append({"id": e["id"], "place": place, "ordinal": ordinal, "title": e["title"], "owner": e["owner"], "kind": e.get("kind") or e["state"], "country": e.get("country"),
                          "url": e["url"], "does": e.get("does") or e["holds"], "licence": e.get("licence"), "licence_basis": e.get("licence_basis"), "note": e.get("note"),
-                         "checked_on": e["checked_on"], "service_types": list(e.get("service_types") or []), "review_status": found["review_status"]})
+                         "checked_on": e["checked_on"], "service_types": list(e.get("service_types") or []), "generated_by": found["generated_by"], "review_status": found["review_status"]})
     return rows
 
 
@@ -131,7 +132,8 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
 
     build.check_none("build basis: every basis says which model wrote it and is unreviewed",
                      [r["service_type_id"] for r in rows if r["review_status"] != "unreviewed" or r["basis"] and (r["basis"]["review_status"] != "unreviewed" or not r["basis"]["generated_by"].get("model"))])
-    build.check_none("build basis: every solution is unreviewed", [r["id"] for r in solutions if r["review_status"] != "unreviewed"])
+    build.check_none("build basis: every solution is unreviewed and says which model wrote it and when",
+                     [r["id"] for r in solutions if r["review_status"] != "unreviewed" or not r["generated_by"].get("model") or not r["generated_by"].get("version")])
     build.check_none("build basis: every part is one the page knows", [r["service_type_id"] for r in rows if [p["part"] for p in r["parts"]] != list(PARTS) or any(p["state"] not in STATES for p in r["parts"])])
     build.notes["build_basis"] = {
         "service_types": len(rows), "with_a_build_basis": len(bases), "quotes": sum(r["quotes"] for r in rows), "quotes_not_found": sum(len(r["quotes_not_found"]) for r in rows),

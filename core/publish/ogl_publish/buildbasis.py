@@ -39,14 +39,15 @@ def slug(id_: str) -> str:
 
 
 def _solutions(db: sqlite3.Connection) -> list[dict[str, Any]]:
-    return [dict(r, service_types=json.loads(r["service_types"])) for r in map(dict, db.execute('SELECT * FROM "service_solution" ORDER BY place, ordinal'))]
+    return [dict(r, service_types=json.loads(r["service_types"]), generated_by=json.loads(r["generated_by"])) for r in map(dict, db.execute('SELECT * FROM "service_solution" ORDER BY place, ordinal'))]
 
 
 def overview(db: sqlite3.Connection) -> dict[str, Any]:
     """Every service with the parts we have and miss, and every known system and catalogue."""
     labels = {r["id"]: r for r in map(dict, db.execute('SELECT id, label, level FROM "service_type"'))}
     services = [{"id": r["service_type_id"], "label": labels[r["service_type_id"]]["label"], "level": labels[r["service_type_id"]]["level"], "parts": json.loads(r["parts"]),
-                 "has_basis": r["basis"] is not None, "quotes": r["quotes"], "quotes_not_found": len(json.loads(r["quotes_not_found"])), "review_status": r["review_status"]}
+                 "has_basis": r["basis"] is not None, "quotes": r["quotes"], "quotes_not_found": len(json.loads(r["quotes_not_found"])),
+                 "generated_by": json.loads(r["basis"])["generated_by"] if r["basis"] else None, "review_status": r["review_status"]}
                 for r in map(dict, db.execute('SELECT * FROM "service_build_basis" ORDER BY service_type_id'))]
     everything = _solutions(db)
     return {"services": services, **{name: [s for s in everything if s["place"] == place] for name, place in (("solutions", "solution"), ("shared_parts", "shared_part"), ("catalogues", "catalogue"))}}
@@ -191,7 +192,9 @@ def brief(data: Mapping[str, Any]) -> str:
         out += [f"- {c['text']}" + (f" Kilde: {_sources(b, c['basis'], lost)}" if c["basis"] else "") for c in b["costs"]]
     out += [f"- KOSTRA-funksjon {f['code']} {f['label']}: kommunene brukte {_number(round(f['net_operating_expenditure'] / 1000))} mill. kroner netto i {f['year']}. Tallet gjelder hele funksjonen, ikke bare denne tjenesten. Kilde: SSB, tabell 12367."
             for f in data["functions"]] or ([] if b else ["Ingen tall funnet."])
-    out += ["", "## Løsninger som finnes", ""]
+    listed = data["solutions"] + data["shared_parts"] + data["catalogues"]
+    written = sorted({f"{s['generated_by']['model']} {s['generated_by']['version']}" for s in listed})
+    out += ["", "## Løsninger som finnes", ""] + ([f"Utkast fra KI, ikke validert. Listen er skrevet av {', '.join(written)} og er ikke fullstendig.", ""] if listed else [])
     out += [f"- **{s['title']}** ({s['owner']}, {KIND_NB[s['kind']]}{', ' + s['licence'] if s['licence'] else ''}). {s['does']}{' ' + s['note'] if s['note'] else ''} {s['url']}" for s in data["solutions"]] or ["Ingen funnet ennå. Det betyr ikke at det ikke finnes noen."]
     if b and b.get("in_use"):
         out += ["", b["in_use"]["text"], ""] + [f"- {name}: {n} kommuner" for name, n in b["in_use"]["counted"]]

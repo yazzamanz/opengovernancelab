@@ -8,6 +8,9 @@ const SOLUTION_KINDS = { open_source: "åpen kildekode", source_available: "kode
 const SOURCE_STATES = { older_wording: "eldre enn dagens forskrift", partly_outdated: "delvis utdatert", not_in_force: "ikke i kraft" };
 const basisFile = (id, ending) => "data/build_basis/" + enc(id.replace(/^service_type:/, "")) + ending;
 const aiMark = () => el("span", { class: "tag draft" }, "Utkast fra KI");
+// Which model wrote these rows and on which day, each pair once. AGENTS.md rule 4: the reader sees it where the text stands.
+const writtenBy = rows => [...new Set(rows.map(r => r.generated_by).filter(Boolean).map(by => by.model + ", " + day(by.version)))].join("; ");
+const listedByAi = (rows, start) => el("p", {}, aiMark(), notReviewed(), el("span", { class: "soft" }, start + "Listen er laget av KI (" + writtenBy(rows) + ") og er ikke fullstendig. Den sier ikke at en løsning er god eller følger norske regler."));
 const partOf = (row, name) => row.parts.find(p => p.part === name);
 const partWords = p => p.state === "have" && p.part !== "definition" ? number(p.count) : p.state === "partly" && p.part === "costs" ? "for hele området" : BASIS_STATES[p.state];
 const fold = (title, ...inside) => el("details", { class: "lawtext" }, el("summary", {}, title), el("div", { class: "inside" }, inside));
@@ -33,7 +36,7 @@ function solutionItem(s) {
 function solutionsFold(data) {
   const used = data.basis && data.basis.in_use, src = used ? basisSources(data.basis, data) : null;
   return fold("Løsninger som finnes (" + number(data.solutions.length) + ")",
-    el("p", { class: "soft" }, "Se her før dere bygger nytt. Listen er laget av KI og er ikke fullstendig. Den sier ikke at en løsning er god eller følger norske regler."),
+    listedByAi([...data.solutions, ...data.shared_parts], "Se her før dere bygger nytt. "),
     data.solutions.length ? el("ul", { class: "list" }, data.solutions.map(solutionItem)) : el("p", {}, "Ingen funnet for denne tjenesten ennå. Det betyr ikke at det ikke finnes noen."),
     used ? [el("h4", {}, "Hva kommunene bruker"), el("p", {}, used.text), el("div", { class: "figures-wrap" }, el("table", { class: "figures" }, el("thead", {}, el("tr", {}, el("th", { scope: "col" }, "Løsning kommunen har oppgitt"), el("th", { scope: "col" }, "Kommuner"))),
       el("tbody", {}, used.counted.map(([name, n]) => el("tr", {}, el("th", { scope: "row" }, name), el("td", {}, number(n))))))), src(used.basis)] : null,
@@ -58,7 +61,7 @@ function testRow(t, basis) {
     : t.kind === "period" ? "Søkt " + day(g.applied) : g.common_child ? "Samboer med felles barn" : "Samboer i " + g.months_of_last_18 + " av de siste 18 månedene";
   const expected = t.kind === "fee" ? e.per_month.map(kr).join(", ") + (e.handled_by === "person" ? " (til saksbehandler)" : "") : t.kind === "period" ? "Fra " + day(e.from) + " til " + day(e.to) : e.counts ? "Regnes med" : "Regnes ikke med";
   const source = t.source && basis.sources.find(s => s.id === t.source);
-  return el("tr", {}, el("th", { scope: "row" }, t.id + " " + t.title), el("td", { "data-head": "Gitt" }, given), el("td", { "data-head": "Riktig svar" }, expected), el("td", { "data-head": "Fasit" }, source ? el("a", { href: source.url, rel: "noopener" }, source.publisher) : "regnet ut av KI-en"));
+  return el("tr", {}, el("th", { scope: "row" }, t.id + " " + t.title), el("td", { "data-head": "Gitt" }, given), el("td", { "data-head": "Forventet svar" }, expected), el("td", { "data-head": "Fasit" }, source ? el("a", { href: source.url, rel: "noopener" }, source.publisher) : "regnet ut av KI-en"));
 }
 // The order a reader hands to an agent: what to do, and where the whole basis lies as files. The page itself calls no agent.
 function agentOrder(data) {
@@ -106,7 +109,7 @@ async function buildBasisBlock(id) {   // null when the build has none; the rest
     fold("Saksgang (" + number(b.process.length) + " steg)", el("ol", { class: "list" }, b.process.map(s => el("li", {}, el("strong", {}, s.title), el("span", { class: "tag" }, s.who), el("div", {}, s.does), el("div", { class: "soft" }, "Regler: " + s.rules.join(", ") + ".")))),
       el("h4", {}, "Dette avgjør mennesker"), el("ul", { class: "list" }, b.human_decisions.map(x => el("li", {}, x)))),
     fold("Testtilfeller med fasit (" + number(b.tests.length) + ")", el("p", { class: "soft" }, number(official) + " har svar fra Utdanningsdirektoratets egne eksempler. Resten er regnet ut av KI-en etter reglene. Prosjektets egen kode gir samme svar på alle."),
-      el("div", { class: "figures-wrap" }, el("table", { class: "rows" }, el("thead", {}, el("tr", {}, ["Test", "Gitt", "Riktig svar", "Fasit"].map(h => el("th", { scope: "col" }, h)))), el("tbody", {}, b.tests.map(t => testRow(t, b)))))),
+      el("div", { class: "figures-wrap" }, el("table", { class: "rows" }, el("thead", {}, el("tr", {}, ["Test", "Gitt", "Forventet svar", "Fasit"].map(h => el("th", { scope: "col" }, h)))), el("tbody", {}, b.tests.map(t => testRow(t, b)))))),
     solutionsFold(data), costFold(data),
     fold("Personvern og automatisering", b.data_protection.map(x => el("div", {}, el("p", {}, x.text), src(x.basis)))),
     fold("Dette mangler (" + number(b.missing.length) + ")", el("ul", { class: "list" }, b.missing.map(m => el("li", {}, m)))),
@@ -119,18 +122,18 @@ async function buildBasisView() {
   visit("Byggegrunnlag");
   const count = name => d.services.filter(s => partOf(s, name).count).length;
   const column = (head, name) => ({ head, number: true, value: s => partOf(s, name).count || null });
-  show(trailBar(), el("p", {}, aiMark(), notReviewed()), el("p", { class: "overline" }, "Tjenester"), el("h1", { class: "small" }, "Hvilke tjenester kan bygges fra det vi har?"),
+  show(trailBar(), el("p", {}, aiMark(), notReviewed(), el("span", { class: "soft" }, "Grunnlagene og listen over løsninger er skrevet av KI (" + writtenBy([...whole, ...d.solutions, ...d.shared_parts, ...d.catalogues]) + "). Ingen fagperson har lest dem.")), el("p", { class: "overline" }, "Tjenester"), el("h1", { class: "small" }, "Hvilke tjenester kan bygges fra det vi har?"),
     el("p", { class: "lead" }, number(whole.length) + " av " + number(d.services.length) + " tjenester har et fullt grunnlag: regler, data, saksgang og testtilfeller. For resten har vi lovteksten og det som er koblet til den, men ingen har skrevet reglene ennå."),
     el("ul", { class: "list" }, whole.map(s => el("li", {}, link("service-type/" + enc(s.id), s.label), el("span", { class: "tag ok" }, number(partOf(s, "rules").count) + " regler, " + number(partOf(s, "tests").count) + " testtilfeller")))),
     el("section", { class: "group" }, el("h2", { class: "small" }, "Hva vi har for hver tjeneste"),
-      el("p", {}, number(count("guidance")) + " tjenester har rundskriv eller veiledning som nevner paragrafene. " + number(count("costs")) + " har et kostnadstall for området i KOSTRA. " + number(count("solutions")) + " har minst én løsning vi kjenner."),
+      el("p", {}, number(count("guidance")) + (count("guidance") === 1 ? " tjeneste har" : " tjenester har") + " rundskriv eller veiledning som nevner paragrafene. " + number(count("costs")) + " har et kostnadstall for området i KOSTRA. " + number(count("solutions")) + " har minst én løsning vi kjenner."),
       dataTable("Tallene er antall. En strek betyr at vi ikke har noe. Rekkefølgen velger du selv.", [{ head: "Tjeneste", value: s => s.label, cell: s => link("service-type/" + enc(s.id), s.label) }, column("Paragrafer", "sections"), column("Forskrifter", "regulations"),
         column("Veiledning", "guidance"), column("Regler", "rules"), column("Tester", "tests"), column("Løsninger", "solutions")], d.services, { id: "grunnlag", label: "Finn en tjeneste", sort: 0 })),
     el("section", { class: "group" }, el("h2", { class: "small" }, "Løsninger som finnes (" + number(d.solutions.length) + ")"),
-      el("p", { class: "soft" }, "Systemer som allerede gjør en av tjenestene. Listen er laget av KI og er ikke fullstendig. Den sier ikke at en løsning er god eller følger norske regler."),
+      listedByAi([...d.solutions, ...d.shared_parts], "Systemer som allerede gjør en av tjenestene. "),
       el("ul", { class: "list" }, d.solutions.map(s => { const item = solutionItem(s); item.append(el("div", {}, "Tjenester: ", s.service_types.map(t => d.services.find(x => x.id === t)).filter(Boolean).flatMap((x, i) => [i ? ", " : "", link("service-type/" + enc(x.id), x.label)]))); return item; })),
       el("h3", {}, "Byggeklosser alle tjenester kan bruke"), el("ul", { class: "list" }, d.shared_parts.map(solutionItem))),
-    el("section", { class: "group" }, el("h2", { class: "small" }, "Kataloger å lete i (" + number(d.catalogues.length) + ")"), el("ul", { class: "list" }, d.catalogues.map(solutionItem))),
+    el("section", { class: "group" }, el("h2", { class: "small" }, "Kataloger å lete i (" + number(d.catalogues.length) + ")"), listedByAi(d.catalogues, ""), el("ul", { class: "list" }, d.catalogues.map(solutionItem))),
     caveats(body));
   foot(body);
 }
