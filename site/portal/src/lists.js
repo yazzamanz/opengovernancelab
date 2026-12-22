@@ -318,12 +318,12 @@ async function screeningDocument(id, by) {
 // The comment is the directorate's own words. It is set as text, whole: never shortened or rewritten. A long one is
 // folded, and the fold says how long it is. The page says where it stands that it is the directorate's reading.
 const LONG_COMMENT = 1500;
-const commentLicence = body => [...new Set(body.provenance.map(p => p.attribution + ". Lisens: " + (p.licence_verified ? (p.licence || "ikke oppgitt") + " (bekreftet)."
-  : (p.licence || "ikke oppgitt").replace(/\s*\(.*\)$/, "") + " (" + licenceNote(p.licence) + ").") + (p.retrieved_at ? " Hentet fra utgiveren " + day(p.retrieved_at) + "." : "")))].join(" ");
+const commentLicence = body => [...new Set(body.provenance.map(p => p.attribution.replace(/\.$/, "") + ". Lisens: " + (p.licence_verified ? (p.licence || "ikke oppgitt") + " (bekreftet)."
+  : (p.licence || "ikke oppgitt").replace(/\s*\(.*\)$/, "") + " (" + licenceNote(p.licence) + ").") + (p.retrieved_at ? (p.input === "ministry_circulars" ? " Lest i lagrede kopier " : " Hentet fra utgiveren ") + day(p.retrieved_at) + "." : "")))].join(" ");
 const issuersOf = rows => [...new Set(rows.map(r => r.issuer))].map(i => i + "s").join(" og ");
 // The answer with some of its rows, and only the sources those rows were read from.
 const someOf = (body, rows) => ({ ...body, data: rows, provenance: body.provenance.filter(p => rows.some(r => r.input === p.input)) });
-const STATEMENT_INPUTS = ["nav_statements"];
+const STATEMENT_INPUTS = ["nav_statements", "bufdir_statements"];
 const isStatement = r => STATEMENT_INPUTS.includes(r.input);   // a public body's answer to a question about the law: short, and many to a section
 const isComment = r => r.comment_characters > 0;   // the other rows are documents that name the section (issue #152)
 function commentsBlock(body) {
@@ -345,6 +345,16 @@ function commentsOnly(body) {
         ? el("details", { class: "lawtext" }, el("summary", {}, "Vis hele kommentaren (" + number(c.comment.length) + " tegn)"), el("div", { class: "text" }, c.comment))
         : el("div", { class: "text" }, c.comment))));
 }
+// Pages on a publisher's list that this build could not read (api.comments_not_read). Where rows are shown this stands among
+// the caveats. Where none are, one of those pages may be why, and nothing in the data says for which section: so it is said on all.
+const saysNotRead = line => line.includes("kunne ikke leses da dataene ble hentet");
+function notReadBlock(body, what) {
+  const lines = body ? (body.caveats_nb || []).filter(saysNotRead) : [];
+  return lines.length ? el("section", { class: "group", id: "liste-ikke-lest", tabindex: "-1", "aria-label": "Rundskriv og veiledere som ikke er lest" },
+    el("h3", {}, "Rundskriv og veiledere"),
+    el("p", { class: "soft" }, "Vi har ikke funnet noen henvisning til " + what + " i dokumentene som er lest. Ikke alle sidene kunne leses:"),
+    el("div", { class: "note", role: "note" }, el("ul", {}, lines.map(line => el("li", {}, line))))) : null;
+}
 // The rundskriv and veiledere that name the section: one entry for each document, with the pages of it that do. The kind of
 // document, its date and its status are the publisher's words. Whether it is binding is said only in the document's own words.
 function documentsIn(rows) {
@@ -352,22 +362,61 @@ function documentsIn(rows) {
   for (const r of rows) { if (!byDocument.has(r.document_url)) byDocument.set(r.document_url, []); byDocument.get(r.document_url).push(r); }
   return [...byDocument.values()];
 }
+// The ministries' circulars, looked up one by one (issue #152): regjeringen.no does not let programs read them. The number on the
+// ministries' own list is from the newest copy of it read that day; api.CIRCULARS_ARE says the same.
+const isCircular = r => r.input === "ministry_circulars";
+const CIRCULARS_LIST = "https://www.regjeringen.no/no/dokument/lover_regler/rundskriv/id1762/";
 function guidanceBlock(body) {
-  const documents = documentsIn(body.data), found = body.data.some(r => r.link_basis === "cited_in_text");
+  const documents = documentsIn(body.data), found = body.data.some(r => r.link_basis === "cited_in_text" && !isCircular(r)), circulars = body.data.some(isCircular);
   return el("section", { class: "group", id: "liste-veiledning", tabindex: "-1", "aria-label": "Rundskriv og veiledere som nevner paragrafen" },
-    el("h3", {}, "Rundskriv og veiledere som nevner paragrafen (" + number(documents.length) + ") ", found ? notReviewed() : null, licenceNotConfirmed()),
+    el("h3", {}, "Rundskriv og veiledere som nevner paragrafen (" + number(documents.length) + ") ", found || circulars ? notReviewed() : null, licenceNotConfirmed()),
     el("p", { class: "soft" }, "Dokumentene er utgiverens egne, og teksten står bare hos utgiveren. ",
       found ? "Et program har funnet henvisningene i teksten; ingen har kontrollert dem. " : "", "Et dokument kan handle om paragrafen uten å stå her. ", commentLicence(body)),
+    circulars ? el("p", { class: "soft" }, "Fra departementene er bare 9 av om lag 1 770 rundskriv med, fordi regjeringen.no ikke lar programmer lese dem. ", outside(CIRCULARS_LIST, "Se departementenes egen liste")) : null,
     documents.map(pages => {
       const first = pages[0];
       return el("article", { class: "comment" },
-        el("p", {}, el("a", { href: first.document_url, rel: "noopener" }, first.rundskriv_title), " · " + first.issuer + " · utgiveren kaller det «" + first.document_kind + "»"),
+        el("p", {}, el("a", { href: first.document_url, rel: "noopener" }, first.rundskriv_title), " · " + first.issuer + (first.document_kind ? " · utgiveren kaller det «" + first.document_kind + "»" : "")),
+        first.publisher_notice ? el("p", {}, first.issuer + " skriver øverst på siden, om dokumentet er oppdatert: ", first.publisher_notice.split("\n").map((line, i) => [i ? " " : "", el("q", {}, line)]), " (lest " + day(first.publisher_notice_read) + ")") : null,
         el("ul", { class: "list" }, pages.map(r => el("li", {}, el("a", { href: r.section_url, rel: "noopener" }, r.chapter_heading || r.heading),
-          " · " + (r.link_basis === "publisher_link" ? "utgiveren lenker til paragrafen" : "nevner «" + r.cited_as + "»"), r.last_changed ? " · sist endret " + day(r.last_changed) : " · uten dato",
+          " · " + (r.link_basis === "publisher_link" ? "utgiveren lenker til paragrafen" : r.generated_by ? "KI har notert " + r.cited_as : "nevner «" + r.cited_as + "»"), r.last_changed ? " · sist endret " + day(r.last_changed) : r.published ? " · datert " + day(r.published) : " · uten dato",
           r.section_changed_since ? el("div", { class: "soft" }, "Paragrafen er endret etter det (" + day(r.section_changed_since) + "). Siden kan gjelde den gamle ordlyden.") : null))),
-        el("p", { class: "soft" }, first.binding_words ? ["Om det er bindende, sier dokumentet selv: ", el("q", {}, first.binding_words)]
+        first.generated_by ? el("p", { class: "soft" }, el("span", { class: "tag draft" }, "Lest av KI"), " " + first.generated_by.model + " " + first.generated_by.version +
+          " leste en lagret kopi av dokumentet 22.12.2026 og noterte hvilke paragrafer det nevner. Ingen har kontrollert det. Åpne dokumentet for å se hva det sier.")
+          : el("p", { class: "soft" }, first.binding_words ? ["Om det er bindende, sier dokumentet selv: ", el("q", {}, first.binding_words)]
           : "Vi fant ingen setning der dokumentet selv sier om det er bindende."));
     }));
+}
+// Høyesterett's decisions that name the section, newest first, with the court's own title and summary (issue #153).
+const RULINGS_SHOWN = 5;
+function rulingsBlock(body) {
+  const rows = body.data, older = rows.slice(RULINGS_SHOWN);
+  const one = r => el("article", { class: "comment" },
+    el("p", {}, outside(r.url, r.title), " · " + (r.kind || "Avgjørelse") + " " + r.number + " · " + day(r.decided)),
+    el("p", { class: "soft" }, (r.link_basis === "court_lists_it" ? "Høyesterett fører opp " : "Tittelen eller sammendraget nevner ") + "«" + r.cited_as + "»" + (r.key_paragraphs ? ". Nøkkelavsnitt, sier domstolen: " + r.key_paragraphs : "") + ".",
+      r.section_changed_since ? " Paragrafen er endret etter avgjørelsen (" + day(r.section_changed_since) + "), så den kan gjelde den gamle ordlyden." : ""),
+    r.summary ? el("details", { class: "lawtext" }, el("summary", {}, "Høyesteretts sammendrag"), el("div", { class: "text" }, r.summary)) : null);
+  return el("section", { class: "group", id: "liste-dommer", tabindex: "-1", "aria-label": "Avgjørelser fra Høyesterett som nevner paragrafen" },
+    el("h3", {}, "Avgjørelser fra Høyesterett som nevner paragrafen (" + number(rows.length) + ") ", notReviewed()),
+    el("p", { class: "soft" }, "Tittel og sammendrag er Høyesteretts egne ord. Et program har koblet dem til paragrafen; ingen har kontrollert koblingen. Bare avgjørelser fra 1. november 2021 er med, og ingen fra lavere domstoler. ", commentLicence(body)),
+    rows.slice(0, RULINGS_SHOWN).map(one),
+    older.length ? el("details", {}, el("summary", {}, "Vis " + number(older.length) + (older.length === 1 ? " eldre avgjørelse" : " eldre avgjørelser")), older.map(one)) : null, caveats(body));
+}
+// What the committees at Stortinget wrote of the section when it was made or changed: by act, the newest first, each paragraph
+// word for word under its own heading (issue #151).
+const REMARKS_OPEN = 3;
+function remarksBlock(body) {
+  const byAct = new Map();
+  for (const r of body.data) { const key = r.act_id + " " + r.recommendation; if (!byAct.has(key)) byAct.set(key, []); byAct.get(key).push(r); }
+  return el("section", { class: "group", id: "liste-forarbeider", tabindex: "-1", "aria-label": "Forarbeider som nevner paragrafen" },
+    el("h3", {}, "Forarbeider: hva komiteen på Stortinget skrev om paragrafen (" + number(body.data.length) + ") ", notReviewed()),
+    el("p", { class: "soft" }, "Avsnittene er tatt ordrett fra innstillingene. Et program har koblet dem til paragrafen; ingen har kontrollert koblingen. Regjeringens egne merknader i proposisjonen er ikke med, fordi regjeringen.no ikke lar programmer lese dem. ", commentLicence({ provenance: body.provenance.filter(p => p.input === "storting_recommendations") })),
+    [...byAct.values()].map((rows, i) => { const r = rows[0], n = rows.length; return el("article", { class: "comment" },
+      el("p", {}, el("strong", {}, r.act_title || actWords("lov/" + r.act_id.slice(4))), " · " + (r.made_the_law ? "loven paragrafen står i" : "endret paragrafen") + " · " + day(r.act_date)),
+      el("p", {}, outside(r.url, "Åpne " + r.recommendation), r.proposal ? " · bygger på " + r.proposal : null),
+      el("details", { class: "lawtext", open: i === 0 && n <= REMARKS_OPEN ? "" : null }, el("summary", {}, n === 1 ? "Ett avsnitt nevner paragrafen" : number(n) + " avsnitt nevner paragrafen"),
+        rows.map(p => el("div", {}, p.heading ? el("p", { class: "soft" }, p.heading) : null, el("div", { class: "text" }, p.passage))))); }),
+    caveats(body));
 }
 // The letters of interpretation that name the section, newest first: title, day and citation. A section may have thirty, so the older are folded.
 const STATEMENTS_SHOWN = 5;
@@ -389,7 +438,7 @@ const documentWords = rows => rows.every(isStatement) ? "tolkningsuttalelser" : 
 // On a law's page: how many of its sections have a comment or are named in a rundskriv or veileder, and a link to each.
 function commentedSections(body) {
   const comments = body.data.filter(isComment), guidance = body.data.filter(r => !isComment(r));
-  return el("div", {}, comments.length ? commentedOnly(someOf(body, comments)) : null, guidance.length ? guidedSections(someOf(body, guidance)) : null);
+  return el("div", {}, comments.length ? commentedOnly(someOf(body, comments)) : null, guidance.length ? guidedSections(someOf(body, guidance)) : null, caveats(body));
 }
 function guidedSections(body) {
   const bySection = new Map();

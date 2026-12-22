@@ -30,6 +30,7 @@ from ogl_ontology.duties.kinds import CHAIN_LEVELS, KINDS, UNKNOWN
 from ogl_ontology.ids.citation import chapter_key, chapter_number, cite_names, match_names, read_citations
 
 from . import VERSION, citedin
+from .steps import rundskrivcomments
 from .store import manifest_of, open_readonly
 
 MAX_LIMIT = 200
@@ -40,7 +41,7 @@ CURRENT_LAW_ONLY = ("Only Lovdata's packs of current laws and central regulation
                     "The packs also hold laws that are passed and not yet in force; a document's in_force_state says which (issue #255). "
                     "A document that is not in the packs is not thereby repealed.")
 REFERENCES_COVER = ("References are those the documents themselves state: links and header fields in the source, and citations read from its text. "
-                    "Circulars, court decisions and preparatory works are not covered.")
+                    "Circulars, court decisions and preparatory works are not among them.")
 SHARED_NUMBER = "A section number is not unique within a document: a part or annex may start again at § 1."
 SHARED_CHAPTER = "A chapter number is not unique within a document: a part or annex may have a chapter 1 of its own."
 SEARCH_WORDS = ("Word search: a word is found as written, or by its beginning with * at the end. It does not know that two words mean the same. "
@@ -1493,10 +1494,45 @@ COMMENTS_AND_GUIDANCE = {"link_class": "mixed", "review_status": "unreviewed", "
                                     "(suggested, unreviewed) tied it to the section"}
 
 
+# When the build has the ministries' circulars that were looked up one by one (issue #152).
+CIRCULARS_ARE = (f"The ministries' circulars are on regjeringen.no, which does not let programs read them. Only {rundskrivcomments.MINISTRIES.fewest_pages} of the {rundskrivcomments.CIRCULARS_LISTED:,} on the "
+                 "ministries' own list are here. An AI model (Claude Opus 5.6) read those in stored copies of the pages on 22 December 2026 and wrote down which sections they name; no person has "
+                 "reviewed it. cited_as is the model's note of the citation and not a quotation.")
+
+
 def comments_say(db: Any) -> tuple[dict[str, Any], tuple[str, ...]]:
     """The class of statement and the caveats for the table ``rundskriv_comment``, by whether a program tied any of its rows."""
     has_guidance = db.execute("SELECT 1 FROM \"rundskriv_comment\" WHERE link_class = 'suggested' LIMIT 1").fetchone()
-    return (COMMENTS_AND_GUIDANCE, (COMMENTS_ARE, GUIDANCE_IS)) if has_guidance else (ASSERTED, (COMMENTS_ARE,))
+    circulars = db.execute("SELECT 1 FROM \"rundskriv_comment\" WHERE input = ? LIMIT 1", (rundskrivcomments.MINISTRIES.input,)).fetchone()
+    return (COMMENTS_AND_GUIDANCE, (COMMENTS_ARE, GUIDANCE_IS, *((CIRCULARS_ARE,) if circulars else ()))) if has_guidance else (ASSERTED, (COMMENTS_ARE,))
+
+
+NOT_READ_NAMED = 10  # titles in the caveat; the build's notes have them all
+
+
+def comments_not_read(db: Any) -> dict[str, str]:
+    """A caveat, English to Norwegian, for each source with pages on its lists that this build could not read (issue #152).
+
+    Such a page is missing from every section it cites. The caveat says so and says nothing else of the document.
+    """
+    said: dict[str, str] = {}
+    for name, notes in (manifest_of(db)["notes"].get("guidance") or {}).items():
+        pages = notes.get("pages_not_read") or []
+        if not pages:
+            continue
+        titles = "; ".join(p["title"] or p["document_url"] for p in pages[:NOT_READ_NAMED])
+        more = len(pages) - NOT_READ_NAMED
+        letters = name.endswith("_statements")
+        said[f"{len(pages)} of the pages on {notes['issuer']}'s list of {'letters of interpretation' if letters else 'rundskriv and guides'} could not be read when the data was "
+             f"fetched, so they are missing here: {titles}{f'; and {more} more' if more > 0 else ''}. That says nothing about the documents themselves."] = (
+            f"{len(pages)} av sidene på listen over {'tolkningsuttalelser' if letters else 'rundskriv og veiledere'} fra {notes['issuer']} kunne ikke leses da dataene ble hentet, "
+            f"og mangler derfor her: {titles}{f'; og {more} til' if more > 0 else ''}. Det sier ingenting om dokumentene selv.")
+    return said
+
+
+def comment_row(row: Mapping[str, Any]) -> dict[str, Any]:
+    """A row of ``rundskriv_comment`` with the model that noted it, where one did, as an object and not as the text SQLite keeps."""
+    return dict(row, generated_by=json.loads(row["generated_by"]) if isinstance(row["generated_by"], str) else row["generated_by"])
 
 
 def section_comments(request: Request) -> Answer:
@@ -1504,9 +1540,43 @@ def section_comments(request: Request) -> Answer:
     if not request.rows("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'rundskriv_comment'"):
         raise ApiError(404, "this build has no comments from rundskriv")
     request.one("section", request.path_args["id"])
-    rows = request.rows('SELECT * FROM "rundskriv_comment" WHERE section_id = ? ORDER BY issuer, rundskriv, id', (request.path_args["id"],))
+    rows = [comment_row(r) for r in request.rows('SELECT * FROM "rundskriv_comment" WHERE section_id = ? ORDER BY issuer, rundskriv, id', (request.path_args["id"],))]
     statements, caveats = comments_say(request.db)
-    return Answer(rows, ("rundskriv_comment",), statements=statements, caveats=caveats)
+    not_read = comments_not_read(request.db)
+    return Answer(rows, ("rundskriv_comment",), statements=statements, caveats=(*caveats, *not_read), norwegian=not_read)
+
+
+# Court decisions and preparatory works under a section (issues #153 and #151).
+RULINGS_ARE = ("A row is a decision of Høyesterett from 1 November 2021 or later that names the section. The title and the summary are the court's own words. link_basis says whether the court lists the "
+               "section as what the case was about (court_lists_it) or the title or summary names it (named_in_the_summary). A program read the citation, and no person has reviewed it. Decisions from "
+               "before that day, the courts of appeal, the district courts, Trygderetten and the boards are not here, and neither is the text of the decision; so no row does not mean that no "
+               "court has read the section. Whether a decision still states the law is for a lawyer to say.")
+REMARKS_ARE = ("A row is one paragraph, word for word, of the recommendation Stortinget's committee gave on an act that made or changed the section, where that paragraph names it. A paragraph may give "
+               "the ministry's proposal, the committee's view or a minority's; the heading over it often says which. The number is the one the recommendation uses, so where the numbering was changed before the act was passed, the paragraph may be about another section. A program tied it to the section, and no person has reviewed it. The remarks to each "
+               "section in the government's proposition are not here, since regjeringen.no does not let programs read them. Laws from before 2001, and changes the note under the section does not name, "
+               "are not here either.")
+FOUND_BY_CITATION = {"link_class": "suggested", "review_status": "unreviewed", "method": f"{citedin.METHOD}, version {citedin.METHOD_VERSION}",
+                     "meaning": "the text is the court's own; this project's program tied it to the section by the citation in it, and no person has reviewed the tie"}
+FOUND_BY_ACT = {"link_class": "suggested", "review_status": "unreviewed", "method": "act_that_changed_the_section_and_number_in_the_paragraph, version 1",
+                "meaning": "the text is the committee's own; this project's program tied it to the section by the act that changed it and the number in the paragraph, and no person has reviewed the tie"}
+RULING_ROWS = 'SELECT * FROM "court_decision_section" WHERE {} = ? ORDER BY section_id, decided DESC, number DESC'
+REMARK_ROWS = 'SELECT * FROM "preparatory_remark" WHERE {} = ? ORDER BY section_id, act_date DESC, act_id DESC, recommendation, place'
+
+
+def section_court_decisions(request: Request) -> Answer:
+    """The decisions of Høyesterett that name a section, newest first."""
+    if not _has_table(request.db, "court_decision_section"):
+        raise ApiError(404, "this build has no court decisions")
+    request.one("section", request.path_args["id"])
+    return Answer(request.rows(RULING_ROWS.format("section_id"), (request.path_args["id"],)), ("court_decision_section",), statements=FOUND_BY_CITATION, caveats=(RULINGS_ARE,))
+
+
+def section_preparatory_works(request: Request) -> Answer:
+    """What the committees' recommendations behind the acts that made or changed a section say of it, the newest act first."""
+    if not _has_table(request.db, "preparatory_remark"):
+        raise ApiError(404, "this build has no preparatory works")
+    request.one("section", request.path_args["id"])
+    return Answer(request.rows(REMARK_ROWS.format("section_id"), (request.path_args["id"],)), ("preparatory_remark",), statements=FOUND_BY_ACT, caveats=(REMARKS_ARE,))
 
 
 # The sections of one document that have a comment, in the order of the document: where each comment is, not its words.
@@ -1522,7 +1592,8 @@ def document_comments(request: Request) -> Answer:
     request.one("document", request.path_args["id"])
     rows = request.rows(DOCUMENT_COMMENT_ROW, (request.path_args["id"],))
     statements, caveats = comments_say(request.db)
-    return Answer(rows, ("rundskriv_comment",), statements=statements, caveats=caveats,
+    not_read = comments_not_read(request.db)
+    return Answer(rows, ("rundskriv_comment",), statements=statements, caveats=(*caveats, *not_read), norwegian=not_read,
                   page={"comments": len(rows), "sections": len({r["section_id"] for r in rows})})
 
 
@@ -1863,6 +1934,17 @@ NORWEGIAN: dict[str, str] = {
     KOSTRA_TIES_ARE: ("Tjenestetypene ved en funksjon er prosjektets utkast: hver av dem nevner selv funksjonen, og ingen er validert. En funksjon som "
                       "ingen tjenestetype nevner, er bare ikke beskrevet ennå; noe mer sies ikke om den. Andelen av netto driftsutgifter på funksjoner "
                       "med en tjenestetype er en telling i kroner, ikke en poengsum."),
+    CIRCULARS_ARE: (f"Departementenes rundskriv ligger på regjeringen.no, som ikke lar programmer lese dem. Bare {rundskrivcomments.MINISTRIES.fewest_pages} av de {f'{rundskrivcomments.CIRCULARS_LISTED:,}'.replace(',', ' ')} på "
+                    "departementenes egen liste er med her. En KI-modell (Claude Opus 5.6) leste dem i lagrede kopier av sidene 22. desember 2026 og skrev ned hvilke paragrafer de nevner; ingen har "
+                    "kontrollert det. Henvisningen er modellens notat og ikke et sitat."),
+    RULINGS_ARE: ("En rad er en avgjørelse fra Høyesterett fra 1. november 2021 eller senere som nevner paragrafen. Tittelen og sammendraget er domstolens egne ord. Raden sier om domstolen selv "
+                  "fører opp paragrafen som det saken gjaldt, eller om tittelen eller sammendraget nevner den. Et program har lest henvisningen, og ingen har kontrollert den. Avgjørelser fra før den "
+                  "dagen, lagmannsrettene, tingrettene, Trygderetten og nemndene er ikke med, og heller ikke avgjørelsens fulle tekst. At ingen rad står her, betyr derfor ikke at ingen domstol "
+                  "har tolket paragrafen. Om en avgjørelse fortsatt gir uttrykk for gjeldende rett, må en jurist vurdere."),
+    REMARKS_ARE: ("En rad er ett avsnitt, ord for ord, fra innstillingen Stortingets komité ga om en lov som laget eller endret paragrafen, der avsnittet nevner den. Et avsnitt kan gjengi "
+                  "departementets forslag, komiteens syn eller et mindretalls syn; overskriften over det sier ofte hvilket. Nummeret er det innstillingen bruker, så hvis nummereringen ble endret før loven ble vedtatt, kan avsnittet gjelde en annen paragraf. Et program har koblet det til paragrafen, og ingen har kontrollert det. "
+                  "Merknadene til hver paragraf i regjeringens proposisjon er ikke med, for regjeringen.no lar ikke programmer lese dem. Lover fra før 2001, og endringer som ikke står i noten under "
+                  "paragrafen, er heller ikke med."),
     COMMENTS_ARE: ("En kommentar er et direktorats egen lesning av en paragraf, med direktoratets egne ord, fra et rundskriv «med kommentarer». "
                    "Den er knyttet til paragrafen med Lovdata-lenken direktoratet selv oppgir. Den er ikke loven og ikke dette prosjektets lesning. "
                    "En paragraf uten kommentar her kan likevel være kommentert andre steder: i en veileder, et brev eller et annet direktorats rundskriv."),
@@ -1880,7 +1962,7 @@ NORWEGIAN: dict[str, str] = {
                        "Filene har også lover som er vedtatt, men ikke trådt i kraft; siden sier det ved hver av dem. "
                        "Et dokument som ikke er i filene, er ikke dermed opphevet."),
     REFERENCES_COVER: ("Henvisningene er de dokumentene selv oppgir: lenker og felt i dokumenthodet i kilden, og henvisninger lest fra teksten. "
-                       "Rundskriv, rettsavgjørelser og forarbeider er ikke med."),
+                       "Rundskriv, rettsavgjørelser og forarbeider er ikke med blant dem."),
     SHARED_NUMBER: "Et paragrafnummer er ikke entydig i et dokument: en del eller et vedlegg kan begynne på § 1 igjen.",
     SHARED_CHAPTER: "Et kapittelnummer er ikke entydig i et dokument: en del eller et vedlegg kan ha sitt eget kapittel 1.",
     EU_MENTION: ("En omtale er en lenke til en EU-rettsakt i dokumentet, slik den står i Lovdatas fil. Nummeret er hentet fra lenken, slik det er skrevet; "
@@ -2081,6 +2163,10 @@ ROUTES: tuple[Route, ...] = (
     Route("/v1/documents/{id}/duties", "The duty candidates of one law or regulation, in the order of its text", document_duties, PAGING, ("duty_candidate",)),
     Route("/v1/sections/{id}/comments", "A directorate's own comments to a section, and the rundskriv, veiledere and letters of interpretation that name it (issues #191 and #152)",
           section_comments, (), ("rundskriv_comment",)),
+    Route("/v1/sections/{id}/court-decisions", "The decisions of Høyesterett from 1 November 2021 on that name a section, as the court presents them (issue #153)",
+          section_court_decisions, (), ("court_decision_section",)),
+    Route("/v1/sections/{id}/preparatory-works", "Paragraphs of the committees' recommendations that name a section, from the acts that made or changed it (issue #151)",
+          section_preparatory_works, (), ("preparatory_remark",)),
     Route("/v1/documents/{id}/comments", "The sections of a document with a directorate's own comment, in the order of the document (issue #243)",
           document_comments, (), ("rundskriv_comment",)),
     Route("/v1/reporting-duties", "Sections that may make a kommune report, document or keep a register: unreviewed candidates (issue #235)",

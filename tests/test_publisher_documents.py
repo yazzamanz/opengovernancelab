@@ -19,7 +19,7 @@ from pathlib import Path
 import pytest
 
 from ogl_publish.citedin import Linker, binding_words
-from ogl_publish.steps import rundskrivcomments
+from ogl_publish.steps import legalsources, rundskrivcomments
 
 from test_citedin import CHANGES, DOCUMENTS, SECTIONS
 
@@ -69,6 +69,8 @@ def test_the_words_of_a_citation_are_tied_as_the_whole_text_is(citation: str):
     ("Hun viser til taushetsplikten i forvaltningsloven (§ 13), som gjelder.", "forvaltningsloven (§ 13"),
     ("Dette følger av Lov om barnehager (barnehageloven) § 16 for barnet.", "Lov om barnehager (barnehageloven) § 16"),
     ("Kravene i § 19 i barnehageloven og flere av dem gjelder barnet.", "§ 19 i barnehageloven"),
+    ("Det følger av § 5 i forskrift om fosterhjem at jenta skal bo hos tanten.", "§ 5 i forskrift om fosterhjem"),
+    ("Etter § 5 i forskrift om rettigheter i institusjon (rettighetsforskriften) for gutten på 14.", "§ 5 i forskrift om rettigheter i institusjon (rettighetsforskriften)"),
     ("Rutinene i barnehageloven § 10 a-e er fulgt.", "barnehageloven § 10 a-e"),
     ("Kommunen avslo etter § 4 i forskriften fordi mannen ikke bodde der.", "§ 4 i forskriften"),
 ])
@@ -85,6 +87,23 @@ def test_a_passage_that_cites_nothing_is_not_in_the_copy_and_the_binding_sentenc
     assert kept["passages"] == [{"heading": "C", "anchor": "c", "text": "", "links": record["passages"][2]["links"]}]
     assert "muligheter" not in json.dumps(kept)
     assert pd.stored_record(record, letters=True)["binding_words"] is None   # the build publishes none from a letter
+
+
+def test_a_page_that_was_not_read_is_kept_whole_and_not_counted():
+    line = {"id": "bufdir:x:y", "document_url": "u", "document_title": None, "left_out": "no_answer"}
+    assert pd.stored_record(line) == line and pd.counts([line]) == {"records": 0, "documents": 0, "section_signs": 0}
+
+
+def test_a_connector_that_writes_two_sources_is_run_once_also_when_it_fails():
+    asked, runs = pd.Asked(), []
+
+    def refuse():
+        runs.append(1)
+        raise pd.Refused("403")
+    for _ in range(2):
+        with pytest.raises(pd.Refused):
+            asked.once("bufdir", refuse)
+    assert runs == [1]
 
 
 # --- when the copy from before is kept --------------------------------------------------------------------------------
@@ -144,7 +163,25 @@ def test_a_list_the_build_would_stop_at_is_never_kept_not_even_the_first_time(tm
 
 
 def test_every_source_is_an_input_of_the_build():
-    assert {s.input for s in pd.SOURCES} == {p.input for p in rundskrivcomments.DOCUMENTS} == set(pd.FEWEST)
+    assert {s.input for s in pd.SOURCES} == {p.input for p in rundskrivcomments.DOCUMENTS if p is not rundskrivcomments.MINISTRIES} | set(legalsources.INPUTS)
+    assert {s.input for s in pd.SOURCES} <= set(pd.FEWEST)   # the ministries' circulars travel with the code and are read by no program
+
+
+def test_a_source_kept_whole_is_given_what_was_read_before_and_stands_as_the_connector_wrote_it(tmp_path):
+    seen = []
+
+    def read(out, cache, asked, before):
+        seen.append(before)
+        rows = [{"id": str(n), "page_url": f"https://x/{n}", "document_url": f"https://x/{n}", "summary": ["Domstolens egne ord."], "passages": [], "published": "2026-01-01", "provenance": {"retrieved_at": "2026-12-22T00:00:00Z"}}
+                for n in range(120)]
+        out.mkdir(parents=True, exist_ok=True)
+        (out / "court_decisions.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows), "utf-8")
+        return {"ok": True, "failures": [], "retrieved_at": "2026-12-22T00:00:00Z", "connector": "domstol", "connector_version": "0", "attribution": "Kilde: Høyesterett, domstol.no"}
+
+    whole = pd.Source("court_decisions", "https://www.domstol.no", read, whole=True)
+    first = run(tmp_path / "a", None, whole)[0]
+    run(tmp_path / "b", first, whole)
+    assert seen[0] == [] and len(seen[1]) == 120 and seen[1][0]["summary"] == ["Domstolens egne ord."]
 
 
 def test_a_damaged_copy_from_before_stops_the_run_and_does_not_count_as_none(tmp_path, before):
@@ -271,7 +308,7 @@ def test_the_step_of_the_build_script_passes_on_what_is_in_the_copy_and_nothing_
     if stored:
         (folder / pd.COPY).write_bytes(before)
     script = SCRIPT.read_text("utf-8")
-    step = script[script.index('step "the documents of Udir and Nav (the stored copy)"'):script.index("# The law cases asked for at the start.")]
+    step = script[script.index('step "the documents of Udir, Nav and Bufdir (the stored copy)"'):script.index("# The law cases asked for at the start.")]
     # A 404 is asked again after a wait; the test does not wait.
     step = step.replace("scripts/publisher_documents.py read", "-c 'import sys, time; time.sleep = lambda s: None; sys.path.insert(0, \"scripts\"); import publisher_documents as p; "
                         "p.download.__defaults__ = (2, 0.0, lambda s: None); raise SystemExit(p.main(sys.argv[1:]))' read")
@@ -286,7 +323,7 @@ def test_the_step_of_the_build_script_passes_on_what_is_in_the_copy_and_nothing_
     assert done.returncode == 0, done.stderr
     given = re.findall(r"^ARG (--\S+)", done.stdout, re.MULTILINE)
     assert given == (["--udir-guidance", "--nav-statements"] if stored else [])
-    assert ("2 of 3 sources go into the build" if stored else "0 of 3 sources go into the build") in done.stdout
+    assert ("2 of 7 sources go into the build" if stored else "0 of 7 sources go into the build") in done.stdout
 
 
 def test_the_build_script_never_asks_a_publisher():

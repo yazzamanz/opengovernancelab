@@ -5,7 +5,9 @@ that passes is one row of ``model_text``. A draft that fails one check is left o
 its id and the reasons, never its words. A draft that is not marked as rule 4 in AGENTS.md asks stops the build.
 
 ``guard`` runs last in every build, with or without drafts: a table that carries ``generated_by`` is text or a value a
-model made, and only ``model_text`` may, so a later step cannot take model text past the gate.
+model made, and only ``model_text`` may, so a later step cannot take model text past the gate. One other table has the
+field, and only for values: in ``rundskriv_comment`` it says that a model noted which sections a ministry's circular names
+(issue #152). ``guard`` holds those rows to having no text and to being unreviewed.
 """
 
 from __future__ import annotations
@@ -21,6 +23,7 @@ from ..modeltext import OUTCOMES, REVIEW_STATUS, Sources, check_draft, mark, mar
 from ..tables import Column, Table
 
 INPUT = "model_drafts"
+NOTED = "rundskriv_comment"  # the one other table with generated_by
 
 MODEL_TEXT = Table(
     name="model_text", sources=(INPUT, "law_graph"),
@@ -81,4 +84,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
 
 def guard(build: Build, options: Mapping[str, Any]) -> None:
     build.check_none("model text: no table but model_text carries generated_by, so none goes past the gate",
-                     sorted(name for name, table in build.tables.items() if name != MODEL_TEXT.name and any(c.name == "generated_by" for c in table.columns)))
+                     sorted(name for name, table in build.tables.items() if name not in (MODEL_TEXT.name, NOTED) and any(c.name == "generated_by" for c in table.columns)))
+    if NOTED in build.tables:
+        build.check_none("model text: a row where a model noted a citation has no text of the model's and is unreviewed",
+                         [r["id"] for r in build.rows(NOTED) if r["generated_by"] and (r["comment"] is not None or r["review_status"] != REVIEW_STATUS)])

@@ -40,6 +40,7 @@ _COUNSEL = re.compile(r"\((?:[^()]*\s)?(?:advokat|stats?advokat|førstestatsadvo
 _PARTIES = re.compile(r"^(?:(?:[IVX]+\.?\s*)?(?:[A-ZÆØÅ]\b[,\s]*)+(?:mot|og)\s|[IVX]+\.?$|sak(?:en)?\s+nr\b|påtalemyndigheten\s+mot\b|.{1,200}\smot\s+(?:[A-ZÆØÅ]\b|påtalemyndigh))", re.IGNORECASE)
 # Two or three words with a capital in the middle of a sentence. Bodies, places and laws have them too, so words that say so are let through.
 _NAMES = re.compile(r"(?<![.!?:–\"«] )(?<!^)\b([A-ZÆØÅ][a-zæøåéü]+(?:[ -][A-ZÆØÅ][a-zæøåéü]+){1,3})\b")
+_JUDGE = re.compile(r"\b(?:[Hh]øyesteretts|[Hh]øgsteretts|[Ll]ag|[Tt]ingretts)?(?:[Dd]omm[ae]r(?:ne|en|ane)?|[Jj]ustitiarius)\s+[A-ZÆØÅ][a-zæøå]+")
 _BODY = re.compile(r"(?:rett|retten|kommune|departement\w*|direktorat\w*|nemnd\w*|stat|staten|konvensjon\w*|domstol\w*|fylke\w*|bank|gruppen|norge|norway|norsk\w*|forbund\w*|selskap\w*|"
                    r"lov|loven|grunnloven|høyesterett\w*|høgsterett\w*|lagmannsrett\w*|tingrett\w*|lagting|energi|eiendom\w*|kraft|vind\w*|park\w*|utvikling|holding|invest|group|international|"
                    r"rederi\w*|forsikring\w*|bygg|entreprenør\w*|europa\w*|europeiske|union\w*|forente|nord\w*|sør\w*|øst\w*|vest\w*|oslo|bergen|trondheim|stavanger|new|san|den|det|de)", re.IGNORECASE)
@@ -75,8 +76,8 @@ def _lines(page: str) -> list[str]:
 
 
 def looks_like_a_person(text: str) -> bool:
-    """Whether a paragraph holds two or more capitalised words in a row that nothing says is a body, a place or a law."""
-    return any(not any(_BODY.fullmatch(w) for w in re.split(r"[ -]", found[1])) for found in _NAMES.finditer(text))
+    """Whether a paragraph holds two or more capitalised words in a row that nothing says is a body, a place or a law, or names a judge."""
+    return bool(_JUDGE.search(text)) or any(not any(_BODY.fullmatch(w) for w in re.split(r"[ -]", found[1])) for found in _NAMES.finditer(text))
 
 
 def read_page(address: str, page: str) -> dict[str, Any] | None:
