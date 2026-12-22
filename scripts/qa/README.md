@@ -34,8 +34,12 @@ Node 18+ and Playwright with Chromium (`require('playwright')`) for the browser 
 4. `preflight.sh`, then `chain.sh`. Compare failures with main's own run on the same packs.
 5. The page in a browser at 375 px and at desktop width: the views the PR touches and the ones the builder did not test. Look at screenshots, not only at numbers.
 6. Figures and texts against the export's own files with a script of your own, and against the source where it matters.
-7. Verdict as a review comment, PASS or FAIL, with what was not tested. On PASS with GitHub's `pytest` green: merge commit.
-8. After the merge: a marker of the change on the live site, then 40 requests over the page, `reader.js`, data files and feed, all 200. The build id changes only when the data does.
+7. **A persona's page, read as the persona** (AGENTS.md, "What we build", the owner's principle of 22 Dec 2026). After the first screen, can you say what is going on, what has changed, and what you must decide? Follow the links from the claims and check that the source says so. A claim without a source, or AI text that can be read as a fact, is a FAIL. A summary that is only general words ("det blir tyngre") is a finding. Fact, AI analysis and AI proposal must be told apart at a glance, and not by colour alone.
+8. **AI text** (rule 4): marked where it stands, with model and date; `generated_by` and `review_status: unreviewed` on every row, under a hard check; every claim tied to its section, document or figure. A file of model drafts is committed only if it comes in through `--model-drafts`, its rows are marked, and it holds no copied figure.
+9. **Words** (the owner, 22 Dec 2026): practical, everyday Norwegian. Flag jargon ("i hodet sitt", "lest ut av", "datagrunnlaget") and words used in a sense they do not have in daily language.
+10. **A failed fetch is never shown as missing data** (#449): "ikke i datagrunnlaget" or "ingen" only when the data says so.
+11. Verdict as a review comment, PASS or FAIL, with what was not tested. On PASS with GitHub's `pytest` green: merge commit.
+12. After the merge: a marker of the change on the live site, then 40 requests over the page, `reader.js`, data files and feed, all 200. The build id changes only when the data does.
 
 `LESSONS.md` is the log of what went wrong and the check that now catches it. Every miss becomes an entry and a check.
 
