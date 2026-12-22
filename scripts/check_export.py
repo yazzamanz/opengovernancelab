@@ -158,7 +158,7 @@ def main(argv: list[str]) -> int:
             if "referred-by" in route:
                 if mine["page"]["total_by_type"] != theirs["page"]["total_by_type"]:
                     wrong.append(f"{route}: totals per type differ")
-            elif route == "/duties" and any(mine["page"].get(k) != theirs["page"].get(k) for k in ("candidates", "candidates_outside_kommuneloven", "laws", "regulations", "outside_counts")):
+            elif route == "/duties" and any(mine["page"].get(k) != theirs["page"].get(k) for k in ("candidates", "candidates_outside_kommuneloven", "laws", "regulations", "outside_counts", "kinds", "chain_levels")):
                 wrong.append(f"{route} {params}: the totals differ")
             elif "forms" in route or route == "/changes" or "screening" in route or route.endswith("duties"):
                 # the folder's reader pages by position and the API by key, so the cursors are not compared

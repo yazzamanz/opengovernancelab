@@ -103,6 +103,18 @@
     }
    ]
   },
+  "kind_of_duty_by_words": {
+   "rules_start_at": [
+    "with_kinds",
+    "of_section"
+   ],
+   "versions": [
+    {
+     "method_version": 1,
+     "rules": "70d0b056a6640678f7a09bdb461faf221a6a17fb47757e9818dc5251b0803288"
+    }
+   ]
+  },
   "reporting_words_in_a_kommune_duty": {
    "rules_start_at": [
     "of_duty"

@@ -88,6 +88,10 @@ def test_the_duty_candidates_of_laws_and_of_regulations_are_two_views_with_names
     assert found["duties/forskrift"]["h1"] == ["Paragrafer i sentrale forskrifter som kan legge en plikt på kommunen"]
 
 
+def test_the_supervision_of_a_kommune_is_a_view_with_a_name_of_its_own(found):
+    assert found["supervision"]["h1"] == ["Paragrafer som kan gi staten tilsyn med kommunen, eller en sanksjon mot den"]
+
+
 def test_a_mark_beside_the_heading_is_not_part_of_the_tabs_title(found):
     assert all("Lisens ikke bekreftet" not in row["title"] and "Ikke validert" not in row["title"] for row in found.values() if "title" in row)
 
