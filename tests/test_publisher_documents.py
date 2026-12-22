@@ -5,6 +5,7 @@ No network but a server on this machine.
 
 from __future__ import annotations
 
+import dataclasses
 import http.server
 import importlib.util
 import json
@@ -169,6 +170,100 @@ def test_every_source_is_an_input_of_the_build():
 def test_a_damaged_copy_from_before_stops_the_run_and_does_not_count_as_none(tmp_path, before):
     with pytest.raises(pd.NotWhole):
         run(tmp_path / "now", before[: len(before) // 2], source("udir_guidance", records(230, 30)))
+
+
+# --- only what changed is asked for (issue #432) ----------------------------------------------------------------------------
+
+def delta_source(rows: list[dict], unchanged: tuple[str, ...] = (), day: str = "2026-12-27", told: list | None = None):
+    """A connector that can be told what is known. ``unchanged`` are the pages it gives back as it was told them."""
+    plain = source("udir_guidance", rows, day=day)
+
+    def read(out: Path, cache: Path, asked, known) -> dict:
+        if told is not None:
+            told.append(known)
+        manifest = plain.read(out, cache, asked)
+        kept = [known[r["page_url"]]["record"] if r["page_url"] in unchanged else r for r in rows]
+        (out / "udir_guidance.jsonl").write_text("".join(json.dumps(r) + "\n" for r in kept), "utf-8")
+        return {**manifest, "pages_unchanged": list(unchanged), "page_facts": {r["page_url"]: {"listed_change": "T1", "listed_under": "u", "chapters": []} for r in rows}}
+    return pd.Source("udir_guidance", "https://www.udir.no", read, delta=("udir.guidance",))
+
+
+def pages(day: str, text: str = "Kommunen må se barnehageloven § 30 først.") -> list[dict]:
+    return [dict(r, page_url=f"https://www.udir.no/p{n}/", provenance={"retrieved_at": day + "T01:00:00Z"}, passages=[{"heading": "H", "anchor": None, "text": text}])
+            for n, r in enumerate(records(230, 30))]
+
+
+def test_the_connector_is_told_what_is_known_and_an_unchanged_page_keeps_its_record_and_its_day(tmp_path):
+    told: list = []
+    first = pd.fetch(None, tmp_path / "1", "2026-12-20", (delta_source(pages("2026-12-20"), day="2026-12-20", told=told),), object())[0]
+    now = pages("2026-12-27")
+    now[1]["passages"][0]["text"] = "Se barnehageloven § 31."
+    unchanged = tuple(r["page_url"] for r in now[2:])
+    second = pd.fetch(first, tmp_path / "2", "2026-12-27", (delta_source(now, unchanged, told=told),), object())[0]
+    assert told[0] == {} and len(told[1]) == 230 and told[1]["https://www.udir.no/p5/"]["listed_change"] == "T1"
+    (index, files), old = pd.unpack(second), pd.unpack(first)[1]["udir_guidance.jsonl"].splitlines()
+    entry, lines = index["sources"]["udir_guidance"], files["udir_guidance.jsonl"].splitlines()
+    assert lines[2:] == old[2:] and "§ 31" in lines[1].decode("utf-8")
+    day = {n: (entry["pages"][f"https://www.udir.no/p{n}/"]["fetched_on"], entry["pages"][f"https://www.udir.no/p{n}/"]["changed_on"]) for n in range(3)}
+    assert day == {0: ("2026-12-27", "2026-12-20"), 1: ("2026-12-27", "2026-12-27"), 2: ("2026-12-20", "2026-12-20")}
+    assert entry["pages_not_asked_for"] == 228 and entry["full_read_on"] == "2026-12-20" and entry["fetched_on"] == "2026-12-27"
+    assert "228 pages had not changed" in pd.report(index, "2026-12-27")[0]
+
+
+@pytest.mark.parametrize("today, rules, known", [("2027-01-10", None, 230), ("2027-01-17", None, 0), ("2026-12-27", "a line of the reader changed", 0)])
+def test_every_page_is_read_every_fourth_week_and_when_the_reader_has_changed(tmp_path, monkeypatch, today, rules, known):
+    told: list = []
+    first = pd.fetch(None, tmp_path / "1", "2026-12-20", (delta_source(pages("2026-12-20"), day="2026-12-20"),), object())[0]
+    if rules:
+        monkeypatch.setattr(pd, "rules_sha256", lambda modules: rules)
+    copy = pd.fetch(first, tmp_path / "2", today, (delta_source(pages(today), day=today, told=told),), object())[0]
+    assert len(told[0]) == known and pd.unpack(copy)[0]["sources"]["udir_guidance"]["full_read_on"] == today
+
+
+def test_a_copy_from_before_this_was_kept_page_by_page_is_read_and_every_page_is_asked_for(tmp_path, before):
+    told: list = []
+    copy, not_read = pd.fetch(before, tmp_path / "now", "2026-12-27", (delta_source(pages("2026-12-27"), told=told),), object())
+    assert told == [{}] and not_read == {} and copy is not None
+
+
+def test_a_page_that_was_listed_and_not_read_has_no_day_and_does_not_stop_the_run(tmp_path):
+    """Bufdir's connector writes such a record, with ``left_out`` and no word on when it was fetched: it was not."""
+    not_read = {"id": "bufdir:x", "list": "veileder", "document_url": "https://www.bufdir.no/x/", "document_title": None, "left_out": "no_answer"}
+    copy, why, now = run(tmp_path, None, source("bufdir_documents", [*records(230), not_read]), source("nav_statements", records(233)))
+    assert why == {} and set(now) == {"bufdir_documents", "nav_statements"}
+    assert len(now["bufdir_documents"]["pages"]) == 230 and not_read["document_url"] not in now["bufdir_documents"]["pages"]
+    assert json.loads(pd.unpack(copy)[1]["bufdir_documents.jsonl"].splitlines()[-1]) == not_read
+
+
+def test_a_source_whose_pages_cannot_be_dated_is_kept_from_before_and_the_others_are_read(tmp_path, before):
+    undated = [{k: v for k, v in r.items() if k != "provenance"} for r in records(230, 30)]
+    _, why, now = run(tmp_path / "now", before, source("udir_guidance", undated), source("nav_statements", records(233)))
+    assert "KeyError" in why["udir_guidance"] and now["udir_guidance"]["fetched_on"] == "2026-12-20" and now["nav_statements"]["fetched_on"] == "2026-12-27"
+
+
+def test_the_rules_are_the_connectors_and_the_cut_that_follows_it(tmp_path, monkeypatch):
+    now = pd.rules_sha256(("udir.guidance",))
+    assert now != pd.rules_sha256(("udir.guidance", "udir.__main__"))
+    other = tmp_path / "citedin.py"
+    other.write_text("another reader", "utf-8")
+    monkeypatch.setattr(pd.citedin, "__file__", str(other))
+    assert pd.rules_sha256(("udir.guidance",)) != now
+
+
+def test_the_rules_are_also_what_may_be_quoted_so_that_a_change_there_reads_every_page_anew(tmp_path, monkeypatch):
+    """A page kept from before has the quotes of the day it was read; without this a changed rule would not reach it for weeks (issue #456)."""
+    now = pd.rules_sha256(("udir.guidance",))
+    with monkeypatch.context() as patch:
+        other = tmp_path / "quoting.py"
+        other.write_text("other rules", "utf-8")
+        patch.setattr(pd.quoting, "__file__", str(other))
+        assert pd.rules_sha256(("udir.guidance",)) != now
+    assert pd.rules_sha256(("udir.guidance",)) == now
+    for flag in ("letters", "from_pdf", "paragraphs"):
+        with monkeypatch.context() as patch:
+            udir = pd.PUBLISHERS["udir_guidance"]
+            patch.setitem(pd.PUBLISHERS, "udir_guidance", dataclasses.replace(udir, **{flag: not getattr(udir, flag)}))
+            assert pd.rules_sha256(("udir.guidance",)) != now, flag
 
 
 class _Connector:
