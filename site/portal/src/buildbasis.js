@@ -84,8 +84,12 @@ function basisActions(data) {
 const coverageList = data => el("ul", { class: "coverage" }, data.parts.map(p => el("li", {}, el("span", {}, BASIS_PARTS[p.part]), el("span", { class: "tag " + (p.state === "have" ? "ok" : p.state === "missing" ? "warn" : "") }, partWords(p)))));
 
 async function buildBasisBlock(id) {   // null when the build has none; the rest of the page then stands as before
-  const body = await api("/service-types/" + enc(id) + "/build-basis").catch(() => null);
+  const body = await api("/service-types/" + enc(id) + "/build-basis").catch(error => error && error.failed ? { failed: true } : null);
   if (!body) return null;
+  if (body.failed) {   // a lost request is told as that, with a new try, and never as a service without a basis
+    const node = notFetched("grunnlaget for å bygge tjenesten", async () => { const now = await buildBasisBlock(id); now ? node.replaceWith(now.node) : node.remove(); });
+    return { node };
+  }
   const data = body.data, b = data.basis;
   if (!b) return { body, node: el("section", { class: "group" }, el("h2", {}, "Kan tjenesten bygges fra det vi har?"),
     el("p", { class: "lead" }, "Ikke ennå. Lovteksten er her, men ingen har skrevet ned forretningsreglene, saksgangen, hvilke data tjenesten trenger, eller testtilfeller."), coverageList(data),

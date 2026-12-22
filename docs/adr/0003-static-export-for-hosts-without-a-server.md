@@ -100,6 +100,10 @@ The script is not tied to Netlify. Cloudflare Pages takes the same command and t
 
 **The nightly run is the owner's to set up on Netlify:** a build hook for the project, called once a night (Netlify's scheduled functions can do that). Lovdata's packs carry times around 02:30 UTC.
 
+**Time, measured on 22 December 2026** (issue #432), on a cloud machine with four cores, from an empty folder and without the publishers' own pages: 11 min 56 s with the sources asked one after another, of which about 220 seconds were spent waiting for answers. The sources are therefore asked beside the rest, one job per publisher, and each is waited for in the step that needs it: 10 min 3 s, with the same files byte for byte. The issue has the time of each step.
+
+**What the build before made is taken again when nothing it rests on has changed** (issue #432). Each step that only computes is run through `scripts/step_store.py`, which records every file the step opens and every folder it lists, and keeps the output with their checksums. A missing or damaged store gives a full build and never another result; the checks, the build itself and everything that asks a source always run. The log says for each step whether it was reused or why it was run, and in one line how many were (`[store] reused 7 of 10 steps`). On Netlify the store is in the build cache, which needs no token. `OGL_STORE_DIR=` (empty) builds everything anew.
+
 **Time.** In a clean copy with a new Python environment and the packs already on disk, the whole script took 1 minute on a desk machine with 20 cores. The law graph is read in as many processes as the machine has; the graph is the same byte for byte whatever the number (checked against the graph QA built: same checksum). On one core that step takes about a minute and a half of processor time. Netlify's build limit as I know it is 15 minutes.
 
 ## Not done
