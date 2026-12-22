@@ -84,7 +84,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
         "drafts": len(drafts), "shown": len(rows), "refused": sorted(refused, key=lambda r: r["id"]),
         "refused_by_reason": dict(sorted(Counter(reason for r in refused for reason in r["reasons"]).items())),
         "shown_with_a_corrected_premise": sum(1 for r in rows if r["premise_findings"]), "reviewed": 0,
-        "what_the_gate_does_not_see": "whether a claim follows from the section it cites, and a false premise about what a section says",
+        "what_the_gate_does_not_see": "whether a claim follows from the section it cites, whether it names the right one of the section's ledd, a letter or number under a ledd, a ledd inside a numbered part (\"nr. 4 sjette ledd\"), and a false premise about what a section says",
     }
 
 
