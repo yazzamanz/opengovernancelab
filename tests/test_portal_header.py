@@ -1,0 +1,102 @@
+"""The header (issue #298): the search in it, one or two short rows on a wide screen, and a folded menu on a phone."""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+import shutil
+import subprocess
+from pathlib import Path
+
+import pytest
+
+from ogl_publish.portal import join
+
+ROOT = Path(__file__).resolve().parents[1]
+SRC = ROOT / "site" / "portal" / "src"
+PAGE = (SRC / "page.html").read_text("utf-8")
+CHROME = next(filter(None, map(shutil.which, ("google-chrome", "chromium", "chromium-browser", "chrome"))), None)
+
+
+def test_the_order_in_the_page_is_brand_menu_search_tools_and_the_search_band_is_gone():
+    marks = ['class="brand"', 'id="meny-knapp"', 'id="meny"', 'id="search"', 'id="vis-som"', 'id="tema"', 'aria-label="Om prosjektet"', 'id="status"', "</header>", '<main id="view"']
+    places = [PAGE.index(m) for m in marks]
+    assert places == sorted(places) and "searchband" not in PAGE and "searchband" not in (SRC / "styles.css").read_text("utf-8")
+
+
+def test_the_search_keeps_its_label_its_hint_and_its_role_for_a_screen_reader():
+    form = PAGE[PAGE.index('<form id="search"'):PAGE.index("</form>")]
+    assert 'role="search"' in form and '<label for="q">Søk i gjeldende lover og sentrale forskrifter</label>' in form
+    assert 'aria-describedby="q-hint"' in form and 'id="q-hint"' in form and "barnehage*" in form
+    assert '<span>Privat initiativ · ikke en offentlig tjeneste</span>' in PAGE
+
+
+RUN = """
+<!doctype html><meta charset="utf-8"><pre id="out"></pre><script>
+const wait = ms => new Promise(r => setTimeout(r, ms));
+async function at(width, steps) {
+  const frame = document.createElement("iframe"); frame.style.cssText = "width:" + width + "px;height:900px;border:0"; frame.src = "index.html"; document.body.append(frame);
+  await new Promise(r => frame.addEventListener("load", r)); await wait(300);
+  const d = frame.contentDocument, w = frame.contentWindow, box = id => d.getElementById(id).getBoundingClientRect(), shown = node => !!node.offsetParent;
+  const read = () => ({ header: Math.round(d.querySelector("header.top").getBoundingClientRect().height), button: shown(d.getElementById("meny-knapp")), expanded: d.getElementById("meny-knapp").getAttribute("aria-expanded"),
+    menu: shown(d.getElementById("meny")), tools: shown(d.getElementById("vis-som")), search: shown(d.getElementById("q")), sideways: d.documentElement.scrollWidth - d.documentElement.clientWidth,
+    searchRow: Math.round(box("q").top - d.querySelector(".brand").getBoundingClientRect().top), sticky: w.getComputedStyle(d.querySelector("header.top")).position, label: Math.round(d.querySelector("#search label").getBoundingClientRect().width),
+    hint: shown(d.getElementById("q-hint")) });
+  const out = { start: read() };
+  if (steps) {
+    d.getElementById("meny-knapp").click(); out.open = read();
+    w.location.hash = "bidra"; await wait(300); out.afterGoing = read();
+    d.getElementById("meny-knapp").click(); d.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Escape" })); out.afterEscape = read(); out.focus = d.activeElement.id;
+    d.getElementById("q").focus(); out.hintInField = shown(d.getElementById("q-hint"));
+  }
+  frame.remove(); return out;
+}
+(async () => { document.getElementById("out").textContent = JSON.stringify({ phone: await at(375, true), mid: await at(1440, false), wide: await at(1920, false) }); })();
+</script>
+"""
+
+
+@pytest.fixture(scope="module")
+def seen(tmp_path_factory) -> dict:
+    if CHROME is None:
+        if os.environ.get("CI"):
+            pytest.fail("Chrome or Chromium is needed to measure the header")
+        pytest.skip("Chrome or Chromium is needed to measure the header")
+    tmp = tmp_path_factory.mktemp("header")
+    (tmp / "index.html").write_text(join(SRC).replace('<script src="reader.js"></script>', ""), "utf-8")
+    (tmp / "run.html").write_text(RUN, "utf-8")
+    done = subprocess.run([CHROME, "--headless", "--no-sandbox", "--disable-gpu", "--no-proxy-server", "--allow-file-access-from-files", "--window-size=2000,1200", f"--user-data-dir={tmp / 'profile'}",
+                           "--virtual-time-budget=30000", "--dump-dom", (tmp / "run.html").as_uri()], capture_output=True, text=True, timeout=120)
+    found = re.search(r'<pre id="out">(.+?)</pre>', done.stdout, re.S)
+    assert found, done.stderr[-2000:]
+    return json.loads(found.group(1).replace("&quot;", '"').replace("&amp;", "&"))
+
+
+def test_on_a_phone_the_header_is_the_brand_the_button_and_the_search(seen: dict):
+    start = seen["phone"]["start"]
+    assert start["header"] <= 125 and start["button"] and start["expanded"] == "false" and start["search"]
+    assert not start["menu"] and not start["tools"] and start["sideways"] <= 0 and start["sticky"] != "sticky"
+
+
+def test_the_button_opens_the_menu_and_the_tools_and_they_close_on_another_address_and_on_escape(seen: dict):
+    phone = seen["phone"]
+    assert phone["open"]["expanded"] == "true" and phone["open"]["menu"] and phone["open"]["tools"] and phone["open"]["sideways"] <= 0
+    assert phone["afterGoing"]["expanded"] == "false" and not phone["afterGoing"]["menu"]
+    assert phone["afterEscape"]["expanded"] == "false" and not phone["afterEscape"]["menu"] and phone["focus"] == "meny-knapp"
+
+
+def test_the_hint_shows_only_while_the_reader_is_in_the_field_and_the_label_is_for_a_screen_reader(seen: dict):
+    assert not seen["phone"]["start"]["hint"] and seen["phone"]["hintInField"]
+    assert all(seen[size]["start"]["label"] <= 1 for size in ("phone", "mid", "wide"))
+
+
+def test_on_a_wide_screen_nothing_is_folded_and_the_header_is_short_and_stays_at_the_top(seen: dict):
+    for size, tallest in (("mid", 125), ("wide", 105)):
+        start = seen[size]["start"]
+        assert not start["button"] and start["menu"] and start["tools"] and start["search"], size
+        assert start["header"] <= tallest and start["sticky"] == "sticky" and start["sideways"] <= 0, (size, start["header"])
+
+
+def test_on_the_widest_screens_the_search_stands_in_the_first_row(seen: dict):
+    assert abs(seen["wide"]["start"]["searchRow"]) <= 12 and seen["mid"]["start"]["searchRow"] > 30

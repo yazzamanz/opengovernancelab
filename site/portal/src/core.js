@@ -9,6 +9,20 @@ const issuedUnder = r => r.type === "HJEMLER";
 const basisInText = r => r.type === "HJEMMEL_IN_TEXT";
 const KIND = { law: "Lov", forskrift: "Forskrift" };
 
+// ---- the folded menu on a phone (issue #298) --------------------------------------------------------------
+// On a narrow screen the menu and the tools lie behind the button "Meny". It opens and closes them, says which with
+// aria-expanded, and they close again when the reader goes to another address or presses Escape. On a wide screen the
+// button is not shown and nothing is folded.
+{
+  const button = document.getElementById("meny-knapp"), top = button && button.closest ? button.closest(".top") : null;
+  if (top) {
+    const set = open => { top.classList.toggle("open", open); button.setAttribute("aria-expanded", String(open)); };
+    button.addEventListener("click", () => set(!top.classList.contains("open")));
+    window.addEventListener("hashchange", () => set(false));
+    document.addEventListener("keydown", event => { if (event.key === "Escape" && top.classList.contains("open")) { set(false); button.focus(); } });
+  }
+}
+
 // ---- day and night (issue #316) ---------------------------------------------------------------------------
 // The page follows the system's setting until the reader chooses. The choice is data-theme on the root element, which the
 // colour tokens in styles.css read, and it is kept in the reader's own browser where the browser allows it; a kept choice
