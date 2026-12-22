@@ -2,7 +2,8 @@
 // Says what was measured, when and with what, what the measuring cannot see, and what nobody has tested. The figures are
 // those of one run of scripts/accessibility_check.mjs and are changed only together with a new run. It is the project's own
 // account and never a certification (AGENTS.md rule 5).
-const ACCESSIBILITY_RUN = { day: "2026-12-22", routes: 40, widths: [1920, 2560, 375], axe: "4.14.1", build: "b4371cd78aa6eaeb5", faults: 0 };
+const ACCESSIBILITY_RUN = { day: "2026-12-22", routes: 40, widths: [1920, 2560, 375], axe: "4.14.1", build: "b5e505812c26e37ac", faults: 0,
+  open: 2273, openInUtforsk: 1192, openLow: 6, openLeft: 2 };   // what axe could not decide, how much of it was too weak before it was put right (issue #390), and what is still undecided
 async function accessibilityView() {
   const r = ACCESSIBILITY_RUN, body = await api("/build").catch(() => null);
   const items = (...lines) => el("ul", {}, lines.map(l => el("li", {}, l)));
@@ -17,10 +18,12 @@ async function accessibilityView() {
         "Tabeller: om alle tabeller har overskriftsceller som er kodet som det.",
         "Bilder og figurer: om de har en tekst, eller er skjult for skjermlesere.",
         "Siden: om språket er oppgitt som bokmål, om det er én hovedoverskrift, og om siden får plass i bredden.",
-        "Regler: de verktøyet axe-core " + r.axe + " har for WCAG 2.1 på nivå A og AA, blant dem kontrast.")),
+        "Regler: de verktøyet axe-core " + r.axe + " har for WCAG 2.1 på nivå A og AA, blant dem kontrast.",
+        "Kontrast der axe-core ikke kan avgjøre den, for eksempel i figurer: vårt eget program måler teksten mot det den står på, i bildet nettleseren tegner.")),
     part("Dette fant målingen",
       el("p", {}, r.faults ? number(r.faults) + " feil gjensto da målingen ble gjort." : "Den første målingen fant feil, blant annet for svak kontrast på markerte ord i nattvisning, to sider som var bredere enn en mobilskjerm, og tabeller i Utforsk uten riktig kodede overskrifter. De er rettet. Målingen etterpå fant ingen feil på de punktene den kontrollerer."),
-      el("p", {}, "Noen steder kan ikke programmet avgjøre om kontrasten er god nok, for eksempel tekst inne i figurer og tekst over fargeoverganger i Utforsk. De stedene er ikke regnet som feil, og ingen person har kontrollert dem.")),
+      el("p", {}, "axe-core kunne ikke avgjøre kontrasten " + number(r.open) + " steder, " + number(r.openInUtforsk) + " av dem i Utforsk. Resten er blant annet tekst i figurene og tekst som delvis er dekket av noe annet. Den samme teksten er talt på nytt for hver bredde og for dag og natt. Vårt eget program målte disse stedene i bildet nettleseren tegner."),
+      el("p", {}, "Den første gangen var kontrasten for svak " + number(r.openLow) + " steder, alle i Utforsk: navn i grafen som ble svakere jo lenger de sto fra det du hadde valgt, og knappen «Lagre», som feltet ved siden av skjøv ut av panelet. Det er rettet. I målingen etterpå var ingen av stedene under kravet, og " + (r.openLeft ? number(r.openLeft) + " kunne heller ikke vårt program måle: et lite ord i figurene på en mobilskjerm." : "programmet fikk målt alle.") + " Ingen person har gått gjennom stedene ett for ett.")),
     part("Dette er ikke kontrollert",
       items("Ingen har prøvd nettstedet med skjermleser, talestyring eller forstørring som del av denne målingen.",
         "Vi har ingen test med brukere med funksjonsnedsettelse å vise til.",
@@ -31,6 +34,6 @@ async function accessibilityView() {
         "Nettsider vi lenker til, er ikke med.")),
     part("Fant du noe som stenger deg ute?",
       el("p", {}, el("a", { href: "#feedback" }, "Si fra i skjemaet her på siden"), ". Det krever ingen konto. Meldingen blir offentlig, så ikke skriv helseopplysninger eller andre personopplysninger."),
-      el("p", { class: "soft" }, "Programmet som måler, ligger åpent ", el("a", { href: REPO + "/blob/main/scripts/accessibility_check.mjs", rel: "noopener" }, "i prosjektet på GitHub"), ". Målt på bygget ", el("code", {}, r.build), ", som var ute da målingen ble gjort. Siden «Hvor godt treffer lovgrafen?» var ikke lagt ut da, og ble målt på et eget bygg, ", el("code", {}, "bea4331a6605ec17f"), ". Nettstedet kan ha fått nyere data siden; hvilket bygg du ser nå, står nederst på siden.")));
+      el("p", { class: "soft" }, "Programmet som måler, ligger åpent ", el("a", { href: REPO + "/blob/main/scripts/accessibility_check.mjs", rel: "noopener" }, "i prosjektet på GitHub"), ". Målt på bygget ", el("code", {}, r.build), ", som var ute da målingen ble gjort. Siden «Hvor godt treffer lovgrafen?» var ikke lagt ut da, og ble målt på et eget bygg, ", el("code", {}, "b6fe190528ed791be"), ". Nettstedet kan ha fått nyere data siden; hvilket bygg du ser nå, står nederst på siden.")));
   foot(body);
 }
