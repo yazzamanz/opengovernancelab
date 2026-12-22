@@ -13,6 +13,12 @@ Two different things, kept apart:
   Nearly none of them state a legal basis, and this step makes none up. The few that do are reporting forms that
   the build already has from Oppgaveregisteret itself (``form``), so their bases are not listed a second time.
 
+**Services kommuner have registered** (issue #191). The catalogue states the organisation form of each responsible body, and
+``KOMM`` is a kommune. For each of those services the project has written down which of its service types it belongs to
+(``service_type_catalogue_service``), or why it has none (``left_out_reason``). That is the project's draft, ``curated`` and
+``unreviewed`` like the list itself: the kommune states no legal basis, and the sections come from the service type. One
+registered after the project read the catalogue is ``not_read``, and nothing is guessed for it.
+
 **A section that is not found is never called repealed.** The list was written against the laws of one day. When a
 later pack does not have a section under the same number, the row says ``in_build: false`` and nothing more.
 
@@ -32,6 +38,8 @@ from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
 
+from ogl_ontology.services import LEFT_OUT_REASONS, load_catalogue_links
+
 from ..build import Build
 from ..tables import Column, Table
 
@@ -41,6 +49,7 @@ INPUTS = (TYPES, CATALOGUE)
 FEWEST_SERVICES = 500
 FEWEST_TYPES = 20
 COVERS = "the records, in the file's order, without the time and the query of each fetch"
+KOMMUNE_FORM = "KOMM"   # the organisation form of a kommune, as the catalogue writes it
 ROLES = ("right", "duty", "responsibility", "procedure", "may", "purpose")
 
 SERVICE_TYPE = Table(
@@ -81,9 +90,21 @@ CATALOGUE_SERVICE = Table(
         Column("catalogue_page", description="the service's page at data.norge.no"),
         Column("legal_bases_stated", "integer", nullable=False, description="how many legal bases the catalogue states for the service; 0 for nearly all"),
         Column("form_id", description="the same record in this build's table of reporting forms, where there is one"),
+        Column("authority_form", description="the organisation form of the responsible body as the catalogue states it; KOMM is a kommune. Null when it states none"),
+        Column("project_reading", description="only for a service a kommune has registered: service_type, left_out or not_read. The project's draft, not reviewed"),
+        Column("left_out_reason", description="why the project ties the service to no service type: internal, technical or no_section_found"),
     ))
 
-TABLES = (SERVICE_TYPE, SERVICE_TYPE_BASIS, CATALOGUE_SERVICE)
+SERVICE_TYPE_CATALOGUE = Table(
+    name="service_type_catalogue_service", sources=(TYPES, CATALOGUE),
+    description="A service a kommune has registered in Felles datakatalog, and a service type this project reads it as. A draft; not reviewed by anyone.",
+    key=("service_type_id", "catalogue_service_id"), indexes=(("catalogue_service_id", "service_type_id"),),
+    columns=(
+        Column("service_type_id", nullable=False), Column("catalogue_service_id", nullable=False),
+        Column("link_class", nullable=False, description="curated on every row"), Column("review_status", nullable=False, description="unreviewed on every row; a hard check holds it there"),
+    ))
+
+TABLES = (SERVICE_TYPE, SERVICE_TYPE_BASIS, CATALOGUE_SERVICE, SERVICE_TYPE_CATALOGUE)
 
 
 def _lines(path: str | Path) -> list[dict[str, Any]]:
@@ -130,16 +151,24 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     build.add(SERVICE_TYPE, type_rows)
     build.add(SERVICE_TYPE_BASIS, basis_rows)
 
-    service_rows = []
+    read, known = load_catalogue_links()["services"], {r["id"] for r in type_rows}
+    service_rows, tie_rows = [], []
     for record in catalogue:
         authority = (record.get("competent_authority") or [{}])[0]
+        form = authority.get("organisation_form")
+        # The links are for services of kommuner. A service that has since passed to another body is not a kommune's any more.
+        entry = read.get(record["id"], {}) if form == KOMMUNE_FORM else {}
+        tie_rows += [{"service_type_id": t, "catalogue_service_id": record["id"], "link_class": "curated", "review_status": "unreviewed"} for t in entry.get("service_types", [])]
         service_rows.append({
             "id": record["id"], "title": _text(record.get("title")) or record["id"], "authority_name": _text(authority.get("name")),
             "authority_organisation_number": authority.get("id") if authority.get("id_scheme") == "no-orgnr" else None,
             "catalogue_page": record.get("catalogue_page"), "legal_bases_stated": record.get("legal_link_count") or 0,
-            "form_id": record["id"] if record["id"] in forms else None,
+            "form_id": record["id"] if record["id"] in forms else None, "authority_form": form,
+            "project_reading": None if form != KOMMUNE_FORM else "service_type" if entry.get("service_types") else "left_out" if entry.get("left_out") else "not_read",
+            "left_out_reason": entry.get("left_out"),
         })
     build.add(CATALOGUE_SERVICE, service_rows)
+    build.add(SERVICE_TYPE_CATALOGUE, tie_rows)
 
     build.check("services: the list of service types was read whole", len(type_rows) >= FEWEST_TYPES, f"{len(type_rows)} service types; at least {FEWEST_TYPES}")
     build.check_none("services: every service type is curated and unreviewed", [r["id"] for r in type_rows if (r["link_class"], r["review_status"]) != ("curated", "unreviewed")])
@@ -160,14 +189,31 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     build.check_none("services: no service type is there twice", [k for k, n in Counter(r["id"] for r in type_rows).items() if n > 1])
     build.check("services: the catalogue was read whole", len(service_rows) >= FEWEST_SERVICES, f"{len(service_rows)} services; at least {FEWEST_SERVICES}")
     build.check_none("services: no catalogue service is there twice", [k for k, n in Counter(r["id"] for r in service_rows).items() if n > 1])
+    build.check_none("services: a registered service is tied to a service type of this build",
+                     [f"{r['catalogue_service_id']} {r['service_type_id']}" for r in tie_rows if r["service_type_id"] not in known])
+    build.check_none("services: every tie from a registered service to a service type is curated and unreviewed",
+                     [f"{r['catalogue_service_id']} {r['service_type_id']}" for r in tie_rows if (r["link_class"], r["review_status"]) != ("curated", "unreviewed")])
+    build.check_none("services: a registered service without a service type has a known reason, or is not read",
+                     [r["id"] for r in service_rows if r["project_reading"] == "left_out" and r["left_out_reason"] not in LEFT_OUT_REASONS])
     # The catalogue's own legal bases are shown only through the forms the build already has; one that states a basis and is no form would be lost.
     build.check_none("services: every catalogue service that states a legal basis is a form of this build, when the build has forms",
                      [r["id"] for r in service_rows if forms and r["legal_bases_stated"] and not r["form_id"]])
+    of_kommuner = [r for r in service_rows if r["authority_form"] == KOMMUNE_FORM]
+    has_section = {b["service_type_id"] for b in basis_rows if b["section_id"]}
     build.notes["services"] = {
+        "registered_by_kommuner": {
+            "services": len(of_kommuner), "kommuner": len({r["authority_organisation_number"] or r["authority_name"] for r in of_kommuner}),
+            "with_a_service_type": sum(r["project_reading"] == "service_type" for r in of_kommuner), "left_out": sum(r["project_reading"] == "left_out" for r in of_kommuner),
+            "not_read": sum(r["project_reading"] == "not_read" for r in of_kommuner),
+            "left_out_by_reason": dict(Counter(r["left_out_reason"] for r in of_kommuner if r["left_out_reason"])),
+            "that_reach_a_section": len({r["catalogue_service_id"] for r in tie_rows if r["service_type_id"] in has_section}),
+            "service_types_with_one": len({r["service_type_id"] for r in tie_rows}),
+        },
         "service_types": len(type_rows), "by_level": dict(Counter(r["level"] for r in type_rows)), "reviewed": 0,
         "legal_bases": len(basis_rows), "legal_bases_not_in_build": sum(1 for b in basis_rows if not b["in_build"]),
         "sections_with_a_service_type": len({b["section_id"] for b in basis_rows if b["section_id"]}),
-        "laws_with_a_service_type": len({b["document_id"] for b in basis_rows if b["in_build"]}),
+        "laws_with_a_service_type": len({b["document_id"] for b in basis_rows if b["in_build"] and b["document_id"].startswith("law:")}),
+        "regulations_with_a_service_type": len({b["document_id"] for b in basis_rows if b["in_build"] and b["document_id"].startswith("forskrift:")}),
         "by_role": dict(Counter(b["role"] for b in basis_rows)),
         "catalogue_services": len(service_rows), "catalogue_services_that_state_a_legal_basis": sum(1 for r in service_rows if r["legal_bases_stated"]),
         "catalogue_bodies": len({r["authority_name"] for r in service_rows if r["authority_name"]}),

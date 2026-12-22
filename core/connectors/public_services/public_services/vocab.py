@@ -57,6 +57,7 @@ SKOS_CONCEPT = SKOS + "Concept"
 SKOS_PREF_LABEL = SKOS + "prefLabel"
 FOAF_NAME = FOAF + "name"
 ROV_LEGAL_NAME = ROV + "legalName"
+ROV_ORG_TYPE = ROV + "orgType"
 ORG_ORGANIZATION = ORG + "Organization"
 
 # Predicates that lead from a service to a record the connector also reads.

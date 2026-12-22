@@ -12,7 +12,7 @@ import argparse
 import json
 from pathlib import Path
 
-from . import review_sheet, service_types
+from . import check_catalogue_links, load_catalogue_links, load_draft, review_sheet, service_types
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -20,6 +20,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("graph", type=Path)
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args(argv)
+    check_catalogue_links(load_catalogue_links(), load_draft())   # a broken file stops the run here, before anything is written
     found = service_types(json.loads(args.graph.read_text("utf-8"))["nodes"])
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / "service_types.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n" for r in found["records"]), "utf-8")
