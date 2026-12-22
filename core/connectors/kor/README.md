@@ -15,7 +15,7 @@ The first command writes `kor_duties.jsonl`, `kor_legal_links.jsonl` and `kor.ma
 | Address | `https://data.brreg.no/kommunalt-rapporteringsregister/api/rapporteringsplikter` (one request, version 2 of the API). The names of the bodies come from Enhetsregisteret, at the address the register gives for each (about 14 requests) |
 | Licence | NLOD 2.0, stated by Brønnøysundregistrene in its own entry for the register in Felles datakatalog |
 
-**The licence is read in every run.** `licence.verified` is true only when that entry has Brønnøysundregistrene as its publisher, is about the register's address and states NLOD 2.0. If the entry says something else or cannot be read, the flag is false and the data is still written. The entry gives the address of the register's search page; the API is the one that page itself reads and offers for download. The names from Enhetsregisteret are names of public bodies.
+**The licence is read in every run.** `licence.verified` is true only when that entry has Brønnøysundregistrene as its publisher, is about the register's address and states NLOD 2.0. If the entry says something else or cannot be read, the flag is false and the data is still written. The entry gives the address of the register's search page; the API is the one that page itself reads and offers for download. The names from Enhetsregisteret are names of public bodies. A body that register does not have (HTTP 404 or 410) keeps its number and gets no name, and the manifest lists it under `owners_not_found_in_enhetsregisteret`; any other error stops the run, and so does finding none of them.
 
 ## What to know about the data
 

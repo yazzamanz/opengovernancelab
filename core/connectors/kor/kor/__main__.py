@@ -47,13 +47,27 @@ class SourceError(RuntimeError):
     pass
 
 
+class NotFound(SourceError):
+    """The address answers that there is no such thing, which is not the same as not answering."""
+
+
 def http_json(address: str, timeout: float = 60.0) -> dict:
     request = urllib.request.Request(address, headers={"User-Agent": f"opengovernancelab-kor/{__version__}", "Accept": "application/json, application/sparql-results+json;q=0.9"})
     try:
         with urllib.request.urlopen(request, timeout=timeout) as response:
             return json.loads(response.read().decode("utf-8-sig"))
+    except urllib.error.HTTPError as error:
+        raise (NotFound if error.code in (404, 410) else SourceError)(f"{address}: HTTP {error.code}") from error
     except (urllib.error.URLError, TimeoutError, ConnectionError, ValueError) as error:
         raise SourceError(f"{address} could not be read: {type(error).__name__}: {error}") from error
+
+
+def name_of(number: str, get: Callable[[str], dict]) -> str | None:
+    """A body's name in Enhetsregisteret, or None when that register says it has no such body: one that is gone must not stop every build."""
+    try:
+        return get(UNIT + number).get("navn")
+    except NotFound:
+        return None
 
 
 def read_licence(get: Callable[[str], dict]) -> dict[str, Any]:
@@ -76,7 +90,7 @@ def run(out: Path, get: Callable[[str], dict] = http_json, retrieved_at: str | N
     if not isinstance(items, list):
         raise SourceError(f"{duties.API} did not answer with a list of duties")
     readable = [i for i in items if isinstance(i, dict) and i.get("uuid") and i.get("navn")]
-    names = {number: get(UNIT + number).get("navn") for number in sorted({duties.owner_number(i) for i in readable} - {None})}
+    names = {number: name_of(number, get) for number in sorted({duties.owner_number(i) for i in readable} - {None})}
     licence = read_licence(get)
     records, links = [], []
     for item in readable:
@@ -94,8 +108,10 @@ def run(out: Path, get: Callable[[str], dict] = http_json, retrieved_at: str | N
         failures.append("duplicate_ids")
     if len({l["id"] for l in links}) != len(links):
         failures.append("duplicate_link_ids")
-    if any(not r["owner"]["name"] for r in records):
-        failures.append("duties_without_an_owner_with_a_name")
+    if any(not r["owner"]["id"] for r in records):
+        failures.append("duties_without_an_owner")
+    if names and not any(names.values()):
+        failures.append("no_owner_found_in_enhetsregisteret")   # one body can be gone; all of them means that the lookup does not work
     out.mkdir(parents=True, exist_ok=True)
     outputs = {}
     for name, rows in (("kor_duties.jsonl", records), ("kor_legal_links.jsonl", links)):
@@ -104,7 +120,8 @@ def run(out: Path, get: Callable[[str], dict] = http_json, retrieved_at: str | N
         outputs[name] = {"sha256": hashlib.sha256(body).hexdigest(), "bytes": len(body)}
     manifest = {
         "connector": "kor", "connector_version": __version__, "retrieved_at": retrieved_at, "source": duties.API,
-        "duties": len(records), "owners": dict(Counter(r["owner"]["name"] for r in records).most_common()),
+        "duties": len(records), "owners": dict(Counter(r["owner"]["name"] or r["owner"]["id"] or "not stated" for r in records).most_common()),
+        "owners_not_found_in_enhetsregisteret": sorted(number for number, name in names.items() if not name),
         "approved_first": min((r["approved_on"] for r in records if r["approved_on"]), default=None),
         "approved_last": max((r["approved_on"] for r in records if r["approved_on"]), default=None),
         "legal_links": len(links), "legal_links_by_kind": dict(sorted(Counter(l["target_kind_as_stated"] for l in links).items())),

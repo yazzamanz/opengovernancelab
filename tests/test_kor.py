@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import json
 import os
+import urllib.error
+import urllib.request
 from pathlib import Path
 
 import pytest
@@ -11,7 +13,7 @@ from test_portal_reader import NODE, run_reader
 from test_publish import KOR_DUTIES, LAW, S1, S2, make_build
 
 from kor import duties
-from kor.__main__ import LICENCE_QUERY, NLOD, PUBLISHER, REGISTER_PAGE, SPARQL, UNIT, SourceError, run
+from kor.__main__ import LICENCE_QUERY, NLOD, NotFound, PUBLISHER, REGISTER_PAGE, SPARQL, UNIT, SourceError, http_json, run
 from ogl_publish import api as api_module
 from ogl_publish.api import Api
 from ogl_publish.build import BuildFailed
@@ -91,6 +93,49 @@ def test_an_answer_that_is_not_the_register_stops_the_run(tmp_path: Path):
     assert run(tmp_path, source([item(), {"uuid": "u-2"}]))["failures"] == ["duties_without_id_or_name"]
 
 
+def without(number: str, error: Exception):
+    """The source, where Enhetsregisteret fails for one body."""
+    whole = source([item(), item("u-2", virksomhet={"organisasjonsnummer": "888888888"})])
+
+    def get(address: str) -> dict:
+        if address == UNIT + number:
+            raise error
+        return whole(address)
+    return get
+
+
+def test_a_body_enhetsregisteret_does_not_have_keeps_its_number_and_does_not_stop_the_run(tmp_path: Path):
+    manifest = run(tmp_path, without("888888888", NotFound("HTTP 404")))
+    assert manifest["ok"] and manifest["owners_not_found_in_enhetsregisteret"] == ["888888888"] and manifest["owners"] == {"EKSEMPELTILSYNET": 1, "888888888": 1}
+    assert [(d["owner"]["id"], d["owner"]["name"]) for d in lines(tmp_path / "kor_duties.jsonl")] == [("999999999", "EKSEMPELTILSYNET"), ("888888888", None)]
+
+
+def test_a_register_of_bodies_that_does_not_answer_stops_the_run(tmp_path: Path):
+    with pytest.raises(SourceError):
+        run(tmp_path, without("888888888", SourceError("HTTP 503")))
+    assert not list(tmp_path.iterdir())
+
+
+def test_finding_no_body_at_all_and_a_duty_with_no_owner_are_failures(tmp_path: Path):
+    whole = source([item()])
+    def nobody(address: str) -> dict:
+        if address.startswith(UNIT):
+            raise NotFound("HTTP 404")
+        return whole(address)
+    assert run(tmp_path, nobody)["failures"] == ["no_owner_found_in_enhetsregisteret"]
+    assert run(tmp_path, source([item(), item("u-2", virksomhet={})]))["failures"] == ["duties_without_an_owner"]
+
+
+@pytest.mark.parametrize("code, error", [(404, NotFound), (410, NotFound), (503, SourceError)])
+def test_only_not_found_is_read_as_not_there(monkeypatch: pytest.MonkeyPatch, code: int, error: type):
+    def answer(request, timeout):
+        raise urllib.error.HTTPError(request.full_url, code, "no", {}, None)
+    monkeypatch.setattr(urllib.request, "urlopen", answer)
+    with pytest.raises(SourceError) as raised:
+        http_json("https://example.org/1")
+    assert type(raised.value) is error
+
+
 # --- the table and the routes --------------------------------------------------------------------------------
 
 def test_a_basis_is_set_beside_the_drafts_and_one_outside_the_packs_is_not_called_repealed(tmp_path: Path):
@@ -121,6 +166,14 @@ def test_the_routes_and_the_static_reader_give_the_same(tmp_path: Path):
         found.append([r["id"] for r in theirs["data"]])
     first, second = [d["id"] for d in KOR_DUTIES]
     assert found == [[first, second], [first], [second], [first], [], [first]]
+
+
+def test_a_duty_whose_body_has_no_name_is_in_the_build(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    monkeypatch.setitem(KOR_DUTIES[1]["owner"], "name", None)
+    api = Api(load(make_build(tmp_path).write(tmp_path / "builds"), tmp_path / "served"))
+    _, body = api.answer("GET", "/v1/kor-duties", "")
+    assert [(d["owner_name"], d["owner_organisation_number"]) for d in body["data"]] == [("EKSEMPELTILSYNET", "999999999"), (None, "999999999")]
+    assert api.manifest["notes"]["kor"]["owners_not_in_enhetsregisteret"] == ["999999999"]
 
 
 def test_a_register_that_was_not_read_whole_stops_the_build(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
