@@ -43,7 +43,7 @@ async function look(page) {
       // each row of a table or a list with the links in it, to see what stands beside what; and the search's own answer to a citation
       rows: [...view.querySelectorAll("tbody tr, ul.list > li, ol.list > li")].map(r => [...r.querySelectorAll("a[href]")].map(a => ({ href: a.getAttribute("href"), text: a.textContent.replace(/\s+/g, " ").trim() }))),
       cite: [...view.querySelectorAll(".cite")].map(c => c.innerText).join("\n"),
-      options: [...view.querySelectorAll("select option")].map(o => ({ value: o.value, text: o.textContent.trim() })) };
+      options: [...view.querySelectorAll("select option, datalist option")].map(o => ({ value: o.dataset.code || o.value, text: o.textContent.trim() || o.value })) };
   });
 }
 
