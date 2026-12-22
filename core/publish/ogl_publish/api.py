@@ -1344,6 +1344,45 @@ def link_status(request: Request) -> Answer:
     return Answer(rows, ("link_status",), statements=LINKS_STATEMENTS, caveats=(LINKS_ARE,), page={"limit": request.limit, "next_after": rows[-1]["url"] if more else None})
 
 
+ACCURACY_IS = ("These are counts on a drawn sample, not a score and not an estimate for the whole graph. An AI session read the source and, by its own "
+               "account, wrote down what it found before it opened the graph's answer. No person and no lawyer has counted, and every row is unreviewed.")
+ACCURACY_LIMITS = ("The sample is small, and references to one section are not independent of each other, so the true uncertainty is wider than the interval says. "
+                   "The count was made once, on the packs and the code it names; it is not made again when the graph is built again. What a word search does not "
+                   "bring up, the count does not have either. Circulars, judgments and preparatory works are in neither.")
+ACCURACY_BASES = ("That a stated legal basis lands on the section the form names does not say that the section is the correct legal basis for the form. "
+                  "That is a legal judgement and is not measured.")
+ACCURACY_STATEMENTS = {"link_class": "derived", "review_status": "unreviewed", "method": "count by an AI session on a drawn sample",
+                       "meaning": "counted shares over rows that are listed; a draft for a person to check"}
+ACCURACY_TABLES = ("accuracy_figure", "accuracy_section", "accuracy_reference", "accuracy_link")
+
+
+def accuracy_of(db: sqlite3.Connection) -> dict[str, Any]:
+    """The figures, each section of the sample with its references, and each stated legal basis. ``in_build`` says whether a
+    page can link there: the sample is of one day's packs, and a section can have gone since."""
+    sections = {r[0]: r[1] for r in db.execute('SELECT id, number FROM "section" WHERE id IN (SELECT section_id FROM "accuracy_reference" UNION SELECT id FROM "accuracy_section" '
+                                               "UNION SELECT 'section:' || substr(document_id, instr(document_id, ':') + 1) || ':' || place FROM \"accuracy_reference\")")}
+    documents = {r[0] for r in db.execute('SELECT id FROM "document" WHERE id IN (SELECT document_id FROM "accuracy_reference" UNION SELECT stated_document FROM "accuracy_link")')}
+    order = {"few": 0, "some": 1, "many": 2}
+    references: dict[str, list[dict[str, Any]]] = {}
+    for r in map(dict, db.execute('SELECT * FROM "accuracy_reference" ORDER BY id')):
+        place = f"section:{r['document_id'].split(':', 1)[1]}:{r['place']}"
+        references.setdefault(r["section_id"], []).append(dict(r, generated_by=json.loads(r["generated_by"]), by_range=bool(r["by_range"]), from_section_id=place if place in sections else None,
+                                                               from_section_number=sections.get(place), document_in_build=r["document_id"] in documents))
+    rows = [dict(r, generated_by=json.loads(r["generated_by"]), in_build=r["id"] in sections, references=references.get(r["id"], [])) for r in map(dict, db.execute('SELECT * FROM "accuracy_section"'))]
+    links = [dict(r, generated_by=json.loads(r["generated_by"]), stated_numbers=json.loads(r["stated_numbers"]), not_covered=json.loads(r["not_covered"]) if r["not_covered"] else None)
+             for r in map(dict, db.execute('SELECT * FROM "accuracy_link" ORDER BY id'))]
+    return {"figures": {r["id"]: r for r in map(dict, db.execute('SELECT * FROM "accuracy_figure" ORDER BY id'))},
+            "sections": sorted(rows, key=lambda r: (order.get(r["group"], 9), r["places_read"], r["id"])), "links": links,
+            "about": manifest_of(db)["notes"].get("accuracy") or {}}
+
+
+def accuracy(request: Request) -> Answer:
+    """How often the graph is right, counted on a drawn sample (issue #198)."""
+    if not _has_table(request.db, "accuracy_figure"):
+        raise ApiError(404, "this build has no count of how often the graph is right")
+    return Answer(accuracy_of(request.db), ACCURACY_TABLES, statements=ACCURACY_STATEMENTS, caveats=(ACCURACY_IS, ACCURACY_LIMITS, ACCURACY_BASES))
+
+
 KOSTRA_INDICATORS_ARE = ("Each figure is SSB's, from the KOSTRA table and for the year given beside it. The kommuner report the figures to SSB themselves. A figure "
                          "answers its own label and nothing more: a count above zero does not say that a kommune meets the duty in the section, and zero does not "
                          "say that it breaks it.")
@@ -1904,6 +1943,13 @@ RELATION = Param("relation", "carries_out or names")
 # The same sentences in Norwegian, for a page in Norwegian. The English ones stay the API's own words; an answer carries
 # both, in the same order. A sentence made for one answer brings its Norwegian with it in ``Answer.norwegian``.
 NORWEGIAN: dict[str, str] = {
+    ACCURACY_IS: ("Dette er tellinger i et trukket utvalg, ikke en poengsum og ikke et anslag for hele grafen. En KI-økt leste kilden og skrev, etter eget utsagn, ned hva "
+                  "den fant før den åpnet grafens svar. Ingen person og ingen jurist har telt, og ingen rad er validert."),
+    ACCURACY_LIMITS: ("Utvalget er lite, og henvisninger til samme paragraf er ikke uavhengige av hverandre. Den virkelige usikkerheten er derfor større enn intervallet "
+                      "viser. Tellingen er gjort én gang, på filene og koden den oppgir, og gjøres ikke på nytt når grafen bygges igjen. Det ordsøket ikke fant, "
+                      "mangler også i tellingen. Rundskriv, rettsavgjørelser og forarbeider er verken i grafen eller i tellingen."),
+    ACCURACY_BASES: ("At en oppgitt hjemmel lander på paragrafen skjemaet nevner, sier ikke at paragrafen er riktig hjemmel for skjemaet. Det er en juridisk "
+                     "vurdering og er ikke målt."),
     DECREES_ARE: ("Forskriftene om ikraftsetting er lest fra Norsk Lovtidend. De er funnet på tittelen og satt ved siden av Lovdatas felt i pakken med "
                   "gjeldende lover, som kan ligge etter; feltet er ikke endret. Hvilke paragrafer en forskrift setter i kraft, står i teksten i den og er "
                   "ikke lest. En lov uten en slik forskrift her er ikke dermed uten ikraftsetting."),
@@ -2180,6 +2226,8 @@ ROUTES: tuple[Route, ...] = (
     Route("/v1/sections/{id}/service-types", "The service types the project reads from a section", section_service_types, (), SERVICE_TYPE_TABLES),
     Route("/v1/kostra-functions", "What the kommuner in the whole country spent on each KOSTRA function in the latest year, as SSB sums it, with the draft "
           "service types that name each function; SSB's groups apart (issue #191)", kostra_functions, (), ("kostra_function", "service_type")),
+    Route("/v1/accuracy", "How often the graph is right: shares counted on a drawn sample, with every row they are counted from; an AI session's count, unreviewed "
+          "(issue #198)", accuracy, (), ACCURACY_TABLES),
     Route("/v1/sections/{id}/kostra-indicators", "What SSB's KOSTRA counts for the duty in a section, with table number, year and the figure of each kommune; the tie to "
           "the section is an unreviewed draft (issue #233)", section_kostra_indicators, (), KOSTRA_INDICATOR_TABLES),
     Route("/v1/explore", "The slice the full-screen Explore view draws: draft service types, their sections and laws, the regulations issued under "
