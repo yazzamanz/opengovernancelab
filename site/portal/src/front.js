@@ -1,7 +1,9 @@
 // ---- views ----------------------------------------------------------------------------------------------
 // ---- the front page: what the portal can be used for today, and what is on its way -----------------------
 const number = n => Number(n).toLocaleString("nb-NO");
-const day = text => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(text || ""); return m ? Number(m[3]) + "." + Number(m[2]) + "." + m[1] : "ukjent dato"; };
+const MONTH_NAMES = ["januar", "februar", "mars", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "desember"];
+// "2026-11" is a source that gives the month and no day: "november 2026".
+const day = text => { const m = /^(\d{4})-(\d{2})(?:-(\d{2})|$)/.exec(text || ""); return !m ? "ukjent dato" : m[3] ? Number(m[3]) + "." + Number(m[2]) + "." + m[1] : MONTH_NAMES[Number(m[2]) - 1] + " " + m[1]; };
 const REPO = "https://github.com/yazzamanz/opengovernancelab";
 const ISSUES = REPO + "/issues/";
 const NOW = [

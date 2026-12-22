@@ -34,6 +34,6 @@ async function accessibilityView() {
         "Nettsider vi lenker til, er ikke med.")),
     part("Fant du noe som stenger deg ute?",
       el("p", {}, el("a", { href: "#feedback" }, "Si fra i skjemaet her på siden"), ". Det krever ingen konto. Meldingen blir offentlig, så ikke skriv helseopplysninger eller andre personopplysninger."),
-      el("p", { class: "soft" }, "Programmet som måler, ligger åpent ", el("a", { href: REPO + "/blob/main/scripts/accessibility_check.mjs", rel: "noopener" }, "i prosjektet på GitHub"), ". Målt på bygget ", el("code", {}, r.build), ", som var ute da målingen ble gjort. Siden «Hvor godt treffer lovgrafen?» var ikke lagt ut da, og ble målt på et eget bygg, ", el("code", {}, "b6fe190528ed791be"), ". Nettstedet kan ha fått nyere data siden; hvilket bygg du ser nå, står nederst på siden.")));
+      el("p", { class: "soft" }, "Programmet som måler, ligger åpent ", el("a", { href: REPO + "/blob/main/scripts/accessibility_check.mjs", rel: "noopener" }, "i prosjektet på GitHub"), ". Tallene er lagt sammen fra to målinger på to bygg: 39 sider ble målt med dataene i bygget ", el("code", {}, r.build), ", som var ute da målingen ble gjort, og siden «Hvor godt treffer lovgrafen?», som ikke var lagt ut da, ble målt på bygget ", el("code", {}, "b6fe190528ed791be"), ". Nettstedet kan ha fått nyere data siden; hvilket bygg du ser nå, står nederst på siden.")));
   foot(body);
 }

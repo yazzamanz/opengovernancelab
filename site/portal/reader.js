@@ -439,6 +439,13 @@ async function staticApi(path, params) {
   const duties = () => file("duties.json").catch(() => { throw new Error("Dette bygget har ingen pliktkandidater"); });
   // Laws and central regulations were measured apart (issue #122): each has its own words about itself in build.json.
   const dutyMark = kind => kind === "forskrift" ? "_in_regulations" : "";
+  // The reporting duties in Kommunalt rapporteringsregister, each with the legal bases it states: one file, by name.
+  const korDuties = async (on = () => true) => {
+    const all = await file("kor_duties.json").catch(() => { throw new Error("Dette bygget har ingen plikter fra Kommunalt rapporteringsregister"); });
+    const rows = all.filter(on), [shown, page] = paged(rows, params);
+    return envelope(shown, "kor_duties", { ...page, rows: rows.length });
+  };
+  if (parts[0] === "kor-duties") return korDuties();
   // Sections that ask a kommune to report, document or keep a register: one file holds every row, in the API's order.
   const reporting = () => file("reporting_duties.json").catch(() => { throw new Error("Dette bygget har ingen rapporteringsplikter"); });
   if (parts[0] === "reporting-duties") {
@@ -575,6 +582,7 @@ async function staticApi(path, params) {
     const [doc, section] = await documentOfSection(parts[1]);
     if (parts[2] === "forms") { const [rows, page] = paged((await formLinks()).filter(l => l.to_id === section.id), params); return envelope(rows, "forms", page); }
     if (parts[2] === "duties") return envelope((await duties()).filter(r => r.section_id === section.id), "document_duties" + dutyMark(doc.document.kind));
+    if (parts[2] === "kor-duties") return korDuties(r => r.legal_basis.some(b => b.to_id === section.id));
     if (parts[2] === "reporting-duties") return envelope((await reporting()).filter(r => r.section_id === section.id), "reporting_duties");
     if (parts[2] === "supervision-powers") return envelope((await powers()).filter(r => r.section_id === section.id), "supervision_powers");
     if (parts[2] === "service-types") return envelope((await file("service_types.json")).filter(t => t.legal_basis.some(b => b.section_id === section.id)), "service_type");
@@ -601,6 +609,7 @@ async function staticApi(path, params) {
     }
     const doc = await documentFile(parts[1]);
     if (!parts[2]) return envelope(doc.document, "section");
+    if (parts[2] === "kor-duties") return korDuties(r => r.legal_basis.some(b => b.to_document_id === doc.document.id));
     if (parts[2] === "forms") {
       const on = (await formLinks()).filter(l => l.to_document_id === doc.document.id);
       const [rows, page] = paged(on, params);
@@ -609,7 +618,7 @@ async function staticApi(path, params) {
     if (parts[2] === "comments") {  // where the comments are, in the order of the document; their words are on each section
       const byId = commentsOf(doc), rows = [];
       for (const s of doc.sections) for (const c of byId[s.id] || []) {
-        rows.push({ id: c.id, issuer: c.issuer, rundskriv: c.rundskriv, section_id: c.section_id, section_number: s.number, section_title: s.title, heading: c.heading,
+        rows.push({ id: c.id, input: c.input, issuer: c.issuer, rundskriv: c.rundskriv, rundskriv_title: c.rundskriv_title, document_url: c.document_url, link_basis: c.link_basis, section_id: c.section_id, section_number: s.number, section_title: s.title, heading: c.heading,
                     comment_characters: c.comment_characters, last_changed: c.last_changed, page_url: c.page_url, section_url: c.section_url });
       }
       return envelope(rows, "section_comments", { comments: rows.length, sections: new Set(rows.map(r => r.section_id)).size });

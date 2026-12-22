@@ -1493,14 +1493,18 @@ def _expand_plain_range(
 
 
 def _anchor_following_text(anchor: Tag) -> str:
-    """Plain text immediately after an anchor, stopping before the next link."""
+    """Plain text immediately after an anchor, stopping before the next link and before a footnote mark.
+
+    Lovdata writes ``<a>forsikringsloven</a>,<sup class="footnotereference">1</sup>``: the 1 is the note's number, not
+    § 1 (issue #372).
+    """
     parts: list[str] = []
     for sibling in anchor.next_siblings:
         if isinstance(sibling, NavigableString):
             parts.append(str(sibling))
             continue
         if isinstance(sibling, Tag):
-            if sibling.name == "a":
+            if sibling.name == "a" or "footnotereference" in (sibling.get("class") or []):
                 break
             # Inline wrappers without nested links — take text once, then stop.
             if sibling.find("a"):
