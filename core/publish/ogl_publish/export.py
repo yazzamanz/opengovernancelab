@@ -86,6 +86,29 @@ class ExportError(RuntimeError):
     """The folder would not fit a static host, or the build is not one to publish."""
 
 
+def _by_section(rows: list[dict[str, Any]]) -> dict[str, list[dict[str, Any]]]:
+    out: dict[str, list[dict[str, Any]]] = {}
+    for row in rows:
+        out.setdefault(row["section_id"], []).append(row)
+    return out
+
+
+_PASSAGE = ("place", "heading", "passage")
+_OF_THE_ROW = ("id", "section_id", "document_id")
+
+
+def _remarks_once(rows: list[dict[str, Any]]) -> dict[str, Any]:
+    """Preparatory works of one document with each act and each paragraph once: ``sections`` has [row id, act, paragraph] by section."""
+    acts: dict[str, int] = {}
+    passages: dict[str, int] = {}
+    sections: dict[str, list[list[Any]]] = {}
+    for row in rows:
+        said = json.dumps({k: row[k] for k in _PASSAGE}, ensure_ascii=False)
+        act = json.dumps({k: v for k, v in row.items() if k not in _PASSAGE and k not in _OF_THE_ROW}, ensure_ascii=False)
+        sections.setdefault(row["section_id"], []).append([row["id"], acts.setdefault(act, len(acts)), passages.setdefault(said, len(passages))])
+    return {"acts": [json.loads(a) for a in acts], "passages": [json.loads(p) for p in passages], "sections": sections}
+
+
 def file_name(document_id: str) -> str:
     """``law:2005-06-17-64`` -> ``law-2005-06-17-64``. Document ids hold only letters, digits, ``:`` and ``-``."""
     name = document_id.replace(":", "-")
@@ -223,6 +246,8 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
     has_cases = api._has_table(db, "storting_case")
     origin_tables = ("act_origin",) + (("storting_case_decision",) if has_cases else ())
     has_comments = api._has_table(db, "rundskriv_comment")
+    legal_sources = {name: rows for name, table, rows in (("court_decisions", "court_decision_section", api.RULING_ROWS), ("preparatory_works", "preparatory_remark", api.REMARK_ROWS))
+                     if api._has_table(db, table)}
     # --- one file per document -------------------------------------------------------------------------------
     largest = ("", 0)
     for document in documents:
@@ -274,6 +299,13 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
             for row in db.execute('SELECT c.* FROM "rundskriv_comment" AS c JOIN "section" AS s ON s.id = c.section_id WHERE c.document_id = ? '
                                   'ORDER BY s.ordinal, c.issuer, c.rundskriv, c.id', (key,)):
                 comments[row["section_id"]].append(api.comment_row(dict(row)))
+        # Court decisions and preparatory works have a file of their own, which only a section's page fetches (issues #153 and #151).
+        legal: dict[str, Any] = {}
+        for name, query in legal_sources.items():
+            if rows := [dict(row) for row in db.execute(query.format("document_id"), (key,))]:
+                legal[name] = _by_section(rows) if name == "court_decisions" else _remarks_once(rows)
+        if legal:
+            writer.write(f"data/legal_sources/{file_name(key)}.json", {"build": manifest["build_id"], **legal})
         # Text outside the sections: what there is stands in the document's file, the words in a file of their own. Annexes can be a
         # hundred times as long as the sections, and most pages that read the document's file do not show them.
         outside = [api._outside_text_row(dict(r)) for r in _rows(db, f'SELECT {api.OUTSIDE_TEXT_FIELDS} FROM "outside_text" WHERE document_id = ? ORDER BY ordinal', (key,))]
@@ -296,6 +328,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
             **({"section_indicators": indicators} if has_screening else {}),  # the sections with a count, in the order of the source
             "last_change": last_change,
             **({"section_comments": comments} if has_comments else {}),  # section id -> the directorates' comments to it; only sections that have one
+            **({"legal_sources": sorted(legal)} if legal_sources else {}),  # which of the two data/legal_sources has for this document
             **({"origins": {act: origins[act] for act in sorted(a for a in named_here if a in origins)}} if has_origin else {}),  # act id -> where it came from
         })
         if size > largest[1]:
@@ -501,6 +534,8 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "form_links": [api.FORMS_ARE, api.FORMS_NOT_IN_PACK, api.FORMS_LICENCE],
         "explore": [api.EXPLORE_IS, api.SERVICE_TYPES_ARE, api.CURRENT_LAW_ONLY],
         "section_comments": ([*api.comments_say(db)[1], *comments_not_read] if has_comments else []),
+        **({"section_court_decisions": [api.RULINGS_ARE]} if "court_decisions" in legal_sources else {}),
+        **({"section_preparatory_works": [api.REMARKS_ARE]} if "preparatory_works" in legal_sources else {}),
         "in_force_decrees": [api.DECREES_ARE],  # said beside an answer that holds a decree
     }
     writer.write("data/build.json", {
@@ -536,6 +571,8 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
                        "forms": provenance("form_link", "form"), "form": provenance("form", "form_link"), "forms_outside": provenance("form_link", "form"), "form_links": provenance("form_link", "form"),
                        "explore": provenance(*api.EXPLORE_TABLES),
                        **({"section_comments": provenance("rundskriv_comment")} if has_comments else {}),
+                       **({"section_court_decisions": provenance("court_decision_section")} if "court_decisions" in legal_sources else {}),
+                       **({"section_preparatory_works": provenance("preparatory_remark")} if "preparatory_works" in legal_sources else {}),
                        **({"in_force_decrees": provenance("in_force_decree")} if api._has_table(db, "in_force_decree") else {})},
         "has_forms": has_forms,
         "feeds": (["feed/changes.xml"] + (["feed/changes-with-forms.xml"] if has_forms else [])) if site_url else [],
@@ -563,6 +600,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "has_section_kostra_indicators": has_indicators,
         "has_changed_sections": has_changed,
         "has_rundskriv_comments": has_comments,
+        "legal_sources": sorted(legal_sources),
         "origin_known_from": api.ORIGIN_FIRST_YEAR if has_origin else None,
         "has_markings": has_markings,
         "every_act_marked_from": marked_from,  # read by the build from the connector's manifest; null without markings
@@ -576,7 +614,8 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
                        "accuracy": api.ACCURACY_STATEMENTS,
                        "service_area_kommuner": api.COUNTED_FROM_SSB, "service_area_kommune": api.FORECAST_STATEMENTS, "kommune": api.KOMMUNE_STATEMENTS, "screening": api.COUNTED, "document_screening": api.COUNTED, "forms": api.FORMS_STATEMENTS, "forms_list": api.FORMS_STATEMENTS, "form": api.FORMS_STATEMENTS,
                        "forms_outside": api.FORMS_STATEMENTS, "form_links": api.FORMS_STATEMENTS, "explore": api.EXPLORE_STATEMENTS,
-                       "section_comments": api.comments_say(db)[0] if has_comments else api.ASSERTED, "supervision_powers": api.SUPERVISION_SUGGESTED, "more_duties": api.MORE_DUTIES_SUGGESTED, "document_more_duties": api.MORE_DUTIES_SUGGESTED, "reporting_duties": api.REPORTING_SUGGESTED, "kor_duties": api.KOR_STATEMENTS,
+                       "section_comments": api.comments_say(db)[0] if has_comments else api.ASSERTED, "section_court_decisions": api.FOUND_BY_CITATION, "section_preparatory_works": api.FOUND_BY_ACT,
+                       "supervision_powers": api.SUPERVISION_SUGGESTED, "more_duties": api.MORE_DUTIES_SUGGESTED, "document_more_duties": api.MORE_DUTIES_SUGGESTED, "reporting_duties": api.REPORTING_SUGGESTED, "kor_duties": api.KOR_STATEMENTS,
                        **{name + mark: api.DUTIES_BY_KIND[kind][0] for name in ("duties", "document_duties") for kind, mark in duty_marks}},
         "notes": manifest["notes"],
         "tables": [{k: t[k] for k in ("table", "rows", "sha256")} for t in manifest["tables"]],

@@ -197,6 +197,7 @@ const SOURCE_PAGES = [
   ["udir", "Utdanningsdirektoratet", "https://www.udir.no/regelverk-og-tilsyn/"],
   ["nav_no", "Nav", "https://www.nav.no/samarbeidspartner/tolkning-sosialtjenesteloven"],
   ["bufdir", "Bufdir", "https://www.bufdir.no/fagstotte/produkter/"],
+  ["domstol", "Høyesterett", "https://www.domstol.no/no/hoyesterett/avgjorelser/"],
 ];
 const sourcePage = source => SOURCE_PAGES.find(([key]) => String(source || "").includes(key)) || null;
 // "tabell 12367, 12364" in SSB's own line: each number opens its table in Statistikkbanken.
@@ -220,7 +221,7 @@ const OUR_READING = "Dette er vår lesning av loven, ikke en juridisk vurdering.
 const REUSE_GROUNDS = {
   "åndsverkloven § 14 første ledd; offentleglova § 7; åndsverkloven § 29": "uttalelser fra offentlige organer om hvordan loven brukes, er uten opphavsrett (åndsverkloven § 14), og dokumentene er åpne (offentleglova § 7)",
   "offentleglova/vidarebruk": "dokumenter fra offentlige organer er åpne (offentleglova § 7)",
-  "åndsverkloven § 14": "lover, forskrifter og vedtak er uten opphavsrett (åndsverkloven § 14)",
+  "åndsverkloven § 14": "lover, forskrifter, vedtak og rettsavgjørelser er uten opphavsrett (åndsverkloven § 14)",
 };
 const licenceNote = licence => { if (!licence) return "prosjektet har ikke funnet noen lisens fra utgiveren"; const m = /\((.*)\)\s*$/.exec(licence || ""); return (m && LICENCE_NOTES[m[1]]) || "ikke kontrollert av prosjektet"; };
 function foot(body, ...others) {
