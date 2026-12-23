@@ -32,6 +32,7 @@ _NOT_LIVE = "no text a language model wrote is in the live build, so there is no
 NOT_NAMED = {
     ("form", "owner_organisation_number"): _ID, ("form", "source_uri"): _ID, ("kor_duty", "owner_organisation_number"): _ID,
     ("kor_duty", "source_uri"): _ID, ("kor_link", "duty_id"): _ID, ("service_type_basis", "service_type_id"): _ID,
+    ("service_type_description", "service_type_id"): _ID, ("service_type_description", "model_text_id"): _ID,
     ("service_type_catalogue_service", "service_type_id"): _ID, ("service_type_catalogue_service", "catalogue_service_id"): _ID,
     ("service_area_cost_kommune", "cost_id"): _ID, ("service_area_forecast_kommune", "cost_id"): _ID,
     ("catalogue_service", "authority_organisation_number"): _ID, ("section", "source_anchor"): _ID, ("document", "dokid"): _ID,
@@ -79,8 +80,7 @@ def asked_for(route: str, source: str) -> bool:
 def test_every_route_is_asked_for_by_a_page_or_has_a_reason():
     source = "\n".join(part.read_text("utf-8") for part in sorted(SRC.glob("*.js")))
     unseen = {route.path for route in ROUTES if not asked_for(route.path, source)}
-    assert not unseen - set(NOT_SHOWN), "a new answer needs a place on the portal, or a reason in NOT_SHOWN"
-    assert set(NOT_SHOWN) <= {route.path for route in ROUTES}, "a reason for an answer that is gone"
+    assert unseen == set(NOT_SHOWN), "a new answer needs a place on the portal, or a reason in NOT_SHOWN; one that is shown needs no reason"
 
 
 def test_the_check_sees_a_route_no_page_asks_for():
@@ -94,9 +94,7 @@ def test_every_column_of_the_build_is_named_by_a_page_or_has_a_reason():
     tables = {value.name: value for module in modules for value in vars(module).values() if isinstance(value, Table)}
     unnamed = {(name, column.name) for name, table in tables.items() for column in table.columns
                if not re.search(rf"\b{re.escape(column.name)}\b", source)}
-    assert not unnamed - set(NOT_NAMED), "a new column needs a place on the portal, or a reason in NOT_NAMED"
-    # A reason for a column that a page names by now does no harm: two pull requests can then land in either order.
-    assert set(NOT_NAMED) <= {(name, column.name) for name, table in tables.items() for column in table.columns}, "a reason for a column that is gone"
+    assert unnamed == set(NOT_NAMED), "a new column needs a place on the portal, or a reason in NOT_NAMED; one that is named needs no reason"
 
 
 def test_the_pages_of_forms_and_duties_rank_no_body_by_burden():

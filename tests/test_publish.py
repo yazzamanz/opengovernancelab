@@ -1241,6 +1241,14 @@ def test_a_service_that_is_not_a_kommunes_is_not_tied_whatever_its_name_says(tmp
     assert build.rows("service_type_catalogue_service") == [] and {r["project_reading"] for r in build.rows("catalogue_service")} == {None}
 
 
+def test_a_description_with_an_e_mail_address_is_left_out_and_does_not_stop_the_build(tmp_path: Path, monkeypatch):
+    """The bodies write these texts themselves and change them any day; the build's own check for private data would stop at one."""
+    monkeypatch.setattr(sys.modules[__name__], "CATALOGUE", [CATALOGUE[0], dict(CATALOGUE[1], description={"nb": "Søk her, eller skriv til post@example.org."})])
+    build = make_build(tmp_path)
+    build.write(tmp_path / "builds")
+    assert {r["id"]: r["description"] for r in build.rows("catalogue_service")} == {CATALOGUE[0]["id"]: "Meld fra om at du prøver.", CATALOGUE[1]["id"]: None}
+
+
 def test_the_portal_says_beside_a_registered_service_that_the_tie_is_not_validated():
     page = (Path(__file__).resolve().parents[1] / "site" / "portal" / "src" / "services.js").read_text("utf-8")
     reading = page[page.index("function kommuneReading(r) {"):page.index("function serviceTypeItem(")]
