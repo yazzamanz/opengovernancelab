@@ -112,9 +112,11 @@ const LATER = [
 const kept = {};   // what a browser that keeps nothing holds until the page is closed
 const keep = { get(key) { try { return localStorage.getItem("lovgraf." + key); } catch (error) { return kept[key] || null; } },
                set(key, value) { kept[key] = value; try { value ? localStorage.setItem("lovgraf." + key, value) : localStorage.removeItem("lovgraf." + key); } catch (error) { /* kept for this visit only */ } } };
+// The kommune the reader has chosen as their own, or null (kommune.js has the rest).
+const mineKommune = () => keep.get("kommune") ? { code: keep.get("kommune"), name: keep.get("kommune-navn") || "" } : null;
 const ROLES = {
-  kommuneleder: { letter: "K", name: "Kommuneleder", title: "Hva må kommunen levere, og hva koster det?", start: () => ["kommune" + (keep.get("kommune") ? "/" + enc(keep.get("kommune")) : ""), "Åpne kommunens oppgaver"],
-    text: "For den som legger budsjett og økonomiplan eller leder et tjenesteområde: tjenestene prosjektet har lest ut av lovene (utkast, ikke validert), paragrafene bak, regnskapet ved siden av, og SSBs framskriving for din kommune." },
+  kommuneleder: { letter: "K", name: "Kommuneleder", title: "Hva må kommunen levere, og hva koster det?", start: () => ["kommune" + (keep.get("kommune") ? "/" + enc(keep.get("kommune")) : ""), "Finn kommunen din"],
+    text: "For den som legger budsjett og økonomiplan eller leder et tjenesteområde: økonomien, befolkningen og lovkravene for din egen kommune på én side. Lovkravene er et utkast, ikke validert." },
   utreder: { letter: "U", name: "Utreder", title: "Hva berøres av en endring i regelverket?", start: () => ["lab", "Åpne lovlaben"],
     text: "For den som skriver forskrift eller lov og må beskrive konsekvensene: hva som er gitt med hjemmel i en paragraf, hva som viser til den, skjemaer og tjenester som hviler på den, og brukere og kostnad i kommunene." },
   horingsinstans: { letter: "H", name: "Høringsinstans", title: "Hvilke høringer er åpne, og hva hviler forslaget på?", start: () => ["horinger", "Se høringene du kan svare på"],
@@ -191,12 +193,13 @@ async function home() {
   show(
     as ? el("section", { class: "workspace", "aria-label": "Arbeidsflate for " + as.name }, el("span", { class: "mark not-in-note", "aria-hidden": "true" }, as.letter),
       el("div", {}, el("p", { class: "overline" }, as.name + " · arbeidsflate"), el("h1", { class: "small" }, as.title), el("p", {}, as.text),
-        el("p", {}, link(as.start()[0], as.start()[1])),
+        role === "kommuneleder" && mineKommune() && mineKommune().name ? el("p", {}, el("a", { class: "open", href: "#kommune/" + enc(mineKommune().code) }, "Åpne " + mineKommune().name)) : el("p", {}, el("a", { class: role === "kommuneleder" ? "open" : null, href: "#" + as.start()[0] }, as.start()[1])),
         el("p", { class: "soft" }, "Rollen setter oppgavene dine først. Alt annet står under, og ingenting er skjult. Valget ligger i din egen nettleser."))) : null,
     as ? null : el("div", { class: "hero" },
       el("p", { class: "overline" }, "Åpen kunnskapsgraf over norsk regelverk · beta"),
       el("h1", {}, "Se hva en lovbestemmelse henger sammen med."),
-      el("p", { class: "lead" }, "Lovgraf Norge kobler gjeldende lover og sentrale forskrifter sammen, paragraf for paragraf. Alt er lest fra åpne kilder, og hver side viser hvor opplysningene kommer fra.")),
+      el("p", { class: "lead" }, "Lovgraf Norge kobler gjeldende lover og sentrale forskrifter sammen, paragraf for paragraf. Alt er lest fra åpne kilder, og hver side viser hvor opplysningene kommer fra."),
+      mineKommune() && mineKommune().name ? el("p", {}, el("a", { class: "open", href: "#kommune/" + enc(mineKommune().code) }, "Åpne " + mineKommune().name)) : null),
     roleChoice(),   // before the search, so that a phone shows it on the first screen; the header has a search field above it
     startSearch("start-q", EXAMPLES),
     since, seenList(),   // straight after the search, where a reader who comes back sees it without scrolling

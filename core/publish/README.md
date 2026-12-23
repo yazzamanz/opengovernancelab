@@ -164,7 +164,7 @@ With `--service-types` (which needs `--model-drafts`) and `--catalogue-services`
 - **Service types** are this project's own list (`ogl_ontology.services`, 95 entries models wrote on 19, 21 and 22 December 2026, each with the model and the day; they come only through `--model-drafts`, issue #495): a service a kommune or fylkeskommune provides, who receives it, and the sections of law it is read from, each with a role (right, duty, responsibility, procedure, may, purpose). On 20 December 2026: 98 legal bases on 86 sections in 17 laws, all found in the build.
 - **Catalogue services** are what public bodies have registered in Felles datakatalog: 1,610 services from 76 bodies, 1,602 of them through Altinn. Eight state a legal basis; all eight are reporting forms that the build already has from Oppgaveregisteret, so the catalogue's row points at the form and no basis is listed twice. A hard check stops a build where a catalogue service states a basis and is no form of the build.
 
-Routes: `/v1/service-types`, `/v1/service-types/{id}`, `/v1/sections/{id}/service-types`, `/v1/catalogue-services?authority=`. The page has the list of service types by who provides them, a page per type with its sections, the project's reasoning (in English, as drafted) and what the project itself is unsure of, a block on each of the 86 sections, and the catalogue with a search box and a choice of body.
+Routes: `/v1/service-types`, `/v1/service-types/{id}`, `/v1/sections/{id}/service-types`, `/v1/catalogue-services?authority=`. The page has the list of service types by who provides them, a page per type with its sections, why it rests on them and what is open, in the KI block with the sections behind each claim (issue #455), a block on each of the 86 sections, and the catalogue with a search box and a choice of body.
 
 - **Every service type is `curated` and `unreviewed`**, held there by a hard check, and shown as "Ikke validert". The owner has said the field is not theirs to judge; review is to come from a person who knows it (issue #96). No reviewer is named in any output.
 - **The role at a section is the project's reading**, and the page says so beside the list.
@@ -220,6 +220,12 @@ For a line of cost with an age group, the build also has `service_area_forecast_
 Hard checks: SSB's projection has no alternative the step does not know; a projection stands on a line the kommune has residents for; a projected cost is there exactly when the group has a resident today and the line has a net amount; cost over residents is the same in the projection as today, to the rounding.
 
 Route: `/v1/service-areas/{id}/kommuner/{code}` gives the kommune's lines in the area, each with today's figures and `forecast`. Its statements say `link_class: derived`. The export writes `data/service_area_forecasts.json`. The page has a view per kommune, reached from the list of kommuner: per line a sentence on the last year, two line charts (residents, and net expenditure at an unchanged amount per resident; the main alternative as a line, low to high as a band, each scale from zero) and the same figures as a table. On 20 December 2026: 16,065 rows, five lines, 357 kommuner.
+
+### One kommune's own page (issue #160)
+
+`/v1/kommuner/{code}` and `data/kommune/<code>.json` give the kommune as a whole: three key figures of its economy (SSB's KOSTRA table 12143) and its residents per age group, today and projected. The page `#kommune/<code>` sets them beside the accounts of each service area and the marks in the laws behind it (`laws` on a service area), and `#krav/<area id>` lists what those laws ask for. The page scores and ranks nothing, and says itself what it does not know: whether the kommune complies, what supervision has found, and its own budget.
+
+The kommune the reader chooses, and the areas they follow, are kept in the reader's browser only. A link to another kommune never replaces the choice. The button that finds the kommune from the reader's place is shown only when `data/kommunegrenser.json` is beside the page; the place is compared in the browser and is not sent or kept.
 
 ## A feed of last changes (issue #120)
 

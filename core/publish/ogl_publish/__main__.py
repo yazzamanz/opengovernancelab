@@ -14,7 +14,7 @@ KOR = "Kilde: Brønnøysundregistrene, Kommunalt rapporteringsregister"
 BRREG = "Kilde: Brønnøysundregistrene, Oppgaveregisteret. Lisensen for dette datasettet er ikke bekreftet av utgiveren."
 LOVTIDEND = "Kilde: Lovdata, Norsk Lovtidend avd. I (Lovdatas åpne data)."
 STORTINGET = "Kilde: Stortinget, data.stortinget.no (NLOD)."
-SSB = "Kilde: Statistisk sentralbyrå, KOSTRA (tabell 12367, 12364, 14522, 11980, 12275, 12003) og befolkning."
+SSB = "Kilde: Statistisk sentralbyrå, KOSTRA (tabell 12367, 12364, 12143, 14522, 11980, 12275, 12003) og befolkning."
 REGJERINGEN = "Kilde: regjeringen.no"
 SSB_INDICATORS = "Kilde: Statistisk sentralbyrå, KOSTRA (tabell 13124)."
 FDK = "Kilde: Digitaliseringsdirektoratet, Felles datakatalog (data.norge.no)."
@@ -25,7 +25,7 @@ LOVDATA = "Inneholder data under Norsk lisens for offentlige data (NLOD 2.0) til
 
 def _build(args: argparse.Namespace) -> int:
     # The steps read the sources and need the parser; loading and serving a build do not, so they are imported here.
-    from .steps import buildbasis, changedsections, changes, decisionsheet, duties, euacts, forms, hearings, inforcedecrees, kor, kostrafunctions, kostraindicators, lawcases, lawgraph, linkstatus, markings, modeltext, origin, regelide, reporting, rundskrivcomments, screening, servicecosts, services, supervision
+    from .steps import buildbasis, changedsections, changes, decisionsheet, duties, euacts, forms, hearings, inforcedecrees, kommunebrief, kor, kostrafunctions, kostraindicators, lawcases, lawgraph, linkstatus, markings, modeltext, origin, regelide, reporting, rundskrivcomments, screening, servicecosts, services, supervision
 
     steps = [lawgraph.run, euacts.run, changes.run]
     if args.forms or args.form_links:
@@ -181,6 +181,7 @@ def _build(args: argparse.Namespace) -> int:
         inputs.append(Input(name=modeltext.INPUT, path=str(args.model_drafts), source="this project's drafts by a language model", licence="Apache-2.0",
                             licence_verified=False, attribution=DRAFTS))
         steps.append(modeltext.run)
+        steps.append(kommunebrief.run)  # after service costs: it puts the kommune's figures into the text
         steps.append(decisionsheet.run)  # after the steps with figures: a sheet takes its figures from their tables
     if args.service_types:
         steps.append(buildbasis.run)  # after services, KOSTRA functions and rundskriv: it counts what each service has
@@ -220,7 +221,7 @@ def _export(args: argparse.Namespace) -> int:
     from .export import ExportError, export
 
     try:
-        print(json.dumps(export(args.database, args.out, args.site, args.site_url, args.section_history), indent=2))
+        print(json.dumps(export(args.database, args.out, args.site, args.site_url, args.section_history, args.kommune_borders), indent=2))
     except ExportError as error:
         print(str(error), file=sys.stderr)
         return 1
@@ -318,7 +319,7 @@ def main(argv: list[str] | None = None) -> int:
     build.add_argument("--link-status", type=Path, help="link_status.jsonl from scripts/link_status.py: what each outside link answered when it was last asked")
     build.add_argument("--bufdir-documents", type=Path, help="bufdir_documents.jsonl from python -m bufdir documents")
     build.add_argument("--bufdir-statements", type=Path, help="bufdir_statements.jsonl from the same run of python -m bufdir documents")
-    build.add_argument("--model-drafts", type=Path, help="a file of texts a language model wrote, one JSON object per line; each is checked by ogl_publish.modeltext, a decision sheet by ogl_publish.decisionsheet, and a service type by ogl_publish.steps.services")
+    build.add_argument("--model-drafts", type=Path, help="a file of texts a language model wrote, one JSON object per line; each is checked by ogl_publish.modeltext, a decision sheet by ogl_publish.decisionsheet, a kommune's brief by ogl_publish.kommunebrief, and a service type by ogl_publish.steps.services")
     build.add_argument("--graph-accuracy", type=Path, help="graph_accuracy.json from core/ontology/lab/run_graph_accuracy.py result: how often the graph is right on a drawn sample")
     build.add_argument("--retrieved-at", help="when the packs were fetched")
     build.add_argument("--out", type=Path, required=True, help="the folder that holds builds")
@@ -333,6 +334,7 @@ def main(argv: list[str] | None = None) -> int:
     exporter.add_argument("--out", type=Path, required=True, help="a new, empty folder")
     exporter.add_argument("--site", type=Path, help="the portal's files to put at the top of the folder, for example site/portal")
     exporter.add_argument("--site-url", help="the address the folder is served at; with it the feeds of last changes are written")
+    exporter.add_argument("--kommune-borders", type=Path, help="kommunegrenser.json from the connector kartverket; with it the page can find the reader's kommune from the place")
     exporter.add_argument("--section-history", type=Path, help="the file python -m ogl_publish history wrote: the earlier wordings of sections")
     exporter.set_defaults(run=_export)
     keeper = commands.add_parser("history", help="carry over what sections said before they changed, from the site that is live (issue #466); run from the repository")
