@@ -235,3 +235,9 @@ Also checked on this deploy: two acts with the same Lovvedtak (law:2025-04-25-13
 QA stopped one chain with `pkill -f chain.sh` and started another. The first chain's pytest went on running, because pkill hit the bash script and not its children. pytest keeps only the three newest `/tmp/pytest-of-root/pytest-N` folders, so each run removed the other's folders. Y11b showed 222 failures and 259 errors, all `FileNotFoundError`, none of them real.
 
 Check: chain.sh now gives each run its own `--basetemp` under `$QA_HOME`. To stop a chain, kill its process group (`pkill -g`), not only the script. A run whose errors are mostly `FileNotFoundError` under a tmp path is run again, not judged.
+
+## 2026-12-23: a second whole build in the same work folder reads the first one's files (#525)
+
+QA ran netlify_build.sh twice with one `OGL_WORK_DIR` to test same-day reuse. Run 2 found run 1's Stortinget files in the work folder, started no job, and printed run 1's old log lines, so it looked as if Stortinget was asked again. QA misread this as "asked again, as designed".
+
+Check: to test reuse across builds, keep `OGL_STORE_DIR` and give each run a **new** `OGL_WORK_DIR`, as Netlify does. Read each `[store]` line against the run's own timestamps before saying what it means.
