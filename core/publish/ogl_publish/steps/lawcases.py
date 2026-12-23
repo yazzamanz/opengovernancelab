@@ -25,7 +25,8 @@ index or count is made per person.
 documented, so such a count is empty here and the page says that Stortinget gives no count. It is never read as
 "nobody" and never as "everybody".
 
-**The consultation is not here.** The government's consultation pages are not read in a build yet.
+**The consultation is not here.** No source says which of the ministries' consultations led to which proposal. The
+committees' own hearings are in ``steps/hearings.py``.
 """
 
 from __future__ import annotations
@@ -111,6 +112,11 @@ def records_sha256(path: str | Path) -> str:
     for record in _lines(path):
         digest.update(json.dumps({k: v for k, v in record.items() if k != "provenance"}, sort_keys=True, ensure_ascii=False).encode("utf-8") + b"\n")
     return digest.hexdigest()
+
+
+def read_on(path: str | Path) -> str | None:
+    """The day Stortinget was read, in UTC: the earliest among the records. The page shows it, so it is a part of the build."""
+    return min((record["provenance"]["retrieved_at"][:10] for record in _lines(path)), default=None)
 
 
 def _count(value: Any) -> int | None:

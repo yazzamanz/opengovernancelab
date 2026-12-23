@@ -24,6 +24,13 @@ from ogl_publish.portal import page as portal_page
 from test_publish import FORM, LAW, R1, REG, S1, S2, make_build, small_graph
 
 ROOT = Path(__file__).resolve().parents[1]
+# Text outside the sections (issue #515): before the first section of the law, after its first, a heading with nothing under it, and a list held back.
+OUTSIDE = [{"id": f"outside_text:{document}:{anchor}", "type": "outside_text", "law_id": document, "ordinal": n, "after_sections": after, "title": title, "headings_above": above,
+            "part": 1, "text": words, "tables": int(bool(words and "|" in words)), "source_anchor": anchor, **more}
+           for document, n, anchor, after, title, above, words, more in (
+               (LAW, 1, "dokument", 0, None, [], "Kunngjort i dag.", {}), (LAW, 2, "vedlegg-1", 1, "Vedlegg 1", [], "Satser:\nVare | Kroner",
+                {"lovdata_url": "https://lovdata.no/lov/2001-01-01-1/KAPITTEL_9", "lovdata_url_built_by": "connector"}),
+               (LAW, 3, "vedlegg-1-1", 1, "Del A", ["Vedlegg 1"], None, {}), (REG, 1, "vedlegg-1", 1, "Vedlegg 1", [], None, {"withheld": "private_persons"}))]
 NODE = shutil.which("node")
 # Where Node is missing on a person's machine the tests are skipped. In CI they must run: a missing Node there fails.
 pytestmark = pytest.mark.skipif(NODE is None and not os.environ.get("CI"), reason="node is needed to run the page's reader")
@@ -64,6 +71,7 @@ def both(tmp_path_factory) -> tuple[Path, Api]:
                            "eli": "https://lovdata.no/eli/lov/1999/01/01/9", "lov_id": "1999-01-01-9"})
     next(e for e in graph["edges"] if e["id"] == "edge:HENVISER_TIL:2")["own_section_number"] = "1"   # a marked link (issue #313)
     next(e for e in graph["edges"] if e["id"] == "edge:HENVISER_TIL:4").update({"from": REG, "to": S2, "place": "remarks"})   # issue #312
+    graph["nodes"] = [n for n in graph["nodes"] if n["type"] != "outside_text"] + OUTSIDE
     database = load(make_build(tmp, graph).write(tmp / "builds"), tmp / "served")
     export(database, tmp / "dist")
     return tmp / "dist", Api(database)
@@ -73,6 +81,7 @@ REQUESTS: list[tuple[str, dict]] = [
     (f"/documents/{LAW}", {}),
     (f"/documents/{LAW}/sections", {"limit": 200}),
     (f"/documents/{LAW}/referred-by", {"limit": 200}),
+    (f"/documents/{LAW}/outside-texts", {"limit": 200}), *((f"/outside-texts/{t['id']}", {}) for t in OUTSIDE),
     (f"/documents/{LAW}/eu-acts", {"limit": 200}),
     (f"/documents/{REG}/eu-acts", {"limit": 200}),
     (f"/sections/{S1}", {}),
@@ -91,13 +100,16 @@ REQUESTS: list[tuple[str, dict]] = [
     (f"/documents/{LAW}/changes", {}),
     (f"/documents/{LAW}/origin", {}), (f"/documents/{REG}/origin", {}),
     ("/service-types", {}), ("/service-types/service_type:proving", {}), ("/service-types/service_type:gammel-proving", {}),
+    ("/build-basis", {}), ("/service-types/service_type:proving/build-basis", {}), ("/service-types/service_type:gammel-proving/build-basis", {}),
     (f"/sections/{S2}/service-types", {}), (f"/sections/{R1}/service-types", {}),
     ("/explore", {}),
     ("/catalogue-services", {"limit": 200}), ("/catalogue-services", {"limit": 1, "after": "1"}), ("/catalogue-services", {"authority": "Prøvingsetaten", "limit": 200}),
+    ("/regelide-services", {}), (f"/sections/{S1}/regelide-services", {}), (f"/sections/{R1}/regelide-services", {}), (f"/sections/{S2}/regelide-services", {}),
     ("/service-areas", {}), ("/service-areas/service_area:proving", {}), ("/service-areas/service_area:proving/kommuner", {"limit": 200}),
     ("/service-areas/service_area:proving/kommuner", {"line": "cost:proving-annet", "limit": 1, "after": "1"}),
     (f"/sections/{S2}/service-areas", {}), (f"/sections/{S1}/service-areas", {}),
     ("/law-decisions", {"limit": 200}), ("/law-decisions/vedtak-201920-132", {}), ("/law-decisions/vedtak-201920-140", {}),
+    ("/hearings", {}),
     ("/changes", {"limit": 200}),
     (f"/sections/{S1}/eu-acts", {}),
     (f"/sections/{R1}/eu-acts", {}),
@@ -118,6 +130,9 @@ def test_the_reader_gives_what_the_api_gives(both):
         assert answer["ok"], (route, answer)
         mine, theirs = answer["body"], from_api(api, route, params)
         assert mine["build"] == theirs["build"] and mine["caveats_nb"], route
+        assert len(mine["caveats_nb_short"]) == len(mine["caveats_nb"]) and all(s and len(s.split()) <= 20 for s in mine["caveats_nb_short"]), route
+        if mine["caveats"] == theirs["caveats"]:
+            assert mine["caveats_nb_short"] == theirs["caveats_nb_short"], route
         if route.endswith("duties"):   # candidates: the rows, and that each answer says they are unreviewed and what was measured
             assert mine["data"] == theirs["data"] and mine["data"], route
             assert (mine["caveats"], mine["caveats_nb"], mine["provenance"], mine["statements"]) == (theirs["caveats"], theirs["caveats_nb"], theirs["provenance"], theirs["statements"]), route
@@ -136,13 +151,13 @@ def test_the_reader_gives_what_the_api_gives(both):
             if route.endswith(f"{LAW}/forms"):
                 assert (mine["page"]["links"], mine["page"]["forms"]) == (theirs["page"]["links"], theirs["page"]["forms"])
             continue
-        if "service-types" in route or route in ("/catalogue-services", "/explore"):   # the whole answer, with the catalogue's totals
+        if "service-types" in route or "regelide" in route or route in ("/catalogue-services", "/explore", "/build-basis"):   # the whole answer, with the catalogue's totals
             assert all(mine.get(k) == theirs.get(k) for k in ("data", "caveats", "caveats_nb", "provenance", "statements", "page")), (route, params)
             continue
         if "service-areas" in route:   # the whole answer: the links, the figures, what the answer says of itself, and the page of a line's kommuner
             assert all(mine.get(k) == theirs.get(k) for k in ("data", "caveats", "caveats_nb", "provenance", "statements", "page")), (route, params)
             continue
-        if route.endswith("/origin") or route.startswith("/law-decisions"):   # the whole answer, also when it is "nothing here"
+        if route.endswith("/origin") or route == "/hearings" or route.startswith("/law-decisions"):   # the whole answer, also when it is "nothing here"
             assert all(mine.get(k) == theirs.get(k) for k in ("data", "caveats", "caveats_nb", "provenance", "statements")), route
             if route == "/law-decisions":
                 assert all(mine["page"][k] == theirs["page"][k] for k in ("sessions_read", "law_decisions", "next_after")), route
@@ -187,6 +202,17 @@ def test_word_search_finds_the_same_sections_as_the_api_with_and_without_a_star(
     assert len(by_query["kommun*"]["body"]["data"]) == 5 and len(by_query["finnesikke"]["body"]["data"]) == 0
 
 
+def test_each_caveat_the_reader_makes_for_a_search_has_its_short_form(both):
+    """Issue #415: the sentences the reader writes itself (the sign §, a list that was cut) carry a short form too."""
+    folder, _ = both
+    answers, _ = run_reader(folder, [("/search", {"q": "kommun* §", "limit": 1}), ("/search", {"q": "lov", "in": "document", "limit": 1})])
+    assert any("are shown" in c for c in answers[0]["body"]["caveats"] + answers[1]["body"]["caveats"])
+    for answer in answers:
+        body = answer["body"]
+        assert len(body["caveats_nb_short"]) == len(body["caveats"])
+        assert all(s and s != en and len(s.split()) <= 20 for s, en in zip(body["caveats_nb_short"], body["caveats"])), body["caveats_nb_short"]
+
+
 def test_the_static_search_says_what_the_api_says_of_language_and_names_no_answer(both):
     """Issue #124: the page's reader gives the language caveat as the API does, for sections and titles; with no hits the page
     says so plainly and suggests nothing from outside the index."""
@@ -200,7 +226,7 @@ def test_the_static_search_says_what_the_api_says_of_language_and_names_no_answe
     assert any("is not searched for" in c for c in answers[0]["body"]["caveats"])          # the word index's own limit, for sections
     assert not any("is not searched for" in c for c in answers[1]["body"]["caveats"])      # titles are not read from the word index
     page = portal_page(ROOT / "site" / "portal")
-    assert "Ingen treff. Søket finner ord slik de er skrevet i teksten, på bokmål eller nynorsk, og gjetter ikke på andre former." in page
+    assert "Ingen treff. Søket i lovteksten finner ord slik de er skrevet der, på bokmål eller nynorsk, og gjetter ikke på andre former." in page
     assert "Søket finner ord slik de er skrevet, på bokmål eller nynorsk som i teksten." in page
 
 
@@ -336,7 +362,7 @@ def test_the_lab_and_the_page_for_a_kommune_say_what_they_are_and_work_nothing_o
     """What can be read from the source: both views are routed, the lab's percent is the reader's own, and a lower
     figure is not called a saving. The drafts are marked, and a card says when a part of it is out."""
     page = portal_page(ROOT / "site" / "portal")
-    assert 'name === "lab" ? (args.length ? labView(args.join("/")) : labHome())' in page and 'name === "kommune" ? kommuneView(args[0])' in page
+    assert 'name === "lab" ? (args.length ? labView(args[0], args.slice(1)) : labHome())' in page and 'name === "kommune" ? kommuneView(args[0])' in page
     assert 'link("lab/" + enc(s.id), "Prøv en endring i lovlaben")' in page                       # the way in from a section's page
     assert "Laben regner ikke ut hva en lovendring vil bety, og den foreslår ingen endring." in page
     assert "Prosenten er din egen. Dataene sier ikke om en endring i paragrafen endrer kostnaden, eller med hvor mye." in page
@@ -362,7 +388,7 @@ def test_a_view_can_be_taken_along_as_a_note_and_as_a_brief_for_the_readers_own_
 
     page = portal_page(ROOT / "site" / "portal")
     assert 'if (name && name !== "search" && name !== "assistant" && name !== "bidra" && name !== "om-dataene" && name !== "lover") takeAway(name);' in page and 'name === "assistant" ? assistantView()' in page
-    assert '"Kopier som notat"' in page and '"Til KI-assistenten din"' in page and '"Kopier utdrag og oppgave"' in page
+    assert '"Kopier kort notat"' in page and '"Kopier alt på siden"' in page and '"Til KI-assistenten din"' in page and '"Kopier utdrag og oppgave"' in page
     assert 'node.matches(".tag") ? " [" + inner.trim() + "] "' in page                    # "Ikke validert" goes along, in brackets
     assert 'const LEFT_OUT = "button, input, select, textarea, svg, label, script, .takeaway, .trail, .not-in-note, [hidden]"' in page
     assert "Behold merkingen [Ikke validert] når du gjengir noe som har den." in page and "Kall ikke et lavere tall en innsparing." in page
@@ -399,7 +425,7 @@ def test_the_role_is_a_lens_over_the_same_pages_and_hides_nothing():
     assert "rest = [...NOW.filter(c => !mine.includes(c)), REPORT]" in page and "taskGroups(rest, FIRST_THING[role])" in page and "mine.map(taskItem)" in page
     assert "Rollen setter oppgavene dine først. Alt annet står under, og ingenting er skjult. Valget ligger i din egen nettleser." in page
     assert 'localStorage.getItem("lovgraf." + key)' in page and "catch (error) { return kept[key] || null; }" in page     # a browser that keeps nothing holds the choice for the visit
-    assert "tjenestene prosjektet har lest ut av lovene (utkast, ikke validert)" in page and "tjenestene loven krever" not in page   # QA on PR 168
+    assert "Lovkravene er et utkast, ikke validert." in page and "tjenestene loven krever" not in page   # QA on PR 168
     used = set(re.findall(r'roles: \[([^\]]*)\]', page) and re.findall(r'"([a-z]+)"', " ".join(re.findall(r'roles: \[([^\]]*)\]', page))))
     assert used == {"kommuneleder", "utreder", "horingsinstans", "storting", "naering", "jurist", "skjemaeier"}   # every role has a task, and no task names a role that is not there
     assert "Kommuneleder · arbeidsflate" in page and "Det erstatter ikke kommunens egne systemer eller en juridisk vurdering." in page
@@ -411,14 +437,23 @@ def test_a_service_types_page_gives_the_laws_own_text_and_the_regulations_under_
     """What can be read from the source (the owner, 21 Dec 2026: the text describing the service and its rules was not to
     be found): the page of a service type quotes each section it is read from and lists what is issued under it."""
     page = portal_page(ROOT / "site" / "portal")
-    assert '"Lovteksten i paragrafene tjenesten er lest ut av"' in page and 'el("div", { class: "text" }, r.section.text)' in page
-    assert "Prosjektet har ikke skrevet om eller oppsummert noe." in page                      # the law's words, not the project's
+    assert '"Lovteksten i disse paragrafene"' in page and 'el("div", { class: "text" }, r.section.text)' in page
+    assert "Vi har ikke skrevet om eller kortet ned noe." in page                      # the law's words, not the project's
     # QA on PR 173: the heading claims no more than the page holds, and only a basis stated in a regulation's header is listed as one
-    assert "Krav til tjenesten kan også stå i andre paragrafer og i forskrifter som ikke vises her." in page and "Hva loven sier om tjenesten" not in page and "kravene til tjenesten står" not in page
-    assert "under.filter(issuedUnder)" in page and "Forskrifter som oppgir paragrafen som hjemmel (" in page
+    assert "Det kan stå krav til tjenesten i andre paragrafer og forskrifter også. De vises ikke her." in page and "Hva loven sier om tjenesten" not in page and "kravene til tjenesten står" not in page
+    assert "under.filter(issuedUnder)" in page and "Forskrifter som er gitt med hjemmel i denne paragrafen (" in page
     assert "Det kan være en omtale av paragrafen og ikke bestemmelsens egen hjemmel:" in page
     assert "rundskriv og veiledere, som ofte sier mest om hvordan kravene skal forstås. " in page                              # and what of them is read in: test_rundskriv_comments_portal.py
     assert '"Les lovteksten")' in page and "Les lovteksten og kravene" not in page                                               # the way in from the kommune page
+
+
+def test_a_service_types_page_opens_with_what_the_service_is_and_marks_a_text_ai_wrote():
+    """Issue #450: the description stands right under the name, before who gets the service; AI's mark stands beside AI's words."""
+    services = (ROOT / "site" / "portal" / "src" / "services.js").read_text("utf-8")
+    view = services[services.index("function serviceTypeView"):]
+    assert view.index('t.label),\n    typeDescription(t.description)') < view.index('"For: " + t.recipients')
+    block = services[services.index("const wordsOfAI"):services.index("// A service a kommune has registered")]
+    assert 'd.source_type === "model" ? wordsOfAI(d)' in block and "describedBy(p.sections[0])" in block   # rendered in tests/test_service_guides.py
 
 
 def test_a_service_types_page_lists_the_rest_of_each_chapter_without_giving_it_a_role():
@@ -429,7 +464,7 @@ def test_a_service_types_page_lists_the_rest_of_each_chapter_without_giving_it_a
     assert '"Resten av kapitlene paragrafene står i"' in block and "chapterBlock(t)," in page
     assert "De andre har ingen rolle fra prosjektet; les teksten selv." in block
     assert '"Ikke med her: paragrafene utenfor kapitlene som er listet nedenfor ("' in page   # the note above no longer says the whole rest of the law is left out
-    assert 's.basis_roles.length ? el("span", { class: "tag", style: "margin-left:8px" }, "lest som "' in block   # a role only where the draft gives one
+    assert 's.basis_roles.length ? el("span", { class: "tag", style: "margin-left:8px" }, "handler om "' in block   # a role only where the draft gives one
     assert 'c.outside_chapters ? "paragrafene som ikke står i et kapittel"' in block and "Uten kapittel" not in block
 
 
@@ -502,3 +537,39 @@ def test_a_folder_without_the_outside_counts_still_gives_the_duty_candidates(bot
     for answer in (law, regulation):
         assert answer["ok"], answer
         assert answer["body"]["data"] and answer["body"]["page"]["outside_counts"] == []
+
+
+def test_the_texts_outside_the_sections_are_the_apis_and_their_words_are_fetched_only_when_asked_for(both):
+    folder, api = both
+    wanted = [(f"/documents/{LAW}/outside-texts", {"limit": 2}), (f"/documents/{LAW}/outside-texts", {"limit": 2, "after": "2"}), (f"/documents/{REG}/outside-texts", {}),
+              *((f"/outside-texts/{t['id']}", {}) for t in OUTSIDE)]
+    answers, _ = run_reader(folder, wanted)
+    for (route, params), answer in zip(wanted, answers):
+        theirs = from_api(api, route, params)
+        assert answer["ok"] and {k: answer["body"][k] for k in ("data", "caveats", "caveats_nb", "caveats_nb_short", "provenance", "statements")} == \
+               {k: theirs[k] for k in ("data", "caveats", "caveats_nb", "caveats_nb_short", "provenance", "statements")}, route
+        assert answer["body"].get("page") == theirs.get("page"), route
+    assert "text" not in answers[0]["body"]["data"][0] and [t["body"]["data"]["text"] for t in answers[3:]] == [t["text"] for t in OUTSIDE]
+    own = json.loads((folder / "data" / "doc" / "law-2001-01-01-1.json").read_text("utf-8"))
+    assert [t["id"] for t in own["outside_texts"]] == [t["id"] for t in OUTSIDE[:3]] and "Kroner" not in json.dumps(own)
+    assert api.answer("GET", "/v1/outside-texts/outside_text:law:2001-01-01-1:borte", "")[0] == 404
+    assert api.answer("GET", f"/v1/documents/{LAW}/outside-texts", "after=x")[0] == 400
+
+
+IN_ORDER = '((...x) => el("ul", {}, inOrder(...x)))'
+
+
+def test_the_laws_page_lists_the_texts_between_the_sections_where_the_source_has_them():
+    from test_rundskriv_comments_portal import find, render, text   # that module imports this one
+
+    def shown(sections, last):
+        return [(text(a), a["attrs"]["href"]) for a in find(render(IN_ORDER, {"__args": [sections, OUTSIDE[:3], last]}), "a")]
+
+    one, two = ({"id": f"section:x:{n}", "ordinal": n, "number": str(n), "title": "Navn", "referred_by": 0} for n in (1, 2))
+    names = [name for name, _ in shown([one, two], True)]
+    assert [n[:3] for n in names] == ["Tek", "§ 1", "Ved", "Del", "§ 2"]
+    assert [n[:3] for n, _ in shown([one], False)] == ["Tek", "§ 1"]                    # more sections follow: what stands after § 1 waits for them
+    assert [n[:3] for n, _ in shown([one], True)] == ["Tek", "§ 1", "Ved", "Del"]       # none follow: the rest stands at the end
+    assert [n for n, _ in shown([], True)] == ["Tekst uten overskrift", "Vedlegg 1", "Del A"]   # a document with no sections
+    assert shown([], True)[1][1] == "#section/outside_text%3Alaw%3A2001-01-01-1%3Avedlegg-1"
+    assert "Under: Vedlegg 1" in text(render(IN_ORDER, {"__args": [[], OUTSIDE[:3], True]}))

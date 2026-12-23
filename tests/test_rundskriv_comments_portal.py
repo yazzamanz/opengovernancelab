@@ -144,7 +144,7 @@ def test_the_section_shows_the_directorates_words_whole_with_source_date_and_lic
     row = body["data"][0]
     assert hrefs == [row["page_url"], row["section_url"]]
     assert "tolkning av en paragraf" not in words and "lesning av en paragraf" in words   # the caveat, in Norwegian
-    assert not [d for d in find(shown, "details") if not text(find(d, "summary")[0]).startswith("Les ")]   # a short comment is not folded (the fold of "Les dette først" is its own)
+    assert not [d for d in find(shown, "details") if not text(find(d, "summary")[0]).startswith(("Les ", "Kilde, "))]   # a short comment is not folded (the fold of "Les dette først" and of the source are their own)
 
 
 @needs_node
@@ -163,7 +163,7 @@ def test_a_long_comment_is_folded_and_never_shortened(built):
     long = "Første ledd. " + "Direktoratet mener dette. " * 120 + "Siste setning."
     body["data"][0]["comment"] = long
     shown = render("commentsBlock", body)
-    [fold] = [d for d in find(shown, "details") if not text(find(d, "summary")[0]).startswith("Les ")]   # not the fold of "Les dette først"
+    [fold] = [d for d in find(shown, "details") if not text(find(d, "summary")[0]).startswith(("Les ", "Kilde, "))]   # not the folds of "Les dette først" and of the source
     assert text(find(fold, "summary")[0]) == f"Vis hele kommentaren ({len(long):,} tegn)".replace(",", "\u00a0")
     assert [d["children"] for d in find(fold, "div") if d["attrs"].get("class") == "text"] == [[long]]
 
@@ -180,8 +180,8 @@ def test_the_laws_page_counts_its_commented_sections_and_links_each(built):
 
 def test_the_views_ask_for_the_comments_and_show_nothing_without_them():
     page = portal_page(ROOT / "site" / "portal")
-    assert 'api("/sections/" + enc(id) + "/comments").catch(() => null)' in page and "commented ? commentsBlock(commented) : null" in page
-    assert 'api("/documents/" + enc(id) + "/comments").catch(() => null)' in page and "commented ? commentedSections(commented) : null" in page
+    assert 'api("/sections/" + enc(id) + "/comments").catch(notThere)' in page and "commented ? commentsBlock(commented) : null" in page
+    assert 'api("/documents/" + enc(id) + "/comments").catch(notThere)' in page and "commented ? commentedSections(commented) : null" in page
     assert "const commented = comments && comments.data.length ? comments : null;" in page   # an empty list shows nothing
 
 
@@ -208,5 +208,5 @@ def test_a_service_types_page_says_which_rundskriv_the_build_has_read(request, f
 def test_a_service_types_page_asks_the_build_for_its_comments():
     page = portal_page(ROOT / "site" / "portal")
     view = page[page.index("async function serviceTypeView(id) {"):page.index("async function catalogueView() {")]
-    assert 'api("/sections/" + enc(b.section_id) + "/comments").catch(() => null)' in view
+    assert 'api("/sections/" + enc(b.section_id) + "/comments").catch(notThere)' in view
     assert "typeNotIncluded(read.map(r => r.basis), (t.chapters || []).length, read.map(r => r.comments).find(Boolean))" in view

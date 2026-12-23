@@ -155,7 +155,7 @@ def test_a_function_cannot_be_counted_twice(monkeypatch):
 
 def test_connector_writes_accounts(tmp_path):
     manifest = run_accounts(tmp_path, "2026-01-01", "2026-12-19T12:00:00Z", FakeSsb())
-    per_kommune = len(accounts.FUNCTIONS) * len(accounts.ARTS) + len(accounts.FINANCING)
+    per_kommune = len(accounts.FUNCTIONS) * len(accounts.ARTS) + len(accounts.FINANCING) + len(accounts.KEY_FIGURES)
     assert manifest["ok"] and manifest["records"] == 2 * per_kommune
     assert manifest["tables"]["12367"]["cells_expected_per_kommune"] == 128
     lines = (tmp_path / ACCOUNTS_FILE).read_text(encoding="utf-8").splitlines()
@@ -164,6 +164,27 @@ def test_connector_writes_accounts(tmp_path):
     assert json.loads((tmp_path / ACCOUNTS_MANIFEST).read_text())["klass_date"] == "2026-01-01"
     records = costs.kommune_costs([json.loads(l) for l in lines])
     assert len(records) == 2 and all(l["gross"] is not None for r in records for l in r["lines"])
+
+
+def test_key_figures_keep_every_year_beside_the_country_and_a_missing_year_is_not_zero(tmp_path):
+    run_accounts(tmp_path, "2026-01-01", "2026-12-19T12:00:00Z", FakeSsb())
+    rows = [json.loads(line) for line in (tmp_path / ACCOUNTS_FILE).read_text(encoding="utf-8").splitlines()]
+    for row in rows:   # SSB has no figure for the years before a kommune got its number
+        if row["table"] == costs.KEY_FIGURES_TABLE and row["region_code"] == "3101":
+            row["years"]["2024"] = None
+    records = {r["region_code"]: r for r in costs.kommune_costs(rows)}
+    assert set(costs.KEY_FIGURES.values()) == set(accounts.KEY_FIGURES)
+    assert records["3101"]["year"] == "2025"   # the accounts are still of one year
+    for figure in records["3101"]["key_figures"]:
+        assert figure["years"]["2024"]["value"] is None and figure["years"]["2024"]["country"] is not None and figure["years"]["2025"]["value"] is not None
+    assert costs.KEY_FIGURES_TABLE in records["0301"]["sources"] and records["0301"]["population"] is None
+
+
+def test_the_whole_kommune_is_every_age_once():
+    (record,) = costs.kommune_costs(barnehage("3101"), profile("3101", 2))
+    groups = {g["group_id"]: g["registered"] for g in record["population"]["groups"]}
+    assert groups[costs.WHOLE] == 212 and groups["group:age:80+"] == 52
+    assert sum(n for g, n in groups.items() if g != costs.WHOLE) == 210   # all but the children under one year
 
 
 def care(code):

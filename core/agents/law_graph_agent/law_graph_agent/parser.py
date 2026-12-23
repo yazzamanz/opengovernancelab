@@ -14,6 +14,7 @@ from bs4 import BeautifulSoup, NavigableString, Tag
 
 from .errors import InputError
 from .own_numbers import names_no_other_document
+from .private_persons import PRIVATE_PERSONS, is_about_private_persons
 from .validate import assert_valid, load_schema
 
 AGENT_NAME = "law_graph_agent"
@@ -759,6 +760,8 @@ class GraphBuilder:
         # each with every such link it was read from (issue #313). See mark_own_numbers.
         self.bare_links: dict[tuple[str, str, str], list[Tag]] = {}
         self._named_links: set[tuple[str, str, str]] = set()
+        self.sections_with_words_left_out: list[str] = []
+        self.in_sections: set[int] = set()  # id() of each element that is a section of the graph: what stands in no such element is outside_text
 
     def add_node(self, node: dict[str, Any], *, allow_existing: bool = False) -> str:
         node_id = str(node["id"])
@@ -1308,6 +1311,20 @@ def _section_addresses(soup: BeautifulSoup, articles: Iterable[Tag]) -> dict[int
     return {key: f"{base['href']}{refid}/{place}" for key, place in places.items() if shared[place] == 1}
 
 
+def _is_list(tag: Tag) -> bool:
+    return tag.name in {"ol", "ul"} or _has_class(tag, "listArticle") or _has_class(tag, "defaultList")
+
+
+def _strings_of(tag: Tag) -> Iterable[NavigableString]:
+    """The strings under ``tag``, without those in a footnote mark or a note, however deep it stands (issue #501)."""
+    for child in tag.children:
+        if isinstance(child, Tag):
+            if not _is_skipped(child):
+                yield from _strings_of(child)
+        elif type(child) is NavigableString:
+            yield child
+
+
 def _ledd_own_text(legal_p: Tag) -> str:
     """Text of a ledd excluding nested list items (space-join avoids glued continuations)."""
     parts: list[str] = []
@@ -1319,68 +1336,407 @@ def _ledd_own_text(legal_p: Tag) -> str:
             continue
         if not isinstance(child, Tag):
             continue
-        if child.name in {"ol", "ul"}:
+        if _is_list(child) or _is_skipped(child):
             continue
-        if _has_class(child, "listArticle") or _has_class(child, "defaultList"):
-            continue
-        if _is_skipped(child):
-            continue
-        piece = child.get_text(" ", strip=True)
-        if piece:
-            parts.append(piece)
+        parts.extend(piece for text in _strings_of(child) if (piece := text.strip()))
     return _norm_space(" ".join(parts))
 
 
-def _direct_legal_paragraphs(article: Tag) -> list[tuple[str, str, str | None, str | None]]:
-    """Return (text, kind, list_label, parent_ledd_key) for ledd and punkter.
+def _words_and_lists(node: Tag, *, spaced: bool = False) -> list[str | Tag]:
+    """The words of ``node`` and the lists in it, in the order they stand, with a space where a block begins or ends.
 
-    Includes direct-child ``legalP`` and ``numberedLegalP`` (nummer/ledd in NLOD).
+    Each ledd inside a point is a piece of its own, and so is a heading (issue #500); the cells of a table are not. With ``spaced`` the words are joined as ``_ledd_own_text`` joins them.
+    """
+    pieces: list[str | Tag] = []
+    words: list[str] = []
+
+    def flush() -> None:
+        text = _norm_space("".join(words))
+        words.clear()
+        if text:
+            pieces.append(text)
+
+    def walk(tag: Tag, in_table: bool = False) -> None:
+        for child in tag.children:
+            if isinstance(child, NavigableString):
+                words.append(f" {str(child).strip()} " if spaced else str(child))
+            elif isinstance(child, Tag) and not _is_skipped(child):
+                if child.name in {"ol", "ul"}:
+                    flush()
+                    pieces.append(child)
+                    continue
+                edge = " " if child.name in _BLOCK_TAGS or child.name in {"br", "th", "blockquote"} else ""
+                ledd = not spaced and not in_table and bool(set(child.get("class") or []) & _LINES_IN_A_POINT)
+                if ledd:
+                    flush()
+                words.append(edge)
+                walk(child, in_table or child.name == "table")
+                words.append(edge)
+                if ledd or (_has_class(child, "miscHeadline") and not spaced):
+                    flush()
+
+    walk(node)
+    flush()
+    return pieces
+
+
+def _points_of(items: Tag, ledd_key: str | None) -> list[tuple[str, str, str | None, str | None]]:
+    """The points of a list in reading order, each with its own words only (issue #471).
+
+    A point's own points follow it as blocks of their own. Words that stand after those are a block without a label.
+    A point that opens with a list has no words to carry its label, so the first point under it carries both ("1. a.").
+    """
+    blocks: list[tuple[str, str, str | None, str | None]] = []
+    for li in items.find_all("li", recursive=False):
+        value = li.get("data-name") or li.get("value")
+        label = str(value) if value is not None else None
+        for piece in _words_and_lists(li):
+            if isinstance(piece, Tag):
+                under = _points_of(piece, ledd_key)
+                if under and label is not None:
+                    text, kind, first, _ = under[0]
+                    under[0] = (text, kind, f"{label} {first}" if first else label, ledd_key)
+                    label = None
+                blocks.extend(under)
+            else:
+                blocks.append((piece, "punkt", label, ledd_key))
+                label = None
+    return blocks
+
+
+# The blocks of words in a point: each is a line.
+_LINES_IN_A_POINT = frozenset({"legalP", "numberedLegalP", "defaultP", "centeredP", "leddfortsettelse"})
+MARGIN_NUMBER = "nummer"  # the kind of a block in an article with its number in the margin
+OTHER_BLOCK = "avsnitt"  # the kind of a text block that the pack does not mark as a ledd or a point
+# Articles that only hold other blocks: text marked as changed, and a section of another act as it is to read.
+_HOLDS_BLOCKS = frozenset({"document-change", "change", "futureLegalArticle"})
+# Spans that stand as a line of their own beside blocks.
+_LINE_CLASSES = frozenset({"data-marginOriginalId", "miscHeadline", "futureLegalArticleHeader", "futuretitle"})
+_NOT_COMPARED_RE = re.compile(r"\s+|[–—*-]")
+
+
+def _is_ledd(tag: Tag) -> bool:
+    return tag.name == "article" and (_has_class(tag, "legalP") or _has_class(tag, "numberedLegalP"))
+
+
+def _ledd_blocks(tag: Tag, ledd_key: str) -> list[tuple[str, str, str | None, str | None]]:
+    """A ledd in reading order: its words, the points of each list where the list stands, and the words after a list.
+
+    Words after a list are of kind ``fortsettelse``: they belong to the ledd and are not a new one (issue #487).
+    """
+    if not tag.find(["ol", "ul"]):
+        text = _ledd_own_text(tag) or _text_of(tag)
+        return [(text, "ledd", None, None)] if text else []
+    blocks: list[tuple[str, str, str | None, str | None]] = []
+    kind, parent = "ledd", None
+    for piece in _words_and_lists(tag, spaced=True):
+        if isinstance(piece, Tag):
+            blocks.extend(_points_of(piece, ledd_key))
+        else:
+            blocks.append((piece, kind, None, parent))
+            kind, parent = "fortsettelse", ledd_key
+    return blocks
+
+
+def _with_whole_ledd(blocks: Iterable[tuple[str, str, str | None, str | None]]) -> list[tuple[str, str]]:
+    """The blocks as (text, kind), each ledd as one text with its words after a list: what the readers of conditions and references read."""
+    whole: list[tuple[str, str]] = []
+    ledd = -1
+    for text, kind, *_ in blocks:
+        if kind == "fortsettelse" and ledd >= 0:
+            whole[ledd] = (f"{whole[ledd][0]} {text}", "ledd")
+            continue
+        if kind == "ledd":
+            ledd = len(whole)
+        whole.append((text, "ledd" if kind == "fortsettelse" else kind))
+    return whole
+
+
+def _margin_point_blocks(tag: Tag) -> list[tuple[str, str, str | None, str | None]]:
+    """An article with its number in the margin ("1.1."): a ``nummer`` with that number, each block in it a line of its own (issue #488).
+
+    The ledd in it stand inside the number, as in "nr. 1.1 andre ledd". They are not ledd of the section, so the kind is one of its own.
+    """
+    number = tag.find("span", class_="data-marginOriginalId", recursive=False)
+    label = _text_of(number) or None if number else None
+    blocks: list[tuple[str, str, str | None, str | None]] = []
+    for part in _runs(tag):
+        if part is number or (isinstance(part, Tag) and _is_skipped(part)):
+            continue
+        for piece in [part] if isinstance(part, str) or part.name in {"ol", "ul"} else _words_and_lists(part):
+            under = _points_of(piece, None) if isinstance(piece, Tag) else [(piece, MARGIN_NUMBER, None, None)]
+            if under and label is not None:
+                text, _, first, _ = under[0]
+                under[0] = (text, MARGIN_NUMBER, f"{label} {first}" if first else label, None)
+                label = None
+            blocks.extend(under)
+    return blocks or ([(label, MARGIN_NUMBER, None, None)] if label else [])
+
+
+def _runs(tag: Tag) -> list[str | Tag]:
+    """What stands right under ``tag``: each block, and the running words between blocks as one text."""
+    found: list[str | Tag] = []
+    words: list[str] = []
+    for child in [*tag.children, None]:
+        if isinstance(child, Tag) and _is_skipped(child):
+            continue
+        apart = child is None or (isinstance(child, Tag) and (child.name in _BLOCK_TAGS or child.name in {"blockquote", "footer"} or bool(set(child.get("class") or []) & _LINE_CLASSES)))
+        if not apart:
+            words.append(" " if isinstance(child, Tag) and child.name == "br" else _raw_words(child))
+            continue
+        text = _norm_space("".join(words))
+        words.clear()
+        if text:
+            found.append(text)
+        if child is not None:
+            found.append(child)
+    return found
+
+
+def _raw_words(node: Tag | NavigableString) -> str:
+    if isinstance(node, Tag):
+        return "" if _is_skipped(node) else "".join(_raw_words(child) for child in node.children)
+    return str(node) if type(node) is NavigableString else ""
+
+
+def _is_own_heading(tag: Tag) -> bool:
+    """The heading of the section, or of a part under it: it is the title of a node and not a line of the text."""
+    return _has_class(tag, "legalArticleHeader") or (
+        tag.parent is not None and tag.parent.name == "section" and (bool(re.match(r"^h[1-6]$", tag.name)) or _is_div_heading(tag))
+    )
+
+
+def _section_blocks(section: Tag, *, act: bool = False) -> list[tuple[str, str, str | None, str | None]]:
+    """Every text block under a section as (text, kind, list_label, parent_ledd_key), in the order of the source (issue #488).
+
+    What the pack marks as a ledd is a ``ledd``; so is a ``defaultP`` in an act without section markup (``act``), where the
+    pack marks nothing better. Any other block is an ``avsnitt``: it is read, whatever its markup, and not counted as a ledd.
     """
     blocks: list[tuple[str, str, str | None, str | None]] = []
     ledd_index = 0
-    for child in article.children:
-        if not isinstance(child, Tag):
-            continue
-        if _is_skipped(child):
-            continue
-        is_ledd = child.name == "article" and (
-            _has_class(child, "legalP") or _has_class(child, "numberedLegalP")
-        )
-        if is_ledd:
-            ledd_index += 1
-            ledd_key = f"ledd-{ledd_index}"
-            text = _ledd_own_text(child) or _text_of(child)
-            if text:
-                blocks.append((text, "ledd", None, None))
-            for li in child.find_all("li", recursive=True):
-                label = li.get("data-name") or li.get("value")
-                list_article = li.find("article", class_="listArticle")
-                target = list_article or li
-                legal_p = target.find("article", class_="legalP") if isinstance(target, Tag) else None
-                punkt_text = _text_of(legal_p or target)
-                if punkt_text:
-                    blocks.append((punkt_text, "punkt", str(label) if label is not None else None, ledd_key))
-        elif child.name == "article" and _has_class(child, "document-change"):
-            # Consolidated NLOD often wraps in-force text in document-change/change/legalP.
-            for legal_p in child.find_all("article", class_=True):
-                if not _has_class(legal_p, "legalP") and not _has_class(legal_p, "numberedLegalP"):
-                    continue
-                if any(
-                    isinstance(p, Tag) and _has_class(p, "changesToParent")
-                    for p in legal_p.parents
-                ):
-                    continue
+
+    def read(parent: Tag) -> None:
+        nonlocal ledd_index
+        for part in _runs(parent):
+            if isinstance(part, str):
+                blocks.append((part, OTHER_BLOCK, None, None))
+            elif _is_own_heading(part):
+                continue
+            elif part.name in {"ol", "ul"}:
+                blocks.extend(_points_of(part, None))
+            elif _is_ledd(part) or (act and _has_class(part, "defaultP")):
                 ledd_index += 1
-                text = _ledd_own_text(legal_p) or _text_of(legal_p)
-                if text:
-                    blocks.append((text, "ledd", None, None))
-        elif child.name in {"ol", "ul"}:
-            for li in child.find_all("li", recursive=False):
-                label = li.get("data-name") or li.get("value")
-                text = _text_of(li)
-                if text:
-                    blocks.append((text, "punkt", str(label) if label is not None else None, None))
+                blocks.extend(_ledd_blocks(part, f"ledd-{ledd_index}"))
+            elif _has_class(part, "marginIdArticle"):
+                blocks.extend(_margin_point_blocks(part))
+            elif part.name in {"section", "div", "blockquote", "footer"} or set(part.get("class") or []) & _HOLDS_BLOCKS:
+                read(part)
+            elif _has_class(part, "leddfortsettelse") and ledd_index:
+                blocks.extend(_other_blocks(part, "fortsettelse", f"ledd-{ledd_index}"))
+            else:
+                blocks.extend(_other_blocks(part))
+
+    read(section)
     return blocks
+
+
+def _text_for_references(article: Tag) -> list[str]:
+    """The text of a section that references are read from: its ledd, its lists, and those in a changed text.
+
+    The other blocks are left out. Many quote or name the sections of another act, or have a heading such as "§ 7.1.", and
+    the reader of citations would take those numbers for sections of this document (issue #494). A link in them is read all the same.
+    """
+    def outermost(parent: Tag) -> Iterable[Tag]:
+        for child in parent.children:
+            if isinstance(child, Tag) and not _is_skipped(child):
+                if child.name in {"ol", "ul"} or _is_ledd(child):
+                    yield child
+                elif parent is not article or _has_class(child, "document-change"):
+                    yield from outermost(child)
+
+    return [text for part in outermost(article)
+            for text, _ in _with_whole_ledd(_ledd_blocks(part, "ledd") if part.name == "article" else _points_of(part, None))]
+
+
+def _other_blocks(tag: Tag, kind: str = OTHER_BLOCK, ledd_key: str | None = None) -> list[tuple[str, str, str | None, str | None]]:
+    """A block that is no ledd of its own: its words, and the points of the lists in it."""
+    return [
+        block
+        for piece in _words_and_lists(tag)
+        for block in (_points_of(piece, ledd_key) if isinstance(piece, Tag) else [(piece, kind, None, ledd_key)])
+    ]
+
+
+def _act_blocks(section: Tag) -> list[tuple[str, str, str | None, str | None]]:
+    """The text blocks of a part of an act that has no section markup, without those that only show that something is left out."""
+    return [block for block in _section_blocks(section, act=True) if block[1] in {"punkt", MARGIN_NUMBER} or block[0] not in {"– – –", "- - -"}]
+
+
+def _signs(text: str) -> str:
+    return _NOT_COMPARED_RE.sub("", unescape(text))
+
+
+def _source_signs(section: Tag) -> str:
+    """The words under a section as they stand in the file, with the number of each point: no spaces, dashes or Lovdata's notes.
+
+    It knows no kind of block, so a block the readers above do not know is in it all the same.
+    """
+    found: list[str] = []
+
+    def walk(tag: Tag) -> None:
+        for child in tag.children:
+            if isinstance(child, Tag):
+                if _is_skipped(child) or _is_own_heading(child):
+                    continue
+                if child.name == "li":
+                    found.append(str(child.get("data-name") or child.get("value") or ""))
+                walk(child)
+            elif type(child) is NavigableString:
+                found.append(str(child))
+
+    walk(section)
+    return _signs("".join(found))
+
+
+def _leaves_words_out(section: Tag, blocks: Iterable[tuple[str, str, str | None, str | None]]) -> bool:
+    """Is a word of the section missing in its blocks, or out of its order?
+
+    Signs the blocks have and the source does not are let through: some readers keep a footnote mark (issue #501).
+    """
+    read = iter(_signs("".join(f"{label or ''}{text}" for text, _, label, _ in blocks)))
+    return not all(sign in read for sign in _source_signs(section))
+
+
+_ROW = "\ue000"  # stands where a table row begins until the lines are written; a sign no text has
+
+
+def _is_heading_of_section(tag: Tag) -> bool:
+    return isinstance(tag, Tag) and _is_own_heading(tag) and not _has_class(tag, "legalArticleHeader")
+
+
+def _outside_signs(main: Tag, in_sections: set[int]) -> str:
+    """The words of a document that stand in no section of the graph, as they are in the file, headings and all.
+
+    Left out are the document's own title and a heading over sections: those are the titles of other nodes. It knows no kind
+    of block and nothing of how the text is divided, so what the reader below does not know is in it all the same.
+    """
+    found: list[str] = []
+
+    def walk(tag: Tag) -> None:
+        for child in tag.children:
+            if isinstance(child, Tag):
+                if _is_skipped(child) or id(child) in in_sections or (tag is main and child.name == "h1"):
+                    continue
+                if _is_heading_of_section(child) and any(id(e) in in_sections for e in tag.find_all(["article", "section"])):
+                    continue
+                if child.name == "li":
+                    found.append(str(child.get("data-name") or child.get("value") or ""))
+                walk(child)
+            elif type(child) is NavigableString:
+                found.append(str(child))
+
+    walk(main)
+    return _signs("".join(found))
+
+
+def _outside_texts(soup: BeautifulSoup, in_sections: set[int], document_id: str) -> tuple[list[dict[str, Any]], bool]:
+    """The text of a document that stands outside its sections, as nodes in the order of the source, and whether a word is left out (issue #515).
+
+    That is annexes, EU acts, remarks, and words before, between or after the sections. One node is the text that stands together
+    under one heading: a heading or a section that comes between divides it. A heading with nothing under it is a node with no text.
+    ``after_sections`` says how many of the document's sections come before it. The words are compared with the file.
+
+    A text about private persons (``private_persons``) is not carried: its node has ``withheld`` and no text. It is compared all the same.
+    A table has one line per row, with " | " between the cells. The file's tree is taken apart here, so this is read last.
+    """
+    main = soup.find("main", class_="documentBody")
+    if main is None:
+        return [], False
+    in_file = _outside_signs(main, in_sections)
+    containers = [main, *(s for s in main.find_all("section") if id(s) not in in_sections)]
+    addresses = _section_addresses(soup, containers[1:])
+    over_sections = {id(c): any(id(e) in in_sections for e in c.find_all(["article", "section"])) for c in containers}
+    # (the element, the elements above it, sections before, the parts of its text)
+    runs: list[tuple[Tag, list[Tag], int, list[Any]]] = []
+    titles: dict[int, str] = {}
+    seen = 0
+
+    def walk(container: Tag, above: list[Tag]) -> None:
+        nonlocal seen
+        titles[id(container)] = " ".join(str(w) for h in container.children if _is_heading_of_section(h) for w in _words_and_lists(h))
+        parts: list[Any] = []
+        first = len(runs), seen
+
+        def end() -> None:
+            if any(_signs(_raw_words(part)) for part in parts):
+                runs.append((container, above, seen, list(parts)))
+            parts.clear()
+
+        def read(tag: Tag) -> None:
+            nonlocal seen
+            for part in list(tag.children):
+                if not isinstance(part, Tag):
+                    parts.append(part)
+                elif _is_skipped(part) or _is_heading_of_section(part) or (tag is main and part.name == "h1"):
+                    continue
+                elif id(part) in in_sections:
+                    end()
+                    seen += 1 + sum(1 for e in part.find_all(["article", "section"]) if id(e) in in_sections)
+                elif part.name == "section":
+                    end()
+                    walk(part, [*above, container])
+                elif part.find(lambda e: e.name == "section" or id(e) in in_sections):
+                    read(part)  # a block that only holds sections
+                else:
+                    parts.append(part)
+
+        read(container)
+        end()
+        if titles[id(container)] and first == (len(runs), seen):
+            runs.append((container, above, seen, []))
+
+    walk(main, [])
+    nodes: list[dict[str, Any]] = []
+    said: list[str] = []
+    told: set[int] = set()
+    times: Counter[str] = Counter()
+    for container, above, before, parts in runs:
+        holder = soup.new_tag("div")
+        for part in parts:
+            holder.append(part.extract())
+        for note in [e for e in holder.find_all(True) if _is_skipped(e)]:
+            note.extract()  # footnote marks and notes on changes, wherever they stand
+        holder.smooth()  # the words on each side of a mark are one text again, with no space put between them
+        for point in holder.find_all("li"):
+            number = point.get("data-name") or point.get("value")
+            if number and not _raw_words(point).strip():  # a point to fill in, or taken out: its number is all it says
+                point.string = str(number)
+                del point["data-name"], point["value"]
+        tables = holder.find_all("table")
+        for row in holder.find_all("tr"):
+            row.insert(0, NavigableString(_ROW))
+            for cell in row.find_all(["td", "th"], recursive=False)[1:]:
+                cell.insert_before(NavigableString(" | "))
+        blocks = _section_blocks(holder)
+        lines = [line.strip() for words, _, label, _ in blocks for line in (f"{label} {words}" if label else words).split(_ROW)]
+        text = "\n".join(line for line in lines if line.strip(" |"))
+        anchor = container.get("id") or next((p["id"] for p in container.parents if isinstance(p, Tag) and p.get("id")), None) or "dokument"
+        times[anchor] += 1
+        address = addresses.get(id(container))
+        nodes.append({
+            "id": f"outside_text:{document_id}:{_slug(anchor)}" + (f"--{times[anchor]}" if times[anchor] > 1 else ""),
+            "type": "outside_text", "law_id": document_id, "ordinal": len(nodes) + 1, "after_sections": before,
+            "title": titles[id(container)] or None, "headings_above": [titles[id(e)] for e in above if titles[id(e)]], "part": times[anchor], "text": text or None, "tables": len(tables),
+            "source_anchor": container.get("id"),
+            **({"lovdata_url": address, "lovdata_url_built_by": "connector"} if address else {}),
+        })
+        if is_about_private_persons(titles[id(container)], text, len(tables), nodes[-1]["id"]):
+            nodes[-1].update(text=None, tables=0, withheld=PRIVATE_PERSONS)
+        # each heading once, where it first stands; one over sections is no part of what is compared
+        said += [titles[id(e)] for e in [*above, container] if id(e) not in told and not over_sections[id(e)]]
+        told.update(id(e) for e in [*above, container])
+        said.append(text)
+    return nodes, _signs("".join(said)).replace("|", "") != in_file.replace("|", "")
 
 
 def _extract_conditions(builder: GraphBuilder, parent_id: str, texts: Iterable[str]) -> None:
@@ -2541,12 +2897,14 @@ def _parse_nlod(
         if span:
             builder.nodes[-1]["number_first"], builder.nodes[-1]["number_last"] = span
         article_section_ids.append(section_id)
+        builder.in_sections.add(id(article))
         builder.add_edge("CONTAINS", chapter_id, section_id)
 
-        blocks = _direct_legal_paragraphs(article)
+        blocks = _section_blocks(article)
+        if _leaves_words_out(article, blocks):
+            builder.sections_with_words_left_out.append(section_id)
         ledd_ids: dict[str, str] = {}
         paragraph_ids: list[str] = []
-        block_texts: list[str] = []
         ordinal = 0
         for text, kind, label, parent_ledd in blocks:
             ordinal += 1
@@ -2561,7 +2919,6 @@ def _parse_nlod(
             }
             builder.add_node(node)
             paragraph_ids.append(paragraph_id)
-            block_texts.append(text)
             if kind == "ledd":
                 ledd_ids[f"ledd-{len(ledd_ids) + 1}"] = paragraph_id
                 builder.add_edge("CONTAINS", section_id, paragraph_id)
@@ -2570,7 +2927,7 @@ def _parse_nlod(
             else:
                 builder.add_edge("CONTAINS", section_id, paragraph_id)
 
-        _extract_conditions(builder, section_id, [t for t, k, *_ in blocks if k == "ledd"])
+        _extract_conditions(builder, section_id, [text for text, kind in _with_whole_ledd(blocks) if kind == "ledd"])
 
         anchors = [
             a
@@ -2581,7 +2938,7 @@ def _parse_nlod(
             )
         ]
         # Join only when "oppheves" is split from its lov/forskrift target across blocks.
-        relation_texts = list(block_texts)
+        relation_texts = _text_for_references(article)
         needs_oppheves_join = any(
             re.search(r"\boppheves\b", t, re.I)
             and not re.search(
@@ -2589,10 +2946,10 @@ def _parse_nlod(
                 t,
                 re.I,
             )
-            for t in block_texts
+            for t in relation_texts
         )
-        if needs_oppheves_join and len(block_texts) > 1:
-            relation_texts.append(" ".join(block_texts))
+        if needs_oppheves_join and len(relation_texts) > 1:
+            relation_texts.append(" ".join(relation_texts))
         _extract_structure_refs(
             builder,
             section_id,
@@ -2611,20 +2968,18 @@ def _parse_nlod(
                 continue
             heading = section.find(re.compile(r"^h[1-6]$"))
             heading_text = _text_of(heading) if heading else (section.get("data-name") or "")
-            legal_ps = [
-                p
-                for p in section.find_all("article", recursive=True)
-                if isinstance(p, Tag)
-                and (_has_class(p, "legalP") or _has_class(p, "defaultP"))
-                and not _is_skipped(p)
-            ]
-            blocks = []
-            for p in legal_ps:
-                text = _text_of(p)
-                if text and text not in {"– – –", "- - -"}:
-                    blocks.append(text)
-            if not blocks:
+            parts = _act_blocks(section)
+            if not parts:
+                if _source_signs(section):
+                    builder.sections_with_words_left_out.append(f"section:{lov_id}:{_slug(section.get('id') or heading_text)}")
                 continue
+            # References are read from the running words, lists and all: "Følgende forskrifter oppheves:" needs what follows it.
+            running = [
+                _text_of(p)
+                for p in section.find_all("article")
+                if (_has_class(p, "legalP") or _has_class(p, "defaultP")) and not _is_skipped(p)
+            ]
+            blocks = [text for text in running if text and text not in {"– – –", "- - -"}]
             chap_match = CHAPTER_RE.match(heading_text) if heading_text else None
             if chap_match:
                 chap_num, chap_title = chap_match.groups()
@@ -2646,6 +3001,8 @@ def _parse_nlod(
                 )
                 builder.add_edge("CONTAINS", law_node_id, chapter_id)
             section_id = f"section:{lov_id}:{_slug(section_key)}"
+            if _leaves_words_out(section, parts):
+                builder.sections_with_words_left_out.append(section_id)
             builder.add_node(
                 {
                     "id": section_id,
@@ -2658,8 +3015,9 @@ def _parse_nlod(
                     "source_anchor": section.get("id"),
                 }
             )
+            builder.in_sections.add(id(section))
             builder.add_edge("CONTAINS", chapter_id, section_id)
-            for ordinal, text in enumerate(blocks, start=1):
+            for ordinal, (text, kind, label, _) in enumerate(parts, start=1):
                 paragraph_id = f"paragraph:{section_id}:{ordinal}"
                 builder.add_node(
                     {
@@ -2668,7 +3026,7 @@ def _parse_nlod(
                         "section_id": section_id,
                         "ordinal": ordinal,
                         "text": text,
-                        "kind": "ledd",
+                        "kind": kind if not label else f"{kind}:{label}",
                     }
                 )
                 builder.add_edge("CONTAINS", section_id, paragraph_id)
@@ -2867,12 +3225,16 @@ def parse_law_html(
     builder.mark_own_numbers()
     builder.resolve_references()
     _add_headings_above(builder, law_node_id, lov_id, nesting)
+    # Read last: it takes the file's tree apart, and no node or edge made before it gets another id.
+    outside_texts, outside_left_out = _outside_texts(soup, builder.in_sections, law_node_id)
+    for node in outside_texts:
+        builder.add_node(node)
     # valid_from/valid_to stay on the law node only (never copy dateInForce onto
     # later-added sections/edges). Section-level amendment dates are future work.
 
     section_count = sum(1 for n in builder.nodes if n["type"] == "section")
     # A document may have no sections: a resolution with a heading only, or an old law written as running text
-    # (issue #113). It is then the document node and its metadata edges alone. That is accepted for a regulation,
+    # (issue #113). It is then the document node, its metadata edges and its text (outside_text). That is accepted for a regulation,
     # and for a law only when the file is a Lovdata document (it states its DokumentID and has a document body);
     # anything else with no sections is refused, so that a wrong or cut input does not pass as an empty law.
     is_lovdata_document = bool(dokid) and soup.find("main", class_="documentBody") is not None
@@ -2892,6 +3254,10 @@ def parse_law_html(
             "title": title,
             # Targets named outside the sections only, by links to an act made after the document (issue #312).
             "links_to_a_later_act_left_out": left_out,
+            # Sections where a word of the file is not in the text, or not in its place (issue #488). Empty unless a reader is at fault.
+            "sections_with_words_left_out": builder.sections_with_words_left_out,
+            # Whether a word outside the sections is in no outside_text, or not in its place (issue #515). False unless a reader is at fault.
+            "outside_text_left_out": outside_left_out,
         },
         "nodes": builder.nodes,
         "edges": builder.edges,

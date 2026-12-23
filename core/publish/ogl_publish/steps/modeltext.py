@@ -3,9 +3,14 @@
 The input is a file of drafts, one JSON object per line. No model is called: the drafts were written earlier. A draft
 that passes is one row of ``model_text``. A draft that fails one check is left out whole, and the build's notes give
 its id and the reasons, never its words. A draft that is not marked as rule 4 in AGENTS.md asks stops the build.
+The lines of a kind in ``OTHER_KINDS`` are left to the step that has a gate for them.
 
 ``guard`` runs last in every build, with or without drafts: a table that carries ``generated_by`` is text or a value a
-model made, and only ``model_text`` may, so a later step cannot take model text past the gate.
+model made, and only ``model_text`` may, so a later step cannot take model text past the gate. The exceptions are named
+one by one in ``NOT_THROUGH_THE_GATE``, each with why, and the contract lists the same tables: the tables of the accuracy
+count (issue #198), the decision sheets (issue #464) and the kommuner's briefs (issue #160), which have gates of their own,
+Regel-IDE's catalogue (issue #209), the build basis's list of solutions (issue #191) and the list of services (issue #495).
+A table in ``ONLY_WHILE_CHECKED`` is let through only when the named hard check of its own has passed.
 """
 
 from __future__ import annotations
@@ -16,18 +21,23 @@ from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
 
+from ogl_ontology.services import REASONING_ID
+
+from .. import decisionsheet, kommunebrief
 from ..build import Build
 from ..modeltext import OUTCOMES, REVIEW_STATUS, Sources, check_draft, mark, marking_faults
 from ..tables import Column, Table
+from . import accuracy
 
 INPUT = "model_drafts"
+OTHER_KINDS = (decisionsheet.KIND, kommunebrief.KIND, "service_type")  # kinds of draft another step takes, each to a table of the same name through a gate or checks of its own
 
 MODEL_TEXT = Table(
     name="model_text", sources=(INPUT, "law_graph"),
     description="A text a language model wrote, that passed the citation and premise gate. Not reviewed by anyone.",
     key=("id",),
     columns=(
-        Column("id", nullable=False), Column("kind", nullable=False, description="answer, proposal or summary"),
+        Column("id", nullable=False), Column("kind", nullable=False, description="answer, proposal, summary, description or reasoning"),
         Column("question", description="the question the text answers, as it was put; set on every answer"),
         Column("written_on", nullable=False, description="the day the model wrote the text (YYYY-MM-DD)"),
         Column("generated_by", "json", nullable=False, description="model and version"),
@@ -41,9 +51,35 @@ MODEL_TEXT = Table(
     ))
 TABLES = (MODEL_TEXT,)
 
+# Tables that carry generated_by (AGENTS.md rule 4) and cannot go through the gate, each with the reason. A test holds the
+# same list in the contract. Each keeps its own hard check that every row is unreviewed and says what made it.
+NOT_THROUGH_THE_GATE: dict[str, str] = {
+    **{t.name: "the accuracy count (issue #198): answers from fixed lists and no sentence, which its own step checks; it is a count an AI "
+               "session made by reading, not text a model wrote" for t in accuracy.TABLES if any(c.name == "generated_by" for c in t.columns)},
+    decisionsheet.KIND: "a decision sheet (issue #464): its shape is not a list of claims, so it has a gate of its own, ogl_publish.decisionsheet. "
+                        "steps/decisionsheet.py holds every row unreviewed, with model, version and the AI mark.",
+    kommunebrief.KIND: "a kommune's brief (issue #160): it rests on figures of the build and on named sources, so it has a gate of its own, "
+                       "ogl_publish.kommunebrief. steps/kommunebrief.py holds every row unreviewed, with model, version and the AI mark.",
+    "service_type": "the list of services (issue #495): a name, who gets it and the sections it is read from, not a list of claims. steps/services.py holds "
+                    "every row to a line of the drafts, word for word, unreviewed, with model, version and day.",
+    "regelide_service": "another's published machine proposal that names no model (issue #209): held by \"regelide: every service is "
+                        "suggested, unreviewed and says what made it\"",
+    "service_solution": "the build basis's list of systems that exist (issue #191): it says nothing about the law, so the gate, which asks for a section "
+                        "behind every claim, cannot read it. steps/buildbasis.py holds every row unreviewed, with model and day.",
+}
+ONLY_WHILE_CHECKED = {"service_solution": "build basis: every solution is unreviewed and says which model wrote it and when",
+                      "service_type": "services: every service type is a line of the drafts given with --model-drafts, and says which model wrote it and when"}
+
+
+def drafts_of(build: Build, own: str | None = None) -> list[Any]:
+    """The lines of the file of drafts: those of the kind ``own``, or without it every line no other step takes. No line is in neither."""
+    lines = [json.loads(line) for line in Path(build.input(INPUT).path).read_text("utf-8").splitlines() if line.strip()]
+    kinds = [d.get("kind") if isinstance(d, dict) and isinstance(d.get("kind"), str) else None for d in lines]
+    return [d for d, kind in zip(lines, kinds, strict=True) if (kind == own if own else kind not in OTHER_KINDS)]
+
 
 def run(build: Build, options: Mapping[str, Any]) -> None:
-    drafts = [json.loads(line) for line in Path(build.input(INPUT).path).read_text("utf-8").splitlines() if line.strip()]
+    drafts = drafts_of(build)
     sources = Sources.of(build.rows("document"), build.rows("section"))
     rows, refused, badly_marked = [], [], []
     for number, draft in enumerate(drafts, start=1):
@@ -80,5 +116,17 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
 
 
 def guard(build: Build, options: Mapping[str, Any]) -> None:
-    build.check_none("model text: no table but model_text carries generated_by, so none goes past the gate",
-                     sorted(name for name, table in build.tables.items() if name != MODEL_TEXT.name and any(c.name == "generated_by" for c in table.columns)))
+    passed = {c["check"] for c in build.checks if c["passed"]}
+    let_through = {name for name in NOT_THROUGH_THE_GATE if name not in ONLY_WHILE_CHECKED or ONLY_WHILE_CHECKED[name] in passed}
+    build.check_none("model text: no table but model_text and those NOT_THROUGH_THE_GATE names carries generated_by, so none goes past the gate",
+                     sorted(name for name, table in build.tables.items()
+                            if name != MODEL_TEXT.name and name not in let_through and any(c.name == "generated_by" for c in table.columns)))
+    # A service type whose description a model wrote names the draft (issue #450). A draft the gate refused is told of in the notes.
+    if "service_type_description" in build.tables and MODEL_TEXT.name in build.tables:
+        known = {r["id"] for r in build.rows(MODEL_TEXT.name)} | {r["id"] for r in build.notes["model_text"]["refused"]}
+        build.check_none("model text: the draft a service type's description names is among the drafts",
+                         [r["model_text_id"] for r in build.rows("service_type_description") if r["model_text_id"] and r["model_text_id"] not in known])
+        # Issue #455: why each service rests on its sections. One the gate refused is shown nowhere and told of in the notes; one nobody wrote stops the build.
+        named = {r["reasoning_text_id"] for r in build.rows("service_type")}
+        build.check_none("model text: every service type has its reasoning among the drafts, and no reasoning is for another",
+                         sorted(named - known) + sorted(k for k in known - named if k.startswith(REASONING_ID)))

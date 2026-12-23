@@ -39,6 +39,7 @@ from typing import Any
 from bs4 import BeautifulSoup
 from bs4.element import Tag
 
+from law_graph_agent.kept import Kept
 from law_graph_agent.packs import pack_date
 from law_graph_agent.parser import _article_section_id, _detect_document_kind, _detect_lov_id
 
@@ -312,6 +313,12 @@ def mentions_in(name: str, html: str) -> list[dict[str, Any]]:
     return rows
 
 
+def _in_file(item: tuple[str, str]) -> tuple[int, list[dict[str, Any]]]:
+    """How many links to an EU act the file has, and the mentions read from it."""
+    name, html = item
+    return len(re.findall(r'href="eu/', html)), mentions_in(name, html)
+
+
 def run(build: Build, options: Mapping[str, Any]) -> None:
     rows: list[dict[str, Any]] = []
     links_in_files = 0
@@ -319,9 +326,9 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     for name in INPUTS:
         # When Lovdata last changed the pack is read from the pack: the time of its newest file.
         build.state(name, as_of=pack_date(Path(build.input(name).path)))
-        for member, html in _members(Path(build.input(name).path)):
-            found = mentions_in(member, html)
-            links_in_files += len(re.findall(r'href="eu/', html))
+        # What was found in a file is kept for the next build where OGL_KEPT_DIR says so (law_graph_agent.kept).
+        for links, found in Kept.from_environment(f"eu-acts-{name.replace('_', '-')}", [Path(__file__)]).each(_members(Path(build.input(name).path)), _in_file):
+            links_in_files += links
             if found:
                 files_with_links[name] += 1
             rows.extend(found)

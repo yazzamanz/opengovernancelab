@@ -26,6 +26,12 @@ Reads each proposition the law cases name, chapter by chapter with the same paus
 paragraphs that say a proposal was sent on consultation, with the dates as written. Writes
 ``proposition_consultation_statements.jsonl`` and its manifest.
 
+    python -m regjeringen consultation-feed --out data/derived/regjeringen
+
+Reads the 100 newest consultations from the site's RSS feed, in one request after robots.txt. The feed is asked for only
+when robots.txt answers and does not close it; otherwise the command stops with exit code 2. Writes ``consultation_feed.jsonl`` and its
+manifest. The feed has no deadlines.
+
 Exit codes: 0 all hard checks pass; 1 a hard check failed (files are still
 written, with ``ok: false``); 2 the source could not be read (nothing is written).
 """
@@ -41,10 +47,13 @@ import time
 import urllib.error
 import urllib.request
 from collections import Counter
+from collections.abc import Callable
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import __version__, consultations, pages, propositions, report
+from public_services.http import RedirectRefused
+
+from . import __version__, consultations, feed, pages, propositions, report
 
 STAMP_FORMAT = "%Y-%m-%dT%H:%M:%SZ"
 LICENCE = {
@@ -253,10 +262,12 @@ def http_page(address: str, timeout: float = 60.0) -> tuple[int, str, str | None
     """(status, page, Retry-After) for one address. A status the site answers with is returned, not raised."""
     request = urllib.request.Request(address, headers={"User-Agent": f"opengovernancelab-regjeringen/{__version__}"})
     try:
-        with urllib.request.urlopen(request, timeout=timeout) as response:
+        with report.OPEN(request, timeout) as response:
             return response.status, response.read().decode("utf-8", "replace"), None
     except urllib.error.HTTPError as error:
         return error.code, error.read().decode("utf-8", "replace"), error.headers.get("Retry-After")
+    except RedirectRefused as error:
+        raise report.SourceError(str(error)) from error
     except (urllib.error.URLError, TimeoutError, ConnectionError) as error:
         raise report.SourceError(f"{address} could not be fetched: {type(error).__name__}: {error}") from error
 
@@ -571,6 +582,34 @@ def run_propositions(out: Path, case_files: list[Path], cache: Path, case_ids: l
     return manifest
 
 
+def run_feed(out: Path, get: report.Get = report.http_get, retrieved_at: str | None = None,
+             robots: Callable[[str], tuple[int | None, bytes]] = report.robots_get) -> dict:
+    retrieved_at = retrieved_at or datetime.now(timezone.utc).strftime(STAMP_FORMAT)
+    if reason := feed.closed_by(*robots(feed.ROBOTS), agent=report.AGENT):
+        raise report.SourceError(f"the feed was not asked for: {reason}")
+    body = get(feed.URL)
+    if body is None:
+        raise report.SourceError(f"{feed.URL} does not exist")
+    provenance = {"source": "regjeringen.no", "source_url": feed.URL, "retrieved_at": retrieved_at, "licence": LICENCE["claimed"], "attribution": LICENCE["attribution"]}
+    try:
+        records = feed.build(body, provenance)
+    except feed.FeedError as error:
+        raise report.SourceError(f"the feed could not be read: {error}") from error
+    failures = ["duplicate_ids"] if len({r["id"] for r in records}) != len(records) else []
+    written = "".join(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n" for r in records).encode()
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "consultation_feed.jsonl").write_bytes(written)
+    manifest = {
+        "connector": "regjeringen", "connector_version": __version__, "retrieved_at": retrieved_at, "source_url": feed.URL, "requests": 2,
+        "consultations": len(records), "newest": records[0]["published"], "oldest": records[-1]["published"], "without_a_summary": sum(r["summary"] is None for r in records),
+        "what_is_not_here": "the deadline, the ministry as a field, the documents and the responses: the feed has none of them",
+        "licence": LICENCE, "outputs": {"consultation_feed.jsonl": {"sha256": hashlib.sha256(written).hexdigest(), "bytes": len(written)}},
+        "failures": failures, "ok": not failures,
+    }
+    (out / "consultation_feed.manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2, sort_keys=True) + "\n")
+    return manifest
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="regjeringen", description=__doc__.split("\n\n")[0])
     commands = parser.add_subparsers(dest="command", required=True)
@@ -606,6 +645,9 @@ def main(argv: list[str] | None = None) -> int:
     five.add_argument("--budget", type=int, default=150, help="at most this many pages in one run (150)")
     five.add_argument("--reread-days", type=int, default=180, help="a page that stated no result is read again after this many days (180)")
     five.add_argument("--retrieved-at")
+    six = commands.add_parser("consultation-feed", help="the 100 newest consultations, from the site's RSS feed")
+    six.add_argument("--out", type=Path, required=True)
+    six.add_argument("--retrieved-at")
     args = parser.parse_args(argv)
     try:
         if args.command == "proposition-statements":
@@ -618,6 +660,8 @@ def main(argv: list[str] | None = None) -> int:
             manifest = run_results(args.out, args.state, args.since_year, args.budget, args.reread_days, retrieved_at=args.retrieved_at)
         elif args.command == "consultation-pages":
             manifest = run_pages(args.out, args.index, args.cache, args.year, args.limit, args.page_id, retrieved_at=args.retrieved_at)
+        elif args.command == "consultation-feed":
+            manifest = run_feed(args.out, retrieved_at=args.retrieved_at)
         elif args.command == "consultations":
             manifest = run_consultations(args.out, retrieved_at=args.retrieved_at)
         else:

@@ -55,6 +55,21 @@ def test_each_fault_is_found_and_named(graph):
     assert any("not there" in f for f in broken(graph, lambda g: g["edges"].append({"id": "edge:HENVISER_TIL:a:b:999", "type": "HENVISER_TIL", "from": section["id"], "to": "section:gone:x"})))
     assert any("no document or under no heading" in f for f in broken(graph, lambda g: next(n for n in g["nodes"] if n["id"] == section["id"]).update(chapter_id="chapter:gone:1")))
     assert any("left out" in f for f in broken(graph, lambda g: g["meta"].update(files_left_out=[{"file": "nl/x.xml", "pack": "laws", "reason": "no sections"}])))
+    assert any("words in the file that are not in their text" in f for f in broken(graph, lambda g: g["meta"].update(sections_with_words_left_out=[section["id"]])))
+    assert any("does not say whether" in f for f in broken(graph, lambda g: g["meta"].pop("sections_with_words_left_out")))
+    assert any("words outside their sections that are not in the text" in f for f in broken(graph, lambda g: g["meta"].update(documents_with_outside_text_left_out=["law:2001-01-01-1"])))
+    assert any("text outside the sections was compared" in f for f in broken(graph, lambda g: g["meta"].pop("documents_with_outside_text_left_out")))
+    listed = {"id": "outside_text:law:2001-01-01-1:vedlegg-1", "type": "outside_text", "law_id": "law:2001-01-01-1", "ordinal": 1, "after_sections": 2, "text": "N.N. | Date of birth: 1 January 1900"}
+    assert broken(graph, lambda g: g["nodes"].append(listed)) == [f"1 texts outside the sections are about private persons and are not held back; first: ['{listed['id']}']"]
+    assert broken(graph, lambda g: g["nodes"].append({**listed, "text": None, "withheld": "private_persons"})) == []
+
+    def twice(g):
+        first = max((n for n in g["nodes"] if n["type"] == "paragraph" and n["section_id"] == section["id"]), key=lambda n: n["ordinal"])
+        for step, (kind, text) in enumerate((("punkt:1.", "Tjenester, herunder:legevakt, oghelsestasjon"), ("punkt:a.", "legevakt, og"), ("punkt:b.", "helsestasjon")), start=1):
+            ordinal = first["ordinal"] + step
+            g["nodes"].append({**first, "id": f"paragraph:{section['id']}:{ordinal}", "ordinal": ordinal, "kind": kind, "text": text})
+
+    assert broken(graph, twice) == [f"1 sections have a paragraph that repeats the list points after it; first: ['{section['id']}']"]
     assert any("schema check" in f for f in broken(graph, lambda g: next(n for n in g["nodes"] if n["type"] == "law").pop("title")))
 
 
