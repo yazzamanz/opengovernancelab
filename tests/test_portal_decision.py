@@ -114,6 +114,8 @@ def test_a_kommunes_page_leads_to_its_own_decisions_and_no_others():
     show = lambda code: render('((b, code) => el("div", {}, decisionsFor(b, code)))', {"__args": [{"data": [sheet()]}, code]})
     assert SHEET["question"] in text(show("0301")) and "#decision/prove-0301" in json.dumps(show("0301")) and "Ikke validert" in text(show("0301"))
     assert text(show("4032")) == ""
+    lost = render('((b, code) => el("div", {}, decisionsFor(b, code)))', {"__args": [{"failed": True}, "0301"]})
+    assert "Vi fikk ikke hentet forslagene til beslutninger akkurat nå." in text(lost) and "Prøv igjen" in text(lost)
 
 
 @needs_node
@@ -123,6 +125,11 @@ def test_a_sheet_that_was_taken_out_is_told_with_the_reason():
     assert show(body, "0301") == "Et forslag fra KI til en beslutning her er tatt bort, fordi et tall det bygger på, er endret eller mangler i dataene nå." and show(body, "4032") == ""
     body["page"]["left_out"][0]["reasons"] = ["sections_changed: § 1", "figures_changed: abc"]
     assert "en paragraf det bygger på og et tall det bygger på, er endret eller mangler" in show(body, "0301")
+
+
+def test_a_sheet_that_is_not_there_is_said_plainly_and_a_lost_request_is_not_called_missing():
+    view = (SRC / "decision.js").read_text("utf-8").split("async function decisionView")[1]
+    assert 'api("/decision-sheets").catch(notThere)' in view and "Ingen forslag er skrevet ennå" in view and "Vi fant ikke dette forslaget" in view
 
 
 def test_the_view_has_an_address_a_place_in_the_menu_and_a_task_for_the_assistant():

@@ -158,7 +158,7 @@ function kommuneNamed(kommuner, typed) {
 async function kommuneView(asked) {
   const code = asked || keep.get("kommune") || "alle";
   const [whole, types, areas, duties, changed, sheets] = await Promise.all([/^\d{4}$/.test(code) ? api("/kommuner/" + enc(code)).catch(notThere) : null, api("/service-types"), api("/service-areas").catch(notThere), api("/duties", { limit: 1 }).catch(notThere),
-    changedAll().catch(notThere), api("/decision-sheets").catch(notThere)]);
+    changedAll().catch(notThere), api("/decision-sheets").catch(error => error && error.failed ? { failed: true } : null)]);   // the page stands without them, and says so
   const withFigures = areas ? areas.data.filter(a => a.cost_lines.length) : [];
   const kommuner = [];
   if (withFigures.length) for (let after = null, first = true; first || after; first = false) {

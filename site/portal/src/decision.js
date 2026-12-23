@@ -68,13 +68,17 @@ function takenOut(gone) {
 }
 const leftOutOf = body => (body && body.page && body.page.left_out) || [];
 async function decisionView(id) {
-  const body = await api("/decision-sheets"), sheet = body.data.find(s => s.id === id);
+  const body = await api("/decision-sheets").catch(notThere), sheet = body ? body.data.find(s => s.id === id) : null;   // a request that was lost is told as that, by the page itself
   const gone = sheet ? null : leftOutOf(body).find(x => x.id === id);
   if (gone) { visit("Forslag tatt bort");
     show(trailBar(), el("h1", { class: "small" }, "Dette forslaget er tatt bort"), el("p", {}, "KI skrev et forslag her. Vi har tatt det bort fordi " + takenOut(gone) + ". Det må skrives på nytt før det kan brukes."),
       gone.region_code ? el("p", {}, link("kommune/" + enc(gone.region_code), "Gå til kommunen")) : null);
     foot(body); return; }
-  if (!sheet) throw new Error("Dette bygget har ingen beslutning med id " + id);
+  if (!sheet) {   // none has been written, or not this one: said as that, and nothing stands in its place
+    show(trailBar(), el("h1", { class: "small" }, body && body.data.length ? "Vi fant ikke dette forslaget" : "Ingen forslag er skrevet ennå"),
+      el("p", {}, body && body.data.length ? "Adressen kan være feil, eller forslaget kan være tatt bort." : "Her kommer valg satt opp mot hverandre for beslutninger en kommune må ta. Vi viser ingenting før et forslag er skrevet og har gått gjennom kontrollen vår."),
+      el("p", {}, link("kommune", "Finn kommunen din")));
+    foot(body); return; }
   const drawn = decisionSheet(sheet);
   if (!drawn) throw new Error("Beslutningen mangler merkingen den skal ha, og vises derfor ikke");
   visit(short(sheet.question, 30));
@@ -85,6 +89,7 @@ async function decisionView(id) {
 }
 // On a kommune's page: the decisions there are sheets for, each with what is going on and the way to the courses.
 function decisionsFor(body, code) {
+  if (body && body.failed) return [notFetched("forslagene til beslutninger", () => route())];
   const mine = body ? body.data.filter(s => s.region_code === code && kiMarked(s)) : [];
   const gone = leftOutOf(body).filter(x => x.region_code === code).map(x => el("p", { class: "soft" }, "Et forslag fra KI til en beslutning her er tatt bort, fordi " + takenOut(x) + "."));
   return [...mine.map(s => kiBlock("proposal", s, { about: "om " + s.question }, el("h2", {}, link("decision/" + enc(s.id), s.question)), el("p", {}, kiTag(s.headline.kind), " ", s.headline.text),
