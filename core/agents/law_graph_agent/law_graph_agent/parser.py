@@ -1313,6 +1313,16 @@ def _is_list(tag: Tag) -> bool:
     return tag.name in {"ol", "ul"} or _has_class(tag, "listArticle") or _has_class(tag, "defaultList")
 
 
+def _strings_of(tag: Tag) -> Iterable[NavigableString]:
+    """The strings under ``tag``, without those in a footnote mark or a note, however deep it stands (issue #501)."""
+    for child in tag.children:
+        if isinstance(child, Tag):
+            if not _is_skipped(child):
+                yield from _strings_of(child)
+        elif type(child) is NavigableString:
+            yield child
+
+
 def _ledd_own_text(legal_p: Tag) -> str:
     """Text of a ledd excluding nested list items (space-join avoids glued continuations)."""
     parts: list[str] = []
@@ -1326,9 +1336,7 @@ def _ledd_own_text(legal_p: Tag) -> str:
             continue
         if _is_list(child) or _is_skipped(child):
             continue
-        piece = child.get_text(" ", strip=True)
-        if piece:
-            parts.append(piece)
+        parts.extend(piece for text in _strings_of(child) if (piece := text.strip()))
     return _norm_space(" ".join(parts))
 
 
