@@ -16,9 +16,12 @@ API answers from is also written as a folder of JSON files, shaped by what the p
     data/catalogue_services.json  the services registered in Felles datakatalog
     data/accuracy.json          how often the graph is right, counted on a drawn sample, with every row the figures are counted from
     data/kostra_functions.json  SSB's whole-country spending per KOSTRA function, each with the draft service types that name it; SSB's groups apart
+    data/link_status.json      what each outside link answered when it was last asked, with the day and where the portal carries it
+    data/links_noted.json      those of them the portal says something of, dead or without a clear answer; the page reads this one
     data/section_kostra_indicators.json  figures from SSB's KOSTRA beside the section each bears on (unreviewed ties), whole and per kommune
     data/service_areas.json    service areas linked to sections (unreviewed), with users and cost per area and per kommune
     data/law_decisions.json    the law decisions of the sessions read from Stortinget, each with its acts, cases, events and votes
+    data/outside_links.json    every outside address in the files, with where it stands: what the link check asks for
     data/search/index.json     which file holds the words that begin with a given two or three letters
     data/search/w-*.json       word -> the sections it stands in
     data/search/s-*.json       the sections by number: id, document, number, title
@@ -41,7 +44,7 @@ from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
-from . import api, privacy
+from . import api, outsidelinks, privacy
 from .store import manifest_of, open_readonly
 
 MAX_FILE_BYTES = 20 * 1024 * 1024
@@ -349,6 +352,12 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
     if has_kostra:
         writer.write("data/kostra_functions.json", api.kostra_functions_of(db))
 
+    # --- what the outside links answered when they were last asked (only when the build has the check) ----------------------
+    has_links = api._has_table(db, "link_status")
+    if has_links:
+        writer.write("data/link_status.json", api.link_status_of(db))
+        writer.write("data/links_noted.json", api.link_status_of(db, "noted"))
+
     # --- how often the graph is right, counted on a drawn sample (only when the build has it) ----------------------------
     has_accuracy = api._has_table(db, "accuracy_figure")
     if has_accuracy:
@@ -436,6 +445,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "reporting_duties": ([api.REPORTING_IS, api.REPORTING_MEASURED, api.CURRENT_LAW_ONLY] if has_reporting else []),
         "kor_duties": ([api.KOR_IS, api.KOR_FIGURES, api.FORMS_NOT_IN_PACK] if has_kor else []),
         "supervision_powers": ([api.SUPERVISION_IS, api.SUPERVISION_MEASURED, api.CURRENT_LAW_ONLY] if has_supervision else []),
+        "link_status": ([api.LINKS_ARE] if has_links else []),
         "forms": [api.FORMS_ARE, api.FORMS_LICENCE],
         "forms_list": [api.FORMS_ARE, api.FORMS_LICENCE],
         "form": [api.FORMS_ARE, api.FORMS_NOT_IN_PACK, api.FORMS_LICENCE],
@@ -457,6 +467,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
                        "service_types": provenance(*api.SERVICE_TYPE_TABLES), "service_type": provenance(*api.SERVICE_TYPE_TABLES),
                        "catalogue_services": provenance(*api.CATALOGUE_TABLES),
                        **({"kostra_functions": provenance(*api.kostra_tables(db))} if has_kostra else {}),
+                       **({"link_status": provenance("link_status")} if has_links else {}),
                        **({"accuracy": provenance(*api.ACCURACY_TABLES)} if has_accuracy else {}),
                        **({"section_kostra_indicators": provenance(*api.KOSTRA_INDICATOR_TABLES)} if has_indicators else {}),
                        "service_areas": provenance(*api.area_tables(db)), "service_area": provenance(*api.area_tables(db)),
@@ -489,6 +500,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "has_service_areas": has_service_areas,
         "has_services": has_services,
         "has_kostra_functions": has_kostra,
+        "has_link_status": has_links,
         "has_accuracy": has_accuracy,
         "has_section_kostra_indicators": has_indicators,
         "has_changed_sections": has_changed,
@@ -502,7 +514,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "statements": {"references": api.ASSERTED, "eu_acts": api.EU_STATEMENTS, "changes": api.ASSERTED, "section_changes": api.ASSERTED,
                        "document_changes": api.ASSERTED, "document_origin": api.ASSERTED, "law_decisions": api.ASSERTED, "law_decision": api.ASSERTED, "service_areas": api.CURATED, "service_area": api.CURATED, "service_types": api.CURATED_TYPES, "service_type": api.CURATED_TYPES,
                        "accuracy": api.ACCURACY_STATEMENTS,
-                       "catalogue_services": api.CATALOGUE_STATEMENTS, "kostra_functions": api.KOSTRA_STATEMENTS, "section_kostra_indicators": api.KOSTRA_INDICATOR_STATEMENTS, "changed_sections": api.CHANGED_STATEMENTS, "document_changed_sections": api.CHANGED_STATEMENTS,
+                       "catalogue_services": api.CATALOGUE_STATEMENTS, "kostra_functions": api.KOSTRA_STATEMENTS, "link_status": api.LINKS_STATEMENTS, "section_kostra_indicators": api.KOSTRA_INDICATOR_STATEMENTS, "changed_sections": api.CHANGED_STATEMENTS, "document_changed_sections": api.CHANGED_STATEMENTS,
                        "service_area_kommuner": api.COUNTED_FROM_SSB, "service_area_kommune": api.FORECAST_STATEMENTS, "screening": api.COUNTED, "document_screening": api.COUNTED, "forms": api.FORMS_STATEMENTS, "forms_list": api.FORMS_STATEMENTS, "form": api.FORMS_STATEMENTS,
                        "forms_outside": api.FORMS_STATEMENTS, "form_links": api.FORMS_STATEMENTS, "explore": api.EXPLORE_STATEMENTS,
                        "section_comments": api.comments_say(db)[0] if has_comments else api.ASSERTED, "section_court_decisions": api.FOUND_BY_CITATION, "section_preparatory_works": api.FOUND_BY_ACT,
@@ -527,9 +539,11 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
                 shutil.copy2(path, out / path.name)
         (out / "index.html").write_text(page(site), "utf-8")  # joined from site/src when the parts are there (issue #179)
     db.close()
+    links = outsidelinks.rows(outsidelinks.collect(out))  # after the site's own files, whose links count too
+    writer.write(outsidelinks.FILE, links)
     found = privacy.folder_faults(out)  # every file of the folder, the site's own too (issue #258)
     if found:
         raise ExportError(f"{len(found)} privacy fault(s) in the folder, which is not to be published: " + "; ".join(found[:20]))
     return {"build": manifest["build_id"], "folder": str(out), "files": writer.files, "bytes": writer.bytes, "documents": len(documents),
-            "sections": len(catalogue), "feeds": feeds, "words": len(postings), "words_too_common": len(too_common), "word_files": sum(1 for v in word_files.values() if v),
+            "sections": len(catalogue), "feeds": feeds, "outside_links": len(links), "words": len(postings), "words_too_common": len(too_common), "word_files": sum(1 for v in word_files.values() if v),
             "largest_document_file": {"document": largest[0], "bytes": largest[1]}}

@@ -159,3 +159,13 @@ def test_the_sections_in_a_document_file_come_in_the_order_of_the_source(tmp_pat
     database = load(make_build(tmp_path, graph).write(tmp_path / "builds"), tmp_path / "served")
     export(database, tmp_path / "dist")
     assert [s["number"] for s in read(tmp_path / "dist", "doc/law-2001-01-01-1.json")["sections"]] == ["1", "2", "0"]
+
+
+def test_the_folder_lists_the_outside_links_it_carries_and_nothing_was_asked(exported):
+    """What the link check asks for (issue #424): each address once, with where it stands."""
+    folder, _, summary = exported
+    links = {row["url"]: row for row in read(folder, "outside_links.json")}
+    assert summary["outside_links"] == len(links) and list(links) == sorted(links)
+    form = links["https://www.brreg.no/skjema"]
+    assert form["carried_by"][0]["file"] == "data/forms.json" and form["carried_by"][0]["page"].startswith("#form/") and form["forms"]
+    assert links["https://lovdata.no/eli/lov/2001/01/01/1"]["in_data"] is True
