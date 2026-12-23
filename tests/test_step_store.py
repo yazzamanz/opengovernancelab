@@ -417,7 +417,7 @@ def test_the_checks_and_the_steps_that_ask_a_source_always_run():
     script = _script()
     stored = re.findall(r"^\s*stored ([a-z-]+) --out \S+ -- (?:-m )?(\S+)", script, re.MULTILINE)
     assert len(stored) >= 6 and len({name for name, _ in stored}) == len(stored)
-    for never in ("scripts/check_graph.py", "scripts/check_against_live.py", "scripts/check_export.py", "-m ogl_publish build",
+    for never in ("scripts/check_graph.py", "scripts/check_against_live.py", "scripts/decision_sheets.py", "scripts/check_export.py", "-m ogl_publish build",
                   "-m helsedirektoratet", "-m oppgaveregisteret", "-m kor", "-m ssb_pxweb", "-m public_services", "-m stortinget"):
         lines = [line for line in script.splitlines() if never in line]
         assert lines and all('"$PYTHON"' in line for line in lines), never
