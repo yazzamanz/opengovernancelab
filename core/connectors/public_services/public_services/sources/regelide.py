@@ -29,7 +29,7 @@ from typing import Any, Callable
 
 from .. import __version__
 from .. import vocab as v
-from ..http import SourceError
+from ..http import SourceError, read
 from ..model import SourceProfile
 from .fdk import parse_lovdata_url
 
@@ -71,15 +71,12 @@ def profile_for(commit: str) -> SourceProfile:
 Opener = Callable[[urllib.request.Request, float], Any]
 
 
-def fetch(commit: str, dest: Path, timeout: float = 60.0, opener: Opener | None = None) -> Path:
-    """One request for the one file at the pinned commit. Nothing else is asked for."""
+def fetch(commit: str, dest: Path, timeout: float = 60.0, opener: Opener | None = None, sleep: Callable[[float], None] | None = None) -> Path:
+    """The one file at the pinned commit. Nothing else is asked for."""
     url = raw_url(commit)
-    request = urllib.request.Request(url, headers={"User-Agent": f"opengovernancelab-public-services/{__version__}"})
-    try:
-        with (opener or (lambda r, t: urllib.request.urlopen(r, timeout=t)))(request, timeout) as response:
-            body = response.read()
-    except OSError as error:
-        raise SourceError(f"cannot read {url}: {error}") from error
+    status, body = read(url, f"opengovernancelab-public-services/{__version__}", timeout=timeout, opener=opener, sleep=sleep)
+    if status != 200:
+        raise SourceError(f"cannot read {url}: HTTP {status}")
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_bytes(body)
     return dest

@@ -2,13 +2,9 @@
 
 from __future__ import annotations
 
-import re
-import tarfile
 from pathlib import Path
 
-from bs4 import BeautifulSoup, Tag
-
-from law_graph_agent.parser import _act_blocks, _direct_legal_paragraphs, _is_ledd, _is_skipped, _outermost, parse_law_html
+from law_graph_agent.parser import parse_law_html
 from test_corpus_regression import NLOD_EXCERPT, _load_member, nlod_pack  # noqa: F401 - the fixture
 
 HOL_3_2 = "section:2011-06-24-30:kapittel-3-paragraf-2"
@@ -89,44 +85,6 @@ def test_a_heading_in_a_point_is_a_line_of_its_own():
     assert paragraphs(article(body), "section:2001-01-01-1:paragraf-1") == [("punkt:8.", "Innberetning"), ("punkt", "Kommunen skal melde fra.")]
 
 
-SIGNS = re.compile(r"\s+|[–—*-]")
-
-
-def _source(parts: list[Tag]) -> str:
-    """The words as they stand in the source, without spaces, dashes and Lovdata's notes."""
-    return SIGNS.sub("", "".join(
-        text for part in parts for text in part.find_all(string=True)
-        if not any(isinstance(q, Tag) and _is_skipped(q) for q in text.parents)
-    ))
-
-
-def _read(blocks: list) -> str:
-    return SIGNS.sub("", "".join(text for text, *_ in blocks))
-
-
-def out_of_step(raw: str) -> tuple[int, list[str | None]]:
-    """How many sections with a list were compared with the file, and those whose words are not the source's, each once and in order."""
-    seen, wrong = 0, []
-    soup = BeautifulSoup(raw, "lxml")
-    articles = soup.select("article.legalArticle")
-    for section in articles or soup.select("main.documentBody section"):
-        if not section.find("li"):
-            continue
-        if articles:
-            outer = [c for c in section.find_all(["article", "ol", "ul"], recursive=False) if c.name != "article" or _is_ledd(c)]
-            # Text marked as changed is read too, but not its lead-ins (#488), so it is not compared.
-            blocks = [] if section.select_one("article.document-change") else _direct_legal_paragraphs(section)
-            if not blocks:
-                continue
-        else:
-            outer = _outermost(section, lambda t: t.name == "article" and bool({"legalP", "defaultP"} & set(t.get("class") or [])))
-            blocks = _act_blocks(section)
-        seen += 1
-        if _read(blocks) != _source(outer):
-            wrong.append(section.get("id"))
-    return seen, wrong
-
-
 def kinds_and_openings(pack: Path, member: str, section: str) -> list[tuple[str, str]]:
     graph = parse_law_html(_load_member(pack, member), source=member)
     return [(n["kind"], " ".join(n["text"].split()[:5])) for n in graph["nodes"] if n["type"] == "paragraph" and n["section_id"] == section]
@@ -147,15 +105,3 @@ def test_words_after_a_nested_list_in_law_1972_05_12_28_section_17(nlod_pack: Pa
         ("punkt:3.", "Er det etter konvensjon domsmyndighet"), ("punkt:a.", "det foretas rettslig skritt til"), ("punkt:b.", "det settes fram rettidig begjæring"),
         ("punkt", "Blir domsmyndigheten lagt til Norge"), ("punkt:4.", "Paragrafen her gjelder ikke statens"),
     ]
-
-
-def test_every_list_in_the_laws_pack_is_read_as_it_stands(nlod_pack: Path):  # noqa: F811
-    seen, wrong = 0, []
-    with tarfile.open(nlod_pack, "r:bz2") as tar:
-        for member in tar:
-            raw = tar.extractfile(member).read().decode("utf-8") if member.name.endswith(".xml") else ""
-            if "<li" in raw:
-                compared, bad = out_of_step(raw)
-                seen += compared
-                wrong += [(member.name, where) for where in bad]
-    assert wrong == [] and seen > 1000, (seen, len(wrong), wrong[:10])

@@ -11,8 +11,8 @@ The drafts can come in several files, which are read as one.
 model made, and only ``model_text`` may, so a later step cannot take model text past the gate. The exceptions are named
 one by one in ``NOT_THROUGH_THE_GATE``, each with why, and the contract lists the same tables: the tables of the accuracy
 count (issue #198), the decision sheets, which have a gate of their own (issue #464), Regel-IDE's catalogue (issue #209),
-the build basis's list of solutions (issue #191), and the sections AI found a duty in (issues #327, #375). ``MARKS_HELD_BY``
-names the hard check that holds the marks of each; without that check, passed, the table is stopped too.
+the build basis's list of solutions (issue #191), the list of services (issue #495), and the sections AI found a duty in (issues #327,
+#375). ``MARKS_HELD_BY`` names the hard check that holds the marks of each; without that check, passed, the table is stopped too.
 """
 
 from __future__ import annotations
@@ -30,7 +30,7 @@ from . import accuracy, moreduties
 
 INPUT = "model_drafts"
 # Kinds of line another step takes, each with the table it goes to.
-OTHER_KINDS = {decisionsheet.KIND: decisionsheet.KIND, moreduties.KIND: "more_duty"}
+OTHER_KINDS = {decisionsheet.KIND: decisionsheet.KIND, moreduties.KIND: "more_duty", "service_type": "service_type"}
 
 MODEL_TEXT = Table(
     name="model_text", sources=(INPUT, "law_graph"),
@@ -65,6 +65,8 @@ NOT_THROUGH_THE_GATE: dict[str, str] = {
                         "steps/decisionsheet.py holds every row unreviewed, with model, version and the AI mark.",
     "more_duty": "sections a model found a duty in (issues #327, #375): the section's own words and no sentence by the model. steps/moreduties.py holds every row "
                  "unreviewed, and a find by a model with both models, the day and the AI mark.",
+    "service_type": "the list of services (issue #495): a name, who gets it and the sections it is read from, not a list of claims. steps/services.py holds "
+                    "every row to a line of the drafts, word for word, unreviewed, with model, version and day.",
     "regelide_service": "another's published machine proposal that names no model (issue #209): held by \"regelide: every service is "
                         "suggested, unreviewed and says what made it\"",
     "service_solution": "the build basis's list of systems that exist (issue #191): it says nothing about the law, so the gate, which asks for a section "
@@ -76,6 +78,7 @@ MARKS_HELD_BY: dict[str, str] = {
     "more_duty": moreduties.MARKING,
     "regelide_service": "regelide: every service is suggested, unreviewed and says what made it",
     "service_solution": "build basis: every solution is unreviewed and says which model wrote it and when",
+    "service_type": "services: every service type is a line of the drafts given with --model-drafts, and says which model wrote it and when",
 }
 
 
