@@ -187,6 +187,7 @@ function seenList() {
 }
 async function home() {
   const role = lens(), as = ROLES[role], mine = as ? NOW.filter(c => (c.roles || []).includes(role)) : [], rest = [...NOW.filter(c => !mine.includes(c)), REPORT];
+  const since = el("div", {});   // what has changed since the reader was here, when the answers are there
   show(
     as ? el("section", { class: "workspace", "aria-label": "Arbeidsflate for " + as.name }, el("span", { class: "mark not-in-note", "aria-hidden": "true" }, as.letter),
       el("div", {}, el("p", { class: "overline" }, as.name + " · arbeidsflate"), el("h1", { class: "small" }, as.title), el("p", {}, as.text),
@@ -198,7 +199,7 @@ async function home() {
       el("p", { class: "lead" }, "Lovgraf Norge kobler gjeldende lover og sentrale forskrifter sammen, paragraf for paragraf. Alt er lest fra åpne kilder, og hver side viser hvor opplysningene kommer fra.")),
     roleChoice(),   // before the search, so that a phone shows it on the first screen; the header has a search field above it
     startSearch("start-q", EXAMPLES),
-    seenList(),   // straight after the search, where a reader who comes back sees it without scrolling
+    since, seenList(),   // straight after the search, where a reader who comes back sees it without scrolling
     as ? el("section", { class: "block", id: "bruk", "aria-labelledby": "mine-tittel" }, el("p", { class: "overline" }, "For " + as.name.toLowerCase()), el("h2", { id: "mine-tittel" }, "Oppgavene dine først"),
       el("ul", { class: "tasks" }, mine.map(taskItem))) : null,
     el("section", { class: "block", id: as ? "annet" : "bruk", "aria-labelledby": "bruk-tittel" },
@@ -209,6 +210,7 @@ async function home() {
   let body = null;
   try { body = await api("/build"); } catch (error) { body = null; }
   foot(body);
+  sinceLast(since, body).catch(error => { if (!error || !error.failed) throw error; });   // a list that did not come is no list; nothing is claimed
   return body;
 }
 
