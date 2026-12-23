@@ -169,8 +169,16 @@ def test_no_answer_or_page_text_names_the_person_behind_the_account(tmp_path: Pa
         assert not [w for w in _words(body) if "finnuro" in w.lower()], path
     assert get(api, "/v1/regelide-services")["provenance"][0]["attribution"] == "Kilde: Regel-IDE, åpen tjenestekatalog"
     page = portal_page(ROOT / "site" / "portal")
-    # An address may hold the account: it is where something is read from (accuracy.js links the repository, #315).
-    assert "finnuro" not in re.sub(r"https?://[^\s\"']+", "", page).lower()
+    # Only the repository's own address may hold the account: it says where something is read from (accuracy.js links it, #315).
+    # A link to the account's profile, another repository of it, or the name in a query string is still caught.
+    assert "finnuro" not in re.sub(r"https://github\.com/finnuro/regel-ide(/[^\s\"'?#]*)?(?=[\s\"'])", "", page.lower())
+
+
+def test_the_licence_the_build_command_states_is_the_steps_own():
+    """main's AST check needs a literal licence in __main__.py; it must stay the step's own (QA on PR 228)."""
+    text = (ROOT / "core" / "publish" / "ogl_publish" / "__main__.py").read_text("utf-8")
+    assert regelide.LICENCE == "NLOD-2.0"
+    assert re.search(r'name=regelide\.INPUT[^\n]*licence="NLOD-2\.0"', text)
 
 
 def test_the_build_with_regelide_passes_the_model_text_guard(tmp_path: Path):
