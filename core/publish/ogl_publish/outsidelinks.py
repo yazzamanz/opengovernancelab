@@ -18,6 +18,9 @@ from typing import Any
 FILE = "data/outside_links.json"
 OWN_FILES = (FILE, "data/link_status.json", "data/links_noted.json")
 PLACES_KEPT = 5
+# A section's own address at Lovdata, put together by the connector: about 93,000 of them, never asked for (lovdata.no is asked by
+# no program), and 25 of the list's 31 MB, which is more than a file of the export may hold. The document's own address is kept.
+NOT_LISTED = ("lovdata_url",)
 
 
 def host_of(url: str) -> str:
@@ -95,6 +98,8 @@ def collect(dist: Path) -> dict[str, Link]:
         content = json.loads(path.read_text("utf-8"))
         document = content["document"]["id"] if file.startswith("data/doc/") else None
         for url, name, owner in _values(content, "", None):
+            if name in NOT_LISTED and is_lovdata(url):
+                continue
             row = (owner or {}).get("id") or document
             page = "#document/" + document if document else _PAGES[file] + row if file in _PAGES and row else None
             link = add(url, file, name or None, row, page)
