@@ -111,9 +111,28 @@ def a(href: str, words: str) -> str:
     return f'<a href="{escape(href)}">{escape(words)}</a>'
 
 
-def web(href: str | None, words: str) -> str:
-    """A link out, only where the source gives a web address."""
-    return a(href, words) if re.match(r"https?://", href or "") else escape(words)
+def whole(address: str | None) -> str:
+    """The address with ``https://`` where the source leaves it out ("www.altinn.no"), as front.js ``whole``."""
+    address = address or ""
+    return "https://" + address if re.fullmatch(r"([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}([/?#]\S*)?", address, re.I) else address
+
+
+def link_note(address: str, noted: dict[str, dict[str, Any]]) -> tuple[bool, str] | None:
+    """Whether an address out is still a link, and what is to be said of it, in the words of front.js ``linkNote`` (issue #424)."""
+    if not re.fullmatch(r"https?://[^\s/]+\S*", whole(address), re.I):
+        return False, "Kilden oppgir ikke en hel nettadresse, så dette er ikke en lenke."
+    row = noted.get(address)
+    if not row:
+        return None
+    seen, status = f" da vi sjekket den {day(row['checked_on'])}.", row["http_status"] or 0
+    of_link = seen.replace("den", "lenken", 1)
+    if row["verdict"] == "dead":
+        return False, f"Lenken svarte {status}{seen}"
+    if row["verdict"] == "moved_home":
+        return True, "Lenken førte til forsiden av et nettsted" + seen
+    if row["verdict"] == "unclear":
+        return True, (f"Lenken svarte {status}" if status >= 400 else "Det var uklart om lenken førte til riktig side") + seen
+    return True, (f"Nettstedet svarte med feil {status}" if status >= 500 else "Vi kom ikke fram til siden") + of_link
 
 
 def p(*parts: str) -> str:
@@ -131,14 +150,14 @@ def table(caption: str, heads: list[str], rows: Iterable[list[str]]) -> str:
             + f"</tr></thead>\n<tbody>{body}</tbody></table></div>")
 
 
-def source_line(source: dict[str, Any]) -> str:
+def source_line(pages: _Pages, source: dict[str, Any]) -> str:
     """One source: its own attribution with each SSB table opened by its number, the licence as the publisher states it, and the way to it."""
     said = escape(source.get("attribution") or source["source"])
     if said.startswith("Kilde: Statistisk sentralbyrå"):
-        said = re.sub(r"\b(\d{5})\b", lambda m: a(f"https://www.ssb.no/statbank/table/{m[1]}", m[1]), said)
+        said = re.sub(r"\b(\d{5})\b", lambda m: pages.web(f"https://www.ssb.no/statbank/table/{m[1]}", m[1]), said)
     licence = re.sub(r"\s*\([^)]*\)\s*$", "", source.get("licence") or "")
     place = next(((name, href) for key, name, href in SOURCE_PAGES if key in str(source["source"])), None)
-    return said + (f" Lisens: {escape(licence)}." if licence else "") + (" " + a(place[1], f"Åpne kilden: {place[0]}") + "." if place else "")
+    return said + (f" Lisens: {escape(licence)}." if licence else "") + (" " + pages.web(place[1], f"Åpne kilden: {place[0]}") + "." if place else "")
 
 
 class _Pages:
@@ -152,6 +171,7 @@ class _Pages:
         self.anchors: dict[str, set[str]] = {}
         self.links: list[tuple[str, str]] = []
         self.section_page: dict[str, str] = {}
+        self.noted = {row["url"]: row for row in self.data("links_noted.json", [])}  # what the link check saw, where the build has it
 
     def data(self, name: str, default: Any = None) -> Any:
         path = self.out / "data" / name
@@ -160,6 +180,15 @@ class _Pages:
     def to(self, here: str, there: str, words: str) -> str:
         self.links.append((here, there))
         return a("../" * here.count("/") + there, words)
+
+    def web(self, href: str | None, words: str) -> str:
+        """A link out. One that was dead when last asked is text with the day and the address, as on the portal."""
+        if not href:
+            return escape(words)
+        note = link_note(href, self.noted)
+        if note is None:
+            return a(whole(href), words)
+        return a(whole(href), words) + f" ({escape(note[1])})" if note[0] else f"{escape(words)} ({escape(note[1])} Adressen er <code>{escape(href)}</code>)"
 
     def section(self, here: str, section_id: str | None, words: str) -> str:
         there = self.section_page.get(section_id or "")
@@ -176,7 +205,7 @@ class _Pages:
         says = list(says)
         if {"section", "references"} & set(says):  # build.json has the law's caveats under these and its sources under one name
             says.append("law_graph")
-        sources = dict.fromkeys(source_line(s) for kind in says for s in self.build["provenance"].get(kind, []))
+        sources = dict.fromkeys(source_line(self, s) for kind in says for s in self.build["provenance"].get(kind, []))
         caveats = dict.fromkeys(c for kind in says for c in self.build["caveats_nb"].get(kind, []))
         top = "../" * (here.count("/") + 1)
         foot = [p(escape(self.as_of), ". Lovgraf Norge er et privat initiativ og et åpent kildekodeprosjekt, ikke en offentlig tjeneste.")]
@@ -270,13 +299,13 @@ def _documents(pages: _Pages, documents: list[list[Any]], starts: set[str]) -> d
                 pages.section_page[s["id"]] = f"{name}#{anchor}"
         state = in_force_words(about["in_force_state"], about["in_force_next"], kind, about.get("in_force_decrees"))
         head = [p(f"<strong>{escape(state)}.</strong>") if state else "",
-                p(escape(title), ". ", "Lov" if kind == "law" else "Forskrift", f" {escape(lov_id)}. ", web(about["eli"], "Åpne hos Lovdata"), ".")]
+                p(escape(title), ". ", "Lov" if kind == "law" else "Forskrift", f" {escape(lov_id)}. ", pages.web(about["eli"], "Åpne hos Lovdata"), ".")]
         intro = [p(f"{number(about['sections'])} paragrafer eller deler. {number(about['referred_by_others'])} henvisninger hit fra andre lover og forskrifter.")]
         if whole["last_change"]:
             intro.append(p("Sist endret ved ", escape(", ".join(c["act_href"] for c in whole["last_change"])), f", gjelder fra {day(whole['last_change'][0]['in_force'])}."))
         origin = (whole.get("origins") or {}).get(key)
         if origin and origin.get("law_decision"):
-            intro.append(p("Vedtatt i Stortinget: ", web(origin["law_decision_url"], origin["law_decision"]), f". Forslaget: {escape(origin['proposal'])}." if origin.get("proposal") else "."))
+            intro.append(p("Vedtatt i Stortinget: ", pages.web(origin["law_decision_url"], origin["law_decision"]), f". Forslaget: {escape(origin['proposal'])}." if origin.get("proposal") else "."))
         if len(parts) > 1:
             intro.append(p(f"Teksten er lang og står på {len(parts)} sider. Innhold:"))
             intro.append(ul(pages.to(name, pages.section_page[s["id"]], _section_name(s)) for name, part in zip([first] * len(parts), parts) for s in part))
@@ -303,7 +332,7 @@ def _documents(pages: _Pages, documents: list[list[Any]], starts: set[str]) -> d
                 if forms.get(s["id"]):
                     tied.append(f"Rapporteringsskjemaer som oppgir paragrafen som lovhjemmel: {number(len(forms[s['id']]))}")
                 if s["lovdata_url"]:
-                    tied.append(web(s["lovdata_url"], "Paragrafen hos Lovdata"))
+                    tied.append(pages.web(s["lovdata_url"], "Paragrafen hos Lovdata"))
                 if tied:
                     body.append(ul(tied))
                 if s["id"] in starts:
@@ -462,7 +491,7 @@ def _service_types(pages: _Pages, areas: list[dict[str, Any]]) -> None:
                 body.append("<blockquote>" + "".join(p(escape(x)) for x in (texts[b["section_id"]]["text"] or "").splitlines() if x.strip()) + "</blockquote>")
         if t["registered_services"]:
             body += ["<h2>Registrert av kommuner i Felles datakatalog</h2>", p(f"At de hører til denne tjenesten, er prosjektets lesning. {DRAFT}"),
-                     ul(web(r["catalogue_page"], r["title"]) + f", {escape(r['authority_name'] or 'uten navn på organet')}" for r in t["registered_services"])]
+                     ul(pages.web(r["catalogue_page"], r["title"]) + f", {escape(r['authority_name'] or 'uten navn på organet')}" for r in t["registered_services"])]
         pages.write(here, t["label"], body, ["service_type", "section"], f"service-type/{quote(t['id'], safe='')}", ["service_types.json"])
 
 
@@ -496,14 +525,14 @@ def _storting(pages: _Pages) -> None:
         here = f"lovvedtak/{slug(d['law_decision_id'])}.html"
         name = next((x["title"] for x in d["acts"] if x["title"]), None) or next((c["title"] for c in d["cases"] if c["title"]), d["law_decision_id"])
         items.append(pages.to(listing, here, name) + f" ({escape(d['law_decision_id'])}, {escape(d['session'])})")
-        body = [p(web(d["law_decision_url"], "Lovvedtaket hos Stortinget"), ".")]
+        body = [p(pages.web(d["law_decision_url"], "Lovvedtaket hos Stortinget"), ".")]
         for act in d["acts"]:
             words = act["short_title"] or act["title"] or act["act_id"]
             body.append(p("Loven: ", pages.to(here, _document_page(act["act_id"]), words) if _document_page(act["act_id"]) in pages.anchors else escape(words) + " (ikke i datagrunnlaget)",
                           *(f". {label}: {escape(act[key])}" for label, key in (("Forslag", "proposal"), ("Fra", "proposed_by"), ("Innstilling", "recommendation")) if act.get(key)), "."))
         for case in d["cases"]:
-            body += [f"<h2>{escape(case['title'] or 'Saken')}</h2>", p(escape(case["summary"])) if case["summary"] else "", p(web(case["url"], "Saken hos Stortinget"), "."),
-                     ul(web(x["url"], x["text"] or x["kind"]) for x in case["documents"]) if case["documents"] else "",
+            body += [f"<h2>{escape(case['title'] or 'Saken')}</h2>", p(escape(case["summary"])) if case["summary"] else "", p(pages.web(case["url"], "Saken hos Stortinget"), "."),
+                     ul(pages.web(x["url"], x["text"] or x["kind"]) for x in case["documents"]) if case["documents"] else "",
                      table("Behandlingen", ["Dato", "Trinn"], [[day(e["date"]), escape(e["step"] or e["code"])] for e in case["events"]]) if case["events"] else ""]
             if case["vote_list"]:
                 body.append(table("Voteringer. Der Stortinget ikke oppgir stemmetall, står det «ikke oppgitt».", ["Dato", "Hva det ble stemt over", "Vedtatt", "For", "Mot"],
@@ -530,7 +559,7 @@ def _forms(pages: _Pages) -> None:
             bases = [pages.section(here, link["to_id"], f"{doc_name(link['to_document_title'], link['to_document_short_title'])} {section_head(link['section_number'])}") if link["to_kind"] == "section" and link["to_id"]
                      else escape(f"{link['title_as_written'] or ''} {link['reference_as_written'] or ''}".strip()) + " (ikke koblet til en paragraf i datagrunnlaget)" for link in links[form["id"]]]
             body += [f"<h2>{escape(form['title'] or 'Uten tittel')}{' (' + escape(form['number']) + ')' if form['number'] else ''}</h2>", p(escape(form["purpose"])) if form["purpose"] else "",
-                     p(web(form["web_address"], "Skjemaets nettside, slik registeret oppgir den"), ".") if form["web_address"] else "",
+                     p(pages.web(form["web_address"], "Skjemaets nettside, slik registeret oppgir den"), ".") if form["web_address"] else "",
                      p("Lovhjemler skjemaet oppgir:") + ul(dict.fromkeys(bases)) if bases else p("Registeret oppgir ingen lovhjemmel.")]
         pages.write(here, f"Skjemaer fra {name}", body, ["form"], "forms", ["forms.json", "form_links.json"])
 
