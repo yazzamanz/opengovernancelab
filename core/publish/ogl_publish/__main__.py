@@ -80,7 +80,7 @@ def _build(args: argparse.Namespace) -> int:
         inputs.append(Input(name=servicecosts.LINKS, path=str(args.service_area_links), source="ogl_ontology.groups, on lovdata", licence="NLOD-2.0", licence_verified=True,
                             attribution=LOVDATA, content_sha256=servicecosts.records_sha256(args.service_area_links), sha256_covers=servicecosts.COVERS))
         inputs.append(Input(name=servicecosts.COSTS, path=str(args.kommune_costs), source="ssb-kostra", licence="CC-BY-4.0 (as SSB states it; not marked verified in the contract)",
-                            licence_verified=False, attribution=SSB, content_sha256=servicecosts.records_sha256(args.kommune_costs), sha256_covers=servicecosts.COVERS))
+                            licence_verified=False, attribution=SSB, retrieved_at=servicecosts.read_on(args.kommune_costs), content_sha256=servicecosts.records_sha256(args.kommune_costs), sha256_covers=servicecosts.COVERS))
         steps.append(servicecosts.run)
     if args.service_guides and not args.service_types:
         print("--service-guides needs --service-types: the pages say what a service type is", file=sys.stderr)
@@ -108,7 +108,7 @@ def _build(args: argparse.Namespace) -> int:
     if args.kostra_functions:
         # SSB's sums for the whole country per KOSTRA function (issue #191). SSB states CC BY 4.0; the contract does not mark it verified.
         inputs.append(Input(name=kostrafunctions.INPUT, path=str(args.kostra_functions), source="ssb-kostra", licence="CC-BY-4.0 (as SSB states it; not marked verified in the contract)",
-                            licence_verified=False, attribution=SSB, content_sha256=kostrafunctions.records_sha256(args.kostra_functions), sha256_covers=kostrafunctions.COVERS))
+                            licence_verified=False, attribution=SSB, retrieved_at=kostrafunctions.read_on(args.kostra_functions), content_sha256=kostrafunctions.records_sha256(args.kostra_functions), sha256_covers=kostrafunctions.COVERS))
         steps.append(kostrafunctions.run)  # after services: it names the service types of each function
     if args.regelide:
         # Regel-IDE's open service catalogue (issue #209), read by the connector at a pinned commit. The catalogue states NLOD 2.0 in its
@@ -122,7 +122,7 @@ def _build(args: argparse.Namespace) -> int:
         inputs.append(Input(name=kostraindicators.TIES, path=str(kostraindicators.TIES_FILE), source="this project's ties from KOSTRA cells to sections, unreviewed",
                             licence="Apache-2.0", licence_verified=False, attribution="Koblingene er prosjektets utkast og er ikke validert."))
         inputs.append(Input(name=kostraindicators.FIGURES, path=str(args.kostra_indicators), source="ssb-kostra", licence="CC-BY-4.0 (as SSB states it; not marked verified in the contract)",
-                            licence_verified=False, attribution=SSB_INDICATORS, content_sha256=kostraindicators.records_sha256(args.kostra_indicators), sha256_covers=kostraindicators.COVERS))
+                            licence_verified=False, attribution=SSB_INDICATORS, retrieved_at=kostraindicators.read_on(args.kostra_indicators), content_sha256=kostraindicators.records_sha256(args.kostra_indicators), sha256_covers=kostraindicators.COVERS))
         steps.append(kostraindicators.run)
     if args.duties:
         # This project's own reading of the laws in the graph: the words are Lovdata's, the marking is ours and is not reviewed.

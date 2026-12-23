@@ -78,8 +78,12 @@ step() {
 stopped() {
   local code=$?
   [ "$code" -eq 0 ] && return 0
-  local job source=""
-  if [ -s "$WORK/failed-source" ]; then source=$(head -n 1 "$WORK/failed-source" | cut -f 2); fi  # before the jobs are ended below: they did not fail
+  local job source="" words=""
+  if [ -s "$WORK/failed-source" ]; then  # read before the jobs are ended below: they did not fail
+    source=$(head -n 1 "$WORK/failed-source" | cut -f 2)
+    job=$(head -n 1 "$WORK/failed-source" | cut -f 1)
+    words=$(sed -n 's/^error: //p' "$WORK/$job.log" 2> /dev/null | tail -n 1 | cut -c 1-300 || true)  # the connector's own: which table, which status
+  fi
   for job in $(jobs -p); do  # nobody needs what is still being fetched
     pkill -P "$job" 2> /dev/null || true
     kill "$job" 2> /dev/null || true
@@ -92,7 +96,7 @@ stopped() {
       tail -n 30 "$log" >&2
     fi
   done
-  echo "build stopped: step \"$STEP\", exit code $code, $(memory)${source:+; because of a source: $source could not be read, or its answer did not pass the checks}" >&2
+  echo "build stopped: step \"$STEP\", exit code $code, $(memory)${source:+; because of a source: $source could not be read, or its answer did not pass the checks${words:+ ($words)}}" >&2
   return "$code"
 }
 trap stopped EXIT
@@ -202,16 +206,18 @@ beside registers ask_registers
 # whole country's spending on every KOSTRA function (issues #18 and #191). SSB states CC BY 4.0; the contract does not mark
 # it verified, and the owner decided on 20 Dec 2026 that the source is used and named. Set OGL_SSB_DIR to a folder that
 # already holds the ssb_*.jsonl files to build without asking SSB.
+# When a table cannot be read, the figures an earlier build read are used, if they are at most two weeks old: the log says so, and the
+# portal shows the day they were read (issue #547). With no such figures the build stops.
 ask_ssb() {
   if [ ! -s "$SSBDIR/ssb_kommune_accounts.jsonl" ]; then
-    from_source "SSB" "$PYTHON" -m ssb_pxweb population --out "$SSBDIR" || return 1
-    from_source "SSB" "$PYTHON" -m ssb_pxweb service-users --out "$SSBDIR" || return 1
-    from_source "SSB" "$PYTHON" -m ssb_pxweb accounts --out "$SSBDIR" || return 1
+    from_source "SSB" "$PYTHON" -m ssb_pxweb population --out "$SSBDIR" ${STORE:+--last-good "$STORE/ssb"} || return 1
+    from_source "SSB" "$PYTHON" -m ssb_pxweb service-users --out "$SSBDIR" ${STORE:+--last-good "$STORE/ssb"} || return 1
+    from_source "SSB" "$PYTHON" -m ssb_pxweb accounts --out "$SSBDIR" ${STORE:+--last-good "$STORE/ssb"} || return 1
   fi
-  if [ ! -s "$SSBDIR/ssb_kostra_function_totals.jsonl" ]; then from_source "SSB" "$PYTHON" -m ssb_pxweb function-totals --out "$SSBDIR" || return 1; fi
+  if [ ! -s "$SSBDIR/ssb_kostra_function_totals.jsonl" ]; then from_source "SSB" "$PYTHON" -m ssb_pxweb function-totals --out "$SSBDIR" ${STORE:+--last-good "$STORE/ssb"} || return 1; fi
   # What KOSTRA counts for a duty, per kommune (issue #233): five small queries. The build sets the figures beside the section
   # each bears on; the ties are unreviewed and the build holds them there.
-  if [ ! -s "$SSBDIR/ssb_duty_indicators.jsonl" ]; then from_source "SSB" "$PYTHON" -m ssb_pxweb duty-indicators --out "$SSBDIR" || return 1; fi
+  if [ ! -s "$SSBDIR/ssb_duty_indicators.jsonl" ]; then from_source "SSB" "$PYTHON" -m ssb_pxweb duty-indicators --out "$SSBDIR" ${STORE:+--last-good "$STORE/ssb"} || return 1; fi
 }
 beside ssb ask_ssb
 
@@ -312,6 +318,7 @@ wc -l "$WORK/law-changes/law_changes.jsonl"
 step "users and cost of service areas (SSB)"
 mkdir -p "$WORK/service-areas"
 wait_for ssb "SSB's figures"
+if [ -f "$WORK/ssb.log" ]; then grep '^\[figures\]' "$WORK/ssb.log" || true; fi
 stored service-area-links --out "$WORK/service-areas/group_links.jsonl" --out "$WORK/service-areas/kommune_user_groups.jsonl" -- core/ontology/lab/run_kommune_groups.py --population "$SSBDIR/ssb_population_by_age.jsonl" --users "$SSBDIR/ssb_service_users.jsonl" \
   --laws-pack "$PACKS/gjeldende-lover.tar.bz2" --out "$WORK/service-areas" > "$WORK/service-area-links.log"
 stored service-area-costs --out "$WORK/service-areas/kommune_service_costs.jsonl" -- core/ontology/lab/run_kommune_costs.py --accounts "$SSBDIR/ssb_kommune_accounts.jsonl" --profiles "$WORK/service-areas/kommune_user_groups.jsonl" \
