@@ -17,8 +17,10 @@ package have the same version. Anything else runs the step.
 if the store has another format, or if the store cannot be read or written, the step runs as if there were no store. A
 step that fails is never kept. A step that starts another program, opens a database or uses the network is not kept either:
 what it rests on would not be known. That holds for a process of multiprocessing that is started anew (``spawn``,
-``forkserver``) as for any other program. Three things are not seen, and no stored step may rest on them: an environment
-variable, whether a file that is never opened exists, and a file that a library in C opens by its name.
+``forkserver``) as for any other program. When a step only asks whether something is there (``os.path.exists``, ``isfile``,
+``stat``), the answer is written down: what kind of thing it is, the size of a file, where a link leads. Three things are not
+seen, and no stored step may rest on them: an environment variable, when a file was last changed, and a file that a library in
+C opens or asks for by its name.
 
 **The time a source was asked** (``retrieved_at`` in a .jsonl or .json file) counts with its day and not its hour. The same
 answer fetched twice in a day is then the same input. A kept output can so carry an earlier hour than a new run would
@@ -85,9 +87,27 @@ def listing_of(folder: Path) -> str:
     return hashlib.sha256("\n".join(names).encode("utf-8", "surrogateescape")).hexdigest()
 
 
+THERE, ITSELF = "there", "there itself"  # what a step was told of a place it did not read: with links followed, and without
+
+
+def told_of(kind: str, path: str) -> str | None:
+    """What a step that asks for a place is told of it, as far as it is the same in a new checkout: not when it was changed."""
+    try:
+        said = os.stat(path, follow_symlinks=kind == THERE)
+    except (FileNotFoundError, NotADirectoryError):
+        return None
+    except OSError as error:
+        return f"cannot be told ({type(error).__name__})"
+    if stat.S_ISREG(said.st_mode):
+        return f"a file of {said.st_size} bytes, {'' if said.st_mode & 0o111 else 'not '}to be run"
+    return f"a link to {os.readlink(path)}" if stat.S_ISLNK(said.st_mode) else "a folder" if stat.S_ISDIR(said.st_mode) else "something else"
+
+
 def state_of(kind: str, path: str) -> str | None:
     """What the store compares for one file or folder; None when nothing is there, and only then. Raises NotKept when something is
     there and what it holds cannot be told: that is never the same as nothing."""
+    if kind in (THERE, ITSELF):
+        return told_of(kind, path)
     try:
         mode = os.stat(path).st_mode
         if kind == "folder":
@@ -180,6 +200,10 @@ class Recorder:
             else:
                 self._ground("read", old, self.here.given)
                 self._write("put", new, old)
+        elif event in (THERE, ITSELF):  # not an event of Python's: see watch_questions
+            path = self._place(*args)
+            if path is not None:
+                self._ground(event, path, self.here.given)
         elif event == "sqlite3.connect":  # SQLite opens its files itself, so what it reads is not seen
             self._write("database", self._stands_at(os.fsdecode(args[0])))
         elif event in NOT_FOLLOWED:
@@ -269,6 +293,30 @@ def watch_opens_beside_a_folder(recorder: Recorder) -> None:
     os.open = posix.open = open_  # type: ignore[assignment]
 
 
+def watch_questions(recorder: Recorder) -> None:
+    """Python has no event for a step that only asks whether something is there (issue #508). Every way to ask that comes with Python
+    (``os.path``, ``pathlib``, ``glob``, ``shutil``) goes through these four functions. Python's own import asks elsewhere, and what it
+    finds is seen as it is opened or listed. Raises NotKept when this Python asks in another way: then it would go unseen."""
+    def watched(ask: Any, follows: bool) -> Any:
+        def asked(path: Any, *args: Any, dir_fd: int | None = None, **more: Any) -> Any:
+            if not isinstance(path, int):
+                recorder(THERE if more.get("follow_symlinks", follows) else ITSELF, (path, dir_fd))
+            return ask(path, *args, **more) if dir_fd is None else ask(path, *args, dir_fd=dir_fd, **more)
+        for can in (os.supports_dir_fd, os.supports_fd, os.supports_follow_symlinks, os.supports_effective_ids):
+            if ask in can:
+                can.add(asked)
+        return asked
+
+    for name, follows in (("stat", True), ("access", True), ("lstat", False), ("readlink", False)):
+        setattr(os, name, watched(getattr(os, name), follows))
+    probe = os.path.join(os.path.dirname(os.path.abspath(__file__)), "no-such-file-the-store-asks-for-it-to-see-that-it-is-seen")
+    for ask in (os.path.exists, os.path.isfile, os.path.isdir, os.path.lexists, os.path.islink, lambda p: Path(p).exists(), lambda p: Path(p).is_file()):
+        recorder.seen -= {(THERE, probe), (ITSELF, probe)}
+        ask(probe)
+        if not recorder.seen & {(THERE, probe), (ITSELF, probe)}:
+            raise NotKept("this Python asks whether a file is there in a way that is not seen")
+
+
 def recorded(log: Path, places: Places, outs: list[Path]) -> list[list[str | None]]:
     """[kind, path, state] of everything the step read or listed. The state is None for a place that was not there: it must still
     not be there for the output to be taken. Raises NotKept when something the step rests on cannot be told."""
@@ -277,6 +325,7 @@ def recorded(log: Path, places: Places, outs: list[Path]) -> list[list[str | Non
     folders: set[str] = set()  # the folders among them
     added_to: set[str] = set()
     rests_on: dict[tuple[str, str], str | None] = {}
+    asked_for: dict[tuple[str, str], str] = {}  # the places the step only asked for, and where each of them stands
     was_not_there: set[str] = set()  # and that is a ground: with something there, the step would have read or kept it
     real_outs = [os.path.realpath(out) for out in outs]
 
@@ -308,7 +357,7 @@ def recorded(log: Path, places: Places, outs: list[Path]) -> list[list[str | Non
                 added_to.add(state)
         elif kind == "put":
             (wrote.add if state in wrote else wrote.discard)(path)
-        elif kind == "read" and stands_at in wrote:  # a file the step made itself, from nothing, is no ground
+        elif kind in ("read", THERE, ITSELF) and stands_at in wrote:  # a file the step made itself, from nothing, is no ground
             if stands_at in begun:
                 was_not_there.add(stands_at)
         elif own := own_folder(stands_at):  # nor is what stands in a folder it made itself
@@ -318,9 +367,14 @@ def recorded(log: Path, places: Places, outs: list[Path]) -> list[list[str | Non
                 raise NotKept(f"{path} changed while the step ran")
         else:
             rests_on[kind, path] = state
+            if kind in (THERE, ITSELF):
+                asked_for[kind, path] = stands_at
     if any(map(in_out, added_to)):
         raise NotKept("the step added to what its output held before")
     for (kind, path), state in rests_on.items():
+        stands_at = asked_for.get((kind, path))
+        if state is None and stands_at and (stands_at in wrote or own_folder(stands_at)):
+            continue  # it asked, nothing was there, and it made it: that nothing was there is the ground
         if state_of(kind, path) != state or kind == "read" and os.path.realpath(path) in added_to:
             raise NotKept(f"{path} changed while the step ran")
     return [[kind, path, state] for (kind, path), state in rests_on.items()] + [["read", path, None] for path in sorted(was_not_there)]
@@ -463,8 +517,9 @@ def main(argv: list[str] | None = None) -> int:
         try:
             watch_new_programs(recorder)
             watch_opens_beside_a_folder(recorder)
-        except (ImportError, AttributeError):
-            recorder("a new program", ())  # it could do either unseen, so nothing it makes is kept
+            watch_questions(recorder)
+        except (ImportError, AttributeError, NotKept):
+            recorder("a new program", ())  # it could do one of them unseen, so nothing it makes is kept
         sys.addaudithook(recorder)
         out = _Tee(sys.stdout)
         with contextlib.redirect_stdout(out):
