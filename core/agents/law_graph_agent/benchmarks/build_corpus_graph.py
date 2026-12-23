@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import sys
 import tarfile
@@ -36,6 +37,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from law_graph_agent.errors import InputError  # noqa: E402
+from law_graph_agent.kept import Kept  # noqa: E402
 from law_graph_agent.pack_member import parse_member  # noqa: E402
 from law_graph_agent.packs import pack_date  # noqa: E402
 from law_graph_agent.parser import parse_law_html  # noqa: E402
@@ -51,7 +53,7 @@ DEFAULT_OUT = Path("/tmp/nlod/corpus_graph.json")
 
 def _iter_xml(pack: Path):
     with tarfile.open(pack, "r:bz2") as archive:
-        for member in archive.getmembers():
+        for member in archive:  # in the order of the pack, unpacked once; a list of them first would unpack it twice
             if member.isfile() and member.name.lower().endswith(".xml"):
                 extracted = archive.extractfile(member)
                 if extracted is None:
@@ -134,7 +136,8 @@ def build_corpus_graph(laws_pack: Path, forskrift_pack: Path, workers: int = 1) 
     try:
         for label, pack in (("laws", laws_pack), ("regulations", forskrift_pack)):
             files[label] = 0
-            parsed_files = pool.map(parse_member, _iter_xml(pack), chunksize=16) if pool else map(_parse_here, _iter_xml(pack))
+            # What the parser made of a file is kept for the next build where OGL_KEPT_DIR says so (law_graph_agent.kept).
+            parsed_files = Kept.from_environment(f"graph-{label}", [Path(__file__)]).each(_iter_xml(pack), parse_member if pool else _parse_here, pool)
             for name, language, graph, reason in parsed_files:
                 files[label] += 1
                 if graph is None:
@@ -312,9 +315,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--laws", type=Path, default=DEFAULT_LAWS)
     parser.add_argument("--forskrifter", type=Path, default=DEFAULT_FORSKRIFT)
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
-    parser.add_argument("--workers", type=int, default=1, help="processes that read the files; the graph is the same whatever the number")
+    parser.add_argument("--workers", type=int, default=0, help="processes that read the files, 0 for as many as there are cores; the graph is the same whatever the number")
     args = parser.parse_args(argv)
-    graph = build_corpus_graph(args.laws, args.forskrifter, workers=max(1, args.workers))
+    graph = build_corpus_graph(args.laws, args.forskrifter, workers=args.workers if args.workers > 0 else len(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else os.cpu_count() or 1)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(graph, ensure_ascii=False), encoding="utf-8")
     print(

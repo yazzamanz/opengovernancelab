@@ -27,11 +27,15 @@ elif [ "${NETLIFY:-}" = "true" ]; then
 else
   STORE=""
 fi
+# What the readers found in each file of Lovdata's packs is kept beside it, for the nights when a few of the files changed
+# (law_graph_agent.kept). The build's own step reads the packs too, so it is said here for all of them.
+unset OGL_KEPT_DIR
+[ -z "$STORE" ] || export OGL_KEPT_DIR="$STORE/files"
 # Whether a store from an earlier build was there when this one began (data/store.json says so at the end).
 store_found=false
 if [ -n "$STORE" ] && [ -d "$STORE" ]; then store_found=true; fi
 # stored NAME --out PATH -- the step as it would stand after "python"
-stored() { "$PYTHON" scripts/step_store.py --store "$STORE" --tally "$WORK/store-tally" --name "$@"; }
+stored() { "$PYTHON" scripts/step_store.py --store "$STORE" --tally "$WORK/store-tally" ${OGL_KEPT_DIR:+--ignore "$OGL_KEPT_DIR"} --name "$@"; }
 rm -f "$WORK/store-tally"
 
 # When the build stops, the last lines of the log say in which step and with which exit code, and show the end of each
@@ -217,7 +221,7 @@ done
 step "law graph"
 stored law-graph --out "$WORK/corpus_graph.json" -- core/agents/law_graph_agent/benchmarks/build_corpus_graph.py \
   --laws "$PACKS/gjeldende-lover.tar.bz2" --forskrifter "$PACKS/gjeldende-sentrale-forskrifter.tar.bz2" \
-  --out "$WORK/corpus_graph.json" --workers "$(nproc 2>/dev/null || echo 2)" > "$WORK/graph.log"
+  --out "$WORK/corpus_graph.json" > "$WORK/graph.log"  # in as many processes as there are cores; not said here, as the store compares the command
 tail -n 12 "$WORK/graph.log"
 
 # The suites run on two pinned packs. These are the packs of tonight, so the checks that must hold for any packs are
