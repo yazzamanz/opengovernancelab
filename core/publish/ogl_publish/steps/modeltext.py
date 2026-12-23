@@ -21,6 +21,8 @@ from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
 
+from ogl_ontology.services import REASONING_ID
+
 from .. import decisionsheet
 from ..build import Build
 from ..modeltext import OUTCOMES, REVIEW_STATUS, Sources, check_draft, mark, marking_faults
@@ -35,7 +37,7 @@ MODEL_TEXT = Table(
     description="A text a language model wrote, that passed the citation and premise gate. Not reviewed by anyone.",
     key=("id",),
     columns=(
-        Column("id", nullable=False), Column("kind", nullable=False, description="answer, proposal, summary or description"),
+        Column("id", nullable=False), Column("kind", nullable=False, description="answer, proposal, summary, description or reasoning"),
         Column("question", description="the question the text answers, as it was put; set on every answer"),
         Column("written_on", nullable=False, description="the day the model wrote the text (YYYY-MM-DD)"),
         Column("generated_by", "json", nullable=False, description="model and version"),
@@ -122,3 +124,7 @@ def guard(build: Build, options: Mapping[str, Any]) -> None:
         known = {r["id"] for r in build.rows(MODEL_TEXT.name)} | {r["id"] for r in build.notes["model_text"]["refused"]}
         build.check_none("model text: the draft a service type's description names is among the drafts",
                          [r["model_text_id"] for r in build.rows("service_type_description") if r["model_text_id"] and r["model_text_id"] not in known])
+        # Issue #455: why each service rests on its sections. One the gate refused is shown nowhere and told of in the notes; one nobody wrote stops the build.
+        named = {r["reasoning_text_id"] for r in build.rows("service_type")}
+        build.check_none("model text: every service type has its reasoning among the drafts, and no reasoning is for another",
+                         sorted(named - known) + sorted(k for k in known - named if k.startswith(REASONING_ID)))
