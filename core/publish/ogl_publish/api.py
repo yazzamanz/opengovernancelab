@@ -96,6 +96,7 @@ class Answer:
     statements: Mapping[str, Any] | None = None
     caveats: tuple[str, ...] = ()
     norwegian: Mapping[str, str] | None = None  # for sentences made for this answer alone
+    norwegian_short: Mapping[str, str] | None = None  # and their short forms
     page: Mapping[str, Any] | None = None
 
 
@@ -636,8 +637,8 @@ def history_with_markings(section_id: str, note_rows: list[dict[str, Any]], mark
     return rows
 
 
-def marking_caveat(year: str | None) -> tuple[str, str]:
-    """What a section's history is when the build has the acts' markings, in English and Norwegian. The year is read from the build, never written here."""
+def marking_caveat(year: str | None) -> tuple[str, str, str]:
+    """What a section's history is when the build has the acts' markings, in English, Norwegian and short Norwegian. The year is read from the build, never written here."""
     added = ("A section's history is the acts the note under it names, and the acts that mark the section, in their own text in Norsk Lovtidend, "
              "as one they change while the note does not name them; those have source act_marking and no words of a note. ")
     added_nb = ("Historikken til en paragraf er lovene noten under den nevner, og lovene som i sin egen tekst i Norsk Lovtidend merker paragrafen "
@@ -648,11 +649,13 @@ def marking_caveat(year: str | None) -> tuple[str, str]:
                  "endring som er merket på et kapittel eller en hel lov. En paragraf uten note og uten merking er ikke dermed uendret.")
     if year is None:
         return (added + "Not every act marks its changes, so the history is not checked from any year. " + limits,
-                added_nb + "Ikke alle lover merker endringene sine, så historikken er ikke kontrollert fra noe bestemt år. " + limits_nb)
+                added_nb + "Ikke alle lover merker endringene sine, så historikken er ikke kontrollert fra noe bestemt år. " + limits_nb,
+                "Historikken er ikke kontrollert fra noe bestemt år; en paragraf uten note er ikke dermed uendret.")
     return (added + f"Every act announced from {year} on that lists the laws it changes also marks the parts it changes, so from {year} the "
             f"history is checked against the acts themselves; it is not thereby complete. Before {year} only some acts mark their changes. " + limits,
             added_nb + f"Alle lover kunngjort fra {year} som oppgir hvilke lover de endrer, merker også hvilke deler de endrer, så fra {year} er "
-            f"historikken kontrollert mot lovene selv; den er ikke dermed fullstendig. Før {year} merker bare noen lover endringene sine. " + limits_nb)
+            f"historikken kontrollert mot lovene selv; den er ikke dermed fullstendig. Før {year} merker bare noen lover endringene sine. " + limits_nb,
+            f"Historikken er kontrollert mot lovene fra {year}, men er ikke dermed fullstendig.")
 
 
 def section_changes(request: Request) -> Answer:
@@ -663,15 +666,15 @@ def section_changes(request: Request) -> Answer:
         'FROM "section_change" AS c LEFT JOIN "document" AS d ON d.id = c.act_id WHERE c.section_id = ? '
         "ORDER BY COALESCE(c.act_date, '') DESC, c.id", (request.path_args["id"],))
     marked = has_markings(request.db)
-    history, norwegian, page = NOTE_NOT_COMPLETE, None, None
+    history, norwegian, short, page = NOTE_NOT_COMPLETE, None, None, None
     if marked:
         rows = history_with_markings(request.path_args["id"], rows, request.rows(MARKING_ROW + " WHERE m.section_id = ?" + MARKING_ORDER, (request.path_args["id"],)))
         year = every_act_marked_from(request.db)
-        history, nb = marking_caveat(year)
-        norwegian, page = {history: nb}, {"every_act_marked_from": year}
+        history, nb, nb_short = marking_caveat(year)
+        norwegian, short, page = {history: nb}, {history: nb_short}, {"every_act_marked_from": year}
     has = _with_origin(request, rows)
     return Answer(rows, ("section_change",) + (("section_change_marking",) if marked else ()) + (_origin_tables(request) if has else ()), statements=ASSERTED,
-                  caveats=(CHANGES_ARE, history) + ((ORIGIN_IS,) if has else ()) + (CURRENT_LAW_ONLY,), norwegian=norwegian, page=page)
+                  caveats=(CHANGES_ARE, history) + ((ORIGIN_IS,) if has else ()) + (CURRENT_LAW_ONLY,), norwegian=norwegian, norwegian_short=short, page=page)
 
 
 def changes(request: Request) -> Answer:
@@ -1676,12 +1679,9 @@ def comments_say(db: Any) -> tuple[dict[str, Any], tuple[str, ...]]:
 NOT_READ_NAMED = 10  # titles in the caveat; the build's notes have them all
 
 
-def comments_not_read(db: Any) -> dict[str, str]:
-    """A caveat, English to Norwegian, for each source with pages on its lists that this build could not read (issue #152).
-
-    Such a page is missing from every section it cites. The caveat says so and says nothing else of the document.
-    """
-    said: dict[str, str] = {}
+def _not_read(db: Any) -> list[tuple[str, str, str]]:
+    """The caveat in English, Norwegian and short Norwegian for each source with pages on its lists that this build could not read."""
+    said: list[tuple[str, str, str]] = []
     for name, notes in (manifest_of(db)["notes"].get("guidance") or {}).items():
         pages = notes.get("pages_not_read") or []
         if not pages:
@@ -1689,11 +1689,25 @@ def comments_not_read(db: Any) -> dict[str, str]:
         titles = "; ".join(p["title"] or p["document_url"] for p in pages[:NOT_READ_NAMED])
         more = len(pages) - NOT_READ_NAMED
         letters = name.endswith("_statements")
-        said[f"{len(pages)} of the pages on {notes['issuer']}'s list of {'letters of interpretation' if letters else 'rundskriv and guides'} could not be read when the data was "
-             f"fetched, so they are missing here: {titles}{f'; and {more} more' if more > 0 else ''}. That says nothing about the documents themselves."] = (
+        said.append((f"{len(pages)} of the pages on {notes['issuer']}'s list of {'letters of interpretation' if letters else 'rundskriv and guides'} could not be read when the data was "
+             f"fetched, so they are missing here: {titles}{f'; and {more} more' if more > 0 else ''}. That says nothing about the documents themselves.",
             f"{len(pages)} av sidene på listen over {'tolkningsuttalelser' if letters else 'rundskriv og veiledere'} fra {notes['issuer']} kunne ikke leses da dataene ble hentet, "
-            f"og mangler derfor her: {titles}{f'; og {more} til' if more > 0 else ''}. Det sier ingenting om dokumentene selv.")
+            f"og mangler derfor her: {titles}{f'; og {more} til' if more > 0 else ''}. Det sier ingenting om dokumentene selv.",
+            f"{len(pages)} av {'tolkningsuttalelsene' if letters else 'sidene'} fra {notes['issuer']} kunne ikke leses og mangler her; det sier ingenting om dem."))
     return said
+
+
+def comments_not_read(db: Any) -> dict[str, str]:
+    """A caveat, English to Norwegian, for each source with pages on its lists that this build could not read (issue #152).
+
+    Such a page is missing from every section it cites. The caveat says so and says nothing else of the document.
+    """
+    return {english: norwegian for english, norwegian, _ in _not_read(db)}
+
+
+def comments_not_read_short(db: Any) -> dict[str, str]:
+    """The same caveats, English to their short Norwegian form (issue #415)."""
+    return {english: short for english, _, short in _not_read(db)}
 
 
 def comment_row(row: Mapping[str, Any]) -> dict[str, Any]:
@@ -1709,7 +1723,8 @@ def section_comments(request: Request) -> Answer:
     rows = request.rows('SELECT * FROM "rundskriv_comment" WHERE section_id = ? ORDER BY issuer, rundskriv, id', (request.path_args["id"],))
     statements, caveats = comments_say(request.db)
     not_read = comments_not_read(request.db)
-    return Answer([comment_row(r) for r in rows], ("rundskriv_comment",), statements=statements, caveats=(*caveats, *not_read), norwegian=not_read)
+    return Answer([comment_row(r) for r in rows], ("rundskriv_comment",), statements=statements, caveats=(*caveats, *not_read), norwegian=not_read,
+                  norwegian_short=comments_not_read_short(request.db))
 
 
 # The sections of one document that have a comment, in the order of the document: where each comment is, not its words.
@@ -1727,7 +1742,7 @@ def document_comments(request: Request) -> Answer:
     statements, caveats = comments_say(request.db)
     not_read = comments_not_read(request.db)
     return Answer(rows, ("rundskriv_comment",), statements=statements, caveats=(*caveats, *not_read), norwegian=not_read,
-                  page={"comments": len(rows), "sections": len({r["section_id"] for r in rows})})
+                  norwegian_short=comments_not_read_short(request.db), page={"comments": len(rows), "sections": len({r["section_id"] for r in rows})})
 
 
 def _has_duties(request: Request) -> None:
@@ -2023,14 +2038,16 @@ def eu_act(request: Request) -> Answer:
     others = request.rows('SELECT COUNT(*) AS n FROM "eu_act_document" WHERE act = ?', (other,))[0]["n"]
     notes = ()
     local: dict[str, str] = {}
+    local_short: dict[str, str] = {}
     if others:
         page["other_form"] = {"act": other, "documents": others}
         notes = (f"The same number is also written {other!r} in links, in {others} document(s) that are not in this answer. "
                  "The two forms are not merged, since it is not known what the star says.",)
         local = {notes[0]: f"Samme nummer er også skrevet «{other}» i lenker, i {others} dokument(er) som ikke står i dette svaret. "
                            "De to skrivemåtene er ikke slått sammen, fordi det ikke er kjent hva stjernen betyr."}
+        local_short = {notes[0]: f"Lenker som skriver nummeret «{other}», er ikke med i dette svaret."}
     return Answer(rows, ("eu_act_document", "document"), statements=EU_STATEMENTS,
-                  caveats=(*notes, EU_MENTION, EU_RELATION, EU_MEASURED, CURRENT_LAW_ONLY), page=page, norwegian=local)
+                  caveats=(*notes, EU_MENTION, EU_RELATION, EU_MEASURED, CURRENT_LAW_ONLY), page=page, norwegian=local, norwegian_short=local_short)
 
 
 def eu_acts(request: Request) -> Answer:
@@ -2088,7 +2105,7 @@ NORWEGIAN: dict[str, str] = {
                   "endret nummer ikke fanget opp. I en trukket prøve fra Udirs dokumenter fant to KI-lesere 38 av 40 koblinger riktige. Hva slags dokument det er, sier ikke om det er bindende. "
                   "quote er et avsnitt på siden som nevner paragrafen, med organets egne ord og i hele setninger. Er quote tom, kunne ingen setning vises slik; det betyr ikke at siden ikke sier noe."),
     EXPLORE_IS: ("Utforsk viser et utsnitt av bygget som ett bilde: prosjektets utkast til tjenestetyper, paragrafene hver av dem bygger på, lovene "
-                 "paragrafene står i, forskriftene som i hodet sitt oppgir en av disse paragrafene som hjemmel, henvisningene fra én av disse lovene til en "
+                 "paragrafene står i, forskriftene som sier at de er gitt med hjemmel i en av disse paragrafene, henvisningene fra én av disse lovene til en "
                  "annen, og dokumentene med de siste endringene, med det hver forskrift blant dem er gitt med hjemmel i. Hver kobling er en som bygget har; "
                  "tallene er byggets egne tellinger. Ingenting er vurdert eller rangert. Tjenestetypene er utkast som ingen har validert."),
     NOT_LEGAL_ADVICE: "Dette er data lest av et program fra åpne kilder. Det er ikke juridisk rådgivning, og det er ikke en uttalelse om hva som er gjeldende rett.",
@@ -2104,7 +2121,7 @@ NORWEGIAN: dict[str, str] = {
     EU_RELATION: ("«Sier selv at det gjennomfører» er dokumentets egen opplysning, i EØS-henvisningen i dokumenthodet eller i en bestemmelse som sier at "
                   "rettsakten «gjelder som forskrift» eller «gjelder som lov». Det er ikke kontrollert mot EØS-avtalen. «Nevner» er alle andre omtaler, også "
                   "endringsrettsakter; det betyr ikke at dokumentet ikke har noe med rettsakten å gjøre. Noen lover har EØS-henvisningen i en fotnote og "
-                  "ikke i hodet; en fotnote leses ikke som en slik opplysning, så de står som «nevner». Hvilken artikkel i rettsakten en paragraf "
+                  "ikke øverst i dokumentet; en fotnote leses ikke som en slik opplysning, så de står som «nevner». Hvilken artikkel i rettsakten en paragraf "
                   "gjennomfører, er ikke kartlagt."),
     EU_MEASURED: ("Hvor ofte regelen treffer: QA merket omtaler for hånd uten å se programmets svar, og målte regelen slik den var i commit b9df1a6 (versjon 1). "
                   "Av 100 omtaler av alle slag stemte 100. Av 60 lenker som står før ordene «gjelder som …» i en inkorporasjonsbestemmelse, stemte 59; "
@@ -2283,6 +2300,68 @@ NORWEGIAN: dict[str, str] = {
                  "En paragraf som står for en rekke paragrafer, finnes ikke på ett nummer i rekken."),
 }
 
+# The point of each caveat in one sentence, for the box that says "read this first" (issue #415): what is left out, or what the figure cannot be
+# used for. It says nothing the long form does not say, and the long form is always shown beside it. At most 20 words.
+NORWEGIAN_SHORT: dict[str, str] = {
+    DECREES_ARE: "Forskriftene er funnet på tittelen, uten å lese paragrafene; en lov uten treff kan likevel være satt i kraft.",
+    KOSTRA_FUNCTIONS_ARE: "Tallene er regnskap for hele landet per KOSTRA-funksjon, ikke hva en tjeneste koster.",
+    KOSTRA_TIES_ARE: "Tjenestetypene ved en funksjon er prosjektets utkast, og ingen er validert.",
+    COMMENTS_ARE: "En kommentar er direktoratets egen lesning, ikke loven eller prosjektets; paragrafen kan være kommentert andre steder.",
+    GUIDANCE_IS: "Noen koblinger er ukontrollerte, og bare henvisninger med lovens navn er lest, så dokumenter kan mangle.",
+    EXPLORE_IS: "Dette er et utsnitt av bygget; ingenting er vurdert eller rangert, og tjenestetypene er uvaliderte utkast.",
+    NOT_LEGAL_ADVICE: "Dette er lest av et program, og er ikke juridisk rådgivning eller en uttalelse om gjeldende rett.",
+    CURRENT_LAW_ONLY: "Bare gjeldende lover, noen ikke i kraft ennå, og sentrale forskrifter er med; mangler noe, er det ikke dermed opphevet.",
+    REFERENCES_COVER: "Bare henvisningene dokumentene selv oppgir er med, ikke rundskriv, rettsavgjørelser eller forarbeider.",
+    SHARED_NUMBER: "Et paragrafnummer er ikke entydig: en del eller et vedlegg kan begynne på § 1 igjen.",
+    SHARED_CHAPTER: "Et kapittelnummer er ikke entydig: en del eller et vedlegg kan ha eget kapittel 1.",
+    EU_MENTION: "En omtale er en lenke til en EU-rettsakt, slik den står i Lovdatas fil.",
+    EU_RELATION: "«Sier selv at det gjennomfører» er dokumentets opplysning, ikke kontrollert mot EØS-avtalen; «nevner» utelukker ingen tilknytning.",
+    EU_MEASURED: "Treffsikkerheten er målt for versjon 1 av regelen; versjon 2, som brukes her, er ikke målt.",
+    DUTIES_ARE: "Uvalidert utkast: et program har funnet ord som kan gi kommuner plikter; det er ingen pliktoversikt.",
+    DUTIES_MEASURED: "KI-måling: omtrent 9 av 10 merkede lovparagrafer legger en plikt på en kommune, men paragrafer mangler.",
+    DUTIES_MEASURED_IN_REGULATIONS: "KI-måling: programmet finner under halvparten av forskriftsparagrafene som legger en plikt på en kommune.",
+    DUTY_KINDS_ARE: "Slaget plikt er satt av faste regler og ikke validert; i KI-prøvene var omtrent to av tre riktige.",
+    DUTIES_COMPARED: "Andre har talt oppgaver, denne listen teller paragrafer; like tall viser ikke at den er fullstendig.",
+    KOR_IS: "Radene er rapporteringsplikter slik registeret KOR oppgir dem; om alle er med, er ukjent.",
+    KOR_FIGURES: "Minuttene og antall innsendinger må ikke ganges eller summeres til tidsbruk på rapportering.",
+    REPORTING_IS: "Et program har funnet ord som kan pålegge rapportering eller dokumentasjon; ingen rad er validert.",
+    REPORTING_MEASURED: "KI-måling: listen mangler mye, omtrent like mange paragrafer som den har, eller flere.",
+    SUPERVISION_IS: "Et program har funnet ord om tilsyn eller sanksjon; ingen rad er validert.",
+    SUPERVISION_MEASURED: "KI-måling: listen mangler flere paragrafer enn den har, og mange rader med generelle ord gjelder andre.",
+    SCREENING_IS: "Dette er tellinger av lenker; et høyt tall er ikke et forslag om å forenkle noe.",
+    SCREENING_OVERLAP: "Forskrifter med hjemmel inngår også i dokumentene som viser hit; tallene kan ikke legges sammen.",
+    SCREENING_LIMITS: "Tellingene ser blant annet ikke rundskriv, rettsavgjørelser, lokale forskrifter eller hva pliktene koster.",
+    ORIGIN_IS: "Opphavet er Lovdatas opplysning; at den mangler før 2001, betyr ikke at loven manglet vedtak.",
+    LAW_CASES_ARE: "Bare sesjonene som er lest, er med; voteringer er bare tall, uten hvem som stemte hva.",
+    SERVICE_AREAS_ARE: "Koblingen fra paragraf til tjenesteområde er prosjektets utkast, som ingen fagkyndig har gått gjennom.",
+    FORECAST_IS: "Framskrevet kostnad er prosjektets utregning, ikke en prognose; et lavere tall er ingen innsparing.",
+    COST_ELEMENTS: "Delene summerer seg ikke alltid til SSBs bruttotall; resten vises som ikke fordelt.",
+    SERVICE_FIGURES: "Tallene er regnskapstall for hele tjenesteområdet og sier ikke hva én bestemmelse koster.",
+    SERVICE_TYPES_ARE: "Tjenestetypene er et ufullstendig, uvalidert utkast skrevet av KI, ikke en oversikt over hva kommunene må tilby.",
+    CATALOGUE_IS: "Katalogen har bare det organene selv har registrert; koblingen til tjenestetyper er prosjektets uvaliderte lesning.",
+    CHANGES_ARE: "En endring er det Lovdatas filer sier; hva den gikk ut på, står ikke her.",
+    NOTE_NOT_COMPLETE: "Historikken er ikke fullstendig; en paragraf uten note er ikke dermed uendret.",
+    CHANGES_REACH: "Tallet sier hva som er knyttet til dokumentet, ikke hva endringen betydde for det.",
+    CHANGED_SECTIONS_ARE: "Bare lover er med, og en lov uten paragrafer i listen er ikke dermed uendret.",
+    CHANGED_SECTIONS_REST: "Et tall sier at noe er knyttet til paragrafen, ikke at endringen betyr noe; utkast er uvaliderte.",
+    FORMS_ARE: "Bare skjemaer til næringslivet i Oppgaveregisteret er med, ikke innbyggernes eller kommunenes.",
+    FORMS_NOT_IN_PACK: "En hjemmel som ikke er i filene, er ikke dermed opphevet.",
+    FORMS_LICENCE: "Lisensen for registerets data er ikke bekreftet.",
+    SEARCH_WORDS: "Søket finner ord slik de er skrevet og vet ikke at to ord betyr det samme.",
+    SEARCH_LANGUAGE: "Et nynorskord finner ikke bokmålsformen eller omvendt, og Grunnloven søkes bare på bokmål.",
+    SEARCH_SIGN: "Tegnet § søkes det ikke etter; slå opp paragrafen på dokument og nummer.",
+    CITE_READS: "Henvisningen leses med faste regler; et ukjent dokumentnavn gir ikke noe svar.",
+    KOSTRA_INDICATORS_ARE: "Tallene har kommunene selv rapportert til SSB; et tall viser ikke om en plikt er oppfylt eller brutt.",
+    KOSTRA_INDICATOR_TIES_ARE: "Koblingen mellom tall og paragraf er prosjektets KI-utkast, som ingen person har kontrollert.",
+    KOSTRA_INDICATOR_GAPS: "En kommune uten tall leses aldri som null, og summen dekker bare kommuner med tall.",
+    ACCURACY_IS: "KI har telt i et utvalg; ingen person har validert tallene, og de anslår ikke hele grafen.",
+    ACCURACY_LIMITS: "Utvalget er lite og usikkerheten større enn intervallet viser; rundskriv, dommer og forarbeider er ikke talt.",
+    ACCURACY_BASES: "At lenken går til paragrafen skjemaet nevner, sier ikke at den er riktig hjemmel.",
+    DECISION_SHEETS_ARE: "Arket er skrevet av KI og ikke validert; det rangerer ingen valg og sier ikke hva som er lovlig.",
+    LINKS_ARE: "Lenkene er sjekket én bestemt dag; en død lenke betyr ikke at siden eller plikten er trukket tilbake.",
+    REGELIDE_IS: "Ifølge Regel-IDE selv et maskinelt forslag, kontrollert av KI og ikke av mennesker; ikke et offentlig register.",
+}
+
 ROUTES: tuple[Route, ...] = (
     Route("/v1/build", "The build this server answers from: inputs, checks and tables", build_info),
     Route("/v1/documents", "Laws and regulations", documents,
@@ -2406,7 +2485,8 @@ def openapi() -> dict[str, Any]:
             "attribution": {"type": "string"}, "as_of": {"type": "string"}, "retrieved_at": {"type": "string"}}}},
         "statements": {"type": "object", "properties": {"link_class": {"type": "string"}, "review_status": {"type": "string"}}},
         "caveats": {"type": "array", "items": {"type": "string"}},
-        "caveats_nb": {"type": "array", "items": {"type": "string"}, "description": "the same sentences in Norwegian, in the same order"}}}
+        "caveats_nb": {"type": "array", "items": {"type": "string"}, "description": "the same sentences in Norwegian, in the same order"},
+        "caveats_nb_short": {"type": "array", "items": {"type": "string"}, "description": "the point of each in one Norwegian sentence of at most 20 words, in the same order"}}}
     return {"openapi": "3.0.3", "info": {"title": "Open Governance Lab read API", "version": VERSION,
                                          "description": "Read-only. Every answer names its build and its sources."},
             "paths": paths, "components": {"schemas": {"Envelope": envelope}}}
@@ -2444,6 +2524,7 @@ class Api:
             "statements": dict(answer.statements) if answer.statements else {"link_class": None, "review_status": None},
             "caveats": list(answer.caveats),
             "caveats_nb": [(answer.norwegian or {}).get(c) or NORWEGIAN.get(c) or c for c in answer.caveats],
+            "caveats_nb_short": [(answer.norwegian_short or {}).get(c) or NORWEGIAN_SHORT.get(c) or c for c in answer.caveats],
         }
         if answer.page is not None:
             body["page"] = dict(answer.page)
