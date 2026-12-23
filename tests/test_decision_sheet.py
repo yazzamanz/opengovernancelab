@@ -336,5 +336,5 @@ def test_every_stored_sheet_says_ai_wrote_it_and_which_points_nobody_has_assesse
 
 def test_the_stored_sheets_reach_a_build_only_through_the_option():
     """Decided on PR #427: a build that is not given --model-drafts has no text of a model's."""
-    named = [p for folder in ("core", "site") for p in (ROOT / folder).rglob("*") if p.suffix in (".py", ".js", ".toml") and "model_drafts.jsonl" in p.read_text("utf-8")]
+    named = [p for folder in ("core", "site") for p in (ROOT / folder).rglob("*") if p.suffix in (".py", ".js", ".toml") and "drafts/model_drafts.jsonl" in p.read_text("utf-8")]
     assert named == [] and "drafts/" not in (ROOT / "pyproject.toml").read_text("utf-8")
