@@ -339,7 +339,7 @@ def _documents(pages: _Pages, documents: list[list[Any]], starts: set[str]) -> d
                 words = [x for o in outside for x in ([f"<h3>{escape(o['title'])}</h3>"] if o["title"] else [])
                          + ([p(WITHHELD, ".")] if o["withheld"] else [p(escape(line)) for line in (said.get(o["id"]) or "").splitlines() if line.strip()])]
             else:
-                words = [p("Teksten er ikke delt i paragrafer" + (" og er for lang for denne siden. Den står i datafilen" if outside_file else "") + f". Overskriftene: {_headings(outside)}.")]
+                words = [p("Teksten er ikke delt i paragrafer" + (" og er for lang for denne siden. Den står i datafilen" if outside_file else "") + "." + (f" Overskriftene: {_headings(outside)}." if any(o["title"] for o in outside) else ""))]
             bare[lov_id[:4]].append("\n".join([f'<h2 id="{key.replace(":", "-")}">{escape(titles[key])}</h2>', *(h for h in head if h), intro[1] if whole["last_change"] else "",
                                                *words, p("Dataene: ", ", ".join(pages.file(here, f) for f in [f"doc/{key.replace(':', '-')}.json", *outside_file]), ".")]))
             continue
