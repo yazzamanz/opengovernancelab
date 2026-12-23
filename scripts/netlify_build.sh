@@ -47,10 +47,13 @@ memory() {  # what the container itself says of its memory (cgroup version 2, el
   limit=$(cat "$at/memory.max" 2> /dev/null || cat "$at/memory/memory.limit_in_bytes" 2> /dev/null || true)
   ended=$(cat "$at/memory.events" "$at/memory/memory.oom_control" 2> /dev/null | sed -n 's/^oom_kill //p' | head -n 1 || true)
   case "$peak" in ''|*[!0-9]*) peak="not known" ;; *) peak="$((peak / 1048576)) MB" ;; esac
-  case "$limit" in ''|*[!0-9]*) limit="no limit known" ;; *) limit="limit $((limit / 1048576)) MB" ;; esac
+  case "$limit" in ''|*[!0-9]*|9223372036854??????) limit="no limit known" ;;  # the last is how version 1 says that there is none
+    *) limit="limit $((limit / 1048576)) MB" ;; esac
   echo "most memory used $peak ($limit), processes ended for lack of memory: ${ended:-not known}"
 }
 rm -f "$WORK/failed-source"
+# What the jobs of an earlier run in this work folder said is not about this one: a job whose files are there is not started.
+rm -f "$WORK/stortinget.log" "$WORK/registers.log" "$WORK/ssb.log" "$WORK/helsedirektoratet.log"
 from_source() {  # from_source NAME COMMAND...: when the command fails, NAME is the source to blame
   local name="$1" code=0
   shift
@@ -93,6 +96,8 @@ stopped() {
   return "$code"
 }
 trap stopped EXIT
+trap 'exit 143' TERM  # ended from outside: the last line is written then too
+trap 'exit 129' HUP
 
 step "install"
 # The conformance extra (rdflib, pyshacl) reads Regel-IDE's JSON-LD catalogue and checks it against CPSV-AP-NO (issue #209).
