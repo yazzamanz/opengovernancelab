@@ -126,4 +126,6 @@ Unlike the battery above, it clicks, types and reads the clipboard. It sends not
 
 **Third run, 22 Dec 2026**, on a new full build after main was merged in (`b650a68bce00e4c84`): the first try failed WB-H1. The list of consultations had begun to say "Holdes" and "Frist for skriftlig innspill", while the workbench still wrote "Frist" before the day an oral hearing is held. The workbench was put right, and all seven cases passed.
 
+**Fourth run, 23 Dec 2026**, on a new full build with #413 and #444 in main (`bba9e229a13abef0f`): all seven cases passed. The workbenches' AI text now stands in the portal's shared KI block.
+
 **The text pasted into a word processor**, 22 Dec 2026. The kommuneleder's text (Fyresdal, one duty ticked) was copied with the page's own button in Chromium and pasted into LibreOffice Writer through the system clipboard, once with formatting and once without. Each was saved as a Word file (.docx) and read back. Both held every word of the text: labels, source numbers, addresses and dates. With formatting, the headings became Word headings and the addresses links. It has not been tried in Microsoft Word itself or in a kommune's case system.
