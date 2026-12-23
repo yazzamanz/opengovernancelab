@@ -41,6 +41,8 @@ def test_the_folder_holds_the_page_the_headers_and_the_build(exported):
     assert any("has not been measured" in c for c in build["caveats"]["eu_acts"])
     assert {k: len(v) for k, v in build["caveats_nb"].items()} == {k: len(v) for k, v in build["caveats"].items()}
     assert all(nb != en for kind in build["caveats"] for nb, en in zip(build["caveats_nb"][kind], build["caveats"][kind]))
+    assert {k: len(v) for k, v in build["caveats_nb_short"].items()} == {k: len(v) for k, v in build["caveats"].items()}
+    assert all(short != en and 0 < len(short.split()) <= 20 for kind in build["caveats"] for short, en in zip(build["caveats_nb_short"][kind], build["caveats"][kind]))
     assert report["files"] == sum(1 for p in (folder / "data").rglob("*.json"))
 
 
