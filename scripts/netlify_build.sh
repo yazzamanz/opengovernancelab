@@ -392,8 +392,17 @@ rm -rf "$WORK/live" && mkdir -p "$WORK/live"
 if [ -n "$LIVE" ]; then
   curl -fsSL --retry 2 -o "$WORK/live/build.json" "$LIVE/data/build.json" || rm -f "$WORK/live/build.json"
   curl -fsSL --retry 2 -o "$WORK/live/section_ids.txt" "$LIVE/data/section_ids.txt" || rm -f "$WORK/live/section_ids.txt"
+  curl -fsSL --retry 2 -o "$WORK/live/decision_sheets.json" "$LIVE/data/decision_sheets.json" || rm -f "$WORK/live/decision_sheets.json"
 fi
 "$PYTHON" scripts/check_against_live.py "$WORK/served/$build.sqlite" "$WORK/live" "$LIVE"
+
+# A decision sheet whose cited sections read otherwise is left out of the build (issue #520). A deploy preview stops when it loses
+# one that is live, so the pull request that changed how the law is read shows it. The build of the live site only warns: there it
+# may be Lovdata that changed the law, and new law must not wait for a sheet. Netlify says in CONTEXT which of the two this is.
+step "the decision sheets (a deploy preview stops here if it loses one that is live)"
+stop=()
+if [ "${CONTEXT:-}" = "deploy-preview" ]; then stop=(--stop); fi
+"$PYTHON" scripts/decision_sheets.py check "$WORK/served/$build.sqlite" "$WORK/live" ${stop[@]+"${stop[@]}"}
 
 # What a section said before it changed (issue #466). Lovdata's packs hold only the law as it stands, so the wording that is
 # about to go is read from the site that is live and carried over into the new folder. The first time it begins empty, and
