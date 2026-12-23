@@ -52,71 +52,104 @@ def is_national_id(digits: str) -> bool:
             and sum(w * n for w, n in zip((5, 4, 3, 2, 7, 6, 5, 4, 3, 2, 1), d)) % 11 == 0)
 
 # --- a name alone -----------------------------------------------------------------------------------------------------
-# A given name with a name after it, or a title with one. It finds what looks like a person's name, and no more than that.
+# What looks like a person's name: a given name with a name after it, a title with one, a name turned round ("Etternavn, Kari") and a
+# name with a year of birth. Not an initial with a name ("K. Koch"): in annexes that is mostly the letter of a point, or who first
+# described a plant.
 _GIVEN = """
-Abdul Adam Adrian Agnes Ahmed Aksel Alain Albert Aleksander Aleksandr Alexander Alexandra Alf Alfred Ali Alice Amalie Amir Anders Andrea Andreas
-Andrei Andrew Andrey André Angela Anita Anja Ann Anna Anne Annette Anthony Anton Antonio Arild Arne Arnold Arthur Arvid Asbjørn Astrid Audun Barbara
-Benjamin Bent Bente Berit Bernard Bernt Birger Birgit Bjarne Bjørg Bjørn Bjørnar Boris Brian Britt Bruno Camilla Carl Carlos Carolina Cecilie Charles
-Charlotte Christian Christina Christine Christoph Christopher Claude Claus Dag Dagfinn Daniel David Dieter Dimitri Dmitry Ebba Edvard Edward Egil
-Einar Eirik Elena Eli Elin Elisabeth Elizabeth Ella Ellen Else Emil Emilie Emma Eric Erik Erling Ernst Espen Eva Eystein Fernando Finn Francesco
-Francisco Frank Franz François Fred Fredrik Friedrich Frode Geir Georg George Gerd Gerhard Giovanni Gisle Giuseppe Gjermund Grete Gro Gudrun Gunhild
-Gunn Gunnar Guri Gustav Halvor Hanna Hanne Hans Harald Hassan Hege Heidi Heinrich Helen Helena Helene Helga Helge Helmut Henning Henri Henriette
-Henrik Herman Hermann Hilde Hugo Ibrahim Ida Igor Inge Ingeborg Inger Ingrid Ingvild Irene Isabel Ivan Ivar Jacob Jacques Jakob James Jan Janne Jean
-Jens Joachim Johan Johanna Johanne Johannes John Jon Jonas Jorunn Josef Joseph José Juan Julia Julie Jørgen Jørn Jürgen Karel Karen Kari Karin Karl
-Katarina Katrine Kenneth Kevin Kim Kirsten Kjell Kjersti Kjetil Klaus Knut Konrad Kristian Kristin Kristina Kristine Kristoffer Kåre Lars Laura Leif
-Lena Lene Linda Lise Liv Louis Louise Lucia Luigi Magne Magnus Manuel Marco Margaret Margrethe Maria Marianne Marie Marina Mario Marit Mark Markus
-Martha Martin Mary Mathias Matthias Mette Michael Michel Mikael Mikhail Mohamed Mohammad Mohammed Mona Monica Monika Moritz Morten Muhammad Nicolas
-Nikolai Nils Nina Odd Oddbjørn Oddmund Oddvar Ola Olaf Olav Ole Oleg Olga Oskar Otto Paal Pascal Patrick Patrik Paul Peder Pedro Per Peter Petra
-Petter Philip Philippe Pierre Pål Ragnar Ragnhild Randi Rasmus Reidar Reidun Richard Robert Roger Roland Rolf Roy Rudolf Rune Ruth Samuel Sara
-Sebastian Sergei Sergey Sigmund Sigrid Sigrun Sigurd Silje Simon Siri Sissel Sofie Solveig Stefan Stein Steinar Sten Stephan Stephen Steven Stian
-Susan Susanne Svein Sven Svenn Sverre Synnøve Terje Thea Therese Thomas Thor Tom Tone Tor Torbjørn Tore Torgeir Torstein Torunn Tove Trond Trygve
-Turid Ulf Unni Ursula Valentin Vegard Vibeke Victor Vidar Viktor Vladimir Walter Werner William Willy Wolfgang Yngve Yuri Yves Åge Åse Øystein Øyvind
+Aage Abdul Adam Adrian Agnes Agnès Ahmed Aksel Alain Albert Aleksander Aleksandr Aleksey Alessandro Alexander Alexandra Alexis Alf Alfred Ali Alice
+Amalie Amir Anatoly Anders Andrea Andreas Andrei Andrew Andrey Andrzej André Angela Angelo Anita Anja Ann Anna Anne Annette Anthony Antoine Anton
+Antonio Arild Arnaud Arne Arno Arnold Arthur Arvid Asbjørn Astrid Attila Audun Barbara Benjamin Benoît Bent Bente Berit Bernadette Bernard Bernt
+Bertrand Birger Birgit Birthe Bjarne Bjørg Bjørn Bjørnar Boris Brian Britt Bruno Brynjolf Camilla Carl Carlo Carlos Carolina Cecilie Charles Charlotte
+Christen Christian Christina Christine Christoph Christophe Christopher Claude Claus Cédric Dag Dagfinn Damien Daniel David Davide Denis Didier Dieter
+Dietmar Dimitri Dmitry Domenico Dominique Ebba Eberhard Edmund Edvard Edward Egil Einar Eirik Elena Eli Elin Elisabeth Elizabeth Ella Ellen Else
+Emanuele Emil Emilie Emma Emmanuel Enrico Eric Erik Erling Ernst Espen Eva Eystein Fabien Fabio Fabrice Federico Ferenc Fernando Filippo Finn Flemming
+Florence Francesco Francisco Franck Frank Franz François Fred Fredrik Friedrich Frode Frédéric Gabriel Gaston Geir Georg George Georges Georgy Gerard
+Gerd Gerhard Gianni Gilbert Gilles Giorgio Giovanni Gisle Giuseppe Gjermund Gorm Grete Gro Gudrun Guido Guillaume Gunhild Gunn Gunnar Guri Gustav Guy
+Gábor Gérard Günter Günther Hallgeir Hallvard Halvor Hanna Hanne Hans Harald Harry Hassan Hege Heidi Heinrich Helen Helena Helene Helga Helge Helmer
+Helmut Henning Henri Henriette Henrik Henry Herbert Herman Hermann Hervé Hilde Horst Hubert Hugo Håkon Hélène Ibrahim Ida Igor Inge Ingeborg Inger
+Ingrid Ingvald Ingvild Irene Isabel István Ivan Ivar Jacob Jacques Jaime Jakob Jakub James Jan Jan-Erik Janne Jaroslav Javier Jean Jean-Claude Jens
+Jeppe Jerzy Jesper Jiří Joachim Joanna Joaquim Johan Johanna Johanne Johannes John Jon Jonas Jorge Jorunn Josef Joseph Josephine José João Juan Julia
+Julie Julien Jörg Jørgen Jørn Jürgen Kaj Karel Karen Kari Karin Karl Karsten Katarina Katrine Keld Kenneth Kevin Kim Kirill Kirsten Kjell Kjersti
+Kjetil Klaus Knut Konrad Kristian Kristin Kristina Kristine Kristoffer Krzysztof Kurt Kåre Ladislav Lars Lasse Laura Laurent Leif Lena Lene Linda Lise
+Liv Lorenzo Lothar Louis Louise Luc Luca Lucia Luigi Luis László Mads Magne Magnus Manfred Manuel Marc Marcel Marco Marek Margaret Margrethe Maria
+Marianne Marie Marina Mario Marit Mark Markus Martha Martin Martina Mary Massimo Mathias Mathieu Matteo Matthias Maurice Mauro Maxime Mette Michael
+Michel Miguel Mikael Mikhail Miroslav Mogens Mohamed Mohammad Mohammed Mona Monica Monika Moritz Morten Muhammad Nicola Nicolas Niels Nikolai Nikolay
+Nils Nina Odd Oddbjørn Oddmund Oddvar Ola Olaf Olaus Olav Ole Oleg Olga Olivier Oskar Otto Paal Pablo Paolo Pascal Patrick Patrik Paul Pavel Peder
+Pedro Per Peter Petra Petter Philip Philippe Pierre Pietro Piotr Poul Preben Pål Rafael Ragnar Ragnhild Rainer Ralf Ramón Randi Rasmus Raymond Reidar
+Reidun Reinhard Renato René Riccardo Richard Robert Roberto Roger Roland Rolf Roy Rudolf Rui Rune Ruth Salvatore Samuel Sara Sebastian Serge Sergei
+Sergey Sergio Siegfried Sigmund Sigrid Sigrun Sigurd Silje Silvio Simon Siri Sissel Snorre Sofie Solveig Stanislav Stanisław Steen Stefan Stefano
+Stein Steinar Sten Stephan Stephen Steven Stian Stéphane Susan Susanne Svein Sven Svend Svenn Sverre Sylvain Synnøve Sándor Søren Tadeusz Tage Terje
+Thea Theodor Therese Thierry Thomas Thor Timofey Tom Tomasz Tommaso Tone Tor Torben Torbjørn Tore Torgeir Torstein Torunn Tove Trond Trygve Turid Uffe
+Ulf Ulrik Umberto Unni Ursula Uwe Valentin Valerie Valérie Vasily Vegard Verner Vibeke Victor Vidar Viktor Villy Vincent Vincenzo Vittorio Vladimir
+Volker Václav Waldemar Walter Werner Wilhelm William Willy Witold Wojciech Wolfgang Xavier Yannick Yngve Yuri Yves Yvon Yvonne Zbigniew Zdeněk Zoltán
+Åge Åse Øystein Øyvind
 """.split()
-_UP, _LOW = "A-ZÆØÅÉÖÄÜÁÍÓÚŠŽ", "a-zæøåéèêëíóúöäüçñßšž"
+_UP, _LOW = "A-ZÆØÅÉÖÄÜÁÍÓÚŠŽ", "a-zæøåéèêëíóúöäüçñßšžčřýěłńś"
+_WORD = rf"[{_UP}][{_UP}{_LOW}\-]+(?!\w)"
 _NAME_RE = re.compile(
-    rf"(?<![\w-])(?:{'|'.join(_GIVEN)})(?:-[{_UP}][{_LOW}]+)?(?: [{_UP}]\.| [{_UP}][{_LOW}]+)*? (?:(?:de|van|von|der|la|af) )?[{_UP}][{_UP}{_LOW}\-]{{2,}}\b"
-    rf"|(?<![\w-])(?:{'|'.join(name.upper() for name in _GIVEN)}) [{_UP}]{{3,}}(?:SEN|SON|SSON|STAD|VIK|BERG|DAL|RUD|AAS)\b"
-    rf"|\b(?:[Pp]rof(?:essor)?|[Dd]r|[Hh]r|[Hh]err|[Ff]ru|Mr|Mrs|Ms)\b\.? (?:dr\. )?(?:[{_UP}]\. ?)*[{_UP}][{_LOW}]{{2,}}")
-# Words that look like a name and are none: a place, a method, a grape, a trap, a unit of measure, a subject at a school.
-_NO_NAME_RE = re.compile(r"Jan Mayen|Karl Fischer|Pedro Xim|Henri Bouschet|Victor (?:Conibear|Rat)|Per Second|Edward Island|Lise Diplomasi|Louis Joseph")
+    rf"(?<![\w-])(?:{'|'.join(_GIVEN)})(?:-[{_UP}][{_LOW}]+)?(?: (?:[{_UP}]\.|(?:(?:de|du|van|von|der|la|af|den) )*{_WORD})){{1,4}}"
+    rf"|(?<![\w-])(?:{'|'.join(name.upper() for name in _GIVEN)}) [{_UP}]{{3,}}(?:SEN|SON|STAD|VIK|BERG|DAL|RUD|AAS)\b"
+    rf"|\b(?:(?:[Pp]rof(?:essor)?|[Dd]r|[Hh]r|Mr|Mrs|Ms)\b\.?|(?:[Hh]err|[Ff]ru|[Ss]tatsråd|[Bb]onde)\b) (?:dr\. )?(?:[{_UP}]\. ?)*{_WORD}(?: {_WORD}){{0,3}}"
+    rf"|(?<![\w-])[{_UP}][{_LOW}]{{2,}}, (?:{'|'.join(_GIVEN)})(?![\w-])(?! Mayen)"
+    rf"|(?<![\w-])[{_UP}][{_LOW}]{{2,}},? \(?(?:f\.|født|fødd) ?\d{{4}}")
+# Words that look like a name and are none: a place, a street named after an emperor, a method, a grape, a trap, a kind of engine, a
+# unit of measure, a subject at a school.
+_NO_NAME_RE = re.compile(r"Jan Mayen|Bouvetøya, Peter|Peter Is?\b|Joseph II\b|Otto DF|Karl Fischer|Pedro Xim|Henri Bouschet|Victor (?:Conibear|Rat)|Per Second|Edward Island|Lise Diplomasi|Louis Joseph")
 # Texts where an AI session read each of the names the rule finds (23 December 2026), by the ruling on what may be shown in
 # #535: the reason, and a mark of each name (``mark_of``), so that no name stands here. A name that is not marked holds the
 # text back, and so does a name in a text that has no line here.
 NAMES_READ: dict[str, tuple[str, str]] = {
     # (a) long dead, named in the regulation's own history
-    "forskrift:2005-11-22-1468:kapittel-1": ("a: the history of a protected designation", "217ea"),
-    "forskrift:2006-05-26-554:kapittel-1": ("a: the history of a protected designation", "59077"),
-    "forskrift:2006-08-25-1006:kapittel-1": ("a: the history of a protected designation", "a978d"),
-    "forskrift:2007-06-25-695:kapittel-1": ("a: the history of a protected designation", "f3718"),
-    "forskrift:2009-04-17-420:kapittel-1": ("a: the history of a protected designation, with an author and a poet of the past", "217ea aeb04 6d769"),
-    "forskrift:2012-10-03-936:kapittel-1": ("a: a poet who died in 1707", "c808b"),
-    "forskrift:2015-12-14-1863:kapittel-1": ("a: a grower of the 1890s", "428d3"),
-    "forskrift:2018-01-12-42:kapittel-1": ("a: a grower of the 1800s", "05800"),
-    "forskrift:2025-11-17-2283:kapittel-1": ("a: a man of the year 1201, and the author of a cookery book", "53dbe a6b27"),
-    "forskrift:2007-01-01-1:kapittel-5": ("a: a king", "40b60"),
+    "forskrift:2005-11-22-1468:kapittel-1": ("a: the history of a protected designation", "217ea1fd 319507f6"),
+    "forskrift:2006-05-26-554:kapittel-1": ("a: the history of a protected designation", "846c54b6"),
+    "forskrift:2006-08-25-1006:kapittel-1": ("a: the history of a protected designation", "7e094554"),
+    "forskrift:2007-06-25-695:kapittel-1": ("a: the history of a protected designation", "0dab3074"),
+    "forskrift:2009-04-17-420:kapittel-1": ("a: the history of a protected designation, with an author and a poet of the past", "217ea1fd 319507f6 aeb04b38 36e9b169"),
+    "forskrift:2012-10-03-936:kapittel-1": ("a: a poet who died in 1707", "c808bb31"),
+    "forskrift:2015-12-14-1863:kapittel-1": ("a: a grower of the 1890s", "428d3792"),
+    "forskrift:2018-01-12-42:kapittel-1": ("a: a grower of the 1800s", "19311f88"),
+    "forskrift:2025-11-17-2283:kapittel-1": ("a: men of the saga of 1201, a producer of the early 1900s and the author of a cookery book", "318c653c 59818587 c2acef83 f953a80f 53dbeb61 a6b27e5b 9bf974a3"),
+    "forskrift:2007-01-01-1:kapittel-5": ("a: kings", "40b6016b 424afa62"),
+    "forskrift:2012-10-03-935:kapittel-1": ("a: a writer of 1555", "4e4085b2"),
+    "forskrift:2016-01-19-39:kapittel-1": ("a: the author of a dictionary of 1646", "d7341c73"),
     # (b) authors of published works cited as the source
-    "forskrift:2004-06-01-931:kapittel-7-kapittel-1-kapittel-1": ("b: an author of a cited work", "cfe68"),
-    "forskrift:2012-10-17-976:kapittel-1": ("b: an author of a cited work", "34f34"),
-    "forskrift:2013-04-08-391:kapittel-7-kapittel-4-kapittel-1-kapittel-1": ("b: the publisher of a cited work", "61bf8"),
-    "forskrift:2017-12-22-2384:kapittel-15-kapittel-2": ("b: the authors of a textbook", "f1987 66152 f6733 7d165"),
+    "forskrift:2004-06-01-931:kapittel-7-kapittel-1-kapittel-1": ("b: an author of a cited work", "cfe689f9"),
+    "forskrift:2012-10-17-976:kapittel-1": ("b: an author of a cited work", "34f34510 70eb8113 268b2720"),
+    "forskrift:2013-04-08-391:kapittel-7-kapittel-4-kapittel-1-kapittel-1": ("b: the publisher and an author of cited works", "8d1c1981 61bf8ed9"),
+    "forskrift:2017-12-22-2384:kapittel-15-kapittel-2": ("b: the authors of a textbook", "f19870c0 661529ff f6733e1a 7d165412"),
     # (c) a plainly invented name
-    "forskrift:2009-12-21-1743:kapittel-12": ("c: the master in a sample message, by the names lawyers use in examples", "d3a6e 2023b"),
+    "forskrift:2009-12-21-1743:kapittel-12": ("c: the master in a sample message, by the names lawyers use in examples", "d3a6ee79 2023bb90"),
     # (o) named in an official role in an official text (contract, rule 7 on names)
-    "forskrift:2013-12-13-1455:dokument": ("o: ministers", "82298 69231"),
-    "forskrift:2021-10-22-3073:dokument": ("o: ministers and state secretaries", "84395 524c9 4fbd9 3c6b4 be12b b7a17 69afa e4197 24ccb d2eed 4bde8 4ed42 d404a b03f3 5060a 8e9b9 56631"),
+    "forskrift:2013-12-13-1455:dokument": ("o: ministers", "3fdc8862 fd556198 b49b98ab"),
+    "forskrift:2021-10-22-3073:dokument": ("o: ministers and state secretaries", "39b4404e 524c9ba7 0d318d15 5400f08c 24ccb38d abb24413 4ed42094 40e77559 f078ea17 f08f26a6 b3d9864e a538b405 373d52c7 158b1ae1 24ec79a9 cb73a4a6 75ae393c b46e1015 e9a38177"),
+    "forskrift:2000-12-21-1363:dokument": ("o: a minister", "e0e31cac"),
+    "forskrift:2018-04-27-638:dokument": ("o: ministers", "002b4343 d024b18b a5bc2d01 e2d6324e 6e059387 74bf3295 7a0a564f 06d4fd3e"),
+    "forskrift:2019-05-03-560:dokument": ("o: ministers", "002b4343 1bb43a08 b49b98ab 3e34b1b6 ac766579 7aee2888 4091932f 79e70e5a"),
     # (n) no person
-    "forskrift:1981-11-04-3793:kapittel-7": ("n: a place", "683ca"),
-    "forskrift:2009-01-19-77:kapittel-8": ("n: a university", "c663a"),
-    "forskrift:2010-02-17-187:kapittel-1-kapittel-12-kapittel-1-kapittel-1": ("n: a street", "8e82c"),
-    "forskrift:2010-02-17-187:kapittel-1-kapittel-14-kapittel-1": ("n: a company", "d888f"),
-    "forskrift:2010-02-17-187:kapittel-1-kapittel-18-kapittel-1-kapittel-1": ("n: a street", "b568a"),
-    "forskrift:2010-02-17-187:kapittel-1-kapittel-52-kapittel-1": ("n: a company", "a632b"),
-    "forskrift:2010-02-17-187:kapittel-1-kapittel-55-kapittel-1-kapittel-1": ("n: a street", "960a3"),
-    "forskrift:2010-02-17-187:kapittel-1-kapittel-66-kapittel-1": ("n: a company", "43ea8"),
-    "forskrift:2013-03-21-370:kapittel-1-kapittel-7-kapittel-1-kapittel-1": ("n: places in France", "fd5fb 30435"),
-    "forskrift:2014-08-15-1076:kapittel-55": ("n: ships", "257f6 a7dc0 0a720 7d8b6 254bd efde1 1e232 1a2d9 f6d65 e9869 6e099 1d0e8 62091 dca17 c6c80 c9719 eb50a"),
-    "forskrift:2017-01-30-104:dokument": ("n: companies", "e36da a48ef"),
-    "forskrift:2022-04-06-632:kapittel-7-kapittel-4-kapittel-1-kapittel-9": ("n: a place", "bf818"),
+    "forskrift:1981-11-04-3793:kapittel-7": ("n: a place", "683ca0de"),
+    "forskrift:2009-01-19-77:kapittel-8": ("n: a university", "c663a782"),
+    "forskrift:2010-02-17-187:kapittel-1-kapittel-12-kapittel-1-kapittel-1": ("n: a street", "8e82ce44"),
+    "forskrift:2010-02-17-187:kapittel-1-kapittel-14-kapittel-1": ("n: a company", "66728a76"),
+    "forskrift:2010-02-17-187:kapittel-1-kapittel-18-kapittel-1-kapittel-1": ("n: a street", "b568ad8a"),
+    "forskrift:2010-02-17-187:kapittel-1-kapittel-52-kapittel-1": ("n: a company", "9a76bd84"),
+    "forskrift:2010-02-17-187:kapittel-1-kapittel-55-kapittel-1-kapittel-1": ("n: a street", "960a387d"),
+    "forskrift:2010-02-17-187:kapittel-1-kapittel-66-kapittel-1": ("n: a company", "d1ced339"),
+    "forskrift:2013-03-21-370:kapittel-1-kapittel-7-kapittel-1-kapittel-1": ("n: places in France", "64f3c9f1 fd5fb439 30435e3f"),
+    "forskrift:2014-08-15-1076:kapittel-55": ("n: ships", "175a76c6 550060e8 257f64e9 aee0cf6b a7dc0df8 8927817a b6747ac8 48320ce7 0a720f49 de42d084 7d8b6876 254bd4c6 16d1a9e8 efde16be 1e232f1a 1a2d90d3 6ce6b226 f9a4ae55 f78016a9 f6d6517e d270db2a 83949c2a e9869aa0 6b183ff6 74d8bc02 6370e35d 6e09946a 1d0e8683 62091975 dca17339 c6c802f3 c9719cad eb50a4e8"),
+    "forskrift:2017-01-30-104:dokument": ("n: companies", "54269f20 57025b98 7087aa03"),
+    "forskrift:2022-04-06-632:kapittel-7-kapittel-4-kapittel-1-kapittel-9": ("n: a place", "822c1000 77a6abe3"),
+    "forskrift:1990-01-25-91:dokument": ("n: a street", "64b3d870"),
+    "forskrift:2015-10-09-1166:kapittel-1": ("n: a hospital", "ddcdf992"),
+    "forskrift:2026-03-23-454:kapittel-8": ("n: a hospital", "ddcdf992"),
+    "forskrift:2015-11-04-1264:dokument": ("n: a ship", "775bfc6d"),
+    "forskrift:2013-03-21-370:kapittel-1-kapittel-4-kapittel-1-kapittel-6-kapittel-3-kapittel-1-kapittel-3": ("n: a grape", "f50642fa"),
+    "forskrift:2016-06-07-585:kapittel-1": ("n: a place in Italy", "cf9c3a1e"),
+    "forskrift:2017-07-25-1215:kapittel-1-kapittel-3-kapittel-1-kapittel-1-kapittel-1": ("n: a street", "f1e2d552"),
+    "forskrift:2017-07-25-1215:kapittel-1-kapittel-3-kapittel-1-kapittel-1-kapittel-2": ("n: a place in the USA", "c9b5857e"),
+}
+# Texts where a name was read and must not be shown: they stay held back, and the reason is here so that nobody has to read them again.
+NAMES_HELD: dict[str, str] = {
+    "forskrift:2022-04-06-632:kapittel-7-kapittel-5-kapittel-1-kapittel-1": "a fish farm in an EU list goes by a person's name with no form of company, so it may be the person",
 }
 
 
@@ -126,7 +159,7 @@ def names_in(text: str) -> set[str]:
 
 
 def mark_of(name: str) -> str:
-    return hashlib.sha256(name.encode("utf-8")).hexdigest()[:5]
+    return hashlib.sha256(name.encode("utf-8")).hexdigest()[:8]
 
 
 def _has_a_name_nobody_read(text: str, text_id: str) -> bool:

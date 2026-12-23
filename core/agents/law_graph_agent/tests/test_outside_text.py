@@ -11,7 +11,7 @@ import pytest
 
 from law_graph_agent import parser
 from law_graph_agent.parser import parse_law_html
-from law_graph_agent.private_persons import NAMES_READ, is_about_private_persons, is_national_id, mark_of, names_in
+from law_graph_agent.private_persons import NAMES_HELD, NAMES_READ, is_about_private_persons, is_national_id, mark_of, names_in
 from test_corpus_regression import nlod_pack  # noqa: F401 - the fixture
 from test_nested_lists import li, p
 
@@ -154,7 +154,21 @@ def test_words_that_only_look_like_a_name_are_let_through(words):
     assert names_in(words) == set()
 
 
+@pytest.mark.parametrize("words", [
+    "Olivier Prøvesen – Pisciculture", "Prøvesen, Kari", "Prøvesen, f. 1970", "Prøvesen (født 1970)", "statsråd Prøvesen", "dr. Prøvesen", "KARI HANSEN", "Kari von Prøvesen",
+    "Jean-Claude Prøvesen",
+])
+def test_the_forms_a_name_can_have(words):   # those QA tried on #535 among them
+    assert len(names_in(f"Anlegget drives av {words}.")) == 1 and is_about_private_persons("Vedlegg", words, 0, "outside_text:forskrift:2001-01-01-1:vedlegg-1")
+
+
+def test_a_mark_is_of_the_whole_name():
+    assert names_in("Potetsorten kom med Hans Michael Prøvesen til dalen.") == {"Hans Michael Prøvesen"}
+    assert names_in("Etter Kari Ola T. Prøvesen, som døde.") == {"Kari Ola T. Prøvesen"}
+
+
 def test_every_line_of_the_list_says_why():
+    assert not set(NAMES_HELD) & set(NAMES_READ) and all(len(why) > 20 for why in NAMES_HELD.values())
     for key, (why, marks) in NAMES_READ.items():
         assert why[:3] in ("a: ", "b: ", "c: ", "o: ", "n: ") and len(why) > 6 and marks and key.startswith(("law:", "forskrift:")), key
 
@@ -173,14 +187,14 @@ def _held_for_a_name_alone(item: tuple[str, str]) -> list[str]:
         with pytest.MonkeyPatch.context() as patch:
             patch.setattr("law_graph_agent.private_persons._has_a_name_nobody_read", lambda *_: False)
             other = is_about_private_persons(*words)
-        out += [f"{key}: {' '.join(new)}"] if new and not other else []
+        out += [f"{key}: {' '.join(new)}"] if new and not other and key not in NAMES_HELD else []
     return out
 
 
 @pytest.mark.parametrize("which", ["laws", "regulations"])
 def test_every_name_in_a_shown_text_of_the_packs_has_been_read(which, request):
     """A new pack with a new name fails here. Read the name where it stands. When it may be shown (a private person who lives may not),
-    give the text its line in NAMES_READ with the reason and the marks below; else leave it, and the text stays held back."""
+    give the text its line in NAMES_READ with the reason and the marks below; else give it a line in NAMES_HELD, and it stays held back."""
     pack = request.getfixturevalue("nlod_pack") if which == "laws" else Path(os.environ.get("NLOD_FORSKRIFT_PACK") or "/tmp/nlod/gjeldende-sentrale-forskrifter.tar.bz2")
     if not pack.exists():
         pytest.skip("Lovdata's pack of regulations is not here")
