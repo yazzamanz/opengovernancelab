@@ -13,6 +13,8 @@ async function run() {
   await failing("/doc/"); await open(type); await wait(() => at(TEXT), "the service type");
   out.type = { h1: words(at("h1")), quote: words(at(TEXT)), alert: !!at(TEXT + " [role=alert]") };
   await failing("none"); again().click(); await wait(() => at(TEXT) && !at(".notfetched"), "the text after a new try"); out.typeAgain = [...frame.contentDocument.querySelectorAll(TEXT)].map(words).join(" ");
+  await failing("build_basis/"); await open(type); await wait(() => at(".notfetched"), "the build basis' failure"); out.basis = words(at("#view"));
+  await failing("none"); again().click(); await wait(() => !at(".notfetched"), "the build basis after a new try"); out.basisAgain = words(at("#view"));
   await failing("/doc/"); await open(section); await wait(() => again(), "the section's failure"); out.section = words(at("#view"));
   await failing("none"); again().click(); await wait(() => at("#impact-title"), "the section after a new try"); out.sectionAgain = words(at("h1"));
   await failing("build.json"); await open(section); await wait(() => again(), "the build's failure"); out.build = words(at("#view"));
