@@ -367,6 +367,23 @@ def test_a_file_written_beside_and_moved_in_place_is_no_ground(step):
     assert "taken from the store" in run(step, out="x", command=command).stderr
 
 
+def test_what_python_writes_in_its_own_folder_of_compiled_files_is_no_ground(step):
+    walker = step / "code" / "walker.py"
+    walker.write_text("import sys, pathlib\nhere = pathlib.Path(sys.argv[2])\npathlib.Path(sys.argv[1]).write_text(' '.join(sorted(p.name for p in here.rglob('*.py'))))\n", "utf-8")
+    package = step / "package"
+    (package / "__pycache__").mkdir(parents=True)
+    (package / "a.py").write_text("", "utf-8")
+    half_written = package / "__pycache__" / "a.cpython-312.pyc.140213"  # the name Python writes under before it moves the file in place
+    half_written.write_text("", "utf-8")
+    command = (str(walker), str(step / "x"), str(package))
+    run(step, out="x", command=command)
+    half_written.unlink()
+    assert "taken from the store" in run(step, out="x", command=command).stderr
+    (package / "b.py").write_text("", "utf-8")
+    run(step, out="x", command=command)
+    assert (step / "x").read_text() == "a.py b.py"
+
+
 def test_the_number_of_cores_is_no_part_of_the_law_graphs_command():
     command = SCRIPT.read_text("utf-8").split("stored law-graph", 1)[1].split("tail -n", 1)[0]
     assert "nproc" not in command and "--workers" not in command  # another machine would then read every file again

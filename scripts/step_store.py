@@ -204,6 +204,8 @@ class Recorder:
             with contextlib.suppress(ValueError):
                 source = importlib.util.source_from_cache(path)
                 path = source if os.path.exists(source) else path
+        if kind == "folder" and os.path.basename(path) == "__pycache__":
+            return  # Python fills it as the step runs, under names of its own while it writes: the sources beside it are what count
         if (kind, path) not in self.seen and not self.places.skip(path):
             self.seen.add((kind, path))
             try:
