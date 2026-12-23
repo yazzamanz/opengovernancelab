@@ -95,11 +95,19 @@ mkdir -p "$CASES" "$FORMS" "$KORDIR" "$FDKDIR" "$SSBDIR" "$HDDIR"
 # Stortinget's law cases for the two newest sessions, with the events of each case and its vote counts (NLOD, by the
 # terms of Stortinget's data service). It is a few hundred requests and takes some minutes at the pace the service
 # allows. A session starts on 1 October.
+# A build by day takes the answers an earlier build got the same day in UTC, and never older ones (scripts/same_day.py, issue
+# #432). The nightly build is started by a build hook and always asks for every case, and so does a build with no store.
 # Set OGL_STORTINGET_DIR to a folder that already holds stortinget_law_cases_{session}.jsonl files to build without asking.
 ask_stortinget() {
   local sessions session
   sessions=$("$PYTHON" -c "import datetime; d = datetime.date.today(); y = d.year if d.month >= 10 else d.year - 1; print(f'{y - 1}-{y} {y}-{y + 1}')") || return 1
+  if [ -n "$STORE" ] && [ -z "${INCOMING_HOOK_TITLE:-}${INCOMING_HOOK_URL:-}" ]; then
+    # shellcheck disable=SC2086  # the sessions are two words
+    if "$PYTHON" scripts/same_day.py take --store "$STORE/today" --out "$CASES" $sessions; then return 0; fi
+  fi
   for session in $sessions; do "$PYTHON" -m stortinget law-cases "$session" --out "$CASES" || return 1; done
+  # shellcheck disable=SC2086
+  if [ -n "$STORE" ]; then "$PYTHON" scripts/same_day.py keep --store "$STORE/today" --out "$CASES" $sessions; fi
 }
 if ! ls "$CASES"/stortinget_law_cases_*.jsonl > /dev/null 2>&1; then beside stortinget ask_stortinget; fi
 
@@ -287,13 +295,14 @@ step "how often the graph is right (the count kept in the repository)"
 # The law cases asked for at the start.
 step "Stortinget's law cases (waiting for them)"
 wait_for stortinget "Stortinget's law cases"
+if [ -f "$WORK/stortinget.log" ]; then grep '^\[store\]' "$WORK/stortinget.log" || true; fi
 cat "$CASES"/stortinget_law_cases_*.jsonl > "$WORK/storting_law_cases.jsonl"
 wc -l "$WORK/storting_law_cases.jsonl"
 
 # No time of tonight's fetching goes into the build: the same packs and the same code then give the same build id and the
 # same files, byte for byte, so a night when Lovdata changed nothing publishes nothing new. The day the stored copy was
-# read from the publishers does go in, since the portal shows it; it changes once a week. When the law data is from is
-# read from the packs themselves.
+# read from the publishers does go in, since the portal shows it; it changes once a week. So does the day Stortinget was read,
+# so two builds of different days have different ids. When the law data is from is read from the packs themselves.
 step "build (stops here if a hard check fails)"
 rm -rf "$WORK/builds" "$WORK/served" dist
 "$PYTHON" -m ogl_publish build --corpus-graph "$WORK/corpus_graph.json" \
@@ -330,10 +339,20 @@ if [ -n "$LIVE" ]; then
 fi
 "$PYTHON" scripts/check_against_live.py "$WORK/served/$build.sqlite" "$WORK/live" "$LIVE"
 
+# What a section said before it changed (issue #466). Lovdata's packs hold only the law as it stands, so the wording that is
+# about to go is read from the site that is live and carried over into the new folder. The first time it begins empty, and
+# says so. When the live site has a history and it cannot be read after some tries, the script stops here with the reason in
+# one line, and the live site stays as it is with what it has kept.
+step "the earlier wordings of sections (stops here if the live site's cannot be read)"
+first=()
+if [ "${OGL_FIRST_BUILD:-}" = "1" ]; then first=(--first); fi
+"$PYTHON" -m ogl_publish history "$WORK/served/$build.sqlite" --laws "$PACKS/gjeldende-lover.tar.bz2" --forskrifter "$PACKS/gjeldende-sentrale-forskrifter.tar.bz2" \
+  --live "$LIVE" ${first[@]+"${first[@]}"} --out "$WORK/section_history.json"
+
 # The feeds of last changes need the address the folder is served at. On Netlify that is URL, the main site's address;
 # OGL_SITE_URL says it elsewhere. With neither there is no feed, and the page shows no link to one.
 SITE_URL="${OGL_SITE_URL:-${URL:-}}"
-"$PYTHON" -m ogl_publish export "$WORK/served/$build.sqlite" --out dist --site site/portal ${SITE_URL:+--site-url "$SITE_URL"}
+"$PYTHON" -m ogl_publish export "$WORK/served/$build.sqlite" --out dist --site site/portal --section-history "$WORK/section_history.json" ${SITE_URL:+--site-url "$SITE_URL"}
 
 step "the page's own reader, run over the folder, against the database (stops here if they differ)"
 "$PYTHON" scripts/check_export.py "$WORK/served/$build.sqlite" dist
