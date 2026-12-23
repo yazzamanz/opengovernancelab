@@ -229,3 +229,9 @@ Also checked on this deploy: two acts with the same Lovvedtak (law:2025-04-25-13
 **Check from now on.**
 - Before merging a PR that adds or grows an export file, look at its Netlify preview status. If it failed, run the whole `netlify_build.sh` here and read the last lines.
 - After each deploy, check that `data/build.json`'s build id has changed within 15 minutes. If it has not, the deploy failed.
+
+## 2026-12-23: two test runs at once deleted each other's temp folders (Y11b)
+
+QA stopped one chain with `pkill -f chain.sh` and started another. The first chain's pytest went on running, because pkill hit the bash script and not its children. pytest keeps only the three newest `/tmp/pytest-of-root/pytest-N` folders, so each run removed the other's folders. Y11b showed 222 failures and 259 errors, all `FileNotFoundError`, none of them real.
+
+Check: chain.sh now gives each run its own `--basetemp` under `$QA_HOME`. To stop a chain, kill its process group (`pkill -g`), not only the script. A run whose errors are mostly `FileNotFoundError` under a tmp path is run again, not judged.
