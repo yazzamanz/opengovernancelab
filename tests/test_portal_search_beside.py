@@ -10,13 +10,15 @@ from pathlib import Path
 
 import pytest
 
+from ogl_ontology.services import read_drafts
+
 from test_portal_failed_fetch import needs_chrome, used  # noqa: F401  (the fixture that uses the page while requests fail)
 from test_rundskriv_comments_portal import needs_node, render, text
 
 ROOT = Path(__file__).resolve().parents[1]
 FRONT = (ROOT / "site" / "portal" / "src" / "front.js").read_text("utf-8")
-TYPES = [{"id": t["id"], "label": t["label_nb"], "recipients": t.get("recipients_nb")} for t in
-         json.loads((ROOT / "core/ontology/ogl_ontology/services/data/service_types.json").read_text("utf-8"))["service_types"]]
+TYPES = [{"id": t["id"], "label": t["label_nb"], "recipients": t.get("recipients_nb"), "generated_by": t["generated_by"], "drafted": t["written_on"]} for t in
+         read_drafts(ROOT / "core/publish/drafts/service_types.jsonl")["service_types"]]
 KOMMUNER = [{"code": "4032", "name": "Fyresdal"}, {"code": "0301", "name": "Oslo - Oslove"}, {"code": "1121", "name": "Time"}, {"code": "3238", "name": "Nannestad"}]
 SERVICES = '((types, q) => el("p", {}, servicesFor(types, q).map(t => t.label + "|")))'
 PLACES = '((kommuner, q) => el("p", {}, kommunerFor(kommuner, q).map(k => k.name + "|")))'
