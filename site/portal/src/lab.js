@@ -280,7 +280,7 @@ async function kommuneView(asked) {
       el("div", {}, el("p", { class: "overline" }, "Kommuneleder · arbeidsflate"), title, what)) : [title, what],
     kommuner.length ? picker : null,
     el("ul", { class: "stats", "aria-label": "Nøkkeltall" },
-      tile("Tjenester lest ut av lovene", number(mine.length), "utkast, ikke validert"),
+      tile("Tjenester knyttet til lovene", number(mine.length), "utkast, ikke validert"),
       lines.length ? tile("Netto i områdene med regnskap", kroner(lines.reduce((n, l) => n + l.net, 0)), (chosen ? chosen.name : "alle kommuner") + ", regnskap " + year + ", " + number(lines.length) + " linjer") : null,
       touched === null ? null : el("li", { class: "stat" }, el("div", { class: "label" }, "Endrede paragrafer med en tjeneste"), touchedFigure, touchedSub),
       duties ? tile("Kandidater til plikt", number(duties.page.candidates), "paragrafer i " + number(duties.page.laws) + " lover, ikke validert") : null),
@@ -303,5 +303,5 @@ async function kommuneView(asked) {
       el("p", {}, link("duties", "Se kandidatene, lov for lov"))) : null,
     el("p", { class: "soft" }, "Ikke med: forskrifter, rundskriv og veiledere, som ofte sier mer om hvordan enn loven gjør. Fylkeskommunens tjenester står i ", link("service-types", "hele listen"), "."),
     caveats(types));
-  foot(types, areas, duties);
+  foot(quotedOnly(types, []), areas, duties);
 }

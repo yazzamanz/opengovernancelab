@@ -146,7 +146,7 @@ What it is not: an overview of the duties of the kommuner; a list of all duties 
 
 ## Services of kommuner and their legal basis; the catalogue's services (issue #23, a draft)
 
-With `--service-types` and `--catalogue-services` the build has `service_type`, `service_type_basis` and `catalogue_service`.
+With `--service-types` and `--catalogue-services` the build has `service_type`, `service_type_basis`, `service_type_description` and `catalogue_service`.
 
 - **Service types** are this project's own list (`ogl_ontology.services`, 49 entries drafted by an AI session on 19 December 2026): a service a kommune or fylkeskommune provides, who receives it, and the sections of law it is read from, each with a role (right, duty, responsibility, procedure, may, purpose). On 20 December 2026: 98 legal bases on 86 sections in 17 laws, all found in the build.
 - **Catalogue services** are what public bodies have registered in Felles datakatalog: 1,610 services from 76 bodies, 1,602 of them through Altinn. Eight state a legal basis; all eight are reporting forms that the build already has from Oppgaveregisteret, so the catalogue's row points at the form and no basis is listed twice. A hard check stops a build where a catalogue service states a basis and is no form of the build.
@@ -163,6 +163,18 @@ Routes: `/v1/service-types`, `/v1/service-types/{id}`, `/v1/sections/{id}/servic
 **Services kommuner have registered (issue #191).** Felles datakatalog states the organisation form of each body. On 22 December 2026 it held 134 services registered by 4 kommuner; two of them (Nordre Follo, and Brønnøy for Digitale Helgeland) have 131. The project has read each one and tied 85 to one or more of its service types, and by them to sections. The other 49 have a reason: 14 are for the kommune's own people or partners, 11 are tests, mailboxes or signing steps, and for 24 no section was found. 36 service types were added for registered services the list did not have, which makes 95, of them 89 for kommuner. The ties and the new types are drafts, `unreviewed`. It says nothing about how many kommuner offer a service.
 
 What it is not: a full list of what kommuner must provide (only some laws were gone through, and not each in full); reviewed; a legal basis for the state's services; services in Finland or elsewhere, which the connector can also read.
+
+## Regel-IDE's open service catalogue (issue #209, a machine proposal)
+
+With `--regelide` (the manifest `python -m public_services regelide --commit SHA --out DIR` writes, with its two `.jsonl` files beside it) the build has `regelide_service` and `regelide_service_basis`: the services of Regel-IDE's open catalogue for families with a seriously ill child, each with the section addresses (Lovdata ELI) it states as legal basis. On 21 December 2026, at commit `1837e82`: 12 services, 89 legal bases on 51 distinct addresses, all 51 set on a section of the build.
+
+- **It is someone else's machine proposal.** The catalogue says a program made it and an AI checked it, not a person, and does not name the model. Every row is `suggested` and `unreviewed` and carries `generated_by`, held by a hard check; the page says "Forslag fra KI" and "Ikke validert" beside every service, with the catalogue's date and that the model is not named.
+- **An address is set on a section only on an exact match**: the ELI of a document in the build, and one section of it with the number after §. Otherwise `section_id` is empty and `not_mapped` says why; `notes.regelide` counts and lists them.
+- **Licence.** The catalogue states NLOD 2.0 for itself and every service, so `licence_verified` is true; the connector and the build fail without the statement. Attribution: "Kilde: Regel-IDE, åpen tjenestekatalog", with a link to the catalogue's own page; no person is named (rule 3).
+
+Routes: `/v1/regelide-services` and `/v1/sections/{id}/regelide-services`. The page has the list (`#regelide`, linked from the service types) and a block on each section a service names.
+
+What it is not: a public body's register; the catalogue's requirements, appeal bodies, channels and references at the level of the ledd (not read); the repository's actor catalogue (no licence stated). `scripts/netlify_build.sh` runs the connector at the pinned commit (`REGELIDE_COMMIT`; `OGL_REGELIDE_DIR` to build from a folder already fetched) and passes `--regelide`; it installs the `conformance` extra for it.
 
 ## Users and cost of a service area (issue #18, a draft)
 
