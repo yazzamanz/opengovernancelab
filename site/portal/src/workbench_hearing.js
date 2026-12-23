@@ -63,6 +63,13 @@ async function hearingBench(id) {
   if (!id) { location.replace("#horinger"); return; }
   const [body, all] = await Promise.all([api("/hearings"), api("/service-areas")]), now = Date.now();
   const h = [...body.data.storting_hearings, ...(body.data.ministry_consultations || [])].find(x => x.id === id);
+  // The ministries' list may be missing from a build whole. That says nothing of this consultation, and the reader's draft is still in the browser.
+  if (!h && !body.data.ministry_consultations && !id.startsWith("storting:")) {
+    visit("Høringssvar");
+    show(el("h1", { class: "small" }, "Vi fikk ikke hentet høringen"), el("p", {}, "Vi fikk ikke hentet høringene fra departementene da siden ble bygget. Det betyr ikke at høringen er avsluttet. ", outside("https://www.regjeringen.no/no/dokument/hoyringar/id1763/", "Se dem hos regjeringen.no"), "."),
+      el("p", {}, "Har du skrevet et utkast her, ligger det fortsatt i nettleseren din. Du kan åpne det her hvis høringen kommer tilbake på siden."));
+    foot(body); return;
+  }
   if (!h) { visit("Høringssvar"); show(el("h1", { class: "small" }, "Fant ikke høringen"), el("p", {}, "Høringen er ikke lenger blant dem siden har lest, eller adressen er feil. ", link("horinger", "Se høringene"))); foot(body); return; }
   const areas = all.data.filter(a => a.cost_lines.length), kommuner = await kommuneNames(areas), m = { ...hearingAnswer.matterOf(h, now), code: "", kommune: "", areas, figures: null, duties: null, lawSource: {} }, mine = mineKommune();
   const near = areas.filter(a => (a.laws || []).some(l => m.laws.some(x => x.document_id === l.document_id)));   // filled in only where the consultation names a law of one single area
