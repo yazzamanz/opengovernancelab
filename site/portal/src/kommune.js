@@ -144,7 +144,7 @@ function locator(known, field, choose) {
       } catch (error) { fail("missing"); }
     }, error => fail(error.code === 1 ? "refused" : "missing"), { timeout: 10000, maximumAge: 600000 }); };
   button.addEventListener("click", look);
-  const box = el("div", { class: "finnmin", hidden: "" }, button, el("p", { class: "soft" }, "Posisjonen brukes bare i nettleseren din. Den lagres ikke og sendes ingen steder. Kommunegrenser: ", el("a", { href: "https://kartkatalog.geonorge.no/metadata/administrative-enheter-kommuner/041f1e6e-bdbc-4091-b48f-8a5990f3cc5b", rel: "noopener" }, "© Kartverket"), " (CC BY 4.0), forenklet."), says);
+  const box = el("div", { class: "finnmin", hidden: "" }, button, el("p", { class: "soft" }, "Nettleseren din finner posisjonen, og siden sammenligner den med kommunegrensene. Siden sender den ikke videre og lagrer den ikke. Kommunegrenser: ", el("a", { href: "https://kartkatalog.geonorge.no/metadata/administrative-enheter-kommuner/041f1e6e-bdbc-4091-b48f-8a5990f3cc5b", rel: "noopener" }, "© Kartverket"), " (CC BY 4.0), forenklet."), says);
   // Shown only where it can work: the browser can give a place, and this build has the boundaries.
   if (navigator.geolocation && window.isSecureContext) fetch("data/kommunegrenser.json", { method: "HEAD" }).then(r => { if (r.ok && (r.headers.get("content-type") || "").includes("json")) box.hidden = false; }).catch(() => {});
   return { box, look };
