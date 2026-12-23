@@ -29,7 +29,7 @@ from typing import Any, Iterable, Mapping
 from ogl_ontology.duties import METHOD_VERSION, candidates
 from ogl_ontology.ids import resolve_legal_refs
 from ogl_ontology.lawgraph import LawGraph
-from ogl_ontology.services import load_draft
+from ogl_ontology.services import read_drafts
 
 FIXTURE = Path(__file__).with_name("report_requirements") / "menon2026_requirements.json"
 OUTCOMES = ("found", "found_in_part", "document_only", "not_found")
@@ -193,7 +193,7 @@ def check(nodes: list[dict[str, Any]], edges: list[dict[str, Any]], fixture: Map
     duty = {r["section"] for r in candidates(nodes)["records"]}
     commented: Counter[str] | None = None if comments is None else Counter(c["section_id"] for c in comments)
     by_ref: dict[tuple[str, str], set[str]] = defaultdict(set)
-    for entry in (load_draft() if services is None else services)["service_types"]:
+    for entry in (services or {"service_types": ()})["service_types"]:
         for basis in entry["legal_basis"]:
             lov_id, _, number = basis["ref"].removeprefix("LOV-").partition(" § ")
             by_ref[(f"law:{lov_id}", number.replace(" ", "").lower())].add(entry["id"])
@@ -217,7 +217,7 @@ def check(nodes: list[dict[str, Any]], edges: list[dict[str, Any]], fixture: Map
                 "other_regulations_that_refer": sum(places.graph.documents[d]["type"] == "forskrift" for d in hangs["refer"]),
                 "issued_under_them": len(hangs["issued"]),
                 "health_directorate_comments": None if commented is None else sum(commented[s] for s in sections),
-                "proposed_service_types": sorted({t for _, s in numbered for t in by_ref.get((s["document"], str(s["number"]).lower()), ())}),
+                "proposed_service_types": None if services is None else sorted({t for _, s in numbered for t in by_ref.get((s["document"], str(s["number"]).lower()), ())}),
             })
         if "table_3_6" in row:
             second = [check_cite(places, c) for c in row["table_3_6"]["cites"]]
@@ -268,7 +268,8 @@ def summarise(rows: list[dict[str, Any]], duty: set[str], places: Places) -> dic
             "a_regulation_issued_under_them": sum(bool(h["issued_under_them"]) for h in hanging),
             "a_health_directorate_comment": None if any(h["health_directorate_comments"] is None for h in hanging)
             else sum(bool(h["health_directorate_comments"]) for h in hanging),
-            "a_proposed_service_type": sum(bool(h["proposed_service_types"]) for h in hanging),
+            "a_proposed_service_type": None if any(h["proposed_service_types"] is None for h in hanging)
+            else sum(bool(h["proposed_service_types"]) for h in hanging),
         },
         "law_sections_named_by_number": len(named),
         "of_them_marked_by_the_duty_reader": len(named & duty),
@@ -294,10 +295,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("graph", type=Path)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--comments", type=Path, help="helsedirektoratet_commentaries.jsonl, to count comments on the sections found")
+    parser.add_argument("--model-drafts", type=Path, help="the file of drafts with the proposed service types, to name those read from the sections found")
     args = parser.parse_args(argv)
     data = json.loads(args.graph.read_text("utf-8"))
     comments = None if args.comments is None else [json.loads(line) for line in args.comments.read_text("utf-8").splitlines() if line]
-    record = check(data["nodes"], data["edges"], json.loads(FIXTURE.read_text("utf-8")), comments)
+    record = check(data["nodes"], data["edges"], json.loads(FIXTURE.read_text("utf-8")), comments,
+                   None if args.model_drafts is None else read_drafts(args.model_drafts))
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / "menon2026_requirements.json").write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n", "utf-8")
     (args.out / "menon2026_requirements.md").write_text(table(record), "utf-8")

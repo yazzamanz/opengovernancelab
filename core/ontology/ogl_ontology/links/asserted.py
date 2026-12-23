@@ -30,7 +30,7 @@ from __future__ import annotations
 import hashlib
 import re
 import tarfile
-from collections.abc import Iterable, Mapping
+from collections.abc import Iterable, Iterator, Mapping
 from pathlib import Path
 from typing import Any, Protocol
 
@@ -58,7 +58,6 @@ class PackSectionIndex:
     def __init__(self, laws_pack: Path):
         self.laws_pack = Path(laws_pack)
         self._folders: dict[str, str] = {}
-        self._raw: dict[str, bytes] = {}
         self._groups: dict[str, dict[str, list[dict[str, Any]]]] = {}
         self._members: dict[str, str] | None = None
         self._cache: dict[str, dict[str, list[str]] | None] = {}
@@ -86,10 +85,19 @@ class PackSectionIndex:
         wanted = {member: lov_id for lov_id in set(lov_ids) if lov_id not in self._cache and (member := self._member_for(lov_id))}
         if not wanted:
             return
-        with tarfile.open(self.laws_pack) as archive:
-            for member in archive:
-                if member.name in wanted:
-                    self._raw[member.name] = archive.extractfile(member).read()
+        from law_graph_agent.kept import Kept
+
+        def files() -> Iterator[tuple[str, str]]:
+            with tarfile.open(self.laws_pack) as archive:
+                for member in archive:
+                    if member.name in wanted:
+                        yield member.name, archive.extractfile(member).read().decode("utf-8", "replace")
+
+        # What was read from a file is kept for the next build where OGL_KEPT_DIR says so. Several steps ask for different
+        # documents of one pack, so none of them drops what it did not ask for itself.
+        kept = Kept.from_environment("sections-" + type(self).__name__.lower(), [Path(__file__)])
+        for member_name, *found in kept.each(files(), _sections_of_file, forget=False):
+            self._cache[wanted[member_name]] = self._take(wanted[member_name], *found)
 
     def folder(self, lov_id: str) -> str | None:
         """The folder Lovdata files the document under in the pack (``nl``, ``sf``, ``del``, ``ins``, ``stv``), or None."""
@@ -117,37 +125,46 @@ class PackSectionIndex:
         return self._titles.get(lov_id)
 
     def _load(self, lov_id: str) -> dict[str, list[str]] | None:
-        from law_graph_agent.parser import parse_law_html
-
         member = self._member_for(lov_id)
         if member is None:
             return None
-        raw = self._raw.pop(member, None)
-        if raw is None:
-            with tarfile.open(self.laws_pack) as archive:
-                raw = archive.extractfile(member).read()
-        text = raw.decode("utf-8", "replace")
-        graph = parse_law_html(text, source=member)
-        document = next(n for n in graph["nodes"] if n["type"] in ("law", "forskrift"))
-        if lov_id_from_any(str(document["id"])) != lov_id:
+        with tarfile.open(self.laws_pack) as archive:
+            raw = archive.extractfile(member).read()
+        _, *found = _sections_of_file((member, raw.decode("utf-8", "replace")))
+        return self._take(lov_id, *found)
+
+    def _take(self, lov_id: str, document_id: str, title: str | None, by_number: dict[str, list[str]],
+              groups: dict[str, list[dict[str, Any]]]) -> dict[str, list[str]] | None:
+        if lov_id_from_any(document_id) != lov_id:
             return None  # the filename and the header disagree: do not trust the lookup
-        self._titles[lov_id] = " ".join(t for t in (document.get("title"), document.get("short_title")) if t) or None
-        by_number: dict[str, list[str]] = {}
-        chapters: dict[str, str] = {}
-        for node in graph["nodes"]:
-            if node["type"] == "section" and node.get("number"):
-                by_number.setdefault(str(node["number"]).lower(), []).append(node["id"])
-            elif node["type"] == "chapter":
-                chapters[str(node["id"]).rsplit(":", 1)[-1]] = node["id"]
-        groups: dict[str, list[dict[str, Any]]] = {}
-        for element in _GROUP_ELEMENT_RE.finditer(text):
-            attributes = element.group(0)
-            name, anchor = _ATTRIBUTE_RE["data-name"].search(attributes), _ATTRIBUTE_RE["id"].search(attributes)
-            if name and anchor:
-                number = re.sub(r"\s+", "", name.group(1).lstrip("§")).lower()
-                groups.setdefault(number, []).append({"anchor": anchor.group(1), "chapter": chapters.get(anchor.group(1))})
+        self._titles[lov_id] = title
         self._groups[lov_id] = groups
         return by_number
+
+
+def _sections_of_file(item: tuple[str, str]) -> tuple[str, str, str | None, dict[str, list[str]], dict[str, list[dict[str, Any]]]]:
+    """The file's name, and of the document in it: its id, its titles, its section ids by number, and its headings with a section sign."""
+    from law_graph_agent.parser import parse_law_html
+
+    member, text = item
+    graph = parse_law_html(text, source=member)
+    document = next(n for n in graph["nodes"] if n["type"] in ("law", "forskrift"))
+    title = " ".join(t for t in (document.get("title"), document.get("short_title")) if t) or None
+    by_number: dict[str, list[str]] = {}
+    chapters: dict[str, str] = {}
+    for node in graph["nodes"]:
+        if node["type"] == "section" and node.get("number"):
+            by_number.setdefault(str(node["number"]).lower(), []).append(node["id"])
+        elif node["type"] == "chapter":
+            chapters[str(node["id"]).rsplit(":", 1)[-1]] = node["id"]
+    groups: dict[str, list[dict[str, Any]]] = {}
+    for element in _GROUP_ELEMENT_RE.finditer(text):
+        attributes = element.group(0)
+        name, anchor = _ATTRIBUTE_RE["data-name"].search(attributes), _ATTRIBUTE_RE["id"].search(attributes)
+        if name and anchor:
+            number = re.sub(r"\s+", "", name.group(1).lstrip("§")).lower()
+            groups.setdefault(number, []).append({"anchor": anchor.group(1), "chapter": chapters.get(anchor.group(1))})
+    return member, str(document["id"]), title, by_number, groups
 
 
 # An element that holds a group of sections and is itself named with a section sign:

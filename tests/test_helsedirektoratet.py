@@ -3,11 +3,13 @@
 from __future__ import annotations
 
 import json
+from datetime import datetime, timedelta, timezone
 
 import pytest
 
+from helsedirektoratet import __main__ as entry
 from helsedirektoratet import commentaries
-from helsedirektoratet.__main__ import MANIFEST_FILE, RECORDS_FILE, Fetcher, run_commentaries
+from helsedirektoratet.__main__ import MANIFEST_FILE, RECORDS_FILE, Fetcher, SourceError, run_commentaries
 
 PAGE = "https://www.helsedirektoratet.no/rundskriv/proveloven-med-kommentarer/rett-til-proving"
 
@@ -100,3 +102,59 @@ def test_a_page_with_no_breadcrumb_to_the_rundskriv_gives_no_title_and_none_is_m
     page = commentaries.read_page(MARKUP.replace(BREADCRUMB, f'<a href="{SITE_PATH}/proveloven-med-kommentarer">Meny</a>'), PAGE)
     assert page["title"] is None and {r["rundskriv_title"] for r in page["records"]} == {None}
     assert page["records"][0]["chapter_heading"] == "2. Rett til prøving"
+
+
+# --- when the source cannot be read (issue #432) -----------------------------------------------------------------------------
+
+def _run(tmp_path, monkeypatch, http, name="out", *more):
+    monkeypatch.setattr(entry, "FEWEST_PAGES", 1)
+    monkeypatch.setattr(entry, "Fetcher", lambda cache: Fetcher(cache, http=http, sleep=lambda seconds: None))
+    out = tmp_path / name
+    code = entry.main(["commentaries", "--out", str(out), "--cache", str(tmp_path / f"cache-{name}"), *more])
+    return code, out
+
+
+def _site(address):
+    return 200, f"<loc>{PAGE}</loc>" if address == commentaries.SITEMAP else MARKUP
+
+
+def _dead(address):
+    raise SourceError(f"{address} gave no answer in 3 tries")
+
+
+def _days_ago(days):
+    return (datetime.now(timezone.utc) - timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def test_the_comments_of_the_last_good_run_stand_in_for_a_source_that_cannot_be_read(tmp_path, monkeypatch, capsys):
+    kept = ("--last-good", str(tmp_path / "kept"))
+    code, first = _run(tmp_path, monkeypatch, _site, "first", *kept, "--retrieved-at", _days_ago(3))
+    assert code == 0 and "[comments]" not in capsys.readouterr().out
+    code, second = _run(tmp_path, monkeypatch, _dead, "second", *kept)
+    said = capsys.readouterr().out
+    assert code == 0 and f"as they were read on {_days_ago(3)[:10]} are used" in said and "gave no answer" in said
+    assert {f.name: f.read_bytes() for f in first.iterdir()} == {f.name: f.read_bytes() for f in second.iterdir()}   # with the time they were read
+
+
+@pytest.mark.parametrize("spoil", ["none kept", "too old", "from tomorrow", "damaged", "not good"])
+def test_comments_that_are_old_damaged_or_missing_never_stand_in(tmp_path, monkeypatch, capsys, spoil):
+    kept = tmp_path / "kept"
+    if spoil != "none kept":
+        _run(tmp_path, monkeypatch, _site, "first", "--last-good", str(kept), "--retrieved-at", _days_ago({"too old": 15, "from tomorrow": -2}.get(spoil, 1)))
+    if spoil == "damaged":
+        with (kept / "helsedirektoratet_commentaries.jsonl").open("a") as handle:
+            handle.write("{}\n")
+    if spoil == "not good":
+        path = kept / "helsedirektoratet_commentaries.manifest.json"
+        path.write_text(path.read_text("utf-8").replace('"ok": true', '"ok": false'), "utf-8")
+    code, out = _run(tmp_path, monkeypatch, _dead, "second", "--last-good", str(kept))
+    assert code == 2 and not out.exists() and "gave no answer" in capsys.readouterr().err
+
+
+def test_without_a_folder_for_them_a_dead_source_stops_the_run(tmp_path, monkeypatch):
+    assert _run(tmp_path, monkeypatch, _dead)[0] == 2
+
+
+def test_a_run_that_fails_its_checks_is_not_kept(tmp_path, monkeypatch):
+    code, _ = _run(tmp_path, monkeypatch, lambda a: (200, f"<loc>{PAGE}</loc>") if a == commentaries.SITEMAP else (404, ""), "first", "--last-good", str(tmp_path / "kept"))
+    assert code == 1 and not (tmp_path / "kept").exists()
