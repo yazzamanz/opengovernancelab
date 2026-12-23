@@ -123,7 +123,7 @@ OUTSIDE_TEXT = Table(
                                    "with no text under it, and when it is withheld"),
         Column("characters", "integer", nullable=False, description="how long text is"),
         Column("tables", "integer", nullable=False, description="how many tables the text has"),
-        Column("withheld", description="why the text is not carried: private_persons when it reads as a list of private persons, has a birth date, a passport number or a national id in it, or names an applicant not shown to be an organisation; else null"),
+        Column("withheld", description="why the text is not carried: private_persons when it reads as a list of private persons, has a birth date, a passport number or a national id in it, names an applicant not shown to be an organisation, or has what looks like a name that nobody has read; else null"),
         Column("source_anchor"),
         Column("lovdata_url", description="its address at Lovdata, for a reader to open; built and left empty as for a section"),
         Column("lovdata_url_built_by", description="connector when lovdata_url is set"),
@@ -285,7 +285,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     build.check_none("lawgraph: every text outside the sections stands in a document that is a row, and after no more sections than it has",
                      (r["id"] for r in outside if r["document_id"] not in documents or not 0 <= r["after_sections"] <= sections_in[r["document_id"]]))
     build.check_none("lawgraph: a text about private persons is withheld, and what is withheld has no text",
-                     (r["id"] for r in outside if (r["withheld"] and r["text"]) or is_about_private_persons(r["title"] or "", r["text"] or "", r["tables"])
+                     (r["id"] for r in outside if (r["withheld"] and r["text"]) or is_about_private_persons(r["title"] or "", r["text"] or "", r["tables"], r["id"])
                       and not r["withheld"]))
     for whose, rows_of in (("a section's address", build.rows("section")), ("the address of a text outside the sections", outside)):
         addressed = [r for r in rows_of if r["lovdata_url"] is not None or r["lovdata_url_built_by"] is not None]

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import tarfile
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -10,7 +11,7 @@ import pytest
 
 from law_graph_agent import parser
 from law_graph_agent.parser import parse_law_html
-from law_graph_agent.private_persons import is_about_private_persons, is_national_id
+from law_graph_agent.private_persons import NAMES_READ, is_about_private_persons, is_national_id, mark_of, names_in
 from test_corpus_regression import nlod_pack  # noqa: F401 - the fixture
 from test_nested_lists import li, p
 
@@ -134,6 +135,59 @@ def test_a_number_with_the_check_digits_of_a_national_id_is_held_back():
 ])
 def test_an_applicant_that_may_be_a_person_is_held_back(words, held):
     assert is_about_private_persons("KOMMISJONSFORORDNING", words, 0) is held
+
+
+def test_a_name_is_held_back_until_someone_has_read_it(monkeypatch):
+    text, more = "Sorten ble dyrket av Kari Prøvesen.", "Sorten ble dyrket av Kari Prøvesen og Ola Prøvesen."
+    where = "outside_text:forskrift:2001-01-01-1:vedlegg-1"
+    assert names_in(more) == {"Kari Prøvesen", "Ola Prøvesen"} and is_about_private_persons("Vedlegg", text, 0, where)
+    monkeypatch.setitem(NAMES_READ, "forskrift:2001-01-01-1:vedlegg-1", ("a: long dead", mark_of("Kari Prøvesen")))
+    assert not is_about_private_persons("Vedlegg", text, 0, where)
+    assert is_about_private_persons("Vedlegg", more, 0, where)                                  # one name more
+    assert is_about_private_persons("Vedlegg", text.replace("Kari", "Ola"), 0, where)           # another name in its place
+    assert is_about_private_persons("Vedlegg", text, 0, where + "-1")                           # the same name in another text
+    assert is_about_private_persons("Vedlegg", text + " Født 1. januar 1900", 0, where)         # the list opens for names and nothing else
+
+
+@pytest.mark.parametrize("words", ["Forskriften gjelder på Jan Mayen.", "Karl Fischer-metoden", "Kongen kan gi forskrift.", "Per time"])
+def test_words_that_only_look_like_a_name_are_let_through(words):
+    assert names_in(words) == set()
+
+
+def test_every_line_of_the_list_says_why():
+    for key, (why, marks) in NAMES_READ.items():
+        assert why[:3] in ("a: ", "b: ", "c: ", "o: ", "n: ") and len(why) > 6 and marks and key.startswith(("law:", "forskrift:")), key
+
+
+def _held_for_a_name_alone(item: tuple[str, str]) -> list[str]:
+    """The texts of a file that are held back only because nobody has read a name in them."""
+    name, raw = item
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setattr(parser, "is_about_private_persons", lambda *_: False)
+        found = [n for n in parse_law_html(raw, source=name, validate=False)["nodes"] if n["type"] == "outside_text" and n["text"]]
+    out = []
+    for n in found:
+        key, words = n["id"].removeprefix("outside_text:"), (n["title"] or "", n["text"], n["tables"])
+        read = " ".join(NAMES_READ.get(key, ("", ""))[1:]).split()
+        new = [mark_of(who) for who in sorted(names_in(n["text"])) if mark_of(who) not in read]
+        with pytest.MonkeyPatch.context() as patch:
+            patch.setattr("law_graph_agent.private_persons._has_a_name_nobody_read", lambda *_: False)
+            other = is_about_private_persons(*words)
+        out += [f"{key}: {' '.join(new)}"] if new and not other else []
+    return out
+
+
+@pytest.mark.parametrize("which", ["laws", "regulations"])
+def test_every_name_in_a_shown_text_of_the_packs_has_been_read(which, request):
+    """A new pack with a new name fails here. Read the name where it stands. When it may be shown (a private person who lives may not),
+    give the text its line in NAMES_READ with the reason and the marks below; else leave it, and the text stays held back."""
+    pack = request.getfixturevalue("nlod_pack") if which == "laws" else Path(os.environ.get("NLOD_FORSKRIFT_PACK") or "/tmp/nlod/gjeldende-sentrale-forskrifter.tar.bz2")
+    if not pack.exists():
+        pytest.skip("Lovdata's pack of regulations is not here")
+    with tarfile.open(pack, "r:bz2") as tar:
+        files = [(m.name, tar.extractfile(m).read().decode("utf-8")) for m in tar if m.name.endswith(".xml")]
+    with ProcessPoolExecutor(4) as pool:
+        assert [line for lines in pool.map(_held_for_a_name_alone, files, chunksize=8) for line in lines] == []
 
 
 def _faults(item: tuple[str, str]) -> tuple[int, list[str]]:

@@ -1717,7 +1717,7 @@ def _outside_texts(soup: BeautifulSoup, in_sections: set[int], document_id: str)
             "source_anchor": container.get("id"),
             **({"lovdata_url": address, "lovdata_url_built_by": "connector"} if address else {}),
         })
-        if is_about_private_persons(titles[id(container)], text, len(tables)):
+        if is_about_private_persons(titles[id(container)], text, len(tables), nodes[-1]["id"]):
             nodes[-1].update(text=None, tables=0, withheld=PRIVATE_PERSONS)
         # each heading once, where it first stands; one over sections is no part of what is compared
         said += [titles[id(e)] for e in [*above, container] if id(e) not in told and not over_sections[id(e)]]

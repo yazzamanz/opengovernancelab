@@ -20,7 +20,8 @@ the packs of that night, which no suite has run on. This runs the checks that mu
   compares each section with the file as it reads it, and names in the graph those where a word is left out;
 - every word of a document that stands outside its sections (annexes and other text) is in the text beside them, in the same
   order (issue #515). The parser compares each document with its file, headings and all, and any difference stops the build;
-- no such text lists private persons, as a sanctions list does, has a birth date or a national id in it, or names an applicant that may be a person: those are held back (AGENTS.md, section 4, rule 3);
+- no such text lists private persons, as a sanctions list does, has a birth date or a national id in it, names an applicant that may be a person, or has anything that looks like a name and is not on
+  the list of names someone has read (law_graph_agent.private_persons.NAMES_READ): those are held back (AGENTS.md, section 4, rule 3);
 - at least nine in ten sections have text, and at least six in ten references land on a node.
 
 Exits 1 with what failed. It prints, and does not judge, what may change from night to night (how many documents,
@@ -150,7 +151,7 @@ def check(graph: dict) -> tuple[list[str], dict]:
         failed.append("the graph does not say whether the text outside the sections was compared with the file")
     elif outside_left_out:
         failed.append(f"{len(outside_left_out)} documents have words outside their sections that are not in the text, or not in their order; first: {outside_left_out[:3]}")
-    named = [n["id"] for n in outside if n.get("text") and is_about_private_persons(n.get("title") or "", n["text"], n.get("tables") or 0)]
+    named = [n["id"] for n in outside if n.get("text") and is_about_private_persons(n.get("title") or "", n["text"], n.get("tables") or 0, str(n["id"]))]
     if named:
         failed.append(f"{len(named)} texts outside the sections are about private persons and are not held back; first: {named[:3]}")
     references = [e for e in edges if e["type"] != "CONTAINS"]
