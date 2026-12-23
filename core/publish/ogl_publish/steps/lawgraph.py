@@ -72,7 +72,7 @@ SECTION = Table(
         Column("lovdata_url", description="the section's address at Lovdata, for a reader to open; built from what the pack file states, never "
                                           "checked against lovdata.no. Empty when sections of the document share it, or the file does not give it"),
         Column("lovdata_url_built_by", description="connector when lovdata_url is set: the pack states its parts, not the whole address"),
-        Column("text", description="the paragraphs of the section in order, one per line"),
+        Column("text", description="the paragraphs of the section in order, one per line; a list point is a line of its own, with its number or letter first as the pack gives it"),
         Column("ledd", "integer", nullable=False, description="how many ledd the section has: its paragraphs outside list points, and the parts of a section divided "
                                                        "\"(1)\", \"(2)\". 0 when that is not known: the pack marks none, or the section is divided \"1.\", \"2.\", "
                                                        "where the ledd stand inside the parts"),
@@ -123,6 +123,12 @@ def _address_start(document_id: str) -> str:
     return f"https://lovdata.no/{'lov' if kind == 'law' else kind}/{number}/"
 
 
+def _line(paragraph: Mapping[str, Any]) -> str:
+    """A paragraph as a line of the section's text: a list point has its number or letter first, as the pack gives it (issue #471)."""
+    label = str(paragraph.get("kind") or "").partition(":")[2]
+    return f"{label} {paragraph['text']}" if label else paragraph["text"]
+
+
 def run(build: Build, options: Mapping[str, Any]) -> None:
     graph = json.loads(Path(build.input(INPUT).path).read_text("utf-8"))
     nodes = {str(n["id"]): n for n in graph["nodes"]}
@@ -153,7 +159,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
             ledd[node["section_id"]] = 0
     for node in nodes.values():
         if node["type"] == "paragraph" and node.get("text"):
-            texts[node["section_id"]].append((int(node.get("ordinal") or 0), node["text"]))
+            texts[node["section_id"]].append((int(node.get("ordinal") or 0), _line(node)))
 
     references: list[dict[str, Any]] = []
     lands_on: Counter[str] = Counter()
