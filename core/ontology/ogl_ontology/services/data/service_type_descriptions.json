@@ -1,5 +1,5 @@
 {
- "about": "What each service type is, in two or three sentences (issue #450). First choice was SSB's description of the KOSTRA function, but SSB publishes none: Klass 277 (all versions), 842 and 851 and the metadata of StatBank table 12367, read 22 December 2026, hold the names of the functions and notes only on groups of functions. So source_type is 'law' where a section of a law or a central regulation says in its own words what the service gives or does: the quotes are copied from Lovdata's packs, and the build looks each one up in tonight's text and leaves out one that no longer stands there. It is 'model' only where the law just names the service or hands over the authority: the entry then names a draft in service_type_model_drafts.jsonl, which the build reads through --model-drafts and its gate. Which sentences were picked is the builder session's (AI) choice, not reviewed.",
+ "about": "What each service type is, in two or three sentences (issue #450). First choice was SSB's description of the KOSTRA function, but SSB publishes none: Klass 277 (all versions), 842 and 851 and the metadata of StatBank table 12367, read 22 December 2026, hold the names of the functions and notes only on groups of functions. So source_type is 'law' where a section of a law or a central regulation says in its own words what the service gives or does: the quotes are copied from Lovdata's packs, and the build looks each one up in tonight's text and leaves out one that no longer stands there. It is 'model' only where the law just names the service or hands over the authority: the entry then names a draft in service_type_model_drafts.jsonl, which the build reads through --model-drafts and its gate. Which sentences were picked is the builder session's (AI) choice, not reviewed. Issue #454: source_type is 'public_body' where the law just names the service and Helsedirektoratet's own page says what it is. Each passage then names the page and the sentences copied from it, 'otherwise' is the entry used when a sentence is not on the page as last read, and 'below' says that the model's text in 'otherwise' stands under the directorate's words as well, because it says something of this service that they do not.",
  "drafted": "2026-12-22",
  "descriptions": {
   "service_type:grunnskoleopplaering": {
@@ -349,8 +349,25 @@
    ]
   },
   "service_type:helse-og-omsorgstjenester-i-hjemmet": {
-   "source_type": "model",
-   "draft": "description-helse-og-omsorgstjenester-i-hjemmet"
+   "source_type": "public_body",
+   "passages": [
+    {
+     "page": "https://www.helsedirektoratet.no/veiledere/registrering-av-iplos-data-i-kommunen/rapportering-av-tjenester-med-definisjoner-og-rapporteringskrav/helsetjenester-i-hjemmet",
+     "quotes": [
+      "Med helsetjenester i hjemmet menes ulike helsetjenester som ytes til hjemmeboende."
+     ]
+    },
+    {
+     "page": "https://www.helsedirektoratet.no/veiledere/registrering-av-iplos-data-i-kommunen/rapportering-av-tjenester-med-definisjoner-og-rapporteringskrav/praktisk-bistand-daglige-gjoremal",
+     "quotes": [
+      "Tjenesten gjelder bistand til dagliglivets praktiske gjøremål, egenomsorg og personlig stell."
+     ]
+    }
+   ],
+   "otherwise": {
+    "source_type": "model",
+    "draft": "description-helse-og-omsorgstjenester-i-hjemmet"
+   }
   },
   "service_type:plass-i-sykehjem": {
    "source_type": "law",
@@ -364,8 +381,22 @@
    ]
   },
   "service_type:brukerstyrt-personlig-assistanse": {
-   "source_type": "model",
-   "draft": "description-brukerstyrt-personlig-assistanse"
+   "source_type": "public_body",
+   "passages": [
+    {
+     "page": "https://www.helsedirektoratet.no/rundskriv/pasient-og-brukerrettighetsloven-med-kommentarer/rett-til-helse-og-omsorgstjenester-og-transport-#kapittel-2-paragraf-4",
+     "quotes": [
+      "BPA er en alternativ måte å organisere tjenester på for personer med nedsatt funksjonsevne.",
+      "Målet er å bidra til at personer med bistandsbehov får et aktivt og mest mulig uavhengig liv til tross for funksjonsnedsettelsen.",
+      "Innen de timerammer som kommunens vedtak angir, kan brukeren styre hva assistentene skal gjøre og til hvilke tider assistanse skal gis."
+     ]
+    }
+   ],
+   "below": true,
+   "otherwise": {
+    "source_type": "model",
+    "draft": "description-brukerstyrt-personlig-assistanse"
+   }
   },
   "service_type:stoette-til-paaroerende": {
    "source_type": "law",
@@ -394,16 +425,51 @@
    ]
   },
   "service_type:stoettekontakt": {
-   "source_type": "model",
-   "draft": "description-stoettekontakt"
+   "source_type": "public_body",
+   "passages": [
+    {
+     "page": "https://www.helsedirektoratet.no/veiledere/registrering-av-iplos-data-i-kommunen/rapportering-av-tjenester-med-definisjoner-og-rapporteringskrav/stottekontakt",
+     "quotes": [
+      "Formålet med støttekontakttjenesten er å hjelpe den enkelte til en meningsfull fritid og samvær med andre."
+     ]
+    }
+   ],
+   "otherwise": {
+    "source_type": "model",
+    "draft": "description-stoettekontakt"
+   }
   },
   "service_type:dagaktivitetstilbud-demens": {
-   "source_type": "model",
-   "draft": "description-dagaktivitetstilbud-demens"
+   "source_type": "public_body",
+   "passages": [
+    {
+     "page": "https://www.helsedirektoratet.no/veiledere/registrering-av-iplos-data-i-kommunen/rapportering-av-tjenester-med-definisjoner-og-rapporteringskrav/dagaktivitetstilbud",
+     "quotes": [
+      "Formålet med tjenesten dagaktivitetstilbud kan være hjelp til egenomsorg, sosial støtte, aktivisering og opplæring i dagliglivets gjøremål og lignende."
+     ]
+    }
+   ],
+   "below": true,
+   "otherwise": {
+    "source_type": "model",
+    "draft": "description-dagaktivitetstilbud-demens"
+   }
   },
   "service_type:psykososial-beredskap-og-oppfoelging": {
-   "source_type": "model",
-   "draft": "description-psykososial-beredskap-og-oppfoelging"
+   "source_type": "public_body",
+   "passages": [
+    {
+     "page": "https://www.helsedirektoratet.no/veiledere/psykososiale-tiltak-ved-kriser-ulykker-og-katastrofer/innledning-og-begrepsbruk/begrepsbruk",
+     "quotes": [
+      "Psykososiale tiltak iverksettes ved kriser, ulykker og katastrofer.",
+      "Hensikten er å bidra til å normalisere livssituasjonen, mobilisere nettverk og forebygge og redusere psykiske, rusrelaterte, somatiske og sosiale problemer."
+     ]
+    }
+   ],
+   "otherwise": {
+    "source_type": "model",
+    "draft": "description-psykososial-beredskap-og-oppfoelging"
+   }
   },
   "service_type:individuell-plan-og-koordinator": {
    "source_type": "law",

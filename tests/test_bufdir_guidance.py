@@ -174,6 +174,7 @@ def test_the_build_and_the_page_say_which_pages_were_not_read(tmp_path):
     assert english.startswith("2 of the pages on Bufdir's list of rundskriv and guides could not be read") and "Samværsveilederen" in english
     for word in ("opphev", "fjernet", "utgått", "utdatert", "repealed", "withdrawn", "removed", "gone"):
         assert word not in (english + norwegian).lower()
+    assert api.comments_not_read_short(Database(build.notes)) == {english: "2 av sidene fra Bufdir kunne ikke leses og mangler her; det sier ingenting om dem."}
 
 
 def test_nothing_is_said_when_every_page_was_read_and_a_long_list_is_counted(built):
@@ -181,6 +182,8 @@ def test_nothing_is_said_when_every_page_was_read_and_a_long_list_is_counted(bui
     many = {"guidance": {"bufdir_statements": {"issuer": "Bufdir", "pages_not_read": [{"title": f"Brev {n}", "document_url": "a", "reason": "moved"} for n in range(12)]}}}
     [norwegian] = api.comments_not_read(Database(many)).values()
     assert norwegian.startswith("12 av sidene på listen over tolkningsuttalelser fra Bufdir") and "Brev 9; og 2 til." in norwegian and "Brev 10" not in norwegian
+    [short] = api.comments_not_read_short(Database(many)).values()
+    assert short.startswith("12 av tolkningsuttalelsene fra Bufdir") and len(short.split()) <= 20
 
 
 @needs_node
