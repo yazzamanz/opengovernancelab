@@ -61,7 +61,7 @@ NAMED_LAWS = {
 ALSO_KNOWN_AS = {"law:1967-02-10-0": {"law:2025-06-20-81": 50}}
 MUST_HAVE_TEXT = ("law:1967-02-10-0", "28", "forvaltningsloven § 28")
 LEAST_SHARE_WITH_TEXT = 0.90   # 0.96 on the packs of 16 and 18 December 2026
-LEAST_SHARE_WITH_MINISTRY = 0.90   # all but one of 6,129 files in the packs of 23 December 2026
+LEAST_SHARE_WITH_MINISTRY = 0.90   # all but one document in the packs of 23 December 2026
 LEAST_SHARE_LANDING = 0.60     # 0.74 on the same packs
 
 

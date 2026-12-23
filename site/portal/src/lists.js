@@ -303,7 +303,7 @@ function ministryFinding(rows, page) {
   const own = rows.find(r => r.ministry === KOMMUNE_MINISTRY), all = page.law_duty_candidates;
   if (!own || !all) return null;
   const outside = all - own.law_duty_candidates, most = rows.filter(r => r !== own && r.law_duty_candidates).slice(0, 3);
-  return el("div", {}, el("p", { class: "lead" }, number(outside) + " av " + number(all) + " paragrafer i lov som kan legge en plikt på kommunen (" + share(outside, all) + ") står i lover fra andre departementer enn " + KOMMUNE_MINISTRY + ". ", notReviewed()),
+  return el("div", {}, el("p", { class: "lead" }, number(outside) + " av " + number(all) + " paragrafer i lov som kan legge en plikt på kommunen eller fylkeskommunen (" + share(outside, all) + ") står i lover fra andre departementer enn " + KOMMUNE_MINISTRY + ". ", notReviewed()),
     el("p", {}, "At en lov hører til " + KOMMUNE_MINISTRY + ", er likevel et tydelig tegn: " + number(own.laws_with_duty_candidates) + " av de " + number(own.laws) + " lovene der har minst én slik paragraf (" + share(own.laws_with_duty_candidates, own.laws)
       + "), mot " + number(page.laws_with_duty_candidates - own.laws_with_duty_candidates) + " av " + number(page.laws - own.laws) + " lover ellers (" + share(page.laws_with_duty_candidates - own.laws_with_duty_candidates, page.laws - own.laws) + ")."),
     most.length ? el("p", {}, "Flest slike paragrafer utenom har ", most.map((r, i) => [i ? (i === most.length - 1 ? " og " : ", ") : "", link("departementer/" + enc(r.ministry), r.ministry), " (" + number(r.law_duty_candidates) + ")"]), ".") : null);
@@ -332,15 +332,15 @@ async function ministryView(name) {
   const table = (kind, head, id) => {
     const rows = m.documents.filter(d => d.kind === kind);
     return rows.length ? [el("h2", { class: "small" }, (kind === "law" ? "Lover" : "Sentrale forskrifter") + " (" + number(rows.length) + ")"),
-      dataTable((kind === "law" ? "Lover" : "Sentrale forskrifter") + " der Lovdata oppgir " + name + "." + (duties ? " De med flest paragrafer som kan legge en plikt på kommunen, står først. Paragrafene er ikke validert." : ""), [
+      dataTable((kind === "law" ? "Lover" : "Sentrale forskrifter") + " der Lovdata oppgir " + name + "." + (duties ? " De med flest paragrafer som kan legge en plikt på kommunen eller fylkeskommunen, står først. Paragrafene er ikke validert." : ""), [
         { head, value: d => docName(d.title, d.short_title), cell: d => [link("document/" + enc(d.id), docName(d.title, d.short_title)), " ", inForceTag(d.in_force_state, d.in_force_next, d.kind, d.in_force_decree)] },
-        duties ? { head: "Kan gi kommunen plikt", number: true, value: d => d.duty_candidates, cell: d => d.duty_candidates ? link("duties-doc/" + enc(d.id), number(d.duty_candidates) + (d.duty_candidates === 1 ? " paragraf" : " paragrafer")) : "ingen funnet" } : null,
+        duties ? { head: "Kan gi plikt", number: true, value: d => d.duty_candidates, cell: d => d.duty_candidates ? link("duties-doc/" + enc(d.id), number(d.duty_candidates) + (d.duty_candidates === 1 ? " paragraf" : " paragrafer")) : "ingen funnet" } : null,
         rows.some(d => d.ministries.length > 1) ? { head: "Også under", value: d => d.ministries.filter(x => x !== name).join(", ") } : null,
       ].filter(Boolean), rows, { id, label: "Avgrens på navn", hint: "et ord i navnet", empty: "Ingen passer med det du har skrevet." })] : null; };
   visit(short(name, 30));
   show(trailBar(), el("p", { class: "overline" }, "Lover og forskrifter etter departement"), el("h1", { class: "small" }, name),
     el("p", { class: "lead" }, number(m.laws) + (m.laws === 1 ? " lov" : " lover") + " og " + number(m.regulations) + (m.regulations === 1 ? " sentral forskrift" : " sentrale forskrifter") + ".",
-      duties ? [" " + number(m.laws_with_duty_candidates) + " av lovene og " + number(m.regulations_with_duty_candidates) + " av forskriftene har paragrafer som kan legge en plikt på kommunen. ", notReviewed()] : null),
+      duties ? [" " + number(m.laws_with_duty_candidates) + " av lovene og " + number(m.regulations_with_duty_candidates) + " av forskriftene har paragrafer som kan legge en plikt på kommunen eller fylkeskommunen. ", notReviewed()] : null),
     el("p", {}, link("departementer", "Se alle departementene")), caveats(body), table("law", "Lov", "lover"), table("forskrift", "Forskrift", "forskrifter"));
   foot(body);
 }
