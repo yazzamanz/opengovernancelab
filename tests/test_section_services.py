@@ -165,3 +165,5 @@ def test_the_overview_counts_regel_ides_services_and_jumps_to_them():
     """Issue #209's block on the section page is one entry in the overview too, marked, and its heading can take the focus."""
     assert SECTION.count('target: "liste-regelide", mark: notReviewed') == 1
     assert SECTION.count('id: "liste-regelide", tabindex: "-1"') == 1
+    # The line of what was not found must not say that there is no service right under a count of Regel-IDE's.
+    assert SECTION.count('regelide && regelide.data.length ? "andre tjenester" : "tjenester"') == 1
