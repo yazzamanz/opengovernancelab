@@ -73,11 +73,21 @@ def test_neither_address_gives_no_line():
 def test_a_section_the_marks_of_an_eu_act_are_taken_out_of_says_so_and_another_does_not():
     """Issue #502: the operator's decision asks for this line under the text, with a link to the section."""
     either = '((d, s) => marksTakenOut(d, s) || document.createElement("nothing"))'
-    section = {"lovdata_url": "https://lovdata.no/lov/2001-01-01-1/a5", "eu_markers_removed": True}
+    section = {"text": "Ord.", "lovdata_url": "https://lovdata.no/lov/2001-01-01-1/a5", "eu_markers_removed": True}
     line = render(either, {"__args": [DOC, section]})
     assert text(line).startswith("Teksten er satt sammen av flere EØS-rettsakter. Merkene for hvilken rettsakt som endret teksten, er tatt bort her.")
     assert [(a["attrs"]["href"], text(a)) for a in find(line, "a")] == [("https://lovdata.no/lov/2001-01-01-1/a5", "Se paragrafen hos Lovdata")]
     assert [text(a) for a in find(render(either, {"__args": [DOC, {"eu_markers_removed": True}]}), "a")] == ["Se hele loven hos Lovdata"]
     assert render(either, {"__args": [DOC, {**section, "eu_markers_removed": False}]})["tag"] == "nothing"
     for part in ("explorer.js", "lab.js", "services.js"):
-        assert "marksTakenOut(" in (SRC / part).read_text("utf-8").replace("function marksTakenOut(", ""), part
+        assert "sectionText(" in (SRC / part).read_text("utf-8"), part
+
+
+def test_a_section_with_nothing_but_a_mark_is_not_said_to_lack_text_we_should_have():
+    """forskrift 2005-11-30-1347 artikkel 1 is "► M7 M7 ◄" in the pack: no words are missing here (QA on #540)."""
+    both = '((d, s) => { const box = document.createElement("div"); box.append(...sectionText(d, s, "Ingen tekst i datagrunnlaget.").filter(Boolean)); return box; })'
+    address = {"lovdata_url": "https://lovdata.no/lov/2001-01-01-1/a5"}
+    only_a_mark = render(both, {"__args": [DOC, {**address, "text": None, "eu_markers_removed": True}]})
+    assert text(only_a_mark) == ("Denne paragrafen har ingen ord i Lovdatas datasett, bare merket for en EØS-rettsakt som har endret den. Merket er tatt bort her. Se paragrafen hos Lovdata")
+    assert text(render(both, {"__args": [DOC, {**address, "text": None, "eu_markers_removed": False}]})) == "Ingen tekst i datagrunnlaget."
+    assert text(render(both, {"__args": [DOC, {**address, "text": "Ord.", "eu_markers_removed": True}]})).startswith("Ord.Teksten er satt sammen av flere")

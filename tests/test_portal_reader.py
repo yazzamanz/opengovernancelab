@@ -427,7 +427,8 @@ def test_a_service_types_page_gives_the_laws_own_text_and_the_regulations_under_
     """What can be read from the source (the owner, 21 Dec 2026: the text describing the service and its rules was not to
     be found): the page of a service type quotes each section it is read from and lists what is issued under it."""
     page = portal_page(ROOT / "site" / "portal")
-    assert '"Lovteksten i disse paragrafene"' in page and 'el("div", { class: "text" }, r.section.text)' in page
+    assert '"Lovteksten i disse paragrafene"' in page and "sectionText(r.section && r.section.document, r.section, " in page
+    assert 'const sectionText = (d, s, missing) => [s && s.text ? el("div", { class: "text" }, s.text) :' in page
     assert "Vi har ikke skrevet om eller kortet ned noe." in page                      # the law's words, not the project's
     # QA on PR 173: the heading claims no more than the page holds, and only a basis stated in a regulation's header is listed as one
     assert "Det kan stå krav til tjenesten i andre paragrafer og forskrifter også. De vises ikke her." in page and "Hva loven sier om tjenesten" not in page and "kravene til tjenesten står" not in page

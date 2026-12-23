@@ -74,9 +74,13 @@ function atLovdata(d, s) {
 function marksTakenOut(d, s) {
   if (!s || !s.eu_markers_removed) return null;
   const { whole, own } = lovdataAddresses(d, s);
-  return el("p", { class: "soft" }, "Teksten er satt sammen av flere EØS-rettsakter. Merkene for hvilken rettsakt som endret teksten, er tatt bort her. ",
+  return el("p", { class: "soft" }, s.text ? "Teksten er satt sammen av flere EØS-rettsakter. Merkene for hvilken rettsakt som endret teksten, er tatt bort her. "
+    // Nothing but a mark in the source: no words are missing here that Lovdata's data has, and it is not called repealed.
+    : "Denne paragrafen har ingen ord i Lovdatas datasett, bare merket for en EØS-rettsakt som har endret den. Merket er tatt bort her. ",
     own ? outside(own, "Se paragrafen hos Lovdata") : whole ? outside(whole, "Se hele " + itOf(d)[0] + " hos Lovdata") : null);
 }
+// A section's own text, and what is to be said of it. ``missing`` is said when the data has no text and no mark explains it.
+const sectionText = (d, s, missing) => [s && s.text ? el("div", { class: "text" }, s.text) : s && s.eu_markers_removed ? null : el("p", { class: "soft" }, missing), marksTakenOut(d, s)];
 const sectionName = number => sectionHead(number, "art. ");
 // The name of a section on a page that holds its title: a part is named by its label, cut short, so no chapter its
 // title does not carry is made up (QA on PR 237).
@@ -256,7 +260,7 @@ async function section(id) {
     // What the reader came for stands first (the owner, 22 Dec 2026): the section's own text, then what it means for a
     // kommune (duty, services, users and cost), then what hangs on it, then the lists, and the figure last.
     el("details", { class: "lawtext", open: s.text && s.text.length < 2500 ? "" : null }, el("summary", {}, "Paragrafens tekst"),
-      s.text ? el("div", { class: "text" }, s.text) : el("p", { class: "soft" }, "Ingen tekst i datagrunnlaget for denne paragrafen."), marksTakenOut(d, s)),
+      sectionText(d, s, "Ingen tekst i datagrunnlaget for denne paragrafen.")),
     earlierWordings(kept ? kept.data : null, { title: s.title, text: s.text || "", kind: d.kind }),
     commented ? commentsBlock(commented) : null, commented ? null : notReadBlock(comments, "paragrafen"),
     duty && duty.data.length ? el("section", { class: "group", id: "liste-plikt", "aria-label": "Kandidat: plikt for kommunen" },
