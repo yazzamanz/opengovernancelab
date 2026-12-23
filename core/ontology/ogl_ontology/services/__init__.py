@@ -19,7 +19,7 @@ of a law (``LOV-…``) or, where the kommune's task stands there, of a central r
 datakatalog: the service types it belongs to, or the reason it has none. It is a draft in the same way.
 
 ``data/service_type_descriptions.json`` (issue #450) says what each service type is: sentences quoted from the law or a central
-regulation, or, only where the law no more than names the service, the id of a text a language model wrote. Those texts
+regulation, or, where the law no more than names the service, from a page of a public body (issue #454), or the id of a text a language model wrote. Those texts
 stand in ``data/service_type_model_drafts.jsonl``, which nothing here reads: they reach the build only through ``--model-drafts`` and
 its gate. The build looks every quote up in its own law text (``ogl_publish.steps.services``); here only the file's own rules are held.
 
@@ -97,18 +97,37 @@ def check_descriptions(descriptions: Mapping[str, Any], draft: Mapping[str, Any]
     if set(entries) != known:
         raise ValueError(f"service types and descriptions differ: {sorted(set(entries) ^ known)}")
     for name, entry in entries.items():
-        source = entry.get("source_type")
-        if source == "law":
-            if set(entry) != {"source_type", "passages"} or not entry["passages"]:
-                raise ValueError(f"{name}: a description from the law is passages and nothing else")
-            for passage in entry["passages"]:
-                if not _REF_RE.match(passage.get("ref") or "") or not passage.get("quotes") or not all(q.strip() for q in passage["quotes"]):
-                    raise ValueError(f"{name}: a passage names its section and quotes it")
-        elif source == "model":
-            if entry != {"source_type": "model", "draft": "description-" + name.removeprefix("service_type:")}:
-                raise ValueError(f"{name}: a text a model wrote is named here and stands in service_type_model_drafts.jsonl, which only --model-drafts reads")
-        else:
-            raise ValueError(f"{name}: unknown source_type {source}")
+        _check_description(name, entry)
+
+
+def _check_description(name: str, entry: Mapping[str, Any]) -> None:
+    source = entry.get("source_type")
+    if source == "law":
+        if set(entry) != {"source_type", "passages"} or not entry["passages"]:
+            raise ValueError(f"{name}: a description from the law is passages and nothing else")
+        for passage in entry["passages"]:
+            if not _REF_RE.match(passage.get("ref") or "") or not passage.get("quotes") or not all(q.strip() for q in passage["quotes"]):
+                raise ValueError(f"{name}: a passage names its section and quotes it")
+    elif source == "public_body":
+        _check_public_body(name, entry)
+    elif source == "model":
+        if entry != {"source_type": "model", "draft": "description-" + name.removeprefix("service_type:")}:
+            raise ValueError(f"{name}: a text a model wrote is named here and stands in service_type_model_drafts.jsonl, which only --model-drafts reads")
+    else:
+        raise ValueError(f"{name}: unknown source_type {source}")
+
+
+def _check_public_body(name: str, entry: Mapping[str, Any]) -> None:
+    """Pages with their quotes, what is shown when they cannot be, and whether the model's text stands under them as well (issue #454)."""
+    below = entry.get("below", False)
+    if set(entry) - {"below"} != {"source_type", "passages", "otherwise"} or not entry["passages"] or below not in (True, False):
+        raise ValueError(f"{name}: a description from a public body is passages, what is shown otherwise, and nothing else")
+    for passage in entry["passages"]:
+        if set(passage) != {"page", "quotes"} or not str(passage["page"]).startswith("https://") or not passage["quotes"] or not all(q.strip() for q in passage["quotes"]):
+            raise ValueError(f"{name}: a passage from a public body names its page and quotes it")
+    if entry["otherwise"].get("source_type") not in (("model",) if below else ("model", "law")):
+        raise ValueError(f"{name}: what is shown otherwise is from the law or a model, and what stands below is a model's")
+    _check_description(name, entry["otherwise"])
 
 
 def basis_document(ref: str) -> tuple[str, str]:
