@@ -37,6 +37,10 @@ function file(name) {
   if (!files.has(name)) files.set(name, request("data/" + name).then(r => { if (r.status === 404) throw new Error("Fant ikke " + name); if (!r.ok) throw failed(name + " " + r.status); return r.json().catch(() => { throw failed(name); }); }).catch(error => { if (error.failed) files.delete(name); throw error; }));
   return files.get(name);
 }
+async function versionDays() {
+  if (!(await file("build.json")).has_section_history) throw new Error("Dette bygget har ikke tatt vare på tidligere ordlyd");
+  return file("section_versions.json");
+}
 const fileName = id => id.replace(/:/g, "-");
 let catalogue = null;
 async function documents() {
@@ -559,6 +563,7 @@ async function staticApi(path, params) {
                                                  bodies: new Set(all.map(r => r.authority_name).filter(Boolean)).size, registered_by_kommuner: all.filter(r => r.project_reading).length,
                                                  of_them_with_a_service_type: all.filter(r => r.project_reading === "service_type").length });
   }
+  if (parts[0] === "regelide-services") return envelope(await file("regelide_services.json"), "regelide_services");  // Regel-IDE's catalogue, a machine proposal
   if (parts[0] === "decision-sheets") {  // decisions a language model has set out, unreviewed: as today and other courses on the same points
     const { sheets, left_out } = await file("decision_sheets.json").catch(missing("Dette bygget har ingen beslutningsark"));
     return envelope(sheets, "decision_sheets", { left_out });
@@ -628,6 +633,7 @@ async function staticApi(path, params) {
   if (parts[0] === "search") {
     return (params.in || "section") === "section" ? searchSections(params.q || "", Number(params.limit || 50)) : searchTitles(params.q || "", Number(params.limit || 50));
   }
+  if (parts[0] === "section-versions") return envelope(await versionDays(), "law_graph");   // what changed, day by day, without the texts
   if (parts[0] === "sections") {
     const [doc, section] = await documentOfSection(parts[1]);
     if (parts[2] === "forms") { const [rows, page] = paged((await formLinks()).filter(l => l.to_id === section.id), params); return envelope(rows, "forms", page); }
@@ -637,6 +643,7 @@ async function staticApi(path, params) {
     if (parts[2] === "reporting-duties") return envelope((await reporting()).filter(r => r.section_id === section.id), "reporting_duties");
     if (parts[2] === "supervision-powers") return envelope((await powers()).filter(r => r.section_id === section.id), "supervision_powers");
     if (parts[2] === "service-types") return envelope((await file("service_types.json")).filter(t => t.legal_basis.some(b => b.section_id === section.id)), "service_type");
+    if (parts[2] === "regelide-services") return envelope((await file("regelide_services.json")).filter(t => t.legal_basis.some(b => b.section_id === section.id)), "regelide_section");
     if (parts[2] === "service-areas") return envelope((await file("service_areas.json")).areas.filter(a => a.sections.some(s => s.section_id === section.id)), "service_area");
     if (parts[2] === "kostra-indicators") {
       const all = await file("section_kostra_indicators.json").catch(missing("Dette bygget har ingen KOSTRA-tall for paragrafer"));
@@ -648,6 +655,11 @@ async function staticApi(path, params) {
       const build = await file("build.json");
       return envelope(kept.rows.map(r => ({ ...r, note: r.note === null ? null : kept.notes[r.note], ...(doc.origins ? { origin: doc.origins[r.act_id] || null } : {}) })),
                       "section_changes", build.has_markings ? { every_act_marked_from: build.every_act_marked_from } : undefined);
+    }
+    if (parts[2] === "versions") {   // the section's earlier wordings (issue #466): the document's file is there only when the list names it
+      const all = await versionDays(), id = doc.document.id;
+      const has = all.days.some(d => (d.changed[id] || []).includes(section.id));
+      return envelope({ since: all.since, versions: has ? (await file("section_versions/" + fileName(id) + ".json")).sections[section.id] || [] : [] }, "law_graph");
     }
     if (parts[2] === "comments") return envelope(commentsOf(doc)[section.id] || [], "section_comments");
     if (parts[2] === "eu-acts") return envelope(((doc.section_eu_acts || {})[section.id] || []).map(a => ({ act: a[0], mentions: a[1], carries_out: a[2], names: a[3] })), "eu_acts");

@@ -10,8 +10,8 @@ The drafts can come in several files, which are read as one.
 ``guard`` runs last in every build, with or without drafts: a table that carries ``generated_by`` is text or a value a
 model made, and only ``model_text`` may, so a later step cannot take model text past the gate. The exceptions are named
 one by one in ``NOT_THROUGH_THE_GATE``, each with why, and the contract lists the same tables: the tables of the accuracy
-count (issue #198), the decision sheets, which have a gate of their own (issue #464), and the sections AI found a duty in
-(issues #327, #375). ``MARKS_HELD_BY`` names the hard check that holds the marks of each; without that check, passed, the
+count (issue #198), the decision sheets, which have a gate of their own (issue #464), Regel-IDE's catalogue (issue
+#209), and the sections AI found a duty in (issues #327, #375). ``MARKS_HELD_BY`` names the hard check that holds the marks of each; without that check, passed, the
 table is stopped too.
 """
 
@@ -65,11 +65,14 @@ NOT_THROUGH_THE_GATE: dict[str, str] = {
                         "steps/decisionsheet.py holds every row unreviewed, with model, version and the AI mark.",
     "more_duty": "sections a model found a duty in (issues #327, #375): the section's own words and no sentence by the model. steps/moreduties.py holds every row "
                  "unreviewed, and a find by a model with both models, the day and the AI mark.",
+    "regelide_service": "another's published machine proposal that names no model (issue #209): held by \"regelide: every service is "
+                        "suggested, unreviewed and says what made it\"",
 }
 MARKS_HELD_BY: dict[str, str] = {
     **{t.name: accuracy.MARKING for t in accuracy.TABLES if any(c.name == "generated_by" for c in t.columns)},
     decisionsheet.KIND: "decision sheet: every row carries generated_by, review_status unreviewed and the AI mark",
     "more_duty": moreduties.MARKING,
+    "regelide_service": "regelide: every service is suggested, unreviewed and says what made it",
 }
 
 

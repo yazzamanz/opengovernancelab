@@ -261,3 +261,14 @@ def test_the_names_in_utforsk_do_not_fade_with_the_distance_and_the_save_button_
         assert {far for far, _ in out[theme]} >= {"d0", "d1", "d2"}, out   # the chosen one, its neighbour and one farther away have names
         assert [x for x in out[theme] if x[1] < 4.5] == [], theme
     assert out["save"]["fits"] and out["save"]["inside"] and out["save"]["name"] > 100, out["save"]
+
+
+def test_the_battery_waits_for_the_route_to_move_the_keyboard_before_it_walks():
+    """QA on #228: "Henter …" can go before the view has all it waits for (the laws wait for /build); the Tab walk started
+    before route() moved the focus to #view and jumped. The check waits for that move on every address but the two that
+    put the focus elsewhere, and leaves a view that never takes it to the walk to report."""
+    opened = CODE[CODE.index("async function open("):CODE.index("// Follows the first link")]
+    assert opened.index("Henter …") < opened.index('document.activeElement.id === "view"') < opened.index("page.evaluate(inPage)")
+    assert "(utforsk|feedback)" in opened
+    share = (SRC / "share.js").read_text("utf-8")
+    assert re.search(r'name === "utforsk"\) \{ exploreView\.open\(\); return; \}', share) and "if (name) view.focus({ preventScroll: true }); })" in share

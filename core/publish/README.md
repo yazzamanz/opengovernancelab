@@ -165,6 +165,18 @@ Routes: `/v1/service-types`, `/v1/service-types/{id}`, `/v1/sections/{id}/servic
 
 What it is not: a full list of what kommuner must provide (only some laws were gone through, and not each in full); reviewed; a legal basis for the state's services; services in Finland or elsewhere, which the connector can also read.
 
+## Regel-IDE's open service catalogue (issue #209, a machine proposal)
+
+With `--regelide` (the manifest `python -m public_services regelide --commit SHA --out DIR` writes, with its two `.jsonl` files beside it) the build has `regelide_service` and `regelide_service_basis`: the services of Regel-IDE's open catalogue for families with a seriously ill child, each with the section addresses (Lovdata ELI) it states as legal basis. On 21 December 2026, at commit `1837e82`: 12 services, 89 legal bases on 51 distinct addresses, all 51 set on a section of the build.
+
+- **It is someone else's machine proposal.** The catalogue says a program made it and an AI checked it, not a person, and does not name the model. Every row is `suggested` and `unreviewed` and carries `generated_by`, held by a hard check; the page says "Forslag fra KI" and "Ikke validert" beside every service, with the catalogue's date and that the model is not named.
+- **An address is set on a section only on an exact match**: the ELI of a document in the build, and one section of it with the number after §. Otherwise `section_id` is empty and `not_mapped` says why; `notes.regelide` counts and lists them.
+- **Licence.** The catalogue states NLOD 2.0 for itself and every service, so `licence_verified` is true; the connector and the build fail without the statement. Attribution: "Kilde: Regel-IDE, åpen tjenestekatalog", with a link to the catalogue's own page; no person is named (rule 3).
+
+Routes: `/v1/regelide-services` and `/v1/sections/{id}/regelide-services`. The page has the list (`#regelide`, linked from the service types) and a block on each section a service names.
+
+What it is not: a public body's register; the catalogue's requirements, appeal bodies, channels and references at the level of the ledd (not read); the repository's actor catalogue (no licence stated). `scripts/netlify_build.sh` runs the connector at the pinned commit (`REGELIDE_COMMIT`; `OGL_REGELIDE_DIR` to build from a folder already fetched) and passes `--regelide`; it installs the `conformance` extra for it.
+
 ## Users and cost of a service area (issue #18, a draft)
 
 With `--service-area-links` and `--kommune-costs` the build has `service_area_link`, `service_area_cost` and `service_area_cost_kommune`. The links are this project's own (`ogl_ontology.groups`): a section of a law set next to the service area it sets up and the age group the service is for. The figures are SSB's: the kommuner's KOSTRA accounts for the latest year and the users SSB counts, put on lines of cost by `ogl_ontology.groups.costs`. The build script asks SSB (about a minute and a half) and runs both. On 20 December 2026: 8 links from 6 sections to 7 service areas, 8 lines of cost for 6 of the areas, 357 kommuner, accounts for 2025.
