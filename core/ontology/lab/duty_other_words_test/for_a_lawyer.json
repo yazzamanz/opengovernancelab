@@ -1,0 +1,894 @@
+{
+ "what_this_is": "Sections where the two AI readers disagree on whether a duty is put on a kommune. They are on no list on the portal unless the word rules found them.",
+ "sections": [
+  {
+   "section": "section:1963-06-21-23:kapittel-5-paragraf-3",
+   "opus": "yes",
+   "fable": "no",
+   "words": "vedkomande kommune skal syte for eigedomsinngrep",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:1967-02-10-0:kapittel-4-paragraf-10",
+   "opus": "yes",
+   "fable": "no",
+   "words": "Avslag på krav om innsyn skal være skriftlig",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:1975-06-06-29:kapittel-1-paragraf-2",
+   "opus": "no",
+   "fable": "yes",
+   "words": "Kommunestyret avgjer",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:1975-06-06-29:kapittel-7-paragraf-2",
+   "opus": "yes",
+   "fable": "no",
+   "words": "i terminar så som kommunestyret fastset",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:1980-09-05-5:paragraf-10",
+   "opus": "no",
+   "fable": "yes",
+   "words": "skal det velges en tilflyttingsnemnd",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:1981-09-11-8603:paragraf-5",
+   "opus": "yes",
+   "fable": "no",
+   "words": "Vegstyremakta skal på vanleg måte gjere vedtak om eigedominngrep",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:1982-02-26-3791:kapittel-1",
+   "opus": "yes",
+   "fable": "no",
+   "words": "Retningslinene nedanfor skal nyttast ved behandling av enkeltsaker",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:1985-06-21-79:kapittel-2-paragraf-2",
+   "opus": "no",
+   "fable": "yes",
+   "words": "Foretaksnavn for kommunalt foretak skal inneholde ordene kommunalt foretak eller forkortelsen KF",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:1989-06-16-65:kapittel-2-paragraf-1",
+   "opus": "yes",
+   "fable": "no",
+   "words": "Arbeidsgivere plikter å tegne forsikring",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:1992-12-30-1232:paragraf-3",
+   "opus": "yes",
+   "fable": "no",
+   "words": "Tillatelse skal ikke gis",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:1993-06-11-100:kapittel-4-paragraf-4",
+   "opus": "yes",
+   "fable": "no",
+   "words": "Oppdragsgiveren skal informere de som vil delta i konkurransen",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:1994-11-10-1001:kapittel-6-kapittel-2-kapittel-4",
+   "opus": "yes",
+   "fable": "no",
+   "words": "Inndeling i forvaltningsklasser vil avgjøres av kommunen",
+   "found_by_the_word_rules": true
+  },
+  {
+   "section": "section:1995-09-20-4146:kapittel-4-kapittel-1",
+   "opus": "yes",
+   "fable": "no",
+   "words": "innebærer det også at kommunene skaffer seg innsikt",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:1995-09-20-4146:kapittel-4-kapittel-5-kapittel-4",
+   "opus": "no",
+   "fable": "yes",
+   "words": "skal det skaffes fullverdig erstatning",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:1996-06-07-32:kapittel-4-paragraf-4",
+   "opus": "yes",
+   "fable": "no",
+   "words": "innbyr minst en gang i året de tros- og livssynssamfunn som er virksomme på stedet, til et møte",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:1996-06-13-592:kapittel-2-paragraf-3",
+   "opus": "no",
+   "fable": "yes",
+   "words": "Meldingen skal forelegges medisinsk-faglig rådgiver til uttalelse",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:1997-03-11-204:paragraf-8",
+   "opus": "no",
+   "fable": "yes",
+   "words": "kreve at kommunen gir attest",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:1997-04-22-375:paragraf-3",
+   "opus": "no",
+   "fable": "yes",
+   "words": "kan ved full opptjening ikke være høyere",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:1997-06-19-62:paragraf-18",
+   "opus": "yes",
+   "fable": "no",
+   "words": "har rett til avtale med fylkeskommunen",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:1998-05-06-581:kapittel-2-paragraf-2",
+   "opus": "no",
+   "fable": "yes",
+   "words": "skal saksbehandlingsfrist som nevnt i tjenesteloven § 11 første ledd første punktum, være tre måneder",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:1999-05-07-437:paragraf-2",
+   "opus": "yes",
+   "fable": "no",
+   "words": "krever samtykke fra Vegdirektoratet",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2000-05-03-378:paragraf-2",
+   "opus": "yes",
+   "fable": "no",
+   "words": "Innkalling foretas med 3 ukers varsel",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2000-07-13-772:paragraf-5",
+   "opus": "yes",
+   "fable": "no",
+   "words": "Oppgavene fra enkeltoppdrettere må bekreftes av kommunen",
+   "found_by_the_word_rules": true
+  },
+  {
+   "section": "section:2000-12-20-1393:kapittel-1-paragraf-4",
+   "opus": "yes",
+   "fable": "no",
+   "words": "Kravet skal sendast til Skattedirektoratet",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2001-06-15-70:kapittel-5-paragraf-2",
+   "opus": "yes",
+   "fable": "no",
+   "words": "skal den retten som den første kommunen eller fylkeskommunen har til vegar, gater, bruer, offentlege plassar og annan forvaltningseigedom som fullt ut eller i svært stor grad tener vedkomande område, overførast til den andre kommunen eller fylkeskommunen",
+   "found_by_the_word_rules": true
+  },
+  {
+   "section": "section:2001-07-23-881:paragraf-6",
+   "opus": "yes",
+   "fable": "no",
+   "words": "Virksomheten skal samordne sine beredskapsplaner",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2003-01-03-8:paragraf-6",
+   "opus": "no",
+   "fable": "yes",
+   "words": "telles opp i valglokalet",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2003-06-20-740:kapittel-2-paragraf-7",
+   "opus": "yes",
+   "fable": "no",
+   "words": "Det kan ikke spørres om flere opplysninger enn det som er nødvendig",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2003-12-12-108:paragraf-16",
+   "opus": "no",
+   "fable": "yes",
+   "words": "Det skal justeres for kompensert merverdiavgift",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2003-12-19-1728:paragraf-3",
+   "opus": "no",
+   "fable": "yes",
+   "words": "Dekning av utgifter kan bare gis dersom den ambulante helsetjenesten er godkjent og organisert av kommunen",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2004-06-01-931:kapittel-4-kapittel-5-paragraf-6",
+   "opus": "no",
+   "fable": "yes",
+   "words": "Kravene i lokal forskrift skal erstatte kravene i § 15-7",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2004-07-02-64:paragraf-3",
+   "opus": "yes",
+   "fable": "no",
+   "words": "skal denne være et supplement til kommunens øvrige helse- og omsorgstjenester",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2005-06-08-538:kapittel-6-paragraf-1",
+   "opus": "no",
+   "fable": "yes",
+   "words": "fastsettes for ett kalenderår om gangen",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2005-06-17-101:kapittel-3-paragraf-1",
+   "opus": "yes",
+   "fable": "no",
+   "words": "Oppmålingsforretning skal haldast før følgjande kan førast inn i matrikkelen",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2005-12-19-1653:paragraf-2",
+   "opus": "yes",
+   "fable": "no",
+   "words": "er ansvarlig for tjenesten",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2006-05-19-16:kapittel-4-paragraf-5",
+   "opus": "yes",
+   "fable": "no",
+   "words": "Klaga skal førebuast og avgjerast utan ugrunna opphald",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2007-12-07-1389:kapittel-2-paragraf-1",
+   "opus": "yes",
+   "fable": "no",
+   "words": "kommunale legevakter som skal rapportere til registeret",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2008-06-27-71:kapittel-2-kapittel-1-kapittel-2-paragraf-2",
+   "opus": "yes",
+   "fable": "no",
+   "words": "skal planbeskrivelsen gi en særskilt vurdering og beskrivelse",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2008-06-27-71:kapittel-2-kapittel-3-kapittel-3-paragraf-2",
+   "opus": "yes",
+   "fable": "no",
+   "words": "fastsetter styret selv regler for sitt arbeid og organiserer planarbeidet",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2008-06-27-71:kapittel-2-kapittel-4-kapittel-3-paragraf-3",
+   "opus": "yes",
+   "fable": "no",
+   "words": "til å få kommunens behandling av og standpunkt til reguleringsspørsmålet",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2008-06-27-71:kapittel-2-kapittel-4-kapittel-3-paragraf-6",
+   "opus": "no",
+   "fable": "yes",
+   "words": "skal legges til grunn for utarbeiding av reguleringsplan",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2008-06-27-71:kapittel-3-kapittel-5-paragraf-4",
+   "opus": "no",
+   "fable": "yes",
+   "words": "Myndigheten til å gi dispensasjon tilligger kommunen",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2008-06-27-71:kapittel-4-kapittel-10-paragraf-12",
+   "opus": "yes",
+   "fable": "no",
+   "words": "skal den som utfører sikkerhetskontrollen, straks sette anlegget ut av drift",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2008-12-19-1480:kapittel-9-paragraf-1",
+   "opus": "yes",
+   "fable": "no",
+   "words": "De to valgene skal holdes klart atskilt",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2009-06-19-109:paragraf-2",
+   "opus": "yes",
+   "fable": "no",
+   "words": "overtar fylkeskommunen statens privatrettslige rettigheter og forpliktelser",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2009-06-19-44:paragraf-8",
+   "opus": "yes",
+   "fable": "no",
+   "words": "skal utan hinder av teieplikta melde frå til barnevernstenesta",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2009-06-26-864:kapittel-2-kapittel-3-paragraf-1",
+   "opus": "no",
+   "fable": "yes",
+   "words": "Varsel om oppmålingsforretning skal sendes",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2009-09-09-1175:kapittel-5-paragraf-1",
+   "opus": "yes",
+   "fable": "no",
+   "words": "Turnusstedet skal sørge for at turnusfysioterapeuten kan utføre tjenesten i tråd med gjeldende regelverk",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2009-10-15-1286:kapittel-9-kapittel-7-paragraf-2",
+   "opus": "no",
+   "fable": "yes",
+   "words": "Uttalelse om dette skal foreligge fra barnevernstjenesten i den kommunen der referansepersonen er bosatt",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2009-12-15-1543:kapittel-12-paragraf-1",
+   "opus": "yes",
+   "fable": "no",
+   "words": "utfyllende bestemmelser som skal godkjennes av Kystverkets hovedkontor",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2009-12-18-131:kapittel-4-paragraf-23",
+   "opus": "yes",
+   "fable": "no",
+   "words": "Kvalifiseringsstønaden reduseres",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2009-12-18-131:kapittel-4-paragraf-4",
+   "opus": "no",
+   "fable": "yes",
+   "words": "Vilkårene må ha nær sammenheng med vedtaket",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2009-12-18-131:kapittel-5-paragraf-5",
+   "opus": "no",
+   "fable": "yes",
+   "words": "Det kan bare gis opplysninger til andre forvaltningsorganer",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2009-12-18-131:kapittel-5-paragraf-6",
+   "opus": "yes",
+   "fable": "no",
+   "words": "skal uten hinder av taushetsplikt melde fra til barnevernstjenesten",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2009-12-22-1810:kapittel-3-kapittel-2-paragraf-8",
+   "opus": "no",
+   "fable": "yes",
+   "words": "kreve at kommunen gir attest",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2010-03-26-488:kapittel-2-kapittel-6-paragraf-5",
+   "opus": "yes",
+   "fable": "no",
+   "words": "Statlige og regionale myndigheter må avgi uttalelse eller fatte vedtak innen 4 uker",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2011-05-15-537:paragraf-4",
+   "opus": "yes",
+   "fable": "no",
+   "words": "Som inntekter skal regnes",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2011-06-24-29:kapittel-3-paragraf-4",
+   "opus": "no",
+   "fable": "yes",
+   "words": "Slik utredning kan bare kreves dersom ulempene ved å foreta utredningen står i rimelig forhold",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2011-06-24-30:kapittel-12-paragraf-5",
+   "opus": "yes",
+   "fable": "no",
+   "words": "En institusjon skal drives slik at beboerne selv kan bestemme i personlige spørsmål",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2011-06-24-30:kapittel-4-paragraf-2",
+   "opus": "yes",
+   "fable": "no",
+   "words": "skal sørge for at virksomheten arbeider systematisk for kvalitetsforbedring",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2012-06-20-627:kapittel-2-paragraf-6",
+   "opus": "yes",
+   "fable": "no",
+   "words": "Tilbakebetaling fra skattekreditorene til skatteregnskapet skal skje innen den 20. i måneden",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2013-05-31-563:paragraf-5",
+   "opus": "yes",
+   "fable": "no",
+   "words": "Opplysningene skal meldes i det formatet og etter de rutinene",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2014-12-10-1566:paragraf-11",
+   "opus": "yes",
+   "fable": "no",
+   "words": "Unntak forutsetter at fylkeskommunen eller Oslo kommune ved risikoanalyse etter § 10 , dokumenterer",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2014-12-15-1831:kapittel-2-paragraf-1",
+   "opus": "yes",
+   "fable": "no",
+   "words": "Tillatelsen skal avgrenses i biomasse",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2014-12-15-1831:kapittel-2-paragraf-3",
+   "opus": "yes",
+   "fable": "no",
+   "words": "Forvaltningsmyndigheter for fiskeri-, vilt, naturvern- og friluftsinteresser skal gis adgang til å uttale seg",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2015-03-20-231:kapittel-2-paragraf-3",
+   "opus": "no",
+   "fable": "yes",
+   "words": "skal ha gjennomført kurs i akuttmedisin",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2015-11-13-1287:paragraf-2",
+   "opus": "no",
+   "fable": "yes",
+   "words": "Kommunens plikt etter § 1 gjelder pasienter og brukere med somatisk sykdom",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2016-03-18-261:paragraf-11",
+   "opus": "no",
+   "fable": "yes",
+   "words": "Håndheving skal skje etter nye regler",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2016-05-29-545:kapittel-3-paragraf-4",
+   "opus": "yes",
+   "fable": "no",
+   "words": "kommune må skriftlig bekrefte",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2017-05-23-638:paragraf-10",
+   "opus": "yes",
+   "fable": "no",
+   "words": "må saka med alle dokumenta bli send til avgjerd i klagenemnda for stadnamnsaker",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2017-06-16-64:paragraf-4",
+   "opus": "yes",
+   "fable": "no",
+   "words": "overtar kommunen fylkeskommunens rettigheter og plikter knyttet til inngåtte kontrakter",
+   "found_by_the_word_rules": true
+  },
+  {
+   "section": "section:2017-06-19-840:kapittel-5-paragraf-9",
+   "opus": "yes",
+   "fable": "no",
+   "words": "skal fastsettes i den enkelte planen",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2017-06-19-840:kapittel-7-paragraf-4",
+   "opus": "no",
+   "fable": "yes",
+   "words": "det skal stilles som vilkår for tillatelse at hensiktsmessige sikringstiltak gjennomføres",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2017-06-21-854:paragraf-5",
+   "opus": "yes",
+   "fable": "no",
+   "words": "Ansvarlig myndighet skal under behandlingen av saker etter forskriften opptre objektivt",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2017-08-25-1292:kapittel-3-paragraf-1",
+   "opus": "yes",
+   "fable": "no",
+   "words": "skal sørge for at opplysninger som nevnt i § 2-1 blir meldt inn til registeret",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2017-09-01-1334:kapittel-3-paragraf-9",
+   "opus": "yes",
+   "fable": "no",
+   "words": "Staten, eller kommunen i samarbeid med fysioterapeuten, fastsetter hvilke data som skal avgis",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2017-10-26-1771:paragraf-3",
+   "opus": "yes",
+   "fable": "no",
+   "words": "kommunen må bidra med egeninnsats",
+   "found_by_the_word_rules": true
+  },
+  {
+   "section": "section:2018-05-15-731:kapittel-2-paragraf-3",
+   "opus": "yes",
+   "fable": "no",
+   "words": "Tillatelsesdokument kan ikke skrives ut før forvaltningen endelig har avgjort eventuelle klager",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2018-06-22-83:kapittel-2-kapittel-1-paragraf-3",
+   "opus": "yes",
+   "fable": "no",
+   "words": "Kommunestyret treffer vedtak på vegne av kommunen",
+   "found_by_the_word_rules": true
+  },
+  {
+   "section": "section:2018-06-22-83:kapittel-2-kapittel-4-paragraf-1",
+   "opus": "no",
+   "fable": "yes",
+   "words": "Det kan ikke gis møte-, tale- og forslagsrett til andre enn organets medlemmer",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2018-06-22-83:kapittel-2-kapittel-5-paragraf-17",
+   "opus": "yes",
+   "fable": "no",
+   "words": "Styret representerer foretaket utad",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2018-06-22-83:kapittel-2-kapittel-5-paragraf-7",
+   "opus": "yes",
+   "fable": "no",
+   "words": "Valgperioden kan ikke være mer enn fire år",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2018-06-22-83:kapittel-4-kapittel-1-paragraf-3",
+   "opus": "no",
+   "fable": "yes",
+   "words": "kan heller ikke en direkte underordnet ansatt delta i klageinstansens behandling av saken",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2018-06-22-83:kapittel-6-kapittel-2-paragraf-2",
+   "opus": "yes",
+   "fable": "no",
+   "words": "Den enkelte deltakeren i et interkommunalt politisk råd har ubegrenset økonomisk ansvar for sin andel av rådets forpliktelser",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2018-06-22-83:kapittel-7-kapittel-3-paragraf-2",
+   "opus": "yes",
+   "fable": "no",
+   "words": "Revisor skal utføre regnskapsrevisjon",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2018-06-22-83:kapittel-7-kapittel-3-paragraf-3",
+   "opus": "yes",
+   "fable": "no",
+   "words": "Oppdragsansvarlig revisor skal gi opplysninger om kommunen eller fylkeskommunen",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2018-06-22-83:kapittel-7-kapittel-3-paragraf-6",
+   "opus": "yes",
+   "fable": "no",
+   "words": "Revisor skal se etter om den økonomiske internkontrollen er ordnet på en betryggende måte",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2018-06-22-83:kapittel-7-kapittel-3-paragraf-8",
+   "opus": "yes",
+   "fable": "no",
+   "words": "Regnskapsrevisor skal avgi en revisjonsberetning",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2018-06-22-83:kapittel-7-kapittel-3-paragraf-9",
+   "opus": "yes",
+   "fable": "no",
+   "words": "Regnskapsrevisor skal se etter om kommunens eller fylkeskommunens økonomiforvaltning i hovedsak foregår i samsvar med bestemmelser og vedtak",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2018-06-22-83:kapittel-8-kapittel-1-paragraf-4",
+   "opus": "yes",
+   "fable": "no",
+   "words": "kreve at kommunen og fylkeskommunen gir opplysninger",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2018-06-22-83:kapittel-8-kapittel-3-paragraf-1",
+   "opus": "yes",
+   "fable": "no",
+   "words": "En kommune eller fylkeskommune kan ikke tas under konkursbehandling eller begjære åpning av gjeldsforhandling",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2019-06-17-904:kapittel-2-paragraf-7",
+   "opus": "yes",
+   "fable": "no",
+   "words": "Revisor skal sende et utkast til forvaltningsrevisjonsrapport til uttalelse",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2019-06-17-904:kapittel-3-paragraf-2",
+   "opus": "yes",
+   "fable": "no",
+   "words": "Revisor kan ikke utføre revisjon",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2019-06-21-70:kapittel-2-paragraf-5",
+   "opus": "yes",
+   "fable": "no",
+   "words": "skal godkjennes av departementet",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2019-06-21-789:kapittel-3-paragraf-2",
+   "opus": "yes",
+   "fable": "no",
+   "words": "Den dataansvarlige skal dokumentere",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2019-12-18-2024:paragraf-6",
+   "opus": "no",
+   "fable": "yes",
+   "words": "Minst 25 % av tilskuddet holdes tilbake",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2019-12-19-2112:kapittel-1-paragraf-10",
+   "opus": "yes",
+   "fable": "no",
+   "words": "Tilskuddsmottakeren skal rapportere til forvalteren",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2020-06-30-1437:paragraf-2",
+   "opus": "yes",
+   "fable": "no",
+   "words": "legges det særlig vekt på",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2020-12-15-2816:paragraf-2",
+   "opus": "yes",
+   "fable": "no",
+   "words": "Behandlere eller tjenesteytere som er unntatt etter annet ledd må fremsette sine krav og egenandelsopplysninger gjennom en sikker opplastningstjeneste",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2021-05-28-1666:kapittel-8-kapittel-5",
+   "opus": "no",
+   "fable": "yes",
+   "words": "Det skal være en svært restriktiv holdning til planlegging av nye fritidsboliger",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2021-05-28-1666:kapittel-9-kapittel-3",
+   "opus": "no",
+   "fable": "yes",
+   "words": "Alternative plasseringsmuligheter skal vurderes før bygging tillates",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2021-06-18-97:kapittel-13-paragraf-7",
+   "opus": "no",
+   "fable": "yes",
+   "words": "skal på anmodning gjøres kjent for en representant for parten",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2021-06-18-97:kapittel-5-paragraf-2",
+   "opus": "no",
+   "fable": "yes",
+   "words": "Vedtak om omsorgsovertakelse skal settes i verk så snart som mulig",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2021-11-23-3261:kapittel-4-paragraf-7",
+   "opus": "yes",
+   "fable": "no",
+   "words": "lønne én eller flere loser som tilbyr tett oppfølging til ungdom",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2021-12-07-3419:paragraf-2",
+   "opus": "yes",
+   "fable": "no",
+   "words": "kommunens økonomiske ansvar ved bruk av institusjoner mv., jf. barnevernsloven § 16-5 tredje ledd, gjelder også for hjelpetiltak",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2021-12-14-3661:kapittel-4-paragraf-2",
+   "opus": "yes",
+   "fable": "no",
+   "words": "skal det legges til renter og renters renter",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2022-02-11-250:kapittel-3-paragraf-3",
+   "opus": "no",
+   "fable": "yes",
+   "words": "kan bruke inntil 7 prosent av tildelte midler",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2022-02-14-253:kapittel-6-paragraf-6",
+   "opus": "yes",
+   "fable": "no",
+   "words": "Kostnadene og utgiftene fordeles mellom kommunene",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2022-06-30-1272:paragraf-6",
+   "opus": "yes",
+   "fable": "no",
+   "words": "Følgende skal bekreftes i kommunens søknad om tilskudd",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2022-11-07-1929:kapittel-8-paragraf-2",
+   "opus": "yes",
+   "fable": "no",
+   "words": "Søknad om klarering av lokalitet sendes og behandles",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2023-03-28-449:kapittel-3-paragraf-1",
+   "opus": "yes",
+   "fable": "no",
+   "words": "skal virksomheten være godkjent av kommunen",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2023-06-09-30:kapittel-3-kapittel-1-paragraf-6",
+   "opus": "yes",
+   "fable": "no",
+   "words": "har søkjaren rett til eit anna opplæringstilbod",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2023-06-16-62:kapittel-10-paragraf-8",
+   "opus": "yes",
+   "fable": "no",
+   "words": "Forhåndsstemmer avlagt i egen kommune skal telles opp",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2023-09-01-1388:paragraf-2",
+   "opus": "yes",
+   "fable": "no",
+   "words": "kommunen/interkommunalt selskap skal bidra med egeninnsats",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2024-04-03-556:kapittel-4-paragraf-4",
+   "opus": "no",
+   "fable": "yes",
+   "words": "skal forvalter blant annet legge vekt på hva som er nødvendige utgifter",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2024-11-05-2662:kapittel-1-paragraf-6",
+   "opus": "yes",
+   "fable": "no",
+   "words": "har rett til ett gratis eksemplar av manntallet",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2024-12-20-3400:kapittel-1-paragraf-1",
+   "opus": "no",
+   "fable": "yes",
+   "words": "Kommunen er forurensningsmyndighet",
+   "found_by_the_word_rules": true
+  },
+  {
+   "section": "section:2025-04-02-576:kapittel-4-paragraf-4",
+   "opus": "yes",
+   "fable": "no",
+   "words": "Tilskot til mobilisering skal i hovudsak utbetalast på etterskot",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2025-06-20-81:kapittel-7-paragraf-12",
+   "opus": "yes",
+   "fable": "no",
+   "words": "Et avslag på krav om partsinnsyn skal gis skriftlig",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2025-06-20-99:kapittel-3-paragraf-3",
+   "opus": "yes",
+   "fable": "no",
+   "words": "Styret skal sørge for at elevene får det kurstilbudet",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2025-07-01-1397:paragraf-1",
+   "opus": "no",
+   "fable": "yes",
+   "words": "Det betales ikke gebyr ved gjentatt varsel",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2025-08-21-1693:kapittel-5-paragraf-2",
+   "opus": "yes",
+   "fable": "no",
+   "words": "Skolene skal føre regnskap",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2025-09-05-1829:kapittel-8-paragraf-2",
+   "opus": "yes",
+   "fable": "no",
+   "words": "Praksistilbyderen har ansvar for den daglige veiledningen og oppfølgingen av studentene",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2025-11-04-2265:kapittel-1-paragraf-2",
+   "opus": "yes",
+   "fable": "no",
+   "words": "Dette ivaretas av Troms fylkeskommune",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2026-03-23-454:kapittel-2-paragraf-4",
+   "opus": "no",
+   "fable": "yes",
+   "words": "skal gis per heltidsplass",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2026-05-29-941:kapittel-2-paragraf-1",
+   "opus": "yes",
+   "fable": "no",
+   "words": "Den som fremsetter begjæringen, må ha kjennskap til saken",
+   "found_by_the_word_rules": false
+  },
+  {
+   "section": "section:2026-05-29-941:kapittel-4-paragraf-8",
+   "opus": "no",
+   "fable": "yes",
+   "words": "skal på forespørsel fra kontrollkommisjonen, gi opplysninger",
+   "found_by_the_word_rules": false
+  }
+ ]
+}

@@ -3,11 +3,13 @@
 from __future__ import annotations
 
 import hashlib
+import inspect
 import io
 import json
 import re
 import time
 import urllib.error
+from collections import Counter
 from datetime import date, datetime, timedelta, timezone
 from itertools import product
 from pathlib import Path
@@ -180,6 +182,8 @@ def _http(code):
 @pytest.fixture
 def ssb(monkeypatch):
     """SSB as the connector asks it: ``ssb(answers)`` gives the addresses asked for and the waits. An answer is a status or a body."""
+    defaults = http.get_json.__defaults__
+
     def start(answers):
         asked, waits = [], []
 
@@ -190,7 +194,7 @@ def ssb(monkeypatch):
                 raise _http(answer)
             return io.BytesIO(json.dumps(answer).encode())
 
-        monkeypatch.setattr(http.get_json, "__defaults__", tuple(opener if d is http._default_opener else waits.append if d is time.sleep else d for d in http.get_json.__defaults__))
+        monkeypatch.setattr(http.get_json, "__defaults__", tuple(opener if d is http._default_opener else waits.append if d is time.sleep else d for d in defaults))
         return asked, waits
     return start
 
@@ -271,3 +275,48 @@ def test_every_command_the_build_asks_ssb_with_can_use_the_last_good_run():
     script = (Path(__file__).resolve().parents[1] / "scripts" / "netlify_build.sh").read_text("utf-8")
     asked = re.findall(r'-m ssb_pxweb ([a-z-]+) --out "\$SSBDIR" \$\{STORE:\+--last-good "\$STORE/ssb"\}', script)
     assert sorted(asked) == sorted(entry.KEPT) and script.count("-m ssb_pxweb ") == len(asked)
+
+
+def test_every_run_asks_ssb_through_the_connectors_own_way_of_asking():
+    from ssb_pxweb import __main__ as entry
+    runs = [getattr(entry, name) for name in dir(entry) if name.startswith("run_")]
+    assert len(runs) >= 7 and all(inspect.signature(run).parameters["get"].default is pxweb.ask for run in runs)
+
+
+@pytest.mark.parametrize("command, table", [("accounts", "12143"), ("accounts", "12364"), ("function-totals", "12367"), ("function-totals", "12368")])
+def test_a_400_on_one_table_is_asked_once_more_and_then_the_last_good_file_is_used(tmp_path, monkeypatch, capsys, ssb, command, table):
+    """Through the command itself. What is made of SSB's answers is not the point here, so that part is a stand-in."""
+    from ssb_pxweb import __main__ as entry
+    records, manifest = entry.KEPT[command]
+    monkeypatch.setattr(entry.klass, "kommuner_at", lambda on, get: {"0301": "Oslo"})
+    monkeypatch.setattr(pxweb, "check", lambda dataset, number: None)
+    monkeypatch.setattr(entry.accounts, "function_totals", lambda dataset, url, at, number, country: [{"id": f"{number}:{n}", "year": "2025"} for n in range(entry.FEWEST_FUNCTIONS)])
+
+    def build(kommuner, tables, get, retrieved_at):
+        for number in tables:
+            get(pxweb.data_url(number, {}))
+        return [{"id": "a"}], {"tables": {}}
+    monkeypatch.setattr(entry.users, "build", build)
+
+    def run(name, *more):
+        return entry.main([command, "--out", str(tmp_path / name), "--last-good", str(tmp_path / "kept"), *more])
+
+    ssb(lambda url, n: {"updated": "2026-12-01"})
+    assert run("first", "--retrieved-at", _days_ago(2)) == 0
+    capsys.readouterr()
+    times = Counter()
+
+    def once(url, n):
+        times[f"/{table}/" in url] += 1
+        return 400 if f"/{table}/" in url and times[True] == 1 else {"updated": "2026-12-01"}
+    ssb(once)
+    assert run("second") == 0 and times[True] == 2 and "[figures]" not in capsys.readouterr().out   # the answer to the second try is used
+
+    asked, waits = ssb(lambda url, n: 400 if f"/{table}/" in url else {"updated": "2026-12-01"})
+    (tmp_path / "kept" / manifest).write_bytes((tmp_path / "first" / manifest).read_bytes())
+    (tmp_path / "kept" / records).write_bytes((tmp_path / "first" / records).read_bytes())
+    assert run("third") == 0
+    said = capsys.readouterr().out
+    assert f"as it was read on {_days_ago(2)[:10]} is used: SSB table {table}: HTTP 400" in said
+    assert sum(f"/{table}/" in url for url in asked) == 2 and waits == [15.0]
+    assert (tmp_path / "third" / manifest).read_bytes() == (tmp_path / "first" / manifest).read_bytes()

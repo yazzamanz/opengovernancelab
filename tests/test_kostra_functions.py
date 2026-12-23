@@ -14,7 +14,15 @@ from test_publish import SSB, TYPE, make_build
 FUNCTIONS = {"201": "Førskole", "202": "Grunnskole", "301": "Plansaksbehandling", "304": "Bygge- og delesaksbehandling", "FGK7": "Barnehage"}
 
 
-def dataset(functions=FUNCTIONS, year="2025", table="12367"):
+FYLKE_FUNCTIONS = {"510": "Skolelokaler", "570": "Fagopplæring i arbeidslivet", "FG1": "Videregående opplæring"}
+
+
+def answer(url):
+    """What SSB answers: the kommuner's table, or the fylkeskommuner's."""
+    return dataset(FYLKE_FUNCTIONS, table="12368", region=("KOKfylkesregion0000", "EAFK")) if "/12368/" in url else dataset()
+
+
+def dataset(functions=FUNCTIONS, year="2025", table="12367", region=("KOKkommuneregion0000", "EAK")):
     """A JSON-stat2 answer as SSB gives it: region, scope, function, art, contents, year; the last varies fastest."""
     codes = list(functions)
     values, status = [], {}
@@ -26,7 +34,7 @@ def dataset(functions=FUNCTIONS, year="2025", table="12367"):
             else:
                 values.append((i + 1) * 1000 + j)
     dimension = {
-        "KOKkommuneregion0000": {"category": {"index": {"EAK": 0}, "label": {"EAK": "Landet"}}},
+        region[0]: {"category": {"index": {region[1]: 0}, "label": {region[1]: "Landet"}}},
         "KOKregnskapsomfa0000": {"category": {"index": {"A": 0}}},
         "KOKfunksjon0000": {"category": {"index": {c: n for n, c in enumerate(codes)}, "label": dict(functions)}},
         "KOKart0000": {"category": {"index": {"AGD2": 0, "AGD10": 1}}},
@@ -40,11 +48,13 @@ def dataset(functions=FUNCTIONS, year="2025", table="12367"):
 def test_the_connector_writes_one_record_per_function_and_keeps_ssbs_marks(tmp_path, monkeypatch):
     monkeypatch.setattr("ssb_pxweb.__main__.FEWEST_FUNCTIONS", 3)
     asked = []
-    manifest = run_function_totals(tmp_path, "2026-12-21T12:00:00Z", lambda url: asked.append(url) or dataset())
-    assert manifest["ok"] and manifest["records"] == len(FUNCTIONS) and manifest["year"] == "2025"
+    manifest = run_function_totals(tmp_path, "2026-12-21T12:00:00Z", lambda url: asked.append(url) or answer(url))
+    assert manifest["ok"] and manifest["records"] == len(FUNCTIONS) + len(FYLKE_FUNCTIONS) and manifest["year"] == "2025"
     assert "valueCodes%5BKOKkommuneregion0000%5D=EAK" in asked[0] and "top%281%29" in asked[0]
     records = {r["function"]: r for r in map(json.loads, (tmp_path / TOTALS_FILE).read_text("utf-8").splitlines())}
     assert (records["201"]["net_operating_expenditure"], records["201"]["gross_operating_expenditure"]) == (1000, 1001)
+    # the fylkeskommuner have a table of their own, and each record says which it is from
+    assert (records["570"]["id"], records["570"]["table"]) == ("ssb:12368:EAFK:2025:570", "12368") and records["201"]["table"] == "12367"
     # a cell without a figure is empty with SSB's mark, never zero
     assert records["304"]["net_operating_expenditure"] is None and records["304"]["marks"] == {"net_operating_expenditure": ".", "gross_operating_expenditure": "."}
     assert records["201"]["id"] == "ssb:12367:EAK:2025:201" and records["201"]["provenance"]["table_updated"] == "2026-06-15T06:00:00Z"
@@ -52,7 +62,7 @@ def test_the_connector_writes_one_record_per_function_and_keeps_ssbs_marks(tmp_p
 
 
 def test_the_connector_fails_a_table_that_was_not_read_whole(tmp_path):
-    manifest = run_function_totals(tmp_path, "2026-12-21T12:00:00Z", lambda url: dataset())
+    manifest = run_function_totals(tmp_path, "2026-12-21T12:00:00Z", answer)
     assert not manifest["ok"] and manifest["failures"] == ["too_few_functions"]
 
 

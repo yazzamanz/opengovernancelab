@@ -2,8 +2,9 @@
 // Says what was measured, when and with what, what the measuring cannot see, and what nobody has tested. The figures are
 // those of one run of scripts/accessibility_check.mjs and are changed only together with a new run. It is the project's own
 // account and never a certification (AGENTS.md rule 5).
-const ACCESSIBILITY_RUN = { day: "2026-12-23", routes: 43, widths: [1920, 2560, 375], axe: "4.14.1", build: "b71da85a9edd08b0d", faults: 0,
-  open: 2670, openInUtforsk: 1196, openLow: 6, openLeft: 13, live: false };   // what axe could not decide, how much of it was too weak before it was put right (issue #390), and what is still undecided
+// #more-duties (#327, #375) was measured apart, the same day: no fault, 7 places left open. The page says so, with the build. The other 48 are one run.
+const ACCESSIBILITY_RUN = { day: "2026-12-23", routes: 49, widths: [1920, 2560, 375], axe: "4.14.1", build: "bba9e229a13abef0f", faults: 0,
+  open: 2908, openInUtforsk: 1194, openLow: 6, openLeft: 13, live: false };   // what axe could not decide, how much of it was too weak before it was put right (issue #390), and what is still undecided
 async function accessibilityView() {
   const r = ACCESSIBILITY_RUN, body = await api("/build").catch(() => null);
   const items = (...lines) => el("ul", {}, lines.map(l => el("li", {}, l)));
@@ -34,6 +35,7 @@ async function accessibilityView() {
         "Nettsider vi lenker til, er ikke med.")),
     part("Fant du noe som stenger deg ute?",
       el("p", {}, el("a", { href: "#feedback" }, "Si fra i skjemaet her på siden"), ". Det krever ingen konto. Meldingen blir offentlig, så ikke skriv helseopplysninger eller andre personopplysninger."),
-      el("p", { class: "soft" }, "Programmet som måler, ligger åpent ", el("a", { href: REPO + "/blob/main/scripts/accessibility_check.mjs", rel: "noopener" }, "i prosjektet på GitHub"), ". Målt på bygget ", el("code", {}, r.build), r.live ? ", som var ute da målingen ble gjort." : ", et fullt bygg som ble laget til målingen samme dag, og ikke det som var ute på nettstedet.", " Nettstedet kan ha fått nyere data siden; hvilket bygg du ser nå, står nederst på siden.")));
+      el("p", { class: "soft" }, "Programmet som måler, ligger åpent ", el("a", { href: REPO + "/blob/main/scripts/accessibility_check.mjs", rel: "noopener" }, "i prosjektet på GitHub"), ". Målt på bygget ", el("code", {}, r.build), r.live ? ", som var ute da målingen ble gjort." : ", et fullt bygg som ble laget til målingen samme dag, og ikke det som var ute på nettstedet.",
+        " Listen over flere paragrafer som kan legge en plikt på kommunen, ble målt for seg samme dag, på bygget ", el("code", {}, "b2a2fb858c4957af8"), ", og er regnet med i tallene.", " Nettstedet kan ha fått nyere data siden; hvilket bygg du ser nå, står nederst på siden.")));
   foot(body);
 }

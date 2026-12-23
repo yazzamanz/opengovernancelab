@@ -448,6 +448,15 @@ function commentsOf(doc) {
   if (!doc.section_comments) throw new Error("Dette bygget har ingen kommentarer fra rundskriv");
   return doc.section_comments;
 }
+// Høyesterett's decisions and the committees' recommendations (issues #153 and #151): in a file of their own beside the document's.
+async function legalSourcesOf(doc, section, name, none) {
+  if (!((await file("build.json")).legal_sources || []).includes(name)) throw new Error(none);
+  if (!(doc.legal_sources || []).includes(name)) return envelope([], "section_" + name);
+  const path = "legal_sources/" + fileName(doc.document.id) + ".json", kept = (await sameBuild(await file(path), path))[name];
+  if (name === "court_decisions") return envelope(kept[section.id] || [], "section_" + name);
+  // A paragraph that names ten sections is in the file once, and so is what is said of its act; put them back on every row.
+  return envelope((kept.sections[section.id] || []).map(([id, act, passage]) => ({ id, section_id: section.id, document_id: doc.document.id, ...kept.acts[act], ...kept.passages[passage] })), "section_" + name);
+}
 async function staticApi(path, params) {
   params = params || {};
   const parts = path.split("/").filter(Boolean).map(decodeURIComponent);
@@ -478,6 +487,23 @@ async function staticApi(path, params) {
   const duties = () => file("duties.json").catch(missing("Dette bygget har ingen pliktkandidater"));
   // Laws and central regulations were measured apart (issue #122): each has its own words about itself in build.json.
   const dutyMark = kind => kind === "forskrift" ? "_in_regulations" : "";
+  // Sections the first list lacks, found by further word rules or by a language model: one file, in the order of each document.
+  const moreDuties = () => file("more_duties.json").catch(missing("Dette bygget har ingen flere pliktkandidater"));
+  if (parts[0] === "more-duties") {
+    const kind = params.kind || "law";
+    if (!["law", "forskrift"].includes(kind)) throw new Error("kind må være law eller forskrift");
+    const rows = (await moreDuties()).filter(r => r.document_id.startsWith(kind + ":")), byDocument = new Map();
+    for (const r of rows) {
+      const doc = docs.rows[docs.byId.get(r.document_id)] || [];
+      const d = byDocument.get(r.document_id) || { document_id: r.document_id, title: r.document_title, short_title: r.document_short_title, sections: doc[5], in_force_state: doc[9] ?? null,
+        in_force_next: doc[10] ?? null, found: 0, found_by_words: 0, found_by_a_model: 0 };
+      d.found += 1; if (r.method) d.found_by_words += 1; if (r.generated_by) d.found_by_a_model += 1;
+      byDocument.set(r.document_id, d);
+    }
+    const [shown, page] = paged([...byDocument.values()].sort((x, y) => y.found - x.found || (x.document_id < y.document_id ? -1 : 1)), params);
+    return envelope(shown, "more_duties", { ...page, found: rows.length, [kind === "law" ? "laws" : "regulations"]: byDocument.size, found_by_words: rows.filter(r => r.method).length,
+      found_by_a_model: rows.filter(r => r.generated_by).length, borderline: rows.filter(r => r.borderline).length });
+  }
   // The reporting duties in Kommunalt rapporteringsregister, each with the legal bases it states: one file, by name.
   const korDuties = async (on = () => true) => {
     const all = await file("kor_duties.json").catch(missing("Dette bygget har ingen plikter fra Kommunalt rapporteringsregister"));
@@ -614,6 +640,7 @@ async function staticApi(path, params) {
     const [shown, page] = paged(rows, params);
     return envelope(shown, "law_decisions", { ...page, sessions_read: all.sessions_read, law_decisions: all.decisions.length });
   }
+  if (parts[0] === "hearings") return envelope(await file("hearings.json").catch(missing("Dette bygget har ingen høringer")), "hearings");
   if (parts[0] === "changed-sections") {  // sections whose note names the act that changed the law last, with what rests on each
     const all = await file("changed_sections.json"), column = { forms: "forms", "service-types": "service_types", duties: "duty_candidates" }[params.on];
     if (params.on && !column) throw new Error("on må være forms, service-types eller duties");
@@ -633,10 +660,15 @@ async function staticApi(path, params) {
     const [doc, section] = await documentOfSection(parts[1]);
     if (parts[2] === "forms") { const [rows, page] = paged((await formLinks()).filter(l => l.to_id === section.id), params); return envelope(rows, "forms", page); }
     if (parts[2] === "duties") return envelope((await duties()).filter(r => r.section_id === section.id), "document_duties" + dutyMark(doc.document.kind));
+    if (parts[2] === "more-duties") return envelope((await moreDuties()).filter(r => r.section_id === section.id), "document_more_duties");
     if (parts[2] === "kor-duties") return korDuties(r => r.legal_basis.some(b => b.to_id === section.id));
     if (parts[2] === "reporting-duties") return envelope((await reporting()).filter(r => r.section_id === section.id), "reporting_duties");
     if (parts[2] === "supervision-powers") return envelope((await powers()).filter(r => r.section_id === section.id), "supervision_powers");
     if (parts[2] === "service-types") return envelope((await file("service_types.json")).filter(t => t.legal_basis.some(b => b.section_id === section.id)), "service_type");
+    if (parts[2] === "services") {
+      const all = await file("section_services.json").catch(missing("Dette bygget har ingen tjenester ved paragrafene"));
+      return envelope((all.sections[section.id] || []).map(n => ({ ...all.ties[n], service: all.services[all.ties[n].service_type_id] })), "section_services", { through_chapters: all.through_chapters });
+    }
     if (parts[2] === "regelide-services") return envelope((await file("regelide_services.json")).filter(t => t.legal_basis.some(b => b.section_id === section.id)), "regelide_section");
     if (parts[2] === "service-areas") return envelope((await file("service_areas.json")).areas.filter(a => a.sections.some(s => s.section_id === section.id)), "service_area");
     if (parts[2] === "kostra-indicators") {
@@ -656,6 +688,8 @@ async function staticApi(path, params) {
       return envelope({ since: all.since, versions: has ? (await file("section_versions/" + fileName(id) + ".json")).sections[section.id] || [] : [] }, "law_graph");
     }
     if (parts[2] === "comments") return envelope(commentsOf(doc)[section.id] || [], "section_comments");
+    if (parts[2] === "court-decisions") return legalSourcesOf(doc, section, "court_decisions", "Dette bygget har ingen rettsavgjørelser");
+    if (parts[2] === "preparatory-works") return legalSourcesOf(doc, section, "preparatory_works", "Dette bygget har ingen forarbeider");
     if (parts[2] === "eu-acts") return envelope(((doc.section_eu_acts || {})[section.id] || []).map(a => ({ act: a[0], mentions: a[1], carries_out: a[2], names: a[3] })), "eu_acts");
     if (parts[2] === "referred-by") return staticReferences(doc, doc.referred_by.filter(r => r[4] === section.id), true, params);
     if (parts[2] === "refers-to") return staticReferences(doc, doc.refers_to.filter(r => r[1] === section.id), false, params);
@@ -679,6 +713,7 @@ async function staticApi(path, params) {
     }
     const doc = await documentFile(parts[1]);
     if (!parts[2]) return withDecrees(await envelope(doc.document, "section"), documentHasDecrees(doc.document));
+    if (parts[2] === "more-duties") { const [rows, page] = paged((await moreDuties()).filter(r => r.document_id === doc.document.id), params); return envelope(rows, "document_more_duties", page); }
     if (parts[2] === "kor-duties") return korDuties(r => r.legal_basis.some(b => b.to_document_id === doc.document.id));
     if (parts[2] === "forms") {
       const on = (await formLinks()).filter(l => l.to_document_id === doc.document.id);
