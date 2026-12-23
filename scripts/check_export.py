@@ -176,7 +176,7 @@ def main(argv: list[str]) -> int:
         elif mine["build"] != theirs["build"]:
             wrong.append(f"{route}: the folder is build {mine['build']} and the database {theirs['build']}")
         elif (route, params) in whole:
-            if any(mine.get(k) != theirs.get(k) for k in ("data", "caveats", "caveats_nb", "provenance", "statements")):
+            if any(mine.get(k) != theirs.get(k) for k in ("data", "caveats", "caveats_nb", "caveats_nb_short", "provenance", "statements")):
                 wrong.append(f"{route}: the answer differs")
             if route.startswith("/sections/") and route.endswith("/changes") and mine.get("page") != theirs.get("page"):
                 wrong.append(f"{route}: the year from which every act marks its changes differs")
@@ -203,7 +203,7 @@ def main(argv: list[str]) -> int:
                 wrong.append(f"{route} {params}: the totals differ")
             elif "forms" in route or route in ("/changes", "/link-status") or "screening" in route or route.endswith("duties"):
                 # the folder's reader pages by position and the API by key, so the cursors are not compared
-                if mine["data"] != theirs["data"] or mine.get("caveats_nb") != theirs.get("caveats_nb") or mine.get("provenance") != theirs.get("provenance"):
+                if mine["data"] != theirs["data"] or mine.get("caveats_nb") != theirs.get("caveats_nb") or mine.get("caveats_nb_short") != theirs.get("caveats_nb_short") or mine.get("provenance") != theirs.get("provenance"):
                     wrong.append(f"{route}: the rows, the caveats or the provenance differ")
             elif [r[key] for r in mine["data"]] != [r[key] for r in theirs["data"]]:
                 wrong.append(f"{route}: the rows differ")

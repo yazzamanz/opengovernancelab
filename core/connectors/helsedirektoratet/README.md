@@ -8,6 +8,14 @@ python -m helsedirektoratet commentaries --out data/derived/helsedirektoratet --
 
 It reads `https://www.helsedirektoratet.no/sitemap.xml` and then each chapter page of every `/rundskriv/<name>-med-kommentarer/` the sitemap lists. It asks for one page at a time, with a pause of three seconds, and keeps the pages in the cache folder so a rerun asks for nothing twice. It writes `helsedirektoratet_commentaries.jsonl` and `helsedirektoratet_commentaries.manifest.json`. Nothing is committed.
 
+A second command reads five pages of the directorate's guides (veiledere) that say in plain words what a service is (issue #454):
+
+```bash
+python -m helsedirektoratet guides --out data/derived/helsedirektoratet --cache .cache/helsedirektoratet
+```
+
+The pages are named one by one in `guides.PAGES`: four from the guide to IPLOS registration (støttekontakt, helsetjenester i hjemmet, praktisk bistand, dagaktivitetstilbud) and "Begrepsbruk" in the guide on psychosocial measures after crises. It writes `helsedirektoratet_guides.jsonl`, one record per page: the guide's title, the page's heading, its text with one line per paragraph, its "Siste faglige endring" as a date, and where it was read. What a page sets out as a quotation is not kept. A page that cannot be read is named in the manifest and the others are still written. To quote another page, add it to `PAGES` and to `service_type_descriptions.json`; a test holds the two together.
+
 ## How a comment is tied to a section
 
 Each section block on a page carries the section in the publisher's own markup:
@@ -46,5 +54,5 @@ The law text the page quotes is not kept: it is Lovdata's, and the build already
 ## Licence and limits
 
 - **Licence.** Helsedirektoratet states that content fetched from helsedirektoratet.no is under the Norwegian licence for public data (NLOD), and that Helsedirektoratet is to be named as the source (helsedirektoratet.no/om-oss/apne-data-api/om-api-tjenesten, read 21 Dec 2026). That page is about the directorate's open data APIs; the rundskriv pages are ordinary web pages, not API content. So the licence is not marked as verified (rule 6): it is NLOD as the publisher states it for its open data, as for SSB and Felles datakatalog.
-- **Limits.** robots.txt allows `/rundskriv/`. The reader refuses any address but the sitemap and the shape `/rundskriv/<name>-med-kommentarer/<page>`.
+- **Limits.** robots.txt allows `/rundskriv/`. `commentaries` refuses any address but the sitemap and the shape `/rundskriv/<name>-med-kommentarer/<page>`. robots.txt allows `/veiledere/` too (read 23 Dec 2026), and `guides` refuses any address that is not in its list.
 - **Approval.** The owner approved Helsedirektoratet as a source under the grant recorded on issue #191.
