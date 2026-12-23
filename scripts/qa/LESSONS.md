@@ -247,3 +247,9 @@ Check: to test reuse across builds, keep `OGL_STORE_DIR` and give each run a **n
 **What happened.** #534's test sends SIGHUP to netlify_build.sh and expects its HUP trap to exit with 129. The test passed on GitHub and when run by hand. In QA's chain it failed: the exit code was 7, from the build going on to the end. The chain starts under `setsid nohup`, so SIGHUP is ignored from the start. Bash cannot trap a signal that was ignored on entry, and every child inherits that.
 
 **Check.** If a test fails only in the chain, run it under `nohup` without `timeout`; `timeout` resets the signals it handles. Tests that send signals must set the signal back to SIG_DFL in the child themselves.
+
+## 2026-12-23: a passing HTTP 400 from SSB stopped whole builds (Netlify 10:09–10:37, QA Y15b at about 10:50)
+
+**What happened.** SSB's PxWeb API answered HTTP 400 to the table-12364 request that the build always makes. The same URL answered 200 a few minutes later. The build stopped in the law-graph step, with "because of a source: SSB could not be read". Netlify's production build of 42d108e and several previews failed in the same window, each about a minute in. 400 is a client error, so it is not retried, and no last good copy was used.
+
+**Check.** When a whole build stops on a source, run that source's request again by hand before blaming the PR. A 400 that comes and goes is the source's fault. The fix belongs in the connector: treat it as passing, or fall back to the last good copy (#521).
