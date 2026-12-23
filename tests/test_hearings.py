@@ -8,10 +8,10 @@ import subprocess
 from pathlib import Path
 
 import pytest
-
 from ogl_publish.steps.hearings import DUTY_SECTIONS, SUBJECTS, Reader
 from regjeringen import feed, report
-from regjeringen.__main__ import main as regjeringen_main, run_feed
+from regjeringen.__main__ import main as regjeringen_main
+from regjeringen.__main__ import run_feed
 from stortinget.__main__ import run_hearing_list
 from test_stortinget_hearings import SESSION, Source
 
@@ -28,11 +28,14 @@ def rss(*items: str, describes: str = feed.DESCRIBES) -> bytes:
 TWO = rss(ITEM.format(n=7, date="Mon, 21 Dec 2026 15:59:23 +0100"), ITEM.format(n=9, date="Tue, 22 Dec 2026 00:10:00 +0100"))
 
 
+OPEN = (200, b"User-agent: *\nDisallow: /sok/\nDisallow: /*?uid=\n")
+
+
 def test_the_feed_is_one_request_and_gives_the_newest_first_without_a_deadline(tmp_path: Path):
     asked = []
-    manifest = run_feed(tmp_path, get=lambda address: asked.append(address) or TWO)
+    manifest = run_feed(tmp_path, get=lambda address: asked.append(address) or TWO, robots=lambda address: asked.append(address) or OPEN)
     rows = [json.loads(line) for line in (tmp_path / "consultation_feed.jsonl").read_text("utf-8").splitlines()]
-    assert asked == [feed.URL] and manifest["ok"] and manifest["licence"]["verified"] is False
+    assert asked == [feed.ROBOTS, feed.URL] and manifest["ok"] and manifest["licence"]["verified"] is False
     assert [(r["id"], r["published"]) for r in rows] == [("regjeringen:consultation:9", "2026-12-22"), ("regjeringen:consultation:7", "2026-12-21")]
     assert rows[0]["url"] == "https://www.regjeringen.no/no/dokumenter/horing-om-proving/id9/"   # without what the feed adds to count its readers
     assert rows[0]["summary"] == "Departementet sender på høring." and not any("deadline" in k for k in rows[0])
@@ -44,10 +47,32 @@ def test_the_feed_is_one_request_and_gives_the_newest_first_without_a_deadline(t
     rss(ITEM.format(n=1, date="Mon, 21 Dec 2026 15:59:23 +0100").replace("www.regjeringen.no/no/dok", "example.org/no/dok"))])
 def test_anything_but_the_feed_stops_the_run_and_writes_nothing(tmp_path: Path, body: bytes, monkeypatch: pytest.MonkeyPatch):
     with pytest.raises(report.SourceError):
-        run_feed(tmp_path / "out", get=lambda address: body)
+        run_feed(tmp_path / "out", get=lambda address: body, robots=lambda address: OPEN)
     assert not (tmp_path / "out").exists()
-    monkeypatch.setattr(run_feed, "__defaults__", (lambda address: body, None))
+    monkeypatch.setattr(run_feed, "__defaults__", (lambda address: body, None, lambda address: OPEN))
     assert regjeringen_main(["consultation-feed", "--out", str(tmp_path / "out")]) == 2
+
+
+@pytest.mark.parametrize("answer, why", [
+    ((403, b""), "HTTP 403"), ((404, b""), "HTTP 404"), ((302, b""), "HTTP 302"), ((503, b""), "HTTP 503"), ((None, b""), "did not answer"),
+    ((200, b"<!DOCTYPE html><html><head><title>Just a moment...</title></head></html>"), "a page came"),
+    ((200, b""), "no rules for every program"), ((200, b"User-agent: SomeoneElse\nDisallow: /\n"), "no rules for every program"),
+    ((200, b"User-agent: *\nDisallow: /\n"), "Disallow: /"),
+    ((200, b"User-agent: *\nDisallow: /no/rss/\nAllow: /no/rss/Rss/2581966/\n"), "Disallow: /no/rss/"),
+    ((200, b"User-agent: *\nDisallow: /*documenttype=\n"), "documenttype"),   # the feed writes documentType: not a permission
+    ((200, b"User-agent: *\nDisallow: /*?documenttype=dokumenter/h%C3%B8ringer$\n"), "documenttype"),
+    ((200, b"User-agent: *\nDisallow:\n\nUser-agent: opengovernancelab\nDisallow: /no/\n"), "Disallow: /no/")])
+def test_the_feed_is_not_asked_for_when_robots_txt_closes_it_or_leaves_a_doubt(tmp_path: Path, answer, why):
+    asked = []
+    with pytest.raises(report.SourceError, match="the feed was not asked for") as stopped:
+        run_feed(tmp_path / "out", get=lambda address: asked.append(address) or TWO, robots=lambda address: answer)
+    assert why in str(stopped.value) and asked == [] and not (tmp_path / "out").exists()
+
+
+@pytest.mark.parametrize("text", ["User-agent: *\nDisallow:\n", "User-agent: *\nDisallow: /*?uid=\nDisallow: /no/rss$\n",
+                                  "User-agent: SomeoneElse\nDisallow: /\n\nUser-agent: *\nDisallow: /sok/\n"])
+def test_the_feed_is_asked_for_when_robots_txt_closes_nothing_that_fits(text):
+    assert feed.closed_by(200, text.encode("utf-8"), report.AGENT) is None
 
 
 def test_the_list_of_hearings_is_one_request_and_does_not_say_who_took_part(tmp_path: Path):

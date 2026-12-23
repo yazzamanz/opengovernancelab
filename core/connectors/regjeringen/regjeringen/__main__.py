@@ -28,7 +28,8 @@ paragraphs that say a proposal was sent on consultation, with the dates as writt
 
     python -m regjeringen consultation-feed --out data/derived/regjeringen
 
-Reads the 100 newest consultations from the site's RSS feed, in one request. Writes ``consultation_feed.jsonl`` and its
+Reads the 100 newest consultations from the site's RSS feed, in one request after robots.txt. The feed is asked for only
+when robots.txt answers and does not close it; otherwise the command stops with exit code 2. Writes ``consultation_feed.jsonl`` and its
 manifest. The feed has no deadlines.
 
 Exit codes: 0 all hard checks pass; 1 a hard check failed (files are still
@@ -46,6 +47,7 @@ import time
 import urllib.error
 import urllib.request
 from collections import Counter
+from collections.abc import Callable
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -576,8 +578,11 @@ def run_propositions(out: Path, case_files: list[Path], cache: Path, case_ids: l
     return manifest
 
 
-def run_feed(out: Path, get: report.Get = report.http_get, retrieved_at: str | None = None) -> dict:
+def run_feed(out: Path, get: report.Get = report.http_get, retrieved_at: str | None = None,
+             robots: Callable[[str], tuple[int | None, bytes]] = report.robots_get) -> dict:
     retrieved_at = retrieved_at or datetime.now(timezone.utc).strftime(STAMP_FORMAT)
+    if reason := feed.closed_by(*robots(feed.ROBOTS), agent=report.AGENT):
+        raise report.SourceError(f"the feed was not asked for: {reason}")
     body = get(feed.URL)
     if body is None:
         raise report.SourceError(f"{feed.URL} does not exist")
@@ -591,7 +596,7 @@ def run_feed(out: Path, get: report.Get = report.http_get, retrieved_at: str | N
     out.mkdir(parents=True, exist_ok=True)
     (out / "consultation_feed.jsonl").write_bytes(written)
     manifest = {
-        "connector": "regjeringen", "connector_version": __version__, "retrieved_at": retrieved_at, "source_url": feed.URL, "requests": 1,
+        "connector": "regjeringen", "connector_version": __version__, "retrieved_at": retrieved_at, "source_url": feed.URL, "requests": 2,
         "consultations": len(records), "newest": records[0]["published"], "oldest": records[-1]["published"], "without_a_summary": sum(r["summary"] is None for r in records),
         "what_is_not_here": "the deadline, the ministry as a field, the documents and the responses: the feed has none of them",
         "licence": LICENCE, "outputs": {"consultation_feed.jsonl": {"sha256": hashlib.sha256(written).hexdigest(), "bytes": len(written)}},

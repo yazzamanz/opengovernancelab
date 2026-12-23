@@ -61,7 +61,7 @@ const NOW = [
     go: ["service-areas", "Se tjenesteområdene"],
     limits: "Koblingen fra paragraf til tjenesteområde er prosjektets egen og er ikke validert. Tallene gjelder hele tjenesteområdet, ikke paragrafen. Statens utgifter er ikke med." },
   { thing: "stortinget", title: "Hvilke høringer kan jeg svare på nå?", roles: ["horingsinstans", "kommuneleder", "storting"], draft: true,
-    text: "Høringene i Stortingets komiteer med åpen frist, den nærmeste først, og de nyeste fra departementene. Høringer som kan angå kommuner, er merket med ordene merket bygger på.",
+    text: "Høringene i Stortingets komiteer med åpen frist, den nærmeste først, og de nyeste fra departementene når regjeringen.no lar oss lese dem. Høringer som kan angå kommuner, er merket med ordene merket bygger på.",
     go: ["horinger", "Se høringene"],
     limits: "Fristen for departementenes høringer står bare hos regjeringen.no. Merket for kommuner er prosjektets egen leting etter ord og er ikke validert. Høringer fra direktorater er ikke med." },
   { thing: "stortinget", title: "Hva skjedde med loven i Stortinget?", roles: ["storting", "horingsinstans"],
