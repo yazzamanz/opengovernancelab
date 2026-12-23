@@ -147,7 +147,7 @@ What it is not: an overview of the duties of the kommuner; a list of all duties 
 
 ## Services of kommuner and their legal basis; the catalogue's services (issue #23, a draft)
 
-With `--service-types` and `--catalogue-services` the build has `service_type`, `service_type_basis` and `catalogue_service`.
+With `--service-types` and `--catalogue-services` the build has `service_type`, `service_type_basis`, `service_type_description` and `catalogue_service`.
 
 - **Service types** are this project's own list (`ogl_ontology.services`, 49 entries drafted by an AI session on 19 December 2026): a service a kommune or fylkeskommune provides, who receives it, and the sections of law it is read from, each with a role (right, duty, responsibility, procedure, may, purpose). On 20 December 2026: 98 legal bases on 86 sections in 17 laws, all found in the build.
 - **Catalogue services** are what public bodies have registered in Felles datakatalog: 1,610 services from 76 bodies, 1,602 of them through Altinn. Eight state a legal basis; all eight are reporting forms that the build already has from Oppgaveregisteret, so the catalogue's row points at the form and no basis is listed twice. A hard check stops a build where a catalogue service states a basis and is no form of the build.

@@ -19,7 +19,7 @@ from __future__ import annotations
 
 import json
 from collections import Counter
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from dataclasses import replace
 from pathlib import Path
 from typing import Any
@@ -70,10 +70,20 @@ def is_find(line: Any) -> bool:
     return isinstance(line, dict) and line.get("kind") == KIND
 
 
+def _by_file(build: Build) -> dict[str, list[Any]]:
+    """The lines of each file of drafts the build was given, by the name of its input."""
+    return {i.name: [json.loads(line) for line in Path(i.path).read_text("utf-8").splitlines() if line.strip()]
+            for i in build.inputs if i.name == MODEL_LINES or i.name.startswith(MODEL_LINES + "_")}
+
+
 def lines_of(build: Build) -> list[Any]:
-    """Every line of every file of drafts the build was given, in order."""
-    return [json.loads(line) for i in build.inputs if i.name == MODEL_LINES or i.name.startswith(MODEL_LINES + "_")
-            for line in Path(i.path).read_text("utf-8").splitlines() if line.strip()]
+    """Every line of every file of drafts, in order."""
+    return [line for lines in _by_file(build).values() for line in lines]
+
+
+def files_with(build: Build, wanted: Callable[[Any], bool]) -> tuple[str, ...]:
+    """The inputs that hold a line of the kind wanted, so that a table names the files its rows are from and no other."""
+    return tuple(name for name, lines in _by_file(build).items() if any(map(wanted, lines)))
 
 
 def _spaces(text: str) -> str:
@@ -140,8 +150,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
             "under_kommuneloven": section["document_id"] in of_kommuneloven,
             "method": words["method"] if words else None, "method_version": words["method_version"] if words else None, "review_status": REVIEW_STATUS,
         })
-    by_a_model = tuple(i.name for i in build.inputs if i.name.startswith(MODEL_LINES)) if lines else ()
-    build.add(replace(MORE_DUTY, sources=MORE_DUTY.sources + by_a_model), rows)
+    build.add(replace(MORE_DUTY, sources=MORE_DUTY.sources + files_with(build, is_find)), rows)
 
     build.check("more duties: the rules were run on laws and regulations whole", len(by_words) >= FEWEST_BY_WORDS, f"{len(by_words)} found by the rules; at least {FEWEST_BY_WORDS}")
     build.check_none("more duties: every line by a model is made and marked as it must be", badly_marked)

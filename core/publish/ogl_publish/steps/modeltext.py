@@ -19,6 +19,7 @@ from __future__ import annotations
 
 from collections import Counter
 from collections.abc import Mapping
+from dataclasses import replace
 from typing import Any
 
 from .. import decisionsheet
@@ -36,7 +37,7 @@ MODEL_TEXT = Table(
     description="A text a language model wrote, that passed the citation and premise gate. Not reviewed by anyone.",
     key=("id",),
     columns=(
-        Column("id", nullable=False), Column("kind", nullable=False, description="answer, proposal or summary"),
+        Column("id", nullable=False), Column("kind", nullable=False, description="answer, proposal, summary or description"),
         Column("question", description="the question the text answers, as it was put; set on every answer"),
         Column("written_on", nullable=False, description="the day the model wrote the text (YYYY-MM-DD)"),
         Column("generated_by", "json", nullable=False, description="model and version"),
@@ -79,6 +80,13 @@ def drafts_of(build: Build, own: str | None = None) -> list[Any]:
     return [d for d, kind in zip(lines, kinds, strict=True) if (kind == own if own else kind not in OTHER_KINDS)]
 
 
+def sources_of(build: Build, table: Table, own: str | None = None) -> tuple[str, ...]:
+    """The table's sources, with the files its lines are in for the first file: the drafts can come in several."""
+    kind = lambda line: line.get("kind") if isinstance(line, dict) and isinstance(line.get("kind"), str) else None  # noqa: E731
+    files = moreduties.files_with(build, lambda line: kind(line) == own if own else kind(line) not in OTHER_KINDS)
+    return (*(files or (INPUT,)), *(s for s in table.sources if s != INPUT))
+
+
 def run(build: Build, options: Mapping[str, Any]) -> None:
     drafts = drafts_of(build)
     sources = Sources.of(build.rows("document"), build.rows("section"))
@@ -94,7 +102,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
             rows.append(row)
     ids = Counter([r["id"] for r in rows] + [r["id"] for r in refused])
     twice = sorted(k for k, n in ids.items() if n > 1)
-    build.add(MODEL_TEXT, [r for r in rows if r["id"] not in twice])
+    build.add(replace(MODEL_TEXT, sources=sources_of(build, MODEL_TEXT)), [r for r in rows if r["id"] not in twice])
 
     build.check_none("model text: every draft names its model and version, its day and review_status unreviewed", badly_marked)
     build.check_none("model text: no draft is there twice", twice)
@@ -122,3 +130,8 @@ def guard(build: Build, options: Mapping[str, Any]) -> None:
                      sorted(name for name, table in build.tables.items()
                             if name != MODEL_TEXT.name and any(c.name == "generated_by" for c in table.columns)
                             and (name not in NOT_THROUGH_THE_GATE or MARKS_HELD_BY[name] not in passed)))
+    # A service type whose description a model wrote names the draft (issue #450). A draft the gate refused is told of in the notes.
+    if "service_type_description" in build.tables and MODEL_TEXT.name in build.tables:
+        known = {r["id"] for r in build.rows(MODEL_TEXT.name)} | {r["id"] for r in build.notes["model_text"]["refused"]}
+        build.check_none("model text: the draft a service type's description names is among the drafts",
+                         [r["model_text_id"] for r in build.rows("service_type_description") if r["model_text_id"] and r["model_text_id"] not in known])

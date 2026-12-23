@@ -57,7 +57,7 @@ def test_a_build_that_stops_at_its_first_step_names_that_step(tmp_path):
 
 def test_the_build_script_passes_every_input_the_build_takes():
     """An input the build can read but the nightly build never passes is a table that never reaches the portal (#238).
-    --retrieved-at is not a file of data."""
+    --retrieved-at is not a file of data. The drafts a model wrote are a file of this repository (issue #450), and it must be there."""
     import argparse
     import re
 
@@ -78,7 +78,7 @@ def test_the_build_script_passes_every_input_the_build_takes():
     assert not missing, f"the build script does not pass {missing}"
     # Every file of drafts the script passes is in the repository. The sections AI found go live by the owner's yes of 23 December 2026 (PR #481).
     drafts = re.findall(r"--model-drafts (\S+)", call)
-    assert "core/publish/drafts/duty_finds.jsonl" in drafts and all((SCRIPT.parents[1] / d).is_file() for d in drafts)
+    assert len(drafts) == 2 and "core/publish/drafts/duty_finds.jsonl" in drafts and all((SCRIPT.parents[1] / d).is_file() for d in drafts)
 
 
 def test_the_build_script_runs_the_helsedirektoratet_connector_before_the_build():
