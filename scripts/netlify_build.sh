@@ -313,12 +313,12 @@ stored service-area-costs --out "$WORK/service-areas/kommune_service_costs.jsonl
   --users "$SSBDIR/ssb_service_users.jsonl" --out "$WORK/service-areas" > "$WORK/service-area-costs.log"
 wc -l "$WORK/service-areas/group_links.jsonl" "$WORK/service-areas/kommune_service_costs.jsonl"
 
-# Services (issue #23). The project's own draft list of the services of kommuner is checked against tonight's graph: a
+# Services (issue #23). The list of the services of kommuner is a model's draft (issue #495), checked against tonight's graph: a
 # section it names that is no longer there under that number gives exit code 1 and is kept in the build as "not in the
 # build", never as repealed, so the script goes on. The services of Felles datakatalog were asked for above.
 step "services: the project's draft for kommuner, and Felles datakatalog"
 mkdir -p "$WORK/service-types"
-stored service-types --out "$WORK/service-types" -- -m ogl_ontology.services "$WORK/corpus_graph.json" --out "$WORK/service-types" > "$WORK/service-types.log" || [ $? -eq 1 ]
+stored service-types --out "$WORK/service-types" -- -m ogl_ontology.services "$WORK/corpus_graph.json" --model-drafts core/publish/drafts/service_types.jsonl --out "$WORK/service-types" > "$WORK/service-types.log" || [ $? -eq 1 ]
 wc -l "$WORK/service-types/service_types.jsonl" "$FDKDIR/fdk_services.jsonl" "$RIDIR/regelide_services.jsonl" "$RIDIR/regelide_legal_links.jsonl"
 
 # The last step that can come from the store is done: how many did, in one line of the log.
@@ -390,10 +390,10 @@ wc -l "$WORK/storting_law_cases.jsonl"
 # read from the publishers does go in, since the portal shows it; it changes once a week. So does the day Stortinget was read,
 # so two builds of different days have different ids. When the law data is from is read from the packs themselves.
 
-# The texts a language model wrote before the build, joined to the one file the build takes: what each service is (issue #450)
-# and the decision sheets (issue #464). They are sources in the repository, and no model is called. Each text is let in by its
-# gate or left out; what is wrong in a decision sheet itself stops the build. A new file of drafts is added to this line.
-awk 1 core/ontology/ogl_ontology/services/data/service_type_model_drafts.jsonl core/publish/drafts/model_drafts.jsonl > "$WORK/model_drafts.jsonl"
+# The texts a language model wrote before the build, joined to the one file the build takes: what each service is (issue #450),
+# the decision sheets (issue #464) and the list of services (issue #495). They are sources in the repository, and no model is called. Each text is let in by its
+# gate or left out; what is wrong in a decision sheet or a service itself stops the build. A new file of drafts is added to this line.
+awk 1 core/ontology/ogl_ontology/services/data/service_type_model_drafts.jsonl core/publish/drafts/model_drafts.jsonl core/publish/drafts/service_types.jsonl > "$WORK/model_drafts.jsonl"
 
 step "build (stops here if a hard check fails)"
 rm -rf "$WORK/builds" "$WORK/served" dist

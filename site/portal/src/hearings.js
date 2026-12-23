@@ -18,7 +18,7 @@ function kommuneSigns(h) {
   const list = laws.length ? el("div", { class: "soft" }, "Lover teksten nevner: ", laws.map((l, i) => [i ? ", " : "", l]), ".", h.may_concern_kommuner ? null : [" ", notReviewed()]) : null;
   if (!h.may_concern_kommuner) return list;
   return [el("div", { class: "soft" }, el("strong", {}, "Kan angå kommuner"), " ", notReviewed(), " ",
-    parts.length ? [parts.map((p, i) => [i ? "; " : "", p]), "."] : "teksten nevner en lov med mange mulige kommuneplikter."), list];
+    parts.length ? [parts.map((p, i) => [i ? "; " : "", p]), ".", h.service_words.length ? " Tjenestelisten er skrevet av KI (" + aiWrote(h.service_words) + ")." : null] : "teksten nevner en lov med mange mulige kommuneplikter."), list];
 }
 // What the date in the first mark is. An oral hearing has two deadlines, and Stortinget's own page shows the one for asking to take part.
 function hearingDate(h, open) {

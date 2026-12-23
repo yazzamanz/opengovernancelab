@@ -45,7 +45,7 @@ def test_the_route_lists_functions_by_net_spending_with_their_service_types_and_
     assert [r["code"] for r in data["groups"]] == ["FGK7"] and all(r["kind"] == "group" and r["service_types"] == [] for r in data["groups"])
     by_code = {r["code"]: r for r in data["functions"]}
     tied = by_code["201"]["service_types"]
-    assert {"id": TYPE, "label": "Prøving for barn", "review_status": "unreviewed"} in tied and all(t["label"] and t["review_status"] == "unreviewed" for t in tied)
+    assert {"id": TYPE, "label": "Prøving for barn", "review_status": "unreviewed", "generated_by": {"model": "testmodell", "version": "1"}, "drafted": "2026-12-19"} in tied and all(t["label"] and t["review_status"] == "unreviewed" for t in tied)
     assert by_code["202"]["service_types"] == [] and by_code["202"]["label"] == FUNCTIONS["202"]
     assert by_code["304"]["net_operating_expenditure"] is None and by_code["304"]["ssb_marks"]["net_operating_expenditure"] == "."
     assert (by_code["201"]["net_operating_expenditure"], by_code["201"]["gross_operating_expenditure"], by_code["201"]["unit"]) == (1000, 1001, "1000 kr")

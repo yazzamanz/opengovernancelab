@@ -86,7 +86,8 @@ def test_the_list_of_hearings_is_one_request_and_does_not_say_who_took_part(tmp_
 LAWS = [{"id": f"law:{n}", "kind": "law", "lov_id": n, "title": title, "short_title": short} for n, title, short in (
     ("2005-06-17-64", "Lov om barnehager (barnehageloven)", "Barnehageloven – bhl"), ("2008-06-27-71", "Lov om planlegging og byggesaksbehandling", "Plan- og bygningsloven – pbl"),
     ("2005-05-20-28", "Lov om straff", "Straffeloven – strl"), ("1967-02-10-0", "Lov om behandlingsmåten", "Forvaltningsloven – fvl"), ("2025-06-20-81", "Lov om saksbehandlingen", "Forvaltningsloven – fvl"))]
-SERVICES = [{"id": service, "label": service} for service in {s for _, s in SUBJECTS}]
+WROTE = {"generated_by": {"model": "Prøvemodell", "version": "1"}, "drafted": "2026-12-19"}
+SERVICES = [{"id": service, "label": service, **WROTE} for service in {s for _, s in SUBJECTS}]
 READER = Reader(LAWS, SERVICES, {"law:2005-06-17-64": DUTY_SECTIONS, "law:2005-05-20-28": DUTY_SECTIONS - 1})
 
 
@@ -108,8 +109,8 @@ def test_what_may_concern_kommuner_is_read_from_the_words_and_says_which(text, c
 
 
 def test_every_word_for_a_service_belongs_to_a_service_of_the_draft_list():
-    listed = json.loads((ROOT / "core/ontology/ogl_ontology/services/data/service_types.json").read_text("utf-8"))["service_types"]
-    assert {service for _, service in SUBJECTS} <= {s["id"] for s in listed}
+    listed = [json.loads(line)["id"] for line in (ROOT / "core/publish/drafts/service_types.jsonl").read_text("utf-8").splitlines()]
+    assert {service for _, service in SUBJECTS} <= {"service_type:" + name.removeprefix("service-type-") for name in listed}
 
 
 def view(tmp_path: Path, function: str, *arguments) -> str:
@@ -133,6 +134,14 @@ def test_open_is_read_from_the_deadline_and_the_readers_clock_not_from_stortinge
     assert "Fristen var 7.1.2027 kl. 23.59" in closed and "i dag" not in closed
     assert "Kan angå kommuner Ikke validert teksten nevner «kommunene»." in closed
     assert "avlyst" in view(tmp_path, "stortingItem", {**row, "cancelled": True}, before)
+
+
+@pytest.mark.skipif(NODE is None, reason="node is needed to run the page's own functions")
+def test_a_sign_from_the_list_of_services_says_which_model_wrote_the_list(tmp_path: Path):
+    """The list is a model's (issue #495), so the page says so beside the row that uses it, and only there (AGENTS.md rule 4)."""
+    said = "Tjenestelisten er skrevet av KI (Prøvemodell 1, 19.12.2026)."
+    assert said in view(tmp_path, "(h => el('div', {}, kommuneSigns(h)))", READER.read("Lovfestet rett til barnehageplass", None))
+    assert "av KI" not in view(tmp_path, "(h => el('div', {}, kommuneSigns(h)))", READER.read("La kommunene selv regulere konsum", None))
 
 
 @pytest.mark.skipif(NODE is None, reason="node is needed to run the page's own functions")
