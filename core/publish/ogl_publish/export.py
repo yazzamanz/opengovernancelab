@@ -221,7 +221,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
     for document in documents:
         key = document["id"]
         chapters = _rows(db, 'SELECT id, parent_chapter_id, number, title FROM "chapter" WHERE document_id = ? ORDER BY id', (key,))
-        sections = _rows(db, 'SELECT id, ordinal, chapter_id, number, number_first, number_last, title, status, source_anchor, lovdata_url, lovdata_url_built_by, text, eu_markers_removed, referred_by '
+        sections = _rows(db, 'SELECT id, ordinal, chapter_id, number, number_first, number_last, title, status, source_anchor, lovdata_url, lovdata_url_built_by, text, eu_markers_removed, only_eu_markers, referred_by '
                              'FROM "section" WHERE document_id = ? ORDER BY ordinal', (key,))  # the order of the source
         incoming = _rows(db, 'SELECT r.id, r.type, r.from_document_id, r.from_section_id, s.number AS from_section_number, r.to_id, r.evidence, r.own_section_number, r.place '
                              'FROM "reference" AS r LEFT JOIN "section" AS s ON s.id = r.from_section_id WHERE r.to_document_id = ? ORDER BY r.id', (key,))
@@ -278,7 +278,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
             "build": manifest["build_id"],  # every document file names its build, so one kept by a cache from an older build is seen
             "document": api.document_with_decrees(dict(document), decrees),
             "chapters": [list(c) for c in chapters],
-            "sections": [{**dict(s), "eu_markers_removed": bool(s["eu_markers_removed"])} for s in sections],
+            "sections": [{**dict(s), **{k: bool(s[k]) for k in ("eu_markers_removed", "only_eu_markers")}} for s in sections],
             **({"outside_texts": outside} if outside else {}),  # annexes and other text outside the sections, without the words, in the order of the source
             "referred_by": [[r["type"], r["from_document_id"], r["from_section_id"], r["from_section_number"], r["to_id"], r["evidence"], *_marks(r)] for r in incoming],
             "refers_to": [[r["type"], r["from_section_id"], r["to_id"], r["to_kind"], r["to_document_id"], r["to_section_number"], r["citation"],

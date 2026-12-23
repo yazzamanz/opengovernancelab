@@ -87,16 +87,19 @@ def test_a_section_with_nothing_but_a_mark_is_not_said_to_lack_text_we_should_ha
     """forskrift 2005-11-30-1347 artikkel 1 is "► M7 M7 ◄" in the pack: no words are missing here (QA on #540)."""
     both = '((d, s) => { const box = document.createElement("div"); box.append(...sectionText(d, s, "Ingen tekst i datagrunnlaget.").filter(Boolean)); return box; })'
     address = {"lovdata_url": "https://lovdata.no/lov/2001-01-01-1/a5"}
-    only_a_mark = render(both, {"__args": [DOC, {**address, "text": None, "eu_markers_removed": True}]})
+    only_a_mark = render(both, {"__args": [DOC, {**address, "text": None, "eu_markers_removed": True, "only_eu_markers": True}]})
     assert text(only_a_mark) == ("Denne paragrafen har ingen ord i Lovdatas datasett, bare merket for en EØS-rettsakt som har endret den. Merket er tatt bort her. Se paragrafen hos Lovdata")
     assert text(render(both, {"__args": [DOC, {**address, "text": None, "eu_markers_removed": False}]})) == "Ingen tekst i datagrunnlaget."
+    # "►M1 Vedlegg VII (opphevet) ◄M1" with nothing under it: the mark was in the heading, and that is what the page says
+    title_only = text(render(both, {"__args": [DOC, {**address, "text": None, "eu_markers_removed": True, "only_eu_markers": False}]}))
+    assert title_only == "Ingen tekst i datagrunnlaget.Overskriften hadde et merke for en EØS-rettsakt. Merket er tatt bort her. Se overskriften hos Lovdata"
     assert text(render(both, {"__args": [DOC, {**address, "text": "Ord.", "eu_markers_removed": True}]})).startswith("Ord.Teksten er satt sammen av flere")
 
 
 def test_a_text_to_be_followed_only_from_a_later_date_has_a_hint_beside_the_mark():
     """forskrift 2015-07-03-870 artikkel 10: its own list says that MX is an act to be followed from 1 January 2028 (issues #502 and #544)."""
     note = '(s => laterTextNote(s) || document.createElement("nothing"))'
-    said = "►MX og ►MZ viser tekst fra en EØS-rettsakt som skal følges fra en bestemt dato. Datoen står i forskriftens egen liste over rettsakter."
+    said = "►MX og ►MZ viser tekst fra en EØS-rettsakt som kan gjelde først fra en senere dato. Listen over rettsakter i forskriften viser hvilken rettsakt det er."
     for words in ("1. ► MX Næringsmidler kan omsettes ◄ MX", "►MZ | E 407 | 300 | ◄MZ"):
         assert text(render(note, {"__args": [{"text": words}]})) == said
     for words in ("Kjøretøy i klasse M1", "►EØS Norge ◄EØS", None):

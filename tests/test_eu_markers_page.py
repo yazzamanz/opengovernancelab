@@ -19,7 +19,8 @@ FILE = f"""<html><head><title>Forskrift om omsetning mv. av kjøtt og melk</titl
 <dl><dt class="dokid">DokumentID</dt><dd class="dokid">SF/forskrift/2010-07-09-1131</dd></dl><main class="documentBody"><section class="section" id="kapittel-9" data-name="kap9"><h2>Kapittel 9</h2>
 <article class="legalArticle" data-lovdata-url="SF/forskrift/2010-07-09-1131/a15" data-name="a15" id="kapittel-9-kapittel-1-kapittel-1-kapittel-2-kapittel-1-paragraf-3">
 <div aria-level="7" class="legalArticleHeader" data-text-align="center" role="heading"><span class="legalArticleValue">Artikkel 15</span><br/><span class="legalArticleTitle">Obligatorisk merking av storfekjøtt fra tredjestater</span></div>
-<article class="legalP" id="ledd-1">{WORDS}<p class="leddfortsettelse">◄ <strong>M3</strong></p><p class="leddfortsettelse">► <strong>M3</strong></p></article></article></section><section class="section" id="vedlegg-1"><h2>Vedlegg</h2><article class="defaultP">► <strong>M3</strong></article><article class="defaultP">Merking av kjøtt.</article></section></main></body></html>"""
+<article class="legalP" id="ledd-1">{WORDS}<p class="leddfortsettelse">◄ <strong>M3</strong></p><p class="leddfortsettelse">► <strong>M3</strong></p></article></article></section><section class="section" id="vedlegg-1"><h2>Vedlegg</h2><article class="defaultP">► <strong>M3</strong></article><article class="defaultP">Merking av kjøtt.</article></section>
+<section class="section" id="vedlegg-7"><h2>►M1 Vedlegg VII (opphevet) ◄M1</h2></section><section class="section" id="vedlegg-8"><h2>Vedlegg VIII</h2><article class="defaultP">► M7 M7 ◄</article></section></main></body></html>"""
 
 
 def test_a_real_section_loses_the_marks_on_the_page_and_keeps_them_in_the_graph(tmp_path: Path):
@@ -40,4 +41,6 @@ def test_a_real_section_loses_the_marks_on_the_page_and_keeps_them_in_the_graph(
     assert [(s["text"], s["eu_markers_removed"]) for s in document["sections"]] == [(WORDS, True)]
     outside = get(Api(database), f"/v1/outside-texts/{annex['id']}")["data"]   # text outside the sections (#515) is treated the same way
     assert (outside["text"], outside["characters"], outside["eu_markers_removed"]) == ("Merking av kjøtt.", 17, True)
-    assert [t["eu_markers_removed"] for t in document["outside_texts"]] == [True]
+    assert [(t["title"], t["eu_markers_removed"], t["only_eu_markers"]) for t in document["outside_texts"]] == [
+        ("Vedlegg", True, False), ("Vedlegg VII (opphevet)", True, False), ("Vedlegg VIII", True, True)]   # a mark in the heading alone is not a text of marks (QA on #540)
+    assert (shown["only_eu_markers"], document["sections"][0]["only_eu_markers"]) == (False, False)
