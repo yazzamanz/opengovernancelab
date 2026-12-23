@@ -188,6 +188,11 @@ async function open(context, address, at) {
   try {
     await page.goto(address + "/" + (at ? "#" + at : ""), { waitUntil: "networkidle", timeout: 60000 });
     await page.waitForFunction(() => ![...document.querySelectorAll("#view [role=status], .xnote")].some(e => e.textContent.startsWith("Henter …")), null, { timeout: 60000 });
+    // A view may put away "Henter …" before it has all it waits for (the laws wait for /build); the route is settled when it
+    // has moved the keyboard to the top of the view. Without this the Tab walk can start before that, on a busy machine.
+    // #utforsk and #feedback put the focus elsewhere. A view that never takes it is left to the walk to report.
+    if (at && !/^(utforsk|feedback)(\/|$)/.test(at))
+      await page.waitForFunction(() => document.activeElement && document.activeElement.id === "view", null, { timeout: 15000 }).catch(() => {});
     await page.evaluate(inPage);
     return page;
   } catch (error) { await page.close(); throw error; }
