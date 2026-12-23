@@ -111,7 +111,10 @@ def main(argv: list[str]) -> int:
             a_type, on = db.execute('SELECT service_type_id, section_id FROM "service_type_basis" WHERE section_id IS NOT NULL ORDER BY section_id LIMIT 1').fetchone()
             body = db.execute('SELECT authority_name FROM "catalogue_service" WHERE authority_name IS NOT NULL GROUP BY authority_name ORDER BY COUNT(*) DESC, authority_name LIMIT 1').fetchone()[0]
             whole += [("/service-types", {}), (f"/service-types/{a_type}", {}), (f"/sections/{on}/service-types", {}), (f"/sections/{section}/service-types", {}),
+                      (f"/sections/{on}/services", {}), (f"/sections/{section}/services", {}),
                       ("/catalogue-services", {"limit": 200}), ("/catalogue-services", {"limit": 200, "after": "1600"}), ("/catalogue-services", {"authority": body, "limit": 200})]
+            if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'section_service_tie'").fetchone():
+                whole += [(f"/sections/{r[0]}/services", {}) for r in db.execute('SELECT MIN(section_id) FROM "section_service_tie" GROUP BY via ORDER BY via')]
         if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'service_build_basis'").fetchone():
             written = db.execute('SELECT service_type_id FROM "service_build_basis" ORDER BY basis IS NULL, service_type_id LIMIT 1').fetchone()[0]
             without = db.execute('SELECT service_type_id FROM "service_build_basis" WHERE basis IS NULL ORDER BY service_type_id LIMIT 1').fetchone()

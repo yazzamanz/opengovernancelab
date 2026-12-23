@@ -400,7 +400,7 @@ wc -l "$WORK/storting_law_cases.jsonl"
 # sources in the repository, and no model is called. Each text is let in by its gate or left out; what is wrong in a decision
 # sheet or a service itself stops the build. A new file of drafts is added to this line.
 # The duty finds (issues #327, #375) go to the build as a file of their own, so that each table names the file its rows are from.
-awk 1 core/ontology/ogl_ontology/services/data/service_type_model_drafts.jsonl core/publish/drafts/model_drafts.jsonl core/publish/drafts/service_types.jsonl > "$WORK/model_drafts.jsonl"
+awk 1 core/ontology/ogl_ontology/services/data/service_type_model_drafts.jsonl core/publish/drafts/model_drafts.jsonl core/publish/drafts/service_types.jsonl core/publish/drafts/section_service_ties.jsonl > "$WORK/model_drafts.jsonl"
 
 step "build (stops here if a hard check fails)"
 rm -rf "$WORK/builds" "$WORK/served" dist
