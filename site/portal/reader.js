@@ -451,9 +451,12 @@ function commentsOf(doc) {
 // Høyesterett's decisions and the committees' recommendations (issues #153 and #151): in a file of their own beside the document's.
 async function legalSourcesOf(doc, section, name, none) {
   if (!((await file("build.json")).legal_sources || []).includes(name)) throw new Error(none);
-  if (!(doc.legal_sources || []).includes(name)) return envelope([], "section_" + name);
-  const path = "legal_sources/" + fileName(doc.document.id) + ".json", kept = (await sameBuild(await file(path), path))[name];
-  if (name === "court_decisions") return envelope(kept[section.id] || [], "section_" + name);
+  const kind = name === "circular_requirements" ? name : "section_" + name;
+  if (!(doc.legal_sources || []).includes(name)) return envelope([], kind);
+  const path = "legal_sources/" + fileName(doc.document.id) + ".json", whole = await sameBuild(await file(path), path), kept = whole[name];
+  if (!section) return envelope(whole[name + "_by_section"], kind);   // a law's own page: how many each of its sections has
+  if (name === "court_decisions") return envelope(kept[section.id] || [], kind);
+  if (name === "circular_requirements") return envelope((kept.sections[section.id] || []).map(r => ({ ...r, ...kept.circulars[r.circular_id] })), kind);
   // A paragraph that names ten sections is in the file once, and so is what is said of its act; put them back on every row.
   return envelope((kept.sections[section.id] || []).map(([id, act, passage]) => ({ id, section_id: section.id, document_id: doc.document.id, ...kept.acts[act], ...kept.passages[passage] })), "section_" + name);
 }
@@ -688,6 +691,7 @@ async function staticApi(path, params) {
       return envelope({ since: all.since, versions: has ? (await file("section_versions/" + fileName(id) + ".json")).sections[section.id] || [] : [] }, "law_graph");
     }
     if (parts[2] === "comments") return envelope(commentsOf(doc)[section.id] || [], "section_comments");
+    if (parts[2] === "circular-requirements") return legalSourcesOf(doc, section, "circular_requirements", "Dette bygget har ingen krav fra rundskriv");
     if (parts[2] === "court-decisions") return legalSourcesOf(doc, section, "court_decisions", "Dette bygget har ingen rettsavgjørelser");
     if (parts[2] === "preparatory-works") return legalSourcesOf(doc, section, "preparatory_works", "Dette bygget har ingen forarbeider");
     if (parts[2] === "eu-acts") return envelope(((doc.section_eu_acts || {})[section.id] || []).map(a => ({ act: a[0], mentions: a[1], carries_out: a[2], names: a[3] })), "eu_acts");
@@ -720,6 +724,7 @@ async function staticApi(path, params) {
       const [rows, page] = paged(on, params);
       return envelope(rows, "forms", { ...page, links: on.length, forms: new Set(on.map(l => l.form_id)).size });
     }
+    if (parts[2] === "circular-requirements") return legalSourcesOf(doc, null, "circular_requirements", "Dette bygget har ingen krav fra rundskriv");
     if (parts[2] === "comments") {  // where the comments are, in the order of the document; their words are on each section
       const byId = commentsOf(doc), rows = [];
       for (const s of doc.sections) for (const c of byId[s.id] || []) {

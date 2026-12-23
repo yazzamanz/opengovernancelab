@@ -12,7 +12,8 @@ model made, and only ``model_text`` may, so a later step cannot take model text 
 one by one in ``NOT_THROUGH_THE_GATE``, each with why, and the contract lists the same tables: the tables of the accuracy
 count (issue #198), the decision sheets (issue #464) and the kommuner's briefs (issue #160), which have gates of their own,
 Regel-IDE's catalogue (issue #209), the build basis's list of solutions (issue #191), the list of services (issue #495),
-the ties beside a section (issue #191), and the sections AI found a duty in (issues #327, #375). ``MARKS_HELD_BY`` names the hard check that holds the marks of each;
+the ties beside a section (issue #191), the sections AI found a duty in (issues #327, #375), and what two models read out of
+circulars (issue #152). ``MARKS_HELD_BY`` names the hard check that holds the marks of each;
 without that check, passed, the table is stopped too.
 """
 
@@ -29,12 +30,12 @@ from .. import decisionsheet, kommunebrief
 from ..build import Build
 from ..modeltext import OUTCOMES, REVIEW_STATUS, Sources, check_draft, mark, marking_faults
 from ..tables import Column, Table
-from . import accuracy, moreduties
+from . import accuracy, circularrequirements, moreduties
 
 INPUT = "model_drafts"
 # Kinds of line another step takes, each with the table it goes to.
 OTHER_KINDS = {decisionsheet.KIND: decisionsheet.KIND, kommunebrief.KIND: kommunebrief.KIND, moreduties.KIND: "more_duty", "service_type": "service_type",
-               "section_service_tie": "section_service_tie"}
+               "section_service_tie": "section_service_tie", circularrequirements.KIND: "circular_requirement"}
 
 MODEL_TEXT = Table(
     name="model_text", sources=(INPUT, "law_graph"),
@@ -77,6 +78,8 @@ NOT_THROUGH_THE_GATE: dict[str, str] = {
                            "steps/services.py holds every line and every row unreviewed, with model, version and day.",
     "regelide_service": "another's published machine proposal that names no model (issue #209): held by \"regelide: every service is "
                         "suggested, unreviewed and says what made it\"",
+    "circular_requirement": "what two models read out of circulars (issue #152): lines of a kind of their own, with the publishers' own words. steps/circularrequirements.py "
+                            "holds every row to the document's own words, its place there, both models' names and being unreviewed.",
     "service_solution": "the build basis's list of systems that exist (issue #191): it says nothing about the law, so the gate, which asks for a section "
                         "behind every claim, cannot read it. steps/buildbasis.py holds every row unreviewed, with model and day.",
 }
@@ -85,6 +88,7 @@ MARKS_HELD_BY: dict[str, str] = {
     decisionsheet.KIND: "decision sheet: every row carries generated_by, review_status unreviewed and the AI mark",
     kommunebrief.KIND: "kommune brief: every row carries generated_by, review_status unreviewed and the AI mark",
     "more_duty": moreduties.MARKING,
+    "circular_requirement": circularrequirements.MARKING,
     "regelide_service": "regelide: every service is suggested, unreviewed and says what made it",
     "section_service_tie": "services: every tie from a section through its chapter or document is a draft, and says which model wrote it",
     "service_solution": "build basis: every solution is unreviewed and says which model wrote it and when",

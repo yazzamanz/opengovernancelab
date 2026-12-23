@@ -252,3 +252,27 @@ def test_the_check_does_not_change_the_fixture():
     before = copy.deepcopy(FIXTURE)
     runner.check(NODES, EDGES, FIXTURE)
     assert before == FIXTURE
+
+
+# --- with the circulars that are read (issue #152) -------------------------------------------------------------
+
+HELD = json.loads(runner.IN_CIRCULARS.read_text("utf-8"))
+
+
+def test_what_a_circular_holds_points_at_readings_that_are_there():
+    file = ROOT / "core/publish/drafts/circular_requirements.jsonl"
+    readings = {r["id"]: r for r in map(json.loads, file.read_text("utf-8").splitlines())}
+    rests_outside = {r["number"] for r in ROWS if any(c["what"] == "outside" for c in r["cites"])}
+    assert HELD["review_status"] == "unreviewed" and HELD["generated_by"]["model"] and len({h["number"] for h in HELD["requirements"]}) == len(HELD["requirements"])
+    for h in HELD["requirements"]:
+        assert h["number"] in rests_outside and h["note"] and set(h["readings"]) <= set(readings), h["number"]
+        assert h["held"] == "in_part" or h["readings"], "held in full only with the requirements themselves"
+        assert {readings[i]["document"] for i in h["readings"]} <= set(h["documents"])
+
+
+def test_the_count_with_circulars_lifts_and_never_lowers():
+    place = lambda reason: {"what": "place", "reason": reason}
+    rows = [{"number": 28, "outcome": "found_in_part", "cites": [place(None), {"what": "outside", "reason": "x"}]}, {"number": 31, "outcome": "found_in_part", "cites": [place("section_not_found")]},
+            {"number": 26, "outcome": "not_found", "cites": []}, {"number": 40, "outcome": "not_found", "cites": []}, {"number": 1, "outcome": "found", "cites": [place(None)]}]
+    got = runner.with_circulars(rows, HELD)
+    assert got["changed"] == {28: ["found_in_part", "found"], 26: ["not_found", "found_in_part"]} and got["by_outcome"] == {"found": 2, "found_in_part": 2, "document_only": 0, "not_found": 1}

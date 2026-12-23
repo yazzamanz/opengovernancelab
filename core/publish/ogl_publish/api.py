@@ -2012,6 +2012,16 @@ FOUND_BY_CITATION = {"link_class": "suggested", "review_status": "unreviewed", "
                      "meaning": "the text is the court's own; this project's program tied it to the section by the citation in it, and no person has reviewed the tie"}
 FOUND_BY_ACT = {"link_class": "suggested", "review_status": "unreviewed", "method": "act_that_changed_the_section_and_number_in_the_paragraph, version 1",
                 "meaning": "the text is the committee's own; this project's program tied it to the section by the act that changed it and the number in the paragraph, and no person has reviewed the tie"}
+REQUIREMENTS_ARE = ("A row is one requirement a circular or a supervision guide puts on the kommune, in the document's own words. It is not a duty in a law or regulation and is never counted with those. "
+                    "Two AI models read each one. asks and difference are the first model's words; stands_in says where both found it: in the law too (law), in the law but with the document going further "
+                    "than the law's words (sharper), not in the laws they looked in (circular), in another law the document names (elsewhere), or that they do not agree (models_differ). No person has "
+                    "reviewed it. It says where the words stand, never whether a requirement is lawful. Only four documents are read: R-35, H-2/14, Helsetilsynet's Internserien 2/2024 and chapters 1 to 4 of Helsedirektoratet's circular to helse- og omsorgstjenesteloven. R-35 is read in the edition of 1 July 2020, which is older than the one in "
+                    "force: what it asks may have been changed since.")
+FOUND_BY_TWO_MODELS = {"link_class": "suggested", "review_status": "unreviewed", "method": "read_by_claude_fable_5_2_and_again_by_claude_opus_5_6, version 1",
+                       "meaning": "the quotes are the document's and the law's own words; two AI models found them and said how they compare, and no person has reviewed it"}
+# What two models did not agree on and what is not in the law comes first, since that is what a person must look at.
+REQUIREMENT_ROWS = ('SELECT * FROM "circular_requirement" WHERE {} = ? ORDER BY section_id, CASE stands_in WHEN \'circular\' THEN 0 WHEN \'sharper\' THEN 1 WHEN \'models_differ\' THEN 2 '
+                    "WHEN 'elsewhere' THEN 3 ELSE 4 END, raised_by_ks IS NULL, place")
 RULING_ROWS = 'SELECT * FROM "court_decision_section" WHERE {} = ? ORDER BY section_id, decided DESC, number DESC'
 REMARK_ROWS = 'SELECT * FROM "preparatory_remark" WHERE {} = ? ORDER BY section_id, act_date DESC, act_id DESC, recommendation, place'
 
@@ -2030,6 +2040,41 @@ def section_preparatory_works(request: Request) -> Answer:
         raise ApiError(404, "this build has no preparatory works")
     request.one("section", request.path_args["id"])
     return Answer(request.rows(REMARK_ROWS.format("section_id"), (request.path_args["id"],)), ("preparatory_remark",), statements=FOUND_BY_ACT, caveats=(REMARKS_ARE,))
+
+
+def requirement_row(row: dict[str, Any]) -> dict[str, Any]:
+    return {**row, **{k: json.loads(row[k]) for k in ("raised_by_ks", "generated_by", "checked_by") if isinstance(row[k], str)}}
+
+
+def section_circular_requirements(request: Request) -> Answer:
+    """What the circulars that are read ask of a kommune under a section, and whether the law asks for the same."""
+    if not _has_table(request.db, "circular_requirement"):
+        raise ApiError(404, "this build has no requirements from circulars")
+    request.one("section", request.path_args["id"])
+    rows = [requirement_row(r) for r in request.rows(REQUIREMENT_ROWS.format("section_id"), (request.path_args["id"],))]
+    return Answer(rows, ("circular_requirement",), statements=FOUND_BY_TWO_MODELS, caveats=(REQUIREMENTS_ARE,))
+
+
+def requirements_by_section(rows: Iterable[Mapping[str, Any]], sections: Iterable[Mapping[str, Any]]) -> list[dict[str, Any]]:
+    """How many requirements each section of a document has from circulars, by where they stand, in the order of the document."""
+    counts: dict[str, dict[str, int]] = {}
+    for r in rows:
+        of = counts.setdefault(r["section_id"], {"requirements": 0, "law": 0, "sharper": 0, "circular": 0, "elsewhere": 0, "models_differ": 0, "raised_by_ks": 0})
+        of["requirements"] += 1
+        of[r["stands_in"]] += 1
+        of["raised_by_ks"] += r["raised_by_ks"] is not None
+    return [{"section_id": s["id"], "section_number": s["number"], "section_title": s["title"], **counts[s["id"]]} for s in sections if s["id"] in counts]
+
+
+def document_circular_requirements(request: Request) -> Answer:
+    """The sections of a law that circulars ask something under, with how many of the requirements go further than the law."""
+    if not _has_table(request.db, "circular_requirement"):
+        raise ApiError(404, "this build has no requirements from circulars")
+    key = request.path_args["id"]
+    request.one("document", key)
+    rows = requirements_by_section(request.rows(REQUIREMENT_ROWS.format("section_document_id"), (key,)),
+                                   request.rows('SELECT id, number, title FROM "section" WHERE document_id = ? ORDER BY ordinal', (key,)))
+    return Answer(rows, ("circular_requirement",), statements=FOUND_BY_TWO_MODELS, caveats=(REQUIREMENTS_ARE,))
 
 
 # The sections of one document that have a comment, in the order of the document: where each comment is, not its words.
@@ -2481,6 +2526,10 @@ NORWEGIAN: dict[str, str] = {
                   "fører opp paragrafen som det saken gjaldt, eller om tittelen eller sammendraget nevner den. Et program har lest henvisningen, og ingen har kontrollert den. Avgjørelser fra før den "
                   "dagen, lagmannsrettene, tingrettene, Trygderetten og nemndene er ikke med, og heller ikke avgjørelsens fulle tekst. At ingen rad står her, betyr derfor ikke at ingen domstol "
                   "har tolket paragrafen. Om en avgjørelse fortsatt gir uttrykk for gjeldende rett, må en jurist vurdere."),
+    REQUIREMENTS_ARE: ("En rad er ett krav et rundskriv eller en tilsynsveileder stiller til kommunen, med dokumentets egne ord. Det er ikke en plikt i lov eller forskrift, og det telles aldri sammen med slike. "
+                       "To KI-modeller har lest hvert krav. Setningen om hva kommunen skal gjøre, og setningen om forskjellen, er skrevet av den første. Begge har sagt om kravet også står i loven, om dokumentet går "
+                       "lenger enn lovens ord, eller om det ikke står i lovene de lette i. Der de er uenige, står det. Ingen person har kontrollert det. Det sier hvor ordene står, aldri om et krav er lovlig. "
+                       "Bare fire dokumenter er lest: R-35, H-2/14, Helsetilsynets Internserien 2/2024 og kapittel 1 til 4 i Helsedirektoratets rundskriv til helse- og omsorgstjenesteloven. R-35 er lest i utgaven fra 1. juli 2020, som er eldre enn den som gjelder: kravet kan være endret siden."),
     REMARKS_ARE: ("En rad er ett avsnitt, ord for ord, fra innstillingen Stortingets komité ga om en lov som laget eller endret paragrafen, der avsnittet nevner den. Et avsnitt kan gjengi "
                   "departementets forslag, komiteens syn eller et mindretalls syn; overskriften over det sier ofte hvilket. Nummeret er det innstillingen bruker, så hvis nummereringen ble endret før loven ble vedtatt, kan avsnittet gjelde en annen paragraf. Et program har koblet det til paragrafen, og ingen har kontrollert det. "
                   "Merknadene til hver paragraf i regjeringens proposisjon er ikke med, for regjeringen.no lar ikke programmer lese dem. Lover fra før 2001, og endringer som ikke står i noten under "
@@ -2739,7 +2788,8 @@ NORWEGIAN_SHORT: dict[str, str] = {
     KOSTRA_FUNCTIONS_ARE: "Tallene er regnskap for hele landet per KOSTRA-funksjon, ikke hva en tjeneste koster.",
     KOSTRA_TIES_ARE: "Tjenestetypene ved en funksjon er prosjektets utkast, og ingen er validert.",
     RULINGS_ARE: "Bare Høyesterett fra november 2021 er med; ingen har kontrollert koblingen eller om avgjørelsen fortsatt gjelder.",
-    REMARKS_ARE: "Avsnittet kan gjelde en annen paragraf eller gi et mindretalls syn, og regjeringens egne merknader er ikke med.",
+    REMARKS_ARE: "Avsnittet kan gjengi departementets forslag eller et mindretalls syn, eller gjelde en annen paragraf; regjeringens egne merknader er ikke med.",
+    REQUIREMENTS_ARE: "Kravene er lest av KI og ikke kontrollert, de er ikke lovplikter, og R-35 er en eldre utgave.",
     COMMENTS_ARE: "En kommentar er direktoratets egen lesning, ikke loven eller prosjektets; paragrafen kan være kommentert andre steder.",
     GUIDANCE_IS: "Noen koblinger er ukontrollerte, og bare henvisninger med lovens navn er lest, så dokumenter kan mangle.",
     EXPLORE_IS: "Dette er et utsnitt av bygget; ingenting er vurdert eller rangert, og tjenestetypene er uvaliderte utkast.",
@@ -2840,6 +2890,10 @@ ROUTES: tuple[Route, ...] = (
           section_court_decisions, (), ("court_decision_section",)),
     Route("/v1/sections/{id}/preparatory-works", "Paragraphs of the committees' recommendations that name a section, from the acts that made or changed it (issue #151)",
           section_preparatory_works, (), ("preparatory_remark",)),
+    Route("/v1/sections/{id}/circular-requirements", "What the circulars that are read ask of a kommune under a section, and whether the law asks for the same (issue #152)",
+          section_circular_requirements, (), ("circular_requirement",)),
+    Route("/v1/documents/{id}/circular-requirements", "The sections of a law that circulars ask something under, with how many of the requirements go further than the law (issue #152)",
+          document_circular_requirements, (), ("circular_requirement",)),
     Route("/v1/documents/{id}/comments", "The sections of a document with a directorate's own comment, in the order of the document (issue #243)",
           document_comments, (), ("rundskriv_comment",)),
     Route("/v1/more-duties", "Laws, or central regulations, with sections that may put a duty on a kommune and are not among the duty candidates: found by further word rules or by a language model, unreviewed (issues #327, #375)",

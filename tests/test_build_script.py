@@ -90,16 +90,17 @@ def _draft_files() -> list[Path]:
 
 
 def test_every_file_of_drafts_in_the_repository_reaches_the_build(tmp_path):
-    """The texts in one joined file, and the sections AI found (live by the owner's yes of 23 December 2026, PR #481) in a file of their own."""
+    """The texts in one joined file, and the sections AI found (live by the owner's yes of 23 December 2026, PR #481) in a file of their own, as is what was read out of circulars."""
     import json
 
     script, root = SCRIPT.read_text("utf-8"), SCRIPT.parents[1]
-    assert re.findall(r"^\s*--model-drafts (\S+)", script, re.M) == ['"$WORK/model_drafts.jsonl"', "core/publish/drafts/duty_finds.jsonl"]
+    own = ["core/publish/drafts/duty_finds.jsonl", "core/publish/drafts/circular_requirements.jsonl"]
+    assert re.findall(r"^\s*--model-drafts (\S+)", script, re.M) == ['"$WORK/model_drafts.jsonl"', *own]
     (join,) = [line for line in script.splitlines() if line.endswith('> "$WORK/model_drafts.jsonl"')]
     subprocess.run(["bash", "-c", join], cwd=root, env={**os.environ, "WORK": str(tmp_path)}, check=True)
     joined = [json.loads(line) for line in (tmp_path / "model_drafts.jsonl").read_text("utf-8").splitlines()]
-    files = [f for f in _draft_files() if f != root / "core/publish/drafts/duty_finds.jsonl"]
-    assert len(files) == len(_draft_files()) - 1
+    files = [f for f in _draft_files() if f not in [root / name for name in own]]
+    assert len(files) == len(_draft_files()) - 2
     assert len(files) >= 2 and sorted(d["id"] for d in joined) == sorted(json.loads(line)["id"] for f in files for line in f.read_text("utf-8").splitlines())
     assert {"description", "decision_sheet", "kommune_brief", "service_type", "section_service_tie"} <= {d["kind"] for d in joined}
 

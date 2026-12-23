@@ -198,6 +198,7 @@ const SOURCE_PAGES = [
   ["nav_no", "Nav", "https://www.nav.no/samarbeidspartner/tolkning-sosialtjenesteloven"],
   ["bufdir", "Bufdir", "https://www.bufdir.no/fagstotte/produkter/"],
   ["domstol", "Høyesterett", "https://www.domstol.no/no/hoyesterett/avgjorelser/"],
+  ["circulars_read", "Rundskriv R-35, H-2/14, Helsetilsynets veileder og Helsedirektoratets rundskriv", "https://lovdata.no/nav/rundskriv/r35-00"],
 ];
 const sourcePage = source => SOURCE_PAGES.find(([key]) => String(source || "").includes(key)) || null;
 // "tabell 12367, 12364" in SSB's own line: each number opens its table in Statistikkbanken.
