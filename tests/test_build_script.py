@@ -81,6 +81,12 @@ def test_the_build_script_passes_every_input_the_build_takes():
     assert not missing, f"the build script does not pass {missing}"
 
 
+def _draft_files() -> list[Path]:
+    """Every file of drafts a model wrote that the repository holds: those named so, and all in core/publish/drafts."""
+    core = SCRIPT.parents[1] / "core"
+    return sorted({*core.rglob("*model_drafts.jsonl"), *(core / "publish" / "drafts").glob("*.jsonl")})
+
+
 def test_every_file_of_drafts_in_the_repository_reaches_the_build_in_one_file(tmp_path):
     """The option takes one file, and given twice the last would win without a word: the other texts would be gone from the site."""
     import json
@@ -90,9 +96,16 @@ def test_every_file_of_drafts_in_the_repository_reaches_the_build_in_one_file(tm
     (join,) = [line for line in script.splitlines() if line.endswith('> "$WORK/model_drafts.jsonl"')]
     subprocess.run(["bash", "-c", join], cwd=root, env={**os.environ, "WORK": str(tmp_path)}, check=True)
     joined = [json.loads(line) for line in (tmp_path / "model_drafts.jsonl").read_text("utf-8").splitlines()]
-    files = sorted((root / "core").rglob("*model_drafts.jsonl"))
+    files = _draft_files()
     assert len(files) >= 2 and sorted(d["id"] for d in joined) == sorted(json.loads(line)["id"] for f in files for line in f.read_text("utf-8").splitlines())
-    assert {"description", "decision_sheet"} <= {d["kind"] for d in joined}
+    assert {"description", "decision_sheet", "service_type"} <= {d["kind"] for d in joined}
+
+
+def test_the_build_script_looks_up_the_service_types_from_the_file_of_drafts():
+    """Issue #495: the list of services is a model's draft, so the step that looks up its sections is given it by the option, and nothing else reads it."""
+    script = SCRIPT.read_text("utf-8")
+    (line,) = [x for x in script.splitlines() if "-m ogl_ontology.services" in x]
+    assert "--model-drafts core/publish/drafts/service_types.jsonl" in line
 
 
 def test_the_build_script_runs_the_helsedirektoratet_connector_before_the_build():
@@ -182,9 +195,9 @@ def _recorded(tmp_path, fails: str = "", packs: bool = True, **more: str) -> tup
     place = tmp_path / "checkout" / "scripts"
     place.mkdir(parents=True)
     shutil.copy(SCRIPT, place)
-    for drafts in (SCRIPT.parents[1] / "core").rglob("*model_drafts.jsonl"):  # the script joins them; a checkout has them
+    for drafts in _draft_files():  # the script joins them; a checkout has them
         copy = place.parent / drafts.relative_to(SCRIPT.parents[1])
-        copy.parent.mkdir(parents=True)
+        copy.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(drafts, copy)
     run = subprocess.run(["bash", str(place / SCRIPT.name)], env=env, capture_output=True, text=True, timeout=60)
     return run, calls.read_text("utf-8").splitlines()

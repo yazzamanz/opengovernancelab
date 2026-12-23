@@ -838,8 +838,9 @@ def service_areas_of(db: sqlite3.Connection, area_id: str | None = None, section
         area["cost_lines"] = [dict(r, functions=json.loads(r["functions"])) for r in map(dict, db.execute('SELECT * FROM "service_area_cost" WHERE service_area_id = ? ORDER BY id', (key,)))]
     if _has_table(db, "service_type"):
         # The project's own draft description of the services in the area: what a service is and who receives it. Unreviewed.
-        for row in map(dict, db.execute('SELECT id, label, level, recipients, legal_bases, service_area_id FROM "service_type" WHERE service_area_id IS NOT NULL ORDER BY id')):
+        for row in map(dict, db.execute('SELECT id, label, level, recipients, legal_bases, generated_by, drafted, service_area_id FROM "service_type" WHERE service_area_id IS NOT NULL ORDER BY id')):
             if row["service_area_id"] in areas:
+                row["generated_by"] = json.loads(row["generated_by"])
                 areas[row.pop("service_area_id")].setdefault("service_types", []).append(row)
         for area in areas.values():
             area.setdefault("service_types", [])
@@ -940,9 +941,9 @@ def service_area_kommune(request: Request) -> Answer:
 
 
 COUNTED_FROM_SSB = {"link_class": "asserted", "review_status": None, "meaning": "figures from SSB's KOSTRA tables, put on the lines of cost the project has defined from KOSTRA functions"}
-SERVICE_TYPES_ARE = ("A service type is a kind of service a kommune or fylkeskommune provides, written down by this project from the text of the law: "
+SERVICE_TYPES_ARE = ("A service type is a kind of service a kommune or fylkeskommune provides, written down by a language model from the text of the law: "
                      "who receives it, and the sections it is read from, each with a role (the right, the duty, who is responsible). The list was "
-                     "drafted by an AI session. No person who knows the field has gone through it, and no lawyer has judged an entry: it is a draft "
+                     "drafted by an AI session, and each entry names the model and the day. No person who knows the field has gone through it, and no lawyer has judged an entry: it is a draft "
                      "for a person to go through, not an overview of what kommuner must provide. It is not complete: only some laws were gone "
                      "through, and not every service of those laws has an entry. Some entries rest on a central regulation. The registered services "
                      "beside an entry are those a kommune has put in Felles datakatalog; that they belong to the entry is this project's reading, "
@@ -1046,7 +1047,7 @@ def service_types_of(db: sqlite3.Connection, where: str = "", args: tuple[Any, .
                                     'JOIN "catalogue_service" AS c ON c.id = t.catalogue_service_id ORDER BY t.service_type_id, c.authority_name, c.title, c.id')):
         registered.setdefault(row.pop("service_type_id"), []).append(row)
     descriptions = _descriptions_of(db)
-    return [dict(r, description=descriptions.get(r["id"]), kostra_functions=json.loads(r["kostra_functions"]), legal_basis=bases.get(r["id"], []), registered_services=registered.get(r["id"], []),
+    return [dict(r, description=descriptions.get(r["id"]), generated_by=json.loads(r["generated_by"]), kostra_functions=json.loads(r["kostra_functions"]), legal_basis=bases.get(r["id"], []), registered_services=registered.get(r["id"], []),
                  chapters=_chapters_of(bases.get(r["id"], []), sections, chapters))
             for r in map(dict, db.execute(f'SELECT * FROM "service_type" {where} ORDER BY id', args))]
 
@@ -1249,7 +1250,7 @@ def explore_graph(db: sqlite3.Connection) -> dict[str, Any]:
     # Service types and the sections each is read from.
     for st in service_types_of(db):
         nodes[st["id"]] = {"id": st["id"], "t": "service", "name": st["label"], "level": st["level"], "recipients": st["recipients"],
-                           "kostra": st["kostra_functions"], "unreviewed": st["review_status"] == "unreviewed"}
+                           "kostra": st["kostra_functions"], "unreviewed": st["review_status"] == "unreviewed", "generated_by": st["generated_by"], "drafted": st["drafted"]}
         for b in st["legal_basis"]:
             if b["in_build"] and b["section_id"]:
                 edge(st["id"], b["section_id"], "GRUNNLAG", role=b["role"])
@@ -1319,9 +1320,9 @@ CATALOGUE_STATEMENTS = {"link_class": "asserted", "review_status": None,
 def catalogue_services_of(db: sqlite3.Connection, where: str = "", args: tuple[Any, ...] = (), tail: str = "") -> list[dict[str, Any]]:
     """The catalogue's services in the order of their ids, each with the draft service types the project ties it to (issue #191)."""
     ties: dict[str, list[dict[str, Any]]] = {}
-    for row in map(dict, db.execute('SELECT c.catalogue_service_id, t.id, t.label, c.link_class, c.review_status FROM "service_type_catalogue_service" AS c '
+    for row in map(dict, db.execute('SELECT c.catalogue_service_id, t.id, t.label, t.generated_by, t.drafted, c.link_class, c.review_status FROM "service_type_catalogue_service" AS c '
                                     'JOIN "service_type" AS t ON t.id = c.service_type_id ORDER BY c.catalogue_service_id, t.id')):
-        ties.setdefault(row.pop("catalogue_service_id"), []).append(row)
+        ties.setdefault(row.pop("catalogue_service_id"), []).append(dict(row, generated_by=json.loads(row["generated_by"])))
     return [dict(r, service_types=ties.get(r["id"], [])) for r in map(dict, db.execute(f'SELECT * FROM "catalogue_service" {where} ORDER BY id {tail}', args))]
 
 
@@ -1406,12 +1407,12 @@ def kostra_tables(db: sqlite3.Connection) -> tuple[str, ...]:
 def kostra_functions_of(db: sqlite3.Connection) -> dict[str, Any]:
     """SSB's functions by net spending, largest first (a function without a figure last), each with the service types that name it;
     SSB's groups apart, by code; and the build's totals, which are over the functions alone."""
-    types = {r["id"]: {"id": r["id"], "label": r["label"], "review_status": r["review_status"]}
-             for r in map(dict, db.execute('SELECT id, label, review_status FROM "service_type"'))} if _has_table(db, "service_type") else {}
+    types = {r["id"]: {"id": r["id"], "label": r["label"], "review_status": r["review_status"], "generated_by": json.loads(r["generated_by"]), "drafted": r["drafted"]}
+             for r in map(dict, db.execute('SELECT id, label, review_status, generated_by, drafted FROM "service_type"'))} if _has_table(db, "service_type") else {}
     rows = []
     for r in map(dict, db.execute('SELECT * FROM "kostra_function" ORDER BY code')):
         rows.append(dict(r, ssb_marks=json.loads(r["ssb_marks"]),
-                         service_types=[types.get(t, {"id": t, "label": None, "review_status": None}) for t in json.loads(r["service_types"])]))
+                         service_types=[types.get(t, {"id": t, "label": None, "review_status": None, "generated_by": None, "drafted": None}) for t in json.loads(r["service_types"])]))
     functions = sorted((r for r in rows if r["kind"] == "function"),
                        key=lambda r: (r["net_operating_expenditure"] is None, -(r["net_operating_expenditure"] or 0), r["code"]))
     totals = dict(manifest_of(db)["notes"].get("kostra_functions") or {})
@@ -2265,9 +2266,9 @@ NORWEGIAN: dict[str, str] = {
                      "at den ikke er skrevet; det sier ingenting om loven. Tallet for en KOSTRA-funksjon gjelder hele funksjonen, ikke tjenesten."),
     SOLUTIONS_ARE: ("Løsningene og katalogene er en liste en KI-økt har laget fra utgivernes egne sider den dagen som står der. Den er ikke fullstendig, og den sier ikke at en "
                     "løsning er god, sikker eller følger norske regler. Lisens står bare der en lisens er lest."),
-    SERVICE_TYPES_ARE: ("En tjenestetype er en type tjeneste en kommune eller fylkeskommune yter, skrevet ned av dette prosjektet ut fra lovteksten: "
+    SERVICE_TYPES_ARE: ("En tjenestetype er en type tjeneste en kommune eller fylkeskommune yter, skrevet ned av en språkmodell ut fra lovteksten: "
                         "hvem som får den, og paragrafene den er lest ut av, hver med en rolle (rettigheten, plikten, hvem som har ansvaret). Listen "
-                        "er skrevet av en KI-økt. Ingen som kjenner fagfeltet, har gått gjennom den, og ingen jurist har vurdert en oppføring: den "
+                        "er skrevet av en KI-økt, og hver oppføring sier hvilken modell og hvilken dag. Ingen som kjenner fagfeltet, har gått gjennom den, og ingen jurist har vurdert en oppføring: den "
                         "er et utkast en person må gå gjennom, ikke en oversikt over hva kommunene må tilby. Den er ikke fullstendig: bare noen "
                         "lover er gjennomgått, og ikke alle tjenester i de lovene har en oppføring. Noen oppføringer hviler på en sentral "
                         "forskrift. De registrerte tjenestene ved en oppføring har en kommune lagt inn i Felles datakatalog; at de hører til "

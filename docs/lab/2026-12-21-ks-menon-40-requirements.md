@@ -157,7 +157,7 @@ Version 2 of the duty reader marks 4 of the 24 law sections cited by number; ver
 ## Run it again
 
 ```
-python core/ontology/lab/run_menon_requirements.py GRAPH.json --out DIR --comments helsedirektoratet_commentaries.jsonl
+python core/ontology/lab/run_menon_requirements.py GRAPH.json --out DIR --comments helsedirektoratet_commentaries.jsonl --model-drafts core/publish/drafts/service_types.jsonl
 ```
 
 `GRAPH.json` is made by `core/agents/law_graph_agent/benchmarks/build_corpus_graph.py` from the two packs. The run takes about ten seconds. `tests/test_menon_requirements.py` checks the fixture and the rules without the packs.
