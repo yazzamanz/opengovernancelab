@@ -37,7 +37,7 @@ function kostraIndicators(body, code) {
   const said = v => v === null || v === undefined ? null : number(v);
   return el("section", { class: "group", id: "liste-kostra", tabindex: "-1", "aria-label": "KOSTRA-tall knyttet til paragrafen" },
     el("h3", {}, "Tall fra SSB (KOSTRA)"),
-    el("p", { class: "soft" }, "Tallene er SSBs egne, slik SSB har lagt dem ut. Det usikre er koblingen: om tallet hører til denne paragrafen. Et tall sier ikke om en kommune oppfyller plikten."),
+    el("p", { class: "soft" }, "Tallene er SSBs egne, slik SSB har lagt dem ut. Det usikre er koblingen: om tallet hører til denne paragrafen. Et tall sier ikke om en kommune oppfyller plikten.", figuresRead(body.provenance || []) ? " " + figuresRead(body.provenance) : null),
     body.data.map(r => { const own = code ? (r.figures || []).find(f => f.region_code === code) : null;
       return el("div", { class: "indicator" },
         el("h4", {}, r.contents_label + " · " + r.year),   // SSB's own words for what is counted: source data, so no mark here

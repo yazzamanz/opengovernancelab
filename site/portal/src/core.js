@@ -200,10 +200,15 @@ const SOURCE_PAGES = [
 const sourcePage = source => SOURCE_PAGES.find(([key]) => String(source || "").includes(key)) || null;
 // "tabell 12367, 12364" in SSB's own line: each number opens its table in Statistikkbanken.
 const withTables = text => /^Kilde: Statistisk sentralbyrå/.test(text) ? text.split(/\b(\d{5})\b/).map((part, i) => i % 2 ? outside("https://www.ssb.no/statbank/table/" + part, part) : part) : [text];
+// The day SSB's figures were read (issue #547). A build can use figures from an earlier day when SSB does not answer, so it is always said.
+const figuresRead = provenance => {
+  const days = [...new Set(provenance.filter(p => p.source === "ssb-kostra" && p.retrieved_at).map(p => p.retrieved_at.slice(0, 10)))].sort().map(day);
+  return days.length ? "Tall hentet fra SSB " + days.join(" og ") + "." : null;
+};
 // The sources of the view, under its heading, each with the way to it. The footer has them again with their licences.
 function openableSources(provenance) {
   const pages = [...new Set(provenance.map(p => sourcePage(p.source)).filter(Boolean))];
-  return pages.length ? el("p", { class: "soft sources" }, pages.length === 1 ? "Kilde: " : "Kilder: ", pages.map(([, name, href], i) => [i ? " · " : "", outside(href, name)])) : null;
+  return pages.length ? el("p", { class: "soft sources" }, pages.length === 1 ? "Kilde: " : "Kilder: ", pages.map(([, name, href], i) => [i ? " · " : "", outside(href, name)]), figuresRead(provenance) ? ". " + figuresRead(provenance) : null) : null;
 }
 // The act as it was announced in Norsk Lovtidend, at Lovdata. Lovdata's own id for it is "LTI/" and the link's words
 // ("LTI/forskrift/2026-12-11-2762"), and its page is /dokument/ and that id. Lovtidend is there from 2001. On 22 Dec 2026 all but
