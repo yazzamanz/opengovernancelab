@@ -2056,14 +2056,20 @@ def section_circular_requirements(request: Request) -> Answer:
 
 
 def requirements_by_section(rows: Iterable[Mapping[str, Any]], sections: Iterable[Mapping[str, Any]]) -> list[dict[str, Any]]:
-    """How many requirements each section of a document has from circulars, by where they stand, in the order of the document."""
-    counts: dict[str, dict[str, int]] = {}
+    """How many requirements each section of a document has from circulars, by where they stand, in the order of the document. Each
+    row also says which circulars they are from, which models read them and the day, so that a page can say so beside the numbers."""
+    counts: dict[str, dict[str, Any]] = {}
+    circulars: dict[str, dict[str, dict[str, Any]]] = {}
     for r in rows:
-        of = counts.setdefault(r["section_id"], {"requirements": 0, "law": 0, "sharper": 0, "circular": 0, "elsewhere": 0, "models_differ": 0, "raised_by_ks": 0})
+        of = counts.setdefault(r["section_id"], {"requirements": 0, "law": 0, "sharper": 0, "circular": 0, "elsewhere": 0, "models_differ": 0, "raised_by_ks": 0,
+                                               **{k: r[k] for k in ("generated_by", "checked_by", "read_on")}})
+        of["read_on"] = max(of["read_on"], r["read_on"])
+        circulars.setdefault(r["section_id"], {})[r["circular_id"]] = {k: r[k] for k in ("circular_id", "circular_number", "publisher_url")}
         of["requirements"] += 1
         of[r["stands_in"]] += 1
         of["raised_by_ks"] += r["raised_by_ks"] is not None
-    return [{"section_id": s["id"], "section_number": s["number"], "section_title": s["title"], **counts[s["id"]]} for s in sections if s["id"] in counts]
+    return [{"section_id": s["id"], "section_number": s["number"], "section_title": s["title"], **counts[s["id"]],
+             "circulars": [of for _, of in sorted(circulars[s["id"]].items())]} for s in sections if s["id"] in counts]
 
 
 def document_circular_requirements(request: Request) -> Answer:
@@ -2072,7 +2078,7 @@ def document_circular_requirements(request: Request) -> Answer:
         raise ApiError(404, "this build has no requirements from circulars")
     key = request.path_args["id"]
     request.one("document", key)
-    rows = requirements_by_section(request.rows(REQUIREMENT_ROWS.format("section_document_id"), (key,)),
+    rows = requirements_by_section([requirement_row(r) for r in request.rows(REQUIREMENT_ROWS.format("section_document_id"), (key,))],
                                    request.rows('SELECT id, number, title FROM "section" WHERE document_id = ? ORDER BY ordinal', (key,)))
     return Answer(rows, ("circular_requirement",), statements=FOUND_BY_TWO_MODELS, caveats=(REQUIREMENTS_ARE,))
 

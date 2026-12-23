@@ -205,7 +205,8 @@ def test_the_page_keeps_the_three_voices_apart(site):
     said = render("requirementsBlock", get(site[1], f"/v1/sections/{S1}/circular-requirements"))
     words = text(said)
     assert "Krav til kommunen som står i rundskriv (5)" in words and "Ikke validert" in words and "ikke en plikt i lov eller forskrift" in words
-    assert "2 krav går lenger enn lovens ord. 1 krav fant vi ikke i loven. 1 krav står også i loven. Om 1 krav er KI-modellene uenige. En KS-rapport ber om endring av 1 krav." in words
+    assert "2 krav går lenger enn lovens ord, ifølge KI. 1 krav fant KI ikke i loven. 1 krav står også i loven. Om 1 krav er KI-modellene uenige. En KS-rapport ber om endring av 1 krav." in words
+    assert "Claude Fable 5.2 leste dokumentet, og Claude Opus 5.6 vurderte hvert krav på nytt, 22.12.2026." in words and "fant vi" not in words   # rule 4: the models and the day, and whose finding it is
     assert "H-2/14 sier: Kommunen skal gjøre ting nummer 3." in words and "Loven sier: " in words and "KI om forskjellen: Rundskrivet setter en frist." in words and "Skrevet av KI" in words
     assert "Første modell: går lenger enn loven. Andre modell: ikke funnet i loven." in words and "Forslag fra KI" in words
     assert any(a["attrs"]["href"].startswith(step.KS_REPORT) for a in find(said, "a")) and "KS-rapport foreslår at kravet fjernes (punkt A3)" in words
@@ -214,7 +215,8 @@ def test_the_page_keeps_the_three_voices_apart(site):
 @needs_node
 def test_the_laws_page_puts_the_sections_with_most_beyond_the_law_first(site):
     words = text(render("askedSections", get(site[1], f"/v1/documents/{LAW}/circular-requirements")))
-    assert "stiller 6 krav under 2 paragrafer her. 2 går lenger enn lovens ord, 1 fant vi ikke i loven, og 1 står også i loven." in words and "5 krav, 3 ut over lovens ord" in words
+    assert "stiller 6 krav under 2 paragrafer her. 2 går lenger enn lovens ord ifølge KI, 1 fant KI ikke i loven, og 1 står også i loven." in words and "5 krav, 3 ut over lovens ord ifølge KI" in words
+    assert "Claude Fable 5.2 leste dokumentet, og Claude Opus 5.6 vurderte hvert krav på nytt, 22.12.2026." in words and "slik KI leser dem, står først" in words   # rule 4: the models and the day
     assert "ikke plikter i lov" in words
 
 
@@ -224,5 +226,5 @@ def test_the_section_page_has_the_requirements_apart_from_the_duties():
     assert page.count('"/circular-requirements").catch(notThere)') == 1 and '"circular-requirements"].map(of => api("/sections/" + enc(id) + "/" + of).catch(notThere)' in page   # a failed fetch is never "not there" (issue #449)
     around = page[page.index("  const around = ["):page.index("  const jumpTo = ")]
     assert 'target: "liste-rundskrivkrav", mark: notReviewed' in around and "funnet av KI" in around   # the overview at the top leads down to them
-    assert page.count("asked && asked.data.length ? asked : null);") == 2   # the line of sources under the heading, for a section and for a law, names them
-    assert '["circulars_read", "Rundskriv R-35' in page and "Fable 5.2" in api_module.FOUND_BY_TWO_MODELS["method"].replace("_", " ").replace("fable 5 2", "Fable 5.2")
+    assert page.count("circularsOf(asked));") == 2   # the line of sources under the heading, for a section and for a law, names them
+    assert '["circulars_read", "Rundskriv og veiledere' in page and "Fable 5.2" in api_module.FOUND_BY_TWO_MODELS["method"].replace("_", " ").replace("fable 5 2", "Fable 5.2")
