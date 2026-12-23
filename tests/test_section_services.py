@@ -13,7 +13,7 @@ from ogl_ontology.services import read_drafts
 from ogl_publish.api import NORWEGIAN, SECTION_SERVICE_FIGURES, SECTION_SERVICES_ARE, SECTION_SERVICES_READ, Api
 from ogl_publish.build import Build, Input
 from ogl_publish.steps.modeltext import drafts_of
-from ogl_publish.steps import modeltext
+from ogl_publish.steps import kostrafunctions, modeltext
 from ogl_publish.steps.services import TIES_MARKED, section_ties, tie_faults
 from ogl_publish.store import load
 from test_publish import R1, S1, S2, TIES, TYPE, get, make_build
@@ -125,6 +125,16 @@ def test_the_cost_is_said_to_be_for_the_whole_function_with_its_source_and_missi
 
 
 @needs_node
+def test_a_count_of_the_service_stands_with_ssbs_own_name_and_the_mark_is_on_the_tie():
+    count = {"id": "ssb:count:laerlinger", "count": 49337, "words": "lærlinger", "contents_label": "Lærlinger (antall)", "ssb_table": "12609", "year": "2025", "generated_by": {"model": "Claude Opus", "version": "5.6"}, "drafted": "2026-12-22"}
+    block = render("(a => sectionCostBlock(sectionFigures(a, null)))", {"data": [{**TIE, "service": {**SERVICE, "counts": [count]}}]})
+    said = text(block).replace("\u00a0", " ")
+    assert "49 337 lærlinger (2025)." in said and "SSB kaller tallet «Lærlinger (antall)»." in said
+    assert "At de hører til tjenestene over, er foreslått av KI (Claude Opus 5.6, 22.12.2026). " in said and "Ikke validert" in said and "ikke lest inn" not in said
+    assert "https://www.ssb.no/statbank/table/12609" in [a["attrs"]["href"] for a in find(block, "a")]
+
+
+@needs_node
 def test_a_figure_the_sections_own_service_area_shows_is_not_shown_twice():
     areas = {"data": [{"cost_lines": [{"id": "cost:1", "functions": ["570"]}]}]}
     assert render("(a => sectionCostBlock(sectionFigures(a.found, a.areas)) || document.createElement('nothing'))", {"found": FOUND, "areas": areas})["tag"] == "nothing"
@@ -194,3 +204,7 @@ def test_a_tie_read_from_the_section_says_which_model_wrote_the_service_types_en
     said = text(render('(a => sectionServicesBlock(a, { kind: "law" }))', {"data": [direct, TIE], "caveats": []}))
     assert "KI har også koblet tjenester til paragrafen ut fra lovteksten (Claude Fable 5.2, 19.12.2026)." in said
     assert "er foreslått av KI (Claude Opus 5.6, 22.12.2026) ut fra overskriftene." in said and "står ikke i dataene" not in said
+
+
+def test_the_counts_are_let_past_the_guard_only_while_their_own_check_has_passed():
+    assert modeltext.MARKS_HELD_BY["service_count"] == kostrafunctions.COUNTS_MARKED

@@ -453,21 +453,25 @@ function sectionFigures(found, areas) {
   const lines = (areas ? areas.data : []).flatMap(a => a.cost_lines), told = new Set(lines.flatMap(l => l.functions)), known = new Set(lines.map(l => l.id));
   const each = rows => [...new Map(rows).values()];
   return { spending: each(found.data.flatMap(t => t.service.spending).filter(f => !told.has(f.code)).map(f => [f.code, f])),
+           counts: each(found.data.flatMap(t => t.service.counts || []).map(c => [c.id, c])),
            users: each(found.data.flatMap(t => t.service.users).filter(u => !known.has(u.id)).map(u => [u.id, u])),
            usersAbove: lines.some(l => l.users) };
 }
 const ACCOUNTS_OF = { kommune: "kommunene", fylkeskommune: "fylkeskommunene" };
 const ssbTable = n => el("a", { href: "https://www.ssb.no/statbank/table/" + n, rel: "noopener" }, "SSB tabell " + n);
-function sectionCostBlock({ spending, users, usersAbove }) {
-  if (!spending.length && !users.length) return null;
+function sectionCostBlock({ spending, users, counts, usersAbove }) {
+  if (!spending.length && !users.length && !counts.length) return null;
   return el("section", { class: "group", id: "liste-kostnad", tabindex: "-1", "aria-label": "Kostnad og brukere, hele landet" },
     el("h3", {}, "Kostnad og brukere, hele landet"),
-    el("p", {}, el("strong", {}, "Tallene er ikke for denne paragrafen. "), "De gjelder hele KOSTRA-funksjonen eller tjenesteområdet som tjenestene over hører til."),
+    el("p", {}, el("strong", {}, "Tallene er ikke for denne paragrafen. "), "De gjelder tjenestene over, eller hele KOSTRA-funksjonen eller tjenesteområdet de hører til."),
     spending.length ? foldedFrom(spending.slice().sort((x, y) => y.net - x.net).map(f => el("li", {}, el("strong", {}, f.label), " ", el("span", { class: "tag" }, "KOSTRA " + f.code),
       el("div", {}, kroner(f.net) + " netto brukte " + ACCOUNTS_OF[f.level] + " i " + f.year + (f.gross === null ? "" : " (brutto " + kroner(f.gross) + ")") + ". ", ssbTable(f.ssb_table)))), SERVICES_SHOWN, n => "Vis de " + number(n) + " andre funksjonene") : null,
+    // The figure and its name are SSB's. That it belongs to the service, and the words for who is counted, are a model's draft: the mark stands there.
+    counts.length ? [el("p", { class: "soft" }, "Tallene er SSBs. At de hører til tjenestene over, er foreslått av KI (" + aiWrote(counts) + "). ", notReviewed()),
+      foldedFrom(counts.map(c => el("li", {}, el("strong", {}, number(c.count)), " " + c.words + " (" + c.year + "). ", ssbTable(c.ssb_table), el("div", { class: "soft" }, "SSB kaller tallet «" + c.contents_label + "»."))), SERVICES_SHOWN, n => "Vis de " + number(n) + " andre tallene")] : null,
     users.length ? el("ul", { class: "list" }, users.map(u => el("li", {}, el("strong", {}, number(u.users) + " brukere"), " (" + u.users_label + ", " + u.users_year + ") i " + number(u.kommuner_with_users) + " kommuner med tall. ",
       u.users_table ? [ssbTable(u.users_table.replace(/^ssb:table:/, "")), ". "] : null, link("service-area/" + enc(u.service_area_id), "Se tjenesteområdet"))))
-      : el("p", { class: "soft" }, usersAbove ? "Brukertallene står under tjenesteområdet over." : "Vi har ikke tall for antall brukere av disse tjenestene ennå."));
+      : counts.length ? null : el("p", { class: "soft" }, usersAbove ? "Brukertallene står under tjenesteområdet over." : "Vi har ikke tall for antall brukere av disse tjenestene ennå."));
 }
 // ---- Regel-IDE's open service catalogue (issue #209): another's machine proposal, checked by an AI and not by a person ----
 function regelideMark(body) {  // who made the text, said next to the text itself (AGENTS.md rule 4)
