@@ -1,0 +1,61 @@
+"""The one box for text a language model wrote (issue #307). It fails closed: a text without its model, version, day and
+"unreviewed" is not drawn at all (AGENTS.md rule 4). The rows here are made for the test."""
+
+from __future__ import annotations
+
+import re
+from pathlib import Path
+
+import pytest
+
+from test_rundskriv_comments_portal import find, needs_node, render, text
+
+ROOT = Path(__file__).resolve().parents[1]
+SRC = ROOT / "site" / "portal" / "src"
+ROW = {"generated_by": {"model": "Prøvemodell", "version": "1.0"}, "written_on": "2026-12-22", "review_status": "unreviewed"}
+BLOCK = '((k, row, o) => kiBlock(k, row, o, el("p", {}, "En setning.")) || document.createElement("nothing"))'
+
+
+def block(row=ROW, kind="summary", options=None):
+    return render(BLOCK, {"__args": [kind, row, options or {}]})
+
+
+@needs_node
+@pytest.mark.parametrize("kind, words", [("summary", "Oppsummert av KI"), ("proposal", "Forslag fra KI"), ("answer", "Svar fra KI")])
+def test_the_box_says_before_and_after_the_text_that_ki_wrote_it_with_model_day_and_that_nobody_checked(kind, words):
+    drawn = block(kind=kind, options={"about": "for Prøvestad", "id": "ki"})
+    assert drawn["tag"] == "section" and drawn["attrs"]["aria-label"] == words + " for Prøvestad, ikke validert"
+    head, body = drawn["children"]
+    assert head["attrs"]["class"] == "ki-head" and re.fullmatch(words + r" Prøvemodell 1\.0, .*2026 Ikke validert", text(head))
+    assert text(body).startswith("En setning.") and re.search(words + r" \(Prøvemodell 1\.0, .*2026\)\. Ikke validert\.$", text(body))
+
+
+@needs_node
+@pytest.mark.parametrize("change", [
+    {"generated_by": None}, {"generated_by": {}}, {"generated_by": "Prøvemodell 1.0"}, {"generated_by": {"model": "Prøvemodell"}}, {"generated_by": {"model": " ", "version": "1.0"}},
+    {"written_on": None}, {"written_on": "i dag"}, {"review_status": None}, {"review_status": "reviewed"}, {"review_status": ""}])
+def test_a_text_that_does_not_say_how_it_was_made_is_not_drawn(change):
+    drawn = block({**ROW, **change})
+    assert drawn["tag"] == "nothing" and text(drawn) == ""
+
+
+@needs_node
+def test_no_row_and_no_known_kind_draw_nothing():
+    assert block(None)["tag"] == "nothing" and block(kind="fakta")["tag"] == "nothing"
+
+
+@needs_node
+def test_fact_analysis_and_proposal_differ_in_words_and_in_the_line_round_them():
+    tags = render('(() => el("p", {}, ["fakta", "analyse", "forslag"].map(kiTag)))', {})
+    assert [text(t) for t in find(tags, "span")] == ["Fakta", "Analyse fra KI", "Forslag fra KI"]
+    css = (SRC / "styles.css").read_text("utf-8")
+    assert re.search(r"\.ki \.ki-analyse\s*\{\s*border-style:\s*dashed", css) and re.search(r"\.ki \.ki-forslag\s*\{\s*border-style:\s*dotted", css)
+
+
+def test_the_words_are_the_gates_and_no_other_part_draws_a_box_of_its_own():
+    from ogl_publish.modeltext import MARKS
+    kinds = dict(re.findall(r'(\w+): "([^"]+)"', re.search(r"const KI_KINDS = \{(.*?)\};", (SRC / "ki.js").read_text("utf-8")).group(1)))
+    assert kinds.items() <= MARKS.items() and set(MARKS) - set(kinds) == {"description"}   # a description has its mark beside it, not a box
+    for path in SRC.glob("*.js"):
+        if path.name != "ki.js":
+            assert 'class: "ki"' not in path.read_text("utf-8") and "ki-head" not in path.read_text("utf-8"), path.name

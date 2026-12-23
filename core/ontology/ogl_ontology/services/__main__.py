@@ -30,7 +30,7 @@ def main(argv: list[str] | None = None) -> int:
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / "service_types.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n" for r in found["records"]), "utf-8")
     (args.out / "service_types_report.json").write_text(json.dumps(found["report"], ensure_ascii=False, indent=2, sort_keys=True) + "\n", "utf-8")
-    (args.out / "service_types_review.md").write_text(review_sheet(found["records"], found["report"]), "utf-8")
+    (args.out / "service_types_review.md").write_text(review_sheet(found["records"], found["report"], draft["reasoning"]), "utf-8")
     print(json.dumps(found["report"], ensure_ascii=False, indent=2))
     return 1 if found["report"]["sections_not_found"] else 0
 

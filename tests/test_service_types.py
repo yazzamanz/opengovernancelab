@@ -41,10 +41,10 @@ WRITTEN = {"written_on": "2026-12-19", "generated_by": {"model": "testmodell", "
 DRAFT = {"service_types": [
     {"id": "service_type:stoenad", **WRITTEN, "label_nb": "Stønad", "level": "kommune", "recipients_nb": "De som trenger det",
      "legal_basis": [{"ref": "LOV-2001-01-01-1 § 2", "role": "right"}, {"ref": "LOV-2001-01-01-1 § 1", "role": "responsibility"}],
-     "kostra_functions": ["281"], "service_area": None, "rationale": "Section 2 gives the claim.", "open_point": None},
+     "kostra_functions": ["281"], "service_area": None},
     {"id": "service_type:bibliotek", **WRITTEN, "label_nb": "Bibliotek", "level": "kommune", "recipients_nb": "Alle",
      "legal_basis": [{"ref": "LOV-2001-01-01-1 § 3", "role": "duty"}, {"ref": "LOV-2001-01-01-1 § 4", "role": "duty"}],
-     "kostra_functions": [], "service_area": None, "rationale": "Section 3 says so.", "open_point": "No function."},
+     "kostra_functions": [], "service_area": None},
 ]}
 NO_REVIEWS = {"decisions": {}}
 
@@ -76,7 +76,7 @@ def test_every_entry_is_a_proposal_until_the_owner_decides():
     lambda d, r: d["service_types"][0].update(id="Stønad"),
     lambda d, r: d["service_types"][1].update(id="service_type:stoenad"),
     lambda d, r: d["service_types"][0].update(level="stat"),
-    lambda d, r: d["service_types"][0].update(rationale=" "),
+    lambda d, r: d["service_types"][0].update(recipients_nb=" "),
     lambda d, r: d["service_types"][0].update(legal_basis=[]),
     lambda d, r: d["service_types"][0]["legal_basis"][0].update(role="basis"),
     lambda d, r: d["service_types"][0]["legal_basis"][0].update(ref="sosialtjenesteloven § 18"),
@@ -117,14 +117,35 @@ def test_review_sheet_says_what_is_not_found():
     sheet = review_sheet(found["records"], found["report"])
     assert "## 1. Stønad" in sheet and "Lov om oppdiktede kommunale tjenester § 2 (right; found by: rights reader)" in sheet
     assert "Lov om oppdiktede kommunale tjenester § 4 (duty; found by: neither reader) — NOT FOUND IN FORCE IN THE LAW GRAPH" in sheet
-    assert "- **KOSTRA functions:** not worked out" in sheet and "- **Open point:** No function." in sheet
+    assert "- **KOSTRA functions:** not worked out" in sheet and "**Why:**" not in sheet
+
+
+def test_the_review_sheet_has_each_claim_with_its_sections_and_what_is_open_apart():
+    found = service_types(GRAPH, DRAFT, NO_REVIEWS)
+    claims = [{"text": "Den som trenger det, har krav på stønad.", "citations": [{"citation": "LOV-2001-01-01-1 § 2"}]}, {"text": "Hvem betaler?", "citations": [{"citation": "LOV-2001-01-01-1 § 1"}]}]
+    sheet = review_sheet(found["records"], found["report"], {"service_type:stoenad": {"claims": claims}})
+    assert "- **Why:** Den som trenger det, har krav på stønad. (LOV-2001-01-01-1 § 2)" in sheet and "- **Open:** Hvem betaler? (LOV-2001-01-01-1 § 1)" in sheet
+
+
+def test_every_service_type_has_a_norwegian_reasoning_and_every_claim_in_it_cites_a_section():
+    """Issue #455. Together the claims cite every section the service rests on, so none stands there without a reason."""
+    draft = load_draft()
+    assert set(draft["reasoning"]) == {e["id"] for e in draft["service_types"]}
+    for entry in draft["service_types"]:
+        text = draft["reasoning"][entry["id"]]
+        assert text["generated_by"]["model"] and text["generated_by"]["version"] and text["review_status"] == "unreviewed" and text["claims"], entry["id"]
+        assert all(c["text"].strip() and c["citations"] and all(x.get("citation") or x.get("section_id") for x in c["citations"]) for c in text["claims"]), entry["id"]
+        cited = {x.get("citation") for c in text["claims"] for x in c["citations"]}
+        by_id = {x["section_id"] for c in text["claims"] for x in c["citations"] if "section_id" in x}
+        assert by_id or {b["ref"] for b in entry["legal_basis"]} <= cited, entry["id"]
+        assert any(not c["text"].endswith("?") for c in text["claims"]), entry["id"]   # never only questions
+        assert not {"rationale", "open_point"} & set(entry)
 
 
 def test_the_committed_draft_keeps_the_rules_and_holds_no_decision_yet():
     draft, reviews = load_draft(), load_reviews()
     check_draft(draft, reviews)
     assert len(draft["service_types"]) == 95 and reviews["decisions"] == {}
-    assert all(entry["rationale"][0].isupper() for entry in draft["service_types"])
     # Each names the model the history shows, and its day. The entries of 21 December 2026 (issues #9 and #191) have a function each.
     assert Counter((entry["generated_by"]["model"], entry["generated_by"]["version"], entry["written_on"]) for entry in draft["service_types"]) == {
         ("Claude Fable", "5.2", "2026-12-19"): 48, ("Claude Opus", "5.5", "2026-12-21"): 10, ("Claude Opus", "5.6", "2026-12-22"): 37}

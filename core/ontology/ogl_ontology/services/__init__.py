@@ -1,10 +1,14 @@
 """Proposed service types: what a kommune or fylkeskommune gives people, each tied to its sections of law (issue #94).
 
 Language models wrote the list, from the queue the two readers in ``ogl_ontology.duties`` give. Each entry has a name, who
-receives the service, the sections it rests on and what each section does, KOSTRA function codes, and a reason in words. It
+receives the service, the sections it rests on and what each section does, and KOSTRA function codes. It
 says which model wrote it and on which day (``generated_by``, ``written_on``). The entries are lines of kind ``service_type``
 in a file of model drafts (issue #495). No file is read by default: ``read_drafts`` reads the one it is given, and both the
 command here and the build are given it with ``--model-drafts``.
+
+**Why each service rests on its sections** (issue #455) is a text of its own in the same file: a line of kind ``proposal`` with the id
+``reasoning-x`` for ``service_type:x``, made of short claims that each cite the sections they rest on. What is open is a claim put as a
+question. The build lets such a text in only through the citation gate (``ogl_publish.modeltext``); here it goes on the review sheet.
 
 **Every entry is a proposal.** The owner said: the builder drafts and proposes with a rationale. The owner
 also said that the field is not theirs to judge and that the release will have a screen for the review. So an
@@ -43,6 +47,7 @@ from ..ids.legal import law_graph_id
 
 RECORD_TYPE = "service_type"   # also the kind of a line in the file of drafts
 LINE_ID = "service-type-"
+REASONING_ID = "reasoning-"
 LEVELS = ("kommune", "fylkeskommune", "kommune og fylkeskommune")
 # What a cited section does for the service.
 ROLES = ("right", "duty", "responsibility", "procedure", "may", "purpose")
@@ -63,7 +68,10 @@ def _data(name: str) -> Any:
 def read_drafts(path: str | Path) -> dict[str, Any]:
     """The service types among the drafts in ``path``, a file of texts models wrote, one JSON object per line. Other kinds are left alone."""
     lines = [json.loads(line) for line in Path(path).read_text("utf-8").splitlines() if line.strip()]
-    return {"service_types": [entry_of(line) for line in lines if isinstance(line, dict) and line.get("kind") == RECORD_TYPE]}
+    lines = [line for line in lines if isinstance(line, dict)]
+    return {"service_types": [entry_of(line) for line in lines if line.get("kind") == RECORD_TYPE],
+            "reasoning": {"service_type:" + line["id"].removeprefix(REASONING_ID): line for line in lines
+                          if line.get("kind") == "proposal" and str(line.get("id")).startswith(REASONING_ID)}}
 
 
 def entry_of(line: Mapping[str, Any]) -> dict[str, Any]:
@@ -154,8 +162,8 @@ def check_draft(draft: Mapping[str, Any], reviews: Mapping[str, Any], areas: Ite
         seen.add(name)
         if entry["level"] not in LEVELS:
             raise ValueError(f"{name}: unknown level {entry['level']}")
-        if not entry["label_nb"].strip() or not entry["recipients_nb"].strip() or not entry["rationale"].strip():
-            raise ValueError(f"{name}: a name, who receives it and a reason are all needed")
+        if not entry["label_nb"].strip() or not entry["recipients_nb"].strip():
+            raise ValueError(f"{name}: a name and who receives it are both needed")
         if not entry["legal_basis"]:
             raise ValueError(f"{name}: no section of law is given")
         for basis in entry["legal_basis"]:
@@ -255,7 +263,6 @@ def service_types(nodes: Iterable[Mapping[str, Any]], draft: Mapping[str, Any],
             "description": descriptions["descriptions"][entry["id"]] if descriptions is not None else None,
             "recipients_nb": entry["recipients_nb"], "legal_basis": basis_out,
             "kostra_functions": entry["kostra_functions"], "service_area": entry["service_area"],
-            "rationale": entry["rationale"], "open_point": entry["open_point"],
             "link_class": "curated", "method": "editor_reading_of_the_law", "confidence": None,
             "proposed_by": "builder session (AI)", "generated_by": dict(entry["generated_by"]), "drafted": entry["written_on"],
             "review_status": decision["decision"] if decision else "unreviewed",
@@ -277,11 +284,15 @@ def service_types(nodes: Iterable[Mapping[str, Any]], draft: Mapping[str, Any],
         "service_types_no_reader_would_have_found": sorted(r["id"] for r in records if not r["found_by_a_reader"]),
         "with_kostra_functions": sum(bool(r["kostra_functions"]) for r in records),
         "matching_a_hand_written_service_area": sum(bool(r["service_area"]) for r in records),
-        "with_an_open_point": sum(bool(r["open_point"]) for r in records),
         "what_the_list_covers": "Not everything: core/ontology/README.md says which laws were gone through and what was left out.",
         "what_an_entry_is": "A proposal a language model wrote. Not reviewed unless review_status says so, and then by the person named in reviewed_by. No lawyer has read it.",
     }
     return {"records": records, "report": report}
+
+
+def is_question(claim: Mapping[str, Any]) -> bool:
+    """What is open is put as a question, and is never read as a finding."""
+    return claim["text"].rstrip().endswith("?")
 
 
 def written_by(record: Mapping[str, Any]) -> str:
@@ -289,7 +300,7 @@ def written_by(record: Mapping[str, Any]) -> str:
     return f"{record['generated_by']['model']} {record['generated_by']['version']}, {record['drafted']}"
 
 
-def review_sheet(records: Iterable[Mapping[str, Any]], report: Mapping[str, Any]) -> str:
+def review_sheet(records: Iterable[Mapping[str, Any]], report: Mapping[str, Any], reasoning: Mapping[str, Mapping[str, Any]] | None = None) -> str:
     """The proposals as a page for a reviewer to read, one entry per service."""
     marks = {"duty_reader": "duty reader", "rights_reader": "rights reader", "rights_reader_words_only": "rights reader (words only, not a candidate)"}
     lines = ["# Proposed service types, for a reviewer who knows the field to accept or reject", "",
@@ -305,10 +316,10 @@ def review_sheet(records: Iterable[Mapping[str, Any]], report: Mapping[str, Any]
             state = "" if basis["section"] else " — NOT FOUND IN FORCE IN THE LAW GRAPH"
             lines.append(f"  - {basis['law_title'] or basis['law']} § {basis['section_number']} ({basis['role']}; found by: {where}){state}")
         lines += [f"- **KOSTRA functions:** {', '.join(record['kostra_functions']) or 'not worked out'}",
-                  f"- **Matches hand-written service area:** {record['service_area'] or 'none'}",
-                  f"- **Why:** {record['rationale']}"]
-        if record["open_point"]:
-            lines.append(f"- **Open point:** {record['open_point']}")
+                  f"- **Matches hand-written service area:** {record['service_area'] or 'none'}"]
+        for claim in ((reasoning or {}).get(record["id"]) or {}).get("claims", ()):
+            cited = "; ".join(c.get("citation") or c["section_id"] for c in claim["citations"])
+            lines.append(f"- **{'Open' if is_question(claim) else 'Why'}:** {claim['text']} ({cited})")
         lines.append("")
     lines += ["## What the draft covers", "", report["what_the_list_covers"], ""]
     return "\n".join(lines)

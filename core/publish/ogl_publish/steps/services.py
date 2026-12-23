@@ -51,7 +51,7 @@ from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
-from ogl_ontology.services import LEFT_OUT_REASONS, basis_document, entry_of, load_catalogue_links
+from ogl_ontology.services import LEFT_OUT_REASONS, REASONING_ID, basis_document, entry_of, load_catalogue_links
 
 from ..build import Build, BuildFailed
 from ..modeltext import REVIEW_STATUS, Sources, marking_faults
@@ -82,8 +82,7 @@ SERVICE_TYPE = Table(
         Column("recipients", description="who receives the service, in the project's words"),
         Column("kostra_functions", "json", nullable=False, description="the KOSTRA functions the project reads the service into; not checked against the KOSTRA guide"),
         Column("service_area_id", description="the service area with figures the type belongs to, where the project has one"),
-        Column("rationale", description="the project's own reasoning for the legal basis, as written (in English)"),
-        Column("open_point", description="what the project itself is unsure of"),
+        Column("reasoning_text_id", nullable=False, description="the row of model_text that says why the service rests on its sections (issue #455); not there when the gate refused the text"),
         Column("drafted", nullable=False, description="the day the model wrote the entry (YYYY-MM-DD)"), Column("proposed_by", description="who drafted it: an AI session"),
         Column("generated_by", "json", nullable=False, description="the model that wrote the entry: model and version"),
         Column("legal_bases", "integer", nullable=False), Column("legal_bases_in_build", "integer", nullable=False),
@@ -159,7 +158,7 @@ def records_sha256(path: str | Path) -> str:
 def as_drafted(entry: Mapping[str, Any]) -> tuple[Any, ...]:
     """What a model wrote of a service type, from a line of the drafts or from the record made of it: the two must say the same."""
     return (entry["id"], entry.get("label_nb"), entry.get("level"), entry.get("recipients_nb"), [(b.get("ref"), b.get("role")) for b in entry.get("legal_basis") or ()],
-            list(entry.get("kostra_functions") or ()), entry.get("service_area"), entry.get("rationale"), entry.get("open_point"), entry.get("generated_by"),
+            list(entry.get("kostra_functions") or ()), entry.get("service_area"), entry.get("generated_by"),
             entry.get("written_on") or entry.get("drafted"))
 
 
@@ -281,7 +280,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
             "id": record["id"], "label": record["label_nb"], "level": record["level"], "recipients": record.get("recipients_nb"),
             "kostra_functions": list(record.get("kostra_functions") or []),
             "service_area_id": record.get("service_area") if record.get("service_area") in areas else None,
-            "rationale": record.get("rationale"), "open_point": record.get("open_point"), "drafted": record.get("drafted"), "proposed_by": record.get("proposed_by"), "generated_by": record["generated_by"],
+            "reasoning_text_id": REASONING_ID + record["id"].removeprefix("service_type:"), "drafted": record.get("drafted"), "proposed_by": record.get("proposed_by"), "generated_by": record["generated_by"],
             "legal_bases": len(bases), "legal_bases_in_build": sum(1 for b in bases if b["in_build"]),
             "link_class": record["link_class"], "review_status": record["review_status"],
         })
