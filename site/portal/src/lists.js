@@ -34,7 +34,16 @@ function basisItem(l) {
   return el("li", {}, status, target, l.to_id && l.to_kind !== "section" && l.section_number ? el("span", { class: "soft" }, " (oppgir § " + l.section_number + ", som ikke er plassert på en paragraf)") : null,
     el("div", { class: "soft" }, "Registeret skriver: ", [l.title_as_written, l.reference_as_written].filter(Boolean).join(", ") || "ingenting", l.may_be_a_span ? " · kan være et spenn av paragrafer, som ikke er regnet ut" : "",
       l.title_names_another_document ? " · tittelen registeret skriver, har ingen ord felles med tittelen på dokumentet koden peker på" : "",
-      !l.to_id && l.target_url ? [" · ", el("a", { href: l.target_url, rel: "noopener" }, "åpne adressen hos Lovdata")] : null));
+      !l.to_id && l.target_url ? [" · ", outside(l.target_url, "åpne adressen hos Lovdata")] : null));
+}
+// The form's own page in the register comes first: it is there for every form. The address at the body is the register's own; where the
+// last check gave no page we could be sure of, the register's name for the form stands under it, so that a reader can search (issue #424).
+const IN_FORMS = { page: "Skjemaet i Oppgaveregisteret", site: "Skjemaets side hos etaten", it: "skjemaet", body: "etaten" };
+const IN_KOR = { page: "Plikten i Kommunalt rapporteringsregister", site: "Pliktens side hos organet", it: "plikten", body: "organet" };
+function formPage(f, words = IN_FORMS) {
+  return [el("p", {}, f.register_page ? outside(f.register_page, words.page) : null, f.register_page && f.web_address ? " · " : null,
+      f.web_address ? outside(f.web_address, words.site) : null),
+    f.web_address && linkNote(f.web_address) ? el("p", {}, "Registeret kaller " + words.it + " «" + f.title + "»" + (f.number ? ", nummer " + f.number : "") + ". Søk etter navnet eller nummeret hos " + (f.owner_name || words.body) + ".") : null];
 }
 const dayMonth = d => { const [m, n] = d.split("-").map(Number); return n + ". " + ["januar", "februar", "mars", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "desember"][m - 1]; };
 const timesWords = t => t === 1 ? "én gang i året" : t > 1 ? number(t) + " ganger i året" : "omtrent hvert " + number(Math.round(1 / t)) + ". år";
@@ -69,9 +78,6 @@ function formFigures(f) {
   return [el("ul", { class: "stats", "aria-label": "Tidsbruk for skjemaet" },
     figureTile("Tid i året", hoursWords(f.hours_per_year), "lest som tall for hele landet, regnet ut"), figureTile("Innsendinger i året", number(f.submissions_per_year), "etatens anslag"), figureTile("Tid per innsending", each, (both ? "elektronisk, " + minutesWords(f.minutes_paper) + " på papir · " : f.minutes_electronic ? "" : "på papir · ") + "etatens anslag")), hoursAreEstimates()];
 }
-// The form's own page in the register comes first: it is there for every form. The address at the body is the register's, and may be old.
-const formLinks = f => el("p", {},  f.register_page ? el("a", { href: f.register_page, rel: "noopener" }, "Skjemaet i Oppgaveregisteret") : null, f.register_page && f.web_address ? " · " : null,
-  f.web_address ? [el("a", { href: f.web_address, rel: "noopener" }, "Skjemaets side hos etaten"), el("span", { class: "soft" }, " (registerets adresse, kan være utdatert)")] : null);
 async function formView(id) {
   const body = await api("/forms/" + enc(id));
   const f = body.data, inside = f.legal_basis.filter(l => l.to_id), outside = f.legal_basis.filter(l => !l.to_id);
@@ -83,7 +89,7 @@ async function formView(id) {
     el("h1", { class: "small" }, f.title),
     el("p", { class: "soft" }, f.owner_name || "", f.units_stated ? " · gjelder " + number(f.units_stated) + " enheter ifølge registeret" : ""),
     f.purpose ? el("p", {}, f.purpose) : null,
-    formLinks(f), formFigures(f),
+    formPage(f), formFigures(f),
     el("h2", { class: "small" }, "Hva skjemaet krever"), formFacts(f),
     inside.length ? [el("p", { class: "overline" }, "Utforsker"), el("h2", { class: "small" }, "Skjemaet og lovhjemlene det oppgir"), picture] : null,
     el("h3", { id: "liste-skjemahjemmel", tabindex: "-1" }, "Lovhjemler skjemaet oppgir (" + number(f.legal_bases) + ")"),
@@ -93,9 +99,9 @@ async function formView(id) {
   foot(body);
 }
 // Every row of a paged answer, however many pages: the table sorts and narrows over all of them.
-async function everyRow(path) {
-  const first = await api(path, { limit: 200 });
-  for (let next = first.page && first.page.next_after; next; ) { const more = await api(path, { limit: 200, after: next }); first.data.push(...more.data); next = more.page && more.page.next_after; }
+async function everyRow(path, params) {
+  const first = await api(path, { ...params, limit: 200 });
+  for (let next = first.page && first.page.next_after; next; ) { const more = await api(path, { ...params, limit: 200, after: next }); first.data.push(...more.data); next = more.page && more.page.next_after; }
   return first;
 }
 // What a form states as legal basis, by name as the register writes it: the names found in the data, and those not found.
@@ -401,7 +407,7 @@ async function korDutyView(id) {
   visit(short(r.title, 26));
   const line = (name, ...what) => [el("dt", {}, name), el("dd", {}, ...what)], on = korOn(r), marked = r.legal_basis.filter(b => b.on_the_reporting_list).length;
   show(trailBar(), el("p", {}, el("span", { class: "tag strong" }, "Rapporteringsplikt"), r.number ? el("span", { class: "tag" }, r.number) : null), el("h1", { class: "small" }, r.title), el("p", { class: "soft" }, r.owner_name || "Organet er ikke oppgitt"),
-    r.purpose ? el("p", {}, r.purpose) : null, formLinks(r),
+    r.purpose ? el("p", {}, r.purpose) : null, formPage(r, IN_KOR),
     el("h2", { class: "small" }, "Hva som skal rapporteres"), el("dl", { class: "facts" }, line("Tid per innsending", korTime(r), el("span", { class: "soft" }, " etter registerets anslag")), line("Hvor ofte", korOften(r), r.timing_as_written ? [el("br"), asWritten(r.timing_as_written)] : null),
       r.deadlines.length ? line(r.deadlines.length > 1 ? "Frister" : "Frist", r.deadlines.map(dayMonth).join(", ")) : null,
       r.asks_for.length || r.asks_for_as_written ? line("Spør om", r.asks_for.join(", "), r.asks_for.length && r.asks_for_as_written ? el("br") : null, r.asks_for_as_written ? asWritten(r.asks_for_as_written) : null) : null,
@@ -489,9 +495,9 @@ function commentsOnly(body) {
     el("p", { class: "soft" }, "Teksten under er direktoratets egen tolkning av paragrafen, med direktoratets egne ord, uendret og uforkortet. ",
       "Den er ikke lovens tekst og ikke dette prosjektets syn. ", commentLicence(body)),
     rows.map(c => el("article", { class: "comment" },
-      el("p", {}, "Fra rundskrivet ", el("a", { href: c.page_url, rel: "noopener" }, c.rundskriv_title || c.rundskriv), c.chapter_heading ? ", " + c.chapter_heading : null, " · ",
+      el("p", {}, "Fra rundskrivet ", outside(c.page_url, c.rundskriv_title || c.rundskriv), c.chapter_heading ? ", " + c.chapter_heading : null, " · ",
         c.last_changed ? "Siste faglige endring " + day(c.last_changed) : "Siste faglige endring er ikke oppgitt", " · ",
-        el("a", { href: c.section_url, rel: "noopener" }, "Les kommentaren hos " + c.issuer)),
+        outside(c.section_url, "Les kommentaren hos " + c.issuer)),
       c.comment.length > LONG_COMMENT
         ? el("details", { class: "lawtext" }, el("summary", {}, "Vis hele kommentaren (" + number(c.comment.length) + " tegn)"), el("div", { class: "text" }, c.comment))
         : el("div", { class: "text" }, c.comment))));
@@ -522,9 +528,9 @@ function guidanceBlock(body) {
     documents.map(pages => {
       const first = pages[0];
       return el("article", { class: "comment" },
-        el("p", {}, el("a", { href: first.document_url, rel: "noopener" }, first.rundskriv_title), " · " + first.issuer + (first.document_kind ? " · utgiveren kaller det «" + first.document_kind + "»" : "") + (first.publisher_status ? " · utgiveren oppgir status «" + first.publisher_status + "»" : "")),
+        el("p", {}, outside(first.document_url, first.rundskriv_title), " · " + first.issuer + (first.document_kind ? " · utgiveren kaller det «" + first.document_kind + "»" : "") + (first.publisher_status ? " · utgiveren oppgir status «" + first.publisher_status + "»" : "")),
         first.publisher_notice ? el("p", {}, first.issuer + " skriver øverst på siden, om dokumentet er oppdatert: ", first.publisher_notice.split("\n").map((line, i) => [i ? " " : "", el("q", {}, line)]), " (lest " + day(first.publisher_notice_read) + ")") : null,
-        el("ul", { class: "list" }, pages.map(r => el("li", {}, el("a", { href: r.section_url, rel: "noopener" }, r.chapter_heading || r.heading),
+        el("ul", { class: "list" }, pages.map(r => el("li", {}, outside(r.section_url, r.chapter_heading || r.heading),
           " · " + (r.link_basis === "publisher_link" ? "utgiveren lenker til paragrafen" : "nevner «" + r.cited_as + "»"), r.last_changed ? " · sist endret " + day(r.last_changed) : r.published ? " · datert " + day(r.published) : " · uten dato",
           r.section_changed_since ? el("div", { class: "soft" }, "Paragrafen er endret etter det (" + day(r.section_changed_since) + "). Siden kan gjelde den gamle ordlyden.") : null))),
         el("p", { class: "soft" }, first.binding_words ? ["Om det er bindende, sier dokumentet selv: ", el("q", {}, first.binding_words)]
@@ -535,7 +541,7 @@ function guidanceBlock(body) {
 const STATEMENTS_SHOWN = 5;
 function statementsBlock(body) {
   const rows = [...body.data].sort((a, b) => (b.published || "").localeCompare(a.published || "")), found = rows.some(r => r.link_basis === "cited_in_text");
-  const line = r => el("li", {}, el("a", { href: r.document_url, rel: "noopener" }, r.rundskriv_title), " · " + (r.published ? day(r.published) : "uten dato"),
+  const line = r => el("li", {}, outside(r.document_url, r.rundskriv_title), " · " + (r.published ? day(r.published) : "uten dato"),
     " · " + (r.link_basis === "publisher_link" ? "utgiveren lenker til paragrafen" : "nevner «" + r.cited_as + "»"),
     r.section_changed_since ? el("div", { class: "soft" }, "Paragrafen er endret etter det (" + day(r.section_changed_since) + "). Uttalelsen kan gjelde den gamle ordlyden.") : null);
   const older = rows.slice(STATEMENTS_SHOWN);

@@ -64,6 +64,9 @@ NOT_NAMED = {
     ("accuracy_figure", "value_case"): _ANOTHER, ("accuracy_figure", "stage"): _ANOTHER,
     ("accuracy_reference", "by_range"): "how the text wrote the reference; the page names the section it lands on",
     ("accuracy_link", "stated_document"): _ANOTHER, ("accuracy_link", "stated_numbers"): _ANOTHER,
+    ("link_status", "carried_by"): "where the address stands, for the one who mends it; the note stands at the link itself",
+    ("link_status", "final_url"): "for the one who mends the address; the page says that the link led to a front page",
+    ("link_status", "names_the_form"): "a sign for a person to look at, and not a dead link; the page claims nothing from it",
     ("rundskriv_comment", "quote_url"): _QUOTE, ("rundskriv_comment", "quote_cut"): _QUOTE,
 }
 
