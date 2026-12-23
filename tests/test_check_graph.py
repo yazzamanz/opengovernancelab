@@ -55,6 +55,8 @@ def test_each_fault_is_found_and_named(graph):
     assert any("not there" in f for f in broken(graph, lambda g: g["edges"].append({"id": "edge:HENVISER_TIL:a:b:999", "type": "HENVISER_TIL", "from": section["id"], "to": "section:gone:x"})))
     assert any("no document or under no heading" in f for f in broken(graph, lambda g: next(n for n in g["nodes"] if n["id"] == section["id"]).update(chapter_id="chapter:gone:1")))
     assert any("left out" in f for f in broken(graph, lambda g: g["meta"].update(files_left_out=[{"file": "nl/x.xml", "pack": "laws", "reason": "no sections"}])))
+    assert any("words in the file that are not in their text" in f for f in broken(graph, lambda g: g["meta"].update(sections_with_words_left_out=[section["id"]])))
+    assert any("does not say whether" in f for f in broken(graph, lambda g: g["meta"].pop("sections_with_words_left_out")))
     def twice(g):
         first = max((n for n in g["nodes"] if n["type"] == "paragraph" and n["section_id"] == section["id"]), key=lambda n: n["ordinal"])
         for step, (kind, text) in enumerate((("punkt:1.", "Tjenester, herunder:legevakt, oghelsestasjon"), ("punkt:a.", "legevakt, og"), ("punkt:b.", "helsestasjon")), start=1):

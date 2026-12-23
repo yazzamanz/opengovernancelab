@@ -8,7 +8,9 @@ The lines of a kind in ``OTHER_KINDS`` are left to the step that has a gate for 
 ``guard`` runs last in every build, with or without drafts: a table that carries ``generated_by`` is text or a value a
 model made, and only ``model_text`` may, so a later step cannot take model text past the gate. The exceptions are named
 one by one in ``NOT_THROUGH_THE_GATE``, each with why, and the contract lists the same tables: the tables of the accuracy
-count (issue #198), the decision sheets, which have a gate of their own (issue #464), and Regel-IDE's catalogue (issue #209).
+count (issue #198), the decision sheets, which have a gate of their own (issue #464), Regel-IDE's catalogue (issue #209) and
+the build basis's list of solutions (issue #191) and the list of services (issue #495). A table in ``ONLY_WHILE_CHECKED`` is let through only when the named hard
+check of its own has passed.
 """
 
 from __future__ import annotations
@@ -26,7 +28,7 @@ from ..tables import Column, Table
 from . import accuracy
 
 INPUT = "model_drafts"
-OTHER_KINDS = (decisionsheet.KIND,)  # kinds of draft another step takes, each to a table of the same name through a gate of its own
+OTHER_KINDS = (decisionsheet.KIND, "service_type")  # kinds of draft another step takes, each to a table of the same name through a gate or checks of its own
 
 MODEL_TEXT = Table(
     name="model_text", sources=(INPUT, "law_graph"),
@@ -54,9 +56,15 @@ NOT_THROUGH_THE_GATE: dict[str, str] = {
                "session made by reading, not text a model wrote" for t in accuracy.TABLES if any(c.name == "generated_by" for c in t.columns)},
     decisionsheet.KIND: "a decision sheet (issue #464): its shape is not a list of claims, so it has a gate of its own, ogl_publish.decisionsheet. "
                         "steps/decisionsheet.py holds every row unreviewed, with model, version and the AI mark.",
+    "service_type": "the list of services (issue #495): a name, who gets it and the sections it is read from, not a list of claims. steps/services.py holds "
+                    "every row to a line of the drafts, word for word, unreviewed, with model, version and day.",
     "regelide_service": "another's published machine proposal that names no model (issue #209): held by \"regelide: every service is "
                         "suggested, unreviewed and says what made it\"",
+    "service_solution": "the build basis's list of systems that exist (issue #191): it says nothing about the law, so the gate, which asks for a section "
+                        "behind every claim, cannot read it. steps/buildbasis.py holds every row unreviewed, with model and day.",
 }
+ONLY_WHILE_CHECKED = {"service_solution": "build basis: every solution is unreviewed and says which model wrote it and when",
+                      "service_type": "services: every service type is a line of the drafts given with --model-drafts, and says which model wrote it and when"}
 
 
 def drafts_of(build: Build, own: str | None = None) -> list[Any]:
@@ -104,9 +112,11 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
 
 
 def guard(build: Build, options: Mapping[str, Any]) -> None:
+    passed = {c["check"] for c in build.checks if c["passed"]}
+    let_through = {name for name in NOT_THROUGH_THE_GATE if name not in ONLY_WHILE_CHECKED or ONLY_WHILE_CHECKED[name] in passed}
     build.check_none("model text: no table but model_text and those NOT_THROUGH_THE_GATE names carries generated_by, so none goes past the gate",
                      sorted(name for name, table in build.tables.items()
-                            if name != MODEL_TEXT.name and name not in NOT_THROUGH_THE_GATE and any(c.name == "generated_by" for c in table.columns)))
+                            if name != MODEL_TEXT.name and name not in let_through and any(c.name == "generated_by" for c in table.columns)))
     # A service type whose description a model wrote names the draft (issue #450). A draft the gate refused is told of in the notes.
     if "service_type_description" in build.tables and MODEL_TEXT.name in build.tables:
         known = {r["id"] for r in build.rows(MODEL_TEXT.name)} | {r["id"] for r in build.notes["model_text"]["refused"]}

@@ -336,6 +336,16 @@ def test_a_ledd_of_a_section_divided_by_numbers_is_not_said_to_be_missing(tmp_pa
     assert check_draft(draft(claim("X.", "LOV-1946-12-13-22 § 6 sjette ledd"), question="Hva gjelder?"), real) == (None, ["ledd_not_in_section"])
 
 
+def test_the_ledd_of_a_section_numbered_in_the_margin_are_not_counted(tmp_path: Path):
+    """As in forskrift 2003-03-07-287 part II, which was said to have 1 ledd (QA on #517)."""
+    for part in ("1.", "a."):
+        margin = (f'<article class="marginIdArticle"><span class="data-marginOriginalId">{part}</span><article class="legalP">Første.</article>'
+                  '<article class="legalP">Andre.</article></article>')
+        start = WAR_PENSIONS.index('<article class="numberedLegalP"')
+        html = WAR_PENSIONS[:start] + '<article class="legalP">Innledning.</article>' + margin + WAR_PENSIONS[start:].replace("numberedLegalP", "defaultP")
+        assert [s["ledd"] for s in real_law(tmp_path, html).sections.values()] == [0]
+
+
 def test_a_part_written_in_brackets_is_a_ledd(tmp_path: Path):
     bracketed = WAR_PENSIONS
     for n in "1234":
@@ -420,6 +430,16 @@ def test_every_table_of_every_step_that_carries_generated_by_is_through_the_gate
     tables = {t.name: t for m in pkgutil.iter_modules(steps.__path__) for t in getattr(importlib.import_module(f"ogl_publish.steps.{m.name}"), "TABLES", ())}
     marked = {name for name, t in tables.items() if any(c.name == "generated_by" for c in t.columns)}
     assert marked == {"model_text", *modeltext.NOT_THROUGH_THE_GATE}
+
+
+@pytest.mark.parametrize("own_check, stopped", [(None, True), (False, True), (True, False)])
+def test_the_list_of_systems_may_say_which_model_wrote_it_only_while_its_own_check_passes(tmp_path: Path, own_check, stopped: bool):
+    build = law_build(tmp_path)
+    build.add(Table(name="service_solution", description="", key=("id",), columns=(Column("id"), Column("generated_by", "json"))), [])
+    if own_check is not None:
+        build.check(modeltext.ONLY_WHILE_CHECKED["service_solution"], own_check)
+    modeltext.guard(build, {})
+    assert any(name.startswith("model text: no table but") for name in failed(build)) is stopped
 
 
 def test_the_command_runs_the_gate_and_the_guard(tmp_path: Path, monkeypatch, capsys):

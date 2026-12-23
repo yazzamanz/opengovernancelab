@@ -139,7 +139,7 @@ def test_the_pages_reader_gives_what_the_api_gives(site):
     for (route, _), answer in zip(requests, answers, strict=True):
         theirs = get(api, "/v1" + route)
         assert answer["ok"], answer
-        assert {k: answer["body"][k] for k in ("data", "caveats", "caveats_nb", "provenance", "statements")} == {k: theirs[k] for k in ("data", "caveats", "caveats_nb", "provenance", "statements")}
+        assert {k: answer["body"][k] for k in ("data", "caveats", "caveats_nb", "caveats_nb_short", "provenance", "statements")} == {k: theirs[k] for k in ("data", "caveats", "caveats_nb", "caveats_nb_short", "provenance", "statements")}
 
 
 def test_a_paragraph_and_an_act_are_in_the_file_once(site):

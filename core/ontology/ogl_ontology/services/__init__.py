@@ -1,9 +1,10 @@
 """Proposed service types: what a kommune or fylkeskommune gives people, each tied to its sections of law (issue #94).
 
-The list in ``data/service_types.json`` is written by hand, by an editor who read the queue the two readers in
-``ogl_ontology.duties`` give. Each entry has a name, who receives the service, the sections it rests on and what
-each section does, KOSTRA function codes, and a reason in words. An entry added after the first draft carries its own ``drafted``
-date; the others take the file's.
+Language models wrote the list, from the queue the two readers in ``ogl_ontology.duties`` give. Each entry has a name, who
+receives the service, the sections it rests on and what each section does, KOSTRA function codes, and a reason in words. It
+says which model wrote it and on which day (``generated_by``, ``written_on``). The entries are lines of kind ``service_type``
+in a file of model drafts (issue #495). No file is read by default: ``read_drafts`` reads the one it is given, and both the
+command here and the build are given it with ``--model-drafts``.
 
 **Every entry is a proposal.** The owner said: the builder drafts and proposes with a rationale. The owner
 also said that the field is not theirs to judge and that the release will have a screen for the review. So an
@@ -11,7 +12,7 @@ entry is ``unreviewed`` until a person who knows the field, named by the owner, 
 decision stands in ``data/service_type_reviews.json`` with who decided. A role is enough there; the file is
 public, and a reviewer's name is written only when that person has agreed. No AI session adds a decision. Nothing here is a link a source states, and no entry may be shown as a fact before it is accepted.
 
-What this module adds to the hand-written file is a check against the law graph, worked out and never typed:
+What this module adds to the drafts is a check against the law graph, worked out and never typed:
 does each section exist and is it in force, and does the duty reader or the rights reader mark it. A basis is a section
 of a law (``LOV-…``) or, where the kommune's task stands there, of a central regulation (``FOR-…``).
 
@@ -19,7 +20,7 @@ of a law (``LOV-…``) or, where the kommune's task stands there, of a central r
 datakatalog: the service types it belongs to, or the reason it has none. It is a draft in the same way.
 
 ``data/service_type_descriptions.json`` (issue #450) says what each service type is: sentences quoted from the law or a central
-regulation, or, only where the law no more than names the service, the id of a text a language model wrote. Those texts
+regulation, or, where the law no more than names the service, from a page of a public body (issue #454), or the id of a text a language model wrote. Those texts
 stand in ``data/service_type_model_drafts.jsonl``, which nothing here reads: they reach the build only through ``--model-drafts`` and
 its gate. The build looks every quote up in its own law text (``ogl_publish.steps.services``); here only the file's own rules are held.
 """
@@ -31,6 +32,7 @@ import re
 from collections import Counter
 from collections.abc import Iterable, Mapping
 from importlib import resources
+from pathlib import Path
 from typing import Any
 
 from ..duties.regulations import regulation_texts
@@ -39,7 +41,8 @@ from ..duties.rights import rights
 from ..groups import load_service_areas
 from ..ids.legal import law_graph_id
 
-RECORD_TYPE = "service_type"
+RECORD_TYPE = "service_type"   # also the kind of a line in the file of drafts
+LINE_ID = "service-type-"
 LEVELS = ("kommune", "fylkeskommune", "kommune og fylkeskommune")
 # What a cited section does for the service.
 ROLES = ("right", "duty", "responsibility", "procedure", "may", "purpose")
@@ -57,8 +60,15 @@ def _data(name: str) -> Any:
         return json.load(handle)
 
 
-def load_draft() -> dict[str, Any]:
-    return _data("service_types.json")
+def read_drafts(path: str | Path) -> dict[str, Any]:
+    """The service types among the drafts in ``path``, a file of texts models wrote, one JSON object per line. Other kinds are left alone."""
+    lines = [json.loads(line) for line in Path(path).read_text("utf-8").splitlines() if line.strip()]
+    return {"service_types": [entry_of(line) for line in lines if isinstance(line, dict) and line.get("kind") == RECORD_TYPE]}
+
+
+def entry_of(line: Mapping[str, Any]) -> dict[str, Any]:
+    """A line of the drafts as an entry of the list: the line ``service-type-x`` is about the service type ``service_type:x``."""
+    return {**line, "id": "service_type:" + str(line.get("id")).removeprefix(LINE_ID)}
 
 
 def load_reviews() -> dict[str, Any]:
@@ -94,18 +104,37 @@ def check_descriptions(descriptions: Mapping[str, Any], draft: Mapping[str, Any]
     if set(entries) != known:
         raise ValueError(f"service types and descriptions differ: {sorted(set(entries) ^ known)}")
     for name, entry in entries.items():
-        source = entry.get("source_type")
-        if source == "law":
-            if set(entry) != {"source_type", "passages"} or not entry["passages"]:
-                raise ValueError(f"{name}: a description from the law is passages and nothing else")
-            for passage in entry["passages"]:
-                if not _REF_RE.match(passage.get("ref") or "") or not passage.get("quotes") or not all(q.strip() for q in passage["quotes"]):
-                    raise ValueError(f"{name}: a passage names its section and quotes it")
-        elif source == "model":
-            if entry != {"source_type": "model", "draft": "description-" + name.removeprefix("service_type:")}:
-                raise ValueError(f"{name}: a text a model wrote is named here and stands in service_type_model_drafts.jsonl, which only --model-drafts reads")
-        else:
-            raise ValueError(f"{name}: unknown source_type {source}")
+        _check_description(name, entry)
+
+
+def _check_description(name: str, entry: Mapping[str, Any]) -> None:
+    source = entry.get("source_type")
+    if source == "law":
+        if set(entry) != {"source_type", "passages"} or not entry["passages"]:
+            raise ValueError(f"{name}: a description from the law is passages and nothing else")
+        for passage in entry["passages"]:
+            if not _REF_RE.match(passage.get("ref") or "") or not passage.get("quotes") or not all(q.strip() for q in passage["quotes"]):
+                raise ValueError(f"{name}: a passage names its section and quotes it")
+    elif source == "public_body":
+        _check_public_body(name, entry)
+    elif source == "model":
+        if entry != {"source_type": "model", "draft": "description-" + name.removeprefix("service_type:")}:
+            raise ValueError(f"{name}: a text a model wrote is named here and stands in service_type_model_drafts.jsonl, which only --model-drafts reads")
+    else:
+        raise ValueError(f"{name}: unknown source_type {source}")
+
+
+def _check_public_body(name: str, entry: Mapping[str, Any]) -> None:
+    """Pages with their quotes, what is shown when they cannot be, and whether the model's text stands under them as well (issue #454)."""
+    below = entry.get("below", False)
+    if set(entry) - {"below"} != {"source_type", "passages", "otherwise"} or not entry["passages"] or below not in (True, False):
+        raise ValueError(f"{name}: a description from a public body is passages, what is shown otherwise, and nothing else")
+    for passage in entry["passages"]:
+        if set(passage) != {"page", "quotes"} or not str(passage["page"]).startswith("https://") or not passage["quotes"] or not all(q.strip() for q in passage["quotes"]):
+            raise ValueError(f"{name}: a passage from a public body names its page and quotes it")
+    if entry["otherwise"].get("source_type") not in (("model",) if below else ("model", "law")):
+        raise ValueError(f"{name}: what is shown otherwise is from the law or a model, and what stands below is a model's")
+    _check_description(name, entry["otherwise"])
 
 
 def basis_document(ref: str) -> tuple[str, str]:
@@ -115,7 +144,7 @@ def basis_document(ref: str) -> tuple[str, str]:
 
 
 def check_draft(draft: Mapping[str, Any], reviews: Mapping[str, Any], areas: Iterable[str] | None = None) -> None:
-    """Raise ``ValueError`` when the hand-written files break a rule. Nothing about the law is checked here."""
+    """Raise ``ValueError`` when the drafts or the decisions break a rule. Nothing about the law is checked here."""
     known_areas = set(areas) if areas is not None else {area["id"] for area in load_service_areas()}
     seen: set[str] = set()
     for entry in draft["service_types"]:
@@ -136,8 +165,11 @@ def check_draft(draft: Mapping[str, Any], reviews: Mapping[str, Any], areas: Ite
             raise ValueError(f"{name}: KOSTRA functions are three digits each, once")
         if entry["service_area"] is not None and entry["service_area"] not in known_areas:
             raise ValueError(f"{name}: unknown service area {entry['service_area']}")
-        if "drafted" in entry and not re.match(r"^\d{4}-\d{2}-\d{2}$", str(entry["drafted"])):
-            raise ValueError(f"{name}: an entry's own drafted date is YYYY-MM-DD")
+        made = entry.get("generated_by")
+        if not isinstance(made, Mapping) or not str(made.get("model") or "").strip() or not str(made.get("version") or "").strip() or entry.get("review_status") != "unreviewed":
+            raise ValueError(f"{name}: an entry says which model and version wrote it, and is unreviewed")
+        if not re.match(r"^\d{4}-\d{2}-\d{2}$", str(entry.get("written_on"))):
+            raise ValueError(f"{name}: the day an entry was written is YYYY-MM-DD")
     for name, decision in reviews["decisions"].items():
         if (name not in seen or decision.get("decision") not in DECISIONS or not str(decision.get("by") or "").strip()
                 or not re.match(r"^\d{4}-\d{2}-\d{2}$", str(decision.get("date")))):
@@ -177,14 +209,9 @@ def _marked_by(section: str, found: Mapping[str, Any], by_section: Mapping[str, 
     return marks
 
 
-def service_types(nodes: Iterable[Mapping[str, Any]], draft: Mapping[str, Any] | None = None,
+def service_types(nodes: Iterable[Mapping[str, Any]], draft: Mapping[str, Any],
                   reviews: Mapping[str, Any] | None = None, descriptions: Mapping[str, Any] | None = None) -> dict[str, Any]:
-    """One record per proposed service type, each section checked against the law graph, and a report.
-
-    With the committed draft the committed descriptions go along; another draft has those it is given, or none.
-    """
-    descriptions = descriptions if descriptions is not None else load_descriptions() if draft is None else None
-    draft = draft if draft is not None else load_draft()
+    """One record per proposed service type, each section checked against the law graph, and a report."""
     reviews = reviews if reviews is not None else load_reviews()
     check_draft(draft, reviews)
     check_area_sections(draft)
@@ -230,7 +257,7 @@ def service_types(nodes: Iterable[Mapping[str, Any]], draft: Mapping[str, Any] |
             "kostra_functions": entry["kostra_functions"], "service_area": entry["service_area"],
             "rationale": entry["rationale"], "open_point": entry["open_point"],
             "link_class": "curated", "method": "editor_reading_of_the_law", "confidence": None,
-            "proposed_by": "builder session (AI)", "drafted": entry.get("drafted", draft["drafted"]),
+            "proposed_by": "builder session (AI)", "generated_by": dict(entry["generated_by"]), "drafted": entry["written_on"],
             "review_status": decision["decision"] if decision else "unreviewed",
             "reviewed_by": decision["by"] if decision else None,
             "review_date": decision["date"] if decision else None, "review_note": (decision or {}).get("note"),
@@ -240,7 +267,8 @@ def service_types(nodes: Iterable[Mapping[str, Any]], draft: Mapping[str, Any] |
     cited = {(b["ref"]): b for r in records for b in r["legal_basis"]}
     marks = Counter("+".join(b["marked_by"]) or "neither_reader" for b in cited.values() if b["section"])
     report = {
-        "type": "service_types_report", "drafted": draft["drafted"], "service_types": len(records),
+        "type": "service_types_report", "service_types": len(records),
+        "written_by": dict(Counter(written_by(r) for r in records)),
         "by_level": dict(Counter(r["level"] for r in records)),
         "by_review_status": dict(Counter(r["review_status"] for r in records)),
         "sections_cited": len(cited), "sections_found_in_force": sum(bool(b["section"]) for b in cited.values()),
@@ -250,24 +278,27 @@ def service_types(nodes: Iterable[Mapping[str, Any]], draft: Mapping[str, Any] |
         "with_kostra_functions": sum(bool(r["kostra_functions"]) for r in records),
         "matching_a_hand_written_service_area": sum(bool(r["service_area"]) for r in records),
         "with_an_open_point": sum(bool(r["open_point"]) for r in records),
-        "laws_gone_through": draft["laws_gone_through"], "coverage_note": draft.get("coverage_note"),
-        "laws_not_gone_through_nb": draft["laws_not_gone_through_nb"],
-        "left_out_on_purpose": draft["left_out_on_purpose"], "kostra_functions_note": draft["kostra_functions_note"],
-        "what_an_entry_is": "A proposal by the builder session. Not reviewed unless review_status says so, and then by the person named in reviewed_by. No lawyer has read it.",
+        "what_the_list_covers": "Not everything: core/ontology/README.md says which laws were gone through and what was left out.",
+        "what_an_entry_is": "A proposal a language model wrote. Not reviewed unless review_status says so, and then by the person named in reviewed_by. No lawyer has read it.",
     }
     return {"records": records, "report": report}
+
+
+def written_by(record: Mapping[str, Any]) -> str:
+    """The model that wrote an entry, and the day."""
+    return f"{record['generated_by']['model']} {record['generated_by']['version']}, {record['drafted']}"
 
 
 def review_sheet(records: Iterable[Mapping[str, Any]], report: Mapping[str, Any]) -> str:
     """The proposals as a page for a reviewer to read, one entry per service."""
     marks = {"duty_reader": "duty reader", "rights_reader": "rights reader", "rights_reader_words_only": "rights reader (words only, not a candidate)"}
     lines = ["# Proposed service types, for a reviewer who knows the field to accept or reject", "",
-             f"{report['service_types']} proposals, drafted {report['drafted']} by the builder session (AI). No lawyer has read them.", "",
+             f"{report['service_types']} proposals, written by AI: " + "; ".join(f"{n} by {who}" for who, n in report["written_by"].items()) + ". No lawyer has read them.", "",
              "For each: the name, who gets it, the sections it rests on, the KOSTRA functions, and why. "
              "\"Found by\" says which of the two readers of the law marks the section; it is worked out by code.", ""]
     for number, record in enumerate(records, 1):
         lines += [f"## {number}. {record['label_nb']}", "",
-                  f"- **Id:** `{record['id']}`", f"- **Status:** {record['review_status']}", f"- **Level:** {record['level']}",
+                  f"- **Id:** `{record['id']}`", f"- **Written by:** {written_by(record)} (AI)", f"- **Status:** {record['review_status']}", f"- **Level:** {record['level']}",
                   f"- **Who gets it:** {record['recipients_nb']}", "- **Sections:**"]
         for basis in record["legal_basis"]:
             where = ", ".join(marks[m] for m in basis["marked_by"]) or "neither reader"
@@ -279,7 +310,5 @@ def review_sheet(records: Iterable[Mapping[str, Any]], report: Mapping[str, Any]
         if record["open_point"]:
             lines.append(f"- **Open point:** {record['open_point']}")
         lines.append("")
-    lines += ["## What the draft covers", "", "Laws gone through: " + ", ".join(report["laws_gone_through"]) + ".", "",
-              report.get("coverage_note") or "", "",
-              report["laws_not_gone_through_nb"], "", "Left out on purpose:", ""] + [f"- {item}" for item in report["left_out_on_purpose"]] + ["", report["kostra_functions_note"], ""]
+    lines += ["## What the draft covers", "", report["what_the_list_covers"], ""]
     return "\n".join(lines)

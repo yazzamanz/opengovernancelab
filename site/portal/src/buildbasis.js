@@ -1,0 +1,146 @@
+// ---- the build basis of a service (issue #191): what a team or an AI agent needs to build it, and what is missing ----
+// Rules, data, steps and test cases are a draft an AI session wrote; the page says so beside them, with the model and the day.
+// The law's own text and SSB's figures are shown apart from it. A part nobody has written is said to be missing.
+const BASIS_PARTS = { definition: "Hva tjenesten er", sections: "Lovtekst", regulations: "Forskrifter", guidance: "Rundskriv og veiledning", rules: "Forretningsregler",
+  data_needed: "Data og registre", process: "Saksgang", costs: "Kostnad", solutions: "Løsninger som finnes", tests: "Testtilfeller med fasit" };
+const BASIS_STATES = { have: "har", partly: "delvis", none_found: "ikke funnet", missing: "mangler" };
+const SOLUTION_KINDS = { open_source: "åpen kildekode", source_available: "koden er offentlig, lisens ikke lest", shared_public: "felles offentlig løsning", commercial: "kommersielt", open: "åpen", planned: "under bygging" };
+const SOURCE_STATES = { older_wording: "eldre enn dagens forskrift", partly_outdated: "delvis utdatert", not_in_force: "ikke i kraft" };
+const basisFile = (id, ending) => "data/build_basis/" + enc(id.replace(/^service_type:/, "")) + ending;
+const aiMark = () => el("span", { class: "tag draft" }, "Utkast fra KI");
+// Which model wrote these rows and on which day, each pair once. AGENTS.md rule 4: the reader sees it where the text stands.
+const writtenBy = rows => [...new Set(rows.map(r => r.generated_by).filter(Boolean).map(by => by.model + ", " + day(by.version)))].join("; ");
+const listedByAi = (rows, start) => el("p", {}, aiMark(), notReviewed(), el("span", { class: "soft" }, start + "Listen er laget av KI (" + writtenBy(rows) + ") og er ikke fullstendig. Den sier ikke at en løsning er god eller følger norske regler."));
+const partOf = (row, name) => row.parts.find(p => p.part === name);
+const partWords = p => p.state === "have" && p.part !== "definition" ? number(p.count) : p.state === "partly" && p.part === "costs" ? "for hele området" : BASIS_STATES[p.state];
+const fold = (title, ...inside) => el("details", { class: "lawtext" }, el("summary", {}, title), el("div", { class: "inside" }, inside));
+// The rates are numbers with a unit; a share is said in per cent.
+const rateWords = (v, unit) => unit === "andel" ? number(Math.round(v * 1000) / 10) + " %" : number(v) + " " + unit;
+
+function basisSources(basis, data) {   // the sources of one claim, folded under it: a law's words with a link to the section, others with a link to the publisher
+  const sources = new Map(basis.sources.map(s => [s.id, s])), lost = new Set(data.quotes_not_found.map(q => q.source + "|" + q.quote));
+  const graphId = s => (s.document.startsWith("LOV-") ? "law:" : "forskrift:") + s.document.slice(4);
+  return (list, title) => !list.length ? null : el("details", { class: "sources" }, el("summary", {}, title || "Kilde", el("span", { class: "soft" }, ": " + [...new Set(list.map(b => sources.get(b.source).publisher + (b.section ? " § " + b.section : "")))].join(", "))),
+    el("ul", { class: "list" }, list.map(b => {
+      const s = sources.get(b.source), at = b.section && data.sections.find(x => x.document_id === graphId(s) && String(x.number).replace(/ /g, "").toLowerCase() === b.section.toLowerCase());
+      return el("li", {}, at ? link("section/" + enc(at.id), s.title + " § " + b.section) : s.url ? outside(s.url, s.title) : s.title + (b.section ? " § " + b.section : ""),
+        SOURCE_STATES[s.state] ? el("span", { class: "tag", style: "margin-left:8px" }, SOURCE_STATES[s.state]) : null,
+        lost.has(b.source + "|" + (b.quote || "")) ? el("span", { class: "tag warn", style: "margin-left:8px" }, "Sitatet står ikke lenger i paragrafen") : null,
+        b.quote ? el("div", { class: "soft" }, "«" + b.quote + "»") : null, b.note ? el("div", { class: "soft" }, b.note) : null, s.state_note ? el("div", { class: "soft" }, s.state_note) : null);
+    })));
+}
+function solutionItem(s) {
+  return el("li", {}, outside(s.url, s.title), el("span", { class: s.kind === "open_source" ? "tag ok" : "tag" }, SOLUTION_KINDS[s.kind] + (s.licence ? ", " + s.licence : "")),
+    el("div", {}, s.does), el("div", { class: "soft" }, s.owner + (s.country ? ", " + s.country : "") + ". Sett " + day(s.checked_on) + "." + (s.note ? " " + s.note : "")));
+}
+function solutionsFold(data) {
+  const used = data.basis && data.basis.in_use, src = used ? basisSources(data.basis, data) : null;
+  return fold("Løsninger som finnes (" + number(data.solutions.length) + ")",
+    listedByAi([...data.solutions, ...data.shared_parts], "Se her før dere bygger nytt. "),
+    data.solutions.length ? el("ul", { class: "list" }, data.solutions.map(solutionItem)) : el("p", {}, "Ingen funnet for denne tjenesten ennå. Det betyr ikke at det ikke finnes noen."),
+    used ? [el("h4", {}, "Hva kommunene bruker"), el("p", {}, used.text), el("div", { class: "figures-wrap" }, el("table", { class: "figures" }, el("thead", {}, el("tr", {}, el("th", { scope: "col" }, "Løsning kommunen har oppgitt"), el("th", { scope: "col" }, "Kommuner"))),
+      el("tbody", {}, used.counted.map(([name, n]) => el("tr", {}, el("th", { scope: "row" }, name), el("td", {}, number(n))))))), src(used.basis)] : null,
+    el("h4", {}, "Byggeklosser alle tjenester kan bruke"), el("ul", { class: "list" }, data.shared_parts.map(solutionItem)),
+    el("p", {}, link("build-basis", "Se alle løsningene og katalogene vi kjenner")));
+}
+function costFold(data) {
+  const src = data.basis ? basisSources(data.basis, data) : null;
+  return fold("Kostnad", data.functions.length ? el("ul", { class: "list" }, data.functions.map(f => el("li", {}, el("strong", {}, "KOSTRA-funksjon " + f.code + " " + f.label + ": " + kroner(f.net_operating_expenditure)),
+    el("div", { class: "soft" }, "Kommunenes netto driftsutgifter i " + f.year + " (SSB). Tallet gjelder hele funksjonen, ikke bare denne tjenesten.")))) : el("p", {}, "Ingen tall fra KOSTRA er knyttet til tjenesten."),
+    data.basis ? data.basis.costs.map(c => el("div", {}, el("p", {}, c.text), src(c.basis))) : null, el("p", {}, link("kostra-functions", "Se alle KOSTRA-funksjonene")));
+}
+function ruleItem(r, src) {
+  return el("li", {}, el("strong", {}, r.id + " " + r.title), el("span", { class: r.decided_by === "person" ? "tag warn" : "tag ok" }, r.decided_by === "person" ? "Saksbehandler avgjør" : "Kan automatiseres"),
+    el("div", {}, r.text), r.formula ? el("div", {}, el("code", {}, r.formula)) : null, src(r.basis));
+}
+const TEST_ZONES = { least_central: ". Minst sentral kommune (sentralitet 5 eller 6)", action_zone: ". Kommune i tiltakssonen" };
+function testRow(t, basis) {
+  const g = t.given, e = t.expect, kr = v => v === null ? "ingen pris" : number(v) + " kr";
+  const given = t.kind === "fee" ? (g.income === null ? "Inntekt ukjent" : "Inntekt " + number(g.income) + " kr") + (g.income_after_lasting_drop ? ", nå " + number(g.income_after_lasting_drop) + " kr" : "") + ". Barn: " + g.children.map(c => "fyller " + c.turns + " år, " + c.hours + " t" + (c.price ? ", barnehagen tar " + number(c.price) + " kr" : "")).join("; ") + ". "
+      + (g.max_prices ? "Makspris måned for måned: " + g.max_prices.map(number).join(", ") + " kr" : "Fra " + day(g.starts)) + (TEST_ZONES[g.zone] || "")
+    : t.kind === "period" ? "Søkt " + day(g.applied) : g.common_child ? "Samboer med felles barn" : "Samboer i " + g.months_of_last_18 + " av de siste 18 månedene";
+  const expected = t.kind === "fee" ? e.per_month.map(kr).join(", ") + (e.handled_by === "person" ? " (til saksbehandler)" : "") : t.kind === "period" ? "Fra " + day(e.from) + " til " + day(e.to) : e.counts ? "Regnes med" : "Regnes ikke med";
+  const source = t.source && basis.sources.find(s => s.id === t.source);
+  return el("tr", {}, el("th", { scope: "row" }, t.id + " " + t.title), el("td", { "data-head": "Gitt" }, given), el("td", { "data-head": "Forventet svar" }, expected), el("td", { "data-head": "Fasit" }, source ? outside(source.url, source.publisher) : "regnet ut av KI-en"));
+}
+// The order a reader hands to an agent: what to do, and where the whole basis lies as files. The page itself calls no agent.
+function agentOrder(data) {
+  const here = location.origin + location.pathname.replace(/[^/]*$/, "");
+  return (data.basis ? "Lag en prototype av den kommunale tjenesten «" + data.label + "»." : "Skriv grunnlaget for å bygge den kommunale tjenesten «" + data.label + "». Ikke skriv kode ennå: reglene mangler.")
+    + "\n\nLes hele grunnlaget først, og følg oppdraget øverst i det:\n" + here + basisFile(data.id, ".md") + "\n\nDet samme som data:\n" + here + basisFile(data.id, ".json")
+    + (data.basis ? "\n\nGrunnlaget er et utkast fra KI og er ikke validert. Kjør testtilfellene før du lager skjermbilder, bruk bare syntetiske personer, send skjønn til en saksbehandler, og spør når kildene er uenige."
+      : "\n\nMønster for format og kvalitet:\n" + here + "data/build_basis/redusert-foreldrebetaling-i-barnehage.json\n\nGi hver regel en kilde. Skriv ned det du ikke finner, og ikke fyll hull med antakelser.") + "\n";
+}
+function basisActions(data) {
+  const said = el("p", { class: "soft", role: "status", "aria-live": "polite" }), byHand = el("textarea", { rows: "8", readonly: "", "aria-label": "Oppdraget som skulle kopieres", hidden: "" });
+  const button = el("button", { type: "button", class: "primary" }, data.basis ? "Kopier oppdraget til en KI-agent" : "Kopier oppdraget: skriv grunnlaget");
+  button.addEventListener("click", async () => {
+    const text = agentOrder(data), ok = await toClipboard(text);
+    said.replaceChildren(ok ? "Kopiert. Lim inn i KI-agenten du bruker. Den henter hele grunnlaget fra adressene i teksten." : "Nettleseren ville ikke kopiere. Teksten står i boksen under: merk den og kopier selv.");
+    byHand.hidden = ok; if (!ok) { byHand.value = text; byHand.focus(); byHand.select(); }
+  });
+  return el("div", { class: "not-in-note" }, el("p", { class: "actions" }, button, el("a", { href: basisFile(data.id, ".md"), download: "" }, "Last ned som tekst (Markdown)"), el("a", { href: basisFile(data.id, ".json"), download: "" }, "Last ned som data (JSON)")), said, byHand);
+}
+const coverageList = data => el("ul", { class: "coverage" }, data.parts.map(p => el("li", {}, el("span", {}, BASIS_PARTS[p.part]), el("span", { class: "tag " + (p.state === "have" ? "ok" : p.state === "missing" ? "warn" : "") }, partWords(p)))));
+
+// The short note (issue #463) takes the heading, who wrote it and the summary. The rest is long and belongs in the full copy.
+function shortBlock(node, keep) { for (const part of [...node.children].slice(keep)) part.setAttribute("data-in-full", ""); return node; }
+async function buildBasisBlock(id) {   // null when the build has none; the rest of the page then stands as before
+  const body = await api("/service-types/" + enc(id) + "/build-basis").catch(error => error && error.failed ? { failed: true } : null);
+  if (!body) return null;
+  if (body.failed) {   // a lost request is told as that, with a new try, and never as a service without a basis
+    const node = notFetched("grunnlaget for å bygge tjenesten", async () => { const now = await buildBasisBlock(id); now ? node.replaceWith(now.node) : node.remove(); });
+    return { node };
+  }
+  const data = body.data, b = data.basis;
+  if (!b) return { body, node: shortBlock(el("section", { class: "group" }, el("h2", {}, "Kan tjenesten bygges fra det vi har?"),
+    el("p", { class: "lead" }, "Ikke ennå. Lovteksten er her, men ingen har skrevet ned forretningsreglene, saksgangen, hvilke data tjenesten trenger, eller testtilfeller."), coverageList(data),
+    el("p", {}, "En KI-agent kan lage første utkast. Oppdraget under gir den alt vi har, og ber om en kilde for hver regel. En fagperson må lese det før noe bygges. ", link("service-type/service_type:redusert-foreldrebetaling-i-barnehage", "Se en tjeneste som er tatt hele veien")),
+    basisActions(data), solutionsFold(data), costFold(data)), 2) };
+  const src = basisSources(b, data), by = b.generated_by;
+  const people = b.rules.filter(r => r.decided_by === "person").length, official = b.tests.filter(t => t.origin === "official").length;
+  const node = el("section", { class: "group" }, el("h2", {}, "Grunnlag for å bygge tjenesten"),
+    el("p", {}, aiMark(), notReviewed(), el("span", { class: "soft" }, "Skrevet av KI (" + by.model + ") " + day(by.version) + ". Ingen fagperson eller jurist har lest det. " + number(data.quotes - data.quotes_not_found.length) + " av " + number(data.quotes) + " sitater fra lov og forskrift er funnet ordrett i lovteksten.")),
+    el("p", { class: "lead" }, b.summary), basisActions(data), coverageList(data),
+    el("h3", {}, "Avklar dette før dere bygger (" + number(b.conflicts.length) + ")"),
+    el("ul", { class: "list" }, b.conflicts.map(c => el("li", {}, el("strong", {}, c.title), el("div", {}, c.text), el("div", {}, el("em", {}, "Forslag fra KI: "), c.suggestion), el("div", { class: "soft" }, "Avgjøres av: " + c.who_decides), src(c.basis)))),
+    el("h3", {}, "Det KI ser på tvers av kildene"),
+    el("ul", { class: "list" }, b.insights.map(i => el("li", {}, el("strong", {}, i.title), el("div", {}, i.text), src(i.basis)))),
+    el("h3", {}, "Alt en bygger trenger"),
+    fold("Hva tjenesten er", el("dl", {}, [["Formål", "purpose"], ["Hvem får den", "recipients"], ["Starter når", "starts_when"], ["Slutter med", "ends_with"], ["Ikke med", "not_included"]].flatMap(([t, k]) => [el("dt", {}, t), el("dd", {}, b.definition[k])])),
+      el("h4", {}, "Ord"), el("ul", { class: "list" }, b.terms.map(t => el("li", {}, el("strong", {}, t.term), el("div", {}, t.meaning), src(t.basis))))),
+    fold("Forretningsregler (" + number(b.rules.length) + ")", el("p", { class: "soft" }, "Reglene står i den rekkefølgen de brukes. " + number(b.rules.length - people) + " kan automatiseres. " + number(people) + " krever en saksbehandler."), el("ul", { class: "list" }, b.rules.map(r => ruleItem(r, src)))),
+    fold("Satser (" + number(b.parameters.length) + ")", el("ul", { class: "list" }, b.parameters.map(p => el("li", {}, el("strong", {}, p.label), p.values.map(v => el("div", {}, rateWords(v.value, p.unit) + (v.from ? " fra " + day(v.from) : "") + (v.to ? " til " + day(v.to) : ""))), src(p.basis))))),
+    fold("Data tjenesten trenger (" + number(b.data_needed.length) + ")", el("ul", { class: "list" }, b.data_needed.map(d => el("li", {}, el("strong", {}, d.label), el("div", {}, "Hentes fra: " + d.from_where + "."), el("div", { class: "soft" }, "Tilgang: " + d.access + (/[.]$/.test(d.access) ? "" : ".") + " Brukes i " + d.used_by.join(", ") + "."), src(d.basis))))),
+    fold("Saksgang (" + number(b.process.length) + " steg)", el("ol", { class: "list" }, b.process.map(s => el("li", {}, el("strong", {}, s.title), el("span", { class: "tag" }, s.who), el("div", {}, s.does), el("div", { class: "soft" }, "Regler: " + s.rules.join(", ") + ".")))),
+      el("h4", {}, "Dette avgjør mennesker"), el("ul", { class: "list" }, b.human_decisions.map(x => el("li", {}, x)))),
+    fold("Testtilfeller med fasit (" + number(b.tests.length) + ")", el("p", { class: "soft" }, number(official) + " har svar fra Utdanningsdirektoratets egne eksempler. Resten er regnet ut av KI-en etter reglene. Prosjektets egen kode gir samme svar på alle."),
+      el("div", { class: "figures-wrap" }, el("table", { class: "rows" }, el("thead", {}, el("tr", {}, ["Test", "Gitt", "Forventet svar", "Fasit"].map(h => el("th", { scope: "col" }, h)))), el("tbody", {}, b.tests.map(t => testRow(t, b)))))),
+    solutionsFold(data), costFold(data),
+    fold("Personvern og automatisering", b.data_protection.map(x => el("div", {}, el("p", {}, x.text), src(x.basis)))),
+    fold("Dette mangler (" + number(b.missing.length) + ")", el("ul", { class: "list" }, b.missing.map(m => el("li", {}, m)))),
+    fold("Alle kildene (" + number(b.sources.length) + ")", el("ul", { class: "list" }, b.sources.map(s => el("li", {}, s.url ? outside(s.url, s.title) : s.title, SOURCE_STATES[s.state] ? el("span", { class: "tag", style: "margin-left:8px" }, SOURCE_STATES[s.state]) : null,
+      el("div", { class: "soft" }, s.publisher + (s.dated ? ", " + (/^\d{4}-\d{2}-\d{2}$/.test(s.dated) ? day(s.dated) : s.dated) : "") + ". Lest " + day(s.read_on) + "." + (s.state_note ? " " + s.state_note : "")))))));
+  return { body, node: shortBlock(node, 3) };
+}
+async function buildBasisView() {
+  const body = await api("/build-basis"), d = body.data, whole = d.services.filter(s => s.has_basis);
+  visit("Byggegrunnlag");
+  const count = name => d.services.filter(s => partOf(s, name).count).length;
+  const column = (head, name) => ({ head, number: true, value: s => partOf(s, name).count || null });
+  show(trailBar(), el("p", {}, aiMark(), notReviewed(), el("span", { class: "soft" }, "Grunnlagene og listen over løsninger er skrevet av KI (" + writtenBy([...whole, ...d.solutions, ...d.shared_parts, ...d.catalogues]) + "). Ingen fagperson har lest dem.")), el("p", { class: "overline" }, "Tjenester"), el("h1", { class: "small" }, "Hvilke tjenester kan bygges fra det vi har?"),
+    el("p", { class: "lead" }, number(whole.length) + " av " + number(d.services.length) + " tjenester har et fullt grunnlag: regler, data, saksgang og testtilfeller. For resten har vi lovteksten og det som er koblet til den, men ingen har skrevet reglene ennå."),
+    el("ul", { class: "list" }, whole.map(s => el("li", {}, link("service-type/" + enc(s.id), s.label), el("span", { class: "tag ok" }, number(partOf(s, "rules").count) + " regler, " + number(partOf(s, "tests").count) + " testtilfeller")))),
+    el("section", { class: "group" }, el("h2", { class: "small" }, "Hva vi har for hver tjeneste"),
+      el("p", {}, number(count("guidance")) + (count("guidance") === 1 ? " tjeneste har" : " tjenester har") + " rundskriv eller veiledning som nevner paragrafene. " + number(count("costs")) + " har et kostnadstall for området i KOSTRA. " + number(count("solutions")) + " har minst én løsning vi kjenner."),
+      el("p", { class: "soft" }, "Listen over tjenester og paragrafene bak dem er skrevet av KI (" + aiWrote(d.services.map(s => ({ generated_by: s.service_type_generated_by, drafted: s.service_type_drafted }))) + "). ", notReviewed()),
+      dataTable("Tallene er antall. En strek betyr at vi ikke har noe. Rekkefølgen velger du selv.", [{ head: "Tjeneste", value: s => s.label, cell: s => link("service-type/" + enc(s.id), s.label) }, column("Paragrafer", "sections"), column("Forskrifter", "regulations"),
+        column("Veiledning", "guidance"), column("Regler", "rules"), column("Tester", "tests"), column("Løsninger", "solutions")], d.services, { id: "grunnlag", label: "Finn en tjeneste", sort: 0 })),
+    el("section", { class: "group" }, el("h2", { class: "small" }, "Løsninger som finnes (" + number(d.solutions.length) + ")"),
+      listedByAi([...d.solutions, ...d.shared_parts], "Systemer som allerede gjør en av tjenestene. "),
+      el("ul", { class: "list" }, d.solutions.map(s => { const item = solutionItem(s); item.append(el("div", {}, "Tjenester: ", s.service_types.map(t => d.services.find(x => x.id === t)).filter(Boolean).flatMap((x, i) => [i ? ", " : "", link("service-type/" + enc(x.id), x.label)]))); return item; })),
+      el("h3", {}, "Byggeklosser alle tjenester kan bruke"), el("ul", { class: "list" }, d.shared_parts.map(solutionItem))),
+    el("section", { class: "group" }, el("h2", { class: "small" }, "Kataloger å lete i (" + number(d.catalogues.length) + ")"), listedByAi(d.catalogues, ""), el("ul", { class: "list" }, d.catalogues.map(solutionItem))),
+    caveats(body));
+  foot(body);
+}

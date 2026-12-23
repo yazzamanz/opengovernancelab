@@ -114,6 +114,10 @@ def main(argv: list[str]) -> int:
             body = db.execute('SELECT authority_name FROM "catalogue_service" WHERE authority_name IS NOT NULL GROUP BY authority_name ORDER BY COUNT(*) DESC, authority_name LIMIT 1').fetchone()[0]
             whole += [("/service-types", {}), (f"/service-types/{a_type}", {}), (f"/sections/{on}/service-types", {}), (f"/sections/{section}/service-types", {}),
                       ("/catalogue-services", {"limit": 200}), ("/catalogue-services", {"limit": 200, "after": "1600"}), ("/catalogue-services", {"authority": body, "limit": 200})]
+        if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'service_build_basis'").fetchone():
+            written = db.execute('SELECT service_type_id FROM "service_build_basis" ORDER BY basis IS NULL, service_type_id LIMIT 1').fetchone()[0]
+            without = db.execute('SELECT service_type_id FROM "service_build_basis" WHERE basis IS NULL ORDER BY service_type_id LIMIT 1').fetchone()
+            whole += [("/build-basis", {})] + [(f"/service-types/{t}/build-basis", {}) for t in dict.fromkeys([written, *(without or ())])]
         if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'changed_section'").fetchone():
             most = db.execute('SELECT document_id FROM "changed_section" GROUP BY document_id ORDER BY COUNT(*) DESC, document_id LIMIT 1').fetchone()[0]
             whole += [("/changed-sections", {"limit": 200}), ("/changed-sections", {"limit": 200, "after": "200"}), (f"/documents/{most}/changed-sections", {}),
@@ -176,7 +180,7 @@ def main(argv: list[str]) -> int:
         elif mine["build"] != theirs["build"]:
             wrong.append(f"{route}: the folder is build {mine['build']} and the database {theirs['build']}")
         elif (route, params) in whole:
-            if any(mine.get(k) != theirs.get(k) for k in ("data", "caveats", "caveats_nb", "provenance", "statements")):
+            if any(mine.get(k) != theirs.get(k) for k in ("data", "caveats", "caveats_nb", "caveats_nb_short", "provenance", "statements")):
                 wrong.append(f"{route}: the answer differs")
             if route.startswith("/sections/") and route.endswith("/changes") and mine.get("page") != theirs.get("page"):
                 wrong.append(f"{route}: the year from which every act marks its changes differs")
@@ -203,7 +207,7 @@ def main(argv: list[str]) -> int:
                 wrong.append(f"{route} {params}: the totals differ")
             elif "forms" in route or route in ("/changes", "/link-status") or "screening" in route or route.endswith("duties"):
                 # the folder's reader pages by position and the API by key, so the cursors are not compared
-                if mine["data"] != theirs["data"] or mine.get("caveats_nb") != theirs.get("caveats_nb") or mine.get("provenance") != theirs.get("provenance"):
+                if mine["data"] != theirs["data"] or mine.get("caveats_nb") != theirs.get("caveats_nb") or mine.get("caveats_nb_short") != theirs.get("caveats_nb_short") or mine.get("provenance") != theirs.get("provenance"):
                     wrong.append(f"{route}: the rows, the caveats or the provenance differ")
             elif [r[key] for r in mine["data"]] != [r[key] for r in theirs["data"]]:
                 wrong.append(f"{route}: the rows differ")

@@ -311,6 +311,13 @@
   .swatch { display:inline-block; width: 28px; height: 0; border-top-width: 3px; border-top-style: solid; }
   .swatch.dashed { border-top-style: dashed; } .swatch.dotted { border-top-style: dotted; }
   .swatch.g-hjemmel { border-color: var(--accent); } .swatch.g-henviser { border-color: var(--g-henviser); } .swatch.g-endrer { border-color: var(--g-endrer); } .swatch.g-ut { border-color: var(--g-ut); } .swatch.g-eu { border-color: var(--g-eu); } .swatch.g-over { border-color: var(--ink); } .swatch.g-skjema { border-color: var(--g-skjema); }
+  /* The build basis of a service: what we have and miss, the actions, and the sources folded under each claim. */
+  .actions { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; }
+  .coverage { list-style: none; margin: 12px 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 0 28px; }
+  .coverage li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); } .coverage .tag { margin-right: 0; flex: none; }
+  details.lawtext > .inside { padding: 4px 18px 14px; border-top: 1px solid var(--line); overflow-wrap: anywhere; } .inside dt { font-weight: 500; margin-top: 10px; } .inside dd { margin: 0; max-width: 70ch; }
+  .list li > strong + .tag { margin-left: 8px; }
+  details.sources { margin: 4px 0 0; } details.sources summary { cursor: pointer; font-size: .92rem; padding: 6px 0; min-height: 24px; }
   .tag.warn { color: var(--warn); background: var(--warnbg); border-color: var(--warnline); }
   /* What a thing is, told by a small sign and a colour beside the words (the owner, 22 Dec 2026). The words always stand:
      the sign is drawn by the page, has no text and is not read out. Full circle: can be used. Half circle: not validated
@@ -347,7 +354,7 @@
   details.lawtext { border: 1px solid var(--line); border-radius: 8px; margin: 0 0 8px; }
   details.more > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; color: var(--accent); font-weight: 500; }
   details.more > summary::before { content: "▸"; margin-right: 8px; } details.more[open] > summary::before { content: "▾"; }
-  details.lawtext summary { padding: 14px 18px; font-weight: 500; cursor: pointer; min-height: 48px; }
+  details.lawtext > summary { padding: 14px 18px; font-weight: 500; cursor: pointer; min-height: 48px; }
   .earlier-in { padding: 0 18px 14px; } .earlier-in h3 { margin: 18px 0 8px; } details.lawtext .difftext { border: 1px solid var(--line); border-radius: 8px; }
   .earlier-in .soft, .since .list + .soft { margin-top: 14px; } del + ins { margin-left: 4px; }
   .unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -378,7 +385,7 @@
      characters, and lists, notes and quoted sections stand side by side instead. Below 80rem nothing here applies. */
   @media (min-width: 80rem) {
     :root { --page: min(100vw - 4rem, 150rem); }
-    main p, main li, main .soft, main .text, details.lawtext, #feedback p, footer p { max-width: 70ch; }
+    main p, main li, main .soft, main .text, details.lawtext, #feedback p, footer p { max-width: 70ch; } main p.actions { max-width: none; }
     main .list { display: grid; grid-template-columns: repeat(auto-fill, minmax(30rem, 1fr)); column-gap: 40px; }
     main .note ul, .about ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(30rem, 1fr)); column-gap: 40px; }
     .cards { grid-template-columns: repeat(auto-fit, minmax(21rem, 1fr)); }
@@ -393,3 +400,9 @@
     .takeaway details { flex: 0 1 auto; }
     .takeaway details[open], .takeaway > .soft, .takeaway > textarea { flex-basis: 100%; }
   }
+  /* the KI block (issue #307): the one box for text a language model wrote */
+  .ki{border:2px dashed var(--accent);border-radius:8px;margin:14px 0 36px;overflow:clip}
+  .ki-head{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;margin:0;max-width:none;padding:10px 20px;background:var(--tint);border-bottom:2px dashed var(--accent)}
+  .ki .ki-kind{margin:0 4px 0 0;background:none;color:var(--ink);border:1px solid var(--soft)} .ki .ki-analyse{border-style:dashed} .ki .ki-forslag{border-style:dotted;border-width:2px}
+  .ki-refs{font-size:.85rem;white-space:normal} .ki-refs a{display:inline-block;padding:2px 3px}
+  .ki-body{padding:18px 20px 14px} .ki-foot{margin:18px 0 0} .ki .ki-body>h2{margin-top:0}
