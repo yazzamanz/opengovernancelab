@@ -303,5 +303,5 @@ async function kommuneView(asked) {
       el("p", {}, link("duties", "Se kandidatene, lov for lov"))) : null,
     el("p", { class: "soft" }, "Ikke med: forskrifter, rundskriv og veiledere, som ofte sier mer om hvordan enn loven gjør. Fylkeskommunens tjenester står i ", link("service-types", "hele listen"), "."),
     caveats(types));
-  foot(types, areas, duties);
+  foot(quotedOnly(types, []), areas, duties);
 }

@@ -1,11 +1,16 @@
 """Command line entry.
 
     python -m helsedirektoratet commentaries --out data/derived/helsedirektoratet --cache CACHE_DIR [--only NAME]
+    python -m helsedirektoratet guides --out data/derived/helsedirektoratet --cache CACHE_DIR
 
 Reads Helsedirektoratet's sitemap, then each chapter page of every rundskriv "…-med-kommentarer" it lists, one page
 at a time with a pause of three seconds, and writes ``helsedirektoratet_commentaries.jsonl`` (one record per section
 block: the section it is about and the directorate's comment) and ``helsedirektoratet_commentaries.manifest.json``.
 Pages are kept in ``CACHE_DIR``, so a rerun asks for nothing twice.
+
+``guides`` reads the few pages of the directorate's guides that say what a service is (``guides.PAGES``, issue #454) at the same
+pace, and writes ``helsedirektoratet_guides.jsonl`` (one record per page) and its manifest. A page that is gone, cannot be read or
+has another shape is named in the manifest, and the others are still written.
 
 Exit codes: 0 all hard checks pass; 1 a hard check failed (files are still written, with ``ok: false``); 2 the
 source could not be read (nothing is written).
@@ -25,11 +30,13 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Callable
 
-from . import __version__, commentaries
+from . import __version__, commentaries, guides
 
 STAMP_FORMAT = "%Y-%m-%dT%H:%M:%SZ"
 RECORDS_FILE = "helsedirektoratet_commentaries.jsonl"
 MANIFEST_FILE = "helsedirektoratet_commentaries.manifest.json"
+GUIDES_FILE = "helsedirektoratet_guides.jsonl"
+GUIDES_MANIFEST_FILE = "helsedirektoratet_guides.manifest.json"
 PAUSE_SECONDS = 3.0
 # Six lovkommentarer over about 48 pages were listed on 21 Dec 2026; far fewer means the sitemap was not read whole.
 FEWEST_PAGES = 20
@@ -51,16 +58,17 @@ def http_page(address: str, timeout: float = 60.0) -> tuple[int, str]:
 
 
 class Fetcher:
-    """One request at a time, with a pause and a cache; only the addresses ``commentaries.allowed`` lets through."""
+    """One request at a time, with a pause and a cache; only the addresses ``allow`` lets through."""
 
-    def __init__(self, cache: Path, pause: float = PAUSE_SECONDS, http: Callable[[str], tuple[int, str]] = http_page, sleep=time.sleep):
-        self.cache, self.pause, self.http, self.sleep = cache, pause, http, sleep
+    def __init__(self, cache: Path, pause: float = PAUSE_SECONDS, http: Callable[[str], tuple[int, str]] = http_page, sleep=time.sleep,
+                 allow: Callable[[str], str] = commentaries.allowed):
+        self.cache, self.pause, self.http, self.sleep, self.allow = cache, pause, http, sleep, allow
         self.requested: list[str] = []
         self.from_cache = 0
         cache.mkdir(parents=True, exist_ok=True)
 
     def get(self, address: str, keep: bool = True) -> str | None:
-        commentaries.allowed(address)
+        self.allow(address)
         stored = self.cache / (hashlib.sha256(address.encode()).hexdigest() + ".html")
         if keep and stored.exists():
             self.from_cache += 1
@@ -122,6 +130,38 @@ def run_commentaries(out: Path, cache: Path, only: list[str] | None = None, fetc
     return manifest
 
 
+def run_guides(out: Path, cache: Path, fetcher: Fetcher | None = None, retrieved_at: str | None = None) -> dict:
+    """The guide pages, each one on its own: a page that cannot be read takes no other page with it."""
+    retrieved_at = retrieved_at or datetime.now(timezone.utc).strftime(STAMP_FORMAT)
+    fetcher = fetcher or Fetcher(cache, allow=guides.allowed)
+    records, not_read = [], {}
+    for address in guides.PAGES:
+        try:
+            markup = fetcher.get(address)
+        except SourceError as error:
+            not_read[address] = str(error)
+            continue
+        record = guides.read_page(markup, address) if markup else None
+        if record is None:
+            not_read[address] = "the page is gone" if markup is None else "the page has no running text, heading or guide where they were"
+            continue
+        records.append({**record, "provenance": {"page_url": address, "retrieved_at": retrieved_at, "page_sha256": hashlib.sha256(markup.encode()).hexdigest()}})
+    if not records:
+        raise SourceError("no guide page could be read: " + "; ".join(not_read.values()))
+    body = "".join(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n" for r in records).encode()
+    manifest = {
+        "connector": "helsedirektoratet", "connector_version": __version__, "retrieved_at": retrieved_at,
+        "licence": commentaries.LICENCE, "attribution": commentaries.ATTRIBUTION, "pages_listed": len(guides.PAGES), "records": len(records), "not_read": not_read,
+        "requests": len(fetcher.requested), "from_cache": fetcher.from_cache, "without_a_date": [r["page_url"] for r in records if not r["last_changed"]],
+        "outputs": {GUIDES_FILE: {"sha256": hashlib.sha256(body).hexdigest(), "bytes": len(body)}},
+        "failures": ["a_page_was_not_read"] if not_read else [], "ok": not not_read,
+    }
+    out.mkdir(parents=True, exist_ok=True)
+    (out / GUIDES_FILE).write_bytes(body)
+    (out / GUIDES_MANIFEST_FILE).write_text(json.dumps(manifest, ensure_ascii=False, indent=2, sort_keys=True) + "\n")
+    return manifest
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="helsedirektoratet", description=__doc__.split("\n\n")[0])
     commands = parser.add_subparsers(dest="command", required=True)
@@ -130,9 +170,13 @@ def main(argv: list[str] | None = None) -> int:
     com.add_argument("--cache", type=Path, required=True)
     com.add_argument("--only", default="", help="names of rundskriv to read, comma separated (default: every one the sitemap lists)")
     com.add_argument("--retrieved-at")
+    gui = commands.add_parser("guides", help="the pages of Helsedirektoratet's guides that say what a service is")
+    gui.add_argument("--out", type=Path, required=True)
+    gui.add_argument("--cache", type=Path, required=True)
+    gui.add_argument("--retrieved-at")
     args = parser.parse_args(argv)
     try:
-        manifest = run_commentaries(args.out, args.cache, [n for n in args.only.split(",") if n] or None, retrieved_at=args.retrieved_at)
+        manifest = run_guides(args.out, args.cache, retrieved_at=args.retrieved_at) if args.command == "guides" else run_commentaries(args.out, args.cache, [n for n in args.only.split(",") if n] or None, retrieved_at=args.retrieved_at)
     except (SourceError, commentaries.NotAllowed) as error:
         print(f"error: {error}", file=sys.stderr)
         return 2

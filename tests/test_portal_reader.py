@@ -426,8 +426,8 @@ def test_a_service_types_page_opens_with_what_the_service_is_and_marks_a_text_ai
     services = (ROOT / "site" / "portal" / "src" / "services.js").read_text("utf-8")
     view = services[services.index("function serviceTypeView"):]
     assert view.index('t.label),\n    typeDescription(t.description)') < view.index('"For: " + t.recipients')
-    block = services[services.index("const typeDescription"):services.index("// A service a kommune has registered")]
-    assert 'd.source_type === "model"' in block and "d.mark" in block and "describedBy(p.sections[0])" in block
+    block = services[services.index("const wordsOfAI"):services.index("// A service a kommune has registered")]
+    assert 'd.source_type === "model" ? wordsOfAI(d)' in block and "describedBy(p.sections[0])" in block   # rendered in tests/test_service_guides.py
 
 
 def test_a_service_types_page_lists_the_rest_of_each_chapter_without_giving_it_a_role():
