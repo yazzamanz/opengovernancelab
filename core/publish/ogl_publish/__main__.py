@@ -14,7 +14,7 @@ KOR = "Kilde: Brønnøysundregistrene, Kommunalt rapporteringsregister"
 BRREG = "Kilde: Brønnøysundregistrene, Oppgaveregisteret. Lisensen for dette datasettet er ikke bekreftet av utgiveren."
 LOVTIDEND = "Kilde: Lovdata, Norsk Lovtidend avd. I (Lovdatas åpne data)."
 STORTINGET = "Kilde: Stortinget, data.stortinget.no (NLOD)."
-SSB = "Kilde: Statistisk sentralbyrå, KOSTRA (tabell 12367, 12364, 12143, 14522, 11980, 12275, 12003) og befolkning."
+SSB = "Kilde: Statistisk sentralbyrå, KOSTRA (tabell 12367, 12368, 12364, 12143, 14522, 11980, 12275, 12003) og befolkning."
 REGJERINGEN = "Kilde: regjeringen.no"
 SSB_INDICATORS = "Kilde: Statistisk sentralbyrå, KOSTRA (tabell 13124)."
 FDK = "Kilde: Digitaliseringsdirektoratet, Felles datakatalog (data.norge.no)."
@@ -339,7 +339,7 @@ def main(argv: list[str] | None = None) -> int:
     build.add_argument("--bufdir-documents", type=Path, help="bufdir_documents.jsonl from python -m bufdir documents")
     build.add_argument("--bufdir-statements", type=Path, help="bufdir_statements.jsonl from the same run of python -m bufdir documents")
     build.add_argument("--model-drafts", type=Path, action="append", help="a file of texts a language model wrote, one JSON object per line; each is checked by ogl_publish.modeltext, a decision sheet by "
-                       "ogl_publish.decisionsheet, a kommune's brief by ogl_publish.kommunebrief, a service type by ogl_publish.steps.services, and a section a model found a duty in by ogl_publish.steps.moreduties. Can be given more than once")
+                       "ogl_publish.decisionsheet, a kommune's brief by ogl_publish.kommunebrief, a service type and a chapter tied to one by ogl_publish.steps.services, and a section a model found a duty in by ogl_publish.steps.moreduties. Can be given more than once")
     build.add_argument("--graph-accuracy", type=Path, help="graph_accuracy.json from core/ontology/lab/run_graph_accuracy.py result: how often the graph is right on a drawn sample")
     build.add_argument("--retrieved-at", help="when the packs were fetched")
     build.add_argument("--out", type=Path, required=True, help="the folder that holds builds")

@@ -248,6 +248,8 @@ CATALOGUE += REGISTERED
 services.load_catalogue_links = lambda: {"services": {   # the project's reading, for the records of this small build
     "service:altinn:app_dihe_motorferdsel": {"service_types": [TYPE]}, "service:altinn:app_dihe_salg-fyrverkeri": {"left_out": "no_section_found"},
     "service:altinn:borte": {"service_types": [TYPE]}}}   # no longer in the catalogue
+TIES = [{"id": "tie-1", "kind": "section_service_tie", "document_id": REG, "document_title": "Forskrift om prøving", "chapter_id": None, "chapter_title": None, "service_types": [TYPE],   # the regulation as a whole is about the service
+         "written_on": "2026-12-22", "generated_by": {"model": "a model", "version": "1"}, "review_status": "unreviewed"}]
 FDK = dict(source="fdk", licence="CC0-1.0 (as the dataset's page states it; not marked verified in the contract)", licence_verified=False, attribution="Kilde: Felles datakatalog")
 servicecosts.FEWEST_KOMMUNER = 1   # the bound is for the country whole
 AREA, AREA_FYLKE = "service_area:proving", "service_area:vidare"
@@ -412,7 +414,7 @@ def write_regelide(folder: Path, catalogue: dict | None = None) -> Path:
     return folder / "regelide_services.manifest.json"
 
 
-def make_build(tmp_path: Path, graph: dict | None = None, **stated) -> Build:
+def make_build(tmp_path: Path, graph: dict | None = None, drafts: list[dict] | None = None, **stated) -> Build:
     tmp_path.mkdir(parents=True, exist_ok=True)
     path = tmp_path / "graph.json"
     path.write_text(json.dumps(graph or small_graph()), "utf-8")
@@ -426,7 +428,7 @@ def make_build(tmp_path: Path, graph: dict | None = None, **stated) -> Build:
         (tmp_path / f"{name}.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows), "utf-8")
     (tmp_path / "area_links.jsonl").write_text("".join(json.dumps(c) + "\n" for c in AREA_LINKS), "utf-8")
     (tmp_path / "kommune_costs.jsonl").write_text("".join(json.dumps(c) + "\n" for c in KOMMUNE_COSTS), "utf-8")
-    write_types(tmp_path, SERVICE_TYPES)
+    write_types(tmp_path, SERVICE_TYPES, tuple(TIES if drafts is None else drafts))
     (tmp_path / "comments.jsonl").write_text("".join(json.dumps(c) + "\n" for c in COMMENTS), "utf-8")
     (tmp_path / "catalogue.jsonl").write_text("".join(json.dumps(c) + "\n" for c in CATALOGUE), "utf-8")
     regelide_manifest = write_regelide(tmp_path / "regelide")
@@ -1527,7 +1529,7 @@ def test_the_portal_says_beside_a_registered_service_that_the_tie_is_not_validat
 def test_a_service_type_or_a_catalogue_service_that_does_not_fit_stops_the_build(tmp_path: Path, types: list, catalogue: list, check: str):
     build = make_build(tmp_path)
     build.checks.clear()
-    for name in ("service_type", "service_type_basis", "service_type_description", "catalogue_service", "service_type_catalogue_service"):
+    for name in ("service_type", "service_type_basis", "service_type_description", "catalogue_service", "service_type_catalogue_service", "section_service_tie"):
         build.tables.pop(name)
     write_types(tmp_path, types)
     (tmp_path / "catalogue.jsonl").write_text("".join(json.dumps(c) + "\n" for c in catalogue), "utf-8")
@@ -1679,7 +1681,7 @@ def test_a_service_areas_linked_section_is_one_its_service_types_are_read_from_o
     """Issue #225: the hard check that holds the two curated files together."""
     build = make_build(tmp_path)
     build.checks.clear()
-    for name in ("service_area_link", "service_area_cost", "service_area_cost_kommune", "service_area_forecast_kommune", "kommune_key_figure", "kommune_population", "service_type", "service_type_basis", "service_type_description", "catalogue_service", "service_type_catalogue_service"):
+    for name in ("service_area_link", "service_area_cost", "service_area_cost_kommune", "service_area_forecast_kommune", "kommune_key_figure", "kommune_population", "service_type", "service_type_basis", "service_type_description", "catalogue_service", "service_type_catalogue_service", "section_service_tie"):
         build.tables.pop(name)
     (tmp_path / "area_links.jsonl").write_text("".join(json.dumps(c) + "\n" for c in [dict(AREA_LINKS[0], outside_service_types=reason), AREA_LINKS[1]]), "utf-8")
     write_types(tmp_path, [type_record(TYPE, "Prøving for barn", bases)])

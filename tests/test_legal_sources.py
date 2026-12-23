@@ -182,3 +182,8 @@ def test_the_section_page_asks_for_both_and_sets_them_after_the_guidance():
     assert page.index("commented ? commentsBlock(commented)") < page.index("rulingsBlock(rulings)") < page.index("remarksBlock(remarks)")
     assert '["domstol", "Høyesterett"' in page
     assert '"preparatory-works"].map(of => api("/sections/" + enc(id) + "/" + of).catch(notThere)' in page   # a request that failed is never "not there" (issue #449)
+    # Both are named in the overview at the top of the page, which leads down to them, and the page no longer says that they are not there.
+    around = page[page.index("  const around = ["):page.index("  const jumpTo = ")]
+    for target in ("liste-dommer", "liste-forarbeider"):
+        assert 'target: "' + target + '", mark: notReviewed' in around and page.count('id: "' + target + '", tabindex: "-1"') == 1
+    assert 'rulings && remarks ? "" : ' in page
