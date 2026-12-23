@@ -574,6 +574,52 @@ LAW_CASES_ARE = ("A case is what Stortinget's data service gives for it: its doc
                  "are, under the name Stortinget gives the step. A vote is counts only: who voted what is not read. Where Stortinget gives no "
                  "count for a vote, none is shown; that is not read as nobody and not as everybody. The consultation before the proposal is "
                  "not here, and neither is the text of any document.")
+HEARINGS_ARE = ("Titles, deadlines and short texts are the sources' own: Stortinget's data service for the hearings of its committees, in the sessions named, and the RSS "
+                "feed of regjeringen.no for the 100 newest consultations of the ministries. The feed is read only when the site's robots.txt answers and allows it; otherwise the ministries' consultations are not here. The feed has no deadline: it is on the consultation's page. Consultations "
+                "sent out by directorates and other bodies are not here. Who took part or answered is not read.")
+HEARINGS_READING = ("Whether a hearing may concern kommuner is this project's own search for words in the title and the short text: words that name kommuner, words for a "
+                    "service in the project's draft list, and names of laws where its readers marked at least ten sections that may put a duty on a kommune. Nobody has "
+                    "reviewed it and how often it is right is not measured. A title is short: a hearing without a sign can still concern kommuner.")
+HEARINGS_STATEMENTS = {"link_class": "candidate", "review_status": "unreviewed"}
+HEARING_JSON = ("cases", "kommune_words", "service_words", "laws")
+
+
+def _hearing(row: Mapping[str, Any]) -> dict[str, Any]:
+    return {k: json.loads(v) if k in HEARING_JSON else bool(v) if k in ("written", "cancelled", "may_concern_kommuner") else v for k, v in dict(row).items()}
+
+
+def hearing_tables(db: sqlite3.Connection) -> tuple[str, ...]:
+    return tuple(t for t in ("storting_hearing", "ministry_consultation") if _has_table(db, t))
+
+
+def hearings_of(db: sqlite3.Connection) -> dict[str, Any]:
+    """Both lists whole. ``ministry_consultations`` is null when the feed was not read for this build, which is not the same as none."""
+    rows = [_hearing(r) for r in db.execute('SELECT * FROM "storting_hearing" ORDER BY COALESCE(input_deadline, start, \'\'), id')]
+    return {"sessions_read": sorted({r["session"] for r in rows}), "storting_hearings": rows,
+            "ministry_consultations": [_hearing(r) for r in db.execute('SELECT * FROM "ministry_consultation" ORDER BY published DESC, id DESC')]
+            if _has_table(db, "ministry_consultation") else None}
+
+
+def hearings(request: Request) -> Answer:
+    """What is, or was, open for input: the committees' hearings by deadline, the ministries' consultations newest first (issue #162)."""
+    if not _has_table(request.db, "storting_hearing"):
+        raise ApiError(404, "this build has no hearings")
+    return Answer(hearings_of(request.db), hearing_tables(request.db), statements=HEARINGS_STATEMENTS, caveats=(HEARINGS_ARE, HEARINGS_READING))
+
+
+def case_hearings(db: sqlite3.Connection, case_id: str) -> list[dict[str, Any]] | None:
+    """The committee's hearings on one case, or None when the build has read no hearings."""
+    if not _has_table(db, "storting_hearing"):
+        return None
+    return [{k: r[k] for k in ("id", "written", "cancelled", "committee", "input_deadline", "start", "url")} for r in map(_hearing, db.execute(
+        'SELECT h.* FROM "storting_hearing" AS h WHERE EXISTS (SELECT 1 FROM json_each(h.cases) AS c WHERE json_extract(c.value, \'$.case_id\') = ?) '
+        "ORDER BY COALESCE(h.input_deadline, h.start, ''), h.id", (case_id,)))]
+
+
+def law_decision_tables(db: sqlite3.Connection) -> tuple[str, ...]:
+    return ("storting_case_decision", "storting_case", "storting_vote") + (("storting_hearing",) if _has_table(db, "storting_hearing") else ())
+
+
 LAW_DECISION_ROW = ('SELECT n.law_decision_id, n.session, n.law_decision_url, n.named_in, n.case_id, c.title AS case_title, c.last_event, c.votes, c.finished, '
                     'n.act_id, o.title AS act_title, o.short_title AS act_short_title, o.in_build AS act_in_build '
                     'FROM "storting_case_decision" AS n JOIN "storting_case" AS c ON c.id = n.case_id LEFT JOIN "act_origin" AS o ON o.act_id = n.act_id')
@@ -600,7 +646,7 @@ def law_decision_of(db: sqlite3.Connection, key: str) -> dict[str, Any] | None:
     for row in rows:
         case = dict(db.execute('SELECT * FROM "storting_case" WHERE id = ?', (row["case_id"],)).fetchone())
         case.update(documents=json.loads(case["documents"]), events=json.loads(case["events"]), finished=None if case["finished"] is None else bool(case["finished"]),
-                    named_in=row["named_in"])
+                    named_in=row["named_in"], hearings=case_hearings(db, row["case_id"]))
         case["vote_list"] = [dict(v, adopted=None if v["adopted"] is None else bool(v["adopted"]))
                              for v in map(dict, db.execute('SELECT id, time, topic, adopted, votes_for, votes_against, absent, alternative_to FROM "storting_vote" '
                                                            "WHERE case_id = ? ORDER BY COALESCE(time, ''), id", (row["case_id"],)))]
@@ -626,7 +672,7 @@ def law_decision(request: Request) -> Answer:
     found = law_decision_of(request.db, request.path_args["id"])
     if found is None:
         raise ApiError(404, f"no case in the sessions read ({', '.join(sessions)}) names the law decision {request.path_args['id']!r}")
-    return Answer({**found, "sessions_read": sessions}, ("storting_case_decision", "storting_case", "storting_vote"), statements=ASSERTED, caveats=(LAW_CASES_ARE, ORIGIN_IS))
+    return Answer({**found, "sessions_read": sessions}, law_decision_tables(request.db), statements=ASSERTED, caveats=(LAW_CASES_ARE, ORIGIN_IS))
 
 
 MARKING_ROW = ('SELECT m.section_id, m.act_id, m.change, m.paths, m.in_note, d.title AS act_title, d.short_title AS act_short_title '
@@ -2436,6 +2482,12 @@ NORWEGIAN: dict[str, str] = {
                     "Stortinget gir trinnet. En votering er bare tall: hvem som stemte hva, er ikke lest. Der Stortinget ikke oppgir tall for en "
                     "votering, vises ingen; det leses verken som ingen eller som alle. Høringen før forslaget er ikke med, og heller ikke "
                     "teksten i noe dokument."),
+    HEARINGS_ARE: ("Titler, frister og omtaler er kildenes egne: Stortingets datatjeneste for komiteenes høringer i sesjonene som er nevnt, og RSS-strømmen fra regjeringen.no "
+                   "for de 100 nyeste høringene fra departementene. Strømmen leses bare når nettstedets robots.txt svarer og tillater det; ellers er departementenes høringer ikke med. Strømmen har ingen frist: den står på høringens egen side. Høringer fra direktorater og andre organer er "
+                   "ikke med. Hvem som har deltatt eller svart, er ikke lest."),
+    HEARINGS_READING: ("Om en høring kan angå kommuner, er prosjektets egen leting etter ord i tittelen og omtalen: ord som nevner kommuner, ord for en tjeneste i prosjektets utkast "
+                       "til liste, og navn på lover der prosjektets lesere har merket minst ti paragrafer som kan gi kommuner en plikt. Ingen har gått gjennom det, og det er ikke "
+                       "målt hvor ofte det stemmer. Titler er korte: en høring uten treff kan likevel angå kommuner."),
     SERVICE_AREAS_ARE: ("Et tjenesteområde er en gruppe tjenester kommunen yter, som barnehage eller barnevern. Koblingen fra en paragraf til et "
                         "tjenesteområde er skrevet av dette prosjektet: paragrafen som setter opp tjenesten, og aldersgruppen den er for. Ingen som "
                         "kjenner fagfeltet, har gått gjennom koblingene; hver av dem er et utkast en person må vurdere. Et tjenesteområde hviler på "
@@ -2582,6 +2634,8 @@ NORWEGIAN_SHORT: dict[str, str] = {
     SCREENING_OVERLAP: "Forskrifter med hjemmel inngår også i dokumentene som viser hit; tallene kan ikke legges sammen.",
     SCREENING_LIMITS: "Tellingene ser blant annet ikke rundskriv, rettsavgjørelser, lokale forskrifter eller hva pliktene koster.",
     ORIGIN_IS: "Opphavet er Lovdatas opplysning; at den mangler før 2001, betyr ikke at loven manglet vedtak.",
+    HEARINGS_ARE: "Høringene er fra Stortinget og, når nettstedet tillater det, regjeringen.no; departementenes frister er ikke med.",
+    HEARINGS_READING: "Merket «kan angå kommuner» er prosjektets egen leting etter ord, ikke validert, og en høring uten merket kan også gjelde.",
     LAW_CASES_ARE: "Bare sesjonene som er lest, er med; voteringer er bare tall, uten hvem som stemte hva.",
     SERVICE_AREAS_ARE: "Koblingen fra paragraf til tjenesteområde er prosjektets utkast, som ingen fagkyndig har gått gjennom.",
     FORECAST_IS: "Framskrevet kostnad er prosjektets utregning, ikke en prognose; et lavere tall er ingen innsparing.",
@@ -2714,7 +2768,9 @@ ROUTES: tuple[Route, ...] = (
     Route("/v1/law-decisions", "The law decisions named by the cases of the sessions read from Stortinget, newest first (value case 8)", law_decisions, PAGING,
           ("storting_case_decision", "storting_case")),
     Route("/v1/law-decisions/{id}", "One law decision from proposal to vote: the act, the case, its documents, events and votes (value case 8)", law_decision, (),
-          ("storting_case_decision", "storting_case", "storting_vote")),
+          ("storting_case_decision", "storting_case", "storting_vote", "storting_hearing")),
+    Route("/v1/hearings", "Hearings of Stortinget's committees by deadline and the ministries' newest consultations, with what may concern kommuner (value case 8, issue #162)", hearings, (),
+          ("storting_hearing", "ministry_consultation")),
     Route("/v1/documents/{id}/origin", "Where a law came from: the proposal, the recommendation and Stortinget's law decision, for laws announced from 2001 on (value case 4)", document_origin, (), ("act_origin", "document")),
     Route("/v1/sections/{id}/eu-acts", "The EU acts linked from inside a section, one row per act", section_eu_acts, (), ("eu_act_mention",)),
     Route("/v1/sections/{id}/refers-to", "What a section refers to", section_refers_to,

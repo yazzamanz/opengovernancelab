@@ -140,7 +140,7 @@ def test_the_build_script_reads_lovtidends_in_force_decrees_from_the_packs_it_ha
 
 # --- the sources are asked beside the rest (issue #432) -------------------------------------------------------------------
 
-ASKED = ("stortinget law-cases", "oppgaveregisteret forms", "kor duties", "public_services fdk", "ssb_pxweb population",
+ASKED = ("stortinget hearings", "stortinget law-cases", "oppgaveregisteret forms", "kor duties", "public_services fdk", "ssb_pxweb population",
          "ssb_pxweb service-users", "ssb_pxweb accounts", "ssb_pxweb function-totals", "ssb_pxweb duty-indicators", "helsedirektoratet commentaries",
          "public_services regelide")
 
@@ -154,13 +154,15 @@ echo "start $what" >> "$CALLS"
 if [ "$what" = "build_corpus_graph.py" ]; then sleep "${GRAPH_TAKES:-0.1}"; if [ "$what" = "$FAILS" ]; then exit 2; fi; fi
 if [ "$what" = "ogl_publish build" ]; then echo "$*" > "$CALLS.build"; fi
 case "$2" in
-  stortinget|oppgaveregisteret|kor|public_services|ssb_pxweb|helsedirektoratet)
+  stortinget|regjeringen|oppgaveregisteret|kor|public_services|ssb_pxweb|helsedirektoratet)
     if [ "$what" = "$FAILS" ]; then echo "a stand-in failure of $what"; exit 2; fi
     sleep "${SOURCE_TAKES:-0.2}" ;;
   ogl_publish) exit 7 ;;
 esac
 while [ $# -gt 0 ]; do if [ "$1" = "--out" ]; then out="$2"; fi; shift; done
 case "$what" in
+  "stortinget hearings") echo "{}" > "$out/stortinget_hearing_list_2026-2027.jsonl" ;;
+  "regjeringen consultation-feed") echo "{}" > "$out/consultation_feed.jsonl" ;;
   "stortinget law-cases") echo "{}" > "$out/stortinget_law_cases_2026-2027.jsonl" ;;
   "oppgaveregisteret forms") echo "{}" > "$out/oppgaveregisteret_forms.jsonl" ;;
   "kor duties") echo "{}" > "$out/kor_duties.jsonl" ;;
@@ -227,7 +229,7 @@ def test_the_sources_are_asked_while_the_law_graph_is_made_and_all_are_there_bef
 def test_no_publisher_is_asked_for_two_things_at_once(tmp_path):
     _, calls = _recorded(tmp_path)
     # KOR reads its licence in Felles datakatalog, and Oppgaveregisteret and KOR are both Brønnøysundregistrene's.
-    for group in (("oppgaveregisteret", "kor", "public_services"), ("ssb_pxweb",), ("stortinget",), ("helsedirektoratet",)):
+    for group in (("oppgaveregisteret", "kor", "public_services"), ("ssb_pxweb",), ("stortinget",), ("regjeringen",), ("helsedirektoratet",)):
         open_now = 0
         for call in calls:
             when, what = call.split(" ", 1)
@@ -275,8 +277,17 @@ def test_a_pack_that_cannot_be_fetched_is_named_in_the_last_line(tmp_path):
 @needs_bash
 def test_a_build_that_stops_for_another_reason_blames_no_source(tmp_path):
     run, calls = _recorded(tmp_path, fails="build_corpus_graph.py", SOURCE_TAKES="20")  # the sources are still being asked, and are ended with the build
-    assert run.returncode == 2 and "start stortinget law-cases" in calls and "end stortinget law-cases" not in calls
+    assert run.returncode == 2 and "start stortinget hearings" in calls and "end stortinget hearings" not in calls
     assert run.stderr.splitlines()[-1].startswith('build stopped: step "law graph", exit code 2, most memory used ') and "because of a source" not in run.stderr
+
+
+@needs_bash
+def test_a_night_without_the_feed_of_the_ministries_goes_on_with_an_empty_file_and_says_so(tmp_path):
+    """The one source the build can do without: regjeringen.no may refuse, and the page then says that it could not be read (issue #121)."""
+    run, calls = _recorded(tmp_path, fails="regjeringen consultation-feed")
+    assert run.returncode == 7 and "start ogl_publish build" in calls, run.stderr
+    assert "page goes out without the ministries' consultations" in run.stderr and "a stand-in failure of regjeringen" in run.stderr
+    assert (tmp_path / "work" / "hearings" / "consultation_feed.jsonl").read_text("utf-8") == ""
 
 
 @needs_bash
