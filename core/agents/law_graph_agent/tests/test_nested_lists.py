@@ -85,6 +85,15 @@ def test_a_heading_in_a_point_is_a_line_of_its_own():
     assert paragraphs(article(body), "section:2001-01-01-1:paragraf-1") == [("punkt:8.", "Innberetning"), ("punkt", "Kommunen skal melde fra.")]
 
 
+def test_each_ledd_in_a_point_is_a_line_and_only_the_first_has_the_number():
+    """As in forskrift 1987-01-05-2 § 3 b (issue #500). The cells of a table stay on one line."""
+    cells = "<table><tr><td>" + p("Vekt") + "</td><td>" + p("10") + "</td></tr></table>"
+    body = "<ol>" + li("b.", p("Innberetning") + p("Kommunen skal melde fra om:<ol>" + li("1.", p("feil") + p("mangler")) + "</ol>") + p("Satser: " + cells)) + "</ol>"
+    points = [("punkt:b.", "Innberetning"), ("punkt", "Kommunen skal melde fra om:"), ("punkt:1.", "feil"), ("punkt", "mangler"), ("punkt", "Satser: Vekt 10")]
+    assert paragraphs(article(body), "section:2001-01-01-1:paragraf-1") == points
+    assert paragraphs(article(p("Følgende:" + body)), "section:2001-01-01-1:paragraf-1") == [("ledd", "Følgende:"), *points]
+
+
 def kinds_and_openings(pack: Path, member: str, section: str) -> list[tuple[str, str]]:
     graph = parse_law_html(_load_member(pack, member), source=member)
     return [(n["kind"], " ".join(n["text"].split()[:5])) for n in graph["nodes"] if n["type"] == "paragraph" and n["section_id"] == section]

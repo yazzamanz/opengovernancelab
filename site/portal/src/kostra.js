@@ -17,7 +17,7 @@ function kostraItem(r) {
   return el("li", {}, el("strong", {}, r.code + " " + r.label),
     kostraFigure("Netto driftsutgifter", r, "net_operating_expenditure"), kostraFigure("Brutto driftsutgifter", r, "gross_operating_expenditure"),
     r.kind === "group" ? null : r.service_types.length
-      ? el("div", {}, "Tjenestetyper som nevner funksjonen: ", r.service_types.flatMap((t, i) => [i ? ", " : "", link("service-type/" + enc(t.id), t.label || t.id)]), " ", notReviewed())
+      ? el("div", {}, "Tjenestetyper som nevner funksjonen: ", r.service_types.flatMap((t, i) => [i ? ", " : "", link("service-type/" + enc(t.id), t.label || t.id)]), " ", typesByAi(r.service_types))
       : el("div", { class: "soft" }, "Tjenestetype: ikke beskrevet ennå."));
 }
 async function kostraFunctionsView(shown) {

@@ -9,7 +9,9 @@ from __future__ import annotations
 import os
 import re
 import shutil
+import signal
 import subprocess
+import time
 from pathlib import Path
 
 import pytest
@@ -81,6 +83,12 @@ def test_the_build_script_passes_every_input_the_build_takes():
     assert not missing, f"the build script does not pass {missing}"
 
 
+def _draft_files() -> list[Path]:
+    """Every file of drafts a model wrote that the repository holds: those named so, and all in core/publish/drafts."""
+    core = SCRIPT.parents[1] / "core"
+    return sorted({*core.rglob("*model_drafts.jsonl"), *(core / "publish" / "drafts").glob("*.jsonl")})
+
+
 def test_every_file_of_drafts_in_the_repository_reaches_the_build_in_one_file(tmp_path):
     """The option takes one file, and given twice the last would win without a word: the other texts would be gone from the site."""
     import json
@@ -90,9 +98,16 @@ def test_every_file_of_drafts_in_the_repository_reaches_the_build_in_one_file(tm
     (join,) = [line for line in script.splitlines() if line.endswith('> "$WORK/model_drafts.jsonl"')]
     subprocess.run(["bash", "-c", join], cwd=root, env={**os.environ, "WORK": str(tmp_path)}, check=True)
     joined = [json.loads(line) for line in (tmp_path / "model_drafts.jsonl").read_text("utf-8").splitlines()]
-    files = sorted((root / "core").rglob("*model_drafts.jsonl"))
+    files = _draft_files()
     assert len(files) >= 2 and sorted(d["id"] for d in joined) == sorted(json.loads(line)["id"] for f in files for line in f.read_text("utf-8").splitlines())
-    assert {"description", "decision_sheet"} <= {d["kind"] for d in joined}
+    assert {"description", "decision_sheet", "service_type"} <= {d["kind"] for d in joined}
+
+
+def test_the_build_script_looks_up_the_service_types_from_the_file_of_drafts():
+    """Issue #495: the list of services is a model's draft, so the step that looks up its sections is given it by the option, and nothing else reads it."""
+    script = SCRIPT.read_text("utf-8")
+    (line,) = [x for x in script.splitlines() if "-m ogl_ontology.services" in x]
+    assert "--model-drafts core/publish/drafts/service_types.jsonl" in line
 
 
 def test_the_build_script_runs_the_helsedirektoratet_connector_before_the_build():
@@ -171,7 +186,7 @@ def _recorded(tmp_path, fails: str = "", packs: bool = True, **more: str) -> tup
     python.chmod(0o755)
     folders = {name: tmp_path / name for name in ("packs", "lovtidend", "publishers")}
     for folder in folders.values():
-        folder.mkdir()
+        folder.mkdir(exist_ok=True)
     for pack in ("gjeldende-lover", "gjeldende-sentrale-forskrifter") if packs else ():
         (folders["packs"] / f"{pack}.tar.bz2").write_bytes(b"not a pack")
     (folders["lovtidend"] / "lovtidend-avd1-2026.tar.bz2").write_bytes(b"not a pack")
@@ -180,11 +195,11 @@ def _recorded(tmp_path, fails: str = "", packs: bool = True, **more: str) -> tup
            **{f"OGL_{name.upper()}_DIR": str(folder) for name, folder in folders.items()}}
     # No dist/ of this checkout is touched: the script is run from a folder of its own.
     place = tmp_path / "checkout" / "scripts"
-    place.mkdir(parents=True)
+    place.mkdir(parents=True, exist_ok=True)
     shutil.copy(SCRIPT, place)
-    for drafts in (SCRIPT.parents[1] / "core").rglob("*model_drafts.jsonl"):  # the script joins them; a checkout has them
+    for drafts in _draft_files():  # the script joins them; a checkout has them
         copy = place.parent / drafts.relative_to(SCRIPT.parents[1])
-        copy.parent.mkdir(parents=True)
+        copy.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(drafts, copy)
     run = subprocess.run(["bash", str(place / SCRIPT.name)], env=env, capture_output=True, text=True, timeout=60)
     return run, calls.read_text("utf-8").splitlines()
@@ -284,6 +299,8 @@ def test_a_guide_page_that_cannot_be_read_does_not_stop_the_build_and_the_log_sa
     ({"memory.peak": "1048576", "memory.max": "max", "memory.events": "oom_kill 0\n"}, "most memory used 1 MB (no limit known), processes ended for lack of memory: 0"),
     ({"memory/memory.max_usage_in_bytes": "2097152", "memory/memory.limit_in_bytes": "4194304", "memory/memory.oom_control": "under_oom 0\noom_kill 3\n"},
      "most memory used 2 MB (limit 4 MB), processes ended for lack of memory: 3"),
+    ({"memory/memory.max_usage_in_bytes": "2097152", "memory/memory.limit_in_bytes": "9223372036854771712"},
+     "most memory used 2 MB (no limit known), processes ended for lack of memory: not known"),
     ({}, "most memory used not known (no limit known), processes ended for lack of memory: not known"),
 ])
 def test_the_last_line_says_what_the_container_says_of_its_memory(tmp_path, files, said):
@@ -305,3 +322,39 @@ def test_helsedirektoratets_comments_of_an_earlier_build_are_kept_only_with_a_st
                          env={**os.environ, "PYTHON": "echo", "HDDIR": str(tmp_path), "WORK": str(tmp_path), "STORE": "/kept" if store else ""})
     asked = run.stdout.splitlines()[0]
     assert "helsedirektoratet commentaries" in asked and ("--last-good /kept/helsedirektoratet" in asked) is store
+
+
+@needs_bash
+def test_a_second_run_in_the_same_work_folder_does_not_show_what_the_first_ones_requests_said(tmp_path):
+    _recorded(tmp_path)
+    for job, line in (("stortinget", "[store] stortinget: asked, nothing is kept"), ("helsedirektoratet", "[comments] from the first run")):
+        with (tmp_path / "work" / f"{job}.log").open("a", encoding="utf-8") as log:
+            log.write(line + "\n")
+    (tmp_path / "calls").unlink()
+    run, calls = _recorded(tmp_path)
+    assert run.returncode == 7 and "start stortinget law-cases" not in calls  # its files are there from the first run
+    assert "[store] stortinget:" not in run.stdout and "[comments]" not in run.stdout
+
+
+@needs_bash
+@pytest.mark.parametrize("sent, code", [(signal.SIGTERM, 143), (signal.SIGHUP, 129)])
+def test_a_build_that_is_ended_from_outside_still_writes_its_last_line(tmp_path, monkeypatch, sent, code):
+    def end_it(command, env, timeout, **_):
+        # Bash cannot trap a signal that was ignored when it started, and under nohup SIGHUP is: the script is started as Netlify would.
+        script = subprocess.Popen(command, env=env, text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, start_new_session=True,
+                                  preexec_fn=lambda: signal.signal(sent, signal.SIG_DFL))
+        calls = Path(env["CALLS"])
+        for _ in range(200):
+            if calls.exists() and "start build_corpus_graph.py" in calls.read_text("utf-8"):
+                break
+            time.sleep(0.05)
+        else:
+            os.killpg(script.pid, signal.SIGKILL)
+            pytest.fail("the script did not come to the law graph in 10 seconds")
+        os.killpg(script.pid, sent)
+        out, err = script.communicate(timeout=timeout)
+        return subprocess.CompletedProcess(command, script.returncode, out, err)
+    monkeypatch.setattr(subprocess, "run", end_it)
+    run, _ = _recorded(tmp_path, GRAPH_TAKES="30")
+    assert run.returncode == code
+    assert run.stderr.splitlines()[-1].startswith(f'build stopped: step "law graph", exit code {code}, most memory used ')

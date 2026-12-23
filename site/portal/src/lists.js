@@ -104,6 +104,9 @@ async function formsView(outside, narrowed) {
 
 // ---- duty candidates (value case 9): sections whose words may put a duty on a kommune. A draft; no row is reviewed ----
 const notReviewed = () => el("span", { class: "tag warn merke-ikke-validert" }, "Ikke validert");
+// Which model wrote these service types, and on which day, each pair once (AGENTS.md rule 4, issue #495). It stands beside "Ikke validert".
+const aiWrote = rows => [...new Set(rows.filter(r => r && r.generated_by).map(r => r.generated_by.model + " " + r.generated_by.version + ", " + day(r.drafted)))].join("; ");
+const typesByAi = (rows, what = "Skrevet") => { const by = aiWrote(rows); return [notReviewed(), by ? el("span", { class: "soft" }, " " + what + " av KI (" + by + ").") : null]; };
 // From a draft to the form, with the kind set: a person who knows the field says what is right and what is not. No account is needed.
 const reviewIt = () => el("p", { class: "not-in-note" }, "Kjenner du fagfeltet? ", el("a", { href: "#feedback", onclick: () => { const r = document.querySelector('#feedback-form input[value="vurdering"]'); if (r) r.checked = true; } }, "Si hva som stemmer og hva som ikke stemmer"),
   ". Det krever ingen konto. Skriv ikke navn; det du skriver, blir offentlig.");
@@ -310,7 +313,10 @@ function supervisionCaveats(body) {
     "En rad er en paragraf i en lov der et program har funnet ord som kan gi et statlig organ tilsyn eller en sanksjon (pålegg om retting, mulkt eller overtredelsesgebyr) som en kommune kan møte. Alle radene på denne siden nevner en kommune eller fylkeskommune, eller sier at kapittel 30 i kommuneloven gjelder. Programmet leser ordene og ikke noe annet.",
     "Ingen rad er validert, og ingen jurist har vurdert en eneste paragraf.",
     "Målt 22. desember 2026, for versjon 1 av programmet: To KI-økter leste de 26 paragrafene som da nevnte en kommune, hver for seg, og fant at myndigheten stemte i alle 26. Den ene økten hadde skrevet programmet og sett de fleste på forhånd; for den er dette ikke en prøve på ukjente paragrafer. At radene stemmer, viser ikke at listen er fullstendig.",
-    ...body.caveats_nb.slice(-1)] });
+    ...body.caveats_nb.slice(-1)],
+    // The short forms of the page's own three (issue #415), and the API's own for the last. The box shows the first two.
+    caveats_nb_short: Array.isArray(body.caveats_nb_short) && body.caveats_nb_short.length === body.caveats_nb.length ? ["Et program har lett etter ord som kan gi staten tilsyn med, eller sanksjoner mot, en kommune.", "Ingen rad er validert, og ingen jurist har vurdert paragrafene.",
+      "At radene stemmer, viser ikke at listen er fullstendig.", ...body.caveats_nb_short.slice(-1)] : undefined });
 }
 async function supervisionView() {
   const [body, general] = await Promise.all([api("/supervision-powers", { over: "kommune", limit: 200 }), api("/supervision-powers", { over: "law", limit: 1 })]);

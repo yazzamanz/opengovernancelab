@@ -304,6 +304,9 @@ def build_corpus_graph(laws_pack: Path, forskrift_pack: Path, workers: int = 1) 
             # Sections where the parser's own comparison with the file found a word that is not in the text (issue #488).
             # scripts/check_graph.py stops a build when there is one.
             "sections_with_words_left_out": [section for _, g in parsed for section in g["meta"]["sections_with_words_left_out"]],
+            # Documents where a word outside the sections is in no outside_text node (issue #515). check_graph.py stops a build on one.
+            "documents_with_outside_text_left_out": [str(next(n["id"] for n in g["nodes"] if n["type"] in {"law", "forskrift"}))
+                                                     for _, g in parsed if g["meta"]["outside_text_left_out"]],
             "files_left_out_count": len(left_out),
             "same_document_id": same_id,
             "files_left_out_for_same_document_id": len(dropped),
