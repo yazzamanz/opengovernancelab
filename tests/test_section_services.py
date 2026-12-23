@@ -150,6 +150,9 @@ def test_users_the_service_area_above_shows_are_never_said_to_be_missing_below()
     shown = "(a => sectionCostBlock(sectionFigures(a.found, a.areas)))"
     said = text(render(shown, {"found": found, "areas": {"data": [{"cost_lines": [dict(users, functions=["254"])]}]}}))
     assert "Fagopplæring i arbeidslivet" in said and "Vi har ikke tall" not in said and "Brukertallene står under tjenesteområdet over." in said
+    counted = {"id": "ssb:count:x", "count": 37226, "words": "brukere med støttekontakt", "contents_label": "Brukarar", "part_label": None, "ssb_table": "11642", "year": "2025", "generated_by": {"model": "a", "version": "1"}, "drafted": "2026-12-22"}
+    both = text(render(shown, {"found": {"data": [dict(TIE, service=dict(SERVICE, counts=[counted]))], "caveats": []}, "areas": {"data": [{"cost_lines": [dict(users, functions=["254"])]}]}}))
+    assert "Flere brukertall står under tjenesteområdet over." in both and "Vi har ikke tall" not in both
     without = text(render(shown, {"found": FOUND, "areas": {"data": [{"cost_lines": [{"id": "cost:2", "functions": ["254"], "users": None}]}]}}))
     assert "Vi har ikke tall for antall brukere av disse tjenestene ennå." in without
     own = render(shown, {"found": found, "areas": None})
@@ -169,6 +172,8 @@ def test_the_page_names_what_it_did_not_find_in_one_line_and_shows_no_row_of_zer
 
 def test_the_overview_says_beside_the_amount_that_it_is_not_the_sections_and_names_no_kind_whose_answer_failed():
     assert '", for hele landet og ikke for paragrafen"' in SECTION
+    assert '", for hele tjenesten og ikke for paragrafen"' in SECTION and '"), for hele tjenesteområdet og ikke for paragrafen"' in SECTION   # QA on PR 560: a lone count read as the section's own
+    assert SECTION.count('i hele landet, ikke for paragrafen"') == 2      # the same where there are several
     assert "none: onSection && onDocument && !wholeForms ?" in SECTION      # both answers on forms are needed before none is said to be found
     assert "gitt med hjemmel i paragrafen" in SECTION
 
