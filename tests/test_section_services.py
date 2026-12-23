@@ -159,3 +159,9 @@ def test_the_words_about_services_and_what_is_missing_are_everyday_words():
     said = block + SECTION + "".join(NORWEGIAN[c] for c in (SECTION_SERVICES_ARE, SECTION_SERVICES_READ, SECTION_SERVICE_FIGURES))
     for jargon in ("est ut av", "lest inn", "er lest som"):
         assert jargon not in said
+
+
+def test_the_overview_counts_regel_ides_services_and_jumps_to_them():
+    """Issue #209's block on the section page is one entry in the overview too, marked, and its heading can take the focus."""
+    assert SECTION.count('target: "liste-regelide", mark: notReviewed') == 1
+    assert SECTION.count('id: "liste-regelide", tabindex: "-1"') == 1

@@ -8,7 +8,8 @@ The lines of a kind in ``OTHER_KINDS`` are left to the step that has a gate for 
 ``guard`` runs last in every build, with or without drafts: a table that carries ``generated_by`` is text or a value a
 model made, and only ``model_text`` may, so a later step cannot take model text past the gate. The exceptions are named
 one by one in ``NOT_THROUGH_THE_GATE``, each with why, and the contract lists the same tables: the tables of the accuracy
-count (issue #198), the decision sheets, which have a gate of their own (issue #464), and the ties beside a section.
+count (issue #198), the decision sheets, which have a gate of their own (issue #464), Regel-IDE's catalogue (issue #209) and
+the ties beside a section (issue #191).
 """
 
 from __future__ import annotations
@@ -56,6 +57,8 @@ NOT_THROUGH_THE_GATE: dict[str, str] = {
                         "steps/decisionsheet.py holds every row unreviewed, with model, version and the AI mark.",
     "section_service_tie": "a chapter or a document tied to a service (issue #191): ids and the law's own chapter titles, no sentence a model wrote. "
                            "steps/services.py holds every line and every row unreviewed, with model, version and day.",
+    "regelide_service": "another's published machine proposal that names no model (issue #209): held by \"regelide: every service is "
+                        "suggested, unreviewed and says what made it\"",
 }
 
 
