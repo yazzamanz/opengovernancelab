@@ -211,6 +211,13 @@ function announcedAt(href) {
   return m && Number(m[1]) >= 2001 && !NOT_IN_LOVTIDEND_FILES.includes(href) ? "https://lovdata.no/dokument/LTI/" + href : null;
 }
 const announced = (href, words) => { const at = announcedAt(href); return at ? outside(at, words) : words; };
+const OUR_READING = "Dette er vår lesning av loven, ikke en juridisk vurdering.";
+// The ground on which a text is reused when its publisher states no licence for it (issue #456). It is not the publisher's word.
+const REUSE_GROUNDS = {
+  "åndsverkloven § 14 første ledd; offentleglova § 7; åndsverkloven § 29": "uttalelser fra offentlige organer om hvordan loven brukes, er uten opphavsrett (åndsverkloven § 14), og dokumentene er åpne (offentleglova § 7)",
+  "offentleglova/vidarebruk": "dokumenter fra offentlige organer er åpne (offentleglova § 7)",
+  "åndsverkloven § 14": "lover, forskrifter og vedtak er uten opphavsrett (åndsverkloven § 14)",
+};
 const licenceNote = licence => { if (!licence) return "prosjektet har ikke funnet noen lisens fra utgiveren"; const m = /\((.*)\)\s*$/.exec(licence || ""); return (m && LICENCE_NOTES[m[1]]) || "ikke kontrollert av prosjektet"; };
 function foot(body, ...others) {
   const footer = document.getElementById("foot");
@@ -227,7 +234,7 @@ function foot(body, ...others) {
     el("p", {}, el("strong", {}, "Betaversjon. Lovgraf Norge er et privat initiativ og et åpent kildekodeprosjekt, ikke en tjeneste fra en offentlig myndighet.")),
     el("p", {}, "Lovdata endret sist lovene ", (dates.laws || "ukjent").slice(0, 10), " og forskriftene ", (dates.regulations || "ukjent").slice(0, 10),
        ". Lovdata endrer filene hver natt; denne siden følger ikke med før et nytt bygg er lagt ut. Bygg ", el("code", {}, body.build.id), "."),
-    ...[...new Set([body, ...others.filter(Boolean)].flatMap(b => b.provenance).map(p => JSON.stringify([p.attribution, sourcePage(p.source), p.licence_verified ? (p.licence || "ikke oppgitt") + " (bekreftet)." : (p.licence || "ikke oppgitt").replace(/\s*\(.*\)$/, "") + " (" + licenceNote(p.licence) + ")."])))]
+    ...[...new Set([body, ...others.filter(Boolean)].flatMap(b => b.provenance).map(p => JSON.stringify([p.attribution, sourcePage(p.source), p.licence_verified ? (p.licence || "ikke oppgitt") + " (bekreftet)." : (p.licence || "ikke oppgitt").replace(/\s*\(.*\)$/, "") + " (" + licenceNote(p.licence) + ")." + (REUSE_GROUNDS[p.reuse_basis] ? " Vi kan bruke innholdet fordi " + REUSE_GROUNDS[p.reuse_basis] + ". " + OUR_READING : "")])))]
       .map(line => JSON.parse(line)).map(([attribution, page, licence]) => el("p", {}, withTables(attribution), " Lisens: ", licence, page ? [" ", outside(page[2], "Åpne kilden: " + page[1]), "."] : null)));
 }
 function more(body, load) {
@@ -265,6 +272,7 @@ function dataTable(caption, columns, rows, options) {
     const pages = Math.max(1, Math.ceil(seen.length / TABLE_ROWS)); if (page >= pages) page = 0;
     body.replaceChildren(...seen.slice(page * TABLE_ROWS, (page + 1) * TABLE_ROWS).map(r => el("tr", {}, columns.map((c, i) =>
       el(i ? "td" : "th", { scope: i ? null : "row", class: c.number ? "num" : null, "data-head": i ? c.head : null }, c.cell ? c.cell(r) : c.number ? said(c.value(r) === null || c.value(r) === undefined ? null : number(c.value(r))) : said(c.value(r)))))));
+    body.setAttribute("data-rows", seen.length);   // all of them, also those on other pages of the table: the short note counts from it
     if (!seen.length) body.append(el("tr", {}, el("td", { colspan: columns.length }, o.empty || "Ingen rader passer.")));
     count.replaceChildren(number(seen.length) + " av " + number(o.of === undefined ? rows.length : o.of) + " rader");   // "of" is the whole list when the rows given are already a part of it
     pager.replaceChildren(...(pages > 1 ? [el("button", { type: "button", disabled: page === 0 ? "" : null, onclick: () => { page--; draw(); } }, "Forrige"),
