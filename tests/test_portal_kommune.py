@@ -60,10 +60,11 @@ def test_the_choice_of_kommune_stands_first_and_the_groups_are_folded(used: dict
 
 @needs_chrome
 def test_the_tile_for_the_services_is_in_plain_words_and_still_says_it_is_a_draft(used: dict):
-    """The owner's rule: no project jargon. "Lest ut av lovene" says how the list was made, not what it is."""
+    """The owner's rule: no project jargon. "Lest ut av" says how the list was made, and "pålegger" claims more than an
+    unvalidated list can carry (AGENTS.md rule 5)."""
     (tile,) = [t for t in used["start"]["tiles"] if t.startswith("Tjenester")]
-    assert tile.startswith("Tjenester som lovene pålegger kommunen") and "utkast, ikke validert" in tile
-    assert "Tjenester lest ut av lovene" not in LAB.read_text("utf-8")
+    assert tile.startswith("Tjenester knyttet til lovene") and "utkast, ikke validert" in tile
+    assert "lest ut av" not in tile.lower() and "pålegger" not in tile.lower()
 
 
 @needs_chrome
