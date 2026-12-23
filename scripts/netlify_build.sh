@@ -265,6 +265,20 @@ publishers=()
 [ ! -s "$PUBLISHERS/bufdir_statements.jsonl" ] || publishers+=(--bufdir-statements "$PUBLISHERS/bufdir_statements.jsonl")
 echo "$((${#publishers[@]} / 2)) of 5 sources go into the build"
 
+# What the outside links answered when they were last asked (issue #424). The build asks none of them: a weekly workflow
+# (.github/workflows/link-status.yml) does, and keeps one file on a release of this repository, which this step fetches.
+# An answer more than three weeks old is not used. With no file, or one that cannot be fetched or is not whole, the build
+# says nothing of its links and its log says so: the check only adds marks, and a day without them is better than a day
+# without new law data. However many links are dead, the build goes on.
+# Set OGL_LINKS_DIR to a folder that already holds link_status.jsonl to build without fetching it.
+step "what the outside links answered (the stored check)"
+LINKS="${OGL_LINKS_DIR:-$WORK/links}"
+if [ -z "${OGL_LINKS_DIR:-}" ]; then
+  "$PYTHON" scripts/link_status.py read --out "$LINKS" || echo "NO LINK CHECK IN THIS BUILD: the stored copy could not be read, so no link is marked" >&2
+fi
+links=()
+[ ! -s "$LINKS/link_status.jsonl" ] || links+=(--link-status "$LINKS/link_status.jsonl")
+
 # How often the graph is right (issue #198). The count was made once on a drawn sample and is kept in the repository with
 # the graph's answer of that day; this puts them side by side. It reads no pack and fetches nothing.
 step "how often the graph is right (the count kept in the repository)"
@@ -294,6 +308,7 @@ rm -rf "$WORK/builds" "$WORK/served" dist
   --kostra-functions "$SSBDIR/ssb_kostra_function_totals.jsonl" --kostra-indicators "$SSBDIR/ssb_duty_indicators.jsonl" \
   --rundskriv-comments "$HDDIR/helsedirektoratet_commentaries.jsonl" \
   ${publishers[@]+"${publishers[@]}"} \
+  ${links[@]+"${links[@]}"} \
   --graph-accuracy "$WORK/graph_accuracy.json" \
   --model-drafts core/publish/drafts/duty_finds.jsonl \
   --out "$WORK/builds" --publish
