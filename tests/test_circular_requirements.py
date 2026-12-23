@@ -192,6 +192,17 @@ def test_the_pages_reader_gives_what_the_api_gives(site):
         assert {k: answer["body"][k] for k in ("data", "caveats", "caveats_nb", "provenance", "statements")} == {k: theirs[k] for k in ("data", "caveats", "caveats_nb", "provenance", "statements")}
 
 
+@needs_node
+def test_two_requirements_of_one_circular_read_on_different_days_keep_their_own_day(tmp_path, monkeypatch, records):
+    """Found by the whole build when R-35 was brought up to today's edition: the export said the day once for the whole circular."""
+    build = built_with(tmp_path, monkeypatch, [reading(1, "circular"), reading(2, "circular", written_on="2026-12-23")])
+    database = load(build.write(tmp_path / "builds"), tmp_path / "served")
+    export(database, tmp_path / "dist")
+    route = f"/sections/{S1}/circular-requirements"
+    answers, _ = run_reader(tmp_path / "dist", [(route, {})])
+    assert [r["read_on"] for r in answers[0]["body"]["data"]] == ["2026-12-22", "2026-12-23"] and answers[0]["body"]["data"] == get(Api(database), "/v1" + route)["data"]
+
+
 def test_a_build_without_them_answers_404(tmp_path):
     api = Api(load(make_build(tmp_path).write(tmp_path / "builds"), tmp_path / "served"))
     assert {api.answer("GET", f"/v1/{of}/circular-requirements", "")[0] for of in (f"sections/{S1}", f"documents/{LAW}")} == {404}
