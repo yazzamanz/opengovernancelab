@@ -55,7 +55,7 @@ from ..build import Build
 from ..modeltext import REVIEW_STATUS, Sources, marking_faults
 from ..quoting import may_be_quoted
 from ..tables import Column, Table
-from .modeltext import INPUT as DRAFTS, drafts_of, files_with
+from .modeltext import INPUT as DRAFTS, drafts_of
 
 TYPES, CATALOGUE = "service_types", "catalogue_services"
 INPUTS = (TYPES, CATALOGUE)
@@ -385,13 +385,13 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
             "left_out_reason": entry.get("left_out"),
         })
     # What a model proposed comes only with the drafts. Without them there is no table, and nothing says that a chapter was looked at.
-    tie_lines = drafts_of(build, TIE_LINE)
+    tie_lines = drafts_of(build, TIE_LINE) if any(i.name == DRAFTS for i in build.inputs) else []
     broken = tie_faults(tie_lines, known)
     build.check_none("services: every tie a model proposed names its model and version, its day, known services and one place", broken)
     section_tie_rows, ties_gone = section_ties([] if broken else tie_lines, build.rows("section"), build.rows("chapter"), known,
                                               {(b["section_id"], b["service_type_id"]) for b in basis_rows if b["section_id"]})
     if tie_lines:
-        build.add(replace(SECTION_SERVICE_TIE, sources=(TYPES, *files_with(build, TIE_LINE))), section_tie_rows)
+        build.add(SECTION_SERVICE_TIE, section_tie_rows)
         build.check_none(TIES_MARKED, [f"{r['section_id']} {r['service_type_id']}" for r in section_tie_rows
                                        if (r["link_class"], r["review_status"]) != ("curated", "unreviewed") or r["via"] not in VIA or not r["drafted"]
                                        or not all(r["generated_by"].get(k) for k in ("model", "version"))])

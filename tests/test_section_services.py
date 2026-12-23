@@ -12,7 +12,7 @@ import pytest
 from ogl_ontology.services import load_draft
 from ogl_publish.api import NORWEGIAN, SECTION_SERVICE_FIGURES, SECTION_SERVICES_ARE, SECTION_SERVICES_READ, Api
 from ogl_publish.build import Build, Input
-from ogl_publish.steps.modeltext import drafts_of, files_with
+from ogl_publish.steps.modeltext import drafts_of
 from ogl_publish.steps import modeltext
 from ogl_publish.steps.services import section_ties, tie_faults
 from ogl_publish.store import load
@@ -81,14 +81,10 @@ def test_without_drafts_there_are_no_ties_and_the_answer_says_that_no_chapter_wa
     assert SECTION.count("services && services.page.through_chapters") == 2   # neither services nor cost is said to be missing then
 
 
-def test_ties_come_with_the_drafts_in_any_of_several_files_and_are_no_text_for_the_gate(tmp_path):
-    (tmp_path / "one.jsonl").write_text('{"id": "a", "kind": "answer"}\n', "utf-8")
-    (tmp_path / "two.jsonl").write_text(json.dumps(TIES[0]) + "\n", "utf-8")
-    names = modeltext.input_names(2)
-    build = Build([Input(name=n, path=str(tmp_path / f), source="d", licence="Apache-2.0", licence_verified=False, attribution="x") for n, f in zip(names, ("one.jsonl", "two.jsonl"))])
-    assert names == ["model_drafts", "model_drafts_2"]
+def test_the_ties_come_with_the_drafts_and_are_no_text_for_the_gate(tmp_path):
+    (tmp_path / "drafts.jsonl").write_text('{"id": "a", "kind": "answer"}\n' + json.dumps(TIES[0]) + "\n", "utf-8")
+    build = Build([Input(name=modeltext.INPUT, path=str(tmp_path / "drafts.jsonl"), source="d", licence="Apache-2.0", licence_verified=False, attribution="x")])
     assert drafts_of(build, "section_service_tie") == TIES and [d["id"] for d in drafts_of(build)] == ["a"]
-    assert files_with(build, "section_service_tie") == ("model_drafts_2",)   # the table names the file its rows are from
 
 
 def test_the_route_gives_the_sections_own_services_first_and_says_why_each_is_there(built):  # noqa: F811

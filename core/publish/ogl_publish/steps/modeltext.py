@@ -1,6 +1,6 @@
 """Stored drafts a model wrote, let into the build only through the gate in ``ogl_publish.modeltext`` (issue #256).
 
-The input is one or more files of drafts, one JSON object per line. No model is called: the drafts were written earlier. A draft
+The input is a file of drafts, one JSON object per line. No model is called: the drafts were written earlier. A draft
 that passes is one row of ``model_text``. A draft that fails one check is left out whole, and the build's notes give
 its id and the reasons, never its words. A draft that is not marked as rule 4 in AGENTS.md asks stops the build.
 The lines of a kind in ``OTHER_KINDS`` are left to the step that has a gate for them.
@@ -62,29 +62,11 @@ NOT_THROUGH_THE_GATE: dict[str, str] = {
 }
 
 
-def input_names(files: int) -> list[str]:
-    """The names of the inputs when the drafts come in that many files."""
-    return [INPUT if n == 1 else f"{INPUT}_{n}" for n in range(1, files + 1)]
-
-
 def drafts_of(build: Build, own: str | None = None) -> list[Any]:
-    """The lines of the files of drafts, read as one: those of the kind ``own``, or without it every line no other step takes. No line is in neither."""
-    return [line for lines in _by_file(build, own).values() for line in lines]
-
-
-def files_with(build: Build, own: str) -> tuple[str, ...]:
-    """The inputs that hold lines of the kind ``own``: the source of the table made from them, when there is more than one file."""
-    return tuple(name for name, lines in _by_file(build, own).items() if lines)
-
-
-def _by_file(build: Build, own: str | None) -> dict[str, list[Any]]:
-    found: dict[str, list[Any]] = {}
-    for i in build.inputs:
-        if i.name == INPUT or i.name.startswith(INPUT + "_"):
-            lines = [json.loads(line) for line in Path(i.path).read_text("utf-8").splitlines() if line.strip()]
-            kinds = [d.get("kind") if isinstance(d, dict) and isinstance(d.get("kind"), str) else None for d in lines]
-            found[i.name] = [d for d, kind in zip(lines, kinds, strict=True) if (kind == own if own else kind not in OTHER_KINDS)]
-    return found
+    """The lines of the file of drafts: those of the kind ``own``, or without it every line no other step takes. No line is in neither."""
+    lines = [json.loads(line) for line in Path(build.input(INPUT).path).read_text("utf-8").splitlines() if line.strip()]
+    kinds = [d.get("kind") if isinstance(d, dict) and isinstance(d.get("kind"), str) else None for d in lines]
+    return [d for d, kind in zip(lines, kinds, strict=True) if (kind == own if own else kind not in OTHER_KINDS)]
 
 
 def run(build: Build, options: Mapping[str, Any]) -> None:
