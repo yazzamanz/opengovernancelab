@@ -221,3 +221,11 @@ Also checked on this deploy: two acts with the same Lovvedtak (law:2025-04-25-13
 **What happened.** QA started `link-status` by hand right after merging #484. The workflow reads `data/outside_links.json` from the live site, but the deploy of the merge was not live yet. That address answered 404 and the run stopped at once. No site was asked and nothing was stored.
 
 **Check from now on.** Before starting a workflow that reads the live site, wait until the file it reads answers 200 and `data/build.json` names the new build. Then start the workflow.
+
+## 2026-12-23: the export grew past the 20 MB limit, and only a whole build shows it (#484)
+
+**What happened.** #484 passed its chain (3,067 tests) and GitHub's pytest, and QA merged it. The production deploy failed silently. Its Netlify preview had failed too, but the log needs a login. A whole `netlify_build.sh` run found the cause: `data/outside_links.json` would be 31.5 MB, and the export stops at 20 MB (`MAX_FILE_BYTES`). Tests use small fixtures, so they never reach the limit.
+
+**Check from now on.**
+- Before merging a PR that adds or grows an export file, look at its Netlify preview status. If it failed, run the whole `netlify_build.sh` here and read the last lines.
+- After each deploy, check that `data/build.json`'s build id has changed within 15 minutes. If it has not, the deploy failed.
