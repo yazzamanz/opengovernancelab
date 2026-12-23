@@ -9,6 +9,8 @@ the test cases of ``ogl_ontology.services.build_basis``.
 - **Every quote from a law or a regulation is looked up in this build**, word for word, in the section it names. A quote
   that is not there does not stop the build: the law has changed, or the draft was wrong. ``quotes_not_found`` lists it and
   the page says that the rule must be read again.
+- **Every sentence with a duty word in a section the basis quotes is looked for among its requirements.** One that is not
+  there is new or was missed; ``requirements_not_placed`` lists it, so that someone reads it and the rules are changed.
 - **A part that is missing is said to be missing.** Nothing is guessed to fill a gap, and the parts are not weighed or
   added to a score. A cost is the whole KOSTRA function's, never the service's own.
 """
@@ -19,7 +21,7 @@ from collections import Counter
 from collections.abc import Mapping
 from typing import Any
 
-from ogl_ontology.services.build_basis import check_basis, check_solutions, load_bases, load_solutions, quotes
+from ogl_ontology.services.build_basis import check_basis, check_solutions, duty_sentences, load_bases, load_solutions, quotes
 
 from ..build import Build
 from ..tables import Column, Table
@@ -41,6 +43,7 @@ SERVICE_BUILD_BASIS = Table(
         Column("basis", "json", description="the build basis; null when nobody has written one. With generated_by, and unreviewed"),
         Column("quotes", "integer", nullable=False, description="quotes from laws and regulations in the basis"),
         Column("quotes_not_found", "json", nullable=False, description="those that do not stand word for word in the section they name in this build"),
+        Column("requirements_not_placed", "json", nullable=False, description="sentences with a duty word, in the sections the basis quotes, that none of its requirements holds"),
         Column("review_status", nullable=False, description="unreviewed on every row; a hard check holds it there"),
     ))
 
@@ -105,15 +108,18 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     rows = []
     for id_, service in types.items():
         basis, own = bases.get(id_), list(dict.fromkeys(read_from.get(id_, [])))
-        sections, lost, cited = list(own), [], quotes(basis) if basis else []
+        sections, lost, quoted, cited = list(own), [], {}, quotes(basis) if basis else []
         for q in cited:
             places = by_number.get((q["document_id"], q["section"].replace(" ", "").lower()), [])
             # The number may stand more than once in a document (an annex starts again); the quote says which one is meant.
             at = next((p for p in places if q["quote"] in texts[p]), None)
             if at is None:
                 lost.append(q)
-            elif at not in sections:
+                continue
+            quoted.setdefault(at, []).append(" ".join(q["quote"].split()))
+            if at not in sections:
                 sections.append(at)
+        not_placed = [{"section_id": at, "sentence": s} for at, held in quoted.items() for s in duty_sentences(texts[at]) if not any(h in s or s in h for h in held)]
         regulations = sorted({d for s in own for d in issued.get(s, ())} | {stands_in[s] for s in own if stands_in[s].startswith("forskrift:")})
         functions = [{"code": c, "label": figures[c]["label"], "year": figures[c]["year"], "net_operating_expenditure": figures[c]["net_operating_expenditure"], "source_url": figures[c]["source_url"]}
                      for c in service["kostra_functions"] if c in figures and figures[c]["net_operating_expenditure"] is not None]
@@ -125,7 +131,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
                  "costs": _part(len(functions), "missing", "partly"),
                  "solutions": _part(sum(id_ in s["service_types"] for s in found["solutions"]), "none_found")}
         rows.append({"service_type_id": id_, "parts": [{"part": p, **parts[p]} for p in PARTS], "section_ids": sections, "regulation_ids": regulations, "functions": functions,
-                     "basis": basis, "quotes": len(cited), "quotes_not_found": lost, "review_status": "unreviewed"})
+                     "basis": basis, "quotes": len(cited), "quotes_not_found": lost, "requirements_not_placed": not_placed, "review_status": "unreviewed"})
     build.add(SERVICE_BUILD_BASIS, rows)
     solutions = _solution_rows(found)
     build.add(SERVICE_SOLUTION, solutions)
@@ -137,6 +143,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     build.check_none("build basis: every part is one the page knows", [r["service_type_id"] for r in rows if [p["part"] for p in r["parts"]] != list(PARTS) or any(p["state"] not in STATES for p in r["parts"])])
     build.notes["build_basis"] = {
         "service_types": len(rows), "with_a_build_basis": len(bases), "quotes": sum(r["quotes"] for r in rows), "quotes_not_found": sum(len(r["quotes_not_found"]) for r in rows),
+        "requirements": sum(len(r["basis"]["requirements"]) for r in rows if r["basis"]), "requirements_not_placed": sum(len(r["requirements_not_placed"]) for r in rows),
         "solutions": sum(r["place"] == "solution" for r in solutions), "service_types_with_a_solution": sum(any(p["part"] == "solutions" and p["count"] for p in r["parts"]) for r in rows),
         "with_guidance": sum(any(p["part"] == "guidance" and p["count"] for p in r["parts"]) for r in rows), "with_a_cost_figure": sum(bool(r["functions"]) for r in rows),
         "what_is_not_here": "a review by a person who knows the field; whether a solution is good or follows Norwegian rules; a cost for one service alone",

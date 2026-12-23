@@ -62,7 +62,8 @@
    "document": "LOV-2025-06-20-81",
    "read_on": "2026-12-22",
    "state": "not_in_force",
-   "state_note": "Vedtatt og ikke satt i kraft. Datoen er ikke fastsatt."
+   "state_note": "Vedtatt og ikke satt i kraft. Datoen er ikke fastsatt.",
+   "in_force_from": null
   },
   {
    "id": "skatteforvaltningsforskriften",
@@ -278,6 +279,69 @@
    "url": "https://digihelgeland.no/blogg/deling-av-data-samarbeid-gjenbruk-og-barekraft-i-skjonn-forening.7089.aspx",
    "read_on": "2026-12-22",
    "state": "current"
+  },
+  {
+   "id": "regjeringen-pris",
+   "title": "Finansiering av barnehager",
+   "publisher": "Kunnskapsdepartementet",
+   "kind": "guidance",
+   "url": "https://www.regjeringen.no/no/tema/familie-og-barn/barnehager/artikler/maksprisen-i-barnehagen/id2344788/",
+   "state": "current",
+   "read_on": "2026-12-22"
+  },
+  {
+   "id": "marker",
+   "title": "Barnehagepriser 2025, Marker kommune",
+   "publisher": "Marker kommune",
+   "kind": "local_practice",
+   "url": "https://www.marker.kommune.no/download/18.18046735197a1fc52275adf/1751878773777/Barnehagepriser%202025.pdf",
+   "state": "current",
+   "read_on": "2026-12-22"
+  },
+  {
+   "id": "ssb-sentralitet",
+   "title": "Standard for sentralitet 2020, koblet til kommuner per 1. januar 2024",
+   "publisher": "Statistisk sentralbyrå",
+   "kind": "statistics",
+   "url": "https://data.ssb.no/api/klass/v1/classifications/131/correspondsAt.json?targetClassificationId=128&date=2024-02-01",
+   "state": "current",
+   "read_on": "2026-12-22"
+  },
+  {
+   "id": "skatte-abc-tiltakssonen",
+   "title": "Skatte-ABC: tiltakssonen i Finnmark og Nord-Troms",
+   "publisher": "Skatteetaten",
+   "kind": "guidance",
+   "url": "https://www.skatteetaten.no/rettskilder/type/handboker/skatte-abc/gjeldende/t-12-tiltakssonen-i-finnmark-og-nord-troms/T-12.001/",
+   "state": "current",
+   "read_on": "2026-12-22"
+  },
+  {
+   "id": "fiks-spesifikasjon",
+   "title": "OpenAPI-spesifikasjon for beregning av skatte- og inntektsopplysninger",
+   "publisher": "KS Digital",
+   "kind": "api",
+   "url": "https://developers.fiks.ks.no/api/register-skatteoginntektsopplysninger-beregning-api-v1.json",
+   "state": "current",
+   "read_on": "2026-12-22"
+  },
+  {
+   "id": "eforvaltningsforskriften",
+   "title": "eForvaltningsforskriften",
+   "publisher": "Lovdata",
+   "kind": "regulation",
+   "document": "FOR-2004-06-25-988",
+   "read_on": "2026-12-22",
+   "state": "current"
+  },
+  {
+   "id": "domstolloven",
+   "title": "Domstolloven",
+   "publisher": "Lovdata",
+   "kind": "law",
+   "document": "LOV-1915-08-13-5",
+   "read_on": "2026-12-22",
+   "state": "current"
   }
  ],
  "terms": [
@@ -369,6 +433,21 @@
    "unit": "kroner",
    "values": [
     {
+     "value": 2910,
+     "from": "2018-08-01",
+     "to": "2018-12-31"
+    },
+    {
+     "value": 2990,
+     "from": "2019-01-01",
+     "to": "2019-07-31"
+    },
+    {
+     "value": 2000,
+     "from": "2024-08-01",
+     "to": "2025-07-31"
+    },
+    {
      "value": 1200,
      "from": "2025-08-01",
      "to": "2027-07-31"
@@ -381,6 +460,14 @@
    "basis": [
     {
      "source": "udir-side"
+    },
+    {
+     "source": "regjeringen-pris",
+     "note": "Satsen fra 1. august 2024."
+    },
+    {
+     "source": "udir-aarssum",
+     "note": "Satsene i 2018 og 2019. Årene imellom er ikke tatt med."
     }
    ]
   },
@@ -389,6 +476,11 @@
    "label": "Makspris per måned, sentralitet 5 og 6",
    "unit": "kroner",
    "values": [
+    {
+     "value": 1500,
+     "from": "2024-08-01",
+     "to": "2025-07-31"
+    },
     {
      "value": 700,
      "from": "2025-08-01",
@@ -402,6 +494,10 @@
    "basis": [
     {
      "source": "udir-side"
+    },
+    {
+     "source": "regjeringen-pris",
+     "note": "Satsen fra 1. august 2024."
     }
    ]
   },
@@ -412,13 +508,16 @@
    "values": [
     {
      "value": 0,
-     "from": "2025-08-01"
+     "from": "2024-08-01"
     }
    ],
    "basis": [
     {
      "source": "udir-side",
      "note": "Barnehage er gratis i tiltakssonen."
+    },
+    {
+     "source": "regjeringen-pris"
     }
    ]
   },
@@ -463,18 +562,37 @@
    "unit": "kroner per år",
    "values": [
     {
+     "value": 642700,
+     "from": "2024-08-01",
+     "to": "2025-07-31"
+    },
+    {
+     "value": 669050,
+     "from": "2025-08-01",
+     "to": "2026-07-31"
+    },
+    {
      "value": 692465,
      "from": "2026-08-01",
      "to": "2027-07-31"
     },
     {
      "value": 718780,
-     "from": "2027-08-01"
+     "from": "2027-08-01",
+     "to": "2028-07-31"
     }
    ],
    "basis": [
     {
      "source": "udir-side"
+    },
+    {
+     "source": "regjeringen-pris",
+     "note": "Grensene fra 2024 og 2025. Siden har en skrivefeil for 2025: «669 050 700»."
+    },
+    {
+     "source": "marker",
+     "note": "Bekrefter 669 050 kroner for 2025/2026."
     }
    ]
   },
@@ -630,7 +748,8 @@
     "R05",
     "R06",
     "R07",
-    "R08"
+    "R08",
+    "R21"
    ],
    "basis": [
     {
@@ -671,42 +790,58 @@
     {
      "source": "udir-annen-kommune"
     }
-   ]
+   ],
+   "control": {
+    "ask": "Er barnet folkeregistrert i kommunen som avgjorde saken?",
+    "evidence": [
+     "register_checked_on"
+    ]
+   }
   },
   {
    "id": "R02",
    "title": "Hvem inntekten regnes for",
    "kind": "condition",
    "decided_by": "system",
-   "text": "Ta med søkeren og ektefelle, registrert partner eller samboer. En samboer uten felles barn regnes med bare når de har bodd sammen i minst 12 av de siste 18 månedene.",
+   "text": "Ta med søkeren og ektefelle, registrert partner eller samboer. En samboer uten felles barn regnes med bare når de har bodd sammen i minst 12 av de siste 18 månedene. Tell månedene på søknadsdatoen (valg V6).",
    "basis": [
     {
      "source": "forskrift",
      "section": "3d",
      "quote": "Som samboere regnes to ugifte personer over 18 år som bor sammen, og som har bodd sammen i et ekteskapslignende forhold i minst 12 av de siste 18 månedene, eller har felles barn."
     }
-   ]
+   ],
+   "control": {
+    "ask": "Er bare de som skal være med, regnet med i husholdningen?",
+    "evidence": []
+   }
   },
   {
    "id": "R03",
    "title": "Delt bosted",
    "kind": "condition",
    "decided_by": "system",
-   "text": "Bor barnet fast hos begge foreldrene, brukes inntekten til husholdningen til den forelderen barnet har samme folkeregistrerte adresse som.",
+   "text": "Bor barnet fast hos begge foreldrene, brukes inntekten til husholdningen til den forelderen barnet har samme folkeregistrerte adresse som. Søker den andre forelderen, må saken til en saksbehandler, for da mangler riktig inntekt (valg V13).",
    "basis": [
     {
      "source": "forskrift",
      "section": "3d",
      "quote": "er det inntekten til husholdningen til den forelderen som har samme folkeregistrerte adresse som barnet som skal legges til grunn i vurderingene etter § 3b og § 3c"
     }
-   ]
+   ],
+   "control": {
+    "ask": "Bor barnet fast hos begge, er det inntekten på barnets registrerte adresse som er brukt?",
+    "evidence": [
+     "child_address_checked"
+    ]
+   }
   },
   {
    "id": "R04",
    "title": "Inntekten",
    "kind": "calculation",
    "decided_by": "system",
-   "text": "Legg sammen personinntekt og skattepliktig kapitalinntekt for hele husholdningen i det siste året. Trekk ikke fra utgifter.",
+   "text": "Legg sammen personinntekt og skattepliktig kapitalinntekt for hele husholdningen i kalenderåret før barnehageåret starter. For barnehageåret 2026/2027 er det 2025. Trekk ikke fra utgifter. Barnepensjon er ikke med fra inntektsåret 2024. Etterlønn og etterpensjon skal ikke regnes med når inntekten var under 1,5 ganger folketrygdens grunnbeløp da personen døde. Det må en saksbehandler se på. Vi har ikke funnet hvilken post i svaret fra Fiks som viser det, så søknaden spør.",
    "formula": "inntekt = sum(personinntekt + skattepliktig kapitalinntekt) for alle i husholdningen",
    "basis": [
     {
@@ -716,15 +851,29 @@
     },
     {
      "source": "udir-kapital"
+    },
+    {
+     "source": "udir-side",
+     "note": "For 2026/2027 bruker Udir inntekten i 2025."
+    },
+    {
+     "source": "ks-veileder",
+     "note": "Barnepensjon er tatt ut av Fiks fra inntektsåret 2024. Etterlønn og etterpensjon under 1,5 G skal ikke regnes med, og kommunen bør sjekke slike saker."
     }
-   ]
+   ],
+   "control": {
+    "ask": "Er inntekten fra riktig år, og er det som ikke er inntekt, holdt utenfor?",
+    "evidence": [
+     "income_year"
+    ]
+   }
   },
   {
    "id": "R05",
    "title": "Seks prosent av inntekten",
    "kind": "calculation",
    "decided_by": "system",
-   "text": "Er maksprisen for barnehageåret mer enn seks prosent av inntekten, settes prisen ned til seks prosent, fordelt på elleve måneder. Ellers betaler husholdningen barnehagens pris, høyst maksprisen.",
+   "text": "Er maksprisen for barnehageåret mer enn seks prosent av inntekten, settes prisen ned til seks prosent, fordelt på elleve måneder. Endres maksprisen i løpet av året, brukes summen av prisene i de elleve månedene. Ellers betaler husholdningen barnehagens pris, høyst maksprisen.",
    "formula": "grunnpris = min(barnehagens pris, makspris, inntekt × 0,06 / 11)",
    "basis": [
     {
@@ -739,14 +888,18 @@
      "source": "udir-aarssum",
      "note": "Når maksprisen endres i løpet av året, legges månedene sammen."
     }
-   ]
+   ],
+   "control": {
+    "ask": "Er prisen den laveste av maksprisen og seks prosent av inntekten?",
+    "evidence": []
+   }
   },
   {
    "id": "R06",
    "title": "Søskenmoderasjon etterpå",
    "kind": "calculation",
    "decided_by": "system",
-   "text": "Barn nummer to er det nest eldste i barnehage og betaler høyst 70 prosent av sin grunnpris. Barn nummer tre og yngre er gratis. Søsknene må bo fast sammen og gå i barnehager i samme kommune.",
+   "text": "Sorter barna etter fødselsdato, eldst først, uansett rekkefølge i søknaden. For tvillinger gjelder valg V11. Barn nummer to betaler høyst 70 prosent av sin grunnpris. Barn nummer tre og yngre er gratis. Søsknene må bo fast sammen og gå i barnehager i samme kommune. Stesøsken regnes ikke som søsken, så en husholdning kan ha to søskenflokker. To barn med minst én felles forelder er i samme flokk. Er barna ikke søsken alle sammen, avgjør en saksbehandler. Søskenmoderasjonen gjelder også uten søknad om lav inntekt.",
    "formula": "søskenpris = grunnpris × 1 (eldste), × 0,7 (nest eldste), × 0 (resten)",
    "basis": [
     {
@@ -762,15 +915,19 @@
      "source": "merknader",
      "quote": "Søskenmoderasjon etter forskriften § 3a første ledd trekkes fra foreldrebetalingen etter at maksimalprisen er redusert etter § 3b første ledd."
     }
-   ]
+   ],
+   "control": {
+    "ask": "Kom søskenmoderasjonen etter seks prosent, med eldste barn først?",
+    "evidence": []
+   }
   },
   {
    "id": "R07",
-   "title": "Gratis kjernetid til slutt",
+   "title": "Gratis kjernetid",
    "kind": "calculation",
    "decided_by": "system",
-   "text": "Er inntekten lavere enn Stortingets grense, trekkes 20 timer i uka fra prisen. Det gjelder fra 1. august i året barnet fyller to, og fram til skolestart. For en full plass regner Udir 25 av 45 timer.",
-   "formula": "pris = søskenpris × 25/45 når inntekt < inntektsgrensen og barnet fyller 2 år eller mer i året",
+   "text": "Er inntekten lavere enn Stortingets grense, trekkes 20 timer i uka fra prisen. Det gjelder fra 1. august i året barnet fyller to, og fram til skolestart. Et barn som fyller seks i året barnehageåret starter, begynner normalt på skolen i august. Er ikke utsatt skolestart bekreftet, går hele saken til en saksbehandler. Begynner barnet på skolen, tas det ut av søskenflokken, og de andre får ny rekkefølge. For en full plass regner Udir 25 av 45 timer. Er nedgangen i inntekten varig (R09), er det den nye inntekten som sammenlignes med grensen.",
+   "formula": "pris = søskenpris × 25/45 når inntekt < inntektsgrensen, og barnet fyller 2 til 5 år i året eller har utsatt skolestart",
    "basis": [
     {
      "source": "forskrift",
@@ -778,20 +935,55 @@
      "quote": "husholdningens samlede inntekter i det siste året er lavere enn inntektsgrensen fastsatt av Stortinget"
     },
     {
+     "source": "forskrift",
+     "section": "3c",
+     "quote": "det er en varig nedgang i husholdningens inntekter i inneværende år som gjør at husholdningens inntekter er lavere enn inntektsgrensen fastsatt av Stortinget"
+    },
+    {
      "source": "merknader",
      "quote": "skal kommunen trekke fra de 20 gratis timene fra foreldrebetalingen etter at redusert foreldrebetaling og søskenmoderasjon er trukket fra"
     },
     {
      "source": "udir-regneark"
+    },
+    {
+     "source": "udir-side",
+     "note": "Barn med utsatt skolestart har også rett til kjernetid."
     }
-   ]
+   ],
+   "control": {
+    "ask": "Er 20 timer trukket fra for hvert barn som har rett til det, og ikke for andre?",
+    "evidence": []
+   }
   },
   {
    "id": "R08",
-   "title": "Deltidsplass",
+   "title": "Deltidsplass som er gratis",
    "kind": "condition",
+   "decided_by": "system",
+   "text": "Er plassen på 20 timer eller mindre, og barnet har rett til kjernetid, er den gratis. En deltidsplass er også gratis når heltidsprisen blir null, for eksempel for barn nummer tre eller i tiltakssonen. Da trengs ingen lokal regel.",
+   "basis": [
+    {
+     "source": "merknader",
+     "quote": "Dersom noen av de som har rett på fritak for 20 timer velger å kun benytte de 20 timene, er tilbudet gratis."
+    },
+    {
+     "source": "forskrift",
+     "section": "3a",
+     "quote": "100 prosent reduksjon i foreldrebetaling for barn nummer 3 eller flere barn"
+    }
+   ],
+   "control": {
+    "ask": "Er en plass på 20 timer eller mindre gratis når barnet har rett til kjernetid?",
+    "evidence": []
+   }
+  },
+  {
+   "id": "R21",
+   "title": "Andre deltidsplasser",
+   "kind": "discretion",
    "decided_by": "person",
-   "text": "Er plassen på 20 timer eller mindre, og barnet har rett til kjernetid, er den gratis. For andre deltidsplasser skal prisen være lavere enn for heltid, men forskriften sier ikke hvor mye. Kommunen må ha en fast regel før et system kan regne den ut.",
+   "text": "Prisen for deltid skal være lavere enn for heltid, men forskriften sier ikke hvor mye. Regn først heltidsprisen etter R05, trekk så fra kjernetiden, og sett deretter prisen lavere etter kommunens egen regel. Har kommunen ingen fast regel, setter en saksbehandler prisen. Heltidsprisen etter R05 til R07 er taket. En prototype bruker valg V12.",
    "basis": [
     {
      "source": "forskrift",
@@ -800,20 +992,28 @@
     },
     {
      "source": "merknader",
-     "quote": "Dersom noen av de som har rett på fritak for 20 timer velger å kun benytte de 20 timene, er tilbudet gratis."
+     "quote": "Dette betyr at foreldrebetaling for et heldagstilbud etter § 3b først må beregnes, så må fritaket på 20 timer trekkes fra og deretter må foreldrebetalingen settes lavere, jf. § 2."
+    },
+    {
+     "source": "udir-side",
+     "note": "Kjernetid gjelder også for deltidsplasser."
     },
     {
      "source": "udir-deltid",
      "note": "Private eiere bestemmer selv prisen for deltid, og kommunen dekker hele reduksjonen."
     }
-   ]
+   ],
+   "control": {
+    "ask": "Satte et menneske prisen for deltid, eller brukte systemet en regel kommunen har vedtatt?",
+    "evidence": []
+   }
   },
   {
    "id": "R09",
    "title": "Varig nedgang i inntekten",
    "kind": "discretion",
    "decided_by": "person",
-   "text": "Har inntekten falt varig i år, brukes den nye, lavere inntekten. En saksbehandler vurderer om nedgangen er varig ut fra dokumentasjonen, og om det er mer sannsynlig enn ikke. En økning i inntekten er ikke en grunn til å endre vedtaket.",
+   "text": "Har inntekten falt varig i år, brukes den nye inntekten i både R05 og R07. Den nye inntekten må være lavere enn inntekten siste år, ellers brukes den gamle. Mangler den gamle, eller er den null (R10), regnes prisen av den nye. En saksbehandler vurderer om nedgangen er varig ut fra dokumentasjonen, og om det er mer sannsynlig enn ikke. Bergen ber om de tre siste lønnsslippene, vedtak fra Nav eller bekreftelse på studier. En økning i inntekten er ikke en grunn til å endre vedtaket.",
    "basis": [
     {
      "source": "forskrift",
@@ -826,15 +1026,25 @@
     },
     {
      "source": "udir-inntekt-opp"
+    },
+    {
+     "source": "bergen",
+     "note": "Eksempler på dokumentasjon. Lokal praksis, ikke et krav i forskriften."
     }
-   ]
+   ],
+   "control": {
+    "ask": "Vurderte et menneske om nedgangen er varig, og er dokumentasjonen nevnt?",
+    "evidence": [
+     "documentation"
+    ]
+   }
   },
   {
    "id": "R10",
    "title": "Når skattedata mangler",
    "kind": "duty",
    "decided_by": "person",
-   "text": "Kan ikke Skatteetaten levere tallene, og kommunen derfor ikke rekker å fatte vedtak før 1. august, skal kommunen be søkeren om siste skattemelding og inntekt som ikke er forhåndsutfylt. Nyankomne kan legge fram annen dokumentasjon. Ingen inntekt i svaret betyr ikke alltid at inntekten er null.",
+   "text": "Saken går til en saksbehandler når inntekten mangler for én eller flere i husholdningen, når summen for husholdningen er null kroner, eller når personen er skjermet i registeret. I svaret fra Fiks har hver person et stadie: OPPGJOER er skatteoppgjøret, UTKAST er skattemeldingen og kan brukes foreløpig, og UKJENT betyr at tall mangler. Null kan bety ingen inntekt, ny i landet uten skatteoppgjør, eller underskudd. Kan ikke Skatteetaten levere tallene, og kommunen derfor ikke rekker å fatte vedtak før 1. august, skal kommunen be søkeren om siste skattemelding og inntekt som ikke er forhåndsutfylt. Oppgir søkeren samtidig varig nedgang, kan prisen regnes av den nye inntekten, men en saksbehandler avgjør.",
    "basis": [
     {
      "source": "forskrift",
@@ -847,22 +1057,34 @@
     },
     {
      "source": "ks-veileder"
+    },
+    {
+     "source": "fiks-spesifikasjon",
+     "note": "Feltet skjermet betyr at Fiks ikke får skattedata om personen."
     }
-   ]
+   ],
+   "control": {
+    "ask": "Stoppet saken da inntekten manglet eller var null, i stedet for å gjette?",
+    "evidence": []
+   }
   },
   {
    "id": "R11",
    "title": "Når vedtaket gjelder fra",
    "kind": "deadline",
    "decided_by": "system",
-   "text": "Søknad før 1. august gir vedtak fra 1. august. Søknad etter 1. august gir vedtak fra første hele måned etter søknaden. Vedtaket gjelder ut barnehageåret.",
+   "text": "Søknad til og med 1. august gir vedtak fra 1. august (dagen selv er valg V3). Søknad etter 1. august gir vedtak fra første hele måned etter søknaden. En søknad 1. september gjelder altså fra 1. oktober. Vedtaket gjelder ut barnehageåret, til 31. juli. Er det ingen hel måned igjen, gjelder søknaden neste barnehageår.",
    "basis": [
     {
      "source": "forskrift",
      "section": "3d",
      "quote": "For søknader før 1. august, gjelder kommunens vedtak fra 1. august og ut barnehageåret. Søkes det etter 1. august gjelder vedtaket fra første hele måned etter søknadstidspunktet og ut barnehageåret."
     }
-   ]
+   ],
+   "control": {
+    "ask": "Er første dag riktig ut fra datoen søknaden kom?",
+    "evidence": []
+   }
   },
   {
    "id": "R12",
@@ -875,7 +1097,11 @@
      "source": "merknader",
      "quote": "Dersom årsaken til at det søkes etter 1. august er at kommunen ikke har informert om moderasjonsordningene, bør kommunene la moderasjonsvedtakene ha virkningstidspunkt fra 1. august og ut barnehageåret."
     }
-   ]
+   ],
+   "control": {
+    "ask": "Er det spurt om familien fikk vite om ordningen, når søknaden kom sent?",
+    "evidence": []
+   }
   },
   {
    "id": "R13",
@@ -889,21 +1115,31 @@
      "section": "3e",
      "quote": "kan kommunen innhente opplysninger som nevnt i første og andre ledd og fatte nye vedtak om moderasjon så lenge barnet går i barnehage"
     }
-   ]
+   ],
+   "control": {
+    "ask": "Ble det nye vedtaket laget uten at familien måtte søke på nytt?",
+    "evidence": [
+     "new_data_fetched_on"
+    ]
+   }
   },
   {
    "id": "R14",
    "title": "Automatisk vedtak",
    "kind": "condition",
    "decided_by": "system",
-   "text": "Et system kan fatte vedtaket når ingen av vilkårene krever skjønn, eller når utfallet er utvilsomt. R08, R09, R10 og R12 går til en saksbehandler.",
+   "text": "Et system kan fatte vedtaket når ingen av vilkårene krever skjønn, eller når utfallet er utvilsomt. R09, R10, R12, R17 og R21 går til en saksbehandler. Det gjør også R03 når feil forelder har søkt, R04 ved etterlønn eller etterpensjon, og R07 når et barn fyller seks og skolestarten ikke er avklart. Systemet kan vise prisen for de barna den kan regnes for, men hele vedtaket venter på saksbehandleren. Er prisen null uansett inntekt, som i tiltakssonen, er utfallet utvilsomt.",
    "basis": [
     {
      "source": "forskrift",
      "section": "3e",
      "quote": "Kommunen kan treffe vedtak om redusert foreldrebetaling og gratis kjernetid ved automatisert saksbehandling av personopplysninger. Avgjørelsen kan ikke bygge på skjønnsmessige vilkår, med mindre avgjørelsen er utvilsom."
     }
-   ]
+   ],
+   "control": {
+    "ask": "Avgjorde systemet bare saker uten skjønn?",
+    "evidence": []
+   }
   },
   {
    "id": "R15",
@@ -921,14 +1157,18 @@
     {
      "source": "udir-inntekt-opp"
     }
-   ]
+   ],
+   "control": {
+    "ask": "Sto vedtaket fast da inntekten økte?",
+    "evidence": []
+   }
   },
   {
    "id": "R16",
    "title": "Oppgjør med barnehageeieren",
    "kind": "duty",
    "decided_by": "system",
-   "text": "Kommunen dekker hele reduksjonen for eieren, også i private barnehager. Barnehagen trenger prisen, ikke inntekten.",
+   "text": "Kommunen dekker hele reduksjonen for eieren, også i private barnehager og også søskenmoderasjonen. Barnehagen trenger prisen, ikke inntekten.",
    "basis": [
     {
      "source": "forskrift",
@@ -938,26 +1178,37 @@
     {
      "source": "udir-deltid"
     }
-   ]
+   ],
+   "formula": "kommunen dekker = barnehagens pris for plassen, høyst maksprisen − det familien betaler",
+   "control": {
+    "ask": "Fikk barnehagen oppgjør for hele reduksjonen, uten å få vite inntekten?",
+    "evidence": [
+     "settlement_sent_on"
+    ]
+   }
   },
   {
    "id": "R17",
    "title": "Én plass per barn",
-   "kind": "condition",
-   "decided_by": "system",
-   "text": "Kommunen må bare gi reduksjon for én plass per barn, også i oppsigelsestiden når familien bytter barnehage.",
+   "kind": "discretion",
+   "decided_by": "person",
+   "text": "Kommunen må bare gi reduksjon for én plass per barn, også i oppsigelsestiden når familien bytter barnehage. Kilden sier ikke hvilken plass som skal ha reduksjonen, så en saksbehandler velger.",
    "basis": [
     {
      "source": "udir-to-plasser"
     }
-   ]
+   ],
+   "control": {
+    "ask": "Er det bare gitt reduksjon for én plass per barn?",
+    "evidence": []
+   }
   },
   {
    "id": "R18",
    "title": "Begrunnelse og melding",
    "kind": "duty",
    "decided_by": "system",
-   "text": "Søkeren får skriftlig melding med regler, tallene som er brukt, hvordan prisen er regnet ut, og hvordan man klager.",
+   "text": "Søkeren får skriftlig melding med regler, tallene som er brukt, hvordan prisen er regnet ut, og hvordan man klager. Hva brevet skal ha med, står i listen «Brevet».",
    "basis": [
     {
      "source": "forvaltningsloven",
@@ -969,7 +1220,13 @@
      "section": "27",
      "quote": "I underretningen skal videre gis opplysning om klageadgang, klagefrist, klageinstans og den nærmere fremgangsmåte ved klage"
     }
-   ]
+   ],
+   "control": {
+    "ask": "Har brevet regler, tall, utregning og klagerett?",
+    "evidence": [
+     "sent_on"
+    ]
+   }
   },
   {
    "id": "R19",
@@ -983,14 +1240,21 @@
      "section": "11a",
      "quote": "I saker som gjelder enkeltvedtak, skal det gis foreløpig svar etter annet ledd dersom en henvendelse ikke kan besvares i løpet av en måned etter at den er mottatt."
     }
-   ]
+   ],
+   "control": {
+    "ask": "Kom vedtaket eller et foreløpig svar innen en måned?",
+    "evidence": [
+     "done_on"
+    ],
+    "on_time": true
+   }
   },
   {
    "id": "R20",
    "title": "Klage",
    "kind": "deadline",
    "decided_by": "person",
-   "text": "Klagefristen er tre uker fra søkeren fikk vedtaket. En saksbehandler ser på saken på nytt. Etter Udirs svar fra 2017 er det kommunens egen klageinstans som avgjør klager på moderasjon.",
+   "text": "Klagefristen er tre uker fra søkeren fikk vedtaket. Et digitalt vedtak regnes som mottatt når det er gjort tilgjengelig og varselet er sendt. Fristen slutter på samme ukedag tre uker senere. Er det en lørdag, søndag eller helligdag, flyttes den til neste virkedag. En saksbehandler ser på saken på nytt. Hvem som avgjør klagen etterpå, er ikke avklart: forskriften nevner statsforvalteren, og Udir skrev i 2017 at det er kommunens egen klageinstans. Kommunens jurist må bestemme hvilken som skal stå i brevet.",
    "basis": [
     {
      "source": "forvaltningsloven",
@@ -999,7 +1263,795 @@
     },
     {
      "source": "udir-klage"
+    },
+    {
+     "source": "eforvaltningsforskriften",
+     "section": "11",
+     "quote": "begynner å løpe fra det tidspunktet enkeltvedtaket er gjort tilgjengelig for parten, og varsel om dette er sendt"
+    },
+    {
+     "source": "forvaltningsloven",
+     "section": "30",
+     "quote": "Fristen regnes overensstemmende med reglene i domstollovens"
+    },
+    {
+     "source": "domstolloven",
+     "section": "149",
+     "quote": "Ender en frist paa en lørdag, helgedag eller dag som etter lovgivningen er likestilt med helgedag forlenges fristen til den nærmest følgende virkedag."
     }
+   ],
+   "control": {
+    "ask": "Er klagefristen riktig, og ble klagen vurdert av et menneske?",
+    "evidence": [
+     "deadline_in_letter"
+    ]
+   }
+  },
+  {
+   "id": "R22",
+   "title": "Saken skal være godt opplyst",
+   "kind": "duty",
+   "decided_by": "person",
+   "text": "Kommunen skal ha det den trenger før den bestemmer noe. Får den opplysninger om søkeren fra andre, skal søkeren som hovedregel få se dem og svare. Systemet viser hva som er hentet, hvor det kom fra og hva som mangler. Et menneske avgjør om det er nok når noe er uklart.",
+   "basis": [
+    {
+     "source": "forvaltningsloven",
+     "section": "17",
+     "quote": "Forvaltningsorganet skal påse at saken er så godt opplyst som mulig før vedtak treffes."
+    }
+   ],
+   "control": {
+    "ask": "Viser loggen hvor hver opplysning kom fra, og når?",
+    "evidence": [
+     "facts_complete"
+    ]
+   }
+  },
+  {
+   "id": "R23",
+   "title": "Veiled den som søker",
+   "kind": "duty",
+   "decided_by": "system",
+   "text": "Forklar reglene, hva som trengs og hva søkeren har rett til, på et språk folk forstår. Oppgi hvem som kan svare på spørsmål. Har noen kommet til feil kommune eller etat, vis dem til den rette.",
+   "basis": [
+    {
+     "source": "forvaltningsloven",
+     "section": "11",
+     "quote": "plikter forvaltningsorganet innen sitt sakområde å gi veiledning"
+    }
+   ],
+   "control": {
+    "ask": "Fikk søkeren vite hvem som kan svare, og ble en sak på feil sted vist videre?",
+    "evidence": [
+     "contact_given"
+    ]
+   }
+  },
+  {
+   "id": "R24",
+   "title": "Vis reglene bak hvert svar",
+   "kind": "duty",
+   "decided_by": "system",
+   "text": "Hver sak skal ha en samsvarslogg: reglene som er brukt, paragrafene bak dem, opplysningene, regnestykket og hvem som avgjorde. Loven krever at vedtaket viser til reglene og fakta. At det gjøres som en logg som et annet system kan kontrollere, er KI-ens forslag. Den nye forvaltningsloven, som ikke er i kraft ennå, vil kreve at reglene i automatiske systemer dokumenteres og offentliggjøres.",
+   "basis": [
+    {
+     "source": "forvaltningsloven",
+     "section": "25",
+     "quote": "I begrunnelsen skal vises til de regler vedtaket bygger på"
+    },
+    {
+     "source": "ny-forvaltningslov",
+     "section": "13",
+     "quote": "Forvaltningsorganet skal dokumentere det rettslige innholdet i automatiserte saksbehandlingssystemer."
+    }
+   ],
+   "control": {
+    "ask": "Viser saken til riktig regel, paragraf og versjon for hvert steg, og kan svaret regnes ut på nytt?",
+    "evidence": [
+     "decision_text"
+    ]
+   }
+  }
+ ],
+ "requirements": [
+  {
+   "source": "eforvaltningsforskriften",
+   "section": "11",
+   "quote": "I forbindelse med underretning om enkeltvedtak skal forvaltningsorganet informere om hvorvidt det har lagt til rette for mottak av klage i elektronisk form, og hva som er rette elektroniske adresse.",
+   "rules": [
+    "R20"
+   ]
+  },
+  {
+   "source": "eforvaltningsforskriften",
+   "section": "11",
+   "quote": "Det skal også informeres om at parten bør kontrollere at han mottar bekreftelse når klage leveres i elektronisk form.",
+   "rules": [
+    "R20"
+   ]
+  },
+  {
+   "source": "eforvaltningsforskriften",
+   "section": "11",
+   "quote": "Klage over enkeltvedtak kan fremsettes ved bruk av elektronisk kommunikasjon dersom det forvaltningsorganet som skal motta klagen har lagt til rette for det, jf. § 3 og § 4 .",
+   "rules": [
+    "R20"
+   ]
+  },
+  {
+   "source": "eforvaltningsforskriften",
+   "section": "11",
+   "quote": "Hvis klager ikke mottar bekreftelse etter § 6 , skal klagen sendes på nytt.",
+   "rules": [
+    "R20"
+   ]
+  },
+  {
+   "source": "eforvaltningsforskriften",
+   "section": "11",
+   "quote": "Klage er rettidig framsatt dersom den er kommet fram til den elektroniske adressen som forvaltningsorganet har oppgitt for mottak av elektroniske klager innen klagefristens utløp.",
+   "rules": [
+    "R20"
+   ]
+  },
+  {
+   "source": "forskrift",
+   "section": "1",
+   "quote": "Foreldrebetaling for en plass i barnehage skal ikke settes høyere enn en maksimalgrense.",
+   "rules": [
+    "R05"
+   ]
+  },
+  {
+   "source": "forskrift",
+   "section": "2",
+   "quote": "Foreldrebetaling for et deltidstilbud skal settes lavere enn foreldrebetaling for et heldagstilbud.",
+   "rules": [
+    "R21"
+   ]
+  },
+  {
+   "source": "forskrift",
+   "section": "3a",
+   "quote": "Kommunen skal gi foreldre minimum 30 prosent reduksjon i foreldrebetaling for barn nummer 2 og 100 prosent reduksjon i foreldrebetaling for barn nummer 3 eller flere barn, dersom:",
+   "rules": [
+    "R06",
+    "R08"
+   ]
+  },
+  {
+   "source": "forskrift",
+   "section": "3b",
+   "quote": "Kommunen skal gi reduksjon i foreldrebetalingen slik at den per barn utgjør maksimalt seks prosent av husholdningens samlede inntekter, dersom:",
+   "rules": [
+    "R05"
+   ]
+  },
+  {
+   "source": "forskrift",
+   "section": "3c",
+   "quote": "Kommunen skal gi fritak for foreldrebetaling for 20 timer per uke til alle barn fra og med 1. august i det kalenderåret de fyller to år og fram til skolestart, dersom:",
+   "rules": [
+    "R07"
+   ]
+  },
+  {
+   "source": "forskrift",
+   "section": "3d",
+   "quote": "Dersom søker er samboer uten felles barn, må søker opplyse kommunen om dette.",
+   "rules": [
+    "R02"
+   ]
+  },
+  {
+   "source": "forskrift",
+   "section": "3d",
+   "quote": "Bor barnets foreldre hver for seg og barnet bor fast hos begge foreldrene, er det inntekten til husholdningen til den forelderen som har samme folkeregistrerte adresse som barnet som skal legges til grunn i vurderingene",
+   "rules": [
+    "R03"
+   ]
+  },
+  {
+   "source": "forskrift",
+   "section": "3e",
+   "quote": "Kommunen skal innhente de opplysninger den trenger for å behandle søknader om redusert foreldrebetaling og gratis kjernetid.",
+   "rules": [
+    "R04",
+    "R10"
+   ]
+  },
+  {
+   "source": "forskrift",
+   "section": "3e",
+   "quote": "Kommunen må innhente navn på barnet som det søkes om moderasjon for og navn på personer i husholdningen der barnet er folkeregistrert fra søker, jf. § 3d andre ledd.",
+   "rules": [
+    "R04",
+    "R10"
+   ]
+  },
+  {
+   "source": "forskrift",
+   "section": "3e",
+   "quote": "Hvis grunnlaget for siste fastsetting av formues- og inntektsskatt for husholdningen ikke kan utleveres av skattemyndighetene og kommunen av den grunn ikke klarer å fatte vedtak før 1. august, skal kommunen be søker om",
+   "rules": [
+    "R10"
+   ]
+  },
+  {
+   "source": "forskrift",
+   "section": "3e",
+   "quote": "Avgjørelsen kan ikke bygge på skjønnsmessige vilkår, med mindre avgjørelsen er utvilsom.",
+   "rules": [
+    "R14"
+   ]
+  },
+  {
+   "source": "forskrift",
+   "section": "3f",
+   "quote": "Barnehageeier skal få dekket reduksjonen i foreldrebetalingen knyttet til moderasjon i forskriften her av kommunen.",
+   "rules": [
+    "R16"
+   ]
+  },
+  {
+   "source": "forskrift",
+   "section": "3f",
+   "quote": "Kommunen kan gi lokale retningslinjer om hvordan moderasjonen skal forvaltes.",
+   "outside": "organisation"
+  },
+  {
+   "source": "forvaltningsloven",
+   "section": "11",
+   "quote": "Formålet med veiledningen skal være å gi parter og andre interesserte adgang til å vareta sitt tarv i bestemte saker på best mulig måte.",
+   "outside": "wording"
+  },
+  {
+   "source": "forvaltningsloven",
+   "section": "11",
+   "quote": "Omfanget av veiledningen må likevel tilpasses det enkelte forvaltningsorgans situasjon og kapasitet til å påta seg slik virksomhet.",
+   "outside": "wording"
+  },
+  {
+   "source": "forvaltningsloven",
+   "section": "11",
+   "quote": "Forvaltningsorganer som behandler saker med en eller flere private parter, skal av eget tiltak vurdere partenes behov for veiledning.",
+   "rules": [
+    "R23"
+   ]
+  },
+  {
+   "source": "forvaltningsloven",
+   "section": "11",
+   "quote": "Etter forespørsel fra en part og ellers når sakens art eller partens forhold gir grunn til det, skal forvaltningsorganet gi veiledning om:",
+   "rules": [
+    "R23"
+   ]
+  },
+  {
+   "source": "forvaltningsloven",
+   "section": "11",
+   "quote": "regler for saksbehandlingen, særlig om parters rettigheter og plikter etter forvaltningsloven.",
+   "rules": [
+    "R23"
+   ]
+  },
+  {
+   "source": "forvaltningsloven",
+   "section": "11",
+   "quote": "Uavhengig av om sak pågår, plikter forvaltningsorganet innen sitt sakområde å gi veiledning som nevnt i annet ledd til en person som spør om sine rettigheter og plikter i et konkret forhold som har aktuell interesse for",
+   "rules": [
+    "R23"
+   ]
+  },
+  {
+   "source": "forvaltningsloven",
+   "section": "11",
+   "quote": "Dersom noen henvender seg til urette myndighet, skal det forvaltningsorgan som mottar henvendelsen, om mulig vise vedkommende til rett organ.",
+   "rules": [
+    "R23"
+   ]
+  },
+  {
+   "source": "forvaltningsloven",
+   "section": "11",
+   "quote": "Inneholder en henvendelse til et forvaltningsorgan feil, misforståelser, unøyaktigheter eller andre mangler som avsenderen bør rette, skal organet om nødvendig gi beskjed om dette.",
+   "rules": [
+    "R23"
+   ]
+  },
+  {
+   "source": "forvaltningsloven",
+   "section": "11",
+   "quote": "Kongen kan gi nærmere bestemmelse om utstrekningen av veiledningsplikten og om den måten veiledningen skal ytes på.",
+   "outside": "other_body"
+  },
+  {
+   "source": "forvaltningsloven",
+   "section": "11a",
+   "quote": "Forvaltningsorganet skal forberede og avgjøre saken uten ugrunnet opphold.",
+   "rules": [
+    "R19"
+   ]
+  },
+  {
+   "source": "forvaltningsloven",
+   "section": "11a",
+   "quote": "Dersom det må ventes at det vil ta uforholdsmessig lang tid før en henvendelse kan besvares, skal det forvaltningsorganet som mottok henvendelsen, snarest mulig gi et foreløpig svar.",
+   "rules": [
+    "R19"
+   ]
+  },
+  {
+   "source": "forvaltningsloven",
+   "section": "11a",
+   "quote": "I svaret skal det gjøres rede for grunnen til at henvendelsen ikke kan behandles tidligere, og såvidt mulig angis når svar kan ventes.",
+   "rules": [
+    "R19"
+   ]
+  },
+  {
+   "source": "forvaltningsloven",
+   "section": "11a",
+   "quote": "Foreløpig svar kan unnlates dersom det må anses som åpenbart unødvendig.",
+   "rules": [
+    "R19"
+   ]
+  },
+  {
+   "source": "forvaltningsloven",
+   "section": "11a",
+   "quote": "I saker som gjelder enkeltvedtak, skal det gis foreløpig svar etter annet ledd dersom en henvendelse ikke kan besvares i løpet av en måned etter at den er mottatt.",
+   "rules": [
+    "R19"
+   ]
+  },
+  {
+   "source": "forvaltningsloven",
+   "section": "17",
+   "quote": "Forvaltningsorganet skal påse at saken er så godt opplyst som mulig før vedtak treffes.",
+   "rules": [
+    "R22"
+   ]
+  },
+  {
+   "source": "forvaltningsloven",
+   "section": "17",
+   "quote": "Det skal påse at mindreårige parter har fått mulighet til å gi uttrykk for sitt syn, i den grad de er i stand til å danne seg egne synspunkter på det saken gjelder.",
+   "outside": "other_matter"
+  },
+  {
+   "source": "forvaltningsloven",
+   "section": "17",
+   "quote": "De mindreåriges syn skal tillegges vekt i samsvar med deres alder og modenhet.",
+   "outside": "other_matter"
+  },
+  {
+   "source": "forvaltningsloven",
+   "section": "17",
+   "quote": "Dersom det under saksforberedelsen mottar opplysninger om en part eller den virksomhet han driver eller planlegger, og parten etter §§ 18 til 19 har rett til å gjøre seg kjent med disse opplysninger, skal de forelegges",
+   "rules": [
+    "R22"
+   ]
+  },
+  {
+   "source": "forvaltningsloven",
+   "section": "17",
+   "quote": "Partene bør også for øvrig gjøres kjent med opplysninger av vesentlig betydning som det må forutsettes at de har grunnlag og interesse for å uttale seg om, og som parten etter §§ 18 til 19 har rett til å gjøre seg kjent",
+   "rules": [
+    "R22"
+   ]
+  },
+  {
+   "source": "forvaltningsloven",
+   "section": "17",
+   "quote": "Ved avveiningen skal legges vekt på om rask avgjørelse er ønskelig og om hensynet til parten er tilstrekkelig varetatt på annen måte, for eksempel ved at han er gjort kjent med retten etter §§ 18 til 19 til å se sakens",
+   "rules": [
+    "R22"
+   ]
+  },
+  {
+   "source": "forvaltningsloven",
+   "section": "17",
+   "quote": "Dersom en mindreårig over 15 år er part i saken og blir representert av verge, skal opplysninger som nevnt i annet og tredje ledd også forelegges den mindreårige selv, hvis ikke den mindreårige har erklært at det ikke",
+   "outside": "other_matter"
+  },
+  {
+   "source": "forvaltningsloven",
+   "section": "24",
+   "quote": "Enkeltvedtak skal grunngis.",
+   "rules": [
+    "R18"
+   ]
+  },
+  {
+   "source": "forvaltningsloven",
+   "section": "24",
+   "quote": "Forvaltningsorganet skal gi begrunnelsen samtidig med at vedtaket treffes.",
+   "rules": [
+    "R18"
+   ]
+  },
+  {
+   "source": "forvaltningsloven",
+   "section": "24",
+   "quote": "Krav om begrunnelse må framsettes i løpet av klagefristen eller – om ingen klagefrist løper – senest 3 uker etter at parten mottok underretning om vedtaket.",
+   "rules": [
+    "R18"
+   ]
+  },
+  {
+   "source": "forvaltningsloven",
+   "section": "24",
+   "quote": "Grunngiing kan unnlates i den utstrekning begrunnelse ikke kan gis uten å røpe opplysning som parten etter § 19 ikke har krav på å bli kjent med.",
+   "rules": [
+    "R18"
+   ]
+  },
+  {
+   "source": "forvaltningsloven",
+   "section": "24",
+   "quote": "I tilfelle som går inn under § 19 første ledd bokstav d, skal begrunnelse på anmodning gis en representant for parten når ikke særlige grunner taler mot det, likevel slik at muntlig orientering kan tre istedenfor",
+   "rules": [
+    "R18"
+   ]
+  },
+  {
+   "source": "forvaltningsloven",
+   "section": "24",
+   "quote": "Likeledes kan Kongen bestemme at visse vedtak som går inn under første ledd skal grunngis etter reglene i annet ledd, eller at visse vedtak som går inn under annet ledd skal grunngis etter reglene i første ledd.",
+   "rules": [
+    "R18"
+   ]
+  },
+  {
+   "source": "forvaltningsloven",
+   "section": "25",
+   "quote": "I begrunnelsen skal vises til de regler vedtaket bygger på, med mindre parten kjenner reglene.",
+   "rules": [
+    "R24"
+   ]
+  },
+  {
+   "source": "forvaltningsloven",
+   "section": "25",
+   "quote": "I den utstrekning det er nødvendig for å sette parten i stand til å forstå vedtaket, skal begrunnelsen også gjengi innholdet av reglene eller den problemstilling vedtaket bygger på.",
+   "rules": [
+    "R18"
+   ]
+  },
+  {
+   "source": "forvaltningsloven",
+   "section": "25",
+   "quote": "I begrunnelsen skal dessuten nevnes de faktiske forhold som vedtaket bygger på.",
+   "rules": [
+    "R18",
+    "R24"
+   ]
+  },
+  {
+   "source": "forvaltningsloven",
+   "section": "25",
+   "quote": "I tilfelle skal det i underretningen til parten vedlegges kopi av framstillingen.",
+   "rules": [
+    "R18"
+   ]
+  },
+  {
+   "source": "forvaltningsloven",
+   "section": "27",
+   "quote": "Det forvaltningsorgan som har truffet vedtaket, skal sørge for at partene underrettes om vedtaket så snart som mulig.",
+   "rules": [
+    "R18"
+   ]
+  },
+  {
+   "source": "forvaltningsloven",
+   "section": "27",
+   "quote": "Dersom en mindreårig over 15 år er part i saken og blir representert av verge, skal organet også underrette den mindreårige selv.",
+   "outside": "other_matter"
+  },
+  {
+   "source": "forvaltningsloven",
+   "section": "27",
+   "quote": "Underretning skal gis av det forvaltningsorgan som har truffet vedtaket, hvis ikke særlige grunner tilsier at dette overlates til et annet organ.",
+   "rules": [
+    "R18"
+   ]
+  },
+  {
+   "source": "forvaltningsloven",
+   "section": "27",
+   "quote": "Underretning om vedtaket kan helt unnlates for så vidt underretning må anses åpenbart unødvendig og vedtaket ikke medfører skade eller ulempe for vedkommende part.",
+   "rules": [
+    "R18"
+   ]
+  },
+  {
+   "source": "forvaltningsloven",
+   "section": "27",
+   "quote": "I saker der begrunnelsen etter § 24 skal gis samtidig med vedtaket, bør grunnene gjengis i underretningen.",
+   "rules": [
+    "R18"
+   ]
+  },
+  {
+   "source": "forvaltningsloven",
+   "section": "27",
+   "quote": "Der dette på grunn av særlige forhold ikke kan gjennomføres, og likeledes der partene kan kreve grunngiing etter § 24 annet ledd, skal det i underretningen isteden gis opplysning om på hvilken måte partene kan bli kjent",
+   "rules": [
+    "R18"
+   ]
+  },
+  {
+   "source": "forvaltningsloven",
+   "section": "27",
+   "quote": "I underretningen skal videre gis opplysning om klageadgang, klagefrist, klageinstans og den nærmere fremgangsmåte ved klage, samt om retten etter § 18 , jfr § 19 til å se sakens dokumenter.",
+   "rules": [
+    "R18"
+   ]
+  },
+  {
+   "source": "forvaltningsloven",
+   "section": "27",
+   "quote": "Dersom vedtaket kan tenkes gjennomført til skade for parten før klagesaken er avgjort, skal det også gjøres merksam på adgangen til å be om at gjennomføringen utsettes, jfr. § 42 første ledd.",
+   "rules": [
+    "R18"
+   ]
+  },
+  {
+   "source": "forvaltningsloven",
+   "section": "27",
+   "quote": "Er det etter § 27 b i loven her eller etter særskilt lovbestemmelse et vilkår for søksmål at klageadgangen er nyttet, eller at søksmålet anlegges innen en viss frist, skal parten i underretningen om vedtaket også gjøres",
+   "outside": "other_matter"
+  },
+  {
+   "source": "forvaltningsloven",
+   "section": "27",
+   "quote": "I tillegg til veiledningen etter tredje ledd skal underretningen om enkeltvedtak til sakens parter opplyse om følgende når forholdene gir grunn til det:",
+   "rules": [
+    "R18"
+   ]
+  },
+  {
+   "source": "forvaltningsloven",
+   "section": "29",
+   "quote": "Ved vedtak som går ut på å tilstå noen en rettighet, skal klagefristen for andre likevel senest løpe ut når det er gått 3 måneder fra det tidspunkt vedtaket ble truffet.",
+   "rules": [
+    "R20"
+   ]
+  },
+  {
+   "source": "forvaltningsloven",
+   "section": "30",
+   "quote": "For at klage skal være fremsatt i tide, er det nok at erklæringen før utløpet av fristen er avgitt til tilbyder av posttjenester som skal sørge for å få sendingen frem til forvaltningsorganet eller til offentlig",
+   "rules": [
+    "R20"
+   ]
+  },
+  {
+   "source": "forvaltningsloven",
+   "section": "30",
+   "quote": "Kommer erklæringen ikke frem, må den gjentas innen en uke etter at vedkommende har fått vite om dette eller burde ha forstått det eller – om den opprinnelige frist er kortere – innen en frist av samme lengde som denne.",
+   "rules": [
+    "R20"
+   ]
+  },
+  {
+   "source": "ny-forvaltningslov",
+   "section": "13",
+   "quote": "(1) Forvaltningsorganet skal dokumentere det rettslige innholdet i automatiserte saksbehandlingssystemer.",
+   "rules": [
+    "R24"
+   ]
+  },
+  {
+   "source": "ny-forvaltningslov",
+   "section": "13",
+   "quote": "Dokumentasjonen skal offentliggjøres, med mindre særlige hensyn taler mot det.",
+   "rules": [
+    "R24"
+   ]
+  },
+  {
+   "source": "opplaeringsforskrifta",
+   "section": "2-4",
+   "quote": "Kommunen skal etter søknad redusere foreldrebetalinga for skolefritidsordninga på 1. til 4. trinn slik at ho per elev utgjer maksimalt seks prosent av inntektene til hushaldet, dersom eitt av desse vilkåra er oppfylt:",
+   "outside": "other_matter"
+  },
+  {
+   "source": "opplaeringsforskrifta",
+   "section": "2-4",
+   "quote": "Dersom søkjaren har sambuar utan felles barn, må søkjaren opplyse kommunen om dette.",
+   "outside": "other_matter"
+  },
+  {
+   "source": "opplaeringsforskrifta",
+   "section": "2-4",
+   "quote": "Dersom foreldra til barnet bur kvar for seg og barnet bur fast hos begge foreldra, er det inntekta til hushaldet til den forelderen som har same folkeregistrerte adresse som barnet, som skal leggjast til grunn.",
+   "outside": "other_matter"
+  },
+  {
+   "source": "opplaeringsforskrifta",
+   "section": "2-4",
+   "quote": "Kommunen kan krevje betaling for kost.",
+   "outside": "other_matter"
+  },
+  {
+   "source": "skatteforvaltningsforskriften",
+   "section": "3-3-1",
+   "quote": "(1) Ved vurderingen av om kravet til forholdsmessighet i skatteforvaltningsloven § 3-3 annet ledd er oppfylt, skal det legges vekt på om mottakerorganet vil settes i stand til å treffe en riktig avgjørelse, eller utføre",
+   "outside": "other_body"
+  },
+  {
+   "source": "skatteforvaltningsforskriften",
+   "section": "3-3-1",
+   "quote": "Det skal også legges vekt på formålet med behandlingen av opplysninger hos mottakeren, om mottakeren er underlagt taushetsplikt, hvilke opplysninger som skal utleveres og antallet personer som får tilgang til",
+   "outside": "other_body"
+  },
+  {
+   "source": "skatteforvaltningsforskriften",
+   "section": "3-3-1",
+   "quote": "til offentlige myndigheter ifølge lovbestemmelser som fastsetter eller klart forutsetter at taushetsplikten ikke skal være til hinder for å gi opplysningene",
+   "outside": "other_body"
+  },
+  {
+   "source": "udir-side",
+   "says": "Kommunen bør fortelle foreldre om ordningene og hvordan de søker.",
+   "rules": [
+    "R12",
+    "R23"
+   ],
+   "words": [
+    "Kommunene bør informere foreldre om mulighet for å få reduksjon og gratis kjernetid dersom man har lav inntekt, og om hvordan man kan søke for å få rett på reduksjon."
+   ]
+  },
+  {
+   "source": "udir-side",
+   "says": "Kommunen der barnet er folkeregistrert, behandler søknaden.",
+   "rules": [
+    "R01"
+   ],
+   "words": [
+    "Det er kommunen der barnet er folkeregistrert som skal behandle søknader om reduksjon og gratis kjernetid."
+   ]
+  },
+  {
+   "source": "udir-side",
+   "says": "Søskenmoderasjon gjelder også når barna går i ulike barnehager med ulike eiere.",
+   "rules": [
+    "R06"
+   ],
+   "words": [
+    "Du skal få søskenmoderasjon uavhengig av om barna går i forskjellige barnehager, og i barnehager med forskjellige eiere."
+   ]
+  },
+  {
+   "source": "udir-side",
+   "says": "Matpenger kommer i tillegg til maksprisen.",
+   "rules": [
+    "R05"
+   ],
+   "words": [
+    "Barnehagene kan kreve betaling for kost (matpenger) i tillegg til maksprisen."
+   ]
+  },
+  {
+   "source": "udir-side",
+   "says": "20 timer er gratis uansett hvor stor plassen er, når barnet har rett til kjernetid.",
+   "rules": [
+    "R07",
+    "R08"
+   ],
+   "words": [
+    "Det betyr at et barn med deltidsplass med rett til gratis kjernetid, har krav på 20 timer gratis oppholdstid uavhengig av størrelsen på plassen."
+   ]
+  },
+  {
+   "source": "udir-side",
+   "says": "Studielån og støtte til barnetilsyn er ikke inntekt her.",
+   "rules": [
+    "R04"
+   ],
+   "words": [
+    "Studielån er ikke skattepliktig kapital- og personinntekt, og skal derfor ikke tas med i inntektsgrunnlaget.",
+    "Støtte til barnetilsyn er ikke skattepliktig og skal derfor ikke regnes med i grunnlaget."
+   ]
+  },
+  {
+   "source": "udir-side",
+   "says": "Barnehageeieren skal få dekket hele reduksjonen, og fakturaen bør vise den.",
+   "rules": [
+    "R16"
+   ],
+   "words": [
+    "Barnehageeier har krav på å få dekket reduksjon i foreldrebetaling som utløses av moderasjonsordninger i forskrift om foreldrebetaling av kommunen.",
+    "Det betyr at i fakturaen som sendes til foreldrene, bør det tas hensyn til innvilget reduksjon og/eller gratis kjernetid."
+   ]
+  },
+  {
+   "source": "udir-side",
+   "says": "Kommuner med egne barnehager må sette nye tilskuddssatser når maksprisen endres.",
+   "outside": "other_matter",
+   "words": [
+    "Som følge av at maksprisen for foreldrebetaling reduseres fra 1. august 2027, må kommuner som har kommunale barnehager, fastsette nye satser for driftstilskudd til private barnehager."
+   ]
+  },
+  {
+   "source": "ks-veileder",
+   "says": "Barnepensjon og visse etterlønninger skal ikke med i inntekten.",
+   "rules": [
+    "R04"
+   ]
+  },
+  {
+   "source": "ks-veileder",
+   "says": "Null eller manglende inntekt i svaret må sjekkes før det brukes.",
+   "rules": [
+    "R10"
+   ]
+  },
+  {
+   "source": "ks-side",
+   "says": "Saksbehandleren skal se om tallet er fra et ferdig skatteoppgjør eller en skattemelding.",
+   "rules": [
+    "R10",
+    "R24"
+   ]
+  },
+  {
+   "source": "ks-side",
+   "says": "Skjønn og klager må fortsatt behandles av mennesker.",
+   "rules": [
+    "R14",
+    "R20"
+   ]
+  },
+  {
+   "source": "ks-side",
+   "says": "Kommunen er ansvarlig for at riktige opplysninger brukes, og skal ha databehandleravtale med leverandøren.",
+   "outside": "data_protection"
+  },
+  {
+   "source": "ks-side",
+   "says": "Familien må søke første gang. Senere kan kommunen gjøre nye vurderinger av seg selv.",
+   "rules": [
+    "R13"
+   ]
+  },
+  {
+   "source": "forskrift",
+   "section": "3b",
+   "quote": "det er en varig nedgang i husholdningens inntekt inneværende år som gjør at foreldrebetalingen for ett barnehageår utgjør mer enn seks prosent av husholdningens inntekter",
+   "rules": [
+    "R09"
+   ]
+  },
+  {
+   "source": "forskrift",
+   "section": "3d",
+   "quote": "For søknader før 1. august, gjelder kommunens vedtak fra 1. august og ut barnehageåret. Søkes det etter 1. august gjelder vedtaket fra første hele måned etter søknadstidspunktet og ut barnehageåret.",
+   "rules": [
+    "R11"
+   ]
+  },
+  {
+   "source": "udir-omgjoring",
+   "says": "Vedtaket står når inntekten øker.",
+   "rules": [
+    "R15"
+   ],
+   "words": [
+    "Det betyr at unntaksregelen kun gjelder ved nedgang i inntekt."
+   ]
+  },
+  {
+   "source": "udir-to-plasser",
+   "says": "Én plass per barn.",
+   "rules": [
+    "R17"
+   ],
+   "words": [
+    "Etter en samlet vurdering mener vi derfor at kommunen kun har plikt til å gi moderasjon i foreldrebetalingen for én plass per barn, også i oppsigelsestiden."
    ]
   }
  ],
@@ -1013,7 +2065,8 @@
     "R01",
     "R02",
     "R03",
-    "R13"
+    "R13",
+    "R23"
    ]
   },
   {
@@ -1030,9 +2083,10 @@
    "step": 3,
    "title": "Sorter saken",
    "who": "Systemet",
-   "does": "Sender saken til en saksbehandler når nedgangen i inntekt må vurderes, når data mangler, eller når plassen er på deltid uten fast lokal regel. Resten går videre.",
+   "does": "Sender saken til en saksbehandler når nedgangen i inntekt må vurderes, når data mangler, når barnet har to plasser, eller når en deltidsplass ikke har en fast lokal regel. Resten går videre.",
    "rules": [
     "R08",
+    "R21",
     "R09",
     "R10",
     "R12",
@@ -1047,7 +2101,8 @@
    "rules": [
     "R05",
     "R06",
-    "R07"
+    "R07",
+    "R22"
    ]
   },
   {
@@ -1059,7 +2114,8 @@
     "R11",
     "R14",
     "R18",
-    "R19"
+    "R19",
+    "R24"
    ]
   },
   {
@@ -1097,7 +2153,8 @@
   "Hvilken inntekt som skal brukes når skattedata mangler eller ser feil ut.",
   "Om vedtaket skal gjelde fra 1. august når kommunen ikke har informert.",
   "Alle klager.",
-  "Kommunens egne regler: pris for deltid, ordninger som er bedre enn minimum, og om systemet skal få fatte vedtak alene."
+  "Kommunens egne regler: pris for deltid, ordninger som er bedre enn minimum, og om systemet skal få fatte vedtak alene.",
+  "Hvilken plass som får reduksjonen når et barn har to."
  ],
  "data_protection": [
   {
@@ -1369,7 +2426,11 @@
   "Ingen fagperson, jurist eller saksbehandler har lest dette ennå.",
   "Lokale retningslinjer er lest for én kommune (Bergen). Deltidspriser og bedre ordninger varierer.",
   "Hvor mange som har rett til ordningen, men ikke søker, er ikke kjent her.",
-  "Hvordan to kommuner gjør opp når barnet går i barnehage i en annen kommune, er ikke regulert."
+  "Hvordan to kommuner gjør opp når barnet går i barnehage i en annen kommune, er ikke regulert.",
+  "Vi har ikke funnet en kilde som sier hvem som avgjør klagen etter dagens forskrift, hvilken kommunes makspris som gjelder på tvers av kommunegrenser, eller hvordan beløp rundes.",
+  "Vi har ikke folkeregisterets eller barnehagesystemenes egne dataformater her.",
+  "Kravene fra lov er funnet ved å lete etter ord som «skal», «må» og «senest» i paragrafene grunnlaget viser til. Krav som er skrevet på andre måter, og paragrafer vi ikke har pekt på, kan mangle.",
+  "Kravene fra rundskriv, veiledere og håndbøker er valgt ut av KI-en. De fleste har et ordrett sitat fra kilden, men kilden kan ha flere krav enn dem som er med her."
  ],
  "tests": [
   {
@@ -1394,7 +2455,10 @@
     "handled_by": "system"
    },
    "origin": "official",
-   "source": "udir-regneark"
+   "source": "udir-regneark",
+   "rules": [
+    "R05"
+   ]
   },
   {
    "id": "T02",
@@ -1423,7 +2487,11 @@
     "handled_by": "system"
    },
    "origin": "official",
-   "source": "udir-regneark"
+   "source": "udir-regneark",
+   "rules": [
+    "R05",
+    "R06"
+   ]
   },
   {
    "id": "T03",
@@ -1452,7 +2520,12 @@
     "handled_by": "system"
    },
    "origin": "official",
-   "source": "udir-regneark"
+   "source": "udir-regneark",
+   "rules": [
+    "R05",
+    "R06",
+    "R07"
+   ]
   },
   {
    "id": "T04",
@@ -1476,7 +2549,10 @@
     "handled_by": "system"
    },
    "origin": "official",
-   "source": "udir-side"
+   "source": "udir-side",
+   "rules": [
+    "R05"
+   ]
   },
   {
    "id": "T05",
@@ -1484,22 +2560,8 @@
    "kind": "fee",
    "given": {
     "income": 500000,
-    "starts": "2026-08-01",
+    "starts": "2018-08-01",
     "zone": "standard",
-    "max_prices": [
-     2910,
-     2910,
-     2910,
-     2910,
-     2910,
-     2990,
-     2990,
-     2990,
-     2990,
-     2990,
-     2990
-    ],
-    "core_limit": 0,
     "children": [
      {
       "turns": 1,
@@ -1514,7 +2576,10 @@
     "handled_by": "system"
    },
    "origin": "official",
-   "source": "udir-aarssum"
+   "source": "udir-aarssum",
+   "rules": [
+    "R05"
+   ]
   },
   {
    "id": "T06",
@@ -1537,7 +2602,10 @@
     ],
     "handled_by": "system"
    },
-   "origin": "worked_out"
+   "origin": "worked_out",
+   "rules": [
+    "R05"
+   ]
   },
   {
    "id": "T07",
@@ -1570,7 +2638,12 @@
     ],
     "handled_by": "system"
    },
-   "origin": "worked_out"
+   "origin": "worked_out",
+   "rules": [
+    "R05",
+    "R06",
+    "R07"
+   ]
   },
   {
    "id": "T08",
@@ -1593,7 +2666,10 @@
     ],
     "handled_by": "system"
    },
-   "origin": "worked_out"
+   "origin": "worked_out",
+   "rules": [
+    "R07"
+   ]
   },
   {
    "id": "T09",
@@ -1616,7 +2692,10 @@
     ],
     "handled_by": "system"
    },
-   "origin": "worked_out"
+   "origin": "worked_out",
+   "rules": [
+    "R07"
+   ]
   },
   {
    "id": "T10",
@@ -1640,7 +2719,10 @@
     ],
     "handled_by": "system"
    },
-   "origin": "worked_out"
+   "origin": "worked_out",
+   "rules": [
+    "R05"
+   ]
   },
   {
    "id": "T11",
@@ -1663,7 +2745,10 @@
     ],
     "handled_by": "system"
    },
-   "origin": "worked_out"
+   "origin": "worked_out",
+   "rules": [
+    "R05"
+   ]
   },
   {
    "id": "T12",
@@ -1686,7 +2771,11 @@
     ],
     "handled_by": "system"
    },
-   "origin": "worked_out"
+   "origin": "worked_out",
+   "rules": [
+    "R05",
+    "R14"
+   ]
   },
   {
    "id": "T13",
@@ -1709,7 +2798,11 @@
     ],
     "handled_by": "system"
    },
-   "origin": "worked_out"
+   "origin": "worked_out",
+   "rules": [
+    "R07",
+    "R08"
+   ]
   },
   {
    "id": "T14",
@@ -1732,7 +2825,11 @@
     ],
     "handled_by": "person"
    },
-   "origin": "worked_out"
+   "origin": "worked_out",
+   "rules": [
+    "R21",
+    "R14"
+   ]
   },
   {
    "id": "T15",
@@ -1756,7 +2853,12 @@
     ],
     "handled_by": "person"
    },
-   "origin": "worked_out"
+   "origin": "worked_out",
+   "rules": [
+    "R05",
+    "R09",
+    "R14"
+   ]
   },
   {
    "id": "T16",
@@ -1779,7 +2881,11 @@
     ],
     "handled_by": "person"
    },
-   "origin": "worked_out"
+   "origin": "worked_out",
+   "rules": [
+    "R10",
+    "R14"
+   ]
   },
   {
    "id": "T17",
@@ -1802,7 +2908,11 @@
     ],
     "handled_by": "system"
    },
-   "origin": "worked_out"
+   "origin": "worked_out",
+   "rules": [
+    "R05",
+    "R07"
+   ]
   },
   {
    "id": "T18",
@@ -1816,7 +2926,10 @@
     "from": "2026-08-01",
     "to": "2027-07-31"
    },
-   "origin": "worked_out"
+   "origin": "worked_out",
+   "rules": [
+    "R11"
+   ]
   },
   {
    "id": "T19",
@@ -1830,7 +2943,10 @@
     "from": "2026-10-01",
     "to": "2027-07-31"
    },
-   "origin": "worked_out"
+   "origin": "worked_out",
+   "rules": [
+    "R11"
+   ]
   },
   {
    "id": "T20",
@@ -1844,7 +2960,10 @@
     "from": "2026-10-01",
     "to": "2027-07-31"
    },
-   "origin": "worked_out"
+   "origin": "worked_out",
+   "rules": [
+    "R11"
+   ]
   },
   {
    "id": "T21",
@@ -1858,7 +2977,10 @@
    "expect": {
     "counts": false
    },
-   "origin": "worked_out"
+   "origin": "worked_out",
+   "rules": [
+    "R02"
+   ]
   },
   {
    "id": "T22",
@@ -1872,7 +2994,10 @@
    "expect": {
     "counts": true
    },
-   "origin": "worked_out"
+   "origin": "worked_out",
+   "rules": [
+    "R02"
+   ]
   },
   {
    "id": "T23",
@@ -1886,7 +3011,2228 @@
    "expect": {
     "counts": true
    },
-   "origin": "worked_out"
+   "origin": "worked_out",
+   "rules": [
+    "R02"
+   ]
+  },
+  {
+   "id": "T24",
+   "title": "Minst sentrale kommuner: 700 kroner når inntekten ikke gir reduksjon",
+   "kind": "fee",
+   "given": {
+    "income": 800000,
+    "starts": "2026-08-01",
+    "zone": "least_central",
+    "children": [
+     {
+      "turns": 1,
+      "hours": 45
+     }
+    ]
+   },
+   "expect": {
+    "per_month": [
+     700.0
+    ],
+    "handled_by": "system"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R05"
+   ]
+  },
+  {
+   "id": "T25",
+   "title": "Søsken regnes etter alder, ikke etter rekkefølgen i søknaden",
+   "kind": "fee",
+   "given": {
+    "income": 800000,
+    "starts": "2026-08-01",
+    "zone": "standard",
+    "children": [
+     {
+      "turns": 1,
+      "hours": 45
+     },
+     {
+      "turns": 3,
+      "hours": 45
+     },
+     {
+      "turns": 5,
+      "hours": 45
+     }
+    ]
+   },
+   "expect": {
+    "per_month": [
+     0.0,
+     840.0,
+     1200.0
+    ],
+    "handled_by": "system"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R06"
+   ]
+  },
+  {
+   "id": "T26",
+   "title": "41 timer er heltid, og kjernetiden trekkes fra som 25/45",
+   "kind": "fee",
+   "given": {
+    "income": 350000,
+    "starts": "2026-08-01",
+    "zone": "standard",
+    "children": [
+     {
+      "turns": 3,
+      "hours": 41
+     }
+    ]
+   },
+   "expect": {
+    "per_month": [
+     666.67
+    ],
+    "handled_by": "system"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R07"
+   ]
+  },
+  {
+   "id": "T27",
+   "title": "40 timer er deltid",
+   "kind": "fee",
+   "given": {
+    "income": 800000,
+    "starts": "2026-08-01",
+    "zone": "standard",
+    "children": [
+     {
+      "turns": 3,
+      "hours": 40
+     }
+    ]
+   },
+   "expect": {
+    "per_month": [
+     null
+    ],
+    "handled_by": "person"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R21"
+   ]
+  },
+  {
+   "id": "T28",
+   "title": "Varig nedgang til under grensen gir også gratis kjernetid",
+   "kind": "fee",
+   "given": {
+    "income": 900000,
+    "starts": "2026-08-01",
+    "zone": "standard",
+    "children": [
+     {
+      "turns": 3,
+      "hours": 45
+     }
+    ],
+    "income_after_lasting_drop": 500000
+   },
+   "expect": {
+    "per_month": [
+     666.67
+    ],
+    "handled_by": "person"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R09",
+    "R07"
+   ]
+  },
+  {
+   "id": "T29",
+   "title": "En ny inntekt som er høyere, er ingen nedgang",
+   "kind": "fee",
+   "given": {
+    "income": 180000,
+    "starts": "2026-08-01",
+    "zone": "standard",
+    "children": [
+     {
+      "turns": 1,
+      "hours": 45
+     }
+    ],
+    "income_after_lasting_drop": 400000
+   },
+   "expect": {
+    "per_month": [
+     981.82
+    ],
+    "handled_by": "system"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R09"
+   ]
+  },
+  {
+   "id": "T30",
+   "title": "Tall mangler, men søkeren oppgir varig nedgang",
+   "kind": "fee",
+   "given": {
+    "income": null,
+    "starts": "2026-08-01",
+    "zone": "standard",
+    "children": [
+     {
+      "turns": 1,
+      "hours": 45
+     }
+    ],
+    "income_after_lasting_drop": 110000
+   },
+   "expect": {
+    "per_month": [
+     600.0
+    ],
+    "handled_by": "person"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R09",
+    "R10"
+   ]
+  },
+  {
+   "id": "T31",
+   "title": "Barn nummer tre på deltid er gratis, uten saksbehandler",
+   "kind": "fee",
+   "given": {
+    "income": 800000,
+    "starts": "2026-08-01",
+    "zone": "standard",
+    "children": [
+     {
+      "turns": 5,
+      "hours": 45
+     },
+     {
+      "turns": 3,
+      "hours": 45
+     },
+     {
+      "turns": 1,
+      "hours": 30
+     }
+    ]
+   },
+   "expect": {
+    "per_month": [
+     1200.0,
+     840.0,
+     0.0
+    ],
+    "handled_by": "system"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R06",
+    "R08"
+   ]
+  },
+  {
+   "id": "T32",
+   "title": "Fyller seks og har utsatt skolestart: gratis kjernetid",
+   "kind": "fee",
+   "given": {
+    "income": 350000,
+    "starts": "2026-08-01",
+    "zone": "standard",
+    "children": [
+     {
+      "turns": 6,
+      "hours": 45,
+      "postponed_start": true
+     }
+    ]
+   },
+   "expect": {
+    "per_month": [
+     666.67
+    ],
+    "handled_by": "system"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R07"
+   ]
+  },
+  {
+   "id": "T33",
+   "title": "Fyller seks uten utsatt skolestart: saksbehandleren må sjekke",
+   "kind": "fee",
+   "given": {
+    "income": 350000,
+    "starts": "2026-08-01",
+    "zone": "standard",
+    "children": [
+     {
+      "turns": 6,
+      "hours": 45
+     }
+    ]
+   },
+   "expect": {
+    "per_month": [
+     null
+    ],
+    "handled_by": "person"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R07",
+    "R14"
+   ]
+  },
+  {
+   "id": "T34",
+   "title": "Null kroner i inntekt må sjekkes",
+   "kind": "fee",
+   "given": {
+    "income": 0,
+    "starts": "2026-08-01",
+    "zone": "standard",
+    "children": [
+     {
+      "turns": 1,
+      "hours": 45
+     }
+    ]
+   },
+   "expect": {
+    "per_month": [
+     null
+    ],
+    "handled_by": "person"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R10",
+    "R14"
+   ]
+  },
+  {
+   "id": "T35",
+   "title": "Barnehageåret 2025/2026: grensen er 669 050",
+   "kind": "fee",
+   "given": {
+    "income": 669049,
+    "starts": "2025-08-01",
+    "zone": "standard",
+    "children": [
+     {
+      "turns": 3,
+      "hours": 45
+     }
+    ]
+   },
+   "expect": {
+    "per_month": [
+     666.67
+    ],
+    "handled_by": "system"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R07"
+   ]
+  },
+  {
+   "id": "T36",
+   "title": "Tiltakssonen er gratis også når inntekten mangler",
+   "kind": "fee",
+   "given": {
+    "income": null,
+    "starts": "2026-08-01",
+    "zone": "action_zone",
+    "children": [
+     {
+      "turns": 3,
+      "hours": 45
+     }
+    ]
+   },
+   "expect": {
+    "per_month": [
+     0.0
+    ],
+    "handled_by": "system"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R05",
+    "R10",
+    "R14"
+   ]
+  },
+  {
+   "id": "T37",
+   "title": "Søknad på selve 1. august",
+   "kind": "period",
+   "given": {
+    "applied": "2026-08-01",
+    "year_starts": "2026-08-01"
+   },
+   "expect": {
+    "from": "2026-08-01",
+    "to": "2027-07-31"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R11"
+   ]
+  },
+  {
+   "id": "T38",
+   "title": "Søknad i desember gjelder fra 1. januar",
+   "kind": "period",
+   "given": {
+    "applied": "2026-12-10",
+    "year_starts": "2026-08-01"
+   },
+   "expect": {
+    "from": "2027-01-01",
+    "to": "2027-07-31"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R11"
+   ]
+  },
+  {
+   "id": "T39",
+   "title": "Søknad i juli har ingen hel måned igjen: neste barnehageår",
+   "kind": "period",
+   "given": {
+    "applied": "2027-07-10",
+    "year_starts": "2026-08-01"
+   },
+   "expect": {
+    "from": "2027-08-01",
+    "to": "2028-07-31"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R11"
+   ]
+  },
+  {
+   "id": "T40",
+   "title": "Samboer i 11 av de siste 18 månedene regnes ikke med",
+   "kind": "household",
+   "given": {
+    "relation": "cohabitant",
+    "months_of_last_18": 11,
+    "common_child": false
+   },
+   "expect": {
+    "counts": false
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R02"
+   ]
+  },
+  {
+   "id": "T41",
+   "title": "Registrert partner regnes med",
+   "kind": "household",
+   "given": {
+    "relation": "registered_partner"
+   },
+   "expect": {
+    "counts": true
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R02"
+   ]
+  },
+  {
+   "id": "T42",
+   "title": "Lønn og kapitalinntekt for ektefeller legges sammen",
+   "kind": "income",
+   "given": {
+    "members": [
+     {
+      "relation": "applicant",
+      "personal_income": 200000,
+      "capital_income": 5000
+     },
+     {
+      "relation": "spouse",
+      "personal_income": 140000,
+      "capital_income": 0
+     }
+    ]
+   },
+   "expect": {
+    "income": 345000,
+    "handled_by": "system"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R04"
+   ]
+  },
+  {
+   "id": "T43",
+   "title": "Ny samboers inntekt holdes utenfor",
+   "kind": "income",
+   "given": {
+    "members": [
+     {
+      "relation": "applicant",
+      "personal_income": 200000,
+      "capital_income": 0
+     },
+     {
+      "relation": "cohabitant",
+      "months_of_last_18": 6,
+      "common_child": false,
+      "personal_income": 400000,
+      "capital_income": 0
+     }
+    ]
+   },
+   "expect": {
+    "income": 200000,
+    "handled_by": "system"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R04",
+    "R02"
+   ]
+  },
+  {
+   "id": "T44",
+   "title": "Tall mangler for den ene ektefellen",
+   "kind": "income",
+   "given": {
+    "members": [
+     {
+      "relation": "applicant",
+      "personal_income": 200000,
+      "capital_income": 0
+     },
+     {
+      "relation": "spouse",
+      "personal_income": null,
+      "capital_income": null
+     }
+    ]
+   },
+   "expect": {
+    "income": null,
+    "handled_by": "person"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R04",
+    "R10"
+   ]
+  },
+  {
+   "id": "T45",
+   "title": "Kommunen dekker reduksjonen, også søskenmoderasjon",
+   "kind": "settlement",
+   "given": {
+    "price": 1200,
+    "zone_max": 1200,
+    "family_pays": 466.67
+   },
+   "expect": {
+    "kommune_covers": 733.33
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R16"
+   ]
+  },
+  {
+   "id": "T46",
+   "title": "Foreløpig svar innen en måned, også ved kort måned",
+   "kind": "deadline",
+   "given": {
+    "what": "interim_reply",
+    "from": "2027-01-31"
+   },
+   "expect": {
+    "by": "2027-02-28"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R19"
+   ]
+  },
+  {
+   "id": "T47",
+   "title": "Klagefrist tre uker etter at brevet kom fram",
+   "kind": "deadline",
+   "given": {
+    "what": "complaint",
+    "from": "2026-06-15"
+   },
+   "expect": {
+    "by": "2026-07-06"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R20"
+   ]
+  },
+  {
+   "id": "T48",
+   "title": "Seksåring uten avklart skolestart stopper hele flokken",
+   "kind": "fee",
+   "given": {
+    "income": 300000,
+    "starts": "2026-08-01",
+    "zone": "standard",
+    "children": [
+     {
+      "turns": 6,
+      "hours": 45
+     },
+     {
+      "turns": 3,
+      "hours": 45
+     }
+    ]
+   },
+   "expect": {
+    "per_month": [
+     null,
+     null
+    ],
+    "handled_by": "person"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R07",
+    "R14"
+   ]
+  },
+  {
+   "id": "T49",
+   "title": "Seksåring med utsatt skolestart er eldst i flokken",
+   "kind": "fee",
+   "given": {
+    "income": 300000,
+    "starts": "2026-08-01",
+    "zone": "standard",
+    "children": [
+     {
+      "turns": 3,
+      "hours": 45
+     },
+     {
+      "turns": 6,
+      "hours": 45,
+      "postponed_start": true
+     }
+    ]
+   },
+   "expect": {
+    "per_month": [
+     466.67,
+     666.67
+    ],
+    "handled_by": "system"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R06",
+    "R07"
+   ]
+  },
+  {
+   "id": "T50",
+   "title": "Null i inntekt og varig nedgang: regn av den nye",
+   "kind": "fee",
+   "given": {
+    "income": 0,
+    "starts": "2026-08-01",
+    "zone": "standard",
+    "children": [
+     {
+      "turns": 3,
+      "hours": 45
+     }
+    ],
+    "income_after_lasting_drop": 180000
+   },
+   "expect": {
+    "per_month": [
+     545.45
+    ],
+    "handled_by": "person"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R09",
+    "R10"
+   ]
+  },
+  {
+   "id": "T51",
+   "title": "Én voksen har null, den andre har inntekt",
+   "kind": "income",
+   "given": {
+    "members": [
+     {
+      "relation": "applicant",
+      "personal_income": 300000,
+      "capital_income": 0,
+      "common_child": true,
+      "months_of_last_18": 18
+     },
+     {
+      "relation": "spouse",
+      "personal_income": 0,
+      "capital_income": 0,
+      "common_child": true,
+      "months_of_last_18": 18
+     }
+    ]
+   },
+   "expect": {
+    "income": 300000,
+    "handled_by": "system"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R04",
+    "R10"
+   ]
+  },
+  {
+   "id": "T52",
+   "title": "Ett søsken har deltid: de andre får pris, men saken venter",
+   "kind": "fee",
+   "given": {
+    "income": 300000,
+    "starts": "2026-08-01",
+    "zone": "standard",
+    "children": [
+     {
+      "turns": 4,
+      "hours": 30
+     },
+     {
+      "turns": 3,
+      "hours": 45
+     }
+    ]
+   },
+   "expect": {
+    "per_month": [
+     null,
+     466.67
+    ],
+    "handled_by": "person"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R21",
+    "R14"
+   ]
+  },
+  {
+   "id": "T53",
+   "title": "Klagefrist som ender på en lørdag",
+   "kind": "deadline",
+   "given": {
+    "what": "complaint",
+    "from": "2026-08-08"
+   },
+   "expect": {
+    "by": "2026-08-31"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R20"
+   ]
+  },
+  {
+   "id": "T54",
+   "title": "Klagefrist som ender på skjærtorsdag",
+   "kind": "deadline",
+   "given": {
+    "what": "complaint",
+    "from": "2027-03-04"
+   },
+   "expect": {
+    "by": "2027-03-30"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R20"
+   ]
+  },
+  {
+   "id": "T55",
+   "title": "Klagefrist som ender 17. mai",
+   "kind": "deadline",
+   "given": {
+    "what": "complaint",
+    "from": "2028-04-26"
+   },
+   "expect": {
+    "by": "2028-05-18"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R20"
+   ]
+  },
+  {
+   "id": "T56",
+   "title": "Klagefrist som ender 1. juledag",
+   "kind": "deadline",
+   "given": {
+    "what": "complaint",
+    "from": "2026-12-04"
+   },
+   "expect": {
+    "by": "2026-12-28"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R20"
+   ]
+  },
+  {
+   "id": "T57",
+   "title": "Barnet er registrert i en annen kommune",
+   "kind": "event",
+   "given": {
+    "what": "application",
+    "child_registered_here": false,
+    "same_home": true
+   },
+   "expect": {
+    "goes_to": "other_kommune"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R01",
+    "R23"
+   ]
+  },
+  {
+   "id": "T58",
+   "title": "Forelderen med barnets adresse søker",
+   "kind": "event",
+   "given": {
+    "what": "application",
+    "child_registered_here": true,
+    "same_home": true
+   },
+   "expect": {
+    "goes_to": "system"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R01",
+    "R03"
+   ]
+  },
+  {
+   "id": "T59",
+   "title": "Forelderen uten barnets adresse søker",
+   "kind": "event",
+   "given": {
+    "what": "application",
+    "child_registered_here": true,
+    "same_home": false
+   },
+   "expect": {
+    "goes_to": "person"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R03"
+   ]
+  },
+  {
+   "id": "T60",
+   "title": "Nytt år, og søknaden gjelder fortsatt",
+   "kind": "event",
+   "given": {
+    "what": "new_year",
+    "application_still_holds": true
+   },
+   "expect": {
+    "new_decision": true,
+    "new_application": false
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R13"
+   ]
+  },
+  {
+   "id": "T61",
+   "title": "Nytt år, og søknaden gjaldt bare ett år",
+   "kind": "event",
+   "given": {
+    "what": "new_year",
+    "application_still_holds": false
+   },
+   "expect": {
+    "new_decision": false,
+    "new_application": true
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R13"
+   ]
+  },
+  {
+   "id": "T62",
+   "title": "Inntekten øker i barnehageåret",
+   "kind": "event",
+   "given": {
+    "what": "income_rises"
+   },
+   "expect": {
+    "new_decision": false
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R15"
+   ]
+  },
+  {
+   "id": "T63",
+   "title": "Maksprisen endres i barnehageåret",
+   "kind": "event",
+   "given": {
+    "what": "max_price_changes"
+   },
+   "expect": {
+    "new_decision": false
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R15"
+   ]
+  }
+ ],
+ "choices": [
+  {
+   "id": "V1",
+   "title": "Avrunding",
+   "choice": "Regn uten avrunding, og rund av til nærmeste øre til slutt. Vis det samme beløpet i brevet, hos barnehagen og i oppgjøret. Kommunen kan heller runde ned, for da går summen for elleve måneder aldri over seks prosent.",
+   "because": "Kildene sier ikke hvordan prisen rundes. 981,82 kroner i elleve måneder blir 2 øre mer enn seks prosent av 180 000.",
+   "who_decides": "Kommunen.",
+   "rules": [
+    "R05",
+    "R06",
+    "R07"
+   ]
+  },
+  {
+   "id": "V2",
+   "title": "Vedtak midt i året",
+   "choice": "Regn månedsprisen på samme måte, med elleve måneder. Den nye prisen gjelder bare månedene i vedtaket.",
+   "because": "Forskriften måler seks prosent mot hele barnehageåret, og sier ikke noe om måneder som alt er betalt.",
+   "who_decides": "Kommunen. Udir kan avklare.",
+   "rules": [
+    "R05",
+    "R11"
+   ]
+  },
+  {
+   "id": "V3",
+   "title": "Søknad på selve 1. august",
+   "choice": "La søknaden gjelde fra samme dag.",
+   "because": "Forskriften nevner bare før og etter 1. august. Valget er til fordel for familien.",
+   "who_decides": "Kommunen.",
+   "rules": [
+    "R11"
+   ]
+  },
+  {
+   "id": "V4",
+   "title": "Inntekt etter varig nedgang",
+   "choice": "Bruk det nye nivået regnet over tolv måneder.",
+   "because": "Forskriften sier «inneværende år», men ikke om det er årets sum eller det nye nivået. Faller inntekten i oktober, gir de to helt ulike priser.",
+   "who_decides": "Saksbehandleren, eventuelt Udir.",
+   "rules": [
+    "R09"
+   ]
+  },
+  {
+   "id": "V5",
+   "title": "Måneden uten betaling",
+   "choice": "Regn juli som gratis.",
+   "because": "Udir regner elleve måneders betaling, men eieren kan fordele summen på flere måneder.",
+   "who_decides": "Barnehageeieren.",
+   "rules": [
+    "R05",
+    "R11"
+   ]
+  },
+  {
+   "id": "V6",
+   "title": "Når samboertiden telles",
+   "choice": "Se på de siste 18 månedene før søknadsdatoen. Legg sammen alle dagene paret har bodd sammen, også når de har bodd hver for seg innimellom. 365 dager eller mer er tolv måneder. Endre ikke vedtaket når grensen passeres i løpet av året.",
+   "because": "Forskriften sier ikke hvilken dag det telles fra, eller hvordan deler av måneder telles.",
+   "who_decides": "Kommunen.",
+   "rules": [
+    "R02"
+   ]
+  },
+  {
+   "id": "V7",
+   "title": "Inntekten etter nyttår",
+   "choice": "Bruk samme inntektsår til barnehageåret er over 31. juli.",
+   "because": "Etter nyttår er «det siste året» et år uten ferdig skattemelding.",
+   "who_decides": "Kommunen. Udir kan avklare.",
+   "rules": [
+    "R04"
+   ]
+  },
+  {
+   "id": "V8",
+   "title": "Hvilken kommunes makspris",
+   "choice": "Bruk prisen i kommunen der barnehagen ligger.",
+   "because": "Maksprisen begrenser hva barnehagen kan ta. Kildene vi har lest, sier det ikke rett ut.",
+   "who_decides": "Udir.",
+   "rules": [
+    "R01",
+    "R05"
+   ]
+  },
+  {
+   "id": "V9",
+   "title": "Plass på 41 til 44 timer",
+   "choice": "Trekk fra kjernetiden som 25/45, som for 45 timer.",
+   "because": "Udirs regneark bruker 45 timer. 21/41 ville gitt en lavere pris.",
+   "who_decides": "Kommunen. Udir kan avklare.",
+   "rules": [
+    "R07"
+   ]
+  },
+  {
+   "id": "V10",
+   "title": "Endringer i løpet av året",
+   "choice": "Regn på nytt når et søsken begynner eller slutter, når avtalt tid endres, eller når barnet bytter barnehage. Behold inntekten i vedtaket. Send flytting og samlivsbrudd til en saksbehandler.",
+   "because": "Kildene sier bare at høyere inntekt og ny makspris ikke gir nytt vedtak.",
+   "who_decides": "Kommunen.",
+   "rules": [
+    "R06",
+    "R15"
+   ]
+  },
+  {
+   "id": "V11",
+   "title": "Tvillinger",
+   "choice": "Bruk rekkefølgen i søknaden, og vis i brevet hvem som er regnet som nummer to. Med samme pris og samme timer blir summen lik uansett.",
+   "because": "Forskriften sier ikke hvem av to like gamle barn som er nummer to.",
+   "who_decides": "Kommunen.",
+   "rules": [
+    "R06"
+   ]
+  },
+  {
+   "id": "V12",
+   "title": "Prisen for deltid",
+   "choice": "La saksbehandleren skrive prisen, og stopp priser som er høyere enn heltidsprisen etter R05 til R07. Regn ikke ut et forslag.",
+   "because": "Forskriften sier bare at deltid skal koste mindre. Kommunen kan ha en egen regel.",
+   "who_decides": "Kommunen, og eieren for private barnehager.",
+   "rules": [
+    "R08",
+    "R21"
+   ]
+  },
+  {
+   "id": "V13",
+   "title": "Når feil forelder har søkt",
+   "choice": "Hent ikke inntekten til den andre husholdningen. La saksbehandleren be forelderen barnet er folkeregistrert hos, om å søke selv. Søkeren får beskjed, men får ikke se tall fra den andre husholdningen.",
+   "because": "Kildene sier hvilken inntekt som gjelder, ikke hva som skal skje med søknaden.",
+   "who_decides": "Kommunens jurist.",
+   "rules": [
+    "R03"
+   ]
+  },
+  {
+   "id": "V14",
+   "title": "Hvem som avgjør klagen",
+   "choice": "Skriv «klageinstansen» i brevet, og vis tydelig at navnet ikke er avklart.",
+   "because": "Forskriften nevner statsforvalteren, og Udir skrev i 2017 at det er kommunens egen klageinstans.",
+   "who_decides": "Kommunens jurist.",
+   "rules": [
+    "R20"
+   ]
+  },
+  {
+   "id": "V15",
+   "title": "Innvilget, delvis avslag eller avslag",
+   "choice": "Innvilget når lav inntekt gir både seks prosent og kjernetid til alle barna som er gamle nok. Delvis avslag når bare noe av det slår til. Avslag når ingenting gjør det, også når søsken får rabatt uansett.",
+   "because": "Søknaden gjelder begge ordningene, og kildene deler ikke inn utfallet.",
+   "who_decides": "Kommunen.",
+   "rules": [
+    "R05",
+    "R06",
+    "R07"
+   ]
+  },
+  {
+   "id": "V16",
+   "title": "Når skatteoppgjøret kommer etter vedtaket",
+   "choice": "La vedtaket stå hvis inntekten er høyere. Er den lavere, åpne saken for en saksbehandler.",
+   "because": "R15 hindrer nytt vedtak når inntekten øker. Kildene sier ikke noe om det motsatte når tallet var foreløpig.",
+   "who_decides": "Kommunen. Udir kan avklare.",
+   "rules": [
+    "R10",
+    "R15"
+   ]
+  }
+ ],
+ "lookups": [
+  {
+   "id": "price_group",
+   "label": "Hvilken pris kommunen har",
+   "text": "Se etter kommunenummeret i tiltakssonen først, så i sentralitet 5 og 6. Alle andre kommuner har vanlig makspris. Sjekk listen mot SSB hvert år.",
+   "as_of": "2024-01-01",
+   "groups": [
+    {
+     "value": "action_zone",
+     "label": "Tiltakssonen: alle kommuner i Finnmark og sju i Nord-Troms",
+     "codes": [
+      "5534",
+      "5536",
+      "5538",
+      "5540",
+      "5542",
+      "5544",
+      "5546",
+      "5601",
+      "5603",
+      "5605",
+      "5607",
+      "5610",
+      "5612",
+      "5614",
+      "5616",
+      "5618",
+      "5620",
+      "5622",
+      "5624",
+      "5626",
+      "5628",
+      "5630",
+      "5632",
+      "5634",
+      "5636"
+     ]
+    },
+    {
+     "value": "least_central",
+     "label": "Sentralitet 5 og 6, utenom tiltakssonen",
+     "codes": [
+      "1111",
+      "1112",
+      "1133",
+      "1134",
+      "1135",
+      "1144",
+      "1145",
+      "1151",
+      "1160",
+      "1511",
+      "1514",
+      "1515",
+      "1525",
+      "1535",
+      "1539",
+      "1547",
+      "1554",
+      "1557",
+      "1560",
+      "1563",
+      "1566",
+      "1573",
+      "1576",
+      "1578",
+      "1579",
+      "1580",
+      "1811",
+      "1812",
+      "1813",
+      "1815",
+      "1816",
+      "1818",
+      "1820",
+      "1822",
+      "1825",
+      "1826",
+      "1827",
+      "1828",
+      "1832",
+      "1834",
+      "1835",
+      "1836",
+      "1837",
+      "1838",
+      "1839",
+      "1840",
+      "1845",
+      "1848",
+      "1851",
+      "1853",
+      "1856",
+      "1857",
+      "1859",
+      "1860",
+      "1865",
+      "1866",
+      "1867",
+      "1868",
+      "1871",
+      "1874",
+      "1875",
+      "3124",
+      "3318",
+      "3320",
+      "3322",
+      "3326",
+      "3328",
+      "3330",
+      "3332",
+      "3336",
+      "3338",
+      "3417",
+      "3418",
+      "3419",
+      "3421",
+      "3422",
+      "3423",
+      "3424",
+      "3425",
+      "3426",
+      "3427",
+      "3428",
+      "3429",
+      "3430",
+      "3431",
+      "3432",
+      "3433",
+      "3434",
+      "3435",
+      "3436",
+      "3437",
+      "3438",
+      "3439",
+      "3449",
+      "3450",
+      "3452",
+      "3453",
+      "3454",
+      "4016",
+      "4022",
+      "4024",
+      "4026",
+      "4028",
+      "4030",
+      "4032",
+      "4034",
+      "4036",
+      "4211",
+      "4212",
+      "4217",
+      "4218",
+      "4220",
+      "4221",
+      "4222",
+      "4224",
+      "4226",
+      "4227",
+      "4228",
+      "4602",
+      "4611",
+      "4613",
+      "4615",
+      "4616",
+      "4617",
+      "4618",
+      "4619",
+      "4620",
+      "4625",
+      "4628",
+      "4629",
+      "4632",
+      "4633",
+      "4634",
+      "4635",
+      "4636",
+      "4637",
+      "4638",
+      "4639",
+      "4640",
+      "4641",
+      "4642",
+      "4643",
+      "4644",
+      "4645",
+      "4646",
+      "4647",
+      "4648",
+      "4649",
+      "4650",
+      "4651",
+      "5014",
+      "5020",
+      "5021",
+      "5022",
+      "5025",
+      "5026",
+      "5027",
+      "5032",
+      "5033",
+      "5034",
+      "5036",
+      "5041",
+      "5042",
+      "5043",
+      "5044",
+      "5045",
+      "5046",
+      "5047",
+      "5049",
+      "5052",
+      "5054",
+      "5055",
+      "5056",
+      "5057",
+      "5058",
+      "5060",
+      "5061",
+      "5510",
+      "5512",
+      "5514",
+      "5516",
+      "5518",
+      "5520",
+      "5522",
+      "5524",
+      "5526",
+      "5528",
+      "5530",
+      "5532"
+     ]
+    },
+    {
+     "value": "standard",
+     "label": "Alle andre",
+     "codes": []
+    }
+   ],
+   "basis": [
+    {
+     "source": "ssb-sentralitet"
+    },
+    {
+     "source": "skatte-abc-tiltakssonen",
+     "note": "Navngir de sju kommunene i Nord-Troms."
+    },
+    {
+     "source": "udir-side"
+    }
+   ]
+  }
+ ],
+ "application": [
+  {
+   "id": "applicant",
+   "label": "Hvem søker",
+   "type": "person",
+   "required": true,
+   "filled_from": "ID-porten",
+   "rules": [
+    "R02"
+   ]
+  },
+  {
+   "id": "children",
+   "label": "Hvilke barn gjelder søknaden",
+   "type": "liste av barn",
+   "required": true,
+   "filled_from": "Folkeregisteret og barnehagesystemet",
+   "rules": [
+    "R01",
+    "R06",
+    "R07"
+   ],
+   "note": "Vis alle barna i husholdningen med plass, også dem det ikke søkes for. De teller som søsken."
+  },
+  {
+   "id": "place",
+   "label": "Barnehage, avtalte timer og pris per barn",
+   "type": "valgt plass",
+   "required": true,
+   "filled_from": "Barnehagesystemet",
+   "rules": [
+    "R05",
+    "R08",
+    "R21",
+    "R17"
+   ],
+   "note": "Søkeren bekrefter. Søkeren skal ikke skrive inn pris."
+  },
+  {
+   "id": "postponed_start",
+   "label": "Har barnet utsatt skolestart?",
+   "type": "ja eller nei",
+   "required": false,
+   "filled_from": "Kommunens skolesystem, ellers søkeren",
+   "rules": [
+    "R07"
+   ],
+   "note": "Vises for barn som fyller seks år i året barnehageåret starter, og må da fylles ut."
+  },
+  {
+   "id": "shared_residence",
+   "label": "Bor barnet fast hos begge foreldrene?",
+   "type": "ja eller nei",
+   "required": true,
+   "filled_from": "Folkeregisteret",
+   "rules": [
+    "R03"
+   ]
+  },
+  {
+   "id": "partner",
+   "label": "Ektefelle, partner eller samboer",
+   "type": "person",
+   "required": true,
+   "filled_from": "Folkeregisteret",
+   "rules": [
+    "R02"
+   ],
+   "note": "Samboer uten felles barn må søkeren legge til selv."
+  },
+  {
+   "id": "cohabiting_periods",
+   "label": "Når har dere bodd sammen de siste 18 månedene?",
+   "type": "perioder med fra og til",
+   "required": false,
+   "filled_from": "Søkeren",
+   "rules": [
+    "R02"
+   ],
+   "note": "Vises bare for samboer uten felles barn. Må fylles ut når feltet vises."
+  },
+  {
+   "id": "barnehage_year",
+   "label": "Hvilket barnehageår gjelder søknaden?",
+   "type": "barnehageår",
+   "required": true,
+   "filled_from": "Systemet foreslår",
+   "rules": [
+    "R11"
+   ],
+   "note": "Foreslå neste år fra og med 1. juni, for da er bare den gratis måneden igjen av dette (valg V5). Hvert år trenger sitt eget vedtak."
+  },
+  {
+   "id": "whole_period",
+   "label": "Skal søknaden gjelde så lenge barnet går i barnehage?",
+   "type": "ja eller nei",
+   "required": true,
+   "filled_from": "Søkeren",
+   "rules": [
+    "R13"
+   ]
+  },
+  {
+   "id": "lasting_drop",
+   "label": "Har inntekten falt varig i år?",
+   "type": "ja eller nei",
+   "required": true,
+   "filled_from": "Søkeren",
+   "rules": [
+    "R09"
+   ]
+  },
+  {
+   "id": "new_income",
+   "label": "Ny inntekt for husholdningen, regnet over tolv måneder",
+   "type": "kroner",
+   "required": false,
+   "filled_from": "Søkeren",
+   "rules": [
+    "R09"
+   ],
+   "note": "Vises bare ved varig nedgang. Må fylles ut når feltet vises."
+  },
+  {
+   "id": "documents",
+   "label": "Dokumentasjon på nedgangen",
+   "type": "vedlegg",
+   "required": false,
+   "filled_from": "Søkeren",
+   "rules": [
+    "R09",
+    "R10"
+   ],
+   "note": "Kreves ved varig nedgang. Må fylles ut når feltet vises."
+  },
+  {
+   "id": "not_informed",
+   "label": "Søker du sent fordi du ikke fikk vite om ordningen?",
+   "type": "ja eller nei",
+   "required": false,
+   "filled_from": "Søkeren",
+   "rules": [
+    "R12"
+   ],
+   "note": "Vises bare for søknader etter 1. august."
+  },
+  {
+   "id": "severance",
+   "label": "Har noen i husholdningen fått etterlønn eller etterpensjon i inntektsåret?",
+   "type": "ja eller nei",
+   "required": true,
+   "filled_from": "Søkeren",
+   "rules": [
+    "R04"
+   ],
+   "note": "Ja sender saken til en saksbehandler."
+  }
+ ],
+ "statuses": [
+  {
+   "id": "received",
+   "label": "Mottatt",
+   "who": "Systemet",
+   "next": [
+    "fetching",
+    "withdrawn"
+   ],
+   "does": "Bekreft at søknaden er kommet. Fristen på én måned for foreløpig svar starter (R19)."
+  },
+  {
+   "id": "fetching",
+   "label": "Henter opplysninger",
+   "who": "Systemet",
+   "next": [
+    "ready",
+    "with_caseworker",
+    "waiting_for_applicant",
+    "withdrawn"
+   ],
+   "does": "Hent husholdning, inntekt og plass. Prøv igjen hvis et register er nede."
+  },
+  {
+   "id": "waiting_for_applicant",
+   "label": "Venter på søkeren",
+   "who": "Søkeren",
+   "next": [
+    "with_caseworker",
+    "withdrawn"
+   ],
+   "does": "Be om det som mangler, med en frist kommunen setter."
+  },
+  {
+   "id": "with_caseworker",
+   "label": "Hos saksbehandler",
+   "who": "Saksbehandleren",
+   "next": [
+    "ready",
+    "waiting_for_applicant",
+    "withdrawn"
+   ],
+   "does": "Avgjør det reglene ikke avgjør alene, og skriv hvorfor."
+  },
+  {
+   "id": "ready",
+   "label": "Klar for vedtak",
+   "who": "Systemet eller saksbehandleren",
+   "next": [
+    "decided",
+    "withdrawn"
+   ],
+   "does": "Regn ut prisen, og lag brevet."
+  },
+  {
+   "id": "decided",
+   "label": "Vedtatt",
+   "who": "Systemet",
+   "next": [
+    "complaint",
+    "closed"
+   ],
+   "does": "Send brevet til søkeren og prisen til barnehagen. Arkiver saken. Klagefristen på tre uker starter når brevet er kommet fram (R20)."
+  },
+  {
+   "id": "complaint",
+   "label": "Klage hos kommunen",
+   "who": "Saksbehandleren",
+   "next": [
+    "ready",
+    "complaint_sent",
+    "closed"
+   ],
+   "does": "Se på saken på nytt. Endre vedtaket, eller send klagen videre. Er klagen kommet for sent, vurderer saksbehandleren om den likevel skal behandles."
+  },
+  {
+   "id": "complaint_sent",
+   "label": "Hos klageinstansen",
+   "who": "Klageinstansen (valg V14)",
+   "next": [
+    "ready",
+    "closed"
+   ],
+   "does": "Avgjør klagen. Søkeren får svaret. Endres vedtaket, regnes prisen på nytt."
+  },
+  {
+   "id": "withdrawn",
+   "label": "Trukket",
+   "who": "Søkeren",
+   "next": [],
+   "does": "Bekreft at saken er avsluttet uten vedtak."
+  },
+  {
+   "id": "closed",
+   "label": "Avsluttet",
+   "who": "Systemet",
+   "next": [],
+   "does": "Neste sommer åpnes en ny sak hvis søknaden gjelder hele barnehagetiden (R13)."
+  }
+ ],
+ "letter": [
+  {
+   "text": "Pris per barn per måned, og hvilken periode vedtaket gjelder.",
+   "required": true,
+   "basis": [
+    {
+     "source": "forvaltningsloven",
+     "section": "25",
+     "quote": "I begrunnelsen skal dessuten nevnes de faktiske forhold som vedtaket bygger på."
+    }
+   ]
+  },
+  {
+   "text": "Reglene som er brukt, med paragraf.",
+   "required": true,
+   "basis": [
+    {
+     "source": "forvaltningsloven",
+     "section": "25",
+     "quote": "I begrunnelsen skal vises til de regler vedtaket bygger på, med mindre parten kjenner reglene."
+    }
+   ]
+  },
+  {
+   "text": "Tallene som er brukt: inntekten som er lagt til grunn, året den gjelder, timer og barnas rekkefølge. Vis husholdningens samlede inntekt. En fordeling per person krever en egen vurdering av taushetsplikten.",
+   "required": true,
+   "basis": [
+    {
+     "source": "forvaltningsloven",
+     "section": "25",
+     "quote": "I begrunnelsen skal dessuten nevnes de faktiske forhold som vedtaket bygger på."
+    }
+   ]
+  },
+  {
+   "text": "Hva saksbehandleren har lagt vekt på, når noe er avgjort med skjønn.",
+   "required": false,
+   "basis": [
+    {
+     "source": "forvaltningsloven",
+     "section": "25",
+     "quote": "De hovedhensyn som har vært avgjørende ved utøving av forvaltningsmessig skjønn, bør nevnes."
+    }
+   ]
+  },
+  {
+   "text": "Rett til å klage, frist på tre uker, hvem som avgjør klagen, og hvordan man klager.",
+   "required": true,
+   "basis": [
+    {
+     "source": "forvaltningsloven",
+     "section": "27",
+     "quote": "I underretningen skal videre gis opplysning om klageadgang, klagefrist, klageinstans og den nærmere fremgangsmåte ved klage"
+    }
+   ]
+  },
+  {
+   "text": "Rett til å se sakens dokumenter.",
+   "required": true,
+   "basis": [
+    {
+     "source": "forvaltningsloven",
+     "section": "27",
+     "quote": "til å se sakens dokumenter"
+    }
+   ]
+  },
+  {
+   "text": "At søkeren kan be om å vente med gjennomføringen, når vedtaket kan være til skade før klagen er avgjort.",
+   "required": false,
+   "basis": [
+    {
+     "source": "forvaltningsloven",
+     "section": "27",
+     "quote": "skal det også gjøres merksam på adgangen til å be om at gjennomføringen utsettes"
+    }
+   ]
+  },
+  {
+   "text": "Utfallet: innvilget, delvis avslag eller avslag (valg V15), med hvilket vilkår som ikke er oppfylt. At et avslag må sies tydelig, er KI-ens lesning.",
+   "required": true,
+   "basis": [
+    {
+     "source": "forvaltningsloven",
+     "section": "24",
+     "quote": "Enkeltvedtak skal grunngis."
+    }
+   ]
+  },
+  {
+   "text": "At et system har fattet vedtaket, og hvordan man får snakke med en saksbehandler. Dette er et forslag fra KI, ikke et krav vi har funnet i kildene.",
+   "required": false,
+   "basis": [
+    {
+     "source": "forskrift",
+     "section": "3e",
+     "quote": "Kommunen kan treffe vedtak om redusert foreldrebetaling og gratis kjernetid ved automatisert saksbehandling av personopplysninger."
+    }
+   ]
+  }
+ ],
+ "sample_data": [
+  {
+   "id": "tax_ok",
+   "system": "Fiks skatte- og inntektsopplysninger",
+   "case": "To voksne med skatteoppgjør",
+   "means": "Bruk beregningsbeloep som inntekten i R04.",
+   "format": "official",
+   "request": {
+    "inntektsaar": 2025,
+    "personer": [
+     {
+      "identifikator": "SYNTETISK-VOKSEN-1",
+      "type": "SOEKER"
+     },
+     {
+      "identifikator": "SYNTETISK-VOKSEN-2",
+      "type": "ANNET"
+     }
+    ]
+   },
+   "response": {
+    "inntektsaar": 2025,
+    "stadie": "OPPGJOER",
+    "personer": [
+     {
+      "identifikator": "SYNTETISK-VOKSEN-1",
+      "type": "SOEKER",
+      "skjermet": false,
+      "stadie": "OPPGJOER"
+     },
+     {
+      "identifikator": "SYNTETISK-VOKSEN-2",
+      "type": "ANNET",
+      "skjermet": false,
+      "stadie": "OPPGJOER"
+     }
+    ],
+    "visningsposter": [],
+    "beregningsbeloep": 350000,
+    "inntekt": {
+     "beloep": 350000,
+     "beregning": []
+    },
+    "fradrag": {
+     "beloep": 0,
+     "beregning": []
+    },
+    "soeketidspunkt": "2026-06-15T09:00:00Z",
+    "beregningstype": "BARNEHAGE_SFO",
+    "feilmeldinger": []
+   },
+   "basis": [
+    {
+     "source": "fiks-spesifikasjon"
+    },
+    {
+     "source": "fiks-api"
+    }
+   ]
+  },
+  {
+   "id": "tax_draft",
+   "system": "Fiks skatte- og inntektsopplysninger",
+   "case": "Skatteoppgjøret er ikke klart",
+   "means": "Fiks bruker skattemeldingen når oppgjøret mangler. Regn, og merk vedtaket med at tallet er fra skattemeldingen.",
+   "format": "official",
+   "request": {
+    "inntektsaar": 2025,
+    "personer": [
+     {
+      "identifikator": "SYNTETISK-VOKSEN-1",
+      "type": "SOEKER"
+     }
+    ]
+   },
+   "response": {
+    "inntektsaar": 2025,
+    "stadie": "UTKAST",
+    "personer": [
+     {
+      "identifikator": "SYNTETISK-VOKSEN-1",
+      "type": "SOEKER",
+      "skjermet": false,
+      "stadie": "UTKAST"
+     }
+    ],
+    "visningsposter": [],
+    "beregningsbeloep": 210000,
+    "inntekt": {
+     "beloep": 210000,
+     "beregning": []
+    },
+    "fradrag": {
+     "beloep": 0,
+     "beregning": []
+    },
+    "soeketidspunkt": "2026-06-15T09:00:00Z",
+    "beregningstype": "BARNEHAGE_SFO",
+    "feilmeldinger": []
+   },
+   "basis": [
+    {
+     "source": "fiks-api"
+    }
+   ]
+  },
+  {
+   "id": "tax_zero",
+   "system": "Fiks skatte- og inntektsopplysninger",
+   "case": "Ingen inntekt i svaret",
+   "means": "Send til saksbehandler (R10). Null er ikke alltid null.",
+   "format": "official",
+   "request": {
+    "inntektsaar": 2025,
+    "personer": [
+     {
+      "identifikator": "SYNTETISK-VOKSEN-1",
+      "type": "SOEKER"
+     }
+    ]
+   },
+   "response": {
+    "inntektsaar": 2025,
+    "stadie": "UKJENT",
+    "personer": [
+     {
+      "identifikator": "SYNTETISK-VOKSEN-1",
+      "type": "SOEKER",
+      "skjermet": false,
+      "stadie": "UKJENT"
+     }
+    ],
+    "visningsposter": [],
+    "beregningsbeloep": 0,
+    "inntekt": {
+     "beloep": 0,
+     "beregning": []
+    },
+    "fradrag": {
+     "beloep": 0,
+     "beregning": []
+    },
+    "soeketidspunkt": "2026-06-15T09:00:00Z",
+    "beregningstype": "BARNEHAGE_SFO",
+    "feilmeldinger": []
+   },
+   "basis": [
+    {
+     "source": "ks-veileder"
+    },
+    {
+     "source": "fiks-spesifikasjon"
+    }
+   ]
+  },
+  {
+   "id": "tax_shielded",
+   "system": "Fiks skatte- og inntektsopplysninger",
+   "case": "Én person er skjermet",
+   "means": "Summen mangler den skjermede. Send til saksbehandler med rett tilgang (R10). Vis ikke adresse eller barnehage til andre.",
+   "format": "official",
+   "request": {
+    "inntektsaar": 2025,
+    "personer": [
+     {
+      "identifikator": "SYNTETISK-VOKSEN-1",
+      "type": "SOEKER"
+     },
+     {
+      "identifikator": "SYNTETISK-VOKSEN-2",
+      "type": "ANNET"
+     }
+    ]
+   },
+   "response": {
+    "inntektsaar": 2025,
+    "stadie": "OPPGJOER",
+    "personer": [
+     {
+      "identifikator": "SYNTETISK-VOKSEN-1",
+      "type": "SOEKER",
+      "skjermet": false,
+      "stadie": "OPPGJOER"
+     },
+     {
+      "identifikator": "SYNTETISK-VOKSEN-2",
+      "type": "ANNET",
+      "skjermet": true,
+      "stadie": "UKJENT"
+     }
+    ],
+    "visningsposter": [],
+    "beregningsbeloep": 180000,
+    "inntekt": {
+     "beloep": 180000,
+     "beregning": []
+    },
+    "fradrag": {
+     "beloep": 0,
+     "beregning": []
+    },
+    "soeketidspunkt": "2026-06-15T09:00:00Z",
+    "beregningstype": "BARNEHAGE_SFO",
+    "feilmeldinger": []
+   },
+   "basis": [
+    {
+     "source": "fiks-spesifikasjon"
+    }
+   ]
+  },
+  {
+   "id": "household",
+   "system": "Folkeregisteret",
+   "case": "To voksne og ett barn med delt bosted",
+   "means": "Et forenklet format for prototypen, laget av KI-en. Folkeregisterets eget format er annerledes.",
+   "format": "made_up",
+   "request": {
+    "applicant": "SYNTETISK-VOKSEN-1"
+   },
+   "response": {
+    "adults": [
+     {
+      "id": "SYNTETISK-VOKSEN-1",
+      "relation": "applicant"
+     },
+     {
+      "id": "SYNTETISK-VOKSEN-2",
+      "relation": "spouse"
+     }
+    ],
+    "children": [
+     {
+      "id": "SYNTETISK-BARN-1",
+      "turns": 3,
+      "registered_with_applicant": true,
+      "shared_residence": true,
+      "born": "2023-04-10",
+      "parents": [
+       "SYNTETISK-VOKSEN-1",
+       "SYNTETISK-VOKSEN-3"
+      ],
+      "kommune": "0301"
+     }
+    ]
+   },
+   "basis": [
+    {
+     "source": "merknader",
+     "note": "Kommunen henter opplysningene fra Folkeregisteret."
+    }
+   ]
+  },
+  {
+   "id": "household_two_groups",
+   "system": "Folkeregisteret",
+   "case": "To søskenflokker i samme husholdning",
+   "means": "Barn 1 og 2 har en felles forelder og er én flokk. Barn 3 er stesøsken og regnes for seg (R06). Et forenklet format, laget av KI-en.",
+   "format": "made_up",
+   "request": {
+    "applicant": "SYNTETISK-VOKSEN-4"
+   },
+   "response": {
+    "adults": [
+     {
+      "id": "SYNTETISK-VOKSEN-4",
+      "relation": "applicant"
+     },
+     {
+      "id": "SYNTETISK-VOKSEN-5",
+      "relation": "spouse"
+     }
+    ],
+    "children": [
+     {
+      "id": "SYNTETISK-BARN-2",
+      "born": "2021-02-03",
+      "turns": 5,
+      "parents": [
+       "SYNTETISK-VOKSEN-4",
+       "SYNTETISK-VOKSEN-6"
+      ],
+      "kommune": "0301",
+      "registered_with_applicant": true,
+      "shared_residence": false
+     },
+     {
+      "id": "SYNTETISK-BARN-3",
+      "born": "2023-05-06",
+      "turns": 3,
+      "parents": [
+       "SYNTETISK-VOKSEN-4",
+       "SYNTETISK-VOKSEN-6"
+      ],
+      "kommune": "0301",
+      "registered_with_applicant": true,
+      "shared_residence": false
+     },
+     {
+      "id": "SYNTETISK-BARN-4",
+      "born": "2022-09-01",
+      "turns": 4,
+      "parents": [
+       "SYNTETISK-VOKSEN-5",
+       "SYNTETISK-VOKSEN-7"
+      ],
+      "kommune": "0301",
+      "registered_with_applicant": true,
+      "shared_residence": false
+     }
+    ]
+   },
+   "basis": [
+    {
+     "source": "merknader",
+     "note": "Stesøsken regnes ikke som søsken."
+    }
+   ]
+  },
+  {
+   "id": "place",
+   "system": "Barnehagesystemet",
+   "case": "En heltidsplass",
+   "means": "Et forenklet format for prototypen, laget av KI-en. Hvert fagsystem har sitt eget.",
+   "format": "made_up",
+   "request": {
+    "child": "SYNTETISK-BARN-1"
+   },
+   "response": {
+    "barnehage": "Eksempelbarnehagen",
+    "owner": "private",
+    "hours": 45,
+    "price": 1200,
+    "from": "2026-08-01",
+    "to": null,
+    "kommune": "0301"
+   },
+   "basis": [
+    {
+     "source": "merknader",
+     "note": "Prisen er den barnehagen har fastsatt."
+    }
+   ]
+  }
+ ],
+ "test_format": [
+  {
+   "field": "kind",
+   "means": "Hva testen gjelder: fee er prisen per barn, income er husholdningens inntekt, household er om en person regnes med, period er perioden, settlement er det kommunen dekker, deadline er en frist, event er noe som skjer rundt saken."
+  },
+  {
+   "field": "per_month",
+   "means": "Pris per barn per måned i kroner, i samme rekkefølge som barna i given. null betyr at systemet ikke kan regne prisen. Avvik på ett øre godtas."
+  },
+  {
+   "field": "handled_by",
+   "means": "system når saken kan avgjøres automatisk, ellers person."
+  },
+  {
+   "field": "starts",
+   "means": "Første dag i barnehageåret. Finn satsen for hver av de elleve månedene fra denne dagen."
+  },
+  {
+   "field": "zone",
+   "means": "Prisgruppen i oppslaget price_group. standard bruker max_price_month, least_central bruker max_price_month_least_central, action_zone bruker max_price_month_action_zone."
+  },
+  {
+   "field": "income",
+   "means": "Husholdningens inntekt siste år i kroner. null betyr at tallet mangler."
+  },
+  {
+   "field": "income_after_lasting_drop",
+   "means": "Ny inntekt når søkeren oppgir varig nedgang (valg V4). Prisen i svaret er den som følger hvis saksbehandleren sier ja."
+  },
+  {
+   "field": "children",
+   "means": "Barna i én søskenflokk med plass, i vilkårlig rekkefølge. For barn med samme alder gjelder rekkefølgen i listen (valg V11). turns er alderen barnet fyller i kalenderåret barnehageåret starter. hours er avtalte timer per uke. price er barnehagens egen pris for den avtalte plassen, når den ikke er maksprisen. For deltid under 41 timer brukes den bare i oppgjøret. postponed_start er true ved utsatt skolestart."
+  },
+  {
+   "field": "members",
+   "means": "De voksne: relation er applicant, spouse, registered_partner eller cohabitant. personal_income og capital_income er i kroner, null når de mangler."
+  },
+  {
+   "field": "what, from, by",
+   "means": "Fristen som regnes: interim_reply er én måned (R19), complaint er tre uker (R20). from er dagen søknaden eller varselet om vedtaket kom fram. Finnes ikke dagen i neste måned, er det månedens siste dag. Klagefristen flyttes til neste virkedag når den ender på en lørdag, søndag eller helligdag. Fristen for foreløpig svar flyttes ikke."
+  },
+  {
+   "field": "applied, year_starts, to",
+   "means": "Søknadsdatoen, første dag i barnehageåret søknaden først vurderes for, og siste dag i vedtaket (R11)."
+  },
+  {
+   "field": "relation, months_of_last_18, common_child, counts",
+   "means": "Én voksen i husholdningen, og om inntekten regnes med (R02)."
+  },
+  {
+   "field": "price, zone_max, family_pays, kommune_covers",
+   "means": "Oppgjøret i R16 for ett barn og én måned: barnehagens pris, maksprisen, det familien betaler og det kommunen dekker."
+  },
+  {
+   "field": "child_registered_here, same_home, goes_to, application_still_holds, new_decision, new_application",
+   "means": "Brukes i testene av slaget event. what er hva som skjer: application er «søknad kommer inn», new_year er «nytt år», income_rises er «inntekten øker», max_price_changes er «maksprisen endres». child_registered_here er «barnet er registrert i kommunen». same_home er «søkeren har samme adresse som barnet». goes_to er «går til». application_still_holds er «søknaden gjelder fortsatt». new_decision er «nytt vedtak». new_application er «må søke på nytt»."
+  }
+ ],
+ "local_settings": [
+  {
+   "id": "part_time_price",
+   "label": "Prisen for deltidsplasser",
+   "needed": false,
+   "default": "En saksbehandler setter prisen i hver sak.",
+   "rules": [
+    "R21"
+   ],
+   "basis": [
+    {
+     "source": "forskrift",
+     "section": "2",
+     "quote": "Foreldrebetaling for et deltidstilbud skal settes lavere enn foreldrebetaling for et heldagstilbud."
+    }
+   ]
+  },
+  {
+   "id": "appeals_body",
+   "label": "Hvem som avgjør klagen",
+   "needed": true,
+   "default": "Skriv «klageinstansen» i brevet, og vis at navnet ikke er avklart (valg V14).",
+   "rules": [
+    "R20"
+   ],
+   "basis": [
+    {
+     "source": "udir-klage"
+    }
+   ]
+  },
+  {
+   "id": "yearly_renewal",
+   "label": "Om kommunen fatter nytt vedtak hvert år uten ny søknad",
+   "needed": false,
+   "default": "Ja, når søkeren har bedt om det i søknaden.",
+   "rules": [
+    "R13"
+   ],
+   "basis": [
+    {
+     "source": "forskrift",
+     "section": "3e",
+     "quote": "kan kommunen innhente opplysninger som nevnt i første og andre ledd og fatte nye vedtak om moderasjon så lenge barnet går i barnehage"
+    }
+   ]
+  }
+ ],
+ "statements": [],
+ "test_words": [
+  {
+   "word": "what",
+   "says": "hva som skjer"
+  },
+  {
+   "word": "application",
+   "says": "søknad kommer inn"
+  },
+  {
+   "word": "child_registered_here",
+   "says": "barnet er registrert i kommunen"
+  },
+  {
+   "word": "same_home",
+   "says": "søkeren har samme adresse som barnet"
+  },
+  {
+   "word": "goes_to",
+   "says": "går til"
+  },
+  {
+   "word": "other_kommune",
+   "says": "en annen kommune"
+  },
+  {
+   "word": "system",
+   "says": "systemet"
+  },
+  {
+   "word": "person",
+   "says": "et menneske"
+  },
+  {
+   "word": "new_year",
+   "says": "nytt år"
+  },
+  {
+   "word": "application_still_holds",
+   "says": "søknaden gjelder fortsatt"
+  },
+  {
+   "word": "new_decision",
+   "says": "nytt vedtak"
+  },
+  {
+   "word": "new_application",
+   "says": "må søke på nytt"
+  },
+  {
+   "word": "income_rises",
+   "says": "inntekten øker"
+  },
+  {
+   "word": "max_price_changes",
+   "says": "maksprisen endres"
   }
  ]
 }

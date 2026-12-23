@@ -1,0 +1,5831 @@
+{
+ "service_type": "service_type:plass-i-sykehjem",
+ "generated_by": {
+  "model": "claude-opus-5-6",
+  "version": "2026-12-22"
+ },
+ "review_status": "unreviewed",
+ "summary": "En person får plass på sykehjem, og kommunen regner ut hva oppholdet skal koste beboeren. Korttidsopphold har en fast pris per døgn. Langtidsopphold betales etter inntekt: 75 prosent opp til folketrygdens grunnbeløp og 85 prosent over, etter skatt, fribeløp og fradrag for familien hjemme. Grunnlaget her dekker betalingen, fra informasjon før innflytting til etteroppgjør. Hvem som får plass, er en faglig vurdering som mennesker gjør.",
+ "definition": {
+  "purpose": "Beboeren betaler etter evne, har alltid nok igjen til seg selv, og familien hjemme skal ikke komme i økonomiske vansker.",
+  "recipients": "Personer med korttids- eller langtidsopphold i sykehjem og andre institusjoner kommunen betaler for.",
+  "starts_when": "Kommunen innvilger et opphold som det kan tas betalt for.",
+  "ends_with": "Et vedtak med egenandel per måned, riktig trekk og faktura, og et etteroppgjør når skatten er klar.",
+  "not_included": "Vurderingen av hvem som trenger plass, helsehjelpen på sykehjemmet, omsorgsbolig med husleie og hjelp i hjemmet."
+ },
+ "sources": [
+  {
+   "id": "egenandelsforskriften",
+   "title": "Forskrift om egenandel for kommunale helse- og omsorgstjenester",
+   "publisher": "Lovdata",
+   "kind": "regulation",
+   "document": "FOR-2011-12-16-1349",
+   "read_on": "2026-12-22",
+   "state": "current"
+  },
+  {
+   "id": "endring-2027",
+   "title": "Endring i egenandelsforskriften fra 1. januar 2027",
+   "publisher": "Lovdata",
+   "kind": "regulation",
+   "document": "FOR-2026-12-16-2882",
+   "read_on": "2026-12-22",
+   "state": "not_in_force",
+   "state_note": "Vedtatt. Gjelder fra 1. januar 2027.",
+   "in_force_from": "2027-01-01"
+  },
+  {
+   "id": "grunnbeloep-2026",
+   "title": "Forskrift om grunnbeløp i folketrygden fra 1. mai 2026",
+   "publisher": "Lovdata",
+   "kind": "regulation",
+   "document": "FOR-2026-05-22-869",
+   "read_on": "2026-12-22",
+   "state": "current"
+  },
+  {
+   "id": "helse-og-omsorgstjenesteloven",
+   "title": "Helse- og omsorgstjenesteloven",
+   "publisher": "Lovdata",
+   "kind": "law",
+   "document": "LOV-2011-06-24-30",
+   "read_on": "2026-12-22",
+   "state": "current"
+  },
+  {
+   "id": "pasient-og-brukerrettighetsloven",
+   "title": "Pasient- og brukerrettighetsloven",
+   "publisher": "Lovdata",
+   "kind": "law",
+   "document": "LOV-1999-07-02-63",
+   "read_on": "2026-12-22",
+   "state": "current"
+  },
+  {
+   "id": "forvaltningsloven",
+   "title": "Forvaltningsloven av 1967",
+   "publisher": "Lovdata",
+   "kind": "law",
+   "document": "LOV-1967-02-10",
+   "read_on": "2026-12-22",
+   "state": "current",
+   "state_note": "Ny forvaltningslov (LOV-2025-06-20-81) er vedtatt og ikke satt i kraft. Den har egne regler om automatisering i §§ 11 til 13."
+  },
+  {
+   "id": "ny-forvaltningslov",
+   "title": "Ny forvaltningslov",
+   "publisher": "Lovdata",
+   "kind": "law",
+   "document": "LOV-2025-06-20-81",
+   "read_on": "2026-12-22",
+   "state": "not_in_force",
+   "state_note": "Vedtatt og ikke satt i kraft. Datoen er ikke fastsatt.",
+   "in_force_from": null
+  },
+  {
+   "id": "pasientjournalloven",
+   "title": "Pasientjournalloven",
+   "publisher": "Lovdata",
+   "kind": "law",
+   "document": "LOV-2014-06-20-42",
+   "read_on": "2026-12-22",
+   "state": "current"
+  },
+  {
+   "id": "skatteforvaltningsforskriften",
+   "title": "Skatteforvaltningsforskriften",
+   "publisher": "Lovdata",
+   "kind": "regulation",
+   "document": "FOR-2016-11-23-1360",
+   "read_on": "2026-12-22",
+   "state": "current"
+  },
+  {
+   "id": "domstolloven",
+   "title": "Domstolloven",
+   "publisher": "Lovdata",
+   "kind": "law",
+   "document": "LOV-1915-08-13-5",
+   "read_on": "2026-12-22",
+   "state": "current"
+  },
+  {
+   "id": "hdir-avklaringer",
+   "title": "Avklaringer til egenandelsforskriften §§ 3, 5 og 10",
+   "publisher": "Helsedirektoratet",
+   "kind": "interpretation",
+   "url": "https://www.helsedirektoratet.no/lov-og-forskrift/lovfortolkninger/avklaringer-til-egenandelsforskriften-3-5-og-10",
+   "dated": "2025-07-07",
+   "read_on": "2026-12-22",
+   "state": "current"
+  },
+  {
+   "id": "hdir-etterlatte",
+   "title": "Fradrag i egenandel etter nye regler om etterlatteytelser",
+   "publisher": "Helsedirektoratet",
+   "kind": "interpretation",
+   "url": "https://www.helsedirektoratet.no/lov-og-forskrift/lovfortolkninger/beregning-av-fradrag-i-egenandel-for-opphold-i-institusjon-og-betydningen-av-endringer-i-folketrygdlovens-regler-om-etterlatteytelser",
+   "dated": "2024-03-06",
+   "read_on": "2026-12-22",
+   "state": "partly_outdated",
+   "state_note": "Punktet om at fradraget for alderspensjonister skal holdes uendret, er rettet i avklaringen fra juli 2025."
+  },
+  {
+   "id": "hdir-barnetrygd",
+   "title": "Barnetrygd og beregningsgrunnlag for egenandel",
+   "publisher": "Helsedirektoratet",
+   "kind": "interpretation",
+   "url": "https://www.helsedirektoratet.no/lov-og-forskrift/lovfortolkninger/barnetrygd-og-beregningsgrunnlag-for-egenandel-etter-egenandelsforskriften",
+   "dated": "2023",
+   "read_on": "2026-12-22",
+   "state": "current"
+  },
+  {
+   "id": "ks-tilgang",
+   "title": "Slik får kommunen tilgang til opplysninger fra Skatteetaten",
+   "publisher": "KS Digital",
+   "kind": "guidance",
+   "url": "https://ksdigital.no/tjenestene/fiks-register/fiks-skatte-og-inntektsopplysninger/oppsett-av-skatt-og-inntekt",
+   "read_on": "2026-12-22",
+   "state": "current"
+  },
+  {
+   "id": "ks-fiks-skatt",
+   "title": "Fiks skatte- og inntektsopplysninger",
+   "publisher": "KS Digital",
+   "kind": "guidance",
+   "url": "https://ksdigital.no/tjenestene/fiks-register/fiks-skatte-og-inntektsopplysninger/",
+   "read_on": "2026-12-22",
+   "state": "current"
+  },
+  {
+   "id": "fiks-api",
+   "title": "Fiks skatte- og inntektsopplysninger, teknisk dokumentasjon",
+   "publisher": "KS Digital",
+   "kind": "api",
+   "url": "https://developers.fiks.ks.no/tjenester/register/skatteoginntektsopplysninger/",
+   "read_on": "2026-12-22",
+   "state": "current"
+  },
+  {
+   "id": "fiks-spesifikasjon",
+   "title": "OpenAPI-spesifikasjon for beregning av skatte- og inntektsopplysninger",
+   "publisher": "KS Digital",
+   "kind": "api",
+   "url": "https://developers.fiks.ks.no/api/register-skatteoginntektsopplysninger-beregning-api-v1.json",
+   "state": "current",
+   "read_on": "2026-12-22"
+  },
+  {
+   "id": "bergen",
+   "title": "Egenandel for opphold på institusjon",
+   "publisher": "Bergen kommune",
+   "kind": "local_practice",
+   "url": "https://www.bergen.kommune.no/innbyggerhjelpen/helse-og-omsorg/helsetjenester/sykehjem/egenandel-for-opphold-pa-institusjon",
+   "read_on": "2026-12-22",
+   "state": "current",
+   "state_note": "Praksis i én kommune, ikke et krav."
+  },
+  {
+   "id": "gjesdal",
+   "title": "Betalingssatser 2026",
+   "publisher": "Gjesdal kommune",
+   "kind": "local_practice",
+   "url": "https://www.gjesdal.kommune.no/_f/p21/ie830eae2-45e8-47f6-8d17-579c033797c0/betalingssatser-2026.pdf",
+   "dated": "2026-01-02",
+   "read_on": "2026-12-22",
+   "state": "current",
+   "state_note": "Praksis i én kommune, ikke et krav."
+  },
+  {
+   "id": "oslo",
+   "title": "Pris for sykehjemsplass",
+   "publisher": "Oslo kommune",
+   "kind": "local_practice",
+   "url": "https://www.oslo.kommune.no/helse-og-omsorg/omsorgsbolig-og-sykehjem/sykehjem/pris-for-sykehjemsplass/",
+   "read_on": "2026-12-22",
+   "state": "current",
+   "state_note": "Praksis i én kommune, ikke et krav."
+  },
+  {
+   "id": "trondheim",
+   "title": "Priser for helse- og omsorgstjenester",
+   "publisher": "Trondheim kommune",
+   "kind": "local_practice",
+   "url": "https://www.trondheim.kommune.no/contentassets/7682916046824149b888faf6bed1e804/utskriftsversjon--nettside----priser-for-helse--og-omsorgstjenester-26.03.26.pdf",
+   "dated": "2026-03-26",
+   "read_on": "2026-12-22",
+   "state": "current",
+   "state_note": "Praksis i én kommune, ikke et krav."
+  },
+  {
+   "id": "hemsedal",
+   "title": "Retningslinjer for egenbetaling for opphold i institusjon",
+   "publisher": "Hemsedal kommune",
+   "kind": "local_practice",
+   "url": "https://www.hemsedal.kommune.no/siteassets/helse-sosial-og-omsorg/retningslinjer-for-oppholdsbetaling-i-institusjon-vedtatt-i-livslop-12.03.26.pdf",
+   "dated": "2026-03-12",
+   "read_on": "2026-12-22",
+   "state": "current",
+   "state_note": "Praksis i én kommune, ikke et krav."
+  },
+  {
+   "id": "halden",
+   "title": "Håndbok i vederlagsberegning 2021",
+   "publisher": "Halden kommune",
+   "kind": "local_practice",
+   "url": "https://www.halden.kommune.no/_f/p1/i1d8c3e33-c171-4969-b673-01bd6d6c87d1/handbok-i-vederlagsberegning-2021.pdf",
+   "dated": "2021",
+   "read_on": "2026-12-22",
+   "state": "partly_outdated",
+   "state_note": "Gjengir departementets merknader i rundskriv I-47/98. Satsene er fra 2021, og reglene om etterlatte er endret siden."
+  },
+  {
+   "id": "vestre-toten",
+   "title": "Lokale regler i beregning av egenandel i langtidsplassopphold",
+   "publisher": "Vestre Toten kommune",
+   "kind": "local_practice",
+   "url": "https://vestre-toten.kommune.no/_f/p1/i534350be-1bb2-43af-a22d-734b14851c36/egenandel-i-langtidsopphold2024.pdf",
+   "dated": "2024",
+   "read_on": "2026-12-22",
+   "state": "current",
+   "state_note": "Praksis i én kommune, ikke et krav."
+  },
+  {
+   "id": "midt-telemark",
+   "title": "Forklaring av egenbetaling på sykehjem",
+   "publisher": "Midt-Telemark kommune",
+   "kind": "local_practice",
+   "url": "https://midt-telemark.kommune.no/_f/p5/i58781b86-142f-40c1-9397-71c2deb3ce2d/egenbetaling_sykehjem_forklaring.pdf",
+   "read_on": "2026-12-22",
+   "state": "current",
+   "state_note": "Praksis i én kommune, ikke et krav."
+  },
+  {
+   "id": "helligdagsloven",
+   "title": "Lov om helligdager",
+   "publisher": "Lovdata",
+   "kind": "law",
+   "document": "LOV-1995-02-24-12",
+   "read_on": "2026-12-22",
+   "state": "current"
+  },
+  {
+   "id": "mai-dagene",
+   "title": "Lov om 1. og 17. mai",
+   "publisher": "Lovdata",
+   "kind": "law",
+   "document": "LOV-1947-04-26-1",
+   "read_on": "2026-12-22",
+   "state": "current"
+  }
+ ],
+ "terms": [
+  {
+   "term": "Egenandel",
+   "meaning": "Det beboeren betaler for oppholdet. Kommunene kaller det også egenbetaling, vederlag og oppholdsbetaling.",
+   "basis": [
+    {
+     "source": "egenandelsforskriften",
+     "section": "3",
+     "quote": "Egenandelen må ikke overstige de reelle oppholdsutgifter."
+    }
+   ]
+  },
+  {
+   "term": "Korttidsopphold",
+   "meaning": "Et opphold med en sluttdato, enten hele døgn, bare dag eller bare natt.",
+   "basis": [
+    {
+     "source": "egenandelsforskriften",
+     "section": "1",
+     "quote": "korttidsopphold: Tidsavgrenset opphold i institusjon gitt som døgnopphold, dagopphold eller nattopphold."
+    }
+   ]
+  },
+  {
+   "term": "Langtidsopphold",
+   "meaning": "Et opphold uten sluttdato, eller et opphold med sluttdato når beboeren har vært på institusjon i minst 60 døgn i kalenderåret.",
+   "basis": [
+    {
+     "source": "egenandelsforskriften",
+     "section": "1",
+     "quote": "langtidsopphold: Opphold i institusjon på ubestemt tid eller tidsavgrenset opphold når vedkommende har vært på institusjon i minst 60 døgn pr. kalenderår"
+    }
+   ]
+  },
+  {
+   "term": "Fribeløp",
+   "meaning": "Den delen av inntekten opp til grunnbeløpet som det ikke skal betales av.",
+   "basis": [
+    {
+     "source": "egenandelsforskriften",
+     "section": "3",
+     "quote": "fratrukket et fribeløp på kroner"
+    }
+   ]
+  },
+  {
+   "term": "Fordelen av fribeløpet",
+   "meaning": "Det beboeren faktisk sparer på fribeløpet: 75 prosent av det. Forskriften forklarer ikke ordene. Se uenighet C2.",
+   "basis": [
+    {
+     "source": "egenandelsforskriften",
+     "section": "3",
+     "quote": "Betalingen skal begrenses slik at enhver har i behold til eget bruk minst 25 prosent av folketrygdens grunnbeløp i tillegg til fordelen av fribeløpet"
+    },
+    {
+     "source": "halden",
+     "note": "Fordelen av fribeløpet = 75 % av fribeløpet."
+    },
+    {
+     "source": "vestre-toten"
+    }
+   ]
+  },
+  {
+   "term": "Grunnbeløpet (G)",
+   "meaning": "Folketrygdens grunnbeløp. Det endres 1. mai hvert år.",
+   "basis": [
+    {
+     "source": "grunnbeloep-2026",
+     "section": "1",
+     "quote": "Grunnbeløpet i folketrygden fastsettes til 136 549 kroner."
+    }
+   ]
+  },
+  {
+   "term": "Beregningsgrunnlaget",
+   "meaning": "Årets inntekt minus skatt, gjeldsrenter og fradraget for familien hjemme.",
+   "basis": [
+    {
+     "source": "egenandelsforskriften",
+     "section": "5",
+     "quote": "Fradrag skal skje etter at inntekten er fratrukket skatt og gjeldsrenter."
+    }
+   ]
+  },
+  {
+   "term": "Reelle oppholdsutgifter",
+   "meaning": "Det oppholdet koster kommunen, uten kapitalutgifter. Kommunen fastsetter summen for hver institusjon.",
+   "basis": [
+    {
+     "source": "egenandelsforskriften",
+     "section": "3",
+     "quote": "Kapitalutgiftene skal ikke tas med i beregningen av oppholdsutgiftene."
+    }
+   ]
+  },
+  {
+   "term": "Virkedag",
+   "meaning": "Alle dager unntatt lørdager, søndager og disse: 1. januar, skjærtorsdag, langfredag, 1. og 2. påskedag, 1. mai, 17. mai, Kristi himmelfartsdag, 1. og 2. pinsedag, 25. og 26. desember. Julaften og nyttårsaften er virkedager når de ikke faller i en helg.",
+   "basis": [
+    {
+     "source": "helligdagsloven",
+     "section": "2",
+     "quote": "Følgende dager er helligdag"
+    },
+    {
+     "source": "mai-dagene",
+     "section": "1",
+     "quote": "skal være jamstelt med søndager"
+    },
+    {
+     "source": "domstolloven",
+     "section": "149",
+     "quote": "Ender en frist paa en lørdag, helgedag eller dag som etter lovgivningen er likestilt med helgedag"
+    }
+   ]
+  }
+ ],
+ "parameters": [
+  {
+   "id": "base_amount",
+   "label": "Folketrygdens grunnbeløp (G)",
+   "unit": "kroner",
+   "values": [
+    {
+     "value": 130160,
+     "from": "2025-05-01",
+     "to": "2026-04-30"
+    },
+    {
+     "value": 136549,
+     "from": "2026-05-01"
+    }
+   ],
+   "basis": [
+    {
+     "source": "grunnbeloep-2026",
+     "section": "1",
+     "quote": "Grunnbeløpet i folketrygden fastsettes til 136 549 kroner."
+    },
+    {
+     "source": "gjesdal",
+     "note": "130 160 kroner fra 1. mai 2025."
+    }
+   ]
+  },
+  {
+   "id": "free_amount",
+   "label": "Fribeløp",
+   "unit": "kroner per år",
+   "values": [
+    {
+     "value": 10950,
+     "from": "2026-01-01",
+     "to": "2026-12-31"
+    },
+    {
+     "value": 11500,
+     "from": "2027-01-01"
+    }
+   ],
+   "basis": [
+    {
+     "source": "egenandelsforskriften",
+     "section": "3",
+     "quote": "fratrukket et fribeløp på kroner"
+    },
+    {
+     "source": "endring-2027",
+     "section": "kapI",
+     "quote": "fratrukket et fribeløp på kroner 11 500 pr. år"
+    }
+   ]
+  },
+  {
+   "id": "free_amount_double_room",
+   "label": "Fribeløp når beboeren mot sin vilje bor på dobbeltrom",
+   "unit": "kroner per år",
+   "values": [
+    {
+     "value": 52950,
+     "from": "2026-01-01",
+     "to": "2026-12-31"
+    },
+    {
+     "value": 55550,
+     "from": "2027-01-01"
+    }
+   ],
+   "basis": [
+    {
+     "source": "egenandelsforskriften",
+     "section": "3",
+     "quote": "Beboer som, uten selv å ønske det, legges på dobbeltrom skal ved beregningen tilstås et fribeløp"
+    },
+    {
+     "source": "endring-2027",
+     "section": "kapI",
+     "quote": "tilstås et fribeløp på kroner 55 550 pr. år"
+    }
+   ]
+  },
+  {
+   "id": "share_below",
+   "label": "Andel av inntekten opp til G, etter fribeløpet",
+   "unit": "andel",
+   "values": [
+    {
+     "value": 0.75
+    }
+   ],
+   "basis": [
+    {
+     "source": "egenandelsforskriften",
+     "section": "3",
+     "quote": "kan det kreves betalt 75 prosent årlig"
+    }
+   ]
+  },
+  {
+   "id": "share_above",
+   "label": "Høyeste andel av inntekten over G",
+   "unit": "andel",
+   "values": [
+    {
+     "value": 0.85
+    }
+   ],
+   "basis": [
+    {
+     "source": "egenandelsforskriften",
+     "section": "3",
+     "quote": "Av inntekter utover folketrygdens grunnbeløp betales inntil 85 prosent"
+    }
+   ]
+  },
+  {
+   "id": "share_kept",
+   "label": "Andel av G beboeren alltid har igjen",
+   "unit": "andel",
+   "values": [
+    {
+     "value": 0.25
+    }
+   ],
+   "basis": [
+    {
+     "source": "egenandelsforskriften",
+     "section": "3",
+     "quote": "Betalingen skal begrenses slik at enhver har i behold til eget bruk minst 25 prosent av folketrygdens grunnbeløp i tillegg til fordelen av fribeløpet"
+    }
+   ]
+  },
+  {
+   "id": "short_stay_rate",
+   "label": "Høyeste pris for korttidsopphold",
+   "unit": "kroner per døgn",
+   "values": [
+    {
+     "value": 205,
+     "from": "2026-01-01",
+     "to": "2026-12-31"
+    },
+    {
+     "value": 210,
+     "from": "2027-01-01"
+    }
+   ],
+   "basis": [
+    {
+     "source": "egenandelsforskriften",
+     "section": "4",
+     "quote": "for korttidsopphold"
+    },
+    {
+     "source": "endring-2027",
+     "section": "kapI",
+     "quote": "inntil kroner 210 pr. døgn for korttidsopphold"
+    }
+   ]
+  },
+  {
+   "id": "day_or_night_rate",
+   "label": "Høyeste pris for et dag- eller nattopphold",
+   "unit": "kroner per gang",
+   "values": [
+    {
+     "value": 115,
+     "from": "2026-01-01",
+     "to": "2026-12-31"
+    },
+    {
+     "value": 120,
+     "from": "2027-01-01"
+    }
+   ],
+   "basis": [
+    {
+     "source": "egenandelsforskriften",
+     "section": "4",
+     "quote": "for det enkelte dag- eller nattopphold"
+    },
+    {
+     "source": "endring-2027",
+     "section": "kapI",
+     "quote": "inntil kroner 120 for det enkelte dag- eller nattopphold"
+    }
+   ]
+  },
+  {
+   "id": "days_before_income_fee",
+   "label": "Døgn i kalenderåret før betalingen følger inntekten",
+   "unit": "døgn",
+   "values": [
+    {
+     "value": 60
+    }
+   ],
+   "basis": [
+    {
+     "source": "egenandelsforskriften",
+     "section": "6",
+     "quote": "når vedkommende har vært på institusjon i minst 60 døgn pr. kalenderår"
+    }
+   ]
+  },
+  {
+   "id": "survivor_share",
+   "label": "Tenkt omstillingsstønad for ektefelle under 67 år, i antall G",
+   "unit": "G",
+   "values": [
+    {
+     "value": 2.25
+    }
+   ],
+   "basis": [
+    {
+     "source": "egenandelsforskriften",
+     "section": "5",
+     "quote": "Fradraget skal minst tilsvare de brutto pensjonsytelser ektefelle/barn ville fått fra folketrygden dersom institusjonsbeboeren var død"
+    },
+    {
+     "source": "hdir-etterlatte",
+     "note": "2,25 ganger G."
+    }
+   ]
+  },
+  {
+   "id": "child_survivor_share",
+   "label": "Tenkt barnepensjon per barn, i antall G",
+   "unit": "G",
+   "values": [
+    {
+     "value": 1
+    }
+   ],
+   "basis": [
+    {
+     "source": "egenandelsforskriften",
+     "section": "5",
+     "quote": "Fradraget skal minst tilsvare de brutto pensjonsytelser ektefelle/barn ville fått fra folketrygden dersom institusjonsbeboeren var død"
+    },
+    {
+     "source": "hdir-etterlatte",
+     "note": "1 G til barnet fyller 20 år."
+    }
+   ]
+  },
+  {
+   "id": "share_other_pensions",
+   "label": "Andel av andre pensjoner som trekkes fra når beboeren har familie hjemme",
+   "unit": "andel",
+   "values": [
+    {
+     "value": 0.5
+    }
+   ],
+   "basis": [
+    {
+     "source": "egenandelsforskriften",
+     "section": "5",
+     "quote": "50 prosent av beboerens brutto offentlige pensjoner etter samordning og 50 prosent av beboerens brutto private pensjonsytelser"
+    }
+   ]
+  }
+ ],
+ "data_needed": [
+  {
+   "id": "stay",
+   "label": "Vedtaket om opphold: type, innflyttingsdag, sluttdag, formål og romtype",
+   "from_where": "Kommunens journalsystem for pleie og omsorg",
+   "access": "Integrasjon mot fagsystemet. Betalingen trenger ikke helseopplysningene.",
+   "used_by": [
+    "R01",
+    "R02",
+    "R04",
+    "R12"
+   ],
+   "basis": [
+    {
+     "source": "egenandelsforskriften",
+     "section": "1",
+     "quote": "langtidsopphold: Opphold i institusjon på ubestemt tid eller tidsavgrenset opphold når vedkommende har vært på institusjon i minst 60 døgn pr. kalenderår"
+    }
+   ]
+  },
+  {
+   "id": "earlier_stays",
+   "label": "Tidligere døgn på institusjon i kalenderåret",
+   "from_where": "Kommunens journalsystem, og beboeren for opphold i andre kommuner",
+   "access": "Integrasjon, og spørsmål til beboeren",
+   "used_by": [
+    "R02",
+    "R04",
+    "R05"
+   ],
+   "basis": [
+    {
+     "source": "egenandelsforskriften",
+     "section": "6",
+     "quote": "Ved flytting direkte fra annen institusjon eller privat forpleining skal tiden for opphold i denne institusjon mv. medregnes."
+    }
+   ]
+  },
+  {
+   "id": "income",
+   "label": "Årets inntekter, skatt og gjeldsrenter",
+   "from_where": "Skatteetaten: skatteoppgjør og skattemelding",
+   "access": "Fiks skatte- og inntektsopplysninger (beregning «langtidsopphold-institusjon», type LANGTIDSOPPHOLD_INSTITUSJON). Tjenesten gir et inntektsgrunnlag og lar saksbehandleren legge til poster.",
+   "used_by": [
+    "R06",
+    "R07",
+    "R19"
+   ],
+   "basis": [
+    {
+     "source": "egenandelsforskriften",
+     "section": "3",
+     "quote": "Kommunen kan kreve opplysninger om inntektsforhold som er nødvendig for å kunne fastsette egenandelen."
+    },
+    {
+     "source": "hdir-avklaringer",
+     "note": "Kommunen har behov for opplysningene. Utleveringen reguleres av skattelovgivningen."
+    },
+    {
+     "source": "ks-fiks-skatt"
+    },
+    {
+     "source": "fiks-spesifikasjon"
+    }
+   ]
+  },
+  {
+   "id": "pension",
+   "label": "Løpende pensjon og trygd, skattetrekk og trekk for oppholdet",
+   "from_where": "Nav",
+   "access": "Kommunen får opplysninger fra Nav. Vi har ikke funnet en åpen beskrivelse av et grensesnitt.",
+   "used_by": [
+    "R06",
+    "R20"
+   ],
+   "basis": [
+    {
+     "source": "egenandelsforskriften",
+     "section": "3",
+     "quote": "Arbeids- og velferdsetaten kan holde tilbake utbetaling av trygdeytelser"
+    },
+    {
+     "source": "trondheim",
+     "note": "Regnskapstjenesten henter inntekt fra Nav og Skatteetaten."
+    }
+   ]
+  },
+  {
+   "id": "family",
+   "label": "Ektefelle og barn som bor hjemme, med fødselsår, inntekt og pensjon",
+   "from_where": "Folkeregisteret og Skatteetaten. Beboeren bekrefter.",
+   "access": "Fiks folkeregister og Fiks skatte- og inntektsopplysninger (persontypene EKTEFELLE og BARN)",
+   "used_by": [
+    "R08",
+    "R09",
+    "R10",
+    "R22"
+   ],
+   "basis": [
+    {
+     "source": "egenandelsforskriften",
+     "section": "5",
+     "quote": "har hjemmeboende ektefelle eller mindreårig barn, eller helt eller delvis forsørger barn over 18 år"
+    },
+    {
+     "source": "fiks-spesifikasjon"
+    }
+   ]
+  },
+  {
+   "id": "real_cost",
+   "label": "Hva oppholdet koster per måned ved institusjonen",
+   "from_where": "Kommunens vedtak",
+   "access": "Legges inn av kommunen, med dato",
+   "used_by": [
+    "R15"
+   ],
+   "basis": [
+    {
+     "source": "egenandelsforskriften",
+     "section": "3",
+     "quote": "Kommunen fastsetter oppholdsutgiftene ved den enkelte institusjon."
+    },
+    {
+     "source": "bergen",
+     "note": "53 700 kroner per måned i 2026."
+    },
+    {
+     "source": "trondheim",
+     "note": "56 846 kroner per måned i 2026."
+    }
+   ]
+  },
+  {
+   "id": "housing",
+   "label": "Dokumenterte boutgifter i den gamle boligen, og bankinnskudd når kommunen krever det",
+   "from_where": "Beboeren",
+   "access": "Vedlegg",
+   "used_by": [
+    "R11"
+   ],
+   "basis": [
+    {
+     "source": "egenandelsforskriften",
+     "section": "5",
+     "quote": "Fradrag kan også fastsettes på grunnlag av hva som er rimelig ut fra vedkommendes inntekt og forholdene for øvrig"
+    },
+    {
+     "source": "trondheim"
+    },
+    {
+     "source": "bergen"
+    }
+   ]
+  },
+  {
+   "id": "representative",
+   "label": "Verge eller nærmeste pårørende som skal få brevene",
+   "from_where": "Folkeregisteret for verge. Journalsystemet for pårørende.",
+   "access": "Integrasjon",
+   "used_by": [
+    "R03"
+   ],
+   "basis": [
+    {
+     "source": "egenandelsforskriften",
+     "section": "2",
+     "quote": "skal slik underretning også gis til verge eller nærmeste pårørende"
+    }
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "id": "R01",
+   "title": "Når kommunen kan ta betalt",
+   "kind": "condition",
+   "decided_by": "system",
+   "text": "Kommunen kan ta betalt når den dekker hele eller deler av oppholdet eller har stilt garanti for det. Et korttidsopphold som først og fremst skal avlaste pårørende, er gratis. Døgnplass for øyeblikkelig hjelp er også gratis.",
+   "basis": [
+    {
+     "source": "egenandelsforskriften",
+     "section": "1",
+     "quote": "korttidsopphold som primært ytes for å avlaste pårørende i deres omsorgsoppgaver"
+    },
+    {
+     "source": "egenandelsforskriften",
+     "section": "1",
+     "quote": "døgnplasser som kommunen oppretter for å sørge for tilbud om døgnopphold for øyeblikkelig hjelp"
+    }
+   ],
+   "control": {
+    "ask": "Dekker kommunen oppholdet, og er avlastning og øyeblikkelig hjelp holdt gratis?",
+    "evidence": []
+   }
+  },
+  {
+   "id": "R02",
+   "title": "Kort eller langt opphold",
+   "kind": "condition",
+   "decided_by": "system",
+   "text": "Et opphold uten sluttdato er langt fra første dag. Et opphold med sluttdato er kort til beboeren har vært 60 døgn på institusjon i kalenderåret. Fra døgn nummer 61 følger betalingen inntekten. Døgnene trenger ikke henge sammen. Tellingen starter på nytt 1. januar.",
+   "basis": [
+    {
+     "source": "egenandelsforskriften",
+     "section": "1",
+     "quote": "langtidsopphold: Opphold i institusjon på ubestemt tid eller tidsavgrenset opphold når vedkommende har vært på institusjon i minst 60 døgn pr. kalenderår"
+    },
+    {
+     "source": "egenandelsforskriften",
+     "section": "6",
+     "quote": "Har beboeren hatt flere korttidsopphold kan kommunen kreve egenandel etter § 3 når vedkommende har vært på institusjon i minst 60 døgn pr. kalenderår."
+    },
+    {
+     "source": "hemsedal",
+     "note": "Fra og med døgn 61. Ved nytt år gjelder døgnprisen igjen."
+    },
+    {
+     "source": "bergen",
+     "note": "Døgnpris for de 60 første døgnene."
+    }
+   ],
+   "control": {
+    "ask": "Er døgnene i kalenderåret talt riktig?",
+    "evidence": []
+   }
+  },
+  {
+   "id": "R03",
+   "title": "Si fra om betalingen før innflytting",
+   "kind": "duty",
+   "decided_by": "system",
+   "text": "Beboeren skal få skriftlig beskjed om at det kan bli betaling, før eller senest samtidig med avtalen om å flytte inn. Send den også til verge eller nærmeste pårørende når beboeren ønsker det, eller ikke selv kan ta imot. Om beboeren kan ta imot, vurderer en person.",
+   "basis": [
+    {
+     "source": "egenandelsforskriften",
+     "section": "2",
+     "quote": "Slik underretning skal gis før eller senest samtidig med at avtale om flytting til institusjon mv. blir inngått."
+    },
+    {
+     "source": "egenandelsforskriften",
+     "section": "2",
+     "quote": "I de tilfeller hvor beboeren ønsker det eller hvor vedkommende er ute av stand til å motta underretning, skal slik underretning også gis til verge eller nærmeste pårørende."
+    }
+   ],
+   "control": {
+    "ask": "Fikk beboeren skriftlig beskjed før eller samtidig med avtalen om å flytte inn?",
+    "evidence": [
+     "told_on"
+    ]
+   }
+  },
+  {
+   "id": "R04",
+   "title": "Første og siste dag det betales for",
+   "kind": "deadline",
+   "decided_by": "system",
+   "text": "Et langtidsopphold er gratis den første måneden etter innflyttingen. Kommer beboeren rett fra en annen institusjon, regnes måneden fra den dagen oppholdet der begynte. Har beboeren alt hatt 60 døgn på institusjon i kalenderåret, betales det fra første dag. Korttidsopphold betales fra første dag. Det betales til og med den dagen oppholdet slutter.",
+   "basis": [
+    {
+     "source": "egenandelsforskriften",
+     "section": "6",
+     "quote": "For langtidsopphold kan krav om egenandel først gjøres gjeldende etter en måned regnet fra innflyttingsdato. Ved flytting direkte fra annen institusjon eller privat forpleining skal tiden for opphold i denne institusjon mv. medregnes."
+    },
+    {
+     "source": "egenandelsforskriften",
+     "section": "6",
+     "quote": "Plikten til å yte egenandel gjelder til og med den dag institusjonsoppholdet opphører."
+    },
+    {
+     "source": "bergen",
+     "note": "60 døgn i samme kalenderår gir unntak fra den gratis måneden."
+    }
+   ],
+   "control": {
+    "ask": "Er første og siste betalingsdag riktig?",
+    "evidence": []
+   }
+  },
+  {
+   "id": "R05",
+   "title": "Prisen for et korttidsopphold",
+   "kind": "calculation",
+   "decided_by": "system",
+   "text": "Bruk satsen per døgn (short_stay_rate), eller satsen per gang når oppholdet bare er på dagen eller natten (day_or_night_rate). Bruk satsen som gjelder den enkelte dagen. Satsene er de høyeste kommunen kan ta.",
+   "basis": [
+    {
+     "source": "egenandelsforskriften",
+     "section": "4",
+     "quote": "for korttidsopphold"
+    },
+    {
+     "source": "egenandelsforskriften",
+     "section": "6",
+     "quote": "Kommunen har adgang til å ta betaling for korttidsopphold og dag- eller nattopphold fra første dag."
+    }
+   ],
+   "control": {
+    "ask": "Er satsen den som gjaldt hver enkelt dag?",
+    "evidence": []
+   }
+  },
+  {
+   "id": "R06",
+   "title": "Hva som er inntekt",
+   "kind": "condition",
+   "decided_by": "system",
+   "text": "Ta med årets pensjon og løpende trygd, arbeid, næring, leie, renter og annen avkastning av formue, som aksjeutbytte. Ta ikke med gevinst ved salg av bolig eller aksjer, selve formuen, barnetrygd, grunnstønad eller avkastning av erstatning for framtidige utgifter. En inntekt som ikke står på listen, går til en saksbehandler.",
+   "basis": [
+    {
+     "source": "egenandelsforskriften",
+     "section": "3",
+     "quote": "Som inntekt regnes årets inntekter på grunnlag av pensjon, andre løpende trygdeytelser, arbeidsinntekt, næringsinntekt, leieinntekt, renter og annen avkastning av formue, etter fradrag av skatt og gjeldsrenter"
+    },
+    {
+     "source": "egenandelsforskriften",
+     "section": "3",
+     "quote": "Avkastning av erstatning for fremtidige utgifter regnes ikke som inntekt."
+    },
+    {
+     "source": "hdir-barnetrygd",
+     "note": "Barnetrygd og grunnstønad er ikke med."
+    },
+    {
+     "source": "trondheim",
+     "note": "Formue og gevinster er ikke med. Renteinntekter og aksjeutbytte er med."
+    },
+    {
+     "source": "oslo"
+    }
+   ],
+   "control": {
+    "ask": "Er bare det som er inntekt, tatt med, og gikk ukjente poster til et menneske?",
+    "evidence": []
+   }
+  },
+  {
+   "id": "R07",
+   "title": "Trekk fra skatt og gjeldsrenter",
+   "kind": "calculation",
+   "decided_by": "system",
+   "text": "Trekk årets skatt og beboerens egne gjeldsrenter fra inntekten. Avdrag på lån trekkes ikke fra.",
+   "basis": [
+    {
+     "source": "egenandelsforskriften",
+     "section": "3",
+     "quote": "etter fradrag av skatt og gjeldsrenter"
+    },
+    {
+     "source": "vestre-toten",
+     "note": "Bare gjeldsrenter beboeren selv hefter for. Ikke avdrag."
+    }
+   ],
+   "control": {
+    "ask": "Er skatt og egne gjeldsrenter trukket fra, og ikke avdrag?",
+    "evidence": []
+   }
+  },
+  {
+   "id": "R08",
+   "title": "Fradrag for ektefelle hjemme",
+   "kind": "calculation",
+   "decided_by": "system",
+   "text": "Trekk minst fra det ektefellen ville fått fra folketrygden om beboeren var død, minus ektefellens egen arbeidsinntekt og pensjon fra folketrygden, krone for krone. Er ektefellen under 67 år uten pensjon og uføretrygd, er utgangspunktet 2,25 G i tre år etter innflyttingen. Det gjelder til 67 år når ektefellen er født i 1963 eller før og har tjent under 2 G de siste fem årene. Er ektefellen alderspensjonist født i 1962 eller før, må Nav eller kommunen først regne ut den tenkte etterlattepensjonen. Alderspensjonist født i 1963 eller senere, offentlig AFP og uføretrygd gir ikke noe fradrag etter denne regelen. Da skal en saksbehandler vurdere R11.",
+   "basis": [
+    {
+     "source": "egenandelsforskriften",
+     "section": "5",
+     "quote": "Fradraget skal minst tilsvare de brutto pensjonsytelser ektefelle/barn ville fått fra folketrygden dersom institusjonsbeboeren var død"
+    },
+    {
+     "source": "egenandelsforskriften",
+     "section": "5",
+     "quote": "skal de beregnede brutto pensjonsytelser i forrige punktum reduseres krone for krone mot ektefelle/barns arbeidsinntekter og pensjon fra folketrygden"
+    },
+    {
+     "source": "hdir-etterlatte"
+    },
+    {
+     "source": "hdir-avklaringer",
+     "note": "Offentlig AFP, og tenkt gjenlevendetillegg som holdes uendret."
+    }
+   ],
+   "formula": "max(0, 2,25 × G − arbeidsinntekt − pensjon fra folketrygden)",
+   "control": {
+    "ask": "Er fradraget for ektefellen regnet etter riktig fødselsår og pensjon?",
+    "evidence": []
+   }
+  },
+  {
+   "id": "R09",
+   "title": "Fradrag for barn hjemme",
+   "kind": "calculation",
+   "decided_by": "system",
+   "text": "Trekk fra 1 G for hvert barn under 18 år, og for barn beboeren forsørger til de fyller 20. Forsørger beboeren et eldre barn, avgjør en saksbehandler. Barnets egen inntekt trekkes ikke fra, slik Helsedirektoratet anbefaler. Se uenighet C4.",
+   "basis": [
+    {
+     "source": "egenandelsforskriften",
+     "section": "5",
+     "quote": "Fradraget skal minst tilsvare de brutto pensjonsytelser ektefelle/barn ville fått fra folketrygden dersom institusjonsbeboeren var død"
+    },
+    {
+     "source": "hdir-etterlatte",
+     "note": "Barnepensjon er 1 G til barnet fyller 20 år. Kommunen bør se bort fra barnets egen inntekt."
+    }
+   ],
+   "control": {
+    "ask": "Er det trukket fra 1 G for hvert barn som gir fradrag?",
+    "evidence": []
+   }
+  },
+  {
+   "id": "R10",
+   "title": "Halvparten av andre pensjoner",
+   "kind": "calculation",
+   "decided_by": "system",
+   "text": "Har beboeren ektefelle eller barn som gir fradrag, trekkes også halvparten av beboerens pensjoner utenom folketrygden fra: offentlig tjenestepensjon etter samordning og private pensjoner. Regn av beløpet før skatt.",
+   "basis": [
+    {
+     "source": "egenandelsforskriften",
+     "section": "5",
+     "quote": "50 prosent av beboerens brutto offentlige pensjoner etter samordning og 50 prosent av beboerens brutto private pensjonsytelser"
+    },
+    {
+     "source": "halden",
+     "note": "Departementets merknad: offentlige pensjoner «andre enn folketrygdens pensjoner»."
+    }
+   ],
+   "control": {
+    "ask": "Er halvparten av de andre pensjonene trukket fra når beboeren har familie hjemme?",
+    "evidence": []
+   }
+  },
+  {
+   "id": "R11",
+   "title": "Fradrag som er rimelig",
+   "kind": "discretion",
+   "decided_by": "person",
+   "text": "Kommunen kan trekke fra mer når det er rimelig. Det brukes til boutgifter i den gamle boligen de første månedene, og til familier som mistet fradraget da folketrygden ble endret i 2024. Helsedirektoratet ber kommunene vurdere det særskilt.",
+   "basis": [
+    {
+     "source": "egenandelsforskriften",
+     "section": "5",
+     "quote": "Fradrag kan også fastsettes på grunnlag av hva som er rimelig ut fra vedkommendes inntekt og forholdene for øvrig"
+    },
+    {
+     "source": "hdir-etterlatte",
+     "note": "Viktig med særskilt vurdering."
+    },
+    {
+     "source": "trondheim",
+     "note": "50 prosent av boutgiftene i inntil 6 måneder."
+    },
+    {
+     "source": "bergen",
+     "note": "Inntil 4 måneder."
+    },
+    {
+     "source": "hemsedal",
+     "note": "3 000 kroner i måneden i inntil 6 måneder."
+    }
+   ],
+   "control": {
+    "ask": "Vurderte et menneske ekstra fradrag, med en grunn?",
+    "evidence": [
+     "documentation"
+    ]
+   }
+  },
+  {
+   "id": "R12",
+   "title": "Fribeløp og dobbeltrom",
+   "kind": "condition",
+   "decided_by": "system",
+   "text": "Bruk det vanlige fribeløpet (free_amount). Bor beboeren på dobbeltrom uten å ønske det, brukes det høye fribeløpet (free_amount_double_room) for tiden det varer. Om beboeren ønsket det, må stå i vedtaket om plass.",
+   "basis": [
+    {
+     "source": "egenandelsforskriften",
+     "section": "3",
+     "quote": "Beboer som, uten selv å ønske det, legges på dobbeltrom skal ved beregningen tilstås et fribeløp"
+    },
+    {
+     "source": "bergen",
+     "note": "Refunderes månedlig etter melding fra institusjonen."
+    }
+   ],
+   "control": {
+    "ask": "Er riktig fribeløp brukt, også ved dobbeltrom?",
+    "evidence": []
+   }
+  },
+  {
+   "id": "R13",
+   "title": "Regn ut egenandelen",
+   "kind": "calculation",
+   "decided_by": "system",
+   "text": "Ta 75 prosent av beregningsgrunnlaget opp til G, etter at fribeløpet er trukket fra. Legg til 85 prosent av det som er over G. Fribeløpet trekkes bare fra delen under G.",
+   "basis": [
+    {
+     "source": "egenandelsforskriften",
+     "section": "3",
+     "quote": "kan det kreves betalt 75 prosent årlig"
+    },
+    {
+     "source": "egenandelsforskriften",
+     "section": "3",
+     "quote": "Av inntekter utover folketrygdens grunnbeløp betales inntil 85 prosent"
+    },
+    {
+     "source": "oslo",
+     "note": "Samme regnemåte."
+    }
+   ],
+   "formula": "0,75 × (min(grunnlag, G) − fribeløp) + 0,85 × (grunnlag − G), når grunnlaget er over G",
+   "control": {
+    "ask": "Er det regnet 75 prosent opp til G og 85 prosent over?",
+    "evidence": []
+   }
+  },
+  {
+   "id": "R14",
+   "title": "Beboeren skal ha nok igjen",
+   "kind": "calculation",
+   "decided_by": "system",
+   "text": "Beboeren skal ha igjen minst 25 prosent av G og fordelen av fribeløpet, som er 75 prosent av fribeløpet. Er grunnlaget lavere enn G, er det denne grensen som bestemmer egenandelen.",
+   "basis": [
+    {
+     "source": "egenandelsforskriften",
+     "section": "3",
+     "quote": "Betalingen skal begrenses slik at enhver har i behold til eget bruk minst 25 prosent av folketrygdens grunnbeløp i tillegg til fordelen av fribeløpet"
+    },
+    {
+     "source": "hemsedal",
+     "note": "Gjelder også når fradragene gjør grunnlaget lavere enn grunnbeløpet."
+    }
+   ],
+   "formula": "egenandel ≤ grunnlag − (0,25 × G + 0,75 × fribeløp)",
+   "control": {
+    "ask": "Har beboeren igjen minst det loven krever?",
+    "evidence": []
+   }
+  },
+  {
+   "id": "R15",
+   "title": "Aldri mer enn oppholdet koster",
+   "kind": "calculation",
+   "decided_by": "system",
+   "text": "Egenandelen kan ikke være høyere enn det kommunen har fastsatt at oppholdet koster, uten kapitalutgifter.",
+   "basis": [
+    {
+     "source": "egenandelsforskriften",
+     "section": "3",
+     "quote": "Egenandelen må ikke overstige de reelle oppholdsutgifter."
+    }
+   ],
+   "control": {
+    "ask": "Er egenandelen ikke høyere enn det oppholdet koster?",
+    "evidence": [
+     "real_cost_source"
+    ]
+   }
+  },
+  {
+   "id": "R16",
+   "title": "Når opplysninger mangler",
+   "kind": "condition",
+   "decided_by": "system",
+   "text": "Mangler inntekt eller skatt, regnes ingen pris. Saken går til en saksbehandler, som ber beboeren, verge eller pårørende om det som mangler.",
+   "basis": [
+    {
+     "source": "egenandelsforskriften",
+     "section": "3",
+     "quote": "Kommunen kan kreve opplysninger om inntektsforhold som er nødvendig for å kunne fastsette egenandelen."
+    }
+   ],
+   "control": {
+    "ask": "Stoppet saken da inntekt eller skatt manglet?",
+    "evidence": []
+   }
+  },
+  {
+   "id": "R17",
+   "title": "Vedtak og klage",
+   "kind": "deadline",
+   "decided_by": "system",
+   "text": "Gi beboeren beskjed om vedtaket straks. Fristen for å klage er fire uker. Klagen sendes til kommunen. En saksbehandler ser på saken på nytt, og statsforvalteren avgjør hvis kommunen ikke endrer vedtaket. Noen kommuner skriver tre uker. Se uenighet C1.",
+   "basis": [
+    {
+     "source": "egenandelsforskriften",
+     "section": "2",
+     "quote": "Når vedtak om betaling er truffet skal kommunen straks gi underretning om dette til beboeren."
+    },
+    {
+     "source": "egenandelsforskriften",
+     "section": "13",
+     "quote": "gjelder bestemmelsene i pasient- og brukerrettighetsloven kapittel 7"
+    },
+    {
+     "source": "pasient-og-brukerrettighetsloven",
+     "section": "7-5",
+     "quote": "Fristen for klage etter § 7-2 er fire uker etter at vedkommende fikk eller burde ha fått tilstrekkelig kunnskap til å fremme en klage."
+    },
+    {
+     "source": "domstolloven",
+     "section": "149",
+     "quote": "forlenges fristen til den nærmest følgende virkedag"
+    }
+   ],
+   "control": {
+    "ask": "Fikk beboeren vedtaket straks, med fire uker til å klage?",
+    "evidence": [
+     "sent_on",
+     "deadline_in_letter"
+    ]
+   }
+  },
+  {
+   "id": "R18",
+   "title": "Regn på nytt når økonomien endrer seg",
+   "kind": "condition",
+   "decided_by": "system",
+   "text": "Regn på nytt når inntekt, skatt eller familie endrer seg vesentlig, når et vedtak bygger på feil opplysninger, og når G eller satsene endres. Om en endring er vesentlig, vurderer en saksbehandler i tvilstilfeller.",
+   "basis": [
+    {
+     "source": "egenandelsforskriften",
+     "section": "3",
+     "quote": "Dersom beboerens økonomiske situasjon endrer seg vesentlig, eller tidligere vedtak viser seg å bygge på uriktige opplysninger, skal saken tas opp til ny vurdering"
+    },
+    {
+     "source": "vestre-toten",
+     "note": "Ny beregning 1. januar og 1. mai hvert år."
+    }
+   ],
+   "control": {
+    "ask": "Ble egenandelen regnet på nytt da økonomien, G eller satsene endret seg?",
+    "evidence": []
+   }
+  },
+  {
+   "id": "R19",
+   "title": "Etteroppgjør når skatten er klar",
+   "kind": "calculation",
+   "decided_by": "system",
+   "text": "Når skatteoppgjøret for året er klart, regnes egenandelen på nytt med de endelige tallene. Har beboeren betalt for mye, betaler kommunen tilbake. Har beboeren betalt for lite, kan kommunen kreve resten. Det gjelder også dødsboet.",
+   "basis": [
+    {
+     "source": "egenandelsforskriften",
+     "section": "3",
+     "quote": "Viser skatteoppgjøret for foregående år at det ikke er beregnet riktig egenandel, skal det skje et etteroppgjør"
+    },
+    {
+     "source": "vestre-toten",
+     "note": "Kommunen skal betale tilbake, og kan kreve etterbetaling."
+    },
+    {
+     "source": "trondheim",
+     "note": "Etteroppgjør også ved dødsfall."
+    }
+   ],
+   "control": {
+    "ask": "Ble det gjort oppgjør da skatten var klar, og fikk beboeren tilbake det som var betalt for mye?",
+    "evidence": [
+     "settled_on"
+    ]
+   }
+  },
+  {
+   "id": "R20",
+   "title": "Trekk i pensjonen",
+   "kind": "condition",
+   "decided_by": "system",
+   "text": "Nav kan trekke egenandelen av ytelsene fra folketrygden. Kommunen sender faktura for resten.",
+   "basis": [
+    {
+     "source": "egenandelsforskriften",
+     "section": "3",
+     "quote": "Arbeids- og velferdsetaten kan holde tilbake utbetaling av trygdeytelser og andre samordnede ytelser som legges til grunn for betaling av egenandel etter denne forskrift"
+    },
+    {
+     "source": "bergen",
+     "note": "Nav trekker hver måned. Kommunen fakturerer restbeløpet."
+    }
+   ],
+   "control": {
+    "ask": "Er trekket hos Nav og fakturaen til sammen lik egenandelen?",
+    "evidence": [
+     "collected"
+    ]
+   }
+  },
+  {
+   "id": "R21",
+   "title": "Kommunen kan ta mindre",
+   "kind": "condition",
+   "decided_by": "system",
+   "text": "Alle satser og andeler er øvre grenser. Har kommunen lavere satser, brukes de.",
+   "basis": [
+    {
+     "source": "egenandelsforskriften",
+     "section": "3",
+     "quote": "Av inntekter utover folketrygdens grunnbeløp betales inntil 85 prosent"
+    },
+    {
+     "source": "hdir-barnetrygd",
+     "note": "Kommunen står fritt til å kreve en lavere egenandel."
+    }
+   ],
+   "control": {
+    "ask": "Er kommunens egne satser brukt når de er lavere?",
+    "evidence": [
+     "local_rate_checked"
+    ]
+   }
+  },
+  {
+   "id": "R22",
+   "title": "Samboer hjemme",
+   "kind": "discretion",
+   "decided_by": "person",
+   "text": "Forskriften gir fradrag for ektefelle, ikke for samboer. En saksbehandler vurderer om samboeren skal gi fradrag etter R11. Se uenighet C3.",
+   "basis": [
+    {
+     "source": "egenandelsforskriften",
+     "section": "5",
+     "quote": "har hjemmeboende ektefelle eller mindreårig barn"
+    },
+    {
+     "source": "halden",
+     "note": "Samboerskap gir ikke rett til fradrag."
+    },
+    {
+     "source": "bergen",
+     "note": "Samboer kan gi fradrag."
+    }
+   ],
+   "control": {
+    "ask": "Vurderte et menneske om samboeren gir fradrag?",
+    "evidence": []
+   }
+  },
+  {
+   "id": "R23",
+   "title": "Når beboeren er et barn",
+   "kind": "condition",
+   "decided_by": "system",
+   "text": "Et barn på institusjon betaler bare når barnet har egen inntekt. Foreldrenes inntekt og formue skal ikke være med.",
+   "basis": [
+    {
+     "source": "egenandelsforskriften",
+     "section": "3",
+     "quote": "En forutsetning for kommunens egenandelskrav er at barnet har selvstendig inntekt. Foreldrenes inntekts- og formuesforhold skal holdes utenfor egenandelsberegningen."
+    }
+   ],
+   "control": {
+    "ask": "Er foreldrenes økonomi holdt utenfor når beboeren er et barn?",
+    "evidence": []
+   }
+  },
+  {
+   "id": "R24",
+   "title": "Pensjoner med egne regler",
+   "kind": "condition",
+   "decided_by": "person",
+   "text": "Har beboeren krigspensjon eller en annen pensjon med en egen lov om hva beboeren skal ha igjen, gjelder den loven. En saksbehandler regner begge deler og bruker det som er best for beboeren.",
+   "basis": [
+    {
+     "source": "egenandelsforskriften",
+     "section": "5",
+     "quote": "Dersom det i særlov er gitt bestemmelser om minsteytelse under opphold på institusjon mv. skal disse legges til grunn."
+    },
+    {
+     "source": "halden",
+     "note": "Krigspensjonister skal ha igjen 37 prosent. Den beste av to beregninger brukes."
+    }
+   ],
+   "control": {
+    "ask": "Regnet et menneske etter særloven når beboeren har en slik pensjon?",
+    "evidence": [
+     "special_law"
+    ]
+   }
+  },
+  {
+   "id": "R25",
+   "title": "Hvem som får plass",
+   "kind": "discretion",
+   "decided_by": "person",
+   "text": "Helsepersonell avgjør om en person trenger plass, etter en faglig vurdering. Kommunen skal ha egne kriterier i forskrift, fatte vedtak og føre venteliste. Et system kan holde orden på saken, men skal aldri avgjøre eller foreslå hvem som får plass. Betalingen skal ikke påvirke avgjørelsen.",
+   "basis": [
+    {
+     "source": "helse-og-omsorgstjenesteloven",
+     "section": "3-2a",
+     "quote": "dersom dette etter en helse- og omsorgsfaglig vurdering er det eneste tilbudet som kan sikre pasienten eller brukeren nødvendige og forsvarlige helse- og omsorgstjenester"
+    },
+    {
+     "source": "helse-og-omsorgstjenesteloven",
+     "section": "3-2a",
+     "quote": "Kommunen skal gi forskrift med kriterier for tildeling av langtidsopphold"
+    },
+    {
+     "source": "pasient-og-brukerrettighetsloven",
+     "section": "2-1e",
+     "quote": "har rett til vedtak om dette"
+    }
+   ],
+   "control": {
+    "ask": "Avgjorde helsepersonell plassen, uten at betalingen telte med?",
+    "evidence": [
+     "decision_date"
+    ]
+   }
+  },
+  {
+   "id": "R26",
+   "title": "Svar uten unødig opphold",
+   "kind": "deadline",
+   "decided_by": "system",
+   "text": "Avgjør saken uten unødig opphold. Tar det uforholdsmessig lang tid, skal beboeren få et foreløpig svar med grunnen og når svaret kan ventes. I saker om enkeltvedtak skal det komme innen en måned når saken ikke er avgjort da.",
+   "basis": [
+    {
+     "source": "forvaltningsloven",
+     "section": "11a",
+     "quote": "Forvaltningsorganet skal forberede og avgjøre saken uten ugrunnet opphold."
+    }
+   ],
+   "control": {
+    "ask": "Kom vedtaket eller et foreløpig svar innen en måned?",
+    "evidence": [
+     "done_on"
+    ],
+    "on_time": true
+   }
+  },
+  {
+   "id": "R27",
+   "title": "Saken skal være godt opplyst",
+   "kind": "duty",
+   "decided_by": "person",
+   "text": "Kommunen skal ha det den trenger før den bestemmer noe. Får den opplysninger om beboeren fra andre, skal beboeren som hovedregel få se dem og svare. Systemet viser hva som er hentet, hvor det kom fra og hva som mangler. Et menneske avgjør om det er nok når noe er uklart.",
+   "basis": [
+    {
+     "source": "forvaltningsloven",
+     "section": "17",
+     "quote": "Forvaltningsorganet skal påse at saken er så godt opplyst som mulig før vedtak treffes."
+    }
+   ],
+   "control": {
+    "ask": "Viser loggen hvor hver opplysning kom fra, og når?",
+    "evidence": [
+     "facts_complete"
+    ]
+   }
+  },
+  {
+   "id": "R28",
+   "title": "Veiled den som søker",
+   "kind": "duty",
+   "decided_by": "system",
+   "text": "Forklar reglene, hva som trengs og hva beboeren har rett til, på et språk folk forstår. Oppgi hvem som kan svare på spørsmål. Har noen kommet til feil kommune eller etat, vis dem til den rette.",
+   "basis": [
+    {
+     "source": "forvaltningsloven",
+     "section": "11",
+     "quote": "plikter forvaltningsorganet innen sitt sakområde å gi veiledning"
+    }
+   ],
+   "control": {
+    "ask": "Fikk søkeren vite hvem som kan svare, og ble en sak på feil sted vist videre?",
+    "evidence": [
+     "contact_given"
+    ]
+   }
+  },
+  {
+   "id": "R29",
+   "title": "Vis reglene bak hvert svar",
+   "kind": "duty",
+   "decided_by": "system",
+   "text": "Hver sak skal ha en samsvarslogg: reglene som er brukt, paragrafene bak dem, opplysningene, regnestykket og hvem som avgjorde. Loven krever at vedtaket viser til reglene og fakta. At det gjøres som en logg som et annet system kan kontrollere, er KI-ens forslag. Den nye forvaltningsloven, som ikke er i kraft ennå, vil kreve at reglene i automatiske systemer dokumenteres og offentliggjøres.",
+   "basis": [
+    {
+     "source": "forvaltningsloven",
+     "section": "25",
+     "quote": "I begrunnelsen skal vises til de regler vedtaket bygger på"
+    },
+    {
+     "source": "ny-forvaltningslov",
+     "section": "13",
+     "quote": "Forvaltningsorganet skal dokumentere det rettslige innholdet i automatiserte saksbehandlingssystemer."
+    }
+   ],
+   "control": {
+    "ask": "Viser saken til riktig regel, paragraf og versjon for hvert steg, og kan svaret regnes ut på nytt?",
+    "evidence": [
+     "decision_text"
+    ]
+   }
+  },
+  {
+   "id": "R30",
+   "title": "Når beboeren dør",
+   "kind": "duty",
+   "decided_by": "person",
+   "text": "Det betales til og med dagen beboeren dør. Kommunen varsler boet om at egenandelen blir regnet på nytt når skatten er klar. Er det betalt for mye, får boet pengene. Halden og Hemsedal beskriver dette i sine rutiner. Halden peker også på en frist på seks måneder for krav mot arvingene, som et menneske må kontrollere.",
+   "basis": [
+    {
+     "source": "hemsedal",
+     "note": "Betaling til og med dødsdagen, og varsel til boet."
+    },
+    {
+     "source": "halden",
+     "note": "Varsel til arvingene i god tid."
+    }
+   ],
+   "control": {
+    "ask": "Er betalingen stoppet på dødsdagen, og er boet varslet?",
+    "evidence": [
+     "estate_told_on"
+    ]
+   }
+  },
+  {
+   "id": "R31",
+   "title": "Felles kontoer og uskiftet bo",
+   "kind": "condition",
+   "decided_by": "person",
+   "text": "Bare beboerens egen del av en felles konto eller inntekt regnes med. Spør hvem som eier hva, og regn ikke med ektefellens del. Sitter beboeren i uskiftet bo, regnes hele inntekten med. Den gamle regelen om halv inntekt brukes ikke lenger, ifølge Halden, som viser til et brev fra departementet i 2013. Et menneske avgjør når eierskapet er uklart.",
+   "basis": [
+    {
+     "source": "halden",
+     "note": "Det er den reelle eierandelen som teller. Særregelen for uskiftet bo er ute fra 2016."
+    },
+    {
+     "source": "hemsedal",
+     "note": "Renter i uskiftet bo regnes helt med."
+    }
+   ],
+   "control": {
+    "ask": "Er bare beboerens egen del av felles kontoer regnet med?",
+    "evidence": [
+     "ownership_documented"
+    ]
+   }
+  }
+ ],
+ "requirements": [
+  {
+   "source": "egenandelsforskriften",
+   "section": "1",
+   "quote": "Kommunen kan kreve egenandel for opphold i institusjon som nevnt i helse- og omsorgstjenesteloven § 3-2 første ledd nr. 6 bokstav c når kommunen helt eller delvis dekker utgiftene til opphold i slik institusjon, eller",
+   "rules": [
+    "R01"
+   ]
+  },
+  {
+   "source": "egenandelsforskriften",
+   "section": "1",
+   "quote": "Det kan likevel ikke kreves egenandel for:",
+   "rules": [
+    "R01"
+   ]
+  },
+  {
+   "source": "egenandelsforskriften",
+   "section": "2",
+   "quote": "Det skal underrettes skriftlig om at det kan treffes vedtak om betaling i samsvar med denne forskriften.",
+   "rules": [
+    "R03"
+   ]
+  },
+  {
+   "source": "egenandelsforskriften",
+   "section": "2",
+   "quote": "Slik underretning skal gis før eller senest samtidig med at avtale om flytting til institusjon mv. blir inngått.",
+   "rules": [
+    "R03"
+   ]
+  },
+  {
+   "source": "egenandelsforskriften",
+   "section": "2",
+   "quote": "Underretningen skal gis til beboeren.",
+   "rules": [
+    "R03"
+   ]
+  },
+  {
+   "source": "egenandelsforskriften",
+   "section": "2",
+   "quote": "I de tilfeller hvor beboeren ønsker det eller hvor vedkommende er ute av stand til å motta underretning, skal slik underretning også gis til verge eller nærmeste pårørende.",
+   "rules": [
+    "R03"
+   ]
+  },
+  {
+   "source": "egenandelsforskriften",
+   "section": "2",
+   "quote": "Når vedtak om betaling er truffet skal kommunen straks gi underretning om dette til beboeren.",
+   "rules": [
+    "R17"
+   ]
+  },
+  {
+   "source": "egenandelsforskriften",
+   "section": "2",
+   "quote": "Det skal videre gis opplysning om klageadgangen.",
+   "rules": [
+    "R17"
+   ]
+  },
+  {
+   "source": "egenandelsforskriften",
+   "section": "3",
+   "quote": "Egenandelen må ikke overstige de reelle oppholdsutgifter.",
+   "rules": [
+    "R15"
+   ]
+  },
+  {
+   "source": "egenandelsforskriften",
+   "section": "3",
+   "quote": "Kapitalutgiftene skal ikke tas med i beregningen av oppholdsutgiftene.",
+   "rules": [
+    "R15"
+   ]
+  },
+  {
+   "source": "egenandelsforskriften",
+   "section": "3",
+   "quote": "Av inntekter inntil folketrygdens grunnbeløp, fratrukket et fribeløp på kroner 10 950 pr. år, kan det kreves betalt 75 prosent årlig.",
+   "rules": [
+    "R13"
+   ]
+  },
+  {
+   "source": "egenandelsforskriften",
+   "section": "3",
+   "quote": "Betalingen skal begrenses slik at enhver har i behold til eget bruk minst 25 prosent av folketrygdens grunnbeløp i tillegg til fordelen av fribeløpet.",
+   "rules": [
+    "R14"
+   ]
+  },
+  {
+   "source": "egenandelsforskriften",
+   "section": "3",
+   "quote": "Beboer som, uten selv å ønske det, legges på dobbeltrom skal ved beregningen tilstås et fribeløp på kroner 52 950 pr. år.",
+   "rules": [
+    "R12"
+   ]
+  },
+  {
+   "source": "egenandelsforskriften",
+   "section": "3",
+   "quote": "Kommunen kan kreve egenandel av barn som har opphold i institusjon.",
+   "rules": [
+    "R23"
+   ]
+  },
+  {
+   "source": "egenandelsforskriften",
+   "section": "3",
+   "quote": "Foreldrenes inntekts- og formuesforhold skal holdes utenfor egenandelsberegningen.",
+   "rules": [
+    "R23"
+   ]
+  },
+  {
+   "source": "egenandelsforskriften",
+   "section": "3",
+   "quote": "Kommunen kan kreve opplysninger om inntektsforhold som er nødvendig for å kunne fastsette egenandelen.",
+   "rules": [
+    "R16"
+   ]
+  },
+  {
+   "source": "egenandelsforskriften",
+   "section": "3",
+   "quote": "Dersom beboerens økonomiske situasjon endrer seg vesentlig, eller tidligere vedtak viser seg å bygge på uriktige opplysninger, skal saken tas opp til ny vurdering.",
+   "rules": [
+    "R18"
+   ]
+  },
+  {
+   "source": "egenandelsforskriften",
+   "section": "3",
+   "quote": "Viser skatteoppgjøret for foregående år at det ikke er beregnet riktig egenandel, skal det skje et etteroppgjør.",
+   "rules": [
+    "R19"
+   ]
+  },
+  {
+   "source": "egenandelsforskriften",
+   "section": "5",
+   "quote": "Dersom den som oppholder seg i institusjon mv. har hjemmeboende ektefelle eller mindreårig barn, eller helt eller delvis forsørger barn over 18 år, skal det gjøres fradrag i beregningsgrunnlaget.",
+   "rules": [
+    "R22"
+   ]
+  },
+  {
+   "source": "egenandelsforskriften",
+   "section": "5",
+   "quote": "Fradraget skal minst tilsvare de brutto pensjonsytelser ektefelle/barn ville fått fra folketrygden dersom institusjonsbeboeren var død.",
+   "rules": [
+    "R08",
+    "R09"
+   ]
+  },
+  {
+   "source": "egenandelsforskriften",
+   "section": "5",
+   "quote": "Dersom ektefelle/barn mottar egen arbeidsinntekt eller pensjon fra folketrygden, skal de beregnede brutto pensjonsytelser i forrige punktum reduseres krone for krone mot ektefelle/barns arbeidsinntekter og pensjon fra",
+   "rules": [
+    "R08"
+   ]
+  },
+  {
+   "source": "egenandelsforskriften",
+   "section": "5",
+   "quote": "Dersom det i særlov er gitt bestemmelser om minsteytelse under opphold på institusjon mv. skal disse legges til grunn.",
+   "rules": [
+    "R24"
+   ]
+  },
+  {
+   "source": "egenandelsforskriften",
+   "section": "5",
+   "quote": "Fradrag skal skje etter at inntekten er fratrukket skatt og gjeldsrenter.",
+   "rules": [
+    "R07",
+    "R08"
+   ]
+  },
+  {
+   "source": "egenandelsforskriften",
+   "section": "6",
+   "quote": "Ved flytting direkte fra annen institusjon eller privat forpleining skal tiden for opphold i denne institusjon mv. medregnes.",
+   "rules": [
+    "R04"
+   ]
+  },
+  {
+   "source": "endring-2027",
+   "section": "kapI",
+   "quote": "§ 3 Egenandelens størrelse ved langtidsopphold skal lyde:",
+   "outside": "wording"
+  },
+  {
+   "source": "endring-2027",
+   "section": "kapI",
+   "quote": "Egenandelen må ikke overstige de reelle oppholdsutgifter.",
+   "rules": [
+    "R15"
+   ]
+  },
+  {
+   "source": "endring-2027",
+   "section": "kapI",
+   "quote": "Kapitalutgiftene skal ikke tas med i beregningen av oppholdsutgiftene.",
+   "rules": [
+    "R15"
+   ]
+  },
+  {
+   "source": "endring-2027",
+   "section": "kapI",
+   "quote": "Av inntekter inntil folketrygdens grunnbeløp, fratrukket et fribeløp på kroner 11 500 pr. år, kan det kreves betalt 75 prosent årlig.",
+   "rules": [
+    "R13",
+    "R12"
+   ]
+  },
+  {
+   "source": "endring-2027",
+   "section": "kapI",
+   "quote": "Betalingen skal begrenses slik at enhver har i behold til eget bruk minst 25 prosent av folketrygdens grunnbeløp i tillegg til fordelen av fribeløpet.",
+   "rules": [
+    "R14"
+   ]
+  },
+  {
+   "source": "endring-2027",
+   "section": "kapI",
+   "quote": "Beboer som, uten selv å ønske det, legges på dobbeltrom skal ved beregningen tilstås et fribeløp på kroner 55 550 pr. år.",
+   "rules": [
+    "R12"
+   ]
+  },
+  {
+   "source": "endring-2027",
+   "section": "kapI",
+   "quote": "Kommunen kan kreve egenandel av barn som har opphold i institusjon.",
+   "rules": [
+    "R23"
+   ]
+  },
+  {
+   "source": "endring-2027",
+   "section": "kapI",
+   "quote": "Foreldrenes inntekts- og formuesforhold skal holdes utenfor egenandelsberegningen.",
+   "rules": [
+    "R23"
+   ]
+  },
+  {
+   "source": "endring-2027",
+   "section": "kapI",
+   "quote": "Kommunen kan kreve opplysninger om inntektsforhold som er nødvendig for å kunne fastsette egenandelen.",
+   "rules": [
+    "R16"
+   ]
+  },
+  {
+   "source": "endring-2027",
+   "section": "kapI",
+   "quote": "Dersom beboerens økonomiske situasjon endrer seg vesentlig, eller tidligere vedtak viser seg å bygge på uriktige opplysninger, skal saken tas opp til ny vurdering.",
+   "rules": [
+    "R18"
+   ]
+  },
+  {
+   "source": "endring-2027",
+   "section": "kapI",
+   "quote": "Viser skatteoppgjøret for foregående år at det ikke er beregnet riktig egenandel, skal det skje et etteroppgjør.",
+   "rules": [
+    "R19"
+   ]
+  },
+  {
+   "source": "endring-2027",
+   "section": "kapI",
+   "quote": "§ 4 Egenandelens størrelse ved korttidsopphold skal lyde:",
+   "outside": "wording"
+  },
+  {
+   "source": "endring-2027",
+   "section": "kapI",
+   "quote": "§ 10 Samlet inntektsgradert utgiftstak for praktisk bistand og opplæring skal lyde:",
+   "outside": "wording"
+  },
+  {
+   "source": "endring-2027",
+   "section": "kapI",
+   "quote": "Når kommunen bestemmer den maksimale egenandelen en person skal betale pr. år for tjenester som nevnt i § 8 skal betalingen beregnes på grunnlag av husstandens samlede skattbare nettoinntekt før særfradrag.",
+   "outside": "other_matter"
+  },
+  {
+   "source": "endring-2027",
+   "section": "kapI",
+   "quote": "Til inntekten legges også hjelpestønad fra folketrygden til hjelp i huset, mens omsorgslønn etter helse- og omsorgstjenesteloven § 3-6 skal trekkes fra inntektsgrunnlaget.",
+   "outside": "other_matter"
+  },
+  {
+   "source": "endring-2027",
+   "section": "kapI",
+   "quote": "Dersom husstandens samlede skattbare nettoinntekt før særfradrag er under 2 G, skal den samlede egenandelen for tjenester som nevnt i § 8 ikke overstige et utgiftstak på kroner 250 pr. måned.",
+   "outside": "other_matter"
+  },
+  {
+   "source": "endring-2027",
+   "section": "kapI",
+   "quote": "Kommunen skal minst årlig oppdatere egenandelsvedtaket ut fra nye opplysninger i likning og ny G.",
+   "outside": "other_matter"
+  },
+  {
+   "source": "forvaltningsloven",
+   "section": "11",
+   "quote": "Formålet med veiledningen skal være å gi parter og andre interesserte adgang til å vareta sitt tarv i bestemte saker på best mulig måte.",
+   "outside": "wording"
+  },
+  {
+   "source": "forvaltningsloven",
+   "section": "11",
+   "quote": "Omfanget av veiledningen må likevel tilpasses det enkelte forvaltningsorgans situasjon og kapasitet til å påta seg slik virksomhet.",
+   "outside": "wording"
+  },
+  {
+   "source": "forvaltningsloven",
+   "section": "11",
+   "quote": "Forvaltningsorganer som behandler saker med en eller flere private parter, skal av eget tiltak vurdere partenes behov for veiledning.",
+   "rules": [
+    "R28"
+   ]
+  },
+  {
+   "source": "forvaltningsloven",
+   "section": "11",
+   "quote": "Etter forespørsel fra en part og ellers når sakens art eller partens forhold gir grunn til det, skal forvaltningsorganet gi veiledning om:",
+   "rules": [
+    "R28"
+   ]
+  },
+  {
+   "source": "forvaltningsloven",
+   "section": "11",
+   "quote": "regler for saksbehandlingen, særlig om parters rettigheter og plikter etter forvaltningsloven.",
+   "rules": [
+    "R28"
+   ]
+  },
+  {
+   "source": "forvaltningsloven",
+   "section": "11",
+   "quote": "Uavhengig av om sak pågår, plikter forvaltningsorganet innen sitt sakområde å gi veiledning som nevnt i annet ledd til en person som spør om sine rettigheter og plikter i et konkret forhold som har aktuell interesse for",
+   "rules": [
+    "R28"
+   ]
+  },
+  {
+   "source": "forvaltningsloven",
+   "section": "11",
+   "quote": "Dersom noen henvender seg til urette myndighet, skal det forvaltningsorgan som mottar henvendelsen, om mulig vise vedkommende til rett organ.",
+   "rules": [
+    "R28"
+   ]
+  },
+  {
+   "source": "forvaltningsloven",
+   "section": "11",
+   "quote": "Inneholder en henvendelse til et forvaltningsorgan feil, misforståelser, unøyaktigheter eller andre mangler som avsenderen bør rette, skal organet om nødvendig gi beskjed om dette.",
+   "rules": [
+    "R28"
+   ]
+  },
+  {
+   "source": "forvaltningsloven",
+   "section": "11",
+   "quote": "Kongen kan gi nærmere bestemmelse om utstrekningen av veiledningsplikten og om den måten veiledningen skal ytes på.",
+   "outside": "other_body"
+  },
+  {
+   "source": "forvaltningsloven",
+   "section": "11a",
+   "quote": "Forvaltningsorganet skal forberede og avgjøre saken uten ugrunnet opphold.",
+   "rules": [
+    "R26"
+   ]
+  },
+  {
+   "source": "forvaltningsloven",
+   "section": "11a",
+   "quote": "Dersom det må ventes at det vil ta uforholdsmessig lang tid før en henvendelse kan besvares, skal det forvaltningsorganet som mottok henvendelsen, snarest mulig gi et foreløpig svar.",
+   "rules": [
+    "R26"
+   ]
+  },
+  {
+   "source": "forvaltningsloven",
+   "section": "11a",
+   "quote": "I svaret skal det gjøres rede for grunnen til at henvendelsen ikke kan behandles tidligere, og såvidt mulig angis når svar kan ventes.",
+   "rules": [
+    "R26"
+   ]
+  },
+  {
+   "source": "forvaltningsloven",
+   "section": "11a",
+   "quote": "Foreløpig svar kan unnlates dersom det må anses som åpenbart unødvendig.",
+   "rules": [
+    "R26"
+   ]
+  },
+  {
+   "source": "forvaltningsloven",
+   "section": "11a",
+   "quote": "I saker som gjelder enkeltvedtak, skal det gis foreløpig svar etter annet ledd dersom en henvendelse ikke kan besvares i løpet av en måned etter at den er mottatt.",
+   "rules": [
+    "R26"
+   ]
+  },
+  {
+   "source": "forvaltningsloven",
+   "section": "17",
+   "quote": "Forvaltningsorganet skal påse at saken er så godt opplyst som mulig før vedtak treffes.",
+   "rules": [
+    "R27"
+   ]
+  },
+  {
+   "source": "forvaltningsloven",
+   "section": "17",
+   "quote": "Det skal påse at mindreårige parter har fått mulighet til å gi uttrykk for sitt syn, i den grad de er i stand til å danne seg egne synspunkter på det saken gjelder.",
+   "rules": [
+    "R27"
+   ]
+  },
+  {
+   "source": "forvaltningsloven",
+   "section": "17",
+   "quote": "De mindreåriges syn skal tillegges vekt i samsvar med deres alder og modenhet.",
+   "rules": [
+    "R27"
+   ]
+  },
+  {
+   "source": "forvaltningsloven",
+   "section": "17",
+   "quote": "Dersom det under saksforberedelsen mottar opplysninger om en part eller den virksomhet han driver eller planlegger, og parten etter §§ 18 til 19 har rett til å gjøre seg kjent med disse opplysninger, skal de forelegges",
+   "rules": [
+    "R27"
+   ]
+  },
+  {
+   "source": "forvaltningsloven",
+   "section": "17",
+   "quote": "Partene bør også for øvrig gjøres kjent med opplysninger av vesentlig betydning som det må forutsettes at de har grunnlag og interesse for å uttale seg om, og som parten etter §§ 18 til 19 har rett til å gjøre seg kjent",
+   "rules": [
+    "R27"
+   ]
+  },
+  {
+   "source": "forvaltningsloven",
+   "section": "17",
+   "quote": "Ved avveiningen skal legges vekt på om rask avgjørelse er ønskelig og om hensynet til parten er tilstrekkelig varetatt på annen måte, for eksempel ved at han er gjort kjent med retten etter §§ 18 til 19 til å se sakens",
+   "rules": [
+    "R27"
+   ]
+  },
+  {
+   "source": "forvaltningsloven",
+   "section": "17",
+   "quote": "Dersom en mindreårig over 15 år er part i saken og blir representert av verge, skal opplysninger som nevnt i annet og tredje ledd også forelegges den mindreårige selv, hvis ikke den mindreårige har erklært at det ikke",
+   "rules": [
+    "R27"
+   ]
+  },
+  {
+   "source": "forvaltningsloven",
+   "section": "25",
+   "quote": "I begrunnelsen skal vises til de regler vedtaket bygger på, med mindre parten kjenner reglene.",
+   "rules": [
+    "R29"
+   ]
+  },
+  {
+   "source": "forvaltningsloven",
+   "section": "25",
+   "quote": "I den utstrekning det er nødvendig for å sette parten i stand til å forstå vedtaket, skal begrunnelsen også gjengi innholdet av reglene eller den problemstilling vedtaket bygger på.",
+   "rules": [
+    "R17"
+   ]
+  },
+  {
+   "source": "forvaltningsloven",
+   "section": "25",
+   "quote": "I begrunnelsen skal dessuten nevnes de faktiske forhold som vedtaket bygger på.",
+   "rules": [
+    "R17",
+    "R29"
+   ]
+  },
+  {
+   "source": "forvaltningsloven",
+   "section": "25",
+   "quote": "I tilfelle skal det i underretningen til parten vedlegges kopi av framstillingen.",
+   "rules": [
+    "R17"
+   ]
+  },
+  {
+   "source": "forvaltningsloven",
+   "section": "27",
+   "quote": "Det forvaltningsorgan som har truffet vedtaket, skal sørge for at partene underrettes om vedtaket så snart som mulig.",
+   "rules": [
+    "R17"
+   ]
+  },
+  {
+   "source": "forvaltningsloven",
+   "section": "27",
+   "quote": "Dersom en mindreårig over 15 år er part i saken og blir representert av verge, skal organet også underrette den mindreårige selv.",
+   "rules": [
+    "R17"
+   ]
+  },
+  {
+   "source": "forvaltningsloven",
+   "section": "27",
+   "quote": "Underretning skal gis av det forvaltningsorgan som har truffet vedtaket, hvis ikke særlige grunner tilsier at dette overlates til et annet organ.",
+   "rules": [
+    "R17"
+   ]
+  },
+  {
+   "source": "forvaltningsloven",
+   "section": "27",
+   "quote": "Underretning om vedtaket kan helt unnlates for så vidt underretning må anses åpenbart unødvendig og vedtaket ikke medfører skade eller ulempe for vedkommende part.",
+   "rules": [
+    "R17"
+   ]
+  },
+  {
+   "source": "forvaltningsloven",
+   "section": "27",
+   "quote": "I saker der begrunnelsen etter § 24 skal gis samtidig med vedtaket, bør grunnene gjengis i underretningen.",
+   "rules": [
+    "R17"
+   ]
+  },
+  {
+   "source": "forvaltningsloven",
+   "section": "27",
+   "quote": "Der dette på grunn av særlige forhold ikke kan gjennomføres, og likeledes der partene kan kreve grunngiing etter § 24 annet ledd, skal det i underretningen isteden gis opplysning om på hvilken måte partene kan bli kjent",
+   "rules": [
+    "R17"
+   ]
+  },
+  {
+   "source": "forvaltningsloven",
+   "section": "27",
+   "quote": "I underretningen skal videre gis opplysning om klageadgang, klagefrist, klageinstans og den nærmere fremgangsmåte ved klage, samt om retten etter § 18 , jfr § 19 til å se sakens dokumenter.",
+   "rules": [
+    "R17"
+   ]
+  },
+  {
+   "source": "forvaltningsloven",
+   "section": "27",
+   "quote": "Dersom vedtaket kan tenkes gjennomført til skade for parten før klagesaken er avgjort, skal det også gjøres merksam på adgangen til å be om at gjennomføringen utsettes, jfr. § 42 første ledd.",
+   "rules": [
+    "R17"
+   ]
+  },
+  {
+   "source": "forvaltningsloven",
+   "section": "27",
+   "quote": "Er det etter § 27 b i loven her eller etter særskilt lovbestemmelse et vilkår for søksmål at klageadgangen er nyttet, eller at søksmålet anlegges innen en viss frist, skal parten i underretningen om vedtaket også gjøres",
+   "outside": "other_matter"
+  },
+  {
+   "source": "forvaltningsloven",
+   "section": "27",
+   "quote": "I tillegg til veiledningen etter tredje ledd skal underretningen om enkeltvedtak til sakens parter opplyse om følgende når forholdene gir grunn til det:",
+   "rules": [
+    "R17"
+   ]
+  },
+  {
+   "source": "helse-og-omsorgstjenesteloven",
+   "section": "3-2a",
+   "quote": "Kommunen skal tilby opphold i sykehjem eller tilsvarende bolig særskilt tilrettelagt for heldøgns tjenester dersom dette etter en helse- og omsorgsfaglig vurdering er det eneste tilbudet som kan sikre pasienten eller",
+   "rules": [
+    "R25"
+   ]
+  },
+  {
+   "source": "helse-og-omsorgstjenesteloven",
+   "section": "3-2a",
+   "quote": "Kommunen skal gi forskrift med kriterier for tildeling av langtidsopphold i sykehjem eller tilsvarende bolig særskilt tilrettelagt for heldøgns tjenester.",
+   "rules": [
+    "R25"
+   ]
+  },
+  {
+   "source": "helse-og-omsorgstjenesteloven",
+   "section": "3-2a",
+   "quote": "Forskriften skal også omfatte pasienter og brukere som vil være best tjent med langtidsopphold, men hvor kommunen vurderer at vedkommende med forsvarlig hjelp kan bo hjemme i påvente av langtidsopphold.",
+   "rules": [
+    "R25"
+   ]
+  },
+  {
+   "source": "helse-og-omsorgstjenesteloven",
+   "section": "3-2a",
+   "quote": "Forskriften skal videre regulere hvordan kommunen skal følge opp pasienter eller brukere som venter på langtidsopphold.",
+   "rules": [
+    "R25"
+   ]
+  },
+  {
+   "source": "helse-og-omsorgstjenesteloven",
+   "section": "3-2a",
+   "quote": "Forskriften skal også omfatte pasienter og brukere som vil være best tjent med langtidsopphold, men hvor kommunen vurderer at vedkommende med forsvarlig hjelp kan bo hjemme i påvente av langtidsopphold.",
+   "rules": [
+    "R25"
+   ]
+  },
+  {
+   "source": "helse-og-omsorgstjenesteloven",
+   "section": "3-2a",
+   "quote": "Kommunen skal treffe vedtak om kriteriene etter andre ledd er oppfylt.",
+   "rules": [
+    "R25"
+   ]
+  },
+  {
+   "source": "helse-og-omsorgstjenesteloven",
+   "section": "3-2a",
+   "quote": "Kommunen skal føre ventelister over pasienter og brukere som venter på langtidsopphold etter andre ledd.",
+   "rules": [
+    "R25"
+   ]
+  },
+  {
+   "source": "mai-dagene",
+   "section": "1",
+   "quote": "1. og 17. mai er høgtidsdager og skal være jamstelt med søndager, men ikke når det gjelder føresegner om kirkelige handlinger eller helligdagsfreden.",
+   "rules": [
+    "R17"
+   ]
+  },
+  {
+   "source": "ny-forvaltningslov",
+   "section": "13",
+   "quote": "(1) Forvaltningsorganet skal dokumentere det rettslige innholdet i automatiserte saksbehandlingssystemer.",
+   "rules": [
+    "R29"
+   ]
+  },
+  {
+   "source": "ny-forvaltningslov",
+   "section": "13",
+   "quote": "Dokumentasjonen skal offentliggjøres, med mindre særlige hensyn taler mot det.",
+   "rules": [
+    "R29"
+   ]
+  },
+  {
+   "source": "pasient-og-brukerrettighetsloven",
+   "section": "2-1e",
+   "quote": "Pasient eller bruker har rett til opphold i sykehjem eller tilsvarende bolig særskilt tilrettelagt for heldøgns tjenester dersom dette etter en helse- og omsorgsfaglig vurdering er det eneste tilbudet som kan sikre",
+   "rules": [
+    "R25"
+   ]
+  },
+  {
+   "source": "pasient-og-brukerrettighetsloven",
+   "section": "2-1e",
+   "quote": "Pasient eller bruker som med forsvarlig hjelp kan bo hjemme i påvente av langtidsopphold i sykehjem eller tilsvarende bolig særskilt tilrettelagt for heldøgns tjenester, men som oppfyller kriteriene for tildeling av",
+   "rules": [
+    "R25"
+   ]
+  },
+  {
+   "source": "pasientjournalloven",
+   "section": "11",
+   "quote": "Graden av personidentifikasjon skal ikke være større enn nødvendig for det aktuelle formålet.",
+   "outside": "data_protection"
+  },
+  {
+   "source": "pasientjournalloven",
+   "section": "11",
+   "quote": "Opplysninger om diagnose eller sykdom kan bare behandles når det er nødvendig for å nå formålet med behandlingen av opplysningen.",
+   "outside": "data_protection"
+  },
+  {
+   "source": "skatteforvaltningsforskriften",
+   "section": "3-3-1",
+   "quote": "(1) Ved vurderingen av om kravet til forholdsmessighet i skatteforvaltningsloven § 3-3 annet ledd er oppfylt, skal det legges vekt på om mottakerorganet vil settes i stand til å treffe en riktig avgjørelse, eller utføre",
+   "outside": "other_body"
+  },
+  {
+   "source": "skatteforvaltningsforskriften",
+   "section": "3-3-1",
+   "quote": "Det skal også legges vekt på formålet med behandlingen av opplysninger hos mottakeren, om mottakeren er underlagt taushetsplikt, hvilke opplysninger som skal utleveres og antallet personer som får tilgang til",
+   "outside": "other_body"
+  },
+  {
+   "source": "skatteforvaltningsforskriften",
+   "section": "3-3-1",
+   "quote": "til offentlige myndigheter ifølge lovbestemmelser som fastsetter eller klart forutsetter at taushetsplikten ikke skal være til hinder for å gi opplysningene",
+   "outside": "other_body"
+  },
+  {
+   "source": "hdir-avklaringer",
+   "says": "Det gis ikke fradrag for en ektefelle under 67 år som får AFP.",
+   "rules": [
+    "R08"
+   ],
+   "words": [
+    "Det skal ikke beregnes fradrag i egenandel etter egenandelsforskriften § 5, dersom hjemmeboende ektefelle under 67 år mottar AFP."
+   ]
+  },
+  {
+   "source": "hdir-avklaringer",
+   "says": "For en ektefelle som er alderspensjonist og født i 1944 eller senere, holdes det tenkte tillegget uendret.",
+   "rules": [
+    "R08"
+   ],
+   "words": [
+    "Når det gjelder beregning av fradrag for hjemmeboende ektefelle som er alderspensjonist og som er født i 1944 eller senere, presiseres det at det er det tenkte gjenlevendetillegget som skal holdes nominelt uendret."
+   ]
+  },
+  {
+   "source": "hdir-etterlatte",
+   "says": "Fradraget for en alderspensjonert ektefelle leses sammen med tolkningen fra 7. juli 2025.",
+   "rules": [
+    "R08"
+   ],
+   "words": [
+    "Når det gjelder beregning av fradrag for hjemmeboende ektefelle som er alderspensjonist, bør fortolkningen sees i sammenheng med presiseringer i vår fortolkning av 7. juli 2025, som blant annet gjelder avklaringer til egenandelsforskriften § 5."
+   ]
+  },
+  {
+   "source": "hdir-barnetrygd",
+   "says": "Barnetrygd er ikke inntekt når egenandelen regnes.",
+   "rules": [
+    "R06"
+   ],
+   "words": [
+    "Helsedirektoratet konkluderer derfor med at barnetrygd ikke regnes som inntekt ved beregning av egenandel."
+   ]
+  },
+  {
+   "source": "bergen",
+   "says": "Ingen skal betale mer enn plassen koster.",
+   "rules": [
+    "R15"
+   ],
+   "words": [
+    "Ingen skal betale mer for en institusjonsplass enn det den reelt koster."
+   ]
+  },
+  {
+   "source": "bergen",
+   "says": "Boutgifter må dokumenteres før kommunen gir fradrag. Gjelder i Bergen.",
+   "rules": [
+    "R11"
+   ],
+   "words": [
+    "Søker du om refusjon for boutgifter, sender du oss dokumentasjon på utgifter til husleie, kommunale utgifter og strøm."
+   ]
+  },
+  {
+   "source": "bergen",
+   "says": "Klagen sendes innen fire uker.",
+   "rules": [
+    "R17"
+   ],
+   "words": [
+    "Klagen må være begrunnet og signert, og skal sendes til Etat for behandlingssentre og sykehjem v/ egenbetalingsgruppen innen 4 uker etter at du har mottatt vedtaket."
+   ]
+  },
+  {
+   "source": "trondheim",
+   "says": "Den som har hatt korttidsopphold i mer enn 60 døgn i året, betaler fra første dag.",
+   "rules": [
+    "R04"
+   ],
+   "words": [
+    "Du må også betale fra første dag av oppholdet dersom du samlet har hatt korttidsopphold i mer enn 60 døgn i løpet av kalenderåret."
+   ]
+  },
+  {
+   "source": "trondheim",
+   "says": "Boutgifter ut over seks måneder må det søkes om særskilt. Gjelder i Trondheim.",
+   "rules": [
+    "R11"
+   ],
+   "words": [
+    "Det må søkes særskilt om fradrag for faste boutgifter ut over 6 måneder."
+   ]
+  },
+  {
+   "source": "trondheim",
+   "says": "Oppdager beboeren feil eller endringer, skal dokumentasjon sendes kommunen.",
+   "rules": [
+    "R18"
+   ],
+   "words": [
+    "Dersom du/dere oppdager feil, eller dere kjenner til endringer etter siste tilgjengelige skatteoppgjør som kan ha innvirkning på beregningen, må du/dere sende dokumentasjon til Regnskapstjenesten"
+   ]
+  },
+  {
+   "source": "hemsedal",
+   "says": "Det må ligge dokumentasjon i mappen på at beboeren fikk vite om betalingen.",
+   "rules": [
+    "R03"
+   ],
+   "words": [
+    "Det er en forutsetning for å kreve egenandel av beboer først er gjort kjent med kommunens rett til det, bestemt i forskrift, og dokumentasjon på dette må foreligge i beboers mappe."
+   ]
+  },
+  {
+   "source": "hemsedal",
+   "says": "Betaling skjer fra første dag det skal betales for, til og med dagen oppholdet slutter eller beboeren dør.",
+   "rules": [
+    "R04",
+    "R30"
+   ],
+   "words": [
+    "Betaling skal skje fra og med første oppholdsdag til den dagen oppholdet opphører.",
+    "Når en person dør skal en ta betaling til og med dødsdagen."
+   ]
+  },
+  {
+   "source": "hemsedal",
+   "says": "Renter og gjeldsrenter føres på den som eier dem. Ektefellen hjemme holdes utenfor.",
+   "rules": [
+    "R06",
+    "R07",
+    "R31"
+   ],
+   "words": [
+    "Hjemmeboende ektefelle sine renteinntekter skal holdes utenfor."
+   ]
+  },
+  {
+   "source": "hemsedal",
+   "says": "Beboeren må ved innflyttingen få vite at det kommer et etteroppgjør.",
+   "rules": [
+    "R19",
+    "R03"
+   ],
+   "words": [
+    "Det er viktig at beboer får klar melding ved innflytting om at et etteroppgjør vil finne sted."
+   ]
+  },
+  {
+   "source": "hemsedal",
+   "says": "Når noen dør, må boet varsles om at egenandelen blir regnet på nytt.",
+   "rules": [
+    "R30"
+   ],
+   "words": [
+    "Kommunen må forhåndsvarsle til etterlatte/boet om at etterberegning vil bli foretatt så snart forhåndsligningen eller likningen foreligger."
+   ]
+  },
+  {
+   "source": "hemsedal",
+   "says": "Alle beboere skal ha et eget vedtak like etter innflyttingen.",
+   "rules": [
+    "R17"
+   ],
+   "words": [
+    "Alle beboere må ha et eget vedtak for egenandelsberegning umiddelbart etter innflyttingen."
+   ]
+  },
+  {
+   "source": "hemsedal",
+   "says": "Beboeren skal normalt beholde plassen under et sykehusopphold.",
+   "outside": "organisation",
+   "words": [
+    "Når en beboer med fast plass i institusjon blir innlagt på sjukehus, skal normalt ikke vedkommende skrives ut av institusjon."
+   ]
+  },
+  {
+   "source": "halden",
+   "says": "Kommunen skal opplyse hva oppholdet reelt koster når noen spør.",
+   "rules": [
+    "R15",
+    "R28"
+   ],
+   "words": [
+    "Kommunen plikter ved forespørsel å opplyse hva de reelle oppholdsutgiftene ved institusjonen er."
+   ]
+  },
+  {
+   "source": "halden",
+   "says": "Bare det beboeren selv eier av en felles konto, skal regnes med.",
+   "rules": [
+    "R31"
+   ],
+   "words": [
+    "Dersom bankinnskuddet står i den ene ektefellens navn, er renter av innskuddet ikke å betrakte som fellesinntekt hvis ikke begge ektefeller rår over innskuddet.",
+    "For de tilfeller der bankbøkene er å regne som felles skal halvparten av renteinntektene regnes som beboers inntekt."
+   ]
+  },
+  {
+   "source": "halden",
+   "says": "Sitter beboeren i uskiftet bo, regnes hele inntekten med. Halden sluttet å halvere den fra 2016.",
+   "rules": [
+    "R31"
+   ],
+   "words": [
+    "Fra og med 01.01.2016 utgår særregel på uskiftet bo."
+   ]
+  },
+  {
+   "source": "halden",
+   "says": "Har beboeren betalt for mye, plikter kommunen å betale tilbake. Har beboeren betalt for lite, kan kommunen kreve resten.",
+   "rules": [
+    "R19"
+   ],
+   "words": [
+    "Dersom nye beregninger viser at vedkommende beboer har betalt for mye i vederlag har kommunen en plikt til å tilbakebetale dette.",
+    "Viser det seg at beboer etter ovennevnte vilkår blir skyldig vederlag har kommunen etter forskriften en rett - men ingen plikt - til å kreve beløpet."
+   ]
+  },
+  {
+   "source": "halden",
+   "says": "Kommunen kan ikke ta pengene direkte fra det beboeren får igjen på skatten.",
+   "rules": [
+    "R19"
+   ],
+   "words": [
+    "Kommunen har ikke adgang til å ta direkte dekning i beboerens tilbakebetalte skatt ved motregning, jfr. skattebetalingslovens § 24 jfr. 32."
+   ]
+  },
+  {
+   "source": "halden",
+   "says": "Pensjoner med egne lover om hva beboeren skal ha igjen, følger de lovene.",
+   "rules": [
+    "R24"
+   ],
+   "words": [
+    "Etter krigspensjoneringslovene av 13. desember 1946 § 3 (militærloven) og § 6 (sivilloven) skal det til en enslig krigspensjonist som får forpleining utbetales så stor del av krigspensjonen at denne sammen med andre pensjons- og trygdeytelser svarer til 37 prosent av den fulle krigspensjon selv om de har tatt opphold i institusjon."
+   ]
+  },
+  {
+   "source": "halden",
+   "says": "Det skal være skrevne rutiner for å kreve inn det kommunen har til gode.",
+   "outside": "organisation",
+   "words": [
+    "Kommunen skal utarbeide skriftlige rutiner for å sikre at kommunens eventuelle krav blir innfordret."
+   ]
+  },
+  {
+   "source": "vestre-toten",
+   "says": "Bare gjeldsrenter trekkes fra, ikke avdrag.",
+   "rules": [
+    "R07"
+   ],
+   "words": [
+    "Det er altså bare gjeldsrenter beboeren har krav på å få fradrag for (gjeld som han selv hefter for) og beboer vil ikke ha krav på fradrag for selve avdragene på lån."
+   ]
+  },
+  {
+   "source": "vestre-toten",
+   "says": "Egenandelen regnes på nytt og gjøres opp når tallene viser seg å være feil.",
+   "rules": [
+    "R18",
+    "R19"
+   ],
+   "words": [
+    "Etter forskriften skal det foretas ny beregning og eventuelt et etteroppgjør av egenandelsberegning dersom:   ",
+    "Tidligere vedtak viser seg å bygge på uriktige opplysninger."
+   ]
+  },
+  {
+   "source": "midt-telemark",
+   "says": "Beboeren skal alltid ha igjen minst 25 prosent av G og fordelen av fribeløpet.",
+   "rules": [
+    "R14"
+   ],
+   "words": [
+    "Du skal alltid sitte igjen med minst 25 % av grunnbeløpet (G) + fribeløpet."
+   ]
+  },
+  {
+   "source": "gjesdal",
+   "says": "Den som deler rom uten å ønske det, får det høye fribeløpet.",
+   "rules": [
+    "R12"
+   ],
+   "words": [
+    "Beboer som, uten selv å ønske det, legges på dobbeltrom skal ved beregningen tilstås et fribeløp på kroner 52 950,- pr. år."
+   ]
+  },
+  {
+   "source": "egenandelsforskriften",
+   "section": "1",
+   "quote": "langtidsopphold: Opphold i institusjon på ubestemt tid eller tidsavgrenset opphold når vedkommende har vært på institusjon i minst 60 døgn pr. kalenderår",
+   "rules": [
+    "R02"
+   ]
+  },
+  {
+   "source": "egenandelsforskriften",
+   "section": "4",
+   "quote": "for korttidsopphold",
+   "rules": [
+    "R05"
+   ]
+  },
+  {
+   "source": "egenandelsforskriften",
+   "section": "5",
+   "quote": "50 prosent av beboerens brutto offentlige pensjoner etter samordning og 50 prosent av beboerens brutto private pensjonsytelser",
+   "rules": [
+    "R10"
+   ]
+  },
+  {
+   "source": "egenandelsforskriften",
+   "section": "3",
+   "quote": "Arbeids- og velferdsetaten kan holde tilbake utbetaling av trygdeytelser og andre samordnede ytelser som legges til grunn for betaling av egenandel etter denne forskrift",
+   "rules": [
+    "R20"
+   ]
+  },
+  {
+   "source": "egenandelsforskriften",
+   "section": "3",
+   "quote": "Av inntekter utover folketrygdens grunnbeløp betales inntil 85 prosent",
+   "rules": [
+    "R21"
+   ]
+  }
+ ],
+ "process": [
+  {
+   "step": 1,
+   "title": "Få vedtak om plass",
+   "who": "Helsepersonell",
+   "does": "Vurderer behovet og fatter vedtak om plass. Dette ligger utenfor løsningen, som bare får type opphold, datoer og romtype.",
+   "rules": [
+    "R25",
+    "R28"
+   ]
+  },
+  {
+   "step": 2,
+   "title": "Si fra om betalingen",
+   "who": "Systemet",
+   "does": "Sender informasjon om betaling før innflytting til beboeren, og til verge eller pårørende når det trengs.",
+   "rules": [
+    "R03",
+    "R01"
+   ]
+  },
+  {
+   "step": 3,
+   "title": "Hent opplysninger",
+   "who": "Systemet",
+   "does": "Henter inntekt, skatt og gjeldsrenter fra Skatteetaten, familien fra Folkeregisteret og oppholdet fra journalsystemet. Lagrer kilde og tidspunkt for hvert tall.",
+   "rules": [
+    "R02",
+    "R06",
+    "R07",
+    "R16",
+    "R23"
+   ]
+  },
+  {
+   "step": 4,
+   "title": "Sorter saken",
+   "who": "Systemet",
+   "does": "Sender saken til en saksbehandler når tall mangler, når familien trenger en egen vurdering, eller når pensjonen har egne regler.",
+   "rules": [
+    "R11",
+    "R16",
+    "R22",
+    "R24",
+    "R31"
+   ]
+  },
+  {
+   "step": 5,
+   "title": "Regn ut prisen",
+   "who": "Systemet",
+   "does": "Finner første betalingsdag, trekker fra for familien, regner egenandelen, og sjekker at beboeren har nok igjen og ikke betaler mer enn oppholdet koster. Viser regnestykket.",
+   "rules": [
+    "R04",
+    "R05",
+    "R08",
+    "R09",
+    "R10",
+    "R12",
+    "R13",
+    "R14",
+    "R15",
+    "R21",
+    "R27"
+   ]
+  },
+  {
+   "step": 6,
+   "title": "Godkjenn og send vedtaket",
+   "who": "Saksbehandleren",
+   "does": "Ser over regnestykket og fatter vedtaket (valg V4). Systemet sender brevet til beboeren og den som skal ha kopi.",
+   "rules": [
+    "R17",
+    "R26",
+    "R29"
+   ]
+  },
+  {
+   "step": 7,
+   "title": "Krev inn",
+   "who": "Nav og kommunens regnskap",
+   "does": "Nav trekker av pensjonen. Kommunen fakturerer resten etterskuddsvis.",
+   "rules": [
+    "R20"
+   ]
+  },
+  {
+   "step": 8,
+   "title": "Regn på nytt",
+   "who": "Systemet",
+   "does": "Regner på nytt når G og satsene endres, og når økonomien endrer seg. Gjør etteroppgjør når skatten er klar.",
+   "rules": [
+    "R18",
+    "R19",
+    "R30"
+   ]
+  },
+  {
+   "step": 9,
+   "title": "Behandle klage",
+   "who": "Saksbehandleren og klageinstansen",
+   "does": "Vurderer saken på nytt og sender den til statsforvalteren hvis vedtaket ikke endres.",
+   "rules": [
+    "R17"
+   ]
+  }
+ ],
+ "human_decisions": [
+  "Hvem som trenger plass, og hvor.",
+  "Om beboeren kan ta imot informasjon selv, eller om verge eller pårørende skal ha den.",
+  "Fradrag som er rimelig: boutgifter, samboer, og ektefeller som ikke lenger får fradrag etter hovedregelen.",
+  "Om en endring i økonomien er vesentlig.",
+  "Godkjenning av vedtaket, til hjemmelen for automatiserte vedtak er avklart.",
+  "Alle klager."
+ ],
+ "data_protection": [
+  {
+   "text": "At noen bor på sykehjem, er en helseopplysning. Regnskapet trenger beløp, navn og periode, ikke hvorfor personen er der. (Forslag fra KI.)",
+   "basis": [
+    {
+     "source": "pasientjournalloven",
+     "section": "11",
+     "quote": "Graden av personidentifikasjon skal ikke være større enn nødvendig for det aktuelle formålet."
+    }
+   ]
+  },
+  {
+   "text": "Pasientjournalloven åpner for automatiserte avgjørelser i saksbehandling og oppgjør når avgjørelsen er lite inngripende. Om det gjelder egenandelen for et langtidsopphold, må en jurist avgjøre (valg V4).",
+   "basis": [
+    {
+     "source": "pasientjournalloven",
+     "section": "11",
+     "quote": "kan det treffes avgjørelser som utelukkende er basert på automatisert behandling av helseopplysninger eller andre personopplysninger, når avgjørelsen er lite inngripende overfor den enkelte"
+    }
+   ]
+  },
+  {
+   "text": "Helsedirektoratet mener kommunen trenger inntektsopplysningene, men viser til Skatteetaten for selve utleveringen.",
+   "basis": [
+    {
+     "source": "hdir-avklaringer"
+    },
+    {
+     "source": "skatteforvaltningsforskriften",
+     "section": "3-3-1",
+     "quote": "til offentlige myndigheter som kan ha bruk for dem i sitt arbeid med skatt, tollavgift, andre avgifter, trygder, tilskudd eller bidrag av offentlige midler"
+    }
+   ]
+  },
+  {
+   "text": "Vis ikke ektefellens inntekt til andre som får kopi av brevet, uten at det er vurdert mot taushetsplikten. (Forslag fra KI.)",
+   "basis": [
+    {
+     "source": "forvaltningsloven",
+     "section": "27",
+     "quote": "til å se sakens dokumenter"
+    }
+   ]
+  },
+  {
+   "text": "Ny forvaltningslov krever at det rettslige innholdet i automatiserte systemer dokumenteres og offentliggjøres. Den gjelder ikke ennå. Reglene, kildene og testene her er laget slik at de kan være et utgangspunkt for en slik dokumentasjon.",
+   "basis": [
+    {
+     "source": "ny-forvaltningslov",
+     "section": "13",
+     "quote": "Forvaltningsorganet skal dokumentere det rettslige innholdet i automatiserte saksbehandlingssystemer."
+    }
+   ]
+  },
+  {
+   "text": "Prototyper skal bruke syntetiske personer: Skatteetatens Tenor testdata og testmiljøet til Fiks (api.fiks.test.ks.no).",
+   "basis": [
+    {
+     "source": "ks-tilgang"
+    },
+    {
+     "source": "fiks-api"
+    }
+   ]
+  }
+ ],
+ "costs": [
+  {
+   "text": "Bergen oppgir at en sykehjemsplass koster 53 700 kroner i måneden i 2026, og Trondheim 56 846. Det er de høyeste egenandelene, uten kapitalutgifter, og ikke hele kostnaden.",
+   "basis": [
+    {
+     "source": "bergen"
+    },
+    {
+     "source": "trondheim"
+    }
+   ]
+  },
+  {
+   "text": "Vi har ikke funnet et tall for hva det koster kommunene å regne ut og kreve inn egenandelen.",
+   "basis": []
+  },
+  {
+   "text": "Løsninger for selve beregningen finnes i dag i de store journalsystemene. Vi har ikke priser på dem.",
+   "basis": []
+  }
+ ],
+ "in_use": {
+  "text": "KS Digital tilbyr en egen beregning for langtidsopphold i Fiks skatte- og inntektsopplysninger. Vi har ikke talt hvor mange kommuner som bruker den. Hemsedal skriver at fagsystemet deres regner ut egenandelen, uten å navngi det.",
+  "counted": [],
+  "basis": [
+   {
+    "source": "ks-fiks-skatt"
+   },
+   {
+    "source": "hemsedal"
+   }
+  ]
+ },
+ "conflicts": [
+  {
+   "id": "C1",
+   "title": "Fire eller tre uker til å klage",
+   "text": "Forskriften viser til pasient- og brukerrettighetsloven, som gir fire uker. Hemsedal og Vestre Toten skriver tre uker, som er fristen i forvaltningsloven.",
+   "suggestion": "Skriv fire uker i brevet. En klage som er avvist etter tre uker, bør vurderes på nytt.",
+   "who_decides": "Kommunen må følge forskriften. En jurist bør bekrefte.",
+   "basis": [
+    {
+     "source": "egenandelsforskriften",
+     "section": "13",
+     "quote": "gjelder bestemmelsene i pasient- og brukerrettighetsloven kapittel 7"
+    },
+    {
+     "source": "pasient-og-brukerrettighetsloven",
+     "section": "7-5",
+     "quote": "Fristen for klage etter § 7-2 er fire uker"
+    },
+    {
+     "source": "hemsedal",
+     "note": "Punkt 3.4."
+    },
+    {
+     "source": "vestre-toten"
+    }
+   ]
+  },
+  {
+   "id": "C2",
+   "title": "Hvor fribeløpet trekkes fra",
+   "text": "Forskriften trekker fribeløpet fra inntekten under G, og bare delen under G betales med 75 prosent. Midt-Telemarks publiserte eksempel trekker fribeløpet fra hele inntekten først. For inntekten i eksempelet, 300 000 kroner, gir det 233 290 kroner i året. Forskriftens regnemåte gir 234 385 med samme G og fribeløp. Forskjellen er 1 095 kroner i beboerens favør, og kommunen kan ta mindre. Eksempelet legger også hele fribeløpet til det beboeren skal ha igjen, ikke 75 prosent.",
+   "suggestion": "Følg forskriftens regnemåte, som også Oslo viser. Vis i tillegg hva beboeren har igjen.",
+   "who_decides": "Kommunen. Vi vet ikke hvordan Midt-Telemark regner i den enkelte saken.",
+   "basis": [
+    {
+     "source": "egenandelsforskriften",
+     "section": "3",
+     "quote": "kan det kreves betalt 75 prosent årlig"
+    },
+    {
+     "source": "midt-telemark"
+    },
+    {
+     "source": "oslo"
+    },
+    {
+     "source": "vestre-toten"
+    }
+   ]
+  },
+  {
+   "id": "C3",
+   "title": "Gir en samboer fradrag?",
+   "text": "Forskriften nevner bare ektefelle og barn. Halden skriver at samboerskap aldri gir rett til fradraget. Bergen skriver at samboer kan gi fradrag, og Trondheim nevner samboer i reglene om boutgifter.",
+   "suggestion": "Behandle samboer etter R11, og la kommunen vedta en fast praksis.",
+   "who_decides": "Kommunen.",
+   "basis": [
+    {
+     "source": "egenandelsforskriften",
+     "section": "5",
+     "quote": "har hjemmeboende ektefelle eller mindreårig barn"
+    },
+    {
+     "source": "halden"
+    },
+    {
+     "source": "bergen"
+    },
+    {
+     "source": "trondheim"
+    }
+   ]
+  },
+  {
+   "id": "C4",
+   "title": "Skal barnets egen inntekt trekkes fra?",
+   "text": "Forskriften sier at barnets arbeidsinntekt og pensjon skal redusere fradraget krone for krone. Helsedirektoratet mener at rimelighet taler for å se bort fra dette.",
+   "suggestion": "Følg Helsedirektoratet. Fradraget er et minimum, så kommunen kan gi mer.",
+   "who_decides": "Kommunen.",
+   "basis": [
+    {
+     "source": "egenandelsforskriften",
+     "section": "5",
+     "quote": "reduseres krone for krone mot ektefelle/barns arbeidsinntekter"
+    },
+    {
+     "source": "hdir-etterlatte"
+    }
+   ]
+  },
+  {
+   "id": "C5",
+   "title": "Fra dagen eller dagen etter",
+   "text": "Forskriften sier «etter en måned regnet fra innflyttingsdato». Vi leser det som samme dato i neste måned. Vestre Toten starter dagen etter, og Hemsedal skriver «én kalendermåned etter innleggelse».",
+   "suggestion": "Bruk samme dato i neste måned, og skriv datoen i brevet.",
+   "who_decides": "Kommunen.",
+   "basis": [
+    {
+     "source": "egenandelsforskriften",
+     "section": "6",
+     "quote": "først gjøres gjeldende etter en måned regnet fra innflyttingsdato"
+    },
+    {
+     "source": "vestre-toten"
+    },
+    {
+     "source": "hemsedal"
+    }
+   ]
+  }
+ ],
+ "insights": [
+  {
+   "title": "Under G er det beboerens rest som bestemmer",
+   "text": "Er grunnlaget lavere enn G, betaler beboeren alt over 25 prosent av G og 75 prosent av fribeløpet. Regelen om 75 prosent slår først inn ved G. En løsning som bare regner 75 prosent, tar for mye fra dem med lavest inntekt: 8 137 kroner i året for et grunnlag på 104 000.",
+   "basis": [
+    {
+     "source": "egenandelsforskriften",
+     "section": "3",
+     "quote": "Betalingen skal begrenses slik at enhver har i behold til eget bruk minst 25 prosent av folketrygdens grunnbeløp i tillegg til fordelen av fribeløpet"
+    },
+    {
+     "source": "egenandelsforskriften",
+     "section": "3",
+     "quote": "kan det kreves betalt 75 prosent årlig"
+    }
+   ]
+  },
+  {
+   "title": "Familier mistet fradrag i 2024, og svaret er skjønn",
+   "text": "Da folketrygden ble endret 1. januar 2024, forsvant fradraget for ektefeller med uføretrygd, for nye beboere. Fradraget for ektefeller under 67 år varer nå normalt i tre år. Helsedirektoratet ber kommunene vurdere rimelig fradrag særskilt. Et system bør derfor varsle saksbehandleren når fradraget blir null, og når tre år er i ferd med å gå ut.",
+   "basis": [
+    {
+     "source": "hdir-etterlatte"
+    },
+    {
+     "source": "hdir-avklaringer"
+    },
+    {
+     "source": "egenandelsforskriften",
+     "section": "5",
+     "quote": "Fradrag kan også fastsettes på grunnlag av hva som er rimelig ut fra vedkommendes inntekt og forholdene for øvrig"
+    }
+   ]
+  },
+  {
+   "title": "Boutgifter behandles svært ulikt",
+   "text": "Bergen gir fradrag i inntil fire måneder når bankinnskuddet er under 120 000 kroner. Trondheim gir 50 prosent i inntil seks måneder når det er under 200 000. Hemsedal gir 3 000 kroner i måneden til alle med egen bolig. Vestre Toten gir 85 prosent i seks måneder. To like beboere får ulik økonomi etter hvor de bor.",
+   "basis": [
+    {
+     "source": "bergen"
+    },
+    {
+     "source": "trondheim"
+    },
+    {
+     "source": "hemsedal"
+    },
+    {
+     "source": "vestre-toten"
+    }
+   ]
+  },
+  {
+   "title": "Tre datoer utløser ny beregning for alle",
+   "text": "Satsene endres 1. januar og G 1. mai, og skatteoppgjøret kommer om høsten. Kommunene gjør dette for hver beboer. Det er her automatisering sparer mest arbeid og gir færrest feil, og reglene krever lite skjønn. Dette er KI-ens vurdering, ikke et målt tall.",
+   "basis": [
+    {
+     "source": "vestre-toten"
+    },
+    {
+     "source": "trondheim"
+    },
+    {
+     "source": "egenandelsforskriften",
+     "section": "3",
+     "quote": "Viser skatteoppgjøret for foregående år at det ikke er beregnet riktig egenandel, skal det skje et etteroppgjør"
+    }
+   ]
+  }
+ ],
+ "missing": [
+  "Ingen fagperson, jurist eller saksbehandler har lest dette ennå.",
+  "Departementets årlige rundskriv (I-1/2026 er nevnt av Gjesdal kommune) ligger på regjeringen.no, som ikke lar programmer lese siden. Vi har lest departementets merknader slik Halden gjengir dem.",
+  "Reglene i folketrygdloven for den tenkte etterlattepensjonen til alderspensjonister født før 1963 er ikke skrevet ut. Prototypen må få tallet utenfra.",
+  "Krigspensjon er ikke regnet, bare sendt til en saksbehandler.",
+  "Vi har ikke funnet Navs tekniske beskrivelse av trekket i pensjonen.",
+  "Hvilke poster Fiks legger i beregningsgrunnlaget, må sjekkes mot veilederen til KS Digital.",
+  "Tildelingen av plass er bare beskrevet kort. Den trenger et eget faglig grunnlag.",
+  "Kravene fra lov er funnet ved å lete etter ord som «skal», «må» og «senest» i paragrafene grunnlaget viser til. Krav som er skrevet på andre måter, og paragrafer vi ikke har pekt på, kan mangle.",
+  "Kravene fra rundskriv, veiledere og håndbøker er valgt ut av KI-en. De fleste har et ordrett sitat fra kilden, men kilden kan ha flere krav enn dem som er med her."
+ ],
+ "tests": [
+  {
+   "id": "T01",
+   "title": "Inntekt på 300 000 etter skatt",
+   "kind": "long_stay",
+   "given": {
+    "day": "2026-06-01",
+    "income": 300000
+   },
+   "expect": {
+    "per_year": 233132,
+    "per_month": 19427,
+    "handled_by": "system"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R13",
+    "R12"
+   ]
+  },
+  {
+   "id": "T02",
+   "title": "Samme inntekt med satsene for 2027",
+   "kind": "long_stay",
+   "given": {
+    "day": "2027-02-01",
+    "income": 300000
+   },
+   "expect": {
+    "per_year": 232720,
+    "per_month": 19393,
+    "handled_by": "system"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R13"
+   ]
+  },
+  {
+   "id": "T03",
+   "title": "Inntekt lik G",
+   "kind": "long_stay",
+   "given": {
+    "day": "2026-06-01",
+    "income": 136549
+   },
+   "expect": {
+    "per_year": 94199,
+    "per_month": 7849,
+    "handled_by": "system"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R13"
+   ]
+  },
+  {
+   "id": "T04",
+   "title": "Lav inntekt: beboeren skal ha nok igjen",
+   "kind": "long_stay",
+   "given": {
+    "day": "2026-06-01",
+    "income": 100000
+   },
+   "expect": {
+    "per_year": 57650,
+    "per_month": 4804,
+    "handled_by": "system"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R14"
+   ]
+  },
+  {
+   "id": "T05",
+   "title": "Svært lav inntekt gir ingen egenandel",
+   "kind": "long_stay",
+   "given": {
+    "day": "2026-06-01",
+    "income": 40000
+   },
+   "expect": {
+    "per_year": 0,
+    "per_month": 0,
+    "handled_by": "system"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R14"
+   ]
+  },
+  {
+   "id": "T06",
+   "title": "Fradrag for familien",
+   "kind": "long_stay",
+   "given": {
+    "day": "2026-06-01",
+    "income": 300000,
+    "deduction": 90000
+   },
+   "expect": {
+    "per_year": 156632,
+    "per_month": 13052,
+    "handled_by": "system"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R13"
+   ]
+  },
+  {
+   "id": "T07",
+   "title": "Fradraget er større enn inntekten",
+   "kind": "long_stay",
+   "given": {
+    "day": "2026-06-01",
+    "income": 200000,
+    "deduction": 307235
+   },
+   "expect": {
+    "per_year": 0,
+    "per_month": 0,
+    "handled_by": "system"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R13",
+    "R14"
+   ]
+  },
+  {
+   "id": "T08",
+   "title": "Fradrag gjør grunnlaget lavere enn G",
+   "kind": "long_stay",
+   "given": {
+    "day": "2026-06-01",
+    "income": 300000,
+    "deduction": 200000
+   },
+   "expect": {
+    "per_year": 57650,
+    "per_month": 4804,
+    "handled_by": "system"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R14"
+   ]
+  },
+  {
+   "id": "T09",
+   "title": "Dobbeltrom hele året",
+   "kind": "long_stay",
+   "given": {
+    "day": "2026-06-01",
+    "income": 300000,
+    "months_in_double_room": 12
+   },
+   "expect": {
+    "per_year": 201632,
+    "per_month": 16802,
+    "handled_by": "system"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R12"
+   ]
+  },
+  {
+   "id": "T10",
+   "title": "Dobbeltrom i tre måneder",
+   "kind": "long_stay",
+   "given": {
+    "day": "2026-06-01",
+    "income": 300000,
+    "months_in_double_room": 3
+   },
+   "expect": {
+    "per_year": 225257,
+    "per_month": 18771,
+    "handled_by": "system"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R12"
+   ]
+  },
+  {
+   "id": "T11",
+   "title": "Lav inntekt på dobbeltrom",
+   "kind": "long_stay",
+   "given": {
+    "day": "2026-06-01",
+    "income": 100000,
+    "months_in_double_room": 12
+   },
+   "expect": {
+    "per_year": 26150,
+    "per_month": 2179,
+    "handled_by": "system"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R12",
+    "R14"
+   ]
+  },
+  {
+   "id": "T12",
+   "title": "Høy inntekt: aldri mer enn oppholdet koster",
+   "kind": "long_stay",
+   "given": {
+    "day": "2026-06-01",
+    "income": 900000,
+    "real_cost": 644400
+   },
+   "expect": {
+    "per_year": 644400,
+    "per_month": 53700,
+    "handled_by": "system"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R15"
+   ]
+  },
+  {
+   "id": "T13",
+   "title": "Høy inntekt under kostnaden",
+   "kind": "long_stay",
+   "given": {
+    "day": "2026-06-01",
+    "income": 700000,
+    "real_cost": 644400
+   },
+   "expect": {
+    "per_year": 573132,
+    "per_month": 47761,
+    "handled_by": "system"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R15"
+   ]
+  },
+  {
+   "id": "T14",
+   "title": "G før 1. mai 2026",
+   "kind": "long_stay",
+   "given": {
+    "day": "2026-03-01",
+    "income": 300000
+   },
+   "expect": {
+    "per_year": 233771,
+    "per_month": 19480,
+    "handled_by": "system"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R13"
+   ]
+  },
+  {
+   "id": "T15",
+   "title": "Inntekten mangler",
+   "kind": "long_stay",
+   "given": {
+    "day": "2026-06-01",
+    "income": null
+   },
+   "expect": {
+    "per_year": null,
+    "per_month": null,
+    "handled_by": "person"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R16"
+   ]
+  },
+  {
+   "id": "T16",
+   "title": "Krigspensjon: saksbehandler regner også etter særloven",
+   "kind": "long_stay",
+   "given": {
+    "day": "2026-06-01",
+    "income": 300000,
+    "special_law_pension": true
+   },
+   "expect": {
+    "per_year": 233132,
+    "per_month": 19427,
+    "handled_by": "person"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R24"
+   ]
+  },
+  {
+   "id": "T17",
+   "title": "Ti døgn på korttidsopphold",
+   "kind": "short_stay",
+   "given": {
+    "from": "2026-06-01",
+    "days": 10
+   },
+   "expect": {
+    "amount": 2050,
+    "days_by_rate": 10,
+    "days_by_income": 0
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R05"
+   ]
+  },
+  {
+   "id": "T18",
+   "title": "Korttidsopphold som passerer 60 døgn",
+   "kind": "short_stay",
+   "given": {
+    "from": "2026-06-01",
+    "days": 20,
+    "days_before_this_year": 50
+   },
+   "expect": {
+    "amount": 2050,
+    "days_by_rate": 10,
+    "days_by_income": 10
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R05",
+    "R02"
+   ]
+  },
+  {
+   "id": "T19",
+   "title": "Over nyttår: ny sats og ny telling",
+   "kind": "short_stay",
+   "given": {
+    "from": "2026-12-22",
+    "days": 20,
+    "days_before_this_year": 55
+   },
+   "expect": {
+    "amount": 3125,
+    "days_by_rate": 15,
+    "days_by_income": 5
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R05",
+    "R02"
+   ]
+  },
+  {
+   "id": "T20",
+   "title": "Alle 60 døgn er brukt",
+   "kind": "short_stay",
+   "given": {
+    "from": "2026-06-01",
+    "days": 3,
+    "days_before_this_year": 60
+   },
+   "expect": {
+    "amount": 0,
+    "days_by_rate": 0,
+    "days_by_income": 3
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R02"
+   ]
+  },
+  {
+   "id": "T21",
+   "title": "Dagopphold",
+   "kind": "short_stay",
+   "given": {
+    "from": "2026-06-01",
+    "days": 5,
+    "part_of_day": true
+   },
+   "expect": {
+    "amount": 575,
+    "days_by_rate": 5,
+    "days_by_income": 0
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R05"
+   ]
+  },
+  {
+   "id": "T22",
+   "title": "Avlastning er gratis",
+   "kind": "short_stay",
+   "given": {
+    "from": "2026-06-01",
+    "days": 14,
+    "purpose": "relief"
+   },
+   "expect": {
+    "amount": 0,
+    "days_by_rate": 0,
+    "days_by_income": 0
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R01"
+   ]
+  },
+  {
+   "id": "T23",
+   "title": "Øyeblikkelig hjelp er gratis",
+   "kind": "short_stay",
+   "given": {
+    "from": "2026-06-01",
+    "days": 3,
+    "purpose": "emergency"
+   },
+   "expect": {
+    "amount": 0,
+    "days_by_rate": 0,
+    "days_by_income": 0
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R01"
+   ]
+  },
+  {
+   "id": "T24",
+   "title": "Gratis første måned",
+   "kind": "first_payment",
+   "given": {
+    "moved_in": "2026-06-10"
+   },
+   "expect": {
+    "from": "2026-07-10"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R04"
+   ]
+  },
+  {
+   "id": "T25",
+   "title": "Rett fra en annen institusjon",
+   "kind": "first_payment",
+   "given": {
+    "moved_in": "2026-06-10",
+    "straight_from_institution_since": "2026-05-25",
+    "days_before_this_year": 16
+   },
+   "expect": {
+    "from": "2026-06-25"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R04"
+   ]
+  },
+  {
+   "id": "T26",
+   "title": "Lenge på en annen institusjon",
+   "kind": "first_payment",
+   "given": {
+    "moved_in": "2026-06-10",
+    "straight_from_institution_since": "2026-04-20",
+    "days_before_this_year": 51
+   },
+   "expect": {
+    "from": "2026-06-10"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R04"
+   ]
+  },
+  {
+   "id": "T27",
+   "title": "60 døgn i år",
+   "kind": "first_payment",
+   "given": {
+    "moved_in": "2026-06-10",
+    "days_before_this_year": 60
+   },
+   "expect": {
+    "from": "2026-06-10"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R04",
+    "R02"
+   ]
+  },
+  {
+   "id": "T28",
+   "title": "59 døgn i år",
+   "kind": "first_payment",
+   "given": {
+    "moved_in": "2026-06-10",
+    "days_before_this_year": 59
+   },
+   "expect": {
+    "from": "2026-07-10"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R04",
+    "R02"
+   ]
+  },
+  {
+   "id": "T29",
+   "title": "Innflytting 31. januar",
+   "kind": "first_payment",
+   "given": {
+    "moved_in": "2027-01-31"
+   },
+   "expect": {
+    "from": "2027-02-28"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R04"
+   ]
+  },
+  {
+   "id": "T30",
+   "title": "Pensjon, renter og utbytte",
+   "kind": "income",
+   "given": {
+    "incomes": [
+     {
+      "kind": "national_insurance",
+      "amount": 280000
+     },
+     {
+      "kind": "other_pension",
+      "amount": 60000
+     },
+     {
+      "kind": "interest",
+      "amount": 8000
+     },
+     {
+      "kind": "dividend",
+      "amount": 5000
+     }
+    ],
+    "tax": 70000,
+    "debt_interest": 3000
+   },
+   "expect": {
+    "income": 280000,
+    "handled_by": "system"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R06",
+    "R07"
+   ]
+  },
+  {
+   "id": "T31",
+   "title": "Arbeid, næring og leie teller",
+   "kind": "income",
+   "given": {
+    "incomes": [
+     {
+      "kind": "national_insurance",
+      "amount": 200000
+     },
+     {
+      "kind": "work",
+      "amount": 30000
+     },
+     {
+      "kind": "business",
+      "amount": 10000
+     },
+     {
+      "kind": "rent",
+      "amount": 60000
+     }
+    ],
+    "tax": 60000,
+    "debt_interest": 0
+   },
+   "expect": {
+    "income": 240000,
+    "handled_by": "system"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R06"
+   ]
+  },
+  {
+   "id": "T32",
+   "title": "Salg av bolig og barnetrygd teller ikke",
+   "kind": "income",
+   "given": {
+    "incomes": [
+     {
+      "kind": "national_insurance",
+      "amount": 280000
+     },
+     {
+      "kind": "sale_gain",
+      "amount": 1500000
+     },
+     {
+      "kind": "child_benefit",
+      "amount": 12000
+     }
+    ],
+    "tax": 50000,
+    "debt_interest": 0
+   },
+   "expect": {
+    "income": 230000,
+    "handled_by": "system"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R06"
+   ]
+  },
+  {
+   "id": "T33",
+   "title": "Grunnstønad og avkastning av erstatning teller ikke",
+   "kind": "income",
+   "given": {
+    "incomes": [
+     {
+      "kind": "national_insurance",
+      "amount": 280000
+     },
+     {
+      "kind": "basic_benefit",
+      "amount": 9000
+     },
+     {
+      "kind": "compensation_yield",
+      "amount": 40000
+     }
+    ],
+    "tax": 50000,
+    "debt_interest": 0
+   },
+   "expect": {
+    "income": 230000,
+    "handled_by": "system"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R06"
+   ]
+  },
+  {
+   "id": "T34",
+   "title": "Skatt og renter er større enn inntekten",
+   "kind": "income",
+   "given": {
+    "incomes": [
+     {
+      "kind": "national_insurance",
+      "amount": 50000
+     }
+    ],
+    "tax": 10000,
+    "debt_interest": 60000
+   },
+   "expect": {
+    "income": 0,
+    "handled_by": "system"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R07",
+    "R06"
+   ]
+  },
+  {
+   "id": "T35",
+   "title": "Inntekt som ikke står på listen",
+   "kind": "income",
+   "given": {
+    "incomes": [
+     {
+      "kind": "national_insurance",
+      "amount": 280000
+     },
+     {
+      "kind": "other",
+      "amount": 20000
+     }
+    ],
+    "tax": 50000,
+    "debt_interest": 0
+   },
+   "expect": {
+    "income": null,
+    "handled_by": "person"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R06",
+    "R16"
+   ]
+  },
+  {
+   "id": "T36",
+   "title": "Skatten mangler",
+   "kind": "income",
+   "given": {
+    "incomes": [
+     {
+      "kind": "national_insurance",
+      "amount": 280000
+     }
+    ],
+    "tax": null,
+    "debt_interest": 0
+   },
+   "expect": {
+    "income": null,
+    "handled_by": "person"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R16"
+   ]
+  },
+  {
+   "id": "T37",
+   "title": "Et beløp mangler",
+   "kind": "income",
+   "given": {
+    "incomes": [
+     {
+      "kind": "national_insurance",
+      "amount": null
+     }
+    ],
+    "tax": 50000,
+    "debt_interest": 0
+   },
+   "expect": {
+    "income": null,
+    "handled_by": "person"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R16"
+   ]
+  },
+  {
+   "id": "T38",
+   "title": "Ektefelle på 60 år uten inntekt",
+   "kind": "deduction",
+   "given": {
+    "day": "2026-06-01",
+    "moved_in": "2026-04-10",
+    "spouse": {
+     "situation": "no_pension",
+     "born": 1966
+    }
+   },
+   "expect": {
+    "deduction": 307235,
+    "handled_by": "system"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R08"
+   ]
+  },
+  {
+   "id": "T39",
+   "title": "Ektefelle med arbeidsinntekt",
+   "kind": "deduction",
+   "given": {
+    "day": "2026-06-01",
+    "moved_in": "2026-04-10",
+    "spouse": {
+     "situation": "no_pension",
+     "born": 1966,
+     "work_income": 200000
+    }
+   },
+   "expect": {
+    "deduction": 107235,
+    "handled_by": "system"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R08"
+   ]
+  },
+  {
+   "id": "T40",
+   "title": "Ektefelle med høy inntekt",
+   "kind": "deduction",
+   "given": {
+    "day": "2026-06-01",
+    "moved_in": "2026-04-10",
+    "spouse": {
+     "situation": "no_pension",
+     "born": 1966,
+     "work_income": 500000
+    }
+   },
+   "expect": {
+    "deduction": 0,
+    "handled_by": "system"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R08"
+   ]
+  },
+  {
+   "id": "T41",
+   "title": "Høy inntekt hos ektefellen, men halvparten av tjenestepensjonen",
+   "kind": "deduction",
+   "given": {
+    "day": "2026-06-01",
+    "moved_in": "2026-04-10",
+    "spouse": {
+     "situation": "no_pension",
+     "born": 1966,
+     "work_income": 500000
+    },
+    "other_pensions": 80000
+   },
+   "expect": {
+    "deduction": 40000,
+    "handled_by": "system"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R08",
+    "R10"
+   ]
+  },
+  {
+   "id": "T42",
+   "title": "Tre år er gått",
+   "kind": "deduction",
+   "given": {
+    "day": "2026-06-01",
+    "moved_in": "2023-05-10",
+    "spouse": {
+     "situation": "no_pension",
+     "born": 1966
+    }
+   },
+   "expect": {
+    "deduction": 0,
+    "handled_by": "person"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R08"
+   ]
+  },
+  {
+   "id": "T43",
+   "title": "Siste måned av de tre årene",
+   "kind": "deduction",
+   "given": {
+    "day": "2026-06-01",
+    "moved_in": "2023-07-10",
+    "spouse": {
+     "situation": "no_pension",
+     "born": 1966
+    }
+   },
+   "expect": {
+    "deduction": 307235,
+    "handled_by": "system"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R08"
+   ]
+  },
+  {
+   "id": "T44",
+   "title": "Ektefellen fyller 67 år i år",
+   "kind": "deduction",
+   "given": {
+    "day": "2026-06-01",
+    "moved_in": "2025-05-10",
+    "spouse": {
+     "situation": "no_pension",
+     "born": 1959
+    }
+   },
+   "expect": {
+    "deduction": 0,
+    "handled_by": "person"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R08"
+   ]
+  },
+  {
+   "id": "T45",
+   "title": "Født i 1963 med lav inntekt i fem år",
+   "kind": "deduction",
+   "given": {
+    "day": "2026-06-01",
+    "moved_in": "2023-02-10",
+    "spouse": {
+     "situation": "no_pension",
+     "born": 1963,
+     "low_income_last_five_years": true
+    }
+   },
+   "expect": {
+    "deduction": 307235,
+    "handled_by": "system"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R08"
+   ]
+  },
+  {
+   "id": "T46",
+   "title": "Født i 1964 med lav inntekt i fem år",
+   "kind": "deduction",
+   "given": {
+    "day": "2026-06-01",
+    "moved_in": "2023-02-10",
+    "spouse": {
+     "situation": "no_pension",
+     "born": 1964,
+     "low_income_last_five_years": true
+    }
+   },
+   "expect": {
+    "deduction": 0,
+    "handled_by": "person"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R08"
+   ]
+  },
+  {
+   "id": "T47",
+   "title": "Ektefelle med offentlig AFP",
+   "kind": "deduction",
+   "given": {
+    "day": "2026-06-01",
+    "moved_in": "2026-04-10",
+    "spouse": {
+     "situation": "public_afp",
+     "born": 1962
+    },
+    "other_pensions": 80000
+   },
+   "expect": {
+    "deduction": 40000,
+    "handled_by": "person"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R08"
+   ]
+  },
+  {
+   "id": "T48",
+   "title": "Ektefelle med uføretrygd",
+   "kind": "deduction",
+   "given": {
+    "day": "2026-06-01",
+    "moved_in": "2026-04-10",
+    "spouse": {
+     "situation": "disability_benefit",
+     "born": 1970
+    }
+   },
+   "expect": {
+    "deduction": 0,
+    "handled_by": "person"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R08"
+   ]
+  },
+  {
+   "id": "T49",
+   "title": "Alderspensjonist født i 1963",
+   "kind": "deduction",
+   "given": {
+    "day": "2026-06-01",
+    "moved_in": "2026-04-10",
+    "spouse": {
+     "situation": "old_age_pension",
+     "born": 1963
+    }
+   },
+   "expect": {
+    "deduction": 0,
+    "handled_by": "person"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R08"
+   ]
+  },
+  {
+   "id": "T50",
+   "title": "Alderspensjonist født i 1950, etterlattepensjonen er regnet ut",
+   "kind": "deduction",
+   "given": {
+    "day": "2026-06-01",
+    "moved_in": "2026-04-10",
+    "spouse": {
+     "situation": "old_age_pension",
+     "born": 1950,
+     "thought_survivor_pension": 290000,
+     "national_insurance_pension": 250000,
+     "work_income": 10000
+    }
+   },
+   "expect": {
+    "deduction": 30000,
+    "handled_by": "system"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R08"
+   ]
+  },
+  {
+   "id": "T51",
+   "title": "Alderspensjonist født i 1950, etterlattepensjonen mangler",
+   "kind": "deduction",
+   "given": {
+    "day": "2026-06-01",
+    "moved_in": "2026-04-10",
+    "spouse": {
+     "situation": "old_age_pension",
+     "born": 1950
+    },
+    "other_pensions": 80000
+   },
+   "expect": {
+    "deduction": null,
+    "handled_by": "person"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R08"
+   ]
+  },
+  {
+   "id": "T52",
+   "title": "Barn på 15 år",
+   "kind": "deduction",
+   "given": {
+    "day": "2026-06-01",
+    "moved_in": "2026-04-10",
+    "children": [
+     {
+      "born": 2011
+     }
+    ],
+    "other_pensions": 40000
+   },
+   "expect": {
+    "deduction": 156549,
+    "handled_by": "system"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R09"
+   ]
+  },
+  {
+   "id": "T53",
+   "title": "Barnets egen inntekt trekkes ikke fra",
+   "kind": "deduction",
+   "given": {
+    "day": "2026-06-01",
+    "moved_in": "2026-04-10",
+    "children": [
+     {
+      "born": 2009,
+      "work_income": 60000
+     }
+    ]
+   },
+   "expect": {
+    "deduction": 136549,
+    "handled_by": "system"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R09"
+   ]
+  },
+  {
+   "id": "T54",
+   "title": "Forsørget barn på 19 år",
+   "kind": "deduction",
+   "given": {
+    "day": "2026-06-01",
+    "moved_in": "2026-04-10",
+    "children": [
+     {
+      "born": 2007,
+      "supported": true
+     }
+    ]
+   },
+   "expect": {
+    "deduction": 136549,
+    "handled_by": "system"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R09"
+   ]
+  },
+  {
+   "id": "T55",
+   "title": "Barn på 19 år som ikke forsørges",
+   "kind": "deduction",
+   "given": {
+    "day": "2026-06-01",
+    "moved_in": "2026-04-10",
+    "children": [
+     {
+      "born": 2007
+     }
+    ],
+    "other_pensions": 40000
+   },
+   "expect": {
+    "deduction": 0,
+    "handled_by": "system"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R09"
+   ]
+  },
+  {
+   "id": "T56",
+   "title": "Forsørget barn på 22 år",
+   "kind": "deduction",
+   "given": {
+    "day": "2026-06-01",
+    "moved_in": "2026-04-10",
+    "children": [
+     {
+      "born": 2004,
+      "supported": true
+     }
+    ]
+   },
+   "expect": {
+    "deduction": 0,
+    "handled_by": "person"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R09"
+   ]
+  },
+  {
+   "id": "T57",
+   "title": "Ektefelle og to barn",
+   "kind": "deduction",
+   "given": {
+    "day": "2026-06-01",
+    "moved_in": "2026-04-10",
+    "spouse": {
+     "situation": "no_pension",
+     "born": 1980,
+     "work_income": 250000
+    },
+    "children": [
+     {
+      "born": 2012
+     },
+     {
+      "born": 2014
+     }
+    ],
+    "other_pensions": 50000
+   },
+   "expect": {
+    "deduction": 355333,
+    "handled_by": "system"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R08",
+    "R09"
+   ]
+  },
+  {
+   "id": "T58",
+   "title": "Samboer hjemme",
+   "kind": "deduction",
+   "given": {
+    "day": "2026-06-01",
+    "moved_in": "2026-04-10",
+    "cohabitant": true,
+    "other_pensions": 80000
+   },
+   "expect": {
+    "deduction": 0,
+    "handled_by": "person"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R22"
+   ]
+  },
+  {
+   "id": "T59",
+   "title": "Ingen familie hjemme",
+   "kind": "deduction",
+   "given": {
+    "day": "2026-06-01",
+    "moved_in": "2026-04-10",
+    "other_pensions": 80000
+   },
+   "expect": {
+    "deduction": 0,
+    "handled_by": "system"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R08"
+   ]
+  },
+  {
+   "id": "T60",
+   "title": "Beboeren har betalt for mye",
+   "kind": "settlement",
+   "given": {
+    "paid": 96000,
+    "should_have_paid": 91500
+   },
+   "expect": {
+    "difference": 4500,
+    "owed_by": "kommune"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R19"
+   ]
+  },
+  {
+   "id": "T61",
+   "title": "Beboeren har betalt for lite",
+   "kind": "settlement",
+   "given": {
+    "paid": 90000,
+    "should_have_paid": 91500
+   },
+   "expect": {
+    "difference": 1500,
+    "owed_by": "resident"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R19"
+   ]
+  },
+  {
+   "id": "T62",
+   "title": "Alt stemmer",
+   "kind": "settlement",
+   "given": {
+    "paid": 90000,
+    "should_have_paid": 90000
+   },
+   "expect": {
+    "difference": 0,
+    "owed_by": "nobody"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R19"
+   ]
+  },
+  {
+   "id": "T63",
+   "title": "Fire uker til å klage",
+   "kind": "deadline",
+   "given": {
+    "what": "complaint",
+    "from": "2026-06-01"
+   },
+   "expect": {
+    "by": "2026-06-29"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R17"
+   ]
+  },
+  {
+   "id": "T64",
+   "title": "Fristen ender på 1. mai",
+   "kind": "deadline",
+   "given": {
+    "what": "complaint",
+    "from": "2026-04-03"
+   },
+   "expect": {
+    "by": "2026-05-04"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R17"
+   ]
+  },
+  {
+   "id": "T65",
+   "title": "Fristen ender i jula",
+   "kind": "deadline",
+   "given": {
+    "what": "complaint",
+    "from": "2026-11-27"
+   },
+   "expect": {
+    "by": "2026-12-28"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R17"
+   ]
+  },
+  {
+   "id": "T66",
+   "title": "Egenandelen er høyere enn trygden",
+   "kind": "event",
+   "given": {
+    "what": "collect_the_fee",
+    "fee": 18000,
+    "benefit": 15000
+   },
+   "expect": {
+    "from_nav": 15000,
+    "invoice": 3000
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R20"
+   ]
+  },
+  {
+   "id": "T67",
+   "title": "Trygden dekker egenandelen",
+   "kind": "event",
+   "given": {
+    "what": "collect_the_fee",
+    "fee": 9000,
+    "benefit": 15000
+   },
+   "expect": {
+    "from_nav": 9000,
+    "invoice": 0
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R20"
+   ]
+  },
+  {
+   "id": "T68",
+   "title": "Kommunen har en lavere sats",
+   "kind": "event",
+   "given": {
+    "what": "local_rate",
+    "local": 190,
+    "highest": 205
+   },
+   "expect": {
+    "rate": 190
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R21"
+   ]
+  },
+  {
+   "id": "T69",
+   "title": "Kommunens sats er over grensen",
+   "kind": "event",
+   "given": {
+    "what": "local_rate",
+    "local": 220,
+    "highest": 205
+   },
+   "expect": {
+    "rate": 205
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R21",
+    "R05"
+   ]
+  },
+  {
+   "id": "T70",
+   "title": "Beskjed samme dag som avtalen",
+   "kind": "event",
+   "given": {
+    "what": "agreed_to_move_in",
+    "told": "2026-12-01",
+    "agreed": "2026-12-01"
+   },
+   "expect": {
+    "told_in_time": true
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R03"
+   ]
+  },
+  {
+   "id": "T71",
+   "title": "Beskjed dagen etter avtalen",
+   "kind": "event",
+   "given": {
+    "what": "agreed_to_move_in",
+    "told": "2026-12-02",
+    "agreed": "2026-12-01"
+   },
+   "expect": {
+    "told_in_time": false
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R03"
+   ]
+  },
+  {
+   "id": "T72",
+   "title": "Ingen beskjed",
+   "kind": "event",
+   "given": {
+    "what": "agreed_to_move_in",
+    "told": null,
+    "agreed": "2026-12-01"
+   },
+   "expect": {
+    "told_in_time": false
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R03"
+   ]
+  },
+  {
+   "id": "T73",
+   "title": "G endres",
+   "kind": "event",
+   "given": {
+    "what": "base_amount_changes"
+   },
+   "expect": {
+    "goes_to": "system",
+    "calculate_again": true
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R18"
+   ]
+  },
+  {
+   "id": "T74",
+   "title": "Inntekten endrer seg",
+   "kind": "event",
+   "given": {
+    "what": "income_changes"
+   },
+   "expect": {
+    "goes_to": "person",
+    "calculate_again": true
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R18"
+   ]
+  },
+  {
+   "id": "T75",
+   "title": "Et barn uten egen inntekt bor der",
+   "kind": "event",
+   "given": {
+    "what": "child_lives_there",
+    "has_own_income": false
+   },
+   "expect": {
+    "counts": [],
+    "pays": false
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R23"
+   ]
+  },
+  {
+   "id": "T76",
+   "title": "Et barn med egen inntekt bor der",
+   "kind": "event",
+   "given": {
+    "what": "child_lives_there",
+    "has_own_income": true
+   },
+   "expect": {
+    "counts": [
+     "own_income"
+    ],
+    "pays": true
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R23"
+   ]
+  },
+  {
+   "id": "T77",
+   "title": "Foreløpig svar innen en måned",
+   "kind": "deadline",
+   "given": {
+    "what": "interim_reply",
+    "from": "2027-01-31"
+   },
+   "expect": {
+    "by": "2027-02-28"
+   },
+   "origin": "worked_out",
+   "rules": [
+    "R26"
+   ]
+  }
+ ],
+ "choices": [
+  {
+   "id": "V1",
+   "title": "Fordelen av fribeløpet",
+   "choice": "Bruk 75 prosent av fribeløpet i R14.",
+   "because": "Det er det beboeren faktisk sparer, og tre kommuner leser det slik. Midt-Telemark legger til hele fribeløpet.",
+   "who_decides": "Helsedirektoratet kan avklare. Kommunen inntil da.",
+   "rules": [
+    "R14"
+   ]
+  },
+  {
+   "id": "V2",
+   "title": "Avrunding",
+   "choice": "Regn uten avrunding, og rund ned til hele kroner til slutt, både for året og måneden.",
+   "because": "Forskriften sier ikke noe om avrunding. Runder kommunen ned, betaler ingen mer enn grensen.",
+   "who_decides": "Kommunen.",
+   "rules": [
+    "R13"
+   ]
+  },
+  {
+   "id": "V3",
+   "title": "Dobbeltrom i deler av året",
+   "choice": "Fordel fribeløpet etter hele måneder på dobbeltrom.",
+   "because": "Fribeløpet er oppgitt per år. Trondheim regner det for perioden rommet er delt, Bergen refunderer måned for måned.",
+   "who_decides": "Kommunen.",
+   "rules": [
+    "R12"
+   ]
+  },
+  {
+   "id": "V4",
+   "title": "Skal et system få fatte vedtaket?",
+   "choice": "Nei. Systemet regner og lager brevet, og en saksbehandler godkjenner. «system» i testene betyr bare at reglene gir svaret uten skjønn.",
+   "because": "Egenandelsforskriften sier ikke noe om automatiserte vedtak. Pasientjournalloven § 11 åpner for dem når avgjørelsen er «lite inngripende». Vi vet ikke om en egenandel på flere tusen kroner i måneden er det.",
+   "who_decides": "Kommunens jurist og personvernombud.",
+   "rules": [
+    "R17"
+   ]
+  },
+  {
+   "id": "V5",
+   "title": "Beregning i løpet av året",
+   "choice": "Regn hele året med satsene og G på beregningsdagen, og del på tolv. Regn på nytt 1. januar og 1. mai.",
+   "because": "Forskriften regner per år, men G endres 1. mai. Etteroppgjøret retter opp.",
+   "who_decides": "Kommunen.",
+   "rules": [
+    "R13",
+    "R18"
+   ]
+  },
+  {
+   "id": "V6",
+   "title": "Tre år for ektefelle under 67",
+   "choice": "Tell tre år fra måneden beboeren flyttet inn. Bruk fødselsåret for å avgjøre 67 år.",
+   "because": "Helsedirektoratet overfører tre år fra folketrygden, men sier ikke hvilken dag de regnes fra.",
+   "who_decides": "Kommunen. Helsedirektoratet kan avklare.",
+   "rules": [
+    "R08"
+   ]
+  },
+  {
+   "id": "V7",
+   "title": "Hvilke døgn som teller mot 60",
+   "choice": "La alle døgn på institusjon telle, også de som var gratis.",
+   "because": "Forskriften sier «vært på institusjon». Bergen teller døgn på øyeblikkelig hjelp. Hemsedal teller avlastning, men ikke øyeblikkelig hjelp.",
+   "who_decides": "Kommunen.",
+   "rules": [
+    "R02",
+    "R04"
+   ]
+  },
+  {
+   "id": "V8",
+   "title": "Hvilket års inntekt",
+   "choice": "Bruk årets inntekt når den er kjent fra Nav, ellers siste skatteoppgjør justert for kjente endringer. Vis hva som er brukt.",
+   "because": "Forskriften sier årets inntekter, men skatteoppgjøret er minst ett år gammelt.",
+   "who_decides": "Kommunen.",
+   "rules": [
+    "R06",
+    "R19"
+   ]
+  },
+  {
+   "id": "V9",
+   "title": "Små beløp i etteroppgjøret",
+   "choice": "Betal alltid tilbake til beboeren. Spør en saksbehandler før kommunen krever inn mindre enn 500 kroner.",
+   "because": "Kildene setter ingen grense. Beløpet er KI-ens forslag.",
+   "who_decides": "Kommunen.",
+   "rules": [
+    "R19"
+   ]
+  }
+ ],
+ "lookups": [],
+ "application": [
+  {
+   "id": "resident",
+   "label": "Hvem saken gjelder",
+   "type": "person",
+   "required": true,
+   "filled_from": "Vedtaket om plass",
+   "rules": [
+    "R01"
+   ],
+   "note": "Betalingen krever ingen søknad. Skjemaet er for å bekrefte og fylle ut."
+  },
+  {
+   "id": "who_answers",
+   "label": "Hvem fyller ut",
+   "type": "beboeren, verge, fullmektig eller pårørende",
+   "required": true,
+   "filled_from": "ID-porten",
+   "rules": [
+    "R03"
+   ],
+   "note": "Andre enn beboeren må vise fullmakt eller vergemål."
+  },
+  {
+   "id": "copy_to",
+   "label": "Hvem skal ha kopi av brevene",
+   "type": "liste av personer",
+   "required": false,
+   "filled_from": "Journalsystemet",
+   "rules": [
+    "R03"
+   ]
+  },
+  {
+   "id": "earlier_stays",
+   "label": "Har du vært på institusjon andre steder i år?",
+   "type": "perioder med fra og til",
+   "required": true,
+   "filled_from": "Journalsystemet for egen kommune, beboeren for andre",
+   "rules": [
+    "R02",
+    "R04"
+   ]
+  },
+  {
+   "id": "incomes",
+   "label": "Inntekter i år",
+   "type": "liste med type og kroner",
+   "required": true,
+   "filled_from": "Skatteetaten og Nav",
+   "rules": [
+    "R06"
+   ],
+   "note": "Vis det som er hentet. Beboeren retter og legger til, som pensjon fra utlandet."
+  },
+  {
+   "id": "tax_and_interest",
+   "label": "Skatt og gjeldsrenter i år",
+   "type": "kroner",
+   "required": true,
+   "filled_from": "Skatteetaten",
+   "rules": [
+    "R07"
+   ]
+  },
+  {
+   "id": "spouse",
+   "label": "Ektefelle hjemme: fødselsår, pensjon og arbeidsinntekt",
+   "type": "person",
+   "required": false,
+   "filled_from": "Folkeregisteret og Skatteetaten",
+   "rules": [
+    "R08"
+   ]
+  },
+  {
+   "id": "cohabitant",
+   "label": "Bor en samboer i boligen din?",
+   "type": "ja eller nei",
+   "required": true,
+   "filled_from": "Beboeren",
+   "rules": [
+    "R22"
+   ]
+  },
+  {
+   "id": "children",
+   "label": "Barn du forsørger",
+   "type": "liste av barn",
+   "required": false,
+   "filled_from": "Folkeregisteret",
+   "rules": [
+    "R09"
+   ]
+  },
+  {
+   "id": "other_pensions",
+   "label": "Pensjoner utenom folketrygden, før skatt",
+   "type": "kroner per år",
+   "required": false,
+   "filled_from": "Skatteetaten",
+   "rules": [
+    "R10"
+   ],
+   "note": "Vises når beboeren har ektefelle eller barn som gir fradrag. Må fylles ut da."
+  },
+  {
+   "id": "housing_costs",
+   "label": "Faste utgifter til boligen du flytter fra",
+   "type": "kroner per måned",
+   "required": false,
+   "filled_from": "Beboeren",
+   "rules": [
+    "R11"
+   ]
+  },
+  {
+   "id": "documents",
+   "label": "Dokumentasjon på utgifter eller endret økonomi",
+   "type": "vedlegg",
+   "required": false,
+   "filled_from": "Søkeren",
+   "rules": [
+    "R11",
+    "R18"
+   ],
+   "note": "Kreves når beboeren ber om fradrag for boutgifter."
+  },
+  {
+   "id": "double_room",
+   "label": "Deler du rom uten å ønske det?",
+   "type": "ja eller nei, med dato",
+   "required": false,
+   "filled_from": "Institusjonen",
+   "rules": [
+    "R12"
+   ]
+  }
+ ],
+ "statuses": [
+  {
+   "id": "place_decided",
+   "label": "Plass er innvilget",
+   "who": "Helsepersonell",
+   "next": [
+    "informed"
+   ],
+   "does": "Betalingssaken åpnes når vedtaket om plass kommer fra journalsystemet."
+  },
+  {
+   "id": "informed",
+   "label": "Informert om betaling",
+   "who": "Systemet",
+   "next": [
+    "fetching",
+    "closed"
+   ],
+   "does": "Informasjonen er sendt (R03). Er oppholdet gratis (R01), avsluttes saken."
+  },
+  {
+   "id": "fetching",
+   "label": "Henter opplysninger",
+   "who": "Systemet",
+   "next": [
+    "ready",
+    "with_caseworker",
+    "waiting_for_applicant"
+   ],
+   "does": "Hent inntekt, skatt, familie og tidligere døgn. Prøv igjen hvis et register er nede."
+  },
+  {
+   "id": "waiting_for_applicant",
+   "label": "Venter på beboeren eller den som hjelper",
+   "who": "Beboeren, verge eller pårørende",
+   "next": [
+    "with_caseworker",
+    "closed"
+   ],
+   "does": "Be om det som mangler, med en frist kommunen setter."
+  },
+  {
+   "id": "with_caseworker",
+   "label": "Hos saksbehandler",
+   "who": "Saksbehandleren",
+   "next": [
+    "ready",
+    "waiting_for_applicant"
+   ],
+   "does": "Avgjør det reglene ikke avgjør alene, og skriv hvorfor."
+  },
+  {
+   "id": "ready",
+   "label": "Klar for vedtak",
+   "who": "Systemet eller saksbehandleren",
+   "next": [
+    "decided"
+   ],
+   "does": "Regn ut egenandelen, og lag brevet. En saksbehandler godkjenner."
+  },
+  {
+   "id": "decided",
+   "label": "Vedtatt",
+   "who": "Saksbehandleren",
+   "next": [
+    "complaint",
+    "in_payment"
+   ],
+   "does": "Send brevet, meld trekket til Nav og fakturagrunnlaget til regnskapet. Klagefristen på fire uker starter når brevet er kommet fram (R17)."
+  },
+  {
+   "id": "in_payment",
+   "label": "Betales løpende",
+   "who": "Regnskapet",
+   "next": [
+    "fetching",
+    "settlement",
+    "complaint",
+    "ended"
+   ],
+   "does": "Betalingen går hver måned. En endring i økonomien, G eller satsene starter en ny beregning (R18)."
+  },
+  {
+   "id": "settlement",
+   "label": "Etteroppgjør",
+   "who": "Systemet",
+   "next": [
+    "ready",
+    "in_payment",
+    "closed"
+   ],
+   "does": "Regn året på nytt når skatteoppgjøret er klart (R19)."
+  },
+  {
+   "id": "ended",
+   "label": "Oppholdet er slutt",
+   "who": "Systemet",
+   "next": [
+    "settlement"
+   ],
+   "does": "Stopp betalingen fra dagen etter siste oppholdsdag. Vent på siste etteroppgjør."
+  },
+  {
+   "id": "complaint",
+   "label": "Klage hos kommunen",
+   "who": "Saksbehandleren",
+   "next": [
+    "ready",
+    "complaint_sent",
+    "closed"
+   ],
+   "does": "Se på saken på nytt. Endre vedtaket, eller send klagen videre. Er klagen kommet for sent, vurderer saksbehandleren om den likevel skal behandles."
+  },
+  {
+   "id": "complaint_sent",
+   "label": "Hos klageinstansen",
+   "who": "Statsforvalteren",
+   "next": [
+    "ready",
+    "closed"
+   ],
+   "does": "Avgjør klagen. Søkeren får svaret. Endres vedtaket, regnes prisen på nytt."
+  },
+  {
+   "id": "closed",
+   "label": "Avsluttet",
+   "who": "Systemet",
+   "next": [],
+   "does": "Saken er ferdig når siste etteroppgjør er gjort."
+  }
+ ],
+ "letter": [
+  {
+   "text": "Egenandel per måned, første betalingsdag, og hva som trekkes av Nav og hva som kommer på faktura.",
+   "required": true,
+   "basis": [
+    {
+     "source": "forvaltningsloven",
+     "section": "25",
+     "quote": "I begrunnelsen skal dessuten nevnes de faktiske forhold som vedtaket bygger på."
+    }
+   ]
+  },
+  {
+   "text": "Reglene som er brukt, med paragraf.",
+   "required": true,
+   "basis": [
+    {
+     "source": "forvaltningsloven",
+     "section": "25",
+     "quote": "I begrunnelsen skal vises til de regler vedtaket bygger på, med mindre parten kjenner reglene."
+    }
+   ]
+  },
+  {
+   "text": "Regnestykket: inntekt, skatt, gjeldsrenter, fradrag for familien, fribeløp og G, med dato for hvert tall. Vis også hva beboeren har igjen.",
+   "required": true,
+   "basis": [
+    {
+     "source": "forvaltningsloven",
+     "section": "25",
+     "quote": "I begrunnelsen skal dessuten nevnes de faktiske forhold som vedtaket bygger på."
+    }
+   ]
+  },
+  {
+   "text": "Hva saksbehandleren har lagt vekt på, når noe er avgjort med skjønn.",
+   "required": false,
+   "basis": [
+    {
+     "source": "forvaltningsloven",
+     "section": "25",
+     "quote": "De hovedhensyn som har vært avgjørende ved utøving av forvaltningsmessig skjønn, bør nevnes."
+    }
+   ]
+  },
+  {
+   "text": "Rett til å klage, frist på fire uker, at statsforvalteren avgjør klagen, og hvordan man klager.",
+   "required": true,
+   "basis": [
+    {
+     "source": "forvaltningsloven",
+     "section": "27",
+     "quote": "I underretningen skal videre gis opplysning om klageadgang, klagefrist, klageinstans og den nærmere fremgangsmåte ved klage"
+    }
+   ]
+  },
+  {
+   "text": "Rett til å se sakens dokumenter.",
+   "required": true,
+   "basis": [
+    {
+     "source": "forvaltningsloven",
+     "section": "27",
+     "quote": "til å se sakens dokumenter"
+    }
+   ]
+  },
+  {
+   "text": "At søkeren kan be om å vente med gjennomføringen, når vedtaket kan være til skade før klagen er avgjort.",
+   "required": false,
+   "basis": [
+    {
+     "source": "forvaltningsloven",
+     "section": "27",
+     "quote": "skal det også gjøres merksam på adgangen til å be om at gjennomføringen utsettes"
+    }
+   ]
+  },
+  {
+   "text": "At beløpet er foreløpig, og at det kommer et etteroppgjør når skatten er klar.",
+   "required": true,
+   "basis": [
+    {
+     "source": "egenandelsforskriften",
+     "section": "3",
+     "quote": "Viser skatteoppgjøret for foregående år at det ikke er beregnet riktig egenandel, skal det skje et etteroppgjør"
+    }
+   ]
+  },
+  {
+   "text": "At beboeren må si fra når økonomien eller familien endrer seg.",
+   "required": true,
+   "basis": [
+    {
+     "source": "egenandelsforskriften",
+     "section": "3",
+     "quote": "Dersom beboerens økonomiske situasjon endrer seg vesentlig, eller tidligere vedtak viser seg å bygge på uriktige opplysninger, skal saken tas opp til ny vurdering"
+    }
+   ]
+  },
+  {
+   "text": "Hvordan man søker om fradrag for boutgifter eller andre rimelige fradrag.",
+   "required": false,
+   "basis": [
+    {
+     "source": "egenandelsforskriften",
+     "section": "5",
+     "quote": "Fradrag kan også fastsettes på grunnlag av hva som er rimelig ut fra vedkommendes inntekt og forholdene for øvrig"
+    }
+   ]
+  }
+ ],
+ "sample_data": [
+  {
+   "id": "tax_ok",
+   "system": "Fiks skatte- og inntektsopplysninger",
+   "case": "Beboer med skatteoppgjør",
+   "means": "Bruk beregningsbeloep som inntekten etter skatt og gjeldsrenter (R06 og R07). Hvilke poster som er med, står ikke i spesifikasjonen og må kontrolleres mot veilederen.",
+   "format": "official",
+   "request": {
+    "inntektsaar": 2025,
+    "personer": [
+     {
+      "identifikator": "SYNTETISK-BEBOER-1",
+      "type": "SOEKER"
+     }
+    ]
+   },
+   "response": {
+    "inntektsaar": 2025,
+    "stadie": "OPPGJOER",
+    "personer": [
+     {
+      "identifikator": "SYNTETISK-BEBOER-1",
+      "type": "SOEKER",
+      "skjermet": false,
+      "stadie": "OPPGJOER"
+     }
+    ],
+    "visningsposter": [],
+    "beregningsbeloep": 300000,
+    "inntekt": {
+     "beloep": 370000,
+     "beregning": []
+    },
+    "fradrag": {
+     "beloep": 70000,
+     "beregning": []
+    },
+    "soeketidspunkt": "2026-06-15T09:00:00Z",
+    "beregningstype": "LANGTIDSOPPHOLD_INSTITUSJON",
+    "feilmeldinger": []
+   },
+   "basis": [
+    {
+     "source": "fiks-spesifikasjon"
+    },
+    {
+     "source": "fiks-api"
+    }
+   ]
+  },
+  {
+   "id": "tax_draft",
+   "system": "Fiks skatte- og inntektsopplysninger",
+   "case": "Skatteoppgjøret er ikke klart",
+   "means": "Regn, og merk vedtaket som foreløpig.",
+   "format": "official",
+   "request": {
+    "inntektsaar": 2025,
+    "personer": [
+     {
+      "identifikator": "SYNTETISK-BEBOER-1",
+      "type": "SOEKER"
+     }
+    ]
+   },
+   "response": {
+    "inntektsaar": 2025,
+    "stadie": "UTKAST",
+    "personer": [
+     {
+      "identifikator": "SYNTETISK-BEBOER-1",
+      "type": "SOEKER",
+      "skjermet": false,
+      "stadie": "UTKAST"
+     }
+    ],
+    "visningsposter": [],
+    "beregningsbeloep": 290000,
+    "inntekt": {
+     "beloep": 360000,
+     "beregning": []
+    },
+    "fradrag": {
+     "beloep": 70000,
+     "beregning": []
+    },
+    "soeketidspunkt": "2026-06-15T09:00:00Z",
+    "beregningstype": "LANGTIDSOPPHOLD_INSTITUSJON",
+    "feilmeldinger": []
+   },
+   "basis": [
+    {
+     "source": "fiks-spesifikasjon"
+    },
+    {
+     "source": "fiks-api"
+    }
+   ]
+  },
+  {
+   "id": "tax_zero",
+   "system": "Fiks skatte- og inntektsopplysninger",
+   "case": "Ingen inntekt i svaret",
+   "means": "Regn ikke. Send til saksbehandler (R16).",
+   "format": "official",
+   "request": {
+    "inntektsaar": 2025,
+    "personer": [
+     {
+      "identifikator": "SYNTETISK-BEBOER-1",
+      "type": "SOEKER"
+     }
+    ]
+   },
+   "response": {
+    "inntektsaar": 2025,
+    "stadie": "OPPGJOER",
+    "personer": [
+     {
+      "identifikator": "SYNTETISK-BEBOER-1",
+      "type": "SOEKER",
+      "skjermet": false,
+      "stadie": "OPPGJOER"
+     }
+    ],
+    "visningsposter": [],
+    "beregningsbeloep": 0,
+    "inntekt": {
+     "beloep": 0,
+     "beregning": []
+    },
+    "fradrag": {
+     "beloep": 0,
+     "beregning": []
+    },
+    "soeketidspunkt": "2026-06-15T09:00:00Z",
+    "beregningstype": "LANGTIDSOPPHOLD_INSTITUSJON",
+    "feilmeldinger": []
+   },
+   "basis": [
+    {
+     "source": "fiks-spesifikasjon"
+    },
+    {
+     "source": "fiks-api"
+    }
+   ]
+  },
+  {
+   "id": "stay",
+   "system": "Journalsystemet",
+   "case": "Langtidsopphold etter korttidsopphold",
+   "means": "Et forenklet format for prototypen, laget av KI-en. Ingen helseopplysninger er med.",
+   "format": "made_up",
+   "request": {
+    "id": "SYNTETISK-BEBOER-1"
+   },
+   "response": {
+    "type": "long",
+    "moved_in": "2026-06-10",
+    "ends": null,
+    "purpose": null,
+    "double_room_unwanted": false,
+    "stays_this_year": [
+     {
+      "from": "2026-05-25",
+      "to": "2026-06-10",
+      "purpose": null
+     }
+    ]
+   },
+   "basis": [
+    {
+     "source": "egenandelsforskriften",
+     "section": "1",
+     "quote": "langtidsopphold: Opphold i institusjon på ubestemt tid eller tidsavgrenset opphold når vedkommende har vært på institusjon i minst 60 døgn pr. kalenderår"
+    }
+   ]
+  },
+  {
+   "id": "family",
+   "system": "Folkeregisteret",
+   "case": "Ektefelle og ett barn hjemme",
+   "means": "Et forenklet format laget av KI-en.",
+   "format": "made_up",
+   "request": {
+    "id": "SYNTETISK-BEBOER-1"
+   },
+   "response": {
+    "spouse": {
+     "id": "SYNTETISK-EKTEFELLE-1",
+     "relation": "spouse",
+     "born": "1966-03-02"
+    },
+    "children": [
+     {
+      "id": "SYNTETISK-BARN-1",
+      "relation": "child",
+      "born": "2010-08-14"
+     }
+    ]
+   },
+   "basis": [
+    {
+     "source": "egenandelsforskriften",
+     "section": "5",
+     "quote": "har hjemmeboende ektefelle eller mindreårig barn"
+    }
+   ]
+  },
+  {
+   "id": "real_cost",
+   "system": "Kommunens satser",
+   "case": "Eksempelsykehjemmet",
+   "means": "Oppdiktet beløp. Bruk kommunens eget vedtak.",
+   "format": "made_up",
+   "request": {
+    "institution": "Eksempelsykehjemmet"
+   },
+   "response": {
+    "from": "2026-01-01",
+    "per_month": 53700
+   },
+   "basis": [
+    {
+     "source": "bergen",
+     "note": "Størrelsen er som i Bergen i 2026."
+    }
+   ]
+  }
+ ],
+ "test_format": [
+  {
+   "field": "kind",
+   "means": "Hva testen gjelder: long_stay er egenandelen for et langtidsopphold, short_stay er prisen for et korttidsopphold, first_payment er første betalingsdag, income er inntekten som regnes med, deduction er fradraget for familien, settlement er etteroppgjøret, deadline er klagefristen, event er noe som skjer rundt saken."
+  },
+  {
+   "field": "day",
+   "means": "Dagen satsene og G hentes for."
+  },
+  {
+   "field": "income",
+   "means": "I long_stay.given og income.expect: årsinntekten etter skatt og gjeldsrenter, før fradraget for familien. null betyr at tallet mangler."
+  },
+  {
+   "field": "deduction",
+   "means": "Fradraget for familien i kroner per år (R08 til R11). null betyr at systemet ikke kan regne det."
+  },
+  {
+   "field": "months_in_double_room",
+   "means": "Hele måneder i året på dobbeltrom uten å ønske det (V3)."
+  },
+  {
+   "field": "real_cost",
+   "means": "Hva oppholdet koster kommunen per år (R15)."
+  },
+  {
+   "field": "special_law_pension",
+   "means": "true når beboeren har krigspensjon eller lignende (R24). Beløpet er da det vanlige regnestykket, og en saksbehandler regner det andre."
+  },
+  {
+   "field": "per_year, per_month",
+   "means": "Egenandelen i hele kroner per år og per måned, begge rundet ned hver for seg. null betyr at systemet ikke kan regne den."
+  },
+  {
+   "field": "handled_by",
+   "means": "system når reglene gir svaret uten skjønn, ellers person. En saksbehandler godkjenner vedtaket uansett (V4)."
+  },
+  {
+   "field": "from, days, days_before_this_year, part_of_day, purpose",
+   "means": "Et korttidsopphold: første dag, antall døgn, døgn på institusjon tidligere samme kalenderår, true for bare dag eller natt, og relief for avlastning eller emergency for øyeblikkelig hjelp. I svaret på first_payment er from første dag det betales for. I deadline er from dagen brevet kom fram."
+  },
+  {
+   "field": "amount, days_by_rate, days_by_income",
+   "means": "Kroner til sammen etter satsene, antall døgn med sats, og antall døgn der betalingen følger inntekten."
+  },
+  {
+   "field": "moved_in, straight_from_institution_since",
+   "means": "Innflyttingsdagen, og dagen oppholdet begynte på institusjonen beboeren kommer rett fra."
+  },
+  {
+   "field": "incomes, tax, debt_interest",
+   "means": "Årets inntekter med kind: national_insurance (folketrygd), other_pension, work, business, rent, interest, dividend, sale_gain (gevinst ved salg), child_benefit (barnetrygd), basic_benefit (grunnstønad), compensation_yield (avkastning av erstatning) eller other. Skatt og gjeldsrenter i kroner."
+  },
+  {
+   "field": "spouse, children, cohabitant, other_pensions",
+   "means": "Familien hjemme. spouse.situation er no_pension, old_age_pension, public_afp eller disability_benefit. born er fødselsåret. thought_survivor_pension er den tenkte etterlattepensjonen inkludert alderspensjon. children.supported er true når beboeren forsørger barnet. other_pensions er beboerens pensjoner utenom folketrygden før skatt."
+  },
+  {
+   "field": "paid, should_have_paid, difference, owed_by",
+   "means": "Etteroppgjøret: betalt, riktig sum, forskjellen, og hvem som skylder: resident, kommune eller nobody."
+  },
+  {
+   "field": "what, by",
+   "means": "Fristen som regnes, og siste dag. Den flyttes til neste virkedag når den ender på en lørdag, søndag eller helligdag."
+  },
+  {
+   "field": "fee, benefit, from_nav, invoice, local, highest, rate, told, agreed, told_in_time, goes_to, calculate_again, has_own_income, counts, pays",
+   "means": "Brukes i testene av slaget event. what er hva som skjer: collect_the_fee er «krev inn egenandelen», local_rate er «kommunens egen sats», agreed_to_move_in er «avtale om innflytting», base_amount_changes er «G endres», income_changes er «inntekten endrer seg», child_lives_there er «et barn bor der». fee er «egenandel». benefit er «ytelse fra Nav». from_nav er «trekk hos Nav». invoice er «faktura». local er «kommunens sats». highest er «høyeste sats». rate er «sats som brukes». told er «beskjed gitt». agreed er «avtalt». told_in_time er «beskjed i tide». goes_to er «går til». calculate_again er «regn på nytt». has_own_income er «har egen inntekt». counts er «regnes med». pays er «betaler»."
+  }
+ ],
+ "test_words": [
+  {
+   "word": "day",
+   "says": "dag"
+  },
+  {
+   "word": "income",
+   "says": "inntekt etter skatt og renter"
+  },
+  {
+   "word": "deduction",
+   "says": "fradrag for familien"
+  },
+  {
+   "word": "months_in_double_room",
+   "says": "måneder på dobbeltrom"
+  },
+  {
+   "word": "real_cost",
+   "says": "hva oppholdet koster"
+  },
+  {
+   "word": "special_law_pension",
+   "says": "pensjon etter særlov"
+  },
+  {
+   "word": "per_year",
+   "says": "kroner per år"
+  },
+  {
+   "word": "per_month",
+   "says": "kroner per måned"
+  },
+  {
+   "word": "handled_by",
+   "says": "avgjøres av"
+  },
+  {
+   "word": "system",
+   "says": "systemet"
+  },
+  {
+   "word": "person",
+   "says": "et menneske"
+  },
+  {
+   "word": "from",
+   "says": "fra"
+  },
+  {
+   "word": "days",
+   "says": "dager"
+  },
+  {
+   "word": "days_before_this_year",
+   "says": "dager tidligere i år"
+  },
+  {
+   "word": "part_of_day",
+   "says": "bare dag eller natt"
+  },
+  {
+   "word": "purpose",
+   "says": "formål"
+  },
+  {
+   "word": "relief",
+   "says": "avlastning"
+  },
+  {
+   "word": "emergency",
+   "says": "øyeblikkelig hjelp"
+  },
+  {
+   "word": "amount",
+   "says": "kroner"
+  },
+  {
+   "word": "days_by_rate",
+   "says": "dager med fast sats"
+  },
+  {
+   "word": "days_by_income",
+   "says": "dager etter inntekt"
+  },
+  {
+   "word": "moved_in",
+   "says": "flyttet inn"
+  },
+  {
+   "word": "straight_from_institution_since",
+   "says": "kom rett fra institusjon, der siden"
+  },
+  {
+   "word": "incomes",
+   "says": "inntekter"
+  },
+  {
+   "word": "kind",
+   "says": "type"
+  },
+  {
+   "word": "tax",
+   "says": "skatt"
+  },
+  {
+   "word": "debt_interest",
+   "says": "gjeldsrenter"
+  },
+  {
+   "word": "national_insurance",
+   "says": "folketrygd"
+  },
+  {
+   "word": "other_pension",
+   "says": "annen pensjon"
+  },
+  {
+   "word": "work",
+   "says": "arbeid"
+  },
+  {
+   "word": "business",
+   "says": "næring"
+  },
+  {
+   "word": "rent",
+   "says": "leie"
+  },
+  {
+   "word": "interest",
+   "says": "renter"
+  },
+  {
+   "word": "dividend",
+   "says": "utbytte"
+  },
+  {
+   "word": "sale_gain",
+   "says": "gevinst ved salg"
+  },
+  {
+   "word": "child_benefit",
+   "says": "barnetrygd"
+  },
+  {
+   "word": "basic_benefit",
+   "says": "grunnstønad"
+  },
+  {
+   "word": "compensation_yield",
+   "says": "avkastning av erstatning"
+  },
+  {
+   "word": "other",
+   "says": "annet"
+  },
+  {
+   "word": "spouse",
+   "says": "ektefelle"
+  },
+  {
+   "word": "cohabitant",
+   "says": "samboer"
+  },
+  {
+   "word": "children",
+   "says": "barn"
+  },
+  {
+   "word": "born",
+   "says": "født"
+  },
+  {
+   "word": "supported",
+   "says": "forsørges"
+  },
+  {
+   "word": "situation",
+   "says": "situasjon"
+  },
+  {
+   "word": "old_age_pension",
+   "says": "alderspensjon"
+  },
+  {
+   "word": "no_pension",
+   "says": "ingen pensjon"
+  },
+  {
+   "word": "disability_benefit",
+   "says": "uføretrygd"
+  },
+  {
+   "word": "public_afp",
+   "says": "offentlig AFP"
+  },
+  {
+   "word": "work_income",
+   "says": "arbeidsinntekt"
+  },
+  {
+   "word": "national_insurance_pension",
+   "says": "pensjon fra folketrygden"
+  },
+  {
+   "word": "thought_survivor_pension",
+   "says": "tenkt etterlattepensjon"
+  },
+  {
+   "word": "low_income_last_five_years",
+   "says": "lav inntekt siste fem år"
+  },
+  {
+   "word": "other_pensions",
+   "says": "andre pensjoner"
+  },
+  {
+   "word": "paid",
+   "says": "betalt"
+  },
+  {
+   "word": "should_have_paid",
+   "says": "skulle betalt"
+  },
+  {
+   "word": "difference",
+   "says": "forskjell i kroner"
+  },
+  {
+   "word": "owed_by",
+   "says": "skyldes av"
+  },
+  {
+   "word": "resident",
+   "says": "beboeren"
+  },
+  {
+   "word": "kommune",
+   "says": "kommunen"
+  },
+  {
+   "word": "nobody",
+   "says": "ingen"
+  },
+  {
+   "word": "what",
+   "says": "frist"
+  },
+  {
+   "word": "complaint",
+   "says": "klage"
+  },
+  {
+   "word": "by",
+   "says": "senest"
+  },
+  {
+   "word": "collect_the_fee",
+   "says": "krev inn egenandelen"
+  },
+  {
+   "word": "fee",
+   "says": "egenandel"
+  },
+  {
+   "word": "benefit",
+   "says": "ytelse fra Nav"
+  },
+  {
+   "word": "from_nav",
+   "says": "trekk hos Nav"
+  },
+  {
+   "word": "invoice",
+   "says": "faktura"
+  },
+  {
+   "word": "local_rate",
+   "says": "kommunens egen sats"
+  },
+  {
+   "word": "local",
+   "says": "kommunens sats"
+  },
+  {
+   "word": "highest",
+   "says": "høyeste sats"
+  },
+  {
+   "word": "rate",
+   "says": "sats som brukes"
+  },
+  {
+   "word": "agreed_to_move_in",
+   "says": "avtale om innflytting"
+  },
+  {
+   "word": "told",
+   "says": "beskjed gitt"
+  },
+  {
+   "word": "agreed",
+   "says": "avtalt"
+  },
+  {
+   "word": "told_in_time",
+   "says": "beskjed i tide"
+  },
+  {
+   "word": "base_amount_changes",
+   "says": "G endres"
+  },
+  {
+   "word": "goes_to",
+   "says": "går til"
+  },
+  {
+   "word": "calculate_again",
+   "says": "regn på nytt"
+  },
+  {
+   "word": "income_changes",
+   "says": "inntekten endrer seg"
+  },
+  {
+   "word": "child_lives_there",
+   "says": "et barn bor der"
+  },
+  {
+   "word": "has_own_income",
+   "says": "har egen inntekt"
+  },
+  {
+   "word": "counts",
+   "says": "regnes med"
+  },
+  {
+   "word": "pays",
+   "says": "betaler"
+  },
+  {
+   "word": "own_income",
+   "says": "egen inntekt"
+  },
+  {
+   "word": "interim_reply",
+   "says": "foreløpig svar"
+  }
+ ],
+ "local_settings": [
+  {
+   "id": "real_cost",
+   "label": "Hva oppholdet koster ved hver institusjon",
+   "needed": true,
+   "default": "Ingen. Uten tallet kan ikke R15 kontrolleres.",
+   "rules": [
+    "R15"
+   ],
+   "basis": [
+    {
+     "source": "egenandelsforskriften",
+     "section": "3",
+     "quote": "Kommunen fastsetter oppholdsutgiftene ved den enkelte institusjon."
+    }
+   ]
+  },
+  {
+   "id": "own_rates",
+   "label": "Satser og andeler som er lavere enn forskriftens",
+   "needed": false,
+   "default": "Forskriftens høyeste satser.",
+   "rules": [
+    "R05",
+    "R13",
+    "R21"
+   ],
+   "basis": [
+    {
+     "source": "egenandelsforskriften",
+     "section": "3",
+     "quote": "Av inntekter utover folketrygdens grunnbeløp betales inntil 85 prosent"
+    }
+   ]
+  },
+  {
+   "id": "housing_deduction",
+   "label": "Fradrag for boutgifter: andel, antall måneder og grense for bankinnskudd",
+   "needed": false,
+   "default": "Ingen. Hver søknad går til en saksbehandler.",
+   "rules": [
+    "R11"
+   ],
+   "basis": [
+    {
+     "source": "egenandelsforskriften",
+     "section": "5",
+     "quote": "Fradrag kan også fastsettes på grunnlag av hva som er rimelig ut fra vedkommendes inntekt og forholdene for øvrig"
+    },
+    {
+     "source": "trondheim"
+    },
+    {
+     "source": "bergen"
+    },
+    {
+     "source": "hemsedal"
+    }
+   ]
+  },
+  {
+   "id": "who_decides_place",
+   "label": "Kriterier for langtidsopphold og venteliste",
+   "needed": true,
+   "default": "Ingen. Loven krever en egen kommunal forskrift.",
+   "rules": [
+    "R25"
+   ],
+   "basis": [
+    {
+     "source": "helse-og-omsorgstjenesteloven",
+     "section": "3-2a",
+     "quote": "Kommunen skal gi forskrift med kriterier for tildeling av langtidsopphold"
+    }
+   ]
+  }
+ ],
+ "statements": []
+}

@@ -12,7 +12,22 @@ holds systems that already do a service, and catalogues where more can be found.
 day (``quotes`` lists them). A quote that is no longer there marks the rule as one to read again. Other sources, such as
 Udir's answers, are named with address and date and are not read again.
 
+**What a first agent lacked is part of the template.** On 22 December 2026 an agent built a prototype from the first basis
+alone and noted 43 gaps. So a basis also holds the fields of the application, the statuses of a case, what the letter must
+say, sample data with the hard cases, what each field in a test means, and ``choices``: what a prototype may do where the
+sources are silent, and who decides it for real.
+
 ``fees.py`` runs the rules of the first service on the test cases, so the logic is known to hold together.
+
+**A service that is not about a payment showed two more parts** (the licence to serve alcohol). ``statements`` are the bodies
+the kommune must or may hear before it decides. ``local_settings`` are what each kommune must decide itself, with what
+applies until it has. ``test_words`` gives the fields and values of the tests in Norwegian, so the page can show any test.
+
+**Every requirement in the sources is accounted for.** ``requirements`` lists each sentence with a duty word in the sections
+the basis quotes (``duty_sentences`` finds them), and what the circulars, guides and handbooks ask for, in our own words with the source's sentences beside them. Each
+names the rules that carry it, or says why it is outside. Every rule has a ``control``: the question a test agent asks of a
+finished system, and what the system must show. Every test names its rules, and a rule a system may decide alone has a test.
+``compliance.py`` reads what such a system writes about each transaction.
 """
 
 from __future__ import annotations
@@ -34,8 +49,15 @@ DECIDED_BY = ("system", "person")
 TEST_ORIGINS = ("official", "worked_out")   # the answer is a public body's own, or the draft's
 SOLUTION_KINDS = ("open_source", "source_available", "shared_public", "commercial")
 CATALOGUE_STATES = ("open", "planned")
-SECTIONS = ("terms", "parameters", "data_needed", "rules", "data_protection", "costs", "conflicts", "insights")
+SECTIONS = ("terms", "parameters", "data_needed", "rules", "data_protection", "costs", "conflicts", "insights",
+            "letter", "lookups", "sample_data", "local_settings", "statements")
+SAMPLE_FORMATS = ("official", "made_up")   # the shape a publisher's own specification gives, or one the draft made for a prototype
+TEST_KINDS_THE_PAGE_KNOWS = {"fee", "period", "income", "household", "settlement", "deadline"}   # of the two first services; others bring test_words
+OUTSIDE = ("other_matter", "organisation", "other_body", "data_protection", "wording")   # why no rule carries a requirement
+_DUTY = re.compile(r"\b(skal|må|plikter|plikt|forbudt|kan ikke|kan bare|har rett|har krav|kan kreve|krevje|pliktar|krevjast|kan berre|kan ikkje|kreves|senest|innen|innan|ikke overstige|gjelder ikke)\b", re.I)
+_SENTENCE = re.compile(r"(?<=[.;:])\s+(?=[A-ZÆØÅ«(])|\n+")
 _DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+_CLOCK = re.compile(r"^\d{2}:\d{2}$")
 _DOCUMENT = re.compile(r"^(LOV|FOR)-(\d{4}-\d{2}-\d{2}(?:-\d+)?)$")
 _KIND = {"LOV": "lov", "FOR": "forskrift"}
 
@@ -77,8 +99,15 @@ def _items(basis: Mapping[str, Any]) -> Iterator[tuple[str, Mapping[str, Any]]]:
 def quotes(basis: Mapping[str, Any]) -> list[dict[str, str]]:
     """Every quote from a law or a regulation: where it is used, the document, the section and the words."""
     legal = {s["id"]: s for s in basis["sources"] if s["kind"] in LEGAL}
+    items = [*_items(basis), *((f"requirements {n}", {"basis": [r]}) for n, r in enumerate(basis["requirements"], 1))]
     return [{"used_in": where, "source": b["source"], "document_id": document_id(legal[b["source"]]["document"]), "section": b["section"], "quote": b["quote"]}
-            for where, item in _items(basis) for b in item["basis"] if b["source"] in legal and b.get("quote")]
+            for where, item in items for b in item["basis"] if b["source"] in legal and b.get("quote")]
+
+
+def duty_sentences(text: str) -> list[str]:
+    """The sentences of a section that say what someone must, may not or can demand. A duty put in other words is not found."""
+    sentences = (re.sub(r"\s+", " ", s).strip().rstrip("]") for s in _SENTENCE.split(text or ""))
+    return list(dict.fromkeys(s for s in sentences if len(s) >= 15 and _DUTY.search(s)))
 
 
 def _drafted(name: str, record: Mapping[str, Any]) -> None:
@@ -116,21 +145,113 @@ def check_basis(basis: Mapping[str, Any], known: Iterable[str]) -> None:
     for r in basis["rules"]:
         if r["kind"] not in RULE_KINDS or r["decided_by"] not in DECIDED_BY or (r["kind"] == "discretion" and r["decided_by"] != "person"):
             raise ValueError(f"{name}: rule {r['id']} has a known kind and says who decides; discretion is a person's")
+        if not (r.get("control") or {}).get("ask") or not isinstance(r["control"].get("evidence"), list):
+            raise ValueError(f"{name}: rule {r['id']} has a control: what a test agent asks, and what the system must show")
     named = {r for step in basis["process"] for r in step["rules"]} | {r for d in basis["data_needed"] for r in d["used_by"]}
     if named - set(rules) or set(rules) - {r for step in basis["process"] for r in step["rules"]}:
         raise ValueError(f"{name}: every rule belongs to a step, and a step or a data source names no rule that is not there")
     if [step.get("step") for step in basis["process"]] != list(range(1, len(basis["process"]) + 1)):
         raise ValueError(f"{name}: the steps are numbered from 1, in order")
+    _check_parts_to_build_from(name, basis, set(rules))
+    _check_requirements(name, basis, sources, set(rules))
     tests = [t["id"] for t in basis["tests"]]
     if len(set(tests)) != len(tests):
         raise ValueError(f"{name}: a test id is used twice")
     for t in basis["tests"]:
         if t["origin"] not in TEST_ORIGINS or (t["origin"] == "official") != (t.get("source") in sources):
             raise ValueError(f"{name}: test {t['id']} has an official answer with its source, or one the draft worked out")
+        if not t.get("rules") or set(t["rules"]) - set(rules):
+            raise ValueError(f"{name}: test {t['id']} names the rules it tries")
+    tried = {r for t in basis["tests"] for r in t["rules"]}
+    untried = [r["id"] for r in basis["rules"] if r["decided_by"] == "system" and r["kind"] != "duty" and r["id"] not in tried]
+    if untried:
+        raise ValueError(f"{name}: a system may decide {', '.join(untried)} alone, and no test tries it")
     for p in basis["parameters"]:
         dated = [v for v in p["values"] if "from" in v]
         if not p["values"] or [v["from"] for v in dated] != sorted({v["from"] for v in dated}) or (len(p["values"]) > 1 and len(dated) != len(p["values"])):
             raise ValueError(f"{name}: rate {p['id']} has a value for each period, in order")
+
+
+def _check_requirements(name: str, basis: Mapping[str, Any], sources: Mapping[str, Any], rules: set[str]) -> None:
+    for n, q in enumerate(basis["requirements"], 1):
+        source = sources.get(q["source"])
+        if source is None or not (q.get("section") and q.get("quote") if source["kind"] in LEGAL else q.get("says")):
+            raise ValueError(f"{name}: requirement {n} names a source, with the section and its words when it is a law, and what it says otherwise")
+        if "words" in q and (source["kind"] in LEGAL or not isinstance(q["words"], list) or not q["words"] or not all(isinstance(w, str) and w.strip() for w in q["words"])):
+            raise ValueError(f"{name}: requirement {n} gives the source's own words as a list of sentences, and only for a source that is not a law")
+        if bool(q.get("rules")) == bool(q.get("outside")) or set(q.get("rules", [])) - rules or q.get("outside", OUTSIDE[0]) not in OUTSIDE:
+            raise ValueError(f"{name}: requirement {n} has the rules that carry it, or a known reason to be outside")
+    groundless = rules - {r for q in basis["requirements"] for r in q.get("rules", [])}
+    if groundless:
+        raise ValueError(f"{name}: {', '.join(sorted(groundless))} carries no requirement from a source")
+
+
+def _people(value: Any) -> Iterator[str]:
+    """The ids of people in a sample: what a field that points at a person holds."""
+    if isinstance(value, Mapping):
+        if "born" in value and "id" not in value:
+            yield "a birth date and no id"
+        for key, held in value.items():
+            if key in ("identifikator", "applicant", "child", "parents") or key == "id" and {"relation", "born"} & set(value):
+                yield from held if isinstance(held, list) else [held]
+            else:
+                yield from _people(held)
+    elif isinstance(value, list):
+        for held in value:
+            yield from _people(held)
+
+
+def _words(value: Any) -> Iterator[str]:
+    """Every field name and every word in a test; a date and a time of day need no translation."""
+    if isinstance(value, Mapping):
+        for key, held in value.items():
+            yield key
+            yield from _words(held)
+    elif isinstance(value, list):
+        for held in value:
+            yield from _words(held)
+    elif isinstance(value, str) and not _DATE.match(value) and not _CLOCK.match(value):
+        yield value
+
+
+def _check_parts_to_build_from(name: str, basis: Mapping[str, Any], rules: set[str]) -> None:
+    for part in ("application", "statuses", "letter", "sample_data", "test_format"):
+        if not basis.get(part):
+            raise ValueError(f"{name}: {part} is empty; an agent cannot build the service without it")
+    for item in [*basis["application"], *basis["choices"], *basis["local_settings"], *basis["statements"]]:
+        if not item["rules"] or set(item["rules"]) - rules:
+            raise ValueError(f"{name}: {item['id']} names the rules it belongs to")
+    for c in basis["choices"]:
+        if not (c.get("because") and c.get("who_decides")):
+            raise ValueError(f"{name}: choice {c['id']} says why it is needed and who decides it")
+    for s in basis["local_settings"]:
+        if not isinstance(s.get("needed"), bool) or not s.get("default"):
+            raise ValueError(f"{name}: local setting {s['id']} says whether it is needed and what applies until the kommune has decided")
+    for s in basis["statements"]:
+        if not isinstance(s.get("required"), bool) or not (s.get("who") and s.get("when") and s.get("deadline") and s.get("asks_about")):
+            raise ValueError(f"{name}: statement {s['id']} says who is heard, about what, when and by what deadline, and whether the law requires it")
+    statuses = {s["id"] for s in basis["statuses"]}
+    reached = {n for s in basis["statuses"] for n in s["next"]} | {basis["statuses"][0]["id"]}
+    if reached != statuses:
+        raise ValueError(f"{name}: every status can be reached, and leads only to statuses that are there")
+    for s in basis["sample_data"]:
+        if s["format"] not in SAMPLE_FORMATS:
+            raise ValueError(f"{name}: sample {s['id']} says whose format it is")
+        if re.search(r"\d{11}", json.dumps(s)):
+            raise ValueError(f"{name}: sample {s['id']} holds something that looks like a national identity number")
+        if any(not str(who).startswith("SYNTETISK-") for who in _people(s)):
+            raise ValueError(f"{name}: everyone in sample {s['id']} has an id that begins with SYNTETISK-")
+    explained = {f.strip() for row in basis["test_format"] for f in row["field"].split(",")}
+    unexplained = {k for t in basis["tests"] for k in (*t["given"], *t["expect"])} - explained
+    if unexplained:
+        raise ValueError(f"{name}: the tests use {', '.join(sorted(unexplained))}, which test_format does not explain")
+    own_kinds = {t["kind"] for t in basis["tests"]} - {"event"} - TEST_KINDS_THE_PAGE_KNOWS
+    if own_kinds and "test_words" not in basis:
+        raise ValueError(f"{name}: the page does not know these kinds of tests; give their words in test_words")
+    if "test_words" in basis:
+        wordless = {w for t in basis["tests"] if own_kinds or t["kind"] == "event" for w in (*_words(t["given"]), *_words(t["expect"]))} - {w["word"] for w in basis["test_words"]}
+        if wordless:
+            raise ValueError(f"{name}: the tests use {', '.join(sorted(wordless))}, which test_words does not have in Norwegian")
 
 
 def check_solutions(found: Mapping[str, Any], known: Iterable[str]) -> None:

@@ -243,6 +243,37 @@
    "licence": "MPL-2.0",
    "licence_basis": "GitHub leser lisensen i kodelageret",
    "checked_on": "2026-12-22"
+  },
+  {
+   "id": "digitale-helgeland-bevilling",
+   "title": "Felles søknad om servering, salg og skjenking i Altinn",
+   "owner": "Digitale Helgeland",
+   "kind": "shared_public",
+   "url": "https://www.helsedirektoratet.no/rapporter/veien-til-en-smidigere-brukerreise-for-forvaltningen-og-naeringslivet--helsedirektoratets-utredning-pa-alkoholomradet/kunnskapsgrunnlag-og-innsiktsarbeid/digitale-helgeland",
+   "does": "Én søknad for 16 kommuner. Henter opplysninger om firmaet automatisk og sjekker at søknaden er komplett.",
+   "service_types": [
+    "service_type:skjenkebevilling"
+   ],
+   "licence": null,
+   "licence_basis": null,
+   "checked_on": "2026-12-22",
+   "note": "Omtalen er fra Helsedirektoratet i april 2025. Vi har ikke funnet koden eller lest en lisens. Digi Agder og Digi Rogaland har startet lignende arbeid."
+  },
+  {
+   "id": "bevillingsregisteret",
+   "title": "Bevillingsregisteret",
+   "owner": "Helsedirektoratet",
+   "kind": "shared_public",
+   "url": "https://www.helsedirektoratet.no/tema/alkohol/bevillingsregisteret",
+   "does": "Nasjonalt register over hvem som har salgs- og skjenkebevilling. Kommunen oppdaterer det selv.",
+   "service_types": [
+    "service_type:skjenkebevilling",
+    "service_type:kontroll-med-salg-og-skjenking-av-alkohol"
+   ],
+   "licence": null,
+   "licence_basis": null,
+   "checked_on": "2026-12-22",
+   "note": "Dekker registeret, ikke søknad, gebyr eller prikker."
   }
  ],
  "shared_parts": [
