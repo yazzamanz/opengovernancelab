@@ -2352,7 +2352,7 @@ NORWEGIAN_SHORT: dict[str, str] = {
     ACCURACY_BASES: "At lenken går til paragrafen skjemaet nevner, sier ikke at den er riktig hjemmel.",
     DECISION_SHEETS_ARE: "Arket er skrevet av KI og ikke validert; det rangerer ingen valg og sier ikke hva som er lovlig.",
     LINKS_ARE: "Lenkene er sjekket én bestemt dag; en død lenke betyr ikke at siden eller plikten er trukket tilbake.",
-    REGELIDE_IS: "Et maskinelt forslag fra Regel-IDE, kontrollert av KI og ikke av mennesker; ikke et offentlig register.",
+    REGELIDE_IS: "Ifølge Regel-IDE selv et maskinelt forslag, kontrollert av KI og ikke av mennesker; ikke et offentlig register.",
 }
 
 ROUTES: tuple[Route, ...] = (
