@@ -27,16 +27,29 @@ elif [ "${NETLIFY:-}" = "true" ]; then
 else
   STORE=""
 fi
+# What the readers found in each file of Lovdata's packs is kept beside it, for the nights when a few of the files changed
+# (law_graph_agent.kept). The build's own step reads the packs too, so it is said here for all of them.
+unset OGL_KEPT_DIR
+[ -z "$STORE" ] || export OGL_KEPT_DIR="$STORE/files"
 # Whether a store from an earlier build was there when this one began (data/store.json says so at the end).
 store_found=false
 if [ -n "$STORE" ] && [ -d "$STORE" ]; then store_found=true; fi
 # stored NAME --out PATH -- the step as it would stand after "python"
-stored() { "$PYTHON" scripts/step_store.py --store "$STORE" --tally "$WORK/store-tally" --name "$@"; }
+stored() { "$PYTHON" scripts/step_store.py --store "$STORE" --tally "$WORK/store-tally" ${OGL_KEPT_DIR:+--ignore "$OGL_KEPT_DIR"} --name "$@"; }
 rm -f "$WORK/store-tally"
 
 # When the build stops, the last lines of the log say in which step and with which exit code, and show the end of each
 # log the step wrote, so that a failed night's build can be read without running it again (issue #189).
-# When a source could not be read, the very last line names it.
+# The very last line has all of it at once: the step, the exit code, the memory, and the source when one could not be read.
+memory() {  # what the container itself says of its memory (cgroup version 2, else version 1); nothing here can stop the script
+  local at="${OGL_CGROUP_DIR:-/sys/fs/cgroup}" peak limit ended
+  peak=$(cat "$at/memory.peak" 2> /dev/null || cat "$at/memory/memory.max_usage_in_bytes" 2> /dev/null || true)
+  limit=$(cat "$at/memory.max" 2> /dev/null || cat "$at/memory/memory.limit_in_bytes" 2> /dev/null || true)
+  ended=$(cat "$at/memory.events" "$at/memory/memory.oom_control" 2> /dev/null | sed -n 's/^oom_kill //p' | head -n 1 || true)
+  case "$peak" in ''|*[!0-9]*) peak="not known" ;; *) peak="$((peak / 1048576)) MB" ;; esac
+  case "$limit" in ''|*[!0-9]*) limit="no limit known" ;; *) limit="limit $((limit / 1048576)) MB" ;; esac
+  echo "most memory used $peak ($limit), processes ended for lack of memory: ${ended:-not known}"
+}
 rm -f "$WORK/failed-source"
 from_source() {  # from_source NAME COMMAND...: when the command fails, NAME is the source to blame
   local name="$1" code=0
@@ -76,9 +89,7 @@ stopped() {
       tail -n 30 "$log" >&2
     fi
   done
-  if [ -n "$source" ]; then
-    echo "build stopped because of a source, in or after step \"$STEP\": $source could not be read, or its answer did not pass the checks" >&2
-  fi
+  echo "build stopped: step \"$STEP\", exit code $code, $(memory)${source:+; because of a source: $source could not be read, or its answer did not pass the checks}" >&2
   return "$code"
 }
 trap stopped EXIT
@@ -202,14 +213,17 @@ beside ssb ask_ssb
 # Helsedirektoratet's comments to each section (issue #191, #238): the rundskriv it publishes as a law "med kommentarer".
 # The connector reads the sitemap and each chapter page, one at a time with a pause of three seconds (about two and a half
 # minutes). The directorate states NLOD for its open data; the contract does not mark these pages verified (rule 6). The
-# build id leaves out the time of the fetch, so the same comments give the same build. Set OGL_HELSEDIR_DIR to a folder
+# build id has the day they were read, which the portal shows, and not the time. Set OGL_HELSEDIR_DIR to a folder
 # that already holds helsedirektoratet_commentaries.jsonl to build without asking.
+# When a page cannot be read, also after two more tries, the comments an earlier build read are used, if they are at most two weeks
+# old: the log says so, and the portal shows the day they were read. With no such comments the build stops.
 # After them, the five pages of its guides that say what a service is (issue #454), at the same pace. They only put the
 # directorate's words where the build has a text of its own, so a page that cannot be read does not stop the build: that
 # service then keeps the other text, and the log says so.
 ask_helsedirektoratet() {
   if [ ! -s "$HDDIR/helsedirektoratet_commentaries.jsonl" ]; then
-    from_source "Helsedirektoratet" "$PYTHON" -m helsedirektoratet commentaries --out "$HDDIR" --cache "$WORK/helsedirektoratet-cache" || return 1
+    from_source "Helsedirektoratet" "$PYTHON" -m helsedirektoratet commentaries --out "$HDDIR" --cache "$WORK/helsedirektoratet-cache" \
+      ${STORE:+--last-good "$STORE/helsedirektoratet"} || return 1
   fi
   if [ ! -s "$HDDIR/helsedirektoratet_guides.jsonl" ]; then
     "$PYTHON" -m helsedirektoratet guides --out "$HDDIR" --cache "$WORK/helsedirektoratet-cache" || echo "[guides] not every page of Helsedirektoratet's guides could be read: those services keep the text the build has"
@@ -228,7 +242,7 @@ done
 step "law graph"
 stored law-graph --out "$WORK/corpus_graph.json" -- core/agents/law_graph_agent/benchmarks/build_corpus_graph.py \
   --laws "$PACKS/gjeldende-lover.tar.bz2" --forskrifter "$PACKS/gjeldende-sentrale-forskrifter.tar.bz2" \
-  --out "$WORK/corpus_graph.json" --workers "$(nproc 2>/dev/null || echo 2)" > "$WORK/graph.log"
+  --out "$WORK/corpus_graph.json" > "$WORK/graph.log"  # in as many processes as there are cores; not said here, as the store compares the command
 tail -n 12 "$WORK/graph.log"
 
 # The suites run on two pinned packs. These are the packs of tonight, so the checks that must hold for any packs are
@@ -315,7 +329,7 @@ echo "[store] reused $reused of $steps steps"
 step "Helsedirektoratet's comments to sections (waiting for them)"
 wait_for helsedirektoratet "Helsedirektoratet's comments"
 wc -l "$HDDIR/helsedirektoratet_commentaries.jsonl"
-if [ -f "$WORK/helsedirektoratet.log" ]; then grep '^\[guides\]' "$WORK/helsedirektoratet.log" || true; fi
+if [ -f "$WORK/helsedirektoratet.log" ]; then grep '^\[\(comments\|guides\)\]' "$WORK/helsedirektoratet.log" || true; fi
 guides=()
 [ ! -s "$HDDIR/helsedirektoratet_guides.jsonl" ] || guides+=(--service-guides "$HDDIR/helsedirektoratet_guides.jsonl")
 
@@ -417,8 +431,17 @@ rm -rf "$WORK/live" && mkdir -p "$WORK/live"
 if [ -n "$LIVE" ]; then
   curl -fsSL --retry 2 -o "$WORK/live/build.json" "$LIVE/data/build.json" || rm -f "$WORK/live/build.json"
   curl -fsSL --retry 2 -o "$WORK/live/section_ids.txt" "$LIVE/data/section_ids.txt" || rm -f "$WORK/live/section_ids.txt"
+  curl -fsSL --retry 2 -o "$WORK/live/decision_sheets.json" "$LIVE/data/decision_sheets.json" || rm -f "$WORK/live/decision_sheets.json"
 fi
 "$PYTHON" scripts/check_against_live.py "$WORK/served/$build.sqlite" "$WORK/live" "$LIVE"
+
+# A decision sheet whose cited sections read otherwise is left out of the build (issue #520). A deploy preview stops when it loses
+# one that is live, so the pull request that changed how the law is read shows it. The build of the live site only warns: there it
+# may be Lovdata that changed the law, and new law must not wait for a sheet. Netlify says in CONTEXT which of the two this is.
+step "the decision sheets (a deploy preview stops here if it loses one that is live)"
+stop=()
+if [ "${CONTEXT:-}" = "deploy-preview" ]; then stop=(--stop); fi
+"$PYTHON" scripts/decision_sheets.py check "$WORK/served/$build.sqlite" "$WORK/live" ${stop[@]+"${stop[@]}"}
 
 # What a section said before it changed (issue #466). Lovdata's packs hold only the law as it stands, so the wording that is
 # about to go is read from the site that is live and carried over into the new folder. The first time it begins empty, and

@@ -633,7 +633,8 @@ def test_pack_smoke_counts(nlod_pack: Path):
     # 8 in LOV-2024-01-12-1 (chapter 8), 4 in LOV-2026-06-19-41, 2 in LOV-2020-04-17-29 and 1 in LOV-2020-04-24-31.
     assert summary["ok"] == 782
     assert summary["total"] == 782
-    assert summary["sections_extracted"] == 29158
+    # One more since issue #488: part 4 of LOV-2026-12-18-81 has only blocks that were skipped before.
+    assert summary["sections_extracted"] == 29159
     assert summary["zero_or_input_fail"] == 0
     assert summary["other_fail"] == 0
 
