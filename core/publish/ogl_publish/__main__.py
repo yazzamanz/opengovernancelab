@@ -19,12 +19,13 @@ REGJERINGEN = "Kilde: regjeringen.no"
 SSB_INDICATORS = "Kilde: Statistisk sentralbyrå, KOSTRA (tabell 13124)."
 FDK = "Kilde: Digitaliseringsdirektoratet, Felles datakatalog (data.norge.no)."
 DRAFTS = "Utkast skrevet av en språkmodell, med sitater fra Lovdatas data."
+LINK_CHECK = "Prosjektets egen kontroll av lenkene på portalen."
 LOVDATA = "Inneholder data under Norsk lisens for offentlige data (NLOD 2.0) tilgjengeliggjort av Stiftelsen Lovdata."
 
 
 def _build(args: argparse.Namespace) -> int:
     # The steps read the sources and need the parser; loading and serving a build do not, so they are imported here.
-    from .steps import changedsections, changes, duties, euacts, forms, hearings, inforcedecrees, kor, kostrafunctions, kostraindicators, lawcases, lawgraph, markings, modeltext, origin, reporting, rundskrivcomments, screening, servicecosts, services, supervision
+    from .steps import changedsections, changes, duties, euacts, forms, hearings, inforcedecrees, kor, kostrafunctions, kostraindicators, lawcases, lawgraph, linkstatus, markings, modeltext, origin, reporting, rundskrivcomments, screening, servicecosts, services, supervision
 
     steps = [lawgraph.run, euacts.run, changes.run]
     if args.forms or args.form_links:
@@ -149,6 +150,12 @@ def _build(args: argparse.Namespace) -> int:
             inputs.append(Input(name=hearings.CONSULTATIONS, path=str(args.ministry_consultations), source="regjeringen.no", licence=None, licence_verified=False,
                                 reuse_basis=PUBLIC_STATEMENTS, attribution=REGJERINGEN, content_sha256=hearings.records_sha256(args.ministry_consultations), sha256_covers=hearings.COVERS))
         steps.append(hearings.run)  # after services and duties: it reads the words against both
+    if args.link_status:
+        # What each outside link answered when scripts/link_status.py last asked (issue #424). It is this project's own work
+        # and comes under its own licence; the step takes no words from the pages. No publisher states that, so it is not marked as verified (rule 6).
+        inputs.append(Input(name=linkstatus.INPUT, path=str(args.link_status), source="this project's link check", licence="Apache-2.0", licence_verified=False,
+                            attribution=LINK_CHECK, retrieved_at=linkstatus.checked_on(args.link_status)))
+        steps.append(linkstatus.run)
     if args.model_drafts:
         # Texts a language model wrote earlier, each let in only through the gate (issue #256). They are marked as AI and
         # unreviewed; no model is called here. No publisher states a licence for the file, so it is not marked as verified (rule 6).
@@ -269,6 +276,7 @@ def main(argv: list[str] | None = None) -> int:
     build.add_argument("--udir-guidance", type=Path, help="udir_guidance.jsonl from python -m udir guidance")
     build.add_argument("--nav-guides", type=Path, help="nav_guides.jsonl from python -m nav_no guides")
     build.add_argument("--nav-statements", type=Path, help="nav_statements.jsonl from python -m nav_no statements")
+    build.add_argument("--link-status", type=Path, help="link_status.jsonl from scripts/link_status.py: what each outside link answered when it was last asked")
     build.add_argument("--bufdir-documents", type=Path, help="bufdir_documents.jsonl from python -m bufdir documents")
     build.add_argument("--bufdir-statements", type=Path, help="bufdir_statements.jsonl from the same run of python -m bufdir documents")
     build.add_argument("--model-drafts", type=Path, help="a file of texts a language model wrote, one JSON object per line; each is checked by ogl_publish.modeltext")

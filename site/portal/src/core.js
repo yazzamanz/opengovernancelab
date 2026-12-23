@@ -194,7 +194,6 @@ const SOURCE_PAGES = [
   ["bufdir", "Bufdir", "https://www.bufdir.no/fagstotte/produkter/"],
 ];
 const sourcePage = source => SOURCE_PAGES.find(([key]) => String(source || "").includes(key)) || null;
-const outside = (href, words) => el("a", { href, rel: "noopener" }, words);
 // "tabell 12367, 12364" in SSB's own line: each number opens its table in Statistikkbanken.
 const withTables = text => /^Kilde: Statistisk sentralbyrå/.test(text) ? text.split(/\b(\d{5})\b/).map((part, i) => i % 2 ? outside("https://www.ssb.no/statbank/table/" + part, part) : part) : [text];
 // The sources of the view, under its heading, each with the way to it. The footer has them again with their licences.
