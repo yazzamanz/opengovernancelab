@@ -24,7 +24,7 @@ LOVDATA = "Inneholder data under Norsk lisens for offentlige data (NLOD 2.0) til
 
 def _build(args: argparse.Namespace) -> int:
     # The steps read the sources and need the parser; loading and serving a build do not, so they are imported here.
-    from .steps import changedsections, changes, decisionsheet, duties, euacts, forms, inforcedecrees, kor, kostrafunctions, kostraindicators, lawcases, lawgraph, linkstatus, markings, modeltext, moreduties, origin, regelide, reporting, rundskrivcomments, screening, servicecosts, services, supervision
+    from .steps import buildbasis, changedsections, changes, decisionsheet, duties, euacts, forms, inforcedecrees, kor, kostrafunctions, kostraindicators, lawcases, lawgraph, linkstatus, markings, modeltext, moreduties, origin, regelide, reporting, rundskrivcomments, screening, servicecosts, services, supervision
 
     steps = [lawgraph.run, euacts.run, changes.run]
     if args.forms or args.form_links:
@@ -168,6 +168,8 @@ def _build(args: argparse.Namespace) -> int:
         steps.append(decisionsheet.run)  # after the steps with figures: a sheet takes its figures from their tables
     if args.duties:
         steps.append(moreduties.run)  # the word rules read the law graph; the sections a model found come with the drafts
+    if args.service_types:
+        steps.append(buildbasis.run)  # after services, KOSTRA functions and rundskriv: it counts what each service has
     if args.graph_accuracy:
         from .steps import accuracy
 

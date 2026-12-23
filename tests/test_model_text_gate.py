@@ -422,6 +422,16 @@ def test_every_table_of_every_step_that_carries_generated_by_is_through_the_gate
     assert marked == {"model_text", *modeltext.NOT_THROUGH_THE_GATE}
 
 
+@pytest.mark.parametrize("own_check, stopped", [(None, True), (False, True), (True, False)])
+def test_the_list_of_systems_may_say_which_model_wrote_it_only_while_its_own_check_passes(tmp_path: Path, own_check, stopped: bool):
+    build = law_build(tmp_path)
+    build.add(Table(name="service_solution", description="", key=("id",), columns=(Column("id"), Column("generated_by", "json"))), [])
+    if own_check is not None:
+        build.check(modeltext.MARKS_HELD_BY["service_solution"], own_check)
+    modeltext.guard(build, {})
+    assert any(name.startswith("model text: no table but") for name in failed(build)) is stopped
+
+
 def test_the_command_runs_the_gate_and_the_guard(tmp_path: Path, monkeypatch, capsys):
     """The steps that read the packs are left out; what is tested is that --model-drafts reaches the gate and the guard is always run."""
     from ogl_publish.steps import changedsections, changes, euacts, screening

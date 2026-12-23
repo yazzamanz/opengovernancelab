@@ -2,9 +2,9 @@
 // Says what was measured, when and with what, what the measuring cannot see, and what nobody has tested. The figures are
 // those of one run of scripts/accessibility_check.mjs and are changed only together with a new run. It is the project's own
 // account and never a certification (AGENTS.md rule 5).
-// #more-duties (#327, #375) was measured apart, the same day: no fault, 7 places left open. The page says so, with the build. The other 41 are one run.
-const ACCESSIBILITY_RUN = { day: "2026-12-23", routes: 42, widths: [1920, 2560, 375], axe: "4.14.1", build: "b007446b899736b47", faults: 0,
-  open: 2225, openInUtforsk: 1190, openLow: 6, openLeft: 7, live: false };   // what axe could not decide, how much of it was too weak before it was put right (issue #390), and what is still undecided
+// #more-duties (#327, #375) was measured apart, the same day: no fault, 7 places left open. The page says so, with the build. The other 42 are one run.
+const ACCESSIBILITY_RUN = { day: "2026-12-23", routes: 43, widths: [1920, 2560, 375], axe: "4.14.1", build: "b56da413b24d08db2", faults: 0,
+  open: 2242, openInUtforsk: 1190, openLow: 6, openLeft: 13, live: false };   // what axe could not decide, how much of it was too weak before it was put right (issue #390), and what is still undecided
 async function accessibilityView() {
   const r = ACCESSIBILITY_RUN, body = await api("/build").catch(() => null);
   const items = (...lines) => el("ul", {}, lines.map(l => el("li", {}, l)));
@@ -24,7 +24,7 @@ async function accessibilityView() {
     part("Dette fant målingen",
       el("p", {}, r.faults ? number(r.faults) + " feil gjensto da målingen ble gjort." : "Den første målingen fant feil, blant annet for svak kontrast på markerte ord i nattvisning, to sider som var bredere enn en mobilskjerm, og tabeller i Utforsk uten riktig kodede overskrifter. De er rettet. Målingen etterpå fant ingen feil på de punktene den kontrollerer."),
       el("p", {}, "axe-core kunne ikke avgjøre kontrasten " + number(r.open) + " steder, " + number(r.openInUtforsk) + " av dem i Utforsk. Resten er blant annet tekst i figurene og tekst som delvis er dekket av noe annet. Den samme teksten er talt på nytt for hver bredde og for dag og natt. Vårt eget program målte disse stedene i bildet nettleseren tegner."),
-      el("p", {}, "Den første gangen var kontrasten for svak " + number(r.openLow) + " steder, alle i Utforsk: navn i grafen som ble svakere jo lenger de sto fra det du hadde valgt, og knappen «Lagre», som feltet ved siden av skjøv ut av panelet. Det er rettet. I målingen etterpå var ingen av stedene under kravet, og " + (r.openLeft ? number(r.openLeft) + " kunne heller ikke vårt program måle: et lite ord i figurene på en mobilskjerm." : "programmet fikk målt alle.") + " Ingen person har gått gjennom stedene ett for ett.")),
+      el("p", {}, "Den første gangen var kontrasten for svak " + number(r.openLow) + " steder, alle i Utforsk: navn i grafen som ble svakere jo lenger de sto fra det du hadde valgt, og knappen «Lagre», som feltet ved siden av skjøv ut av panelet. Det er rettet. I målingen etterpå var ingen av stedene under kravet, og " + (r.openLeft ? number(r.openLeft) + " kunne heller ikke vårt program måle: et lite ord i figurene på en mobilskjerm, og feltet for område i tilbakemeldingsskjemaet på fem sider." : "programmet fikk målt alle.") + " Ingen person har gått gjennom stedene ett for ett.")),
     part("Dette er ikke kontrollert",
       items("Ingen har prøvd nettstedet med skjermleser, talestyring eller forstørring som del av denne målingen.",
         "Vi har ingen test med brukere med funksjonsnedsettelse å vise til.",

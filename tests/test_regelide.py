@@ -193,7 +193,7 @@ def test_the_build_with_regelide_passes_the_model_text_guard(tmp_path: Path):
     assert "regelide_service" in modeltext.NOT_THROUGH_THE_GATE
     other = Table(name="other_text", description="x", key=("id",), columns=(Column("id", nullable=False), Column("generated_by")))
     build.add(other, [{"id": "a", "generated_by": "a model"}])
-    build.checks = [c for c in build.checks if not c["check"].startswith("model text:")]   # the guard also asks that each listed table's own check has passed
+    build.checks = [c for c in build.checks if not c["check"].startswith("model text:")]   # the tables' own checks stay: the guard reads them
     modeltext.guard(build, {})
     assert [c["detail"] for c in build.checks if not c["passed"]] == ["1 offending, first: ['other_text']"]
 
