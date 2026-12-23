@@ -67,6 +67,8 @@ export const ROUTES = [
   { name: "arbeidsbenk", at: "arbeidsbenk/0301" },
   { name: "arbeidsbenk-sak", from: "arbeidsbenk", address: "arbeidsbenk", kind: "arbeidsbenk" },
   { name: "arbeidsbenk-svar", from: "horinger", address: "arbeidsbenk", kind: "arbeidsbenk" },
+  { name: "arbeidsbenk-skjemaer", at: "arbeidsbenk/skjema/etat-974760673" },
+  { name: "arbeidsbenk-melding", from: "arbeidsbenk-skjemaer", address: "arbeidsbenk", kind: "arbeidsbenk/skjema" },
   { name: "duties", at: "duties" },
   { name: "duties-forskrift", at: "duties/forskrift" },
   { name: "duties-doc", from: "duties" },
