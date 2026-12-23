@@ -383,7 +383,7 @@ function regelideMark(body) {  // who made the text, said next to the text itsel
   return el("p", {}, el("span", { class: "tag draft" }, "Forslag fra KI"), notReviewed(), " ",
     el("span", { class: "soft" }, "Maskinelt forslag fra Regel-IDE, kontrollert av en KI og ikke av et menneske" + (p.as_of ? ", datert " + day(p.as_of) : "") +
       ". Katalogen oppgir ikke hvilken modell. Det er ikke et offentlig organs register. " + (p.attribution || ""),
-      home ? [" · ", el("a", { href: home, rel: "noopener" }, "Katalogens egen side")] : null));
+      home ? [" · ", outside(home, "Katalogens egen side")] : null));
 }
 function regelideItem(t, section) {  // one service; on a section's page the other sections it names are left out
   return el("li", {}, el("strong", {}, t.title), " ", el("span", { class: "tag draft" }, "Forslag fra KI"),
