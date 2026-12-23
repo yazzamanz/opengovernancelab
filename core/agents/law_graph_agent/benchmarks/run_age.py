@@ -34,6 +34,7 @@ LABELS = {
     "chapter": "Chapter",
     "section": "Section",
     "paragraph": "Paragraph",
+    "outside_text": "OutsideText",
     "condition": "Condition",
     "reference": "Reference",
 }

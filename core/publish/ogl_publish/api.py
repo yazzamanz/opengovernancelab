@@ -36,6 +36,9 @@ MAX_LIMIT = 200
 DEFAULT_LIMIT = 50
 REFERENCE_TYPES = ("HENVISER_TIL", "HJEMLER", "HJEMMEL_IN_TEXT", "ENDRER", "OPPHEVER")
 NOT_LEGAL_ADVICE = "This is data read from open sources by a program. It is not legal advice, and it is not a statement of what the law is."
+OUTSIDE_TEXT_IS = ("This text stands in the document outside its sections, as an annex, an EU act or remarks do. A table is written with one line per row. "
+                   "A text where a program finds signs of private persons (a list of persons, a birth date, a national id, a name nobody has read) is not shown. "
+                   "It can miss a name.")
 CURRENT_LAW_ONLY = ("Only Lovdata's packs of current laws and central regulations are covered, as they were on the date in build.law_data_as_of. "
                     "The packs also hold laws that are passed and not yet in force; a document's in_force_state says which (issue #255). "
                     "A document that is not in the packs is not thereby repealed.")
@@ -245,6 +248,35 @@ def document_sections(request: Request) -> Answer:
     more = len(rows) > request.limit
     rows = rows[: request.limit]
     return Answer(rows, ("section",), caveats=(SHARED_NUMBER,), page={"limit": request.limit, "next_after": str(rows[-1]["ordinal"]) if more else None})
+
+
+OUTSIDE_TEXT_FIELDS = ("id, document_id, ordinal, after_sections, title, headings_above, part, characters, tables, withheld, source_anchor, "
+                       "lovdata_url, lovdata_url_built_by")
+
+
+def _outside_text_row(row: dict[str, Any]) -> dict[str, Any]:
+    return {**row, "headings_above": json.loads(row["headings_above"])}
+
+
+def document_outside_texts(request: Request) -> Answer:
+    request.one("document", request.path_args["id"])
+    sql, args = f'SELECT {OUTSIDE_TEXT_FIELDS} FROM "outside_text" WHERE document_id = ?', [request.path_args["id"]]
+    if (after := request.get("after")) is not None:
+        if not after.isdigit():
+            raise ApiError(400, "after must be the page.next_after of the answer before")
+        sql, args = sql + " AND ordinal > ?", [*args, int(after)]
+    rows = request.rows(sql + " ORDER BY ordinal LIMIT ?", [*args, request.limit + 1])
+    more = len(rows) > request.limit
+    rows = [_outside_text_row(r) for r in rows[: request.limit]]
+    return Answer(rows, ("outside_text",), caveats=(OUTSIDE_TEXT_IS, CURRENT_LAW_ONLY),
+                  page={"limit": request.limit, "next_after": str(rows[-1]["ordinal"]) if more else None})
+
+
+def outside_text(request: Request) -> Answer:
+    row = _outside_text_row(request.one("outside_text", request.path_args["id"]))
+    row["document"] = document_with_decrees(request.one("document", row["document_id"]), decrees_in_force(request.db))
+    tables, caveats = _decrees_said(has_decrees(row["document"]))
+    return Answer(row, ("outside_text", "document", *tables), caveats=(*caveats, OUTSIDE_TEXT_IS, NOT_LEGAL_ADVICE, CURRENT_LAW_ONLY))
 
 
 def section(request: Request) -> Answer:
@@ -815,6 +847,25 @@ def _area_sections(db: sqlite3.Connection) -> dict[str, list[dict[str, Any]]]:
             for area, sections in found.items()}
 
 
+def _laws_of_areas(db: sqlite3.Connection, sections: dict[str, list[dict[str, Any]]]) -> dict[str, list[dict[str, Any]]]:
+    """The laws a service area's sections stand in, each with how many of the law's sections the project's readers have marked.
+
+    The counts are of the whole law, the same for every kommune: a law can hold more than the area. ``None`` when the build
+    has no such candidates, which is not the same as none found. All are unreviewed.
+    """
+    marked: dict[str, dict[str, int] | None] = {}
+    for name, table, where in (("duties", "duty_candidate", "WHERE levels <> 'fylkeskommune'"), ("reporting", "reporting_duty", ""), ("supervision", "supervision_power", "")):
+        marked[name] = {r[0]: r[1] for r in db.execute(f'SELECT document_id, COUNT(DISTINCT section_id) FROM "{table}" {where} GROUP BY document_id')} if _has_table(db, table) else None
+    found: dict[str, list[dict[str, Any]]] = {}
+    for area, entries in sections.items():
+        for entry in entries:
+            rows = found.setdefault(area, [])
+            if not any(r["document_id"] == entry["document_id"] for r in rows):
+                rows.append({"document_id": entry["document_id"], "title": entry["document_title"], "short_title": entry["document_short_title"],
+                             **{name: None if counts is None else counts.get(entry["document_id"], 0) for name, counts in marked.items()}})
+    return found
+
+
 def service_areas_of(db: sqlite3.Connection, area_id: str | None = None, section_id: str | None = None) -> list[dict[str, Any]]:
     """Service areas whole: the sections each rests on, its links and age groups, and its lines of cost summed over the kommuner.
 
@@ -836,6 +887,9 @@ def service_areas_of(db: sqlite3.Connection, area_id: str | None = None, section
                                                    "document_short_title", "age_rule_section_id", "age_rule_ref", "evidence", "outside_service_types", "no_cost_line_reason", "link_class", "review_status")})
     for key, area in areas.items():
         area["cost_lines"] = [dict(r, functions=json.loads(r["functions"])) for r in map(dict, db.execute('SELECT * FROM "service_area_cost" WHERE service_area_id = ? ORDER BY id', (key,)))]
+    laws = _laws_of_areas(db, sections)
+    for key, area in areas.items():
+        area["laws"] = laws.get(key, [])
     if _has_table(db, "service_type"):
         # The project's own draft description of the services in the area: what a service is and who receives it. Unreviewed.
         for row in map(dict, db.execute('SELECT id, label, level, recipients, legal_bases, generated_by, drafted, service_area_id FROM "service_type" WHERE service_area_id IS NOT NULL ORDER BY id')):
@@ -938,6 +992,43 @@ def service_area_kommune(request: Request) -> Answer:
     lines = [dict({k: v for k, v in r.items() if k not in ("region_code", "region_name")}, forecast=forecasts.get((r["cost_id"], code), [])) for r in rows]
     return Answer({"service_area_id": area, "region_code": code, "region_name": rows[0]["region_name"], "lines": lines}, FORECAST_TABLES,
                   statements=FORECAST_STATEMENTS, caveats=(FORECAST_IS, COST_ELEMENTS, SERVICE_FIGURES))
+
+
+KOMMUNE_IS = ("The key figures are SSB's own (KOSTRA table 12143, the kommune with its enterprises), in per cent of gross operating income, for up to five "
+              "years, each beside SSB's figure for the kommuner of the whole country. A year without a figure is one SSB gives none for: a kommune that "
+              "got a new number has none for the years before. The residents are SSB's: registered today, and projected in three alternatives. The "
+              "projection of a small kommune is uncertain. Nothing here says whether the kommune's economy is good or bad, or whether it meets the law. "
+              "The brief, for the kommuner that have one, is written by a language model from these figures and from named public sources, and nobody has "
+              "reviewed it: each statement says whether it is a fact, an analysis or a proposal, and names what it rests on.")
+KOMMUNE_TABLES = ("kommune_key_figure", "kommune_population", "kommune_brief")
+_BRIEF = ("written_on", "generated_by", "review_status", "mark", "headline", "summary", "changes", "patterns", "decisions", "unsure", "facts")
+KOMMUNE_STATEMENTS = {"link_class": "asserted", "review_status": None, "meaning": "figures as SSB gives them; ages are added together to groups by this project. The brief is a language model's and carries its own mark"}
+
+
+def kommuner_of(db: sqlite3.Connection, code: str | None = None) -> dict[str, dict[str, Any]]:
+    """Each kommune as a whole: SSB's key figures of its economy and its residents, today and projected."""
+    where, args = ("WHERE region_code = ?", (code,)) if code is not None else ("", ())
+    found: dict[str, dict[str, Any]] = {}
+    for table, name, fields in (("kommune_key_figure", "key_figures", ("figure", "year", "value", "country")), ("kommune_population", "population", ("group_id", "series", "year", "residents"))):
+        if not _has_table(db, table):
+            continue
+        for row in db.execute(f'SELECT * FROM "{table}" {where} ORDER BY region_code, {", ".join(fields[:-1])}', args):
+            kommune = found.setdefault(row["region_code"], {"region_code": row["region_code"], "region_name": row["region_name"], "brief": None, "key_figures": [], "population": []})
+            kommune[name].append({f: row[f] for f in fields})
+    if _has_table(db, "kommune_brief"):
+        for row in db.execute(f'SELECT * FROM "kommune_brief" {where} ORDER BY region_code', args):
+            if row["region_code"] in found:
+                found[row["region_code"]]["brief"] = {f: row[f] if f in ("written_on", "review_status", "mark") else json.loads(row[f]) for f in _BRIEF}
+    return found
+
+
+def kommune(request: Request) -> Answer:
+    """One kommune as a whole: key figures of its economy and its residents."""
+    code = request.path_args["code"]
+    found = kommuner_of(request.db, code)
+    if code not in found:
+        raise ApiError(404, f"no kommune {code!r} has figures of its own in this build")
+    return Answer(found[code], KOMMUNE_TABLES, statements=KOMMUNE_STATEMENTS, caveats=(KOMMUNE_IS,))
 
 
 COUNTED_FROM_SSB = {"link_class": "asserted", "review_status": None, "meaning": "figures from SSB's KOSTRA tables, put on the lines of cost the project has defined from KOSTRA functions"}
@@ -2202,6 +2293,8 @@ RELATION = Param("relation", "carries_out or names")
 # The same sentences in Norwegian, for a page in Norwegian. The English ones stay the API's own words; an answer carries
 # both, in the same order. A sentence made for one answer brings its Norwegian with it in ``Answer.norwegian``.
 NORWEGIAN: dict[str, str] = {
+    OUTSIDE_TEXT_IS: ("Denne teksten står i dokumentet utenfor paragrafene, slik vedlegg, EU-rettsakter og merknader gjør. En tabell er skrevet med én linje per rad. "
+                      "Der et program finner tegn på opplysninger om privatpersoner, vises teksten ikke. Programmet kan overse et navn."),
     ACCURACY_IS: ("Dette er tellinger i et trukket utvalg, ikke en poengsum og ikke et anslag for hele grafen. En KI-økt leste kilden og skrev, etter eget utsagn, ned hva "
                   "den fant før den åpnet grafens svar. Ingen person og ingen jurist har telt, og ingen rad er validert."),
     ACCURACY_LIMITS: ("Utvalget er lite, og henvisninger til samme paragraf er ikke uavhengige av hverandre. Den virkelige usikkerheten er derfor større enn intervallet "
@@ -2348,6 +2441,12 @@ NORWEGIAN: dict[str, str] = {
                         "kjenner fagfeltet, har gått gjennom koblingene; hver av dem er et utkast en person må vurdere. Et tjenesteområde hviler på "
                         "mange bestemmelser. Koblet er paragrafen aldersgruppen er satt mot, og paragrafene prosjektets utkast til tjenestetyper i "
                         "området er lest ut av, hver med sin rolle; tallene gjelder området og står derfor ved hver av dem."),
+    KOMMUNE_IS: ("Nøkkeltallene er SSBs egne (KOSTRA, tabell 12143, kommunen med foretakene sine), i prosent av brutto driftsinntekter, for inntil fem år, "
+                 "ved siden av SSBs tall for kommunene i hele landet. Et år uten tall er et år SSB ikke oppgir: en kommune som har fått nytt nummer, har "
+                 "ingen tall for årene før. Innbyggertallene er SSBs: registrert i dag, og framskrevet i tre alternativer. Framskrivingen for en liten "
+                 "kommune er usikker. Ingenting her sier om økonomien er god eller dårlig, eller om kommunen oppfyller loven. "
+                 "Oppsummeringen, for kommunene som har en, er skrevet av en KI ut fra disse tallene og navngitte offentlige kilder. Ingen har validert den: hvert "
+                 "utsagn sier om det er fakta, analyse eller forslag, og hva det bygger på."),
     FORECAST_IS: ("Framskrevne innbyggere er SSBs befolkningsframskriving for aldersgruppen i kommunen, i tre alternativer: hovedalternativet (MMMM), lav "
                   "nasjonal vekst (LLML) og høy nasjonal vekst (HHMH). Den framskrevne kostnaden er prosjektets egen utregning, ikke SSBs og ikke en "
                   "prognose for noe budsjett: linjens netto driftsutgifter i regnskapsåret ganget med framskrevne innbyggere delt på innbyggere i dag, i "
@@ -2453,6 +2552,7 @@ NORWEGIAN: dict[str, str] = {
 # The point of each caveat in one sentence, for the box that says "read this first" (issue #415): what is left out, or what the figure cannot be
 # used for. It says nothing the long form does not say, and the long form is always shown beside it. At most 20 words.
 NORWEGIAN_SHORT: dict[str, str] = {
+    OUTSIDE_TEXT_IS: "Teksten står utenfor paragrafene, og tekst som kan gjelde privatpersoner, holdes tilbake når et program finner den.",
     DECREES_ARE: "Forskriftene er funnet på tittelen, uten å lese paragrafene; en lov uten treff kan likevel være satt i kraft.",
     KOSTRA_FUNCTIONS_ARE: "Tallene er regnskap for hele landet per KOSTRA-funksjon, ikke hva en tjeneste koster.",
     KOSTRA_TIES_ARE: "Tjenestetypene ved en funksjon er prosjektets utkast, og ingen er validert.",
@@ -2514,6 +2614,7 @@ NORWEGIAN_SHORT: dict[str, str] = {
     SECTION_SERVICES_ARE: "KI har foreslått tjenestene, mange av dem bare ut fra overskriftene, og ingen person har validert det.",
     SECTION_SERVICES_READ: "KI har koblet tjenestene til ut fra teksten i paragrafen, og ingen person har validert det.",
     SECTION_SERVICE_FIGURES: "Kostnad og brukere gjelder hele landet og en hel funksjon eller et helt tjenesteområde, aldri én paragraf eller tjeneste.",
+    KOMMUNE_IS: "Nøkkeltallene er SSBs egne og sier ikke om økonomien er god; oppsummeringen er skrevet av KI og ikke validert.",
     REGELIDE_IS: "Ifølge Regel-IDE selv et maskinelt forslag, kontrollert av KI og ikke av mennesker; ikke et offentlig register.",
 }
 
@@ -2524,6 +2625,9 @@ ROUTES: tuple[Route, ...] = (
     Route("/v1/documents/{id}", "One law or regulation", document,
           (Param("brief", "a reader of plain files may answer from its list of documents; the API answers the same either way"),), ("document", "in_force_decree")),
     Route("/v1/documents/{id}/sections", "The sections of a document", document_sections, PAGING, ("section",)),
+    Route("/v1/documents/{id}/outside-texts", "The texts of a document that stand outside its sections, such as annexes, without their words (issue #515)", document_outside_texts,
+          PAGING, ("outside_text",)),
+    Route("/v1/outside-texts/{id}", "One text that stands outside the sections of its document, whole", outside_text, (), ("outside_text", "document", "in_force_decree")),
     Route("/v1/documents/{id}/referred-by", "References that land on a document or on any of its sections", document_referred_by,
           (Param("type", "one of " + ", ".join(REFERENCE_TYPES)), *PAGING), ("reference",)),
     Route("/v1/sections/{id}", "One section with its text, its document and the headings above it", section, (), ("section", "in_force_decree")),
@@ -2604,6 +2708,8 @@ ROUTES: tuple[Route, ...] = (
           (Param("line", "the line of cost, for example cost:barnehage; the first when not given"), *PAGING), ("service_area_cost_kommune",)),
     Route("/v1/service-areas/{id}/kommuner/{code}", "One kommune's lines of cost in a service area, with SSB's projection of the age group and the cost carried forward at "
           "unchanged net expenditure per resident (an arithmetic, not a forecast of a budget)", service_area_kommune, (), FORECAST_TABLES),
+    Route("/v1/kommuner/{code}", "One kommune as a whole: SSB's key figures of its economy beside the country's, and its residents today and projected",
+          kommune, (), KOMMUNE_TABLES),
     Route("/v1/sections/{id}/service-areas", "The service areas the project has linked from a section", section_service_areas, (), SERVICE_TABLES),
     Route("/v1/law-decisions", "The law decisions named by the cases of the sessions read from Stortinget, newest first (value case 8)", law_decisions, PAGING,
           ("storting_case_decision", "storting_case")),

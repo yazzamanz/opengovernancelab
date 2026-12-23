@@ -100,7 +100,7 @@ def test_every_file_of_drafts_in_the_repository_reaches_the_build_in_one_file(tm
     joined = [json.loads(line) for line in (tmp_path / "model_drafts.jsonl").read_text("utf-8").splitlines()]
     files = _draft_files()
     assert len(files) >= 2 and sorted(d["id"] for d in joined) == sorted(json.loads(line)["id"] for f in files for line in f.read_text("utf-8").splitlines())
-    assert {"description", "decision_sheet", "service_type", "section_service_tie"} <= {d["kind"] for d in joined}
+    assert {"description", "decision_sheet", "kommune_brief", "service_type", "section_service_tie"} <= {d["kind"] for d in joined}
 
 
 def test_the_build_script_looks_up_the_service_types_from_the_file_of_drafts():
