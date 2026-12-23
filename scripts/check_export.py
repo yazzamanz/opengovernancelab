@@ -138,6 +138,8 @@ def main(argv: list[str]) -> int:
         registered = [("/kor-duties", {"limit": 200}), ("/kor-duties", {"limit": 20, "after": "20"})]
         registered += [(f"/sections/{named[0]}/kor-duties", {"limit": 200}), (f"/documents/{named[1]}/kor-duties", {"limit": 5})] if named else []
         whole += registered
+    if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'decision_sheet'").fetchone():
+        whole.append(("/decision-sheets", {}))
     with_links = bool(db.execute("SELECT 1 FROM sqlite_master WHERE name = 'link_status'").fetchone())
     if with_links:
         requests += [("/link-status", {"limit": 200}), ("/link-status", {"verdict": "noted", "limit": 200}), ("/link-status", {"verdict": "refused", "limit": 200})]
@@ -174,7 +176,7 @@ def main(argv: list[str]) -> int:
                 wrong.append(f"{route}: the answer differs")
             if route.startswith("/sections/") and route.endswith("/changes") and mine.get("page") != theirs.get("page"):
                 wrong.append(f"{route}: the year from which every act marks its changes differs")
-            if route in ("/catalogue-services", "/changed-sections", "/supervision-powers", "/reporting-duties", "/kor-duties") and mine["page"] != theirs["page"]:
+            if route in ("/decision-sheets", "/catalogue-services", "/changed-sections", "/supervision-powers", "/reporting-duties", "/kor-duties") and mine["page"] != theirs["page"]:
                 wrong.append(f"{route} {params}: the page differs")
             if route == "/law-decisions" and any(mine["page"].get(k) != theirs["page"].get(k) for k in ("sessions_read", "law_decisions", "next_after")):
                 wrong.append(f"{route}: the sessions read, the number of law decisions or the next page differ")
