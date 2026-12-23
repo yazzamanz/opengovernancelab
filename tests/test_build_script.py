@@ -108,10 +108,11 @@ if [ "$1" = "-c" ]; then echo "2025-2026 2026-2027"; exit 0; fi
 if [ "$1" = "scripts/step_store.py" ]; then echo "run x" >> "$WORK/store-tally"; while [ "$1" != "--" ]; do shift; done; shift; fi  # the step it is asked to run
 if [ "$1" = "-m" ]; then what="$2 $3"; else what="$(basename "$1")"; fi
 echo "start $what" >> "$CALLS"
+if [ "$what" = "build_corpus_graph.py" ]; then sleep "${GRAPH_TAKES:-0.1}"; if [ "$what" = "$FAILS" ]; then exit 2; fi; fi
 case "$2" in
   stortinget|oppgaveregisteret|kor|public_services|ssb_pxweb|helsedirektoratet)
     if [ "$what" = "$FAILS" ]; then echo "a stand-in failure of $what"; exit 2; fi
-    sleep 0.2 ;;
+    sleep "${SOURCE_TAKES:-0.2}" ;;
   ogl_publish) exit 7 ;;
 esac
 while [ $# -gt 0 ]; do if [ "$1" = "--out" ]; then out="$2"; fi; shift; done
@@ -132,18 +133,18 @@ echo "end $what" >> "$CALLS"
 """
 
 
-def _recorded(tmp_path, fails: str = "") -> tuple[subprocess.CompletedProcess, list[str]]:
+def _recorded(tmp_path, fails: str = "", packs: bool = True, **more: str) -> tuple[subprocess.CompletedProcess, list[str]]:
     python, calls = tmp_path / "python", tmp_path / "calls"
     python.write_text(RECORDING_PYTHON, "utf-8")
     python.chmod(0o755)
     folders = {name: tmp_path / name for name in ("packs", "lovtidend", "publishers")}
     for folder in folders.values():
         folder.mkdir()
-    for pack in ("gjeldende-lover", "gjeldende-sentrale-forskrifter"):
+    for pack in ("gjeldende-lover", "gjeldende-sentrale-forskrifter") if packs else ():
         (folders["packs"] / f"{pack}.tar.bz2").write_bytes(b"not a pack")
     (folders["lovtidend"] / "lovtidend-avd1-2026.tar.bz2").write_bytes(b"not a pack")
     clean = {k: v for k, v in os.environ.items() if not k.startswith("OGL_")}
-    env = {**clean, "PYTHON": str(python), "WORK": str(tmp_path / "work"), "OGL_WORK_DIR": str(tmp_path / "work"), "CALLS": str(calls), "FAILS": fails,
+    env = {**clean, "PYTHON": str(python), "WORK": str(tmp_path / "work"), "OGL_WORK_DIR": str(tmp_path / "work"), "CALLS": str(calls), "FAILS": fails, **more,
            **{f"OGL_{name.upper()}_DIR": str(folder) for name, folder in folders.items()}}
     # No dist/ of this checkout is touched: the script is run from a folder of its own.
     place = tmp_path / "checkout" / "scripts"
@@ -191,3 +192,37 @@ def test_a_source_that_cannot_be_read_stops_the_script_before_the_build(tmp_path
     assert run.returncode == 1
     assert "could not be read" in run.stderr and f"a stand-in failure of {what}" in run.stderr
     assert "start ogl_publish build" not in calls
+
+
+NAMED = {"stortinget": "Stortinget", "oppgaveregisteret": "Oppgaveregisteret", "kor": "Kommunalt rapporteringsregister (KOR)", "public_services": "Felles datakatalog",
+         "ssb_pxweb": "SSB", "helsedirektoratet": "Helsedirektoratet"}
+
+
+@needs_bash
+@pytest.mark.parametrize("what", ASKED)
+def test_a_dead_source_stops_the_build_at_the_next_step_and_the_last_line_names_it(tmp_path, what):
+    run, calls = _recorded(tmp_path, fails=what, GRAPH_TAKES="2")
+    assert run.returncode == 1
+    last = run.stderr.splitlines()[-1]
+    assert last.startswith("build stopped because of a source, in or after step ")
+    assert last.endswith(f": {NAMED[what.split()[0]]} could not be read, or its answer did not pass the checks")
+    assert f"a stand-in failure of {what}" in run.stderr  # what the connector said itself
+    assert "start check_graph.py" not in calls  # nothing more is made for a build that cannot be
+
+
+@needs_bash
+def test_a_pack_that_cannot_be_fetched_is_named_in_the_last_line(tmp_path):
+    curl = tmp_path / "bin" / "curl"
+    curl.parent.mkdir()
+    curl.write_text("#!/bin/sh\nexit 22\n", "utf-8")
+    curl.chmod(0o755)
+    run, _ = _recorded(tmp_path, packs=False, PATH=f"{curl.parent}{os.pathsep}{os.environ['PATH']}")
+    assert run.returncode == 22
+    assert "Lovdata's pack gjeldende-lover could not be read" in run.stderr.splitlines()[-1]
+
+
+@needs_bash
+def test_a_build_that_stops_for_another_reason_blames_no_source(tmp_path):
+    run, calls = _recorded(tmp_path, fails="build_corpus_graph.py", SOURCE_TAKES="20")  # the sources are still being asked, and are ended with the build
+    assert run.returncode == 2 and "start stortinget law-cases" in calls and "end stortinget law-cases" not in calls
+    assert 'build stopped in step "law graph" with exit code 2' in run.stderr and "because of a source" not in run.stderr
