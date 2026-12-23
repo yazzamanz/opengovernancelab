@@ -18,6 +18,9 @@ the packs of that night, which no suite has run on. This runs the checks that mu
 - no paragraph holds the text of the list points that follow it, run together (issue #471: the law's words shown twice);
 - every word that stands under a section in the file is in the section's text, in the same order (issue #488). The parser
   compares each section with the file as it reads it, and names in the graph those where a word is left out;
+- every word of a document that stands outside its sections (annexes and other text) is in the text beside them, in the same
+  order (issue #515). The parser compares each document with its file, headings and all, and any difference stops the build;
+- no such text lists private persons, as a sanctions list does, or has a birth date or a national id in it: those are held back (AGENTS.md, section 4, rule 3);
 - at least nine in ten sections have text, and at least six in ten references land on a node.
 
 Exits 1 with what failed. It prints, and does not judge, what may change from night to night (how many documents,
@@ -35,6 +38,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "core" / "agents" / "law_graph_agent"))
 
+from law_graph_agent.private_persons import is_about_private_persons  # noqa: E402
 from law_graph_agent.validate import validate_graph  # noqa: E402
 
 # Lovdata's two packs have held about 750 laws and 5,300 other documents. Far fewer means a pack was cut short or
@@ -140,13 +144,23 @@ def check(graph: dict) -> tuple[list[str], dict]:
         failed.append("the graph does not say whether a section's text was compared with the file")
     elif words_left_out:
         failed.append(f"{len(words_left_out)} sections have words in the file that are not in their text, or not in their order; first: {words_left_out[:3]}")
+    outside = [n for n in nodes if n["type"] == "outside_text"]
+    outside_left_out = meta.get("documents_with_outside_text_left_out")
+    if outside_left_out is None:
+        failed.append("the graph does not say whether the text outside the sections was compared with the file")
+    elif outside_left_out:
+        failed.append(f"{len(outside_left_out)} documents have words outside their sections that are not in the text, or not in their order; first: {outside_left_out[:3]}")
+    named = [n["id"] for n in outside if n.get("text") and is_about_private_persons(n.get("title") or "", n["text"], n.get("tables") or 0)]
+    if named:
+        failed.append(f"{len(named)} texts outside the sections are about private persons and are not held back; first: {named[:3]}")
     references = [e for e in edges if e["type"] != "CONTAINS"]
     share_landing = (sum(1 for e in references if kinds.get(str(e["to"])) not in (None, "reference")) / len(references)) if references else 0.0
     if share_landing < LEAST_SHARE_LANDING:
         failed.append(f"{share_landing:.1%} of references land on a node; fewer than {LEAST_SHARE_LANDING:.0%}")
     seen = {"share_of_sections_with_text": round(share_text, 4), "share_of_references_landing": round(share_landing, 4),
             "sections_with_repeated_text": len(repeated),
-            "sections_with_words_left_out": None if words_left_out is None else len(words_left_out), "nodes": len(nodes), "edges": len(edges), "documents": documents, "laws": by_type["law"], "sections": by_type["section"],
+            "sections_with_words_left_out": None if words_left_out is None else len(words_left_out), "texts_outside_sections": len(outside), "texts_held_back": sorted(n["id"] for n in outside if n.get("withheld")),
+            "documents_with_outside_text_left_out": None if outside_left_out is None else len(outside_left_out), "nodes": len(nodes), "edges": len(edges), "documents": documents, "laws": by_type["law"], "sections": by_type["section"],
             "pack_dates": meta.get("pack_dates"), "files": meta.get("files"), "same_document_id": len(meta.get("same_document_id") or []),
             "sections_sharing_a_number_within_a_document": meta.get("sections_sharing_a_number_within_a_document"),
             "reference_edges_to_a_shared_section_number": meta.get("reference_edges_to_a_shared_section_number")}

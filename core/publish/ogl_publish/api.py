@@ -36,6 +36,8 @@ MAX_LIMIT = 200
 DEFAULT_LIMIT = 50
 REFERENCE_TYPES = ("HENVISER_TIL", "HJEMLER", "HJEMMEL_IN_TEXT", "ENDRER", "OPPHEVER")
 NOT_LEGAL_ADVICE = "This is data read from open sources by a program. It is not legal advice, and it is not a statement of what the law is."
+OUTSIDE_TEXT_IS = ("This text stands in the document outside its sections, as an annex, an EU act or remarks do. A table is written with one line per row. "
+                   "A text that lists private persons, or has a birth date or a national id in it, is not shown.")
 CURRENT_LAW_ONLY = ("Only Lovdata's packs of current laws and central regulations are covered, as they were on the date in build.law_data_as_of. "
                     "The packs also hold laws that are passed and not yet in force; a document's in_force_state says which (issue #255). "
                     "A document that is not in the packs is not thereby repealed.")
@@ -245,6 +247,35 @@ def document_sections(request: Request) -> Answer:
     more = len(rows) > request.limit
     rows = rows[: request.limit]
     return Answer(rows, ("section",), caveats=(SHARED_NUMBER,), page={"limit": request.limit, "next_after": str(rows[-1]["ordinal"]) if more else None})
+
+
+OUTSIDE_TEXT_FIELDS = ("id, document_id, ordinal, after_sections, title, headings_above, part, characters, tables, withheld, source_anchor, "
+                       "lovdata_url, lovdata_url_built_by")
+
+
+def _outside_text_row(row: dict[str, Any]) -> dict[str, Any]:
+    return {**row, "headings_above": json.loads(row["headings_above"])}
+
+
+def document_outside_texts(request: Request) -> Answer:
+    request.one("document", request.path_args["id"])
+    sql, args = f'SELECT {OUTSIDE_TEXT_FIELDS} FROM "outside_text" WHERE document_id = ?', [request.path_args["id"]]
+    if (after := request.get("after")) is not None:
+        if not after.isdigit():
+            raise ApiError(400, "after must be the page.next_after of the answer before")
+        sql, args = sql + " AND ordinal > ?", [*args, int(after)]
+    rows = request.rows(sql + " ORDER BY ordinal LIMIT ?", [*args, request.limit + 1])
+    more = len(rows) > request.limit
+    rows = [_outside_text_row(r) for r in rows[: request.limit]]
+    return Answer(rows, ("outside_text",), caveats=(OUTSIDE_TEXT_IS, CURRENT_LAW_ONLY),
+                  page={"limit": request.limit, "next_after": str(rows[-1]["ordinal"]) if more else None})
+
+
+def outside_text(request: Request) -> Answer:
+    row = _outside_text_row(request.one("outside_text", request.path_args["id"]))
+    row["document"] = document_with_decrees(request.one("document", row["document_id"]), decrees_in_force(request.db))
+    tables, caveats = _decrees_said(has_decrees(row["document"]))
+    return Answer(row, ("outside_text", "document", *tables), caveats=(*caveats, OUTSIDE_TEXT_IS, NOT_LEGAL_ADVICE, CURRENT_LAW_ONLY))
 
 
 def section(request: Request) -> Answer:
@@ -2096,6 +2127,8 @@ RELATION = Param("relation", "carries_out or names")
 # The same sentences in Norwegian, for a page in Norwegian. The English ones stay the API's own words; an answer carries
 # both, in the same order. A sentence made for one answer brings its Norwegian with it in ``Answer.norwegian``.
 NORWEGIAN: dict[str, str] = {
+    OUTSIDE_TEXT_IS: ("Denne teksten står i dokumentet utenfor paragrafene, slik vedlegg, EU-rettsakter og merknader gjør. En tabell er skrevet med én linje per rad. "
+                      "En tekst som ser ut til å ha opplysninger om privatpersoner, vises ikke."),
     ACCURACY_IS: ("Dette er tellinger i et trukket utvalg, ikke en poengsum og ikke et anslag for hele grafen. En KI-økt leste kilden og skrev, etter eget utsagn, ned hva "
                   "den fant før den åpnet grafens svar. Ingen person og ingen jurist har telt, og ingen rad er validert."),
     ACCURACY_LIMITS: ("Utvalget er lite, og henvisninger til samme paragraf er ikke uavhengige av hverandre. Den virkelige usikkerheten er derfor større enn intervallet "
@@ -2338,6 +2371,7 @@ NORWEGIAN: dict[str, str] = {
 # The point of each caveat in one sentence, for the box that says "read this first" (issue #415): what is left out, or what the figure cannot be
 # used for. It says nothing the long form does not say, and the long form is always shown beside it. At most 20 words.
 NORWEGIAN_SHORT: dict[str, str] = {
+    OUTSIDE_TEXT_IS: "Teksten står utenfor paragrafene. Opplysninger om privatpersoner vises ikke.",
     DECREES_ARE: "Forskriftene er funnet på tittelen, uten å lese paragrafene; en lov uten treff kan likevel være satt i kraft.",
     KOSTRA_FUNCTIONS_ARE: "Tallene er regnskap for hele landet per KOSTRA-funksjon, ikke hva en tjeneste koster.",
     KOSTRA_TIES_ARE: "Tjenestetypene ved en funksjon er prosjektets utkast, og ingen er validert.",
@@ -2406,6 +2440,9 @@ ROUTES: tuple[Route, ...] = (
     Route("/v1/documents/{id}", "One law or regulation", document,
           (Param("brief", "a reader of plain files may answer from its list of documents; the API answers the same either way"),), ("document", "in_force_decree")),
     Route("/v1/documents/{id}/sections", "The sections of a document", document_sections, PAGING, ("section",)),
+    Route("/v1/documents/{id}/outside-texts", "The texts of a document that stand outside its sections, such as annexes, without their words (issue #515)", document_outside_texts,
+          PAGING, ("outside_text",)),
+    Route("/v1/outside-texts/{id}", "One text that stands outside the sections of its document, whole", outside_text, (), ("outside_text", "document", "in_force_decree")),
     Route("/v1/documents/{id}/referred-by", "References that land on a document or on any of its sections", document_referred_by,
           (Param("type", "one of " + ", ".join(REFERENCE_TYPES)), *PAGING), ("reference",)),
     Route("/v1/sections/{id}", "One section with its text, its document and the headings above it", section, (), ("section", "in_force_decree")),
