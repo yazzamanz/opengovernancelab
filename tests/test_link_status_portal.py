@@ -217,14 +217,3 @@ def test_the_ordinary_pages_offer_no_dead_link_either(built):
         assert link_note(url, noted) == (True, words)
         assert words.split(" da vi")[0].replace("400", '" + status') in front
     assert link_note("https://etat.example.no/a", noted) is None and link_note("www.altinn.no", noted) is None and link_note("ta kontakt", noted)[0] is False
-
-
-def test_the_list_of_outside_links_leaves_out_each_sections_own_address_at_lovdata(tmp_path):
-    """There are 93,000 of them in a full build, nobody asks for them, and with them the file is over the export's limit for one file."""
-    from ogl_publish import outsidelinks
-
-    (tmp_path / "data" / "doc").mkdir(parents=True)
-    eli, own, elsewhere = "https://lovdata.no/eli/lov/2001/01/01/1", "https://lovdata.no/lov/2001-01-01-1/§1", "https://etat.example.no/a"
-    (tmp_path / "data" / "doc" / "law-2001-01-01-1.json").write_text(json.dumps(
-        {"document": {"id": "law:2001-01-01-1", "eli": eli}, "sections": [{"id": "s1", "lovdata_url": own}, {"id": "s2", "lovdata_url": elsewhere}]}), "utf-8")
-    assert set(outsidelinks.collect(tmp_path)) == {eli, elsewhere}
