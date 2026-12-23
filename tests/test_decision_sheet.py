@@ -314,3 +314,34 @@ def test_a_build_with_no_drafts_has_no_sheets_and_says_so(tmp_path: Path):
     assert status == 404 and "no decision sheets" in body["error"]["message"]
     export(database, tmp_path / "dist")
     assert not (tmp_path / "dist" / "data" / "decision_sheets.json").exists()
+
+
+# --- the sheets in the repository --------------------------------------------------------------------------------------
+
+ROOT = Path(__file__).resolve().parents[1]
+DRAFTS = ROOT / "core" / "publish" / "drafts" / "model_drafts.jsonl"
+
+
+def stored() -> list[dict]:
+    return [d for d in map(json.loads, DRAFTS.read_text("utf-8").splitlines()) if d["kind"] == decisionsheet.KIND]
+
+
+def test_there_is_a_sheet_for_each_of_the_six_kommuner_and_none_has_a_fault_of_its_own():
+    """A fault in the sheet itself would stop the night's build, so it is found here first. Whether it fits the night's data is found there."""
+    sheets = stored()
+    assert sorted(s["region_code"] for s in sheets) == ["0301", "1508", "3212", "3336", "4032", "5610"] and len({s["id"] for s in sheets}) == 6
+    assert {s["id"]: form_faults(s) for s in sheets if form_faults(s)} == {}
+    assert any(s["service_area_id"] != "service_area:omsorgstjenester" for s in sheets)
+
+
+def test_every_stored_sheet_says_ai_wrote_it_and_which_points_nobody_has_assessed():
+    for s in stored():
+        assert s["generated_by"]["model"] and s["generated_by"]["version"] and s["review_status"] == "unreviewed"
+        assert any(o["points"][p] is None for o in s["options"] for p in POINTS), s["id"]
+        assert set(s["facts"]) == set(decisionsheet._used(s)), s["id"]   # no fact that no claim rests on
+
+
+def test_the_stored_sheets_reach_a_build_only_through_the_option():
+    """Decided on PR #427: a build that is not given --model-drafts has no text of a model's."""
+    named = [p for folder in ("core", "site") for p in (ROOT / folder).rglob("*") if p.suffix in (".py", ".js", ".toml") and "drafts/model_drafts.jsonl" in p.read_text("utf-8")]
+    assert named == [] and "drafts/" not in (ROOT / "pyproject.toml").read_text("utf-8")
