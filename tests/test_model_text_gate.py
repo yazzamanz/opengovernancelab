@@ -404,6 +404,19 @@ def test_no_other_table_may_carry_model_text(tmp_path: Path):
     assert failed(build) == ["model text: no table but model_text carries generated_by without a check of its own, so none goes past the gate"]
 
 
+def test_every_table_with_model_marks_is_through_the_gate_or_named_with_the_check_that_holds_them():
+    """The project manager's decision on PR #481: one list of exceptions, each with its reason. Every table of every step is looked at."""
+    import importlib
+    import pkgutil
+
+    from ogl_publish import steps
+
+    modules = [importlib.import_module(f"ogl_publish.steps.{m.name}") for m in pkgutil.iter_modules(steps.__path__)]
+    carrying = {t.name for m in modules for t in vars(m).values() if isinstance(t, Table) and any(c.name == "generated_by" for c in t.columns)}
+    assert carrying - {modeltext.MODEL_TEXT.name} == set(modeltext.NOT_THROUGH_THE_GATE)
+    assert all(reason.partition(modeltext.HELD_BY)[0] and reason.partition(modeltext.HELD_BY)[2] and "\n" not in reason for reason in modeltext.NOT_THROUGH_THE_GATE.values())
+
+
 def test_the_command_runs_the_gate_and_the_guard(tmp_path: Path, monkeypatch, capsys):
     """The steps that read the packs are left out; what is tested is that --model-drafts reaches the gate and the guard is always run."""
     from ogl_publish.steps import changedsections, changes, euacts, screening

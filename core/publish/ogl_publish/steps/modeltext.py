@@ -8,7 +8,7 @@ The drafts can come in several files; ``lines_of`` reads them as one. Lines of k
 model pointed at, and are for ``steps.moreduties``.
 
 ``guard`` runs last in every build, with or without drafts: a table that carries ``generated_by`` is text or a value a
-model made, and only ``model_text`` may, so a later step cannot take model text past the gate. ``CHECKED_ELSEWHERE``
+model made, and only ``model_text`` may, so a later step cannot take model text past the gate. ``NOT_THROUGH_THE_GATE``
 names the exceptions, each with the hard check that holds its marking; without that check, passed, it is stopped too.
 The tables of the accuracy count (issue #198) are such: they hold answers from fixed lists and no sentence.
 """
@@ -26,7 +26,13 @@ from . import accuracy
 from .moreduties import MARKING, is_find, lines_of
 
 INPUT = "model_drafts"
-CHECKED_ELSEWHERE = {"more_duty": MARKING, **{t.name: accuracy.MARKING for t in accuracy.TABLES if any(c.name == "generated_by" for c in t.columns)}}
+HELD_BY = " Its marks are held by the check: "
+# The tables that carry ``generated_by`` and hold no text for the gate: why, and which hard check holds ``generated_by`` and ``review_status`` there.
+NOT_THROUGH_THE_GATE = {
+    "more_duty": "Sections a model pointed at, with the section's own words." + HELD_BY + MARKING,
+    **{t.name: "Answers from fixed lists, counted on a drawn sample (issue #198)." + HELD_BY + accuracy.MARKING
+       for t in accuracy.TABLES if any(c.name == "generated_by" for c in t.columns)},
+}
 
 MODEL_TEXT = Table(
     name="model_text", sources=(INPUT, "law_graph"),
@@ -94,4 +100,4 @@ def guard(build: Build, options: Mapping[str, Any]) -> None:
     passed = {c["check"] for c in build.checks if c["passed"]}
     build.check_none("model text: no table but model_text carries generated_by without a check of its own, so none goes past the gate",
                      sorted(name for name, table in build.tables.items() if name != MODEL_TEXT.name and any(c.name == "generated_by" for c in table.columns)
-                            and CHECKED_ELSEWHERE.get(name) not in passed))
+                            and NOT_THROUGH_THE_GATE.get(name, "").partition(HELD_BY)[2] not in passed))

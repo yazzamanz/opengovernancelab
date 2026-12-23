@@ -1697,13 +1697,12 @@ MORE_DUTIES_ARE = (
 MORE_DUTIES_BY_AI = (
     "Where found_by says model, a language model read the section on the day written_on, and a second model read it again without being told the answer and agreed. The model's answer is stored; no "
     "model is called when the data is made or read. borderline is true when a model says that the duty is only a limit on something the kommune may choose, or holds only when "
-    "it has chosen something, or that lawyers could differ. With these finds the share of the duty sections that is found is 97 per cent in laws and 99 in regulations, and 97 and 94 per cent of all "
-    "that is marked is right, by the same key. That key was made by the same kind of model. The project's QA, another AI session, read 15 finds drawn at random: 10 were clear duties, 2 say who has "
-    "authority, and 3 were not duties; those 3 were marked as borderline.")
+    "it has chosen something, or that lawyers could differ. How often these finds are right is not measured. The project's QA, another AI session, read 15 finds drawn at random "
+    "against the text of the law: 10 were clear duties, 2 say who has authority, and 3 were not duties; those 3 were marked as borderline. No person has checked the sample.")
 MORE_DUTIES_MEASURED = (
     "Measured on 22 December 2026 on 400 sections drawn from those that name a kommune, none read before. The key was made by four AI models and, where they differed, by one of them; no "
     "lawyer has checked it, and the two models that found the rows are among the four, so the figures are probably too good. Of the sections with a duty, the first list has 52 per cent in laws and "
-    "45 per cent in regulations; with the second set of rules 65 and 59. Of all that is then marked, 97 and 92 per cent are right by the same key. A duty in a section "
+    "45 per cent in regulations; with the second set of rules 65 and 59. The project's QA, another AI session, read 10 finds by the second set of rules drawn at random, and all 10 were duties. A duty in a section "
     "that never names a kommune is not found: of 100 such sections, 7 had one, which would be some 670 sections, and the range is wide.")
 MORE_DUTIES_SUGGESTED = {"link_class": "suggested", "review_status": "unreviewed", "method": "kommune_duty_in_other_words, version 1; or a language model, named in generated_by",
                          "meaning": "found by this project's program or by a language model from the words of the section; a candidate for a person to judge, never a statement of what the law requires"}
@@ -2094,19 +2093,18 @@ NORWEGIAN: dict[str, str] = {
         "det likevel. Regnet opp finner programmet under halvparten av paragrafene med en slik plikt, omtrent 44 til 47 prosent (usikkerhet 37 til 57). Listen mangler altså omtrent like "
         "mange paragrafer som den har. Delegeringer, instrukser og forskrifter som bare endrer andre regler, er ikke lest, og heller ikke lokale forskrifter."),
     MORE_DUTIES_ARE: (
-        "En rad er en paragraf i en lov eller en sentral forskrift som kan legge en plikt på en kommune eller fylkeskommune, og som ikke står på den første listen over kandidater. found_by sier hvem som fant den: «words» "
-        "er et nytt program som leter etter bestemte ord, også former det første programmet ikke kjenner («Kommunen gir tillatelse», «er ansvarlig for», «kan ikke»). "
+        "En rad er en paragraf i en lov eller en sentral forskrift som kan legge en plikt på en kommune eller fylkeskommune, og som ikke står på den første listen over kandidater. «Funnet av et program som leter etter bestemte ord» "
+        "betyr et nytt program, som også kjenner former det første programmet ikke finner («Kommunen gir tillatelse», «er ansvarlig for», «kan ikke»). "
         "Bare paragrafer som nevner en kommune eller et organ i den, er lest. Ingen rad er validert, og ingen jurist har vurdert en eneste paragraf: dette er et utkast en person må gå gjennom."),
     MORE_DUTIES_BY_AI: (
-        "Der found_by sier «model», har KI funnet paragrafen: En språkmodell leste den dagen som står i written_on, og en annen modell leste den på nytt uten å få vite svaret, og var enig. Svaret er "
+        "«Funnet av KI» betyr at en språkmodell leste paragrafen den dagen som står ved funnet, og at en annen modell leste den på nytt uten å få vite svaret, og var enig. Svaret er "
         "lagret; ingen modell blir spurt når dataene lages eller leses. «Grensetilfelle» betyr at en av modellene sier at plikten bare er en grense for noe kommunen kan velge, at den bare gjelder når "
-        "kommunen har valgt noe, eller at jurister kan være uenige. Med KI-funnene er 97 prosent av paragrafene med en plikt funnet i lov og 99 prosent i forskrift, og 97 og 94 prosent av alt som er "
-        "merket, er riktig etter fasiten. Den fasiten er laget av samme slags modeller. Prosjektets QA, en annen KI-økt, leste 15 funn trukket tilfeldig: 10 var klare plikter, 2 sier hvem som har "
-        "myndighet, og 3 var ikke plikter. De 3 var merket som grensetilfeller."),
+        "kommunen har valgt noe, eller at jurister kan være uenige. Hvor ofte KI-funnene er riktige, er ikke målt. En annen KI-økt, prosjektets QA, leste 15 funn trukket tilfeldig "
+        "mot lovteksten: 10 var klare plikter, 2 sier hvem som har myndighet, og 3 var ikke plikter. De 3 var merket som grensetilfeller. Ingen person har kontrollert utvalget."),
     MORE_DUTIES_MEASURED: (
         "Målt 22. desember 2026 på 400 paragrafer trukket blant dem som nevner en kommune, og som ingen hadde lest før. Fasiten er laget av fire KI-modeller, og av én av dem der de var uenige. Ingen "
         "jurist har kontrollert den, og de to modellene som fant radene, er blant de fire, så tallene er trolig for gode. Av paragrafene med en plikt har den første listen 52 prosent i lov og 45 prosent "
-        "i forskrift. Med det nye programmet er det 65 og 59. Av alt som da er merket, er 97 og 92 prosent riktig etter samme fasit. En plikt i en paragraf som aldri nevner en "
+        "i forskrift. Med det nye programmet er det 65 og 59. Prosjektets QA, en annen KI-økt, leste 10 trukne funn av det nye programmet, og alle 10 var plikter. En plikt i en paragraf som aldri nevner en "
         "kommune, blir ikke funnet: Av 100 slike paragrafer hadde 7 en plikt. Det tilsvarer omtrent 670 paragrafer, og usikkerheten er stor."),
     DUTY_KINDS_ARE: (
         "Hver merket setning har fått et slag plikt og et nivå i resultatkjeden av faste regler over ordene (kind_of_duty_by_words, versjon 1), ikke av en person og ikke av en språkmodell. "

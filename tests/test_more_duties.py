@@ -226,7 +226,24 @@ def test_what_the_api_says_was_measured_is_what_the_labels_say():
     found = count(read("sample.json"), {n: read(f) for n, f in READERS.items()}, json.loads(KEY.read_text("utf-8")), read("ai_reading.json")["sections"])["found"]
     said, by_ai, whole = api_module.MORE_DUTIES_MEASURED, api_module.MORE_DUTIES_BY_AI, lambda share: int(share * 100 + 0.5)
     laws, regulations = found["laws"]["all"], found["regulations"]["all"]
-    first, further, three = ([whole(kind[way]["found"]) for kind in (laws, regulations)] for way in ("first_rules", "first_and_further_rules", "all_three"))
-    assert f"{first[0]} per cent in laws and {first[1]} per cent in regulations" in said and f"rules {further[0]} and {further[1]}." in said and f"found is {three[0]} per cent in laws and {three[1]} in regulations" in by_ai
-    right = lambda way: tuple(whole(kind[way]["right"]) for kind in (laws, regulations))  # noqa: E731
-    assert "{} and {} per cent are right".format(*right("first_and_further_rules")) in said and "{} and {} per cent of all".format(*right("all_three")) in by_ai
+    first, further = ([whole(kind[way]["found"]) for kind in (laws, regulations)] for way in ("first_rules", "first_and_further_rules"))
+    assert f"{first[0]} per cent in laws and {first[1]} per cent in regulations" in said and f"rules {further[0]} and {further[1]}." in said
+    # A key made by the same kind of model does not measure how often the finds are right (QA on PR #481), so no such figure is said.
+    assert "per cent" not in by_ai and "is not measured" in by_ai and "right by the same key" not in said
+
+
+def test_the_page_says_what_a_mark_means_and_not_what_a_column_is_called():
+    said = " ".join(api_module.NORWEGIAN[c] for c in (api_module.MORE_DUTIES_ARE, api_module.MORE_DUTIES_BY_AI, api_module.MORE_DUTIES_MEASURED))
+    assert "«Funnet av KI» betyr" in said and "er ikke målt" in said and not [w for w in ("found_by", "written_on", "«words»", "«model»", "97", "99 prosent") if w in said]
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="node is needed to run the page's own code")
+@pytest.mark.parametrize("ai, program, borderline, said", [
+    (3, 0, 0, "De er funnet av KI. Ingen er validert av en person."),
+    (0, 3, 0, "enn programmet bak den første listen. Ingen er validert av en person."),
+    (2, 1, 1, "har funnet 1. Noen kan være funnet av begge. 1 er et grensetilfelle. Ingen er validert av en person."),
+])
+def test_the_lead_counts_only_what_is_there(ai: int, program: int, borderline: int, said: str):
+    page = {"found": 3, "laws": 1, "found_by_a_model": ai, "found_by_words": program, "borderline": borderline}
+    lead = text(render("moreLead", {"__args": [page, {"total": "laws", "plural": "lover"}]}))
+    assert lead.endswith(said) and " 0 " not in lead and ("KI" in lead) is bool(ai)

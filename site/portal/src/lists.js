@@ -197,7 +197,9 @@ function moreDutyItem(r) {
 const modelsOf = r => r.generated_by.model + " " + r.generated_by.version + ", " + day(r.written_on) + "; " + r.confirmed_by.model + " " + r.confirmed_by.version + " er enig";
 const moreAddress = kind => "more-duties" + (kind === "law" ? "" : "/forskrift");
 const moreLead = (p, words) => el("p", { class: "lead" }, number(p.found) + " paragrafer i " + number(p[words.total]) + " " + words.plural + " kan legge en plikt på kommunen, men står ikke på den første listen. "
-      + (p.found_by_a_model ? "KI har funnet " + number(p.found_by_a_model) + " av dem, og " + PROGRAM + ", har funnet " + number(p.found_by_words) + "; noen er funnet av begge. " + number(p.borderline) + " er grensetilfeller. " : "De er funnet av " + PROGRAM + ", og som kjenner flere måter å skrive en plikt på enn programmet bak den første listen. ")
+      + (p.found_by_a_model && p.found_by_words ? "KI har funnet " + number(p.found_by_a_model) + " av dem, og " + PROGRAM + ", har funnet " + number(p.found_by_words) + ". Noen kan være funnet av begge. "
+        : p.found_by_a_model ? "De er funnet av KI. " : "De er funnet av " + PROGRAM + ", og som kjenner flere måter å skrive en plikt på enn programmet bak den første listen. ")
+      + (p.borderline ? number(p.borderline) + (p.borderline === 1 ? " er et grensetilfelle. " : " er grensetilfeller. ") : "")
       + "Ingen er validert av en person.");
 async function moreDutiesView(asked) {
   const kind = asked === "forskrift" ? "forskrift" : "law", words = DUTY_KIND[kind], list = el("ol", { class: "list" }), wrap = el("div", {}, list);
