@@ -68,3 +68,16 @@ def test_a_section_without_an_address_or_with_anything_else_in_the_field_keeps_o
 
 def test_neither_address_gives_no_line():
     assert render(BOTH, {"__args": [{"kind": "law", "eli": None}, {"lovdata_url": None}]})["tag"] == "nothing"
+
+
+def test_a_section_the_marks_of_an_eu_act_are_taken_out_of_says_so_and_another_does_not():
+    """Issue #502: the operator's decision asks for this line under the text, with a link to the section."""
+    either = '((d, s) => marksTakenOut(d, s) || document.createElement("nothing"))'
+    section = {"lovdata_url": "https://lovdata.no/lov/2001-01-01-1/a5", "eu_markers_removed": True}
+    line = render(either, {"__args": [DOC, section]})
+    assert text(line).startswith("Teksten er satt sammen av flere EØS-rettsakter. Merkene for hvilken rettsakt som endret teksten, er tatt bort her.")
+    assert [(a["attrs"]["href"], text(a)) for a in find(line, "a")] == [("https://lovdata.no/lov/2001-01-01-1/a5", "Se paragrafen hos Lovdata")]
+    assert [text(a) for a in find(render(either, {"__args": [DOC, {"eu_markers_removed": True}]}), "a")] == ["Se hele loven hos Lovdata"]
+    assert render(either, {"__args": [DOC, {**section, "eu_markers_removed": False}]})["tag"] == "nothing"
+    for part in ("explorer.js", "lab.js", "services.js"):
+        assert "marksTakenOut(" in (SRC / part).read_text("utf-8").replace("function marksTakenOut(", ""), part

@@ -58,15 +58,24 @@ function kostraIndicators(body, code) {
 // the project's connector from Lovdata's pattern, and the words say so; many sections have none, and then only the whole
 // document is linked. Nothing is made up here, and the page itself never asks lovdata.no for anything.
 const LOVDATA_SECTION = /^https:\/\/lovdata\.no\/(?:lov|forskrift)\/\d{4}-\d\d-\d\d(?:-\d+)?\/[^\s"'<>?#\\]+$/u;
+const lovdataAddresses = (d, s) => ({
+  whole: d && /^https:\/\/lovdata\.no\/eli\/(lov|forskrift)\/[\d/]+$/.test(d.eli || "") ? d.eli : null,
+  own: s && typeof s.lovdata_url === "string" && LOVDATA_SECTION.test(s.lovdata_url) ? s.lovdata_url : null });
 function atLovdata(d, s) {
-  const whole = d && /^https:\/\/lovdata\.no\/eli\/(lov|forskrift)\/[\d/]+$/.test(d.eli || "") ? d.eli : null;
-  const own = s && typeof s.lovdata_url === "string" && LOVDATA_SECTION.test(s.lovdata_url) ? s.lovdata_url : null;
+  const { whole, own } = lovdataAddresses(d, s);
   if (!whole && !own) return null;
   return el("p", { class: "soft source" },
     own ? [outside(own, "Les paragrafen hos Lovdata"), whole ? " · " : ""] : null,
     whole ? outside(whole, "Les hele " + itOf(d)[0] + " hos Lovdata") : null,
     " (lovdata.no). Lovteksten og paragrafene her er lest fra Lovdatas åpne datasett.",
     own ? " Adressen til paragrafen er satt sammen av prosjektet etter Lovdatas mønster." : "");
+}
+// Where the marks of a consolidated EU act ("►M2 … ◄M2") are taken out of the text (issue #502): says so, with the way to the source.
+function marksTakenOut(d, s) {
+  if (!s || !s.eu_markers_removed) return null;
+  const { whole, own } = lovdataAddresses(d, s);
+  return el("p", { class: "soft" }, "Teksten er satt sammen av flere EØS-rettsakter. Merkene for hvilken rettsakt som endret teksten, er tatt bort her. ",
+    own ? outside(own, "Se paragrafen hos Lovdata") : whole ? outside(whole, "Se hele " + itOf(d)[0] + " hos Lovdata") : null);
 }
 const sectionName = number => sectionHead(number, "art. ");
 // The name of a section on a page that holds its title: a part is named by its label, cut short, so no chapter its
@@ -247,7 +256,7 @@ async function section(id) {
     // What the reader came for stands first (the owner, 22 Dec 2026): the section's own text, then what it means for a
     // kommune (duty, services, users and cost), then what hangs on it, then the lists, and the figure last.
     el("details", { class: "lawtext", open: s.text && s.text.length < 2500 ? "" : null }, el("summary", {}, "Paragrafens tekst"),
-      s.text ? el("div", { class: "text" }, s.text) : el("p", { class: "soft" }, "Ingen tekst i datagrunnlaget for denne paragrafen.")),
+      s.text ? el("div", { class: "text" }, s.text) : el("p", { class: "soft" }, "Ingen tekst i datagrunnlaget for denne paragrafen."), marksTakenOut(d, s)),
     earlierWordings(kept ? kept.data : null, { title: s.title, text: s.text || "", kind: d.kind }),
     commented ? commentsBlock(commented) : null, commented ? null : notReadBlock(comments, "paragrafen"),
     duty && duty.data.length ? el("section", { class: "group", id: "liste-plikt", "aria-label": "Kandidat: plikt for kommunen" },

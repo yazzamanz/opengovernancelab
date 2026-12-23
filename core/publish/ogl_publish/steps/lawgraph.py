@@ -15,6 +15,8 @@ from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
 
+from law_graph_agent.eu_markers import without_markers
+
 from .. import inforce
 from ..build import Build
 from ..tables import Column, Table
@@ -73,6 +75,9 @@ SECTION = Table(
                                           "checked against lovdata.no. Empty when sections of the document share it, or the file does not give it"),
         Column("lovdata_url_built_by", description="connector when lovdata_url is set: the pack states its parts, not the whole address"),
         Column("text", description="every text block of the section in order, one per line; a list point is a line of its own, with its number or letter first as the pack gives it"),
+        Column("eu_markers_removed", "boolean", nullable=False,
+               description="true when the pack's text or title has the editor's marks of a consolidated EU act (\"►M2 … ◄M2\", which act brought a "
+                           "passage in) and they are taken out of text and title here (issue #502)"),
         Column("ledd", "integer", nullable=False, description="how many ledd the section has: the paragraphs the pack marks as ledd, and the parts of a section divided "
                                                        "\"(1)\", \"(2)\". 0 when that is not known: the pack marks none, or the section is divided \"1.\", \"2.\" (in the text or the margin), "
                                                        "where the ledd stand inside the parts"),
@@ -126,7 +131,7 @@ def _address_start(document_id: str) -> str:
 def _line(paragraph: Mapping[str, Any]) -> str:
     """A paragraph as a line of the section's text: a list point has its number or letter first, as the pack gives it (issue #471)."""
     label = str(paragraph.get("kind") or "").partition(":")[2]
-    return f"{label} {paragraph['text']}" if label else paragraph["text"]
+    return " ".join(filter(None, (label, without_markers(paragraph["text"]))))
 
 
 def run(build: Build, options: Mapping[str, Any]) -> None:
@@ -153,14 +158,21 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
                 section_of[node_id] = section_of[node["parent_id"]]
 
     texts: dict[str, list[tuple[int, str]]] = defaultdict(list)
-    ledd: Counter[str] = Counter(n["section_id"] for n in nodes.values() if n["type"] == "paragraph" and n.get("kind") == "ledd")
+    marked: set[str] = set()  # sections the marks of an EU act are taken out of (issue #502)
+    ledd: Counter[str] = Counter(n["section_id"] for n in nodes.values() if n["type"] == "paragraph" and n.get("kind") == "ledd" and without_markers(n["text"]))
     for node in nodes.values():
         if node["type"] == "paragraph" and (str(node.get("kind")).partition(":")[0] == "nummer"  # numbered in the margin (issue #488)
-                                            or node.get("kind") == "ledd" and NUMBERED_PART.match(node.get("text") or "")):
+                                            or node.get("kind") == "ledd" and NUMBERED_PART.match(without_markers(node.get("text") or ""))):
             ledd[node["section_id"]] = 0
     for node in nodes.values():
         if node["type"] == "paragraph" and node.get("text"):
-            texts[node["section_id"]].append((int(node.get("ordinal") or 0), _line(node)))
+            if without_markers(node["text"]) != node["text"]:
+                marked.add(node["section_id"])
+            if line := _line(node):  # a paragraph can be a mark and nothing else
+                texts[node["section_id"]].append((int(node.get("ordinal") or 0), line))
+        elif node["type"] in ("chapter", "section") and node.get("title") and without_markers(node["title"]) != node["title"]:
+            node["title"] = without_markers(node["title"])
+            marked.add(node["id"])
 
     references: list[dict[str, Any]] = []
     lands_on: Counter[str] = Counter()
@@ -234,7 +246,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
         "number_first": n.get("number_first"), "number_last": n.get("number_last"), "title": n.get("title"), "status": n.get("status"),
         "source_anchor": n.get("source_anchor"), "lovdata_url": n.get("lovdata_url"), "lovdata_url_built_by": n.get("lovdata_url_built_by"),
         "text": "\n".join(text for _, text in sorted(texts.get(n["id"], []))) or None,
-        "ledd": ledd[n["id"]], "referred_by": lands_on[n["id"]],
+        "eu_markers_removed": n["id"] in marked, "ledd": ledd[n["id"]], "referred_by": lands_on[n["id"]],
     } for n in nodes.values() if n["type"] == "section"))
     build.add(REFERENCE, references)
 
