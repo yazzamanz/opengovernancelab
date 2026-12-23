@@ -14,6 +14,8 @@ API answers from is also written as a folder of JSON files, shaped by what the p
     data/eu_acts.json          every EU act linked, with the documents that link it
     data/changed_sections.json  the sections of laws whose note names the act that changed the law last, with what rests on each
     data/service_area_forecasts.json  SSB's projection of each line's age group per kommune, with the cost carried forward
+    data/kommunegrenser.json   the outline of each kommune from Kartverket, when the export is given it
+    data/kommune/<code>.json   one kommune as a whole: SSB's key figures of its economy, and its residents today and projected
     data/build_basis.json      what the build has and misses for building each service, and known systems (an unreviewed AI draft)
     data/build_basis/{service}.json and .md   everything for building one service, and the same as a Markdown brief
     data/service_types.json    the project's draft list of the services of kommuner, each with its legal basis (unreviewed)
@@ -128,8 +130,11 @@ def _rows(db: sqlite3.Connection, sql: str, args: tuple[Any, ...] = ()) -> list[
     return db.execute(sql, args).fetchall()
 
 
-def export(database: Path, out: Path, site: Path | None = None, site_url: str | None = None, section_history: Path | None = None) -> dict[str, Any]:
+def export(database: Path, out: Path, site: Path | None = None, site_url: str | None = None, section_history: Path | None = None, kommune_borders: Path | None = None) -> dict[str, Any]:
     """Write the folder for one build. ``site`` is the portal's own files, copied to the top of the folder.
+
+    ``kommune_borders`` is ``kommunegrenser.json`` from the connector ``kartverket``, copied as it is. It is no part of the build:
+    it is a map the page finds a kommune with, and holds its own source and licence.
 
     ``site_url`` is the address the folder will be served at. With it the feeds of last changes are written
     (``feed/``); a feed needs whole addresses, so without it there is none.
@@ -326,6 +331,10 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         for (cost_id, code), rows in api.kommune_forecasts_of(db).items():
             forecasts[cost_id][code] = [[r["alternative"], r["year"], r["residents"], r["net_at_unchanged_cost_per_resident"], r["net_change"]] for r in rows]
         writer.write("data/service_area_forecasts.json", forecasts)
+    # One small file per kommune, so that a kommune's page fetches its own and no other.
+    kommuner = api.kommuner_of(db)
+    for code, whole in kommuner.items():
+        writer.write(f"data/kommune/{code}.json", whole)
 
     # --- service types (the project's draft) and the catalogue's services (only when the build has them) -------------------
     has_services = api._has_table(db, "service_type")
@@ -458,6 +467,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "section_kostra_indicators": ([api.KOSTRA_INDICATORS_ARE, api.KOSTRA_INDICATOR_TIES_ARE, api.KOSTRA_INDICATOR_GAPS] if has_indicators else []),
         "service_areas": list(api._area_caveats(db, api.CURRENT_LAW_ONLY)), "service_area": list(api._area_caveats(db)),
         "service_area_kommuner": [api.SERVICE_FIGURES], "service_area_kommune": [api.FORECAST_IS, api.COST_ELEMENTS, api.SERVICE_FIGURES],
+        "kommune": [api.KOMMUNE_IS] if kommuner else [],
         "screening": [api.SCREENING_IS, api.SCREENING_OVERLAP, api.SCREENING_LIMITS, api.CURRENT_LAW_ONLY] + ([api.FORMS_LICENCE] if has_forms else []) + ([api.DUTIES_ARE] if has_duties else []),
         "document_screening": [api.SCREENING_IS, api.SCREENING_OVERLAP, api.SCREENING_LIMITS] + ([api.FORMS_LICENCE] if has_forms else []) + ([api.DUTIES_ARE] if has_duties else []),
         **{"duties" + mark: [api.DUTIES_ARE, api.DUTIES_BY_KIND[kind][1], api.DUTY_KINDS_ARE, api.DUTIES_COMPARED, api.CURRENT_LAW_ONLY] for kind, mark in duty_marks},
@@ -494,6 +504,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
                        "service_areas": provenance(*api.area_tables(db)), "service_area": provenance(*api.area_tables(db)),
                        "service_area_kommuner": provenance("service_area_cost_kommune"),
                        **({"service_area_kommune": provenance(*api.FORECAST_TABLES)} if has_service_areas and api._has_table(db, "service_area_forecast_kommune") else {}),
+                       **({"kommune": provenance(*api.KOMMUNE_TABLES)} if kommuner else {}),
                        "law_decisions": provenance("storting_case_decision", "storting_case"), "law_decision": provenance("storting_case_decision", "storting_case", "storting_vote"),
                        **{"duties" + mark: provenance("duty_candidate", "document") for _, mark in duty_marks},
                        **{"document_duties" + mark: provenance("duty_candidate", "section") for _, mark in duty_marks},
@@ -540,7 +551,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
                        "build_basis": api.BUILD_BASIS_STATEMENTS, "service_build_basis": api.BUILD_BASIS_STATEMENTS,
                        "catalogue_services": api.CATALOGUE_STATEMENTS, "regelide_services": api.REGELIDE_STATEMENTS, "regelide_section": api.REGELIDE_STATEMENTS, "decision_sheets": api.DECISION_SHEETS_SAY, "kostra_functions": api.KOSTRA_STATEMENTS, "link_status": api.LINKS_STATEMENTS, "section_kostra_indicators": api.KOSTRA_INDICATOR_STATEMENTS, "changed_sections": api.CHANGED_STATEMENTS, "document_changed_sections": api.CHANGED_STATEMENTS,
                        "accuracy": api.ACCURACY_STATEMENTS,
-                       "service_area_kommuner": api.COUNTED_FROM_SSB, "service_area_kommune": api.FORECAST_STATEMENTS, "screening": api.COUNTED, "document_screening": api.COUNTED, "forms": api.FORMS_STATEMENTS, "forms_list": api.FORMS_STATEMENTS, "form": api.FORMS_STATEMENTS,
+                       "service_area_kommuner": api.COUNTED_FROM_SSB, "service_area_kommune": api.FORECAST_STATEMENTS, "kommune": api.KOMMUNE_STATEMENTS, "screening": api.COUNTED, "document_screening": api.COUNTED, "forms": api.FORMS_STATEMENTS, "forms_list": api.FORMS_STATEMENTS, "form": api.FORMS_STATEMENTS,
                        "forms_outside": api.FORMS_STATEMENTS, "form_links": api.FORMS_STATEMENTS, "explore": api.EXPLORE_STATEMENTS,
                        "section_comments": api.comments_say(db)[0] if has_comments else api.ASSERTED, "supervision_powers": api.SUPERVISION_SUGGESTED, "reporting_duties": api.REPORTING_SUGGESTED, "kor_duties": api.KOR_STATEMENTS,
                        **{name + mark: api.DUTIES_BY_KIND[kind][0] for name in ("duties", "document_duties") for kind, mark in duty_marks}},
@@ -555,6 +566,8 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         for name, only in (("changes.xml", False), *((("changes-with-forms.xml", True),) if has_forms else ())):
             (out / "feed" / name).write_text(feed.atom(db, site_url, only_with_forms=only), "utf-8")
             feeds.append(f"feed/{name}")
+    if kommune_borders is not None:
+        shutil.copyfile(kommune_borders, out / "data" / "kommunegrenser.json")
     (out / "_headers").write_text(HEADERS, "utf-8")
     if site is not None:
         from .portal import page
