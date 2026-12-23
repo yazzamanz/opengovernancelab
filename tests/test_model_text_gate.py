@@ -431,11 +431,14 @@ def test_the_command_runs_the_gate_and_the_guard(tmp_path: Path, monkeypatch, ca
     law_build(tmp_path, [draft(), draft(claim("X.", "prøveloven § 99"), id="d-2")])
     base = ["build", "--corpus-graph", str(tmp_path / "graph.json"), "--laws", str(tmp_path / "graph.json"), "--forskrifter", str(tmp_path / "graph.json"),
             "--out", str(tmp_path / "builds")]
-    for more, rows in (([], None), (["--model-drafts", str(tmp_path / "drafts.jsonl")], 1)):
+    (tmp_path / "more.jsonl").write_text(json.dumps(draft(id="d-3")), "utf-8")   # a second file is read as part of the first
+    one = ["--model-drafts", str(tmp_path / "drafts.jsonl")]
+    for more, rows in (([], None), (one, 1), ([*one, "--model-drafts", str(tmp_path / "more.jsonl")], 2)):
         assert main([*base, *more]) == 0
         made = json.loads(capsys.readouterr().out)
         manifest = json.loads((Path(made["folder"]) / "build.json").read_text("utf-8"))
         assert made["tables"].get("model_text") == rows
+        assert [i["name"] for i in manifest["inputs"]].count("model_drafts") == (1 if rows else 0)
         assert any(c["check"].startswith("model text: no table but model_text") for c in manifest["checks"])
 
 

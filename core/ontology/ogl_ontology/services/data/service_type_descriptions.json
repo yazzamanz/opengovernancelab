@@ -1,0 +1,1330 @@
+{
+ "about": "What each service type is, in two or three sentences (issue #450). First choice was SSB's description of the KOSTRA function, but SSB publishes none: Klass 277 (all versions), 842 and 851 and the metadata of StatBank table 12367, read 22 December 2026, hold the names of the functions and notes only on groups of functions. So source_type is 'law' where a section of a law or a central regulation says in its own words what the service gives or does: the quotes are copied from Lovdata's packs, and the build looks each one up in tonight's text and leaves out one that no longer stands there. It is 'model' only where the law just names the service or hands over the authority: the entry then names a draft in service_type_model_drafts.jsonl, which the build reads through --model-drafts and its gate. Which sentences were picked is the builder session's (AI) choice, not reviewed.",
+ "drafted": "2026-12-22",
+ "descriptions": {
+  "service_type:grunnskoleopplaering": {
+   "source_type": "law",
+   "passages": [
+    {
+     "ref": "LOV-2023-06-09-30 § 2-1",
+     "quotes": [
+      "Barn har rett til offentleg grunnskoleopplæring frå det året dei fyller seks år, til dei har avslutta det 10. trinnet."
+     ]
+    }
+   ]
+  },
+  "service_type:skolefritidsordning": {
+   "source_type": "law",
+   "passages": [
+    {
+     "ref": "LOV-2023-06-09-30 § 4-5",
+     "quotes": [
+      "Kommunen skal ha tilbod om skolefritidsordning før og etter skoletid for elevar på 1. til 4. trinn og for elevar med særlege behov på 1. til 7. trinn.",
+      "Kommunen skal leggje til rette for leik og kultur- og fritidsaktivitetar i skolefritidsordninga."
+     ]
+    }
+   ]
+  },
+  "service_type:leksehjelp": {
+   "source_type": "law",
+   "passages": [
+    {
+     "ref": "LOV-2023-06-09-30 § 4-4",
+     "quotes": [
+      "Kommunen skal ha tilbod om gratis leksehjelp til elevar i grunnskolen."
+     ]
+    }
+   ]
+  },
+  "service_type:skoleskyss": {
+   "source_type": "law",
+   "passages": [
+    {
+     "ref": "LOV-2023-06-09-30 § 4-1",
+     "quotes": [
+      "Elevar på 1. trinn har rett til gratis skyss dersom dei bur meir enn to kilometer frå skolen. Elevar på 2. til 10. trinn har rett til gratis skyss dersom dei bur meir enn fire kilometer frå skolen.",
+      "Elevar har rett til gratis skyss dersom ein del av vegen er særleg farleg eller vanskeleg."
+     ]
+    },
+    {
+     "ref": "LOV-2023-06-09-30 § 9-1",
+     "quotes": [
+      "Elevar har rett til gratis skyss eller full skyssgodtgjersle dersom dei bur meir enn seks kilometer frå skolen."
+     ]
+    }
+   ]
+  },
+  "service_type:individuelt-tilrettelagt-opplaering": {
+   "source_type": "law",
+   "passages": [
+    {
+     "ref": "LOV-2023-06-09-30 § 11-6",
+     "quotes": [
+      "Elevar har rett til individuelt tilrettelagd opplæring dersom dei treng det for å få tilfredsstillande utbytte av opplæringa."
+     ]
+    }
+   ]
+  },
+  "service_type:personlig-assistanse-og-tilrettelegging-i-skolen": {
+   "source_type": "law",
+   "passages": [
+    {
+     "ref": "LOV-2023-06-09-30 § 11-4",
+     "quotes": [
+      "Elevar har rett til den personlege assistansen dei treng for å kunne delta i opplæringa og få tilfredsstillande utbytte av ho."
+     ]
+    },
+    {
+     "ref": "LOV-2023-06-09-30 § 11-5",
+     "quotes": [
+      "Elevar har rett til dei tekniske hjelpemidla og den fysiske tilrettelegginga dei treng for å kunne delta i opplæringa og få tilfredsstillande utbytte av ho."
+     ]
+    }
+   ]
+  },
+  "service_type:saerskilt-spraakopplaering": {
+   "source_type": "law",
+   "passages": [
+    {
+     "ref": "LOV-2023-06-09-30 § 3-6",
+     "quotes": [
+      "Elevar med anna morsmål enn norsk og samisk har rett til særskild språkopplæring til dei kan norsk godt nok til å følgje den vanlege opplæringa. Særskild språkopplæring skal omfatte forsterka opplæring i norsk og, om det trengst, morsmålsopplæring, tospråkleg opplæring i fag eller begge delar."
+     ]
+    }
+   ]
+  },
+  "service_type:opplaering-i-samisk-kvensk-tegnspraak-punktskrift": {
+   "source_type": "law",
+   "passages": [
+    {
+     "ref": "LOV-2023-06-09-30 § 3-2",
+     "quotes": [
+      "Samiske elevar har rett til opplæring i anten nordsamisk, sørsamisk eller lulesamisk."
+     ]
+    },
+    {
+     "ref": "LOV-2023-06-09-30 § 3-3",
+     "quotes": [
+      "Elevar med kvensk/norskfinsk bakgrunn som går på grunnskolar i Troms og Finnmark, har rett til opplæring i kvensk eller finsk."
+     ]
+    },
+    {
+     "ref": "LOV-2023-06-09-30 § 3-4",
+     "quotes": [
+      "Elevar med høyrselshemming har rett til opplæring i og på norsk teiknspråk."
+     ]
+    },
+    {
+     "ref": "LOV-2023-06-09-30 § 3-5",
+     "quotes": [
+      "Elevar som er blinde eller sterkt svaksynte, har rett til nødvendig opplæring i punktskrift."
+     ]
+    }
+   ]
+  },
+  "service_type:pedagogisk-psykologisk-tjeneste": {
+   "source_type": "law",
+   "passages": [
+    {
+     "ref": "LOV-2023-06-09-30 § 11-13",
+     "quotes": [
+      "Den pedagogisk-psykologiske tenesta skal samarbeide med og støtte skolane i det førebyggjande arbeidet for å gi eit inkluderande opplæringstilbod til elevar som kan ha behov for tilrettelegging av opplæringa.",
+      "Der lova eller forskrift til lova krev sakkunnig vurdering, er det den pedagogisk-psykologiske tenesta som skal utarbeide vurderinga."
+     ]
+    }
+   ]
+  },
+  "service_type:opplaering-for-voksne-forberedende": {
+   "source_type": "law",
+   "passages": [
+    {
+     "ref": "LOV-2023-06-09-30 § 18-2",
+     "quotes": [
+      "Dei som treng førebuande opplæring i fag eller i grunnleggjande ferdigheiter, men ikkje lenger har rett til grunnskoleopplæring etter § 2-1 , har rett til førebuande opplæring for vaksne."
+     ]
+    }
+   ]
+  },
+  "service_type:kulturskole": {
+   "source_type": "law",
+   "passages": [
+    {
+     "ref": "LOV-2023-06-09-30 § 26-1",
+     "quotes": [
+      "Kommunen skal ha eit tilbod om kulturskole til barn og unge, organisert i tilknyting til skolen og kulturlivet."
+     ]
+    },
+    {
+     "ref": "LOV-2023-06-09-30 § 26-2",
+     "quotes": [
+      "Kulturskolen skal leggje til rette for at elevane får delta i ulike aktivitetar der dei får lære, oppleve, skape og formidle kulturelle og kunstnariske uttrykk, i eit trygt og godt skolemiljø."
+     ]
+    }
+   ]
+  },
+  "service_type:videregaaende-opplaering": {
+   "source_type": "law",
+   "passages": [
+    {
+     "ref": "LOV-2023-06-09-30 § 5-1",
+     "quotes": [
+      "Dei som har fullført grunnskolen eller tilsvarande opplæring, har rett til vidaregåande opplæring etter dette kapittelet."
+     ]
+    },
+    {
+     "ref": "LOV-2023-06-09-30 § 28-2",
+     "quotes": [
+      "Fylkeskommunen skal oppfylle retten til vidaregåande opplæring for dei som bur i fylket."
+     ]
+    }
+   ]
+  },
+  "service_type:laereplass-og-fagopplaering": {
+   "source_type": "law",
+   "passages": [
+    {
+     "ref": "LOV-2023-06-09-30 § 5-6",
+     "quotes": [
+      "Søkjarar som oppfyller vilkåra for å bli formidla til læretid i bedrift, har rett til læreplass."
+     ]
+    },
+    {
+     "ref": "LOV-2023-06-09-30 § 7-7",
+     "quotes": [
+      "Fylkeskommunen skal formidle søkjarar som oppfyller vilkåra til lærebedrifter."
+     ]
+    }
+   ]
+  },
+  "service_type:oppfolgingstjenesten": {
+   "source_type": "law",
+   "passages": [
+    {
+     "ref": "LOV-2023-06-09-30 § 9-4",
+     "quotes": [
+      "Oppfølgingstenesta skal sørgje for at dei som har rett til opplæring etter § 5-1 og ikkje er i opplæring eller arbeid, får tilbod om vidaregåande opplæring, andre kompetansefremjande tiltak eller arbeid. Ein er omfatta av tenesta fram til utgangen av det året ein fyller 24 år."
+     ]
+    }
+   ]
+  },
+  "service_type:videregaaende-opplaering-for-voksne": {
+   "source_type": "law",
+   "passages": [
+    {
+     "ref": "LOV-2023-06-09-30 § 18-3",
+     "quotes": [
+      "Dei som har fullført grunnskoleopplæring eller tilsvarande opplæring, men ikkje har studiekompetanse eller yrkeskompetanse frå vidaregåande opplæring, har rett til vidaregåande opplæring for vaksne frå det skoleåret som tar til det året dei fyller 19 år."
+     ]
+    }
+   ]
+  },
+  "service_type:opplaering-i-institusjon-og-fengsel": {
+   "source_type": "law",
+   "passages": [
+    {
+     "ref": "LOV-2023-06-09-30 § 28-3",
+     "quotes": [
+      "Fylkeskommunen skal oppfylle retten til grunnskoleopplæring, førebuande opplæring for vaksne og vidaregåande opplæring for dei som bur i barnevernsinstitusjonar i fylket."
+     ]
+    },
+    {
+     "ref": "LOV-2023-06-09-30 § 28-4",
+     "quotes": [
+      "Fylkeskommunen skal oppfylle retten til grunnskoleopplæring, førebuande opplæring for vaksne og vidaregåande opplæring for dei som er innlagde i helseinstitusjonar i fylket."
+     ]
+    },
+    {
+     "ref": "LOV-2023-06-09-30 § 28-5",
+     "quotes": [
+      "Fylkeskommunen skal oppfylle retten til grunnskoleopplæring, førebuande opplæring for vaksne og vidaregåande opplæring for innsette i fengsel i fylket."
+     ]
+    }
+   ]
+  },
+  "service_type:barnehageplass": {
+   "source_type": "law",
+   "passages": [
+    {
+     "ref": "LOV-2005-06-17-64 § 1",
+     "quotes": [
+      "Barnehagen skal i samarbeid og forståelse med hjemmet ivareta barnas behov for omsorg og lek, og fremme læring og danning som grunnlag for allsidig utvikling."
+     ]
+    },
+    {
+     "ref": "LOV-2005-06-17-64 § 16",
+     "quotes": [
+      "Barn som fyller ett år senest innen utgangen av august det året det søkes om barnehageplass, har etter søknad rett til å få plass i barnehage fra august i samsvar med denne loven med forskrifter.",
+      "Barnet har rett til plass i barnehage i den kommunen der det er bosatt."
+     ]
+    }
+   ]
+  },
+  "service_type:spesialpedagogisk-hjelp-foer-skolealder": {
+   "source_type": "law",
+   "passages": [
+    {
+     "ref": "LOV-2005-06-17-64 § 31",
+     "quotes": [
+      "Barn under opplæringspliktig alder har rett til spesialpedagogisk hjelp dersom de har særlige behov for det. Dette gjelder uavhengig av om de går i barnehage.",
+      "Formålet med spesialpedagogisk hjelp er å gi barn tidlig hjelp og støtte i utvikling og læring av for eksempel språklige og sosiale ferdigheter."
+     ]
+    },
+    {
+     "ref": "LOV-2005-06-17-64 § 38",
+     "quotes": [
+      "Barn under opplæringspliktig alder som har tegnspråk som førstespråk, eller som etter en sakkyndig vurdering har behov for tegnspråkopplæring, har rett til slik opplæring."
+     ]
+    },
+    {
+     "ref": "LOV-2005-06-17-64 § 36",
+     "quotes": [
+      "Dersom gratis skyss er nødvendig for at barnet skal kunne motta spesialpedagogisk hjelp, har barnet rett til slik skyss."
+     ]
+    }
+   ]
+  },
+  "service_type:tilrettelegging-barnehage-nedsatt-funksjonsevne": {
+   "source_type": "law",
+   "passages": [
+    {
+     "ref": "LOV-2005-06-17-64 § 37",
+     "quotes": [
+      "Kommunen skal sikre at barn med nedsatt funksjonsevne får et egnet individuelt tilrettelagt barnehagetilbud."
+     ]
+    }
+   ]
+  },
+  "service_type:helsestasjon-og-skolehelsetjeneste": {
+   "source_type": "law",
+   "passages": [
+    {
+     "ref": "FOR-2018-10-19-1584 § 5",
+     "quotes": [
+      "Tilbudet til gravide, nyfødte, barselkvinner og deres partnere og barn og ungdom 0–20 år i helsestasjonstjenesten skal inneholde:",
+      "svangerskaps- og barselomsorg og annen helseundersøkelse, rådgivning, oppfølgning og henvisning ved behov,"
+     ]
+    },
+    {
+     "ref": "FOR-2018-10-19-1584 § 6",
+     "quotes": [
+      "Tilbudet til barn og unge i skolehelsetjenesten skal inneholde:",
+      "helseopplysning, helseundersøkelser av enkeltelever, veiledning og rådgivning med oppfølging og henvisning ved behov,"
+     ]
+    }
+   ]
+  },
+  "service_type:fastlege": {
+   "source_type": "law",
+   "passages": [
+    {
+     "ref": "LOV-1999-07-02-63 § 2-1c",
+     "quotes": [
+      "Enhver som er bosatt i en norsk kommune, har rett til å stå på liste hos lege med fastlegeavtale."
+     ]
+    },
+    {
+     "ref": "FOR-2025-12-02-2405 § 21",
+     "quotes": [
+      "Fastlegen skal yte alle allmennlegeoppgaver innen somatikk, psykisk helse og rus for innbyggerne på listen dersom ikke annet er presisert i lov eller forskrift."
+     ]
+    }
+   ]
+  },
+  "service_type:legevakt-og-oyeblikkelig-hjelp": {
+   "source_type": "law",
+   "passages": [
+    {
+     "ref": "LOV-2011-06-24-30 § 3-5",
+     "quotes": [
+      "Kommunen skal straks tilby eller yte helse- og omsorgstjenester til den enkelte når det må antas at den hjelp kommunen kan gi er påtrengende nødvendig.",
+      "Kommunen skal sørge for tilbud om døgnopphold for helse- og omsorgstjenester til pasienter og brukere med behov for øyeblikkelig hjelp."
+     ]
+    },
+    {
+     "ref": "FOR-2015-03-20-231 § 6",
+     "quotes": [
+      "Kommunen skal tilby legevaktordning som sikrer befolkningens behov for øyeblikkelig hjelp, og må sørge for at minst en lege er tilgjengelig for legevakt hele døgnet."
+     ]
+    }
+   ]
+  },
+  "service_type:helse-og-omsorgstjenester-i-hjemmet": {
+   "source_type": "model",
+   "draft": "description-helse-og-omsorgstjenester-i-hjemmet"
+  },
+  "service_type:plass-i-sykehjem": {
+   "source_type": "law",
+   "passages": [
+    {
+     "ref": "LOV-2011-06-24-30 § 3-2a",
+     "quotes": [
+      "Kommunen skal tilby opphold i sykehjem eller tilsvarende bolig særskilt tilrettelagt for heldøgns tjenester dersom dette etter en helse- og omsorgsfaglig vurdering er det eneste tilbudet som kan sikre pasienten eller brukeren nødvendige og forsvarlige helse- og omsorgstjenester."
+     ]
+    }
+   ]
+  },
+  "service_type:brukerstyrt-personlig-assistanse": {
+   "source_type": "model",
+   "draft": "description-brukerstyrt-personlig-assistanse"
+  },
+  "service_type:stoette-til-paaroerende": {
+   "source_type": "law",
+   "passages": [
+    {
+     "ref": "LOV-2011-06-24-30 § 3-6",
+     "quotes": [
+      "Til personer med særlig tyngende omsorgsarbeid skal kommunen tilby nødvendig pårørendestøtte blant annet i form av:",
+      "opplæring og veiledning",
+      "avlastningstiltak",
+      "omsorgsstønad"
+     ]
+    }
+   ]
+  },
+  "service_type:habilitering-og-rehabilitering": {
+   "source_type": "law",
+   "passages": [
+    {
+     "ref": "FOR-2011-12-16-1256 § 3",
+     "quotes": [
+      "Habilitering og rehabilitering er målrettede samarbeidsprosesser på ulike arenaer mellom pasient, bruker, pårørende og tjenesteytere.",
+      "Formålet er at den enkelte pasient og bruker, som har eller står i fare for å få begrensninger i sin fysiske, psykiske, kognitive eller sosiale funksjonsevne, skal gis mulighet til å oppnå best mulig funksjons- og mestringsevne, selvstendighet og deltagelse i utdanning og arbeidsliv, sosialt og i samfunnet."
+     ]
+    }
+   ]
+  },
+  "service_type:stoettekontakt": {
+   "source_type": "model",
+   "draft": "description-stoettekontakt"
+  },
+  "service_type:dagaktivitetstilbud-demens": {
+   "source_type": "model",
+   "draft": "description-dagaktivitetstilbud-demens"
+  },
+  "service_type:psykososial-beredskap-og-oppfoelging": {
+   "source_type": "model",
+   "draft": "description-psykososial-beredskap-og-oppfoelging"
+  },
+  "service_type:individuell-plan-og-koordinator": {
+   "source_type": "law",
+   "passages": [
+    {
+     "ref": "LOV-2011-06-24-30 § 7-1",
+     "quotes": [
+      "Kommunen skal utarbeide en individuell plan for pasienter og brukere med behov for langvarige og koordinerte tjenester etter loven her."
+     ]
+    },
+    {
+     "ref": "LOV-2011-06-24-30 § 7-2",
+     "quotes": [
+      "Koordinatoren skal sørge for nødvendig oppfølging av den enkelte pasient eller bruker, samt sikre samordning av tjenestetilbudet og fremdrift i arbeidet med individuell plan."
+     ]
+    },
+    {
+     "ref": "LOV-2011-06-24-30 § 7-2a",
+     "quotes": [
+      "For familier som har eller venter barn med alvorlig sykdom, skade eller nedsatt funksjonsevne, og som vil ha behov for langvarige og sammensatte eller koordinerte helse- og omsorgstjenester og andre velferdstjenester, skal kommunen oppnevne en barnekoordinator dersom foreldrene eller den som samtykker på vegne av barnet, ønsker dette."
+     ]
+    }
+   ]
+  },
+  "service_type:vaksinasjon-og-smittevern": {
+   "source_type": "law",
+   "passages": [
+    {
+     "ref": "LOV-1994-08-05-55 § 7-1",
+     "quotes": [
+      "Kommunen skal sørge for at alle som bor eller midlertidig oppholder seg i kommunen med hensyn til smittsom sykdom er sikret nødvendige forebyggende tiltak, undersøkelsesmuligheter, behandling og pleie utenfor institusjon og pleie i sykehjem eller annen kommunal helseinstitusjon."
+     ]
+    },
+    {
+     "ref": "LOV-1994-08-05-55 § 3-8",
+     "quotes": [
+      "Departementet skal fastlegge et nasjonalt program for vaksinering mot smittsomme sykdommer. Kommunen skal tilby befolkningen dette programmet."
+     ]
+    }
+   ]
+  },
+  "service_type:tannhelsetjeneste": {
+   "source_type": "law",
+   "passages": [
+    {
+     "ref": "LOV-1983-06-03-54 § 1-2",
+     "quotes": [
+      "Fylkeskommunen skal fremme tannhelsen i befolkningen og ved sin tannhelsetjeneste sørge for nødvendig forebyggelse og behandling."
+     ]
+    },
+    {
+     "ref": "LOV-1983-06-03-54 § 1-1",
+     "quotes": [
+      "Fylkeskommunen skal sørge for at tannhelsetjenester, herunder spesialisttjenester, i rimelig grad er tilgjengelige for alle som bor eller midlertidig oppholder seg i fylket."
+     ]
+    }
+   ]
+  },
+  "service_type:krisesenter": {
+   "source_type": "law",
+   "passages": [
+    {
+     "ref": "LOV-2009-06-19-44 § 2",
+     "quotes": [
+      "Kommunen skal sørgje for eit krisesentertilbod som skal kunne nyttast av personar som er utsette for vald eller truslar om vald i nære relasjonar, og som har behov for rådgjeving eller eit trygt og mellombels butilbod.",
+      "Tilbodet skal gi brukarane støtte, rettleiing og hjelp til å ta kontakt med andre delar av tenesteapparatet."
+     ]
+    }
+   ]
+  },
+  "service_type:oekonomisk-stoenad": {
+   "source_type": "law",
+   "passages": [
+    {
+     "ref": "LOV-2009-12-18-131 § 18",
+     "quotes": [
+      "De som ikke kan sørge for sitt livsopphold gjennom arbeid eller ved å gjøre gjeldende økonomiske rettigheter, har krav på økonomisk stønad.",
+      "Stønaden bør ta sikte på å gjøre vedkommende selvhjulpen."
+     ]
+    }
+   ]
+  },
+  "service_type:opplysning-raad-og-veiledning": {
+   "source_type": "law",
+   "passages": [
+    {
+     "ref": "LOV-2009-12-18-131 § 17",
+     "quotes": [
+      "Kommunen skal gi opplysning, råd og veiledning som kan bidra til å løse eller forebygge sosiale problemer."
+     ]
+    }
+   ]
+  },
+  "service_type:midlertidig-botilbud": {
+   "source_type": "law",
+   "passages": [
+    {
+     "ref": "LOV-2009-12-18-131 § 27",
+     "quotes": [
+      "Kommunen er forpliktet til å finne midlertidig botilbud for dem som ikke klarer det selv."
+     ]
+    }
+   ]
+  },
+  "service_type:bistand-til-bolig": {
+   "source_type": "law",
+   "passages": [
+    {
+     "ref": "LOV-2022-12-20-121 § 6",
+     "quotes": [
+      "Kommunen skal gi individuelt tilpasset bistand til vanskeligstilte på boligmarkedet.",
+      "Bistanden kan blant annet gå ut på å gi råd og veiledning om økonomi, bomestring, statlige og kommunale tjenestetilbud eller andre forhold av betydning for bosituasjonen. Kommunen kan også gi praktisk bistand, slik som hjelp til å søke støtte-, låne- og tilskuddsordninger eller kommunalt disponert bolig, bistand i en konkret kjøps- eller leieprosess eller bistand til å forebygge utkastelse."
+     ]
+    }
+   ]
+  },
+  "service_type:kvalifiseringsprogram": {
+   "source_type": "law",
+   "passages": [
+    {
+     "ref": "LOV-2009-12-18-131 § 30",
+     "quotes": [
+      "Innholdet i kvalifiseringsprogrammet skal tilpasses den enkeltes behov og forutsetninger. Den vesentlige delen av programmet skal bestå av tiltak som direkte forventes å styrke deltakers muligheter for overgang til arbeid etter endt program."
+     ]
+    },
+    {
+     "ref": "LOV-2009-12-18-131 § 35",
+     "quotes": [
+      "For den tiden en person deltar i kvalifiseringsprogram, har vedkommende rett til kvalifiseringsstønad."
+     ]
+    }
+   ]
+  },
+  "service_type:introduksjonsprogram": {
+   "source_type": "law",
+   "passages": [
+    {
+     "ref": "LOV-2020-11-06-127 § 14a",
+     "quotes": [
+      "Introduksjonsprogrammet skal minst inneholde:",
+      "arbeids- eller utdanningsrettede elementer",
+      "opplæring i norsk",
+      "opplæring i samfunnskunnskap",
+      "kurs i livsmestring."
+     ]
+    },
+    {
+     "ref": "LOV-2020-11-06-127 § 19",
+     "quotes": [
+      "Deltagere i introduksjonsprogram har rett til introduksjonsstønad."
+     ]
+    }
+   ]
+  },
+  "service_type:opplaering-i-norsk-og-samfunnskunnskap": {
+   "source_type": "law",
+   "passages": [
+    {
+     "ref": "LOV-2020-11-06-127 § 1",
+     "quotes": [
+      "Loven skal bidra til at innvandrere får gode norskkunnskaper, kunnskap om norsk samfunnsliv, formelle kvalifikasjoner og en stabil tilknytning til arbeidslivet."
+     ]
+    },
+    {
+     "ref": "LOV-2020-11-06-127 § 26",
+     "quotes": [
+      "Innvandrere mellom 18 og 67 år som har fått innvilget en oppholdstillatelse som nevnt i § 27 har rett og plikt til å delta i opplæring i norsk og samfunnskunnskap."
+     ]
+    }
+   ]
+  },
+  "service_type:kompetansekartlegging-og-karriereveiledning": {
+   "source_type": "law",
+   "passages": [
+    {
+     "ref": "LOV-2020-11-06-127 § 10",
+     "quotes": [
+      "Kartleggingen skal minst omfatte hvilke språkkunnskaper og hvilken utdanning, arbeidserfaring og annen relevant kompetanse personen har."
+     ]
+    },
+    {
+     "ref": "LOV-2020-11-06-127 § 11",
+     "quotes": [
+      "Karriereveiledningen skal bidra til at den enkelte kan ta informerte valg om arbeid og utdanning og til at introduksjonsprogrammet blir tilpasset den enkeltes behov."
+     ]
+    }
+   ]
+  },
+  "service_type:barnevernstiltak": {
+   "source_type": "law",
+   "passages": [
+    {
+     "ref": "LOV-2021-06-18-97 § 1-1",
+     "quotes": [
+      "Loven skal sikre at barn og unge som lever under forhold som kan skade deres helse og utvikling, får nødvendig hjelp, omsorg og beskyttelse til rett tid."
+     ]
+    },
+    {
+     "ref": "LOV-2021-06-18-97 § 1-6",
+     "quotes": [
+      "Barn har rett til nødvendige barnevernstiltak når vilkårene for tiltak er oppfylt."
+     ]
+    }
+   ]
+  },
+  "service_type:folkebibliotek": {
+   "source_type": "law",
+   "passages": [
+    {
+     "ref": "LOV-1985-12-20-108 § 1",
+     "quotes": [
+      "Folkebibliotekene skal ha til oppgave å fremme opplysning, utdanning og annen kulturell virksomhet, gjennom aktiv formidling og ved å stille bøker og andre medier gratis til disposisjon for alle som bor i landet.",
+      "Folkebibliotekene skal være en uavhengig møteplass og arena for offentlig samtale og debatt."
+     ]
+    }
+   ]
+  },
+  "service_type:vigsel": {
+   "source_type": "law",
+   "passages": [
+    {
+     "ref": "LOV-1991-07-04-47 § 12a",
+     "quotes": [
+      "Kommunen skal ha et tilbud om vigsel for kommunens innbyggere og personer som ikke er bosatt i Norge, men som fyller vilkårene for å inngå ekteskap i Norge etter kapittel 1 ."
+     ]
+    }
+   ]
+  },
+  "service_type:gravferd-og-fri-grav": {
+   "source_type": "law",
+   "passages": [
+    {
+     "ref": "LOV-1996-06-07-32 § 6",
+     "quotes": [
+      "Avdøde personer som ved dødsfallet hadde bopel i kommunen har rett til fri grav på gravplass her."
+     ]
+    },
+    {
+     "ref": "LOV-1996-06-07-32 § 9",
+     "quotes": [
+      "Dersom ingen sørger for gravferd, skal denne besørges av kommunen hvor avdøde hadde bopel ved dødsfallet, eller om avdøde ikke hadde bopel her i landet, av den kommunen hvor dødsfallet fant sted."
+     ]
+    }
+   ]
+  },
+  "service_type:vann-og-avloep": {
+   "source_type": "law",
+   "passages": [
+    {
+     "ref": "LOV-2025-06-06-26 § 7",
+     "quotes": [
+      "Kommunen har plikt til å levere drikkevatn til eigedomar som har tilknyting til eit kommunalt vassanlegg."
+     ]
+    },
+    {
+     "ref": "LOV-2025-06-06-26 § 8",
+     "quotes": [
+      "Kommunen har plikt til å ta imot sanitært avløpsvatn frå eigedomar som har tilknyting til eit kommunalt avløpsanlegg."
+     ]
+    }
+   ]
+  },
+  "service_type:husholdningsavfall-og-slam": {
+   "source_type": "law",
+   "passages": [
+    {
+     "ref": "LOV-1981-03-13-6 § 30",
+     "quotes": [
+      "Kommunen skal sørge for innsamling av husholdningsavfall."
+     ]
+    },
+    {
+     "ref": "LOV-1981-03-13-6 § 26",
+     "quotes": [
+      "Kommunen skal sørge for tømming av mindre renseinnretninger som slamavskillere og samlekummer for avslamming av sanitært avløpsvann og overvann."
+     ]
+    }
+   ]
+  },
+  "service_type:brannvesen-og-feiing": {
+   "source_type": "law",
+   "passages": [
+    {
+     "ref": "LOV-2002-06-14-20 § 11",
+     "quotes": [
+      "Brannvesenet skal:",
+      "gjennomføre brannforebyggende tilsyn",
+      "være innsatsstyrke ved brann",
+      "sørge for feiing og tilsyn med fyringsanlegg."
+     ]
+    }
+   ]
+  },
+  "service_type:kommunale-veier": {
+   "source_type": "law",
+   "passages": [
+    {
+     "ref": "LOV-1963-06-21-23 § 1",
+     "quotes": [
+      "Offentlig veg er veg eller gate som er open for allmenn ferdsel og som blir halden ved like av stat, fylkeskommune eller kommune etter reglane i kap. IV ."
+     ]
+    },
+    {
+     "ref": "LOV-1963-06-21-23 § 9",
+     "quotes": [
+      "Vegstyremakt for kommunale vegar er kommunen."
+     ]
+    }
+   ]
+  },
+  "service_type:tjenester-til-personer-med-rusmiddelproblemer": {
+   "source_type": "model",
+   "draft": "description-tjenester-til-personer-med-rusmiddelproblemer"
+  },
+  "service_type:kommunal-planlegging": {
+   "source_type": "law",
+   "passages": [
+    {
+     "ref": "LOV-2008-06-27-71 § 3-3",
+     "quotes": [
+      "Kommunal planlegging har til formål å legge til rette for utvikling og samordnet oppgaveløsning i kommunen gjennom forvaltning av arealene og naturressursene i kommunen, og ved å gi grunnlag for gjennomføring av kommunal, regional, statlig og privat virksomhet."
+     ]
+    },
+    {
+     "ref": "LOV-2008-06-27-71 § 12-1",
+     "quotes": [
+      "Reguleringsplan er et arealplankart med tilhørende bestemmelser som angir bruk, vern og utforming av arealer og fysiske omgivelser."
+     ]
+    },
+    {
+     "ref": "LOV-2008-06-27-71 § 5-1",
+     "quotes": [
+      "Enhver som fremmer planforslag, skal legge til rette for medvirkning."
+     ]
+    }
+   ]
+  },
+  "service_type:byggesaksbehandling": {
+   "source_type": "law",
+   "passages": [
+    {
+     "ref": "LOV-2008-06-27-71 § 1-1",
+     "quotes": [
+      "Byggesaksbehandling etter loven skal sikre at tiltak blir i samsvar med lov, forskrift og planvedtak."
+     ]
+    },
+    {
+     "ref": "LOV-2008-06-27-71 § 21-4",
+     "quotes": [
+      "Når søknaden er fullstendig, skal kommunen snarest mulig og senest innen den frist som framgår av § 21-7 , gi tillatelse dersom tiltaket ikke er i strid med bestemmelser gitt i eller i medhold av denne loven."
+     ]
+    }
+   ]
+  },
+  "service_type:seksjonering": {
+   "source_type": "law",
+   "passages": [
+    {
+     "ref": "LOV-2017-06-16-65 § 4",
+     "quotes": [
+      "eierseksjon: eierandel i en bebygd eller planlagt bebygd og seksjonert eiendom, med enerett for eieren til å bruke en bestemt bruksenhet i eiendommen."
+     ]
+    },
+    {
+     "ref": "LOV-2017-06-16-65 § 11",
+     "quotes": [
+      "Hjemmelshaver til eiendommen kan søke om seksjonering."
+     ]
+    }
+   ]
+  },
+  "service_type:oppmaalingsforretning-og-matrikkelfoering": {
+   "source_type": "law",
+   "passages": [
+    {
+     "ref": "LOV-2005-06-17-101 § 1",
+     "quotes": [
+      "Lova skal sikre tilgang til viktige eigedomsopplysningar, ved at det blir ført eit einsarta og påliteleg register (matrikkelen) over alle faste eigedommar i landet, og at grenser og eigedomsforhold blir klarlagde."
+     ]
+    },
+    {
+     "ref": "LOV-2005-06-17-101 § 5a",
+     "quotes": [
+      "Kommunen er lokal matrikkelstyresmakt, og har under dette ansvaret for å utføre oppmålingsforretningar og føre matrikkelen i kommunen."
+     ]
+    }
+   ]
+  },
+  "service_type:offentlig-kartgrunnlag": {
+   "source_type": "law",
+   "passages": [
+    {
+     "ref": "LOV-2008-06-27-71 § 2-1",
+     "quotes": [
+      "Kommunen skal sørge for at det foreligger et oppdatert offentlig kartgrunnlag for de formål som omhandles i loven.",
+      "Kartgrunnlaget skal også kunne nyttes til andre offentlige og private formål."
+     ]
+    }
+   ]
+  },
+  "service_type:landbruksforvaltning": {
+   "source_type": "model",
+   "draft": "description-landbruksforvaltning"
+  },
+  "service_type:tilrettelegging-for-kulturliv": {
+   "source_type": "law",
+   "passages": [
+    {
+     "ref": "LOV-2007-06-29-89 § 4",
+     "quotes": [
+      "Fylkeskommunen og kommunen skal syta for økonomiske, organisatoriske, informerande og andre relevante verkemiddel og tiltak som fremjar og legg til rette for eit breitt spekter av kulturverksemd regionalt og lokalt."
+     ]
+    }
+   ]
+  },
+  "service_type:tilrettelegging-for-friluftsliv": {
+   "source_type": "law",
+   "passages": [
+    {
+     "ref": "LOV-1957-06-28-16 § 22",
+     "quotes": [
+      "Kommunen, fylkeskommunen og statsforvalteren skal arbeide for å fremme friluftsformål innen sitt område."
+     ]
+    },
+    {
+     "ref": "LOV-1957-06-28-16 § 35",
+     "quotes": [
+      "Kommunen kan varde og merke opp ruter og turstier i utmark, og den kan på bestemte steder bygge klopper eller bruer og sette i verk andre tiltak for å lette ferdselen langs ruter og turstier i utmark."
+     ]
+    }
+   ]
+  },
+  "service_type:serveringsbevilling": {
+   "source_type": "law",
+   "passages": [
+    {
+     "ref": "LOV-1997-06-13-55 § 3",
+     "quotes": [
+      "Den som vil gjøre seg næring av å drive serveringssted må ha serveringsbevilling gitt av kommunen."
+     ]
+    },
+    {
+     "ref": "LOV-1997-06-13-55 § 2",
+     "quotes": [
+      "Loven gjelder etablering og drift av alle serveringssteder der det foregår servering av mat og/eller drikke og hvor forholdene ligger til rette for fortæring på stedet."
+     ]
+    }
+   ]
+  },
+  "service_type:salgsbevilling-for-alkohol": {
+   "source_type": "law",
+   "passages": [
+    {
+     "ref": "LOV-1989-06-02-27 § 1-7",
+     "quotes": [
+      "Bevilling for salg og skjenking gis av kommunen med mindre det gis statlig bevilling etter kapittel 5 ."
+     ]
+    },
+    {
+     "ref": "LOV-1989-06-02-27 § 1-4",
+     "quotes": [
+      "Med salg forstås overdragelse av alkoholholdig drikk til forbruker mot vederlag for drikking utenfor salgsstedet."
+     ]
+    }
+   ]
+  },
+  "service_type:skjenkebevilling": {
+   "source_type": "law",
+   "passages": [
+    {
+     "ref": "LOV-1989-06-02-27 § 1-7",
+     "quotes": [
+      "Bevilling for salg og skjenking gis av kommunen med mindre det gis statlig bevilling etter kapittel 5 ."
+     ]
+    },
+    {
+     "ref": "LOV-1989-06-02-27 § 1-4",
+     "quotes": [
+      "Med skjenking forstås salg for drikking på stedet."
+     ]
+    },
+    {
+     "ref": "LOV-1989-06-02-27 § 4-2",
+     "quotes": [
+      "Bevillingen kan være alminnelig eller bare gjelde skjenking til deltakere i sluttet selskap."
+     ]
+    }
+   ]
+  },
+  "service_type:kontroll-med-salg-og-skjenking-av-alkohol": {
+   "source_type": "law",
+   "passages": [
+    {
+     "ref": "LOV-1989-06-02-27 § 1-9",
+     "quotes": [
+      "Kontroll med utøvelsen av kommunal bevilling til skjenking av alkoholholdig drikk, kommunal bevilling til salg av alkoholholdig drikk utenom Vinmonopolet og statlig bevilling etter § 5-3 første ledd tilligger kommunen.",
+      "Bevillingsmyndigheten kan når som helst kreve tilgang til salgs- og skjenkestedets lokaler og regnskaper, herunder kreve å få nødvendige opplysninger om regnskap og drift fra bevillingshaver."
+     ]
+    }
+   ]
+  },
+  "service_type:tilsyn-med-salg-av-tobakk": {
+   "source_type": "law",
+   "passages": [
+    {
+     "ref": "FOR-2017-09-21-1446 § 25",
+     "quotes": [
+      "Kommunen har ansvar for tilsyn med registrerte salgssteder for salg av tobakksvarer og tobakkssurrogater til forbruker."
+     ]
+    },
+    {
+     "ref": "LOV-1973-03-09-14 § 1",
+     "quotes": [
+      "Formålet med denne lov er å begrense de helseskader som bruk av tobakksvarer medfører gjennom å redusere forbruket og på sikt bidra til å oppnå et tobakksfritt samfunn."
+     ]
+    }
+   ]
+  },
+  "service_type:parkeringstillatelse-for-forflytningshemmede": {
+   "source_type": "law",
+   "passages": [
+    {
+     "ref": "FOR-2016-03-18-264 § 1",
+     "quotes": [
+      "Formålet med denne forskriften er å gi forflytningshemmede med et reelt behov for parkeringslette et tilgjengelig parkeringstilbud."
+     ]
+    },
+    {
+     "ref": "FOR-2016-03-18-264 § 2",
+     "quotes": [
+      "Parkeringstillatelse for forflytningshemmede gir, i samband med transport av den som har fått tillatelsen, adgang til å parkere motorvogn i hele landet:",
+      "på parkeringsplass reservert for forflytningshemmede angitt ved offentlig trafikkskilt,",
+      "på avgiftsbelagt kommunal parkeringsplass uten at avgift betales,"
+     ]
+    }
+   ]
+  },
+  "service_type:klage-paa-parkeringsgebyr": {
+   "source_type": "law",
+   "passages": [
+    {
+     "ref": "FOR-2016-03-18-261 § 7",
+     "quotes": [
+      "Ilagt gebyr kan påklages innen tre uker etter ileggelsen.",
+      "Klagen skal sendes kommunen der gebyret er ilagt.",
+      "Kommunen/politiet behandler klagen, og gir skriftlig begrunnelse dersom klageren ikke får medhold."
+     ]
+    }
+   ]
+  },
+  "service_type:tillatelse-til-motorferdsel-i-utmark": {
+   "source_type": "law",
+   "passages": [
+    {
+     "ref": "LOV-1977-06-10-82 § 1",
+     "quotes": [
+      "Formålet med denne lov er ut fra et samfunnsmessig helhetssyn å regulere motorferdselen i utmark og vassdrag med sikte på å verne om naturmiljøet og fremme trivselen."
+     ]
+    },
+    {
+     "ref": "LOV-1977-06-10-82 § 6",
+     "quotes": [
+      "Når særlige grunner foreligger, kan kommunen gi tillatelse til bruk av motorfartøy eller luftfartøy som ellers ikke kan finne sted etter denne lov eller med hjemmel i loven."
+     ]
+    },
+    {
+     "ref": "FOR-1988-05-15-356 § 6",
+     "quotes": [
+      "I unntakstilfelle kan kommunen etter skriftlig søknad gi tillatelse til kjøring utover § 2 – § 5 , dersom søkeren påviser et særlig behov som ikke knytter seg til turkjøring, og som ikke kan dekkes på annen måte."
+     ]
+    }
+   ]
+  },
+  "service_type:egenerklaering-om-konsesjonsfrihet": {
+   "source_type": "model",
+   "draft": "description-egenerklaering-om-konsesjonsfrihet"
+  },
+  "service_type:fritak-fra-boplikt-og-driveplikt": {
+   "source_type": "model",
+   "draft": "description-fritak-fra-boplikt-og-driveplikt"
+  },
+  "service_type:fritak-fra-norskopplaering": {
+   "source_type": "law",
+   "passages": [
+    {
+     "ref": "LOV-2020-11-06-127 § 29",
+     "quotes": [
+      "Personer som kan dokumentere et minimum av kunnskaper i norsk eller samisk kan etter søknad fritas fra plikten til å delta i opplæring i norsk. Personer som kan dokumentere et minimum av kunnskaper om det norske samfunnet kan etter søknad fritas fra plikten til å delta i opplæring i samfunnskunnskap.",
+      "Det kan gis fritak dersom det foreligger særlige helsemessige eller andre tungtveiende årsaker som hindrer deltagelse i opplæringen."
+     ]
+    }
+   ]
+  },
+  "service_type:permisjon-fra-grunnskolen": {
+   "source_type": "law",
+   "passages": [
+    {
+     "ref": "LOV-2023-06-09-30 § 2-2",
+     "quotes": [
+      "Kommunen kan gi ein elev permisjon frå skolen dersom eleven får ei opplæring som samla sett er forsvarleg."
+     ]
+    }
+   ]
+  },
+  "service_type:utsatt-eller-tidlig-skolestart": {
+   "source_type": "law",
+   "passages": [
+    {
+     "ref": "LOV-2023-06-09-30 § 2-4",
+     "quotes": [
+      "Kommunen skal la eit barn byrje på skolen det året barnet fyller sju år, dersom foreldra søkjer om det eller samtykkjer og det etter ei sakkunnig vurdering er tvil om at barnet er komme langt nok i utviklinga si til at det bør byrje på skolen det året barnet fyller seks år.",
+      "Kommunen kan la eit barn byrje på skolen det året barnet fyller fem år, dersom foreldra søkjer om det eller samtykkjer og ei sakkunnig vurdering viser at det er forsvarleg."
+     ]
+    }
+   ]
+  },
+  "service_type:skoleplass-og-skolebytte": {
+   "source_type": "law",
+   "passages": [
+    {
+     "ref": "LOV-2023-06-09-30 § 2-6",
+     "quotes": [
+      "Elevane har rett til å gå på ein skole i nærmiljøet.",
+      "Etter søknad kan eleven takast inn på ein annan skole enn den eleven har rett til å gå på."
+     ]
+    }
+   ]
+  },
+  "service_type:tilsyn-med-hjemmeundervisning": {
+   "source_type": "law",
+   "passages": [
+    {
+     "ref": "LOV-2023-06-09-30 § 22-5",
+     "quotes": [
+      "Foreldre har plikt til å melde frå til kommunen dersom dei skal gi barna privat grunnskoleopplæring i heimen.",
+      "Kommunen skal føre tilsyn med at den private grunnskoleopplæringa i heimen oppfyller krava i andre ledd."
+     ]
+    }
+   ]
+  },
+  "service_type:trygt-og-godt-skolemiljoe": {
+   "source_type": "law",
+   "passages": [
+    {
+     "ref": "LOV-2023-06-09-30 § 12-2",
+     "quotes": [
+      "Alle elevar har rett til eit trygt og godt skolemiljø som fremjar helse, inkludering, trivsel og læring."
+     ]
+    },
+    {
+     "ref": "LOV-2023-06-09-30 § 12-4",
+     "quotes": [
+      "Skolen skal snarast undersøkje saka og rette opp situasjonen med eigna tiltak."
+     ]
+    }
+   ]
+  },
+  "service_type:klage-paa-karakter": {
+   "source_type": "law",
+   "passages": [
+    {
+     "ref": "FOR-2024-06-03-900 § 10-3",
+     "quotes": [
+      "Dei som har klagerett, kan innanfor klagefristen krevje skriftleg grunngiving for standpunktkarakterar, vedtak om ikkje å fastsetje standpunktkarakter i fag og karakter på fag- eller sveineprøve, praksisbrevprøve eller kompetanseprøve."
+     ]
+    },
+    {
+     "ref": "FOR-2024-06-03-900 § 10-4",
+     "quotes": [
+      "Elevar kan klage på korleis standpunktkarakteren i eit fag er fastsett."
+     ]
+    }
+   ]
+  },
+  "service_type:vitnemaal-og-foering-av-fravaer": {
+   "source_type": "law",
+   "passages": [
+    {
+     "ref": "FOR-2024-06-03-900 § 9-43",
+     "quotes": [
+      "Alle elevar skal få vitnemål når dei har fullført grunnskoleopplæringa. Vitnemålet skal innehalde standpunktkarakterar, eksamenskarakterar og opplysningar om fråvær."
+     ]
+    },
+    {
+     "ref": "FOR-2024-06-03-900 § 9-44",
+     "quotes": [
+      "Det skal førast fråvær i dagar og enkelttimar på vitnemålet frå og med 8. trinn."
+     ]
+    }
+   ]
+  },
+  "service_type:saerskilt-tilrettelegging-av-eksamen": {
+   "source_type": "law",
+   "passages": [
+    {
+     "ref": "FOR-2024-06-03-900 § 9-34",
+     "quotes": [
+      "Elevar og privatistar har rett til særskild tilrettelegging av eksamen dersom dei treng det for å få vist kompetansen sin i faget."
+     ]
+    }
+   ]
+  },
+  "service_type:bytte-av-fag-paa-ungdomstrinnet": {
+   "source_type": "law",
+   "passages": [
+    {
+     "ref": "FOR-2024-06-03-900 § 1-9",
+     "quotes": [
+      "Elevane skal ha det faget dei har valt, frå 8. til 10. trinn. Dei kan likevel byte fag det første halvåret i samråd med skolen. Kommunen kan godkjenne fagbyte på eit seinare tidspunkt dersom særlege grunnar taler for det."
+     ]
+    }
+   ]
+  },
+  "service_type:redusert-foreldrebetaling-i-barnehage": {
+   "source_type": "law",
+   "passages": [
+    {
+     "ref": "FOR-2005-12-16-1478 § 3d",
+     "quotes": [
+      "En husholdning kan søke om reduksjon i foreldrebetalingen og gratis kjernetid til kommunen."
+     ]
+    },
+    {
+     "ref": "FOR-2005-12-16-1478 § 3b",
+     "quotes": [
+      "Kommunen skal gi reduksjon i foreldrebetalingen slik at den per barn utgjør maksimalt seks prosent av husholdningens samlede inntekter, dersom:",
+      "maksimalgrensen for foreldrebetaling for ett barnehageår utgjør mer enn seks prosent av husholdningens inntekter det siste året eller,",
+      "det er en varig nedgang i husholdningens inntekt inneværende år som gjør at foreldrebetalingen for ett barnehageår utgjør mer enn seks prosent av husholdningens inntekter."
+     ]
+    }
+   ]
+  },
+  "service_type:redusert-foreldrebetaling-i-sfo": {
+   "source_type": "law",
+   "passages": [
+    {
+     "ref": "FOR-2024-06-03-900 § 2-4",
+     "quotes": [
+      "Kommunen skal etter søknad redusere foreldrebetalinga for skolefritidsordninga på 1. til 4. trinn slik at ho per elev utgjer maksimalt seks prosent av inntektene til hushaldet, dersom eitt av desse vilkåra er oppfylt:",
+      "Foreldrebetalinga per elev for eitt skoleår utgjer meir enn seks prosent av inntektene til hushaldet det siste året.",
+      "Ein varig nedgang i inntektene til hushaldet inneverande år gjer at foreldrebetalinga per elev for eitt skoleår utgjer meir enn seks prosent av inntektene til hushaldet."
+     ]
+    }
+   ]
+  },
+  "service_type:dispensasjon-fra-bemanningskrav-i-barnehage": {
+   "source_type": "law",
+   "passages": [
+    {
+     "ref": "LOV-2005-06-17-64 § 26",
+     "quotes": [
+      "Barnehagen skal minst ha én ansatt per tre barn når barna er under tre år og én ansatt per seks barn når barna er over tre år.",
+      "Kommunen kan gi dispensasjon fra kravet til grunnbemanning i andre ledd første punktum for inntil ett år av gangen når særlige hensyn tilsier det."
+     ]
+    }
+   ]
+  },
+  "service_type:fysioterapi-og-ergoterapi": {
+   "source_type": "model",
+   "draft": "description-fysioterapi-og-ergoterapi"
+  },
+  "service_type:godkjenning-av-miljoe-i-barnehager-og-skoler": {
+   "source_type": "law",
+   "passages": [
+    {
+     "ref": "FOR-2023-03-28-449 § 1",
+     "quotes": [
+      "Formålet med forskriften er å bidra til at miljøet i barnehager, på skoler, skolefritidsordninger og leksehjelpordninger fremmer barns og elevers helse, trivsel, lek og læring, samt at sykdom, skade og alvorlige hendelser forebygges."
+     ]
+    },
+    {
+     "ref": "FOR-2023-03-28-449 § 15",
+     "quotes": [
+      "Før oppstart av driften skal virksomheten være godkjent av kommunen."
+     ]
+    }
+   ]
+  },
+  "service_type:melding-om-frisoer-hudpleie-og-tatovering": {
+   "source_type": "law",
+   "passages": [
+    {
+     "ref": "FOR-1998-05-06-581 § 5",
+     "quotes": [
+      "Lokaler som skal benyttes til frisør- og hudpleievirksomhet skal tilfredsstille kravene i første og annet ledd og meldes til kommunen før de tas i bruk.",
+      "Lokaler som skal benyttes til tatoverings- og hulltakingsvirksomhet, skal tilfredsstille kravene i første og annet ledd og være godkjent av kommunen før de tas i bruk."
+     ]
+    }
+   ]
+  },
+  "service_type:melding-om-badeanlegg": {
+   "source_type": "law",
+   "passages": [
+    {
+     "ref": "FOR-1996-06-13-592 § 1",
+     "quotes": [
+      "Formålet med denne forskrift er å sikre brukerne av badeanlegg, bassengbad og badstuer tilfredsstillende helsemessige og hygieniske forhold, samt bidra til å hindre ulykker."
+     ]
+    },
+    {
+     "ref": "FOR-1996-06-13-592 § 6",
+     "quotes": [
+      "Før badeanlegg tas i bruk og ved endringer i driften skal eieren av anlegget legge frem for kommunen melding med vurdering av alle forhold som kan ha innvirkning på helse, hygiene eller sikkerhet for brukerne ved driften av badeanlegget."
+     ]
+    }
+   ]
+  },
+  "service_type:tilsyn-med-solarier": {
+   "source_type": "model",
+   "draft": "description-tilsyn-med-solarier"
+  },
+  "service_type:melding-om-kjoeletaarn": {
+   "source_type": "law",
+   "passages": [
+    {
+     "ref": "FOR-2003-04-25-486 § 11c",
+     "quotes": [
+      "Virksomheter med kjøletårn og luftskrubbere skal melde til kommunen",
+      "ved første gangs oppstart, vesentlige utvidelser eller endringer og",
+      "når det er grunn til å tro at det foreligger alvorlig feil ved kjøletårn eller luftskrubber som kan medføre spredning av legionellasmitte."
+     ]
+    }
+   ]
+  },
+  "service_type:miljoerettet-helsevern": {
+   "source_type": "law",
+   "passages": [
+    {
+     "ref": "LOV-2011-06-24-29 § 14",
+     "quotes": [
+      "Kommunen kan pålegge forhold ved en eiendom eller virksomhet i kommunen rettet hvis forholdet direkte eller indirekte kan ha negativ innvirkning på helsen eller er i strid med bestemmelser gitt i medhold av § 7 a eller dette kapittelet."
+     ]
+    },
+    {
+     "ref": "FOR-2003-04-25-486 § 4",
+     "quotes": [
+      "Kommunen skal arbeide for å fremme folkehelse og bidra til å sikre befolkningen mot faktorer i miljøet som kan ha negativ innvirkning på helsen, blant annet ved å ivareta hensynet til helse og trivsel i planlegging etter plan- og bygningsloven og godkjenning av virksomhet etter annet lovverk."
+     ]
+    }
+   ]
+  },
+  "service_type:melding-om-helsepersonell-i-privat-virksomhet": {
+   "source_type": "law",
+   "passages": [
+    {
+     "ref": "LOV-1999-07-02-64 § 18",
+     "quotes": [
+      "Helsepersonell med autorisasjon eller lisens i privat virksomhet skal gi melding til kommune eller regionalt helseforetak når de åpner, overtar eller trer inn i virksomhet som er omfattet av loven. Melding skal også gis ved virksomhetens opphør."
+     ]
+    }
+   ]
+  },
+  "service_type:valg-av-og-fritak-for-meddommere": {
+   "source_type": "law",
+   "passages": [
+    {
+     "ref": "LOV-1915-08-13-5 § 66",
+     "quotes": [
+      "Medlemmene til utvalgene av meddommere velges av kommunestyret selv hvert fjerde år."
+     ]
+    },
+    {
+     "ref": "LOV-1915-08-13-5 § 74",
+     "quotes": [
+      "En person kan kreve seg fritatt fra valg dersom helsetilstand eller andre særlige grunner tilsier det, eller vedkommende har vært medlem av et utvalg av lagrettemedlemmer eller meddommere i to perioder tidligere.",
+      "Avgjørelse om fritak treffes av kommunen."
+     ]
+    }
+   ]
+  },
+  "service_type:forhaandskonferanse-i-byggesak": {
+   "source_type": "law",
+   "passages": [
+    {
+     "ref": "LOV-2008-06-27-71 § 21-1",
+     "quotes": [
+      "For nærmere avklaring av rammer og innhold i tiltaket kan det holdes forhåndskonferanse mellom tiltakshaver, kommunen og andre berørte fagmyndigheter.",
+      "Forhåndskonferanse kan kreves av tiltakshaver eller plan- og bygningsmyndighetene."
+     ]
+    }
+   ]
+  },
+  "service_type:partsinnsyn": {
+   "source_type": "law",
+   "passages": [
+    {
+     "ref": "LOV-1967-02-10 § 18",
+     "quotes": [
+      "En part har rett til å gjøre seg kjent med sakens dokumenter, for så vidt ikke annet følger av reglene i §§ 18 til 19 ."
+     ]
+    }
+   ]
+  },
+  "service_type:innsyn-i-egne-personopplysninger": {
+   "source_type": "law",
+   "passages": [
+    {
+     "ref": "LOV-2018-06-15-38 § gdpr-a15",
+     "quotes": [
+      "1. Den registrerte skal ha rett til å få den behandlingsansvarliges bekreftelse på om personopplysninger om vedkommende behandles, og, dersom dette er tilfellet, innsyn i personopplysningene og følgende informasjon:",
+      "formålene med behandlingen,"
+     ]
+    }
+   ]
+  },
+  "service_type:klage-paa-vedtak": {
+   "source_type": "law",
+   "passages": [
+    {
+     "ref": "LOV-1967-02-10 § 28",
+     "quotes": [
+      "Enkeltvedtak kan påklages av en part eller annen med rettslig klageinteresse i saken til det forvaltningsorgan (klageinstansen) som er nærmest overordnet det forvaltningsorgan som har truffet vedtaket (underinstansen)."
+     ]
+    },
+    {
+     "ref": "LOV-1967-02-10 § 33",
+     "quotes": [
+      "Underinstansen skal foreta de undersøkelser klagen gir grunn til. Den kan oppheve eller endre vedtaket dersom den finner klagen begrunnet."
+     ]
+    }
+   ]
+  }
+ }
+}
