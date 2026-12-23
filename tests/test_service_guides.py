@@ -14,6 +14,7 @@ from helsedirektoratet.commentaries import NotAllowed
 from ogl_ontology.services import load_descriptions
 from ogl_publish.api import Api
 from ogl_publish.export import export
+from ogl_publish.modeltext import Sources, check_draft
 from ogl_publish.quoting import may_be_quoted
 from ogl_publish.store import load
 from test_publish import AI_DRAFT, AI_SAYS, LAW_SAYS, S1, SERVICE_TYPES, TYPE, TYPE_GONE, comment_record, get, make_build, with_drafts
@@ -145,6 +146,19 @@ def test_without_below_a_model_wrote_nothing_that_is_shown(tmp_path, described):
     described(LAW_SAYS, says(otherwise=AI_SAYS))
     d = answer(with_drafts(tmp_path, AI_DRAFT), tmp_path, TYPE_GONE)["data"]["description"]
     assert d["model_text_id"] is None and d["below"] is None and [p["text"] for p in d["passages"]] == [SAID]
+
+
+def test_the_committed_bpa_text_states_the_exception_with_its_ledd_and_passes_the_gate():
+    """The gate refuses a draft whole when a section in its words cannot be read, and the page then shows no text by AI: "(§ 2-1d andre ledd)" with no law named was so."""
+    acts = {"law:1999-07-02-63": ("Lov om pasient- og brukerrettigheter (pasient- og brukerrettighetsloven)", "Pasient- og brukerrettighetsloven", "2-1d"),
+            "law:2011-06-24-30": ("Lov om kommunale helse- og omsorgstjenester m.m. (helse- og omsorgstjenesteloven)", "Helse- og omsorgstjenesteloven", "3-8")}
+    documents = [{"id": k, "kind": "law", "lov_id": k[4:], "title": t, "short_title": s, "in_force_state": "in_force", "date_in_force_raw": "2012-01-01"} for k, (t, s, _) in acts.items()]
+    sections = [{"id": f"section:{k[4:]}:x", "document_id": k, "number": n, "ordinal": 1, "ledd": 4, "status": "in_force", "text": "Teksten."} for k, (_, _, n) in acts.items()]
+    file = Path(test_publish.__file__).resolve().parents[1] / "core/ontology/ogl_ontology/services/data/service_type_model_drafts.jsonl"
+    (draft,) = [d for d in map(json.loads, file.read_text("utf-8").splitlines()) if d["id"] == "description-brukerstyrt-personlig-assistanse"]
+    row, reasons = check_draft(draft, Sources.of(documents, sections))
+    assert row and not reasons
+    assert "om natten" in draft["claims"][-1]["text"] and "andre ledd" in draft["claims"][-1]["text"] and draft["claims"][-1]["citations"] == [{"citation": "LOV-1999-07-02-63 § 2-1d andre ledd"}]
 
 
 # --- the page ------------------------------------------------------------------------------------------------------------
