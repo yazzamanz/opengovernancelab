@@ -192,7 +192,7 @@ beside ssb ask_ssb
 # Helsedirektoratet's comments to each section (issue #191, #238): the rundskriv it publishes as a law "med kommentarer".
 # The connector reads the sitemap and each chapter page, one at a time with a pause of three seconds (about two and a half
 # minutes). The directorate states NLOD for its open data; the contract does not mark these pages verified (rule 6). The
-# build id leaves out the time of the fetch, so the same comments give the same build. Set OGL_HELSEDIR_DIR to a folder
+# build id has the day they were read, which the portal shows, and not the time. Set OGL_HELSEDIR_DIR to a folder
 # that already holds helsedirektoratet_commentaries.jsonl to build without asking.
 # When a page cannot be read, also after two more tries, the comments an earlier build read are used, if they are at most two weeks
 # old: the log says so, and the portal shows the day they were read. With no such comments the build stops.
