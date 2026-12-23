@@ -85,6 +85,9 @@ def _build(args: argparse.Namespace) -> int:
         if not (args.service_types and args.catalogue_services):
             print("--service-types and --catalogue-services go together", file=sys.stderr)
             return 2
+        if not args.model_drafts:
+            print("--service-types needs --model-drafts: models wrote the service types, and the build takes them only as drafts", file=sys.stderr)
+            return 2
         # The service types are this project's own draft, on Lovdata's text. The catalogue is Felles datakatalog: its dataset page states
         # CC0; the contract does not mark it verified. The owner decided on 20 December 2026 that the source is used and named.
         inputs.append(Input(name=services.TYPES, path=str(args.service_types), source="ogl_ontology.services, on lovdata", licence="NLOD-2.0", licence_verified=True,
@@ -141,6 +144,7 @@ def _build(args: argparse.Namespace) -> int:
         inputs.append(Input(name=rundskrivcomments.INPUT, path=str(args.rundskriv_comments), source="helsedirektoratet",
                             licence="NLOD (as Helsedirektoratet states it for its open data; not marked verified for these pages)",
                             licence_verified=False, reuse_basis=PUBLIC_STATEMENTS, attribution="Kilde: Helsedirektoratet",
+                            retrieved_at=rundskrivcomments.fetched_on(args.rundskriv_comments),  # a build can use an earlier copy (issue #432)
                             content_sha256=rundskrivcomments.records_sha256(args.rundskriv_comments), sha256_covers=rundskrivcomments.COVERS))
     for publisher, path in ((rundskrivcomments.UDIR, args.udir_guidance), (rundskrivcomments.NAV, args.nav_guides),
                             (rundskrivcomments.NAV_STATEMENTS, args.nav_statements), (rundskrivcomments.BUFDIR, args.bufdir_documents),
@@ -286,7 +290,7 @@ def main(argv: list[str] | None = None) -> int:
     build.add_argument("--law-cases", type=Path, help="the stortinget_law_cases_{session}.jsonl files of python -m stortinget law-cases, put together in one file")
     build.add_argument("--service-area-links", type=Path, help="group_links.jsonl from core/ontology/lab/run_kommune_groups.py: sections set next to service areas, unreviewed")
     build.add_argument("--kommune-costs", type=Path, help="kommune_service_costs.jsonl from core/ontology/lab/run_kommune_costs.py: KOSTRA accounts and users per service area")
-    build.add_argument("--service-types", type=Path, help="service_types.jsonl from python -m ogl_ontology.services: the project's draft list of the services of kommuner")
+    build.add_argument("--service-types", type=Path, help="service_types.jsonl from python -m ogl_ontology.services: the service types among the drafts, each with its sections looked up; needs --model-drafts")
     build.add_argument("--service-guides", type=Path, help="helsedirektoratet_guides.jsonl from python -m helsedirektoratet guides: what some of the services are, in the directorate's words")
     build.add_argument("--catalogue-services", type=Path, help="fdk_services.jsonl from python -m public_services fdk: the services in Felles datakatalog")
     build.add_argument("--kostra-functions", type=Path, help="ssb_kostra_function_totals.jsonl from python -m ssb_pxweb function-totals: the whole country's spending per KOSTRA function")
@@ -300,7 +304,7 @@ def main(argv: list[str] | None = None) -> int:
     build.add_argument("--link-status", type=Path, help="link_status.jsonl from scripts/link_status.py: what each outside link answered when it was last asked")
     build.add_argument("--bufdir-documents", type=Path, help="bufdir_documents.jsonl from python -m bufdir documents")
     build.add_argument("--bufdir-statements", type=Path, help="bufdir_statements.jsonl from the same run of python -m bufdir documents")
-    build.add_argument("--model-drafts", type=Path, help="a file of texts a language model wrote, one JSON object per line; each is checked by ogl_publish.modeltext, a decision sheet by ogl_publish.decisionsheet, and a kommune's brief by ogl_publish.kommunebrief")
+    build.add_argument("--model-drafts", type=Path, help="a file of texts a language model wrote, one JSON object per line; each is checked by ogl_publish.modeltext, a decision sheet by ogl_publish.decisionsheet, a kommune's brief by ogl_publish.kommunebrief, and a service type by ogl_publish.steps.services")
     build.add_argument("--graph-accuracy", type=Path, help="graph_accuracy.json from core/ontology/lab/run_graph_accuracy.py result: how often the graph is right on a drawn sample")
     build.add_argument("--retrieved-at", help="when the packs were fetched")
     build.add_argument("--out", type=Path, required=True, help="the folder that holds builds")
