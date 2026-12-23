@@ -22,7 +22,17 @@ function basisItem(l) {
     : l.target_status === "not_in_current_pack" ? el("span", { class: "tag warn" }, "ikke i datagrunnlaget") : el("span", { class: "tag warn" }, "hjemmelen kunne ikke leses");
   return el("li", {}, status, target, l.to_id && l.to_kind !== "section" && l.section_number ? el("span", { class: "soft" }, " (oppgir § " + l.section_number + ", som ikke er plassert på en paragraf)") : null,
     el("div", { class: "soft" }, "Registeret skriver: ", [l.title_as_written, l.reference_as_written].filter(Boolean).join(", ") || "ingenting", l.may_be_a_span ? " · kan være et spenn av paragrafer, som ikke er regnet ut" : "",
-      !l.to_id && l.target_url ? [" · ", el("a", { href: l.target_url, rel: "noopener" }, "åpne adressen hos Lovdata")] : null));
+      !l.to_id && l.target_url ? [" · ", outside(l.target_url, "åpne adressen hos Lovdata")] : null));
+}
+// The form's page at the body that owns it. Where the link gave no page we could be sure of, the register's own name for the form stands beside it,
+// so that a reader can search for it, and a link to the form's own record in the register (issue #424).
+function formPage(f) {
+  if (!f.web_address) return null;
+  // The register's page for a person has the address of its record with "oppslag" for "api".
+  const page = (f.source_uri || "").replace("/oppgaveregisteret/api/skjema/", "/oppgaveregisteret/oppslag/skjema/");
+  return [el("p", {}, outside(f.web_address, "Skjemaets side hos etaten")),
+    linkNote(f.web_address) ? el("p", {}, "Registeret kaller skjemaet «" + f.title + "»" + (f.number ? ", nummer " + f.number : "") + ". Søk etter navnet eller nummeret hos " + (f.owner_name || "etaten") + ". ",
+      page ? [outside(page, "Se skjemaet i Oppgaveregisteret"), "."] : null) : null];
 }
 async function formView(id) {
   const body = await api("/forms/" + enc(id));
@@ -35,7 +45,7 @@ async function formView(id) {
     el("h1", { class: "small" }, f.title),
     el("p", { class: "soft" }, f.owner_name || "", f.units_stated ? " · gjelder " + number(f.units_stated) + " enheter ifølge registeret" : ""),
     f.purpose ? el("p", {}, f.purpose) : null,
-    f.web_address ? el("p", {}, el("a", { href: f.web_address, rel: "noopener" }, "Skjemaets side hos etaten")) : null,
+    formPage(f),
     inside.length ? [el("p", { class: "overline" }, "Utforsker"), el("h2", { class: "small" }, "Skjemaet og lovhjemlene det oppgir"), picture] : null,
     el("h3", { id: "liste-skjemahjemmel", tabindex: "-1" }, "Lovhjemler skjemaet oppgir (" + number(f.legal_bases) + ")"),
     el("ul", { class: "list" }, f.legal_basis.map(basisItem)),
@@ -44,9 +54,9 @@ async function formView(id) {
   foot(body);
 }
 // Every row of a paged answer, however many pages: the table sorts and narrows over all of them.
-async function everyRow(path) {
-  const first = await api(path, { limit: 200 });
-  for (let next = first.page && first.page.next_after; next; ) { const more = await api(path, { limit: 200, after: next }); first.data.push(...more.data); next = more.page && more.page.next_after; }
+async function everyRow(path, params) {
+  const first = await api(path, { ...params, limit: 200 });
+  for (let next = first.page && first.page.next_after; next; ) { const more = await api(path, { ...params, limit: 200, after: next }); first.data.push(...more.data); next = more.page && more.page.next_after; }
   return first;
 }
 // What a form states as legal basis, by name as the register writes it: the names found in the data, and those not found.
@@ -338,9 +348,9 @@ function commentsOnly(body) {
     el("p", { class: "soft" }, "Teksten under er direktoratets egen tolkning av paragrafen, med direktoratets egne ord, uendret og uforkortet. ",
       "Den er ikke lovens tekst og ikke dette prosjektets syn. ", commentLicence(body)),
     rows.map(c => el("article", { class: "comment" },
-      el("p", {}, "Fra rundskrivet ", el("a", { href: c.page_url, rel: "noopener" }, c.rundskriv_title || c.rundskriv), c.chapter_heading ? ", " + c.chapter_heading : null, " · ",
+      el("p", {}, "Fra rundskrivet ", outside(c.page_url, c.rundskriv_title || c.rundskriv), c.chapter_heading ? ", " + c.chapter_heading : null, " · ",
         c.last_changed ? "Siste faglige endring " + day(c.last_changed) : "Siste faglige endring er ikke oppgitt", " · ",
-        el("a", { href: c.section_url, rel: "noopener" }, "Les kommentaren hos " + c.issuer)),
+        outside(c.section_url, "Les kommentaren hos " + c.issuer)),
       c.comment.length > LONG_COMMENT
         ? el("details", { class: "lawtext" }, el("summary", {}, "Vis hele kommentaren (" + number(c.comment.length) + " tegn)"), el("div", { class: "text" }, c.comment))
         : el("div", { class: "text" }, c.comment))));
@@ -371,9 +381,9 @@ function guidanceBlock(body) {
     documents.map(pages => {
       const first = pages[0];
       return el("article", { class: "comment" },
-        el("p", {}, el("a", { href: first.document_url, rel: "noopener" }, first.rundskriv_title), " · " + first.issuer + (first.document_kind ? " · utgiveren kaller det «" + first.document_kind + "»" : "")),
+        el("p", {}, outside(first.document_url, first.rundskriv_title), " · " + first.issuer + (first.document_kind ? " · utgiveren kaller det «" + first.document_kind + "»" : "")),
         first.publisher_notice ? el("p", {}, first.issuer + " skriver øverst på siden, om dokumentet er oppdatert: ", first.publisher_notice.split("\n").map((line, i) => [i ? " " : "", el("q", {}, line)]), " (lest " + day(first.publisher_notice_read) + ")") : null,
-        el("ul", { class: "list" }, pages.map(r => el("li", {}, el("a", { href: r.section_url, rel: "noopener" }, r.chapter_heading || r.heading),
+        el("ul", { class: "list" }, pages.map(r => el("li", {}, outside(r.section_url, r.chapter_heading || r.heading),
           " · " + (r.link_basis === "publisher_link" ? "utgiveren lenker til paragrafen" : "nevner «" + r.cited_as + "»"), r.last_changed ? " · sist endret " + day(r.last_changed) : r.published ? " · datert " + day(r.published) : " · uten dato",
           r.section_changed_since ? el("div", { class: "soft" }, "Paragrafen er endret etter det (" + day(r.section_changed_since) + "). Siden kan gjelde den gamle ordlyden.") : null))),
         el("p", { class: "soft" }, first.binding_words ? ["Om det er bindende, sier dokumentet selv: ", el("q", {}, first.binding_words)]
@@ -384,7 +394,7 @@ function guidanceBlock(body) {
 const STATEMENTS_SHOWN = 5;
 function statementsBlock(body) {
   const rows = [...body.data].sort((a, b) => (b.published || "").localeCompare(a.published || "")), found = rows.some(r => r.link_basis === "cited_in_text");
-  const line = r => el("li", {}, el("a", { href: r.document_url, rel: "noopener" }, r.rundskriv_title), " · " + (r.published ? day(r.published) : "uten dato"),
+  const line = r => el("li", {}, outside(r.document_url, r.rundskriv_title), " · " + (r.published ? day(r.published) : "uten dato"),
     " · " + (r.link_basis === "publisher_link" ? "utgiveren lenker til paragrafen" : "nevner «" + r.cited_as + "»"),
     r.section_changed_since ? el("div", { class: "soft" }, "Paragrafen er endret etter det (" + day(r.section_changed_since) + "). Uttalelsen kan gjelde den gamle ordlyden.") : null);
   const older = rows.slice(STATEMENTS_SHOWN);

@@ -23,14 +23,14 @@ function basisSources(basis, data) {   // the sources of one claim, folded under
   return (list, title) => !list.length ? null : el("details", { class: "sources" }, el("summary", {}, title || "Kilde", el("span", { class: "soft" }, ": " + [...new Set(list.map(b => sources.get(b.source).publisher + (b.section ? " § " + b.section : "")))].join(", "))),
     el("ul", { class: "list" }, list.map(b => {
       const s = sources.get(b.source), at = b.section && data.sections.find(x => x.document_id === graphId(s) && String(x.number).replace(/ /g, "").toLowerCase() === b.section.toLowerCase());
-      return el("li", {}, at ? link("section/" + enc(at.id), s.title + " § " + b.section) : s.url ? el("a", { href: s.url, rel: "noopener" }, s.title) : s.title + (b.section ? " § " + b.section : ""),
+      return el("li", {}, at ? link("section/" + enc(at.id), s.title + " § " + b.section) : s.url ? outside(s.url, s.title) : s.title + (b.section ? " § " + b.section : ""),
         SOURCE_STATES[s.state] ? el("span", { class: "tag", style: "margin-left:8px" }, SOURCE_STATES[s.state]) : null,
         lost.has(b.source + "|" + (b.quote || "")) ? el("span", { class: "tag warn", style: "margin-left:8px" }, "Sitatet står ikke lenger i paragrafen") : null,
         b.quote ? el("div", { class: "soft" }, "«" + b.quote + "»") : null, b.note ? el("div", { class: "soft" }, b.note) : null, s.state_note ? el("div", { class: "soft" }, s.state_note) : null);
     })));
 }
 function solutionItem(s) {
-  return el("li", {}, el("a", { href: s.url, rel: "noopener" }, s.title), el("span", { class: s.kind === "open_source" ? "tag ok" : "tag" }, SOLUTION_KINDS[s.kind] + (s.licence ? ", " + s.licence : "")),
+  return el("li", {}, outside(s.url, s.title), el("span", { class: s.kind === "open_source" ? "tag ok" : "tag" }, SOLUTION_KINDS[s.kind] + (s.licence ? ", " + s.licence : "")),
     el("div", {}, s.does), el("div", { class: "soft" }, s.owner + (s.country ? ", " + s.country : "") + ". Sett " + day(s.checked_on) + "." + (s.note ? " " + s.note : "")));
 }
 function solutionsFold(data) {
@@ -61,7 +61,7 @@ function testRow(t, basis) {
     : t.kind === "period" ? "Søkt " + day(g.applied) : g.common_child ? "Samboer med felles barn" : "Samboer i " + g.months_of_last_18 + " av de siste 18 månedene";
   const expected = t.kind === "fee" ? e.per_month.map(kr).join(", ") + (e.handled_by === "person" ? " (til saksbehandler)" : "") : t.kind === "period" ? "Fra " + day(e.from) + " til " + day(e.to) : e.counts ? "Regnes med" : "Regnes ikke med";
   const source = t.source && basis.sources.find(s => s.id === t.source);
-  return el("tr", {}, el("th", { scope: "row" }, t.id + " " + t.title), el("td", { "data-head": "Gitt" }, given), el("td", { "data-head": "Forventet svar" }, expected), el("td", { "data-head": "Fasit" }, source ? el("a", { href: source.url, rel: "noopener" }, source.publisher) : "regnet ut av KI-en"));
+  return el("tr", {}, el("th", { scope: "row" }, t.id + " " + t.title), el("td", { "data-head": "Gitt" }, given), el("td", { "data-head": "Forventet svar" }, expected), el("td", { "data-head": "Fasit" }, source ? outside(source.url, source.publisher) : "regnet ut av KI-en"));
 }
 // The order a reader hands to an agent: what to do, and where the whole basis lies as files. The page itself calls no agent.
 function agentOrder(data) {
@@ -119,7 +119,7 @@ async function buildBasisBlock(id) {   // null when the build has none; the rest
     solutionsFold(data), costFold(data),
     fold("Personvern og automatisering", b.data_protection.map(x => el("div", {}, el("p", {}, x.text), src(x.basis)))),
     fold("Dette mangler (" + number(b.missing.length) + ")", el("ul", { class: "list" }, b.missing.map(m => el("li", {}, m)))),
-    fold("Alle kildene (" + number(b.sources.length) + ")", el("ul", { class: "list" }, b.sources.map(s => el("li", {}, s.url ? el("a", { href: s.url, rel: "noopener" }, s.title) : s.title, SOURCE_STATES[s.state] ? el("span", { class: "tag", style: "margin-left:8px" }, SOURCE_STATES[s.state]) : null,
+    fold("Alle kildene (" + number(b.sources.length) + ")", el("ul", { class: "list" }, b.sources.map(s => el("li", {}, s.url ? outside(s.url, s.title) : s.title, SOURCE_STATES[s.state] ? el("span", { class: "tag", style: "margin-left:8px" }, SOURCE_STATES[s.state]) : null,
       el("div", { class: "soft" }, s.publisher + (s.dated ? ", " + (/^\d{4}-\d{2}-\d{2}$/.test(s.dated) ? day(s.dated) : s.dated) : "") + ". Lest " + day(s.read_on) + "." + (s.state_note ? " " + s.state_note : "")))))));
   return { body, node: shortBlock(node, 3) };
 }
