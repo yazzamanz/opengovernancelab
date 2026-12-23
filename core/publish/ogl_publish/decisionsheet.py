@@ -69,7 +69,7 @@ _COUNTS = r"(?!(?:flere|færre|høyere|lavere|større|eldre|yngre|lengre|kortere
 _NUMBER_WORD = "to|tre|fire|fem|seks|sju|syv|åtte|ni|ti|elleve|tolv"
 _RANKS = re.compile(
     rf"\bbeste?\b(?! mulig)|\bverste?\b|\bminst\b(?! (?:{_NUMBER_WORD}|\d|\{{|like|mulig))|\bminste (?:risiko|kostnad|utgift|ulempe)\w*|\b(?:koster|gir) mest\b|\b(?:størst|lengst|tyngst)\b|\b{_NO_SUPERLATIVE}\w{{2,}}(?:est|igst)e?\b|\bmest (?!mulig\b){_ADJECTIVE}\b"
-    rf"|\b(?:bedre|verre) enn\b{_THAN_BEFORE}|\b(?:er|klart|mye|langt) (?:bedre|verre|dårligere)\b(?! enn\b)|\b{_COUNTS}\w+ere enn\b{_THAN_BEFORE}|\b(?:mer|mindre)(?: \w+){{1,2}} enn\b{_THAN_BEFORE}|\b(?:frem|fram)for\b"
+    rf"|\b(?:bedre|verre) enn\b{_THAN_BEFORE}|\b(?:er|klart|mye|langt) (?:bedre|verre|dårligere)\b(?! enn\b)|\b{_COUNTS}\w+ere enn\b{_THAN_BEFORE}|\b(?:mer|mindre|færre|større|bedre|verre|lengre|\w+ere)(?: \w+){{1,2}} enn\b{_THAN_BEFORE}|\b(?:frem|fram)for\b"
     r"|\bstørste (?:nytte|effekt|gevinst|verdi|virkning|fordel)\w*"
     r"|\banbefal\w*|\btilrå\w*|\bbør\b|\bburde\b|\bvelg\b|\bforetrekk\w*|\bforetruk\w*|\b(?:fornuftig|hensiktsmessig|ønskelig) å\b"
     r"|\bløn(?:ner|ne|net|t|te) seg\b|\blønnsom\w*|\bsvarer seg\b|\bpeker seg ut\b|\butmerker seg\b"
