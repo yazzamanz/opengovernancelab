@@ -181,9 +181,18 @@ beside ssb ask_ssb
 # minutes). The directorate states NLOD for its open data; the contract does not mark these pages verified (rule 6). The
 # build id leaves out the time of the fetch, so the same comments give the same build. Set OGL_HELSEDIR_DIR to a folder
 # that already holds helsedirektoratet_commentaries.jsonl to build without asking.
-if [ ! -s "$HDDIR/helsedirektoratet_commentaries.jsonl" ]; then
-  beside helsedirektoratet "$PYTHON" -m helsedirektoratet commentaries --out "$HDDIR" --cache "$WORK/helsedirektoratet-cache"
-fi
+# After them, the five pages of its guides that say what a service is (issue #454), at the same pace. They only put the
+# directorate's words where the build has a text of its own, so a page that cannot be read does not stop the build: that
+# service then keeps the other text, and the log says so.
+ask_helsedirektoratet() {
+  if [ ! -s "$HDDIR/helsedirektoratet_commentaries.jsonl" ]; then
+    "$PYTHON" -m helsedirektoratet commentaries --out "$HDDIR" --cache "$WORK/helsedirektoratet-cache" || return 1
+  fi
+  if [ ! -s "$HDDIR/helsedirektoratet_guides.jsonl" ]; then
+    "$PYTHON" -m helsedirektoratet guides --out "$HDDIR" --cache "$WORK/helsedirektoratet-cache" || echo "[guides] not every page of Helsedirektoratet's guides could be read: those services keep the text the build has"
+  fi
+}
+beside helsedirektoratet ask_helsedirektoratet
 
 step "Lovdata's packs"
 for pack in gjeldende-lover gjeldende-sentrale-forskrifter; do
@@ -283,6 +292,9 @@ echo "[store] reused $reused of $steps steps"
 step "Helsedirektoratet's comments to sections (waiting for them)"
 wait_for helsedirektoratet "Helsedirektoratet's comments"
 wc -l "$HDDIR/helsedirektoratet_commentaries.jsonl"
+if [ -f "$WORK/helsedirektoratet.log" ]; then grep '^\[guides\]' "$WORK/helsedirektoratet.log" || true; fi
+guides=()
+[ ! -s "$HDDIR/helsedirektoratet_guides.jsonl" ] || guides+=(--service-guides "$HDDIR/helsedirektoratet_guides.jsonl")
 
 # The documents of Udir, Nav and Bufdir that name sections (issue #152). The build asks none of these sites for anything: a
 # weekly workflow (.github/workflows/publisher-documents.yml) reads them and keeps the result on a release of this
@@ -352,6 +364,7 @@ rm -rf "$WORK/builds" "$WORK/served" dist
   --in-force-decrees "$WORK/in-force/in_force_decrees.jsonl" \
   --service-area-links "$WORK/service-areas/group_links.jsonl" --kommune-costs "$WORK/service-areas/kommune_service_costs.jsonl" \
   --service-types "$WORK/service-types/service_types.jsonl" --catalogue-services "$FDKDIR/fdk_services.jsonl" \
+  ${guides[@]+"${guides[@]}"} \
   --kostra-functions "$SSBDIR/ssb_kostra_function_totals.jsonl" --kostra-indicators "$SSBDIR/ssb_duty_indicators.jsonl" \
   --rundskriv-comments "$HDDIR/helsedirektoratet_commentaries.jsonl" \
   --regelide "$RIDIR/regelide_services.manifest.json" \

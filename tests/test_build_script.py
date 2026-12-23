@@ -76,6 +76,8 @@ def test_the_build_script_passes_every_input_the_build_takes():
     drafts = re.search(r"--model-drafts (\S+)", call)
     assert drafts and (SCRIPT.parents[1] / drafts.group(1)).is_file()
     call += " ".join(re.findall(r"links\+=\((--[a-z-]+) ", script))   # passed only when there is a stored check (issue #424)
+    assert '${guides[@]+"${guides[@]}"}' in call
+    call += " ".join(re.findall(r"guides\+=\((--[a-z-]+) ", script))   # passed only when a guide page could be read (issue #454)
     missing = sorted(option for option in options if option not in call)
     assert not missing, f"the build script does not pass {missing}"
 
@@ -121,6 +123,7 @@ if [ "$1" = "-c" ]; then echo "2025-2026 2026-2027"; exit 0; fi
 if [ "$1" = "scripts/step_store.py" ]; then echo "run x" >> "$WORK/store-tally"; while [ "$1" != "--" ]; do shift; done; shift; fi  # the step it is asked to run
 if [ "$1" = "-m" ]; then what="$2 $3"; else what="$(basename "$1")"; fi
 echo "start $what" >> "$CALLS"
+if [ "$what" = "ogl_publish build" ]; then echo "$*" > "$CALLS.build"; fi
 case "$2" in
   stortinget|regjeringen|oppgaveregisteret|kor|public_services|ssb_pxweb|helsedirektoratet)
     if [ "$what" = "$FAILS" ]; then echo "a stand-in failure of $what"; exit 2; fi
@@ -138,6 +141,7 @@ case "$what" in
   "public_services regelide") echo "{}" | tee "$out/regelide_services.manifest.json" "$out/regelide_services.jsonl" > "$out/regelide_legal_links.jsonl" ;;
   "ogl_ontology.duties "*) mkdir -p "$out"; echo "{}" > "$out/kommune_duty_sections.jsonl" ;;
   "helsedirektoratet commentaries") echo "{}" > "$out/helsedirektoratet_commentaries.jsonl" ;;
+  "helsedirektoratet guides") echo "{}" > "$out/helsedirektoratet_guides.jsonl" ;;
   "lovtidend origin") echo "{}" > "$out/law_origin.jsonl" ;;
   "lovtidend changes") echo "{}" > "$out/law_changes.jsonl" ;;
   "ogl_ontology.services "*) echo "{}" > "$out/service_types.jsonl" ;;
@@ -149,6 +153,7 @@ echo "end $what" >> "$CALLS"
 
 
 def _recorded(tmp_path, fails: str = "") -> tuple[subprocess.CompletedProcess, list[str]]:
+    tmp_path.mkdir(exist_ok=True)
     python, calls = tmp_path / "python", tmp_path / "calls"
     python.write_text(RECORDING_PYTHON, "utf-8")
     python.chmod(0o755)
@@ -216,3 +221,16 @@ def test_a_night_without_the_feed_of_the_ministries_goes_on_with_an_empty_file_a
     assert run.returncode == 7 and "start ogl_publish build" in calls, run.stderr
     assert "page goes out without the ministries' consultations" in run.stderr and "a stand-in failure of regjeringen" in run.stderr
     assert (tmp_path / "work" / "hearings" / "consultation_feed.jsonl").read_text("utf-8") == ""
+
+
+@needs_bash
+def test_a_guide_page_that_cannot_be_read_does_not_stop_the_build_and_the_log_says_so(tmp_path):
+    """Issue #454: Helsedirektoratet's guides stand where the build has a text of its own to fall back on."""
+    run, calls = _recorded(tmp_path / "read")
+    given = (tmp_path / "read" / "calls.build").read_text("utf-8")
+    assert run.returncode == 7 and "--service-guides " in given and "helsedirektoratet_guides.jsonl" in given and "[guides]" not in run.stdout
+    assert calls.index("end helsedirektoratet commentaries") < calls.index("start helsedirektoratet guides") < calls.index("end helsedirektoratet guides") < calls.index("start ogl_publish build")
+    run, calls = _recorded(tmp_path / "failed", fails="helsedirektoratet guides")
+    assert run.returncode == 7, run.stderr   # it came as far as the build, with the comments and without the guides
+    given = (tmp_path / "failed" / "calls.build").read_text("utf-8")
+    assert "--service-guides" not in given and "--rundskriv-comments" in given and "[guides] not every page" in run.stdout
