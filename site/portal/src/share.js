@@ -85,7 +85,7 @@ async function toClipboard(text, html) {   // rich text where the browser allows
   try { await navigator.clipboard.writeText(text); return true; } catch (error) { return false; }
 }
 function takeAway(name) {
-  if (name === "tilgjengelighet" || !view.querySelector("h1") || view.querySelector(".takeaway")) return;
+  if (name === "tilgjengelighet" || name === "arbeidsbenk" || !view.querySelector("h1") || view.querySelector(".takeaway")) return;
   const said = el("p", { class: "soft", role: "status", "aria-live": "polite" });
   const byHand = el("textarea", { rows: "8", readonly: "", "aria-label": "Teksten som skulle kopieres", hidden: "" });
   const done = (ok, text, words) => {   // where the browser will not copy, the text is put in a box the reader can copy from
@@ -109,7 +109,7 @@ function takeAway(name) {
     el("p", {}, "Du får utdraget fra denne siden med regler for assistenten først, og oppgaven din. Lim det inn i Copilot, Gemini, ChatGPT eller den assistenten virksomheten din har godkjent."),
     el("p", {}, el("label", { for: "assistent-oppgave" }, "Hva vil du ha hjelp til?"), task), el("p", {}, el("label", { for: "assistent-egen" }, "Egne ord"), own), el("p", {}, brief),
     el("p", { class: "soft" }, "Lovgraf Norge sender ingenting til noen assistent, og skriver ingen svar. Det assistenten svarer, må du selv holde opp mot kilden: den kan ta feil. ", link("assistant", "Slik bruker du det")));
-  const box = el("section", { class: "takeaway", "aria-label": "Ta med videre" }, el("p", { class: "overline" }, "Ta med videre"), el("p", {}, note, " ", all), panel, said, byHand);
+  const box = el("section", { class: "takeaway", id: "ta-med", tabindex: "-1", "aria-label": "Ta med videre" }, el("p", { class: "overline" }, "Ta med videre"), el("p", {}, note, " ", all), panel, said, byHand);
   // Last on the page (the owner, 22 Dec 2026: what the reader needs to decide comes first). It stood right under the
   // heading on every page, before the page's own content.
   view.append(box);
@@ -203,8 +203,8 @@ const ANCHORS = ["bruk"];   // a place on the front page that old links point to
 const MENU_OF = { lover: "lover", search: "lover", section: "lover", document: "lover", "eu-act": "lover", changes: "lover", "changed-sections": "lover", "changed-doc": "lover",
   screening: "lover", "screening-law": "lover", "screening-forskrift": "lover", "screening-doc": "lover",
   "service-types": "tjenester", "service-type": "tjenester", "build-basis": "tjenester", catalogue: "tjenester", regelide: "tjenester", "kostra-functions": "tjenester", "service-areas": "tjenester", "service-area": "tjenester",
-  kommune: "kommune", "service-area-kommune": "kommune", duties: "kommune", "duties-doc": "kommune", "more-duties": "kommune", supervision: "kommune",
-  "law-decisions": "stortinget", "law-decision": "stortinget", forms: "skjemaer", "forms-outside": "skjemaer", form: "skjemaer",
+  kommune: "kommune", arbeidsbenk: "kommune", krav: "kommune", "service-area-kommune": "kommune", duties: "kommune", "duties-doc": "kommune", "more-duties": "kommune", supervision: "kommune",
+  "law-decisions": "stortinget", "law-decision": "stortinget", horinger: "stortinget", forms: "skjemaer", "forms-outside": "skjemaer", form: "skjemaer",
   utforsk: "utforsk", lab: "lovlab", "om-dataene": "om", accuracy: "om", tilgjengelighet: "om", assistant: "om", bidra: "bidra" };
 function markMenu(name) {
   for (const a of document.querySelectorAll("[data-menu]")) { if (a.getAttribute("data-menu") === MENU_OF[name]) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); }
@@ -231,7 +231,7 @@ function route() {
   show(el("p", { class: "soft", role: "status" }, "Henter …"));
   let shown = name;
   const go = name === "search" ? search(args[0], args.slice(1).join("/")) : name === "section" ? section(args.join("/")) : name === "document" ? documentView(args.join("/"))
-    : name === "eu-act" ? euAct(args.join("/")) : name === "regelide" ? regelideView() : name === "assistant" ? assistantView() : name === "bidra" ? contributeView() : name === "om-dataene" ? aboutView() : name === "lover" ? lawsView() : name === "lab" ? (args.length ? labView(args[0], args.slice(1)) : labHome()) : name === "kommune" ? kommuneView(args[0]) : name === "changes" ? changesView() : name === "changed-sections" ? changedSectionsView(args[0]) : name === "changed-doc" ? changedDocumentView(args[0]) : name === "build-basis" ? buildBasisView() : name === "service-types" ? serviceTypesView() : name === "service-type" ? serviceTypeView(args[0]) : name === "catalogue" ? catalogueView() : name === "kostra-functions" ? kostraFunctionsView(args[0]) : name === "accuracy" ? accuracyView() : name === "service-areas" ? serviceAreasView() : name === "service-area-kommune" ? serviceAreaKommuneView(args[0], args[1]) : name === "service-area" ? serviceAreaView(args[0], args[1]) : name === "law-decisions" ? lawDecisionsView() : name === "law-decision" ? lawDecisionView(args[0]) : name === "duties" ? dutiesView(args[0]) : name === "duties-doc" ? dutiesDocument(args[0]) : name === "screening" ? screeningView(args[0], null) : name === "screening-law" ? screeningView(args[0], "law") : name === "screening-forskrift" ? screeningView(args[0], "forskrift")
+    : name === "eu-act" ? euAct(args.join("/")) : name === "regelide" ? regelideView() : name === "assistant" ? assistantView() : name === "bidra" ? contributeView() : name === "om-dataene" ? aboutView() : name === "lover" ? lawsView() : name === "lab" ? (args.length ? labView(args[0], args.slice(1)) : labHome()) : name === "arbeidsbenk" ? workbench.open(args[0], args[1]) : name === "kommune" ? kommuneView(args[0]) : name === "krav" ? demandsView(args[0], args[1], args[2]) : name === "changes" ? changesView() : name === "changed-sections" ? changedSectionsView(args[0]) : name === "changed-doc" ? changedDocumentView(args[0]) : name === "build-basis" ? buildBasisView() : name === "service-types" ? serviceTypesView() : name === "service-type" ? serviceTypeView(args[0]) : name === "catalogue" ? catalogueView() : name === "kostra-functions" ? kostraFunctionsView(args[0]) : name === "accuracy" ? accuracyView() : name === "service-areas" ? serviceAreasView() : name === "service-area-kommune" ? serviceAreaKommuneView(args[0], args[1]) : name === "service-area" ? serviceAreaView(args[0], args[1]) : name === "law-decisions" ? lawDecisionsView() : name === "law-decision" ? lawDecisionView(args[0]) : name === "horinger" ? hearingsView(args[0]) : name === "duties" ? dutiesView(args[0]) : name === "duties-doc" ? dutiesDocument(args[0]) : name === "screening" ? screeningView(args[0], null) : name === "screening-law" ? screeningView(args[0], "law") : name === "screening-forskrift" ? screeningView(args[0], "forskrift")
     : name === "more-duties" ? moreDutiesView(args[0]) : name === "supervision" ? supervisionView() : name === "screening-doc" ? screeningDocument(args[0], args[1]) : name === "form" ? formView(args.join("/")) : name === "forms" ? formsView(false, args.join("/")) : name === "forms-outside" ? formsView(true, args.join("/")) : name === "tilgjengelighet" ? accessibilityView() : (shown = "", home());   // an address the page does not know shows the front page, and is named as it
   go.then(() => { if (name && name !== "search" && name !== "assistant" && name !== "bidra" && name !== "om-dataene" && name !== "lover") takeAway(name); arrived(shown); if (name) view.focus({ preventScroll: true }); })
     .catch(error => { fail(error); arrived(shown); if (name) view.focus({ preventScroll: true }); });  // after a change of view, the keyboard and a screen reader start at its top
@@ -242,8 +242,8 @@ document.getElementById("search").addEventListener("submit", event => {
   location.hash = "search/" + document.getElementById("in").value + "/" + enc(document.getElementById("q").value.trim());
 });
 // The suggestion form's area follows the view the reader stands on, until the reader has chosen one.
-const AREA_OF = { section: "paragraf", document: "paragraf", search: "sok", "law-decisions": "historikk", "law-decision": "historikk", "eu-act": "eu", forms: "skjema", "forms-outside": "skjema", form: "skjema",
-  kommune: "kommune", duties: "kommune", "duties-doc": "kommune", "more-duties": "kommune", supervision: "kommune", "service-types": "kommune", "service-type": "kommune", "build-basis": "kommune", regelide: "kommune", "service-areas": "kostnad", "service-area": "kostnad", "service-area-kommune": "kostnad", "kostra-functions": "kostnad", accuracy: "data",
+const AREA_OF = { section: "paragraf", document: "paragraf", search: "sok", "law-decisions": "historikk", "law-decision": "historikk", horinger: "horing", "eu-act": "eu", forms: "skjema", "forms-outside": "skjema", form: "skjema",
+  arbeidsbenk: "kommune", kommune: "kommune", krav: "kommune", duties: "kommune", "duties-doc": "kommune", "more-duties": "kommune", supervision: "kommune", "service-types": "kommune", "service-type": "kommune", "build-basis": "kommune", regelide: "kommune", "service-areas": "kostnad", "service-area": "kostnad", "service-area-kommune": "kostnad", "kostra-functions": "kostnad", accuracy: "data",
   lab: "lab", changes: "endringer", "changed-sections": "endringer", "changed-doc": "endringer", assistant: "assistent", screening: "paragraf", catalogue: "skjema" };
 {
   const area = document.getElementById("feedback-area");
@@ -253,6 +253,8 @@ const AREA_OF = { section: "paragraf", document: "paragraf", search: "sok", "law
   window.addEventListener("hashchange", follow); follow();
   document.getElementById("feedback-pictures").append(el("a", { href: REPO + "/issues/new?template=forslag.yml", rel: "noopener" }, "Bruk skjemaet på GitHub (krever konto)"), ".");
 }
+// A kommuneleder who comes back to the site's own address lands on their kommune. The logo still leads to the front page.
+if (!location.hash && lens() === "kommuneleder" && mineKommune()) history.replaceState(null, "", "#kommune/" + enc(mineKommune().code));
 // What the links answered is read before the first view is drawn, so that no dead one is offered as a link (issue #424).
 readLinkStatus().then(() => { window.addEventListener("hashchange", route); route(); });
 

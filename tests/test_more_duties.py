@@ -15,7 +15,7 @@ from pathlib import Path
 
 import pytest
 from test_portal_reader import NODE, run_reader
-from test_publish import AI_DRAFT, make_build, small_graph
+from test_publish import AI_DRAFT, REASONS, make_build, small_graph
 from test_rundskriv_comments_portal import find, render, text
 
 from ogl_ontology.duties import levels_named
@@ -72,12 +72,12 @@ def graph() -> dict:
 
 
 def build_with(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, *lines: dict) -> Build:
-    """The small build, with the lines in a second file of drafts, as in the live build. The first has the text a service type names."""
+    """The small build, with the lines in a second file of drafts, as in the live build. The first has the texts the service types name."""
     tmp_path.mkdir(parents=True, exist_ok=True)
     real = moreduties.run
 
     def run(build: Build, options: dict) -> None:
-        for name, rows in zip(modeltext.input_names(2), ([AI_DRAFT], lines)):
+        for name, rows in zip(modeltext.input_names(2), ([AI_DRAFT, *REASONS], lines)):
             path = tmp_path / f"{name}.jsonl"
             path.write_text("".join(json.dumps(line) + "\n" for line in rows), "utf-8")
             build.inputs.append(Input(name=name, path=str(path), source="drafts", licence="Apache-2.0", licence_verified=False, attribution="drafts"))
@@ -105,7 +105,7 @@ def test_a_find_by_a_model_is_marked_and_kept_apart_from_what_the_rules_found(tm
     assert rows[S4]["mark"] == "Funnet av KI: Claude Opus 5.6, 22.12.2026. Claude Fable 5.2 leste paragrafen for seg og er enig. Ikke validert av et menneske."
     assert rows[S4]["method"] is None and rows[S4]["statements"] == [] and rows[S4]["levels"] == "kommune"
     assert rows[S3]["generated_by"] is None and rows[S3]["mark"] is None and all(r["review_status"] == "unreviewed" for r in rows.values())
-    assert not failed(build) and [r["id"] for r in build.rows("model_text")] == [AI_DRAFT["id"]] and build.notes["more_duties"]["laws"]["found_by"] == {"model": 1, "words": 1, "words+model": 1}
+    assert not failed(build) and [r["id"] for r in build.rows("model_text")] == [AI_DRAFT["id"], *(r["id"] for r in REASONS)] and build.notes["more_duties"]["laws"]["found_by"] == {"model": 1, "words": 1, "words+model": 1}
     assert not {r["section_id"] for r in build.rows("duty_candidate")} & set(rows)
     # Each table names the file its own rows are from, and not the other.
     assert [s for s in build.tables["more_duty"].sources if s.startswith("model_drafts")] == ["model_drafts_2"]

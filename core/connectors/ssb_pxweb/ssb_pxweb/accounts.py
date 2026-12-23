@@ -1,12 +1,18 @@
 """Kommune accounts from SSB's KOSTRA tables, latest year (issue #13, first part).
 
-Two tables, fetched with the same code as the service-user tables and written
+Two tables of the latest year, fetched with the same code as the service-user tables and written
 down unchanged, in 1000 kroner:
 
 * **12367**: the operating accounts of the kommune group (``kommunekonsern``)
   per service function and type of spending or income.
 * **12364**: what the kommune is financed by: free income (general grant plus
   tax), other state transfers, property tax, and the totals.
+
+And one table over the last five years, each cell beside SSB's figure for the whole country:
+
+* **12143**: three key figures of the kommune's economy in per cent of gross operating income: net operating
+  result, the free reserve (disposisjonsfond) and net loan debt. A kommune that got a new number has no figure
+  for the years before; SSB's mark for that is kept and it is never read as zero.
 
 These are accounts, not budgets. Which functions belong to which service area
 is decided in ``ogl_ontology.groups.costs``, not here.
@@ -46,10 +52,20 @@ FINANCING = {
     "AGD1": "net operating expenditure, total",
 }
 
+# Key figures of the kommune's economy, in per cent of gross operating income, as SSB works them out.
+KEY_FIGURES = {
+    "AGD23": "net operating result (netto driftsresultat)",
+    "56": "free reserve (disposisjonsfond)",
+    "KG31": "net loan debt (netto lånegjeld)",
+}
+KEY_FIGURE_YEARS = 5
+
 TABLES: dict[str, dict[str, Any]] = {
     "12367": {"contents": ["KOSbelop0000"],
               "select": {"KOKregnskapsomfa0000": [SCOPE], "KOKfunksjon0000": FUNCTIONS, "KOKart0000": list(ARTS)}},
     "12364": {"contents": ["KOSbelop0000"], "select": {"KOKartkap0000": list(FINANCING)}},
+    "12143": {"contents": ["KOSbelopbrinv0000"], "select": {"KOKartkap0000": list(KEY_FIGURES)},
+              "tid": f"top({KEY_FIGURE_YEARS})", "country_beside": True},
 }
 
 
