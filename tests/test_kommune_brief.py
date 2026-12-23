@@ -171,7 +171,7 @@ def test_the_briefs_in_the_repository_keep_to_the_rules_that_need_no_figures():
         def of(self, name: str, code: str) -> Figure:
             return Figure(0, "0", "", "14746", "")
 
-    briefs = [json.loads(line) for line in DRAFTS.read_text("utf-8").splitlines()]
+    briefs = [d for d in map(json.loads, DRAFTS.read_text("utf-8").splitlines()) if d["kind"] == "kommune_brief"]
     assert len({b["region_code"] for b in briefs}) == len({b["id"] for b in briefs}) == len(briefs) > 0
     for brief in briefs:
         assert brief["kind"] == "kommune_brief" and marking_faults(brief) == []

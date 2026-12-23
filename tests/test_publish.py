@@ -13,7 +13,7 @@ import pytest
 from ogl_publish.api import FORMS_LICENCE, ROUTES, Api, openapi
 from ogl_publish.build import NOT_PROTECTED, OPEN_DOCUMENTS, PUBLIC_STATEMENTS, Build, BuildFailed, Input, publish
 from ogl_publish.portal import page as portal_page
-from ogl_publish.steps import changedsections, changes, duties, euacts, forms, kor, lawcases, lawgraph, origin, regelide, reporting, rundskrivcomments, screening, servicecosts, services, supervision
+from ogl_publish.steps import buildbasis, changedsections, changes, duties, euacts, forms, kor, lawcases, lawgraph, origin, regelide, reporting, rundskrivcomments, screening, servicecosts, services, supervision
 from ogl_publish.store import load, open_readonly
 from ogl_publish.tables import Column, Table, TableError, write_table
 
@@ -187,6 +187,28 @@ SERVICE_TYPES = [
     # written against an older law: the section it names is not in this build under that number
     type_record(TYPE_GONE, "Eldre prøving", [("duty", "LOV-2001-01-01-1 § 9", "section:2001-01-01-1:paragraf-9")], service_area=None, description=AI_SAYS),
 ]
+# A whole build basis for the first of them, as an AI session would write one: one rule, one step, one test, and a quote from section 1.
+BUILD_BASIS = {"service_type": TYPE, "generated_by": {"model": "test-model", "version": "2026-12-22"}, "review_status": "unreviewed", "summary": "Barn får prøving.",
+               "definition": {"purpose": "Prøve.", "recipients": "Barn.", "starts_when": "Noen søker.", "ends_with": "Et vedtak.", "not_included": "Voksne."},
+               "sources": [{"id": "lov", "title": "Prøveloven", "publisher": "Lovdata", "kind": "law", "document": "LOV-2001-01-01-1", "state": "current", "read_on": "2026-12-22"},
+                           {"id": "svar", "title": "Svar om prøving", "publisher": "Prøvingsetaten", "kind": "guidance", "url": "https://example.no/svar", "state": "older_wording",
+                            "state_note": "Eldre enn loven.", "read_on": "2026-12-22"}],
+               "terms": [{"term": "Prøving", "meaning": "Å prøve.", "basis": [{"source": "svar"}]}],
+               "parameters": [{"id": "price", "label": "Pris", "unit": "kroner", "values": [{"value": 100}], "basis": [{"source": "svar"}]}],
+               "data_needed": [{"label": "Alder", "from_where": "Folkeregisteret", "access": "API.", "used_by": ["R01"], "basis": [{"source": "svar"}]}],
+               "rules": [{"id": "R01", "title": "Rett til prøving", "kind": "condition", "decided_by": "system", "text": "Barn får prøving.",
+                          "basis": [{"source": "lov", "section": "1", "quote": "Loven skal sikre prøving."}]}],
+               "process": [{"step": 1, "title": "Vedtak", "who": "system", "does": "Fatter vedtak.", "rules": ["R01"]}], "human_decisions": ["Klager."],
+               "data_protection": [{"text": "Hent bare alder.", "basis": [{"source": "svar"}]}], "costs": [{"text": "Ingen tall.", "basis": []}], "in_use": None,
+               "conflicts": [{"id": "C1", "title": "Uklar alder", "text": "To kilder er uenige.", "suggestion": "Spør.", "who_decides": "Kommunen.", "basis": [{"source": "svar"}]}],
+               "insights": [{"title": "Lik en annen", "text": "Kan deles.", "basis": [{"source": "svar"}]}], "missing": ["Pris for voksne."],
+               "tests": [{"id": "T01", "title": "Ett barn", "kind": "period", "origin": "worked_out", "given": {"applied": "2026-06-15", "year_starts": "2026-08-01"},
+                          "expect": {"from": "2026-08-01", "to": "2027-07-31"}, "source": None}]}
+_ENTRY = {"owner": "Prøveby kommune", "url": "https://example.no/system", "checked_on": "2026-12-22"}
+BUILD_SOLUTIONS = {"generated_by": {"model": "test-model", "version": "2026-12-22"}, "review_status": "unreviewed",
+                   "solutions": [{**_ENTRY, "id": "proving", "title": "Prøvingssystemet", "kind": "open_source", "licence": "MIT", "does": "Tar imot søknader.", "service_types": [TYPE]}],
+                   "shared_parts": [{**_ENTRY, "id": "skjema", "title": "Skjemabyggeren", "kind": "source_available", "licence": None, "does": "Lager skjemaer."}],
+                   "catalogues": [{**_ENTRY, "id": "katalog", "title": "Katalogen", "state": "open", "holds": "Flere systemer."}]}
 CATALOGUE = [
     {"id": FORM, "type": "public_service", "title": {"nb": "Melding om prøving", "en": "Notice of testing"}, "legal_link_count": 3, "catalogue_page": "https://data.norge.no/nb/services/1",
      "competent_authority": [{"id": "974760673", "id_scheme": "no-orgnr", "name": {"nb": "Registerenheten i Brønnøysund"}}],
@@ -303,6 +325,7 @@ ORIGINS.append(origin_record(SECOND_ACT, ORIGINS[0]["origin_text"], [(c["kind"],
 LOVTIDEND = dict(source="lovdata-lovtidend", licence="NLOD-2.0 (not stated for these files by the publisher)", licence_verified=False, reuse_basis=NOT_PROTECTED, attribution="Kilde: Lovdata, Norsk Lovtidend")
 
 
+GUIDE_PAGES: list[dict] = []   # Helsedirektoratet's guide pages on what a service is; tests/test_service_guides.py has some
 REGELIDE_COMMIT = "1837e82729f4bf8b62116a049c8453366ac08971"
 NLOD = {"@id": "http://publications.europa.eu/resource/authority/licence/NLOD_2_0"}
 KATALOG = "https://finnuro.github.io/regel-ide/katalog/tjenester/"
@@ -372,6 +395,8 @@ def make_build(tmp_path: Path, graph: dict | None = None, **stated) -> Build:
     regelide_manifest = write_regelide(tmp_path / "regelide")
     for name, rows in (("kor_duties", KOR_DUTIES), ("kor_links", KOR_LINKS)):
         (tmp_path / f"{name}.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows), "utf-8")
+    guides = tmp_path / "guides.jsonl"
+    guides.write_text("".join(json.dumps(r) + "\n" for r in GUIDE_PAGES), "utf-8")
     brreg = dict(source="brreg-oppgaveregisteret", licence="NLOD-2.0 (not confirmed by the publisher)", licence_verified=False, reuse_basis=OPEN_DOCUMENTS, attribution="Brønnøysundregistrene")
     build = Build([Input(name="law_graph", path=str(path), **lovdata),
                    Input(name="laws_pack", path=str(pack(tmp_path / "laws.tar.bz2", {"nl/nl-20010101-001.xml": LAW_FILE})), **lovdata),
@@ -393,7 +418,8 @@ def make_build(tmp_path: Path, graph: dict | None = None, **stated) -> Build:
                    Input(name="helsedirektoratet_commentaries", path=str(tmp_path / "comments.jsonl"), **HELSEDIR,
                          content_sha256=rundskrivcomments.records_sha256(tmp_path / "comments.jsonl"), sha256_covers=rundskrivcomments.COVERS),
                    Input(name=regelide.INPUT, path=str(regelide_manifest), source=regelide.SOURCE, licence=regelide.LICENCE, licence_verified=True,
-                         attribution=regelide.ATTRIBUTION, content_sha256=regelide.records_sha256(regelide_manifest), sha256_covers=regelide.COVERS)])
+                         attribution=regelide.ATTRIBUTION, content_sha256=regelide.records_sha256(regelide_manifest), sha256_covers=regelide.COVERS)]
+                  + ([Input(name=services.GUIDES, path=str(guides), **HELSEDIR, content_sha256=services.records_sha256(guides), sha256_covers=services.COVERS)] if GUIDE_PAGES else []))
     lawgraph.run(build, {})
     euacts.run(build, {})
     changes.run(build, {})
@@ -408,6 +434,7 @@ def make_build(tmp_path: Path, graph: dict | None = None, **stated) -> Build:
     supervision.run(build, {})
     kor.run(build, {})
     rundskrivcomments.run(build, {"fewest_rundskriv_comments": 1})
+    buildbasis.run(build, {"build_bases": {TYPE: BUILD_BASIS}, "build_solutions": BUILD_SOLUTIONS})
     changedsections.run(build, {})
     screening.run(build, {})
     return build
@@ -888,6 +915,7 @@ def test_both_forms_point_at_each_other(tmp_path: Path):
     api = Api(load(build.write(tmp_path / "builds"), tmp_path / "served"))
     plain = get(api, "/v1/eu-acts/32011l0083")
     assert plain["page"]["other_form"] == {"act": "32011l0083*", "documents": 1} and "not merged" in plain["caveats"][0]
+    assert plain["caveats_nb_short"][0] == "Lenker som skriver nummeret «32011l0083*», er ikke med i dette svaret."
     assert get(api, "/v1/eu-acts/32011l0083%2A")["page"]["other_form"] == {"act": "32011l0083", "documents": 1}
 
 
@@ -1128,7 +1156,7 @@ def test_a_service_type_says_what_it_is_in_the_laws_words_or_marked_as_written_b
     """Issue #450. The model's text comes only with --model-drafts; without it the page has nothing to show."""
     law, without = (get(api, f"/v1/service-types/{t}")["data"]["description"] for t in (TYPE, TYPE_GONE))
     assert law["source_type"] == "law" and law["generated_by"] is None and law["mark"] is None and law["review_status"] == "unreviewed"
-    assert law["passages"] == [{"text": "Loven skal sikre prøving.", "sections": [{"section_id": S1, "section_number": "1", "section_title": "Formål", "document_id": LAW,
+    assert law["passages"] == [{"text": "Loven skal sikre prøving.", "source": None, "sections": [{"section_id": S1, "section_number": "1", "section_title": "Formål", "document_id": LAW,
                                                                                     "document_title": "Lov om prøving", "document_short_title": "Prøveloven"}]}]
     assert without["source_type"] == "model" and without["passages"] == [] and without["generated_by"] is None
     body = get(Api(load(with_drafts(tmp_path, AI_DRAFT).write(tmp_path / "builds"), tmp_path / "served")), f"/v1/service-types/{TYPE_GONE}")
@@ -1148,7 +1176,7 @@ def test_the_committed_drafts_are_the_ones_the_service_types_name_and_each_is_ma
     from ogl_publish.modeltext import marking_faults
     folder = Path(__file__).resolve().parents[1] / "core" / "ontology" / "ogl_ontology" / "services" / "data"
     drafts = [json.loads(line) for line in (folder / "service_type_model_drafts.jsonl").read_text("utf-8").splitlines()]
-    assert sorted(d["id"] for d in drafts) == sorted(e["draft"] for e in load_descriptions()["descriptions"].values() if e["source_type"] == "model")
+    assert sorted(d["id"] for d in drafts) == sorted(e["draft"] for entry in load_descriptions()["descriptions"].values() if (e := entry.get("otherwise", entry))["source_type"] == "model")
     assert not [d["id"] for d in drafts if marking_faults(d) or d["kind"] != "description" or not all(c["citations"] for c in d["claims"])]
 
 
@@ -2073,7 +2101,7 @@ def test_too_few_comments_fail_the_build(tmp_path: Path):
 def test_every_caveat_a_route_gives_has_its_norwegian_sentence(api: Api):
     """A caveat without a Norwegian entry falls back to English on a Norwegian page; this catches it for every route."""
     queries = {"/v1/lookup": f"document={LAW}&number=1", "/v1/search": "q=prøving", "/v1/cite": "q=Prøveloven § 1"}
-    missing = {}
+    missing, too_long = {}, {}
     for route in ROUTES:
         if route.path in ("/v1/decision-sheets", "/v1/kostra-functions", "/v1/accuracy", "/v1/sections/{id}/kostra-indicators", "/v1/link-status"):   # this build has no such table; tests/test_decision_sheet.py, test_kostra_portal.py, test_graph_accuracy.py, test_kostra_indicators.py and test_link_status_portal.py check the caveats
             continue
@@ -2082,4 +2110,8 @@ def test_every_caveat_a_route_gives_has_its_norwegian_sentence(api: Api):
         untranslated = [c for c, nb in zip(body["caveats"], body["caveats_nb"]) if c == nb]
         if untranslated:
             missing[route.path] = untranslated
-    assert missing == {}
+        assert len(body["caveats_nb_short"]) == len(body["caveats"]), route.path
+        long = [s for c, s in zip(body["caveats"], body["caveats_nb_short"]) if s == c or len(s.split()) > 20]
+        if long:
+            too_long[route.path] = long
+    assert missing == {} and too_long == {}

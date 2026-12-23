@@ -36,8 +36,25 @@ rm -f "$WORK/store-tally"
 
 # When the build stops, the last lines of the log say in which step and with which exit code, and show the end of each
 # log the step wrote, so that a failed night's build can be read without running it again (issue #189).
+# When a source could not be read, the very last line names it.
+rm -f "$WORK/failed-source"
+from_source() {  # from_source NAME COMMAND...: when the command fails, NAME is the source to blame
+  local name="$1" code=0
+  shift
+  "$@" || code=$?
+  [ "$code" -eq 0 ] || printf '%s\t%s\n' "${JOB:-}" "$name" >> "$WORK/failed-source"
+  return "$code"
+}
+source_failed() {  # stop when a source has failed in a job beside the rest, and show the job's own words
+  local job
+  [ -s "$WORK/failed-source" ] || return 0
+  job=$(head -n 1 "$WORK/failed-source" | cut -f 1)
+  tail -n 20 "$WORK/$job.log" >&2 || true
+  exit 1
+}
 STEP="start"
 step() {
+  source_failed  # a source asked beside the rest: stop now, and not in the step that would have needed it
   STEP="$1"
   echo "== $1"
   touch "$WORK/.step-started"
@@ -45,11 +62,13 @@ step() {
 stopped() {
   local code=$?
   [ "$code" -eq 0 ] && return 0
-  local job
+  local job source=""
+  if [ -s "$WORK/failed-source" ]; then source=$(head -n 1 "$WORK/failed-source" | cut -f 2); fi  # before the jobs are ended below: they did not fail
   for job in $(jobs -p); do  # nobody needs what is still being fetched
     pkill -P "$job" 2> /dev/null || true
     kill "$job" 2> /dev/null || true
   done
+  { wait || true; } 2> /dev/null  # so that the shell's own words about them do not come after the last line
   echo "build stopped in step \"$STEP\" with exit code $code" >&2
   for log in "$WORK"/*.log; do
     if [ -f "$log" ] && [ -f "$WORK/.step-started" ] && ! [ "$WORK/.step-started" -nt "$log" ]; then
@@ -57,6 +76,9 @@ stopped() {
       tail -n 30 "$log" >&2
     fi
   done
+  if [ -n "$source" ]; then
+    echo "build stopped because of a source, in or after step \"$STEP\": $source could not be read, or its answer did not pass the checks" >&2
+  fi
   return "$code"
 }
 trap stopped EXIT
@@ -68,16 +90,17 @@ step "install"
 # The sources that are asked over the network, apart from Lovdata's packs, are asked beside the rest: at the pace each one
 # allows they take minutes of waiting, and the law graph can be made meanwhile (issue #432). Each publisher has one job
 # that asks for one thing at a time, so no site is asked more often than before. Each job is waited for in the step that
-# needs it. If a source cannot be read the script stops there, and the live site stays as it is.
+# needs it. If a source cannot be read the script stops at the next step it comes to, and the live site stays as it is.
 beside() {  # beside NAME COMMAND...: start it, with its words in $WORK/NAME.log
   local name="$1"
   shift
-  "$@" > "$WORK/$name.log" 2>&1 &
+  { JOB="$name"; "$@"; } > "$WORK/$name.log" 2>&1 &
   printf -v "job_$name" %s "$!"
 }
 wait_for() {  # wait_for NAME WHAT: stop here when it failed; nothing to wait for when it was never started
   local job="job_$1"
   if [ -n "${!job:-}" ] && ! wait "${!job}"; then
+    source_failed
     tail -n 20 "$WORK/$1.log" >&2
     echo "$2 could not be read" >&2
     exit 1
@@ -107,7 +130,7 @@ ask_stortinget() {
     # shellcheck disable=SC2086  # the sessions are two words
     if "$PYTHON" scripts/same_day.py take --store "$STORE/today" --out "$CASES" $sessions; then return 0; fi
   fi
-  for session in $sessions; do "$PYTHON" -m stortinget law-cases "$session" --out "$CASES" || return 1; done
+  for session in $sessions; do from_source "Stortinget" "$PYTHON" -m stortinget law-cases "$session" --out "$CASES" || return 1; done
   # shellcheck disable=SC2086
   if [ -n "$STORE" ]; then "$PYTHON" scripts/same_day.py keep --store "$STORE/today" --out "$CASES" $sessions; fi
 }
@@ -131,10 +154,10 @@ if ! ls "$CASES"/stortinget_law_cases_*.jsonl > /dev/null 2>&1; then beside stor
 # holds the connector's regelide_services.manifest.json to build without asking.
 REGELIDE_COMMIT=1837e82729f4bf8b62116a049c8453366ac08971
 ask_registers() {
-  if [ ! -s "$FORMS/oppgaveregisteret_forms.jsonl" ]; then "$PYTHON" -m oppgaveregisteret forms --out "$FORMS" || return 1; fi
-  if [ ! -s "$KORDIR/kor_duties.jsonl" ]; then "$PYTHON" -m kor duties --out "$KORDIR" || return 1; fi
-  if [ ! -s "$FDKDIR/fdk_services.jsonl" ]; then "$PYTHON" -m public_services fdk --out "$FDKDIR" || return 1; fi
-  if [ ! -s "$RIDIR/regelide_services.manifest.json" ]; then "$PYTHON" -m public_services regelide --commit "$REGELIDE_COMMIT" --out "$RIDIR" || return 1; fi
+  if [ ! -s "$FORMS/oppgaveregisteret_forms.jsonl" ]; then from_source "Oppgaveregisteret" "$PYTHON" -m oppgaveregisteret forms --out "$FORMS" || return 1; fi
+  if [ ! -s "$KORDIR/kor_duties.jsonl" ]; then from_source "Kommunalt rapporteringsregister (KOR)" "$PYTHON" -m kor duties --out "$KORDIR" || return 1; fi
+  if [ ! -s "$FDKDIR/fdk_services.jsonl" ]; then from_source "Felles datakatalog" "$PYTHON" -m public_services fdk --out "$FDKDIR" || return 1; fi
+  if [ ! -s "$RIDIR/regelide_services.manifest.json" ]; then from_source "Regel-IDE's service catalogue" "$PYTHON" -m public_services regelide --commit "$REGELIDE_COMMIT" --out "$RIDIR" || return 1; fi
 }
 beside registers ask_registers
 
@@ -144,14 +167,14 @@ beside registers ask_registers
 # already holds the ssb_*.jsonl files to build without asking SSB.
 ask_ssb() {
   if [ ! -s "$SSBDIR/ssb_kommune_accounts.jsonl" ]; then
-    "$PYTHON" -m ssb_pxweb population --out "$SSBDIR" || return 1
-    "$PYTHON" -m ssb_pxweb service-users --out "$SSBDIR" || return 1
-    "$PYTHON" -m ssb_pxweb accounts --out "$SSBDIR" || return 1
+    from_source "SSB" "$PYTHON" -m ssb_pxweb population --out "$SSBDIR" || return 1
+    from_source "SSB" "$PYTHON" -m ssb_pxweb service-users --out "$SSBDIR" || return 1
+    from_source "SSB" "$PYTHON" -m ssb_pxweb accounts --out "$SSBDIR" || return 1
   fi
-  if [ ! -s "$SSBDIR/ssb_kostra_function_totals.jsonl" ]; then "$PYTHON" -m ssb_pxweb function-totals --out "$SSBDIR" || return 1; fi
+  if [ ! -s "$SSBDIR/ssb_kostra_function_totals.jsonl" ]; then from_source "SSB" "$PYTHON" -m ssb_pxweb function-totals --out "$SSBDIR" || return 1; fi
   # What KOSTRA counts for a duty, per kommune (issue #233): five small queries. The build sets the figures beside the section
   # each bears on; the ties are unreviewed and the build holds them there.
-  if [ ! -s "$SSBDIR/ssb_duty_indicators.jsonl" ]; then "$PYTHON" -m ssb_pxweb duty-indicators --out "$SSBDIR" || return 1; fi
+  if [ ! -s "$SSBDIR/ssb_duty_indicators.jsonl" ]; then from_source "SSB" "$PYTHON" -m ssb_pxweb duty-indicators --out "$SSBDIR" || return 1; fi
 }
 beside ssb ask_ssb
 
@@ -160,14 +183,23 @@ beside ssb ask_ssb
 # minutes). The directorate states NLOD for its open data; the contract does not mark these pages verified (rule 6). The
 # build id leaves out the time of the fetch, so the same comments give the same build. Set OGL_HELSEDIR_DIR to a folder
 # that already holds helsedirektoratet_commentaries.jsonl to build without asking.
-if [ ! -s "$HDDIR/helsedirektoratet_commentaries.jsonl" ]; then
-  beside helsedirektoratet "$PYTHON" -m helsedirektoratet commentaries --out "$HDDIR" --cache "$WORK/helsedirektoratet-cache"
-fi
+# After them, the five pages of its guides that say what a service is (issue #454), at the same pace. They only put the
+# directorate's words where the build has a text of its own, so a page that cannot be read does not stop the build: that
+# service then keeps the other text, and the log says so.
+ask_helsedirektoratet() {
+  if [ ! -s "$HDDIR/helsedirektoratet_commentaries.jsonl" ]; then
+    from_source "Helsedirektoratet" "$PYTHON" -m helsedirektoratet commentaries --out "$HDDIR" --cache "$WORK/helsedirektoratet-cache" || return 1
+  fi
+  if [ ! -s "$HDDIR/helsedirektoratet_guides.jsonl" ]; then
+    "$PYTHON" -m helsedirektoratet guides --out "$HDDIR" --cache "$WORK/helsedirektoratet-cache" || echo "[guides] not every page of Helsedirektoratet's guides could be read: those services keep the text the build has"
+  fi
+}
+beside helsedirektoratet ask_helsedirektoratet
 
 step "Lovdata's packs"
 for pack in gjeldende-lover gjeldende-sentrale-forskrifter; do
   if [ ! -s "$PACKS/$pack.tar.bz2" ]; then
-    curl -fsSL --retry 3 -o "$PACKS/$pack.tar.bz2" "https://api.lovdata.no/v1/publicData/get/$pack.tar.bz2"
+    from_source "Lovdata's pack $pack" curl -fsSL --retry 3 -o "$PACKS/$pack.tar.bz2" "https://api.lovdata.no/v1/publicData/get/$pack.tar.bz2"
   fi
   sha256sum "$PACKS/$pack.tar.bz2"
 done
@@ -213,9 +245,9 @@ step "Norsk Lovtidend: where each act came from"
 LTI="${OGL_LOVTIDEND_DIR:-$WORK/lovtidend}"
 mkdir -p "$LTI" "$WORK/origin"
 if ! ls "$LTI"/lovtidend-avd1-*.tar.bz2 > /dev/null 2>&1; then
-  curl -fsSL --retry 3 -o "$WORK/lovdata-list.json" "https://api.lovdata.no/v1/publicData/list"
+  from_source "Lovdata's list of packs" curl -fsSL --retry 3 -o "$WORK/lovdata-list.json" "https://api.lovdata.no/v1/publicData/list"
   for pack in $("$PYTHON" -c "import json, re, sys; print(' '.join(f['filename'] for f in json.load(open(sys.argv[1])) if re.fullmatch(r'lovtidend-avd1-[0-9-]+\.tar\.bz2', f['filename'])))" "$WORK/lovdata-list.json"); do
-    curl -fsSL --retry 3 -o "$LTI/$pack" "https://api.lovdata.no/v1/publicData/get/$pack"
+    from_source "Lovdata's pack $pack" curl -fsSL --retry 3 -o "$LTI/$pack" "https://api.lovdata.no/v1/publicData/get/$pack"
   done
 fi
 lovtidend_packs=()
@@ -262,6 +294,9 @@ echo "[store] reused $reused of $steps steps"
 step "Helsedirektoratet's comments to sections (waiting for them)"
 wait_for helsedirektoratet "Helsedirektoratet's comments"
 wc -l "$HDDIR/helsedirektoratet_commentaries.jsonl"
+if [ -f "$WORK/helsedirektoratet.log" ]; then grep '^\[guides\]' "$WORK/helsedirektoratet.log" || true; fi
+guides=()
+[ ! -s "$HDDIR/helsedirektoratet_guides.jsonl" ] || guides+=(--service-guides "$HDDIR/helsedirektoratet_guides.jsonl")
 
 # The documents of Udir, Nav and Bufdir that name sections (issue #152). The build asks none of these sites for anything: a
 # weekly workflow (.github/workflows/publisher-documents.yml) reads them and keeps the result on a release of this
@@ -312,6 +347,13 @@ wc -l "$WORK/storting_law_cases.jsonl"
 # same files, byte for byte, so a night when Lovdata changed nothing publishes nothing new. The day the stored copy was
 # read from the publishers does go in, since the portal shows it; it changes once a week. So does the day Stortinget was read,
 # so two builds of different days have different ids. When the law data is from is read from the packs themselves.
+
+# The texts a language model wrote before the build, joined to the one file the build takes: what each service is (issue #450),
+# the decision sheets (issue #464) and the briefs for a kommune (issue #160). They are sources in the repository, and no model
+# is called. Each text is let in by its gate or left out; what is wrong in a decision sheet itself stops the build. A new file
+# of drafts is added to this line.
+awk 1 core/ontology/ogl_ontology/services/data/service_type_model_drafts.jsonl core/publish/drafts/model_drafts.jsonl > "$WORK/model_drafts.jsonl"
+
 step "build (stops here if a hard check fails)"
 rm -rf "$WORK/builds" "$WORK/served" dist
 "$PYTHON" -m ogl_publish build --corpus-graph "$WORK/corpus_graph.json" \
@@ -323,12 +365,12 @@ rm -rf "$WORK/builds" "$WORK/served" dist
   --in-force-decrees "$WORK/in-force/in_force_decrees.jsonl" \
   --service-area-links "$WORK/service-areas/group_links.jsonl" --kommune-costs "$WORK/service-areas/kommune_service_costs.jsonl" \
   --service-types "$WORK/service-types/service_types.jsonl" --catalogue-services "$FDKDIR/fdk_services.jsonl" \
+  ${guides[@]+"${guides[@]}"} \
   --kostra-functions "$SSBDIR/ssb_kostra_function_totals.jsonl" --kostra-indicators "$SSBDIR/ssb_duty_indicators.jsonl" \
   --rundskriv-comments "$HDDIR/helsedirektoratet_commentaries.jsonl" \
   --regelide "$RIDIR/regelide_services.manifest.json" \
-  --model-drafts core/ontology/ogl_ontology/services/data/service_type_model_drafts.jsonl \
+  --model-drafts "$WORK/model_drafts.jsonl" \
   ${publishers[@]+"${publishers[@]}"} \
-  --model-drafts core/publish/drafts/model_drafts.jsonl \
   ${links[@]+"${links[@]}"} \
   --graph-accuracy "$WORK/graph_accuracy.json" \
   --out "$WORK/builds" --publish

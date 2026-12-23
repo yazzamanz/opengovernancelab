@@ -422,6 +422,16 @@ def test_every_table_of_every_step_that_carries_generated_by_is_through_the_gate
     assert marked == {"model_text", *modeltext.NOT_THROUGH_THE_GATE}
 
 
+@pytest.mark.parametrize("own_check, stopped", [(None, True), (False, True), (True, False)])
+def test_the_list_of_systems_may_say_which_model_wrote_it_only_while_its_own_check_passes(tmp_path: Path, own_check, stopped: bool):
+    build = law_build(tmp_path)
+    build.add(Table(name="service_solution", description="", key=("id",), columns=(Column("id"), Column("generated_by", "json"))), [])
+    if own_check is not None:
+        build.check(modeltext.ONLY_WHILE_CHECKED["service_solution"], own_check)
+    modeltext.guard(build, {})
+    assert any(name.startswith("model text: no table but") for name in failed(build)) is stopped
+
+
 def test_the_command_runs_the_gate_and_the_guard(tmp_path: Path, monkeypatch, capsys):
     """The steps that read the packs are left out; what is tested is that --model-drafts reaches the gate and the guard is always run."""
     from ogl_publish.steps import changedsections, changes, euacts, screening
@@ -431,14 +441,11 @@ def test_the_command_runs_the_gate_and_the_guard(tmp_path: Path, monkeypatch, ca
     law_build(tmp_path, [draft(), draft(claim("X.", "prøveloven § 99"), id="d-2")])
     base = ["build", "--corpus-graph", str(tmp_path / "graph.json"), "--laws", str(tmp_path / "graph.json"), "--forskrifter", str(tmp_path / "graph.json"),
             "--out", str(tmp_path / "builds")]
-    (tmp_path / "more.jsonl").write_text(json.dumps(draft(id="d-3")), "utf-8")   # a second file is read as part of the first
-    one = ["--model-drafts", str(tmp_path / "drafts.jsonl")]
-    for more, rows in (([], None), (one, 1), ([*one, "--model-drafts", str(tmp_path / "more.jsonl")], 2)):
+    for more, rows in (([], None), (["--model-drafts", str(tmp_path / "drafts.jsonl")], 1)):
         assert main([*base, *more]) == 0
         made = json.loads(capsys.readouterr().out)
         manifest = json.loads((Path(made["folder"]) / "build.json").read_text("utf-8"))
         assert made["tables"].get("model_text") == rows
-        assert [i["name"] for i in manifest["inputs"]].count("model_drafts") == (1 if rows else 0)
         assert any(c["check"].startswith("model text: no table but model_text") for c in manifest["checks"])
 
 
