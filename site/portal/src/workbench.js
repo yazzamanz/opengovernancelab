@@ -131,7 +131,7 @@ const workbench = (() => {
   const TAG = { kind: "p", title: "h2", part: "h3", sub: "h4", p: "p", source: "p" };
   // The same words as elements. `on` is the preview on the page; without it, what goes to the clipboard: no class, no style.
   const drawn = (blocks, on) => blocks.map(b => el(on ? { ...TAG, title: "h3", part: "h4", sub: "h5" }[b.kind] : TAG[b.kind], on ? { "data-at": b.at || null, class: b.kind === "kind" ? "wb-kind" : null } : {},
-    b.kind === "source" ? ["[" + b.n + "] " + b.text + " ", (linkNote(b.url) || { link: true }).link ? el("a", { href: b.url, rel: on ? "noopener" : null }, b.url) : b.url, " . " + b.date + seen(b)] : [b.label ? el("strong", {}, b.label + ":") : null, (b.label ? " " : "") + b.text + marks(b)]));
+    b.kind === "source" ? ["[" + b.n + "] " + b.text + " ", linkUnlessDead(b.url, b.url), " . " + b.date + seen(b)] : [b.label ? el("strong", {}, b.label + ":") : null, (b.label ? " " : "") + b.text + marks(b)]));
   const richOf = blocks => { const writer = new XMLSerializer(); return drawn(blocks, false).map(n => writer.serializeToString(n)).join(""); };
 
   // ---- the draft in the browser ------------------------------------------------------------------------------------------------
