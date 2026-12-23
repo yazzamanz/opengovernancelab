@@ -17,6 +17,11 @@ of a law (``LOV-…``) or, where the kommune's task stands there, of a central r
 
 ``data/catalogue_links.json`` (issue #191) says what the project makes of each service a kommune has registered in Felles
 datakatalog: the service types it belongs to, or the reason it has none. It is a draft in the same way.
+
+``data/service_type_descriptions.json`` (issue #450) says what each service type is: sentences quoted from the law or a central
+regulation, or, only where the law no more than names the service, the id of a text a language model wrote. Those texts
+stand in ``data/service_type_model_drafts.jsonl``, which nothing here reads: they reach the build only through ``--model-drafts`` and
+its gate. The build looks every quote up in its own law text (``ogl_publish.steps.services``); here only the file's own rules are held.
 """
 
 from __future__ import annotations
@@ -78,7 +83,32 @@ def check_catalogue_links(links: Mapping[str, Any], draft: Mapping[str, Any]) ->
             raise ValueError(f"{name}: unknown reason {reason}")
 
 
-def _basis_document(ref: str) -> tuple[str, str]:
+def load_descriptions() -> dict[str, Any]:
+    """What each service type is, quoted from the law, or the name of the draft a model wrote (issue #450)."""
+    return _data("service_type_descriptions.json")
+
+
+def check_descriptions(descriptions: Mapping[str, Any], draft: Mapping[str, Any]) -> None:
+    """Raise ``ValueError`` unless every service type has one description with its source: sections quoted, or the draft a model wrote."""
+    entries, known = descriptions["descriptions"], {entry["id"] for entry in draft["service_types"]}
+    if set(entries) != known:
+        raise ValueError(f"service types and descriptions differ: {sorted(set(entries) ^ known)}")
+    for name, entry in entries.items():
+        source = entry.get("source_type")
+        if source == "law":
+            if set(entry) != {"source_type", "passages"} or not entry["passages"]:
+                raise ValueError(f"{name}: a description from the law is passages and nothing else")
+            for passage in entry["passages"]:
+                if not _REF_RE.match(passage.get("ref") or "") or not passage.get("quotes") or not all(q.strip() for q in passage["quotes"]):
+                    raise ValueError(f"{name}: a passage names its section and quotes it")
+        elif source == "model":
+            if entry != {"source_type": "model", "draft": "description-" + name.removeprefix("service_type:")}:
+                raise ValueError(f"{name}: a text a model wrote is named here and stands in service_type_model_drafts.jsonl, which only --model-drafts reads")
+        else:
+            raise ValueError(f"{name}: unknown source_type {source}")
+
+
+def basis_document(ref: str) -> tuple[str, str]:
     """The node id of the document a basis names, and the section's number as written."""
     kind, number, section = _REF_RE.match(ref).groups()
     return law_graph_id(number, _KIND[kind]), section
@@ -148,12 +178,18 @@ def _marked_by(section: str, found: Mapping[str, Any], by_section: Mapping[str, 
 
 
 def service_types(nodes: Iterable[Mapping[str, Any]], draft: Mapping[str, Any] | None = None,
-                  reviews: Mapping[str, Any] | None = None) -> dict[str, Any]:
-    """One record per proposed service type, each section checked against the law graph, and a report."""
+                  reviews: Mapping[str, Any] | None = None, descriptions: Mapping[str, Any] | None = None) -> dict[str, Any]:
+    """One record per proposed service type, each section checked against the law graph, and a report.
+
+    With the committed draft the committed descriptions go along; another draft has those it is given, or none.
+    """
+    descriptions = descriptions if descriptions is not None else load_descriptions() if draft is None else None
     draft = draft if draft is not None else load_draft()
     reviews = reviews if reviews is not None else load_reviews()
     check_draft(draft, reviews)
     check_area_sections(draft)
+    if descriptions is not None:
+        check_descriptions(descriptions, draft)
     nodes = list(nodes)
     found = rights(nodes)
     by_section = {record["section"]: record for record in found["records"]}
@@ -163,7 +199,7 @@ def service_types(nodes: Iterable[Mapping[str, Any]], draft: Mapping[str, Any] |
         in_force.setdefault((entry["law"]["id"], str(entry["section"].get("number")).lower()), []).append(section_id)
     # The two readers above read laws only. Of the regulations, those the draft names are read here, by the duty reader's own rule.
     named = {document for entry in draft["service_types"] for basis in entry["legal_basis"]
-             if (document := _basis_document(basis["ref"])[0]).startswith("forskrift:")}
+             if (document := basis_document(basis["ref"])[0]).startswith("forskrift:")}
     if named:
         own = {n["id"] for n in nodes if n["type"] == "section" and n.get("law_id") in named}
         regulations = regulation_texts(n for n in nodes if n["id"] in named or n["id"] in own or n.get("section_id") in own)
@@ -176,7 +212,7 @@ def service_types(nodes: Iterable[Mapping[str, Any]], draft: Mapping[str, Any] |
     for entry in draft["service_types"]:
         basis_out = []
         for basis in entry["legal_basis"]:
-            document, number = _basis_document(basis["ref"])
+            document, number = basis_document(basis["ref"])
             looked_up = number.replace(" ", "").lower()
             sections = in_force.get((document, looked_up), [])
             section = sections[0] if len(sections) == 1 else None
@@ -189,6 +225,7 @@ def service_types(nodes: Iterable[Mapping[str, Any]], draft: Mapping[str, Any] |
         decision = reviews["decisions"].get(entry["id"])
         records.append({
             "id": entry["id"], "type": RECORD_TYPE, "label_nb": entry["label_nb"], "level": entry["level"],
+            "description": descriptions["descriptions"][entry["id"]] if descriptions is not None else None,
             "recipients_nb": entry["recipients_nb"], "legal_basis": basis_out,
             "kostra_functions": entry["kostra_functions"], "service_area": entry["service_area"],
             "rationale": entry["rationale"], "open_point": entry["open_point"],
