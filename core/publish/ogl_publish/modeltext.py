@@ -28,12 +28,10 @@ Anything the gate cannot read is refused, not let through.
 
 from __future__ import annotations
 
-import json
 import re
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
 from datetime import date
-from pathlib import Path
 from typing import Any
 
 from ogl_ontology.ids.citation import citation_names, match_names, name_key, other_spellings, read_places, section_numbers
@@ -44,8 +42,6 @@ from .inforce import read as read_in_force
 MARKS = {"answer": "Svar fra KI", "proposal": "Forslag fra KI", "summary": "Oppsummert av KI"}
 OUTCOMES = ("answered", "premise_corrected", "declined")
 REVIEW_STATUS = "unreviewed"
-DRAFTS = "model_drafts"            # the input of the option --model-drafts; a second file is model_drafts_2, and so on
-OTHER_KINDS = ("service_tie",)     # lines that hold no text for this gate; the step that reads them checks their marks
 DRAFT_FIELDS = {"id", "kind", "question", "written_on", "generated_by", "review_status", "outcome", "claims"}
 CLAIM_FIELDS = {"text", "citations"}
 CITATION_FIELDS = {"citation", "section_id", "quote"}
@@ -441,6 +437,45 @@ def _stands_in(quote: Any, sections: Iterable[Mapping[str, Any]]) -> bool:
     return isinstance(quote, str) and bool(re.search(r"\w", quote)) and any(_spaces(quote) in _spaces(s["text"] or "") for s in sections)
 
 
+def text_faults(text: str, cited: Mapping[str, Mapping[str, Any]], sources: Sources, outside: bool = False) -> list[str]:
+    """What the words of a claim say of the law that the sections it cites do not hold.
+
+    ``outside`` is for a claim that also names a source outside the build (``ogl_publish.decisionsheet``): its words may
+    name that source, and a quote may be that source's, which nothing here can look up.
+    """
+    reasons: list[str] = []
+    quotes = quotes_in(text)
+    if quotes is None:
+        reasons.append("quote_not_closed")
+    elif not outside and any(not _stands_in(q, cited.values()) for q in quotes):
+        reasons.append("quote_not_in_section")
+    if not outside and _OUTSIDE.search(text):
+        reasons.append("names_a_source_outside_the_build")
+    if _CHAPTER.search(text):
+        reasons.append("names_a_chapter")  # a claim cites sections; what a chapter holds is not looked up
+    if any(not any(re.search(rf"(?<!\d){n}$", s["number"]) for s in cited.values()) for n in _ARTICLE.findall(text)):
+        reasons.append("names_a_section_it_does_not_cite")
+    signed = _with_signs(text)
+    mentions = sources.mentions(signed)
+    documents = {s["document_id"] for s in cited.values()}
+    for m in mentions:
+        if not m.readable:
+            reasons.append("section_in_text_not_read")
+        elif m.named and not m.documents:
+            reasons.append("document_not_in_build")
+        elif m.named and not documents & set(m.documents):
+            reasons.append("names_a_law_it_does_not_cite")
+        else:
+            within = documents & set(m.documents) if m.named else documents
+            if any(not any(s["document_id"] in within and _compact(s["number"]) == n for s in cited.values()) for n in m.numbers):
+                reasons.append("names_a_section_it_does_not_cite")
+    if _lacks_ledd(signed, cited.values()):
+        reasons.append("ledd_not_in_section")
+    if _said_gone(signed, mentions, _REPEAL_IN_CLAIM):
+        reasons.append("says_repealed_what_stands")  # what a claim cites is in the build and not repealed, or it failed above
+    return reasons
+
+
 def check_claim(claim: Any, sources: Sources, day: str) -> tuple[dict[str, Any] | None, list[str]]:
     """The claim with its citations looked up, and the reasons it fails (none when it passes)."""
     if not isinstance(claim, Mapping) or set(claim) != CLAIM_FIELDS or not isinstance(claim["text"], str) or not claim["text"].strip() \
@@ -474,44 +509,8 @@ def check_claim(claim: Any, sources: Sources, day: str) -> tuple[dict[str, Any] 
         if "quote" in citation and not _stands_in(citation["quote"], own):
             reasons.append("quote_not_in_section")
     text = claim["text"]
-    quotes = quotes_in(text)
-    if quotes is None:
-        reasons.append("quote_not_closed")
-    elif any(not _stands_in(q, cited.values()) for q in quotes):
-        reasons.append("quote_not_in_section")
-    if _OUTSIDE.search(text):
-        reasons.append("names_a_source_outside_the_build")
-    if _CHAPTER.search(text):
-        reasons.append("names_a_chapter")  # a claim cites sections; what a chapter holds is not looked up
-    if any(not any(re.search(rf"(?<!\d){n}$", s["number"]) for s in cited.values()) for n in _ARTICLE.findall(text)):
-        reasons.append("names_a_section_it_does_not_cite")
-    signed = _with_signs(text)
-    mentions = sources.mentions(signed)
-    documents = {s["document_id"] for s in cited.values()}
-    for m in mentions:
-        if not m.readable:
-            reasons.append("section_in_text_not_read")
-        elif m.named and not m.documents:
-            reasons.append("document_not_in_build")
-        elif m.named and not documents & set(m.documents):
-            reasons.append("names_a_law_it_does_not_cite")
-        else:
-            within = documents & set(m.documents) if m.named else documents
-            if any(not any(s["document_id"] in within and _compact(s["number"]) == n for s in cited.values()) for n in m.numbers):
-                reasons.append("names_a_section_it_does_not_cite")
-    if _lacks_ledd(signed, cited.values()):
-        reasons.append("ledd_not_in_section")
-    if _said_gone(signed, mentions, _REPEAL_IN_CLAIM):
-        reasons.append("says_repealed_what_stands")  # what a claim cites is in the build and not repealed, or it failed above
+    reasons += text_faults(text, cited, sources)
     return {"text": _spaces(text), "citations": rows}, list(dict.fromkeys(reasons))
-
-
-def drafts_of(build: Any, kind: str | None = None) -> list[Any]:
-    """The lines of every file of drafts the build was given, in order: those of one of ``OTHER_KINDS``, or, without a kind, the rest."""
-    lines = [json.loads(line) for i in build.inputs if i.name == DRAFTS or i.name.startswith(DRAFTS + "_")
-             for line in Path(i.path).read_text("utf-8").splitlines() if line.strip()]
-    kind_of = lambda line: line.get("kind") if isinstance(line, dict) else None  # noqa: E731
-    return [line for line in lines if (kind_of(line) == kind if kind else kind_of(line) not in OTHER_KINDS)]
 
 
 def marking_faults(draft: Mapping[str, Any]) -> list[str]:

@@ -26,7 +26,6 @@ from ..build import Build
 from ..tables import Column, Table
 
 INPUT = "graph_accuracy"
-MARKING = "accuracy: every row is unreviewed and says who counted, with agent, model and date"  # modeltext.guard lets the tables through only when this check has passed
 WHO = (Column("counted_by", nullable=False, description="who read the source and gave the answer"),
        Column("generated_by", "json", nullable=False, description="the agent and model that gave the answer, and the date"),
        Column("review_status", nullable=False, description="unreviewed on every row; a hard check holds it there"))
@@ -83,7 +82,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     build.add(LINK, without_notes(result["links"]))
     judged = [*result["sections"], *result["references"], *result["links"]]
     build.check("accuracy: every figure is the count of its rows", figures(result["references"], result["links"]) == result["figures"], f"{len(result['figures'])} figures")
-    build.check_none(MARKING,
+    build.check_none("accuracy: every row is unreviewed and says who counted, with agent, model and date",
                      [r["id"] for r in judged if r["review_status"] != "unreviewed" or not r["counted_by"] or not all((r.get("generated_by") or {}).get(k) for k in ("agent", "model", "date"))])
     build.check_none("accuracy: every answer is one of the fixed lists, so no text a model wrote is here",
                      [r["id"] for r in result["references"] if r["found_by"] not in FOUND_BY or r["verdict"] not in VERDICTS or r["cause"] not in CAUSES]

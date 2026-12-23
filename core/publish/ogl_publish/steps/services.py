@@ -41,8 +41,9 @@ from typing import Any
 from ogl_ontology.services import LEFT_OUT_REASONS, load_catalogue_links
 
 from ..build import Build
-from ..modeltext import DRAFTS, drafts_of, marking_faults
+from ..modeltext import marking_faults
 from ..tables import Column, Table
+from .modeltext import INPUT as DRAFTS, drafts_of
 
 TYPES, CATALOGUE = "service_types", "catalogue_services"
 INPUTS = (TYPES, CATALOGUE)
@@ -119,9 +120,9 @@ SECTION_SERVICE_TIE = Table(
 
 TABLES = (SERVICE_TYPE, SERVICE_TYPE_BASIS, CATALOGUE_SERVICE, SERVICE_TYPE_CATALOGUE, SECTION_SERVICE_TIE)
 VIA = ("named", "chapter", "document")
-TIE_LINE = "service_tie"   # a line of this kind in the file of drafts (--model-drafts) is one place a model tied to services
+TIE_LINE = "section_service_tie"   # a line of this kind in the file of drafts (--model-drafts) is one place a model tied to services
 TIE_FIELDS = {"id", "kind", "document_id", "document_title", "chapter_id", "chapter_title", "service_types", "written_on", "generated_by", "review_status"}
-TIES_MARKED = "services: every tie from a section through its chapter or document is a draft, and says which model wrote it"   # modeltext.guard lets the table through only when this has passed
+TIES_MARKED = "services: every tie from a section through its chapter or document is a draft, and says which model wrote it"
 
 
 def _lines(path: str | Path) -> list[dict[str, Any]]:

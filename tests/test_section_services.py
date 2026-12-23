@@ -12,7 +12,7 @@ import pytest
 from ogl_ontology.services import load_draft
 from ogl_publish.api import NORWEGIAN, SECTION_SERVICE_FIGURES, SECTION_SERVICES_ARE, SECTION_SERVICES_READ, Api
 from ogl_publish.build import Build, Input
-from ogl_publish.modeltext import drafts_of
+from ogl_publish.steps.modeltext import drafts_of
 from ogl_publish.steps import modeltext
 from ogl_publish.steps.services import section_ties, tie_faults
 from ogl_publish.store import load
@@ -24,7 +24,7 @@ SECTION = EXPLORER[EXPLORER.index("async function section(id)"):EXPLORER.index("
 needs_node = pytest.mark.skipif(shutil.which("node") is None, reason="node is needed to run the page's own code")
 A, B, C = "service_type:a", "service_type:b", "service_type:c"
 DOC, OUTER, INNER = "law:2020-01-01-1", "chapter:2020-01-01-1:kapittel-1", "chapter:2020-01-01-1:kapittel-1-2"
-MARKS = {"kind": "service_tie", "document_title": "Lov", "written_on": "2026-12-22", "generated_by": {"model": "a model", "version": "1"}, "review_status": "unreviewed"}
+MARKS = {"kind": "section_service_tie", "document_title": "Lov", "written_on": "2026-12-22", "generated_by": {"model": "a model", "version": "1"}, "review_status": "unreviewed"}
 COMMITTED = Path(__file__).resolve().parents[1] / "core" / "publish" / "drafts" / "section_service_ties.jsonl"
 
 
@@ -87,7 +87,7 @@ def test_ties_come_with_the_drafts_in_any_of_several_files_and_are_no_text_for_t
     names = modeltext.input_names(2)
     build = Build([Input(name=n, path=str(tmp_path / f), source="d", licence="Apache-2.0", licence_verified=False, attribution="x") for n, f in zip(names, ("one.jsonl", "two.jsonl"))])
     assert names == ["model_drafts", "model_drafts_2"]
-    assert drafts_of(build, "service_tie") == TIES and [d["id"] for d in drafts_of(build)] == ["a"]
+    assert drafts_of(build, "section_service_tie") == TIES and [d["id"] for d in drafts_of(build)] == ["a"]
 
 
 def test_the_route_gives_the_sections_own_services_first_and_says_why_each_is_there(built):  # noqa: F811
