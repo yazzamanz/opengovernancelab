@@ -14,7 +14,7 @@ file of drafts (``--model-drafts``). No model is called here or on the portal. T
 
 **What the gate cannot see.** Whether an outside page says what the fact says it does, whether an analysis follows from its
 facts, whether a figure is the right one for the words around it, a figure or a recommendation told in words the rules here do
-not know, whether the named weakest point is the weakest, whether another course is missing, and whether a name in the text is a private
+not know ("en håndfull", number words in nynorsk), whether the named weakest point is the weakest, whether another course is missing, and whether a name in the text is a private
 person's. A person reads for those before the file is committed, and the text says that nobody has validated it.
 """
 
@@ -59,18 +59,19 @@ _PEOPLE = r"\b(?i:innbyggere|personer|pasienter|brukere|barn|unge|voksne|eldre|a
 _ALLOWED = re.compile(rf"\b\d{{1,2}}\. (?:{_MONTH})\b(?: {_YEAR}\b)?|\bNOU {_YEAR}: \d+\b|{_PEOPLE} \d{{1,2}}(?: (?:til|og) \d{{1,2}})? år\b|\b\d{{1,2}} år og (?:eldre|yngre)\b"
                       rf"|\b(?:LOV|FOR)-\d{{4}}-\d\d-\d\d(?:-\d+)?\b|§\s*\d{{1,3}}(?!\d)(?:-\d{{1,3}}(?!\d))*(?:\s?[a-z]\b)?(?: nr\. \d{{1,2}}\b)?|\b\d{{1,2}}\. ledd\b|{_YEARS}\b{_AFTER_YEAR}")
 # Words that set one option above the others. A fact may say what a source recommends; the sheet itself recommends nothing.
-# The rule is by form, so that a word nobody has thought of is stopped too: every superlative, "mest" with an adjective, and
-# every comparative with "enn". What is let through is named: words that only look like one, and what compares with today or
+# The rule is by form, so that a word nobody has thought of is stopped too: every superlative, "mest" with an adjective, "minst"
+# where it does not count, and every comparative with "enn". What is let through is named: words that only look like one, and what compares with today or
 # counts. A list follows for what recommends in another way.
 _ADJECTIVE = r"\w*(?:ig|iv|som|sam|sk|ell|bar|full|ær|ant|ent|bel|bil|egnet|robust|enkel|solid|stabil)(?:t|e)?"
-_NO_SUPERLATIVE = r"(?!(?:\w*tjeneste|\w*protest|\w*attest|\w*vest|test|teste|rest|fest|\w*feste|hest|gjest|prest|lest|leste|neste|eneste|flest|fleste|mest|meste|best|beste|nærmest|nærmeste|senest|snarest|oftest)\b)"
+_NO_SUPERLATIVE = r"(?!(?:\w*tjeneste|\w*protest|\w*attest|(?:nord|sør)?vest|test|teste|rest|fest|\w*feste|hest|gjest|prest|lest|leste|neste|eneste|flest|fleste|mest|meste|best|beste|nærmest|nærmeste|senest|snarest|oftest)\b)"
 _THAN_BEFORE = r"(?! (?:i dag|før|nå|tidligere|ventet|i fjor|landet|i landet)\b)"
 _COUNTS = r"(?!(?:flere|færre|høyere|lavere|større|eldre|yngre|lengre|kortere|senere|tidligere)\b)"
+_NUMBER_WORD = "to|tre|fire|fem|seks|sju|syv|åtte|ni|ti|elleve|tolv"
 _RANKS = re.compile(
-    rf"\bbeste?\b(?! mulig)|\bverste?\b|\b{_NO_SUPERLATIVE}\w{{2,}}(?:est|igst)e?\b|\bmest (?!mulig\b){_ADJECTIVE}\b"
-    rf"|\bbedre enn\b{_THAN_BEFORE}|\b{_COUNTS}\w+ere enn\b{_THAN_BEFORE}|\b(?:mer|mindre) {_ADJECTIVE} enn\b{_THAN_BEFORE}|\b(?:frem|fram)for\b"
-    r"|\bstørst\w* (?:nytte|effekt|gevinst|verdi|virkning|fordel)\w*"
-    r"|\banbefal\w*|\btilrå\w*|\bbør\b|\bburde\b|\bvelg\b|\bforetrekk\w*|\bforetrukket\b"
+    rf"\bbeste?\b(?! mulig)|\bverste?\b|\bminst\b(?! (?:{_NUMBER_WORD}|\d|\{{|like|mulig))|\bminste (?:risiko|kostnad|utgift|ulempe)\w*|\b(?:koster|gir) mest\b|\b(?:størst|lengst|tyngst)\b|\b{_NO_SUPERLATIVE}\w{{2,}}(?:est|igst)e?\b|\bmest (?!mulig\b){_ADJECTIVE}\b"
+    rf"|\b(?:bedre|verre) enn\b{_THAN_BEFORE}|\b(?:er|klart|mye|langt) (?:bedre|verre|dårligere)\b(?! enn\b)|\b{_COUNTS}\w+ere enn\b{_THAN_BEFORE}|\b(?:mer|mindre)(?: \w+){{1,2}} enn\b{_THAN_BEFORE}|\b(?:frem|fram)for\b"
+    r"|\bstørste (?:nytte|effekt|gevinst|verdi|virkning|fordel)\w*"
+    r"|\banbefal\w*|\btilrå\w*|\bbør\b|\bburde\b|\bvelg\b|\bforetrekk\w*|\bforetruk\w*|\b(?:fornuftig|hensiktsmessig|ønskelig) å\b"
     r"|\bløn(?:ner|ne|net|t|te) seg\b|\blønnsom\w*|\bsvarer seg\b|\bpeker seg ut\b|\butmerker seg\b"
     r"|\boverleg(?:en|ent|ne)\b|\bgunstig\w*|\bfordelaktig\w*|\bklok(?:t|e|ere)?\b|\blurt\b|\boptimal\w*|\bideelt\b|\bsuveren\w*|\bførstevalg\w*"
     r"|\b(?:bedre|god|godt|gode|ideell|ideelle|riktig|riktige|rett|rette|smart|smarte|fornuftig|fornuftige|naturlig|naturlige) (?:valg|løsning|alternativ|vei)\w*", re.IGNORECASE)
@@ -78,13 +79,12 @@ _RANKS = re.compile(
 # sheet itself may be counted ("de to valgene"). "en" is an article too, so it counts only before a measure of time.
 _SMALL = "en|én|ett|to|tre|fire|fem|seks|sju|syv|åtte|ni|ti|elleve|tolv"
 _LARGE = r"(?:tretten|fjorten|femten|seksten|sytten|atten|nitten|tjue|tyve|tretti|tredve|førti|femti|seksti|sytti|åtti|nitti)(?:en|én|ett|to|tre|fire|fem|seks|sju|syv|åtte|ni)?"
-_COUNTING = "to|tre|fire|fem|seks|sju|syv|åtte|ni|ti|elleve|tolv"
 _ON_THE_SHEET = r"(?:(?:andre|ulike|første|siste) )?(?:valg|valgene|alternativer|alternativene|punkter|punktene|spørsmål|spørsmålene)\b"
 _ORDINAL = "annen|annet|andre|tredje|fjerde|femte|sjette|sjuende|syvende|åttende|niende|tiende|ellevte|tolvte|\\w+ende"
 _WORD_FIGURES = re.compile(
-    rf"\b(?:prosent\w*|promille\w*|\w*hundre\w*|\w*tusen\w*|\w*million\w*|\w*milliard\w*|halvpart\w*|halvdel\w*|halvannen|halvannet|dusin\w*|\w*dobbel\w*|\w*doble\w*|\w*dobling\w*|halver\w*"
+    rf"\b(?:prosent\w*|promille\w*|\w*hundre\w*|\w*tusen\w*|titall\w*|\w*million\w*|\w*milliard\w*|halvpart\w*|halvdel\w*|halvannen|halvannet|dusin\w*|\w*dobbel\w*|\w*doble\w*|\w*dobling\w*|halver\w*"
     rf"|(?:to|tre)?(?:to|tre|tredje|fire|fjerde|kvart|fem|femte|seks|sjette|sju|syv|sjuende|syvende|åtte|åttende|ni|niende|ti|tiende)de(?:l|ler|len|lene)|(?:{_SMALL}|{_LARGE}) av (?:{_SMALL}|{_LARGE})|{_LARGE}"
-    rf"|(?:{_COUNTING})(?!\s+{_ON_THE_SHEET})|(?:{_COUNTING})(?:års|årig|måneders|ukers|dagers|timers)\w*"
+    rf"|(?:{_NUMBER_WORD})(?!\s+{_ON_THE_SHEET})|(?:{_NUMBER_WORD})(?:års|årig|måneders|ukers|dagers|timers)\w*"
     rf"|(?:én|(?<!under )(?<!med )ett)(?!\s+(?:{_ON_THE_SHEET}|og samme\b|av\b))|en (?:måned|uke|time)|et par"
     rf"|hvert? (?:{_ORDINAL})|annenhver|annethvert)\b", re.IGNORECASE)
 

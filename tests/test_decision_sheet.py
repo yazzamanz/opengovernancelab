@@ -214,7 +214,7 @@ def test_two_sheets_with_one_id_stop_the_build(tmp_path: Path):
     "hver tredje", "fire sykepleiere", "fire måneder",   # QA's own, from issue #506
     # and what the same rule stops, whatever is counted
     "hver tredje innbygger", "Hvert fjerde barn", "annenhver helg", "hver tjuende", "fire nye sykepleiere", "de neste fire årene", "to dyre tjenester samtidig", "sju lærere", "to av kommunene",
-    "to til", "Behovet er tolv.", "en fireårig avtale", "tremånedersfrist", "én sykepleier", "ett år", "en måned", "et par stillinger", "to trefjerdedeler", "trefjerdedelen",
+    "to til", "Behovet er tolv.", "en fireårig avtale", "tremånedersfrist", "én sykepleier", "ett år", "en måned", "et par stillinger", "noen titalls ansatte", "minst to", "to trefjerdedeler", "trefjerdedelen",
 ])
 def test_a_figure_in_words_is_a_figure_whatever_it_counts(text: str):
     assert typed_figures(text) and ("figure_typed_in", "options[0].against") in form_faults(changed(lambda s: s["options"][0]["against"].update(text=f"Det gjelder {text}.")))
@@ -228,7 +228,11 @@ def test_the_courses_of_the_sheet_may_be_counted_and_an_article_is_no_figure():
 
 @pytest.mark.parametrize("text", [
     "Kommunen bør velge dette", "Det lønner seg å dele", "Det er klokest å vente", "Dette er mest gunstig for kommunen", "Å dele er overlegen de andre",   # QA's own, from issue #506
+    # QA's own, from the review of #509
+    "Valg B koster minst", "Valg B gir minst risiko", "Valg B er minst krevende", "Valg A har lavest kostnad", "Valg B er klart bedre", "Valg B er bedre", "Valg B er mye verre", "Valg B er langt dårligere",
+    "Valg B gir mindre risiko enn A", "Valg B gir mer trygg hverdag enn A", "Det foretrukne valget er å dele", "Det er fornuftig å dele", "Det er hensiktsmessig å dele", "Det er ønskelig å dele",
     # superlatives and comparisons between courses, by their form
+    "Valg B har størst risiko", "Valg B er verre enn A", "Valg B har den minste risikoen", "Valg B koster mest",
     "Dette er tryggest", "Den billigste veien er å vente", "Det rimeligste er å dele", "Dette er mest effektivt", "Det mest bærekraftige er å vente", "Det er tryggere enn å dele",
     "Det er mer robust enn å dele", "Det er mindre risikabelt enn å dele", "Det er bedre enn å dele", "Dette er det verste valget", "Det gir størst nytte",
     # and the words that recommend without comparing
@@ -246,8 +250,10 @@ def test_words_that_recommend_or_rank_stop_the_sheet_wherever_they_stand(text: s
 def test_words_that_only_look_like_a_ranking_may_stand():
     for text in ("Det blir flere eldre enn barn", "Tjenesten koster mer enn i dag", "Det blir dyrere enn i dag", "Det blir tryggere enn før", "Andelen er høyere enn hos naboen", "De fleste bor hjemme", "Mest mulig hjelp hjemme",
                  "De nærmeste årene", "Senest 1. januar 2027", "Hjemmetjeneste og helsetjeneste", "Kommunen velger selv", "De eldste trenger mest hjelp", "En klokke i døra",
-                 "Den eneste skolen i vest", "Det kan bli en løsning", "Kravet er lovfestet", "Avtaler med ideelle og private", "Neste år"):
-        assert form_faults(changed(lambda s, text=text: s["options"][0]["against"].update(text=f"{text}."))) == [], text
+                 "Den eneste skolen i vest", "Det kan bli en løsning", "Kravet er lovfestet", "Avtaler med ideelle og private", "Neste år",
+                 "Det blir bedre enn i dag", "Det blir klart bedre enn i dag", "Det gir mindre risiko enn i dag", "Det krever mer tid enn før", "Kravet er minst {net}", "Minst mulig ventetid", "De minste barna", "Huset i nordvest",
+                 "Det er ett av valgene", "Etter § 3-2 i loven", "Slik var det i 2012", "Tilbudet gjelder barn 6 til 16 år", "De to valgene"):
+        assert form_faults(changed(lambda s, text=text: s["options"][0]["against"].update(text=f"{text}.", facts=["duty", "net"]))) == [], text
 
 
 def test_a_fact_may_tell_what_an_outside_source_recommends():
