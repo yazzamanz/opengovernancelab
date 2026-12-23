@@ -3221,7 +3221,7 @@ def parse_law_html(
 
     section_count = sum(1 for n in builder.nodes if n["type"] == "section")
     # A document may have no sections: a resolution with a heading only, or an old law written as running text
-    # (issue #113). It is then the document node and its metadata edges alone. That is accepted for a regulation,
+    # (issue #113). It is then the document node, its metadata edges and its text (outside_text). That is accepted for a regulation,
     # and for a law only when the file is a Lovdata document (it states its DokumentID and has a document body);
     # anything else with no sections is refused, so that a wrong or cut input does not pass as an empty law.
     is_lovdata_document = bool(dokid) and soup.find("main", class_="documentBody") is not None
