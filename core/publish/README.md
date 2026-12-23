@@ -63,7 +63,7 @@ The login is the account owner's to do. The two tools are the hosts' own and are
 
 **Netlify builds it itself.** `netlify.toml` names `bash scripts/netlify_build.sh` as the build command and `dist` as the folder to publish. The script fetches Lovdata's two packs of current law and its packs of Norsk Lovtidend, asks Stortinget for the law cases of the two newest sessions SSB for the figures of the service areas and Felles datakatalog for its services, builds the graph and the build (a failed hard check fails the script), and writes the plain files. A push that changes what the portal is made from starts a build; a build hook starts one whenever it is called, which is how the nightly run is done. To run it on your own machine: `OGL_PACKS_DIR=<folder with the two packs> bash scripts/netlify_build.sh`.
 
-On the pinned packs: 7,276 files, 178 MB, the largest 1.2 MB; the export takes seconds. It stops with an error if a file would pass 20 MB or the folder 18,000 files.
+On the pinned packs: 7,276 files, 178 MB, the largest 1.2 MB; the export takes seconds. It stops with an error if a file would pass 15 MB or the folder 18,000 files.
 
 ## The front page and its look
 
