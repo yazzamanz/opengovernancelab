@@ -31,3 +31,11 @@ def without_markers(text: str) -> str:
         return "" if not found.start() or not after or after in ".,;:)!?" or not re.search(r"\s", found.group(0)) else " "
 
     return _MARKS_RE.sub(instead, text)
+
+
+def without_markers_by_line(text: str) -> str:
+    """The same for a text of many lines, each read by itself. A line that was a mark and nothing else is gone."""
+    if "►" not in text and "◄" not in text:
+        return text
+    lines = ((line, without_markers(line)) for line in text.split("\n"))
+    return "\n".join(clean for line, clean in lines if clean or clean == line)

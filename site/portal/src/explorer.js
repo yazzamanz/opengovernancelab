@@ -61,23 +61,24 @@ const LOVDATA_SECTION = /^https:\/\/lovdata\.no\/(?:lov|forskrift)\/\d{4}-\d\d-\
 const lovdataAddresses = (d, s) => ({
   whole: d && /^https:\/\/lovdata\.no\/eli\/(lov|forskrift)\/[\d/]+$/.test(d.eli || "") ? d.eli : null,
   own: s && typeof s.lovdata_url === "string" && LOVDATA_SECTION.test(s.lovdata_url) ? s.lovdata_url : null });
-function atLovdata(d, s) {
+function atLovdata(d, s, what = "paragrafen") {
   const { whole, own } = lovdataAddresses(d, s);
   if (!whole && !own) return null;
   return el("p", { class: "soft source" },
-    own ? [outside(own, "Les paragrafen hos Lovdata"), whole ? " · " : ""] : null,
+    own ? [outside(own, "Les " + what + " hos Lovdata"), whole ? " · " : ""] : null,
     whole ? outside(whole, "Les hele " + itOf(d)[0] + " hos Lovdata") : null,
     " (lovdata.no). Lovteksten og paragrafene her er lest fra Lovdatas åpne datasett.",
-    own ? " Adressen til paragrafen er satt sammen av prosjektet etter Lovdatas mønster." : "");
+    own ? " Adressen til " + what + " er satt sammen av prosjektet etter Lovdatas mønster." : "");
 }
 // Where the marks of a consolidated EU act ("►M2 … ◄M2") are taken out of the text (issue #502): says so, with the way to the source.
-function marksTakenOut(d, s) {
+function marksTakenOut(d, s, what = "paragrafen") {
   if (!s || !s.eu_markers_removed) return null;
   const { whole, own } = lovdataAddresses(d, s);
   return el("p", { class: "soft" }, s.text ? "Teksten er satt sammen av flere EØS-rettsakter. Merkene for hvilken rettsakt som endret teksten, er tatt bort her. "
     // Nothing but a mark in the source: no words are missing here that Lovdata's data has, and it is not called repealed.
-    : "Denne paragrafen har ingen ord i Lovdatas datasett, bare merket for en EØS-rettsakt som har endret den. Merket er tatt bort her. ",
-    own ? outside(own, "Se paragrafen hos Lovdata") : whole ? outside(whole, "Se hele " + itOf(d)[0] + " hos Lovdata") : null);
+    : (what === "paragrafen" ? "Denne paragrafen har ingen ord i Lovdatas datasett, bare merket for en EØS-rettsakt som har endret den."
+      : "Det står ingen ord her i Lovdatas datasett, bare merket for en EØS-rettsakt som har endret teksten.") + " Merket er tatt bort her. ",
+    own ? outside(own, "Se " + what + " hos Lovdata") : whole ? outside(whole, "Se hele " + itOf(d)[0] + " hos Lovdata") : null);
 }
 // A section's own text, and what is to be said of it. ``missing`` is said when the data has no text and no mark explains it.
 const sectionText = (d, s, missing) => [s && s.text ? el("div", { class: "text" }, s.text) : s && s.eu_markers_removed ? null : el("p", { class: "soft" }, missing), marksTakenOut(d, s)];
@@ -178,6 +179,7 @@ function focusGraph(centre, groups) {
 }
 
 async function section(id) {
+  if (id.startsWith("outside_text:")) return outsideText(id);   // a text outside the sections (issue #515) has the same kind of address
   const [body, incoming, outgoing, acts, history] = await Promise.all([api("/sections/" + enc(id)), all("/sections/" + enc(id) + "/referred-by"), all("/sections/" + enc(id) + "/refers-to"),
                                                               api("/sections/" + enc(id) + "/eu-acts"), api("/sections/" + enc(id) + "/changes")]);
   const onSection = await formsOn("/sections/" + enc(id) + "/forms");
@@ -333,6 +335,42 @@ function formsOnDocument(d, forms) {
   return el("p", {}, el("span", { class: "tag" }, "Skjemaer"), " ", n ? [number(n) + (n === 1 ? " rapporteringsskjema oppgir" : " rapporteringsskjemaer oppgir") + " dokumentet eller en paragraf i det som lovhjemmel. ",
     link("forms/" + enc(d.id), "Se skjemaene som oppgir " + name), ". "] : "Ingen rapporteringsskjemaer i Oppgaveregisteret oppgir dokumentet som lovhjemmel i dataene. ", licenceNotConfirmed());
 }
+// Text that stands outside the sections of a document (issue #515): an annex, an EU act, remarks. It is listed among the sections where it
+// stands in the source, and has a page of its own.
+const outsideName = t => (t.title || "Tekst uten overskrift") + (t.part > 1 ? " (fortsettelse)" : "");
+// One page of a document's sections as list items, with the texts outside them where the source has them. What is put in is taken
+// from `waiting`; `last` says that no more sections follow.
+function inOrder(sections, waiting, last) {
+  const items = [], before = ordinal => {
+    while (waiting.length && waiting[0].after_sections < ordinal) {
+      const t = waiting.shift();
+      items.push(el("li", {}, link("section/" + enc(t.id), outsideName(t)), el("span", { class: "tag", style: "margin-left:8px" }, "utenfor paragrafene"),
+        t.headings_above.length ? el("div", { class: "soft" }, "Under: " + t.headings_above.map(h => short(h, 80)).join(" › ")) : null));
+    }
+  };
+  for (const s of sections) {
+    before(s.ordinal);
+    items.push(el("li", {}, link("section/" + enc(s.id), sectionLabel(s.number, s.title)), s.referred_by ? el("span", { class: "tag", style: "margin-left:8px" }, s.referred_by + " viser hit") : null));
+  }
+  if (last) before(Infinity);
+  return items;
+}
+async function outsideText(id) {
+  const body = await api("/outside-texts/" + enc(id)), t = body.data, d = t.document;
+  visit(short(outsideName(t), 40) + " " + short(docName(d.title, d.short_title), 26));
+  show(trailBar(),
+    el("p", { class: "crumbs" }, link("document/" + enc(d.id), d.title), t.headings_above.map(h => [" › ", h])),
+    atLovdata(d, t, "teksten"),
+    el("h1", { class: "small" }, outsideName(t)),
+    el("p", { class: "soft" }, "Denne teksten står utenfor paragrafene i " + itOf(d)[0] + "."),
+    inForceNote(d), d.will_be_repealed_by ? repealNotes(d) : null,
+    t.withheld ? el("p", {}, "Teksten kan ha navn eller andre opplysninger om privatpersoner. Derfor viser vi den ikke her. Du kan lese den hos Lovdata.")
+      : t.text ? [t.tables ? el("p", { class: "soft" }, "Tabeller er skrevet som tekst, med én linje per rad og en strek mellom kolonnene. Celler som går over flere rader, står bare i den første. Hos Lovdata ser du dem som tabeller.") : null,
+        el("div", { class: "text" }, t.text), marksTakenOut(d, t, "teksten")]
+      : t.eu_markers_removed ? marksTakenOut(d, t, "teksten") : el("p", { class: "soft" }, "Det står ingen tekst rett under denne overskriften i datagrunnlaget."));
+  foot(body);
+}
+
 async function documentView(id) {
   const [body, sections, incoming, acts, forms] = await Promise.all([api("/documents/" + enc(id)), api("/documents/" + enc(id) + "/sections", { limit: 200 }),
     api("/documents/" + enc(id) + "/referred-by", { limit: 1 }), api("/documents/" + enc(id) + "/eu-acts", { limit: 200 }),
@@ -350,8 +388,8 @@ async function documentView(id) {
   const commented = comments && comments.data.length ? comments : null;
   visit(short(docName(d.title, d.short_title), 30));
   const sectionList = el("ul", { class: "list" });
-  const addSections = b => sectionList.append(...b.data.map(s => el("li", {}, link("section/" + enc(s.id), sectionLabel(s.number, s.title)),
-    s.referred_by ? el("span", { class: "tag", style: "margin-left:8px" }, s.referred_by + " viser hit") : null)));
+  const texts = (await all("/documents/" + enc(id) + "/outside-texts", {}, 10000).catch(error => notThere(error) || { data: [] })).data, waiting = [...texts];
+  const addSections = b => sectionList.append(...inOrder(b.data, waiting, !b.page || !b.page.next_after));
   addSections(sections);
   const sectionHolder = el("div", {}, sectionList);
   const loadSections = async (after, button) => { const b = await api("/documents/" + enc(id) + "/sections", { limit: 200, after }); addSections(b); button.remove(); const n = more(b, loadSections); if (n) sectionHolder.append(n); };
@@ -398,7 +436,9 @@ async function documentView(id) {
     hasPicture ? [el("p", { class: "overline" }, "Utforsker"), el("h2", { class: "small" }, "Dokumentet og det det henger sammen med"),
       el("p", { class: "soft" }, "Velg en boks for å sette den i midten. Tallene under hver boks sier hvor mange bestemmelser som viser hit, eller hvor mange som viser til paragrafen."), picture,
       into.cut ? el("p", { class: "soft" }, "Bildet bygger på de første 1000 henvisningene til dokumentet.") : null] : null,
-    el("h3", { id: "liste-paragraf", tabindex: "-1" }, "Paragrafer (" + d.sections + ")"), d.sections ? sectionHolder : el("p", { class: "soft" }, "Dokumentet har ingen paragrafer i datagrunnlaget."),
+    el("h3", { id: "liste-paragraf", tabindex: "-1" }, !d.sections && texts.length ? "Teksten i dokumentet (" + texts.length + ")" : "Paragrafer (" + d.sections + ")" + (texts.length ? " og annen tekst (" + texts.length + ")" : "")),
+    texts.length && d.sections ? el("p", { class: "soft" }, "Annen tekst er for eksempel vedlegg, EU-rettsakter og merknader. Alt står i samme rekkefølge som i " + itOf(d)[0] + ".") : null,
+    d.sections || texts.length ? sectionHolder : el("p", { class: "soft" }, "Dokumentet har ingen paragrafer i datagrunnlaget."),
     acts.data.length ? [el("h3", { id: "liste-eu", tabindex: "-1" }, "EU-rettsakter dokumentet lenker til (" + acts.data.length + (acts.page.next_after ? "+" : "") + ")"),
       carried.length ? [el("p", {}, el("span", { class: "tag strong" }, "Dokumentet sier selv at det gjennomfører"), " (EØS-henvisning øverst i dokumentet, eller «gjelder som forskrift/lov»)"), el("ul", {}, carried.map(actItem))] : null,
       named.length ? [el("p", {}, el("span", { class: "tag" }, "Nevnt"), " (også endringsrettsakter)"), el("ul", {}, named.map(actItem))] : null, caveats(acts)] : null,

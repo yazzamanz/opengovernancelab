@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from law_graph_agent.eu_markers import without_markers
+from law_graph_agent.eu_markers import without_markers, without_markers_by_line
 from law_graph_agent.parser import parse_law_html
 from test_every_block import SECTION, article, default, left_out
 from test_nested_lists import p, paragraphs
@@ -24,6 +24,11 @@ from test_nested_lists import p, paragraphs
 ])
 def test_the_marks_go_and_the_words_stay(written, shown):
     assert without_markers(written) == shown
+
+
+def test_a_text_of_many_lines_keeps_its_lines_and_loses_those_that_were_only_a_mark():
+    assert without_markers_by_line("Vedlegg I\n► M2\nVare | ►M2 5 ◄M2 | kg\n◄ M2\nSlutt") == "Vedlegg I\nVare | 5 | kg\nSlutt"
+    assert without_markers_by_line("Uten\n\nmerker") == "Uten\n\nmerker"
 
 
 def test_the_graph_keeps_the_marks_and_a_reference_is_read_without_them():

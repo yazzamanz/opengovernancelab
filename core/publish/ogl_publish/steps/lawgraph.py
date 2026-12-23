@@ -15,7 +15,8 @@ from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
 
-from law_graph_agent.eu_markers import without_markers
+from law_graph_agent.eu_markers import without_markers, without_markers_by_line
+from law_graph_agent.private_persons import is_about_private_persons
 
 from .. import inforce
 from ..build import Build
@@ -109,7 +110,31 @@ REFERENCE = Table(
                                     "delegation, an annex); null on every other row"),
     ))
 
-TABLES = (DOCUMENT, CHAPTER, SECTION, REFERENCE)
+OUTSIDE_TEXT = Table(
+    name="outside_text", sources=(INPUT,),
+    description="Text of a document that stands outside its sections (issue #515): an annex, an EU act, remarks, words before, between or after "
+                "the sections. One row per run of text under one heading, in the order of the source. It is not a section and is in no count of sections.",
+    key=("id",), indexes=(("document_id", "ordinal"),),
+    columns=(
+        Column("id", nullable=False, description="outside_text:{document id}:{the source's anchor}, with --2 and so on when a section or a heading divides the text"),
+        Column("document_id", nullable=False),
+        Column("ordinal", "integer", nullable=False, description="the text's place among the document's texts outside the sections, counted from 1"),
+        Column("after_sections", "integer", nullable=False, description="how many of the document's sections come before it: it stands after the section with this ordinal"),
+        Column("title", description="the heading it stands under, as the pack has it; empty for text under none"),
+        Column("headings_above", "json", nullable=False, description="the headings above that one, outermost first"),
+        Column("part", "integer", nullable=False, description="2 and up when it is a later part of the text under the same heading"),
+        Column("text", description="every text block in order, one per line; a table has one line per row, with \" | \" between the cells. Empty for a heading "
+                                   "with no text under it, and when it is withheld"),
+        Column("characters", "integer", nullable=False, description="how long text is"),
+        Column("eu_markers_removed", "boolean", nullable=False, description="as for a section: the editor's marks of a consolidated EU act are taken out of text or title"),
+        Column("tables", "integer", nullable=False, description="how many tables the text has"),
+        Column("withheld", description="why the text is not carried: private_persons when it reads as a list of private persons, has a birth date, a passport number or a national id in it, names an applicant not shown to be an organisation, or has what looks like a name that nobody has read; else null"),
+        Column("source_anchor"),
+        Column("lovdata_url", description="its address at Lovdata, for a reader to open; built and left empty as for a section"),
+        Column("lovdata_url_built_by", description="connector when lovdata_url is set"),
+    ))
+
+TABLES = (DOCUMENT, CHAPTER, SECTION, OUTSIDE_TEXT, REFERENCE)
 
 
 # The first of a section's numbered parts: "1. Til person som ...". Its ledd stand inside it ("§ 6 nr. 4 sjette ledd"), and the graph has
@@ -248,6 +273,15 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
         "text": "\n".join(text for _, text in sorted(texts.get(n["id"], []))) or None,
         "eu_markers_removed": n["id"] in marked, "ledd": ledd[n["id"]], "referred_by": lands_on[n["id"]],
     } for n in nodes.values() if n["type"] == "section"))
+    # The marks of an EU act go here too (issue #502). A text that is held back has none to take out.
+    outside_words = {n["id"]: without_markers_by_line(n.get("text") or "") for n in nodes.values() if n["type"] == "outside_text"}
+    build.add(OUTSIDE_TEXT, ({
+        "id": n["id"], "document_id": n["law_id"], "ordinal": n["ordinal"], "after_sections": n["after_sections"], "title": without_markers(n.get("title") or "") or None,
+        "headings_above": [without_markers(h) for h in n.get("headings_above") or []], "part": n.get("part") or 1, "text": outside_words[n["id"]] or None,
+        "characters": len(outside_words[n["id"]]), "eu_markers_removed": outside_words[n["id"]] != (n.get("text") or "") or without_markers(n.get("title") or "") != (n.get("title") or ""),
+        "tables": n.get("tables") or 0, "withheld": n.get("withheld"), "source_anchor": n.get("source_anchor"),
+        "lovdata_url": n.get("lovdata_url"), "lovdata_url_built_by": n.get("lovdata_url_built_by"),
+    } for n in nodes.values() if n["type"] == "outside_text"))
     build.add(REFERENCE, references)
 
     documents = {r["id"] for r in build.rows("document")}
@@ -262,11 +296,19 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
                 f"{len(references)} rows for {edges_in_graph} edges; {not_from_a_known_node} edges from or to a node that is not in the graph")
     build.check_none("lawgraph: every section stands in a document that is a row",
                      (r["id"] for r in build.rows("section") if r["document_id"] not in documents))
-    addressed = [r for r in build.rows("section") if r["lovdata_url"] is not None or r["lovdata_url_built_by"] is not None]
-    same_address = Counter(r["lovdata_url"] for r in addressed)
-    build.check_none("lawgraph: a section's address at Lovdata is in its own document, is its alone, and says it was built",
-                     (r["id"] for r in addressed if r["lovdata_url_built_by"] != "connector" or same_address[r["lovdata_url"]] > 1
-                      or not (r["lovdata_url"] or "").startswith(_address_start(r["document_id"]))))
+    outside = build.rows("outside_text")
+    build.check_none("lawgraph: every text outside the sections stands in a document that is a row, and after no more sections than it has",
+                     (r["id"] for r in outside if r["document_id"] not in documents or not 0 <= r["after_sections"] <= sections_in[r["document_id"]]))
+    build.check_none("lawgraph: a text about private persons is withheld, and what is withheld has no text",
+                     (r["id"] for r in outside if (r["withheld"] and r["text"]) or is_about_private_persons(r["title"] or "", r["text"] or "", r["tables"], r["id"])
+                      and not r["withheld"]))
+    for whose, rows_of in (("a section's address", build.rows("section")), ("the address of a text outside the sections", outside)):
+        addressed = [r for r in rows_of if r["lovdata_url"] is not None or r["lovdata_url_built_by"] is not None]
+        # Two parts of the text under one heading have that heading's address; two headings, or two sections, never share one.
+        same_address = Counter(url for url, _ in {(r["lovdata_url"], r["source_anchor"] if "part" in r else r["id"]) for r in addressed})
+        build.check_none(f"lawgraph: {whose} at Lovdata is in its own document, is its alone, and says it was built",
+                         (r["id"] for r in addressed if r["lovdata_url_built_by"] != "connector" or same_address[r["lovdata_url"]] > 1
+                          or not (r["lovdata_url"] or "").startswith(_address_start(r["document_id"]))))
     build.check_none("lawgraph: every chapter a section or chapter names is a row",
                      [r["id"] for r in build.rows("section") if r["chapter_id"] is not None and r["chapter_id"] not in chapters]
                      + [r["id"] for r in build.rows("chapter") if r["parent_chapter_id"] is not None and r["parent_chapter_id"] not in chapters])
@@ -293,6 +335,8 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     build.notes["law_graph"] = {key: meta.get(key) for key in ("schema_version", "source", "pack_dates", "files", "documents",
                                                                "documents_without_sections", "resolved_reference_edges",
                                                                "links_whose_words_fit_an_own_section", "links_outside_sections", "links_to_a_later_act_left_out")}
+    build.notes["law_graph"]["texts_outside_sections"] = {"texts": len(outside), "documents": len({r["document_id"] for r in outside}),
+                                                         "characters": sum(r["characters"] for r in outside), "withheld": sorted(r["id"] for r in outside if r["withheld"])}
     build.notes["law_graph"]["references_not_placed"] = sum(1 for r in references if r["to_id"] is None)
     build.notes["law_graph"]["in_force_states"] = {kind: {str(s): n for s, n in sorted(Counter(str(state[k]["state"]) for k, node in nodes.items()
                                                                                                 if node["type"] == kind).items())}

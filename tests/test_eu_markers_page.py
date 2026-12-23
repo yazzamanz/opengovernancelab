@@ -19,7 +19,7 @@ FILE = f"""<html><head><title>Forskrift om omsetning mv. av kjøtt og melk</titl
 <dl><dt class="dokid">DokumentID</dt><dd class="dokid">SF/forskrift/2010-07-09-1131</dd></dl><main class="documentBody"><section class="section" id="kapittel-9" data-name="kap9"><h2>Kapittel 9</h2>
 <article class="legalArticle" data-lovdata-url="SF/forskrift/2010-07-09-1131/a15" data-name="a15" id="kapittel-9-kapittel-1-kapittel-1-kapittel-2-kapittel-1-paragraf-3">
 <div aria-level="7" class="legalArticleHeader" data-text-align="center" role="heading"><span class="legalArticleValue">Artikkel 15</span><br/><span class="legalArticleTitle">Obligatorisk merking av storfekjøtt fra tredjestater</span></div>
-<article class="legalP" id="ledd-1">{WORDS}<p class="leddfortsettelse">◄ <strong>M3</strong></p><p class="leddfortsettelse">► <strong>M3</strong></p></article></article></section></main></body></html>"""
+<article class="legalP" id="ledd-1">{WORDS}<p class="leddfortsettelse">◄ <strong>M3</strong></p><p class="leddfortsettelse">► <strong>M3</strong></p></article></article></section><section class="section" id="vedlegg-1"><h2>Vedlegg</h2><article class="defaultP">► <strong>M3</strong></article><article class="defaultP">Merking av kjøtt.</article></section></main></body></html>"""
 
 
 def test_a_real_section_loses_the_marks_on_the_page_and_keeps_them_in_the_graph(tmp_path: Path):
@@ -29,6 +29,8 @@ def test_a_real_section_loses_the_marks_on_the_page_and_keeps_them_in_the_graph(
     graph = small_graph()
     graph["nodes"] += real["nodes"]
     graph["edges"] += real["edges"]
+    annex = next(n for n in graph["nodes"] if n["type"] == "outside_text" and n["law_id"] == "forskrift:2010-07-09-1131")
+    assert annex["text"] == "► M3\nMerking av kjøtt."
     database = load(make_build(tmp_path, graph).write(tmp_path / "builds"), tmp_path / "served")
     shown = get(Api(database), f"/v1/sections/{REAL}")["data"]
     assert (shown["text"], shown["eu_markers_removed"], shown["ledd"]) == (WORDS, True, 1)
@@ -36,3 +38,6 @@ def test_a_real_section_loses_the_marks_on_the_page_and_keeps_them_in_the_graph(
     export(database, tmp_path / "dist")
     document = json.loads((tmp_path / "dist" / "data" / "doc" / "forskrift-2010-07-09-1131.json").read_text("utf-8"))
     assert [(s["text"], s["eu_markers_removed"]) for s in document["sections"]] == [(WORDS, True)]
+    outside = get(Api(database), f"/v1/outside-texts/{annex['id']}")["data"]   # text outside the sections (#515) is treated the same way
+    assert (outside["text"], outside["characters"], outside["eu_markers_removed"]) == ("Merking av kjøtt.", 17, True)
+    assert [t["eu_markers_removed"] for t in document["outside_texts"]] == [True]
