@@ -9,7 +9,8 @@ const brief = (() => {
   function draw(b, name, today, wayOn) {   // wayOn(decision) gives the way from a decision to its workbench
     const at = Object.fromEntries(b.facts.map((f, i) => [f.id, i + 1])), now = today || new Date().toLocaleDateString("sv-SE");
     const refs = ids => el("span", { class: "ki-refs" }, ids.map(id => { const f = b.facts[at[id] - 1];
-      return [" ", el("a", { href: f.url, rel: "noopener", title: f.statement, "aria-label": "Kilde " + at[id] + ": " + f.publisher + ", " + f.title }, "[" + at[id] + "]")]; }));
+      const note = linkNote(f.url), mark = "[" + at[id] + "]", names = "Kilde " + at[id] + ": " + f.publisher + ", " + f.title;   // a dead one is no link (issue #424)
+      return [" ", note && !note.link ? el("span", { title: names + ". " + note.words }, mark) : el("a", { href: whole(f.url), rel: "noopener", title: f.statement, "aria-label": names }, mark)]; }));
     const say = (s, tag = "p") => el(tag, {}, kindTag(s.kind), " ", s.text, refs(s.facts));
     const fold = (title, under, ...body) => el("details", {}, el("summary", {}, el("span", {}, el("strong", {}, title), under ? el("span", { class: "ki-when" }, under) : null)), el("div", { class: "ki-in" }, body));
     const part = (title, ...rows) => el("section", {}, el("h3", {}, title), rows);
@@ -32,7 +33,7 @@ const brief = (() => {
           part("Dette endrer seg", b.changes.map(c => fold(c.title, c.when + " · " + (c.until && c.until < now ? "datoen er passert" : c.status), say(c.fact), say(c.here)))),
           part("Dette henger sammen", b.patterns.map(p => fold(p.title, null, say(p)))),
           part("Sjekk selv", fold("Dette er KI usikker på", null, el("ul", {}, b.unsure.map(t => el("li", {}, t)))),
-            fold("Fakta og kilder (" + number(b.facts.length) + ")", null, el("ol", { class: "ki-facts" }, b.facts.map(f => el("li", {}, f.statement, " ", el("a", { href: f.url, rel: "noopener" }, f.publisher + ": " + f.title),
+            fold("Fakta og kilder (" + number(b.facts.length) + ")", null, el("ol", { class: "ki-facts" }, b.facts.map(f => el("li", {}, f.statement, " ", outside(f.url, f.publisher + ": " + f.title),
               f.from === "build" ? " (tall i dette bygget)" : " (lest " + day(f.read_on) + ")")))), reviewIt())),
         el("p", { class: "ki-foot soft" }, b.mark)));
   }

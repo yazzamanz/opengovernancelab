@@ -168,3 +168,13 @@ def test_the_kommune_boundaries_are_copied_as_they_are_and_only_when_given(expor
     borders.write_text(json.dumps({"licence": "CC-BY-4.0", "attribution": "© Kartverket", "kommuner": {"0301": [[104000, 598000, 109000, 598000, 109000, 601000]]}}), "utf-8")
     export(next((tmp_path / "served").glob("*.sqlite")), tmp_path / "with", None, kommune_borders=borders)
     assert (tmp_path / "with" / "data" / "kommunegrenser.json").read_bytes() == borders.read_bytes()
+
+
+def test_the_folder_lists_the_outside_links_it_carries_and_nothing_was_asked(exported):
+    """What the link check asks for (issue #424): each address once, with where it stands."""
+    folder, _, summary = exported
+    links = {row["url"]: row for row in read(folder, "outside_links.json")}
+    assert summary["outside_links"] == len(links) and list(links) == sorted(links)
+    form = links["https://www.brreg.no/skjema"]
+    assert form["carried_by"][0]["file"] == "data/forms.json" and form["carried_by"][0]["page"].startswith("#form/") and form["forms"]
+    assert links["https://lovdata.no/eli/lov/2001/01/01/1"]["in_data"] is True

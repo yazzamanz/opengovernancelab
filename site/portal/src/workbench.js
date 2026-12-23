@@ -124,12 +124,14 @@ const workbench = (() => {
     return list();
   }
   const marks = b => b.refs && b.refs.length ? " " + b.refs.map(n => "[" + n + "]").join(" ") : "";
-  const words = b => b.kind === "source" ? "[" + b.n + "] " + b.text + " " + b.url + " . " + b.date : (b.label ? b.label + ": " : "") + b.text + marks(b);   // a space before the full stop, so that it is not read into the address
+  // What the project's own check of links saw at a source's address goes with it into the text, and a dead one is not a link (issue #424).
+  const seen = b => { const note = linkNote(b.url); return note ? " " + note.words : ""; };
+  const words = b => b.kind === "source" ? "[" + b.n + "] " + b.text + " " + b.url + " . " + b.date + seen(b) : (b.label ? b.label + ": " : "") + b.text + marks(b);   // a space before the full stop, so that it is not read into the address
   const plainOf = blocks => blocks.map((b, i) => (i && ["part", "sub"].includes(b.kind) ? "\n" : "") + words(b)).join("\n");
   const TAG = { kind: "p", title: "h2", part: "h3", sub: "h4", p: "p", source: "p" };
   // The same words as elements. `on` is the preview on the page; without it, what goes to the clipboard: no class, no style.
   const drawn = (blocks, on) => blocks.map(b => el(on ? { ...TAG, title: "h3", part: "h4", sub: "h5" }[b.kind] : TAG[b.kind], on ? { "data-at": b.at || null, class: b.kind === "kind" ? "wb-kind" : null } : {},
-    b.kind === "source" ? ["[" + b.n + "] " + b.text + " ", el("a", { href: b.url, rel: on ? "noopener" : null }, b.url), " . " + b.date] : [b.label ? el("strong", {}, b.label + ":") : null, (b.label ? " " : "") + b.text + marks(b)]));
+    b.kind === "source" ? ["[" + b.n + "] " + b.text + " ", (linkNote(b.url) || { link: true }).link ? el("a", { href: b.url, rel: on ? "noopener" : null }, b.url) : b.url, " . " + b.date + seen(b)] : [b.label ? el("strong", {}, b.label + ":") : null, (b.label ? " " : "") + b.text + marks(b)]));
   const richOf = blocks => { const writer = new XMLSerializer(); return drawn(blocks, false).map(n => writer.serializeToString(n)).join(""); };
 
   // ---- the draft in the browser ------------------------------------------------------------------------------------------------

@@ -18,6 +18,9 @@ async function run() {
   type(at("#kommune-velg"), "osl"); submit(); await wait(() => words(at("h1")) === "Oslo", "Oslo");
   const own = () => ({ heads: all("table.areas thead tr:last-child th").map(words), rows: all("table.areas tbody tr").map(tr => [...tr.children].map(words)), links: all("table.areas tbody a").map(a => a.getAttribute("href")) });
   out.oslo = { hash: frame.contentWindow.location.hash, ...own(), sections: all("#view h2").filter(h => !h.closest("#k-alle-tjenester")).map(words), economy: all(".o-eco li").map(words), noWay: words(at("#k-veien")), warned: all(".o-watch li").map(words), folded: !at("#k-alle-tjenester").open, tables: all("#k-framover table").map(t => [...t.querySelectorAll("tbody tr")].map(tr => [...tr.children].map(words))) };
+  out.deadSource = await frame.contentWindow.eval(`(async () => { const held = (await api("/kommuner/0301")).data.brief, url = held.facts.find(f => /budsjett/.test(f.url)).url;
+    linksNoted.set(url, { verdict: "dead", http_status: 404, checked_on: "2026-12-22" }); const box = brief.draw(held, "Oslo"); linksNoted.delete(url);
+    return { links: [...box.querySelectorAll("a")].filter(a => a.href === url).length, said: box.querySelector(".ki-facts").textContent, marks: [...box.querySelectorAll(".ki-refs > span")].map(n => n.title) }; })()`);
   out.shortNote = frame.contentWindow.eval("shortText()");
   out.ki = { head: words(at(".ki-head")), foot: words(at(".ki-foot")), first: before(at(".ki"), at("table.areas")), kinds: all(".ki-points .ki-kind").map(words), options: all(".ki-options li > p:first-child").map(words),
     links: all(".ki-refs a").map(a => a.href), unlinked: all(".ki-body .ki-kind").filter(k => !k.parentElement.querySelector(".ki-refs a")).length, buttons: all(".ki button").length, folds: all(".ki summary").map(words) };
