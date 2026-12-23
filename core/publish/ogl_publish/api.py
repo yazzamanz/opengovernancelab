@@ -2084,7 +2084,7 @@ NORWEGIAN: dict[str, str] = {
                         "tjenesteområde er skrevet av dette prosjektet: paragrafen som setter opp tjenesten, og aldersgruppen den er for. Ingen som "
                         "kjenner fagfeltet, har gått gjennom koblingene; hver av dem er et utkast en person må vurdere. Et tjenesteområde hviler på "
                         "mange bestemmelser. Koblet er paragrafen aldersgruppen er satt mot, og paragrafene prosjektets utkast til tjenestetyper i "
-                        "området er lest ut av, hver med sin rolle; tallene gjelder området og står derfor ved hver av dem."),
+                        "området bygger på, hver med sin rolle; tallene gjelder området og står derfor ved hver av dem."),
     FORECAST_IS: ("Framskrevne innbyggere er SSBs befolkningsframskriving for aldersgruppen i kommunen, i tre alternativer: hovedalternativet (MMMM), lav "
                   "nasjonal vekst (LLML) og høy nasjonal vekst (HHMH). Den framskrevne kostnaden er prosjektets egen utregning, ikke SSBs og ikke en "
                   "prognose for noe budsjett: linjens netto driftsutgifter i regnskapsåret ganget med framskrevne innbyggere delt på innbyggere i dag, i "
@@ -2103,8 +2103,8 @@ NORWEGIAN: dict[str, str] = {
                       "begge deler. Det staten bruker, det husholdningene betaler utenom kommunens regnskap, og fylkeskommunene er ikke med. "
                       "Kommunens rammetilskudd og skatt er ikke øremerket, så ingenting sier hvem som til slutt betaler for et tjenesteområde."),
     SERVICE_TYPES_ARE: ("En tjenestetype er en type tjeneste en kommune eller fylkeskommune yter, skrevet ned av dette prosjektet ut fra lovteksten: "
-                        "hvem som får den, og paragrafene den er lest ut av, hver med en rolle (rettigheten, plikten, hvem som har ansvaret). Listen "
-                        "er skrevet av en KI-økt. Ingen som kjenner fagfeltet, har gått gjennom den, og ingen jurist har vurdert en oppføring: den "
+                        "hvem som får den, og paragrafene den bygger på, hver med en rolle (rettigheten, plikten, hvem som har ansvaret). Listen "
+                        "er skrevet av KI. Ingen som kjenner fagfeltet, har gått gjennom den, og ingen jurist har vurdert en oppføring: den "
                         "er et utkast en person må gå gjennom, ikke en oversikt over hva kommunene må tilby. Den er ikke fullstendig: bare noen "
                         "lover er gjennomgått, og ikke alle tjenester i de lovene har en oppføring. Noen oppføringer hviler på en sentral "
                         "forskrift. De registrerte tjenestene ved en oppføring har en kommune lagt inn i Felles datakatalog; at de hører til "
