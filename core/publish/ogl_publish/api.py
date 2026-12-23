@@ -1002,7 +1002,7 @@ def _descriptions_of(db: sqlite3.Connection) -> dict[str, dict[str, Any]]:
     """What each service type is, each passage with the sections it is quoted from or rests on (issue #450)."""
     if not _has_table(db, "service_type_description"):
         return {}
-    rows = [dict(r, passages=json.loads(r["passages"]), left_out=json.loads(r["left_out"]), generated_by=None, written_on=None, mark=None)
+    rows = [dict(r, passages=json.loads(r["passages"]), left_out=json.loads(r["left_out"]), chosen_by=json.loads(r["generated_by"]), chosen_on=r["written_on"], generated_by=None, written_on=None, mark=None)
             for r in map(dict, db.execute('SELECT * FROM "service_type_description"'))]
     # What a model wrote stands in model_text alone, where it has passed the gate; with no such row there is nothing to show.
     written = {r["id"]: r for r in map(dict, db.execute('SELECT * FROM "model_text" WHERE kind = \'description\''))} if _has_table(db, "model_text") else {}
@@ -1059,9 +1059,9 @@ def service_types_of(db: sqlite3.Connection, where: str = "", args: tuple[Any, .
         for r in map(dict, db.execute(f'SELECT id, chapter_id, number, title FROM "section" WHERE chapter_id IN ({marks}) ORDER BY document_id, ordinal', part)):
             sections.setdefault(r.pop("chapter_id"), []).append(r)
     registered: dict[str, list[dict[str, Any]]] = {}
-    for row in map(dict, db.execute('SELECT t.service_type_id, c.id, c.title, c.authority_name, c.catalogue_page FROM "service_type_catalogue_service" AS t '
+    for row in map(dict, db.execute('SELECT t.service_type_id, c.id, c.title, c.authority_name, c.catalogue_page, t.generated_by AS read_by, t.written_on AS read_on FROM "service_type_catalogue_service" AS t '
                                     'JOIN "catalogue_service" AS c ON c.id = t.catalogue_service_id ORDER BY t.service_type_id, c.authority_name, c.title, c.id')):
-        registered.setdefault(row.pop("service_type_id"), []).append(row)
+        registered.setdefault(row.pop("service_type_id"), []).append(dict(row, read_by=json.loads(row["read_by"])))
     descriptions, reasoning = _descriptions_of(db), _reasoning_of(db)
     return [dict(r, description=descriptions.get(r["id"]), reasoning=reasoning.get(r["reasoning_text_id"]), generated_by=json.loads(r["generated_by"]), grouping=json.loads(r["grouping"]) if r["grouping"] else None, kostra_functions=json.loads(r["kostra_functions"]), legal_basis=bases.get(r["id"], []), registered_services=registered.get(r["id"], []),
                  chapters=_chapters_of(bases.get(r["id"], []), sections, chapters))
@@ -1339,7 +1339,7 @@ def catalogue_services_of(db: sqlite3.Connection, where: str = "", args: tuple[A
     for row in map(dict, db.execute('SELECT c.catalogue_service_id, t.id, t.label, t.generated_by, t.drafted, c.link_class, c.review_status FROM "service_type_catalogue_service" AS c '
                                     'JOIN "service_type" AS t ON t.id = c.service_type_id ORDER BY c.catalogue_service_id, t.id')):
         ties.setdefault(row.pop("catalogue_service_id"), []).append(dict(row, generated_by=json.loads(row["generated_by"])))
-    return [dict(r, service_types=ties.get(r["id"], [])) for r in map(dict, db.execute(f'SELECT * FROM "catalogue_service" {where} ORDER BY id {tail}', args))]
+    return [dict(r, read_by=json.loads(r["read_by"]) if r["read_by"] else None, service_types=ties.get(r["id"], [])) for r in map(dict, db.execute(f'SELECT * FROM "catalogue_service" {where} ORDER BY id {tail}', args))]
 
 
 def catalogue_services(request: Request) -> Answer:

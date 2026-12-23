@@ -30,7 +30,7 @@ from ..tables import Column, Table
 from . import accuracy
 
 INPUT = "model_drafts"
-OTHER_KINDS = (decisionsheet.KIND, "service_type")  # kinds of draft another step takes, each to a table of the same name through a gate or checks of its own
+OTHER_KINDS = (decisionsheet.KIND, "service_type", "service_type_description", "service_type_catalogue_service")  # kinds of draft another step takes, each to a table of the same name through a gate or checks of its own
 
 MODEL_TEXT = Table(
     name="model_text", sources=(INPUT, "law_graph"),
@@ -60,13 +60,19 @@ NOT_THROUGH_THE_GATE: dict[str, str] = {
                         "steps/decisionsheet.py holds every row unreviewed, with model, version and the AI mark.",
     "service_type": "the list of services (issue #495): a name, who gets it and the sections it is read from, not a list of claims. steps/services.py holds "
                     "every row to a line of the drafts, word for word, unreviewed, with model, version and day.",
+    "service_type_description": "which sentences say what a service is (issue #527): the words are a law's or a public body's, looked up in the source, and a model "
+                                "only picked them. steps/services.py holds every line unreviewed, with model, version and day.",
+    "service_type_catalogue_service": "which service types a registered service is read as (issue #527): ids and no sentence. steps/services.py holds every line "
+                                      "unreviewed, with model, version and day.",
     "regelide_service": "another's published machine proposal that names no model (issue #209): held by \"regelide: every service is "
                         "suggested, unreviewed and says what made it\"",
     "service_solution": "the build basis's list of systems that exist (issue #191): it says nothing about the law, so the gate, which asks for a section "
                         "behind every claim, cannot read it. steps/buildbasis.py holds every row unreviewed, with model and day.",
 }
 ONLY_WHILE_CHECKED = {"service_solution": "build basis: every solution is unreviewed and says which model wrote it and when",
-                      "service_type": "services: every service type is a line of the drafts given with --model-drafts, and says which model wrote it and when"}
+                      "service_type": "services: every service type is a line of the drafts given with --model-drafts, and says which model wrote it and when",
+                      "service_type_description": "services: every choice of sentences is a line of the drafts for a service type, once, and says which model made it and when",
+                      "service_type_catalogue_service": "services: every reading of a registered service is a line of the drafts, once, and says which model made it and when"}
 
 
 def drafts_of(build: Build, own: str | None = None) -> list[Any]:
