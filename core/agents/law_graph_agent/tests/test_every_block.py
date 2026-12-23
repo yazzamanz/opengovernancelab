@@ -63,8 +63,8 @@ def test_a_changed_text_has_its_lead_in_and_the_number_of_the_new_section():
 
 
 def test_an_act_without_sections_keeps_its_numbered_ledd():
-    body = f'<article class="numberedLegalP">(1) Første. {p("Mer.")}</article>' + default("– – –") + margin("2.", p("– – –"))
-    assert paragraphs(document(body), CHAPTER) == [("ledd", "(1) Første. Mer."), ("nummer:2.", "– – –")]
+    body = f'<article class="numberedLegalP">(1) Første. {p("Mer.")}</article>' + default("– – –") + margin("2.", p("– – –")) + "<ol>" + li("a.", p("Tekst.") + p("– – –")) + "</ol>"
+    assert paragraphs(document(body), CHAPTER) == [("ledd", "(1) Første. Mer."), ("nummer:2.", "– – –"), ("punkt:a.", "Tekst."), ("punkt", "– – –")]
 
 
 def test_notes_and_footnotes_are_not_lines_of_the_text():
