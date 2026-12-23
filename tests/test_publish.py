@@ -177,7 +177,7 @@ AI_DRAFT = {"id": "description-gammel-proving", "kind": "description", "question
 def type_record(key: str, label: str, bases: list[tuple[str, str, str | None]], **more) -> dict:
     """A record as ``python -m ogl_ontology.services`` writes it: a service type and the sections the editor read it from."""
     return {"id": key, "type": "service_type", "label_nb": label, "level": "kommune", "recipients_nb": "Barn fra ett år", "kostra_functions": ["201"],
-            "service_area": "service_area:proving", "rationale": "Section 2 gives the right.", "open_point": None, "drafted": "2026-12-19", "proposed_by": "builder session (AI)",
+            "service_area": "service_area:proving", "drafted": "2026-12-19", "proposed_by": "builder session (AI)",
             "generated_by": {"model": "testmodell", "version": "1"},
             "legal_basis": [{"role": role, "ref": ref, "law": LAW, "section": section, "section_number": ref.rsplit(" ", 1)[-1], "status": "in_force"} for role, ref, section in bases],
             "link_class": "curated", "method": "editor_reading_of_the_law", "review_status": "unreviewed", "reviewed_by": None, "description": LAW_SAYS, **more}
@@ -186,7 +186,7 @@ def type_record(key: str, label: str, bases: list[tuple[str, str, str | None]], 
 def type_line(record: dict) -> dict:
     """The line of the drafts a record is made of (issue #495)."""
     return {"id": "service-type-" + record["id"].removeprefix("service_type:"), "kind": "service_type", "written_on": record["drafted"], "generated_by": record["generated_by"], "review_status": "unreviewed",
-            **{k: record[k] for k in ("label_nb", "level", "recipients_nb", "kostra_functions", "service_area", "rationale", "open_point")},
+            **{k: record[k] for k in ("label_nb", "level", "recipients_nb", "kostra_functions", "service_area")}, "grouping": record.get("grouping"),
             "legal_basis": [{"ref": b["ref"], "role": b["role"]} for b in record["legal_basis"]]}
 
 
@@ -1168,11 +1168,21 @@ def test_a_service_type_comes_with_the_sections_it_is_read_from_and_says_it_is_a
     assert [t["id"] for t in get(api, "/v1/service-types")["data"]] == [TYPE_GONE, TYPE]
 
 
-def with_drafts(tmp_path: Path, *drafts: dict):
+def reasoning_draft(key: str, *claims: tuple[str, list[str]], **more) -> dict:
+    """Why a service type rests on its sections, as a model wrote it (issue #455)."""
+    return {**AI_DRAFT, "id": "reasoning-" + key.removeprefix("service_type:"), "kind": "reasoning",
+            "claims": [{"text": text, "citations": [{"citation": c} for c in cited]} for text, cited in claims], **more}
+
+
+REASONS = [reasoning_draft(TYPE, ("Barn har rett til prøving.", ["LOV-2001-01-01-1 § 2"]), ("Bør dette være en egen tjeneste?", ["LOV-2001-01-01-1 § 1", "LOV-2001-01-01-1 § 2"])),
+           reasoning_draft(TYPE_GONE, ("Loven skal sikre prøving.", ["LOV-2001-01-01-1 § 1"]))]
+
+
+def with_drafts(tmp_path: Path, *drafts: dict, reasons: list[dict] | None = None):
     """The small build with a file of model drafts, as --model-drafts gives it."""
     from ogl_publish.steps import modeltext
     build = make_build(tmp_path)
-    write_types(tmp_path, SERVICE_TYPES, drafts)
+    write_types(tmp_path, SERVICE_TYPES, (*drafts, *(REASONS if reasons is None else reasons)))
     modeltext.run(build, {})
     modeltext.guard(build, {})
     return build
@@ -1206,6 +1216,33 @@ def test_the_committed_drafts_are_the_ones_the_service_types_name_and_each_is_ma
     assert not [d["id"] for d in drafts if marking_faults(d) or d["kind"] != "description" or not all(c["citations"] for c in d["claims"])]
 
 
+def test_a_service_type_says_why_it_rests_on_its_sections_and_each_claim_names_them(api: Api, tmp_path: Path):
+    """Issue #455: cited claims through the gate, what is open as a question, and no English reasoning left."""
+    assert get(api, f"/v1/service-types/{TYPE}")["data"]["reasoning"] is None   # nothing of it without the gate
+    build = with_drafts(tmp_path, AI_DRAFT)
+    assert not [c for c in build.checks if not c["passed"]]
+    data = get(Api(load(build.write(tmp_path / "builds"), tmp_path / "served")), f"/v1/service-types/{TYPE}")["data"]
+    found = data["reasoning"]
+    assert [(c["text"], c["question"], [s["section_id"] for s in c["sections"]]) for c in found["claims"]] == [
+        ("Barn har rett til prøving.", False, [S2]), ("Bør dette være en egen tjeneste?", True, [S1, S2])]
+    assert (found["generated_by"], found["written_on"], found["review_status"]) == ({"model": "testmodell", "version": "1"}, "2026-12-22", "unreviewed")
+    assert found["mark"] == "Begrunnelse skrevet av KI (testmodell 1, 2026-12-22). Ikke validert." and not {"rationale", "open_point"} & set(data)
+
+
+def test_a_reasoning_with_a_claim_that_cites_no_section_is_not_shown(tmp_path: Path):
+    bare = reasoning_draft(TYPE, ("Barn har rett til prøving.", ["LOV-2001-01-01-1 § 2"]), ("Dette er viktig.", []))
+    build = with_drafts(tmp_path, AI_DRAFT, reasons=[bare, REASONS[1]])
+    assert not [c for c in build.checks if not c["passed"]]   # left out whole and told of; the night's build goes on
+    assert [r["id"] for r in build.notes["model_text"]["refused"]] == [bare["id"]]
+    assert get(Api(load(build.write(tmp_path / "builds"), tmp_path / "served")), f"/v1/service-types/{TYPE}")["data"]["reasoning"] is None
+
+
+@pytest.mark.parametrize("reasons", [REASONS[:1], [*REASONS, reasoning_draft("service_type:finnes-ikke", ("Noe.", ["LOV-2001-01-01-1 § 1"]))]])
+def test_a_service_type_nobody_wrote_a_reasoning_for_or_one_for_no_service_type_stops_the_build(tmp_path: Path, reasons):
+    failed = [c["check"] for c in with_drafts(tmp_path, AI_DRAFT, reasons=reasons).checks if not c["passed"]]
+    assert failed == ["model text: every service type has its reasoning among the drafts, and no reasoning is for another"]
+
+
 FROM_THE_DRAFTS = "services: every service type is a line of the drafts given with --model-drafts, and says which model wrote it and when"
 
 
@@ -1213,12 +1250,15 @@ FROM_THE_DRAFTS = "services: every service type is a line of the drafts given wi
     lambda lines: lines.pop(),                                              # a service type with no line: it was read some other way
     lambda lines: lines.append(dict(lines[0], id="service-type-ny")),       # a line the looked-up list does not have: it is from other drafts
     lambda lines: lines[0].update(label_nb="Noe annet"),
-    lambda lines: lines[0].update(rationale="Another reason."),
+    lambda lines: lines.insert(0, dict(lines[0], label_nb="Noe annet")),    # the same id twice: the last line is right, and the first is not to be lost
+    lambda lines: lines.append(dict(lines[0])),                             # the same line twice
+    lambda lines: lines[0].update(recipients_nb="Noen andre"),
     lambda lines: lines[0]["legal_basis"][0].update(role="duty"),
     lambda lines: lines[0].update(generated_by={"model": "en annen modell", "version": "1"}),
     lambda lines: lines[0].update(written_on="2026-12-20"),
     lambda lines: lines[0].update(review_status="accepted"),
     lambda lines: lines[0].pop("review_status"),
+    lambda lines: lines[0].update(grouping={"text_nb": "Uten merke."}),
 ])
 def test_a_service_type_that_is_not_a_marked_line_of_the_drafts_stops_the_build(tmp_path: Path, change):
     """Issue #495: models wrote the list, so it reaches a build only through --model-drafts."""

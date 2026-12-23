@@ -9,7 +9,7 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 
 from law_graph_agent import parser
-from law_graph_agent.parser import _act_blocks, _leaves_words_out, _section_blocks, _signs, _source_signs, parse_law_html
+from law_graph_agent.parser import _act_blocks, _section_blocks, _signs, _source_signs, parse_law_html
 from test_corpus_regression import _load_member, nlod_pack  # noqa: F401 - the fixture
 from test_nested_lists import article, document, li, p, paragraphs
 
@@ -63,8 +63,8 @@ def test_a_changed_text_has_its_lead_in_and_the_number_of_the_new_section():
 
 
 def test_an_act_without_sections_keeps_its_numbered_ledd():
-    body = f'<article class="numberedLegalP">(1) Første. {p("Mer.")}</article>' + default("– – –") + margin("2.", p("– – –"))
-    assert paragraphs(document(body), CHAPTER) == [("ledd", "(1) Første. Mer."), ("nummer:2.", "– – –")]
+    body = f'<article class="numberedLegalP">(1) Første. {p("Mer.")}</article>' + default("– – –") + margin("2.", p("– – –")) + "<ol>" + li("a.", p("Tekst.") + p("– – –")) + "</ol>"
+    assert paragraphs(document(body), CHAPTER) == [("ledd", "(1) Første. Mer."), ("nummer:2.", "– – –"), ("punkt:a.", "Tekst."), ("punkt", "– – –")]
 
 
 def test_notes_and_footnotes_are_not_lines_of_the_text():
@@ -89,6 +89,16 @@ def test_a_number_in_the_blocks_is_not_taken_for_a_section_of_the_document_but_a
     assert goes_to(default('Se <a href="lov/2001-01-01-1/§1">§ 1</a>.')) == {SECTION} == goes_to(p("Se § 1."))
 
 
+def test_a_footnote_mark_is_not_in_the_text_whichever_reader_made_it():
+    """As in forskrift 1977-06-24-9453 kap. 1 § 2, which read "Kongen 1 kan kreve" (issue #501)."""
+    mark = '<sup class="footnotereference">1</sup>'
+    body = (p(f"Kongen{mark} kan kreve.") + p(f"Etter <i>loven{mark}</i> gjelder dette.") + f'<article class="numberedLegalP">(2) {p(f"Staten{mark} betaler.")}</article>'
+            + default(f"<b>Lege:{mark}</b> den som er lege.") + p(f"Følgende gjelder{mark}<ol>" + li("a.", p(f"<i>båt{mark}</i>")) + "</ol>") + margin("1.", p(f"<i>Rør{mark}</i>")))
+    want = ["Kongen kan kreve.", "Etter loven gjelder dette.", "(2) Staten betaler.", "Lege: den som er lege.", "Følgende gjelder", "båt", "Rør"]
+    assert [text for _, text in paragraphs(article(body), SECTION)] == want
+    assert "1" not in "".join(text for _, text in paragraphs(document(body), CHAPTER))
+
+
 def test_a_block_that_a_reader_drops_or_moves_is_named(monkeypatch):
     body = p("Første ledd.") + default("Andre avsnitt.") + p("Tredje ledd.")
     whole = parser._section_blocks
@@ -101,9 +111,7 @@ def test_a_block_that_a_reader_drops_or_moves_is_named(monkeypatch):
 
 
 def _out_of_step(item: tuple[str, str]) -> tuple[int, list[tuple[str, str | None]]]:
-    """How many sections of a file were compared, and those whose words are not the file's, each once and in order.
-
-    A section with a footnote mark is held only to have every word: some readers keep the mark (issue #501)."""
+    """How many sections of a file were compared, and those whose words are not the file's, each once and in order, without footnote marks."""
     member, raw = item
     soup = BeautifulSoup(raw, "lxml")
     articles = soup.select("article.legalArticle")
@@ -113,7 +121,7 @@ def _out_of_step(item: tuple[str, str]) -> tuple[int, list[tuple[str, str | None
     for section in sections:
         blocks = read(section)
         same = _signs("".join(f"{label or ''}{text}" for text, _, label, _ in blocks)) == _source_signs(section)
-        if not same and (_leaves_words_out(section, blocks) or not section.select_one("sup.footnotereference")):
+        if not same:
             wrong.append((member, section.get("id")))
     return len(sections), wrong
 
